@@ -319,9 +319,116 @@ function makeRider(T,scene,sea) {
   };
 }
 
+// Regional scale uses kilometres. The centre is 37.15 N, 8.76 W.
+// The underlying coordinates match engine/basemap.py and the raster bounds.
+function coastView(T, scene, camera, canvas, redraw, choose) {
+  const layer = $('markers'), point = new T.Vector3();
+  const kx = 111.32*Math.cos(37.1*Math.PI/180), ky = 110.96;
+  const width = .84*kx, height = .67*ky;
+  const map = new T.PlaneGeometry(width,height,256,256);
+  map.rotateX(-Math.PI/2);
+  const loader = new T.TextureLoader();
+  const imagery = loader.load('algarve.jpg',redraw,undefined,() => {
+    // File URLs can block textures. Keep the coast and markers usable offline.
+    const fallback = document.createElement('canvas');
+    fallback.width = fallback.height = 1024;
+    const ctx = fallback.getContext('2d');
+    ctx.fillStyle = '#063548';
+    ctx.fillRect(0,0,1024,1024);
+    ctx.scale(1024/(14*width),1024/(14*height));
+    ctx.translate(-.173*kx*14,.248*ky*14);
+    ctx.fillStyle = '#566649';
+    ctx.fill(new Path2D(D.base.land));
+    region.material.uniforms.imagery.value = new T.CanvasTexture(fallback);
+    redraw();
+  });
+  const heights = loader.load('terrain.png',redraw);
+  const region = new T.Mesh(map,new T.ShaderMaterial({
+    uniforms:{ imagery:{value:imagery}, heights:{value:heights} },
+    vertexShader:`uniform sampler2D heights;
+      varying vec2 st;
+      void main(){
+        st=uv;
+        vec3 p=position;
+        p.y=texture2D(heights,uv).r*3.06;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+      }`,
+    fragmentShader:`uniform sampler2D imagery, heights;
+      varying vec2 st;
+      void main(){
+        vec3 c=texture2D(imagery,st).rgb;
+        vec2 s=vec2(.002,0.);
+        float slope=texture2D(heights,st+s.xy).r-texture2D(heights,st-s.xy).r;
+        c *= 1.+clamp(slope*3.,-.26,.22);
+        vec3 water=vec3(.025,.16,.218);
+        c=mix(c,c*.52+water,smoothstep(.04,.2,c.b-c.r+.09));
+        float edge=min(min(st.x,1.-st.x),min(st.y,1.-st.y));
+        gl_FragColor=vec4(mix(water,c,smoothstep(0.,.042,edge)),1.);
+      }`
+  }));
+  region.position.set(((-9.002-8.162)/2+8.76)*kx,0,(37.15-(36.94+37.61)/2)*ky);
+  scene.add(region);
+  const markers = D.spots.map(spot => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = spot.name;
+    button.onclick = () => choose(spot.id);
+    layer.append(button);
+    return {spot,button,x:spot.x/14-.415*kx,z:spot.y/14-.212*ky};
+  });
+  const offset = new T.Vector2();
+  let scale = 1, distance;
+  return {
+    region,
+    pan(dx,dy) {
+      const ratio = distance*.73/canvas.clientHeight;
+      offset.x = T.MathUtils.clamp(offset.x-dx*ratio,-23,26);
+      offset.y = T.MathUtils.clamp(offset.y-dy*ratio,-21,18);
+      redraw();
+    },
+    zoom(factor) {
+      scale=T.MathUtils.clamp(scale*factor,.025,1.2);
+      redraw();
+    },
+    reset() { offset.set(0,0); scale=1; },
+    draw(w,h) {
+      distance=Math.max(72,69*h/w)*scale;
+      camera.fov=40;
+      camera.near=.06;
+      camera.updateProjectionMatrix();
+      camera.position.set(offset.x,distance,offset.y+distance*.28);
+      camera.lookAt(offset.x,0,offset.y);
+      camera.updateMatrixWorld();
+      const placed=[];
+      const lead=day().picks[S.level].spots[0];
+      const rank = m => m.spot.id===lead ? 100 : fit(m.spot.id);
+      for (const m of [...markers].sort((a,b)=>rank(b)-rank(a))) {
+        point.set(m.x,0,m.z).project(camera);
+        const x=(1+point.x)*w/2, y=(1-point.y)*h/2;
+        const el=m.button;
+        el.hidden=x<8 || x>w-8 || y<110 || y>h-92;
+        if (el.hidden) continue;
+        const side=x>w*.60 ? -1:1;
+        const length=30+7*m.spot.name.length;
+        const l=side<0 ? x-length : x-10, r=side<0 ? x+10 : x+length;
+        const label=!placed.some(p=>Math.abs(p.y-y)<29 && r>p.l && l<p.r);
+        if (!label && placed.some(p=>Math.abs(p.y-y)<18 && x>p.l-9 && x<p.r+9)) {
+          el.hidden = true;
+          continue;
+        }
+        placed.push({l:label?l:x-9,r:label?r:x+9,y});
+        el.className=(label ? 'named' : 'pin')+(side<0 ? ' west':'')+(m.spot.id===lead ? ' first':'');
+        el.style.left=x+'px';
+        el.style.top=y+'px';
+        el.setAttribute('aria-label',m.spot.name+' '+at(m.spot.id)[0].toFixed(1)+' m');
+      }
+    }
+  };
+}
+
 function oceanScene(T, canvas) {
   const renderer = new T.WebGLRenderer({canvas, powerPreference:'low-power', alpha:false});
-  const scene = new T.Scene(), camera = new T.PerspectiveCamera(38, 1, .2, 12000);
+  const scene = new T.Scene(), waterGroup = new T.Group(), camera = new T.PerspectiveCamera(38, 1, .2, 12000);
   const texels = new Uint8Array(256*256*4);
   for (let i=0; i<texels.length; i++) texels[i] = Math.random()*256;
   const grain = new T.DataTexture(texels,256,256);
@@ -339,7 +446,9 @@ function oceanScene(T, canvas) {
     fragmentShader:light+'varying vec3 dir; void main(){ gl_FragColor=vec4(sky(normalize(dir)),1.); }'
   }));
   sky.renderOrder = -1;
-  scene.add(sky);
+  scene.background = new T.Color(0x062938);
+  scene.add(waterGroup);
+  waterGroup.add(sky);
 
   // Concentrate vertices in the break and use wider spacing offshore.
   const grid = new T.PlaneGeometry(2,2,288,256);
@@ -353,9 +462,10 @@ function oceanScene(T, canvas) {
     uniforms, vertexShader:surface, fragmentShader:water, side:T.DoubleSide
   }));
   sea.frustumCulled = false;
-  scene.add(sea);
-  const paddle = makeRider(T,scene,uniforms);
+  waterGroup.add(sea);
+  const paddle = makeRider(T,waterGroup,uniforms);
 
+  const overview = coastView(T,scene,camera,canvas,invalidate,selectBeach);
   let az = -.31, elevation = .18, radius = 29, target = 29, panX = 0, panZ = 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -375,6 +485,14 @@ function oceanScene(T, canvas) {
       if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
         renderer.setSize(w*scale,h*scale,false);
       camera.aspect = w/h;
+      waterGroup.visible = !S.overview;
+      overview.region.visible = S.overview;
+      if (S.overview) {
+        overview.draw(w,h);
+        renderer.render(scene,camera);
+        return;
+      }
+      camera.near = .2;
       camera.fov = 38 + 26*Math.max(0,1-camera.aspect);
       camera.updateProjectionMatrix();
       const lift = Math.max(elevation,1.24*T.MathUtils.smoothstep(radius,78,175));
@@ -405,11 +523,14 @@ function oceanScene(T, canvas) {
     invalidate();
   }
   function zoom(next) {
+    if (S.overview) { overview.zoom(next/target); return; }
+    if (next>192) { showRegion(); return; }
     target = clamp(next,8,175);
     $('zoom').value = target;
     invalidate();
   }
   function pan(dx,dy) {
+    if (S.overview) { overview.pan(dx,dy); return; }
     const scale = 2*Math.tan(camera.fov*Math.PI/360)*radius/canvas.clientHeight, c = Math.cos(az), s = Math.sin(az);
     panX = clamp(panX-scale*(c*dx+s*dy),-300,300);
     panZ = clamp(panZ-scale*(c*dy-s*dx),-300,200);
@@ -430,7 +551,7 @@ function oceanScene(T, canvas) {
       const other = [...pointers.values()].find(p => p !== e);
       zoom(target*Math.max(5,gap(last,other))/Math.max(5,gap(e,other)));
       pan(dx/2,dy/2);
-    } else if (e.shiftKey || e.buttons === 2) pan(dx,dy);
+    } else if (S.overview || e.shiftKey || e.buttons === 2) pan(dx,dy);
     else orbit(-dx*.005,dy*.005);
   };
   canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = e => pointers.delete(e.pointerId);
@@ -447,7 +568,7 @@ function oceanScene(T, canvas) {
     const move = {w:[0,36],s:[0,-36],a:[36,0],d:[-36,0]}[e.key.toLowerCase()];
     if (move) pan(...move);
     const delta = {ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];
-    if (delta) { e.preventDefault(); orbit(...delta); }
+    if (delta) { e.preventDefault(); if (S.overview) pan(delta[0]*360,delta[1]*360); else orbit(...delta); }
   };
   $('zoom').oninput = e => zoom(+e.target.value);
   function home() {
@@ -462,11 +583,18 @@ function oceanScene(T, canvas) {
   const label = () => { $('play').textContent = moving ? 'Pause' : 'Play'; };
   label();
   $('play').onclick = () => { moving = !moving; previous = 0; label(); invalidate(); };
-  let coast, beach;
+  let coast, beach, wasOverview = false;
   return (h, spot) => {
-    if (beach !== spot.id) {
+    if (S.overview) {
+      if (!wasOverview) overview.reset();
+      wasOverview = true;
+      invalidate();
+      return;
+    }
+    if (wasOverview || beach !== spot.id) {
+      wasOverview = false;
       if (coast) {
-        scene.remove(coast);
+        waterGroup.remove(coast);
         coast.geometry.dispose();
         coast.material.dispose();
       }
@@ -474,7 +602,7 @@ function oceanScene(T, canvas) {
       home();
       radius = target;
       coast = headlands(T,spot,grain,uniforms.reef.value);
-      scene.add(coast);
+      waterGroup.add(coast);
     }
     const period = h[5] || 8;
     uniforms.face.value = h[0];
