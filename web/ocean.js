@@ -100,19 +100,22 @@ void main(){
 
 // 20 m coastal survey, south to north, decimetres above mean sea level.
 const survey = /*SURVEY*/null;
+// Sample the same two triangles used by the ground mesh.
+function groundAt(spot,east,north) {
+  const {n,cell_m:step} = survey, grid=survey.beaches[spot.id], mid=(n-1)/2;
+  const x=mid+east/step, y=mid+north/step;
+  if (x<0 || y<0 || x>=n-1 || y>=n-1) return -Infinity;
+  const i=Math.floor(y)*n+Math.floor(x), u=x%1, v=y%1;
+  return .1*(u+v <= 1
+    ? grid[i]*(1-u-v)+grid[i+1]*u+grid[i+n]*v
+    : grid[i+n+1]*(u+v-1)+grid[i+1]*(1-v)+grid[i+n]*(1-u));
+}
 // Keep the illustrative break offshore if the marker dries at low tide.
-// Trace the facing on the survey until the selected set has breaking depth.
 function offshoreDistance(spot, tide, face) {
-  const {n,cell_m:step} = survey, grid = survey.beaches[spot.id], mid = (n-1)/2;
-  const angle = spot.facing*Math.PI/180, depth = Math.max(.65,face/.78);
-  const east = Math.sin(angle), north = Math.cos(angle);
-  for (let d=0;d<mid*step;d+=2) {
-    const x = mid+d*east/step, y = mid+d*north/step;
-    const i = Math.floor(y)*n+Math.floor(x), u = x%1, v = y%1;
-    const bed = u+v <= 1
-      ? grid[i]*(1-u-v)+grid[i+1]*u+grid[i+n]*v
-      : grid[i+n+1]*(u+v-1)+grid[i+1]*(1-v)+grid[i+n]*(1-u);
-    if (tide-.1*bed >= depth) return d;
+  const angle=spot.facing*Math.PI/180, depth=Math.max(.65,face/.78);
+  const east=Math.sin(angle), north=Math.cos(angle);
+  for (let d=0;d<(survey.n-1)*survey.cell_m/2;d+=2) {
+    if (tide-groundAt(spot,d*east,d*north)>=depth) return d;
   }
   return 0;
 }
@@ -354,7 +357,7 @@ function makeRider(T,scene,sea) {
 
 // Regional scale uses kilometres. The centre is 37.15 N, 8.76 W.
 // The underlying coordinates match engine/basemap.py and the raster bounds.
-function coastView(T, scene, camera, canvas, redraw, choose) {
+function coastView(T, scene, camera, redraw, choose) {
   const layer = $('markers'), point = new T.Vector3();
   const kx = 111.32*Math.cos(37.1*Math.PI/180), ky = 110.96;
   const width = .84*kx, height = .67*ky;
@@ -375,7 +378,18 @@ function coastView(T, scene, camera, canvas, redraw, choose) {
     terrain.material.uniforms.imagery.value = new T.CanvasTexture(fallback);
     redraw();
   });
-  const heights = loader.load('terrain.png',redraw);
+  let elevations;
+  const heights = loader.load('terrain.png',texture=>{
+    // A small CPU copy keeps the orbit above terrain without GPU readbacks.
+    const {image} = texture;
+    const buffer = document.createElement('canvas');
+    buffer.width=image.width;
+    buffer.height=image.height;
+    const ctx=buffer.getContext('2d');
+    ctx.drawImage(image,0,0);
+    elevations=ctx.getImageData(0,0,image.width,image.height);
+    redraw();
+  });
   const region = new T.Group(), centre = new T.Vector2();
   const detail = {value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
@@ -393,7 +407,7 @@ function coastView(T, scene, camera, canvas, redraw, choose) {
         p.y=texture2D(heights,uv).r*mix(3.06,1.02,detail);
         // Place the regional sea below the animated troughs. Keep the
         // measured upland elevations outside the local survey.
-        p.y-=detail*(.008*(1.-smoothstep(.0,.012,p.y))+.18*(1.-smoothstep(.52,.81,edge)));
+        p.y-=smoothstep(.6,1.,detail)*(.008*(1.-smoothstep(.0,.012,p.y))+.18*(1.-smoothstep(.52,.81,edge)));
         world=(modelMatrix*vec4(p,1.)).xyz;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
       }`,
@@ -411,11 +425,17 @@ function coastView(T, scene, camera, canvas, redraw, choose) {
         float edge=min(min(st.x,1.-st.x),min(st.y,1.-st.y));
         c=mix(water,c,smoothstep(0.,.042,edge));
         float fog=detail*(1.-exp(-.0012*distance(cameraPosition,world)));
-        gl_FragColor=vec4(mix(c,vec3(.88,.87,.79),fog),1.);
+        float localMask=1.-smoothstep(430.,700.,length(world.xz));
+        float opacity=1.-detail*localMask;
+        if(opacity<.001) discard;
+        gl_FragColor=vec4(mix(c,vec3(.88,.87,.79),fog),opacity);
       }`
   }));
   terrain.position.set(((-9.002-8.162)/2+8.76)*kx,0,(37.15-(36.94+37.61)/2)*ky);
   region.add(terrain);
+  // Blend the satellite surface into the detailed mesh during descent.
+  terrain.renderOrder = 2;
+  terrain.material.transparent = true;
   scene.add(region);
   const markers = D.spots.map(spot => {
     const button = document.createElement('button');
@@ -424,41 +444,39 @@ function coastView(T, scene, camera, canvas, redraw, choose) {
     button.textContent = spot.name;
     button.onclick = () => choose(spot.id);
     layer.append(button);
-    return {spot,button,x:spot.x/14-.415*kx,z:spot.y/14-.212*ky};
+    return {spot,button,x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
   });
-  const offset = new T.Vector2();
-  let scale = 1, distance;
+  // Store the camera in regional metres. Transform its focus and every pin
+  // together when the local origin moves to a beach.
+  region.scale.setScalar(1000);
+  const focus = new T.Vector3();
+  function position(v,x,z) {
+    return v.set(x,0,z).applyQuaternion(region.quaternion).add(region.position);
+  }
   return {
-    anchor(spot, offshore=0) {
+    detail,
+    altitude(x,z) {
+      if (!elevations) return 0;
+      const w=elevations.width, h=elevations.height;
+      const a=(.5+(x/1000-terrain.position.x)/width)*w-.5;
+      const b=(.5+(z/1000-terrain.position.z)/height)*h-.5;
+      if (a<0 || a>=w-1 || b<0 || b>=h-1) return 0;
+      const i=4*(Math.floor(b)*w+Math.floor(a)), p=elevations.data;
+      const sample=j=>T.MathUtils.lerp(p[j],p[j+4],a%1);
+      return T.MathUtils.lerp(sample(i),sample(i+4*w),b%1)*4*(3-2*detail.value);
+    },
+    locations:markers,
+    anchor(spot, offshore) {
       const m = markers.find(entry=>entry.spot===spot);
-      detail.value = m ? 1 : 0;
-      region.rotation.y = m ? spot.facing*Math.PI/180 : 0;
-      region.scale.setScalar(m ? 1000 : 1);
-      if (m) {
-        centre.set(m.x-terrain.position.x,m.z-terrain.position.z);
-        region.position.set(-1000*m.x,0,-1000*m.z).applyQuaternion(region.quaternion);
-        region.position.z += offshore-29;
-      } else region.position.set(0,0,0);
+      region.rotation.y = spot.facing*Math.PI/180;
+      centre.set(m.x/1000-terrain.position.x,m.z/1000-terrain.position.z);
+      region.position.set(-m.x,0,-m.z).applyQuaternion(region.quaternion);
+      region.position.z += offshore-29;
     },
-    pan(dx,dy) {
-      const ratio = distance*.73/canvas.clientHeight;
-      offset.x = T.MathUtils.clamp(offset.x-dx*ratio,-23,26);
-      offset.y = T.MathUtils.clamp(offset.y-dy*ratio,-21,18);
-      redraw();
+    project(view) {
+      return position(focus,view.x,view.z);
     },
-    zoom(factor) {
-      scale=T.MathUtils.clamp(scale*factor,.025,1.2);
-      redraw();
-    },
-    reset() { offset.set(0,0); scale=1; },
     draw(w,h) {
-      distance=Math.max(72,69*h/w)*scale;
-      camera.fov=40;
-      camera.near=.06;
-      camera.updateProjectionMatrix();
-      camera.position.set(offset.x,distance,offset.y+distance*.28);
-      camera.lookAt(offset.x,0,offset.y);
-      camera.updateMatrixWorld();
       const placed=[];
       const title=$('sceneTop').firstElementChild.getBoundingClientRect();
       const date=$('dateMenu').getBoundingClientRect();
@@ -466,10 +484,10 @@ function coastView(T, scene, camera, canvas, redraw, choose) {
       const lead=day().picks[S.level].spots[0];
       const rank = m => m.spot.id===lead ? 100 : fit(m.spot.id);
       for (const m of [...markers].sort((a,b)=>rank(b)-rank(a))) {
-        point.set(m.x,0,m.z).project(camera);
+        position(point,m.x,m.z).project(camera);
         const x=(1+point.x)*w/2, y=(1-point.y)*h/2;
         const el=m.button;
-        el.hidden=x<8 || x>w-8 || y<15 || y>bottom || (x<title.right+24 && y<title.bottom+15) || (x>date.left-24 && y<date.bottom+15);
+        el.hidden=point.z < -1 || point.z > 1 || x<8 || x>w-8 || y<15 || y>bottom || (x<title.right+24 && y<title.bottom+15) || (x>date.left-24 && y<date.bottom+15);
         if (el.hidden) continue;
         const side=x>w*.60 ? -1:1;
         const length=30+7*m.spot.name.length;
@@ -491,7 +509,7 @@ function coastView(T, scene, camera, canvas, redraw, choose) {
 
 function oceanScene(T, canvas) {
   const renderer = new T.WebGLRenderer({canvas, powerPreference:'low-power', alpha:false});
-  const scene = new T.Scene(), waterGroup = new T.Group(), camera = new T.PerspectiveCamera(38, 1, .2, 12000);
+  const scene = new T.Scene(), waterGroup = new T.Group(), camera = new T.PerspectiveCamera(38, 1, .2, 500000);
   const texels = new Uint8Array(256*256*4);
   for (let i=0; i<texels.length; i++) texels[i] = Math.random()*256;
   const grain = new T.DataTexture(texels,256,256);
@@ -505,13 +523,14 @@ function oceanScene(T, canvas) {
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
     uniforms, side:T.BackSide, depthWrite:false,
     vertexShader:`varying vec3 dir;
-      void main(){ dir=position-cameraPosition; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`,
-    fragmentShader:light+'varying vec3 dir; void main(){ gl_FragColor=vec4(sky(normalize(dir)),1.); }'
+      void main(){ dir=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); }`,
+    fragmentShader:light+'varying vec3 dir; void main(){ vec3 ray=normalize(dir); gl_FragColor=vec4(mix(vec3(.025,.16,.218),sky(ray),smoothstep(-.08,0.,ray.y)),1.); }'
   }));
   sky.renderOrder = -1;
   scene.background = new T.Color(0x062938);
   scene.add(waterGroup);
-  waterGroup.add(sky);
+  sky.frustumCulled=false;
+  scene.add(sky);
 
   // Concentrate vertices in the break and use wider spacing offshore.
   const grid = new T.PlaneGeometry(2,2,288,256);
@@ -528,19 +547,58 @@ function oceanScene(T, canvas) {
   waterGroup.add(sea);
   const paddle = makeRider(T,waterGroup,uniforms);
 
-  const overview = coastView(T,scene,camera,canvas,invalidate,selectBeach);
-  let az = -.31, elevation = .18, radius = 29, target = 29, panX = 0, panZ = 0;
+  const overview = coastView(T,scene,camera,invalidate,selectBeach);
+  const {clamp,lerp,smoothstep} = T.MathUtils;
+  const wide = () => Math.max(74000,71000*canvas.clientHeight/Math.max(1,canvas.clientWidth));
+  const aerial = () => ({x:0,z:0,r:wide(),yaw:0,pitch:1.30});
+  let view = aerial(), target = view.r, flight, coast, beach, bearing = 0;
+  let regional = true, fitted = true, manual = false;
+  function travel(to) {
+    target = to.r;
+    if (reduce.matches) { view=to; flight=null; }
+    else {
+      const yaw = to.yaw-view.yaw;
+      flight={from:{...view},to,start:performance.now(),turn:Math.atan2(Math.sin(yaw),Math.cos(yaw))};
+    }
+    invalidate();
+  }
+  function animate(ms,dt) {
+    if (!flight) {
+      view.r += (target-view.r)*(reduce.matches ? 1 : 1-Math.exp(-15*dt));
+      if (Math.abs(target-view.r)<.02) view.r=target;
+      return;
+    }
+    const {from,to,start,turn} = flight;
+    const t=smoothstep(ms-start,0,1350);
+    const r=Math.exp(lerp(Math.log(from.r),Math.log(to.r),t));
+    // Keep the destination in frame while descending across several decades.
+    const f=Math.abs(to.r-from.r)>1 ? (r-from.r)/(to.r-from.r) : t;
+    view={r,x:lerp(from.x,to.x,f),z:lerp(from.z,to.z,f),yaw:from.yaw+turn*t,pitch:lerp(from.pitch,to.pitch,t)};
+    if (t>=1) { view=to; flight=null; }
+  }
+  function steer() {
+    if (flight) { target=view.r; flight=null; follow(); }
+    fitted=false;
+  }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0, previous = 0, dirty = true;
+  function floorAt(x,z) {
+    if (beach && overview.detail.value>0) {
+      const east=x-beach.x, north=beach.z-z;
+      if (Math.max(Math.abs(east),Math.abs(north))<750) {
+        return Math.max(0,groundAt(beach.spot,east,north)-uniforms.tide.value);
+      }
+    }
+    return overview.altitude(x,z);
+  }
   function render(ms) {
     frame = 0;
     if (canvas.style.visibility === 'hidden' || !visible || document.hidden || !canvas.clientWidth) return;
     if (dirty || ms-previous >= 32) {
-      if (moving && previous && ms > previous) uniforms.clock.value += (ms-previous)/1000;
+      if (moving && previous && waterGroup.visible) uniforms.clock.value += Math.min(.12,(ms-previous)/1000);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
-      radius += (target-radius)*(reduce.matches ? 1 : 1-Math.exp(-15*dt));
-      if (Math.abs(target-radius)<.02) radius = target;
+      animate(ms,dt);
       previous = ms;
       dirty = false;
       const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -548,52 +606,92 @@ function oceanScene(T, canvas) {
       if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
         renderer.setSize(w*scale,h*scale,false);
       camera.aspect = w/h;
-      waterGroup.visible = !S.overview;
-      if (S.overview) {
-        overview.draw(w,h);
-        renderer.render(scene,camera);
-        return;
-      }
-      camera.near = .2;
-      camera.fov = 38 + 26*Math.max(0,1-camera.aspect);
+      const focus=overview.project(view);
+      const near = beach && (!regional || flight) ? 1-smoothstep(Math.max(view.r,Math.hypot(focus.x,focus.z)*2),510,1550) : 0;
+      overview.detail.value=near;
+      waterGroup.visible=near>0;
+      sky.visible=view.pitch<.75;
+      const az = view.yaw+bearing, lift=view.pitch, reach=view.r*Math.cos(lift);
+      camera.near = Math.max(.16,view.r*.001);
+      camera.fov = lerp(40,38+26*Math.max(0,1-camera.aspect),near);
       camera.updateProjectionMatrix();
-      const lift = Math.max(elevation,1.24*T.MathUtils.smoothstep(radius,78,175));
-      const reach = radius*Math.cos(lift);
-      camera.position.set(panX+reach*Math.sin(az),Math.max(radius*Math.sin(lift),1.6+uniforms.face.value*.65),panZ+reach*Math.cos(az)-29);
-      camera.lookAt(panX,0,panZ-29);
-      paddle();
+      const floor=floorAt(view.x,view.z);
+      const under=floorAt(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
+      const height=Math.max(floor+view.r*Math.sin(lift),under+2,1.6+uniforms.face.value*.65);
+      camera.position.set(focus.x+reach*Math.sin(az),height,focus.z+reach*Math.cos(az));
+      camera.lookAt(focus.x,floor,focus.z);
+      camera.updateMatrixWorld();
+      if (S.overview) overview.draw(w,h);
+      if (near>0) paddle();
       renderer.render(scene,camera);
     }
-    if (moving || radius !== target) frame = requestAnimationFrame(render);
+    if ((moving && waterGroup.visible) || flight || view.r!==target) frame=requestAnimationFrame(render);
   }
   function invalidate() {
     dirty = true;
     if (!frame) frame = requestAnimationFrame(render);
   }
-  new ResizeObserver(invalidate).observe(canvas);
+  new ResizeObserver(()=>{
+    if (fitted && !flight) { view=aerial(); target=view.r; }
+    invalidate();
+  }).observe(canvas);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     previous = 0;
     invalidate();
   }).observe(canvas);
   document.addEventListener('visibilitychange',()=>{ previous = 0; invalidate(); });
-  const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
   function orbit(dx,dy) {
-    az += dx;
-    elevation = clamp(elevation+dy,.02,Math.PI/2-.001);
+    steer();
+    view.yaw+=dx;
+    view.pitch=clamp(view.pitch+dy,.025,Math.PI/2-.001);
     invalidate();
   }
-  function zoom(next) {
-    if (S.overview) { overview.zoom(next/target); return; }
-    if (next>192) { showRegion(); return; }
-    target = clamp(next,8,175);
+  function closest() {
+    let nearest, metres=Infinity;
+    for (const m of overview.locations) {
+      const d=Math.hypot(view.x-m.x,view.z-m.z);
+      if (d<metres) { nearest=m; metres=d; }
+    }
+    return {nearest,metres};
+  }
+  function follow() {
+    const {nearest,metres}=closest();
+    manual=true;
+    if (!S.overview && (target>1450 || Math.hypot(view.x-beach.x,view.z-beach.z)>740)) showRegion();
+    if (S.overview && target<1250 && metres<420) {
+      const h=at(nearest.spot.id);
+      if (h[0]!=null && h[1]!=null) selectBeach(nearest.spot.id);
+    }
+    manual=false;
+    if (S.overview) target=Math.max(target,700);
+  }
+  function zoom(factor,clientX,clientY) {
+    steer();
+    const before=target;
+    target=clamp(target*factor,S.overview ? 700 : 8,wide()*1.18);
+    if (clientX!=null && view.pitch>.35) {
+      // Intersect the pointer ray with the plane through the focus. Move
+      // the target in proportion to the zoom, keeping that point under it.
+      const rect=canvas.getBoundingClientRect(), f=Math.tan(camera.fov*Math.PI/360);
+      const u=(2*(clientX-rect.left)/rect.width-1)*f*camera.aspect;
+      const v=(1-2*(clientY-rect.top)/rect.height)*f;
+      const sin=Math.sin(view.pitch), cos=Math.cos(view.pitch);
+      const distance=(before-target)/Math.max(.25,sin-v*cos);
+      const c=Math.cos(view.yaw), s=Math.sin(view.yaw);
+      view.x=clamp(view.x+distance*(u*sin*c-v*s),-23000,26000);
+      view.z=clamp(view.z-distance*(u*sin*s+v*c),-21000,18000);
+    }
+    follow();
     invalidate();
   }
   function pan(dx,dy) {
-    if (S.overview) { overview.pan(dx,dy); return; }
-    const scale = 2*Math.tan(camera.fov*Math.PI/360)*radius/canvas.clientHeight, c = Math.cos(az), s = Math.sin(az);
-    panX = clamp(panX-scale*(c*dx+s*dy),-300,300);
-    panZ = clamp(panZ-scale*(c*dy-s*dx),-300,200);
+    steer();
+    const scale=2*Math.tan(camera.fov*Math.PI/360)*view.r/canvas.clientHeight;
+    const c=Math.cos(view.yaw), s=Math.sin(view.yaw);
+    view.x=clamp(view.x-scale*(c*dx+s*dy),-23000,26000);
+    view.z=clamp(view.z-scale*(c*dy-s*dx),-21000,18000);
+    follow();
     invalidate();
   }
   const pointers = new Map();
@@ -613,19 +711,25 @@ function oceanScene(T, canvas) {
     pointers.set(e.pointerId,e);
     if (pointers.size === 2) {
       const other = [...pointers.values()].find(p => p !== e);
-      zoom(target*Math.max(5,gap(last,other))/Math.max(5,gap(e,other)));
+      zoom(Math.max(5,gap(last,other))/Math.max(5,gap(e,other)),(last.clientX+other.clientX)/2,(last.clientY+other.clientY)/2);
+      if (gap(e,other)>28) {
+        const angle = p=>Math.atan2(p.clientY-other.clientY,p.clientX-other.clientX);
+        const turn = angle(e)-angle(last);
+        orbit(Math.atan2(Math.sin(turn),Math.cos(turn)),0);
+      }
       pan(dx/2,dy/2);
-    } else if (S.overview || e.shiftKey || e.buttons === 2) pan(dx,dy);
+    } else if (S.overview !== (e.shiftKey || e.buttons===2)) pan(dx,dy);
     else orbit(-dx*.005,dy*.005);
   };
   canvas.onpointerup = canvas.onlostpointercapture = e => pointers.delete(e.pointerId);
   canvas.oncontextmenu = e => e.preventDefault();
-  canvas.addEventListener('wheel',e => {
+  function wheel(e) {
     e.preventDefault();
     const delta = e.deltaY*(e.deltaMode === 1 ? 16 : 1);
-    zoom(target*Math.exp(clamp(delta*(e.ctrlKey ? .012 : .003),-.6,.6)));
+    zoom(Math.exp(clamp(delta*(e.ctrlKey ? .012 : .003),-.6,.6)),e.clientX,e.clientY);
     if (!e.ctrlKey && e.deltaX) orbit(-e.deltaX*.003,0);
-  },{passive:false});
+  }
+  for (const el of [canvas,$('markers')]) el.addEventListener('wheel',wheel,{passive:false});
   function playLabel() {
     $('play').classList.toggle('paused',!moving);
     $('play').setAttribute('aria-label',moving ? 'Pause waves' : 'Play waves');
@@ -643,23 +747,21 @@ function oceanScene(T, canvas) {
       e.preventDefault();
       if (!e.repeat) $('play').click();
     }
-    if (e.key === '+' || e.key === '=') zoom(target/1.3);
-    if (e.key === '-') zoom(target*1.3);
+    if (e.key === '+' || e.key === '=') zoom(1/1.3);
+    if (e.key === '-') zoom(1.3);
     const move = {w:[0,36],s:[0,-36],a:[36,0],d:[-36,0]}[e.key.toLowerCase()];
     if (move) pan(...move);
     const delta = {ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];
-    if (delta) { e.preventDefault(); if (S.overview) pan(-delta[0]*360,delta[1]*360); else orbit(...delta); }
+    if (delta) { e.preventDefault(); orbit(...delta); }
   };
   function home() {
-    const tonel = beach === 'tonel';
-    az = tonel ? -1.24 : -.31;
-    elevation = tonel ? .29 : .18;
-    panX = tonel ? 38 : 0;
-    panZ = tonel ? 21+(coast?.position.z || 0) : 0;
-    zoom(tonel ? 78 : 29);
+    const tonel=beach.spot.id==='tonel', x=tonel ? 38 : 0, z=tonel ? 21 : -coast.position.z;
+    const c=Math.cos(bearing), s=Math.sin(bearing);
+    travel({x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:tonel ? 78 : 29,
+            yaw:(tonel ? -1.24 : -.31)-bearing,pitch:tonel ? .29 : .18});
   }
   function resetCamera() {
-    if (S.overview) { overview.reset(); invalidate(); }
+    if (S.overview) { fitted=true; travel(aerial()); }
     else home();
   }
   canvas.ondblclick = e => { if (e.pointerType!=='touch') resetCamera(); };
@@ -678,35 +780,40 @@ function oceanScene(T, canvas) {
       tap = null;
     } else tap=e;
   });
-  let coast, beach, wasOverview = false;
   return (h, spot) => {
-    if (S.overview) {
-      if (!wasOverview) { overview.reset(); overview.anchor(null); }
-      wasOverview = true;
+    const changed=regional!==S.overview;
+    regional=S.overview;
+    if (regional) {
+      if (changed && !manual) resetCamera();
       invalidate();
       return;
     }
-    if (wasOverview || beach !== spot.id) {
-      wasOverview = false;
+    fitted=false;
+    const fresh=beach?.spot!==spot;
+    if (fresh) {
       if (coast) {
         waterGroup.remove(coast);
         coast.geometry.dispose();
         coast.material.dispose();
       }
-      beach = spot.id;
-
-      coast = headlands(T,spot,grain,uniforms.reef.value,uniforms.tide);
+      beach=overview.locations.find(m=>m.spot===spot);
+      bearing=spot.facing*Math.PI/180;
+      coast=headlands(T,spot,grain,uniforms.reef.value,uniforms.tide);
       waterGroup.add(coast);
-      home();
-      radius = target;
     }
     const period = h[5] || 8;
     uniforms.tide.value = day().sea[S.hour];
     const offset = offshoreDistance(spot,uniforms.tide.value,h[0]);
-    if (beach==='tonel') panZ += offset-coast.position.z;
+    if (!fresh && !changed && spot.id!=='tonel') {
+      const delta=offset-coast.position.z;
+      const focus=flight ? flight.to : view;
+      focus.x+=Math.sin(bearing)*delta;
+      focus.z-=Math.cos(bearing)*delta;
+    }
     uniforms.reef.value.y += offset-coast.position.z;
     coast.position.z = offset;
     overview.anchor(spot,offset);
+    if ((fresh || changed) && !manual) home();
     uniforms.face.value = h[0];
     uniforms.omega.value = 2*Math.PI/period;
     uniforms.k.value = waveNumber(period,h[0]);
