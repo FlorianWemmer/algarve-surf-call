@@ -91,8 +91,8 @@ def trains(cell, i, offshore, whole=True):
 
 
 def days_ahead(raw, t):
-    """How far ahead an hour is, counted from the moment the forecast was pulled. Past days replayed: 0."""
-    made = raw.get("fetched")
+    """How far ahead an hour is, counted from the moment its waves were pulled (an older copy is further away). Past days replayed: 0."""
+    made = (raw.get("stale") or {}).get("waves") or raw.get("fetched")
     return max(0.0, (datetime.fromisoformat(t) - datetime.fromisoformat(made)).total_seconds() / 86400) if made else 0.0
 
 

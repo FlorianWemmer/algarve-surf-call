@@ -58,7 +58,7 @@ def words(spot, w, rows, level):
     r = [x for _, x in w["rows"]]
     ws = sum(x["ws"] for x in r) / len(r)
     wind = sum(x["wind"] for x in r) / len(r)
-    sector = max({x["sector"] for x in r}, key=[x["sector"] for x in r].count)
+    sector = max((x["sector"] for x in r), key=[x["sector"] for x in r].count)                       # a tie goes to the earlier hour
     lee = sum(x["lee"] for x in r) * 2 > len(r)
     per = sum(x["period"] for x in r) / len(r)
     came = compass(math.degrees(math.atan2(sum(math.sin(math.radians(x["wdir"])) for x in r), sum(math.cos(math.radians(x["wdir"])) for x in r))) % 360)
@@ -208,7 +208,7 @@ def main(now=None, keep=False):
         picks["together"] = together(spots, rows, drive)
         mid = idx[f"{key}T12:00"]
         o = out["offshore"]["W3"]
-        lead = (d - now.date()).days
+        lead = max((d - now.date()).days, round(model.days_ahead(raw, f"{key}T12:00")) if d >= now.date() else 0)      # waves from an older copy: further ahead, less sure
         ev = [[hhmm(e[0] % 24), round(tide.table(e[1]), 1), e[2]] for e in out["tides"] if times[0] and int(e[0] // 24) == (d - date.fromisoformat(times[0][:10])).days]
         days.append({
             "d": key, "sun": [rise.strftime("%H:%M"), set_.strftime("%H:%M")], "light": light, "tides": ev,
