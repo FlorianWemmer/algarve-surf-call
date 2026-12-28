@@ -3,9 +3,19 @@
  "from": "15:00",
  "to": "15:30",
  "spot": "cabanas-velhas",
- "face_m": 0.55,
- "notes": "Small but going well, similar to Mareta that day.",
+ "face_m": 1.5,
+ "small_m": 0.6,
+ "shape": "open",
+ "lip": "soft",
+ "crowd": 12,
+ "source": "video",
+ "ratings": {
+  "advanced": 4,
+  "beginner": 2.5,
+  "expert": 3
+ },
+ "notes": "Clean, long open shoulders both ways, soft lip. Measured on an 83 second video: biggest waves about 1.5 m, ridden ones 1.2 to 1.4 m, smaller ones around 0.6 m in between. Good for advanced; for beginners only the small ones inside. Stars and crowd (at least 12) read off the video. First noted by eye as 0.55 m, small but going well.",
+ "by": "Florian",
  "predicted_m": null,
- "model_m": 0.91,
- "by": "Florian"
+ "model_m": 0.94
 }

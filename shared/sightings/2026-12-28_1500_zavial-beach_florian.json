@@ -3,10 +3,13 @@
  "from": "15:00",
  "to": "15:30",
  "spot": "zavial-beach",
- "face_m": 2.75,
- "notes": "Definitely overhead in the main sets, 2.5 to 3 m, larger sets barrelling. Smaller insides, a lot of white water, intense. Mostly closing out, a few open sections. Experts were out.",
- "predicted_m": null,
- "model_m": 1.71,
+ "face_m": 2.9,
+ "small_m": 2.0,
+ "shape": "mixed",
+ "lip": "barrelling",
+ "source": "video",
+ "notes": "Definitely overhead in the main sets, larger sets barrelling, a lot of white water, intense. Mostly closing out, a few open sections. Experts were out. Measured on three videos of 14:58 to 15:01: main set 2.9 m with a surfer for scale, another about a fifth bigger, waves in between 1.9 to 2.2 m. The lip throws, spray blown back, the wall closes within a few seconds. First noted by eye as 2.75 m.",
  "by": "Florian",
- "shape": "mixed"
+ "predicted_m": null,
+ "model_m": 1.85
 }
