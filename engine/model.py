@@ -26,7 +26,6 @@ ROOT = Path(__file__).resolve().parent.parent
 LEVELS = ("beginner", "advanced", "expert")
 FACE = 1.0                       # sizes are set waves (1.27 x the average large wave) as surfers call them (0.8 of trough to crest)
 G = 9.81
-WRAP_PERIOD = [(6, .7), (9, .85), (12, 1.0), (18, 1.05)]                  # local rule: short swell hardly gets round
 BUOY = {"ncep_gfswave016": 1.05}                  # measured / modelled at the Sines buoys, five winters (research/buoy_validation.md)
 MIX = {"meteofrance_wave": 3, "ecmwf_wam": 2, "ncep_gfswave016": 1}       # height off the coast is this weighted mean; EWAM and GWAM did not help off Sines
 GROW = [(3, 1.0), (7, 1.05)]                      # by days ahead: in winter the models run low the further out they look
@@ -219,7 +218,7 @@ def wrap(spot, direction, period):
     """
     north = direction % 360
     k = lerp(north if north > 180 else north + 360, spot["wrap"]) * spot.get("wrap_scale", 1)      # 5 deg lies beyond 345, not before 230
-    return min(1.0, k * lerp(period, WRAP_PERIOD))
+    return min(1.0, k)
 
 
 def seafloor(spot, direction, period):

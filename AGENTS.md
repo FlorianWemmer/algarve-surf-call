@@ -58,6 +58,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `engine/geometry.py` | swell shares from the real coastline; run it after moving a spot or changing `facing` |
 | `data/geo/sandbanks.json` | where the banks and rips were on 26 Dec 2026, per beach, with how sure we are |
 | `engine/character.py` | lip, power and open face in words. The lip is firm only from 2 m (likely throws); below that it is a guess. `engine/character_check.py` tests it |
+| `engine/paddle.py`, `data/geo/channels.json` | the way to the line-up per beach, from satellite pictures and local knowledge. No line where it is not clear; never call one safe |
 | `engine/sets.py` | how often main sets come, how big and frequent the waves in between are; tested on 12 buoys (`research/sets.md`) |
 | `engine/check_engine.py` | 36 self-tests in 2 seconds: run it after every change to the engine |
 | `engine/crowd.py` | surfers to expect at each beach and hour. Learns from `research/crowd_counts*.csv` and from `crowd` in the diary: `python3 engine/crowd.py fit` |

@@ -3,7 +3,7 @@ import json, math, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import character, crowd, journal, learn, model, sets, share, tide, trip
+import character, crowd, journal, learn, model, paddle, sets, share, tide, trip
 from basemap import project
 from geometry import xy
 
@@ -242,6 +242,14 @@ def main(now=None, keep=False):
             return None
         n = lambda v, d: None if v is None else round(v, d)
         return [n(x["set_every"], 1), n(x["set_every_range"][0], 1), n(x["set_every_range"][1], 1), n(x["set_waves"], 1), n(x["small_face"], 1), n(x["small_every"], 0), n(x["biggest"], 1), RHYTHM.index(x["word"])]
+    def way_out(s, key, best):                                  # the way to the line-up in the middle of the best hours: only a line where satellite pictures and people agree
+        w = best.get("advanced", {}).get(s["id"]) or best.get("expert", {}).get(s["id"])
+        h = (w[0] + w[1] - 1) // 2 if w else 12
+        i = idx[f"{key}T{h:02d}:00"]
+        r, o = out["hours"][s["id"]][i], out["offshore"]["W3" if s["region"] == "west" else "SW"][i]
+        x = None if r["gone"] else paddle.route(s["id"], r, times[i], out["sea"][i], o["dir"], limits=s["max_face"])
+        return x and {"h": h, "ok": x["ok"], "sure": x["confidence"], "text": x["text"], "beginner": x["beginner"]["text"], "stay": x["beginner"]["stay"],
+                      **({k: x[k] for k in ("line", "exit", "exit_text", "why", "warn", "levels", "type", "seen_on", "metres")} if x["ok"] else {})}
     dates = sorted({t[:10] for t in times})
     first, last = date.fromisoformat(dates[1]), date.fromisoformat(dates[-1])         # the first day is only run-up
     stale = raw.get("stale") or {}
@@ -301,6 +309,7 @@ def main(now=None, keep=False):
             "conf": "low" if any(r["gone"] for part in rows.values() for _, r in part) else confidence(lead, o[mid]["spread"]), "spread": round(o[mid]["spread"], 2), "within": round(model.size_range(lead, o[mid]["spread"]) or 0, 2) or None,
             "picks": picks, "best": best, "crowd": {s["id"]: [people(s["id"], key, h) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             "feel": {s["id"]: [feel(s, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
+            "paddle": {s["id"]: way_out(s, key, best) for s in spots if s["id"] in paddle.data()} if 0 <= (d - now.date()).days < 4 else None,
             "rhythm": {s["id"]: [rhythm(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             "h": {s["id"]: [[None if "wave" in r["gone"] else round(r["face"], 2), *([None] * 3 if "wind" in r["gone"] else [round(r["wind"]), round(r["gust"]), round(r["wdir"])]), {"onshore": "n", "cross": "c", "offshore": "x"}[r["sector"]], round(r["period"], 1),
                              *(r["fit"][lv] for lv in model.LEVELS), round(r["shape"], 2)] for r in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots},
@@ -386,6 +395,9 @@ def show(data, day=None):
         for n, s in enumerate(p["spots"]):
             a, b, sc, f, txt = D["best"][lv][s]
             print(f"\n{lv.upper() if n == 0 else '   or':9} {name[s]['name']} {a:02d}-{b:02d}h  {sc}/10  {f:.1f} m, likely {f * model.AT_BEACH[0]:.1f} to {f * model.AT_BEACH[1]:.1f}  ({name[s]['drive']} min)\n          {txt}{company(s, a, b)}{waits(s, a, b)}")
+            way = (D.get("paddle") or {}).get(s)
+            if way and lv != "beginner":
+                print("          " + " ".join([way["text"], *(way.get("warn") or [])[:2]]) + (f" ({way['sure']:.0%} sure this is the easiest way out)" if way["ok"] else ""))
             if s in p.get("odds", {}):
                 print(f"          {chances(p['odds'][s])}")
         if p["spots"] and "works" in p:
