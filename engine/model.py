@@ -13,10 +13,12 @@ Steps, per spot and hour
  6 tide    where we are between low and high, against what the spot likes
  7 shape   the chance that the whole beach closes out: size against what the banks hold, and tide
  8 fit     size x wind x tide x period x shape x spot quality, per surfing level, 0-10
+ 9 sure    the same session a hundred times with the misses we usually make: how often it is good, how often wasted
 """
 import json, math, os, statistics as st
 from datetime import datetime, timedelta
 from pathlib import Path
+from statistics import NormalDist
 
 import tide, trip
 
@@ -383,6 +385,45 @@ def fit(spot, level, face, period, wind, tide_frac, bias=0.0, rising=True, closi
     t *= 1 if rising else spot.get("falling", 1)                   # some beaches are clearly better on the way in
     s = 10 * q * size * wind ** (0.8 if level == "beginner" else 1.0) * t * lerp(period, PERIOD[level])
     return round(max(0.0, min(10.0, s + bias * min(1, s / 2.5))), 1)      # what we learned fades in, so a hopeless hour stays hopeless
+
+
+# ---------- 9 how sure ----------
+GOOD, WASTED = 6, 3                                              # scores: a good session, and one not worth the drive
+MISS_DAY, MISS_BEACH = .20, {"west": .15, "sagres": .30, "south": .30}      # usual miss in set size, as a share: new every day, and belonging to a beach nobody checked
+MISS_WIND, MISS_START, MISS_TURN = 5, 1.2, 20                    # usual miss in wind: km/h, hours early or late, degrees
+_z = NormalDist().inv_cdf
+DRAWS = [[_z((i + .5) / 100)] + [_z((i + .5) * a % 1) for a in (.8192, .6711, .5497)] for i in range(100)]      # evenly spread, the same for every beach and every run
+
+
+def session(spot, level, hours, a, b, size=1.0, wind=0.0, late=0.0, turn=0.0, bias=0.0, hold=1.0):
+    """Mean score of the hours a to b (indices), had the size been that many times bigger and the wind stronger, later or turned."""
+    tot = 0.0
+    for i in range(a, b):
+        r = hours[i]
+        x = max(0.0, min(len(hours) - 1.001, i - late))
+        p, q, f = hours[int(x)], hours[int(x) + 1], x % 1
+        speed, gust = (max(0.0, p[k] * (1 - f) + q[k] * f + wind * w) for k, w in (("wind", 1), ("gust", 1.3)))
+        ws = wind_score(speed, max(speed, gust), (p["wdir"] + angdiff(q["wdir"], p["wdir"]) * f + turn) % 360, spot)[0]
+        face = r["face"] * size
+        tot += fit(spot, level, face, r["period"], ws, r["tide"], bias, r["trend"] > 0, shape(spot, {"face": face, "tide": r["tide"]}, hold))
+    return tot / (b - a)
+
+
+def odds(spot, level, hours, a, b, lead=0.0, looks=0, **known):
+    """[share of good sessions, share of wasted ones, average score] over a hundred versions of the day.
+
+    looks: how often we have seen this beach ourselves. That narrows the part of the miss that belongs to the beach.
+    """
+    sd = math.sqrt(MISS_DAY ** 2 + (lerp(lead, RANGE) / 1.28) ** 2 + MISS_BEACH[spot["region"]] ** 2 / (1 + 2 * looks))
+    got = [session(spot, level, hours, a, b, math.exp(sd * s), MISS_WIND * w, MISS_START * l, MISS_TURN * t, **known) for s, w, l, t in DRAWS]
+    return [round(sum(x >= GOOD for x in got) / len(got), 2), round(sum(x < WASTED for x in got) / len(got), 2), round(sum(got) / len(got), 1)]
+
+
+def works(spot, level, hours, a, b, **known):
+    """(smallest, biggest) set waves in metres with which these hours are still worth it, everything else as forecast."""
+    face = sum(hours[i]["face"] for i in range(a, b)) / (b - a)
+    ok = [m for m in (math.exp(.04 * k) for k in range(-35, 36)) if session(spot, level, hours, a, b, m, **known) >= WASTED]
+    return (round(face * ok[0], 1), round(face * ok[-1], 1)) if ok else None
 
 
 # ---------- everything ----------
