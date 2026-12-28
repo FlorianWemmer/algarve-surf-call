@@ -261,28 +261,66 @@ function makeRider(T,scene,sea) {
       }`,
     fragmentShader:'varying vec3 tint; void main(){ gl_FragColor=vec4(tint,1.); }'
   });
-  const model = new T.InstancedMesh(new T.SphereGeometry(1,12,8),material,52);
-  model.frustumCulled = false;
+  const model = new T.Group();
   scene.add(model);
+  function batch(geometry,capacity) {
+    const mesh = new T.InstancedMesh(geometry,material,capacity);
+    mesh.frustumCulled = false;
+    model.add(mesh);
+    return mesh;
+  }
+  const rounded = batch(new T.SphereGeometry(1,10,7),56);
+  // Shared tapered section, from wrist to upper arm or ankle to calf.
+  const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
+  const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),9);
+  // Cross-sections from squash tail to lifted nose, metres.
+  const deck = [[-.96,.003,.002,.04],[-.93,.13,.012,.036],[-.81,.172,.021,.022],
+    [-.58,.209,.027,.009],[-.22,.249,.032,0],[.06,.254,.032,0],[.38,.231,.029,.007],
+    [.62,.177,.024,.023],[.82,.096,.017,.052],[.94,.028,.009,.087],[.97,.001,.002,.103]];
+  const vertices = [], indices = [];
+  for (const [z,w,h,lift] of deck) {
+    const start = vertices.length/3;
+    for (let j=0;j<16;j++) {
+      const a = j*Math.PI/8, y = Math.sin(a);
+      vertices.push(w*Math.cos(a),lift+h*Math.sign(y)*Math.sqrt(Math.abs(y)),z);
+      if (start) {
+        const i=start+j, k=start+(j+1)%16;
+        indices.push(i-16,k-16,i,i,k-16,k);
+      }
+    }
+  }
+  const shape = new T.BufferGeometry();
+  shape.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  shape.setIndex(indices);
+  shape.computeVertexNormals();
+  const board = batch(shape,1);
   const bone = new T.Object3D(), vertical = new T.Vector3(0,1,0);
-  const suit = new T.Color(.07,.09,.11), skin = new T.Color(.78,.5,.33);
-  const board = new T.Color(1,.85,.35), vest = new T.Color(.95,.29,.09);
+  const suit = new T.Color(.045,.065,.085), skin = new T.Color(.81,.53,.34);
+  const rail = new T.Color(.97,.82,.34), vest = new T.Color(.86,.24,.085);
   const point = (x,y,z) => new T.Vector3(x,y,z);
   const fall = new T.Matrix4(), pivot = new T.Matrix4(), foam = new T.Color(1.56,1.7,1.8);
-  let count, falling;
-  function part(p,r,h,w,color=suit) {
+  let falling;
+  function part(p,r,h,w,color=suit,mesh=rounded) {
     bone.position.copy(p);
     bone.scale.set(r,h,w);
     bone.updateMatrix();
     if (falling) bone.matrix.premultiply(fall);
-    model.setMatrixAt(count,bone.matrix);
-    model.setColorAt(count++,color);
+    mesh.setMatrixAt(mesh.count,bone.matrix);
+    mesh.setColorAt(mesh.count++,color);
     bone.quaternion.identity();
   }
-  function limb(a,b,r,color=suit,width=r) {
-    const axis = b.clone().sub(a), length = axis.length();
+  function limb(a,b,r) {
+    const axis = a.clone().sub(b), length = axis.length();
     bone.quaternion.setFromUnitVectors(vertical,axis.normalize());
-    part(a.clone().lerp(b,.5),width,length*.5+r*.45,r,color);
+    part(a.clone().lerp(b,.5),r,length*.5,r,suit,muscle);
+  }
+  function joint(a,b,pole,length,reference) {
+    const axis = b.clone().sub(a), reach = Math.min(1.99*length,axis.length());
+    axis.normalize();
+    b.copy(a).addScaledVector(axis,reach);
+    pole.applyQuaternion(bone.quaternion.setFromUnitVectors(reference,axis)).normalize();
+    bone.quaternion.identity();
+    return a.clone().lerp(b,.5).addScaledVector(pole,Math.sqrt(length*length-.25*reach*reach));
   }
   const {smoothstep:smooth,lerp,clamp} = T.MathUtils;
   const tau = 2*Math.PI;
@@ -333,10 +371,7 @@ function makeRider(T,scene,sea) {
     const grip = out*smooth(dt,-1.1,-.72)*(1-smooth(dt,.55,1.05));
     const tuck = out*smooth(dt,-.72,-.12)*(1-smooth(dt,.1,.8));
     dive.set(tuck,grip*.45*(smooth(dt,-.42,.04)+smooth(dt,.02,.42)-1));
-    const drop = 1-smooth(t,ride-.48,ride+.3);
-    const push = smooth(t,0,.72)*drop, stand = smooth(t,.62,1.2)*drop;
-    const plant = smooth(t,-.2,0)*drop;
-    count = 0;
+    for (const mesh of model.children) mesh.count=0;
     // Alternate an example wipeout with a clean ride in larger or closing surf.
     // This is animation timing, never a probability of falling.
     const set = Math.floor(sea.clock.value/cycle);
@@ -351,10 +386,24 @@ function makeRider(T,scene,sea) {
     const wipe = (rideFace>=1.5 || (rideFace>=.8 && sea.closing.value>=.6)) && set%2===1;
     const age = t-Math.min(.94,ride*.45);
     const flight = wipe ? Math.max(0,age) : 0;
+    const drop = (1-smooth(t,ride-.48,ride+.3))*(1-smooth(flight,.45,.94));
+    const push = smooth(t,0,.72)*drop, stand = smooth(t,.62,1.2)*drop;
+    const plant = smooth(t,-.2,0)*drop;
     const impact = smooth(flight,.56,.87), recovery = smooth(flight,1.18,2.55);
     const separation = smooth(flight,0,.68)*(1-recovery);
-    bone.rotation.x = separation*.31;
-    part(point(0,.035,-.22*separation),.285,.06,1.06,board);
+    const boardScale = easy ? 1.15 : 1;
+    const tilt = separation*.31, shift = point(0,.031,-.22*separation);
+    bone.rotation.x = tilt;
+    part(shift,boardScale,1,boardScale,rail,board);
+    function hardware(x,y,z,w,h,l,color=suit) {
+      bone.rotation.x = tilt;
+      const p = point(x*boardScale,y,z*boardScale).applyQuaternion(bone.quaternion).add(shift);
+      part(p,w*boardScale,h,l*boardScale,color);
+    }
+    hardware(0,.036,-.63,.16,.013,.26);
+    hardware(0,.033,.1,.006,.002,.37);
+    hardware(0,-.051,-.8,.007,.072,.077);
+    for (const side of [-1,1]) hardware(.127*side,-.057,-.645,.007,.064,.07);
     falling = flight>0 && recovery<1;
     if (falling) {
       const launch = Math.min(3.4,1.85+.55*rideFace);
@@ -364,39 +413,53 @@ function makeRider(T,scene,sea) {
       fall.setPosition(-.91*separation,.55+lift,1.33*separation);
       fall.multiply(pivot.makeTranslation(0,-.55,0));
     }
-    const hip = point(0,.17+.12*push+.33*stand+.1*grip,-.22+.14*stand);
-    const neck = point(.08*stand,.36+.34*push+.41*stand+.2*grip-.24*tuck,.36-.29*stand);
-    limb(hip,neck,.14,vest,.2);
-    part(hip,.17,.115,.15);
-    part(neck.clone().add(point(0,.12,.08)),.104,.135,.112,skin);
-    part(neck.clone().add(point(0,.19,.046)),.11,.092,.116);
+    // Sink into the rail, shift weight forward and look down the line.
+    const load = skill*open*stand, pump = load*Math.sin(4*t);
+    const hip = point(-.055*load,.18+.13*push+.39*stand+.09*grip-.075*load+.045*pump,
+                      -.22+.16*stand+.075*load);
+    const neck = point(-.17*load,.365+.315*push+.53*stand+.19*grip-.24*tuck-.14*load+.065*pump,
+                       .345-.17*stand+.025*pump);
+    const spine = neck.clone().sub(hip), length = spine.length();
+    spine.normalize();
+    const twist = .92*stand;
+    const across = point(Math.cos(twist),0,Math.sin(twist));
+    across.addScaledVector(spine,-across.dot(spine)).normalize();
+    const front = across.clone().cross(spine);
+    bone.quaternion.setFromRotationMatrix(pivot.makeBasis(across,spine,front));
+    part(hip.clone().lerp(neck,.47),.185,.48*length,.109,vest,muscle);
+    bone.quaternion.setFromRotationMatrix(pivot);
+    part(hip,.156,.126,.114);
+    const gaze = point(-.65*load,0,1).normalize();
+    const head = neck.clone().addScaledVector(gaze,.056).add(point(0,.13,-.03*stand));
+    part(neck,.074,.085,.073,skin);
+    part(head,.085,.113,.098,skin);
+    part(head.clone().addScaledVector(gaze,.094),.021,.026,.018,skin);
+    part(head.clone().addScaledVector(gaze,-.022).add(point(0,.055,0)),.093,.086,.105);
     for (const side of [-1,1]) {
-      const knee = point(.11*side,.16,-.62).lerp(point(.21,.33,.34*side),stand);
-      const foot = point(.11*side,.15,-1.03).lerp(point(0,.117,.36*side-.07),stand);
-      if (side===1) {
-        knee.lerp(point(.11,.36,-.45),grip);
-        foot.lerp(point(.08,.12,-.78),grip);
-      }
-      limb(hip.clone().add(point(side*.09,0,0)),knee,.094);
-      limb(knee,foot,.068);
-      part(foot,.065,.05,.116);
-      // Opposite arms, submerged pull on 20–70% of each stroke.
-      const u = ((stroke/(2*Math.PI)+(side>0?.5:0))%1+1)%1;
-      const theta = Math.PI*(u-.2);
-      const shoulder = neck.clone().add(point(.165*side,-.055,-.035));
-      const hand = shoulder.clone().add(point(.16*side,-.21-.32*Math.sin(2*theta),.55*Math.cos(2*theta)));
+      const socket = hip.clone().addScaledVector(across,.088*side);
+      const foot = point(.094*side,.147,-1.07).lerp(point(.022*side,.114,.317*side-.081),stand);
+      if (side===1) foot.lerp(point(.08,.115,-.78),grip);
+      const bend = .9-(.8+.31*side)*stand;
+      const knee = joint(socket,foot,point(-.1-stand,bend,-bend),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
+      limb(socket,knee,.094);
+      limb(knee,foot,.063);
+      part(knee,.066,.067,.066);
+      bone.rotation.y = (side>0 ? -1.1 : -1.45)*stand;
+      part(foot,.05,.041,.124,skin);
+      const u = ((stroke/tau+(side>0?.5:0))%1+1)%1;
+      const theta = tau*(u-.2);
+      const shoulder = neck.clone().addScaledVector(across,.17*side).addScaledVector(spine,-.069);
+      part(shoulder,.083,.083,.084);
+      const hand = shoulder.clone().add(point(.2*side,-.21-.32*Math.sin(theta),.55*Math.cos(theta)));
       hand.lerp(point(.23*side,.095,.25),plant);
       hand.lerp(point(.25*side,.09,.38),grip);
-      hand.lerp(neck.clone().add(point(.54*side,-.1+.06*side,.4*side)),stand);
-      const arm = hand.clone().sub(shoulder), length = Math.min(.667,arm.length());
-      arm.normalize();
-      hand.copy(shoulder).addScaledVector(arm,length);
-      const bend = point(side,.7-1.5*stand,-.15);
-      bend.addScaledVector(arm,-arm.dot(bend)).normalize();
-      const elbow = shoulder.clone().lerp(hand,.5).addScaledVector(bend,Math.sqrt(.335**2-(length/2)**2));
-      limb(shoulder,elbow,.06);
-      limb(elbow,hand,.047);
-      part(hand,.04,.033,.085,skin);
+      hand.lerp(shoulder.clone().add(point(.32*side-.14*load,-.22+.14*side+.05*pump,.39*side)),stand);
+      const elbow = joint(shoulder,hand,point(0,.7-1.65*stand,-.44),.33,point(side,0,0));
+      limb(shoulder,elbow,.057);
+      limb(elbow,hand,.044);
+      part(elbow,.046,.045,.046);
+      bone.quaternion.setFromUnitVectors(vertical,hand.clone().sub(elbow).normalize());
+      part(hand,.041,.083,.027,skin);
     }
     falling = false;
     const splash = flight-.65;
@@ -407,9 +470,10 @@ function makeRider(T,scene,sea) {
         if (y>0) part(point(-.9+r*Math.sin(angle),y,1.3+r*Math.cos(angle)),.025,.04,.025,foam);
       }
     }
-    model.count=count;
-    model.instanceMatrix.needsUpdate=true;
-    model.instanceColor.needsUpdate=true;
+    for (const mesh of model.children) {
+      mesh.instanceMatrix.needsUpdate=true;
+      mesh.instanceColor.needsUpdate=true;
+    }
   };
 }
 
