@@ -12,7 +12,7 @@ import math
 START, STEEP = -1.60, 2.82          # chance = s(START + STEEP x ln(face in m)): even odds at 1.8 m. Fitted by character_check.py
 POWERS, WALLS = ("gentle", "solid", "punchy", "heavy"), ("long walls", "short shoulders", "close-out")
 POWER = (15, 30, 55)                # waist to chest high is 15 to 20, head high about 40 (AGENTS.md)
-# Beach-days with a judged lip, photos and dated texts. Under 3 the phrase says "estimate".
+# Beach-days with a judged lip, photos and dated texts.
 SEEN = {"zavial-beach": 21, "beliche": 19, "tonel": 17, "cordoama": 14, "cabanas-velhas": 10, "porto-de-mos": 7, "barranco": 6, "ingrina": 6, "mareta": 5, "burgau": 4,
         "castelejo": 4, "praia-da-rocha": 4, "zavial-point": 3, "meia-praia": 3, "luz-beach": 2, "arrifana": 2, "bordeira": 2, "martinhal": 2, "vau": 2, "amado": 1, "vale-figueira": 1}
 WALL_AT_LOW = ("zavial-beach", "amado", "arrifana", "praia-da-rocha")       # one unbroken line at low tide from space on 26 Dec 2026. Look again after the next storm
@@ -24,8 +24,9 @@ def throws(face):
 
 
 def lip_word(face):
-    """Out of ten days like this, how many threw: under 1.2 m 3, up to 2 m 4, from 2 m all ten."""
-    return "soft lip" if face < 1.2 else "lip may throw" if face < 2 else "lip likely throws"
+    """Firm only from 2 m: there it threw on 19 of 19 judged days. Below that nobody can tell: trained without the oldest texts the rule
+    was right on 18 of 35 later days, no better than always saying soft, and 17 of 27 dated texts under 1.2 m say it threw."""
+    return "lip mostly soft" if face < 1.2 else "lip may throw" if face < 2 else "lip likely throws"
 
 
 def describe(spot, face, period, tide, closing=0.0):
@@ -33,7 +34,6 @@ def describe(spot, face, period, tide, closing=0.0):
     open_ = None if not spot.get("closes") else "long walls" if closing < .15 else "short shoulders" if closing < .6 else "close-out"
     out = {"throws": round(throws(face), 2), "lip": lip_word(face), "power": POWERS[sum(face * face * period >= c for c in POWER)],
            "open_face": open_, "wall": spot["id"] in WALL_AT_LOW and tide < .25 and face >= .8, "known": SEEN.get(spot["id"], 0), "phrase": None}
-    if face >= .4:                                                 # where nobody judged the lip on three days, the phrase says that it is an estimate
-        lip = out["lip"] + ("" if out["known"] >= 3 else " (estimate)")
-        out["phrase"] = ", ".join(x for x in (out["power"], lip, "may close out at low tide" if out["wall"] else open_) if x)
+    if face >= .4:
+        out["phrase"] = ", ".join(x for x in (out["power"], out["lip"], "may close out at low tide" if out["wall"] else open_) if x)
     return out

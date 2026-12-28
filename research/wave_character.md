@@ -1,3 +1,5 @@
+> **Correction, 28 Dec 2026, 23:15.** The 27 of 35 below depends on texts from before October 2021. With photos and surely dated new texts only it is 18 of 35, the same as always saying "soft". Beaches add nothing either (761 text reports tried). Only "from 2 m the lip likely throws" stands: 19 of 19 days.
+
 # Does the lip throw? Second version
 
 *28 Dec 2026. 91 beach-days judged from guides' photos, 39 more from dated texts, replayed with the current engine. Test: `python3 engine/character_check.py`.*
