@@ -10,8 +10,8 @@
 
 - Cabanas Velhas: -37%
 - Mareta: -34%
-- Zavial: +30%
+- Zavial: +29%
 - Beliche: +29%
-- Martinhal: -29%
-- Zavial point: +23%
-- Tonel: -4%
+- Martinhal: -28%
+- Zavial point: +22%
+- Tonel: -3%
