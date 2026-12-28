@@ -3,13 +3,14 @@
  "from": "16:00",
  "to": "17:30",
  "spot": "beliche",
- "face_m": 1.75,
+ "face_m": 1.5,
+ "approx": true,
  "ratings": {
   "advanced": 3.5
  },
  "surfed": true,
- "notes": "Our choice at sunset, high tide. Head high (1.5 to 2 m), good power, glassy, hardly any wind, medium crowd. A lot of backwash at high tide.",
+ "notes": "Our choice at sunset, high tide. Around head high, good power, glassy, hardly any wind, medium crowd. A lot of backwash at high tide. Size corrected on 28 Dec: first noted as 1.75 m, on second thought maybe only 1.5.",
+ "by": "Florian",
  "predicted_m": null,
- "model_m": 1.37,
- "by": "Florian"
+ "model_m": 1.24
 }

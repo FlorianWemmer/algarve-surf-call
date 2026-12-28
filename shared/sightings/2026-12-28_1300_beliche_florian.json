@@ -3,13 +3,13 @@
  "from": "13:00",
  "to": "13:30",
  "spot": "beliche",
- "face_m": 1.6,
+ "face_m": 1.5,
  "approx": true,
  "ratings": {
   "advanced": 3
  },
- "notes": "Similar to the 27th, slightly smaller. Very crowded.",
+ "notes": "Similar to the 27th, slightly smaller. Very crowded. Size corrected on 28 Dec: first noted as 1.6 m, maybe only 1.5.",
+ "by": "Florian",
  "predicted_m": null,
- "model_m": 1.4,
- "by": "Florian"
+ "model_m": 1.18
 }

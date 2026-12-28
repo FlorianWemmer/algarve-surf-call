@@ -1,5 +1,5 @@
 {
- "made": "2026-12-28T22:29",
+ "made": "2026-12-28T22:31",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -81,7 +81,7 @@
     9,
     13,
     6.7,
-    0.55,
+    0.54,
     "Knee to waist, clean, hardly any wind. Low tide around 12:00. Too windy after 13:00."
    ]
   ],
@@ -98,9 +98,9 @@
     "beliche",
     8,
     11,
-    4.7,
-    1.16,
-    "Chest high, clean, light E offshore. Mid tide, dropping. Too low after 11:00."
+    3.8,
+    1.06,
+    "Chest high, clean, light E offshore. Mid tide, dropping."
    ],
    [
     "zavial-beach",
@@ -117,7 +117,7 @@
     9,
     14,
     8.1,
-    2.75,
+    2.74,
     "Well overhead, clean, sheltered from the E wind. Low tide around 12:00. Too full before 09:00."
    ],
    [
@@ -125,15 +125,15 @@
     15,
     17,
     8.0,
-    2.43,
+    2.42,
     "Overhead, clean, light E offshore. Mid tide, rising. Too low before 15:00."
    ],
    [
     "tonel",
     9,
     14,
-    7.5,
-    2.13,
+    7.6,
+    2.14,
     "Overhead, clean, light E offshore. Low tide around 12:00. Too full before 09:00."
    ]
   ]

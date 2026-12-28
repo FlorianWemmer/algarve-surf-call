@@ -20,12 +20,12 @@ Tide: high 05:10 (3.4 m), low 11:35 (0.7 m), high 17:45 (3.0 m), low 23:45 (1.0 
 ## What we saw
 
 - **Mareta** 11:00–11:30: 0.6 m seen, 0.8 m by the model afterwards; 4/5 beginner. Small but going well. Like the 27th with a few larger waves. Good for beginners, crowded.
-- **Beliche** 13:00–13:30: 1.6 m seen, 1.2 m by the model afterwards (estimated); 3/5 advanced. Similar to the 27th, slightly smaller. Very crowded.
+- **Beliche** 13:00–13:30: 1.5 m seen, 1.2 m by the model afterwards (estimated); 3/5 advanced. Similar to the 27th, slightly smaller. Very crowded. Size corrected on 28 Dec: first noted as 1.6 m, maybe only 1.5.
 - **Tonel** 13:30–14:00: 2.3 m seen, 2.9 m by the model afterwards (estimated); some close-outs, 1.5/5 advanced. Smaller than the 27th but still too powerful for us: current and many closeouts. Almost no wind, clean.
 - **Cabanas Velhas** 15:00–15:30: 0.6 m seen, 1.0 m by the model afterwards. Small but going well, similar to Mareta that day.
 - **Zavial** 15:00–15:30: 2.8 m seen, 1.9 m by the model afterwards; some close-outs. Definitely overhead in the main sets, 2.5 to 3 m, larger sets barrelling. Smaller insides, a lot of white water, intense. Mostly closing out, a few open sections. Experts were out.
 - **Telheiro** 15:30–16:00: size not noted. Too big, a lot of swell and current. Clean, not throwing. Not for us yet while we build paddle fitness, but a good option in general. Time not given, placed mid-afternoon.
-- **Beliche** 16:00–17:30, surfed: 1.6 m seen, 1.1 m by the model afterwards (estimated). Our choice at sunset. Slightly smaller than the 27th, clean, very crowded. Breaks close to the shore at high tide with backwash, and waves run onto the stones at the end.
+- **Beliche** 16:00–17:30, surfed: 1.5 m seen, 1.1 m by the model afterwards (estimated). Our choice at sunset. Slightly smaller than the 27th, clean, very crowded. Breaks close to the shore at high tide with backwash, and waves run onto the stones at the end. Size corrected on 28 Dec: first noted as 1.55 m, maybe only 1.5.
 
 ## What the webcams showed
 

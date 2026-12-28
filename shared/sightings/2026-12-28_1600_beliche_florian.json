@@ -3,11 +3,11 @@
  "from": "16:00",
  "to": "17:30",
  "spot": "beliche",
- "face_m": 1.55,
+ "face_m": 1.5,
  "approx": true,
  "surfed": true,
- "notes": "Our choice at sunset. Slightly smaller than the 27th, clean, very crowded. Breaks close to the shore at high tide with backwash, and waves run onto the stones at the end.",
+ "notes": "Our choice at sunset. Slightly smaller than the 27th, clean, very crowded. Breaks close to the shore at high tide with backwash, and waves run onto the stones at the end. Size corrected on 28 Dec: first noted as 1.55 m, maybe only 1.5.",
+ "by": "Florian",
  "predicted_m": null,
- "model_m": 1.32,
- "by": "Florian"
+ "model_m": 1.11
 }
