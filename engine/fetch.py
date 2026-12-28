@@ -58,6 +58,20 @@ def points(d):
     return ",".join(str(a) for a, _ in d.values()), ",".join(str(b) for _, b in d.values())
 
 
+def shared_hours(d):
+    """Cut waves, sea and wind to the hours all of them have: the model reads them by position, and an older copy starts on another day."""
+    feeds = [*d["waves"].values(), *d["sea"].values(), *d["wind"].values()]
+    if len({tuple(f["time"]) for f in feeds}) == 1:
+        return d
+    common = set.intersection(*(set(f["time"]) for f in feeds))
+    if len(common) < 24:
+        raise Offline("The last good copy is too old to be used together with the fresh data.")
+    for f in feeds:
+        n, at = len(f["time"]), [i for i, t in enumerate(f["time"]) if t in common]
+        f.update({k: [v[i] for i in at] for k, v in f.items() if isinstance(v, list) and len(v) == n})
+    return d
+
+
 def pull():
     """All three feeds at once. A feed that fails is replaced by the last good copy, and named in 'stale'."""
     first, last = trip.window()
@@ -96,7 +110,7 @@ def pull():
             stale.append(name)
     if stale:
         out["stale"] = {n: (old.get("stale") or {}).get(n, old["fetched"]) for n in stale}
-    return out
+    return shared_hours(out)
 
 
 def station():
