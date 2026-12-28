@@ -97,7 +97,8 @@ def feeds():
 
 def one_cell():
     """One wave cell without data must not make the sea smaller: the neighbour steps in, and with none left there is no rating."""
-    raw = copy.deepcopy(RAW)
+    raw = model.load()
+    raw.pop("offshore", None)
     t = raw["sea"]["sagres"]["time"]
     at = range(len(t) - 40, len(t) - 28)
     def blank(cells):
