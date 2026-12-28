@@ -40,6 +40,8 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 5. **Judge.** Read the call against all of it, `research/local_knowledge.md` and yesterday's result. If something matters that the numbers can't show, write one short sentence (under 90 characters) to `shared/days/<day>/note.txt`; it appears at the top of the page. If the day taught something, add a sentence or two to `shared/days/<day>/learned.txt`. Then `python3 surf.py sync`.
 6. **Answer** in chat, short: where, when, what to expect per level, what the cams showed, what changed since yesterday, how far off we were.
 
+**Every morning, look at four webcams or more** (Arrifana, Amado, Mareta, Luz, Meia Praia, Praia da Rocha) and log each with a size. From three beaches on they correct the whole coast for that day: on some days everything is bigger or smaller than forecast, also where there is no camera (`research/morning_check.md`).
+
 **Just before a session** ("shall we go?"): update, look at the newest cam picture of that spot and its neighbours, compare it with the model for this hour, log it, and say go, wait or plan B in two sentences. Fresh sightings count a little extra for the same day.
 
 ## Where things are

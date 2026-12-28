@@ -12,7 +12,7 @@ Older observations fade (sandbanks move): their error grows with a 10-day half-l
 Quality scores (1-5 stars) are learned the same way, as points on the 0-10 rating.
 """
 import json, math
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import model, share
@@ -152,6 +152,27 @@ def entry(o):
     return {k: o.get(k) for k in keep} | {"ratings": ratings(o), "said": None if said is None else round(said, 2), "blind": o.get("predicted_m") is not None}
 
 
+SHARED, OWN, NEXT_DAY = .027, .065, .4      # variance of the miss all beaches share on one day; of the rest plus reading one picture; what is left of it a day later
+
+
+def shared_day(seen, height):
+    """{day: log factor for every beach} on days when at least three beaches were seen, by people, on video or on the webcams.
+
+    On some days the whole coast is bigger or smaller than forecast. 222 webcam readings on 71 days: 44% of the model's variance is shared like
+    this. With three or more beaches seen the same morning, the typical miss at the OTHER beaches fell from 19 to 15%. Two days later nothing is left.
+    """
+    days = {}
+    for o in seen:
+        if o.get("face_m") is not None and (o["_model"] or 0) > .5:
+            days.setdefault(o["date"], {}).setdefault(o["spot"], []).append(math.log(max(.3, o["face_m"]) / (o["_model"] * height.get(o["spot"], 1.0))))
+    out = {}
+    for d, spots in days.items():
+        n = len(spots)
+        if n >= 3:
+            out[d] = max(-.35, min(.35, n * SHARED / (n * SHARED + OWN) * sum(sum(v) / len(v) for v in spots.values()) / n))
+    return out
+
+
 def corrections(raw, today=None):
     """Two passes: size first, then quality judged at the corrected size. Returns what model.run() takes, plus the log."""
     today = today or date.today()
@@ -174,6 +195,13 @@ def corrections(raw, today=None):
     size = lambda day=None: {k: math.exp(v) for k, v in posterior(H, base["spots"], "height", day).items()}
     height = size()
     daily = {d: size(date.fromisoformat(d).toordinal()) for d in sorted({t[:10] for t in base["times"]})} if H else {}
+    today_ = shared_day(seen, height)
+    for d in daily:
+        for back, keep in ((0, 1.0), (1, NEXT_DAY)):
+            e = today_.get((date.fromisoformat(d) - timedelta(days=back)).isoformat())
+            if e:
+                daily[d] = {s: daily[d].get(s, 1.0) * math.exp(keep * e) for s in known}
+                break
     sized = model.run(raw, {"height": height, "daily": daily, "quality": {}}) if height else base
     closes = limits(seen, sized, known)
     if closes:
