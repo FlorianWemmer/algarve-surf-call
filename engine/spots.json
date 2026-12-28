@@ -99,7 +99,14 @@
     0.75
    ],
    "from": "83 webcam pictures on 69 days (engine/tune.py)"
-  }
+  },
+  "calm": [
+   [
+    340,
+    120,
+    0.5
+   ]
+  ]
  },
  {
   "id": "arrifana-point",
@@ -896,7 +903,7 @@
    0.55
   ],
   "wind8": [
-   0.6,
+   0.8,
    1,
    1,
    0.6,

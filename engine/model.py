@@ -210,6 +210,15 @@ def face_height(h0, period):
 
 
 # ---------- 5 wind ----------
+def local_wind(site, speed, gust, wdir):
+    """The blended forecast at the cape, corrected by the Sagres station, 2021-26: north wind as forecast, the rest 10 to 25% weaker
+    and turned 10 to 25 degrees anticlockwise. Elsewhere no station stands for the beaches: no change (research/wind.md)."""
+    if site != "sagres":
+        return speed, gust, wdir
+    c = math.cos(math.radians(wdir))
+    return speed * (.88 + .16 * c), gust * (.88 + .16 * c), (wdir - 13 + 11 * c) % 360
+
+
 def wind_score(speed, gust, wdir, spot):
     """(score 0-1, sector, sheltered). Wind direction is where it blows from.
 
@@ -327,7 +336,7 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     face = raw_face * corr.get("daily", {}).get(day, corr["height"]).get(spot["id"], 1.0)
     closing = shape(spot, {"face": face, "tide": tf}, corr.get("closes", {}).get(spot["id"], 1.0))
     w = raw["wind"][spot["wind"]]
-    sp, gu, wd = blend_wind(w, i)
+    sp, gu, wd = local_wind(spot["wind"], *blend_wind(w, i))
     ws, sector, lee = wind_score(sp, gu, wd, spot)
     return {"face": face, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
             "ws": ws, "tide": tf, "trend": trend, "shape": closing, "spread": o["spread"], "src": src,
