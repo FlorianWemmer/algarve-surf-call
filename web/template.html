@@ -30,20 +30,6 @@ small{font-size:14px}
 
 header{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:16px 12px}
 header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;padding:3px}
-.seg button{min-height:38px;padding:0 14px;border-radius:6px;transition:background-color 150ms ease-out}
-.seg button:hover{background:var(--r0)}
-.seg [aria-pressed=true]{background:var(--ink);color:var(--land)}
-
-.days{display:flex;gap:4px;overflow-x:auto;padding-block:4px 12px;scrollbar-width:none}
-.days button{flex:1 0 58px;padding:6px 4px 8px;border-radius:8px;text-align:center;line-height:1.2;transition:background-color 150ms ease-out}
-.days button:hover{background:var(--r0)}
-.days [aria-pressed=true]{background:var(--r0);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.days i{display:block;height:6px;border-radius:3px;margin:6px 8px 0;background:var(--r0)}
-.days .past{color:var(--soft)}
-.days i.maybe{background:none!important;box-shadow:inset 0 0 0 1.5px var(--c)}
-.days span{display:block;font-size:14px;color:var(--soft)}
-
 #brief{padding-block:12px 20px}
 #brief h1{font-size:clamp(29px,4vw,48px);letter-spacing:-.02em}
 #brief p{margin-top:6px}
@@ -60,9 +46,9 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #markers .pin::before{width:6px;height:6px;top:8px}
 #markers .first,#markers button:hover,#markers button:focus{z-index:2;background:white;color:#082935}
 #markers .first::before{background:#f96935;border-color:#ffdbc2}
-#region[hidden],#views[hidden],#markers[hidden],#camLink[hidden]{display:none}
+#region[hidden],#markers[hidden],#camLink[hidden]{display:none}
 #controls{display:flex;gap:6px}
-#scene.regional #controls,#scene.regional #conditions,#scene.regional #options{display:none}
+#scene.regional #controls,#scene.regional #conditions{display:none}
 #scene.regional #sceneTop,#scene.regional #readout{pointer-events:none}
 #scene.regional #sceneTop label,#scene.regional #readout>*{pointer-events:auto}
 #scene.regional #placeLabel{font-size:clamp(26px,3.2vw,40px)}
@@ -79,9 +65,13 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #callLine{display:block;text-wrap:balance;line-height:1.3;margin-top:5px;font-weight:500;text-shadow:0 1px 3px #001822,0 0 12px #001822}
 #sceneTop small{display:block;letter-spacing:.17em;font-size:11px;text-transform:uppercase;font-weight:600}
 #placeLabel{font:600 clamp(30px,4vw,56px)/1.12 'Barlow Semi Condensed',sans-serif;letter-spacing:-.02em}
-#scene :where(#readout,#options) button,#dateMenu{font:600 16px Barlow,system-ui,sans-serif;padding:0 16px;min-height:44px;border-radius:30px;background:#07232f91;border:1px solid #ffffff45}
-#scene #forecast{background:#fff;color:#092b36}
+#scene #readout button,#dateMenu{font:600 16px Barlow,system-ui,sans-serif;padding:0 16px;min-height:44px;border-radius:30px;background:#07232f91;border:1px solid #ffffff45}
+#scene #readout #forecast{background:#fff;color:#092b36}
 #readout{bottom:max(24px,env(safe-area-inset-bottom));align-items:center;flex-wrap:wrap;gap:8px}
+#scene #readout #play{display:grid;place-content:center;width:44px}
+#scene #readout #play[hidden]{display:none}
+#play::before{content:"";box-sizing:border-box;width:13px;height:15px;border-inline:4px solid currentColor}
+#play.paused::before{border:7px solid transparent;border-left:12px solid currentColor;border-right:0;transform:translateX(2px)}
 #forecast{margin-left:auto;align-self:flex-end}
 #scene #readout button{padding-inline:9px}
 #levelMenu{font-size:15px;font-weight:600;min-height:32px}
@@ -93,29 +83,43 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #timeline input{min-width:0}
 @media(max-width:900px){#conditions,#controls{flex-basis:100%}}
 @media(min-width:901px){#timeline{flex-basis:12%}}
-#timeline input,#options input{position:static;opacity:1;accent-color:white;height:36px;flex:1;margin:0}
+#timeline input{position:static;opacity:1;accent-color:white;height:36px;flex:1;margin:0}
 #clock{font-size:20px;font-weight:600}
 #status{position:absolute;top:43%;width:100%;text-align:center;text-shadow:0 2px 6px #001620}
-#options{position:absolute;right:var(--edge);bottom:150px;background:#071c28de;border-radius:14px;padding:14px;max-width:calc(100% - 36px)}
-#options input{width:100%}
-#options small{display:block;margin-top:8px}
-#details{padding:0;border:0;width:100%;max-width:none;height:100%;max-height:none;color:var(--ink);background:var(--land)}
-body:has(#details[open]){overflow:hidden}
-#back{position:sticky;top:8px;z-index:4;display:block;margin:8px auto;padding:10px 18px;border-radius:32px;background:var(--ink);color:var(--land)}
+#details{color-scheme:dark;position:fixed;inset:auto max(16px,4vw) 106px auto;margin:0;z-index:5;width:min(442px,92vw);max-width:none;max-height:min(66dvh,690px);padding:0;border:1px solid #b5e2ee38;border-radius:22px;color:#f8fdff;background:linear-gradient(128deg,#102f3c,#071a24);box-shadow:0 16px 64px #00182155;overscroll-behavior:contain;scrollbar-width:thin;--soft:#b2cbd3;--line:#b6d9e526;--hot:#7aeee4;--ink:white;--land:#102e3b;--sea:#133c4d;font-size:15px}
+#details[open]{display:flex;flex-direction:column;overflow:hidden}
+#panes{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-block:4px 16px}
+#panes [hidden]{display:none}
+#panelNav{padding:6px 10px 0;display:flex;gap:6px;border-bottom:1px solid var(--line)}
+#panelNav button{min-height:44px;text-align:center;color:var(--soft);padding:0 9px;font-weight:600}
+#panelNav [aria-pressed=true]{color:var(--hot);box-shadow:inset 0 -2px var(--hot)}
+#panelNav #back{margin-left:auto;font:26px/1 system-ui;width:42px}
+#details h1,#details h2{font-size:22px}
+#panes>.wrap{padding-block:12px}
+#plan{display:block;margin-top:6px;line-height:1.35;font-size:15px;color:#a6f6eb;text-shadow:0 1px 3px #001822,0 0 8px #001822;pointer-events:auto}
+#plan:empty{display:none}
+#plan:hover{text-decoration:underline}
+#sceneTop small,#placeLabel,#levelMenu{text-shadow:0 1px 6px #00182299}
+@media(max-width:900px){
+ #details{inset:auto 10px max(12px,env(safe-area-inset-bottom));width:auto;max-height:51dvh;border-radius:18px}
+ #panelNav{gap:0}
+ #panelNav button{padding:0 7px;font-size:15px}
+}
+@media(max-height:500px) and (min-width:561px){
+ #details{inset:12px 12px 12px auto;width:min(54vw,430px);max-height:calc(100dvh - 24px)}
+}
 @media(max-width:660px){
- #scene :where(#readout,#options) button,#dateMenu{padding-inline:12px;font-size:14px;white-space:nowrap}
+ #scene #readout button,#dateMenu{padding-inline:12px;font-size:14px;white-space:nowrap}
  #sceneTop small{font-size:11px;letter-spacing:.1em}
  #conditions{width:100%;justify-content:space-between}
  #conditions small{font-size:13px}
- #options{bottom:208px}
  #readout{gap:6px}
  #callLine{width:min(89vw,370px);text-wrap:pretty}
 }
 @media(max-height:480px){
- #sceneTop{top:8px}#readout{bottom:6px;gap:4px}#options{bottom:160px}
+ #sceneTop{top:8px}#readout{bottom:6px;gap:4px}
  #conditions{width:auto}#conditions b{font-size:22px}
 }
-.hero{position:relative;isolation:isolate}
 .call{padding-block:8px 20px}
 .call>p{margin-top:6px;max-width:62ch}
 .pick{display:grid;grid-template-columns:92px 1fr auto;gap:0 12px;width:100%;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
@@ -124,12 +128,8 @@ body:has(#details[open]){overflow:hidden}
 .pick .where{font-size:22px;line-height:1.15;font-weight:600}
 .pick .when{font-size:22px;line-height:1.15;font-weight:600;white-space:nowrap}
 .pick .txt{grid-column:2/-1;font:400 15px/1.4 Barlow,system-ui,sans-serif;color:var(--soft);margin-top:4px}
-.pick.slim{padding-block:8px}.pick.slim .where,.pick.slim .when{font-size:18px}
-.pick .onc{color:var(--ink)}
-.pick .when{text-align:end;grid-row:1/3;grid-column:3}.pick .when small{display:block;font-size:15px;font-weight:500;line-height:1.3;color:var(--soft)}.pick .txt,.pick .alt{grid-column:2}.pick .alt,.pick .onc{grid-column:2/-1}
-.pick .alt{grid-column:2/-1;font:400 15px/1.4 Barlow,system-ui,sans-serif;margin-top:2px}
+.pick .when{text-align:end;grid-column:3}
 button.pick:hover .where{color:var(--hot)}
-.pick[aria-pressed=true] .where{color:var(--hot)}
 
 .map{overflow-x:auto;background:var(--sea);scrollbar-width:none}
 .map svg{display:block;width:1330px;height:auto}
@@ -175,7 +175,6 @@ input[type=range]{position:absolute;opacity:0;inset:0;width:100%;height:100%;mar
 .cam footer{display:flex;gap:20px;border:0;padding:6px 0 0;color:var(--seaink);font-size:15px}.cam footer a,.cam footer button{font:500 15px "Barlow Semi Condensed",Barlow,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:28px}
 .cam footer .grow{margin-left:auto}.cam footer a:hover,.cam footer button:hover{color:#ffc3a3}
 .camicon{fill:var(--seasoft)}
-.two{display:grid;gap:32px 56px;padding-block:32px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:16px 0}
 .facts div{line-height:1.25}
 .facts b{display:block;font:600 24px/1.1 "Barlow Semi Condensed",Barlow,sans-serif}
@@ -207,37 +206,32 @@ a{color:inherit;text-underline-offset:3px}a:hover{color:var(--hot)}
 .cmp i{height:8px;border-radius:0 4px 4px 0;background:var(--sea)}.cmp i.f{background:var(--line)}
 footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--soft)}
 
-@media(min-width:1100px){
- .cam{position:absolute;z-index:1;right:max(20px,calc((100vw - 1330px)/2 + 20px));bottom:132px;width:366px;padding:8px 10px;border-radius:12px;background:var(--sea)}
- .cam.big{width:min(860px,64vw)}
- .map{overflow:visible}.map svg{width:100%}
- .hero .call{position:absolute;z-index:1;right:max(20px,calc((100vw - 1330px)/2 + 20px));top:0;width:min(730px,52vw);padding:0}
- .call>p{margin-top:2px;max-width:none}.call .pick{padding:6px 0}.call .pick.slim{padding:5px 0}.pick:first-of-type{margin-top:6px}.pick .txt{margin-top:2px}.pick .alt{margin:0}
- h1{font-size:32px}
- .two{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
-}
-@media(max-width:1099px){.cam .grow{display:none}}
-@media(max-width:560px){
- .cam{padding:0 0 8px}.cam header{padding:0 16px 8px}.cam footer{padding-inline:16px}.screen{border-radius:0}
- .wrap{padding-inline:16px}h1{font-size:30px}
- .seg{width:100%}.seg button{flex:1;text-align:center;padding:0 6px;min-height:44px}
- #back{top:0;width:100%;height:48px;margin:0;border-radius:0;text-align:center}
- .row{grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}.row .cells{grid-column:1/-1;grid-row:2}.row.head{padding:0;position:sticky;top:48px;background:var(--land);z-index:1}.row.head>*:not(.cells){display:none}
- .pick{grid-template-columns:70px 1fr auto;gap:4px 8px}
- .pick .txt,.pick .alt{grid-column:1/-1}
- .pick .when{grid-row:1}
- .cam header{flex-wrap:wrap}
-}
+#details:has(.cam.big){width:min(840px,92vw)}
+.cam{padding:12px 12px 6px}.cam header{flex-wrap:wrap}
+.wrap{padding-inline:18px}
+.row{grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}.row .cells{grid-column:1/-1;grid-row:2}.row.head{padding:6px 0;position:sticky;top:-5px;background:var(--land);z-index:1}.row.head>*:not(.cells){display:none}
+.pick{grid-template-columns:72px 1fr auto;gap:4px 8px}
+.pick .txt{grid-column:1/-1}
+.pick .when{grid-row:1}
+.pick .when,.pick .where{font-size:18px}
+.pick .who{font-size:14px}
+#brief{padding-block:4px 10px}
+#guide summary{color:var(--hot)}
+.caution{color:#ffd2a6}
+#spot>h2{margin-bottom:6px}
+#spot .fits{margin-bottom:0}
+#spot .links a{color:var(--hot)}
+@media(max-width:900px){.cam .grow{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <section id="scene" aria-label="Algarve surf simulation">
- <canvas id="ocean" tabindex="0" aria-label="Drag to orbit freely, pinch or scroll to zoom. WASD to move, arrows to rotate."></canvas>
+ <canvas id="ocean" tabindex="0" aria-label="Drag to orbit freely, pinch or scroll to zoom. WASD to move, arrows to rotate. Double-tap or Home to reset. Space pauses waves."></canvas>
  <div id="markers" aria-label="Beach locations"></div>
  <p id="status" role="status">Loading the coast…</p>
  <div id="sceneTop">
-  <div><small id="sceneLabel"></small><div id="placeLabel"></div><label id="levelMenu"><span id="levelName"></span><select id="levelSelect" aria-label="Surf level"></select></label><span id="callLine"></span></div>
+  <div><small id="sceneLabel"></small><div id="placeLabel"></div><label id="levelMenu"><span id="levelName"></span><select id="levelSelect" aria-label="Surf level"></select></label><span id="callLine"></span><button id="plan"></button></div>
   <label id="dateMenu"><span id="dateLabel"></span><select id="dateSelect" aria-label="Forecast day"></select></label>
  </div>
  <div id="readout">
@@ -248,42 +242,40 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
   </div>
   <div id="controls">
   <button id="region" hidden>Coast</button>
-  <button id="views" aria-expanded="false" aria-controls="options" hidden>View</button>
+  <button id="play" hidden></button>
   <button id="camLink">Camera</button>
   </div>
   <div id="timeline"><output id="clock"></output><input type="range" id="scrub" min="0" step="1" aria-label="Local hour"></div>
-  <button id="forecast">Forecast ↗</button>
- </div>
- <div id="options" hidden>
-  <button id="play">Pause</button> <button id="view">Reset view</button>
-  <small>Camera distance</small>
-  <input type="range" aria-label="Camera distance" id="zoom" min="8" max="175" value="29">
-  <small>Pinch or scroll to zoom · Drag to orbit<br>Two fingers, Shift-drag or WASD to pan<br>Illustrative surfer for scale</small>
+  <button id="forecast" aria-controls="details" aria-expanded="false">Forecast</button>
  </div>
 </section>
-<dialog id="details" aria-label="Full surf forecast">
-<button id="back">Back to sea</button>
-
-<header class="wrap">
- <b>Sagres surf call</b>
- <div class="seg" id="levels" role="group" aria-label="Level"></div>
-</header>
-<nav class="wrap days" id="days" aria-label="Day"></nav>
-<main>
- <section class="wrap" id="brief"></section>
- <section class="hero">
-  <div class="call wrap" id="call"></div>
-  <div class="mapbox"><div class="map" id="map"></div><button id="east">Lagos, Portimão ▸</button></div>
- <section class="tide"><div class="wrap"><div class="scrub"><svg id="tide" aria-hidden="true"></svg><input type="range" id="hour" min="0" max="11" step="1" aria-label="Time of day"></div></div></section>
-  <aside class="cam" id="cam" aria-label="Live webcam"></aside>
- </section>
- <div class="wrap two">
-  <section id="spot" aria-live="polite"></section>
-  <section><h2 id="gridtitle">Every spot, hour by hour</h2><div class="grid" id="grid"></div></section>
+<dialog id="details" aria-label="Forecast tools">
+ <nav id="panelNav" aria-label="Forecast views">
+  <button data-pane="picks">Picks</button>
+  <button data-pane="local">Beach</button>
+  <button data-pane="hours">Hours</button>
+  <button data-pane="history">Log</button>
+  <button data-pane="camera" hidden>Cam</button>
+  <button id="back" aria-label="Close">×</button>
+ </nav>
+ <div id="panes">
+  <section id="picks" class="wrap">
+   <div id="brief"></div><div class="call" id="call"></div>
+  </section>
+  <section id="local" hidden>
+   <div class="tide wrap"><div class="scrub"><svg id="tide" aria-hidden="true"></svg><input type="range" id="hour" min="0" max="11" step="1" aria-label="Time of day"></div></div>
+   <div id="spot" class="wrap" aria-live="polite"></div>
+  </section>
+  <section id="hours" hidden>
+   <div class="mapbox" hidden><div class="map" id="map"></div><button id="east">Lagos, Portimão ▸</button></div>
+   <div class="wrap"><h2 id="gridtitle">Every spot, hour by hour</h2><div class="grid" id="grid"></div></div>
+  </section>
+  <section id="history" hidden>
+   <div class="wrap diary" id="diary"></div>
+   <footer class="wrap" id="foot"></footer>
+  </section>
+  <section id="camera" hidden><aside class="cam" id="cam" aria-label="Live webcam"></aside></section>
  </div>
- <section class="wrap diary" id="diary"></section>
-</main>
-<footer class="wrap" id="foot"></footer>
 </dialog>
 <script id="data" type="application/json">/*DATA*/null</script>
 <script>
@@ -316,7 +308,6 @@ try { const l = localStorage.getItem('surf-level'); if (LV.includes(l)) S.level 
 const day = () => D.days[S.day];
 const at = (id, h = S.hour) => day().h[id][h];
 const fit = (id, h = S.hour, l = S.level) => at(id, h)[6 + ALL.indexOf(l)];
-const bestOf = (d, l) => { const p = d.picks[l].spots[0]; return p ? d.best[l][p][2] : 0; };
 
 function focusPick() {
   const p = day().picks[S.level].spots[0];
@@ -331,14 +322,7 @@ function relDay() {
   return diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : diff === -1 ? 'Yesterday' : dayName(day().d, {weekday: 'long', day: 'numeric', month: 'long'});
 }
 
-function drawTop() {
-  $('levels').innerHTML = LV.map(l => `<button id="lv-${l}" data-l="${l}" aria-pressed="${l === S.level}">${NAME[l]}</button>`).join('');
-  $('days').innerHTML = D.days.map((d, i) => `<button id="day-${i}" data-i="${i}" class="${d.d < today ? 'past' : ''}" aria-pressed="${i === S.day}"><span>${dayName(d.d, {weekday: 'short'})}</span>${+d.d.slice(8)}<i class="${d.conf === 'low' ? 'maybe' : ''}" style="--c:var(--r${tier(bestOf(d, S.level))});background:var(--c)" title="Best for ${NAME[S.level].toLowerCase()}: ${bestOf(d, S.level)}/10${d.conf === 'low' ? ', early outlook' : ''}"></i></button>`).join('');
-}
-
 const many = new Set(D.diary.map(o => o.by).filter(Boolean)).size > 1, sign = o => many && o.by ? `, ${esc(o.by)}` : '';
-// newest cam sighting of a spot, if it is at most two days older than the day on screen
-const camOf = id => D.diary.filter(o => o.spot === id && o.source === 'cam' && o.short && o.date <= day().d && (new Date(day().d + 'T12:00') - new Date(o.date + 'T12:00')) / 864e5 <= 2).at(-1);
 // when to set off for a longer drive: driving time plus ten minutes to park and look
 function leave(id, from) {
   const drive = spots[id].drive;
@@ -347,7 +331,8 @@ function leave(id, from) {
   const at = day().d+'T'+time;
   return drive >= 15 && t >= 0 && at > localNow() ? `<time datetime="${at}">leave ${time}</time>` : '';
 }
-const row = (who, id, from, to, txt, alt, l, h) => `<button class="pick${txt ? '' : ' slim'}" data-l="${l}" data-s="${id}" data-h="${h}" aria-pressed="${l === S.level && id === S.spot}"><span class="who">${who}</span><span class="where">${esc(spots[id].name)}</span><span class="when">${span(from, to)}${txt ? `<small>${leave(id, from)}</small>` : ''}</span>${txt ? `<span class="txt">${esc(txt)}</span>` : ''}${txt && camOf(id) ? `<span class="txt onc">Cam ${dayName(camOf(id).date, {weekday: 'short'})}: ${esc(camOf(id).short)}</span>` : ''}${alt ? `<span class="alt">Or ${alt}</span>` : ''}</button>`;
+const row = (who,id,a,b) => `<button class="pick" data-s="${id}" data-h="${mid(a,b)}">
+  <span class="who">${esc(who)}</span><span class="where">${esc(spots[id].name)}</span><span class="when">${span(a,b)}</span></button>`;
 const mid = (a, b) => Math.floor((a + b - 1) / 2);
 function drawCall() {
   const d = day(), past = d.d < today, me = d.picks[S.level], lead = me.spots[0], b = lead && d.best[S.level][lead];
@@ -355,21 +340,22 @@ function drawCall() {
   const title = missing ? `${relDay()}: forecast unavailable` : !lead ? `${relDay()}: no session worth it` : `${relDay()}: ${spots[lead].name}, ${span(b[0], b[1])}`;
   const note = D.notes[d.d] || '';
   const sure = {high: 'Forecast models agree.', medium: 'Forecast models mostly agree.', low: 'Early outlook, expect changes.'}[d.conf];
-  const mine = Object.entries(me.half).map(([part, o]) => o.length
-    ? row(part, o[0][0], o[0][1], o[0][2], o[0][5], o.slice(1).map(x => `${esc(spots[x[0]].name)} ${span(x[1], x[2])}`).join(', '), S.level, mid(o[0][1], o[0][2]))
-    : `<div class="pick slim"><span class="who cond">${part}</span><span class="where cond soft">Nothing for you</span></div>`).join('');
-  const rest = LV.filter(l => l !== S.level).map(l => {
-    const p = d.picks[l], id = p.spots[0], x = id && d.best[l][id];
-    return id ? row(NAME[l], id, x[0], x[1], '', '', l, mid(x[0], x[1])) : `<div class="pick slim"><span class="who cond">${NAME[l]}</span><span class="where cond soft">No session</span></div>`;
-  }).join('');
-  $('brief').innerHTML = `<h1>${esc(title)}</h1><p class="soft">${esc(missing ? me.why : [note || (past ? 'What the models say happened.' : sure), !lead && me.why].filter(Boolean).join(' '))}</p>`;
-  $('call').innerHTML = `${mine}${rest}${together(d.picks.together)}`;
+  const mine = Object.entries(me.half).map(([part, options]) => options.length ? row(part,...options[0]) : '').join('');
+  const odds = me.odds?.[lead], backup = me.plan_b;
+  const ahead = (Date.parse(d.d)-Date.parse(today))/86400000;
+  const good = odds && ahead>=0 && ahead<4 && d.conf!=='low' ? Math.round(odds[0]*10) : null;
+  const works = me.works;
+  $('brief').innerHTML = `<h1>${esc(title)}</h1>
+    ${good!=null ? `<p>Good session · about ${good} in 10</p>` : ''}
+    ${works ? `<p>Works with sets of ${works[0]} to ${metres(works[1])}</p>` : ''}
+    <p class="soft">${esc(missing ? me.why : [note || (past ? 'Past forecast' : sure), !lead && me.why].filter(Boolean).join(' '))}</p>`;
+  $('call').innerHTML = (backup ? row('Plan B',backup.spot,backup.from,backup.to) : '') + mine + together(d.picks.together);
 }
 function together(t) {
   if (!t) return '';
   const by = {}, who = {beginner: 'beginners', advanced: 'advanced', expert: 'experts'};
   for (const l of LV) (by[t.who[l]] ??= []).push(who[l]);
-  return `<button class="pick" data-l="${S.level}" data-s="${t.who[S.level]}" data-h="${t.from + 1}"><span class="who">Together</span><span class="where">Around ${esc(t.area)}</span><span class="when">${span(t.from, t.to)}</span><span class="txt">${Object.entries(by).map(([s, l]) => `${esc(spots[s].name)} for ${l.join(' and ')}`).join(', ')}. Minutes apart.</span></button>`;
+  return `<button class="pick" data-s="${t.who[S.level]}" data-h="${t.from + 1}"><span class="who">Together</span><span class="where">Around ${esc(t.area)}</span><span class="when">${span(t.from, t.to)}</span><span class="txt">${Object.entries(by).map(([s, l]) => `${esc(spots[s].name)} for ${l.join(' and ')}`).join(', ')}. Minutes apart.</span></button>`;
 }
 
 const arrow = (x, y, from, len) => {
@@ -379,10 +365,8 @@ const arrow = (x, y, from, len) => {
 };
 
 function drawMap() {
-  if (!$('details').open) return;
+  if (!$('details').open || $('hours').hidden || !$('ocean').hidden) return;
   const sw = day().swell[S.hour], a = at('tonel');
-  // On wide screens the call sits on the land: give the map more sky when the call is long, so it never runs into the coast.
-  const k = $('map').clientWidth / D.base.w, room = innerWidth >= 1100 ? Math.max(0, Math.ceil($('call').offsetHeight / k - 340)) : 0;
   const marks = D.spots.map(s => {
     const v = fit(s.id), t = tier(v), [lx, ly, anc] = s.label, sel = s.id === S.spot;
     const X = s.x + lx, Y = s.y + ly, r = t >= 3 ? 15 : t === 2 ? 13 : t === 1 ? 11 : 4;
@@ -394,7 +378,7 @@ function drawMap() {
       <text class="name" x="${tx}" y="${Y + 5}" text-anchor="${end ? 'end' : 'start'}">${esc(s.name)}${s.cams.some(c => !c.nearby) ? '<tspan class="camicon" dx="5" font-size="10">▶</tspan>' : ''}</text></g>`};
   }).sort((p, q) => p.sel - q.sel || p.t - q.t).map(m => m.html).join('');
   const old = $('map').scrollLeft;
-  $('map').innerHTML = `<svg viewBox="0 ${-room} ${D.base.w} ${D.base.h + room}" role="img" aria-label="Map of the coast with a rating for each spot"><path class="land" fill-rule="evenodd" d="${D.base.land}"/><path class="roads" d="${D.base.roads}"/>
+  $('map').innerHTML = `<svg viewBox="0 0 ${D.base.w} ${D.base.h}" role="img" aria-label="Map of the coast with a rating for each spot"><path class="land" fill-rule="evenodd" d="${D.base.land}"/><path class="roads" d="${D.base.roads}"/>
     ${D.base.towns.map(([n, x, y]) => `<text class="town" x="${x}" y="${y}">${n}</text>`).join('')}
     ${sw[2] == null ? '' : arrow(70,26,sw[2],40)}<text class="sealab b" x="100" y="26">${sw[0] == null ? 'No data' : sw[0]+' m'}</text><text class="sealab" x="100" y="44">${sw[2] == null || sw[1] == null ? 'Swell' : comp(sw[2])+' swell, '+Math.round(sw[1])+' s'}</text>
     ${a[3] == null ? '' : arrow(70,118,a[3],40)}<text class="sealab b" x="100" y="118">${speed(a[1])}</text><text class="sealab" x="100" y="136">${a[3] == null ? 'Wind' : comp(a[3])+' wind'}</text>${marks}</svg>`;
@@ -450,12 +434,14 @@ async function loadSea() {
   } catch {
 
     $('ocean').hidden = true;
-    $('status').textContent = '3D unavailable · Open Forecast for the map';
+    $('status').textContent = '3D unavailable · Open Forecast, then Hours for the map';
+    document.querySelector('.mapbox').hidden = false;
     S.overview = false;
     drawSpot();
   }
 }
 function selectBeach(id) {
+  closeTools();
   S.overview = false;
   S.spot = id;
   S.cam = 0;
@@ -463,9 +449,8 @@ function selectBeach(id) {
   $('ocean').focus({preventScroll:true});
 }
 function showRegion() {
+  closeTools();
   S.overview = true;
-  $('options').hidden = true;
-  $('views').setAttribute('aria-expanded','false');
   drawSpot();
 }
 $('region').onclick = showRegion;
@@ -482,20 +467,36 @@ $('levelSelect').onchange = e => {
 $('dateSelect').replaceChildren(...D.days.map((d,i) => new Option(dayName(d.d,{weekday:'short',day:'numeric',month:'short'}),i)));
 
 $('dateSelect').onchange = e => { S.day = +e.target.value; if (S.overview) focusPick(); drawSpot(); };
-$('views').onclick = () => {
-  $('options').hidden = !$('options').hidden;
-  $('views').setAttribute('aria-expanded',String(!$('options').hidden));
-};
-function details(camera) {
-  $('details').showModal();
-  draw(); reveal(S.spot); east();
-  $('day-' + S.day).scrollIntoView({inline:'center',block:'nearest'});
-  if (camera) $('cam').scrollIntoView({block:'center'});
-  else $('details').scrollTop = 0;
+function closeTools() {
+  $('details').close();
+  $('forecast').setAttribute('aria-expanded','false');
+  stopCam();
 }
-$('forecast').onclick = () => details(false);
-$('camLink').onclick = () => details(true);
-$('back').onclick = () => $('details').close();
+function stopCam() {
+  clearInterval(camTimer);
+  camKey = '';
+  $('cam').replaceChildren();
+  $('cam').classList.remove('big');
+}
+function showTools(name) {
+  if (!$('details').open) $('details').show();
+  $('forecast').setAttribute('aria-expanded','true');
+  for (const tab of $('panelNav').querySelectorAll('[data-pane]')) {
+    const key = tab.dataset.pane;
+    $(key).hidden = key !== name;
+    tab.setAttribute('aria-pressed',String(key === name));
+  }
+  if (name !== 'camera') stopCam();
+  $('panes').scrollTop = 0;
+  drawSpot();
+  if (name==='hours' && $('ocean').hidden) { reveal(S.spot); east(); }
+}
+$('panelNav').onclick = e => { if (e.target.dataset.pane) showTools(e.target.dataset.pane); };
+$('forecast').onclick = () => $('details').open ? closeTools() : showTools(S.overview || $('ocean').hidden ? 'picks' : 'local');
+$('camLink').onclick = () => showTools('camera');
+$('back').onclick = closeTools;
+document.addEventListener('keydown',e => { if (e.key==='Escape' && $('details').open) closeTools(); });
+$('ocean').addEventListener('pointerdown',closeTools);
 $('scrub').max = D.hours.length-1;
 $('scrub').oninput = e => { S.hour = +e.target.value; drawSpot(); };
 function drawSpot() {
@@ -507,8 +508,8 @@ function drawSpot() {
   if (updateOcean) {
     const missing = !S.overview && (h[0] == null || h[1] == null);
     $('status').hidden = !missing;
+    $('play').hidden = missing;
     $('ocean').style.visibility = missing ? 'hidden' : '';
-    $('views').hidden = missing;
     if (missing) $('status').textContent = 'No data for this hour';
     else updateOcean(h,s);
   }
@@ -526,7 +527,14 @@ function drawSpot() {
     ? span(session[0],session[1]) + ' · ' + metres(session[3]) + (S.overview ? '' : ' · ' + session[2] + '/10')
     : !S.overview && !s.levels.includes(S.level) ? 'Outside this level'
     : (S.overview ? !Object.values(d.best[S.level]).some(Boolean) : !b) ? 'No data' : 'No recommended session';
-  if (S.overview && best) $('callLine').insertAdjacentHTML('beforeend', leave(lead,best[0]));
+  if ((S.overview || lead===s.id) && best) $('callLine').insertAdjacentHTML('beforeend', leave(lead,best[0]));
+  const backup = d.picks[S.level].plan_b;
+  $('plan').textContent = S.overview && backup ? 'Plan B · '+spots[backup.spot].name+' '+span(backup.from,backup.to) : '';
+  $('plan').onclick = () => {
+    if (!backup) return;
+    S.hour = D.hours.indexOf(mid(backup.from,backup.to));
+    selectBeach(backup.spot);
+  };
   $('scene').classList.toggle('regional',S.overview && !$('ocean').hidden);
   $('region').hidden = S.overview || $('ocean').hidden;
   $('markers').hidden = !S.overview;
@@ -545,7 +553,22 @@ function drawSpot() {
   const cam = s.cams[Math.min(S.cam,s.cams.length-1)];
   $('camLink').textContent = cam?.nearby ? 'Nearby cam' : 'Webcam';
   if (!$('details').open) return;
-  $('spot').innerHTML = `<h2>${esc(s.name)}</h2><p class="soft">${esc(s.good)}</p>
+  document.querySelector('[data-pane=camera]').hidden = $('camera').hidden;
+  if (!$('picks').hidden) return drawCall();
+  if (!$('hours').hidden) { drawMap(); drawGrid(); return; }
+  if (!$('camera').hidden) return drawCam();
+  if ($('local').hidden) return;
+  drawTide();
+  const rhythm = d.rhythm?.[s.id]?.[S.hour];
+  const paddle = d.paddle?.[s.id];
+  const context = h[0]!=null && h[1]!=null && paddle && paddle.h===D.hours[S.hour] && (S.level==='beginner' ? paddle.beginner : !paddle.ok || paddle.levels?.includes(S.level) ? paddle.text : '');
+  const warnings = S.level!=='beginner' && paddle?.warn || [];
+  $('spot').innerHTML = `<h2>${esc(s.name)} · ${hour}</h2>
+    ${rhythm ? `<p class="note">Sets of 2 to 4 waves · roughly ${Math.round(rhythm[0])} min apart. Most waits ${Math.round(rhythm[1])} to ${Math.round(rhythm[2])} min.</p>` : ''}
+    ${context ? `<p class="note"><strong>Paddle out · ${p2(paddle.h)}:00</strong><br>${esc(context)}</p>${paddle.ok && S.level!=='beginner' ? '<small class="soft">Satellite estimate · conditions can change</small>' : ''}${warnings.map(w=>`<p class="note caution">${esc(w)}</p>`).join('')}` : ''}
+    ${estimate ? `<p class="note">${estimate}</p>` : ''}
+    <details id="guide"${$('guide')?.open ? ' open' : ''}><summary>Conditions and beach guide</summary>
+    <p class="soft">${esc(s.good)}</p>
     ${seenLine(last(false), 'We saw')}${seenLine(last(true), 'On the cam')}
     <div class="facts">
       <div><b>${metres(h[0])}</b>face at ${p2(D.hours[S.hour])}:00${h[0] == null ? '' : ', '+Math.round(h[5])+' s'}</div>
@@ -553,7 +576,6 @@ function drawSpot() {
       ${s.closes == null || h[0] == null || h[9] == null ? '' : `<div><b>${Math.round(h[9]*100)}%</b>chance of a full close-out</div>`}
       <div><b>${s.drive} min</b>drive from ${esc(D.home)}</div>
     </div>
-    ${estimate ? `<p class="note"><strong>Crowd at ${hour}</strong> · ${estimate}</p>` : ''}
     <div class="fits">${LV.map(l => s.levels.includes(l) ? `<span class="chip c${tier(fit(s.id, S.hour, l))}">${NAME[l]} ${fit(s.id, S.hour, l).toFixed(0)}</span>` : '').join('')}</div>
     ${b && b[2] >= 1.5 && s.levels.includes(S.level) ? `<p class="note"><strong>Best ${span(b[0], b[1])}.</strong> ${esc(b[4])}</p>` : s.levels.includes(S.level) ? '' : `<p class="note"><strong>Not a ${NAME[S.level].toLowerCase()} spot.</strong></p>`}
     <p class="note">${esc(s.tip)}</p><p class="note"><strong>Watch out:</strong> ${esc(s.hazard)}</p>
@@ -562,7 +584,7 @@ function drawSpot() {
     ${s.more ? `<details id="more-spot"${S.open ? ' open' : ''}><summary>Peaks, sand, access and plan B</summary>
       ${s.more.peaks?.length ? `<h3>Peaks</h3><ul>${s.more.peaks.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
       ${[['Is it on?', s.more.plan_b], ['Where to look from', s.more.check], ['Sand', s.more.sand], ['Getting there', s.more.access], ['Crowd', s.more.crowd]].filter(r => r[1]).map(r => `<h3>${r[0]}</h3><p>${esc(r[1])}</p>`).join('')}</details>` : ''}
-    <p class="note links"><a href="https://www.google.com/maps/dir/?api=1&destination=${s.park[0]},${s.park[1]}" target="_blank" rel="noopener">Directions to the car park</a></p>`;
+    <p class="note links"><a href="https://www.google.com/maps/dir/?api=1&destination=${s.park[0]},${s.park[1]}" target="_blank" rel="noopener">Directions to the car park</a></p></details>`;
   $('more-spot')?.addEventListener('toggle', e => { S.open = e.target.open; });
 }
 
@@ -588,27 +610,40 @@ function drawFoot() {
   $('foot').innerHTML = `Weather pulled ${b.toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}${old > 20 ? '. <strong>Older than a day: ask for an update.</strong>' : '.'}${D.stale ? ` <strong>Not refreshed this time: ${esc(Object.keys(D.stale).join(', '))}.</strong>` : ''} Scores are out of 10 for the chosen level. Size is the wave face. Waves and wind: Météo-France, DWD, ECMWF and NOAA via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), recalculated for each beach. Satellite view contains modified Copernicus Sentinel data 2025. Beach terrain adapted from 2011 DGT and APA coastal LiDAR via IHPT and EMODnet (590_HR_Lidar_Sul and Algarve) and EMODnet DTM 2024, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Gaps include Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the EU and ESA. Not for navigation. Regional terrain via <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a>, produced using Copernicus data and information funded by the European Union (EU-DEM). Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. A hobby forecast, not safety advice: look for 15 minutes before you paddle out, never go alone, keep away from the foot of the cliffs. No lifeguards in winter. Beginners: only small days, best with an instructor. Emergency 112.`;
 }
 
-function draw() { drawTop(); drawCall(); drawMap(); drawTide(); drawCam(); drawSpot(); drawGrid(); }
 function reveal(id) {
   const m = $('map'), k = m.scrollWidth / D.base.w, x = (spots[id].x + spots[id].label[0]) * k;
   if (m.scrollWidth > m.clientWidth + 4) m.scrollLeft = x < 390 * k ? 27 * k : x - m.clientWidth / 2;
 }
-const pick = e => e.target.closest('[data-s],[data-l],[data-i]');
+const pick = e => e.target.closest('[data-s]');
 
-$('levels').addEventListener('click', e => { const b = pick(e); if (!b) return; setLevel(b.dataset.l); focusPick(); draw(); reveal(S.spot); $('lv-' + S.level).focus(); });
-$('days').addEventListener('click', e => { const b = pick(e); if (!b) return; S.day = +b.dataset.i; focusPick(); const k = $('days').scrollLeft; draw(); $('days').scrollLeft = k; reveal(S.spot); $('day-' + S.day).focus({preventScroll: true}); });
-$('call').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; if (b.dataset.l) S.level = b.dataset.l; S.cam = 0; S.overview = false; S.spot = b.dataset.s; const w = day().best[S.level][S.spot]; S.hour = D.hours.indexOf(b.dataset.h ? +b.dataset.h : Math.floor((w[0] + w[1] - 1) / 2)); draw(); reveal(S.spot); });
-const choose = e => { const b = pick(e); if (!b) return; if (S.spot !== b.dataset.s) S.cam = 0; S.overview = false; S.spot = b.dataset.s; if (b.dataset.h) S.hour = +b.dataset.h; draw(); return b; };
-$('map').addEventListener('click', e => { if (choose(e)) { $('details').close(); selectBeach(S.spot); } });
-$('map').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const b = choose(e); if (b) { e.preventDefault(); $('details').close(); selectBeach(S.spot); } } });
-$('grid').addEventListener('click', e => { if (e.target.id === 'more') { S.all = !S.all; drawGrid(); return; } if (choose(e)) reveal(S.spot); });
+$('picks').addEventListener('click', e => {
+  const b = e.target.closest('button[data-s]');
+  if (!b) return;
+  S.hour = D.hours.indexOf(+b.dataset.h);
+  selectBeach(b.dataset.s);
+});
+function choose(e) {
+  const b = pick(e);
+  if (!b) return;
+  if (b.dataset.h != null) S.hour = +b.dataset.h;
+  selectBeach(b.dataset.s);
+  return b;
+}
+$('map').addEventListener('click',choose);
+$('map').addEventListener('keydown',e => {
+  if ((e.key === 'Enter' || e.key === ' ') && choose(e)) e.preventDefault();
+});
+$('grid').addEventListener('click',e => {
+  if (e.target.id === 'more') { S.all = !S.all; drawGrid(); }
+  else choose(e);
+});
 const east = () => { const m = $('map'); $('east').classList.toggle('on', m.scrollWidth - m.clientWidth - m.scrollLeft > 260); };
 $('map').addEventListener('scroll', east, {passive: true});
 $('east').addEventListener('click', () => $('map').scrollTo({left: 520 * $('map').scrollWidth / D.base.w, behavior: 'smooth'}));
 $('hour').max = D.hours.length - 1;
 function setHour(i) {
   S.hour = i;
-  drawMap(); drawTide(); drawSpot(); drawGrid();
+  drawSpot();
 }
 $('hour').addEventListener('input', e => setHour(+e.target.value));
 $('cam').addEventListener('click', e => {
@@ -616,12 +651,12 @@ $('cam').addEventListener('click', e => {
   if (b.id === 'cam-grow') { b.textContent = $('cam').classList.toggle('big') ? 'Smaller' : 'Bigger'; return; }
   S.cam = +b.dataset.c; drawCam(); drawSpot(); $('cam-' + S.cam).focus();
 });
-const ro = new ResizeObserver(() => { drawTide(); drawMap(); });
+const ro = new ResizeObserver(() => { if (!$('local').hidden) drawTide(); drawMap(); });
 
 // Retire departure advice on pages left open during the morning.
 setInterval(() => {
   const current = localNow();
-  for (const time of document.querySelectorAll('#callLine time,#call time')) {
+  for (const time of document.querySelectorAll('#callLine time')) {
     if (time.dateTime <= current) time.remove();
   }
 },30000);

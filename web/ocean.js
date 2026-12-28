@@ -460,13 +460,16 @@ function coastView(T, scene, camera, canvas, redraw, choose) {
       camera.lookAt(offset.x,0,offset.y);
       camera.updateMatrixWorld();
       const placed=[];
+      const title=$('sceneTop').firstElementChild.getBoundingClientRect();
+      const date=$('dateMenu').getBoundingClientRect();
+      const bottom=$('readout').getBoundingClientRect().top-15;
       const lead=day().picks[S.level].spots[0];
       const rank = m => m.spot.id===lead ? 100 : fit(m.spot.id);
       for (const m of [...markers].sort((a,b)=>rank(b)-rank(a))) {
         point.set(m.x,0,m.z).project(camera);
         const x=(1+point.x)*w/2, y=(1-point.y)*h/2;
         const el=m.button;
-        el.hidden=x<8 || x>w-8 || y<110 || y>h-92;
+        el.hidden=x<8 || x>w-8 || y<15 || y>bottom || (x<title.right+24 && y<title.bottom+15) || (x>date.left-24 && y<date.bottom+15);
         if (el.hidden) continue;
         const side=x>w*.60 ? -1:1;
         const length=30+7*m.spot.name.length;
@@ -532,7 +535,7 @@ function oceanScene(T, canvas) {
   let frame = 0, previous = 0, dirty = true;
   function render(ms) {
     frame = 0;
-    if (canvas.style.visibility === 'hidden' || !visible || document.hidden || $('details').open || !canvas.clientWidth) return;
+    if (canvas.style.visibility === 'hidden' || !visible || document.hidden || !canvas.clientWidth) return;
     if (dirty || ms-previous >= 32) {
       if (moving && previous && ms > previous) uniforms.clock.value += (ms-previous)/1000;
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
@@ -573,7 +576,6 @@ function oceanScene(T, canvas) {
     previous = 0;
     invalidate();
   }).observe(canvas);
-  $('details').addEventListener('close',()=>{ previous = 0; invalidate(); });
   document.addEventListener('visibilitychange',()=>{ previous = 0; invalidate(); });
   const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
   function orbit(dx,dy) {
@@ -585,7 +587,6 @@ function oceanScene(T, canvas) {
     if (S.overview) { overview.zoom(next/target); return; }
     if (next>192) { showRegion(); return; }
     target = clamp(next,8,175);
-    $('zoom').value = target;
     invalidate();
   }
   function pan(dx,dy) {
@@ -596,14 +597,18 @@ function oceanScene(T, canvas) {
     invalidate();
   }
   const pointers = new Map();
+  let tap, touchStart;
   const gap = (a,b) => Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
   canvas.onpointerdown = e => {
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,e);
+    touchStart = e.pointerType==='touch' && e.isPrimary && pointers.size===1 ? e : null;
+    if (!touchStart) tap=null;
   };
   canvas.onpointermove = e => {
     const last = pointers.get(e.pointerId);
     if (!last) return;
+    if (touchStart && gap(e,touchStart)>9) touchStart=tap=null;
     const dx = e.clientX-last.clientX, dy = e.clientY-last.clientY;
     pointers.set(e.pointerId,e);
     if (pointers.size === 2) {
@@ -613,7 +618,7 @@ function oceanScene(T, canvas) {
     } else if (S.overview || e.shiftKey || e.buttons === 2) pan(dx,dy);
     else orbit(-dx*.005,dy*.005);
   };
-  canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = e => pointers.delete(e.pointerId);
+  canvas.onpointerup = canvas.onlostpointercapture = e => pointers.delete(e.pointerId);
   canvas.oncontextmenu = e => e.preventDefault();
   canvas.addEventListener('wheel',e => {
     e.preventDefault();
@@ -621,7 +626,23 @@ function oceanScene(T, canvas) {
     zoom(target*Math.exp(clamp(delta*(e.ctrlKey ? .012 : .003),-.6,.6)));
     if (!e.ctrlKey && e.deltaX) orbit(-e.deltaX*.003,0);
   },{passive:false});
+  function playLabel() {
+    $('play').classList.toggle('paused',!moving);
+    $('play').setAttribute('aria-label',moving ? 'Pause waves' : 'Play waves');
+  }
+  playLabel();
+  $('play').onclick = () => {
+    moving=!moving;
+    previous=0;
+    playLabel();
+    invalidate();
+  };
   canvas.onkeydown = e => {
+    if (e.key==='Home') { e.preventDefault(); resetCamera(); }
+    if (e.key===' ' && !S.overview) {
+      e.preventDefault();
+      if (!e.repeat) $('play').click();
+    }
     if (e.key === '+' || e.key === '=') zoom(target/1.3);
     if (e.key === '-') zoom(target*1.3);
     const move = {w:[0,36],s:[0,-36],a:[36,0],d:[-36,0]}[e.key.toLowerCase()];
@@ -629,7 +650,6 @@ function oceanScene(T, canvas) {
     const delta = {ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];
     if (delta) { e.preventDefault(); if (S.overview) pan(-delta[0]*360,delta[1]*360); else orbit(...delta); }
   };
-  $('zoom').oninput = e => zoom(+e.target.value);
   function home() {
     const tonel = beach === 'tonel';
     az = tonel ? -1.24 : -.31;
@@ -638,10 +658,26 @@ function oceanScene(T, canvas) {
     panZ = tonel ? 21+(coast?.position.z || 0) : 0;
     zoom(tonel ? 78 : 29);
   }
-  $('view').onclick = home;
-  const label = () => { $('play').textContent = moving ? 'Pause' : 'Play'; };
-  label();
-  $('play').onclick = () => { moving = !moving; previous = 0; label(); invalidate(); };
+  function resetCamera() {
+    if (S.overview) { overview.reset(); invalidate(); }
+    else home();
+  }
+  canvas.ondblclick = e => { if (e.pointerType!=='touch') resetCamera(); };
+  canvas.onpointercancel = e => {
+    pointers.delete(e.pointerId);
+    touchStart=tap=null;
+  };
+  canvas.addEventListener('pointerup',e => {
+    if (!touchStart || touchStart.pointerId!==e.pointerId || gap(e,touchStart)>9 || e.timeStamp-touchStart.timeStamp>300) {
+      touchStart=tap=null;
+      return;
+    }
+    touchStart=null;
+    if (tap && e.timeStamp-tap.timeStamp<320 && gap(e,tap)<22) {
+      resetCamera();
+      tap = null;
+    } else tap=e;
+  });
   let coast, beach, wasOverview = false;
   return (h, spot) => {
     if (S.overview) {
