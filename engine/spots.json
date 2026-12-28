@@ -920,7 +920,8 @@
    1,
    1,
    0.4
-  ]
+  ],
+  "bay": "mareta"
  },
  {
   "id": "martinhal",
@@ -935,7 +936,7 @@
   "facing": 126,
   "cell": "S1",
   "wind": "sagres",
-  "factor": 1.0,
+  "factor": 0.7,
   "quality": {
    "beginner": 0.6,
    "advanced": 0,
@@ -983,7 +984,8 @@
   "area": "Sagres",
   "sets": true,
   "current": 0,
-  "hollow": 0
+  "hollow": 0,
+  "bay": "mareta"
  },
  {
   "id": "barranco",

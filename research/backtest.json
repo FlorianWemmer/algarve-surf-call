@@ -13,7 +13,7 @@
    6,
    79
   ],
-  "best_fit": 5.1,
+  "best_fit": 5.0,
   "quality": 4,
   "reliability": "medium",
   "text": "clean, chest to head high",
@@ -273,7 +273,7 @@
    10,
    86
   ],
-  "best_fit": 4.8,
+  "best_fit": 4.7,
   "quality": 4,
   "reliability": "medium",
   "text": "shoulder to head high at sunrise, fun not perfect",
@@ -1283,7 +1283,7 @@
   "date": "2025-11-14",
   "spot": "martinhal",
   "seen": 1.9,
-  "said": 0.96,
+  "said": 0.67,
   "offshore": [
    3.66,
    7.65,
@@ -1293,7 +1293,7 @@
    31,
    231
   ],
-  "best_fit": 0.5,
+  "best_fit": 0.9,
   "quality": 4,
   "reliability": "medium",
   "text": "storm session at a spot that rarely breaks, overhead walls and barrels",
@@ -1393,7 +1393,7 @@
    19,
    77
   ],
-  "best_fit": 6.2,
+  "best_fit": 6.1,
   "quality": 5,
   "reliability": "medium",
   "text": "beautiful lined-up waves, head high",
@@ -1433,7 +1433,7 @@
    33,
    355
   ],
-  "best_fit": 2.6,
+  "best_fit": 2.5,
   "quality": 4,
   "reliability": "medium",
   "text": "good, head high, sheltered",
@@ -1483,7 +1483,7 @@
   "date": "2026-01-28",
   "spot": "martinhal",
   "seen": 3.0,
-  "said": 2.35,
+  "said": 1.65,
   "offshore": [
    7.9,
    12.0,
@@ -1613,7 +1613,7 @@
    4,
    23
   ],
-  "best_fit": 4.2,
+  "best_fit": 4.1,
   "quality": 4,
   "reliability": "medium",
   "text": "clean, chest high",

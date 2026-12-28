@@ -30,20 +30,23 @@ def hhmm(x):
 
 
 def window(rows, level):
-    """Best 2-4 hour block. rows: [(hour, model row)] in daylight, consecutive."""
-    best = None
-    for n in (2, 3, 4):
-        for a in range(len(rows) - n + 1):
-            part = [r["fit"][level] for _, r in rows[a:a + n]]
-            s = sum(part) / n + 0.12 * (n - 2)                      # a longer good session wins a near tie
-            if best is None or s > best[0]:
-                best = (s, a, n)
-    if not best:
+    """The best two hours, stretched for as long as it stays nearly as good (five hours at most).
+
+    rows: [(hour, model row)] in daylight, consecutive.
+    """
+    fit = [r["fit"][level] for _, r in rows]
+    if len(fit) < 2:
         return None
-    _, a, n = best
-    part = rows[a:a + n]
-    return {"from": part[0][0], "to": part[-1][0] + 1, "score": round(sum(r["fit"][level] for _, r in part) / n, 1),
-            "face": sum(r["face"] for _, r in part) / n, "rows": part}
+    a = max(range(len(fit) - 1), key=lambda i: fit[i] + fit[i + 1])
+    b, core = a + 2, (fit[a] + fit[a + 1]) / 2
+    while b - a < 5:
+        left, right = fit[a - 1] if a else -1, fit[b] if b < len(fit) else -1
+        if max(left, right) < .86 * core:
+            break
+        a, b = (a - 1, b) if left > right else (a, b + 1)
+    part = rows[a:b]
+    return {"from": part[0][0], "to": part[-1][0] + 1, "score": round(sum(fit[a:b]) / len(part), 1),
+            "face": sum(r["face"] for _, r in part) / len(part), "rows": part}
 
 
 def words(spot, w, rows, level):
@@ -64,6 +67,8 @@ def words(spot, w, rows, level):
     move = "rising" if sum(x["trend"] for x in r) > 0 else "dropping"
     at = sum(x["tide"] for x in r) / len(r)
     where = "low" if at < .25 else "high" if at > .75 else "mid"
+    turn = next((h for (h, x), (_, y) in zip(w["rows"], w["rows"][1:]) if x["trend"] != y["trend"]), None)      # the tide turns inside the window
+    tide_ = f"{where.capitalize()} tide, {move}" if turn is None else f"{'Low' if first['trend'] < 0 else 'High'} tide around {turn + 1:02d}:00"
     after = [x for h, x in rows if h >= w["to"]]
     before = [x for h, x in rows if h < w["from"]]
     here = sum(x["fit"][level] for x in r) / len(r)
@@ -76,7 +81,7 @@ def words(spot, w, rows, level):
             tail = f" Too {'full' if last['trend'] > 0 else 'low'} after {w['to']:02d}:00."
     elif before and before[-1]["fit"][level] < here - 1.2:
         tail = f" Too {'windy' if before[-1]['ws'] < first['ws'] - .12 else 'low' if first['trend'] > 0 else 'full'} before {w['from']:02d}:00."
-    return f"{size[0].upper()}{size[1:]}, {face}{punch}, {air}. {where.capitalize()} tide, {move}.{tail}"
+    return f"{size[0].upper()}{size[1:]}, {face}{punch}, {air}. {tide_}.{tail}"
 
 
 def why_not(day_rows, level, spots):
