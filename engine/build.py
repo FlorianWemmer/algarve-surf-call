@@ -220,13 +220,14 @@ def main(now=None, keep=False):
         })
         d += timedelta(days=1)
 
-    keep = ("id", "name", "region", "bottom", "drive", "hazard", "tip", "park", "label", "good", "cams", "more")
+    exposure = json.loads((ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
+    keep = ("id", "name", "facing", "region", "bottom", "drive", "hazard", "tip", "park", "label", "good", "cams", "more")
     S = []
     cams = json.loads((ROOT / "engine/cams.json").read_text(encoding="utf-8")) if (ROOT / "engine/cams.json").exists() else {}
     for s in spots:
         s["cams"] = cams.get(s["id"], [])
         x, y = project(s["lon"], s["lat"])
-        S.append({k: s.get(k) for k in keep} | {"x": round(x, 1), "y": round(y, 1), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
+        S.append({k: s.get(k) for k in keep} | {"land": exposure[s["id"]], "x": round(x, 1), "y": round(y, 1), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
                                                  "learned": round(corr["height"].get(s["id"], 1.0), 2),
                                                  "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
     data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],

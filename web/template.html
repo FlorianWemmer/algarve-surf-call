@@ -391,7 +391,7 @@ $('simulate').onclick = async () => {
     $('ocean').hidden = false;
     panel.querySelector('.controls').hidden = false;
     updateOcean = oceanScene(three,$('ocean'));
-    updateOcean(at(S.spot));
+    updateOcean(at(S.spot),spots[S.spot]);
     $('status').hidden = true;
   } catch {
     $('status').textContent = '3D unavailable. Check the camera or try a WebGL browser with an internet connection.';
@@ -407,7 +407,7 @@ function drawSpot() {
   const seenLine = (o, title) => o ? `<p class="note"><strong>${title} ${dayName(o.date, {weekday: 'short', day: 'numeric'})}, ${esc(o.from)}${sign(o)}:</strong> ${o.face_m == null ? '' : (o.face_m < .25 ? 'flat. ' : o.face_m.toFixed(1) + ' m. ')}${esc(o.notes)}</p>` : '';
   const kind = h[4] === 'c' ? 'cross-shore' : h[4] === 'x' ? 'offshore' : 'onshore';
   const tides = d.tides.map(t => `${t[2] === 'high' ? 'High' : 'Low'} ${t[0]}`).join(', ');
-  updateOcean?.(h);
+  updateOcean?.(h,s);
   const hour = p2(D.hours[S.hour]) + ':00';
   $('selected').innerHTML = `<small>${esc(NAME[S.level])} · ${dayName(d.d, {weekday:'short', day:'numeric', month:'short'})}</small><b>${esc(s.name)}</b>`;
   $('height').textContent = h[0].toFixed(1) + ' m';

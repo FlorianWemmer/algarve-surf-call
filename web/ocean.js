@@ -61,8 +61,8 @@ void main(){
   vec3 v = normalize(cameraPosition-world);
   float r = length(cameraPosition-world);
   vec2 p = world.xz;
-  vec2 ripple = p + vec2(.11,drift*.34)*clock;
-  vec2 fine = texture2D(grain,ripple*.026).rg + texture2D(grain,(ripple*2.6-clock*.53)*.026).gb - 1.;
+  vec2 ripple = p - vec2(.11,drift*.34)*clock;
+  vec2 fine = texture2D(grain,ripple*.026).rg + texture2D(grain,(ripple*2.6-vec2(clock*.53,0.))*.026).gb - 1.;
   vec3 n = normalize(cross(dFdx(world),dFdy(world)));
   if(n.y<0.) n=-n;
   n = normalize(n+vec3(fine.x,0.,fine.y)*(.085+.24*wind)*exp(-.012*r));
@@ -82,6 +82,39 @@ void main(){
   c = mix(c,vec3(.87,.96,.97)*(.77+.32*foam),cover);
   gl_FragColor=vec4(mix(c,vec3(.85,.87,.83),1.-exp(-.003*r)),1.);
 }`;
+
+// Place the headlands at the measured OSM ray distances. Relief is illustrative.
+function headlands(T, spot, grain) {
+  const vertices = [];
+  for (let i=0; i<180; i++) {
+    const a = spot.land[i], b = spot.land[(i+1)%180];
+    if (!a || !b || Math.max(a,b) > Math.min(a,b)*1.45) continue;
+    const angle = j => (2*j-spot.facing)*Math.PI/180;
+    const edge = (j,d,y) => [d*1000*Math.sin(angle(j)),y,-29-d*1000*Math.cos(angle(j))];
+    const relief = j => 21+7*Math.sin(5*angle(j))+4*Math.sin(17*angle(j))+1.5*Math.sin(53*angle(j));
+    const l = edge(i,a,-7), r = edge(i+1,b,-7);
+    const topL = edge(i,a,relief(i)), topR = edge(i+1,b,relief(i+1));
+    vertices.push(...l,...r,...topL,...topL,...r,...topR);
+  }
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  return new T.Mesh(geometry,new T.ShaderMaterial({
+    side:T.DoubleSide, uniforms:{grain:{value:grain}},
+    vertexShader:`varying vec3 point;
+      void main(){point=position; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec3 point; uniform sampler2D grain;
+      void main(){
+        vec2 p = vec2(point.x+point.z*.83,point.y);
+        float ridge = texture2D(grain,p*vec2(.001,.0003)).r;
+        float band = texture2D(grain,p*vec2(.005,.009)).r;
+        float n = texture2D(grain,p*.023).r;
+        float fog = 1.-exp(-.0012*distance(cameraPosition,point));
+        vec3 rock = mix(vec3(.15,.17,.18),vec3(.81,.61,.39),.6*ridge+.27*band+.13*n);
+        rock *= .68+.32*smoothstep(.0,7.,point.y);
+        gl_FragColor = vec4(mix(rock,vec3(.88,.87,.79),fog),1.);
+      }`
+  }));
+}
 
 function oceanScene(T, canvas) {
   const renderer = new T.WebGLRenderer({canvas, powerPreference:'low-power', alpha:false});
@@ -158,9 +191,18 @@ function oceanScene(T, canvas) {
     elevation = clamp(elevation+dy,.055,1.15);
     invalidate();
   }
-  canvas.onpointerdown = e => canvas.setPointerCapture(e.pointerId);
+  let x, y;
+  canvas.onpointerdown = e => {
+    if (!e.isPrimary) return;
+    canvas.setPointerCapture(e.pointerId);
+    x = e.clientX;
+    y = e.clientY;
+  };
   canvas.onpointermove = e => {
-    if (canvas.hasPointerCapture(e.pointerId)) orbit(-e.movementX*.005,e.movementY*.005);
+    if (!canvas.hasPointerCapture(e.pointerId)) return;
+    orbit((x-e.clientX)*.005,(e.clientY-y)*.005);
+    x = e.clientX;
+    y = e.clientY;
   };
   canvas.onkeydown = e => {
     const delta = {ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];
@@ -175,7 +217,18 @@ function oceanScene(T, canvas) {
   const label = () => { $('play').textContent = moving ? 'Pause' : 'Play'; };
   label();
   $('play').onclick = () => { moving = !moving; previous = 0; label(); invalidate(); };
-  return h => {
+  let coast, beach;
+  return (h, spot) => {
+    if (beach !== spot.id) {
+      if (coast) {
+        scene.remove(coast);
+        coast.geometry.dispose();
+        coast.material.dispose();
+      }
+      beach = spot.id;
+      coast = headlands(T,spot,grain);
+      scene.add(coast);
+    }
     const period = h[5] || 8;
     uniforms.face.value = h[0];
     uniforms.omega.value = 2*Math.PI/period;
