@@ -349,7 +349,8 @@ const row = (who, id, from, to, txt, alt, l, h) => `<button class="pick${txt ? '
 const mid = (a, b) => Math.floor((a + b - 1) / 2);
 function drawCall() {
   const d = day(), past = d.d < today, me = d.picks[S.level], lead = me.spots[0], b = lead && d.best[S.level][lead];
-  const title = !lead ? `${relDay()}: no session worth it` : `${relDay()}: ${spots[lead].name}, ${span(b[0], b[1])}`;
+  const missing = !Object.values(d.best[S.level]).some(Boolean);
+  const title = missing ? `${relDay()}: forecast unavailable` : !lead ? `${relDay()}: no session worth it` : `${relDay()}: ${spots[lead].name}, ${span(b[0], b[1])}`;
   const note = D.notes[d.d] || '';
   const sure = {high: 'Forecast models agree.', medium: 'Forecast models mostly agree.', low: 'Early outlook, expect changes.'}[d.conf];
   const mine = Object.entries(me.half).map(([part, o]) => o.length
@@ -359,7 +360,7 @@ function drawCall() {
     const p = d.picks[l], id = p.spots[0], x = id && d.best[l][id];
     return id ? row(NAME[l], id, x[0], x[1], '', '', l, mid(x[0], x[1])) : `<div class="pick slim"><span class="who cond">${NAME[l]}</span><span class="where cond soft">No session</span></div>`;
   }).join('');
-  $('brief').innerHTML = `<h1>${esc(title)}</h1><p class="soft">${esc(note || (past ? 'What the models say happened.' : sure) + (lead ? '' : ' ' + me.why))}</p>`;
+  $('brief').innerHTML = `<h1>${esc(title)}</h1><p class="soft">${esc(missing ? me.why : [note || (past ? 'What the models say happened.' : sure), !lead && me.why].filter(Boolean).join(' '))}</p>`;
   $('call').innerHTML = `${mine}${rest}${together(d.picks.together)}`;
 }
 function together(t) {
@@ -551,11 +552,11 @@ function drawSpot() {
 
 function drawGrid() {
   const d = day();
-  const list = D.spots.filter(s => s.levels.includes(S.level)).map(s => [s, d.best[S.level][s.id]]).sort((a, b) => b[1][2] - a[1][2]);
-  const shown = S.all ? list : list.filter(([, b], i) => i < 3 || (i < 8 && b[2] >= 1.5));
+  const list = D.spots.filter(s => s.levels.includes(S.level)).map(s => [s, d.best[S.level][s.id]]).sort((a, b) => (b[1]?.[2] ?? -1) - (a[1]?.[2] ?? -1));
+  const shown = S.all ? list : list.filter(([, b], i) => i < 3 || (i < 8 && b?.[2] >= 1.5));
   $('gridtitle').textContent = `Hour by hour, ${NAME[S.level].toLowerCase()}`;
   $('grid').innerHTML = `<div class="row head"><span></span><div class="cells">${D.hours.map(h => `<span>${p2(h)}</span>`).join('')}</div><span></span></div>` +
-    shown.map(([s, b]) => `<div class="row ${s.id === S.spot ? 'sel' : ''}"><button id="g-${s.id}" data-s="${s.id}">${esc(s.name)}</button><div class="cells">${D.hours.map((h, i) => { const v = fit(s.id, i), on = d.light.includes(h); return `<span class="c${on ? tier(v) : 0} ${s.id === S.spot && i === S.hour ? 'at' : ''}" data-s="${s.id}" data-h="${i}" title="${esc(s.name)} ${p2(h)}:00, ${v}/10, ${metres(at(s.id,i)[0])}">${on && v >= 1.5 ? Math.round(v) : ''}</span>`; }).join('')}</div><span class="best">${b[2] >= 1.5 ? `${span(b[0], b[1])}, ${metres(b[3])}` : '<span class="soft">skip</span>'}</span></div>`).join('') +
+    shown.map(([s, b]) => `<div class="row ${s.id === S.spot ? 'sel' : ''}"><button id="g-${s.id}" data-s="${s.id}">${esc(s.name)}</button><div class="cells">${D.hours.map((h, i) => { const v = fit(s.id, i), on = d.light.includes(h); return `<span class="c${on ? tier(v) : 0} ${s.id === S.spot && i === S.hour ? 'at' : ''}" data-s="${s.id}" data-h="${i}" title="${esc(s.name)} ${p2(h)}:00, ${v}/10, ${metres(at(s.id,i)[0])}">${on && v >= 1.5 ? Math.round(v) : ''}</span>`; }).join('')}</div><span class="best">${!b ? '<span class="soft">No data</span>' : b[2] >= 1.5 ? `${span(b[0], b[1])}, ${metres(b[3])}` : '<span class="soft">skip</span>'}</span></div>`).join('') +
     (list.length > shown.length || S.all ? `<button class="more" id="more">${S.all ? 'Show only the best' : `Show all ${list.length}`}</button>` : '');
 }
 
