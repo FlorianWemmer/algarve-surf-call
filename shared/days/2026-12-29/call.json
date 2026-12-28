@@ -1,5 +1,5 @@
 {
- "made": "2026-12-28T22:41",
+ "made": "2026-12-28T22:43",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -26,14 +26,14 @@
    77
   ],
   [
-   9,
-   19,
-   104
+   8,
+   18,
+   102
   ],
   [
    9,
    18,
-   111
+   109
   ]
  ],
  "tides": [
@@ -64,9 +64,9 @@
     "meia-praia",
     9,
     11,
-    8.1,
-    0.48,
-    "Ankle to knee, clean, light NE cross-wind. Mid tide, dropping. Too windy after 11:00."
+    7.0,
+    0.43,
+    "Ankle to knee, clean, light NE offshore. Mid tide, dropping. Too windy after 11:00."
    ],
    [
     "burgau",
@@ -79,10 +79,10 @@
    [
     "praia-da-rocha",
     9,
-    12,
-    6.9,
-    0.57,
-    "Knee to waist, clean, hardly any wind. Mid tide, dropping. Too full before 09:00."
+    13,
+    6.7,
+    0.6,
+    "Knee to waist, clean, hardly any wind. Low tide around 12:00. Too windy after 13:00."
    ]
   ],
   "advanced": [
@@ -91,8 +91,8 @@
     9,
     12,
     7.9,
-    1.59,
-    "Shoulder to head high, clean, hardly any wind. Mid tide, dropping. Too full before 09:00."
+    1.61,
+    "Head high plus, clean, hardly any wind. Mid tide, dropping. Too full before 09:00."
    ],
    [
     "beliche",
@@ -104,21 +104,29 @@
    ],
    [
     "zavial-beach",
-    14,
+    13,
     17,
-    3.9,
-    1.93,
+    3.8,
+    1.94,
     "Head high plus, mostly clean, light E cross-wind. Mid tide, rising."
    ]
   ],
   "expert": [
    [
+    "tonel",
+    9,
+    14,
+    7.8,
+    2.2,
+    "Overhead, clean, light E offshore. Low tide around 12:00. Too full before 09:00."
+   ],
+   [
     "amado",
     8,
     10,
     8.1,
-    2.72,
-    "Well overhead, clean, light E offshore. Mid tide, dropping. Too low after 10:00."
+    2.43,
+    "Overhead, clean, light E offshore. Mid tide, dropping. Too low after 10:00."
    ],
    [
     "carrapateira-left",
@@ -127,14 +135,6 @@
     8.1,
     2.75,
     "Well overhead, clean, sheltered from the E wind. Low tide around 12:00. Too full before 09:00."
-   ],
-   [
-    "tonel",
-    9,
-    14,
-    7.7,
-    2.2,
-    "Overhead, clean, light E offshore. Low tide around 12:00. Too full before 09:00."
    ]
   ]
  },

@@ -45,12 +45,13 @@ def gaps(last):
 
 def factor(rep, cam):
     w, m = 1 / PRIOR ** 2, 0.0
+    odd = lambda x: max(-.6, min(.6, x))                           # a day almost twice off tells about its weather data, not about the beach
     if rep:
-        days = [st.mean(v) for v in rep.values()]
+        days = [odd(st.mean(v)) for v in rep.values()]
         k = len(days) / REPORT ** 2
         w, m = w + k, m + k * st.mean(days)
     if cam:
-        days = [st.mean(v) for v in cam.values()]
+        days = [odd(st.mean(v)) for v in cam.values()]
         k = 1 / (CAM_SCALE ** 2 + CAM_DAY ** 2 / len(days))
         w, m = w + k, m + k * st.mean(days)
     return math.exp(m / w)
