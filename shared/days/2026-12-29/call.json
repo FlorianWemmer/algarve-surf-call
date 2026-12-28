@@ -1,6 +1,6 @@
 {
- "made": "2026-12-28T23:08",
- "data": "2026-12-28T23:08",
+ "made": "2026-12-28T23:09",
+ "data": "2026-12-28T23:09",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -93,7 +93,7 @@
     11,
     7.7,
     1.64,
-    "Head high plus, clean, hardly any wind. Punchy, lip may throw (estimate), short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
+    "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ],
    [
     "cabanas-velhas",
@@ -101,7 +101,7 @@
     14,
     5.0,
     1.11,
-    "Chest high, clean, light E offshore. Gentle, soft lip. Low tide around 12:00. Too full before 09:00."
+    "Chest high, clean, light E offshore. Gentle, lip mostly soft. Low tide around 12:00. Too full before 09:00."
    ],
    [
     "beliche",
@@ -109,7 +109,7 @@
     10,
     4.5,
     1.12,
-    "Chest high, clean, light NE offshore. Solid, soft lip, long walls. Mid tide, dropping."
+    "Chest high, clean, light NE offshore. Solid, lip mostly soft, long walls. Mid tide, dropping."
    ]
   ],
   "expert": [
@@ -127,7 +127,7 @@
     10,
     8.2,
     2.45,
-    "Overhead, clean, light E offshore. Heavy, lip likely throws (estimate), short shoulders. Mid tide, dropping. Too low after 10:00."
+    "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 10:00."
    ],
    [
     "carrapateira-left",
@@ -135,7 +135,7 @@
     14,
     8.2,
     2.8,
-    "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws (estimate). Low tide around 12:00. Too full before 09:00."
+    "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Low tide around 12:00. Too full before 09:00."
    ]
   ]
  },
