@@ -870,7 +870,8 @@
     0.75
    ],
    "from": "guides' closing face 2.5 m; too big offshore 3.5 m"
-  }
+  },
+  "north": 0.12
  },
  {
   "id": "tonel",
@@ -946,7 +947,8 @@
     1
    ],
    "from": "guides' closing face 3.0 m; too big offshore 2.5 m"
-  }
+  },
+  "north": 0.12
  },
  {
   "id": "mareta",
@@ -1172,7 +1174,8 @@
     1
    ],
    "from": "guides' upper working face 1.8 m; too big offshore 3.5 m"
-  }
+  },
+  "north": 0.12
  },
  {
   "id": "ingrina",
@@ -1239,7 +1242,8 @@
   "area": "Zavial",
   "sets": true,
   "current": 3,
-  "hollow": 3
+  "hollow": 3,
+  "north": 0.12
  },
  {
   "id": "zavial-point",
@@ -1306,7 +1310,8 @@
   "sets": true,
   "bay": "zavial",
   "current": 2,
-  "hollow": 3
+  "hollow": 3,
+  "north": 0.12
  },
  {
   "id": "zavial-beach",
@@ -1382,7 +1387,8 @@
     1
    ],
    "from": "guides' upper working face 1.8 m; too big offshore 3.0 m"
-  }
+  },
+  "north": 0.12
  },
  {
   "id": "salema",
@@ -1456,7 +1462,8 @@
     1
    ],
    "from": "guess: median of the south beaches"
-  }
+  },
+  "north": 0.12
  },
  {
   "id": "cabanas-velhas",
@@ -1523,7 +1530,8 @@
   "area": "Burgau",
   "sets": true,
   "current": 1,
-  "hollow": 1
+  "hollow": 1,
+  "north": 0.12
  },
  {
   "id": "burgau",
@@ -1598,7 +1606,8 @@
     1
    ],
    "from": "guides' closing face 2.0 m"
-  }
+  },
+  "north": 0.12
  },
  {
   "id": "luz-beach",
@@ -1748,7 +1757,8 @@
     0.75
    ],
    "from": "guides' upper working face 1.5 m"
-  }
+  },
+  "north": 0.12
  },
  {
   "id": "meia-praia",
@@ -1897,7 +1907,8 @@
     1
    ],
    "from": "guess: median of the south beaches"
-  }
+  },
+  "north": 0.12
  },
  {
   "id": "praia-da-rocha",

@@ -184,7 +184,8 @@ def reach(spot, direction, period, old):
     if new is None or (SEAFLOOR == "blend" and spot["region"] == "west"):
         return old
     share = new if SEAFLOOR == "trace" else math.sqrt(new * old) * spot.get("floor_scale", 1)
-    return min(1.1, share * math.exp(-LONG * (max(6, min(18, period)) - 12) / 3))
+    turn = max(-40, min(40, angdiff(direction, 310))) / 20 * spot.get("north", 0)       # Beliche, Tonel and the bays from Barranco to Porto de Mos get more
+    return min(1.1, share * math.exp(turn - LONG * (max(6, min(18, period)) - 12) / 3))  # from NW than from W: guides say .28, two measured videos agree, half is used
 
 
 def arriving(spot, raw, off, view, i):
