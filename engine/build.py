@@ -10,6 +10,7 @@ from geometry import xy
 ROOT = Path(__file__).resolve().parent.parent
 MIN_SCORE = {"beginner": 3.5, "advanced": 3.0, "expert": 3.0}      # below this we say so instead of picking
 DRIVE_COST = [(0, 0), (20, 0.1), (45, 0.7), (75, 1.6), (100, 2.4)]  # points a drive has to be worth
+STICK = 0.5                        # our call for a day only changes when another beach is this many points better: 9 instead of 23 changes in 100 updates
 
 BODY = [(.25, "flat"), (.5, "ankle to knee"), (.75, "knee to waist"), (1.0, "waist to chest"), (1.3, "chest high"),
         (1.6, "shoulder to head high"), (2.0, "head high plus"), (2.5, "overhead"), (3.2, "well overhead"), (99, "double overhead or more")]
@@ -130,6 +131,37 @@ def half(spots, rows, level, drive, lo, hi):
     return [x for _, x in sorted(out, key=lambda p: -p[0])[:3]]
 
 
+def minutes(a, b):
+    """By road from one beach to another, roughly: 1.6 minutes per km as the crow flies, plus 5. Never less than their
+    drives from home differ, never more than going back through home."""
+    north, east = (a["lat"] - b["lat"]) * 111.2, (a["lon"] - b["lon"]) * 88.7
+    return max(abs(a["drive"] - b["drive"]), min(a["drive"] + b["drive"], round(5 + 1.6 * math.hypot(north, east))))
+
+
+def plan_b(spots, rows, level, first, w, unseen):
+    """The best beach to move to when the first choice turns out bad: what is left of the day after the drive, minus the drive."""
+    found = []
+    for s in spots:
+        if s["id"] == first["id"] or not s["quality"][level]:
+            continue
+        far = minutes(first, s)
+        start = w["from"] + max(1, round((far + 20) / 60))                # 20 minutes to look, decide and change
+        x = window([r for r in rows[s["id"]] if r[0] >= start], level)
+        if x and x["score"] >= MIN_SCORE[level]:
+            found.append((x["score"] - model.lerp(far, DRIVE_COST) - unseen[s["id"]], x["score"], s["id"], x["from"], x["to"], far))
+    if not found:
+        return None
+    _, score, id, a, b, far = max(found)
+    return {"spot": id, "from": a, "to": b, "score": score, "drive": far}
+
+
+def last_call(day):
+    """{level: the beach we named last time for this day}, from the daily log."""
+    f = journal.DIR / day / "call.json"
+    said = json.loads(f.read_text(encoding="utf-8"))["picks"] if f.exists() else {}
+    return {lv: p[0][0] for lv, p in said.items() if isinstance(p, list) and p}
+
+
 def together(spots, rows, drive):
     """One area for the whole group: every level surfs within minutes of the others, in the same three hours."""
     group, best = trip.levels(), None
@@ -177,7 +209,11 @@ def main(now=None, keep=False):
     times, spots = out["times"], out["spots"]
     # A drive has to be worth it. So has a sheltered beach none of us has looked at yet: those are the least certain sizes.
     seen = {o["spot"] for o in corr["log"]}
-    drive = {s["id"]: model.lerp(s["drive"], DRIVE_COST) + (1.0 if s["region"] != "west" and s["id"] not in seen else 0) for s in spots}
+    unseen = {s["id"]: 1.0 if s["region"] != "west" and s["id"] not in seen else 0 for s in spots}
+    drive = {s["id"]: model.lerp(s["drive"], DRIVE_COST) + unseen[s["id"]] for s in spots}
+    looks = {s["id"]: len({(o["date"], o["from"]) for o in corr["log"] if o["spot"] == s["id"] and o["source"] != "cam" and o["face_m"] is not None}) for s in spots}
+    known = lambda s, lv: {"bias": corr["quality"].get(lv, {}).get(s["id"], 0), "hold": corr.get("closes", {}).get(s["id"], 1.0)}
+    by_id = {s["id"]: s for s in spots}
     idx = {t: i for i, t in enumerate(times)}
     z = out["sea"]
     sun = raw["sun"]
@@ -212,19 +248,32 @@ def main(now=None, keep=False):
         rows = {s["id"]: [(h, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in open_] for s in spots}
         full = {s["id"]: [(h, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in light] for s in spots}
         best = {lv: {} for lv in model.LEVELS}
-        picks = {}
+        picks, said, zero = {}, last_call(key), idx[f"{key}T00:00"]
         for lv in model.LEVELS:
-            cand = []
+            cand, wins = [], {}
             for s in spots:
                 w = window(rows[s["id"]], lv) or window(full[s["id"]], lv)
                 if w:
                     best[lv][s["id"]] = [w["from"], w["to"], w["score"], round(w["face"], 2), words(s, w, rows[s["id"]] or full[s["id"]], lv)]
                     if rows[s["id"]] and s["quality"][lv]:
                         cand.append((w["score"] - drive[s["id"]], w["score"], s["id"]))
+                        wins[s["id"]] = w
             cand.sort(reverse=True)
             good = [c for c in cand if c[1] >= MIN_SCORE[lv]]
+            kept = next((c for c in good if c[2] == said.get(lv) and c[0] > good[0][0] - STICK), None)
+            if kept:                                                    # what we said last time stays, unless something is clearly better
+                good = [kept] + [c for c in good if c != kept]
+            cost = {id: c - (STICK if kept and id == kept[2] else 0) for id, c in drive.items()}
             picks[lv] = {"spots": [c[2] for c in good[:3]]} if good else {"spots": [], "why": why_not(full, lv, spots)}
-            am, pm = half(spots, rows, lv, drive, 0, 13), half(spots, rows, lv, drive, 12, 24)
+            sure = lambda id, a, b: model.odds(by_id[id], lv, out["hours"][id], zero + a, zero + b, max(0, (d - now.date()).days), looks[id], **known(by_id[id], lv))
+            if good:                                                    # new for the page: how sure, when to turn round, and where to go then
+                top, w = by_id[good[0][2]], wins[good[0][2]]
+                picks[lv]["odds"] = {c[2]: sure(c[2], wins[c[2]]["from"], wins[c[2]]["to"]) for c in good[:3]}
+                picks[lv]["works"] = model.works(top, lv, out["hours"][top["id"]], zero + w["from"], zero + w["to"], **known(top, lv))
+                picks[lv]["plan_b"] = b = plan_b(spots, rows, lv, top, w, unseen)
+                if b:
+                    b["odds"] = sure(b["spot"], b["from"], b["to"])
+            am, pm = half(spots, rows, lv, cost, 0, 13), half(spots, rows, lv, cost, 12, 24)
             if am and pm and am[0][0] == pm[0][0] and len(pm if am[0][3] >= pm[0][3] else am) > 1:
                 weaker = pm if am[0][3] >= pm[0][3] else am             # same spot wins twice: offer something else for the other half
                 weaker[0], weaker[1] = weaker[1], weaker[0]
@@ -276,6 +325,20 @@ def main(now=None, keep=False):
     return data
 
 
+def chances(o):
+    n = lambda x: "hardly ever" if x < .05 else "nearly always" if x > .95 else f"{max(1, min(9, round(x * 10)))} in 10"
+    return f"Good session: {n(o[0])}. Wasted: {n(o[1])}. Average {o[2]}/10."
+
+
+def advice(p, name):
+    """When to turn round, and where to go then."""
+    top, b, w = name[p["spots"][0]], p.get("plan_b"), p.get("works")
+    cam = f"Look at the {top['name']} cam before you leave. " if any(not c.get("nearby") for c in top["cams"]) and top["drive"] >= 15 else ""
+    size = f"Works with sets of {w[0]:.1f} to {w[1]:.1f} m. " if w else ""
+    move = f"Outside that, closing out or blown out: {name[b['spot']]['name']} {b['from']:02d}-{b['to']:02d}h, {b['drive']} min from there ({b['score']}/10)." if b else "Outside that, call it a day: nothing else is worth the drive."
+    return cam + size + move
+
+
 def show(data, day=None):
     """The same call as text, for the terminal and for the daily chat."""
     now = datetime.fromisoformat(data["built"])
@@ -314,6 +377,10 @@ def show(data, day=None):
         for n, s in enumerate(p["spots"]):
             a, b, sc, f, txt = D["best"][lv][s]
             print(f"\n{lv.upper() if n == 0 else '   or':9} {name[s]['name']} {a:02d}-{b:02d}h  {sc}/10  {f:.1f} m, likely {f * model.AT_BEACH[0]:.1f} to {f * model.AT_BEACH[1]:.1f}  ({name[s]['drive']} min)\n          {txt}{company(s, a, b)}{waits(s, a, b)}")
+            if s in p.get("odds", {}):
+                print(f"          {chances(p['odds'][s])}")
+        if p["spots"] and "works" in p:
+            print(f"\n          {advice(p, name)}")
     t = D["picks"]["together"]
     print("\nTOGETHER ", f"around {t['area']} {t['from']:02d}-{t['to']:02d}h: " + ", ".join(f"{lv} {name[s]['name']}" for lv, s in t["who"].items()) if t else "no area suits everyone")
 
