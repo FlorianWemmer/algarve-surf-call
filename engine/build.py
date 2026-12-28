@@ -56,13 +56,18 @@ def hhmm(x):
     return f"{(h + (m == 60)) % 24:02d}:{m % 60:02d}"
 
 
+def available(row, level):
+    """A closed or missing hour breaks a session even when its neighbours score well."""
+    return not row["gone"] and level not in row.get("closed", ()) and row["storm"] < session.STORMY
+
+
 def window(rows, level):
     """The best two hours, stretched for as long as it stays nearly as good (five hours at most). None when there are no two hours in a row.
 
     rows: [(hour, model row)] in daylight. Hours with missing wind or waves are gaps: a window never touches or crosses one.
     """
     fit = [r["fit"][level] for _, r in rows]
-    good = [not r["gone"] for _, r in rows]
+    good = [available(r, level) for _, r in rows]
     joined = [good[i] and good[i + 1] and rows[i + 1][0] == rows[i][0] + 1 for i in range(len(rows) - 1)]
     if not any(joined):
         return None
@@ -202,9 +207,11 @@ def together(spots, rows, drive):
         for a in range(len(hours) - 2):
             if hours[a + 2] != hours[a] + 2 or any(r["gone"] for s in S for _, r in rows[s["id"]][a:a + 3]):
                 continue                                            # never across a gap in the data
+            options = [(s["id"], rows[s["id"]][a:a + 3]) for s in S]
             who = {}
             for lv in group:
-                who[lv] = max(((sum(r["fit"][lv] for _, r in rows[s["id"]][a:a + 3]) / 3, s["id"]) for s in S))
+                who[lv] = max(((sum(r["fit"][lv] for _, r in part) / 3, spot)
+                               for spot, part in options if all(available(r, lv) for _, r in part)), default=(0, None))
             low = min(v for v, _ in who.values())
             total = low + .4 * sum(v for v, _ in who.values()) / len(who) - min(drive[s["id"]] for s in S)
             if low >= 3 and (best is None or total > best[0]):
@@ -291,7 +298,11 @@ def main(now=None, keep=False):
         h = (w[0] + w[1] - 1) // 2 if w else 12
         i = idx[f"{key}T{h:02d}:00"]
         r, o = out["hours"][s["id"]][i], out["offshore"]["W3" if s["region"] == "west" else "SW"][i]
-        x = None if r["gone"] else paddle.route(s["id"], r, times[i], out["sea"][i], o["dir"], limits=s["max_face"])
+        if not available(r, "advanced"):
+            return None
+        x = paddle.route(s["id"], r, times[i], out["sea"][i], o["dir"], limits=s["max_face"])
+        if x and not available(r, "beginner"):
+            x["beginner"] = {"text": "", "stay": None}
         return x and {"h": h, "ok": x["ok"], "sure": x["confidence"], "text": x["text"], "current": r["current"]["say"], "beginner": x["beginner"]["text"], "stay": x["beginner"]["stay"],
                       **({k: x[k] for k in ("line", "exit", "exit_text", "why", "warn", "levels", "type", "seen_on", "metres")} if x["ok"] else {})}
     dates = sorted({t[:10] for t in times})
