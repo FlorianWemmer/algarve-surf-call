@@ -22,7 +22,7 @@ Tide: high 04:20 (3.5 m), low 10:40 (0.6 m), high 16:55 (3.2 m), low 22:50 (0.8 
 - **Mareta** 12:00–12:30: 0.5 m seen, 0.7 m by the model afterwards; open faces, 1/5 advanced, 4/5 beginner. Small but going well: knee high, low energy, offshore, open faces. The larger sets were perfect beginner longboard waves. Very crowded.
 - **Tonel** 13:00–13:30: 2.8 m seen, 2.4 m by the model afterwards; open faces, 1/5 advanced. 2.5 to 3 m, maybe more. Strong cross-offshore wind, mostly blown out, few clean waves. Open faces, no closeouts. Very strong current. Too big and intense for us.
 - **Beliche** 16:00–17:30, surfed: 1.5 m seen, 1.1 m by the model afterwards (estimated); 3.5/5 advanced. Our choice at sunset, high tide. Around head high, good power, glassy, hardly any wind, medium crowd. A lot of backwash at high tide. Size corrected on 28 Dec: first noted as 1.75 m, on second thought maybe only 1.5.
-- **Mareta** 16:30–17:00: flat seen, 0.6 m by the model afterwards. Flat at high tide.
+- **Mareta** 16:30–17:00: flat seen, 0.5 m by the model afterwards. Flat at high tide.
 
 ## What we learned
 

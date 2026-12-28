@@ -30,6 +30,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
    - `ratings` are 1-5 stars per level. The group's own stars are "advanced".
    - Logging the same date, spot and start time again corrects your own entry. Everybody's entries carry their name (`by`); add `"by":"..."` when you log for somebody else.
 2. **Forecast.** `python3 surf.py update` pulls fresh data, relearns, rebuilds the page and the daily log, prints the call and shares it.
+   - **Videos from the group beat everything**, also what they noted by eye. Measure them: a standing rider is about 1.6 m tall on the board, crest to trough divided by that, times 0.8, is the face. Say whether you see main sets, waves in between or only insides, and log it with `"source":"video"`. Videos stay out of the repository.
 3. **Webcams**, one input among several, never the main one. Look at the spots that are recommended, and at yesterday's picks. Open the 24-hour player in a browser: `https://webcams.windy.com/webcams/public/embed/player/<id>/day` (the number in each `url` in `engine/cams.json`). Wait about 7 seconds, then click along the bar at the bottom to step through the daylight; the time shows at the bottom right.
    - Note: closing out or shoulders, how many people, how it changes with the tide, size against a surfer. One picture is one moment: look at several before you call something a pattern, and include the ones that don't fit.
    - Log it: `{"date":"...","from":"15:00","to":"15:15","spot":"arrifana","face_m":1.9,"approx":true,"shape":"open","source":"cam","short":"clean lines and busy at 15:00, whole bay closing out at 09:00.","notes":"..."}`. `short` appears in the recommendation for two days. Leave the size out when you can not judge it. No ratings from a cam. Count the surfers too and add a line to `research/crowd_counts.csv` (date, time, spot, surfers, source, share of the beach in the picture, size, surface). Skip spots the group saw themselves that day.
@@ -56,6 +57,8 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `engine/share.py` | pull and push |
 | `engine/geometry.py` | swell shares from the real coastline; run it after moving a spot or changing `facing` |
 | `data/geo/sandbanks.json` | where the banks and rips were on 26 Dec 2026, per beach, with how sure we are |
+| `engine/sets.py` | how often main sets come, how big and frequent the waves in between are; tested on 12 buoys (`research/sets.md`) |
+| `engine/check_engine.py` | 36 self-tests in 2 seconds: run it after every change to the engine |
 | `engine/crowd.py` | surfers to expect at each beach and hour. Learns from `research/crowd_counts*.csv` and from `crowd` in the diary: `python3 engine/crowd.py fit` |
 | `engine/tune.py` | sizes and close-out limits of the beaches with a webcam, from old reports and `research/cam_archive.json` |
 | `engine/bench.py` | judges any change on old reports; keep `2025-07-01` onwards as the final test: `python3 engine/bench.py 2025-07-01` |

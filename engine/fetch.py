@@ -58,6 +58,14 @@ def points(d):
     return ",".join(str(a) for a, _ in d.values()), ",".join(str(b) for _, b in d.values())
 
 
+def clock(h, offset=0):
+    """Hourly lists on real Portuguese clock time. Open-Meteo stamps a whole answer with one offset, today's, so everything beyond a
+    clock change is an hour off: summer days pulled in December came back in UTC, equal to the last digit."""
+    at = {datetime.fromisoformat(t) - timedelta(seconds=offset): i for i, t in enumerate(h["time"])}
+    row = [at.get(trip.to_utc(datetime.fromisoformat(t))) for t in h["time"]]
+    return {k: v if k == "time" or not isinstance(v, list) or len(v) != len(row) else [None if i is None else v[i] for i in row] for k, v in h.items()}
+
+
 def shared_hours(d, today=None):
     """Cut waves, sea and wind to the hours all of them have: the model reads them by position, and an older copy starts on another day.
 
@@ -84,18 +92,20 @@ def pull():
     def waves():
         lat, lon = points(CELLS)
         r = get(marine, {"latitude": lat, "longitude": lon, "hourly": ",".join(WAVE_VARS), "models": ",".join(WAVE_MODELS), **base})
-        return {"waves": {k: {"at": [w["latitude"], w["longitude"]], **w["hourly"]} for k, w in zip(CELLS, r)}}
+        return {"waves": {k: {"at": [w["latitude"], w["longitude"]], **clock(w["hourly"], w.get("utc_offset_seconds", 0))} for k, w in zip(CELLS, r)}}
 
     def sea():
         r = get(marine, {"latitude": 37.0, "longitude": -8.917, "hourly": "sea_level_height_msl,sea_surface_temperature", **base})
-        return {"sea": {"sagres": r["hourly"]}}
+        return {"sea": {"sagres": clock(r["hourly"], r.get("utc_offset_seconds", 0))}}
 
     def wind():
         lat, lon = points(WIND_SITES)
         r = get("https://api.open-meteo.com/v1/forecast", {"latitude": lat, "longitude": lon, "hourly": ",".join(WIND_VARS), "models": ",".join(WIND_MODELS),
                 "daily": "sunrise,sunset", "wind_speed_unit": "kmh", **base})
-        return {"wind": {k: w["hourly"] for k, w in zip(WIND_SITES, r)},
-                "sun": {k.split("_")[0]: v for k, v in r[0]["daily"].items() if k == "time" or "best_match" in k or "_" not in k}}
+        off = timedelta(seconds=r[0].get("utc_offset_seconds", 0))
+        sun = {k.split("_")[0]: v for k, v in r[0]["daily"].items() if k == "time" or "best_match" in k or "_" not in k}
+        return {"wind": {k: clock(w["hourly"], w.get("utc_offset_seconds", 0)) for k, w in zip(WIND_SITES, r)},
+                "sun": {k: v if k == "time" else [t and trip.to_local(datetime.fromisoformat(t) - off).isoformat(timespec="minutes") for t in v] for k, v in sun.items()}}
 
     f = ROOT / "data/raw/latest.json"
     old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}

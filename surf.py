@@ -46,8 +46,8 @@ def blind_forecast(o):
             best = d
     if best is None or o["spot"] not in best["faces"]:
         return None
-    rows = learn.mean_at([{"face": x} for x in best["faces"][o["spot"]]], best["times"], o["date"], o["from"], o["to"])
-    return round(sum(r["face"] for r in rows) / len(rows), 2)
+    rows = learn.mean_at([{"face": x, "gone": x is None} for x in best["faces"][o["spot"]]], best["times"], o["date"], o["from"], o["to"])
+    return None if rows[0]["gone"] else round(sum(r["face"] for r in rows) / len(rows), 2)
 
 
 def start(first, last, title=None):
@@ -83,16 +83,22 @@ def clean(o, known):
         raise SystemExit(f"Not saved. Unknown spot '{o['spot']}'. Choose one of: {', '.join(sorted(known))}")
     try:
         day = date.fromisoformat(o["date"])
+        o["date"] = day.isoformat()                                # "20270302" is a date too, but nothing would ever match it
         for k in ("from", "to"):
             h, m = o[k].split(":")
             o[k] = f"{int(h):02d}:{int(m):02d}"
         start = datetime.fromisoformat(f"{day}T{o['from']}")
-    except ValueError:
+        end = datetime.fromisoformat(f"{day}T{o['to']}") if o["to"] != "24:00" else start
+    except (ValueError, AttributeError, TypeError):
         raise SystemExit(f"Not saved. {who}: write dates like 2027-03-02 and times like 09:30.")
+    if end < start:
+        raise SystemExit(f"Not saved. {who}: it ends at {o['to']}, before it starts at {o['from']}.")
     if start > trip.now():
         raise SystemExit(f"Not saved. {who} at {o['from']} is still to come.")
+    if (trip.now() - start).days > 300:
+        raise SystemExit(f"Not saved. {who} is almost a year ago or more. Is the year right?")
     if "size" in o:
-        word = o.pop("size").lower().strip()
+        word = str(o.pop("size")).lower().strip()
         found = SIZES.get(word) or SIZES.get(word.replace(" high", ""))
         if found is None:
             raise SystemExit(f"Not saved. {who}: unknown size '{word}'. Use one of: {', '.join(SIZES)}; or give face_m in metres.")
@@ -101,6 +107,10 @@ def clean(o, known):
         raise SystemExit(f"Not saved. {who}: face_m is a number in metres. For words use \"size\", like \"head high\".")
     if o.get("shape") not in (None, *learn.SHAPES):
         raise SystemExit(f"Not saved. {who}: shape is one of: {', '.join(learn.SHAPES)}.")
+    if o.get("source") not in (None, "cam", "video"):
+        raise SystemExit(f"Not saved. {who}: source is \"cam\" for a webcam, \"video\" for sizes measured on a video; leave it out for what you saw yourself.")
+    if not isinstance(o.get("ratings") or {}, dict) or (o.get("stars") and not o.get("level") and not o.get("ratings")):
+        raise SystemExit(f"Not saved. {who}: say whose stars they are, like \"ratings\": {{\"advanced\": 4}}.")
     if o.get("lip") not in (None, *learn.LIPS):
         raise SystemExit(f"Not saved. {who}: lip is one of: {', '.join(learn.LIPS)}.")
     for k, most in (("set_gap_min", 60), ("set_waves", 20), ("small_m", 15), ("crowd", 500)):
@@ -115,7 +125,7 @@ def remember(o, base):
     """Store the plain model size with a sighting, so it still teaches once its weather is no longer loaded."""
     if o["date"] in {t[:10] for t in base["times"]}:
         rows = learn.mean_at(base["hours"][o["spot"]], base["times"], o["date"], o["from"], o["to"])
-        o["model_m"] = round(sum(r["raw_face"] for r in rows) / len(rows), 2)
+        o["model_m"] = None if rows[0]["gone"] else round(sum(r["raw_face"] for r in rows) / len(rows), 2)
 
 
 def log(new):

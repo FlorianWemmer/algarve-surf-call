@@ -1,5 +1,6 @@
 {
- "made": "2026-12-28T22:55",
+ "made": "2026-12-28T22:57",
+ "data": "2026-12-28T22:16",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -64,25 +65,25 @@
     "meia-praia",
     9,
     11,
-    8.4,
-    0.48,
+    8.3,
+    0.47,
     "Ankle to knee, clean, light NE offshore. Mid tide, dropping. Too windy after 11:00."
+   ],
+   [
+    "mareta",
+    9,
+    11,
+    6.0,
+    0.37,
+    "Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too full before 09:00."
    ],
    [
     "burgau",
     8,
     11,
     6.9,
-    0.53,
+    0.55,
     "Knee to waist, clean, sheltered from the NE wind. Mid tide, dropping. Too windy after 11:00."
-   ],
-   [
-    "praia-da-rocha",
-    9,
-    13,
-    7.2,
-    0.66,
-    "Knee to waist, clean, hardly any wind. Low tide around 12:00. Too windy after 13:00."
    ]
   ],
   "advanced": [
@@ -97,17 +98,17 @@
    [
     "cabanas-velhas",
     9,
-    12,
-    4.9,
-    1.08,
-    "Chest high, clean, light NE offshore. Mid tide, dropping. Too full before 09:00."
+    14,
+    5.0,
+    1.11,
+    "Chest high, clean, light E offshore. Low tide around 12:00. Too full before 09:00."
    ],
    [
     "beliche",
     8,
     11,
-    4.1,
-    1.09,
+    4.4,
+    1.12,
     "Chest high, clean, light NE offshore. Mid tide, dropping. Too low after 11:00."
    ]
   ],
@@ -116,8 +117,8 @@
     "tonel",
     9,
     14,
-    7.9,
-    2.21,
+    8.2,
+    2.33,
     "Overhead, clean, light E offshore. Low tide around 12:00. Too full before 09:00."
    ],
    [
@@ -125,7 +126,7 @@
     8,
     10,
     8.2,
-    2.48,
+    2.45,
     "Overhead, clean, light E offshore. Mid tide, dropping. Too low after 10:00."
    ],
    [
@@ -133,15 +134,15 @@
     9,
     14,
     8.2,
-    2.81,
+    2.8,
     "Well overhead, clean, sheltered from the E wind. Low tide around 12:00. Too full before 09:00."
    ]
   ]
  },
  "together": {
   "area": "Sagres",
-  "from": 14,
-  "to": 17,
+  "from": 8,
+  "to": 11,
   "who": {
    "beginner": "mareta",
    "advanced": "beliche",

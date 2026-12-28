@@ -1,0 +1,164 @@
+"""Self-test of the engine, no network, a few seconds:  python3 engine/check_engine.py
+
+Each check guards against a fault that once sent, or could have sent, people to the wrong beach. Run it after every change to engine/.
+"""
+import copy, json, math, sys
+from datetime import date, datetime, timedelta
+
+import backtest, build, fetch, learn, model, tide, trip
+
+SPOTS = model.load_spots()
+VIEWS = json.loads((model.ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
+MF = "meteofrance_wave"
+bad = []
+
+
+def check(name, ok, detail=""):
+    print(f"{'ok  ' if ok else 'FAIL'} {name}{'' if ok else f': {detail}'}")
+    if not ok:
+        bad.append(name)
+
+
+def sea(*trains):
+    """One hour of the same sea in every wave cell. trains: (height, mean period, from-direction)"""
+    c = {"noaa_scale": 1.0, f"wave_height_{MF}": [math.sqrt(sum(h * h for h, _, _ in trains))], f"wave_period_{MF}": [trains[0][1]], f"wave_direction_{MF}": [trains[0][2] % 360]}
+    for p, (h, t, d) in zip(("swell_wave", "secondary_swell_wave", "wind_wave"), trains):
+        c |= {f"{p}_height_{MF}": [h], f"{p}_period_{MF}": [t], f"{p}_direction_{MF}": [d % 360]}
+    return {"waves": {k: c for k in fetch.CELLS}}
+
+
+def face(spot, *trains):
+    off = {"k": 1.0, "peak": model.PEAK}
+    return model.breaking(model.arriving(spot, sea(*trains), {"W3": [off], "SW": [off]}, VIEWS[spot["id"]], 0)[0])
+
+
+def physics():
+    turn = max((abs(a - b), s["id"], d, t) for s in SPOTS for t in (6, 12) for f in [[face(s, (2.5, t, d)) for d in range(360)]] for d, (a, b) in enumerate(zip(f, f[1:] + f[:1])))
+    check("one degree of swell direction never moves a 2.5 m swell by more than 0.4 m", turn[0] < .4, turn)
+    less = [(s["id"], d, t) for s in SPOTS for d in range(0, 360, 15) for t in (5, 8, 11, 14) if not face(s, (1, t, d)) <= face(s, (1.5, t, d)) <= face(s, (4, t, d))]
+    check("a higher swell never makes a smaller wave", not less, less[:3])
+    less = [(s["id"], d, t2) for s in SPOTS for d in (200, 250, 300, 330) for t2 in (3, 5, 8) for h2 in (.4, 1.5) if face(s, (2, 10, d), (h2, t2, d)) < face(s, (2, 10, d)) - .02]
+    check("a second swell on top never makes a smaller wave", not less, less[:3])
+    one = model.face_height(2, 12)                                # Komar & Gaughan by hand: 0.39 x 9.81^0.2 x (12 x 2 x 2)^0.4 = 2.90
+    check("2 m at 12 s breaks at 2.90 m", abs(one - 2.90 * model.FACE) < .01, one)
+    jump = max((abs(model.wind_score(v, v * 1.4, d, s)[0] - model.wind_score(v, v * 1.4, d + 1, s)[0]), s["id"], v, d) for s in SPOTS for v in (5, 15, 30) for d in range(360))
+    check("one degree of wind direction never moves the wind score by more than 0.05", jump[0] < .05, jump)
+    worse = [(s["id"], d) for s in SPOTS for d in range(0, 360, 45) if model.wind_score(45, 60, d, s)[0] > model.wind_score(15, 20, d, s)[0] + .01]
+    check("a gale is never better than a breeze", not worse, worse[:3])
+    beach = next(s for s in SPOTS if s["id"] == "amado")
+    f = lambda w, bias: model.fit(beach, "advanced", 1.7, 12, w, .5, bias)
+    check("a rating stays between 0 and 10 and rises with the wind score", all(0 <= f(w / 50, b) <= f(w / 50 + .02, b) <= 10 for w in range(50) for b in (-2.5, 0, 2.5)))
+    check("what we learned never lifts a hopeless hour", f(.02, 2.5) < 1, f(.02, 2.5))
+    check("a level that has no business at a spot gets 0", all(model.fit(s, lv, x / 4, 12, 1, .5, 2.5) == 0 for s in SPOTS for lv in model.LEVELS if not s["quality"][lv] for x in range(20)))
+
+
+def feeds():
+    day = backtest.stored()["2026-12-28"]
+    def rows(change=lambda raw: None):
+        raw = copy.deepcopy(day)
+        change(raw)
+        return model.run(raw)["hours"]
+    lists = lambda raw, part: [(c, k) for c in raw[part].values() for k, v in c.items() if isinstance(v, list) and len(v) == 24 and k != "time"]
+    def blank(part, hours, value=None):
+        def change(raw):
+            for c, k in lists(raw, part):
+                for h in hours:
+                    c[k][h] = value
+        return change
+    good = rows()
+    for part, hours in (("wind", range(8, 18)), ("waves", range(8, 18)), ("wind", range(24)), ("waves", range(24))):
+        r = rows(blank(part, hours))
+        check(f"no {part} for {len(hours)} hours: no rating at any beach, and it says so", all(x["gone"] and not any(x["fit"].values()) for v in r.values() for x in v[9:17]))
+    why = build.why_not({k: [(h, v[h]) for h in range(9, 17)] for k, v in rows(blank("wind", range(24))).items()}, "advanced", SPOTS)
+    check("the reason given is the missing feed, not the sea", "missing" in why, why)
+    near = lambda r: max(abs(r[k][12]["face"] - good[k][12]["face"]) for k in good)
+    for value in (None, -999, 9999):
+        r = rows(blank("waves", [12], value))
+        check(f"one hour of waves reading {value}: taken from the hour next to it", near(r) < .5 and not r["amado"][12]["gone"], near(r))
+        r = rows(blank("wind", [12], value))
+        check(f"one hour of wind reading {value}: taken from the hour next to it", all(0 < v[12]["wind"] < 100 for v in r.values()))
+    def no_direction(raw):
+        for c in raw["waves"].values():
+            c[f"swell_wave_direction_{MF}"] = [None] * 24
+    check("a swell without a direction is not a flat sea", near(rows(no_direction)) < .8, near(rows(no_direction)))
+    def no_key(raw):
+        for c in raw["waves"].values():
+            for k in [k for k in c if k.endswith("ncep_gfswave016")]:
+                del c[k]
+    check("a wave model that disappears from the answer does not stop us", bool(rows(no_key)))
+
+    c = {"time": [f"2026-12-24T{h:02d}:00" for h in range(12)]}      # two swells swap places between 06:00 and 09:00
+    line = lambda a, b: [a] * 7 + [a + (b - a) / 3, a + (b - a) * 2 / 3] + [b] * 3
+    for p, h, t, d in (("swell_wave", 1, line(7, 17), line(114, 302)), ("secondary_swell_wave", .8, line(18, 7), line(302, 122))):
+        c |= {f"{p}_height_{MF}": [h] * 12, f"{p}_period_{MF}": t, f"{p}_direction_{MF}": d}
+    model.untangle(c)
+    check("no invented swell between two that swap places", {*c[f"swell_wave_direction_{MF}"], *c[f"secondary_swell_wave_direction_{MF}"]} == {114, 302, 122}, c)
+
+
+def clocks():
+    stamps = lambda first, days, shift: {"time": [(first + timedelta(hours=i)).isoformat(timespec="minutes") for i in range(24 * days)], "x": [first + timedelta(hours=i - shift) for i in range(24 * days)]}
+    wrong = []
+    for first, shift in ((datetime(2027, 3, 25), 0), (datetime(2026, 10, 20), 1), (datetime(2026, 12, 26), 0), (datetime(2026, 7, 1), 1)):      # "x" is the true UTC hour of each value
+        h = fetch.clock(stamps(first, 8, shift), shift * 3600)
+        wrong += [t for t, x in zip(h["time"], h["x"]) if x and x != trip.to_utc(datetime.fromisoformat(t))]
+    check("a forecast across a clock change keeps Portuguese clock time", not wrong, wrong[:3])
+    try:
+        from zoneinfo import ZoneInfo
+        from datetime import timezone
+        z, t = ZoneInfo("Europe/Lisbon"), [datetime(2026, 1, 1) + timedelta(hours=i) for i in range(24 * 365 * 3)]
+        check("our clock agrees with the time zone database", all(trip.to_local(u) == u.replace(tzinfo=timezone.utc).astimezone(z).replace(tzinfo=None) for u in t))
+    except Exception:                                             # Python on Windows may come without the database
+        print("skip the time zone database is not installed")
+    hours = lambda first, n: {"time": [(first + timedelta(hours=i)).isoformat(timespec="minutes") for i in range(n)], "x": [(first + timedelta(hours=i)).isoformat(timespec="minutes") for i in range(n)]}
+    new, old = datetime(2027, 1, 12), datetime(2027, 1, 11)
+    ok = True
+    for stale in ("waves", "sea", "wind"):
+        d = {p: {"a": hours(old if p == stale else new, 96)} for p in ("waves", "sea", "wind")}
+        d = fetch.shared_hours(d, max(datetime.fromisoformat(f["time"][0]) for f in [*d["waves"].values(), *d["sea"].values(), *d["wind"].values()]).date() + timedelta(days=1))
+        ok &= all(f["x"] == f["time"] == d["sea"]["a"]["time"] and len(f["x"]) == 72 for p in ("waves", "sea", "wind") for f in d[p].values())
+    check("a feed from yesterday is lined up with today's, hour by hour", ok)
+
+    published = "28 05:10 28 11:31 28 17:44 28 23:40 29 06:02 29 18:39 30 06:59 30 19:39 31 08:02 31 20:46".split()      # Lagos, tide-forecast.com, read 28 Dec 2026
+    got = [e[0] for e in tide.extremes(datetime(2026, 12, 28), datetime(2027, 1, 2))]
+    off = max(min(abs((g - datetime(2026, 12, int(d), int(t[:2]), int(t[3:]))).total_seconds()) / 60 for g in got) for d, t in zip(published[::2], published[1::2]))
+    check("high and low tide within 10 minutes of the published Lagos times", off <= 10, off)
+    z = tide.series([f"2026-12-28T{h:02d}:00" for h in range(24)])
+    check("the hourly tide curve peaks where the tide table does", z.index(max(z[:9])) == 5 and z.index(min(z[8:16])) in (11, 12))
+
+
+def facts():
+    ids = [s["id"] for s in SPOTS]
+    check("spot ids are unique and there is a cell, a wind site and a view for each", len(set(ids)) == len(ids) and all(s["cell"] in fetch.CELLS and s["wind"] in fetch.WIND_SITES and s["id"] in VIEWS for s in SPOTS))
+    odd = [(s["id"], i * 45) for s in SPOTS for i, v in enumerate(s["wind8"]) for a in [abs(model.angdiff(i * 45, s["facing"]))] if a < 45 and v > .5 or a > 140 and v < .5]
+    check("wind from the sea is never rated clean, wind from the land never onshore", not odd, odd)
+    odd = [s["id"] for s in SPOTS if not (36.9 < s["lat"] < 37.4 and -9.05 < s["lon"] < -8.4 and math.hypot(s["lat"] - s["park"][0], s["lon"] - s["park"][1]) < .02 and 0 < s["drive"] < 90 and 0 <= s["facing"] < 360)]
+    check("positions, car parks and drive times are plausible", not odd, odd)
+
+
+def diary():
+    known = {s["id"]: s for s in SPOTS}
+    sighting = [("amado", math.log(1.5), 0, 1, 1)]
+    k = learn.posterior(sighting, SPOTS, "height", 1)
+    check("a sighting moves its own beach most, its coast a little, others hardly", k["amado"] > 2 * k["cordoama"] > 2 * k["meia-praia"] > 0, {x: round(k[x], 3) for x in ("amado", "cordoama", "meia-praia")})
+    old = learn.posterior([("amado", math.log(1.5), 60, 1, -59)], SPOTS, "height", 1)
+    check("an old sighting counts less than a new one", old["amado"] < .5 * k["amado"])
+    check("no single sighting moves a beach by more than a factor 1.8", max(map(abs, learn.posterior([("amado", 9, 0, 1, 1)], SPOTS, "height").values())) <= math.log(1.8) + 1e-9)
+    check("a webcam reading moves its spot by about a sixth", all(abs(learn.posterior([(s, 1, 0, learn.cam_noise(known[s]), 1)], SPOTS, "quality")[s]) < 1 for s in ("arrifana", "mareta")))
+    f = model.ROOT / "data/today.json"
+    if f.exists():
+        import contextlib, io
+        data = json.loads(f.read_text(encoding="utf-8"))
+        data["built"] = data["days"][-1]["d"] + "T22:10"
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                build.show(data)
+            check("the last evening of a trip still prints a call", True)
+        except SystemExit as e:
+            check("the last evening of a trip still prints a call", False, e)
+
+
+if __name__ == "__main__":
+    for part in (physics, feeds, clocks, facts, diary):
+        part()
+    print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
+    sys.exit(bool(bad))

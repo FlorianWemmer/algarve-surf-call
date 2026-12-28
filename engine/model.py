@@ -18,7 +18,7 @@ import json, math, os, statistics as st
 from datetime import datetime, timedelta
 from pathlib import Path
 
-import tide
+import tide, trip
 
 ROOT = Path(__file__).resolve().parent.parent
 LEVELS = ("beginner", "advanced", "expert")
@@ -77,7 +77,8 @@ def trains(cell, i, offshore, whole=True):
     """[(height, peak period, from-direction)] and the model that supplied them. whole: add what the parts leave out."""
     m = "meteofrance_wave"
     v = lambda name, mod=m: (cell.get(f"{name}_{mod}") or [None] * (i + 1))[i]
-    parts = lambda mod: [(v(f"{p}_height", mod) or 0, v(f"{p}_period", mod) or 0, v(f"{p}_direction", mod)) for p in ("swell_wave", "secondary_swell_wave", "tertiary_swell_wave", "wind_wave")]
+    full = lambda h, t, d: (h, t, d) if h and t and d is not None else (0, 0, None)           # a train without period or direction counts as not listed
+    parts = lambda mod: [full(*(v(f"{p}_{q}", mod) for q in ("height", "period", "direction"))) for p in PARTS]
     if v("wave_height") is not None:
         first, *others = parts(m)
         if whole:
@@ -86,8 +87,47 @@ def trains(cell, i, offshore, whole=True):
         k, src = offshore["k"], m
     else:                                            # beyond Meteo-France range: NOAA, scaled to match it where both exist
         src = "ncep_gfswave016"
-        out, k = parts(src), cell["noaa_scale"]
+        out, k = parts(src), offshore.get("noaa") or cell["noaa_scale"]
+        if v("wave_height", src) is None:
+            return [], None                          # no wave model for this hour
     return [(h * k, t, d) for h, t, d in out if h > 0.05 and t > 2 and d is not None], src
+
+
+RANGE_OK = {"height": 20, "period": 30, "direction": 360, "speed": 200, "gusts": 300}      # beyond this a number is a fault in the feed, not weather
+PARTS = ("swell_wave", "secondary_swell_wave", "tertiary_swell_wave", "wind_wave")
+
+
+def mend(c):
+    """Impossible numbers become gaps, gaps of up to two hours take the nearest hour. Longer ones stay empty: hour() then gives no rating."""
+    for key, v in c.items():
+        top = next((RANGE_OK[w] for w in RANGE_OK if f"_{w}_" in f"_{key}_"), None)
+        if top is None or not isinstance(v, list):
+            continue
+        v[:] = [x if x is not None and 0 <= x <= top else None for x in v]
+        for i in [i for i in range(1, len(v) - 1) if v[i] is None and v[i - 1] is not None]:
+            end = next((j for j in range(i, min(i + 3, len(v))) if v[j] is not None), None)
+            if end:
+                v[i:end] = [v[i - 1] if j - i + 1 <= end - j else v[end] for j in range(i, end)]
+
+
+def untangle(c):
+    """Meteo-France gives every third hour (NOAA too, far ahead); Open-Meteo draws straight lines in between, also when two swells
+    swap places in the list. 302 deg at 06:00 and 122 deg at 09:00 became a 182 deg swell at 08:00 that nobody ever forecast, and a
+    south beach three times too big. Where a train turns or changes that much, the hours between take the nearest real one."""
+    real = [i for i, t in enumerate(c["time"]) if trip.to_utc(datetime.fromisoformat(t)).hour % 3 == 0]
+    for m in ("meteofrance_wave", "ncep_gfswave016"):
+        mine = [k for k in c if k.endswith(m) and c[k]]
+        for a, b in zip(real, real[1:]):
+            if m != "meteofrance_wave" and (c.get("wave_height_meteofrance_wave") or [None] * (a + 1))[a] is not None:
+                continue
+            for p in PARTS:
+                (h1, h2), (t1, t2), (d1, d2) = (((c.get(f"{p}_{q}_{m}") or [None] * (b + 1))[i] for i in (a, b)) for q in ("height", "period", "direction"))
+                if None in (h1, h2, t1, t2, d1, d2) or max(h1, h2) < .3:
+                    continue
+                if abs(angdiff(d1, d2)) > 40 or p != "wind_wave" and max(t1, t2) > 1.5 * min(t1, t2):
+                    for k in mine:
+                        c[k][a + 1:b] = [c[k][a if i - a <= b - i else b] for i in range(a + 1, b)]
+                    break
 
 
 def days_ahead(raw, t):
@@ -105,6 +145,12 @@ def size_range(lead, spread):
 
 def prepare(raw):
     """Per hour: blended height and agreement of the wave models offshore. Per cell: NOAA-to-Meteo-France ratio."""
+    if not raw.get("mended"):
+        for c in [*raw["waves"].values(), *raw["wind"].values()]:
+            mend(c)
+        for c in raw["waves"].values():
+            untangle(c)
+        raw["mended"] = True
     off = {}
     for key in ("W3", "SW"):
         c, rows = raw["waves"][key], []
@@ -120,11 +166,12 @@ def prepare(raw):
             peaks = [p for p in (g("swell_wave_peak_period_gwam"), g("swell_wave_period_ncep_gfswave016"), g("wave_peak_period_ecmwf_wam")) if p]
             tm = g("swell_wave_period_meteofrance_wave")
             peak = max(1.05, min(1.5, st.median(peaks) / tm)) if peaks and tm else PEAK
-            rows.append({"k": k, "spread": spread, "n": len(hs), "hs": best, "peak": peak,
+            noaa = g("wave_height_ncep_gfswave016")
+            rows.append({"k": k, "noaa": best / noaa if best and noaa and noaa > .3 else None, "spread": spread, "n": len(hs), "hs": best, "peak": peak,
                          "tp": st.median(peaks) if peaks else None, "dir": g("wave_direction_meteofrance_wave") or g("wave_direction_ncep_gfswave016")})
         off[key] = rows
     for c in raw["waves"].values():
-        a, b = c["wave_height_meteofrance_wave"], c["wave_height_ncep_gfswave016"]
+        a, b = (c.get(f"wave_height_{m}") or [] for m in ("meteofrance_wave", "ncep_gfswave016"))
         r = [x / y for x, y in zip(a, b) if x is not None and y and y > 0.3]
         # south cells: NOAA has no cell inside the bays, so the ratio also absorbs that
         c["noaa_scale"] = max(0.4, min(1.4, st.median(r))) if len(r) > 24 else 1.0
@@ -141,7 +188,12 @@ def exposure(spot, view, direction, period):
     The train is spread over directions; long periods bend further round headlands, so they get a wider spread.
     Energy counts where the sea is open, weighted by how squarely it meets the beach.
     """
-    key = (spot["id"], round(direction / 3), round(period))
+    a, b = direction / 3 % 1, period % 1                             # worked out every 3 deg and every second, linear in between
+    if a or b:
+        j, t = direction // 3 * 3, period // 1
+        return ((1 - a) * ((1 - b) * exposure(spot, view, j, t) + b * exposure(spot, view, j, t + 1))
+                + a * ((1 - b) * exposure(spot, view, j + 3, t) + b * exposure(spot, view, j + 3, t + 1)))
+    key = (spot["id"], direction % 360, period)
     if key in _cache:
         return _cache[key]
     sigma = math.hypot(lerp(period, SPREAD), lerp(period, [(6, 6), (10, 12), (14, 19), (18, 24)]))
@@ -191,23 +243,32 @@ def reach(spot, direction, period, old):
 def arriving(spot, raw, off, view, i):
     """[(height at the beach line in deep-water terms, period, offshore direction)] and the model used."""
     w3 = off["W3"][i]
+    # Shares fade over 20 deg where they start and end: a swell must not vanish, or count twice, by turning one degree.
+    fade = lambda d, *pts: lerp(d if d > 40 else d + 360, pts)
+    north, west = lambda d: fade(d, (360, 1), (380, 0)), lambda d: fade(d, (215, 0), (235, 1))
     if spot["region"] == "west" and "wrap" in spot:          # a sheltered west beach with published shares (Arrifana)
         tr, src = trains(raw["waves"][spot["cell"]], i, w3)
-        return [(h * wrap(spot, d, t), t, d) for h, t, d in tr if 200 <= d <= 360], src
+        return [(h * wrap(spot, d, t) * fade(d, (190, 0), (210, 1)) * north(d), t, d) for h, t, d in tr], src
     if spot["region"] == "west":
         tr, src = trains(raw["waves"][spot["cell"]], i, w3)
         return [(h * exposure(spot, view, d, t), t, d) for h, t, d in tr], src
     atlantic, src = trains(raw["waves"]["SW"], i, off["SW"][i])
     local, _ = trains(raw["waves"][spot["cell"]], i, {"k": 1.0, "peak": w3["peak"]}, whole=False)      # in a bay the rest is mostly Atlantic swell, counted above
-    out = [(h * reach(spot, d, t, wrap(spot, d, t)), t, d) for h, t, d in atlantic if 225 <= d <= 360 or d < 20]
-    out += [(h * EASTERLY * exposure(spot, view, d, t), t, d) for h, t, d in local if 70 <= d < 225]
+    out = [(h * reach(spot, d, t, wrap(spot, d, t)) * north(d) * west(d) ** .5, t, d) for h, t, d in atlantic]
+    out += [(h * EASTERLY * exposure(spot, view, d, t) * fade(d, (60, 0), (80, 1)) * (1 - west(d)) ** .5, t, d) for h, t, d in local]      # 215-235 deg: both cells carry the same swell and share its energy
     return out, src
 
 
 # ---------- 3 break ----------
 def face_height(h0, period):
     """Short-period sea breaks smaller than the formula says (Caldwell & Aucan 2007), hence the cut below 12 s."""
-    return FACE * lerp(period, SHORT) * 0.39 * G ** 0.2 * (period * h0 * h0) ** 0.4 if h0 > 0 else 0.0
+    return breaking([(h0, period, None)])
+
+
+def breaking(parts):
+    """The same for several trains: energy flux adds up, breaker heights do not. The cut for short sea goes with its own train:
+    on the mean period it made the whole wave smaller when a wind sea came on top."""
+    return FACE * 0.39 * G ** 0.2 * sum(h * h * t * lerp(t, SHORT) ** 2.5 for h, t, _ in parts) ** 0.4
 
 
 # ---------- 5 wind ----------
@@ -228,8 +289,8 @@ def wind_score(speed, gust, wdir, spot):
     """
     v = 0.7 * speed + 0.3 * max(speed, gust * 0.75)
     for a, b, k in spot.get("calm", []):                          # tucked under a cliff: only part of the wind gets in
-        if (wdir - a) % 360 <= (b - a) % 360:
-            v *= k
+        out = min((a - wdir) % 360, (wdir - b) % 360) if (wdir - a) % 360 > (b - a) % 360 else -min((wdir - a) % 360, (b - wdir) % 360)
+        v *= lerp(out, [(-10, k), (10, 1)])                       # degrees outside the shelter: it opens over 20 deg, not at one
     j = wdir % 360 / 45
     lo, f = int(j) % 8, j % 1
     side = spot["wind8"][lo] * (1 - f) + spot["wind8"][(lo + 1) % 8] * f
@@ -320,7 +381,7 @@ def fit(spot, level, face, period, wind, tide_frac, bias=0.0, rising=True, closi
     t = lerp(tide_frac, [(0.1, spot["tide"][0]), (0.5, spot["tide"][1]), (0.9, spot["tide"][2])])
     t *= 1 if rising else spot.get("falling", 1)                   # some beaches are clearly better on the way in
     s = 10 * q * size * wind ** (0.8 if level == "beginner" else 1.0) * t * lerp(period, PERIOD[level])
-    return round(max(0.0, min(10.0, s + (bias if s > 1 else 0))), 1)
+    return round(max(0.0, min(10.0, s + bias * min(1, s / 2.5))), 1)      # what we learned fades in, so a hopeless hour stays hopeless
 
 
 # ---------- everything ----------
@@ -328,7 +389,7 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     o = off["W3" if spot["region"] == "west" else "SW"][i]
     parts, src = arriving(spot, raw, off, view, i)
     e, flux = sum(h * h for h, _, _ in parts), sum(h * h * t for h, t, _ in parts)
-    raw_face = face_height(math.sqrt(e), flux / e) if e else 0.0      # energy flux adds up over the trains, breaker heights do not
+    raw_face = breaking(parts)
     per = sum(h * h * t * t for h, t, _ in parts) / flux if e else 0  # each train counts by the flux it brings to the break
     tf, trend = tide_state(z, ext, i)
     raw_face *= spot["factor"]
@@ -337,15 +398,20 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     face = raw_face * corr.get("daily", {}).get(day, corr["height"]).get(spot["id"], 1.0)
     closing = shape(spot, {"face": face, "tide": tf}, corr.get("closes", {}).get(spot["id"], 1.0))
     w = raw["wind"][spot["wind"]]
-    sp, gu, wd = local_wind(spot["wind"], *blend_wind(w, i))
+    sp, gu, wd = blend_wind(w, i)
+    if sp is not None:
+        sp, gu, wd = local_wind(spot["wind"], sp, gu, wd)
+    gone = [n for n, x in (("wave", src), ("wind", sp)) if x is None]      # without wind or waves there is no rating: a gap must never read as a glassy or a flat hour
+    if sp is None:
+        sp = gu = wd = 0.0
     ws, sector, lee = wind_score(sp, gu, wd, spot)
-    return {"face": face, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
+    return {"gone": gone, "parts": parts, "face": face, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
             "ws": ws, "tide": tf, "trend": trend, "shape": closing, "spread": o["spread"], "src": src,
-            "fit": {lv: fit(spot, lv, face, per, ws, tf, corr["quality"].get(lv, {}).get(spot["id"], 0), trend > 0, closing) for lv in LEVELS}}
+            "fit": {lv: fit(spot, lv, face, per, ws, tf, corr["quality"].get(lv, {}).get(spot["id"], 0), trend > 0, closing) if not gone else 0.0 for lv in LEVELS}}
 
 
 def blend_wind(w, i):
-    """Vector mean of the wind models, speed kept as the mean of speeds."""
+    """Vector mean of the wind models, speed kept as the mean of speeds. (None, None, None) when no model has the hour."""
     us = vs = sp = gu = n = g = 0
     for m in ("ecmwf_ifs", "ecmwf_ifs", "best_match", "meteofrance_arpege_europe", "gfs_seamless"):  # ECMWF counts double. Other weights came out within 3% at Sagres, Sines and Faro
         s, d = (w.get(f"wind_speed_10m_{m}") or [None] * (i + 1))[i], (w.get(f"wind_direction_10m_{m}") or [None] * (i + 1))[i]
@@ -356,7 +422,7 @@ def blend_wind(w, i):
         if q is not None:
             gu += q; g += 1
     if not n:
-        return 0.0, 0.0, 0.0
+        return None, None, None
     return sp / n, gu / g if g else sp / n, math.degrees(math.atan2(us, vs)) % 360
 
 

@@ -141,7 +141,7 @@ def limits(seen, sized, known):
 def mean_at(series, times, day, start, end):
     """Hourly blocks overlapping [start, end), as in build.window. Use the nearest sample for a point check."""
     a, b = (int(t[:2]) + int(t[3:5]) / 60 for t in (start, end))
-    rows = [h for t, h in zip(times, series) if t.startswith(day) and a < b and a - 1 < int(t[11:13]) < b]
+    rows = [h for t, h in zip(times, series) if t.startswith(day) and a < b and a - 1 < int(t[11:13]) < b and not h.get("gone")]
     return rows or [min(zip(times, series), key=lambda p: abs(datetime.fromisoformat(p[0]) - datetime.fromisoformat(f"{day}T{start}")))[1]]
 
 
@@ -164,7 +164,7 @@ def corrections(raw, today=None):
     for o in seen:
         if o["date"] in covered:
             rows = mean_at(base["hours"][o["spot"]], base["times"], o["date"], o["from"], o["to"])
-            o["_model"] = sum(r["raw_face"] for r in rows) / len(rows)
+            o["_model"] = None if rows[0]["gone"] else sum(r["raw_face"] for r in rows) / len(rows)
         else:                                                    # older than the loaded weather: what the model said back then
             o["_model"] = o.get("model_m")
         if o.get("face_m") is not None and (o["_model"] or 0) > .1:
@@ -184,7 +184,7 @@ def corrections(raw, today=None):
             log.append(entry(o))
             continue
         rows = mean_at(sized["hours"][o["spot"]], sized["times"], o["date"], o["from"], o["to"])
-        for lv, stars in ratings(o).items():
+        for lv, stars in (ratings(o) if not rows[0]["gone"] else {}).items():      # no forecast for that hour: nothing to compare the stars with
             said = sum(r["fit"][lv] for r in rows) / len(rows)
             gap = 0 if said < 2 and stars <= 1.5 else (stars - .5) * 2 - said       # both say no: nothing to learn
             Q.setdefault(lv, []).append((o["spot"], gap, age(o), cam_noise(known[o["spot"]], "quality") if o.get("source") == "cam" else 1, None))

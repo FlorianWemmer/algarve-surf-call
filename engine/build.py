@@ -3,7 +3,7 @@ import json, math, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import crowd, journal, learn, model, share, tide, trip
+import crowd, journal, learn, model, sets, share, tide, trip
 from basemap import project
 from geometry import xy
 
@@ -22,6 +22,9 @@ def temperature(value):
 
 def body(m):
     return next(w for top, w in BODY if m < top)
+
+
+RHYTHM = ("steady", "clear sets", "long lulls")
 
 
 def compass(d):
@@ -99,6 +102,9 @@ def words(spot, w, rows, level):
 def why_not(day_rows, level, spots):
     """One line when nothing suits a level."""
     ok = [s for s in spots if s["quality"][level]]
+    gone = [r["gone"] for s in ok for _, r in day_rows[s["id"]]]
+    if sum(map(bool, gone)) * 2 > len(gone):
+        return f"No forecast: the {' and '.join(dict.fromkeys(x for g in gone for x in g))} data are missing."
     faces = [sum(r["face"] for _, r in day_rows[s["id"]]) / max(1, len(day_rows[s["id"]])) for s in ok]
     winds = [max(r["ws"] for _, r in day_rows[s["id"]]) for s in ok if day_rows[s["id"]]]
     if not faces:
@@ -158,7 +164,7 @@ def snapshot(out, now):
     f = ROOT / "shared/forecasts" / f"{now:%Y-%m-%dT%H%M}_{share.slug(share.me())}.json"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps({"made": now.isoformat(timespec="minutes"), "times": [out["times"][i] for i in at],
-                             "faces": {s: [round(rows[i]["face"], 2) for i in at] for s, rows in out["hours"].items()}}, separators=(",", ":")) + "\n", encoding="utf-8")
+                             "faces": {s: [None if "wave" in rows[i]["gone"] else round(rows[i]["face"], 2) for i in at] for s, rows in out["hours"].items()}}, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 def main(now=None, keep=False):
@@ -179,10 +185,23 @@ def main(now=None, keep=False):
     HOURS = list(range(min([7] + [hour_of(t) for t in sun["sunrise"]]), max([18] + [hour_of(t) for t in sun["sunset"]]) + 1))   # longer days in summer
     know = crowd.learned()
     def people(s, day, h):                                      # [surfers at the whole beach, low, high, 0 quiet / 1 some / 2 busy]
-        c = crowd.crowd(s, day, h, {k: v[idx[f"{day}T{h:02d}:00"]] for k, v in out["hours"].items()}, know)
+        now_ = {k: v[idx[f"{day}T{h:02d}:00"]] for k, v in out["hours"].items()}
+        if now_[s]["gone"]:
+            return None
+        c = crowd.crowd(s, day, h, now_, know)
         return [c["n"], c["low"], c["high"], crowd.WORDS.index(c["word"])]
+    def rhythm(r):                                              # [minutes between main sets, 8 of 10 waits from, to, waves per set, m of the smaller waves, s between them, biggest in an hour, word]
+        if r["gone"]:
+            return None
+        x = sets.rhythm(r["parts"], r["face"])
+        if x["word"] == "flat" or not x["set_every"]:
+            return None
+        n = lambda v, d: None if v is None else round(v, d)
+        return [n(x["set_every"], 1), n(x["set_every_range"][0], 1), n(x["set_every_range"][1], 1), n(x["set_waves"], 1), n(x["small_face"], 1), n(x["small_every"], 0), n(x["biggest"], 1), RHYTHM.index(x["word"])]
     dates = sorted({t[:10] for t in times})
     first, last = date.fromisoformat(dates[1]), date.fromisoformat(dates[-1])         # the first day is only run-up
+    stale = raw.get("stale") or {}
+    born = date.fromisoformat(min(raw["fetched"], *(stale[n] for n in ("waves", "wind") if n in stale), raw["fetched"])[:10])      # the outlook is as old as its oldest feed
     days, d = [], first
     while d <= last:
         key = d.isoformat()
@@ -213,18 +232,19 @@ def main(now=None, keep=False):
         picks["together"] = together(spots, rows, drive)
         mid = idx[f"{key}T12:00"]
         o = out["offshore"]["W3"]
-        lead = max((d - now.date()).days, round(model.days_ahead(raw, f"{key}T12:00")) if d >= now.date() else 0)      # waves from an older copy: further ahead, less sure
+        lead = max((d - born).days, round(model.days_ahead(raw, f"{key}T12:00")) if d >= now.date() else 0)      # counted from the oldest feed: further ahead, less sure
         ev = [[hhmm(e[0] % 24), round(tide.table(e[1]), 1), e[2]] for e in out["tides"] if times[0] and int(e[0] // 24) == (d - date.fromisoformat(times[0][:10])).days]
         days.append({
             "d": key, "sun": [rise.strftime("%H:%M"), set_.strftime("%H:%M")], "light": light, "tides": ev,
             "sea": [round(z[idx[f"{key}T{h:02d}:00"]], 2) for h in HOURS],
-            "swell": [[round(o[idx[f"{key}T{h:02d}:00"]][k], 1) if o[idx[f"{key}T{h:02d}:00"]][k] else 0 for k in ("hs", "tp", "dir")] for h in HOURS],
-            "water": temperature(raw["sea"]["sagres"]["sea_surface_temperature"][mid]),
-            "air": [temperature(raw["wind"]["sagres"]["temperature_2m_best_match"][idx[f"{key}T{h:02d}:00"]]) for h in HOURS],
+            "swell": [[None if o[idx[f"{key}T{h:02d}:00"]][k] is None else round(o[idx[f"{key}T{h:02d}:00"]][k], 1) for k in ("hs", "tp", "dir")] for h in HOURS],
+            "water": next((round(x) for x in reversed(raw["sea"]["sagres"]["sea_surface_temperature"][:mid + 1]) if x is not None), None),      # beyond the feed: the last value
+            "air": [None if x is None else round(x) for x in (raw["wind"]["sagres"]["temperature_2m_best_match"][idx[f"{key}T{h:02d}:00"]] for h in HOURS)],
             "rain": round(sum(raw["wind"]["sagres"]["precipitation_best_match"][idx[f"{key}T{h:02d}:00"]] or 0 for h in light), 1),
-            "conf": confidence(lead, o[mid]["spread"]), "spread": round(o[mid]["spread"], 2), "within": round(model.size_range(lead, o[mid]["spread"]) or 0, 2) or None,
+            "conf": "low" if any(r["gone"] for part in rows.values() for _, r in part) else confidence(lead, o[mid]["spread"]), "spread": round(o[mid]["spread"], 2), "within": round(model.size_range(lead, o[mid]["spread"]) or 0, 2) or None,
             "picks": picks, "best": best, "crowd": {s["id"]: [people(s["id"], key, h) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
-            "h": {s["id"]: [[round(r["face"], 2), round(r["wind"]), round(r["gust"]), round(r["wdir"]), {"onshore": "n", "cross": "c", "offshore": "x"}[r["sector"]], round(r["period"], 1),
+            "rhythm": {s["id"]: [rhythm(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
+            "h": {s["id"]: [[None if "wave" in r["gone"] else round(r["face"], 2), *([None] * 3 if "wind" in r["gone"] else [round(r["wind"]), round(r["gust"]), round(r["wdir"])]), {"onshore": "n", "cross": "c", "offshore": "x"}[r["sector"]], round(r["period"], 1),
                              *(r["fit"][lv] for lv in model.LEVELS), round(r["shape"], 2)] for r in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots},
         })
         d += timedelta(days=1)
@@ -245,7 +265,7 @@ def main(now=None, keep=False):
         S.append({k: s.get(k) for k in keep} | {"rocks": stacks, "land": exposure[s["id"]], "x": round(x, 1), "y": round(y, 1), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
                                                  "learned": round(corr["height"].get(s["id"], 1.0), 2),
                                                  "counted": s["id"] in know.get("usual", {}), "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
-    data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
+    data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "fetched": raw["fetched"], "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
             "score": corr["score"], "notes": journal.texts("note"), "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}
     data["calls"] = {d: {"made": c["made"], "kind": c["kind"]} for d, c in journal.record(data, corr, now).items()}
     (ROOT / "data/today.json").write_text(json.dumps({k: v for k, v in data.items() if k != "base"}, separators=(",", ":")), encoding="utf-8")
@@ -260,19 +280,31 @@ def show(data, day=None):
     """The same call as text, for the terminal and for the daily chat."""
     now = datetime.fromisoformat(data["built"])
     sunset = next((x["sun"][1] for x in data["days"] if x["d"] == now.date().isoformat()), "17:00")
-    want = day or (now.date() + timedelta(days=now.strftime("%H:%M") > sunset)).isoformat()
-    D = next((x for x in data["days"] if x["d"] == want), None if day else data["days"][-1])       # an old copy may end today
+    want = day or min((now.date() + timedelta(days=now.strftime("%H:%M") > sunset)).isoformat(), data["days"][-1]["d"])      # last evening of a trip: there is no tomorrow
+    D = next((x for x in data["days"] if x["d"] == want), None)
     if D is None:
         raise SystemExit(f"No forecast for {want}. Loaded: {data['days'][0]['d']} to {data['days'][-1]['d']}.")
     name = {s["id"]: s for s in data["spots"]}
-    mid = D["swell"][5]
+    mid = [0 if x is None else x for x in D["swell"][5]]
+    age = (now - datetime.fromisoformat(data["fetched"])).total_seconds() / 3600
+    if age > 6:
+        print(f"WARNING: this forecast is {age:.0f} hours old. Run: python3 surf.py update")
+    for name_, since in (data["stale"] or {}).items():
+        print(f"WARNING: {name_} not refreshed since {since.replace('T', ' ')}")
     within = f" (swell +-{D['within']:.0%})" if D["within"] else ""
     def company(id, a, b):
-        c = [x for h, x in zip(data["hours"], D["crowd"][id]) if a <= h < b] if D.get("crowd") else []
+        c = [x for h, x in zip(data["hours"], D["crowd"][id]) if a <= h < b and x] if D.get("crowd") else []
         if not c:
             return ""
         n = round(sum(x[0] for x in c) / len(c))
         return f" {crowd.WORDS[max(x[3] for x in c)].capitalize()}, about {n} surfers." if n > 2 else " Hardly anybody."
+    def waits(id, a, b):
+        c = [x for h, x in zip(data["hours"], D["rhythm"][id]) if a <= h < b and x] if D.get("rhythm") else []
+        if not c:
+            return ""
+        m = lambda k: sum(x[k] for x in c if x[k] is not None) / max(1, sum(x[k] is not None for x in c))
+        between = f", {m(4):.1f} m in between every {round(m(5) / 5) * 5:.0f} s" if any(x[4] for x in c) else ""
+        return f"\n          Main sets about every {m(0):.0f} min (mostly {max(1, m(1)):.0f} to {m(2):.0f}), 2 to 4 waves{between}. Biggest in an hour {m(6):.1f} m."
     print(f"{D['d']}  swell {mid[0]} m {mid[1]} s {compass(mid[2])}  confidence {D['conf']}{within}  light {D['sun'][0]}-{D['sun'][1]}")
     print("tides  " + "  ".join(f"{k} {t} ({v:.1f} m)" for t, v, k in D["tides"]))
     for lv in data["levels"]:
@@ -281,7 +313,7 @@ def show(data, day=None):
             print(f"\n{lv.upper():9} {p['why']}")
         for n, s in enumerate(p["spots"]):
             a, b, sc, f, txt = D["best"][lv][s]
-            print(f"\n{lv.upper() if n == 0 else '   or':9} {name[s]['name']} {a:02d}-{b:02d}h  {sc}/10  {f:.1f} m  ({name[s]['drive']} min)\n          {txt}{company(s, a, b)}")
+            print(f"\n{lv.upper() if n == 0 else '   or':9} {name[s]['name']} {a:02d}-{b:02d}h  {sc}/10  {f:.1f} m  ({name[s]['drive']} min)\n          {txt}{company(s, a, b)}{waits(s, a, b)}")
     t = D["picks"]["together"]
     print("\nTOGETHER ", f"around {t['area']} {t['from']:02d}-{t['to']:02d}h: " + ", ".join(f"{lv} {name[s]['name']}" for lv, s in t["who"].items()) if t else "no area suits everyone")
 

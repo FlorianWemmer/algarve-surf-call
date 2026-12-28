@@ -27,7 +27,17 @@ def stored():
         for d, cells in (json.loads(gzip.open(PARTS, "rt").read()) if PARTS.exists() else {}).items():
             for c in _days.get(d, {"waves": {}})["waves"].keys() & cells.keys():
                 _days[d]["waves"][c] |= {k: v for k, v in cells[c].items() if not k.endswith("meteofrance_wave")}
+        for raw in _days.values():
+            local(raw)
     return _days
+
+
+def local(raw, offset=0):
+    """The stored days were pulled in December 2026 and carry UTC, also in summer. Reports and webcam times are clock time."""
+    t = raw["waves"]["W3"]["time"]
+    raw["waves"] = {k: fetch.clock(c, offset) for k, c in raw["waves"].items()}
+    raw["wind"] = {k: {v: x for v, x in fetch.clock({"time": t, **w}, offset).items() if v != "time"} for k, w in raw["wind"].items()}
+    return raw
 
 
 def day(d):
@@ -35,7 +45,8 @@ def day(d):
     if d in stored():
         return stored()[d]
     if f.exists():
-        return json.loads(f.read_text(encoding="utf-8"))
+        raw = json.loads(f.read_text(encoding="utf-8"))
+        return local(raw, raw.get("offset", 0))
     lat, lon = fetch.points(fetch.CELLS)
     base = {"timezone": "Europe/Lisbon", "start_date": d, "end_date": d}
     wm = "meteofrance_wave" if d >= "2021-10-01" else "era5_ocean"
@@ -53,12 +64,12 @@ def day(d):
         for c in W.values():
             for a, b in (("swell_wave_height", "wave_height"), ("swell_wave_period", "wave_period"), ("swell_wave_direction", "wave_direction")):
                 c[f"{a}_meteofrance_wave"] = c[f"{b}_meteofrance_wave"]
-    raw = {"model": wm, "waves": W, "sea": {"sagres": {"time": waves[0]["hourly"]["time"]}},
+    raw = {"model": wm, "offset": waves[0].get("utc_offset_seconds", 0), "waves": W, "sea": {"sagres": {"time": waves[0]["hourly"]["time"]}},
            "wind": {k: {f"{v}_best_match": w["hourly"][v] for v in ("wind_speed_10m", "wind_direction_10m", "wind_gusts_10m")} for k, w in zip(fetch.WIND_SITES, wind)}}
     CACHE.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(raw, separators=(",", ":")), encoding="utf-8")
     time.sleep(.3)
-    return raw
+    return local(raw, raw["offset"])
 
 
 def hours(t):

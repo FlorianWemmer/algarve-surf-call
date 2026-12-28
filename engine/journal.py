@@ -28,12 +28,12 @@ def record(data, corr, now):
     for d in data["days"]:
         day = date.fromisoformat(d["d"])
         lead = (day - now.date()).days
-        over = lead < 0 or (lead == 0 and now.strftime("%H:%M") > d["sun"][1])
-        if lead > 1 or (over and d["d"] in calls):
+        over = lead < 0 or (lead == 0 and sum(h >= now.hour for h in d["light"]) < 2)      # from here on the picks look back over the whole day: that is hindsight, not our call
+        if lead > 1 or (over and d["d"] in calls) or calls.get(d["d"], {}).get("data", "") > data["fetched"]:      # never put an older forecast over a newer one
             continue
         at = [data["hours"].index(h) for h in (9, 12, 15)]
         mid = [d["swell"][i] for i in at]
-        entry = {"made": now.isoformat(timespec="minutes"), "kind": "reconstructed afterwards" if over else "forecast", "conf": d["conf"],
+        entry = {"made": now.isoformat(timespec="minutes"), "data": data["fetched"], "kind": "reconstructed afterwards" if over else "forecast", "conf": d["conf"],
                  "swell": mid, "wind": [d["h"]["tonel"][i][1:4] for i in at], "tides": d["tides"], "sun": d["sun"], "water": d["water"],
                  "picks": {lv: [[s, *d["best"][lv][s]] for s in d["picks"][lv]["spots"]] or d["picks"][lv]["why"] for lv in LV},
                  "together": d["picks"]["together"]}
@@ -71,9 +71,9 @@ def write(calls, data, corr):
         when = f"{date.fromisoformat(d):%A} {date.fromisoformat(d).day} {date.fromisoformat(d):%B %Y}"
         L = [f"# {when}", "", f"Call {c['kind']}, last updated {c['made'].replace('T', ' ')}. Confidence {c['conf']}.", "", "## Conditions", "",
              "| | 09:00 | 12:00 | 15:00 |", "|---|---|---|---|",
-             "| Swell offshore | " + " | ".join(f"{h} m, {round(t)} s, {comp(x)} ({round(x)}°)" for h, t, x in c["swell"]) + " |",
-             "| Wind at Sagres | " + " | ".join(f"{s} km/h {comp(x)}, gusts {g}" for s, g, x in c["wind"]) + " |", "",
-             "Tide: " + ", ".join(f"{k} {t} ({v} m)" for t, v, k in c["tides"]) + f". Light {c['sun'][0]}–{c['sun'][1]}." + (f" Water {c['water']} °C." if c["water"] is not None else ""), "", "## Our call", ""]
+             "| Swell offshore | " + " | ".join("no data" if None in (h, t, x) else f"{h} m, {round(t)} s, {comp(x)} ({round(x)}°)" for h, t, x in c["swell"]) + " |",
+             "| Wind at Sagres | " + " | ".join("no data" if s is None else f"{s} km/h {comp(x)}, gusts {g}" for s, g, x in c["wind"]) + " |", "",
+             "Tide: " + ", ".join(f"{k} {t} ({v} m)" for t, v, k in c["tides"]) + f". Light {c['sun'][0]}–{c['sun'][1]}. Water {'?' if c['water'] is None else c['water']} °C.", "", "## Our call", ""]
         for lv in data["levels"]:
             p = c["picks"][lv]
             if isinstance(p, str):
@@ -90,7 +90,7 @@ def write(calls, data, corr):
         (DIR / d / "README.md").write_text("\n".join(L) + "\n", encoding="utf-8")
         m, w = c["swell"][1], c["wind"][1]
         p = c["picks"][main]
-        index.append(f"| [{date.fromisoformat(d):%a} {date.fromisoformat(d).day} {date.fromisoformat(d):%b}](days/{d}/README.md) | {m[0]} m {round(m[1])} s {comp(m[2])} | {w[0]} km/h {comp(w[2])} | "
+        index.append(f"| [{date.fromisoformat(d):%a} {date.fromisoformat(d).day} {date.fromisoformat(d):%b}](days/{d}/README.md) | {'no data' if None in m else f'{m[0]} m {round(m[1])} s {comp(m[2])}'} | {'no data' if None in w else f'{w[0]} km/h {comp(w[2])}'} | "
                      + ("no session" if isinstance(p, str) else f"{name.get(p[0][0])} {p[0][1]:02d}–{p[0][2]:02d}h") + " | "
                      + (", ".join(f"{name[o['spot']]} " + ("size?" if o["face_m"] is None else "flat" if o["face_m"] < .25 else f"{o['face_m']:.1f} m") + "".join(f" {n:g}/5" for lv, n in o["ratings"].items() if lv == main) for o in ours) or "–") + " |")
     moved = sorted(((k, v) for k, v in corr["height"].items() if abs(v - 1) >= .03), key=lambda p: -abs(p[1] - 1))
