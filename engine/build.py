@@ -246,7 +246,7 @@ def show(data, day=None):
     now = datetime.fromisoformat(data["built"])
     sunset = next((x["sun"][1] for x in data["days"] if x["d"] == now.date().isoformat()), "17:00")
     want = day or (now.date() + timedelta(days=now.strftime("%H:%M") > sunset)).isoformat()
-    D = next((x for x in data["days"] if x["d"] == want), None)
+    D = next((x for x in data["days"] if x["d"] == want), None if day else data["days"][-1])       # an old copy may end today
     if D is None:
         raise SystemExit(f"No forecast for {want}. Loaded: {data['days'][0]['d']} to {data['days'][-1]['d']}.")
     name = {s["id"]: s for s in data["spots"]}
