@@ -5,6 +5,7 @@ from pathlib import Path
 
 import crowd, journal, learn, model, share, tide, trip
 from basemap import project
+from geometry import xy
 
 ROOT = Path(__file__).resolve().parent.parent
 MIN_SCORE = {"beginner": 3.5, "advanced": 3.0, "expert": 3.0}      # below this we say so instead of picking
@@ -228,6 +229,7 @@ def main(now=None, keep=False):
         })
         d += timedelta(days=1)
 
+    rocks = json.loads((ROOT / "data/geo/rocks.json").read_text(encoding="utf-8"))
     exposure = json.loads((ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
     keep = ("id", "name", "facing", "region", "bottom", "drive", "hazard", "tip", "park", "label", "good", "cams", "more")
     S = []
@@ -235,7 +237,12 @@ def main(now=None, keep=False):
     for s in spots:
         s["cams"] = cams.get(s["id"], [])
         x, y = project(s["lon"], s["lat"])
-        S.append({k: s.get(k) for k in keep} | {"land": exposure[s["id"]], "x": round(x, 1), "y": round(y, 1), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
+        east, north = xy(s["lon"], s["lat"])
+        stacks = [{"way": r["osm_way"], "width": r["across_m"],
+                   "points": [[round((u-east)*1000, 1), round((v-north)*1000, 1)]
+                              for u, v in (xy(lon, lat) for lat, lon in r["outline"])]}
+                  for r in rocks if r["spot"] == s["id"] and r["kind"] == "rock"]
+        S.append({k: s.get(k) for k in keep} | {"rocks": stacks, "land": exposure[s["id"]], "x": round(x, 1), "y": round(y, 1), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
                                                  "learned": round(corr["height"].get(s["id"], 1.0), 2),
                                                  "counted": s["id"] in know.get("usual", {}), "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
     data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],

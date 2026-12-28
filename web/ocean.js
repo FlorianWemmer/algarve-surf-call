@@ -26,7 +26,7 @@ vec3 surfaceAt(vec3 base, out vec3 crest) {
   float y = a*(peak + .18*cos(2.*phase) + .05*cos(3.*phase))/1.05;
   float z = -d + steep*slope/k + .26*breaking*a*peak;
   // Cross seas and short wind ripples ride on the shoaling set.
-  float chop = (.012 + .085*wind)*min(1.,face*2.);
+  float chop = (.012 + .085*wind)*min(1.,face*2.)*(1.-smoothstep(18.,68.,abs(x)+abs(d-29.)));
   y += chop*(sin(x*.89 + d*1.4 + clock*4.) + .55*sin(d*2.71-x*1.6+clock*5.6));
   y += a*.12*sin(x*.37+d*.43+clock*1.8);
   float section = smoothstep(-.5,.75,sin(.22*x+.071*d)+.45*sin(.65*x+clock*.45));
@@ -37,9 +37,13 @@ vec3 surfaceAt(vec3 base, out vec3 crest) {
 
 const surface = waves + `
 varying vec3 world;
-varying vec3 crest;
+varying vec3 crest, swellNormal;
 void main() {
   world = surfaceAt(position,crest);
+  vec3 unused;
+  vec3 dx = surfaceAt(position+vec3(.05,0.,0.),unused)-world;
+  vec3 dz = surfaceAt(position+vec3(0.,0.,.05),unused)-world;
+  swellNormal = normalize(cross(dz,dx));
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
 }`;
 
@@ -60,35 +64,43 @@ vec3 sky(vec3 v){
 
 const water = light + `
 uniform float face, wind, drift;
-varying vec3 world, crest;
+varying vec3 world, crest, swellNormal;
+uniform vec3 reef;
 void main(){
   vec3 v = normalize(cameraPosition-world);
   float r = length(cameraPosition-world);
   vec2 p = world.xz;
   vec2 ripple = p - vec2(.11,drift*.34)*clock;
   vec2 fine = texture2D(grain,ripple*.026).rg + texture2D(grain,(ripple*2.6-vec2(clock*.53,0.))*.026).gb - 1.;
-  vec3 n = normalize(cross(dFdx(world),dFdy(world)));
+  vec3 n = normalize(mix(swellNormal,vec3(0.,1.,0.),.86*smoothstep(56.,220.,r)));
   if(n.y<0.) n=-n;
-  n = normalize(n+vec3(fine.x,0.,fine.y)*(.085+.24*wind)*exp(-.012*r));
+  n = normalize(n+vec3(fine.x,0.,fine.y)*(.085+.24*wind)*exp(-.005*r));
   vec3 ray = reflect(-v,n);
   float fresnel = .021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.);
   float glow = smoothstep(-.25,.7,crest.x)*smoothstep(.05,.5,face);
-  vec3 body = mix(vec3(.015,.14,.19),vec3(.01,.53,.53),.2+.54*glow+.20*crest.z);
+  vec3 body = mix(vec3(.015,.14,.19),vec3(.085,.45,.45),.2+.54*glow+.20*crest.z);
   body *= .74 + .3*n.y + .35*n.z;
   vec3 c = mix(body,sky(ray),fresnel);
   float sun = max(dot(ray,normalize(vec3(.42,.23,-1.))),0.);
   c += vec3(1.,.89,.7)*pow(sun,500.)*2.;
   // Broken white water stretches shoreward and fragments into smaller patches.
-  vec2 q = (p-vec2(.12,1.12)*clock)*1.6;
+  vec2 driftFoam = p-vec2(.12,1.12)*clock;
+  float eddy = noiseAt(driftFoam*.23)+.4*noiseAt(driftFoam*.59);
+  vec2 q = driftFoam*1.6 + 3.*vec2(eddy,noiseAt(driftFoam*.36));
   float foam = .5*noiseAt(q)+.28*noiseAt(q*3.1)+.14*noiseAt(q*9.)+.08*noiseAt(q*20.);
-  float froth = crest.y*smoothstep(.42,.99,crest.x)+crest.z*(.28+.38*crest.x);
-  float cover = smoothstep(.35,.68,froth+foam-.5)*smoothstep(.1,.65,face);
+  float froth = crest.y*smoothstep(.42,.99,crest.x)+crest.z*(.1+.20*crest.x);
+  // White water persists on the inside after the crest passes.
+  float wash = smoothstep(.26,.76,crest.z)*(.09+.33*eddy+.16*sin(.48*p.y-clock*1.45+eddy*4.));
+  float shoal = reef.z > 0. ? 1.-smoothstep(.82,1.47,length((p-reef.xy)/vec2(reef.z*.87,reef.z))) : 0.;
+  float cover = smoothstep(.3,.67,froth+foam-.5+wash+.76*shoal)*smoothstep(.1,.65,face);
+  c *= 1.-.36*shoal;
   c = mix(c,vec3(.87,.96,.97)*(.77+.32*foam),cover);
-  gl_FragColor=vec4(mix(c,vec3(.85,.87,.83),1.-exp(-.003*r)),1.);
+  gl_FragColor=vec4(mix(c,vec3(.85,.87,.83),1.-exp(-.0016*r)),1.);
 }`;
 
 // Place the headlands at the measured OSM ray distances. Relief is illustrative.
-function headlands(T, spot, grain) {
+function headlands(T, spot, grain, reef) {
+  reef.set(0,0,0);
   const vertices = [];
   for (let i=0; i<180; i++) {
     const a = spot.land[i], b = spot.land[(i+1)%180];
@@ -100,6 +112,43 @@ function headlands(T, spot, grain) {
     const topL = edge(i,a,relief(i)), topR = edge(i+1,b,relief(i+1));
     vertices.push(...l,...r,...topL,...topL,...r,...topR);
   }
+  // Sweep each mapped outline inward to a weathered crown. +z points ashore.
+  const bearing = spot.facing*Math.PI/180, c = Math.cos(bearing), s = Math.sin(bearing);
+  for (const rock of spot.rocks) {
+    const outline = rock.points.slice();
+    if (outline[0].every((v,i) => v === outline.at(-1)[i])) outline.pop();
+    const mean = i => outline.reduce((n,p) => n+p[i],0)/outline.length;
+    const east = mean(0), north = mean(1);
+    if (!reef.z && rock.width>=10) reef.set(c*east-s*north,-29-s*east-c*north,rock.width/2);
+    const lion = rock.way === 1225213842;
+    const height = lion ? 9 : Math.min(9,.24*rock.width);
+    function contour(band) {
+      const ring = [];
+      for (let i=0;i<outline.length;i++) {
+        const a = outline[i], b = outline[(i+1)%outline.length];
+        for (let j=0;j<9;j++) {
+          const u = i*9+j;
+          const r = [1.15,1,.91,.76,.48,0][band]+(band===5 ? 0 : .047*Math.sin(37*u+band));
+          const dx = (a[0]+(b[0]-a[0])*j/9-east)*r;
+          const dy = (a[1]+(b[1]-a[1])*j/9-north)*r;
+          const x = east+dx, y = north+dy;
+          const bulge = lion ? .69+.35*Math.exp(-((dx+10)**2+dy*dy)/48) : 1;
+          const h = height*bulge*[-.55,.06,.46,.79,.95,1][band];
+          ring.push([c*x-s*y,h+(band===5 ? 0 : .26*Math.cos(7*u+band)),-29-s*x-c*y]);
+        }
+      }
+      return ring;
+    }
+    let last = contour(0);
+    for (let j=1;j<=5;j++) {
+      const row = contour(j);
+      for (let i=0;i<row.length;i++) {
+        const next = (i+1)%row.length;
+        vertices.push(...last[i],...row[i],...last[next],...last[next],...row[i],...row[next]);
+      }
+      last = row;
+    }
+  }
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
   return new T.Mesh(geometry,new T.ShaderMaterial({
@@ -108,13 +157,18 @@ function headlands(T, spot, grain) {
       void main(){point=position; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
     fragmentShader:`varying vec3 point; uniform sampler2D grain;
       void main(){
-        vec2 p = vec2(point.x+point.z*.83,point.y);
+        vec2 p = vec2(point.x+point.z*.83,point.y+.26*point.z);
+        p += .75*texture2D(grain,point.xz*.003).gb + .18*texture2D(grain,p*.012).rg;
         float ridge = texture2D(grain,p*vec2(.001,.0003)).r;
         float band = texture2D(grain,p*vec2(.005,.009)).r;
         float n = texture2D(grain,p*.023).r;
         float fog = 1.-exp(-.0012*distance(cameraPosition,point));
         vec3 rock = mix(vec3(.15,.17,.18),vec3(.81,.61,.39),.6*ridge+.27*band+.13*n);
-        rock *= .68+.32*smoothstep(.0,7.,point.y);
+        vec3 normal = normalize(cross(dFdx(point),dFdy(point)));
+        float lit = max(0.,dot(normal,normalize(vec3(.6,.55,-.4))));
+        rock *= (.54+.57*lit)*(.53+.47*smoothstep(.1,2.6,point.y+n));
+        rock *= .66+.48*texture2D(grain,p*vec2(.025,.16)).g;
+        rock += .15*(texture2D(grain,point.xz*.043).r-.5);
         gl_FragColor = vec4(mix(rock,vec3(.88,.87,.79),fog),1.);
       }`
   }));
@@ -262,7 +316,7 @@ function oceanScene(T, canvas) {
   grain.minFilter = T.LinearMipmapLinearFilter;
   grain.magFilter = T.LinearFilter;
   grain.needsUpdate = true;
-  const uniforms = {grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
+  const uniforms = {reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     omega:{value:0},closing:{value:0},drift:{value:0},k:{value:0}};
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
     uniforms, side:T.BackSide, depthWrite:false,
@@ -278,8 +332,8 @@ function oceanScene(T, canvas) {
   const pos = grid.attributes.position;
   for (let i=0; i<pos.count; i++) {
     const u = pos.getX(i), v = (pos.getY(i)+1)/2;
-    const d = 104*v + 1100*v**16 - 18;
-    pos.setXYZ(i,u*(72+Math.max(d,0)*4*u*u),0,-d);
+    const d = 104*v + 1100*v**16 - 18 - 480*(1-v)**24;
+    pos.setXYZ(i,u*(72+(210+Math.abs(d)*4)*u*u),0,-d);
   }
   const sea = new T.Mesh(grid,new T.ShaderMaterial({
     uniforms, vertexShader:surface, fragmentShader:water, side:T.DoubleSide
@@ -307,8 +361,9 @@ function oceanScene(T, canvas) {
       if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
         renderer.setSize(w*scale,h*scale,false);
       camera.aspect = w/h;
+      camera.fov = 38 + 26*Math.max(0,1-camera.aspect);
       camera.updateProjectionMatrix();
-      const lift = Math.max(elevation,1.24*T.MathUtils.smoothstep(radius,38,175));
+      const lift = Math.max(elevation,1.24*T.MathUtils.smoothstep(radius,78,175));
       const reach = radius*Math.cos(lift);
       camera.position.set(panX+reach*Math.sin(az),Math.max(radius*Math.sin(lift),1.6+uniforms.face.value*.65),panZ+reach*Math.cos(az)-29);
       camera.lookAt(panX,0,panZ-29);
@@ -331,7 +386,7 @@ function oceanScene(T, canvas) {
   document.addEventListener('visibilitychange',()=>{ previous = 0; invalidate(); });
   const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
   function orbit(dx,dy) {
-    az = clamp(az+dx,-1.16,1.16);
+    az = clamp(az+dx,-1.45,1.45);
     elevation = clamp(elevation+dy,.055,1.15);
     invalidate();
   }
@@ -343,7 +398,7 @@ function oceanScene(T, canvas) {
   function pan(dx,dy) {
     const scale = .69*radius/canvas.clientHeight, c = Math.cos(az), s = Math.sin(az);
     panX = clamp(panX-scale*(c*dx+s*dy),-38,38);
-    panZ = clamp(panZ-scale*(c*dy-s*dx),-80,12);
+    panZ = clamp(panZ-scale*(c*dy-s*dx),-80,28);
     invalidate();
   }
   const pointers = new Map();
@@ -380,8 +435,12 @@ function oceanScene(T, canvas) {
   };
   $('zoom').oninput = e => zoom(+e.target.value);
   function home() {
-    az = -.31; elevation = .18; panX = panZ = 0;
-    zoom(29);
+    const tonel = beach === 'tonel';
+    az = tonel ? -1.24 : -.31;
+    elevation = tonel ? .29 : .18;
+    panX = tonel ? 38 : 0;
+    panZ = tonel ? 21 : 0;
+    zoom(tonel ? 78 : 29);
   }
   $('view').onclick = home;
   const label = () => { $('play').textContent = moving ? 'Pause' : 'Play'; };
@@ -395,9 +454,10 @@ function oceanScene(T, canvas) {
         coast.geometry.dispose();
         coast.material.dispose();
       }
-      home();
       beach = spot.id;
-      coast = headlands(T,spot,grain);
+      home();
+      radius = target;
+      coast = headlands(T,spot,grain,uniforms.reef.value);
       scene.add(coast);
     }
     const period = h[5] || 8;
