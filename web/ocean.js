@@ -420,7 +420,7 @@ function coastView(T, scene, camera, canvas, redraw, choose) {
         el.className=(label ? 'named' : 'pin')+(side<0 ? ' west':'')+(m.spot.id===lead ? ' first':'');
         el.style.left=x+'px';
         el.style.top=y+'px';
-        el.setAttribute('aria-label',m.spot.name+' '+at(m.spot.id)[0].toFixed(1)+' m');
+        el.setAttribute('aria-label',m.spot.name+' '+metres(at(m.spot.id)[0]));
       }
     }
   };
@@ -472,7 +472,7 @@ function oceanScene(T, canvas) {
   let frame = 0, previous = 0, dirty = true;
   function render(ms) {
     frame = 0;
-    if (!visible || document.hidden || $('details').open || !canvas.clientWidth) return;
+    if (canvas.style.visibility === 'hidden' || !visible || document.hidden || $('details').open || !canvas.clientWidth) return;
     if (dirty || ms-previous >= 32) {
       if (moving && previous && ms > previous) uniforms.clock.value += (ms-previous)/1000;
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
@@ -568,7 +568,7 @@ function oceanScene(T, canvas) {
     const move = {w:[0,36],s:[0,-36],a:[36,0],d:[-36,0]}[e.key.toLowerCase()];
     if (move) pan(...move);
     const delta = {ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];
-    if (delta) { e.preventDefault(); if (S.overview) pan(delta[0]*360,delta[1]*360); else orbit(...delta); }
+    if (delta) { e.preventDefault(); if (S.overview) pan(-delta[0]*360,delta[1]*360); else orbit(...delta); }
   };
   $('zoom').oninput = e => zoom(+e.target.value);
   function home() {
