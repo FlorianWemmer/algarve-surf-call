@@ -1,6 +1,6 @@
 {
- "made": "2026-12-28T23:32",
- "data": "2026-12-28T23:32",
+ "made": "2026-12-28T23:34",
+ "data": "2026-12-28T23:34",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -34,7 +34,7 @@
   [
    7,
    15,
-   94
+   93
   ]
  ],
  "tides": [
@@ -65,7 +65,7 @@
     "meia-praia",
     9,
     11,
-    8.3,
+    8.4,
     0.47,
     "Ankle to knee, clean, light NE offshore. Mid tide, dropping. Too windy after 11:00."
    ],
@@ -101,7 +101,7 @@
     14,
     5.0,
     1.12,
-    "Chest high, clean, light E offshore. Solid, lip mostly soft. Low tide around 12:00. Too full before 09:00."
+    "Chest high, clean, light E cross-wind. Solid, lip mostly soft. Low tide around 12:00. Too full before 09:00."
    ],
    [
     "beliche",
