@@ -200,7 +200,7 @@ function oceanScene(T, canvas) {
     y = e.clientY;
   };
   canvas.onpointermove = e => {
-    if (!canvas.hasPointerCapture(e.pointerId)) return;
+    if (!e.isPrimary || !canvas.hasPointerCapture(e.pointerId)) return;
     orbit((x-e.clientX)*.005,(e.clientY-y)*.005);
     x = e.clientX;
     y = e.clientY;
