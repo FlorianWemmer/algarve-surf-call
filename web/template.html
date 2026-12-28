@@ -61,19 +61,16 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #markers .first,#markers button:hover,#markers button:focus{z-index:2;background:white;color:#082935}
 #markers .first::before{background:#f96935;border-color:#ffdbc2}
 #region[hidden],#views[hidden],#markers[hidden],#camLink[hidden]{display:none}
-#scene.regional #conditions,#scene.regional #views,#scene.regional #camLink,#scene.regional #options{display:none}
-#scene.regional #forecast{margin-left:auto}
- #readout{gap:6px}
- #scene #readout button{padding-inline:9px}
- #scene.regional #callLine{text-wrap:pretty;width:min(89vw,370px)}
-#scene.regional #timeline{flex-basis:60%;flex-grow:1;order:-1}
+#controls{display:flex;gap:6px}
+#scene.regional #controls,#scene.regional #conditions,#scene.regional #options{display:none}
 #scene.regional #sceneTop,#scene.regional #readout{pointer-events:none}
 #scene.regional #sceneTop label,#scene.regional #readout>*{pointer-events:auto}
 #scene.regional #placeLabel{font-size:clamp(26px,3.2vw,40px)}
 #scene.regional::after{background:linear-gradient(#001420ad,transparent 22%,transparent 75%,#001420d9)}
 #scene :focus-visible,#scene label:focus-within{outline:2px solid white;outline-offset:4px}
 #sceneTop,#readout{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;gap:12px}
-#sceneTop{top:max(22px,env(safe-area-inset-top));justify-content:space-between}
+#sceneTop{top:max(22px,env(safe-area-inset-top));align-items:start;justify-content:space-between}
+#sceneTop>div{min-width:0}
 #scene label{position:relative;display:inline-flex;align-items:center;gap:10px}
 #scene select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 #dateMenu{flex:none;gap:12px!important}
@@ -84,11 +81,18 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #placeLabel{font:600 clamp(30px,4vw,56px)/1.12 'Barlow Semi Condensed',sans-serif;letter-spacing:-.02em}
 #scene :where(#readout,#options) button,#dateMenu{font:600 16px Barlow,system-ui,sans-serif;padding:0 16px;min-height:44px;border-radius:30px;background:#07232f91;border:1px solid #ffffff45}
 #scene #forecast{background:#fff;color:#092b36}
-#readout{bottom:max(24px,env(safe-area-inset-bottom));align-items:end;flex-wrap:wrap}
+#readout{bottom:max(24px,env(safe-area-inset-bottom));align-items:center;flex-wrap:wrap;gap:8px}
+#forecast{margin-left:auto;align-self:flex-end}
+#scene #readout button{padding-inline:9px}
+#levelMenu{font-size:15px;font-weight:600;min-height:32px}
+#levelMenu::after{content:"";border:solid white;border-width:0 2px 2px 0;width:5px;height:5px;transform:translateY(-2px) rotate(45deg)}
 #conditions{display:flex;gap:clamp(16px,3vw,48px);margin-right:auto}
 #conditions b{font:600 clamp(25px,3.2vw,44px)/1.15 'Barlow Semi Condensed',sans-serif}
 #conditions small{display:block}
-#timeline{display:flex;align-items:center;gap:18px;flex-basis:100%}
+#timeline{display:flex;align-items:center;gap:12px;flex:1 1 55%;min-width:0}
+#timeline input{min-width:0}
+@media(max-width:900px){#conditions,#controls{flex-basis:100%}}
+@media(min-width:901px){#timeline{flex-basis:12%}}
 #timeline input,#options input{position:static;opacity:1;accent-color:white;height:36px;flex:1;margin:0}
 #clock{font-size:20px;font-weight:600}
 #status{position:absolute;top:43%;width:100%;text-align:center;text-shadow:0 2px 6px #001620}
@@ -99,20 +103,16 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 body:has(#details[open]){overflow:hidden}
 #back{position:sticky;top:8px;z-index:4;display:block;margin:8px auto;padding:10px 18px;border-radius:32px;background:var(--ink);color:var(--land)}
 @media(max-width:660px){
- #sceneTop{align-items:start}
  #scene :where(#readout,#options) button,#dateMenu{padding-inline:12px;font-size:14px;white-space:nowrap}
- #sceneTop small{font-size:10px}
+ #sceneTop small{font-size:11px;letter-spacing:.1em}
  #conditions{width:100%;justify-content:space-between}
  #conditions small{font-size:13px}
- #readout{gap:10px}
  #options{bottom:208px}
- #forecast{margin-left:auto}
  #readout{gap:6px}
- #scene #readout button{padding-inline:9px}
- #scene.regional #callLine{text-wrap:pretty;width:min(89vw,370px)}
+ #callLine{width:min(89vw,370px);text-wrap:pretty}
 }
 @media(max-height:480px){
- #sceneTop{top:8px}#readout{bottom:6px;gap:4px}#options{bottom:95px}
+ #sceneTop{top:8px}#readout{bottom:6px;gap:4px}#options{bottom:160px}
  #conditions{width:auto}#conditions b{font-size:22px}
 }
 .hero{position:relative;isolation:isolate}
@@ -237,7 +237,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
  <div id="markers" aria-label="Beach locations"></div>
  <p id="status" role="status">Loading the coast…</p>
  <div id="sceneTop">
-  <div><small id="sceneLabel"></small><div id="placeLabel"></div><span id="callLine"></span></div>
+  <div><small id="sceneLabel"></small><div id="placeLabel"></div><label id="levelMenu"><span id="levelName"></span><select id="levelSelect" aria-label="Surf level"></select></label><span id="callLine"></span></div>
   <label id="dateMenu"><span id="dateLabel"></span><select id="dateSelect" aria-label="Forecast day"></select></label>
  </div>
  <div id="readout">
@@ -246,11 +246,13 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
    <div><b id="period"></b><small>Period</small></div>
    <div><b id="breeze"></b><small id="windLabel"></small></div>
   </div>
+  <div id="controls">
   <button id="region" hidden>Coast</button>
   <button id="views" aria-expanded="false" aria-controls="options" hidden>View</button>
   <button id="camLink">Camera</button>
-  <button id="forecast">Forecast ↗</button>
+  </div>
   <div id="timeline"><output id="clock"></output><input type="range" id="scrub" min="0" step="1" aria-label="Local hour"></div>
+  <button id="forecast">Forecast ↗</button>
  </div>
  <div id="options" hidden>
   <button id="play">Pause</button> <button id="view">Reset view</button>
@@ -467,6 +469,16 @@ function showRegion() {
   drawSpot();
 }
 $('region').onclick = showRegion;
+function setLevel(level) {
+  S.level = level;
+  try { localStorage.setItem('surf-level', level); } catch {}
+}
+$('levelSelect').replaceChildren(...LV.map(l => new Option(NAME[l],l)));
+$('levelSelect').onchange = e => {
+  setLevel(e.target.value);
+  if (S.overview) focusPick();
+  drawSpot();
+};
 $('dateSelect').replaceChildren(...D.days.map((d,i) => new Option(dayName(d.d,{weekday:'short',day:'numeric',month:'short'}),i)));
 
 $('dateSelect').onchange = e => { S.day = +e.target.value; if (S.overview) focusPick(); drawSpot(); };
@@ -507,10 +519,14 @@ function drawSpot() {
     ? `${busy} · about ${crowd[0]} in the water across the beach (estimated range ${crowd[1]}–${crowd[2]})`
     : `${busy} · guide estimate only, no counts here`;
   const lead = d.picks[S.level].spots[0], best = lead && d.best[S.level][lead];
-  const pick = lead ? (S.overview || lead === s.id ? '' : spots[lead].name + ' ') + span(best[0],best[1]) + ' · ' + metres(best[3]) : 'No recommended session';
-  const departure = lead && leave(lead,best[0]);
-  $('callLine').textContent = NAME[S.level] + ' · ' + pick;
-  if (departure) $('callLine').insertAdjacentHTML('beforeend', departure);
+  $('levelName').textContent = NAME[S.level];
+  $('levelSelect').value = S.level;
+  const session = S.overview ? best : b;
+  $('callLine').textContent = session && session[2] >= 1.5
+    ? span(session[0],session[1]) + ' · ' + metres(session[3]) + (S.overview ? '' : ' · ' + session[2] + '/10')
+    : !S.overview && !s.levels.includes(S.level) ? 'Outside this level'
+    : (S.overview ? !Object.values(d.best[S.level]).some(Boolean) : !b) ? 'No data' : 'No recommended session';
+  if (S.overview && best) $('callLine').insertAdjacentHTML('beforeend', leave(lead,best[0]));
   $('scene').classList.toggle('regional',S.overview && !$('ocean').hidden);
   $('region').hidden = S.overview || $('ocean').hidden;
   $('markers').hidden = !S.overview;
@@ -534,7 +550,7 @@ function drawSpot() {
     <div class="facts">
       <div><b>${metres(h[0])}</b>face at ${p2(D.hours[S.hour])}:00${h[0] == null ? '' : ', '+Math.round(h[5])+' s'}</div>
       <div><b>${speed(h[1])}</b>${h[3] == null ? 'Wind' : comp(h[3])+', '+kind}</div>
-      <div><b>${h[0] == null ? 'No data' : Math.round(h[9]*100)+'%'}</b>chance of a full close-out</div>
+      ${s.closes == null || h[0] == null || h[9] == null ? '' : `<div><b>${Math.round(h[9]*100)}%</b>chance of a full close-out</div>`}
       <div><b>${s.drive} min</b>drive from ${esc(D.home)}</div>
     </div>
     ${estimate ? `<p class="note"><strong>Crowd at ${hour}</strong> · ${estimate}</p>` : ''}
@@ -579,7 +595,7 @@ function reveal(id) {
 }
 const pick = e => e.target.closest('[data-s],[data-l],[data-i]');
 
-$('levels').addEventListener('click', e => { const b = pick(e); if (!b) return; S.level = b.dataset.l; try { localStorage.setItem('surf-level', S.level); } catch {} focusPick(); draw(); reveal(S.spot); $('lv-' + S.level).focus(); });
+$('levels').addEventListener('click', e => { const b = pick(e); if (!b) return; setLevel(b.dataset.l); focusPick(); draw(); reveal(S.spot); $('lv-' + S.level).focus(); });
 $('days').addEventListener('click', e => { const b = pick(e); if (!b) return; S.day = +b.dataset.i; focusPick(); const k = $('days').scrollLeft; draw(); $('days').scrollLeft = k; reveal(S.spot); $('day-' + S.day).focus({preventScroll: true}); });
 $('call').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; if (b.dataset.l) S.level = b.dataset.l; S.cam = 0; S.overview = false; S.spot = b.dataset.s; const w = day().best[S.level][S.spot]; S.hour = D.hours.indexOf(b.dataset.h ? +b.dataset.h : Math.floor((w[0] + w[1] - 1) / 2)); draw(); reveal(S.spot); });
 const choose = e => { const b = pick(e); if (!b) return; if (S.spot !== b.dataset.s) S.cam = 0; S.overview = false; S.spot = b.dataset.s; if (b.dataset.h) S.hour = +b.dataset.h; draw(); return b; };

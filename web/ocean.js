@@ -371,6 +371,7 @@ function coastView(T, scene, camera, canvas, redraw, choose) {
   const markers = D.spots.map(spot => {
     const button = document.createElement('button');
     button.type = 'button';
+    button.hidden = true;
     button.textContent = spot.name;
     button.onclick = () => choose(spot.id);
     layer.append(button);
