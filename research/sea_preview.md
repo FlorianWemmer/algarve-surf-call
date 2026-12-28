@@ -11,3 +11,5 @@ The break line, crest shape, white water and light are illustrative. The local s
 The page loads Three.js in the background. **Forecast** opens the map and the daily call. **View** opens the camera controls. Drag or use the arrow keys to orbit, pinch or scroll to zoom, and pan with two fingers or Shift-drag. Motion pauses off screen and starts paused when reduced motion is enabled.
 
 The single animated surfer provides scale. It does not represent a crowd count or indicate that conditions are safe. The board follows the surface at its nose, centre and tail. Opposite arms alternate with a pull spanning roughly 20–70% of a stroke, informed by [a simulated paddling study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4638342/). The route, cadence and takeoff are examples.
+
+In larger or closing surf the animation alternates a ride and a wipeout. The rider separates from the board on a gravity-driven arc and resurfaces. It does not estimate the risk of falling.
