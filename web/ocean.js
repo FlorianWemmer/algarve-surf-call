@@ -396,7 +396,7 @@ function oceanScene(T, canvas) {
     invalidate();
   }
   function pan(dx,dy) {
-    const scale = .69*radius/canvas.clientHeight, c = Math.cos(az), s = Math.sin(az);
+    const scale = 2*Math.tan(camera.fov*Math.PI/360)*radius/canvas.clientHeight, c = Math.cos(az), s = Math.sin(az);
     panX = clamp(panX-scale*(c*dx+s*dy),-38,38);
     panZ = clamp(panZ-scale*(c*dy-s*dx),-80,28);
     invalidate();
