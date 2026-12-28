@@ -113,6 +113,8 @@ def clean(o, known):
         if found is None:
             raise SystemExit(f"Not saved. {who}: unknown size '{word}'. Use one of: {', '.join(SIZES)}; or give face_m in metres.")
         o["face_m"] = found
+    if o.get("face_m") is not None and (isinstance(o["face_m"], bool) or not isinstance(o["face_m"], (int, float)) or not 0 <= o["face_m"] <= 15):
+        raise SystemExit(f"Not saved. {who}: face_m is a number in metres. For words use \"size\", like \"head high\".")
     if not all(lv in model.LEVELS and isinstance(n, (int, float)) and 1 <= n <= 5 for lv, n in learn.ratings(o).items()):
         raise SystemExit(f"Not saved. {who}: ratings are 1 to 5 stars per level, like {{\"advanced\": 4}}.")
     return o
@@ -134,13 +136,16 @@ def log(new):
 
 
 def serve(wifi):
-    import functools, http.server
+    import functools, http.server, socket
     if not (ROOT / "web/index.html").exists():
         fetch.main()
         build.main()
     host = "0.0.0.0" if wifi else "127.0.0.1"
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "web"))
     for port in range(8765, 8785):
+        with socket.socket() as probe:                          # something already answers here: leave it alone
+            if probe.connect_ex(("127.0.0.1", port)) == 0:
+                continue
         try:
             server = http.server.ThreadingHTTPServer((host, port), handler)
             break
@@ -158,7 +163,10 @@ def serve(wifi):
 
 
 def main(args):
-    cmd = args[0] if args else "update"
+    cmd = args[0] if args else "help"
+    fresh = not (ROOT / "data/raw/latest.json").exists()
+    if cmd in ("rebuild", "show") and fresh:
+        raise SystemExit("No forecast here yet. Run this first: python3 surf.py update")
     if cmd == "update":
         fetch.main()
         build.show(build.main())
@@ -172,7 +180,7 @@ def main(args):
         except ValueError as e:
             raise SystemExit(f"Not saved. That is not valid JSON: {e}")
         log(new)
-        if not (ROOT / "data/raw/latest.json").exists():
+        if fresh:
             fetch.main()                                        # a fresh copy has no weather yet
             learn.DIARY.write_text(json.dumps(remember(learn.entries()), indent=1, ensure_ascii=False), encoding="utf-8")
         build.show(build.main())

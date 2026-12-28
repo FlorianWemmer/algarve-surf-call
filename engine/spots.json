@@ -919,7 +919,7 @@
   "tide_size": [
    1,
    1,
-   0.4
+   0.7
   ],
   "bay": "mareta"
  },
@@ -1698,8 +1698,8 @@
   ],
   "drive": 54,
   "label": [
-   1,
-   59,
+   -14,
+   61,
    "start"
   ],
   "good": "Small bay for when Rocha is blown out by west wind.",

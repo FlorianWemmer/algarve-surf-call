@@ -12,6 +12,7 @@ Ask for: first and last day, where they stay, who is in the group (beginner, adv
 2. `trip.json`: set `base` and `levels`.
 3. `profile.json`: `sweet_spot_m` (favourite wave face, from and to), `power_ok` (face squared x period that is still fun; waist to chest high is about 15 to 20, head high about 40, overhead 60 and more), `current_weight`, `hollow_weight`. Write the reason in `because`.
 4. Drive times in `engine/spots.json` (`drive`, minutes) are from Sagres. Change them if they stay elsewhere.
+   In a group without "advanced", leave the level out of `trip.json`; `profile.json` is then not used, and beginner and expert keep their fixed limits.
 5. `python3 surf.py update`, then `python3 surf.py serve` and give them the address it prints.
 
 Do this before the first update, because a day's call is kept as it was made. Outside the trip dates the page shows a rolling view of about two weeks.
@@ -28,7 +29,7 @@ Do this before the first update, because a day's call is kept as it was made. Ou
 3. **Webcams**, one input among several, never the main one. Look at the spots that are recommended, and at yesterday's picks. Open the 24-hour player in a browser: `https://webcams.windy.com/webcams/public/embed/player/<id>/day` (the number in each `url` in `engine/cams.json`). Wait about 7 seconds, then click along the bar at the bottom to step through the daylight; the time shows at the bottom right.
    - Note: closing out or shoulders, how many people, how it changes with the tide, size against a surfer. One picture is one moment: look at several before you call something a pattern, and include the ones that don't fit.
    - Log it: `{"date":"...","from":"15:00","to":"15:15","spot":"arrifana","face_m":1.9,"approx":true,"source":"cam","short":"clean lines and busy at 15:00, whole bay closing out at 09:00.","notes":"..."}`. `short` appears in the recommendation for two days. Leave the size out when you can not judge it. No ratings from a cam. Skip spots the group saw themselves that day.
-   - A cam sighting moves its own spot about a sixth of the way, others hardly at all. The page and the journal judge cams separately from what people saw.
+   - A cam sighting with a size moves its own spot about a sixth of the way, others hardly at all. The page and the journal judge cams separately from what people saw.
    - Without a browser, skip this step and say so.
 4. **Second opinions.** `python3 engine/check.py` prints two outside forecasts and saves a few stills. For your judgement only; never put them on the page. Check sea warnings: https://api.ipma.pt/open-data/forecast/warnings/warnings_www.json (area `FAR`).
 5. **Judge.** Read the call against all of it, `research/local_knowledge.md` and yesterday's result. If something matters that the numbers can't show, write one short sentence (under 90 characters) to `diary/note.json` as `{"date":"YYYY-MM-DD","text":"..."}`. If the diary taught something, add a sentence or two for that day to `journal/notes.json`. Then `python3 surf.py rebuild`.
@@ -41,7 +42,7 @@ Do this before the first update, because a day's call is kept as it was made. Ou
 
 | Path | What |
 |---|---|
-| `surf.py` | all commands; run it without a known command for help |
+| `surf.py` | all commands; `python3 surf.py help` lists them |
 | `trip.json` | title, first and last day, base, levels in the group (yours, not uploaded) |
 | `profile.json` | the group's taste (yours, not uploaded); the default is `engine/profile.json` |
 | `engine/spots.json` | facts per spot: position, facing, tide, wind by direction, limits per level, hazards, access |
@@ -63,6 +64,7 @@ Do this before the first update, because a day's call is kept as it was made. Ou
 - Change `spots.json` or model constants only with evidence (several entries or a source), note why in `journal/notes.json`, and run the backtest. The diary already handles ordinary misses.
 - Beyond about five days the outlook is weak. Say so.
 - If a feed fails, the update uses the last good copy, says so, and the page shows it. Open-Meteo limits requests per hour; try again after the hour.
-- Live cams play only on the local page (`python3 surf.py serve`). Hosted copies usually can not load other sites and link out instead. Don't copy cam pictures into anything public: they belong to their providers.
+- Live cams play only on the local page (`python3 surf.py serve`, which takes the next free port if 8765 is busy). Hosted copies usually can not load other sites and link out instead. Don't copy cam pictures into anything public: they belong to their providers.
 - `trip.json`, `profile.json`, `diary/`, `journal/` and `trips/` say where people are and when. They are in `.gitignore`: never commit them.
+- Several people push to this repository: `git pull` before you start, look at what changed in `engine/`, and run the backtest before you push a change to the model or the spots.
 - Learned something that holds for everyone, such as a wrong tide preference? Change `engine/spots.json`, say why in the commit message, and offer it to the owner.

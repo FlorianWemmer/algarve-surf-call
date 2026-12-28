@@ -61,6 +61,7 @@ button.pick:hover .where{color:var(--hot)}
 
 .map{overflow-x:auto;background:var(--sea);scrollbar-width:none}
 .map svg{display:block;width:1330px;height:auto}
+.mapbox{position:relative}#east{display:none;position:absolute;right:12px;top:10px;min-height:36px;padding:0 12px;border-radius:8px;background:var(--ink);color:var(--land);font-size:15px}#east.on{display:block}
 .land{fill:var(--land)}.roads{fill:none;stroke:var(--road);stroke-width:1.4}
 .town{fill:var(--soft);font:500 13px Barlow,sans-serif}
 .lead{stroke:var(--seasoft);stroke-width:1;fill:none;opacity:.75}
@@ -163,7 +164,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 <main>
  <section class="hero">
   <div class="call wrap" id="call"></div>
-  <div class="map" id="map"></div>
+  <div class="mapbox"><div class="map" id="map"></div><button id="east">Lagos, Portimão ▸</button></div>
  <section class="tide"><div class="wrap"><div class="scrub"><svg id="tide" aria-hidden="true"></svg><input type="range" id="hour" min="0" max="11" step="1" aria-label="Time of day"></div></div></section>
   <aside class="cam" id="cam" aria-label="Live webcam"></aside>
  </section>
@@ -352,7 +353,7 @@ function drawGrid() {
 function drawDiary() {
   const L = [...D.diary].reverse(), q = D.score, top = Math.max(1, ...L.map(o => Math.max(o.face_m || 0, o.said || 0)));
   const head = !L.length ? 'No entries yet. Tell us the spot, time, size and how good it was; each one corrects the forecast for that beach and its neighbours.'
-    : q.blind ? `Over ${q.blind} checks forecast in advance, the size was off by ${q.blind_miss} m on average.` : q.checks ? `${q.checks} checks so far, off by ${q.miss} m on average. These were compared after the fact; real predictions count from the next session.` : `${L.length} entries so far.`;
+    : q.blind ? `Over ${q.blind} checks forecast in advance, the size was off by ${q.blind_miss} m on average.` : q.checks ? `${q.checks} ${q.checks === 1 ? 'check' : 'checks'} so far, off by ${q.miss} m on average. These were compared after the fact; real predictions count from the next session.` : `${L.length} entries so far.`;
   $('diary').innerHTML = `<h2>What we saw</h2><p class="soft note">${head}</p>${q.cams ? `<p class="soft note">Webcams, judged separately: ${q.cams} ${q.cams === 1 ? 'look' : 'looks'}${q.cam_sized ? `, the size off by ${q.cam_miss} m where we could judge it` : ''}.</p>` : ''}` + L.map(o => `<div class="obs"><span class="soft">${dayName(o.date, {weekday: 'short', day: 'numeric', month: 'short'})}<br>${esc(o.from)}</span><div><strong>${esc(spots[o.spot].name)}</strong>${o.surfed ? ' (surfed)' : o.source === 'cam' ? ' (webcam)' : ''}${Object.entries(o.ratings).map(([l, n]) => `, ${n}/5 ${NAME[l].toLowerCase()}`).join('')}${o.notes ? `<br>${esc(o.notes)}` : ''}${o.face_m != null ? `<div class="cmp"><span>Seen</span><i style="width:${o.face_m / top * 100}%"></i><span>${o.face_m < .25 ? 'flat' : o.face_m.toFixed(1) + ' m'}</span>${o.said == null ? '' : `<span>Forecast</span><i class="f" style="width:${o.said / top * 100}%"></i><span>${o.said.toFixed(1)} m</span>`}</div>` : ''}</div></div>`).join('');
 }
 
@@ -375,6 +376,9 @@ const choose = e => { const b = pick(e); if (!b) return; if (S.spot !== b.datase
 $('map').addEventListener('click', choose);
 $('map').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const b = choose(e); if (b) { e.preventDefault(); $('m-' + S.spot).focus(); } } });
 $('grid').addEventListener('click', e => { if (e.target.id === 'more') { S.all = !S.all; drawGrid(); return; } choose(e); });
+const east = () => { const m = $('map'); $('east').classList.toggle('on', m.scrollWidth - m.clientWidth - m.scrollLeft > 260); };
+$('map').addEventListener('scroll', east, {passive: true});
+$('east').addEventListener('click', () => $('map').scrollTo({left: 520 * $('map').scrollWidth / D.base.w, behavior: 'smooth'}));
 $('hour').max = D.hours.length - 1;
 $('hour').addEventListener('input', e => { S.hour = +e.target.value; drawMap(); drawTide(); drawSpot(); drawGrid(); });
 $('cam').addEventListener('click', e => {
@@ -384,7 +388,7 @@ $('cam').addEventListener('click', e => {
 });
 const ro = new ResizeObserver(() => { drawTide(); drawMap(); });
 
-focusPick(); draw(); drawDiary(); drawFoot(); ro.observe($('tide')); reveal(S.spot);
+focusPick(); draw(); drawDiary(); drawFoot(); ro.observe($('tide')); reveal(S.spot); east();
 $('day-' + S.day).scrollIntoView({inline: 'center', block: 'nearest'});
 }
 </script>

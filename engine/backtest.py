@@ -1,12 +1,13 @@
 """Replay the model on past days and compare it with what people reported at the beach.
 
   python3 engine/backtest.py          uses research/past_observations.json and the days stored in data/backtest_days.json.gz
-Writes research/backtest.json: predicted and seen size per record, and the average gap per spot.
+Writes data/backtest_result.json: predicted and seen size per record, and the average gap per spot.
 """
-import gzip, json, math, statistics as st, sys, time
+import gzip, json, math, os, statistics as st, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+os.environ["SURF_DEFAULT_TASTE"] = "1"             # judged with the default taste, whoever runs it
 import fetch, model
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,7 +91,7 @@ def main(since="2021-10-01", online=False):
                     "offshore": [off["wave_height_meteofrance_wave"][12], off["swell_wave_period_meteofrance_wave"][12], off["wave_direction_meteofrance_wave"][12]],
                     "wind": [round(rows[0]["wind"]), round(rows[0]["wdir"])], "best_fit": max(max(x["fit"].values()) for x in rows),
                     "quality": r.get("quality_1to5"), "reliability": r.get("reliability"), "text": r.get("size_text"), "model": raw["model"]})
-    (ROOT / "research/backtest.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "data/backtest_result.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     pairs = [o for o in out if o["seen"]]
     print(len(out), "records replayed,", len(pairs), "with a size")
     lg = lambda p: math.log(max(.15, p["seen"]) / max(.15, p["said"]))

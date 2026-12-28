@@ -25,7 +25,7 @@ SPOT_SD = {"sagres": .34, "south": .40}      # height: starting values are weake
 CAP = {"height": math.log(1.8), "quality": 2.5}
 HALF_LIFE = 10.0
 SWELL = .12                                  # spread of the miss that belongs to one swell and fades within a day or two
-CAM = 2.5                                    # a size read off a webcam is this much less certain than one seen on the beach
+CAM_SHARE = 1 / 6                            # how far one webcam reading moves its own spot, on every coast
 
 
 def entries():
@@ -35,6 +35,14 @@ def entries():
 def ratings(o):
     """{level: stars}. Older or simple entries carry one level and its stars."""
     return o.get("ratings") or ({o["level"]: o["stars"]} if o.get("stars") and o.get("level") else {})
+
+
+def cam_noise(spot, kind="height"):
+    """The uncertainty that makes one webcam reading move its spot by CAM_SHARE, as a multiple of the usual one."""
+    sd = SD[kind]
+    own = SPOT_SD.get(spot["region"], sd["spot"]) if kind == "height" else sd["spot"]
+    prior = sd["all"] ** 2 + sd["region"] ** 2 + own ** 2 + (SWELL ** 2 if kind == "height" else 0)
+    return math.sqrt(prior * (1 / CAM_SHARE - 1)) / sd["noise"]
 
 
 def solve(A, b):
@@ -111,7 +119,7 @@ def corrections(raw, today=None):
             o["_model"] = o.get("model_m")
         if o.get("face_m") is not None and (o["_model"] or 0) > .1:
             H.append((o["spot"], max(-1.2, min(1.2, math.log(max(.1, o["face_m"]) / o["_model"]))), age(o),
-                      (1 if min(o["face_m"], o["_model"]) > .4 else 1.8) * (CAM if o.get("source") == "cam" else 1.6 if o.get("approx") else 1),
+                      (1 if min(o["face_m"], o["_model"]) > .4 else 1.8) * (cam_noise(known[o["spot"]]) if o.get("source") == "cam" else 1.6 if o.get("approx") else 1),
                       date.fromisoformat(o["date"]).toordinal()))   # near flat or not measured: ratios say less
     size = lambda day=None: {k: math.exp(v) for k, v in posterior(H, base["spots"], "height", day).items()}
     height = size()
@@ -126,7 +134,7 @@ def corrections(raw, today=None):
         for lv, stars in ratings(o).items():
             said = sum(r["fit"][lv] for r in rows) / len(rows)
             gap = 0 if said < 2 and stars <= 1.5 else (stars - .5) * 2 - said       # both say no: nothing to learn
-            Q.setdefault(lv, []).append((o["spot"], gap, age(o), CAM if o.get("source") == "cam" else 1, None))
+            Q.setdefault(lv, []).append((o["spot"], gap, age(o), cam_noise(known[o["spot"]], "quality") if o.get("source") == "cam" else 1, None))
         log.append(entry(o))
     # judged separately: what we saw ourselves, and what we read off the webcams
     miss = lambda p: round(sum(abs(o["face_m"] - o["said"]) for o in p) / len(p), 2) if p else None

@@ -1,6 +1,6 @@
 # How good is it before our diary? Test against 275 dated reports
 
-Run 28 Dec 2026 with `python3 engine/backtest.py`. Records: `past_observations.json` (a guide's photo diary, contest reports, local press, 2012-2026). For each we replay the model on the wave and wind history of that hour. These are hindcasts: a real forecast days ahead is a little worse (offshore scatter 10% on the day, 22% at 7 days, see buoy_validation.md).
+Run 28 Dec 2026 with `python3 engine/backtest.py`, which always uses the default taste and writes its details to `data/backtest_result.json`. Records: `past_observations.json` (a guide's photo diary, contest reports, local press, 2012-2026). For each we replay the model on the wave and wind history of that hour. These are hindcasts: a real forecast days ahead is a little worse (offshore scatter 10% on the day, 22% at 7 days, see buoy_validation.md).
 
 **Size** (211 records)
 
@@ -12,7 +12,7 @@ Run 28 Dec 2026 with `python3 engine/backtest.py`. Records: `past_observations.j
 **Which beach** (101 good sessions since Oct 2021)
 
 - The beach the guide chose ranks 20% from the top of our list at the median. In our top 5 of 26 on about half the days; chance would be 19%. Top half on 85%.
-- We would have missed it (score under 2) on about one day in five (26% with the current settings).
+- We would have missed it (score under 2) on about one day in five (23% with the default settings).
 
 - Later the same day "advanced" was tuned to one group's taste (`engine/profile.json`: no barrels, less current). That no longer matches the guide's taste, so the top-5 rate drops to 45%.
 

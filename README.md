@@ -15,9 +15,11 @@ python3 surf.py update
 python3 surf.py serve
 ```
 
-Then open http://localhost:8765. The webcams play inside the map there.
+Then open the address it prints, usually http://localhost:8765. The webcams play inside the map there.
 
-Phones on the same Wi-Fi: run `python3 surf.py serve --wifi` and open `http://<address of your computer>:8765`. Anyone on that network can then see the page.
+The repository is private: cloning works once the owner has invited your GitHub account.
+
+Phones on the same Wi-Fi: run `python3 surf.py serve --wifi` and open the second address it prints, with your computer's address in it. Anyone on that network can then see the page.
 
 On Windows, write `python` instead of `python3`.
 
@@ -72,10 +74,10 @@ After that, "update" each morning, and tell it in your own words what you surfed
 
 ## How good is it?
 
-Tested against 275 dated reports from 2012 to 2026 (`research/backtest.md`):
+Checked against dated reports from a local guide, contests and the press (`research/backtest.md`). 275 were collected; the 103 since October 2021 have good wave history and can be replayed with `python3 engine/backtest.py`:
 
-- On 101 good days, the beach a local guide chose was in the model's top 5 of 26 on 45% of them. Chance would be 19%. On 26% of the days the model would have missed it.
-- Wave size was within 30% of what people reported about two times in three. That is no better than always naming a beach's usual size, so your own sightings matter.
+- On 101 good days, the beach the guide chose was in the model's top 5 of 26 on 45% of them. Chance would be 19%. On 23% of the days the model would have missed it.
+- Wave size was within 30% of what people reported on 59% of the days, or about 70% when allowing for photos favouring good waves. Always naming a beach's usual size gives 64%, so your own sightings matter.
 - It was built in winter, for north-west swells. Summer and southerly swells are less tested.
 
 ## Safety

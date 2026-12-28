@@ -13,6 +13,7 @@ __pycache__/
 # kept on your own computer: raw forecast pulls (they grow) and downloads
 data/runs/
 data/backtest/
+data/backtest_result.json
 data/observed/
 # pictures and pages that belong to others
 data/cams/

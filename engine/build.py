@@ -222,7 +222,9 @@ def show(data, day=None):
     now = datetime.fromisoformat(data["built"])
     sunset = next((x["sun"][1] for x in data["days"] if x["d"] == now.date().isoformat()), "17:00")
     want = day or (now.date() + timedelta(days=now.strftime("%H:%M") > sunset)).isoformat()
-    D = next(x for x in data["days"] if x["d"] == want)
+    D = next((x for x in data["days"] if x["d"] == want), None)
+    if D is None:
+        raise SystemExit(f"No forecast for {want}. Loaded: {data['days'][0]['d']} to {data['days'][-1]['d']}.")
     name = {s["id"]: s for s in data["spots"]}
     mid = D["swell"][5]
     print(f"{D['d']}  swell {mid[0]} m {mid[1]} s {compass(mid[2])}  confidence {D['conf']}  light {D['sun'][0]}-{D['sun'][1]}")

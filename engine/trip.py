@@ -39,7 +39,15 @@ def settings():
 def levels():
     """The levels in the group, weakest first."""
     mine = settings().get("levels") or LEVELS
-    return [lv for lv in LEVELS if lv in mine] or list(LEVELS)
+    wrong = [lv for lv in mine if lv not in LEVELS]
+    if wrong:
+        raise SystemExit(f"trip.json: unknown level {', '.join(map(str, wrong))}. Use: {', '.join(LEVELS)}.")
+    return [lv for lv in LEVELS if lv in mine]
+
+
+def main_level():
+    """The level the summary follows: the group itself, or the strongest there is."""
+    return "advanced" if "advanced" in levels() else levels()[-1]
 
 
 def window(today=None):

@@ -7,6 +7,8 @@ import json
 from datetime import date, datetime
 from pathlib import Path
 
+import trip
+
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "journal"
 LV = ("beginner", "advanced", "expert")
@@ -48,7 +50,8 @@ def line(o, name):
 def write(calls, data, corr):
     name = {s["id"]: s["name"] for s in data["spots"]}
     comp = lambda x: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][round(x / 45) % 8]
-    index = ["# Surf log", "", "| Day | Swell at noon | Wind at noon | Call (advanced) | Seen |", "|---|---|---|---|---|"]
+    main = trip.main_level()
+    index = ["# Surf log", "", f"| Day | Swell at noon | Wind at noon | Call ({main}) | Seen |", "|---|---|---|---|---|"]
     notes = json.loads((DIR / "notes.json").read_text(encoding="utf-8")) if (DIR / "notes.json").exists() else {}
     for d, c in calls.items():
         seen = [o for o in corr["log"] if o["date"] == d]
@@ -74,10 +77,10 @@ def write(calls, data, corr):
             L += ["", "## What we learned", "", notes[d]]
         (DIR / f"{d}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
         m, w = c["swell"][1], c["wind"][1]
-        p = c["picks"]["advanced"]
+        p = c["picks"][main]
         index.append(f"| [{date.fromisoformat(d):%a} {date.fromisoformat(d).day} {date.fromisoformat(d):%b}]({d}.md) | {m[0]} m {round(m[1])} s {comp(m[2])} | {w[0]} km/h {comp(w[2])} | "
                      + ("no session" if isinstance(p, str) else f"{name.get(p[0][0])} {p[0][1]:02d}–{p[0][2]:02d}h") + " | "
-                     + (", ".join(f"{name[o['spot']]} " + ("size?" if o["face_m"] is None else "flat" if o["face_m"] < .25 else f"{o['face_m']:.1f} m") + "".join(f" {n:g}/5" for lv, n in o["ratings"].items() if lv == "advanced") for o in ours) or "–") + " |")
+                     + (", ".join(f"{name[o['spot']]} " + ("size?" if o["face_m"] is None else "flat" if o["face_m"] < .25 else f"{o['face_m']:.1f} m") + "".join(f" {n:g}/5" for lv, n in o["ratings"].items() if lv == main) for o in ours) or "–") + " |")
     moved = sorted(((k, v) for k, v in corr["height"].items() if abs(v - 1) >= .03), key=lambda p: -abs(p[1] - 1))
     index += ["", "## Size corrections learned so far", "", "\n".join(f"- {name[k]}: {(v - 1) * 100:+.0f}%" for k, v in moved) or "None yet: no sizes logged."]
     (DIR / "README.md").write_text("\n".join(index) + "\n", encoding="utf-8")

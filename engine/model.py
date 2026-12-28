@@ -12,7 +12,7 @@ Steps, per spot and hour
  6 tide    where we are between low and high, against what the spot likes
  7 fit     size x wind x tide x period x spot quality, per surfing level, 0-10
 """
-import json, math, statistics as st
+import json, math, os, statistics as st
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -188,7 +188,7 @@ def tide_state(z, ext, i):
 
 # ---------- 7 fit ----------
 _mine = ROOT / "profile.json"
-PROFILE = json.loads((_mine if _mine.exists() else ROOT / "engine/profile.json").read_text(encoding="utf-8"))     # "advanced" is the group itself
+PROFILE = json.loads((_mine if _mine.exists() and not os.environ.get("SURF_DEFAULT_TASTE") else ROOT / "engine/profile.json").read_text(encoding="utf-8"))     # "advanced" is the group itself
 _a, _b = PROFILE["sweet_spot_m"]
 _p = PROFILE["power_ok"]
 MY_SIZE = [(.35 * _a, 0), (.62 * _a, .35), (.83 * _a, .7), (_a, 1), (_b, 1), (1.12 * _b, .7), (1.27 * _b, .3), (1.46 * _b, 0)]
