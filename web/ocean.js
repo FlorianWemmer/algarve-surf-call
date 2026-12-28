@@ -98,40 +98,56 @@ void main(){
   gl_FragColor=vec4(mix(c,vec3(.85,.87,.83),1.-exp(-.0016*r)),1.);
 }`;
 
-// Place the headlands at the measured OSM ray distances. Relief is illustrative.
-function headlands(T, spot, grain, reef) {
+// 20 m coastal survey, south to north, decimetres above mean sea level.
+const survey = /*SURVEY*/null;
+// Keep the illustrative break offshore if the marker dries at low tide.
+// Trace the facing on the survey until the selected set has breaking depth.
+function offshoreDistance(spot, tide, face) {
+  const {n,cell_m:step} = survey, grid = survey.beaches[spot.id], mid = (n-1)/2;
+  const angle = spot.facing*Math.PI/180, depth = Math.max(.65,face/.78);
+  const east = Math.sin(angle), north = Math.cos(angle);
+  for (let d=0;d<mid*step;d+=2) {
+    const x = mid+d*east/step, y = mid+d*north/step;
+    const i = Math.floor(y)*n+Math.floor(x), u = x%1, v = y%1;
+    const bed = u+v <= 1
+      ? grid[i]*(1-u-v)+grid[i+1]*u+grid[i+n]*v
+      : grid[i+n+1]*(u+v-1)+grid[i+1]*(1-v)+grid[i+n]*(1-u);
+    if (tide-.1*bed >= depth) return d;
+  }
+  return 0;
+}
+function headlands(T, spot, grain, reef, tide) {
   reef.set(0,0,0);
-  const vertices = [];
-  for (let i=0; i<180; i++) {
-    const a = spot.land[i], b = spot.land[(i+1)%180];
-    if (!a || !b || Math.max(a,b) > Math.min(a,b)*1.45) continue;
-    const angle = j => (2*j-spot.facing)*Math.PI/180;
-    const edge = (j,d,y) => [d*1000*Math.sin(angle(j)),y,-29-d*1000*Math.cos(angle(j))];
-    const relief = j => 21+7*Math.sin(5*angle(j))+4*Math.sin(17*angle(j))+1.5*Math.sin(53*angle(j));
-    // A shallow apron for the beach-facing rays and a steep face at the capes.
-    function profile(j,d) {
-      const inland = Math.max(0,-Math.cos(angle(j)));
-      const width = 2+55*inland**3;
-      const h = relief(j);
-      return [edge(j,d-.008,-4),edge(j,d,0),edge(j,d+width*.001,2.4),
-              edge(j,d+width*.001+.008,h*.65),edge(j,d+width*.001+.016,h),
-              edge(j,d+.4,h+12),edge(j,d+3,h+30)];
-    }
-    const left = profile(i,a), right = profile(i+1,b);
-    for (let k=1;k<left.length;k++) {
-      vertices.push(...left[k-1],...right[k-1],...left[k],...left[k],...right[k-1],...right[k]);
+  const vertices = [], indices = [];
+  const bearing = spot.facing*Math.PI/180, c = Math.cos(bearing), s = Math.sin(bearing);
+  const {n,cell_m:step} = survey, ground = survey.beaches[spot.id], mid = (n-1)/2;
+  for (let row=0;row<n;row++) {
+    for (let col=0;col<n;col++) {
+      const i = row*n+col, east = (col-mid)*step, north = (row-mid)*step;
+      vertices.push(c*east-s*north,ground[i]*.1,-29-s*east-c*north);
+      if (row<n-1 && col<n-1) indices.push(i,i+1,i+n,i+1,i+n+1,i+n);
     }
   }
-  // Sweep each mapped outline inward to a weathered crown. +z points ashore.
-  const bearing = spot.facing*Math.PI/180, c = Math.cos(bearing), s = Math.sin(bearing);
-  for (const rock of spot.rocks) {
-    const outline = rock.points.slice();
+  // The 20 m grid smooths narrow summits. Use the rock outlines and peak
+  // measurements separately, keeping the finer mapped outline at Tonel.
+  const lion = spot.rocks.find(rock => rock.way===1225213842);
+  for (const rock of survey.rocks[spot.id]) {
+    const isLion = lion && rock.outline.some(([x,y]) => Math.hypot(x-lion.points[0][0],y-lion.points[0][1])<step);
+    const outline = (isLion ? lion.points : rock.outline).slice();
     if (outline[0].every((v,i) => v === outline.at(-1)[i])) outline.pop();
-    const mean = i => outline.reduce((n,p) => n+p[i],0)/outline.length;
-    const east = mean(0), north = mean(1);
-    if (!reef.z && rock.width>=10) reef.set(c*east-s*north,-29-s*east-c*north,rock.width/2);
-    const lion = rock.way === 1225213842;
-    const height = lion ? 9 : Math.min(9,.24*rock.width);
+    const [east,north] = isLion ? [0,1].map(i => outline.reduce((sum,p) => sum+p[i],0)/outline.length) : rock.xy;
+    const width = Math.max(...outline.map(([x,y]) => Math.hypot(x-east,y-north)));
+    if (!reef.z && width>=5) reef.set(c*east-s*north,-29-s*east-c*north,width);
+    const height = rock.top, foot = rock.foot ?? -3;
+    // Remove the coarse summit underneath the detailed contour.
+    if (isLion) {
+      const xs = rock.outline.map(p=>p[0]), ys = rock.outline.map(p=>p[1]);
+      for (let j=Math.ceil(Math.min(...xs)/step);j<=Math.floor(Math.max(...xs)/step);j++)
+        for (let k=Math.ceil(Math.min(...ys)/step);k<=Math.floor(Math.max(...ys)/step);k++) {
+          const y = 3*((mid+k)*n+mid+j)+1;
+          vertices[y] = Math.min(vertices[y],foot);
+        }
+    }
     function contour(band) {
       const ring = [];
       for (let i=0;i<outline.length;i++) {
@@ -142,30 +158,43 @@ function headlands(T, spot, grain, reef) {
           const dx = (a[0]+(b[0]-a[0])*j/9-east)*r;
           const dy = (a[1]+(b[1]-a[1])*j/9-north)*r;
           const x = east+dx, y = north+dy;
-          const bulge = lion ? .69+.35*Math.exp(-((dx+10)**2+dy*dy)/48) : 1;
-          const h = height*bulge*[-.55,.06,.46,.79,.95,1][band];
-          ring.push([c*x-s*y,h+(band===5 ? 0 : .26*Math.cos(7*u+band)),-29-s*x-c*y]);
+          const shoulder = isLion ? .7+.3*Math.exp(-((dx+10)**2+dy*dy)/48) : 1;
+          const h = foot+(height-foot)*[0,.28,.55,.82,.95,1][band];
+          const yTop = band===5 ? height : Math.min(height,h*shoulder+.18*Math.cos(7*u+band));
+          ring.push([c*x-s*y,yTop,-29-s*x-c*y]);
         }
       }
       return ring;
     }
-    let last = contour(0);
-    for (let j=1;j<=5;j++) {
+    const start = vertices.length/3;
+    for (let j=0;j<=5;j++) {
       const row = contour(j);
       for (let i=0;i<row.length;i++) {
-        const next = (i+1)%row.length;
-        vertices.push(...last[i],...row[i],...last[next],...last[next],...row[i],...row[next]);
+        vertices.push(...row[i]);
+        if (j===0) continue;
+        const base = start+(j-1)*row.length;
+        const a = base+i, b = base+(i+1)%row.length;
+        indices.push(a,a+row.length,b);
+        if (j<5) indices.push(b,a+row.length,b+row.length);
       }
-      last = row;
     }
   }
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  const stack = new Float32Array(vertices.length/3);
+  stack.fill(1,n*n);
+  geometry.setAttribute('stack',new T.BufferAttribute(stack,1));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
   return new T.Mesh(geometry,new T.ShaderMaterial({
-    side:T.DoubleSide, uniforms:{grain:{value:grain}},
-    vertexShader:`varying vec3 point;
-      void main(){point=position; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying vec3 point; uniform sampler2D grain;
+    side:T.DoubleSide, uniforms:{grain:{value:grain},tide},
+    vertexShader:`attribute float stack; varying float stone; varying vec3 point, slope; uniform float tide;
+      void main(){
+        stone=stack; slope=normal;
+        point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,
+    fragmentShader:`varying float stone; varying vec3 point, slope; uniform sampler2D grain;
       void main(){
         vec2 p = vec2(point.x+point.z*.83,point.y+.26*point.z);
         p += .75*texture2D(grain,point.xz*.003).gb + .18*texture2D(grain,p*.012).rg;
@@ -174,15 +203,19 @@ function headlands(T, spot, grain, reef) {
         float n = texture2D(grain,p*.023).r;
         float fog = 1.-exp(-.0012*distance(cameraPosition,point));
         vec3 rock = mix(vec3(.15,.17,.18),vec3(.81,.61,.39),.6*ridge+.27*band+.13*n);
-        vec3 normal = normalize(cross(dFdx(point),dFdy(point)));
+        vec3 flatNormal = normalize(cross(dFdx(point),dFdy(point)));
+        vec3 normal = normalize(mix(gl_FrontFacing ? slope : -slope,flatNormal,.18+.48*stone));
+        float strata = texture2D(grain,vec2(p.x*.002,point.y*.022+.008*ridge)).r;
+        rock *= .61+.58*strata+.19*band;
         float lit = max(0.,dot(normal,normalize(vec3(.6,.55,-.4))));
         rock *= (.54+.57*lit)*(.53+.47*smoothstep(.1,2.6,point.y+n));
         rock *= .66+.48*texture2D(grain,p*vec2(.025,.16)).g;
         rock += .15*(texture2D(grain,point.xz*.043).r-.5);
-        float sand = smoothstep(.93,.996,abs(normal.y))*(1.-smoothstep(2.2,3.,point.y));
+        float sand = (1.-stone)*smoothstep(.93,.996,abs(normal.y))*(1.-smoothstep(2.2,3.,point.y));
         vec3 beach = mix(vec3(.44,.37,.29),vec3(.86,.74,.56),smoothstep(.05,1.1,point.y));
         rock = mix(rock,beach*(.9+.15*n),sand);
-        if(point.y>7. && abs(normal.y)>.91) rock *= vec3(.54,.67,.4);
+        float scrub = (1.-stone)*smoothstep(4.,12.,point.y)*smoothstep(.72,.95,abs(normal.y)+.2*(ridge-.5));
+        rock *= mix(vec3(1.),vec3(.59,.78,.51)*(.73+.54*n),scrub);
         gl_FragColor = vec4(mix(rock,vec3(.88,.87,.79),fog),1.);
       }`
   }));
@@ -339,21 +372,34 @@ function coastView(T, scene, camera, canvas, redraw, choose) {
     ctx.translate(-.173*kx*14,.248*ky*14);
     ctx.fillStyle = '#566649';
     ctx.fill(new Path2D(D.base.land));
-    region.material.uniforms.imagery.value = new T.CanvasTexture(fallback);
+    terrain.material.uniforms.imagery.value = new T.CanvasTexture(fallback);
     redraw();
   });
   const heights = loader.load('terrain.png',redraw);
-  const region = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ imagery:{value:imagery}, heights:{value:heights} },
+  const region = new T.Group(), centre = new T.Vector2();
+  const detail = {value:0};
+  const terrain = new T.Mesh(map,new T.ShaderMaterial({
+    uniforms:{ imagery:{value:imagery}, heights:{value:heights}, centre:{value:centre}, detail },
     vertexShader:`uniform sampler2D heights;
+      uniform float detail;
+      uniform vec2 centre;
+      varying vec3 world;
       varying vec2 st;
       void main(){
         st=uv;
         vec3 p=position;
-        p.y=texture2D(heights,uv).r*3.06;
+        vec2 d=abs(p.xz-centre);
+        float edge=max(d.x,d.y);
+        p.y=texture2D(heights,uv).r*mix(3.06,1.02,detail);
+        // Place the regional sea below the animated troughs. Keep the
+        // measured upland elevations outside the local survey.
+        p.y-=detail*(.008*(1.-smoothstep(.0,.012,p.y))+.18*(1.-smoothstep(.52,.81,edge)));
+        world=(modelMatrix*vec4(p,1.)).xyz;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
       }`,
     fragmentShader:`uniform sampler2D imagery, heights;
+      uniform float detail;
+      varying vec3 world;
       varying vec2 st;
       void main(){
         vec3 c=texture2D(imagery,st).rgb;
@@ -363,10 +409,13 @@ function coastView(T, scene, camera, canvas, redraw, choose) {
         vec3 water=vec3(.025,.16,.218);
         c=mix(c,c*.52+water,smoothstep(.04,.2,c.b-c.r+.09));
         float edge=min(min(st.x,1.-st.x),min(st.y,1.-st.y));
-        gl_FragColor=vec4(mix(water,c,smoothstep(0.,.042,edge)),1.);
+        c=mix(water,c,smoothstep(0.,.042,edge));
+        float fog=detail*(1.-exp(-.0012*distance(cameraPosition,world)));
+        gl_FragColor=vec4(mix(c,vec3(.88,.87,.79),fog),1.);
       }`
   }));
-  region.position.set(((-9.002-8.162)/2+8.76)*kx,0,(37.15-(36.94+37.61)/2)*ky);
+  terrain.position.set(((-9.002-8.162)/2+8.76)*kx,0,(37.15-(36.94+37.61)/2)*ky);
+  region.add(terrain);
   scene.add(region);
   const markers = D.spots.map(spot => {
     const button = document.createElement('button');
@@ -380,7 +429,17 @@ function coastView(T, scene, camera, canvas, redraw, choose) {
   const offset = new T.Vector2();
   let scale = 1, distance;
   return {
-    region,
+    anchor(spot, offshore=0) {
+      const m = markers.find(entry=>entry.spot===spot);
+      detail.value = m ? 1 : 0;
+      region.rotation.y = m ? spot.facing*Math.PI/180 : 0;
+      region.scale.setScalar(m ? 1000 : 1);
+      if (m) {
+        centre.set(m.x-terrain.position.x,m.z-terrain.position.z);
+        region.position.set(-1000*m.x,0,-1000*m.z).applyQuaternion(region.quaternion);
+        region.position.z += offshore-29;
+      } else region.position.set(0,0,0);
+    },
     pan(dx,dy) {
       const ratio = distance*.73/canvas.clientHeight;
       offset.x = T.MathUtils.clamp(offset.x-dx*ratio,-23,26);
@@ -438,7 +497,7 @@ function oceanScene(T, canvas) {
   grain.minFilter = T.LinearMipmapLinearFilter;
   grain.magFilter = T.LinearFilter;
   grain.needsUpdate = true;
-  const uniforms = {reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
+  const uniforms = {tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     omega:{value:0},closing:{value:0},drift:{value:0},k:{value:0}};
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
     uniforms, side:T.BackSide, depthWrite:false,
@@ -487,7 +546,6 @@ function oceanScene(T, canvas) {
         renderer.setSize(w*scale,h*scale,false);
       camera.aspect = w/h;
       waterGroup.visible = !S.overview;
-      overview.region.visible = S.overview;
       if (S.overview) {
         overview.draw(w,h);
         renderer.render(scene,camera);
@@ -577,7 +635,7 @@ function oceanScene(T, canvas) {
     az = tonel ? -1.24 : -.31;
     elevation = tonel ? .29 : .18;
     panX = tonel ? 38 : 0;
-    panZ = tonel ? 21 : 0;
+    panZ = tonel ? 21+(coast?.position.z || 0) : 0;
     zoom(tonel ? 78 : 29);
   }
   $('view').onclick = home;
@@ -587,7 +645,7 @@ function oceanScene(T, canvas) {
   let coast, beach, wasOverview = false;
   return (h, spot) => {
     if (S.overview) {
-      if (!wasOverview) overview.reset();
+      if (!wasOverview) { overview.reset(); overview.anchor(null); }
       wasOverview = true;
       invalidate();
       return;
@@ -600,12 +658,19 @@ function oceanScene(T, canvas) {
         coast.material.dispose();
       }
       beach = spot.id;
+
+      coast = headlands(T,spot,grain,uniforms.reef.value,uniforms.tide);
+      waterGroup.add(coast);
       home();
       radius = target;
-      coast = headlands(T,spot,grain,uniforms.reef.value);
-      waterGroup.add(coast);
     }
     const period = h[5] || 8;
+    uniforms.tide.value = day().sea[S.hour];
+    const offset = offshoreDistance(spot,uniforms.tide.value,h[0]);
+    if (beach==='tonel') panZ += offset-coast.position.z;
+    uniforms.reef.value.y += offset-coast.position.z;
+    coast.position.z = offset;
+    overview.anchor(spot,offset);
     uniforms.face.value = h[0];
     uniforms.omega.value = 2*Math.PI/period;
     uniforms.k.value = waveNumber(period,h[0]);

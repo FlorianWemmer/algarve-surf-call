@@ -1,5 +1,5 @@
 """Model output -> the day's picks, the words, and one self-contained page (web/index.html)."""
-import json, math, statistics as st
+import gzip, json, math, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -344,6 +344,12 @@ def main(now=None, keep=False):
     (ROOT / "data/today.json").write_text(json.dumps({k: v for k, v in data.items() if k != "base"}, separators=(",", ":")), encoding="utf-8")
     template = (ROOT / "web/template.html").read_text(encoding="utf-8")
     template = template.replace("/*OCEAN*/", (ROOT / "web/ocean.js").read_text(encoding="utf-8"))
+    # Keep the surveyed ground on the page only, out of journals and forecasts.
+    with gzip.open(ROOT / "data/geo/terrain_heights.json.gz", "rt", encoding="utf-8") as file:
+        survey = json.load(file)
+    survey["rocks"] = {key: [{"xy": r["xy"], "top": r["top_m"], "foot": r["foot_m"], "outline": r["outline"]}
+                             for r in beach["rocks"] if r["kind"] != "under water"] for key, beach in terrain.BEACH.items()}
+    template = template.replace("/*SURVEY*/null", json.dumps(survey, separators=(",", ":")))
     page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     (ROOT / "web/index.html").write_text(page, encoding="utf-8")
     return data
