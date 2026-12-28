@@ -8,4 +8,4 @@ Headlands use the first land distance along each 2° bearing from the spot, rela
 
 The break line, crest shape, white water and light are illustrative. The local seabed grid is too coarse to place individual sandbanks. Close-out fraction affects how much of a crest foams at once. The preview cannot locate rip currents or predict the next wave. Compare it with the dated observations and the camera, which may show a nearby beach.
 
-Open **3D surf** to load Three.js. Drag or use the arrow keys to orbit, adjust distance or switch to an elevated view. Motion pauses off screen and starts paused when reduced motion is enabled.
+The page loads Three.js in the background. **Forecast** opens the map and the daily call. **View** opens the camera controls. Drag or use the arrow keys to orbit, adjust distance or switch to an elevated view. Motion pauses off screen and starts paused when reduced motion is enabled.

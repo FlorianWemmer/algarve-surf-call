@@ -157,7 +157,7 @@ function oceanScene(T, canvas) {
   let frame = 0, previous = 0, dirty = true;
   function render(ms) {
     frame = 0;
-    if (!visible || document.hidden || !canvas.clientWidth) return;
+    if (!visible || document.hidden || $('details').open || !canvas.clientWidth) return;
     if (dirty || ms-previous >= 32) {
       if (moving && previous && ms > previous) uniforms.clock.value += (ms-previous)/1000;
       previous = ms;
@@ -184,6 +184,7 @@ function oceanScene(T, canvas) {
     previous = 0;
     invalidate();
   }).observe(canvas);
+  $('details').addEventListener('close',()=>{ previous = 0; invalidate(); });
   document.addEventListener('visibilitychange',()=>{ previous = 0; invalidate(); });
   const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
   function orbit(dx,dy) {

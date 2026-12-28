@@ -47,38 +47,47 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #brief{padding-block:12px 20px}
 #brief h1{font-size:clamp(29px,4vw,48px);letter-spacing:-.02em}
 #brief p{margin-top:6px}
-#simulate,.controls button{padding:10px 15px;border:1px solid #ffffff70;border-radius:8px;white-space:nowrap}
-#simulate{background:white;color:#073b47;font-weight:600}
-#preview{position:relative}
-#ocean[hidden],.controls[hidden]{display:none}
-#ocean{display:block;width:100%;height:clamp(275px,43vh,550px);cursor:grab;touch-action:none}
+#scene{position:relative;height:100vh;height:100dvh;isolation:isolate;color:white;background:linear-gradient(#759caa,#b2c7c8 28%,#387787 30%,#073543);--edge:clamp(18px,4vw,72px)}
+#scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#041c31a6,transparent 29%,transparent 54%,#021922eb)}
+#ocean{position:absolute;inset:0;width:100%;height:100%;z-index:-2;cursor:grab;touch-action:none}
 #ocean:active{cursor:grabbing}
-.controls{display:flex;align-items:center;gap:8px 16px;padding-block:10px;flex-wrap:wrap}
-.controls small{margin-right:auto}
-.controls #zoom{position:static;opacity:1;inset:auto;width:100px;height:32px;accent-color:#acf0e7}
-.controls label{display:flex;align-items:center;gap:8px}
-@media(max-width:560px){.controls{gap:6px}.controls button{padding-inline:10px}.controls small{width:100%}}
-.forecast{background:linear-gradient(105deg,#072f3b,#0b5362);color:white}
-.reading{display:flex;align-items:center;gap:14px 4%;padding-block:20px;flex-wrap:wrap}
-.reading small{display:block;color:#b8dee3;line-height:1.3}
-.reading b{display:block;font:600 25px/1.3 "Barlow Semi Condensed",sans-serif}
-#selected{flex:1 1 200px}
-#selected b{font-size:30px}
-.reading a{color:inherit;text-underline-offset:4px}
-.clock{display:flex;align-items:center;gap:8px}
-.clock button{width:44px;height:44px;border:1px solid #ffffff60;border-radius:50%;text-align:center;font-size:24px}
-.clock button:disabled{opacity:.35;cursor:default}
-.clock output{font-weight:600}
-@media(max-width:760px){
- .reading{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
- #selected{grid-column:1/3;max-width:calc(100vw - 168px);overflow-wrap:anywhere}
- #selected b{font-size:23px}
- .reading b{font-size:20px}
- .clock{grid-column:3;grid-row:1;justify-self:end;gap:4px}
- .clock button{width:36px;height:40px;border-radius:10px}
- .clock output{font-size:14px}
- .reading a{grid-column:1/3}
- #simulate{justify-self:end}
+#scene :focus-visible,#scene label:focus-within{outline:2px solid white;outline-offset:4px}
+#sceneTop,#readout{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;gap:12px}
+#sceneTop{top:max(22px,env(safe-area-inset-top));justify-content:space-between}
+#scene label{position:relative;display:inline-flex;align-items:center;gap:10px}
+#scene select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#scene label::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#sceneTop small{display:block;letter-spacing:.17em;font-size:11px;text-transform:uppercase;font-weight:600}
+#placeLabel{font:600 clamp(30px,4vw,56px)/1.12 'Barlow Semi Condensed',sans-serif;letter-spacing:-.02em}
+#scene button,#dateMenu{font:600 16px Barlow,system-ui,sans-serif;padding:0 16px;min-height:44px;border-radius:30px;background:#07232f91;border:1px solid #ffffff45}
+#scene #forecast{background:#fff;color:#092b36}
+#readout{bottom:max(24px,env(safe-area-inset-bottom));align-items:end;flex-wrap:wrap}
+#conditions{display:flex;gap:clamp(16px,3vw,48px);margin-right:auto}
+#conditions b{font:600 clamp(25px,3.2vw,44px)/1.15 'Barlow Semi Condensed',sans-serif}
+#conditions small{display:block}
+#timeline{display:flex;align-items:center;gap:18px;flex-basis:100%}
+#timeline input,#options input{position:static;opacity:1;accent-color:white;height:36px;flex:1;margin:0}
+#clock{font-size:20px;font-weight:600}
+#status{position:absolute;top:43%;width:100%;text-align:center;text-shadow:0 2px 6px #001620}
+#options{position:absolute;right:var(--edge);bottom:150px;background:#071c28de;border-radius:14px;padding:14px;max-width:calc(100% - 36px)}
+#options input{width:100%}
+#options small{display:block;margin-top:8px}
+#details{padding:0;border:0;width:100%;max-width:none;height:100%;max-height:none;color:var(--ink);background:var(--land)}
+body:has(#details[open]){overflow:hidden}
+#back{position:sticky;top:8px;z-index:4;display:block;margin:8px auto;padding:10px 18px;border-radius:32px;background:var(--ink);color:var(--land)}
+@media(max-width:660px){
+ #sceneTop{align-items:start}
+ #scene button,#dateMenu{padding-inline:12px;font-size:14px;white-space:nowrap}
+ #sceneTop small{font-size:10px}
+ #conditions{width:100%;justify-content:space-between}
+ #conditions small{font-size:13px}
+ #readout{gap:10px}
+ #options{bottom:208px}
+ #forecast{margin-left:auto}
+}
+@media(max-height:480px){
+ #sceneTop{top:8px}#readout{bottom:6px;gap:4px}#options{bottom:95px}
+ #conditions{width:auto}#conditions b{font-size:22px}
 }
 .hero{position:relative;isolation:isolate}
 .call{padding-block:8px 20px}
@@ -196,6 +205,34 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 </style>
 </head>
 <body>
+<section id="scene" aria-label="Algarve surf simulation">
+ <canvas id="ocean" tabindex="0" aria-label="Drag or use arrow keys to look around"></canvas>
+ <p id="status" role="status">Loading the sea…</p>
+ <div id="sceneTop">
+  <div><small>Algarve · Simulation</small><label><span id="placeLabel"></span><select id="place" aria-label="Beach"></select></label></div>
+  <label id="dateMenu"><span id="dateLabel"></span><select id="dateSelect" aria-label="Forecast day"></select></label>
+ </div>
+ <div id="readout">
+  <div id="conditions">
+   <div><b id="height"></b><small>Set face</small></div>
+   <div><b id="period"></b><small>Period</small></div>
+   <div><b id="breeze"></b><small id="windLabel"></small></div>
+  </div>
+  <button id="views" aria-expanded="false" aria-controls="options" hidden>View</button>
+  <button id="camLink">Camera</button>
+  <button id="forecast">Forecast ↗</button>
+  <div id="timeline"><output id="clock"></output><input type="range" id="scrub" min="0" step="1" aria-label="Local hour"></div>
+ </div>
+ <div id="options" hidden>
+  <button id="play">Pause</button> <button id="view">Switch view</button>
+  <small>Camera distance</small>
+  <input type="range" aria-label="Camera distance" id="zoom" min="10" max="44" value="29">
+  <small>Drag the sea to look around</small>
+ </div>
+</section>
+<dialog id="details" aria-label="Full surf forecast">
+<button id="back">Back to sea</button>
+
 <header class="wrap">
  <b>Sagres surf call</b>
  <div class="seg" id="levels" role="group" aria-label="Level"></div>
@@ -203,26 +240,6 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 <nav class="wrap days" id="days" aria-label="Day"></nav>
 <main>
  <section class="wrap" id="brief"></section>
- <section class="forecast" aria-label="Selected beach forecast">
-  <div class="wrap reading">
-   <div id="selected"></div>
-   <div><small>Set face</small><b id="height"></b></div>
-   <div><small>Period</small><b id="period"></b></div>
-   <div><small id="windLabel"></small><b id="breeze"></b></div>
-   <div class="clock"><button id="earlier" aria-label="Previous hour">‹</button><output id="clock"></output><button id="later" aria-label="Next hour">›</button></div>
-   <a href="#cam" id="camLink">Camera ↓</a>
-   <button id="simulate" aria-controls="preview" aria-expanded="false">3D surf</button>
-  </div>
-  <div id="preview" hidden>
-   <p id="status" class="wrap" role="status">Loading the sea…</p>
-   <canvas id="ocean" tabindex="0" aria-label="Simulated surf. Drag or use arrow keys to change the view."></canvas>
-   <div class="wrap controls">
-    <small>Simulation · Drag to look around</small>
-    <button id="play">Pause</button><button id="view">Switch view</button>
-    <label>Distance <input type="range" id="zoom" min="10" max="44" value="29"></label>
-   </div>
-  </div>
- </section>
  <section class="hero">
   <div class="call wrap" id="call"></div>
   <div class="mapbox"><div class="map" id="map"></div><button id="east">Lagos, Portimão ▸</button></div>
@@ -236,6 +253,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
  <section class="wrap diary" id="diary"></section>
 </main>
 <footer class="wrap" id="foot"></footer>
+</dialog>
 <script id="data" type="application/json">/*DATA*/null</script>
 <script>
 {
@@ -266,6 +284,7 @@ const bestOf = (d, l) => { const p = d.picks[l].spots[0]; return p ? d.best[l][p
 
 function focusPick() {
   const p = day().picks[S.level].spots[0];
+  S.cam = 0;
   S.spot = p || S.spot || 'amado';
   const b = day().best[S.level][S.spot];
   if (b) S.hour = Math.max(0, D.hours.indexOf(Math.floor((b[0] + b[1] - 1) / 2)));
@@ -317,6 +336,7 @@ const arrow = (x, y, from, len) => {
 };
 
 function drawMap() {
+  if (!$('details').open) return;
   const sw = day().swell[S.hour], a = at('tonel');
   // On wide screens the call sits on the land: give the map more sky when the call is long, so it never runs into the coast.
   const k = $('map').clientWidth / D.base.w, room = innerWidth >= 1100 ? Math.max(0, Math.ceil($('call').offsetHeight / k - 340)) : 0;
@@ -371,7 +391,7 @@ function drawCam() {
   if (key === camKey) return;                                   // do not restart a running stream when only the hour moves
   camKey = key; clearInterval(camTimer);
   const what = CAN_STREAM ? (c.live ? 'live video' : `every ${c.refresh} min`) : '';
-  const show = CAN_STREAM ? `<iframe id="camframe" src="${esc(c.url)}" title="${esc(c.place)}: ${esc(c.shows)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+  const show = CAN_STREAM ? `<iframe id="camframe" loading="lazy" src="${esc(c.url)}" title="${esc(c.place)}: ${esc(c.shows)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
     : `<a href="${esc(c.video || c.page)}" target="_blank" rel="noopener"><b>Open the ${esc(c.place)} cam</b><span>${esc(c.shows)}</span></a>`;
   box.innerHTML = `<header><b>${esc(c.place)}</b><span>${c.nearby ? 'nearest cam' : what}</span><div class="pickcam">${list.length > 1 ? list.map((x, i) => `<button data-c="${i}" id="cam-${i}" aria-pressed="${i === n}">${esc(x.label)}</button>`).join('') : ''}</div></header><div class="screen">${show}</div>${CAN_STREAM ? `<footer>${c.video ? `<a href="${esc(c.video)}" target="_blank" rel="noopener">Live video</a>` : ''}<button class="grow" id="cam-grow">${box.classList.contains('big') ? 'Smaller' : 'Bigger'}</button></footer>` : ''}`;
   if (c.refresh && CAN_STREAM) camTimer = setInterval(() => { const f = $('camframe'); if (f && !document.hidden) f.src = c.url; }, c.refresh * 6e4);
@@ -379,28 +399,38 @@ function drawCam() {
 
 /*OCEAN*/
 let updateOcean;
-$('simulate').onclick = async () => {
-  const button = $('simulate'), panel = $('preview');
-  panel.hidden = !panel.hidden;
-  button.setAttribute('aria-expanded', String(!panel.hidden));
-  button.textContent = panel.hidden ? '3D surf' : 'Close 3D';
-  if (panel.hidden || updateOcean) return;
-  button.disabled = true;
+async function loadSea() {
   try {
     const three = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js');
-    $('ocean').hidden = false;
-    panel.querySelector('.controls').hidden = false;
     updateOcean = oceanScene(three,$('ocean'));
     updateOcean(at(S.spot),spots[S.spot]);
     $('status').hidden = true;
+    $('views').hidden = false;
   } catch {
-    $('status').textContent = '3D unavailable. Check the camera or try a WebGL browser with an internet connection.';
+    $('status').textContent = '3D unavailable · Forecast and camera still accessible';
     $('ocean').hidden = true;
-    panel.querySelector('.controls').hidden = true;
-  } finally {
-    button.disabled = false;
   }
+}
+$('place').replaceChildren(...D.spots.map(s => new Option(s.name,s.id)));
+$('dateSelect').replaceChildren(...D.days.map((d,i) => new Option(dayName(d.d,{weekday:'short',day:'numeric',month:'short'}),i)));
+$('place').onchange = e => { S.spot = e.target.value; S.cam = 0; drawSpot(); };
+$('dateSelect').onchange = e => { S.day = +e.target.value; drawSpot(); };
+$('views').onclick = () => {
+  $('options').hidden = !$('options').hidden;
+  $('views').setAttribute('aria-expanded',String(!$('options').hidden));
 };
+function details(camera) {
+  $('details').showModal();
+  draw(); reveal(S.spot); east();
+  $('day-' + S.day).scrollIntoView({inline:'center',block:'nearest'});
+  if (camera) $('cam').scrollIntoView({block:'center'});
+  else $('details').scrollTop = 0;
+}
+$('forecast').onclick = () => details(false);
+$('camLink').onclick = () => details(true);
+$('back').onclick = () => $('details').close();
+$('scrub').max = D.hours.length-1;
+$('scrub').oninput = e => { S.hour = +e.target.value; drawSpot(); };
 function drawSpot() {
   const s = spots[S.spot], h = at(S.spot), d = day(), b = d.best[S.level][S.spot];
   const last = cam => D.diary.filter(o => o.spot === s.id && (o.source === 'cam') === cam).at(-1);
@@ -409,16 +439,21 @@ function drawSpot() {
   const tides = d.tides.map(t => `${t[2] === 'high' ? 'High' : 'Low'} ${t[0]}`).join(', ');
   updateOcean?.(h,s);
   const hour = p2(D.hours[S.hour]) + ':00';
-  $('selected').innerHTML = `<small>${esc(NAME[S.level])} · ${dayName(d.d, {weekday:'short', day:'numeric', month:'short'})}</small><b>${esc(s.name)}</b>`;
+  $('place').value = s.id;
+  $('placeLabel').textContent = s.name;
+  $('dateSelect').value = S.day;
+  $('dateLabel').textContent = $('dateSelect').selectedOptions[0].text;
+  $('scrub').value = S.hour;
+  $('scrub').setAttribute('aria-valuetext',hour);
   $('height').textContent = h[0].toFixed(1) + ' m';
   $('period').textContent = h[5] ? h[5] + ' s' : '–';
   $('windLabel').textContent = comp(h[3]) + ' · ' + kind;
   $('breeze').textContent = h[1] + ' km/h';
   $('clock').textContent = hour;
-  $('earlier').disabled = S.hour === 0;
-  $('later').disabled = S.hour === D.hours.length - 1;
   $('camLink').hidden = !s.cams.length;
-  $('camLink').textContent = s.cams[0]?.nearby ? 'Nearby camera ↓' : 'Beach camera ↓';
+  const cam = s.cams[Math.min(S.cam,s.cams.length-1)];
+  $('camLink').textContent = cam?.nearby ? 'Nearby cam' : 'Webcam';
+  if (!$('details').open) return;
   $('spot').innerHTML = `<h2>${esc(s.name)}</h2><p class="soft">${esc(s.good)}</p>
     ${seenLine(last(false), 'We saw')}${seenLine(last(true), 'On the cam')}
     <div class="facts">
@@ -464,7 +499,7 @@ function drawFoot() {
 function draw() { drawTop(); drawCall(); drawMap(); drawTide(); drawCam(); drawSpot(); drawGrid(); }
 function reveal(id) {
   const m = $('map'), k = m.scrollWidth / D.base.w, x = (spots[id].x + spots[id].label[0]) * k;
-  if (m.scrollWidth > m.clientWidth + 4) m.scrollLeft = x < 480 * k ? 112 * k : x - m.clientWidth / 2;
+  if (m.scrollWidth > m.clientWidth + 4) m.scrollLeft = x < 390 * k ? 27 * k : x - m.clientWidth / 2;
 }
 const pick = e => e.target.closest('[data-s],[data-l],[data-i]');
 
@@ -474,7 +509,7 @@ $('call').addEventListener('click', e => { const b = e.target.closest('button[da
 const choose = e => { const b = pick(e); if (!b) return; if (S.spot !== b.dataset.s) S.cam = 0; S.spot = b.dataset.s; if (b.dataset.h) S.hour = +b.dataset.h; draw(); return b; };
 $('map').addEventListener('click', choose);
 $('map').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const b = choose(e); if (b) { e.preventDefault(); $('m-' + S.spot).focus(); } } });
-$('grid').addEventListener('click', e => { if (e.target.id === 'more') { S.all = !S.all; drawGrid(); return; } choose(e); });
+$('grid').addEventListener('click', e => { if (e.target.id === 'more') { S.all = !S.all; drawGrid(); return; } if (choose(e)) reveal(S.spot); });
 const east = () => { const m = $('map'); $('east').classList.toggle('on', m.scrollWidth - m.clientWidth - m.scrollLeft > 260); };
 $('map').addEventListener('scroll', east, {passive: true});
 $('east').addEventListener('click', () => $('map').scrollTo({left: 520 * $('map').scrollWidth / D.base.w, behavior: 'smooth'}));
@@ -484,17 +519,15 @@ function setHour(i) {
   drawMap(); drawTide(); drawSpot(); drawGrid();
 }
 $('hour').addEventListener('input', e => setHour(+e.target.value));
-$('earlier').onclick = () => setHour(S.hour - 1);
-$('later').onclick = () => setHour(S.hour + 1);
 $('cam').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'cam-grow') { b.textContent = $('cam').classList.toggle('big') ? 'Smaller' : 'Bigger'; return; }
-  S.cam = +b.dataset.c; drawCam(); $('cam-' + S.cam).focus();
+  S.cam = +b.dataset.c; drawCam(); drawSpot(); $('cam-' + S.cam).focus();
 });
 const ro = new ResizeObserver(() => { drawTide(); drawMap(); });
 
-focusPick(); draw(); drawDiary(); drawFoot(); ro.observe($('tide')); reveal(S.spot); east();
-$('day-' + S.day).scrollIntoView({inline: 'center', block: 'nearest'});
+focusPick(); drawSpot(); drawDiary(); drawFoot(); ro.observe($('tide'));
+loadSea();
 }
 </script>
 </body>
