@@ -1,6 +1,6 @@
 {
- "made": "2026-12-28T22:57",
- "data": "2026-12-28T22:16",
+ "made": "2026-12-28T22:58",
+ "data": "2026-12-28T22:58",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -29,12 +29,12 @@
   [
    7,
    16,
-   87
+   88
   ],
   [
    7,
    15,
-   92
+   94
   ]
  ],
  "tides": [
@@ -65,7 +65,7 @@
     "meia-praia",
     9,
     11,
-    8.3,
+    8.4,
     0.47,
     "Ankle to knee, clean, light NE offshore. Mid tide, dropping. Too windy after 11:00."
    ],
@@ -75,7 +75,7 @@
     11,
     6.0,
     0.37,
-    "Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too full before 09:00."
+    "Ankle to knee, clean, sheltered from the NE wind. Mid tide, dropping. Too full before 09:00."
    ],
    [
     "burgau",
@@ -106,10 +106,10 @@
    [
     "beliche",
     8,
-    11,
-    4.4,
+    10,
+    4.5,
     1.12,
-    "Chest high, clean, light NE offshore. Mid tide, dropping. Too low after 11:00."
+    "Chest high, clean, light NE offshore. Mid tide, dropping."
    ]
   ],
   "expert": [
