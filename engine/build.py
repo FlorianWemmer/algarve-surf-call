@@ -3,7 +3,7 @@ import json, math, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import character, crowd, journal, learn, model, paddle, sets, share, tide, trip
+import character, crowd, journal, learn, model, paddle, sets, share, terrain, tide, trip
 from basemap import project
 from geometry import xy
 
@@ -99,6 +99,9 @@ def words(spot, w, rows, level):
     elif before and before[-1]["fit"][level] < here - 1.2:
         tail = f" Too {'windy' if before[-1]['ws'] < first['ws'] - .12 else 'low' if first['trend'] > 0 else 'full'} before {w['from']:02d}:00."
     feel = character.describe(spot, w["face"], per, at, sum(x["shape"] for x in r) / len(r))["phrase"]
+    bounce = [x["backwash"] for x in r if x["backwash"] is not None]
+    if bounce and sum(bounce) / len(bounce) >= .5 and terrain.BEACH[spot["id"]]["backwash"]["reaches_lineup"]:
+        feel = f"{feel}, backwash" if feel else "backwash"
     feel = f" {feel[0].upper()}{feel[1:]}." if feel and level != "beginner" else ""
     return f"{size[0].upper()}{size[1:]}, {face}{line}, {air}.{feel} {tide_}.{tail}"
 
@@ -229,11 +232,12 @@ def main(now=None, keep=False):
             return None
         c = crowd.crowd(s, day, h, now_, know)
         return [c["n"], c["low"], c["high"], crowd.WORDS.index(c["word"])]
-    def feel(s, r):                                             # [chance that the lip throws, 0 soft / 1 solid / 2 punchy / 3 heavy, 0 long walls / 1 short shoulders / 2 close-out or null, 1 = one wall at low tide]
+    def feel(s, r):                                             # [chance that the lip throws, 0 soft / 1 solid / 2 punchy / 3 heavy, 0 long walls / 1 short shoulders / 2 close-out or null, 1 = one wall at low tide, backwash in the line-up 0 to 1]
         if r["gone"]:
             return None
         x = character.describe(s, r["face"], r["period"], r["tide"], r["shape"])
-        return [x["throws"], character.POWERS.index(x["power"]), character.WALLS.index(x["open_face"]) if x["open_face"] else None, int(x["wall"])]
+        b = r["backwash"] if terrain.BEACH.get(s["id"], {}).get("backwash", {}).get("reaches_lineup") else 0
+        return [x["throws"], character.POWERS.index(x["power"]), character.WALLS.index(x["open_face"]) if x["open_face"] else None, int(x["wall"]), b]
     def rhythm(r):                                              # [minutes between main sets, 8 of 10 waits from, to, waves per set, m of the smaller waves, s between them, biggest in an hour, word]
         if r["gone"]:
             return None

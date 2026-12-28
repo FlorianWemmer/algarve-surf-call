@@ -20,7 +20,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from statistics import NormalDist
 
-import tide, trip
+import terrain, tide, trip
 
 ROOT = Path(__file__).resolve().parent.parent
 LEVELS = ("beginner", "advanced", "expert")
@@ -447,7 +447,7 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
         sp = gu = wd = 0.0
     ws, sector, lee = wind_score(sp, gu, wd, spot)
     return {"gone": gone, "parts": parts, "face": face, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
-            "ws": ws, "tide": tf, "trend": trend, "shape": closing, "spread": o["spread"], "src": src,
+            "ws": ws, "tide": tf, "trend": trend, "shape": closing, "backwash": terrain.backwash(spot["id"], z[i]), "spread": o["spread"], "src": src,
             "fit": {lv: fit(spot, lv, face, per, ws, tf, corr["quality"].get(lv, {}).get(spot["id"], 0), trend > 0, closing) if not gone else 0.0 for lv in LEVELS}}
 
 
