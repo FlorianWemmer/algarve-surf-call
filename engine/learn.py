@@ -109,6 +109,7 @@ def posterior(obs, spots, kind, day=None):
 
 
 SHAPES = ("open", "mixed", "closing")
+LIPS = ("crumbling", "soft", "throwing", "barrelling")
 
 
 def limits(seen, sized, known):
@@ -147,7 +148,7 @@ def mean_at(series, times, day, start, end):
 def entry(o):
     """What the page and the journal show for one diary entry."""
     said = o.get("predicted_m") if o.get("predicted_m") is not None else o["_model"]
-    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "shape", "short", "notes", "by")
+    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "shape", "lip", "set_gap_min", "set_waves", "small_m", "crowd", "short", "notes", "by")
     return {k: o.get(k) for k in keep} | {"ratings": ratings(o), "said": None if said is None else round(said, 2), "blind": o.get("predicted_m") is not None}
 
 

@@ -6,6 +6,8 @@
        {"date":"2026-12-28","from":"10:00","to":"12:00","spot":"amado","face_m":1.6,
         "ratings":{"advanced":4},"surfed":true,"notes":"clean, two good peaks, busy"}
        "shape":"open", "mixed" (many close-outs, still open sections) or "closing" (total close-out, nothing to surf).
+       "lip":"crumbling", "soft", "throwing" or "barrelling". "set_gap_min":7 minutes between main sets, "set_waves":3 waves in a set,
+       "small_m":0.9 face of the smaller waves in between, "crowd":15 surfers in the water. All optional.
        face_m, or "size":"head high" (see SIZES); "approx":true when the size is only implied. ratings = 1-5 stars per level.
        From a webcam: "source":"cam","approx":true and "short":"one line for the recommendation, under 90 characters".
   python3 surf.py sync                  pull, rebuild with the last forecast, push (after editing anything by hand)
@@ -99,6 +101,11 @@ def clean(o, known):
         raise SystemExit(f"Not saved. {who}: face_m is a number in metres. For words use \"size\", like \"head high\".")
     if o.get("shape") not in (None, *learn.SHAPES):
         raise SystemExit(f"Not saved. {who}: shape is one of: {', '.join(learn.SHAPES)}.")
+    if o.get("lip") not in (None, *learn.LIPS):
+        raise SystemExit(f"Not saved. {who}: lip is one of: {', '.join(learn.LIPS)}.")
+    for k, most in (("set_gap_min", 60), ("set_waves", 20), ("small_m", 15), ("crowd", 500)):
+        if o.get(k) is not None and (isinstance(o[k], bool) or not isinstance(o[k], (int, float)) or not 0 <= o[k] <= most):
+            raise SystemExit(f"Not saved. {who}: {k} is a number from 0 to {most}.")
     if not all(lv in model.LEVELS and isinstance(n, (int, float)) and 1 <= n <= 5 for lv, n in learn.ratings(o).items()):
         raise SystemExit(f"Not saved. {who}: ratings are 1 to 5 stars per level, like {{\"advanced\": 4}}.")
     return o

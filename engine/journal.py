@@ -51,6 +51,9 @@ def line(o, name, sign=False):
     size = f"{'flat' if o['face_m'] < .25 else format(o['face_m'], '.1f') + ' m'} seen, {model}" if o["face_m"] is not None else "size not noted"
     stars = ", ".join(f"{n:g}/5 {lv}" for lv, n in o["ratings"].items())
     stars = ", ".join(x for x in ({"open": "open faces", "mixed": "some close-outs", "closing": "total close-out"}.get(o["shape"]), stars) if x)
+    sets = " and ".join(x for x in (f"a set every {o['set_gap_min']:g} min" if o.get("set_gap_min") else "", f"{o['set_waves']:g} waves in it" if o.get("set_waves") else "") if x)
+    more = (f"lip {o['lip']}" if o.get("lip") else "", sets, f"{o['small_m']:.1f} m in between" if o.get("small_m") else "", f"{o['crowd']:g} surfers" if o.get("crowd") is not None else "")
+    stars = "; ".join(x for x in (stars, ", ".join(x for x in more if x)) if x)
     guess = " (estimated)" if o["approx"] and o["face_m"] is not None else ""
     return f"- **{name[o['spot']]}** {o['from']}–{o['to']}{', surfed' if o['surfed'] else ''}: {size}{guess}" + (f"; {stars}" if stars else "") + (f". {o['notes']}" if o["notes"] else "") + (f" ({o['by']})" if sign and o["by"] else "")
 

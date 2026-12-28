@@ -26,6 +26,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
    - `face_m` is the wave face of the main sets. For body words pass `"size":"head high"` instead (`SIZES` in `surf.py`). If the size is only implied ("a bit smaller than yesterday"), estimate it, add `"approx":true`, and tell them which numbers are yours.
    - Log what they saw and did not surf too (flat, blown out, too big): keep the size, leave out `ratings`.
    - `shape` is `open` (peeling), `mixed` (many close-outs but still open sections, which can be fine) or `closing` (total close-out: no surf). Ask if they didn't say. It teaches the size at which each beach shuts down.
+   - Ask after every session, one short question for all of it: how did the lip behave (`lip`: `crumbling`, `soft`, `throwing`, `barrelling`), minutes between main sets (`set_gap_min`), waves per set (`set_waves`), size of the smaller waves in between (`small_m`), surfers in the water (`crowd`, whole beach). Leave out what they don't know, never fill it in yourself.
    - `ratings` are 1-5 stars per level. The group's own stars are "advanced".
    - Logging the same date, spot and start time again corrects your own entry. Everybody's entries carry their name (`by`); add `"by":"..."` when you log for somebody else.
 2. **Forecast.** `python3 surf.py update` pulls fresh data, relearns, rebuilds the page and the daily log, prints the call and shares it.
