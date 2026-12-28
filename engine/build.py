@@ -3,7 +3,7 @@ import json, math, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import journal, learn, model, share, tide, trip
+import crowd, journal, learn, model, share, tide, trip
 from basemap import project
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -176,6 +176,10 @@ def main(now=None, keep=False):
     sun = raw["sun"]
     hour_of = lambda t: datetime.fromisoformat(t).hour
     HOURS = list(range(min([7] + [hour_of(t) for t in sun["sunrise"]]), max([18] + [hour_of(t) for t in sun["sunset"]]) + 1))   # longer days in summer
+    know = crowd.learned()
+    def people(s, day, h):                                      # [surfers at the whole beach, low, high, 0 quiet / 1 some / 2 busy]
+        c = crowd.crowd(s, day, h, {k: v[idx[f"{day}T{h:02d}:00"]] for k, v in out["hours"].items()}, know)
+        return [c["n"], c["low"], c["high"], crowd.WORDS.index(c["word"])]
     dates = sorted({t[:10] for t in times})
     first, last = date.fromisoformat(dates[1]), date.fromisoformat(dates[-1])         # the first day is only run-up
     days, d = [], first
@@ -218,7 +222,7 @@ def main(now=None, keep=False):
             "air": [temperature(raw["wind"]["sagres"]["temperature_2m_best_match"][idx[f"{key}T{h:02d}:00"]]) for h in HOURS],
             "rain": round(sum(raw["wind"]["sagres"]["precipitation_best_match"][idx[f"{key}T{h:02d}:00"]] or 0 for h in light), 1),
             "conf": confidence(lead, o[mid]["spread"]), "spread": round(o[mid]["spread"], 2), "within": round(model.size_range(lead, o[mid]["spread"]) or 0, 2) or None,
-            "picks": picks, "best": best,
+            "picks": picks, "best": best, "crowd": {s["id"]: [people(s["id"], key, h) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             "h": {s["id"]: [[round(r["face"], 2), round(r["wind"]), round(r["gust"]), round(r["wdir"]), {"onshore": "n", "cross": "c", "offshore": "x"}[r["sector"]], round(r["period"], 1),
                              *(r["fit"][lv] for lv in model.LEVELS), round(r["shape"], 2)] for r in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots},
         })
@@ -233,7 +237,7 @@ def main(now=None, keep=False):
         x, y = project(s["lon"], s["lat"])
         S.append({k: s.get(k) for k in keep} | {"land": exposure[s["id"]], "x": round(x, 1), "y": round(y, 1), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
                                                  "learned": round(corr["height"].get(s["id"], 1.0), 2),
-                                                 "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
+                                                 "counted": s["id"] in know.get("usual", {}), "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
     data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
             "score": corr["score"], "notes": journal.texts("note"), "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}
     data["calls"] = {d: {"made": c["made"], "kind": c["kind"]} for d, c in journal.record(data, corr, now).items()}
@@ -256,6 +260,12 @@ def show(data, day=None):
     name = {s["id"]: s for s in data["spots"]}
     mid = D["swell"][5]
     within = f" (swell +-{D['within']:.0%})" if D["within"] else ""
+    def company(id, a, b):
+        c = [x for h, x in zip(data["hours"], D["crowd"][id]) if a <= h < b] if D.get("crowd") else []
+        if not c:
+            return ""
+        n = round(sum(x[0] for x in c) / len(c))
+        return f" {crowd.WORDS[max(x[3] for x in c)].capitalize()}, about {n} surfers." if n > 2 else " Hardly anybody."
     print(f"{D['d']}  swell {mid[0]} m {mid[1]} s {compass(mid[2])}  confidence {D['conf']}{within}  light {D['sun'][0]}-{D['sun'][1]}")
     print("tides  " + "  ".join(f"{k} {t} ({v:.1f} m)" for t, v, k in D["tides"]))
     for lv in data["levels"]:
@@ -264,7 +274,7 @@ def show(data, day=None):
             print(f"\n{lv.upper():9} {p['why']}")
         for n, s in enumerate(p["spots"]):
             a, b, sc, f, txt = D["best"][lv][s]
-            print(f"\n{lv.upper() if n == 0 else '   or':9} {name[s]['name']} {a:02d}-{b:02d}h  {sc}/10  {f:.1f} m  ({name[s]['drive']} min)\n          {txt}")
+            print(f"\n{lv.upper() if n == 0 else '   or':9} {name[s]['name']} {a:02d}-{b:02d}h  {sc}/10  {f:.1f} m  ({name[s]['drive']} min)\n          {txt}{company(s, a, b)}")
     t = D["picks"]["together"]
     print("\nTOGETHER ", f"around {t['area']} {t['from']:02d}-{t['to']:02d}h: " + ", ".join(f"{lv} {name[s]['name']}" for lv, s in t["who"].items()) if t else "no area suits everyone")
 
