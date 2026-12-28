@@ -1,5 +1,5 @@
 {
- "made": "2026-12-28T22:50",
+ "made": "2026-12-28T22:51",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -28,12 +28,12 @@
   [
    7,
    16,
-   87
+   88
   ],
   [
    7,
    15,
-   92
+   94
   ]
  ],
  "tides": [
@@ -79,10 +79,10 @@
    [
     "praia-da-rocha",
     9,
-    13,
-    6.7,
+    12,
+    6.9,
     0.6,
-    "Knee to waist, clean, hardly any wind. Low tide around 12:00. Too windy after 13:00."
+    "Knee to waist, clean, hardly any wind. Mid tide, dropping. Too full before 09:00."
    ]
   ],
   "advanced": [
@@ -104,10 +104,10 @@
    ],
    [
     "zavial-beach",
-    13,
+    14,
     17,
-    3.8,
-    1.94,
+    3.9,
+    1.93,
     "Head high plus, mostly clean, light E cross-wind. Mid tide, rising."
    ]
   ],
