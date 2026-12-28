@@ -70,7 +70,7 @@ def write(calls, data, corr):
              "| | 09:00 | 12:00 | 15:00 |", "|---|---|---|---|",
              "| Swell offshore | " + " | ".join(f"{h} m, {round(t)} s, {comp(x)} ({round(x)}°)" for h, t, x in c["swell"]) + " |",
              "| Wind at Sagres | " + " | ".join(f"{s} km/h {comp(x)}, gusts {g}" for s, g, x in c["wind"]) + " |", "",
-             "Tide: " + ", ".join(f"{k} {t} ({v} m)" for t, v, k in c["tides"]) + f". Light {c['sun'][0]}–{c['sun'][1]}. Water {c['water']} °C.", "", "## Our call", ""]
+             "Tide: " + ", ".join(f"{k} {t} ({v} m)" for t, v, k in c["tides"]) + f". Light {c['sun'][0]}–{c['sun'][1]}." + (f" Water {c['water']} °C." if c["water"] is not None else ""), "", "## Our call", ""]
         for lv in data["levels"]:
             p = c["picks"][lv]
             if isinstance(p, str):

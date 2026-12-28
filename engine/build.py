@@ -15,6 +15,10 @@ BODY = [(.25, "flat"), (.5, "ankle to knee"), (.75, "knee to waist"), (1.0, "wai
 COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 
 
+def temperature(value):
+    return round(value) if value is not None else None
+
+
 def body(m):
     return next(w for top, w in BODY if m < top)
 
@@ -210,8 +214,8 @@ def main(now=None, keep=False):
             "d": key, "sun": [rise.strftime("%H:%M"), set_.strftime("%H:%M")], "light": light, "tides": ev,
             "sea": [round(z[idx[f"{key}T{h:02d}:00"]], 2) for h in HOURS],
             "swell": [[round(o[idx[f"{key}T{h:02d}:00"]][k], 1) if o[idx[f"{key}T{h:02d}:00"]][k] else 0 for k in ("hs", "tp", "dir")] for h in HOURS],
-            "water": round(raw["sea"]["sagres"]["sea_surface_temperature"][mid] or 0),
-            "air": [round(raw["wind"]["sagres"]["temperature_2m_best_match"][idx[f"{key}T{h:02d}:00"]] or 0) for h in HOURS],
+            "water": temperature(raw["sea"]["sagres"]["sea_surface_temperature"][mid]),
+            "air": [temperature(raw["wind"]["sagres"]["temperature_2m_best_match"][idx[f"{key}T{h:02d}:00"]]) for h in HOURS],
             "rain": round(sum(raw["wind"]["sagres"]["precipitation_best_match"][idx[f"{key}T{h:02d}:00"]] or 0 for h in light), 1),
             "conf": confidence(lead, o[mid]["spread"]), "spread": round(o[mid]["spread"], 2), "within": round(model.size_range(lead, o[mid]["spread"]) or 0, 2) or None,
             "picks": picks, "best": best,

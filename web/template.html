@@ -195,7 +195,8 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
  .cam{padding:0 0 8px}.cam header{padding:0 16px 8px}.cam footer{padding-inline:16px}.screen{border-radius:0}
  .wrap{padding-inline:16px}h1{font-size:30px}
  .seg{width:100%}.seg button{flex:1;text-align:center;padding:0 6px;min-height:44px}
- .row{grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}.row .cells{grid-column:1/-1;grid-row:2}.row.head{padding:0;position:sticky;top:0;background:var(--land);z-index:1}.row.head>*:not(.cells){display:none}
+ #back{top:0;width:100%;height:48px;margin:0;border-radius:0;text-align:center}
+ .row{grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}.row .cells{grid-column:1/-1;grid-row:2}.row.head{padding:0;position:sticky;top:48px;background:var(--land);z-index:1}.row.head>*:not(.cells){display:none}
  .pick{grid-template-columns:70px 1fr auto;gap:4px 8px}
  .pick .txt,.pick .alt{grid-column:1/-1}
  .pick .when{grid-row:1}
@@ -465,7 +466,7 @@ function drawSpot() {
     <div class="fits">${LV.map(l => s.levels.includes(l) ? `<span class="chip c${tier(fit(s.id, S.hour, l))}">${NAME[l]} ${fit(s.id, S.hour, l).toFixed(0)}</span>` : '').join('')}</div>
     ${b && b[2] >= 1.5 && s.levels.includes(S.level) ? `<p class="note"><strong>Best ${span(b[0], b[1])}.</strong> ${esc(b[4])}</p>` : s.levels.includes(S.level) ? '' : `<p class="note"><strong>Not a ${NAME[S.level].toLowerCase()} spot.</strong></p>`}
     <p class="note">${esc(s.tip)}</p><p class="note"><strong>Watch out:</strong> ${esc(s.hazard)}</p>
-    <p class="note">${tides}. Light ${d.sun[0]} to ${d.sun[1]}. Water ${d.water}°, air ${d.air[S.hour]}°.${d.rain >= 1 ? ` Rain ${d.rain} mm.` : ''}</p>
+    <p class="note">${tides}. Light ${d.sun[0]} to ${d.sun[1]}. ${d.water == null ? '' : `Water ${d.water}°.`} ${d.air[S.hour] == null ? '' : `Air ${d.air[S.hour]}°.`}${d.rain >= 1 ? ` Rain ${d.rain} mm.` : ''}</p>
     ${Math.abs(s.learned - 1) >= .05 ? `<p class="note soft">Size ${s.learned > 1 ? 'raised' : 'lowered'} ${Math.round(Math.abs(s.learned - 1) * 100)}% from our diary.</p>` : ''}
     ${s.more ? `<details id="more-spot"${S.open ? ' open' : ''}><summary>Peaks, sand, access and plan B</summary>
       ${s.more.peaks?.length ? `<h3>Peaks</h3><ul>${s.more.peaks.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
