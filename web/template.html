@@ -47,6 +47,17 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #brief{padding-block:12px 20px}
 #brief h1{font-size:clamp(29px,4vw,48px);letter-spacing:-.02em}
 #brief p{margin-top:6px}
+#simulate,.controls button{padding:10px 15px;border:1px solid #ffffff70;border-radius:8px;white-space:nowrap}
+#simulate{background:white;color:#073b47;font-weight:600}
+#preview{position:relative}
+#ocean[hidden],.controls[hidden]{display:none}
+#ocean{display:block;width:100%;height:clamp(275px,43vh,550px);cursor:grab;touch-action:none}
+#ocean:active{cursor:grabbing}
+.controls{display:flex;align-items:center;gap:8px 16px;padding-block:10px;flex-wrap:wrap}
+.controls small{margin-right:auto}
+.controls #zoom{position:static;opacity:1;inset:auto;width:100px;height:32px;accent-color:#acf0e7}
+.controls label{display:flex;align-items:center;gap:8px}
+@media(max-width:560px){.controls{gap:6px}.controls button{padding-inline:10px}.controls small{width:100%}}
 .forecast{background:linear-gradient(105deg,#072f3b,#0b5362);color:white}
 .reading{display:flex;align-items:center;gap:14px 4%;padding-block:20px;flex-wrap:wrap}
 .reading small{display:block;color:#b8dee3;line-height:1.3}
@@ -66,7 +77,8 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
  .clock{grid-column:3;grid-row:1;justify-self:end;gap:4px}
  .clock button{width:36px;height:40px;border-radius:10px}
  .clock output{font-size:14px}
- .reading a{grid-column:1/-1}
+ .reading a{grid-column:1/3}
+ #simulate{justify-self:end}
 }
 .hero{position:relative;isolation:isolate}
 .call{padding-block:8px 20px}
@@ -199,6 +211,16 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
    <div><small id="windLabel"></small><b id="breeze"></b></div>
    <div class="clock"><button id="earlier" aria-label="Previous hour">‹</button><output id="clock"></output><button id="later" aria-label="Next hour">›</button></div>
    <a href="#cam" id="camLink">Camera ↓</a>
+   <button id="simulate" aria-controls="preview" aria-expanded="false">3D surf</button>
+  </div>
+  <div id="preview" hidden>
+   <p id="status" class="wrap" role="status">Loading the sea…</p>
+   <canvas id="ocean" tabindex="0" aria-label="Simulated surf. Drag or use arrow keys to change the view."></canvas>
+   <div class="wrap controls">
+    <small>Simulation · Drag to look around</small>
+    <button id="play">Pause</button><button id="view">Switch view</button>
+    <label>Distance <input type="range" id="zoom" min="10" max="44" value="29"></label>
+   </div>
   </div>
  </section>
  <section class="hero">
@@ -355,12 +377,37 @@ function drawCam() {
   if (c.refresh && CAN_STREAM) camTimer = setInterval(() => { const f = $('camframe'); if (f && !document.hidden) f.src = c.url; }, c.refresh * 6e4);
 }
 
+/*OCEAN*/
+let updateOcean;
+$('simulate').onclick = async () => {
+  const button = $('simulate'), panel = $('preview');
+  panel.hidden = !panel.hidden;
+  button.setAttribute('aria-expanded', String(!panel.hidden));
+  button.textContent = panel.hidden ? '3D surf' : 'Close 3D';
+  if (panel.hidden || updateOcean) return;
+  button.disabled = true;
+  try {
+    const three = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js');
+    $('ocean').hidden = false;
+    panel.querySelector('.controls').hidden = false;
+    updateOcean = oceanScene(three,$('ocean'));
+    updateOcean(at(S.spot));
+    $('status').hidden = true;
+  } catch {
+    $('status').textContent = '3D unavailable. Check the camera or try a WebGL browser with an internet connection.';
+    $('ocean').hidden = true;
+    panel.querySelector('.controls').hidden = true;
+  } finally {
+    button.disabled = false;
+  }
+};
 function drawSpot() {
   const s = spots[S.spot], h = at(S.spot), d = day(), b = d.best[S.level][S.spot];
   const last = cam => D.diary.filter(o => o.spot === s.id && (o.source === 'cam') === cam).at(-1);
   const seenLine = (o, title) => o ? `<p class="note"><strong>${title} ${dayName(o.date, {weekday: 'short', day: 'numeric'})}, ${esc(o.from)}${sign(o)}:</strong> ${o.face_m == null ? '' : (o.face_m < .25 ? 'flat. ' : o.face_m.toFixed(1) + ' m. ')}${esc(o.notes)}</p>` : '';
   const kind = h[4] === 'c' ? 'cross-shore' : h[4] === 'x' ? 'offshore' : 'onshore';
   const tides = d.tides.map(t => `${t[2] === 'high' ? 'High' : 'Low'} ${t[0]}`).join(', ');
+  updateOcean?.(h);
   const hour = p2(D.hours[S.hour]) + ':00';
   $('selected').innerHTML = `<small>${esc(NAME[S.level])} · ${dayName(d.d, {weekday:'short', day:'numeric', month:'short'})}</small><b>${esc(s.name)}</b>`;
   $('height').textContent = h[0].toFixed(1) + ' m';

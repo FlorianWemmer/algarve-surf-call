@@ -233,7 +233,9 @@ def main(now=None, keep=False):
             "score": corr["score"], "notes": journal.texts("note"), "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}
     data["calls"] = {d: {"made": c["made"], "kind": c["kind"]} for d, c in journal.record(data, corr, now).items()}
     (ROOT / "data/today.json").write_text(json.dumps({k: v for k, v in data.items() if k != "base"}, separators=(",", ":")), encoding="utf-8")
-    page = (ROOT / "web/template.html").read_text(encoding="utf-8").replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
+    template = (ROOT / "web/template.html").read_text(encoding="utf-8")
+    template = template.replace("/*OCEAN*/", (ROOT / "web/ocean.js").read_text(encoding="utf-8"))
+    page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     (ROOT / "web/index.html").write_text(page, encoding="utf-8")
     return data
 
