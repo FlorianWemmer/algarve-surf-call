@@ -39,17 +39,19 @@ def hhmm(x):
 
 
 def window(rows, level):
-    """The best two hours, stretched for as long as it stays nearly as good (five hours at most).
+    """The best two hours, stretched for as long as it stays nearly as good (five hours at most). None when there are no two hours in a row.
 
-    rows: [(hour, model row)] in daylight, consecutive.
+    rows: [(hour, model row)] in daylight. Hours with missing wind or waves are gaps: a window never touches or crosses one.
     """
     fit = [r["fit"][level] for _, r in rows]
-    if len(fit) < 2:
+    good = [not r["gone"] for _, r in rows]
+    joined = [good[i] and good[i + 1] and rows[i + 1][0] == rows[i][0] + 1 for i in range(len(rows) - 1)]
+    if not any(joined):
         return None
-    a = max(range(len(fit) - 1), key=lambda i: fit[i] + fit[i + 1])
+    a = max((i for i, ok in enumerate(joined) if ok), key=lambda i: fit[i] + fit[i + 1])
     b, core = a + 2, (fit[a] + fit[a + 1]) / 2
     while b - a < 5:
-        left, right = fit[a - 1] if a else -1, fit[b] if b < len(fit) else -1
+        left, right = fit[a - 1] if a and joined[a - 1] else -1, fit[b] if b < len(fit) and joined[b - 1] else -1
         if max(left, right) < .86 * core:
             break
         a, b = (a - 1, b) if left > right else (a, b + 1)
