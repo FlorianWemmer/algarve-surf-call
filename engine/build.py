@@ -3,7 +3,7 @@ import json, math, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import crowd, journal, learn, model, sets, share, tide, trip
+import character, crowd, journal, learn, model, sets, share, tide, trip
 from basemap import project
 from geometry import xy
 
@@ -72,7 +72,6 @@ def words(spot, w, rows, level):
     face = "clean" if ws > .85 else "mostly clean" if ws > .7 else "bumpy" if ws > .45 else "messy" if ws > .2 else "blown out"
     force = "hardly any" if wind < 6 else "light" if wind < 14 else "moderate" if wind < 24 else "strong"
     air = "hardly any wind" if wind < 6 else f"sheltered from the {came} wind" if lee else f"{force} {came} {sector if sector != 'cross' else 'cross-wind'}"
-    punch = ", powerful" if per >= 13 and w["face"] > 1.4 else ", weak" if per < 8 and w["face"] < 1.2 else ""
     size = body(w["face"])
     shape = model.shape_word(sum(x["shape"] for x in r) / len(r))          # said only when it is a warning: "peaks" is too often wrong (engine/shape_check.py)
     line = {"some close-outs": ", some close-outs", "closing out": ", closing out"}.get(shape, "")
@@ -99,7 +98,9 @@ def words(spot, w, rows, level):
             tail = f" Too {'full' if last['trend'] > 0 else 'low'} after {w['to']:02d}:00."
     elif before and before[-1]["fit"][level] < here - 1.2:
         tail = f" Too {'windy' if before[-1]['ws'] < first['ws'] - .12 else 'low' if first['trend'] > 0 else 'full'} before {w['from']:02d}:00."
-    return f"{size[0].upper()}{size[1:]}, {face}{line}{punch}, {air}. {tide_}.{tail}"
+    feel = character.describe(spot, w["face"], per, at, sum(x["shape"] for x in r) / len(r))["phrase"]
+    feel = f" {feel[0].upper()}{feel[1:]}." if feel and level != "beginner" else ""
+    return f"{size[0].upper()}{size[1:]}, {face}{line}, {air}.{feel} {tide_}.{tail}"
 
 
 def why_not(day_rows, level, spots):
@@ -228,6 +229,11 @@ def main(now=None, keep=False):
             return None
         c = crowd.crowd(s, day, h, now_, know)
         return [c["n"], c["low"], c["high"], crowd.WORDS.index(c["word"])]
+    def feel(s, r):                                             # [chance that the lip throws, 0 soft / 1 solid / 2 punchy / 3 heavy, 0 long walls / 1 short shoulders / 2 close-out or null, 1 = one wall at low tide]
+        if r["gone"]:
+            return None
+        x = character.describe(s, r["face"], r["period"], r["tide"], r["shape"])
+        return [x["throws"], character.POWERS.index(x["power"]), character.WALLS.index(x["open_face"]) if x["open_face"] else None, int(x["wall"])]
     def rhythm(r):                                              # [minutes between main sets, 8 of 10 waits from, to, waves per set, m of the smaller waves, s between them, biggest in an hour, word]
         if r["gone"]:
             return None
@@ -294,6 +300,7 @@ def main(now=None, keep=False):
             "rain": round(sum(raw["wind"]["sagres"]["precipitation_best_match"][idx[f"{key}T{h:02d}:00"]] or 0 for h in light), 1),
             "conf": "low" if any(r["gone"] for part in rows.values() for _, r in part) else confidence(lead, o[mid]["spread"]), "spread": round(o[mid]["spread"], 2), "within": round(model.size_range(lead, o[mid]["spread"]) or 0, 2) or None,
             "picks": picks, "best": best, "crowd": {s["id"]: [people(s["id"], key, h) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
+            "feel": {s["id"]: [feel(s, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             "rhythm": {s["id"]: [rhythm(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             "h": {s["id"]: [[None if "wave" in r["gone"] else round(r["face"], 2), *([None] * 3 if "wind" in r["gone"] else [round(r["wind"]), round(r["gust"]), round(r["wdir"])]), {"onshore": "n", "cross": "c", "offshore": "x"}[r["sector"]], round(r["period"], 1),
                              *(r["fit"][lv] for lv in model.LEVELS), round(r["shape"], 2)] for r in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots},
@@ -315,7 +322,7 @@ def main(now=None, keep=False):
                   for r in rocks if r["spot"] == s["id"] and r["kind"] == "rock"]
         S.append({k: s.get(k) for k in keep} | {"rocks": stacks, "land": exposure[s["id"]], "x": round(x, 1), "y": round(y, 1), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
                                                  "learned": round(corr["height"].get(s["id"], 1.0), 2),
-                                                 "counted": s["id"] in know.get("usual", {}), "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
+                                                 "counted": s["id"] in know.get("usual", {}), "lip_seen": character.SEEN.get(s["id"], 0), "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
     data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "fetched": raw["fetched"], "at_beach": model.AT_BEACH, "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
             "score": corr["score"], "notes": journal.texts("note"), "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}
     data["calls"] = {d: {"made": c["made"], "kind": c["kind"]} for d, c in journal.record(data, corr, now).items()}
