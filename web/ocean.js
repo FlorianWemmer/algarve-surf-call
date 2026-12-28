@@ -108,9 +108,19 @@ function headlands(T, spot, grain, reef) {
     const angle = j => (2*j-spot.facing)*Math.PI/180;
     const edge = (j,d,y) => [d*1000*Math.sin(angle(j)),y,-29-d*1000*Math.cos(angle(j))];
     const relief = j => 21+7*Math.sin(5*angle(j))+4*Math.sin(17*angle(j))+1.5*Math.sin(53*angle(j));
-    const l = edge(i,a,-7), r = edge(i+1,b,-7);
-    const topL = edge(i,a,relief(i)), topR = edge(i+1,b,relief(i+1));
-    vertices.push(...l,...r,...topL,...topL,...r,...topR);
+    // A shallow apron for the beach-facing rays and a steep face at the capes.
+    function profile(j,d) {
+      const inland = Math.max(0,-Math.cos(angle(j)));
+      const width = 2+55*inland**3;
+      const h = relief(j);
+      return [edge(j,d-.008,-4),edge(j,d,0),edge(j,d+width*.001,2.4),
+              edge(j,d+width*.001+.008,h*.65),edge(j,d+width*.001+.016,h),
+              edge(j,d+.4,h+12),edge(j,d+3,h+30)];
+    }
+    const left = profile(i,a), right = profile(i+1,b);
+    for (let k=1;k<left.length;k++) {
+      vertices.push(...left[k-1],...right[k-1],...left[k],...left[k],...right[k-1],...right[k]);
+    }
   }
   // Sweep each mapped outline inward to a weathered crown. +z points ashore.
   const bearing = spot.facing*Math.PI/180, c = Math.cos(bearing), s = Math.sin(bearing);
@@ -169,6 +179,10 @@ function headlands(T, spot, grain, reef) {
         rock *= (.54+.57*lit)*(.53+.47*smoothstep(.1,2.6,point.y+n));
         rock *= .66+.48*texture2D(grain,p*vec2(.025,.16)).g;
         rock += .15*(texture2D(grain,point.xz*.043).r-.5);
+        float sand = smoothstep(.93,.996,abs(normal.y))*(1.-smoothstep(2.2,3.,point.y));
+        vec3 beach = mix(vec3(.44,.37,.29),vec3(.86,.74,.56),smoothstep(.05,1.1,point.y));
+        rock = mix(rock,beach*(.9+.15*n),sand);
+        if(point.y>7. && abs(normal.y)>.91) rock *= vec3(.54,.67,.4);
         gl_FragColor = vec4(mix(rock,vec3(.88,.87,.79),fog),1.);
       }`
   }));
@@ -333,7 +347,7 @@ function oceanScene(T, canvas) {
   for (let i=0; i<pos.count; i++) {
     const u = pos.getX(i), v = (pos.getY(i)+1)/2;
     const d = 104*v + 1100*v**16 - 18 - 480*(1-v)**24;
-    pos.setXYZ(i,u*(72+(210+Math.abs(d)*4)*u*u),0,-d);
+    pos.setXYZ(i,u*(72+(580+Math.abs(d)*4)*u*u),0,-d);
   }
   const sea = new T.Mesh(grid,new T.ShaderMaterial({
     uniforms, vertexShader:surface, fragmentShader:water, side:T.DoubleSide
@@ -386,8 +400,8 @@ function oceanScene(T, canvas) {
   document.addEventListener('visibilitychange',()=>{ previous = 0; invalidate(); });
   const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
   function orbit(dx,dy) {
-    az = clamp(az+dx,-1.45,1.45);
-    elevation = clamp(elevation+dy,.055,1.15);
+    az += dx;
+    elevation = clamp(elevation+dy,.02,Math.PI/2-.001);
     invalidate();
   }
   function zoom(next) {
@@ -397,8 +411,8 @@ function oceanScene(T, canvas) {
   }
   function pan(dx,dy) {
     const scale = 2*Math.tan(camera.fov*Math.PI/360)*radius/canvas.clientHeight, c = Math.cos(az), s = Math.sin(az);
-    panX = clamp(panX-scale*(c*dx+s*dy),-38,38);
-    panZ = clamp(panZ-scale*(c*dy-s*dx),-80,28);
+    panX = clamp(panX-scale*(c*dx+s*dy),-300,300);
+    panZ = clamp(panZ-scale*(c*dy-s*dx),-300,200);
     invalidate();
   }
   const pointers = new Map();
@@ -416,7 +430,7 @@ function oceanScene(T, canvas) {
       const other = [...pointers.values()].find(p => p !== e);
       zoom(target*Math.max(5,gap(last,other))/Math.max(5,gap(e,other)));
       pan(dx/2,dy/2);
-    } else if (e.shiftKey || e.buttons === 2 || radius>100) pan(dx,dy);
+    } else if (e.shiftKey || e.buttons === 2) pan(dx,dy);
     else orbit(-dx*.005,dy*.005);
   };
   canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = e => pointers.delete(e.pointerId);
@@ -430,6 +444,8 @@ function oceanScene(T, canvas) {
   canvas.onkeydown = e => {
     if (e.key === '+' || e.key === '=') zoom(target/1.3);
     if (e.key === '-') zoom(target*1.3);
+    const move = {w:[0,36],s:[0,-36],a:[36,0],d:[-36,0]}[e.key.toLowerCase()];
+    if (move) pan(...move);
     const delta = {ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];
     if (delta) { e.preventDefault(); orbit(...delta); }
   };

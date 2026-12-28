@@ -8,7 +8,7 @@ Headlands use the first land distance along each 2° bearing from the spot, rela
 
 The break line, crest shape, white water and light are illustrative. The local seabed grid is too coarse to place individual sandbanks. The close-out estimate affects how much of a crest foams at once. The preview cannot locate rip currents or predict the next wave. Compare it with the dated observations and the camera, which may show a nearby beach.
 
-The page loads Three.js in the background. **Forecast** opens the map and the daily call. **View** opens the camera controls. Drag or use the arrow keys to orbit, pinch or scroll to zoom, and pan with two fingers or Shift-drag. Motion pauses off screen and starts paused when reduced motion is enabled.
+The page loads Three.js in the background. **Forecast** opens the map and the daily call. **View** opens the camera controls. Drag or use the arrow keys to orbit 360°, pinch or scroll to zoom, and pan with two fingers, Shift-drag or WASD. Sand width and inland relief are illustrative. Motion pauses off screen and starts paused when reduced motion is enabled.
 
 The single animated surfer provides scale. It does not represent a crowd count or indicate that conditions are safe. The board follows the surface at its nose, centre and tail. Opposite arms alternate with a pull spanning roughly 20–70% of a stroke, informed by [a simulated paddling study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4638342/). The route, cadence and takeoff are examples.
 

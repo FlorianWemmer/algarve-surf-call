@@ -209,7 +209,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 </head>
 <body>
 <section id="scene" aria-label="Algarve surf simulation">
- <canvas id="ocean" tabindex="0" aria-label="Drag or use arrow keys to look around"></canvas>
+ <canvas id="ocean" tabindex="0" aria-label="Drag to orbit freely, pinch or scroll to zoom. WASD to move, arrows to rotate."></canvas>
  <p id="status" role="status">Loading the sea…</p>
  <div id="sceneTop">
   <div><small>Algarve · Simulation</small><label><span id="placeLabel"></span><select id="place" aria-label="Beach"></select></label><span id="callLine"></span></div>
@@ -230,7 +230,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
   <button id="play">Pause</button> <button id="view">Reset view</button>
   <small>Camera distance</small>
   <input type="range" aria-label="Camera distance" id="zoom" min="8" max="175" value="29">
-  <small>Pinch or scroll to zoom · Drag to orbit<br>Two fingers or Shift-drag to pan<br>Illustrative surfer for scale</small>
+  <small>Pinch or scroll to zoom · Drag to orbit<br>Two fingers, Shift-drag or WASD to pan<br>Illustrative surfer for scale</small>
  </div>
 </section>
 <dialog id="details" aria-label="Full surf forecast">
