@@ -242,6 +242,15 @@ def reach(spot, direction, period, old):
     return min(1.1, share * math.exp(turn - LONG * (max(6, min(18, period)) - 12) / 3))  # from NW than from W: guides say .28, two measured videos agree, half is used
 
 
+def cell_near(raw, cell, i):
+    """The wave cell of this beach, or its nearest neighbour on the same coast when it has no data for this hour. A gap is not a flat sea."""
+    has = lambda c: c in raw["waves"] and any((raw["waves"][c].get(f"wave_height_{m}") or [None] * (i + 1))[i] is not None for m in ("meteofrance_wave", "ncep_gfswave016"))
+    if cell[1:].isdigit():
+        same = sorted((c for c in raw["waves"] if c[0] == cell[0] and c[1:].isdigit()), key=lambda c: abs(int(c[1:]) - int(cell[1:])))
+        cell = next((c for c in same[:4] if has(c)), cell)
+    return raw["waves"][cell]
+
+
 def arriving(spot, raw, off, view, i):
     """[(height at the beach line in deep-water terms, period, offshore direction)] and the model used."""
     w3 = off["W3"][i]
@@ -249,16 +258,16 @@ def arriving(spot, raw, off, view, i):
     fade = lambda d, *pts: lerp(d if d > 40 else d + 360, pts)
     north, west = lambda d: fade(d, (360, 1), (380, 0)), lambda d: fade(d, (215, 0), (235, 1))
     if spot["region"] == "west" and "wrap" in spot:          # a sheltered west beach with published shares (Arrifana)
-        tr, src = trains(raw["waves"][spot["cell"]], i, w3)
+        tr, src = trains(cell_near(raw, spot["cell"], i), i, w3)
         return [(h * wrap(spot, d, t) * fade(d, (190, 0), (210, 1)) * north(d), t, d) for h, t, d in tr], src
     if spot["region"] == "west":
-        tr, src = trains(raw["waves"][spot["cell"]], i, w3)
+        tr, src = trains(cell_near(raw, spot["cell"], i), i, w3)
         return [(h * exposure(spot, view, d, t), t, d) for h, t, d in tr], src
     atlantic, src = trains(raw["waves"]["SW"], i, off["SW"][i])
-    local, _ = trains(raw["waves"][spot["cell"]], i, {"k": 1.0, "peak": w3["peak"]}, whole=False)      # in a bay the rest is mostly Atlantic swell, counted above
+    local, near = trains(cell_near(raw, spot["cell"], i), i, {"k": 1.0, "peak": w3["peak"]}, whole=False)      # in a bay the rest is mostly Atlantic swell, counted above
     out = [(h * reach(spot, d, t, wrap(spot, d, t)) * north(d) * west(d) ** .5, t, d) for h, t, d in atlantic]
     out += [(h * EASTERLY * exposure(spot, view, d, t) * fade(d, (60, 0), (80, 1)) * (1 - west(d)) ** .5, t, d) for h, t, d in local]      # 215-235 deg: both cells carry the same swell and share its energy
-    return out, src
+    return out, src if near else None                            # without the sea off the beach we do not know: easterly swell would be missing
 
 
 # ---------- 3 break ----------

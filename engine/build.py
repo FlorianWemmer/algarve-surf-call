@@ -151,7 +151,7 @@ def plan_b(spots, rows, level, first, w, unseen):
         if s["id"] == first["id"] or not s["quality"][level]:
             continue
         far = minutes(first, s)
-        start = w["from"] + max(1, round((far + 20) / 60))                # 20 minutes to look, decide and change
+        start = w["from"] + max(1, math.ceil((far + 20) / 60))                # 20 minutes to look, decide and change
         x = window([r for r in rows[s["id"]] if r[0] >= start], level)
         if x and x["score"] >= MIN_SCORE[level]:
             found.append((x["score"] - model.lerp(far, DRIVE_COST) - unseen[s["id"]], x["score"], s["id"], x["from"], x["to"], far))
@@ -177,6 +177,8 @@ def together(spots, rows, drive):
         S = [s for s in spots if s["area"] == area]
         hours = [h for h, _ in rows[S[0]["id"]]]
         for a in range(len(hours) - 2):
+            if hours[a + 2] != hours[a] + 2 or any(r["gone"] for s in S for _, r in rows[s["id"]][a:a + 3]):
+                continue                                            # never across a gap in the data
             who = {}
             for lv in group:
                 who[lv] = max(((sum(r["fit"][lv] for _, r in rows[s["id"]][a:a + 3]) / 3, s["id"]) for s in S))
@@ -272,7 +274,7 @@ def main(now=None, keep=False):
         for lv in model.LEVELS:
             cand, wins = [], {}
             for s in spots:
-                w = window(rows[s["id"]], lv) or window(full[s["id"]], lv)
+                w = window(rows[s["id"]] or full[s["id"]], lv)      # the whole day only once it is over: never hours that have passed
                 if w:
                     best[lv][s["id"]] = [w["from"], w["to"], w["score"], round(w["face"], 2), words(s, w, rows[s["id"]] or full[s["id"]], lv)]
                     if rows[s["id"]] and s["quality"][lv]:
@@ -284,7 +286,7 @@ def main(now=None, keep=False):
             if kept:                                                    # what we said last time stays, unless something is clearly better
                 good = [kept] + [c for c in good if c != kept]
             cost = {id: c - (STICK if kept and id == kept[2] else 0) for id, c in drive.items()}
-            picks[lv] = {"spots": [c[2] for c in good[:3]]} if good else {"spots": [], "why": why_not(full, lv, spots)}
+            picks[lv] = {"spots": [c[2] for c in good[:3]]} if good else {"spots": [], "why": why_not({s["id"]: rows[s["id"]] or full[s["id"]] for s in spots}, lv, spots)}
             sure = lambda id, a, b: model.odds(by_id[id], lv, out["hours"][id], zero + a, zero + b, max(0, (d - now.date()).days), looks[id], **known(by_id[id], lv))
             if good:                                                    # new for the page: how sure, when to turn round, and where to go then
                 top, w = by_id[good[0][2]], wins[good[0][2]]

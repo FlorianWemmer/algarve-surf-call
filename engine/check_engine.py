@@ -95,6 +95,25 @@ def feeds():
     check("no invented swell between two that swap places", {*c[f"swell_wave_direction_{MF}"], *c[f"secondary_swell_wave_direction_{MF}"]} == {114, 302, 122}, c)
 
 
+def one_cell():
+    """One wave cell without data must not make the sea smaller: the neighbour steps in, and with none left there is no rating."""
+    raw = copy.deepcopy(RAW)
+    t = raw["sea"]["sagres"]["time"]
+    at = range(len(t) - 40, len(t) - 28)
+    def blank(cells):
+        r = copy.deepcopy(raw)
+        for c in cells:
+            for k, v in r["waves"][c].items():
+                if k != "time" and isinstance(v, list) and len(v) == len(t):
+                    for i in at:
+                        v[i] = None
+        return model.run(r)["hours"]
+    full, one, none = model.run(copy.deepcopy(raw))["hours"], blank(["S2"]), blank(["S1", "S2", "S3", "S4", "S5", "S6"])
+    worst = max(abs(one[s][i]["raw_face"] - full[s][i]["raw_face"]) for s in one for i in at)
+    check("one wave cell without data never moves a beach by more than 0.3 m", worst <= .3, round(worst, 2))
+    check("without any cell off the south coast there is no rating there", all(none["salema"][i]["gone"] for i in at))
+
+
 def clocks():
     stamps = lambda first, days, shift: {"time": [(first + timedelta(hours=i)).isoformat(timespec="minutes") for i in range(24 * days)], "x": [first + timedelta(hours=i - shift) for i in range(24 * days)]}
     wrong = []
@@ -158,7 +177,7 @@ def diary():
 
 
 if __name__ == "__main__":
-    for part in (physics, feeds, clocks, facts, diary):
+    for part in (physics, feeds, one_cell, clocks, facts, diary):
         part()
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))
