@@ -61,6 +61,8 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `.github/workflows/page.yml` | builds and publishes the page |
 | `research/` | sources; start with `calibration.md` and `backtest.md` |
 | `data/runs/` | raw forecast pulls |
+| `data/archive/` | past seasons, ensembles, sea floor: raw material for building |
+| `research/lab/` | scripts of our experiments |
 
 ## Rules
 
