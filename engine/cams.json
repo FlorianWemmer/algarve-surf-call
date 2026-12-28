@@ -152,13 +152,13 @@
  "telheiro": [
   {
    "place": "Sagres headland",
-   "label": "Headland",
+   "label": "Headland, far",
    "mode": "iframe",
    "url": "https://webcams.windy.com/webcams/public/embed/player/1753099420/live",
    "page": "https://www.windy.com/webcams/1753099420",
    "live": false,
    "refresh": 10,
-   "shows": "Turns by itself: Beliche cliffs, the cape, sometimes Mareta",
+   "shows": "Turns by itself: the cape, the cliffs of Beliche, sometimes Mareta",
    "video": "https://beachcam.meo.pt/livecams/sagres/",
    "nearby": true
   }
@@ -166,15 +166,15 @@
  "beliche": [
   {
    "place": "Sagres headland",
-   "label": "Headland",
+   "label": "Headland, far",
    "mode": "iframe",
    "url": "https://webcams.windy.com/webcams/public/embed/player/1753099420/live",
    "page": "https://www.windy.com/webcams/1753099420",
    "live": false,
    "refresh": 10,
-   "shows": "Turns by itself: Beliche cliffs, the cape, sometimes Mareta",
+   "shows": "Beliche has no camera. This one stands on the headland, turns by itself and only sometimes shows its shoreline, from far away",
    "video": "https://beachcam.meo.pt/livecams/sagres/",
-   "nearby": false
+   "nearby": true
   },
   {
    "place": "Mareta",
@@ -192,13 +192,13 @@
  "tonel": [
   {
    "place": "Sagres headland",
-   "label": "Headland",
+   "label": "Headland, far",
    "mode": "iframe",
    "url": "https://webcams.windy.com/webcams/public/embed/player/1753099420/live",
    "page": "https://www.windy.com/webcams/1753099420",
    "live": false,
    "refresh": 10,
-   "shows": "Turns by itself: Beliche cliffs, the cape, sometimes Mareta",
+   "shows": "Tonel has no camera. This one turns by itself: the cape, the cliffs of Beliche, sometimes Mareta",
    "video": "https://beachcam.meo.pt/livecams/sagres/",
    "nearby": true
   },
@@ -230,15 +230,15 @@
   },
   {
    "place": "Sagres headland",
-   "label": "Headland",
+   "label": "Headland, far",
    "mode": "iframe",
    "url": "https://webcams.windy.com/webcams/public/embed/player/1753099420/live",
    "page": "https://www.windy.com/webcams/1753099420",
    "live": false,
    "refresh": 10,
-   "shows": "Turns by itself: Beliche cliffs, the cape, sometimes Mareta",
+   "shows": "Turns by itself: the cape, the cliffs of Beliche, sometimes Mareta",
    "video": "https://beachcam.meo.pt/livecams/sagres/",
-   "nearby": false
+   "nearby": true
   }
  ],
  "martinhal": [
