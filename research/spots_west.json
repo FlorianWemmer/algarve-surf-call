@@ -1,0 +1,1552 @@
+[
+ {
+  "id": "arrifana",
+  "name": "Arrifana (beach)",
+  "lat": 37.2914,
+  "lon": -8.867,
+  "parking_lat": 37.29574,
+  "parking_lon": -8.86475,
+  "facing_deg": 252,
+  "bottom": "Sand, medium grain; boulders/gravel under the cliffs, rock outcrops ~100 m past the south end",
+  "wave_type": "Beach break in a cliff-ringed bay, lefts and rights",
+  "best_swell_dir_deg": [
+   260,
+   305
+  ],
+  "swell_window_deg": [
+   204,
+   300
+  ],
+  "size_note": "Sources quote OPEN-OCEAN swell (surf-cams: starts 0.6 m, best 1-2 m, holds 3 m; Strikemission 0.6-2 m) except Surf Guide Algarve, who mean wave height (starts ~2 ft, best 3-4 ft and up). Swell window is line of sight; NW swell from beyond ~300° still arrives, but only bent round the north headland and much smaller.",
+  "size_transfer": {
+   "type": "modelled, peer-reviewed",
+   "columns": [
+    "offshore_Hs_m",
+    "Tp_s",
+    "dir_deg",
+    "mean_breaking_Hb_m",
+    "alongshore_sd_m"
+   ],
+   "rows": [
+    [
+     0.81,
+     9.4,
+     297,
+     0.55,
+     0.08
+    ],
+    [
+     1.26,
+     10.1,
+     300,
+     0.88,
+     0.12
+    ],
+    [
+     1.73,
+     11.2,
+     302,
+     1.03,
+     0.14
+    ],
+    [
+     2.22,
+     12.0,
+     301,
+     1.47,
+     0.2
+    ],
+    [
+     2.75,
+     12.6,
+     299,
+     1.94,
+     0.27
+    ],
+    [
+     3.21,
+     12.9,
+     299,
+     2.2,
+     0.31
+    ],
+    [
+     3.76,
+     13.5,
+     297,
+     2.38,
+     0.35
+    ],
+    [
+     4.26,
+     14.2,
+     297,
+     2.57,
+     0.36
+    ],
+    [
+     5.23,
+     14.6,
+     294,
+     3.18,
+     0.48
+    ],
+    [
+     6.25,
+     15.3,
+     298,
+     4.03,
+     0.67
+    ]
+   ],
+   "zones": "north end ~60% below offshore height, south end ~20% below, bay average ~35% below",
+   "source": "https://dspace.stir.ac.uk/retrieve/5dabbe25-fa94-4aa0-aa9f-89142648129d/Loureiro_etal_2012a_PostPrintAuthorVersion.pdf"
+  },
+  "works_face_m": [
+   0.5,
+   2.0
+  ],
+  "closeout_face_m": 2.0,
+  "swell_trigger": {
+   "min": "0.6 m open ocean, 9 s+, SW to NW (surf-cams)",
+   "too_big": "Centre closes out from roughly 2.5 m at 12 s+; surf-cams gives 3 m as the limit for the beach. Above that only the point works."
+  },
+  "tide_best": [
+   "low",
+   "mid"
+  ],
+  "tide_note": "Low to mid gives defined walls; around full high there is little sand left and the middle turns dumpy.",
+  "tide_window": "North-end peak: 1 h before to 1 h after low (Surf Atlas). Whole bay: incoming mid, paddle out ~2 h before high (Surf Rental Aljezur). Strikemission: 0.3-1.5 m on the tide table.",
+  "offshore_wind_deg": [
+   20,
+   120
+  ],
+  "wind_shelter": "Best north-wind shelter on the coast: 60-80 m cliffs stand 300-700 m upwind for N through SE. Open to S, SW and W.",
+  "wind_detail": {
+   "N": "clean: sheltered, cross-offshore; strongest shelter at the north end",
+   "NE": "clean: offshore and sheltered",
+   "E": "clean: offshore",
+   "SE": "clean to ok: cross-offshore, partly sheltered",
+   "S": "bad: cross-onshore, no shelter",
+   "SW": "bad: straight onshore",
+   "W": "bad: onshore",
+   "NW": "ok: headland blocks much of it at the north end, choppier towards the south end"
+  },
+  "peaks": [
+   {
+    "name": "North end, below the harbour",
+    "where": "north third, under the headland",
+    "direction": "right running inside, shorter left",
+    "suits": "improvers and intermediates; smallest waves of the bay on winter swell",
+    "note": "Most consistent peak and the usual crowd; a rip runs along the headland when it is big"
+   },
+   {
+    "name": "Centre",
+    "where": "middle of the bay",
+    "direction": "both",
+    "suits": "beginners when small; schools sit here",
+    "note": "First part to close out as size builds"
+   },
+   {
+    "name": "South end by the rock stack",
+    "where": "south third",
+    "direction": "A-frame, take the left away from the rocks",
+    "suits": "intermediate to advanced",
+    "note": "Biggest and steepest part of the bay; mid to low; rocks and a rip at the south edge"
+   }
+  ],
+  "sandbank_note": "Two-year survey: winter storm groups cut rip channels at both ends of the bay and these can stay for months, so expect deeper water and stronger pull at the north and south edges after big swell, with recovery only in calm spells. Early 2026 storms stripped sand from Aljezur beaches badly enough that the council froze new surf licences (April/May 2026) and no artificial refill was planned; the state in December 2026 was not found.",
+  "levels": {
+   "beginner": "Best west-coast option in winter, but only when open-ocean Hs is under ~1.5 m: centre or inside north, low to mid, clear of both edges. Above that, no.",
+   "advanced": "Hs 1.5-2.5 m, W-WNW, north end around low or south-end A-frame at mid.",
+   "expert": "South end on 2-3 m swell; beyond that switch to the point."
+  },
+  "hazards": "Rips at both ends after storms, rocks at the south end, high-tide shore dump, crowded line-up, rockfall below the cliffs. No lifeguards in winter.",
+  "crowd": "Busiest spot on the coast; on north-wind or oversized days everyone ends up here. Mood mostly relaxed.",
+  "access": "Paved. Park on the clifftop; the steep road down is residents only. ~5 min walk down, stiff climb back. The beach road was closed for landslip clearing in January and again in March 2026, and harbour-road rockfall clearing was funded in September 2026; not known if finished. Route from Sagres crosses the ER268 km 10 landslip between Carrapateira and Bordeira village (Feb 2026: light vehicles only, alternating one lane, heavy vehicles banned). Latest report found is March 2026; no notice of repair or closure since, so current state unverified. Avoiding it via Bensafrim/N120 is roughly 25 min longer.",
+  "drive_min_from_sagres": 58,
+  "warning_signs": "Lines closing across the whole middle: sit wide north, or try Zavial/Mareta. Whitecaps running into the bay (S-W wind): leave. Barely breaking here usually means Amado or Cordoama has the size you want.",
+  "check_from": "Clifftop viewpoint beside the car park (37.2956,-8.8656) shows the whole bay; also 37.2959,-8.8730 near the fort for the point. MEO Beachcam runs a live cam here. It looks smaller from the top than it is.",
+  "local_tips": "A Sagres coach names Arrifana and Amado as the picks for a moderate NW wind with 1.5-2 m swell. Go early to beat the schools.",
+  "sources": [
+   "https://dspace.stir.ac.uk/retrieve/5dabbe25-fa94-4aa0-aa9f-89142648129d/Loureiro_etal_2012a_PostPrintAuthorVersion.pdf",
+   "https://thesurfatlas.com/surfing-portugal/arrifana-surf/",
+   "https://www.surfguidealgarve.com/surf-praia-arrifana/",
+   "https://surfrental-aljezur.com/blog/arrifana-surf-guide",
+   "https://surfrental-aljezur.com/blog/winter-surfing-aljezur",
+   "https://surf-cams.com/spot/arrifana",
+   "https://www.surf-forecast.com/breaks/Arrifana",
+   "https://www.strikemission.app/surf-spots/portugal/arrifana-286",
+   "https://www.soulandsurf.com/wp-content/uploads/2021/08/SS-Algarve-Surf-Guide.pdf",
+   "https://waveswizard.com/how-to-read-the-surf-forecast-in-sagres-portugal/",
+   "https://www.surfnomade.de/algarve-surfen/",
+   "https://api.visitalgarve.pt/uploads/1/1/BROCHURASTEMATICAS/PRAIAin.pdf",
+   "https://www.barlavento.pt/aljezur-suspende-licencas-surf-falta-areia-praias/",
+   "https://correiodelagos.com/artigos-em-destaque/abatimento-na-estrada-regional-268-bordeira-carrapateira/",
+   "https://www.algarvemarafado.com/2026/01/09/derrocada-obriga-ao-corte-da-estrada-de-acesso-a-praia/",
+   "https://www.algarvemarafado.com/2026/03/26/mercadona-a-caminho-do-algarve-e-buscas-em-albufeira-vai-ser-assim-o-dia-no-algarve/",
+   "https://correiodelagos.com/politica-ambiente/municipio-de-aljezur-celebra-contrato-programa-com-o-fundo-ambiental-e-agencia-portuguesa-do-ambiente-para-diversas-intervencoes/",
+   "https://beachcam.meo.pt/livecams/",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "high",
+  "disagreements": [
+   "Facing: Surf Rental Aljezur says S-SSW, surf-cams 245°, official guide W/SW. Shoreline measures 252° (233° north end to 285° south end); I use that.",
+   "Tide: Surf Atlas low +/-1 h, Surf Rental incoming mid, surf-forecast all tides. Compatible if you treat the north end as the low-tide peak.",
+   "Drive from Sagres: Lonely Planet ~40 min, OSRM routing 58 min for 51 km. OSRM used.",
+   "Point: The Portugal Guides describes a left point off the south headland; every other source has a right off the north side. Ignored."
+  ],
+  "estimated_fields": [
+   "works_face_m",
+   "closeout_face_m",
+   "swell_trigger.too_big",
+   "levels",
+   "warning_signs"
+  ]
+ },
+ {
+  "id": "arrifana-point",
+  "name": "Arrifana right point (Kangaroos)",
+  "lat": 37.2944,
+  "lon": -8.871,
+  "parking_lat": 37.29574,
+  "parking_lon": -8.86475,
+  "facing_deg": 180,
+  "bottom": "Rock and boulders",
+  "wave_type": "Right-hand point along the cliff in front of the harbour",
+  "best_swell_dir_deg": [
+   260,
+   310
+  ],
+  "swell_window_deg": [
+   202,
+   271
+  ],
+  "size_note": "Sources quote OPEN-OCEAN swell: Surf Rental and Surfer Galaxy \"needs size\", from 2 m (Algarve Surfcamp, surf-cams), from ~3 m (Pure Surfcamps); holds 4 m+ (Wannasurf) to ~6 m (Algarve Surfcamp, surf-cams). Only W to SW swell reaches it in a straight line; NW has to bend round the headland, which is why it wants size and long period.",
+  "size_transfer": null,
+  "works_face_m": [
+   2.0,
+   4.5
+  ],
+  "closeout_face_m": null,
+  "swell_trigger": {
+   "min": "2 m open ocean at 12 s+, W to NW (surf-cams); a W direction needs less than a steep NW",
+   "too_big": "Not found; sources only say it holds 4-6 m swell"
+  },
+  "tide_best": [
+   "mid"
+  ],
+  "tide_note": "Low leaves too much rock exposed; mid upward is safer.",
+  "tide_window": "From mid tide (Surf Rental Aljezur); no source gives hours.",
+  "offshore_wind_deg": [
+   0,
+   90
+  ],
+  "wind_shelter": "Cliffs directly behind block N; open to S-W.",
+  "wind_detail": {
+   "N": "clean: offshore, under the cliff",
+   "NE": "clean: offshore, the classic wind",
+   "E": "ok to clean: blows into the face down the line",
+   "SE": "ok: cross, exposed",
+   "S": "bad: onshore",
+   "SW": "bad: onshore",
+   "W": "bad: cross-onshore from behind the wave",
+   "NW": "ok: mostly blocked by the headland"
+  },
+  "peaks": [
+   {
+    "name": "Kangaroos",
+    "where": "off the harbour wall at the north end of the bay",
+    "direction": "right, 50-150 m, up to ~300 m on the best days",
+    "suits": "experts only",
+    "note": "Take-off sits right in front of a large rock; two more big rocks on the inside"
+   }
+  ],
+  "sandbank_note": "Rock bottom, so not bank-dependent. The end section runs onto the beach bars, which are cut by a winter rip channel.",
+  "levels": {
+   "beginner": "Never.",
+   "advanced": "Only strong advanced surfers on the smallest working days, mid tide, with someone who knows it.",
+   "expert": "Swell 2.5-4 m, 12 s+, W-WNW, N-E wind, mid tide. Among the best waves in the region."
+  },
+  "hazards": "Take-off rock, shallow boulders, boils, strong current, heavy sets that look small from the cliff.",
+  "crowd": "Only a few when it is on, mostly locals; wait your turn.",
+  "access": "Same car park as the beach. Paddle out via the channel beside the harbour. Harbour-road rockfall clearing funded September 2026, completion unverified. Route from Sagres crosses the ER268 km 10 landslip between Carrapateira and Bordeira village (Feb 2026: light vehicles only, alternating one lane, heavy vehicles banned). Latest report found is March 2026; no notice of repair or closure since, so current state unverified. Avoiding it via Bensafrim/N120 is roughly 25 min longer.",
+  "drive_min_from_sagres": 58,
+  "warning_signs": "No line wrapping the headland: not on, surf the north end of the beach instead. Sets washing through the rock: too big or too low, watch only.",
+  "check_from": "Clifftop by the car park (37.2956,-8.8656) or near the fort (37.2959,-8.8730). Watch at least 15 min.",
+  "local_tips": "The day the beach break closes out is the day to look at the point (Surf Guide Algarve).",
+  "sources": [
+   "https://en.wannasurf.com/spot/Europe/Portugal/Algarve/arrifana",
+   "https://www.surfguidealgarve.com/surf-praia-arrifana/",
+   "https://surfrental-aljezur.com/surf-spots",
+   "https://surf-cams.com/spot/arrifana-point",
+   "https://www.puresurfcamps.com/blog/22-surfspots-algarve-portugal-die-du-kennen-musst/",
+   "https://www.algarve-surfcamp.com/surfing-algarve",
+   "https://thesurfatlas.com/surfing-portugal/arrifana-surf/",
+   "https://www.lonelyplanet.com/articles/best-surfing-in-the-algarve",
+   "https://dspace.stir.ac.uk/retrieve/5dabbe25-fa94-4aa0-aa9f-89142648129d/Loureiro_etal_2012a_PostPrintAuthorVersion.pdf",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "medium",
+  "disagreements": [
+   "Threshold: 2 m (Wannasurf, surf-cams, Algarve Surfcamp), 5 ft (Surf Atlas), ~3 m swell (Pure Surfcamps). I use 2 m at 12 s+ as \"starts\", 2.5 m+ as \"worth it\".",
+   "Name: Surf Rental Aljezur also calls it \"Canal\"; do not confuse it with Praia do Canal, ~3 km south."
+  ],
+  "estimated_fields": [
+   "works_face_m",
+   "facing_deg (cliff line at the take-off)",
+   "levels"
+  ]
+ },
+ {
+  "id": "pedra-da-agulha",
+  "name": "Pedra da Agulha / Ponta da Agulha",
+  "lat": 37.2768,
+  "lon": -8.8668,
+  "parking_lat": 37.27424,
+  "parking_lon": -8.85895,
+  "facing_deg": 234,
+  "bottom": "Pebbles and large rocks",
+  "wave_type": null,
+  "best_swell_dir_deg": null,
+  "swell_window_deg": [
+   208,
+   337
+  ],
+  "size_note": "No source describes the wave. It is real as a surfed place (press reports of surfers there), not as a documented break.",
+  "size_transfer": null,
+  "works_face_m": null,
+  "closeout_face_m": null,
+  "swell_trigger": null,
+  "tide_best": [],
+  "tide_note": "Not found.",
+  "tide_window": null,
+  "offshore_wind_deg": [
+   10,
+   100
+  ],
+  "wind_shelter": "High ground to the N and NE; geometry only.",
+  "wind_detail": {
+   "N": "ok: cross-offshore, some shelter (geometry)",
+   "NE": "clean: offshore (geometry)",
+   "E": "clean: offshore (geometry)",
+   "SE": "ok: cross (geometry)",
+   "S": "bad: cross-onshore",
+   "SW": "bad: onshore",
+   "W": "bad: onshore",
+   "NW": "bad: cross, unsheltered"
+  },
+  "peaks": [],
+  "sandbank_note": null,
+  "levels": {
+   "beginner": "No.",
+   "advanced": "No, unless with a local.",
+   "expert": "Only with someone who knows the entry."
+  },
+  "hazards": "A 39-year-old German surfer died here on 23 Feb 2026, reportedly after slipping on the rocks at the entry. A tourist had disappeared on the same stretch days earlier. Strong currents.",
+  "crowd": null,
+  "access": "Rough track, 4-5 km unpaved from the ER268; do not take a rental after rain. Route from Sagres crosses the ER268 km 10 landslip between Carrapateira and Bordeira village (Feb 2026: light vehicles only, alternating one lane, heavy vehicles banned). Latest report found is March 2026; no notice of repair or closure since, so current state unverified. Avoiding it via Bensafrim/N120 is roughly 25 min longer.",
+  "drive_min_from_sagres": null,
+  "warning_signs": "Treat as off the list by default. Alternative: Arrifana beach.",
+  "check_from": "Viewpoint above the point at 37.2778,-8.8660.",
+  "local_tips": "Listed so the model knows the name, not as a recommendation.",
+  "sources": [
+   "https://surftotal.com/noticias/nacionais/item/26857-surfista-alemao-morre-afogado-na-praia-do-canal-em-aljezur",
+   "https://observador.pt/2026/02/23/surfista-alemao-morre-na-praia-do-canal-em-aljezur/",
+   "https://api.visitalgarve.pt/uploads/1/1/BROCHURASTEMATICAS/PRAIAin.pdf",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "low",
+  "disagreements": [
+   "One directory (surfspot.it) places the Arrifana point \"by Pedra da Agulha\"; the needle rock is ~2 km south of the harbour, so that is wrong."
+  ],
+  "estimated_fields": [
+   "offshore_wind_deg",
+   "wind_detail"
+  ]
+ },
+ {
+  "id": "canal",
+  "name": "Praia do Canal",
+  "lat": 37.2685,
+  "lon": -8.8629,
+  "parking_lat": 37.27036,
+  "parking_lon": -8.85968,
+  "facing_deg": 277,
+  "bottom": "Mostly pebbles, small sand patches, submerged rocks",
+  "wave_type": "Exposed beach break over mixed bottom, lefts and rights",
+  "best_swell_dir_deg": [
+   260,
+   300
+  ],
+  "swell_window_deg": [
+   212,
+   337
+  ],
+  "size_note": "No usable size range published. One guide says clean W groundswell; tourist sources only say \"big waves\".",
+  "size_transfer": null,
+  "works_face_m": null,
+  "closeout_face_m": null,
+  "swell_trigger": null,
+  "tide_best": [
+   "mid"
+  ],
+  "tide_note": "Mid, from one guide seen only through a search summary.",
+  "tide_window": null,
+  "offshore_wind_deg": [
+   52,
+   142
+  ],
+  "wind_shelter": "Low ground around the stream valley; only partial shelter from N.",
+  "wind_detail": {
+   "N": "ok: cross, little shelter",
+   "NE": "ok to clean: cross-offshore",
+   "E": "clean: offshore",
+   "SE": "clean: offshore",
+   "S": "ok: cross",
+   "SW": "bad: cross-onshore",
+   "W": "bad: onshore",
+   "NW": "bad: onshore"
+  },
+  "peaks": [],
+  "sandbank_note": "Pebble beach with patchy sand; no bank information found.",
+  "levels": {
+   "beginner": "No.",
+   "advanced": "Small clean days only, not alone.",
+   "expert": "Possible, but nothing suggests it beats Vale Figueira next door."
+  },
+  "hazards": "Slippery boulder entry, submerged rocks, strong currents, remote. Fatal accident on 23 Feb 2026 just north of the beach; another surfer rescued from the rocks here earlier.",
+  "crowd": "Quiet; a local favourite according to the official guide.",
+  "access": "From Alfambras/ER268, 4-5 km unpaved; official guide recommends 4x4. Car park ~50 m from the water. Route from Sagres crosses the ER268 km 10 landslip between Carrapateira and Bordeira village (Feb 2026: light vehicles only, alternating one lane, heavy vehicles banned). Latest report found is March 2026; no notice of repair or closure since, so current state unverified. Avoiding it via Bensafrim/N120 is roughly 25 min longer.",
+  "drive_min_from_sagres": 50,
+  "warning_signs": "Shore break clattering over pebbles or no clean entry: go to Vale Figueira or Arrifana.",
+  "check_from": "The car park itself, or the viewpoint at 37.2778,-8.8660 to the north.",
+  "local_tips": "Not worth the track on a short trip unless a local says it is on.",
+  "sources": [
+   "https://api.visitalgarve.pt/uploads/1/1/BROCHURASTEMATICAS/PRAIAin.pdf",
+   "https://en.wikipedia.org/wiki/Praia_do_Canal",
+   "https://www.beachatlas.com/canal-2",
+   "https://observador.pt/2026/02/23/surfista-alemao-morre-na-praia-do-canal-em-aljezur/",
+   "https://postal.pt/nacional/surfista-espanhola-resgatada-em-zona-de-dificil-acesso-na-praia-do-canal-em-aljezur/",
+   "https://www.lineup-experience.com/surf-spots/portugal/algarve/canal (search summary only; site declined direct reading)",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "low",
+  "disagreements": [
+   "Bottom: official guide says mostly pebble; two travel sites say sand. Official guide believed."
+  ],
+  "estimated_fields": [
+   "best_swell_dir_deg",
+   "wind_detail",
+   "levels"
+  ]
+ },
+ {
+  "id": "vale-figueira",
+  "name": "Vale Figueiras (Vale Figueira)",
+  "lat": 37.2487,
+  "lon": -8.8712,
+  "parking_lat": 37.24752,
+  "parking_lon": -8.86693,
+  "facing_deg": 294,
+  "bottom": "Sand with scattered rocks",
+  "wave_type": "Exposed beach break, lefts and rights",
+  "best_swell_dir_deg": [
+   270,
+   305
+  ],
+  "swell_window_deg": [
+   216,
+   354
+  ],
+  "size_note": "OPEN-OCEAN swell: fun at 1-1.5 m, heavy from 2 m (Surf Rental); starts 0.7 m, holds 3.5 m (surf-cams); best lefts on 5-9 ft W swell (Surf Atlas). Wannasurf: under 1 m to 2 m+. Algarve Surfcamp: not much on offer once it is big.",
+  "size_transfer": "Use about 1.0-1.1x open-ocean Hs as mean breaking height. This is borrowed from the modelled Monte Clérigo result (Loureiro 2012; same ~305° facing, 10-30 km further north); nobody has published it for this beach. Mean breaking Hs, not set waves: sets run roughly 1.3x that.",
+  "works_face_m": [
+   0.7,
+   2.3
+  ],
+  "closeout_face_m": 2.5,
+  "swell_trigger": {
+   "min": "0.7 m open ocean, 10 s+, WSW-NNW (surf-cams)",
+   "too_big": "From ~2 m only for advanced (Surf Rental); shapeless beyond roughly 2.5-3 m"
+  },
+  "tide_best": [
+   "mid"
+  ],
+  "tide_note": "Mid is most reliable; low is wide and further out but can barrel; high is steep with break close to the cliffs.",
+  "tide_window": "2 h either side of mid tide (Surf Rental Aljezur). Older local comment: mid on the rise for the left.",
+  "offshore_wind_deg": [
+   69,
+   159
+  ],
+  "wind_shelter": "Essentially none from N or W; cliffs help with E-S.",
+  "wind_detail": {
+   "N": "bad when over ~15 km/h: cross-onshore, no shelter",
+   "NE": "ok: cross-offshore",
+   "E": "clean: offshore",
+   "SE": "clean: offshore, sheltered",
+   "S": "ok: cross-offshore, some cliff shelter",
+   "SW": "bad: cross-onshore",
+   "W": "bad: onshore",
+   "NW": "bad: onshore"
+  },
+  "peaks": [
+   {
+    "name": "South-side left",
+    "where": "left of the access as you face the sea",
+    "direction": "left",
+    "suits": "intermediate and up",
+    "note": "Mid tide rising; from a 2005 comment, fits Surf Atlas on hollow lefts in W swell"
+   },
+   {
+    "name": "Shifting bars",
+    "where": "~1 km of open beach north and south",
+    "direction": "both",
+    "suits": "confident intermediates when small",
+    "note": "Walk and look before paddling out"
+   }
+  ],
+  "sandbank_note": "Bars move with every swell; no survey data. Aljezur municipality as a whole lost a lot of sand in early 2026.",
+  "levels": {
+   "beginner": "No.",
+   "advanced": "Hs 1-1.8 m, mid tide, light E wind, in company.",
+   "expert": "Up to ~2.5 m swell for hollow lefts."
+  },
+  "hazards": "Strong rips, remote, no lifeguard, scattered rocks, break close to the cliffs at high tide.",
+  "crowd": "Usually empty.",
+  "access": "ER268 turn-off, ~4.6 km; map data shows asphalt at both ends and ~1.5-2 km unpaved in the middle. Passable in a normal car if slow, muddy after rain. ~2-5 min walk. Route from Sagres crosses the ER268 km 10 landslip between Carrapateira and Bordeira village (Feb 2026: light vehicles only, alternating one lane, heavy vehicles banned). Latest report found is March 2026; no notice of repair or closure since, so current state unverified. Avoiding it via Bensafrim/N120 is roughly 25 min longer.",
+  "drive_min_from_sagres": 49,
+  "warning_signs": "White water from cliff to cliff or strong side-drag: go to Arrifana. High tide touching the cliffs: wait 2 h.",
+  "check_from": "Car park above the beach (37.2475,-8.8669).",
+  "local_tips": "Good when Arrifana is too small and the wind is E.",
+  "sources": [
+   "https://surfrental-aljezur.com/blog/vale-figueiras-surf-guide",
+   "https://surfrental-aljezur.com/blog/high-tide-surf-spots-aljezur",
+   "https://surf-cams.com/spot/vale-figueira",
+   "https://www.surf-forecast.com/breaks/Vale-Figueira",
+   "https://en.wannasurf.com/spot/Europe/Portugal/Algarve/vale_figueira",
+   "https://thesurfatlas.com/surfing-portugal/aljezur-surf/",
+   "https://www.puresurfcamps.com/blog/22-surfspots-algarve-portugal-die-du-kennen-musst/",
+   "https://www.algarve-surfcamp.com/surfing-algarve",
+   "https://api.visitalgarve.pt/uploads/1/1/BROCHURASTEMATICAS/PRAIAin.pdf",
+   "https://www.barlavento.pt/aljezur-suspende-licencas-surf-falta-areia-praias/",
+   "https://correiodelagos.com/artigos-em-destaque/abatimento-na-estrada-regional-268-bordeira-carrapateira/",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "medium",
+  "disagreements": [
+   "Road: guides say dirt track all the way; OpenStreetMap shows the last stretch asphalted. Expect mixed.",
+   "Tide: Pure Surfcamps mid-high, Surf Rental mid. Mid is common ground.",
+   "Wind: a 2005 comment calls it wind-protected, everyone else says exposed. Geometry agrees with exposed."
+  ],
+  "estimated_fields": [
+   "works_face_m",
+   "closeout_face_m",
+   "levels",
+   "warning_signs"
+  ]
+ },
+ {
+  "id": "bordeira",
+  "name": "Praia da Bordeira (Carrapateira beach)",
+  "lat": 37.2018,
+  "lon": -8.9036,
+  "parking_lat": 37.19275,
+  "parking_lon": -8.9026,
+  "facing_deg": 302,
+  "bottom": "Almost all sand; visible rock patch mid-beach",
+  "wave_type": "Long exposed beach break with a river mouth at the south end",
+  "best_swell_dir_deg": [
+   280,
+   325
+  ],
+  "swell_window_deg": [
+   230,
+   360
+  ],
+  "size_note": "Mixed units. Surf Guide Algarve means wave height: starts ~2 ft, holds up to ~12 ft, out of reach for most long before. OPEN-OCEAN: tricky above 4 ft (Soul & Surf), sweet spot 1-1.5 m and heavy from 2 m (Surf Rental), clean to ~2 m (Algarve Surfcamp), 1.2-3 m best (surf-cams). Window given is for the open beach; at the south end it only opens from ~248°.",
+  "size_transfer": "Use about 1.0-1.1x open-ocean Hs as mean breaking height. This is borrowed from the modelled Monte Clérigo result (Loureiro 2012; same ~305° facing, 10-30 km further north); nobody has published it for this beach. Mean breaking Hs, not set waves: sets run roughly 1.3x that.",
+  "works_face_m": [
+   0.6,
+   3.0
+  ],
+  "closeout_face_m": 3.5,
+  "swell_trigger": {
+   "min": "0.5-0.7 m open ocean, 10 s+, WSW-N (Algarve Surfcamp, surf-cams)",
+   "too_big": "Advanced only from ~2 m; surf-cams limit 4 m"
+  },
+  "tide_best": [
+   "mid"
+  ],
+  "tide_note": "Beach peaks: mid to high. South-end left and its mellow neighbour: low to mid. Low otherwise breaks far out; high brings a steep shore break.",
+  "tide_window": "Beach peaks: 3 to 2 h before high (Surf Rental Aljezur). South end: low to mid (Wannasurf, Pure Surfcamps, Nomad Surfers).",
+  "offshore_wind_deg": [
+   77,
+   167
+  ],
+  "wind_shelter": "None from N/NW/W. Dunes behind the south end give no real cover either; S is blocked slightly by the headland.",
+  "wind_detail": {
+   "N": "bad: onshore to cross-onshore, no shelter",
+   "NE": "ok only when light: cross",
+   "E": "clean: offshore",
+   "SE": "clean: offshore, the ideal",
+   "S": "clean to ok: offshore at the south end, cross-offshore further north",
+   "SW": "ok when light: cross",
+   "W": "bad: onshore",
+   "NW": "bad: straight onshore"
+  },
+  "peaks": [
+   {
+    "name": "South-end A-frame",
+    "where": "far left facing the sea, off the headland",
+    "direction": "A-frame, longer left",
+    "suits": "advanced; at low and small it is a long soft left with a channel (surfcamps.de)",
+    "note": "Gets the crowd"
+   },
+   {
+    "name": "River-mouth rights",
+    "where": "in front of the stream",
+    "direction": "right",
+    "suits": "advanced",
+    "note": "Mid to high, fast and hollow (Nomad Surfers); worst currents on the beach"
+   },
+   {
+    "name": "Middle bars",
+    "where": "from ~200 m up the beach",
+    "direction": "A-frames",
+    "suits": "intermediate and up when small",
+    "note": "Mid to high; rock patch visible"
+   },
+   {
+    "name": "North stretch",
+    "where": "beyond the river, 1 km+ walk",
+    "direction": "both",
+    "suits": "anyone after space; not when big",
+    "note": "Easier to reach at low tide"
+   },
+   {
+    "name": "High-tide reform",
+    "where": "shallow pool in front of the A-frame",
+    "direction": "small reform",
+    "suits": "beginners",
+    "note": "Appears on big days at high tide (Soul & Surf); sand-dependent, look before counting on it"
+   }
+  ],
+  "sandbank_note": "Bars shift constantly. After rain the stream runs hard, cuts the sand around the mouth and adds current; some of the best peaks and worst rips form there. Aljezur beaches lost much sand in early 2026.",
+  "levels": {
+   "beginner": "Only below ~0.8 m swell, or the high-tide pool. Otherwise Arrifana.",
+   "advanced": "Hs 1-1.8 m with E-SE wind, incoming mid.",
+   "expert": "1.8-3 m, clean, or the south left."
+  },
+  "hazards": "Strong rips pulling north along the beach and at the river mouth, shore break at high tide, rocks at the south end.",
+  "crowd": "South end busy at weekends; empty after a walk.",
+  "access": "Paved. Lower car park by the river (~10 min walk, usually ford the shallow stream; can be deep after rain) or clifftop car parks with boardwalk. The Bordeira boardwalk was to be demolished and rebuilt from November 2026; state now unverified, so expect a closure. Reached from the south at Carrapateira, so the ER268 km 10 landslip (further north, towards Bordeira village) should not affect you coming from Sagres.",
+  "drive_min_from_sagres": 29,
+  "warning_signs": "Whitecaps on the bay or a brown, fast river: go to Amado (5 min). Clean but unbroken walls far out: too big, go south coast.",
+  "check_from": "Clifftop car parks 37.1963,-8.9075 and viewpoints 37.1988,-8.9055 / 37.1984,-8.9097 above the left.",
+  "local_tips": "Check it together with Amado: when Amado is too low on water, Bordeira is at its best (surfnomade).",
+  "sources": [
+   "https://www.surfguidealgarve.com/surf-praia-da-bordeira-algarve/",
+   "https://surfrental-aljezur.com/blog/bordeira-surf-guide",
+   "https://surfrental-aljezur.com/blog/carrapateira-surf-guide",
+   "https://www.soulandsurf.com/wp-content/uploads/2021/08/SS-Algarve-Surf-Guide.pdf",
+   "https://surf-cams.com/spot/carrapateira-bordeira",
+   "https://en.wannasurf.com/spot/Europe/Portugal/Algarve/carrapateira",
+   "https://www.surf-forecast.com/breaks/Praia-do-Bordeira",
+   "https://www.surf-forecast.com/breaks/Carrapateira",
+   "https://thesurfatlas.com/surfing-portugal/bordeira/",
+   "https://nomadsurfers.com/praia-da-bordeira/",
+   "https://www.surfcamps.de/der-algarve-surf-guide-alle-informationen-zum-surfen-in-der-algarve/",
+   "https://www.surfnomade.de/algarve-surfen/",
+   "https://www.puresurfcamps.com/blog/22-surfspots-algarve-portugal-die-du-kennen-musst/",
+   "https://www.algarve-surfcamp.com/surfing-algarve",
+   "https://api.visitalgarve.pt/uploads/1/1/BROCHURASTEMATICAS/PRAIAin.pdf",
+   "https://www.algarvemarafado.com/2026/11/05/passadico-degradado-de-acesso-a-praia-da-costa-vicentina-vai-ser-substituido/",
+   "https://www.barlavento.pt/aljezur-suspende-licencas-surf-falta-areia-praias/",
+   "https://correiodelagos.com/artigos-em-destaque/abatimento-na-estrada-regional-268-bordeira-carrapateira/",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "high",
+  "disagreements": [
+   "Facing: guides say N/NE, W or NW. Shoreline is 302° for most of its length, ~315° at the south end.",
+   "Tide for the south end: The Portugal Guides says higher tide, three others low to mid. Low-mid believed.",
+   "Which end is smaller: Surf Rental says north is sheltered, The Portugal Guides says north is better shaped. Coastline gives the north end no shelter; not believed.",
+   "Offshore: several guides say NE; geometry makes NE cross-shore. SE is true offshore."
+  ],
+  "estimated_fields": [
+   "closeout_face_m",
+   "levels",
+   "warning_signs"
+  ]
+ },
+ {
+  "id": "carrapateira-left",
+  "name": "Carrapateira left (south end of Bordeira)",
+  "lat": 37.1995,
+  "lon": -8.9075,
+  "parking_lat": 37.19631,
+  "parking_lon": -8.90751,
+  "facing_deg": 0,
+  "bottom": "Shallow rock reef and boulders, sand further in",
+  "wave_type": "Left point off the cliff",
+  "best_swell_dir_deg": [
+   290,
+   330
+  ],
+  "swell_window_deg": [
+   262,
+   360
+  ],
+  "size_note": "Sources differ: Surf Atlas needs bigger days; Wannasurf (its Carrapateira page describes this left) under 1 m to 4 m+ swell. No measured face heights.",
+  "size_transfer": null,
+  "works_face_m": [
+   1.2,
+   3.6
+  ],
+  "closeout_face_m": null,
+  "swell_trigger": {
+   "min": "About 1.5 m NW, 12 s+ to be worth it (estimate between Surf Atlas and Wannasurf)",
+   "too_big": "Not found; Wannasurf says holds 4 m+"
+  },
+  "tide_best": [
+   "low",
+   "mid"
+  ],
+  "tide_note": "Low to mid; depends on the sand that lines it up.",
+  "tide_window": "Low to mid (Wannasurf); no hours given.",
+  "offshore_wind_deg": [
+   90,
+   200
+  ],
+  "wind_shelter": "Headland shelters it from S-SW; fully open to N-NW.",
+  "wind_detail": {
+   "N": "bad: onshore",
+   "NE": "bad to ok: cross-onshore",
+   "E": "clean: down the line, light",
+   "SE": "clean: the classic wind (with NW swell)",
+   "S": "clean: offshore, sheltered",
+   "SW": "ok: partly blocked",
+   "W": "bad: cross-onshore",
+   "NW": "bad: onshore"
+  },
+  "peaks": [
+   {
+    "name": "The left",
+    "where": "directly below the boardwalk viewpoint",
+    "direction": "left, can barrel",
+    "suits": "experts",
+    "note": "Take-off close to the cliff and scattered rocks"
+   }
+  ],
+  "sandbank_note": "Quality depends on sand filling in beside the reef; not known for this winter.",
+  "levels": {
+   "beginner": "Never.",
+   "advanced": "Watch first; only small clean days.",
+   "expert": "NW swell 1.5-3 m, SE wind, low to mid."
+  },
+  "hazards": "Rocks at take-off, shallow reef, rip along the headland.",
+  "crowd": "Locals and experienced regulars; give way.",
+  "access": "Clifftop car park; boardwalk rebuild due from November 2026, state unverified. Reached from the south at Carrapateira, so the ER268 km 10 landslip (further north, towards Bordeira village) should not affect you coming from Sagres.",
+  "drive_min_from_sagres": 30,
+  "warning_signs": "Sections closing into the cliff: not on, surf the middle bars.",
+  "check_from": "Viewpoint above it: 37.1984,-8.9097 or 37.1988,-8.9055.",
+  "local_tips": "If nobody is out on a good-looking day, assume tide or sand is wrong.",
+  "sources": [
+   "https://en.wannasurf.com/spot/Europe/Portugal/Algarve/carrapateira",
+   "https://www.surfguidealgarve.com/surf-praia-da-bordeira-algarve/",
+   "https://thesurfatlas.com/surfing-portugal/bordeira/",
+   "https://thesurfatlas.com/surfing-portugal/aljezur-surf/",
+   "https://www.surfnomade.de/algarve-surfen/",
+   "https://www.puresurfcamps.com/blog/22-surfspots-algarve-portugal-die-du-kennen-musst/",
+   "https://www.lonelyplanet.com/articles/best-surfing-in-the-algarve",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "medium",
+  "disagreements": [
+   "Direction: Lonely Planet calls it a right-hander. A wave peeling off the south headland into a west-facing beach is a left, as Surf Guide Algarve, Wannasurf, Surf Atlas and surfnomade say."
+  ],
+  "estimated_fields": [
+   "works_face_m",
+   "swell_trigger",
+   "facing_deg (headland line)",
+   "levels"
+  ]
+ },
+ {
+  "id": "amado",
+  "name": "Praia do Amado",
+  "lat": 37.1667,
+  "lon": -8.9054,
+  "parking_lat": 37.16908,
+  "parking_lon": -8.90075,
+  "facing_deg": 281,
+  "bottom": "Sand with hidden rock formations, some not visible even at low",
+  "wave_type": "Beach break with several peaks between two headlands",
+  "best_swell_dir_deg": [
+   270,
+   315
+  ],
+  "swell_window_deg": [
+   211,
+   333
+  ],
+  "size_note": "Surf Guide Algarve (wave height): starts 2-3 ft, holds ~10 ft but the paddle is brutal by then; Surf Atlas up to ~12 ft. OPEN-OCEAN: starts 0.6 m, best 1-2.5 m, holds 3 m (surf-cams); 1-1.5 m sweet spot (Surf Rental).",
+  "size_transfer": "Use about 1.0-1.1x open-ocean Hs as mean breaking height. This is borrowed from the modelled Monte Clérigo result (Loureiro 2012; same ~305° facing, 10-30 km further north); nobody has published it for this beach. Mean breaking Hs, not set waves: sets run roughly 1.3x that. The north third should sit a little lower because its window closes at ~324°.",
+  "works_face_m": [
+   0.6,
+   3.0
+  ],
+  "closeout_face_m": 3.0,
+  "swell_trigger": {
+   "min": "0.6 m open ocean, 9 s+, SW-NNW (surf-cams)",
+   "too_big": "~3 m open ocean, or earlier for most: a Sagres coach puts the limit for ordinary surfers at 1.8-2 m or 800 kJ on surf-forecast"
+  },
+  "tide_best": [
+   "mid",
+   "high"
+  ],
+  "tide_note": "Mid on the push is the safest call. High can fatten. Low is fast and dumpy, and the beach can run out of water (surfnomade, Karma).",
+  "tide_window": "Mid to high (surfnomade, Surf Atlas); no source gives hours. Low with ~3 ft swell: two set peaks still work (Wannasurf).",
+  "offshore_wind_deg": [
+   56,
+   146
+  ],
+  "wind_shelter": "Partial N shelter from ~35-50 m cliffs, best at the north end and gone by the south end. Partial S shelter at the south end. Open to W-NW.",
+  "wind_detail": {
+   "N": "ok: cross, partly sheltered in the north third; choppy further south",
+   "NE": "clean: cross-offshore",
+   "E": "clean: offshore",
+   "SE": "clean: offshore",
+   "S": "ok: cross, better under the south cliff",
+   "SW": "bad: cross-onshore",
+   "W": "bad: onshore",
+   "NW": "ok when moderate at the north end, otherwise bad"
+  },
+  "peaks": [
+   {
+    "name": "Car-park peak",
+    "where": "in front of the main car park",
+    "direction": "left over a submerged rock",
+    "suits": "intermediates",
+    "note": "Low tide, ~3 ft swell (Wannasurf)"
+   },
+   {
+    "name": "Middle",
+    "where": "centre of the beach",
+    "direction": "A-frames",
+    "suits": "improvers to advanced",
+    "note": "Main rip runs out here (Soul & Surf)"
+   },
+   {
+    "name": "North end",
+    "where": "under the north headland",
+    "direction": "longer right",
+    "suits": "intermediate; the pick in N wind",
+    "note": "The headland \"right point\" is a rarity: Soul & Surf never saw it work"
+   },
+   {
+    "name": "South end by the rocks",
+    "where": "~10 min walk",
+    "direction": "left and right, hollower",
+    "suits": "advanced",
+    "note": "Punchier, fewer people"
+   }
+  ],
+  "sandbank_note": "Bars decide everything and move often. No survey of this beach exists that I could find. Aljezur municipality lost much sand in early 2026 and left recovery to nature.",
+  "levels": {
+   "beginner": "Up to ~1.2 m swell, mid tide, inside reforms. The most forgiving open west beach.",
+   "advanced": "1.2-2.2 m swell, mid to high.",
+   "expert": "2-3 m clean days."
+  },
+  "hazards": "Hidden rocks, rip in the middle, crowds.",
+  "crowd": "Busy with schools in summer, quiet in winter mornings.",
+  "access": "Paved to large earth car parks right above the sand; ~3-5 min down walkways. Reached from the south at Carrapateira, so the ER268 km 10 landslip (further north, towards Bordeira village) should not affect you coming from Sagres.",
+  "drive_min_from_sagres": 29,
+  "warning_signs": "Outer sets closing across the bay: south coast. Too low on water with waves dumping on sand: Bordeira, 5 min away. Whitecaps from the NW: Arrifana, or Beliche on the way home.",
+  "check_from": "The car park itself; viewpoint on the north headland 37.1731,-8.9082. MEO Beachcam has a cam (praia-do-amado, not \"portimao-praia-do-amado\", which is another beach).",
+  "local_tips": "Named with Arrifana as the pick for moderate NW wind and 1.5-2 m swell. Local guide Surf Guide Algarve mostly waits for the smaller winter gaps before surfing here.",
+  "sources": [
+   "https://www.surfguidealgarve.com/surf-praia-de-amado-algarve/",
+   "https://www.surfguidealgarve.com/2022/03/09/west-coast-amado-surfing-in-winter-with-surf-guide-algarve/",
+   "https://en.wannasurf.com/spot/Europe/Portugal/Algarve/praia_do_amado",
+   "https://www.surf-forecast.com/breaks/Praiado-Amado",
+   "https://surf-cams.com/spot/amado",
+   "https://thesurfatlas.com/surfing-portugal/praia-do-amado/",
+   "https://surfrental-aljezur.com/blog/amado-surf-guide",
+   "https://surfrental-aljezur.com/blog/carrapateira-surf-guide",
+   "https://www.soulandsurf.com/wp-content/uploads/2021/08/SS-Algarve-Surf-Guide.pdf",
+   "https://www.surfnomade.de/algarve-surfen/",
+   "https://waveswizard.com/how-to-read-the-surf-forecast-in-sagres-portugal/",
+   "https://www.karmasurfretreat.com/surfing/surfspots-algarve/",
+   "https://www.algarve-surfcamp.com/surfing-algarve",
+   "https://api.visitalgarve.pt/uploads/1/1/BROCHURASTEMATICAS/PRAIAin.pdf",
+   "https://www.barlavento.pt/aljezur-suspende-licencas-surf-falta-areia-praias/",
+   "https://beachcam.meo.pt/livecams/",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "high",
+  "disagreements": [
+   "Tide: Surf Guide, Wannasurf and surf-forecast say any tide; Karma, surfnomade and Surf Atlas say avoid low. I side with mid-high.",
+   "South end: Surf Rental says it is smaller and used for beginners; Wannasurf and Surf Atlas say punchier. Its swell window (to 342°) is wider than the north end, so smaller is unlikely.",
+   "Shelter: Surf Rental says none, five others say some from N. Terrain supports \"some, at the north end\".",
+   "Wannasurf lists S as the good swell; looks like an entry error."
+  ],
+  "estimated_fields": [
+   "levels",
+   "closeout_face_m",
+   "warning_signs"
+  ]
+ },
+ {
+  "id": "murracao",
+  "name": "Praia da Murração",
+  "lat": 37.155,
+  "lon": -8.9117,
+  "parking_lat": 37.15481,
+  "parking_lon": -8.90798,
+  "facing_deg": 277,
+  "bottom": "Sand with fallen rock",
+  "wave_type": "Small cove beach break",
+  "best_swell_dir_deg": [
+   270,
+   315
+  ],
+  "swell_window_deg": [
+   218,
+   352
+  ],
+  "size_note": "No size range published anywhere I could read.",
+  "size_transfer": null,
+  "works_face_m": null,
+  "closeout_face_m": null,
+  "swell_trigger": null,
+  "tide_best": [],
+  "tide_note": "Unknown for surf. Beach gets narrow at high tide.",
+  "tide_window": null,
+  "offshore_wind_deg": [
+   52,
+   142
+  ],
+  "wind_shelter": "Cliffs to NE, SE and S; open to N-W.",
+  "wind_detail": {
+   "N": "ok when light: cross, unsheltered",
+   "NE": "clean: cross-offshore, sheltered",
+   "E": "clean: offshore",
+   "SE": "clean: offshore, sheltered",
+   "S": "ok: cross, sheltered",
+   "SW": "bad: cross-onshore",
+   "W": "bad: onshore",
+   "NW": "bad: onshore"
+  },
+  "peaks": [],
+  "sandbank_note": null,
+  "levels": {
+   "beginner": "No.",
+   "advanced": "Only as an exploration on a small clean day, with company.",
+   "expert": "Same."
+  },
+  "hazards": "Remote, no lifeguard, rocks, rockfall.",
+  "crowd": "Surfers rarely seen (Algarve Portugal Tourism).",
+  "access": "Unsigned dirt track from the N268, ~4.5-6 km, potholes near the end; 4x4 recommended by the official guide. Avoid after rain.",
+  "drive_min_from_sagres": 34,
+  "warning_signs": "Nothing published. If Amado is good, there is no reason to drive on.",
+  "check_from": "Car park directly behind the beach.",
+  "local_tips": "Surfline lists it as a spot, but no guide describes the wave.",
+  "sources": [
+   "https://api.visitalgarve.pt/uploads/1/1/BROCHURASTEMATICAS/PRAIAin.pdf",
+   "https://postal.pt/nacional/nao-conhece-esta-praia-do-algarve-saiba-porque/",
+   "https://www.algarveportugaltourism.com/costa-vicentina/praia-da-murracao.html",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "low",
+  "disagreements": [
+   "Surf use: Surfline lists it, a regional tourist guide says surfers are rare."
+  ],
+  "estimated_fields": [
+   "best_swell_dir_deg",
+   "wind_detail",
+   "levels"
+  ]
+ },
+ {
+  "id": "mirouco",
+  "name": "Praia do Mirouço",
+  "lat": 37.1368,
+  "lon": -8.9222,
+  "parking_lat": 37.1361,
+  "parking_lon": -8.9162,
+  "facing_deg": 294,
+  "bottom": "Sand and rock",
+  "wave_type": "Remote cove beach break",
+  "best_swell_dir_deg": [
+   270,
+   320
+  ],
+  "swell_window_deg": [
+   214,
+   360
+  ],
+  "size_note": "No size range published.",
+  "size_transfer": null,
+  "works_face_m": null,
+  "closeout_face_m": null,
+  "swell_trigger": null,
+  "tide_best": [],
+  "tide_note": "Unknown for surf. Sand shrinks a lot at high tide; time the way back.",
+  "tide_window": null,
+  "offshore_wind_deg": [
+   69,
+   159
+  ],
+  "wind_shelter": "~100 m cliffs to E, SE and S; open to N-W.",
+  "wind_detail": {
+   "N": "bad: cross-onshore",
+   "NE": "ok to clean: cross-offshore, sheltered",
+   "E": "clean: offshore, very sheltered",
+   "SE": "clean: offshore, very sheltered",
+   "S": "ok to clean: cross-offshore, sheltered",
+   "SW": "bad: cross-onshore",
+   "W": "bad: onshore",
+   "NW": "bad: onshore"
+  },
+  "peaks": [],
+  "sandbank_note": null,
+  "levels": {
+   "beginner": "No.",
+   "advanced": "No.",
+   "expert": "Only with someone who knows path and tides."
+  },
+  "hazards": "Difficult cliff path, sand shrinks sharply at high tide, remote.",
+  "crowd": "Empty.",
+  "access": "Dirt track from the N268 (~3.5 km), then a steep, difficult cliff trail. Not after rain.",
+  "drive_min_from_sagres": 41,
+  "warning_signs": null,
+  "check_from": null,
+  "local_tips": "Real beach, thin surf evidence. Leave it out of recommendations unless you scout it yourselves.",
+  "sources": [
+   "https://www.verplayas.com/?p=23547",
+   "https://www.playocean.net/en/portugal/vila-do-bispo/beaches/praia-do-mirouco-beach",
+   "https://www.guiadacidade.pt/en/poi-praia-do-mirouco-14859",
+   "https://sandee.com/portugal/faro/raposeira/mirouco-beach",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "low",
+  "disagreements": [
+   "One directory says perfect for surf, another says not good for surfing. Neither shows evidence.",
+   "OpenStreetMap uses the name for two coves ~1 km apart; coordinates are the southern, larger one."
+  ],
+  "estimated_fields": [
+   "best_swell_dir_deg",
+   "wind_detail",
+   "drive_min_from_sagres (to the track end)"
+  ]
+ },
+ {
+  "id": "barriga",
+  "name": "Praia da Barriga",
+  "lat": 37.1194,
+  "lon": -8.9332,
+  "parking_lat": 37.11869,
+  "parking_lon": -8.9291,
+  "facing_deg": 297,
+  "bottom": "Sand with rock formations at the tideline",
+  "wave_type": "Exposed beach break, northern continuation of Cordoama",
+  "best_swell_dir_deg": [
+   270,
+   315
+  ],
+  "swell_window_deg": [
+   219,
+   360
+  ],
+  "size_note": "Nothing published for Barriga itself. Same sand strip, facing and swell window as Cordoama, so use Cordoama as proxy and correct it with your own diary.",
+  "size_transfer": "Use about 1.0-1.1x open-ocean Hs as mean breaking height. This is borrowed from the modelled Monte Clérigo result (Loureiro 2012; same ~305° facing, 10-30 km further north); nobody has published it for this beach. Mean breaking Hs, not set waves: sets run roughly 1.3x that.",
+  "works_face_m": null,
+  "closeout_face_m": null,
+  "swell_trigger": null,
+  "tide_best": [],
+  "tide_note": "No surf source; beach is narrow at high tide.",
+  "tide_window": null,
+  "offshore_wind_deg": [
+   72,
+   162
+  ],
+  "wind_shelter": "Tall cliffs to E-SE; open to N-W.",
+  "wind_detail": {
+   "N": "bad when over ~15 km/h: cross-onshore",
+   "NE": "ok: cross",
+   "E": "clean: offshore",
+   "SE": "clean: offshore, sheltered",
+   "S": "ok to clean: cross-offshore",
+   "SW": "ok only when light: cross-onshore",
+   "W": "bad: onshore",
+   "NW": "bad: onshore"
+  },
+  "peaks": [],
+  "sandbank_note": "No information. Joined to Cordoama and Castelejo by sand at low tide.",
+  "levels": {
+   "beginner": "No (alone, rocks).",
+   "advanced": "Same days as Cordoama when you want space.",
+   "expert": "Same."
+  },
+  "hazards": "Rocks, rips, nobody around, narrow at high tide.",
+  "crowd": "Very quiet.",
+  "access": "Asphalt towards Cordoama, then ~3-4 km gravel track. Or walk ~1 km north along the sand from Cordoama at low tide.",
+  "drive_min_from_sagres": 43,
+  "warning_signs": "If Cordoama is closing out, Barriga will be too.",
+  "check_from": "Miradouro Praia da Barriga, 37.1200,-8.9263.",
+  "local_tips": "Easiest use: walk up from Cordoama at low tide to escape the crowd.",
+  "sources": [
+   "https://api.visitalgarve.pt/uploads/1/1/BROCHURASTEMATICAS/PRAIAin.pdf",
+   "https://algarvefun.com/best-beaches-in-sagres-and-the-western-algarve/",
+   "https://surf-cams.com/spot/cordoama",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "low",
+  "disagreements": [
+   "Access: one travel guide says no road; official guide and map show a drivable track."
+  ],
+  "estimated_fields": [
+   "best_swell_dir_deg",
+   "wind_detail",
+   "levels",
+   "warning_signs"
+  ]
+ },
+ {
+  "id": "cordoama",
+  "name": "Praia da Cordoama",
+  "lat": 37.1105,
+  "lon": -8.94,
+  "parking_lat": 37.10876,
+  "parking_lon": -8.93567,
+  "facing_deg": 303,
+  "bottom": "Sand in the centre, hidden rock towards both ends",
+  "wave_type": "Long exposed beach break, inner and outer bars",
+  "best_swell_dir_deg": [
+   270,
+   315
+  ],
+  "swell_window_deg": [
+   222,
+   360
+  ],
+  "size_note": "Surf Guide Algarve (wave height): holds ~8 ft, experts only by then. Pure Surfcamps ideal 3-6 ft. OPEN-OCEAN: starts 0.8 m, best 1-2 m, holds 3 m (surf-cams); 1.8-2 m or 800 kJ is the limit for most (Sagres coach).",
+  "size_transfer": "Use about 1.0-1.1x open-ocean Hs as mean breaking height. This is borrowed from the modelled Monte Clérigo result (Loureiro 2012; same ~305° facing, 10-30 km further north); nobody has published it for this beach. Mean breaking Hs, not set waves: sets run roughly 1.3x that.",
+  "works_face_m": [
+   0.5,
+   2.4
+  ],
+  "closeout_face_m": 2.5,
+  "swell_trigger": {
+   "min": "0.8 m open ocean, 9 s+, WSW-NNW (surf-cams)",
+   "too_big": "From ~2 m for most, ~3 m for everyone"
+  },
+  "tide_best": [
+   "mid"
+  ],
+  "tide_note": "Rising mid is the one window all sources accept. Low can be a heavy closeout with size; high goes fat.",
+  "tide_window": "Low to mid rising (FreeRide Sagres, who teach here daily) or mid to high rising (Wannasurf, Surf Atlas). No hours published.",
+  "offshore_wind_deg": [
+   78,
+   168
+  ],
+  "wind_shelter": "None from N-W. ~100 m cliffs shelter it from SE through S, so it stays clean in southerlies when other beaches do not.",
+  "wind_detail": {
+   "N": "bad when over ~15 km/h: cross-onshore",
+   "NE": "ok when light: cross-shore, not truly offshore",
+   "E": "clean: offshore",
+   "SE": "clean: offshore, sheltered",
+   "S": "clean to ok: cross-offshore under the cliffs",
+   "SW": "ok when light: cross",
+   "W": "bad: onshore",
+   "NW": "bad: onshore"
+  },
+  "peaks": [
+   {
+    "name": "Main peak",
+    "where": "in front of the beach access, small rock shelf",
+    "direction": "both",
+    "suits": "intermediates; beginners in the inside white water",
+    "note": "2-3 bars; gets the crowd"
+   },
+   {
+    "name": "South end",
+    "where": "towards Castelejo",
+    "direction": "cleaner rights",
+    "suits": "advanced",
+    "note": "Many hidden rocks in the line-up; learn them at low tide from the lookout"
+   },
+   {
+    "name": "North peaks",
+    "where": "towards Barriga",
+    "direction": "both",
+    "suits": "intermediate and up",
+    "note": "Fewer people the further you walk"
+   },
+   {
+    "name": "Outer bar",
+    "where": "outside, on bigger days",
+    "direction": "both",
+    "suits": "advanced to expert",
+    "note": "Inner/outer bar layout described in old and new sources"
+   }
+  ],
+  "sandbank_note": "Bars shift monthly and get rearranged by winter storms. No survey data and no report of the December 2026 state found.",
+  "levels": {
+   "beginner": "Below ~1 m swell, inside only, rising mid.",
+   "advanced": "1-2 m swell.",
+   "expert": "2-2.8 m, clean, outer bar."
+  },
+  "hazards": "Rips, hidden rocks including a \"shark-fin\" rock, low-tide closeouts, rockfall; beach gets narrow at high tide.",
+  "crowd": "Few on weekdays, busy at weekends; walk for a peak.",
+  "access": "Asphalt from Vila do Bispo all the way to the car park (older guides still say dirt). ~3 min walk.",
+  "drive_min_from_sagres": 18,
+  "warning_signs": "From the lookout: white water lined up beyond the outer bar means too big, go south coast. Waves unridden though pretty: rocks. N wind texture: Amado north end or Arrifana.",
+  "check_from": "Miradouro de Cordoama, 37.1056,-8.9386: Castelejo to the left, Cordoama to the right. MEO Beachcam live cam.",
+  "local_tips": "Local yardstick: what you see here tells you the state of the whole coast (surfcamps.de). Forecast wind can overstate; it is sometimes calm on the sand.",
+  "sources": [
+   "https://frsurf.com/blog/surfing-cordoama-beach-sagres",
+   "https://frsurf.com/blog/top-5-surf-beaches-near-sagres",
+   "https://frsurf.com/blog/sagres-west-coast-vs-south-coast-surf",
+   "https://www.surfguidealgarve.com/surf-praia-cordoama-algarve-vila-do-bispo/",
+   "https://www.visitsagres.com/surf",
+   "https://waveswizard.com/how-to-read-the-surf-forecast-in-sagres-portugal/",
+   "https://en.wannasurf.com/spot/Europe/Portugal/Algarve/cordoama",
+   "https://www.surf-forecast.com/breaks/Cordama",
+   "https://surf-cams.com/spot/cordoama",
+   "https://thesurfatlas.com/surfing-portugal/praia-da-cordoama/",
+   "https://www.soulandsurf.com/wp-content/uploads/2021/08/SS-Algarve-Surf-Guide.pdf",
+   "https://www.surfnomade.de/algarve-surfen/",
+   "https://www.surfcamps.de/der-algarve-surf-guide-alle-informationen-zum-surfen-in-der-algarve/",
+   "https://www.puresurfcamps.com/blog/22-surfspots-algarve-portugal-die-du-kennen-musst/",
+   "https://www.lemontreesurfhouse.com/algarves-surf-guide-the-truth-about-surfing-in-the-algarve/",
+   "https://api.visitalgarve.pt/uploads/1/1/BROCHURASTEMATICAS/PRAIAin.pdf",
+   "https://beachcam.meo.pt/livecams/",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "high",
+  "disagreements": [
+   "Tide: local school low-mid, databases mid-high, Soul & Surf all tides but closeouts at low. Rising mid is the overlap.",
+   "NE wind: FreeRide and Surf Atlas call it offshore; the beach faces 303°, so NE is cross-shore. Fine when light.",
+   "Size limit runs from 5 ft (Soul & Surf, for Castelejo) to 8 ft (Surf Guide). 2.5 m face is my middle."
+  ],
+  "estimated_fields": [
+   "closeout_face_m",
+   "levels",
+   "warning_signs"
+  ]
+ },
+ {
+  "id": "castelejo",
+  "name": "Praia do Castelejo",
+  "lat": 37.1003,
+  "lon": -8.9484,
+  "parking_lat": 37.09942,
+  "parking_lon": -8.9442,
+  "facing_deg": 305,
+  "bottom": "Sand over rock, reefs at both sides; pebbles cover it at times",
+  "wave_type": "Beach break with a central A-frame plus a left off the south rocks",
+  "best_swell_dir_deg": [
+   270,
+   315
+  ],
+  "swell_window_deg": [
+   229,
+   360
+  ],
+  "size_note": "Soul & Surf: best below 5 ft swell, hectic above. Surf Atlas 3-6 ft at 10-14 s. surfnomade: rideable waves to 2.5 m, bars fail beyond. Surf Guide: 8 ft, experts only. OPEN-OCEAN per surf-cams: starts 0.8 m, best 1-2 m, holds 3 m.",
+  "size_transfer": "Use about 1.0-1.1x open-ocean Hs as mean breaking height. This is borrowed from the modelled Monte Clérigo result (Loureiro 2012; same ~305° facing, 10-30 km further north); nobody has published it for this beach. Mean breaking Hs, not set waves: sets run roughly 1.3x that. Three guides say slightly smaller than Cordoama; no numbers.",
+  "works_face_m": [
+   0.5,
+   2.3
+  ],
+  "closeout_face_m": 2.5,
+  "swell_trigger": {
+   "min": "0.8 m open ocean, 9 s+, WSW-NNW (surf-cams)",
+   "too_big": "~2 m for most, bars give up at ~2.5 m wave height (surfnomade)"
+  },
+  "tide_best": [
+   "mid",
+   "high"
+  ],
+  "tide_note": "Mid to high is mellower and clears the rocks; low is hollow, fast and prone to close out.",
+  "tide_window": "Mid to high (Wannasurf, Surf Atlas, surfnomade); no hours published.",
+  "offshore_wind_deg": [
+   80,
+   170
+  ],
+  "wind_shelter": "Cliffs (Torre de Aspa, 150 m+) shelter it from S and SE. North is open; the rock point gives only a small lee close in.",
+  "wind_detail": {
+   "N": "bad when over ~15 km/h: cross-onshore; a little less so close in at higher tide",
+   "NE": "ok when light: cross-shore",
+   "E": "clean: offshore",
+   "SE": "clean: offshore, sheltered",
+   "S": "clean to ok: cross-offshore, sheltered",
+   "SW": "ok: cross, partly blocked",
+   "W": "bad: onshore",
+   "NW": "bad: onshore"
+  },
+  "peaks": [
+   {
+    "name": "Central A-frame",
+    "where": "in front of the car park, between the rocks",
+    "direction": "both",
+    "suits": "intermediate; beginners when tiny",
+    "note": "Main take-off, tight pack"
+   },
+   {
+    "name": "South-end left",
+    "where": "off the rocks on the left facing the sea",
+    "direction": "left",
+    "suits": "advanced",
+    "note": "Shallow; current by the rocks. Channel left of the big rock makes an easy paddle-out (surfnomade)"
+   },
+   {
+    "name": "North side",
+    "where": "towards Pedra da Laje and Cordoama",
+    "direction": "both",
+    "suits": "those who know the rocks",
+    "note": "Many hidden rocks"
+   }
+  ],
+  "sandbank_note": "Bars sit between fixed rock, so peaks return to similar places. Pebbles sometimes cover the sand (official guide). No December 2026 information found.",
+  "levels": {
+   "beginner": "Below ~0.8 m swell at mid to high only.",
+   "advanced": "1-1.8 m swell, mid to high.",
+   "expert": "1.8-2.5 m clean, south left."
+  },
+  "hazards": "Rocks, strong current near them, bodyboard crew guarding the best bank, narrow at high tide.",
+  "crowd": "Tight take-off; strong local bodyboarders. Wait your turn.",
+  "access": "Asphalt, winding. Small car park at the beach, more on earth ~150 m back. ~2-3 min walk.",
+  "drive_min_from_sagres": 16,
+  "warning_signs": "Dry rocks in the take-off: wait for mid. Straight closeouts between the rocks: Cordoama for a longer bar, or south coast if both are maxed.",
+  "check_from": "Miradouro de Cordoama (37.1056,-8.9386) for both beaches; Miradouro da Grota (37.0963,-8.9517) above the south end.",
+  "local_tips": "Holds up in southerlies (Sagres coach), which is when the south coast is ruined.",
+  "sources": [
+   "https://www.surfguidealgarve.com/surf-praia-castelejo-algarve-vila-do-bispo/",
+   "https://www.visitsagres.com/surf",
+   "https://waveswizard.com/how-to-read-the-surf-forecast-in-sagres-portugal/",
+   "https://frsurf.com/blog/top-5-surf-beaches-near-sagres",
+   "https://en.wannasurf.com/spot/Europe/Portugal/Algarve/castelejo",
+   "https://www.surf-forecast.com/breaks/Castelejo",
+   "https://surf-cams.com/spot/castelejo",
+   "https://thesurfatlas.com/surfing-portugal/castelejo-beach/",
+   "https://www.soulandsurf.com/wp-content/uploads/2021/08/SS-Algarve-Surf-Guide.pdf",
+   "https://www.surfnomade.de/algarve-surfen/",
+   "https://www.karmasurfretreat.com/surfing/surfspots-algarve/",
+   "https://surfrental-aljezur.com/blog/castelejo-surf-guide",
+   "https://api.visitalgarve.pt/uploads/1/1/BROCHURASTEMATICAS/PRAIAin.pdf",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "high",
+  "disagreements": [
+   "N-wind shelter: Karma, Surf Atlas and Surf Rental say some; Surf Guide says little; terrain shows none in the line-up. Low trust in \"sheltered\".",
+   "Size against Cordoama: three guides smaller, FreeRide bigger (and places it north of Cordoama, which is wrong). Smaller believed.",
+   "Pure Surfcamps says W wind is best: wrong for a beach facing 305°."
+  ],
+  "estimated_fields": [
+   "closeout_face_m",
+   "levels",
+   "warning_signs"
+  ]
+ },
+ {
+  "id": "ponta-ruiva",
+  "name": "Ponta Ruiva",
+  "lat": 37.07,
+  "lon": -8.9658,
+  "parking_lat": 37.06705,
+  "parking_lon": -8.9636,
+  "facing_deg": 324,
+  "bottom": "Flat rock and boulders at the point, sand in the middle",
+  "wave_type": "Left point plus beach peaks and a right off the north rocks",
+  "best_swell_dir_deg": [
+   280,
+   330
+  ],
+  "swell_window_deg": [
+   243,
+   360
+  ],
+  "size_note": "National longboard association: the left works from 0.5 m to a solid 2 m (wave height). Wannasurf: starts 1-1.5 m, holds 3 m+. A 2021 local review: the left needs big NW/W swell, middle peaks work small, right gets heavy above 1.8 m. OPEN-OCEAN per surf-cams: starts 1 m, best 1.5-3 m, holds 4 m.",
+  "size_transfer": "Use about 1.0-1.1x open-ocean Hs as mean breaking height. This is borrowed from the modelled Monte Clérigo result (Loureiro 2012; same ~305° facing, 10-30 km further north); nobody has published it for this beach. Mean breaking Hs, not set waves: sets run roughly 1.3x that.",
+  "works_face_m": [
+   0.6,
+   2.5
+  ],
+  "closeout_face_m": null,
+  "swell_trigger": {
+   "min": "Middle peaks ~0.8-1 m; the point ~1.5 m NW/W, 10 s+",
+   "too_big": "Not found; holds 3 m+ (Wannasurf)"
+  },
+  "tide_best": [
+   "mid",
+   "high"
+  ],
+  "tide_note": "Left point mid to high; low is rocky. Middle peaks run faster on lower tide.",
+  "tide_window": "Mid to high for the point (Soul & Surf, Surf Atlas); no hours published.",
+  "offshore_wind_deg": [
+   95,
+   190
+  ],
+  "wind_shelter": "Cliffs shelter it from E through S; the point blocks some SW. Fully open to N and NW.",
+  "wind_detail": {
+   "N": "bad: onshore",
+   "NE": "ok when light: cross, some cliff shelter",
+   "E": "clean: cross-offshore, sheltered",
+   "SE": "clean: offshore, sheltered",
+   "S": "clean: offshore, sheltered",
+   "SW": "ok: cross, partly blocked by the point",
+   "W": "bad: cross-onshore",
+   "NW": "bad: straight onshore"
+  },
+  "peaks": [
+   {
+    "name": "The left point",
+    "where": "south end, off the red rock",
+    "direction": "left, 100-250 m, often fat",
+    "suits": "longboarders and intermediates at 1-1.5 m, advanced with size",
+    "note": "Channel beside it; strong water movement when big"
+   },
+   {
+    "name": "Middle A-frames",
+    "where": "centre, sand",
+    "direction": "both",
+    "suits": "intermediate; beginners only when tiny",
+    "note": "Works on small swell"
+   },
+   {
+    "name": "North right",
+    "where": "by the rocks at the far right",
+    "direction": "right, fast and heavy",
+    "suits": "advanced shortboarders",
+    "note": "Heavy above ~1.8 m"
+   }
+  ],
+  "sandbank_note": "Point is rock, so it survives storms better than the beach breaks. No information on the middle bars this winter.",
+  "levels": {
+   "beginner": "No in winter: access, remoteness, rocks.",
+   "advanced": "1.2-2 m swell, SE-S wind, mid to high. A longer, slower wave than the beach breaks.",
+   "expert": "2-3 m on the point or the right."
+  },
+  "hazards": "Rocks, strong rips along the point, no phone signal, remote.",
+  "crowd": "Few, but it fills when the point turns on; some localism reported.",
+  "access": "~5 km dirt track from Sagres or Vila do Bispo, badly rutted and worse each year; last descent needs a 4x4 per the official guide. Do not take a normal rental, above all after rain. Park at the top and walk down.",
+  "drive_min_from_sagres": 21,
+  "warning_signs": "Look from the top before going down: no line running off the red rock means only the middle works. NW wind: turn round, go Beliche or Tonel.",
+  "check_from": "Miradouro da Ponta Ruiva, 37.0711,-8.9600, before you commit to the descent.",
+  "local_tips": "Best use in this trip: southerly or SE wind with mid-size NW swell. Venue of the 2024 and 2025 national longboard events.",
+  "sources": [
+   "https://surftotal.com/entrevistas/exclusivas/item/24788-o-longboard-nacional-esta-num-bom-caminho-associacao-de-longboard-portuguesa-faz-balanco-da-1-a-etapa-do-longboard-tour-portugal",
+   "https://www.surf-forecast.com/breaks/Ponta-Ruiva/reviews",
+   "https://www.surf-forecast.com/breaks/Ponta-Ruiva",
+   "https://en.wannasurf.com/spot/Europe/Portugal/Algarve/ponta_ruiva",
+   "https://www.soulandsurf.com/wp-content/uploads/2021/08/SS-Algarve-Surf-Guide.pdf",
+   "https://thesurfatlas.com/surfing-portugal/ponta-ruiva/",
+   "https://www.visitsagres.com/surf",
+   "https://surf-cams.com/spot/ponta-ruiva",
+   "https://www.puresurfcamps.com/blog/22-surfspots-algarve-portugal-die-du-kennen-musst/",
+   "https://www.algarve-surfcamp.com/surfing-algarve",
+   "https://api.visitalgarve.pt/uploads/1/1/BROCHURASTEMATICAS/PRAIAin.pdf",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "medium",
+  "disagreements": [
+   "Threshold of the left: 0.5 m (longboard association) against \"needs big swell\" (local review, Surf Atlas). Likely both true: longboard peelers small, proper wall only with size.",
+   "Wind: Visit Sagres says a cliff shelters it from NW and that NW swell arrives smaller. The bay faces 324° and is open to both; not believed.",
+   "North right: Surf Atlas ties it to summer SW swell, Soul & Surf and the local review to the winter half. The latter two believed."
+  ],
+  "estimated_fields": [
+   "works_face_m",
+   "swell_trigger",
+   "levels",
+   "warning_signs"
+  ]
+ },
+ {
+  "id": "telheiro",
+  "name": "Praia do Telheiro",
+  "lat": 37.045,
+  "lon": -8.9816,
+  "parking_lat": 37.04674,
+  "parking_lon": -8.9765,
+  "facing_deg": 258,
+  "bottom": "Sand with some submerged rock",
+  "wave_type": "Exposed beach break, mostly lefts",
+  "best_swell_dir_deg": [
+   265,
+   315
+  ],
+  "swell_window_deg": [
+   213,
+   333
+  ],
+  "size_note": "No size range found. Sources only agree that it is powerful.",
+  "size_transfer": null,
+  "works_face_m": null,
+  "closeout_face_m": null,
+  "swell_trigger": null,
+  "tide_best": [
+   "mid"
+  ],
+  "tide_note": "One guide: rising tide, high can close out (seen through a search summary). Another: mid tide.",
+  "tide_window": null,
+  "offshore_wind_deg": [
+   33,
+   123
+  ],
+  "wind_shelter": "Relatively sheltered from N by the headland (official guide; terrain agrees: ~40 m cliff ~450 m upwind).",
+  "wind_detail": {
+   "N": "ok: cross, partly sheltered",
+   "NE": "clean: offshore, sheltered",
+   "E": "clean: offshore",
+   "SE": "clean to ok: cross-offshore, sheltered",
+   "S": "ok to bad: cross, little shelter",
+   "SW": "bad: onshore",
+   "W": "bad: onshore",
+   "NW": "bad: cross-onshore"
+  },
+  "peaks": [
+   {
+    "name": "Beach peaks",
+    "where": "along ~300 m of sand",
+    "direction": "mostly left, some right",
+    "suits": "advanced to expert",
+    "note": "No finer detail published"
+   }
+  ],
+  "sandbank_note": "None found.",
+  "levels": {
+   "beginner": "No.",
+   "advanced": "Small clean days, never alone.",
+   "expert": "W-NW swell with E/SE wind, mid rising."
+  },
+  "hazards": "Strong currents, submerged rocks, remote, steep path with a board.",
+  "crowd": "Nearly always empty.",
+  "access": "Asphalt past Beliche towards Torre de Aspa, then ~1 km dirt track; steep trail down the cliff, 10-20 min with a board. Slippery when wet.",
+  "drive_min_from_sagres": 13,
+  "warning_signs": "Water moving hard across the bay or no dry sand: Beliche or Tonel instead.",
+  "check_from": "Clifftop viewpoint 37.0463,-8.9784.",
+  "local_tips": "Faces ~45° further south than Cordoama, so with light N-NE wind it can be cleaner than the rest of this coast. Worth scouting on foot and logging.",
+  "sources": [
+   "https://api.visitalgarve.pt/uploads/1/1/BROCHURASTEMATICAS/PRAIAin.pdf",
+   "https://surftrips.co/portugal/algarve-portugal",
+   "https://www.lineup-experience.com/surf-spots/portugal/algarve/praia-do-telheiro (search summary only)",
+   "https://algarvenewsletter.pt/beaches/praia-do-telheiro",
+   "https://sophiessuitcase.com/surfing-in-sagres/",
+   "https://surfsphere.com/surf-spot/praia-do-telheiro-sagres/",
+   "https://www.openstreetmap.org (coastline, parking, viewpoints via Overpass, 28 Dec 2026)"
+  ],
+  "confidence": "low",
+  "disagreements": [
+   "surftrips.co places it between Carrapateira and Arrifana; it is ~2.5 km north of Cabo de São Vicente."
+  ],
+  "estimated_fields": [
+   "best_swell_dir_deg",
+   "wind_detail",
+   "levels",
+   "warning_signs"
+  ]
+ }
+]

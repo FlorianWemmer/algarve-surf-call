@@ -1,0 +1,438 @@
+{
+ "arrifana": [
+  {
+   "place": "Arrifana",
+   "label": "Beach",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1561305034/live",
+   "page": "https://www.windy.com/webcams/1561305034",
+   "live": false,
+   "refresh": 10,
+   "shows": "The whole bay, looking south",
+   "video": "https://beachcam.meo.pt/livecams/arrifana/",
+   "nearby": false
+  },
+  {
+   "place": "Monte Clérigo",
+   "label": "Monte Clérigo",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1742818233/live",
+   "page": "https://www.windy.com/webcams/1742818233",
+   "live": false,
+   "refresh": 10,
+   "shows": "5 km north of Arrifana, more open to the swell",
+   "video": "https://beachcam.meo.pt/livecams/monte-clerigo/",
+   "nearby": true
+  }
+ ],
+ "arrifana-point": [
+  {
+   "place": "Arrifana",
+   "label": "Arrifana",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1561305034/live",
+   "page": "https://www.windy.com/webcams/1561305034",
+   "live": false,
+   "refresh": 10,
+   "shows": "The whole bay, looking south",
+   "video": "https://beachcam.meo.pt/livecams/arrifana/",
+   "nearby": true
+  },
+  {
+   "place": "Monte Clérigo",
+   "label": "Monte Clérigo",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1742818233/live",
+   "page": "https://www.windy.com/webcams/1742818233",
+   "live": false,
+   "refresh": 10,
+   "shows": "5 km north of Arrifana, more open to the swell",
+   "video": "https://beachcam.meo.pt/livecams/monte-clerigo/",
+   "nearby": true
+  }
+ ],
+ "vale-figueira": [
+  {
+   "place": "Arrifana",
+   "label": "Arrifana",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1561305034/live",
+   "page": "https://www.windy.com/webcams/1561305034",
+   "live": false,
+   "refresh": 10,
+   "shows": "The whole bay, looking south",
+   "video": "https://beachcam.meo.pt/livecams/arrifana/",
+   "nearby": true
+  }
+ ],
+ "bordeira": [
+  {
+   "place": "Amado",
+   "label": "Amado",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1752839349/live",
+   "page": "https://www.windy.com/webcams/1752839349",
+   "live": false,
+   "refresh": 10,
+   "shows": "Lines of surf, looking out to sea",
+   "video": "https://beachcam.meo.pt/livecams/praia-do-amado/",
+   "nearby": true
+  }
+ ],
+ "carrapateira-left": [
+  {
+   "place": "Amado",
+   "label": "Amado",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1752839349/live",
+   "page": "https://www.windy.com/webcams/1752839349",
+   "live": false,
+   "refresh": 10,
+   "shows": "Lines of surf, looking out to sea",
+   "video": "https://beachcam.meo.pt/livecams/praia-do-amado/",
+   "nearby": true
+  }
+ ],
+ "amado": [
+  {
+   "place": "Amado",
+   "label": "Beach",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1752839349/live",
+   "page": "https://www.windy.com/webcams/1752839349",
+   "live": false,
+   "refresh": 10,
+   "shows": "Lines of surf, looking out to sea",
+   "video": "https://beachcam.meo.pt/livecams/praia-do-amado/",
+   "nearby": false
+  }
+ ],
+ "cordoama": [
+  {
+   "place": "Amado",
+   "label": "Amado",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1752839349/live",
+   "page": "https://www.windy.com/webcams/1752839349",
+   "live": false,
+   "refresh": 10,
+   "shows": "Lines of surf, looking out to sea",
+   "video": "https://beachcam.meo.pt/livecams/praia-do-amado/",
+   "nearby": true
+  }
+ ],
+ "castelejo": [
+  {
+   "place": "Amado",
+   "label": "Amado",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1752839349/live",
+   "page": "https://www.windy.com/webcams/1752839349",
+   "live": false,
+   "refresh": 10,
+   "shows": "Lines of surf, looking out to sea",
+   "video": "https://beachcam.meo.pt/livecams/praia-do-amado/",
+   "nearby": true
+  }
+ ],
+ "ponta-ruiva": [
+  {
+   "place": "Amado",
+   "label": "Amado",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1752839349/live",
+   "page": "https://www.windy.com/webcams/1752839349",
+   "live": false,
+   "refresh": 10,
+   "shows": "Lines of surf, looking out to sea",
+   "video": "https://beachcam.meo.pt/livecams/praia-do-amado/",
+   "nearby": true
+  }
+ ],
+ "telheiro": [
+  {
+   "place": "Sagres headland",
+   "label": "Headland",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1753099420/live",
+   "page": "https://www.windy.com/webcams/1753099420",
+   "live": false,
+   "refresh": 10,
+   "shows": "Turns by itself: Beliche cliffs, the cape, sometimes Mareta",
+   "video": "https://beachcam.meo.pt/livecams/sagres/",
+   "nearby": true
+  }
+ ],
+ "beliche": [
+  {
+   "place": "Sagres headland",
+   "label": "Headland",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1753099420/live",
+   "page": "https://www.windy.com/webcams/1753099420",
+   "live": false,
+   "refresh": 10,
+   "shows": "Turns by itself: Beliche cliffs, the cape, sometimes Mareta",
+   "video": "https://beachcam.meo.pt/livecams/sagres/",
+   "nearby": false
+  },
+  {
+   "place": "Mareta",
+   "label": "Mareta",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1753272739/live",
+   "page": "https://www.windy.com/webcams/1753272739",
+   "live": false,
+   "refresh": 10,
+   "shows": "The whole bay from the promenade",
+   "video": "https://www.sagresholidays.com/pt/webcam",
+   "nearby": true
+  }
+ ],
+ "tonel": [
+  {
+   "place": "Sagres headland",
+   "label": "Headland",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1753099420/live",
+   "page": "https://www.windy.com/webcams/1753099420",
+   "live": false,
+   "refresh": 10,
+   "shows": "Turns by itself: Beliche cliffs, the cape, sometimes Mareta",
+   "video": "https://beachcam.meo.pt/livecams/sagres/",
+   "nearby": true
+  },
+  {
+   "place": "Mareta",
+   "label": "Mareta",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1753272739/live",
+   "page": "https://www.windy.com/webcams/1753272739",
+   "live": false,
+   "refresh": 10,
+   "shows": "The whole bay from the promenade",
+   "video": "https://www.sagresholidays.com/pt/webcam",
+   "nearby": true
+  }
+ ],
+ "mareta": [
+  {
+   "place": "Mareta",
+   "label": "Beach",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1753272739/live",
+   "page": "https://www.windy.com/webcams/1753272739",
+   "live": false,
+   "refresh": 10,
+   "shows": "The whole bay from the promenade",
+   "video": "https://www.sagresholidays.com/pt/webcam",
+   "nearby": false
+  },
+  {
+   "place": "Sagres headland",
+   "label": "Headland",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1753099420/live",
+   "page": "https://www.windy.com/webcams/1753099420",
+   "live": false,
+   "refresh": 10,
+   "shows": "Turns by itself: Beliche cliffs, the cape, sometimes Mareta",
+   "video": "https://beachcam.meo.pt/livecams/sagres/",
+   "nearby": false
+  }
+ ],
+ "martinhal": [
+  {
+   "place": "Martinhal",
+   "label": "Beach",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1383823816/live",
+   "page": "https://www.windy.com/webcams/1383823816",
+   "live": false,
+   "refresh": 10,
+   "shows": "From the resort towards Baleeira harbour",
+   "video": null,
+   "nearby": false
+  }
+ ],
+ "barranco": [
+  {
+   "place": "Martinhal",
+   "label": "Martinhal",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1383823816/live",
+   "page": "https://www.windy.com/webcams/1383823816",
+   "live": false,
+   "refresh": 10,
+   "shows": "From the resort towards Baleeira harbour",
+   "video": null,
+   "nearby": true
+  }
+ ],
+ "ingrina": [
+  {
+   "place": "Martinhal",
+   "label": "Martinhal",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1383823816/live",
+   "page": "https://www.windy.com/webcams/1383823816",
+   "live": false,
+   "refresh": 10,
+   "shows": "From the resort towards Baleeira harbour",
+   "video": null,
+   "nearby": true
+  }
+ ],
+ "zavial-point": [
+  {
+   "place": "Martinhal",
+   "label": "Martinhal",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1383823816/live",
+   "page": "https://www.windy.com/webcams/1383823816",
+   "live": false,
+   "refresh": 10,
+   "shows": "From the resort towards Baleeira harbour",
+   "video": null,
+   "nearby": true
+  }
+ ],
+ "zavial-beach": [
+  {
+   "place": "Martinhal",
+   "label": "Martinhal",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1383823816/live",
+   "page": "https://www.windy.com/webcams/1383823816",
+   "live": false,
+   "refresh": 10,
+   "shows": "From the resort towards Baleeira harbour",
+   "video": null,
+   "nearby": true
+  }
+ ],
+ "salema": [
+  {
+   "place": "Luz",
+   "label": "Luz",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1424819327/live",
+   "page": "https://www.windy.com/webcams/1424819327",
+   "live": false,
+   "refresh": 10,
+   "shows": "Beach and open sea to the south",
+   "video": "https://beachcam.meo.pt/livecams/praia-da-luz/",
+   "nearby": true
+  }
+ ],
+ "cabanas-velhas": [
+  {
+   "place": "Luz",
+   "label": "Luz",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1424819327/live",
+   "page": "https://www.windy.com/webcams/1424819327",
+   "live": false,
+   "refresh": 10,
+   "shows": "Beach and open sea to the south",
+   "video": "https://beachcam.meo.pt/livecams/praia-da-luz/",
+   "nearby": true
+  }
+ ],
+ "burgau": [
+  {
+   "place": "Luz",
+   "label": "Luz",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1424819327/live",
+   "page": "https://www.windy.com/webcams/1424819327",
+   "live": false,
+   "refresh": 10,
+   "shows": "Beach and open sea to the south",
+   "video": "https://beachcam.meo.pt/livecams/praia-da-luz/",
+   "nearby": true
+  }
+ ],
+ "luz-beach": [
+  {
+   "place": "Luz",
+   "label": "Beach",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1424819327/live",
+   "page": "https://www.windy.com/webcams/1424819327",
+   "live": false,
+   "refresh": 10,
+   "shows": "Beach and open sea to the south",
+   "video": "https://beachcam.meo.pt/livecams/praia-da-luz/",
+   "nearby": false
+  }
+ ],
+ "porto-de-mos": [
+  {
+   "place": "Luz",
+   "label": "Luz",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1424819327/live",
+   "page": "https://www.windy.com/webcams/1424819327",
+   "live": false,
+   "refresh": 10,
+   "shows": "Beach and open sea to the south",
+   "video": "https://www.skylinewebcams.com/en/webcam/portugal/algarve/lagos/lagos-portugal.html",
+   "nearby": true
+  }
+ ],
+ "meia-praia": [
+  {
+   "place": "Meia Praia",
+   "label": "Beach",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1444849659/live",
+   "page": "https://www.windy.com/webcams/1444849659",
+   "live": false,
+   "refresh": 10,
+   "shows": "West end by the harbour wall",
+   "video": "https://beachcam.meo.pt/livecams/meia-praia/",
+   "nearby": false
+  }
+ ],
+ "vau": [
+  {
+   "place": "Praia da Rocha",
+   "label": "Praia da Rocha",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1570400523/live",
+   "page": "https://www.windy.com/webcams/1570400523",
+   "live": false,
+   "refresh": 10,
+   "shows": "The whole beach from above",
+   "video": "https://beachcam.meo.pt/livecams/praia-da-rocha/",
+   "nearby": true
+  }
+ ],
+ "praia-da-rocha": [
+  {
+   "place": "Praia da Rocha",
+   "label": "Live video",
+   "mode": "iframe",
+   "url": "https://www.youtube-nocookie.com/embed/live_stream?channel=UCgc94Z6At-5cWGkI_Z2vr5g&autoplay=1&mute=1",
+   "page": "https://www.youtube.com/channel/UCgc94Z6At-5cWGkI_Z2vr5g/live",
+   "live": true,
+   "refresh": 0,
+   "shows": "From the sports centre on the beach",
+   "video": null,
+   "nearby": false
+  },
+  {
+   "place": "Praia da Rocha",
+   "label": "Beach",
+   "mode": "iframe",
+   "url": "https://webcams.windy.com/webcams/public/embed/player/1570400523/live",
+   "page": "https://www.windy.com/webcams/1570400523",
+   "live": false,
+   "refresh": 10,
+   "shows": "The whole beach from above",
+   "video": "https://beachcam.meo.pt/livecams/praia-da-rocha/",
+   "nearby": false
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sagres surf call</title>
+<meta name="claude:search" content="Daily surf forecast map for the Algarve coast from Arrifana to Portimão. Shows where and when to surf for beginners, advanced surfers and experts, with a spot map, a tide curve that works as the time slider, an hour-by-hour table and a diary of what was seen against what was forecast. Surf report, surf spot finder, wave forecast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --land:light-dark(#fdfefe,#11181b);--ink:light-dark(#10252d,#e9f0f1);--soft:light-dark(#53676f,#9db0b6);--line:light-dark(#dbe3e5,#2a363b);
+ --sea:light-dark(#0e7591,#0c4557);--seaink:#fdfefe;--seasoft:light-dark(#e2f3f7,#a9cbd5);--road:light-dark(#dfe6e8,#263237);
+ --r0:light-dark(#eef2f3,#1b2529);--r1:light-dark(#fbdccd,#4b2a1e);--r2:light-dark(#ffb893,#8a4122);--r3:light-dark(#ff8248,#c5501c);--r4:light-dark(#d23a08,#ff8b4d);
+ --t1:light-dark(#10252d,#e9f0f1);--t3:light-dark(#10252d,#fdfefe);--t4:light-dark(#fdfefe,#10252d);--hot:light-dark(#c23407,#ff9a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--land);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.cond,button{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+h1{font-size:34px;line-height:1.08;font-weight:600;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;font-weight:600}
+button{font-size:16px;font-weight:500;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1330px;margin:0 auto;padding-inline:20px}
+.soft{color:var(--soft)}
+small{font-size:14px}
+
+header{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:16px 12px}
+header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;padding:3px}
+.seg button{min-height:38px;padding:0 14px;border-radius:6px;transition:background-color 150ms ease-out}
+.seg button:hover{background:var(--r0)}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--land)}
+
+.days{display:flex;gap:4px;overflow-x:auto;padding-block:4px 12px;scrollbar-width:none}
+.days button{flex:1 0 58px;padding:6px 4px 8px;border-radius:8px;text-align:center;line-height:1.2;transition:background-color 150ms ease-out}
+.days button:hover{background:var(--r0)}
+.days [aria-pressed=true]{background:var(--r0);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.days i{display:block;height:6px;border-radius:3px;margin:6px 8px 0;background:var(--r0)}
+.days .past{color:var(--soft)}
+.days i.maybe{background:none!important;box-shadow:inset 0 0 0 1.5px var(--c)}
+.days span{display:block;font-size:14px;color:var(--soft)}
+
+.hero{position:relative;isolation:isolate}
+.call{padding-block:8px 20px}
+.call>p{margin-top:6px;max-width:62ch}
+.pick{display:grid;grid-template-columns:92px 1fr auto;gap:0 12px;width:100%;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.pick:first-of-type{margin-top:16px}
+.pick .who{color:var(--soft);font-size:16px}
+.pick .where{font-size:22px;line-height:1.15;font-weight:600}
+.pick .when{font-size:22px;line-height:1.15;font-weight:600;white-space:nowrap}
+.pick .txt{grid-column:2/-1;font:400 15px/1.4 Barlow,system-ui,sans-serif;color:var(--soft);margin-top:4px}
+.pick.slim{padding-block:8px}.pick.slim .where,.pick.slim .when{font-size:18px}
+.pick .onc{color:var(--ink)}
+.pick .alt{grid-column:2/-1;font:400 15px/1.4 Barlow,system-ui,sans-serif;margin-top:2px}
+button.pick:hover .where{color:var(--hot)}
+.pick[aria-pressed=true] .where{color:var(--hot)}
+
+.map{overflow-x:auto;background:var(--sea);scrollbar-width:none}
+.map svg{display:block;width:1330px;height:auto}
+.land{fill:var(--land)}.roads{fill:none;stroke:var(--road);stroke-width:1.4}
+.town{fill:var(--soft);font:500 13px Barlow,sans-serif}
+.lead{stroke:var(--seasoft);stroke-width:1;fill:none;opacity:.75}
+.spot{cursor:pointer}
+.spot text{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:500;font-size:15px;fill:var(--seaink)}
+.spot .n{font-weight:600;font-size:14px;text-anchor:middle}
+.spot.low text{fill:var(--seasoft)}
+.spot.sel .name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:600}
+.spot:focus-visible{outline:none}.spot:focus-visible .hit{stroke:var(--seaink);stroke-width:2}
+.hit{fill:transparent}
+.sealab{fill:var(--seaink);font:500 15px "Barlow Semi Condensed",Barlow,sans-serif}.sealab.b{font-size:22px;font-weight:600}
+.arrow{fill:none;stroke:var(--seaink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+.tide{background:var(--sea);color:var(--seaink);padding-block:5px 14px;margin-top:-1px;position:relative}
+.tide svg{display:block;width:100%;height:112px;touch-action:pan-y;cursor:ew-resize}
+.tide .wave{fill:light-dark(#0b6079,#0a3543)}
+.tide text{fill:var(--seasoft);font:500 14px "Barlow Semi Condensed",Barlow,sans-serif}
+.tide .now{fill:var(--seaink);font-weight:600;font-size:16px}
+.tide .knob{fill:var(--seaink)}
+.tide .bar{stroke:var(--seaink);stroke-width:2}
+.tide .win{fill:var(--r3);opacity:.95}
+input[type=range]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize}
+.scrub{position:relative;isolation:isolate}
+.scrub:focus-within{outline:2px solid var(--seaink);outline-offset:2px;border-radius:6px}
+
+.cam{background:var(--sea);color:var(--seaink);padding:0 20px 20px}
+.cam[hidden]{display:none}
+.cam header{display:flex;flex-wrap:nowrap;gap:8px 14px;align-items:center;padding:0 0 8px;justify-content:flex-start}
+.cam header b{font-size:16px;white-space:nowrap}
+.cam header span{font-size:14px;color:var(--seasoft);white-space:nowrap}
+.cam .pickcam{display:flex;gap:4px;margin-left:auto}
+.cam .pickcam button{white-space:nowrap;font-size:15px;padding:4px 10px;border-radius:6px;min-height:32px;transition:background-color 150ms ease-out}
+.cam .pickcam button:hover{background:light-dark(#0b6079,#0a3543)}
+.cam .pickcam [aria-pressed=true]{background:var(--seaink);color:#0b3a4a}
+.screen{aspect-ratio:16/9;background:#0a2c38;border-radius:8px;overflow:hidden;position:relative}
+.screen iframe,.screen img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.screen a{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:16px;gap:4px;color:#fdfefe;text-decoration:none}
+.screen a b{font-size:18px;text-decoration:underline;text-underline-offset:4px}.screen a:hover b{color:#ff9a63}
+.cam footer{display:flex;gap:20px;border:0;padding:6px 0 0;color:var(--seaink);font-size:15px}.cam footer a,.cam footer button{font:500 15px "Barlow Semi Condensed",Barlow,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:28px}
+.cam footer .grow{margin-left:auto}.cam footer a:hover,.cam footer button:hover{color:#ffc3a3}
+.camicon{fill:var(--seasoft)}
+.two{display:grid;gap:32px 56px;padding-block:32px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:16px 0}
+.facts div{line-height:1.25}
+.facts b{display:block;font:600 24px/1.1 "Barlow Semi Condensed",Barlow,sans-serif}
+.fits{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border-radius:6px;padding:4px 10px;font:500 15px "Barlow Semi Condensed",Barlow,sans-serif}
+.note{margin-top:8px;max-width:62ch}
+.links{display:flex;gap:8px 24px;flex-wrap:wrap}.links a{padding-block:8px}
+details{margin-top:12px;border-block:1px solid var(--line);max-width:62ch}summary{cursor:pointer;padding:10px 0;font:500 16px "Barlow Semi Condensed",Barlow,sans-serif}summary:hover{color:var(--hot)}
+details h3{font-size:16px;font-weight:600;margin-top:10px}details p,details li{font-size:15px;line-height:1.45}details ul{margin:0;padding-left:18px}details>:last-child{margin-bottom:14px}
+a{color:inherit;text-underline-offset:3px}a:hover{color:var(--hot)}
+
+.grid{margin-top:14px}
+.row{display:grid;grid-template-columns:132px 1fr 104px;gap:0 12px;align-items:center;padding:3px 0}
+.row>button{line-height:1.2;min-height:34px}
+.row>button:hover{color:var(--hot)}
+.row.sel>button{font-weight:600;color:var(--hot)}
+.cells{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}
+.cells span{height:30px;border-radius:4px;display:grid;place-items:center;font:500 14px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer}
+.cells .at{box-shadow:0 0 0 2px var(--ink)}
+.row.head span{height:auto;cursor:default;color:var(--soft)}
+.best{font-size:15px;line-height:1.2;white-space:nowrap}
+.c0{background:var(--r0);color:var(--soft)}.c1{background:var(--r1);color:var(--t1)}.c2{background:var(--r2);color:var(--t1)}.c3{background:var(--r3);color:var(--t3)}.c4{background:var(--r4);color:var(--t4)}
+.more{margin-top:10px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+
+.diary{border-top:1px solid var(--line);padding-block:32px}
+.obs{display:grid;grid-template-columns:110px 1fr;gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.obs:first-of-type{margin-top:14px}
+.cmp{display:grid;grid-template-columns:72px 1fr 52px;gap:4px 8px;align-items:center;font-size:14px;max-width:420px;margin-top:6px}
+.cmp i{height:8px;border-radius:0 4px 4px 0;background:var(--sea)}.cmp i.f{background:var(--line)}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--soft)}
+
+@media(min-width:1100px){
+ .cam{position:absolute;z-index:1;right:max(20px,calc((100vw - 1330px)/2 + 20px));bottom:132px;width:366px;padding:8px 10px;border-radius:12px;background:var(--sea)}
+ .cam.big{width:min(860px,64vw)}
+ .map{overflow:visible}.map svg{width:100%}
+ .hero .call{position:absolute;z-index:1;right:max(20px,calc((100vw - 1330px)/2 + 20px));top:0;width:min(730px,52vw);padding:0}
+ .call>p{margin-top:2px;max-width:none}.call .pick{padding:6px 0}.call .pick.slim{padding:5px 0}.pick:first-of-type{margin-top:6px}.pick .txt{margin-top:2px}.pick .alt{margin:0}
+ h1{font-size:32px}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+}
+@media(max-width:1099px){.cam .grow{display:none}}
+@media(max-width:560px){
+ .cam{padding:0 0 8px}.cam header{padding:0 16px 8px}.cam footer{padding-inline:16px}.screen{border-radius:0}
+ .wrap{padding-inline:16px}h1{font-size:30px}
+ .seg{width:100%}.seg button{flex:1;text-align:center;padding:0 6px;min-height:44px}
+ .row{grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}.row .cells{grid-column:1/-1;grid-row:2}.row.head{padding:0;position:sticky;top:0;background:var(--land);z-index:1}.row.head>*:not(.cells){display:none}
+ .pick{grid-template-columns:78px 1fr auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <b>Sagres surf call</b>
+ <div class="seg" id="levels" role="group" aria-label="Level"></div>
+</header>
+<nav class="wrap days" id="days" aria-label="Day"></nav>
+<main>
+ <section class="hero">
+  <div class="call wrap" id="call"></div>
+  <div class="map" id="map"></div>
+ <section class="tide"><div class="wrap"><div class="scrub"><svg id="tide" aria-hidden="true"></svg><input type="range" id="hour" min="0" max="11" step="1" aria-label="Time of day"></div></div></section>
+  <aside class="cam" id="cam" aria-label="Live webcam"></aside>
+ </section>
+ <div class="wrap two">
+  <section id="spot" aria-live="polite"></section>
+  <section><h2 id="gridtitle">Every spot, hour by hour</h2><div class="grid" id="grid"></div></section>
+ </div>
+ <section class="wrap diary" id="diary"></section>
+</main>
+<footer class="wrap" id="foot"></footer>
+<script id="data" type="application/json">/*DATA*/null</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ALL = ['beginner', 'advanced', 'expert'], LV = D.levels, NAME = {beginner: 'Beginner', advanced: 'Advanced', expert: 'Expert'};
+const spots = Object.fromEntries(D.spots.map(s => [s.id, s]));
+const p2 = n => String(n).padStart(2, '0'), span = (a, b) => `${p2(a)}–${p2(b)}h`;
+const COMP = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], comp = d => COMP[Math.round(d / 45) % 8];
+const tier = s => s >= 7.5 ? 4 : s >= 5.5 ? 3 : s >= 3.5 ? 2 : s >= 1.5 ? 1 : 0;
+const WORD = ['No', 'Poor', 'Fair', 'Good', 'Excellent'];
+const local = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const dayName = (iso, o) => new Date(iso + 'T12:00').toLocaleDateString('en-GB', o);
+const now = new Date(), today = local(now);
+
+const S = {level: LV.includes('advanced') ? 'advanced' : LV[0], day: 0, hour: 3, spot: null, all: false, open: false, cam: 0};
+try { const l = localStorage.getItem('surf-level'); if (LV.includes(l)) S.level = l; } catch {}
+{
+  const target = new Date(now); if (now.getHours() >= 17) target.setDate(target.getDate() + 1);
+  const i = D.days.findIndex(d => d.d === local(target));
+  S.day = i >= 0 ? i : target < new Date(D.days[0].d) ? 0 : D.days.length - 1;
+}
+const day = () => D.days[S.day];
+const at = (id, h = S.hour) => day().h[id][h];
+const fit = (id, h = S.hour, l = S.level) => at(id, h)[6 + ALL.indexOf(l)];
+const bestOf = (d, l) => { const p = d.picks[l].spots[0]; return p ? d.best[l][p][2] : 0; };
+
+function focusPick() {
+  const p = day().picks[S.level].spots[0];
+  S.spot = p || S.spot || 'amado';
+  const b = day().best[S.level][S.spot];
+  if (b) S.hour = Math.max(0, D.hours.indexOf(Math.floor((b[0] + b[1] - 1) / 2)));
+}
+
+function relDay() {
+  const diff = Math.round((new Date(day().d + 'T12:00') - new Date(today + 'T12:00')) / 864e5);
+  return diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : diff === -1 ? 'Yesterday' : dayName(day().d, {weekday: 'long', day: 'numeric', month: 'long'});
+}
+
+function drawTop() {
+  $('levels').innerHTML = LV.map(l => `<button id="lv-${l}" data-l="${l}" aria-pressed="${l === S.level}">${NAME[l]}</button>`).join('');
+  $('days').innerHTML = D.days.map((d, i) => `<button id="day-${i}" data-i="${i}" class="${d.d < today ? 'past' : ''}" aria-pressed="${i === S.day}"><span>${dayName(d.d, {weekday: 'short'})}</span>${+d.d.slice(8)}<i class="${d.conf === 'low' ? 'maybe' : ''}" style="--c:var(--r${tier(bestOf(d, S.level))});background:var(--c)" title="Best for ${NAME[S.level].toLowerCase()}: ${bestOf(d, S.level)}/10${d.conf === 'low' ? ', early outlook' : ''}"></i></button>`).join('');
+}
+
+// newest cam sighting of a spot, if it is at most two days older than the day on screen
+const camOf = id => D.diary.filter(o => o.spot === id && o.source === 'cam' && o.short && o.date <= day().d && (new Date(day().d + 'T12:00') - new Date(o.date + 'T12:00')) / 864e5 <= 2).at(-1);
+const row = (who, id, from, to, txt, alt, l, h) => `<button class="pick${txt ? '' : ' slim'}" data-l="${l}" data-s="${id}" data-h="${h}" aria-pressed="${l === S.level && id === S.spot}"><span class="who">${who}</span><span class="where">${esc(spots[id].name)}</span><span class="when">${span(from, to)}</span>${txt ? `<span class="txt">${esc(txt)}</span>` : ''}${txt && camOf(id) ? `<span class="txt onc">Cam ${dayName(camOf(id).date, {weekday: 'short'})}: ${esc(camOf(id).short)}</span>` : ''}${alt ? `<span class="alt">Or ${alt}</span>` : ''}</button>`;
+const mid = (a, b) => Math.floor((a + b - 1) / 2);
+function drawCall() {
+  const d = day(), past = d.d < today, me = d.picks[S.level], lead = me.spots[0], b = lead && d.best[S.level][lead];
+  const title = !lead ? `${relDay()}: no session worth it` : `${relDay()}: ${spots[lead].name}, ${span(b[0], b[1])}`;
+  const note = D.note && D.note.date === d.d ? D.note.text : '';
+  const sure = {high: 'Forecast models agree.', medium: 'Forecast models mostly agree.', low: 'Early outlook, expect changes.'}[d.conf];
+  const mine = Object.entries(me.half).map(([part, o]) => o.length
+    ? row(part, o[0][0], o[0][1], o[0][2], o[0][5], o.slice(1).map(x => `${esc(spots[x[0]].name)} ${span(x[1], x[2])}`).join(', '), S.level, mid(o[0][1], o[0][2]))
+    : `<div class="pick slim"><span class="who cond">${part}</span><span class="where cond soft">Nothing for you</span></div>`).join('');
+  const rest = LV.filter(l => l !== S.level).map(l => {
+    const p = d.picks[l], id = p.spots[0], x = id && d.best[l][id];
+    return id ? row(NAME[l], id, x[0], x[1], '', '', l, mid(x[0], x[1])) : `<div class="pick slim"><span class="who cond">${NAME[l]}</span><span class="where cond soft">No session</span></div>`;
+  }).join('');
+  $('call').innerHTML = `<h1>${esc(title)}</h1><p class="soft">${esc(note || (past ? 'What the models say happened.' : sure) + (lead ? '' : ' ' + me.why))}</p>${mine}${rest}${together(d.picks.together)}`;
+}
+function together(t) {
+  if (!t) return '';
+  const by = {}, who = {beginner: 'beginners', advanced: 'advanced', expert: 'experts'};
+  for (const l of LV) (by[t.who[l]] ??= []).push(who[l]);
+  return `<button class="pick" data-l="${S.level}" data-s="${t.who[S.level]}" data-h="${t.from + 1}"><span class="who">Together</span><span class="where">Around ${esc(t.area)}</span><span class="when">${span(t.from, t.to)}</span><span class="txt">${Object.entries(by).map(([s, l]) => `${esc(spots[s].name)} for ${l.join(' and ')}`).join(', ')}. Minutes apart.</span></button>`;
+}
+
+const arrow = (x, y, from, len) => {
+  const a = (from + 180) * Math.PI / 180, dx = Math.sin(a) * len / 2, dy = -Math.cos(a) * len / 2, h = 8;
+  const w = s => `${x + dx + Math.sin(a + Math.PI + s) * h} ${y + dy - Math.cos(a + Math.PI + s) * h}`;
+  return `<path class="arrow" d="M${x - dx} ${y - dy}L${x + dx} ${y + dy}M${w(.55)}L${x + dx} ${y + dy}L${w(-.55)}"/>`;
+};
+
+function drawMap() {
+  const sw = day().swell[S.hour], a = at('tonel');
+  const marks = D.spots.map(s => {
+    const v = fit(s.id), t = tier(v), [lx, ly, anc] = s.label, sel = s.id === S.spot;
+    const X = s.x + lx, Y = s.y + ly, r = t >= 3 ? 15 : t === 2 ? 13 : t === 1 ? 11 : 4;
+    const end = anc === 'end', tx = end ? X - r - 6 : X + r + 6, wide = s.name.length * 7 + 34;
+    return {t, sel, html: `<g class="spot ${t ? '' : 'low'} ${sel ? 'sel' : ''}" id="m-${s.id}" data-s="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}, ${v} out of 10">
+      <path class="lead" d="M${s.x} ${s.y}L${X} ${Y}"/><circle cx="${s.x}" cy="${s.y}" r="2.5" fill="var(--seaink)"/>
+      <rect class="hit" x="${end ? X - wide : X - 14}" y="${Y - 14}" width="${wide + 14}" height="28" rx="6"/>
+      ${t ? `<circle cx="${X}" cy="${Y}" r="${r}" fill="var(--r${t})"/><text class="n" x="${X}" y="${Y + 5}" style="fill:var(--t${t < 3 ? 1 : t})">${Math.round(v)}</text>` : `<circle cx="${X}" cy="${Y}" r="${r}" fill="none" stroke="var(--seasoft)" stroke-width="1.5"/>`}
+      <text class="name" x="${tx}" y="${Y + 5}" text-anchor="${end ? 'end' : 'start'}">${esc(s.name)}${s.cams.some(c => !c.nearby) ? '<tspan class="camicon" dx="5" font-size="10">▶</tspan>' : ''}</text></g>`};
+  }).sort((p, q) => p.sel - q.sel || p.t - q.t).map(m => m.html).join('');
+  const old = $('map').scrollLeft;
+  $('map').innerHTML = `<svg viewBox="0 0 ${D.base.w} ${D.base.h}" role="img" aria-label="Map of the coast with a rating for each spot"><path class="land" fill-rule="evenodd" d="${D.base.land}"/><path class="roads" d="${D.base.roads}"/>
+    ${D.base.towns.map(([n, x, y]) => `<text class="town" x="${x}" y="${y}">${n}</text>`).join('')}
+    ${arrow(142, 26, sw[2], 40)}<text class="sealab b" x="172" y="26">${sw[0]} m</text><text class="sealab" x="172" y="44">${comp(sw[2])} swell, ${Math.round(sw[1])} s</text>
+    ${arrow(142, 118, a[3], 40)}<text class="sealab b" x="172" y="118">${a[1]} km/h</text><text class="sealab" x="172" y="136">${comp(a[3])} wind</text>${marks}</svg>`;
+  $('map').scrollLeft = old;
+}
+
+const DEEP = 74, TOP = 26;
+function drawTide() {
+  const svg = $('tide'), W = svg.clientWidth || 800, d = day(), z = d.sea, n = z.length;
+  const lo = Math.min(...z), hi = Math.max(...z);
+  const X = i => 8 + i * (W - 16) / (n - 1), Y = v => TOP + (1 - (v - lo) / (hi - lo || 1)) * (DEEP - TOP - 6) + 6;
+  let path = `M${X(0)} ${Y(z[0])}`;
+  const slope = i => (Y(z[Math.min(n - 1, i + 1)]) - Y(z[Math.max(0, i - 1)])) / (Math.min(n - 1, i + 1) - Math.max(0, i - 1)), third = (X(1) - X(0)) / 3;
+  for (let i = 1; i < n; i++) path += `C${X(i - 1) + third} ${Y(z[i - 1]) + slope(i - 1) / 3} ${X(i) - third} ${Y(z[i]) - slope(i) / 3} ${X(i)} ${Y(z[i])}`;
+  const b = S.spot && d.best[S.level][S.spot], base = DEEP + 12;
+  const win = b && b[2] >= 1.5 ? `<rect class="win" x="${X(b[0] - D.hours[0])}" y="${base}" width="${X(b[1] - D.hours[0]) - X(b[0] - D.hours[0])}" height="4" rx="2"/>` : '';
+  const x = X(S.hour), side = x > W - 170 ? 'end' : 'start', off = side === 'end' ? -10 : 10;
+  const dir = S.hour < n - 1 ? z[S.hour + 1] > z[S.hour] : z[S.hour] > z[S.hour - 1];
+  const step = W < 560 ? 2 : 1;
+  svg.setAttribute('viewBox', `0 0 ${W} 112`);
+  svg.innerHTML = `<path class="wave" d="${path}L${X(n - 1)} ${base}L${X(0)} ${base}Z"/>${win}
+    ${D.hours.map((h, i) => i % step ? '' : `<text x="${X(i)}" y="108" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${p2(h)}</text>`).join('')}
+    <line class="bar" x1="${x}" x2="${x}" y1="18" y2="${base}"/><circle class="knob" cx="${x}" cy="${Y(z[S.hour])}" r="7"/>
+    <text class="now" x="${x + off}" y="16" text-anchor="${side}">${p2(D.hours[S.hour])}:00, tide ${dir ? 'rising' : 'falling'}</text>`;
+  $('hour').value = S.hour;
+  $('hour').setAttribute('aria-valuetext', `${p2(D.hours[S.hour])}:00`);
+}
+
+// Live pictures only play where the page may load other sites: our own server on this Mac or the home network.
+const CAN_STREAM = /^(localhost|127\.0\.0\.1|192\.168\..+|10\..+|172\.(1[6-9]|2\d|3[01])\..+|.+\.local)$/.test(location.hostname);
+let camKey = '', camTimer = 0;
+function drawCam() {
+  const s = spots[S.spot], list = s.cams, box = $('cam');
+  box.hidden = !list.length;
+  if (!list.length) { camKey = ''; box.innerHTML = ''; return; }
+  const n = Math.min(S.cam, list.length - 1), c = list[n], key = s.id + n;
+  if (key === camKey) return;                                   // do not restart a running stream when only the hour moves
+  camKey = key; clearInterval(camTimer);
+  const what = CAN_STREAM ? (c.live ? 'live video' : `every ${c.refresh} min`) : '';
+  const show = CAN_STREAM ? `<iframe id="camframe" src="${esc(c.url)}" title="${esc(c.place)}: ${esc(c.shows)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+    : `<a href="${esc(c.video || c.page)}" target="_blank" rel="noopener"><b>Open the ${esc(c.place)} cam</b><span>${esc(c.shows)}</span></a>`;
+  box.innerHTML = `<header><b>${esc(c.place)}</b><span>${c.nearby ? 'nearest cam' : what}</span><div class="pickcam">${list.length > 1 ? list.map((x, i) => `<button data-c="${i}" id="cam-${i}" aria-pressed="${i === n}">${esc(x.label)}</button>`).join('') : ''}</div></header><div class="screen">${show}</div>${CAN_STREAM ? `<footer>${c.video ? `<a href="${esc(c.video)}" target="_blank" rel="noopener">Live video</a>` : ''}<button class="grow" id="cam-grow">${box.classList.contains('big') ? 'Smaller' : 'Bigger'}</button></footer>` : ''}`;
+  if (c.refresh && CAN_STREAM) camTimer = setInterval(() => { const f = $('camframe'); if (f && !document.hidden) f.src = c.url; }, c.refresh * 6e4);
+}
+
+function drawSpot() {
+  const s = spots[S.spot], h = at(S.spot), d = day(), b = d.best[S.level][S.spot];
+  const last = cam => D.diary.filter(o => o.spot === s.id && (o.source === 'cam') === cam).at(-1);
+  const seenLine = (o, title) => o ? `<p class="note"><strong>${title} ${dayName(o.date, {weekday: 'short', day: 'numeric'})}, ${esc(o.from)}:</strong> ${o.face_m == null ? '' : (o.face_m < .25 ? 'flat. ' : o.face_m.toFixed(1) + ' m. ')}${esc(o.notes)}</p>` : '';
+  const kind = h[4] === 'c' ? 'cross-shore' : h[4] === 'x' ? 'offshore' : 'onshore';
+  const tides = d.tides.map(t => `${t[2] === 'high' ? 'High' : 'Low'} ${t[0]}`).join(', ');
+  $('spot').innerHTML = `<h2>${esc(s.name)}</h2><p class="soft">${esc(s.good)}</p>
+    ${seenLine(last(false), 'We saw')}${seenLine(last(true), 'On the cam')}
+    <div class="facts">
+      <div><b>${h[0].toFixed(1)} m</b>face at ${p2(D.hours[S.hour])}:00</div>
+      <div><b>${h[1]} km/h</b>${comp(h[3])}, ${kind}</div>
+      <div><b>${Math.round(h[5])} s</b>period</div>
+      <div><b>${s.drive} min</b>drive from ${esc(D.home)}</div>
+    </div>
+    <div class="fits">${LV.map(l => s.levels.includes(l) ? `<span class="chip c${tier(fit(s.id, S.hour, l))}">${NAME[l]} ${fit(s.id, S.hour, l).toFixed(0)}</span>` : '').join('')}</div>
+    ${b && b[2] >= 1.5 && s.levels.includes(S.level) ? `<p class="note"><strong>Best ${span(b[0], b[1])}.</strong> ${esc(b[4])}</p>` : s.levels.includes(S.level) ? '' : `<p class="note"><strong>Not a ${NAME[S.level].toLowerCase()} spot.</strong></p>`}
+    <p class="note">${esc(s.tip)}</p><p class="note"><strong>Watch out:</strong> ${esc(s.hazard)}</p>
+    <p class="note">${tides}. Light ${d.sun[0]} to ${d.sun[1]}. Water ${d.water}°, air ${d.air[S.hour]}°.${d.rain >= 1 ? ` Rain ${d.rain} mm.` : ''}</p>
+    ${Math.abs(s.learned - 1) >= .05 ? `<p class="note soft">Size ${s.learned > 1 ? 'raised' : 'lowered'} ${Math.round(Math.abs(s.learned - 1) * 100)}% from our diary.</p>` : ''}
+    ${s.more ? `<details id="more-spot"${S.open ? ' open' : ''}><summary>Peaks, sand, access and plan B</summary>
+      ${s.more.peaks?.length ? `<h3>Peaks</h3><ul>${s.more.peaks.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+      ${[['Is it on?', s.more.plan_b], ['Where to look from', s.more.check], ['Sand', s.more.sand], ['Getting there', s.more.access], ['Crowd', s.more.crowd]].filter(r => r[1]).map(r => `<h3>${r[0]}</h3><p>${esc(r[1])}</p>`).join('')}</details>` : ''}
+    <p class="note links"><a href="https://www.google.com/maps/dir/?api=1&destination=${s.park[0]},${s.park[1]}" target="_blank" rel="noopener">Directions to the car park</a></p>`;
+  $('more-spot')?.addEventListener('toggle', e => { S.open = e.target.open; });
+}
+
+function drawGrid() {
+  const d = day();
+  const list = D.spots.filter(s => s.levels.includes(S.level)).map(s => [s, d.best[S.level][s.id]]).sort((a, b) => b[1][2] - a[1][2]);
+  const shown = S.all ? list : list.filter(([, b], i) => i < 3 || (i < 8 && b[2] >= 1.5));
+  $('gridtitle').textContent = `Hour by hour, ${NAME[S.level].toLowerCase()}`;
+  $('grid').innerHTML = `<div class="row head"><span></span><div class="cells">${D.hours.map(h => `<span>${p2(h)}</span>`).join('')}</div><span></span></div>` +
+    shown.map(([s, b]) => `<div class="row ${s.id === S.spot ? 'sel' : ''}"><button id="g-${s.id}" data-s="${s.id}">${esc(s.name)}</button><div class="cells">${D.hours.map((h, i) => { const v = fit(s.id, i), on = d.light.includes(h); return `<span class="c${on ? tier(v) : 0} ${s.id === S.spot && i === S.hour ? 'at' : ''}" data-s="${s.id}" data-h="${i}" title="${esc(s.name)} ${p2(h)}:00, ${v}/10, ${at(s.id, i)[0].toFixed(1)} m">${on && v >= 1.5 ? Math.round(v) : ''}</span>`; }).join('')}</div><span class="best">${b[2] >= 1.5 ? `${span(b[0], b[1])}, ${b[3].toFixed(1)} m` : '<span class="soft">skip</span>'}</span></div>`).join('') +
+    (list.length > shown.length || S.all ? `<button class="more" id="more">${S.all ? 'Show only the best' : `Show all ${list.length}`}</button>` : '');
+}
+
+function drawDiary() {
+  const L = [...D.diary].reverse(), q = D.score, top = Math.max(1, ...L.map(o => Math.max(o.face_m || 0, o.said || 0)));
+  const head = !L.length ? 'No entries yet. Tell us the spot, time, size and how good it was; each one corrects the forecast for that beach and its neighbours.'
+    : q.blind ? `Over ${q.blind} checks forecast in advance, the size was off by ${q.blind_miss} m on average.` : q.checks ? `${q.checks} checks so far, off by ${q.miss} m on average. These were compared after the fact; real predictions count from the next session.` : `${L.length} entries so far.`;
+  $('diary').innerHTML = `<h2>What we saw</h2><p class="soft note">${head}</p>${q.cams ? `<p class="soft note">Webcams, judged separately: ${q.cams} ${q.cams === 1 ? 'look' : 'looks'}${q.cam_sized ? `, the size off by ${q.cam_miss} m where we could judge it` : ''}.</p>` : ''}` + L.map(o => `<div class="obs"><span class="soft">${dayName(o.date, {weekday: 'short', day: 'numeric', month: 'short'})}<br>${esc(o.from)}</span><div><strong>${esc(spots[o.spot].name)}</strong>${o.surfed ? ' (surfed)' : o.source === 'cam' ? ' (webcam)' : ''}${Object.entries(o.ratings).map(([l, n]) => `, ${n}/5 ${NAME[l].toLowerCase()}`).join('')}${o.notes ? `<br>${esc(o.notes)}` : ''}${o.face_m != null ? `<div class="cmp"><span>Seen</span><i style="width:${o.face_m / top * 100}%"></i><span>${o.face_m < .25 ? 'flat' : o.face_m.toFixed(1) + ' m'}</span>${o.said == null ? '' : `<span>Forecast</span><i class="f" style="width:${o.said / top * 100}%"></i><span>${o.said.toFixed(1)} m</span>`}</div>` : ''}</div></div>`).join('');
+}
+
+function drawFoot() {
+  const b = new Date(D.built), old = (now - b) / 36e5;
+  $('foot').innerHTML = `Updated ${b.toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}${old > 20 ? '. <strong>Older than a day: ask for an update.</strong>' : '.'}${D.stale ? ` <strong>Not refreshed this time: ${esc(Object.keys(D.stale).join(', '))}.</strong>` : ''} Scores are out of 10 for the chosen level. Size is the wave face. Waves and wind: Météo-France, DWD, ECMWF and NOAA via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), recalculated for each beach. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. A hobby forecast, not safety advice: look for 15 minutes before you paddle out, never go alone, keep away from the foot of the cliffs. No lifeguards in winter. Beginners: only small days, best with an instructor. Emergency 112.`;
+}
+
+function draw() { drawTop(); drawCall(); drawMap(); drawTide(); drawCam(); drawSpot(); drawGrid(); }
+function reveal(id) {
+  const m = $('map'), k = m.scrollWidth / D.base.w, x = (spots[id].x + spots[id].label[0]) * k;
+  if (m.scrollWidth > m.clientWidth + 4) m.scrollLeft = x < 480 * k ? 112 * k : x - m.clientWidth / 2;
+}
+const pick = e => e.target.closest('[data-s],[data-l],[data-i]');
+
+$('levels').addEventListener('click', e => { const b = pick(e); if (!b) return; S.level = b.dataset.l; try { localStorage.setItem('surf-level', S.level); } catch {} focusPick(); draw(); reveal(S.spot); $('lv-' + S.level).focus(); });
+$('days').addEventListener('click', e => { const b = pick(e); if (!b) return; S.day = +b.dataset.i; focusPick(); const k = $('days').scrollLeft; draw(); $('days').scrollLeft = k; reveal(S.spot); $('day-' + S.day).focus({preventScroll: true}); });
+$('call').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; if (b.dataset.l) S.level = b.dataset.l; S.cam = 0; S.spot = b.dataset.s; const w = day().best[S.level][S.spot]; S.hour = D.hours.indexOf(b.dataset.h ? +b.dataset.h : Math.floor((w[0] + w[1] - 1) / 2)); draw(); reveal(S.spot); });
+const choose = e => { const b = pick(e); if (!b) return; if (S.spot !== b.dataset.s) S.cam = 0; S.spot = b.dataset.s; if (b.dataset.h) S.hour = +b.dataset.h; draw(); return b; };
+$('map').addEventListener('click', choose);
+$('map').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const b = choose(e); if (b) { e.preventDefault(); $('m-' + S.spot).focus(); } } });
+$('grid').addEventListener('click', e => { if (e.target.id === 'more') { S.all = !S.all; drawGrid(); return; } choose(e); });
+$('hour').max = D.hours.length - 1;
+$('hour').addEventListener('input', e => { S.hour = +e.target.value; drawMap(); drawTide(); drawSpot(); drawGrid(); });
+$('cam').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'cam-grow') { b.textContent = $('cam').classList.toggle('big') ? 'Smaller' : 'Bigger'; return; }
+  S.cam = +b.dataset.c; drawCam(); $('cam-' + S.cam).focus();
+});
+const ro = new ResizeObserver(() => drawTide());
+
+focusPick(); draw(); drawDiary(); drawFoot(); ro.observe($('tide')); reveal(S.spot);
+$('day-' + S.day).scrollIntoView({inline: 'center', block: 'nearest'});
+}
+</script>
+</body>
+</html>

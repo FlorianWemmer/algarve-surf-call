@@ -1,0 +1,237 @@
+"""Model output -> the day's picks, the words, and one self-contained page (web/index.html)."""
+import json, math
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+import journal, learn, model, tide, trip
+from basemap import project
+
+ROOT = Path(__file__).resolve().parent.parent
+MIN_SCORE = {"beginner": 3.5, "advanced": 3.0, "expert": 3.0}      # below this we say so instead of picking
+DRIVE_COST = [(0, 0), (20, 0.1), (45, 0.7), (75, 1.6), (100, 2.4)]  # points a drive has to be worth
+
+BODY = [(.25, "flat"), (.5, "ankle to knee"), (.75, "knee to waist"), (1.0, "waist to chest"), (1.3, "chest high"),
+        (1.6, "shoulder to head high"), (2.0, "head high plus"), (2.5, "overhead"), (3.2, "well overhead"), (99, "double overhead or more")]
+COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+
+
+def body(m):
+    return next(w for top, w in BODY if m < top)
+
+
+def compass(d):
+    return COMPASS[round(d / 45) % 8]
+
+
+def hhmm(x):
+    x = max(0, x) % 24
+    h, m = int(x), int(round(x % 1 * 60 / 5) * 5)
+    return f"{(h + (m == 60)) % 24:02d}:{m % 60:02d}"
+
+
+def window(rows, level):
+    """Best 2-4 hour block. rows: [(hour, model row)] in daylight, consecutive."""
+    best = None
+    for n in (2, 3, 4):
+        for a in range(len(rows) - n + 1):
+            part = [r["fit"][level] for _, r in rows[a:a + n]]
+            s = sum(part) / n + 0.12 * (n - 2)                      # a longer good session wins a near tie
+            if best is None or s > best[0]:
+                best = (s, a, n)
+    if not best:
+        return None
+    _, a, n = best
+    part = rows[a:a + n]
+    return {"from": part[0][0], "to": part[-1][0] + 1, "score": round(sum(r["fit"][level] for _, r in part) / n, 1),
+            "face": sum(r["face"] for _, r in part) / n, "rows": part}
+
+
+def words(spot, w, rows, level):
+    """Two short sentences: what the wave looks like, then what decides the timing."""
+    r = [x for _, x in w["rows"]]
+    ws = sum(x["ws"] for x in r) / len(r)
+    wind = sum(x["wind"] for x in r) / len(r)
+    sector = max({x["sector"] for x in r}, key=[x["sector"] for x in r].count)
+    lee = sum(x["lee"] for x in r) * 2 > len(r)
+    per = sum(x["period"] for x in r) / len(r)
+    came = compass(math.degrees(math.atan2(sum(math.sin(math.radians(x["wdir"])) for x in r), sum(math.cos(math.radians(x["wdir"])) for x in r))) % 360)
+    face = "clean" if ws > .85 else "mostly clean" if ws > .7 else "bumpy" if ws > .45 else "messy" if ws > .2 else "blown out"
+    force = "hardly any" if wind < 6 else "light" if wind < 14 else "moderate" if wind < 24 else "strong"
+    air = "hardly any wind" if wind < 6 else f"sheltered from the {came} wind" if lee else f"{force} {came} {sector if sector != 'cross' else 'cross-wind'}"
+    punch = ", powerful" if per >= 13 and w["face"] > 1.4 else ", weak" if per < 8 and w["face"] < 1.2 else ""
+    size = body(w["face"])
+    first, last = r[0], r[-1]
+    move = "rising" if sum(x["trend"] for x in r) > 0 else "dropping"
+    at = sum(x["tide"] for x in r) / len(r)
+    where = "low" if at < .25 else "high" if at > .75 else "mid"
+    after = [x for h, x in rows if h >= w["to"]]
+    before = [x for h, x in rows if h < w["from"]]
+    here = sum(x["fit"][level] for x in r) / len(r)
+    tail = ""
+    if after and after[0]["fit"][level] < here - 1.2:
+        nxt = after[min(1, len(after) - 1)]
+        if nxt["ws"] < last["ws"] - .12:
+            tail = f" Too windy after {w['to']:02d}:00."
+        elif abs(nxt["tide"] - last["tide"]) > .12:
+            tail = f" Too {'full' if last['trend'] > 0 else 'low'} after {w['to']:02d}:00."
+    elif before and before[-1]["fit"][level] < here - 1.2:
+        tail = f" Too {'windy' if before[-1]['ws'] < first['ws'] - .12 else 'low' if first['trend'] > 0 else 'full'} before {w['from']:02d}:00."
+    return f"{size[0].upper()}{size[1:]}, {face}{punch}, {air}. {where.capitalize()} tide, {move}.{tail}"
+
+
+def why_not(day_rows, level, spots):
+    """One line when nothing suits a level."""
+    ok = [s for s in spots if s["quality"][level]]
+    faces = [sum(r["face"] for _, r in day_rows[s["id"]]) / max(1, len(day_rows[s["id"]])) for s in ok]
+    winds = [max(r["ws"] for _, r in day_rows[s["id"]]) for s in ok if day_rows[s["id"]]]
+    if not faces:
+        return "No daylight left."
+    if level == "beginner":
+        return "Too big or rough everywhere for beginners." if min(faces) > 1.0 else "Too windy or too small to learn on."
+    if max(faces) < .8:
+        return "Too small everywhere."
+    return "Wind ruins it everywhere." if winds and max(winds) < .45 else "Nothing lines up: size, wind and tide clash."
+
+
+def half(spots, rows, level, drive, lo, hi):
+    """Best three options in one half of the day: [[spot, from, to, score, face, words], ...]"""
+    out = []
+    for s in spots:
+        part = [r for r in rows[s["id"]] if lo <= r[0] < hi]
+        w = window(part, level) if s["quality"][level] else None
+        if w and w["score"] >= MIN_SCORE[level]:
+            out.append((w["score"] - drive[s["id"]], [s["id"], w["from"], w["to"], w["score"], round(w["face"], 2), words(s, w, rows[s["id"]], level)]))
+    return [x for _, x in sorted(out, key=lambda p: -p[0])[:3]]
+
+
+def together(spots, rows, drive):
+    """One area for the whole group: every level surfs within minutes of the others, in the same three hours."""
+    group, best = trip.levels(), None
+    if len(group) < 2:
+        return None
+    for area in dict.fromkeys(s["area"] for s in spots if s["area"]):
+        S = [s for s in spots if s["area"] == area]
+        hours = [h for h, _ in rows[S[0]["id"]]]
+        for a in range(len(hours) - 2):
+            who = {}
+            for lv in group:
+                who[lv] = max(((sum(r["fit"][lv] for _, r in rows[s["id"]][a:a + 3]) / 3, s["id"]) for s in S))
+            low = min(v for v, _ in who.values())
+            total = low + .4 * sum(v for v, _ in who.values()) / len(who) - min(drive[s["id"]] for s in S)
+            if low >= 3 and (best is None or total > best[0]):
+                best = (total, area, hours[a], hours[a] + 3, {lv: s for lv, (_, s) in who.items()})
+    return best and {"area": best[1], "from": best[2], "to": best[3], "who": best[4]}
+
+
+def confidence(lead, spread, src):
+    if lead <= 2 and spread < .3:
+        return "high"
+    if lead <= 5 and spread < .45 and src == "meteofrance_wave":
+        return "medium"
+    return "low"
+
+
+def main(now=None):
+    now = now or trip.now()
+    raw = model.load()
+    corr = learn.corrections(raw, now.date())
+    out = model.run(raw, corr)
+    times, spots = out["times"], out["spots"]
+    # A drive has to be worth it. So has a sheltered beach none of us has looked at yet: those are the least certain sizes.
+    seen = {o["spot"] for o in corr["log"]}
+    drive = {s["id"]: model.lerp(s["drive"], DRIVE_COST) + (1.0 if s["region"] != "west" and s["id"] not in seen else 0) for s in spots}
+    idx = {t: i for i, t in enumerate(times)}
+    z = out["sea"]
+    sun = raw["sun"]
+    hour_of = lambda t: datetime.fromisoformat(t).hour
+    HOURS = list(range(min([7] + [hour_of(t) for t in sun["sunrise"]]), max([18] + [hour_of(t) for t in sun["sunset"]]) + 1))   # longer days in summer
+    dates = sorted({t[:10] for t in times})
+    first, last = date.fromisoformat(dates[1]), date.fromisoformat(dates[-1])         # the first day is only run-up
+    days, d = [], first
+    while d <= last:
+        key = d.isoformat()
+        rise, set_ = (datetime.fromisoformat(raw["sun"][k][raw["sun"]["time"].index(key)]) for k in ("sunrise", "sunset"))
+        light = [h for h in HOURS if h + .75 >= rise.hour + rise.minute / 60 and h + .5 <= set_.hour + set_.minute / 60]
+        left = [h for h in light if h >= now.hour] if d == now.date() else light
+        open_ = left if len(left) >= 2 else light                   # day over: keep showing what it was
+        rows = {s["id"]: [(h, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in open_] for s in spots}
+        full = {s["id"]: [(h, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in light] for s in spots}
+        best = {lv: {} for lv in model.LEVELS}
+        picks = {}
+        for lv in model.LEVELS:
+            cand = []
+            for s in spots:
+                w = window(rows[s["id"]], lv) or window(full[s["id"]], lv)
+                if w:
+                    best[lv][s["id"]] = [w["from"], w["to"], w["score"], round(w["face"], 2), words(s, w, rows[s["id"]] or full[s["id"]], lv)]
+                    if rows[s["id"]] and s["quality"][lv]:
+                        cand.append((w["score"] - drive[s["id"]], w["score"], s["id"]))
+            cand.sort(reverse=True)
+            good = [c for c in cand if c[1] >= MIN_SCORE[lv]]
+            picks[lv] = {"spots": [c[2] for c in good[:3]]} if good else {"spots": [], "why": why_not(full, lv, spots)}
+            am, pm = half(spots, rows, lv, drive, 0, 13), half(spots, rows, lv, drive, 12, 24)
+            if am and pm and am[0][0] == pm[0][0] and len(pm if am[0][3] >= pm[0][3] else am) > 1:
+                weaker = pm if am[0][3] >= pm[0][3] else am             # same spot wins twice: offer something else for the other half
+                weaker[0], weaker[1] = weaker[1], weaker[0]
+            picks[lv]["half"] = {"Morning": am, "Afternoon": pm}
+        picks["together"] = together(spots, rows, drive)
+        mid = idx[f"{key}T12:00"]
+        o = out["offshore"]["W3"]
+        lead = (d - now.date()).days
+        ev = [[hhmm(e[0] % 24), round(tide.table(e[1]), 1), e[2]] for e in out["tides"] if times[0] and int(e[0] // 24) == (d - date.fromisoformat(times[0][:10])).days]
+        days.append({
+            "d": key, "sun": [rise.strftime("%H:%M"), set_.strftime("%H:%M")], "light": light, "tides": ev,
+            "sea": [round(z[idx[f"{key}T{h:02d}:00"]], 2) for h in HOURS],
+            "swell": [[round(o[idx[f"{key}T{h:02d}:00"]][k], 1) if o[idx[f"{key}T{h:02d}:00"]][k] else 0 for k in ("hs", "tp", "dir")] for h in HOURS],
+            "water": round(raw["sea"]["sagres"]["sea_surface_temperature"][mid] or 0),
+            "air": [round(raw["wind"]["sagres"]["temperature_2m_best_match"][idx[f"{key}T{h:02d}:00"]] or 0) for h in HOURS],
+            "rain": round(sum(raw["wind"]["sagres"]["precipitation_best_match"][idx[f"{key}T{h:02d}:00"]] or 0 for h in light), 1),
+            "conf": confidence(lead, o[mid]["spread"], out["hours"][spots[0]["id"]][mid]["src"]), "spread": round(o[mid]["spread"], 2),
+            "picks": picks, "best": best,
+            "h": {s["id"]: [[round(r["face"], 2), round(r["wind"]), round(r["gust"]), round(r["wdir"]), {"onshore": "n", "cross": "c", "offshore": "x"}[r["sector"]], round(r["period"], 1),
+                             *(r["fit"][lv] for lv in model.LEVELS)] for r in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots},
+        })
+        d += timedelta(days=1)
+
+    keep = ("id", "name", "region", "bottom", "drive", "hazard", "tip", "park", "label", "good", "cams", "more")
+    S = []
+    cams = json.loads((ROOT / "engine/cams.json").read_text(encoding="utf-8")) if (ROOT / "engine/cams.json").exists() else {}
+    for s in spots:
+        s["cams"] = cams.get(s["id"], [])
+        x, y = project(s["lon"], s["lat"])
+        S.append({k: s.get(k) for k in keep} | {"x": round(x, 1), "y": round(y, 1), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
+                                                 "learned": round(corr["height"].get(s["id"], 1.0), 2)})
+    note_file = ROOT / "diary/note.json"
+    note = json.loads(note_file.read_text(encoding="utf-8")) if note_file.exists() else None
+    data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
+            "score": corr["score"], "note": note, "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}
+    data["calls"] = {d: {"made": c["made"], "kind": c["kind"]} for d, c in journal.record(data, corr, now).items()}
+    (ROOT / "data/today.json").write_text(json.dumps({k: v for k, v in data.items() if k != "base"}, separators=(",", ":")), encoding="utf-8")
+    page = (ROOT / "web/template.html").read_text(encoding="utf-8").replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
+    (ROOT / "web/index.html").write_text(page, encoding="utf-8")
+    return data
+
+
+def show(data, day=None):
+    """The same call as text, for the terminal and for the daily chat."""
+    now = datetime.fromisoformat(data["built"])
+    sunset = next((x["sun"][1] for x in data["days"] if x["d"] == now.date().isoformat()), "17:00")
+    want = day or (now.date() + timedelta(days=now.strftime("%H:%M") > sunset)).isoformat()
+    D = next(x for x in data["days"] if x["d"] == want)
+    name = {s["id"]: s for s in data["spots"]}
+    mid = D["swell"][5]
+    print(f"{D['d']}  swell {mid[0]} m {mid[1]} s {compass(mid[2])}  confidence {D['conf']}  light {D['sun'][0]}-{D['sun'][1]}")
+    print("tides  " + "  ".join(f"{k} {t} ({v:.1f} m)" for t, v, k in D["tides"]))
+    for lv in data["levels"]:
+        p = D["picks"][lv]
+        if not p["spots"]:
+            print(f"\n{lv.upper():9} {p['why']}")
+        for n, s in enumerate(p["spots"]):
+            a, b, sc, f, txt = D["best"][lv][s]
+            print(f"\n{lv.upper() if n == 0 else '   or':9} {name[s]['name']} {a:02d}-{b:02d}h  {sc}/10  {f:.1f} m  ({name[s]['drive']} min)\n          {txt}")
+    t = D["picks"]["together"]
+    print("\nTOGETHER ", f"around {t['area']} {t['from']:02d}-{t['to']:02d}h: " + ", ".join(f"{lv} {name[s]['name']}" for lv, s in t["who"].items()) if t else "no area suits everyone")
+
+
+if __name__ == "__main__":
+    show(main())

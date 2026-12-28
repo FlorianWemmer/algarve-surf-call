@@ -1,0 +1,138 @@
+"""Learn from the diary: how far off was the forecast at each spot, and what does that say about the others?
+
+diary/observations.json holds one entry per surf check. Each one compares the face height we saw with what the
+model said. The gap is split into three parts, each starting at zero and moved only as far as the evidence allows:
+
+    log(seen / predicted) = whole coast + this stretch of coast + this spot + eyeballing error
+
+The whole-coast part is small because buoys show the offshore forecast is right within a few percent.
+
+So one observation at Amado moves Amado a lot, its neighbours a little, and Lagos hardly at all.
+Older observations fade (sandbanks move): their error grows with a 10-day half-life.
+Quality scores (1-5 stars) are learned the same way, as points on the 0-10 rating.
+"""
+import json, math
+from datetime import date, datetime
+from pathlib import Path
+
+import model
+
+ROOT = Path(__file__).resolve().parent.parent
+DIARY = ROOT / "diary/observations.json"
+SD = {"height": {"all": .07, "region": .13, "spot": .22, "noise": .20},
+      "quality": {"all": .5, "region": .5, "spot": 1.1, "noise": 1.6}}
+SPOT_SD = {"sagres": .34, "south": .40}      # height: starting values are weaker where swell has to wrap, so learn faster there
+CAP = {"height": math.log(1.8), "quality": 2.5}
+HALF_LIFE = 10.0
+SWELL = .12                                  # spread of the miss that belongs to one swell and fades within a day or two
+CAM = 2.5                                    # a size read off a webcam is this much less certain than one seen on the beach
+
+
+def entries():
+    return json.loads(DIARY.read_text(encoding="utf-8")) if DIARY.exists() else []
+
+
+def ratings(o):
+    """{level: stars}. Older or simple entries carry one level and its stars."""
+    return o.get("ratings") or ({o["level"]: o["stars"]} if o.get("stars") and o.get("level") else {})
+
+
+def solve(A, b):
+    """Gaussian elimination with pivoting."""
+    n = len(b)
+    M = [row[:] + [b[i]] for i, row in enumerate(A)]
+    for c in range(n):
+        p = max(range(c, n), key=lambda r: abs(M[r][c]))
+        M[c], M[p] = M[p], M[c]
+        for r in range(n):
+            if r != c and M[r][c]:
+                f = M[r][c] / M[c][c]
+                M[r] = [x - f * y for x, y in zip(M[r], M[c])]
+    return [M[i][n] / M[i][i] for i in range(n)]
+
+
+def posterior(obs, spots, kind, day=None):
+    """obs: [(spot id, gap, age in days, noise factor, day number)] -> {spot id: correction}.
+
+    Best linear estimate under the priors in SD. With day (a day number) the estimate is for that day: part of every
+    miss belongs to the swell of the moment, so a sighting this morning says more about today than about next week.
+    """
+    if not obs:
+        return {}
+    sd, reg, bay = SD[kind], {s["id"]: s["region"] for s in spots}, {s["id"]: s.get("bay") or s["id"] for s in spots}
+
+    def cov(a, b):
+        own = SPOT_SD.get(reg[a], sd["spot"]) if kind == "height" else sd["spot"]
+        same = 1 if a == b else .8 if bay[a] == bay[b] else 0       # Zavial beach and point share one bay
+        return sd["all"] ** 2 + (sd["region"] ** 2 if reg[a] == reg[b] else 0) + same * own ** 2
+
+    def now(a, b, da, db):
+        if kind != "height" or da is None or db is None:
+            return 0
+        return SWELL ** 2 * math.exp(-abs(da - db)) * (1 if bay[a] == bay[b] else .6 if reg[a] == reg[b] else .2)
+
+    K = [[cov(a[0], b[0]) + now(a[0], b[0], a[4], b[4]) + ((sd["noise"] * a[3]) ** 2 * 2 ** (a[2] / HALF_LIFE) if i == j else 0) for j, b in enumerate(obs)] for i, a in enumerate(obs)]
+    w = solve(K, [o[1] for o in obs])
+    out = {}
+    for s in spots:
+        g = sum((cov(s["id"], o[0]) + now(s["id"], o[0], day, o[4])) * x for o, x in zip(obs, w))
+        out[s["id"]] = max(-CAP[kind], min(CAP[kind], g))
+    return out
+
+
+def mean_at(series, times, day, start, end):
+    """Average of a per-hour field over the observed window."""
+    a, b = (int(t[:2]) + int(t[3:5]) / 60 for t in (start, end))
+    rows = [h for t, h in zip(times, series) if t.startswith(day) and a - .5 <= int(t[11:13]) <= b + .5]
+    return rows or [min(zip(times, series), key=lambda p: abs(datetime.fromisoformat(p[0]) - datetime.fromisoformat(f"{day}T{start}")))[1]]
+
+
+def entry(o):
+    """What the page and the journal show for one diary entry."""
+    said = o.get("predicted_m") if o.get("predicted_m") is not None else o["_model"]
+    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "short", "notes")
+    return {k: o.get(k) for k in keep} | {"ratings": ratings(o), "said": None if said is None else round(said, 2), "blind": o.get("predicted_m") is not None}
+
+
+def corrections(raw, today=None):
+    """Two passes: size first, then quality judged at the corrected size. Returns what model.run() takes, plus the log."""
+    today = today or date.today()
+    base = model.run(raw)
+    known = {s["id"]: s for s in base["spots"]}
+    seen = [o for o in entries() if o["spot"] in known]
+    age = lambda o: max(0, (today - date.fromisoformat(o["date"])).days)
+    covered = {t[:10] for t in base["times"]}
+    H = []
+    for o in seen:
+        if o["date"] in covered:
+            rows = mean_at(base["hours"][o["spot"]], base["times"], o["date"], o["from"], o["to"])
+            o["_model"] = sum(r["raw_face"] for r in rows) / len(rows)
+        else:                                                    # older than the loaded weather: what the model said back then
+            o["_model"] = o.get("model_m")
+        if o.get("face_m") is not None and (o["_model"] or 0) > .1:
+            H.append((o["spot"], max(-1.2, min(1.2, math.log(max(.1, o["face_m"]) / o["_model"]))), age(o),
+                      (1 if min(o["face_m"], o["_model"]) > .4 else 1.8) * (CAM if o.get("source") == "cam" else 1.6 if o.get("approx") else 1),
+                      date.fromisoformat(o["date"]).toordinal()))   # near flat or not measured: ratios say less
+    size = lambda day=None: {k: math.exp(v) for k, v in posterior(H, base["spots"], "height", day).items()}
+    height = size()
+    daily = {d: size(date.fromisoformat(d).toordinal()) for d in sorted({t[:10] for t in base["times"]})} if H else {}
+    sized = model.run(raw, {"height": height, "daily": daily, "quality": {}}) if height else base
+    Q, log = {}, []
+    for o in seen:
+        if o["date"] not in covered:
+            log.append(entry(o))
+            continue
+        rows = mean_at(sized["hours"][o["spot"]], sized["times"], o["date"], o["from"], o["to"])
+        for lv, stars in ratings(o).items():
+            said = sum(r["fit"][lv] for r in rows) / len(rows)
+            gap = 0 if said < 2 and stars <= 1.5 else (stars - .5) * 2 - said       # both say no: nothing to learn
+            Q.setdefault(lv, []).append((o["spot"], gap, age(o), CAM if o.get("source") == "cam" else 1, None))
+        log.append(entry(o))
+    # judged separately: what we saw ourselves, and what we read off the webcams
+    miss = lambda p: round(sum(abs(o["face_m"] - o["said"]) for o in p) / len(p), 2) if p else None
+    sized_ = [o for o in log if o["face_m"] is not None and o["said"] is not None]
+    ours, cams = [o for o in sized_ if o["source"] != "cam"], [o for o in sized_ if o["source"] == "cam"]
+    blind = [o for o in ours if o["blind"]]
+    return {"height": height, "daily": daily, "quality": {lv: posterior(q, base["spots"], "quality") for lv, q in Q.items()}, "log": log,
+            "score": {"checks": len(ours), "miss": miss(ours), "blind": len(blind), "blind_miss": miss(blind),
+                      "cams": sum(o["source"] == "cam" for o in log), "cam_sized": len(cams), "cam_miss": miss(cams)}}

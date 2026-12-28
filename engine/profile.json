@@ -1,0 +1,8 @@
+{
+ "about": "Default taste for 'advanced'. 'python3 surf.py start' copies this to profile.json in the main folder: change it there.",
+ "sweet_spot_m": [1.3, 2.0],
+ "power_ok": 45,
+ "current_weight": 0.2,
+ "hollow_weight": 0.1,
+ "because": "Default: chest high to a little overhead, some power, no love for strong current or barrels."
+}

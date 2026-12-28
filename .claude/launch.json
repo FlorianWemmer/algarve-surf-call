@@ -1,0 +1,14 @@
+{
+ "version": "0.0.1",
+ "configurations": [
+  {
+   "name": "surf",
+   "runtimeExecutable": "python3",
+   "runtimeArgs": [
+    "surf.py",
+    "serve"
+   ],
+   "port": 8765
+  }
+ ]
+}

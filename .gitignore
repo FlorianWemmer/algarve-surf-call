@@ -1,0 +1,22 @@
+# yours, never uploaded: where you are, what you saw, what you like
+/trip.json
+/profile.json
+/diary/
+/journal/
+/trips/
+# rebuilt or refetched by `python3 surf.py update`
+data/raw/
+data/today.json
+web/index.html
+__pycache__/
+.DS_Store
+# kept on your own computer: raw forecast pulls (they grow) and downloads
+data/runs/
+data/backtest/
+data/observed/
+# pictures and pages that belong to others
+data/cams/
+research/sources_samples/
+# your own published page, if you have one
+web/artifact.json
+.claude/settings.local.json

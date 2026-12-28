@@ -1,0 +1,83 @@
+"""One file per day in journal/: what was forecast, what we called, what we saw, what the model learned.
+
+A day's call is updated until that day's light is gone, then frozen, so it always shows what we really said.
+journal/calls.json is the stored record; the .md files and README.md index are written from it.
+"""
+import json
+from datetime import date, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DIR = ROOT / "journal"
+LV = ("beginner", "advanced", "expert")
+
+
+def record(data, corr, now):
+    """Update every day that is not over yet, up to tomorrow. Past days without a record get a reconstruction."""
+    DIR.mkdir(exist_ok=True)
+    f = DIR / "calls.json"
+    calls = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    for d in data["days"]:
+        day = date.fromisoformat(d["d"])
+        lead = (day - now.date()).days
+        over = lead < 0 or (lead == 0 and now.strftime("%H:%M") > d["sun"][1])
+        if lead > 1 or (over and d["d"] in calls):
+            continue
+        at = [data["hours"].index(h) for h in (9, 12, 15)]
+        mid = [d["swell"][i] for i in at]
+        entry = {"made": now.isoformat(timespec="minutes"), "kind": "reconstructed afterwards" if over else "forecast", "conf": d["conf"],
+                 "swell": mid, "wind": [d["h"]["tonel"][i][1:4] for i in at], "tides": d["tides"], "sun": d["sun"], "water": d["water"],
+                 "picks": {lv: [[s, *d["best"][lv][s]] for s in d["picks"][lv]["spots"]] or d["picks"][lv]["why"] for lv in LV},
+                 "together": d["picks"]["together"]}
+        first = calls.get(d["d"], {}).get("first") or {"made": entry["made"], "picks": {lv: (d["picks"][lv]["spots"] or [None])[0] for lv in LV}}
+        calls[d["d"]] = entry | {"first": first}
+    calls = dict(sorted(calls.items()))
+    f.write_text(json.dumps(calls, indent=1, ensure_ascii=False), encoding="utf-8")
+    write(calls, data, corr)
+    return calls
+
+
+def line(o, name):
+    model = "no forecast kept from that day" if o["said"] is None else f"{o['said']:.1f} m {'forecast' if o['blind'] else 'by the model afterwards'}"
+    size = f"{'flat' if o['face_m'] < .25 else format(o['face_m'], '.1f') + ' m'} seen, {model}" if o["face_m"] is not None else "size not noted"
+    stars = ", ".join(f"{n:g}/5 {lv}" for lv, n in o["ratings"].items())
+    guess = " (estimated)" if o["approx"] and o["face_m"] is not None else ""
+    return f"- **{name[o['spot']]}** {o['from']}–{o['to']}{', surfed' if o['surfed'] else ''}: {size}{guess}" + (f"; {stars}" if stars else "") + (f". {o['notes']}" if o["notes"] else "")
+
+
+def write(calls, data, corr):
+    name = {s["id"]: s["name"] for s in data["spots"]}
+    comp = lambda x: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][round(x / 45) % 8]
+    index = ["# Surf log", "", "| Day | Swell at noon | Wind at noon | Call (advanced) | Seen |", "|---|---|---|---|---|"]
+    notes = json.loads((DIR / "notes.json").read_text(encoding="utf-8")) if (DIR / "notes.json").exists() else {}
+    for d, c in calls.items():
+        seen = [o for o in corr["log"] if o["date"] == d]
+        ours = [o for o in seen if o["source"] != "cam"]
+        when = f"{date.fromisoformat(d):%A} {date.fromisoformat(d).day} {date.fromisoformat(d):%B %Y}"
+        L = [f"# {when}", "", f"Call {c['kind']}, last updated {c['made'].replace('T', ' ')}. Confidence {c['conf']}.", "", "## Conditions", "",
+             "| | 09:00 | 12:00 | 15:00 |", "|---|---|---|---|",
+             "| Swell offshore | " + " | ".join(f"{h} m, {round(t)} s, {comp(x)} ({round(x)}°)" for h, t, x in c["swell"]) + " |",
+             "| Wind at Sagres | " + " | ".join(f"{s} km/h {comp(x)}, gusts {g}" for s, g, x in c["wind"]) + " |", "",
+             "Tide: " + ", ".join(f"{k} {t} ({v} m)" for t, v, k in c["tides"]) + f". Light {c['sun'][0]}–{c['sun'][1]}. Water {c['water']} °C.", "", "## Our call", ""]
+        for lv in data["levels"]:
+            p = c["picks"][lv]
+            if isinstance(p, str):
+                L.append(f"- **{lv.capitalize()}:** no session. {p}")
+            else:
+                s, a, b, sc, face, txt = p[0]
+                alt = ", ".join(f"{name.get(x[0], x[0])} {x[1]:02d}–{x[2]:02d}h ({x[3]})" for x in p[1:])
+                L.append(f"- **{lv.capitalize()}:** {name.get(s, s)} {a:02d}–{b:02d}h, {sc}/10, {face:.1f} m. {txt}" + (f" Or {alt}." if alt else ""))
+        for title, part in (("What we saw", ours), ("What the webcams showed", [o for o in seen if o["source"] == "cam"])):
+            if part or title == "What we saw":
+                L += ["", f"## {title}", ""] + ([] if part else ["Nothing logged yet."]) + [line(o, name) for o in part]
+        if notes.get(d):
+            L += ["", "## What we learned", "", notes[d]]
+        (DIR / f"{d}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+        m, w = c["swell"][1], c["wind"][1]
+        p = c["picks"]["advanced"]
+        index.append(f"| [{date.fromisoformat(d):%a} {date.fromisoformat(d).day} {date.fromisoformat(d):%b}]({d}.md) | {m[0]} m {round(m[1])} s {comp(m[2])} | {w[0]} km/h {comp(w[2])} | "
+                     + ("no session" if isinstance(p, str) else f"{name.get(p[0][0])} {p[0][1]:02d}–{p[0][2]:02d}h") + " | "
+                     + (", ".join(f"{name[o['spot']]} " + ("size?" if o["face_m"] is None else "flat" if o["face_m"] < .25 else f"{o['face_m']:.1f} m") + "".join(f" {n:g}/5" for lv, n in o["ratings"].items() if lv == "advanced") for o in ours) or "–") + " |")
+    moved = sorted(((k, v) for k, v in corr["height"].items() if abs(v - 1) >= .03), key=lambda p: -abs(p[1] - 1))
+    index += ["", "## Size corrections learned so far", "", "\n".join(f"- {name[k]}: {(v - 1) * 100:+.0f}%" for k, v in moved) or "None yet: no sizes logged."]
+    (DIR / "README.md").write_text("\n".join(index) + "\n", encoding="utf-8")
