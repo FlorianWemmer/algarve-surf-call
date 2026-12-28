@@ -117,6 +117,21 @@ def one_cell():
     check("without any cell off the south coast there is no rating there", all(none["salema"][i]["gone"] for i in at))
 
 
+def daylight():
+    """No sentence and no window we hand out ends after it is time to be out of the water."""
+    import re
+    late = []
+    data = json.loads((backtest.ROOT / "data/today.json").read_text(encoding="utf-8")) if (backtest.ROOT / "data/today.json").exists() else {"days": []}
+    for D in data["days"]:
+        out = D["surf_light"][1]
+        for lv, p in D["picks"].items():
+            if not isinstance(p, dict) or "spots" not in p:
+                continue
+            said = [t for x in p.get("plan", {}).values() for line in x["lines"] for t in re.findall(r"to (\d\d:\d\d)", line)] + [x["until"] for x in p.get("plan", {}).values()] + [(p.get("plan_b") or {}).get("until", "00:00")]
+            late += [(D["d"], lv, t) for t in said if t > out]
+    check("nobody is told to surf after dark", not late, late[:3])
+
+
 def clocks():
     stamps = lambda first, days, shift: {"time": [(first + timedelta(hours=i)).isoformat(timespec="minutes") for i in range(24 * days)], "x": [first + timedelta(hours=i - shift) for i in range(24 * days)]}
     wrong = []
@@ -202,7 +217,7 @@ def sessions():
 
 
 if __name__ == "__main__":
-    for part in (physics, feeds, one_cell, clocks, facts, diary, sessions):
+    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, sessions):
         part()
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))
