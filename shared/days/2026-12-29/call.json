@@ -1,6 +1,6 @@
 {
- "made": "2026-12-28T23:46",
- "data": "2026-12-28T23:46",
+ "made": "2026-12-28T23:49",
+ "data": "2026-12-28T23:49",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -147,7 +147,8 @@
    "beginner": "mareta",
    "advanced": "beliche",
    "expert": "tonel"
-  }
+  },
+  "until": "11:00"
  },
  "first": {
   "made": "2026-12-28T20:24",
