@@ -3,6 +3,11 @@ name: Page
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'agents/**'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'README.md'
   schedule:
     - cron: "10 5-21/2 * * *"
   workflow_dispatch:
