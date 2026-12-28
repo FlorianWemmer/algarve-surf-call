@@ -1,0 +1,5 @@
+# rebuilt on every update: when two people changed them, keep one and rebuild
+shared/README.md merge=keep
+shared/days/*/README.md merge=keep
+shared/days/*/call.json merge=keep
+data/observed/sagres_wind.json merge=keep

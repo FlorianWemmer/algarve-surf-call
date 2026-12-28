@@ -1,7 +1,9 @@
-"""One file per day in journal/: what was forecast, what we called, what we saw, what the model learned.
+"""One folder per day in shared/days/, readable on GitHub: what was forecast, what we called, what we saw, what we learned.
 
-A day's call is updated until that day's light is gone, then frozen, so it always shows what we really said.
-journal/calls.json is the stored record; the .md files and README.md index are written from it.
+ call.json    our call. Updated until that day's light is gone, then frozen, so it always shows what we really said
+ note.txt     one sentence for the top of the page (optional, written by hand or by the agent)
+ learned.txt  what the day taught us (optional)
+ README.md    the readable page, written from the above and the sightings; shared/README.md is the index
 """
 import json
 from datetime import date, datetime
@@ -10,15 +12,19 @@ from pathlib import Path
 import trip
 
 ROOT = Path(__file__).resolve().parent.parent
-DIR = ROOT / "journal"
+DIR = ROOT / "shared/days"
 LV = ("beginner", "advanced", "expert")
+
+
+def texts(name):
+    """{day: text} of the hand-written files."""
+    return {f.parent.name: f.read_text(encoding="utf-8").strip() for f in DIR.glob(f"*/{name}.txt")} if DIR.exists() else {}
 
 
 def record(data, corr, now):
     """Update every day that is not over yet, up to tomorrow. Past days without a record get a reconstruction."""
-    DIR.mkdir(exist_ok=True)
-    f = DIR / "calls.json"
-    calls = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    DIR.mkdir(parents=True, exist_ok=True)
+    calls = {f.parent.name: json.loads(f.read_text(encoding="utf-8")) for f in DIR.glob("*/call.json")}
     for d in data["days"]:
         day = date.fromisoformat(d["d"])
         lead = (day - now.date()).days
@@ -33,18 +39,19 @@ def record(data, corr, now):
                  "together": d["picks"]["together"]}
         first = calls.get(d["d"], {}).get("first") or {"made": entry["made"], "picks": {lv: (d["picks"][lv]["spots"] or [None])[0] for lv in LV}}
         calls[d["d"]] = entry | {"first": first}
+        (DIR / d["d"]).mkdir(exist_ok=True)
+        (DIR / d["d"] / "call.json").write_text(json.dumps(calls[d["d"]], indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     calls = dict(sorted(calls.items()))
-    f.write_text(json.dumps(calls, indent=1, ensure_ascii=False), encoding="utf-8")
     write(calls, data, corr)
     return calls
 
 
-def line(o, name):
+def line(o, name, sign=False):
     model = "no forecast kept from that day" if o["said"] is None else f"{o['said']:.1f} m {'forecast' if o['blind'] else 'by the model afterwards'}"
     size = f"{'flat' if o['face_m'] < .25 else format(o['face_m'], '.1f') + ' m'} seen, {model}" if o["face_m"] is not None else "size not noted"
     stars = ", ".join(f"{n:g}/5 {lv}" for lv, n in o["ratings"].items())
     guess = " (estimated)" if o["approx"] and o["face_m"] is not None else ""
-    return f"- **{name[o['spot']]}** {o['from']}–{o['to']}{', surfed' if o['surfed'] else ''}: {size}{guess}" + (f"; {stars}" if stars else "") + (f". {o['notes']}" if o["notes"] else "")
+    return f"- **{name[o['spot']]}** {o['from']}–{o['to']}{', surfed' if o['surfed'] else ''}: {size}{guess}" + (f"; {stars}" if stars else "") + (f". {o['notes']}" if o["notes"] else "") + (f" ({o['by']})" if sign and o["by"] else "")
 
 
 def write(calls, data, corr):
@@ -52,7 +59,8 @@ def write(calls, data, corr):
     comp = lambda x: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][round(x / 45) % 8]
     main = trip.main_level()
     index = ["# Surf log", "", f"| Day | Swell at noon | Wind at noon | Call ({main}) | Seen |", "|---|---|---|---|---|"]
-    notes = json.loads((DIR / "notes.json").read_text(encoding="utf-8")) if (DIR / "notes.json").exists() else {}
+    notes = texts("learned")
+    people = {o["by"] for o in corr["log"] if o["by"]}
     for d, c in calls.items():
         seen = [o for o in corr["log"] if o["date"] == d]
         ours = [o for o in seen if o["source"] != "cam"]
@@ -72,15 +80,15 @@ def write(calls, data, corr):
                 L.append(f"- **{lv.capitalize()}:** {name.get(s, s)} {a:02d}–{b:02d}h, {sc}/10, {face:.1f} m. {txt}" + (f" Or {alt}." if alt else ""))
         for title, part in (("What we saw", ours), ("What the webcams showed", [o for o in seen if o["source"] == "cam"])):
             if part or title == "What we saw":
-                L += ["", f"## {title}", ""] + ([] if part else ["Nothing logged yet."]) + [line(o, name) for o in part]
+                L += ["", f"## {title}", ""] + ([] if part else ["Nothing logged yet."]) + [line(o, name, len(people) > 1) for o in part]
         if notes.get(d):
             L += ["", "## What we learned", "", notes[d]]
-        (DIR / f"{d}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+        (DIR / d / "README.md").write_text("\n".join(L) + "\n", encoding="utf-8")
         m, w = c["swell"][1], c["wind"][1]
         p = c["picks"][main]
-        index.append(f"| [{date.fromisoformat(d):%a} {date.fromisoformat(d).day} {date.fromisoformat(d):%b}]({d}.md) | {m[0]} m {round(m[1])} s {comp(m[2])} | {w[0]} km/h {comp(w[2])} | "
+        index.append(f"| [{date.fromisoformat(d):%a} {date.fromisoformat(d).day} {date.fromisoformat(d):%b}](days/{d}/README.md) | {m[0]} m {round(m[1])} s {comp(m[2])} | {w[0]} km/h {comp(w[2])} | "
                      + ("no session" if isinstance(p, str) else f"{name.get(p[0][0])} {p[0][1]:02d}–{p[0][2]:02d}h") + " | "
                      + (", ".join(f"{name[o['spot']]} " + ("size?" if o["face_m"] is None else "flat" if o["face_m"] < .25 else f"{o['face_m']:.1f} m") + "".join(f" {n:g}/5" for lv, n in o["ratings"].items() if lv == main) for o in ours) or "–") + " |")
     moved = sorted(((k, v) for k, v in corr["height"].items() if abs(v - 1) >= .03), key=lambda p: -abs(p[1] - 1))
     index += ["", "## Size corrections learned so far", "", "\n".join(f"- {name[k]}: {(v - 1) * 100:+.0f}%" for k, v in moved) or "None yet: no sizes logged."]
-    (DIR / "README.md").write_text("\n".join(index) + "\n", encoding="utf-8")
+    (DIR.parent / "README.md").write_text("\n".join(index) + "\n", encoding="utf-8")

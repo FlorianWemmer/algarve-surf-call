@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-27",
+ "from": "16:30",
+ "to": "17:00",
+ "spot": "mareta",
+ "face_m": 0.15,
+ "notes": "Flat at high tide.",
+ "predicted_m": null,
+ "model_m": 0.41,
+ "by": "Florian"
+}

@@ -3,7 +3,7 @@ import json, math
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import journal, learn, model, tide, trip
+import journal, learn, model, share, tide, trip
 from basemap import project
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -136,11 +136,23 @@ def confidence(lead, spread, src):
     return "low"
 
 
-def main(now=None):
+def snapshot(out, now):
+    """What we forecast at this moment for the next three days, so a sighting can be compared with what we really said."""
+    days = [(now.date() + timedelta(days=n)).isoformat() for n in range(3)]
+    at = [i for i, t in enumerate(out["times"]) if t[:10] in days and 6 <= int(t[11:13]) <= 21]
+    f = ROOT / "shared/forecasts" / f"{now:%Y-%m-%dT%H%M}_{share.slug(share.me())}.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"made": now.isoformat(timespec="minutes"), "times": [out["times"][i] for i in at],
+                             "faces": {s: [round(rows[i]["face"], 2) for i in at] for s, rows in out["hours"].items()}}, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def main(now=None, keep=False):
     now = now or trip.now()
     raw = model.load()
     corr = learn.corrections(raw, now.date())
     out = model.run(raw, corr)
+    if keep:
+        snapshot(out, now)
     times, spots = out["times"], out["spots"]
     # A drive has to be worth it. So has a sheltered beach none of us has looked at yet: those are the least certain sizes.
     seen = {o["spot"] for o in corr["log"]}
@@ -206,10 +218,8 @@ def main(now=None):
         x, y = project(s["lon"], s["lat"])
         S.append({k: s.get(k) for k in keep} | {"x": round(x, 1), "y": round(y, 1), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
                                                  "learned": round(corr["height"].get(s["id"], 1.0), 2)})
-    note_file = ROOT / "diary/note.json"
-    note = json.loads(note_file.read_text(encoding="utf-8")) if note_file.exists() else None
     data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
-            "score": corr["score"], "note": note, "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}
+            "score": corr["score"], "notes": journal.texts("note"), "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}
     data["calls"] = {d: {"made": c["made"], "kind": c["kind"]} for d, c in journal.record(data, corr, now).items()}
     (ROOT / "data/today.json").write_text(json.dumps({k: v for k, v in data.items() if k != "base"}, separators=(",", ":")), encoding="utf-8")
     page = (ROOT / "web/template.html").read_text(encoding="utf-8").replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))

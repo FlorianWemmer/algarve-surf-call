@@ -3,7 +3,7 @@
 data/raw/latest.json      what the model reads
 data/runs/<stamp>.json.gz every pull, kept so forecasts can be checked against what we saw
 """
-import gzip, json, time, urllib.error, urllib.parse, urllib.request
+import gzip, json, os, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -120,6 +120,8 @@ def main():
     (ROOT / "data/runs").mkdir(parents=True, exist_ok=True)
     text = json.dumps(d, separators=(",", ":"))
     (ROOT / "data/raw/latest.json").write_text(text, encoding="utf-8")
+    if os.environ.get("SURF_NO_RUNS"):                       # the page on GitHub refreshes often: the short forecast in shared/ is enough
+        return d
     stamp = d["fetched"].replace(":", "")
     with gzip.open(ROOT / f"data/runs/{stamp}.json.gz", "wt") as f:
         f.write(text)

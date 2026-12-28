@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sagres surf call</title>
+<meta name="robots" content="noindex">
 <meta name="claude:search" content="Daily surf forecast map for the Algarve coast from Arrifana to Portimão. Shows where and when to surf for beginners, advanced surfers and experts, with a spot map, a tide curve that works as the time slider, an hour-by-hour table and a diary of what was seen against what was forecast. Surf report, surf spot finder, wave forecast.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -220,6 +221,7 @@ function drawTop() {
   $('days').innerHTML = D.days.map((d, i) => `<button id="day-${i}" data-i="${i}" class="${d.d < today ? 'past' : ''}" aria-pressed="${i === S.day}"><span>${dayName(d.d, {weekday: 'short'})}</span>${+d.d.slice(8)}<i class="${d.conf === 'low' ? 'maybe' : ''}" style="--c:var(--r${tier(bestOf(d, S.level))});background:var(--c)" title="Best for ${NAME[S.level].toLowerCase()}: ${bestOf(d, S.level)}/10${d.conf === 'low' ? ', early outlook' : ''}"></i></button>`).join('');
 }
 
+const many = new Set(D.diary.map(o => o.by).filter(Boolean)).size > 1, sign = o => many && o.by ? `, ${esc(o.by)}` : '';
 // newest cam sighting of a spot, if it is at most two days older than the day on screen
 const camOf = id => D.diary.filter(o => o.spot === id && o.source === 'cam' && o.short && o.date <= day().d && (new Date(day().d + 'T12:00') - new Date(o.date + 'T12:00')) / 864e5 <= 2).at(-1);
 // when to set off for a longer drive: driving time plus ten minutes to park and look
@@ -229,7 +231,7 @@ const mid = (a, b) => Math.floor((a + b - 1) / 2);
 function drawCall() {
   const d = day(), past = d.d < today, me = d.picks[S.level], lead = me.spots[0], b = lead && d.best[S.level][lead];
   const title = !lead ? `${relDay()}: no session worth it` : `${relDay()}: ${spots[lead].name}, ${span(b[0], b[1])}`;
-  const note = D.note && D.note.date === d.d ? D.note.text : '';
+  const note = D.notes[d.d] || '';
   const sure = {high: 'Forecast models agree.', medium: 'Forecast models mostly agree.', low: 'Early outlook, expect changes.'}[d.conf];
   const mine = Object.entries(me.half).map(([part, o]) => o.length
     ? row(part, o[0][0], o[0][1], o[0][2], o[0][5], o.slice(1).map(x => `${esc(spots[x[0]].name)} ${span(x[1], x[2])}`).join(', '), S.level, mid(o[0][1], o[0][2]))
@@ -297,8 +299,8 @@ function drawTide() {
   $('hour').setAttribute('aria-valuetext', `${p2(D.hours[S.hour])}:00`);
 }
 
-// Live pictures only play where the page may load other sites: our own server on this Mac or the home network.
-const CAN_STREAM = /^(localhost|127\.0\.0\.1|192\.168\..+|10\..+|172\.(1[6-9]|2\d|3[01])\..+|.+\.local)$/.test(location.hostname);
+// Live pictures only play where the page may load other sites: GitHub Pages or our own server.
+const CAN_STREAM = /^(localhost|127\.0\.0\.1|192\.168\..+|10\..+|172\.(1[6-9]|2\d|3[01])\..+|.+\.local|.+\.github\.io)$/.test(location.hostname);
 let camKey = '', camTimer = 0;
 function drawCam() {
   const s = spots[S.spot], list = s.cams, box = $('cam');
@@ -317,7 +319,7 @@ function drawCam() {
 function drawSpot() {
   const s = spots[S.spot], h = at(S.spot), d = day(), b = d.best[S.level][S.spot];
   const last = cam => D.diary.filter(o => o.spot === s.id && (o.source === 'cam') === cam).at(-1);
-  const seenLine = (o, title) => o ? `<p class="note"><strong>${title} ${dayName(o.date, {weekday: 'short', day: 'numeric'})}, ${esc(o.from)}:</strong> ${o.face_m == null ? '' : (o.face_m < .25 ? 'flat. ' : o.face_m.toFixed(1) + ' m. ')}${esc(o.notes)}</p>` : '';
+  const seenLine = (o, title) => o ? `<p class="note"><strong>${title} ${dayName(o.date, {weekday: 'short', day: 'numeric'})}, ${esc(o.from)}${sign(o)}:</strong> ${o.face_m == null ? '' : (o.face_m < .25 ? 'flat. ' : o.face_m.toFixed(1) + ' m. ')}${esc(o.notes)}</p>` : '';
   const kind = h[4] === 'c' ? 'cross-shore' : h[4] === 'x' ? 'offshore' : 'onshore';
   const tides = d.tides.map(t => `${t[2] === 'high' ? 'High' : 'Low'} ${t[0]}`).join(', ');
   $('spot').innerHTML = `<h2>${esc(s.name)}</h2><p class="soft">${esc(s.good)}</p>
@@ -354,7 +356,7 @@ function drawDiary() {
   const L = [...D.diary].reverse(), q = D.score, top = Math.max(1, ...L.map(o => Math.max(o.face_m || 0, o.said || 0)));
   const head = !L.length ? 'No entries yet. Tell us the spot, time, size and how good it was; each one corrects the forecast for that beach and its neighbours.'
     : q.blind ? `Over ${q.blind} checks forecast in advance, the size was off by ${q.blind_miss} m on average.` : q.checks ? `${q.checks} ${q.checks === 1 ? 'check' : 'checks'} so far, off by ${q.miss} m on average. These were compared after the fact; real predictions count from the next session.` : `${L.length} entries so far.`;
-  $('diary').innerHTML = `<h2>What we saw</h2><p class="soft note">${head}</p>${q.cams ? `<p class="soft note">Webcams, judged separately: ${q.cams} ${q.cams === 1 ? 'look' : 'looks'}${q.cam_sized ? `, the size off by ${q.cam_miss} m where we could judge it` : ''}.</p>` : ''}` + L.map(o => `<div class="obs"><span class="soft">${dayName(o.date, {weekday: 'short', day: 'numeric', month: 'short'})}<br>${esc(o.from)}</span><div><strong>${esc(spots[o.spot].name)}</strong>${o.surfed ? ' (surfed)' : o.source === 'cam' ? ' (webcam)' : ''}${Object.entries(o.ratings).map(([l, n]) => `, ${n}/5 ${NAME[l].toLowerCase()}`).join('')}${o.notes ? `<br>${esc(o.notes)}` : ''}${o.face_m != null ? `<div class="cmp"><span>Seen</span><i style="width:${o.face_m / top * 100}%"></i><span>${o.face_m < .25 ? 'flat' : o.face_m.toFixed(1) + ' m'}</span>${o.said == null ? '' : `<span>Forecast</span><i class="f" style="width:${o.said / top * 100}%"></i><span>${o.said.toFixed(1)} m</span>`}</div>` : ''}</div></div>`).join('');
+  $('diary').innerHTML = `<h2>What we saw</h2><p class="soft note">${head}</p>${q.cams ? `<p class="soft note">Webcams, judged separately: ${q.cams} ${q.cams === 1 ? 'look' : 'looks'}${q.cam_sized ? `, the size off by ${q.cam_miss} m where we could judge it` : ''}.</p>` : ''}` + L.map(o => `<div class="obs"><span class="soft">${dayName(o.date, {weekday: 'short', day: 'numeric', month: 'short'})}<br>${esc(o.from)}</span><div><strong>${esc(spots[o.spot].name)}</strong>${o.surfed ? ' (surfed)' : o.source === 'cam' ? ' (webcam)' : ''}${sign(o)}${Object.entries(o.ratings).map(([l, n]) => `, ${n}/5 ${NAME[l].toLowerCase()}`).join('')}${o.notes ? `<br>${esc(o.notes)}` : ''}${o.face_m != null ? `<div class="cmp"><span>Seen</span><i style="width:${o.face_m / top * 100}%"></i><span>${o.face_m < .25 ? 'flat' : o.face_m.toFixed(1) + ' m'}</span>${o.said == null ? '' : `<span>Forecast</span><i class="f" style="width:${o.said / top * 100}%"></i><span>${o.said.toFixed(1)} m</span>`}</div>` : ''}</div></div>`).join('');
 }
 
 function drawFoot() {

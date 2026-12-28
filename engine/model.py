@@ -187,7 +187,7 @@ def tide_state(z, ext, i):
 
 
 # ---------- 7 fit ----------
-_mine = ROOT / "profile.json"
+_mine = ROOT / "shared/profile.json"
 PROFILE = json.loads((_mine if _mine.exists() and not os.environ.get("SURF_DEFAULT_TASTE") else ROOT / "engine/profile.json").read_text(encoding="utf-8"))     # "advanced" is the group itself
 _a, _b = PROFILE["sweet_spot_m"]
 _p = PROFILE["power_ok"]

@@ -1,0 +1,46 @@
+# Fresh forecast and page: after every push, every two hours during the day, or by hand (Actions > Page > Run workflow)
+name: Page
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "10 5-21/2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: page
+  cancel-in-progress: false
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Last forecast, in case the weather service is busy
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - name: Forecast, call and page
+        env:
+          SURF_NAME: forecast
+          SURF_NO_RUNS: "1"
+        run: |
+          git config user.name "forecast"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 surf.py update
+          mkdir site && cp web/index.html site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

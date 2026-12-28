@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-28",
+ "from": "13:30",
+ "to": "14:00",
+ "spot": "tonel",
+ "face_m": 2.3,
+ "approx": true,
+ "ratings": {
+  "advanced": 1.5
+ },
+ "notes": "Smaller than the 27th but still too powerful for us: current and many closeouts. Almost no wind, clean.",
+ "predicted_m": null,
+ "model_m": 2.79,
+ "by": "Florian"
+}

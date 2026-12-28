@@ -1,0 +1,8 @@
+{
+ "about": "Who 'advanced' is: the group itself. Change it when their taste or fitness changes, and say why in 'because'.",
+ "sweet_spot_m": [1.45, 2.05],
+ "power_ok": 45,
+ "current_weight": 0.2,
+ "hollow_weight": 0.12,
+ "because": "28 Dec 2026: head high and slightly overhead is the sweet spot, powerful but not barrelling. Beliche at 1.75 m (power 45) got 3.5 stars, Tonel at 2.3 m with strong current (power 100) got 1.5. Paddle fitness still building: raise power_ok when they say so."
+}

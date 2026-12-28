@@ -1,0 +1,159 @@
+{
+ "made": "2026-12-28T21:37",
+ "kind": "forecast",
+ "conf": "high",
+ "swell": [
+  [
+   2.1,
+   12.9,
+   321
+  ],
+  [
+   2.1,
+   12.8,
+   322
+  ],
+  [
+   2.0,
+   12.8,
+   322
+  ]
+ ],
+ "wind": [
+  [
+   8,
+   13,
+   76
+  ],
+  [
+   9,
+   19,
+   103
+  ],
+  [
+   9,
+   19,
+   110
+  ]
+ ],
+ "tides": [
+  [
+   "06:05",
+   3.2,
+   "high"
+  ],
+  [
+   "12:25",
+   0.9,
+   "low"
+  ],
+  [
+   "18:40",
+   2.9,
+   "high"
+  ]
+ ],
+ "sun": [
+  "07:48",
+  "17:26"
+ ],
+ "water": 16,
+ "picks": {
+  "beginner": [
+   [
+    "mareta",
+    9,
+    11,
+    6.7,
+    0.41,
+    "Ankle to knee, clean, light E cross-wind. Mid tide, dropping. Too low after 11:00."
+   ],
+   [
+    "meia-praia",
+    9,
+    11,
+    7.5,
+    0.45,
+    "Ankle to knee, clean, light NE cross-wind. Mid tide, dropping. Too windy after 11:00."
+   ],
+   [
+    "burgau",
+    8,
+    11,
+    6.4,
+    0.56,
+    "Knee to waist, clean, sheltered from the NE wind. Mid tide, dropping. Too windy after 11:00."
+   ]
+  ],
+  "advanced": [
+   [
+    "arrifana",
+    9,
+    14,
+    7.6,
+    1.57,
+    "Shoulder to head high, clean, hardly any wind. Low tide around 12:00. Too full before 09:00."
+   ],
+   [
+    "beliche",
+    8,
+    10,
+    5.2,
+    1.24,
+    "Chest high, clean, light E offshore. Mid tide, dropping."
+   ],
+   [
+    "tonel",
+    12,
+    17,
+    4.2,
+    2.0,
+    "Overhead, clean, light E offshore. Low tide, rising."
+   ]
+  ],
+  "expert": [
+   [
+    "castelejo",
+    8,
+    10,
+    8.3,
+    2.63,
+    "Well overhead, clean, powerful, light E offshore. Mid tide, dropping. Too low after 10:00."
+   ],
+   [
+    "cordoama",
+    15,
+    17,
+    7.9,
+    2.93,
+    "Well overhead, clean, light E offshore. Mid tide, rising. Too low before 15:00."
+   ],
+   [
+    "amado",
+    8,
+    10,
+    8.1,
+    2.64,
+    "Well overhead, clean, light E offshore. Mid tide, dropping. Too low after 10:00."
+   ]
+  ]
+ },
+ "together": {
+  "area": "Sagres",
+  "from": 8,
+  "to": 11,
+  "who": {
+   "beginner": "mareta",
+   "advanced": "beliche",
+   "expert": "tonel"
+  }
+ },
+ "first": {
+  "made": "2026-12-28T20:24",
+  "picks": {
+   "beginner": "mareta",
+   "advanced": "tonel",
+   "expert": "castelejo"
+  }
+ }
+}

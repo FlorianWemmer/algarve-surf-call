@@ -1,10 +1,11 @@
-"""Trip settings (trip.json) and the clock. Everything runs on Portuguese time, wherever the computer is."""
+"""Trip settings (shared/trip.json) and the clock. Everything runs on Portuguese time, wherever the computer is."""
 import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILE = ROOT / "trip.json"
+SHARED = ROOT / "shared"
+FILE = SHARED / "trip.json"
 LEVELS = ("beginner", "advanced", "expert")
 AHEAD = 15                                    # days the wave and wind models reach
 

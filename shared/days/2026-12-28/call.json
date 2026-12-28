@@ -1,0 +1,164 @@
+{
+ "made": "2026-12-28T20:24",
+ "kind": "reconstructed afterwards",
+ "conf": "high",
+ "swell": [
+  [
+   2.9,
+   14.1,
+   320
+  ],
+  [
+   2.7,
+   13.8,
+   320
+  ],
+  [
+   2.6,
+   13.7,
+   320
+  ]
+ ],
+ "wind": [
+  [
+   6,
+   11,
+   53
+  ],
+  [
+   4,
+   13,
+   28
+  ],
+  [
+   7,
+   16,
+   311
+  ]
+ ],
+ "tides": [
+  [
+   "05:10",
+   3.4,
+   "high"
+  ],
+  [
+   "11:35",
+   0.7,
+   "low"
+  ],
+  [
+   "17:45",
+   3.0,
+   "high"
+  ],
+  [
+   "23:45",
+   1.0,
+   "low"
+  ]
+ ],
+ "sun": [
+  "07:48",
+  "17:25"
+ ],
+ "water": 16,
+ "picks": {
+  "beginner": [
+   [
+    "meia-praia",
+    9,
+    13,
+    7.6,
+    0.89,
+    "Waist to chest, clean, light NE cross-wind. Low tide, dropping."
+   ],
+   [
+    "mareta",
+    14,
+    16,
+    6.8,
+    1.07,
+    "Chest high, clean, light NW offshore. Mid tide, rising. Too full after 16:00."
+   ],
+   [
+    "burgau",
+    8,
+    10,
+    6.1,
+    0.81,
+    "Waist to chest, clean, sheltered from the NE wind. Mid tide, dropping. Too low after 10:00."
+   ]
+  ],
+  "advanced": [
+   [
+    "zavial-beach",
+    8,
+    10,
+    8.6,
+    1.89,
+    "Head high plus, clean, powerful, hardly any wind. Mid tide, dropping."
+   ],
+   [
+    "beliche",
+    8,
+    10,
+    7.0,
+    1.5,
+    "Shoulder to head high, clean, powerful, hardly any wind. Mid tide, dropping. Too low after 10:00."
+   ],
+   [
+    "barranco",
+    8,
+    10,
+    7.2,
+    1.35,
+    "Shoulder to head high, clean, hardly any wind. Mid tide, dropping. Too low after 10:00."
+   ]
+  ],
+  "expert": [
+   [
+    "tonel",
+    8,
+    12,
+    8.3,
+    2.96,
+    "Well overhead, clean, powerful, hardly any wind. Mid tide, dropping."
+   ],
+   [
+    "zavial-point",
+    8,
+    11,
+    7.7,
+    1.88,
+    "Head high plus, clean, powerful, hardly any wind. Mid tide, dropping."
+   ],
+   [
+    "bordeira",
+    8,
+    10,
+    7.5,
+    3.42,
+    "Double overhead or more, clean, powerful, hardly any wind. Mid tide, dropping. Too low after 10:00."
+   ]
+  ]
+ },
+ "together": {
+  "area": "Sagres",
+  "from": 13,
+  "to": 16,
+  "who": {
+   "beginner": "mareta",
+   "advanced": "beliche",
+   "expert": "tonel"
+  }
+ },
+ "first": {
+  "made": "2026-12-28T20:24",
+  "picks": {
+   "beginner": "meia-praia",
+   "advanced": "zavial-beach",
+   "expert": "tonel"
+  }
+ }
+}

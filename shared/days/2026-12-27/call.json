@@ -1,0 +1,164 @@
+{
+ "made": "2026-12-28T20:24",
+ "kind": "reconstructed afterwards",
+ "conf": "high",
+ "swell": [
+  [
+   2.4,
+   13.2,
+   320
+  ],
+  [
+   2.5,
+   15.4,
+   321
+  ],
+  [
+   2.6,
+   16.4,
+   321
+  ]
+ ],
+ "wind": [
+  [
+   30,
+   54,
+   359
+  ],
+  [
+   30,
+   54,
+   351
+  ],
+  [
+   30,
+   53,
+   351
+  ]
+ ],
+ "tides": [
+  [
+   "04:20",
+   3.5,
+   "high"
+  ],
+  [
+   "10:40",
+   0.6,
+   "low"
+  ],
+  [
+   "16:55",
+   3.2,
+   "high"
+  ],
+  [
+   "22:50",
+   0.8,
+   "low"
+  ]
+ ],
+ "sun": [
+  "07:48",
+  "17:24"
+ ],
+ "water": 16,
+ "picks": {
+  "beginner": [
+   [
+    "meia-praia",
+    9,
+    11,
+    9.0,
+    0.6,
+    "Knee to waist, clean, light N offshore. Low tide, dropping."
+   ],
+   [
+    "mareta",
+    8,
+    10,
+    6.4,
+    0.79,
+    "Waist to chest, mostly clean, strong N offshore. Mid tide, dropping."
+   ],
+   [
+    "burgau",
+    13,
+    15,
+    5.7,
+    0.72,
+    "Knee to waist, clean, moderate N offshore. Mid tide, rising. Too low before 13:00."
+   ]
+  ],
+  "advanced": [
+   [
+    "arrifana",
+    11,
+    15,
+    7.9,
+    1.85,
+    "Head high plus, clean, powerful, sheltered from the N wind. Low tide, rising. Too full after 15:00."
+   ],
+   [
+    "zavial-beach",
+    11,
+    15,
+    6.7,
+    1.6,
+    "Head high plus, mostly clean, powerful, strong N offshore. Low tide, rising."
+   ],
+   [
+    "beliche",
+    13,
+    15,
+    4.9,
+    1.29,
+    "Chest high, mostly clean, strong N offshore. Mid tide, rising. Too low before 13:00."
+   ]
+  ],
+  "expert": [
+   [
+    "arrifana-point",
+    14,
+    16,
+    6.2,
+    2.32,
+    "Overhead, clean, powerful, moderate N offshore. Mid tide, rising. Too low before 14:00."
+   ],
+   [
+    "zavial-point",
+    13,
+    15,
+    4.9,
+    1.64,
+    "Head high plus, mostly clean, powerful, strong N offshore. Mid tide, rising. Too full after 15:00."
+   ],
+   [
+    "arrifana",
+    13,
+    15,
+    5.3,
+    1.91,
+    "Head high plus, clean, powerful, sheltered from the N wind. Mid tide, rising. Too full after 15:00."
+   ]
+  ]
+ },
+ "together": {
+  "area": "Sagres",
+  "from": 8,
+  "to": 11,
+  "who": {
+   "beginner": "mareta",
+   "advanced": "tonel",
+   "expert": "tonel"
+  }
+ },
+ "first": {
+  "made": "2026-12-28T20:24",
+  "picks": {
+   "beginner": "meia-praia",
+   "advanced": "arrifana",
+   "expert": "arrifana-point"
+  }
+ }
+}

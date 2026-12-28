@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-28",
+ "from": "13:00",
+ "to": "13:30",
+ "spot": "beliche",
+ "face_m": 1.6,
+ "approx": true,
+ "ratings": {
+  "advanced": 3
+ },
+ "notes": "Similar to the 27th, slightly smaller. Very crowded.",
+ "predicted_m": null,
+ "model_m": 1.4,
+ "by": "Florian"
+}

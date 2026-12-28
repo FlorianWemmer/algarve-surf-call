@@ -1,6 +1,6 @@
 """Learn from the diary: how far off was the forecast at each spot, and what does that say about the others?
 
-diary/observations.json holds one entry per surf check. Each one compares the face height we saw with what the
+shared/sightings/ holds one file per surf check and person. Each one compares the face height we saw with what the
 model said. The gap is split into three parts, each starting at zero and moved only as far as the evidence allows:
 
     log(seen / predicted) = whole coast + this stretch of coast + this spot + eyeballing error
@@ -15,10 +15,10 @@ import json, math
 from datetime import date, datetime
 from pathlib import Path
 
-import model
+import model, share
 
 ROOT = Path(__file__).resolve().parent.parent
-DIARY = ROOT / "diary/observations.json"
+SIGHTINGS = ROOT / "shared/sightings"
 SD = {"height": {"all": .07, "region": .13, "spot": .22, "noise": .20},
       "quality": {"all": .5, "region": .5, "spot": 1.1, "noise": 1.6}}
 SPOT_SD = {"sagres": .34, "south": .40}      # height: starting values are weaker where swell has to wrap, so learn faster there
@@ -29,7 +29,27 @@ CAM_SHARE = 1 / 6                            # how far one webcam reading moves 
 
 
 def entries():
-    return json.loads(DIARY.read_text(encoding="utf-8")) if DIARY.exists() else []
+    """Everything the group saw, oldest first."""
+    found = [json.loads(f.read_text(encoding="utf-8")) for f in SIGHTINGS.glob("*.json")] if SIGHTINGS.exists() else []
+    return sorted(found, key=lambda o: (o["date"], o["from"], o["spot"], o.get("by") or ""))
+
+
+def file_of(o):
+    """One file per sighting and person. Logging the same spot and start time again replaces your own entry."""
+    cam = "_cam" if o.get("source") == "cam" else ""
+    return SIGHTINGS / f"{o['date']}_{o['from'].replace(':', '')}_{o['spot']}_{share.slug(o.get('by') or '')}{cam}.json"
+
+
+def save(o):
+    SIGHTINGS.mkdir(parents=True, exist_ok=True)
+    file_of(o).write_text(json.dumps(o, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def company(o, others):
+    """How many of us looked at the same spot within the hour. Two people at one beach are not two separate proofs."""
+    t = lambda x: int(x["from"][:2]) * 60 + int(x["from"][3:5])
+    return sum(x["spot"] == o["spot"] and x["date"] == o["date"] and x.get("face_m") is not None and abs(t(x) - t(o)) <= 60
+               and (x.get("source") == "cam") == (o.get("source") == "cam") for x in others)
 
 
 def ratings(o):
@@ -98,7 +118,7 @@ def mean_at(series, times, day, start, end):
 def entry(o):
     """What the page and the journal show for one diary entry."""
     said = o.get("predicted_m") if o.get("predicted_m") is not None else o["_model"]
-    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "short", "notes")
+    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "short", "notes", "by")
     return {k: o.get(k) for k in keep} | {"ratings": ratings(o), "said": None if said is None else round(said, 2), "blind": o.get("predicted_m") is not None}
 
 
@@ -119,7 +139,7 @@ def corrections(raw, today=None):
             o["_model"] = o.get("model_m")
         if o.get("face_m") is not None and (o["_model"] or 0) > .1:
             H.append((o["spot"], max(-1.2, min(1.2, math.log(max(.1, o["face_m"]) / o["_model"]))), age(o),
-                      (1 if min(o["face_m"], o["_model"]) > .4 else 1.8) * (cam_noise(known[o["spot"]]) if o.get("source") == "cam" else 1.6 if o.get("approx") else 1),
+                      math.sqrt(company(o, seen)) * (1 if min(o["face_m"], o["_model"]) > .4 else 1.8) * (cam_noise(known[o["spot"]]) if o.get("source") == "cam" else 1.6 if o.get("approx") else 1),
                       date.fromisoformat(o["date"]).toordinal()))   # near flat or not measured: ratios say less
     size = lambda day=None: {k: math.exp(v) for k, v in posterior(H, base["spots"], "height", day).items()}
     height = size()
