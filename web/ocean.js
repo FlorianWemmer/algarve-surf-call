@@ -259,7 +259,8 @@ function oceanScene(T, canvas) {
   scene.add(sea);
   const paddle = makeRider(T,scene,uniforms);
 
-  let az = -.31, elevation = .18, radius = 29;
+  let az = -.31, elevation = .18, radius = 29, target = 29, panX = 0, panZ = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0, previous = 0, dirty = true;
   function render(ms) {
@@ -267,6 +268,9 @@ function oceanScene(T, canvas) {
     if (!visible || document.hidden || $('details').open || !canvas.clientWidth) return;
     if (dirty || ms-previous >= 32) {
       if (moving && previous && ms > previous) uniforms.clock.value += (ms-previous)/1000;
+      const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
+      radius += (target-radius)*(reduce.matches ? 1 : 1-Math.exp(-15*dt));
+      if (Math.abs(target-radius)<.02) radius = target;
       previous = ms;
       dirty = false;
       const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -275,12 +279,14 @@ function oceanScene(T, canvas) {
         renderer.setSize(w*scale,h*scale,false);
       camera.aspect = w/h;
       camera.updateProjectionMatrix();
-      camera.position.set(radius*Math.sin(az),Math.max(radius*Math.tan(elevation),1.6+uniforms.face.value*.65),radius*Math.cos(az)-29);
-      camera.lookAt(0,0,-29);
+      const lift = Math.max(elevation,1.24*T.MathUtils.smoothstep(radius,38,175));
+      const reach = radius*Math.cos(lift);
+      camera.position.set(panX+reach*Math.sin(az),Math.max(radius*Math.sin(lift),1.6+uniforms.face.value*.65),panZ+reach*Math.cos(az)-29);
+      camera.lookAt(panX,0,panZ-29);
       paddle();
       renderer.render(scene,camera);
     }
-    if (moving) frame = requestAnimationFrame(render);
+    if (moving || radius !== target) frame = requestAnimationFrame(render);
   }
   function invalidate() {
     dirty = true;
@@ -300,29 +306,55 @@ function oceanScene(T, canvas) {
     elevation = clamp(elevation+dy,.055,1.15);
     invalidate();
   }
-  let x, y;
+  function zoom(next) {
+    target = clamp(next,8,175);
+    $('zoom').value = target;
+    invalidate();
+  }
+  function pan(dx,dy) {
+    const scale = .69*radius/canvas.clientHeight, c = Math.cos(az), s = Math.sin(az);
+    panX = clamp(panX-scale*(c*dx+s*dy),-38,38);
+    panZ = clamp(panZ-scale*(c*dy-s*dx),-80,12);
+    invalidate();
+  }
+  const pointers = new Map();
+  const gap = (a,b) => Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
   canvas.onpointerdown = e => {
-    if (!e.isPrimary) return;
     canvas.setPointerCapture(e.pointerId);
-    x = e.clientX;
-    y = e.clientY;
+    pointers.set(e.pointerId,e);
   };
   canvas.onpointermove = e => {
-    if (!e.isPrimary || !canvas.hasPointerCapture(e.pointerId)) return;
-    orbit((x-e.clientX)*.005,(e.clientY-y)*.005);
-    x = e.clientX;
-    y = e.clientY;
+    const last = pointers.get(e.pointerId);
+    if (!last) return;
+    const dx = e.clientX-last.clientX, dy = e.clientY-last.clientY;
+    pointers.set(e.pointerId,e);
+    if (pointers.size === 2) {
+      const other = [...pointers.values()].find(p => p !== e);
+      zoom(target*Math.max(5,gap(last,other))/Math.max(5,gap(e,other)));
+      pan(dx/2,dy/2);
+    } else if (e.shiftKey || e.buttons === 2 || radius>100) pan(dx,dy);
+    else orbit(-dx*.005,dy*.005);
   };
+  canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = e => pointers.delete(e.pointerId);
+  canvas.oncontextmenu = e => e.preventDefault();
+  canvas.addEventListener('wheel',e => {
+    e.preventDefault();
+    const delta = e.deltaY*(e.deltaMode === 1 ? 16 : 1);
+    zoom(target*Math.exp(clamp(delta*(e.ctrlKey ? .012 : .003),-.6,.6)));
+    if (!e.ctrlKey && e.deltaX) orbit(-e.deltaX*.003,0);
+  },{passive:false});
   canvas.onkeydown = e => {
+    if (e.key === '+' || e.key === '=') zoom(target/1.3);
+    if (e.key === '-') zoom(target*1.3);
     const delta = {ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];
     if (delta) { e.preventDefault(); orbit(...delta); }
   };
-  $('zoom').oninput = e => { radius = +e.target.value; invalidate(); };
-  $('view').onclick = () => {
-    [az,elevation,radius] = elevation > .45 ? [-.31,.18,29] : [.48,.82,40];
-    $('zoom').value = radius;
-    invalidate();
-  };
+  $('zoom').oninput = e => zoom(+e.target.value);
+  function home() {
+    az = -.31; elevation = .18; panX = panZ = 0;
+    zoom(29);
+  }
+  $('view').onclick = home;
   const label = () => { $('play').textContent = moving ? 'Pause' : 'Play'; };
   label();
   $('play').onclick = () => { moving = !moving; previous = 0; label(); invalidate(); };
@@ -334,6 +366,7 @@ function oceanScene(T, canvas) {
         coast.geometry.dispose();
         coast.material.dispose();
       }
+      home();
       beach = spot.id;
       coast = headlands(T,spot,grain);
       scene.add(coast);

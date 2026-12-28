@@ -48,7 +48,7 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #brief h1{font-size:clamp(29px,4vw,48px);letter-spacing:-.02em}
 #brief p{margin-top:6px}
 #scene{position:relative;height:100vh;height:100dvh;isolation:isolate;color:white;background:linear-gradient(#759caa,#b2c7c8 28%,#387787 30%,#073543);--edge:clamp(18px,4vw,72px)}
-#scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#041c31a6,transparent 29%,transparent 54%,#021922eb)}
+#scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#041c31a6,transparent 36%,transparent 54%,#021922eb)}
 #ocean{position:absolute;inset:0;width:100%;height:100%;z-index:-2;cursor:grab;touch-action:none}
 #ocean:active{cursor:grabbing}
 #scene :focus-visible,#scene label:focus-within{outline:2px solid white;outline-offset:4px}
@@ -57,6 +57,7 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #scene label{position:relative;display:inline-flex;align-items:center;gap:10px}
 #scene select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 #scene label::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#callLine{display:block;line-height:1.3;margin-top:5px;font-weight:500;text-shadow:0 1px 4px #001822}
 #sceneTop small{display:block;letter-spacing:.17em;font-size:11px;text-transform:uppercase;font-weight:600}
 #placeLabel{font:600 clamp(30px,4vw,56px)/1.12 'Barlow Semi Condensed',sans-serif;letter-spacing:-.02em}
 #scene button,#dateMenu{font:600 16px Barlow,system-ui,sans-serif;padding:0 16px;min-height:44px;border-radius:30px;background:#07232f91;border:1px solid #ffffff45}
@@ -210,7 +211,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
  <canvas id="ocean" tabindex="0" aria-label="Drag or use arrow keys to look around"></canvas>
  <p id="status" role="status">Loading the sea…</p>
  <div id="sceneTop">
-  <div><small>Algarve · Simulation</small><label><span id="placeLabel"></span><select id="place" aria-label="Beach"></select></label></div>
+  <div><small>Algarve · Simulation</small><label><span id="placeLabel"></span><select id="place" aria-label="Beach"></select></label><span id="callLine"></span></div>
   <label id="dateMenu"><span id="dateLabel"></span><select id="dateSelect" aria-label="Forecast day"></select></label>
  </div>
  <div id="readout">
@@ -225,10 +226,10 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
   <div id="timeline"><output id="clock"></output><input type="range" id="scrub" min="0" step="1" aria-label="Local hour"></div>
  </div>
  <div id="options" hidden>
-  <button id="play">Pause</button> <button id="view">Switch view</button>
+  <button id="play">Pause</button> <button id="view">Reset view</button>
   <small>Camera distance</small>
-  <input type="range" aria-label="Camera distance" id="zoom" min="10" max="44" value="29">
-  <small>Illustrative surfer for scale</small>
+  <input type="range" aria-label="Camera distance" id="zoom" min="8" max="175" value="29">
+  <small>Pinch or scroll to zoom · Drag to orbit<br>Two fingers or Shift-drag to pan<br>Illustrative surfer for scale</small>
  </div>
 </section>
 <dialog id="details" aria-label="Full surf forecast">
@@ -440,6 +441,9 @@ function drawSpot() {
   const tides = d.tides.map(t => `${t[2] === 'high' ? 'High' : 'Low'} ${t[0]}`).join(', ');
   updateOcean?.(h,s);
   const hour = p2(D.hours[S.hour]) + ':00';
+  const lead = d.picks[S.level].spots[0], best = lead && d.best[S.level][lead];
+  const pick = lead ? (lead === s.id ? '' : spots[lead].name + ' ') + span(best[0],best[1]) + ' · ' + best[3].toFixed(1) + ' m' : 'No recommended session';
+  $('callLine').textContent = NAME[S.level] + ' · ' + pick;
   $('place').value = s.id;
   $('placeLabel').textContent = s.name;
   $('dateSelect').value = S.day;
@@ -508,8 +512,8 @@ $('levels').addEventListener('click', e => { const b = pick(e); if (!b) return; 
 $('days').addEventListener('click', e => { const b = pick(e); if (!b) return; S.day = +b.dataset.i; focusPick(); const k = $('days').scrollLeft; draw(); $('days').scrollLeft = k; reveal(S.spot); $('day-' + S.day).focus({preventScroll: true}); });
 $('call').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; if (b.dataset.l) S.level = b.dataset.l; S.cam = 0; S.spot = b.dataset.s; const w = day().best[S.level][S.spot]; S.hour = D.hours.indexOf(b.dataset.h ? +b.dataset.h : Math.floor((w[0] + w[1] - 1) / 2)); draw(); reveal(S.spot); });
 const choose = e => { const b = pick(e); if (!b) return; if (S.spot !== b.dataset.s) S.cam = 0; S.spot = b.dataset.s; if (b.dataset.h) S.hour = +b.dataset.h; draw(); return b; };
-$('map').addEventListener('click', choose);
-$('map').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const b = choose(e); if (b) { e.preventDefault(); $('m-' + S.spot).focus(); } } });
+$('map').addEventListener('click', e => { if (choose(e)) $('details').close(); });
+$('map').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const b = choose(e); if (b) { e.preventDefault(); $('details').close(); } } });
 $('grid').addEventListener('click', e => { if (e.target.id === 'more') { S.all = !S.all; drawGrid(); return; } if (choose(e)) reveal(S.spot); });
 const east = () => { const m = $('map'); $('east').classList.toggle('on', m.scrollWidth - m.clientWidth - m.scrollLeft > 260); };
 $('map').addEventListener('scroll', east, {passive: true});
