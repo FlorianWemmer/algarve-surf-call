@@ -13,18 +13,26 @@ function waveNumber(period, height) {
 
 const waves = `
 uniform float clock, face, omega, k, wind, closing;
+uniform float excursion, groupSpeed, interval, between;
 vec3 surfaceAt(vec3 base, out vec3 crest) {
   float x = base.x, d = -base.z;
   float bank = 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x));
-  float inside = 1. - smoothstep(bank-12., bank+4., d);
+  float inside = 1. - smoothstep(bank-16.,bank,d);
   float breaking = smoothstep(bank-12.,bank,d) * (1.-smoothstep(bank,bank+7.,d));
   float phase = k*(d-29.) + omega*(clock-2.) + .28*sin(x*.087+d*.04) + .12*sin(x*.28);
-  float group = .84 + .16*cos(phase*.26 + x*.024);
-  float a = .5*face*group*(1.-.73*inside);
+  // Group velocity carries the set envelope. Start with a representative
+  // three-wave set. The clock is illustrative, never a real arrival time.
+  float localTime = clock-2.+(d-29.)/groupSpeed;
+  float age = abs(mod(localTime+.5*interval,interval)-.5*interval);
+  float set = 1.-smoothstep(4.7,11.,age*omega);
+  float lull = between*(.86+.14*cos(.39*phase+x*.021));
+  float group = mix(lull,1.,set)*(.94+.06*cos(.72*phase+x*.037));
+  float loss = group*(1.-.73*inside);
+  float a = .5*face*loss;
   float peak = cos(phase), slope = sin(phase);
-  float steep = min(.73, k*a + .37 + .19*breaking);
+  float travel = min(.72/k,excursion*loss*(1.+.39*breaking));
   float y = a*(peak + .18*cos(2.*phase) + .05*cos(3.*phase))/1.05;
-  float z = -d + steep*slope/k + .26*breaking*a*peak;
+  float z = -d + travel*slope + .26*breaking*a*peak;
   // Cross seas and short wind ripples ride on the shoaling set.
   float chop = (.012 + .085*wind)*min(1.,face*2.)*(1.-smoothstep(18.,68.,abs(x)+abs(d-29.)));
   y += chop*(sin(x*.89 + d*1.4 + clock*4.) + .55*sin(d*2.71-x*1.6+clock*5.6));
@@ -227,12 +235,12 @@ function headlands(T, spot, grain, reef, tide) {
 // A single illustrative rider for scale. The board samples the same surface
 // as the water mesh, including the shoreward displacement of steep crests.
 function makeRider(T,scene,sea) {
-  const anchor = new T.Vector3(), angles = new T.Vector2();
+  const anchor = new T.Vector3(), angles = new T.Vector2(), dive = new T.Vector2();
   const material = new T.ShaderMaterial({
-    uniforms:{...sea,anchor:{value:anchor},angles:{value:angles}},
+    uniforms:{...sea,anchor:{value:anchor},angles:{value:angles},dive:{value:dive}},
     vertexShader: waves + `
       uniform vec3 anchor;
-      uniform vec2 angles;
+      uniform vec2 angles, dive;
       varying vec3 tint;
       void main(){
         vec3 unused;
@@ -240,7 +248,8 @@ function makeRider(T,scene,sea) {
         vec3 bow = surfaceAt(anchor+.75*dir,unused);
         vec3 tail = surfaceAt(anchor-.75*dir,unused);
         vec3 centre = surfaceAt(anchor,unused);
-        vec3 forward = normalize(bow-tail);
+        centre.y = mix(centre.y,-.82,dive.x);
+        vec3 forward = normalize(mix(normalize(bow-tail),dir,dive.x)+vec3(0.,dive.y,0.));
         vec3 right = normalize(cross(vec3(0.,1.,0.),forward));
         vec3 up = cross(forward,right);
         mat3 basis = mat3(right*cos(angles.y)+up*sin(angles.y),up*cos(angles.y)-right*sin(angles.y),forward);
@@ -275,28 +284,71 @@ function makeRider(T,scene,sea) {
     bone.quaternion.setFromUnitVectors(vertical,axis.normalize());
     part(a.clone().lerp(b,.5),width,length*.5+r*.45,r,color);
   }
-  const smooth = T.MathUtils.smoothstep;
+  const {smoothstep:smooth,lerp,clamp} = T.MathUtils;
+  const tau = 2*Math.PI;
+  const offset = (x,d) => .28*Math.sin(.087*x+.04*d)+.12*Math.sin(.28*x);
   return () => {
-    const period = Math.PI*2/sea.omega.value;
+    const omega = sea.omega.value, k = sea.k.value, period = tau/omega;
     model.visible = sea.face.value >= .45 && period >= 4;
     if (!model.visible) return;
-    const cycle = 3*period, speed = sea.omega.value/sea.k.value;
-    const ride = Math.min(4,12/speed,period*.48);
-    const t = (sea.clock.value+period-2)%cycle-period;
-    // Accelerate onto the wave, turn across the face and paddle back outside.
-    const turn = smooth(t,ride-.6,ride+1.1), back = smooth(t,ride,2*period-2);
-    const stand = smooth(t,.15,1.05)*(1-smooth(t,ride-.65,ride+.35));
-    const drive = smooth(t,-1,.4);
-    const travel = Math.min(t,ride)*(.98+(speed-.98)*drive);
-    anchor.z = -29 + Math.min(4,.58/sea.k.value) + travel*(1-back)-period*back;
-    anchor.x = -1.5+Math.max(0,Math.min(t,ride))*1.5*(1-back);
-    const stroke = 2*Math.PI*(Math.round(.69*cycle)*t/cycle+.17*Math.sin(2*Math.PI*t/period));
-    angles.set(.5*stand+Math.PI*(turn-smooth(t,2*period-2,2*period))+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-stand));
+    const cycle = 3*period, end = cycle-2, t = sea.clock.value%cycle-2;
+    const speed = omega/k, easy = S.level==='beginner';
+    const skill = easy ? 0 : S.level==='expert' ? 1 : .65;
+    const open = 1-sea.closing.value;
+    const ride = Math.min(3.8,14/speed,period*.58);
+    // Integral of a smooth velocity ramp. Ease onto the crest and off again.
+    const ramp = (a,b) => {
+      const u = clamp((t-a)/(b-a),0,1);
+      return (b-a)*u*u*u*(1-.5*u)+Math.max(0,t-b);
+    };
+    const drive = ramp(-.8,.2)-.3, follow = drive-ramp(ride-.45,ride+.45);
+    const pace = (.32+skill*(.5+2.4*open))*Math.min(1,speed/3);
+    const peak = -3*open;
+    const x = peak-pace*(ramp(.1,.7)-ramp(ride-.45,ride+.45));
+    const trim = smooth(t,.45,1.55)*skill*open;
+    const initial = Math.min(4.5,.55/k), ahead = initial*(1-.4*trim);
+    // Track the shoreward face while crossing the moving shoulder. Invert
+    // the same phase perturbation used by the water mesh before displacement.
+    function depth(x,time,lead) {
+      const base = 29-speed*time-lead;
+      let d = base;
+      for (let i=0;i<3;i++) d = base-offset(x,d)/k;
+      return d;
+    }
+    const z = -depth(x,follow,ahead)+(t-drive);
+    const turn = smooth(t,ride-.35,ride+.85), reset = smooth(t,end-2,end);
+    const back = smooth(t,ride+.35,end-1);
+    const start = -depth(peak,-.3,initial)-1.7;
+    anchor.set(lerp(x,peak,back),0,lerp(z,start,back)+(t-end)*reset);
+    const stroke = tau*(Math.round(.69*cycle)*t/cycle+.17*Math.sin(omega*t));
+    const carve = -Math.atan2(pace,speed)*smooth(t,.1,.7);
+    const heading = lerp(carve,-Math.PI-Math.atan2(peak-x,z-start),turn)*(1-reset);
+    angles.set(heading+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-smooth(t,0,.72)*(1-turn))-.15*trim*(1-turn));
+    // Relative speed matters as the board paddles into an approaching crest.
+    const phase = k*(-anchor.z-29)+omega*t+offset(anchor.x,-anchor.z);
+    const uBack = clamp((t-ride-.35)/(end-ride-1.35),0,1);
+    const closingSpeed = (z-start)*6*uBack*(1-uBack)/(end-ride-1.35);
+    const dt = Math.atan2(Math.sin(phase),Math.cos(phase))/(omega+k*closingSpeed);
+    const out = easy ? 0 : smooth(t-dt,ride+1,ride+1.25)*(1-smooth(t-dt,end-3,end-2));
+    const grip = out*smooth(dt,-1.1,-.72)*(1-smooth(dt,.55,1.05));
+    const tuck = out*smooth(dt,-.72,-.12)*(1-smooth(dt,.1,.8));
+    dive.set(tuck,grip*.45*(smooth(dt,-.42,.04)+smooth(dt,.02,.42)-1));
+    const drop = 1-smooth(t,ride-.48,ride+.3);
+    const push = smooth(t,0,.72)*drop, stand = smooth(t,.62,1.2)*drop;
+    const plant = smooth(t,-.2,0)*drop;
     count = 0;
     // Alternate an example wipeout with a clean ride in larger or closing surf.
     // This is animation timing, never a probability of falling.
-    const set = Math.floor((sea.clock.value+period-2)/cycle);
-    const wipe = (sea.face.value >= 1.5 || sea.closing.value >= .6) && set%2 === 0;
+    const set = Math.floor(sea.clock.value/cycle);
+    // Sample the GLSL envelope once at the takeoff crest. Hold that energy
+    // through the whole ride instead of resampling as the board advances.
+    const elapsed = set*cycle, interval = sea.interval.value;
+    const ageAtPeak = Math.abs((elapsed+interval/2)%interval-interval/2);
+    const phaseAtPeak = omega*elapsed;
+    const lull = sea.between.value*(.86+.14*Math.cos(.39*phaseAtPeak+peak*.021));
+    const energy = lerp(1,lull,smooth(ageAtPeak*omega,4.7,11));
+    const rideFace = sea.face.value*energy*(.94+.06*Math.cos(.72*phaseAtPeak+peak*.037));
+    const wipe = (rideFace>=1.5 || (rideFace>=.8 && sea.closing.value>=.6)) && set%2===1;
     const age = t-Math.min(.94,ride*.45);
     const flight = wipe ? Math.max(0,age) : 0;
     const impact = smooth(flight,.56,.87), recovery = smooth(flight,1.18,2.55);
@@ -305,15 +357,15 @@ function makeRider(T,scene,sea) {
     part(point(0,.035,-.22*separation),.285,.06,1.06,board);
     falling = flight>0 && recovery<1;
     if (falling) {
-      const launch = Math.min(3.4,1.85+.55*sea.face.value);
+      const launch = Math.min(3.4,1.85+.55*rideFace);
       const rise = Math.max(-1.3,flight*(launch-4.905*flight));
       const lift = (1-recovery)*(rise+(1.04*impact*smooth(flight,1.04,1.38)));
       fall.makeRotationFromEuler(new T.Euler(2.35*smooth(flight,0,.96)*(1-smooth(flight,1,1.36)),0,.7*separation));
       fall.setPosition(-.91*separation,.55+lift,1.33*separation);
       fall.multiply(pivot.makeTranslation(0,-.55,0));
     }
-    const hip = point(0,.17+.45*stand,-.22+.14*stand);
-    const neck = point(.08*stand,.36+.75*stand,.36-.29*stand);
+    const hip = point(0,.17+.12*push+.33*stand+.1*grip,-.22+.14*stand);
+    const neck = point(.08*stand,.36+.34*push+.41*stand+.2*grip-.24*tuck,.36-.29*stand);
     limb(hip,neck,.14,vest,.2);
     part(hip,.17,.115,.15);
     part(neck.clone().add(point(0,.12,.08)),.104,.135,.112,skin);
@@ -321,6 +373,10 @@ function makeRider(T,scene,sea) {
     for (const side of [-1,1]) {
       const knee = point(.11*side,.16,-.62).lerp(point(.21,.33,.34*side),stand);
       const foot = point(.11*side,.15,-1.03).lerp(point(0,.117,.36*side-.07),stand);
+      if (side===1) {
+        knee.lerp(point(.11,.36,-.45),grip);
+        foot.lerp(point(.08,.12,-.78),grip);
+      }
       limb(hip.clone().add(point(side*.09,0,0)),knee,.094);
       limb(knee,foot,.068);
       part(foot,.065,.05,.116);
@@ -329,6 +385,8 @@ function makeRider(T,scene,sea) {
       const theta = Math.PI*(u-.2);
       const shoulder = neck.clone().add(point(.165*side,-.055,-.035));
       const hand = shoulder.clone().add(point(.16*side,-.21-.32*Math.sin(2*theta),.55*Math.cos(2*theta)));
+      hand.lerp(point(.23*side,.095,.25),plant);
+      hand.lerp(point(.25*side,.09,.38),grip);
       hand.lerp(neck.clone().add(point(.54*side,-.1+.06*side,.4*side)),stand);
       const arm = hand.clone().sub(shoulder), length = Math.min(.667,arm.length());
       arm.normalize();
@@ -519,6 +577,7 @@ function oceanScene(T, canvas) {
   grain.magFilter = T.LinearFilter;
   grain.needsUpdate = true;
   const uniforms = {tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
+                    excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},drift:{value:0},k:{value:0}};
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
     uniforms, side:T.BackSide, depthWrite:false,
@@ -755,7 +814,7 @@ function oceanScene(T, canvas) {
     if (delta) { e.preventDefault(); orbit(...delta); }
   };
   function home() {
-    const tonel=beach.spot.id==='tonel', x=tonel ? 38 : 0, z=tonel ? 21 : -coast.position.z;
+    const tonel=beach.spot.id==='tonel', x=tonel ? 38 : -4, z=tonel ? 21 : -coast.position.z;
     const c=Math.cos(bearing), s=Math.sin(bearing);
     travel({x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:tonel ? 78 : 29,
             yaw:(tonel ? -1.24 : -.31)-bearing,pitch:tonel ? .29 : .18});
@@ -817,6 +876,12 @@ function oceanScene(T, canvas) {
     uniforms.face.value = h[0];
     uniforms.omega.value = 2*Math.PI/period;
     uniforms.k.value = waveNumber(period,h[0]);
+    const rhythm = day().rhythm?.[spot.id]?.[S.hour];
+    const k = uniforms.k.value, kh = k*Math.max(.2,h[0]/.78);
+    uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
+    uniforms.groupSpeed.value = .5*uniforms.omega.value/k*(1+2*kh/Math.sinh(2*kh));
+    uniforms.interval.value = Math.max(4*period,(rhythm?.[0] ?? 0)*60);
+    uniforms.between.value = rhythm?.[4]!=null && h[0]>0 ? Math.min(1,rhythm[4]/h[0]) : .78;
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.drift.value = h[4] === 'x' ? -1 : h[4] === 'n' ? 1 : 0;
     uniforms.closing.value = h[9];

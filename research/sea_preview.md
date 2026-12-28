@@ -8,9 +8,13 @@ Local terrain uses the [2011 coastal survey and gap fills](terrain.md) on an 81 
 
 The break line, crest shape, white water and light are illustrative. The local seabed grid is too coarse to place individual sandbanks. The close-out estimate affects how much of a crest foams at once. The preview cannot locate rip currents or predict the next wave. Compare it with the dated observations and the camera, which may show a nearby beach.
 
-The page loads Three.js in the background. **Forecast** opens the map and the daily call. **View** opens the camera controls. Drag or use the arrow keys to orbit 360°, pinch or scroll to zoom, and pan with two fingers, Shift-drag or WASD. Sand width and inland relief are illustrative. Motion pauses off screen and starts paused when reduced motion is enabled.
+The page loads Three.js in the background. **Forecast** opens picks over the region and local details at a beach. Motion pauses off screen and starts paused when reduced motion is enabled.
+
+The horizontal wave excursion uses the linear surface-orbit amplitude divided by tanh(kh), with a steepness limit. Dissipation begins on the shoreward side of the break. A [group velocity](https://research-explorer.ista.ac.at/download/470/7359/wavepackets_final.pdf#page=10) derived from the same dispersion relation transports a three-wave envelope. When available, the selected hour supplies a typical set interval and the height between sets. The preview begins on an example set, independent of the time to the next real set.
 
 The single animated surfer provides scale. It does not represent a crowd count or indicate that conditions are safe. The board follows the surface at its nose, centre and tail. Opposite arms alternate with a pull spanning roughly 20–70% of a stroke, informed by [a simulated paddling study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4638342/). The route, cadence and takeoff are examples.
+
+A [laboratory pop-up study](https://www.mdpi.com/1424-8220/21/5/1783) informs the 1.2-second transition through a hand push into a crouch. Experienced riders follow the open shoulder by tracking the crest phase, then [duck dive](https://www.gosurfperth.com/how-to-paddle-past-the-impact-zone-and-into-the-lineup/) on the way out. The illustrative path uses a simplified breaking line.
 
 In larger or closing surf the animation alternates a ride and a wipeout. The rider separates from the board on a gravity-driven arc and resurfaces. It does not estimate the risk of falling.
 
