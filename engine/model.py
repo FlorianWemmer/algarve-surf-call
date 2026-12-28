@@ -25,7 +25,11 @@ LEVELS = ("beginner", "advanced", "expert")
 FACE = 1.0                       # sizes are set waves (1.27 x the average large wave) as surfers call them (0.8 of trough to crest)
 G = 9.81
 WRAP_PERIOD = [(6, .7), (9, .85), (12, 1.0), (18, 1.05)]                  # local rule: short swell hardly gets round
-BUOY = {"ncep_gfswave016": 1.06, "gwam": .93}     # measured / modelled at the Sines buoys, five winters (research/buoy_validation.md)
+BUOY = {"ncep_gfswave016": 1.05}                  # measured / modelled at the Sines buoys, five winters (research/buoy_validation.md)
+MIX = {"meteofrance_wave": 3, "ecmwf_wam": 2, "ncep_gfswave016": 1}       # height off the coast is this weighted mean; EWAM and GWAM did not help off Sines
+GROW = [(3, 1.0), (7, 1.05)]                      # by days ahead: in winter the models run low the further out they look
+RANGE = [(0, .11), (3, .14), (5, .16), (7, .21)]  # by days ahead: 8 days in 10 the measured height off Sines was within this share of ours
+APART = .25                                       # highest minus lowest of the three models, as a share of the mean. Beyond this the range is 1.45 x as wide
 # Shares traced over the real sea floor: "blend" with the older estimate on the Sagres and south coast, "off", or "trace" alone everywhere
 SEAFLOOR = os.environ.get("SURF_SEAFLOOR", "blend")
 _f = ROOT / "data/geo/seafloor.json"
@@ -84,24 +88,37 @@ def trains(cell, i, offshore, whole=True):
     return [(h * k, t, d) for h, t, d in out if h > 0.05 and t > 2 and d is not None], src
 
 
+def days_ahead(raw, t):
+    """How far ahead an hour is, counted from the moment the forecast was pulled. Past days replayed: 0."""
+    made = raw.get("fetched")
+    return max(0.0, (datetime.fromisoformat(t) - datetime.fromisoformat(made)).total_seconds() / 86400) if made else 0.0
+
+
+def size_range(lead, spread):
+    """Honest range of the height off the coast, as a share: 0.14 means +-14% on 8 days in 10. Not measured beyond 7 days: None.
+
+    The step from there to the beach adds its own, larger miss."""
+    return lerp(lead, RANGE) * (1.45 if spread > APART else 1) if lead <= 7 else None
+
+
 def prepare(raw):
-    """Per hour: agreement of the wave models offshore. Per cell: NOAA-to-Meteo-France ratio."""
-    models = ("meteofrance_wave", "ewam", "gwam", "ncep_gfswave016", "ecmwf_wam")
+    """Per hour: blended height and agreement of the wave models offshore. Per cell: NOAA-to-Meteo-France ratio."""
     off = {}
     for key in ("W3", "SW"):
         c, rows = raw["waves"][key], []
         for i in range(len(c["time"])):
-            hs = {m: c[f"wave_height_{m}"][i] * BUOY.get(m, 1) for m in models if c.get(f"wave_height_{m}") and c[f"wave_height_{m}"][i] is not None}
-            med = st.median(hs.values()) if hs else None
+            hs = {m: c[f"wave_height_{m}"][i] * BUOY.get(m, 1) for m in MIX if c.get(f"wave_height_{m}") and c[f"wave_height_{m}"][i] is not None}
+            mean = sum(MIX[m] * h for m, h in hs.items()) / sum(MIX[m] for m in hs) if hs else None
+            best = mean * lerp(days_ahead(raw, c["time"][i]), GROW) if hs else None
             base = hs.get("meteofrance_wave")
-            k = 1.0 if not base or base < 0.3 else max(0.85, min(1.18, (med / base) ** 0.5))
-            spread = (max(hs.values()) - min(hs.values())) / med if len(hs) > 2 and med else 0.5
+            k = 1.0 if not base or base < 0.3 else max(0.75, min(1.35, best / base))
+            spread = (max(hs.values()) - min(hs.values())) / mean if len(hs) > 2 and mean else 0.5
             # Meteo-France gives a mean period; the others give the peak, which is what sets breaking size and bend.
             g = lambda n: (c.get(n) or [None] * (i + 1))[i]
             peaks = [p for p in (g("swell_wave_peak_period_gwam"), g("swell_wave_period_ncep_gfswave016"), g("wave_peak_period_ecmwf_wam")) if p]
             tm = g("swell_wave_period_meteofrance_wave")
             peak = max(1.05, min(1.5, st.median(peaks) / tm)) if peaks and tm else PEAK
-            rows.append({"k": k, "spread": spread, "n": len(hs), "hs": med, "peak": peak,
+            rows.append({"k": k, "spread": spread, "n": len(hs), "hs": best, "peak": peak,
                          "tp": st.median(peaks) if peaks else None, "dir": g("wave_direction_meteofrance_wave") or g("wave_direction_ncep_gfswave016")})
         off[key] = rows
     for c in raw["waves"].values():
@@ -344,7 +361,7 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
 def blend_wind(w, i):
     """Vector mean of the wind models, speed kept as the mean of speeds."""
     us = vs = sp = gu = n = g = 0
-    for m in ("ecmwf_ifs", "ecmwf_ifs", "best_match", "meteofrance_arpege_europe", "gfs_seamless"):  # ECMWF counts double: closest to the Sagres station
+    for m in ("ecmwf_ifs", "ecmwf_ifs", "best_match", "meteofrance_arpege_europe", "gfs_seamless"):  # ECMWF counts double. Other weights came out within 3% at Sagres, Sines and Faro
         s, d = (w.get(f"wind_speed_10m_{m}") or [None] * (i + 1))[i], (w.get(f"wind_direction_10m_{m}") or [None] * (i + 1))[i]
         if s is None or d is None:
             continue

@@ -138,12 +138,12 @@ def together(spots, rows, drive):
     return best and {"area": best[1], "from": best[2], "to": best[3], "who": best[4]}
 
 
-def confidence(lead, spread, src):
-    if lead <= 2 and spread < .3:
+def confidence(lead, spread):
+    """high: measured height off Sines within 12% of ours on 8 days in 10. medium: 16%. low: 23%. The wind call fades at the same pace."""
+    together = spread <= model.APART
+    if lead <= 3 and together:
         return "high"
-    if lead <= 5 and spread < .45 and src == "meteofrance_wave":
-        return "medium"
-    return "low"
+    return "medium" if lead <= 3 or lead <= 5 and together else "low"
 
 
 def snapshot(out, now):
@@ -213,7 +213,7 @@ def main(now=None, keep=False):
             "water": round(raw["sea"]["sagres"]["sea_surface_temperature"][mid] or 0),
             "air": [round(raw["wind"]["sagres"]["temperature_2m_best_match"][idx[f"{key}T{h:02d}:00"]] or 0) for h in HOURS],
             "rain": round(sum(raw["wind"]["sagres"]["precipitation_best_match"][idx[f"{key}T{h:02d}:00"]] or 0 for h in light), 1),
-            "conf": confidence(lead, o[mid]["spread"], out["hours"][spots[0]["id"]][mid]["src"]), "spread": round(o[mid]["spread"], 2),
+            "conf": confidence(lead, o[mid]["spread"]), "spread": round(o[mid]["spread"], 2), "within": round(model.size_range(lead, o[mid]["spread"]) or 0, 2) or None,
             "picks": picks, "best": best,
             "h": {s["id"]: [[round(r["face"], 2), round(r["wind"]), round(r["gust"]), round(r["wdir"]), {"onshore": "n", "cross": "c", "offshore": "x"}[r["sector"]], round(r["period"], 1),
                              *(r["fit"][lv] for lv in model.LEVELS), round(r["shape"], 2)] for r in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots},
@@ -250,7 +250,8 @@ def show(data, day=None):
         raise SystemExit(f"No forecast for {want}. Loaded: {data['days'][0]['d']} to {data['days'][-1]['d']}.")
     name = {s["id"]: s for s in data["spots"]}
     mid = D["swell"][5]
-    print(f"{D['d']}  swell {mid[0]} m {mid[1]} s {compass(mid[2])}  confidence {D['conf']}  light {D['sun'][0]}-{D['sun'][1]}")
+    within = f" (swell +-{D['within']:.0%})" if D["within"] else ""
+    print(f"{D['d']}  swell {mid[0]} m {mid[1]} s {compass(mid[2])}  confidence {D['conf']}{within}  light {D['sun'][0]}-{D['sun'][1]}")
     print("tides  " + "  ".join(f"{k} {t} ({v:.1f} m)" for t, v, k in D["tides"]))
     for lv in data["levels"]:
         p = D["picks"][lv]

@@ -8,10 +8,9 @@
 
 ## Size corrections learned so far
 
-- Cabanas Velhas: -37%
-- Mareta: -34%
-- Zavial: +29%
-- Beliche: +29%
+- Cabanas Velhas: -36%
+- Mareta: -33%
+- Zavial: +31%
+- Beliche: +31%
 - Martinhal: -28%
-- Zavial point: +22%
-- Tonel: -3%
+- Zavial point: +24%
