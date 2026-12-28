@@ -75,7 +75,12 @@ def words(spot, w, rows, level):
     before = [x for h, x in rows if h < w["from"]]
     here = sum(x["fit"][level] for x in r) / len(r)
     tail = ""
-    if after and after[0]["fit"][level] < here - 1.2:
+    edge = lambda x: x["shape"] - sum(y["shape"] for y in r) / len(r) > .08 and x["shape"] > .18                # closes out more just outside the window
+    if after and edge(after[min(1, len(after) - 1)]):
+        tail = f" Close-outs likelier after {w['to']:02d}:00."
+    elif before and edge(before[-1]):
+        tail = f" Close-outs likelier before {w['from']:02d}:00."
+    elif after and after[0]["fit"][level] < here - 1.2:
         nxt = after[min(1, len(after) - 1)]
         if nxt["ws"] < last["ws"] - .12:
             tail = f" Too windy after {w['to']:02d}:00."

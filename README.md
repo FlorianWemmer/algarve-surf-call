@@ -42,7 +42,7 @@ What happened so far: [the surf log](shared/README.md). A new trip: `python3 sur
 ## How it decides
 
 1. Swell, wind and tide from several public models, checked against buoys off Sines and Faro (up to five winters). Two models and easterly seas get a small correction.
-2. How much of that swell reaches each beach, from the real coastline and published studies.
+2. How much of that swell reaches each beach, from the real coastline, the sea floor and published studies.
 3. Breaking height, wind shelter per direction, tide preference, and limits per level for 26 spots.
 4. Close-outs: how likely the whole beach breaks at once, from size, tide and how lined-up the swell is. Some close-outs cost little; a total close-out means no surf, so the score drops to zero. This part is young: it rests on guides' limits and few examples.
 5. Our sightings: each one corrects that beach a lot, its neighbours a little, and fades with time. Webcam sightings count much less than your own eyes.
@@ -72,6 +72,7 @@ This is a hobby forecast, not safety advice.
 - **Waves, wind, sea level:** [Open-Meteo](https://open-meteo.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), free for non-commercial use, with models from Météo-France, DWD, ECMWF and NOAA. We combine and recalculate the values for each beach. The stored test days also contain ERA5 data: generated using Copernicus Climate Change Service information; neither the European Commission nor ECMWF is responsible for any use of it.
 - **Buoys for the checks:** Copernicus Marine in situ data with buoys of the Instituto Hidrográfico, and Puertos del Estado.
 - **Measured wind:** [IPMA](https://www.ipma.pt).
+- **Sea floor:** EMODnet Bathymetry Consortium: [EMODnet Digital Bathymetry (DTM 2024)](https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We traced waves over it.
 - **Coastline and roads:** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The files in `data/geo/` are derived from it and stay under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
 - **Past surf reports:** dates and conditions noted from the public diaries of [Surf Guide Algarve](https://www.surfguidealgarve.com/) and [Swell-Algarve](https://swell-algarve.com/), with thanks. Every entry links to its source.
 - **Webcams:** embedded from [Windy](https://www.windy.com/webcams) and YouTube, or linked. The pictures belong to their providers; please don't republish them.

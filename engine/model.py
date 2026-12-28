@@ -1,11 +1,12 @@
 """Offshore forecast -> what each spot does, hour by hour, and who it suits.
 
 Steps, per spot and hour
- 1 swell   three wave trains from the wave model
+ 1 swell   three wave trains from the wave model, plus whatever its total holds beyond them
  2 shelter how much of each train reaches the beach
            west coast: open cell off the beach x what the real coastline lets through (engine/geometry.py)
-           south coast: Atlantic swell on the open west side x a share per spot, direction and period (WRAP), because
-           the wave models disagree up to 19-fold inside the bays; plus local S-E sea from the cell off the beach
+           south coast: Atlantic swell on the open west side x a share per spot, direction and period, because the wave
+           models disagree up to 19-fold inside the bays: geometric mean of rays traced over the real sea floor
+           (research/seafloor.md) and an estimate from diffraction (engine/geometry.py); plus local S-E sea
  3 break   deep-water height + period -> breaking face height (Komar & Gaughan 1973, scaled to faces)
  4 learn   multiply by the correction learned from our own diary (engine/learn.py)
  5 wind    how each wind direction behaves at that beach, from local knowledge
@@ -25,6 +26,10 @@ FACE = 1.0                       # sizes are set waves (1.27 x the average large
 G = 9.81
 WRAP_PERIOD = [(6, .7), (9, .85), (12, 1.0), (18, 1.05)]                  # local rule: short swell hardly gets round
 BUOY = {"ncep_gfswave016": 1.06, "gwam": .93}     # measured / modelled at the Sines buoys, five winters (research/buoy_validation.md)
+# Shares traced over the real sea floor: "blend" with the older estimate on the Sagres and south coast, "off", or "trace" alone everywhere
+SEAFLOOR = os.environ.get("SURF_SEAFLOOR", "blend")
+_f = ROOT / "data/geo/seafloor.json"
+TRANSFER = json.loads(_f.read_text(encoding="utf-8")) if _f.exists() else {}
 EASTERLY = 1.23                                   # same, for easterly sea on the south coast (Faro buoys)
 SHORT = [(6, .6), (9, .82), (12, 1.0)]
 SPREAD = [(5, 30), (9, 22), (13, 16), (18, 13)]   # degrees either side of the main direction, by period
@@ -45,24 +50,37 @@ def angdiff(a, b):
 
 
 # ---------- 1 swell ----------
-def trains(cell, i, offshore):
-    """[(height, period, from-direction)] and the model that supplied them."""
+PEAK, ENERGY = 1.31, 1.19        # peak and energy period of a wave train, as multiples of the mean period Meteo-France gives
+
+
+def missing(parts, total, period, direction):
+    """[(height, mean period, from-direction)] of the swell that is in the model's total but in none of its parts.
+
+    Meteo-France hands out two swells at most, and only one for past days. What is left over follows from the total's
+    energy, energy flux and mean direction (tested where the second swell is known, research/long_swell.md).
+    """
+    rest = total ** 2 - sum(h * h for h, _, _ in parts)
+    if rest <= 0.1 * total ** 2 or not period or direction is None:
+        return []
+    t = (total ** 2 * period / ENERGY - sum(h * h * t for h, t, _ in parts)) / rest
+    side = -sum(h * h * math.sin(math.radians(angdiff(d, direction))) for h, _, d in parts if d is not None) / rest
+    return [(math.sqrt(rest), max(3.0, min(16.0, t)), (direction + math.degrees(math.asin(max(-1, min(1, side))))) % 360)]
+
+
+def trains(cell, i, offshore, whole=True):
+    """[(height, peak period, from-direction)] and the model that supplied them. whole: add what the parts leave out."""
     m = "meteofrance_wave"
     v = lambda name, mod=m: (cell.get(f"{name}_{mod}") or [None] * (i + 1))[i]
+    parts = lambda mod: [(v(f"{p}_height", mod) or 0, v(f"{p}_period", mod) or 0, v(f"{p}_direction", mod)) for p in ("swell_wave", "secondary_swell_wave", "tertiary_swell_wave", "wind_wave")]
     if v("wave_height") is not None:
-        out = []
-        out.append((v("swell_wave_height") or 0, (v("swell_wave_period") or 0) * offshore["peak"], v("swell_wave_direction")))
-        out.append((v("secondary_swell_wave_height") or 0, (v("secondary_swell_wave_period") or 0) * 1.1, v("secondary_swell_wave_direction")))
-        out.append((v("wind_wave_height") or 0, (v("wind_wave_period") or 0) * 1.15, v("wind_wave_direction")))
-        k = offshore["k"]
-        src = m
+        first, *others = parts(m)
+        if whole:
+            others += missing([first, *others], v("wave_height"), v("wave_period"), v("wave_direction"))
+        out = [(first[0], first[1] * offshore["peak"], first[2])] + [(h, t * PEAK, d) for h, t, d in others]
+        k, src = offshore["k"], m
     else:                                            # beyond Meteo-France range: NOAA, scaled to match it where both exist
-        n = "ncep_gfswave016"
-        out = [(v("swell_wave_height", n) or 0, v("swell_wave_period", n) or 0, v("swell_wave_direction", n)),
-               (v("secondary_swell_wave_height", n) or 0, v("secondary_swell_wave_period", n) or 0, v("secondary_swell_wave_direction", n)),
-               (v("wind_wave_height", n) or 0, v("wind_wave_period", n) or 0, v("wind_wave_direction", n))]
-        k = cell["noaa_scale"]
-        src = n
+        src = "ncep_gfswave016"
+        out, k = parts(src), cell["noaa_scale"]
     return [(h * k, t, d) for h, t, d in out if h > 0.05 and t > 2 and d is not None], src
 
 
@@ -82,7 +100,7 @@ def prepare(raw):
             g = lambda n: (c.get(n) or [None] * (i + 1))[i]
             peaks = [p for p in (g("swell_wave_peak_period_gwam"), g("swell_wave_period_ncep_gfswave016"), g("wave_peak_period_ecmwf_wam")) if p]
             tm = g("swell_wave_period_meteofrance_wave")
-            peak = max(1.05, min(1.5, st.median(peaks) / tm)) if peaks and tm else 1.31
+            peak = max(1.05, min(1.5, st.median(peaks) / tm)) if peaks and tm else PEAK
             rows.append({"k": k, "spread": spread, "n": len(hs), "hs": med, "peak": peak,
                          "tp": st.median(peaks) if peaks else None, "dir": g("wave_direction_meteofrance_wave") or g("wave_direction_ncep_gfswave016")})
         off[key] = rows
@@ -125,8 +143,28 @@ def wrap(spot, direction, period):
 
     wrap_scale comes from a local guide's log: the swells on which each beach was really surfed (research/calibration.md).
     """
-    k = lerp(direction, spot["wrap"]) * spot.get("wrap_scale", 1)
+    north = direction % 360
+    k = lerp(north if north > 180 else north + 360, spot["wrap"]) * spot.get("wrap_scale", 1)      # 5 deg lies beyond 345, not before 230
     return min(1.0, k * lerp(period, WRAP_PERIOD))
+
+
+def seafloor(spot, direction, period):
+    """Share traced over the real sea floor: refraction and shelter, no shoaling. None where there is no table."""
+    t = TRANSFER.get(spot["id"]) if SEAFLOOR != "off" else None
+    if not t:
+        return None
+    n, step = len(t["dirs"]), t["dirs"][1] - t["dirs"][0]                  # directions go all the way round
+    j, f = int(direction % 360 // step) % n, direction % 360 / step % 1
+    a, b = (lerp(period, list(zip(t["periods"], t["share"][q]))) for q in (j, (j + 1) % n))
+    return a * (1 - f) + b * f
+
+
+def reach(spot, direction, period, old):
+    """The share we use. The west coast keeps the older one: the depth grid is too coarse for its headlands and gained nothing."""
+    new = seafloor(spot, direction, period)
+    if new is None or (SEAFLOOR == "blend" and spot["region"] == "west"):
+        return old
+    return new if SEAFLOOR == "trace" else min(1.1, math.sqrt(new * old) * spot.get("floor_scale", 1))
 
 
 def arriving(spot, raw, off, view, i):
@@ -139,8 +177,8 @@ def arriving(spot, raw, off, view, i):
         tr, src = trains(raw["waves"][spot["cell"]], i, w3)
         return [(h * exposure(spot, view, d, t), t, d) for h, t, d in tr], src
     atlantic, src = trains(raw["waves"]["SW"], i, off["SW"][i])
-    local, _ = trains(raw["waves"][spot["cell"]], i, {"k": 1.0, "peak": w3["peak"]})
-    out = [(h * wrap(spot, d, t), t, d) for h, t, d in atlantic if 225 <= d <= 360 or d < 20]
+    local, _ = trains(raw["waves"][spot["cell"]], i, {"k": 1.0, "peak": w3["peak"]}, whole=False)      # in a bay the rest is mostly Atlantic swell, counted above
+    out = [(h * reach(spot, d, t, wrap(spot, d, t)), t, d) for h, t, d in atlantic if 225 <= d <= 360 or d < 20]
     out += [(h * EASTERLY * exposure(spot, view, d, t), t, d) for h, t, d in local if 70 <= d < 225]
     return out, src
 
@@ -259,7 +297,7 @@ PERIOD = {
 CLOSING = {"beginner": .3, "advanced": 1.0, "expert": 1.0}    # score lost when every set closes out: no open face, no surf (beginners still have white water)
 
 
-TOTAL = [(.55, 0), (.75, .15), (.88, .55), (.97, 1)]           # many close-outs with open sections in between are fine; only a total close-out is no surf
+TOTAL = [(.05, 0), (.5, .2), (.75, .4), (.88, .7), (.97, 1)]  # many close-outs with open sections in between are fine, but the risk of a total one counts; that one is no surf
 
 
 def fit(spot, level, face, period, wind, tide_frac, bias=0.0, rising=True, closing=0.0):
@@ -285,11 +323,11 @@ def fit(spot, level, face, period, wind, tide_frac, bias=0.0, rising=True, closi
 def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     o = off["W3" if spot["region"] == "west" else "SW"][i]
     parts, src = arriving(spot, raw, off, view, i)
-    e = sum(h * h for h, _, _ in parts)
-    h0 = math.sqrt(e)
-    per = sum(h * h * t for h, t, _ in parts) / e if e else 0
+    e, flux = sum(h * h for h, _, _ in parts), sum(h * h * t for h, t, _ in parts)
+    raw_face = face_height(math.sqrt(e), flux / e) if e else 0.0      # energy flux adds up over the trains, breaker heights do not
+    per = sum(h * h * t * t for h, t, _ in parts) / flux if e else 0  # each train counts by the flux it brings to the break
     tf, trend = tide_state(z, ext, i)
-    raw_face = face_height(h0, per) * spot["factor"]
+    raw_face *= spot["factor"]
     if spot.get("tide_size"):                                     # beaches that nearly stop breaking at some tide
         raw_face *= lerp(tf, [(0.1, spot["tide_size"][0]), (0.5, spot["tide_size"][1]), (0.9, spot["tide_size"][2])])
     face = raw_face * corr.get("daily", {}).get(day, corr["height"]).get(spot["id"], 1.0)
@@ -330,6 +368,8 @@ def load_spots():
     for s in spots:
         if s["region"] != "west":
             s["wrap"], s["wrap_scale"] = wraps[s["id"]]["share"], wraps[s["id"]]["scale"]
+            if SEAFLOOR == "blend" and "scale" in TRANSFER.get(s["id"], {}):      # the log correction, refitted for the blend
+                s["wrap_scale"], s["floor_scale"] = 1, TRANSFER[s["id"]]["scale"]
     return spots
 
 

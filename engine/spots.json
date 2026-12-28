@@ -88,12 +88,12 @@
   "current": 1,
   "hollow": 0.5,
   "closes": {
-   "face": 2.33,
+   "face": 2.12,
    "tide": [
-    1,
-    0.75
+    0.82,
+    0.71
    ],
-   "from": "guides' closing face 2.0 m; too big offshore 2.5 m"
+   "from": "55 webcam pictures on 41 days (engine/tune.py)"
   }
  },
  {
@@ -411,7 +411,7 @@
   "facing": 281,
   "cell": "W3",
   "wind": "carrapateira",
-  "factor": 1.02,
+  "factor": 1.06,
   "quality": {
    "beginner": 0.95,
    "advanced": 0.95,
@@ -466,12 +466,12 @@
   "current": 2,
   "hollow": 0.5,
   "closes": {
-   "face": 3.87,
+   "face": 3.08,
    "tide": [
-    0.75,
-    1
+    0.77,
+    0.77
    ],
-   "from": "guides' closing face 3.0 m; too big offshore 3 m"
+   "from": "44 webcam pictures on 39 days (engine/tune.py)"
   }
  },
  {
@@ -944,7 +944,7 @@
   "facing": 171,
   "cell": "S1",
   "wind": "sagres",
-  "factor": 1.07,
+  "factor": 1.08,
   "quality": {
    "beginner": 0.95,
    "advanced": 0.75,
@@ -1596,7 +1596,7 @@
   "facing": 171,
   "cell": "S3",
   "wind": "burgau",
-  "factor": 0.94,
+  "factor": 1.05,
   "quality": {
    "beginner": 0.65,
    "advanced": 0.75,
@@ -1746,7 +1746,7 @@
   "facing": 140,
   "cell": "S4",
   "wind": "lagos",
-  "factor": 0.9,
+  "factor": 1.11,
   "quality": {
    "beginner": 0.9,
    "advanced": 0.65,
@@ -1895,7 +1895,7 @@
   "facing": 198,
   "cell": "S6",
   "wind": "portimao",
-  "factor": 0.66,
+  "factor": 0.76,
   "quality": {
    "beginner": 0.75,
    "advanced": 0.8,

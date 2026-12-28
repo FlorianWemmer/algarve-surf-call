@@ -12,6 +12,7 @@ import fetch, model
 
 ROOT = Path(__file__).resolve().parent.parent
 PACK = ROOT / "data/backtest_days.json.gz"
+PARTS = ROOT / "data/backtest_partitions.json.gz"     # the other wave models' trains, on file since autumn 2024
 CACHE = ROOT / "data/backtest"
 PHOTO = 1.16          # sizes read off photos run high: people photograph good waves. Taken from the west coast, where the physics is checked.
 
@@ -23,6 +24,9 @@ def stored():
     """The past days already on file: {date: waves and wind of that day}."""
     if not _days:
         _days.update(json.loads(gzip.open(PACK, "rt").read()) if PACK.exists() else {})
+        for d, cells in (json.loads(gzip.open(PARTS, "rt").read()) if PARTS.exists() else {}).items():
+            for c in _days.get(d, {"waves": {}})["waves"].keys() & cells.keys():
+                _days[d]["waves"][c] |= {k: v for k, v in cells[c].items() if not k.endswith("meteofrance_wave")}
     return _days
 
 
@@ -35,7 +39,7 @@ def day(d):
     lat, lon = fetch.points(fetch.CELLS)
     base = {"timezone": "Europe/Lisbon", "start_date": d, "end_date": d}
     wm = "meteofrance_wave" if d >= "2021-10-01" else "era5_ocean"
-    vs = [v for v in fetch.WAVE_VARS if wm != "era5_ocean" or not v.startswith("secondary")]
+    vs = [v for v in fetch.WAVE_VARS if wm != "era5_ocean" or not v.startswith(("secondary", "tertiary"))]
     waves = fetch.get("https://marine-api.open-meteo.com/v1/marine", {"latitude": lat, "longitude": lon, "hourly": ",".join(vs), "models": wm, **base})
     lat, lon = fetch.points(fetch.WIND_SITES)
     host = "https://historical-forecast-api.open-meteo.com/v1/forecast" if d >= "2022-11-24" else "https://archive-api.open-meteo.com/v1/archive"

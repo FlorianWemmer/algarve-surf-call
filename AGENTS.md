@@ -54,6 +54,8 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `engine/learn.py` | how sightings correct the model |
 | `engine/share.py` | pull and push |
 | `engine/geometry.py` | swell shares from the real coastline; run it after moving a spot or changing `facing` |
+| `engine/tune.py` | sizes and close-out limits of the beaches with a webcam, from old reports and `research/cam_archive.json` |
+| `engine/bench.py` | judges any change on old reports; keep `2025-07-01` onwards as the final test: `python3 engine/bench.py 2025-07-01` |
 | `engine/backtest.py` | replays about 100 past days with known conditions |
 | `web/template.html` | the page |
 | `.github/workflows/page.yml` | builds and publishes the page |

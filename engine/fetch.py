@@ -22,6 +22,7 @@ WAVE_MODELS = ["meteofrance_wave", "ewam", "gwam", "ncep_gfswave016", "ecmwf_wam
 WAVE_VARS = ["wave_height", "wave_direction", "wave_period", "wave_peak_period",
              "swell_wave_height", "swell_wave_direction", "swell_wave_period", "swell_wave_peak_period",
              "secondary_swell_wave_height", "secondary_swell_wave_direction", "secondary_swell_wave_period",
+             "tertiary_swell_wave_height", "tertiary_swell_wave_direction", "tertiary_swell_wave_period",      # NOAA only
              "wind_wave_height", "wind_wave_direction", "wind_wave_period"]
 WIND_SITES = {
     "arrifana": (37.294, -8.866), "carrapateira": (37.18, -8.905), "vilabispo": (37.09, -8.95),
