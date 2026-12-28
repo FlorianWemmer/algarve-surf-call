@@ -30,11 +30,11 @@ small{font-size:14px}
 
 header{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:16px 12px}
 header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
-#brief{padding-block:12px 20px}
-#brief h1{font-size:clamp(29px,4vw,48px);letter-spacing:-.02em}
+#brief{padding-block:4px 10px}
+#brief h1{letter-spacing:-.02em;margin-block:2px 10px}
 #brief p{margin-top:6px}
 #scene{position:relative;height:100vh;height:100dvh;isolation:isolate;color:white;background:linear-gradient(#759caa,#b2c7c8 28%,#387787 30%,#073543);--edge:clamp(18px,4vw,72px)}
-#scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#041c31a6,transparent 36%,transparent 54%,#021922eb)}
+#scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#021922bf,transparent 38%,transparent 54%,#021922f2),radial-gradient(ellipse 420px 220px at 6% 6%,#04162385,transparent),radial-gradient(ellipse 640px 225px at 6% 99%,#031b27b0,transparent)}
 #ocean{position:absolute;inset:0;width:100%;height:100%;z-index:-2;cursor:grab;touch-action:none}
 #ocean:active{cursor:grabbing}
 #markers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -52,7 +52,7 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #scene.regional #sceneTop,#scene.regional #readout{pointer-events:none}
 #scene.regional #sceneTop label,#scene.regional #readout>*{pointer-events:auto}
 #scene.regional #placeLabel{font-size:clamp(26px,3.2vw,40px)}
-#scene.regional::after{background:linear-gradient(#001420ad,transparent 22%,transparent 75%,#001420d9)}
+#scene.regional::after{background:linear-gradient(#001420a6,transparent 29%,transparent 75%,#001420d9),radial-gradient(ellipse 450px 260px at 4% 8%,#001421ba,transparent)}
 #scene :focus-visible,#scene label:focus-within{outline:2px solid white;outline-offset:4px}
 #sceneTop,#readout{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;gap:12px}
 #sceneTop{top:max(22px,env(safe-area-inset-top));align-items:start;justify-content:space-between}
@@ -65,7 +65,7 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #callLine{display:block;text-wrap:balance;line-height:1.3;margin-top:5px;font-weight:500;text-shadow:0 1px 3px #001822,0 0 12px #001822}
 #sceneTop small{display:block;letter-spacing:.17em;font-size:11px;text-transform:uppercase;font-weight:600}
 #placeLabel{font:600 clamp(30px,4vw,56px)/1.12 'Barlow Semi Condensed',sans-serif;letter-spacing:-.02em}
-#scene #readout button,#dateMenu{font:600 16px Barlow,system-ui,sans-serif;padding:0 16px;min-height:44px;border-radius:30px;background:#07232f91;border:1px solid #ffffff45}
+#scene #readout button,#dateMenu{font:600 16px Barlow,system-ui,sans-serif;padding:0 16px;min-height:44px;border-radius:30px;background:#06222ec9;border:0}
 #scene #readout #forecast{background:#fff;color:#092b36}
 #readout{bottom:max(24px,env(safe-area-inset-bottom));align-items:center;flex-wrap:wrap;gap:8px}
 #scene #readout #play{display:grid;place-content:center;width:44px}
@@ -73,7 +73,7 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #play::before{content:"";box-sizing:border-box;width:13px;height:15px;border-inline:4px solid currentColor}
 #play.paused::before{border:7px solid transparent;border-left:12px solid currentColor;border-right:0;transform:translateX(2px)}
 #forecast{margin-left:auto;align-self:flex-end}
-#scene #readout button{padding-inline:9px}
+#scene #readout button{padding-inline:13px}
 #levelMenu{font-size:15px;font-weight:600;min-height:32px}
 #levelMenu::after{content:"";border:solid white;border-width:0 2px 2px 0;width:5px;height:5px;transform:translateY(-2px) rotate(45deg)}
 #conditions{display:flex;gap:clamp(16px,3vw,48px);margin-right:auto}
@@ -86,15 +86,23 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #timeline input{position:static;opacity:1;accent-color:white;height:36px;flex:1;margin:0}
 #clock{font-size:20px;font-weight:600}
 #status{position:absolute;top:43%;width:100%;text-align:center;text-shadow:0 2px 6px #001620}
-#details{color-scheme:dark;position:fixed;inset:auto max(16px,4vw) 106px auto;margin:0;z-index:5;width:min(442px,92vw);max-width:none;max-height:min(66dvh,690px);padding:0;border:1px solid #b5e2ee38;border-radius:22px;color:#f8fdff;background:linear-gradient(128deg,#102f3c,#071a24);box-shadow:0 16px 64px #00182155;overscroll-behavior:contain;scrollbar-width:thin;--soft:#b2cbd3;--line:#b6d9e526;--hot:#7aeee4;--ink:white;--land:#102e3b;--sea:#133c4d;font-size:15px}
+#details{color-scheme:dark;position:fixed;inset:auto max(16px,4vw) 106px auto;margin:0;z-index:5;width:min(442px,92vw);max-width:none;max-height:min(66dvh,690px);padding:0;border:0;border-radius:22px;color:#f8fdff;background:linear-gradient(128deg,#102f3c,#071a24);box-shadow:0 16px 64px #00182155;overscroll-behavior:contain;scrollbar-width:thin;--soft:#c2d7de;--line:#b6d9e526;--hot:#7aeee4;--ink:white;--land:#102e3b;--sea:#133c4d;font-size:15px}
+@supports (backdrop-filter:blur(1px)){
+ #details{background:linear-gradient(130deg,#092633e8,#041621e0);backdrop-filter:blur(19px) saturate(125%)}
+}
+@media(prefers-reduced-transparency:reduce){#details{backdrop-filter:none;background:#0c2631}}
+#details{--r0:#172e38;--r1:#263f49;--r2:#215762;--r3:#237676;--r4:#80e8d8;--t1:#f5fbfb;--t3:#fff;--t4:#092b36}
 #details[open]{display:flex;flex-direction:column;overflow:hidden}
 #panes{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-block:4px 16px}
 #panes [hidden]{display:none}
-#panelNav{padding:6px 10px 0;display:flex;gap:6px;border-bottom:1px solid var(--line)}
-#panelNav button{min-height:44px;text-align:center;color:var(--soft);padding:0 9px;font-weight:600}
+#panelNav{padding:8px 12px 0;display:flex;gap:6px}
+#panelNav button{min-height:44px;text-align:center;color:var(--soft);padding:0 9px;font-weight:500}
 #panelNav [aria-pressed=true]{color:var(--hot);box-shadow:inset 0 -2px var(--hot)}
-#panelNav #back{margin-left:auto;font:26px/1 system-ui;width:42px}
-#details h1,#details h2{font-size:22px}
+#panelNav #back{margin-left:auto;font:24px/1 system-ui;width:40px}
+#details h1,#details h2{font-size:24px}
+#details .caution{line-height:1.38}
+#details small{line-height:1.35}
+#conditions,#clock{text-shadow:0 1px 4px #031420,0 0 14px #021624a8}
 #panes>.wrap{padding-block:12px}
 #plan{display:block;margin-top:6px;line-height:1.35;font-size:15px;color:#a6f6eb;text-shadow:0 1px 3px #001822,0 0 8px #001822;pointer-events:auto}
 #plan:empty{display:none}
@@ -120,17 +128,13 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
  #sceneTop{top:8px}#readout{bottom:6px;gap:4px}
  #conditions{width:auto}#conditions b{font-size:22px}
 }
-.call{padding-block:8px 20px}
-.call>p{margin-top:6px;max-width:62ch}
-.pick{display:grid;grid-template-columns:92px 1fr auto;gap:0 12px;width:100%;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
-.pick:first-of-type{margin-top:16px}
-.pick .who{color:var(--soft);font-size:16px}
-.pick .where{font-size:22px;line-height:1.15;font-weight:600}
-.pick .when{font-size:22px;line-height:1.15;font-weight:600;white-space:nowrap}
-.pick .txt{grid-column:2/-1;font:400 15px/1.4 Barlow,system-ui,sans-serif;color:var(--soft);margin-top:4px}
-.pick .when{text-align:end;grid-column:3}
-button.pick:hover .where{color:var(--hot)}
-
+.call{padding-block:6px 0}
+.pick{display:grid;grid-template-columns:71px 1fr auto;gap:5px 9px;width:100%;align-items:baseline;min-height:42px;padding-block:9px}
+.pick .who{color:var(--soft);font-size:14px}
+.pick .where,.pick .when{font-size:17px;line-height:1.22;font-weight:600}
+.pick .when{color:#a2efe7;text-align:end;white-space:nowrap}
+.pick .txt{grid-column:1/-1;font:400 14px/1.4 Barlow,system-ui,sans-serif;color:var(--soft)}
+button.pick:hover .where{text-decoration:underline;text-underline-offset:4px}
 .map{overflow-x:auto;background:var(--sea);scrollbar-width:none}
 .map svg{display:block;width:1330px;height:auto}
 .mapbox{position:relative}#east{display:none;position:absolute;right:12px;top:10px;min-height:36px;padding:0 12px;border-radius:8px;background:var(--ink);color:var(--land);font-size:15px}#east.on{display:block}
@@ -147,14 +151,14 @@ button.pick:hover .where{color:var(--hot)}
 .sealab{fill:var(--seaink);font:500 15px "Barlow Semi Condensed",Barlow,sans-serif}.sealab.b{font-size:22px;font-weight:600}
 .arrow{fill:none;stroke:var(--seaink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 
-.tide{background:var(--sea);color:var(--seaink);padding-block:5px 14px;margin-top:-1px;position:relative}
+.tide{background:transparent;color:var(--seaink);padding-block:5px 14px;margin-top:-1px;position:relative}
 .tide svg{display:block;width:100%;height:112px;touch-action:pan-y;cursor:ew-resize}
-.tide .wave{fill:light-dark(#0b6079,#0a3543)}
+.tide .wave{fill:#5bcfff25}
 .tide text{fill:var(--seasoft);font:500 14px "Barlow Semi Condensed",Barlow,sans-serif}
 .tide .now{fill:var(--seaink);font-weight:600;font-size:16px}
 .tide .knob{fill:var(--seaink)}
 .tide .bar{stroke:var(--seaink);stroke-width:2}
-.tide .win{fill:var(--r3);opacity:.95}
+.tide .win{fill:var(--hot)}
 input[type=range]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize}
 .scrub{position:relative;isolation:isolate}
 .scrub:focus-within{outline:2px solid var(--seaink);outline-offset:2px;border-radius:6px}
@@ -199,7 +203,7 @@ a{color:inherit;text-underline-offset:3px}a:hover{color:var(--hot)}
 .c0{background:var(--r0);color:var(--soft)}.c1{background:var(--r1);color:var(--t1)}.c2{background:var(--r2);color:var(--t1)}.c3{background:var(--r3);color:var(--t3)}.c4{background:var(--r4);color:var(--t4)}
 .more{margin-top:10px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 
-.diary{border-top:1px solid var(--line);padding-block:32px}
+.diary{padding-block:12px}
 .obs{display:grid;grid-template-columns:110px 1fr;gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}
 .obs:first-of-type{margin-top:14px}
 .cmp{display:grid;grid-template-columns:72px 1fr 52px;gap:4px 8px;align-items:center;font-size:14px;max-width:420px;margin-top:6px}
@@ -210,12 +214,6 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 .cam{padding:12px 12px 6px}.cam header{flex-wrap:wrap}
 .wrap{padding-inline:18px}
 .row{grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}.row .cells{grid-column:1/-1;grid-row:2}.row.head{padding:6px 0;position:sticky;top:-5px;background:var(--land);z-index:1}.row.head>*:not(.cells){display:none}
-.pick{grid-template-columns:72px 1fr auto;gap:4px 8px}
-.pick .txt{grid-column:1/-1}
-.pick .when{grid-row:1}
-.pick .when,.pick .where{font-size:18px}
-.pick .who{font-size:14px}
-#brief{padding-block:4px 10px}
 #guide summary{color:var(--hot)}
 .caution{color:#ffd2a6}
 #spot>h2{margin-bottom:6px}
@@ -285,7 +283,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ALL = ['beginner', 'advanced', 'expert'], LV = D.levels, NAME = {beginner: 'Beginner', advanced: 'Advanced', expert: 'Expert'};
 const spots = Object.fromEntries(D.spots.map(s => [s.id, s]));
-const p2 = n => String(n).padStart(2, '0'), span = (a, b) => `${p2(a)}–${p2(b)}h`;
+const p2 = n => String(n).padStart(2, '0');
 const COMP = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], comp = d => COMP[Math.round(d / 45) % 8];
 const metres = x => x == null ? 'No data' : x.toFixed(1)+' m';
 const speed = x => x == null ? 'No data' : x+' km/h';
@@ -306,6 +304,22 @@ try { const l = localStorage.getItem('surf-level'); if (LV.includes(l)) S.level 
   S.day = i >= 0 ? i : target < new Date(D.days[0].d) ? 0 : D.days.length - 1;
 }
 const day = () => D.days[S.day];
+function endTime(hour, limit=day().surf_light?.[1]) {
+  const end=p2(hour)+':00';
+  return limit && limit<end ? limit : end;
+}
+function span(a,b,limit) {
+  const end=endTime(b,limit);
+  return p2(a)+'–'+(end.endsWith(':00') ? end.slice(0,2)+'h' : end);
+}
+function warnings(spot,start,end) {
+  const d=day();
+  if (d.warnings==null) return '<small class="soft">IPMA warnings unavailable</small>';
+  const from=d.d+'T'+p2(start)+':00', to=d.d+'T'+end;
+  return d.warnings.filter(w=>w.from<to && w.to>from &&
+    (w.area==='FAR' || (w.area==='BJA' && spot.region==='west')))
+    .map(w=>`<p class="caution">IPMA · ${w.area==='FAR' ? 'Algarve' : 'Beja'} · ${esc(w.level)} · ${esc(w.kind)}</p>`).join('');
+}
 const at = (id, h = S.hour) => day().h[id][h];
 const fit = (id, h = S.hour, l = S.level) => at(id, h)[6 + ALL.indexOf(l)];
 
@@ -329,7 +343,7 @@ function leave(id, from) {
   const t = Math.floor((from*60-drive-10)/5)*5;
   const time = p2(Math.floor(t/60)) + ':' + p2(t%60);
   const at = day().d+'T'+time;
-  return drive >= 15 && t >= 0 && at > localNow() ? `<time datetime="${at}">leave ${time}</time>` : '';
+  return drive >= 10 && t >= 0 && at > localNow() ? `<time datetime="${at}">leave ${time}</time>` : '';
 }
 const row = (who,id,a,b) => `<button class="pick" data-s="${id}" data-h="${mid(a,b)}">
   <span class="who">${esc(who)}</span><span class="where">${esc(spots[id].name)}</span><span class="when">${span(a,b)}</span></button>`;
@@ -337,25 +351,35 @@ const mid = (a, b) => Math.floor((a + b - 1) / 2);
 function drawCall() {
   const d = day(), past = d.d < today, me = d.picks[S.level], lead = me.spots[0], b = lead && d.best[S.level][lead];
   const missing = !Object.values(d.best[S.level]).some(Boolean);
-  const title = missing ? `${relDay()}: forecast unavailable` : !lead ? `${relDay()}: no session worth it` : `${relDay()}: ${spots[lead].name}, ${span(b[0], b[1])}`;
+  const plan=me.plan?.[lead], limit=plan?.until;
+  const expired=lead && d.d+'T'+endTime(b[1],limit)<=localNow();
+  $('brief').dataset.expires = lead && !expired ? d.d+'T'+endTime(b[1],limit) : '';
+  const title = missing ? 'Forecast unavailable' : !lead ? 'No session recommended'
+    : `${spots[lead].name} · ${span(b[0],b[1],limit)}`;
   const note = D.notes[d.d] || '';
   const sure = {high: 'Forecast models agree.', medium: 'Forecast models mostly agree.', low: 'Early outlook, expect changes.'}[d.conf];
-  const mine = Object.entries(me.half).map(([part, options]) => options.length ? row(part,...options[0]) : '').join('');
-  const odds = me.odds?.[lead], backup = me.plan_b;
-  const ahead = (Date.parse(d.d)-Date.parse(today))/86400000;
-  const good = odds && ahead>=0 && ahead<4 && d.conf!=='low' ? Math.round(odds[0]*10) : null;
-  const works = me.works;
-  $('brief').innerHTML = `<h1>${esc(title)}</h1>
-    ${good!=null ? `<p>Good session · about ${good} in 10</p>` : ''}
-    ${works ? `<p>Works with sets of ${works[0]} to ${metres(works[1])}</p>` : ''}
-    <p class="soft">${esc(missing ? me.why : [note || (past ? 'Past forecast' : sure), !lead && me.why].filter(Boolean).join(' '))}</p>`;
+  const mine = Object.entries(me.half).map(([part,[first]]) => {
+    if (!first || (first[0]===lead && first[1]===b[0] && first[2]===b[1])) return '';
+    return row(part,...first);
+  }).join('');
+  const backup = me.plan_b, works=me.works;
+  const next=me.next, nextDay=next && D.days.find(x=>x.d===next.d);
+  const watch=plan?.watch?.slice(0,2).join(' '), effort=plan?.paddle;
+  const minutes=effort?.minutes ? Math.max(1,Math.round(effort.minutes)) : null;
+  $('brief').innerHTML = `<h1>${expired ? 'Past forecast · ' : ''}${esc(title)}</h1>
+    ${lead && !expired ? warnings(spots[lead],b[0],endTime(b[1],limit)) : ''}
+    ${watch && !expired ? `<p class="caution">${esc(watch)}</p>` : ''}
+    ${works ? `<p>Works with sets of ${esc(works[0])} to ${metres(works[1])}</p>` : ''}
+    ${minutes ? `<p class="soft">${minutes} min paddle · ${esc(effort.word)}${effort.dives>=2 ? ' · ~'+effort.dives+' duck dives' : ''}</p>` : ''}
+    <p class="soft">${esc(missing ? me.why : [note || (past ? 'Past forecast' : sure), !lead && me.why].filter(Boolean).join(' '))}</p>
+    ${nextDay ? `<p>Next · ${dayName(next.d,{weekday:'short',day:'numeric'})} · ${esc(spots[next.spot].name)} ${span(next.from,next.to,next.until || nextDay.surf_light?.[1])}</p>` : ''}`;
   $('call').innerHTML = (backup ? row('Plan B',backup.spot,backup.from,backup.to) : '') + mine + together(d.picks.together);
 }
 function together(t) {
   if (!t) return '';
   const by = {}, who = {beginner: 'beginners', advanced: 'advanced', expert: 'experts'};
   for (const l of LV) (by[t.who[l]] ??= []).push(who[l]);
-  return `<button class="pick" data-s="${t.who[S.level]}" data-h="${t.from + 1}"><span class="who">Together</span><span class="where">Around ${esc(t.area)}</span><span class="when">${span(t.from, t.to)}</span><span class="txt">${Object.entries(by).map(([s, l]) => `${esc(spots[s].name)} for ${l.join(' and ')}`).join(', ')}. Minutes apart.</span></button>`;
+  return `<button class="pick" data-s="${t.who[S.level]}" data-h="${t.from + 1}"><span class="who">Together</span><span class="where">Around ${esc(t.area)}</span><span class="when">${span(t.from, t.to, t.until)}</span><span class="txt">${Object.entries(by).map(([s, l]) => `${esc(spots[s].name)} for ${l.join(' and ')}`).join(', ')}. Minutes apart.</span></button>`;
 }
 
 const arrow = (x, y, from, len) => {
@@ -394,7 +418,8 @@ function drawTide() {
   const slope = i => (Y(z[Math.min(n - 1, i + 1)]) - Y(z[Math.max(0, i - 1)])) / (Math.min(n - 1, i + 1) - Math.max(0, i - 1)), third = (X(1) - X(0)) / 3;
   for (let i = 1; i < n; i++) path += `C${X(i - 1) + third} ${Y(z[i - 1]) + slope(i - 1) / 3} ${X(i) - third} ${Y(z[i]) - slope(i) / 3} ${X(i)} ${Y(z[i])}`;
   const b = S.spot && d.best[S.level][S.spot], base = DEEP + 12;
-  const win = b && b[2] >= 1.5 ? `<rect class="win" x="${X(b[0] - D.hours[0])}" y="${base}" width="${X(b[1] - D.hours[0]) - X(b[0] - D.hours[0])}" height="4" rx="2"/>` : '';
+  const [hh,mm] = b ? endTime(b[1],d.picks[S.level].plan?.[S.spot]?.until).split(':').map(Number) : [0,0];
+  const win = b && b[2] >= 1.5 ? `<rect class="win" x="${X(b[0] - D.hours[0])}" y="${base}" width="${X(hh+mm/60 - D.hours[0]) - X(b[0] - D.hours[0])}" height="4" rx="2"/>` : '';
   const x = X(S.hour), side = x > W - 170 ? 'end' : 'start', off = side === 'end' ? -10 : 10;
   const dir = S.hour < n - 1 ? z[S.hour + 1] > z[S.hour] : z[S.hour] > z[S.hour - 1];
   const step = W < 560 ? 2 : 1;
@@ -523,13 +548,14 @@ function drawSpot() {
   $('levelName').textContent = NAME[S.level];
   $('levelSelect').value = S.level;
   const session = S.overview ? best : b;
+  const plan = d.picks[S.level].plan?.[S.overview ? lead : s.id];
   $('callLine').textContent = session && session[2] >= 1.5
-    ? span(session[0],session[1]) + ' · ' + metres(session[3]) + (S.overview ? '' : ' · ' + session[2] + '/10')
+    ? span(session[0],session[1],plan?.until) + ' · ' + metres(session[3]) + (S.overview ? '' : ' · ' + session[2] + '/10')
     : !S.overview && !s.levels.includes(S.level) ? 'Outside this level'
     : (S.overview ? !Object.values(d.best[S.level]).some(Boolean) : !b) ? 'No data' : 'No recommended session';
   if ((S.overview || lead===s.id) && best) $('callLine').insertAdjacentHTML('beforeend', leave(lead,best[0]));
   const backup = d.picks[S.level].plan_b;
-  $('plan').textContent = S.overview && backup ? 'Plan B · '+spots[backup.spot].name+' '+span(backup.from,backup.to) : '';
+  $('plan').textContent = S.overview && backup ? 'Plan B · '+spots[backup.spot].name+' '+span(backup.from,backup.to,backup.until) : '';
   $('plan').onclick = () => {
     if (!backup) return;
     S.hour = D.hours.indexOf(mid(backup.from,backup.to));
@@ -560,12 +586,15 @@ function drawSpot() {
   if ($('local').hidden) return;
   drawTide();
   const rhythm = d.rhythm?.[s.id]?.[S.hour];
+  const watch = b && D.hours[S.hour]>=b[0] && D.hours[S.hour]<b[1] && plan?.watch?.slice(0,2).join(' ');
   const paddle = d.paddle?.[s.id];
   const context = h[0]!=null && h[1]!=null && paddle && paddle.h===D.hours[S.hour] && (S.level==='beginner' ? paddle.beginner : !paddle.ok || paddle.levels?.includes(S.level) ? paddle.text : '');
-  const warnings = S.level!=='beginner' && paddle?.warn || [];
+  const hazards = S.level!=='beginner' && paddle?.warn || [];
   $('spot').innerHTML = `<h2>${esc(s.name)} · ${hour}</h2>
+    ${warnings(s,D.hours[S.hour],p2(D.hours[S.hour]+1)+':00')}
+    ${watch && h[0]!=null && h[1]!=null ? `<p class="note caution">${esc(watch)}</p>` : ''}
     ${rhythm ? `<p class="note">Sets of 2 to 4 waves · roughly ${Math.round(rhythm[0])} min apart. Most waits ${Math.round(rhythm[1])} to ${Math.round(rhythm[2])} min.</p>` : ''}
-    ${context ? `<p class="note"><strong>Paddle out · ${p2(paddle.h)}:00</strong><br>${esc(context)}</p>${paddle.ok && S.level!=='beginner' ? '<small class="soft">Satellite estimate · conditions can change</small>' : ''}${warnings.map(w=>`<p class="note caution">${esc(w)}</p>`).join('')}` : ''}
+    ${context ? `<p class="note"><strong>Paddle out · ${p2(paddle.h)}:00</strong><br>${esc(context)}</p>${paddle.ok && S.level!=='beginner' ? '<small class="soft">Satellite estimate · conditions can change</small>' : ''}${hazards.map(w=>`<p class="note caution">${esc(w)}</p>`).join('')}` : ''}
     ${estimate ? `<p class="note">${estimate}</p>` : ''}
     <details id="guide"${$('guide')?.open ? ' open' : ''}><summary>Conditions and beach guide</summary>
     <p class="soft">${esc(s.good)}</p>
@@ -654,12 +683,15 @@ $('cam').addEventListener('click', e => {
 const ro = new ResizeObserver(() => { if (!$('local').hidden) drawTide(); drawMap(); });
 
 // Retire departure advice on pages left open during the morning.
-setInterval(() => {
+function refreshTimes() {
   const current = localNow();
   for (const time of document.querySelectorAll('#callLine time')) {
     if (time.dateTime <= current) time.remove();
   }
-},30000);
+  if ($('details').open && !$('picks').hidden && $('brief').dataset.expires && $('brief').dataset.expires<=current) drawCall();
+}
+setInterval(refreshTimes,30000);
+document.addEventListener('visibilitychange',()=>{ if (!document.hidden) refreshTimes(); });
 focusPick(); drawSpot(); drawDiary(); drawFoot(); ro.observe($('tide'));
 loadSea();
 }
