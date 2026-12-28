@@ -57,7 +57,7 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #scene label{position:relative;display:inline-flex;align-items:center;gap:10px}
 #scene select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 #scene label::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-#callLine{display:block;line-height:1.3;margin-top:5px;font-weight:500;text-shadow:0 1px 4px #001822}
+#callLine{display:block;text-wrap:balance;line-height:1.3;margin-top:5px;font-weight:500;text-shadow:0 1px 3px #001822,0 0 12px #001822}
 #sceneTop small{display:block;letter-spacing:.17em;font-size:11px;text-transform:uppercase;font-weight:600}
 #placeLabel{font:600 clamp(30px,4vw,56px)/1.12 'Barlow Semi Condensed',sans-serif;letter-spacing:-.02em}
 #scene button,#dateMenu{font:600 16px Barlow,system-ui,sans-serif;padding:0 16px;min-height:44px;border-radius:30px;background:#07232f91;border:1px solid #ffffff45}
@@ -306,8 +306,8 @@ const many = new Set(D.diary.map(o => o.by).filter(Boolean)).size > 1, sign = o 
 // newest cam sighting of a spot, if it is at most two days older than the day on screen
 const camOf = id => D.diary.filter(o => o.spot === id && o.source === 'cam' && o.short && o.date <= day().d && (new Date(day().d + 'T12:00') - new Date(o.date + 'T12:00')) / 864e5 <= 2).at(-1);
 // when to set off for a longer drive: driving time plus ten minutes to park and look
-const leave = (id, from) => { const t = from * 60 - spots[id].drive - 10; return spots[id].drive >= 15 ? `<small>leave ${p2(Math.floor(t / 60))}:${p2(Math.floor(t % 60 / 5) * 5)}</small>` : ''; };
-const row = (who, id, from, to, txt, alt, l, h) => `<button class="pick${txt ? '' : ' slim'}" data-l="${l}" data-s="${id}" data-h="${h}" aria-pressed="${l === S.level && id === S.spot}"><span class="who">${who}</span><span class="where">${esc(spots[id].name)}</span><span class="when">${span(from, to)}${txt ? leave(id, from) : ''}</span>${txt ? `<span class="txt">${esc(txt)}</span>` : ''}${txt && camOf(id) ? `<span class="txt onc">Cam ${dayName(camOf(id).date, {weekday: 'short'})}: ${esc(camOf(id).short)}</span>` : ''}${alt ? `<span class="alt">Or ${alt}</span>` : ''}</button>`;
+const leave = (id, from) => { const t = from * 60 - spots[id].drive - 10; return spots[id].drive >= 15 ? `leave ${p2(Math.floor(t / 60))}:${p2(Math.floor(t % 60 / 5) * 5)}` : ''; };
+const row = (who, id, from, to, txt, alt, l, h) => `<button class="pick${txt ? '' : ' slim'}" data-l="${l}" data-s="${id}" data-h="${h}" aria-pressed="${l === S.level && id === S.spot}"><span class="who">${who}</span><span class="where">${esc(spots[id].name)}</span><span class="when">${span(from, to)}${txt && leave(id, from) ? `<small>${leave(id, from)}</small>` : ''}</span>${txt ? `<span class="txt">${esc(txt)}</span>` : ''}${txt && camOf(id) ? `<span class="txt onc">Cam ${dayName(camOf(id).date, {weekday: 'short'})}: ${esc(camOf(id).short)}</span>` : ''}${alt ? `<span class="alt">Or ${alt}</span>` : ''}</button>`;
 const mid = (a, b) => Math.floor((a + b - 1) / 2);
 function drawCall() {
   const d = day(), past = d.d < today, me = d.picks[S.level], lead = me.spots[0], b = lead && d.best[S.level][lead];
@@ -441,9 +441,15 @@ function drawSpot() {
   const tides = d.tides.map(t => `${t[2] === 'high' ? 'High' : 'Low'} ${t[0]}`).join(', ');
   updateOcean?.(h,s);
   const hour = p2(D.hours[S.hour]) + ':00';
+  const crowd = d.crowd?.[s.id]?.[S.hour];
+  const busy = crowd && ['Quiet','Some surfers','Busy'][crowd[3]];
+  const estimate = !crowd ? '' : s.counted
+    ? `${busy} · about ${crowd[0]} in the water across the beach (estimated range ${crowd[1]}–${crowd[2]})`
+    : `${busy} · guide estimate only, no counts here`;
   const lead = d.picks[S.level].spots[0], best = lead && d.best[S.level][lead];
   const pick = lead ? (lead === s.id ? '' : spots[lead].name + ' ') + span(best[0],best[1]) + ' · ' + best[3].toFixed(1) + ' m' : 'No recommended session';
-  $('callLine').textContent = NAME[S.level] + ' · ' + pick;
+  const departure = lead && leave(lead,best[0]);
+  $('callLine').textContent = NAME[S.level] + ' · ' + pick + (departure ? ' · ' + departure : '');
   $('place').value = s.id;
   $('placeLabel').textContent = s.name;
   $('dateSelect').value = S.day;
@@ -467,6 +473,7 @@ function drawSpot() {
       <div><b>${Math.round(h[9]*100)}%</b>chance of a full close-out</div>
       <div><b>${s.drive} min</b>drive from ${esc(D.home)}</div>
     </div>
+    ${estimate ? `<p class="note"><strong>Crowd at ${hour}</strong> · ${estimate}</p>` : ''}
     <div class="fits">${LV.map(l => s.levels.includes(l) ? `<span class="chip c${tier(fit(s.id, S.hour, l))}">${NAME[l]} ${fit(s.id, S.hour, l).toFixed(0)}</span>` : '').join('')}</div>
     ${b && b[2] >= 1.5 && s.levels.includes(S.level) ? `<p class="note"><strong>Best ${span(b[0], b[1])}.</strong> ${esc(b[4])}</p>` : s.levels.includes(S.level) ? '' : `<p class="note"><strong>Not a ${NAME[S.level].toLowerCase()} spot.</strong></p>`}
     <p class="note">${esc(s.tip)}</p><p class="note"><strong>Watch out:</strong> ${esc(s.hazard)}</p>
