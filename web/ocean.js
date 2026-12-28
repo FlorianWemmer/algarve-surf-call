@@ -11,17 +11,14 @@ function waveNumber(period, height) {
   return k;
 }
 
-const surface = `
+const waves = `
 uniform float clock, face, omega, k, wind, closing;
-varying vec3 world;
-varying vec3 crest;
-
-void main() {
-  float x = position.x, d = -position.z;
+vec3 surfaceAt(vec3 base, out vec3 crest) {
+  float x = base.x, d = -base.z;
   float bank = 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x));
   float inside = 1. - smoothstep(bank-12., bank+4., d);
   float breaking = smoothstep(bank-12.,bank,d) * (1.-smoothstep(bank,bank+7.,d));
-  float phase = k*(d-29.) + omega*clock + .28*sin(x*.087+d*.04) + .12*sin(x*.28);
+  float phase = k*(d-29.) + omega*(clock-2.) + .28*sin(x*.087+d*.04) + .12*sin(x*.28);
   float group = .84 + .16*cos(phase*.26 + x*.024);
   float a = .5*face*group*(1.-.73*inside);
   float peak = cos(phase), slope = sin(phase);
@@ -35,7 +32,14 @@ void main() {
   float section = smoothstep(-.5,.75,sin(.22*x+.071*d)+.45*sin(.65*x+clock*.45));
   float lip = mix(section,1.,closing);
   crest = vec3(peak, lip*breaking, inside);
-  world = vec3(x,y,z);
+  return vec3(x,y,z);
+}`;
+
+const surface = waves + `
+varying vec3 world;
+varying vec3 crest;
+void main() {
+  world = surfaceAt(position,crest);
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
 }`;
 
@@ -116,6 +120,108 @@ function headlands(T, spot, grain) {
   }));
 }
 
+// A single illustrative rider for scale. The board samples the same surface
+// as the water mesh, including the shoreward displacement of steep crests.
+function makeRider(T,scene,sea) {
+  const anchor = new T.Vector3(), angles = new T.Vector2();
+  const material = new T.ShaderMaterial({
+    uniforms:{...sea,anchor:{value:anchor},angles:{value:angles}},
+    vertexShader: waves + `
+      uniform vec3 anchor;
+      uniform vec2 angles;
+      varying vec3 tint;
+      void main(){
+        vec3 unused;
+        vec3 dir = vec3(sin(angles.x),0.,cos(angles.x));
+        vec3 bow = surfaceAt(anchor+.75*dir,unused);
+        vec3 tail = surfaceAt(anchor-.75*dir,unused);
+        vec3 centre = surfaceAt(anchor,unused);
+        vec3 forward = normalize(bow-tail);
+        vec3 right = normalize(cross(vec3(0.,1.,0.),forward));
+        vec3 up = cross(forward,right);
+        mat3 basis = mat3(right*cos(angles.y)+up*sin(angles.y),up*cos(angles.y)-right*sin(angles.y),forward);
+        vec3 p = centre + basis*(instanceMatrix*vec4(position,1.)).xyz;
+        mat3 m = mat3(instanceMatrix);
+        vec3 n = normalize(basis*m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
+        tint = instanceColor*(.56+.44*max(0.,dot(n,normalize(vec3(.5,1.,-.3))))) + .09*pow(1.-abs(dot(normalize(cameraPosition-p),n)),3.);
+        gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
+      }`,
+    fragmentShader:'varying vec3 tint; void main(){ gl_FragColor=vec4(tint,1.); }'
+  });
+  const model = new T.InstancedMesh(new T.SphereGeometry(1,12,8),material,24);
+  model.frustumCulled = false;
+  scene.add(model);
+  const bone = new T.Object3D(), vertical = new T.Vector3(0,1,0);
+  const suit = new T.Color(.07,.09,.11), skin = new T.Color(.78,.5,.33);
+  const board = new T.Color(1,.85,.35), vest = new T.Color(.95,.29,.09);
+  const point = (x,y,z) => new T.Vector3(x,y,z);
+  let count;
+  function part(p,r,h,w,color=suit) {
+    bone.position.copy(p);
+    bone.scale.set(r,h,w);
+    bone.updateMatrix();
+    model.setMatrixAt(count,bone.matrix);
+    model.setColorAt(count++,color);
+    bone.quaternion.identity();
+  }
+  function limb(a,b,r,color=suit,width=r) {
+    const axis = b.clone().sub(a), length = axis.length();
+    bone.quaternion.setFromUnitVectors(vertical,axis.normalize());
+    part(a.clone().lerp(b,.5),width,length*.5+r*.45,r,color);
+  }
+  const smooth = T.MathUtils.smoothstep;
+  return () => {
+    const period = Math.PI*2/sea.omega.value;
+    model.visible = sea.face.value >= .45 && period >= 4;
+    if (!model.visible) return;
+    const cycle = 3*period, speed = sea.omega.value/sea.k.value;
+    const ride = Math.min(4,12/speed,period*.48);
+    const t = (sea.clock.value+period-2)%cycle-period;
+    // Accelerate onto the wave, turn across the face and paddle back outside.
+    const turn = smooth(t,ride-.6,ride+1.1), back = smooth(t,ride,2*period-2);
+    const stand = smooth(t,.15,1.05)*(1-smooth(t,ride-.65,ride+.35));
+    const drive = smooth(t,-1,.4);
+    const travel = Math.min(t,ride)*(.98+(speed-.98)*drive);
+    anchor.z = -29 + Math.min(4,.58/sea.k.value) + travel*(1-back)-period*back;
+    anchor.x = -1.5+Math.max(0,Math.min(t,ride))*1.5*(1-back);
+    const stroke = 2*Math.PI*(Math.round(.69*cycle)*t/cycle+.17*Math.sin(2*Math.PI*t/period));
+    angles.set(.5*stand+Math.PI*(turn-smooth(t,2*period-2,2*period))+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-stand));
+    count = 0;
+    part(point(0,.035,0),.285,.06,1.06,board);
+    const hip = point(0,.17+.45*stand,-.22+.14*stand);
+    const neck = point(.08*stand,.36+.75*stand,.36-.29*stand);
+    limb(hip,neck,.14,vest,.2);
+    part(hip,.17,.115,.15);
+    part(neck.clone().add(point(0,.12,.08)),.104,.135,.112,skin);
+    part(neck.clone().add(point(0,.19,.046)),.11,.092,.116);
+    for (const side of [-1,1]) {
+      const knee = point(.11*side,.16,-.62).lerp(point(.21,.33,.34*side),stand);
+      const foot = point(.11*side,.15,-1.03).lerp(point(0,.117,.36*side-.07),stand);
+      limb(hip.clone().add(point(side*.09,0,0)),knee,.094);
+      limb(knee,foot,.068);
+      part(foot,.065,.05,.116);
+      // Opposite arms, submerged pull on 20–70% of each stroke.
+      const u = ((stroke/(2*Math.PI)+(side>0?.5:0))%1+1)%1;
+      const theta = Math.PI*(u-.2);
+      const shoulder = neck.clone().add(point(.165*side,-.055,-.035));
+      const hand = shoulder.clone().add(point(.16*side,-.21-.32*Math.sin(2*theta),.55*Math.cos(2*theta)));
+      hand.lerp(neck.clone().add(point(.54*side,-.1+.06*side,.4*side)),stand);
+      const arm = hand.clone().sub(shoulder), length = Math.min(.667,arm.length());
+      arm.normalize();
+      hand.copy(shoulder).addScaledVector(arm,length);
+      const bend = point(side,.7-1.5*stand,-.15);
+      bend.addScaledVector(arm,-arm.dot(bend)).normalize();
+      const elbow = shoulder.clone().lerp(hand,.5).addScaledVector(bend,Math.sqrt(.335**2-(length/2)**2));
+      limb(shoulder,elbow,.06);
+      limb(elbow,hand,.047);
+      part(hand,.04,.033,.085,skin);
+    }
+    model.count=count;
+    model.instanceMatrix.needsUpdate=true;
+    model.instanceColor.needsUpdate=true;
+  };
+}
+
 function oceanScene(T, canvas) {
   const renderer = new T.WebGLRenderer({canvas, powerPreference:'low-power', alpha:false});
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(38, 1, .2, 12000);
@@ -151,6 +257,7 @@ function oceanScene(T, canvas) {
   }));
   sea.frustumCulled = false;
   scene.add(sea);
+  const paddle = makeRider(T,scene,uniforms);
 
   let az = -.31, elevation = .18, radius = 29;
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -170,6 +277,7 @@ function oceanScene(T, canvas) {
       camera.updateProjectionMatrix();
       camera.position.set(radius*Math.sin(az),Math.max(radius*Math.tan(elevation),1.6+uniforms.face.value*.65),radius*Math.cos(az)-29);
       camera.lookAt(0,0,-29);
+      paddle();
       renderer.render(scene,camera);
     }
     if (moving) frame = requestAnimationFrame(render);

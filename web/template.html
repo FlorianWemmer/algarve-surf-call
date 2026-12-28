@@ -228,7 +228,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
   <button id="play">Pause</button> <button id="view">Switch view</button>
   <small>Camera distance</small>
   <input type="range" aria-label="Camera distance" id="zoom" min="10" max="44" value="29">
-  <small>Drag the sea to look around</small>
+  <small>Illustrative surfer for scale</small>
  </div>
 </section>
 <dialog id="details" aria-label="Full surf forecast">
@@ -460,7 +460,7 @@ function drawSpot() {
     <div class="facts">
       <div><b>${h[0].toFixed(1)} m</b>face at ${p2(D.hours[S.hour])}:00, ${Math.round(h[5])} s</div>
       <div><b>${h[1]} km/h</b>${comp(h[3])}, ${kind}</div>
-      <div><b>${h[9] < .5 ? 'Few' : h[9] < .85 ? 'Some' : 'Total'}</b>close-out${h[9] < .85 ? 's' : ''}${s.closes ? `, more from ${s.closes.toFixed(1)} m` : ''}</div>
+      <div><b>${Math.round(h[9]*100)}%</b>chance of a full close-out</div>
       <div><b>${s.drive} min</b>drive from ${esc(D.home)}</div>
     </div>
     <div class="fits">${LV.map(l => s.levels.includes(l) ? `<span class="chip c${tier(fit(s.id, S.hour, l))}">${NAME[l]} ${fit(s.id, S.hour, l).toFixed(0)}</span>` : '').join('')}</div>
