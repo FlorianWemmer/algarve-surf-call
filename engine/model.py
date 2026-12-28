@@ -34,6 +34,7 @@ APART = .25                                       # highest minus lowest of the 
 SEAFLOOR = os.environ.get("SURF_SEAFLOOR", "blend")
 _f = ROOT / "data/geo/seafloor.json"
 TRANSFER = json.loads(_f.read_text(encoding="utf-8")) if _f.exists() else {}
+AT_BEACH = (.65, 1.45)              # 8 of 10 sizes read off webcams on ordinary days lay between these shares of ours (research/statistics_audit.md)
 LONG = .10                         # round the cape and in the bays, waves come in this much smaller per 3 s of period above 12 s, and bigger below:
                                    # 200 webcam pictures on 110 ordinary days say .15 (.11 to .20), guides' reports .09. Direction showed nothing reliable.
 EASTERLY = 1.23                                   # same, for easterly sea on the south coast (Faro buoys)

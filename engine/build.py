@@ -265,7 +265,7 @@ def main(now=None, keep=False):
         S.append({k: s.get(k) for k in keep} | {"rocks": stacks, "land": exposure[s["id"]], "x": round(x, 1), "y": round(y, 1), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
                                                  "learned": round(corr["height"].get(s["id"], 1.0), 2),
                                                  "counted": s["id"] in know.get("usual", {}), "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
-    data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "fetched": raw["fetched"], "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
+    data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "fetched": raw["fetched"], "at_beach": model.AT_BEACH, "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
             "score": corr["score"], "notes": journal.texts("note"), "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}
     data["calls"] = {d: {"made": c["made"], "kind": c["kind"]} for d, c in journal.record(data, corr, now).items()}
     (ROOT / "data/today.json").write_text(json.dumps({k: v for k, v in data.items() if k != "base"}, separators=(",", ":")), encoding="utf-8")
@@ -313,7 +313,7 @@ def show(data, day=None):
             print(f"\n{lv.upper():9} {p['why']}")
         for n, s in enumerate(p["spots"]):
             a, b, sc, f, txt = D["best"][lv][s]
-            print(f"\n{lv.upper() if n == 0 else '   or':9} {name[s]['name']} {a:02d}-{b:02d}h  {sc}/10  {f:.1f} m  ({name[s]['drive']} min)\n          {txt}{company(s, a, b)}{waits(s, a, b)}")
+            print(f"\n{lv.upper() if n == 0 else '   or':9} {name[s]['name']} {a:02d}-{b:02d}h  {sc}/10  {f:.1f} m, likely {f * model.AT_BEACH[0]:.1f} to {f * model.AT_BEACH[1]:.1f}  ({name[s]['drive']} min)\n          {txt}{company(s, a, b)}{waits(s, a, b)}")
     t = D["picks"]["together"]
     print("\nTOGETHER ", f"around {t['area']} {t['from']:02d}-{t['to']:02d}h: " + ", ".join(f"{lv} {name[s]['name']}" for lv, s in t["who"].items()) if t else "no area suits everyone")
 

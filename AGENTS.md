@@ -62,6 +62,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `engine/crowd.py` | surfers to expect at each beach and hour. Learns from `research/crowd_counts*.csv` and from `crowd` in the diary: `python3 engine/crowd.py fit` |
 | `engine/tune.py` | sizes and close-out limits of the beaches with a webcam, from old reports and `research/cam_archive.json` |
 | `engine/bench.py` | judges any change on old reports; keep `2025-07-01` onwards as the final test: `python3 engine/bench.py 2025-07-01` |
+| `engine/baselines.py` | is the model better than simple rules? With intervals, on reports, webcams and our own sightings. Run it with every change; webcams and own sightings count most |
 | `engine/backtest.py` | replays about 100 past days with known conditions |
 | `web/template.html` | the page |
 | `.github/workflows/page.yml` | builds and publishes the page |
