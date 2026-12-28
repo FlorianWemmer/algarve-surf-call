@@ -46,7 +46,7 @@
    "end"
   ],
   "good": "Sheltered bay under high cliffs. The first call in north wind.",
-  "tip": "Closes out once the swell outside passes about 2.5 m. Below that, low to mid tide in either direction.",
+  "tip": "Mid tide. Near low, and with more than about 2.5 m of swell outside, it tends to close out.",
   "hazard": "Rips at both ends after storms, rocks at the south end, shore dump at high tide. Rockfall: keep away from the cliffs.",
   "cam": "arrifana",
   "more": {
@@ -1360,7 +1360,7 @@
    "start"
   ],
   "good": "Steep, hollow beach break. Sheltered from north wind, barrels when overhead.",
-  "tip": "Low to mid for power, fuller tide for softer waves. East end is easiest.",
+  "tip": "Mid tide. At low it can be one straight wall that closes out, fuller tide is softer. East end is easiest.",
   "hazard": "Shore dump, sideways current, rocks to the east.",
   "cam": null,
   "more": {
@@ -1957,7 +1957,7 @@
    "start"
   ],
   "good": "Big sand beach with a steep left at the jetty.",
-  "tip": "Low to mid tide. South-west swell, or 3 m and more from the NW.",
+  "tip": "Mid tide, east half. At low it mostly dumps. South-west swell, or 3 m and more from the NW.",
   "hazard": "Breakwater and the rip beside it, boat channel.",
   "cam": "praia-da-rocha",
   "more": {
