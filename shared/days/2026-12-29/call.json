@@ -1,6 +1,6 @@
 {
- "made": "2026-12-28T23:42",
- "data": "2026-12-28T23:42",
+ "made": "2026-12-28T23:44",
+ "data": "2026-12-28T23:44",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -106,10 +106,10 @@
    [
     "beliche",
     8,
-    11,
-    4.4,
-    1.12,
-    "Chest high, clean, light NE offshore. Solid, lip mostly soft, long walls. Mid tide, dropping. Too low after 11:00."
+    10,
+    4.5,
+    1.13,
+    "Chest high, clean, light NE offshore. Solid, lip mostly soft, long walls. Mid tide, dropping."
    ]
   ],
   "expert": [
@@ -118,7 +118,7 @@
     9,
     14,
     8.2,
-    2.33,
+    2.34,
     "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00. Too full before 09:00."
    ],
    [
@@ -126,7 +126,7 @@
     8,
     10,
     8.2,
-    2.45,
+    2.46,
     "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 10:00."
    ],
    [
