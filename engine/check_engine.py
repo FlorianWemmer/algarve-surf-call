@@ -5,7 +5,7 @@ Each check guards against a fault that once sent, or could have sent, people to 
 import copy, gzip, json, math, sys
 from datetime import date, datetime, timedelta
 
-import backtest, build, fetch, learn, model, tide, trip
+import backtest, build, fetch, learn, model, session, tide, trip
 
 SPOTS = model.load_spots()
 VIEWS = json.loads((model.ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
@@ -179,8 +179,30 @@ def diary():
             check("the last evening of a trip still prints a call", False, e)
 
 
+def sessions():
+    S = {s["id"]: s for s in SPOTS}
+    row = lambda face, tide=.5, shape=.2: {"face": face, "parts": [(face / 1.6, 12, 300)], "tide": tide, "shape": shape}
+    out = lambda id, face, z=0: session.way_out(S[id], "advanced", face, z, 11)
+    worse = [(s["id"], f) for s in SPOTS for f in (1.2, 1.8, 2.4) if not out(s["id"], f)[1] <= out(s["id"], f + .4)[1]]
+    check("bigger surf never makes the paddle out shorter", not worse, worse[:3])
+    w = [session.waves(S["beliche"], "advanced", row(1.5), [n, n, n], 14)[0] for n in range(0, 40, 4)]
+    check("more surfers never mean more waves for you, alone about 20 an hour", w == sorted(w, reverse=True) and 12 < w[0] < 25, w)
+    check("paddling only ever lowers a rating, by the weight at most", all(.8 - 1e-9 <= session.paddle_factor(s, f / 4, t / 4, .2) <= 1 for s in SPOTS for f in range(1, 16) for t in range(5)))
+    L = session.light("2026-12-28")
+    check("sunrise and sunset within 3 minutes of the feed", abs((L["rise"] - datetime(2026, 12, 28, 7, 48)).total_seconds()) < 200 and abs((L["set"] - datetime(2026, 12, 28, 17, 25)).total_seconds()) < 200, L)
+    check("the evening sun blinds at a west beach, never at noon or after dark", session.glare(S["arrifana"], datetime(2026, 12, 28, 16, 30)) > .5 and not session.glare(S["arrifana"], datetime(2026, 12, 28, 12, 0)) and not session.glare(S["arrifana"], datetime(2026, 12, 28, 18, 0)))
+    day = copy.deepcopy(backtest.stored()["2026-12-28"])
+    for w_ in day["wind"].values():
+        w_ |= {f"weather_code_{m}": [95 if h == 12 else 1 for h in range(24)] for m in session.MODELS}
+    r = model.run(day)["hours"]
+    check("no rating in a thunderstorm and the hour after it", not any(any(v[h]["fit"].values()) for v in r.values() for h in (12, 13)) and any(any(v[14]["fit"].values()) for v in r.values()))
+    d = {"list": [{"area": "FAR", "kind": "waves", "level": "orange", "from": "2026-12-31T06:00", "to": "2026-12-31T18:00"}]}
+    t = lambda h: datetime(2026, 12, 31, h)
+    check("an official warning counts from its first to its last hour", session.warned(d, "waves", t(17), t(19)) == 2 and session.warned(d, "waves", t(18), t(20)) == 0 and session.warned(None, "waves", t(8), t(9)) == 0)
+
+
 if __name__ == "__main__":
-    for part in (physics, feeds, one_cell, clocks, facts, diary):
+    for part in (physics, feeds, one_cell, clocks, facts, diary, sessions):
         part()
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))

@@ -20,7 +20,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from statistics import NormalDist
 
-import terrain, tide, trip
+import session as after, terrain, tide, trip
 
 ROOT = Path(__file__).resolve().parent.parent
 LEVELS = ("beginner", "advanced", "expert")
@@ -455,9 +455,11 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     if sp is None:
         sp = gu = wd = 0.0
     ws, sector, lee = wind_score(sp, gu, wd, spot)
-    return {"gone": gone, "parts": parts, "face": face, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
-            "ws": ws, "tide": tf, "trend": trend, "shape": closing, "backwash": terrain.backwash(spot["id"], z[i]), "spread": o["spread"], "src": src,
-            "fit": {lv: fit(spot, lv, face, per, ws, tf, corr["quality"].get(lv, {}).get(spot["id"], 0), trend > 0, closing) if not gone else 0.0 for lv in LEVELS}}
+    storm = after.thunder(w, i)
+    water = currents.current(spot, parts, face, (tf, z[i], trend), (sp, gu, wd))                # for information: in the score it did not beat the value from local knowledge
+    return {"gone": gone, "storm": storm, "parts": parts, "face": face, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
+            "ws": ws, "tide": tf, "trend": trend, "shape": closing, "current": water, "drift": abs(water["along"]), "backwash": terrain.backwash(spot["id"], z[i]), "spread": o["spread"], "src": src,
+            "fit": {lv: fit(spot, lv, face, per, ws, tf, corr["quality"].get(lv, {}).get(spot["id"], 0), trend > 0, closing) if not gone and storm < after.STORMY else 0.0 for lv in LEVELS}}
 
 
 def blend_wind(w, i):
@@ -503,3 +505,6 @@ def run(raw=None, corr=None):
     ext = [((t - t0).total_seconds() / 3600, v, k) for t, v, k in tide.extremes(t0 - timedelta(hours=8), t0 + timedelta(hours=len(times) + 8))]
     return {"times": times, "tides": ext, "sea": z, "offshore": off, "spots": spots,
             "hours": {s["id"]: [hour(s, raw, off, z, ext, views[s["id"]], i, corr, times[i][:10]) for i in range(len(times))] for s in spots}}
+
+
+import currents  # noqa: E402  last, because it uses the helpers above

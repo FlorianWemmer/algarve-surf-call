@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 
-import trip
+import session, trip
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -144,6 +144,10 @@ def station():
 def main():
     d = pull()
     station()
+    try:
+        session.fetch_warnings(get)
+    except Exception as e:                                   # the call then says that it does not know
+        print("official warnings skipped:", e)
     (ROOT / "data/raw").mkdir(parents=True, exist_ok=True)
     (ROOT / "data/runs").mkdir(parents=True, exist_ok=True)
     text = json.dumps(d, separators=(",", ":"))

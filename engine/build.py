@@ -1,9 +1,9 @@
 """Model output -> the day's picks, the words, and one self-contained page (web/index.html)."""
-import gzip, json, math, statistics as st
+import functools, gzip, json, math, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import character, crowd, journal, learn, model, paddle, sets, share, terrain, tide, trip
+import character, crowd, currents, journal, learn, model, paddle, session, sets, share, terrain, tide, trip
 from basemap import project
 from geometry import xy
 
@@ -19,6 +19,19 @@ COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 
 def temperature(value):
     return round(value) if value is not None else None
+
+
+def min_or_none(values):
+    return min((x for x in values if x is not None), default=None)
+
+
+def tidal(ev):
+    """[metres between high and low, word]. The average here is 2 m; springs run 3 m and more, so the good hours are shorter and the water moves further."""
+    hi, lo = [z for _, z, k in ev if k == "high"], [z for _, z, k in ev if k == "low"]
+    if not hi or not lo:
+        return None
+    r = max(hi) - min(lo)
+    return [round(r, 1), "spring" if r >= 2.6 else "neap" if r <= 1.5 else "average"]
 
 
 def body(m):
@@ -108,6 +121,11 @@ def words(spot, w, rows, level):
 
 def why_not(day_rows, level, spots):
     """One line when nothing suits a level."""
+    rows = [r for v in day_rows.values() for _, r in v]
+    if any(r.get("closed") and level in r["closed"] for r in rows):
+        return "Official warning for dangerous waves: nobody goes in." if level != "beginner" else "Official warning for dangerous waves: not a day to learn."
+    if rows and sum(r["storm"] >= session.STORMY for r in rows) * 2 > len(rows):
+        return "Thunderstorms most of the day."
     ok = [s for s in spots if s["quality"][level]]
     gone = [r["gone"] for s in ok for _, r in day_rows[s["id"]]]
     if sum(map(bool, gone)) * 2 > len(gone):
@@ -215,6 +233,13 @@ def main(now=None, keep=False):
     if keep:
         snapshot(out, now)
     times, spots = out["times"], out["spots"]
+    warn = session.warnings(now)
+    for i, t in enumerate(times):                               # official warnings outrank our own numbers: orange closes the sea for beginners, red for everybody
+        at = datetime.fromisoformat(t)
+        red = session.warned(warn, "waves", at, at + timedelta(hours=1))
+        for rows_ in out["hours"].values() if red >= 2 else ():
+            rows_[i]["closed"] = model.LEVELS if red == 3 else ("beginner",)
+            rows_[i]["fit"] = {lv: 0.0 if lv in rows_[i]["closed"] else x for lv, x in rows_[i]["fit"].items()}
     # A drive has to be worth it. So has a sheltered beach none of us has looked at yet: those are the least certain sizes.
     seen = {o["spot"] for o in corr["log"]}
     unseen = {s["id"]: 1.0 if s["region"] != "west" and s["id"] not in seen else 0 for s in spots}
@@ -228,6 +253,7 @@ def main(now=None, keep=False):
     hour_of = lambda t: datetime.fromisoformat(t).hour
     HOURS = list(range(min([7] + [hour_of(t) for t in sun["sunrise"]]), max([18] + [hour_of(t) for t in sun["sunset"]]) + 1))   # longer days in summer
     know = crowd.learned()
+    @functools.lru_cache(maxsize=None)
     def people(s, day, h):                                      # [surfers at the whole beach, low, high, 0 quiet / 1 some / 2 busy]
         now_ = {k: v[idx[f"{day}T{h:02d}:00"]] for k, v in out["hours"].items()}
         if now_[s]["gone"]:
@@ -248,13 +274,20 @@ def main(now=None, keep=False):
             return None
         n = lambda v, d: None if v is None else round(v, d)
         return [n(x["set_every"], 1), n(x["set_every_range"][0], 1), n(x["set_every_range"][1], 1), n(x["set_waves"], 1), n(x["small_face"], 1), n(x["small_every"], 0), n(x["biggest"], 1), RHYTHM.index(x["word"])]
+    def in_short(s, day, h):                                    # paddling, duck dives, waves per person, sun: see session.brief()
+        i = idx[f"{day}T{h:02d}:00"]
+        sky = session.codes(raw["wind"][s["wind"]], i)
+        return session.brief(s, trip.main_level(), out["hours"][s["id"]][i], z[i], datetime.fromisoformat(times[i]), sky[0] if sky else None, people(s["id"], day, h) or [4, 1, 10], crowd.SPOTS[s["id"]][1])
+    def flow(r):                                                # [m/s along the beach, + to the right seen from the sand; m/s out to sea; 0 weak / 1 noticeable / 2 strong / 3 dangerous; where it goes out]
+        c = r["current"]
+        return None if r["gone"] else [c["along"], c["out"], currents.WORDS.index(c["word"]), c["where"]]
     def way_out(s, key, best):                                  # the way to the line-up in the middle of the best hours: only a line where satellite pictures and people agree
         w = best.get("advanced", {}).get(s["id"]) or best.get("expert", {}).get(s["id"])
         h = (w[0] + w[1] - 1) // 2 if w else 12
         i = idx[f"{key}T{h:02d}:00"]
         r, o = out["hours"][s["id"]][i], out["offshore"]["W3" if s["region"] == "west" else "SW"][i]
         x = None if r["gone"] else paddle.route(s["id"], r, times[i], out["sea"][i], o["dir"], limits=s["max_face"])
-        return x and {"h": h, "ok": x["ok"], "sure": x["confidence"], "text": x["text"], "beginner": x["beginner"]["text"], "stay": x["beginner"]["stay"],
+        return x and {"h": h, "ok": x["ok"], "sure": x["confidence"], "text": x["text"], "current": r["current"]["say"], "beginner": x["beginner"]["text"], "stay": x["beginner"]["stay"],
                       **({k: x[k] for k in ("line", "exit", "exit_text", "why", "warn", "levels", "type", "seen_on", "metres")} if x["ok"] else {})}
     dates = sorted({t[:10] for t in times})
     first, last = date.fromisoformat(dates[1]), date.fromisoformat(dates[-1])         # the first day is only run-up
@@ -264,28 +297,34 @@ def main(now=None, keep=False):
     while d <= last:
         key = d.isoformat()
         rise, set_ = (datetime.fromisoformat(raw["sun"][k][raw["sun"]["time"].index(key)]) for k in ("sunrise", "sunset"))
-        light = [h for h in HOURS if h + .75 >= rise.hour + rise.minute / 60 and h + .5 <= set_.hour + set_.minute / 60]
+        light = [h for h in HOURS if h + .75 >= rise.hour + rise.minute / 60 and h + .5 <= set_.hour + set_.minute / 60 + 1 / 6]      # half an hour of it must be light enough, ten minutes after sunset included
         left = [h for h in light if h >= now.hour] if d == now.date() else light
         open_ = left if len(left) >= 2 else light                   # day over: keep showing what it was
         rows = {s["id"]: [(h, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in open_] for s in spots}
         full = {s["id"]: [(h, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in light] for s in spots}
         best = {lv: {} for lv in model.LEVELS}
+        sunlight = session.light(key)
         picks, said, zero = {}, last_call(key), idx[f"{key}T00:00"]
+        soon = 0 <= (d - now.date()).days < 7                       # the days with a crowd forecast
         for lv in model.LEVELS:
-            cand, wins = [], {}
+            cand, wins, few = [], {}, dict.fromkeys(drive, 0.0)
             for s in spots:
                 w = window(rows[s["id"]] or full[s["id"]], lv)      # the whole day only once it is over: never hours that have passed
                 if w:
                     best[lv][s["id"]] = [w["from"], w["to"], w["score"], round(w["face"], 2), words(s, w, rows[s["id"]] or full[s["id"]], lv)]
                     if rows[s["id"]] and s["quality"][lv]:
-                        cand.append((w["score"] - drive[s["id"]], w["score"], s["id"]))
                         wins[s["id"]] = w
+                        h, r = w["rows"][len(w["rows"]) // 2]
+                        n = people(s["id"], key, h) if soon and w["score"] >= MIN_SCORE[lv] else None
+                        if n:                                   # a full line-up costs waves, so it costs points in the ranking
+                            few[s["id"]] = session.crowd_cost(session.waves(s, lv, r, n[:3], crowd.SPOTS[s["id"]][1])[0], lv)
+                        cand.append((w["score"] - drive[s["id"]] - few[s["id"]], w["score"], s["id"]))
             cand.sort(reverse=True)
             good = [c for c in cand if c[1] >= MIN_SCORE[lv]]
             kept = next((c for c in good if c[2] == said.get(lv) and c[0] > good[0][0] - STICK), None)
             if kept:                                                    # what we said last time stays, unless something is clearly better
                 good = [kept] + [c for c in good if c != kept]
-            cost = {id: c - (STICK if kept and id == kept[2] else 0) for id, c in drive.items()}
+            cost = {id: c + few[id] - (STICK if kept and id == kept[2] else 0) for id, c in drive.items()}
             picks[lv] = {"spots": [c[2] for c in good[:3]]} if good else {"spots": [], "why": why_not({s["id"]: rows[s["id"]] or full[s["id"]] for s in spots}, lv, spots)}
             sure = lambda id, a, b: model.odds(by_id[id], lv, out["hours"][id], zero + a, zero + b, max(0, (d - now.date()).days), looks[id], **known(by_id[id], lv))
             if good:                                                    # new for the page: how sure, when to turn round, and where to go then
@@ -295,6 +334,17 @@ def main(now=None, keep=False):
                 picks[lv]["plan_b"] = b = plan_b(spots, rows, lv, top, w, unseen)
                 if b:
                     b["odds"] = sure(b["spot"], b["from"], b["to"])
+                picks[lv]["plan"] = {}
+                for n, c in enumerate(good[:3]):                    # what the session itself will be like
+                    q, x = by_id[c[2]], wins[c[2]]
+                    pl = session.plan(q, lv, x["rows"], z[zero:zero + 24], (raw["wind"][q["wind"]], zero), key, lambda h, id=c[2]: people(id, key, h) if soon else None, crowd.SPOTS[c[2]][1], model.breaking, warn)
+                    pl["until"] = min(f"{x['to']:02d}:00", f"{sunlight['out_by']:%H:%M}")
+                    c_ = [p for p in (people(c[2], key, h) for h, _ in x["rows"]) if p] if soon else []
+                    size_ = model.works(q, lv, out["hours"][c[2]], zero + x["from"], zero + x["to"], **known(q, lv)) if n else picks[lv]["works"]
+                    other = f"{by_id[b['spot']]['name']} {b['from']:02d}-{b['to']:02d}h, {b['drive']} min away" if b and not n else ""
+                    pl["lines"] = session.lines(q["name"], x["from"], pl["until"], q["drive"], trip.settings().get("base", "Sagres"), x["score"], x["face"], [x["face"] * k for k in model.AT_BEACH], best[lv][c[2]][4],
+                                                pl, (crowd.WORDS[max(p[3] for p in c_)], round(sum(p[0] for p in c_) / len(c_))) if c_ else None, picks[lv]["odds"][c[2]], size_, other)
+                    picks[lv]["plan"][c[2]] = pl
             am, pm = half(spots, rows, lv, cost, 0, 13), half(spots, rows, lv, cost, 12, 24)
             if am and pm and am[0][0] == pm[0][0] and len(pm if am[0][3] >= pm[0][3] else am) > 1:
                 weaker = pm if am[0][3] >= pm[0][3] else am             # same spot wins twice: offer something else for the other half
@@ -313,7 +363,12 @@ def main(now=None, keep=False):
             "air": [None if x is None else round(x) for x in (raw["wind"]["sagres"]["temperature_2m_best_match"][idx[f"{key}T{h:02d}:00"]] for h in HOURS)],
             "rain": round(sum(raw["wind"]["sagres"]["precipitation_best_match"][idx[f"{key}T{h:02d}:00"]] or 0 for h in light), 1),
             "conf": "low" if any(r["gone"] for part in rows.values() for _, r in part) else confidence(lead, o[mid]["spread"]), "spread": round(o[mid]["spread"], 2), "within": round(model.size_range(lead, o[mid]["spread"]) or 0, 2) or None,
+            "surf_light": [f"{sunlight[k]:%H:%M}" for k in ("first", "out_by", "dusk")], "warnings": None if warn is None or f"{key}T12:00" > (warn["until"] or "") else [w for w in warn["list"] if w["from"][:10] <= key and w["to"] > f"{key}T00:00"],
+            "wear": session.wear(next((x for x in reversed(raw["sea"]["sagres"]["sea_surface_temperature"][:mid + 1]) if x is not None), None), *(min_or_none(raw["wind"]["sagres"]["temperature_2m_best_match"][mid - 3:mid + 5]), st.mean(r["wind"] for _, r in full["tonel"]))),
+            "tide_range": tidal(ev), "rain72": round(session.rain(raw["wind"]["sagres"], mid), 1), "load": session.load(corr["log"], d) if d <= now.date() + timedelta(days=1) else None,
             "picks": picks, "best": best, "crowd": {s["id"]: [people(s["id"], key, h) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
+            "session": {s["id"]: [in_short(s, key, h) for h in HOURS] for s in spots} if soon else None,
+            "current": {s["id"]: [flow(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if soon else None,
             "feel": {s["id"]: [feel(s, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             "paddle": {s["id"]: way_out(s, key, best) for s in spots if s["id"] in paddle.data()} if 0 <= (d - now.date()).days < 4 else None,
             "rhythm": {s["id"]: [rhythm(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
@@ -321,6 +376,20 @@ def main(now=None, keep=False):
                              *(r["fit"][lv] for lv in model.LEVELS), round(r["shape"], 2)] for r in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots},
         })
         d += timedelta(days=1)
+
+    names = {s["id"]: s["name"] for s in spots}
+    for n, D in enumerate(days):                                    # a day without a session says when the next one is, and what to do instead
+        for lv in model.LEVELS:
+            p = D["picks"][lv]
+            if p["spots"]:
+                continue
+            nxt = next((x for x in days[n + 1:] if x["picks"][lv]["spots"]), None)
+            if nxt:
+                id = nxt["picks"][lv]["spots"][0]
+                p["next"] = {"d": nxt["d"], "spot": id, "from": nxt["best"][lv][id][0], "to": nxt["best"][lv][id][1], "score": nxt["best"][lv][id][2], "conf": nxt["conf"]}
+            when = date.fromisoformat(nxt["d"]) if nxt else None
+            p["lines"] = [f"No session. {p['why']}", f"Next chance: {when:%a} {when.day} {when:%b}, {names[p['next']['spot']]} {p['next']['from']:02d}-{p['next']['to']:02d}h, {p['next']['score']:g}/10" + ("." if nxt["conf"] == "high" else f", {nxt['conf']} confidence.") if nxt else "No better day in sight yet.",
+                          session.instead(p["why"])]
 
     rocks = json.loads((ROOT / "data/geo/rocks.json").read_text(encoding="utf-8"))
     exposure = json.loads((ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
@@ -360,15 +429,6 @@ def chances(o):
     return f"Good session: {n(o[0])}. Wasted: {n(o[1])}. Average {o[2]}/10."
 
 
-def advice(p, name):
-    """When to turn round, and where to go then."""
-    top, b, w = name[p["spots"][0]], p.get("plan_b"), p.get("works")
-    cam = f"Look at the {top['name']} cam before you leave. " if any(not c.get("nearby") for c in top["cams"]) and top["drive"] >= 15 else ""
-    size = f"Works with sets of {w[0]:.1f} to {w[1]:.1f} m. " if w else ""
-    move = f"Outside that, closing out or blown out: {name[b['spot']]['name']} {b['from']:02d}-{b['to']:02d}h, {b['drive']} min from there ({b['score']}/10)." if b else "Outside that, call it a day: nothing else is worth the drive."
-    return cam + size + move
-
-
 def show(data, day=None):
     """The same call as text, for the terminal and for the daily chat."""
     now = datetime.fromisoformat(data["built"])
@@ -385,35 +445,36 @@ def show(data, day=None):
     for name_, since in (data["stale"] or {}).items():
         print(f"WARNING: {name_} not refreshed since {since.replace('T', ' ')}")
     within = f" (swell +-{D['within']:.0%})" if D["within"] else ""
-    def company(id, a, b):
-        c = [x for h, x in zip(data["hours"], D["crowd"][id]) if a <= h < b and x] if D.get("crowd") else []
-        if not c:
-            return ""
-        n = round(sum(x[0] for x in c) / len(c))
-        return f" {crowd.WORDS[max(x[3] for x in c)].capitalize()}, about {n} surfers." if n > 2 else " Hardly anybody."
     def waits(id, a, b):
         c = [x for h, x in zip(data["hours"], D["rhythm"][id]) if a <= h < b and x] if D.get("rhythm") else []
         if not c:
             return ""
         m = lambda k: sum(x[k] for x in c if x[k] is not None) / max(1, sum(x[k] is not None for x in c))
         between = f", {m(4):.1f} m in between every {round(m(5) / 5) * 5:.0f} s" if any(x[4] for x in c) else ""
-        return f"\n          Main sets about every {m(0):.0f} min (mostly {max(1, m(1)):.0f} to {m(2):.0f}), 2 to 4 waves{between}. Biggest in an hour {m(6):.1f} m."
+        return f" Main sets about every {m(0):.0f} min{between}, biggest in an hour {m(6):.1f} m."
     print(f"{D['d']}  swell {mid[0]} m {mid[1]} s {compass(mid[2])}  confidence {D['conf']}{within}  light {D['sun'][0]}-{D['sun'][1]}")
-    print("tides  " + "  ".join(f"{k} {t} ({v:.1f} m)" for t, v, k in D["tides"]))
+    print("tides  " + "  ".join(f"{k} {t} ({v:.1f} m)" for t, v, k in D["tides"]) + (f"  {D['tide_range'][1]} tide, {D['tide_range'][0]:.1f} m" if D["tide_range"] else ""))
+    print(f"wear   {D['wear'] or 'water temperature unknown'}, water {D['water']} C, air {min((x for x in D['air'] if x is not None), default='?')} to {max((x for x in D['air'] if x is not None), default='?')} C  out of the water by {D['surf_light'][1]}")
+    if D["warnings"] is None:
+        print("official warnings: not known for this day, see ipma.pt")
+    for w in D["warnings"] or []:
+        print(f"OFFICIAL {w['level'].upper()} WARNING for {w['kind']}, {session.AREAS[w['area']]}, {w['from'][5:].replace('T', ' ')} to {w['to'][5:].replace('T', ' ')}")
+    if D["load"] and D["load"]["days"] >= 3:
+        print(f"{D['load']['days']} days of surfing in a row: take the easier pick and stop while it is still fun.")
     for lv in data["levels"]:
         p = D["picks"][lv]
         if not p["spots"]:
-            print(f"\n{lv.upper():9} {p['why']}")
+            print(f"\n{lv.upper():9} {p['lines'][0]}")
         for n, s in enumerate(p["spots"]):
-            a, b, sc, f, txt = D["best"][lv][s]
-            print(f"\n{lv.upper() if n == 0 else '   or':9} {name[s]['name']} {a:02d}-{b:02d}h  {sc}/10  {f:.1f} m, likely {f * model.AT_BEACH[0]:.1f} to {f * model.AT_BEACH[1]:.1f}  ({name[s]['drive']} min)\n          {txt}{company(s, a, b)}{waits(s, a, b)}")
             way = (D.get("paddle") or {}).get(s)
-            if way and lv != "beginner":
-                print("          " + " ".join([way["text"], *(way.get("warn") or [])[:2]]) + (f" ({way['sure']:.0%} sure this is the easiest way out)" if way["ok"] else ""))
-            if s in p.get("odds", {}):
-                print(f"          {chances(p['odds'][s])}")
-        if p["spots"] and "works" in p:
-            print(f"\n          {advice(p, name)}")
+            out_ = " ".join([way["text"], *(way.get("warn") or [])[:2]]) if way and lv != "beginner" else ""
+            print(f"\n{lv.upper() if n == 0 else '   or':9} " + "\n          ".join(p["plan"][s]["lines"]))
+            for more in (out_, way["current"] if way and lv != "beginner" else ""):
+                if more:
+                    print(f"          {more}")
+            print(f"          {chances(p['odds'][s])}{waits(s, *D['best'][lv][s][:2])}")
+        if not p["spots"]:
+            print("          " + "\n          ".join(p["lines"][1:]))
     t = D["picks"]["together"]
     print("\nTOGETHER ", f"around {t['area']} {t['from']:02d}-{t['to']:02d}h: " + ", ".join(f"{lv} {name[s]['name']}" for lv, s in t["who"].items()) if t else "no area suits everyone")
 

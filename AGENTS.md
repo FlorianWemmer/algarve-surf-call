@@ -36,7 +36,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
    - Log it: `{"date":"...","from":"15:00","to":"15:15","spot":"arrifana","face_m":1.9,"approx":true,"shape":"open","source":"cam","short":"clean lines and busy at 15:00, whole bay closing out at 09:00.","notes":"..."}`. `short` appears in the recommendation for two days. Leave the size out when you can not judge it. No ratings from a cam. Count the surfers too and add a line to `research/crowd_counts.csv` (date, time, spot, surfers, source, share of the beach in the picture, size, surface). Skip spots the group saw themselves that day.
    - A cam sighting with a size moves its own spot about a sixth of the way, others hardly at all. The page and the daily log judge cams separately from what people saw.
    - Without a browser, skip this step and say so.
-4. **Second opinions.** `python3 engine/check.py` prints two outside forecasts and saves a few stills. For your judgement only; never put them on the page. Check sea warnings: https://api.ipma.pt/open-data/forecast/warnings/warnings_www.json (area `FAR`).
+4. **Second opinions.** `python3 engine/check.py` prints two outside forecasts and saves a few stills. For your judgement only; never put them on the page. Official sea warnings now come with every update (`python3 engine/session.py warnings`): orange closes the day for beginners, red for everybody.
 5. **Judge.** Read the call against all of it, `research/local_knowledge.md` and yesterday's result. If something matters that the numbers can't show, write one short sentence (under 90 characters) to `shared/days/<day>/note.txt`; it appears at the top of the page. If the day taught something, add a sentence or two to `shared/days/<day>/learned.txt`. Then `python3 surf.py sync`.
 6. **Answer** in chat, short: where, when, what to expect per level, what the cams showed, what changed since yesterday, how far off we were.
 
@@ -53,6 +53,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `shared/trip.json`, `shared/profile.json` | the trip and the group's taste |
 | `engine/spots.json`, `engine/cams.json` | facts and webcams per spot |
 | `engine/model.py` | the seven steps from swell to score, explained at the top |
+| `engine/session.py` | the session itself: paddle out, waves per person, light, sun, wetsuit, official warnings, the four lines per pick |
 | `engine/learn.py` | how sightings correct the model |
 | `engine/share.py` | pull and push |
 | `engine/geometry.py` | swell shares from the real coastline; run it after moving a spot or changing `facing` |
@@ -60,6 +61,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `engine/character.py` | lip, power and open face in words. The lip is firm only from 2 m (likely throws); below that it is a guess. `engine/character_check.py` tests it |
 | `engine/paddle.py`, `data/geo/channels.json` | the way to the line-up per beach, from satellite pictures and local knowledge. No line where it is not clear; never call one safe |
 | `engine/terrain.py`, `data/geo/terrain.json` | rocks, reefs, cliffs, backwash by tide, hours of sun. Facts, not part of the score |
+| `engine/currents.py`, `data/geo/bays.json` | current along the beach and out to sea, in words. Never measured here, good to a factor of 1.5; not in the score |
 | `engine/sets.py` | how often main sets come, how big and frequent the waves in between are; tested on 12 buoys (`research/sets.md`) |
 | `engine/check_engine.py` | 36 self-tests in 2 seconds: run it after every change to the engine |
 | `engine/crowd.py` | surfers to expect at each beach and hour. Learns from `research/crowd_counts*.csv` and from `crowd` in the diary: `python3 engine/crowd.py fit` |
