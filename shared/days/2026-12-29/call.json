@@ -1,5 +1,5 @@
 {
- "made": "2026-12-28T22:40",
+ "made": "2026-12-28T22:41",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -26,14 +26,14 @@
    77
   ],
   [
-   8,
-   18,
-   102
+   9,
+   19,
+   104
   ],
   [
    9,
    18,
-   109
+   111
   ]
  ],
  "tides": [
@@ -104,22 +104,14 @@
    ],
    [
     "zavial-beach",
-    13,
+    14,
     17,
-    3.8,
-    1.94,
+    3.9,
+    1.93,
     "Head high plus, mostly clean, light E cross-wind. Mid tide, rising."
    ]
   ],
   "expert": [
-   [
-    "tonel",
-    9,
-    14,
-    7.8,
-    2.2,
-    "Overhead, clean, light E offshore. Low tide around 12:00. Too full before 09:00."
-   ],
    [
     "amado",
     8,
@@ -135,13 +127,21 @@
     8.1,
     2.75,
     "Well overhead, clean, sheltered from the E wind. Low tide around 12:00. Too full before 09:00."
+   ],
+   [
+    "tonel",
+    9,
+    14,
+    7.7,
+    2.2,
+    "Overhead, clean, light E offshore. Low tide around 12:00. Too full before 09:00."
    ]
   ]
  },
  "together": {
   "area": "Sagres",
-  "from": 14,
-  "to": 17,
+  "from": 9,
+  "to": 12,
   "who": {
    "beginner": "mareta",
    "advanced": "beliche",
