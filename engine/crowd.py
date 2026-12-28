@@ -268,7 +268,7 @@ def fit(data):
     _, k, t, H = best
     cov = [learn.solve(H, [float(a == i) for a in P]) for i in P]
     unsure, got, L = {n: math.sqrt(cov[i][i]) for i, n in enumerate(names)}, dict(zip(names, t)), len(names) - 1
-    return {"counts": len(data), "days": len({r["date"] for r in data}), "spread": k, "level": round(math.exp(LEVEL + got["level"]), 3), "level_unsure": round(unsure["level"], 2),
+    return {"counts": len(data), "days": len({r["date"] for r in data}), "spot_days": {n: len({r["date"] for r in data if r["spot"] == n}) for n in names if n in SPOTS}, "spread": k, "level": round(math.exp(LEVEL + got["level"]), 3), "level_unsure": round(unsure["level"], 2),
             "usual": {n: round(SPOTS[n][0] * math.exp(LEVEL + got["level"] + got[n]), 2) for n in names if n in SPOTS},
             "unsure": {n: round(math.sqrt(cov[i][i] + cov[L][L] + 2 * cov[i][L]), 2) for i, n in enumerate(names) if n in SPOTS},
             "effects": {n: round(EFFECTS[n][0] + got[n], 3) for n in EFFECTS}, "effects_unsure": {n: round(unsure[n], 2) for n in EFFECTS},

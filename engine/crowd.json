@@ -1,6 +1,17 @@
 {
  "counts": 497,
  "days": 233,
+ "spot_days": {
+  "amado": 81,
+  "arrifana": 107,
+  "beliche": 2,
+  "cabanas-velhas": 1,
+  "luz-beach": 60,
+  "mareta": 65,
+  "martinhal": 27,
+  "meia-praia": 26,
+  "praia-da-rocha": 39
+ },
  "spread": 0.4,
  "level": 0.733,
  "level_unsure": 0.33,
