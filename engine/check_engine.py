@@ -2,7 +2,7 @@
 
 Each check guards against a fault that once sent, or could have sent, people to the wrong beach. Run it after every change to engine/.
 """
-import copy, json, math, sys
+import copy, gzip, json, math, sys
 from datetime import date, datetime, timedelta
 
 import backtest, build, fetch, learn, model, tide, trip
@@ -97,7 +97,9 @@ def feeds():
 
 def one_cell():
     """One wave cell without data must not make the sea smaller: the neighbour steps in, and with none left there is no rating."""
-    raw = model.load()
+    # Pin the outage replay so a clean clone and later weather runs test the same swell.
+    with gzip.open(model.ROOT / "data/runs/2026-12-28T2216.json.gz", "rt", encoding="utf-8") as run:
+        raw = json.load(run)
     raw.pop("offshore", None)
     t = raw["sea"]["sagres"]["time"]
     at = range(len(t) - 40, len(t) - 28)
