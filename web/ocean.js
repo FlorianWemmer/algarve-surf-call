@@ -148,18 +148,20 @@ function makeRider(T,scene,sea) {
       }`,
     fragmentShader:'varying vec3 tint; void main(){ gl_FragColor=vec4(tint,1.); }'
   });
-  const model = new T.InstancedMesh(new T.SphereGeometry(1,12,8),material,24);
+  const model = new T.InstancedMesh(new T.SphereGeometry(1,12,8),material,52);
   model.frustumCulled = false;
   scene.add(model);
   const bone = new T.Object3D(), vertical = new T.Vector3(0,1,0);
   const suit = new T.Color(.07,.09,.11), skin = new T.Color(.78,.5,.33);
   const board = new T.Color(1,.85,.35), vest = new T.Color(.95,.29,.09);
   const point = (x,y,z) => new T.Vector3(x,y,z);
-  let count;
+  const fall = new T.Matrix4(), pivot = new T.Matrix4(), foam = new T.Color(1.56,1.7,1.8);
+  let count, falling;
   function part(p,r,h,w,color=suit) {
     bone.position.copy(p);
     bone.scale.set(r,h,w);
     bone.updateMatrix();
+    if (falling) bone.matrix.premultiply(fall);
     model.setMatrixAt(count,bone.matrix);
     model.setColorAt(count++,color);
     bone.quaternion.identity();
@@ -187,7 +189,25 @@ function makeRider(T,scene,sea) {
     const stroke = 2*Math.PI*(Math.round(.69*cycle)*t/cycle+.17*Math.sin(2*Math.PI*t/period));
     angles.set(.5*stand+Math.PI*(turn-smooth(t,2*period-2,2*period))+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-stand));
     count = 0;
-    part(point(0,.035,0),.285,.06,1.06,board);
+    // Alternate an example wipeout with a clean ride in larger or closing surf.
+    // This is animation timing, never a probability of falling.
+    const set = Math.floor((sea.clock.value+period-2)/cycle);
+    const wipe = (sea.face.value >= 1.5 || sea.closing.value >= .6) && set%2 === 0;
+    const age = t-Math.min(.94,ride*.45);
+    const flight = wipe ? Math.max(0,age) : 0;
+    const impact = smooth(flight,.56,.87), recovery = smooth(flight,1.18,2.55);
+    const separation = smooth(flight,0,.68)*(1-recovery);
+    bone.rotation.x = separation*.31;
+    part(point(0,.035,-.22*separation),.285,.06,1.06,board);
+    falling = flight>0 && recovery<1;
+    if (falling) {
+      const launch = Math.min(3.4,1.85+.55*sea.face.value);
+      const rise = Math.max(-1.3,flight*(launch-4.905*flight));
+      const lift = (1-recovery)*(rise+(1.04*impact*smooth(flight,1.04,1.38)));
+      fall.makeRotationFromEuler(new T.Euler(2.35*smooth(flight,0,.96)*(1-smooth(flight,1,1.36)),0,.7*separation));
+      fall.setPosition(-.91*separation,.55+lift,1.33*separation);
+      fall.multiply(pivot.makeTranslation(0,-.55,0));
+    }
     const hip = point(0,.17+.45*stand,-.22+.14*stand);
     const neck = point(.08*stand,.36+.75*stand,.36-.29*stand);
     limb(hip,neck,.14,vest,.2);
@@ -215,6 +235,15 @@ function makeRider(T,scene,sea) {
       limb(shoulder,elbow,.06);
       limb(elbow,hand,.047);
       part(hand,.04,.033,.085,skin);
+    }
+    falling = false;
+    const splash = flight-.65;
+    if (splash>0 && splash<.85) {
+      for (let i=0;i<32;i++) {
+        const angle = i*2.4, r = .17+splash*(1+(i%5)*.31);
+        const y = splash*(1.5+(i%8)*.36-4.905*splash);
+        if (y>0) part(point(-.9+r*Math.sin(angle),y,1.3+r*Math.cos(angle)),.025,.04,.025,foam);
+      }
     }
     model.count=count;
     model.instanceMatrix.needsUpdate=true;
