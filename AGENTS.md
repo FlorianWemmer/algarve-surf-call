@@ -55,6 +55,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `engine/learn.py` | how sightings correct the model |
 | `engine/share.py` | pull and push |
 | `engine/geometry.py` | swell shares from the real coastline; run it after moving a spot or changing `facing` |
+| `data/geo/sandbanks.json` | where the banks and rips were on 26 Dec 2026, per beach, with how sure we are |
 | `engine/crowd.py` | surfers to expect at each beach and hour. Learns from `research/crowd_counts*.csv` and from `crowd` in the diary: `python3 engine/crowd.py fit` |
 | `engine/tune.py` | sizes and close-out limits of the beaches with a webcam, from old reports and `research/cam_archive.json` |
 | `engine/bench.py` | judges any change on old reports; keep `2025-07-01` onwards as the final test: `python3 engine/bench.py 2025-07-01` |

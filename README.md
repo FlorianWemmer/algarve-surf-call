@@ -73,6 +73,7 @@ This is a hobby forecast, not safety advice.
 - **Buoys for the checks:** Copernicus Marine in situ data with buoys of the Instituto Hidrográfico, and Puertos del Estado.
 - **Measured wind:** [IPMA](https://www.ipma.pt).
 - **Sea floor:** EMODnet Bathymetry Consortium: [EMODnet Digital Bathymetry (DTM 2024)](https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We traced waves over it.
+- **Sandbanks:** our reading of Sentinel-2 pictures, contains modified Copernicus Sentinel data 2026.
 - **Coastline and roads:** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The files in `data/geo/` are derived from it and stay under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
 - **Past surf reports:** dates and conditions noted from the public diaries of [Surf Guide Algarve](https://www.surfguidealgarve.com/) and [Swell-Algarve](https://swell-algarve.com/), with thanks. Every entry links to its source.
 - **Webcams:** embedded from [Windy](https://www.windy.com/webcams) and YouTube, or linked. The pictures belong to their providers; please don't republish them.

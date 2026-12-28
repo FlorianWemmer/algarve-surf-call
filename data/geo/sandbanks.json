@@ -1,0 +1,1316 @@
+{
+ "made": "2026-12-28",
+ "method": "28 Sentinel-2 scenes 5 Sep-26 Dec 2026 (usable ones differ per beach), 12 from autumn 2025; slopes from waterlines, banks read by eye from enlarged scenes. 'Seen' = visible at 10 m; 'inferred' = follows from slope or white water; 'guessed' = no evidence.",
+ "storm_match": "Correlation of the bottom brightness along the beach, 110-300 m out. 9 to 14 Dec: 0.62-0.98 (how repeatable it is). 14 to 26 Dec: Bordeira 0.14, Castelejo 0.23, Arrifana 0.36, Vale Figueiras 0.38, Amado 0.50, Cordoama 0.71, Tonel 0.90.",
+ "breaker_note": "Type near the sand, from the measured slope. Waves above waist height break further out on ground that was not measured.",
+ "last_scene": "2026-12-26 11:30 UTC",
+ "next_passes": [
+  "2026-12-29",
+  "2027-01-03",
+  "2027-01-05",
+  "2027-01-08"
+ ],
+ "beaches": [
+  {
+   "id": "arrifana",
+   "name": "Arrifana",
+   "beach_type": "Published: medium sand, dissipative to intermediate, surveyed beach face 2.2 degrees (0.038).",
+   "slope": {
+    "low": 0.022,
+    "mid": 0.03,
+    "high_at_least": 0.036,
+    "range_68pct_low_mid": [
+     [
+      0.02,
+      0.025
+     ],
+     [
+      0.028,
+      0.032
+     ]
+    ],
+    "scenes": 24,
+    "metres_between_low_and_high_water": 80,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "spilling to plunging",
+    "high": "spilling to plunging"
+   },
+   "banks_now": "Seen 26 Dec at low tide: the detached bar and trough of November and 9-14 Dec in the north third are gone. Waves broke in one nearly straight band 60 m from the sand (29 Nov, same tide and same cam size: 172 m), with only three narrow notches about 190, 350 and 560 m from the north corner. Seen 24 Dec at mid tide, 2.8 m swell: white water over the whole bay, 145-195 m wide, no open channel; two peaks stood 60-80 m further out about 450-560 m from the north corner.",
+   "best": {
+    "waist": "mid tide, middle or north third",
+    "head_high": "mid tide, north third near the first notch or the south-middle peaks",
+    "overhead": "mid tide only and expect close-outs; otherwise elsewhere"
+   },
+   "closes_out_at_face_m": {
+    "low": 1.7,
+    "mid": 2.1,
+    "high": 1.5,
+    "basis": "spots.json: 55 webcam pictures on 41 days (engine/tune.py)"
+   },
+   "rip": "Two storm rips are published: one under the harbour headland bending towards the centre, one at the rocks in the south. On 24 Dec foam drifted out of the north corner, which fits. Strong above head high.",
+   "storm_19_21_dec": {
+    "text": "Banks reshuffled (match 0.36; 0.80 from 4 Nov to 14 Dec). Low-tide waterline 23 m further out in the north, mid-tide line 21 m further out in the south, 8 m back elsewhere: flatter and more even.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -3,
+     "26_dec_low_tide": 7,
+     "error": 8.8
+    }
+   },
+   "against_spots_json": "Agrees: low and high close earlier than mid. Cams at low tide, 1.3-2.0 m: open in 4 of 11 pictures between 29 Nov and 16 Dec, 0 of 7 after the storm (p 0.11, a hint). The low weight of 0.9 is generous for this fortnight; the diary should decide.",
+   "guessed": "That the bar rebuilds within two weeks.",
+   "confidence": 0.8,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "https://storre.stir.ac.uk/retrieve/5dabbe25-fa94-4aa0-aa9f-89142648129d/Loureiro_etal_2012a_PostPrintAuthorVersion.pdf",
+    "research/cam_archive.json"
+   ]
+  },
+  {
+   "id": "arrifana-point",
+   "name": "Arrifana point",
+   "beach_type": "Boulder point, no sandbank needed.",
+   "slope": null,
+   "breaker_type_near_the_sand": null,
+   "banks_now": "Seen: white water along the harbour side on every swell day, separate from the beach. Rock, so unchanged.",
+   "best": {
+    "waist": "does not work",
+    "head_high": "too small",
+    "overhead": "low to mid tide, from about 2.5 m faces"
+   },
+   "closes_out_at_face_m": null,
+   "rip": "Published storm rip runs out beside the harbour: the paddle-out, and the way you drift.",
+   "storm_19_21_dec": {
+    "text": "None visible.",
+    "waterline_change_m": null
+   },
+   "against_spots_json": "No evidence against spots.json. Two timed sessions, both at low tide.",
+   "guessed": "Everything about the inside section.",
+   "confidence": 0.3,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "https://storre.stir.ac.uk/retrieve/5dabbe25-fa94-4aa0-aa9f-89142648129d/Loureiro_etal_2012a_PostPrintAuthorVersion.pdf"
+   ]
+  },
+  {
+   "id": "vale-figueira",
+   "name": "Vale Figueiras",
+   "beach_type": "Inferred: intermediate, bars and rips; only about 450 m of sand, rock shelf north of it.",
+   "slope": {
+    "low": 0.022,
+    "mid": 0.028,
+    "high_at_least": 0.032,
+    "range_68pct_low_mid": [
+     [
+      0.019,
+      0.027
+     ],
+     [
+      0.027,
+      0.031
+     ]
+    ],
+    "scenes": 25,
+    "metres_between_low_and_high_water": 84,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "spilling",
+    "high": "spilling to plunging"
+   },
+   "banks_now": "Seen 26 Dec: two banks with a channel about 80 m wide at the north end of the sand. Second channel at the rock corner 500 m north, there in every scene.",
+   "best": {
+    "waist": "mid tide, south of the channel",
+    "head_high": "mid tide, either side of the channel at the north end of the sand",
+    "overhead": "mid tide, experts"
+   },
+   "closes_out_at_face_m": {
+    "low": 3.4,
+    "mid": 3.4,
+    "high": 2.6,
+    "basis": "spots.json: guides' closing face 2.5 m; too big offshore 2.75 m"
+   },
+   "rip": "Strong, out through the channel at the north end of the sand.",
+   "storm_19_21_dec": {
+    "text": "Banks largely reshuffled (match 0.38). Waterline within the error (+4 to +9 m).",
+    "waterline_change_m": {
+     "24_dec_mid_tide": 9,
+     "26_dec_low_tide": 4,
+     "error": 7.8
+    }
+   },
+   "against_spots_json": "Agrees with mid tide.",
+   "guessed": "Quality of the banks.",
+   "confidence": 0.5,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')"
+   ]
+  },
+  {
+   "id": "bordeira",
+   "name": "Bordeira",
+   "beach_type": "Seen: intermediate, crescent-shaped outer bar with deeper holes 380-560 m apart (rhythmic bar and beach).",
+   "slope": {
+    "low": 0.016,
+    "mid": 0.026,
+    "high_at_least": 0.047,
+    "range_68pct_low_mid": [
+     [
+      0.015,
+      0.019
+     ],
+     [
+      0.024,
+      0.029
+     ]
+    ],
+    "scenes": 23,
+    "metres_between_low_and_high_water": 92,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "spilling",
+    "high": "plunging"
+   },
+   "banks_now": "The clearest banks of the coast: an outer bar 200-300 m out with holes behind it. Measured 26 Dec, after the storm: channels near 37.2008,-8.9012 to 37.2020,-8.9001, near 37.2047,-8.8976 and near 37.2071,-8.8954 (plus or minus 50 m), so peaks sit between them about 300 m apart. River mouth closed by sand on 14 and 26 Dec.",
+   "best": {
+    "waist": "mid tide, inner bank near the south end",
+    "head_high": "mid tide, any peak between the channels, first the one south of the first channel (37.2008,-8.9012)",
+    "overhead": "mid tide; at 2.8 m offshore there were still separate peaks on 24 Dec"
+   },
+   "closes_out_at_face_m": {
+    "low": 4.4,
+    "mid": 4.4,
+    "high": 3.3,
+    "basis": "spots.json: guides' closing face 3.5 m; too big offshore 4 m"
+   },
+   "rip": "Strong, out through the channels above. No river-mouth rip while the mouth stays shut; heavy rain can open it.",
+   "storm_19_21_dec": {
+    "text": "The bar pattern was reshuffled (match with 14 Dec only 0.14, against 0.98 between 9 and 14 Dec): old descriptions of the peaks no longer hold. Low-tide sand grew 10-30 m, most in the south corner. Beach about 25 m narrower than in autumn 2025.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": 6,
+     "26_dec_low_tide": 16,
+     "error": 9.5
+    }
+   },
+   "against_spots_json": "Agrees: mid tide, holds size longer than its neighbours. The high closing size (4.4 m) fits the open channels on 24 Dec.",
+   "guessed": "Whether the south corner sand helps the left.",
+   "confidence": 0.7,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')"
+   ]
+  },
+  {
+   "id": "carrapateira-left",
+   "name": "Carrapateira left",
+   "beach_type": "Reef with sand beside it.",
+   "slope": null,
+   "breaker_type_near_the_sand": null,
+   "banks_now": "Inferred: sand grew 10-30 m in the south corner of Bordeira, next to the reef, between 14 and 26 Dec.",
+   "best": {
+    "waist": "no",
+    "head_high": "low to mid tide, look first",
+    "overhead": "low to mid tide, experts"
+   },
+   "closes_out_at_face_m": null,
+   "rip": "Out along the rocks.",
+   "storm_19_21_dec": {
+    "text": "More sand in the corner, which is what this wave needs; not proof that it works.",
+    "waterline_change_m": null
+   },
+   "against_spots_json": "No evidence either way.",
+   "guessed": "That the sand sits where the wave needs it.",
+   "confidence": 0.25,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')"
+   ]
+  },
+  {
+   "id": "amado",
+   "name": "Amado",
+   "beach_type": "Inferred: intermediate, terrace at low tide, plus an outer bank in the north.",
+   "slope": {
+    "low": 0.017,
+    "mid": 0.027,
+    "high_at_least": 0.041,
+    "range_68pct_low_mid": [
+     [
+      0.015,
+      0.022
+     ],
+     [
+      0.025,
+      0.03
+     ]
+    ],
+    "scenes": 24,
+    "metres_between_low_and_high_water": 90,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "spilling",
+    "high": "spilling to plunging"
+   },
+   "banks_now": "Seen 26 Dec at low tide: one unbroken band about 100 m wide along the whole beach, no gap over 30 m. Before the storm (14 Dec) there were gaps in the north and south. Seen 29 Nov and 24 Dec, about 3 m outside: a separate break 300-370 m out in the north half, deep water in the centre, and an inner bar in the south.",
+   "best": {
+    "waist": "mid tide, middle",
+    "head_high": "mid to high tide, north half or the south end, either side of the deep centre",
+    "overhead": "mid to high tide, outer bank in the north half with a long shoulder into the centre"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.4,
+    "mid": 3.1,
+    "high": 2.4,
+    "basis": "spots.json: 44 webcam pictures on 39 days (engine/tune.py)"
+   },
+   "rip": "Out through the deep centre of the bay, 150-350 m offshore, on 24 Dec and 29 Nov. Strong from head high up.",
+   "storm_19_21_dec": {
+    "text": "About half the bottom pattern changed (match 0.50; 0.95 from 4 Nov to 14 Dec). Low-tide gaps filled in; mid-tide line about 17 m back, most in the south. About 15 m narrower than in autumn 2025.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -17,
+     "26_dec_low_tide": 6,
+     "error": 8.7
+    }
+   },
+   "against_spots_json": "Agrees that low is the weakest tide. Cams since the storm: mostly part close-outs at low; the only open picture (28 Dec, 2.7 m) came at three quarters of the way to high.",
+   "guessed": "That the low-tide line stays this even.",
+   "confidence": 0.7,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "research/cam_archive.json"
+   ]
+  },
+  {
+   "id": "cordoama",
+   "name": "Cordoama",
+   "beach_type": "Inferred: intermediate, inner bar with several rips and an outer bar in the north half.",
+   "slope": {
+    "low": 0.024,
+    "mid": 0.029,
+    "high_at_least": 0.033,
+    "range_68pct_low_mid": [
+     [
+      0.02,
+      0.027
+     ],
+     [
+      0.027,
+      0.03
+     ]
+    ],
+    "scenes": 26,
+    "metres_between_low_and_high_water": 84,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "spilling",
+    "high": "spilling to plunging"
+   },
+   "banks_now": "Measured 26 Dec: deeper spots about 100 m south of the access and 370 and 740 m north of it (37.1097, 37.1132 and 37.1160 N), in place since September, so deep holes or rock. Seen 24 Dec at 2.8 m: no clean channel, foam streaming out about 200 m south of the access and in the middle.",
+   "best": {
+    "waist": "mid tide, in front of the access",
+    "head_high": "mid tide, banks north of the access",
+    "overhead": "mostly closing; outer bar for experts"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.7,
+    "mid": 3.6,
+    "high": 3.6,
+    "basis": "spots.json: guides' closing face 2.5 m; too big offshore 3 m"
+   },
+   "rip": "Moderate to strong, 100-200 m south of the access.",
+   "storm_19_21_dec": {
+    "text": "Little changed: match 0.71 across the storm. Waterline within the error. About 20 m narrower than in autumn 2025.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -3,
+     "26_dec_low_tide": -6,
+     "error": 7.6
+    }
+   },
+   "against_spots_json": "Timed sessions are split evenly between low and high (9 and 9 of 20, 4.0 and 4.3 stars), so tide matters less than size here. Agrees with the present weights.",
+   "guessed": "Which bank is best this week.",
+   "confidence": 0.55,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "research/past_observations.json"
+   ]
+  },
+  {
+   "id": "castelejo",
+   "name": "Castelejo",
+   "beach_type": "Inferred: intermediate with a wide, flat low-tide beach (about 100 m between low and high), the flattest measured.",
+   "slope": {
+    "low": 0.018,
+    "mid": 0.025,
+    "high_at_least": 0.027,
+    "range_68pct_low_mid": [
+     [
+      0.016,
+      0.023
+     ],
+     [
+      0.022,
+      0.026
+     ]
+    ],
+    "scenes": 24,
+    "metres_between_low_and_high_water": 97,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "spilling",
+    "high": "spilling"
+   },
+   "banks_now": "Seen 26 Dec: bank in the north and middle, a gap 40-60 m wide two thirds of the way south beside bare rock, second peak south of it. Seen 9 Dec: a foam plume curling 250 m out along the south headland.",
+   "best": {
+    "waist": "mid tide, middle",
+    "head_high": "mid tide, north side of the gap",
+    "overhead": "mid to high tide; outer line in the south at 3 m"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.4,
+    "mid": 3.2,
+    "high": 3.2,
+    "basis": "spots.json: guides' closing face 2.5 m; too big offshore 2.75 m"
+   },
+   "rip": "Along the south headland (seen) and through the gap.",
+   "storm_19_21_dec": {
+    "text": "Banks reshuffled (match 0.23). North and middle up to 30 m back at mid tide, south unchanged.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -12,
+     "26_dec_low_tide": 2,
+     "error": 11.9
+    }
+   },
+   "against_spots_json": "Partly disagrees: at the lowest tides the beach is sand with rock only at the north end and near the gap, so 'too rocky at low' (weight 0.5) may be too strict this winter. Only two timed low-tide sessions (4.5 stars). Not changed: rocks under water can't be ruled out.",
+   "guessed": "Rocks just below the surface.",
+   "confidence": 0.5,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "research/past_observations.json"
+   ]
+  },
+  {
+   "id": "ponta-ruiva",
+   "name": "Ponta Ruiva",
+   "beach_type": "Rock point with a 300 m sand pocket.",
+   "slope": {
+    "low": 0.02,
+    "mid": 0.038,
+    "high_at_least": 0.065,
+    "range_68pct_low_mid": [
+     [
+      0.018,
+      0.024
+     ],
+     [
+      0.034,
+      0.043
+     ]
+    ],
+    "scenes": 17,
+    "metres_between_low_and_high_water": 62,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "spilling to plunging",
+    "high": "plunging"
+   },
+   "banks_now": "Seen: waves bend round the red rock on every swell day; sand pocket intact.",
+   "best": {
+    "waist": "mid tide, middle",
+    "head_high": "mid to high tide, the left",
+    "overhead": "mid to high tide, the left"
+   },
+   "closes_out_at_face_m": {
+    "low": 3.2,
+    "mid": 3.2,
+    "high": 3.2,
+    "basis": "spots.json: guides' upper working face 2.5 m"
+   },
+   "rip": "Along the point, out of the west corner.",
+   "storm_19_21_dec": {
+    "text": "Within the error.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": 2,
+     "26_dec_low_tide": 9,
+     "error": 6.2
+    }
+   },
+   "against_spots_json": "No evidence against spots.json.",
+   "guessed": "Middle banks.",
+   "confidence": 0.35,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')"
+   ]
+  },
+  {
+   "id": "telheiro",
+   "name": "Telheiro",
+   "beach_type": "Inferred: one bar with a trough inside; steeper towards high tide.",
+   "slope": {
+    "low": 0.03,
+    "mid": 0.053,
+    "high_at_least": 0.098,
+    "range_68pct_low_mid": [
+     [
+      0.026,
+      0.037
+     ],
+     [
+      0.047,
+      0.058
+     ]
+    ],
+    "scenes": 26,
+    "metres_between_low_and_high_water": 46,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling to plunging",
+    "mid": "plunging",
+    "high": "steep: shore dump"
+   },
+   "banks_now": "Seen 26 Dec: a single bar about 140 m out with deeper water inside, open at the north end.",
+   "best": {
+    "waist": "mid tide",
+    "head_high": "mid tide, north end of the bar",
+    "overhead": "experts, mid tide"
+   },
+   "closes_out_at_face_m": {
+    "low": 3.6,
+    "mid": 3.6,
+    "high": 2.7,
+    "basis": "spots.json: guess: as Cordoama"
+   },
+   "rip": "Out at the north end of the bar.",
+   "storm_19_21_dec": {
+    "text": "Within the error; about 15 m narrower than in autumn 2025.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -11,
+     "26_dec_low_tide": -3,
+     "error": 6.8
+    }
+   },
+   "against_spots_json": "Agrees with mid tide.",
+   "guessed": "How the bar breaks.",
+   "confidence": 0.4,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')"
+   ]
+  },
+  {
+   "id": "beliche",
+   "name": "Beliche",
+   "beach_type": "Inferred: intermediate at low, steep at high (slope doubles from low to mid).",
+   "slope": {
+    "low": 0.029,
+    "mid": 0.054,
+    "high_at_least": 0.051,
+    "range_68pct_low_mid": [
+     [
+      0.024,
+      0.04
+     ],
+     [
+      0.04,
+      0.06
+     ]
+    ],
+    "scenes": 27,
+    "metres_between_low_and_high_water": 45,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "plunging",
+    "high": "plunging"
+   },
+   "banks_now": "Seen 24 Dec at mid tide: two peaks, west-centre and east under the cliff, with 60-80 m of open water between. Seen 26 Dec at low tide: only the west-centre bank broke, the east end was quiet.",
+   "best": {
+    "waist": "low to mid tide, west-centre",
+    "head_high": "mid tide, either peak",
+    "overhead": "low to mid tide, west-centre; whole cove lined up at 4.7 m offshore (19 Nov)"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.6,
+    "mid": 2.6,
+    "high": 2.0,
+    "basis": "spots.json: guides' closing face 2.5 m; too big offshore 3.5 m"
+   },
+   "rip": "Out through the gap in the middle. Moderate.",
+   "storm_19_21_dec": {
+    "text": "Sand moved down: low-tide beach 11-21 m wider.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -5,
+     "26_dec_low_tide": 21,
+     "error": 9.1
+    }
+   },
+   "against_spots_json": "Probably disagrees: spots.json rates high (0.8) above low (0.6). Timed sessions: 8 low, 5 mid, 2 high; 4.5, 4.6 and 3.5 stars; the measured slope and two guides also favour low to mid. Suggested 0.8/1/0.6, NOT applied (bench within noise, p 0.06).",
+   "guessed": "Depth over the bank at low.",
+   "confidence": 0.6,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "research/past_observations.json"
+   ]
+  },
+  {
+   "id": "tonel",
+   "name": "Tonel",
+   "beach_type": "Inferred: intermediate, bar cut by the stack.",
+   "slope": {
+    "low": 0.023,
+    "mid": 0.037,
+    "high_at_least": 0.055,
+    "range_68pct_low_mid": [
+     [
+      0.019,
+      0.027
+     ],
+     [
+      0.033,
+      0.04
+     ]
+    ],
+    "scenes": 27,
+    "metres_between_low_and_high_water": 65,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "spilling to plunging",
+    "high": "plunging"
+   },
+   "banks_now": "Seen 24 and 26 Dec: a solid bank north of the stack, a gap about 110-160 m south of it, and a second peak at the south end.",
+   "best": {
+    "waist": "mid tide, north of the stack",
+    "head_high": "low to mid tide, south peak or north bank next to the gap",
+    "overhead": "north bank closed on 24 Dec at 2.8 m; south side of the gap, experts"
+   },
+   "closes_out_at_face_m": {
+    "low": 3.5,
+    "mid": 3.5,
+    "high": 3.5,
+    "basis": "spots.json: guides' closing face 3.0 m; too big offshore 2.5 m"
+   },
+   "rip": "Strong, out through the gap south of the stack, seen after the storm twice.",
+   "storm_19_21_dec": {
+    "text": "Hardly changed: match 0.90, the rock holds the pattern. Low-tide sand 8-24 m further back, most in the north.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -9,
+     "26_dec_low_tide": -11,
+     "error": 8.6
+    }
+   },
+   "against_spots_json": "Agrees with low to mid, and with two old reports of the surf fading towards high.",
+   "guessed": "Rock under the north bank.",
+   "confidence": 0.65,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "research/past_observations.json"
+   ]
+  },
+  {
+   "id": "mareta",
+   "name": "Mareta",
+   "beach_type": "Inferred: gentle at low, steep at high; the published neighbours are intermediate to reflective.",
+   "slope": {
+    "low": 0.031,
+    "mid": 0.052,
+    "high_at_least": 0.082,
+    "range_68pct_low_mid": [
+     [
+      0.025,
+      0.04
+     ],
+     [
+      0.047,
+      0.057
+     ]
+    ],
+    "scenes": 27,
+    "metres_between_low_and_high_water": 46,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling to plunging",
+    "mid": "plunging",
+    "high": "plunging"
+   },
+   "banks_now": "Seen 26 Dec: a small bank in the east half, 40-50 m out, and a patch in the centre. West half: shore dump only.",
+   "best": {
+    "waist": "low to mid tide, east half and centre",
+    "head_high": "mid tide, east half",
+    "overhead": "rare; closes"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.5,
+    "mid": 2.5,
+    "high": 1.9,
+    "basis": "spots.json: guides' upper working face 2.0 m"
+   },
+   "rip": "Weak.",
+   "storm_19_21_dec": {
+    "text": "Within the error.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -5,
+     "26_dec_low_tide": 1,
+     "error": 6.6
+    }
+   },
+   "against_spots_json": "Size matters more than tide: with 4.7 m from 312 degrees (19 Nov) and 3.1 m (29 Nov) almost nothing broke; it broke all along on 24 Dec when a 1 m easterly sea ran. tide_size (0.7 at high) can't be tested from above; the steep upper beach supports the shore dump at high.",
+   "guessed": "tide_size.",
+   "confidence": 0.55,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "research/cam_archive.json"
+   ]
+  },
+  {
+   "id": "martinhal",
+   "name": "Martinhal",
+   "beach_type": "Inferred: steep and reflective from mid tide up, reef and weed patches in front.",
+   "slope": {
+    "low": 0.042,
+    "mid": 0.089,
+    "high_at_least": 0.15,
+    "range_68pct_low_mid": [
+     [
+      0.033,
+      0.057
+     ],
+     [
+      0.074,
+      0.109
+     ]
+    ],
+    "scenes": 25,
+    "metres_between_low_and_high_water": 27,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling to plunging",
+    "mid": "plunging",
+    "high": "steep: shore dump"
+   },
+   "banks_now": "Seen: no banks. Flat on 19 Nov with 4.7 m of north-west swell outside.",
+   "best": {
+    "waist": "mid tide, only with southerly or easterly swell",
+    "head_high": "rare",
+    "overhead": "no"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.0,
+    "mid": 2.0,
+    "high": 2.0,
+    "basis": "spots.json: guess: median of the south beaches"
+   },
+   "rip": "Weak.",
+   "storm_19_21_dec": {
+    "text": "Low-tide sand 12-23 m wider.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -10,
+     "26_dec_low_tide": 10,
+     "error": 6.0
+    }
+   },
+   "against_spots_json": "Agrees.",
+   "guessed": "Shape.",
+   "confidence": 0.4,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')"
+   ]
+  },
+  {
+   "id": "barranco",
+   "name": "Barranco",
+   "beach_type": "Inferred: pocket beach, gentle at low, steep at high; reef on both sides.",
+   "slope": {
+    "low": 0.02,
+    "mid": 0.042,
+    "high_at_least": 0.15,
+    "range_68pct_low_mid": [
+     [
+      0.019,
+      0.022
+     ],
+     [
+      0.039,
+      0.046
+     ]
+    ],
+    "scenes": 26,
+    "metres_between_low_and_high_water": 58,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "spilling to plunging",
+    "high": "steep: shore dump"
+   },
+   "banks_now": "Seen: one sand tongue in the middle of the cove. Peaks 130 m out on 19 Nov at 4.7 m, nearly nothing at 1-2 m.",
+   "best": {
+    "waist": "mid tide",
+    "head_high": "mid tide, needs about 3 m or more outside",
+    "overhead": "mid tide"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.0,
+    "mid": 2.0,
+    "high": 2.0,
+    "basis": "spots.json: guides' upper working face 1.8 m; too big offshore 3.5 m"
+   },
+   "rip": "Weak, along the west rocks.",
+   "storm_19_21_dec": {
+    "text": "Within the error.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -4,
+     "26_dec_low_tide": -4,
+     "error": 5.8
+    }
+   },
+   "against_spots_json": "Agrees.",
+   "guessed": "Shape of both waves.",
+   "confidence": 0.4,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')"
+   ]
+  },
+  {
+   "id": "ingrina",
+   "name": "Ingrina",
+   "beach_type": "Reef and ledges, 70 m of sand.",
+   "slope": null,
+   "breaker_type_near_the_sand": null,
+   "banks_now": "Seen: ledges on both sides; the bay fills with white water at 4.7 m.",
+   "best": {
+    "waist": "no",
+    "head_high": "low tide, the left",
+    "overhead": "low to mid tide, experts"
+   },
+   "closes_out_at_face_m": null,
+   "rip": "Towards the rocks.",
+   "storm_19_21_dec": {
+    "text": "None visible.",
+    "waterline_change_m": null
+   },
+   "against_spots_json": "All six timed sessions were at low tide (4.0 stars): low weight of 0.8 fits.",
+   "guessed": "The wave itself.",
+   "confidence": 0.25,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "research/past_observations.json"
+   ]
+  },
+  {
+   "id": "zavial-point",
+   "name": "Zavial point",
+   "beach_type": "Reef and sand.",
+   "slope": null,
+   "breaker_type_near_the_sand": null,
+   "banks_now": "Seen 19 Nov: a clean line from the west headland with an open shoulder towards the east.",
+   "best": {
+    "waist": "no",
+    "head_high": "low to mid tide",
+    "overhead": "low to mid tide"
+   },
+   "closes_out_at_face_m": null,
+   "rip": "Along the headland.",
+   "storm_19_21_dec": {
+    "text": "Low-tide sand about 10 m further back beside it.",
+    "waterline_change_m": null
+   },
+   "against_spots_json": "Agrees.",
+   "guessed": "Sand on the reef.",
+   "confidence": 0.35,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')"
+   ]
+  },
+  {
+   "id": "zavial-beach",
+   "name": "Zavial",
+   "beach_type": "Inferred: gentle at low, steep at high.",
+   "slope": {
+    "low": 0.019,
+    "mid": 0.034,
+    "high_at_least": 0.065,
+    "range_68pct_low_mid": [
+     [
+      0.017,
+      0.022
+     ],
+     [
+      0.031,
+      0.038
+     ]
+    ],
+    "scenes": 23,
+    "metres_between_low_and_high_water": 71,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "spilling to plunging",
+    "high": "plunging"
+   },
+   "banks_now": "Seen 26 Dec at low tide: one straight wall about 400 m long, 70 m out, no gap. Seen 24 Dec at mid tide: several short peaks with small rips between.",
+   "best": {
+    "waist": "mid tide, east end",
+    "head_high": "mid tide; look before paddling out at low, the line was straight",
+    "overhead": "mid tide, west half towards the point"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.4,
+    "mid": 2.4,
+    "high": 2.4,
+    "basis": "spots.json: guides' upper working face 1.8 m; too big offshore 3.0 m"
+   },
+   "rip": "Small rips 40-60 m apart at mid tide.",
+   "storm_19_21_dec": {
+    "text": "Low-tide sand 8-12 m further back.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -7,
+     "26_dec_low_tide": -10,
+     "error": 7.6
+    }
+   },
+   "against_spots_json": "Open question: one straight low-tide wall is not enough against eight timed low-tide sessions with 4.5 stars. No change.",
+   "guessed": "Whether the wall peels.",
+   "confidence": 0.5,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "research/past_observations.json"
+   ]
+  },
+  {
+   "id": "salema",
+   "name": "Salema",
+   "beach_type": "Published: medium to coarse sand over cobbles, intermediate to reflective.",
+   "slope": {
+    "low": 0.038,
+    "mid": 0.08,
+    "high_at_least": 0.148,
+    "range_68pct_low_mid": [
+     [
+      0.032,
+      0.054
+     ],
+     [
+      0.068,
+      0.091
+     ]
+    ],
+    "scenes": 25,
+    "metres_between_low_and_high_water": 30,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling to plunging",
+    "mid": "plunging",
+    "high": "steep: shore dump"
+   },
+   "banks_now": "Seen: a shallow shelf about 100 m wide, no bars or gaps. Nearly flat on 19 Nov at 4.7 m.",
+   "best": {
+    "waist": "low tide",
+    "head_high": "low to mid tide, needs southerly swell",
+    "overhead": "rare"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.0,
+    "mid": 2.0,
+    "high": 2.0,
+    "basis": "spots.json: guess: median of the south beaches"
+   },
+   "rip": "Weak.",
+   "storm_19_21_dec": {
+    "text": "Flatter: low-tide sand up to 20 m wider in the east.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -4,
+     "26_dec_low_tide": 5,
+     "error": 6.1
+    }
+   },
+   "against_spots_json": "Agrees: low, not high.",
+   "guessed": "Shape.",
+   "confidence": 0.45,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "https://www.stir.ac.uk/research/hub/file/1446703"
+   ]
+  },
+  {
+   "id": "cabanas-velhas",
+   "name": "Cabanas Velhas",
+   "beach_type": "Published: thin sand over rock, intermediate to reflective. The steepest measured.",
+   "slope": {
+    "low": 0.05,
+    "mid": 0.097,
+    "high_at_least": 0.15,
+    "range_68pct_low_mid": [
+     [
+      0.039,
+      0.073
+     ],
+     [
+      0.084,
+      0.116
+     ]
+    ],
+    "scenes": 24,
+    "metres_between_low_and_high_water": 25,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "plunging",
+    "mid": "steep: shore dump",
+    "high": "steep: shore dump"
+   },
+   "banks_now": "Seen: white water never more than 15-25 m wide along the sand, even at 4.7 m; sand plume along the east headland on 19 and 29 Nov.",
+   "best": {
+    "waist": "low tide, on the reef",
+    "head_high": "low to mid tide",
+    "overhead": "low to mid tide"
+   },
+   "closes_out_at_face_m": null,
+   "rip": "Along the east headland (seen).",
+   "storm_19_21_dec": {
+    "text": "Low-tide sand 5-17 m wider.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": 5,
+     "26_dec_low_tide": 13,
+     "error": 5.0
+    }
+   },
+   "against_spots_json": "Mixed: the steep upper beach supports 'not at high', but three of seven timed sessions were in the high third (4, 5, 5 stars). The high weight of 0.45 may be too strict from 1.5 m up. No change.",
+   "guessed": "The reef.",
+   "confidence": 0.45,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "https://www.stir.ac.uk/research/hub/file/1446703",
+    "research/past_observations.json"
+   ]
+  },
+  {
+   "id": "burgau",
+   "name": "Burgau",
+   "beach_type": "Inferred: gentle at low, steep at high, between two reefs.",
+   "slope": {
+    "low": 0.037,
+    "mid": 0.061,
+    "high_at_least": 0.084,
+    "range_68pct_low_mid": [
+     [
+      0.029,
+      0.05
+     ],
+     [
+      0.054,
+      0.066
+     ]
+    ],
+    "scenes": 26,
+    "metres_between_low_and_high_water": 40,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling to plunging",
+    "mid": "plunging",
+    "high": "plunging"
+   },
+   "banks_now": "Seen 24 Dec: peaks at the west headland and on two reef patches in the east; the sand in the middle was quiet.",
+   "best": {
+    "waist": "mid tide",
+    "head_high": "mid tide, west headland or east reef",
+    "overhead": "reef only"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.4,
+    "mid": 2.4,
+    "high": 2.4,
+    "basis": "spots.json: guides' closing face 2.0 m"
+   },
+   "rip": "Weak.",
+   "storm_19_21_dec": {
+    "text": "Flatter, low-tide sand about 10 m wider.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -2,
+     "26_dec_low_tide": 11,
+     "error": 6.3
+    }
+   },
+   "against_spots_json": "Agrees.",
+   "guessed": "Reef depth.",
+   "confidence": 0.45,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')"
+   ]
+  },
+  {
+   "id": "luz-beach",
+   "name": "Luz",
+   "beach_type": "Inferred: gentle at low, steep at high.",
+   "slope": {
+    "low": 0.026,
+    "mid": 0.051,
+    "high_at_least": 0.068,
+    "range_68pct_low_mid": [
+     [
+      0.022,
+      0.04
+     ],
+     [
+      0.043,
+      0.059
+     ]
+    ],
+    "scenes": 26,
+    "metres_between_low_and_high_water": 47,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "plunging",
+    "high": "plunging"
+   },
+   "banks_now": "Seen 24 Dec: white water strongest in the east half, no channel. Low tide: breaks close to the sand.",
+   "best": {
+    "waist": "low to mid tide, east half",
+    "head_high": "mid tide",
+    "overhead": "reef only"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.0,
+    "mid": 2.0,
+    "high": 2.0,
+    "basis": "spots.json: guides' closing face 1.8 m; too big offshore 5.5 m"
+   },
+   "rip": "Weak.",
+   "storm_19_21_dec": {
+    "text": "Within the error.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -7,
+     "26_dec_low_tide": 8,
+     "error": 8.9
+    }
+   },
+   "against_spots_json": "Hint only: cams show total close-outs in 0 of 4 pictures at low and 2 of 4 at high, so high (0.7) may deserve less than low (0.65). Too few to change.",
+   "guessed": "Banks.",
+   "confidence": 0.4,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "research/cam_archive.json"
+   ]
+  },
+  {
+   "id": "porto-de-mos",
+   "name": "Porto de Mós",
+   "beach_type": "Inferred: sand between rock ledges; gentle at low, steep at high.",
+   "slope": {
+    "low": 0.022,
+    "mid": 0.049,
+    "high_at_least": 0.15,
+    "range_68pct_low_mid": [
+     [
+      0.018,
+      0.027
+     ],
+     [
+      0.043,
+      0.058
+     ]
+    ],
+    "scenes": 24,
+    "metres_between_low_and_high_water": 49,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "plunging",
+    "high": "steep: shore dump"
+   },
+   "banks_now": "Seen in all eight scenes checked: waves break over the rock shelf that starts about 400 m west of the access and runs on westwards. Next to it a gap of about 80 m, then plain sand, then a second break at the east end.",
+   "best": {
+    "waist": "mid tide, west shelf",
+    "head_high": "mid tide, west shelf",
+    "overhead": "west shelf, experts"
+   },
+   "closes_out_at_face_m": {
+    "low": 1.9,
+    "mid": 1.9,
+    "high": 1.4,
+    "basis": "spots.json: guides' upper working face 1.5 m"
+   },
+   "rip": "Out through the gap east of the shelf, moderate.",
+   "storm_19_21_dec": {
+    "text": "Within the error.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": 3,
+     "26_dec_low_tide": 5,
+     "error": 7.4
+    }
+   },
+   "against_spots_json": "Hint: 7 of 12 timed sessions were in the high third (3.7 stars against 3.8 at low), so 0.5 at high may be too strict. No change.",
+   "guessed": "Depth over the shelf.",
+   "confidence": 0.55,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "research/past_observations.json"
+   ]
+  },
+  {
+   "id": "meia-praia",
+   "name": "Meia Praia",
+   "beach_type": "Inferred: straight, no bars. Slope 0.02-0.03 between low and mid from few scenes.",
+   "slope": null,
+   "breaker_type_near_the_sand": null,
+   "banks_now": "Seen: one even line without gaps over 2 km. On 26 Dec at low tide it broke 20 m from the sand.",
+   "best": {
+    "waist": "mid tide, west end by the wall",
+    "head_high": "mid tide, west end",
+    "overhead": "closes"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.2,
+    "mid": 2.2,
+    "high": 2.2,
+    "basis": "spots.json: guides' closing face 1.8 m"
+   },
+   "rip": "Weak.",
+   "storm_19_21_dec": {
+    "text": "Too few clear scenes to say.",
+    "waterline_change_m": null
+   },
+   "against_spots_json": "Hint: low tide (weight 1) broke steeply on 26 Dec; cams show total close-outs at every tide. Prefer mid.",
+   "guessed": "Everything beyond the west end.",
+   "confidence": 0.4,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "research/cam_archive.json"
+   ]
+  },
+  {
+   "id": "vau",
+   "name": "Vau",
+   "beach_type": "Inferred: steeper than Rocha, rock at the west end.",
+   "slope": {
+    "low": 0.044,
+    "mid": 0.072,
+    "high_at_least": 0.129,
+    "range_68pct_low_mid": [
+     [
+      0.037,
+      0.053
+     ],
+     [
+      0.068,
+      0.077
+     ]
+    ],
+    "scenes": 23,
+    "metres_between_low_and_high_water": 33,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling to plunging",
+    "mid": "plunging",
+    "high": "steep: shore dump"
+   },
+   "banks_now": "Seen: rock at the west end, narrow sand, no bars.",
+   "best": {
+    "waist": "mid tide",
+    "head_high": "mid tide",
+    "overhead": "no evidence"
+   },
+   "closes_out_at_face_m": {
+    "low": 2.0,
+    "mid": 2.0,
+    "high": 2.0,
+    "basis": "spots.json: guess: median of the south beaches"
+   },
+   "rip": "Weak.",
+   "storm_19_21_dec": {
+    "text": "Uneven: between 14 m back and 18 m out along the beach.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": 13,
+     "26_dec_low_tide": 5,
+     "error": 4.4
+    }
+   },
+   "against_spots_json": "Text in spots.json is doubtful: the sand transfer was suspended unfinished in June 2026, restart planned after the season, no report since. Waterline at Vau: no difference from autumn 2025 (-1.5 m, error 9 m).",
+   "guessed": "Whether work resumed.",
+   "confidence": 0.45,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "https://postal.pt/algarve/esta-praia-e-uma-das-mais-famosas-do-algarve-chega-ao-verao-com-obra-nao-terminada-suspensa-pode-ir-a-banhos/"
+   ]
+  },
+  {
+   "id": "praia-da-rocha",
+   "name": "Praia da Rocha",
+   "beach_type": "Seen: straight, even, no bars or channels.",
+   "slope": {
+    "low": 0.023,
+    "mid": 0.036,
+    "high_at_least": 0.06,
+    "range_68pct_low_mid": [
+     [
+      0.016,
+      0.026
+     ],
+     [
+      0.029,
+      0.038
+     ]
+    ],
+    "scenes": 23,
+    "metres_between_low_and_high_water": 67,
+    "note": "Sentinel-2 waterlines Sep-Dec 2026 at water levels -1.1, -0.2 and +0.7 m (model datum, wave setup added). Surveys at Arrifana and Monte Clerigo were 10-30% steeper. High is a lower bound: few scenes."
+   },
+   "breaker_type_near_the_sand": {
+    "low": "spilling",
+    "mid": "spilling to plunging",
+    "high": "plunging"
+   },
+   "banks_now": "Seen 24 Dec at mid tide: white water 78 m wide, widest in the east half. Seen 26 Dec at low tide: one line 15 m from the sand along the whole beach. With small swell it breaks only near the jetty (6 Dec).",
+   "best": {
+    "waist": "mid tide, east half towards the jetty",
+    "head_high": "mid tide, east half",
+    "overhead": "closes"
+   },
+   "closes_out_at_face_m": {
+    "low": 1.2,
+    "mid": 1.8,
+    "high": 1.8,
+    "basis": "spots.json: guides' upper working face 2.0 m; too big offshore 4.0 m; low tide from 28 webcam pictures on 26 days"
+   },
+   "rip": "Along the jetty, moderate.",
+   "storm_19_21_dec": {
+    "text": "Within the error.",
+    "waterline_change_m": {
+     "24_dec_mid_tide": -3,
+     "26_dec_low_tide": 5,
+     "error": 8.4
+    }
+   },
+   "against_spots_json": "DISAGREED, CHANGED: spots.json had no tide effect on close-outs. Cams: total close-outs in 7 of 12 pictures at low, 2 of 16 otherwise (p 0.015). Reports of 2015 and 2016 also say closing or poorer at low. Two timed reports from 2016 speak against it. closes.tide low 1 -> 0.67. The tip 'low to mid tide' should read 'mid tide'.",
+   "guessed": "Nothing important.",
+   "confidence": 0.75,
+   "sources": [
+    "Sentinel-2 L2A, Copernicus/ESA via AWS open data (free licence, credit 'Contains modified Copernicus Sentinel data 2026')",
+    "research/cam_archive.json",
+    "research/past_observations.json",
+    "https://postal.pt/algarve/esta-praia-e-uma-das-mais-famosas-do-algarve-chega-ao-verao-com-obra-nao-terminada-suspensa-pode-ir-a-banhos/"
+   ]
+  }
+ ]
+}
