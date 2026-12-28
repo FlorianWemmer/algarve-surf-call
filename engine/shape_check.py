@@ -16,7 +16,6 @@ def main(size="said", sure=None, show=False):
     labels = json.loads((backtest.ROOT / "research/shape_labels.json").read_text(encoding="utf-8"))
     recs = json.loads((backtest.ROOT / "research/past_observations.json").read_text(encoding="utf-8"))
     spots = {s["id"]: s for s in model.load_spots()}
-    views = json.loads((backtest.ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
     runs, out = {}, []
     for o in labels:
         s = spots[o["spot"]]
@@ -33,9 +32,8 @@ def main(size="said", sure=None, show=False):
             continue
         xs = []
         for h, r in zip(hs, rows):
-            parts, _ = model.arriving(s, raw, run["offshore"], views[s["id"]], h)
             face = seen / backtest.PHOTO if size == "seen" else r["raw_face"]
-            xs.append(model.shape(s, {"face": face, "tide": r["tide"], "lines": model.lines(parts, s["facing"])}))
+            xs.append(model.shape(s, {"face": face, "tide": r["tide"]}))
         x = st.mean(xs)
         out.append((o["label"], model.shape_word(x), x, o, st.mean(r["raw_face"] for r in rows), seen, st.mean(r["tide"] for r in rows), min(xs), max(xs)))
     print(f"\n{len(out)} labels, size {size}{', ' + sure + ' only' if sure else ''}")

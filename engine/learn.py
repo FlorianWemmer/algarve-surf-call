@@ -127,11 +127,11 @@ def limits(seen, sized, known):
                 continue
             rows = mean_at(sized["hours"][id], sized["times"], o["date"], o["from"], o["to"])
             face = o["face_m"] if o.get("face_m") is not None else sum(r["face"] for r in rows) / len(rows)
-            now = {"face": face, "tide": sum(r["tide"] for r in rows) / len(rows), "lines": sum(r["lines"] for r in rows) / len(rows)}
+            now = {"face": face, "tide": sum(r["tide"] for r in rows) / len(rows)}
             power = .5 if o.get("source") == "cam" else 1.0            # one picture is one moment
             for i, m in enumerate(grid):
                 x = model.shape(spot, now, m)
-                fits = .05 + .9 * x if o["shape"] == "closing" else .05 + .9 * (1 - x) if o["shape"] == "open" else .1 + .9 * math.exp(-((x - .6) / .25) ** 2)
+                fits = .05 + .9 * x if o["shape"] == "closing" else .05 + .9 * (1 - x) if o["shape"] == "open" else .1 + .9 * math.exp(-((x - .4) / .25) ** 2)
                 w[i] *= fits ** power
         out[id] = sum(m * x for m, x in zip(grid, w)) / sum(w)
     return out

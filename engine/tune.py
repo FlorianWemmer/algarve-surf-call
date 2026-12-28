@@ -34,7 +34,7 @@ def gaps(last):
             said = st.mean(x["raw_face"] for x in at(r["date"], id, [h for h in backtest.hours(r.get("time")) if h < 24])) / spots[id]["factor"]
             rep.setdefault(id, {}).setdefault(r["date"], []).append(math.log(seen / photo(r) / max(.15, said)))
     for c in json.loads((ROOT / "research/cam_archive.json").read_text(encoding="utf-8")):
-        if c["spot"] in spots and c["date"] in backtest.stored():
+        if c["spot"] in spots and c["spot"] != "beliche" and c["date"] in backtest.stored():      # Beliche is too far from its camera to judge
             x = at(c["date"], c["spot"], [min(23, round(int(c["time"][:2]) + int(c["time"][3:]) / 60))])[0]
             if c["face_m"]:
                 cam.setdefault(c["spot"], {}).setdefault(c["date"], []).append(math.log(max(.3, c["face_m"]) / max(.3, x["raw_face"] / spots[c["spot"]]["factor"])))
@@ -57,22 +57,21 @@ def factor(rep, cam):
 
 
 def closes(spot, seen, scale):
-    """(limit in metres, share left at low, share left at high): best average under wide starting beliefs."""
-    c, per = spot["closes"], {}
+    """(even odds at this face, share left at low, share left at high): best average, starting from what the guides say."""
+    g, per = spot["closes"]["guides"], {}
     for d, *_ in seen:
         per[d] = per.get(d, 0) + 1
     tot = [0.0] * 4
-    for i in range(-6, 7):
-        for lo in range(-6, 4):
-            for hi in range(-6, 4):
-                m, a, b = math.exp(.1 * i), math.exp(.1 * lo), math.exp(.1 * hi)
-                s = {**spot, "closes": {"face": c["face"] * m, "tide": [a, b]}}
-                lp = -.5 * ((.1 * i / .3) ** 2 + ((.1 * lo - math.log(c["tide"][0])) / .3) ** 2 + ((.1 * hi - math.log(c["tide"][1])) / .3) ** 2)
+    for i in range(-7, 10):
+        for lo in range(-8, 5):
+            for hi in range(-8, 5):
+                m, a, b = g[0] * math.exp(.1 * i), g[1] * math.exp(.1 * lo), g[2] * math.exp(.1 * hi)
+                s, lp = {**spot, "closes": {"face": m, "tide": [a, b]}}, -.5 * (i * i + lo * lo + hi * hi) * .01 / .3 ** 2
                 for d, code, x in seen:
-                    p = model.shape(s, {"face": x["raw_face"] * scale, "tide": x["tide"], "lines": x["lines"]})
-                    lp += math.log(.05 + .9 * p if code == 2 else .05 + .9 * (1 - p) if code == 0 else .1 + .9 * math.exp(-((p - .5) / .3) ** 2)) / per[d]
+                    p = .02 + .96 * model.shape(s, {"face": x["raw_face"] * scale, "tide": x["tide"]})
+                    lp += math.log(p if code == 2 else 1 - p) / per[d]
                 w = math.exp(lp)
-                for n, v in enumerate((1, math.log(c["face"] * m), math.log(a), math.log(b))):
+                for n, v in enumerate((1, math.log(m), math.log(a), math.log(b))):
                     tot[n] += w * v
     return [math.exp(t / tot[0]) for t in tot[1:]]
 
@@ -84,12 +83,12 @@ def main(last="2099-01-01", write=True):
         id, old = s["id"], s["factor"]
         if id not in cam:
             continue
-        s["factor"] = round(factor(rep.get(id), cam[id]), 2)
+        s["factor"] = round(factor(rep.get(id) if len(rep.get(id, {})) > 2 else None, cam[id]), 2)      # one or two reports are the days people found worth writing about
         note = ""
         if id in SHUTS:
             f, a, b = closes(spots[id], shapes[id], s["factor"] / old)
-            note = f"  closes at {f:.1f} m, x{a:.2f} at low, x{b:.2f} at high"
-            s["closes"] = {"face": round(f, 2), "tide": [round(a, 2), round(b, 2)], "from": f"{len(shapes[id])} webcam pictures on {len({d for d, *_ in shapes[id]})} days (engine/tune.py)"}
+            note = f"  even odds at {f:.1f} m, x{a:.2f} at low, x{b:.2f} at high"
+            s["closes"] = {"face": round(f, 2), "tide": [round(a, 2), round(b, 2)], "guides": s["closes"]["guides"], "from": f"{len(shapes[id])} webcam pictures on {len({d for d, *_ in shapes[id]})} days (engine/tune.py)"}
         print(f"{id:<18} {old:.2f} -> {s['factor']:.2f}   reports {len(rep.get(id, {})):>2} days, cam {len(cam.get(id, {})):>2} days{note}")
     if write:
         (ROOT / "engine/spots.json").write_text(json.dumps(L, indent=1, ensure_ascii=False), encoding="utf-8")

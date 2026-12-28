@@ -79,7 +79,7 @@ def words(spot, w, rows, level):
     before = [x for h, x in rows if h < w["from"]]
     here = sum(x["fit"][level] for x in r) / len(r)
     tail = ""
-    edge = lambda x: x["shape"] - sum(y["shape"] for y in r) / len(r) > .08 and x["shape"] > .18                # closes out more just outside the window
+    edge = lambda x: x["shape"] - sum(y["shape"] for y in r) / len(r) > .1 and x["shape"] > .3                # closes out more just outside the window
     if after and edge(after[min(1, len(after) - 1)]):
         tail = f" Close-outs likelier after {w['to']:02d}:00."
     elif before and edge(before[-1]):

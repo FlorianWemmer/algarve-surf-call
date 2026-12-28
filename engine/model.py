@@ -11,7 +11,7 @@ Steps, per spot and hour
  4 learn   multiply by the correction learned from our own diary (engine/learn.py)
  5 wind    how each wind direction behaves at that beach, from local knowledge
  6 tide    where we are between low and high, against what the spot likes
- 7 shape   does it peel or close out: size against what the banks hold, tide, and how long the wave crests are
+ 7 shape   the chance that the whole beach closes out: size against what the banks hold, and tide
  8 fit     size x wind x tide x period x shape x spot quality, per surfing level, 0-10
 """
 import json, math, os, statistics as st
@@ -34,6 +34,8 @@ APART = .25                                       # highest minus lowest of the 
 SEAFLOOR = os.environ.get("SURF_SEAFLOOR", "blend")
 _f = ROOT / "data/geo/seafloor.json"
 TRANSFER = json.loads(_f.read_text(encoding="utf-8")) if _f.exists() else {}
+LONG = .10                         # round the cape and in the bays, waves come in this much smaller per 3 s of period above 12 s, and bigger below:
+                                   # 200 webcam pictures on 110 ordinary days say .15 (.11 to .20), guides' reports .09. Direction showed nothing reliable.
 EASTERLY = 1.23                                   # same, for easterly sea on the south coast (Faro buoys)
 SHORT = [(6, .6), (9, .82), (12, 1.0)]
 SPREAD = [(5, 30), (9, 22), (13, 16), (18, 13)]   # degrees either side of the main direction, by period
@@ -181,7 +183,8 @@ def reach(spot, direction, period, old):
     new = seafloor(spot, direction, period)
     if new is None or (SEAFLOOR == "blend" and spot["region"] == "west"):
         return old
-    return new if SEAFLOOR == "trace" else min(1.1, math.sqrt(new * old) * spot.get("floor_scale", 1))
+    share = new if SEAFLOOR == "trace" else math.sqrt(new * old) * spot.get("floor_scale", 1)
+    return min(1.1, share * math.exp(-LONG * (max(6, min(18, period)) - 12) / 3))
 
 
 def arriving(spot, raw, off, view, i):
@@ -244,52 +247,26 @@ def tide_state(z, ext, i):
 
 
 # ---------- 7 shape ----------
-BANK = 400            # metres between sandbanks: mean of the inner bar at Truc Vert, the nearest surveyed Atlantic beach (Castelle)
-CHOP = 7              # seconds: shorter waves roughen the face but do not break up the lines
-
-
-def crest(parts, facing):
-    """How far along the beach a wave stays in line, in metres.
-
-    Bending over the shallows keeps the alongshore wavenumber of every train, so its spread offshore sets the length of
-    the crests at the beach. Long period and one direction: long lines. Short period or two crossing swells: short peaks.
-    """
-    e = m = q = 0.0
-    for h, t, d in parts:
-        if t >= CHOP and h > 0:
-            k = (2 * math.pi) ** 2 / (G * t * t)
-            y = k * math.sin(math.radians(max(-70, min(70, angdiff(d, facing)))))      # further round than that has bent round a headland
-            e += h * h; m += h * h * y; q += h * h * (y * y + (k * math.radians(lerp(t, SPREAD))) ** 2)
-    return math.pi / math.sqrt(q / e - (m / e) ** 2) if e else 50.0
-
-
-NORMAL = math.exp(-BANK / crest([(1, 12, 0)], 0))      # the guides' closing sizes are quoted for swell of about 12 s
-
-
-def lines(parts, facing):
-    """How lined-up the swell is, against ordinary 12 s swell (1). More: longer walls. Less: more peaks."""
-    return math.exp(-BANK / crest(parts, facing)) / NORMAL
+SHUTS = 2.4           # how fast the risk grows with size: 1.7 at Arrifana, 3.1 at Amado, 151 webcam pictures on 95 days (engine/tune.py)
 
 
 def shape(spot, now, hold=1.0):
-    """0 = peels, 1 = the whole beach closes out: the share of set waves that break all at once.
+    """The chance that the whole beach closes out, 0 to 1. Many close-outs with open sections in between do not count.
 
-    now: {"face": m, "tide": 0-1, "lines": how lined-up the swell is}
-    hold: what our own sightings taught us about this beach's limit (engine/learn.py), 1 = as the guides say
-    spot["closes"]: "face" = set-wave face at which half the sets close out, "tide" = how much of that is left at low and at high.
-    Below that size a wave breaks on the bank and leaves a shoulder in the channel; above it, it breaks in the channel too.
-    Wave heights inside a swell follow Rayleigh (Longuet-Higgins 1952), which gives the curve. engine/shape_check.py prints how often it is right.
+    now: {"face": m, "tide": 0-1}
+    hold: what our own sightings taught us about this beach's limit (engine/learn.py), 1 = as given
+    spot["closes"]: "face" = set-wave face at which it is even odds, "tide" = how much of that is left at low and at high.
+    Size decides; how lined-up the swell is did not help to predict it (28 Dec 2026).
     """
     c = spot.get("closes")
     if not c or now["face"] <= 0:                                  # points and reefs: the rock makes them peel
         return 0.0
     limit = hold * c["face"] * lerp(now["tide"], [(.1, c["tide"][0]), (.5, 1), (.9, c["tide"][1])])
-    p = min(1.0, 3 * math.exp(-1.79 * (limit / now["face"]) ** 2))
-    return 1 - (1 - p) ** now["lines"]
+    return 1 / (1 + (limit / now["face"]) ** SHUTS)
 
 
 def shape_word(x):
-    return "open" if x < .5 else "some close-outs" if x < .85 else "closing out"
+    return "open" if x < .35 else "some close-outs" if x < .6 else "closing out"
 
 
 # ---------- 8 fit ----------
@@ -314,7 +291,7 @@ PERIOD = {
 CLOSING = {"beginner": .3, "advanced": 1.0, "expert": 1.0}    # score lost when every set closes out: no open face, no surf (beginners still have white water)
 
 
-TOTAL = [(.05, 0), (.5, .2), (.75, .4), (.88, .7), (.97, 1)]  # many close-outs with open sections in between are fine, but the risk of a total one counts; that one is no surf
+USUAL = .3                                                    # this much risk is part of every beach break
 
 
 def fit(spot, level, face, period, wind, tide_frac, bias=0.0, rising=True, closing=0.0):
@@ -322,7 +299,7 @@ def fit(spot, level, face, period, wind, tide_frac, bias=0.0, rising=True, closi
     if not q:
         return 0.0
     cap = lerp(face / spot["max_face"][level], [(0.85, 1), (1.0, .7), (1.2, .15), (1.35, 0)])
-    open_ = 1 - CLOSING[level] * lerp(closing, TOTAL)
+    open_ = 1 - CLOSING[level] * max(0, closing - USUAL) / (1 - USUAL)
     size = lerp(face, SIZE[level]) * min(cap, open_)
     if level == "advanced":
         power = face * face * period * (1 + PROFILE["current_weight"] * (spot["current"] - 1))
@@ -348,13 +325,12 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     if spot.get("tide_size"):                                     # beaches that nearly stop breaking at some tide
         raw_face *= lerp(tf, [(0.1, spot["tide_size"][0]), (0.5, spot["tide_size"][1]), (0.9, spot["tide_size"][2])])
     face = raw_face * corr.get("daily", {}).get(day, corr["height"]).get(spot["id"], 1.0)
-    lined = lines(parts, spot["facing"])
-    closing = shape(spot, {"face": face, "tide": tf, "lines": lined}, corr.get("closes", {}).get(spot["id"], 1.0))
+    closing = shape(spot, {"face": face, "tide": tf}, corr.get("closes", {}).get(spot["id"], 1.0))
     w = raw["wind"][spot["wind"]]
     sp, gu, wd = blend_wind(w, i)
     ws, sector, lee = wind_score(sp, gu, wd, spot)
     return {"face": face, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
-            "ws": ws, "tide": tf, "trend": trend, "shape": closing, "lines": lined, "spread": o["spread"], "src": src,
+            "ws": ws, "tide": tf, "trend": trend, "shape": closing, "spread": o["spread"], "src": src,
             "fit": {lv: fit(spot, lv, face, per, ws, tf, corr["quality"].get(lv, {}).get(spot["id"], 0), trend > 0, closing) for lv in LEVELS}}
 
 
