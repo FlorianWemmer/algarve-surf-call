@@ -14,11 +14,13 @@ function waveNumber(period, height) {
 const waves = `
 uniform float clock, face, omega, k, wind, closing;
 uniform float excursion, groupSpeed, interval, between;
-vec3 surfaceAt(vec3 base, out vec3 crest) {
+vec3 surfaceAt(vec3 base, out vec4 crest) {
   float x = base.x, d = -base.z;
   float bank = 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x));
-  float inside = 1. - smoothstep(bank-16.,bank,d);
-  float breaking = smoothstep(bank-12.,bank,d) * (1.-smoothstep(bank,bank+7.,d));
+  // Spread the loss of height across a wider zone for long orbital excursions.
+  float db = (d-bank)/max(1.,.21*excursion);
+  float inside = 1.-smoothstep(-16.,0.,db);
+  float breaking = smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float phase = k*(d-29.) + omega*(clock-2.) + .28*sin(x*.087+d*.04) + .12*sin(x*.28);
   // Group velocity carries the set envelope. Start with a representative
   // three-wave set. The clock is illustrative, never a real arrival time.
@@ -31,27 +33,38 @@ vec3 surfaceAt(vec3 base, out vec3 crest) {
   float a = .5*face*loss;
   float peak = cos(phase), slope = sin(phase);
   float travel = min(.72/k,excursion*loss*(1.+.39*breaking));
-  float y = a*(peak + .18*cos(2.*phase) + .05*cos(3.*phase))/1.05;
-  float z = -d + travel*slope + .26*breaking*a*peak;
+  float p2 = peak*peak;
+  float y = a*(peak + .18*(2.*p2-1.) + .05*peak*(4.*p2-3.))/1.05;
+  float cap = max(0.,peak);
+  float z = -d + travel*slope + breaking*a*(.26*peak+.19*cap*cap*cap*cap);
   // Cross seas and short wind ripples ride on the shoaling set.
   float chop = (.012 + .085*wind)*min(1.,face*2.)*(1.-smoothstep(18.,68.,abs(x)+abs(d-29.)));
   y += chop*(sin(x*.89 + d*1.4 + clock*4.) + .55*sin(d*2.71-x*1.6+clock*5.6));
   y += a*.12*sin(x*.37+d*.43+clock*1.8);
   float section = smoothstep(-.5,.75,sin(.22*x+.071*d)+.45*sin(.65*x+clock*.45));
   float lip = mix(section,1.,closing);
-  crest = vec3(peak, lip*breaking, inside);
+  // Positive slope marks a crest that just passed this point. Near the
+  // peak, 2(1-cos phase) approximates phase squared, avoiding an acos.
+  float age2 = 2.*(1.-peak)/(omega*omega);
+  float wake = smoothstep(0.,.22,slope)*(1.-smoothstep(.5,9.,age2));
+  crest = vec4(peak,lip*breaking,inside,group*max(inside,lip*breaking)*wake);
   return vec3(x,y,z);
 }`;
 
 const surface = waves + `
 varying vec3 world;
-varying vec3 crest, swellNormal;
+varying vec3 swellNormal;
+varying vec4 crest;
 void main() {
   world = surfaceAt(position,crest);
-  vec3 unused;
+  vec4 unused;
   vec3 dx = surfaceAt(position+vec3(.05,0.,0.),unused)-world;
   vec3 dz = surfaceAt(position+vec3(0.,0.,.05),unused)-world;
   swellNormal = normalize(cross(dz,dx));
+  // Horizontal compression drives whitecaps. X stays fixed, so the
+  // determinant of the horizontal displacement map is just dz/dz0.
+  float squeeze = 1.-smoothstep(.32,.80,dz.z/.05);
+  crest.y *= .18+.82*squeeze;
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
 }`;
 
@@ -72,7 +85,9 @@ vec3 sky(vec3 v){
 
 const water = light + `
 uniform float face, wind, drift;
-varying vec3 world, crest, swellNormal;
+varying vec3 world;
+varying vec3 swellNormal;
+varying vec4 crest;
 uniform vec3 reef;
 void main(){
   vec3 v = normalize(cameraPosition-world);
@@ -98,7 +113,7 @@ void main(){
   float foam = .5*noiseAt(q)+.28*noiseAt(q*3.1)+.14*noiseAt(q*9.)+.08*noiseAt(q*20.);
   float froth = crest.y*smoothstep(.42,.99,crest.x)+crest.z*(.1+.20*crest.x);
   // White water persists on the inside after the crest passes.
-  float wash = smoothstep(.26,.76,crest.z)*(.09+.33*eddy+.16*sin(.48*p.y-clock*1.45+eddy*4.));
+  float wash = .25*crest.z*eddy+crest.w*(.18+.36*eddy);
   float shoal = reef.z > 0. ? 1.-smoothstep(.82,1.47,length((p-reef.xy)/vec2(reef.z*.87,reef.z))) : 0.;
   float cover = smoothstep(.3,.67,froth+foam-.5+wash+.76*shoal)*smoothstep(.1,.65,face);
   c *= 1.-.36*shoal;
@@ -243,7 +258,7 @@ function makeRider(T,scene,sea) {
       uniform vec2 angles, dive;
       varying vec3 tint;
       void main(){
-        vec3 unused;
+        vec4 unused;
         vec3 dir = vec3(sin(angles.x),0.,cos(angles.x));
         vec3 bow = surfaceAt(anchor+.75*dir,unused);
         vec3 tail = surfaceAt(anchor-.75*dir,unused);
