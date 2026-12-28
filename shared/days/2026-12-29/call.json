@@ -1,5 +1,5 @@
 {
- "made": "2026-12-28T22:02",
+ "made": "2026-12-28T22:03",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -23,17 +23,17 @@
   [
    8,
    13,
-   76
+   77
+  ],
+  [
+   8,
+   18,
+   102
   ],
   [
    9,
-   19,
-   103
-  ],
-  [
-   9,
-   19,
-   110
+   18,
+   109
   ]
  ],
  "tides": [
@@ -74,7 +74,7 @@
     11,
     7.5,
     0.45,
-    "Ankle to knee, clean, light NE offshore. Mid tide, dropping. Too windy after 11:00."
+    "Ankle to knee, clean, light NE cross-wind. Mid tide, dropping. Too windy after 11:00."
    ],
    [
     "burgau",
@@ -90,7 +90,7 @@
     "arrifana",
     9,
     14,
-    7.6,
+    7.7,
     1.57,
     "Shoulder to head high, clean, hardly any wind. Low tide around 12:00. Too full before 09:00."
    ],
