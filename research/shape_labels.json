@@ -1,0 +1,714 @@
+[
+ {
+  "n": 0,
+  "date": "2012-11-11",
+  "time": "afternoon",
+  "spot": "arrifana-point",
+  "label": "peel",
+  "sure": "strong",
+  "text": "contest moved to the Kanguru right as swell rose; 2.5 m sets",
+  "kind": "point"
+ },
+ {
+  "n": 0,
+  "date": "2012-11-11",
+  "time": "afternoon",
+  "spot": "arrifana",
+  "label": "close",
+  "sure": "weak",
+  "text": "beach peak outgrown (moved to the point)"
+ },
+ {
+  "n": 5,
+  "date": "2013-02-23",
+  "time": null,
+  "spot": "vau",
+  "label": "peel",
+  "sure": "strong",
+  "text": "about 1 m plus, more regular, tubes"
+ },
+ {
+  "n": 9,
+  "date": "2013-12-22",
+  "time": null,
+  "spot": "praia-da-rocha",
+  "label": "mixed",
+  "sure": "strong",
+  "text": "1.5 m sets, partly closing out"
+ },
+ {
+  "n": 11,
+  "date": "2014-04-06",
+  "time": null,
+  "spot": "praia-da-rocha",
+  "label": "peel",
+  "sure": "strong",
+  "text": "half a metre, well shaped"
+ },
+ {
+  "n": 12,
+  "date": "2014-06-07",
+  "time": null,
+  "spot": "amado",
+  "label": "mixed",
+  "sure": "weak",
+  "text": "very heavy, uneven 2.5 m; contest cut to four hours"
+ },
+ {
+  "n": 13,
+  "date": "2014-06-08",
+  "time": null,
+  "spot": "amado",
+  "label": "peel",
+  "sure": "strong",
+  "text": "1.5 m, good shape"
+ },
+ {
+  "n": 14,
+  "date": "2014-08-30",
+  "time": null,
+  "spot": "ponta-ruiva",
+  "label": "peel",
+  "sure": "strong",
+  "text": "perfect lefts on the point, 1.5 m sets; poor on the beach itself",
+  "kind": "point"
+ },
+ {
+  "n": 16,
+  "date": "2014-10-03",
+  "time": null,
+  "spot": "amado",
+  "label": "close",
+  "sure": "weak",
+  "text": "over 12 ft"
+ },
+ {
+  "n": 17,
+  "date": "2014-10-03",
+  "time": null,
+  "spot": "arrifana",
+  "label": "close",
+  "sure": "weak",
+  "text": "around 10 ft, many watching, three in the water"
+ },
+ {
+  "n": 18,
+  "date": "2014-10-03",
+  "time": null,
+  "spot": "tonel",
+  "label": "close",
+  "sure": "weak",
+  "text": "sets over 12 ft, too big, nobody out"
+ },
+ {
+  "n": 22,
+  "date": "2015-02-07",
+  "time": "morning",
+  "spot": "tonel",
+  "label": "peel",
+  "sure": "strong",
+  "text": "sets about 1 m, excellent tubes early, faded near high tide"
+ },
+ {
+  "n": 24,
+  "date": "2015-03-07",
+  "time": null,
+  "spot": "tonel",
+  "label": "close",
+  "sure": "weak",
+  "text": "far too big"
+ },
+ {
+  "n": 32,
+  "date": "2015-08-15",
+  "time": "afternoon",
+  "spot": "vale-figueira",
+  "label": "close",
+  "sure": "strong",
+  "text": "heavy, 2 m sets closing out and sweeping the line-up"
+ },
+ {
+  "n": 35,
+  "date": "2015-09-14",
+  "time": "afternoon",
+  "spot": "zavial-beach",
+  "label": "peel",
+  "sure": "weak",
+  "text": "half-metre tubes, great fun, rising tide"
+ },
+ {
+  "n": 35,
+  "date": "2015-09-14",
+  "time": "afternoon",
+  "spot": "cordoama",
+  "label": "close",
+  "sure": "strong",
+  "text": "west coast strong, closing out"
+ },
+ {
+  "n": 36,
+  "date": "2015-11-12",
+  "time": "morning",
+  "spot": "praia-da-rocha",
+  "label": "mixed",
+  "sure": "strong",
+  "text": "new swell; closing out at very low tide, then fun as it filled"
+ },
+ {
+  "n": 38,
+  "date": "2015-12-20",
+  "time": "morning",
+  "spot": "praia-da-rocha",
+  "label": "close",
+  "sure": "strong",
+  "text": "very strong swell, large closing-out walls, one turn at best"
+ },
+ {
+  "n": 39,
+  "date": "2015-12-21",
+  "time": "morning",
+  "spot": "praia-da-rocha",
+  "label": "peel",
+  "sure": "weak",
+  "text": "day after: clean, easy, fun"
+ },
+ {
+  "n": 40,
+  "date": "2015-12-30",
+  "time": "12:00",
+  "spot": "arrifana-point",
+  "label": "peel",
+  "sure": "strong",
+  "text": "Kanguru right pumping, 2.5-3 m, two surfers out",
+  "kind": "point"
+ },
+ {
+  "n": 45,
+  "date": "2016-01-27",
+  "time": "12:00",
+  "spot": "arrifana-point",
+  "label": "peel",
+  "sure": "strong",
+  "text": "Kanguru right, slow, occasional 2 m sets, demanding",
+  "kind": "point"
+ },
+ {
+  "n": 46,
+  "date": "2016-01-28",
+  "time": "afternoon",
+  "spot": "praia-da-rocha",
+  "label": "peel",
+  "sure": "strong",
+  "text": "glassy, well-shaped 1 m"
+ },
+ {
+  "n": 47,
+  "date": "2016-01-30",
+  "time": null,
+  "spot": "beliche",
+  "label": "peel",
+  "sure": "weak",
+  "text": "classic left working well"
+ },
+ {
+  "n": 54,
+  "date": "2016-02-20",
+  "time": "morning",
+  "spot": "praia-da-rocha",
+  "label": "peel",
+  "sure": "strong",
+  "text": "magic: 1 m peaks along the whole beach, tubes; poorer at low tide late in the day"
+ },
+ {
+  "n": 53,
+  "date": "2016-02-20",
+  "time": null,
+  "spot": "arrifana-point",
+  "label": "peel",
+  "sure": "strong",
+  "text": "Kanguru right breaking on a good swell day",
+  "kind": "point"
+ },
+ {
+  "n": 63,
+  "date": "2017-01-06",
+  "time": "15:26",
+  "spot": "cordoama",
+  "label": "peel",
+  "sure": "strong",
+  "text": "barrels at the right tide, head high"
+ },
+ {
+  "n": 65,
+  "date": "2017-01-12",
+  "time": "morning",
+  "spot": "tonel",
+  "label": "peel",
+  "sure": "strong",
+  "text": "fun peaks with sets to dodge, some barrels; picked as the friendlier option"
+ },
+ {
+  "n": 67,
+  "date": "2017-01-28",
+  "time": "morning",
+  "spot": "zavial-beach",
+  "label": "peel",
+  "sure": "weak",
+  "text": "big, barrelling, few people out"
+ },
+ {
+  "n": 68,
+  "date": "2017-02-03",
+  "time": "11:17",
+  "spot": "meia-praia",
+  "label": "peel",
+  "sure": "strong",
+  "text": "6 m, 18 s northerly swell reached this normally flat beach: clean head-high-plus barrels"
+ },
+ {
+  "n": 69,
+  "date": "2017-02-15",
+  "time": "13:00",
+  "spot": "cordoama",
+  "label": "peel",
+  "sure": "strong",
+  "text": "clean, overhead, barrel after barrel; first surfable west-coast day after a long big spell"
+ },
+ {
+  "n": 70,
+  "date": "2017-02-18",
+  "time": "morning",
+  "spot": "praia-da-rocha",
+  "label": "mixed",
+  "sure": "strong",
+  "text": "smooth, 1 m sets, closing a little; best until 11:45"
+ },
+ {
+  "n": 72,
+  "date": "2017-03-17",
+  "time": "12:06",
+  "spot": "porto-de-mos",
+  "label": "mixed",
+  "sure": "weak",
+  "text": "pockets of good waves with side current, head high"
+ },
+ {
+  "n": 79,
+  "date": "2018-01-20",
+  "time": null,
+  "spot": "barranco",
+  "label": "peel",
+  "sure": "strong",
+  "text": "two consistent peaks, long lefts"
+ },
+ {
+  "n": 80,
+  "date": "2018-01-20",
+  "time": "afternoon",
+  "spot": "porto-de-mos",
+  "label": "peel",
+  "sure": "strong",
+  "text": "one perfect mellow longboard peak, empty"
+ },
+ {
+  "n": 82,
+  "date": "2018-02-09",
+  "time": null,
+  "spot": "tonel",
+  "label": "peel",
+  "sure": "strong",
+  "text": "deserted, several clean peaks, chest high; got worse with tide and wind"
+ },
+ {
+  "n": 83,
+  "date": "2018-02-11",
+  "time": "11:31",
+  "spot": "zavial-beach",
+  "label": "peel",
+  "sure": "strong",
+  "text": "overhead point waves",
+  "kind": "point"
+ },
+ {
+  "n": 88,
+  "date": "2018-03-30",
+  "time": "16:18",
+  "spot": "arrifana",
+  "label": "peel",
+  "sure": "strong",
+  "text": "very good shape seen from above, about head high"
+ },
+ {
+  "n": 91,
+  "date": "2018-05-13",
+  "time": "morning",
+  "spot": "praia-da-rocha",
+  "label": "peel",
+  "sure": "strong",
+  "text": "poor at dawn, long smooth walls from mid-morning"
+ },
+ {
+  "n": 93,
+  "date": "2018-12-15",
+  "time": null,
+  "spot": "praia-da-rocha",
+  "label": "close",
+  "sure": "strong",
+  "text": "1 m but closing out a lot"
+ },
+ {
+  "n": 95,
+  "date": "2018-12-16",
+  "time": "morning",
+  "spot": "praia-da-rocha",
+  "label": "peel",
+  "sure": "strong",
+  "text": "smaller than Saturday but better shaped"
+ },
+ {
+  "n": 96,
+  "date": "2018-12-21",
+  "time": "12:15",
+  "spot": "zavial-beach",
+  "label": "peel",
+  "sure": "weak",
+  "text": "overhead barrels"
+ },
+ {
+  "n": 98,
+  "date": "2019-03-10",
+  "time": "11:11",
+  "spot": "zavial-beach",
+  "label": "peel",
+  "sure": "weak",
+  "text": "overhead, hollow, excellent"
+ },
+ {
+  "n": 107,
+  "date": "2019-10-06",
+  "time": "15:43",
+  "spot": "zavial-beach",
+  "label": "peel",
+  "sure": "weak",
+  "text": "on steroids: heavy barrels, well overhead"
+ },
+ {
+  "n": 110,
+  "date": "2019-10-22",
+  "time": "09:55",
+  "spot": "cordoama",
+  "label": "peel",
+  "sure": "strong",
+  "text": "overhead barrels"
+ },
+ {
+  "n": 112,
+  "date": "2019-11-04",
+  "time": "12:37",
+  "spot": "zavial-beach",
+  "label": "peel",
+  "sure": "weak",
+  "text": "big swell, massive period: well overhead barrels"
+ },
+ {
+  "n": 113,
+  "date": "2019-11-07",
+  "time": "10:14",
+  "spot": "tonel",
+  "label": "mixed",
+  "sure": "weak",
+  "text": "too big for most: three in a small group broke leashes, well overhead"
+ },
+ {
+  "n": 114,
+  "date": "2019-12-05",
+  "time": "11:52",
+  "spot": "arrifana",
+  "label": "peel",
+  "sure": "weak",
+  "text": "lined-up, chest to head high seen from above"
+ },
+ {
+  "n": 119,
+  "date": "2020-01-13",
+  "time": "13:26",
+  "spot": "beliche",
+  "label": "peel",
+  "sure": "weak",
+  "text": "head high, hollow, glassy, uncrowded"
+ },
+ {
+  "n": 122,
+  "date": "2020-02-12",
+  "time": "11:08",
+  "spot": "ingrina",
+  "label": "peel",
+  "sure": "strong",
+  "text": "works a few days a year: big heavy barrels, strong rip",
+  "kind": "point"
+ },
+ {
+  "n": 125,
+  "date": "2020-02-26",
+  "time": "10:34",
+  "spot": "zavial-beach",
+  "label": "peel",
+  "sure": "strong",
+  "text": "overhead point waves, good angle",
+  "kind": "point"
+ },
+ {
+  "n": 129,
+  "date": "2020-09-12",
+  "time": "10:13",
+  "spot": "cordoama",
+  "label": "peel",
+  "sure": "strong",
+  "text": "barrels, head high plus"
+ },
+ {
+  "n": 131,
+  "date": "2020-09-27",
+  "time": "09:50",
+  "spot": "tonel",
+  "label": "peel",
+  "sure": "strong",
+  "text": "clean lefts and rights, shoulder to head high, empty"
+ },
+ {
+  "n": 135,
+  "date": "2020-10-28",
+  "time": "17:41",
+  "spot": "beliche",
+  "label": "peel",
+  "sure": "strong",
+  "text": "head-high-plus barrels at sunset"
+ },
+ {
+  "n": 136,
+  "date": "2020-11-03",
+  "time": "10:39",
+  "spot": "beliche",
+  "label": "peel",
+  "sure": "weak",
+  "text": "big swell period; overhead, hollow"
+ },
+ {
+  "n": 139,
+  "date": "2020-11-18",
+  "time": "08:17",
+  "spot": "cordoama",
+  "label": "peel",
+  "sure": "strong",
+  "text": "epic barrels, well overhead; wind and tide ruined it later"
+ },
+ {
+  "n": 144,
+  "date": "2020-12-23",
+  "time": "10:23",
+  "spot": "castelejo",
+  "label": "peel",
+  "sure": "strong",
+  "text": "fun size, empty, easy channel, chest to shoulder high"
+ },
+ {
+  "n": 146,
+  "date": "2021-01-05",
+  "time": "11:17",
+  "spot": "cordoama",
+  "label": "peel",
+  "sure": "strong",
+  "text": "small forecast, short period; clean, head high, some barrels"
+ },
+ {
+  "n": 149,
+  "date": "2021-04-04",
+  "time": "11:12",
+  "spot": "bordeira",
+  "label": "peel",
+  "sure": "strong",
+  "text": "clean, shoulder to head high, small barrels"
+ },
+ {
+  "n": 151,
+  "date": "2021-04-13",
+  "time": "09:57",
+  "spot": "castelejo",
+  "label": "peel",
+  "sure": "strong",
+  "text": "perfect private peak, head high plus"
+ },
+ {
+  "n": 167,
+  "date": "2022-09-24",
+  "time": "09:55",
+  "spot": "zavial-beach",
+  "label": "peel",
+  "sure": "strong",
+  "text": "small, perfect point waves, chest high",
+  "kind": "point"
+ },
+ {
+  "n": 172,
+  "date": "2022-10-24",
+  "time": "10:19",
+  "spot": "beliche",
+  "label": "peel",
+  "sure": "strong",
+  "text": "swell much smaller than the day before, still overhead with barrels, empty"
+ },
+ {
+  "n": 174,
+  "date": "2022-10-31",
+  "time": "09:34",
+  "spot": "zavial-beach",
+  "label": "peel",
+  "sure": "strong",
+  "text": "overhead beach-break peaks"
+ },
+ {
+  "n": 178,
+  "date": "2022-11-13",
+  "time": "12:36",
+  "spot": "beliche",
+  "label": "peel",
+  "sure": "strong",
+  "text": "on fire: overhead barrels in shallow water; far-right peak about a third of the size"
+ },
+ {
+  "n": 186,
+  "date": "2022-12-07",
+  "time": "09:57",
+  "spot": "cordoama",
+  "label": "peel",
+  "sure": "strong",
+  "text": "small swell, nicely shaped, chest to head high, nobody out"
+ },
+ {
+  "n": 188,
+  "date": "2022-12-17",
+  "time": "08:14",
+  "spot": "zavial-beach",
+  "label": "peel",
+  "sure": "strong",
+  "text": "clean A-frames, chest to shoulder high"
+ },
+ {
+  "n": 193,
+  "date": "2023-01-09",
+  "time": "09:15",
+  "spot": "cabanas-velhas",
+  "label": "peel",
+  "sure": "strong",
+  "text": "fun empty peelers, shoulder to head high"
+ },
+ {
+  "n": 198,
+  "date": "2023-01-30",
+  "time": "09:33",
+  "spot": "castelejo",
+  "label": "peel",
+  "sure": "strong",
+  "text": "clean lefts, head high, nobody out"
+ },
+ {
+  "n": 200,
+  "date": "2023-02-05",
+  "time": "11:55",
+  "spot": "tonel",
+  "label": "peel",
+  "sure": "strong",
+  "text": "strong left, overhead sets"
+ },
+ {
+  "n": 201,
+  "date": "2023-02-07",
+  "time": "09:39",
+  "spot": "tonel",
+  "label": "peel",
+  "sure": "strong",
+  "text": "16 s swell arriving: beautiful, head high, small barrels"
+ },
+ {
+  "n": 203,
+  "date": "2023-02-16",
+  "time": "10:10",
+  "spot": "cabanas-velhas",
+  "label": "peel",
+  "sure": "strong",
+  "text": "next level: glassy, barrels, head high plus"
+ },
+ {
+  "n": 207,
+  "date": "2023-02-27",
+  "time": "10:33",
+  "spot": "beliche",
+  "label": "peel",
+  "sure": "strong",
+  "text": "serious swell, well overhead barrels, excellent with the right timing"
+ },
+ {
+  "n": 208,
+  "date": "2023-02-28",
+  "time": "09:12",
+  "spot": "mareta",
+  "label": "peel",
+  "sure": "strong",
+  "text": "19 s swell; hidden from most of it but big lines and barrels, head high plus"
+ },
+ {
+  "n": 209,
+  "date": "2023-03-04",
+  "time": "11:13",
+  "spot": "barranco",
+  "label": "peel",
+  "sure": "strong",
+  "text": "between two very big swells: tubes early, softer later, head high"
+ },
+ {
+  "n": 210,
+  "date": "2023-03-09",
+  "time": "09:20",
+  "spot": "ingrina",
+  "label": "peel",
+  "sure": "strong",
+  "text": "good-size swell; shoulder-high lefts, probably the only surfable wave around",
+  "kind": "point"
+ },
+ {
+  "n": 216,
+  "date": "2023-04-29",
+  "time": null,
+  "spot": "arrifana",
+  "label": "peel",
+  "sure": "strong",
+  "text": "long, perfect waves of about 1 m"
+ },
+ {
+  "n": 217,
+  "date": "2023-04-30",
+  "time": null,
+  "spot": "arrifana",
+  "label": "peel",
+  "sure": "strong",
+  "text": "long, perfect waves of about 1 m"
+ },
+ {
+  "n": 218,
+  "date": "2024-02-17",
+  "time": null,
+  "spot": "beliche",
+  "label": "peel",
+  "sure": "strong",
+  "text": "heavy, hollow left wedge on a strong swell"
+ },
+ {
+  "n": 220,
+  "date": "2024-11-14",
+  "time": "10:38",
+  "spot": "cordoama",
+  "label": "peel",
+  "sure": "strong",
+  "text": "excellent, empty peak, overhead barrels"
+ }
+]

@@ -108,6 +108,35 @@ def posterior(obs, spots, kind, day=None):
     return out
 
 
+SHAPES = ("open", "mixed", "closing")
+
+
+def limits(seen, sized, known):
+    """{spot: factor} on the size at which a beach closes out, from sightings that say open, mixed or closing.
+
+    We start from the guides' limit, +-25%, and weigh every possible limit by how well it explains what was seen.
+    """
+    grid = [.4 + .02 * i for i in range(91)]
+    out = {}
+    for id in {o["spot"] for o in seen if o.get("shape")}:
+        spot, w = known[id], [math.exp(-.5 * (math.log(m) / .25) ** 2) for m in grid]
+        if not spot.get("closes"):
+            continue
+        for o in seen:
+            if o["spot"] != id or o.get("shape") not in SHAPES or o["date"] not in {t[:10] for t in sized["times"]}:
+                continue
+            rows = mean_at(sized["hours"][id], sized["times"], o["date"], o["from"], o["to"])
+            face = o["face_m"] if o.get("face_m") is not None else sum(r["face"] for r in rows) / len(rows)
+            now = {"face": face, "tide": sum(r["tide"] for r in rows) / len(rows), "lines": sum(r["lines"] for r in rows) / len(rows)}
+            power = .5 if o.get("source") == "cam" else 1.0            # one picture is one moment
+            for i, m in enumerate(grid):
+                x = model.shape(spot, now, m)
+                fits = .05 + .9 * x if o["shape"] == "closing" else .05 + .9 * (1 - x) if o["shape"] == "open" else .1 + .9 * math.exp(-((x - .6) / .25) ** 2)
+                w[i] *= fits ** power
+        out[id] = sum(m * x for m, x in zip(grid, w)) / sum(w)
+    return out
+
+
 def mean_at(series, times, day, start, end):
     """Average of a per-hour field over the observed window."""
     a, b = (int(t[:2]) + int(t[3:5]) / 60 for t in (start, end))
@@ -118,7 +147,7 @@ def mean_at(series, times, day, start, end):
 def entry(o):
     """What the page and the journal show for one diary entry."""
     said = o.get("predicted_m") if o.get("predicted_m") is not None else o["_model"]
-    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "short", "notes", "by")
+    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "shape", "short", "notes", "by")
     return {k: o.get(k) for k in keep} | {"ratings": ratings(o), "said": None if said is None else round(said, 2), "blind": o.get("predicted_m") is not None}
 
 
@@ -145,6 +174,9 @@ def corrections(raw, today=None):
     height = size()
     daily = {d: size(date.fromisoformat(d).toordinal()) for d in sorted({t[:10] for t in base["times"]})} if H else {}
     sized = model.run(raw, {"height": height, "daily": daily, "quality": {}}) if height else base
+    closes = limits(seen, sized, known)
+    if closes:
+        sized = model.run(raw, {"height": height, "daily": daily, "quality": {}, "closes": closes})
     Q, log = {}, []
     for o in seen:
         if o["date"] not in covered:
@@ -161,6 +193,6 @@ def corrections(raw, today=None):
     sized_ = [o for o in log if o["face_m"] is not None and o["said"] is not None]
     ours, cams = [o for o in sized_ if o["source"] != "cam"], [o for o in sized_ if o["source"] == "cam"]
     blind = [o for o in ours if o["blind"]]
-    return {"height": height, "daily": daily, "quality": {lv: posterior(q, base["spots"], "quality") for lv, q in Q.items()}, "log": log,
+    return {"closes": closes, "height": height, "daily": daily, "quality": {lv: posterior(q, base["spots"], "quality") for lv, q in Q.items()}, "log": log,
             "score": {"checks": len(ours), "miss": miss(ours), "blind": len(blind), "blind_miss": miss(blind),
                       "cams": sum(o["source"] == "cam" for o in log), "cam_sized": len(cams), "cam_miss": miss(cams)}}

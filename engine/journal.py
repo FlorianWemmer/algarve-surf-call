@@ -50,6 +50,7 @@ def line(o, name, sign=False):
     model = "no forecast kept from that day" if o["said"] is None else f"{o['said']:.1f} m {'forecast' if o['blind'] else 'by the model afterwards'}"
     size = f"{'flat' if o['face_m'] < .25 else format(o['face_m'], '.1f') + ' m'} seen, {model}" if o["face_m"] is not None else "size not noted"
     stars = ", ".join(f"{n:g}/5 {lv}" for lv, n in o["ratings"].items())
+    stars = ", ".join(x for x in ({"open": "open faces", "mixed": "some close-outs", "closing": "total close-out"}.get(o["shape"]), stars) if x)
     guess = " (estimated)" if o["approx"] and o["face_m"] is not None else ""
     return f"- **{name[o['spot']]}** {o['from']}–{o['to']}{', surfed' if o['surfed'] else ''}: {size}{guess}" + (f"; {stars}" if stars else "") + (f". {o['notes']}" if o["notes"] else "") + (f" ({o['by']})" if sign and o["by"] else "")
 

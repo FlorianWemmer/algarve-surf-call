@@ -1,5 +1,5 @@
 """Model output -> the day's picks, the words, and one self-contained page (web/index.html)."""
-import json, math
+import json, math, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -63,6 +63,8 @@ def words(spot, w, rows, level):
     air = "hardly any wind" if wind < 6 else f"sheltered from the {came} wind" if lee else f"{force} {came} {sector if sector != 'cross' else 'cross-wind'}"
     punch = ", powerful" if per >= 13 and w["face"] > 1.4 else ", weak" if per < 8 and w["face"] < 1.2 else ""
     size = body(w["face"])
+    shape = model.shape_word(sum(x["shape"] for x in r) / len(r))          # said only when it is a warning: "peaks" is too often wrong (engine/shape_check.py)
+    line = {"some close-outs": ", some close-outs", "closing out": ", closing out"}.get(shape, "")
     first, last = r[0], r[-1]
     move = "rising" if sum(x["trend"] for x in r) > 0 else "dropping"
     at = sum(x["tide"] for x in r) / len(r)
@@ -81,7 +83,7 @@ def words(spot, w, rows, level):
             tail = f" Too {'full' if last['trend'] > 0 else 'low'} after {w['to']:02d}:00."
     elif before and before[-1]["fit"][level] < here - 1.2:
         tail = f" Too {'windy' if before[-1]['ws'] < first['ws'] - .12 else 'low' if first['trend'] > 0 else 'full'} before {w['from']:02d}:00."
-    return f"{size[0].upper()}{size[1:]}, {face}{punch}, {air}. {tide_}.{tail}"
+    return f"{size[0].upper()}{size[1:]}, {face}{line}{punch}, {air}. {tide_}.{tail}"
 
 
 def why_not(day_rows, level, spots):
@@ -95,6 +97,9 @@ def why_not(day_rows, level, spots):
         return "Too big or rough everywhere for beginners." if min(faces) > 1.0 else "Too windy or too small to learn on."
     if max(faces) < .8:
         return "Too small everywhere."
+    shut = [st.mean(r["shape"] for _, r in day_rows[s["id"]]) for s in ok if day_rows[s["id"]]]
+    if sum(x > .85 for x in shut) > len(shut) / 2:
+        return "Too big for the sandbanks: most beaches close out."
     return "Wind ruins it everywhere." if winds and max(winds) < .45 else "Nothing lines up: size, wind and tide clash."
 
 
@@ -206,7 +211,7 @@ def main(now=None, keep=False):
             "conf": confidence(lead, o[mid]["spread"], out["hours"][spots[0]["id"]][mid]["src"]), "spread": round(o[mid]["spread"], 2),
             "picks": picks, "best": best,
             "h": {s["id"]: [[round(r["face"], 2), round(r["wind"]), round(r["gust"]), round(r["wdir"]), {"onshore": "n", "cross": "c", "offshore": "x"}[r["sector"]], round(r["period"], 1),
-                             *(r["fit"][lv] for lv in model.LEVELS)] for r in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots},
+                             *(r["fit"][lv] for lv in model.LEVELS), round(r["shape"], 2)] for r in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots},
         })
         d += timedelta(days=1)
 
@@ -217,7 +222,8 @@ def main(now=None, keep=False):
         s["cams"] = cams.get(s["id"], [])
         x, y = project(s["lon"], s["lat"])
         S.append({k: s.get(k) for k in keep} | {"x": round(x, 1), "y": round(y, 1), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
-                                                 "learned": round(corr["height"].get(s["id"], 1.0), 2)})
+                                                 "learned": round(corr["height"].get(s["id"], 1.0), 2),
+                                                 "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
     data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
             "score": corr["score"], "notes": journal.texts("note"), "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}
     data["calls"] = {d: {"made": c["made"], "kind": c["kind"]} for d, c in journal.record(data, corr, now).items()}

@@ -5,6 +5,7 @@
   python3 surf.py log '<json>'          add what you saw (one object or a list), then the same
        {"date":"2026-12-28","from":"10:00","to":"12:00","spot":"amado","face_m":1.6,
         "ratings":{"advanced":4},"surfed":true,"notes":"clean, two good peaks, busy"}
+       "shape":"open", "mixed" (many close-outs, still open sections) or "closing" (total close-out, nothing to surf).
        face_m, or "size":"head high" (see SIZES); "approx":true when the size is only implied. ratings = 1-5 stars per level.
        From a webcam: "source":"cam","approx":true and "short":"one line for the recommendation, under 90 characters".
   python3 surf.py sync                  pull, rebuild with the last forecast, push (after editing anything by hand)
@@ -96,6 +97,8 @@ def clean(o, known):
         o["face_m"] = found
     if o.get("face_m") is not None and (isinstance(o["face_m"], bool) or not isinstance(o["face_m"], (int, float)) or not 0 <= o["face_m"] <= 15):
         raise SystemExit(f"Not saved. {who}: face_m is a number in metres. For words use \"size\", like \"head high\".")
+    if o.get("shape") not in (None, *learn.SHAPES):
+        raise SystemExit(f"Not saved. {who}: shape is one of: {', '.join(learn.SHAPES)}.")
     if not all(lv in model.LEVELS and isinstance(n, (int, float)) and 1 <= n <= 5 for lv, n in learn.ratings(o).items()):
         raise SystemExit(f"Not saved. {who}: ratings are 1 to 5 stars per level, like {{\"advanced\": 4}}.")
     return o

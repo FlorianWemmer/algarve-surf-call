@@ -86,7 +86,15 @@
   "area": "Arrifana",
   "sets": true,
   "current": 1,
-  "hollow": 0.5
+  "hollow": 0.5,
+  "closes": {
+   "face": 2.33,
+   "tide": [
+    1,
+    0.75
+   ],
+   "from": "guides' closing face 2.0 m; too big offshore 2.5 m"
+  }
  },
  {
   "id": "arrifana-point",
@@ -239,7 +247,15 @@
   "area": "Arrifana",
   "sets": true,
   "current": 3,
-  "hollow": 1.5
+  "hollow": 1.5,
+  "closes": {
+   "face": 3.44,
+   "tide": [
+    1,
+    0.75
+   ],
+   "from": "guides' closing face 2.5 m; too big offshore 2.75 m"
+  }
  },
  {
   "id": "bordeira",
@@ -307,7 +323,15 @@
   "area": "Carrapateira",
   "sets": true,
   "current": 3,
-  "hollow": 1
+  "hollow": 1,
+  "closes": {
+   "face": 4.39,
+   "tide": [
+    1,
+    0.75
+   ],
+   "from": "guides' closing face 3.5 m; too big offshore 4 m"
+  }
  },
  {
   "id": "carrapateira-left",
@@ -440,7 +464,15 @@
   "area": "Carrapateira",
   "sets": true,
   "current": 2,
-  "hollow": 0.5
+  "hollow": 0.5,
+  "closes": {
+   "face": 3.87,
+   "tide": [
+    0.75,
+    1
+   ],
+   "from": "guides' closing face 3.0 m; too big offshore 3 m"
+  }
  },
  {
   "id": "cordoama",
@@ -508,7 +540,15 @@
   "area": "Vila do Bispo",
   "sets": true,
   "current": 2,
-  "hollow": 1
+  "hollow": 1,
+  "closes": {
+   "face": 3.61,
+   "tide": [
+    0.75,
+    1
+   ],
+   "from": "guides' closing face 2.5 m; too big offshore 3 m"
+  }
  },
  {
   "id": "castelejo",
@@ -575,7 +615,15 @@
   "area": "Vila do Bispo",
   "sets": true,
   "current": 2.5,
-  "hollow": 1.5
+  "hollow": 1.5,
+  "closes": {
+   "face": 3.21,
+   "tide": [
+    0.75,
+    1
+   ],
+   "from": "guides' closing face 2.5 m; too big offshore 2.75 m"
+  }
  },
  {
   "id": "ponta-ruiva",
@@ -642,7 +690,15 @@
   "area": null,
   "sets": true,
   "current": 2.5,
-  "hollow": 0
+  "hollow": 0,
+  "closes": {
+   "face": 3.18,
+   "tide": [
+    1,
+    1
+   ],
+   "from": "guides' upper working face 2.5 m"
+  }
  },
  {
   "id": "telheiro",
@@ -707,7 +763,15 @@
   "area": null,
   "sets": true,
   "current": 3,
-  "hollow": 0.5
+  "hollow": 0.5,
+  "closes": {
+   "face": 3.61,
+   "tide": [
+    1,
+    0.75
+   ],
+   "from": "guess: as Cordoama"
+  }
  },
  {
   "id": "beliche",
@@ -781,7 +845,15 @@
     80,
     0.5
    ]
-  ]
+  ],
+  "closes": {
+   "face": 2.6,
+   "tide": [
+    1,
+    0.75
+   ],
+   "from": "guides' closing face 2.5 m; too big offshore 3.5 m"
+  }
  },
  {
   "id": "tonel",
@@ -849,7 +921,15 @@
   "area": "Sagres",
   "sets": true,
   "current": 3,
-  "hollow": 1
+  "hollow": 1,
+  "closes": {
+   "face": 3.45,
+   "tide": [
+    1,
+    1
+   ],
+   "from": "guides' closing face 3.0 m; too big offshore 2.5 m"
+  }
  },
  {
   "id": "mareta",
@@ -921,7 +1001,15 @@
    1,
    0.7
   ],
-  "bay": "mareta"
+  "bay": "mareta",
+  "closes": {
+   "face": 2.54,
+   "tide": [
+    1,
+    0.75
+   ],
+   "from": "guides' upper working face 2.0 m"
+  }
  },
  {
   "id": "martinhal",
@@ -985,7 +1073,15 @@
   "sets": true,
   "current": 0,
   "hollow": 0,
-  "bay": "mareta"
+  "bay": "mareta",
+  "closes": {
+   "face": 2.0,
+   "tide": [
+    1,
+    1
+   ],
+   "from": "guess: median of the south beaches"
+  }
  },
  {
   "id": "barranco",
@@ -1051,7 +1147,15 @@
   "area": "Zavial",
   "sets": true,
   "current": 1,
-  "hollow": 0
+  "hollow": 0,
+  "closes": {
+   "face": 2.0,
+   "tide": [
+    1,
+    1
+   ],
+   "from": "guides' upper working face 1.8 m; too big offshore 3.5 m"
+  }
  },
  {
   "id": "ingrina",
@@ -1253,7 +1357,15 @@
   "sets": true,
   "bay": "zavial",
   "current": 1.5,
-  "hollow": 3
+  "hollow": 3,
+  "closes": {
+   "face": 2.35,
+   "tide": [
+    1,
+    1
+   ],
+   "from": "guides' upper working face 1.8 m; too big offshore 3.0 m"
+  }
  },
  {
   "id": "salema",
@@ -1319,7 +1431,15 @@
   "area": "Burgau",
   "sets": true,
   "current": 0.5,
-  "hollow": 0
+  "hollow": 0,
+  "closes": {
+   "face": 2.0,
+   "tide": [
+    1,
+    1
+   ],
+   "from": "guess: median of the south beaches"
+  }
  },
  {
   "id": "cabanas-velhas",
@@ -1453,7 +1573,15 @@
   "area": "Burgau",
   "sets": true,
   "current": 0.5,
-  "hollow": 0.5
+  "hollow": 0.5,
+  "closes": {
+   "face": 2.44,
+   "tide": [
+    1,
+    1
+   ],
+   "from": "guides' closing face 2.0 m"
+  }
  },
  {
   "id": "luz-beach",
@@ -1519,7 +1647,15 @@
   "area": "Lagos",
   "sets": true,
   "current": 1,
-  "hollow": 0.5
+  "hollow": 0.5,
+  "closes": {
+   "face": 1.97,
+   "tide": [
+    1,
+    1
+   ],
+   "from": "guides' closing face 1.8 m; too big offshore 5.5 m"
+  }
  },
  {
   "id": "porto-de-mos",
@@ -1587,7 +1723,15 @@
   "area": "Lagos",
   "sets": true,
   "current": 1,
-  "hollow": 0.5
+  "hollow": 0.5,
+  "closes": {
+   "face": 1.91,
+   "tide": [
+    1,
+    0.75
+   ],
+   "from": "guides' upper working face 1.5 m"
+  }
  },
  {
   "id": "meia-praia",
@@ -1654,7 +1798,15 @@
   "area": "Lagos",
   "sets": true,
   "current": 0.5,
-  "hollow": 0
+  "hollow": 0,
+  "closes": {
+   "face": 2.2,
+   "tide": [
+    1,
+    1
+   ],
+   "from": "guides' closing face 1.8 m"
+  }
  },
  {
   "id": "vau",
@@ -1720,7 +1872,15 @@
   "area": "Portimão",
   "sets": true,
   "current": 1,
-  "hollow": 1.5
+  "hollow": 1.5,
+  "closes": {
+   "face": 2.0,
+   "tide": [
+    1,
+    1
+   ],
+   "from": "guess: median of the south beaches"
+  }
  },
  {
   "id": "praia-da-rocha",
@@ -1787,6 +1947,14 @@
   "area": "Portimão",
   "sets": true,
   "current": 1.5,
-  "hollow": 1
+  "hollow": 1,
+  "closes": {
+   "face": 1.81,
+   "tide": [
+    1,
+    1
+   ],
+   "from": "guides' upper working face 2.0 m; too big offshore 4.0 m"
+  }
  }
 ]

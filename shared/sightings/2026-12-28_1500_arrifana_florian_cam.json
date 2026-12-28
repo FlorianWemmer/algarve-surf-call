@@ -6,9 +6,10 @@
  "face_m": 1.9,
  "approx": true,
  "source": "cam",
- "short": "clean lines and busy at 12:30 and 15:00, whole bay closing out at 09:00 and 16:00.",
- "notes": "Five pictures through the day. 09:10: whole bay closing out, nobody in. 12:32 and 15:07: cleaner, long lines, many surfers. 15:57: white water across the bay again. Sets a bit too big for the bank.",
+ "short": "clean lines and busy at 15:00.",
+ "notes": "Long, clean, well-shaped lines, many surfers in the water.",
  "predicted_m": null,
  "model_m": 2.04,
- "by": "Florian"
+ "by": "Florian",
+ "shape": "open"
 }

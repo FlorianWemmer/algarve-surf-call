@@ -10,5 +10,6 @@
  "notes": "2.5 to 3 m, maybe more. Strong cross-offshore wind, mostly blown out, few clean waves. Open faces, no closeouts. Very strong current. Too big and intense for us.",
  "predicted_m": null,
  "model_m": 2.58,
- "by": "Florian"
+ "by": "Florian",
+ "shape": "open"
 }

@@ -44,7 +44,8 @@ What happened so far: [the surf log](shared/README.md). A new trip: `python3 sur
 1. Swell, wind and tide from several public models, checked against buoys off Sines and Faro (up to five winters). Two models and easterly seas get a small correction.
 2. How much of that swell reaches each beach, from the real coastline and published studies.
 3. Breaking height, wind shelter per direction, tide preference, and limits per level for 26 spots.
-4. Our sightings: each one corrects that beach a lot, its neighbours a little, and fades with time. Webcam sightings count much less than your own eyes.
+4. Close-outs: how likely the whole beach breaks at once, from size, tide and how lined-up the swell is. Some close-outs cost little; a total close-out means no surf, so the score drops to zero. This part is young: it rests on guides' limits and few examples.
+5. Our sightings: each one corrects that beach a lot, its neighbours a little, and fades with time. Webcam sightings count much less than your own eyes.
 
 `research/` has the sources, and `engine/model.py` explains the steps.
 
