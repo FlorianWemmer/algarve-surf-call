@@ -44,6 +44,30 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 .days i.maybe{background:none!important;box-shadow:inset 0 0 0 1.5px var(--c)}
 .days span{display:block;font-size:14px;color:var(--soft)}
 
+#brief{padding-block:12px 20px}
+#brief h1{font-size:clamp(29px,4vw,48px);letter-spacing:-.02em}
+#brief p{margin-top:6px}
+.forecast{background:linear-gradient(105deg,#072f3b,#0b5362);color:white}
+.reading{display:flex;align-items:center;gap:14px 4%;padding-block:20px;flex-wrap:wrap}
+.reading small{display:block;color:#b8dee3;line-height:1.3}
+.reading b{display:block;font:600 25px/1.3 "Barlow Semi Condensed",sans-serif}
+#selected{flex:1 1 200px}
+#selected b{font-size:30px}
+.reading a{color:inherit;text-underline-offset:4px}
+.clock{display:flex;align-items:center;gap:8px}
+.clock button{width:44px;height:44px;border:1px solid #ffffff60;border-radius:50%;text-align:center;font-size:24px}
+.clock button:disabled{opacity:.35;cursor:default}
+.clock output{font-weight:600}
+@media(max-width:760px){
+ .reading{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
+ #selected{grid-column:1/3;max-width:calc(100vw - 168px);overflow-wrap:anywhere}
+ #selected b{font-size:23px}
+ .reading b{font-size:20px}
+ .clock{grid-column:3;grid-row:1;justify-self:end;gap:4px}
+ .clock button{width:36px;height:40px;border-radius:10px}
+ .clock output{font-size:14px}
+ .reading a{grid-column:1/-1}
+}
 .hero{position:relative;isolation:isolate}
 .call{padding-block:8px 20px}
 .call>p{margin-top:6px;max-width:62ch}
@@ -151,7 +175,10 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
  .wrap{padding-inline:16px}h1{font-size:30px}
  .seg{width:100%}.seg button{flex:1;text-align:center;padding:0 6px;min-height:44px}
  .row{grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}.row .cells{grid-column:1/-1;grid-row:2}.row.head{padding:0;position:sticky;top:0;background:var(--land);z-index:1}.row.head>*:not(.cells){display:none}
- .pick{grid-template-columns:78px 1fr auto}
+ .pick{grid-template-columns:70px 1fr auto;gap:4px 8px}
+ .pick .txt,.pick .alt{grid-column:1/-1}
+ .pick .when{grid-row:1}
+ .cam header{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -163,6 +190,17 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 </header>
 <nav class="wrap days" id="days" aria-label="Day"></nav>
 <main>
+ <section class="wrap" id="brief"></section>
+ <section class="forecast" aria-label="Selected beach forecast">
+  <div class="wrap reading">
+   <div id="selected"></div>
+   <div><small>Set face</small><b id="height"></b></div>
+   <div><small>Period</small><b id="period"></b></div>
+   <div><small id="windLabel"></small><b id="breeze"></b></div>
+   <div class="clock"><button id="earlier" aria-label="Previous hour">‹</button><output id="clock"></output><button id="later" aria-label="Next hour">›</button></div>
+   <a href="#cam" id="camLink">Camera ↓</a>
+  </div>
+ </section>
  <section class="hero">
   <div class="call wrap" id="call"></div>
   <div class="mapbox"><div class="map" id="map"></div><button id="east">Lagos, Portimão ▸</button></div>
@@ -240,7 +278,8 @@ function drawCall() {
     const p = d.picks[l], id = p.spots[0], x = id && d.best[l][id];
     return id ? row(NAME[l], id, x[0], x[1], '', '', l, mid(x[0], x[1])) : `<div class="pick slim"><span class="who cond">${NAME[l]}</span><span class="where cond soft">No session</span></div>`;
   }).join('');
-  $('call').innerHTML = `<h1>${esc(title)}</h1><p class="soft">${esc(note || (past ? 'What the models say happened.' : sure) + (lead ? '' : ' ' + me.why))}</p>${mine}${rest}${together(d.picks.together)}`;
+  $('brief').innerHTML = `<h1>${esc(title)}</h1><p class="soft">${esc(note || (past ? 'What the models say happened.' : sure) + (lead ? '' : ' ' + me.why))}</p>`;
+  $('call').innerHTML = `${mine}${rest}${together(d.picks.together)}`;
 }
 function together(t) {
   if (!t) return '';
@@ -272,8 +311,8 @@ function drawMap() {
   const old = $('map').scrollLeft;
   $('map').innerHTML = `<svg viewBox="0 ${-room} ${D.base.w} ${D.base.h + room}" role="img" aria-label="Map of the coast with a rating for each spot"><path class="land" fill-rule="evenodd" d="${D.base.land}"/><path class="roads" d="${D.base.roads}"/>
     ${D.base.towns.map(([n, x, y]) => `<text class="town" x="${x}" y="${y}">${n}</text>`).join('')}
-    ${arrow(142, 26, sw[2], 40)}<text class="sealab b" x="172" y="26">${sw[0]} m</text><text class="sealab" x="172" y="44">${comp(sw[2])} swell, ${Math.round(sw[1])} s</text>
-    ${arrow(142, 118, a[3], 40)}<text class="sealab b" x="172" y="118">${a[1]} km/h</text><text class="sealab" x="172" y="136">${comp(a[3])} wind</text>${marks}</svg>`;
+    ${arrow(70, 26, sw[2], 40)}<text class="sealab b" x="100" y="26">${sw[0]} m</text><text class="sealab" x="100" y="44">${comp(sw[2])} swell, ${Math.round(sw[1])} s</text>
+    ${arrow(70, 118, a[3], 40)}<text class="sealab b" x="100" y="118">${a[1]} km/h</text><text class="sealab" x="100" y="136">${comp(a[3])} wind</text>${marks}</svg>`;
   $('map').scrollLeft = old;
 }
 
@@ -322,6 +361,17 @@ function drawSpot() {
   const seenLine = (o, title) => o ? `<p class="note"><strong>${title} ${dayName(o.date, {weekday: 'short', day: 'numeric'})}, ${esc(o.from)}${sign(o)}:</strong> ${o.face_m == null ? '' : (o.face_m < .25 ? 'flat. ' : o.face_m.toFixed(1) + ' m. ')}${esc(o.notes)}</p>` : '';
   const kind = h[4] === 'c' ? 'cross-shore' : h[4] === 'x' ? 'offshore' : 'onshore';
   const tides = d.tides.map(t => `${t[2] === 'high' ? 'High' : 'Low'} ${t[0]}`).join(', ');
+  const hour = p2(D.hours[S.hour]) + ':00';
+  $('selected').innerHTML = `<small>${esc(NAME[S.level])} · ${dayName(d.d, {weekday:'short', day:'numeric', month:'short'})}</small><b>${esc(s.name)}</b>`;
+  $('height').textContent = h[0].toFixed(1) + ' m';
+  $('period').textContent = h[5] ? h[5] + ' s' : '–';
+  $('windLabel').textContent = comp(h[3]) + ' · ' + kind;
+  $('breeze').textContent = h[1] + ' km/h';
+  $('clock').textContent = hour;
+  $('earlier').disabled = S.hour === 0;
+  $('later').disabled = S.hour === D.hours.length - 1;
+  $('camLink').hidden = !s.cams.length;
+  $('camLink').textContent = s.cams[0]?.nearby ? 'Nearby camera ↓' : 'Beach camera ↓';
   $('spot').innerHTML = `<h2>${esc(s.name)}</h2><p class="soft">${esc(s.good)}</p>
     ${seenLine(last(false), 'We saw')}${seenLine(last(true), 'On the cam')}
     <div class="facts">
@@ -382,7 +432,13 @@ const east = () => { const m = $('map'); $('east').classList.toggle('on', m.scro
 $('map').addEventListener('scroll', east, {passive: true});
 $('east').addEventListener('click', () => $('map').scrollTo({left: 520 * $('map').scrollWidth / D.base.w, behavior: 'smooth'}));
 $('hour').max = D.hours.length - 1;
-$('hour').addEventListener('input', e => { S.hour = +e.target.value; drawMap(); drawTide(); drawSpot(); drawGrid(); });
+function setHour(i) {
+  S.hour = i;
+  drawMap(); drawTide(); drawSpot(); drawGrid();
+}
+$('hour').addEventListener('input', e => setHour(+e.target.value));
+$('earlier').onclick = () => setHour(S.hour - 1);
+$('later').onclick = () => setHour(S.hour + 1);
 $('cam').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'cam-grow') { b.textContent = $('cam').classList.toggle('big') ? 'Smaller' : 'Bigger'; return; }
