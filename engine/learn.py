@@ -138,9 +138,9 @@ def limits(seen, sized, known):
 
 
 def mean_at(series, times, day, start, end):
-    """Average of a per-hour field over the observed window."""
+    """Hourly blocks overlapping [start, end), as in build.window. Use the nearest sample for a point check."""
     a, b = (int(t[:2]) + int(t[3:5]) / 60 for t in (start, end))
-    rows = [h for t, h in zip(times, series) if t.startswith(day) and a - .5 <= int(t[11:13]) <= b + .5]
+    rows = [h for t, h in zip(times, series) if t.startswith(day) and a < b and a - 1 < int(t[11:13]) < b]
     return rows or [min(zip(times, series), key=lambda p: abs(datetime.fromisoformat(p[0]) - datetime.fromisoformat(f"{day}T{start}")))[1]]
 
 
