@@ -53,8 +53,11 @@ What happened so far: [the surf log](shared/README.md). A new trip: `python3 sur
 
 Checked against dated reports from a local guide, contests and the press (`research/backtest.md`). 275 were collected; the 103 since October 2021 have good wave history and can be replayed with `python3 engine/backtest.py`:
 
-- On 101 good days, the beach the guide chose was in the model's top 5 of 26 on 45% of them. Chance would be 19%. On 23% of the days the model would have missed it.
-- Wave size was within 30% of what people reported on 59% of the days, or about 70% when allowing for photos favouring good waves. Always naming a beach's usual size gives 64%, so our own sightings matter.
+- **Which beach:** on 102 good days since October 2021, the beach a guide chose was in the top 5 of 26 on 66% of them, judged by the "advanced" rating. Chance is 19%, always naming the most popular beaches 51%.
+- **Size, on ordinary days:** typically 32% off against 206 webcam readings (interval 28 to 38%). The beach's usual size is 53% off, "same as yesterday" 45%. A single reading is itself only good to about 25%.
+- **Size, on guides' reports:** no better than the beach's usual size, because guides write about days that suit the beach.
+- **Sets:** the average time between main sets scatters 18% round the measured one on 12 buoys. Single waits range from 2 to 17 minutes.
+- An independent audit wrote these checks: `python3 engine/baselines.py`, report in `research/statistics_audit.md`.
 - It was built in winter, for north-west swells. Summer and southerly swells are less tested.
 
 ## Safety

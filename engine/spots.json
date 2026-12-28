@@ -1383,10 +1383,10 @@
   "closes": {
    "face": 2.35,
    "tide": [
-    1,
+    0.75,
     1
    ],
-   "from": "guides' upper working face 1.8 m; too big offshore 3.0 m"
+   "from": "guides' upper working face 1.8 m; too big offshore 3.0 m; low: one straight wall on the satellite picture of 26 Dec 2026"
   },
   "north": 0.12
  },
