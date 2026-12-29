@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {shoulders,setPlan,lullWeight,opportunity,nextSetTime,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
+const {shoulders,setPlan,setWindow,lullWeight,opportunity,nextSetTime,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({shoulders,setPlan,lullWeight,opportunity,nextSetTime,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
+  '\n;({shoulders,setPlan,setWindow,lullWeight,opportunity,nextSetTime,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
 
 // The seek target always lands on the first crest of a later set.
 for (const period of [6.1,12,15.7]) {
@@ -244,6 +244,12 @@ for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]
   let total=0,inRange=0,clock=0;
   for (let i=0;i<10;i++){
     const [start,end,next]=plan.subarray(2*i,2*i+3);
+    // The paddler rotation must be independent of skipping or replaying a set.
+    for (const cycle of [-1,0,1]) {
+      const [,target,ordinal]=setWindow(start+cycle*plan[20],interval/period,plan);
+      assert.equal(target,next+cycle*plan[20]);
+      assert.equal(ordinal,i+1+10*cycle);
+    }
     const size=end-start+1;
     assert.ok(size>=2 && size<=4 && next-end>=4);
     total+=size;

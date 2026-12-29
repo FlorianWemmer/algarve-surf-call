@@ -43,15 +43,16 @@ function crestIndex(wave,gap) {
   const i=Math.floor(wave/gap);
   return wave>=Math.round((i+1)*gap) ? i+1 : i;
 }
+// Return the enclosing crest boundaries and the ordinal of the next set.
 function setWindow(wave,gap,plan) {
   if (plan?.[20]) {
-    const base=plan[20]*Math.floor(wave/plan[20]);
+    const cycle=Math.floor(wave/plan[20]), base=plan[20]*cycle;
     let i=0;
     while(plan[i+2]<=wave-base)i+=2;
-    return [base+plan[i],base+plan[i+2]];
+    return [base+plan[i],base+plan[i+2],cycle*10+i/2+1];
   }
   const i=crestIndex(wave,gap);
-  return [Math.round(i*gap),Math.round((i+1)*gap)];
+  return [Math.round(i*gap),Math.round((i+1)*gap),i+1];
 }
 function lullWeight(time,omega,interval,plan,smooth) {
   if (!plan[20]) return smooth(Math.abs(time-interval*Math.round(time/interval))*omega,4.7,11);
@@ -2221,7 +2222,7 @@ function makeRider(T,scene,sea,camera,contact) {
     model.add(mesh);
     return mesh;
   }
-  const rounded = batch(new T.SphereGeometry(1,10,7),4*9+2*32+7*(maxWaiting-3));
+  const rounded = batch(new T.SphereGeometry(1,10,7),5*9+2*32+7*(maxWaiting-4));
   // Shared tapered section, from wrist to upper arm or ankle to calf.
   const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
   const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),8*(maxWaiting+1));
@@ -2361,7 +2362,8 @@ function makeRider(T,scene,sea,camera,contact) {
   const point = (x,y,z) => new T.Vector3(x,y,z);
   const fall = new T.Matrix4(), pivot = new T.Matrix4(), foam = new T.Color(.94,1.04,1.07);
   const mirrorPose=new T.Matrix4().makeScale(-1,1,1);
-  let falling, rightHand=false;
+  let falling, rightHand=false, joining=0;
+  const seated=new T.Object3D();
   function part(p,r,h,w,color=suit,mesh=rounded) {
     bone.position.copy(p);
     bone.scale.set(r,h,w);
@@ -2373,6 +2375,14 @@ function makeRider(T,scene,sea,camera,contact) {
     // Pack the surface gloss with dive depth and pitch in the same instance buffer.
     mesh.geometry.attributes.duck.setXYZ(mesh.count,dive.x,dive.y,mesh===board ? 1 : color===skin ? .09 : .62);
     bone.matrix.elements[13]+=anchor.y;
+    if (joining>0) {
+      mesh.getMatrixAt(mesh.count,pivot);
+      pivot.decompose(seated.position,seated.quaternion,seated.scale);
+      bone.position.setFromMatrixPosition(bone.matrix).lerp(seated.position,joining);
+      bone.quaternion.slerp(seated.quaternion,joining);
+      bone.scale.lerp(seated.scale,joining);
+      bone.updateMatrix();
+    }
     mesh.setMatrixAt(mesh.count,bone.matrix);
     mesh.setColorAt(mesh.count++,color);
     bone.quaternion.identity();
@@ -2476,7 +2486,11 @@ function makeRider(T,scene,sea,camera,contact) {
       anchor.z-=track*drift;
     }
   }
-  function waitForSet(base,i) {
+  function scull(yaw,sit) {
+    if (contact && sit>0 && camera.position.y<32)
+      markBoard(anchor.x,riderZ(sea,anchor.x,anchor.z),yaw,sit);
+  }
+  function waitForSet(base,i,turn=false) {
     const clock=sea.clock.value, omega=sea.omega.value, seed=i*2.4;
     const seaYaw=-Math.atan2(direction.x,direction.y);
     // Time the dive where the board will meet the crest after paddling.
@@ -2504,7 +2518,7 @@ function makeRider(T,scene,sea,camera,contact) {
     // A seated surfer looks around, balances on the rails and sculls.
     // Blend back into the same grip and dive as the body goes prone.
     const sit=1-smooth(prone,0,.34), build=Math.sin(seed), width=1+.072*build;
-    if(contact && sit>0 && camera.position.y<32) markBoard(anchor.x,riderZ(sea,anchor.x,anchor.z),yaw,sit);
+    if (!turn) scull(yaw,sit);
     const scan=sit*(.66*Math.sin(.61*clock+seed)+.37*Math.cos(.34*clock-2*seed));
     const twist=.4*scan, sweep=Math.sin(.92*clock+seed);
     const lean=.15+.064*build+.047*Math.cos(.93*clock+seed)+.10*sweep*sweep;
@@ -2558,9 +2572,13 @@ function makeRider(T,scene,sea,camera,contact) {
       const elbow=joint(shoulder,hand,point(0,.8-.48*recovery*paddle*(1-grip),-.4-.25*sit),.33,point(side,0,0));
       limb(shoulder,elbow,.059);
       limb(elbow,hand,.047);
+      // Match the riding pose's elbow instance. The seated mesh has
+      // just the tapered sleeves, so the joint grows from inside them.
+      if (turn) part(elbow,.001,.001,.001);
       // Rest palms on the deck between strokes and turn them onto the rails to dive.
       palm(hand,elbow,lerp((1-reach)*(1-paddle),1,grip));
     }
+    return sit;
   }
   function lipRise(start,wall) {
     return wall.height>=.9 && wall.lip>=.60 ? wall.height*(wall.lip-start.lip) : 0;
@@ -2572,7 +2590,7 @@ function makeRider(T,scene,sea,camera,contact) {
     const sample=x=>sectionAt(x,29,2+n*period-(k*direction.x*x+offset(x,29))/omega,phase);
     return shoulders(sample,third);
   }
-  function ride(omega,k,period,lane,owners,route,slot) {
+  function ride(omega,k,period,lane,owners,route,slot,visitor=null,check=false) {
     const {limit}=route;
     const cycle=slot.length*period, elapsed=slot.start*period;
     const end=cycle-2, t=sea.clock.value-elapsed-2;
@@ -2610,11 +2628,17 @@ function makeRider(T,scene,sea,camera,contact) {
       const key=lane+':'+Math.sign(rate);
       if (route.paths[key]!=null) return route.paths[key];
       const xAt=at=>peak-rate*ramp(.1,.7,at);
-      const startDepth=depth(peak,-.3,initial)+1.7;
+      const startDepth=visitor ? -visitor.base.z : depth(peak,-.3,initial)+1.7;
       const endX=xAt(ride), endD=depth(endX,ride,lead);
+      if (visitor) {
+        const distance=Math.hypot(endX-peak,riderZ(sea,peak,visitor.base.z)-riderZ(sea,endX,-endD));
+        if (1.5*distance>1.6*(3*period-ride-3.35)) return route.paths[key]=false;
+      }
       for(let j=0;j<=24;j++) {
         const u=j/24, at=u*ride, q=xAt(at);
-        if (!route.clear(q,depth(q,at,lead)) ||
+        if (visitor && (!visitor.clear(q,depth(q,at,lead)) ||
+            !visitor.clear(lerp(peak,endX,u),lerp(startDepth,endD,u))) ||
+            !route.clear(q,depth(q,at,lead)) ||
             !route.clear(lerp(peak,endX,u),lerp(startDepth,endD,u)))
           return route.paths[key]=false;
       }
@@ -2629,6 +2653,7 @@ function makeRider(T,scene,sea,camera,contact) {
         pace=0;
       }
     }
+    if (check) { rightHand=false; return caught; }
     const trim = caught ? smooth(t,.45,1.55)*skill*open : 0;
     // Start contenders together behind the peak each cycle. Only the
     // surfer taking a shoulder paddles far enough to get down the face.
@@ -2654,7 +2679,7 @@ function makeRider(T,scene,sea,camera,contact) {
         }
       }
     }
-    const start = -depth(peak,-.3,initial)-1.7;
+    const start = visitor ? visitor.base.z : -depth(peak,-.3,initial)-1.7;
     // Limit the trim toward the lip by the active roller length.
     const wallLead=at=>lead-Math.min(.4*lead*skill*open,Math.max(0,lead-2*sea.face.value))*smooth(at,.45,1.55);
     function shoulder() {
@@ -2687,7 +2712,7 @@ function makeRider(T,scene,sea,camera,contact) {
       }
       return ride;
     }
-    if (caught && !wipe && !easy && open>.4 && rideFace>=.85*sea.face.value) {
+    if (!visitor && caught && !wipe && !easy && open>.4 && rideFace>=.85*sea.face.value) {
       let cached=route.runs[lane];
       if (cached?.wave!==slot.start) route.runs[lane]=cached={wave:slot.start,duration:shoulder()};
       if(cached.duration>ride && t>0) ahead=wallLead(t);
@@ -2697,9 +2722,14 @@ function makeRider(T,scene,sea,camera,contact) {
     const follow = -.3+(drive-coast+.3)*(caught ? 1 : (owners ? .4 : 1.05)/speed);
     const x = peak-pace*(ramp(.1,.7)-coast);
     const z = -depth(x,follow,ahead)+(t-drive);
-    const turn = smooth(t,ride-.35,ride+.85), reset = smooth(t,end-2,end);
+    const turn = smooth(t,ride-.35,ride+.85), reset = visitor ? 0 : smooth(t,end-2,end);
     const back = smooth(t,ride+.35,end-1);
     anchor.set(lerp(x,peak,back),0,lerp(z,start,back)+(t-end)*reset);
+    if (visitor && t<-2) {
+      const approach=depth(peak,-.3,initial)+1.7;
+      const u=smooth(t,-visitor.travel,-2);
+      anchor.z=lerp(start,-approach,u);
+    }
     // A paddler yielding a pitching shoulder can still be in the jet
     // when the failed takeoff stroke crosses the crest near t=-.3.
     // Ease off by up to one orbital excursion, then rejoin the return.
@@ -2715,7 +2745,7 @@ function makeRider(T,scene,sea,camera,contact) {
           anchor.z-=hold*smooth(t,-2,0)*(1-smooth(t,0,ride+.85));
       }
     }
-    const stroke = (lane===9 ? 5.1 : lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.69*sea.clock.value+.17*Math.sin(omega*t));
+    const stroke = (visitor ? 2.4*visitor.i : lane===9 ? 5.1 : lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.69*sea.clock.value+.17*Math.sin(omega*t));
     const carve = -Math.atan2(pace,speed)*smooth(t,.1,.7);
     const heading = lerp(carve,(rightHand ? Math.PI : -Math.PI)-Math.atan2(peak-x,z-start),turn)*(1-reset);
     angles.set(heading+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-smooth(t,0,.72)*(1-turn))+(rightHand ? .15 : -.15)*trim*(1-turn));
@@ -2744,6 +2774,17 @@ function makeRider(T,scene,sea,camera,contact) {
       }
     }
     const {grip,press,kick,duck:tuck}=divePose(dt);
+    if (visitor && joining>0) {
+      const {stance,duck}=board.geometry.attributes;
+      anchor.x=lerp(anchor.x,stance.getX(0),joining);
+      anchor.z=lerp(anchor.z,stance.getY(0),joining);
+      // Commit to one turn direction even as the seated yaw crosses pi.
+      angles.x=lerp(angles.x,stance.getZ(0)-(t>0 ? tau : 0),joining);
+      scull(angles.x,joining*visitor.sit);
+      angles.y=lerp(angles.y,stance.getW(0),joining);
+      dive.x=lerp(dive.x,duck.getX(0),joining);
+      dive.y=lerp(dive.y,duck.getY(0),joining);
+    }
     const flight = wipe ? Math.max(0,age) : 0;
     // Let the legs trail through the splash before folding back onto the board.
     const drop = caught ? (wipe ? 1-smooth(flight,.70,1.50) : 1-smooth(t,ride-.48,ride+.3)) : 0;
@@ -2754,7 +2795,7 @@ function makeRider(T,scene,sea,camera,contact) {
     const plant = smooth(t,-.2,0)*drop;
     const impact = smooth(flight,.56,.87), recovery = smooth(flight,1.18,2.55);
     const separation = smooth(flight,0,.68)*(1-recovery);
-    const boardScale = easy ? 1.15 : 1;
+    const boardScale = visitor ? 1.05+.12*Math.sin(4.8*visitor.i) : easy ? 1.15 : 1;
     // The loose nose pearls briefly. Float the board flat again as
     // the rider hits the water, before the return turn.
     const pearl=separation*(1-smooth(flight,contactTime*.6,contactTime+.34));
@@ -2763,7 +2804,8 @@ function makeRider(T,scene,sea,camera,contact) {
     // separated from its rider or already in a dive needs no offset.
     anchor.y=-.061*(1-push)*(1-tuck)*(1-separation);
     bone.rotation.x = tilt;
-    part(shift,boardScale,1,boardScale,lane===9 ? boards[2] : lane>0 ? boards[1] : lane===-10 ? boards[3] : rail,board);
+    const beam=visitor ? 1+.05*Math.sin(2.4*visitor.i) : boardScale;
+    part(shift,beam,1,boardScale,visitor ? boards[visitor.i%boards.length] : lane===9 ? boards[2] : lane>0 ? boards[1] : lane===-10 ? boards[3] : rail,board);
     falling = flight>0 && recovery<1;
     if (falling) {
       const arc=flight*(launch-4.905*flight);
@@ -2788,10 +2830,10 @@ function makeRider(T,scene,sea,camera,contact) {
     const twist = .92*stand;
     const across = point(Math.cos(twist),0,Math.sin(twist));
     across.addScaledVector(spine,-across.dot(spine)).normalize();
-    const jersey=lane===9 ? foam : lane>0 ? boards[3] : lane===-10 ? boards[1] : vest;
+    const jersey=visitor ? suit : lane===9 ? foam : lane>0 ? boards[3] : lane===-10 ? boards[1] : vest;
     const gaze = point(-.65*load,0,1).normalize();
     const head = neck.clone().addScaledVector(gaze,.056).add(point(0,.13,-.03*stand));
-    torso(hip,neck,head,spine,across,1,jersey);
+    torso(hip,neck,head,spine,across,visitor ? 1+.072*Math.sin(2.4*visitor.i) : 1,jersey);
     bone.rotation.set(.07+.55*press+.13*squat,Math.atan2(gaze.x,gaze.z),0,'YXZ');
     part(head,1,1,1,skin,heads);
     for (const side of [-1,1]) {
@@ -2870,6 +2912,60 @@ function makeRider(T,scene,sea,camera,contact) {
     }
     rightHand=false;
   }
+  // On the following crest, the outer left is free while the peak
+  // riders are still inside. Only consider occupied seats with a clear
+  // approach. Reserving one seat does not change the crowd estimate.
+  function outerTurn(route,omega,period) {
+    const k=sea.k.value, interval=sea.interval.value;
+    // Seek the first set whose following crest has not yet completed its
+    // three-period ride and return. Round-robin uses its ordinal, not time.
+    const plan=sea.setPlan.value;
+    const [last,start,set]=setWindow(Math.floor(sea.clock.value/period)-4,interval/period,plan);
+    const n=start+1;
+    const t=sea.clock.value-n*period-2;
+    const end=3*period-2;
+    if(t<=-30 || t>=end) return null;
+    const {bases}=route;
+    const pool=route.pool??=bases.flatMap((base,i)=>{
+      const travel=6-base.z-29;
+      if(i<3 || base.x> -15 || base.x< -36 || travel<11 || travel>30) return [];
+      const x=base.x;
+      const clear=(q,d)=>bases.every(b=>b===base || b.attempt || b.follow || Math.hypot(q-b.x,b.z+d)>4);
+      for (let j=0;j<=20;j++) {
+        const d=lerp(-base.z,29,j/20);
+        if (!clear(x,d) || !route.clear(x,d)) return [];
+      }
+      const seat={base,i,clear,travel,owners:{left:x}};
+      return ride(omega,k,period,x,seat.owners,route,{start:n,length:3},seat,true) ? [seat] : [];
+    });
+    if (!pool.length) return null;
+    // Rotate the first choice once per set. Skipping a missed wave or
+    // scrubbing the clock cannot change priority.
+    if (route.turn?.set!==set) {
+      route.turn={set,start:n,length:3};
+      for(let j=0;j<pool.length;j++) {
+        const seat=pool[(set+j)%pool.length], x=seat.base.x;
+        const at=2+n*period-(k*direction.x*x+offset(x,29))/omega;
+        const wall=sectionAt(x,29,at,n*tau);
+        if(seat.travel>(start-last-3)*period+2 || wall.height<.45 || !wall.breaking) continue;
+        route.turn.seat=seat; break;
+      }
+    }
+    const seat=route.turn.seat;
+    if (!seat || t<=-seat.travel) return null;
+    const x=seat.base.x;
+    // While changing between sitting and paddling, keep the seated
+    // pose in the first instance of each mesh and blend toward it.
+    const blend=1-smooth(t,-seat.travel,2-seat.travel)+smooth(t,end-2,end);
+    if(blend>0) {
+      seat.sit=waitForSet(seat.base,seat.i,true);
+      for (const mesh of model.children) mesh.count=0;
+      joining=blend;
+    }
+    ride(omega,k,period,x,seat.owners,route,route.turn,seat);
+    joining=0;
+    return seat;
+  }
   let wakeCount;
   function paddle(route) {
     const {bases:lineup,limit}=route;
@@ -2880,7 +2976,9 @@ function makeRider(T,scene,sea,camera,contact) {
     for (const mesh of model.children) mesh.count=0;
     const paired=limit>0 && lineup[0]?.attempt, third=paired && lineup[1]?.attempt;
     const extra=third && lineup[2]?.follow;
-    for (let i=extra ? 3 : third ? 2 : paired ? 1 : 0;i<lineup.length;i++) waitForSet(lineup[i],i);
+    const visitor=extra && outerTurn(route,omega,period);
+    for (let i=extra ? 3 : third ? 2 : paired ? 1 : 0;i<lineup.length;i++)
+      if (i!==visitor?.i) waitForSet(lineup[i],i);
     if(sea.hasWaiting.value){
       for(let i=0;i<current.length;i++) if(current[i]!==previous[i]){
         saved.set(cells);
