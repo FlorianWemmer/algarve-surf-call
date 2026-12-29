@@ -2621,7 +2621,7 @@ function makeRider(T,scene,sea,camera,contact) {
     if (contact && sit>0 && camera.position.y<32)
       markBoard(anchor.x,riderZ(sea,anchor.x,anchor.z),yaw,sit);
   }
-  function waitForSet(base,i,turn=false) {
+  function waitForSet(base,i,turn=0) {
     const clock=sea.clock.value, omega=sea.omega.value, seed=i*2.4;
     const seaYaw=-Math.atan2(direction.x,direction.y);
     // Time the dive where the board will meet the crest after paddling.
@@ -2634,7 +2634,8 @@ function makeRider(T,scene,sea,camera,contact) {
     const {height,breaking,dives}=sectionAt(x,d,clock-elapsed+(shelf?.delay??0),peak);
     const dt=elapsed/Math.min(1,tau/omega/6);
     const active=dives ? 1 : .65*smooth(height*(shelf?.shoal??1),.6,1.4)*smooth(Math.cos(.67*peak+seed),.12,.85);
-    const prone=active*smooth(dt,-2.9,-1.85)*(1-smooth(dt,1.55,2.9));
+    const stance=active*smooth(dt,-2.9,-1.85)*(1-smooth(dt,1.55,2.9));
+    const prone=turn ? lerp(1,stance,turn) : stance;
     const {grip,press,kick,duck}=divePose(dives ? dt : Infinity);
     const span=Math.min(6,.49*tau/omega);
     const track=dives ? smooth(elapsed,-span,-.95)*(1-smooth(elapsed,.95,span)) : 0;
@@ -2642,7 +2643,7 @@ function makeRider(T,scene,sea,camera,contact) {
     // off, with room to settle before the next crest is sampled.
     const advance=dives ? track*2.6*smooth(dt,-1.65,1.65)
       : active*.9*smooth(dt,-2.4,2.3)*(1-smooth(dt,2.3,Math.max(2.94,span)));
-    const yaw=Math.PI+lerp(.44*Math.cos(seed)+.15*Math.sin(.58*clock+seed),seaYaw,prone);
+    const yaw=Math.PI+lerp(.44*Math.cos(seed)+.15*Math.sin(.58*clock+seed),seaYaw,stance);
     anchor.set(base.x-advance*Math.sin(seaYaw),0,base.z-advance*Math.cos(seaYaw));
     correctDrift(track,height,breaking);
     angles.set(yaw,.035*Math.sin(clock*3.9+seed)*(1-grip));
@@ -2915,6 +2916,8 @@ function makeRider(T,scene,sea,camera,contact) {
       angles.y=lerp(angles.y,stance.getW(0),joining);
       dive.x=lerp(dive.x,duck.getX(0),joining);
       dive.y=lerp(dive.y,duck.getY(0),joining);
+      // Swing the feet around the rails before blending the two prone poses.
+      joining=smooth(joining,0,.45);
     }
     const flight = wipe ? Math.max(0,age) : 0;
     // Let the legs trail through the splash before folding back onto the board.
@@ -3090,7 +3093,7 @@ function makeRider(T,scene,sea,camera,contact) {
     // pose in the first instance of each mesh and blend toward it.
     const blend=1-smooth(t,-seat.travel,2-seat.travel)+smooth(t,end-2,end);
     if(blend>0) {
-      seat.sit=waitForSet(seat.base,seat.i,true);
+      seat.sit=waitForSet(seat.base,seat.i,blend);
       for (const mesh of model.children) mesh.count=0;
       joining=blend;
     }
