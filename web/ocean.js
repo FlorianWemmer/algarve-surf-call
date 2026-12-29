@@ -2698,6 +2698,9 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
   // A sculling neighbour needs less room than a surfer paddling back out.
   // Allow the lead at pickup, a full breaking orbital excursion and
   // the board behind it, including the offset of oblique crests.
+  // A duck dive advances 2.6 m plus the orbital drift cancelled by
+  // correctDrift. Reserve that travel and a board length in either order.
+  const diveRoom=5+Math.min(.72/k,1.4*excursion);
   const pickup=1.7+.3*2*Math.PI/(period*k);
   const returnRoom=Math.max(9,pickup+Math.min(.72/k,1.39*excursion)+3);
   const angle=spot.facing*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
@@ -2710,7 +2713,8 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
       const depth=tide-groundAt(spot,e+s*delta,n+c*delta);
       if (depth<(delta===0 ? depthNeeded : .65)) return;
     }
-    if (bases.some(b=>Math.hypot(b.x-x,b.z+d)<5)) return;
+    if (bases.some(b=>Math.hypot(b.x-x,b.z+d)<5 ||
+        (Math.abs(b.x-x)<3 && Math.abs(b.z+d)<diveRoom))) return;
     if (riding && Math.abs(x+3)<3 && d>=29 && d<29+returnRoom) return;
     if (bases.some(b=>(b.attempt || b.follow) && Math.abs(b.x-x)<3 && d>=-b.z && d+b.z<returnRoom)) return;
     const place={x,z:-d};
@@ -2774,7 +2778,7 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
     const bands=waiting.groups.filter(({face_m:[lo,hi],tide_m:[min,max]})=>
       face>=lo && face<=hi && tide>=min && tide<=max);
     const weight=bands.reduce((sum,b)=>sum+(b.share??1),0);
-    const reach=5+Math.min(.72/k,1.4*excursion);
+    const reach=diveRoom;
     // Try the measured positions first. If the bank lies farther out,
     // retain the alongshore spread and leave room for board movement.
     const samples=96;
@@ -2830,7 +2834,7 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
       if (other.z>b.z && Math.abs(other.x-b.x)<3) {
         // Returning contenders start several metres behind their nominal
         // seat, unlike sculling neighbours whose advance is bounded.
-        const buffer=other.attempt || other.follow ? returnRoom : 5;
+        const buffer=other.attempt || other.follow ? returnRoom : diveRoom;
         room=Math.min(room,Math.max(.35,other.z-b.z-buffer));
       }
     }
