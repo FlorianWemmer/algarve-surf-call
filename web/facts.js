@@ -219,7 +219,7 @@ function surfFacts(D) {
     sets(q, day, id, n) {
       const rh = day.rhythm && day.rhythm[id][n], face = day.h[id][n][0];
       if (!rh || face < .25) return null;
-      return fact("sets", "sets", "Sets", `About every ${Math.round(rh[0])} min`, q.level === "beginner" || face < .6 ? "A set is 2 to 4 bigger waves in a row. Then it is calmer"
+      return fact("sets", "sets", "Sets", `Every ${Math.round(rh[0])} min`, q.level === "beginner" || face < .6 ? "A set is 2 to 4 bigger waves in a row. Then it is calmer"
         : `A set is 2 to 4 waves of ${m1(face)} m in a row. ${rh[4] ? `Between sets: ${m1(rh[4])} m` : "Little in between"}`, null);
     },
     direction(q, day, id, n) {
@@ -242,7 +242,7 @@ function surfFacts(D) {
       if (r[9] >= .35) return make("closeout", "Some waves", beginner ? "These break all at once: stay in the white water near the sand" : "These break all at once: choose waves that break from one side", "care");
       if (feel && feel[3]) return make("closeout", "Possible at low tide", "A wave can then break all at once, with nothing to ride", beginner ? "ok" : "care");
       if (beginner) return make("peel", "Few", "Few waves should break all at once", "ok");
-      return r[9] >= .15 ? make("peel", "The biggest waves", "These can break all at once. The others should give you a ride", "ok") : make("peel", "Few", "Few waves should break all at once, with nothing to ride", "ok");
+      return r[9] >= .15 ? make("peel", "Only the biggest", "These can break all at once. The others should give you a ride", "ok") : make("peel", "Few", "Few waves should break all at once, with nothing to ride", "ok");
     },
     power(q, day, id, n) {
       const feel = day.feel && day.feel[id][n], r = day.h[id][n];
@@ -315,13 +315,39 @@ function surfFacts(D) {
       return fact("waves", "waves-each", "Waves for you", mine < .5 ? "Hardly any" : `About ${each} an hour`, mine < .5 ? "Few waves worth taking" : x ? `Could be ${Math.min(lo, each)} to ${hi}` : "Your share in this crowd", mine >= 6 ? "good" : mine >= 3 ? "ok" : "care");
     },
   };
+  // ---------- the four big answers of an hour ----------
+  // {value, unit, sub, at, good: [from, to]}: at and good are places on a line from 0 to 1. Good is what the model itself counts as good for this person at this beach, never a guess
+  const REACH = {beginner: 1.5, intermediate: 2.5, advanced: 3, expert: 4.5};      // the end of the line for sizes, m
+  const stretch = (n, ok) => { const list = Array.from({length: n + 1}, (_, k) => k / n).filter(ok); return list.length ? [list[0], list[list.length - 1]] : null; };
+  const LEAD = {
+    size(q, day, id, n, all) {
+      const face = day.h[id][n][0], end = REACH[q.level], w = sizeWord(q, id, face), no = all.stop && /^Too big/.test(all.stop.title);
+      return {value: m1(face), unit: "m", sub: face < .25 ? "Flat" : no ? "Too big for you here" : w.side === "right" && q.level !== "beginner" ? cap(size(face)) : cap(w.text), at: Math.min(1, face / end), good: stretch(10 * end, x => x > 0 && sizeWord(q, id, x * end).side === "right")};
+    },
+    wind(q, day, id, n) {
+      const r = day.h[id][n], s = surface(day, id, n), end = 40, now = Math.min(end, force(r)), line = {n: ONSHORE, c: ACROSS, x: OFFSHORE}[r[4]], gusts = gusty(r), kind = WIND[r[4]][1];
+      let calm = stretch(end, x => lerp(x * end, line) > .7)[1] * end;      // up to here the water stays smooth, a little further where cliffs give shelter
+      calm = s > .7 ? Math.max(calm, now + 2) : Math.min(calm, now - 2);
+      const out = q.level === "beginner" && carries(r), words = r[1] < 6 ? (gusts ? "Gusts" : "Hardly any wind") : gusts ? cap(kind) : `${cap(windWord(r[1]))} ${kind}`;
+      return {value: String(r[1]), unit: "km/h", sub: out ? "Blows out to sea" : words + (gusts ? `, gusts of ${r[2]}` : s > .7 ? "" : `, ${texture(s)} waves`), at: now / end, good: calm > 0 ? [0, Math.min(1, calm / end)] : null, turn: (r[3] + 180 - spots[id].facing + 720) % 360};      // turn: where it blows to, with the sea at the top as on the map
+    },
+    tide(q, day, id, n) {
+      const t = tideAt(day, n), when = x => clock((x[0] + 1440) % 1440);
+      return {value: cap(tideWord(t)), sub: t.at ? `${t.at[2] === "low" ? "Lowest" : "Highest"} at ${when(t.at)}` : `${t.up ? "Rising" : "Falling"}${t.next ? ` until ${when(t.next)}` : ""}`, at: t.part, good: spots[id].tide ? stretch(40, x => tideFit(id, x) >= .85) : null};
+    },
+    current(q, day, id, n) {
+      const c = flow(day, id, n);
+      return {value: cap(FORCE[c.force]), sub: !c.force ? "Not much now" : c.force === 3 && c.out ? `Out to sea ${c.out}` : c.side ? `To the ${c.side}` : c.out ? `Out to sea ${c.out}` : "In no fixed place", at: [.1, .37, .63, .9][c.force], good: [0, .5]};
+    },
+    paddle: q => q.level === "beginner" ? {value: "Waist deep", sub: "Ride the white water in", at: null, good: null} : null,
+  };
   const gap = r => r[0] == null && r[1] == null ? "No forecast for this hour" : r[0] == null ? "No wave forecast for this hour" : "No wind forecast for this hour";
 
   function at(day, h, spot, who) {
     const r = day.h[spot] && day.h[spot][h];
     if (!r || !covered(r)) return {ok: false, why: r ? gap(r) : "No forecast for this hour"};
     const q = person(who), out = {ok: true, stop: stop(q, day, spot, h)};
-    for (const key in FACTS) out[key] = FACTS[key](q, day, spot, h);
+    for (const key in FACTS) { out[key] = FACTS[key](q, day, spot, h); if (out[key] && LEAD[key]) out[key].lead = LEAD[key](q, day, spot, h, out); }
     return out;
   }
 
@@ -335,8 +361,8 @@ function surfFacts(D) {
   const middle = N => N[Math.floor(N.length / 2)];              // the same middle hour as session.plan()
   const worst = (N, f) => N.reduce((a, n) => f(n) > f(a) ? n : a, N[0]);
 
-  // The hour the page of the beach opens with, as middle() in app.js: the middle of the session, else noon
-  const opening = (N, win) => { const n = H.indexOf(win && win.from != null ? Math.floor((win.from + win.to) / 2) : 12); return N.includes(n) ? n : middle(N); };
+  // The hour the page of the beach opens with, as in app.js: its best hour (win.open), the middle of the session, else noon
+  const opening = (N, win) => { if (win && N.includes(win.open)) return win.open; const n = H.indexOf(win && win.from != null ? Math.floor((win.from + win.to) / 2) : 12); return N.includes(n) ? n : middle(N); };
 
   // The words of F.at() for that hour. Only a current that gets stronger during the session names its own hour
   function row(day, spot, who, win) {
