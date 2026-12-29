@@ -392,10 +392,8 @@ float jetSplash(float s,float age,float crash){
   float dx=s-1.-.8*max(0.,age-1.);
   return crash*(1.-smoothstep(.12,.81,abs(dx)));
 }
-vec3 jetFace(vec3 base,vec2 cell,vec3 C,vec4 j,out vec4 crest,out float impact){
+vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
   impact=0.;
-  float H;
-  vec3 p=unfolded(base,clock,cell,crest,H);
   if(j.w>0.){
     float w=smoothstep(.0,.25,j.w)*smoothstep(-.45,0.,j.z)*(1.-smoothstep(1.28,1.85,j.z));
     float s=(p.z-C.z)/max(.01,j.x*j.w);
@@ -411,6 +409,11 @@ vec3 jetFace(vec3 base,vec2 cell,vec3 C,vec4 j,out vec4 crest,out float impact){
     crest.y*=1.-.92*w*(1.-smoothstep(1.25,3.5,abs(s)))*(1.-smoothstep(.96,1.64,j.z));
   }
   return p;
+}
+vec3 jetFace(vec3 base,vec2 cell,vec3 C,vec4 j,out vec4 crest,out float impact){
+  float H;
+  vec3 p=unfolded(base,clock,cell,crest,H);
+  return receiverAt(p,C,j,crest,impact);
 }
 vec3 surfaceAt(vec3 base, out vec4 crest) {
   float impact;
@@ -518,7 +521,7 @@ function crestSpray(T,uniforms) {
           gl_Position=projectionMatrix*eye;
           return;
         }
-        float d,age,launch,t;
+        float d,age,launch,t,peak;
         float falloff=1.;
         if(bore){
           // The turbulent roller can keep spilling after the crest leaves
@@ -530,8 +533,9 @@ function crestSpray(T,uniforms) {
           float bank=bankAt(x), time=clock-age, rate=k*incidence.y;
           float phase=phaseAt(x,bank,time);
           float offset=mod(phase+3.14159265,6.2831853)-3.14159265;
+          peak=phase-offset;
           d=bank-offset/rate;
-          d-=(phaseAt(x,d,time)-(phase-offset))/rate;
+          d-=(phaseAt(x,d,time)-peak)/rate;
           // Launch across the moving roller instead of along a single line.
           float cycle=6.2831853/omega;
           float across=fract(position.y+u)-.5;
@@ -549,6 +553,14 @@ function crestSpray(T,uniforms) {
         float H,strength;
         vec3 p=unfolded(vec3(x,0.,-d),clock-age,vec2(0.),c,H);
         if(bore){
+          // The overturning lip can lower the receiving face by over a
+          // metre. Launch each boil from that displaced face at release.
+          if(abs(x)<35. && abs(d-29.)<27. && pitching>0. && face>1.){
+            vec3 C;
+            vec4 j=jetAnchor(x,peak,clock-age,C);
+            float impact;
+            p=receiverAt(p,C,j,c,impact);
+          }
           strength=2.1*falloff*max(c.y,.84*c.z)*smoothstep(.18,1.25,H);
           shade=.83+.17*u;
         } else {
