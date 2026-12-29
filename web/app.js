@@ -258,30 +258,34 @@ function toDay(i) {
 }
 
 // ---------- 1. who is surfing ----------
-function choices(key, title, hint, cls, text) {
-  const p = profile, opts = OPTIONS[key];
-  return `<fieldset><legend>${title} <span data-hint="${key}">${hint}</span></legend><div class="opts ${cls}">${opts.map(v => {
+function choices(key, title, cls, text) {
+  const p = profile;
+  return `<fieldset data-key="${key}"><legend${key === 'level' ? ' class="sr"' : ''}>${title}</legend><div class="opts ${cls}">${OPTIONS[key].map(v => {
     const t = text(v);
-    return `<label class="${key === 'level' && p.level && p.level !== v ? 'off' : ''}"><input type="radio" name="${key}" value="${v}" ${p[key] === v ? 'checked data-on="1"' : ''}>${icon.art(key + '-' + v)}<b>${esc(t.title)}</b><small>${say(t.line)}</small>${t.detail ? `<small>${say(t.detail)}</small>` : ''}</label>`;
+    return `<label><input type="radio" name="${key}" value="${v}" ${p[key] === v ? 'checked data-on="1"' : ''}><span class="pic">${icon.art(key + '-' + v, key === 'level' ? {preserveAspectRatio: 'xMaxYMax slice'} : {})}</span><span class="txt"><b>${esc(t.title)}</b><small>${say(t.line)}</small>${t.detail ? `<small class="soft">${say(t.detail)}</small>` : ''}</span></label>`;
   }).join('')}</div></fieldset>`;
 }
 function drawWho() {
-  $('who').innerHTML = `<header><h1 id="whoTitle">How do you surf?</h1></header>
+  const open = $('who').querySelector('.preferences')?.open || ['stance', 'board', 'paddle'].some(k => profile[k]);      // a turned tablet draws the page again
+  $('who').innerHTML = `<header><h1 id="whoTitle">How do you surf?</h1><p>Not sure? Take the lower level.</p></header>
     <form>
-    ${choices('level', 'Your level', 'Unsure? Choose the lower level.', 'level', F.level)}
-    <details class="preferences"${['stance','board','paddle'].some(k => profile[k]) ? ' open' : ''}><summary>Stance, fitness &amp; board<small id="assumed"></small></summary>
-    <div class="cols">${choices('stance', 'How you stand', 'optional', 'two', F.stance)}${choices('paddle', 'Paddling fitness', 'optional', 'three', F.paddleFitness)}</div>
-    ${choices('board', 'Board', 'optional', 'five', F.board)}</details>
+    ${choices('level', 'Your level', 'level', F.level)}
+    <details class="preferences"${open ? ' open' : ''}><summary><span><b>Stance, fitness and board</b><small id="assumed"></small></span>${icon('chevron-down', 20)}</summary>
+    <div class="cols">${choices('stance', 'How you stand', 'two', F.stance)}${choices('paddle', 'Paddling fitness', 'three', F.paddleFitness)}</div>
+    ${choices('board', 'Board', 'five', F.board)}</details>
     </form>
     <div id="done"><div><div class="now" aria-live="polite"></div><button class="btn main" data-done></button></div></div>`;
   drawDone();
 }
 
+// What we take when somebody leaves a question open, in the words of the summary.
+const TAKEN = {board: {foam: 'a foam board', longboard: 'a longboard', hybrid: 'a hybrid board', fish: 'a fish', shortboard: 'a shortboard'}, paddle: {building: 'arms that get tired after half an hour', normal: 'arms that last an hour or more', strong: 'strong arms'}};
 function drawDone() {
-  // What we take when somebody leaves a question open.
-  const usual = D.people.levels[profile.level];
-  for (const [k, text] of [['paddle', F.paddleFitness], ['board', F.board]]) $('who').querySelector(`[data-hint=${k}]`).textContent = 'optional' + (usual && profile.level !== 'beginner' ? ` · default ${text(usual[k]).title.toLowerCase()}` : '');
-  $('assumed').textContent = usual && profile.level !== 'beginner' && !profile.paddle && !profile.board ? `We assume: ${F.paddleFitness(usual.paddle).line.replace(/^My arms are/, 'arms').replace(/\.$/, '').toLowerCase()}, ${F.board(usual.board).title.toLowerCase()} board` : '';
+  const p = profile, usual = D.people.levels[p.level], open = usual ? ['board', 'paddle'].filter(k => !p[k]) : [];
+  const mine = [p.stance && F.stance(p.stance).title, p.board && F.board(p.board).title, {building: 'Little', normal: 'Normal', strong: 'Good'}[p.paddle]?.concat(' paddling fitness')].filter(Boolean).map((x, i) => i ? x.toLowerCase() : x).join(', ');
+  $('assumed').textContent = [mine && mine + '.', open.length ? `We assume ${open.map(k => TAKEN[k][usual[k]]).join(' and ')}.` : !usual && 'Optional. Makes the forecast fit you better.'].filter(Boolean).join(' ');
+  // The answer we take stands marked among the choices until you make one.
+  for (const input of $('who').querySelectorAll('.preferences input')) input.parentNode.classList.toggle('usual', open.includes(input.name) && usual[input.name] === input.value);
   const ready = !!profile.level, btn = $('who').querySelector('[data-done]'), now = $('who').querySelector('.now');
   btn.setAttribute('aria-disabled', !ready);                     // stays tappable, to show what is missing
   btn.textContent = 'My forecast';
@@ -291,13 +295,9 @@ function drawDone() {
     : `<p><b>No good beach</b><br><span class="small soft">${when}</span></p>`;
 }
 $('who').onchange = e => {
-
-  const box = e.target.closest('.opts');
   profile[e.target.name] = e.target.value;
   profileChanged(); drawDone();
-  if (e.target.name !== 'level') return;
-  // Keep the selected level in place when the others fold on a phone.
-  hold(() => { box.classList.remove('ask'); for (const l of box.children) l.classList.toggle('off', !l.control.checked); }, () => e.target.parentNode);
+  e.target.closest('.opts').classList.remove('ask');
 };
 
 $('who').onsubmit = e => e.preventDefault();
@@ -370,23 +370,27 @@ function whyNot(r) {
   if (over(day(), r.until)) return 'The good hours are over';
   if (peakless(r.spot)) return 'No wave for your level';
   const why = F.verdict(day(), r.spot, p, r, r.score).why, size = why.match(/^Too (big|small|flat)\b.*?([\d.]+ m)/i);
-  return size ? `Too ${size[1]}, ${size[2]}` : why.split(/[:.]( |$)/)[0].replace(' for you', '').replace('Not a beach for', 'Not for');
+  return size ? `Too ${size[1]}, ${size[2]}` : /^The current is (dangerous|too strong)/.test(why) ? (why.includes('dangerous') ? 'Dangerous current' : 'Current too strong') : why.split(/[:.]( |$)/)[0].replace(' for you', '').replace('Not a beach for', 'Not for');
 }
 const strip = id => { const now = clockNow(S.day) ?? -1; return `<span class="strip" aria-hidden="true">${day().light.map(h => `<i class="t${h + 1 <= now ? 0 : tier(fit(id, D.hours.indexOf(h)) ?? 0)}"></i>`).join('')}</span>`; };
+// The day of one beach on the time axis of the table head: colour is the score of the hour, tall is the best time.
+const dayStrip = r => { const now = clockNow(S.day) ?? -1; return `<span class="strip" aria-hidden="true">${day().light.map(h => { const x = fit(r.spot, D.hours.indexOf(h)); return `<i class="t${tier(x ?? 0)}${h >= r.from && h < r.to ? ' on' : ''}${h + 1 <= now ? ' past' : ''}" title="${p2(h)}:00${x == null ? '' : ', ' + x.toFixed(1)}"></i>`; }).join('')}</span>`; };
 function drawList() {
-  const d = day(), picks = good(), rest = ranking().filter(r => !picks.includes(r));
-  const list = picks.slice(1);
-  const cell = f => f ? `<span>${icon(f.icon, 18)}${esc(f.text.split(',')[0])}</span>` : '<span class="none" aria-hidden="true">–</span>';
+  const d = day(), picks = good(), rest = ranking().filter(r => !picks.includes(r)), list = picks.slice(1), early = d.conf === 'low';
+  const cell = (cls, f) => `<span class="${cls}">${f ? say(f.text.split(',')[0]) : '<span aria-hidden="true">–</span>'}</span>`;
+  const danger = text => `<span class="flag">${icon('current', 16)}${esc(text)}</span>`;
   const row = r => {
-    const s = spots[r.spot], f = F.row(d, r.spot, profile, r);
-    const flag = f.current?.tone === 'danger' ? `<span class="flag">${icon('current', 16)}${esc(f.current.text)}</span>` : '';      // only what is dangerous for this surfer
-    return `<li><a class="row" href="${address(r.spot)}">${score(r.score, d.conf === 'low' ? 'early' : '')}
-      <span class="nm nmw">${esc(s.name)}</span><span class="win">${span(r.from, r.until)}</span>
-      <span class="meta"><span class="plain">${cell(f.size)}</span><span class="opt">${cell(f.wind)}</span><span class="opt">${cell(f.direction)}</span>${cell(f.crowd)}${flag}</span>${strip(r.spot)}</a></li>`;
+    const f = F.row(d, r.spot, profile, r), size = early && f.size.range ? {text: f.size.range} : f.size;      // days ahead the size is a range
+    return `<li><a class="row" href="${address(r.spot)}">${score(r.score, early ? 'early' : '')}
+      <span class="line"><span class="nm">${esc(spots[r.spot].name)}</span>${cell('size', size)}</span>
+      <span class="line"><span class="win">${span(r.from, r.until)}</span>${dayStrip(r)}${cell('wind', f.wind)}${cell('way', f.direction)}${cell('crowd', f.crowd)}${f.current?.tone === 'danger' ? danger(f.current.text) : ''}</span></a></li>`;      // only what is dangerous for this surfer
   };
-  $('ranking').innerHTML = `<header>${list.length ? '<h2>Other beaches</h2>' : ''}<button class="link map" data-coast>${icon('map', 20)}Map</button></header>
-    <div class="body">${list.length ? `<div class="rows"><div class="row heads" aria-hidden="true"><span>Score</span><span>Beach</span><span>Best time</span><span class="byhour">By hour</span><span>Waves</span><span>Wind</span><span>Left or right</span><span>Crowd</span></div><ul>${list.map(row).join('')}</ul></div>` : ''}
-    ${rest.length ? `<div class="rows">${picks.length ? `<button class="link more" data-rest aria-expanded="${S.rest}">${S.rest ? 'Show fewer' : `Show ${rest.length} more`} ${rest.length === 1 && !S.rest ? 'beach' : 'beaches'}${icon('chevron-down', 18)}</button>` : ''}<ul ${S.rest || !picks.length ? '' : 'hidden'}>${rest.map(r => `<li><a class="row not" href="${address(r.spot)}">${score(r.from == null ? null : r.score ?? 0)}<span class="nm">${esc(spots[r.spot].name)}</span><span class="soft small">${esc(whyNot(r))}</span></a></li>`).join('')}</ul></div>` : ''}</div>`;
+  const not = r => { const why = whyNot(r); return `<li><a class="row not" href="${address(r.spot)}">${score(r.from == null ? null : r.score ?? 0)}<span class="nm">${esc(spots[r.spot].name)}</span>${why === 'Dangerous current' ? danger(why) : `<span class="because">${say(why)}</span>`}</a></li>`; };
+  const head = `<div class="row heads" aria-hidden="true"><span>Score</span><span class="nm">Beach</span><span class="size">Waves</span><span class="win">Best time</span><span class="strip">${d.light.map(h => `<i>${p2(h)}</i>`).join('')}</span><span class="wind">Wind</span><span class="way">Left or right</span><span class="crowd">Crowd</span></div>`;
+  $('ranking').innerHTML = `<header><h2>${picks.length ? 'Other beaches' : 'All beaches'}</h2><button class="btn map" data-coast>${icon('map', 20)}Map</button></header>
+    <div class="rows${early ? ' unsure' : ''}${d.crowd ? '' : ' far'}" style="--n:${d.light.length}">${list.length ? `${head}<ul>${list.map(row).join('')}</ul>` : ''}
+    ${rest.length && picks.length ? `<button class="more" data-rest aria-expanded="${S.rest}">${S.rest ? 'Show fewer' : `Show ${rest.length} more`} ${rest.length === 1 && !S.rest ? 'beach' : 'beaches'}${icon('chevron-down', 20)}</button>` : ''}
+    ${rest.length ? `<ul class="rest" ${S.rest || !picks.length ? '' : 'hidden'}>${rest.map(not).join('')}</ul>` : ''}</div>`;
 }
 $('ranking').onclick = e => {
   const b = e.target.closest('button');
@@ -676,18 +680,29 @@ function sighting(o) {
   return `<li class="obs"><span><b>${S.view === 'log' ? esc(spots[o.spot].name) + ', ' : ''}${dayName(o.date, {weekday: 'short', day: 'numeric', month: 'short'})}, ${esc(o.from)}</b> <span class="soft">${how}${o.by && o.source !== 'cam' ? ' by&nbsp;' + esc(o.by) : ''}${Object.entries(o.ratings || {}).map(([l, n]) => `, ${n} of 5 stars for ${l === 'advanced' ? 'advanced surfers' : l + 's'}`).join('')}</span></span>
     ${text ? `<p>${say(text)}</p>` : ''}${o.face_m == null ? '' : `<div class="cmp"><span>Seen</span><i style="width:${Math.min(100, o.face_m / top * 100)}%"></i><span>${o.face_m < .25 ? 'flat' : metres(o.face_m)}</span>${o.said == null ? '' : `<span>Forecast</span><i class="f" style="width:${Math.min(100, o.said / top * 100)}%"></i><span>${metres(o.said)}</span>`}</div>`}</li>`;
 }
+const FEW = 8;      // reports shown at once
 function drawLog() {
-  const L = [...D.diary].reverse(), q = D.score;
-  $('log').innerHTML = `<a class="back" href="#/">${icon('chevron-left', 20)}Forecast</a><h1>Forecast accuracy</h1>
-    <p class="why">${!L.length ? 'No reports yet.' : q.blind ? `People checked ${q.blind} of our forecasts at the beach. On average the wave size was wrong by ${q.blind_miss} m.` : q.checks ? `People reported the wave size ${q.checks} times. On average our forecast was wrong by ${q.miss} m. We made this comparison afterwards, so real forecasts can be less good.` : `${L.length} reports so far.`}
-    ${q.cam_sized ? `On webcams we looked ${q.cam_sized} times: wrong by ${q.cam_miss} m on average. Some readers knew our forecast, so this looks better than it is.` : ''} Every report helps to correct the forecast for its beach and the ones nearby.</p>
-    ${L.length ? `<section class="panel"><ul>${L.map(sighting).join('')}</ul></section>` : ''}`;
+  const L = [...D.diary].reverse(), q = D.score, few = !S.all && L.length > FEW + 2;
+  const line = (who, n, what, miss) => n ? `<div><dt>${who}<small>${n} ${n === 1 ? what : what + 's'}</small></dt><dd>${metres(miss)} <span>off</span></dd></div>` : '';
+  const people = q.blind ? line('At the beach', q.blind, 'check', q.blind_miss) : line('At the beach', q.checks, 'report', q.miss), cams = line('On webcams', q.cam_sized, 'look', q.cam_miss);
+  $('log').innerHTML = `<header><a class="back" href="#/">${icon('chevron-left', 20)}Forecast</a><h1>Forecast accuracy</h1></header>
+    <div class="cols"><section class="miss">${people || cams ? `<h2>How far off the wave size was</h2><dl>${people}${cams}</dl>
+      <p>On average. ${[!q.blind && people && 'We compared the reports with the forecast afterwards', cams && 'some webcam readers knew our forecast'].filter(Boolean).join(', and ').replace(/^s/, 'S')}${!q.blind || cams ? ', so real forecasts can be less good.' : ''}</p>` : `<h2>${L.length || 'No'} reports so far</h2>`}
+      <p>Every report corrects the forecast for its beach and the ones nearby.</p></section>
+    ${L.length ? `<section><h2>Reports</h2><ul>${(few ? L.slice(0, FEW) : L).map(sighting).join('')}</ul>${few ? `<button class="more" data-all>Show all ${L.length} reports${icon('chevron-down', 20)}</button>` : ''}</section>` : ''}</div>`;
 }
+$('log').onclick = e => {
+  if (!e.target.closest('[data-all]')) return;
+  S.all = true; drawLog();
+  const next = $('log').querySelectorAll('.obs')[FEW]; next.tabIndex = -1; next.focus({preventScroll: true});
+};
 function drawFoot() {
   const b = new Date(D.fetched || D.built), old = (new Date(localNow()) - b) / 36e5;
-  $('foot').innerHTML = `<p>Forecast from ${b.toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}${old > 20 ? '. <b>Older than a day: ask for an update.</b>' : '.'}${D.stale ? ` <b>Not updated this time: ${esc(Object.keys(D.stale).join(', '))}.</b>` : ''} <a class="nb" href="#/log">Forecast accuracy</a></p>
-  ${day()?.warnings == null && S.view !== 'who' ? '<p>Official sea warnings not loaded: <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a></p>' : ''}<p>A hobby forecast, not safety advice. Watch the sea before you go in, never go alone, and don’t stand or sit under the cliffs. No lifeguards in winter. Emergency <a href="tel:112">112</a>.</p>
-  <details><summary>Sources and licences</summary><p>Waves and wind: Météo-France, DWD, ECMWF and NOAA via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), recalculated for each beach. Satellite view contains modified Copernicus Sentinel data 2025, and paddle-out lines and sandbanks modified Copernicus Sentinel data 2022–2026. Local land imagery cropped, resampled, masked, compressed and shaded from <a href="https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d">Ortofotos 2025</a>. Fonte: Direção-Geral do Território (DGT), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Beach terrain adapted from 2011 DGT and APA coastal LiDAR via IHPT and EMODnet (590_HR_Lidar_Sul and Algarve) and EMODnet DTM 2024, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Gaps include Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the EU and ESA. Not for navigation. Regional terrain via <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a>, produced using Copernicus data and information funded by the European Union (EU-DEM). Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p></details>`;
+  $('foot').innerHTML = `<div><p>Forecast from ${b.toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}${old > 20 ? '. <b>Older than a day: ask for an update.</b>' : ''}${D.stale ? `. <b>Not updated this time: ${esc(Object.keys(D.stale).join(', '))}.</b>` : ''}</p>
+  ${day()?.warnings == null && S.view !== 'who' ? '<p>Official sea warnings not loaded: <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a></p>' : ''}</div>
+  <p>A hobby forecast, not safety advice. Watch the sea before you go in, never go alone, and don’t stand or sit under the cliffs. No lifeguards in winter. Emergency <a href="tel:112">112</a>.</p>
+  <a class="to" href="#/log">Forecast accuracy</a>
+  <details><summary>Sources and licences${icon('chevron-down', 16)}</summary><p>Waves and wind: Météo-France, DWD, ECMWF and NOAA via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), recalculated for each beach. Satellite view contains modified Copernicus Sentinel data 2025, and paddle-out lines and sandbanks modified Copernicus Sentinel data 2022–2026. Local land imagery cropped, resampled, masked, compressed and shaded from <a href="https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d">Ortofotos 2025</a>. Fonte: Direção-Geral do Território (DGT), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Beach terrain adapted from 2011 DGT and APA coastal LiDAR via IHPT and EMODnet (590_HR_Lidar_Sul and Algarve) and EMODnet DTM 2024, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Gaps include Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the EU and ESA. Not for navigation. Regional terrain via <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a>, produced using Copernicus data and information funded by the European Union (EU-DEM). Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p></details>`;
 }
 
 // ---------- 4. the 3D scene: behind the call on the start page and on every beach, or full screen ----------
