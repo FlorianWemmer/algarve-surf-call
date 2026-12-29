@@ -1591,6 +1591,8 @@ function makeRider(T,scene,sea) {
     geometry.setAttribute('stance',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
     geometry.setAttribute('duck',new T.InstancedBufferAttribute(new Float32Array(capacity*3),3));
     const mesh = new T.InstancedMesh(geometry,material,capacity);
+    // Compile with the instanceColor attribute before the first pose.
+    mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3);
     mesh.count = 0;
     mesh.frustumCulled = false;
     model.add(mesh);
@@ -2320,6 +2322,9 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
 
 function oceanScene(T, canvas) {
   const renderer = new T.WebGLRenderer({canvas, powerPreference:'low-power', alpha:false});
+  // Custom shaders already emit display RGB. Match the render targets'
+  // program key so shadows and mirrors reuse the same shaders on screen.
+  renderer.outputColorSpace=T.LinearSRGBColorSpace;
   const scene = new T.Scene(), waterGroup = new T.Group(), camera = new T.PerspectiveCamera(38, 1, .2, 500000);
   const texels = new Uint8Array(256*256*4);
   for (let i=0; i<texels.length; i++) texels[i] = Math.random()*256;
@@ -2937,6 +2942,7 @@ function oceanScene(T, canvas) {
     mirroredTime=-Infinity; // A paused hour or level change also moves the riders.
     const fresh=beach?.spot!==spot;
     if (fresh) {
+      const first=!coast;
       if (coast) {
         reflected.remove(coast);
         coast.traverse(o=>{o.geometry.dispose();o.material.dispose()});
@@ -2964,6 +2970,9 @@ function oceanScene(T, canvas) {
       },undefined,()=>map.dispose());
       selected.material.addEventListener('dispose',()=>map.dispose());
       reflected.add(coast);
+      // Link the beach programs together while flying in. No extra
+      // draws, and no compilation for overview-only visits.
+      if (first) renderer.compile(waterGroup,camera,scene);
     }
     const period = h[5] || 8;
     uniforms.tide.value = day().sea[S.hour];
