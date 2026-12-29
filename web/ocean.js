@@ -603,7 +603,9 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd) {
     }
   }
   const near=spot.id==='arrifana' ? [[-16,35],[-9,38],[-24,41],[-32,34]] : [[-4,39],[4,37],[2,46],[-6,47]];
-  for (const [x,d] of [...near,[12,45],[19,37],[-19,48],[-26,39],[27,44],[9,34],[-33,42],[34,47],[-5,54],[4,53],[15,54],[-17,55]]) {
+  // Keep a returning paddler clear of the rider's left shoulder.
+  if (riding && count>1 && spot.id!=='tonel') add(9,29,1);
+  for (const [x,d] of [...near,[12,45],[19,37],[-19,48],[-26,39],[27,44],[-33,42],[34,47],[-5,54],[4,53],[15,54],[-17,55]]) {
     if (bases.length>=count) break;
     add(x,d);
   }
@@ -631,7 +633,7 @@ function makeRider(T,scene,sea) {
         vec3 bow = surfaceAt(origin+.75*dir,unused);
         vec3 tail = surfaceAt(origin-.75*dir,unused);
         vec3 centre = surfaceAt(origin,unused);
-        centre.y = mix(centre.y,-.82,duck.x);
+        centre.y = mix(centre.y,-.55,duck.x);
         vec3 forward = normalize(mix(normalize(bow-tail),dir,duck.x)+vec3(0.,duck.y,0.));
         vec3 right = normalize(cross(vec3(0.,1.,0.),forward));
         vec3 up = cross(forward,right);
@@ -661,7 +663,7 @@ function makeRider(T,scene,sea) {
     model.add(mesh);
     return mesh;
   }
-  const rounded = batch(new T.SphereGeometry(1,10,7),60+8*maxWaiting);
+  const rounded = batch(new T.SphereGeometry(1,10,7),60+13*maxWaiting);
   // Shared tapered section, from wrist to upper arm or ankle to calf.
   const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
   const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),9*(maxWaiting+1));
@@ -740,42 +742,67 @@ function makeRider(T,scene,sea) {
     const peak=tau*Math.round(phase/tau);
     const elapsed=(phase-peak)/omega;
     const bank=sea.halfWidth.value ? 29 : 29+(1-sea.closing.value)*(6*Math.sin(.093*x)+3*Math.sin(.21*x));
-    const loss=.27+.73*smooth((d-bank)/Math.max(1,.21*sea.excursion.value),-16,0);
+    const db=(d-bank)/Math.max(1,.21*sea.excursion.value);
+    const loss=.27+.73*smooth(db,-16,0);
     const height=loss*waveHeight(x,clock-2-elapsed+along/sea.groupSpeed.value,peak);
-    // Short periods leave less time to reset between crests.
+    // Evaluate the section once at crest arrival. A surfer outside the
+    // breaking zone rides over the swell instead of diving through it.
+    const breaking=smooth(db,-12,0)*(1-smooth(db,0,7));
+    const section=smooth(.68*Math.sin(.19*x+.071*d)+.45*Math.sin(.65*x+(clock-elapsed)*.45)
+      +.7*Math.cos(.071*x-.19*peak)+.39*Math.sin(.038*x+.13*d),-.5,.75);
+    const dives=height>=1.05 && breaking*lerp(section,1,sea.closing.value)>.22;
     const dt=elapsed/Math.min(1,tau/omega/6);
-    const prone=smooth(height,.5,.95)*smooth(dt,-2.9,-1.45)*(1-smooth(dt,1.5,2.9));
-    const grip=prone*smooth(dt,-1.2,-.78)*(1-smooth(dt,.66,1.18));
-    const duck=smooth(height,.8,1.25)*smooth(dt,-.8,-.16)*(1-smooth(dt,.16,.98));
-    const pitch=.42*grip*(smooth(dt,-.5,.05)+smooth(dt,.05,.55)-1);
-    // Paddle into the set, then drift back to the waiting position.
-    const advance=prone*1.3*smooth(dt,-2.6,-.45)*(1-smooth(dt,-.35,2.5));
+    const active=dives ? 1 : .65*smooth(height,.6,1.4)*smooth(Math.cos(.67*peak+seed),.12,.85);
+    const prone=active*smooth(dt,-2.9,-1.45)*(1-smooth(dt,1.55,2.9));
+    const grip=dives ? smooth(dt,-1.35,-.93)*(1-smooth(dt,.78,1.28)) : 0;
+    const press=grip*smooth(dt,-1.08,-.64)*(1-smooth(dt,-.52,-.04));
+    const kick=grip*smooth(dt,-.97,-.49)*(1-smooth(dt,-.33,.26));
+    const duck=grip*smooth(dt,-.78,-.04)*(1-smooth(dt,.06,.97));
+    const pitch=-.61*press+.48*grip*smooth(dt,-.12,.37)*(1-smooth(dt,.48,.99));
+    const span=Math.min(6,.49*tau/omega);
+    const track=dives ? smooth(elapsed,-span,-.95)*(1-smooth(elapsed,.95,span)) : 0;
+    const advance=dives ? track*2.6*smooth(dt,-1.65,1.65) : prone*.9*smooth(dt,-2.4,-.3);
     const yaw=Math.PI+lerp(.44*Math.cos(seed)+.15*Math.sin(.58*clock+seed),seaYaw,prone);
-    anchor.set(base.x+advance*Math.sin(yaw),0,base.z+advance*Math.cos(yaw));
+    anchor.set(base.x-advance*Math.sin(seaYaw),0,base.z-advance*Math.cos(seaYaw));
+    if (track>0) {
+      // Invert the horizontal wave displacement so the board keeps
+      // moving seaward under the crest instead of drifting back with it.
+      const travel=Math.min(.72/sea.k.value,sea.excursion.value*height/sea.face.value*(1+.39*breaking));
+      const along=direction.x*anchor.x+direction.y*(-anchor.z-29);
+      const phase=sea.k.value*along+omega*(clock-2)+offset(anchor.x,-anchor.z);
+      let drift=0;
+      for (let j=0;j<5;j++) drift=travel*direction.y*Math.sin(phase+sea.k.value*direction.y*drift);
+      anchor.z-=track*drift;
+    }
     dive.set(duck,pitch);
     angles.set(yaw,.035*Math.sin(clock*3.9+seed)*(1-grip));
-    const hip=point(0,.15,-.1-.13*prone);
-    const collar=point(0,.67-.31*prone+.15*grip-.2*duck,.06+.31*prone);
+    const hip=point(0,.185+.29*press+.08*kick,-.1-.13*prone+.11*press);
+    const collar=point(0,.67-.31*prone+.31*press-.11*duck,.06+.31*prone+.09*press);
     part(point(0,.02,0),1,1,1,boards[i%boards.length],board);
     part(hip,.17,.12,.13);
     limb(collar,hip,.18);
     part(collar,.082,.085,.08,skin);
     const head=collar.clone().add(point(0,.13-.04*duck,.04+.06*prone));
     part(head,.094,.121,.106,skin);
+    part(head.clone().add(point(0,-.004,.096)),.021,.026,.018,skin);
     part(head.clone().add(point(0,.06,-.02)),.1,.088,.112);
     for (const side of [-1,1]) {
       const socket=hip.clone().add(point(.095*side,0,0));
-      const ankle=point((.31-.2*prone+.13*Math.sin(Math.PI*prone))*side,-.42+.57*prone,.12-1.16*prone);
-      if (side===1) ankle.lerp(point(.07,.1,-.8),grip);
-      const bend=.8-1.4*prone-(side===1 ? .75*grip : 0);
+      const ankle=point((.31-.2*prone+.13*Math.sin(Math.PI*prone))*side,-.36+.52*prone,.28-1.32*prone);
+      if (side===1) ankle.lerp(point(.07,.148,-.8),grip);
+      else ankle.add(point(-.05*kick,.54*kick,.22*kick));
+      const bend=.55-1.15*prone-(side===1 ? .75*grip : 0);
       const knee=joint(socket,ankle,point(1.2*side,-bend,bend),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
       limb(socket,knee,.087);
       limb(knee,ankle,.061);
+      part(knee,.064,.07,.068);
+      bone.rotation.x=1.1*(1-prone);
+      part(ankle,.044,.037,.115,skin);
       const shoulder=collar.clone().add(point(.15*side,-.1,0));
       const stroke=clock*(4.3+.21*Math.sin(seed))+seed+side*Math.PI/2;
       const hand=point(.19*side,.10,.29);
       hand.lerp(shoulder.clone().add(point(.2*side,-.21-.32*Math.sin(stroke),.55*Math.cos(stroke))),prone);
-      hand.lerp(point(.24*side,.09,.38),grip);
+      hand.lerp(point(.23*side,.056,.33),grip);
       const elbow=joint(shoulder,hand,point(0,.8,-.4),.33,point(side,0,0));
       part(shoulder,.085,.092,.081);
       limb(shoulder,elbow,.059);
