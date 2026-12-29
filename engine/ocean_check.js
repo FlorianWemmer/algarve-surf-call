@@ -96,6 +96,16 @@ assert.equal(spread.length,local.length);
 assert.deepEqual(spread.slice(0,5),local.slice(0,5));
 assert.ok(spread.some(b=>b.x>70));
 assert.deepEqual(seats(13),local);
+// If the measured group lies inside the breaking contour, retain its
+// alongshore spread without placing boards on the shallow side.
+survey.waiting.test.groups[0].north_m=-40;
+const offshore=seats(11);
+assert.equal(offshore.length,local.length);
+assert.deepEqual(offshore.slice(0,5),local.slice(0,5));
+assert.ok(offshore.slice(5).every(b=>b.x>70 && b.z<-29));
+survey.waiting.test.north_limit_m=0;
+assert.deepEqual(seats(11),local);
+
 // Over a deepening shelf phase still increases, but distant crests
 // spread out. Beyond the survey continue with the last measured depth.
 function vector() {

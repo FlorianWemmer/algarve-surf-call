@@ -1813,14 +1813,25 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
       face>=lo && face<=hi && tide>=min && tide<=max);
     const weight=bands.reduce((sum,b)=>sum+(b.share??1),0);
     const reach=5+Math.min(.72/k,1.4*excursion);
-    for (let j=0;j<96 && bands.length && bases.length<count;j++) {
+    // Try the measured positions first. If the bank lies farther out,
+    // retain the alongshore spread and leave room for board movement.
+    const samples=96;
+    for (let sample=0;sample<2*samples && bands.length && bases.length<count;sample++) {
+      const j=sample%samples;
       // Stable spread across the measured sections, no inferred Amado shares.
       let t=((.5+.618034*j)%1)*weight;
       const {east_m:e,north_m:n,spread_m:[sx,sy]}=bands.find(b=>(t-=b.share??1)<=0);
       const a=j*1.684, radius=1.8*Math.sqrt((.5+.414214*j)%1);
-      const east=e+radius*sx*Math.cos(a), north=n+radius*sy*Math.sin(a);
+      let east=e+radius*sx*Math.cos(a), north=n+radius*sy*Math.sin(a);
       const x=c*east-s*north, q=s*east+c*north;
-      const d=29+q-offset-bendAt(arc,width,x);
+      let d=29+q-offset-bendAt(arc,width,x);
+      if (sample>=samples) {
+        if (d>=29) continue;
+        const step=29+reach-d;
+        east+=step*s;
+        north+=step*c;
+        d+=step;
+      }
       if (d<29 || Math.abs(x)>395 || north>waiting.north_limit_m) continue;
       if (rocks.some(([u,v,r])=>Math.hypot(east-u,north-v)<r+reach)) continue;
       if ([-reach,reach].some(dx=>[-reach,reach].some(dz=>
