@@ -288,6 +288,17 @@ def sessions():
     day["paddle"] = {"bay": dict(route, h=16, current="weak")}
     check("a legacy afternoon route cannot override the morning current", notes() == ("Dangerous current",))
 
+    def warning(hold, *words, level="expert", trend=""):
+        p = dict(warning=0, thunder=0, trend=trend, paddle={"hold": hold}, alone=False, fog=False, dirty=False, glare=0)
+        rows = [(h, {"face": 1, "wind": 5, "current": {"word": word}}) for h, word in enumerate(words, 8)]
+        return " ".join(session.watch({"current": 2}, level, p, rows, datetime(2026, 12, 29, 10))[:2])
+    check("current and advice share one of the two visible warnings", "Strong current. Pick a mark" in warning(.5, "strong", trend="building"))
+    check("beginners see the dangerous current without paddle advice", warning(.5, "dangerous", level="beginner") == "Dangerous current.")
+    check("a dangerous rip can coincide with little alongshore drift", warning(.1, "dangerous", "dangerous").startswith("Dangerous current."))
+    check("a worsening current names its hour", warning(.5, "strong", "dangerous").startswith("Dangerous current at 09:00."))
+    check("strong rips are reported even with little drift", warning(.1, "strong", "strong").startswith("Strong current."))
+    check("paddling effort cannot upgrade a moderate current", "Strong current" not in warning(.5, "noticeable"))
+
     log = [{"date": "2026-12-28", "from": "20:30", "to": "24:00", "surfed": True}]
     check("a session ending at midnight counts on its diary day", session.load(log, date(2026, 12, 29)) == {"days": 1, "hours": 3.5})
     S = {s["id"]: s for s in SPOTS}

@@ -360,12 +360,23 @@ def watch(spot, level, p, rows, end):
         say.append("New long swell arrives: watch 15 minutes, its sets are rare and much bigger.")
     if p["trend"] == "building":
         say.append("Swell builds during the session.")
-    if level != "beginner" and p["paddle"]["hold"] >= .45:
-        say.append("Strong current: pick a mark on land, and get out if you can't hold it.")
+    # Paddle effort measures holding position along the beach. The
+    # current estimate also includes rips through channels and at the ends.
+    words = [r.get("current", {}).get("word") for _, r in rows]
+    hazard = next((word for word in ("dangerous", "strong") if word in words), None)
+    current = ""
+    if hazard:
+        when = "" if all(w == hazard for w in words) else f" at {rows[words.index(hazard)][0]:02d}:00"
+        current = f"{hazard.capitalize()} current{when}."
+    if hazard != "dangerous":
+        if level == "beginner" and spot.get("current", 1) >= 2:
+            current = (current or "Current.") + " Stay where you can stand."
+        if level != "beginner" and p["paddle"]["hold"] >= .45:
+            current = (current or "Current along the beach.") + " Pick a mark on land, and get out if you can't hold it."
+    if current:
+        say.append(current)
     if level == "beginner" and max(r["wind"] for _, r in rows) >= 25 and rows[len(rows) // 2][1]["sector"] == "offshore":
         say.append("Strong wind off the land: it pushes learners out to sea, stay where you can stand.")
-    if level == "beginner" and spot.get("current", 1) >= 2:
-        say.append("Current: stay where you can stand.")
     if p["alone"]:
         say.append("Probably nobody else there: not alone.")
     if end > dark:
@@ -399,7 +410,7 @@ def lines(name, a, until, drive, base, score, face, near, text, p, crowd, odds, 
     two = timing + (f" Fine with sets of {works[0]:.1f} to {works[1]:.1f} m" if works else "") + ((", otherwise " if works else " Otherwise ") + other if other else "") + "." * bool(works or other)
     if e["minutes"]:
         dives = "hardly any duck dives" if e["dives"] < 2 else f"about {e['dives']} duck dives"
-        three = f"{e['word'].capitalize()} paddling: {max(1, round(e['minutes']))} min out, {dives}" + (", current all the time." if e["hold"] >= .45 else ", some current." if e["hold"] >= .3 else ".")
+        three = f"{e['word'].capitalize()} paddling: {max(1, round(e['minutes']))} min out, {dives}."
     else:
         three = "White water, where you can stand."
     if crowd:

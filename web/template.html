@@ -791,16 +791,19 @@ function drawSpot() {
   $('panelConditions').innerHTML = readings;
   drawTide();
   const rhythm = d.rhythm?.[s.id]?.[S.hour];
-  let watch = b && D.hours[S.hour]>=b[0] && D.hours[S.hour]<b[1] && plan?.watch?.slice(0,2).join(' ');
+  const inSession = b && D.hours[S.hour]>=b[0] && D.hours[S.hour]<b[1];
   const paddle = d.paddle?.[S.level]?.[s.id];
   const valid = covered(h);
   const change = d.sizeChange?.[s.id] ?? 0;
   const flow = valid && d.current?.[s.id]?.[S.hour];
   const atRoute = valid && paddle?.h===D.hours[S.hour];
   const current = atRoute && paddle.current || (flow?.[2]>=2 && (flow[2]===3 ? 'Dangerous current' : 'Strong current'));
-  if (watch && flow?.[2]>=2) {
-    watch=watch.replace(/Strong current: ([a-z])/,(_,letter)=>letter.toUpperCase());
-  }
+  // Keep a warning about a worse hour. Remove only the severity
+  // already visible for this hour, before taking two messages.
+  const watch = inSession && plan?.watch?.map(note=>note.replace(
+    /^(Dangerous|Strong) current(?: at \d\d:00)?\.\s*/,
+    (match,label)=>flow?.[2]===(label==='Dangerous' ? 3 : 2) ? '' : match
+  )).filter(Boolean).slice(0,2).join(' ');
   const context = atRoute && flow?.[2]!==3 && (S.level==='beginner' ? paddle.beginner : !paddle.ok || paddle.levels?.includes(S.level) ? paddle.text : '');
   const hazards = S.level!=='beginner' && paddle?.warn || [];
   $('spot').innerHTML = `<h2${S.overview?'':' class="localHeading"'}>${esc(s.name)} · ${hour}</h2>
