@@ -196,6 +196,20 @@ def facts():
 def diary():
     known = {s["id"]: s for s in SPOTS}
     shape = {"spot": "tonel", "date": "2026-12-28", "from": "12:00", "to": "13:00", "shape": "closing"}
+    with patch.object(sys, "path", [str(model.ROOT), *sys.path]), patch.object(trip, "now", return_value=datetime(2026, 12, 29)):
+        import surf
+
+        def accepts(fields):
+            try:
+                surf.clean(dict(shape, **fields), known)
+            except SystemExit:
+                return False
+            return True
+
+        for value in (True, False, 0, 1, 3.5, 5, 6):
+            expected = type(value) is not bool and 1 <= value <= 5
+            check(f"star input {value} has the same rules in both diary formats",
+                  accepts({"ratings": {"advanced": value}}) == accepts({"level": "advanced", "stars": value}) == expected)
     sized = {"times": ["2026-12-29T12:00"], "hours": {"tonel": [{"face": 2, "tide": .5}]}}
     check("an unmatched shape leaves the guide limit alone", not learn.limits([shape], sized, known))
     current = dict(shape, date="2026-12-29")

@@ -104,14 +104,19 @@ def clean(o, known):
         raise SystemExit(f"Not saved. {who}: shape is one of: {', '.join(learn.SHAPES)}.")
     if o.get("source") not in (None, "cam", "video"):
         raise SystemExit(f"Not saved. {who}: source is \"cam\" for a webcam, \"video\" for sizes measured on a video; leave it out for what you saw yourself.")
-    if not isinstance(o.get("ratings") or {}, dict) or (o.get("stars") and not o.get("level") and not o.get("ratings")):
+    if (o.get("ratings") is not None and not isinstance(o["ratings"], dict)) or (
+            o.get("stars") is not None and not o.get("level") and not o.get("ratings")):
         raise SystemExit(f"Not saved. {who}: say whose stars they are, like \"ratings\": {{\"advanced\": 4}}.")
     if o.get("lip") not in (None, *learn.LIPS):
         raise SystemExit(f"Not saved. {who}: lip is one of: {', '.join(learn.LIPS)}.")
     for k, most in (("set_gap_min", 60), ("set_waves", 20), ("small_m", 15), ("crowd", 500)):
         if o.get(k) is not None and (isinstance(o[k], bool) or not isinstance(o[k], (int, float)) or not 0 <= o[k] <= most):
             raise SystemExit(f"Not saved. {who}: {k} is a number from 0 to {most}.")
-    if not all(lv in model.LEVELS and isinstance(n, (int, float)) and 1 <= n <= 5 for lv, n in learn.ratings(o).items()):
+    def valid_stars(n):
+        return not isinstance(n, bool) and isinstance(n, (int, float)) and 1 <= n <= 5
+
+    if (o.get("stars") is not None and not valid_stars(o["stars"])) or not all(
+            lv in model.LEVELS and valid_stars(n) for lv, n in learn.ratings(o).items()):
         raise SystemExit(f"Not saved. {who}: ratings are 1 to 5 stars per level, like {{\"advanced\": 4}}.")
     return o
 
