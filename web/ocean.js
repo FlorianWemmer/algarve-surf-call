@@ -2507,10 +2507,26 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     bytes.fill(0);
     for (const m of markers) {
       const cx=mid+(m.x-X)/step, cz=mid+(m.z-Z)/step;
+      // Keep isolated mapped stacks when blending the edges of a survey
+      // into a regional pixel that can be offshore.
+      const rocks=[];
+      for (const rock of survey.rocks[m.spot.id]) {
+        if (!rock.mapped || rock.top<=0) continue;
+        const [x,y]=rock.xy,r=Math.max(...rock.outline.map(([u,v])=>Math.hypot(u-x,v-y)));
+        const extent=Math.max(Math.abs(x),Math.abs(y))+r;
+        // Narrow rocks can fall between 20 m posts. Only prefer a
+        // resolved summit with at least two cells of surrounding survey.
+        if (r>=2*step && extent>435 && extent+2*step<775 && rock.clearance>r+step && groundAt(m.spot,x,y)>0) rocks.push({x,y,r});
+      }
       for (let j=Math.max(0,Math.ceil(cz-margin));j<tileSize && j<=cz+margin;j++) {
         for (let i=Math.max(0,Math.ceil(cx-margin));i<tileSize && i<=cx+margin;i++) {
           const dx=(i-cx)*step, dz=(j-cz)*step, k=channels*(i+tileSize*j);
-          const weight=Math.round(255*(1-T.MathUtils.smoothstep(Math.max(Math.abs(dx),Math.abs(dz)),435,775)));
+          let weight=Math.round(255*(1-T.MathUtils.smoothstep(Math.max(Math.abs(dx),Math.abs(dz)),435,775)));
+          for (const {x,y,r} of rocks) {
+            if (Math.abs(dx-x)>r+2*step || Math.abs(dz+y)>r+2*step) continue;
+            const d=Math.hypot(dx-x,dz+y);
+            weight=Math.max(weight,Math.round(255*(1-T.MathUtils.smoothstep(d,r,r+2*step))));
+          }
           if (weight<=bytes[k+2]) continue;
           const h=Math.round(10*groundAt(m.spot,dx,-dz))+2048;
           bytes[k]=h>>8;
