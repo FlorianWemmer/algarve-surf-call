@@ -32,10 +32,10 @@ a{color:var(--sea);text-underline-offset:3px;text-decoration-thickness:1px}
 :focus-visible{outline:3px solid var(--sea);outline-offset:2px;border-radius:var(--r-s)}
 main:focus{outline:none}
 /* Inside boxes that clip, the ring goes inwards. */
-:is(.row,.more,.seg button,#days button,#crew button,.hours button):focus-visible{outline-offset:-3px}
+:is(.row,.more,.seg button,#days button,#profile,.hours button):focus-visible{outline-offset:-3px}
 :is(.openup,.play,.playday):focus-visible{outline-color:#fff;outline-offset:-3px}.openup:focus-visible{border-radius:var(--r) var(--r) 0 0}
 /* What is chosen has a ring already: the focus stands inside it. */
-:is(#days [aria-current],#crew [aria-pressed=true]):focus-visible{outline-width:2px;outline-offset:-5px}
+#days [aria-current]:focus-visible{outline-width:2px;outline-offset:-5px}
 .soft{color:var(--soft)}
 .small{font-size:var(--xs);line-height:1.4}
 .ic{flex:none;display:block}
@@ -67,15 +67,9 @@ main:focus{outline:none}
 #top{position:relative;z-index:6;display:flex;align-items:center;gap:10px;padding:max(6px,env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) 4px max(var(--gut),env(safe-area-inset-left));max-width:var(--max);margin-inline:auto}
 .brand{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none;letter-spacing:-.01em}
 .brand .ic{color:var(--sea)}
-#crew{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;margin-right:calc(-1*var(--gut));padding:2px var(--gut) 2px 2px}
-#crew .who{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;white-space:nowrap;color:var(--soft);transition:background-color .15s}
-#crew .who:hover{background:var(--sea-tint)}
-#crew .who[aria-pressed=true],#crew .me{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-#crew .who[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--sea)}
-#crew .me{flex:0 1 auto}#crew .me :is(b,span:not(.sr)){overflow:hidden;text-overflow:ellipsis}#crew .me span{flex-shrink:99}
-#crew .me span{color:var(--soft)}
-#crew .who[aria-pressed=true],#crew .add{font-weight:600}
-#crew .add{color:var(--sea)}
+#profile{display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding:0 12px;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
+#profile .ic{color:var(--sea)}
+#profile:hover{color:var(--sea)}
 main{max-width:var(--max);margin-inline:auto;padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right))}
 #foot{max-width:var(--max);margin:48px auto 0;padding:24px var(--gut) calc(32px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 #foot p{max-width:80ch}#foot p+p,#foot details{margin-top:12px}#foot a{color:inherit}
@@ -84,7 +78,6 @@ main{max-width:var(--max);margin-inline:auto;padding-inline:max(var(--gut),env(s
 /* days */
 #daysFor{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:var(--max);margin-inline:auto;padding:0 var(--gut) 2px;font-size:var(--xs);line-height:20px;color:var(--soft)}
 #explore{flex:none;min-height:44px;padding:0 14px}
-#top:has(#explore:not([hidden])) #crew{margin-right:0;padding-right:0}
 #daysFor .key{display:inline-flex;align-items:center;gap:6px}
 #daysFor i{width:18px;height:12px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--top)}
 #days{position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 1px var(--line)}
@@ -118,13 +111,6 @@ legend span{font-weight:400;font-size:var(--xs);letter-spacing:0;color:var(--sof
 .opts b{line-height:1.25}
 .opts small{font-size:var(--xs);line-height:1.35;color:var(--soft)}
 .opts small:first-of-type{color:var(--ink)}
-.namebar{display:flex;gap:12px;align-items:center;margin-top:4px}
-.name{display:flex;align-items:center;gap:8px;flex:0 1 380px;border-bottom:2px solid var(--line);color:var(--sea);cursor:text}
-.name:hover,.name:focus-within{border-color:var(--sea)}
-.name input{flex:1;width:0;min-height:52px;padding:0;border:0;background:none;outline:none;color:var(--ink);font-size:28px;font-weight:600;letter-spacing:-.02em}
-.name input::placeholder{color:var(--soft);opacity:1}
-.namebar .btn{margin-right:-12px}
-.undo{margin:-8px 0 16px}
 #done{position:fixed;inset:auto 0 0;z-index:7;background:var(--raise);box-shadow:0 -1px var(--line),0 -8px 24px #0b242d14;padding:12px max(var(--gut),env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(var(--gut),env(safe-area-inset-left))}
 #done>div{max-width:calc(var(--max) - 2*var(--gut));margin-inline:auto;display:flex;align-items:center;gap:12px 16px}
 #done .now{flex:1;line-height:1.3;display:flex;gap:12px;align-items:center}
@@ -161,12 +147,6 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .session details[open]{padding-bottom:12px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .acts .btn{flex:1 0 auto}
-.mates{margin-top:16px;display:grid;gap:4px}
-.mates button{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:10px 8px;margin-inline:-8px;width:calc(100% + 16px);border-radius:var(--r-m)}
-.mates button:hover{background:var(--sea-tint)}
-.mates .score{grid-row:1/span 2;align-self:start}
-.mates small{font-size:var(--xs);color:var(--soft);line-height:1.35}
-.mates .go{grid-row:1/span 2;grid-column:3;color:var(--soft)}
 #ranking{margin-top:20px;scroll-margin-top:4px}
 #ranking h2{margin-bottom:12px}
 .seg{display:inline-flex;background:var(--sea-tint);border-radius:var(--r-m);padding:2px}
@@ -197,7 +177,6 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .row.not{grid-template-columns:44px 1fr auto;align-items:center;padding-block:8px}
 .row.not .score{grid-row:1}
 .row.not .small{text-align:end}.row.not .nm{font-weight:400;font-size:16px}
-.crews{display:block;font-size:var(--xs);line-height:20px;font-weight:400;color:var(--soft)}
 .more{width:100%;justify-content:center;min-height:52px}
 .more:last-child,.more+ul:not([hidden]){border-top:1px solid var(--line)}
 .more .ic{transition:transform .2s}.more[aria-expanded=true] .ic{transform:rotate(180deg)}
@@ -391,14 +370,12 @@ body:has(#scene.full){overflow:hidden}
 /* moving through the page: what answers a tap, and what stays in sight */
 button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .btn[aria-disabled=true]:hover{background:var(--low)}
-:is(.mates button,.more,#days button,#crew button,.opts label,.seg button,.keys button,.fold>summary):active{background:var(--sea-tint);transition:none}
+:is(.more,#days button,#profile,.opts label,.seg button,.keys button,.fold>summary):active{background:var(--sea-tint);transition:none}
 #answer .pick{position:relative}
 .forecast{display:flex;justify-content:space-between;align-items:center;color:inherit;text-decoration:none}
 .forecast .ic{flex:none;color:var(--sea)}
 .forecast::after{content:"";position:absolute;inset:0}
 .forecast:hover{color:var(--sea)}
-/* Setup: the bar with the people stays, so it is always clear whose card is open. */
-[data-view=who] #top{position:sticky;top:0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 .opts.level.ask label{box-shadow:inset 0 0 0 2px var(--sea)}
 @media(max-width:1023px){
  .opts.level .off{padding-block:8px}.opts.level .off svg{height:36px}.opts.level .off small{display:none}
@@ -437,8 +414,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .opts:not(.level) :is(b,small){grid-column:1/-1;grid-row:auto}
  .opts.five svg{height:88px}
  /* The score hangs in the margin, all words share one left edge. */
- #answer:has(.pick)>:not(.pick),#beach>header:not(:has(.mates))>:not(.pick){margin-left:92px}
- .mates.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 32px;padding-block:12px}
+ #answer:has(.pick)>:not(.pick),#beach>header>:not(.pick){margin-left:92px}
  .fact{grid-template-columns:40px 124px 1fr}
  .fact p{grid-column:3}
  .hours{grid-template-columns:112px repeat(var(--n),1fr);grid-template-rows:repeat(5,auto);font-size:16px}
@@ -453,34 +429,18 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .acts .btn{flex:0 1 auto}
 }
 
-@media(min-width:600px) and (max-width:1023px){
- #crew>:first-child{margin-left:auto}[data-view=who] #crew>.add{margin-right:-14px}
-}
 @media(max-width:599px){
  #top{gap:0}
  .row .strip{display:none}
  .pick h1{font-size:clamp(23px,6.6vw,30px)}
  #explore{font-size:14px;padding-inline:10px;gap:5px;margin-left:6px}
- #top:has(#explore:not([hidden])) #crew .who{padding-inline:7px}
- #crew .me+.add .wordy,#crew button.me>.ic:first-child{display:none}
- #crew button.me b{display:none}
- #crew button.me>span:not(.sr){color:var(--ink);font-weight:600}
- #crew .me+.add{margin-left:auto}
- #top:has(#crew [data-who],#crew [data-mine]){flex-wrap:wrap;justify-content:space-between}
- #top #crew:has([data-who],[data-mine]){order:1;flex-basis:100%}
  .brand{font-size:0;gap:0}
  .btn,.tools .btn{padding-inline:12px}
- #crew [data-mine] .ic,#crew span.me .ic{display:none}
- #crew .who{padding-inline:12px}
  #done>div{gap:12px}
- .namebar{flex-wrap:nowrap}.namebar label{flex:1}
- #crew .add[data-edit]{position:sticky;right:0;background:var(--bg);border-radius:0;padding-inline:8px var(--gut);box-shadow:-10px 0 10px var(--bg)}
- [data-view=who] #crew>.add{margin-left:auto}
 }
 @media(min-width:1024px){
  :root{--gut:32px;--gap:24px}
  #top{padding-block:8px}
- #crew{justify-content:safe flex-end;margin-inline:0 -14px;padding-inline:2px 0}
  #home{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,42vw - 150px,540px);gap:var(--gap);align-items:start;padding-top:24px}
  /* The map starts and ends level with the column beside it. A longer list scrolls past it. */
  #coast{margin:0;align-self:stretch;min-height:460px}
@@ -503,16 +463,14 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #who .cols{display:grid;grid-template-columns:calc((100% - 64px)*.4 + 16px) 1fr;gap:0 16px}
 }
 @media(max-width:389px){
- .tools .btn .ic,.mbar .seg .ic,.wordy{display:none}.tools .btn{padding-inline:10px}
+ .tools .btn .ic,.mbar .seg .ic{display:none}.tools .btn{padding-inline:10px}
 }
 @media(max-width:359px){
  :root{--xl:28px}
  .metrics{font-size:14px;gap:6px}
  .score.big{width:72px;height:72px;font-size:26px}.pick{column-gap:12px}
  #done .now .small{display:none}
- #crew .who{padding-inline:8px}#explore .ic,#crew .me+.add span{display:none}
- #crew .me+.add{width:44px;justify-content:center}
- #crew button.me{font-size:14px}
+ #explore .ic{display:none}#profile{font-size:14px}
  .row{column-gap:8px}.row .win{font-size:var(--xs)}
 }
 @media(min-width:1024px) and (max-width:1239px){
@@ -568,7 +526,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-.brand:has(+ #crew[hidden]),[data-view=who] #top:not(:has([aria-pressed])) .brand{font-size:16px;gap:8px}
+.brand:has(+ #profile[hidden]){font-size:16px;gap:8px}
 body:has(#who:not([hidden])) #foot{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 html:has(#who:not([hidden])){scroll-padding-bottom:104px}
 .brand{min-width:40px}

@@ -4,17 +4,16 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 
 ## Four steps
 
-1. **Who’s surfing?** Choose a level to preview the best session. Stance, fitness and board are optional. Add friends from the header. Profiles stay in this browser (`surf-group`).
+1. **Who’s surfing?** Choose a level to preview the best session. Stance, fitness and board are optional. Edit your level from the header. The profile stays in this browser (`surf-profile`).
 2. **Daily picks.** The top session shows time, departure, waves, wind and current. Open the beach name for the forecast or expand the reason for tide, direction and crowd. Compare alternatives in the list or open **3D coast** in the header.
 3. **Beach forecast.** Compare hours, webcam, simulated waves and the beach map. Hourly notes expand on demand. Warnings stay visible. **3D waves** opens the selected hour full screen. From a beach in 3D, **Forecast** opens its details at the displayed hour.
 4. **Before you get in.** Dangers first, then the time to be out, wetsuit, parking, emergency. Everything else is folded: all numbers by hour, guide, swell and weather, what people saw.
 
 ## Rules
 
-- **One number per beach.** List, day strip, coast map and beach page show the same score for the same people and hours (`ranking()` in `web/app.js`, `rank()` in `engine/recommend.js`). Only the hour table shows single hours.
+- **One number per beach.** List, day strip, coast map and beach page show the same score for the same profile and hours (`ranking()` in `web/app.js`, `rank()` in `engine/recommend.js`). Only the hour table shows single hours.
 - **Today counts from now plus the drive.** A session that can no longer be reached for an hour is not offered.
 - **The pick comes first, also with a slightly lower score**, when the drive decides; the reason includes the extra drive time.
-- **Groups:** `together()` gives the plan. The list counts whom a beach suits, never an average that hides a zero.
 - **Every value has a label.** An icon never stands alone, except where the column says what it is.
 - **Only real danger stands at the top** (Florian, 29 Dec 2026): official warnings, storms and thunder. Rocks, currents, low tide and sun are plain facts under "Before you surf", without colour. "Look first" on the score stays for a dangerous current, for beginners also for a strong one.
 - **About surfing, not about the drive.** No departure or arrival times anywhere, no directions on the start page. What a webcam showed at one moment stands with the reports of that beach, not on the start page.
@@ -30,4 +29,4 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 
 ## Addresses
 
-`#/` forecast, `#/who` people, `#/arrifana?d=2026-12-30&h=10` a beach on a day at an hour (to send to friends), `#/log` what was seen and how good the forecast was.
+`#/` forecast, `#/who` profile, `#/arrifana?d=2026-12-30&h=10` a beach on a day at an hour, `#/log` what was seen and how good the forecast was.
