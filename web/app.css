@@ -18,7 +18,7 @@ html{transition:--warm .9s,--sun .9s}
  --care:light-dark(#7d5200,#f2c265);--warn:light-dark(#ad330a,#ff9d75);--warn-tint:light-dark(#fdeee7,#3a2017);
  --way:#0a4a86;--mark:#0b2433;
  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;
- --xs:14px;--m:16px;--l:20px;--h:24px;--xl:40px;
+ --xs:14px;--m:16px;--l:20px;--h:24px;--xl:48px;
  --r:16px;--r-m:12px;--r-s:8px;--gut:16px;--pad:16px;--gap:16px;--max:1440px;--shadow:0 1px 2px #0b242d14,0 6px 20px #0b242d14}
 @media(prefers-color-scheme:dark){:root{--air:6%}}
 *{box-sizing:border-box;min-width:0}
@@ -75,50 +75,60 @@ main:focus{outline:none}
 #top{position:relative;z-index:6;display:flex;align-items:center;gap:var(--s2);padding:max(8px,env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) 8px max(var(--gut),env(safe-area-inset-left));max-width:var(--max);margin-inline:auto}
 #top>*{display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
 #top>:first-child{margin-right:auto}#top>.back{margin-right:auto}
-#top #share,#top #profile{padding-inline:12px;border-radius:var(--r-m)}#top>:last-child{margin-right:-12px}
+:is([data-view=home],[data-view=beach]) #top>:is(#back,#share,#profile){color:#fff;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff29}
+:is([data-view=home],[data-view=beach]) #top>:is(#back,#share,#profile):hover{background:#ffffff38}
+:is([data-view=home],[data-view=beach]) #profile .ic{color:inherit}
+#top #share,#top #profile,#top #back{padding-inline:var(--s3);border-radius:24px}
 .brand .ic,#profile .ic{color:var(--sea)}
 #top>:hover{color:var(--sea)}
 :is([data-view=home],[data-view=beach]) #top{color-scheme:dark;position:absolute;inset:0 0 auto}
-:is([data-view=home],[data-view=beach]) #top>:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right))}
-/* The wave of this beach at this hour, from edge to edge. On it the call, then the days and the hour on glass. */
-#hero{--top-shade:linear-gradient(rgb(from var(--shade) r g b/.65),rgb(from var(--shade) r g b/.55) 56px,transparent 144px);--low-sun:linear-gradient(transparent 6%,color-mix(in oklab,transparent,var(--sun) calc(var(--warm)*38%)) 29%,transparent 56%);position:relative;isolation:isolate;color-scheme:dark;color:#fff;height:clamp(480px,66svh,760px);background:#0d3a47}
-[data-view=beach] #hero{height:clamp(600px,80svh,840px)}
-#wave,#hero::after{position:absolute;inset:0;z-index:-1}
+/* The wave of this beach at this hour, from edge to edge. The words stand in the sky, the wave stays free, the details lie below it on one glass. */
+#hero{position:relative;isolation:isolate;color-scheme:dark;color:#fff;height:clamp(560px,82svh,820px);background:#0d3a47}
+#wave,#hero::before,#hero::after{position:absolute;inset:0;z-index:-1}#wave{z-index:-2}
 /* Until the 3D view is here: sky and sea, the horizon where the camera has it. */
-#wave{background:linear-gradient(#7f9bab,color-mix(in oklab,#bccacd,var(--sun) calc(var(--warm)*70%)) 28%,#2c6874 28.2%,#123f4b 60%,#0b2b35)}
-/* The words never stand on bare foam. */
-#hero::after{content:"";pointer-events:none;background:var(--top-shade),linear-gradient(transparent 28%,rgb(from var(--shade) r g b/.58) 52%,rgb(from var(--shade) r g b/.78) 74%,rgb(from var(--shade) r g b/.88)),var(--low-sun)}
-.over{height:100%;max-width:var(--max);margin-inline:auto;padding:72px max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s3)}
-[data-view=beach] .over{cursor:pointer}.over>*{cursor:auto}
-#answer h1{letter-spacing:-.03em;line-height:1}
+#wave{background:linear-gradient(#8fb4cc,color-mix(in oklab,#d3dfe1,var(--sun) calc(var(--warm)*70%)) 38%,#2c6874 38.2%,#164a57 66%,#0d3540)}
+/* A filter in front of the sky, as on a camera: it deepens the blue, so white words read on any cloud. Towards evening it gets warmer. */
+#hero::before{content:"";pointer-events:none;bottom:auto;height:min(400px,56%);mix-blend-mode:multiply;--deep:color-mix(in oklab,var(--sky),#5a4038 calc(var(--warm)*50%));background:linear-gradient(var(--deep) 42%,color-mix(in oklab,var(--deep),#fff 46%) 68%,color-mix(in oklab,var(--deep),#fff 82%) 86%,#fff)}
+#hero::after{content:"";pointer-events:none;background:linear-gradient(transparent 14%,color-mix(in oklab,transparent,var(--sun) calc(var(--warm)*34%)) 38%,transparent 58%),linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.5))}
+.over{height:100%;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
+[data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}
+#answer{margin-bottom:auto}
+.lede{font-size:var(--m);line-height:24px}
+#answer h1{letter-spacing:-.035em;line-height:1}
 .call{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s3)}
 .when{display:flex;flex-wrap:wrap;gap:0 var(--s2);font-size:var(--l);line-height:24px;font-weight:600}
 .when .soft{color:inherit;font-weight:400}
-.over .line{margin-top:var(--s2);max-width:44em;line-height:24px}
+.over .line{margin-top:var(--s2);max-width:34em;line-height:24px}
 .line a{color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:4px;min-height:44px}
-.forecast{color:inherit;text-decoration:none}
+.forecast{color:inherit;text-decoration:none}.forecast .ic{display:inline-block;vertical-align:baseline;margin-left:var(--s1);opacity:.8}
 /* The whole picture opens the beach. */
 .forecast::after{content:"";position:absolute;inset:0;z-index:0}
 .forecast:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
-.over>.glass{position:relative;z-index:1}
-.when .soft,.nb{white-space:nowrap}
+#card,#tools{position:relative;z-index:1}
+.when .soft,.nb{white-space:nowrap}[data-view=home] .dy{display:none}
 .acts{display:flex;margin-top:var(--s3)}
 /* One glass for everything that lies on the wave. White words only: grey ones drown in foam. */
-.glass,#scene .slide,#conditions:not(:empty),#controls button{--glass:#06181fb3;color-scheme:dark;color:#fff;background:var(--glass);border-radius:var(--r);box-shadow:inset 0 0 0 1px #ffffff24;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,#scene .slide,#conditions:not(:empty),#controls button{--glass:#06181fe6}}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass,#scene .slide,#conditions:not(:empty),#controls button{--glass:#06181f;-webkit-backdrop-filter:none;backdrop-filter:none}}
+:is(.glass,#scene .slide,#conditions:not(:empty),#controls button,#tools button){--glass:color-mix(in oklab,#082430,#2a1c18 calc(var(--warm)*45%));--glass:rgb(from color-mix(in oklab,#082430,#2a1c18 calc(var(--warm)*45%)) r g b/.68);color-scheme:dark;color:#fff;background:var(--glass);border-radius:var(--r);box-shadow:inset 0 0 0 1px #ffffff2b,inset 0 1px 0 #ffffff24;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(.glass,#scene .slide,#conditions:not(:empty),#controls button,#tools button){--glass:#06181fe6}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:is(.glass,#scene .slide,#conditions:not(:empty),#controls button,#tools button){--glass:#06181f;-webkit-backdrop-filter:none;backdrop-filter:none}}
 #days ol{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;scroll-padding-inline:4px;border-radius:var(--r)}
-#days li{flex:1 0 80px}
+#days li{flex:1 0 74px}
 #days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px 0;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
 #days button:hover{background:#ffffff1f}
 #days [aria-current]{background:#fff;color:#0b242d;font-weight:600;color-scheme:light}
-#hour{padding:var(--s2);display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s1)}
-#hour button{min-width:44px;min-height:44px;padding:0 12px;border-radius:var(--r-s);display:grid;place-items:center;font-weight:600;white-space:nowrap}
-#hour button:hover{background:#ffffff1f}
-#hour .slide{flex:1 1 100%}
-.stats{display:flex;flex:1;gap:var(--s4);margin:0;padding:0 var(--s2)}
-.stats dt{font-size:14px;line-height:16px}.stats dd{margin:0;font-size:16px;line-height:24px;font-weight:600;white-space:nowrap}
+#card{border-radius:24px;padding:var(--s2)}
+#days ol{position:relative;border-radius:var(--r)}
+#hour:not(:empty){margin-top:var(--s2);border-top:1px solid #ffffff29;padding-top:var(--s3)}
+#hour .slide{margin:0 0 var(--s2)}[data-view=home] #hour .slide{display:none}
+/* Controls of the picture stand on the picture, right above the card. */
+#tools{display:flex;justify-content:flex-end;gap:var(--s2);margin-bottom:var(--s2)}
+#tools button{min-width:48px;min-height:48px;padding:0 var(--s3);border-radius:24px;display:grid;place-items:center;font-weight:600;white-space:nowrap}
+#tools [data-full]{padding:0}
+#tools button:hover{background:#0d3a47}
+.stats{display:flex;margin:0;padding:0 0 var(--s2)}
+.stats>div{flex:1 1 auto;padding:0 var(--s2)}.stats>div+div{padding-left:var(--s3)}.stats>div+div{border-left:1px solid #ffffff29}
+.stats dt{font-size:14px;line-height:20px;color:#d5e3e7}.stats dd{margin:0;font-size:16px;line-height:24px;font-weight:600;white-space:nowrap}.stats small{font-size:14px;font-weight:400;white-space:nowrap}
 .slide{position:relative;height:48px;min-width:0}
 .slide .strip{position:absolute;inset:12px 8px auto;margin:0;gap:4px}.slide .strip i{height:8px;border-radius:4px}
 .slide .hrs{position:absolute;inset:28px 8px auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;text-align:center;font-size:12px;line-height:16px}
@@ -243,7 +253,7 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 #coast{display:none}
 
 /* beach */
-.back{display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;margin-left:-6px;color:var(--sea);font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
+.back{display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;color:var(--sea);font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
 .panel{background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px var(--line);padding:var(--pad)}
 .panel+.panel,.board+.panel{margin-top:var(--gap)}
 .panel>h2{margin-bottom:8px}
@@ -270,7 +280,7 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .hours .sel .score:is(.t0,.t1):not(.early){background:var(--card)}
 .hours .past .score{background:none;box-shadow:none;color:inherit;font-weight:400}
 /* Sets as columns from the sand up, the size on top. */
-.hours .bar{display:grid;align-content:end;height:calc(var(--top) + 24px)}
+.hours .bar{display:grid;align-content:end;height:calc(var(--tall) + 24px)}
 .hours .bar::after{content:"";justify-self:center;width:min(24px,100% - 8px);height:var(--v);margin-top:2px;border-radius:4px 4px 0 0;background:color-mix(in oklab,var(--sea) 55%,var(--card))}
 .hours .sel .bar{font-weight:600}.hours .sel .bar::after{background:var(--sea)}
 .hours .past .bar::after{background:var(--low)}.hours .past.sel .bar::after{background:var(--soft)}
@@ -474,7 +484,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 ::view-transition-new(tile){animation:none;height:100%}
 
 @media(min-width:600px){
- :root{--gut:24px;--pad:24px;--xl:64px}
+ :root{--gut:24px;--pad:24px;--xl:72px}
  /* Small choices stand side by side, the picture on top. */
  .opts{gap:var(--s3)}.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}.opts.five{grid-template-columns:repeat(5,1fr)}
  .opts:not(.level) label{grid-template-columns:1fr;align-content:start}
@@ -487,6 +497,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 }
 
 @media(max-width:599px){
+ #back,#share{width:48px;padding:0!important;justify-content:center}:is(#back,#share) span{display:none}#top>#back{margin-right:0}[data-view=beach] #profile{margin-inline:auto}[data-view=beach] #share{order:1}
  .dy{display:none}                                             /* the chosen day stands right below */
  .btn{padding-inline:12px}
  #done>div{gap:12px}
@@ -523,23 +534,28 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #log .obs>:not(.cmp){grid-column:1}#log .obs>.cmp{grid-column:2;grid-row:1/span 2;align-self:start;margin-top:2px}
 }
 @media(max-width:389px){
+ .stats>div+div{padding-left:var(--s2)}
  .mbar .seg .ic{display:none}
 }
 @media(max-width:359px){
  .brand{font-size:0!important;gap:0!important}
+ .stats>div+div{padding-left:var(--s2)}
 }
 @media(min-width:1024px){
- #hero{height:clamp(480px,68svh,800px)}[data-view=beach] #hero{height:clamp(520px,72svh,840px)}
- #hero::after{background:var(--top-shade),linear-gradient(transparent 48%,rgb(from var(--shade) r g b/.78)),radial-gradient(80% 90% at 0 100%,rgb(from var(--shade) r g b/.65),transparent 72%),var(--low-sun)}
- .over{padding-bottom:var(--s5);gap:var(--s4)}
- .when{font-size:var(--h)}.over .line{font-size:var(--l);line-height:32px}
- /* On a beach the hour stands beside the name, the days run under both. */
- [data-view=beach] .over{display:grid;grid-template-columns:minmax(0,1fr) minmax(480px,560px);align-content:end;align-items:end;gap:var(--s4) var(--s5)}
- #days{grid-column:1/-1;grid-row:2}#hour{padding:var(--s2) var(--s3)}
+ #hero{height:clamp(560px,76svh,880px)}
+ /* The words stand on the left: only there and behind the bar the filter is needed, the waves on the right keep their light. */
+ #hero::before{height:min(520px,64%);-webkit-mask:linear-gradient(#000 48px,transparent 160px),linear-gradient(90deg,#000 calc(max(0px,50% - 720px) + 480px),#0009 calc(max(0px,50% - 720px) + 660px),transparent calc(max(0px,50% - 720px) + 900px));mask:linear-gradient(#000 48px,transparent 160px),linear-gradient(90deg,#000 calc(max(0px,50% - 720px) + 480px),#0009 calc(max(0px,50% - 720px) + 660px),transparent calc(max(0px,50% - 720px) + 900px))}
+ .over{padding-top:104px;padding-bottom:var(--s4)}
+ .when{font-size:var(--h)}.over .line,.lede{font-size:var(--l);line-height:28px}
+ #card{padding:var(--s2)}
+ /* A wide screen has room for one line: the hours, and beside them what they mean. */
+ #hour{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s4)}
+ #hour .slide{margin:0}.stats{padding-bottom:var(--s2)}.stats>div{flex:0 1 auto;padding-inline:var(--s4)}
+ [data-view=home] #hour .slide{display:block}[data-view=home] #hour .on{height:20px;margin-top:-6px;border-radius:4px}[data-view=home] #hour .hrs .on{height:auto;margin:0}[data-view=home] #hour .past{opacity:.4}
  #days li{flex:1 1 auto}
  #glow{height:480px}
 }
-@media(min-width:1280px){
+@media(min-width:1440px){
  /* Day and score in one line. */
  #days button{grid-template-columns:auto auto;align-items:center;justify-content:center;justify-items:end;gap:0 8px;padding:0 8px;min-height:48px}
  #days .score{justify-self:start}
