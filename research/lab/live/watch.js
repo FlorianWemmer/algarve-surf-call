@@ -1,10 +1,10 @@
 // Wave interval from a running live video, measured while watching it. Paste into the browser console of the provider's own page
 // (Beachcam: press play, wait for the advert). Nothing is saved or copied: only brightness along lines, twice a second.
-// start({out: [[x,y],[x,y]], mid: ...}) with lines across the waves, from outside to the beach, in pixels of the 1920 x 1080 picture.
+// start({out: [[x,y],[x,y]], mid: ...}) with lines across the waves, from outside to the beach, in pixels of a 1920 x 1080 picture, whatever the stream sends.
 // Free viewing stops after four to five minutes; result() then gives, per line: seconds between waves (gap, auto) and [second, strength] of each wave.
 const ARRIFANA = {out: [[1890, 560], [1150, 960]], mid: [[1300, 660], [420, 900]], south: [[900, 560], [180, 700]]};
 function start(lines) {
-  const v = [...document.querySelectorAll('video')].find(v => v.videoWidth === 1920), c = document.createElement('canvas'), N = 120;
+  const v = [...document.querySelectorAll('video')].find(v => v.currentSrc.startsWith('blob:')), c = document.createElement('canvas'), N = 120;
   c.width = 960; c.height = 540;
   const g = c.getContext('2d', {willReadFrequently: true}), W = window.__w = {vt: []}, P = {};
   for (const k in lines) { const [a, b] = lines[k]; W[k] = []; P[k] = Array.from({length: N}, (_, i) => [0, 1].map(d => Math.round((a[d] + (b[d] - a[d]) * i / (N - 1)) / 2))); }
