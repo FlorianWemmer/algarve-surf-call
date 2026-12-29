@@ -2117,7 +2117,6 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights;
       uniform float detail;
-      uniform vec2 centre;
       varying vec3 world;
       varying vec2 st;
       void main(){
@@ -2127,17 +2126,20 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
         p.xz=mix(p.xz,middle+a*(2.8+max(vec2(0.),halfSpan-sign(a)*middle-2.8)*a*a),morph);
         st=.5+vec2(1.,-1.)*p.xz/(2.*halfSpan);
         vec2 bath=sampleBed(p.xz);
-        vec2 d=abs(p.xz-centre);
-        float edge=max(d.x,d.y);
         p.y=mix(texture2D(heights,st).r*1.02,max(0.,bath.x*.001),bath.y)*mix(3.,1.,max(morph,detail));
-        // Place the regional sea below the animated troughs. Keep the
-        // measured upland elevations outside the local survey.
-        p.y-=smoothstep(.6,1.,detail)*(.008*(1.-smoothstep(.0,.012,p.y))+.18*(1.-smoothstep(.52,.81,edge)));
+        // Keep uplands at their measured height. Only recess the flat sea
+        // beneath animated troughs when looking out from the beach.
+        float aerial=detail*smoothstep(120.,450.,cameraPosition.y);
+        p.y-=(1.-aerial)*detail*.008*(1.-smoothstep(.0,.012,p.y));
         world=(modelMatrix*vec4(p,1.)).xyz;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+        // Bias the high-altitude overlay toward the camera in depth only,
+        // so an outer wave or hillside cannot cut through the feather.
+        gl_Position.z+=projectionMatrix[3][2]*aerial*.20;
       }`,
     fragmentShader:patch+atmosphere+`uniform sampler2D imagery, heights, grain;
       uniform float detail,opacityScale;
+      uniform vec2 centre;
       varying vec3 world;
       varying vec2 st;
       void main(){
@@ -2180,7 +2182,9 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
           c=mix(c,soil,close*landMask);
           c+=vec3(.012,.024,.033)*(cover.b+.45*grit.b)*close*(1.-landMask);
         }
-        float localMask=1.-smoothstep(430.,700.,length(world.xz));
+        // Fade along the north-up survey bounds, independent of beach rotation.
+        vec2 extent=abs((st-.5)*vec2(2.,-2.)*halfSpan-centre);
+        float localMask=1.-smoothstep(.52,.77,max(extent.x,extent.y));
         float opacity=(1.-detail*localMask)*smoothstep(0.,.045,edge);
         if(opacity<.001) discard;
         gl_FragColor=vec4(air(c,world,detail),opacity*opacityScale);
@@ -2350,7 +2354,8 @@ function oceanScene(T, canvas) {
     const u = pos.getX(i), v = (pos.getY(i)+1)/2;
     const j=v*rows;
     // Uniform 42 cm spacing through the break, geometric growth offshore.
-    const d = j<52 ? 6-504*Math.expm1((52-j)*.09)/Math.expm1(52*.09)
+    // Extend the outermost rows across water behind peninsulas.
+    const d = j<52 ? 6-504*Math.expm1((52-j)*.09)/Math.expm1(52*.09)-900*(1-T.MathUtils.smoothstep(j,0,16))
       : j<=148 ? 6+(j-52)*.42 : 46.32+1139.68*Math.expm1((j-148)*.041)/Math.expm1(108*.041);
     pos.setXYZ(i,u*(72+(580+Math.abs(d)*4)*u*u+320*T.MathUtils.smoothstep(Math.abs(u),.86,1)),0,-d);
   }
