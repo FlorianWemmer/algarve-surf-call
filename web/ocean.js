@@ -3597,6 +3597,20 @@ function oceanScene(T, canvas) {
         : floorAt(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
       const peak=overview.landmarkAt(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
       let height=Math.max(floor+view.r*Math.sin(lift),under+2,peak+2,1.6+uniforms.face.value*.65);
+      // The target can sit behind a ridge even when the eye clears its
+      // own cell. Use the survey here so a single spire cannot jerk the orbit.
+      if (near>0 && reach>20) {
+        const dx=reach*Math.sin(view.yaw), dz=reach*Math.cos(view.yaw);
+        let top=height;
+        for (let i=4;i<32;i++) {
+          const t=i/32, y=floorAt(view.x+t*dx,view.z+t*dz);
+          if (y>0) {
+            const margin=(4+.07*reach*t*(1-t))*smoothstep(y,0,12);
+            top=Math.max(top,floor+(y-floor+margin)*smoothstep(t,.125,.25)/t);
+          }
+        }
+        height=lerp(height,top,near*smoothstep(reach,20,70));
+      }
       // During the blend the regional terrain can sit above the survey.
       if (near>0 && near<1) {
         const terrain=overview.altitude(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
