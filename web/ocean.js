@@ -329,10 +329,11 @@ function crestSpray(T,uniforms) {
         gl_Position=projectionMatrix*eye;
       }`,
     fragmentShader:`
+      uniform vec3 sceneTint;
       varying float opacity;
       void main(){
         vec2 p=2.*gl_PointCoord-1.;
-        gl_FragColor=vec4(.94,.99,1.,opacity*(1.-smoothstep(.05,1.,dot(p,p))));
+        gl_FragColor=vec4(vec3(.94,.99,1.)*sceneTint,opacity*(1.-smoothstep(.05,1.,dot(p,p))));
       }`
   }));
   spray.frustumCulled=false;
@@ -342,12 +343,15 @@ function crestSpray(T,uniforms) {
 // Use one atmospheric falloff for local water, rock and regional relief.
 // A shorter path through the near-surface layer when looking down.
 const atmosphere = `
+uniform vec3 sceneTint;
 vec3 air(vec3 colour, vec3 point, float weight) {
   vec3 path = cameraPosition-point;
   float range = length(path);
   float down = smoothstep(.1,.85,path.y/max(.01,range));
   float haze = 1.-exp(-.00048*range*mix(1.,.22,down));
-  return mix(colour,vec3(.80,.86,.88),weight*haze);
+  // A mirrored shore is exposed once, when the water is shaded.
+  vec3 tint=cameraPosition.y<0. ? vec3(1.) : sceneTint;
+  return mix(colour,vec3(.80,.86,.88),weight*haze)*tint;
 }`;
 
 // The same sky illuminates both the horizon and the Fresnel reflection.
@@ -363,7 +367,7 @@ uniform int cloudSteps;
 #endif
 vec3 sky(vec3 v){
   float h=max(0.,v.y), sun=max(dot(v,sunDir),0.);
-  float warm=directSun*(1.-smoothstep(.04,.42,sunDir.y));
+  float warm=smoothstep(-.21,-.015,sunDir.y)*(1.-smoothstep(.04,.42,sunDir.y));
   vec3 dusk=vec3(.85,.78,.70)+vec3(.14,.04,0.)*sun;
   vec3 horizon=mix(vec3(.92,.92,.88),dusk,warm);
   vec3 c=mix(horizon,vec3(.16,.45,.72),1.-exp(-4.2*h));
@@ -403,6 +407,9 @@ vec3 sky(vec3 v){
   transmission=1.-smoothstep(.46,.76,cloud);
   c=mix(c,vec3(.95,.95,.91),(1.-transmission)*haze);
 #endif
+  // Retain a narrow twilight band toward the azimuth of the hidden sun.
+  float twilight=warm*(1.-smoothstep(-.03,.095,sunDir.y));
+  c+=vec3(1.,.28,.075)*twilight*sun*sun*sun*sun*exp(-7.*h);
   return c+directSun*vec3(1.,.84,.63)*(.42*pow(sun,32.)+1.3*pow(sun,2500.))*mix(1.,transmission,haze);
 }`;
 
@@ -582,7 +589,10 @@ void main(){
     visibility*=1.-presence*figure.a;
     bounce=bounce*(1.-presence*figure.a)+presence*figure.rgb;
   }
-  vec3 c = mix(body*(1.-.51*shade),bounce,fresnel);
+  // Grazing sunlight contributes little diffuse irradiance on water.
+  // Keep specular glints occluded independently of this contrast.
+  float diffuseShade=shade*clamp(sunDir.y/.20,0.,1.);
+  vec3 c = mix(body*(1.-.51*diffuseShade),bounce,fresnel);
   c=mix(c,vec3(.043,.26,.27),.53*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #ifdef JET
   c=mix(c,vec3(.025,.20,.24),underside*.62);
@@ -634,7 +644,7 @@ void main(){
     }
   }
 #endif
-  c*=1.-shade*(.06+.34*cover);
+  c*=1.-diffuseShade*(.06+.34*cover);
   gl_FragColor=vec4(air(c,world,1.),1.);
 }`;
 
@@ -798,7 +808,7 @@ function coastHeight(geometry,step) {
   };
 }
 
-function village(T,spot,coast,{tide,sunDir,directSun}) {
+function village(T,spot,coast,{tide,sunDir,directSun,sceneTint}) {
   // OSM x/y decimetres relative to each site's shared origin. Positive size
   // is approximate building height in m, negative size is nominal road width.
   const area=Object.values(survey.villages).find(p=>p.offsets[spot.id]);
@@ -865,7 +875,7 @@ function village(T,spot,coast,{tide,sunDir,directSun}) {
   g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   g.setAttribute('pigment',new T.Float32BufferAttribute(col,3));
-  const material=new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms:{tide,sunDir,directSun},
+  const material=new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms:{tide,sunDir,directSun,sceneTint},
     vertexShader:`
       uniform float tide;
       attribute vec3 pigment;
@@ -895,7 +905,7 @@ function village(T,spot,coast,{tide,sunDir,directSun}) {
   coast.add(new T.Mesh(g,material));
 }
 
-function headlands(T, spot, grain, reef, {tide,sunDir,directSun,bedFrame}) {
+function headlands(T, spot, grain, reef, {tide,sunDir,directSun,bedFrame,sceneTint}) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
   const bearing = spot.facing*Math.PI/180, c = Math.cos(bearing), s = Math.sin(bearing);
@@ -1034,7 +1044,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,bedFrame}) {
   geometry.computeVertexNormals();
   geometry.userData.height=coastHeight(geometry,step);
   return new T.Mesh(geometry,new T.ShaderMaterial({
-    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,bedFrame,ortho:{value:null},mapped:{value:0},
+    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,bedFrame,ortho:{value:null},mapped:{value:0},sceneTint,
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
     vertexShader:`
@@ -1263,11 +1273,11 @@ function makeRider(T,scene,sea) {
         tint = instanceColor*(.58+.55*directSun*max(0.,dot(n,sunDir))) + .09*pow(1.-abs(dot(normalize(cameraPosition-p),n)),3.);
         gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
       }`,
-    fragmentShader:`varying vec3 tint;
+    fragmentShader:`uniform vec3 sceneTint;varying vec3 tint;
       varying float level;
       void main(){
         if (cameraPosition.y<0. && level<0.) discard;
-        gl_FragColor=vec4(tint,1.);
+        gl_FragColor=vec4(cameraPosition.y<0. ? tint : tint*sceneTint,1.);
       }`
   });
   const model = new T.Group();
@@ -1681,7 +1691,7 @@ function makeRider(T,scene,sea) {
 
 // Regional scale uses kilometres. The centre is 37.15 N, 8.76 W.
 // The underlying coordinates match engine/basemap.py and the raster bounds.
-function coastView(T, scene, camera, redraw, choose, grain) {
+function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
   const layer = $('markers'), point = new T.Vector3();
   const kx = 111.32*Math.cos(37.1*Math.PI/180), ky = 110.96;
   const width = .84*kx, height = .67*ky;
@@ -1772,7 +1782,7 @@ function coastView(T, scene, camera, redraw, choose, grain) {
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ imagery, heights:{value:heights}, centre:{value:centre}, detail,
+    uniforms:{ sceneTint, imagery, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights;
@@ -1973,7 +1983,8 @@ function oceanScene(T, canvas) {
     return map;
   }
   const profileHeight=profileTexture(), profileRoller=profileTexture();
-  const uniforms = {wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const localTint=new T.Vector3(1,1,1);
+  const uniforms = {sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},k:{value:0}};
@@ -1989,7 +2000,7 @@ function oceanScene(T, canvas) {
     uniforms, defines:volume ? {VOLUME_SKY:1} : {}, side:T.BackSide, depthWrite:false,
     vertexShader:`varying vec3 dir;
       void main(){ dir=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position.z=gl_Position.w; }`,
-    fragmentShader:light+'varying vec3 dir; void main(){ vec3 ray=normalize(dir); gl_FragColor=vec4(mix(vec3(.025,.16,.218),sky(ray),smoothstep(-.08,0.,ray.y)),1.); }'
+    fragmentShader:light+'uniform vec3 sceneTint; varying vec3 dir; void main(){ vec3 ray=normalize(dir); gl_FragColor=vec4(mix(vec3(.025,.16,.218),sky(ray),smoothstep(-.08,0.,ray.y))*sceneTint,1.); }'
   }));
   sky.renderOrder = 1;
   scene.background = new T.Color(0x062938);
@@ -2179,7 +2190,7 @@ function oceanScene(T, canvas) {
     renderer.setRenderTarget(null);
   }
 
-  const overview = coastView(T,scene,camera,invalidate,selectBeach,grain);
+  const overview = coastView(T,scene,camera,invalidate,selectBeach,grain,uniforms.sceneTint);
   const {clamp,lerp,smoothstep} = T.MathUtils;
   const wide = () => Math.max(74000,71000*canvas.clientHeight/Math.max(1,canvas.clientWidth));
   const aerial = () => ({x:0,z:0,r:wide(),yaw:0,pitch:1.30});
@@ -2267,6 +2278,7 @@ function oceanScene(T, canvas) {
       const local=beach && (!regional || flight || (target>=1450 && view.r<target));
       const near=local ? 1-Math.max(smoothstep(view.r,850,1450),
         smoothstep(Math.hypot(view.x-beach.x,view.z-beach.z),670,740)) : 0;
+      uniforms.sceneTint.value.setScalar(1).lerp(localTint,near);
       overview.detail.value=near;
       waterGroup.visible=near>0;
       sky.visible=view.pitch<.75;
@@ -2523,6 +2535,10 @@ function oceanScene(T, canvas) {
     const sun=(azimuth-spot.facing)*Math.PI/180, elevation=altitude*Math.PI/180;
     uniforms.sunDir.value.set(Math.sin(sun)*Math.cos(elevation),Math.sin(elevation),-Math.cos(sun)*Math.cos(elevation));
     uniforms.directSun.value=smoothstep(altitude,0,5);
+    // Solar elevation in local time. Match the day scene at +6 degrees.
+    // Keep a readable blue floor by the end of nautical twilight.
+    const daylight=smoothstep(altitude,-12,6);
+    localTint.set(.22+.78*daylight,.29+.71*daylight,.43+.57*daylight);
     // The model gives meteorological direction from and wind speed in km/h.
     const from=((h[3]??0)-spot.facing)*Math.PI/180;
     const metres=h[3]==null ? 0 : (h[1]??0)/3.6;
@@ -2556,6 +2572,12 @@ function oceanScene(T, canvas) {
     const k = uniforms.k.value, kh = k*Math.max(.2,h[0]/.78);
     uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
     lineup=placeLineup(spot,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value,D.hours[S.hour]);
+    // Keep one stationary scale reference outside daylight, without
+    // suggesting anyone is attempting a ride.
+    if (altitude<-.83) {
+      lineup.limit=0;
+      lineup.bases.length=Math.min(1,lineup.bases.length);
+    }
     uniforms.groupSpeed.value = .5*uniforms.omega.value/k*(1+2*kh/Math.sinh(2*kh));
     shelfProfile(spot,offset,width,arc,uniforms,period,day().incidence[spot.id][S.hour]?.[2]);
     uniforms.interval.value = Math.max(4*period,(rhythm?.[0] ?? 0)*60);

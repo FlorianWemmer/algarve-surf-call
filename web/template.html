@@ -699,7 +699,9 @@ function drawSpot() {
   $('scene').classList.toggle('regional',S.overview && !$('ocean').hidden);
   $('region').hidden = S.overview || $('ocean').hidden;
   $('markers').hidden = !S.overview;
-  $('sceneLabel').textContent = S.overview ? 'West Algarve · Daily pick' : updateOcean && h[0]!=null && h[1]!=null ? 'Simulation · Surfers for scale' : 'Algarve · Forecast';
+  const [azimuth,altitude]=d.solar[s.id][S.hour];
+  const sceneNote=altitude<-.83 ? (azimuth<180 ? 'Dawn · Scale surfer' : 'Dusk · Scale surfer') : 'Surfers for scale';
+  $('sceneLabel').textContent = S.overview ? 'West Algarve · Daily pick' : updateOcean && h[0]!=null && h[1]!=null ? 'Simulation · '+sceneNote : 'Algarve · Forecast';
   if (S.overview && lead) {
     const pick=document.createElement('button');
     pick.textContent=spots[lead].name;
