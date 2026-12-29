@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-29",
+ "from": "07:48",
+ "to": "07:48",
+ "spot": "mareta",
+ "face_m": 0.4,
+ "approx": true,
+ "source": "cam",
+ "short": "very small and calm at 07:48.",
+ "notes": "Against the sun, plus or minus 0.2 m. Model says 0.3.",
+ "by": "Florian",
+ "predicted_m": 0.32,
+ "model_m": 0.46
+}

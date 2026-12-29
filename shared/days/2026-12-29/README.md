@@ -25,3 +25,7 @@ Nothing logged yet.
 
 - **Amado** 07:25–07:25: 2.4 m seen, 2.5 m forecast (estimated); some close-outs. One picture before sunrise, two short breaking peaks far out, offshore spray, long line of white water inside. Size from camera height 20 m and the horizon, plus or minus 0.6 m. Model says 2.5.
 - **Arrifana** 07:27–07:27: 1.8 m seen, 1.7 m forecast (estimated); open faces. One picture before sunrise, high tide just past. Two waves with long unbroken shoulders, not closing out. Size from camera height 48 m and the horizon, checked with the two sitting surfers; plus or minus 0.4 m. Model says 1.7.
+- **Arrifana** 07:48–07:48: 1.9 m seen, 1.7 m forecast (estimated); open faces. One picture at sunrise. Size from camera height and horizon, plus or minus 0.4 m. Model says 1.7.
+- **Mareta** 07:48–07:48: 0.4 m seen, 0.3 m forecast (estimated). Against the sun, plus or minus 0.2 m. Model says 0.3.
+- **Luz** 07:50–07:50: 0.6 m seen, 0.7 m forecast (estimated). Measured against people standing at the water, plus or minus 0.2 m. Model says 0.7.
+- **Meia Praia** 07:50–07:50: 0.7 m seen, 0.6 m forecast (estimated); open faces. Narrow view beside the harbour wall, size from the camera height, plus or minus 0.3 m. Model says 0.6.

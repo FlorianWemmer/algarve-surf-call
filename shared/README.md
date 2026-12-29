@@ -15,13 +15,13 @@
 - Zavial point: +29%
 - Martinhal: -24%
 - Beliche: +22%
+- Meia Praia: +9%
 - Barranco: +6%
 - Ingrina: +6%
 - Salema: +6%
 - Burgau: +6%
-- Luz: +6%
 - Porto de Mós: +6%
-- Meia Praia: +6%
 - Vau: +6%
 - Praia da Rocha: +6%
 - Tonel: +3%
+- Luz: +3%
