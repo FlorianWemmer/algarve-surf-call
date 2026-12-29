@@ -1105,7 +1105,7 @@ function drawLog() {
     ${aged()}${missing.map(x => `<p class="note care">${icon('info')}<span>${x}</span></p>`).join('')}
     ${beaches.length ? `<section class="gaps"><header><h2>Beach by beach</h2><ul class="key">${key('', 'At the beach', q.miss, q.checks)}${key('cam', 'Webcam', q.cam_miss, q.cam_sized)}</ul></header>
       <div class="axis" aria-hidden="true"><p><span>${reach} m smaller</span><span>As forecast</span><span>${reach} m bigger</span></p></div>
-      <ul>${beaches.map(({s, all, seen, off}) => `<li>${fold('l-' + s.id)}<summary><span class="nm"><b>${esc(s.name)}</b> <small>${all.length} report${all.length === 1 ? '' : 's'}${seen.length && seen.length < all.length ? `, ${seen.length} with a size` : ''}</small></span><span class="line" aria-hidden="true">${gaps(seen)}</span><span class="off">${seen.length ? bigger(off) : 'no size'}</span>${icon('chevron-down', 20)}</summary><ul>${all.map(report).join('')}</ul></details></li>`).join('')}</ul>
+      <ul>${beaches.map(({s, all, seen, off}) => `<li>${fold('l-' + s.id)}<summary><span class="nm"><b>${esc(s.name)}</b> <small>${all.length} report${all.length === 1 ? '' : 's'}${seen.length && seen.length < all.length ? `<span class="mm">, ${seen.length} with a size</span>` : ''}</small></span><span class="line" aria-hidden="true">${gaps(seen)}</span><span class="off">${seen.length ? bigger(off) : 'no size'}</span>${icon('chevron-down', 20)}</summary><ul>${all.map(report).join('')}</ul></details></li>`).join('')}</ul>
       <p class="after">${q.blind ? '' : 'Compared afterwards, with the weather as it was: a forecast for tomorrow can be further off. '}Every report corrects the next forecast for its beach.</p></section>` : ''}
     ${fold('l-sources', 'from')}${sources()}</details>`;
 }

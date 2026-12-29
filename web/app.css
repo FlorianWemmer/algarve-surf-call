@@ -170,9 +170,9 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 /* Everybody at once. The card below belongs to the one on the lighter ground. */
 .crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1);margin-inline:calc(-1*var(--s2))}
 .crew button{display:grid;justify-items:center;width:100%;padding:var(--s2) 0;border-radius:var(--r-m);line-height:20px;font-size:var(--xs)}
-.crew :is(b,small){max-width:calc(100% - var(--s2));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--xs)}.crew small{color:var(--soft)}
+.crew :is(b,small){max-width:calc(100% - var(--s2));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--xs)}.crew small{color:var(--soft)}@media(max-width:767px){#log .nm .mm{display:none}.crew small{max-width:100%;letter-spacing:-.02em}}
 .crew .face{display:grid;place-items:center;width:44px;height:44px;margin-bottom:var(--s1);border-radius:50%;font-style:normal;font-weight:600;font-size:16px;color:#0b242d;background:light-dark(#fff,#e6eef0);box-shadow:0 0 0 1px light-dark(#0b242d1f,#0000)}
-.crew :is(.open,[data-add]) .face{color:var(--sea);background:none;box-shadow:inset 0 0 0 2px var(--sea)}.crew [data-add] .face{background:var(--pick);box-shadow:none}.crew .open small,.crew [data-add] b{color:var(--sea)}.crew .open small{font-weight:600}.crew [data-add] b{white-space:normal}
+.crew :is(.open,[data-add]) .face{color:var(--sea);background:none;box-shadow:inset 0 0 0 2px var(--sea)}.crew [data-add] .face{background:var(--pick);box-shadow:none}.crew .open small,.crew [data-add] b{color:var(--sea)}.crew .open small{font-weight:600}.crew [data-add] b{white-space:normal;text-align:center}
 .crew [aria-current]{background:var(--card);box-shadow:var(--lift)}.crew [aria-current]:not(.open) .face{color:var(--sea-ink);background:var(--sea);box-shadow:none}
 .crew button:not([aria-current]):hover b{color:var(--sea)}
 .wave{position:relative;isolation:isolate;display:block;width:100%;overflow:hidden;color:#fff;background:#0d4a5c;border-radius:var(--r);cursor:pointer;text-align:start}
