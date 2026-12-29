@@ -12,6 +12,7 @@ Our own sightings are not used here: engine/learn.py applies those on top.
 import gzip, json, math, os, statistics as st, sys
 
 os.environ["SURF_DEFAULT_TASTE"] = "1"
+os.environ["SURF_SIZE"] = "old"              # tunes the factors in spots.json, which only count while engine/sizes.json is switched off
 import backtest, model
 
 ROOT = backtest.ROOT

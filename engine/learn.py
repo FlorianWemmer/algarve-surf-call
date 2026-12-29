@@ -15,7 +15,7 @@ import json, math
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import model, share
+import model, share, sizes
 
 ROOT = Path(__file__).resolve().parent.parent
 SIGHTINGS = ROOT / "shared/sightings"
@@ -108,6 +108,34 @@ def posterior(obs, spots, kind, day=None):
     return out
 
 
+def fitted(seen, base, today):
+    """(lasting correction, {day: correction}, {day: share of the uncertainty that is gone}) with the fitted error structure. seen: sightings with _model."""
+    reg, near = {s["id"]: s["region"] for s in base["spots"]}, lambda o: max(.05, o["_model"])
+    S = []
+    for o in seen:
+        if o.get("face_m") is None or (o["_model"] or 0) <= .1 or date.fromisoformat(o["date"]) > today:
+            continue
+        y, sd, ruler_sd, ruler = sizes.reading(o, o["_model"], reg[o["spot"]])
+        flat = o["face_m"] < .4 and o["_model"] < .5                    # near flat: ratios say little
+        S.append({"spot": o["spot"], "n": date.fromisoformat(o["date"]).toordinal(), "gap": max(-1.2, min(1.2, y - math.log(near(o)))),
+                  "sd": sd * math.sqrt(company(o, seen)) * (1.8 if flat else 1), "ruler": ruler, "ruler_sd": ruler_sd, "face": near(o)})
+    days = sorted({t[:10] for t in base["times"]})
+    light = {d: [i for i, t in enumerate(base["times"]) if t.startswith(d) and 8 <= int(t[11:13]) <= 17] for d in days}
+    ids = [s["id"] for s in base["spots"]]
+    said = lambda id, d: math.exp(sum(math.log(max(.05, base["hours"][id][i]["raw_face"])) for i in light[d]) / max(1, len(light[d])))
+    ask = [(id, date.fromisoformat(d).toordinal(), said(id, d)) for d in days for id in ids]
+    far = [(id, today.toordinal() + 60, 1.3) for id in ids]              # when all that is left is what lasts
+    got = sizes.update(S, ask + far, base["spots"])
+    size = lambda g: math.exp(max(-CAP["height"], min(CAP["height"], g)))
+    it = iter(got)
+    daily, sure = {d: {} for d in days}, {d: {} for d in days}
+    for d in days:
+        for id in ids:
+            g, v = next(it)
+            daily[d][id], sure[d][id] = size(g), v
+    return {id: size(next(it)[0]) for id in ids}, daily, sure
+
+
 SHAPES = ("open", "mixed", "closing")
 LIPS = ("crumbling", "soft", "throwing", "barrelling")
 
@@ -193,16 +221,19 @@ def corrections(raw, today=None):
             H.append((o["spot"], max(-1.2, min(1.2, math.log(max(.1, o["face_m"]) / o["_model"]))), age(o),
                       math.sqrt(company(o, seen)) * (1 if min(o["face_m"], o["_model"]) > .4 else 1.8) * (cam_noise(known[o["spot"]]) if o.get("source") == "cam" else 1.6 if o.get("approx") else 1),
                       date.fromisoformat(o["date"]).toordinal()))   # near flat or not measured: ratios say less
+    sure = {}
     size = lambda day=None: {k: math.exp(v) for k, v in posterior(H, base["spots"], "height", day).items()}
     height = size()
     daily = {d: size(date.fromisoformat(d).toordinal()) for d in sorted({t[:10] for t in base["times"]})} if H else {}
-    today_ = shared_day(seen, height)
+    today_ = {} if sizes.ON else shared_day(seen, height)        # the fitted structure has its own share for a day the whole coast is off
     for d in daily:
         for back, keep in ((0, 1.0), (1, NEXT_DAY)):
             e = today_.get((date.fromisoformat(d) - timedelta(days=back)).isoformat())
             if e:
                 daily[d] = {s: daily[d].get(s, 1.0) * math.exp(keep * e) for s in known}
                 break
+    if sizes.ON:
+        height, daily, sure = fitted(seen, base, today) if H else ({}, {}, {})
     sized = model.run(raw, {"height": height, "daily": daily, "quality": {}}) if height else base
     closes = limits(seen, sized, known)
     if closes:
@@ -223,6 +254,6 @@ def corrections(raw, today=None):
     sized_ = [o for o in log if o["face_m"] is not None and o["said"] is not None]
     ours, cams = [o for o in sized_ if o["source"] != "cam"], [o for o in sized_ if o["source"] == "cam"]
     blind = [o for o in ours if o["blind"]]
-    return {"closes": closes, "height": height, "daily": daily, "quality": {lv: posterior(q, base["spots"], "quality") for lv, q in Q.items()}, "log": log,
+    return {"closes": closes, "height": height, "daily": daily, "sure": sure, "quality": {lv: posterior(q, base["spots"], "quality") for lv, q in Q.items()}, "log": log,
             "score": {"checks": len(ours), "miss": miss(ours), "blind": len(blind), "blind_miss": miss(blind),
                       "cams": sum(o["source"] == "cam" for o in log), "cam_sized": len(cams), "cam_miss": miss(cams)}}

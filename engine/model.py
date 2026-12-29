@@ -8,7 +8,7 @@ Steps, per spot and hour
            models disagree up to 19-fold inside the bays: geometric mean of rays traced over the real sea floor
            (research/seafloor.md) and an estimate from diffraction (engine/geometry.py); plus local S-E sea
  3 break   deep-water height + period -> breaking face height (Komar & Gaughan 1973, scaled to faces)
- 4 learn   multiply by the correction learned from our own diary (engine/learn.py)
+ 4 learn   multiply by the correction learned from our own diary (engine/learn.py); on trial: size and range learned from every old sighting at once (engine/sizes.py)
  5 wind    how each wind direction behaves at that beach, from local knowledge
  6 tide    where we are between low and high, against what the spot likes
  7 shape   the chance that the whole beach closes out: size against what the banks hold, and tide
@@ -20,7 +20,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from statistics import NormalDist
 
-import session as after, terrain, tide, trip
+import session as after, sizes, terrain, tide, trip
 
 ROOT = Path(__file__).resolve().parent.parent
 LEVELS = ("beginner", "advanced", "expert")
@@ -38,6 +38,8 @@ TRANSFER = json.loads(_f.read_text(encoding="utf-8")) if _f.exists() else {}
 AT_BEACH = (.65, 1.45)              # 8 of 10 sizes read off webcams on ordinary days lay between these shares of ours (research/statistics_audit.md)
 LONG = .10                         # round the cape and in the bays, waves come in this much smaller per 3 s of period above 12 s, and bigger below:
                                    # 200 webcam pictures on 110 ordinary days say .15 (.11 to .20), guides' reports .09. Direction showed nothing reliable.
+if sizes.ON:
+    LONG = 0.0                     # period and direction are fitted per beach in sizes.json
 EASTERLY = 1.23                                   # same, for easterly sea on the south coast (Faro buoys)
 SHORT = [(6, .6), (9, .82), (12, 1.0)]
 SPREAD = [(5, 30), (9, 22), (13, 16), (18, 13)]   # degrees either side of the main direction, by period
@@ -170,7 +172,7 @@ def prepare(raw):
             peak = max(1.05, min(1.5, st.median(peaks) / tm)) if peaks and tm else PEAK
             noaa = g("wave_height_ncep_gfswave016")
             rows.append({"k": k, "noaa": best / noaa if best and noaa and noaa > .3 else None, "spread": spread, "n": len(hs), "hs": best, "peak": peak,
-                         "tp": st.median(peaks) if peaks else None, "dir": g("wave_direction_meteofrance_wave") or g("wave_direction_ncep_gfswave016")})
+                         "lead": days_ahead(raw, c["time"][i]), "tp": st.median(peaks) if peaks else None, "dir": g("wave_direction_meteofrance_wave") or g("wave_direction_ncep_gfswave016")})
         off[key] = rows
     for c in raw["waves"].values():
         a, b = (c.get(f"wave_height_{m}") or [] for m in ("meteofrance_wave", "ncep_gfswave016"))
@@ -425,7 +427,8 @@ def odds(spot, level, hours, a, b, lead=0.0, looks=0, **known):
 
     looks: how often we have seen this beach ourselves. That narrows the part of the miss that belongs to the beach.
     """
-    sd = math.sqrt(MISS_DAY ** 2 + (lerp(lead, RANGE) / 1.28) ** 2 + MISS_BEACH[spot["region"]] ** 2 / (1 + 2 * looks))
+    own = [r["sd"] for r in hours[a:b] if r.get("sd") is not None]
+    sd = sum(own) / len(own) if own else math.sqrt(MISS_DAY ** 2 + (lerp(lead, RANGE) / 1.28) ** 2 + MISS_BEACH[spot["region"]] ** 2 / (1 + 2 * looks))
     got = [session(spot, level, hours, a, b, math.exp(sd * s), MISS_WIND * w, MISS_START * l, MISS_TURN * t, **known) for s, w, l, t in DRAWS]
     return [round(sum(x >= GOOD for x in got) / len(got), 2), round(sum(x < WASTED for x in got) / len(got), 2), round(sum(got) / len(got), 1)]
 
@@ -446,9 +449,15 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     per = sum(h * h * t * t for h, t, _ in parts) / flux if e else 0  # each train counts by the flux it brings to the break
     tf, trend = tide_state(z, ext, i)
     raw_face *= spot["factor"]
-    if spot.get("tide_size"):                                     # beaches that nearly stop breaking at some tide
+    sd = None
+    if sizes.ON:
+        ahead = lerp(o["lead"], RANGE) * (1.45 if o["spread"] > APART and o["lead"] > 1 else 1)          # today's forecast error is part of the fitted day error
+        raw_face, sd = sizes.fused(spot, raw_face, parts, per, tf, math.sqrt(max(0, ahead ** 2 - RANGE[0][1] ** 2)) / sizes.Z80)
+    elif spot.get("tide_size"):                                     # beaches that nearly stop breaking at some tide
         raw_face *= lerp(tf, [(0.1, spot["tide_size"][0]), (0.5, spot["tide_size"][1]), (0.9, spot["tide_size"][2])])
     face = raw_face * corr.get("daily", {}).get(day, corr["height"]).get(spot["id"], 1.0)
+    if sd is not None:
+        sd = sizes.narrower(spot, sd, corr.get("sure", {}).get(day, {}).get(spot["id"], 0.0))          # what fresh sightings tell us narrows the range
     closing = shape(spot, {"face": face, "tide": tf}, corr.get("closes", {}).get(spot["id"], 1.0))
     w = raw["wind"][spot["wind"]]
     sp, gu, wd = blend_wind(w, i)
@@ -460,7 +469,8 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     ws, sector, lee = wind_score(sp, gu, wd, spot)
     storm = after.thunder(w, i)
     water = currents.current(spot, parts, face, (tf, z[i], trend), (sp, gu, wd))                # for information: in the score it did not beat the value from local knowledge
-    return {"gone": gone, "storm": storm, "parts": parts, "face": face, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
+    lo, hi = (math.exp(-sizes.Z80 * sd), math.exp(sizes.Z80 * sd)) if sd is not None else AT_BEACH
+    return {"gone": gone, "storm": storm, "parts": parts, "face": face, "lo": face * lo, "hi": face * hi, "sd": sd, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
             "ws": ws, "tide": tf, "trend": trend, "shape": closing, "current": water, "drift": abs(water["along"]), "backwash": terrain.backwash(spot["id"], z[i]), "spread": o["spread"], "src": src,
             "fit": {lv: fit(spot, lv, face, per, ws, tf, corr["quality"].get(lv, {}).get(spot["id"], 0), trend > 0, closing) if not gone and storm < after.STORMY else 0.0 for lv in LEVELS}}
 
@@ -494,7 +504,7 @@ def load_spots():
             s["wrap"], s["wrap_scale"] = wraps[s["id"]]["share"], wraps[s["id"]]["scale"]
             if SEAFLOOR == "blend" and "scale" in TRANSFER.get(s["id"], {}):      # the log correction, refitted for the blend
                 s["wrap_scale"], s["floor_scale"] = 1, TRANSFER[s["id"]]["scale"]
-    return spots
+    return [sizes.pure(s) for s in spots] if sizes.ON else spots
 
 
 def run(raw=None, corr=None):

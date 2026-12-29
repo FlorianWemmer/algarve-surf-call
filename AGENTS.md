@@ -37,6 +37,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
    - A cam sighting with a size moves its own spot about a sixth of the way, others hardly at all. The page and the daily log judge cams separately from what people saw.
    - Without a browser, skip this step and say so.
 4. **Second opinions.** `python3 engine/check.py` prints two outside forecasts and saves a few stills. For your judgement only; never put them on the page. Official sea warnings now come with every update (`python3 engine/session.py warnings`): orange closes the day for beginners, red for everybody.
+   - `python3 engine/two_sizes.py`: when it names a winner, tell the group before you switch.
 5. **Judge.** Read the call against all of it, `research/local_knowledge.md` and yesterday's result. If something matters that the numbers can't show, write one short sentence (under 90 characters) to `shared/days/<day>/note.txt`; it appears at the top of the page. If the day taught something, add a sentence or two to `shared/days/<day>/learned.txt`. Then `python3 surf.py sync`.
 6. **Answer** in chat, short: where, when, what to expect per level, what the cams showed, what changed since yesterday, how far off we were.
 
@@ -67,6 +68,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `engine/recommend.js`, `engine/recommend.py` | which beach suits whom: level, stance, board, paddle power, alone or as a group. Same rules in both languages, `engine/people_check.py` compares them. Never changes the forecast (`research/planner_api.md`) |
 | `data/geo/shallows.json.gz` | depth of the shallows and the foam seen on 24 and 26 Dec 2026, 26 beaches (`research/shallows.md`) |
 | `data/geo/lineup.json` | where surfers wait at Arrifana and Amado, groups only, from 21 days of webcam stills (`research/lineup.md`) |
+| `engine/sizes.py`, `engine/two_sizes.py` | a second size model on trial, switched off. Every update saves its forecast too; `python3 engine/two_sizes.py` shows which is closer. Switch only by the rule in `research/tests/two_versions/` |
 | `engine/sets.py` | how often main sets come, how big and frequent the waves in between are; tested on 12 buoys (`research/sets.md`) |
 | `engine/check_engine.py` | about 40 self-tests in 2 seconds: run it after every change to the engine |
 | `engine/crowd.py` | surfers to expect at each beach and hour. Learns from `research/crowd_counts*.csv` and from `crowd` in the diary: `python3 engine/crowd.py fit` |

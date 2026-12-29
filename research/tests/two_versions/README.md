@@ -9,3 +9,7 @@ Both forecasts were saved here on 29 December at 01:22, for five days. Rule, wri
 1. Compare with every size seen from 29 December on: videos first, then eyes, then webcams, one value per beach and day.
 2. `new` replaces `old` if its typical miss is not larger, on at least 25 beach-days, and it does not miss Cabanas, Zavial and Beliche by more than `old` does.
 3. The sealed half of the reports is opened once, for the version that wins.
+
+From the night of 29 December every update saves both forecasts by itself (`shared/forecasts`, key `new`). `python3 engine/two_sizes.py` applies rules 1 and 2. The last double forecast made before a look counts, so both versions may learn from earlier looks.
+
+A third idea, a wave simulation from the open sea to the beach, was tested the same night and not adopted (`research/simulation.md`): equal on webcams (-0.003, -0.013 to 0.006), worse on old reports (+0.031, 0.007 to 0.057).
