@@ -3362,16 +3362,19 @@ function makeRider(T,scene,sea,camera,contact) {
     const advance=dives ? track*2.6*smooth(dt,-1.65,1.65)
       : active*.9*smooth(dt,-2.4,2.3)*(1-smooth(dt,2.3,Math.max(2.94,span)));
     let yaw=Math.PI+lerp(.44*Math.cos(seed)+.15*Math.sin(.58*clock+seed),seaYaw,stance);
-    let travelYaw=seaYaw, distance=advance;
+    let travelYaw=seaYaw, distance=advance, drive=1;
     if (chase) {
       // Turn, sprint down the swell, then turn out before paddling back.
+      // Let the last pull run out with the glide. The return stroke
+      // starts once the board points offshore and moves back.
+      drive=smooth(u,-.55,-.38)*(1-smooth(u,-.03,.12))+smooth(u,.55,.69);
       const turnIn=smooth(u,-1,-.48)*(1-smooth(u,.12,.58));
       travelYaw=clamp(seaYaw,-.35,.35);
       yaw+=turnIn*(travelYaw-yaw);
       distance=-Math.min(base.chase,.40*span)*(.78+.22*effort)*
               smooth(u,-.49,.16)*(1-smooth(u,.55,1));
     }
-    return {yaw,travelYaw,distance,track,height,breaking,lip,stance,diveTime:dives ? dt : Infinity};
+    return {yaw,travelYaw,distance,track,height,breaking,lip,stance,drive,diveTime:dives ? dt : Infinity};
   }
   // Distances in the beach frame are metres. Integrate a two-second
   // acceleration and coast to a stop before turning in the shallows.
@@ -3424,8 +3427,9 @@ function makeRider(T,scene,sea,camera,contact) {
     anchor.y=-(.05+.012*sit)*(1-duck);
     part(point(0,.02,0),1+.05*build,1,boardLength,boards[i%boards.length],board);
     const strokePhase=clock*(4.3+.21*Math.sin(seed))+seed-Math.PI/2;
-    const paddle=smooth(prone,0,.56);
-    const roll=strokeLean(collar,strokePhase,prone*(1-grip));
+    const drive=motion.drive??1;
+    const paddle=drive*smooth(prone,0,.56);
+    const roll=strokeLean(collar,strokePhase,drive*prone*(1-grip));
     const spine=collar.clone().sub(hip).normalize();
     const across=point(Math.cos(twist),0,-Math.sin(twist));
     across.addScaledVector(spine,-across.dot(spine)).normalize();
