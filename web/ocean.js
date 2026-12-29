@@ -3021,12 +3021,15 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         // The west border is only 434 m off Cabo de São Vicente. Fade
         // the open sea into the background without fading the headland.
         float west=st.x+.045*smoothstep(0.,8.,world.y);
-        float edge=min(min(west,1.-st.x),min(st.y,1.-st.y));
+        float remaining=min(1.-st.x,min(st.y,1.-st.y));
+        float edge=min(west,remaining);
         c=mix(water,c,smoothstep(0.,.042,edge));
         float relief=0.;
         if (morph>0.) {
           vec2 xy=(st-.5)*vec2(2.,-2.)*halfSpan;
           vec3 b=sampleBed(xy,detail);
+          // Keep the surveyed shallows as opaque as the adjoining headland.
+          edge=min(west+.045*b.y*smoothstep(-10.,-3.,b.x),remaining);
           // Let the normal water blend resume in the submerged fringe.
           // Otherwise the rectangular crop is visible from high overhead.
           relief=b.z*smoothstep(-3.,0.,b.x);
