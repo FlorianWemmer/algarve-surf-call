@@ -202,6 +202,9 @@ function profileAt(data,x,distance,group) {
   return ((1-v+j)*row(j)+(v-j)*row(j+1))/255;
 }
 
+// Time for a roller two face heights long to pass at crest speed.
+const rollerDuration = 'clamp(2.*face*k/omega,.18,.19*cycle)';
+
 const waves = `
 uniform float clock, face, omega, k, wind, closing, pitching;
 uniform float excursion, groupSpeed, interval, between;
@@ -527,6 +530,10 @@ function crestSpray(T,uniforms) {
           float offset=mod(phase+3.14159265,6.2831853)-3.14159265;
           d=bank-offset/rate;
           d-=(phaseAt(x,d,time)-(phase-offset))/rate;
+          // Launch across the moving roller instead of along a single line.
+          float cycle=6.2831853/omega;
+          float across=fract(position.y+u)-.5;
+          d+=across*${rollerDuration}*omega/rate;
           falloff=(1.-smoothstep(2.4,3.14,abs(offset)))*smoothstep(-26.,-18.,d-bank)*(1.-smoothstep(1.,5.,d-bank));
           if(falloff<=0.)return;
         } else {
@@ -1013,9 +1020,8 @@ void main(){
   float foam = .5*noiseAt(q)+.28*noiseAt(q*3.1)+.14*noiseAt(q*9.)+.08*noiseAt(q*20.);
   float elapsed=mod(crest.x,6.2831853)/omega;
   float cycle=6.2831853/omega;
-  // Convert a roller length in wave heights to seconds at crest speed.
   // Seed the next pass with the remaining bubbles from the previous one.
-  float duration=clamp(2.*face*k/omega,.18,.19*cycle);
+  float duration=${rollerDuration};
   float roller=1.-smoothstep(.12*duration,duration,min(elapsed,cycle-elapsed));
   float residual=exp(-elapsed/6.5)*mix(exp(-cycle/6.5),1.,smoothstep(0.,.5*duration,elapsed));
   float froth = crest.w*roller*max(crest.y,.84*crest.z);
