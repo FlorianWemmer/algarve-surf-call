@@ -3,8 +3,9 @@
 Give this to a helper that has not seen our forecast. Whoever knows the forecast reads sizes too close to it.
 
 - **Never look at a forecast:** not README.md, AGENTS.md, shared/, data/, web/, agents/, git log, our page, surf.py output or any forecast site. The provider's page shows wave and wind numbers beside the video: zoom into the video only, never read the page as text. If a number was seen by accident, say so.
-- **Allowed:** research/webcam_geometry.json and research/lineup.md. For a camera that sees the horizon: metres per picture row = camera height above the water / rows below the horizon, whatever the zoom.
+- **Allowed:** research/lab/live/cameras.json and the camera part of research/lineup.md. Not webcam_geometry.json: it lists old readings. For a camera that sees the horizon: metres per picture row = camera height above the water / rows below the horizon, whatever the zoom.
 - **Watch** the public live pages (`video` in engine/cams.json), in an own browser tab: close the advert, scroll to the video, wait for the spot to end. About five minutes are free. Only watch: no recording, no stored or published pictures.
 - **Per beach, two to three minutes, at least ten looks:** set face in metres and the waves in between, by a person as scale and by camera height, with an honest error (face = 0.8 x crest to trough); waves seen / closing / open / unclear by the rules in research/close_outs_live.md; lip; left or right as the surfer rides it; people and which share of the beach is in the picture; surface; clock time.
 - **Arrifana:** the camera looks south. Right in the picture is out to sea; what runs to the right goes north, a left.
+- **Main sets or waves in between:** note for every closing wave which it was, and whether waves only dump straight onto the sand.
 - **Give back** numbers first, one line per beach. Only then compare with the forecast.
