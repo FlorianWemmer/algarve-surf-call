@@ -496,14 +496,13 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
     float angle=mod(-phase,6.2831853);
     float rate=k*incidence.y;
     float age=(slope+(bank-d)*rate)*sqrt(9.81/face)/omega;
-    float developed=smoothstep(1.5,2.55,age);
+    float developed=lip*smoothstep(1.5,2.55,age);
     // sin(phase) also vanishes at the trough. Keep its depth unchanged.
     float approach=smoothstep(-4.,-.75,age)*(1.-developed)*smoothstep(-.85,-.12,peak)
        *smoothstep(.04,.55,activeRoller)*(1.-smoothstep(10.,20.,abs(db)));
-    // The lip widens along the peeling crest. Use its extent for both
-    // profiles. Foam from smaller waves can fill an open shoulder
-    // without displacing the entire face at a depth-band boundary.
-    float shape=lip*(approach+inside*developed);
+    // Retain the shoaling profile on the open shoulder until the
+    // peeling section reaches it. Foam can spread ahead of the lip.
+    float shape=approach+inside*developed;
     if(shape>0.){
       // Shorten the front and lengthen the back. The unweighted
       // mapping preserves extrema and mean at fixed depth.
