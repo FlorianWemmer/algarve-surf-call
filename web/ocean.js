@@ -2329,7 +2329,8 @@ void main(){
   // mirror the water in front, so that each keeps its own shade.
   vec2 toEye=v.xz/max(.001,length(v.xz));
   float lean=max(0.,-dot(perturb,toEye)), room=.34*max(.04,dot(n,v))/max(.05,length(v.xz));
-  perturb+=toEye*(lean-room*log(1.+lean/room));
+  float folded=lean-room*log(1.+lean/room);
+  perturb+=toEye*folded;
   n = normalize(n+vec3(perturb.x,0.,perturb.y));
   // Ripples hide their far sides. Ease a facet that turns away back toward
   // the eye, without a kink, or whole patches end up at one flat Fresnel value.
@@ -2454,6 +2455,7 @@ void main(){
   lifted.y*=mix(1.,.5,max(sceneTint[7].y,smoothstep(40.,200.,r)));
   lifted=normalize(lifted);
   vec3 bounce=mix(body,sky(lifted,0.),above);
+  float shored=0.;
   if (shoreWeight>0.) {
     // Start from a far shore, probing a mapped stack first when
     // it overlaps this ray. The mirror depth gives the range to refine.
@@ -2494,15 +2496,16 @@ void main(){
 #endif
     // A ray that would dip shows water, not the far shore.
     gain*=.72*smoothstep(-.12,.10,dip);
-    float clear=1.-gain*shore.a;
+    shored=gain*shore.a;
+    float clear=1.-shored;
     visibility*=clear;
     bounce=sqrt(bounce*bounce*clear+gain*shore.rgb*shore.rgb);
     if (riderWeight>0.) {
       // A reflected torso is close to the surface. Intersect the ray with
       // its height plane instead of sampling at the distant cliff position.
       vec4 rider=shoreMatrix*vec4(world+ray*(.46/max(.04,ray.y)),1.);
-      vec2 uvR=rider.xy/max(.05,rider.w);
-      float presence=riderWeight*smoothstep(.01,.09,ray.y)*(1.-smoothstep(.87,1.,max(abs(uvR.x),abs(uvR.y))));
+      vec2 uvR=rider.xy/max(.05,rider.w)+vec2(.10,.03)*fine;
+      float presence=riderWeight*smoothstep(.01,.09,ray.y)*(1.-smoothstep(.87,1.,max(abs(uvR.x),abs(uvR.y))))*(.85-.5*smoothstep(0.,.10,folded))*(1.-.6*smoothstep(12.,70.,r));
       vec4 figure=texture2D(riderView,uvR*.5+.5,-1.);
       // A wave behind the surfer cannot reflect their silhouette.
       // Undo coverage and depth encoding together before the comparison.
@@ -2534,6 +2537,12 @@ void main(){
   bounce=mix(bounce,vec3(dot(bounce,vec3(.2126,.7152,.0722))),.14);
   vec3 inner=body*fillLight*(1.-.51*diffuseShade*sunFacing);
   vec3 c=sqrt(mix(inner*inner,bounce*bounce,fresnel));
+#ifndef JET
+  // The slopes pressed together above are seen edge on, where water is a full
+  // mirror. They draw thin bright lines of low sky along the ripples.
+  float line=1.-exp(-folded/.05);
+  c+=.30*line*line*(1.-smoothstep(45.,170.,r))*(1.-wallSlope)*(1.-.55*shored)*max(vec3(0.),mix(horizonLight(ray),sceneTint[3],.35)*fillLight-c);
+#endif
 #ifndef JET
   c=mix(c,vec3(.022,.17,.165)*fillLight,.15*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #else
@@ -3942,7 +3951,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
                             mix(vec3(.385,.375,.36),vec3(.43,.365,.29),smoothstep(.46,.70,rust)),schist);
         rockAlbedo=mix(rockAlbedo,vec3(.76,.725,.65),(1.-schist)*(1.-smoothstep(.34,.52,rust)));
         rockAlbedo=mix(rockAlbedo,vec3(.50,.42,.35),west);
-        rockAlbedo=mix(rockAlbedo,mix(vec3(.60,.33,.22),vec3(.68,.47,.33),smoothstep(.40,.66,rust)),redbed);
+        rockAlbedo=mix(rockAlbedo,mix(vec3(.50,.355,.275),vec3(.63,.50,.385),smoothstep(.36,.64,rust)),redbed);
         // Wind and feet pock the dry sand. The last tide leaves it smooth.
         float dry=smoothstep(.1,.9,bed.y-recentHigh);
         vec3 pocks=texture2D(foamTile,bed.xz*.21).rgb, dimples=texture2D(foamTile,bed.zx*.063+.2).rgb;
@@ -3969,7 +3978,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float open=visibilityAt(point,flatN,sunDir), direct=directSun*max(0.,dot(n,sunDir))*open;
         vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
-        rock=mix(rock,vec3(.62,.37,.26),redbed);
+        rock=mix(rock,vec3(.54,.41,.325),redbed);
         // The ortho resolves the broad colour of exposed rock, not the
         // vertical face. Borrow its tint without re-lighting cast shadows.
         float exposed=landPhoto*(1.-sand)*smoothstep(1.8,4.,bed.y)*(1.-smoothstep(.68,.93,up));
