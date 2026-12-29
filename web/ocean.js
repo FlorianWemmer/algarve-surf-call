@@ -1596,6 +1596,9 @@ function makeRider(T,scene,sea) {
       part(hand,.045,.066,.054,skin);
     }
   }
+  function lipRise(start,wall) {
+    return wall.height>=.9 && wall.lip>=.60 ? wall.height*(wall.lip-start.lip) : 0;
+  }
   // Find the strongest pitching section at the time the crest reaches
   // each board. The closest eligible paddler has priority on each side.
   function priority(omega,k,period,third) {
@@ -1618,9 +1621,8 @@ function makeRider(T,scene,sea) {
     // A lip that closes suddenly across the chosen line can catch a rider.
     let fall=0, steepest=.30;
     for (const x of winners) {
-      const start=sample(x), wall=sample(x+3*Math.sign(x));
-      const rise=wall.height*(wall.lip-start.lip);
-      if (wall.height>=.9 && wall.lip>=.60 && rise>steepest) { fall=x; steepest=rise; }
+      const rise=lipRise(sample(x),sample(x+3*Math.sign(x)));
+      if (rise>steepest) { fall=x; steepest=rise; }
     }
     return {winners,fall};
   }
@@ -1631,9 +1633,9 @@ function makeRider(T,scene,sea) {
     const open = 1-sea.closing.value;
     const ride = Math.min(limit,3.8,14/speed,period*.58);
     // Integral of a smooth velocity ramp. Ease onto the crest and off again.
-    const ramp = (a,b) => {
-      const u = clamp((t-a)/(b-a),0,1);
-      return (b-a)*u*u*u*(1-.5*u)+Math.max(0,t-b);
+    const ramp = (a,b,at=t) => {
+      const u = clamp((at-a)/(b-a),0,1);
+      return (b-a)*u*u*u*(1-.5*u)+Math.max(0,at-b);
     };
     const peak = lane || -3*open;
     const set = Math.floor(sea.clock.value/cycle);
@@ -1693,9 +1695,16 @@ function makeRider(T,scene,sea) {
       }
     }
     const {grip,press,kick,duck:tuck}=divePose(dt);
-    // This is animation timing, never a probability of falling.
-    const wipe = lane ? owners.fall===lane : caught && (rideFace>=1.5 || (rideFace>=.8 && sea.closing.value>=.6)) && set%2===1;
-    const age = t-Math.min(.94,ride*.45);
+    // A solo rider can also be caught by a lip closing across the line.
+    // Sample the same crest twice and keep the decision fixed for the ride.
+    const release=Math.min(.94,ride*.45), age=t-release;
+    let wipe=owners?.fall===lane;
+    if (!lane && caught) {
+      const next=peak-pace*ramp(.1,.7,release), phase=3*set*tau;
+      const startLip=sectionAt(peak,depth(peak,0,0),elapsed+2,phase);
+      const wall=sectionAt(next,depth(next,release,0),elapsed+2+release,phase);
+      wipe=lipRise(startLip,wall)>.30;
+    }
     const flight = wipe ? Math.max(0,age) : 0;
     // Let the legs trail through the splash before folding back onto the board.
     const drop = caught ? (wipe ? 1-smooth(flight,.70,1.50) : 1-smooth(t,ride-.48,ride+.3)) : 0;
