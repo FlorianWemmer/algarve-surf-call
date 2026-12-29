@@ -3853,7 +3853,7 @@ const looks={
   'ponta-ruiva':{turn:[-66,-68]},           // the red cliff
   telheiro:{turn:[64,62]},                  // the cliffs towards Cape St. Vincent
   beliche:{turn:[57,-50]},                  // phone: the end of the cliff; computer: the cape
-  tonel:{turn:[-112,-72]},                  // the rock in the bay: on the other side it stands in front of the line-up
+  tonel:{turn:[-100,-72]},                  // the rock in the bay: on the other side it stands in front of the line-up
   mareta:{turn:[-60,-62]},                  // the point of Sagres, the sun sets behind it
   martinhal:{turn:[21,28]},                 // the islets offshore
   barranco:{turn:[-62,-62]},
