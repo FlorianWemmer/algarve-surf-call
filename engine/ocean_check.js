@@ -51,7 +51,15 @@ for (const tide of [-1.5,0,.5]) {
   const bank=offshoreDistance(spot,tide,.78);
   near(bank,-10*(1+tide));
   const active=tex.slice();
-  fillProfiles(spot,bank,0,[],tide,.78,1,tex,active);
+  const edge=new Uint8Array(profileSize*4);
+  fillProfiles(spot,bank,0,[],tide,.78,1,tex,active,edge);
+  const middle=4*((profileSize-1)/2);
+  assert.ok(edge[middle+2]>0);
+  near((256*edge[middle]+edge[middle+1])/32-800,-19,.032);
+  // On a fallback bank the sine moves the break, not the shoreline.
+  fillProfiles(spot,bank,0,[],tide,.78,0,tex,active,edge);
+  near((256*edge[middle+4]+edge[middle+5])/32-800,-19,.032);
+  fillProfiles(spot,bank,0,[],tide,.78,1,tex,active,edge);
   near(profileAt(active,0,0,1),1);
   near(profileAt(active,0,0,.5),0);
   near(profileAt(tex,0,12,1),0);

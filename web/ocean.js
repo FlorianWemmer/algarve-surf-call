@@ -65,7 +65,7 @@ function propagate(depths,incident,heights,rollers,start,stride) {
     rollers[index]=breaking ? Math.round(255*Math.min(1,(1-stable/flux)/.73)) : 0;
   }
 }
-function fillProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers) {
+function fillProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,edge) {
   const a=spot.facing*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
   const depths=new Float32Array(profileSize);
   for (let i=0;i<profileSize;i++) {
@@ -75,10 +75,33 @@ function fillProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers) {
       const q=offset+bank-j*shoreStep;
       depths[j]=tide-groundAt(spot,c*x+s*q,-s*x+c*q);
     }
+    // First wet-to-dry crossing, never an isolated inland pool.
+    const j=depths.findIndex(d=>d<=0), u=i*4;
+    edge.fill(0,u,u+4);
+    if (j>0 && j<profileSize-1) {
+      const distance=shoreStep*(j-1+depths[j-1]/(depths[j-1]-depths[j]));
+      const z=distance-29-bank;
+      const stored=Math.round((z+800)*32), q=offset+771-stored/32;
+      const slope=(depths[j-1]-depths[j])/shoreStep;
+      if (slope<.18 && Math.abs(groundAt(spot,c*x+s*q,-s*x+c*q)-tide)<.10) {
+        edge[u]=stored>>8;
+        edge[u+1]=stored&255;
+        edge[u+2]=Math.max(1,Math.round(slope*1275));
+        edge[u+3]=1+Math.round((distance-(width ? 0 : bank)+10)/1.35);
+      }
+    }
     for (let band=0;band<4;band++) {
       propagate(depths,face*(band+1)/4,heights,rollers,i*4+band,4*profileSize);
     }
   }
+  // Skip discontinuous transects rather than drawing a line across a headland.
+  let previous=null;
+  for (let i=0;i<edge.length;i+=4) {
+    const z=edge[i+2] ? (edge[i]*256+edge[i+1])/32 : null;
+    if (z!==null && previous!==null && Math.abs(previous-z)>12) edge[i+2]=edge[i-2]=0;
+    previous=z;
+  }
+  for (let i=0;i<edge.length;i+=4) if (!edge[i+2]) edge.fill(0,i,i+4);
 }
 // Match the filtered texture read when a surfer meets the same crest.
 function profileAt(data,x,distance,group) {
@@ -449,8 +472,50 @@ float visibilityAt(vec3 point,vec3 plane,vec3 sun) {
   return 1.;
 #endif
 }`;
+// Shared veneer on either side of the surveyed waterline.
+const swashLayer=`
+uniform sampler2D edgeProfile;
+uniform vec3 incidence;
+vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
+  // Never interpolate a surveyed position against an invalid column.
+  float column=.5*${(profileSize-1).toFixed(1)}+p.x/${lateralStep.toFixed(1)};
+  vec2 uv=vec2((floor(column)+.5)/${profileSize.toFixed(1)},.5);
+  vec4 left=texture2D(edgeProfile,uv);
+  vec4 right=texture2D(edgeProfile,uv+vec2(1./${profileSize.toFixed(1)},0.));
+  if (min(left.b,right.b)==0.) return base;
+  vec4 info=mix(left,right,fract(column));
+  float along=p.y-(dot(info.rg,vec2(256.,1.))*255./32.-800.);
+  float toe=1.-smoothstep(.5,4.,-along);
+  float weight=strength*toe*(1.-smoothstep(375.,400.,abs(p.x)))*smoothstep(.08,.47,face);
+  if (weight<.01 || along>21.) return base;
+  float slope0=clamp(.2*info.b,.025,.12);
+  float path=(info.w*255.-1.)*1.35-10.;
+  vec3 detail=texture2D(grain,p*.0042).rgb-.5;
+  vec3 bands=texture2D(grain,p*.00038).rgb-.5;
+  float phase=omega*(clock-2.)+k*(p.x*incidence.x-incidence.y*path);
+  float cycle=fract(phase/6.2831853+.18*bands.g);
+  float t=min(cycle/.36,(1.-cycle)/.64);
+  // Swash scale only, not an extreme run-up prediction. Use the same
+  // offshore height proxy as research/lab/terrain/backwash.py.
+  float scale=sqrt((face/1.5)*1.56*(.563*slope0*slope0+.004))*6.2831853/omega;
+  float reach=min(17.,.35*scale/slope0)*(.78+.34*bands.b);
+  float front=reach*t*(2.-t)+.81*detail.r+1.32*bands.r;
+  float depth=front-along;
+  vec3 sheen=mix(vec3(.20,.39,.405),vec3(.67,.77,.82),pow(1.-clamp(eyeY,0.,1.),3.));
+  float film=smoothstep(-.48,.44,depth);
+  vec3 wash=mix(base,sheen+.1*detail.b,film*(.95-.48*smoothstep(0.,8.,along)));
+  float stripe=1.-smoothstep(.08,.9+.59*(1.-smoothstep(.12,.35,eyeY)),abs(depth));
+  float recede=smoothstep(.3,.62,cycle)*(1.-smoothstep(.85,1.,cycle))*
+               (1.-smoothstep(.2,3.8,abs(depth+2.3+.9*detail.r)));
+  float streak=smoothstep(.09,.39,detail.b+.37*bands.r);
+  float lace=mix(.4,.95,smoothstep(-.3,.31,detail.g));
+  wash=mix(wash,vec3(.88,.94,.92),min(1.,lace*stripe+.48*streak*recede+.14*streak*film));
+  return mix(base,wash,weight);
+}`;
+
 const water = light + atmosphere + staticShadow + `
 uniform float face, wind, drift, k, omega, pixelHeight;
+${swashLayer}
 uniform mat4 projectionMatrix;
 #ifndef JET
 varying vec2 rest;
@@ -674,6 +739,7 @@ void main(){
     }
   }
 #endif
+  if(column<1.15) c=swashFilm(c,p,v.y,(1.-cover)*(1.-shoal)*(1.-smoothstep(.4,1.15,column)));
   c*=1.-diffuseShade*(.06+.34*cover);
   gl_FragColor=vec4(air(c,world,1.),1.);
 }`;
@@ -938,7 +1004,7 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
   coast.add(new T.Mesh(g,material));
 }
 
-function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint}) {
+function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,edgeProfile,clock,omega,k,face,incidence}) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
   const bearing = spot.facing*Math.PI/180, c = Math.cos(bearing), s = Math.sin(bearing);
@@ -1077,7 +1143,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
   geometry.computeVertexNormals();
   geometry.userData.height=coastHeight(geometry,step);
   return new T.Mesh(geometry,new T.ShaderMaterial({
-    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,groundDepth,groundVP,bedFrame,ortho:{value:null},mapped:{value:0},sceneTint,
+    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
     vertexShader:`
@@ -1098,6 +1164,8 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
       uniform float schist, zavial, directSun, mapped;
       uniform vec4 bedFrame;
       uniform sampler2D ortho;
+      uniform float clock,omega,k,face;
+      ${swashLayer}
       #ifdef LOCAL_ROADS
         uniform sampler2D roadMask;
       #endif
@@ -1176,6 +1244,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
         vec3 eye=normalize(cameraPosition-point);
         float grazing=1.-clamp(dot(n,eye),0.,1.);
         colour=mix(colour,vec3(.74,.81,.87),wet*sand*.42*grazing*grazing);
+        if (cameraPosition.y>0. && sand>.01 && point.y<1.6) colour=swashFilm(colour,point.xz,eye.y,sand*(1.-smoothstep(.75,1.6,point.y)));
         if (cameraPosition.y<0. && point.y<0.) discard;
         gl_FragColor=vec4(air(colour,point,1.),1.);
       }`
@@ -2042,14 +2111,15 @@ function oceanScene(T, canvas) {
   // Store the useful depth range in decimetres in one filtered channel.
   const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n*2),survey.n,survey.n,renderer.capabilities.isWebGL2 ? T.RGFormat : T.LuminanceAlphaFormat);
   bottom.magFilter = bottom.minFilter = T.LinearFilter;
-  function profileTexture() {
-    const map=new T.DataTexture(new Uint8Array(profileSize*profileSize*4),profileSize,profileSize,T.RGBAFormat);
+  function profileTexture(rows=profileSize) {
+    const map=new T.DataTexture(new Uint8Array(profileSize*rows*4),profileSize,rows,T.RGBAFormat);
     map.minFilter=map.magFilter=T.LinearFilter;
     return map;
   }
   const profileHeight=profileTexture(), profileRoller=profileTexture();
   const localTint=new T.Vector3(1,1,1);
-  const uniforms = {sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const edgeProfile=profileTexture(1);
+  const uniforms = {edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},k:{value:0}};
@@ -2667,7 +2737,8 @@ function oceanScene(T, canvas) {
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.drift.value = h[4] === 'x' ? -1 : h[4] === 'n' ? 1 : 0;
     uniforms.closing.value = h[9];
-    fillProfiles(spot,offset,width,arc,uniforms.tide.value,h[0],h[9],profileHeight.image.data,profileRoller.image.data);
+    fillProfiles(spot,offset,width,arc,uniforms.tide.value,h[0],h[9],profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data);
+    edgeProfile.needsUpdate=true;
     profileHeight.needsUpdate=profileRoller.needsUpdate=true;
     const chance=day().feel?.[spot.id]?.[S.hour]?.[0];
     uniforms.pitching.value=chance==null ? smoothstep(h[0],1.2,2) : smoothstep(chance,.25,.59);
