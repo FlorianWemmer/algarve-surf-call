@@ -412,6 +412,21 @@ def unchanged():
     check("the forecast has not changed by accident (meant and proven? python3 engine/golden.py write)", got.returncode == 0, (got.stdout or got.stderr)[-300:])
 
 
+def close_outs():
+    """What close-outs seen by the group do to the size at which a beach shuts down."""
+    known = {s["id"]: s for s in SPOTS}
+    hours = {"arrifana": [{"face": 2.0, "tide": .5, "gone": []} for _ in range(24)]}
+    sized = {"hours": hours, "times": [f"2026-12-30T{h:02d}:00" for h in range(24)]}
+    look = lambda **k: {"date": "2026-12-30", "from": "10:00", "to": "11:00", "spot": "arrifana", "face_m": 2.0, "source": "cam", **k}
+    got = lambda *o: learn.limits(list(o), sized, known).get("arrifana", 1)
+    check("a close-out lowers the limit of a beach, open waves raise it", got(look(shape="closing")) < .99 and got(look(shape="open")) > 1.0, (got(look(shape="closing")), got(look(shape="open"))))
+    check("a counted look says more than a word", got(look(waves_seen=12, waves_closed=10, waves_open=2)) < got(look(shape="closing")) - .02)
+    risk = model.shape(known["arrifana"], hours["arrifana"][0])
+    n = round(100 * risk)
+    check("counts that match the forecast change nothing", abs(got(look(waves_seen=100, waves_closed=n, waves_open=100 - n)) - 1) < .02, got(look(waves_seen=100, waves_closed=n, waves_open=100 - n)))
+    check("waves that only dump on the sand don't move the limit", got(look(waves_seen=9, waves_closed=9, dumps=True)) == 1)
+
+
 def trial():
     """The comparison of the two size models (engine/two_sizes.py) on made-up days."""
     with tempfile.TemporaryDirectory() as d:
@@ -458,7 +473,7 @@ def trial():
 
 
 if __name__ == "__main__":
-    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, live, unchanged):
+    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, live, close_outs, unchanged):
         part()
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))

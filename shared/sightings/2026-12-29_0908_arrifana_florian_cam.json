@@ -15,5 +15,6 @@
  "notes": "Looks every few seconds on running video. Three open, one closing (the biggest set), one unclear. One left ran open for more than ten seconds. The reader knew the forecast. Plus or minus 0.3 m.",
  "by": "Florian",
  "predicted_m": 1.69,
- "model_m": 1.68
+ "model_m": 1.68,
+ "waves_open": 3
 }

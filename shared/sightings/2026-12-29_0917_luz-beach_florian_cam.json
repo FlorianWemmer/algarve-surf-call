@@ -15,5 +15,7 @@
  "notes": "Read by a helper that did not know the forecast, 0.55 to 1.1 m, against walkers. Of 7 waves 4 closed, 1 open, 2 unclear.",
  "by": "Florian",
  "predicted_m": 0.72,
- "model_m": 0.69
+ "model_m": 0.69,
+ "waves_open": 1,
+ "dumps": true
 }

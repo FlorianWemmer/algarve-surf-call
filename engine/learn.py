@@ -138,18 +138,20 @@ def fitted(seen, base, today):
 
 
 SHAPES = ("open", "mixed", "closing")
+ALIKE = .2                                   # how alike two waves of one look are when we count close-outs. A guess until there are enough counts
 LIPS = ("crumbling", "soft", "throwing", "barrelling")
 
 
 def limits(seen, sized, known):
     """{spot: factor} on the size at which a beach closes out, from sightings that say open, mixed or closing.
 
-    We start from the guides' limit, +-25%, and weigh every possible limit by how well it explains what was seen.
+    We start from the guides' limit, +-25%, and weigh every possible limit by how well it explains what was seen. Counted waves say more than a
+    word. Waves that only dump on the sand ("dumps") say nothing about the size the banks can hold.
     """
-    grid = [.4 + .02 * i for i in range(91)]
+    grid = [math.exp(-.92 + .02 * i) for i in range(91)]           # even steps in per cent, so that no evidence means no change
     out = {}
     days = {t[:10] for t in sized["times"]}
-    matched = [o for o in seen if o.get("shape") in SHAPES and o["date"] in days]
+    matched = [o for o in seen if (o.get("shape") in SHAPES or o.get("waves_seen")) and not o.get("dumps") and o["date"] in days]
     for id in {o["spot"] for o in matched}:
         spot, w = known[id], [math.exp(-.5 * (math.log(m) / .25) ** 2) for m in grid]
         if not spot.get("closes"):
@@ -161,11 +163,19 @@ def limits(seen, sized, known):
             face = o["face_m"] if o.get("face_m") is not None else sum(r["face"] for r in rows) / len(rows)
             now = {"face": face, "tide": sum(r["tide"] for r in rows) / len(rows)}
             power = .5 if o.get("source") == "cam" else 1.0            # one picture is one moment
+            shut = o.get("waves_closed") or 0
+            clear = shut + o["waves_open"] if o.get("waves_open") is not None else o.get("waves_seen") or 0
+            if clear:                                              # waves of one look are alike: ten count like three and a half independent ones
+                alike = 1 / (1 + (clear - 1) * ALIKE)
+                for i, m in enumerate(grid):
+                    x = min(.97, max(.03, model.shape(spot, now, m)))
+                    w[i] *= (x ** shut * (1 - x) ** (clear - shut)) ** alike
+                continue
             for i, m in enumerate(grid):
                 x = model.shape(spot, now, m)
                 fits = .05 + .9 * x if o["shape"] == "closing" else .05 + .9 * (1 - x) if o["shape"] == "open" else .1 + .9 * math.exp(-((x - .4) / .25) ** 2)
                 w[i] *= fits ** power
-        out[id] = sum(m * x for m, x in zip(grid, w)) / sum(w)
+        out[id] = math.exp(sum(math.log(m) * x for m, x in zip(grid, w)) / sum(w))
     return out
 
 
@@ -207,7 +217,7 @@ def prior_forecast(o, forecasts, *fields):
 def entry(o):
     """What the page and the journal show for one diary entry."""
     said = o.get("predicted_m") if o.get("predicted_m") is not None else o["_model"]
-    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "shape", "lip", "set_gap_min", "set_waves", "small_m", "crowd", "wave_s", "live", "waves_seen", "waves_closed", "short", "notes", "by")
+    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "shape", "lip", "set_gap_min", "set_waves", "small_m", "crowd", "wave_s", "live", "waves_seen", "waves_closed", "waves_open", "dumps", "short", "notes", "by")
     return {k: o.get(k) for k in keep} | {"ratings": ratings(o), "said": None if said is None else round(said, 2), "blind": o.get("predicted_m") is not None}
 
 

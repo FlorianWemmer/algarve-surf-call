@@ -15,5 +15,6 @@
  "notes": "Read by a helper that did not know the forecast, 1.8 to 2.6 m, by a sitting surfer and by camera height. Of 11 waves 3 closed, 3 open, 5 unclear.",
  "by": "Florian",
  "predicted_m": 2.46,
- "model_m": 2.45
+ "model_m": 2.45,
+ "waves_open": 3
 }

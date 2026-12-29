@@ -20,6 +20,16 @@ Rules written on 29 December 2026 before the first count, after three short look
 ## Where
 Arrifana first, the camera stands still and shows the whole bay. Praia da Rocha and Luz when time allows. Amado's camera turns: by eye only. Beliche, Zavial, Cabanas and Tonel have no camera: only what people report.
 
+## Two kinds
+A wave too big for the banks, and a small wave that dumps straight onto the sand. Only the first says something about the limit. The second is logged with `"dumps":true` and counted apart (`close_outs_2.md`: small dumping waves are why the reports looked so bad).
+
+## Looks that settle most (forecast of 29 December, 09:00)
+| When | Arrifana | Settles |
+|---|---|---|
+| 31 Dec 15:00 | 2.0 m, 15 s, low | long period, against 2 January |
+| 1 Jan 09:00, 12:00, 15:00 | 2.5 m, 15 s, high, mid, low | the tide: rule says 41, 34, 52%, without tide about 31% each time |
+| 2 Jan 15:00 | 1.9 m, 11 s, low | short period: 31% with a period term, 35% without |
+
 ## When something changes
 - Not before 15 looks at Arrifana on 5 days, with low, mid and high tide each seen on at least 3 days.
 - The limits of the beach are then fitted on the first two thirds of the days and must beat the present ones on the last third.
@@ -30,6 +40,6 @@ Arrifana first, the camera stands still and shows the whole bay. Praia da Rocha 
 |---|---|---|---|---|---|---|---|---|
 | 29 Dec, 09:08 | Arrifana | 2.1 m, falling | 1.8 | 5 | 1 | 3 | 1 | 15% |
 | 29 Dec, 09:09 | Amado (blind) | 2.1 m, falling | 2.2 | 11 | 3 | 3 | 5 | 25% |
-| 29 Dec, 09:17 | Luz (blind) | 2.0 m, falling | 0.8 | 7 | 4 | 1 | 2 | 8% |
+| 29 Dec, 09:17 | Luz (blind), dumps on the sand | 2.0 m, falling | 0.8 | 7 | 4 | 1 | 2 | 8% |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
