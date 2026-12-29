@@ -6835,14 +6835,14 @@ function oceanScene(T, canvas) {
     const title=onScene('sceneTop',{right:-10,bottom:0}), full=S.mode==='full';
     const controls=onScene('readout',{left:16,right:w-16,top:h}), credit={bottom:0};
     // In full screen the whole coast fills the free part, with room for the names beside it.
-    if (full) Object.assign(controls,w<800 ? {left:22,right:w-26} : {left:Math.max(controls.left,214),right:Math.min(controls.right,w-110)});
+    if (full) Object.assign(controls,w<800 ? {left:14,right:w-16} : {left:Math.max(controls.left,214),right:Math.min(controls.right,w-110)});
     const xs=overview.locations.map(m=>m.x),zs=overview.locations.map(m=>m.z);
     const west=Math.min(...xs),east=Math.max(...xs),north=Math.min(...zs),south=Math.max(...zs);
     // Project the clear rectangle back onto the ground at unit camera range.
     const f=h/(2*Math.tan(T.MathUtils.degToRad(regionalFov)*.5));
     const ray=y=>(y-h/2)/(f*Math.sin(pitch)+(y-h/2)*Math.cos(pitch));
     // Match the marker collision margins with 2px slack for rounded coordinates.
-    const bottom=ray(controls.top-(full ? 48 : 17));
+    const bottom=ray(controls.top-(!full ? 17 : h>w ? Math.min(130,controls.top*.18) : 48));      // the labels of the south coast hang below it
     function fit(left,top) {
       const upper=ray(top), near=(1-bottom*Math.cos(pitch))/f,far=(1-upper*Math.cos(pitch))/f;
       const l=(left-w/2)*(left>w/2?far:near),r=(controls.right-w/2)*near;
