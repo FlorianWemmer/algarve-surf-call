@@ -504,7 +504,7 @@ function drawHours() {
     <p class="tides" style="--row:6">${tideMarks(d, light)}</p></div>`;
 }
 function drawMap() {
-  const s = spots[S.spot], opts = {D, survey, map: D.maps?.[s.id], spot: s, day: dayAt(s.id, S.hour), hour: S.hour, level: profile.level};
+  const s = spots[S.spot], opts = {D, survey, map: D.maps?.[s.id], spot: s, day: dayAt(s.id, S.hour), hour: S.hour, level: profile.level, score: fit(s.id, S.hour)};
   if (chart) chart.update(opts); else chart = beachMap($('beachmap'), opts);
   drawKeys();
 }
@@ -514,10 +514,13 @@ function drawKeys() {
   if (!legend.some(k => k.key === S.mark)) S.mark = null;
   chart.highlight?.(S.mark);
   // A way out is often where the water runs out: a help on the way out, a trap on the way in.
-  const flow = day().current?.[S.spot]?.[S.hour], out = legend.find(k => k.kind === 'out' && k.title === 'Paddle out here'), side = out?.text.match(/\((right|left)\)/)?.[1];
-  const rip = side && flow?.[2] >= 1 && String(flow[3]).includes(side) ? ' The current runs out to sea here too: it helps you out, so never come back this way.' : '';
-  // The car park stands under "Before you surf", the current beside the other facts: here only what tells you where to go.
-  $('keys').innerHTML = legend.filter(k => !['park', 'crowd', ...(profile.level === 'beginner' ? [] : ['later'])].includes(k.kind) && !(k.kind === 'avoid' && legend.find(x => x.title === k.title) !== k) && (k.kind !== 'current' || k.tone === 'danger')).map(k => k.kind === 'avoid' ? {...k, text: legend.filter(x => x.title === k.title).map(x => x.text).join(' ')} : k === out && rip ? {...k, text: k.text + rip} : k).map(k => `<li class="${k.key === S.mark ? 'on ' : ''}${k.tone === 'danger' && k.kind !== 'avoid' ? 'warn' : ''}"><button data-key="${esc(k.key)}" aria-pressed="${k.key === S.mark}"><span class="tag ${k.kind}">${k.n ?? icon({out: 'arrow-up', in: 'arrow-up', stand: 'check', stop: 'warning', later: 'clock', avoid: 'warning', crowd: 'users', current: 'current'}[k.kind] || 'info', 16)}</span><span><b>${esc(k.title)}</b>${k.text ? `<small>${say(k.text)}</small>` : ''}</span></button></li>`).join('');
+  const flow = day().current?.[S.spot]?.[S.hour], rip = k => k.side && k.kind === 'out' && flow?.[2] >= 1 && String(flow[3]).includes(k.side) ? ' Never come back in here: the current runs out to sea.' : '';
+  // The car park stands under "Before you surf", the current beside the other facts: here only what tells you where to go. Two zones with one name share a line.
+  const rows = legend.filter(k => !['park', 'current', ...(profile.level === 'beginner' ? [] : ['later'])].includes(k.kind) && !(k.kind === 'avoid' && legend.find(x => x.title === k.title) !== k));
+  $('keys').innerHTML = rows.map(k => {
+    const text = k.kind === 'avoid' ? legend.filter(x => x.title === k.title).map(x => x.text).join(' ') : k.text + rip(k), look = [k.key === S.mark && 'on', k.quiet && 'dim', k.fit === 'For you' && 'you', k.tone === 'danger' && 'warn'].filter(Boolean).join(' ');
+    return `<li class="${look}"><button data-key="${esc(k.key)}" aria-pressed="${k.key === S.mark}">${k.mark}<span><b>${esc(k.title)}</b>${k.fit ? `<em>${k.fit}</em>` : ''}${text ? `<small>${say(text)}</small>` : ''}</span></button></li>`;
+  }).join('');
 }
 // A mark on the map and its line below belong together: a tap on one lights up both and brings the other into view. A second tap ends it.
 function pinMark(key, seek) {

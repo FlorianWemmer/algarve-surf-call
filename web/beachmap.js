@@ -2,14 +2,16 @@
 
    const m = beachMap(host, {D, survey, map: D.maps[id], spot, day, hour, level})
    m.update({hour: 4})      any of the options again; also after survey.beaches has arrived
-   m.legend                 [{key, n, kind, title, text, tone}] for the list beside the map: exactly what is drawn. kind: out, stand (where
-                            beginners stay), stop (not for this level now), peak, in, avoid, current, crowd, park
+   m.legend                 [{key, n, kind, title, text, tone, mark, fit, quiet}] for the list beside the map: exactly what is drawn, mark is the same
+                            sign as on the map. kind: out, stand (where beginners stay), stop (not for this level now), peak, in, avoid,
+                            current, park. fit, only for peaks: "For you", "Easier" or "Above your level"; those for you come first.
    m.highlight(key)         brings one item forward; without a key everything is equal again
    m.source                 where it comes from, in one line
    m.note                   what the signs on this map mean, at most 140 characters
    m.destroy()
    host fires "bm-select" with {key} when somebody taps an item, "bm-legend" when the list has changed.
 
+   score, if given: this level's score at the hour; at 0 no peak is "For you".
    spot: an entry of D.spots or its id. day: an entry of D.days or its number. hour: number in D.hours.
    Land and dry sand are the aerial picture land/<id>.webp, water is drawn from the survey of the sea floor for the tide of the
    hour, with white water where its sets break (in water 1.28 times as deep as their face). Places: data/geo/beachmaps.json. */
@@ -19,13 +21,12 @@ function beachMap(host, opts) {
   const S = {...opts}, doc = host.ownerDocument;
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, f) => a + (b - a) * f;
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
-  const hatch = "bm-hatch" + (beachMap.n = (beachMap.n || 0) + 1);
   const root = doc.createElement("div"), canvas = doc.createElement("canvas"), over = doc.createElement("div");
   root.className = "bm bm-new"; canvas.className = "bm-c"; over.className = "bm-o";
   root.append(canvas, over); host.append(root);
   const cx = canvas.getContext("2d");
   const pen = doc.createElement("canvas").getContext("2d");       // measures text
-  let W = 0, H = 0, k = 1, cu = 0, cv = 0, dpr = 1, items = [], source = "", note = "", deep = [0, 0, 0], lit = null, dead = false;
+  let W = 0, H = 0, k = 1, cu = 0, cv = 0, dpr = 1, items = [], source = "", note = "", lit = null, dead = false;
   let photo = null, photoFor = null, ground = null, shape = null, land = null;
 
   const id = () => typeof S.spot === "string" ? S.spot : S.spot.id;
@@ -33,6 +34,19 @@ function beachMap(host, opts) {
   const M = () => S.map || (S.D.maps || {})[id()];
   const surveyed = () => !!(S.survey && S.survey.beaches && S.survey.beaches[id()]);
   const hourNow = () => S.D.hours[S.hour];
+  // Who a peak suits, from the words of data/geo/beachmaps.json: -1 above this level, 0 easier or not worth it, 1 right.
+  const reach = q => /bodyboard|rarely/i.test(q.who) && !/better/i.test(q.who) ? -1 : /better|everyone|confident|advanced|expert/i.test(q.who) ? 3 : /intermediate/i.test(q.who) ? 1 : 0;
+  function suits(rank) {
+    const all = M().peaks, open = all.filter(q => q.lv <= rank && reach(q) >= 0), top = Math.max(-1, ...open.map(reach));
+    return all.map(q => q.lv > rank ? -1 : reach(q) >= 0 && reach(q) >= Math.min(rank, top) ? 1 : 0);
+  }
+  // What "who" says beyond the level, for the list: the level itself stands beside the name.
+  const MORE = [[/bodyboard/i, "For bodyboarders."], [/rarely/i, "Rarely worth it."], [/^longboards when/i, "Longboards when small, shortboards with size."], [/longboards$/, "Good on a longboard."], [/better, when small|only when small/, "Only when small."],
+    [/big(ger)? days|with size/, "Only on big days."], [/know the rocks/, "Only if you know the rocks."], [/five people/, "Room for five."], [/crowded/, "Most crowded."]];
+  const about = q => {
+    const side = {L: "Left", R: "Right", B: "Left and right", Lr: "Left, shorter right", Rl: "Right, shorter left"}[q.d], more = (MORE.find(([r]) => r.test(q.who)) || [])[1], said = q.d.length === 1 && q.d !== "B" && new RegExp("\\b" + side + "\\b", "i").test(q.t);
+    return [said ? "" : side + ".", more, q.t].filter(Boolean).join(" ");
+  };
   const tide = i => { const z = day().sea; return z ? z[i == null ? S.hour : i] : -.4; };
   const fits = lv => { const s = (S.D.spots || []).find(x => x.id === id()); return !s || !s.levels || s.levels.includes(lv); };
   const face = i => { const r = (day().h || {})[id()], c = r && r[i == null ? S.hour : i]; return c && c[0] || 0; };
@@ -117,6 +131,7 @@ function beachMap(host, opts) {
     }
     return t;
   })());
+  const STEPS = [2, 5, 10], FLAT = [1.5, 3.2, 7, 13].map(d => SEA.slice(d * 20 << 2, (d * 20 << 2) + 3));
   const GRAIN = beachMap.grain || (beachMap.grain = (() => {      // soft noise, 256 x 256, repeats
     let seed = 7;
     const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, t = new Float32Array(65536);
@@ -164,8 +179,9 @@ function beachMap(host, opts) {
       x.setTransform(K * e / s, -K * n / s, K * n / s, K * e / s, K * left + c.width / 2, c.height / 2 - K * up);
       x.drawImage(photo, 0, 0);
       x.setTransform(1, 0, 0, 1, 0, 0);
-      x.globalCompositeOperation = "soft-light"; x.globalAlpha = .55; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
-      x.globalCompositeOperation = "source-over"; x.globalAlpha = .09; x.fillStyle = "#ffeccb"; x.fillRect(0, 0, c.width, c.height);
+      x.globalCompositeOperation = "saturation"; x.globalAlpha = .38; x.fillStyle = "#808080"; x.fillRect(0, 0, c.width, c.height);
+      x.globalCompositeOperation = "soft-light"; x.globalAlpha = .5; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+      x.globalCompositeOperation = "source-over"; x.globalAlpha = .12; x.fillStyle = "#ffeccb"; x.fillRect(0, 0, c.width, c.height);
       x.globalAlpha = 1;
     }
     if (g) {
@@ -182,7 +198,9 @@ function beachMap(host, opts) {
             const rock = smooth(.1, .2, slope[i]), t = (grain[i] - .5) * 26;
             px[o] = mix(sand[0] + 14, 118, rock) + t; px[o + 1] = mix(sand[1] + 13, 110, rock) + t; px[o + 2] = mix(sand[2] + 12, 102, rock) + t; px[o + 3] = 255 * no;
           }
-        } else if (!photo) {                                      // no picture: plain land with a little relief
+        } else if (photo) {
+          px[o] = 226; px[o + 1] = 219; px[o + 2] = 203; px[o + 3] = 120 * smooth(4, 16, z[i]);
+        } else {                                      // no picture: plain land with a little relief
           const l = i % w && i >= w ? clamp((z[i] - z[i - 1] + z[i] - z[i - w]) * 9, -34, 34) : 0;
           px[o] = 190 + l; px[o + 1] = 188 + l; px[o + 2] = 160 + l; px[o + 3] = 255;
         }
@@ -195,7 +213,6 @@ function beachMap(host, opts) {
 
   function paint() {
     const base = drawLand(), g = readGround();
-    deep = [0, 0, 0];
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(base.c, 0, 0);
     if (!g) return plainWater();
@@ -239,8 +256,9 @@ function beachMap(host, opts) {
         }
       }
       if (on < 3.2) f = Math.max(f, .85 * (1 - on / 3.2));         // the last bit of foam running up the sand
-      const line = Math.abs(d - (d < 3.5 ? 2 : d < 7.5 ? 5 : 10)) * scale / (slope[i] + .004);      // depth lines at 2, 5 and 10 m
-      if (line < 1.1) { deep[d < 3.5 ? 0 : d < 7.5 ? 1 : 2]++; const l = .2 * (1.1 - line); r += (255 - r) * l; b1 += (255 - b1) * l; b2 += (255 - b2) * l; }
+      const wide = (slope[i] + .012) / scale * 1.4, step = d < 3.5 ? 0 : d < 7.5 ? 1 : 2, lim = STEPS[step], over = clamp((d - lim) / wide + .5, 0, 1);      // steps of colour at 2, 5 and 10 m, as on a sea chart
+      const s0 = FLAT[step], s1 = FLAT[step + 1], part = .6 * smooth(1.2, 2, d);
+      r += (mix(s0[0], s1[0], over) - r) * part; b1 += (mix(s0[1], s1[1], over) - b1) * part; b2 += (mix(s0[2], s1[2], over) - b2) * part;
       px[o] = r + (252 - r) * f; px[o + 1] = b1 + (254 - b1) * f; px[o + 2] = b2 + (253 - b2) * f; px[o + 3] = Math.max(a, f * 255) * clamp(on + .6, 0, 1);
     }
     small.getContext("2d").putImageData(img, 0, 0);
@@ -279,8 +297,8 @@ function beachMap(host, opts) {
   }
   function way() {                                                // what we know about the way out: a line, or the reason for none
     const m = M(), lv = S.level, all = day().paddle, w = all && all[lv] && all[lv][id()], rank = RANK.indexOf(lv);
-    const c = (day().current || {})[id()], now = c && c[S.hour], plain = t => t.replace(/Watch for ten minutes( from the cliff)?( first)?/g, "Watch a few sets first").replace(rank === 1 ? / ?Often easier: [^.]*\./ : /$^/, "");
-    const stop = (title, none) => ({stop: 1, title, none}), open = (none, hint) => ({title: "Way out", none, hint});
+    const c = (day().current || {})[id()], now = c && c[S.hour], plain = t => t.replace(/Watch for ten minutes[^.]*\. ?|No marked channel\. ?/g, "").replace(rank === 1 ? / ?Often easier: [^.]*\./ : /$^/, "").trim() || "Watch where others paddle out.";
+    const stop = (title, none) => ({stop: 1, title, none}), open = (none, hint) => ({title: hint ? "Often easier here" : "No fixed way out", none: hint ? hint[3][0].toUpperCase() + hint[3].slice(1) + "." : none, hint});
     const past = day().d < (S.D.built || "").slice(0, 10);
     if (lv === "beginner") {
       const no = t => stop("Not for beginners", t);
@@ -291,12 +309,13 @@ function beachMap(host, opts) {
     }
     if (!all) return {later: 1, ...open(past ? "This day is over." : "Too far ahead to say. The way out shows from three days before.")};
     if (!w) return stop("No surf at this hour", "No light, a storm or no forecast.");
-    if (now && now[2] === 3) return stop("Dangerous current", "Faster than most can paddle at this hour. No way out shown.");
+    if (now && now[2] === 3) return stop("Dangerous current", "Faster than most can paddle. No way out shown.");
     if (lv === "intermediate" && !fits(lv)) return stop("Not for intermediates", "Rocks, steep waves or a difficult way in. For advanced surfers.");
-    if (face() > m.max[rank]) return stop("Too big now", "Too big to paddle out here at this hour.");
+    if (face() > m.max[rank]) return stop("Too big now", "Wait for smaller waves or choose another beach.");
+    if (/^Too big/.test(w.text)) return stop("Too big now", "Wait for smaller waves or choose another beach.");
     if (!w.ok) return open(plain(w.text), m.hint.find(h => rank > 1 && w.text.includes("easier: " + h[3]) && (rank === 3 || !h[4])));      // the place the text names, never as a line
     if (!w.levels.includes(lv)) return stop("Experts only", "No way out shown for your level here.");
-    if (!m.low && tide() < -.8) return open("At low tide the usual way out rarely helps. Watch a few sets first.");
+    if (!m.low && tide() < -.8) return open("At low tide the usual way out rarely helps.");
     const line = w.line.map(local), at = S.D.hours.indexOf(w.h), g = readGround();
     if (m.way && at >= 0) {                                       // drawn for one hour of the day: move the outer end to this hour's break
       const [far, low, high, a] = m.way, sea = t => t < -.4 ? low * clamp(-.4 - t, 0, 1.2) : high * clamp(t + .4, 0, 1.4);
@@ -326,64 +345,63 @@ function beachMap(host, opts) {
     return out;
   };
   const head = (x, y, a, s, cls) => `<path class="${cls}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" d="M0 ${-s}L${f1(s * .82)} ${f1(s * .62)}L0 ${f1(s * .22)}L${f1(-s * .82)} ${f1(s * .62)}Z"/>`;
+  // The signs. The list beside the map shows the very same ones.
+  const SIGN = {out: "M0 5.5V-5.5M-4.7-.9L0-5.6 4.7-.9", in: "M0-5.5V5.5M-4.7 .9L0 5.6 4.7 .9", stand: "M-5 .5L-1.6 3.9 5.2-3.6", avoid: "M0-5.4V.8M0 4.9V5", stop: "M0-5.4V.8M0 4.9V5", current: "M-4.6 5L0 .8 4.6 5M-4.6-.6L0-4.8 4.6-.6",
+    later: "M0-5V.4L3.6 2.6", look: "M-7 0C-3.6-5.6 3.6-5.6 7 0 3.6 5.6-3.6 5.6-7 0ZM0-.1V.1"};
+  const SHAPE = {out: "bm-start", in: "bm-end", stand: "bm-ok", avoid: "bm-bang", stop: "bm-bang", current: "bm-bang", hint: "bm-maybe", peak: "bm-dot", later: "bm-calm", look: "bm-calm", park: "bm-calm"};
+  const sign = (kind, x, y, r, n = "") => `<circle class="${SHAPE[kind]}" cx="${f1(x)}" cy="${f1(y)}" r="${r}"/>` + (SIGN[kind] ? `<path class="bm-s bm-s-${SHAPE[kind].slice(3)}" transform="translate(${f1(x)} ${f1(y)}) scale(${f1(r / 1.3) / 10})" d="${SIGN[kind]}"/>` : `<text class="bm-n bm-n-${SHAPE[kind].slice(3)}" x="${f1(x)}" y="${f1(y)}" dy=".355em" font-size="${r > 14 ? 16 : 14}">${n}</text>`);
+  const badge = (kind, n, quiet) => `<svg class="bm-mark${quiet ? " bm-quiet" : ""}" width="32" height="32" viewBox="-16 -16 32 32" aria-hidden="true">${sign(kind, 0, 0, quiet ? 12 : kind === "in" || kind === "hint" ? 13 : 14, n)}</svg>`;
   const group = (key, inner, more = "", also = "") => `<g class="bm-i${lit && (lit === key || lit === also) ? " on" : ""}${more}" data-k="${key}"${also ? ` data-also="${also}"` : ""}>${inner}</g>`;
 
   function overlay() {
-    const m = M(), small = W < 520, R = small ? 12 : 14, out = [], boxes = [], soft = [], names = [], list = [];
-    const back = [], mid = [], top = [];
-    let last = "", crowd = [], flow = () => "";
+    const m = M(), small = W < 520, R = small ? 13 : 15, boxes = [], soft = [], names = [], list = [];
+    const back = [], mid = [], pills = [], top = [];
+    let last = "", flow = () => "";
     const shown = new Set();                                       // what is really drawn inside the frame: the list beside the map names just that
     const box = (x, y, w, h, key) => ({x: x - w / 2, y: y - h / 2, w, h, key});
+    const thing = (x, y, w, h, key) => soft.push(box(x, y, w, h, key));      // a line or a zone: labels stay off it, unless it is their own
     const hit = (a, b, g = 0) => a.x < b.x + b.w + g && b.x < a.x + a.w + g && a.y < b.y + b.h + g && b.y < a.y + a.h + g;
     const inFrame = (x, y, g = 0) => x > g && y > g && x < W - g && y < H - g;
     const beginner = S.level === "beginner", rank = RANK.indexOf(S.level);
     const c = ((day().current || {})[id()] || [])[S.hour], route = way();
 
     // corners: scale and north
-    const bar = 100 * k, sy = H - 14;
-    const at = [m.park, ...m.steps].map(q => [X(q), Y(q)]), low = x => at.some(q => Math.abs(q[0] - x) < bar / 2 + 24 && q[1] > H - 52);
+    const bar = 100 * k, sy = H - 15;
+    const at = [m.park, ...m.steps].map(q => [X(q), Y(q)]), low = x => at.some(q => Math.abs(q[0] - x) < bar / 2 + 24 && q[1] > H - 60);
     const busy = ([x, y]) => m.no.reduce((t, q) => { const a = X(q.p), b = Y(q.p) - (q.len || 0) * k / 2, r = q.r ? Math.max(...q.r) * k : q.len * k / 2; return t + (Math.abs(a - x) < r + 24 && Math.abs(b - y) < r + 24); }, 0)
       + 3 * m.peaks.filter(q => !beginner).filter(q => { const p = peakAt(q); return Math.hypot(X(p) - x, Y(p) - y) < 62; }).length + 3 * at.filter(q => Math.hypot(q[0] - x, q[1] - y) < 44).length;
-    const [nx, ny] = [[W - 33, 33], [33, 33], [W - 33, H - 33]].map((c, i) => [busy(c) + i * .1, c]).sort((a, b) => a[0] - b[0])[0][1], left = !low(6 + bar / 2 + 9) || ny > 33 ? 6 : W - 24 - bar, sx = left + 6;
+    const [nx, ny] = [[W - 33, 33], [33, 33], [W - 33, H - 33]].map((c, i) => [busy(c) + i * .1, c]).sort((a, b) => a[0] - b[0])[0][1], left = !low(6 + bar / 2 + 9) ? 6 : W - 24 - bar - (ny > 33 ? 54 : 0), sx = left + 6;
     boxes.push({x: left, y: H - 36, w: bar + 20, h: 32}, {x: nx - 27, y: ny - 27, w: 54, h: 54});
 
     // what to keep away from
     m.no.forEach((q, i) => {
       const key = "avoid" + (i + 1);
-      list.push({key, n: null, kind: "avoid", title: q.n, text: q.t + (/\b(left|right|middle)\b/i.test(q.t + q.n) || Math.abs(q.p[0]) < 60 ? "" : q.p[0] > 0 ? " On the right." : " On the left."), tone: "warn"});
+      list.push({key, n: null, kind: "avoid", title: q.n, text: q.t, tone: "warn", at: /\b(left|right|middle|end|cliff)\b/i.test(q.t + q.n) || Math.abs(q.p[0]) < 60 ? "" : q.p[0] > 0 ? " On the right." : " On the left."});
       if (q.k === "rip") {
         const a = readGround() ? step(edge(q.p, q.a), q.a, 8) : q.p, l = q.len * clamp(.55 + face() * .3, .7, 1.25), w0 = Math.max(9, 15 * k), b = step(a, q.a, l);
         const A = [X(a), Y(a)], B = [X(b), Y(b)], n = [Math.cos(q.a * RAD), Math.sin(q.a * RAD)], w1 = w0 * 1.9, mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
         const side = (p, w) => [`${f1(p[0] + n[0] * w)} ${f1(p[1] + n[1] * w)}`, `${f1(p[0] - n[0] * w)} ${f1(p[1] - n[1] * w)}`], [a1, a2] = side(A, w1), [m1, m2] = side([mx, my], w0 * .82), [b1, b2] = side(B, w1 * .95);
         const tip = [mix(A[0], B[0], .86), mix(A[1], B[1], .86)], from = [mix(A[0], B[0], .2), mix(A[1], B[1], .2)];
-        back.push(group(key, `<path class="bm-no" fill="url(#${hatch})" d="M${a1}Q${m1} ${b1}Q${f1(B[0] + Math.sin(q.a * RAD) * w1 * .9)} ${f1(B[1] - Math.cos(q.a * RAD) * w1 * .9)} ${b2}Q${m2} ${a2}Z"/><path class="bm-ripline" d="${path([from, tip])}"/>${head(tip[0], tip[1], q.a, small ? 8 : 10, "bm-riphead")}`, "", c && c[3] === "middle channels" ? "current" : ""));
+        back.push(group(key, `<path class="bm-no" d="M${a1}Q${m1} ${b1}Q${f1(B[0] + Math.sin(q.a * RAD) * w1 * .9)} ${f1(B[1] - Math.cos(q.a * RAD) * w1 * .9)} ${b2}Q${m2} ${a2}Z"/><path class="bm-ripline" d="${path([from, tip])}"/>${head(tip[0], tip[1], q.a, small ? 8 : 10, "bm-riphead")}`, "", c && c[3] === "middle channels" ? "current" : ""));
         if (inFrame(mx, my, 4) || inFrame(A[0], A[1], 4)) { shown.add(key); if (c && c[3] === "middle channels") shown.add("current"); }
-        for (const t of [.12, .3, .3, .5, .5, .7, .7, .88]) soft.push(box(mix(A[0], B[0], t), mix(A[1], B[1], t), w0 * (t < .2 ? 3.6 : 2.2), w0 * 2.2));
-        if (inFrame(mx, my, 10)) names.push({text: "Rip", x: mx, y: my, gap: w0 + 2, key, tone: "warn", rank: 3});
+        for (const t of [.12, .3, .5, .7, .88]) thing(mix(A[0], B[0], t), mix(A[1], B[1], t), w0 * (t < .2 ? 3.6 : 2.2), l * k / 5, key);
+        names.push({text: "Rip", kind: "avoid", key, rank: 1, spots: [.5, .6, .4, .7, .3, .8, .2, .95, .05].map(t => [mix(A[0], B[0], t), mix(A[1], B[1], t)])});
       } else {
         const x = X(q.p), y = Y(q.p), rx = Math.max(13, q.r[0] * k), ry = Math.max(13, q.r[1] * k), blob = [], [ex, ey] = extent(q).map(r => Math.max(13, r * k));
         if (x + ex < 12 || x - ex > W - 12 || y + ey < 12 || y - ey > H - 12) return;
         shown.add(key);
         for (let j = 0; j < 12; j++) { const t = j * 30 * RAD, s = 1 + .09 * Math.sin(j * 2.4 + i * 1.7 + 1); blob.push([rx * Math.cos(t) * s, ry * Math.sin(t) * s]); }
         const loop = blob.map((p, j) => { const n = blob[(j + 1) % 12]; return `${j ? "" : `M${f1((blob[11][0] + p[0]) / 2)} ${f1((blob[11][1] + p[1]) / 2)}`}Q${f1(p[0])} ${f1(p[1])} ${f1((p[0] + n[0]) / 2)} ${f1((p[1] + n[1]) / 2)}`; }).join("") + "Z";
-        back.push(group(key, `<path class="bm-no" fill="url(#${hatch})" transform="translate(${f1(x)} ${f1(y)}) rotate(${q.a})" d="${loop}"/>`));
-        const vx = clamp(x, 16, W - 16), vy = clamp(y, 16, H - 16);
-
-        soft.push(box(x, y, ex * 1.5, ey * 1.5));
-        if (Math.abs(vx - x) < ex && Math.abs(vy - y) < ey) names.push({text: q.k === "boat" ? "Boats" : q.n, x: vx, y: vy, gap: 0, key, tone: "warn", rank: 3});
+        back.push(group(key, `<path class="bm-no" transform="translate(${f1(x)} ${f1(y)}) rotate(${q.a})" d="${loop}"/>`));
+        thing(x, y, ex * 1.9, ey * 1.9, key);
+        const c0 = Math.cos(q.a * RAD), s0 = Math.sin(q.a * RAD);
+        names.push({text: q.k === "boat" ? "Boats" : q.n, kind: "avoid", key, rank: 1, spots: [[0, 0], [.35, 0], [-.35, 0], [0, .4], [0, -.4], [.65, 0], [-.65, 0], [.45, .45], [-.45, .45], [.45, -.45], [-.45, -.45], [.85, 0], [-.85, 0], [0, .8], [0, -.8]].map(([a, b]) => [x + a * rx * c0 - b * ry * s0, y + a * rx * s0 + b * ry * c0])});
       }
     });
 
-    // where people wait, only where it was measured
-    const people = beginner ? [] : (m.crowd || []).filter(q => tide() >= q[4] - .2 && tide() <= q[5] + .2 && face() >= q[6] - .2 && face() <= q[7] + .15);
-    if (people.length) {
-      const A = m.view * RAD;                                     // spread is east and north, the map is turned
-      crowd = people.flatMap((q, i) => scatter.slice(0, q[8]).map(([e, n]) => { e *= q[2]; n *= q[3]; return [X([q[0] + e * Math.cos(A) - n * Math.sin(A)]), Y([0, q[1] + e * Math.sin(A) + n * Math.cos(A)])]; }));
-    }
-
-    // the current
-    if (c) {
-      const [along, off, word, where] = c, len = [20, 28, 38, 48][word] * (small ? .82 : 1), thick = [2, 2.4, 3, 3.8][word] * (small ? .9 : 1), arrows = [];
+    // the current, from medium up
+    if (c && c[2]) {
+      const [along, off, word, where] = c, len = [18, 22, 30, 38][word] * (small ? .84 : 1), arrows = [];
       const sea = q => q[3] ? q : step(edge(q, q[2]), q[2], 34);
       if (Math.abs(along) >= .1) for (const q of m.flow.m) { const p = sea(q); arrows.push([X(p), Y(p), q[2] + (along > 0 ? 90 : -90), 1]); }
       for (const side of ["l", "r"]) if (where === "both ends" || where === (side === "l" ? "left end" : "right end")) { const q = m.flow[side], p = step(sea(q), q[2], q[3] ? 0 : 14); arrows.push([X(p), Y(p), q[2], 0]); }
@@ -406,7 +424,8 @@ function beachMap(host, opts) {
         if (!draw.length) draw = free(nudged, true).slice(0, 1);      // crowded: one arrow at least
         if (!draw.length) return "";
         shown.add("current");
-        return group("current", draw.map(([x, y, a]) => { const d = `M0 ${f1(len / 2)}C${f1(len * .1)} ${f1(len * .2)} ${f1(-len * .1)} ${f1(-len * .1)} 0 ${f1(-len / 2 + 4)}`; return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" class="bm-flow${word === 3 ? " bm-bad" : ""}"><path class="bm-flowback" d="${d}" stroke-width="${thick + 2.6}"/><path d="${d}" stroke-width="${thick}"/>${head(0, -len / 2 + 3, 0, 5 + thick * 1.2, "bm-flowhead")}</g>`; }).join(""));
+        const wing = small ? 5 : 6, count = [2, 2, 3, 4][word], one = i => { const y = i * (len - wing) / (count - 1) - len / 2; return `M${-wing} ${f1(y + wing * .8)}L0 ${f1(y)}L${wing} ${f1(y + wing * .8)}`; }, d = [...Array(count)].map((_, i) => one(i)).join("");
+        return group("current", draw.map(([x, y, a]) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" class="bm-flow${word === 3 ? " bm-bad" : ""}"><path class="bm-flowback" d="${d}"/><path class="bm-flowline" d="${d}"/></g>`).join(""));
       };
       const w = ["Weak", "Medium", "Strong", "Dangerous"][word];
       const push = Math.abs(along) < .1 ? "Little push along the beach" : `Pushes ${along > 0 ? "right" : "left"} along the beach`;
@@ -416,21 +435,21 @@ function beachMap(host, opts) {
 
     // the peaks: not for beginners, they get the place to stand
     const tail = route.line && [X(route.line[route.line.length - 1]), Y(route.line[route.line.length - 1])];
-    const tips = [], blades = [], pk = (beginner ? [] : m.peaks).map((q, i) => { const p = peakAt(q); return {q, i, x: X(p), y: Y(p), tx: X(p), ty: Y(p)}; });
+    const wild = c && c[2] === 3, turned = ((day().incidence || {})[id()] || [])[S.hour], fair = !route.stop && !wild && fits(S.level) && !(S.score != null && S.score <= 0) && face() <= m.max[rank], fit = suits(rank);
+    const order2 = m.peaks.map((_, i) => i).sort((a, b) => fit[b] - fit[a] || a - b);      // their numbers follow the list: yours, easier ones, those above your level. The same all day
+    const yours = m.peaks.map((q, i) => fair && fit[i] === 1 && !(turned && turned[0] > -10 && /swell from the east/.test(q.t)));
+    const tips = [], blades = [], pk = (beginner ? [] : order2).map((i, n) => { const q = m.peaks[i], p = peakAt(q); return {q, i, n: n + 1, mine: yours[i], r: yours[i] ? R : small ? 11 : 12, x: X(p), y: Y(p), tx: X(p), ty: Y(p)}; });
     for (let n = 0; n < 30; n++) for (const a of pk) for (const b of pk) if (a !== b) { const dx = b.x - a.x || .1, dy = b.y - a.y, d = Math.hypot(dx, dy), need = 2 * R + 6; if (d < need) { const s = (need - d) / 2 / d; a.x -= dx * s; a.y -= dy * s; b.x += dx * s; b.y += dy * s; } }
-    pk.forEach(({q, i, x, y, tx, ty}) => {
-      const key = "peak" + (i + 1), no = q.lv > rank, sure = q.sure === "seen", ring = Math.max(R + 7, Math.min(q.r * k, small ? 34 : 56));
-      const side = {L: "Left", R: "Right", B: "Left and right", Lr: "Left, shorter right", Rl: "Right, shorter left"}[q.d];
-      const item = {key, n: i + 1, kind: "peak", title: q.n, text: `${side}. ${q.who}. ${q.t}`, side, who: q.who, sure: q.sure, tone: q.lv === 3 ? "expert" : no ? "muted" : null};
-      list.push(item);
-      if (!inFrame(x, y, 2)) return;
+    for (const {q, i, n, mine, r: R, x, y, tx, ty} of [...pk].sort((a, b) => b.mine - a.mine)) {
+      const key = "peak" + (i + 1), sure = q.sure === "seen", ring = Math.max(R + 7, Math.min(q.r * k, small ? 34 : 56));
+      list.push({key, n, kind: "peak", title: q.n, text: about(q), sure: q.sure, tone: mine ? null : "muted", quiet: !mine, fit: mine ? "For you" : fit[i] < 0 ? "Above your level" : fit[i] === 0 && fair && reach(q) >= 0 ? "Easier" : ""});
+      if (!inFrame(x, y, 2)) continue;
       shown.add(key);
-      let g = "";
-      if (!sure) mid.push(group(key, `<circle class="bm-halo" cx="${f1(tx)}" cy="${f1(ty)}" r="${f1(ring)}"/>`, no ? " bm-quiet" : ""));
+      if (!sure && mine) back.push(group(key, `<circle class="bm-halo" cx="${f1(tx)}" cy="${f1(ty)}" r="${f1(ring)}"/>`));
       let runs = "";
       q.go.forEach((a, j) => {
         const s = Math.sin(a * RAD), t = -Math.cos(a * RAD);
-        let l = (small ? 31 : 46) * (j && q.d !== "B" ? .7 : 1);
+        let l = (small ? 31 : 46) * (mine ? 1 : .72) * (j && q.d !== "B" ? .7 : 1);
         while (l > 17 && (tips.some(o => Math.hypot(x + s * (R + l) - o[0], y + t * (R + l) - o[1]) < 17) || tail && Math.hypot(x + s * (R + l) - tail[0], y + t * (R + l) - tail[1]) < 20 || pk.some(o => o.i !== i && Math.hypot(x + s * (R + l) - o.x, y + t * (R + l) - o.y) < R + (small ? 9 : 13)))) l -= 3;
         if (j && q.d !== "B" && small && route.line && route.line.some((p, n) => n && [0, .25, .5, .75, 1].some(f => Math.hypot(mix(X(route.line[n - 1]), X(p), f) - x - s * (R + l), mix(Y(route.line[n - 1]), Y(p), f) - y - t * (R + l)) < 20))) return;      // the way out matters more than the shorter side
         tips.push([x + s * (R + l), y + t * (R + l)]); blades.push([x + s * R, y + t * R, x + s * (R + l), y + t * (R + l)]);
@@ -439,14 +458,13 @@ function beachMap(host, opts) {
         const turn = Math.atan2(y1 - my, x1 - mx) / RAD + 90;
         const d = `M${f1(x0)} ${f1(y0)}Q${f1(mx)} ${f1(my)} ${f1(x1)} ${f1(y1)}`;
         runs += `<path class="bm-runback" d="${d}"/>${head(x1, y1, turn, small ? 8.5 : 10, "bm-runheadback")}<path class="bm-run" d="${d}"/>${head(x1, y1, turn, small ? 8 : 9.5, "bm-runhead")}`;
-        for (const f of [.35, .75, 1]) soft.push(box(mix(x0, x1, f), mix(y0, y1, f), 12, 12));
+        for (const f of [.2, .5, .8, 1]) thing(mix(x0, x1, f) + (f < 1 ? t * bend / 2 : 0), mix(y0, y1, f) - (f < 1 ? s * bend / 2 : 0), 11, 11);
       });
-      mid.push(group(key, runs, no ? " bm-quiet" : ""));
-      g += `<circle class="bm-dot" cx="${f1(x)}" cy="${f1(y)}" r="${R}"/><text class="bm-n" x="${f1(x)}" y="${f1(y)}" dy=".355em">${i + 1}</text>`;
-      top.push(group(key, g, no ? " bm-quiet" : ""));
+      mid.push(group(key, runs, mine ? "" : " bm-quiet"));
+      top.push(group(key, sign("peak", x, y, R, n), mine ? "" : " bm-quiet"));
       boxes.push(box(x, y, 2 * R + 2, 2 * R + 2, key));
-      if (!small) names.push({text: q.n, x, y, gap: R, key, rank: 2, up: 1, plain: no});
-    });
+      if (!small && mine) names.push({text: q.n, x, y, r: R, key, rank: 2, up: 1});
+    }
 
     // the way out, or where beginners stand
     const first = [];
@@ -458,31 +476,32 @@ function beachMap(host, opts) {
         if (pk.some(q => Math.hypot(end[0] - q.x, end[1] - q.y) < R + size + 5) || line.length > full * .8 && blades.some(q => beside(end, q) < size + 4)) line.pop(); else break;
       }
       const e = line[line.length - 1], b = line[Math.max(0, line.length - 4)], a = Math.atan2(e[1] - b[1], e[0] - b[0]) / RAD + 90, s = p[0], d = path(line);
-      top.unshift(group("out", `<path class="bm-wayback" d="${d}"/>${head(e[0], e[1], a, size, "bm-wayheadback")}<path class="bm-way" pathLength="1" d="${d}"/><path class="bm-ants" d="${d}"/>${head(e[0], e[1], a, size, "bm-wayhead")}<circle class="bm-start" cx="${f1(s[0])}" cy="${f1(s[1])}" r="${R}"/>${arrow(s[0], s[1], Math.atan2(p[1][1] - s[1], p[1][0] - s[0]) / RAD + 90, R * .55)}`));
-      line.forEach((q, i) => { if (i % 3 === 0) soft.push(box(q[0], q[1], 14, 14)); });
+      top.unshift(group("out", `<path class="bm-wayback" d="${d}"/>${head(e[0], e[1], a, size, "bm-wayheadback")}<path class="bm-way" pathLength="1" d="${d}"/>${head(e[0], e[1], a, size, "bm-wayhead")}${sign("out", s[0], s[1], R)}`));
+      line.forEach((q, i) => { if (i % 3 === 0) thing(q[0], q[1], 14, 14, Math.hypot(q[0] - s[0], q[1] - s[1]) < R + 10 ? "out" : ""); });
+      thing(e[0], e[1], size * 2, size * 2);
       boxes.push(box(s[0], s[1], 2 * R + 2, 2 * R + 2, "out"));
-      names.push({text: "Paddle out here", x: s[0], y: s[1], gap: R, key: "out", tone: "way", rank: 0, must: 1});
+      names.push({text: "Paddle out here", x: s[0], y: s[1], r: R, key: "out", tone: "way", rank: 0, short: "Paddle out"});
       const w = route.w;
       shown.add("out");
-      first.push({key: "out", n: null, kind: "out", title: "Paddle out here", text: [w.text, ...(w.warn || [])].join(" "), tone: "way", note: route.other ? `Worked out for ${String(w.h).padStart(2, "0")}:00. Tide or waves differ now, so look again.` : null});
+      first.push({key: "out", n: null, kind: "out", title: "Paddle out here", text: [w.text.replace(/^Paddle out (.)/, (_, c) => c.toUpperCase()).replace(/ \((right|left)\)/, ""), ...(w.warn || [])].join(" "), side: (w.text.match(/\((right|left)\)/) || [])[1], tone: "way", note: route.other ? `Worked out for ${String(w.h).padStart(2, "0")}:00. Tide or waves differ now, so look again.` : null});
       if (first[0].note) first[0].text += " " + first[0].note;
     } else if (route.stand) {
       const [near, far] = stand().map(l => l.map(q => [X(q), Y(q)])), n = near.length >> 1, x = (near[n][0] + far[n][0]) / 2, y = (near[n][1] + far[n][1]) / 2, d = path(near.concat([...far].reverse())) + "Z";
       last = group("stand", `<path class="bm-standback" d="${d}"/><path class="bm-stand" d="${d}"/>`);
       near.forEach((q, i) => boxes.push(box((q[0] + far[i][0]) / 2, (q[1] + far[i][1]) / 2, 12, Math.abs(q[1] - far[i][1]) + 10, "stand")));
-      names.push({text: "Stay here", x, y, gap: 9, key: "stand", tone: "good", rank: 0, must: 1, down: 1, stem: 1});
+      names.push({text: "Stay here", kind: "stand", key: "stand", tone: "good", rank: 0, must: 1, spots: [0, 1, 2, 3].flatMap(i => [n, n - 3, n + 3].map(j => near[Math.max(0, Math.min(near.length - 1, j))]).map(q => [q[0], q[1] + R + 2 + i * 3]))});
       shown.add("stand");
       first.push({key: "stand", n: null, kind: "stand", title: route.title, text: route.none, tone: "good"});
     } else {
       const home = X(edge(m.in, m.in[2])), beside = m.flow.m.filter(q => !q[3] && X(q) > 80 && X(q) < W - 80).sort((a, b) => Math.abs(X(b) - home) - Math.abs(X(a) - home))[0];
       const spot = route.hint || !route.stop && beside || m.stand || m.in, p = step(edge(spot, spot[2]), spot[2], route.hint ? -6 : -22 / k), x = X(p), y = Y(p), key = route.stop ? "stop" : route.later ? "later" : "out";
       if (route.hint && inFrame(x, y, 12)) {
-        top.unshift(group("out", `<circle class="bm-maybe" cx="${f1(x)}" cy="${f1(y)}" r="${R}"/><text class="bm-q" x="${f1(x)}" y="${f1(y)}" dy=".355em">?</text>`));
+        top.unshift(group("out", sign("hint", x, y, R, "?")));
         boxes.push(box(x, y, 2 * R + 2, 2 * R + 2, "out"));
-        names.push({text: "Often easier here", x, y, gap: R, key, tone: "maybe", rank: 0, must: 1});
-      } else if (route.stop) names.push({text: route.title, x: clamp(x, 90, W - 90), y, gap: 0, key, tone: "stop", rank: 0, must: 1, down: 1, plate: 1});      // said on the sand, not a place. Without a line the list says why
+        names.push({text: "Often easier here", x, y, r: R, key, tone: "maybe", rank: 0});
+      } else if (route.stop) names.push({text: route.title, kind: "stop", key, tone: "stop", rank: 0, must: 1, plate: 1, spots: [0, 10, 20, 32, 46, 62, 80, 104, 130].flatMap(r => (r ? [180, 150, 210, 120, 240, 90, 270, 60, 300, 0] : [0]).map(a => [clamp(x, 90, W - 90) + Math.sin(a * RAD) * r * 1.5, y - Math.cos(a * RAD) * r]))});      // said on the sand, not a place
       shown.add(key);
-      first.push({key, n: null, kind: key, title: route.title, text: route.none, tone: route.stop ? "danger" : "warn"});
+      first.push({key, n: route.hint ? "?" : null, kind: key, sign: route.stop ? "stop" : route.later ? "later" : route.hint ? "hint" : "look", title: route.title, text: route.none, tone: route.stop ? "danger" : null});
     }
 
     // back to the sand
@@ -490,10 +509,11 @@ function beachMap(host, opts) {
       const p = edge(m.in, m.in[2]), a = m.in[2], far = step(p, a, clamp((face() || .6) * m.brk[0] * .55, 30 / k, 48 / k + 10)), x = X(p), y = Y(p), x2 = X(far), y2 = Y(far);
       if (inFrame(x, y, 8)) {
         const free = !soft.concat(boxes).some(o => hit(box((x + x2) / 2, (y + y2) / 2, 8 + Math.abs(x - x2), Math.abs(y - y2) - R), o));
-        mid.push(group("in", `${free ? `<path class="bm-inback" d="${path([[x2, y2], [x, y]])}"/><path class="bm-in" d="${path([[x2, y2], [x, y]])}"/>` : ""}<circle class="bm-end" cx="${f1(x)}" cy="${f1(y)}" r="${R - 2}"/>${arrow(x, y, a + 180, R * .48, "bm-inarrow")}`));
+        mid.push(group("in", `${free ? `<path class="bm-inback" d="${path([[x2, y2], [x, y]])}"/><path class="bm-in" d="${path([[x2, y2], [x, y]])}"/>` : ""}`));
+        top.push(group("in", sign("in", x, y, R - 1)));
         boxes.push(box(x, y, 2 * R, 2 * R, "in")); shown.add("in");
-        if (free) soft.push(box(mix(x, x2, .5), mix(y, y2, .5), 12, 20), box(x2, y2, 12, 14));
-        names.push({text: "Back to the sand", x, y, gap: R - 2, key: "in", rank: 1, must: 1, down: 1});
+        if (free) for (const t of [.35, .55, .75, 1]) thing(mix(x, x2, t), mix(y, y2, t), 10, 10);
+        names.push({text: "Back to the sand", x, y, r: R - 1, key: "in", rank: 3, down: 1});
       }
       list.push({key: "in", n: null, kind: "in", title: "Back to the sand", text: m.in_t, tone: null});
     }
@@ -514,48 +534,56 @@ function beachMap(host, opts) {
       }
     };
     if (!small) stairs();
-    if (people.length) list.push({key: "crowd", n: null, kind: "crowd", title: "Where people wait", text: "The usual area, from webcam pictures of many days. Not a count for today.", tone: null});
-    for (const [t, u, v] of m.marks) if (!small) names.push({text: t, x: X([u, v]), y: Y([u, v]), gap: -8, key: "mark", tone: "mark", rank: 5});
+    for (const [t, u, v] of m.marks) if (!small) names.push({text: t, key: "mark", tone: "mark", rank: 5, spots: [[X([u, v]), Y([u, v])]]});
 
-    // names, the important ones first; none covers another, a marker or the frame
-    const size = small ? 13 : 14, font = getComputedStyle(root).fontFamily, tags = [];
+    // Labels grow out of their sign: to its right or left, or right above or below it. One that finds no room is left out, the list has its name.
+    const font = getComputedStyle(root).fontFamily, tags = [], h = 28, r0 = 11;
     names.sort((a, b) => a.rank - b.rank);
-    for (const q of names) {
-      pen.font = `600 ${size}px ${font}`;
-      const mark = q.tone === "mark", w = Math.ceil(pen.measureText(q.text).width) + (mark ? 4 : 16), h = size + (mark ? 4 : 10);
-      let best = null;
-      for (const far of q.plate ? [0, 12, 24, 38, 54, 72, 96, 130] : q.gap < 1 ? [0, 14, 26, 40] : [4, 10, 18, 30, 44, 62, 84, 110]) for (let a = 0; a < 360; a += 22.5) {
-        const s = Math.sin(a * RAD), t = -Math.cos(a * RAD), reach = q.gap + far, x = q.x + s * (reach + w / 2 * Math.abs(s)), y = q.y + t * (reach + h / 2 * Math.abs(t)), b = box(x, y, w, h, q.key);
-        if (b.x < 7 || b.y < 7 || b.x + w > W - 7 || b.y + h > H - 7 || boxes.some(o => hit(b, o, 3))) continue;
-        let cost = far * 1.1 + (q.plate ? 70 : 26) * soft.filter(o => hit(b, o, 1)).length;
-        if (q.up) cost += 9 * (1 - Math.cos(a * RAD));
-        if (q.key === "out" || q.down) cost += (q.plate ? 30 : 10) * (1 + Math.cos(a * RAD));
-        if (!best || cost < best.cost) best = {cost, b, far, x, y};
+    pen.font = `600 14px ${font}`;
+    while (names.length) {
+      const q = names.shift(), mark = q.tone === "mark", tw = Math.ceil(pen.measureText(q.text).width), own = o => o.key === q.key && q.key, full = tw + h + 9, tries = [];
+      const free = (b, g = 3) => b.x >= 7 && b.y >= 7 && b.x + b.w <= W - 7 && b.y + b.h <= H - 7 && !boxes.some(o => !own(o) && hit(b, o, g));
+      const add = (b, cost, more) => { if (free(b)) tries.push({b, cost: cost + 40 * soft.filter(o => !own(o) && hit(b, o, 1)).length, ...more}); };
+      if (mark) add(box(...q.spots[0], tw + 4, 18, "mark"), 0);
+      else if (q.spots) q.spots.forEach(([x, y], i) => {          // the sign may stand anywhere in its zone, and is part of the label
+        if (!q.plate) for (const s of [1, -1]) add({x: s > 0 ? x - h / 2 : x + h / 2 - full, y: y - h / 2, w: full, h, key: q.key}, i * 2 + (s < 0), {x, y, s});
+        if (q.plate || q.kind === "stand") add(box(x, y, full, h, q.key), i * 2 + 1, {x: x - full / 2 + h / 2, y, s: 1});
+      });
+      else {
+        for (const s of [1, -1]) add({x: s > 0 ? q.x : q.x - q.r - tw - 14, y: q.y - h / 2, w: q.r + tw + 14, h, key: q.key}, (q.up ? 6 : q.down ? 4 : 0) + (s < 0), {s});
+        for (const s of [1, -1]) for (const f of [0, .2, -.2, .36, -.36]) add(box(q.x + f * tw, q.y + s * (q.r + h / 2 + 1), tw + 20, h, q.key), (q.up ? s > 0 : s < 0) * 10 + 2 + Math.abs(f) * 8, {s: 0});
       }
-      if (!best || !q.must && best.cost > (q.rank === 3 ? small ? 50 : 120 : q.rank === 5 ? 30 : 90)) continue;
-      boxes.push(best.b);
-      const {b} = best, nx = clamp(q.x, b.x + 6, b.x + b.w - 6), ny = clamp(q.y, b.y, b.y + b.h), string = q.stem ? `<path class="bm-stem" d="${path([[q.x, q.y], [nx, ny]])}"/><circle class="bm-stemdot" cx="${f1(q.x)}" cy="${f1(q.y)}" r="4"/>` : best.far > 20 && !mark && !q.plate ? `<path class="bm-string" d="${path([[q.x + (nx - q.x) * .3, q.y + (ny - q.y) * .3], [nx, ny]])}"/>` : "";
-      tags.push(group(q.key, string + (mark ? "" : `<rect class="bm-tag bm-tag-${q.tone || "plain"}" x="${f1(b.x)}" y="${f1(b.y)}" width="${w}" height="${h}" rx="${h / 2}"/>`) + `<text class="bm-t bm-t-${q.tone || "plain"}" x="${f1(b.x + w / 2)}" y="${f1(b.y + h / 2)}" dy=".345em" font-size="${size}">${esc(q.text)}</text>`, q.plain ? " bm-quiet" : ""));
+      const best = tries.sort((a, b) => a.cost - b.cost)[0], clear = best && (q.must || best.cost < 40);
+      if (q.kind === "avoid" && !clear) {                         // no room for the name: the sign alone
+        const at = q.spots.find(([x, y]) => { const b = box(x, y, h, h, q.key); return free(b, 1) && !soft.some(o => !own(o) && hit(b, o)); });
+        if (at) tags.push(group(q.key, sign("avoid", ...at, r0))), boxes.push(box(...at, h, h, q.key));
+      }
+      if (!clear && q.short) names.unshift({...q, text: q.short, short: ""});
+      if (!clear) continue;
+      const {b, s} = best, tone = q.tone || "plain";
+      if (q.kind) list.concat(first).filter(o => o.key === q.key).forEach(o => o.at = "");
+      boxes.push({...b, key: ""});
+      const tx = mark || s === 0 ? b.x + b.w / 2 : q.spots ? (s > 0 ? b.x + h : b.x + 10) + tw / 2 : s > 0 ? b.x + b.w - 10 - tw / 2 : b.x + 10 + tw / 2;
+      const text = `<text class="bm-t bm-t-${tone}" x="${f1(tx)}" y="${f1(b.y + b.h / 2)}" dy=".345em" font-size="14">${esc(q.text)}</text>`, pill = `<rect class="bm-tag bm-tag-${tone}" x="${f1(b.x)}" y="${f1(b.y)}" width="${f1(b.w)}" height="${b.h}" rx="${b.h / 2}"/>`;
+      if (mark) tags.push(group(q.key, text));
+      else if (q.spots) tags.push(group(q.key, pill + text + sign(q.kind, best.x, best.y, r0)));
+      else pills.push(group(q.key, pill + text));                // under its sign
     }
+    for (const o of list) if (o.at) o.text += o.at;
 
     if (small) stairs();
     if (parked) list.push({key: "park", n: null, kind: "park", title: parked, text: (parked[0] === "S" ? "The car park is off this map. " : "") + m.walk, tone: null});
     const flowing = flow();
-    crowd = crowd.filter(([x, y]) => inFrame(x, y, 6) && !boxes.some(o => hit(box(x, y, 5, 5), o, 1)));
-    if (crowd.length > 2) shown.add("crowd"), mid.unshift(group("crowd", crowd.map(([x, y]) => `<circle class="bm-person" cx="${f1(x)}" cy="${f1(y)}" r="${small ? 2.2 : 3}"/>`).join("")));
     const north = -m.view;
-    const frame = `<g class="bm-scale"><rect x="${f1(left)}" y="${H - 34}" width="${f1(bar + 18)}" height="28" rx="8"/><text x="${f1(sx + bar / 2 + 3)}" y="${H - 18}" font-size="13">100 m</text><path d="M${f1(sx + 3)} ${sy - 3}v4h${f1(bar)}v-4"/></g>`
-      + `<g class="bm-north" transform="translate(${nx} ${ny})"><circle r="15"/><path class="bm-needle" transform="rotate(${north})" d="M0 -26L7.6 -16.4Q0 -19.6 -7.6 -16.4Z"/><text dy=".355em" font-size="14">N</text></g>`;
+    const frame = `<g class="bm-scale"><rect x="${f1(left)}" y="${H - 36}" width="${f1(bar + 18)}" height="30" rx="8"/><text x="${f1(sx + bar / 2 + 3)}" y="${H - 19}" font-size="14">100 m</text><path d="M${f1(sx + 3)} ${sy - 1}v3h${f1(bar)}v-3"/></g>`
+      + `<g class="bm-north" transform="translate(${nx} ${ny})"><path transform="rotate(${north})" d="M-9.4-11.7A15 15 0 1 0 9.4-11.7L0-23.5Z"/><circle r="15"/><text dy=".355em" font-size="14">N</text></g>`;
     const label = `Map of the beach seen from the sand, sea at the top. ${first[0].title}. ${list.filter(x => x.kind === "peak").map(x => `Peak ${x.n}: ${x.title}`).join(", ")}.`;
-    over.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}"><defs><pattern id="${hatch}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" class="bm-hatch"/></pattern></defs>${back.join("")}${mid.join("")}${flowing}${top.join("")}${last}${tags.join("")}${frame}</svg>`;
-    const order = {stop: 0, stand: 0, out: 0, peak: 1, in: 2, avoid: 3, current: 4, crowd: 5, park: 6};
-    items = first.concat(list).filter(x => shown.has(x.key)).sort((a, b) => order[a.kind] - order[b.kind]);
-    const depths = [2, 5, 10].filter((_, i) => deep[i] > 60);
-    source = [route.line ? `Way out from satellite pictures${route.w.seen_on ? `, last seen ${date(route.w.seen_on)}` : ""}.` : "", beginner ? "" : m.peaks.length ? m.peaks.some(q => q.sure === "seen") ? "Peaks without a ring were measured on webcam pictures, the others are approximate." : "Peaks are approximate." : "No fixed peaks known.",
+    over.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}">${back.join("")}${mid.join("")}${flowing}${pills.join("")}${top.join("")}${last}${tags.join("")}${frame}</svg>`;
+    const order = {stop: 0, stand: 0, out: 0, peak: 1, in: 2, avoid: 3, current: 4, park: 5};
+    items = first.concat(list).filter(x => shown.has(x.key)).sort((a, b) => order[a.kind] - order[b.kind] || (a.n || 0) - (b.n || 0)).map(({at, sign: s, ...x}) => ({...x, mark: badge(s || x.kind, x.n, x.quiet)}));
+    source = [route.line ? `Way out from satellite pictures${route.w.seen_on ? `, last seen ${date(route.w.seen_on)}` : ""}.` : "", beginner ? "" : m.peaks.length ? m.peaks.some(q => q.sure === "seen") ? "Peaks from webcam pictures and local knowledge, approximate." : "Peaks are approximate." : "No fixed peaks known.",
       surveyed() && face() ? `White water: where sets of ${face().toFixed(1)} m break at this tide.` : "", "Aerial picture 2025, sea floor survey 2011: sandbanks move."].filter(Boolean).join(" ");
   }
-  const scatter = Array.from({length: 24}, (_, i) => { const r = Math.sqrt((i + .6) / 14) * 1.25, t = i * 2.39996; return [r * Math.cos(t) * .9 + .12 * Math.sin(i * 7.1), r * Math.sin(t) + .16 * Math.cos(i * 4.3)]; });
-  const arrow = (x, y, a, s, cls = "bm-startarrow") => `<path class="${cls}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" d="M0 ${f1(s)}V${f1(-s)}M${f1(-s * .75)} ${f1(-s * .2)}L0 ${f1(-s)}L${f1(s * .75)} ${f1(-s * .2)}"/>`;
   const date = t => { const [, m, d] = t.split("-"); return `${+d} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]}`; };
 
   // ---- size and life -----------------------------------------------------------------------------------------------
@@ -626,38 +654,40 @@ function beachMap(host, opts) {
     el: root,
   };
 }
-/* The map keeps its own colours in light and dark: they have to work on a photograph. */
+/* The map keeps its own colours in light and dark: they have to work on a photograph. The signs in the list are the same ones. */
 beachMap.css = `
-.bm{--bm-ink:#0b2433;--bm-way:#0a4a86;--bm-paper:#fff;--bm-warn:#d23b1a;--bm-good:#0f7a4d;position:relative;overflow:hidden;width:100%;border-radius:var(--r,14px);background:#a9d3d8;font-weight:600;user-select:none;-webkit-user-select:none}
+.bm,.bm-mark{--bm-ink:#0b2433;--bm-way:#0a4a86;--bm-paper:#fff;--bm-warn:#c9340f;--bm-good:#0f7a4d}
+.bm{position:relative;overflow:hidden;width:100%;border-radius:var(--r-m,12px);background:#a9d3d8;font-weight:600;user-select:none;-webkit-user-select:none}
 .bm-c,.bm-o,.bm-o svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bm text{font-family:inherit;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
+.bm text,.bm-mark text{font-family:inherit;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
 .bm-i{transition:opacity .16s;cursor:pointer}
 .bm[data-lit] .bm-i{opacity:.25}.bm[data-lit] .bm-i.on{opacity:1}
-.bm-way,.bm-wayback,.bm-ants,.bm-run,.bm-runback,.bm-in,.bm-inback,.bm-ripline,.bm-flow path,.bm-string,.bm-startarrow,.bm-inarrow,.bm-steps{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.bm-wayback{stroke:var(--bm-paper);stroke-width:11}.bm-way{stroke:var(--bm-way);stroke-width:6.5}.bm-ants{stroke:#fff;stroke-width:2.2;stroke-dasharray:.1 11}
-.bm-wayhead{fill:var(--bm-way)}.bm-wayheadback{fill:var(--bm-paper);stroke:var(--bm-paper);stroke-width:5;stroke-linejoin:round}
-.bm-start{fill:var(--bm-way);stroke:var(--bm-paper);stroke-width:2.5}.bm-startarrow{stroke:#fff;stroke-width:2.6}.bm-maybe{fill:#fff;stroke:var(--bm-way);stroke-width:2.5;stroke-dasharray:4 3.4}.bm-q{fill:var(--bm-way);font-size:16px}
-.bm-dot{fill:var(--bm-ink);stroke:var(--bm-paper);stroke-width:2.5}.bm-n{fill:#fff;font-size:15px}
-.bm-halo{fill:rgba(255,255,255,.2);stroke:#fff;stroke-width:1.6;stroke-dasharray:3 5;stroke-linecap:round}
-.bm-run{stroke:#fff;stroke-width:3.4}.bm-runback{stroke:var(--bm-ink);stroke-width:6.4}.bm-runhead{fill:#fff}.bm-runheadback{fill:var(--bm-ink);stroke:var(--bm-ink);stroke-width:3.4;stroke-linejoin:round}
-.bm-quiet{opacity:.62}
-.bm-in{stroke:var(--bm-ink);stroke-width:3;stroke-dasharray:.1 6.5}.bm-inback{stroke:#fff;stroke-width:6.5}.bm-end{fill:#fff;stroke:var(--bm-ink);stroke-width:2.5}.bm-inarrow{stroke:var(--bm-ink);stroke-width:2.4}
-.bm-no{stroke:var(--bm-warn);stroke-width:1.6;stroke-dasharray:5 4}.bm-hatch{stroke:var(--bm-warn);stroke-width:3;opacity:.5}
-.bm-ripline{stroke:var(--bm-warn);stroke-width:3.4}.bm-riphead{fill:var(--bm-warn)}
-.bm-person{fill:var(--bm-ink);stroke:#fff;stroke-width:1.2;opacity:.8}
-.bm-flow{opacity:.62}.bm-flow path{stroke:var(--bm-ink)}.bm-flow .bm-flowback{stroke:#fff;opacity:.55}.bm-flow .bm-flowhead{fill:var(--bm-ink);stroke:none}
-.bm-bad{opacity:.95}.bm-bad path{stroke:var(--bm-warn)}.bm-bad .bm-flowhead{fill:var(--bm-warn)}
-.bm-stand,.bm-standback,.bm-stem{stroke-linejoin:round;stroke-linecap:round}.bm-standback{fill:none;stroke:#fff;stroke-width:6.5}.bm-stand{fill:#bfe9d2;stroke:var(--bm-good);stroke-width:2.8}.bm-stem{stroke:var(--bm-good);stroke-width:2.6}.bm-stemdot{fill:var(--bm-good);stroke:#fff;stroke-width:1.6}
-.bm-tag{fill:var(--bm-paper);stroke:rgba(11,36,51,.18);stroke-width:1}.bm-tag-way{fill:var(--bm-way);stroke:#fff;stroke-width:1.5}.bm-tag-good{fill:var(--bm-good);stroke:#fff;stroke-width:1.5}
-.bm-tag-stop{fill:#b32c0d;stroke:#fff;stroke-width:1.5}.bm-tag-maybe{stroke:var(--bm-way);stroke-width:1.5;stroke-dasharray:4 3.4}
-.bm-t{fill:var(--bm-ink)}.bm-t-maybe{fill:var(--bm-way)}.bm-t-way,.bm-t-good,.bm-t-stop{fill:#fff}.bm-t-warn{fill:#a82a0e}
-.bm-t-mark{fill:var(--bm-ink);paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:4px;stroke-linejoin:round}
-.bm-string{stroke:var(--bm-paper);stroke-width:1.6}
-.bm-p{fill:var(--bm-way);stroke:#fff;stroke-width:1.5}.bm-pt{fill:#fff;font-size:14px}.bm-steps{stroke:#fff;stroke-width:2}
-.bm-scale rect,.bm-north circle{fill:rgba(255,255,255,.88)}.bm-scale path{fill:none;stroke:var(--bm-ink);stroke-width:2}.bm-scale text,.bm-north text{fill:var(--bm-ink)}.bm-needle{fill:var(--bm-ink)}
-@media (prefers-reduced-motion:no-preference){.bm-ants{animation:bm-ants 1.1s linear 14}.bm-new .bm-way{stroke-dasharray:1;animation:bm-draw 1.1s .15s cubic-bezier(.3,.6,.2,1) backwards}}
-@keyframes bm-ants{to{stroke-dashoffset:-11.1}}@keyframes bm-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media (prefers-color-scheme:dark){.bm-c{filter:brightness(.84)}}
+.bm-s,.bm-way,.bm-wayback,.bm-run,.bm-runback,.bm-in,.bm-inback,.bm-ripline,.bm-flow path,.bm-steps{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bm-start,.bm-ok,.bm-bang,.bm-dot,.bm-calm{stroke:var(--bm-paper);stroke-width:2}
+.bm-start{fill:var(--bm-way)}.bm-ok{fill:var(--bm-good)}.bm-bang{fill:var(--bm-warn)}.bm-dot{fill:var(--bm-ink)}.bm-calm{fill:#56707b}
+.bm-end{fill:var(--bm-paper);stroke:var(--bm-ink);stroke-width:2}.bm-maybe{fill:var(--bm-paper);stroke:var(--bm-way);stroke-width:2}
+.bm-s{stroke:#fff;stroke-width:2.6}.bm-s-end{stroke:var(--bm-ink)}.bm-s-calm{stroke-width:2.2}
+.bm-n{fill:#fff}.bm-n-maybe{fill:var(--bm-way)}
+.bm-quiet .bm-dot{fill:#56707b;stroke-width:1.5}.bm-quiet .bm-run,.bm-quiet .bm-runhead{opacity:.85}.bm-quiet .bm-runback,.bm-quiet .bm-runheadback{opacity:.35}
+.bm-wayback{stroke:var(--bm-paper);stroke-width:9.5}.bm-way{stroke:var(--bm-way);stroke-width:5.5}
+.bm-wayhead{fill:var(--bm-way)}.bm-wayheadback{fill:var(--bm-paper);stroke:var(--bm-paper);stroke-width:4;stroke-linejoin:round}
+.bm-halo{fill:#fff;opacity:.2}
+.bm-run{stroke:#fff;stroke-width:3}.bm-runback{stroke:var(--bm-ink);stroke-width:5.4}.bm-runhead{fill:#fff}.bm-runheadback{fill:var(--bm-ink);stroke:var(--bm-ink);stroke-width:2.6;stroke-linejoin:round}
+.bm-in{stroke:var(--bm-ink);stroke-width:2.6;stroke-dasharray:.1 6}.bm-inback{stroke:#fff;stroke-width:6}
+.bm-no{fill:#ff5a36;fill-opacity:.34;stroke:var(--bm-warn);stroke-width:1.5}
+.bm-ripline{stroke:var(--bm-warn);stroke-width:3}.bm-riphead{fill:var(--bm-warn)}
+.bm-flow .bm-flowback{stroke:#fff;stroke-width:4.6;opacity:.7}.bm-flow .bm-flowline{stroke:#2f5566;stroke-width:2.2}.bm-bad .bm-flowline{stroke:var(--bm-warn);stroke-width:2.8}
+.bm-stand,.bm-standback{stroke-linejoin:round}.bm-standback{fill:none;stroke:#fff;stroke-width:6}.bm-stand{fill:#bfe9d2;fill-opacity:.7;stroke:var(--bm-good);stroke-width:2.6}
+.bm-tag{fill:var(--bm-paper);stroke:rgba(11,36,51,.2);stroke-width:1}.bm-tag-way{fill:var(--bm-way);stroke:#fff;stroke-width:2}.bm-tag-good{fill:var(--bm-good);stroke:#fff;stroke-width:2}
+.bm-tag-stop{fill:var(--bm-warn);stroke:#fff;stroke-width:2}.bm-tag-stop~.bm-bang,.bm-tag-good~.bm-ok{stroke:none}.bm-tag-maybe{stroke:var(--bm-way);stroke-width:2}
+.bm-t{fill:var(--bm-ink)}.bm-t-maybe{fill:var(--bm-way)}.bm-t-way,.bm-t-good,.bm-t-stop{fill:#fff}
+.bm-t-mark{paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:4px;stroke-linejoin:round}
+.bm-p{fill:#fff;stroke:rgba(11,36,51,.35)}.bm-pt{fill:var(--bm-ink);font-size:14px}.bm-steps{stroke:var(--bm-ink);stroke-width:2}
+.bm-scale rect,.bm-north circle,.bm-north path{fill:#fff}.bm-north path{stroke:rgba(11,36,51,.25);stroke-width:2}.bm-scale rect{opacity:.85}.bm-scale path{fill:none;stroke:var(--bm-ink);stroke-width:2}.bm-scale text,.bm-north text{fill:var(--bm-ink)}
+.bm-mark{display:block;flex:none}
+@media (prefers-reduced-motion:no-preference){.bm-new .bm-way{stroke-dasharray:1;animation:bm-draw 1.1s .15s cubic-bezier(.3,.6,.2,1) backwards}}
+@keyframes bm-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-color-scheme:dark){.bm-c{filter:brightness(.78) saturate(.92)}}
 @media print{.bm{break-inside:avoid}}
 `;
 if (typeof module !== "undefined") module.exports = {beachMap};
