@@ -1716,9 +1716,13 @@ function coastView(T, scene, camera, redraw, choose, grain) {
         if (morph>0.) {
           vec2 xy=(st-.5)*vec2(2.,-2.)*halfSpan;
           vec2 b=sampleBed(xy);
+          // The 2048 px regional mosaic resolves about 36 m. Use the
+          // same metre-scale grain across the edges of the local surveys.
+          vec3 grit=texture2D(grain,xy*1.75).rgb-.5;
+          vec3 cover=texture2D(grain,xy*.43+.005*grit.xy).rgb-.5;
+          vec2 rough=texture2D(grain,xy*.091+.003*cover.xy).rg-.5;
           if (b.y>0.) {
-            vec2 grainXY=texture2D(grain,xy*1.75).rg-.5;
-            float fleck=grainXY.x*.45+grainXY.y*.3+.25*(texture2D(grain,xy*.43).b-.5);
+            float fleck=grit.x*.45+grit.y*.3+.25*cover.b;
             float y=b.x+fleck*.42;
             float east=sampleBed(xy+vec2(.02,0.)).x-b.x;
             float south=sampleBed(xy+vec2(0.,.02)).x-b.x;
@@ -1729,12 +1733,19 @@ function coastView(T, scene, camera, redraw, choose, grain) {
             vec3 rock=mix(vec3(.52,.42,.31),c,.46);
             vec3 sand=vec3(.89,.79,.61)*(.85+smoothstep(0.,2.,y)*.19);
             vec3 land=mix(sand,mix(c,rock,smoothstep(.08,.28,grade)),max(smoothstep(.10,.28,grade),smoothstep(2.2,8.,y)));
-            land*=1.+.42*fleck+.39*clamp(east*.05,-.9,.9);
+            land*=1.+.24*fleck+.39*clamp(east*.05,-.9,.9);
             c=mix(c,mix(sea,land,smoothstep(-.08,.08,y)),b.y);
           }
+          float close=morph*(1.-smoothstep(3600.,8200.,length(world-cameraPosition)));
+          float landMask=smoothstep(1.,8.,world.y);
+          float scrub=smoothstep(.02,.33,c.g-c.r+.17+.27*rough.x+.23*cover.r+.21*grit.g);
+          vec3 soil=mix(c,vec3(.19,.225,.115),.52*scrub);
+          soil*=1.+.46*cover.g+.42*grit.r+.24*rough.y;
+          c=mix(c,soil,close*landMask);
+          c+=vec3(.012,.024,.033)*(cover.b+.45*grit.b)*close*(1.-landMask);
         }
         float localMask=1.-smoothstep(430.,700.,length(world.xz));
-        float opacity=1.-detail*localMask;
+        float opacity=(1.-detail*localMask)*smoothstep(0.,.045,edge);
         if(opacity<.001) discard;
         gl_FragColor=vec4(air(c,world,detail),opacity*opacityScale);
       }`
