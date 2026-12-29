@@ -101,10 +101,14 @@ function groupHeight(time,omega,interval,plan,heights,lull,beat,smooth) {
 // off toward the shoulders. In the middle of the line-up, where the forecast
 // holds, every wave keeps exactly the forecast height, and so does the mean of
 // the whole crest. `uneven` comes from the spread of the swell and the close-outs.
-const crestBands=[[.52,.071,-.19,0],[.20,.19,0,.071*29-Math.PI/2],[.34,.038,0,.13*29-Math.PI/2]], crestCentre=45;
+const crestBands=[[.40,.071,-.19,0],[.46,.19,0,.071*29-Math.PI/2],[.20,.038,0,.13*29-Math.PI/2]], crestCentre=20;
 function crestRise(x,phase,uneven) {
-  const bands=x=>crestBands.reduce((sum,[a,along,wave,start])=>sum+a*Math.cos(along*x+wave*phase+start),0);
-  return 1+uneven*(bands(x)-bands(0)*Math.exp(-((x/crestCentre)**2)));
+  const bands=(x,phase)=>crestBands.reduce((sum,[a,along,wave,start])=>sum+a*Math.cos(along*x+wave*phase+start),0);
+  const rise=n=>bands(x,2*Math.PI*n)-bands(0,2*Math.PI*n)*Math.exp(-((x/crestCentre)**2));
+  // One height for a wave from its foot to its back. It changes over in the
+  // trough. Changing on the way, its back would sag.
+  const waves=phase/(2*Math.PI), n=Math.floor(waves), t=Math.max(0,Math.min(1,(waves-n-.25)/.5));
+  return 1+uneven*(rise(n)+(rise(n+1)-rise(n))*t*t*(3-2*t));
 }
 const setShader=`
 uniform vec2 setPlan[11];
@@ -117,7 +121,10 @@ float crestBands(float x,float phase){
 float crestPeak(float x,float phase){
   return crestBands(x,phase)-crestBands(0.,phase)*exp(-x*x/${(crestCentre**2).toFixed(1)});
 }
-float crestRise(float x,float phase){ return 1.+uneven*crestPeak(x,phase); }
+float crestRise(float x,float phase){
+  float waves=phase/6.2831853, n=floor(waves);
+  return 1.+uneven*mix(crestPeak(x,6.2831853*n),crestPeak(x,6.2831853*(n+1.)),smoothstep(.25,.75,waves-n));
+}
 float groupHeight(float time,float rate,float gap,float lull,float beat) {
   float cycle=setPlan[10].x;
   if(cycle<=0.) return beat*mix(1.,lull,smoothstep(4.7,11.,abs(mod(time+.5*gap,gap)-.5*gap)*rate));
@@ -278,7 +285,7 @@ function setTrains(sea,spot,offset,width,arc,h,period,tide,smooth) {
   // Waves from several directions make short, peaky crests. A wall that closes
   // out stands up nearly even.
   const spread=day().incidence?.[spot.id]?.[S.hour]?.[1] ?? 0;
-  sea.uneven.value=(.19+.15*Math.min(1,spread/15))*(1-.45*h[9]);
+  sea.uneven.value=(.26+.14*Math.min(1,spread/15))*(1-.45*h[9]);
   sea.pitching.value=chance==null ? 0 : smooth(chance,.25,.59);
   const rhythm=day().rhythm?.[spot.id]?.[S.hour] ?? day().setTiming?.[spot.id]?.[S.hour];
   const minutes=rhythm?.[0], small=rhythm?.[4];
@@ -553,7 +560,7 @@ float outerShift(float x,float group){
 }
 float crestGroup(float x,float m){
   float lull=between*(.86+.14*cos(.39*m+x*.021));
-  return groupHeight(m/omega,omega,interval,lull,.94+.06*cos(.72*m+x*.037))*crestRise(x,m);
+  return groupHeight(m/omega,omega,interval,lull,.94+.06*cos(.72*m+x*.037));
 }
 float crestBank(float x,float m){
   return bankAt(x)+outerShift(x,crestGroup(x,m));
@@ -653,7 +660,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   // Group velocity carries the illustrative envelope from the shelf.
   float localTime = time-2.+alongWave(x,d)/groupSpeed+delay;
   float lull = between*(.86+.14*cos(.39*phase+x*.021));
-  float group = groupHeight(localTime,omega,interval,lull,.94+.06*cos(.72*phase+x*.037))*crestRise(x,phase);
+  float group = groupHeight(localTime,omega,interval,lull,.94+.06*cos(.72*phase+x*.037));
   float offshore=outerShift(x,group);
   bank+=offshore;
   // Spread the overturning crest across a wider zone for long orbital excursions.
@@ -663,7 +670,8 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float inside=activeRoller*(1.-smoothstep(-10.,0.,db));
   float breaking=activeRoller*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float loss=group*mix(1.,attenuation,beach*(1.-smoothstep(0.,6.,db)));
-  float a = .5*face*loss*shoal;
+  // Only the height follows the peaks. The forecast and the bed alone decide where it breaks.
+  float a = .5*face*loss*shoal*crestRise(x,phase);
   float peak = cos(phase), slope = sin(phase);
   float travel = min(.72/k,excursion*loss*(1.+.39*breaking));
   float p2 = peak*peak;
@@ -805,7 +813,7 @@ vec4 jetAnchor(float x,float m,float time,out vec3 C){
   // formation dimensions. Resampling every bed cell during flight
   // would reopen and collapse the same cavity several times.
   vec4 formed=sampleProfile(x,max(0.,past),group,shift);
-  float H=face*group*formed.x;
+  float H=face*group*formed.x*crestRise(x,m);
   // Late shoulders spill: further in, the bore has reached them before they
   // could throw. The roller vanishes where the wave reforms.
   float strength=formed.y*(1.-smoothstep(6.,${lipRun.toFixed(1)},run));
@@ -5338,7 +5346,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
   function waveHeight(x,elapsed,phase) {
     const lull = sea.between.value*(.86+.14*Math.cos(.39*phase+x*.021));
     const beat = .94+.06*Math.cos(.72*phase+x*.037);
-    return sea.face.value*crestRise(x,phase,sea.uneven.value)*groupHeight(elapsed,sea.omega.value,sea.interval.value,
+    return sea.face.value*groupHeight(elapsed,sea.omega.value,sea.interval.value,
                                       sea.setPlan.value,sea.setHeights.value,lull,beat,smooth);
   }
   const boards=[new T.Color(.78,.9,.9), new T.Color(.45,.64,.71),
@@ -5358,7 +5366,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
     }
     const db=(d-bank)/Math.max(1,.21*sea.excursion.value);
     const gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,bank-d,group);
-    const height=incoming*lerp(gain,1,smooth(db,0,6));
+    const height=incoming*lerp(gain,1,smooth(db,0,6))*crestRise(x,peak,sea.uneven.value);
     const active=waveProfile(sea.profileRoller.value.image.data,x,bank-d,group);
     // Evaluate the section once at crest arrival. A surfer outside the
     // breaking zone rides over the swell instead of diving through it.
@@ -5682,7 +5690,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
     const peak = lane || -3*open;
     // Sample the GLSL envelope once at the takeoff crest. Hold that energy
     // through the whole ride instead of resampling as the board advances.
-    const rideFace = waveHeight(peak,elapsed,omega*elapsed);
+    const rideFace = waveHeight(peak,elapsed,omega*elapsed)*crestRise(peak,slot.start*tau,sea.uneven.value);
     // Without competing shoulders there is no peak-selection filter.
     // Let a lone surfer pass up the smaller crests between sets.
     let caught = lane ? owners?.left===lane || owners?.right===lane : slot.main && rideFace>=.45;
