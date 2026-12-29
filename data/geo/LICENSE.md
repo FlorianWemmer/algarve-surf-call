@@ -31,6 +31,6 @@ Extracted by `research/lab/terrain/stack_grid.py`. Not for navigation.
 Summit from DGT and APA coastal LiDAR 2011, published by IHPT through EMODnet
 (590_HR_Lidar_Sul, CC BY 4.0), converted from chart datum to estimated mean sea level.
 
-`coast-osm.json` contains building outlines and road centrelines © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Overpass extract from 29 December 2026, within 750 m of Arrifana, Arrifana Point and Tonel. Coordinates are east and north in decimetres from each area's marker. Positive first values are illustrative building heights in metres, negative values are nominal road widths.
+`coast-osm.json` contains building outlines and road centrelines © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Overpass extract from 29 December 2026, within 750 m of Arrifana, Arrifana Point, Luz and Tonel. The crop centre is in metres east and north of the marker. Coordinates are east and north in decimetres from each area's marker. Positive first values are illustrative building heights in metres, negative values are nominal road widths.
 
 `tile-roofs.json` is derived from these OSM outlines (ODbL 1.0) and 2025 orthophotos from Direção-Geral do Território (DGT, CC BY 4.0). `research/lab/tile_roofs.py` tests for red tile in the village crops. Roof form, ridge inset and rise are illustrative, not surveyed.

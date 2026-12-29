@@ -15,7 +15,8 @@ from PIL import Image
 from ortho import get
 
 # Metres east and north from the shared village origin used by village().
-CENTRES = {"tonel": (440, 265), "arrifana": (244, 490)}
+AREAS = Path(__file__).resolve().parents[2] / "data/geo/coast-osm.json"
+CENTRES = {k: v["crop"] for k, v in json.loads(AREAS.read_text(encoding="utf8")).items() if "crop" in v}
 
 
 def main():

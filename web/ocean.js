@@ -1624,7 +1624,7 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   g.setAttribute('pigment',new T.Float32BufferAttribute(col,4));
   const {ortho,mapped}=coast.material.uniforms;
-  const centre={tonel:[440,265],arrifana:[244,490]}[key];
+  const centre=area.crop;
   const [east,north]=centre??[0,0];
   const frame=new T.Vector3(east-.1*ox,north-.1*oy,0);
   const town={value:null}, townFrame={value:frame};
