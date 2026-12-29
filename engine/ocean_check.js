@@ -216,6 +216,18 @@ survey.beaches.test=Array.from({length:81*81},(_,i)=>
 const bar=breakContour(spot,0,.78,curve);
 near(bar.offset,28);
 near(bar.offset+bendAt(curve,bar.width,150),20);
+// Two raised sections 200 m apart on a continuous bank. Filtering
+// over the 50 m knot spacing used to erase half their 8 m relief.
+survey.beaches.test=Array.from({length:81*81},(_,i)=>
+  -10*(Math.floor(i/81)-40)+2*Math.cos(Math.PI*(i%81-40)/5));
+const peaks=breakContour(spot,0,.78,curve);
+near(peaks.width,400);
+near(peaks.offset,24);
+for(const side of [-1,1]) {
+  const outer=bendAt(curve,peaks.width,side*200);
+  const channel=bendAt(curve,peaks.width,side*100);
+  assert.ok(outer-channel>7 && outer-channel<=8);
+}
 // Every set gets the nearest crest even when the interval drifts past
 // the old three-wave cycle. Exact half waves round forward.
 for(const period of [4,5.5,6,7,10,13.5,16]) for(const gap of [4,4.5,5,7.5,17,101/7,35.5]) {

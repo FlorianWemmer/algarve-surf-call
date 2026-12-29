@@ -1321,13 +1321,13 @@ function breakContour(spot,tide,face,arc) {
       samples.push(q);
     }
     const smooth=i=>((samples[i-1] ?? samples[i])+2*samples[i]+(samples[i+1] ?? samples[i]))/4;
-    function setArc(centre) {
-      for (let i=-8;i<=8;i++) arc[centreIndex+i]=i ? smooth(i+8)-centre : 0;
+    function setArc(centre,curve=smooth) {
+      for (let i=-8;i<=8;i++) arc[centreIndex+i]=i ? curve(i+8)-centre : 0;
       arc.fill(arc[centreIndex-8],0,centreIndex-8);
       arc.fill(arc[centreIndex+8],centreIndex+9);
     }
-    function fit(centre) {
-      setArc(centre);
+    function fit(centre,curve) {
+      setArc(centre,curve);
       let previous, error=0, core=0;
       for (let i=-80;i<=80;i++) {
         const x=i*width/80, q=offset+bendAt(arc,width,x);
@@ -1350,9 +1350,23 @@ function breakContour(spot,tide,face,arc) {
     // of the bank. Keep the connected span and check the takeoff area too.
     const centre=smooth(8), original=fit(centre);
     if (!original) continue widths;
+    let best=original;
     if (centre!==offset && face/.78>=.65) {
       const pinned=fit(offset);
       if (!pinned || pinned.error>=original.error || pinned.core>original.core) setArc(centre);
+      else best=pinned;
+    }
+    // Keep smoothing within one survey cell when the nodes are far apart.
+    // Refit on the same span, retaining the original if the new curve
+    // loses connectivity or fits either part of the contour less well.
+    if (width/8>survey.cell_m && face/.78>=.65) {
+      const before=arc.slice();
+      const q=samples.map((d,i)=>{
+        const x=width*(i-8)/8;
+        return ((crossing(x-survey.cell_m) ?? d)+2*d+(crossing(x+survey.cell_m) ?? d))/4;
+      });
+      const updated=fit(offset,i=>q[i]);
+      if(!updated || updated.error>=best.error || updated.core>best.core) arc.set(before);
     }
     // A cliff on one side must not freeze the opposite end of the bay.
     // Stop at a detached shoal, steep jump or the limit of the profiles.
