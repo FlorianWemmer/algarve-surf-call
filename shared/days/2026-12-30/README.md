@@ -1,13 +1,13 @@
 # Wednesday 30 December 2026
 
-Call forecast, last updated 2026-12-29 07:53. Confidence high.
+Call forecast, last updated 2026-12-29 07:58. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
 | Swell offshore | 1.7 m, 12 s, NW (324°) | 1.7 m, 13 s, NW (324°) | 1.7 m, 13 s, NW (324°) |
-| Wind at Sagres | 3 km/h NE, gusts 5 | 5 km/h NW, gusts 12 | 11 km/h NW, gusts 21 |
+| Wind at Sagres | 3 km/h NE, gusts 5 | 5 km/h NW, gusts 13 | 11 km/h NW, gusts 21 |
 
 Tide: low 00:40 (1.1 m), high 07:00 (3.1 m), low 13:25 (1.1 m), high 19:40 (2.7 m). Light 07:48–17:26. Water 16 °C.
 
