@@ -655,6 +655,8 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float breeze=length(windVelocity);
   vec2 axis=breeze>.1 ? windVelocity/breeze : vec2(0.,1.);
   vec2 fetch=mat2(axis.y,axis.x,-axis.x,axis.y)*vec2(x,-d-bow);
+  // Bend the paths of the six ripple trains, or they form a regular lattice.
+  fetch+=vec2(1.9*sin(.113*fetch.y+.071*fetch.x)+.7*sin(.29*fetch.y-.17*fetch.x),1.6*sin(.127*fetch.x-.053*fetch.y+2.)+.6*sin(.31*fetch.x+.11*fetch.y));
   // Frequencies use sqrt(g |k|). Limit the energy in each band where
   // neighbouring vertices would see more than half a cycle.
   float stepLength=max(cell.x,cell.y);
@@ -1735,34 +1737,78 @@ function seaTiles(T,fine) {
     return map;
   }
   const byte=v=>Math.max(0,Math.min(255,Math.round(v)));
-  const n=fine ? 512 : 256, sx=new Float32Array(n*n), sy=new Float32Array(n*n), wave=new Float32Array(n);
-  // Slope of exp(1.5 sin), a wave with a narrow crest over a wide trough.
-  let power=0;
-  for (let i=0;i<n;i++) {
-    const turn=2*Math.PI*i/n;
-    wave[i]=Math.cos(turn)*Math.exp(1.5*Math.sin(turn));
-    power+=wave[i]**2/n;
+  // Wind ripples from a random sea with equal slope energy per octave, from two
+  // waves across the tile to one in twelve texels. Moving the water toward the
+  // crests sharpens them and widens the troughs (Tessendorf 2001). A plain sum
+  // of waves has neither and looks like fur.
+  const n=fine ? 512 : 256, wide=2*Math.PI/n;
+  const bell=()=>Math.sqrt(-2*Math.log(1-random()))*Math.cos(2*Math.PI*random());
+  // Heights, and a potential whose gradient carries the water sideways.
+  const height=[new Float32Array(n*n),new Float32Array(n*n)], pull=[new Float32Array(n*n),new Float32Array(n*n)];
+  let steep=0;
+  for (let v=-(n>>1);v<n>>1;v++) for (let u=-(n>>1);u<n>>1;u++) {
+    const q=Math.hypot(u,v);
+    if (q<1.9 || q>n/12) continue;
+    // Long waves run with the wind, short ones spread to all sides.
+    const ahead=v/q, spread=q/(n/12);
+    const much=Math.sqrt((1-.55*spread)*ahead**4+.10+.30*spread)/(q*q)*(ahead<0 ? .35 : 1);
+    const j=((v+n)%n)*n+(u+n)%n, re=much*bell(), im=much*bell();
+    height[0][j]=re; height[1][j]=im;
+    pull[0][j]=re/q; pull[1][j]=im/q;
+    steep+=.5*(re*re+im*im)*(q*wide)**2;
   }
-  for (let i=0;i<n;i++) wave[i]*=Math.SQRT1_2/Math.sqrt(power);
-  const trains=64;
-  for (let i=0;i<trains;i++) {
-    // Equal slope energy per octave, from two waves across the tile to one
-    // in every six texels.
-    const cycles=2*(n/12)**((i+random())/trains), turn=(random()+random()+random()-1.5)*1.25;
-    const u=Math.round(cycles*Math.sin(turn)), v=Math.round(cycles*Math.cos(turn)) || 1;
-    const length=Math.hypot(u,v), shift=Math.floor(random()*n);
-    for (let y=0,j=0;y<n;y++) for (let x=0;x<n;x++,j++) {
-      const s=wave[(u*x+v*y+shift)&(n-1)];
-      sx[j]+=s*u/length;
-      sy[j]+=s*v/length;
+  const cosine=Float32Array.from({length:n},(_,i)=>Math.cos(wide*i)), sine=Float32Array.from({length:n},(_,i)=>Math.sin(wide*i));
+  const lineRe=new Float32Array(n), lineIm=new Float32Array(n), order=new Uint16Array(n);
+  for (let i=1;i<n;i++) order[i]=order[i>>1]>>1 | (i&1 ? n>>1 : 0);
+  // Inverse Fourier transform in place, rows and then columns. Keep the real part.
+  function transform([re,im]) {
+    for (const [step,row] of [[1,n],[n,1]]) for (let k=0;k<n*row;k+=row) {
+      for (let i=0;i<n;i++) { lineRe[order[i]]=re[k+i*step]; lineIm[order[i]]=im[k+i*step]; }
+      for (let half=1;half<n;half*=2) for (let l=0;l<half;l++) {
+        const c=cosine[l*(n>>1)/half], s=sine[l*(n>>1)/half];
+        for (let a=l;a<n;a+=2*half) {
+          const b=a+half, x=lineRe[b]*c-lineIm[b]*s, y=lineRe[b]*s+lineIm[b]*c;
+          lineRe[b]=lineRe[a]-x; lineIm[b]=lineIm[a]-y;
+          lineRe[a]+=x; lineIm[a]+=y;
+        }
+      }
+      for (let i=0;i<n;i++) { re[k+i*step]=lineRe[i]; im[k+i*step]=lineIm[i]; }
     }
+    return re;
+  }
+  const at=(field,x,y)=>{
+    const i=Math.floor(x), k=Math.floor(y), a=x-i, b=y-k;
+    const x0=i&(n-1), x1=i+1&(n-1), y0=(k&(n-1))*n, y1=(k+1&(n-1))*n;
+    return (field[y0+x0]*(1-a)+field[y0+x1]*a)*(1-b)+(field[y1+x0]*(1-a)+field[y1+x1]*a)*b;
+  };
+  const crest=transform(height), carry=transform(pull), moved=new Float32Array(n*n);
+  // Any further and the crests would fold over.
+  const reach=.28/Math.sqrt(steep)/wide/2;
+  for (let y=0,j=0;y<n;y++) for (let x=0;x<n;x++,j++) {
+    // Find the water that has moved to this texel.
+    let a=x, b=y;
+    for (let t=0;t<3;t++) {
+      const dx=at(carry,a+1,b)-at(carry,a-1,b), dy=at(carry,a,b+1)-at(carry,a,b-1);
+      a+=.75*(x-reach*dx-a);
+      b+=.75*(y-reach*dy-b);
+    }
+    moved[j]=at(crest,a,b);
+  }
+  const sx=new Float32Array(n*n), sy=new Float32Array(n*n);
+  let power=0;
+  for (let y=0,j=0;y<n;y++) for (let x=0;x<n;x++,j++) {
+    sx[j]=moved[y*n+(x+1&(n-1))]-moved[y*n+(x-1&(n-1))];
+    sy[j]=moved[(y+1&(n-1))*n+x]-moved[(y-1&(n-1))*n+x];
+    power+=(sx[j]**2+sy[j]**2)/(n*n);
   }
   // Unit variance over both axes together.
-  const gain=1/Math.sqrt(trains/2), slopes=new Uint8Array(4*n*n);
+  const gain=1/Math.sqrt(power), slopes=new Uint8Array(4*n*n);
   for (let j=0;j<n*n;j++) {
     const x=sx[j]*gain, y=sy[j]*gain;
     slopes.set([byte(128+127*x/slopeRange),byte(128+127*y/slopeRange),byte(255*(x*x+y*y)/slopeRange**2),255],4*j);
   }
+  // The foam and rock below keep their own fixed seed.
+  seed=222060429;
   const m=fine ? 512 : 256;
   function billow(cells) {
     const knots=Float32Array.from({length:cells*cells},random), out=new Float32Array(m*m);
@@ -1852,7 +1898,7 @@ vec3 air(vec3 colour, vec3 point, float weight) {
   vec3 path = cameraPosition-point;
   float range = length(path);
   // Illustrative coastal air, not a visibility observation. Integrate
-  // aerosol and molecular extinction through two exponential layers.
+  // aerosol and molecular extinction through exponential layers.
   // ACE-2 Sagres optical depth .15 in one 1200 m aerosol layer,
   // plus molecular extinction at 550 nm. The third layer is the salt the
   // surf throws up: 14 m deep, it softens where the sea ends and the foot of
@@ -2001,7 +2047,8 @@ float swellShade(vec3 p){
     vec2 at=vec2(float(i)-1.5,mod(float(i)*2.,4.)-1.5+step(2.,float(i)));
     dark+=shadowAt(swellDepth,swellVP,p+.42*vec3(at.x,0.,at.y),.06/2600.,false);
   }
-  return .25*swellCast*dark;
+  // One of the four can dip under a sloping surface. That is no shadow.
+  return swellCast*smoothstep(.25,1.,.25*dark);
 }
 #endif
 `;
@@ -2234,8 +2281,6 @@ void main(){
 #ifndef JET
   offshore=directSun*smoothstep(65.,130.,-rest.y)*smoothstep(.19,.57,v.y);
 #endif
-  // Five layers of the baked wind sea, 41 to .7 m across. Each travels at
-  // the deep water speed of its dominant wavelength.
   // What one pixel covers on the water, from the camera and the smooth normal.
   // Screen derivatives jump from triangle to triangle where the mesh is as
   // fine as the picture, and leave a mosaic of 2 x 2 blocks.
@@ -2249,14 +2294,21 @@ void main(){
 #endif
   mat2 toWind=mat2(along.y,along.x,-along.x,along.y);
   vec2 wx=toWind*pixelX.xz, wy=toWind*pixelY.xz;
-  mat2 a0=mat2(.90,.44,-.44,.90)/41., a2=mat2(.80,-.60,.60,.80)/5.1, a3=mat2(.88,.47,-.47,.88)/1.9, a4=mat2(.97,-.24,.24,.97)/.7;
-  vec3 sea=openWater(a0*downwind-vec2(0.,2.83/41.*clock),a0*wx,a0*wy,.17);
-  sea+=openWater((downwind-vec2(0.,1.62*clock))/13.,wx/13.,wy/13.,.19);
-  sea+=openWater(a2*downwind-vec2(0.,1.01/5.1*clock),a2*wx,a2*wy,.23);
+  // Four layers of the baked wind sea, 38 to 1.1 m across, each at the deep
+  // water speed of its dominant waves. They hardly overlap in scale, or their
+  // sum would blur the crests. A calm hour keeps the long smooth undulations
+  // and loses the short ripples, which only live while the wind blows.
+  float fresh=smoothstep(.8,6.5,breeze);
+  vec4 energy=mix(vec4(.24,.30,.31,.15),vec4(.20,.23,.33,.24),fresh);
+  mat2 a0=mat2(.97,.24,-.24,.97)/38., a1=mat2(.83,-.56,.56,.83)/17., a2=mat2(.94,.34,-.34,.94)/4.3, a3=mat2(.97,-.24,.24,.97)/1.1;
+  vec3 sea=openWater(a0*downwind-vec2(0.,2.95/38.*clock),a0*wx,a0*wy,energy.x);
+  sea+=openWater(a1*downwind-vec2(0.,2.02/17.*clock),a1*wx,a1*wy,energy.y);
   // Gusts leave smoother and rougher patches.
-  sea.xy*=.72+.56*noiseAt(p*.047+clock*.02);
-  sea+=openWater(a3*downwind-vec2(0.,.62/1.9*clock),a3*wx,a3*wy,.24);
-  sea+=windLayer(a4*downwind-vec2(0.,.37/.7*clock),a4*wx,a4*wy,.17);
+  sea.xy*=.80+.40*noiseAt(p*.047+clock*.02);
+  float gust=.35+1.3*smoothstep(.25,.75,noiseAt(p*.021-clock*.03)*.6+noiseAt(p*.083-clock*.05)*.4);
+  vec3 ripples=openWater(a2*downwind-vec2(0.,1.02/4.3*clock),a2*wx,a2*wy,energy.z);
+  ripples+=openWater(a3*downwind-vec2(0.,.52/1.1*clock),a3*wx,a3*wy,energy.w);
+  sea+=vec3(ripples.xy*gust,ripples.z);
   vec2 fine=.35*sea.xy;
   float pixelSpan=2.*r*r/(pixelHeight*projectionMatrix[1][1]*max(1.,cameraPosition.y));
   // Measure the unwrapped phase across a pixel. Both wavelength over
@@ -2290,7 +2342,7 @@ void main(){
   float speed=clamp(breeze,1.,14.);
   vec2 total=mix(vec2(.0015),vec2(.003+.00192*speed,.00316*speed),min(1.,breeze));
   // Wind sea from outside the bay keeps a calm hour from turning to glass.
-  total=max(total,vec2(.010,.015));
+  total=max(total,vec2(.0065,.0098));
   vec2 residualSlope=max(vec2(0.),total-vec2(.611,1.994)*amp*amp);
   // The layers share unit variance over both axes.
   vec2 facets=sea.xy*sqrt(2.*residualSlope);
@@ -2429,7 +2481,7 @@ void main(){
   // Light passes through a crest, so only what lies on the surface or
   // mirrors the sun takes the shadow of a wave.
 #if __VERSION__ >= 300
-  if (directSun>0. && r<260.) shade=max(shade,swellShade(world+vec3(0.,.16,0.)+.12*n));
+  if (directSun>0. && r<260.) shade=max(shade,swellShade(world+vec3(0.,.34,0.)+.22*n));
 #endif
   float through=exp(-1.5*max(0.,.586*H-world.y));
   vec3 rimLight=vec3(.028,.165,.152)+mix(vec3(1.),sceneTint[5],.5)*vec3(.045,.185,.145)*backlight*(1.+.46*fine.g);
@@ -2540,8 +2592,8 @@ void main(){
 #ifndef JET
   // The slopes pressed together above are seen edge on, where water is a full
   // mirror. They draw thin bright lines of low sky along the ripples.
-  float line=1.-exp(-folded/.05);
-  c+=.30*line*line*(1.-smoothstep(45.,170.,r))*(1.-wallSlope)*(1.-.55*shored)*max(vec3(0.),mix(horizonLight(ray),sceneTint[3],.35)*fillLight-c);
+  float line=1.-exp(-folded/.055);
+  c+=.30*line*line*line*(1.-smoothstep(45.,170.,r))*(1.-wallSlope)*(1.-.55*shored)*max(vec3(0.),mix(horizonLight(ray),sceneTint[3],.35)*fillLight-c);
 #endif
 #ifndef JET
   c=mix(c,vec3(.022,.17,.165)*fillLight,.15*(1.-smoothstep(-.1,.45,swellNormal.y)));
@@ -3173,7 +3225,7 @@ function* village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,scene
       if(disposed) return texture.dispose();
       redraw(()=>{
         tile=texture;
-        texture.anisotropy=2;
+        texture.anisotropy=landFilter;
         town.value=texture;
         frame.z=1;
       },texture);
@@ -3782,6 +3834,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   yield;
   rockContact(rockBed.value,geometry,bearing,firstRockIndex);
   geometry.userData.height=yield* indexHeights(geometry,step);
+  const scrubSteps=fine ? 12 : 7;
   return new T.Mesh(geometry,new T.ShaderMaterial({
     extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},rockTile,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},
@@ -3825,6 +3878,13 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
                     mix(.42*a.r+.08,.5*ledge.r,crop)+.3*b.r+.2*mix(.5,d.r,fineness),.55*a.b+.25*ledge.b+.2*b.b);
       }
       ${swashLayer}
+#if __VERSION__ >= 300
+      // Bushes and tufts one metre high, as the height of their crowns, 0 to 1.
+      float crowns(vec2 q,float level){
+        float tuft=textureLod(foamTile,q*.052,level).b, stand=textureLod(foamTile,q.yx*.017+.3,max(0.,level-1.6)).b;
+        return smoothstep(.41,.70,tuft+.75*(stand-.5));
+      }
+#endif
       // What lies in the mirror of thin water or wet sand: sky, sun and cliffs.
       vec3 mirrored(vec3 at,vec3 ray,float blur){
         ray.y=abs(ray.y)+.01;
@@ -3832,7 +3892,17 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         if(shoreWeight>0.){
           vec4 q=shoreMatrix*vec4(at+140.*ray,1.);
           vec2 ndc=q.xy/max(.05,q.w);
-          vec4 shore=texture2D(shoreMirror,ndc*.5+.5,blur);
+          // Rays scatter from pixel to pixel, so fix the level. Four samples
+          // round off the texels of the small picture.
+          vec4 shore=vec4(0.);
+          for(int i=0;i<4;i++){
+            vec2 at=ndc*.5+.5+vec2(i<2 ? -.5 : .5,mod(float(i),2.)-.5)*exp2(blur)*.0032;
+#if __VERSION__ >= 300
+            shore+=.25*textureLod(shoreMirror,at,blur);
+#else
+            shore+=.25*texture2D(shoreMirror,at);
+#endif
+          }
           float gain=shoreWeight*smoothstep(1.,30.,q.w)*(1.-smoothstep(.86,.995,max(abs(ndc.x),abs(ndc.y))));
           seen=seen*(1.-gain*shore.a)+gain*shore.rgb;
         }
@@ -3855,7 +3925,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec2 slope=.42*rippled(mat2(.97,.24,-.24,.97)*(q+roam)*vec2(.13,.29)+.06*clock)+.36*rippled(mat2(.8,-.6,.6,.8)*(q-1.3*roam.yx)*.43-vec2(0.,.11*clock))
           +.28*rippled(mat2(.55,.83,-.83,.55)*(q+.7*roam.yx)*1.31+vec2(.09*clock,0.));
         slope*=.55+.9*texture2D(grain,q*.0031+.4).b;
-        slope*=mix(.10,.30,smoothstep(.0,.25,w.thick));
+        // Ripples finer than a pixel average out. Each alone would flash the beach.
+        float blurred=smoothstep(.05,.45,wide);
+        slope*=mix(.10,.30,smoothstep(.0,.25,w.thick))*(1.-.85*blurred);
         vec3 n=normalize(vec3(-slope.x,1.,-slope.y));
         float grazing=1.-max(0.,dot(n,v));
         float fresnel=.02+.98*grazing*grazing*grazing*grazing*grazing;
@@ -3863,7 +3935,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec3 through=exp(-w.thick*vec3(2.4,.8,1.));
         vec3 body=sand*mix(vec3(1.),vec3(.88,.94,.97),w.film)*through*(1.+.22*slope.y+.14*slope.x)
           +vec3(.33,.45,.40)*(.80*fill+.42*sunlight)*(1.-exp(-1.7*w.thick));
-        vec3 image=mirrored(at,reflect(-v,n),1.2+3.*length(slope));
+        vec3 image=mirrored(at,reflect(-v,n),1.6+2.*blurred);
         vec3 water=sqrt(mix(body*body,image*image,fresnel));
         float glint=pow(max(0.,dot(reflect(-v,n),sunDir)),220.);
         // Under a closed cover the sun lights the water but does not glitter.
@@ -4029,6 +4101,44 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         colour=mix(colour,cover*fineCover,.85*blend);
         // Dark gaps between the shrubs, dry grass on their crowns.
         colour*=mix(1.,.58+.62*smoothstep(.30,.72,.65*bush.b+.35*twig.b),scrub*(1.-.7*barren));
+#if __VERSION__ >= 300
+        // The photo has one pixel in 1.5 m and lies almost edge on from the
+        // water. Give what is dark in it, so not sand, standing scrub: follow the
+        // line of sight down through the crowns until it meets one.
+        float growth=landPhoto*smoothstep(1.7,2.9,bed.y)*smoothstep(.62,.80,up)*(1.-smoothstep(.52,.74,dot(cover,vec3(.3,.59,.11))))
+          *(1.-smoothstep(500.,780.,eyeRange))*step(0.,cameraPosition.y);
+        #ifdef LOCAL_ROADS
+          growth*=1.-lot.a;
+        #endif
+        if(growth>.02){
+          vec3 look=(point-cameraPosition)/eyeRange;
+          float into=max(.09,-dot(look,base)), level=max(0.,log2(min(length(dx),length(dy))*.052*float(textureSize(foamTile,0).x)));
+          vec2 along=(look-dot(look,base)*base).xz/into, found=bed.xz+along;
+          float sunk=1., before=crowns(bed.xz,level)-1.;
+          for(int i=1;i<=${scrubSteps};i++){
+            float t=float(i)/${scrubSteps}., gap=crowns(bed.xz+along*t,level)-(1.-t);
+            if(gap>0.){
+              // Between the last two steps, where the line crossed the crown.
+              sunk=t-gap/(gap-before)/${scrubSteps}.;
+              found=bed.xz+along*sunk;
+              break;
+            }
+            before=gap;
+          }
+          vec2 toSun=sunDir.xz/max(.2,length(sunDir.xz))*.35;
+          float side=crowns(found+toSun,level)-crowns(found-toSun,level), crown=1.-sunk;
+          // Neighbouring pixels can meet different bushes. Take the footprint of
+          // the ground, not the jump between them.
+          mat2 north=mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x);
+          vec2 there=north*(found+vec2(0.,29.));
+          vec3 seen=clamp((textureGrad(ortho,.5+there/1600.,north*dx.xz/1600.,north*dy.xz/1600.).rgb-.12)*vec3(1.13,1.12,1.06),0.,1.);
+          float leaf=textureLod(foamTile,found*.41,level+2.98).g-.5, dryness=textureLod(foamTile,found*.023,0.).b;
+          vec3 green=mix(vec3(.18,.205,.125),vec3(.355,.335,.235),smoothstep(.42,.62,dryness+.25*leaf));
+          vec3 plant=mix(green,seen*vec3(.95,1.,.82),.42)*(.42+.80*crown)*(1.+.55*leaf)*(1.-.42*side*directSun);
+          vec3 soil=mix(seen,vec3(.60,.52,.40),.35)*(.80+.25*leaf);
+          colour=mix(colour,mix(soil,plant,smoothstep(.03,.20,crown)),growth);
+        }
+#endif
         #ifdef LOCAL_ROADS
           vec3 textureColour=lot.rgb*(1.+.21*(chips.g-.5)+.14*(grit.r-.5));
           colour=mix(colour,textureColour,lot.a*blend);
@@ -6268,7 +6378,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load)
       prior.value=inland.value;
       priorFrame.value.copy(inlandFrame.value);
       loadedAt=performance.now();
-      texture.anisotropy=2;
+      texture.anisotropy=landFilter;
       inland.value=texture;
       const x=nearest.x/1000-origin.x, z=nearest.z/1000-origin.y;
       if (Math.max(Math.abs(x-priorFrame.value.x),Math.abs(z-priorFrame.value.y))>=5.12) {
@@ -6954,6 +7064,9 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load)
   };
 }
 
+// Seen from the water the aerial photo lies almost edge on. With less than this
+// the filter smears it into streaks.
+const landFilter=typeof matchMedia==='function' && matchMedia('(pointer:coarse)').matches ? 6 : 16;
 function oceanScene(T, canvas, opened=()=>{}) {
   // WebGL 2 smooths edges in finish(). The old version needs the canvas to do it.
   const antialias=!window.WebGL2RenderingContext;
@@ -6981,7 +7094,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
   grain.wrapS = grain.wrapT = T.RepeatWrapping;
   grain.minFilter = T.LinearMipmapLinearFilter;
   grain.magFilter = T.LinearFilter;
-  grain.anisotropy = 2;
+  grain.anisotropy = 4;
   grain.needsUpdate = true;
   const load=pictures(T);
   const rockMap=()=>{
@@ -7085,7 +7198,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
 
   // Concentrate vertices in the break and use wider spacing offshore.
   // At 34 km less than 1% of the near-surface sea colour survives
-  // the two-layer haze in air(). Hide the edge before the sky plane.
+  // the haze in air(). Hide the edge before the sky plane.
   const horizon=34000;
   function seaMesh(columns,rows,middle) {
   const grid = new T.PlaneGeometry(2,2,columns,rows);
@@ -7713,7 +7826,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
   // comes first: a machine that misses refreshes gives up pixels, then mesh
   // density, and only then every other frame. A phone finally drops the
   // multisampled buffer.
-  const most=volume ? 4200000 : 2600000, least=560000, fair=950000;
+  const most=volume ? 5200000 : 2600000, least=560000, fair=950000;
   let pixelBudget=volume ? 2800000 : 1600000, ceiling=most, beat=10.5;
   const shot={time:0,eye:new T.Vector3()};
   let seen=0, late=0, calm=0, steady=0, retries=2, patience=8, probing=false;
@@ -7778,7 +7891,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
   function develop(marker,map) {
     if (texture!==map) texture?.dispose();
     texture=map;
-    texture.anisotropy=2;
+    texture.anisotropy=landFilter;
     photo=wanted=marker;
     pending=null;
   }

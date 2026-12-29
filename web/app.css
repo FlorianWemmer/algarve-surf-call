@@ -82,7 +82,7 @@ main:focus{outline:none}
 :is([data-view=home],[data-view=beach]) :is(#profile,#mate,#find) .ic{color:inherit}
 #top #share,#top #profile,#top #back,#top #mate,#top #find{padding-inline:var(--s3);border-radius:24px}
 .brand .ic,#profile .ic{color:var(--sea)}
-[data-view=log] #back{margin-left:calc(-1*var(--s3) - 6px)}      /* the arrow stands on the left edge */
+[data-view=log] #back{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 #top>:hover{color:var(--sea)}
 :is([data-view=home],[data-view=beach]) #top{color-scheme:dark;position:absolute;inset:0 0 auto}
 main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right))}
@@ -96,6 +96,8 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #scene:not([data-map]) #ocean[data-plain]{filter:contrast(1.14) saturate(1.25)}
 /* A soft shade behind the words: the whole sky gets deeper towards the top, a little more on the side of the words. Never a dark corner. */
 #hero::before{content:"";pointer-events:none;--n:from color-mix(in oklab,var(--night),#06203c 40%) r g b;--w:calc(var(--wh,40%)*1.8);background:radial-gradient(ellipse calc(var(--ww,40%)*2.4) var(--w) at 0 0,rgb(var(--n)/.46),rgb(var(--n)/.46) 35%,rgb(var(--n)/.42) 50%,rgb(var(--n)/.33) 62%,rgb(var(--n)/.19) 76%,rgb(var(--n)/.06) 90%,transparent),linear-gradient(rgb(var(--n)/.44),rgb(var(--n)/.42) calc(var(--w)*.35),rgb(var(--n)/.32) calc(var(--w)*.55),rgb(var(--n)/.12) calc(var(--w)*.8),transparent var(--w))}
+/* On a wide screen the words take only the left side: there the shade is deeper, and the sky, the cliffs and the light on the right stay clear. */
+@media(min-width:1024px){#hero::before{--w:calc(var(--wh,40%)*1.85);background:radial-gradient(ellipse calc(var(--ww,40%)*3.2) var(--w) at 0 0,rgb(var(--n)/.66),rgb(var(--n)/.66) 45%,rgb(var(--n)/.61) 56%,rgb(var(--n)/.49) 68%,rgb(var(--n)/.27) 81%,rgb(var(--n)/.09) 93%,transparent),linear-gradient(rgb(var(--n)/.14),rgb(var(--n)/.13) calc(var(--w)*.35),rgb(var(--n)/.10) calc(var(--w)*.55),rgb(var(--n)/.04) calc(var(--w)*.8),transparent var(--w))}}
 #hero::after{content:"";pointer-events:none;background:linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.42))}
 .over{width:100%;min-width:0;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}
@@ -107,7 +109,7 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 .call{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s3)}
 .when{display:flex;flex-wrap:wrap;gap:0 var(--s2);font-size:var(--l);line-height:24px;font-weight:600}
 .over .line{margin-top:var(--s2);max-width:34em;line-height:24px;font-weight:600}
-.line a{color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:4px;min-height:44px}
+.line :is(a,button){color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;gap:4px;min-height:44px}
 .forecast{color:inherit;text-decoration:none}.forecast .ic{display:inline-block;vertical-align:baseline;margin-left:var(--s1);opacity:.8}
 /* The whole picture opens the beach. */
 .forecast::after{content:"";position:absolute;inset:0;z-index:0}
@@ -148,8 +150,9 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 /* The knob stands exactly over the middle of its hour. */
 .slide input{--t:24px;--w:calc((100% - 16px)/var(--n));position:absolute;left:calc(8px + var(--w)/2 - var(--t)/2);width:calc(100% - 16px - var(--w) + var(--t));top:-6px;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize;touch-action:pan-y;border-radius:12px}
 .slide input:focus-visible{outline:none}.slide input:focus-visible::-webkit-slider-thumb{outline:3px solid #fff;outline-offset:2px}.slide input:focus-visible::-moz-range-thumb{outline:3px solid #fff;outline-offset:2px}.slide input::-webkit-slider-runnable-track{height:44px;background:none}
-.slide input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--t);height:var(--t);margin-top:10px;border:3px solid #06181f;border-radius:50%;background:#fff}
-.slide input::-moz-range-track{background:none}.slide input::-moz-range-thumb{box-sizing:border-box;width:var(--t);height:var(--t);border:3px solid #06181f;border-radius:50%;background:#fff}
+.slide input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--t);height:var(--t);margin-top:10px;border:3px solid #06181f;border-radius:50%;background:radial-gradient(circle,var(--k,#fff) 5px,#fff 5.7px)}
+.slide input.look{--k:var(--risk)}.slide input.t4{--k:#1fa873}.slide input.t3{--k:var(--good)}.slide input.t2{--k:var(--fair)}.slide input:is(.t1,.t0){--k:#8fa3ab}
+.slide input::-moz-range-track{background:none}.slide input::-moz-range-thumb{box-sizing:border-box;width:var(--t);height:var(--t);border:3px solid #06181f;border-radius:50%;background:radial-gradient(circle,var(--k,#fff) 5px,#fff 5.7px)}
 /* Ambient light: what the water at the lower edge shines on into the page. No light without a picture. */
 
 /* One sentence that matters, one quiet line under it. */
@@ -233,7 +236,7 @@ legend{padding:0;margin-bottom:var(--s2);font-weight:600;line-height:24px}
 .note.warn,.note.danger{color:var(--warn)}.note.care{color:var(--care)}
 #notes{display:grid;gap:var(--s2);margin-bottom:var(--s4)}#notes:not(:has(.note)),#daynote:empty{display:none}
 button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;text-underline-offset:3px}
-#daynote{display:grid;gap:var(--s3)}#daynote p{margin-top:var(--s1);line-height:24px;color:var(--soft)}#daynote .say p{color:var(--ink)}
+#daynote{display:grid;gap:var(--s3)}#daynote p{margin-top:var(--s1);line-height:24px;color:var(--soft)}#daynote:not(:has(h3)){padding-block:var(--s4)}#daynote .say{max-width:none;display:flex;gap:12px;margin:0;color:var(--ink)}#daynote .say .ic{flex:none;margin:2px 0;color:var(--soft)}
 #daynote .care .ic{color:var(--care)}#daynote .warn :is(h3,.ic){color:var(--warn)}
 :is(#daynote,.note) .link{display:inline-block;min-height:0;padding-block:10px;margin-block:-10px;line-height:24px}
 /* A person: the same circle on the button at the top and over their column of scores. */
@@ -257,7 +260,7 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 :is(.mates,.each,.next) .nm{font-weight:400;font-size:var(--m)}
 .each{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin-block:-10px}.each a{display:flex;align-items:center;gap:var(--s2);min-height:44px}.each .nm{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mates{margin-block:-8px -4px}.mates :is(a,p){display:flex;align-items:center;gap:12px;min-height:44px;white-space:nowrap}.mates .nm{flex:1 1 0;min-width:32px;overflow:hidden;text-overflow:ellipsis}.mates b{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}.mates small{flex:none}.mates .nil{font-weight:400}
-.mates .ic{opacity:.8;margin-left:-4px}.mates small{font-size:var(--m);color:#d5e3e7}.mates.by :is(a,p){display:grid;grid-template:"tile beach time go" 24px "tile name name go" 24px/auto minmax(0,1fr) auto auto;gap:0 12px;padding-block:var(--s2)}.by .score{grid-area:tile}.by b{grid-area:beach;line-height:24px}.by small{grid-area:time;line-height:24px}.by .nm{grid-area:name}.by .ic{grid-area:go;margin:0}.by .faces{display:flex;gap:4px}.by .faces .face{width:24px;height:24px;margin:0;font-size:11px}#mates .face .ic{display:block;margin:0;opacity:1}
+.mates .ic{opacity:.8;margin-left:-4px}.mates small{font-size:var(--m);color:#d5e3e7}.mates.by :is(a,p){display:grid;grid-template:"tile beach time go" 24px "tile name name go" 24px/auto minmax(0,1fr) auto auto;gap:0 12px;padding-block:var(--s2)}.by .score{grid-area:tile}.by b{grid-area:beach;line-height:24px}.by small{grid-area:time;line-height:24px}.by .nm{grid-area:name}.by .ic{grid-area:go;margin:0}.by .faces{display:flex;gap:4px}.by .faces .face{width:24px;height:24px;margin:0;font-size:11px}.by .faces .plus{display:none}#mates .face .ic{display:block;margin:0;opacity:1}
 :is(.mates,.each) a{color:inherit;text-decoration:none}:is(.mates,.each) a:hover :is(b,.nm){text-decoration:underline;text-underline-offset:4px}
 .next{color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;width:100%;min-height:48px;line-height:20px}.next small{display:block;font-size:var(--xs);color:#d5e3e7}.next b{display:block;line-height:24px}.next span:not(.score){flex:1}.next .ic{opacity:.8}.next:hover b{text-decoration:underline;text-underline-offset:4px}
 .left+.next{border-top:1px solid #ffffff29;margin-top:12px;padding-top:12px}.say+.next{margin-top:var(--s2)}.next+.next{margin-top:var(--s1)}
@@ -280,7 +283,7 @@ a.row:is(:hover,:active){background:linear-gradient(var(--sea-tint),var(--sea-ti
 .tiles .who{gap:4px;grid-column:1/-1}.tiles .who>.score{width:40px}.tiles .nm{margin-left:var(--s2)}.tiles .track{padding-left:calc(var(--p)*44px + var(--s2))}.tiles .size{grid-area:crowd;font-size:var(--m)}.tiles .row .crowd,.tiles .row .wind{display:none}
 .tiles .heads{display:grid;padding:var(--s1) 0 0}.tiles .face{margin:0 6px}
 @media(max-width:767px){.tiles .heads>:not(.who){display:none}}
-@media(max-width:389px){.tiles .track .mm{display:none}}@media(max-width:479px){#who:not(.first,.ask)>#done{bottom:0;margin-inline:calc(-1*var(--gut));padding:var(--s2) var(--gut) calc(var(--s2) + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}#done .now .more{display:none}.mates .mm{display:none}[data-view=beach] #profile .word{display:none}[data-view=beach] #top #profile.many{padding-right:10px}}@media(max-width:379px){.mates:has(small) .ic{display:none}}
+@media(max-width:389px){.tiles .track .mm{display:none}}@media(max-width:479px){#who:not(.first,.ask)>#done{bottom:0;margin-inline:calc(-1*var(--gut));padding:var(--s2) var(--gut) calc(var(--s2) + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}#done .now .hrs{display:none}.mates .mm{display:none}[data-view=beach] #profile .word{display:none}[data-view=beach] #top #profile.many{padding-right:10px}}@media(max-width:379px){.mates:has(small) .ic{display:none}}
 /* Good waves, but the current is dangerous: these stand together under one line that names it. */
 .rows .danger{padding:var(--s3) 0 var(--s1);color:var(--warn)}.rows .danger .ic{color:inherit}.rows ul+.danger{border-top:1px solid var(--line)}
 .more{display:flex;align-items:center;gap:var(--s2);width:100%;min-height:56px;font-weight:600;color:var(--sea)}
@@ -415,10 +418,10 @@ a.row:is(:hover,:active){background:linear-gradient(var(--sea-tint),var(--sea-ti
 .columns{--row:24px;display:grid;gap:var(--s4)}.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r),auto);gap:var(--row) var(--cg)}.half+.half{border-top:1px solid var(--line);padding-top:var(--s4)}
 .half>dl{margin:0;display:grid;grid-template-rows:subgrid;grid-row:span var(--r)}.lead+.lead{grid-row:span 2}
 :is(.lead,.fact) dt{display:flex;align-items:center;gap:var(--s2);color:var(--soft);line-height:24px}
-.lead .v{display:flex;align-items:baseline;height:40px;margin-top:var(--s1);font-size:28px;line-height:40px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.lead .v{display:flex;align-items:baseline;height:40px;margin-top:var(--s1);font-size:24px;line-height:40px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
 .lead .v .u{margin-left:6px;font-size:16px;font-weight:400;letter-spacing:0;color:var(--soft)}
 .lead .v .ic{align-self:center;margin-left:var(--s2)}
-@media (max-width:699px){.lead.danger .v .ic{display:none}}@media (max-width:429px){.lead .v{font-size:24px}.lead .v .u{margin-left:4px;font-size:14px}}      /* the word and its colour say it */
+@media (max-width:699px){.lead.danger .v .ic{display:none}}@media (max-width:429px){.lead .v .u{margin-left:4px;font-size:14px}}      /* the word and its colour say it */
 .lead .turn{align-self:center;margin-left:var(--s2);display:grid;color:var(--soft)}.lead .turn .ic{margin:0}
 .rail{position:relative;height:4px;margin:12px 0 var(--s2);border-radius:2px;background:var(--low)}
 .rail:empty{background:none}
@@ -546,7 +549,7 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #markers b{display:flex;align-items:center;font-size:var(--m);line-height:22px}#markers .left b{justify-content:end}#markers .try{position:absolute;visibility:hidden;white-space:nowrap;font-size:var(--xs)}#markers .big{font-size:var(--m);font-weight:600}#markers small{display:block;font-size:var(--xs);line-height:18px;white-space:nowrap}
 #markers .vals{display:grid;grid-template-columns:var(--c0) var(--c1);gap:0 12px;font-size:var(--xs);line-height:18px;font-variant-numeric:tabular-nums}
 #markers .u{font-style:normal;font-size:1em;color:#c4d3d8}
-#markers .left .lab{text-align:end}#markers .left .vals{justify-content:end}
+#markers #pick .vals{grid-template-columns:auto auto;justify-content:start;gap:0 16px}#markers .left .lab{text-align:end}#markers .left .vals{justify-content:end}
 #markers .name b{font-size:var(--xs);font-weight:400;line-height:24px;color:#d5e3e7}
 /* the chosen beach: on a small screen its card stands above the bar */
 #markers #pick{left:16px;right:16px;z-index:3}#markers .on{z-index:2}#markers .on .pt{box-shadow:0 0 0 2px #04202b,0 0 0 5px #fff}#markers .on:not(.card) .score{box-shadow:0 0 0 2px #04202b,0 0 0 4px #fff}
@@ -612,7 +615,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .panel{padding-block:var(--s4) var(--s5)}.panel>h2{font-size:var(--h);line-height:32px}
  #hourbar::after{display:none}#hourbar{position:static;padding-top:var(--s4)}#hourbar+.panel{padding-top:var(--s4)}#hourbar h2{font-size:var(--h);line-height:32px}
  .checks,.guide,.kv{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4) var(--cg)}
- .lead dt{line-height:24px}.lead .v{height:48px;margin-top:var(--s2);font-size:32px;line-height:48px}.lead .v .u{font-size:var(--l)}.rail{margin:var(--s3) 0 12px}.lead .say{font-size:var(--m);line-height:24px}
+ .lead dt{line-height:24px}.lead .v{height:48px;margin-top:var(--s2);line-height:48px}.lead .v .u{font-size:var(--m)}.rail{margin:var(--s3) 0 12px}.lead .say{font-size:var(--m);line-height:24px}
  .columns{--row:40px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(var(--r),auto);gap:var(--row) var(--cg)}.half{grid-area:auto/span 2;grid-row:span var(--r);grid-template-columns:subgrid;grid-template-rows:subgrid}.half+.half{border:0;padding:0}.fact dd:not(.hint){margin-top:var(--s1)}
  #hoursPanel{padding-bottom:var(--s4)}
  #camPanel .view{aspect-ratio:auto;min-height:360px}
@@ -652,7 +655,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 
 }
 @media(min-width:1400px){
- .lead .v{font-size:40px}
+ .lead .v{font-size:40px}.lead .v .u{font-size:var(--l)}
  /* Day and score in one line. On the start page the best beach of each day stands under them: on a beach page the same row is about this beach alone. */
 }
 /* The glass card on seven columns (Florian, 29 Dec 2026): the days, under the first three of them the facts, under the other four the hours of the day. The table below puts its hours over the same line. */
@@ -676,7 +679,6 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #board #line{grid-area:2/4/auto/-1;padding-top:12px}#board .slide{height:44px;margin:0 -8px}#board .strip{inset:6px 8px auto}#board .slide .hrs{inset:20px 8px auto;line-height:24px}#board .slide input{top:-12px}
  [data-map] #board #line{grid-area:2/1/auto/-1;grid-template-columns:subgrid;gap:0 var(--dg)}[data-map] #board #timeline{grid-column:2/-1}#allDay{justify-self:start;margin-left:-12px}
 }
-@media(min-width:1024px) and (max-width:1279px){.lead .v{font-size:28px}.lead .v .u{font-size:16px}}
 @media(min-width:1280px){:root{--dg:24px;--gi:24px}:is(#days button,#allDay){font-size:var(--m)}}
 /* The start page: names, size, wind and crowd over the first three of the seven columns, the hours over the other four. */
 @media(min-width:1024px){
@@ -685,14 +687,16 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #ranking h2{font-size:var(--h);line-height:32px}#ranking.panel{padding-bottom:0}
  .rows{--cols:3}.rows .row:is(a,div)>.crowd{display:block}
  .mates{display:grid;grid-template-columns:repeat(var(--m),auto);justify-content:start;gap:0 var(--s3);margin:0}.mates.mates :is(a,p){display:grid;grid-template:"name tile" 24px "beach beach" 24px "time time" auto/auto minmax(34px,1fr);gap:0 var(--s2);align-items:center;min-height:48px}
- .mates.by :is(a,p){grid-template:"tile beach" 24px "tile time" 24px "name name" 32px/auto minmax(0,1fr);align-items:center;padding:0}.mates.by .score{height:32px;align-self:center}.mates .nm{grid-area:name;font-size:var(--xs);color:#d5e3e7;text-align:start}.mates .score{grid-area:tile;height:20px;line-height:20px}.mates b{grid-area:beach}.mates small{grid-area:time;line-height:24px}.mates .ic{display:none}
+ /* A column is as wide as the longest name of a beach and no wider: the name has a line of its own. */
+ .mates.by :is(a,p){grid-template:"tile name" 24px "beach beach" 24px "time time" auto/auto minmax(0,1fr);padding:0}.mates.by .faces{gap:0}.mates.by .faces .x{display:none}.mates.by .faces .plus{display:grid}
+ @media(max-width:1279px){[data-view=home] #hour .mates b{font-size:15px;letter-spacing:-.015em}}.mates .nm{grid-area:name;font-size:var(--xs);color:#d5e3e7;text-align:start}.mates .score{grid-area:tile;height:20px;line-height:20px}.mates b{grid-area:beach}.mates small{grid-area:time;line-height:24px}.mates .ic{display:none}
  .next{width:auto;justify-self:start}
 }
 @media(min-width:1280px){
  #hero{--cg:80px}.rows{--cols:4}.rows .row:is(a,div)>.wind{display:block}.track .mm{display:inline}.far .heads .crowd{visibility:hidden}
  @media(max-width:1599px){.rows.tiles{--cols:3}.rows.tiles .row:is(a,div)>.wind{display:none}}      /* with friends their circles take the place of the wind */
- .why{grid-template-columns:repeat(4,minmax(0,1fr))}.why .broad{grid-column:span 2}.why .broad ul{columns:2;column-gap:var(--cg)}.why>ul{columns:4}
- #daynote{grid-template-columns:repeat(4,minmax(0,1fr))}#daynote .say{grid-column:span 2}
+ .why{contain:inline-size} .why{grid-template-columns:repeat(4,minmax(0,1fr))}.why .broad{grid-column:span 2}.why .broad ul{columns:2;column-gap:var(--cg)}.why>ul{columns:4}
+ #daynote{grid-template-columns:repeat(4,minmax(0,1fr))}#daynote .say{grid-column:1/-1}
 }
 @media(min-width:1700px){
  :root{--max:1680px}

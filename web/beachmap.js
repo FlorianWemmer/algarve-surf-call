@@ -92,7 +92,7 @@ function beachMap(host, opts) {
     "The waves come in rare sets with long lulls: wait on the sand for the lull and go in the middle.": "Rare sets, long lulls: wait on the sand for a lull, then go in the middle.",
     "The gaps here move every few days. Look from the Miradouro de Cordoama.": "The gaps move every few days: look from the Miradouro de Cordoama.",
     // places to keep away from, and the way back
-    "After storms a strong current runs out here, beside rocks under the water.": n => n.strong ? ["Rocks and current", "The current runs out here, over hidden rocks."] : ["Hidden rocks", ""],
+    "After storms a strong current runs out here, beside rocks under the water.": n => ["Hidden rocks", n.strong ? "After storms a strong current runs out here." : ""],
     "Runs out through a gap between the banks, seen on 26 Dec. It moves.": "Seen here on 26 Dec. It moves.",
     "Runs out 100 to 200 m south of the access, seen on 24 Dec.": "Seen here on 24 Dec.",
     "Rocks along the headland. After rain the river adds current here.": n => n.rain ? "The river adds current here after the rain." : "",
@@ -496,6 +496,7 @@ function beachMap(host, opts) {
         if (!draw.length) draw = free(nudged, true).slice(0, 1);      // crowded: one arrow at least
         if (!draw.length) return "";
         if (Math.abs(along) >= .2 && !draw.some(q => q[3])) { const side = nudged.filter(q => q[3]), more = free(side); draw = draw.concat((more.length ? more : free(side, true)).slice(0, 1)); }      // "to the right" beside the map needs its arrow
+        if (arrows.some(q => !q[3]) && !draw.some(q => !q[3])) { const out = nudged.filter(q => !q[3]), more = free(out); draw = draw.concat((more.length ? more : free(out, true)).slice(0, 1)); }      // and so does "goes out at the right end"
         shown.add("current");
         const wing = small ? 5 : 6, count = [2, 2, 3, 4][word], one = i => { const y = i * (len - wing) / (count - 1) - len / 2; return `M${-wing} ${f1(y + wing * .8)}L0 ${f1(y)}L${wing} ${f1(y + wing * .8)}`; }, d = [...Array(count)].map((_, i) => one(i)).join("");
         return group("current", draw.map(([x, y, a]) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" class="bm-flow${word === 3 ? " bm-bad" : word === 2 ? " bm-care" : ""}"><path class="bm-flowback" d="${d}"/><path class="bm-flowline" d="${d}"/></g>`).join(""));
