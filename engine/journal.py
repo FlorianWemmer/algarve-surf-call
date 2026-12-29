@@ -37,6 +37,9 @@ def record(data, corr, now):
                  "swell": mid, "wind": [d["h"]["tonel"][i][1:4] for i in at], "tides": d["tides"], "sun": d["sun"], "out_by": d["surf_light"][1], "water": d["water"],
                  "picks": {lv: [[s, *d["best"][lv][s]] for s in d["picks"][lv]["spots"]] or d["picks"][lv]["why"] for lv in LV},
                  "together": d["picks"]["together"]}
+        checks = {lv: d["picks"][lv]["gate"]["lines"] for lv in LV if d["picks"][lv].get("gate")}      # on trial (engine/gate.py): the check from the sand and plan B
+        if checks:
+            entry["gate"] = checks
         first = calls.get(d["d"], {}).get("first") or {"made": entry["made"], "picks": {lv: (d["picks"][lv]["spots"] or [None])[0] for lv in LV}}
         calls[d["d"]] = entry | {"first": first}
         (DIR / d["d"]).mkdir(exist_ok=True)
@@ -92,6 +95,7 @@ def write(calls, data, corr):
                 s, a, b, sc, face, txt = p[0]
                 alt = ", ".join(f"{name.get(x[0], x[0])} {window(c, x[1], x[2])} ({x[3]})" for x in p[1:])
                 L.append(f"- **{lv.capitalize()}:** {name.get(s, s)} {window(c, a, b)}, {sc}/10, {face:.1f} m. {txt}" + (f" Or {alt}." if alt else ""))
+                L += [f"  - {x}" for x in c.get("gate", {}).get(lv, [])]
         for title, part in (("What we saw", ours), ("What the webcams showed", [o for o in seen if o["source"] == "cam"])):
             if part or title == "What we saw":
                 L += ["", f"## {title}", ""] + ([] if part else ["Nothing logged yet."]) + [line(o, name, len(people) > 1) for o in part]
