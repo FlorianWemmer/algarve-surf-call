@@ -6,6 +6,8 @@ const PEOPLE = [null, {level: "beginner"}, {level: "beginner", stance: "goofy", 
   {level: "advanced", stance: "regular", board: "longboard", paddle: "strong"}, {level: "advanced", stance: "regular", board: "foam", paddle: "normal"}, {level: "expert"}, {level: "expert", stance: "goofy", board: "shortboard", paddle: "building"}];
 const KEYS = ["size", "sets", "direction", "shape", "power", "wind", "tide", "current", "crowd", "paddle", "waves"], TONES = ["good", "ok", "care", "danger", null], ROW = {beginner: 6, advanced: 7, expert: 8};
 const wrong = {}, long = {};
+const JARGON = /\b(rips?|off ?shore|on ?shore|cross-?shore|lefts|rights|line-?up|take-?off|shore dump|backwash|overhead|punchy|lulls?|outlook|sets of|closes? out|closing out|blown out)\b/i;      // words a beginner has never heard: research/wording.md
+
 let texts = 0;
 const fail = (what, where, text) => { (wrong[what] ||= []).push(`${where}: ${text}`); };
 const say = (text, max, where) => {                             // one string that people will read
@@ -13,7 +15,8 @@ const say = (text, max, where) => {                             // one string th
   if (typeof text !== "string" || !text.trim()) return fail("empty text", where, text);
   if (/undefined|null|NaN|Infinity|\[object|\{|\}/.test(text)) fail("broken text", where, text);
   if (/ {2}|^ | $| [,.:]|\.\.|,,|, *\.|\. [a-z]|-0\.0/.test(text)) fail("punctuation", where, text);
-  if (/\bsafe\b|\d%|!/i.test(text)) fail("forbidden word", where, text);
+  if (/\bsafe\b|\d%|!|\u2014/i.test(text)) fail("forbidden word", where, text);
+  if (JARGON.test(text) && !/ Way (out|back in)$/.test(where)) fail("jargon", where, text);
   if (text.length > max) fail(`longer than ${max}`, where, `${text.length} ${text}`);
 };
 const cell = (c, where) => {
@@ -48,13 +51,13 @@ function run(D, name, tidy = true) {
         if (flow && flow[2] === 3 && f.current.tone !== "danger") fail("dangerous current", where, f.current.tone);
         if (flow && flow[2] >= 2 && f.paddle && f.paddle.tone === "good") fail("good paddling in strong current", where, f.paddle.note);
         if (flow && Math.abs(flow[0]) >= .2 && / (left|right)$/.test(f.current.value) && f.current.value.endsWith("right") !== flow[0] > 0) fail("current to the wrong side", where, f.current.value);
-        if (f.direction && /^Your (front|back)/.test(f.direction.note)) {
+        if (f.direction && /^You ride (facing|with your back)/.test(f.direction.note)) {
           const lefts = /left/.test(f.direction.value);
-          if (f.direction.value === "Left and right" || !who || !who.stance || /front/.test(f.direction.note) !== ((who.stance === "goofy") === lefts)) fail("front side", where, `${f.direction.value} ${f.direction.note}`);
+          if (f.direction.value === "Both" || !who || !who.stance || /facing/.test(f.direction.note) !== ((who.stance === "goofy") === lefts)) fail("front side", where, `${f.direction.value} ${f.direction.note}`);
         }
-        if (/off the land/.test(f.wind.note + f.wind.value) !== (r[4] === "x") && r[1] >= 6 && !/sheltered/.test(f.wind.note)) fail("wrong wind side", where, f.wind.note);
-        if (r[1] < 6 && r[2] < 14 && /pieces|messy/.test(f.wind.note)) fail("rough without wind", where, f.wind.note);
-        if (f.wind.tone === "good" && /bumpy|messy|blown/.test(f.wind.note)) fail("good but rough wind", where, f.wind.note);
+        if (/from the land|land wind/.test(f.wind.note + f.wind.value) !== (r[4] === "x") && r[1] >= 6 && !/sheltered/.test(f.wind.note)) fail("wrong wind side", where, f.wind.note);
+        if (r[1] < 6 && r[2] < 14 && /no clean|messy/.test(f.wind.note)) fail("rough without wind", where, f.wind.note);
+        if (f.wind.tone === "good" && /bumpy|messy|no clean/.test(f.wind.note)) fail("good but rough wind", where, f.wind.note);
         if (beginner) {
           if (f.waves || /Paddl|dive|get through/.test(f.paddle ? f.paddle.label + f.paddle.note : "")) fail("paddle-out or wave count for beginners", where, "");
           if ((r[ROW.beginner] === 0 || !s.levels.includes("beginner")) && (!f.stop || f.size.tone === "good" && s.levels.includes("beginner"))) fail("beginner not stopped", where, f.size.note);
@@ -66,14 +69,14 @@ function run(D, name, tidy = true) {
         if (list.some((x, i) => i && rank(list[i - 1]) > rank(x))) fail("order of the checklist", where, list.map(x => x.tone).join());
         if (new Set(list.map(x => x.title)).size < list.length || new Set(all).size < all.length) fail("said twice", where, all.join(" | "));
         if ((list.map(x => `${x.title} ${x.text}`).join(" ").match(/strong (sideways )?currents?|dangerous currents?/gi) || []).length > 1) fail("severity said twice", where, "");
-        if (beginner && list.some(x => /Way out|Paddle out/.test(x.title + x.text))) fail("way out for beginners", where, "");
+        if (beginner && list.some(x => /way out|paddle out/i.test(x.title + x.text))) fail("way out for beginners", where, "");
       });
       const x = wins[id], win = x && x.from != null ? {from: x.from, to: x.to, until: x.until} : null, score = x ? x.score : null;
       const row = F.row(day, id, who, win), v = F.verdict(day, id, who, win, score);
       for (const key in row || {}) if (row[key]) { say(row[key].text, 22, `${tag} row ${key}`); cell(row[key], tag); }
-      say(v.why, 150, `${tag} why`); if (v.limits !== null) say(v.limits, 110, `${tag} limits`); say(v.confidence.note, 90, `${tag} confidence`);
-      const need = v.word === "Not today" && (v.limits || "").match(/([\d.]+) m( at most)?/), sets = v.why.match(/ets of ([\d.]+)/);
-      if (need && sets && (need[2] ? +sets[1] <= +need[1] : +sets[1] >= +need[1])) fail("no, though the size fits", tag, `${v.why} ${v.limits}`);
+      say(v.why, 150, `${tag} why`); say(v.short, 120, `${tag} short`); if (v.limits !== null) say(v.limits, 110, `${tag} limits`); say(v.confidence.note, 90, `${tag} confidence`);
+      const need = v.word === "Not today" && (v.limits || "").match(/(from|up to) ([\d.]+) m/), waves = v.why.match(/aves of ([\d.]+)/);
+      if (need && waves && (need[1] === "up to" ? +waves[1] <= +need[2] : +waves[1] >= +need[2])) fail("no, though the size fits", tag, `${v.why} ${v.limits}`);
       const go = v.word !== "Not today", odds = win && (day.picks[level].odds || {})[id];
       if (!["Go", "Maybe", "Look first", "Not today"].includes(v.word)) fail("unknown word", tag, v.word);
       if (go && beginner && D.hours.some((h, n) => h >= win.from && h < win.to && !day.h[id][n][6])) fail("beginner sent to a beach rated 0", tag, v.word);
@@ -105,14 +108,14 @@ for (const [name, mine, engine] of [["LEARN", part("web/facts.js", "const LEARN 
 const F = surfFacts(D), R = recommend(D), agree = {size: [0, 0], ends: [0, 0], range: [0, 0], paddling: [0, 0]}, count = (k, same) => { agree[k][0] += same; agree[k][1]++; };
 for (const day of D.days) for (const s of D.spots) {
   for (const who of PEOPLE.slice(3)) if (s.levels.includes(who.level)) for (const h of day.light) {
-    const n = D.hours.indexOf(h), said = (R.score(who, day, s.id, h) || {}).reason || "", word = /small for/.test(said) ? /mall for/ : /big for/.test(said) ? /Biggest|Likely|Too big/ : /your size|good size/.test(said) ? /Biggest|Likely/ : null;
-    if (word) count("size", word.test(F.at(day, n, s.id, who).size.note.replace("On the small side for", "small for").replace("Too small for", "small for")));
+    const n = D.hours.indexOf(h), said = (R.score(who, day, s.id, h) || {}).reason || "", word = /small for/.test(said) ? /mall for/ : /big for/.test(said) ? /biggest|Could be|Too big/ : /your size|good size/.test(said) ? /biggest|Could be/ : null;
+    if (word) count("size", word.test(F.at(day, n, s.id, who).size.note));
   }
   for (const level of D.levels) {
     const b = day.best[level][s.id], first = day.picks[level].spots[0] === s.id, says = b && (b[4].match(/(Close-outs likelier|Too windy|Too full|Too low) after/) || [])[1];
     if (b && b[2] >= D.people.levels[level].least && s.levels.includes(level)) {
-      const mine = F.verdict(day, s.id, {level}, {from: b[0], to: b[1]}, b[2]).limits, word = {"Close-outs likelier": "close out", "Too windy": "windy", "Too full": "too high", "Too low": "too low"}[says];
-      if (!/dark/.test(mine) && level !== "beginner") count("ends", word ? mine.includes(word) : !/\(/.test(mine));
+      const mine = F.verdict(day, s.id, {level}, {from: b[0], to: b[1]}, b[2]).limits || "", word = {"Close-outs likelier": "all at once", "Too windy": "too much wind", "Too full": "too high", "Too low": "too low"}[says];
+      if (!/dark/.test(mine) && level !== "beginner") count("ends", word ? mine.includes(word) : !/^After/.test(mine));
     }
     if (first && day.picks[level].works) { const mine = F.range(day, D.hours.indexOf(Math.floor((b[0] + b[1]) / 2)), s.id, {level}, b[2]); count("range", mine !== null && mine.every((v, i) => Math.abs(v - day.picks[level].works[i]) <= .3)); }
     const plan = (day.picks[level].plan || {})[s.id];
