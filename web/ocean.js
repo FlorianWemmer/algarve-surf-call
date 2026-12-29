@@ -350,27 +350,31 @@ function headlands(T, spot, grain, reef, tide) {
   }));
 }
 
-// A single illustrative rider for scale. The board samples the same surface
+// Illustrative surfers for scale. The board samples the same surface
 // as the water mesh, including the shoreward displacement of steep crests.
 function makeRider(T,scene,sea) {
   const anchor = new T.Vector3(), angles = new T.Vector2(), dive = new T.Vector2();
   const material = new T.ShaderMaterial({
     uniforms:{...sea,anchor:{value:anchor},angles:{value:angles},dive:{value:dive}},
     vertexShader: waves + `
-      uniform vec3 anchor;
+      attribute float seated;
+      uniform vec3 anchor, waiting;
       uniform vec2 angles, dive;
       varying vec3 tint;
       void main(){
         vec4 unused;
-        vec3 dir = vec3(sin(angles.x),0.,cos(angles.x));
-        vec3 bow = surfaceAt(anchor+.75*dir,unused);
-        vec3 tail = surfaceAt(anchor-.75*dir,unused);
-        vec3 centre = surfaceAt(anchor,unused);
-        centre.y = mix(centre.y,-.82,dive.x);
-        vec3 forward = normalize(mix(normalize(bow-tail),dir,dive.x)+vec3(0.,dive.y,0.));
+        vec3 origin=mix(anchor,waiting,seated);
+        vec2 pose=mix(angles,vec2(3.28+.12*sin(clock*.37),.025*sin(clock*.81)),seated);
+        vec2 duck=dive*(1.-seated);
+        vec3 dir = vec3(sin(pose.x),0.,cos(pose.x));
+        vec3 bow = surfaceAt(origin+.75*dir,unused);
+        vec3 tail = surfaceAt(origin-.75*dir,unused);
+        vec3 centre = surfaceAt(origin,unused);
+        centre.y = mix(centre.y,-.82,duck.x);
+        vec3 forward = normalize(mix(normalize(bow-tail),dir,duck.x)+vec3(0.,duck.y,0.));
         vec3 right = normalize(cross(vec3(0.,1.,0.),forward));
         vec3 up = cross(forward,right);
-        mat3 basis = mat3(right*cos(angles.y)+up*sin(angles.y),up*cos(angles.y)-right*sin(angles.y),forward);
+        mat3 basis = mat3(right*cos(pose.y)+up*sin(pose.y),up*cos(pose.y)-right*sin(pose.y),forward);
         vec3 p = centre + basis*(instanceMatrix*vec4(position,1.)).xyz;
         mat3 m = mat3(instanceMatrix);
         vec3 n = normalize(basis*m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
@@ -383,14 +387,15 @@ function makeRider(T,scene,sea) {
   scene.add(model);
   function batch(geometry,capacity) {
     const mesh = new T.InstancedMesh(geometry,material,capacity);
+    mesh.count = 0;
     mesh.frustumCulled = false;
     model.add(mesh);
     return mesh;
   }
-  const rounded = batch(new T.SphereGeometry(1,10,7),56);
+  const rounded = batch(new T.SphereGeometry(1,10,7),68);
   // Shared tapered section, from wrist to upper arm or ankle to calf.
   const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
-  const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),9);
+  const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),18);
   // Cross-sections from squash tail to lifted nose, metres.
   const deck = [[-.96,.003,.002,.04],[-.93,.13,.012,.036],[-.81,.172,.021,.022],
     [-.58,.209,.027,.009],[-.22,.249,.032,0],[.06,.254,.032,0],[.38,.231,.029,.007],
@@ -411,7 +416,7 @@ function makeRider(T,scene,sea) {
   shape.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
   shape.setIndex(indices);
   shape.computeVertexNormals();
-  const board = batch(shape,1);
+  const board = batch(shape,2);
   const bone = new T.Object3D(), vertical = new T.Vector3(0,1,0);
   const suit = new T.Color(.045,.065,.085), skin = new T.Color(.81,.53,.34);
   const rail = new T.Color(.97,.82,.34), vest = new T.Color(.86,.24,.085);
@@ -440,13 +445,38 @@ function makeRider(T,scene,sea) {
     bone.quaternion.identity();
     return a.clone().lerp(b,.5).addScaledVector(pole,Math.sqrt(length*length-.25*reach*reach));
   }
+  // Draw one seated figure in the same batches as the moving surfer.
+  // Keep it in the water even when the crowd estimate is zero or absent.
+  part(point(0,.02,0),1.08,1,1.12,new T.Color(.78,.9,.9),board);
+  part(point(0,.145,-.1),.17,.12,.13);
+  const collar=point(0,.67,.06);
+  limb(collar,point(0,.14,-.1),.18);
+  part(collar,.082,.085,.08,skin);
+  part(point(0,.8,.09),.094,.121,.106,skin);
+  part(point(0,.86,.07),.1,.088,.112);
+  for (const side of [-1,1]) {
+    const knee=point(.32*side,.01,.22);
+    limb(point(.095*side,.15,-.1),knee,.087);
+    limb(knee,point(.31*side,-.42,.12),.061);
+    const elbow=point(.235*side,.29,.08), hand=point(.19*side,.10,.29);
+    part(point(.145*side,.565,.04),.085,.092,.081);
+    limb(point(.145*side,.565,.04),elbow,.059);
+    limb(elbow,hand,.047);
+    part(hand,.045,.066,.054,skin);
+  }
+  for (const mesh of model.children) {
+    const slots=new Float32Array(mesh.instanceMatrix.count);
+    slots.fill(1,0,mesh.count);
+    mesh.geometry.setAttribute('seated',new T.InstancedBufferAttribute(slots,1));
+    mesh.userData.seated=mesh.count;
+  }
   const {smoothstep:smooth,lerp,clamp} = T.MathUtils;
   const tau = 2*Math.PI;
   const offset = (x,d) => .28*Math.sin(.087*x+.04*d)+.12*Math.sin(.28*x);
   return () => {
     const omega = sea.omega.value, k = sea.k.value, period = tau/omega;
-    model.visible = sea.face.value >= .45 && period >= 4;
-    if (!model.visible) return;
+    for (const mesh of model.children) mesh.count=mesh.userData.seated;
+    if (sea.face.value<.45 || period<4) return;
     const cycle = 3*period, end = cycle-2, t = sea.clock.value%cycle-2;
     const speed = omega/k, easy = S.level==='beginner';
     const skill = easy ? 0 : S.level==='expert' ? 1 : .65;
@@ -489,7 +519,6 @@ function makeRider(T,scene,sea) {
     const grip = out*smooth(dt,-1.1,-.72)*(1-smooth(dt,.55,1.05));
     const tuck = out*smooth(dt,-.72,-.12)*(1-smooth(dt,.1,.8));
     dive.set(tuck,grip*.45*(smooth(dt,-.42,.04)+smooth(dt,.02,.42)-1));
-    for (const mesh of model.children) mesh.count=0;
     // Alternate an example wipeout with a clean ride in larger or closing surf.
     // This is animation timing, never a probability of falling.
     const set = Math.floor(sea.clock.value/cycle);
@@ -526,8 +555,8 @@ function makeRider(T,scene,sea) {
     if (falling) {
       const launch = Math.min(3.4,1.85+.55*rideFace);
       const rise = Math.max(-1.3,flight*(launch-4.905*flight));
-      const lift = (1-recovery)*(rise+(1.04*impact*smooth(flight,1.04,1.38)));
-      fall.makeRotationFromEuler(new T.Euler(2.35*smooth(flight,0,.96)*(1-smooth(flight,1,1.36)),0,.7*separation));
+      const lift = (1-recovery)*(rise+(1.04*impact*smooth(flight,1.04,1.95)));
+      fall.makeRotationFromEuler(new T.Euler(2.35*smooth(flight,0,.96)*(1-smooth(flight,1,1.83)),0,.7*separation));
       fall.setPosition(-.91*separation,.55+lift,1.33*separation);
       fall.multiply(pivot.makeTranslation(0,-.55,0));
     }
@@ -767,7 +796,7 @@ function oceanScene(T, canvas) {
   grain.minFilter = T.LinearMipmapLinearFilter;
   grain.magFilter = T.LinearFilter;
   grain.needsUpdate = true;
-  const uniforms = {curved:{value:false},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
+  const uniforms = {waiting:{value:new T.Vector3()},curved:{value:false},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},drift:{value:0},k:{value:0}};
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
@@ -1067,6 +1096,9 @@ function oceanScene(T, canvas) {
     }
     uniforms.reef.value.y += offset-coast.position.z;
     coast.position.z = offset;
+    // Tonel looks across the bay towards the stack rather than out to sea.
+    if (spot.id==='tonel') uniforms.waiting.value.set(16,0,offset-11);
+    else uniforms.waiting.value.set(-4,0,-35);
     overview.anchor(spot,offset);
     if ((fresh || changed) && !manual) home();
     uniforms.face.value = h[0];

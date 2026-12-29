@@ -564,7 +564,7 @@ function drawSpot() {
   $('scene').classList.toggle('regional',S.overview && !$('ocean').hidden);
   $('region').hidden = S.overview || $('ocean').hidden;
   $('markers').hidden = !S.overview;
-  $('sceneLabel').textContent = S.overview ? 'West Algarve · Daily pick' : 'Algarve · Simulation';
+  $('sceneLabel').textContent = S.overview ? 'West Algarve · Daily pick' : updateOcean && h[0]!=null && h[1]!=null ? 'Simulation · Surfers for scale' : 'Algarve · Forecast';
   $('placeLabel').textContent = S.overview ? (lead ? spots[lead].name : relDay()) : s.name;
   $('dateSelect').value = S.day;
   $('dateLabel').textContent = $('dateSelect').selectedOptions[0].text;
