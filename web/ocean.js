@@ -254,21 +254,31 @@ vec4 localJet(vec3 base,out vec3 C){
   float m=6.2831853*floor(phaseAt(base.x,bankAt(base.x),clock)/6.2831853+.5);
   return jetAnchor(base.x,m,clock,C);
 }
+float cavity(float s){
+  float u=clamp(s/.85,0.,1.);
+  return u*(.5+u*(2.-1.5*u));
+}
+// Width and depth of the free edge, shared by the sheet and mist.
+vec2 jetTip(float t){
+  return t*t*vec2(1.86131-.86131*t,1.00594-.00594*t);
+}
 vec3 jetFace(vec3 base,vec2 cell,vec3 C,vec4 j,out vec4 crest,out float impact){
   impact=0.;
   float H;
   vec3 p=unfolded(base,clock,cell,crest,H);
   if(j.w>0.){
     float w=smoothstep(.0,.25,j.w)*smoothstep(-.45,0.,j.z)*(1.-smoothstep(1.28,1.85,j.z));
-    float s=(p.z-C.z)/max(.01,j.x*j.w);float u=clamp(s/.85,0.,1.);
-    float wall=C.y-j.y*j.w*u*(.5+u*(2.-1.5*u));
+    float s=(p.z-C.z)/max(.01,j.x*j.w);
+    float wall=C.y-j.y*j.w*cavity(s);
     if(s>0.) p.y=mix(p.y,wall,w*(1.-smoothstep(1.25,5.3,s)));
     // Roll the near-impact jet into a spreading band of aerated water.
     float crash=w*smoothstep(.9,1.08,j.z)*(1.-smoothstep(1.25,1.85,j.z));
     float dx=s-1.-.8*max(0.,j.z-1.);
     float splash=crash*(1.-smoothstep(.12,.81,abs(dx)));
     p.y+=j.y*j.w*.25*splash*smoothstep(1.,1.13,j.z);
-    impact=splash;
+    // Keep aeration on the face as the upper sheet disappears.
+    float spent=crash*smoothstep(1.,1.21,j.z)*smoothstep(-.08,.85,s)*(1.-smoothstep(1.,1.45,s));
+    impact=max(splash,spent);
     crest.y*=1.-.92*w*(1.-smoothstep(1.25,3.5,abs(s)))*(1.-smoothstep(.96,1.64,j.z));
   }
   return p;
@@ -311,13 +321,20 @@ void main() {
 // Reconstruct a short ballistic arc from the most recent crest at each
 // sample. No readback or particle history, so paused flights stay coherent.
 function crestSpray(T,uniforms) {
-  const count = 2048, seeds = new Float32Array(3*count);
+  const count = 2048, drops=448, seeds = new Float32Array(3*(count+drops));
   for (let i=0;i<count;i++) {
     // Concentrate mist near the main peak and thin it toward the shoulders.
     const x=2*(i+.5)/count-1;
     seeds[3*i] = x*(15+35*x*x);
     seeds[3*i+1] = i*.75487766%1;
     seeds[3*i+2] = i*.56984029%1;
+  }
+  // Reserve the last points for the advancing line of impact.
+  for (let i=0;i<drops;i++) {
+    const x=2*(i+.5)/drops-1;
+    seeds[3*(count+i)]=x*(14+21*x*x);
+    seeds[3*(count+i)+1]=-1;
+    seeds[3*(count+i)+2]=i*.56984029%1;
   }
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position',new T.BufferAttribute(seeds,3));
@@ -327,16 +344,42 @@ function crestSpray(T,uniforms) {
       uniform float pixelHeight;
       uniform vec2 windVelocity;
       varying vec2 patchUV;
+      varying float shade;
       varying float opacity;
       void main(){
         float x=position.x, u=position.z;
+        gl_Position=vec4(2.,2.,2.,1.);
+        gl_PointSize=1.;
+        opacity=0.;
+        shade=1.;
+        if(position.y<0.){
+          vec3 C;
+          float m=6.2831853*floor(phaseAt(x,bankAt(x),clock)/6.2831853+.5);
+          vec4 j=jetAnchor(x,m,clock,C);
+          if(j.w<=0. || j.z<.55 || j.z>1.7) return;
+          float touch=smoothstep(1.,1.14,j.z);
+          vec2 tip=jetTip(min(1.,j.z));
+          float dt=max(0.,j.z-1.);
+          float depth=j.y*j.w;
+          // Follow the edge, then disperse across the aerated band.
+          vec3 splash=C;
+          splash.z+=j.x*j.w*(tip.x+.8*dt);
+          splash.y-=depth*tip.y;
+          splash.y+=depth*touch*(.14+.4*u)*(1.-smoothstep(1.17,1.66,j.z));
+          splash.z+=depth*touch*(.55*fract(u*73.)-.2);
+          vec4 eye=viewMatrix*vec4(splash,1.);
+          float size=.5*pixelHeight*projectionMatrix[1][1]*depth*(.21+.04*touch+.19*u)/max(.15,-eye.z);
+          opacity=.36*j.w*smoothstep(1.,2.5,-eye.z)*smoothstep(.55,.89,j.z)*(1.-smoothstep(1.29,1.7,j.z))*min(1.,size);
+          patchUV=vec2(u,x)*.15;
+          shade=.78+.18*u;
+          gl_PointSize=clamp(size,1.,72.);
+          gl_Position=projectionMatrix*eye;
+          return;
+        }
         float d=bankAt(x)+(14.*position.y-8.)*max(1.,.21*excursion);
         float age=mod(phaseAt(x,d,clock),6.2831853)/omega;
         float launch=1.7+1.45*fract(67.3*u);
         float t=age*4.905/launch;
-        gl_Position=vec4(2.,2.,2.,1.);
-        gl_PointSize=1.;
-        opacity=0.;
         if(t>=1.) return;
         vec4 c, unused;
         // Use lip strength before the jet hides foam on its receiving face.
@@ -362,11 +405,12 @@ function crestSpray(T,uniforms) {
       uniform vec3 sceneTint;
       uniform sampler2D grain;
       varying vec2 patchUV;
+      varying float shade;
       varying float opacity;
       void main(){
         vec2 p=2.*gl_PointCoord-1.;
         float mist=mix(.12,1.15,texture2D(grain,patchUV+p*.047).r);
-        gl_FragColor=vec4(vec3(.94,.99,1.)*sceneTint,opacity*(1.-smoothstep(.0,1.,dot(p,p)))*mist);
+        gl_FragColor=vec4(vec3(.94,.99,1.)*sceneTint*shade,opacity*(1.-smoothstep(.0,1.,dot(p,p)))*mist);
       }`
   }));
   spray.frustumCulled=false;
@@ -2198,7 +2242,7 @@ function oceanScene(T, canvas) {
       float row=uv.y*22.;
       float back=clamp((row-13.)/9.,0.,1.);
       float u=clamp((row-1.)/12.,0.,1.)-back*back;
-      float w=j.w*smoothstep(.15,.25,j.z)*(1.-smoothstep(1.35,1.68,j.z));
+      float w=j.w*smoothstep(.15,.25,j.z)*(1.-smoothstep(1.28,1.68,j.z));
       float t=clamp(j.z,0.,1.);
       float f=u*u*(.407171+u*(.442205+.150623*u));
       float buried=1.-step(.5,row);
@@ -2206,15 +2250,17 @@ function oceanScene(T, canvas) {
       float scallop=.55*sin(3.2*x+2.*clock)+.45*sin(8.3*x-3.*clock);
       world.y+=.061*j.y*w*scallop*pow(u,4.)*smoothstep(.23,.7,t)*(1.-smoothstep(.79,.96,t));
       world.z-=.07*buried*w;
-      float depth=j.y*w*t*t*(1.00594-.00594*t);
-      float span=j.x*w*t*t*(1.86131-.86131*t);
-      world.z+=span*(u-.11*back);
-      world.y-=depth*(f+back*(.23+.21*back));
-      world.y-=.09*buried*w+1.65*j.y*w*smoothstep(1.,1.42,j.z)*(.05+.95*u);
+      vec2 tip=j.xy*w*jetTip(t);
+      world.z+=tip.x*(u-.11*back);
+      world.y-=tip.y*(f+back*(.23+.21*back));
+      // From contact onward let the sheet settle into the receiving face.
+      float collapse=smoothstep(1.,1.28,j.z);
+      float floorY=C.y-j.y*w*(cavity(u-.11*back)+.05+.19*u);
+      world.y=mix(world.y,min(world.y,floorY),collapse)-.09*buried*w;
       swellNormal=vec3(0.,1.,0.);
       crest=vec4(0.,.12+.47*smoothstep(.35,1.,u)+.36*smoothstep(.94,1.22,j.z),0.,1.);
       sourceFoam=0.;
-      impactFoam=smoothstep(.85,1.1,j.z)*smoothstep(.42,.95,u);
+      impactFoam=smoothstep(.85,1.1,j.z)*smoothstep(.42,.95,u)*(1.-collapse);
       gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
     }`}));
   lipMesh.frustumCulled=false;
