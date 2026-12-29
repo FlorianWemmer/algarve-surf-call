@@ -4438,7 +4438,7 @@ const looks={
   'porto-de-mos':{turn:[-88,-80]},
   'meia-praia':{turn:[-58,-65]},
   vau:{turn:[-66,-75]},
-  'praia-da-rocha':{turn:[-90,-112]},       // computer: from the water, the cliffs behind the beach. On a phone that shows only the back of the wave
+  'praia-da-rocha':{turn:[70,-112]},        // phone: the harbour wall behind, the rights come towards the camera; computer: from the water, the cliffs behind the beach
 };
 const lookAt=(id,wide)=>{
   const {turn=-35,...rest}=looks[id] ?? {};
@@ -5180,6 +5180,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
   function figure(who,x,z,within=20) {
     skin=skins[Math.abs(who)%skins.length];
     if (joining>0) return;
+    people.push({x,z});
     // A long lens or a dense screen brings a surfer closer.
     const lens=sea.pixelHeight.value*camera.projectionMatrix.elements[5]/2100;
     close=sculpted && heads.near.count<closeUp && camera.position.y<40 &&
@@ -5190,7 +5191,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
   const point = (x,y,z) => new T.Vector3(x,y,z);
   const fall = new T.Matrix4(), pivot = new T.Matrix4(), foam = new T.Color(.94,1.04,1.07);
   const mirrorPose=new T.Matrix4().makeScale(-1,1,1);
-  let falling, rightHand=false, joining=0, grounded=0;
+  let falling, rightHand=false, joining=0, grounded=0, people=[];
   const seated=new T.Object3D();
   function part(p,r,h,w,color=suit,mesh=rounded) {
     if (close && mesh.near) mesh=mesh.near;
@@ -5657,6 +5658,9 @@ function makeRider(T,scene,sea,camera,contact,volume) {
     // Without competing shoulders there is no peak-selection filter.
     // Let a lone surfer pass up the smaller crests between sets.
     let caught = lane ? owners?.left===lane || owners?.right===lane : slot.main && rideFace>=.45;
+    // From as far as the page shows a beach, so small a wave has no visible face, and whoever rides it seems
+    // to stand on flat water. There they let it pass and wait.
+    if (S.mode==='still' && rideFace<.7) caught=false;
     const drive = ramp(-.8,.2)-.3;
     rightHand=lane>0 || owners?.right===lane;
     // Keep the shorter line where the next paddler is already committed.
@@ -6219,6 +6223,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
   function paddle(route) {
     const {bases:lineup,limit}=route;
     route.riders=[];
+    route.people=people=[];
     wakeCount=0;
     sea.hasWaiting.value=false;
     for (const wake of sea.wakes.value) wake.w=0;
@@ -8373,6 +8378,12 @@ function oceanScene(T, canvas, opened=()=>{}) {
           if (!shot?.near || !box) continue;
           const [x,y,nearer]=inShot(shot,box,now.x,.9,riderZ(uniforms,now.x,now.z));
           score+=.8*Math.min(1,nearer-1);
+          // Nobody else closer than two boards to this surfer in the picture.
+          const metre=shot.head*nearer, gap=Math.min(4,...lineup.people.filter(p=>Math.hypot(p.x-now.x,p.z-now.z)>.7).map(p=>{
+            const [u,v]=inShot(shot,box,p.x,.9,riderZ(uniforms,p.x,p.z));
+            return Math.hypot(u-x,v-y)/metre;
+          }));
+          score-=1.5*(1-gap/4);
           if (x<box.left || x>box.right || y>box.bottom || box.corner && x>box.corner.left && y>box.corner.top) score-=2;
           from||=nearer;
           last=nearer;
