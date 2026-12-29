@@ -450,6 +450,10 @@ def main(now=None, keep=False, raw=None, write=True):
                                          "outline": [metres(spot, point) for point in rock["outline"]]})
     grid = {key: survey[key] for key in ("n", "cell_m")}
     detail = {key: survey[key] for key in ("beaches", "rocks", "unrocked")}
+    # Closed OSM polygons only. Open lines include pontoons with unknown widths.
+    detail["harbour"] = {key: [{"ring": b["line"][:-1], "crest": b["crest_m"]}
+                               for b in beach["breakwaters"] if b["closed"] and b["crest_m"] is not None]
+                         for key, beach in terrain.BEACH.items() if beach["breakwaters"]}
     lineup = json.loads((ROOT / "data/geo/lineup.json").read_text(encoding="utf-8"))
     detail["waiting"] = lineup["coverage"]
     for key, bounds in detail["waiting"].items():

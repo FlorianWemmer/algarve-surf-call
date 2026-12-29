@@ -1178,10 +1178,38 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
     vertices.push(c*east-s*north,(needle ? 1 : .61)*height,-29-s*east-c*north);
     for(let i=0;i<m;i++)indices.push(tip-m+i,tip,tip-m+(i+1)%m);
   }
+  // Keep the full harbour outlines where they extend beyond the 20 m grid.
+  // LiDAR gives a representative crest, not the side profile.
+  const quayStart=vertices.length/3, apron=[];
+  for (const {ring,crest} of survey.harbour[spot.id]??[]) {
+    const path=ring.map(([x,y])=>new T.Vector2(x,y));
+    const first=vertices.length/3;
+    const add=(p,h)=>vertices.push(c*p.x-s*p.y,h,-29-s*p.x-c*p.y);
+    for(const p of path) add(p,crest);
+    for(const f of T.ShapeUtils.triangulateShape(path,[])) indices.push(...f.map(i=>first+i));
+    // Duplicate the rim for sharp edges and level deck normals.
+    if(T.ShapeUtils.isClockWise(path)) path.reverse();
+    let a=path.at(-1);
+    for(const b of path){
+      const i=vertices.length/3;
+      add(a,crest);add(a,-6);add(b,-6);add(b,crest);
+      indices.push(i,i+1,i+2,i,i+2,i+3);
+      // Mark coarse cells under the perimeter as rubble armour.
+      const count=Math.ceil(a.distanceTo(b)/(step*.4));
+      for(let j=0;j<count;j++){
+        const x=Math.round((a.x+(b.x-a.x)*j/count)/step)+mid;
+        const y=Math.round((a.y+(b.y-a.y)*j/count)/step)+mid;
+        if(x>=0 && x<n && y>=0 && y<n) apron.push(y*n+x);
+      }
+      a=b;
+    }
+  }
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
   const stack = new Float32Array(vertices.length/3);
   stack.fill(1,stackStart);
+  stack.fill(2,quayStart);
+  for(const i of apron) stack[i]=1;
   geometry.setAttribute('stack',new T.BufferAttribute(stack,1));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
@@ -1194,10 +1222,10 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
       attribute float stack;
       uniform float tide;
       varying vec3 point, slope, bed;
-      varying float stone;
+      varying float feature;
       void main(){
         bed=position;
-        stone=stack;
+        feature=stack;
         slope=normal;
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
@@ -1214,7 +1242,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
         uniform sampler2D roadMask;
       #endif
       varying vec3 point, slope, bed;
-      varying float stone;
+      varying float feature;
       vec3 grain3(vec3 p, vec3 w){
         p/=256.;
         return texture2D(grain,p.zy).rgb*w.x+
@@ -1241,6 +1269,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
         float dryEdge=point.y+.18*(chips.g-.5);
         float wet=1.-smoothstep(.05,1.3,dryEdge);
         float up=abs(base.y);
+        float stone=min(1.,feature);
         float sand=(1.-stone)*smoothstep(.951,.989,up+.024*(chips.g-.5))*
                    (1.-smoothstep(2.35,3.35,bed.y+macro.r+.64*(chips.r-.5)));
         float west=zavial*smoothstep(-120.,100.,bed.x);
@@ -1277,6 +1306,10 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
         float blend=mapped*(1.-stone)*smoothstep(2.2,5.5,bed.y)*smoothstep(.59,.96,up)*
                     (1.-smoothstep(710.,785.,extentEN));
         colour=mix(colour,cover*(.64+.18*ledge.g+.22*chips.b+.18*grit.g),.85*blend);
+        if(feature>1.5) {
+          float photo=mapped*up*(1.-smoothstep(746.,800.,extentEN));
+          colour=mix(vec3(.42,.40,.38),cover,.78*photo)*(.74+.27*chips.g+.23*grit.r)*(1.-.46*wet);
+        }
         colour*=vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct;
         #ifdef LOCAL_ROADS
           vec2 mask=texture2D(roadMask,clamp(.5+bed.xz/1600.,.0,1.)).rg;
