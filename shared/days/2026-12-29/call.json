@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T10:50",
- "data": "2026-12-29T10:50",
+ "made": "2026-12-29T11:18",
+ "data": "2026-12-29T11:18",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -64,19 +64,19 @@
   "beginner": [
    [
     "mareta",
-    10,
     12,
-    6.5,
+    17,
+    5.6,
     0.45,
-    "Ankle to knee, clean, light E cross-wind. Low tide, dropping."
+    "Ankle to knee, clean, light E cross-wind. Low tide, rising. Too full after 17:00."
    ],
    [
     "meia-praia",
-    10,
-    12,
-    6.0,
-    0.71,
-    "Knee to waist, clean, light NE cross-wind. Low tide, dropping."
+    11,
+    16,
+    5.2,
+    0.74,
+    "Knee to waist, mostly clean, light E onshore. Low tide around 12:00."
    ],
    [
     "luz-beach",
@@ -98,10 +98,10 @@
    ],
    [
     "cabanas-velhas",
-    10,
-    15,
-    5.9,
-    1.24,
+    11,
+    16,
+    5.8,
+    1.23,
     "Chest high, clean, sheltered from the E wind. Solid, lip may throw. Low tide around 12:00."
    ],
    [
