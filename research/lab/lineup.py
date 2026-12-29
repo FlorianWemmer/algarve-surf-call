@@ -11,8 +11,8 @@ from replay import archived_page, replay
 PROBE = """
 window.checkLineup=async ()=>{
   const gl=renderer.getContext();
-  let trips=0, frames=0, minGap=Infinity;
-  for (const id of ['arrifana','beliche']) {
+  let left=0, right=0, fallback=0, frames=0, minGap=Infinity;
+  for (const {id} of D.spots) {
     for (const hour of [9,13,16]) {
       S.day=D.days.findIndex(day=>day.d==='2026-12-29');
       S.hour=D.hours.indexOf(hour);
@@ -39,25 +39,33 @@ window.checkLineup=async ()=>{
           xy.push([x,z]);
         }
       };
-      if(!setPlan.value[20]) throw Error(id+' missing wave groups');
-      clock.value=0;
-      for(let i=0;i<4;i++){
-        const start=setPlan.value[2*i];
-        if(i){
-          $('nextSet').click();
-          if(!moving || Math.abs(clock.value+3-start*period)>.001 || D.hours[S.hour]!==hour)
-            throw Error(id+' missed set '+i);
-          $('play').click();
+      if(id==='arrifana' || id==='beliche') {
+        if(!setPlan.value[20]) throw Error(id+' missing wave groups');
+        clock.value=0;
+        for(let i=0;i<4;i++){
+          const start=setPlan.value[2*i];
+          if(i){
+            $('nextSet').click();
+            if(!moving || Math.abs(clock.value+3-start*period)>.001 || D.hours[S.hour]!==hour)
+              throw Error(id+' missed set '+i);
+            $('play').click();
+          }
+          for(let j=0;j<4*period;j+=.2) positions(start*period+j);
+          if(lineup.turn?.seat) left++;
+          if(lineup.rightTurn?.seat) right++;
+          await new Promise(requestAnimationFrame);
+          if(gl.getError()) throw Error(id+' WebGL error');
         }
-        for(let j=0;j<4*period;j+=.2) positions(start*period+j);
-        if(lineup.turn?.seat) trips++;
-        await new Promise(requestAnimationFrame);
-        if(gl.getError()) throw Error(id+' WebGL error');
       }
+      // Without rhythm data the first returning surfer can belong to set -1.
+      setPlan.value.fill(0);
+      uniforms.interval.value=4*period;
+      positions(0);
+      if(lineup.pool?.filter(seat=>seat.x>0).length>=2) fallback++;
     }
   }
-  if(!trips || minGap<2) throw Error('Check rotation and spacing: '+trips+' trips, '+minGap+' m');
-  return {trips,frames,minGap};
+  if(!fallback || !left || !right || minGap<2) throw Error('Check rotation and spacing: '+fallback+' fallbacks, '+left+' left, '+right+' right, '+minGap+' m');
+  return {left,right,fallback,frames,minGap};
 };
 """
 

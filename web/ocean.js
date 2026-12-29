@@ -2410,7 +2410,7 @@ function makeRider(T,scene,sea,camera,contact) {
     model.add(mesh);
     return mesh;
   }
-  const rounded = batch(new T.SphereGeometry(1,10,7),5*9+2*32+7*(maxWaiting-4));
+  const rounded = batch(new T.SphereGeometry(1,10,7),6*9+2*32+7*(maxWaiting-5));
   // Shared tapered section, from wrist to upper arm or ankle to calf.
   const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
   const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),8*(maxWaiting+1));
@@ -2678,8 +2678,8 @@ function makeRider(T,scene,sea,camera,contact) {
     if (contact && sit>0 && camera.position.y<32)
       markBoard(anchor.x,riderZ(sea,anchor.x,anchor.z),yaw,sit);
   }
-  function waitForSet(base,i,turn=0) {
-    const clock=sea.clock.value, omega=sea.omega.value, seed=i*2.4;
+  function waitingMotion(base,i,clock) {
+    const omega=sea.omega.value, seed=i*2.4;
     const seaYaw=-Math.atan2(direction.x,direction.y);
     // Time the dive where the board will meet the crest after paddling.
     const x=base.x-1.3*Math.sin(seaYaw), d=-base.z+1.3*Math.cos(seaYaw);
@@ -2701,8 +2701,6 @@ function makeRider(T,scene,sea,camera,contact) {
     const u=elapsed/span;
     const stance=chase ? smooth(u,-.85,-.51)*(1-smooth(u,.78,1))
                        : active*smooth(dt,-2.9,-1.85)*(1-smooth(dt,1.55,2.9));
-    const prone=turn ? lerp(1,stance,turn) : stance;
-    const {grip,press,kick,duck}=divePose(dives ? dt : Infinity);
     const track=dives ? smooth(elapsed,-span,-.95)*(1-smooth(elapsed,.95,span)) : 0;
     // Continue through the pull. Drift back only after the arms ease
     // off, with room to settle before the next crest is sampled.
@@ -2718,6 +2716,13 @@ function makeRider(T,scene,sea,camera,contact) {
       distance=-Math.min(base.chase,.40*span)*(.78+.22*effort)*
               smooth(u,-.49,.16)*(1-smooth(u,.55,1));
     }
+    return {yaw,travelYaw,distance,track,height,breaking,stance,diveTime:dives ? dt : Infinity};
+  }
+  function waitForSet(base,i,turn=0) {
+    const clock=sea.clock.value, seed=i*2.4;
+    const {yaw,travelYaw,distance,track,height,breaking,stance,diveTime}=waitingMotion(base,i,clock);
+    const prone=turn ? lerp(1,stance,turn) : stance;
+    const {grip,press,kick,duck}=divePose(diveTime);
     anchor.set(base.x-distance*Math.sin(travelYaw),0,base.z-distance*Math.cos(travelYaw));
     correctDrift(track,height,breaking);
     angles.set(yaw,.035*Math.sin(clock*3.9+seed)*(1-grip));
@@ -2745,7 +2750,7 @@ function makeRider(T,scene,sea,camera,contact) {
     torso(hip,collar,head,spine,across,width,suit);
     bone.rotation.set(.07+.55*press,scan,0,'YXZ');
     part(head,1,1,1,skin,heads);
-    for (const side of [-1,1]) {
+    for (const side of (turn && base.x>=0 ? [1,-1] : [-1,1])) {
       const socket=hip.clone().add(point(.095*side,0,0));
       const pedal=side*sit*Math.sin((1.4+.24*build)*clock+seed);
       // Sweep the feet under the hips and past the rails before bringing
@@ -2830,22 +2835,33 @@ function makeRider(T,scene,sea,camera,contact) {
     }
     // Check the full base ride and straight paddle back before committing.
     // This path depends on lane and direction, not on the crest number.
+    const home=visitor ? visitor.base.x : peak;
     function safeRun(rate) {
-      const key=lane+':'+Math.sign(rate);
+      const key=visitor ? 'seat'+visitor.i : lane+':'+Math.sign(rate);
       if (route.paths[key]!=null) return route.paths[key];
       const xAt=at=>peak-rate*ramp(.1,.7,at);
       const startDepth=visitor ? -visitor.base.z : depth(peak,-.3,initial)+1.7;
       const endX=xAt(ride), endD=depth(endX,ride,lead);
       if (visitor) {
-        const distance=Math.hypot(endX-peak,riderZ(sea,peak,visitor.base.z)-riderZ(sea,endX,-endD));
+        const approach=depth(peak,-.3,initial)+1.7;
+        const startZ=riderZ(sea,home,visitor.base.z);
+        const nearZ=riderZ(sea,peak,-approach);
+        const distance=Math.hypot(endX-home,startZ-riderZ(sea,endX,-endD));
+        visitor.travel=Math.max(6,2+Math.hypot(peak-home,nearZ-startZ));
+        visitor.yaw=Math.atan2(peak-home,Math.max(.5,nearZ-startZ));
+        if(nearZ<startZ-2 || visitor.travel>30) return route.paths[key]=false;
+        for (let j=0;j<=24;j++) {
+          const x=lerp(home,peak,j/24), d=lerp(startDepth,approach,j/24);
+          if (!visitor.clear(x,d) || !route.clear(x,d)) return route.paths[key]=false;
+        }
         if (1.5*distance>1.6*(3*period-ride-3.35)) return route.paths[key]=false;
       }
       for(let j=0;j<=24;j++) {
         const u=j/24, at=u*ride, q=xAt(at);
         if (visitor && (!visitor.clear(q,depth(q,at,lead)) ||
-            !visitor.clear(lerp(peak,endX,u),lerp(startDepth,endD,u))) ||
+            !visitor.clear(lerp(home,endX,u),lerp(startDepth,endD,u))) ||
             !route.clear(q,depth(q,at,lead)) ||
-            !route.clear(lerp(peak,endX,u),lerp(startDepth,endD,u)))
+            !route.clear(lerp(home,endX,u),lerp(startDepth,endD,u)))
           return route.paths[key]=false;
       }
       return route.paths[key]=true;
@@ -2930,10 +2946,11 @@ function makeRider(T,scene,sea,camera,contact) {
     const z = -depth(x,follow,ahead)+(t-drive);
     const turn = smooth(t,ride-.35,ride+.85), reset = visitor ? 0 : smooth(t,end-2,end);
     const back = smooth(t,ride+.35,end-1);
-    anchor.set(lerp(x,peak,back),0,lerp(z,start,back)+(t-end)*reset);
+    anchor.set(lerp(x,home,back),0,lerp(z,start,back)+(t-end)*reset);
     if (visitor && t<-2) {
       const approach=depth(peak,-.3,initial)+1.7;
       const u=smooth(t,-visitor.travel,-2);
+      anchor.x=lerp(home,peak,u);
       anchor.z=lerp(start,-approach,u);
     }
     // A paddler yielding a pitching shoulder can still be in the jet
@@ -2952,8 +2969,8 @@ function makeRider(T,scene,sea,camera,contact) {
       }
     }
     const stroke = (visitor ? 2.4*visitor.i : lane===9 ? 5.1 : lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.69*sea.clock.value+.17*Math.sin(omega*t));
-    const carve = -Math.atan2(pace,speed)*smooth(t,.1,.7);
-    const heading = lerp(carve,(rightHand ? Math.PI : -Math.PI)-Math.atan2(peak-x,z-start),turn)*(1-reset);
+    const carve = visitor && t<-2 ? visitor.yaw*(1-smooth(t,-4,-2)) : -Math.atan2(pace,speed)*smooth(t,.1,.7);
+    const heading = lerp(carve,(rightHand ? Math.PI : -Math.PI)-Math.atan2(home-x,z-start),turn)*(1-reset);
     angles.set(heading+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-smooth(t,0,.72)*(1-turn))+(rightHand ? .15 : -.15)*trim*(1-turn));
     // Relative speed matters as the board paddles into an approaching crest.
     const phase = k*(direction.x*anchor.x+direction.y*(-anchor.z-29))+omega*t+offset(anchor.x,-anchor.z);
@@ -2962,16 +2979,16 @@ function makeRider(T,scene,sea,camera,contact) {
     if (!easy && n>0 && n<slot.length && t>ride+.45 && t<end-2) {
       // Solve for crest arrival along the smooth return path. Sample the
       // wave there so a changing section cannot cancel a dive mid-stroke.
-      const duration=end-ride-1.35, relative=direction.x*(peak-x)+direction.y*(z-start);
+      const duration=end-ride-1.35, relative=direction.x*(home-x)+direction.y*(z-start);
       let sec=n*period;
       for (let j=0;j<4;j++) {
         const v=clamp((sec-ride-.35)/duration,0,1), u=v*v*(3-2*v);
-        const xx=lerp(x,peak,u), d=-lerp(z,start,u);
+        const xx=lerp(x,home,u), d=-lerp(z,start,u);
         const residual=k*(direction.x*xx+direction.y*(d-29))+omega*sec+offset(xx,d)-n*tau;
         sec-=residual/(omega+k*relative*6*v*(1-v)/duration);
       }
       const u=smooth(sec,ride+.35,end-1), span=Math.min(1,period/6);
-      const encounter=sectionAt(lerp(x,peak,u),-lerp(z,start,u),elapsed+sec+2,(slot.start+n)*tau);
+      const encounter=sectionAt(lerp(x,home,u),-lerp(z,start,u),elapsed+sec+2,(slot.start+n)*tau);
       if (sec>ride+.45+1.82*span && sec<end-2-1.28*span && encounter.dives) {
         dt=(t-sec)/span;
         const window=dt<0 ? sec-ride-.45 : end-2-sec;
@@ -2982,14 +2999,16 @@ function makeRider(T,scene,sea,camera,contact) {
     const {grip,press,kick,duck:tuck}=divePose(dt);
     if (visitor && joining>0) {
       const {stance,duck}=board.geometry.attributes;
-      anchor.x=lerp(anchor.x,stance.getX(0),joining);
-      anchor.z=lerp(anchor.z,stance.getY(0),joining);
-      // Commit to one turn direction even as the seated yaw crosses pi.
-      angles.x=lerp(angles.x,stance.getZ(0)-(t>0 ? tau : 0),joining);
+      anchor.x=lerp(anchor.x,stance.getX(board.count),joining);
+      anchor.z=lerp(anchor.z,stance.getY(board.count),joining);
+      // Choose the short turn once, without letting each stroke flip its sign.
+      const seatYaw=t<0 ? slot.leaveYaw : slot.homeYaw;
+      const target=seatYaw+tau*Math.round(((t<0 ? visitor.yaw : heading)-seatYaw)/tau);
+      angles.x=lerp(angles.x,target,joining);
       scull(angles.x,joining*visitor.sit);
-      angles.y=lerp(angles.y,stance.getW(0),joining);
-      dive.x=lerp(dive.x,duck.getX(0),joining);
-      dive.y=lerp(dive.y,duck.getY(0),joining);
+      angles.y=lerp(angles.y,stance.getW(board.count),joining);
+      dive.x=lerp(dive.x,duck.getX(board.count),joining);
+      dive.y=lerp(dive.y,duck.getY(board.count),joining);
       // Swing the feet around the rails before blending the two prone poses.
       joining=smooth(joining,0,.45);
     }
@@ -3121,57 +3140,58 @@ function makeRider(T,scene,sea,camera,contact) {
     }
     rightHand=false;
   }
-  // On the following crest, the outer left is free while the peak
-  // riders are still inside. Only consider occupied seats with a clear
-  // approach. Reserving one seat does not change the crowd estimate.
-  function outerTurn(route,omega,period) {
+  // The second and third crests leave room for a visitor on each side.
+  // Cache only seats whose approach, ride and return stay in deep water.
+  function outerTurn(route,omega,period,right) {
     const k=sea.k.value, interval=sea.interval.value;
-    // Seek the first set whose following crest has not yet completed its
-    // three-period ride and return. Round-robin uses its ordinal, not time.
-    const plan=sea.setPlan.value;
-    const [last,start,set]=setWindow(Math.floor(sea.clock.value/period)-4,interval/period,plan);
-    const n=start+1;
+    const plan=sea.setPlan.value, delay=right ? 2 : 1;
+    const [last,start,set]=setWindow(Math.floor(sea.clock.value/period)-3-delay,interval/period,plan);
+    const n=start+delay;
     const t=sea.clock.value-n*period-2;
     const end=3*period-2;
     if(t<=-30 || t>=end) return null;
     const {bases}=route;
     const pool=route.pool??=bases.flatMap((base,i)=>{
-      const travel=6-base.z-29;
-      if(i<3 || base.x> -15 || base.x< -36 || travel<11 || travel>30) return [];
-      const x=base.x;
+      if(base.attempt || base.follow || base.z> -29 || base.z< -59) return [];
+      // Keep the returning peak riders clear even if a shoulder closes.
+      const edge=bases[2]?.follow ? 15 : bases[0]?.attempt ? 9 : 8;
+      if (bases[1]?.attempt && Math.abs(base.x)<14) return [];
+      const x=Math.sign(base.x||1)*Math.max(edge,Math.abs(base.x));
       const clear=(q,d)=>bases.every(b=>b===base || b.attempt || b.follow || Math.hypot(q-b.x,b.z+d)>4);
-      for (let j=0;j<=20;j++) {
-        const d=lerp(-base.z,29,j/20);
-        if (!clear(x,d) || !route.clear(x,d)) return [];
-      }
-      const seat={base,i,clear,travel,owners:{left:x}};
+      const seat={base,i,x,clear,owners:x<0 ? {left:x} : {right:x}};
       return ride(omega,k,period,x,seat.owners,route,{start:n,length:3},seat,true) ? [seat] : [];
     });
     if (!pool.length) return null;
-    // Rotate the first choice once per set. Skipping a missed wave or
-    // scrubbing the clock cannot change priority.
-    if (route.turn?.set!==set) {
-      route.turn={set,start:n,length:3};
-      for(let j=0;j<pool.length;j++) {
-        const seat=pool[(set+j)%pool.length], x=seat.base.x;
+    // Each side rotates independently, starting each set at the next
+    // eligible place. Seeking the clock cannot change the outcome.
+    const key=right ? 'rightTurn' : 'turn';
+    let slot=route[key];
+    if (slot?.set!==set) {
+      slot=route[key]={set,start:n,length:3};
+      const seats=pool.filter(s=>(s.x>0)===right);
+      // A short fallback interval can start with a return from set -1.
+      for(let j=0;j<seats.length;j++) {
+        const seat=seats[((set+j)%seats.length+seats.length)%seats.length], x=seat.x;
         const at=2+n*period-(k*direction.x*x+offset(x,29))/omega;
         const wall=sectionAt(x,29,at,n*tau);
         if(seat.travel>(start-last-3)*period+2 || wall.height<.45 || !wall.breaking) continue;
-        route.turn.seat=seat; break;
+        slot.seat=seat; break;
       }
     }
-    const seat=route.turn.seat;
+    const seat=slot.seat;
     if (!seat || t<=-seat.travel) return null;
-    const x=seat.base.x;
-    // While changing between sitting and paddling, keep the seated
-    // pose in the first instance of each mesh and blend toward it.
     const blend=1-smooth(t,-seat.travel,2-seat.travel)+smooth(t,end-2,end);
     if(blend>0) {
+      // Blend in place, preserving any surfer already on the other side.
+      for (const mesh of model.children) mesh.first=mesh.count;
+      // Use the seated heading at the actual handoff, even after a seek.
+      if (t<0) slot.leaveYaw??=waitingMotion(seat.base,seat.i,n*period+2-seat.travel).yaw;
+      else slot.homeYaw??=waitingMotion(seat.base,seat.i,(n+3)*period).yaw;
       seat.sit=waitForSet(seat.base,seat.i,blend);
-      for (const mesh of model.children) mesh.count=0;
+      for (const mesh of model.children) mesh.count=mesh.first;
       joining=blend;
     }
-    ride(omega,k,period,x,seat.owners,route,route.turn,seat);
+    ride(omega,k,period,seat.x,seat.owners,route,slot,seat);
     joining=0;
     return seat;
   }
@@ -3185,9 +3205,10 @@ function makeRider(T,scene,sea,camera,contact) {
     for (const mesh of model.children) mesh.count=0;
     const paired=limit>0 && lineup[0]?.attempt, third=paired && lineup[1]?.attempt;
     const extra=third && lineup[2]?.follow;
-    const visitor=extra && outerTurn(route,omega,period);
+    const visitor=limit>0 && outerTurn(route,omega,period,false);
+    const other=limit>0 && outerTurn(route,omega,period,true);
     for (let i=extra ? 3 : third ? 2 : paired ? 1 : 0;i<lineup.length;i++)
-      if (i!==visitor?.i) waitForSet(lineup[i],i);
+      if (i!==visitor?.i && i!==other?.i) waitForSet(lineup[i],i);
     if(sea.hasWaiting.value){
       for(let i=0;i<current.length;i++) if(current[i]!==previous[i]){
         saved.set(cells);
