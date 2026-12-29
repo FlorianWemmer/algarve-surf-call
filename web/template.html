@@ -131,8 +131,15 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
  #panelNav button{padding:0 7px;font-size:15px}
 }
 @media(max-height:500px) and (min-width:561px){
- #details{inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) auto auto;width:min(54vw,430px);
+ :root{--panel-right:max(12px,env(safe-area-inset-right));--panel-width:min(54vw,430px)}
+ #details{inset:max(12px,env(safe-area-inset-top)) var(--panel-right) auto auto;width:var(--panel-width);
  max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)))}
+ #scene:has(+ #details[open]){--panel-edge:calc(var(--panel-right) + var(--panel-width) + 8px)}
+ #scene:has(+ #details[open]) #readout{right:var(--panel-edge)}
+ #scene:has(+ #details[open]) :is(#controls,#forecast){display:none}
+ #scene:has(+ #details[open]) #sceneTop>div{max-width:calc(100vw - var(--edge) - var(--panel-edge))}
+ #scene:has(+ #details[open]) :is(#callLine,#plan){max-width:100%}
+ #scene:has(+ #details[open]) #conditions{width:100%;justify-content:space-between;gap:4px}
 }
 @media(max-width:660px){
  #scene #readout button,#dateMenu{padding-inline:12px;font-size:14px;white-space:nowrap}
@@ -762,7 +769,7 @@ function drawSpot() {
   const cam = s.cams[Math.min(S.cam,s.cams.length-1)];
   $('camLink').textContent = cam?.nearby ? 'Nearby cam' : 'Webcam';
   if (!$('details').open) return;
-  document.querySelector('[data-pane=camera]').hidden = $('camera').hidden;
+  document.querySelector('[data-pane=camera]').hidden = S.overview || $('camLink').hidden;
   if (!$('planner').hidden) return drawMatches();
   if (!$('picks').hidden) return drawCall();
   if (!$('hours').hidden) { drawMap(); drawGrid(); return; }
