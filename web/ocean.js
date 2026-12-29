@@ -1422,11 +1422,24 @@ function coastHeight(geometry,step) {
   };
 }
 
-function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint}) {
+// North-up village imagery uses the shared OSM origin in local metres.
+const villageMap=`
+  uniform sampler2D town;
+  uniform vec3 townFrame;
+  vec4 street(vec2 en) {
+    vec2 d=abs(en-townFrame.xy);
+    float weight=townFrame.z*(1.-smoothstep(222.,255.,max(d.x,d.y)));
+    if (weight<=0.) return vec4(0.);
+    vec3 col=texture2D(town,.5+(en-townFrame.xy)/512.).rgb;
+    return vec4(clamp((col-.12)*vec3(1.13,1.12,1.06),0.,1.),weight);
+  }`;
+
+function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint},redraw) {
   // OSM x/y decimetres relative to each site's shared origin. Positive size
   // is approximate building height in m, negative size is nominal road width.
-  const area=Object.values(survey.villages).find(p=>p.offsets[spot.id]);
-  if(!area)return;
+  const key=Object.keys(survey.villages).find(k=>survey.villages[k].offsets[spot.id]);
+  if(!key)return;
+  const area=survey.villages[key];
   const [ox,oy]=area.offsets[spot.id],a=spot.facing*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
   const pos=[],uv=[],col=[],ix=[],h=coast.geometry.userData.height;
   const canvas=document.createElement('canvas');
@@ -1451,12 +1464,22 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
       if(!Number.isFinite(top)||foot<2||top-foot>10)continue;
       const faces=T.ShapeUtils.triangulateShape(ring,[]);
       if(!faces.length)continue;
+      // Align illustrated tile courses with the longest mapped wall.
+      const axis=new T.Vector2();
+      let start=ring.at(-1);
+      for (const p of ring) {
+        if (p.distanceToSquared(start)>axis.lengthSq()) axis.subVectors(p,start);
+        start=p;
+      }
+      axis.normalize();
       const roof=top+size,base=pos.length/3;
       // Sample inside each footprint to limit road and shadow spill.
       const mid=ring.reduce((a,p)=>a.add(p),new T.Vector2()).multiplyScalar(1/ring.length);
       for(const p of ring) {
         const x=.7*p.x+.3*mid.x,z=.7*p.y+.3*mid.y+29;
-        vertex(p.x,roof,p.y,[.71,.60,.50],.5+(c*x-s*z)/1600,.5-(s*x+c*z)/1600);
+        // Roof vertices carry metres along and across the building.
+        const u=p.x-mid.x,v=p.y-mid.y;
+        vertex(p.x,roof,p.y,[u*axis.x+v*axis.y,v*axis.x-u*axis.y,0],.5+(c*x-s*z)/1600,.5-(s*x+c*z)/1600);
       }
       for(const face of faces)ix.push(...face.map(j=>j+base));
       let prev=ring.at(-1),last=heights.at(-1);
@@ -1494,7 +1517,28 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   g.setAttribute('pigment',new T.Float32BufferAttribute(col,4));
   const {ortho,mapped}=coast.material.uniforms;
-  const material=new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms:{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,ortho,mapped},
+  const centre={tonel:[440,265],arrifana:[244,490]}[key];
+  const [east,north]=centre??[0,0];
+  const frame=new T.Vector3(east-.1*ox,north-.1*oy,0);
+  const town={value:null}, townFrame={value:frame};
+  Object.assign(coast.material.uniforms,{town,townFrame});
+  // Load only when the eye comes close. A stale response can never
+  // replace another beach's map or keep a disposed material alive.
+  if (centre) coast.userData.approach=eye=>{
+    const z=eye.z-coast.position.z+29;
+    if (eye.y>520 || Math.abs(c*eye.x-s*z-frame.x)>320 || Math.abs(-s*eye.x-c*z-frame.y)>320) return;
+    coast.userData.approach=null;
+    let disposed=false;
+    const tile=new T.TextureLoader().load('land/towns/'+key+'.webp',texture=>{
+      if(disposed) return;
+      texture.anisotropy=2;
+      town.value=texture;
+      frame.z=1;
+      redraw();
+    });
+    coast.material.addEventListener('dispose',()=>{disposed=true;tile.dispose()});
+  };
+  const material=new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms:{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,ortho,mapped,town,townFrame},
     vertexShader:`
       uniform float tide;
       attribute vec4 pigment;
@@ -1505,7 +1549,7 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
         paint=pigment;wall=uv;
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
-    fragmentShader:atmosphere+landLight+`
+    fragmentShader:atmosphere+landLight+villageMap+`
       uniform vec3 sunDir;
       uniform float directSun, mapped;
       uniform sampler2D ortho;
@@ -1514,19 +1558,45 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
       void main(){
         vec3 n=normalize(cross(dFdx(point),dFdy(point)));
         float visible=visibilityAt(point,n,sunDir);
-        vec3 base=paint.rgb;
         bool roof=abs(n.y)>.5;
+        vec3 base=roof ? vec3(.71,.60,.50) : paint.rgb;
         if(roof && mapped>0.) {
           vec3 rgb=texture2D(ortho,wall).rgb;
           float clay=smoothstep(.04,.16,rgb.r-rgb.g);
           base=mix(vec3(.82,.80,.76),vec3(.75,.395,.245),clay)*clamp(rgb.r+.10,.60,1.);
+          vec4 tile=street((wall-.5)*1600.);
+          base=mix(base,tile.rgb,tile.a*.72);
+          // Fade the ridges before they alias into broad bands.
+          vec2 courses=paint.xy/vec2(.24,.36);
+          vec2 detail=1.-smoothstep(vec2(.19),vec2(.54),fwidth(courses));
+          vec2 tileShade=cos(6.283185*courses)*detail;
+          base*=1.+clay*dot(tileShade,vec2(.14,.086));
         }
         vec3 lit=base*(vec3(.49,.53,.59)+.24*abs(n.y)+vec3(.76,.65,.52)*visible*directSun*max(0.,dot(n,sunDir)));
         // Fade the wall into contact with the sloping bed, not a flat floor.
         lit*=mix(.54,1.,smoothstep(-.15,1.8,paint.a));
-        vec2 d=abs(fract(wall)-.5),aa=min(vec2(.22),fwidth(wall));
-        vec2 windowPane=1.-smoothstep(vec2(.13,.18),vec2(.20,.26)+aa,d);
-        if(!roof)lit*=1.-.63*windowPane.x*windowPane.y*(1.-smoothstep(.27,.75,max(fwidth(wall.x),fwidth(wall.y))));
+        if(!roof) {
+          // Keep the last storey clear of the slope. Empty foundation
+          // walls on the downhill side do not need another row of windows.
+          vec2 cell=fract(wall), d=abs(cell-.5), width=fwidth(wall);
+          vec2 aa=clamp(.5*width,vec2(.005),vec2(.27));
+          float far=max(width.x,width.y);
+          float detail=1.-smoothstep(.14,.50,far);
+          float sill=paint.a+3.*(cell.y-.75);
+          float row=smoothstep(.12,.54,sill)*(1.-smoothstep(.42,.88,far));
+          vec2 trim=1.-smoothstep(vec2(.201,.258)-aa,vec2(.201,.258)+aa,d);
+          vec2 glazing=1.-smoothstep(vec2(.16,.216)-aa,vec2(.16,.216)+aa,d);
+          float pane=glazing.x*glazing.y;
+          float mullion=1.-smoothstep(.012-aa.x,.012+aa.x,d.x);
+          float lintel=smoothstep(.23-aa.y,.23+aa.y,d.y);
+          vec3 glass=vec3(.104,.16,.195)*(.78+.63*cell.y);
+          vec3 surround=lit*(.75+.55*lintel);
+          vec3 window=mix(surround,glass,pane*(1.-.74*detail*mullion));
+          lit=mix(lit,window,row*trim.x*trim.y);
+          // Shade beneath the eave, keeping the white rim just above it.
+          float ledge=1.-smoothstep(.01,.048+aa.y,abs(wall.y-.063));
+          lit*=1.+detail*(.16*(1.-smoothstep(.015,.054,wall.y))-.53*ledge);
+        }
         gl_FragColor=vec4(air(lit,point,1.),1.);
       }`
   });
@@ -1870,6 +1940,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
       ${swashLayer}
       #ifdef LOCAL_ROADS
         uniform sampler2D roadMask;
+        ${villageMap}
       #endif
       varying vec3 point, slope, bed;
       varying float feature;
@@ -1907,6 +1978,12 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         rough=mix(rough,.68*canopy+.33*chips.b,plants);
         vec3 n=normalize(mix(base,flatN,.08+.19*stone));
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
+        #ifdef LOCAL_ROADS
+          // In these dry patches the survey resolves pavements and lawns.
+          // Avoid relighting them with large procedural shrub normals.
+          vec4 lot=street(en);
+          grad*=1.-.83*lot.a*smoothstep(.78,.96,up)*smoothstep(3.,10.,bed.y);
+        #endif
         n=normalize(n-mix(1.,.015,max(sand,flatLand*flatLand))*grad/max(1.e-7,length(cross(dx,dy))));
         float direct=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,flatN,sunDir);
         vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
@@ -1938,6 +2015,10 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         float blend=max(bluff,flatLand*(1.-sand*max(damp,.7*pale)));
         float fineCover=mix(.40+.30*ledge.g+.46*chips.b+.29*grit.g,.86+.08*grit.r+.07*chips.r,flatLand);
         colour=mix(colour,cover*fineCover,.85*blend);
+        #ifdef LOCAL_ROADS
+          vec3 textureColour=lot.rgb*(1.+.21*(chips.g-.5)+.14*(grit.r-.5));
+          colour=mix(colour,textureColour,lot.a*blend);
+        #endif
         if(feature>1.5) {
           float photo=mapped*up*(1.-smoothstep(746.,800.,extentEN));
           colour=mix(vec3(.42,.40,.38),cover,.78*photo)*(.74+.27*chips.g+.23*grit.r)*(1.-.46*wet);
@@ -4356,6 +4437,7 @@ function oceanScene(T, canvas) {
         height=lerp(clearance,height,near);
       }
       camera.position.set(eyeX,height,eyeZ);
+      if(near>0) coast.userData.approach?.(camera.position);
       camera.lookAt(focus.x,floor,focus.z);
       camera.updateMatrixWorld();
       if (S.overview && !idle) overview.draw(w,h);
@@ -4622,7 +4704,7 @@ function oceanScene(T, canvas) {
       }
       for (const i of survey.unrocked[spot.id]) bottom.image.data[2*i+1]=255;
       bottom.needsUpdate=true;
-      village(T,spot,coast,uniforms);
+      village(T,spot,coast,uniforms,()=>{mirroredTime=-Infinity;invalidate()});
       reflected.add(coast);
       // Link the beach programs together while flying in. No extra
       // draws, and no compilation for overview-only visits.
