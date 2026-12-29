@@ -13,7 +13,7 @@ Rules written on 29 December 2026 before the first count, after three short look
 ## How
 1. Four to five minutes of running video per look, at three fixed times a day. The tide moves by about 50 minutes a day, so all tides come up within a week.
 2. Count first, then look at what the forecast said for that hour.
-3. `research/lab/live/closing.js` measures how fast the breaking point runs along the beach. By eye and by script are kept apart.
+3. By eye, wave by wave, with the 50 m lines and the clock that `research/lab/live/closing.js` draws (`closing.grid`). Its own verdict is not used: on unseen video it called only 1 of 4 closing waves (`lab/live/closing_report.md`). Its list helps to find waves that were missed.
 4. Watching only: no recording, no stored pictures (terms of MEO Beachcam).
 5. Log: `"source":"cam","live":true,"waves_seen":14,"waves_closed":5`. `shape` stays the overall word: closing from two thirds closed, open below one third.
 
@@ -46,5 +46,9 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | 29 Dec, 09:27 | Amado (blind) | 1.9 m, falling | 2.5 | 9 | 2 | 3 | 4 | 25% |
 | 29 Dec, 09:30 | Praia da Rocha (blind) | 1.9 m, falling | 1.4 | 5 | 3 | 1 | 1 | 10% |
 | 29 Dec, 09:33 | Arrifana (blind), both closed ones were main sets | 1.9 m, falling | 2.2 | 9 | 2 | 2 | 5 | 15% |
+| **29 Dec, 09:13-09:54** | **Arrifana, every wave of six stretches** | 2.1 to 1.7 m, falling | - | 44 | 6 | 35 | 3 | 15% |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
+
+**Main sets against waves in between, 09:13 to 09:54:** 4 of 19 main sets closed (21%), 2 of 22 in between (9%). Bigger waves may close more, but these numbers are too small to show it. The remark at 09:08 and 09:33 that the big sets close rested on three waves.
+The counter had read our 15% in the table of rules before counting. The next counts start from the rules alone: whoever counts gets only the sections "What counts" and "How".

@@ -9,3 +9,5 @@ Give this to a helper that has not seen our forecast. Whoever knows the forecast
 - **Arrifana:** the camera looks south. Right in the picture is out to sea; what runs to the right goes north, a left.
 - **Main sets or waves in between:** note for every closing wave which it was, and whether waves only dump straight onto the sand.
 - **Give back** numbers first, one line per beach. Only then compare with the forecast.
+- **For counting close-outs** the helper gets the text of "What counts" and "How" from research/close_outs_live.md in its brief, not the file: the file shows what we said.
+- **Few pictures:** the browser tool keeps every screenshot on this computer. Take as few as the job needs.
