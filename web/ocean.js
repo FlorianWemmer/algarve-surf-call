@@ -1266,16 +1266,19 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
     if (!reef.z && width>=5) reef.set(c*east-s*north,-29-s*east-c*north,width);
     const height = rock.top, foot = rock.foot ?? -3;
     // Remove the coarse summit underneath the detailed contour.
-    if (isLion) {
+    const narrow = rock.mapped && rock.foot<0 && width<1.5*step && rock.clearance>width+step;
+    if (isLion || narrow) {
       const xs = rock.outline.map(p=>p[0]), ys = rock.outline.map(p=>p[1]);
-      for (let j=Math.ceil(Math.min(...xs)/step);j<=Math.floor(Math.max(...xs)/step);j++)
-        for (let k=Math.ceil(Math.min(...ys)/step);k<=Math.floor(Math.max(...ys)/step);k++) {
+      const pad=narrow ? step*.5 : 0;
+      for (let j=Math.ceil((Math.min(...xs)-pad)/step);j<=Math.floor((Math.max(...xs)+pad)/step);j++)
+        for (let k=Math.ceil((Math.min(...ys)-pad)/step);k<=Math.floor((Math.max(...ys)+pad)/step);k++) {
+          if (Math.max(Math.abs(j),Math.abs(k))>mid) continue;
           const y = 3*((mid+k)*n+mid+j)+1;
           vertices[y] = Math.min(vertices[y],foot);
         }
     }
     const needle = rock.way===1330508158;
-    stacks.push({outline,east,north,height,foot,isLion,needle});
+    stacks.push({outline,east,north,height,foot,isLion,needle,clearance:rock.clearance});
   }
   refineCliffs(vertices,indices,step);
   const stackStart=vertices.length/3, firstRockIndex=indices.length;
@@ -1360,6 +1363,21 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
   const stack = new Float32Array(vertices.length/3);
+  // Detached outcrops also occupy the coarser ground beneath their caps.
+  // Suppress the beach and dune material on the supporting cells.
+  for (const {east,north,outline,height,clearance} of stacks) {
+    if (height<1.6 || !clearance) continue;
+    const span=Math.max(...outline.map(([x,y])=>Math.hypot(x-east,y-north)));
+    const reach=Math.min(clearance-step,span+step*.5);
+    if (reach<=0) continue;
+    const x=c*east-s*north, z=-29-s*east-c*north;
+    for (let i=0;i<stackStart;i++) {
+      const dx=vertices[3*i]-x,dz=vertices[3*i+2]-z;
+      if (Math.abs(dx)>reach+step||Math.abs(dz)>reach+step) continue;
+      const d=Math.hypot(dx,dz);
+      stack[i]=Math.max(stack[i],1-T.MathUtils.smoothstep(d,reach,reach+step));
+    }
+  }
   stack.fill(1,stackStart);
   stack.fill(2,quayStart);
   for(const i of apron) stack[i]=1;
@@ -1445,12 +1463,13 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
                      smoothstep(.04,.49,canopy+.14*west);
         float rough=.19*chips.r+.086*strata+.026*grit.r-.092*fissure+.27*ledge.r-.11*cleft;
         rough=mix(rough,.68*canopy+.12*chips.b,plants);
-        vec3 n=normalize(mix(base,flatN,.08+.42*stone));
+        vec3 n=normalize(mix(base,flatN,.08+.19*stone));
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
         n=normalize(n-mix(1.,.015,max(sand,flatLand*flatLand))*grad/max(1.e-7,length(cross(dx,dy))));
         float direct=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,flatN,sunDir);
         vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
+        rock=mix(rock,vec3(.52,.48,.445),stone*.72*(1.-schist));
         float relief=.36*macro.b+.53*chips.g+.18*strata+.21*grit.g+.66*ledge.g-.51*fissure-.34*cleft;
         rock*=max(.17,1.+(.88+.24*schist-.32*stone)*(relief-.97));
         vec2 seamXY=bed.xz+bed.y*vec2(.19,-.32);
