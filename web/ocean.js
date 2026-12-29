@@ -2567,6 +2567,8 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
   // Check the swept board on the way down and the return to the peak,
   // allowing for the same wave excursion as the offshore seats.
   function clear(x,d) {
+    // Leave the full shore lane free even while its surfer is at sea.
+    if (bases.some(b=>b.trip && Math.abs(b.x-x)<4 && d<4-b.z && d> -b.z-b.trip.distance-4)) return false;
     const q=offset+d-29+bendAt(arc,width,x);
     const reach=1.4+Math.min(.72/k,1.4*excursion);
     const e=c*x+s*q, n=-s*x+c*q;
@@ -2592,6 +2594,51 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
     // The initial rider has no separate entry in bases.
     if (riding && Math.abs(b.x+3)<3 && b.z< -29) room=Math.min(room,Math.max(.35,-29-returnRoom-b.z));
     b.chase=room;
+  }
+  // Reserve a flank of the actual lineup for shore traffic. Trace a
+  // continuous wet strip to a gently shelving edge. Reject rocks, an
+  // intervening shoal, or an unsurveyed end instead of crossing them.
+  function beachDistance(base) {
+    const {x,z}=base;
+    if (Math.abs(x)<18 || Math.abs(x)>150 || z< -64 || z> -29) return 0;
+    if (bases.some(b=>b!==base && Math.abs(b.x-x)<5 && b.z>z-5)) return 0;
+    const start=offset-z-29+bendAt(arc,width,x);
+    function depth(at,side=0) {
+      const q=start-at;
+      return tide-groundAt(spot,c*(x+side)+s*q,-s*(x+side)+c*q);
+    }
+    let end=0;
+    for(let at=0;at<=250;at+=2){
+      const h=depth(at);
+      if (!Number.isFinite(h)) return 0;
+      const q=start-at, e=c*x+s*q, n=-s*x+c*q;
+      if (rocks.some(([u,v,r])=>Math.hypot(e-u,n-v)<r+3)) return 0;
+      if (h<=0) {
+        const rise=-depth(at+6);
+        if (end<24 || at-end>40 || !(rise>=.08 && rise<=1.1)) return 0;
+        return end;
+      }
+      if (depth(at,-2)<.1 || depth(at,2)<.1) {
+        if(h>.45) return 0;
+      }
+      if(h>=.62) {
+        if(end && at-end>2) return 0;
+        end=at;
+      }
+    }
+    return 0;
+  }
+  if (crowd && visible>=5) {
+    const candidates=bases.filter(b=>!b.attempt && !b.follow).sort((a,b)=>Math.abs(b.x)-Math.abs(a.x));
+    let first=0;
+    for(const b of candidates) {
+      if (b.x*first>0) continue;
+      const distance=beachDistance(b);
+      if(!distance) continue;
+      b.trip={distance,out:!first};
+      if(first || visible<12) break;
+      first=b.x;
+    }
   }
   return {bases,limit:riding ? limit : 0,returnRoom,clear,runs:{},paths:{}};
 }
@@ -2982,7 +3029,7 @@ function makeRider(T,scene,sea,camera,contact) {
       +.7*Math.cos(.071*x-.19*(peak-slope))+.39*Math.sin(.038*x+.13*bank);
     const run=Math.max(0,bank-d+slope/(k*Math.max(.38,direction.y)));
     const lip=breaking*smooth(origin+.68*sea.closing.value*(1-openWall)+.065*run,0,.75);
-    return {height,breaking,lip,bank,dives:height>=1.05 && lip>.22};
+    return {height,breaking,lip,bank,roller:active,dives:height>=1.05 && lip>.22};
   }
   // At 33 cm up the unscaled hull the half beam is 23.46 cm.
   // Keep the palm centred at the rail with its heel on the deck.
@@ -3101,9 +3148,33 @@ function makeRider(T,scene,sea,camera,contact) {
     }
     return {yaw,travelYaw,distance,track,height,breaking,lip,stance,diveTime:dives ? dt : Infinity};
   }
+  // Distances in the beach frame are metres. Integrate a two-second
+  // acceleration and coast to a stop before turning in the shallows.
+  function shoreMotion(base,i,clock) {
+    const {distance,out}=base.trip;
+    const speed=1.15+.18*Math.sin(i*2.4), leg=distance/speed+2;
+    const pause=7, span=2*leg+pause, cycle=span+95+5*i;
+    const time=clock+(out ? span-Math.min(24,leg*.72) : Math.min(12,leg*.35));
+    const t=time-cycle*Math.floor(time/cycle);
+    const u=Math.max(0,Math.min(leg,t,span-t));
+    const at=speed*(u<2 ? u*u/4 : u>leg-2 ? leg-2-(leg-u)**2/4 : u-1);
+    const z=base.z+at, x=base.x;
+    const yaw=Math.PI*(smooth(t,leg+1,leg+pause-1)+smooth(t,cycle-4,cycle));
+    const effort=smooth(u,0,2)*(1-smooth(u,leg-2,leg));
+    const phase=boardPhase(x,z), peak=tau*Math.round(phase/tau);
+    const elapsed=(phase-peak)/sea.omega.value;
+    const wall=sectionAt(x,-z,clock-elapsed,peak);
+    // A spent bore can still reach a paddler well inside the bank.
+    const dive=t>leg+pause && t<cycle-4 && distance-at>12 && wall.height>1.05 &&
+      (wall.dives || wall.roller>.55 && wall.bank+z>5);
+    const dt=elapsed/Math.min(1,tau/sea.omega.value/6);
+    const brace=dive ? smooth(dt,-2.8,-1.85)*(1-smooth(dt,1.35,2.7)) : 0;
+    return {...wall,yaw,travelYaw:0,distance:-at,track:0,
+      stance:Math.max(brace,effort),diveTime:dive ? dt : Infinity};
+  }
   function waitForSet(base,i,turn=0) {
     const clock=sea.clock.value, seed=i*2.4;
-    const motion=waitingMotion(base,i,clock);
+    const motion=base.trip ? shoreMotion(base,i,clock) : waitingMotion(base,i,clock);
     const {yaw,travelYaw,distance,track,height,breaking,stance,diveTime}=motion;
     const prone=turn ? lerp(1,stance,turn) : stance;
     anchor.set(base.x-distance*Math.sin(travelYaw),0,base.z-distance*Math.cos(travelYaw));
@@ -3605,7 +3676,7 @@ function makeRider(T,scene,sea,camera,contact) {
     if(t<=-30) return null;
     const {bases}=route;
     const pool=route.pool??=bases.flatMap((base,i)=>{
-      if(base.attempt || base.follow || base.z> -29 || base.z< -59) return [];
+      if(base.trip || base.attempt || base.follow || base.z> -29 || base.z< -59) return [];
       // An outside paddler may cross behind the peak, but must clear
       // the contenders' return corridor before approaching the face.
       const side=Math.sign(base.x||1);
@@ -5452,7 +5523,7 @@ function oceanScene(T, canvas) {
     if (altitude<-.83) {
       lineup.limit=0;
       lineup.bases.length=Math.min(1,lineup.bases.length);
-      if (lineup.bases.length) lineup.bases[0].chase=0;
+      if (lineup.bases.length) { lineup.bases[0].chase=0; delete lineup.bases[0].trip; }
     }
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? 0;

@@ -147,6 +147,20 @@ assert.equal(ridePath.clear(0,13),false); // centre afloat, shoreward edge too s
 survey.rocks.test=[{xy:[6,2],outline:[[7,2]]}];
 assert.equal(lineup(2).clear(0,29),false);
 survey.rocks.test=[];
+// Shore traffic occupies existing seats. Both trips reach the shallows
+// without sending another rider through the same corridor.
+const traffic=()=>placeLineup(spot,10,0,[],0,1,10,[15,10,16],.2,1,10);
+const lanes=traffic(), trips=lanes.bases.filter(b=>b.trip);
+assert.equal(trips.length,2);
+assert.ok(trips[0].x*trips[1].x<0);
+for(const b of trips) {
+  const end=-b.z-b.trip.distance;
+  assert.equal(lanes.clear(b.x,29),false);
+  near(3+.1*(end-29),.72,.1);
+}
+survey.rocks.test=[{xy:[trips[0].x,0],outline:[[trips[0].x+2,0]]}];
+assert.ok(!traffic().bases.some(b=>b.trip && b.x===trips[0].x));
+survey.rocks.test=[];
 // An aggregate camera band can spread the group without adding surfers.
 survey.waiting={test:{hours:[11,12],north_limit_m:120,groups:[
   {east_m:100,north_m:60,spread_m:[15,12],face_m:[.7,2],tide_m:[-.5,.5],share:null}
