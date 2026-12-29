@@ -1566,7 +1566,12 @@ function refineCliffs(vertices,indices,step,n,samples) {
       const seam=Math.sin(x*.61+z*.41+h*.09)*Math.cos(x*.15-z*.31)+.5*Math.sin(h*1.6-x*.32);
       const scale=Math.min(.95,grade*.84)*Math.min(1,Math.max(0,(h-1.5)/3));
       const span=Math.hypot(vertices[3*a]-vertices[3*b],vertices[3*a+2]-vertices[3*b+2]);
-      vertices.push(x,h+seam*scale*span*.18,z);
+      // A steep neighbour can border a level rim. The seam is bounded
+      // by 1.5, so cap the relief at one third of this edge's rise.
+      // Keep the original shape within reach of the 2.5 m dry limit.
+      let relief=.18*span;
+      if (Math.min(y(a),y(b))>=2.5+1.5*relief) relief=Math.min(relief,Math.abs(y(a)-y(b))/3);
+      vertices.push(x,h+seam*scale*relief,z);
     }
     return m;
   }
@@ -1654,6 +1659,7 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
 
   const vertex=(x,y,z,tint,u=0,v=0,clearance=2)=>{uv.push(u,v);col.push(...tint,clearance);return pos.push(x,y,z)/3-1};
   const local=(e,n)=>new T.Vector2(c*e-s*n,-29-s*e-c*n);
+  const walls=new Map();
   for (const [size,...v] of area.ways) {
     const ring=[];
     for(let j=0;j<v.length;j+=2) ring.push(local((v[j]-ox)*.1,(v[j+1]-oy)*.1));
@@ -1703,6 +1709,15 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
         vertex(p.x,roof,p.y,eave,span,0,roof-heights[j]);
         vertex(prev.x,roof,prev.y,eave,0,0,roof-last);
         ix.push(i,i+1,i+2,i,i+2,i+3);
+        // A shared boundary is a party wall. Keep the exposed strip
+        // above a lower neighbour solid even on sloping streets.
+        if(span) {
+          const from=v.at(2*j-2)+','+v.at(2*j-1), to=v[2*j]+','+v[2*j+1];
+          const key=from<to ? from+'/'+to : to+'/'+from;
+          const first=walls.get(key);
+          if(first===undefined) walls.set(key,i);
+          else for(const wall of [first,i]) uv[2*wall+2]=uv[2*wall+4]=0;
+        }
         prev=p;last=heights[j];
       }
       ctx.beginPath();
