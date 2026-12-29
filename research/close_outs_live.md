@@ -51,6 +51,10 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | 29 Dec, 12:50 | Amado (blind), both closed ones were main sets | 0.9 m, just after low | 2.1 | 10 | 2 | 4 | 4 | 41% |
 | 29 Dec, 12:52 | Praia da Rocha (blind) | 0.9 m, just after low | 1.1 | 6 | 3 | 1 | 2 | 28% |
 | 29 Dec, 12:55 | Luz (blind) | 0.9 m, just after low | 1.0 | 7 | 2 | 4 | 1 | 11% |
+| **29 Dec, 16:40-16:55** | **Arrifana, three stretches, 16 waves followed by eye** | 2.4 to 2.5 m, rising | 2.1 | 16 | 1 | 12 | 3 | 22% |
+| 29 Dec, 16:45 | Amado (blind) | 2.4 m, rising | 1.7 | 13 | 0 | 8 | 5 | 37% |
+| 29 Dec, 16:42 | Meia Praia (blind) | 2.4 m, rising | 0.9 | 11 | 1 | 4 | 6 | 9% |
+| 29 Dec, 16:40 | Mareta (blind), breaks close to the sand | 2.4 m, rising | 1.0 | 5 | 3 | 1 | 1 | 2% |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
 
@@ -61,3 +65,6 @@ The counter had read our 15% in the table of rules before counting. The next cou
 - South and middle of the bay fall in one long section. The ride is the left towards the north, 3 to 10 seconds, and often ends with 40 to 90 m dropping at once. 14 lefts, 1 right.
 - Looked at every 2 to 4 seconds, not without a gap: 9 of 29 stayed unclear, and three of the counted ones are borderline.
 - "Main set" here was judged by how far out a wave broke, one every 1.5 to 2.5 minutes. That is a wider meaning than in `engine/sets.py` (about 8 minutes), so it is not logged as `set_gap_min`.
+
+**Arrifana, 16:40 to 16:55:** 1 of 13 clear waves closed, 8% (1 to 33); we had said 22%. Rather too kind: three of seven main sets stayed unclear and two more probably closed while nobody looked. The reader saw the provider's number for the open sea by accident, so this one is not marked blind. 11 lefts, 1 right.
+**First day together, Arrifana:** 6 of 41 falling from high, 5 of 20 just after low, 1 of 13 rising to high. The order low, mid, high is the one the tide rule expects. One day, one swell: nothing is changed.
