@@ -2123,8 +2123,8 @@ function makeRider(T,scene,sea,camera,contact) {
       const encounter=sectionAt(lerp(x,peak,u),-lerp(z,start,u),elapsed+sec+2,(slot.start+n)*tau);
       if (sec>ride+.45+1.82*span && sec<end-2-1.28*span && encounter.dives) {
         dt=(t-sec)/span;
-        const window=Math.min(5,sec-ride-.45,end-2-sec);
-        const track=(1-smooth(Math.abs(t-sec),.7*span,window))*(1-smooth(Math.abs(phase-n*tau),1.8,Math.PI));
+        const window=dt<0 ? sec-ride-.45 : end-2-sec;
+        const track=(1-smooth(Math.abs(t-sec),(dt<0 ? 1.82 : 1.28)*span,window))*(1-smooth(Math.abs(phase-n*tau),1.8,Math.PI));
         correctDrift(track,encounter.height,encounter.breaking);
       }
     }
