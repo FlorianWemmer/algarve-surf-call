@@ -636,7 +636,8 @@ function beachMap(host, opts) {
     if (photoFor === id()) return;
     const mine = photoFor = id(), img = new Image();
     photo = null; img.decoding = "async";
-    img.onload = () => { if (!dead && photoFor === mine) { photo = img; draw(); } };
+    const show = () => { if (!dead && photoFor === mine) { photo = img; draw(); } };
+    img.onload = () => typeof whenCalm === 'function' ? whenCalm(show) : show();
     img.src = (S.base || "") + `land/${mine}.webp`;
   }
   function draw() {

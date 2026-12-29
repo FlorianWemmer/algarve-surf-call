@@ -738,12 +738,14 @@ function drawFoot() { $('foot').innerHTML = `<a href="#/log">Forecast from ${mad
 const sources = () => `<p class="soft from">${D.stale ? `<b>Not updated this time: ${esc(Object.keys(D.stale).join(', '))}.</b> ` : ''}${day()?.warnings == null ? 'Official sea warnings not loaded: <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a>. ' : ''}Waves and wind: Météo-France, DWD, ECMWF and NOAA via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), recalculated for each beach. Satellite view contains modified Copernicus Sentinel data 2025, and paddle-out lines and sandbanks modified Copernicus Sentinel data 2022–2026. Local land imagery cropped, resampled, masked, compressed and shaded from <a href="https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d">Ortofotos 2025</a>. Fonte: Direção-Geral do Território (DGT), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Beach terrain adapted from 2011 DGT and APA coastal LiDAR via IHPT and EMODnet (590_HR_Lidar_Sul and Algarve) and EMODnet DTM 2024, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Gaps include Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the EU and ESA. Not for navigation. Regional terrain via <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a>, produced using Copernicus data and information funded by the European Union (EU-DEM). Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>`;
 
 // ---------- 4. the 3D scene: behind the call on the start page and on every beach, or full screen ----------
-let updateOcean, sea;
+let updateOcean, sea, sceneOpen = false;
 function loadSea() {
   return sea ??= import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js')
-    .then(three => { updateOcean = oceanScene(three, $('ocean')); $('ocean').hidden = false; $('scene').classList.remove('wait'); drawScene(); })
+    .then(three => { updateOcean = oceanScene(three, $('ocean'), () => { sceneOpen = true; $('scene').classList.remove('wait'); drawScene(); }); $('ocean').hidden = false; drawScene(); })      // it fades in once its first picture is complete
     .catch(() => { sea = null; $('ocean').hidden = true; $('status').hidden = false; $('status').textContent = 'The 3D view can’t load right now. Everything else works.'; });      // the next beach tries again
 }
+// Slow work waits while the camera is on its way.
+const whenCalm = run => updateOcean?.flying?.() ? setTimeout(whenCalm, 150, run) : run();
 function placeScene(mode) {
   const box = $('scene');
   S.mode = mode;
@@ -752,8 +754,8 @@ function placeScene(mode) {
   $('ocean').tabIndex = mode === 'still' ? -1 : 0;
   if (mode === 'still' && THRIFTY && !updateOcean) mode = S.mode = null, box.hidden = true;      // saves data: the 3D view comes with a tap on fullscreen
   if (!mode) { if (box.parentNode !== document.body) document.body.append(box); return; }
-  box.className = mode + (updateOcean ? '' : ' wait');
-  if (!updateOcean) $('status').textContent = S.overview ? 'Loading the coast…' : 'Loading the beach…';
+  box.className = mode + (sceneOpen ? '' : ' wait');
+  if (!sceneOpen) $('status').textContent = S.overview ? 'Loading the coast…' : 'Loading the beach…';
   const home = mode === 'still' ? $('wave') : document.body;
   if (box.parentNode !== home) home.prepend(box);
   if (mode === 'still') S.overview = false;
@@ -870,7 +872,7 @@ function drawScene() {
   $('conditions').innerHTML = S.overview ? '' : stats([...now, ...(covered(h) ? [['Wind', units(h[1] + ' km/h')]] : [])]);
   if (!updateOcean) return;
   const missing = !S.overview && !covered(h), pending = !S.overview && !survey.beaches;
-  $('status').hidden = !(missing || pending);
+  $('status').hidden = !(missing || pending || !sceneOpen);
   if (missing || pending) $('status').textContent = missing ? 'No data for this hour' : 'Loading the beach…';
   $('play').hidden = S.overview || pending || missing;
   $('nextSet').hidden = $('play').hidden || !h[0];

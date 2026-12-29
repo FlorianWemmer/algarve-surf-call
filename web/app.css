@@ -6,7 +6,7 @@
    of the sun at the chosen hour (daylight() in app.js). They touch the page behind the cards and the shade on the wave, never words, cards or scores. */
 @property --warm{syntax:"<number>";inherits:true;initial-value:0}
 @property --sun{syntax:"<color>";inherits:true;initial-value:#f0a35e}
-html{transition:--warm .9s,--sun .9s}
+/* No transition here: every element inherits these, so each frame of it would restyle the whole page while the 3D view moves. */
 :root{color-scheme:light dark;
  --bg:light-dark(#f2f6f6,#0a181d);--air:9%;--shade:color-mix(in oklab,#06181f,#3a1c14 calc(var(--warm)*45%));--card:light-dark(#fff,#11242b);--raise:light-dark(#fff,#182f37);
  --ink:light-dark(#0b242d,#eaf3f4);--soft:light-dark(#48616b,#a9bfc7);--line:light-dark(#d9e3e5,#223a43);
@@ -517,7 +517,7 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #play::before{content:"";box-sizing:border-box;width:13px;height:15px;border-inline:4px solid currentColor}
 #play.paused::before{border:7px solid transparent;border-left:12px solid currentColor;border-right:0;transform:translateX(2px)}
 #status{position:absolute;top:44%;width:100%;text-align:center;text-shadow:0 2px 6px #001620;padding-inline:20px}
-#scene.still{position:absolute;inset:0;pointer-events:none;background:none}#scene.still #ocean{height:var(--frame);transition:opacity .6s}#scene.still.wait #ocean{opacity:0}
+#scene.still{position:absolute;inset:0;pointer-events:none;background:none}#ocean{transition:opacity .8s cubic-bezier(.4,0,.3,1)}#scene.wait #ocean{opacity:0}#scene.still #ocean{height:var(--frame)}
 #scene.still #sceneTop,#scene.still #closeScene,#scene.still #readout,#scene.still #mapCredit,#scene.still #markers,#scene.still #status{display:none}
 #scene.full{position:fixed;inset:0;z-index:20;height:100dvh}
 #scene.full::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#001420a6,transparent 24%,transparent 70%,#001420cc)}
