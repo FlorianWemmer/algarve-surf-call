@@ -1313,7 +1313,7 @@ function drawScene() {
   const full = S.mode === 'full', coast = full && S.overview, x = fit(s.id, S.hour), none = coast && (group() ? plan().kind === 'none' : !good().length);
   if (full) drawDays();
   // The name and the score of the hour. The map needs a title only when there is nothing to show.
-  $('placeLabel').innerHTML = coast ? none ? noBeach(d) : S.mapHour != null && !Object.values(coastMarks()).some(m => m.rank != null) ? `No good beach at ${p2(D.hours[S.mapHour])}:00` : '' : `<span>${esc(s.name)}</span>${x == null ? '' : score(x, x > 0 && perilous(s.id, S.hour) ? 'look' : d.conf === 'low' ? 'early' : '')}`;
+  $('placeLabel').innerHTML = coast ? none && S.mapHour == null ? noBeach(d) : S.mapHour != null && !Object.values(coastMarks()).some(m => m.rank != null) ? `No good beach at ${p2(D.hours[S.mapHour])}:00` : '' : `<span>${esc(s.name)}</span>${x == null ? '' : score(x, x > 0 && perilous(s.id, S.hour) ? 'look' : d.conf === 'low' ? 'early' : '')}`;
   $('scene').toggleAttribute('data-map', S.overview);
   $('allDay').hidden = !coast; $('allDay').setAttribute('aria-pressed', S.mapHour == null); $('line').hidden = false;
   $('toCoast').innerHTML = icon('map', 20) + `<span>${coast ? 'Whole coast' : 'Map'}</span>`; if (!coast) $('toCoast').hidden = false;      // on the map it comes when you have moved (ocean.js)
