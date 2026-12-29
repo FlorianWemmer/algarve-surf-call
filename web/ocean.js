@@ -1874,7 +1874,7 @@ function makeRider(T,scene,sea,camera,contact) {
     model.add(mesh);
     return mesh;
   }
-  const rounded = batch(new T.SphereGeometry(1,10,7),3*14+2*32+7*(maxWaiting-2));
+  const rounded = batch(new T.SphereGeometry(1,10,7),3*9+2*32+7*(maxWaiting-2));
   // Shared tapered section, from wrist to upper arm or ankle to calf.
   const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
   const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),8*(maxWaiting+1));
@@ -1966,7 +1966,44 @@ function makeRider(T,scene,sea,camera,contact) {
       }
     }
   }
+  // Mount hardware on the shared hull so waiting riders keep their fins
+  // and pad. Darken these vertices relative to each board's paint.
+  const colours = new Array(vertices.length).fill(1);
+  function trim(x,y,z) {
+    vertices.push(x,y,z);
+    colours.push(.045,.065,.085);
+  }
+  // Swept thruster fins: depth and chord endpoints in millimetres,
+  // approximating the 111 x 115 mm FCS Performer medium.
+  const foil=[[-9,-55,56],[0,-55,56],[22,-49,51],[46,-53,38],[70,-68,14],
+              [94,-81,-12],[108,-89,-37],[115,-81,-72]];
+  for (const side of [-1,0,1]) {
+    const root=vertices.length/3;
+    for (const [d,a,b] of foil) {
+      const i=vertices.length/3, x=side*(.127+.0001*d), y=(side ? -.014 : 0)-d*.001;
+      const z=side ? -.645 : -.8, w=(b-a)*.000055;
+      trim(x,y,z+b*.001);
+      trim(x+w,y,z+(a+b)*.0005);
+      trim(x,y,z+a*.001);
+      trim(x-w,y,z+(a+b)*.0005);
+      if (i>root) for (let j=0;j<4;j++) {
+        const u=i+j, v=i+(j+1)%4;
+        indices.push(u-4,u,v-4,u,v,v-4);
+      }
+    }
+    const tip=vertices.length/3-4;
+    indices.push(tip,tip+2,tip+1,tip,tip+3,tip+2);
+  }
+  // Traction pad with a raised tail stop, draped over the rocker.
+  const root=vertices.length/3;
+  for (const [z,w,y] of [[-.87,.12,.043],[-.85,.127,.071],[-.81,.141,.049],
+                          [-.58,.175,.042],[-.41,.162,.040],[-.39,.135,.034]]) {
+    const i=vertices.length/3;
+    for (const s of [-1,-.86,0,.86,1]) trim(w*s,Math.abs(s)===1 ? Math.min(.032,y-.010) : y-.004*s*s,z);
+    if(i>root) for(let k=i;k<i+4;k++) indices.push(k-5,k,k-4,k,k+1,k-4);
+  }
   const shape = new T.BufferGeometry();
+  shape.setAttribute('color',new T.Float32BufferAttribute(colours,3));
   shape.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
   shape.setIndex(indices);
   shape.computeVertexNormals();
@@ -1988,6 +2025,7 @@ function makeRider(T,scene,sea,camera,contact) {
     mesh.geometry.attributes.stance.setXYZW(mesh.count,anchor.x,anchor.z,angles.x,angles.y);
     // Pack the surface gloss with dive depth and pitch in the same instance buffer.
     mesh.geometry.attributes.duck.setXYZ(mesh.count,dive.x,dive.y,mesh===board ? 1 : color===skin ? .09 : .62);
+    bone.matrix.elements[13]+=anchor.y;
     mesh.setMatrixAt(mesh.count,bone.matrix);
     mesh.setColorAt(mesh.count++,color);
     bone.quaternion.identity();
@@ -2112,6 +2150,9 @@ function makeRider(T,scene,sea,camera,contact) {
     const hip=point(0,.185+.29*press+.08*kick,-.1-.13*prone+.11*press);
     const collar=point(sway*sit,.67-.31*prone+.31*press-.11*duck+sit*(lift-.485),
                        .06+.31*prone+.09*press+sit*(lean-.16));
+    // Lower body and board together. On flat water the 35 L hull
+    // displaces ~31 L prone and ~34 L seated, up from ~2 L unloaded.
+    anchor.y=-(.05+.012*sit)*(1-duck);
     part(point(0,.02,0),1+.05*build,1,1.05+.12*Math.sin(2*seed),boards[i%boards.length],board);
     const spine=collar.clone().sub(hip).normalize();
     const across=point(Math.cos(twist),0,-Math.sin(twist));
@@ -2269,17 +2310,11 @@ function makeRider(T,scene,sea,camera,contact) {
     const separation = smooth(flight,0,.68)*(1-recovery);
     const boardScale = easy ? 1.15 : 1;
     const tilt = separation*.31, shift = point(0,.031,-.22*separation);
+    // Use the same loaded trim before takeoff. A board planing,
+    // separated from its rider or already in a dive needs no offset.
+    anchor.y=-.061*(1-push)*(1-tuck)*(1-separation);
     bone.rotation.x = tilt;
     part(shift,boardScale,1,boardScale,lane>0 ? boards[1] : lane===-10 ? boards[3] : rail,board);
-    function hardware(x,y,z,w,h,l,color=suit) {
-      bone.rotation.x = tilt;
-      const p = point(x*boardScale,y,z*boardScale).applyQuaternion(bone.quaternion).add(shift);
-      part(p,w*boardScale,h,l*boardScale,color);
-    }
-    hardware(0,.036,-.63,.16,.013,.26);
-    hardware(0,.033,.1,.006,.002,.37);
-    hardware(0,-.051,-.8,.007,.072,.077);
-    for (const side of [-1,1]) hardware(.127*side,-.057,-.645,.007,.064,.07);
     falling = flight>0 && recovery<1;
     if (falling) {
       const arc=flight*(launch-4.905*flight);
@@ -2345,6 +2380,7 @@ function makeRider(T,scene,sea,camera,contact) {
       part(hand,.041,.083,.027,skin);
     }
     falling = false;
+    anchor.y=0;
     // The fall crosses its launch height at 2v/g. Spread the water
     // entry along the body instead of ejecting a ring on one frame.
     const splash=flight-contactTime;
