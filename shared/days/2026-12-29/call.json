@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T08:59",
- "data": "2026-12-29T08:59",
+ "made": "2026-12-29T09:07",
+ "data": "2026-12-29T09:07",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -80,9 +80,9 @@
    ],
    [
     "luz-beach",
-    8,
+    9,
     11,
-    5.7,
+    5.9,
     0.72,
     "Knee to waist, clean, light NE offshore. Mid tide, dropping. Too windy after 11:00."
    ]
@@ -102,11 +102,11 @@
     14,
     5.1,
     1.13,
-    "Chest high, clean, light E offshore. Gentle, lip mostly soft. Low tide around 12:00. Too full before 09:00."
+    "Chest high, clean, light E offshore. Gentle, lip mostly soft. Low tide around 12:00."
    ],
    [
     "beliche",
-    8,
+    9,
     11,
     4.5,
     1.14,
@@ -120,7 +120,15 @@
     14,
     8.2,
     2.36,
-    "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00. Too full before 09:00."
+    "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00."
+   ],
+   [
+    "bordeira",
+    9,
+    11,
+    8.2,
+    2.59,
+    "Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 11:00."
    ],
    [
     "carrapateira-left",
@@ -128,23 +136,15 @@
     14,
     8.2,
     2.82,
-    "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Low tide around 12:00. Too full before 09:00."
-   ],
-   [
-    "bordeira",
-    8,
-    11,
-    7.9,
-    2.59,
-    "Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 11:00."
+    "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Low tide around 12:00."
    ]
   ]
  },
  "together": {
   "area": "Sagres",
-  "from": 8,
-  "to": 11,
-  "until": "11:00",
+  "from": 9,
+  "to": 12,
+  "until": "12:00",
   "who": {
    "beginner": "mareta",
    "advanced": "beliche",
