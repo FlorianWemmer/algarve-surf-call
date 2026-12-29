@@ -903,8 +903,12 @@ void main(){
     vec2 uvR=rider.xy/max(.05,rider.w);
     float presence=shoreWeight*smoothstep(.01,.09,ray.y)*(1.-smoothstep(.87,1.,max(abs(uvR.x),abs(uvR.y))));
     vec4 figure=texture2D(riderView,uvR*.5+.5,-1.);
+    // A wave behind the surfer cannot reflect their silhouette.
+    // Undo coverage and depth encoding together before the comparison.
+    float depth=32.*figure.b/max(.001,figure.a-figure.b);
+    presence*=smoothstep(-.3,.5,depth-start.w);
     visibility*=1.-presence*figure.a;
-    bounce=bounce*(1.-presence*figure.a)+presence*figure.rgb;
+    bounce=bounce*(1.-presence*figure.a)+presence*figure.rgg;
   }
   // Grazing sunlight contributes little diffuse irradiance on water.
   // Keep specular glints occluded independently of this contrast.
@@ -1894,7 +1898,11 @@ function makeRider(T,scene,sea,camera,contact) {
         float glint=pow(max(0.,dot(reflect(-v,n),sunDir)),mix(10.,86.,gloss));
         c+=vec3(.65,.83,1.)*gloss*(.065*sky*sky+.19*edge);
         c+=vec3(1.,.94,.81)*lit*(.08+.64*gloss)*glint;
-        gl_FragColor=vec4(cameraPosition.y<0. ? c : c*sceneTint,1.);
+        if(cameraPosition.y<0.) {
+          // Keep red and the luminance-weighted green/blue average. Store
+          // mirror depth d/(d+32 m) in blue so it filters with coverage.
+          gl_FragColor=vec4(c.r,mix(c.g,c.b,.17),1./(1.+32.*gl_FragCoord.w),1.);
+        } else gl_FragColor=vec4(c*sceneTint,1.);
       }`
   });
   const model = new T.Group();
