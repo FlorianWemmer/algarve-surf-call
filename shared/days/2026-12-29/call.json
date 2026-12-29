@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T08:36",
- "data": "2026-12-29T08:36",
+ "made": "2026-12-29T08:41",
+ "data": "2026-12-29T08:37",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -93,7 +93,7 @@
     9,
     11,
     7.7,
-    1.7,
+    1.69,
     "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too low after 11:00."
    ],
    [
@@ -109,7 +109,7 @@
     8,
     11,
     4.5,
-    1.15,
+    1.14,
     "Chest high, clean, light E offshore. Solid, lip mostly soft, long walls. Mid tide, dropping. Too low after 11:00."
    ]
   ],
@@ -127,7 +127,7 @@
     9,
     14,
     8.2,
-    2.83,
+    2.82,
     "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Low tide around 12:00. Too full before 09:00."
    ],
    [
@@ -135,7 +135,7 @@
     8,
     11,
     7.9,
-    2.6,
+    2.59,
     "Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 11:00."
    ]
   ]
