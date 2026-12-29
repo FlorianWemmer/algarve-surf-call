@@ -3505,9 +3505,9 @@ function makeRider(T,scene,sea,camera,contact) {
       foot.y+=(side<0 ? .075 : .11)*sweep;
       if (side===1) foot.lerp(tailFoot(shift.y,.041,boardScale),grip);
       else foot.add(point(-.05*kick,.54*kick,.22*kick));
-      // Keep the knees drawn until the body has rolled upright underwater.
-      if (falling) foot.lerp(point(.14*side,.1,-.47+.08*side),
-        smooth(flight,.70,1.12)*(1-smooth(flight,1.55,2)));
+      // Unweight the rear foot first. Let the legs trail before entry.
+      if (falling) foot.lerp(point(.14*side,.1+.1*(1-impact),-.47+.08*side),
+        smooth(flight,side<0 ? .06 : .14,contactTime+.05)*(1-smooth(flight,1.55,2)));
       const bend = Math.PI/2+(side<0 ? 1.84 : -4.03)*step-side*1.78*smooth(t,0,.3)*(drop-step);
       const bendY=Math.SQRT1_2*Math.sin(bend);
       const knee = joint(socket,foot,point(Math.cos(bend),bendY,-bendY),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
@@ -3530,6 +3530,13 @@ function makeRider(T,scene,sea,camera,contact) {
       const swing=.08*load*steer*(1-releaseRail);
       hand.lerp(shoulder.clone().add(point(.32*side-.12*load-.055*pressure,
         -.22+.08*side-(side>0 ? .26 : .05)*squat+side*swing,.39*side+.07*squat)),reach);
+      // Fold the lead arm first, then bring both hands beside the head.
+      const brace=falling ? smooth(flight,side>0 ? .025 : .1,contactTime*(side>0 ? .76 : 1.04))*
+        (1-smooth(flight,.75,1.18)) : 0;
+      if (brace) {
+        hand.lerp(head.clone().add(point(.16*side,.085,.07*side)),brace);
+        hand.x+=.65*side*brace*(1-brace);
+      }
       const elbow = joint(shoulder,hand,point(0,.7-1.65*stand,-.44),.33,point(side,0,0));
       limb(shoulder,elbow,.057);
       limb(elbow,hand,.044);
@@ -3542,7 +3549,7 @@ function makeRider(T,scene,sea,camera,contact) {
     // The fall crosses its launch height at 2v/g. Spread the water
     // entry along the body instead of ejecting a ring on one frame.
     const splash=flight-contactTime;
-    if (splash>0 && splash<.89 && wakeCount<2) {
+    if (splash>-.06 && splash<.92) {
       // Negative age reuses the trail slot after the rider leaves the board.
       const side=rightHand ? 1.12 : -1.12, c=Math.cos(angles.x), s=Math.sin(angles.x);
       // Project the offset in the displaced bow-to-tail frame. On a
@@ -3550,10 +3557,16 @@ function makeRider(T,scene,sea,camera,contact) {
       const {x,z}=anchor;
       const dx=1.5*s, dz=surfaceZ(x+.75*s,z+.75*c)-surfaceZ(x-.75*s,z-.75*c);
       const length=Math.max(.01,Math.hypot(dx,dz));
-      sea.wakes.value[wakeCount++].set(x+(side*dz+1.45*dx)/length,
-        surfaceZ(x,z)+(1.45*dz-side*dx)/length,angles.x,-splash);
-    }
-    if (splash>-.06 && splash<.92) {
+      const impactX=x+(side*dz+1.45*dx)/length, offshore=(1.45*dz-side*dx)/length;
+      const impactZ=surfaceZ(x,z)+offshore;
+      if (splash>0 && splash<.89 && wakeCount<2)
+        sea.wakes.value[wakeCount++].set(impactX,impactZ,angles.x,-splash);
+      // Launch from the water under the impact, not the board's tilted
+      // plane. Undo the bank bend, then correct for local orbital travel.
+      anchor.x=impactX;
+      anchor.z=z+offshore+riderZ(sea,x,z)-riderZ(sea,impactX,z);
+      anchor.z+=impactZ-surfaceZ(impactX,anchor.z);
+      angles.y=0;
       for (let i=0;i<32;i++) {
         const u=(.5+.75487766*i)%1, v=(.25+.56984029*i)%1;
         const t=splash+.06-.19*u, verticalSpeed=launch*(.37+.72*v);
@@ -3565,7 +3578,7 @@ function makeRider(T,scene,sea,camera,contact) {
         const size=(.007+.012*(1-v))*smooth(t,0,.045)*smooth(y,0,.09);
         if (size<.001) continue;
         bone.quaternion.setFromUnitVectors(vertical,point(dx,verticalSpeed-9.81*t,dz).normalize());
-        part(point(-1.23+.22*u+t*dx,y,1.8-.67*u+t*dz),size,size*(1.+Math.abs(verticalSpeed-9.81*t)),size,foam);
+        part(point(-.11+.22*u+t*dx,y,.35-.67*u+t*dz),size,size*(1.+Math.abs(verticalSpeed-9.81*t)),size,foam);
       }
     }
     rightHand=false;
