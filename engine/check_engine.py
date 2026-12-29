@@ -7,7 +7,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
-import backtest, beachmap, build, currents, fetch, journal, learn, model, paddle, recommend, session, sets, sizes, terrain, tide, trip, two_sizes
+import backtest, beachmap, build, currents, fetch, gate, journal, learn, model, paddle, recommend, session, sets, sizes, terrain, tide, trip, two_sizes
 
 SPOTS = model.load_spots()
 VIEWS = json.loads((model.ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
@@ -536,8 +536,55 @@ def trial():
                   and saved["faces"] == {"beliche": [1]})
 
 
+def gates():
+    """Plan B with a gate (engine/gate.py, on trial with SURF_GATE=1): the limits sit where the score crosses 3, plan B is another beach, and off it changes nothing."""
+    S = {s["id"]: s for s in SPOTS}
+    s, lv = S["arrifana"], "advanced"
+    hour = lambda h: {"face": 1.5, "period": 12, "wind": 4, "gust": 7, "wdir": 90, "tide": .5, "trend": 1, "current": None, "ws": model.wind_score(4, 7, 90, s)[0], "h": h}
+    hours = [hour(h) for h in range(8, 14)]
+    score = lambda **k: model.session(s, lv, hours, 1, 4, **k)
+    lim = gate.limits(s, lv, hours, 1, 4)
+    up, down = math.exp(gate.STEP), math.exp(-gate.STEP)
+    check("the size limits of the gate bracket the score-3 crossing", score() >= 3 and score(size=lim["small"] / 1.5) >= 3 > score(size=lim["small"] / 1.5 * down)
+          and score(size=lim["big"] / 1.5) >= 3 > score(size=lim["big"] / 1.5 * up), lim)
+    check("the surface limit brackets it too, from the beach's onshore side", score(surface=lim["calm"] + gate.CALM) >= 3 > score(surface=lim["calm"])
+          and lim["surface"] == gate.surface(lim["calm"]) and lim["wind"] and model.wind_score(lim["wind"] - 1, (lim["wind"] - 1) * 7 / 4, min(range(8), key=lambda k: s["wind8"][k]) * 45, s)[0] > lim["calm"], lim)
+    check("and so does the share of close-outs", score(closing=lim["closing"]) < 3 <= score(closing=lim["closing"] - gate.CLOSING), lim)
+    names = {k: v["name"] for k, v in S.items()}
+    b = {"spot": "amado", "from": 12, "to": 15, "score": 5.5, "drive": 29}
+    said = gate.lines("arrifana", 4.2, "15:00", names, lim, b)
+    check("a pick under 5 is marginal, the check names plan B and its limits", said[0].startswith("Marginal") and "switch to Amado if sets are under" in said[1]
+          and said[2] == "Plan B: Amado 12:00 to 15:00, 5.5/10, 29 min from Arrifana." and not gate.lines("arrifana", 5.0, "", names, lim, b)[0].startswith("Marginal"), said)
+    row = {"fit": {lv: 6.0}, "gone": [], "storm": 0, "face": 1.5}
+    rows = {id: [(h, row) for h in range(9, 17)] for id in ("arrifana", "amado", "bordeira")}
+    first = build.window(rows["arrifana"], lv)
+    other = build.plan_b([S[id] for id in rows], rows, lv, s, first, dict.fromkeys(rows, 0))
+    check("plan B is another beach, after the drive", other and other["spot"] != "arrifana" and other["from"] >= first["from"] + 1, other)
+    got = subprocess.run([sys.executable, "-c", "import gate; print(gate.ON)"], capture_output=True, text=True, cwd=model.ROOT / "engine", env={k: v for k, v in os.environ.items() if k != "SURF_GATE"})
+    check("the gate is off by default", got.stdout.strip() == "False", got.stdout + got.stderr)
+    if not (model.ROOT / "data/raw/latest.json").exists():
+        return
+    import contextlib, io
+    now = datetime.fromisoformat(json.loads((model.ROOT / "data/raw/latest.json").read_text(encoding="utf-8"))["fetched"][:13] + ":00")
+    run = {}
+    for on in (False, True):
+        with patch.object(gate, "ON", on):
+            data = build.main(now=now, write=False)
+            data.pop("base", None)
+            text = io.StringIO()
+            with contextlib.redirect_stdout(text):
+                build.show(data)
+            run[on] = data, text.getvalue().splitlines()
+    strip = lambda x: {k: strip(v) for k, v in x.items() if k != "gate"} if isinstance(x, dict) else [strip(v) for v in x] if isinstance(x, list) else x
+    picks = [D["picks"][lv_] for D in run[True][0]["days"] for lv_ in model.LEVELS]
+    check("off, nothing of the gate is in the data or the call; on, it only adds", "gate" not in json.dumps(run[False][0]) and strip(run[True][0]) == run[False][0]
+          and [x for x in run[True][1] if x not in run[False][1]] and all(x in run[True][1] for x in run[False][1]))
+    check("every gated pick has plan B elsewhere or says there is none", any(p.get("gate") for p in picks) and all(
+        (p["plan_b"]["spot"] != p["spots"][0] and p["gate"]["lines"][-1].startswith("Plan B: ")) if p["plan_b"] else p["gate"]["lines"][-1].startswith("No plan B") for p in picks if p.get("gate")))
+
+
 if __name__ == "__main__":
-    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, beach_maps, small_groups, live, close_outs, ranges, unchanged):
+    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, beach_maps, small_groups, live, close_outs, ranges, gates, unchanged):
         part()
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))

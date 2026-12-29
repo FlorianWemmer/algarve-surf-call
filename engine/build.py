@@ -3,7 +3,7 @@ import functools, gzip, json, math, re, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import beachmap, character, crowd, currents, journal, learn, model, paddle, recommend, session, sets, share, sizes, terrain, tide, trip, two_sizes
+import beachmap, character, crowd, currents, gate, journal, learn, model, paddle, recommend, session, sets, share, sizes, terrain, tide, trip, two_sizes
 from basemap import project
 from geometry import xy
 
@@ -96,7 +96,7 @@ def words(spot, w, rows, level):
     lee = sum(x["lee"] for x in r) * 2 > len(r)
     per = sum(x["period"] for x in r) / len(r)
     came = compass(math.degrees(math.atan2(sum(math.sin(math.radians(x["wdir"])) for x in r), sum(math.cos(math.radians(x["wdir"])) for x in r))) % 360)
-    face = "clean" if ws > .85 else "mostly clean" if ws > .7 else "bumpy" if ws > .45 else "messy" if ws > .2 else "blown out"
+    face = gate.surface(ws)
     force = "hardly any" if wind < 6 else "light" if wind < 14 else "moderate" if wind < 24 else "strong"
     air = "hardly any wind" if wind < 6 else f"sheltered from the {came} wind" if lee else f"{force} {came} {sector if sector != 'cross' else 'cross-wind'}"
     size = body(w["face"])
@@ -401,6 +401,8 @@ def main(now=None, keep=False, raw=None, write=True):
                     pl["lines"] = session.lines(q["name"], x["from"], pl["until"], x["score"], x["face"], [st.mean(r_[k] for _, r_ in x["rows"]) for k in ("lo", "hi")], best[lv][c[2]][4],
                                                 pl, (crowd.WORDS[max(p[3] for p in c_)], round(sum(p[0] for p in c_) / len(c_))) if c_ else None, picks[lv]["odds"][c[2]], size_, other)
                     picks[lv]["plan"][c[2]] = pl
+                if gate.ON and 0 <= (d - now.date()).days < gate.DAYS:   # on trial: what to check from the sand, and where to go when it fails (engine/gate.py)
+                    picks[lv]["gate"] = gate.pick(top, lv, out["hours"][top["id"]], zero + w["from"], zero + w["to"], w["score"], b, b and b["until"], {k: v["name"] for k, v in by_id.items()}, **known(top, lv))
             am, pm = half(spots, rows, lv, cost, 0, 13), half(spots, rows, lv, cost, 12, 24)
             if am and pm and am[0][0] == pm[0][0] and len(pm if am[0][3] >= pm[0][3] else am) > 1:
                 weaker = pm if am[0][3] >= pm[0][3] else am             # same spot wins twice: offer something else for the other half
@@ -615,6 +617,8 @@ def show(data, day=None):
             print(f"\n{lv.upper():9} {p['lines'][0]}")
         for n, s in enumerate(p["spots"]):
             print(f"\n{lv.upper() if n == 0 else '   or':9} " + "\n          ".join(p["plan"][s]["lines"]))
+            if n == 0 and p.get("gate"):
+                print("          " + "\n          ".join(p["gate"]["lines"]))
             for more in paddle_notes(D, data["hours"], lv, s):
                 if more:
                     print(f"          {more}")

@@ -429,17 +429,18 @@ _z = NormalDist().inv_cdf
 DRAWS = [[_z((i + .5) / 100)] + [_z((i + .5) * a % 1) for a in (.8192, .6711, .5497)] for i in range(100)]      # evenly spread, the same for every beach and every run
 
 
-def session(spot, level, hours, a, b, size=1.0, wind=0.0, late=0.0, turn=0.0, bias=0.0, hold=1.0):
-    """Mean score of the hours a to b (indices), had the size been that many times bigger and the wind stronger, later or turned."""
+def session(spot, level, hours, a, b, size=1.0, wind=0.0, late=0.0, turn=0.0, bias=0.0, hold=1.0, closing=None, surface=None):
+    """Mean score of the hours a to b (indices), had the size been that many times bigger and the wind stronger, later or turned.
+    closing, surface: this share of close-outs or this wind score in every hour instead of the forecast one (engine/gate.py)."""
     tot = 0.0
     for i in range(a, b):
         r = hours[i]
         x = max(0.0, min(len(hours) - 1.001, i - late))
         p, q, f = hours[int(x)], hours[int(x) + 1], x % 1
         speed, gust = (max(0.0, p[k] * (1 - f) + q[k] * f + wind * w) for k, w in (("wind", 1), ("gust", 1.3)))
-        ws = wind_score(speed, max(speed, gust), (p["wdir"] + angdiff(q["wdir"], p["wdir"]) * f + turn) % 360, spot)[0]
+        ws = wind_score(speed, max(speed, gust), (p["wdir"] + angdiff(q["wdir"], p["wdir"]) * f + turn) % 360, spot)[0] if surface is None else surface
         face = r["face"] * size
-        tot += pulled(level, fit(spot, level, face, r["period"], ws, r["tide"], bias, r["trend"] > 0, shape(spot, {"face": face, "tide": r["tide"]}, hold)), r.get("current"))
+        tot += pulled(level, fit(spot, level, face, r["period"], ws, r["tide"], bias, r["trend"] > 0, shape(spot, {"face": face, "tide": r["tide"]}, hold) if closing is None else closing), r.get("current"))
     return tot / (b - a)
 
 
