@@ -59,9 +59,9 @@ window.sampleFoam=async ({key,cell,angle,rhythm,tide,along,points})=>{
   const gl=renderer.getContext(), width=gl.drawingBufferWidth, height=gl.drawingBufferHeight;
   const half=310*width/height;
   const cam=new T.OrthographicCamera(-half,half,310,-310,1,1600);
-  cam.position.set(0,700,coast.position.z-29);
+  cam.position.set(coast.position.x,700,coast.position.z-29);
   cam.up.set(0,0,-1);
-  cam.lookAt(0,0,coast.position.z-29);
+  cam.lookAt(coast.position.x,0,coast.position.z-29);
   const pixels=new Uint8Array(4*width*height), frames=[];
   sky.visible=false;
   for(let f=0;f<31;f++){

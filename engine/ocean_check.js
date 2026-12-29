@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
+const {shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
+  '\n;({shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
 
 // Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
@@ -85,6 +85,12 @@ near(profileAt(tex,500,400,1),1);
 survey.n=81;
 survey.cell_m=20;
 survey.beaches={test:Array.from({length:81*81},(_,i)=>-20*(Math.floor(i/81)-39))};
+// Recentring the riding section preserves the regional marker.
+const pin={id:'beliche',facing:210};
+const mainBay=breakFrame(pin);
+near(mainBay.shiftE,60*Math.sqrt(3));
+near(mainBay.shiftN,-60);
+assert.equal(pin.lateral,undefined);
 const spot={id:'test',facing:0};
 for (const tide of [-1.5,0,.5]) {
   const bank=offshoreDistance(spot,tide,.78);
