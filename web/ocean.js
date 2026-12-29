@@ -1539,6 +1539,12 @@ void main(){
   gl_FragColor=vec4(air(c,world,1.),alpha);
 }`;
 
+// Where a control lies on the canvas, which can be docked anywhere on the page. A control that is not shown is no obstacle.
+function onScene(id, absent) {
+  const frame=$('scene').getBoundingClientRect(), el=id==='sceneTop' ? $(id).firstElementChild : $(id), r=el.getBoundingClientRect();
+  if (!r.width || !r.height) return absent;
+  return {left:r.left-frame.left,right:r.right-frame.left,top:r.top-frame.top,bottom:r.bottom-frame.top};
+}
 // 20 m coastal survey, south to north, decimetres above mean sea level.
 const survey = /*GRID*/null;
 // Sample the same two triangles used by the ground mesh.
@@ -4857,11 +4863,11 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     },
     draw(w,h,range) {
       const placed=[];
-      const title=$('sceneTop').firstElementChild.getBoundingClientRect();
-      const date=$('dateMenu').getBoundingClientRect(), credit=$('mapCredit').getBoundingClientRect();
-      const bottom=$('readout').getBoundingClientRect().top-15;
-      const lead=day().picks[S.level].spots[0];
-      const backup=day().picks[S.level].plan_b?.spot;
+      const corner={left:w,right:w,top:0,bottom:0};
+      const title=onScene('sceneTop',{left:-99,right:-99,top:0,bottom:0});
+      const date=onScene('dateMenu',corner), credit=onScene('mapCredit',corner);
+      const bottom=onScene('readout',{top:h}).top-15;
+      const [lead,backup]=picked();
       const daylight=day().light.includes(D.hours[S.hour]);
       const score=m=>daylight && m.spot.levels.includes(S.level) ? fit(m.spot.id) : null;
       const rank=m=>m.spot.id===lead ? 100 : m.spot.id===backup ? 99 : score(m)??-1;
@@ -4872,7 +4878,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         el.hidden=point.z < -1 || point.z > 1 || x<8 || x>w-8 || y<15 || y>bottom || (x<title.right+24 && y<title.bottom+15) || (x>Math.min(date.left,credit.left)-24 && y<credit.bottom+15);
         if (el.hidden) continue;
         const row=at(m.spot.id);
-        const summary=covered(row) && row[5]>0 ? metres(row[0])+' · '+row[5]+' s' : '';
+        const summary=markNote(m.spot.id);
         const preferred=x>w*.60 ? -1 : 1;
         // Prefer a two-line label. Fall back to a name, then a pin,
         // without hiding a higher-ranked beach or covering the controls.
@@ -4883,10 +4889,10 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           return !placed.some(p=>Math.abs(p.y-y)<p.half+half && r>p.l && l<p.r);
         };
         let side=0, detail=false;
-        const nameWidth=28+7*m.spot.name.length;
+        const nameWidth=42+7.5*m.spot.name.length;
         for(const wide of [true,false]) {
           if(wide && (!summary || w<600 && range>24000 && m.spot.id!==lead)) continue;
-          const length=wide ? Math.max(nameWidth,96) : nameWidth;
+          const length=wide ? Math.max(nameWidth,46+7*summary.length) : nameWidth;
           const half=wide ? 23 : 15;
           for (const dir of [preferred,-preferred]) {
             const l=dir<0 ? x-length : x-12, r=dir<0 ? x+12 : x+length;
@@ -4908,8 +4914,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         el.style.left=x+'px';
         el.style.top=y+'px';
         const value=score(m), band=tier(value);
-        el.dataset.fit=value==null ? 'unknown' : band>=3 ? 'good' : band===2 ? 'fair' : 'low';
-        el.dataset.score=value==null ? '' : Math.round(value);
+        el.dataset.fit=value==null ? 'unknown' : band===4 ? 'top' : band===3 ? 'good' : band===2 ? 'fair' : 'low';
+        el.dataset.score=value==null ? '–' : value.toFixed(1);
         const rating=value==null ? 'No rating' : value+'/10 fit';
         el.title=m.spot.name+' · '+rating;
         el.setAttribute('aria-label',el.title+' · '+(summary || metres(row[0])));
@@ -5322,8 +5328,8 @@ function oceanScene(T, canvas) {
   const aerial = () => {
     const h=Math.max(1,canvas.clientHeight),w=canvas.clientWidth;
     const pitch=h>w*1.5 ? 1.53 : 1.30;
-    const title=$('sceneTop').firstElementChild.getBoundingClientRect();
-    const controls=$('readout').getBoundingClientRect(), credit=$('mapCredit').getBoundingClientRect();
+    const title=onScene('sceneTop',{right:-10,bottom:0});
+    const controls=onScene('readout',{left:16,right:w-16,top:h}), credit=onScene('mapCredit',{bottom:0});
     const xs=overview.locations.map(m=>m.x),zs=overview.locations.map(m=>m.z);
     const west=Math.min(...xs),east=Math.max(...xs),north=Math.min(...zs),south=Math.max(...zs);
     // Project the clear rectangle back onto the ground at unit camera range.

@@ -3,7 +3,7 @@ import functools, gzip, json, math, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import character, crowd, currents, journal, learn, model, paddle, recommend, session, sets, share, sizes, terrain, tide, trip, two_sizes
+import beachmap, character, crowd, currents, journal, learn, model, paddle, recommend, session, sets, share, sizes, terrain, tide, trip, two_sizes
 from basemap import project
 from geometry import xy
 
@@ -310,6 +310,14 @@ def main(now=None, keep=False, raw=None, write=True):
             x["beginner"] = {"text": "", "stay": None}
         return x and {"h": h, "ok": x["ok"], "sure": x["confidence"], "text": x["text"], "current": r["current"]["say"], "beginner": x["beginner"]["text"], "stay": x["beginner"]["stay"],
                       **({k: x[k] for k in ("line", "exit", "exit_text", "why", "warn", "levels", "type", "seen_on", "metres")} if x["ok"] else {})}
+    # The same for every hour of light, for the map of a beach: what repeats is kept once in `phrases`, a cell is [its number, how sure, line, exit, metres, place to stand, number of the current's sentence]
+    phrases = {}
+    once = lambda x: phrases.setdefault(json.dumps(x, ensure_ascii=False, separators=(",", ":")), len(phrases))
+    def ways(s, key, h):
+        x = way_out(s, key, "expert", (h, h + 1))
+        if not x:
+            return None
+        return [once({k: x[k] for k in ("ok", "text", "beginner", "exit_text", "why", "warn", "levels", "type", "seen_on") if k in x}), x["sure"], x.get("line"), x.get("exit"), x.get("metres"), x["stay"], once(x["current"])]
     dates = sorted({t[:10] for t in times})
     first, last = date.fromisoformat(dates[1]), date.fromisoformat(dates[-1])         # the first day is only run-up
     fitted = recommend.Recommend({"people": recommend.constants(spots, corr, unseen, DRIVE_COST, MIN_SCORE), "spots": spots, "hours": HOURS, "levels": trip.levels(), "built": now.isoformat(timespec="minutes")})
@@ -394,6 +402,7 @@ def main(now=None, keep=False, raw=None, write=True):
             "feel": {s["id"]: [feel(s, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             "paddle": {lv: {id: way_out(by_id[id], key, lv, w) for id, w in windows.items() if id in paddle.data()}
                        for lv, windows in best.items()} if 0 <= (d - now.date()).days < 4 else None,
+            "ways": {s["id"]: [ways(s, key, h) if h in light else None for h in HOURS] for s in spots if s["id"] in paddle.data()} if 0 <= (d - now.date()).days < 4 else None,
             "rhythm": {s["id"]: [rhythm(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             **({"range": {s["id"]: [None if "wave" in x["gone"] else [round(x["lo"], 1), round(x["hi"], 1)] for x in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots}} if sizes.ON else {}),      # 8 days in 10 the main sets lie between these
             "sizeChange": {id: round(100 * (factor - 1)) for id, factor in model.size_factors(corr, key).items()},
@@ -437,12 +446,14 @@ def main(now=None, keep=False, raw=None, write=True):
     data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "fetched": raw["fetched"], "at_beach": model.AT_BEACH, "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
             "score": corr["score"], "notes": journal.texts("note"), "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}
     data["people"] = fitted.P
+    data["phrases"] = [json.loads(x) for x in phrases]
     if not write:
         return data
     data["calls"] = {d: {"made": c["made"], "kind": c["kind"]} for d, c in journal.record(data, corr, now).items()}
     (ROOT / "data/today.json").write_text(json.dumps({k: v for k, v in data.items() if k != "base"}, separators=(",", ":")), encoding="utf-8")
     template = (ROOT / "web/template.html").read_text(encoding="utf-8")
-    template = template.replace("/*OCEAN*/", (ROOT / "web/ocean.js").read_text(encoding="utf-8")).replace("/*RECOMMEND*/", (ROOT / "engine/recommend.js").read_text(encoding="utf-8"))
+    for mark, file in (("CSS", "web/app.css"), ("ICONS", "web/icons.js"), ("FACTS", "web/facts.js"), ("BEACHMAP", "web/beachmap.js"), ("RECOMMEND", "engine/recommend.js"), ("APP", "web/app.js"), ("OCEAN", "web/ocean.js")):
+        template = template.replace(f"/*{mark}*/", (ROOT / file).read_text(encoding="utf-8"))
     # Keep the surveyed ground on the page only, out of journals and forecasts.
     with gzip.open(ROOT / "data/geo/terrain_heights.json.gz", "rt", encoding="utf-8") as file:
         survey = json.load(file)
@@ -497,13 +508,13 @@ def main(now=None, keep=False, raw=None, write=True):
             sky[spot["id"]] = [codes[i] if codes else None for i in at]
         # The last half-cycle of hourly tide samples sets an illustrative damp-sand limit.
         recent_high = [round(max(z[max(0,i-6):i+1]), 2) for i in at]
-        scene = dict(day, incidence=angles, solar=solar, sky=sky, recentHigh=recent_high)
+        scene = dict({k: v for k, v in day.items() if k != "paddle"}, incidence=angles, solar=solar, sky=sky, recentHigh=recent_high)
         # The detailed wait forecast covers seven days. Other scenes still
         # need the wait range, group size and smaller waves for playback.
         if day["rhythm"] is None:
             scene["setTiming"] = {s["id"]: [rhythm(out["hours"][s["id"]][i], scene=True) for i in at] for s in spots}
         scene_days.append(scene)
-    page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(dict(data, days=scene_days), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
+    page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(dict(data, days=scene_days, maps=beachmap.load()), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     (ROOT / "web/index.html").write_text(page, encoding="utf-8")
     return data
 

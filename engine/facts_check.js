@@ -1,0 +1,128 @@
+// The words of web/facts.js over every beach, day, hour and kind of surfer:  node engine/facts_check.js [data file, default data/today.json]
+const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), read = f => fs.readFileSync(path.join(root, f), "utf8");
+const surfFacts = require("../web/facts.js"), recommend = require("./recommend.js");
+const D = JSON.parse(fs.readFileSync(process.argv[2] || path.join(root, "data/today.json"), "utf8")), untouched = JSON.stringify(D);
+const PEOPLE = [null, {level: "beginner"}, {level: "beginner", stance: "goofy", board: "fish", paddle: "strong"}, {level: "advanced"}, {level: "advanced", stance: "goofy", board: "fish", paddle: "building"},
+  {level: "advanced", stance: "regular", board: "longboard", paddle: "strong"}, {level: "advanced", stance: "regular", board: "foam", paddle: "normal"}, {level: "expert"}, {level: "expert", stance: "goofy", board: "shortboard", paddle: "building"}];
+const KEYS = ["size", "sets", "direction", "shape", "power", "wind", "tide", "current", "crowd", "paddle", "waves"], TONES = ["good", "ok", "care", "danger", null], ROW = {beginner: 6, advanced: 7, expert: 8};
+const wrong = {}, long = {};
+let texts = 0;
+const fail = (what, where, text) => { (wrong[what] ||= []).push(`${where}: ${text}`); };
+const say = (text, max, where) => {                             // one string that people will read
+  texts++;
+  if (typeof text !== "string" || !text.trim()) return fail("empty text", where, text);
+  if (/undefined|null|NaN|Infinity|\[object|\{|\}/.test(text)) fail("broken text", where, text);
+  if (/ {2}|^ | $| [,.:]|\.\.|,,|, *\.|\. [a-z]|-0\.0/.test(text)) fail("punctuation", where, text);
+  if (/\bsafe\b|\d%|!/i.test(text)) fail("forbidden word", where, text);
+  if (text.length > max) fail(`longer than ${max}`, where, `${text.length} ${text}`);
+};
+const cell = (c, where) => {
+  if (!surfFacts.icons.includes(c.icon)) fail("unknown icon", where, c.icon);
+  if (!TONES.includes(c.tone)) fail("unknown tone", where, c.tone);
+};
+
+function run(D, name, tidy = true) {
+  const F = surfFacts(D), R = recommend(D);
+  for (const day of D.days) for (const who of PEOPLE) {
+    const level = (who || {}).level || (D.levels.includes("advanced") ? "advanced" : D.levels[D.levels.length - 1]), beginner = level === "beginner", wins = {};
+    if (tidy) for (const x of R.rank([who], day)) wins[x.spot] = x;
+    for (const s of D.spots) {
+      const id = s.id, tag = `${name} ${day.d} ${id} ${JSON.stringify(who)}`;
+      D.hours.forEach((hour, n) => {
+        const r = day.h[id][n], f = F.at(day, n, id, who), where = `${tag} ${hour}h`, flow = day.current && day.current[id][n];
+        if (f.ok !== (r[0] != null && r[1] != null)) fail("ok without data", where, JSON.stringify(f));
+        if (!f.ok) return say(f.why, 60, where);
+        if (f.stop) { say(f.stop.title, 30, where); say(f.stop.text, 80, where); }
+        for (const key of KEYS) {
+          const x = f[key];
+          if (x === undefined) fail("missing key", where, key);
+          if (!x) continue;
+          say(x.label, 14, where); say(x.value, 21, `${where} ${key}`); say(x.note, 69, `${where} ${key}`); cell(x, where);
+          if (x.key !== key) fail("wrong key", where, key);
+          if (!long[key] || x.note.length > long[key].length) long[key] = x.note;
+        }
+        // What must never happen together
+        if (parseFloat(f.size.value) !== Number(r[0].toFixed(1))) fail("wrong size", where, f.size.value);
+        if (flow && f.current.tone === "good" && flow[2]) fail("good current that is not weak", where, f.current.value);
+        if (flow && beginner && flow[2] >= 2 && f.current.tone !== "danger") fail("strong current for beginners", where, f.current.tone);
+        if (flow && flow[2] === 3 && f.current.tone !== "danger") fail("dangerous current", where, f.current.tone);
+        if (flow && flow[2] >= 2 && f.paddle && f.paddle.tone === "good") fail("good paddling in strong current", where, f.paddle.note);
+        if (flow && Math.abs(flow[0]) >= .2 && / (left|right)$/.test(f.current.value) && f.current.value.endsWith("right") !== flow[0] > 0) fail("current to the wrong side", where, f.current.value);
+        if (f.direction && /^Your (front|back)/.test(f.direction.note)) {
+          const lefts = /left/.test(f.direction.value);
+          if (f.direction.value === "Left and right" || !who || !who.stance || /front/.test(f.direction.note) !== ((who.stance === "goofy") === lefts)) fail("front side", where, `${f.direction.value} ${f.direction.note}`);
+        }
+        if (/off the land/.test(f.wind.note) !== (r[4] === "x") && r[1] >= 6 && !/sheltered/.test(f.wind.note)) fail("wrong wind side", where, f.wind.note);
+        if (f.wind.tone === "good" && /bumpy|messy|blown/.test(f.wind.note)) fail("good but rough wind", where, f.wind.note);
+        if (beginner) {
+          if (f.waves || /Paddl|dive|get through/.test(f.paddle ? f.paddle.label + f.paddle.note : "")) fail("paddle-out or wave count for beginners", where, "");
+          if ((r[ROW.beginner] === 0 || !s.levels.includes("beginner")) && (!f.stop || f.size.tone === "good" && s.levels.includes("beginner"))) fail("beginner not stopped", where, f.size.note);
+          if (f.stop && f.stop.tone === "danger" && f.paddle && f.paddle.tone !== "danger") fail("stopped but told where to stand", where, f.paddle.value);
+        }
+        if (f.stop && r[ROW[level]] > 3 && R.score(who, day, id, hour).score > 3) fail("stopped at a good hour", where, `${f.stop.title} ${r[ROW[level]]}`);
+        const list = F.before(day, n, id, who), rank = x => x.tone === "danger" ? 0 : x.tone === "care" ? 1 : 2, all = list.flatMap(x => x.text.split(/(?<=\.) /));
+        for (const x of list) { say(x.title, 60, where); say(x.text, 260, `${where} ${x.title}`); cell(x, where); if (x.href && !/^(https:\/\/|tel:)/.test(x.href)) fail("bad link", where, x.href); }
+        if (list.some((x, i) => i && rank(list[i - 1]) > rank(x))) fail("order of the checklist", where, list.map(x => x.tone).join());
+        if (new Set(list.map(x => x.title)).size < list.length || new Set(all).size < all.length) fail("said twice", where, all.join(" | "));
+        if ((list.map(x => `${x.title} ${x.text}`).join(" ").match(/strong (sideways )?currents?|dangerous currents?/gi) || []).length > 1) fail("severity said twice", where, "");
+        if (beginner && list.some(x => /Way out|Paddle out/.test(x.title + x.text))) fail("way out for beginners", where, "");
+      });
+      const x = wins[id], win = x && x.from != null ? {from: x.from, to: x.to, until: x.until} : null, score = x ? x.score : null;
+      const row = F.row(day, id, who, win), v = F.verdict(day, id, who, win, score);
+      for (const key in row || {}) if (row[key]) { say(row[key].text, 22, `${tag} row ${key}`); cell(row[key], tag); }
+      say(v.why, 150, `${tag} why`); if (v.limits !== null) say(v.limits, 110, `${tag} limits`); say(v.confidence.note, 90, `${tag} confidence`);
+      const go = v.word !== "Not today", odds = win && (day.picks[level].odds || {})[id];
+      if (!["Go", "Maybe", "Look first", "Not today"].includes(v.word)) fail("unknown word", tag, v.word);
+      if (go && beginner && D.hours.some((h, n) => h >= win.from && h < win.to && !day.h[id][n][6])) fail("beginner sent to a beach rated 0", tag, v.word);
+      if (go !== (score >= D.people.levels[level].least)) fail("word against the score", tag, `${v.word} ${score}: ${v.why}`);
+      if (v.word === "Go" && odds && x.from === day.best[level][id][0] && x.to === day.best[level][id][1] && Math.abs(score - day.best[level][id][2]) < .1 && (odds[0] < .5 || odds[1] > .2)) fail("Go against the odds", tag, odds);
+    }
+  }
+}
+
+const start = Date.now();
+run(D, "data");
+
+// Days that are not in the file: gaps, closed hours, warnings, no detailed week, no data on tides
+const copy = change => { const x = JSON.parse(untouched); x.days = x.days.slice(1, 5); x.days.forEach(change); return x; };
+run(copy(day => { for (const id in day.h) { day.h[id][3][0] = null; day.h[id][5] = day.h[id][5].map((v, i) => i > 0 && i < 4 ? null : v); day.h[id][8][0] = day.h[id][8][1] = null; } }), "gaps", false);
+run(copy(day => { for (const s of D.spots) day.personal.closed[s.id] = "000111222000"; for (const id in day.h) day.h[id].forEach((r, n) => { if (n > 5 && n < 9) r[6] = r[7] = r[8] = 0; else if (n > 2 && n < 6) r[6] = 0; });
+  day.warnings = [{area: "FAR", kind: "waves", level: "orange", from: `${day.d}T10:00`, to: `${day.d}T13:00`}, {area: "BJA", kind: "wind", level: "yellow", from: `${day.d}T06:00`, to: `${day.d}T23:00`}]; }), "warnings", false);
+run(copy(day => { for (const k of ["rhythm", "crowd", "session", "current", "feel", "paddle", "warnings"]) day[k] = null; day.tides = []; day.wear = null; day.water = null; day.air = day.air.map(() => null); }), "far", false);
+if (JSON.stringify(D) !== untouched) fail("the data were changed", "", "");
+
+// Numbers written down twice: the same in the engine?
+const nums = text => (text.match(/\d*\.?\d+/g) || []).map(Number).join(), part = (file, from, to) => { const t = read(file), a = t.indexOf(from); return a < 0 ? `no ${from}` : t.slice(a + from.length, t.indexOf(to, a + from.length)); };
+for (const [name, mine, engine] of [["LEARN", part("web/facts.js", "const LEARN = ", ";"), part("engine/model.py", 'SIZE = {\n    "beginner": ', "],")], ["SPEED", part("web/facts.js", "const SPEED = ", ";"), part("engine/session.py", "SPEED = ", "}")],
+  ["HOSPITAL", part("web/facts.js", "const HOSPITAL = ", ";"), part("engine/session.py", "HOSPITAL = ", ")")], ["BODY", part("web/facts.js", "const BODY = ", ";"), part("engine/build.py", "BODY = ", ")]")],
+  ["ONSHORE", part("web/facts.js", "const ONSHORE = ", ", ACROSS"), part("engine/model.py", "on_ = lerp(v, ", ")\n")], ["ACROSS", part("web/facts.js", "ACROSS = ", ",\n"), part("engine/model.py", "cr = lerp(v, ", ")\n")],
+  ["OFFSHORE", part("web/facts.js", "OFFSHORE = ", ";"), part("engine/model.py", "of = lerp(v, ", ")\n")]]) if (nums(mine) !== nums(engine)) fail("another number in the engine", name, `${nums(mine)} / ${nums(engine)}`);
+
+// Our own rules against the engine's answers, where both exist
+const F = surfFacts(D), R = recommend(D), agree = {size: [0, 0], ends: [0, 0], range: [0, 0], paddling: [0, 0]}, count = (k, same) => { agree[k][0] += same; agree[k][1]++; };
+for (const day of D.days) for (const s of D.spots) {
+  for (const who of PEOPLE.slice(3)) if (s.levels.includes(who.level)) for (const h of day.light) {
+    const n = D.hours.indexOf(h), said = (R.score(who, day, s.id, h) || {}).reason || "", word = /small for/.test(said) ? /mall for/ : /big for/.test(said) ? /Biggest|Likely|Too big/ : /your size|good size/.test(said) ? /Biggest|Likely/ : null;
+    if (word) count("size", word.test(F.at(day, n, s.id, who).size.note.replace("On the small side for", "small for").replace("Too small for", "small for")));
+  }
+  for (const level of D.levels) {
+    const b = day.best[level][s.id], first = day.picks[level].spots[0] === s.id, says = b && (b[4].match(/(Close-outs likelier|Too windy|Too full|Too low) after/) || [])[1];
+    if (b && b[2] >= D.people.levels[level].least && s.levels.includes(level)) {
+      const mine = F.verdict(day, s.id, {level}, {from: b[0], to: b[1]}, b[2]).limits, word = {"Close-outs likelier": "close out", "Too windy": "windy", "Too full": "too high", "Too low": "too low"}[says];
+      if (!/dark/.test(mine)) count("ends", word ? mine.includes(word) : !/\(/.test(mine));
+    }
+    if (first && day.picks[level].works) { const mine = F.range(day, D.hours.indexOf(Math.floor((b[0] + b[1]) / 2)), s.id, {level}, b[2]); count("range", mine !== null && mine.every((v, i) => Math.abs(v - day.picks[level].works[i]) <= .3)); }
+    const plan = (day.picks[level].plan || {})[s.id];
+    if (plan && level !== "beginner") { const mine = F.at(day, D.hours.indexOf(Math.floor((b[0] + b[1]) / 2)), s.id, {level}).paddle; if (mine) count("paddling", {easy: "Easy", normal: "Medium", hard: "Hard work"}[plan.paddle.word] === mine.value); }
+  }
+}
+for (const [k, [same, all]] of Object.entries(agree)) if (all && same / all < .9) fail("against the engine", k, `${same} of ${all}`);
+
+for (const id of ["beginner", "advanced", "expert"]) { const x = F.level(id); say(x.title, 30, id); say(x.line, 80, id); say(x.detail, 90, id); }
+for (const [f, ids] of [["board", ["foam", "longboard", "fish", "hybrid", "shortboard"]], ["stance", [null, "regular", "goofy"]], ["paddleFitness", ["building", "normal", "strong"]]]) for (const id of ids) { const x = F[f](id); say(x.title, 30, f + id); say(x.line, 80, f + id); }
+for (const id of ["level", "stance", "board", "paddle"]) say(F.ask(id), 90, id);
+
+for (const [what, list] of Object.entries(wrong)) { console.log(`FAIL ${what}: ${list.length} times`); for (const x of list.slice(0, 3)) console.log("     " + x); }
+if (process.argv.includes("--long")) for (const k in long) console.log(k.padEnd(10), long[k].length, long[k]);
+console.log(`${Object.keys(wrong).length ? "    " : "ok  "} ${texts} texts in ${((Date.now() - start) / 1000).toFixed(1)} s. As the engine says: ${Object.entries(agree).map(([k, [a, b]]) => `${k} ${a} of ${b}`).join(", ")}`);
+process.exit(Object.keys(wrong).length ? 1 : 0);

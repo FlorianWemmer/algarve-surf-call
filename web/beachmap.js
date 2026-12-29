@@ -1,0 +1,570 @@
+/* The map of one beach, as you see it from the sand: sea at the top, sand at the bottom.
+
+   const m = beachMap(host, {D, survey, map: D.maps[id], spot, day, hour, level})
+   m.update({hour: 4})      any of the options again; also after survey.beaches has arrived
+   m.legend                 [{key, n, kind, title, text, tone}] for the list beside the map
+   m.highlight(key)         brings one item forward; without a key everything is equal again
+   m.source                 where it comes from, in one line
+   m.destroy()
+   host fires "bm-select" with {key} when somebody taps an item, "bm-legend" when the list has changed.
+
+   spot: an entry of D.spots or its id. day: an entry of D.days or its number. hour: number in D.hours.
+   Land and dry sand are the aerial picture land/<id>.webp, water is drawn from the survey of the sea floor for the tide of the
+   hour, with white water where its sets break (in water 1.28 times as deep as their face). Places: data/geo/beachmaps.json. */
+function beachMap(host, opts) {
+  const KX = 111320 * Math.cos(37.1 * Math.PI / 180), KY = 110960, RAD = Math.PI / 180;
+  const S = {...opts}, doc = host.ownerDocument;
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, f) => a + (b - a) * f;
+  const smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+  const root = doc.createElement("div"), canvas = doc.createElement("canvas"), over = doc.createElement("div");
+  root.className = "bm bm-new"; canvas.className = "bm-c"; over.className = "bm-o";
+  root.append(canvas, over); host.append(root);
+  const cx = canvas.getContext("2d");
+  const pen = doc.createElement("canvas").getContext("2d");       // measures text
+  let W = 0, H = 0, k = 1, cu = 0, cv = 0, dpr = 1, items = [], source = "", lit = null, dead = false;
+  let photo = null, photoFor = null, ground = null, land = null, water = null;
+
+  const id = () => typeof S.spot === "string" ? S.spot : S.spot.id;
+  const day = () => typeof S.day === "number" ? S.D.days[S.day] : S.day;
+  const M = () => S.map || (S.D.maps || {})[id()];
+  const surveyed = () => !!(S.survey && S.survey.beaches && S.survey.beaches[id()]);
+  const hourNow = () => S.D.hours[S.hour];
+  const tide = i => { const z = day().sea; return z ? z[i == null ? S.hour : i] : -.4; };
+  const face = i => { const r = (day().h || {})[id()], c = r && r[i == null ? S.hour : i]; return c && c[0] || 0; };
+  const local = p => {                                            // latitude, longitude -> metres right and out
+    const m = M(), e = (p[1] - m.at[1]) * KX, n = (p[0] - m.at[0]) * KY, c = Math.cos(m.view * RAD), s = Math.sin(m.view * RAD);
+    return [e * c - n * s, e * s + n * c];
+  };
+  const X = p => (p[0] - cu) * k + W / 2, Y = p => H / 2 - (p[1] - cv) * k;
+  const step = (p, a, m) => [p[0] + Math.sin(a * RAD) * m, p[1] + Math.cos(a * RAD) * m];      // a: degrees clockwise from straight out
+
+  // ---- the sea floor -----------------------------------------------------------------------------------------------
+  const FINE = 4;                                                 // survey cells of 20 m, drawn from points 5 m apart
+  function readGround() {
+    if (ground && ground.id === id()) return ground;
+    if (!surveyed()) return null;
+    const {n, cell_m: cell} = S.survey, m = M(), raw = Float32Array.from(S.survey.beaches[id()], x => x / 10);
+    for (let i = 0; m.raise && i < m.raise.length; i += 2) raw[m.raise[i]] = m.raise[i + 1] / 10;
+    const N = (n - 1) * FINE + 1, wide = new Float32Array(N * n), h = new Float32Array(N * N);
+    const w = [...Array(FINE)].map((_, i) => { const t = i / FINE; return [(1 - t) ** 3 / 6 * .5 + .5 * (-t * (1 - t) ** 2 / 2), (3 * t ** 3 - 6 * t * t + 4) / 6 * .5 + .5 * (1 - 2.5 * t * t + 1.5 * t ** 3), (-3 * t ** 3 + 3 * t * t + 3 * t + 1) / 6 * .5 + .5 * (.5 * t + 2 * t * t - 1.5 * t ** 3), t ** 3 / 6 * .5 + .5 * (.5 * t * t * (t - 1))]; });
+    const at = (i, lim) => i < 0 ? 0 : i > lim ? lim : i;
+    for (let y = 0; y < n; y++) for (let x = 0; x < N; x++) {
+      const i = Math.min(n - 2, x / FINE | 0), q = w[x - i * FINE] || [0, 0, 1, 0];
+      wide[y * N + x] = q[0] * raw[y * n + at(i - 1, n - 1)] + q[1] * raw[y * n + i] + q[2] * raw[y * n + i + 1] + q[3] * raw[y * n + at(i + 2, n - 1)];
+    }
+    for (let y = 0; y < N; y++) {
+      const i = Math.min(n - 2, y / FINE | 0), q = w[y - i * FINE] || [0, 0, 1, 0];
+      const a = at(i - 1, n - 1) * N, b = i * N, c = (i + 1) * N, d = at(i + 2, n - 1) * N;
+      for (let x = 0; x < N; x++) h[y * N + x] = q[0] * wide[a + x] + q[1] * wide[b + x] + q[2] * wide[c + x] + q[3] * wide[d + x];
+    }
+    const cover = new Float32Array(n * n);                       // where the picture holds plain filling colour instead of water
+    for (let y = 0; y < n - 1; y++) for (let x = 0; x < n - 1; x++) {
+      let top = -99;
+      for (let j = Math.max(0, y - 1); j <= Math.min(n - 1, y + 2); j++) for (let i = Math.max(0, x - 1); i <= Math.min(n - 1, x + 2); i++) top = Math.max(top, S.survey.beaches[id()][(n - 1 - j) * n + i]);
+      cover[y * n + x] = top < 0 ? 1 : 0;
+    }
+    ground = {id: id(), n, cell, N, h, raw, cover, half: (n - 1) * cell / 2, open: {}};
+    return ground;
+  }
+  const height = (g, e, n) => {
+    const s = g.cell / FINE, x = clamp((e + g.half) / s, 0, g.N - 1.001), y = clamp((n + g.half) / s, 0, g.N - 1.001), a = x | 0, b = y | 0, i = b * g.N + a, f = x - a, t = y - b;
+    return (g.h[i] * (1 - f) + g.h[i + 1] * f) * (1 - t) + (g.h[i + g.N] * (1 - f) + g.h[i + g.N + 1] * f) * t;
+  };
+  const depth = p => {                                            // water over the ground at a place on the map, at this hour
+    const g = readGround();
+    if (!g) return 1;
+    const c = Math.cos(M().view * RAD), s = Math.sin(M().view * RAD);
+    return tide() - height(g, p[0] * c + p[1] * s, -p[0] * s + p[1] * c);
+  };
+  // How open each cell is to the swell, 0 to 1: rays towards where the waves come from, stopped by land.
+  function openTo(g, from) {
+    const key = Math.round(from / 8) * 8;
+    if (g.open[key]) return g.open[key];
+    const {n} = g, out = new Float32Array(n * n), rays = [-40, -26, -13, 0, 13, 26, 40].map(d => [Math.sin((key + d) * RAD), Math.cos((key + d) * RAD)]);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const i = y * n + x;
+      if (g.raw[i] > 1) continue;
+      let free = 0;
+      for (const [dx, dy] of rays) {
+        let r = 1;
+        for (; r < 34; r++) { const a = Math.round(x + dx * r), b = Math.round(y + dy * r); if (a < 0 || b < 0 || a >= n || b >= n) { r = 34; break; } if (g.raw[b * n + a] > 1) break; }
+        free += Math.min(1, r / 34);
+      }
+      out[i] = free / rays.length;
+    }
+    const soft = new Float32Array(n * n);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      let t = 0, c = 0;
+      for (let b = Math.max(0, y - 2); b <= Math.min(n - 1, y + 2); b++) for (let a = Math.max(0, x - 2); a <= Math.min(n - 1, x + 2); a++) if (g.raw[b * n + a] <= 1) { t += out[b * n + a]; c++; }
+      soft[y * n + x] = c ? t / c : 0;
+    }
+    return g.open[key] = soft;
+  }
+
+  // ---- the picture -------------------------------------------------------------------------------------------------
+  const hex = c => [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16));
+  const DEEP = [[0, 214, 236, 229, 120], [.35, 192, 228, 222, 200], [1, 163, 216, 214, 238], [2, 133, 201, 206, 255], [3.5, 103, 183, 196, 255], [6, 72, 158, 180, 255], [10, 47, 131, 162, 255], [16, 32, 107, 142, 255], [30, 24, 88, 124, 255]];
+  const SEA = beachMap.sea || (beachMap.sea = (() => {            // colour of the water by depth, in steps of 5 cm
+    const t = new Uint8Array(600 * 4);
+    for (let i = 0; i < 600; i++) {
+      const d = i / 20, j = Math.max(1, DEEP.findIndex(r => r[0] >= d)), a = DEEP[j - 1], b = DEEP[j], f = clamp((d - a[0]) / (b[0] - a[0]), 0, 1);
+      for (let c = 0; c < 4; c++) t[i * 4 + c] = mix(a[c + 1], b[c + 1], f);
+    }
+    return t;
+  })());
+  const GRAIN = beachMap.grain || (beachMap.grain = (() => {      // soft noise, 256 x 256, repeats
+    let seed = 7;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, t = new Float32Array(65536);
+    for (const [size, part] of [[8, .3], [16, .3], [32, .25], [64, .15]]) {
+      const g = Float32Array.from({length: size * size}, rnd), s = 256 / size;
+      for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) {
+        const a = x / s | 0, b = y / s | 0, f = smooth(0, 1, x / s - a), u = smooth(0, 1, y / s - b), c = (a + 1) % size, d = (b + 1) % size;
+        t[y * 256 + x] += part * mix(mix(g[b * size + a], g[b * size + c], f), mix(g[d * size + a], g[d * size + c], f), u);
+      }
+    }
+    return t;
+  })());
+
+  function drawLand() {                                           // everything that does not move with the tide; once per size
+    const m = M(), g = readGround(), key = [id(), W, H, dpr, k, cv, !!photo, !!g].join();
+    if (land && land.key === key) return land;
+    const c = doc.createElement("canvas"), x = c.getContext("2d"), K = k * dpr, F = m.view * RAD, s = .64;
+    c.width = canvas.width; c.height = canvas.height;
+    x.fillStyle = "#c9bda9"; x.fillRect(0, 0, c.width, c.height);
+    if (photo) {
+      x.imageSmoothingQuality = "high";
+      const e = Math.cos(F), n = Math.sin(F), left = -800 * e - 800 * n - cu, up = -800 * n + 800 * e - cv;
+      x.setTransform(K * e / s, -K * n / s, K * n / s, K * e / s, K * left + c.width / 2, c.height / 2 - K * up);
+      x.drawImage(photo, 0, 0);
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      x.globalCompositeOperation = "soft-light"; x.globalAlpha = .55; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+      x.globalCompositeOperation = "source-over"; x.globalAlpha = .09; x.fillStyle = "#ffeccb"; x.fillRect(0, 0, c.width, c.height);
+      x.globalAlpha = 1;
+    }
+    land = {key, c};
+    if (!g) return land;
+    // The same points for every hour: height of the ground, slope, texture. Coarser than the screen, the water is soft anyway.
+    const q = Math.min(1.15, Math.sqrt(2.3e5 / (W * H))), w = Math.round(W * q), h = Math.round(H * q), N = w * h;
+    const z = new Float32Array(N), slope = new Float32Array(N), grain = new Float32Array(N), gx = new Float32Array(N), gy = new Float32Array(N), img = new ImageData(w, h);
+    const e = Math.cos(F), n = Math.sin(F), m1 = 1 / (k * q), sand = hex(m.sand), size = g.cell / FINE;
+    for (let j = 0, i = 0; j < h; j++) for (let l = 0; l < w; l++, i++) {
+      const u = (l + .5 - w / 2) * m1 + cu, v = (h / 2 - j - .5) * m1 + cv, E = u * e + v * n, V = -u * n + v * e;
+      z[i] = height(g, E, V);
+      const a = GRAIN[((v / 34 * 32 & 255) << 8) + (u / 110 * 32 & 255)], b = GRAIN[((v / 9 * 32 + 90 & 255) << 8) + (u / 22 * 32 + 40 & 255)];
+      grain[i] = a * .55 + b * .45;
+      gx[i] = clamp((E + g.half) / size, 0, g.N - 1.001); gy[i] = clamp((V + g.half) / size, 0, g.N - 1.001);
+      // Bare ground where the picture has none: sand, or dark rock where it is steep.
+      const hx = height(g, E + size, V) - height(g, E - size, V), hy = height(g, E, V + size) - height(g, E, V - size);
+      slope[i] = Math.hypot(hx, hy) / (2 * size);
+      if (z[i] < 3) {
+        const px = clamp((E + 800) / 20 - .5, 0, 78.99), py = clamp((800 - V) / 20 - .5, 0, 78.99), pa = px | 0, pb = py | 0, fx = px - pa, fy = py - pb;
+        const f = (g.cover[pb * 81 + pa] * (1 - fx) + g.cover[pb * 81 + pa + 1] * fx) * (1 - fy) + (g.cover[(pb + 1) * 81 + pa] * (1 - fx) + g.cover[(pb + 1) * 81 + pa + 1] * fx) * fy;
+        const no = Math.max(smooth(.02, .5, f), photo ? smooth(m.photo + .45, m.photo - .15, z[i]) : 1);
+        if (no > 0) {
+          const rock = smooth(.1, .2, slope[i]), t = (grain[i] - .5) * 26;
+          img.data[i * 4] = mix(sand[0] + 14, 118, rock) + t; img.data[i * 4 + 1] = mix(sand[1] + 13, 110, rock) + t; img.data[i * 4 + 2] = mix(sand[2] + 12, 102, rock) + t; img.data[i * 4 + 3] = 255 * no;
+        }
+      } else if (!photo) {
+        const lightness = clamp(.5 - hx * .012 + hy * .012, 0, 1) * 60 - 30;
+        img.data[i * 4] = 186 + lightness; img.data[i * 4 + 1] = 186 + lightness; img.data[i * 4 + 2] = 158 + lightness; img.data[i * 4 + 3] = 255;
+      }
+    }
+    const small = doc.createElement("canvas"); small.width = w; small.height = h;
+    small.getContext("2d").putImageData(img, 0, 0);
+    x.imageSmoothingQuality = "high"; x.drawImage(small, 0, 0, c.width, c.height);
+    return Object.assign(land, {w, h, z, slope, grain, gx, gy, away: new Float32Array(N), q, small, img: new ImageData(w, h), edge: k * q});
+  }
+
+  function paint() {
+    const base = drawLand(), g = readGround();
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(base.c, 0, 0);
+    if (!g) return plainWater();
+    const {w, h, z, slope, grain, gx, gy, img, small} = base, px = img.data, sea = tide(), high = face(), breaks = Math.max(.45, high / .78), calm = high < .15;
+    const turn = ((day().incidence || {})[id()] || [])[S.hour], open = openTo(g, M().view + (turn ? turn[0] : 0)), away = base.away;
+    // The outer edge of the white water, as engine/paddle.py has it: satellite pictures (metres per metre of face) or the depth
+    // of the survey, whichever is further, at most 80 m apart. Where people were seen waiting, the survey is not needed.
+    const [far, sits] = M().brk, seen = Math.max(35, far * high), trust = sits ? smooth(sits + .6, sits, high) : 0;
+    // Metres back to the sand, looking towards it: one sweep from the bottom of the picture up. Cliffs at the side count little.
+    const one = 1 / base.edge, aslant = one * 2.2;
+    for (let y = h - 1; y >= 0; y--) {
+      let i = y * w, last = 0;
+      for (let x = 0; x < w; x++, i++) away[i] = z[i] >= sea ? 0 : y === h - 1 ? 500 : Math.min(away[i + w] + one, x ? away[i + w - 1] + aslant : 9e3, x < w - 1 ? away[i + w + 1] + aslant : 9e3);
+      i = y * w; last = away[i];                                  // and softened along the shore
+      for (let x = 0; x < w; x++, i++) last = away[i] = away[i] && last + (away[i] - last) * .5;
+    }
+    for (let i = 0, o = 0, N = w * h; i < N; i++, o += 4) {
+      const d = sea - z[i], on = d / (slope[i] + .006) * base.edge;           // on: distance from the waterline in points
+      if (on <= -.6) {                                            // sand the last waves have just left is darker
+        const wet = d > -.6 && slope[i] < .16 ? 1 + d / .6 : 0;
+        px[o] = 112; px[o + 1] = 90; px[o + 2] = 70; px[o + 3] = 70 * wet;
+        continue;
+      }
+      const j = clamp(d * 20 | 0, 0, 599) << 2;
+      let r = SEA[j], b1 = SEA[j + 1], b2 = SEA[j + 2], a = SEA[j + 3], f = 0;
+      if (!calm && d < breaks * 3) {
+        const m = away[i];
+        const X4 = gx[i] / FINE, Y4 = gy[i] / FINE, xa = X4 | 0, ya = Y4 | 0, fx = X4 - xa, fy = Y4 - ya, q = ya * g.n + xa;
+        const lee = .22 + .78 * smooth(.1, .55, (open[q] * (1 - fx) + open[q + 1] * fx) * (1 - fy) + (open[q + g.n] * (1 - fx) + open[q + g.n + 1] * fx) * fy), deep = d / (breaks * lee), near = m / (seen * lee);
+        let t = Math.max(near, deep * .52);
+        if (trust < 1) t = mix(Math.min(t, Math.max(deep, m / ((seen + 80) * lee))), t, trust);
+        t += (grain[i] - .5) * .1;
+        if (t < 1.12) {
+          const crest = Math.max(0, 1 - Math.abs(t - .92) / .16), body = .5 - .2 * (1 - t);
+          f = clamp((body + crest * .7 + .5 - grain[i] * 1.12) * smooth(1.1, 1, t) * 1.12, 0, .95);
+        }
+      }
+      if (on < 3.2) f = Math.max(f, .85 * (1 - on / 3.2));         // the last bit of foam running up the sand
+      for (const line of [2, 5, 10]) { const s = Math.abs(d - line) * base.edge / (slope[i] + .004); if (s < 1.1) { const l = .2 * (1.1 - s); r += (255 - r) * l; b1 += (255 - b1) * l; b2 += (255 - b2) * l; } }
+      px[o] = r + (252 - r) * f; px[o + 1] = b1 + (254 - b1) * f; px[o + 2] = b2 + (253 - b2) * f; px[o + 3] = Math.max(a, f * 255) * clamp(on + .6, 0, 1);
+    }
+    small.getContext("2d").putImageData(img, 0, 0);
+    cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
+    cx.drawImage(small, 0, 0, canvas.width, canvas.height);
+  }
+  function plainWater() {                                         // before the survey is there: one colour beyond the usual waterline
+    const m = M(), s = m.shore.map(p => [X(p) * dpr, Y(p) * dpr]);
+    cx.beginPath(); cx.moveTo(-9, s[0][1]); for (const p of s) cx.lineTo(...p); cx.lineTo(canvas.width + 9, s[s.length - 1][1]); cx.lineTo(canvas.width + 9, -9); cx.lineTo(-9, -9);
+    cx.fillStyle = "#8ccbd2"; cx.fill();
+  }
+
+  // ---- what is where at this hour ----------------------------------------------------------------------------------
+  const between = (w, i) => { const t = tide(i); return t < -.4 ? w[0] * clamp((-.4 - t), 0, 1.2) : w[1] * clamp(t + .4, 0, 1.4); };
+  const edge = (p, a, from = 90, to = -140) => {                  // the waterline on a line through p, coming from the sea
+    if (!readGround()) return p;
+    for (let m = from; m > to; m -= 3) if (depth(step(p, a, m)) < .06) return step(p, a, m);
+    return p;
+  };
+  const outer = (q, i) => step(q.p, q.a, clamp(q.k * ((face(i) || 1) - 1.5), -1.1 * q.k, 130) + between(q.w, i));      // bigger waves and lower water break further out
+  const peakAt = q => { let p = outer(q); for (let i = 0; i < 40 && readGround() && depth(p) < .7; i++) p = step(p, q.a, 5); return p; };
+  function way() {                                                // what we know about the way out: a line, or the reason for none
+    const m = M(), lv = S.level, all = day().paddle, w = all && all[lv] && all[lv][id()], rank = ["beginner", "advanced", "expert"].indexOf(lv);
+    if (!all) return {none: "Too far ahead to say. The way out shows from three days before."};
+    if (lv === "beginner") {
+      const big = face() > m.max[0];
+      if (!w) return {stay: null, none: "Not for beginners today. Stay on the sand."};
+      return {stay: w.stay && !big ? w.stay : null, none: big && w.stay ? "Too big for beginners at this hour. Stay on the sand." : w.beginner || "Too big for beginners. Stay on the sand."};
+    }
+    if (!w) return {none: "Not surfable today."};
+    const c = (day().current || {})[id()], now = c && c[S.hour];
+    if (!w.ok) {                                                  // the place the text names, never as a line
+      const at = m.hint.find(h => w.text.includes("easier: " + h[3]) && (rank === 2 || !h[4]));
+      return {none: w.text, hint: at && !(now && now[2] === 3) && face() <= m.max[rank] ? at : null};
+    }
+    if (!w.levels.includes(lv)) return {none: "Experts only. No way out shown for you here."};
+    if (face() > m.max[rank]) return {none: "Too big to paddle out at this hour."};
+    if (now && now[2] === 3) return {none: "Dangerous current at this hour, faster than most can paddle. No way out shown."};
+    if (!m.low && tide() < -.8) return {none: "At low tide the usual way out rarely helps. " + "Watch for ten minutes first."};
+    const line = w.line.map(local), at = S.D.hours.indexOf(w.h), g = readGround();
+    if (m.way && at >= 0) {                                       // drawn for one hour of the day: move the outer end to this hour's break
+      const [far, low, high, a] = m.way, sea = t => t < -.4 ? low * clamp(-.4 - t, 0, 1.2) : high * clamp(t + .4, 0, 1.4);
+      const by = clamp(far * (face() - face(at)) + sea(tide()) - sea(tide(at)), -90, 90);
+      for (let i = line.length - 2; i < line.length; i++) line[i] = step(line[i], a, by);
+    }
+    if (g) {                                                      // start where the water starts at this tide
+      const [p, q] = line, l = Math.hypot(p[0] - q[0], p[1] - q[1]), dir = [(p[0] - q[0]) / l, (p[1] - q[1]) / l];
+      for (let s = -l * .8; s < 140; s += 3) { const c = [p[0] + dir[0] * s, p[1] + dir[1] * s]; if (depth(c) < .06 || s > 136) { line[0] = [c[0] + dir[0] * 8, c[1] + dir[1] * 8]; break; } }
+    }
+    return {line, w, other: at >= 0 && (Math.abs(tide(at) - tide()) > .8 || Math.abs(face(at) - face()) > .5)};
+  }
+
+  // ---- drawing -----------------------------------------------------------------------------------------------------
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const f1 = x => Math.round(x * 10) / 10;
+  const path = pts => pts.map((p, i) => (i ? "L" : "M") + f1(p[0]) + " " + f1(p[1])).join("");
+  const rounded = (p, r) => {                                     // a line with soft corners
+    let d = `M${f1(p[0][0])} ${f1(p[0][1])}`;
+    for (let i = 1; i < p.length - 1; i++) {
+      const [a, b, c] = [p[i - 1], p[i], p[i + 1]], la = Math.hypot(a[0] - b[0], a[1] - b[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]), t = Math.min(r, la * .48), s = Math.min(r, lc * .48);
+      d += `L${f1(b[0] + (a[0] - b[0]) * t / la)} ${f1(b[1] + (a[1] - b[1]) * t / la)}Q${f1(b[0])} ${f1(b[1])} ${f1(b[0] + (c[0] - b[0]) * s / lc)} ${f1(b[1] + (c[1] - b[1]) * s / lc)}`;
+    }
+    const e = p[p.length - 1];
+    return d + `L${f1(e[0])} ${f1(e[1])}`;
+  };
+  const head = (x, y, a, s, cls) => `<path class="${cls}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" d="M0 ${-s}L${f1(s * .82)} ${f1(s * .62)}L0 ${f1(s * .22)}L${f1(-s * .82)} ${f1(s * .62)}Z"/>`;
+  const group = (key, inner, more = "") => `<g class="bm-i${lit === key ? " on" : ""}${more}" data-k="${key}">${inner}</g>`;
+
+  function overlay() {
+    const m = M(), small = W < 520, R = small ? 12 : 14, out = [], boxes = [], soft = [], names = [], list = [];
+    const back = [], mid = [], top = [];
+    let crowd = [], flow = () => "";
+    const box = (x, y, w, h, key) => ({x: x - w / 2, y: y - h / 2, w, h, key});
+    const hit = (a, b, g = 0) => a.x < b.x + b.w + g && b.x < a.x + a.w + g && a.y < b.y + b.h + g && b.y < a.y + a.h + g;
+    const inFrame = (x, y, g = 0) => x > g && y > g && x < W - g && y < H - g;
+    const beginner = S.level === "beginner", rank = ["beginner", "advanced", "expert"].indexOf(S.level);
+    const c = ((day().current || {})[id()] || [])[S.hour], route = way();
+
+    // corners: scale and north
+    const bar = 100 * k, sx = 12, sy = H - 14;
+    const full = x => m.no.some(q => { const a = X(q.p), b = Y(q.p) - (q.len || 0) * k / 2, r = q.r ? Math.max(...q.r) * k : q.len * k / 2; return Math.abs(a - x) < r + 24 && Math.abs(b - 33) < r + 24; }) || m.peaks.some(q => Math.hypot(X(peakAt(q)) - x, Y(peakAt(q)) - 33) < 60);
+    const nx = full(W - 33) && !full(33) ? 33 : W - 33;
+    boxes.push({x: 6, y: H - 36, w: bar + 20, h: 32}, {x: nx - 27, y: 6, w: 54, h: 54});
+
+    // what to keep away from
+    m.no.forEach((q, i) => {
+      const key = "avoid" + (i + 1);
+      list.push({key, n: null, kind: "avoid", title: q.n, text: q.t, tone: "warn"});
+      if (q.k === "rip") {
+        const a = readGround() ? step(edge(q.p, q.a), q.a, 8) : q.p, l = q.len * clamp(.55 + face() * .3, .7, 1.25), w0 = Math.max(9, 15 * k), b = step(a, q.a, l);
+        const A = [X(a), Y(a)], B = [X(b), Y(b)], n = [Math.cos(q.a * RAD), Math.sin(q.a * RAD)], w1 = w0 * 1.9, mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+        const side = (p, w) => [`${f1(p[0] + n[0] * w)} ${f1(p[1] + n[1] * w)}`, `${f1(p[0] - n[0] * w)} ${f1(p[1] - n[1] * w)}`], [a1, a2] = side(A, w1), [m1, m2] = side([mx, my], w0 * .82), [b1, b2] = side(B, w1 * .95);
+        const tip = [mix(A[0], B[0], .86), mix(A[1], B[1], .86)], from = [mix(A[0], B[0], .2), mix(A[1], B[1], .2)];
+        back.push(group(key, `<path class="bm-no" d="M${a1}Q${m1} ${b1}Q${f1(B[0] + Math.sin(q.a * RAD) * w1 * .9)} ${f1(B[1] - Math.cos(q.a * RAD) * w1 * .9)} ${b2}Q${m2} ${a2}Z"/><path class="bm-ripline" d="${path([from, tip])}"/>${head(tip[0], tip[1], q.a, small ? 8 : 10, "bm-riphead")}`));
+        for (const t of [.12, .3, .3, .5, .5, .7, .7, .88]) soft.push(box(mix(A[0], B[0], t), mix(A[1], B[1], t), w0 * (t < .2 ? 3.6 : 2.2), w0 * 2.2));
+        if (inFrame(mx, my, 10)) names.push({text: "Rip", x: mx, y: my, gap: w0 + 2, key, tone: "warn", rank: 3});
+      } else {
+        const x = X(q.p), y = Y(q.p), rx = Math.max(13, q.r[0] * k), ry = Math.max(13, q.r[1] * k), blob = [];
+        for (let j = 0; j < 12; j++) { const t = j * 30 * RAD, s = 1 + .09 * Math.sin(j * 2.4 + i * 1.7 + 1); blob.push([rx * Math.cos(t) * s, ry * Math.sin(t) * s]); }
+        const loop = blob.map((p, j) => { const n = blob[(j + 1) % 12]; return `${j ? "" : `M${f1((blob[11][0] + p[0]) / 2)} ${f1((blob[11][1] + p[1]) / 2)}`}Q${f1(p[0])} ${f1(p[1])} ${f1((p[0] + n[0]) / 2)} ${f1((p[1] + n[1]) / 2)}`; }).join("") + "Z";
+        back.push(group(key, `<path class="bm-no" transform="translate(${f1(x)} ${f1(y)}) rotate(${q.a})" d="${loop}"/>`));
+        const vx = clamp(x, 16, W - 16), vy = clamp(y, 16, H - 16);
+        soft.push(box(x, y, rx * 1.5, ry * 1.5));
+        if (Math.abs(vx - x) < rx && Math.abs(vy - y) < ry) names.push({text: q.k === "boat" ? "Boats" : q.n, x: vx, y: vy, gap: 0, key, tone: "warn", rank: 3});
+      }
+    });
+
+    // where people wait, only where it was measured
+    const people = (m.crowd || []).filter(q => tide() >= q[4] - .4 && tide() <= q[5] + .4 && face() >= q[6] - .4 && face() <= q[7] + .5);
+    if (people.length) {
+      const A = m.view * RAD;                                     // spread is east and north, the map is turned
+      crowd = people.flatMap((q, i) => scatter.slice(0, q[8]).map(([e, n]) => { e *= q[2]; n *= q[3]; return [X([q[0] + e * Math.cos(A) - n * Math.sin(A)]), Y([0, q[1] + e * Math.sin(A) + n * Math.cos(A)])]; }));
+    }
+
+    // the current
+    if (c) {
+      const [along, off, word, where] = c, len = [20, 28, 38, 48][word] * (small ? .82 : 1), thick = [2, 2.4, 3, 3.8][word] * (small ? .9 : 1), arrows = [];
+      const sea = q => q[3] ? q : step(edge(q, q[2]), q[2], 34);
+      if (Math.abs(along) >= .1) for (const q of m.flow.m) { const p = sea(q); arrows.push([X(p), Y(p), q[2] + (along > 0 ? 90 : -90), 1]); }
+      for (const side of ["l", "r"]) if (where === "both ends" || where === (side === "l" ? "left end" : "right end")) { const q = m.flow[side], p = step(sea(q), q[2], q[3] ? 0 : 14); arrows.push([X(p), Y(p), q[2], 0]); }
+      flow = () => {                                              // where nothing else is, two along the beach at most
+        let sideways = 0;
+        const draw = arrows.filter(([x, y, a, alongside]) => {
+          if (alongside && sideways > 1 || !inFrame(x, y, len / 2 + 4)) return false;
+          const flat = Math.abs(Math.sin(a * RAD)), b = box(x, y, 14 + (len - 8) * flat, 14 + (len - 8) * (1 - flat));
+          if (boxes.some(o => hit(b, o, 3)) || soft.some(o => hit(b, o))) return false;
+          boxes.push(b); sideways += alongside;
+          return true;
+        });
+        return group("current", draw.map(([x, y, a]) => { const d = `M0 ${f1(len / 2)}C${f1(len * .1)} ${f1(len * .2)} ${f1(-len * .1)} ${f1(-len * .1)} 0 ${f1(-len / 2 + 4)}`; return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" class="bm-flow${word === 3 ? " bm-bad" : ""}"><path class="bm-flowback" d="${d}" stroke-width="${thick + 2.6}"/><path d="${d}" stroke-width="${thick}"/>${head(0, -len / 2 + 3, 0, 5 + thick * 1.2, "bm-flowhead")}</g>`; }).join(""));
+      };
+      const w = ["Weak", "Noticeable", "Strong", "Dangerous"][word];
+      const push = Math.abs(along) < .1 ? "Little push along the beach" : `Pushes ${along > 0 ? "right" : "left"} along the beach`;
+      const goes = {"left end": "goes out at the left end", "right end": "goes out at the right end", "both ends": "goes out at both ends", "middle channels": "goes out through the gaps", spread: "seeps out all along"}[where] || "";
+      list.push({key: "current", n: null, kind: "current", title: w + " current", text: `${push}${goes ? ", " + goes : ""}.` + (word === 3 ? " Faster than most can paddle." : word === 2 ? " Faster than tired arms." : ""), tone: word === 3 ? "warn" : null});
+    }
+
+    // the peaks
+    const tail = route.line && [X(route.line[route.line.length - 1]), Y(route.line[route.line.length - 1])];
+    const tips = [], pk = m.peaks.map((q, i) => { const p = peakAt(q); return {q, i, x: X(p), y: Y(p), tx: X(p), ty: Y(p)}; });
+    for (let n = 0; n < 30; n++) for (const a of pk) for (const b of pk) if (a !== b) { const dx = b.x - a.x || .1, dy = b.y - a.y, d = Math.hypot(dx, dy), need = 2 * R + 6; if (d < need) { const s = (need - d) / 2 / d; a.x -= dx * s; a.y -= dy * s; b.x += dx * s; b.y += dy * s; } }
+    pk.forEach(({q, i, x, y, tx, ty}) => {
+      const key = "peak" + (i + 1), no = q.lv > rank, sure = q.sure === "seen", ring = Math.max(R + 7, Math.min(q.r * k, small ? 34 : 56));
+      const side = {L: "Left", R: "Right", B: "Left and right", Lr: "Left, shorter right", Rl: "Right, shorter left"}[q.d];
+      const item = {key, n: i + 1, kind: "peak", title: q.n, text: `${side}. ${q.who}. ${q.t}`, side, who: q.who, sure: q.sure, tone: q.lv === 2 ? "expert" : no ? "muted" : null};
+      list.push(item);
+      if (!inFrame(x, y, -4)) return;
+      let g = "";
+      if (!sure) mid.push(group(key, `<circle class="bm-halo" cx="${f1(tx)}" cy="${f1(ty)}" r="${f1(ring)}"/>`, no ? " bm-quiet" : ""));
+      let runs = "";
+      q.go.forEach((a, j) => {
+        const s = Math.sin(a * RAD), t = -Math.cos(a * RAD);
+        let l = (small ? 31 : 46) * (j && q.d !== "B" ? .7 : 1);
+        while (l > 17 && (tips.some(o => Math.hypot(x + s * (R + l) - o[0], y + t * (R + l) - o[1]) < 17) || tail && Math.hypot(x + s * (R + l) - tail[0], y + t * (R + l) - tail[1]) < 20 || pk.some(o => o.i !== i && Math.hypot(x + s * (R + l) - o.x, y + t * (R + l) - o.y) < R + (small ? 9 : 13)))) l -= 3;
+        tips.push([x + s * (R + l), y + t * (R + l)]);
+        const bend = (s > 0 ? 1 : -1) * l * .16;
+        const x0 = x + s * (R + 3), y0 = y + t * (R + 3), x1 = x + s * (R + l), y1 = y + t * (R + l), mx = (x0 + x1) / 2 + t * bend, my = (y0 + y1) / 2 - s * bend;
+        const turn = Math.atan2(y1 - my, x1 - mx) / RAD + 90;
+        const d = `M${f1(x0)} ${f1(y0)}Q${f1(mx)} ${f1(my)} ${f1(x1)} ${f1(y1)}`;
+        runs += `<path class="bm-runback" d="${d}"/>${head(x1, y1, turn, small ? 8.5 : 10, "bm-runheadback")}<path class="bm-run" d="${d}"/>${head(x1, y1, turn, small ? 8 : 9.5, "bm-runhead")}`;
+        for (const f of [.35, .75, 1]) soft.push(box(mix(x0, x1, f), mix(y0, y1, f), 12, 12));
+      });
+      mid.push(group(key, runs, no ? " bm-quiet" : ""));
+      g += `<circle class="bm-dot" cx="${f1(x)}" cy="${f1(y)}" r="${R}"/><text class="bm-n" x="${f1(x)}" y="${f1(y)}" dy=".355em">${i + 1}</text>`;
+      top.push(group(key, g, no ? " bm-quiet" : ""));
+      boxes.push(box(x, y, 2 * R + 2, 2 * R + 2, key));
+      if (!small) names.push({text: q.n, x, y, gap: R, key, rank: 2, up: 1, plain: no});
+    });
+
+    // the way out, or where beginners stand
+    const first = [];
+    if (route.line) {
+      const p = route.line.map(q => [X(q), Y(q)]), e = p[p.length - 1], b = p[p.length - 2];
+      for (const q of pk) { const d = Math.hypot(e[0] - q.x, e[1] - q.y), need = R + 12; if (d < need) { const l = Math.hypot(b[0] - e[0], b[1] - e[1]) || 1, cut = Math.min(l * .7, need - d + 4); e[0] += (b[0] - e[0]) / l * cut; e[1] += (b[1] - e[1]) / l * cut; } }
+      const d = rounded(p, Math.max(18, 45 * k)), a = Math.atan2(e[1] - b[1], e[0] - b[0]) / RAD + 90, s = p[0];
+      top.unshift(group("out", `<path class="bm-wayback" d="${d}"/>${head(e[0], e[1], a, small ? 13 : 15.5, "bm-wayheadback")}<path class="bm-way" pathLength="1" d="${d}"/><path class="bm-ants" d="${d}"/>${head(e[0], e[1], a, small ? 11 : 13, "bm-wayhead")}<circle class="bm-start" cx="${f1(s[0])}" cy="${f1(s[1])}" r="${R}"/>${arrow(s[0], s[1], Math.atan2(p[1][1] - s[1], p[1][0] - s[0]) / RAD + 90, R * .55)}`));
+      p.forEach((q, i) => { if (i) for (let t = 0; t <= 1; t += .12) soft.push(box(mix(p[i - 1][0], q[0], t), mix(p[i - 1][1], q[1], t), 14, 14)); });
+      boxes.push(box(s[0], s[1], 2 * R + 2, 2 * R + 2, "out"));
+      names.push({text: "Paddle out here", x: s[0], y: s[1], gap: R, key: "out", tone: "way", rank: 0, must: 1});
+      const w = route.w;
+      first.push({key: "out", n: null, kind: "out", title: "Paddle out here", text: [w.text, ...(w.warn || [])].join(" "), tone: "way", note: route.other ? `Worked out for ${String(w.h).padStart(2, "0")}:00. Tide or waves differ now, so look again.` : null});
+      if (first[0].note) first[0].text += " " + first[0].note;
+    } else if (route.stay) {
+      let p = local(route.stay), a = m.in[2];
+      if (readGround()) { p = edge(p, a); for (let i = 0; i < 30 && depth(p) < .55; i++) p = step(p, a, 3); }
+      const rx = Math.max(30, 48 * k), ry = Math.max(13, 15 * k), x = clamp(X(p), rx + 8, W - rx - 8), y = Y(p);
+      top.unshift(group("out", `<ellipse class="bm-stay" cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" transform="rotate(${a} ${f1(x)} ${f1(y)})"/>${man(x, y - 1)}`));
+      boxes.push(box(x, y, rx * 1.7, ry * 2, "out"));
+      names.push({text: "Stay here", x, y, gap: ry, key: "out", tone: "good", rank: 0, must: 1});
+      first.push({key: "out", n: null, kind: "out", title: "Stay here, waist deep", text: route.none, tone: "good"});
+    } else if (route.hint) {
+      const p = step(edge(route.hint, route.hint[2]), route.hint[2], -6), x = X(p), y = Y(p);
+      if (inFrame(x, y, 12)) {
+        top.unshift(group("out", `<circle class="bm-maybe" cx="${f1(x)}" cy="${f1(y)}" r="${R}"/><text class="bm-q" x="${f1(x)}" y="${f1(y)}" dy=".355em">?</text>`));
+        boxes.push(box(x, y, 2 * R + 2, 2 * R + 2, "out"));
+        names.push({text: "Often easier here", x, y, gap: R, key: "out", tone: "maybe", rank: 0, must: 1});
+      }
+      first.push({key: "out", n: null, kind: "out", title: "No marked way out", text: route.none, tone: "warn"});
+    } else first.push({key: "out", n: null, kind: "out", title: beginner ? "Not for beginners" : "No marked way out", text: route.none, tone: "warn"});
+
+    // back to the sand
+    if (!beginner || route.stay) {
+      const p = edge(m.in, m.in[2]), a = m.in[2], far = step(p, a, clamp((face() || .6) * m.brk[0] * .55, 30 / k, 48 / k + 10)), x = X(p), y = Y(p), x2 = X(far), y2 = Y(far);
+      if (!route.stay && inFrame(x, y, 8)) {
+        mid.push(group("in", `<path class="bm-inback" d="${path([[x2, y2], [x, y]])}"/><path class="bm-in" d="${path([[x2, y2], [x, y]])}"/><circle class="bm-end" cx="${f1(x)}" cy="${f1(y)}" r="${R - 2}"/>${arrow(x, y, a + 180, R * .48, "bm-inarrow")}`));
+        boxes.push(box(x, y, 2 * R, 2 * R, "in"));
+        soft.push(box(mix(x, x2, .5), mix(y, y2, .5), 12, 20), box(x2, y2, 12, 14));
+        names.push({text: "Come in here", x, y, gap: R - 2, key: "in", rank: 1, must: 1, down: 1});
+      }
+      list.push({key: "in", n: null, kind: "in", title: "Come in here", text: m.in_t, tone: null});
+    }
+
+    // car park and steps
+    const P = [X(m.park), Y(m.park)];
+    if (inFrame(P[0], P[1], 14)) {
+      back.push(group("park", `<rect class="bm-p" x="${f1(P[0] - 10)}" y="${f1(P[1] - 10)}" width="20" height="20" rx="5"/><text class="bm-pt" x="${f1(P[0])}" y="${f1(P[1])}" dy=".355em">P</text>`));
+      boxes.push(box(P[0], P[1], 22, 22, "park"));
+    }
+    for (const q of m.steps) {
+      const x = X(q), y = Y(q);
+      if (!inFrame(x, y, 14) || boxes.some(b => hit(box(x, y, 20, 20), b, 2))) continue;
+      back.push(group("park", `<rect class="bm-p" x="${f1(x - 9)}" y="${f1(y - 9)}" width="18" height="18" rx="5"/><path class="bm-steps" d="M${f1(x - 5)} ${f1(y - 4.5)}h3.4v3.2h3.4v3.2h3.4v3"/>`));
+      boxes.push(box(x, y, 20, 20, "park"));
+    }
+    const said = ((S.spot && S.spot.more) || ((S.D.spots || []).find(s => s.id === id()) || {}).more || {}).access;
+    list.push({key: "park", n: null, kind: "park", title: inFrame(P[0], P[1], 14) ? "Car park" : "Car park, outside the map", text: said || "", tone: null});
+    if (people.length) list.push({key: "crowd", n: null, kind: "crowd", title: "Where people wait", text: "The dots show the area, from webcam pictures of many days at this tide and size. Not a count for today.", tone: null});
+    for (const [t, u, v] of m.marks) if (!small) names.push({text: t, x: X([u, v]), y: Y([u, v]), gap: -8, key: "mark", tone: "mark", rank: 5});
+
+    // names, the important ones first; none covers another, a marker or the frame
+    const size = small ? 13 : 14, font = getComputedStyle(root).fontFamily, tags = [];
+    names.sort((a, b) => a.rank - b.rank);
+    for (const q of names) {
+      pen.font = `600 ${size}px ${font}`;
+      const mark = q.tone === "mark", w = Math.ceil(pen.measureText(q.text).width) + (mark ? 4 : 16), h = size + (mark ? 4 : 10);
+      let best = null;
+      for (const far of q.gap < 1 ? [0, 14, 26, 40] : [4, 10, 18, 30, 44, 62, 84, 110]) for (let a = 0; a < 360; a += 22.5) {
+        const s = Math.sin(a * RAD), t = -Math.cos(a * RAD), reach = q.gap + far, x = q.x + s * (reach + w / 2 * Math.abs(s)), y = q.y + t * (reach + h / 2 * Math.abs(t) + (Math.abs(s) > .9 ? 0 : 0)), b = box(x, y, w, h, q.key);
+        if (b.x < 7 || b.y < 7 || b.x + w > W - 7 || b.y + h > H - 7 || boxes.some(o => hit(b, o, 3))) continue;
+        let cost = far * 1.1 + 26 * soft.filter(o => hit(b, o, 1)).length;
+        if (q.up) cost += 7 * (1 + Math.cos(a * RAD - Math.PI)) * 0 + 9 * (1 - Math.cos(a * RAD));
+        if (q.key === "out" || q.down) cost += 10 * (1 + Math.cos(a * RAD));
+        if (!best || cost < best.cost) best = {cost, b, far, x, y};
+      }
+      if (!best || !q.must && best.cost > (q.rank === 3 ? small ? 44 : 70 : q.rank === 5 ? 30 : 90)) continue;
+      boxes.push(best.b);
+      const {b} = best, nx = clamp(q.x, b.x + 6, b.x + b.w - 6), ny = clamp(q.y, b.y, b.y + b.h), string = best.far > 20 ? `<path class="bm-string" d="${path([[q.x + (nx - q.x) * .3, q.y + (ny - q.y) * .3], [nx, ny]])}"/>` : "";
+      tags.push(group(q.key, string + (mark ? "" : `<rect class="bm-tag bm-${q.tone || "plain"}" x="${f1(b.x)}" y="${f1(b.y)}" width="${w}" height="${h}" rx="${h / 2}"/>`) + `<text class="bm-t bm-t-${q.tone || "plain"}" x="${f1(b.x + w / 2)}" y="${f1(b.y + h / 2)}" dy=".345em" font-size="${size}">${esc(q.text)}</text>`, q.plain ? " bm-quiet" : ""));
+    }
+
+    const flowing = flow();
+    crowd = crowd.filter(([x, y]) => inFrame(x, y, 6) && !boxes.some(o => hit(box(x, y, 5, 5), o, 1)));
+    if (crowd.length) mid.unshift(group("crowd", crowd.map(([x, y]) => `<circle class="bm-person" cx="${f1(x)}" cy="${f1(y)}" r="${small ? 2.2 : 3}"/>`).join("")));
+    const north = -m.view;
+    const frame = `<g class="bm-scale"><rect x="6" y="${H - 34}" width="${f1(bar + 18)}" height="28" rx="8"/><text x="${f1(sx + bar / 2 + 3)}" y="${H - 18}" font-size="13">100 m</text><path d="M${sx + 3} ${sy - 3}v4h${f1(bar)}v-4"/></g>`
+      + `<g class="bm-north" transform="translate(${nx} 33)"><circle r="15"/><path class="bm-needle" transform="rotate(${north})" d="M0 -26L7.6 -16.4Q0 -19.6 -7.6 -16.4Z"/><text dy=".355em" font-size="14">N</text></g>`;
+    const label = `Map of the beach seen from the sand, sea at the top. ${first[0].title}. ${list.filter(x => x.kind === "peak").map(x => `Peak ${x.n}: ${x.title}`).join(", ")}.`;
+    over.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}"><defs><pattern id="bm-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" class="bm-hatch"/></pattern></defs>${back.join("")}${mid.join("")}${flowing}${top.join("")}${tags.join("")}${frame}</svg>`;
+    const order = {out: 0, peak: 1, in: 2, avoid: 3, current: 4, crowd: 5, park: 6};
+    items = first.concat(list).sort((a, b) => order[a.kind] - order[b.kind]);
+    source = [route.line ? `Way out from satellite pictures${route.w.seen_on ? `, last seen ${date(route.w.seen_on)}` : ""}.` : "", m.peaks.length ? m.peaks.some(q => q.sure === "seen") ? "Peaks without a ring were measured on webcam pictures, the others are approximate." : "Peaks are approximate." : "No fixed peaks known.",
+      surveyed() && face() ? `White water: where sets of ${face().toFixed(1)} m break at this tide.` : "", "Aerial picture 2025, sea floor survey 2011: sandbanks move."].filter(Boolean).join(" ");
+  }
+  const scatter = Array.from({length: 24}, (_, i) => { const r = Math.sqrt((i + .6) / 14) * 1.25, t = i * 2.39996; return [r * Math.cos(t) * .9 + .12 * Math.sin(i * 7.1), r * Math.sin(t) + .16 * Math.cos(i * 4.3)]; });
+  const arrow = (x, y, a, s, cls = "bm-startarrow") => `<path class="${cls}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" d="M0 ${f1(s)}V${f1(-s)}M${f1(-s * .75)} ${f1(-s * .2)}L0 ${f1(-s)}L${f1(s * .75)} ${f1(-s * .2)}"/>`;
+  const man = (x, y) => `<g class="bm-man" transform="translate(${f1(x)} ${f1(y)})"><circle cy="-5" r="2.7"/><path d="M0 -1.5v5M-4.6 .2L0 -.8L4.6 .2M-7.5 5.2q1.9 -1.7 3.8 0t3.7 0t3.7 0t3.8 0"/></g>`;
+  const date = t => { const [, m, d] = t.split("-"); return `${+d} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]}`; };
+
+  // ---- size and life -----------------------------------------------------------------------------------------------
+  function fit() {
+    const w = Math.round(host.clientWidth || root.clientWidth), m = M();
+    if (!w || !m) return false;
+    const [l, r, near] = m.box, light = S.D.hours.map((_, i) => i).filter(i => face(i));
+    const far = Math.max(m.box[3], ...m.peaks.flatMap(q => light.map(i => outer(q, i)[1] + 70))), wide = r - l, tall = far - near;      // the same frame all day
+
+    const ratio = S.ratio || clamp(tall / wide * 1.12, w < 520 ? .92 : .58, w < 520 ? 1.08 : .7);
+    const h = Math.round(w * ratio), d = Math.min(3, (doc.defaultView || window).devicePixelRatio || 1);
+    k = Math.min((w - 16) / wide, (h - 16) / tall);
+    cu = (l + r) / 2;
+    const spare = h / k - tall;                                    // room left over: down to the car park when that is near, otherwise shared
+    let low = near - spare * .45;
+    if (m.park[1] < near + 20 && Math.abs(m.park[0] - cu) < w / k / 2 - 14 / k) low = clamp(m.park[1] - 26 / k, near - spare * .85, near - spare * .3);
+    cv = low + h / k / 2;
+    if (w !== W || h !== H || d !== dpr) { W = w; H = h; dpr = d; root.style.height = h + "px"; canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
+    return true;
+  }
+  function wantPhoto() {
+    if (photoFor === id()) return;
+    const mine = photoFor = id(), img = new Image();
+    photo = null; img.decoding = "async";
+    img.onload = () => { if (!dead && photoFor === mine) { photo = img; draw(); } };
+    img.src = (S.base || "") + `land/${mine}.webp`;
+  }
+  function draw() {
+    if (dead || !fit()) return;
+    paint(); overlay();
+    host.dispatchEvent(new CustomEvent("bm-legend", {bubbles: true}));
+  }
+  const pick = e => { const g = e.target.closest && e.target.closest(".bm-i"); if (g && g.dataset.k !== "mark") host.dispatchEvent(new CustomEvent("bm-select", {bubbles: true, detail: {key: g.dataset.k}})); };
+  over.addEventListener("click", pick);
+  const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => { if (Math.abs(host.clientWidth - W) > 1) draw(); });
+  if (watch) watch.observe(host);
+  wantPhoto(); draw();
+  const calm = setTimeout(() => root.classList.remove("bm-new"), 1600);
+
+  return {
+    update(more) { Object.assign(S, more || {}); if (more && more.spot && !more.map) S.map = null; wantPhoto(); draw(); return this; },
+    highlight(key) {
+      lit = key || null;
+      root.toggleAttribute("data-lit", !!lit);
+      for (const g of over.querySelectorAll(".bm-i")) g.classList.toggle("on", g.dataset.k === lit);
+    },
+    destroy() { dead = true; clearTimeout(calm); if (watch) watch.disconnect(); over.removeEventListener("click", pick); root.remove(); },
+    get legend() { return items; },
+    get source() { return source; },
+    el: root,
+  };
+}
+/* The map keeps its own colours in light and dark: they have to work on a photograph. */
+beachMap.css = `
+.bm{--bm-ink:#0b2433;--bm-way:#0a4a86;--bm-paper:#fff;--bm-warn:#d23b1a;--bm-good:#0f7a4d;position:relative;overflow:hidden;width:100%;border-radius:var(--r,14px);background:#a9d3d8;font-weight:600;user-select:none;-webkit-user-select:none}
+.bm-c,.bm-o,.bm-o svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bm text{font-family:inherit;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
+.bm-i{transition:opacity .16s;cursor:pointer}
+.bm[data-lit] .bm-i{opacity:.25}.bm[data-lit] .bm-i.on{opacity:1}
+.bm-way,.bm-wayback,.bm-ants,.bm-run,.bm-runback,.bm-in,.bm-inback,.bm-ripline,.bm-flow path,.bm-string,.bm-startarrow,.bm-inarrow,.bm-steps,.bm-man path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bm-wayback{stroke:var(--bm-paper);stroke-width:11}.bm-way{stroke:var(--bm-way);stroke-width:6.5}.bm-ants{stroke:#fff;stroke-width:2.2;stroke-dasharray:.1 11}
+.bm-wayhead{fill:var(--bm-way)}.bm-wayheadback{fill:var(--bm-paper);stroke:var(--bm-paper);stroke-width:5;stroke-linejoin:round}
+.bm-start{fill:var(--bm-way);stroke:var(--bm-paper);stroke-width:2.5}.bm-startarrow{stroke:#fff;stroke-width:2.6}.bm-maybe{fill:#fff;stroke:var(--bm-way);stroke-width:2.5;stroke-dasharray:4 3.4}.bm-q{fill:var(--bm-way);font-size:16px}.bm-t-maybe{fill:var(--bm-way)}
+.bm-dot{fill:var(--bm-ink);stroke:var(--bm-paper);stroke-width:2.5}.bm-n{fill:#fff;font-size:15px}
+.bm-halo{fill:rgba(255,255,255,.2);stroke:#fff;stroke-width:1.6;stroke-dasharray:3 5;stroke-linecap:round}
+.bm-run{stroke:#fff;stroke-width:3.4}.bm-runback{stroke:var(--bm-ink);stroke-width:6.4}.bm-runhead{fill:#fff}.bm-runheadback{fill:var(--bm-ink);stroke:var(--bm-ink);stroke-width:3.4;stroke-linejoin:round}
+.bm-quiet{opacity:.62}
+.bm-in{stroke:var(--bm-ink);stroke-width:3;stroke-dasharray:.1 6.5}.bm-inback{stroke:#fff;stroke-width:6.5}.bm-end{fill:#fff;stroke:var(--bm-ink);stroke-width:2.5}.bm-inarrow{stroke:var(--bm-ink);stroke-width:2.4}
+.bm-no{fill:url(#bm-hatch);stroke:var(--bm-warn);stroke-width:1.6;stroke-dasharray:5 4}.bm-hatch{stroke:var(--bm-warn);stroke-width:3;opacity:.5}
+.bm-ripline{stroke:var(--bm-warn);stroke-width:3.4}.bm-riphead{fill:var(--bm-warn)}
+.bm-person{fill:var(--bm-ink);stroke:#fff;stroke-width:1.2;opacity:.8}
+.bm-flow{opacity:.62}.bm-flow path{stroke:var(--bm-ink)}.bm-flow .bm-flowback{stroke:#fff;opacity:.55}.bm-flow .bm-flowhead{fill:var(--bm-ink);stroke:none}
+.bm-bad{opacity:.95}.bm-bad path{stroke:var(--bm-warn)}.bm-bad .bm-flowhead{fill:var(--bm-warn)}
+.bm-stay{fill:rgba(255,255,255,.72);stroke:var(--bm-good);stroke-width:2.6}.bm-man circle{fill:var(--bm-good)}.bm-man path{stroke:var(--bm-good);stroke-width:2.2}
+.bm-tag{fill:var(--bm-paper);stroke:rgba(11,36,51,.18);stroke-width:1}.bm-tag.bm-way{fill:var(--bm-way);stroke:#fff;stroke-width:1.5}.bm-tag.bm-good{fill:var(--bm-good);stroke:#fff;stroke-width:1.5}
+.bm-t{fill:var(--bm-ink)}.bm-t-way,.bm-t-good{fill:#fff}.bm-t-warn{fill:#a82a0e}
+.bm-t-mark{fill:var(--bm-ink);paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:4px;stroke-linejoin:round}
+.bm-string{stroke:var(--bm-paper);stroke-width:1.6}
+.bm-p{fill:var(--bm-way);stroke:#fff;stroke-width:1.5}.bm-pt{fill:#fff;font-size:14px}.bm-steps{stroke:#fff;stroke-width:2}
+.bm-scale rect,.bm-north circle{fill:rgba(255,255,255,.88)}.bm-scale path{fill:none;stroke:var(--bm-ink);stroke-width:2}.bm-scale text,.bm-north text{fill:var(--bm-ink)}.bm-needle{fill:var(--bm-warn)}
+@media (prefers-reduced-motion:no-preference){.bm-ants{animation:bm-ants 1.1s linear 14}.bm-new .bm-way{stroke-dasharray:1;animation:bm-draw 1.1s .15s cubic-bezier(.3,.6,.2,1) backwards}}
+@keyframes bm-ants{to{stroke-dashoffset:-11.1}}@keyframes bm-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-color-scheme:dark){.bm-c{filter:brightness(.84)}}
+@media print{.bm{break-inside:avoid}}
+`;
+if (typeof module !== "undefined") module.exports = {beachMap};
