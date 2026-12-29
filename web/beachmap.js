@@ -369,16 +369,17 @@ function beachMap(host, opts) {
     const past = day().d < (S.D.built || "").slice(0, 10);
     if (lv === "beginner") {
       const no = t => stop("Not for beginners", t);
-      if (!all) return {later: 1, title: past ? "This day is over" : "Too far ahead to say where to stand", none: ""};
+      if (!all && past) return {later: 1, title: "This day is over", none: ""};
       if (now && now[2] === 3) return no("Dangerous current at this hour. Stay on the sand.");
-      if (/^Wind/.test((halt() || {}).title || "")) return stop(halt().title, halt().text);
+      if (halt() && (!all || /^Wind/.test(halt().title))) return stop(halt().title, halt().text);
+      if (!all) return {later: 1, title: "Too far ahead to say where to stand", none: ""};
       if (!w || !w.stay || !m.stand) return no(w && w.beginner && w.beginner.split(/(?<=\.) /).filter(t => !t.startsWith("Use ")).join(" ") || "Not at this hour. Stay on the sand.");
       return face() > m.max[0] ? no("Too big for beginners at this hour. Stay on the sand.") : {stand: 1, title: "Waist deep at most", none: m.stand[3]};
     }
+    if (now && now[2] === 3 && !past) return stop("Dangerous current", "Faster than most can paddle. No way out shown.");      // danger speaks first, also on the days that are too far off for a way out
+    if (halt() && !past) return {...stop(halt().title, halt().text), calm: !/^Stay out/.test(halt().title)};
     if (!all) return {later: 1, ...open(past ? "This day is over." : "Too far ahead to say. The way out shows from three days before.")};
     if (!w) return {...stop("No surf at this hour", "No light, a storm or no forecast."), calm: 1};
-    if (now && now[2] === 3) return stop("Dangerous current", "Faster than most can paddle. No way out shown.");
-    if (halt()) return {...stop(halt().title, halt().text), calm: !/^Stay out/.test(halt().title)};
     if (/^Too big/.test(w.text)) return open("We know no way out at this size.");
     if (!w.ok) return open(plain(w.text), m.hint.find(h => rank > 1 && w.text.includes("easier: " + h[3]) && (rank === 3 || !h[4])));      // the place the text names, never as a line
     if (!w.levels.includes(lv)) return open("We know no way out for your level at this size.");
@@ -456,7 +457,7 @@ function beachMap(host, opts) {
         back.push(group(key, `<linearGradient id="bm-${key}" gradientUnits="userSpaceOnUse" x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B[0])}" y2="${f1(B[1])}"><stop stop-color="${tint}" stop-opacity="${word > 1 ? .62 : .46}"/><stop offset="1" stop-color="${tint}" stop-opacity=".08"/></linearGradient><path class="bm-no" style="fill:url(#bm-${key})" d="M${a1}Q${m1} ${b1}Q${f1(B[0] + Math.sin(q.a * RAD) * w1 * .9)} ${f1(B[1] - Math.cos(q.a * RAD) * w1 * .9)} ${b2}Q${m2} ${a2}Z"/><path class="bm-ripline" d="${path([from, tip])}"/>${head(tip[0], tip[1], q.a, small ? 9 : 11, "bm-riphead")}`, "", c && c[3] === "middle channels" ? "current" : ""));
         if (inFrame(mx, my, 4) || inFrame(A[0], A[1], 4)) { shown.add(key); if (c && c[3] === "middle channels") shown.add("current"); }
         for (const t of [.12, .3, .5, .7, .88]) thing(mix(A[0], B[0], t), mix(A[1], B[1], t), w0 * (t < .2 ? 3.6 : 2.2), l * k / 5, key);
-        names.push({text: title, kind: "avoid", sign: pull, key, rank: 1, spots: [.5, .6, .4, .7, .3, .8, .2, .95, .05].map(t => [mix(A[0], B[0], t), mix(A[1], B[1], t)])});
+        names.push({text: title, kind: "avoid", sign: pull, key, rank: .5, spots: [.5, .6, .4, .7, .3, .8, .2, .95, .05].map(t => [mix(A[0], B[0], t), mix(A[1], B[1], t)])});
       } else {
         const x = X(q.p), y = Y(q.p), rx = Math.max(13, q.r[0] * k), ry = Math.max(13, q.r[1] * k), blob = [], [ex, ey] = extent(q).map(r => Math.max(13, r * k));
         if (x + ex < 12 || x - ex > W - 12 || y + ey < 12 || y - ey > H - 12) return;
@@ -466,7 +467,7 @@ function beachMap(host, opts) {
         back.push(group(key, `<path class="bm-no bm-hard" transform="translate(${f1(x)} ${f1(y)}) rotate(${q.a})" d="${loop}"/>`));
         thing(x, y, ex * 1.9, ey * 1.9, key);
         const c0 = Math.cos(q.a * RAD), s0 = Math.sin(q.a * RAD);
-        names.push({text: title, kind: "avoid", sign: q.k === "boat" ? "mind" : "rock", key, rank: 1, spots: [[0, 0], [.35, 0], [-.35, 0], [0, .4], [0, -.4], [.65, 0], [-.65, 0], [.45, .45], [-.45, .45], [.45, -.45], [-.45, -.45], [.85, 0], [-.85, 0], [0, .8], [0, -.8]].map(([a, b]) => [clamp(x + a * rx * c0 - b * ry * s0, 23, W - 23), clamp(y + a * rx * s0 + b * ry * c0, 23, H - 23)])});      // of a zone cut by the edge the sign stands in what is left
+        names.push({text: title, short: small && q.k !== "boat" ? (/reef|ledge|caves|boulders/i.exec(title) || ["Rocks"])[0].replace(/^./, c => c.toUpperCase()) : "", kind: "avoid", sign: q.k === "boat" ? "mind" : "rock", key, rank: 1, spots: [[0, 0], [.35, 0], [-.35, 0], [0, .4], [0, -.4], [.65, 0], [-.65, 0], [.45, .45], [-.45, .45], [.45, -.45], [-.45, -.45], [.85, 0], [-.85, 0], [0, .8], [0, -.8], [0, 1.2], [0, -1.2], [0, 1.5], [0, -1.5], [.5, 1.1], [-.5, 1.1], [.5, -1.1], [-.5, -1.1]].map(([a, b]) => [clamp(x + a * rx * c0 - b * ry * s0, 23, W - 23), clamp(y + a * rx * s0 + b * ry * c0, 23, H - 23)])});      // of a zone cut by the edge the sign stands in what is left
       }
     });
 
@@ -511,7 +512,7 @@ function beachMap(host, opts) {
     const from = t => t && t[0] > -10, asleep = q => /swell from the east/.test(q.t), turns = ((day().incidence || {})[id()] || []).filter(Boolean), sleeps = turns.filter(from).length * 2 > turns.length;      // a peak that needs east swell, on a day mostly without
     const reef = q => rank <= 1 && (/reef|ledge|urchin/i.test(q.n + " " + q.t) || /rock/i.test(q.t) && !/sand/i.test(q.t)) ? 1 : 0;
     const order2 = m.peaks.map((q, i) => ({i, f: fit[i] >= 1 && sleeps && asleep(q) ? .5 : fit[i], r: reef(q)})).sort((a, b) => b.f - a.f || a.r - b.r || a.i - b.i).map(x => x.i);      // their numbers follow the list: the one the way out leads to, yours, sand before reef for those who still learn, easier ones, those above your level. The same all day
-    const yours = m.peaks.map((q, i) => fair && fit[i] >= 1 && !(from(turned) && asleep(q)));
+    const yours = m.peaks.map((q, i) => fit[i] === 2 && !!route.line || fair && fit[i] >= 1 && !(from(turned) && asleep(q)));      // where the way out ends is never a grey peak
     const reason = (q, i) => yours[i] || S.good === false || route.stop ? "" : q.lv > rank ? "Above your level" : /bodyboard/i.test(q.who) && reach(q) < 0 ? "For bodyboarders" : reach(q) < 0 ? "Rarely worth it" : from(turned) && asleep(q) ? "Needs east swell" : fair && route.line && fit[i] === 0 ? "Easier" : "";      // a grey peak says why, unless the whole beach or hour is not worth it: that stands on the map
     const tips = [], blades = [], pk = (beginner || route.stop ? [] : order2).map((i, n) => { const q = m.peaks[i], p = peakAt(q); return {q, i, n: n + 1, mine: yours[i], r: yours[i] ? R : small ? 11 : 12, x: X(p), y: Y(p), tx: X(p), ty: Y(p)}; });
     for (let n = 0; n < 30; n++) for (const a of pk) for (const b of pk) if (a !== b) { const dx = b.x - a.x || .1, dy = b.y - a.y, d = Math.hypot(dx, dy), need = 2 * R + 6; if (d < need) { const s = (need - d) / 2 / d; a.x -= dx * s; a.y -= dy * s; b.x += dx * s; b.y += dy * s; } }
@@ -630,14 +631,14 @@ function beachMap(host, opts) {
       });
       else {
         for (const s of [1, -1]) add({x: s > 0 ? q.x : q.x - q.r - tw - 14, y: q.y - h / 2, w: q.r + tw + 14, h, key: q.key}, (q.up ? 6 : q.down ? 4 : 0) + (s < 0), {s});
-        for (const s of [1, -1]) for (const f of [0, .2, -.2, .36, -.36]) add(box(q.x + f * tw, q.y + s * (q.r + h / 2 + 1), tw + 20, h, q.key), (q.up ? s > 0 : s < 0) * 10 + 2 + Math.abs(f) * 8, {s: 0});
+        for (const s of [1, -1]) for (const f of [0, .2, -.2, .36, -.36]) add(box(clamp(q.x + f * tw, tw / 2 + 17, W - tw / 2 - 17), q.y + s * (q.r + h / 2 + 1), tw + 20, h, q.key), (q.up ? s > 0 : s < 0) * 10 + 2 + Math.abs(f) * 8, {s: 0});
       }
       const best = tries.sort((a, b) => a.cost - b.cost)[0], clear = best && (q.must || best.cost < (q.kind === "avoid" ? 130 : 40));      // what to keep away from has its name if it fits at all, over a faint line rather than not
-      if (q.kind === "avoid" && !clear) {                         // no room for the name: the sign alone
+      if (q.kind === "avoid" && !clear && (!q.short || q.short === q.text)) {                         // no room for the name: the sign alone
         const at = q.spots.find(([x, y]) => { const b = box(x, y, h, h, q.key); return free(b, 1) && !soft.some(o => !own(o) && hit(b, o)); });
         if (at) signs.push({key: q.key, x: at[0], y: at[1]}), tags.push(group(q.key, sign(q.sign || "avoid", ...at, r0))), boxes.push(box(...at, h, h, q.key));
       }
-      if (!clear && q.short) names.unshift({...q, text: q.short, short: ""});
+      if (!clear && q.short && q.short !== q.text) names.unshift({...q, text: q.short, short: ""});
       if (!clear) continue;
       const {b, s} = best, tone = q.tone || "plain";
       list.concat(first).filter(o => o.key === q.key).forEach(o => o.named = true);      // its name stands on the map

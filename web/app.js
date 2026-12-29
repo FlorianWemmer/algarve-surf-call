@@ -623,7 +623,7 @@ function drawMap() {
   // As tall as the words beside it. It only grows while the hours change, so nothing jumps.
   const words = $('mapPanel').querySelector('.side'), key = S.day + s.id;
   if (!wideScreen.matches) return void delete chart.tall;
-  chart.tall = {key, h: Math.max(chart.tall?.key === key ? chart.tall.h : 0, [...words.children].at(-1).getBoundingClientRect().bottom - words.getBoundingClientRect().top + 24)};
+  chart.tall = {key, h: Math.max(chart.tall?.key === key ? chart.tall.h : 0, Math.max(...[...words.children].map(x => x.getBoundingClientRect().bottom)) - words.getBoundingClientRect().top + 24)};
   if (chart.tall.h > $('beachmap').offsetHeight) { chart.update({tall: Math.round(chart.tall.h)}); drawKeys(); }
 }
 function drawKeys() {
@@ -632,9 +632,9 @@ function drawKeys() {
   $('mapTitle').textContent = legend.some(k => k.kind === 'stand') ? `Where to stand at ${p2(D.hours[S.hour])}:00` : legend.some(k => k.title === 'Paddle out') ? `Where to paddle out at ${p2(D.hours[S.hour])}:00` : 'Beach map';
   if (!legend.some(k => k.key === S.mark)) S.mark = null;
   chart.highlight?.(S.mark);
-  // Only what the map itself does not say. The car park, the current and why to stay out stand elsewhere on the page. Two zones with one name share a line.
+  // Only what the map itself does not say. The car park and the current stand elsewhere on the page, why to stay out too: on a phone the map says it right above. Two zones with one name share a line.
   const texts = k => k.kind === 'avoid' ? [...new Set(legend.filter(x => x.kind === k.kind && x.title === k.title).map(x => x.text))].filter(Boolean).join(' ') : k.text;
-  const all = legend.filter(k => !['park', 'current', 'stop', ...(profile.level === 'beginner' ? [] : ['later'])].includes(k.kind) && !(k.kind === 'avoid' && legend.find(x => x.title === k.title) !== k));
+  const all = legend.filter(k => !['park', 'current', ...(wideScreen.matches ? [] : ['stop']), ...(profile.level === 'beginner' ? [] : ['later'])].includes(k.kind) && !(k.kind === 'avoid' && legend.find(x => x.title === k.title) !== k));
   // What has something to say gets a line. A peak that is not for you is only its name and why, unless its text warns of something. What has no name on the map is named in one row.
   const line = k => texts(k) && !(k.kind === 'peak' && k.quiet && !/rock|reef|rip|current|shallow|cliff/i.test(k.text)), lines = all.filter(line), rest = all.filter(k => !line(k) && (k.fit || !k.named || !lines.length));
   const look = k => [k.key === S.mark && 'on', k.quiet && 'dim'].filter(Boolean).join(' '), why = k => k.fit ? ', ' + k.fit.toLowerCase() : '';
