@@ -384,7 +384,7 @@ function surfFacts(D) {
     const n = opening(N, win), get = key => FACTS[key](q, day, spot, n), cell = (x, more) => x && Object.assign({icon: x.icon, label: x.label, text: x.value, tone: x.tone}, more);
     const hard = hardest(day, spot, N, n), pull = day.current ? FACTS.current(q, day, spot, hard) : null;
     return {
-      size: cell(get("size"), {range: likely(day, spot, N).replace(" to ", "–")}), wind: cell(get("wind"), q.level === "beginner" && N.some(k => carries(day.h[spot][k])) ? {tone: "danger"} : {}), crowd: cell(get("crowd")), direction: cell(get("direction")), tide: cell(get("tide")),
+      size: cell(get("size"), {range: likely(day, spot, [n]).replace(" to ", "–")}), wind: cell(get("wind"), q.level === "beginner" && N.some(k => carries(day.h[spot][k])) ? {tone: "danger"} : {}), crowd: cell(get("crowd")), direction: cell(get("direction")), tide: cell(get("tide")),
       current: cell(pull, pull && {text: `${pull.value.split(",")[0]} current${hard === n ? "" : ` at ${clock(60 * H[hard])}`}`}),
     };
   }
