@@ -1,19 +1,19 @@
 # Tuesday 29 December 2026
 
-Call forecast, last updated 2026-12-29 08:34. Confidence high.
+Call forecast, last updated 2026-12-29 08:36. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
 | Swell offshore | 2.1 m, 13 s, NW (321°) | 2.1 m, 13 s, NW (321°) | 2.1 m, 13 s, NW (322°) |
-| Wind at Sagres | 8 km/h E, gusts 13 | 9 km/h E, gusts 17 | 8 km/h E, gusts 18 |
+| Wind at Sagres | 8 km/h E, gusts 14 | 9 km/h E, gusts 18 | 8 km/h E, gusts 18 |
 
 Tide: high 06:05 (3.2 m), low 12:25 (0.9 m), high 18:40 (2.9 m). Light 07:48–17:26. Water 16 °C.
 
 ## Our call
 
-- **Beginner:** Mareta 09–11h, 6.8/10, 0.4 m. Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too low after 11:00. Or Meia Praia 09–12h (6.3), Luz 08–11h (5.7).
+- **Beginner:** Mareta 09–11h, 6.8/10, 0.4 m. Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too low after 11:00. Or Meia Praia 09–12h (6.2), Luz 08–11h (5.7).
 - **Advanced:** Arrifana 09–11h, 7.7/10, 1.7 m. Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too low after 11:00. Or Cabanas Velhas 09–14h (5.1), Beliche 08–11h (4.5).
 - **Expert:** Tonel 09–14h, 8.2/10, 2.4 m. Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00. Too full before 09:00. Or Carrapateira left 09–14h (8.2), Bordeira 08–11h (7.9).
 

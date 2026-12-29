@@ -3426,6 +3426,12 @@ function makeRider(T,scene,sea,camera,contact) {
       if(cached.duration>ride && t>0) ahead=wallLead(t);
       ride=cached.duration;
     }
+    // A missed takeoff lasts only through the final stroke. Let the
+    // crest pass, then turn the board seaward before paddling back.
+    if (!caught) {
+      const arrival=(k*direction.x*peak+offset(peak,29))/omega;
+      ride=Math.min(ride,clamp((owners ? .63 : .94)-arrival,.52,1.12));
+    }
     const coast=ramp(ride-.45,ride+.45);
     const follow = -.3+(drive-coast+.3)*(caught ? 1 : (owners ? .4 : 1.05)/speed);
     const x = peak-pace*(ramp(.1,.7)-coast);
@@ -3446,7 +3452,7 @@ function makeRider(T,scene,sea,camera,contact) {
     // A paddler yielding a pitching shoulder can still be in the jet
     // when the failed takeoff stroke crosses the crest near t=-.3.
     // Ease off by up to one orbital excursion, then rejoin the return.
-    if (lane && !caught && t>-2 && t<ride+.85 && sea.face.value>1 && sea.pitching.value>0 && direction.y>=.3) {
+    if (lane && !caught && t>-2 && t<end-1 && sea.face.value>1 && sea.pitching.value>0 && direction.y>=.3) {
       const {height,lip,bank}=sectionAt(peak,null,null,slot.start*tau);
       const sheet=sea.pitching.value*smooth(height,1.1,2.1)*lip;
       // Match jetFace's sheet strength and fully formed time window.
@@ -3455,7 +3461,7 @@ function makeRider(T,scene,sea,camera,contact) {
         const age=.5+sec/(jetTimeScale*Math.sqrt(height/9.81));
         const hold=Math.min(lead,sea.excursion.value)*smooth(sheet,0,.25);
         if (age>0 && age<1.28 && route.clear(peak,hold-start))
-          anchor.z-=hold*smooth(t,-2,0)*(1-smooth(t,0,ride+.85));
+          anchor.z-=hold*smooth(t,-2,0)*(1-back);
       }
     }
     // Check the approaching wave over the shoulder, then accelerate
@@ -3468,7 +3474,8 @@ function makeRider(T,scene,sea,camera,contact) {
     const heading = lerp(carve+aim,(rightHand ? Math.PI : -Math.PI)-Math.atan2(home-x,z-start),turn)*(1-reset);
     // Once the hands plant, transfer the board from the stroke to the
     // feet. Load the inside rail in compression, ease it on extension.
-    const paddleSwing=Math.sin(stroke)*(1-(caught ? smooth(t,-.2,.2)*(1-turn) : 0));
+    const glide=caught ? 0 : smooth(t,-.1,ride*.72)*(1-smooth(turn,.66,1));
+    const paddleSwing=Math.sin(stroke)*(1-(caught ? smooth(t,-.2,.2)*(1-turn) : glide));
     const releaseRail=wipe ? smooth(age,0,.32) : 0;
     const edge=(rightHand ? 1 : -1)*trim*(1-turn)*(1-releaseRail);
     const compression=-Math.sin(4*t), steer=Math.cos(4*t);
@@ -3554,7 +3561,7 @@ function makeRider(T,scene,sea,camera,contact) {
                        .345-.17*stand+.17*squat+.09*press);
     // Match the paddling side even when the middle rider changes shoulders.
     const strokePhase=stroke-.4*Math.PI+((lane===-3 || !lane) && rightHand ? Math.PI : 0);
-    const effort=(1-plant)*(1-grip)*(flight ? recovery : 1);
+    const effort=(1-plant)*(1-grip)*(1-glide)*(flight ? recovery : 1);
     const roll=strokeLean(neck,strokePhase,effort);
     // Rotate the trunk into a crouch while preserving its standing length.
     const spine=neck.clone().sub(hip), length=lerp(spine.length(),.55,smooth(push,0,.4));
@@ -3595,6 +3602,8 @@ function makeRider(T,scene,sea,camera,contact) {
       part(foot,.05,.041,.124,skin);
       const shoulder = neck.clone().addScaledVector(shoulders,.17*side).addScaledVector(spine,-.069);
       const hand = strokeHand(shoulder,side,strokePhase+(side>0 ? Math.PI : 0));
+      // Draw a hand through the water on the inside of the turn.
+      if (glide) hand.lerp(point(.31*side,.04-.13*smooth(side*heading,0,.55),-.06),glide);
       // Arc over the rail before bearing weight on the palms.
       hand.lerp(point(.207*side,.082,.25),plant);
       const clear=plant*(1-plant);
