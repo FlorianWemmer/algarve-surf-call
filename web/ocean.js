@@ -1600,6 +1600,16 @@ function makeRider(T,scene,sea) {
   // Shared tapered section, from wrist to upper arm or ankle to calf.
   const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
   const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),9*(maxWaiting+1));
+  // Reflections and shadows resolve only a few pixels across each limb.
+  // Share the animated pose, switching only the tessellation.
+  const limbs=[rounded,muscle], full=limbs.map(mesh=>mesh.geometry);
+  const coarse=[new T.SphereGeometry(1,6,4),
+    new T.LatheGeometry([0,2,4,6,7].map(i=>new T.Vector2(...profile[i])),6)];
+  for (let i=0;i<limbs.length;i++) for (const name of ['stance','duck'])
+    coarse[i].setAttribute(name,full[i].attributes[name]);
+  function simplified(low) {
+    for (let i=0;i<limbs.length;i++) limbs[i].geometry=(low ? coarse : full)[i];
+  }
   // Cross-sections from squash tail to lifted nose, metres.
   const deck = [[-.96,.003,.002,.04],[-.93,.13,.012,.036],[-.81,.172,.021,.022],
     [-.58,.209,.027,.009],[-.22,.249,.032,0],[.06,.254,.032,0],[.38,.231,.029,.007],
@@ -1997,7 +2007,7 @@ function makeRider(T,scene,sea) {
     }
   }
   let wakeCount;
-  return ({bases:lineup,limit}) => {
+  function paddle({bases:lineup,limit}) {
     wakeCount=0;
     for (const wake of sea.wakes.value) wake.w=0;
     const omega=sea.omega.value, period=tau/omega;
@@ -2022,7 +2032,8 @@ function makeRider(T,scene,sea) {
       mesh.instanceMatrix.needsUpdate=true;
       mesh.instanceColor.needsUpdate=true;
     }
-  };
+  }
+  return {paddle,simplified};
 }
 
 // Regional scale uses kilometres. The centre is 37.15 N, 8.76 W.
@@ -2426,7 +2437,7 @@ function oceanScene(T, canvas) {
   let lineup={bases:[],limit:0};
   const riders=new T.Group();
   reflected.add(riders);
-  const paddle = makeRider(T,riders,uniforms);
+  const {paddle,simplified} = makeRider(T,riders,uniforms);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   const targetView = new T.WebGLRenderTarget(1,1,{
     generateMipmaps:renderer.capabilities.isWebGL2,
@@ -2597,10 +2608,13 @@ function oceanScene(T, canvas) {
   // ignoring the first draw and delays from background tabs.
   function tuneResolution(dt) {
     // Exclude the short two-pass handoff from the single-scene budget.
-    if (!moving || overview.detail.value<1 || !previous || dt>140 || dirty) return;
+    // Camera gestures also draw continuously. Visibility changes reset previous.
+    if (!moving || overview.detail.value<1 || !previous || dt>500) return;
     slowFrames=dt>54 ? slowFrames+1 : 0;
-    fastFrames=dt<=40 ? fastFrames+1 : 0;
-    if (slowFrames>=10 || fastFrames>=180) {
+    // 72 Hz displays present the capped scene every third tick (41.7 ms).
+    // A single late tick should delay recovery without restarting it.
+    fastFrames=dt<=42 ? fastFrames+1 : Math.max(0,fastFrames-10);
+    if (slowFrames>=10 || fastFrames>=90) {
       pixelBudget=clamp(pixelBudget*(slowFrames ? .75 : 1.15),560000,1400000);
       slowFrames=fastFrames=0;
     }
@@ -2690,9 +2704,12 @@ function oceanScene(T, canvas) {
       uniforms.pixelHeight.value=canvas.height;
       if (near>0) {
         paddle(lineup);
+        simplified(true);
         castShadows(focus);
       }
       reflectCoast(focus,floor,near);
+      // From above, a 20 cm limb at this distance spans at most 2.5 px.
+      if (near>0) simplified(camera.position.y>10+.04*canvas.height*camera.projectionMatrix.elements[5]);
       // Crossfade the two scales without interleaving their depth buffers.
       if (near>0 && near<1) {
         overview.detail.value=1;
