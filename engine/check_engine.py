@@ -216,6 +216,20 @@ def scene_depths():
     with gzip.open(model.ROOT / "data/geo/terrain_heights.json.gz", "rt", encoding="utf-8") as f:
         grid = json.load(f)
     original = copy.deepcopy(grid["beaches"])
+    with gzip.open(model.ROOT / "data/geo/cliff_edges.json.gz", "rt") as f:
+        cliffs = json.load(f)
+    n = grid["n"]
+    bad_edges = []
+    for key, samples in cliffs.items():
+        heights, index = original[key], 0
+        for delta, z in zip(samples[::2], samples[1::2], strict=True):
+            index += delta
+            row, col = divmod(index, 2*n-1)
+            a = heights[((row+1)//2)*n + col//2]
+            b = heights[(row//2)*n + (col+1)//2]
+            if delta <= 0 or abs(a-b) < 70 or not 25 <= min(a,b) <= z <= max(a,b):
+                bad_edges.append((key, index))
+    check("cliff detail stays between the dry survey posts", cliffs.keys() == original.keys() and not bad_edges, bad_edges[:3])
     terrain.update_sand(grid, {s["id"]: s for s in SPOTS})
     changed = [(a, b) for k, values in grid["beaches"].items() for a, b in zip(original[k], values) if a != b]
     check("scene depth updates stay on submerged shelf", changed and all(-60 < a < -16 and -60 <= b <= -16 for a, b in changed))

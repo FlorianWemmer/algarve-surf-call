@@ -1055,7 +1055,14 @@ function offshoreDistance(spot, tide, face) {
 }
 // Refine exposed cliff faces between survey samples. Each shared edge has
 // one midpoint, so adjacent triangles agree even at a change of resolution.
-function refineCliffs(vertices,indices,step) {
+function refineCliffs(vertices,indices,step,n,samples) {
+  // Sparse LiDAR midpoints on dry edges. Summing the endpoint indices
+  // in each axis gives the midpoint on the half-step grid.
+  const heights=new Map();
+  for(let i=0,key=0;i<samples.length;i+=2) {
+    key+=samples[i];
+    heights.set(key,.1*samples[i+1]);
+  }
   const source=indices.splice(0), slope=new Array(vertices.length/3).fill(0);
   const y=i=>vertices[3*i+1];
   for (let i=0;i<source.length;i+=3) {
@@ -1074,6 +1081,14 @@ function refineCliffs(vertices,indices,step) {
       const x=.5*(vertices[3*a]+vertices[3*b]), z=.5*(vertices[3*a+2]+vertices[3*b+2]);
       const h=.5*(y(a)+y(b)), grade=.5*(slope[a]+slope[b]);
       slope.push(grade);
+      if (a<n*n && b<n*n && Math.min(y(a),y(b))>=2.5) {
+        const key=(Math.floor(a/n)+Math.floor(b/n))*(2*n-1)+a%n+b%n;
+        const measured=heights.get(key);
+        if (measured!==undefined) {
+          vertices.push(x,measured,z);
+          return m;
+        }
+      }
       // Vary relief across joints and beds. Original elevations and the
       // shore remain fixed. This detail is illustrative below survey scale.
       const seam=Math.sin(x*.61+z*.41+h*.09)*Math.cos(x*.15-z*.31)+.5*Math.sin(h*1.6-x*.32);
@@ -1360,7 +1375,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
     const needle = rock.way===1330508158;
     stacks.push({outline,east,north,height,foot,isLion,needle,clearance:rock.clearance});
   }
-  refineCliffs(vertices,indices,step);
+  refineCliffs(vertices,indices,step,n,survey.cliffs[spot.id]);
   const stackStart=vertices.length/3, firstRockIndex=indices.length;
   for (const {outline,east,north,height,foot,isLion,needle} of stacks) {
     // Trace concave rims before raising the cap. A fan to a single
