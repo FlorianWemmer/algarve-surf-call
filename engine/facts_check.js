@@ -128,7 +128,11 @@ for (const day of D.days) for (const s of D.spots) {
 }
 for (const [k, [same, all]] of Object.entries(agree)) if (all && same / all < .9) fail("against the engine", k, `${same} of ${all}`);
 
-for (const id of ["beginner", "advanced", "expert"]) { const x = F.level(id); say(x.title, 30, id); say(x.line, 90, id); say(x.detail, 100, id); }
+// The beach guide: what a local tells a friend, not how we found out
+const NOTES = /~|\d\.\d{4}|https?:|\b(rips?|bars?|A-frames?|close-?outs?|shore ?(break|dump)|source|survey|unverified|local guide|not known|no cam|official guide|map data)\b/i;
+for (const s of D.spots) for (const [key, x] of Object.entries({good: s.good, tip: s.tip, hazard: s.hazard, ...s.more})) for (const text of [].concat(x)) { say(text, 230, `${s.id} ${key}`); if (NOTES.test(text.replace("beach bar", ""))) fail("research note in the guide", `${s.id} ${key}`, text); }
+
+for (const id of ["beginner", "intermediate", "advanced", "expert"]) { const x = F.level(id); say(x.title, 30, id); say(x.line, 90, id); say(x.detail, 100, id); }
 for (const [f, ids] of [["board", ["foam", "longboard", "fish", "hybrid", "shortboard"]], ["stance", [null, "regular", "goofy"]], ["paddleFitness", ["building", "normal", "strong"]]]) for (const id of ids) { const x = F[f](id); say(x.title, 30, f + id); say(x.line, 80, f + id); }
 for (const id of ["level", "stance", "board", "paddle"]) say(F.ask(id), 90, id);
 

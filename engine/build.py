@@ -155,8 +155,8 @@ def why_not(day_rows, level, spots):
         return "Too big everywhere for intermediates."
     shut = [st.mean(r["shape"] for _, r in day_rows[s["id"]]) for s in ok if day_rows[s["id"]]]
     if sum(x > .85 for x in shut) > len(shut) / 2:
-        return "Too big for the sandbanks: most beaches close out."
-    return "Wind ruins it everywhere." if winds and max(winds) < .45 else "Nothing lines up: size, wind and tide clash."
+        return "Too big for the sandbanks: most waves break all at once."
+    return "Too much wind everywhere." if winds and max(winds) < .45 else "Wave size, wind and tide never fit together."
 
 
 def half(spots, rows, level, drive, lo, hi):
