@@ -1231,7 +1231,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
   const strips=[], indices=[];
   for (let order=0;order<2;order++) for (let j=0;j<=rows;j++) for (let i=0;i<=columns;i++) {
     const at=strips.length/3, u=2*i/columns-1;
-    strips.push(u*(46+40*u*u),j/rows,order);
+    strips.push(u*(46+66*u*u),j/rows,order);
     if (i<columns && j<rows) indices.push(at,at+columns+1,at+1,at+1,at+columns+1,at+columns+2);
   }
   const shell=new T.BufferGeometry();
@@ -1252,13 +1252,23 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         float strength,H,other,unused;
         vec3 p=onRoller(x,line,down,strength,H);
         vec3 q=onRoller(x,line,down+.12,other,unused);
+        // A section does not end in a straight cut. Its ends taper toward the
+        // toe, by a different length at every height.
+        float taper=(.5+2.6*position.y)*mix(.35,1.6,texture2D(foamTile,vec2(down*.16+line.x,x*.013+.05*clock)).b);
+        onRoller(x-taper,crestLine(x-taper,position.z),down,other,unused);
+        strength*=smoothstep(.0,.6,other);
+        onRoller(x+taper,crestLine(x+taper,position.z),down,other,unused);
+        strength*=smoothstep(.0,.6,other);
         vec3 along=normalize(vec3(0.,q.y-p.y,max(.02,q.z-p.z)));
         normalAt=vec3(0.,along.z,-along.y);
         // Each crest carries its own pattern.
         flow=vec2(x+31.*line.x,down-.55*clock*omega/k);
         heave=lumps(flow);
         // Swell up behind the crest and end in a blunt toe that wanders.
-        float toe=.80+.42*(texture2D(foamTile,vec2(x*.045+line.x,.13*clock)).b-.5);
+        // Long surges run ahead of the rest and short tongues break their edge.
+        float wander=.55*texture2D(foamTile,vec2(x*.021+line.x,.045*clock)).b+.30*texture2D(foamTile,vec2(x*.063+line.x,.13*clock)).b
+          +.15*texture2D(foamTile,vec2(x*.23+line.x,.31*clock)).b;
+        float toe=clamp(.70+1.35*(wander-.5),.42,.87);
         float front=(down/reach+.55)/1.63;
         // A dying bore breaks up into pieces.
         float surge=texture2D(foamTile,vec2(x*.11+line.x,.21*clock)).b;
@@ -1266,12 +1276,15 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         // Where the strip lets go of one crest and takes up another, two columns
         // side by side lie two wavelengths apart. Nothing may show between them.
         strength*=smoothstep(-2.,-1.7,line.z)*(1.-smoothstep(10.,10.4,line.z));
-        body=strength*smoothstep(0.,.42,front)*(1.-smoothstep(toe-.05,toe+.13,front));
+        // The heap sinks into the flat foam before the strip ends.
+        body=strength*smoothstep(0.,.42,front)*(1.-smoothstep(toe-.05,toe+.13,front))*(1.-smoothstep(84.,109.,abs(x)));
         tall=min(1.7,H)*smoothstep(.18,.5,H);
         fore=front;
         // Low mounds, uneven surges at the crest, ribs along the fall line.
         float rib=texture2D(foamTile,mat2(.90,-.44,.44,.90)*flow*vec2(.36,.19)).b;
-        float lift=tall*body*(.05+.20*smoothstep(.15,.85,heave)+.07*smoothstep(.30,.85,rib)
+        // No two stretches of the heap stand equally high.
+        float bulk=.62+.80*smoothstep(.25,.80,texture2D(foamTile,vec2(x*.037+line.x+.4,.06*clock)).b);
+        float lift=tall*body*bulk*(.05+.20*smoothstep(.15,.85,heave)+.07*smoothstep(.30,.85,rib)
           +.16*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)));
         p+=lift*normalize(normalAt+vec3(0.,.5,.25));
         place=p;
@@ -1286,7 +1299,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       void main(){
         float r=length(cameraPosition-place);
         vec3 a=texture2D(foamTile,flow*.47).rgb, b=texture2D(foamTile,flow*1.31+.4).rgb, d=texture2D(foamTile,flow.yx*3.7).rgb;
-        float near=1.-smoothstep(12.,60.,r);
+        float near=1.-smoothstep(12.,60.,r), afar=smoothstep(7.,46.,r);
         // Let the thin margins tear into the lace beneath.
         vec3 jet=texture2D(foamTile,mat2(.94,.34,-.34,.94)*flow*vec2(.52,.31)+.2).rgb;
         float tattered=mix(1.25,.70,smoothstep(.12,.45,fore));
@@ -1309,16 +1322,21 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         const vec2 g=vec2(.013,0.);
         vec2 grit=.012*close*vec2(texture2D(foamTile,(flow+g.xy).yx*3.7).g-d.g,texture2D(foamTile,(flow+g.yx).yx*3.7).g-d.g);
         slope+=clamp(finer/f.x,-1.5,1.5)+clamp(grit/g.x,-.8,.8);
-        slope*=.45*tall*(1.-smoothstep(90.,260.,r));
+        slope*=.45*tall*(1.-smoothstep(90.,260.,r))*(1.-.58*afar);
         vec3 across=normalize(normalAt), along=vec3(0.,-across.z,across.y);
         vec3 n=normalize(across-slope.x*vec3(1.,0.,0.)-slope.y*along);
-        float open=smoothstep(.30,.66,.62*heave+.26*a.b+.12*b.b);
+        // From afar light scattered between the clumps fills their gaps, and
+        // the heap is as white as the foam it leaves behind.
+        float open=mix(smoothstep(.30,.66,.62*heave+.26*a.b+.12*b.b),1.,.72*afar);
         // Dark water between the falls, not blue paint on them.
-        float gap=(1.-smoothstep(.10,.42,.45*jet.r+.35*a.r+.20*b.r))*(.60+.40*near)*(1.-.3*open);
+        float gap=(1.-smoothstep(.10,.42,.45*jet.r+.35*a.r+.20*b.r))*(1.-.86*afar)*(1.-.3*open);
         vec3 c=frothColour(n,place,open)*(.92+.14*mix(.5,d.g,near));
         // Packed drops: bright clots against the shade between them.
         float clot=smoothstep(.44,.66,.45*b.b+.55*texture2D(foamTile,mat2(.77,.64,-.64,.77)*flow*vec2(2.3,1.9)+.6).b);
-        c*=mix(vec3(.58,.68,.73),vec3(1.07),mix(.75,clot,1.-smoothstep(40.,140.,r)));
+        c*=mix(vec3(.66,.75,.79),vec3(1.07),mix(.86,clot,1.-.85*afar));
+        // What remains is soft blue shade in the troughs and under the front.
+        float trough=(1.-smoothstep(.30,.58,.6*heave+.4*a.b))*.8+.45*smoothstep(.42,.85,fore);
+        c*=mix(vec3(1.),vec3(.70,.80,.87),min(1.,trough)*afar);
         c=mix(c,vec3(.08,.23,.24)*(.65*sceneTint[6]+.45*sceneTint[5]*directSun),.85*gap);
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
@@ -2384,6 +2402,9 @@ void main(){
   vec3 fillLight=sceneTint[6], sunLight=sceneTint[5];
   // A low sun hardly enters the water. What is left comes from the sky.
   body*=mix(1.,.76,sceneTint[7].y);
+  // A high sun fills deep water with light, clear blue-green also from steep
+  // above, where only the dark blue zenith is mirrored. Nothing of it at dusk.
+  body+=vec3(.006,.052,.056)*directSun*smoothstep(.12,.30,sunDir.y)*(1.-.35*shade)*(1.-transmission)*(1.-wall);
   vec3 c = mix(body*fillLight*(1.-.51*diffuseShade*sunFacing),bounce,fresnel);
 #ifndef JET
   c=mix(c,vec3(.022,.17,.165)*fillLight,.15*(1.-smoothstep(-.1,.45,swellNormal.y)));
@@ -3716,7 +3737,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         rough=mix(rough*(1.-.6*scrub),.8*bed3.x,barren)+.55*canopyRelief*scrub*(1.-.7*barren);
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
         vec3 span=fwidth(bed);
-        grad*=1.+barren*(.7-1.45*smoothstep(.12,.55,max(span.x,max(span.y,span.z))));
+        // Relief finer than a pixel would break up into 2 x 2 blocks.
+        grad*=1.+barren*(.7-1.56*smoothstep(.04,.20,max(span.x,max(span.y,span.z))));
         vec3 sandGrad=dFdx(sandRelief)*cross(dy,flatN)+dFdy(sandRelief)*cross(flatN,dx);
         #ifdef LOCAL_ROADS
           // In these dry patches the survey resolves pavements and lawns.
@@ -6620,7 +6642,11 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load)
         position(point,m.x,m.z).project(camera);
         return {id:m.spot.id,x:(1+point.x)*w/2,y:(1-point.y)*h/2,out:point.z < -1 || point.z > 1};
       });
-      drawMarks({points,w,h,bottom:onScene('readout',{top:h}).top-4,close:range<24000,
+      const towns=TOWNS.map(([name,lat,lon,side])=>{
+        position(point,1000*kx*(lon+8.76),1000*ky*(37.15-lat)).project(camera);
+        return {name,side,x:(1+point.x)*w/2,y:(1-point.y)*h/2,out:point.z < -1 || point.z > 1};
+      });
+      drawMarks({points,towns,w,h,bottom:onScene('readout',{top:h}).top-4,close:range<24000,
         blocks:['sceneNav','sceneTop'].map(id=>onScene(id)).filter(Boolean)});
     }
   };

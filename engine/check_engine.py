@@ -72,7 +72,9 @@ def feeds():
         return change
     good = rows()
     two = good["amado"][12] | {"parts": [(1.2, 9, 290), (1.6, 13, 310)]}
-    check("independent trains add energy per square metre", build.incoming_energy(two) == 2.51)
+    kj = lambda *parts: build.incoming_energy(two | {"parts": list(parts)})
+    check("energy in kJ as the big surf sites count it", (kj((2.5, 14, 300)), kj((1, 8, 300))) == (2400, 130), (kj((2.5, 14, 300)), kj((1, 8, 300))))
+    check("two swells add their energy, twice the period is four times the energy", build.incoming_energy(two) == 1100 and kj((1, 16, 300)) == 500, (build.incoming_energy(two), kj((1, 16, 300))))
     check("a calm sea has zero incoming energy", build.incoming_energy(two | {"parts": []}) == 0)
     check("missing waves have no energy reading", build.incoming_energy(two | {"gone": ["wave"]}) is None)
     for part, hours in (("wind", range(8, 18)), ("waves", range(8, 18)), ("wind", range(24)), ("waves", range(24))):

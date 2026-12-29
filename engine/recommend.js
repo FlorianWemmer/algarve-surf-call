@@ -148,7 +148,8 @@ function recommend(D) {
   }
 
   // One area, one window. The weakest score counts most, then the average; under 4 hurts, under the level's minimum never.
-  function together(people, day, now, bar) {
+  // least: what everybody must get. The page asks for more than the engine does: then two hours that suit all come before three that suit nobody quite.
+  function together(people, day, now, bar, least = P.group.least) {
     const G = P.group, at = light(day), Q = people.map(person);
     const alone = people.map(p => best(p, day)), go = Q.map((_, i) => i).filter(i => alone[i]);
     if (!go.length) return null;
@@ -170,7 +171,7 @@ function recommend(D) {
         const each = go.map((_, k) => S.reduce((x, id) => mean(k, id) > mean(k, x) ? id : x));
         for (const who of [...S.map(id => go.map(() => id)), each]) {
           const v = who.map((id, k) => mean(k, id));
-          if (v.some((x, k) => x < Math.max(G.least, P.levels[Q[go[k]].level].least))) continue;
+          if (v.some((x, k) => x < Math.max(least, P.levels[Q[go[k]].level].least))) continue;
           if (now != null && who.some(id => H[at[a]] + size - arrival(id, now) < 1)) continue;
           const low = Math.min(...v), cost = Math.max(...who.map(id => lerp(drive[id], P.drive_cost) + P.spots[id].unseen));
           const value = low + G.mean * total(v) / v.length - G.short * Math.max(0, G.want - low) - cost + (new Set(who).size === 1 ? G.same_beach : 0);
