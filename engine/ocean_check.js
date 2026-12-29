@@ -372,10 +372,11 @@ for (const rhythm of [undefined,[7.9,0,0,0,.8]]) assert.equal(setPlan(13.2,rhyth
 const smooth=(x,a,b)=>{const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u)};
 const fixed=setPlan(10,null);
 // The crest varies along its length but keeps the forecast in the middle and on average.
-for (const uneven of [.1,.34]) {
+for (const uneven of [.1,.4]) {
   let sum=0, count=0;
   for (let wave=0;wave<200;wave++) {
     near(crestRise(0,2*Math.PI*wave,uneven),1);
+    for (const side of [-1.5,1.5]) near(crestRise(80,2*Math.PI*wave+side,uneven),crestRise(80,2*Math.PI*wave,uneven));
     for (let x=-400;x<=400;x+=4) { const rise=crestRise(x,2*Math.PI*wave,uneven); assert(rise>.5 && rise<1.6); sum+=rise; count++; }
   }
   assert(Math.abs(sum/count-1)<.01);
