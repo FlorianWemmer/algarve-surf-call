@@ -443,6 +443,10 @@ def main(now=None, keep=False, raw=None, write=True):
     survey["rocks"] = {key: [{"xy": r["xy"], "top": r["top_m"], "foot": r["foot_m"], "outline": r["outline"],
                               "clearance": r["to_land_m"], "mapped": "outline OSM" in r["from"]}
                              for r in beach["rocks"] if r["kind"] != "under water" and not r.get("doubtful")] for key, beach in terrain.BEACH.items()}
+    # The Arrifana Point shoal has a measured summit and adjacent reefs.
+    shoal = next(r for r in terrain.BEACH["arrifana-point"]["rocks"] if "outline OSM 1255800801" in r["from"])
+    cap = next(r for r in survey["rocks"]["arrifana-point"] if r["xy"] == shoal["xy"])
+    cap["grid"] = json.loads((ROOT / "data/geo/arrifana_shoal.json").read_text(encoding="utf-8"))
     # Distant landmarks outside the survey patch, in the same local metres.
     def metres(spot, point):
         origin = xy(spot["lon"], spot["lat"])

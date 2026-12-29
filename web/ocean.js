@@ -1332,6 +1332,18 @@ function rockContact(texture, geometry, bearing, start, cx=0, cz=-29, span=surve
   texture.needsUpdate=true;
 }
 
+// The coastal LiDAR covers the summit and surrounding shoal down
+// to a submerged perimeter. Values are decimetres above mean sea level.
+function surveyedStack(vertices,indices,grid,add){
+  const {x,y,dx,dy,n,dm}=grid, first=vertices.length/3;
+  for(let i=0;i<dm.length;i++){
+    const k=first+i;
+    add(x+dx*(i%n),.1*(dm[i]??-24),y+dy*Math.floor(i/n));
+    if(i<n || i%n===0 || dm[i]===null || dm[i-1]===null || dm[i-n]===null || dm[i-n-1]===null) continue;
+    indices.push(k-n-1,k-n,k-1,k-1,k-n,k);
+  }
+}
+
 function raisedStack(vertices,indices,{outline,east,north,height,foot,needle},add) {
   // At Agulha two inward notches fold over if pulled to the summit.
   // Fair only upper rings, retaining the original measured waterline.
@@ -1403,8 +1415,10 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
     const height = rock.top, foot = rock.foot ?? -3;
     // Remove the coarse summit underneath the detailed contour.
     const narrow = rock.mapped && rock.foot<0 && width<1.5*step && rock.clearance>width+step;
-    if (isLion || narrow) {
-      const xs = rock.outline.map(p=>p[0]), ys = rock.outline.map(p=>p[1]);
+    const grid=rock.grid;
+    if (isLion || narrow || grid) {
+      const xs = grid ? [grid.x,grid.x+(grid.n-1)*grid.dx] : rock.outline.map(p=>p[0]);
+      const ys = grid ? [grid.y,grid.y+(grid.dm.length/grid.n-1)*grid.dy] : rock.outline.map(p=>p[1]);
       const pad=narrow ? step*.5 : 0;
       for (let j=Math.ceil((Math.min(...xs)-pad)/step);j<=Math.floor((Math.max(...xs)+pad)/step);j++)
         for (let k=Math.ceil((Math.min(...ys)-pad)/step);k<=Math.floor((Math.max(...ys)+pad)/step);k++) {
@@ -1414,11 +1428,15 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         }
     }
     const needle = rock.way===1330508158;
-    stacks.push({outline,east,north,height,foot,isLion,needle,clearance:rock.clearance});
+    stacks.push({outline,east,north,height,foot,isLion,needle,grid,clearance:rock.clearance});
   }
   refineCliffs(vertices,indices,step,n,survey.cliffs[spot.id]);
   const stackStart=vertices.length/3, firstRockIndex=indices.length;
-  for (const {outline,east,north,height,foot,isLion,needle} of stacks) {
+  for (const {outline,east,north,height,foot,isLion,needle,grid} of stacks) {
+    if (grid) {
+      surveyedStack(vertices,indices,grid,(x,h,y)=>vertices.push(c*x-s*y,h,-29-s*x-c*y));
+      continue;
+    }
     // Trace concave rims before raising the cap. A fan to a single
     // centre can fill the sea between arms of a mapped outcrop.
     if (!isLion && !needle) {
@@ -2504,7 +2522,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   const middle=new T.Vector2(), tileMid=new T.Vector2(1e6,1e6), morph={value:0};
   const origin=new T.Vector2(((-9.002-8.162)/2+8.76)*kx,(37.15-(36.94+37.61)/2)*ky);
   const stackFrame={value:new T.Vector4()}, stackWind={value:new T.Vector4()}, stackWave={value:new T.Vector2()};
-  const stackSun={value:new T.Vector3()}, stackBed={value:null};
+  const stackSun={value:new T.Vector3()}, stackBed={value:null}, stackSpan={value:128};
   const coastPhoto={value:null}, coastMapped={value:0};
   function update(view,local) {
     // Reuse the existing beach texture as the detailed mesh fades.
@@ -2529,10 +2547,12 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       stackFrame.value.set(p.x,p.z,strength,height??0);
       stackWave.value.set(Math.sin(from),Math.cos(from)).multiplyScalar(bearing==null ? 0 : 1);
       stackWind.value.set(-Math.sin(angle),Math.cos(angle),Math.min(1,(h[1]??0)/35),region.rotation.y);
+      const size=p.span??128;
+      stackSpan.value=size;
       if(!p.contact) {
-        p.contact=new T.DataTexture(new Uint8Array(128*128),128,128,rockFormat);
+        p.contact=new T.DataTexture(new Uint8Array(size*size),size,size,rockFormat);
         p.contact.magFilter=p.contact.minFilter=T.LinearFilter;
-        rockContact(p.contact,landmarks.mesh.geometry,0,0,p.x,p.z,128);
+        rockContact(p.contact,landmarks.mesh.geometry,0,0,p.x,p.z,size);
       }
       stackBed.value=p.contact;
     }
@@ -2546,6 +2566,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       // Keep isolated mapped stacks when blending the edges of a survey
       // into a regional pixel that can be offshore.
       const rocks=[];
+      const profile=survey.rocks[m.spot.id].find(r=>r.grid)?.grid;
       for (const rock of survey.rocks[m.spot.id]) {
         if (!rock.mapped || rock.top<=0) continue;
         const [x,y]=rock.xy,r=Math.max(...rock.outline.map(([u,v])=>Math.hypot(u-x,v-y)));
@@ -2568,6 +2589,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           bytes[k]=h>>8;
           bytes[k+1]=h&255;
           bytes[k+2]=weight;
+          bytes[k+3]=profile && dx>=profile.x && dx<=profile.x+(profile.n-1)*profile.dx &&
+            -dz>=profile.y && -dz<=profile.y+(profile.dm.length/profile.n-1)*profile.dy ? 255:0;
         }
       }
     }
@@ -2577,17 +2600,20 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     uniform vec2 middle,tileMid,halfSpan,origin;
     uniform float morph,seaLevel;
     uniform sampler2D tile;
-    vec2 sampleBed(vec2 p) {
+    vec3 sampleBed(vec2 p,float detail) {
       vec2 q=((p+origin)*1000.-tileMid)/${(tileSize*step).toFixed(1)};
-      vec3 b=texture2D(tile,.5+q).rgb;
+      vec4 b=texture2D(tile,.5+q);
       vec2 edge=abs(p-middle);
       float w=b.b*(1.-smoothstep(1.4,2.,max(edge.x,edge.y)));
-      return vec2((dot(b.rg,vec2(256.,1.))*255.-2048.)*.1-seaLevel,w*morph);
+      float h=(dot(b.rg,vec2(256.,1.))*255.-2048.)*.1;
+      // Replace the underlying summit only when the detailed rock is visible.
+      h=mix(h,min(h,-2.4),b.a*(1.-detail));
+      return vec3(h-seaLevel,w*morph,b.a);
     }
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ stackFrame,stackWind,stackWave,stackBed,sceneTint, imagery,coastPhoto,coastMapped, heights:{value:heights}, centre:{value:centre}, detail,
+    uniforms:{ stackFrame,stackWind,stackWave,stackBed,stackSpan,sceneTint, imagery,coastPhoto,coastMapped, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights;
@@ -2600,7 +2626,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         vec2 a=p.xz/halfSpan;
         p.xz=mix(p.xz,middle+a*(2.8+max(vec2(0.),halfSpan-sign(a)*middle-2.8)*a*a),morph);
         st=.5+vec2(1.,-1.)*p.xz/(2.*halfSpan);
-        vec2 bath=sampleBed(p.xz);
+        vec3 bath=sampleBed(p.xz,detail);
         p.y=mix(texture2D(heights,st).r*1.02,max(0.,bath.x*.001),bath.y)*mix(3.,1.,max(morph,detail));
         // Keep uplands at their measured height. Only recess the flat sea
         // beneath animated troughs when looking out from the beach.
@@ -2620,6 +2646,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       uniform vec4 stackWind;
       uniform vec2 stackWave;
       uniform sampler2D stackBed;
+      uniform float stackSpan;
       varying vec3 world;
       varying vec2 st;
       void main(){
@@ -2631,9 +2658,13 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         c=mix(c,c*.52+water,smoothstep(.04,.2,c.b-c.r+.09));
         float edge=min(min(st.x,1.-st.x),min(st.y,1.-st.y));
         c=mix(water,c,smoothstep(0.,.042,edge));
+        float relief=0.;
         if (morph>0.) {
           vec2 xy=(st-.5)*vec2(2.,-2.)*halfSpan;
-          vec2 b=sampleBed(xy);
+          vec3 b=sampleBed(xy,detail);
+          // Let the normal water blend resume in the submerged fringe.
+          // Otherwise the rectangular crop is visible from high overhead.
+          relief=b.z*smoothstep(-3.,0.,b.x);
           // The 2048 px regional mosaic resolves about 36 m. Use the
           // same metre-scale grain across the edges of the local surveys.
           vec3 grit=texture2D(grain,xy*1.75).rgb-.5;
@@ -2642,8 +2673,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           if (b.y>0.) {
             float fleck=grit.x*.45+grit.y*.3+.25*cover.b;
             float y=b.x+fleck*.42;
-            float east=sampleBed(xy+vec2(.02,0.)).x-b.x;
-            float south=sampleBed(xy+vec2(0.,.02)).x-b.x;
+            float east=sampleBed(xy+vec2(.02,0.),detail).x-b.x;
+            float south=sampleBed(xy+vec2(0.,.02),detail).x-b.x;
             float grade=length(vec2(east,south))*.05;
             vec3 sea=mix(vec3(.035,.19,.255),vec3(.14,.54,.54),exp(min(0.,y)*.33));
             sea=mix(sea,vec3(.82,.92,.88),(.57+fleck)*(1.-smoothstep(.03,.68,abs(y+.31))));
@@ -2674,10 +2705,10 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
             sea+=vec3(.4,.43,.41)*pow(horizon,4.)*smoothstep(.05,.27,n.x+n.y);
             // Test toward the incoming offshore swell. Occluded facets
             // receive only a little wash, even at the same elevation.
-            vec2 uv=.5+vec2(p.x,-p.y)/128.;
+            vec2 uv=.5+vec2(p.x,-p.y)/stackSpan;
             float cap=texture2D(stackBed,uv).r*5.1-3.1;
             float froth=.52*grit.x+.53*cover.b+.43*rough.x+.75*fine.b;
-            float upwave=texture2D(stackBed,uv+stackWave*(3./128.)).r*5.1-3.1;
+            float upwave=texture2D(stackBed,uv+stackWave*(3./stackSpan)).r*5.1-3.1;
             float exposure=smoothstep(-.75,.85,cap-upwave);
             float contact=smoothstep(-3.1,-2.75,cap)*smoothstep(-.91,-.05,cap-seaLevel+froth+.22*stackFrame.w);
             sea*=1.-.27*contact;
@@ -2708,6 +2739,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         // Fade along the north-up survey bounds, independent of beach rotation.
         vec2 extent=abs((st-.5)*vec2(2.,-2.)*halfSpan-centre);
         float localMask=1.-smoothstep(.52,.77,max(extent.x,extent.y));
+        localMask=max(localMask,relief*(1.-smoothstep(.74,.80,max(extent.x,extent.y))));
         float opacity=(1.-detail*localMask)*smoothstep(0.,.045,edge);
         if(opacity<.001) discard;
         gl_FragColor=vec4(air(c,world,detail),opacity*opacityScale);
@@ -2734,6 +2766,15 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   function regionalStacks(){
     const vertices=[],indices=[],seen=new Set(),summits=[];
     for(const m of markers) for(const rock of survey.rocks[m.spot.id]){
+      if(rock.grid){
+        const g=rock.grid, i=g.dm.indexOf(Math.max(...g.dm));
+        const col=i%g.n,row=Math.floor(i/g.n);
+        const radius=Math.max(g.dx*Math.max(col,g.n-1-col),g.dy*Math.max(row,g.dm.length/g.n-1-row));
+        const span=16*Math.ceil((radius+8)/8);
+        summits.push({id:m.spot.id,x:m.x+g.x+g.dx*col,z:m.z-g.y-g.dy*row,height:rock.top,span});
+        surveyedStack(vertices,indices,g,(x,h,y)=>vertices.push(m.x+x,h,m.z-y));
+        continue;
+      }
       if(!rock.way || seen.has(rock.way))continue;
       seen.add(rock.way);
       const [east,north]=rock.xy, outline=rock.outline.slice();
@@ -2806,7 +2847,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       const a=(x-tileMid.x)/step+(tileSize-1)/2,b=(z-tileMid.y)/step+(tileSize-1)/2;
       const get=i=>bilinear(tile.image,a,b,i);
       const weight=get(2)/255*(1-smoothstep(extent,1.4,2))*morph.value;
-      const local=Math.max(0,(256*get(0)+get(1)-2048)*.1-seaLevel.value);
+      const raw=(256*get(0)+get(1)-2048)*.1;
+      const local=Math.max(0,lerp(raw,Math.min(raw,-2.4),get(3)/255*(1-detail.value))-seaLevel.value);
       h=lerp(h,local,weight);
     }
     return h*(3-2*morph.value);
