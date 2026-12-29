@@ -465,7 +465,11 @@ def main(now=None, keep=False, raw=None, write=True):
         angles = {s["id"]: [currents.incidence(s, out["hours"][s["id"]][i], scene=True) for i in at] for s in spots}
         solar = {s["id"]: [[round(v, 1) for v in session.sun(datetime.fromisoformat(times[i]), s["lat"], s["lon"])]
                            for i in at] for s in spots}
-        scene_days.append(dict(day, incidence=angles, solar=solar))
+        sky = {}
+        for spot in spots:
+            codes = raw["wind"][spot["wind"]].get("weather_code_best_match")
+            sky[spot["id"]] = [codes[i] if codes else None for i in at]
+        scene_days.append(dict(day, incidence=angles, solar=solar, sky=sky))
     page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(dict(data, days=scene_days), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     (ROOT / "web/index.html").write_text(page, encoding="utf-8")
     return data

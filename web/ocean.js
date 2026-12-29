@@ -362,6 +362,7 @@ uniform sampler2D grain;
 uniform float clock;
 float noiseAt(vec2 p){return texture2D(grain,p/256.).r;}
 uniform vec2 cloudFlow;
+uniform float cloudBias;
 #ifdef VOLUME_SKY
 uniform int cloudSteps;
 #endif
@@ -375,8 +376,10 @@ vec3 sky(vec3 v){
   vec2 ray=v.xz/max(.055,h);
   float haze=smoothstep(.05,.23,h);
   float transmission=1.;
+  float overcast=smoothstep(.05,.25,cloudBias);
+  c=mix(c,vec3(.69,.74,.80)-.15*h,overcast);
 #ifdef VOLUME_SKY
-  if(h>.05){
+  if(h>.05 && cloudBias>-.5){
     // A low maritime cloud layer with 1200 m base and 180 m depth.
     // Trace from below. Height interpolates independent noise channels.
     vec3 scatter=vec3(0.);
@@ -390,11 +393,11 @@ vec3 sky(vec3 v){
       float macro=mix(n.x,n.y,y*.66);
       vec2 detail=texture2D(grain,mix(mid,p,.55)*(3.5/256.)).gb;
       float shape=.625*macro+.215*mix(detail.x,detail.y,y)+erosion;
-      float density=max(0.,shape-.5-.59*(y-.44)*(y-.44));
+      float density=max(0.,shape+cloudBias-.5-.59*(y-.44)*(y-.44));
       vec2 sunSample=texture2D(grain,(p+.32*sunDir.xz)/256.).rg;
       float lightCloud=mix(sunSample.x,sunSample.y,(y+.2)*.66);
       float lightness=clamp(.8+2.4*(macro-lightCloud)+.53*y-2.4*density-.47*macro,0.,1.);
-      vec3 lit=mix(vec3(.38,.48,.62),illumination,.12+.88*directSun*lightness);
+      vec3 lit=mix(vec3(.38,.48,.62),illumination,.12+.88*directSun*lightness+.22*overcast);
       float opacity=1.-exp(-density*15.75/float(cloudSteps)/max(.24,h));
       scatter+=transmission*opacity*lit;
       transmission*=1.-opacity;
@@ -404,8 +407,8 @@ vec3 sky(vec3 v){
 #else
   vec2 p=(ray*1.075-drift)*2.35;
   float cloud=.63*noiseAt(p)+.25*noiseAt(3.5*p)+.12*noiseAt(11.*p);
-  transmission=1.-smoothstep(.46,.76,cloud);
-  c=mix(c,vec3(.95,.95,.91),(1.-transmission)*haze);
+  transmission=1.-smoothstep(.46,.76,cloud+cloudBias);
+  c=mix(c,vec3(.95,.95,.91)-overcast*vec3(.32,.26,.17),(1.-transmission)*haze);
 #endif
   // Retain a narrow twilight band toward the azimuth of the hidden sun.
   float twilight=warm*(1.-smoothstep(-.03,.095,sunDir.y));
@@ -2043,6 +2046,7 @@ function oceanScene(T, canvas) {
   uniforms.shelf={value:Array.from({length:17},()=>new T.Vector4())};
   uniforms.crossing={value:new T.Vector4()};
   uniforms.cloudSteps={value:5};
+  uniforms.cloudBias={value:0};
   uniforms.cloudFlow={value:new T.Vector2()};
   // Keep the cheap layer for reflections, touch devices and WebGL 1.
   // No new program compilation as the existing frame budget changes.
@@ -2596,7 +2600,13 @@ function oceanScene(T, canvas) {
     const [azimuth,altitude]=day().solar[spot.id][S.hour];
     const sun=(azimuth-spot.facing)*Math.PI/180, elevation=altitude*Math.PI/180;
     uniforms.sunDir.value.set(Math.sin(sun)*Math.cos(elevation),Math.sin(elevation),-Math.cos(sun)*Math.cos(elevation));
-    uniforms.directSun.value=smoothstep(altitude,0,5);
+    // WMO 0–3 are sky categories, not measured cloud fractions.
+    // Use a diffuse sky for fog and precipitation. Missing codes retain
+    // the default scattered clouds and never change the forecast.
+    const code=day().sky?.[spot.id]?.[S.hour];
+    const diffuse=code===3 || code>=45;
+    uniforms.cloudBias.value=diffuse ? .29 : code===0 ? -1 : code===1 ? -.1 : 0;
+    uniforms.directSun.value=smoothstep(altitude,0,5)*(diffuse ? .12 : 1);
     // Solar elevation in local time. Match the day scene at +6 degrees.
     // Keep a readable blue floor by the end of nautical twilight.
     const daylight=smoothstep(altitude,-12,6);
