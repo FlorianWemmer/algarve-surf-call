@@ -4,13 +4,14 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 
 ## Four steps
 
-1. **How do you surf?** Four levels, each with its wave drawn against the same surfer. One tap is enough, the rest is optional. Friends are added in the same place, each with their own level. Everything stays in this browser: `surf-profile` (you), `surf-group` (all, you first).
+1. **How do you surf?** Four levels as large as the screen: pictures from our own 3D view, one camera and one surfer, only the wave grows. The first tap brings the answer, the second opens it. A shared link says which beach the question is for. Later the waves are small, with stance, fitness and board open below them. Everything stays in this browser: `surf-profile` (you), `surf-group` (all, you first).
 2. **Where and when.** The live wave of the best beach from edge to edge. In the sky: "Best today", the beach, score and hours. Below it the other beaches as a list, on a computer as a table with the hours. **Map** opens the coast in full.
 3. **The beach.** The same top with the wave of this beach at the chosen hour, a line to drag through the day, **Next set** and fullscreen. Below it four cards, see "The beach below the picture".
 4. **Before you surf.** What can hurt here today, then wetsuit and car park. Three doors hold the rest: all numbers, beach guide, surf reports.
 
 ## Surfing with friends (Florian, 29 Dec 2026)
 
+- **Added in the setup, up to eight:** circles above the levels, one card at a time. The level is required, the name optional, the rest is what is usual for the level. Whoever has no level is gone when the page is left; whoever is removed comes back with Undo.
 - **One plan for all,** worked out by `R.together()` and shown by `plan()` in `web/app.js`: one beach for all, or beaches close to each other in the same hours, or nothing in common. In the last case the page says so and names each one's own beach.
 - **A beach page is always seen through one person's eyes.** A switch under the name changes whose. Sizes, words, map and warnings follow.
 - **Nobody is sent anywhere that is not for them:** the plan keeps every rule of the single profile, wind out to sea for beginners included.
@@ -48,7 +49,7 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 - **Every value has a label.** An icon never stands alone, except where the column says what it is.
 - **No emergency hints** (Florian, 29 Dec 2026): no 112, no hospital, no lifeguards, no beach patrol. Surfers are careful by themselves.
 - **The footer is one line:** "Forecast from …", on the forecast and the beaches. It opens the accuracy page, where the sources stand.
-- **The accuracy page is one number and a table:** forecast and seen, only where somebody saw a size.
+- **The accuracy page is one sentence and one line for each beach:** every report is a mark between smaller and bigger than forecast, filled at the beach, a ring from a webcam. The reports open with a tap, the sources stay closed. Back leads to the beach you came from.
 - **Changing the beach is a flight over the map:** up, across, down, as in the overview.
 - **Wind of 25 km/h or more from the land closes a beach for beginners,** on the page, in the list and on the map: it carries them out to sea.
 - **Only real danger stands at the top** (Florian, 29 Dec 2026): official warnings, storms and thunder. Rocks, currents, low tide and sun are plain facts under "Before you surf", without colour. "Look first" on the score stays for a dangerous current, for beginners also for a strong one.

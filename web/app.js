@@ -50,6 +50,8 @@ let profile = crew[0];
 const crowd = () => crew.filter(p => p.level);                  // somebody just added and still without a level does not count yet
 const group = () => crowd().length > 1;
 const called = p => p.name || (p === crew[0] ? 'You' : 'Friend ' + crew.indexOf(p));
+// A person as a small circle: the first letter, two where two people share it, the number of a friend without a name.
+const face = p => { const n = p.name, same = n && crowd().some(x => x !== p && x.name?.[0].toUpperCase() === n[0].toUpperCase()); return `<i class="face" title="${esc(called(p))}">${n ? esc(n[0].toUpperCase() + (same ? n.slice(1, 2) : '')) : p === crew[0] ? icon('user', 16) : crew.indexOf(p)}</i>`; };
 const memo = new Map();
 const once = (key, make) => { if (!memo.has(key)) memo.set(key, make()); return memo.get(key); };
 function profileChanged() {
@@ -57,7 +59,7 @@ function profileChanged() {
   if (profile.level) S.level = profile.level;
   try {
     if (crew[0].level) localStorage.setItem('surf-profile', JSON.stringify(crew[0]));
-    if (group()) localStorage.setItem('surf-group', JSON.stringify(crowd())); else localStorage.removeItem('surf-group');
+    if (crew[0].level && group()) localStorage.setItem('surf-group', JSON.stringify(crowd())); else localStorage.removeItem('surf-group');
   } catch {}
 }
 // The page through the eyes of one of them.
@@ -214,6 +216,7 @@ function route() {
     const r = beachRow();
     S.hour = h >= 0 && q.get('h') ? h : r?.open ?? middle(12, 12);
   } else S.view = 'home';
+  if (S.view !== 'who') leaveWho(); else if (from !== 'who') { fresh = crew.length < 2 && !crew[0].level; edit = Math.max(0, unasked() < 0 ? crew.indexOf(profile) : unasked()); }
   const moved = from !== S.view || (from === 'beach' && left !== S.spot);
   swift = moved && from && !back;
   if (moved) draw(); else hold(draw);
@@ -264,7 +267,9 @@ function draw() {
   const wave = S.view === 'home' || S.view === 'beach';
   $('hero').hidden = !wave;
   document.querySelector('.brand').hidden = S.view === 'beach' || S.view === 'log'; $('back').hidden = !document.querySelector('.brand').hidden; $('share').hidden = $('tools').hidden = S.view !== 'beach'; $('foot').hidden = !wave;
-  $('back').href = address('');
+  // From the accuracy page back to the beach you came from, everywhere else to all beaches.
+  const last = S.view === 'log' && history.state?.from, came = last && spots[last.slice(2).split('?')[0]];
+  $('back').href = came ? last : address(''); $('back').lastChild.textContent = came ? came.name : 'All beaches';
   $('profile').hidden = S.view === 'who' || S.view === 'log' || !profile.level;
   $('profile').innerHTML = esc(NAME[profile.level]) + icon('edit', 16) + '<span class="sr">Edit profile</span>';
   drawDays();
@@ -306,53 +311,91 @@ function toDay(i) {
 }
 
 // ---------- 1. who is surfing ----------
-function choices(key, title, cls, text) {
-  const p = profile;
-  return `<fieldset data-key="${key}"><legend${key === 'level' ? ' class="sr"' : ''}>${title}</legend><div class="opts ${cls}">${OPTIONS[key].map(v => {
-    const t = text(v);
-    return `<label><input type="radio" name="${key}" value="${v}" ${p[key] === v ? 'checked data-on="1"' : ''}><span class="pic">${icon.art(key + '-' + v, key === 'level' ? {preserveAspectRatio: 'xMaxYMax slice'} : {})}</span><span class="txt"><b>${esc(t.title)}</b>${key === 'board' ? '' : `<small>${say(t.line)}</small>`}${t.detail ? `<small class="size">${units(say(t.detail)).replace(/[\d.].*/, '<b>$&</b>')}</small>` : ''}</span></label>`;
-  }).join('')}</div></fieldset>`;
-}
-function drawWho() {
-  const open = $('who').querySelector('.preferences')?.open || ['stance', 'board', 'paddle'].some(k => profile[k]);      // a turned tablet draws the page again
-  $('who').innerHTML = `<header><h1 id="whoTitle">How do you surf?</h1></header>
-    <form>
-    ${choices('level', 'Your level', 'level', F.level)}
-    <details class="preferences"${open ? ' open' : ''}><summary><span><b>Stance, fitness and board</b><small id="assumed"></small></span>${icon('chevron-down', 20)}</summary>
-    <div class="cols">${choices('stance', 'How you stand', 'two', F.stance)}${choices('paddle', 'Paddling fitness', 'three', F.paddleFitness)}</div>
-    ${choices('board', 'Board', 'five', F.board)}</details>
-    </form>
-    <div id="done"><div class="now" aria-live="polite"></div><button class="btn main" data-done>My forecast</button></div>`;
-  drawDone();
-}
-
-function drawDone() {
-  const p = profile, usual = D.people.levels[p.level], open = usual ? ['board', 'paddle'].filter(k => !p[k]) : [];
-  const mine = [p.stance && F.stance(p.stance).title, p.board && F.board(p.board).title, {building: 'Little', normal: 'Normal', strong: 'Good'}[p.paddle]?.concat(' paddling fitness')].filter(Boolean).map((x, i) => i ? x.toLowerCase() : x).join(', ');
-  $('assumed').textContent = mine || 'Optional';
-  // The answer we take stands marked among the choices until you make one.
-  for (const input of $('who').querySelectorAll('.preferences input')) input.parentNode.classList.toggle('usual', open.includes(input.name) && usual[input.name] === input.value);
-  const now = $('who').querySelector('.now');
-  $('done').classList.toggle('off', !p.level);      // comes with the first choice and brings its answer
-  if (!p.level) return;
-  const top = good()[0], when = relDay(day().d), sameDay = day().d === todayIso();
-  now.innerHTML = top ? `${score(top.score)}<p><b>${esc(spots[top.spot].name)}</b><br><span class="small soft">${sameDay ? '' : when + ', '}<span class="nb">${span(top.from, top.until)}</span></span></p>`
-    : `<p><b>No good beach</b><br><span class="small soft">${when}</span></p>`;
-}
-$('who').onchange = e => {
-  profile[e.target.name] = e.target.value;
-  profileChanged(); drawDone();
+// The first time the four waves are as large as the screen: our own 3D view, always the same surfer, only the wave grows. A tap brings the answer, a second one opens it.
+// Later the waves are small and stand between everybody's circles and one card with stance, paddling and board. Every tap is saved at once.
+let edit = 0, gone = null, fresh = false;                       // whose card is open, who was taken out last, and whether this is the first visit
+const unasked = () => crew.findIndex(p => !p.level);
+const asked = () => S.next && spots[S.next.slice(2).split('?')[0]];       // a shared link: the beach somebody wants to see
+const waveCard = v => {
+  const t = F.level(v), pic = kind => `land/level/${v}-${kind}.webp`;
+  return `<label class="wave"><input type="radio" name="level" value="${v}" ${v === crew[edit].level ? 'checked' : ''}>
+    <picture><source media="(max-width:1023px)" srcset="${pic(fresh && v === 'beginner' ? 'sky' : 'wide')}"><img src="${pic('tall')}" alt=""></picture>
+    <span class="words"><b>${t.title}</b><small>${say(t.line)}</small><span class="size">${units(say(t.detail))}</span></span><span class="tick">${icon('check', 16)}</span></label>`;
 };
-
-$('who').onsubmit = e => e.preventDefault();
+const drawCrew = () => { const box = $('who').querySelector('.crew'); if (box) box.innerHTML = crew.map((p, i) => `<li><button data-edit="${i}" class="${p.level ? '' : 'open'}" ${i === edit ? 'aria-current="true"' : ''}>${face(p)}<b>${esc(called(p))}</b><small>${p.level ? NAME[p.level] : 'Level?'}</small></button></li>`).join('')
+  + (crew.length < MOST && unasked() < 0 ? `<li><button data-add><i class="face">${icon('plus', 20)}</i><b>Add a friend</b></button></li>` : ''); };
+function drawWho() {
+  if (!crew[edit]) edit = 0;
+  const p = crew[edit], usual = D.people.levels[p.level], next = asked();
+  const options = (key, title, cls, text) => `<fieldset class="${cls}"><legend>${title}</legend><div class="opts">${OPTIONS[key].map(v => `<label><input type="radio" name="${key}" value="${v}" ${(p[key] || usual[key]) === v ? 'checked' : ''}>${text(v)}</label>`).join('')}</div></fieldset>`;
+  const two = t => `<span><b>${t.title}</b><small>${say(t.line)}</small></span>`;
+  $('who').className = fresh ? 'first' : p.level ? 'set' : 'ask';
+  $('who').innerHTML = `${fresh ? '' : '<ul class="crew" aria-label="Who is surfing"></ul>'}
+    <header>${next ? `<p>${esc(next.name)}, ${dayName(day().d, {weekday: 'short', day: 'numeric', month: 'short'})}</p>` : ''}<h1 id="whoTitle" tabindex="-1">${edit ? `How does <span class="nm" data-v="${esc(called(p))}"><input id="name" aria-label="Name" maxlength="16" value="${esc(p.name)}" placeholder="${esc(called(p))}" size="1" spellcheck="false" autocomplete="off" enterkeyhint="done"></span> surf?` : 'How do you surf?'}</h1>
+    ${edit ? `<label class="pen" for="name" title="Change the name">${icon('edit', 20)}</label>` : ''}</header>
+    <div class="waves" role="radiogroup" aria-label="Level">${LEVELS.map(waveCard).join('')}</div>
+    ${fresh || !p.level ? '' : `<div class="kit">${options('stance', 'How you stand', 'stance', v => icon.art('stance-' + v) + two(F.stance(v)))}
+      ${options('paddle', 'Paddling fitness', 'arms', v => two(F.paddleFitness(v)))}
+      ${options('board', 'Board', 'boards', v => `${icon.art('board-' + v)}<b>${F.board(v).title.replace(/ ?board$/, '<span class="long">$&</span>')}</b>`)}</div>`}
+    ${edit ? `<button class="drop" data-drop>${icon('minus', 20)}Remove ${esc(called(p))}</button>` : ''}
+    <div id="done"></div>${fresh ? `<button class="btn" data-add>${icon('user-plus', 20)}Add a friend</button>` : ''}`;
+  drawCrew(); drawDone();
+}
+// What the choice leads to. On a phone it stays under the thumb.
+function drawDone() {
+  const me = crew[0].level, next = asked(), when = relDay(day().d), at = (from, until) => `${day().d === todayIso() ? '' : when + ', '}<span class="nb">${(clockNow(S.day) ?? -1) > from ? 'until ' + until : span(from, until)}</span>`.replace(/^(<[^>]*>)u/, '$1U');
+  const line = (x, name, text, risk) => `<div class="now">${x == null ? '' : score(x, risk ? 'look' : day().conf === 'low' ? 'early' : '')}<p><b>${esc(name)}</b><small>${text}</small></p></div>`;
+  const answer = () => {
+    if (next) { const r = ranking().find(r => r.spot === next.id), fits = r.ok && !over(day(), r.until); return line(fits ? r.score : null, next.name, fits ? at(r.from, r.until) : esc(whyNot(r)), r.risk); }
+    if (group()) {
+      const t = plan(), all = t.people;
+      return t.kind === 'one' || t.kind === 'area' ? line(all.reduce((a, x) => a + x.score, 0) / all.length, t.kind === 'one' ? spots[all[0].spot].name : 'Around ' + t.area, at(all[0].from, all[0].until), all.some(x => rankFor(x.who).find(r => r.spot === x.spot)?.risk)) : line(null, t.kind === 'none' ? 'No good beach' : 'No beach for all', when);
+    }
+    const r = good()[0];
+    return r ? line(r.score, spots[r.spot].name, at(r.from, r.until), r.risk) : line(null, 'No good beach', when);
+  };
+  $('done').innerHTML = `${gone ? `<p class="undo"><span>${esc(gone.name)} removed</span><button data-undo>Undo</button></p>` : ''}
+    ${me ? `${answer()}<button class="btn main" data-done>${next ? 'Show ' + esc(next.name) : `Show ${group() ? 'our' : 'my'} forecast`}</button>` : ''}`;
+}
+// Somebody else's card: the page starts again at the top, and the keyboard with it.
+function openCard(i) { edit = i; drawWho(); scrollTo(0, 0); $('whoTitle').focus({preventScroll: true}); }
+// Whoever was added and never got a level is gone with the page.
+function leaveWho() { for (let i = crew.length; --i > 0;) if (!crew[i].level) { crew.splice(i, 1); memo.clear(); } gone = S.next = null; fresh = false; }
+$('who').onchange = e => {
+  const {name, value, type} = e.target, p = crew[edit], first = !p.level;
+  if (type !== 'radio') return;
+  p[name] = value; gone = null;
+  const usual = D.people.levels[p.level];
+  // The usual board and arms go along with the level, until somebody says otherwise.
+  if (name !== 'level' && usual[name] === value) delete p[name];
+  profileChanged();
+  if (!S.next) S.day = homeDay();                           // the last hour of light is still today for some levels
+  if (first && !fresh) return openCard(unasked() < 0 ? edit : unasked());
+  if (name === 'level' && !fresh) for (const k of ['board', 'paddle']) $('who').querySelector(`[name=${k}][value=${p[k] || usual[k]}]`).checked = true;
+  drawDone(); drawCrew();
+};
+$('who').oninput = e => {
+  if (e.target.id !== 'name') return;
+  const p = crew[edit], v = e.target.value.trim();
+  if (v) p.name = v; else delete p.name;
+  e.target.parentNode.dataset.v = e.target.value || called(p); $('who').querySelector('.drop').lastChild.data = 'Remove ' + called(p);
+  drawCrew(); profileChanged();
+};
+$('who').onkeydown = e => { if (e.target.id === 'name' && e.key === 'Enter') e.target.blur(); };
 $('who').onclick = e => {
-  // A second tap on an optional choice takes it back.
-  const radio = e.target.closest('input[type=radio]');
-  if (radio) { if (radio.name !== 'level' && radio.dataset.on) { radio.checked = false; delete radio.dataset.on; delete profile[radio.name]; profileChanged(); drawDone(); }
-    else { for (const x of $('who').querySelectorAll(`[name=${radio.name}]`)) delete x.dataset.on; radio.dataset.on = 1; } return; }
   const b = e.target.closest('button');
   if (!b) return;
-  if ('done' in b.dataset) {
+  if (b.dataset.edit) openCard(+b.dataset.edit);
+  else if ('add' in b.dataset) { fresh = false; gone = null; crew.push({}); openCard(unasked()); }
+  else if ('drop' in b.dataset) {
+    const p = crew[edit], name = called(p);
+    crew.splice(edit, 1);
+    gone = p.level ? {p, name, i: edit} : null;
+    if (profile === p) profile = crew[0];
+    profileChanged(); openCard(unasked() < 0 ? edit - 1 : unasked());
+    $('said').textContent = name + ' removed';
+  } else if ('undo' in b.dataset) { const {p, i} = gone; crew.splice(i, 0, p); gone = null; profileChanged(); openCard(i); }
+  else if ('done' in b.dataset) {
     // Opened from the forecast or a beach: back there, to the same place. On the first visit the setup leaves no step behind.
     const next = S.next; S.next = null;
     if (!next && /^#\/(?!log)/.test(history.state?.from)) history.back(); else go(next || '#/', true);
@@ -727,7 +770,7 @@ $('beach').addEventListener('bm-select', e => pinMark(e.detail.key, 'keys'));
 for (const [type, on] of [['mouseover', true], ['mouseout', false]]) $('beach').addEventListener(type, e => { const k = e.target.closest?.('[data-key]'); if (k) chart?.highlight?.(on ? k.dataset.key : S.mark); });
 // "All beaches" is the way back when you came from there: the list stands where you left it.
 $('back').addEventListener('click', e => {
-  if (e.ctrlKey || e.metaKey || e.shiftKey || history.state?.from !== address('')) return;
+  if (e.ctrlKey || e.metaKey || e.shiftKey || history.state?.from !== $('back').getAttribute('href')) return;
   e.preventDefault(); history.back();
 });
 async function share(b) {
@@ -766,34 +809,51 @@ function sighting(o) {
   return `<li class="obs"><span><b>${dayName(o.date, {weekday: 'short', day: 'numeric', month: 'short'})}, ${esc(o.from)}</b> <span class="soft">${how}${o.by && o.source !== 'cam' ? ' by&nbsp;' + esc(o.by) : ''}${Object.entries(o.ratings || {}).map(([l, n]) => `, ${n} of 5 stars for ${l === 'advanced' ? 'advanced surfers' : l + 's'}`).join('')}</span></span>
     ${text ? `<p>${say(text)}</p>` : ''}${o.face_m == null ? '' : `<div class="cmp"><span>Seen</span><i style="width:${Math.min(100, o.face_m / top * 100)}%"></i><span>${o.face_m < .25 ? 'flat' : metres(o.face_m)}</span>${o.said == null ? '' : `<span>Forecast</span><i class="f" style="width:${Math.min(100, o.said / top * 100)}%"></i><span>${metres(o.said)}</span>`}</div>`}</li>`;
 }
-// The accuracy page has one line for a beach and a day: what we said, what came. The single reports open with a tap.
-const range = list => { const x = list.filter(v => v != null).sort((a, b) => a - b), lo = x[0]?.toFixed(1), hi = x.at(-1)?.toFixed(1); return !x.length ? '–' : x.at(-1) < .25 ? 'flat' : say(lo === hi ? lo : `${lo}–${hi}`); };
-function looked(list) {
-  const how = (o, name) => `${esc(o.from)}, ${o.surfed ? 'surfed' : o.source === 'cam' ? 'webcam' : o.source === 'video' ? 'video' : 'seen'}${name && o.by && o.source !== 'cam' ? ' by ' + esc(o.by) : ''}`;
-  const stars = o => Object.entries(o.ratings || {}).map(([l, n]) => ` ${n} of 5 stars for ${l === 'advanced' ? 'advanced surfers' : l + 's'}.`).join('');
-  return `<li><details class="look"><summary><span class="nm">${esc(spots[list[0].spot].name)}</span><span class="said">${range(list.map(o => o.said))}</span><span class="came">${range(list.map(o => o.face_m))}</span>${icon('chevron-down', 20)}</summary>
-    <ul>${list.map(o => `<li><b>${how(o, true)}${o.face_m == null ? '' : ', ' + (o.face_m < .25 ? 'flat' : say(metres(o.face_m)))}</b><br>${say(seenAs(o) + stars(o))}</li>`).join('')}</ul></details></li>`;
+// The accuracy page answers first, then shows for every beach which way we were wrong: one mark for each report on a line from smaller to bigger than forecast.
+const bigger = x => Math.abs(x) < .05 ? 'as forecast' : `<b>${Math.abs(x).toFixed(1)}</b> m ${x < 0 ? 'smaller' : 'bigger'}`;
+const reach = 1;                                               // m to each side of the line
+// Marks that would lie on each other stand in up to three rows.
+function gaps(list) {
+  const last = [-9, -9, -9];
+  return list.map(o => ({o, x: Math.max(-1, Math.min(1, (o.face_m - o.said) / reach)), cam: o.source === 'cam'})).sort((a, b) => a.x - b.x).map(({o, x, cam}) => {
+    const row = Math.max(0, last.findIndex(was => x - was >= .09)); last[row] = x;
+    return `<i class="${cam ? 'cam' : ''}" style="left:${(50 + 50 * x).toFixed(1)}%;translate:0 ${[0, -10, 10][row]}px" title="${dayName(o.date, {day: 'numeric', month: 'short'})}, ${cam ? 'webcam' : 'at the beach'}: ${metres(o.face_m)}, forecast ${metres(o.said)}"></i>`;
+  }).join('');
+}
+function report(o) {
+  const how = o.surfed ? 'surfed' : o.source === 'cam' ? 'webcam' : o.source === 'video' ? 'video' : 'seen';
+  const stars = Object.entries(o.ratings || {}).map(([l, n]) => ` ${n} of 5 stars for ${l === 'advanced' ? 'advanced surfers' : l + 's'}.`).join('');
+  return `<li><p><b>${dayName(o.date, {weekday: 'short', day: 'numeric', month: 'short'})}, ${esc(o.from)}</b> ${how}${o.by && o.source !== 'cam' ? ' by ' + esc(o.by) : ''}</p><p>${say(seenAs(o) + stars)}</p>
+    <p class="sizes">${o.face_m == null ? '' : `<b>${o.face_m < .25 ? 'Flat' : units(say(metres(o.face_m)))}</b>${o.said == null ? '' : `, forecast ${units(say(metres(o.said)))}`}`}</p></li>`;
 }
 function drawLog() {
-  const sized = o => o.face_m != null, L = [...D.diary].reverse(), q = D.score, dates = [...new Set(L.filter(sized).map(o => o.date))], show = S.all ? dates : dates.slice(0, 2);
+  const open = new Set([...$('log').querySelectorAll('details[open]')].map(x => x.id)), fold = (id, cls = '') => `<details id="${id}" class="${cls}"${open.has(id) ? ' open' : ''}>`;      // a turned tablet draws the page again
+  const q = D.score, sized = o => o.face_m != null && o.said != null, L = [...D.diary].reverse();
   // What people measured at the beach counts most, webcams only where nobody was.
-  const all = [q.blind ? [q.blind_miss, q.blind, 'check at the beach', 'checks at the beach'] : [q.miss, q.checks, 'report from the beach', 'reports from the beach'], [q.cam_miss, q.cam_sized, 'look at a webcam', 'looks at webcams']].filter(x => x[1]);
-  const over = ([, n, one, many]) => n + ' ' + (n === 1 ? one : many);
-  $('log').innerHTML = `<div class="cols"><section class="miss"><h1>Forecast accuracy</h1>${all.length ? `<p class="off"><b>${units(say(metres(all[0][0])))}</b> off</p><p>Average miss on the wave size, from ${over(all[0])}.${q.blind ? '' : ' Compared afterwards: real forecasts can be less good.'}</p>` : '<p>No reports yet.</p>'}</section>
-    ${L.length ? `<div class="looks">${show.map(date => { const by = Object.groupBy(L.filter(o => o.date === date), o => o.spot);
-      return `<section><header><h2>${relDay(date)}</h2><span>Forecast, m</span><span>Seen, m</span></header><ul>${Object.values(by).filter(l => l.some(sized)).map(looked).join('')}</ul></section>`; }).join('')}
-      ${show.length < dates.length ? `<button class="more" data-all>Earlier days${icon('chevron-down', 20)}</button>` : ''}</div>` : ''}</div>${sources()}`;
+  const [miss, n, from] = q.blind ? [q.blind_miss, q.blind, 'at the beach'] : q.checks ? [q.miss, q.checks, 'from the beach'] : [q.cam_miss, q.cam_sized, 'from webcams'];
+  const beaches = D.spots.map(s => ({s, all: L.filter(o => o.spot === s.id)})).filter(x => x.all.length).map(x => ({...x, seen: x.all.filter(sized)}))
+    .map(x => ({...x, off: x.seen.length && x.seen.reduce((a, o) => a + o.face_m - o.said, 0) / x.seen.length})).sort((a, b) => b.seen.length - a.seen.length || Math.abs(a.off) - Math.abs(b.off));
+  const key = (cls, name, x, many) => many ? `<li><i class="${cls}"></i>${name}, ${x.toFixed(1)} m off</li>` : '';
+  const missing = [D.stale && `Not updated this time: ${esc(Object.keys(D.stale).join(', '))}.`, day()?.warnings == null && 'Official sea warnings are not loaded: <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a>'].filter(Boolean);
+  $('log').innerHTML = `<header><h1>${n ? `About ${miss.toFixed(1)} m off` : 'No reports yet'}</h1>
+      <p>${n ? `The average gap between our wave size and the real one, in ${n} report${n === 1 ? '' : 's'} ${from}.` : 'As soon as somebody reports a wave size, it stands here beside our forecast.'}</p><p class="soft">Forecast from ${made()}</p></header>
+    ${aged()}${missing.map(x => `<p class="note care">${icon('info')}<span>${x}</span></p>`).join('')}
+    ${beaches.length ? `<section class="gaps"><header><h2>Beach by beach</h2><ul class="key">${key('', 'At the beach', q.miss, q.checks)}${key('cam', 'Webcam', q.cam_miss, q.cam_sized)}</ul></header>
+      <div class="axis" aria-hidden="true"><p><span>${reach} m smaller</span><span>As forecast</span><span>${reach} m bigger</span></p></div>
+      <ul>${beaches.map(({s, all, seen, off}) => `<li>${fold('l-' + s.id)}<summary><span class="nm"><b>${esc(s.name)}</b> <small>${all.length} report${all.length === 1 ? '' : 's'}</small></span><span class="line" aria-hidden="true">${gaps(seen)}</span><span class="off">${seen.length ? bigger(off) : 'no size'}</span>${icon('chevron-down', 20)}</summary><ul>${all.map(report).join('')}</ul></details></li>`).join('')}</ul>
+      <p class="after">${q.blind ? '' : 'Compared afterwards, with the weather as it was: a forecast for tomorrow can be further off. '}Every report corrects the next forecast for its beach.</p></section>` : ''}
+    ${fold('l-sources', 'from')}${sources()}</details>`;
 }
-$('log').onclick = e => {
-  if (!e.target.closest('[data-all]')) return;
-  S.all = true; drawLog();
-  const next = $('log').querySelectorAll('.looks h2')[2]; next.tabIndex = -1; next.focus({preventScroll: true});
-};
 // One quiet line (Florian, 29 Dec 2026). It leads to the accuracy page, where the sources stand.
 const made = () => new Date(D.fetched || D.built).toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
 function drawFoot() { $('foot').innerHTML = `<a href="#/log">Forecast from ${made()}</a>`; }
-// What others may ask us to name, and what did not load this time.
-const sources = () => `<p class="soft from">${D.stale ? `<b>Not updated this time: ${esc(Object.keys(D.stale).join(', '))}.</b> ` : ''}${day()?.warnings == null ? 'Official sea warnings not loaded: <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a>. ' : ''}Waves and wind: Météo-France, DWD, ECMWF and NOAA via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), recalculated for each beach. Satellite view contains modified Copernicus Sentinel data 2025, and paddle-out lines and sandbanks modified Copernicus Sentinel data 2022–2026. Local land imagery cropped, resampled, masked, compressed and shaded from <a href="https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d">Ortofotos 2025</a>. Fonte: Direção-Geral do Território (DGT), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Beach terrain adapted from 2011 DGT and APA coastal LiDAR via IHPT and EMODnet (590_HR_Lidar_Sul and Algarve) and EMODnet DTM 2024, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Gaps include Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the EU and ESA. Not for navigation. Regional terrain via <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a>, produced using Copernicus data and information funded by the European Union (EU-DEM). Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>`;
+// What others ask us to name.
+const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`, CC = link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0');
+const sources = () => `<summary>Sources${icon('chevron-down', 20)}</summary><div>
+  <section><h3>Waves and wind</h3><p>Météo-France, DWD, ECMWF and NOAA via ${link('https://open-meteo.com/', 'Open-Meteo')} (${CC}), recalculated for each beach.</p></section>
+  <section><h3>Pictures from above</h3><p>Local land imagery cropped, resampled, masked, compressed and shaded from ${link('https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d', 'Ortofotos 2025')}. Fonte: Direção-Geral do Território (DGT), ${CC}. Satellite view contains modified Copernicus Sentinel data 2025, and paddle-out lines and sandbanks modified Copernicus Sentinel data 2022–2026.</p></section>
+  <section><h3>Sea floor and land</h3><p>Beach terrain adapted from 2011 DGT and APA coastal LiDAR via IHPT and EMODnet (590_HR_Lidar_Sul and Algarve) and EMODnet DTM 2024, ${CC}. Gaps include Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the EU and ESA. Not for navigation.</p></section>
+  <section><h3>Map</h3><p>Map data © ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors')}. Regional terrain via ${link('https://github.com/tilezen/joerd/blob/master/docs/attribution.md', 'Mapzen')}, produced using Copernicus data and information funded by the European Union (EU-DEM).</p></section></div>`;
 
 // ---------- 4. the 3D scene: behind the call on the start page and on every beach, or full screen ----------
 let updateOcean, sea;
