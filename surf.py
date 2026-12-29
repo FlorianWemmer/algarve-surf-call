@@ -40,16 +40,9 @@ SIZES = {"flat": .15, "ankle": .3, "knee": .5, "thigh": .7, "waist": .9, "belly"
 
 def blind_forecast(o):
     """What we said beforehand: the newest forecast anyone here made before the session started."""
-    start = f"{o['date']}T{o['from']}"
-    best = None
-    for f in (ROOT / "shared/forecasts").glob("*.json"):
-        d = json.loads(f.read_text(encoding="utf-8"))
-        if d["made"] < start and any(t.startswith(o["date"]) for t in d["times"]) and (best is None or d["made"] > best["made"]):
-            best = d
-    if best is None or o["spot"] not in best["faces"]:
-        return None
-    rows = learn.mean_at([{"face": x, "gone": x is None} for x in best["faces"][o["spot"]]], best["times"], o["date"], o["from"], o["to"])
-    return None if rows[0]["gone"] else round(sum(r["face"] for r in rows) / len(rows), 2)
+    files = (json.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "shared/forecasts").glob("*.json"))
+    said = learn.prior_forecast(o, files, "faces")
+    return round(said[0], 2) if said else None
 
 
 def start(first, last, title=None):

@@ -353,6 +353,17 @@ def trial():
         forecast(7, 5)
         forecast(10, 9)
         look = {"date": "2026-12-30", "spot": "beliche", "from": "10:00", "to": "11:00"}
+        # The available hours straddle midnight but omit 22:00 through 05:00.
+        times = ["2026-12-29T21:00", *t]
+        earlier = {"made": "2026-12-29T20:00", "times": times, "faces": {"beliche": [2] * len(times)}}
+        def prior(start, end, *files):
+            return learn.prior_forecast(dict(look, **{"from": start, "to": end}), files, "faces")
+        check("a midnight check cannot borrow yesterday's last forecast", prior("00:00", "00:30", earlier) is None)
+        check("a partly covered observation cannot be shortened", prior("05:30", "06:30", earlier) is None)
+        missing = dict(earlier, made="2026-12-30T08:00", faces={"beliche": [None] * len(times)})
+        check("a missing face cannot borrow a nearby value", prior("10:00", "11:00", earlier, missing) is None)
+        check("a point uses the nearest hour only when available", prior("05:50", "05:50", earlier) == [2])
+        check("same-minute forecasts do not count", prior("08:00", "08:30", earlier, missing) == [2])
         observations = [dict(look, face_m=3.0, source="cam"), dict(look, face_m=0.0, source="video"),
                         dict(look, date="2026-12-27", face_m=1.0)]
         with patch.object(two_sizes, "FORECASTS", Path(d)), patch.object(learn, "entries", return_value=observations):

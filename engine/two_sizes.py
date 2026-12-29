@@ -44,23 +44,13 @@ def pairs():
     for o in learn.entries():
         if o["date"] < START or o.get("face_m") is None:
             continue
-        # Use the diary's half-open interval and nearest sample for a
-        # point. Select on a complete day first so a partial archive cannot
-        # silently substitute its nearest available hour for a missing one.
-        day, start = o["date"], o["from"]
-        hours = [f"{day}T{h:02d}:00" for h in range(24)]
-        rows = learn.mean_at([{"time": t} for t in hours], hours, day, start, o.get("to") or start)
-        want = [r["time"] for r in rows]
-        f = next((f for f in reversed(files) if f["made"] < f"{day}T{start}" and all(t in f["times"] for t in want)), None)
-        if not f:
-            continue
-        said = [[f[k][o["spot"]][f["times"].index(t)] for t in want] for k in ("faces", "new")]
-        if any(x is None for v in said for x in v):
+        said = learn.prior_forecast(o, reversed(files), "faces", "new")
+        if said is None:
             continue
         kind = o["source"] if o.get("source") in ("cam", "video") else "eye"
         key = (o["date"], o["spot"])
         if key not in best or RANK[kind] < RANK[best[key][2]]:
-            best[key] = (*key, kind, o["face_m"], *map(st.mean, said))
+            best[key] = (*key, kind, o["face_m"], *said)
     return sorted(best.values())
 
 

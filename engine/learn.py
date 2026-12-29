@@ -175,6 +175,28 @@ def mean_at(series, times, day, start, end):
     return rows or [min(zip(times, series), key=lambda p: abs(datetime.fromisoformat(p[0]) - datetime.fromisoformat(f"{day}T{start}")))[1]]
 
 
+def prior_forecast(o, forecasts, *fields):
+    """Means from the latest earlier snapshot covering the entire observation."""
+    day, start = o["date"], o["from"]
+    # Resolve intervals and point checks on a full day before looking at
+    # partial archives. A missing hour must not move the observation.
+    hours = [f"{day}T{h:02d}:00" for h in range(24)]
+    rows = mean_at([{"time": t} for t in hours], hours, day, start, o.get("to") or start)
+    want = [r["time"] for r in rows]
+    eligible = (f for f in forecasts if f["made"] < f"{day}T{start}" and all(t in f["times"] for t in want))
+    best = max(eligible, key=lambda f: f["made"], default=None)
+    if not best:
+        return None
+    indices = [best["times"].index(t) for t in want]
+    means = []
+    for field in fields:
+        values = best.get(field, {}).get(o["spot"])
+        if not values or any(i >= len(values) or values[i] is None for i in indices):
+            return None
+        means.append(sum(values[i] for i in indices) / len(indices))
+    return means
+
+
 def entry(o):
     """What the page and the journal show for one diary entry."""
     said = o.get("predicted_m") if o.get("predicted_m") is not None else o["_model"]
