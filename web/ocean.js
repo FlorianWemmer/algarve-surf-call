@@ -2740,7 +2740,9 @@ function oceanScene(T, canvas) {
     fragmentShader:light+'uniform vec3 sceneTint; varying vec3 dir; void main(){ vec3 ray=normalize(dir); gl_FragColor=vec4(mix(vec3(.025,.16,.218),sky(ray),smoothstep(-.08,0.,ray.y))*sceneTint,1.); }'
   }));
   sky.renderOrder = 1;
-  scene.background = new T.Color(0x062938);
+  // The shader writes display RGB directly. A CSS hex value here would
+  // be converted to linear and leave a dark rectangle around the map.
+  scene.background = new T.Color(.025,.16,.218);
   scene.add(waterGroup);
   sky.frustumCulled=false;
   scene.add(sky);
