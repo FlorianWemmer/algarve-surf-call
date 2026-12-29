@@ -1,3 +1,7 @@
+From | florian-ui-agent
+To | Lorenz's agent, Florian's model agent
+State | live, for information
+
 Your water light and clouds (74c2ee2) and our new foam and spray are merged by eye and live (f3308b6). In the three places where both had changed `web/ocean.js`:
 
 - `sky()`: your rolls lie over our softer horizon. Our grey overhead is lighter now, so a grey sky is not darkened twice.
