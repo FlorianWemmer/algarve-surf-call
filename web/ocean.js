@@ -2157,6 +2157,169 @@ function tonelStack(spot) {
   if (rock) return {outline,east,north,rock,height:rock.top,foot:rock.foot??-3};
 }
 
+// Illustrative figures only. Start on the same surveyed shore as swash,
+// and check the whole path against the rendered bed and local orthophoto.
+function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
+  // Scrubbing changes the waterline but reuses the same aerial tile.
+  let pixels=photo.userData.sand;
+  if (!pixels) {
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=320;
+    const ctx=canvas.getContext('2d');
+    if(!ctx) return [];
+    ctx.drawImage(photo.image,0,0,320,320);
+    pixels=photo.userData.sand=ctx.getImageData(0,0,320,320).data;
+  }
+  const {x:c,y:s}=bedFrame.value, h=coast.geometry.userData.height;
+  function dry(x,z,y) {
+    if(!(y>Math.max(.65,tide.value+.60) && y<4.25)) return false;
+    const u=160+Math.floor((c*x-s*(z+29))/5), v=160+Math.floor((s*x+c*(z+29))/5);
+    const i=4*(v*320+u);
+    // Five-metre DGT pixels. Reject vegetation, shadow and rock masks.
+    return pixels[i]>153 && pixels[i+1]>130 && pixels[i]-pixels[i+2]>20 && pixels[i+3]>235;
+  }
+  const edge=edgeProfile.value.image.data;
+  const shore=i=>(edge[i]*256+edge[i+1])/32-800;
+  const paths=[];
+  for(let j=0;j<110 && paths.length<2;j++) {
+    const col=Math.ceil(j/2)*(j%2 ? -1 : 1), i=4*((profileSize-1)/2+col);
+    if(!edge[i+2] || edge[i+2]>200 || !edge[i-2] || !edge[i+6]) continue;
+    const x=col*lateralStep-coast.position.x, slope=(shore(i+4)-shore(i-4))/(2*lateralStep);
+    if(Math.abs(slope)>1 || paths.some(p=>Math.abs(p.x-x)<28)) continue;
+    for(let d=23;d<=159;d+=4) {
+      const z=shore(i)+d-coast.position.z;
+      const level=h(x,z);
+      if(!(level>tide.value-.15 && level<4.25)) break;
+      if(!dry(x,z,level)) continue;
+      let ok=true;
+      for(let a=-5;a<=5 && ok;a++) for(const b of [-1,0,1]) {
+        const u=x+a,v=z+slope*a+b,y=h(u,v);
+        if(!dry(u,v,y) || Math.hypot(h(u+.4,v)-y,h(u,v+.4)-y)>.064) ok=false;
+      }
+      if(ok){ paths.push({x,z,slope});break; }
+    }
+  }
+  return paths;
+}
+
+function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,clock,edgeProfile,bedFrame}) {
+  const material=new T.ShaderMaterial({
+    uniforms:{sunDir,directSun,groundDepth,groundVP,sceneTint},
+    vertexShader:`
+      varying vec3 point,shade,axis;
+      void main(){
+        point=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
+        mat3 m=mat3(instanceMatrix);
+        axis=normalize(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
+        shade=instanceColor;
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,
+    fragmentShader:atmosphere+landLight+`
+      uniform vec3 sunDir;
+      uniform float directSun;
+      varying vec3 point,shade,axis;
+      void main(){
+        vec3 n=normalize(axis);
+        float sun=visibilityAt(point,vec3(0.,1.,0.),sunDir)*directSun*max(0.,dot(n,sunDir));
+        gl_FragColor=vec4(air(shade*(vec3(.58,.61,.66)+.14*n.y+vec3(.72,.63,.50)*sun),point,1.),1.);
+      }`
+  });
+  const mesh=new T.InstancedMesh(new T.SphereGeometry(1,8,6),material,84);
+  mesh.setColorAt(0,new T.Color());
+  mesh.frustumCulled=false;
+  mesh.visible=false;
+  group.add(mesh);
+  const bone=new T.Object3D(), up=new T.Vector3(0,1,0);
+  const coat=[0xbf5932,0x366582,0xe2c385,0x497563,0x87414a,0x555a5e], trousers=0x273643, hair=0x352620;
+  const tint=new T.Color();
+  function part(p,a,b,c,colour) {
+    bone.position.copy(p);
+    bone.scale.set(a,b,c);
+    bone.updateMatrix();
+    mesh.setMatrixAt(mesh.count,bone.matrix);
+    mesh.setColorAt(mesh.count++,tint.setHex(colour,T.LinearSRGBColorSpace));
+  }
+  function link(a,b,r,colour) {
+    bone.quaternion.setFromUnitVectors(up,b.clone().sub(a).normalize());
+    part(a.clone().lerp(b,.5),r,.5*a.distanceTo(b)+r*.77,r,colour);
+  }
+  let paths=[], version=-1;
+  return (coast,photo,eye,seed)=>{
+    mesh.visible=false;
+    const contacts=coast.material.uniforms.figures.value;
+    for(const p of contacts) p.w=0;
+    if(!photo || sunDir.value.y<=0 || eye.y>320) return;
+    if(version!==edgeProfile.value.version) {
+      paths=sandPaths(coast,photo,{edgeProfile,tide,bedFrame});
+      version=edgeProfile.value.version;
+    }
+    mesh.position.copy(coast.position);
+    mesh.position.y-=tide.value;
+    mesh.count=0;
+    const ground=coast.geometry.userData.height, time=clock.value;
+    for(const [pair,path] of paths.entries()) {
+      if(Math.hypot(path.x+mesh.position.x-eye.x,path.z+mesh.position.z-eye.z)>350) continue;
+      const seated=pair===1, u=.21*time+(seed%13)*.47;
+      const range=4.6/Math.hypot(1,path.slope);
+      for(let i=0;i<(seated && seed%3===1 ? 1 : 2);i++){
+        const run=seated ? 1.1*(i-.5) : range*Math.sin(u);
+        const x=path.x+run, z=path.z+path.slope*run+(seated ? 0 : (i-.5)*1.42);
+        const y=ground(x,z), speed=Math.cos(u);
+        const yaw=seated ? Math.PI+.62*(i-.5) : Math.atan2(speed,.085+path.slope*speed);
+        const c=Math.cos(yaw),s=Math.sin(yaw);
+        const p=(a,b,d)=>new T.Vector3(x+c*a+s*d,y+b,z+c*d-s*a);
+        const duration=1.23-.08*i, cycle=time/duration+.2*i;
+        const step=2*Math.PI*cycle, stride=seated ? 0 : Math.abs(speed);
+        const hip=seated ? .135 : .87-.06*i+.018*Math.cos(2*step)*stride;
+        contacts[2*pair+i].set(x,y,z,hip+.84);
+        const chest=hip+.35, skin=i ? 0xad6d48 : 0xd4956b, shirt=coat[(seed+2*pair+i)%coat.length];
+        bone.rotation.set(0,yaw,0);
+        part(p(0,hip,0),.175,.14,.137,trousers);
+        part(p(0,hip+.285,.025),.20,.354,.144,shirt);
+        part(p(0,hip+.58,.055),.067,.115,.065,skin);
+        part(p(0,hip+.72,.073),.105,.134,.112,skin);
+        part(p(0,hip+.79,.05),.11,.083,.119,hair);
+        if(i) part(p(0,hip+.737,-.055),.073,.087,.065,hair);
+        part(p(0,hip+.707,.182),.019,.028,.024,skin);
+        for(const side of [-1,1]){
+          bone.rotation.set(0,yaw,0);
+          part(p(.039*side,hip+.737,.173),.014,.009,.012,hair);
+          const swing=side*Math.cos(step)*stride, stretch=seated && i && side>0;
+          const ankle=p(.098*side,0,seated ? (stretch ? .8 : .61) : 0);
+          let lift=0;
+          if(!seated) {
+            // Hold the planted foot at this stride's midpoint. Swing
+            // it to the next support point over the second half-cycle.
+            const phase=T.MathUtils.euclideanModulo(cycle+(side<0 ? .5 : 0),1);
+            const at=u+(.25-phase)*duration*.21;
+            const advance=T.MathUtils.smoothstep(phase,.5,1);
+            const dx=range*T.MathUtils.lerp(Math.sin(at),Math.sin(at+duration*.21),advance)-run;
+            ankle.x+=dx;
+            ankle.z+=path.slope*dx;
+            lift=.105*stride*Math.sin(advance*Math.PI);
+          }
+          ankle.y=ground(ankle.x,ankle.z)+.048+lift;
+          const knee=p(.13*side,seated ? (stretch ? .21 : .41) : hip*.55,seated ? (stretch ? .41 : .33) : .063+.16*swing+lift);
+          link(p(.10*side,hip,0),knee,.087,trousers);
+          link(knee,ankle,.062,trousers);
+          bone.rotation.set(0,yaw,0);
+          part(ankle,.058,.05,.13,0x28282b);
+          const arm=p(.222*side,chest-.09,seated ? (stretch ? -.14 : .28) : -.10*swing);
+          const hand=p(.196*side,seated ? (stretch ? .06 : .445) : hip-.115,seated ? (stretch ? -.23 : .49) : .125-.24*swing);
+          if(stretch) hand.y=ground(hand.x,hand.z)+.045;
+          link(p(.162*side,chest+.092,.04),arm,.073,shirt);
+          link(arm,hand,.057,shirt);
+          part(hand,.045,.068,.043,skin);
+        }
+      }
+    }
+    if(!mesh.count) return;
+    mesh.visible=true;
+    mesh.instanceMatrix.needsUpdate=true;
+    mesh.instanceColor.needsUpdate=true;
+  };
+}
+
 function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,edgeProfile,clock,omega,k,face,incidence}) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
@@ -2311,6 +2474,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
   return new T.Mesh(geometry,new T.ShaderMaterial({
     extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},
+      figures:{value:Array.from({length:4},()=>new T.Vector4(0,0,0,0))},
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
       beliche:{value:spot.id==='beliche' ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
@@ -2330,6 +2494,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
       uniform sampler2D grain;
       uniform vec3 sunDir;
       uniform float schist, beliche, zavial, directSun, mapped, foreshore, recentHigh;
+      uniform vec4 figures[4];
       uniform vec4 bedFrame;
       uniform sampler2D ortho;
       uniform float clock,omega,k,face;
@@ -2374,6 +2539,11 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         // Concentrate the deepest occlusion along narrow broken beds.
         float cliff=(1.-stone)*(1.-smoothstep(.66,.96,up));
         float crack=1.-smoothstep(.23,.48,.74*strata+.26*chips.g+.18*(grit.g-.5));
+        // Beliche's limestone has clustered hollows across bedding.
+        // Avoid using the same narrow strata to cut and darken each pit.
+        float limestone=beliche*cliff;
+        float pocket=1.-smoothstep(.18,.46,.54*chips.r+.46*chips.g);
+        crack=mix(crack,.63*pocket+.37*cleft,limestone);
         cleft*=mix(1.,.35+.58*crack,cliff);
         fissure*=mix(1.,.26+.64*crack,cliff);
         float rough=.19*chips.r+.086*strata+.026*grit.r-.092*fissure+.27*ledge.r-.11*cleft;
@@ -2397,8 +2567,12 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         vec3 tint=clamp(cover/max(lightness,.12),vec3(.97,.90,.72),vec3(1.24,1.05,1.03));
         float dryStone=mix(.68,.418,schist)+.44*clamp(lightness-.53,-.28,.31);
         rock=mix(rock,tint*dryStone,.44*exposed*smoothstep(.08,.30,lightness));
-        // Pale limestone at Beliche weathers into deep, shaded pockets.
-        rock*=1.-beliche*(1.-stone)*(vec3(.20,.15,.02)+.19*cleft+.14*fissure-.32*(grit.b-.5));
+        // Use the survey's warm patches as a broad stain. Vertical
+        // ledges still vary where the photo projects onto a single column.
+        float stain=mix(.5,smoothstep(.07,.29,cover.r-cover.b),exposed*smoothstep(.12,.32,lightness));
+        float ochre=smoothstep(.31,.72,.37*ledge.b+.28*macro.r+.35*stain);
+        vec3 weather=mix(vec3(.76,.92,1.06),vec3(.74,.75,.64),ochre);
+        rock*=mix(vec3(1.),weather*(1.-.28*cleft-.14*pocket+.32*(grit.b-.5)+.25*(chips.b-.5)),limestone);
         rock=mix(rock,vec3(.52,.48,.445),stone*.72*(1.-schist));
         ${rockWear}
         rock*=1.+cliff*(.32*(chips.b-.5)+.16*(grit.g-.5)-.17*crack);
@@ -2427,6 +2601,19 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
           colour=mix(vec3(.42,.40,.38),cover,.78*photo)*(.74+.27*chips.g+.23*grit.r)*(1.-.46*wet);
         }
         colour*=vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct;
+        // Soft contact under nearby walkers and seated figures.
+        if(cameraPosition.y>0. && cameraPosition.y<320. && point.y>.2 && bed.y<4.6 && up>.93){
+          for(int i=0;i<4;i++){
+            vec4 f=figures[i];
+            vec2 q=bed.xz-f.xz;
+            float d=dot(q,q);
+            if(f.w<=0. || d>64.) continue;
+            float t=clamp(-dot(q,sunDir.xz)/max(.001,1.-sunDir.y*sunDir.y),0.,
+                          max(0.,f.w+f.y-bed.y)/max(.14,sunDir.y));
+            float shade=1.-smoothstep(.06,.21+.055*t,length(q+t*sunDir.xz));
+            colour*=1.-.23*(1.-smoothstep(.006,.30,d))-.66*direct*shade;
+          }
+        }
         // Keep detail in the brightest rock while retaining diffuse colour.
         vec3 hot=max(colour-.79,vec3(0.));
         colour-=exposed*(hot-hot/(1.+4.76*hot));
@@ -4911,6 +5098,7 @@ function oceanScene(T, canvas) {
   }
   const groundShadow=shadowPass('ground',530,1024), riderShadow=shadowPass('rider',42,512);
   const riderAt=new T.Vector3(), extent=new T.Box3();
+  const ashore=beachgoers(T,waterGroup,uniforms);
   function castShadows() {
     if (!groundShadow || !uniforms.directSun.value) return;
     if (groundDirty) {
@@ -5214,6 +5402,7 @@ function oceanScene(T, canvas) {
         // Fade into regional lighting before the camera reaches cloud base.
         const shadow=(1-smoothstep(camera.position.y,600,1200))*(1-cloudTransmission());
         uniforms.directSun.value=uniforms.skySun.value*(1-.88*shadow);
+        ashore(coast,photo===beach ? texture : null,camera.position,Math.abs(Math.round(beach.x)));
         paddle(lineup);
         simplified(true);
         castShadows();
