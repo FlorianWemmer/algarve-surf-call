@@ -1322,9 +1322,13 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
       if(!Number.isFinite(top)||foot<2||top-foot>10)continue;
       const faces=T.ShapeUtils.triangulateShape(ring,[]);
       if(!faces.length)continue;
-      const roof=top+size,base=pos.length/3,paint=Math.sin(v[0]*.051+v[1]*.015);
-      const tile=paint<-.28 ? [.71,.66,.58] : [.76+.1*paint,.37+.07*paint,.22];
-      for(const p of ring)vertex(p.x,roof,p.y,tile);
+      const roof=top+size,base=pos.length/3;
+      // Sample inside each footprint to limit road and shadow spill.
+      const mid=ring.reduce((a,p)=>a.add(p),new T.Vector2()).multiplyScalar(1/ring.length);
+      for(const p of ring) {
+        const x=.7*p.x+.3*mid.x,z=.7*p.y+.3*mid.y+29;
+        vertex(p.x,roof,p.y,[.71,.60,.50],.5+(c*x-s*z)/1600,.5-(s*x+c*z)/1600);
+      }
       for(const face of faces)ix.push(...face.map(j=>j+base));
       let prev=ring.at(-1),last=heights.at(-1);
       for(const [j,p] of ring.entries()){
@@ -1360,7 +1364,8 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
   g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   g.setAttribute('pigment',new T.Float32BufferAttribute(col,4));
-  const material=new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms:{tide,sunDir,directSun,groundDepth,groundVP,sceneTint},
+  const {ortho,mapped}=coast.material.uniforms;
+  const material=new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms:{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,ortho,mapped},
     vertexShader:`
       uniform float tide;
       attribute vec4 pigment;
@@ -1373,18 +1378,26 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
       }`,
     fragmentShader:atmosphere+landLight+`
       uniform vec3 sunDir;
-      uniform float directSun;
+      uniform float directSun, mapped;
+      uniform sampler2D ortho;
       varying vec3 point; varying vec4 paint;
       varying vec2 wall;
       void main(){
         vec3 n=normalize(cross(dFdx(point),dFdy(point)));
         float visible=visibilityAt(point,n,sunDir);
-        vec3 lit=paint.rgb*(vec3(.49,.53,.59)+.24*abs(n.y)+vec3(.76,.65,.52)*visible*directSun*max(0.,dot(n,sunDir)));
+        vec3 base=paint.rgb;
+        bool roof=abs(n.y)>.5;
+        if(roof && mapped>0.) {
+          vec3 rgb=texture2D(ortho,wall).rgb;
+          float clay=smoothstep(.04,.16,rgb.r-rgb.g);
+          base=mix(vec3(.82,.80,.76),vec3(.75,.395,.245),clay)*clamp(rgb.r+.10,.60,1.);
+        }
+        vec3 lit=base*(vec3(.49,.53,.59)+.24*abs(n.y)+vec3(.76,.65,.52)*visible*directSun*max(0.,dot(n,sunDir)));
         // Fade the wall into contact with the sloping bed, not a flat floor.
         lit*=mix(.54,1.,smoothstep(-.15,1.8,paint.a));
         vec2 d=abs(fract(wall)-.5),aa=min(vec2(.22),fwidth(wall));
         vec2 windowPane=1.-smoothstep(vec2(.13,.18),vec2(.20,.26)+aa,d);
-        lit*=1.-.63*windowPane.x*windowPane.y*(1.-smoothstep(.27,.75,max(fwidth(wall.x),fwidth(wall.y))));
+        if(!roof)lit*=1.-.63*windowPane.x*windowPane.y*(1.-smoothstep(.27,.75,max(fwidth(wall.x),fwidth(wall.y))));
         gl_FragColor=vec4(air(lit,point,1.),1.);
       }`
   });
