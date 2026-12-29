@@ -1,6 +1,6 @@
 # Wednesday 30 December 2026
 
-Call forecast, last updated 2026-12-29 22:05. Confidence high.
+Call forecast, last updated 2026-12-29 22:11. Confidence high.
 
 ## Conditions
 
@@ -13,8 +13,8 @@ Tide: low 00:40 (1.1 m), high 07:00 (3.1 m), low 13:25 (1.1 m), high 19:40 (2.7 
 
 ## Our call
 
-- **Beginner:** Meia Praia 12–17h, 9.4/10, 0.6 m. Knee to waist, clean, light W offshore. Low tide around 13:00. Or Mareta 14:00–17:35 (7.8), Praia da Rocha 10–13h (7.0).
-- **Advanced:** Arrifana 10–12h, 7.5/10, 1.6 m. Shoulder to head high, clean, hardly any wind. Punchy, lip may throw, long walls. Mid tide, dropping. Too low after 12:00. Or Amado 08–11h (6.5), Cabanas Velhas 14–17h (4.9).
+- **Beginner:** Meia Praia 12–17h, 9.4/10, 0.6 m. Knee to waist, clean, light W offshore. Low tide around 13:00. Or Mareta 14:00–17:35 (7.9), Praia da Rocha 10–13h (7.0).
+- **Advanced:** Arrifana 10–12h, 7.5/10, 1.6 m. Shoulder to head high, clean, hardly any wind. Punchy, lip may throw, long walls. Mid tide, dropping. Too low after 12:00. Or Amado 08–11h (6.4), Cabanas Velhas 14–17h (5.1).
 - **Expert:** Castelejo 08–11h, 7.8/10, 2.4 m. Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00. Or Carrapateira left 10–13h (8.3), Bordeira 09–12h (7.9).
 
 ## What we saw
