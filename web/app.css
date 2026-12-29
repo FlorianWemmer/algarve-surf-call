@@ -67,9 +67,9 @@ main:focus{outline:none}
 .score{position:relative;display:inline-grid;place-items:center;width:44px;height:36px;border-radius:var(--r-s);font-weight:600;font-size:var(--l);letter-spacing:-.01em;background:var(--low);color:var(--low-ink);flex:none}
 .score.big{display:inline-flex;align-items:baseline;gap:8px;width:auto;height:auto;padding:4px 12px;border-radius:var(--r-s);font-size:var(--l);line-height:24px;font-weight:700;letter-spacing:-.01em}
 .score.big small{font-size:16px;font-weight:600;letter-spacing:0}
-.score.look{background:var(--warn-tint);color:var(--warn)}
 .score.tiny{width:34px;height:24px;border-radius:6px;font-size:var(--xs)}
 .t4{background:var(--top);color:var(--top-ink)}.t3{background:var(--good);color:var(--good-ink)}.t2{background:var(--fair);color:var(--fair-ink)}
+.score.look{background:var(--warn-tint);color:var(--warn)}
 .early{--ring:var(--soft);box-shadow:inset 0 0 0 1.5px var(--ring);background:none;color:var(--ink)}
 .early.t4,.early.t3{--ring:var(--yes)}.early.t2{--ring:light-dark(#c98a00,#c2922d)}
 
@@ -123,7 +123,8 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #days ol{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;scroll-padding-inline:4px;border-radius:var(--r)}
 #days li{flex:1 0 auto;min-width:64px}
 #days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
-@media(max-width:1023px){#days ol{padding-right:24px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 32px),#0003);mask:linear-gradient(90deg,#000 calc(100% - 32px),#0003)}}
+@media(max-width:767px){#days ol{padding-right:24px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 32px),#0003);mask:linear-gradient(90deg,#000 calc(100% - 32px),#0003)}}
+@media(min-width:768px) and (max-width:1023px){#days li{min-width:52px}#days button{padding-inline:4px}}
 #days button:hover{background:#ffffff1f}
 #days [aria-current]{--low:#dde6e8;--low-ink:#40565f;background:#fff;color:#0b242d;font-weight:600;color-scheme:light}
 :is(#card,#board){border-radius:24px;padding:var(--s2);--low:#ffffff29;--low-ink:#fff}
@@ -483,13 +484,14 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #markers .pin::before{left:3px;box-shadow:0 0 0 1.5px #04222c}
 #markers .first,#markers button:hover,#markers button:focus{z-index:2;background:#fff;color:#0b242d}
 #sceneTop,#readout{position:absolute;left:var(--edge);right:var(--edge);pointer-events:none}
-#scene{--edge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+#scene{--edge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right),(100vw - var(--max))/2 + var(--gut))}      /* name, close and bar stand on the edges of the page */
+#scene #closeScene{border-radius:50%}
 #sceneTop{top:max(14px,env(safe-area-inset-top));display:flex;align-items:start;justify-content:space-between}
 #sceneTop>div{max-width:60%}
-#placeLabel{font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.02em;text-shadow:0 1px 8px #001822b3}
+#placeLabel{font-size:24px;font-weight:600;line-height:48px;letter-spacing:-.02em;text-shadow:0 1px 8px #001822b3}
 #sceneLabel{font-size:14px;margin-top:4px;text-shadow:0 1px 4px #001822}
-#dateMenu{margin-right:64px;min-height:44px;display:flex;align-items:center;font-weight:600;text-shadow:0 1px 4px #001822}
-#mapCredit{position:absolute;right:var(--edge);top:max(66px,calc(env(safe-area-inset-top) + 58px));font-size:13px;color:#fff;background:#04222c99;padding:2px 6px;border-radius:5px;text-decoration:none}
+#dateMenu{margin-right:64px;min-height:48px;display:flex;align-items:center;font-weight:600;text-shadow:0 1px 4px #001822}
+#mapCredit{position:absolute;right:var(--edge);top:max(66px,calc(env(safe-area-inset-top) + 58px));font-size:14px;color:#fff;background:#04222c99;padding:2px 8px;border-radius:6px;text-decoration:none}
 #closeScene{position:absolute;right:var(--edge);top:max(14px,env(safe-area-inset-top));width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
 #readout{bottom:max(16px,env(safe-area-inset-bottom));max-width:calc(var(--max) - 2*var(--gut));margin-inline:auto}
 #readout :is(button,#board){pointer-events:auto}

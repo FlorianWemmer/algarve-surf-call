@@ -71,6 +71,9 @@ function fit(id, h) {
     return spots[id].levels.includes(profile.level) ? R.score(profile, day(), id, D.hours[h])?.score ?? null : 0;
   });
 }
+// An hour with a dangerous current, or for beginners with wind out to sea, is never green, however good the waves are.
+const perilous = (id, h) => once('peril' + S.day + '|' + h + '|' + id, () => { const f = F.at(day(), h, id, profile); return f.current?.tone === 'danger' || f.wind?.tone === 'danger'; });
+const shade = (id, h) => { const x = fit(id, h) ?? 0; return x >= 3.5 && perilous(id, h) ? 0 : tier(x); };
 // The beach to highlight on the map, and the second best.
 function picked() {
   if (!profile.level) return [null, null];
@@ -250,9 +253,9 @@ function drawDays() {
   const old = nav.querySelector('ol')?.scrollLeft, now = D.days.findIndex(d => d.d >= todayIso()), first = now < 0 ? D.days.length - 1 : now;
   nav.innerHTML = '<ol>' + D.days.slice(first).map((d, k) => {
     const i = first + k, r = S.view === 'beach' ? ranking(i).find(x => x.spot === S.spot) : null;
-    const v = r ? r.score : dayScore(i), early = d.conf === 'low', where = !r && good(i)[0]?.spot;
+    const v = r ? r.score : dayScore(i), early = d.conf === 'low', look = (r || good(i)[0])?.risk, where = !r && good(i)[0]?.spot;
     const label = [where && (spots[where]?.name || where), early && 'Uncertain'].filter(Boolean).join(' · ');
-    return `<li><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${esc(label)}">${relDay(d.d, false)}${score(v, 'tiny' + (early ? ' early' : ''))}${label ? `<span class="sr">${esc(label)}</span>` : ''}</button></li>`;
+    return `<li><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${esc(label)}">${relDay(d.d, false)}${score(v, 'tiny' + (look ? ' look' : early ? ' early' : ''))}${label ? `<span class="sr">${esc(label)}</span>` : ''}</button></li>`;
   }).join('') + '</ol>';
   const ol = nav.firstChild, cur = ol.querySelector('[aria-current]');
   if (old != null) ol.scrollLeft = old;
@@ -382,9 +385,9 @@ function whyNot(r) {
   }
   return /^The current is (dangerous|too strong)/.test(why) ? (why.includes('dangerous') ? 'Dangerous current' : 'Current too strong') : why.split(/[:.]( |$)/)[0].replace(' for you', '').replace('Not a beach for', 'Not for');
 }
-const strip = id => { const now = clockNow(S.day) ?? -1; return `<span class="strip" aria-hidden="true">${day().light.map(h => `<i class="t${h + 1 <= now ? 0 : tier(fit(id, D.hours.indexOf(h)) ?? 0)}"></i>`).join('')}</span>`; };
+const strip = id => { const now = clockNow(S.day) ?? -1; return `<span class="strip" aria-hidden="true">${day().light.map(h => `<i class="t${h + 1 <= now ? 0 : shade(id, D.hours.indexOf(h))}"></i>`).join('')}</span>`; };
 // The day of one beach on the time axis of the table head: colour is the score of the hour, tall is the best time.
-const dayStrip = r => { const now = clockNow(S.day) ?? -1; return `<span class="strip" aria-hidden="true">${day().light.map(h => { const x = fit(r.spot, D.hours.indexOf(h)); return `<i class="t${tier(x ?? 0)}${h >= r.from && h < r.to ? ' on' : ''}${h + 1 <= now ? ' past' : ''}" title="${p2(h)}:00${x == null ? '' : ', ' + x.toFixed(1)}"></i>`; }).join('')}</span>`; };
+const dayStrip = r => { const now = clockNow(S.day) ?? -1; return `<span class="strip" aria-hidden="true">${day().light.map(h => { const x = fit(r.spot, D.hours.indexOf(h)); return `<i class="t${shade(r.spot, D.hours.indexOf(h))}${h >= r.from && h < r.to ? ' on' : ''}${h + 1 <= now ? ' past' : ''}" title="${p2(h)}:00${x == null ? '' : ', ' + x.toFixed(1)}"></i>`; }).join('')}</span>`; };
 function drawList() {
   const d = day(), picks = good(), rest = ranking().filter(r => !picks.includes(r)), list = picks.slice(1), early = d.conf === 'low';
   const cell = (cls, f) => `<span class="${cls}">${f ? units(say(f.text.split(',')[0])) : '<span aria-hidden="true">–</span>'}</span>`;
@@ -457,7 +460,7 @@ function drawHour() {
   markHour();
   $('factsTitle').textContent = 'At ' + hour;
   const mine = fit(s.id, h);
-  $('factsNow').innerHTML = mine == null ? '' : score(mine, 'tiny' + (d.conf === 'low' ? ' early' : ''));
+  $('factsNow').innerHTML = mine == null ? '' : score(mine, 'tiny' + (mine > 0 && perilous(s.id, h) ? ' look' : d.conf === 'low' ? ' early' : ''));
   $('explain').hidden = !f.ok;
   const sw = d.swell[h], swell = sw?.[0] != null && {label: 'Swell far out', value: `${metres(sw[0])}, every ${Math.round(sw[1])} s`, note: `Not the waves at the beach. From the ${F.compass(sw[2])}. More seconds, more power`};
   // What needs a second look carries a mark and a word for the screen reader, not only a colour.
@@ -536,7 +539,7 @@ function drawHours() {
   $('hours').innerHTML = `<div class="hours${n > 11 ? ' long' : ''}${gone < n ? ' ahead' : ''}" style="--n:${n};--cols:${cols.map(x => `minmax(0,${x}fr)`).join(' ')};--crest:${Math.round(top * metre)}px">
     ${r.ok && !risky ? `<span class="best t${tier(r.score)}" style="--from:${light.indexOf(r.from) + 1};--to:${light.indexOf(r.to - 1) + 2}">Best</span>` : ''}
     ${idx.map((i, k) => `<span class="c hh${k < gone ? ' past' : ''}" data-k="${k}" style="--row:4;--c:${k + 1}">${p2(light[k])}</span>`).join('')}
-    ${nil ? `<span class="lab" style="--row:6">Score</span><span class="nil" style="--from:${all0 || gone === n ? 1 : gone + 1};--to:${n + 1}">${all0 ? '0 all day' : '0 until dark'}</span>` : row(6, 'Score', i => { const x = fit(s.id, i); return x == null ? '–' : `<span class="score tiny t${tier(x)}${early}"><span>${x.toFixed(1).replace(/\..*/, '<span class="dec">$&</span>')}</span></span>`; })}
+    ${nil ? `<span class="lab" style="--row:6">Score</span><span class="nil" style="--from:${all0 || gone === n ? 1 : gone + 1};--to:${n + 1}">${all0 ? '0 all day' : '0 until dark'}</span>` : row(6, 'Score', i => { const x = fit(s.id, i); return x == null ? '–' : `<span class="score tiny ${x > 0 && perilous(s.id, i) ? 'look' : 't' + tier(x) + early}"><span>${x.toFixed(1).replace(/\..*/, '<span class="dec">$&</span>')}</span></span>`; })}
     ${row(8, 'Waves, m', (i, k) => face[k] == null ? '–' : `<span class="bar" style="--v:${Math.round(face[k] * metre)}px">${face[k].toFixed(1)}</span>`)}
     ${row(10, 'Wind, km/h', i => { const w = at(s.id, i); return w[1] == null ? '–' : `<span class="wd"><span style="rotate:${(w[3] ?? 0) + 180}deg">${icon('arrow-up', 18)}</span>${w[1]}</span>`; })}
     ${runs.map((q, k) => `<span class="run ${q.old ? 'past' : q.tone || ''}${long(q) > 1 ? '' : !q.from ? ' l' : q.to === n ? ' r' : ''}" style="--from:${q.from + 1};--to:${q.to + 1}">${!q.tone || !room(q, k) ? '' : long(q) > 2 ? SURFACE[q.tone] : q.tone === 'good' ? '' : SURFACE[q.tone].split(' ')[0]}</span>`).join('')}
