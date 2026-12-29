@@ -610,18 +610,20 @@ function crestSpray(T,uniforms) {
         bool bore=position.y<=-2.;
         if(position.y<0. && !bore){
           vec3 C;
-          // Keep the tip until impact, then sample the launch point once
-          // in wave time. Estimate j.z=1 using the local wave height.
+          // The falling lip has its own aerated edge. Launch this splash
+          // only after the local jet makes contact (j.z = 1).
           float phase=phaseAt(x,bankAt(x),clock);
           float m=6.2831853*floor(phase/6.2831853+.5);
           float elapsed=(phase-m)/omega;
           if(elapsed<=0. || elapsed>3.*sqrt(face/9.81) || pitching<=0. || face<=1. || incidence.y<.3) return;
           float contact=.5*${jetTimeScale}*sqrt(face/9.81);
-          vec4 j=jetAnchor(x,m,clock-elapsed+min(elapsed,contact),C);
+          vec4 j=jetAnchor(x,m,clock-elapsed+contact,C);
+          if(j.y<=0.) return;
           contact=.5*${jetTimeScale}*sqrt(j.y/(${jetDepthScale}*9.81));
-          float age=max(0.,elapsed-contact);
-          if(age>0.) j=jetAnchor(x,m,clock-age,C);
-          if(j.w<=0. || j.z<.55) return;
+          float age=elapsed-contact;
+          if(age<=0.) return;
+          j=jetAnchor(x,m,clock-age,C);
+          if(j.w<=0.) return;
           float depth=j.y*j.w;
           float touch=smoothstep(0.,.28*contact,age);
           vec2 tip=jetTip(min(1.,j.z));
@@ -640,7 +642,7 @@ function crestSpray(T,uniforms) {
           splash.xz+=age*drift;
           vec4 eye=viewMatrix*vec4(splash,1.);
           float size=.5*pixelHeight*projectionMatrix[1][1]*depth*(.21+.04*touch+.19*u)/max(.15,-eye.z);
-          opacity=.36*j.w*smoothstep(1.,2.5,-eye.z)*smoothstep(.55,.89,j.z)*fade*min(1.,size);
+          opacity=.36*j.w*smoothstep(1.,2.5,-eye.z)*touch*fade*min(1.,size);
           patchUV=vec2(u,x)*.15;
           vec3 speed=vec3(drift.x,launch-9.81*age,drift.y);
           trail=touch*filament(speed,eye.xyz,size);
@@ -1190,20 +1192,25 @@ void main(){
   float glint=exp(-dot(tilt,tilt)/rough);
   float spread = 1.+wind*2.+3.*smoothstep(50.,260.,r);
   c += vec3(1.,.89,.7)*glint*(1.65/spread)*masking*visibility*directSun*(1.-shade);
-  // Broken white water stretches shoreward and fragments into smaller patches.
+  float elapsed=mod(crest.x,6.2831853)/omega;
+  float cycle=6.2831853/omega;
+  float duration=${rollerDuration};
+  float roller=1.-smoothstep(.12*duration,duration,min(elapsed,cycle-elapsed));
   // Positive current goes to the right when facing the open sea.
-  vec2 driftFoam = p-vec2(alongshore,1.12)*clock;
+#ifdef JET
+  vec2 driftFoam = p;
+#else
+  // Residual bubbles follow the orbital excursion of the surface grid.
+  vec2 driftFoam = rest.xz;
+#endif
+  driftFoam-=vec2(alongshore,1.12)*clock;
   float eddy = noiseAt(driftFoam*.23)+.4*noiseAt(driftFoam*.59);
   // A horizontal projection smears foam down a steep face. Measure
   // height along the front too, including the overturning sheet.
-  vec2 film=driftFoam-vec2(0.,world.y*.78);
+  vec2 film=driftFoam-vec2(0.,world.y*.78*roller);
   vec2 q = film*1.6 + 3.*vec2(eddy,noiseAt(film*.36));
   float foam = .5*noiseAt(q)+.28*noiseAt(q*3.1)+.14*noiseAt(q*9.)+.08*noiseAt(q*20.);
-  float elapsed=mod(crest.x,6.2831853)/omega;
-  float cycle=6.2831853/omega;
   // Seed the next pass with the remaining bubbles from the previous one.
-  float duration=${rollerDuration};
-  float roller=1.-smoothstep(.12*duration,duration,min(elapsed,cycle-elapsed));
   float residual=exp(-elapsed/6.5)*mix(exp(-cycle/6.5),1.,smoothstep(0.,.5*duration,elapsed));
   float froth = crest.w*roller*max(crest.y,.84*crest.z);
   // White water persists on the inside after the crest passes.
