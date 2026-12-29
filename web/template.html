@@ -103,6 +103,15 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #details .caution{line-height:1.38}
 #details small{line-height:1.35}
 #conditions,#clock{text-shadow:0 1px 4px #031420,0 0 14px #021624a8}
+#people{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+#people button{background:#ffffff12;color:white;padding:9px 13px;border-radius:20px}
+#people button[aria-pressed=true]{background:var(--hot);color:#092b36}
+#preferences{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#preferences label{font-size:13px;color:var(--soft);min-width:0}
+#preferences select{display:block;width:100%;background:#214250;color:white;border:0;padding:9px 6px;border-radius:9px;font:inherit;font-size:16px;margin-top:2px}
+#people #removeSurfer{background:none;color:var(--soft)}
+#planner p{margin:7px 0 13px;line-height:1.35}
+#planner .match{display:flex;flex-wrap:wrap;justify-content:space-between;text-align:left;width:100%;color:var(--hot);padding:10px 0;gap:4px 12px;background:none}
 #panes>.wrap{padding-block:12px}
 #plan{display:block;margin-top:6px;line-height:1.35;font-size:15px;color:#a6f6eb;text-shadow:0 1px 3px #001822,0 0 8px #001822;pointer-events:auto}
 #plan:empty{display:none}
@@ -257,6 +266,13 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
   <button id="back" aria-label="Close">×</button>
  </nav>
  <div id="panes">
+  <section id="planner" class="wrap" hidden>
+   <div id="people" role="group" aria-label="Session planner"></div>
+   <div id="preferences"></div>
+   <p class="soft">Fit is our judgement of your preferences.</p>
+   <h2 id="matchTitle"></h2>
+   <div id="matches" aria-live="polite"></div>
+  </section>
   <section id="picks" class="wrap">
    <div id="brief"></div><div class="call" id="call"></div>
   </section>
@@ -483,8 +499,72 @@ function setLevel(level) {
   S.level = level;
   try { localStorage.setItem('surf-level', level); } catch {}
 }
-$('levelSelect').replaceChildren(...LV.map(l => new Option(NAME[l],l)));
+/*RECOMMEND*/
+// The group stays on this page. No names or preferences enter the forecast.
+const surfers = [];
+let editing=0, scoring;
+const options = {
+  level:Object.fromEntries(LV.map(level=>[level,NAME[level]])),
+  stance:{'':'Any',regular:'Regular',goofy:'Goofy'},
+  board:{'':'Any',fish:'Fish',shortboard:'Shortboard',hybrid:'Hybrid',longboard:'Longboard',foam:'Foam'},
+  paddle:{'':'Default',building:'Building',normal:'Normal',strong:'Strong'}
+};
+function drawPlanner() {
+  scoring ??= recommend(D);
+  if (!surfers.length) surfers.push({level:S.level});
+  const person=surfers[editing];
+  $('people').innerHTML=surfers.map((_,i)=>`<button data-person="${i}" aria-pressed="${i===editing}">${i ? 'Surfer '+(i+1) : 'You'}</button>`).join('')+
+    '<button id="addSurfer" aria-label="Add surfer">+ Add</button>'+(editing?'<button id="removeSurfer" aria-label="Remove selected surfer">Remove</button>':'');
+  $('preferences').innerHTML=Object.entries(options).map(([key,values])=>
+    `<label>${key[0].toUpperCase()+key.slice(1)}<select name="${key}">${Object.entries(values).map(([value,label])=>
+      `<option value="${value}"${person[key]===value?' selected':''}>${label}</option>`).join('')}</select></label>`).join('');
+}
+function drawMatches() {
+  const d=day(), group=surfers.length>1, common=group && scoring.together(surfers,d);
+  $('matchTitle').textContent=common ? common.area+' · '+span(common.from,common.to,common.until)
+    : group ? 'Separate sessions' : 'Your session';
+  $('matches').innerHTML=surfers.map((person,i)=>{
+    const who=i ? 'Surfer '+(i+1) : 'You';
+    const match=common ? common.people[i] : scoring.best(person,d);
+    if (!match?.spot) return `<p><strong>${who}</strong> · ${esc(match?.reason || d.picks[person.level].why || 'No session recommended')}</p>`;
+    const {from,to,until}=common || match, spot=spots[match.spot];
+    const expired=d.d+'T'+endTime(to,until)<=localNow();
+    return `<button class="match" data-index="${i}" data-s="${esc(match.spot)}" data-h="${mid(from,to)}">
+      <strong>${esc(spot.name)}${common?'':' · '+span(from,to,until)}</strong>
+      <span>${who} · ${match.score}/10 fit</span></button>
+      ${expired ? '<p class="caution">Past forecast</p>' : warnings(spot,from,endTime(to,until))}
+      ${match.reason ? `<p class="soft">${esc(match.reason)}</p>` : ''}`;
+  }).join('');
+}
+$('people').onclick=e=>{
+  if (e.target.id==='addSurfer') editing=surfers.push({level:S.level})-1;
+  else if (e.target.id==='removeSurfer') {
+    surfers.splice(editing,1);
+    editing--;
+  }
+  else if (e.target.dataset.person!=null) editing=+e.target.dataset.person;
+  else return;
+  drawPlanner();
+  drawMatches();
+  $('people').querySelector('[aria-pressed=true]').focus();
+};
+$('preferences').onchange=e=>{
+  surfers[editing][e.target.name]=e.target.value;
+  drawMatches();
+};
+$('matches').onclick=e=>{
+  const b=e.target.closest('button[data-s]');
+  if (!b) return;
+  S.level=surfers[+b.dataset.index].level;
+  S.hour=D.hours.indexOf(+b.dataset.h);
+  selectBeach(b.dataset.s);
+};
+$('levelSelect').replaceChildren(...LV.map(l => new Option(NAME[l],l)),new Option('Plan a session…','planner'));
 $('levelSelect').onchange = e => {
+  if (e.target.value==='planner') {
+    showTools('planner');
+    return;
+  }
   setLevel(e.target.value);
   if (S.overview) focusPick();
   drawSpot();
@@ -511,6 +591,8 @@ function showTools(name) {
     $(key).hidden = key !== name;
     tab.setAttribute('aria-pressed',String(key === name));
   }
+  $('planner').hidden = name!=='planner';
+  if (name==='planner') drawPlanner();
   if (name !== 'camera') stopCam();
   $('panes').scrollTop = 0;
   drawSpot();
@@ -580,6 +662,7 @@ function drawSpot() {
   $('camLink').textContent = cam?.nearby ? 'Nearby cam' : 'Webcam';
   if (!$('details').open) return;
   document.querySelector('[data-pane=camera]').hidden = $('camera').hidden;
+  if (!$('planner').hidden) return drawMatches();
   if (!$('picks').hidden) return drawCall();
   if (!$('hours').hidden) { drawMap(); drawGrid(); return; }
   if (!$('camera').hidden) return drawCam();
