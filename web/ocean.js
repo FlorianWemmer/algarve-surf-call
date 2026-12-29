@@ -908,7 +908,7 @@ void main() {
   // Old bubbles can spread into a gap between breaking sections.
   float beach=halfWidth>0. ? 1.-smoothstep(400.,465.,abs(position.x)) : 1.;
   float db=(-position.z-bankAt(position.x))/max(1.,.21*excursion);
-  sourceFoam=max(max(crest.y,crest.z),beach*(1.-smoothstep(-16.,0.,db)));
+  sourceFoam=max(smoothstep(.04,.55,max(crest.y,crest.z)),.4*smoothstep(1.4,3.2,face)*beach*(1.-smoothstep(-16.,0.,db)));
   crest.y *= .18+.82*compression(dz.z);
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
 }`;
@@ -1197,7 +1197,7 @@ void emit(vec3 p,vec3 speed,float size,float amount){
   float px=.5*pixelHeight*projectionMatrix[1][1]*size/-eye.z;
   vec3 v=mat3(viewMatrix)*speed;
   vec2 s=vec2(1.,-1.)*(v.xy-eye.xy*v.z/eye.z);
-  way=s/(1.2+length(s))*(1.-veil);
+  way=s/(1.2+length(s))*(1.-.22*veil);
   opacity=amount*min(1.,px*.7)*smoothstep(1.,2.5,-eye.z);
   place=p;
   grown=smoothstep(14.,44.,px);
@@ -1216,12 +1216,13 @@ void main(){
   if(r>1.) discard;
   vec2 a=(way+vec2(1.e-4,0.))/(l+1.e-4);
   vec2 q=vec2(dot(p,a),dot(p,vec2(-a.y,a.x))/mix(1.,.24,l));
-  vec3 f=texture2D(foamTile,cut+p*.07).rgb;
+  // Mist is torn into threads along the wind, never a round cloud.
+  vec3 f=texture2D(foamTile,cut+mix(p*.07,vec2(.045,.20)*vec2(dot(p,a),dot(p,vec2(-a.y,a.x))),veil)).rgb;
   // A small sprite is one drop drawn out by its flight. Only a large one has
   // room for a cluster of them.
   float one=1.-smoothstep(0.,1.,length(q)), many=smoothstep(.34,.70,.55*f.b+.5*f.r);
   float streak=one*one*mix(1.7,2.2*many,grown);
-  float mist=(1.-r*r)*(1.-r*r)*(.25+1.1*f.b);
+  float mist=(1.-r*r)*max(0.,1.-dot(q,q)*.5)*smoothstep(.50,.86,.6*f.b+.5*f.r);
   vec3 c=vec3(.70,.77,.82)*sceneTint[6]+directSun*sceneTint[5]*vec3(.33,.29,.24);
   gl_FragColor=vec4(air(c,place,1.),min(1.,opacity*mix(streak,mist,veil)));
 }`;
@@ -1259,11 +1260,16 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         // Swell up behind the crest and end in a blunt toe that wanders.
         float toe=.80+.42*(texture2D(foamTile,vec2(x*.045+line.x,.13*clock)).b-.5);
         float front=(down/reach+.55)/1.63;
+        // A dying bore breaks up into pieces.
+        float surge=texture2D(foamTile,vec2(x*.11+line.x,.21*clock)).b;
+        strength*=mix(smoothstep(.40,.62,surge),1.,smoothstep(.25,.80,strength));
+        // Where the strip lets go of one crest and takes up another, two columns
+        // side by side lie two wavelengths apart. Nothing may show between them.
+        strength*=smoothstep(-2.,-1.7,line.z)*(1.-smoothstep(10.,10.4,line.z));
         body=strength*smoothstep(0.,.42,front)*(1.-smoothstep(toe-.05,toe+.13,front));
         tall=min(1.7,H)*smoothstep(.18,.5,H);
         fore=front;
         // Low mounds, uneven surges at the crest, ribs along the fall line.
-        float surge=texture2D(foamTile,vec2(x*.11+line.x,.21*clock)).b;
         float rib=texture2D(foamTile,mat2(.90,-.44,.44,.90)*flow*vec2(.36,.19)).b;
         float lift=tall*body*(.05+.20*smoothstep(.15,.85,heave)+.07*smoothstep(.30,.85,rib)
           +.16*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)));
@@ -1426,7 +1432,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         float size=tall*(.07+.17*h.x*h.x*h.x+.07*u+.11*heap+.05*fresh);
         float across=pixelHeight*projectionMatrix[1][1]*size/max(.2,-eye.z);
         if(eye.z>-1.2 || across<1.) return;
-        opacity=strength*smoothstep(0.,.18,u)*(1.-smoothstep(.62,1.,u))*mix(.42,.72,smoothstep(.02,.26,heap))*(1.-.72*smoothstep(.20,.62,heap))*(1.-.5*smoothstep(.45,1.1,heap))*mix(1.,.35+.65*fresh,smoothstep(.05,.3,heap))*(1.+.45*fresh);
+        opacity=strength*smoothstep(0.,.18,u)*(1.-smoothstep(.62,1.,u))*mix(.42,.72,smoothstep(.02,.26,heap))*(1.-.72*smoothstep(.20,.62,heap))*(1.-.5*smoothstep(.45,1.1,heap))*mix(1.,.35+.65*fresh,smoothstep(.05,.3,heap))*(1.+.15*fresh);
         thin=smoothstep(.10,.62,heap);
         open=.38+.62*fract(h.x*7.3+h.z);
         cut=h.xy*7.+vec2(0.,.06*turn);
@@ -1456,7 +1462,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         float alpha=opacity*mix(body*(.25+1.15*knots),drops*1.35,clamp(thin*.8+.4*r,0.,1.));
         if(alpha<.01) discard;
         vec3 n=normalize(vec3(p.x+.9*(a.b-.55),-p.y+.9*(b.b-.55),.9));
-        vec3 c=frothColour(n*mat3(viewMatrix),place,open)*(.94+.16*b.g)+.05;
+        vec3 c=frothColour(n*mat3(viewMatrix),place,open)*(.78+.34*b.g);
         gl_FragColor=vec4(air(c,place,1.),min(1.,alpha));
       }`
   })));
@@ -1494,8 +1500,9 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       p.y+=.10*tall*strength;
       if(veil>.5){
         float u=age/span;
-        p+=vec3((g.x-.5)*5.*tall+.35*windVelocity.x*age,tall*(.10+(.25+.55*power)*u),.35*windVelocity.y*age-.10*omega/k*age);
-        emit(p,vec3(0.),tall*(1.2+1.4*u),.034*strength*smoothstep(0.,.2,u)*(1.-smoothstep(.4,1.,u)));
+        vec3 v=vec3(.5*windVelocity.x+1.2*(g.y-.5),tall*(.25+.55*power)/span,.5*windVelocity.y-.12*omega/k);
+        p+=vec3((g.x-.5)*4.*tall,tall*.10,0.)+age*v;
+        emit(p,v,tall*(.38+.95*u),.16*strength*smoothstep(0.,.15,u)*(1.-smoothstep(.3,1.,u)));
         return;
       }
       // The strongest throws clear the crest by about .7 H.
@@ -1506,7 +1513,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       if(flight>1.25) return;
       p+=age*vec3(v.x,up-4.905*age,v.z);
       v.y=up-9.81*age;
-      float size=(.014+.085*g.y*g.y*g.y*g.y*g.y)*min(1.3,tall)*(1.+.5*flight);
+      float size=(.014+.085*g.y*g.y*g.y*g.y*g.y)*min(2.,tall)*(1.+.5*flight);
       emit(p,v,size,.95*strength*smoothstep(0.,.06,age)*(1.-smoothstep(.75,1.25,flight)));
     }`);
   // The crest feathers just before and while it throws. Fine drops tear off
@@ -1543,7 +1550,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       p+=age*vec3(v.x,up-3.6*age,v.z);
       cut=g.xy*7.;
       float u=age/span, fade=smoothstep(0.,.08,u)*(1.-smoothstep(.5,1.,u));
-      if(veil>.5) emit(p,vec3(0.),(.35+.6*u)*min(2.2,H),.035*live*fade*smoothstep(-2.2,-.3,since));
+      if(veil>.5) emit(p,vec3(v.x,up-7.2*age,v.z),(.25+.55*u)*min(2.2,H),.10*live*fade*smoothstep(-2.2,-.3,since));
       else emit(p,vec3(v.x,up-7.2*age,v.z),.011+.045*g.y*g.y*g.y,.90*live*fade);
     }`);
   // A planing board throws a fan off each rail. Reads the wakes only.
@@ -1756,7 +1763,7 @@ function seaTiles(T,fine) {
   const large=bubbles(9,warp,1.5), small=bubbles(27,warp,1.9), fizz=bubbles(fine ? 80 : 48,warp,1);
   const lace=new Float32Array(m*m), foam=new Uint8Array(4*m*m);
   for (let j=0;j<m*m;j++) {
-    lace[j]=1.15*Math.exp(-large.wall[j]*4.6)+.62*Math.exp(-small.wall[j]*4)+.95*(low[j]-.5)+.5*(mid[j]-.5)
+    lace[j]=1.25*Math.exp(-large.wall[j]*4.2)+.55*Math.exp(-small.wall[j]*4)+.30*(low[j]-.5)+.38*(mid[j]-.5)
       +.3*(high[j]-.5)+.22*(.5-fizz.near[j])+.16*(grit[j]-.5);
     foam[4*j+1]=byte(255*(1.02-.95*fizz.near[j]-.3*small.near[j]+.16*(grit[j]-.5)));
     foam[4*j+2]=byte(255*(.3*low[j]+.34*mid[j]+.22*high[j]+.17*Math.max(0,1-small.near[j])));
@@ -1808,12 +1815,14 @@ vec3 air(vec3 colour, vec3 point, float weight) {
   // Illustrative coastal air, not a visibility observation. Integrate
   // aerosol and molecular extinction through two exponential layers.
   // ACE-2 Sagres optical depth .15 in one 1200 m aerosol layer,
-  // plus molecular extinction at 550 nm.
-  vec2 scale=vec2(1200.,8000.);
+  // plus molecular extinction at 550 nm. The third layer is the salt the
+  // surf throws up: 14 m deep, it softens where the sea ends and the foot of
+  // far headlands, and leaves their tops and all that is near alone.
+  vec3 scale=vec3(1200.,8000.,14.);
   float eye=abs(cameraPosition.y), ground=max(0.,point.y);
-  vec2 dz=max(vec2(.001),abs(eye-ground)/scale);
-  vec2 density=exp(-min(eye,ground)/scale)*(1.-exp(-dz))/dz;
-  float haze=1.-exp(-range*dot(density,vec2(.15/1200.,.00001356)));
+  vec3 dz=max(vec3(.001),abs(eye-ground)/scale);
+  vec3 density=exp(-min(eye,ground)/scale)*(1.-exp(-dz))/dz;
+  float haze=1.-exp(-range*dot(density,vec3(.15/1200.,.00001356,1./2800.)));
   // A mirrored shore is exposed once, when the water is shaded.
   vec3 tint=cameraPosition.y<0. ? vec3(1.) : sceneTint[0];
   return mix(colour,horizonLight(-path),weight*haze)*tint;
@@ -1842,7 +1851,11 @@ vec3 sky(vec3 v,float pixel){
   float transmission=1.;
   float overcast=smoothstep(.05,.25,cloudBias);
   // A closed cover: grey by day. A low sun shines in under its edge.
-  vec3 cover=mix(vec3(.69,.75,.82)-.45*h,mix(sceneTint[3],mix(sceneTint[3],sceneTint[4],.62),1.-exp(-6.*h)),.85*low);
+  // Bright low over the sea and darker overhead, where we see its shaded underside.
+  float under=overcast*smoothstep(.03,.26,h)*(1.-low);
+  // Its own soft light. A low sun reaches the far clouds only, not those overhead.
+  float deck=.85*overcast*(1.-low*smoothstep(.10,.32,h));
+  vec3 cover=mix(mix(horizonLight(v),vec3(.50,.535,.575),1.-exp(-7.*h)),mix(sceneTint[3],mix(sceneTint[3],sceneTint[4],.62),1.-exp(-6.*h)),.85*low);
   c=mix(c,cover,overcast*mix(1.,smoothstep(.0,.17,h),low));
 #ifdef VOLUME_SKY
   if(h>.05 && cloudBias>-.5){
@@ -1863,7 +1876,7 @@ vec3 sky(vec3 v,float pixel){
       vec2 sunSample=texture2D(grain,(p+.32*sunDir.xz)/256.).rg;
       float lightCloud=mix(sunSample.x,sunSample.y,(y+.2)*.66);
       float lightness=clamp(.8+2.4*(macro-lightCloud)+.53*y-2.4*density-.47*macro,0.,1.);
-      vec3 lit=mix(mix(vec3(.38,.50,.68),mix(sceneTint[3],sceneTint[4],.25+.5*clamp(2.5*h,0.,1.)),low),illumination,.12+.88*skySun*lightness+.22*overcast);
+      vec3 lit=mix(mix(vec3(.38,.50,.68),mix(sceneTint[3],sceneTint[4],.25+.5*clamp(2.5*h,0.,1.)),low),illumination*mix(vec3(1.),vec3(.60,.66,.73),under),.12+.88*max(skySun,deck)*lightness+.22*overcast*low);
       float opacity=1.-exp(-density*15.75/float(cloudSteps)/max(.24,h));
       scatter+=transmission*opacity*lit;
       transmission*=1.-opacity;
@@ -1874,7 +1887,7 @@ vec3 sky(vec3 v,float pixel){
   vec2 p=(ray*1.075-drift)*2.35;
   float cloud=.63*noiseAt(p)+.25*noiseAt(3.5*p)+.12*noiseAt(11.*p);
   transmission=1.-smoothstep(.46,.76,cloud+cloudBias);
-  c=mix(c,mix(vec3(.95,.96,.95),mix(sceneTint[3],sceneTint[2],.7),low)-overcast*vec3(.32,.26,.17),(1.-transmission)*haze);
+  c=mix(c,mix(vec3(.95,.96,.95),mix(sceneTint[3],sceneTint[2],.7),low)-overcast*vec3(.32,.26,.17)*(1.+.9*under),(1.-transmission)*haze);
 #endif
   // Retain a narrow twilight band toward the azimuth of the hidden sun.
   float wide=sun*sun; wide*=wide; wide*=wide;
@@ -1993,13 +2006,13 @@ uniform sampler2D foamTile;
 float frothRelief(vec4 lace){ return (.085*lace.w+.022*lace.z)*smoothstep(.02,.55,lace.y); }
 vec4 foamAt(vec2 p,float c,float pixel){
   vec4 a=texture2D(foamTile,p*.137), b=texture2D(foamTile,mat2(.82,.57,-.57,.82)*p*.413+.37);
-  float z=.68*a.r+.32*b.r;
-  z=z<.32 ? z*z/.4352 : z>.68 ? 1.-(1.-z)*(1.-z)/.4352 : (z-.16)/.68;
+  float z=.80*a.r+.20*b.r;
+  z=z<.20 ? z*z/.32 : z>.80 ? 1.-(1.-z)*(1.-z)/.32 : (z-.10)/.80;
   // Crumble the edges with a finer field. It has no mean, so the cover stays.
   float crumb=texture2D(foamTile,mat2(.47,-.88,.88,.47)*p*1.31+.71).r-.5;
   z+=.30*crumb*min(1.,5.*c*(1.-c))*(1.-smoothstep(.03,.22,pixel));
   // Once a pixel spans several bubbles draw their mean cover instead.
-  float width=.035+.225*smoothstep(.004,.25,pixel);
+  float width=.085+.175*smoothstep(.004,.25,pixel);
   float lace=smoothstep(-width,width,c*(1.+2.*width)-width-(1.-z));
   return vec4(mix(lace,c,smoothstep(.22,1.1,pixel)),max(0.,c-1.+z),
               mix(a.g,b.g,.55),.6*a.b+.4*b.b);
@@ -2406,35 +2419,44 @@ void main(){
   vec2 driftFoam = rest.xz;
 #endif
   driftFoam-=vec2(alongshore,1.12)*clock;
-  // Patches of three sizes at unrelated angles, or old foam gathers on the
-  // square lattice of the noise. Mean and spread stay those of the replay.
-  float eddy = .85*noiseAt(mat2(.80,.60,-.60,.80)*driftFoam*.23)+.53*noiseAt(mat2(.36,-.93,.93,.36)*driftFoam*.087)
-    +.3*noiseAt(driftFoam*.59)-.14;
+  vec2 pulled=driftFoam*vec2(.40,1.);
+  // Patches of three sizes, drawn out along the shore, each turned a little,
+  // or old foam gathers on the square lattice of the noise.
+  float eddy = .85*noiseAt(mat2(.96,.28,-.28,.96)*pulled*.23)+.53*noiseAt(mat2(.94,-.34,.34,.94)*pulled*.087)
+    +.3*noiseAt(mat2(.88,.47,-.47,.88)*pulled*.59)-.14;
   // A horizontal projection smears foam down a steep face. Measure
   // height along the front too, including the overturning sheet.
-  vec2 film=driftFoam-vec2(0.,world.y*.78);
+  // Bigger waves stir up bigger cells. The passing water draws them out along the shore.
+  float boils=mix(1.25,.72,smoothstep(.5,3.,face));
+  vec2 film=boils*(pulled*vec2(1.3,1.)-vec2(0.,world.y*.78));
+  float pixel=max(length(dFdx(film)),length(dFdy(film)));
   // Seed the next pass with the remaining bubbles from the previous one.
-  float residual=exp(-elapsed/6.5)*mix(exp(-cycle/6.5),1.,smoothstep(0.,.5*duration,elapsed));
+  // How much a wave leaves behind follows its height: hardly a trace at half a
+  // metre, torn lines at one, a carpet from about two. Larger patches also last
+  // longer (Callaghan et al. 2012: whitecaps decay in 0.2 to 10 s).
+  float size=smoothstep(.35,2.4,H), life=mix(2.5,7.5,smoothstep(.3,2.3,face));
+  float residual=exp(-elapsed/life)*mix(exp(-cycle/life),1.,smoothstep(0.,.5*duration,elapsed));
   // Fresh white water follows the passing roller. In the gaps leave
   // only the cycle mean of the same exponential decay, so a passing
   // unbroken crest cannot light up a line of old foam all at once.
-  float meanFoam=6.5*(1.-exp(-cycle/6.5))/cycle;
+  float meanFoam=life*(1.-exp(-cycle/life))/cycle;
   residual=mix(meanFoam,residual,smoothstep(.04,.7,max(crest.y,crest.z)));
   float froth = crest.w*roller*max(crest.y,.84*crest.z);
   // White water persists on the inside after the crest passes.
-  float wash = crest.w*sourceFoam*residual*(.29+.91*eddy);
+  // Old bubbles collect where the water runs together: lines along the shore.
+  float strand=1.-abs(2.*noiseAt(pulled*vec2(.05,.16)+.09*eddy)-1.);
+  float gathered=mix(1.,.12+1.45*smoothstep(.45,.98,strand),smoothstep(.95,.35,residual)*(1.-smoothstep(.12,.45,pixel)));
+  float wash = mix(.10,1.,sqrt(size*(2.-size)))*sourceFoam*residual*(.30+eddy)*gathered;
   float cap=texture2D(rockBed,uv).r*5.1-3.1;
   float shoal=(1.-smoothstep(.486,.499,edge))*smoothstep(-3.1,-2.45,cap)*smoothstep(-.44-.55*min(2.,face),.34,cap-tide-world.y+.5*(eddy-.65));
   float swash = 1.-smoothstep(.04,.28+.19*face,column+.18*(eddy-.6));
-  float runup = max(.71*swash,.55*shoal)*(.26+.73*eddy);
-  // These limits keep the mean cover of the satellite comparison.
+  float runup = max(mix(.5,.71,size)*swash,.55*shoal)*(.26+.73*eddy);
   float gate=smoothstep(.1,.65,face);
-  float amount=.93*smoothstep(.17,.80,max(froth,wash)+runup)*gate;
-  amount=max(amount,.46*sqrt(max(0.,crest.w))*sourceFoam*residual*(.55+.65*eddy)*gate);
+  float amount=.93*smoothstep(.17,.80,froth+runup)*gate;
+  amount=max(amount,min(.96,wash)*gate);
   amount=max(amount,smoothstep(.06,.62,impactFoam));
-  float pixel=max(length(dFdx(film)),length(dFdy(film)));
   amount=clamp(amount,0.,1.);
-  vec4 lace=foamAt(film,amount,pixel);
+  vec4 lace=foamAt(film,amount,pixel), plain=lace;
   // A passing crest draws old bubbles out into torn strands up its face.
   lace=mix(lace,foamAt(vec2(film.x*1.35+.35*film.y,film.y*.55),amount,pixel),wallSlope*(1.-roller));
   // Thin froth is a net of bubbles with water in its meshes. It closes only
@@ -2446,11 +2468,11 @@ void main(){
   c *= 1.-.36*shoal;
   // Submerged bubbles brighten the water between the strands.
   c=mix(c,vec3(.16,.44,.43)*(.72*fillLight+.38*sunLight*directSun*(1.-shade))
-    ,(.16*smoothstep(.02,.20,amount)+.46*smoothstep(.12,.85,amount))*(1.-cover));
+    ,(.16*smoothstep(.06,.30,amount)+.46*smoothstep(.12,.85,amount))*(1.-cover));
   // Dense froth stands proud of the surface. Light its relief, letting
   // the detail go once a pixel spans several bubbles.
   // Difference the tile, as screen derivatives leave 2 x 2 pixel blocks.
-  float apart=max(.03,pixel), relief=frothRelief(foamAt(film,amount,pixel));
+  float apart=max(.03,pixel), relief=frothRelief(plain);
   vec2 rise=vec2(frothRelief(foamAt(film+vec2(apart,0.),amount,pixel)),frothRelief(foamAt(film+vec2(0.,apart),amount,pixel)))-relief;
   rise*=(1.-smoothstep(.04,.30,pixel))/apart;
   vec3 foamN=normalize(n-rise.x*vec3(1.,0.,0.)-rise.y*vec3(0.,-n.z,n.y));
@@ -5843,6 +5865,8 @@ function hourLight(T,altitude,morning,clear) {
   const daylight=smoothstep(altitude,-12,6);
   const all=day.map((c,i)=>new T.Vector3(...c.map((x,k)=>lerp(x,low[i][k],w))));
   all[0].set(.22+.78*daylight,.29+.71*daylight,.43+.57*daylight);
+  // Under a closed cover the edge of the sea is a shade darker, for the sky and the haze alike.
+  if (clear<1) for (const c of [all[1],all[2]]) c.multiplyScalar(lerp(.90,1,w));
   all.push(new T.Vector3(0,w,-1));
   return all;
 }
