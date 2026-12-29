@@ -207,7 +207,8 @@ void main(){
   float wash = .25*crest.z*eddy+crest.w*(.18+.36*eddy);
   float shoal = reef.z > 0. ? 1.-smoothstep(.82,1.47,length((p-reef.xy)/vec2(reef.z*.87,reef.z))) : 0.;
   float swash = 1.-smoothstep(.04,.28+.19*face,column+.18*(eddy-.6));
-  float cover = smoothstep(.3,.67,froth+foam-.5+wash+.76*shoal+.78*swash)*smoothstep(.1,.65,face);
+  float runup = max(.71*swash,.55*shoal)*(.26+.73*eddy);
+  float cover = smoothstep(.3,.67,froth+foam-.5+wash+runup)*smoothstep(.1,.65,face);
   c *= 1.-.36*shoal;
   c = mix(c,vec3(.87,.96,.97)*(.77+.32*foam),cover);
   gl_FragColor=vec4(mix(c,vec3(.85,.87,.83),1.-exp(-.0016*r*mix(1.,.19,smoothstep(.1,.85,v.y)))),1.);
@@ -331,36 +332,76 @@ function headlands(T, spot, grain, reef, tide) {
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   return new T.Mesh(geometry,new T.ShaderMaterial({
-    side:T.DoubleSide, uniforms:{grain:{value:grain},tide},
-    vertexShader:`attribute float stack; varying float stone; varying vec3 point, slope; uniform float tide;
+    side:T.DoubleSide, uniforms:{grain:{value:grain},tide,
+      schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
+      zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
+    vertexShader:`
+      attribute float stack;
+      uniform float tide;
+      varying vec3 point, slope, bed;
+      varying float stone;
       void main(){
-        stone=stack; slope=normal;
+        bed=position;
+        stone=stack;
+        slope=normal;
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
-    fragmentShader:`varying float stone; varying vec3 point, slope; uniform sampler2D grain;
+    fragmentShader:`
+      uniform sampler2D grain;
+      uniform float schist, zavial;
+      varying vec3 point, slope, bed;
+      varying float stone;
+      vec3 grain3(vec3 p, vec3 w){
+        p/=256.;
+        return texture2D(grain,p.zy).rgb*w.x+
+               texture2D(grain,p.xz).rgb*w.y+
+               texture2D(grain,p.xy).rgb*w.z;
+      }
       void main(){
-        vec2 p = vec2(point.x+point.z*.83,point.y+.26*point.z);
-        p += .75*texture2D(grain,point.xz*.003).gb + .18*texture2D(grain,p*.012).rg;
-        float ridge = texture2D(grain,p*vec2(.001,.0003)).r;
-        float band = texture2D(grain,p*vec2(.005,.009)).r;
-        float n = texture2D(grain,p*.023).r;
-        float fog = 1.-exp(-.0012*distance(cameraPosition,point));
-        vec3 rock = mix(vec3(.15,.17,.18),vec3(.81,.61,.39),.6*ridge+.27*band+.13*n);
-        vec3 flatNormal = normalize(cross(dFdx(point),dFdy(point)));
-        vec3 normal = normalize(mix(gl_FrontFacing ? slope : -slope,flatNormal,.18+.48*stone));
-        float strata = texture2D(grain,vec2(p.x*.002,point.y*.022+.008*ridge)).r;
-        rock *= .61+.58*strata+.19*band;
-        float lit = max(0.,dot(normal,normalize(vec3(.6,.55,-.4))));
-        rock *= (.54+.57*lit)*(.53+.47*smoothstep(.1,2.6,point.y+n));
-        rock *= .66+.48*texture2D(grain,p*vec2(.025,.16)).g;
-        rock += .15*(texture2D(grain,point.xz*.043).r-.5);
-        float sand = (1.-stone)*smoothstep(.93,.996,abs(normal.y))*(1.-smoothstep(2.2,3.,point.y));
-        vec3 beach = mix(vec3(.44,.37,.29),vec3(.86,.74,.56),smoothstep(.05,1.1,point.y));
-        rock = mix(rock,beach*(.9+.15*n),sand);
-        float scrub = (1.-stone)*smoothstep(4.,12.,point.y)*smoothstep(.72,.95,abs(normal.y)+.2*(ridge-.5));
-        rock *= mix(vec3(1.),vec3(.59,.78,.51)*(.73+.54*n),scrub);
-        gl_FragColor = vec4(mix(rock,vec3(.88,.87,.79),fog),1.);
+        vec3 dx=dFdx(bed), dy=dFdy(bed);
+        vec3 flatN=normalize(cross(dx,dy));
+        vec3 base=gl_FrontFacing ? slope : -slope;
+        vec3 w=base*base;
+        w*=w;
+        w=(w+.0001)/(dot(w,vec3(1.))+.0003);
+        vec3 macro=texture2D(grain,bed.xz/(256.*12.)).rgb;
+        vec3 chips=grain3(bed*vec3(.92,.36,.92),w);
+        vec3 grit=grain3(bed*7.3,w);
+        float seam=bed.y+dot(bed.xz,vec2(.09,.035))+
+                   schist*(bed.x*.75-bed.z*.52)+.85*macro.g+.13*chips.g;
+        float strata=texture2D(grain,vec2(.18*(bed.x+.69*bed.z),2.1*seam)/256.).r;
+        float fissure=1.-smoothstep(.12,.34,.65*chips.r+.35*strata);
+        float dryEdge=point.y+.18*(chips.g-.5);
+        float wet=1.-smoothstep(.05,1.3,dryEdge);
+        float up=abs(base.y);
+        float sand=(1.-stone)*smoothstep(.945,.992,up)*
+                   (1.-smoothstep(2.1,4.3,bed.y+macro.r));
+        float west=zavial*smoothstep(-120.,100.,bed.x);
+        float plants=(1.-stone)*smoothstep(3.,8.,bed.y)*
+                     smoothstep(.66,.94,up+.27*(macro.g-.5)+.09*west)*
+                     smoothstep(.17,.60,.55*macro.r+.45*chips.b+.14*west);
+        float rough=.095*chips.r+.036*strata+.008*grit.r-.055*fissure;
+        rough=mix(rough,.002*grit.b,sand);
+        vec3 n=normalize(mix(base,flatN,.08+.42*stone));
+        vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
+        n=normalize(n-grad/max(1.e-7,length(cross(dx,dy))));
+        vec3 sun=normalize(vec3(.42,.23,-1.));
+        float direct=max(0.,dot(n,sun));
+        vec3 rock=mix(vec3(.70,.54,.38),vec3(.34,.32,.30),schist);
+        rock=mix(rock,vec3(.53,.45,.38),west);
+        rock*=.47+.32*macro.b+.36*chips.g+.23*strata+.15*grit.g-.28*fissure;
+        rock*=1.-.44*wet;
+        vec3 beach=mix(vec3(.87,.76,.59),vec3(.48,.41,.35),wet);
+        beach*=.87+.16*macro.b+.10*grit.r;
+        vec3 shrub=mix(vec3(.19,.23,.13),vec3(.48,.45,.27),chips.b);
+        vec3 colour=mix(mix(rock,beach,sand),shrub,plants);
+        colour*=vec3(.46,.51,.57)+.23*up+vec3(.70,.62,.49)*direct;
+        vec3 eye=normalize(cameraPosition-point);
+        float grazing=1.-clamp(dot(n,eye),0.,1.);
+        colour=mix(colour,vec3(.74,.81,.87),wet*sand*.42*grazing*grazing);
+        float haze=1.-exp(-.0012*distance(cameraPosition,point)*mix(1.,.25,smoothstep(.1,.85,eye.y)));
+        gl_FragColor=vec4(mix(colour,vec3(.85,.87,.83),haze),1.);
       }`
   }));
 }
@@ -1099,10 +1140,11 @@ function oceanScene(T, canvas) {
       }
       beach=overview.locations.find(m=>m.spot===spot);
       bearing=spot.facing*Math.PI/180;
-      const bed=survey.beaches[spot.id];
-      for (let i=0;i<bed.length;i++) bottom.image.data[i]=clamp(bed[i]+180,0,255);
-      bottom.needsUpdate=true;
       coast=headlands(T,spot,grain,uniforms.reef.value,uniforms.tide);
+      // Use the final seabed after removing the coarse summit under Tonel.
+      const bed=coast.geometry.attributes.position;
+      for (let i=0;i<bottom.image.data.length;i++) bottom.image.data[i]=clamp(Math.round(10*bed.getY(i))+180,0,255);
+      bottom.needsUpdate=true;
       waterGroup.add(coast);
     }
     const period = h[5] || 8;
