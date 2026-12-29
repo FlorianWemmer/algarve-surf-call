@@ -386,6 +386,37 @@ function refineCliffs(vertices,indices,step) {
   }
 }
 
+// Camera collision uses the finished mesh, including overhangs and stacks.
+// Index projected triangles once per beach, then test only the eye's cell.
+function coastHeight(geometry,step) {
+  const p=geometry.attributes.position.array, t=geometry.index.array;
+  const cell=v=>Math.floor(v/step), bins=new Map();
+  for (let i=0;i<t.length;i+=3) {
+    const a=3*t[i], b=3*t[i+1], c=3*t[i+2];
+    const right=cell(Math.max(p[a],p[b],p[c])), high=cell(Math.max(p[a+2],p[b+2],p[c+2]));
+    for (let x=cell(Math.min(p[a],p[b],p[c]));x<=right;x++) {
+      for (let z=cell(Math.min(p[a+2],p[b+2],p[c+2]));z<=high;z++) {
+        const key=x+','+z;
+        if (!bins.has(key)) bins.set(key,[]);
+        bins.get(key).push(i);
+      }
+    }
+  }
+  return (x,z)=>{
+    let y=-Infinity;
+    for (const i of bins.get(cell(x)+','+cell(z))??[]) {
+      const a=3*t[i], b=3*t[i+1], c=3*t[i+2];
+      const u=p[b]-p[a], v=p[b+2]-p[a+2], w=p[c]-p[a], q=p[c+2]-p[a+2];
+      const d=u*q-v*w;
+      if (Math.abs(d)<1e-9) continue;
+      const dx=x-p[a], dz=z-p[a+2], B=(dx*q-dz*w)/d, C=(dz*u-dx*v)/d;
+      if (B>=-1e-6 && C>=-1e-6 && B+C<=1.000001)
+        y=Math.max(y,p[a+1]+B*(p[b+1]-p[a+1])+C*(p[c+1]-p[a+1]));
+    }
+    return y;
+  };
+}
+
 function headlands(T, spot, grain, reef, tide) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
@@ -470,6 +501,7 @@ function headlands(T, spot, grain, reef, tide) {
   geometry.setAttribute('stack',new T.BufferAttribute(stack,1));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
+  geometry.userData.height=coastHeight(geometry,step);
   return new T.Mesh(geometry,new T.ShaderMaterial({
     side:T.DoubleSide, uniforms:{grain:{value:grain},tide,
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
@@ -1230,12 +1262,18 @@ function oceanScene(T, canvas) {
       sky.visible=view.pitch<.75;
       const az = view.yaw+bearing, lift=view.pitch, reach=view.r*Math.cos(lift);
       camera.near = Math.max(.16,view.r*.001);
-      camera.fov = lerp(40,38+26*Math.max(0,1-camera.aspect),near);
+      const fov=38+26*Math.max(0,1-camera.aspect);
+      // Keep the southern headland and the lineup in the portrait frame.
+      const bay=beach?.spot.id==='arrifana' ? Math.min(80,2*Math.atan(.361/camera.aspect)*180/Math.PI) : 0;
+      camera.fov = lerp(40,Math.max(fov,bay),near);
       camera.updateProjectionMatrix();
       const floor=floorAt(view.x,view.z);
-      const under=floorAt(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
+      const eyeX=focus.x+reach*Math.sin(az), eyeZ=focus.z+reach*Math.cos(az);
+      const rock=near>0 ? coast.geometry.userData.height(eyeX,eyeZ-coast.position.z) : -Infinity;
+      const under=Number.isFinite(rock) ? Math.max(0,rock-uniforms.tide.value)
+        : floorAt(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
       const height=Math.max(floor+view.r*Math.sin(lift),under+2,1.6+uniforms.face.value*.65);
-      camera.position.set(focus.x+reach*Math.sin(az),height,focus.z+reach*Math.cos(az));
+      camera.position.set(eyeX,height,eyeZ);
       camera.lookAt(focus.x,floor,focus.z);
       camera.updateMatrixWorld();
       if (S.overview) overview.draw(w,h);
@@ -1376,13 +1414,13 @@ function oceanScene(T, canvas) {
   };
   function home() {
     const tonel=beach.spot.id==='tonel', arrifana=beach.spot.id==='arrifana';
-    const x=tonel ? 38 : -4, z=tonel ? 21 : -coast.position.z;
+    const x=tonel ? 38 : -4, z=tonel ? 21 : (arrifana ? 2 : 0)-coast.position.z;
     // Look south down Arrifana towards Agulha from closer to the break
     // than the cliff webcam, keeping the lineup legible on a phone.
-    const azimuth=tonel ? -1.24 : arrifana ? 1.15 : -.31;
+    const azimuth=tonel ? -1.24 : arrifana ? 1.35 : -.31;
     const c=Math.cos(bearing), s=Math.sin(bearing);
-    travel({x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:tonel ? 78 : arrifana ? 46 : 29,
-            yaw:azimuth-bearing,pitch:tonel ? .29 : arrifana ? .12 : .18});
+    travel({x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:tonel ? 78 : arrifana ? 33 : 29,
+            yaw:azimuth-bearing,pitch:tonel ? .29 : arrifana ? .14 : .18});
   }
   function resetCamera() {
     if (S.overview) { fitted=true; travel(aerial()); }
