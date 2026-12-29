@@ -2243,7 +2243,7 @@ function oceanScene(T, canvas) {
     // Uniform 42 cm spacing through the break, geometric growth offshore.
     const d = j<52 ? 6-504*Math.expm1((52-j)*.09)/Math.expm1(52*.09)
       : j<=148 ? 6+(j-52)*.42 : 46.32+1139.68*Math.expm1((j-148)*.041)/Math.expm1(108*.041);
-    pos.setXYZ(i,u*(72+(580+Math.abs(d)*4)*u*u),0,-d);
+    pos.setXYZ(i,u*(72+(580+Math.abs(d)*4)*u*u+320*T.MathUtils.smoothstep(Math.abs(u),.86,1)),0,-d);
   }
   const spacing=new Float32Array(pos.count*2);
   for (let i=0;i<pos.count;i++) {
@@ -2471,12 +2471,13 @@ function oceanScene(T, canvas) {
   }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let frame = 0, previous = 0, dirty = true;
+  let frame = 0, previous = 0, dirty = true, blending = false;
   let pixelBudget=1400000, slowFrames=0, fastFrames=0;
   // Keep fine detail when idle. Respond to sustained slow animation,
   // ignoring the first draw and delays from background tabs.
   function tuneResolution(dt) {
-    if (!moving || !waterGroup.visible || !previous || dt>140 || dirty) return;
+    // Exclude the short two-pass handoff from the single-scene budget.
+    if (!moving || overview.detail.value<1 || !previous || dt>140 || dirty) return;
     slowFrames=dt>54 ? slowFrames+1 : 0;
     fastFrames=dt<=40 ? fastFrames+1 : 0;
     if (slowFrames>=10 || fastFrames>=180) {
@@ -2487,8 +2488,11 @@ function oceanScene(T, canvas) {
   function floorAt(x,z) {
     if (beach && overview.detail.value>0) {
       const east=x-beach.x, north=beach.z-z;
-      if (Math.max(Math.abs(east),Math.abs(north))<750) {
-        return Math.max(0,groundAt(beach.spot,east,north)-uniforms.tide.value);
+      const extent=Math.max(Math.abs(east),Math.abs(north));
+      if (extent<750) {
+        const level=Math.max(0,groundAt(beach.spot,east,north)-uniforms.tide.value);
+        const weight=overview.detail.value*(1-smoothstep(extent,670,750));
+        return weight===1 ? level : lerp(overview.altitude(x,z),level,weight);
       }
     }
     return overview.altitude(x,z);
@@ -2512,18 +2516,21 @@ function oceanScene(T, canvas) {
       previous = ms;
       dirty = false;
       const w = canvas.clientWidth, h = canvas.clientHeight;
-      const budget=moving && waterGroup.visible ? pixelBudget : 1400000;
-      const scale = Math.min(devicePixelRatio,2.1,Math.sqrt(budget/(w*h)));
-      if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
-        renderer.setSize(w*scale,h*scale,false);
       camera.aspect = w/h;
       overview.update(view);
       const focus=overview.project(view);
-      // Keep local detail while the camera is still easing out across the
-      // regional handoff, even if the marker UI has already changed.
-      const local=beach && (!regional || flight || (target>=1450 && view.r<target));
-      const near=local ? 1-Math.max(smoothstep(view.r,850,1450),
-        smoothstep(Math.hypot(view.x-beach.x,view.z-beach.z),670,740)) : 0;
+      // Blend for a short time, never indefinitely at a fixed zoom.
+      const local=beach && (!regional || (overview.detail.value>0 && view.r<target));
+      const distance=beach ? Math.hypot(view.x-beach.x,view.z-beach.z) : Infinity;
+      const wantsDetail=local && view.r<=1450 && distance<=740;
+      const step=reduce.matches ? 1 : dt/.22;
+      const near=clamp(overview.detail.value+(wantsDetail ? step : -step),0,
+        1-Math.max(smoothstep(view.r,1450,1900),smoothstep(distance,740,1020)));
+      blending=near!==(wantsDetail ? 1 : 0);
+      const budget=moving && near>0 ? pixelBudget : 1400000;
+      const scale = Math.min(devicePixelRatio,2.1,Math.sqrt(budget/(w*h)));
+      if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
+        renderer.setSize(w*scale,h*scale,false);
       uniforms.sceneTint.value.setScalar(1).lerp(localTint,near);
       overview.detail.value=near;
       waterGroup.visible=near>0;
@@ -2538,12 +2545,20 @@ function oceanScene(T, canvas) {
       const under=Number.isFinite(rock) ? Math.max(0,rock-uniforms.tide.value)
         : floorAt(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
       let height=Math.max(floor+view.r*Math.sin(lift),under+2,1.6+uniforms.face.value*.65);
-      if(!near&&view.r<7000&&lift<.45){
+      // During the blend the regional terrain can sit above the survey.
+      if (near>0 && near<1) {
+        const terrain=overview.altitude(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
+        height=Math.max(height,terrain+2);
+      }
+      if(near<1 && view.r<7000 && lift<.45){
+        // Fade the regional ridgeline clearance with the map.
+        let clearance=height;
         for(let i=4;i<20;i++){
           const t=i/20;
-          const y=floorAt(view.x+t*reach*Math.sin(view.yaw),view.z+t*reach*Math.cos(view.yaw));
-          if (y>0) height=Math.max(height,floor+(y-floor+4)/t);
+          const y=overview.altitude(view.x+t*reach*Math.sin(view.yaw),view.z+t*reach*Math.cos(view.yaw));
+          if (y>0) clearance=Math.max(clearance,floor+(y-floor+4)/t);
         }
+        height=lerp(clearance,height,near);
       }
       camera.position.set(eyeX,height,eyeZ);
       camera.lookAt(focus.x,floor,focus.z);
@@ -2572,7 +2587,7 @@ function oceanScene(T, canvas) {
         overview.opacityScale.value=1;
       } else renderer.render(scene,camera);
     }
-    if ((moving && waterGroup.visible) || flight || view.r!==target) frame=requestAnimationFrame(render);
+    if ((moving && waterGroup.visible) || blending || flight || view.r!==target) frame=requestAnimationFrame(render);
   }
   function invalidate() {
     dirty = true;
@@ -2646,9 +2661,11 @@ function oceanScene(T, canvas) {
     invalidate();
   }
   const pointers = new Map();
-  let tap, touchStart;
+  let tap, touchStart, dragOverview;
   const gap = (a,b) => Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
   canvas.onpointerdown = e => {
+    // Crossing the detail boundary must not change the active gesture.
+    if (!pointers.size) dragOverview=S.overview;
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,e);
     touchStart = e.pointerType==='touch' && e.isPrimary && pointers.size===1 ? e : null;
@@ -2669,7 +2686,7 @@ function oceanScene(T, canvas) {
         orbit(Math.atan2(Math.sin(turn),Math.cos(turn)),0);
       }
       pan(dx/2,dy/2);
-    } else if (S.overview !== (e.shiftKey || e.buttons===2)) pan(dx,dy);
+    } else if (dragOverview !== (e.shiftKey || e.buttons===2)) pan(dx,dy);
     else orbit(-dx*.005,dy*.005);
   };
   canvas.onpointerup = canvas.onlostpointercapture = e => pointers.delete(e.pointerId);
