@@ -1621,12 +1621,15 @@ function coastHeight(geometry,step) {
 const villageMap=`
   uniform sampler2D town;
   uniform vec3 townFrame;
+  vec3 townColour(vec3 rgb) {
+    return clamp((rgb-.12)*vec3(1.13,1.12,1.06),0.,1.);
+  }
   vec4 street(vec2 en) {
     vec2 d=abs(en-townFrame.xy);
     float weight=townFrame.z*(1.-smoothstep(222.,255.,max(d.x,d.y)));
     if (weight<=0.) return vec4(0.);
     vec3 col=texture2D(town,.5+(en-townFrame.xy)/512.).rgb;
-    return vec4(clamp((col-.12)*vec3(1.13,1.12,1.06),0.,1.),weight);
+    return vec4(townColour(col),weight);
   }`;
 
 function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint},redraw) {
@@ -1647,12 +1650,10 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
   ctx.lineCap=ctx.lineJoin='round';
 
   const vertex=(x,y,z,tint,u=0,v=0,clearance=2)=>{uv.push(u,v);col.push(...tint,clearance);return pos.push(x,y,z)/3-1};
+  const local=(e,n)=>new T.Vector2(c*e-s*n,-29-s*e-c*n);
   for (const [size,...v] of area.ways) {
     const ring=[];
-    for(let j=0;j<v.length;j+=2){
-      const e=(v[j]-ox)*.1,n=(v[j+1]-oy)*.1;
-      ring.push(new T.Vector2(c*e-s*n,-29-s*e-c*n));
-    }
+    for(let j=0;j<v.length;j+=2) ring.push(local((v[j]-ox)*.1,(v[j+1]-oy)*.1));
     if(!ring.some(p=>p.length()<750))continue;
     if(size>0){
       const heights=ring.map(p=>h(p.x,p.y)),top=Math.max(...heights),foot=Math.min(...heights);
@@ -1670,31 +1671,34 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
       const roof=top+size,base=pos.length/3;
       // Sample inside each footprint to limit road and shadow spill.
       const mid=ring.reduce((a,p)=>a.add(p),new T.Vector2()).multiplyScalar(1/ring.length);
+      const hip=area.roofs[v.join(',')], tile=hip?.[2];
       const roofVertex=(p,rise)=>{
         const x=.7*p.x+.3*mid.x,z=.7*p.y+.3*mid.y+29;
         // Roof vertices carry metres along and across the building.
         const u=p.x-mid.x,v=p.y-mid.y;
-        return vertex(p.x,roof+rise,p.y,[u*axis.x+v*axis.y,v*axis.x-u*axis.y,0],.5+(c*x-s*z)/1600,.5-(s*x+c*z)/1600);
+        const frame=[u*axis.x+v*axis.y,v*axis.x-u*axis.y,tile ? tile[0]/255 : 0];
+        // A concave wing can project onto a courtyard when UVs shrink
+        // towards the centroid. Use the interior tile sample where fitted.
+        if(tile) return vertex(p.x,roof+rise,p.y,frame,tile[1]/255,tile[2]/255);
+        return vertex(p.x,roof+rise,p.y,frame,.5+(c*x-s*z)/1600,.5-(s*x+c*z)/1600);
       };
       for(const p of ring)roofVertex(p,0);
-      const hip=area.roofs[v.join(',')];
       if(hip){
-        // Both ridge ends are convex combinations of the four corners.
-        // Reuse the original perimeter so the walls still meet the eaves.
-        const [first,inset,rise]=hip;
-        const [a,b,c,d]=[0,1,2,3].map(i=>(first+i)%4);
-        const left=ring[a].clone().lerp(ring[d],.5),right=ring[b].clone().lerp(ring[c],.5);
-        const l=roofVertex(left.clone().lerp(right,inset),rise)-base;
-        const r=roofVertex(right.lerp(left,inset),rise)-base;
-        ix.push(...[a,b,r, a,r,l, b,c,r, c,d,l, c,l,r, d,a,l].map(j=>j+base));
+        // Baked indices start with the original wall corners, then ridge nodes.
+        const [ridges,triangles]=hip;
+        for(const [e,n,rise] of ridges) roofVertex(local(e-.1*ox,n-.1*oy),rise);
+        for(const j of triangles) ix.push(base+j);
       } else for(const face of faces)ix.push(...face.map(j=>j+base));
       let prev=ring.at(-1),last=heights.at(-1);
       for(const [j,p] of ring.entries()){
         const span=p.distanceTo(prev)<1.9 ? 0 : Math.round(p.distanceTo(prev)/3.4),levels=(roof-foot+1)/3;
-        const i=vertex(prev.x,foot-1,prev.y,[.50,.48,.44],0,levels,foot-1-last);
-        vertex(p.x,foot-1,p.y,[.50,.48,.44],span,levels,foot-1-heights[j]);
-        vertex(p.x,roof,p.y,[.96,.93,.86],span,0,roof-heights[j]);
-        vertex(prev.x,roof,prev.y,[.96,.93,.86],0,0,roof-last);
+        // A shared grade per window lets the whole frame clear the slope.
+        const grade=(last-heights[j])/Math.max(1,span);
+        const bottom=[0,roof-last,grade], eave=[1,roof-last,grade];
+        const i=vertex(prev.x,foot-1,prev.y,bottom,0,levels,foot-1-last);
+        vertex(p.x,foot-1,p.y,bottom,span,levels,foot-1-heights[j]);
+        vertex(p.x,roof,p.y,eave,span,0,roof-heights[j]);
+        vertex(prev.x,roof,prev.y,eave,0,0,roof-last);
         ix.push(i,i+1,i+2,i,i+2,i+3);
         prev=p;last=heights[j];
       }
@@ -1765,18 +1769,29 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
         vec3 n=normalize(cross(dFdx(point),dFdy(point)));
         float visible=visibilityAt(point,n,sunDir);
         bool roof=abs(n.y)>.5;
-        vec3 base=roof ? vec3(.71,.60,.50) : paint.rgb;
-        if(roof && mapped>0.) {
-          vec3 rgb=texture2D(ortho,wall).rgb;
-          float clay=smoothstep(.04,.16,rgb.r-rgb.g);
-          base=mix(vec3(.82,.80,.76),vec3(.75,.395,.245),clay)*clamp(rgb.r+.10,.60,1.);
-          vec4 tile=street((wall-.5)*1600.);
-          base=mix(base,tile.rgb,tile.a*.72);
+        vec3 base=roof ? vec3(.71,.60,.50) : mix(vec3(.50,.48,.44),vec3(.96,.93,.86),paint.x);
+        if(roof && (paint.z>0. || mapped>0.)) {
+          float clay=1.;
+          if(paint.z>0.) {
+            base=mix(vec3(.75,.395,.245),townColour(vec3(paint.z,wall)),.72);
+          } else {
+            vec3 rgb=texture2D(ortho,wall).rgb;
+            clay=smoothstep(.04,.16,rgb.r-rgb.g);
+            base=mix(vec3(.82,.80,.76),vec3(.75,.395,.245),clay)*clamp(rgb.r+.10,.60,1.);
+            vec4 tile=street((wall-.5)*1600.);
+            base=mix(base,tile.rgb,tile.a*.72);
+          }
           // Fade the ridges before they alias into broad bands.
-          vec2 courses=paint.xy/vec2(.24,.36);
-          vec2 detail=1.-smoothstep(vec2(.19),vec2(.54),fwidth(courses));
+          // Follow each hip's fall line. Keep the wall axis on flat estimates.
+          vec3 frame=vec3(paint.xy,point.y);
+          vec3 dx=dFdx(frame),dy=dFdy(frame);
+          vec2 fall=abs(n.y)>.9999 ? vec2(0.,1.) : normalize(cross(dx,dy).xy);
+          mat2 tileAxes=mat2(vec2(fall.y,-fall.x)/.22,fall/.34);
+          vec2 courses=paint.xy*tileAxes;
+          vec2 footprint=abs(dx.xy*tileAxes)+abs(dy.xy*tileAxes);
+          vec2 detail=1.-smoothstep(vec2(.15),vec2(.48),footprint);
           vec2 tileShade=cos(6.283185*courses)*detail;
-          base*=1.+clay*dot(tileShade,vec2(.14,.086));
+          base*=1.+clay*dot(tileShade,vec2(.105,.021));
         }
         vec3 lit=base*(vec3(.49,.53,.59)+.24*abs(n.y)+vec3(.76,.65,.52)*visible*directSun*max(0.,dot(n,sunDir)));
         // Fade the wall into contact with the sloping bed, not a flat floor.
@@ -1788,16 +1803,26 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
           vec2 aa=clamp(.5*width,vec2(.005),vec2(.27));
           float far=max(width.x,width.y);
           float detail=1.-smoothstep(.14,.50,far);
-          float sill=paint.a+3.*(cell.y-.75);
-          float row=smoothstep(.12,.54,sill)*(1.-smoothstep(.42,.88,far));
+          // Test both ends of the sill. Per-fragment clearance fades out
+          // half a sash where the ground climbs across the wall.
+          float clearance=paint.g+paint.b*(floor(wall.x)+.5)-.20*abs(paint.b);
+          float sill=clearance-3.*(floor(wall.y)+.75);
+          float row=step(.32,sill)*(1.-smoothstep(.42,.88,far));
           vec2 trim=1.-smoothstep(vec2(.201,.258)-aa,vec2(.201,.258)+aa,d);
           vec2 glazing=1.-smoothstep(vec2(.16,.216)-aa,vec2(.16,.216)+aa,d);
           float pane=glazing.x*glazing.y;
           float mullion=1.-smoothstep(.012-aa.x,.012+aa.x,d.x);
           float lintel=smoothstep(.23-aa.y,.23+aa.y,d.y);
-          vec3 glass=vec3(.104,.16,.195)*(.78+.63*cell.y);
-          vec3 surround=lit*(.75+.55*lintel);
-          vec3 window=mix(surround,glass,pane*(1.-.74*detail*mullion));
+          // Glass catches more sky as the camera approaches a grazing angle.
+          vec3 view=normalize(cameraPosition-point);
+          float edge=1.-abs(dot(view,n));
+          vec3 glass=mix(vec3(.089,.14,.17),vec3(.48,.63,.72),.15+.72*edge*edge);
+          // Recess beneath the lintel, then a narrow sill and centre rail.
+          float shade=1.-smoothstep(.29,.44,cell.y);
+          float sillLight=smoothstep(.7-aa.y,.7+aa.y,cell.y);
+          glass*=.83+.31*cell.y-.34*detail*shade;
+          vec3 surround=lit*(.77+detail*(.52*sillLight-.23*lintel*(1.-sillLight)));
+          vec3 window=mix(surround,glass,pane*(1.-.8*detail*mullion));
           lit=mix(lit,window,row*trim.x*trim.y);
           // Shade beneath the eave, keeping the white rim just above it.
           float ledge=1.-smoothstep(.01,.048+aa.y,abs(wall.y-.063));
