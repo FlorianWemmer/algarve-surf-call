@@ -36,10 +36,16 @@ Beliche on 28 Dec: 0.07 at low tide, 0.68 at 17:00, which fits the surfer's repo
 - **Hazards:** `hazard_add` for 16 beaches. `spots.json` is untouched.
 
 ## Files
-- `data/geo/terrain.json` (110 KB): 126 rocks with outline and height, reefs, cliffs, headlands, walls, streams, steps, backwash, skyline, sources, confidence.
+- `data/geo/terrain.json` (110 KB): 172 rocks with outline and height, reefs, cliffs, headlands, walls, streams, steps, backwash, skyline, sources, confidence.
 - `data/geo/terrain_heights.json.gz` (213 KB): land and sea floor, 1.6 x 1.6 km per beach, 20 m steps.
 - `engine/terrain.py`: `backwash()`, `sunny()`. `engine/model.py`: two lines, adds `backwash` to each hour.
 - `out/seafloor_lidar_2011.npz`: whole LiDAR, for channels and paddle-out. Scripts: `research/lab/terrain/`.
+
+## Corrected on 29 December
+- Lorenz's agent found that highest and lowest echo of each LiDAR cell were swapped, so the rule "rough ground is rock" never worked. With the fix there are 172 rocks instead of 126, and 78 instead of 44 that the tide covers and uncovers.
+- How real they are, against white water on low-tide satellite pictures: 41-79% where the whole 14 m cell is that high, 11% (2 of 19) where only its highest echo is, 3% on ordinary deep floor. The 16 unsupported ones carry `doubtful`.
+- The ground lies 0.3 m lower against our tide than first assumed. Piers and breakwaters are no longer listed as rocks.
+- No line for the way out comes closer than 66 m to a rock. `check_engine.py` tests 40 m.
 
 ## Gaps
 - Sandbanks and beach slopes are from 2011.

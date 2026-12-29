@@ -28,7 +28,8 @@ def rocks_of(s):
         c=P.centroid; la1,lo1=m2ll(c.x,c.y,s['lat'],s['lon']); top=T-MSL
         d=float(bil(dm,np.array([(c.y+HALF)/H-.5]),np.array([(c.x+HALF)/H-.5]))[0])
         f=foam(s,la,lo,m) if m is not None and m.any() else None
-        return {'at':[round(la1,5),round(lo1,5)],'xy':[r0(c.x),r0(c.y)],'outline':outline(P),'top_m':round(top,1),'foot_m':None if foot is None else round(foot-MSL,1),'area_m2':r0(P.area),'to_land_m':r0(d),'from':src,'white_2026':None if f is None else f>1.8,**({'name':name} if name else {})}
+        lw=LOW[np.clip(((la[m]-LA0)/ST).astype(int),0,LOW.shape[0]-1),np.clip(((lo[m]-LO0)/ST).astype(int),0,LOW.shape[1]-1)] if f is not None else np.array([np.nan]); whole=float(np.nanmax(lw))-MSL if np.isfinite(lw).any() else None      # what a whole 14 m cell reaches, not just one echo
+        return {'at':[round(la1,5),round(lo1,5)],'xy':[r0(c.x),r0(c.y)],'outline':outline(P),'top_m':round(top,1),'foot_m':None if foot is None else round(foot-MSL,1),'area_m2':r0(P.area),'to_land_m':r0(d),'from':src,'white_2026':None if f is None else f>1.8,'whole_cell_m':None if whole is None else round(whole,1),**({'name':name} if name else {})}
     for m,a,T in L:
         P=unary_union([box(x-H/2,y-H/2,x+H/2,y+H/2) for x,y in zip(X[m],Y[m])]).buffer(3).buffer(-3)
         if P.geom_type!='Polygon': P=max(P.geoms,key=lambda g:g.area)

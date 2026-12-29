@@ -2,10 +2,10 @@
 
 Each check guards against a fault that once sent, or could have sent, people to the wrong beach. Run it after every change to engine/.
 """
-import copy, gzip, json, math, sys
+import copy, gzip, itertools, json, math, sys
 from datetime import date, datetime, timedelta
 
-import backtest, build, currents, fetch, learn, model, session, tide, trip
+import backtest, build, currents, fetch, learn, model, paddle, session, terrain, tide, trip
 
 SPOTS = model.load_spots()
 VIEWS = json.loads((model.ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
@@ -228,8 +228,24 @@ def sessions():
     check("an official warning counts from its first to its last hour", session.warned(d, "waves", t(17), t(19)) == 2 and session.warned(d, "waves", t(18), t(20)) == 0 and session.warned(None, "waves", t(8), t(9)) == 0)
 
 
+def rocks():
+    """No line for the way out may lead over a rock that comes near the surface."""
+    spots, near, n = json.loads(paddle.FILE.read_text(encoding="utf-8"))["spots"], [], 0
+    for s in spots.keys() & terrain.BEACH.keys():
+        lat, lon = terrain.BEACH[s]["origin"]
+        east = 111320 * math.cos(math.radians(lat))
+        stones = [r for r in terrain.BEACH[s]["rocks"] if r["kind"] != "under water"]
+        for face, (tide, z) in itertools.product((.8, 1.2, 1.7, 2.3, 3), ((0, -1.5), (.5, -.3), (1, .9))):
+            way = (paddle.route(s, {"face": face, "tide": tide}, "2026-12-29T09:00", sea=z, swell=310) or {}).get("line") or []
+            way = [((b - lon) * east, (a - lat) * 110960) for a, b in way]
+            n += bool(way)
+            steps = [(a[0] + (b[0] - a[0]) * i / 20, a[1] + (b[1] - a[1]) * i / 20) for a, b in zip(way, way[1:]) for i in range(21)]
+            near += [(s, face, r["xy"], round(d)) for r in stones for d in [min((math.dist(p, q) for p in steps for q in r["outline"]), default=999)] if d < 40]
+    check("every line for the way out stays 40 m off every rock", n > 20 and not near, near[:3] or n)
+
+
 if __name__ == "__main__":
-    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, sessions):
+    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, sessions, rocks):
         part()
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))

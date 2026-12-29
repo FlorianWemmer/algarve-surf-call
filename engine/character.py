@@ -25,7 +25,8 @@ def throws(face):
 
 def lip_word(face):
     """Firm only from 2 m: there it threw on 19 of 19 judged days. Below that nobody can tell: trained without the oldest texts the rule
-    was right on 18 of 35 later days, no better than always saying soft, and 17 of 27 dated texts under 1.2 m say it threw."""
+    was right on 18 of 35 later days, no better than always saying soft, and 17 of 27 dated texts under 1.2 m say it threw.
+    On 35 videos nobody had used (research/tests): soft on 7 of 7 days under 1.2 m, thrown on 11 of 12 from 2 m, 6 of 16 in between."""
     return "lip mostly soft" if face < 1.2 else "lip may throw" if face < 2 else "lip likely throws"
 
 
