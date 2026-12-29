@@ -88,29 +88,28 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 /* The wave of this beach at this hour, from edge to edge. The words stand in the sky, the wave stays free, the details lie below it on one glass. */
 #hero{position:relative;isolation:isolate;color-scheme:dark;color:#fff;height:clamp(560px,82svh,820px);background:#0d3a47}
 #wave,#hero::before,#hero::after{position:absolute;inset:0;z-index:-1}#wave{z-index:-2}
-/* Until the 3D view is here: sky and sea, the horizon where the camera has it. */
-#wave{isolation:isolate;background:linear-gradient(#6fa9d6,color-mix(in oklab,#cfe3ee,var(--sun) calc(var(--warm)*80%)) var(--horizon),#1f6f80 calc(var(--horizon) + .2%),#0f4c5c 66%,#0a3441)}
+/* Until the 3D view is here: the colours of sky and sea at this hour, without a horizon. Nothing in it can jump when the picture fades in. */
+#wave{isolation:isolate;background:linear-gradient(color-mix(in oklab,#3f86c4,var(--night) calc(var(--warm)*90%)),color-mix(in oklab,#6fa3bd,var(--dusk) calc(var(--warm)*70%)) 34%,color-mix(in oklab,#1f6f80,var(--water) calc(var(--warm)*70%)) 62%,#0a3441)}
 /* Clear air: the picture of the 3D view with more depth and colour. */
 #scene:not([data-map]) #ocean{filter:contrast(calc(1.14 + .06*var(--warm))) saturate(calc(1.35 + .1*var(--warm))) brightness(1.1)}
 /* The low sun (only then: --warm). First the colours of the hour: night blue, rose, amber at the horizon, and the same light on the water. */
-#wave::before,#hue{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:color;opacity:calc(var(--warm)*.78);background:linear-gradient(var(--night),color-mix(in oklab,var(--night),var(--dusk) 45%) calc(var(--horizon)*.6),var(--dusk) calc(var(--horizon)*.86),var(--sun) var(--horizon),color-mix(in oklab,var(--sun),var(--water) 55%) calc(var(--horizon) + 3%),var(--water) calc(var(--horizon) + 13%),color-mix(in oklab,var(--water),#0d3a5c 45%))}
+#wave::before,#hue{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:color;opacity:calc(var(--warm)*.78);background:linear-gradient(var(--night),color-mix(in oklab,var(--night),var(--dusk) 45%) calc(var(--horizon)*.55),color-mix(in oklab,var(--dusk),var(--sun) 40%) calc(var(--horizon) - 5%),color-mix(in oklab,var(--dusk),var(--water) 35%) calc(var(--horizon) + 7%),var(--water) calc(var(--horizon) + 24%),color-mix(in oklab,var(--water),#0d3a5c 45%))}
 /* Then the light itself, at the side where the sun stands: glow, sun, and its path towards you on the water. */
 #wave::after,#light{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:var(--warm);background:
  radial-gradient(38% 9% at var(--sunx) var(--horizon),rgb(from #fff0d0 r g b/calc(var(--near)*.95)),rgb(from var(--sun) r g b/calc(var(--near)*.75)) 45%,transparent),
  radial-gradient(130% 30% at var(--sunx) var(--horizon),rgb(from var(--sun) r g b/calc(var(--near)*.6)),rgb(from var(--dusk) r g b/.32) 50%,transparent),
  radial-gradient(16% 46% at var(--sunx) var(--horizon),rgb(from var(--sun) r g b/calc(var(--near)*.5)),transparent),
- linear-gradient(transparent calc(var(--horizon) - 24%),rgb(from var(--dusk) r g b/.42) calc(var(--horizon) - 9%),rgb(from var(--sun) r g b/.8) var(--horizon),rgb(from var(--sun) r g b/.42) calc(var(--horizon) + .3%),rgb(from var(--dusk) r g b/.16) calc(var(--horizon) + 9%),transparent calc(var(--horizon) + 24%))}
+ linear-gradient(transparent calc(var(--horizon) - 26%),rgb(from var(--dusk) r g b/.3) calc(var(--horizon) - 10%),rgb(from var(--sun) r g b/.46) var(--horizon),rgb(from var(--dusk) r g b/.16) calc(var(--horizon) + 11%),transparent calc(var(--horizon) + 26%))}
 /* In fullscreen the same two lie on the picture, under everything else. */
 :is(#hue,#light){z-index:-1}#scene:is(:not(.full),[data-map]) :is(#hue,#light){display:none}
-#wave::before,#wave::after{transition:opacity .3s}
-#wave[data-aloft]::before,#wave[data-aloft]::after{opacity:0}
-@property --horizon{syntax:"<percentage>";inherits:true;initial-value:40%}
-@property --sunx{syntax:"<percentage>";inherits:true;initial-value:70%}
-:is(#hero,#scene){transition:--horizon .5s,--sunx .5s}
+/* The light comes only once the camera stands and has measured its horizon: it fades in, it never travels. */
+#wave::before,#wave::after{transition:opacity .9s}
+#wave:not([data-lit])::before,#wave:not([data-lit])::after{opacity:0;transition-duration:.2s}
+:root{--horizon:40%;--sunx:70%}
 /* A filter in front of the sky, as on a camera: it deepens the blue, so white words read on any cloud. When the sun is low it is night blue above
    and lets the warm light at the horizon through. --horizon is where the camera has the horizon. */
 #hero{--frame:116%;--deep:color-mix(in oklab,var(--sky),var(--night) calc(var(--warm)*80%))}
-#hero::before{content:"";pointer-events:none;bottom:auto;height:var(--horizon);mix-blend-mode:multiply;background:linear-gradient(var(--deep) var(--words,54%),color-mix(in oklab,var(--deep),#fff 40%) calc(var(--words,54%) + 14%),#fff 96%)}
+#hero::before{content:"";pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(var(--deep) calc(var(--words,54%)*.4),color-mix(in oklab,var(--deep),#fff 40%) calc(var(--words,54%)*.4 + 6%),color-mix(in oklab,var(--deep),#fff 82%) calc(var(--words,54%)*.4 + 13%),#fff calc(var(--words,54%)*.4 + 22%))}
 #hero::after{content:"";pointer-events:none;background:linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.42))}
 .over{height:100%;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}
@@ -600,7 +599,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 @media(min-width:1024px){
  #hero{--frame:152%;height:clamp(560px,76svh,880px)}
  /* Behind the words the sky stays darker down to the horizon, as it does on the side away from the sun. */
- #hero::before{background:radial-gradient(76% 80% at 0 74%,color-mix(in oklab,var(--deep),#fff 24%) 20%,color-mix(in oklab,var(--deep),#fff 62%) 58%,#fff),linear-gradient(var(--deep) 30%,color-mix(in oklab,var(--deep),#fff 42%) 68%,#fff 97%);background-blend-mode:multiply}
+ #hero::before{background:radial-gradient(70% 46% at 0 26%,color-mix(in oklab,var(--deep),#fff 26%) 16%,color-mix(in oklab,var(--deep),#fff 66%) 54%,color-mix(in oklab,var(--deep),#fff 92%) 82%,#fff),linear-gradient(var(--deep) 11%,color-mix(in oklab,var(--deep),#fff 44%) 28%,color-mix(in oklab,var(--deep),#fff 88%) 42%,#fff 54%);background-blend-mode:multiply}
  .over{padding-top:80px;padding-bottom:var(--s4)}
  .when{font-size:var(--h)}.over .line,.lede{font-size:var(--l);line-height:28px}
  #card{padding:var(--s2)}

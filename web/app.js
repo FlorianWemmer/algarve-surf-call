@@ -818,9 +818,11 @@ function castLight(canvas, horizon, turn, half) {
   if (!S.mode || S.overview) return;
   // The canvas is taller than its frame on the page: the lower edge that is seen lies higher up.
   const seen = Math.min(1, (S.mode === 'full' ? canvas : $('hero')).offsetHeight / canvas.offsetHeight), root = document.documentElement.style;
-  const aloft = horizon / seen < .12;                            // on the way over the map: no horizon, so no light on it, and the sky behind the words stays
-  $('wave').toggleAttribute('data-aloft', aloft && S.mode === 'still');
-  if (!aloft || S.mode === 'full') root.setProperty('--horizon', (Math.max(-.4, Math.min(.9, horizon / seen)) * 100).toFixed(1) + '%');
+  // On the page the light waits until the camera stands: it fades in where it belongs and never travels over the picture.
+  const line = Math.max(-.4, Math.min(.9, horizon / seen)), still = Math.abs(line - S.line) < .004 && line > .12;
+  S.line = line;
+  if (S.mode === 'still') $('wave').toggleAttribute('data-lit', still);
+  if (still || S.mode === 'full') root.setProperty('--horizon', (line * 100).toFixed(1) + '%');
   look = day().solar?.[S.spot]?.[S.hour]?.[0] - turn; view = half; sunSide();
   if (S.mode !== 'still' || $('glow').hidden) return;
   const g = $('glow'), c = g.getContext('2d'), h = canvas.height * seen;
