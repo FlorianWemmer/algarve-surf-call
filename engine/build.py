@@ -413,7 +413,7 @@ def main(now=None, keep=False, raw=None, write=True):
     rocks = json.loads((ROOT / "data/geo/rocks.json").read_text(encoding="utf-8"))
     exposure = json.loads((ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
     keep = ("id", "name", "facing", "region", "bottom", "drive", "hazard", "tip", "park", "label", "good", "cams", "more")
-    S = []
+    S, live = [], learn.watched(corr["log"], now.date())
     cams = json.loads((ROOT / "engine/cams.json").read_text(encoding="utf-8")) if (ROOT / "engine/cams.json").exists() else {}
     for s in spots:
         s["cams"] = cams.get(s["id"], [])
@@ -424,7 +424,7 @@ def main(now=None, keep=False, raw=None, write=True):
                    "points": [[round((u-east)*1000, 1), round((v-north)*1000, 1)]
                               for u, v in (xy(lon, lat) for lat, lon in r["outline"])]}
                   for r in rocks if r["spot"] == s["id"] and r["kind"] == "rock"]
-        S.append({k: s.get(k) for k in keep} | {"rocks": stacks, "land": exposure[s["id"]], "x": round(x, 3), "y": round(y, 3), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
+        S.append({k: s.get(k) for k in keep} | {"watched": live.get(s["id"])} | {"rocks": stacks, "land": exposure[s["id"]], "x": round(x, 3), "y": round(y, 3), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
                                                  "counted": know.get("spot_days", {}).get(s["id"], 0) >= 3, "lip_seen": character.SEEN.get(s["id"], 0), "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
     data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "fetched": raw["fetched"], "at_beach": model.AT_BEACH, "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
             "score": corr["score"], "notes": journal.texts("note"), "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}

@@ -109,7 +109,9 @@ def clean(o, known):
         raise SystemExit(f"Not saved. {who}: say whose stars they are, like \"ratings\": {{\"advanced\": 4}}.")
     if o.get("lip") not in (None, *learn.LIPS):
         raise SystemExit(f"Not saved. {who}: lip is one of: {', '.join(learn.LIPS)}.")
-    for k, most in (("set_gap_min", 60), ("set_waves", 20), ("small_m", 15), ("crowd", 500)):
+    if o.get("live") not in (None, True, False) or o.get("live") and o.get("source") != "cam":
+        raise SystemExit(f"Not saved. {who}: \"live\": true goes with \"source\": \"cam\", for a webcam watched in moving video.")
+    for k, most in (("set_gap_min", 60), ("set_waves", 20), ("small_m", 15), ("crowd", 500), ("wave_s", 30)):
         if o.get(k) is not None and (isinstance(o[k], bool) or not isinstance(o[k], (int, float)) or not 0 <= o[k] <= most):
             raise SystemExit(f"Not saved. {who}: {k} is a number from 0 to {most}.")
     def valid_stars(n):

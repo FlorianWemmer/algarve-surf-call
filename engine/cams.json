@@ -10,7 +10,8 @@
    "refresh": 10,
    "shows": "The whole bay, looking south",
    "video": "https://beachcam.meo.pt/livecams/arrifana/",
-   "nearby": false
+   "nearby": false,
+   "embed": false
   },
   {
    "place": "Monte Clérigo",
@@ -22,7 +23,8 @@
    "refresh": 10,
    "shows": "5 km north of Arrifana, more open to the swell, rocks in front",
    "video": "https://beachcam.meo.pt/livecams/monte-clerigo/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "arrifana-point": [
@@ -36,7 +38,8 @@
    "refresh": 10,
    "shows": "The whole bay, looking south",
    "video": "https://beachcam.meo.pt/livecams/arrifana/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   },
   {
    "place": "Monte Clérigo",
@@ -48,7 +51,8 @@
    "refresh": 10,
    "shows": "5 km north of Arrifana, more open to the swell, rocks in front",
    "video": "https://beachcam.meo.pt/livecams/monte-clerigo/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "vale-figueira": [
@@ -62,7 +66,8 @@
    "refresh": 10,
    "shows": "The whole bay, looking south",
    "video": "https://beachcam.meo.pt/livecams/arrifana/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "bordeira": [
@@ -76,7 +81,8 @@
    "refresh": 10,
    "shows": "Lines of surf, looking out to sea",
    "video": "https://beachcam.meo.pt/livecams/praia-do-amado/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "carrapateira-left": [
@@ -90,7 +96,8 @@
    "refresh": 10,
    "shows": "Lines of surf, looking out to sea",
    "video": "https://beachcam.meo.pt/livecams/praia-do-amado/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "amado": [
@@ -104,7 +111,8 @@
    "refresh": 10,
    "shows": "Lines of surf, looking out to sea",
    "video": "https://beachcam.meo.pt/livecams/praia-do-amado/",
-   "nearby": false
+   "nearby": false,
+   "embed": false
   }
  ],
  "cordoama": [
@@ -118,7 +126,8 @@
    "refresh": 10,
    "shows": "Lines of surf, looking out to sea",
    "video": "https://beachcam.meo.pt/livecams/praia-do-amado/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "castelejo": [
@@ -132,7 +141,8 @@
    "refresh": 10,
    "shows": "Lines of surf, looking out to sea",
    "video": "https://beachcam.meo.pt/livecams/praia-do-amado/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "ponta-ruiva": [
@@ -146,7 +156,8 @@
    "refresh": 10,
    "shows": "Lines of surf, looking out to sea",
    "video": "https://beachcam.meo.pt/livecams/praia-do-amado/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "telheiro": [
@@ -160,7 +171,8 @@
    "refresh": 10,
    "shows": "Turns by itself: the cape, the cliffs of Beliche, sometimes Mareta",
    "video": "https://beachcam.meo.pt/livecams/sagres/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "beliche": [
@@ -174,7 +186,8 @@
    "refresh": 10,
    "shows": "Beliche has no camera. This one stands on the headland, turns by itself and only sometimes shows its shoreline, from far away",
    "video": "https://beachcam.meo.pt/livecams/sagres/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   },
   {
    "place": "Mareta",
@@ -186,7 +199,8 @@
    "refresh": 10,
    "shows": "Most of the bay from the hillside, partly behind palms",
    "video": "https://www.sagresholidays.com/pt/webcam",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "tonel": [
@@ -200,7 +214,8 @@
    "refresh": 10,
    "shows": "Tonel has no camera. This one turns by itself: the cape, the cliffs of Beliche, sometimes Mareta",
    "video": "https://beachcam.meo.pt/livecams/sagres/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   },
   {
    "place": "Mareta",
@@ -212,7 +227,8 @@
    "refresh": 10,
    "shows": "Most of the bay from the hillside, partly behind palms",
    "video": "https://www.sagresholidays.com/pt/webcam",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "mareta": [
@@ -226,7 +242,8 @@
    "refresh": 10,
    "shows": "Most of the bay from the hillside, partly behind palms",
    "video": "https://www.sagresholidays.com/pt/webcam",
-   "nearby": false
+   "nearby": false,
+   "embed": false
   },
   {
    "place": "Sagres headland",
@@ -238,7 +255,8 @@
    "refresh": 10,
    "shows": "Turns by itself: the cape, the cliffs of Beliche, sometimes Mareta",
    "video": "https://beachcam.meo.pt/livecams/sagres/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "martinhal": [
@@ -252,7 +270,8 @@
    "refresh": 10,
    "shows": "From the resort towards the headland, palms in front",
    "video": null,
-   "nearby": false
+   "nearby": false,
+   "embed": false
   }
  ],
  "barranco": [
@@ -266,7 +285,8 @@
    "refresh": 10,
    "shows": "From the resort towards the headland, palms in front",
    "video": null,
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "ingrina": [
@@ -280,7 +300,8 @@
    "refresh": 10,
    "shows": "From the resort towards the headland, palms in front",
    "video": null,
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "zavial-point": [
@@ -294,7 +315,8 @@
    "refresh": 10,
    "shows": "From the resort towards the headland, palms in front",
    "video": null,
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "zavial-beach": [
@@ -308,7 +330,8 @@
    "refresh": 10,
    "shows": "From the resort towards the headland, palms in front",
    "video": null,
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "salema": [
@@ -322,7 +345,8 @@
    "refresh": 10,
    "shows": "Beach and open sea to the south",
    "video": "https://beachcam.meo.pt/livecams/praia-da-luz/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "cabanas-velhas": [
@@ -336,7 +360,8 @@
    "refresh": 10,
    "shows": "Beach and open sea to the south",
    "video": "https://beachcam.meo.pt/livecams/praia-da-luz/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "burgau": [
@@ -350,7 +375,8 @@
    "refresh": 10,
    "shows": "Beach and open sea to the south",
    "video": "https://beachcam.meo.pt/livecams/praia-da-luz/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "luz-beach": [
@@ -364,7 +390,8 @@
    "refresh": 10,
    "shows": "Beach and open sea to the south",
    "video": "https://beachcam.meo.pt/livecams/praia-da-luz/",
-   "nearby": false
+   "nearby": false,
+   "embed": false
   }
  ],
  "porto-de-mos": [
@@ -378,7 +405,8 @@
    "refresh": 10,
    "shows": "Beach and open sea to the south",
    "video": "https://www.skylinewebcams.com/en/webcam/portugal/algarve/lagos/lagos-portugal.html",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "meia-praia": [
@@ -392,7 +420,8 @@
    "refresh": 10,
    "shows": "Turns: the west end by the harbour wall, with Lagos behind it. Not the long beach to the east",
    "video": "https://beachcam.meo.pt/livecams/meia-praia/",
-   "nearby": false
+   "nearby": false,
+   "embed": false
   }
  ],
  "vau": [
@@ -406,7 +435,8 @@
    "refresh": 10,
    "shows": "The whole beach from above",
    "video": "https://beachcam.meo.pt/livecams/praia-da-rocha/",
-   "nearby": true
+   "nearby": true,
+   "embed": false
   }
  ],
  "praia-da-rocha": [
@@ -420,7 +450,8 @@
    "refresh": 0,
    "shows": "From the sports centre on the beach",
    "video": null,
-   "nearby": false
+   "nearby": false,
+   "embed": true
   },
   {
    "place": "Praia da Rocha",
@@ -432,7 +463,8 @@
    "refresh": 10,
    "shows": "The whole beach from above",
    "video": "https://beachcam.meo.pt/livecams/praia-da-rocha/",
-   "nearby": false
+   "nearby": false,
+   "embed": false
   }
  ]
 }
