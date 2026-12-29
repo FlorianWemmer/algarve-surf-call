@@ -21,6 +21,7 @@
 <header id="top">
  <a class="brand" href="#/">Sagres surf call</a>
  <a class="back" id="back" href="#/" hidden></a>
+ <button id="find" aria-label="Find a beach" aria-keyshortcuts="/" aria-haspopup="dialog" hidden></button>
  <button id="share" aria-label="Share" hidden></button>
  <a id="mate" href="#/who?add" aria-label="Add a friend" hidden></a>
  <a id="profile" href="#/who" hidden></a>
@@ -43,6 +44,10 @@
  <section id="log" hidden></section>
 </main>
 <footer id="foot"></footer>
+<dialog id="finder" aria-label="Find a beach">
+ <div class="ask"><label id="findIcon" for="findText"></label><input id="findText" type="text" inputmode="search" enterkeyhint="go" placeholder="Find a beach" aria-label="Find a beach" role="combobox" aria-expanded="true" aria-controls="found" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button id="findClose" type="button" aria-label="Close"></button></div>
+ <ul id="found" role="listbox" aria-label="Beaches"></ul>
+</dialog>
 <p id="said" class="sr" role="status"></p>
 
 <section id="scene" aria-label="Coast and waves in 3D" hidden>
@@ -50,7 +55,7 @@
  <div id="markers" aria-label="Beaches"><div id="towns" aria-hidden="true"></div><button type="button" id="pick" hidden></button></div>
  <p id="status" role="status">Loading the coast…</p>
  <div id="sceneTop"><div id="placeLabel"></div></div>
- <div id="sceneNav"><button id="toCoast" hidden></button><button id="closeScene" aria-label="Close the 3D view"></button></div>
+ <div id="sceneNav"><button id="toCoast" hidden></button><button id="findMap" aria-label="Find a beach" aria-haspopup="dialog"></button><button id="closeScene" aria-label="Close the 3D view"></button></div>
  <div id="readout">
   <div id="controls">
    <a id="mapCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>

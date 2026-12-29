@@ -54,7 +54,7 @@ function agree1(D, F, day, id, who, level, win, row, v, tag) {
   if (at) { const card = (F.at(day, at[2] ? D.hours.indexOf(+at[2]) : n, id, who).current || {}).value || ""; differ("current", !card.toLowerCase().startsWith(at[1].toLowerCase()) && !has(/current is too strong/), card); }
   if (f.shape) differ("close-outs", has(/some waves (that )?break all/) && f.shape.value !== "Some waves" || has(/(most|lot of) waves (that )?break all/) && f.shape.value !== "Most waves", f.shape.value);
   const same = (key, word) => { if ((words[key] ||= word) !== word) fail("two words for one number", tag, `${key}: ${words[key]} / ${word}`); };
-  if (f.crowd && /about/.test(f.crowd.value)) same("crowd" + f.crowd.value.match(/\d+/)[0], f.crowd.value.split(",")[0]);
+  if (f.crowd && /\d/.test(f.crowd.value + f.crowd.note.replace(/\d\d:\d\d/, ""))) fail("crowd: words only, no numbers", tag, `${f.crowd.value}: ${f.crowd.note}`);
   const board = JSON.stringify([level, (who || {}).board]), word = size.match(/(small|big) for (you|a beginner)|good size|tiny|Could be|biggest/i);
   if (!f.stop && word && !/this beach/.test(size)) same(`${board} ${f.size.value}`, word[0].replace(/Could be|biggest/, "good size").toLowerCase());
 }

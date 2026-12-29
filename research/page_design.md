@@ -76,3 +76,6 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 ## Addresses
 
 `#/` forecast, `#/who` profile, `#/arrifana?d=2026-12-30&h=10` a beach on a day at an hour, with friends also `&p=1` through the eyes of the second of them, `#/log` what was seen and how good the forecast was.
+- **Crowd in words only** (Florian, 29 Dec 2026): Quiet (up to 5 surfers), Moderate (up to 15), Busy, Crowded (from 40). No number of people anywhere on the page, not in the notes and not in what was seen. `engine/facts_check.js` fails if one comes back.
+- **Find a beach** (Florian, 29 Dec 2026): one button at the top of every page and on the map, or the key `/`. Accents, "Praia da", one wrong letter and the name of the next town do not matter. Behind each beach stands its score of the chosen day, or whom it suits.
+- **List of beaches:** every column is as wide as its longest word and all distances between them are equal. The unit stands behind the number, not in the head.

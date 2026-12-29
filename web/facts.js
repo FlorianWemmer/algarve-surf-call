@@ -23,7 +23,7 @@
 //   sets       average wait. Single waits run from a fifth to twice of it, so the calm can fool people: before() says so
 //   shape      the chance that the whole beach closes out, our weakest forecast: words only, never numbers
 //   current    never measured here, good to a factor of 1.5: words only
-//   crowd      numbers only for beaches with real counts, a word for the others
+//   crowd      a word, never a number (Florian, 29 Dec 2026)
 //   tide, wind D.spots[].tide (spots.json) says which tide a beach likes and makes the wind exact. Without it: no tide judgement, wind estimated
 //   sets, current, crowd, paddle, waves: only for the first 7 days. After that null, because we don't know
 // Checked by  node engine/facts_check.js
@@ -209,7 +209,7 @@ function surfFacts(D) {
   }
 
   // One word per number at every beach. When a beach "feels full" is only our guess (research/crowds.md), so it can't decide the word
-  const CROWD = ["Quiet", "Some people", "Busy", "Crowded"], packed = c => { const n = five(c[0]); return n <= 5 ? 0 : n <= 15 ? 1 : n < 40 ? 2 : 3; };
+  const CROWD = ["Quiet", "Moderate", "Busy", "Crowded"], packed = c => { const n = five(c[0]); return n <= 5 ? 0 : n <= 15 ? 1 : n < 40 ? 2 : 3; };
 
   // ---------- the facts ----------
   const FACTS = {
@@ -291,12 +291,12 @@ function surfFacts(D) {
     crowd(q, day, id, n) {
       const c = day.crowd && day.crowd[id][n], seen = spots[id].watched, f = flow(day, id, n);
       if (!c) return null;
-      const known = spots[id].counted, k = packed(c), icon = "crowd-" + Math.min(3, k + 1), some = c[0] >= 3, number = known && some ? `about ${five(c[0])}` : "", word = CROWD[k];
+      const known = spots[id].counted, k = packed(c), most = packed([c[2]]), icon = "crowd-" + Math.min(3, k + 1);
       const today = seen && seen.people != null && seen.date === day.d && Math.abs(minutes(seen.time) - 60 * H[n]) <= 60;
       const alone = c[0] < 1.5 && f && f.force >= 2;
-      const note = today ? `${seen.people} surfers counted at ${seen.time} today` : alone ? "Perhaps nobody to help you: don't go in alone" : !known ? "Our guess: we have not counted here yet"
-        : some ? `On the whole beach. Could be ${five(c[1])} to ${five(c[2])}` : `On the whole beach. Could be up to ${five(Math.max(c[2], 2))}`;
-      return fact("crowd", icon, "Crowd", number ? `${word}, ${number}` : word, note, alone ? "care" : ["good", "ok", "care", "care"][k]);
+      const note = today ? `${CROWD[packed([seen.people])]} when we looked at ${seen.time} today` : alone ? "Perhaps nobody to help you: don't go in alone" : !known ? "Our guess: we have not counted here yet"
+        : most > k ? ["", "A few more people may come", "It can get busy", "It can get crowded"][most] : "Rarely fuller than that";
+      return fact("crowd", icon, "Crowd", CROWD[k], note, alone ? "care" : ["good", "ok", "care", "care"][k]);
     },
     paddle(q, day, id, n) {
       const r = day.h[id][n], x = day.session && day.session[id][n], f = flow(day, id, n), out = stop(q, day, id, n);
@@ -574,7 +574,7 @@ function surfFacts(D) {
 
   // kJ of one wave per metre of crest, two digits: the same sum as build.incoming_energy, for one swell.
   const energy = (metres, seconds) => +(1.025 * 9.81 ** 2 / (16 * Math.PI) * (metres * seconds) ** 2).toPrecision(2);
-  return {at, energy, row, verdict, danger, sizeWord: (spot, who, m) => sizeWord(person(who), spot, m), before, lower, level, board, stance, paddleFitness, ask, size, windWord, compass, range: (day, h, spot, who, score) => range(person(who), spot, day.h[spot][h][5], day.h[spot][h][0], score)};
+  return {at, energy, packed, row, verdict, danger, sizeWord: (spot, who, m) => sizeWord(person(who), spot, m), before, lower, level, board, stance, paddleFitness, ask, size, windWord, compass, range: (day, h, spot, who, score) => range(person(who), spot, day.h[spot][h][5], day.h[spot][h][0], score)};
 }
 // The whole vocabulary of web/icons.js. Only these names are used
 surfFacts.icons = ["wave", "sets", "left", "right", "both", "peel", "closeout", "power", "wind", "offshore", "onshore", "crossshore", "tide-up", "tide-down", "tide-high", "tide-low", "current", "crowd-1", "crowd-2", "crowd-3",
