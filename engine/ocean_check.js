@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,waveNumber,survey} =
+const {propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,waveNumber,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,waveNumber,survey})');
+  '\n;({propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,waveNumber,survey})');
 
 function shelf(depths,incident) {
   const heights=new Uint8Array(depths.length), rollers=heights.slice();
@@ -96,4 +96,23 @@ for(let i=1;i<shelfGrid.length;i++){
   assert.ok(b.x>a.x && b.x-a.x<50*k && b.y>a.y && b.z>0 && b.w>a.w);
 }
 near(shelfGrid[16].x-shelfGrid[15].x,shelfGrid[15].x-shelfGrid[14].x);
+// At a bank tilted 1 in 5, head-on crests and their group must recover
+// the same timing at the same world depth offshore, on either shoulder.
+const arc=Array.from({length:17},(_,i)=>(i-8)*4);
+Object.assign(sea,{k:{value:k},straighten:{value:220},bankSlope:{value:.2},
+                   halfWidth:{value:160},bay:{value:arc},incidence:{value:{y:1}}});
+for(const x of [-100,0,100]){
+  const atBank=shelfAt(sea,x,65);
+  near(atBank.phase,0);
+  near(atBank.delay,0);
+  let prev=0;
+  for(let d=66;d<900;d++){
+    const phase=(d-65)*k+shelfAt(sea,x,d).phase;
+    assert.ok(phase>prev);
+    prev=phase;
+  }
+  const distant=shelfAt(sea,x,865-.2*x);
+  near(distant.phase+800*k,shelfGrid[16].x);
+  near(distant.delay+800/sea.groupSpeed.value,shelfGrid[16].y);
+}
 console.log('Ocean checks passed');

@@ -39,6 +39,31 @@ function shelfProfile(spot,offset,width,arc,sea,period,second) {
   }
 }
 
+// The offshore wave travels on the shelf profile in unfolded(). Cache
+// the same cubic at each fixed encounter point for the life of this lineup.
+function shelfAt(sea,x,d) {
+  function fade(value,span) {
+    const u=Math.min(1,value/span);
+    return u*u*(3-2*u);
+  }
+  const r=d-65, f=fade(r,sea.straighten.value);
+  const u=(r+f*bendAt(sea.bay.value,sea.halfWidth.value,x))/50;
+  const j=Math.min(15,Math.floor(u)), t=Math.min(1,u-j), shelf=sea.shelf.value;
+  function path(key,initial) {
+    const a=shelf[j][key], b=shelf[j+1][key];
+    const m=j ? .5*(b-shelf[j-1][key]) : initial;
+    const n=j===15 ? b-a : .5*(shelf[j+2][key]-a);
+    return a+(b-a)*t*t*(3-2*t)+t*(1-t)*((1-t)*m-t*n)+(key==='z' ? 0 : Math.max(0,u-16)*(b-a));
+  }
+  const tilt=sea.bankSlope.value*x, span=Math.hypot(48,3*tilt);
+  const shift=(key,rate)=>{
+    const value=path(key,50*rate);
+    return sea.incidence.value.y*(value-rate*(r+tilt*fade(value,rate*span)));
+  };
+  return {phase:shift('x',sea.k.value), delay:shift('y',1/sea.groupSpeed.value),
+          shoal:path('z',0)};
+}
+
 // Dally, Dean & Dalrymple (1985), shallow-water energy flux H² sqrt(h).
 // Each column starts at the fitted bank, then marches shoreward in metres.
 // The four channels represent quarter, half, three-quarter and full sets.
@@ -124,7 +149,7 @@ uniform vec3 incidence;
 uniform vec4 shelf[17], crossing;
 uniform float bay[17];
 uniform sampler2D profileHeight,profileRoller;
-uniform float halfWidth;
+uniform float halfWidth, straighten, bankSlope;
 float contour(float x) {
   float j=clamp(8.+8.*x/halfWidth,0.,16.);
   int i=int(min(15.,j));
@@ -148,6 +173,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   float stepAngle=k*dot(abs(incidence.xy),cell);
   float x = base.x, d = -base.z;
   float bank = bankAt(x);
+  float bow=halfWidth>0. ? contour(x) : 0.;
   // Spread the overturning crest across a wider zone for long orbital excursions.
   float db = (d-bank)/max(1.,.21*excursion);
   // Outside the fitted section keep breaking at the last sampled offset.
@@ -155,7 +181,12 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   float phase = phaseAt(x,d,time);
   float delay=0., shoal=1., sidePhase=0., sideAmp=0., sidePass=0.;
   if(d>65.){
-    float u=(d-65.)/50.;
+    // Keep the surveyed bend in the break. Offshore, measure progress
+    // along the shelf in the original beach frame rather than translating
+    // the whole swell by the bend of the shore.
+    float r=d-65., f=min(1.,r/straighten);
+    float rateOff=1.+bow*6.*f*(1.-f)/straighten;
+    float u=(r+bow*f*f*(3.-2.*f))/50.;
     int j=int(min(15.,u));
     vec4 a0=shelf[j], b0=shelf[j+1];
     vec4 delta=b0-a0;
@@ -166,17 +197,29 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
     vec4 path=mix(a0,b0,t*t*(3.-2.*t))+t*(1.-t)*((1.-t)*m-t*n);
     path+=max(0.,u-16.)*vec4(delta.x,delta.y,0.,delta.w);
     vec4 rate=6.*t*(1.-t)*delta+(1.-t)*(1.-3.*t)*m+t*(3.*t-2.)*n;
-    phase+=incidence.y*(path.x-u*50.*k);
-    delay=incidence.y*(path.y-u*50./groupSpeed);
+    // The tangent used to cancel the bend at takeoff must also disappear.
+    // Fade it over at least three times the phase offset, keeping the
+    // offshore derivative positive even at the ends of steeply tilted bays.
+    float tilt=bankSlope*x, span=length(vec2(48.,3.*tilt));
+    vec3 initial=vec3(k,1./groupSpeed,shelf[0].w/36.);
+    vec3 q=clamp((path.xyw-shelf[0].xyw)/(initial*span),0.,1.);
+    vec3 ease=q*q*(3.-2.*q), slope=6.*q*(1.-q);
+    path.xyw-=initial*tilt*ease;
+    vec3 gradient=vec3(1.)-tilt*slope/span;
+    vec3 lateral=bankSlope*(ease-slope*q*(9.*tilt*tilt/(span*span)));
+    float bendSlope=halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
+    vec3 across=gradient*rate.xyw*(bendSlope*f*f*(3.-2.*f)/50.)-initial*lateral;
+    rate.xyw*=rateOff*gradient;
+    phase+=incidence.y*(path.x-r*k);
+    delay=incidence.y*(path.y-r/groupSpeed);
     shoal=path.z;
     if(crossing.z>0.){
       sideAmp=sqrt(crossing.z)*smoothstep(0.,1.5,u);
       sidePhase=x*crossing.x+path.w*crossing.w+crossing.y*(time-2.);
-      float sideStep=abs(crossing.x)*cell.x+abs(crossing.w)*rate.w/50.*cell.y;
+      float sideStep=abs(crossing.x+crossing.w*across.z)*cell.x+abs(crossing.w)*rate.w/50.*cell.y;
       sidePass=1.-smoothstep(1.2,3.14,sideStep);
     }
-    // Depth changes the cross-shore phase gradient only.
-    stepAngle=k*abs(incidence.x)*cell.x+abs(incidence.y)*rate.x/50.*cell.y;
+    stepAngle=abs(k*incidence.x+incidence.y*across.x)*cell.x+abs(incidence.y)*rate.x/50.*cell.y;
   }
   // Group velocity carries the set envelope. Start with a representative
   // three-wave set. The time is illustrative, never a real arrival time.
@@ -227,7 +270,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),inside,group);
   // The grid, board and spray all use the same shore-relative coordinates.
   // Keep the denser grid rows centred on the surveyed depth contour.
-  if (halfWidth>0.) z -= contour(x);
+  z-=bow;
   return vec3(x,y,z);
 }
 // At a fixed cross-shore section solve phase = m, then sample the
@@ -1672,12 +1715,13 @@ function makeRider(T,scene,sea) {
     // Time the dive where the board will meet the crest after paddling.
     const x=base.x-1.3*Math.sin(seaYaw), d=-base.z+1.3*Math.cos(seaYaw);
     const along=direction.x*x+direction.y*(d-29);
-    const phase=sea.k.value*along+omega*(clock-2)+offset(x,d);
+    const shelf=d>65 ? (base.shelf??=shelfAt(sea,x,d)) : null;
+    const phase=sea.k.value*along+omega*(clock-2)+offset(x,d)+(shelf?.phase??0);
     const peak=tau*Math.round(phase/tau);
     const elapsed=(phase-peak)/omega;
-    const {height,breaking,dives}=sectionAt(x,d,clock-elapsed,peak);
+    const {height,breaking,dives}=sectionAt(x,d,clock-elapsed+(shelf?.delay??0),peak);
     const dt=elapsed/Math.min(1,tau/omega/6);
-    const active=dives ? 1 : .65*smooth(height,.6,1.4)*smooth(Math.cos(.67*peak+seed),.12,.85);
+    const active=dives ? 1 : .65*smooth(height*(shelf?.shoal??1),.6,1.4)*smooth(Math.cos(.67*peak+seed),.12,.85);
     const prone=active*smooth(dt,-2.9,-1.85)*(1-smooth(dt,1.55,2.9));
     const {grip,press,kick,duck}=divePose(dives ? dt : Infinity);
     const span=Math.min(6,.49*tau/omega);
@@ -2274,7 +2318,7 @@ function oceanScene(T, canvas) {
   const localTint=new T.Vector3(1,1,1);
   const edgeProfile=profileTexture(1);
   const uniforms = {edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
-                    halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
+                    halfWidth:{value:0},straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},k:{value:0}};
   uniforms.shelf={value:Array.from({length:17},()=>new T.Vector4())};
@@ -2884,7 +2928,10 @@ function oceanScene(T, canvas) {
     // Positive bearings arrive from the right. Remove the contour slope at
     // the centre so the bay bend does not rotate the model heading twice.
     const theta = degrees*Math.PI/180, normal = Math.cos(theta), arc = uniforms.bay.value;
+    // Limit the change of offshore distance to half a metre per metre.
+    uniforms.straighten.value=width ? Math.max(220,3.75*Math.max(...arc),-3.75*Math.min(...arc)) : 220;
     const tangent = width ? (arc[9]-arc[7])*4/width : 0;
+    uniforms.bankSlope.value=tangent;
     uniforms.incidence.value.set(Math.sin(theta)+normal*tangent,normal,.2+.8*clamp(spread/15,0,1));
     const offset = crossing?.offset ?? offshoreDistance(spot,uniforms.tide.value,h[0]);
     if (!fresh && !changed && spot.id!=='tonel') {
