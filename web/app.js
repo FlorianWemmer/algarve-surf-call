@@ -763,7 +763,7 @@ function drawList() {
   // Beaches with a danger stand last, under one heading that names it.
   const safe = list.filter(r => !r.risk), risk = list.filter(r => r.risk), kinds = new Set(risk.map(r => F.row(d, r.spot, profile, r).current?.tone === 'danger' ? 'current' : 'wind'));
   const danger = kinds.size > 1 ? 'Dangerous current or wind' : kinds.has('wind') ? 'Wind out to sea' : 'Dangerous current';
-  const heads = `<div class="row heads" aria-hidden="true"><span class="who">${tiles ? all.map(face).join('') : ''}</span><span class="size">Waves, m</span><span class="wind">Wind</span><span class="crowd">${many && !tiles ? 'Suits' : d.crowd ? 'Crowd' : ''}</span><span class="hrs">${d.light.map(h => `<i>${nowOr(h)}</i>`).join('')}</span></div>`;
+  const heads = `<div class="row heads" aria-hidden="true"><span class="who">${tiles ? all.map(face).join('') : ''}</span><span class="size">Waves</span><span class="wind">Wind</span><span class="crowd">${many && !tiles ? 'Suits' : d.crowd ? 'Crowd' : ''}</span><span class="hrs">${d.light.map(h => `<i>${nowOr(h)}</i>`).join('')}</span></div>`;
   const name = (r, news) => `<li><a href="${address(r.spot)}"><span>${esc(spots[r.spot].name)}</span>${news ? `<small${/^(Dangerous current|Wind out|Official)/.test(news) ? ' class="flag"' : ''}>${units(say(news))}</small>` : ''}</a></li>`;
   const groups = () => {
     const sorted = REASONS.map(() => []);
