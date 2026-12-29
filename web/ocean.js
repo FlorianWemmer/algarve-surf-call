@@ -139,7 +139,7 @@ function nextSetTime(clock,period,interval,plan) {
 
 // The first main wave stands up as its crest passes the centre and peels
 // across the picture this much later. A still view opens in between.
-const peelTime=1.2;
+const peelTime=3.2;
 function breakTime(clock,period,interval,plan) {
   return nextSetTime(clock,period,interval,plan)+setApproach+2+peelTime;
 }
@@ -1099,7 +1099,7 @@ vec3 frothColour(vec3 n,vec3 place,float open){
 const airborneVertex=`
 uniform float pixelHeight;
 varying vec2 way,cut;
-varying float opacity,veil;
+varying float opacity,veil,grown;
 varying vec3 place;
 void emit(vec3 p,vec3 speed,float size,float amount){
   vec4 eye=viewMatrix*vec4(p,1.);
@@ -1110,6 +1110,7 @@ void emit(vec3 p,vec3 speed,float size,float amount){
   way=s/(1.2+length(s))*(1.-veil);
   opacity=amount*min(1.,px*.7)*smoothstep(1.,2.5,-eye.z);
   place=p;
+  grown=smoothstep(14.,44.,px);
   gl_PointSize=clamp(px,1.5,veil>.5 ? 160. : 64.);
   gl_Position=projectionMatrix*eye;
 }`;
@@ -1117,7 +1118,7 @@ const airborneFragment=`
 uniform sampler2D foamTile;
 uniform float directSun;
 varying vec2 way,cut;
-varying float opacity,veil;
+varying float opacity,veil,grown;
 varying vec3 place;
 void main(){
   vec2 p=2.*gl_PointCoord-1.;
@@ -1126,7 +1127,10 @@ void main(){
   vec2 a=(way+vec2(1.e-4,0.))/(l+1.e-4);
   vec2 q=vec2(dot(p,a),dot(p,vec2(-a.y,a.x))/mix(1.,.24,l));
   vec3 f=texture2D(foamTile,cut+p*.07).rgb;
-  float streak=(1.-smoothstep(.10,1.,length(q)))*smoothstep(.34,.70,.55*f.b+.5*f.r);
+  // A small sprite is one drop drawn out by its flight. Only a large one has
+  // room for a cluster of them.
+  float one=1.-smoothstep(0.,1.,length(q)), many=smoothstep(.34,.70,.55*f.b+.5*f.r);
+  float streak=one*one*mix(1.7,2.2*many,grown);
   float mist=(1.-r*r)*(1.-r*r)*(.25+1.1*f.b);
   vec3 c=vec3(.70,.77,.82)*sceneTint[6]+directSun*sceneTint[5]*vec3(.33,.29,.24);
   gl_FragColor=vec4(air(c,place,1.),min(1.,opacity*mix(streak,mist,veil)));
@@ -1324,7 +1328,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         vec3 p=onRoller(x,line,down,strength,H);
         if(strength<.1) return;
         float tall=min(2.8,H), fresh=exp(-max(0.,sinceThrow(x,line)-.35)/1.5);
-        float heap=h.z*h.z*(.30+.75*fresh)*(1.-.75*smoothstep(.15,.7,h.y));
+        float heap=h.z*h.z*(.07+.98*fresh)*(1.-.75*smoothstep(.15,.7,h.y));
         p.y+=tall*(.08+heap*(.55+1.8*u*(1.-u)));
         p.x+=.5*(h.x-.5)*u;
         p.xz+=.10*windVelocity*u*heap;
@@ -1332,7 +1336,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         float size=tall*(.07+.17*h.x*h.x*h.x+.07*u+.11*heap);
         float across=pixelHeight*projectionMatrix[1][1]*size/max(.2,-eye.z);
         if(eye.z>-1.2 || across<1.) return;
-        opacity=strength*smoothstep(0.,.18,u)*(1.-smoothstep(.62,1.,u))*mix(.42,.80,smoothstep(.02,.26,heap))*(1.-.5*smoothstep(.45,1.1,heap));
+        opacity=strength*smoothstep(0.,.18,u)*(1.-smoothstep(.62,1.,u))*mix(.42,.80,smoothstep(.02,.26,heap))*(1.-.5*smoothstep(.45,1.1,heap))*mix(1.,.35+.65*fresh,smoothstep(.05,.3,heap));
         thin=smoothstep(.10,.62,heap);
         open=.38+.62*fract(h.x*7.3+h.z);
         cut=h.xy*7.+vec2(0.,.06*turn);
@@ -1352,6 +1356,9 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         if(r>1.) discard;
         vec2 q=mat2(cos(spin),sin(spin),-sin(spin),cos(spin))*p;
         vec3 a=texture2D(foamTile,cut+q*.05).rgb, b=texture2D(foamTile,cut*1.7+q*.15).rgb;
+        // Bend the round sprite into a wisp of its own shape.
+        vec2 bent=vec2(q.x*1.05,q.y*(1.35+.9*thin)+.55*(a.b-.55)+.5*q.x*q.x-.2);
+        r=max(r*r,length(bent));
         // Dense in the middle, torn into drops toward the edge.
         float body=1.-smoothstep(.05,.92,r+1.15*(.62-a.b)+.35*(.5-b.r));
         float drops=smoothstep(.42,.80,.55*b.g+.5*b.r)*(1.-r*r);
@@ -1480,7 +1487,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       vec3 v=vec3(beam.x*side*wide+dir.x*speed*.25,up,beam.y*side*wide+dir.y*speed*.25);
       p+=age*vec3(v.x,up-4.905*age,v.z);
       v.y=up-9.81*age;
-      emit(p,v,.03+.11*g.x*g.x*g.x,.85*w.w*smoothstep(0.,.04,age)*(1.-smoothstep(.55,1.,age/span)));
+      emit(p,v,.022+.085*g.x*g.x*g.x,.80*w.w*smoothstep(0.,.04,age)*(1.-smoothstep(.55,1.,age/span)));
     }`);
   for (const part of group.children) {
     part.renderOrder=part.material.transparent ? 1 : .6;
@@ -2086,7 +2093,7 @@ void main(){
   float tiltAway=dot(perturb,v.xz/max(1.e-3,length(v.xz)))*(1.-unresolved);
   float fresnel=.021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.*exp(-2.69*sigma))
     /(1.+22.7*sigma*sqrt(sigma));
-  fresnel=mix(fresnel,max(fresnel,.50),smoothstep(45.,320.,r)*(1.-smoothstep(.04,.22,v.y)));
+  fresnel=mix(fresnel,max(fresnel,mix(.54,.70,sceneTint[7].y)),smoothstep(35.,260.,r)*(1.-smoothstep(.04,.24,v.y)));
   float glow = smoothstep(-.14,.62,world.y/max(.1,face))*smoothstep(.05,.5,face);
   glow = mix(.24,glow,resolved*(1.-.46*offshore));
   // Clear green Atlantic water: dark from above, brighter where the light
@@ -2166,6 +2173,8 @@ void main(){
   // Rough water shows its nearer slopes, which mirror a higher sky.
   // With a low sun they mirror the bright band above the horizon.
   vec3 lifted=normalize(ray+vec3(0.,mix(1.25,.45,max(sceneTint[7].y,smoothstep(40.,160.,r)))*sqrt(variance)*(1.-abs(v.y)),0.));
+  lifted.y*=mix(1.,.5,max(sceneTint[7].y,smoothstep(40.,200.,r)));
+  lifted=normalize(lifted);
   vec3 bounce=mix(body,sky(lifted,0.),above);
   if (shoreWeight>0.) {
     // Start from a far shore, probing a mapped stack first when
@@ -2223,6 +2232,8 @@ void main(){
   float diffuseShade=directSun*shade*clamp(sunDir.y/.20,0.,1.);
   // Backlit faces already mask transmitted sunlight. Preserve the diffuse fill.
   vec3 fillLight=sceneTint[6], sunLight=sceneTint[5];
+  // A low sun hardly enters the water. What is left comes from the sky.
+  body*=mix(1.,.76,sceneTint[7].y);
   vec3 c = mix(body*fillLight*(1.-.51*diffuseShade*sunFacing),bounce,fresnel);
 #ifndef JET
   c=mix(c,vec3(.022,.17,.165)*fillLight,.15*(1.-smoothstep(-.1,.45,swellNormal.y)));
@@ -2335,7 +2346,7 @@ void main(){
       float churn=.46*smoothstep(.62,1.15,aft)*(1.-smoothstep(0.,.28+max(0.,aft)*.11,side));
       // The track is torn bubbles, drawn out along the way the board went.
       vec2 track=vec2(dot(delta,vec2(axis.y,-axis.x)),aft-.8*clock);
-      vec4 torn=foamAt(track*vec2(3.1,1.2),clamp(1.05*wet*trail*max(rail,churn),0.,1.),1.6*pixel);
+      vec4 torn=foamAt(track*vec2(3.1,1.2),clamp(.80*wet*trail*max(rail,1.2*churn),0.,.86),1.6*pixel);
       c=mix(c,bubblesRGB*(.80+.2*torn.z),torn.x);
     }
   }
@@ -3976,7 +3987,7 @@ function handShape(T,cell) {
 // A bare left or right foot flat on the deck: ankle over the origin, toes
 // along +z, big toe on +x, sole at y = -41.
 function footField(x,y,z) {
-  let d=digit(x,y,z,0,70,-2,0,4,-6,37,35);
+  let d=digit(x,y,z,0,48,-3,0,4,-6,31,33);
   d=softMin(d,ellipsoid(x,y+14,z+34,29,27,30),18);
   d=softMin(d,digit(x,y,z,1,-4,8,8,-24,98,30,17),18);
   d=softMin(d,digit(x,y,z,-10,-18,0,-20,-29,92,22,14),14);
@@ -3984,7 +3995,7 @@ function footField(x,y,z) {
   d=softMin(d,ellipsoid(x+14,y+29,z-103,24,12,24),12);
   // Ankle bones and the tendon to the heel.
   d=softMin(d,ellipsoid(Math.abs(x)-31,y-6,z+6,8,12,11),9);
-  d=softMin(d,digit(x,y,z,0,60,-34,0,-8,-50,11,14),14);
+  d=softMin(d,digit(x,y,z,0,44,-28,0,-8,-49,10,14),14);
   let toes=digit(x,y,z,29,-28,122,27,-31,160,12.5,11);
   for (const [a,b,h,r] of [[11,9,161,8.6],[-4,-7,153,8.1],[-18,-22,142,7.6],[-31,-35,128,7.2]])
     toes=Math.min(toes,digit(x,y,z,a,-28,112,b,-32,h,r+.8,r));
@@ -4150,16 +4161,16 @@ function makeRider(T,scene,sea,camera,contact,volume) {
         float board=step(.95,gloss), skin=1.-step(.2,gloss), near=1.-smoothstep(14.,42.,range);
         // Neoprene creases across each limb and beads with water. The hull
         // stays smooth apart from its stringer and a worn coat of wax.
-        vec3 folds=texture2D(foamTile,onBody.xy*vec2(1.1,2.9)+onBody.zz*vec2(.7,2.1)).rgb;
+        vec3 folds=texture2D(foamTile,onBody.xy*vec2(.9,1.5)+onBody.zz*vec2(1.2,.5)).rgb;
         float cloth=(1.-board)*(1.-skin);
         vec3 px=dFdx(toEye), py=dFdy(toEye), g=cross(px,py);
         float area=max(1.e-9,length(g));
         g/=area;
-        float crease=(.007*cloth+.002*skin)*near*folds.b;
+        float crease=(.0055*cloth+.002*skin)*near*folds.b;
         vec3 slope=(dFdx(crease)*cross(py,g)+dFdy(crease)*cross(g,px))/area;
         // toEye runs against the surface position, which turns the sign.
         n=normalize(n+clamp(slope,-.9,.9)*sign(dot(g,n)));
-        paint*=mix(1.,.78+.42*folds.b,cloth);
+        paint*=mix(1.,.84+.30*folds.b,cloth);
         if(board>.5){
           float top=smoothstep(.25,.7,n.y);
           paint=mix(paint,paint*vec3(.55,.42,.30),top*(1.-smoothstep(.0015,.004,abs(onBody.x))));
@@ -4180,10 +4191,10 @@ function makeRider(T,scene,sea,camera,contact,volume) {
         // Light enters skin and reddens where it turns away from the sun.
         c+=skin*paint*vec3(.16,.045,.02)*directSun*smoothstep(-.35,.1,cosine)*(1.-smoothstep(.1,.5,cosine));
         float edge=pow(1.-clamp(dot(n,v),0.,1.),4.);
-        float glint=pow(max(0.,dot(reflect(-v,n),sunDir)),mix(10.,86.,gloss));
-        c+=sceneTint[6]*vec3(.65,.83,1.)*gloss*(.045*sky*sky+.24*edge)*hollow;
-        float wetness=max(cloth*near*smoothstep(.58,.86,folds.g),max(.9*moist,.35*skin*near*smoothstep(.5,.8,folds.g)));
-        c+=sceneTint[5]*vec3(1.,.94,.81)*lit*((.08+.64*gloss)*glint+.55*wetness*pow(max(0.,dot(reflect(-v,n),sunDir)),12.));
+        float glint=pow(max(0.,dot(reflect(-v,n),sunDir)),mix(10.,86.,gloss*gloss));
+        c+=sceneTint[6]*vec3(.65,.83,1.)*gloss*(.055*sky*sky+.30*edge)*hollow;
+        float wetness=max(.22*cloth*near*smoothstep(.40,.90,folds.b),max(.9*moist,.35*skin*near*smoothstep(.5,.8,folds.g)));
+        c+=sceneTint[5]*vec3(1.,.94,.81)*lit*((.08+.64*gloss*mix(1.,.34,cloth))*glint+.55*wetness*pow(max(0.,dot(reflect(-v,n),sunDir)),12.));
         if(cameraPosition.y<0.) {
           // Keep red and the luminance-weighted green/blue average. Store
           // mirror depth d/(d+32 m) in blue so it filters with coverage.
@@ -4213,11 +4224,46 @@ function makeRider(T,scene,sea,camera,contact,volume) {
     return mesh;
   }
   const rounded = batch(new T.SphereGeometry(1,16,11),4*9+2*32+7*(maxWaiting-5));
-  // Shared tapered section, from wrist to upper arm or ankle to calf.
-  const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
-  const limbCurve=new T.SplineCurve(profile.map(([x,y])=>new T.Vector2(x,y))).getPoints(18);
-  for (const q of limbCurve) q.x=Math.max(0,q.x);
-  const muscle = batch(new T.LatheGeometry(limbCurve,16),8*(maxWaiting+1));
+  // Limbs as stations from the upper joint to the lower one: position,
+  // radius and how far the muscle leans to the front, in metres for a limb
+  // of the given length. Neighbours share the radius of their joint, so a
+  // bent knee closes without a step.
+  const anatomy={
+    thigh:[.431,[0,.090,-.004],[.14,.093,.002],[.32,.089,.010],[.52,.079,.010],[.72,.067,.005],[.88,.060,.002],[1,.058,0]],
+    calf:[.379,[0,.058,0],[.10,.056,-.002],[.24,.060,-.010],[.38,.059,-.013],[.56,.050,-.009],[.76,.041,-.003],[1,.037,0]],
+    upper:[.33,[0,.050,-.002],[.16,.056,0],[.34,.052,.003],[.55,.050,.006],[.78,.044,.003],[1,.041,0]],
+    fore:[.33,[0,.041,0],[.13,.045,.002],[.28,.044,.003],[.52,.037,.001],[.78,.030,0],[1,.0285,0]]};
+  function limbShape(name,low=false) {
+    const [length,...rings]=anatomy[name], [first,last]=[rings[0],rings.at(-1)];
+    // Round caps lie inside the neighbouring limb.
+    const path=low ? rings.filter((_,i)=>i%2===0 || i===rings.length-1) : rings.flatMap((q,i)=>{
+      const next=rings[i+1];
+      return next ? [q,q.map((v,k)=>{
+        // Fair the stations through their halfway points.
+        const a=(rings[i-1]??q)[k], d=(rings[i+2]??next)[k];
+        return k ? (9*(v+next[k])-a-d)/16 : .5*(v+next[k]);
+      })] : [q];
+    });
+    const round=()=>low ? [.6] : [.25,.55,.85];
+    const top=round().map(a=>[first[0]-first[1]*Math.sin(a*Math.PI/2)/length,first[1]*Math.cos(a*Math.PI/2),first[2]]).reverse();
+    const foot=round().map(a=>[last[0]+last[1]*Math.sin(a*Math.PI/2)/length,last[1]*Math.cos(a*Math.PI/2),last[2]]);
+    const all=[[first[0]-first[1]/length,.0005,first[2]],...top,...path,...foot,[last[0]+last[1]/length,.0005,last[2]]];
+    const n=low ? 6 : 18, xyz=[], faces=[];
+    all.forEach(([t,w,lean],i)=>{
+      for (let j=0;j<n;j++) {
+        const a=2*Math.PI*j/n, k=i*n+j, next=i*n+(j+1)%n;
+        xyz.push(w*Math.sin(a),1-2*t,lean+w*Math.cos(a));
+        if (i) faces.push(k-n,k,next-n,k,next,next-n);
+      }
+    });
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+    g.setAttribute('color',new T.Float32BufferAttribute(new Array(xyz.length).fill(1),3));
+    g.setIndex(faces);
+    g.computeVertexNormals();
+    return g;
+  }
+  const bones=Object.fromEntries(Object.keys(anatomy).map(name=>[name,batch(limbShape(name),2*(maxWaiting+1))]));
   // Close to the camera a few surfers get finely meshed skin. Everybody
   // else shares a light version of the same shapes, so nothing changes
   // outline when somebody drifts across the limit.
@@ -4236,18 +4282,22 @@ function makeRider(T,scene,sea,camera,contact,volume) {
   // One suit from seat to collar. Height follows the spine, half-width
   // and depth are in metres. The dark hem closes around the leg sockets.
   function torsoShape(low=false) {
-    const rings=[[-.27,.001,.001,.075],[-.22,.105,.078,.075],
-      [-.08,.154,.116,.08],[.05,.16,.117,.08],[.15,.153,.111,.09],
-      [.17,.152,.112,.88],[.31,.141,.105,.85],[.52,.157,.107,.92],
-      [.68,.181,.115,1],[.79,.206,.113,.98],[.86,.223,.097,1],
-      [.91,.213,.085,.93],[.955,.164,.075,.94],[1,.076,.061,.86],[1.03,.001,.001,.72]];
+    // Height, half-width, half-depth and how far the middle lies in front.
+    const knots=[[-.25,.001,.001,-.012],[-.21,.094,.074,-.014],[-.12,.148,.112,-.016],[-.01,.162,.118,-.014],
+      [.12,.154,.106,-.006],[.27,.141,.097,.002],[.42,.142,.099,.006],[.57,.157,.108,.008],[.70,.174,.113,.006],
+      [.79,.194,.108,0],[.87,.200,.093,-.006],[.925,.172,.079,-.011],[.975,.108,.067,-.010],[1.005,.066,.054,-.004],[1.03,.001,.001,0]];
+    const curve=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
+    const rings=low ? knots.filter((_,i)=>i%2===0 || i===knots.length-1) : knots.flatMap((q,i)=>i===knots.length-1 ? [q] :
+      [0,1/3,2/3].map(t=>q.map((v,k)=>Math.max(k%3===0 ? -1 : .001,curve((knots[i-1]??q)[k],v,knots[i+1][k],(knots[i+2]??knots[i+1])[k],t)))));
     const n=low ? 6 : 24, xyz=[], rgb=[], faces=[];
-    for (let i=0;i<rings.length;i+=low ? 2 : 1) {
-      const [y,w,d,tint]=rings[i], row=xyz.length/3;
+    for (let i=0;i<rings.length;i++) {
+      const [y,w,d,ahead]=rings[i], row=xyz.length/3;
       for (let j=0;j<n;j++) {
         const a=2*Math.PI*j/n, c=Math.cos(a);
-        xyz.push(w*Math.sin(a),y,d*c);
-        const shade=(tint<.5 ? .9 : tint)*(.76+.24*Math.abs(c));
+        // Flat across the chest and shoulder blades, with a groove for the spine.
+        const groove=c<0 ? .010*Math.exp(-(((a-Math.PI)/.16)**2))*Math.min(1,w/.1) : 0;
+        xyz.push(w*Math.sign(Math.sin(a))*Math.abs(Math.sin(a))**.86,y,ahead+d*Math.sign(c)*Math.abs(c)**.92+groove);
+        const shade=.80+.20*Math.abs(c);
         rgb.push(shade,shade,shade);
         if(row){
           const k=row+j, next=row+(j+1)%n;
@@ -4266,9 +4316,9 @@ function makeRider(T,scene,sea,camera,contact,volume) {
   const skinned=[heads,hands,feet].flatMap(mesh=>[mesh,mesh.near]);
   // Reflections and shadows resolve only a few pixels across each limb.
   // Share the animated pose, switching only the tessellation.
-  const limbs=[rounded,muscle,torsos,...skinned], full=limbs.map(mesh=>mesh.geometry);
+  const limbs=[rounded,...Object.values(bones),torsos,...skinned], full=limbs.map(mesh=>mesh.geometry);
   const coarse=[new T.SphereGeometry(1,6,4),
-    new T.LatheGeometry([0,2,4,6,7].map(i=>new T.Vector2(...profile[i])),6),torsoShape(true),...skinned.map(mesh=>mesh.least)];
+    ...Object.keys(bones).map(name=>limbShape(name,true)),torsoShape(true),...skinned.map(mesh=>mesh.least)];
   for (let i=0;i<limbs.length;i++) for (const name of ['stance','duck'])
     coarse[i].setAttribute(name,full[i].attributes[name]);
   // The fine meshes take longest. Make them one by one while the page is
@@ -4404,10 +4454,15 @@ function makeRider(T,scene,sea,camera,contact,volume) {
     bone.quaternion.setFromUnitVectors(vertical,head.clone().sub(neck).normalize());
     part(neck.clone().lerp(head,.02),.066,.046,.066);
   }
-  function limb(a,b,r) {
+  const forwards=new T.Vector3(), sideways=new T.Vector3();
+  // front points the way the knee or the biceps bulges.
+  function limb(a,b,r,mesh,front) {
     const axis = a.clone().sub(b), length = axis.length();
-    bone.quaternion.setFromUnitVectors(vertical,axis.normalize());
-    part(a.clone().lerp(b,.5),r,length*.5,r,suit,muscle);
+    axis.normalize();
+    forwards.copy(front).addScaledVector(axis,-front.dot(axis)).normalize();
+    sideways.crossVectors(axis,forwards);
+    bone.quaternion.setFromRotationMatrix(pivot.makeBasis(sideways,axis,forwards));
+    part(a.clone().lerp(b,.5),r,length*.5,r,suit,mesh);
   }
   const fingers=new T.Vector3();
   // Thoracic roll range exceeds board roll by about 22–23 degrees in 15 m
@@ -4725,12 +4780,13 @@ function makeRider(T,scene,sea,camera,contact,volume) {
         ankle.lerp(point(.105*side,.045+lift,reach),stand);
       }
       const knee=joint(socket,ankle,point(1.2*side*(1-stand),-bend,lerp(bend,1,stand)),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
-      limb(socket,knee,.087);
-      limb(knee,ankle.clone().lerp(knee,.2),.061);
-      part(knee,.064,.07,.068);
+      const shin=knee.clone().sub(socket.clone().lerp(ankle,.5));
+      limb(socket,knee,.95,bones.thigh,shin);
+      limb(knee,ankle.clone().lerp(knee,.12),.97,bones.calf,shin);
+      part(knee,.0545,.0545,.0545);
       bone.rotation.x=(1-stand)*(1.1*(1-prone)+.23*pedal);
       sole(ankle,side);
-      const shoulder=collar.clone().addScaledVector(across,.16*width*side).addScaledVector(spine,-.08);
+      const shoulder=collar.clone().addScaledVector(across,.158*width*side).addScaledVector(spine,-.090);
       const stroke=strokePhase+(side>0 ? Math.PI : 0);
       const reach=sit*smooth(side*sweep,.12,.96);
       const arc=Math.sin(Math.PI*reach);
@@ -4747,8 +4803,9 @@ function makeRider(T,scene,sea,camera,contact,volume) {
       if(stand) hand.lerp(side>0 ? point(.32,.78,.04) : point(-.25,.73,.09+.21*swing),stand);
       const elbow=joint(shoulder,hand,point(0,.8-.48*recovery*paddle*(1-grip),-.4-.25*sit),.33,point(side,0,0),
         point(.85*side,.42,-.2).lerp(point(.7*side,-.45,-.5),sit),(1-grip)*(1-stand));
-      limb(shoulder,elbow,.059);
-      limb(elbow,hand,.047);
+      const inner=shoulder.clone().lerp(hand,.5).sub(elbow);
+      limb(shoulder,elbow,1,bones.upper,inner);
+      limb(elbow,hand,1,bones.fore,inner);
       // Match the riding pose's elbow instance. The seated mesh has
       // just the tapered sleeves, so the joint grows from inside them.
       if (turn) part(elbow,.001,.001,.001);
@@ -5170,12 +5227,13 @@ function makeRider(T,scene,sea,camera,contact,volume) {
       // over the toes and the rear one tucks in behind it.
       const knee = joint(socket,foot,point(0,-Math.SQRT1_2,Math.SQRT1_2),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2),
         side>0 ? point(-.72,.25,.64) : point(-.62,.42,.62),smooth(step,.1,1));
-      limb(socket,knee,.094);
-      limb(knee,foot.clone().lerp(knee,.2),.063);
-      part(knee,.066,.067,.066);
+      const shin=knee.clone().sub(socket.clone().lerp(foot,.5));
+      limb(socket,knee,1,bones.thigh,shin);
+      limb(knee,foot.clone().lerp(knee,.12),1,bones.calf,shin);
+      part(knee,.0575,.0575,.0575);
       bone.rotation.y = (side>0 ? -1.1 : -1.45)*step;
       sole(foot,side);
-      const shoulder = neck.clone().addScaledVector(shoulders,.17*side).addScaledVector(spine,-.069);
+      const shoulder = neck.clone().addScaledVector(shoulders,.163*side).addScaledVector(spine,-.088);
       const hand = strokeHand(shoulder,side,strokePhase+(side>0 ? Math.PI : 0));
       // Draw a hand through the water on the inside of the turn.
       if (glide) hand.lerp(point(.31*side,.04-.13*smooth(side*heading,0,.55),-.06),glide);
@@ -5204,9 +5262,10 @@ function makeRider(T,scene,sea,camera,contact,volume) {
       const elbow = joint(shoulder,hand,point(0,.7-1.65*stand,-.44),.33,point(side,0,0),
         point(.85*side,.42,-.2).lerp(point(.35*side,.15,-.9),plant).lerp(point(-.45*forward.x,-.9,-.45*forward.z),reach),
         (1-grip)*(1-away)*(1-smooth(flight,0,.25)));
-      limb(shoulder,elbow,.057);
-      limb(elbow,hand,.044);
-      part(elbow,.046,.045,.046);
+      const inner=shoulder.clone().lerp(hand,.5).sub(elbow);
+      limb(shoulder,elbow,1,bones.upper,inner);
+      limb(elbow,hand,1,bones.fore,inner);
+      part(elbow,.0405,.0405,.0405);
       // Flatten onto the rail for both the pop-up and the dive.
       palm(hand,elbow,lerp(plant*(1-reach),1,grip),side);
     }
@@ -6458,7 +6517,7 @@ function oceanScene(T, canvas) {
   // mesh. tuneResolution() drops it again on those that cannot keep up.
   let film=finish(T,renderer);
   canvas.toggleAttribute('data-plain',!film);
-  const puffs=whitewater(T,uniforms,{columns:volume ? 420 : film ? 300 : 180,rows:volume ? 30 : film ? 22 : 14,
+  const puffs=whitewater(T,uniforms,{columns:volume ? 620 : film ? 320 : 180,rows:volume ? 40 : film ? 24 : 14,
     clumps:volume ? 6000 : film ? 3200 : 1600,smooth:!!film});
   waterGroup.add(sea,puffs,spray);
   // Reflect only the cliffs and riders. The water already shades the sky.
