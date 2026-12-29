@@ -942,6 +942,10 @@ function bendAt(arc,width,x) {
   const n=.5*((arc[i+2]??b)-a)*(Math.abs(i+1-centreIndex)===8 ? factor : 1);
   return a+(b-a)*t*t*(3-2*t)+t*(1-t)*((1-t)*m-t*n);
 }
+// The same still-water position as unfolded(), before orbital motion.
+function riderZ(sea,x,z) {
+  return z-bendAt(sea.bay.value,sea.halfWidth.value,x);
+}
 // Trace a connected band of breaking water, narrowing at headlands or bars.
 function breakContour(spot,tide,face,arc) {
   const a=spot.facing*Math.PI/180, s=Math.sin(a), c=Math.cos(a);
@@ -2848,7 +2852,7 @@ function oceanScene(T, canvas) {
     extent.makeEmpty();
     let closest=Infinity;
     for(let i=0;i<board.count;i++){
-      const x=stance.getX(i),z=stance.getY(i);
+      const x=stance.getX(i),z=riderZ(uniforms,x,stance.getY(i));
       riderAt.set(x,.4,z).project(camera);
       if(riderAt.z>1 || Math.max(Math.abs(riderAt.x),Math.abs(riderAt.y))>1.35) continue;
       riderAt.set(x,0,z);

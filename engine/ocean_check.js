@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,waveNumber,baySize,centreIndex,breakContour,bendAt,survey} =
+const {opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,waveNumber,baySize,centreIndex,breakContour,bendAt,survey})');
+  '\n;({opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
 
 function shelf(depths,incident) {
   const heights=new Uint8Array(depths.length), rollers=heights.slice();
@@ -128,6 +128,12 @@ near(fit.offset,-10);
 near(bendAt(curve,fit.width,0),0);
 near(bendAt(curve,fit.width,-240),0);
 near(fit.offset+bendAt(curve,fit.width,240),30);
+// The shadow tracker receives the undisplaced board, even on a flank.
+const riderSea={bay:{value:curve},halfWidth:{value:fit.width}};
+near(riderZ(riderSea,240,-29),-69);
+near(riderZ(riderSea,-240,-29),-29);
+riderSea.halfWidth.value=0;
+near(riderZ(riderSea,240,-29),-29);
 // Tangents agree in metres across the change in knot spacing.
 for(const w of [40,80,120,200,300]) for(const x of [-w,w]) {
   const y=bendAt(arc,w,x), eps=.0001;
