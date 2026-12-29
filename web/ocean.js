@@ -2016,34 +2016,30 @@ float visibilityAt(vec3 point,vec3 plane,vec3 sun) {
 }`;
 // Shared veneer on either side of the surveyed waterline.
 const swashLayer=`
-uniform sampler2D edgeProfile;
 uniform vec3 incidence;
 // Swash scale only, using the height proxy from research/lab/terrain/backwash.py.
 float swashReach(float grade){
   float scale=sqrt((face/1.5)*1.56*(.563*grade*grade+.004))*6.2831853/omega;
   return min(17.,.35*scale/grade);
 }
-vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
-  // Never interpolate a surveyed position against an invalid column.
-  float column=.5*${(profileSize-1).toFixed(1)}+p.x/${lateralStep.toFixed(1)};
-  vec2 uv=vec2((floor(column)+.5)/${profileSize.toFixed(1)},.5);
-  vec4 left=texture2D(edgeProfile,uv);
-  vec4 right=texture2D(edgeProfile,uv+vec2(1./${profileSize.toFixed(1)},0.));
-  if (min(left.b,right.b)==0.) return base;
-  vec4 info=mix(left,right,fract(column));
-  float along=p.y-(dot(info.rg,vec2(256.,1.))*255./32.-800.);
-  float toe=1.-smoothstep(2.,7.,-along);
-  float shore=mix(1.-smoothstep(.8,1.,left.b),1.-smoothstep(.8,1.,right.b),fract(column));
-  float weight=strength*shore*toe*(1.-smoothstep(375.,400.,abs(p.x)))*smoothstep(.08,.47,face);
-  if (weight<.01 || along>21.) return base;
-  // A terminal marker affects opacity only. Keep the slope of its neighbour.
-  float grade=left.b==1. ? right.b : right.b==1. ? left.b : info.b;
-  float slope0=clamp(.2*grade,.025,.12);
-  float path=(info.w*255.-1.)*1.35-10.;
+// The wash at the edge of the water, on the sand and over the shallows alike.
+// height is that of the ground above the still water, grade its slope. Taken
+// from the ground at every point it follows each bar and channel of a flat
+// beach, where a single waterline per transect would jump or end.
+vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength,float height,float grade) {
+  float weight=strength*(1.-smoothstep(.15,.26,grade))*smoothstep(.08,.47,face)
+    *(1.-smoothstep(640.,740.,max(abs(p.x),abs(p.y))));
+  float slope0=clamp(grade,.022,.12);
+  // Small undulations round off the corners of the 20 m survey.
+  float along=height/slope0+5.*(texture2D(grain,p*.00033).b-.5)+2.6*(texture2D(grain,p*.0011).g-.5);
+  if (weight<.01 || along>21. || along<-9.) return base;
+  weight*=smoothstep(-9.,-4.,along);
   vec3 detail=texture2D(grain,p*.0042).rgb-.5;
   vec3 bands=texture2D(grain,p*.00038).rgb-.5;
-  float phase=omega*(clock-2.)+k*(p.x*incidence.x-incidence.y*path);
-  float cycle=fract(phase/6.2831853+.18*bands.g);
+  // The timing shifts along the shore only. If it changed up the beach, water
+  // would appear on level sand ahead of the sheet.
+  float phase=omega*(clock-2.)+k*p.x*incidence.x;
+  float cycle=fract(phase/6.2831853+.35*(texture2D(grain,vec2(p.x*.00018,.37)).g-.5));
   float t=min(cycle/.36,(1.-cycle)/.64);
   float reach=swashReach(slope0)*(.78+.34*bands.b);
   float excursion=reach*t*(2.-t);
@@ -2054,17 +2050,23 @@ vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
   vec3 fizz=texture2D(grain,(drift+.21*run.xy)*vec2(.082,.042)).rgb-.5;
   float front=excursion+.64*detail.r+1.32*bands.r+.35*run.g+.09*fizz.r;
   float depth=front-along;
-  vec3 sheen=mix(vec3(.20,.39,.405),vec3(.67,.77,.82),pow(1.-clamp(eyeY,0.,1.),3.));
+  // A film a few centimetres deep darkens the sand and mirrors the sky. Over
+  // the shallows the water already has its own colour.
+  float ashore=smoothstep(-7.,-1.5,along);
+  // The last of the green water thins out up the sand.
+  vec3 thin=mix(vec3(.37,.54,.52),base*vec3(.76,.84,.85),smoothstep(-2.,.45*reach+2.5,along+.8*bands.r));
+  vec3 sheen=mix(thin,vec3(.67,.77,.82),.14+.70*pow(1.-clamp(eyeY,0.,1.),3.));
   float film=smoothstep(-.48,.44,depth);
-  vec3 wash=mix(base,sheen+.1*detail.b,film*(.66-.34*smoothstep(0.,8.,along)));
+  vec3 wash=mix(base,sheen+.05*detail.b,film*ashore*(.90-.25*smoothstep(0.,8.,along)));
   float recede=smoothstep(.28,.55,cycle)*(1.-smoothstep(.94,1.,cycle));
   float stripe=1.-smoothstep(.03,.64-.33*recede+.29*(1.-smoothstep(.12,.35,eyeY)),abs(depth));
   // The same bubble lace as further out, drawn down the slope by the water.
   vec3 cells=texture2D(foamTile,drift*vec2(.23,.12)).rgb, froth=texture2D(foamTile,drift.yx*.61+.4).rgb;
   float streak=smoothstep(.55,.88,.72*cells.r+.28*froth.r+.45*run.b);
   float lace=smoothstep(.30,.72,.6*froth.g+.4*cells.b);
-  wash+=film*((.085+.095*recede)*run.r+.13*fizz.g);
-  float strands=streak*(.32+.47*recede)*film*(.39+.61*lace);
+  wash+=film*ashore*(.035*run.r+.02*fizz.g);
+  // Foam lines gather behind the edge and thin out seaward.
+  float strands=streak*(.16+.26*recede)*film*(.39+.61*lace)*mix(.35,1.,ashore)*(.35+.65*exp(-max(0.,depth)/3.5));
   float residue=(1.-smoothstep(.0,2.6,abs(depth+.32)))*recede*(1.-film);
   strands+=.32*residue*smoothstep(.13,.5,detail.r+.45*fizz.b);
   wash=mix(wash,vec3(.88,.94,.92),min(1.,(.4+.59*lace)*stripe+strands));
@@ -2674,7 +2676,13 @@ void main(){
     }
   }
 #endif
-  if(column<1.15) c=swashFilm(c,p,v.y,(1.-cover)*(1.-shoal)*(1.-smoothstep(.4,1.15,column)));
+  if(column<1.15){
+    // Slope of the bed over one cell of the survey, in metres per metre.
+    float cell=20.*bedFrame.w;
+    vec2 fall=vec2(texture2D(bathymetry,uv+vec2(cell,0.)).r-texture2D(bathymetry,uv-vec2(cell,0.)).r,
+                   texture2D(bathymetry,uv+vec2(0.,cell)).r-texture2D(bathymetry,uv-vec2(0.,cell)).r)*25.5/40.;
+    c=swashFilm(c,p,v.y,(1.-cover)*(1.-shoal)*(1.-smoothstep(.4,1.15,column)),-depth,length(fall));
+  }
   c*=1.-diffuseShade*(.12+.12*cover);
   c*=1.-contactShade*(1.-.55*cover);
   float alpha=mix(smoothstep(0.,.175,column),1.,shoal);
@@ -3915,15 +3923,18 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float bare=max(cliff,.8*stone);
         rock=mix(rock,rockAlbedo*(.34+.66*smoothstep(.20,.62,bed3.y))*(.86+.30*grit.g)*(1.-.42*wet),bare);
         // A narrow damp edge follows the same swash envelope as the moving film.
-        float mark=point.y-foreshore*swashReach(foreshore)+.28*(macro.r-.5)+.13*(ledge.b-.5)+.046*(chips.g-.5);
+        // On a nearly level beach a centimetre of height is a metre of sand.
+        // Fine grain in the height would scatter the edge into specks.
+        float tilt=sqrt(max(0.,1.-up*up))/max(.2,up), firm=smoothstep(.012,.06,tilt);
+        float mark=point.y-foreshore*swashReach(foreshore)+.28*(macro.r-.5)+mix(.04,.13,firm)*(ledge.b-.5)+.046*firm*(chips.g-.5);
         float damp=mix(wet,1.-smoothstep(-.11,.11,mark),.46);
         // Exposed sands stay darker through the ebb. This affects only the diffuse colour.
-        float residual=.56*(1.-smoothstep(-.37,.16,bed.y-recentHigh+.18*(ledge.g-.5)));
+        float residual=.56*(1.-smoothstep(-.37,.16,bed.y-recentHigh+mix(.05,.18,firm)*(ledge.g-.5)));
         vec3 beach=mix(vec3(.86,.735,.565),vec3(.50,.405,.335),max(damp,residual));
         beach*=1.-.20*dry*(1.-smoothstep(25.,130.,eyeRange))*(1.-smoothstep(.25,.6,pocks.b));
         float trace=1.-smoothstep(.014,.072,abs(mark+.029*(grit.r-.5)));
         beach*=.82+.10*macro.b+.105*grit.r+.052*chips.r+.056*ledge.g+.041*pale;
-        beach*=1.-.25*trace*smoothstep(.25,.7,grit.b+.28*(chips.b-.5));
+        beach*=1.-.25*firm*trace*smoothstep(.25,.7,grit.b+.28*(chips.b-.5));
         vec3 shrub=mix(vec3(.39,.35,.23),vec3(.20,.23,.11),smoothstep(.29,.63,canopy));
         shrub*=.57+.43*ledge.g+.26*chips.b+.20*grit.r;
         vec3 colour=mix(mix(rock,beach,sand),shrub,plants);
@@ -3974,7 +3985,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec3 eye=normalize(cameraPosition-point);
         float grazing=1.-clamp(dot(n,eye),0.,1.);
         colour=mix(colour,vec3(.74,.81,.87),wet*sand*.42*grazing*grazing);
-        if (cameraPosition.y>0. && sand>.01 && point.y<1.6) colour=swashFilm(colour,point.xz,eye.y,sand*(1.-smoothstep(.75,1.6,point.y)));
+        if (cameraPosition.y>0. && sand>.01 && point.y<1.6) colour=swashFilm(colour,point.xz,eye.y,sand*(1.-smoothstep(.75,1.6,point.y)),point.y,tilt);
         if (cameraPosition.y<0. && point.y<0.) discard;
         gl_FragColor=vec4(air(colour,point,1.),1.);
       }`
