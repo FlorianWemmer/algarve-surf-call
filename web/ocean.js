@@ -11,6 +11,25 @@ function waveNumber(period, height) {
   return k;
 }
 
+// Make one attempt near each set centre. Spread the other attempts
+// as evenly as possible, about every third crest, without drifting past
+// a set when its interval is not a multiple of three wave periods.
+function opportunity(clock,period,interval) {
+  // Find the last rounded boundary at or before this wave, including
+  // exact half-wave ties. Repeated calls never advance a hidden clock.
+  const index=(wave,gap)=>{
+    const i=Math.floor(wave/gap);
+    return wave>=Math.round((i+1)*gap) ? i+1 : i;
+  };
+  const wave=Math.floor(clock/period), gap=interval/period;
+  const set=index(wave,gap);
+  const a=Math.round(set*gap), count=Math.round((set+1)*gap)-a;
+  // Allow at least three waves to ride, turn and paddle back out.
+  const stride=count/Math.max(1,Math.floor(count/3));
+  const i=index(wave-a,stride), start=Math.round(i*stride);
+  return {start:a+start,length:Math.round((i+1)*stride)-start};
+}
+
 // March offshore from the edge of the lineup. Keep the last known
 // depth outside the survey and use the median across five transects.
 function shelfProfile(spot,offset,width,arc,sea,period,second) {
@@ -1681,7 +1700,7 @@ function makeRider(T,scene,sea) {
     model.add(mesh);
     return mesh;
   }
-  const rounded = batch(new T.SphereGeometry(1,10,7),3*20+32+13*(maxWaiting-2));
+  const rounded = batch(new T.SphereGeometry(1,10,7),3*20+2*32+13*(maxWaiting-2));
   // Shared tapered section, from wrist to upper arm or ankle to calf.
   const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
   const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),9*(maxWaiting+1));
@@ -1889,8 +1908,8 @@ function makeRider(T,scene,sea) {
   }
   // Find the strongest pitching section at the time the crest reaches
   // each board. The closest eligible paddler has priority on each side.
-  function priority(omega,k,period,third) {
-    const n=3*Math.floor(sea.clock.value/(3*period)), phase=tau*n;
+  function priority(omega,k,period,third,n) {
+    const phase=tau*n;
     const sample=x=>sectionAt(x,29,2+n*period-(k*direction.x*x+offset(x,29))/omega,phase);
     let crest=0, best=0;
     for (let x=third ? -10 : -3;x<=3;x++) {
@@ -1900,22 +1919,16 @@ function makeRider(T,scene,sea) {
     const can=x=>sample(x).height>=.45;
     const left=third && can(-10) && (crest<-6.5 || !can(-3)) ? -10 : can(-3) ? -3 : 0;
     const right=can(3) ? 3 : 0;
-    if (!best || (!left && !right)) return {winners:[],fall:0};
+    if (!best || (!left && !right)) return [];
     // Only split the peak when there are two distinct open shoulders.
     const open=(x,step)=>sample(x+step).lip<.7 && sample(x+2*step).lip<.7;
     const split=left && right && open(left,-3) && open(right,3);
     const distance=x=>Math.abs(crest-x)+.01*sample(x+3*Math.sign(x)).lip;
-    const winners=split ? [left,right] : [!right || left && distance(left)<distance(right) ? left : right];
-    // A lip that closes suddenly across the chosen line can catch a rider.
-    let fall=0, steepest=.30;
-    for (const x of winners) {
-      const rise=lipRise(sample(x),sample(x+3*Math.sign(x)));
-      if (rise>steepest) { fall=x; steepest=rise; }
-    }
-    return {winners,fall};
+    return split ? [left,right] : [!right || left && distance(left)<distance(right) ? left : right];
   }
-  function ride(omega,k,period,lane,owners,limit) {
-    const cycle = 3*period, end = cycle-2, t = sea.clock.value%cycle-2;
+  function ride(omega,k,period,lane,owners,limit,slot) {
+    const cycle=slot.length*period, elapsed=slot.start*period;
+    const end=cycle-2, t=sea.clock.value-elapsed-2;
     const speed = omega/k, easy = S.level==='beginner';
     const skill = easy ? 0 : S.level==='expert' ? 1 : .65;
     const open = 1-sea.closing.value;
@@ -1926,14 +1939,12 @@ function makeRider(T,scene,sea) {
       return (b-a)*u*u*u*(1-.5*u)+Math.max(0,at-b);
     };
     const peak = lane || -3*open;
-    const set = Math.floor(sea.clock.value/cycle);
     // Sample the GLSL envelope once at the takeoff crest. Hold that energy
     // through the whole ride instead of resampling as the board advances.
-    const elapsed = set*cycle;
     const rideFace = waveHeight(peak,elapsed,omega*elapsed);
-    const caught = lane ? owners.winners.includes(lane) : rideFace>=.45;
+    const caught = lane ? owners.includes(lane) : rideFace>=.45;
     const drive = ramp(-.8,.2)-.3;
-    const follow = -.3+(drive-ramp(ride-.45,ride+.45)+.3)*(caught ? 1 : (owners?.winners.length ? .4 : 1.05)/speed);
+    const follow = -.3+(drive-ramp(ride-.45,ride+.45)+.3)*(caught ? 1 : (owners?.length ? .4 : 1.05)/speed);
     const pace = caught ? (lane>0 ? -1 : 1)*(.32+skill*(.5+2.4*open))*Math.min(1,speed/3) : 0;
     const x = peak-pace*(ramp(.1,.7)-ramp(ride-.45,ride+.45));
     const trim = caught ? smooth(t,.45,1.55)*skill*open : 0;
@@ -1954,7 +1965,7 @@ function makeRider(T,scene,sea) {
     const back = smooth(t,ride+.35,end-1);
     const start = -depth(peak,-.3,initial)-1.7;
     anchor.set(lerp(x,peak,back),0,lerp(z,start,back)+(t-end)*reset);
-    const stroke = (lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(Math.round(.69*cycle)*t/cycle+.17*Math.sin(omega*t));
+    const stroke = (lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.69*sea.clock.value+.17*Math.sin(omega*t));
     const carve = -Math.atan2(pace,speed)*smooth(t,.1,.7);
     const heading = lerp(carve,(lane>0 ? Math.PI : -Math.PI)-Math.atan2(peak-x,z-start),turn)*(1-reset);
     angles.set(heading+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-smooth(t,0,.72)*(1-turn))+(lane>0 ? .15 : -.15)*trim*(1-turn));
@@ -1962,7 +1973,7 @@ function makeRider(T,scene,sea) {
     const phase = k*(direction.x*anchor.x+direction.y*(-anchor.z-29))+omega*t+offset(anchor.x,-anchor.z);
     const n=Math.round(phase/tau);
     let dt=Infinity;
-    if (!easy && (n===1 || n===2) && t>ride+.45 && t<end-2) {
+    if (!easy && n>0 && n<slot.length && t>ride+.45 && t<end-2) {
       // Solve for crest arrival along the smooth return path. Sample the
       // wave there so a changing section cannot cancel a dive mid-stroke.
       const duration=end-ride-1.35, relative=direction.x*(peak-x)+direction.y*(z-start);
@@ -1974,7 +1985,7 @@ function makeRider(T,scene,sea) {
         sec-=residual/(omega+k*relative*6*v*(1-v)/duration);
       }
       const u=smooth(sec,ride+.35,end-1), span=Math.min(1,period/6);
-      const encounter=sectionAt(lerp(x,peak,u),-lerp(z,start,u),elapsed+sec+2,(3*set+n)*tau);
+      const encounter=sectionAt(lerp(x,peak,u),-lerp(z,start,u),elapsed+sec+2,(slot.start+n)*tau);
       if (sec>ride+.45+1.82*span && sec<end-2-1.28*span && encounter.dives) {
         dt=(t-sec)/span;
         const window=Math.min(5,sec-ride-.45,end-2-sec);
@@ -1983,12 +1994,12 @@ function makeRider(T,scene,sea) {
       }
     }
     const {grip,press,kick,duck:tuck}=divePose(dt);
-    // A solo rider can also be caught by a lip closing across the line.
+    // Test the lip along the rider’s own line, including a split peak.
     // Sample the same crest twice and keep the decision fixed for the ride.
     const release=Math.min(.94,ride*.45), age=t-release;
-    let wipe=owners?.fall===lane;
-    if (!lane && caught) {
-      const next=peak-pace*ramp(.1,.7,release), phase=3*set*tau;
+    let wipe=false;
+    if (caught) {
+      const next=peak-pace*ramp(.1,.7,release), phase=slot.start*tau;
       const startLip=sectionAt(peak,depth(peak,0,0),elapsed+2,phase);
       const wall=sectionAt(next,depth(next,release,0),elapsed+2+release,phase);
       wipe=lipRise(startLip,wall)>.30;
@@ -2103,14 +2114,15 @@ function makeRider(T,scene,sea) {
     const paired=lineup[0]?.attempt, third=lineup[1]?.attempt;
     for (let i=third ? 2 : paired ? 1 : 0;i<lineup.length;i++) waitForSet(lineup[i],i);
     if (limit>0) {
-      const k=sea.k.value, owners=paired ? priority(omega,k,period,third) : null;
-      ride(omega,k,period,paired ? -3 : 0,owners,limit);
+      const slot=opportunity(sea.clock.value,period,sea.interval.value);
+      const k=sea.k.value, owners=paired ? priority(omega,k,period,third,slot.start) : null;
+      ride(omega,k,period,paired ? -3 : 0,owners,limit,slot);
       if (paired) {
         rightHand=true;
-        ride(omega,k,period,3,owners,limit);
+        ride(omega,k,period,3,owners,limit,slot);
         rightHand=false;
       }
-      if (third) ride(omega,k,period,-10,owners,limit);
+      if (third) ride(omega,k,period,-10,owners,limit,slot);
     }
     for (const mesh of model.children) {
       mesh.visible=mesh.count>0;
