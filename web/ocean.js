@@ -1155,12 +1155,12 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
 
 // Rasterize the rendered cap triangles onto the survey, once per beach.
 // Encode -3.1 to 2 m in 2 cm steps, tapering contact outside each rim.
-function rockContact(texture, geometry, bearing, start) {
-  const {width:n,data}=texture.image, scale=n/(survey.cell_m*survey.n);
+function rockContact(texture, geometry, bearing, start, cx=0, cz=-29, span=survey.cell_m*survey.n) {
+  const {width:n,data}=texture.image, scale=n/span;
   const c=scale*Math.cos(bearing),s=scale*Math.sin(bearing),mid=(n-1)/2;
   const {position}=geometry.attributes, indices=geometry.index.array;
-  const u=i=>mid+c*position.getX(i)-s*(position.getZ(i)+29);
-  const v=i=>mid-s*position.getX(i)-c*(position.getZ(i)+29);
+  const u=i=>mid+c*(position.getX(i)-cx)-s*(position.getZ(i)-cz);
+  const v=i=>mid-s*(position.getX(i)-cx)-c*(position.getZ(i)-cz);
   data.fill(0);
   let xMin=n,xMax=0,yMin=n,yMax=0;
   for(let i=start;i<indices.length;i+=3){
@@ -2126,7 +2126,7 @@ function makeRider(T,scene,sea) {
 
 // Regional scale uses kilometres. The centre is 37.15 N, 8.76 W.
 // The underlying coordinates match engine/basemap.py and the raster bounds.
-function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
+function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockFormat) {
   const layer = $('markers'), point = new T.Vector3();
   const kx = 111.32*Math.cos(37.1*Math.PI/180), ky = 110.96;
   const width = .84*kx, height = .67*ky;
@@ -2177,12 +2177,35 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
   tile.needsUpdate=true;
   const middle=new T.Vector2(), tileMid=new T.Vector2(1e6,1e6), morph={value:0};
   const origin=new T.Vector2(((-9.002-8.162)/2+8.76)*kx,(37.15-(36.94+37.61)/2)*ky);
+  const stackFrame={value:new T.Vector4()}, stackWind={value:new T.Vector4()}, stackWave={value:new T.Vector2()};
+  const stackSun={value:new T.Vector3()}, stackBed={value:null};
   function update(view) {
+    stackFrame.value.z=0;
     seaLevel.value=day().sea[S.hour] ?? 0;
     middle.set(view.x/1000-origin.x,view.z/1000-origin.y);
     morph.value=1-T.MathUtils.smoothstep(view.r,6000,14000);
     if (!morph.value || !survey.beaches) return;
     if (!landmarks) landmarks=regionalStacks();
+    for(const p of landmarks.summits){
+      const [az,alt]=day().solar[p.id][S.hour].map(a=>a*Math.PI/180);
+      stackSun.value.set(Math.sin(az)*Math.cos(alt),Math.sin(alt),-Math.cos(az)*Math.cos(alt))
+        .multiplyScalar(T.MathUtils.smoothstep(alt,0,.09));
+      const distance=Math.hypot(view.x-p.x,view.z-p.z);
+      const strength=1-T.MathUtils.smoothstep(Math.max(view.r,distance),230,830);
+      if(strength<=stackFrame.value.z)continue;
+      const h=at(p.id),angle=(h[3]??0)*Math.PI/180;
+      const [height,,bearing]=day().swell[S.hour]??[];
+      const from=(bearing??0)*Math.PI/180;
+      stackFrame.value.set(p.x,p.z,strength,height??0);
+      stackWave.value.set(Math.sin(from),Math.cos(from)).multiplyScalar(bearing==null ? 0 : 1);
+      stackWind.value.set(-Math.sin(angle),Math.cos(angle),Math.min(1,(h[1]??0)/35),region.rotation.y);
+      if(!p.contact) {
+        p.contact=new T.DataTexture(new Uint8Array(128*128),128,128,rockFormat);
+        p.contact.magFilter=p.contact.minFilter=T.LinearFilter;
+        rockContact(p.contact,landmarks.mesh.geometry,0,0,p.x,p.z,128);
+      }
+      stackBed.value=p.contact;
+    }
     const X=Math.round(view.x/1000)*1000,Z=Math.round(view.z/1000)*1000;
     if (tileMid.x===X && tileMid.y===Z) return;
     tileMid.set(X,Z);
@@ -2218,7 +2241,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ sceneTint, imagery, heights:{value:heights}, centre:{value:centre}, detail,
+    uniforms:{ stackFrame,stackWind,stackWave,stackBed,sceneTint, imagery, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights;
@@ -2246,6 +2269,10 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
     fragmentShader:patch+atmosphere+`uniform sampler2D imagery, heights, grain;
       uniform float detail,opacityScale;
       uniform vec2 centre;
+      uniform vec4 stackFrame;
+      uniform vec4 stackWind;
+      uniform vec2 stackWave;
+      uniform sampler2D stackBed;
       varying vec3 world;
       varying vec2 st;
       void main(){
@@ -2279,6 +2306,37 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
             vec3 land=mix(sand,mix(c,rock,smoothstep(.08,.28,grade)),max(smoothstep(.10,.28,grade),smoothstep(2.2,8.,y)));
             land*=1.+.24*fleck+.39*clamp(east*.05,-.9,.9);
             c=mix(c,mix(sea,land,smoothstep(-.08,.08,y)),b.y);
+          }
+          // The mapped spire sits outside the 20 m beach grid. Use its
+          // own tide slice and keep the regional view static at rest.
+          if(stackFrame.z>0. && world.y<.2 && detail==0.) {
+            vec2 p=(xy+origin)*1000.-stackFrame.xy;
+            vec2 wind=stackWind.xy;
+            vec2 drift=mat2(wind.y,wind.x,-wind.x,wind.y)*p;
+            vec2 rip=texture2D(grain,drift*vec2(.00145,.00285),-.8).rg-.5;
+            vec3 fine=texture2D(grain,p*.022).rgb-.5;
+            vec2 n=rip*(.055+.16*stackWind.z)+grit.yz*.08+cover.gb*.046+fine.xy*(.09+.14*stackWind.z);
+            vec3 eye=normalize(cameraPosition-world);
+            float s=sin(stackWind.w), co=cos(stackWind.w);
+            eye.xz=mat2(co,s,-s,co)*eye.xz;
+            float r=length(cameraPosition-world);
+            float angle=clamp(eye.y+dot(eye.xz,n),0.,1.);
+            float horizon=1.-smoothstep(.02,.42,angle);
+            vec3 sea=mix(vec3(.034,.23,.29),vec3(.35,.50,.55),.7*horizon);
+            sea+=vec3(.75,.87,.97)*(.53*n.y+.19*n.x);
+            sea+=vec3(.4,.43,.41)*pow(horizon,4.)*smoothstep(.05,.27,n.x+n.y);
+            // Test toward the incoming offshore swell. Occluded facets
+            // receive only a little wash, even at the same elevation.
+            vec2 uv=.5+vec2(p.x,-p.y)/128.;
+            float cap=texture2D(stackBed,uv).r*5.1-3.1;
+            float froth=.52*grit.x+.53*cover.b+.43*rough.x+.75*fine.b;
+            float upwave=texture2D(stackBed,uv+stackWave*(3./128.)).r*5.1-3.1;
+            float exposure=smoothstep(-.75,.85,cap-upwave);
+            float contact=smoothstep(-3.1,-2.75,cap)*smoothstep(-.91,-.05,cap-seaLevel+froth+.22*stackFrame.w);
+            sea*=1.-.27*contact;
+            contact*=mix(.19,1.,exposure)*smoothstep(.1,1.1,stackFrame.w);
+            sea=mix(sea,vec3(.76,.89,.88),contact*smoothstep(-.26,.33,froth+.13));
+            c=mix(c,sea,stackFrame.z*(1.-smoothstep(.0,.2,world.y))*(1.-smoothstep(240.,950.,r)));
           }
           float close=morph*(1.-smoothstep(3600.,8200.,length(world-cameraPosition)));
           float landMask=smoothstep(1.,8.,world.y);
@@ -2321,7 +2379,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
       seen.add(rock.way);
       const [east,north]=rock.xy, outline=rock.outline.slice();
       if(outline[0].every((v,i)=>v===outline.at(-1)[i])) outline.pop();
-      summits.push({x:m.x+east,z:m.z-north,height:rock.top});
+      summits.push({id:m.spot.id,x:m.x+east,z:m.z-north,height:rock.top});
       raisedStack(vertices,indices,{outline,east,north,height:rock.top,foot:rock.foot??-3,needle:true},
                   (x,h,y)=>vertices.push(m.x+x,h,m.z-y));
     }
@@ -2330,7 +2388,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
     geo.setIndex(indices);
     geo.computeVertexNormals();
     const mesh=new T.Mesh(geo,new T.ShaderMaterial({
-      side:T.DoubleSide,transparent:true,uniforms:{seaLevel,sceneTint,opacityScale,detail,grain:{value:grain}},
+      side:T.DoubleSide,transparent:true,uniforms:{seaLevel,sceneTint,opacityScale,detail,stackSun,grain:{value:grain}},
       vertexShader:`
         uniform float seaLevel;
         varying vec3 world,slope,bed;
@@ -2344,13 +2402,18 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
         uniform float detail,opacityScale;
         uniform sampler2D grain;
         varying vec3 world,slope,bed;
+        uniform vec3 stackSun;
         void main(){
           if(detail>0. || world.y<0.) discard;
           vec2 uv=vec2(bed.x+.37*bed.z,bed.y);
           float seams=texture2D(grain,uv*vec2(.024,.007)).r;
-          float side=dot(normalize(slope),normalize(vec3(-.6,.8,.2)));
+          float side=dot(normalize(slope),stackSun);
+          vec3 grainy=texture2D(grain,uv*vec2(.037,.129)).rgb-.5;
+          vec3 crack=texture2D(grain,uv*vec2(.004,.043)+seams*.004).rgb-.5;
+          seams+=.52*grainy.x+.48*crack.y;
+          seams-=.25*smoothstep(.21,.44,abs(crack.x+.18*grainy.y));
           vec3 c=vec3(.32,.29,.245)*(.43+.41*side+.53*seams);
-          c*=.62+.38*smoothstep(.0,2.,world.y);
+          c*=.46+.54*smoothstep(.15,2.5,world.y+seams+grainy.b);
           gl_FragColor=vec4(air(c,world,1.),opacityScale);
         }`
     }));
@@ -2730,7 +2793,7 @@ function oceanScene(T, canvas) {
     renderer.setRenderTarget(null);
   }
 
-  const overview = coastView(T,scene,camera,invalidate,selectBeach,grain,uniforms.sceneTint);
+  const overview = coastView(T,scene,camera,invalidate,selectBeach,grain,uniforms.sceneTint,rocks.format);
   const {clamp,lerp,smoothstep} = T.MathUtils;
   const wide = () => Math.max(74000,71000*canvas.clientHeight/Math.max(1,canvas.clientWidth));
   const regionalFov=40;
