@@ -1874,10 +1874,10 @@ function makeRider(T,scene,sea,camera,contact) {
     model.add(mesh);
     return mesh;
   }
-  const rounded = batch(new T.SphereGeometry(1,10,7),3*16+2*32+10*(maxWaiting-2));
+  const rounded = batch(new T.SphereGeometry(1,10,7),3*14+2*32+7*(maxWaiting-2));
   // Shared tapered section, from wrist to upper arm or ankle to calf.
   const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
-  const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),9*(maxWaiting+1));
+  const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),8*(maxWaiting+1));
   // A shared head, from chin to crown. Half-widths and depths in mm,
   // using the adult NIOSH survey as a scale reference.
   function headShape(low=false) {
@@ -1910,11 +1910,41 @@ function makeRider(T,scene,sea,camera,contact) {
     return g;
   }
   const heads=batch(headShape(),maxWaiting+1);
+  // One suit from seat to collar. Height follows the spine, half-width
+  // and depth are in metres. The dark hem closes around the leg sockets.
+  function torsoShape(low=false) {
+    const rings=[[-.27,.001,.001,.075],[-.22,.105,.078,.075],
+      [-.08,.154,.116,.08],[.05,.16,.117,.08],[.15,.153,.111,.09],
+      [.17,.152,.112,.88],[.31,.141,.105,.85],[.52,.157,.107,.92],
+      [.68,.181,.115,1],[.79,.206,.113,.98],[.86,.223,.097,1],
+      [.91,.213,.085,.93],[.955,.164,.075,.94],[1,.076,.061,.86],[1.03,.001,.001,.72]];
+    const n=low ? 6 : 12, xyz=[], rgb=[], faces=[];
+    for (let i=0;i<rings.length;i+=low ? 2 : 1) {
+      const [y,w,d,tint]=rings[i], row=xyz.length/3;
+      for (let j=0;j<n;j++) {
+        const a=2*Math.PI*j/n, c=Math.cos(a);
+        xyz.push(w*Math.sin(a),y,d*c);
+        const shade=tint*(.76+.24*Math.abs(c));
+        rgb.push(shade,shade,shade);
+        if(row){
+          const k=row+j, next=row+(j+1)%n;
+          faces.push(k-n,next-n,k,k,next-n,next);
+        }
+      }
+    }
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+    g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+    g.setIndex(faces);
+    g.computeVertexNormals();
+    return g;
+  }
+  const torsos=batch(torsoShape(),maxWaiting+1);
   // Reflections and shadows resolve only a few pixels across each limb.
   // Share the animated pose, switching only the tessellation.
-  const limbs=[rounded,muscle,heads], full=limbs.map(mesh=>mesh.geometry);
+  const limbs=[rounded,muscle,heads,torsos], full=limbs.map(mesh=>mesh.geometry);
   const coarse=[new T.SphereGeometry(1,6,4),
-    new T.LatheGeometry([0,2,4,6,7].map(i=>new T.Vector2(...profile[i])),6),headShape(true)];
+    new T.LatheGeometry([0,2,4,6,7].map(i=>new T.Vector2(...profile[i])),6),headShape(true),torsoShape(true)];
   for (let i=0;i<limbs.length;i++) for (const name of ['stance','duck'])
     coarse[i].setAttribute(name,full[i].attributes[name]);
   function simplified(low) {
@@ -1961,6 +1991,13 @@ function makeRider(T,scene,sea,camera,contact) {
     mesh.setMatrixAt(mesh.count,bone.matrix);
     mesh.setColorAt(mesh.count++,color);
     bone.quaternion.identity();
+  }
+  function torso(hip,neck,head,spine,across,width,color) {
+    const front=across.clone().cross(spine);
+    bone.quaternion.setFromRotationMatrix(pivot.makeBasis(across,spine,front));
+    part(hip,width,hip.distanceTo(neck),1,color,torsos);
+    bone.quaternion.setFromUnitVectors(vertical,head.clone().sub(neck).normalize());
+    part(neck.clone().lerp(head,.28),.056,.099,.057,skin);
   }
   function limb(a,b,r) {
     const axis = a.clone().sub(b), length = axis.length();
@@ -2076,10 +2113,11 @@ function makeRider(T,scene,sea,camera,contact) {
     const collar=point(sway*sit,.67-.31*prone+.31*press-.11*duck+sit*(lift-.485),
                        .06+.31*prone+.09*press+sit*(lean-.16));
     part(point(0,.02,0),1+.05*build,1,1.05+.12*Math.sin(2*seed),boards[i%boards.length],board);
-    part(hip,.17*width,.12,.13);
-    limb(collar,hip,.18*width);
-    part(collar,.062,.087,.062,skin);
+    const spine=collar.clone().sub(hip).normalize();
+    const across=point(Math.cos(twist),0,-Math.sin(twist));
+    across.addScaledVector(spine,-across.dot(spine)).normalize();
     const head=collar.clone().add(point(.046*Math.sin(scan),.13-.04*duck,.046*Math.cos(scan)+.03*prone));
+    torso(hip,collar,head,spine,across,width,suit);
     bone.rotation.set(.07+.55*press,scan,0,'YXZ');
     part(head,1,1,1,skin,heads);
     for (const side of [-1,1]) {
@@ -2101,8 +2139,7 @@ function makeRider(T,scene,sea,camera,contact) {
       part(knee,.064,.07,.068);
       bone.rotation.x=1.1*(1-prone)+.23*pedal;
       part(ankle,.044,.037,.115,skin);
-      const shoulder=collar.clone().add(point(.15*width*side*Math.cos(twist),-.1+.02*side*scan,
-                                             -.15*width*side*Math.sin(twist)));
+      const shoulder=collar.clone().addScaledVector(across,.16*width*side).addScaledVector(spine,-.08);
       const stroke=clock*(4.3+.21*Math.sin(seed))+seed+side*Math.PI/2;
       const reach=sit*smooth(side*sweep,.12,.96);
       const arc=Math.sin(Math.PI*reach);
@@ -2114,7 +2151,6 @@ function makeRider(T,scene,sea,camera,contact) {
       hand.lerp(shoulder.clone().add(point((.2+.18*recovery)*side,-.21-.32*pull,.55*Math.cos(stroke))),paddle);
       hand.lerp(point(.23*side,.056,.33),grip);
       const elbow=joint(shoulder,hand,point(0,.8-.48*recovery*paddle*(1-grip),-.4-.25*sit),.33,point(side,0,0));
-      part(shoulder,.085,.092,.081);
       limb(shoulder,elbow,.059);
       limb(elbow,hand,.047);
       part(hand,.045,.066,.054,skin);
@@ -2268,17 +2304,10 @@ function makeRider(T,scene,sea,camera,contact) {
     const twist = .92*stand;
     const across = point(Math.cos(twist),0,Math.sin(twist));
     across.addScaledVector(spine,-across.dot(spine)).normalize();
-    const front = across.clone().cross(spine);
-    bone.quaternion.setFromRotationMatrix(pivot.makeBasis(across,spine,front));
     const jersey=lane>0 ? boards[3] : lane===-10 ? boards[1] : vest;
-    part(hip.clone().lerp(neck,.47),.185,.48*length,.109,jersey,muscle);
-    bone.quaternion.setFromRotationMatrix(pivot);
-    part(hip,.156,.126,.114);
-    bone.quaternion.setFromRotationMatrix(pivot);
-    part(neck.clone().addScaledVector(spine,-.088),.238,.106,.088,jersey);
     const gaze = point(-.65*load,0,1).normalize();
     const head = neck.clone().addScaledVector(gaze,.056).add(point(0,.13,-.03*stand));
-    part(neck,.062,.087,.062,skin);
+    torso(hip,neck,head,spine,across,1,jersey);
     bone.rotation.set(.07+.55*press+.13*squat,Math.atan2(gaze.x,gaze.z),0,'YXZ');
     part(head,1,1,1,skin,heads);
     for (const side of [-1,1]) {
