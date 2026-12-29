@@ -50,13 +50,13 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #markers .pin::before{width:6px;height:6px;top:8px}
 #markers .first,#markers button:hover,#markers button:focus{z-index:2;background:white;color:#082935}
 #markers .first::before{background:#f96935;border-color:#ffdbc2}
-#region[hidden],#markers[hidden],#camLink[hidden]{display:none}
+#region[hidden],#markers[hidden],#camLink[hidden],#watch[hidden]{display:none}
 #controls{display:flex;gap:6px}
-#scene.regional:not(.waves) #controls,#scene.regional #camLink,#scene.regional #conditions{display:none}
+#scene.regional:not(.waves) #controls,#scene.regional #camLink,#scene.regional #watch,#scene.regional #conditions{display:none}
 #scene.regional #controls{flex-basis:auto}
 #scene.regional #timeline{flex-basis:0}
 #sceneTop,#readout{pointer-events:none}
-#sceneTop label,#sceneTop button,#readout button,#readout input{pointer-events:auto}
+#sceneTop label,#sceneTop button,#readout button,#watch,#readout input{pointer-events:auto}
 #placeLabel button{font:inherit;letter-spacing:inherit;text-shadow:inherit}
 #placeLabel button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 #scene.regional #placeLabel{font-size:clamp(26px,3.2vw,40px)}
@@ -74,14 +74,16 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #callLine{display:block;text-wrap:balance;line-height:1.3;margin-top:5px;font-weight:500;text-shadow:0 1px 3px #001822,0 0 12px #001822}
 #sceneTop small{display:block;letter-spacing:.17em;font-size:11px;text-transform:uppercase;font-weight:600}
 #placeLabel{font:600 clamp(30px,4vw,56px)/1.12 'Barlow Semi Condensed',sans-serif;letter-spacing:-.02em}
-#scene #readout button,#dateMenu{font:600 16px Barlow,system-ui,sans-serif;padding:0 16px;min-height:44px;border-radius:30px;background:#06222ec9;border:0}
+#scene #readout button,#scene #watch,#dateMenu{font:600 16px Barlow,system-ui,sans-serif;padding:0 16px;min-height:44px;border-radius:30px;background:#06222ec9;border:0}
 #scene #readout #forecast{background:#fff;color:#092b36}
 #readout{bottom:max(24px,env(safe-area-inset-bottom));align-items:center;flex-wrap:wrap;gap:8px}
 #scene #readout #play{display:grid;place-content:center;width:44px}
 #scene #readout #play[hidden]{display:none}
 #play::before{content:"";box-sizing:border-box;width:13px;height:15px;border-inline:4px solid currentColor}
 #play.paused::before{border:7px solid transparent;border-left:12px solid currentColor;border-right:0;transform:translateX(2px)}
-#scene #readout button{padding-inline:13px}
+#scene #readout button,#scene #watch{padding-inline:13px}
+#watch{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:white}
+#watch::before,.livePlay::before{content:"";width:0;height:0;border-block:5px solid transparent;border-left:8px solid currentColor}
 #levelMenu{font-size:15px;font-weight:600;min-height:32px}
 #levelMenu::after{content:"";border:solid white;border-width:0 2px 2px 0;width:5px;height:5px;transform:translateY(-2px) rotate(45deg)}
 #conditions{display:flex;gap:clamp(16px,3vw,48px);margin-right:auto}
@@ -138,7 +140,7 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
  #panelNav{padding-top:0}
 }
 @media(max-width:660px){
- #scene #readout button,#dateMenu{padding-inline:12px;font-size:14px;white-space:nowrap}
+ #scene #readout button,#scene #watch,#dateMenu{padding-inline:12px;font-size:14px;white-space:nowrap}
  #sceneTop small{font-size:11px;letter-spacing:.1em}
  #conditions{width:100%;justify-content:space-between}
  #conditions small{font-size:13px}
@@ -212,7 +214,12 @@ input[type=range]{position:absolute;opacity:0;inset:0;width:100%;height:100%;mar
 .screen iframe,.screen img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .screen a{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:16px;gap:4px;color:#fdfefe;text-decoration:none}
 .screen a b{font-size:18px;text-decoration:underline;text-underline-offset:4px}.screen a:hover b{color:#ff9a63}
-.cam footer{display:flex;gap:20px;border:0;padding:6px 0 0;color:var(--seaink);font-size:15px}.cam footer a,.cam footer button{font:500 15px "Barlow Semi Condensed",Barlow,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:28px}
+.screen .livePlay{inset:auto 50% 12px auto;transform:translateX(50%);display:flex;align-items:center;gap:8px;border-radius:28px;background:#041e2af2;box-shadow:0 2px 12px #06151a55;padding:12px 18px;font-weight:600;white-space:nowrap}
+.screen .livePlay:hover{background:#10546a;color:white}
+.seen{color:var(--hot)}
+.cam .seen{margin:0 0 10px;font-size:15px}
+@media(max-height:700px){#details:has(#camera:not([hidden])){max-height:84dvh}}
+.cam footer{display:flex;align-items:center;gap:10px;border:0;padding:6px 0 0;color:var(--seaink);font-size:15px}.cam footer a,.cam footer button{font:500 15px "Barlow Semi Condensed",Barlow,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:28px}
 .cam footer .grow{margin-left:auto}.cam footer a:hover,.cam footer button:hover{color:#ffc3a3}
 .camicon{fill:var(--seasoft)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:16px 0}
@@ -284,6 +291,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
   <button id="play" hidden></button>
   <button id="nextSet" hidden aria-label="Play next simulated set">Next set</button>
   <button id="camLink">Camera</button>
+  <a id="watch" target="_blank" rel="noopener" hidden>Live ↗</a>
   </div>
   <div id="timeline"><output id="clock"></output><input type="range" id="scrub" min="0" step="1" aria-label="Local hour">
    <button id="forecast" aria-controls="details" aria-expanded="false">Forecast</button>
@@ -503,6 +511,10 @@ function drawTide() {
 // Live pictures only play where the page may load other sites: GitHub Pages or our own server.
 const CAN_STREAM = /^(localhost|127\.0\.0\.1|192\.168\..+|10\..+|172\.(1[6-9]|2\d|3[01])\..+|.+\.local|.+\.github\.io)$/.test(location.hostname);
 let camKey = '', camTimer = 0;
+function liveReading(w) {
+  return w?.date && w.time ? [`Seen live ${dayName(w.date,{day:'numeric',month:'short'})} ${w.time}`,
+    w.face_m!=null && metres(w.face_m),w.period_s!=null && w.period_s+' s',w.people!=null && w.people+' out'].filter(Boolean).join(' · ') : '';
+}
 function drawCam() {
   const s = spots[S.spot], list = s.cams, box = $('cam');
   box.hidden = !list.length;
@@ -510,11 +522,22 @@ function drawCam() {
   const n = Math.min(S.cam, list.length - 1), c = list[n], key = s.id + n;
   if (key === camKey) return;                                   // do not restart a running stream when only the hour moves
   camKey = key; clearInterval(camTimer);
-  const what = CAN_STREAM ? (c.live ? 'live video' : `every ${c.refresh} min`) : '';
-  const show = CAN_STREAM ? `<iframe id="camframe" loading="lazy" src="${esc(c.url)}" title="${esc(c.place)}: ${esc(c.shows)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
-    : `<a href="${esc(c.video || c.page)}" target="_blank" rel="noopener"><b>Open the ${esc(c.place)} cam</b><span>${esc(c.shows)}</span></a>`;
-  box.innerHTML = `<header><b>${esc(c.place)}</b><span>${c.nearby ? 'nearest cam' : what}</span><div class="pickcam">${list.length > 1 ? list.map((x, i) => `<button data-c="${i}" id="cam-${i}" aria-pressed="${i === n}">${esc(x.label)}</button>`).join('') : ''}</div></header><div class="screen">${show}</div>${CAN_STREAM ? `<footer>${c.video ? `<a href="${esc(c.video)}" target="_blank" rel="noopener">Live video</a>` : ''}<button class="grow" id="cam-grow">${box.classList.contains('big') ? 'Smaller' : 'Bigger'}</button></footer>` : ''}`;
-  if (c.refresh && CAN_STREAM) camTimer = setInterval(() => { const f = $('camframe'); if (f && !document.hidden) f.src = c.url; }, c.refresh * 6e4);
+  const live=c.embed, external=c.video && !(live && CAN_STREAM);
+  const what=c.nearby ? 'Nearby' : live ? 'Live' : c.refresh ? 'Every '+c.refresh+' min' : '';
+  const provider=c.video && new URL(c.video,location.href).hostname==='beachcam.meo.pt' ? 'MEO Beachcam' : '';
+  const still=external && c.still;
+  const player=still ? `<img src="${esc(c.still)}" alt="${esc(c.shows)}">`
+    : CAN_STREAM && (live || !c.live) ? `<iframe id="camframe" loading="lazy" src="${esc(c.url)}" title="${esc(c.place)}: ${esc(c.shows)}" allow="autoplay; fullscreen" allowfullscreen></iframe>` : '';
+  const action=external ? `<a class="livePlay" href="${esc(c.video)}" target="_blank" rel="noopener">Watch live ↗</a>`
+    : !player ? `<a href="${esc(c.page)}" target="_blank" rel="noopener"><b>Open the ${esc(c.place)} cam</b><span>${esc(c.shows)}</span></a>` : '';
+  const note=[still && c.still_at,external && provider && 'MEO Beachcam · Ad may play first'].filter(Boolean).join(' · ');
+  const seen=!c.nearby && liveReading(s.watched);
+  const pick=list.length>1 ? list.map((x,i)=>`<button data-c="${i}" id="cam-${i}" aria-pressed="${i===n}">${esc(x.label)}</button>`).join('') : '';
+  box.innerHTML=`<header><b>${esc(c.place)}</b><span>${esc(what)}</span><div class="pickcam">${pick}</div></header>
+    ${seen ? `<p class="seen">${esc(seen)}</p>` : ''}
+    <div class="screen">${player}${action}</div>
+    <footer>${esc(note)}${player ? `<button class="grow" id="cam-grow">${box.classList.contains('big') ? 'Smaller' : 'Bigger'}</button>` : ''}</footer>`;
+  if (c.refresh && CAN_STREAM && !live && !still) camTimer = setInterval(() => { const f = $('camframe'); if (f && !document.hidden) f.src = c.url; }, c.refresh * 6e4);
 }
 
 /*OCEAN*/
@@ -778,11 +801,17 @@ function drawSpot() {
     <div><b>${esc(speed(h[1]))}</b><small>${h[3] == null ? 'Wind' : comp(h[3])+' · '+kind}</small></div>`;
   $('conditions').innerHTML = readings;
   $('clock').textContent = hour;
-  $('camLink').hidden = !s.cams.length;
   const cam = s.cams[Math.min(S.cam,s.cams.length-1)];
-  $('camLink').textContent = cam?.nearby ? 'Nearby cam' : 'Webcam';
+  const direct=cam?.video && !cam.nearby && !(CAN_STREAM && cam.embed);
+  $('watch').hidden=!direct;
+  if (direct) {
+    $('watch').href=cam.video;
+    $('watch').setAttribute('aria-label','Watch '+cam.place+' live in a new tab');
+  }
+  $('camLink').hidden=!cam || !!direct;
+  $('camLink').textContent=cam?.nearby ? 'Nearby cam' : cam?.embed ? 'Live' : 'Webcam';
   if (!$('details').open) return;
-  document.querySelector('[data-pane=camera]').hidden = S.overview || $('camLink').hidden;
+  document.querySelector('[data-pane=camera]').hidden = S.overview || !cam;
   if (!$('planner').hidden) return drawMatches();
   if (!$('picks').hidden) return drawCall();
   if (!$('hours').hidden) { drawMap(); drawGrid(); return; }
@@ -810,6 +839,7 @@ function drawSpot() {
     ${warnings(s,D.hours[S.hour],p2(D.hours[S.hour]+1)+':00')}
     ${current ? `<p class="note caution"><strong>Current estimate</strong><br>${esc(current)}</p>` : ''}
     ${watch && valid ? `<p class="note caution">${esc(watch)}</p>` : ''}
+    ${s.watched?.date===d.d ? `<p class="note seen">${esc(liveReading(s.watched))}</p>` : ''}
     ${rhythm ? `<p class="note">Sets of 2 to 4 waves · roughly ${Math.round(rhythm[0])} min apart. Most waits ${Math.round(rhythm[1])} to ${Math.round(rhythm[2])} min.</p>` : ''}
     ${context ? `<p class="note"><strong>Paddle out · ${p2(paddle.h)}:00</strong><br>${esc(context)}</p>${paddle.ok && S.level!=='beginner' ? '<small class="soft">Satellite estimate · conditions can change</small>' : ''}${hazards.map(w=>`<p class="note caution">${esc(w)}</p>`).join('')}` : ''}
     ${estimate ? `<p class="note">${estimate}</p>` : ''}
