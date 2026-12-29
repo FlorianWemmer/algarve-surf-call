@@ -226,20 +226,22 @@ void main(){
   float transmission = exp(-.44*column/max(.55,v.y));
   body = mix(body,vec3(.29,.63,.56),transmission*.76);
   body *= .74 + .3*n.y + .35*n.z;
-  vec3 bounce=sky(ray);
-  float visibility=1.;
+  // Downward reflections meet water again, not the bright sky.
+  float above=smoothstep(-.07,.05,ray.y);
+  vec3 bounce=mix(body,sky(ray),above);
+  float visibility=above;
   if (shoreWeight>0.) {
-    // Project a flat-water reflection, then perturb it by the difference
-    // between the surface and flat reflected rays. Fade off-screen samples.
-    vec3 delta=ray-vec3(-v.x,v.y,-v.z);
-    vec3 samplePoint=vec3(p.x,0.,p.y)+delta*(.24*min(r,60.));
-    vec4 projected=shoreMatrix*vec4(samplePoint,1.);
+    // Project a point along the reflected ray. A representative distance
+    // approximates the opposite cliff without a second depth lookup.
+    vec4 projected=shoreMatrix*vec4(world+100.*ray,1.);
     vec2 ndc=projected.xy/max(.05,projected.w);
-    float gain=shoreWeight*smoothstep(.1,1.,projected.w)*(1.-smoothstep(.88,.995,max(abs(ndc.x),abs(ndc.y))));
-    gain*=smoothstep(-.04,.06,ray.y);
-    vec4 shore=texture2D(shoreView,ndc*.5+.5);
-    visibility=1.-gain*shore.a;
-    bounce=bounce*visibility+gain*shore.rgb;
+    float gain=shoreWeight*smoothstep(1.,30.,projected.w)*(1.-smoothstep(.86,.995,max(abs(ndc.x),abs(ndc.y))));
+    gain*=smoothstep(-.04,.04,ray.y);
+    // Filter the colour and coverage together, including the sky boundary.
+    vec4 shore=texture2D(shoreView,ndc*.5+.5,-.75+wind);
+    float clear=1.-gain*shore.a;
+    visibility*=clear;
+    bounce=bounce*clear+gain*shore.rgb;
   }
   vec3 c = mix(body,bounce,fresnel);
   float sun = max(dot(ray,normalize(vec3(.42,.23,-1.))),0.);
@@ -1127,7 +1129,9 @@ function oceanScene(T, canvas) {
   let lineup=[];
   const paddle = makeRider(T,reflected,uniforms);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
-  const targetView = new T.WebGLRenderTarget(1,1);
+  const targetView = new T.WebGLRenderTarget(1,1,{
+    generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter
+  });
   uniforms.shoreView={value:targetView.texture};
   uniforms.shoreMatrix={value:new T.Matrix4()};
   uniforms.shoreWeight={value:0};
@@ -1141,7 +1145,10 @@ function oceanScene(T, canvas) {
     mirror.position.copy(camera.position);
     mirror.position.y*=-1;
     mirror.lookAt(focus.x,-floor,focus.z);
+    // Include scenery just outside the camera for sloping water facets.
     mirror.projectionMatrix.copy(camera.projectionMatrix);
+    mirror.projectionMatrix.elements[0]*=.69;
+    mirror.projectionMatrix.elements[5]*=.69;
     mirror.updateMatrixWorld();
     vp.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);
     const time=uniforms.clock.value;
