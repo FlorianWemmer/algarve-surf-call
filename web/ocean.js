@@ -399,6 +399,13 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   vec3 longRipples=sin(fetch.x*vec3(.89,.13,-1.27)+fetch.y*vec3(1.4,1.48,1.27)-time*vec3(4.03,3.82,4.2)+vec3(0.,1.2,3.9));
   vec3 shortRipples=sin(fetch.x*vec3(-1.6,-.32,1.01)+fetch.y*vec3(2.71,2.33,2.58)-time*vec3(5.56,4.8,5.21)+vec3(0.,5.1,2.3));
   vec2 bandPass=1.-smoothstep(vec2(1.25),vec2(3.14),stepLength*vec2(1.8,3.15));
+  // The moving lip spans about .70 H. Prevent short ripples under
+  // that footprint from accelerating the entire sheet up and down.
+  // Approximate a low-pass filter over the diameter of the roll.
+  float radius=.70*a;
+  float sheet=pitching*smoothstep(.9,1.5,2.*a)*smoothstep(.36,.91,peak)
+             *(1.-smoothstep(5.,14.,abs(db)));
+  bandPass/=1.+sheet*radius*radius*vec2(2.65,8.2);
   y+=chop*dot(vec3(.74,.52,.427),longRipples*bandPass.x+.55*shortRipples*bandPass.y);
   // Cross two smaller wave trains at different angles and periods.
   float crossSea = 1.-smoothstep(22.,95.,abs(x)+abs(d-29.));
