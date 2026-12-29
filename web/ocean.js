@@ -614,7 +614,7 @@ vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
 }`;
 
 const water = light + atmosphere + staticShadow + `
-uniform float face, wind, drift, alongshore, k, omega, pixelHeight;
+uniform float face, wind, alongshore, k, omega, pixelHeight;
 ${swashLayer}
 uniform mat4 projectionMatrix;
 #ifndef JET
@@ -673,8 +673,14 @@ void main(){
   float bed = texture2D(bathymetry,uv).r*25.5-18.;
   float depth = mix(tide-bed,18.,smoothstep(.45,.49,edge));
   float column = max(0.,depth+world.y);
-  vec2 ripple = p - vec2(.11,drift*.34)*clock;
-  vec2 chop = texture2D(grain,(p-vec2(.36,1.2)*clock)*vec2(.0018,.0045)).gb-.5;
+  // Local wind points downwind. The 256 texel grain field stretches
+  // across it. Advect at the gravity-wave speed for a 2.7 m ripple.
+  float breeze=length(windVelocity);
+  vec2 along=breeze>.1 ? windVelocity/breeze : vec2(0.,1.);
+  vec2 ripple=p-.34*clock*along;
+  vec2 patchUV=mat2(along.y,along.x,-along.x,along.y)*p-vec2(0.,clock*2.07);
+  float unresolved=smoothstep(35.,190.,r);
+  vec2 chop=texture2D(grain,patchUV*vec2(.00145,.00285),-1.3*unresolved).gb-.5;
   vec2 fine = texture2D(grain,ripple*.026).rg + texture2D(grain,(ripple*2.6-vec2(clock*.53,0.))*.026).gb - 1.;
   // Preserve long swells until a crest spans only a few pixels. Range
   // alone cannot tell whether a wave is still resolved from above.
@@ -688,9 +694,14 @@ void main(){
   if(n.y<0.) n=-n;
 #endif
   // Keep metre-scale facets offshore as the finer capillaries filter away.
-  vec2 perturb = fine*(.085+.24*wind)*exp(-.005*r)+chop*(.09+.17*wind)*exp(-.002*r);
+  vec2 perturb = fine*(.085+.24*wind)*exp(-.005*r)+chop*(.09+.17*wind)*(1.-.12*unresolved);
   n = normalize(n+vec3(perturb.x,0.,perturb.y));
   vec3 ray = reflect(-v,n);
+  // Use Cox-Munk mean square slope as a roughness proxy in a Smith
+  // visibility term. Fade in as unresolved facets replace short waves.
+  float variance=(.003+.00512*breeze)*unresolved;
+  float facing=max(.001,v.y+.3*max(0.,dot(n,v)-v.y));
+  float masking=2.*facing/(facing+sqrt(facing*facing+variance*(1.-facing*facing)));
   float fresnel = .021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.);
   float glow = smoothstep(-.14,.62,world.y/max(.1,face))*smoothstep(.05,.5,face);
   glow = mix(.24,glow,resolved);
@@ -736,7 +747,7 @@ void main(){
   body=mix(body,bottomLight,transmission*.76);
   body *= .74 + .3*n.y + .35*n.z;
   // Downward reflections meet water again, not the bright sky.
-  float above=smoothstep(-.07,.05,ray.y);
+  float above=smoothstep(-.07-.07*unresolved,.05+.07*unresolved,ray.y);
   vec3 bounce=mix(body,sky(ray),above);
   float visibility=above;
   if (shoreWeight>0.) {
@@ -787,14 +798,14 @@ void main(){
   // Grazing sunlight contributes little diffuse irradiance on water.
   // Keep specular glints occluded independently of this contrast.
   float diffuseShade=shade*clamp(sunDir.y/.20,0.,1.);
-  vec3 c = mix(body*(1.-.51*diffuseShade),bounce,fresnel);
+  vec3 c = mix(body*(1.-.51*diffuseShade),bounce,fresnel*masking);
   c=mix(c,vec3(.043,.26,.27),.53*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #ifdef JET
   c=mix(c,vec3(.025,.20,.24),underside*.62);
 #endif
   float sun = max(dot(ray,sunDir),0.);
   float spread = 1.+wind*2.+3.*smoothstep(50.,260.,r);
-  c += vec3(1.,.89,.7)*pow(sun,500./spread)*(1.65/spread)*visibility*directSun*(1.-shade);
+  c += vec3(1.,.89,.7)*pow(sun,500./spread)*(1.65/spread)*masking*visibility*directSun*(1.-shade);
   // Broken white water stretches shoreward and fragments into smaller patches.
   // Positive current goes to the right when facing the open sea.
   vec2 driftFoam = p-vec2(alongshore,1.12)*clock;
@@ -2388,7 +2399,7 @@ function oceanScene(T, canvas) {
   const uniforms = {edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     halfWidth:{value:0},straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
-                    omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},alongshore:{value:0},k:{value:0}};
+                    omega:{value:0},closing:{value:0},pitching:{value:0},alongshore:{value:0},k:{value:0}};
   uniforms.shelf={value:Array.from({length:17},()=>new T.Vector4())};
   uniforms.crossing={value:new T.Vector4()};
   uniforms.cloudSteps={value:5};
@@ -3077,7 +3088,6 @@ function oceanScene(T, canvas) {
     uniforms.between.value = rhythm?.[4]!=null && h[0]>0 ? Math.min(1,rhythm[4]/h[0]) : .78;
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? 0;
-    uniforms.drift.value = h[4] === 'x' ? -1 : h[4] === 'n' ? 1 : 0;
     uniforms.closing.value = h[9];
     fillProfiles(spot,offset,width,arc,uniforms.tide.value,h[0],h[9],profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data);
     edgeProfile.needsUpdate=true;
