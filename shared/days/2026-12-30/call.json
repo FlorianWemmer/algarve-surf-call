@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T15:28",
- "data": "2026-12-29T15:28",
+ "made": "2026-12-29T15:42",
+ "data": "2026-12-29T15:42",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -22,19 +22,19 @@
  ],
  "wind": [
   [
-   5,
+   4,
    8,
-   43
+   44
   ],
   [
-   6,
-   13,
-   339
-  ],
-  [
+   5,
    12,
-   22,
-   329
+   324
+  ],
+  [
+   11,
+   21,
+   327
   ]
  ],
  "tides": [
@@ -86,10 +86,10 @@
    [
     "praia-da-rocha",
     10,
-    13,
-    7.1,
-    0.73,
-    "Knee to waist, clean, hardly any wind. Mid tide, dropping. Close-outs likelier after 13:00."
+    12,
+    7.5,
+    0.72,
+    "Knee to waist, clean, hardly any wind. Mid tide, dropping. Too full before 10:00."
    ]
   ],
   "intermediate": [
@@ -156,18 +156,18 @@
    [
     "carrapateira-left",
     10,
-    12,
-    8.5,
-    2.44,
-    "Overhead, clean, hardly any wind. Heavy, lip likely throws. Mid tide, dropping. Too full before 10:00."
+    13,
+    8.0,
+    2.42,
+    "Overhead, clean, hardly any wind. Heavy, lip likely throws. Mid tide, dropping. Too windy after 13:00."
    ],
    [
-    "cordoama",
+    "bordeira",
     9,
     11,
-    7.5,
-    2.66,
-    "Well overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
+    7.8,
+    2.25,
+    "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too full before 09:00."
    ]
   ]
  },
