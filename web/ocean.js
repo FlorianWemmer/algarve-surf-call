@@ -2750,6 +2750,13 @@ function makeRider(T,scene,sea,camera,contact) {
   return {paddle,simplified,board};
 }
 
+function diffuseSky(code) {
+  return code===3 || code>=45;
+}
+function directLight(T,altitude,diffuse) {
+  return T.MathUtils.smoothstep(altitude,0,5)*(diffuse ? .12 : 1);
+}
+
 // Regional scale uses kilometres. The centre is 37.15 N, 8.76 W.
 // The underlying coordinates match engine/basemap.py and the raster bounds.
 function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockFormat) {
@@ -2915,9 +2922,10 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       const distance=Math.hypot(view.x-p.x,view.z-p.z);
       if (distance<closest) {
         closest=distance;
-        const [az,alt]=day().solar[p.id][S.hour].map(a=>a*Math.PI/180);
+        const [azimuth,altitude]=day().solar[p.id][S.hour];
+        const az=azimuth*Math.PI/180, alt=altitude*Math.PI/180;
         stackSun.value.set(Math.sin(az)*Math.cos(alt),Math.sin(alt),-Math.cos(az)*Math.cos(alt))
-          .multiplyScalar(T.MathUtils.smoothstep(alt,0,.09));
+          .multiplyScalar(directLight(T,altitude,diffuseSky(day().sky?.[p.id]?.[S.hour])));
       }
       // Keep rim foam across the 1.25–1.45 km beach transition. Fade
       // before the midpoint between the two Arrifana stacks.
@@ -3001,7 +3009,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ ...motion,sidePass,train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,stackWash,sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,photoFrame, heights:{value:heights}, centre:{value:centre}, detail,
+    uniforms:{ ...motion,sidePass,train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,stackWash,stackSun,schistBounds:{value:new T.Vector4()},sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,photoFrame, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights;
@@ -3083,6 +3091,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       uniform vec2 stackWave;
       uniform sampler2D stackBed;
       uniform float stackSpan,stackWash;
+      uniform vec3 stackSun;
+      uniform vec4 schistBounds;
       varying vec3 world;
       varying vec2 st;
       void main(){
@@ -3112,12 +3122,14 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           vec3 grit=texture2D(grain,xy*1.75).rgb-.5;
           vec3 cover=texture2D(grain,xy*.43+.005*grit.xy).rgb-.5;
           vec2 rough=texture2D(grain,xy*.091+.003*cover.xy).rg-.5;
+          vec3 wall=vec3(0.);
           if (b.y>0.) {
             float fleck=grit.x*.45+grit.y*.3+.25*cover.b;
             float y=b.x+fleck*.42;
             float east=sampleBed(xy+vec2(.02,0.),detail).x-b.x;
             float south=sampleBed(xy+vec2(0.,.02),detail).x-b.x;
             float grade=length(vec2(east,south))*.05;
+            wall=vec3(-east,20.,-south);
             vec3 sea=mix(vec3(.035,.19,.255),vec3(.14,.54,.54),exp(min(0.,y)*.33));
             sea=mix(sea,vec3(.82,.92,.88),(.57+fleck)*(1.-smoothstep(.03,.68,abs(y+.31))));
             sea+=fleck*.087;
@@ -3201,6 +3213,18 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
               c=mix(c,coverRGB*(1.+.15*grit.g),.88*photo*smoothstep(4.,9.,world.y));
             }
           }
+          // An overhead photo stretches across steep faces. Use the
+          // same schist colour and light as the Arrifana stacks.
+          if (b.y>0. && world.y>2. && close>0.) {
+            vec4 d=abs(xy.xyxy-schistBounds);
+            float extent=min(max(d.x,d.y),max(d.z,d.w));
+            float weight=b.y*close*(1.-smoothstep(.54,.78,extent));
+            vec3 n=normalize(wall);
+            weight*=smoothstep(2.,9.,world.y)*(1.-smoothstep(.78,.96,n.y));
+            vec3 light=vec3(.49,.53,.59)+.24*n.y+vec3(.76,.65,.52)*max(0.,dot(n,stackSun));
+            vec3 stone=mix(vec3(.355,.319,.286),c,.12);
+            c=mix(c,stone*light*(1.+.87*grit.r+.40*cover.g+.43*rough.x),weight);
+          }
           c+=vec3(.012,.024,.033)*(cover.b+.45*grit.b)*close*(1.-landMask);
         }
         // Fade along the north-up survey bounds, independent of beach rotation.
@@ -3227,6 +3251,11 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     layer.append(button);
     return {spot,button,x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
   });
+  const schist=terrain.material.uniforms.schistBounds.value;
+  for(const m of markers) {
+    if (m.spot.id==='arrifana') schist.setX(m.x/1000-origin.x).setY(m.z/1000-origin.y);
+    if (m.spot.id==='arrifana-point') schist.setZ(m.x/1000-origin.x).setW(m.z/1000-origin.y);
+  }
   // The coastal grid cannot resolve isolated spires outside the beach
   // survey. Reuse the local outline and profile in regional metres.
   let landmarks;
@@ -4225,9 +4254,9 @@ function oceanScene(T, canvas) {
     // Use a diffuse sky for fog and precipitation. Missing codes retain
     // the default scattered clouds and never change the forecast.
     const code=day().sky?.[spot.id]?.[S.hour];
-    const diffuse=code===3 || code>=45;
+    const diffuse=diffuseSky(code);
     uniforms.cloudBias.value=diffuse ? .29 : code===0 ? -1 : code===1 ? -.1 : 0;
-    uniforms.directSun.value=smoothstep(altitude,0,5)*(diffuse ? .12 : 1);
+    uniforms.directSun.value=directLight(T,altitude,diffuse);
     // Solar elevation in local time. Match the day scene at +6 degrees.
     // Keep a readable blue floor by the end of nautical twilight.
     const daylight=smoothstep(altitude,-12,6);
