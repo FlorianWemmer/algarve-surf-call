@@ -1060,6 +1060,7 @@ float focusing(vec2 src,vec3 sun,float height){
 }
 #endif
 uniform vec4 bedFrame;
+uniform float lateral;
 uniform float tide;
 void main(){
   vec3 v = normalize(cameraPosition-world);
@@ -1067,7 +1068,7 @@ void main(){
   vec2 p = world.xz;
   // Undo the beach rotation and tide-dependent origin shift. Sample the
   // survey south to north, on the same grid as the local ground mesh.
-  vec2 local = p+vec2(0.,bedFrame.z);
+  vec2 local = p+vec2(lateral,bedFrame.z);
   vec2 uv = .5 + mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*local*bedFrame.w;
   float edge = max(abs(uv.x-.5),abs(uv.y-.5));
   float bed = texture2D(bathymetry,uv).r*25.5-18.;
@@ -1395,6 +1396,8 @@ void main(){
 const survey = /*GRID*/null;
 // Sample the same two triangles used by the ground mesh.
 function groundAt(spot,east,north) {
+  east+=spot.shiftE??0;
+  north+=spot.shiftN??0;
   const {n,cell_m:step} = survey, grid=survey.beaches[spot.id], mid=(n-1)/2;
   const x=mid+east/step, y=mid+north/step;
   if (x<0 || y<0 || x>=n-1 || y>=n-1) return -Infinity;
@@ -1418,6 +1421,14 @@ function bendAt(arc,width,x) {
 // The same still-water position as unfolded(), before orbital motion.
 function riderZ(sea,x,z) {
   return z-bendAt(sea.bay.value,sea.halfWidth.value,x);
+}
+// The map pin stays on the central rocks. Beliche's main lineup is
+// in the sandy bay by the steps, on a connected segment of the bank.
+// Translate only the local survey queries, never the forecast or map.
+function breakFrame(spot) {
+  if (spot.id!=='beliche') return spot;
+  const lateral=-120, a=spot.facing*Math.PI/180;
+  return {...spot,lateral,shiftE:lateral*Math.cos(a),shiftN:-lateral*Math.sin(a)};
 }
 // Trace a connected band of breaking water, narrowing at headlands or bars.
 function breakContour(spot,tide,face,arc) {
@@ -2317,7 +2328,7 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
   const returnRoom=Math.max(9,pickup+Math.min(.72/k,1.39*excursion)+3);
   const angle=spot.facing*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
   const rocks=survey.rocks[spot.id].map(({xy:[e,n],outline})=>
-    [e,n,4+Math.max(...outline.map(([x,y])=>Math.hypot(x-e,y-n)))]);
+    [e-(spot.shiftE??0),n-(spot.shiftN??0),4+Math.max(...outline.map(([x,y])=>Math.hypot(x-e,y-n)))]);
   function add(x,d,depthNeeded=Math.max(.65,face/.78)) {
     const q=offset+d-29+bendAt(arc,width,x), e=c*x+s*q, n=-s*x+c*q;
     if (rocks.some(([u,v,r])=>Math.hypot(e-u,n-v)<r)) return;
@@ -2372,6 +2383,11 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
   if (riding && bases.length<count && count>1 && spot.id!=='tonel') {
     const outside=add(9,29,1);
     if (outside && bases[1]?.attempt) outside.follow=true;
+  }
+  // A smaller group can wait off Beliche’s central rock tongue.
+  // These seats come from the same visible crowd as the main bay.
+  if (spot.id==='beliche' && count>6) {
+    for (const [x,d] of [[108,36],[117,42]]) if (clear(x,d)) add(x,d);
   }
   // Stills cover only these hours, faces and tides. Reserve the first
   // five places for the illustrated peak, including competing riders.
@@ -3616,10 +3632,11 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     if(!(face>0) || !(period>0) || angle==null || Math.abs(angle)>=90) return false;
     if (forecast!==h) {
       const theta=m.spot.facing*Math.PI/180, a=angle*Math.PI/180, tide=day().sea[S.hour];
-      const fit=breakContour(m.spot,tide,face,profile);
-      const q=fit?.offset??offshoreDistance(m.spot,tide,face);
+      const frame=breakFrame(m.spot);
+      const fit=breakContour(frame,tide,face,profile);
+      const q=fit?.offset??offshoreDistance(frame,tide,face);
       const width=fit?.width??0, arc=trainArc.value;
-      setTrains(motion,m.spot,q,width,profile,face,period,tide);
+      setTrains(motion,frame,q,width,profile,face,period,tide);
       const k=motion.k.value;
       for(let i=0;i<17;i++) {
         arc[2*i]=bendAt(profile,width,50*(i-8));
@@ -3627,7 +3644,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       }
       trainAxis.value.set(Math.sin(theta),-Math.cos(theta),straightenSpan(profile,width),bankTangent(profile,width));
       train.value.set(k*Math.sin(a),k*Math.cos(a),2*Math.PI/period,0);
-      trainStart.value.set(m.x+q*Math.sin(theta),m.z-q*Math.cos(theta),face/.78,0);
+      trainStart.value.set(m.x+(frame.shiftE??0)+q*Math.sin(theta),m.z-(frame.shiftN??0)-q*Math.cos(theta),face/.78,0);
       forecast=h;
     }
     trainStart.value.w=clock-2;
@@ -4163,11 +4180,12 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       if (landmarks) landmarks.mesh.visible=visible;
     },
     locations:markers,preview,
-    anchor(spot, offshore) {
+    anchor(spot, offshore, lateral) {
       const m = markers.find(entry=>entry.spot===spot);
       region.rotation.y = spot.facing*Math.PI/180;
       centre.set(m.x/1000-terrain.position.x,m.z/1000-terrain.position.z);
       region.position.set(-m.x,0,-m.z).applyQuaternion(region.quaternion);
+      region.position.x -= lateral;
       region.position.z += offshore-29;
     },
     project(view) {
@@ -4249,6 +4267,7 @@ function oceanScene(T, canvas) {
   const uniforms = {...waveUniforms(T),edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     halfWidth:{value:0},straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
                     excursion:{value:0},closing:{value:0},pitching:{value:0},alongshore:{value:0}};
+  uniforms.lateral={value:0};
   uniforms.cloudSteps={value:5};
   uniforms.cloudBias={value:0};
   uniforms.windVelocity={value:new T.Vector2()};
@@ -4804,7 +4823,7 @@ function oceanScene(T, canvas) {
       overview.showLandmarks(near<1 && view.r<14000);
       const floor=Math.max(floorAt(view.x,view.z),overview.landmarkFocus(view.x,view.z));
       const eyeX=focus.x+reach*Math.sin(az), eyeZ=focus.z+reach*Math.cos(az);
-      const rock=near>0 ? coast.geometry.userData.height(eyeX,eyeZ-coast.position.z) : -Infinity;
+      const rock=near>0 ? coast.geometry.userData.height(eyeX-coast.position.x,eyeZ-coast.position.z) : -Infinity;
       const under=Number.isFinite(rock) ? Math.max(0,rock-uniforms.tide.value)
         : floorAt(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
       const peak=overview.landmarkAt(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
@@ -5041,7 +5060,7 @@ function oceanScene(T, canvas) {
     const tonel=beach.spot.id==='tonel', arrifana=beach.spot.id==='arrifana';
     // Aim between the takeoff and the first turn. On the long point
     // views, look down the line so the headland stays behind the riders.
-    const x=tonel ? 2 : arrifana ? -2 : -1, z=6.7-coast.position.z-14*lead;
+    const x=(tonel ? 2 : arrifana ? -2 : -1)-coast.position.x, z=6.7-coast.position.z-14*lead;
     const azimuth=tonel ? -1.35 : arrifana ? 1.19 : -.52;
     const c=Math.cos(bearing), s=Math.sin(bearing);
     const side=lerp(.2,.43,smoothstep(camera.aspect,.5,1.35));
@@ -5128,7 +5147,8 @@ function oceanScene(T, canvas) {
     uniforms.tide.value = day().sea[S.hour];
     coast.material.uniforms.recentHigh.value=day().recentHigh[S.hour];
     groundDirty=true;
-    const crossing = breakContour(spot,uniforms.tide.value,h[0],uniforms.bay.value);
+    const section=breakFrame(spot), lateral=section.lateral??0;
+    const crossing = breakContour(section,uniforms.tide.value,h[0],uniforms.bay.value);
     const width = uniforms.halfWidth.value = crossing?.width ?? 0;
     const [degrees,spread] = day().incidence[spot.id][S.hour] ?? [0,0];
     // Positive bearings arrive from the right. Remove the contour slope at
@@ -5139,27 +5159,30 @@ function oceanScene(T, canvas) {
     const tangent = bankTangent(arc,width);
     uniforms.bankSlope.value=tangent;
     uniforms.incidence.value.set(Math.sin(theta)+normal*tangent,normal,.2+.8*clamp(spread/15,0,1));
-    const offset = crossing?.offset ?? offshoreDistance(spot,uniforms.tide.value,h[0]);
+    const offset = crossing?.offset ?? offshoreDistance(section,uniforms.tide.value,h[0]);
     if (!fresh && !changed) {
       const delta=offset-coast.position.z;
       const focus=flight ? flight.to : view;
       focus.x+=Math.sin(bearing)*delta;
       focus.z-=Math.cos(bearing)*delta;
     }
+    uniforms.lateral.value=lateral;
+    uniforms.reef.value.x-=lateral+coast.position.x;
+    coast.position.x=-lateral;
     uniforms.reef.value.y += offset-coast.position.z;
     coast.position.z = offset;
     uniforms.bedFrame.value.set(Math.cos(bearing),Math.sin(bearing),29-offset,1/(survey.n*survey.cell_m));
     const crowd=day().light.includes(D.hours[S.hour]) ? day().crowd?.[spot.id]?.[S.hour] : null;
-    overview.anchor(spot,offset);
+    overview.anchor(spot,offset,lateral);
     if ((fresh || changed) && !manual) {
       // Start a chosen break on its example set. Keep free flight continuous.
       uniforms.clock.value=0;
       home();
     }
-    setTrains(uniforms,spot,offset,width,arc,h[0],period,uniforms.tide.value);
+    setTrains(uniforms,section,offset,width,arc,h[0],period,uniforms.tide.value);
     const k=uniforms.k.value, kh=k*Math.max(.2,h[0]/.78);
     uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
-    lineup=placeLineup(spot,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value,D.hours[S.hour]);
+    lineup=placeLineup(section,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value,D.hours[S.hour]);
     // Keep one stationary scale reference outside daylight, without
     // suggesting anyone is attempting a ride.
     if (altitude<-.83) {
@@ -5170,7 +5193,7 @@ function oceanScene(T, canvas) {
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? 0;
     uniforms.closing.value = h[9];
-    fillProfiles(spot,offset,width,arc,uniforms.tide.value,h[0],h[9],profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data);
+    fillProfiles(section,offset,width,arc,uniforms.tide.value,h[0],h[9],profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data);
     edgeProfile.needsUpdate=true;
     profileHeight.needsUpdate=profileRoller.needsUpdate=true;
     const chance=day().feel?.[spot.id]?.[S.hour]?.[0];
