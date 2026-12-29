@@ -496,7 +496,7 @@ function beachMap(host, opts) {
         if (!draw.length) draw = free(nudged, true).slice(0, 1);      // crowded: one arrow at least
         if (!draw.length) return "";
         if (Math.abs(along) >= .2 && !draw.some(q => q[3])) { const side = nudged.filter(q => q[3]), more = free(side); draw = draw.concat((more.length ? more : free(side, true)).slice(0, 1)); }      // "to the right" beside the map needs its arrow
-        if (arrows.some(q => !q[3]) && !draw.some(q => !q[3])) { const out = nudged.filter(q => !q[3]), more = free(out); draw = draw.concat((more.length ? more : free(out, true)).slice(0, 1)); }      // and so does "goes out at the right end"
+        if (arrows.some(q => !q[3]) && !draw.some(q => !q[3])) { const ways = arrows.filter(q => !q[3]), out = [0, 30, -30, 46, -46, 62, -62].flatMap(dx => [0, 16, 32, -14].flatMap(n => ways.map(([x, y, a, s]) => [x + dx, y - n, a, s]))), more = free(out); draw = draw.concat((more.length ? more : free(out, true)).slice(0, 1)); }      // and so does "goes out at the right end"
         shown.add("current");
         const wing = small ? 5 : 6, count = [2, 2, 3, 4][word], one = i => { const y = i * (len - wing) / (count - 1) - len / 2; return `M${-wing} ${f1(y + wing * .8)}L0 ${f1(y)}L${wing} ${f1(y + wing * .8)}`; }, d = [...Array(count)].map((_, i) => one(i)).join("");
         return group("current", draw.map(([x, y, a]) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" class="bm-flow${word === 3 ? " bm-bad" : word === 2 ? " bm-care" : ""}"><path class="bm-flowback" d="${d}"/><path class="bm-flowline" d="${d}"/></g>`).join(""));

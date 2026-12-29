@@ -125,7 +125,7 @@ function surfFacts(D) {
     return t && both ? Math.min(1, both / tideFit(id, t.part)) : Math.max(lerp(force(r), {n: ONSHORE, c: ACROSS, x: OFFSHORE}[r[4]]), both);
   }
   const WIND = {n: ["onshore", "sea wind", "from the sea"], c: ["crossshore", "side wind", "along the beach"], x: ["offshore", "land wind", "from the land"]};      // icon, name, where it blows
-  const gusty = r => r[2] >= 18 && r[2] >= 1.5 * r[1], carries = r => r[4] === "x" && r[1] >= 25;      // carries: takes a beginner out to sea
+  const gusty = r => r[2] >= 18 && r[2] >= 1.5 * r[1], carries = r => r[4] === "x" && r[1] >= 25, tugs = r => r[4] === "x" && !carries(r) && (r[1] >= 20 || r[2] >= 35);      // carries: takes a beginner out to sea. tugs: not yet, but the gusts do
   const texture = s => s > .85 ? "smooth" : s > .7 ? "mostly smooth" : s > .45 ? "bumpy" : s > .2 ? "messy" : "ruined";
 
   // every high and low around this day: [minutes from midnight, metres above mean sea level, kind]
@@ -267,6 +267,7 @@ function surfFacts(D) {
       const make = (i, value, note, t) => fact("wind", i, "Wind", value, note, t);
       if (r[1] < 6) return make("wind", gusts ? "Gusty wind" : "Hardly any wind", `${r[1]} km/h${r[2] >= 14 ? `, gusts of ${r[2]}` : ""}: ${waves}`, tone);
       if (q.level === "beginner" && carries(r)) return make(icon, value, `${r[1]} km/h: it pushes you out to sea`, "danger");
+      if (q.level === "beginner" && tugs(r)) return make(icon, value, `${r[1]} km/h, gusts of ${r[2]} out to sea: stay where you can stand`, "care");
       const lee = r[4] !== "x" && s > .7 && s - rough > .15;
       return make(icon, value, `${r[1]} km/h${gusts ? `, gusts of ${r[2]}` : ""}${gusts && lee ? "" : `${gusts ? "," : ""} from the ${compass(r[3])}`}${lee ? ", but sheltered here" : ""}: ${waves}`, tone);
     },
@@ -450,7 +451,7 @@ function surfFacts(D) {
     const way = F.direction && sides(day, q, spot), heavy = beginner && L.learn && L.learn[q.board] < .9 ? ` A foam board is easier than a ${rides}.` : "";
     const plus = [way && way.front && "you ride facing them", F.wind.note.includes("sheltered") && clean > .85 && "the beach is sheltered from the wind"].filter(Boolean);
     // [as a sentence, as a thing, does it belong on top of the page? The rest stands beside it as a fact]. Danger first
-    const danger = [red && ["there is an official warning for waves", "an official warning for waves", 1], out && [`there is ${out}`, out, 1], force === 3 && [`the current is dangerous${at}`, `a dangerous current${at}`, 1], force === 2 && [`the current is strong${at}`, `a strong current${at}`, beginner]].filter(Boolean);
+    const danger = [red && ["there is an official warning for waves", "an official warning for waves", 1], out && [`there is ${out}`, out, 1], !out && beginner && N.some(k => tugs(day.h[spot][k])) && ["strong gusts blow out to sea", "strong gusts out to sea", 1], force === 3 && [`the current is dangerous${at}`, `a dangerous current${at}`, 1], force === 2 && [`the current is strong${at}`, `a strong current${at}`, beginner]].filter(Boolean);
     const poor = score < 5.5, top = poor ? drags(q, day, spot, n).filter(x => !(out && /gusts|the wind/.test(x[1]))).slice(0, 2).map(x => [x[1], x[2], 1]) : [];
     const minus = poor ? [...danger.filter(x => x[2]), ...top, ...danger.filter(x => !x[2]).map(x => [x[0], x[1], top.length < 2])]
       : [...danger, armsFor(q, spot, face, period) < .7 && ["it is hard work for your arms", "hard work for your arms", 1], closing >= .35 && ["some waves break all at once", "some waves that break all at once", 1], !beginner && way && way.front === false && ["you ride with your back to the wave"],
