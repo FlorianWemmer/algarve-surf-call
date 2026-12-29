@@ -802,6 +802,13 @@ $('answer').onclick = e => {
   $('eyes').scrollLeft = left; const on = $('eyes').querySelector('[aria-pressed=true]');
   on.focus({preventScroll: true}); on.scrollIntoView({block: 'nearest', inline: 'nearest'});
 };
+// With four or more friends the switch scrolls: whose page this is stays in sight.
+function showMine() {
+  const mine = $('eyes')?.querySelector('[aria-pressed=true]'); if (!mine) return;
+  const x = mine.getBoundingClientRect(), all = $('eyes').getBoundingClientRect();
+  $('eyes').scrollLeft += (x.left + x.right - all.left - all.right) / 2;
+}
+document.fonts?.addEventListener('loadingdone', showMine);      // the names are wider in our own font
 function drawBeach() {
   const s = spots[S.spot], d = day(), r = beachRow(), p = profile;
   const v = r.ok ? F.verdict(d, s.id, p, r, r.score) : null, gone = over(d, r.until), own = s.cams.some(c => !c.nearby), better = !r.ok && good()[0];
@@ -822,6 +829,7 @@ function drawBeach() {
   $('answer').innerHTML = `<h1 style="--len:${s.name.length}">${esc(s.name)}</h1>
     <div class="call">${r.ok ? bigScore(r.score, d.conf === 'low', v?.word === 'Look first') : ''}${r.ok && !gone ? whenLine(r.from, r.until, true) : `<p class="when"><span>${esc(whyNot(r).replace(/, [\d.]+ m$| at \d\d:\d\d$/, ''))}</span></p>`}</div>${group() ? eyes() : ''}
     ${better ? `<p class="line"><a href="${address(better.spot)}">Better: ${esc(spots[better.spot].name)}${icon('chevron-right', 18)}</a></p>` : why ? `<p class="line">${say(why)}</p>` : ''}`;
+  showMine();
   $('tools').innerHTML = `<button data-set>Next set</button><button data-full aria-label="3D view in fullscreen" title="Fullscreen">${icon('expand', 20)}</button>`;
   $('hour').innerHTML = '<div class="slide"></div><dl class="stats" id="sceneNow"></dl>';
   $('beach').innerHTML = `<div id="notes">${aged()}${notices(d, s)}<div id="first"></div></div>
