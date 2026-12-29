@@ -4233,6 +4233,13 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
 
 function oceanScene(T, canvas) {
   const renderer = new T.WebGLRenderer({canvas, powerPreference:'low-power', alpha:false});
+  // WebGL 1 can create a context while lacking the 32-bit terrain
+  // indices, fragment derivatives or two profile lookups per vertex.
+  if (!renderer.capabilities.isWebGL2 && (!renderer.extensions.has('OES_element_index_uint') ||
+      !renderer.extensions.has('OES_standard_derivatives') || renderer.capabilities.maxVertexTextures<2)) {
+    renderer.dispose();
+    throw new Error('Missing WebGL terrain or wave features');
+  }
   // Custom shaders already emit display RGB. Match the render targets'
   // program key so shadows and mirrors reuse the same shaders on screen.
   renderer.outputColorSpace=T.LinearSRGBColorSpace;
@@ -4900,6 +4907,26 @@ function oceanScene(T, canvas) {
     dirty = true;
     if (!frame) frame = requestAnimationFrame(render);
   }
+  // Release the old context's terrain and imagery listeners before
+  // a beach switch or resize can try to delete their GPU handles.
+  canvas.addEventListener('webglcontextlost',()=>{
+    coast?.traverse(o=>o.geometry.dispose());
+    for (const root of [coast,overview.region]) root?.traverse(o=>{
+      for (const uniform of Object.values(o.material?.uniforms??{}))
+        if (uniform.value?.isTexture) uniform.value.dispose();
+    });
+    targetView.dispose();
+    riderView.dispose();
+  });
+  // Three rebuilds GPU resources after context loss. The old frame,
+  // static shadows and reflections are gone even while paused.
+  canvas.addEventListener('webglcontextrestored',()=>{
+    renderer.setClearColor(0,0);
+    groundDirty=true;
+    mirroredTime=-Infinity;
+    previous=0;
+    invalidate();
+  });
   const resize=new ResizeObserver(()=>{
     const fit=regional ? aerial() : null;
     maxRange=(fit?.r??wide())*1.18;
