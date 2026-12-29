@@ -305,6 +305,9 @@ float phaseAt(float x, float d, float time) {
   return k*alongWave(x,d) + omega*(time-2.) + spread*(.28*sin(x*.087+d*.04) + .12*sin(x*.28));
 }
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
+float harmonicProfile(float p){
+  return (p+.18*(2.*p*p-1.)+.05*p*(4.*p*p-3.))/1.05;
+}
 vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   float stepAngle=k*dot(abs(incidence.xy),cell);
   float x = base.x, d = -base.z;
@@ -413,6 +416,25 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   // Carry the gaps between breaking sections into the roller. Let the
   // bores spread as they cross the remaining distance to the shoreline.
   float bore=inside*mix(lip,1.,smoothstep(0.,bank,bank-d));
+  // A developed bore has a steep front even after the jet disappears.
+  if(bore>0. && incidence.y>.38 && H>.25){
+    float angle=mod(-phase,6.2831853);
+    float rate=k*incidence.y;
+    float age=(slope+(bank-d)*rate)/omega;
+    float developed=smoothstep(1.5,2.55,age*sqrt(9.81/face));
+    if(developed>0.){
+      // Shorten the front and lengthen the back. The two half cycles
+      // retain the same extrema and cancel the mean shift at fixed depth.
+      float orbital=1.-travel*rate*incidence.y;
+      // Across 2H a harmonic phase of 2pi/3.7 drops about .73H
+      // (20 degrees). Let turbulent sections reach the toe unevenly.
+      float boil=sin(1.53*x-2.4*time)*cos(.76*x+1.7*time);
+      float front=clamp((3.7+.45*crossSea*boil)*H*rate/orbital,.24,3.14159265);
+      float u=angle<front ? angle/front : 1.+(angle-front)/(6.2831853-front);
+      float energy=pass.z*bore*developed*smoothstep(.25,.8,H);
+      y+=a*energy*(harmonicProfile(cos(3.14159265*u))-harmonicProfile(peak));
+    }
+  }
   crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),bore,mix(group,localGroup,inside));
   // The grid, board and spray all use the same shore-relative coordinates.
   // Keep the denser grid rows centred on the surveyed depth contour.
