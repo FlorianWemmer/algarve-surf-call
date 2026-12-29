@@ -1350,7 +1350,10 @@ function seaTiles(T,fine) {
   const slab=bubbles(7,warp,1.1), block=bubbles(19,warp,.9), chip=bubbles(53,warp,.8), rock=new Uint8Array(4*m*m);
   const facet=(b,j,cells)=>{
     const c=b.cell[j], turn=6.2832*b.px[c]*7, x=(j%m)*cells/m, y=Math.floor(j/m)*cells/m;
-    const dx=x-Math.round(x-b.px[c])-b.px[c], dy=y-Math.round(y-b.py[c])-b.py[c];
+    // Offset from the block's own seed, across the edge of the tile if nearer.
+    let dx=x-c%cells-b.px[c], dy=y-Math.floor(c/cells)-b.py[c];
+    dx-=Math.round(dx/cells)*cells;
+    dy-=Math.round(dy/cells)*cells;
     return b.py[c]*.75+.42*(dx*Math.cos(turn)+dy*Math.sin(turn));
   };
   for (let j=0;j<m*m;j++) {
@@ -1921,9 +1924,9 @@ void main(){
   // Dense froth stands proud of the surface. Light its relief, letting
   // the detail go once a pixel spans several bubbles.
   // Difference the tile, as screen derivatives leave 2 x 2 pixel blocks.
-  float step=max(.03,pixel), relief=frothRelief(foamAt(film,amount,pixel));
-  vec2 rise=vec2(frothRelief(foamAt(film+vec2(step,0.),amount,pixel)),frothRelief(foamAt(film+vec2(0.,step),amount,pixel)))-relief;
-  rise*=(1.-smoothstep(.04,.30,pixel))/step;
+  float apart=max(.03,pixel), relief=frothRelief(foamAt(film,amount,pixel));
+  vec2 rise=vec2(frothRelief(foamAt(film+vec2(apart,0.),amount,pixel)),frothRelief(foamAt(film+vec2(0.,apart),amount,pixel)))-relief;
+  rise*=(1.-smoothstep(.04,.30,pixel))/apart;
   vec3 foamN=normalize(n-rise.x*vec3(1.,0.,0.)-rise.y*vec3(0.,-n.z,n.y));
   // Split sky fill from diffuse sunlight on the aerated face.
   float litFoam=directSun*(1.-shade);
@@ -3087,7 +3090,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         float rust=bed3.z+.22*(macro.r-.5);
         vec3 rockAlbedo=mix(mix(vec3(.80,.715,.56),vec3(.68,.51,.33),smoothstep(.50,.74,rust)),
                             mix(vec3(.385,.375,.36),vec3(.43,.365,.29),smoothstep(.46,.70,rust)),schist);
-        rockAlbedo=mix(rockAlbedo,vec3(.76,.725,.65),(1.-schist)*smoothstep(.52,.34,rust));
+        rockAlbedo=mix(rockAlbedo,vec3(.76,.725,.65),(1.-schist)*(1.-smoothstep(.34,.52,rust)));
         rockAlbedo=mix(rockAlbedo,vec3(.50,.42,.35),west);
         // Wind and feet pock the dry sand. The last tide leaves it smooth.
         float dry=smoothstep(.1,.9,bed.y-recentHigh);
