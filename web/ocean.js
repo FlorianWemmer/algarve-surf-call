@@ -2778,7 +2778,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   const origin=new T.Vector2(((-9.002-8.162)/2+8.76)*kx,(37.15-(36.94+37.61)/2)*ky);
   const stackFrame={value:new T.Vector4()}, stackWind={value:new T.Vector4()}, stackWave={value:new T.Vector2()};
   const stackSun={value:new T.Vector3()}, stackBed={value:null}, stackSpan={value:128};
-  const coastPhoto={value:null}, coastMapped={value:0};
+  const coastPhoto={value:null}, photoFrame={value:new T.Vector3()};
   const inland={value:null}, inlandFrame={value:new T.Vector3()};
   const prior={value:null}, priorFrame={value:new T.Vector3()};
   let requested, failed, loadedAt;
@@ -2866,11 +2866,13 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     train.value.w*=1-smoothstep(footprint,.7,1.8);
     return train.value.w>.04;
   }
-  function update(view,local) {
+  function update(view,photo,texture) {
     uplands(view);
-    // Reuse the existing beach texture as the detailed mesh fades.
-    coastPhoto.value=local?.ortho.value ?? null;
-    coastMapped.value=local?.mapped.value ?? 0;
+    // The photo follows the focus before any beach is selected. Its
+    // footprint is independent of the last local mesh's origin.
+    coastPhoto.value=texture;
+    if (photo) photoFrame.value.set(photo.x/1000-origin.x,photo.z/1000-origin.y,
+      1-T.MathUtils.smoothstep(view.r,2200,3100));
     stackFrame.value.z=0;
     seaLevel.value=day().sea[S.hour] ?? 0;
     middle.set(view.x/1000-origin.x,view.z/1000-origin.y);
@@ -2968,7 +2970,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ ...motion,sidePass,train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,coastMapped, heights:{value:heights}, centre:{value:centre}, detail,
+    uniforms:{ ...motion,sidePass,train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,photoFrame, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights;
@@ -3040,7 +3042,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         vec4 p=texture2D(photo,.5+d*vec2(1.,-1.)/5.12);
         return vec4(p.rgb,1.)*(p.a*w);
       }
-      uniform float coastMapped;
+      uniform vec3 photoFrame;
       uniform float detail,opacityScale;
       uniform vec2 centre;
       uniform vec4 train,trainStart,stackFrame;
@@ -3158,10 +3160,10 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           }
           // DGT tile is north up in the marker's frame. Limit to dry
           // uplands so the photographed waterline never replaces today's tide.
-          if(coastMapped>0. && detail<1.) {
-            vec2 d=xy-centre;
+          if(photoFrame.z>0. && detail<1.) {
+            vec2 d=xy-photoFrame.xy;
             float radius=length(d*d);
-            float photo=close*(1.-smoothstep(.75,1.,detail))*(1.-smoothstep(.06,.61,radius));
+            float photo=photoFrame.z*close*(1.-smoothstep(.75,1.,detail))*(1.-smoothstep(.06,.61,radius));
             if(photo>0.) {
               vec3 rgb=texture2D(coastPhoto,.5+d*vec2(.625,-.625)).rgb;
               vec3 coverRGB=max(vec3(0.),(rgb-.12)*vec3(1.13,1.12,1.06));
@@ -3848,6 +3850,45 @@ function oceanScene(T, canvas) {
     const close=1-smoothstep(Math.log(r),Math.log(140),Math.log(1200));
     return lerp(regionalFov,Math.max(fov,bay),close*(1-smoothstep(metres,420,740)));
   }
+  // Use one beach tile for both the regional approach and the full survey.
+  let photo, texture=null, wanted, pending, retry;
+  const loader=new T.TextureLoader();
+  function updateImagery() {
+    let focus=beach;
+    if (regional) {
+      const hit=view.r<3100 && closest();
+      focus=hit && hit.metres<800 ? hit.nearest : null;
+      // Avoid cycling between nearby markers inside one clear footprint.
+      if (focus && wanted && Math.hypot(view.x-wanted.x,view.z-wanted.z)<400) focus=wanted;
+    }
+    if (wanted!==focus || (!regional && retry)) {
+      wanted=focus;
+      retry=false;
+      pending=null;
+      if (focus && focus!==photo) {
+        const approach=regional;
+        const request=pending=loader.load('land/'+focus.spot.id+'.webp',map=>{
+          if (pending!==map) { map.dispose(); return; }
+          pending=null;
+          texture?.dispose();
+          texture=map;
+          texture.anisotropy=2;
+          photo=focus;
+          mirroredTime=-Infinity;
+          invalidate();
+        },undefined,()=>{
+          // One retry on entering the beach if its approach failed.
+          if (pending===request) { pending=null; retry=approach; invalidate(); }
+        });
+      }
+    }
+    if (coast) {
+      const local=coast.material.uniforms;
+      local.ortho.value=photo===beach ? texture : null;
+      local.mapped.value=photo===beach ? 1 : 0;
+    }
+    overview.update(view,photo,texture);
+  }
   function render(ms) {
     frame = 0;
     if (canvas.style.visibility === 'hidden' || !visible || document.hidden || !canvas.clientWidth) return;
@@ -3863,7 +3904,7 @@ function oceanScene(T, canvas) {
       dirty = false;
       const w = canvas.clientWidth, h = canvas.clientHeight;
       camera.aspect = w/h;
-      overview.update(view,coast?.material.uniforms);
+      updateImagery();
       const focus=overview.project(view);
       // Blend for a short time, never indefinitely at a fixed zoom.
       const local=beach && (!regional || (overview.detail.value>0 && view.r<target));
@@ -4187,16 +4228,6 @@ function oceanScene(T, canvas) {
       for (const i of survey.unrocked[spot.id]) bottom.image.data[2*i+1]=255;
       bottom.needsUpdate=true;
       village(T,spot,coast,uniforms);
-      const selected=coast;
-      const map=new T.TextureLoader().load('land/'+spot.id+'.webp',texture=>{
-        if (coast!==selected) { texture.dispose(); return; }
-        texture.anisotropy=2;
-        selected.material.uniforms.ortho.value=texture;
-        selected.material.uniforms.mapped.value=1;
-        mirroredTime=-Infinity;
-        invalidate();
-      },undefined,()=>map.dispose());
-      selected.material.addEventListener('dispose',()=>map.dispose());
       reflected.add(coast);
       // Link the beach programs together while flying in. No extra
       // draws, and no compilation for overview-only visits.
