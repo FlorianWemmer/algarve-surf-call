@@ -275,7 +275,11 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   float z = -d + pass.x*travel*slope*incidence.y + breaking*a*(.26*peak+.19*cap*cap*cap*cap);
   // Cross seas and short wind ripples ride on the shoaling set.
   float chop = (.012 + .085*wind)*min(1.,face*2.)*(1.-smoothstep(18.,68.,abs(x)+abs(d-29.)));
-  y += chop*(sin(x*.89 + d*1.4 + time*4.) + .55*sin(d*2.71-x*1.6+time*5.6));
+  // Spread short waves into two bands. Each side component follows
+  // omega = sqrt(g |k|). Preserve the mean square amplitude per band.
+  vec3 longRipples=sin(x*vec3(.89,.13,1.27)+d*vec3(1.4,1.48,.76)+time*vec3(4.,3.82,3.81)+vec3(0.,1.2,3.9));
+  vec3 shortRipples=sin(x*vec3(-1.6,-.32,-2.01)+d*vec3(2.71,2.33,1.58)+time*vec3(5.6,4.80,5.01)+vec3(0.,5.1,2.3));
+  y+=chop*dot(vec3(.74,.52,.427),longRipples+.55*shortRipples);
   // Cross two smaller wave trains at different angles and periods.
   float crossSea = 1.-smoothstep(22.,95.,abs(x)+abs(d-29.));
   y += a*crossSea*(.08*sin(x*.37+d*.43+time*1.8)+.055*sin(d*.62-x*.24+time*2.48));
@@ -340,6 +344,11 @@ float jetEdge(float x,float t) {
   float scallop=.55*sin(3.2*x+2.*clock)+.45*sin(8.3*x-3.*clock);
   return .061*scallop*smoothstep(.23,.7,t)*(1.-smoothstep(.79,.96,t));
 }
+// Height of the aerated receiver under the collapsing sheet.
+float jetSplash(float s,float age,float crash){
+  float dx=s-1.-.8*max(0.,age-1.);
+  return crash*(1.-smoothstep(.12,.81,abs(dx)));
+}
 vec3 jetFace(vec3 base,vec2 cell,vec3 C,vec4 j,out vec4 crest,out float impact){
   impact=0.;
   float H;
@@ -351,8 +360,7 @@ vec3 jetFace(vec3 base,vec2 cell,vec3 C,vec4 j,out vec4 crest,out float impact){
     if(s>0.) p.y=mix(p.y,wall,w*(1.-smoothstep(1.25,5.3,s)));
     // Roll the near-impact jet into a spreading band of aerated water.
     float crash=w*smoothstep(.9,1.08,j.z)*(1.-smoothstep(1.25,1.85,j.z));
-    float dx=s-1.-.8*max(0.,j.z-1.);
-    float splash=crash*(1.-smoothstep(.12,.81,abs(dx)));
+    float splash=jetSplash(s,j.z,crash);
     p.y+=j.y*j.w*.25*splash*smoothstep(1.,1.13,j.z);
     // Keep aeration on the face as the upper sheet disappears.
     float spent=crash*smoothstep(1.,1.21,j.z)*smoothstep(-.08,.85,s)*(1.-smoothstep(1.,1.45,s));
@@ -662,7 +670,7 @@ vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
 
 const water = light + atmosphere + staticShadow + `
 #ifdef JET
-varying float jetU;
+varying float jetU, jetGap;
 #endif
 uniform float face, wind, alongshore, k, omega, pixelHeight;
 ${swashLayer}
@@ -943,7 +951,7 @@ void main(){
   // Let the aerated edge thin into filaments before it leaves the sheet.
   vec2 rim=vec2(world.x,jetU);
   float drop=.62*noiseAt(rim*vec2(12.,9.))+.38*noiseAt(rim*vec2(60.,52.));
-  alpha=1.-smoothstep(.75+.19*drop,1.,jetU);
+  alpha=(1.-smoothstep(.75+.19*drop,1.,jetU))*smoothstep(.01,.085,jetGap);
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
 }`;
@@ -2777,7 +2785,7 @@ function oceanScene(T, canvas) {
   const lipMesh=new T.Mesh(new T.PlaneGeometry(70,1,200,22),new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,extensions:{derivatives:true},
     transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:waves+`
-    varying float jetU;
+    varying float jetU, jetGap;
     varying vec3 world, swellNormal;
     varying float sourceFoam,impactFoam;
     varying vec4 crest;
@@ -2808,6 +2816,12 @@ function oceanScene(T, canvas) {
       swellNormal=vec3(0.,1.,0.);
       crest=vec4(0.,.12+.47*smoothstep(.35,1.,u)+.36*smoothstep(.94,1.22,j.z),0.,1.);
       jetU=u;
+      // The sheet can meet the rising water anywhere along its span,
+      // well before the free edge disappears. Fade across that seam.
+      float s=(world.z-C.z)/max(.01,j.x*j.w);
+      float splash=jetSplash(s,j.z,smoothstep(.9,1.08,j.z));
+      float receiver=C.y-j.y*j.w*(cavity(s)-.25*splash*smoothstep(1.,1.13,j.z));
+      jetGap=mix(1.,(world.y-receiver)/max(.25,j.y*j.w),smoothstep(.94,1.04,j.z));
       sourceFoam=0.;
       impactFoam=smoothstep(.85,1.1,j.z)*smoothstep(.42,.95,u)*(1.-collapse);
       gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
