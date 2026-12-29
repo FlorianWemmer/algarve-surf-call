@@ -63,7 +63,7 @@ window.sampleFoam=async ({key,cell,angle,rhythm,tide,along,points})=>{
   cam.up.set(0,0,-1);
   cam.lookAt(coast.position.x,0,coast.position.z-29);
   const pixels=new Uint8Array(4*width*height), frames=[];
-  sky.visible=false;
+  sky.visible=puffs.visible=spray.visible=false;
   for(let f=0;f<31;f++){
     uniforms.clock.value=(f+.5)*uniforms.interval.value/31;
     renderer.render(scene,cam);
