@@ -3,10 +3,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
+const source = ['shore','ocean'].map(name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8')).join('\n');
+const {planTrips,tripAt,turnTo,stays,track,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
+  '\n;({planTrips,tripAt,turnTo,stays,track,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
 
 // Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
@@ -161,6 +161,7 @@ survey.cell_m=20;
 survey.beaches={test:Array.from({length:81*81},(_,i)=>-20*(Math.floor(i/81)-39))};
 // Recentring the riding section preserves the regional marker.
 const pin={id:'beliche',facing:210};
+survey.lineups={beliche:{home:-120}};
 const mainBay=breakFrame(pin);
 near(mainBay.shiftE,60*Math.sqrt(3));
 near(mainBay.shiftN,-60);
@@ -221,47 +222,94 @@ assert.equal(ridePath.clear(0,13),false); // centre afloat, shoreward edge too s
 survey.rocks.test=[{xy:[6,2],outline:[[7,2]]}];
 assert.equal(lineup(2).clear(0,29),false);
 survey.rocks.test=[];
-// Shore traffic occupies existing seats. Both trips cross the waterline
-// without sending another rider through the same corridor.
-const traffic=()=>placeLineup(spot,10,0,[],0,1,10,[15,10,16],.2,1,10);
-const lanes=traffic(), trips=lanes.bases.filter(b=>b.trip);
-assert.equal(trips.length,2);
-assert.ok(trips[0].x*trips[1].x<0);
-for(const b of trips) {
-  const end=-b.z-b.trip.distance;
-  assert.equal(lanes.clear(b.x,29),false);
-  near(3+.1*(end-29),.72,.1);
-  const {distance,landing,levels}=b.trip;
-  assert.ok(levels[distance]<=-.62 && levels[landing]>=.3);
-  assert.ok(landing>distance && levels.length===landing+1);
-  assert.equal(lanes.clear(b.x,-b.z-landing),false);
+// People wait at every peak of the map, in the shares written there, and ride the way it breaks.
+const face=1, full=[24,20,30];
+survey.access={test:{own:8}};
+survey.lineups={...survey.lineups,test:{home:0,max:[1.1,1.3,2.5,3],enter:70,leave:-70,peaks:[
+  {x:0,dir:'LR',lv:1,share:.6,spread:20},{x:170,dir:'L',lv:1,share:.3,spread:14},{x:-200,dir:'R',lv:1,share:.1,spread:14}]}};
+const busy=()=>placeLineup(spot,10,0,[],0,face,10,full,.2,1);
+const day=busy(), crew=day.bases.filter(b=>b.visitor), wanted=Math.round(24*1.2)-1;
+assert.deepEqual([...day.others.map(p=>p.centre)],[170,-200]);
+assert.deepEqual([...day.others].map(p=>({...p.way})),[{plus:true,minus:false},{plus:false,minus:true}]);
+const regular=p=>p.bases.filter(b=>!b.extra).length;
+near(regular(day.others[0])/wanted,.3,.04);
+near(regular(day.others[1])/wanted,.1,.04);
+assert.equal(day.bases.filter(b=>b.away).length,day.others.reduce((n,p)=>n+p.bases.length,0));
+for (const p of day.others) assert.ok(p.bases.every(b=>Math.abs(b.x-p.centre)<60 && b.z<=-29));
+// The estimate counts the people in the water. Half of those who come and go are ashore and have a seat on top.
+assert.equal(crew.length,8);
+assert.equal(day.bases.length,wanted+crew.length/2);
+assert.ok(crew.every(b=>!b.attempt && !b.follow));
+assert.ok(day.bases.every((b,i)=>day.bases.every((o,j)=>i===j || Math.hypot(b.x-o.x,b.z-o.z)>=5)));
+// Without an estimate there is one figure for scale, and nobody drives to the beach.
+assert.equal(lineup(2).bases.some(b=>b.follow || b.visitor),false);
+assert.equal(lineup(2).lanes.length,0);
+// The ways in and out cross the waterline beside the peaks, wade no deeper than the hips, and stay free.
+assert.equal(day.lanes.length,2);
+for (const {x,distance,landing,levels} of day.lanes) {
+  assert.ok(levels[distance]<=-.62 && levels[landing]>=.3 && landing>distance && levels.length===landing+1);
+  assert.equal(day.clear(x,29),false);
+  assert.ok(day.bases.every(b=>Math.abs(b.x-x)>=4.5));
 }
-survey.rocks.test=[{xy:[trips[0].x,0],outline:[[trips[0].x+2,0]]}];
-assert.ok(!traffic().bases.some(b=>b.trip && b.x===trips[0].x));
+survey.rocks.test=[{xy:[day.lanes[0].x,0],outline:[[day.lanes[0].x+2,0]]}];
+assert.ok(busy().lanes.every(l=>Math.abs(l.x-day.lanes[0].x)>4));
 survey.rocks.test=[];
-// An aggregate camera band can spread the group without adding surfers.
-survey.waiting={test:{hours:[11,12],north_limit_m:120,groups:[
-  {east_m:100,north_m:60,spread_m:[15,12],face_m:[.7,2],tide_m:[-.5,.5],share:null}
-]}};
-const seats=hour=>placeLineup(spot,10,0,[],0,1,10,[12,10,12],.2,1,hour).bases;
-const local=seats(10), spread=seats(11);
-// The outside seat takes the next crest without adding another person.
-assert.equal(local.filter(b=>b.follow).length,1);
-assert.equal(local[2].follow,true);
-assert.equal(lineup(2).bases.some(b=>b.follow),false);
-assert.equal(spread.length,local.length);
-assert.deepEqual(spread.slice(0,5),local.slice(0,5));
-assert.ok(spread.some(b=>b.x>70));
-assert.deepEqual(seats(13),local);
-// If the measured group lies inside the breaking contour, retain its
-// alongshore spread without placing boards on the shallow side.
-survey.waiting.test.groups[0].north_m=-40;
-const offshore=seats(11);
-assert.equal(offshore.length,local.length);
-assert.deepEqual(offshore.slice(0,5),local.slice(0,5));
-assert.ok(offshore.slice(5).every(b=>b.x>70 && b.z<-29));
-survey.waiting.test.north_limit_m=0;
-assert.deepEqual(seats(11),local);
+// From the car into the water and back: every stage in its order, nobody jumps, feet on dry land or
+// afloat, and the round starts again where it ended.
+const level=(x,z)=>groundAt(spot,x,-29-(z-10));
+const parking={walk:[[40,-190],[60,-150],[60,-60]],drive:[[320,-240],[180,-230],[60,-200]],own:8,through:[],lamps:[],trees:[],
+  stalls:Array.from({length:8},(_,i)=>[40-2.6*i,-192,0])};
+planTrips(day,{access:parking,offset:10,lateral:0,level,bend:()=>0,laneDepth});
+assert.equal(day.crew.length,8);
+const cycle=day.crew[0].trip.cycle;
+for (const base of day.crew) {
+  const {trip}=base, met=[];
+  let last=null;
+  near(Object.values(trip.spans).reduce((a,b)=>a+b,0),cycle,1e-6);
+  assert.ok(trip.spans.sit>60);
+  for (let t=0;t<=cycle;t+=.1) {
+    const {name,person,car}=tripAt(trip,t);
+    // Nobody starts a dive of his own while he mounts the board or slides into his seat.
+    if (person?.sit || person?.stand) assert.equal(person.free ?? 0,0,`${name} dives while settling`);
+    if (met.at(-1)!==name) met.push(name);
+    if (name==='gone') assert.ok(!person && !car);
+    if (person && !person.water) assert.ok(name==='wade' || name==='leave' || level(person.x,person.z)>.2,name);
+    if (person?.water && !person.sit) assert.ok(level(person.x,person.z)<-.55,name);
+    if (last?.person && person) assert.ok(Math.hypot(person.x-last.person.x,person.z-last.person.z)<.3,`${name} at ${t}`);
+    if (last?.car && car) assert.ok(Math.hypot(car.x-last.car.x,car.z-last.car.z)<1,`car, ${name} at ${t}`);
+    if (last?.car && car) assert.ok(Math.abs(turnTo(last.car.yaw,car.yaw))<.3,`car turns, ${name} at ${t}`);
+    if (last?.person && person && !person.sit && !last.person.sit) assert.ok(Math.abs(turnTo(last.person.yaw,person.yaw))<.6,`turns, ${name} at ${t}`);
+    last={person,car};
+  }
+  const first=visitStages.indexOf(met[0]);
+  assert.deepEqual([...met],[...visitStages.slice(first),...visitStages.slice(0,first+1)].slice(0,met.length));
+  assert.ok(met.length>=visitStages.length);
+  near(tripAt(trip,0).person?.x??0,tripAt(trip,cycle).person?.x??0,1e-3);
+  // Waves are only for those who are out there from the first stroke to the way back.
+  const sit=trip.starts.sit-trip.lead;
+  assert.equal(stays(base,sit+10,sit+40),true);
+  assert.equal(stays(base,sit-30,sit+10),false);
+  assert.equal(stays(base,sit+trip.spans.sit-10,sit+trip.spans.sit+10),false);
+}
+let afloat=0;
+for (let i=0;i<400;i++) afloat+=day.crew.filter(b=>tripAt(b.trip,cycle*i/400).person?.water).length/400;
+near((day.bases.length-day.crew.length+afloat)/wanted,1,.1);
+// A walk that ends at a cliff or behind the water is not walked at all.
+const cut=busy();
+planTrips(cut,{access:parking,offset:10,lateral:0,level:(x,z)=>Math.abs(x)>65 ? -1 : level(x,z),bend:()=>0,laneDepth});
+assert.equal(cut.crew.length,0);
+assert.equal(cut.bases.length,wanted);
+assert.ok(cut.bases.every((b,i)=>b.i===i && !b.extra));
+// Rounded corners keep to the way, and the time over a distance is the one that was asked for.
+const lane=track([{x:0,z:0},{x:0,z:40},{x:30,z:40}],5);
+near(lane.length,70-10+5*1.62,.5);
+near(lane.at(lane.length).x,30,1e-6);
+for (const metres of [.5,4,300]) {
+  const end=strideTime(metres,1.3,1.6);
+  near(metresAfter(end,metres,1.3,1.6),metres,1e-9);
+  let before=0;
+  for (let t=0;t<=end;t+=end/200) { const now=metresAfter(t,metres,1.3,1.6); assert.ok(now>=before && now-before<=1.31*end/200+1e-9); before=now; }
+}
 
 // Over a deepening shelf phase still increases, but distant crests
 // spread out. Beyond the survey continue with the last measured depth.
