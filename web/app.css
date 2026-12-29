@@ -88,9 +88,11 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #wave,#hero::before,#hero::after{position:absolute;inset:0;z-index:-1}#wave{z-index:-2}
 /* Until the 3D view is here: sky and sea, the horizon where the camera has it. */
 #wave{background:linear-gradient(#8fb4cc,color-mix(in oklab,#d3dfe1,var(--sun) calc(var(--warm)*70%)) 38%,#2c6874 38.2%,#164a57 66%,#0d3540)}
-/* A filter in front of the sky, as on a camera: it deepens the blue, so white words read on any cloud. Towards evening it gets warmer. */
-#hero::before{content:"";pointer-events:none;bottom:auto;height:min(400px,56%);mix-blend-mode:multiply;--deep:color-mix(in oklab,var(--sky),#5a4038 calc(var(--warm)*50%));background:linear-gradient(var(--deep) 42%,color-mix(in oklab,var(--deep),#fff 46%) 68%,color-mix(in oklab,var(--deep),#fff 82%) 86%,#fff)}
-#hero::after{content:"";pointer-events:none;background:linear-gradient(transparent 14%,color-mix(in oklab,transparent,var(--sun) calc(var(--warm)*34%)) 38%,transparent 58%),linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.5))}
+/* A filter in front of the sky, as on a camera: it deepens the blue, so white words read on any cloud. When the sun is low it is night blue above
+   and lets the warm light at the horizon through. --line is where the camera has the horizon. */
+#hero{--line:38%;--deep:color-mix(in oklab,var(--sky),#22406b calc(var(--warm)*70%))}
+#hero::before{content:"";pointer-events:none;bottom:auto;height:min(340px,48%);mix-blend-mode:multiply;background:linear-gradient(var(--deep) 44%,color-mix(in oklab,var(--deep),#fff 46%) 64%,color-mix(in oklab,color-mix(in oklab,#fff,var(--sun) calc(var(--warm)*45%)),var(--deep) 12%) 80%,#fff)}
+#hero::after{content:"";pointer-events:none;background:radial-gradient(110% 26% at 68% var(--line),color-mix(in oklab,transparent,color-mix(in oklab,var(--sun),#fff 38%) calc(var(--warm)*62%)),color-mix(in oklab,transparent,var(--sun) calc(var(--warm)*26%)) 34%,transparent),linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.5))}
 .over{height:100%;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}
 #answer{margin-bottom:auto}
@@ -116,8 +118,8 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #days li{flex:1 0 74px}
 #days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px 0;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
 #days button:hover{background:#ffffff1f}
-#days [aria-current]{background:#fff;color:#0b242d;font-weight:600;color-scheme:light}
-#card{border-radius:24px;padding:var(--s2)}
+#days [aria-current]{--low:#dde6e8;--low-ink:#40565f;background:#fff;color:#0b242d;font-weight:600;color-scheme:light}
+#card{border-radius:24px;padding:var(--s2);--low:#ffffff29;--low-ink:#fff}
 #days ol{position:relative;border-radius:var(--r)}
 #hour:not(:empty){margin-top:var(--s2);border-top:1px solid #ffffff29;padding-top:var(--s3)}
 #hour .slide{margin:0 0 var(--s2)}[data-view=home] #hour .slide{display:none}
@@ -542,9 +544,9 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .stats>div+div{padding-left:var(--s2)}
 }
 @media(min-width:1024px){
- #hero{height:clamp(560px,76svh,880px)}
- /* The words stand on the left: only there and behind the bar the filter is needed, the waves on the right keep their light. */
- #hero::before{height:min(520px,64%);-webkit-mask:linear-gradient(#000 48px,transparent 160px),linear-gradient(90deg,#000 calc(max(0px,50% - 720px) + 480px),#0009 calc(max(0px,50% - 720px) + 660px),transparent calc(max(0px,50% - 720px) + 900px));mask:linear-gradient(#000 48px,transparent 160px),linear-gradient(90deg,#000 calc(max(0px,50% - 720px) + 480px),#0009 calc(max(0px,50% - 720px) + 660px),transparent calc(max(0px,50% - 720px) + 900px))}
+ #hero{--line:27%;height:clamp(560px,76svh,880px)}
+ /* The sky gets deeper evenly. Below the horizon only the water behind the words does, the waves on the right keep their light. */
+ #hero::before{height:min(520px,64%);-webkit-mask:linear-gradient(#000 112px,transparent 272px),radial-gradient(720px 260px at calc(max(0px,50% - 720px) + 200px) 200px,#000 45%,transparent);mask:linear-gradient(#000 112px,transparent 272px),radial-gradient(720px 260px at calc(max(0px,50% - 720px) + 200px) 200px,#000 45%,transparent)}
  .over{padding-top:104px;padding-bottom:var(--s4)}
  .when{font-size:var(--h)}.over .line,.lede{font-size:var(--l);line-height:28px}
  #card{padding:var(--s2)}
