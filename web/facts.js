@@ -287,7 +287,7 @@ function surfFacts(D) {
       const way = !x[1] ? "Breaks where you can still stand" : `${min} min out, ${dives < 2 ? "almost no waves" : `${dives} waves`} to get through`, join = x[1] ? ", then" : ", but with";
       if (f.force === 3) return fact("paddle", "paddle", "Paddling out", "No way out", "The current is faster than you can paddle", "danger");
       if (out && out.tone === "danger") return null;
-      return fact("paddle", "paddle", "Paddling out", hard ? "Hard work" : easy ? "Easy" : "Medium", hold >= .45 ? `${way}${join} you paddle to stay in place` : hold >= .3 ? `${way}${join} a little paddling to stay in place` : f.force >= 2 ? `${way}. Watch the current` : way,
+      return fact("paddle", "paddle", "Paddling out", hard ? "Hard work" : easy ? "Easy" : "Medium", hold >= .45 ? `${way}${join} you paddle to stay in place` : hold >= .3 ? `${way}${join} a little to stay in place` : f.force >= 2 ? `${way}. Watch the current` : way,
         hard || f.force === 3 ? "care" : easy && f.force < 2 ? "good" : "ok");
     },
     waves(q, day, id, n) {

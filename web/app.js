@@ -89,7 +89,7 @@ const middle = (from, to) => D.hours.indexOf(Math.floor((from + to) / 2));
 // "Today, 09:00–11:00", or once it has begun "Today until 11:00".
 function whenLine(d, from, until) {
   const now = clockNow(S.day);
-  return `<p class="when"><span>${relDay(d.d, false)}${now != null && now > from ? ' until ' + until : `, <span class="nb">${span(from, until)}</span>`}</span></p>`;
+  return `<p class="when"><span>${now != null && now > from ? relDay(d.d, false) + ' until ' + until : `<span class="dy">${relDay(d.d, false)}, </span><span class="nb">${span(from, until)}</span>`}</span></p>`;
 }
 // The day with the way out for this hour where facts.js and beachmap.js look for it.
 function dayAt(spot, h) {
@@ -225,6 +225,7 @@ function draw() {
   else if (S.view === 'home') drawHome();
   else if (S.view === 'beach') drawBeach();
   else { placeScene(null); drawLog(); }
+  daylight();
   document.title = (S.view === 'beach' ? spots[S.spot].name + ' · ' : '') + D.title;
   if (had && !had.isConnected) (days && $('days').querySelector('[aria-current]') || $('main')).focus({preventScroll: true});      // never leave the keyboard nowhere
 }
@@ -726,7 +727,17 @@ function castLight(canvas) {
   c.drawImage(canvas, 0, h * .55, canvas.width, h * .45, 0, 0, g.width, g.height);
   g.classList.add('lit');
 }
+// The light of the hour, from the height of the sun the 3D view uses too: warm below 14 degrees, warmest on the horizon, half as much under clouds.
+// Pages without a wave take the hour it is now.
+function daylight() {
+  const wave = !$('hero').hidden, d = wave ? day() : D.days[homeDay()], h = wave ? S.hour : Math.max(0, D.hours.indexOf(+localNow().slice(11, 13))), id = spots[S.spot] ? S.spot : D.spots[0].id;
+  const high = d.solar?.[id]?.[h]?.[1], grey = (d.sky?.[id]?.[h] ?? 0) > 2, warm = high == null ? 0 : Math.min(1, Math.max(0, (14 - high) / 12)) * (grey ? .7 : 1);
+  const root = document.documentElement.style;
+  root.setProperty('--warm', warm.toFixed(2));
+  root.setProperty('--sun', D.hours[h] < 13 ? '#eeb09a' : '#f0a35e');
+}
 function drawScene() {
+  daylight();
   if (!S.mode && !$('hero').hidden) document.querySelectorAll('.slide').forEach(drawSlide);
   if (!S.mode) return;
   const s = spots[S.spot], h = at(s.id), d = day(), hour = p2(D.hours[S.hour]) + ':00';

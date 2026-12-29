@@ -2,8 +2,13 @@
    Grid: every distance is a multiple of 8 (--s2 8, --s3 16, --s4 24, --s5 32, --s6 48, --s7 64); 4 (--s1) only between a label and its value.
    Type scale, nothing between: 14 labels and notes, 16 text, 20 values and names, 24 section, 40/64 the beach. Weights: 400, 600; 700 only in the big score.
    --pad is the inside of every card, --gap the space between two cards and between two columns. */
+/* Time of day: --warm goes from 0 (day) to 1 (sun on the horizon), --sun is rose in the morning and amber in the evening. Both come from the height
+   of the sun at the chosen hour (daylight() in app.js). They touch the page behind the cards and the shade on the wave, never words, cards or scores. */
+@property --warm{syntax:"<number>";inherits:true;initial-value:0}
+@property --sun{syntax:"<color>";inherits:true;initial-value:#f0a35e}
+html{transition:--warm .9s,--sun .9s}
 :root{color-scheme:light dark;
- --bg:light-dark(#f2f6f6,#0a181d);--card:light-dark(#fff,#11242b);--raise:light-dark(#fff,#182f37);
+ --bg:light-dark(#f2f6f6,#0a181d);--air:11%;--shade:color-mix(in oklab,#06181f,#3a1c14 calc(var(--warm)*45%));--card:light-dark(#fff,#11242b);--raise:light-dark(#fff,#182f37);
  --ink:light-dark(#0b242d,#eaf3f4);--soft:light-dark(#48616b,#a9bfc7);--line:light-dark(#d9e3e5,#223a43);
  --sea:light-dark(#0b4f66,#8adbe6);--sea-ink:light-dark(#fff,#06232c);--sea-tint:light-dark(#e2eef1,#17343e);
  --top:light-dark(#0b6b4d,#46cf9b);--top-ink:light-dark(#fff,#04231a);
@@ -15,10 +20,11 @@
  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;
  --xs:14px;--m:16px;--l:20px;--h:24px;--xl:40px;
  --r:16px;--r-m:12px;--r-s:8px;--gut:16px;--pad:16px;--gap:16px;--max:1440px;--shadow:0 1px 2px #0b242d14,0 6px 20px #0b242d14}
+@media(prefers-color-scheme:dark){:root{--air:6%}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 /* Arial runs as wide as Instrument Sans: until the font is here the lines break in the same places, nothing jumps. For the same reason widths of text are in em, not ch. */
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Instrument Sans",Arial,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;accent-color:var(--sea)}
+body{margin:0;background:color-mix(in oklab,var(--bg),var(--sun) calc(var(--warm)*var(--air)));color:var(--ink);font:400 16px/1.45 "Instrument Sans",Arial,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;accent-color:var(--sea)}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 p,small,li{text-wrap:pretty}
 ul,ol{list-style:none}
@@ -77,13 +83,13 @@ main:focus{outline:none}
 main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right))}
 
 /* The wave of this beach at this hour, from edge to edge. On it the call, then the days and the hour on glass. */
-#hero{position:relative;isolation:isolate;color-scheme:dark;color:#fff;height:clamp(480px,66svh,760px);background:#0d3a47}
+#hero{--top-shade:linear-gradient(rgb(from var(--shade) r g b/.65),rgb(from var(--shade) r g b/.55) 56px,transparent 144px);--low-sun:linear-gradient(transparent 6%,color-mix(in oklab,transparent,var(--sun) calc(var(--warm)*38%)) 29%,transparent 56%);position:relative;isolation:isolate;color-scheme:dark;color:#fff;height:clamp(480px,66svh,760px);background:#0d3a47}
 [data-view=beach] #hero{height:clamp(600px,80svh,840px)}
 #wave,#hero::after{position:absolute;inset:0;z-index:-1}
 /* Until the 3D view is here: sky and sea, the horizon where the camera has it. */
-#wave{background:linear-gradient(#7f9bab,#bccacd 28%,#2c6874 28.2%,#123f4b 60%,#0b2b35)}
+#wave{background:linear-gradient(#7f9bab,color-mix(in oklab,#bccacd,var(--sun) calc(var(--warm)*70%)) 28%,#2c6874 28.2%,#123f4b 60%,#0b2b35)}
 /* The words never stand on bare foam. */
-#hero::after{content:"";pointer-events:none;background:linear-gradient(#06181fa6,#06181f8c 56px,transparent 144px),linear-gradient(transparent 34%,#06181fb8 72%,#06181fe0)}
+#hero::after{content:"";pointer-events:none;background:var(--top-shade),linear-gradient(transparent 28%,rgb(from var(--shade) r g b/.58) 52%,rgb(from var(--shade) r g b/.78) 74%,rgb(from var(--shade) r g b/.88)),var(--low-sun)}
 .over{height:100%;max-width:var(--max);margin-inline:auto;padding:72px max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s3)}
 [data-view=beach] .over{cursor:pointer}.over>*{cursor:auto}
 #answer h1{letter-spacing:-.03em;line-height:1}
@@ -105,7 +111,7 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,#scene .slide,#conditions:not(:empty),#controls button{--glass:#06181fe6}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass,#scene .slide,#conditions:not(:empty),#controls button{--glass:#06181f;-webkit-backdrop-filter:none;backdrop-filter:none}}
 #days ol{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;scroll-padding-inline:4px;border-radius:var(--r)}
-#days li{flex:1 0 72px}
+#days li{flex:1 0 80px}
 #days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px 0;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
 #days button:hover{background:#ffffff1f}
 #days [aria-current]{background:#fff;color:#0b242d;font-weight:600;color-scheme:light}
@@ -420,6 +426,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 }
 
 @media(max-width:599px){
+ .dy{display:none}                                             /* the chosen day stands right below */
  .row .strip{display:none}
  .btn{padding-inline:12px}
  #done>div{gap:12px}
@@ -457,7 +464,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 }
 @media(min-width:1024px){
  #hero{height:clamp(480px,68svh,800px)}[data-view=beach] #hero{height:clamp(520px,72svh,840px)}
- #hero::after{background:linear-gradient(#06181fa6,#06181f8c 56px,transparent 144px),linear-gradient(transparent 48%,#06181fc7),radial-gradient(80% 90% at 0 100%,#06181fa6,transparent 72%)}
+ #hero::after{background:var(--top-shade),linear-gradient(transparent 48%,rgb(from var(--shade) r g b/.78)),radial-gradient(80% 90% at 0 100%,rgb(from var(--shade) r g b/.65),transparent 72%),var(--low-sun)}
  .over{padding-bottom:var(--s5);gap:var(--s4)}
  .when{font-size:var(--h)}.line{font-size:var(--l);line-height:32px}
  /* On a beach the hour stands beside the name, the days run under both. */
@@ -517,4 +524,4 @@ body:has(#who:not([hidden])) #foot{padding-bottom:calc(112px + env(safe-area-ins
 html:has(#who:not([hidden])){scroll-padding-bottom:104px}
 .brand{min-width:40px}
 #ranking>header{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:4px}
-@media(min-width:1024px){#ranking .map{display:none}#ranking>header:not(:has(h2)){display:none}}
+#assumed{margin-left:8px;font-weight:400;font-size:var(--xs);color:var(--soft)}
