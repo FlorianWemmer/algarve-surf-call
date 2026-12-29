@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
+const {shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
+  '\n;({shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
 
 // Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
@@ -74,7 +74,7 @@ near(channel.height(2),channel.height(1)*(.65/2)**.25,.004);
 near(channel.height(6),0);
 near(shelf([1,Infinity,1],.4).height(2),0);
 // Bilinear sampling across transects and linear interpolation across set sizes.
-const tex=new Uint8Array(4*profileSize**2);
+const tex=new Uint8Array(4*profileSize*profileRows);
 for(let j=0;j<profileSize;j++) for(let i=0;i<profileSize;i++)
   for(let b=0;b<4;b++) tex[4*(j*profileSize+i)+b]=i+Math.min(80,j)+5*b;
 near(profileAt(tex,2.5,1,.625)*255,88.5);
@@ -112,6 +112,27 @@ for (const tide of [-1.5,0,.5]) {
   near(profileAt(active,0,2,1),1);
   near(profileAt(active,0,0,.5),0);
   near(profileAt(tex,0,12,1),0);
+  // On this 1:10 slope an extra .195 m of face breaks 2.5 m farther out.
+  near(offshoreShift(active,0,.9),0);
+  near(offshoreShift(active,0,1),0);
+  near(offshoreShift(active,0,1.03125),.3125,.02);
+  near(offshoreShift(active,0,1.25),2.5,.04);
+  assert.ok(waveProfile(active,0,2,1.25)>.95);
+  near(waveProfile(tex,0,14,1.25),0);
+}
+// A gentler 1:40 bed can move the breaking lip beyond the inside
+// takeoff. The short-wave limit keeps the next crest separate.
+{
+  const original=survey.beaches.test;
+  survey.beaches.test=original.map(h=>h/4);
+  const active=tex.slice(), edge=new Uint8Array(profileSize*4);
+  const bank=offshoreDistance(spot,0,1.56);
+  fillProfiles(spot,bank,0,[],0,1.56,1,tex,active,edge);
+  near(offshoreShift(active,0,1.2),16,.04);
+  assert.ok(waveProfile(active,0,2,1.2)>.95);
+  fillProfiles(spot,bank,0,[],0,1.56,1,tex,active,edge,.19);
+  near(offshoreShift(active,0,1.25),10,.04);
+  survey.beaches.test=original;
 }
 // A narrow strip of water leaves room to wait, but not to run down the face.
 survey.rocks={test:[]};

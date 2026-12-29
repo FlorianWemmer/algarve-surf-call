@@ -229,6 +229,10 @@ function shelfAt(sea,x,d) {
 // Each column starts at the fitted bank, then marches shoreward in metres.
 // The four channels represent quarter, half, three-quarter and full sets.
 const profileSize=161, lateralStep=5, shoreStep=2;
+// Two pages of RGBA height bands and one row of offshore offsets.
+// Limit the local shift to one survey cell and less than a third
+// of the carrier wavelength so that consecutive crests stay distinct.
+const profileRows=2*profileSize+1, profileBytes=4*profileSize**2, outerLimit=20;
 // The central 17 crossings fit the connected bank. Each end can follow
 // another 360 m of surveyed margin, independently, at the grid spacing.
 const centreIndex=26, baySize=2*centreIndex+1, flankStep=20;
@@ -262,9 +266,11 @@ function propagate(depths,incident,heights,rollers,start,stride) {
     }
   }
 }
-function fillProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,edge) {
+function fillProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,edge,k=0) {
   const a=spot.facing*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
-  const depths=new Float32Array(profileSize);
+  const outer=Math.min(outerLimit,1.9/k);
+  const offshore=new Float32Array(outerLimit/shoreStep+1);
+  const depths=new Float32Array(profileSize), shifted=new Float32Array(profileSize);
   for (let i=0;i<profileSize;i++) {
     const x=(i-(profileSize-1)/2)*lateralStep;
     const bank=width ? bendAt(arc,width,x) : (1-closing)*(6*Math.sin(.093*x)+3*Math.sin(.21*x));
@@ -287,8 +293,39 @@ function fillProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,ed
         edge[u+3]=1+Math.round((distance-(width ? 0 : bank)+10)/1.35);
       }
     }
+    // Follow this same wet transect seaward for waves above the main
+    // set face. Stop at a dry cell instead of jumping across a reef.
+    offshore[0]=depths[0];
+    for (let j=1;j<offshore.length;j++) {
+      const q=offset+bank+j*shoreStep;
+      offshore[j]=tide-groundAt(spot,c*x+s*q,-s*x+c*q);
+    }
     for (let band=0;band<4;band++) {
-      propagate(depths,face*(band+1)/4,heights,rollers,i*4+band,4*profileSize);
+      const col=i*4+band;
+      propagate(depths,face*(band+1)/4,heights,rollers,col,4*profileSize);
+      const incident=face*(1+(band+1)/16), target=incident/.78;
+      let shift=0;
+      for (let j=1;j<offshore.length;j++) {
+        const before=offshore[j-1], after=offshore[j];
+        if (!(before>0 && before<target && after>0 && Number.isFinite(after))) break;
+        if (after>=target) {
+          shift=shoreStep*(j-1+(target-before)/(after-before));
+          break;
+        }
+        if (after>offshore[0]) shift=j*shoreStep;
+      }
+      const encoded=Math.round(255*Math.min(outer,shift)/outerLimit);
+      rollers[2*profileBytes+col]=encoded;
+      const steps=encoded*outerLimit/(255*shoreStep);
+      // Interpolate the original bed under the shifted breaking line.
+      // This keeps the waterline fixed even for a larger set.
+      for(let j=0;j<profileSize;j++) {
+        const row=j-steps, lo=Math.floor(row);
+        const start=lo<0 ? offshore[-lo] : depths[lo];
+        const end=lo<0 ? offshore[-lo-1] : depths[Math.min(profileSize-1,lo+1)];
+        shifted[j]=start+(row-lo)*(end-start);
+      }
+      propagate(shifted,incident,heights,rollers,profileBytes+col,4*profileSize);
     }
   }
   // Skip discontinuous transects rather than drawing a line across a headland.
@@ -306,17 +343,33 @@ function fillProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,ed
   }
 }
 // Match the filtered texture read when a surfer meets the same crest.
-function profileAt(data,x,distance,group) {
+function profileAt(data,x,distance,group,page=0) {
   const limit=v=>Math.min(profileSize-1,Math.max(0,v));
   const u=limit((profileSize-1)/2+x/lateralStep), v=limit(distance/shoreStep);
   const i=Math.min(profileSize-2,Math.floor(u)), j=Math.min(profileSize-2,Math.floor(v));
   const band=Math.max(0,Math.min(3,4*group-1)), b=Math.min(2,Math.floor(band));
   const sample=(x,y)=>{
-    const k=(y*profileSize+x)*4+b;
+    const k=page*profileBytes+(y*profileSize+x)*4+b;
     return data[k]+(band-b)*(data[k+1]-data[k]);
   };
   const row=y=>(1-u+i)*sample(i,y)+(u-i)*sample(i+1,y);
   return ((1-v+j)*row(j)+(v-j)*row(j+1))/255;
+}
+
+function offshoreShift(data,x,group) {
+  if (group<=1) return 0;
+  const u=Math.max(0,Math.min(profileSize-1,(profileSize-1)/2+x/lateralStep));
+  const i=Math.min(profileSize-2,Math.floor(u)), k=2*profileBytes+4*i;
+  const at=Math.min(4,16*(group-1)), b=Math.min(3,Math.floor(at));
+  const sample=j=>j<0 ? 0 : data[k+j]+(u-i)*(data[k+4+j]-data[k+j]);
+  return (sample(b-1)*(1-at+b)+sample(b)*(at-b))*outerLimit/255;
+}
+function waveProfile(data,x,distance,group) {
+  if (group<=1) return profileAt(data,x,distance,group);
+  const high=profileAt(data,x,distance,4*(group-1),1);
+  if(group>=1.0625) return high;
+  const base=profileAt(data,x,distance,1);
+  return base+(high-base)*16*(group-1);
 }
 
 // Time for a roller two face heights long to pass at crest speed.
@@ -348,6 +401,17 @@ float contour(float x) {
   return mix(a,b,t*t*(3.-2.*t))+t*(1.-t)*((1.-t)*m-t*n);
 }
 float bankAt(float x) { return halfWidth>0. ? 29. : 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
+vec4 bandWeights(float band) {
+  return max(vec4(0.),1.-abs(vec4(1.,2.,3.,4.)-band));
+}
+float outerShift(float x,float group){
+  if(group<=1.) return 0.;
+  vec2 uv=vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},1.-.5/${profileRows.toFixed(1)});
+  return ${outerLimit.toFixed(1)}*dot(texture2D(profileRoller,uv),bandWeights(min(4.,16.*(group-1.))));
+}
+float crestBank(float x,float m){
+  return bankAt(x)+outerShift(x,groupHeight(m/omega,omega,interval,0.,1.));
+}
 float alongWave(float x, float d) {
   return dot(incidence.xy,vec2(x,d-29.));
 }
@@ -366,8 +430,6 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   float x = base.x, d = -base.z;
   float bank = bankAt(x);
   float bow=halfWidth>0. ? contour(x) : 0.;
-  // Spread the overturning crest across a wider zone for long orbital excursions.
-  float db = (d-bank)/max(1.,.21*excursion);
   // Outside the fitted section keep breaking at the last sampled offset.
   float beach = halfWidth>0. ? 1.-smoothstep(400.,465.,abs(x)) : 1.;
   float phase = phaseAt(x,d,time);
@@ -417,13 +479,32 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   float localTime = time-2.+alongWave(x,d)/groupSpeed+delay;
   float lull = between*(.86+.14*cos(.39*phase+x*.021));
   float group = groupHeight(localTime,omega,interval,lull,.94+.06*cos(.72*phase+x*.037));
-  vec2 uvBed=vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},(.5+(bank-d)/${shoreStep.toFixed(1)})/${profileSize.toFixed(1)});
-  float band=clamp(4.*group,1.,4.);
-  vec4 weights=max(vec4(0.),1.-abs(vec4(1.,2.,3.,4.)-band));
+  float offshore=outerShift(x,group);
+  bank+=offshore;
+  // Spread the overturning crest across a wider zone for long orbital excursions.
+  float db = (d-bank)/max(1.,.21*excursion);
+  // Clamp within each texture page so offshore samples never read
+  // the final, dry row of the preceding page.
+  float row=clamp((bank-d)/${shoreStep.toFixed(1)},0.,${(profileSize-1).toFixed(1)});
+  vec2 uvBed=vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},(.5+row)/${profileRows.toFixed(1)});
+  vec4 weights=bandWeights(clamp(4.*group,1.,4.));
   vec4 heightBands=texture2D(profileHeight,uvBed);
   float attenuation=1.5*dot(heightBands,weights);
   vec4 rollers=texture2D(profileRoller,uvBed);
   float activeRoller=beach*dot(rollers,weights);
+  if(group>1.){
+    vec2 uv=uvBed+vec2(0.,${profileSize.toFixed(1)}/${profileRows.toFixed(1)});
+    float high=min(4.,16.*(group-1.));
+    vec4 upper=bandWeights(high);
+    float baseWeight=max(0.,1.-high);
+    attenuation=baseWeight*attenuation+1.5*dot(texture2D(profileHeight,uv),upper);
+    activeRoller=baseWeight*activeRoller+beach*dot(texture2D(profileRoller,uv),upper);
+    // Compare with the smaller waves at the same physical depth.
+    float lowerRow=clamp((bank-offshore-d)/${shoreStep.toFixed(1)},0.,${(profileSize-1).toFixed(1)});
+    vec2 lower=vec2(uvBed.x,(.5+lowerRow)/${profileRows.toFixed(1)});
+    heightBands=texture2D(profileHeight,lower);
+    rollers=texture2D(profileRoller,lower);
+  }
   float inside=activeRoller*(1.-smoothstep(-10.,0.,db));
   float breaking=activeRoller*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float loss=group*mix(1.,attenuation,beach*(1.-smoothstep(0.,6.,db)));
@@ -532,7 +613,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
 // Erinin et al. (2023) table 2, moderate plunger. Similarity sketch
 // using local H as the formation height, not a measured barrel forecast.
 vec4 jetAnchor(float x,float m,float time,out vec3 C){
-  float a=(phaseAt(x,bankAt(x),time)-m)/omega;
+  float a=(phaseAt(x,crestBank(x,m),time)-m)/omega;
   C=vec3(x,0.,-29.);
   if(abs(a)>min(2.5,.86*sqrt(face)) || incidence.y<.3 || face<=1. || pitching<=0.) return vec4(0.);
 
@@ -541,7 +622,9 @@ vec4 jetAnchor(float x,float m,float time,out vec3 C){
   vec4 c; float H;
   C=unfolded(vec3(x,0.,-d),time,vec2(0.),c,H);
   float t=a/(${jetTimeScale}*sqrt(max(.1,H)/9.81))+.5;
-  float w=pitching*smoothstep(1.1,2.1,H)*smoothstep(.1,.78,c.y)*(1.-smoothstep(31.,35.,abs(x)));
+  // The roller and peeling section already ease the lip strength.
+  // Applying another steep ramp here snaps the cavity open.
+  float w=pitching*smoothstep(1.1,2.1,H)*c.y*(1.-smoothstep(31.,35.,abs(x)));
   return vec4(.704023*H,${jetDepthScale}*H,t,w);
 }
 vec4 localJet(vec3 base,out vec3 C){
@@ -690,7 +773,7 @@ function crestSpray(T,uniforms) {
           // only after the local jet makes contact (j.z = 1).
           float phase=phaseAt(x,bankAt(x),clock);
           float m=6.2831853*floor(phase/6.2831853+.5);
-          float elapsed=(phase-m)/omega;
+          float elapsed=(phaseAt(x,crestBank(x,m),clock)-m)/omega;
           if(elapsed<=0. || elapsed>3.*sqrt(face/9.81) || pitching<=0. || face<=1. || incidence.y<.3) return;
           float contact=.5*${jetTimeScale}*sqrt(face/9.81);
           vec4 j=jetAnchor(x,m,clock-elapsed+contact,C);
@@ -743,6 +826,7 @@ function crestSpray(T,uniforms) {
           d=bank-offset/rate;
           d-=(phaseAt(x,d,time)-peak)/rate;
           // Launch across the moving roller instead of along a single line.
+          bank=crestBank(x,peak);
           float cycle=6.2831853/omega;
           float across=fract(position.y+u)-.5;
           d+=across*${rollerDuration}*omega/rate;
@@ -750,6 +834,8 @@ function crestSpray(T,uniforms) {
           if(falloff<=0.)return;
         } else {
           d=bankAt(x)+(14.*position.y-8.)*max(1.,.21*excursion);
+          peak=6.2831853*floor(phaseAt(x,d,clock)/6.2831853+.5);
+          d+=crestBank(x,peak)-bankAt(x);
           age=mod(phaseAt(x,d,clock),6.2831853)/omega;
           launch=1.7+1.45*fract(67.3*u);
           t=age*4.905/launch;
@@ -2813,13 +2899,14 @@ function makeRider(T,scene,sea,camera,contact) {
                 new T.Color(.9,.54,.31), new T.Color(.72,.82,.55)];
   function sectionAt(x,d,time,peak) {
     const along=direction.x*x+direction.y*(d-29);
-    const bank=sea.halfWidth.value ? 29 : 29+(1-sea.closing.value)*(6*Math.sin(.093*x)+3*Math.sin(.21*x));
-    const db=(d-bank)/Math.max(1,.21*sea.excursion.value);
     const incoming=waveHeight(x,time-2+along/sea.groupSpeed.value,peak);
     const group=sea.face.value ? incoming/sea.face.value : 0;
-    const gain=1.5*profileAt(sea.profileHeight.value.image.data,x,bank-d,group);
+    const ordinary=sea.halfWidth.value ? 29 : 29+(1-sea.closing.value)*(6*Math.sin(.093*x)+3*Math.sin(.21*x));
+    const bank=ordinary+offshoreShift(sea.profileRoller.value.image.data,x,group);
+    const db=(d-bank)/Math.max(1,.21*sea.excursion.value);
+    const gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,bank-d,group);
     const height=incoming*lerp(gain,1,smooth(db,0,6));
-    const active=profileAt(sea.profileRoller.value.image.data,x,bank-d,group);
+    const active=waveProfile(sea.profileRoller.value.image.data,x,bank-d,group);
     // Evaluate the section once at crest arrival. A surfer outside the
     // breaking zone rides over the swell instead of diving through it.
     const breaking=active*smooth(db,-12,0)*(1-smooth(db,0,7));
@@ -2843,7 +2930,7 @@ function makeRider(T,scene,sea,camera,contact) {
       // Estimate clearance as the nose meets the breaking front. Use
       // the same crest height, jet envelope and dive as the vertex code.
       const {height,lip}=section;
-      const sheet=sea.pitching.value*smooth(height,1.1,2.1)*smooth(lip,.1,.78);
+      const sheet=sea.pitching.value*smooth(height,1.1,2.1)*lip;
       if (sheet>0) {
         const span=Math.min(1,tau/sea.omega.value/6);
         const reach=.704023*height*sheet;
@@ -3022,6 +3109,8 @@ function makeRider(T,scene,sea,camera,contact) {
   }
   // Find the strongest pitching section at the time the crest reaches
   // each board. The closest eligible paddler has priority on each side.
+  // Keep the inside takeoff at the actual board position. A larger set
+  // can break too far out for anyone here to catch the open face.
   function priority(omega,k,period,third,n) {
     const phase=tau*n;
     const sample=x=>sectionAt(x,29,2+n*period-(k*direction.x*x+offset(x,29))/omega,phase);
@@ -3203,7 +3292,7 @@ function makeRider(T,scene,sea,camera,contact) {
     // Ease off by up to one orbital excursion, then rejoin the return.
     if (lane && !caught && t>-2 && t<ride+.85 && sea.face.value>1 && sea.pitching.value>0 && direction.y>=.3) {
       const {height,lip,bank}=sectionAt(peak,depth(peak,-.3,0),elapsed+1.7,slot.start*tau);
-      const sheet=sea.pitching.value*smooth(height,1.1,2.1)*smooth(lip,.1,.78);
+      const sheet=sea.pitching.value*smooth(height,1.1,2.1)*lip;
       // Match jetFace's sheet strength and fully formed time window.
       if (sheet>0) {
         const sec=(k*(direction.x*peak+direction.y*(bank-29))+offset(peak,bank))/omega-.3;
@@ -4268,7 +4357,7 @@ function oceanScene(T, canvas) {
     map.minFilter=map.magFilter=T.LinearFilter;
     return map;
   }
-  const profileHeight=profileTexture(), profileRoller=profileTexture();
+  const profileHeight=profileTexture(profileRows), profileRoller=profileTexture(profileRows);
   const localTint=new T.Vector3(1,1,1);
   const edgeProfile=profileTexture(1);
   const uniforms = {...waveUniforms(T),edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
@@ -5220,7 +5309,7 @@ function oceanScene(T, canvas) {
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? 0;
     uniforms.closing.value = h[9];
-    fillProfiles(section,offset,width,arc,uniforms.tide.value,h[0],h[9],profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data);
+    fillProfiles(section,offset,width,arc,uniforms.tide.value,h[0],h[9],profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data,k);
     edgeProfile.needsUpdate=true;
     profileHeight.needsUpdate=profileRoller.needsUpdate=true;
     const chance=day().feel?.[spot.id]?.[S.hour]?.[0];
