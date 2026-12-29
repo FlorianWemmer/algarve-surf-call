@@ -2170,6 +2170,7 @@ function tonelStack(spot) {
   if (rock) return {outline,east,north,rock,height:rock.top,foot:rock.foot??-3};
 }
 
+const sandSetbacks=[0,12,4,0,8], sandGroups=sandSetbacks.length;
 // Illustrative figures only. Start on the same surveyed shore as swash,
 // and check the whole path against the rendered bed and local orthophoto.
 function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
@@ -2194,12 +2195,15 @@ function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
   const edge=edgeProfile.value.image.data;
   const shore=i=>(edge[i]*256+edge[i+1])/32-800;
   const paths=[];
-  for(let j=0;j<110 && paths.length<2;j++) {
+  for(let j=0;j<110 && paths.length<sandGroups;j++) {
     const col=Math.ceil(j/2)*(j%2 ? -1 : 1), i=4*((profileSize-1)/2+col);
     if(!edge[i+2] || edge[i+2]>200 || !edge[i-2] || !edge[i+6]) continue;
     const x=col*lateralStep-coast.position.x, slope=(shore(i+4)-shore(i-4))/(2*lateralStep);
-    if(Math.abs(slope)>1 || paths.some(p=>Math.abs(p.x-x)<28)) continue;
-    for(let d=23;d<=159;d+=4) {
+    const spacing=10+3*paths.length;
+    if(Math.abs(slope)>1 || paths.some(p=>Math.abs(p.x-x)<spacing)) continue;
+    // Offset groups inland when the dry strip is wide enough.
+    let limit=159, slot=null;
+    for(let d=23;d<=limit;d+=4) {
       const z=shore(i)+d-coast.position.z;
       const level=h(x,z);
       if(!(level>tide.value-.15 && level<4.25)) break;
@@ -2209,8 +2213,12 @@ function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
         const u=x+a,v=z+slope*a+b,y=h(u,v);
         if(!dry(u,v,y) || Math.hypot(h(u+.4,v)-y,h(u,v+.4)-y)>.064) ok=false;
       }
-      if(ok){ paths.push({x,z,slope});break; }
+      if(ok){
+        if(!slot) limit=Math.min(limit,d+sandSetbacks[paths.length]);
+        slot={x,z,slope};
+      }
     }
+    if(slot) paths.push(slot);
   }
   return paths;
 }
@@ -2237,13 +2245,14 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
         gl_FragColor=vec4(air(shade*(vec3(.58,.61,.66)+.14*n.y+vec3(.72,.63,.50)*sun),point,1.),1.);
       }`
   });
-  const mesh=new T.InstancedMesh(new T.SphereGeometry(1,8,6),material,84);
+  const mesh=new T.InstancedMesh(new T.SphereGeometry(1,8,6),material,sandGroups*2*21);
   mesh.setColorAt(0,new T.Color());
   mesh.frustumCulled=false;
   mesh.visible=false;
   group.add(mesh);
   const bone=new T.Object3D(), up=new T.Vector3(0,1,0);
-  const coat=[0xbf5932,0x366582,0xe2c385,0x497563,0x87414a,0x555a5e], trousers=0x273643, hair=0x352620;
+  const coat=[0xbf5932,0x366582,0xe2c385,0x497563,0x87414a,0x555a5e,0x74a1a7,0xe6e0d4,0xc48f44,0x524c70];
+  const pants=[0x273643,0x574838,0x394860], complexions=[0xd4956b,0xad6d48,0x865135,0xd59d76];
   const tint=new T.Color();
   function part(p,a,b,c,colour) {
     bone.position.copy(p);
@@ -2272,20 +2281,24 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
     const ground=coast.geometry.userData.height, time=clock.value;
     for(const [pair,path] of paths.entries()) {
       if(Math.hypot(path.x+mesh.position.x-eye.x,path.z+mesh.position.z-eye.z)>350) continue;
-      const seated=pair===1, u=.21*time+(seed%13)*.47;
+      const seated=pair===1 || pair===4, standing=pair===2;
+      const u=.21*time+(seed%13)*.47+pair*1.39;
       const range=4.6/Math.hypot(1,path.slope);
-      for(let i=0;i<(seated && seed%3===1 ? 1 : 2);i++){
-        const run=seated ? 1.1*(i-.5) : range*Math.sin(u);
-        const x=path.x+run, z=path.z+path.slope*run+(seated ? 0 : (i-.5)*1.42);
+      const resting=seated || standing, count=pair && (seed+pair*pair)%5===2 ? 1 : 2;
+      for(let i=0;i<count;i++){
+        const across=i-(count-1)*.5;
+        const run=resting ? 1.1*across : range*Math.sin(u);
+        const x=path.x+run, z=path.z+path.slope*run+(resting ? 0 : across*1.42);
         const y=ground(x,z), speed=Math.cos(u);
-        const yaw=seated ? Math.PI+.62*(i-.5) : Math.atan2(speed,.085+path.slope*speed);
+        const yaw=resting ? Math.PI+(standing ? 2.1 : .62)*across+.28*path.slope : Math.atan2(speed,.085+path.slope*speed);
         const c=Math.cos(yaw),s=Math.sin(yaw);
         const p=(a,b,d)=>new T.Vector3(x+c*a+s*d,y+b,z+c*d-s*a);
         const duration=1.23-.08*i, cycle=time/duration+.2*i;
-        const step=2*Math.PI*cycle, stride=seated ? 0 : Math.abs(speed);
+        const step=2*Math.PI*cycle, stride=resting ? 0 : Math.abs(speed);
         const hip=seated ? .135 : .87-.06*i+.018*Math.cos(2*step)*stride;
         contacts[2*pair+i].set(x,y,z,hip+.84);
-        const chest=hip+.35, skin=i ? 0xad6d48 : 0xd4956b, shirt=coat[(seed+2*pair+i)%coat.length];
+        const id=seed+2*pair+i, chest=hip+.35, skin=complexions[id%complexions.length];
+        const shirt=coat[id%coat.length], trousers=pants[id%pants.length], hair=id%3===1 ? 0x795335 : 0x352620;
         bone.rotation.set(0,yaw,0);
         part(p(0,hip,0),.175,.14,.137,trousers);
         part(p(0,hip+.285,.025),.20,.354,.144,shirt);
@@ -2300,7 +2313,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
           const swing=side*Math.cos(step)*stride, stretch=seated && i && side>0;
           const ankle=p(.098*side,0,seated ? (stretch ? .8 : .61) : 0);
           let lift=0;
-          if(!seated) {
+          if(!resting) {
             // Hold the planted foot at this stride's midpoint. Swing
             // it to the next support point over the second half-cycle.
             const phase=T.MathUtils.euclideanModulo(cycle+(side<0 ? .5 : 0),1);
@@ -2319,6 +2332,12 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
           part(ankle,.058,.05,.13,0x28282b);
           const arm=p(.222*side,chest-.09,seated ? (stretch ? -.14 : .28) : -.10*swing);
           const hand=p(.196*side,seated ? (stretch ? .06 : .445) : hip-.115,seated ? (stretch ? -.23 : .49) : .125-.24*swing);
+          if(standing && count===2 && side===(i ? 1 : -1)){
+            const gesture=.5+.5*Math.sin(7*u+3*i);
+            hand.y+=.29+.19*gesture;
+            hand.x+=s*(.18+.07*gesture);
+            hand.z+=c*(.18+.07*gesture);
+          }
           if(stretch) hand.y=ground(hand.x,hand.z)+.045;
           link(p(.162*side,chest+.092,.04),arm,.073,shirt);
           link(arm,hand,.057,shirt);
@@ -2487,7 +2506,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
   return new T.Mesh(geometry,new T.ShaderMaterial({
     extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},
-      figures:{value:Array.from({length:4},()=>new T.Vector4(0,0,0,0))},
+      figures:{value:Array.from({length:2*sandGroups},()=>new T.Vector4(0,0,0,0))},
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
       beliche:{value:spot.id==='beliche' ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
@@ -2507,7 +2526,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
       uniform sampler2D grain;
       uniform vec3 sunDir;
       uniform float schist, beliche, zavial, directSun, mapped, foreshore, recentHigh;
-      uniform vec4 figures[4];
+      uniform vec4 figures[${2*sandGroups}];
       uniform vec4 bedFrame;
       uniform sampler2D ortho;
       uniform float clock,omega,k,face;
@@ -2616,7 +2635,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         colour*=vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct;
         // Soft contact under nearby walkers and seated figures.
         if(cameraPosition.y>0. && cameraPosition.y<320. && point.y>.2 && bed.y<4.6 && up>.93){
-          for(int i=0;i<4;i++){
+          for(int i=0;i<${2*sandGroups};i++){
             vec4 f=figures[i];
             vec2 q=bed.xz-f.xz;
             float d=dot(q,q);
@@ -4332,7 +4351,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     uniforms:{ ...motion,sidePass,train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,stackWash,stackSun,schistBounds:{value:new T.Vector4()},sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,photoFrame, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
-    vertexShader:patch+`uniform sampler2D heights;
+    vertexShader:patch+`uniform sampler2D heights; uniform vec2 centre;
       uniform vec4 trainAxis,trainStart,train;
       uniform vec2 trainArc[17];
       uniform vec4 shelf[17],crossing;
@@ -4386,6 +4405,11 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         float aerial=detail*smoothstep(120.,450.,cameraPosition.y);
         p.y-=(1.-aerial)*detail*.008*(1.-smoothstep(.0,.012,p.y));
         world=(modelMatrix*vec4(p,1.)).xyz;
+        // Tuck the fading regional edge under the outer half-cell of
+        // the 20 m local survey. Keep world at the source height for shading.
+        vec2 inset=abs(p.xz-centre);
+        float skirt=detail*(1.-smoothstep(40.,160.,cameraPosition.y))*(1.-smoothstep(.79,.80,max(inset.x,inset.y)));
+        p.y-=skirt*max(0.,p.y);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
         // Bias the high-altitude overlay toward the camera in depth only,
         // so an outer wave or hillside cannot cut through the feather.
