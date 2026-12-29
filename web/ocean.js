@@ -27,7 +27,7 @@ function opportunity(clock,period,interval) {
   // Allow at least three waves to ride, turn and paddle back out.
   const stride=count/Math.max(1,Math.floor(count/3));
   const i=index(wave-a,stride), start=Math.round(i*stride);
-  return {start:a+start,length:Math.round((i+1)*stride)-start};
+  return {start:a+start,length:Math.round((i+1)*stride)-start,main:start===0};
 }
 
 // March offshore from the edge of the lineup. Keep the last known
@@ -2337,7 +2337,9 @@ function makeRider(T,scene,sea,camera,contact) {
     // Sample the GLSL envelope once at the takeoff crest. Hold that energy
     // through the whole ride instead of resampling as the board advances.
     const rideFace = waveHeight(peak,elapsed,omega*elapsed);
-    const caught = lane ? owners.includes(lane) : rideFace>=.45;
+    // Without competing shoulders there is no peak-selection filter.
+    // Let a lone surfer pass up the smaller crests between sets.
+    const caught = lane ? owners.includes(lane) : slot.main && rideFace>=.45;
     const drive = ramp(-.8,.2)-.3;
     const follow = -.3+(drive-ramp(ride-.45,ride+.45)+.3)*(caught ? 1 : (owners?.length ? .4 : 1.05)/speed);
     const pace = caught ? (lane>0 ? -1 : 1)*(.32+skill*(.5+2.4*open))*Math.min(1,speed/3) : 0;

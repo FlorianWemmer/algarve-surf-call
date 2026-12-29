@@ -178,7 +178,9 @@ for(const period of [4,5.5,6,7,10,13.5,16]) for(const gap of [4,4.5,5,7.5,17,101
       next+=slot.length;
     }
     assert.equal(slot.start+slot.length,next);
-    if(wave===Math.round(Math.round(wave/gap)*gap)) assert.equal(slot.start,wave);
+    const main=Math.round(Math.round(wave/gap)*gap);
+    if(wave===main) assert.equal(slot.start,wave);
+    assert.equal(slot.main,slot.start===Math.round(Math.round(slot.start/gap)*gap));
   }
 }
 console.log('Ocean checks passed');
