@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T22:40",
- "data": "2026-12-29T22:40",
+ "made": "2026-12-29T22:48",
+ "data": "2026-12-29T22:44",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -71,17 +71,17 @@
     "meia-praia",
     12,
     17,
-    9.2,
+    9.3,
     0.57,
     "Knee to waist, clean, light W offshore. Low tide around 13:00."
    ],
    [
     "mareta",
     14,
-    17,
-    8.0,
-    0.5,
-    "Ankle to knee, clean, light NW offshore. Low tide, rising. Too low before 14:00."
+    18,
+    7.9,
+    0.48,
+    "Ankle to knee, clean, light NW offshore. Mid tide, rising. Too low before 14:00."
    ],
    [
     "praia-da-rocha",
@@ -97,16 +97,16 @@
     "luz-beach",
     16,
     18,
-    6.1,
-    0.79,
+    6.2,
+    0.8,
     "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, long walls. Mid tide, rising. Too low before 16:00."
    ],
    [
     "meia-praia",
     14,
     16,
-    5.8,
-    0.64,
+    5.9,
+    0.65,
     "Knee to waist, clean, light NW offshore. Gentle, lip mostly soft, long walls. Low tide, rising. Too low before 14:00."
    ],
    [
@@ -124,23 +124,23 @@
     10,
     12,
     7.5,
-    1.55,
+    1.56,
     "Shoulder to head high, clean, hardly any wind. Punchy, lip may throw, long walls. Mid tide, dropping. Too low after 12:00."
    ],
    [
     "cabanas-velhas",
     14,
     17,
-    5.0,
-    1.11,
+    5.1,
+    1.12,
     "Chest high, clean, light NW cross-wind. Solid, lip mostly soft. Low tide, rising. Too low before 14:00."
    ],
    [
     "amado",
     16,
     18,
-    4.7,
-    2.04,
+    4.5,
+    2.06,
     "Overhead, mostly clean, light NW onshore. Heavy, lip likely throws, short shoulders. Mid tide, rising."
    ]
   ],
@@ -150,7 +150,7 @@
     8,
     11,
     7.7,
-    2.41,
+    2.43,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ],
    [
@@ -158,7 +158,7 @@
     10,
     13,
     8.3,
-    2.58,
+    2.6,
     "Well overhead, clean, hardly any wind. Heavy, lip likely throws. Mid tide, dropping. Too windy after 13:00."
    ],
    [
@@ -166,7 +166,7 @@
     9,
     12,
     7.9,
-    2.35,
+    2.37,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier before 09:00."
    ]
   ]
