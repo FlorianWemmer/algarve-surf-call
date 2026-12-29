@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
+const {shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
+  '\n;({shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
 
 // Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
@@ -371,6 +371,15 @@ for(const period of [4,5.5,6,7,10,13.5,16]) for(const gap of [4,4.5,5,7.5,17,101
 for (const rhythm of [undefined,[7.9,0,0,0,.8]]) assert.equal(setPlan(13.2,rhythm)[20],0);
 const smooth=(x,a,b)=>{const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u)};
 const fixed=setPlan(10,null);
+// The crest varies along its length but keeps the forecast in the middle and on average.
+for (const uneven of [.1,.34]) {
+  let sum=0, count=0;
+  for (let wave=0;wave<200;wave++) {
+    near(crestRise(0,2*Math.PI*wave,uneven),1);
+    for (let x=-400;x<=400;x+=4) { const rise=crestRise(x,2*Math.PI*wave,uneven); assert(rise>.5 && rise<1.6); sum+=rise; count++; }
+  }
+  assert(Math.abs(sum/count-1)<.01);
+}
 near(groupHeight(0,Math.PI/5,40,fixed,setHeights(fixed),.6,.9,smooth),.9);
 near(groupHeight(20,Math.PI/5,40,fixed,setHeights(fixed),.6,.9,smooth),.54);
 for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]]]){

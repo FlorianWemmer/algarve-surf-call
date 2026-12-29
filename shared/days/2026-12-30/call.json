@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T21:39",
- "data": "2026-12-29T21:39",
+ "made": "2026-12-29T21:53",
+ "data": "2026-12-29T21:53",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -24,17 +24,17 @@
   [
    4,
    6,
-   57
+   54
   ],
   [
    3,
-   10,
-   301
+   9,
+   293
   ],
   [
-   11,
-   21,
-   320
+   12,
+   23,
+   319
   ]
  ],
  "tides": [
@@ -97,7 +97,7 @@
     "luz-beach",
     16,
     18,
-    6.0,
+    6.2,
     0.81,
     "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, long walls. Mid tide, rising. Too low before 16:00."
    ],
