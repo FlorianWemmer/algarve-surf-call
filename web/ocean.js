@@ -238,7 +238,8 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   vec2 uvBed=vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},(.5+(bank-d)/${shoreStep.toFixed(1)})/${profileSize.toFixed(1)});
   float band=clamp(4.*group,1.,4.);
   vec4 weights=max(vec4(0.),1.-abs(vec4(1.,2.,3.,4.)-band));
-  float attenuation=1.5*dot(texture2D(profileHeight,uvBed),weights);
+  vec4 heightBands=texture2D(profileHeight,uvBed);
+  float attenuation=1.5*dot(heightBands,weights);
   float activeRoller=beach*dot(texture2D(profileRoller,uvBed),weights);
   float inside=activeRoller*(1.-smoothstep(-10.,0.,db));
   float breaking=activeRoller*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
@@ -274,7 +275,10 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   z+=a*curl*(1.02*nose-.21*wall);
   y+=a*curl*(.23*nose-.34*drop-.55*wall);
   // Distinguish the aerated leading edge from the bubbles it leaves behind.
-  crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),inside,group);
+  // After breaking compare this roller with a full set at the same depth.
+  // The two heights tend towards the same stable height in shallow water.
+  float localGroup=min(1.,loss/max(1./170.,1.5*heightBands.w));
+  crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),inside,mix(group,localGroup,inside));
   // The grid, board and spray all use the same shore-relative coordinates.
   // Keep the denser grid rows centred on the surveyed depth contour.
   z-=bow;
@@ -363,7 +367,7 @@ void main() {
   // dissipates. Reserve the local flux test for active white water.
   float beach=halfWidth>0. ? 1.-smoothstep(400.,465.,abs(position.x)) : 1.;
   float db=(-position.z-bankAt(position.x))/max(1.,.21*excursion);
-  sourceFoam=max(crest.y,beach*(1.-smoothstep(-16.,0.,db)));
+  sourceFoam=max(max(crest.y,crest.z),beach*(1.-smoothstep(-16.,0.,db)));
   crest.y *= .18+.82*compression(dz.z);
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
 }`;
