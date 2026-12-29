@@ -14,7 +14,17 @@ function waveNumber(period, height) {
 const waves = `
 uniform float clock, face, omega, k, wind, closing;
 uniform float excursion, groupSpeed, interval, between;
-float bankAt(float x) { return 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
+uniform float bay[17];
+uniform bool curved;
+float contour(float x) {
+  float j=clamp(8.+x/50.,0.,16.);
+  int i=min(15,int(j));
+  // Cubic interpolation avoids angular seams in the surface normals.
+  float t=j-float(i), a=bay[i], b=bay[i+1];
+  float m=.5*(b-bay[max(0,i-1)]), n=.5*(bay[min(16,i+2)]-a);
+  return mix(a,b,t*t*(3.-2.*t))+t*(1.-t)*((1.-t)*m-t*n);
+}
+float bankAt(float x) { return curved ? 29. : 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
 float phaseAt(float x, float d, float time) {
   return k*(d-29.) + omega*(time-2.) + .28*sin(x*.087+d*.04) + .12*sin(x*.28);
 }
@@ -24,8 +34,9 @@ vec3 surfaceAtTime(vec3 base, float time, out vec4 crest) {
   float bank = bankAt(x);
   // Spread the loss of height across a wider zone for long orbital excursions.
   float db = (d-bank)/max(1.,.21*excursion);
-  float inside = 1.-smoothstep(-16.,0.,db);
-  float breaking = smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
+  float beach = curved ? 1.-smoothstep(400.,465.,abs(x)) : 1.;
+  float inside = beach*(1.-smoothstep(-16.,0.,db));
+  float breaking = beach*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float phase = phaseAt(x,d,time);
   // Group velocity carries the set envelope. Start with a representative
   // three-wave set. The time is illustrative, never a real arrival time.
@@ -47,13 +58,17 @@ vec3 surfaceAtTime(vec3 base, float time, out vec4 crest) {
   y += chop*(sin(x*.89 + d*1.4 + time*4.) + .55*sin(d*2.71-x*1.6+time*5.6));
   // Cross two smaller wave trains at different angles and periods.
   y += a*(.08*sin(x*.37+d*.43+time*1.8)+.055*sin(d*.62-x*.24+time*2.48));
-  float section = smoothstep(-.5,.75,sin(.22*x+.071*d)+.45*sin(.65*x+time*.45));
+  float section = smoothstep(-.5,.75,.68*sin(.19*x+.071*d)+.45*sin(.65*x+time*.45)
+                                      +.7*cos(.071*x-.19*phase)+.39*sin(.038*x+.13*d));
   float lip = mix(section,1.,closing);
   // Positive slope marks a crest that just passed this point. Near the
   // peak, 2(1-cos phase) approximates phase squared, avoiding an acos.
   float age2 = 2.*(1.-peak)/(omega*omega);
   float wake = smoothstep(0.,.22,slope)*(1.-smoothstep(.5,9.,age2));
   crest = vec4(peak,lip*breaking,inside,group*max(inside,lip*breaking)*wake);
+  // The grid, board and spray all use the same shore-relative coordinates.
+  // Keep the denser grid rows centred on the surveyed depth contour.
+  if (curved) z -= contour(x);
   return vec3(x,y,z);
 }
 vec3 surfaceAt(vec3 base, out vec4 crest) {
@@ -161,6 +176,7 @@ void main(){
   vec3 ray = reflect(-v,n);
   float fresnel = .021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.);
   float glow = smoothstep(-.25,.7,crest.x)*smoothstep(.05,.5,face);
+  glow *= 1.-.85*smoothstep(55.,260.,r);
   vec3 body = mix(vec3(.015,.14,.19),vec3(.085,.45,.45),.2+.54*glow+.20*crest.z);
   body *= .74 + .3*n.y + .35*n.z;
   vec3 c = mix(body,sky(ray),fresnel);
@@ -179,7 +195,7 @@ void main(){
   float cover = smoothstep(.3,.67,froth+foam-.5+wash+.76*shoal)*smoothstep(.1,.65,face);
   c *= 1.-.36*shoal;
   c = mix(c,vec3(.87,.96,.97)*(.77+.32*foam),cover);
-  gl_FragColor=vec4(mix(c,vec3(.85,.87,.83),1.-exp(-.0016*r)),1.);
+  gl_FragColor=vec4(mix(c,vec3(.85,.87,.83),1.-exp(-.0016*r*mix(1.,.19,smoothstep(.1,.85,v.y)))),1.);
 }`;
 
 // 20 m coastal survey, south to north, decimetres above mean sea level.
@@ -193,6 +209,32 @@ function groundAt(spot,east,north) {
   return .1*(u+v <= 1
     ? grid[i]*(1-u-v)+grid[i+1]*u+grid[i+n]*v
     : grid[i+n+1]*(u+v-1)+grid[i+1]*(1-v)+grid[i+n]*(1-u));
+}
+// Cross the open beach at 50 m intervals, from offshore towards land.
+// Arrifana Point has a different bearing and lies beyond this beach section.
+function breakContour(spot,tide,face,arc) {
+  const a=spot.facing*Math.PI/180, s=Math.sin(a), c=Math.cos(a);
+  const bed=tide-Math.max(.65,face/.78);
+  const samples=[];
+  for (let x=-400;x<=400;x+=50) {
+    const elevation=q=>groundAt(spot,c*x+s*q,-s*x+c*q);
+    let deep=elevation(500);
+    if (deep>=bed) return null;
+    for (let q=496;q>=-348;q-=4) {
+      const shallow=elevation(q);
+      if (shallow>=bed) {
+        samples.push(q+4*(shallow-bed)/(shallow-deep));
+        break;
+      }
+      deep=shallow;
+    }
+  }
+  if (samples.length!==arc.length) return null;
+  // Suppress isolated cell steps while keeping the centre at the crossing.
+  const smooth=i=>((samples[i-1] ?? samples[i])+2*samples[i]+(samples[i+1] ?? samples[i]))/4;
+  const centre=smooth(8);
+  for (let i=0;i<arc.length;i++) arc[i]=smooth(i)-centre;
+  return samples[8];
 }
 // Keep the illustrative break offshore if the marker dries at low tide.
 function offshoreDistance(spot, tide, face) {
@@ -725,7 +767,7 @@ function oceanScene(T, canvas) {
   grain.minFilter = T.LinearMipmapLinearFilter;
   grain.magFilter = T.LinearFilter;
   grain.needsUpdate = true;
-  const uniforms = {pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
+  const uniforms = {curved:{value:false},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},drift:{value:0},k:{value:0}};
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
@@ -1014,7 +1056,9 @@ function oceanScene(T, canvas) {
     }
     const period = h[5] || 8;
     uniforms.tide.value = day().sea[S.hour];
-    const offset = offshoreDistance(spot,uniforms.tide.value,h[0]);
+    const crossing = spot.id==='arrifana' ? breakContour(spot,uniforms.tide.value,h[0],uniforms.bay.value) : null;
+    uniforms.curved.value = crossing!=null;
+    const offset = crossing ?? offshoreDistance(spot,uniforms.tide.value,h[0]);
     if (!fresh && !changed && spot.id!=='tonel') {
       const delta=offset-coast.position.z;
       const focus=flight ? flight.to : view;
