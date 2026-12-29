@@ -462,7 +462,11 @@ float peeling(float x,float bank,float crossed,float crestPhase,float run){
               +.7*cos(.071*x-.19*crestPhase)+.39*sin(.038*x+.13*bank);
   // Widen active peaks instead of forcing uniform breaking along
   // every crest. A shoulder grows at ~half the dominant lateral slope.
-  return smoothstep(0.,.75,origin+.68*closing*(1.-openWall)+.065*run);
+  // The dominant .65 rad/m term and the slower bands can change
+  // the drive by about .5 per metre. Keep a pitching transition
+  // at least one face height wide, centred on the same threshold.
+  float spread=.375+.25*max(0.,face-1.5)*pitching;
+  return smoothstep(.375-spread,.375+spread,origin+.68*closing*(1.-openWall)+.065*run);
 }
 vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out float frontAge) {
   frontAge=0.;
@@ -556,7 +560,11 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float radius=.70*a;
   float sheet=pitching*smoothstep(.9,1.5,2.*a)*(1.-smoothstep(5.,14.,abs(db)));
   // Continue the same footprint through the aerated bore after landing.
-  sheet=max(sheet,inside)*smoothstep(.36,.91,peak);
+  // Even an unbroken steep face compresses short wind waves.
+  // Filter geometry over the local crest footprint as it shoals,
+  // keeping the trough ripples intact.
+  float ridge=beach*smoothstep(.35,.95,a)*(1.-smoothstep(12.,28.,abs(db)));
+  sheet=max(max(sheet,inside),ridge)*smoothstep(.1,.82,peak);
   bandPass/=1.+sheet*radius*radius*vec2(2.65,8.2);
   y+=chop*dot(vec3(.74,.52,.427),longRipples*bandPass.x+.55*shortRipples*bandPass.y);
   // Cross two smaller wave trains at different angles and periods.
@@ -3220,7 +3228,8 @@ function makeRider(T,scene,sea,camera,contact) {
     const origin=-.5*openWall+.68*Math.sin(.19*x+.071*bank)+.45*Math.sin(.65*x+crossed*.45)
       +.7*Math.cos(.071*x-.19*(peak-slope))+.39*Math.sin(.038*x+.13*bank);
     const run=Math.max(0,bank-d+slope/(k*Math.max(.38,direction.y)));
-    const lip=breaking*smooth(origin+.68*sea.closing.value*(1-openWall)+.065*run,0,.75);
+    const spread=.375+.25*Math.max(0,sea.face.value-1.5)*sea.pitching.value;
+    const lip=breaking*smooth(origin+.68*sea.closing.value*(1-openWall)+.065*run,.375-spread,.375+spread);
     return {height,breaking,lip,bank,roller:active,dives:height>=1.05 && lip>.22};
   }
   // At 33 cm up the unscaled hull the half beam is 23.46 cm.
