@@ -999,6 +999,12 @@ function crestSpray(T,uniforms) {
 // grid, and lifts into lumps that roll from the crest to the toe. Loose
 // clumps break up its outline. Both are functions of the clock alone, like
 // the spray, so paused waves stay whole.
+// Billows carried over the crest. They outrun the wave down the front.
+const lumpShader=`
+float lumps(vec2 q){
+  return .52*texture2D(foamTile,q*.083).b+.33*texture2D(foamTile,q.yx*.19+.3).b+.15*texture2D(foamTile,q*.47).b;
+}
+`;
 const rollerShader=`
 uniform sampler2D foamTile;
 // Follow every other crest from 2 radians outside the bank until it is
@@ -1027,11 +1033,7 @@ vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
   return p;
 }
 float rollerLength(){ return 1.7*clamp(face,.6,3.4); }
-// Billows carried over the crest. They outrun the wave down the front.
-float lumps(vec2 q){
-  return .52*texture2D(foamTile,q*.083).b+.33*texture2D(foamTile,q.yx*.19+.3).b+.15*texture2D(foamTile,q*.47).b;
-}
-`;
+${lumpShader}`;
 const frothLight=`
 uniform vec3 sunDir;
 uniform float directSun;
@@ -1087,6 +1089,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       }`,
     fragmentShader:atmosphere+staticShadow+frothLight+`
       uniform sampler2D foamTile;
+      ${lumpShader}
       varying vec3 place, normalAt;
       varying vec2 flow;
       varying float body, heave, tall;
@@ -1102,16 +1105,25 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         if(alpha<.5) discard;
 #endif
         // Shade the drawn lumps, then finer billows down to single bubbles.
-        vec3 px=dFdx(place), py=dFdy(place), flatN=cross(px,py);
-        flatN*=sign(dot(flatN,cameraPosition-place))/max(1.e-7,length(flatN));
-        float relief=.19*a.b+.05*near*b.b;
-        vec3 g=cross(px,py);
-        float area=max(1.e-7,length(g));
-        g/=area;
-        vec3 grad=(dFdx(relief)*cross(py,g)+dFdy(relief)*cross(g,px))/area;
-        vec3 n=normalize(mix(normalAt,flatN,.72)-tall*clamp(grad,-1.5,1.5)*sign(dot(g,flatN))*(1.-smoothstep(90.,260.,r)));
+        // Screen derivatives are constant over 2 x 2 pixels and would show as
+        // a mosaic. Difference the tile along the strip's own axes instead.
+        const vec2 e=vec2(.09,0.), f=vec2(.035,0.);
+        vec2 slope=.62*body*smoothstep(.12,.35,heave)*2.*
+          vec2(lumps(flow+e.xy)-lumps(flow-e.xy),lumps(flow+e.yx)-lumps(flow-e.yx))/(2.*e.x);
+        vec2 finer=.19*vec2(texture2D(foamTile,(flow+f.xy)*.47).b-a.b,texture2D(foamTile,(flow+f.yx)*.47).b-a.b)
+          +.05*near*vec2(texture2D(foamTile,(flow+f.xy)*1.31+.4).b-b.b,texture2D(foamTile,(flow+f.yx)*1.31+.4).b-b.b);
+        // Single bubbles, close up only.
+        float close=1.-smoothstep(5.,26.,r);
+        const vec2 g=vec2(.013,0.);
+        vec2 grit=.030*close*vec2(texture2D(foamTile,(flow+g.xy).yx*3.7).g-d.g,texture2D(foamTile,(flow+g.yx).yx*3.7).g-d.g);
+        slope+=clamp(finer/f.x,-1.5,1.5)+clamp(grit/g.x,-.8,.8);
+        slope*=tall*(1.-smoothstep(90.,260.,r));
+        vec3 across=normalize(normalAt), along=vec3(0.,-across.z,across.y);
+        vec3 n=normalize(across-slope.x*vec3(1.,0.,0.)-slope.y*along);
         float open=smoothstep(.30,.66,.62*heave+.26*a.b+.12*b.b);
-        vec3 c=frothColour(n,place,open)*(.90+.14*d.g);
+        // Water shows through the torn film between the lumps.
+        float torn=.6*(1.-smoothstep(.15,.65,.6*a.r+.4*b.r))*(.35+.65*near);
+        vec3 c=frothColour(n,place,open)*(.84+.22*mix(.5,d.g,near))*mix(vec3(1.),vec3(.74,.86,.90),torn);
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
   })));
@@ -1154,8 +1166,8 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         float across=pixelHeight*projectionMatrix[1][1]*size/max(.2,-eye.z);
         if(eye.z>-1.2 || across<1.) return;
         open=mix(.55,1.,h.x);
-        // Clumps shred into drops as they fall.
-        tear=smoothstep(-.35,.45,u);
+        // The drops drift apart as they fall.
+        tear=u;
         patchUV=vec2(h.x,h.y)*7.;
         place=p;
         gl_PointSize=min(across*(1.+1.1*u),200.);
@@ -1170,12 +1182,11 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         vec2 p=2.*gl_PointCoord-1.;
         float r=length(p);
         if(r>1.) discard;
+        // A handful of drops of mixed size, none of them round clouds.
         vec3 a=texture2D(foamTile,patchUV+p*.06).rgb, b=texture2D(foamTile,patchUV*1.7+p*.17).rgb;
-        // Ragged lobes first, then separate drops.
-        float mass=1.-r-.9*(1.-a.b)*r-.35*(b.r-.3);
         vec3 fleck=texture2D(foamTile,patchUV*2.3+p*.11).rgb;
-        float drops=smoothstep(.52+.30*r+.16*tear,.80+.24*r+.16*tear,.62*fleck.g+.5*b.r);
-        float alpha=mix(smoothstep(-.12,.16,mass),drops*(1.-r*r),tear);
+        float limit=.56+.32*r+.20*tear;
+        float alpha=smoothstep(limit,limit+.16,.62*fleck.g+.5*b.r)*(1.-r*r);
 #ifdef SMOOTH_EDGE
         if(alpha<.12) discard;
 #else
@@ -1543,6 +1554,8 @@ vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
 // fields has a trapezoidal density. Undo it so the drawn fraction stays c.
 const foamShader=`
 uniform sampler2D foamTile;
+// Height in metres of the froth that foamAt draws.
+float frothRelief(vec4 lace){ return (.085*lace.w+.022*lace.z)*smoothstep(.02,.55,lace.y); }
 vec4 foamAt(vec2 p,float c,float pixel){
   vec4 a=texture2D(foamTile,p*.137), b=texture2D(foamTile,mat2(.82,.57,-.57,.82)*p*.413+.37);
   float z=.68*a.r+.32*b.r;
@@ -1907,13 +1920,11 @@ void main(){
   c=mix(c,vec3(.16,.44,.43)*(.72+.38*directSun*(1.-shade)),.42*smoothstep(.12,.95,amount)*(1.-cover));
   // Dense froth stands proud of the surface. Light its relief, letting
   // the detail go once a pixel spans several bubbles.
-  float thick=smoothstep(.02,.55,lace.y);
-  float relief=(.085*lace.w+.022*lace.z)*thick*(1.-smoothstep(.04,.30,pixel));
-  vec3 px=dFdx(world), py=dFdy(world), flatN=cross(px,py);
-  float area=max(1.e-7,length(flatN));
-  flatN/=area;
-  vec3 grad=dFdx(relief)*cross(py,flatN)+dFdy(relief)*cross(flatN,px);
-  vec3 foamN=normalize(n-sign(dot(flatN,n))*grad/area);
+  // Difference the tile, as screen derivatives leave 2 x 2 pixel blocks.
+  float step=max(.03,pixel), relief=frothRelief(foamAt(film,amount,pixel));
+  vec2 rise=vec2(frothRelief(foamAt(film+vec2(step,0.),amount,pixel)),frothRelief(foamAt(film+vec2(0.,step),amount,pixel)))-relief;
+  rise*=(1.-smoothstep(.04,.30,pixel))/step;
+  vec3 foamN=normalize(n-rise.x*vec3(1.,0.,0.)-rise.y*vec3(0.,-n.z,n.y));
   // Split sky fill from diffuse sunlight on the aerated face.
   float litFoam=directSun*(1.-shade);
   float slopeLight=(dot(foamN,sunDir)+.25)/1.25;
