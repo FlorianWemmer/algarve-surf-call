@@ -33,7 +33,7 @@ float phaseAt(float x, float d, float time) {
   return k*alongWave(x,d) + omega*(time-2.) + incidence.z*(.28*sin(x*.087+d*.04) + .12*sin(x*.28));
 }
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
-vec3 surfaceAtTime(vec3 base, float time, out vec4 crest) {
+vec3 surfaceAtTime(vec3 base, float time, float stepAngle, out vec4 crest) {
   float x = base.x, d = -base.z;
   float bank = bankAt(x);
   // Spread the loss of height across a wider zone for long orbital excursions.
@@ -54,14 +54,17 @@ vec3 surfaceAtTime(vec3 base, float time, out vec4 crest) {
   float peak = cos(phase), slope = sin(phase);
   float travel = min(.72/k,excursion*loss*(1.+.39*breaking));
   float p2 = peak*peak;
-  float y = a*(peak + .18*(2.*p2-1.) + .05*peak*(4.*p2-3.))/1.05;
+  // Remove harmonics before their phase spans half a cycle per grid cell.
+  vec3 pass = 1.-smoothstep(vec3(1.2),vec3(3.14),stepAngle*vec3(1.,2.,3.));
+  float y = a*(pass.x*peak + pass.y*.18*(2.*p2-1.) + pass.z*.05*peak*(4.*p2-3.))/1.05;
   float cap = max(0.,peak);
-  float z = -d + travel*slope*incidence.y + breaking*a*(.26*peak+.19*cap*cap*cap*cap);
+  float z = -d + pass.x*travel*slope*incidence.y + breaking*a*(.26*peak+.19*cap*cap*cap*cap);
   // Cross seas and short wind ripples ride on the shoaling set.
   float chop = (.012 + .085*wind)*min(1.,face*2.)*(1.-smoothstep(18.,68.,abs(x)+abs(d-29.)));
   y += chop*(sin(x*.89 + d*1.4 + time*4.) + .55*sin(d*2.71-x*1.6+time*5.6));
   // Cross two smaller wave trains at different angles and periods.
-  y += a*(.08*sin(x*.37+d*.43+time*1.8)+.055*sin(d*.62-x*.24+time*2.48));
+  float crossSea = 1.-smoothstep(22.,95.,abs(x)+abs(d-29.));
+  y += a*crossSea*(.08*sin(x*.37+d*.43+time*1.8)+.055*sin(d*.62-x*.24+time*2.48));
   float section = smoothstep(-.5,.75,.68*sin(.19*x+.071*d)+.45*sin(.65*x+time*.45)
                                       +.7*cos(.071*x-.19*phase)+.39*sin(.038*x+.13*d));
   float lip = mix(section,1.,closing);
@@ -76,18 +79,20 @@ vec3 surfaceAtTime(vec3 base, float time, out vec4 crest) {
   return vec3(x,y,z);
 }
 vec3 surfaceAt(vec3 base, out vec4 crest) {
-  return surfaceAtTime(base,clock,crest);
+  return surfaceAtTime(base,clock,0.,crest);
 }`;
 
 const surface = waves + `
+attribute vec2 spacing;
 varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
 void main() {
-  world = surfaceAt(position,crest);
+  float stepAngle=k*dot(abs(incidence.xy),spacing);
+  world = surfaceAtTime(position,clock,stepAngle,crest);
   vec4 unused;
-  vec3 dx = surfaceAt(position+vec3(.05,0.,0.),unused)-world;
-  vec3 dz = surfaceAt(position+vec3(0.,0.,.05),unused)-world;
+  vec3 dx = surfaceAtTime(position+vec3(.05,0.,0.),clock,stepAngle,unused)-world;
+  vec3 dz = surfaceAtTime(position+vec3(0.,0.,.05),clock,stepAngle,unused)-world;
   swellNormal = normalize(cross(dz,dx));
   // Horizontal compression drives whitecaps. X stays fixed, so the
   // determinant of the horizontal displacement map is just dz/dz0.
@@ -122,8 +127,8 @@ function crestSpray(T,uniforms) {
         opacity=0.;
         if(t>=1.) return;
         vec4 c, unused;
-        vec3 p=surfaceAtTime(vec3(x,0.,-d),clock-age,c);
-        vec3 q=surfaceAtTime(vec3(x,0.,-d+.05),clock-age,unused);
+        vec3 p=surfaceAtTime(vec3(x,0.,-d),clock-age,0.,c);
+        vec3 q=surfaceAtTime(vec3(x,0.,-d+.05),clock-age,0.,unused);
         float strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y);
         if(strength<.02) return;
         // Once airborne, travel normal to the displaced crest in world space.
@@ -174,7 +179,7 @@ vec3 sky(vec3 v){
 }`;
 
 const water = light + atmosphere + `
-uniform float face, wind, drift;
+uniform float face, wind, drift, k;
 varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
@@ -199,15 +204,19 @@ void main(){
   vec2 ripple = p - vec2(.11,drift*.34)*clock;
   vec2 chop = texture2D(grain,(p-vec2(.36,1.2)*clock)*vec2(.0018,.0045)).gb-.5;
   vec2 fine = texture2D(grain,ripple*.026).rg + texture2D(grain,(ripple*2.6-vec2(clock*.53,0.))*.026).gb - 1.;
-  vec3 n = normalize(mix(swellNormal,vec3(0.,1.,0.),.86*smoothstep(56.,220.,r)));
+  // Preserve long swells until a crest spans only a few pixels. Range
+  // alone cannot tell whether a wave is still resolved from above.
+  float footprint=k*length(fwidth(p));
+  float resolved=1.-smoothstep(.32,1.3,footprint);
+  vec3 n = normalize(mix(vec3(0.,1.,0.),swellNormal,resolved));
   if(n.y<0.) n=-n;
   // Keep metre-scale facets offshore as the finer capillaries filter away.
   vec2 perturb = fine*(.085+.24*wind)*exp(-.005*r)+chop*(.09+.17*wind)*exp(-.002*r);
   n = normalize(n+vec3(perturb.x,0.,perturb.y));
   vec3 ray = reflect(-v,n);
   float fresnel = .021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.);
-  float glow = smoothstep(-.25,.7,crest.x)*smoothstep(.05,.5,face);
-  glow *= 1.-.85*smoothstep(55.,260.,r);
+  float glow = smoothstep(-.14,.62,world.y/max(.1,face))*smoothstep(.05,.5,face);
+  glow = mix(.24,glow,resolved);
   vec3 body = mix(vec3(.015,.14,.19),vec3(.085,.45,.45),.2+.54*glow+.20*crest.z);
   // A short path to the bottom reveals pale sand in the shallows.
   float transmission = exp(-.44*column/max(.55,v.y));
@@ -1017,13 +1026,27 @@ function oceanScene(T, canvas) {
   scene.add(sky);
 
   // Concentrate vertices in the break and use wider spacing offshore.
-  const grid = new T.PlaneGeometry(2,2,288,256);
+  const columns=288, rows=256;
+  const grid = new T.PlaneGeometry(2,2,columns,rows);
   const pos = grid.attributes.position;
   for (let i=0; i<pos.count; i++) {
     const u = pos.getX(i), v = (pos.getY(i)+1)/2;
-    const d = 104*v + 1100*v**16 - 18 - 480*(1-v)**24;
+    const j=v*rows;
+    // Uniform 42 cm spacing through the break, geometric growth offshore.
+    const d = j<52 ? 6-504*Math.expm1((52-j)*.09)/Math.expm1(52*.09)
+      : j<=148 ? 6+(j-52)*.42 : 46.32+1139.68*Math.expm1((j-148)*.041)/Math.expm1(108*.041);
     pos.setXYZ(i,u*(72+(580+Math.abs(d)*4)*u*u),0,-d);
   }
+  const spacing=new Float32Array(pos.count*2);
+  for (let i=0;i<pos.count;i++) {
+    const col=i%(columns+1), row=Math.floor(i/(columns+1));
+    const left=col ? i-1 : i, right=col<columns ? i+1 : i;
+    const above=row ? i-columns-1 : i, below=row<rows ? i+columns+1 : i;
+    spacing[i*2]=Math.max(pos.getX(i)-pos.getX(left),pos.getX(right)-pos.getX(i))+
+      Math.max(Math.abs(pos.getX(above)-pos.getX(i)),Math.abs(pos.getX(below)-pos.getX(i)));
+    spacing[i*2+1]=Math.max(pos.getZ(i)-pos.getZ(above),pos.getZ(below)-pos.getZ(i));
+  }
+  grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
   const sea = new T.Mesh(grid,new T.ShaderMaterial({
     uniforms, vertexShader:surface, fragmentShader:water, side:T.DoubleSide
   }));
