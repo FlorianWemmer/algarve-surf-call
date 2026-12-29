@@ -440,9 +440,11 @@ function drawTide() {
   let path = `M${X(0)} ${Y(z[0])}`;
   const slope = i => (Y(z[Math.min(n - 1, i + 1)]) - Y(z[Math.max(0, i - 1)])) / (Math.min(n - 1, i + 1) - Math.max(0, i - 1)), third = (X(1) - X(0)) / 3;
   for (let i = 1; i < n; i++) path += `C${X(i - 1) + third} ${Y(z[i - 1]) + slope(i - 1) / 3} ${X(i) - third} ${Y(z[i]) - slope(i) / 3} ${X(i)} ${Y(z[i])}`;
-  const b = S.spot && d.best[S.level][S.spot], base = DEEP + 12;
-  const [hh,mm] = b ? endTime(b[1],d.picks[S.level].plan?.[S.spot]?.until).split(':').map(Number) : [0,0];
-  const win = b && b[2] >= 1.5 ? `<rect class="win" x="${X(b[0] - D.hours[0])}" y="${base}" width="${X(hh+mm/60 - D.hours[0]) - X(b[0] - D.hours[0])}" height="4" rx="2"/>` : '';
+  const match=activeMatch(), b=d.best[S.level][S.spot], base=DEEP+12;
+  const from=match?.from ?? b?.[0], to=match?.to ?? b?.[1];
+  const until=match ? match.until : d.picks[S.level].plan?.[S.spot]?.until;
+  const [hh,mm]=to ? endTime(to,until).split(':').map(Number) : [0,0];
+  const win = match || b?.[2]>=1.5 ? `<rect class="win" x="${X(from - D.hours[0])}" y="${base}" width="${X(hh+mm/60 - D.hours[0]) - X(from - D.hours[0])}" height="4" rx="2"/>` : '';
   const x = X(S.hour), side = x > W - 170 ? 'end' : 'start', off = side === 'end' ? -10 : 10;
   const dir = S.hour < n - 1 ? z[S.hour + 1] > z[S.hour] : z[S.hour] > z[S.hour - 1];
   const step = W < 560 ? 2 : 1;
@@ -488,7 +490,8 @@ async function loadSea() {
     drawSpot();
   }
 }
-function selectBeach(id) {
+function selectBeach(id,match=null) {
+  S.match=match;
   closeTools();
   S.overview = false;
   S.spot = id;
@@ -499,10 +502,14 @@ function selectBeach(id) {
 function showRegion() {
   closeTools();
   S.overview = true;
+  S.match=null;
+  S.spot=day().picks[S.level].spots[0] || S.spot;
+  S.cam=0;
   drawSpot();
 }
 $('region').onclick = showRegion;
 function setLevel(level) {
+  S.match=null;
   S.level = level;
   try { localStorage.setItem('surf-level', level); } catch {}
 }
@@ -543,21 +550,32 @@ function drawMatches() {
   const d=day(), group=surfers.length>1, common=group && scoring.together(surfers,d);
   $('matchTitle').textContent=common ? common.area+' · '+span(common.from,common.to,common.until)
     : group ? 'Separate sessions' : 'Your session';
+  const choices=[];
   $('matches').innerHTML=surfers.map((person,i)=>{
     const who=i ? 'Surfer '+(i+1) : 'You';
     const solo=scoring.best(person,d);
     const match=common ? common.people[i] : solo;
     if (!match?.spot) return `<p><strong>${who}</strong> · ${esc(match?.reason || d.picks[person.level].why || 'No session recommended')}</p>`;
     const {from,to,until}=common || match, spot=spots[match.spot];
+    choices[i]={match:{...match,from,to,until},solo};
     const expired=d.d+'T'+endTime(to,until)<=localNow();
     const compare=common && solo && (solo.spot!==match.spot || solo.from!==from || solo.to!==to);
-    return `<button class="match" data-index="${i}" data-s="${esc(match.spot)}" data-h="${mid(from,to)}">
+    return `<button class="match" data-index="${i}" data-s="${esc(match.spot)}">
       <strong>${esc(spot.name)}${common?'':' · '+span(from,to,until)}</strong>
       <span>${who} · ${match.score}/10 fit</span></button>
       ${expired ? '<p class="caution">Past forecast</p>' : warnings(spot,from,endTime(to,until))}
-      ${compare ? `<button class="solo" data-index="${i}" data-s="${esc(solo.spot)}" data-h="${mid(solo.from,solo.to)}">Solo · ${esc(spots[solo.spot].name)} · ${span(solo.from,solo.to,solo.until)} · ${solo.score}/10</button>` : ''}
+      ${compare ? `<button class="solo" data-index="${i}" data-s="${esc(solo.spot)}">Solo · ${esc(spots[solo.spot].name)} · ${span(solo.from,solo.to,solo.until)} · ${solo.score}/10</button>` : ''}
       ${match.reason ? `<p class="soft">${esc(match.reason)}</p>` : ''}`;
   }).join('');
+  $('matches').onclick=e=>{
+    const b=e.target.closest('button[data-index]');
+    if (!b) return;
+    editing=+b.dataset.index;
+    const pick=b.classList.contains('solo') ? choices[editing].solo : choices[editing].match;
+    S.level=surfers[editing].level;
+    S.hour=D.hours.indexOf(mid(pick.from,pick.to));
+    selectBeach(pick.spot,pick);
+  };
 }
 $('people').onclick=e=>{
   if (e.target.id==='addSurfer') editing=surfers.push({level:S.level})-1;
@@ -567,23 +585,24 @@ $('people').onclick=e=>{
   }
   else if (e.target.dataset.person!=null) editing=+e.target.dataset.person;
   else return;
-  saveGroup();
+  if (e.target.dataset.person==null) {
+    S.match=null;
+    saveGroup();
+  }
   drawPlanner();
-  drawMatches();
+  drawSpot();
   $('people').querySelector('[aria-pressed=true]').focus();
 };
 $('preferences').onchange=e=>{
   surfers[editing][e.target.name]=e.target.value;
+  S.match=null;
   saveGroup();
-  drawMatches();
+  drawSpot();
 };
-$('matches').onclick=e=>{
-  const b=e.target.closest('button[data-s]');
-  if (!b) return;
-  S.level=surfers[+b.dataset.index].level;
-  S.hour=D.hours.indexOf(+b.dataset.h);
-  selectBeach(b.dataset.s);
-};
+function activeMatch() {
+  const m=S.match, hour=D.hours[S.hour];
+  return m && hour>=m.from && hour<m.to ? m : null;
+}
 $('levelSelect').replaceChildren(...LV.map(l => new Option(NAME[l],l)),new Option('Plan a session…','planner'));
 $('levelSelect').onchange = e => {
   if (e.target.value==='planner') {
@@ -596,7 +615,7 @@ $('levelSelect').onchange = e => {
 };
 $('dateSelect').replaceChildren(...D.days.map((d,i) => new Option(dayName(d.d,{weekday:'short',day:'numeric',month:'short'}),i)));
 
-$('dateSelect').onchange = e => { S.day = +e.target.value; if (S.overview) focusPick(); drawSpot(); };
+$('dateSelect').onchange = e => { S.day = +e.target.value; S.match=null; if (S.overview) focusPick(); drawSpot(); };
 function closeTools() {
   $('details').close();
   $('forecast').setAttribute('aria-expanded','false');
@@ -658,11 +677,13 @@ function drawSpot() {
   $('levelSelect').value = S.level;
   const session = S.overview ? best : b;
   const plan = d.picks[S.level].plan?.[S.overview ? lead : s.id];
-  $('callLine').textContent = session && session[2] >= 1.5
+  const match=activeMatch();
+  const summary=match && `Plan · ${span(match.from,match.to,match.until)} · ${match.score}/10 fit`;
+  $('callLine').textContent = match ? summary : session && session[2] >= 1.5
     ? span(session[0],session[1],plan?.until) + ' · ' + metres(session[3]) + (S.overview ? '' : ' · ' + session[2] + '/10')
     : !S.overview && !s.levels.includes(S.level) ? 'Outside this level'
     : (S.overview ? !Object.values(d.best[S.level]).some(Boolean) : !b) ? 'No data' : 'No recommended session';
-  if ((S.overview || lead===s.id) && best) $('callLine').insertAdjacentHTML('beforeend', leave(lead,best[0]));
+  if (!match && (S.overview || lead===s.id) && best) $('callLine').insertAdjacentHTML('beforeend', leave(lead,best[0]));
   const backup = d.picks[S.level].plan_b;
   $('plan').textContent = S.overview && backup ? 'Plan B · '+spots[backup.spot].name+' '+span(backup.from,backup.to,backup.until) : '';
   $('plan').onclick = () => {
@@ -721,7 +742,7 @@ function drawSpot() {
       <div><b>${s.drive} min</b>drive from ${esc(D.home)}</div>
     </div>
     <div class="fits">${LV.map(l => s.levels.includes(l) ? `<span class="chip c${tier(fit(s.id, S.hour, l))}">${NAME[l]} ${fit(s.id, S.hour, l).toFixed(0)}</span>` : '').join('')}</div>
-    ${b && b[2] >= 1.5 && s.levels.includes(S.level) ? `<p class="note"><strong>Best ${span(b[0], b[1])}.</strong> ${esc(b[4])}</p>` : s.levels.includes(S.level) ? '' : `<p class="note"><strong>Not a ${NAME[S.level].toLowerCase()} spot.</strong></p>`}
+    ${match ? `<p class="note"><strong>${esc(summary)}.</strong> ${esc(match.reason)}</p>` : b && b[2] >= 1.5 && s.levels.includes(S.level) ? `<p class="note"><strong>Best ${span(b[0], b[1])}.</strong> ${esc(b[4])}</p>` : s.levels.includes(S.level) ? '' : `<p class="note"><strong>Not a ${NAME[S.level].toLowerCase()} spot.</strong></p>`}
     <p class="note">${esc(s.tip)}</p><p class="note"><strong>Watch out:</strong> ${esc(s.hazard)}</p>
     <p class="note">${tides}. Light ${d.sun[0]} to ${d.sun[1]}. ${d.water == null ? '' : `Water ${d.water}°.`} ${d.air[S.hour] == null ? '' : `Air ${d.air[S.hour]}°.`}${d.rain >= 1 ? ` Rain ${d.rain} mm.` : ''}</p>
     ${Math.abs(s.learned - 1) >= .05 ? `<p class="note soft">Size ${s.learned > 1 ? 'raised' : 'lowered'} ${Math.round(Math.abs(s.learned - 1) * 100)}% from our diary.</p>` : ''}
