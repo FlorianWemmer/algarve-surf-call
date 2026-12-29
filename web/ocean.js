@@ -628,7 +628,7 @@ vec3 air(vec3 colour, vec3 point, float weight) {
 // The same sky illuminates both the horizon and the Fresnel reflection.
 const light = `
 uniform vec3 sunDir;
-uniform float directSun;
+uniform float directSun, skySun;
 uniform sampler2D grain;
 uniform float clock;
 float noiseAt(vec2 p){return texture2D(grain,p/256.).r;}
@@ -668,7 +668,7 @@ vec3 sky(vec3 v,float pixel){
       vec2 sunSample=texture2D(grain,(p+.32*sunDir.xz)/256.).rg;
       float lightCloud=mix(sunSample.x,sunSample.y,(y+.2)*.66);
       float lightness=clamp(.8+2.4*(macro-lightCloud)+.53*y-2.4*density-.47*macro,0.,1.);
-      vec3 lit=mix(vec3(.38,.48,.62),illumination,.12+.88*directSun*lightness+.22*overcast);
+      vec3 lit=mix(vec3(.38,.48,.62),illumination,.12+.88*skySun*lightness+.22*overcast);
       float opacity=1.-exp(-density*15.75/float(cloudSteps)/max(.24,h));
       scatter+=transmission*opacity*lit;
       transmission*=1.-opacity;
@@ -684,7 +684,7 @@ vec3 sky(vec3 v,float pixel){
   // Retain a narrow twilight band toward the azimuth of the hidden sun.
   float twilight=warm*(1.-smoothstep(-.03,.095,sunDir.y));
   c+=vec3(1.,.28,.075)*twilight*sun*sun*sun*sun*exp(-7.*h);
-  float light=directSun*mix(1.,transmission,haze);
+  float light=skySun*mix(1.,transmission,haze);
   c+=light*vec3(1.,.71,.38)*(.27*pow(sun,32.)+.31*pow(sun,1800.));
   if(pixel>0.) {
     // 1919 arcseconds across at 1 AU. The water shades its own direct glint.
@@ -3543,6 +3543,42 @@ function oceanScene(T, canvas) {
   // Keep the cheap layer for reflections, touch devices and WebGL 1.
   // No new program compilation as the existing frame budget changes.
   const volume=renderer.capabilities.isWebGL2 && !matchMedia('(pointer:coarse)').matches;
+  uniforms.skySun={value:0};
+  // Use one moving cloud field for the local beach. Retain the forecast
+  // lighting for diffuse skies and the sky shader's own solar disc.
+  // Evaluate the sky shader's central ray once, on the CPU. Grain is a
+  // repeating 256 x 256 texture. Sample bilinearly at texel centres.
+  function cloudTransmission() {
+    const {sunDir:{value:s},cloudBias:{value:b},windVelocity:{value:w},clock:{value:time}}=uniforms;
+    if(s.y<=.05 || b<-.5 || b>.25) return 1;
+    const sample=(x,y,k=0)=>{
+      const i=Math.floor(x-.5),j=Math.floor(y-.5);
+      const a=x-.5-i,c=y-.5-j;
+      const a0=(i&255)*4+k,a1=((i+1)&255)*4+k,b0=(j&255)*1024,b1=((j+1)&255)*1024;
+      return lerp(lerp(texels[a0+b0],texels[a1+b0],a),lerp(texels[a0+b1],texels[a1+b1],a),c)/255;
+    };
+    const scale=2.35/Math.max(.055,s.y),x=s.x*scale,y=s.z*scale, dx=w.x*time*2.35/1200,dy=w.y*time*2.35/1200;
+    const u=x*1.075-dx,v=y*1.075-dy;
+    let trans;
+    if (!volume) {
+      const cloud=.63*sample(u,v)+.25*sample(3.5*u,3.5*v)+.12*sample(11*u,11*v);
+      trans=1-smoothstep(cloud+b,.46,.76);
+    } else {
+      const erosion=.095*sample(9*u,9*v)+.046*sample(23*u,23*v)+.019*sample(45*u,45*v);
+      // Keep the lighting stable when the adaptive sky drops to three steps.
+      const steps=5;
+      let sum=0;
+      for(let i=0;i<steps;i++){
+        const h=(i+.5)/steps,p=x*(1+.15*h)-dx,q=y*(1+.15*h)-dy;
+        const macro=lerp(sample(p,q),sample(p,q,1),h*.66);
+        const a=lerp(u,p,.55)*3.5,c=lerp(v,q,.55)*3.5;
+        const shape=.625*macro+.215*lerp(sample(a,c,1),sample(a,c,2),h)+erosion;
+        sum+=Math.max(0,shape+b-.5-.59*(h-.44)**2);
+      }
+      trans=Math.exp(-sum*15.75/steps/Math.max(.24,s.y));
+    }
+    return lerp(1,trans,smoothstep(s.y,.05,.23));
+  }
   // Render against the far depth after opaque land and waves to skip hidden pixels.
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
     uniforms, defines:volume ? {VOLUME_SKY:1} : {}, side:T.BackSide, depthWrite:false,
@@ -3697,7 +3733,7 @@ function oceanScene(T, canvas) {
   uniforms.riderWeight={value:0};
   renderer.setClearColor(0,0);
   mirror.up.set(0,-1,0);
-  let mirroredTime=-Infinity;
+  let mirroredTime=-Infinity, mirroredSun=0;
   function reflectCoast(focus,floor,near) {
     // A low eye still sees the headland mirrored across the bay when
     // the orbit target is hundreds of metres away.
@@ -3721,13 +3757,16 @@ function oceanScene(T, canvas) {
     const time=uniforms.clock.value;
     // Static frames reuse both passes. Only WebGL 1 needs to redraw
     // the coast to occlude a moving figure, so throttle that fallback.
-    const same=vp.equals(uniforms.shoreMatrix.value) && Number.isFinite(mirroredTime);
+    // Refresh the static coast only after a visible change in cloud cover.
+    const same=vp.equals(uniforms.shoreMatrix.value) && Number.isFinite(mirroredTime)
+      && Math.abs(uniforms.directSun.value-mirroredSun)<.05;
     if (same && (!close || time===mirroredTime || (!targetView.depthTexture && moving && time>mirroredTime && time-mirroredTime<.06))) return;
     mirroredTime=time;
     uniforms.shoreMatrix.value.copy(vp);
     const scale=320/Math.max(canvas.width,canvas.height);
     targetView.setSize(Math.max(1,Math.round(canvas.width*scale)),Math.max(1,Math.round(canvas.height*scale)));
     if (!same) {
+      mirroredSun=uniforms.directSun.value;
       renderer.setRenderTarget(targetView);
       renderer.render(coast,mirror);
     }
@@ -4083,6 +4122,9 @@ function oceanScene(T, canvas) {
       uniforms.cloudSteps.value=budget<800000 ? 3 : 5;
       uniforms.pixelHeight.value=canvas.height;
       if (near>0) {
+        // Fade into regional lighting before the camera reaches cloud base.
+        const shadow=(1-smoothstep(camera.position.y,600,1200))*(1-cloudTransmission());
+        uniforms.directSun.value=uniforms.skySun.value*(1-.88*shadow);
         paddle(lineup);
         simplified(true);
         castShadows();
@@ -4296,7 +4338,7 @@ function oceanScene(T, canvas) {
     const code=day().sky?.[spot.id]?.[S.hour];
     const diffuse=diffuseSky(code);
     uniforms.cloudBias.value=diffuse ? .29 : code===0 ? -1 : code===1 ? -.1 : 0;
-    uniforms.directSun.value=directLight(T,altitude,diffuse);
+    uniforms.skySun.value=uniforms.directSun.value=directLight(T,altitude,diffuse);
     // Solar elevation in local time. Match the day scene at +6 degrees.
     // Keep a readable blue floor by the end of nautical twilight.
     const daylight=smoothstep(altitude,-12,6);
