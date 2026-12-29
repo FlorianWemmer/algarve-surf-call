@@ -477,7 +477,7 @@ function beachMap(host, opts) {
         top.unshift(group("out", `<circle class="bm-maybe" cx="${f1(x)}" cy="${f1(y)}" r="${R}"/><text class="bm-q" x="${f1(x)}" y="${f1(y)}" dy=".355em">?</text>`));
         boxes.push(box(x, y, 2 * R + 2, 2 * R + 2, "out"));
         names.push({text: "Often easier here", x, y, gap: R, key, tone: "maybe", rank: 0, must: 1});
-      } else names.push({text: route.title, x: clamp(x, 90, W - 90), y, gap: 0, key, tone: route.stop ? "stop" : "maybe", rank: 0, must: 1, down: 1, plate: 1});      // said on the sand, not a place
+      } else if (route.stop) names.push({text: route.title, x: clamp(x, 90, W - 90), y, gap: 0, key, tone: "stop", rank: 0, must: 1, down: 1, plate: 1});      // said on the sand, not a place. Without a line the list says why
       shown.add(key);
       first.push({key, n: null, kind: key, title: route.title, text: route.none, tone: route.stop ? "danger" : "warn"});
     }
@@ -511,7 +511,7 @@ function beachMap(host, opts) {
       }
     };
     if (!small) stairs();
-    if (people.length) list.push({key: "crowd", n: null, kind: "crowd", title: "Where people wait", text: "The dots show the area, from webcam pictures of many days at this tide and size. Not a count for today.", tone: null});
+    if (people.length) list.push({key: "crowd", n: null, kind: "crowd", title: "Where people wait", text: "The usual area, from webcam pictures of many days. Not a count for today.", tone: null});
     for (const [t, u, v] of m.marks) if (!small) names.push({text: t, x: X([u, v]), y: Y([u, v]), gap: -8, key: "mark", tone: "mark", rank: 5});
 
     // names, the important ones first; none covers another, a marker or the frame
@@ -548,8 +548,6 @@ function beachMap(host, opts) {
     const order = {stop: 0, stand: 0, out: 0, peak: 1, in: 2, avoid: 3, current: 4, crowd: 5, park: 6};
     items = first.concat(list).filter(x => shown.has(x.key)).sort((a, b) => order[a.kind] - order[b.kind]);
     const depths = [2, 5, 10].filter((_, i) => deep[i] > 60);
-    note = [pk.length ? "White arrows: the way a wave runs." : "", pk.some(q => q.q.sure !== "seen") ? "Dashed circle: place only roughly known." : "",
-      depths.length ? `Pale lines: ${depths.join(", ").replace(/, (?=\d+$)/, " and ")} m deep.` : ""].filter(Boolean).join(" ");
     source = [route.line ? `Way out from satellite pictures${route.w.seen_on ? `, last seen ${date(route.w.seen_on)}` : ""}.` : "", beginner ? "" : m.peaks.length ? m.peaks.some(q => q.sure === "seen") ? "Peaks without a ring were measured on webcam pictures, the others are approximate." : "Peaks are approximate." : "No fixed peaks known.",
       surveyed() && face() ? `White water: where sets of ${face().toFixed(1)} m break at this tide.` : "", "Aerial picture 2025, sea floor survey 2011: sandbanks move."].filter(Boolean).join(" ");
   }

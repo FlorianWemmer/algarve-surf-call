@@ -115,7 +115,7 @@ for (const day of D.days) for (const s of D.spots) {
     const b = day.best[level][s.id], first = day.picks[level].spots[0] === s.id, says = b && (b[4].match(/(Close-outs likelier|Too windy|Too full|Too low) after/) || [])[1];
     if (b && b[2] >= D.people.levels[level].least && s.levels.includes(level)) {
       const mine = F.verdict(day, s.id, {level}, {from: b[0], to: b[1]}, b[2]).limits || "", word = {"Close-outs likelier": "all at once", "Too windy": "too much wind", "Too full": "too high", "Too low": "too low"}[says];
-      if (!/dark/.test(mine) && level !== "beginner") count("ends", word ? mine.includes(word) : !/^After/.test(mine));
+      if (`${String(b[1]).padStart(2, "0")}:00` < day.surf_light[1] && level !== "beginner") count("ends", word ? mine.includes(word) : !/^After/.test(mine));
     }
     if (first && day.picks[level].works) { const mine = F.range(day, D.hours.indexOf(Math.floor((b[0] + b[1]) / 2)), s.id, {level}, b[2]); count("range", mine !== null && mine.every((v, i) => Math.abs(v - day.picks[level].works[i]) <= .3)); }
     const plan = (day.picks[level].plan || {})[s.id];

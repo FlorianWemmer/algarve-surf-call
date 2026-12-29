@@ -19,6 +19,9 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 - **Only real danger stands at the top** (Florian, 29 Dec 2026): official warnings, storms and thunder. Rocks, currents, low tide and sun are plain facts under "Before you surf", without colour. "Look first" on the score stays for a dangerous current, for beginners also for a strong one.
 - **About surfing, not about the drive.** No departure or arrival times anywhere, no directions on the start page. What a webcam showed at one moment stands with the reports of that beach, not on the start page.
 - **The map starts and ends level with the column beside it**, and the open sea fades out softly.
+- **The hour shows every fact at once**, in three groups in the order a surfer asks: Waves, Conditions, In the water (beginners: In the water before Conditions). No expander. "Explain" adds the notes.
+- **Tide times stand under their place on the curve.** One outside the light hours stands at the edge and gives way when one inside needs the room. No hint when it gets dark: surfers know.
+- **The map explains itself.** No legend sentences, no "seen from the shore", no car park or current in its list: they stand elsewhere on the page.
 - **Red-orange is danger.** Amber means think twice. A low score is grey: it is not an error.
 - **Left and right:** currents and places are seen from the sand, with the sea at the top of the map. Waves are named as the surfer rides.
 - **Beginners** see where to stand, never a line to paddle out.

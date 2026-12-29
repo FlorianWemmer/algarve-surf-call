@@ -289,7 +289,7 @@ function surfFacts(D) {
       const rate = skill => w >= 100 ? 1 / ((103 + 30 * (w % 100)) / 3600 + 10 / (Math.floor(w / 100) * skill)) : 0;            // as in recommend.js
       const mine = rate(L.skill * P.paddle[q.paddle].skill / P.paddle[L.paddle].skill * P.boards[q.board].catch / P.boards[L.board].catch), usual = rate(P.levels[main].skill || 1);
       const each = Math.max(1, Math.round(mine)), k = usual ? mine / usual : 1, lo = x && Math.max(1, Math.round(x[4] * k)), hi = x && Math.max(each + 1, Math.round(x[5] * k));
-      return fact("waves", "waves-each", "Waves for you", mine < .5 ? "Hardly any" : `About ${each} an hour`, mine < .5 ? "Few waves worth taking" : x ? `Could be ${Math.min(lo, each)} to ${hi}, fewer when more people come` : "Fewer when more people come", mine >= 6 ? "good" : mine >= 3 ? "ok" : "care");
+      return fact("waves", "waves-each", "Waves for you", mine < .5 ? "Hardly any" : `About ${each} an hour`, mine < .5 ? "Few waves worth taking" : x ? `Could be ${Math.min(lo, each)} to ${hi}` : "Your share in this crowd", mine >= 6 ? "good" : mine >= 3 ? "ok" : "care");
     },
   };
   const gap = r => r[0] == null && r[1] == null ? "No forecast for this hour" : r[0] == null ? "No wave forecast for this hour" : "No wind forecast for this hour";
@@ -387,7 +387,7 @@ function surfFacts(D) {
     const against = minus.slice(0, 2).join(" and "), extra = borderline || against.length > 60 ? "" : plus.slice(0, against ? 1 : 2).join(" and ");
     const tail = extra && against ? `. ${cap(extra)}, but ${against}` : extra ? `. ${cap(extra)}` : !against ? "" : s.side === "right" ? `, but ${against}` : `. ${cap(against)}`;
 
-    const until = win && win.until || (clock(60 * to) < day.surf_light[1] ? clock(60 * to) : day.surf_light[1]), then = until === day.surf_light[1] && 60 * to >= minutes(until) ? "it gets dark" : beginner ? null : after(q, day, spot, N);      // a learner needs one rule for the tide: the hours
+    const until = win && win.until || (clock(60 * to) < day.surf_light[1] ? clock(60 * to) : day.surf_light[1]), then = beginner || until === day.surf_light[1] && 60 * to >= minutes(until) ? null : after(q, day, spot, N);      // a learner needs one rule for the tide: the hours
     return {word, why: `${first}${tail}.`, caution: [s.side !== "right" && cap(fit), serious && cap(serious)].filter(Boolean).map(x => x + ".").join(" "), short: `${m1(face)} m waves${s.side === "right" ? "" : ", " + fit}.${red ? " Official wave warning." : heavy ? ` ${cap(heavy)}.` : ""}`,
       limits: `${then ? `After ${until} ${then}. ` : ""}${fits ? `Your range is ${m1(Math.min(fits[0], face))}–${m1(Math.max(fits[1], face))} m.` : ""}`.trim() || null, confidence: sure};
   }
@@ -473,8 +473,6 @@ function surfFacts(D) {
       add(beginner ? "check" : "paddle", way.title, way.text, way.tone);
       if (way.back) add("map", "Way back in", way.back);
     }
-    const last = day.surf_light[1];
-    add("sunset", `Out of the water by ${last}`, `It is dark by ${day.surf_light[2]}.`);
     if (day.wear) {
       const [, thick, rest] = day.wear.match(/^(\d\/\d)?(.*)$/), air = day.air[h];
       add("wetsuit", thick ? `${thick} wetsuit${rest}` : cap(rest), `${thick ? `${thick[0]} mm on the body, ${thick[2]} mm on arms and legs. ` : ""}Water ${day.water} °C${air == null ? "" : `, air ${air} °C at ${p2(hour)}:00`}.`);
