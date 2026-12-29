@@ -1,5 +1,6 @@
 """Optional offline bake from repo root. python -m pip install Pillow==12.2.0
 python research/lab/ortho.py web/land
+python research/lab/ortho.py web/land --sharp
 
 Ortofotos 25 cm Portugal Continental 2025, cropped, resampled, offshore masked,
 WebP encoded. Fonte: Direção-Geral do Território (DGT), CC BY 4.0.
@@ -56,11 +57,22 @@ def get(spot, side=1600, pixels=1600):
                 raise
 
 
-def bake(raw, grid, key):
-    with Image.open(io.BytesIO(raw), formats=["JPEG"]) as frame:
-        if frame.size != (1600, 1600):
-            raise ValueError("Expected 1600 m square at 1 m per pixel")
-        image = frame.convert("RGB")
+def quarters(spot):
+    """The same square at the full 25 cm, from four requests."""
+    image = Image.new("RGB", (6400, 6400))
+    for row in range(2):
+        for col in range(2):
+            part = {"lat": spot["lat"] + (400 - 800*row) / 110960,
+                    "lon": spot["lon"] + (800*col - 400) / (111320 * math.cos(math.radians(37.1)))}
+            with Image.open(io.BytesIO(get(part, 800, 3200)), formats=["JPEG"]) as frame:
+                if frame.size != (3200, 3200):
+                    raise ValueError("Expected 800 m square at 25 cm per pixel")
+                image.paste(frame.convert("RGB"), (3200*col, 3200*row))
+    return image
+
+
+def bake(image, grid, key, size=1024, quality=78):
+    cell = image.width // 80
     if image.convert("L").getextrema()[1] < 25:
         raise ValueError("Empty image")
     # Keep every potentially dry 20 m cell and a full cell of padding.
@@ -69,17 +81,24 @@ def bake(raw, grid, key):
         for x in range(80):
             if max(grid[81*(80-j)+i] for j in range(max(0,y-1), min(81,y+3))
                    for i in range(max(0,x-1), min(81,x+3))) < 0:
-                image.paste((140,131,108), (20*x,20*y,20*x+20,20*y+20))
+                image.paste((140,131,108), (cell*x,cell*y,cell*x+cell,cell*y+cell))
     buf = io.BytesIO()
-    image = image.resize((1024,1024), Image.Resampling.LANCZOS)
+    image = image.resize((size,size), Image.Resampling.LANCZOS)
     if key in OUTCROPS:
         mask = Image.new("L", (3200,3200), 255)
         draw = ImageDraw.Draw(mask)
         for path in OUTCROPS[key]:
             draw.polygon([(1600+2*e,1600-2*n) for e,n in path], fill=32)
         image.putalpha(mask.resize(image.size, Image.Resampling.BOX))
-    image.save(buf, "WEBP", quality=78, method=5)
+    image.save(buf, "WEBP", quality=quality, method=5)
     return buf.getvalue()
+
+
+def whole(raw):
+    with Image.open(io.BytesIO(raw), formats=["JPEG"]) as frame:
+        if frame.size != (1600, 1600):
+            raise ValueError("Expected 1600 m square at 1 m per pixel")
+        return frame.convert("RGB")
 
 
 def uplands(raw, spot, coast):
@@ -107,6 +126,7 @@ def main():
     parser = argparse.ArgumentParser(description="Bake one local colour texture per beach")
     parser.add_argument("output", type=Path)
     parser.add_argument("--uplands", action="store_true", help="Bake the wider 5.12 km regional tiles")
+    parser.add_argument("--sharp", action="store_true", help="Bake the 4096 and 2048 pixel tiles that follow the first picture")
     args = parser.parse_args()
     out = args.output
     if args.uplands:
@@ -117,13 +137,23 @@ def main():
         survey = json.load(f)
     if survey["cell_m"] != 20 or survey["n"] != 81:
         raise ValueError("Unexpected survey extent")
+    if args.sharp:
+        out = out / "sharp"
+        (out / "small").mkdir(parents=True, exist_ok=True)
+        for spot in spots:
+            key, image = spot["id"], quarters(spot)
+            large = bake(image, survey["beaches"][key], key, 4096, 72)
+            (out / (key + ".webp")).write_bytes(large)
+            (out / "small" / (key + ".webp")).write_bytes(bake(image, survey["beaches"][key], key, 2048, 72))
+            print(key, len(large))
+        return
     tiles = {}
     for spot in spots:
         key = spot["id"]
         if args.uplands:
             tiles[key] = uplands(get(spot, 5120, 2048), spot, coast)
         else:
-            tiles[key] = bake(get(spot), survey["beaches"][key], key)
+            tiles[key] = bake(whole(get(spot)), survey["beaches"][key], key)
         print(key, len(tiles[key]))
     out.mkdir(parents=True, exist_ok=True)
     for key, data in tiles.items():
