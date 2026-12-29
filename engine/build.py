@@ -3,7 +3,7 @@ import functools, gzip, json, math, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import character, crowd, currents, journal, learn, model, paddle, session, sets, share, terrain, tide, trip
+import character, crowd, currents, journal, learn, model, paddle, recommend, session, sets, share, terrain, tide, trip
 from basemap import project
 from geometry import xy
 
@@ -79,7 +79,7 @@ def window(rows, level):
             break
         a, b = (a - 1, b) if left > right else (a, b + 1)
     part = rows[a:b]
-    return {"from": part[0][0], "to": part[-1][0] + 1, "score": round(sum(fit[a:b]) / len(part), 1),
+    return {"from": part[0][0], "to": part[-1][0] + 1, "score": recommend.one(sum(fit[a:b]) / len(part)),
             "face": sum(r["face"] for _, r in part) / len(part), "rows": part}
 
 
@@ -196,27 +196,17 @@ def last_call(day):
     return {lv: p[0][0] for lv, p in said.items() if isinstance(p, list) and p}
 
 
-def together(spots, rows, drive):
-    """One area for the whole group: every level surfs within minutes of the others, in the same three hours."""
-    group, best = trip.levels(), None
-    if len(group) < 2:
-        return None
-    for area in dict.fromkeys(s["area"] for s in spots if s["area"]):
-        S = [s for s in spots if s["area"] == area]
-        hours = [h for h, _ in rows[S[0]["id"]]]
-        for a in range(len(hours) - 2):
-            if hours[a + 2] != hours[a] + 2 or any(r["gone"] for s in S for _, r in rows[s["id"]][a:a + 3]):
-                continue                                            # never across a gap in the data
-            options = [(s["id"], rows[s["id"]][a:a + 3]) for s in S]
-            who = {}
-            for lv in group:
-                who[lv] = max(((sum(r["fit"][lv] for _, r in part) / 3, spot)
-                               for spot, part in options if all(available(r, lv) for _, r in part)), default=(0, None))
-            low = min(v for v, _ in who.values())
-            total = low + .4 * sum(v for v, _ in who.values()) / len(who) - min(drive[s["id"]] for s in S)
-            if low >= 3 and (best is None or total > best[0]):
-                best = (total, area, hours[a], hours[a] + 3, {lv: s for lv, (_, s) in who.items()})
-    return best and {"area": best[1], "from": best[2], "to": best[3], "who": best[4]}
+def together(R, day):
+    """One area for the levels of the trip, by the same rules as the planner on the page. None when one of them has to stay out."""
+    group = trip.levels()
+    t = R.together([{"level": lv} for lv in group], day) if len(group) > 1 else None
+    return {"area": t["area"], "from": t["from"], "to": t["to"], "until": t["until"], "who": {lv: x["spot"] for lv, x in zip(group, t["people"])}} if t and all(x["spot"] for x in t["people"]) else None
+
+
+def cell(r):
+    """One beach and hour for the page: [set waves m, wind, gusts, from, sector, period, rating per level, chance of close-outs]"""
+    return [None if "wave" in r["gone"] else round(r["face"], 2), *([None] * 3 if "wind" in r["gone"] else [round(r["wind"]), round(r["gust"]), round(r["wdir"])]), {"onshore": "n", "cross": "c", "offshore": "x"}[r["sector"]], round(r["period"], 1),
+            *(r["fit"][lv] for lv in model.LEVELS), round(r["shape"], 2)]
 
 
 def confidence(lead, spread):
@@ -237,9 +227,10 @@ def snapshot(out, now):
                              "faces": {s: [None if "wave" in rows[i]["gone"] else round(rows[i]["face"], 2) for i in at] for s, rows in out["hours"].items()}}, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
-def main(now=None, keep=False):
+def main(now=None, keep=False, raw=None, write=True):
+    """write=False: only the page data, nothing saved and nothing remembered (the tests replay a stored run this way)."""
     now = now or trip.now()
-    raw = model.load()
+    raw = raw or model.load()
     corr = learn.corrections(raw, now.date())
     out = model.run(raw, corr)
     if keep:
@@ -309,6 +300,7 @@ def main(now=None, keep=False):
     first, last = date.fromisoformat(dates[1]), date.fromisoformat(dates[-1])         # the first day is only run-up
     stale = raw.get("stale") or {}
     born = date.fromisoformat(min(raw["fetched"], *(stale[n] for n in ("waves", "wind") if n in stale), raw["fetched"])[:10])      # the outlook is as old as its oldest feed
+    fitted = recommend.Recommend({"people": recommend.constants(spots, corr, unseen, DRIVE_COST, MIN_SCORE), "spots": spots, "hours": HOURS, "levels": trip.levels(), "built": now.isoformat(timespec="minutes")})
     days, d = [], first
     while d <= last:
         key = d.isoformat()
@@ -369,9 +361,6 @@ def main(now=None, keep=False):
                 weaker = pm if am[0][3] >= pm[0][3] else am             # same spot wins twice: offer something else for the other half
                 weaker[0], weaker[1] = weaker[1], weaker[0]
             picks[lv]["half"] = {"Morning": am, "Afternoon": pm}
-        picks["together"] = together(spots, rows, drive)
-        if picks["together"]:
-            picks["together"]["until"] = ends(picks["together"]["to"], f"{sunlight['out_by']:%H:%M}")
         mid = idx[f"{key}T12:00"]
         o = out["offshore"]["W3"]
         lead = max((d - born).days, round(model.days_ahead(raw, f"{key}T12:00")) if d >= now.date() else 0)      # counted from the oldest feed: further ahead, less sure
@@ -393,9 +382,10 @@ def main(now=None, keep=False):
             "feel": {s["id"]: [feel(s, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             "paddle": {s["id"]: way_out(s, key, best) for s in spots if s["id"] in paddle.data()} if 0 <= (d - now.date()).days < 4 else None,
             "rhythm": {s["id"]: [rhythm(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
-            "h": {s["id"]: [[None if "wave" in r["gone"] else round(r["face"], 2), *([None] * 3 if "wind" in r["gone"] else [round(r["wind"]), round(r["gust"]), round(r["wdir"])]), {"onshore": "n", "cross": "c", "offshore": "x"}[r["sector"]], round(r["period"], 1),
-                             *(r["fit"][lv] for lv in model.LEVELS), round(r["shape"], 2)] for r in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots},
+            "h": {s["id"]: [cell(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots},
+            "personal": recommend.hourly(spots, out["hours"], [zero + h for h in HOURS], [zero + h for h in light], lambda s, i: people(s, key, i - zero) if soon else None),      # what recommend.js needs to fit the day to one person
         })
+        picks["together"] = together(fitted, days[-1])
         d += timedelta(days=1)
 
     names = {s["id"]: s["name"] for s in spots}
@@ -430,10 +420,13 @@ def main(now=None, keep=False):
                                                  "counted": know.get("spot_days", {}).get(s["id"], 0) >= 3, "lip_seen": character.SEEN.get(s["id"], 0), "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
     data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "fetched": raw["fetched"], "at_beach": model.AT_BEACH, "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
             "score": corr["score"], "notes": journal.texts("note"), "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}
+    data["people"] = fitted.P
+    if not write:
+        return data
     data["calls"] = {d: {"made": c["made"], "kind": c["kind"]} for d, c in journal.record(data, corr, now).items()}
     (ROOT / "data/today.json").write_text(json.dumps({k: v for k, v in data.items() if k != "base"}, separators=(",", ":")), encoding="utf-8")
     template = (ROOT / "web/template.html").read_text(encoding="utf-8")
-    template = template.replace("/*OCEAN*/", (ROOT / "web/ocean.js").read_text(encoding="utf-8"))
+    template = template.replace("/*OCEAN*/", (ROOT / "web/ocean.js").read_text(encoding="utf-8")).replace("/*RECOMMEND*/", (ROOT / "engine/recommend.js").read_text(encoding="utf-8"))
     # Keep the surveyed ground on the page only, out of journals and forecasts.
     with gzip.open(ROOT / "data/geo/terrain_heights.json.gz", "rt", encoding="utf-8") as file:
         survey = json.load(file)

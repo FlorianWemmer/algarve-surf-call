@@ -376,11 +376,14 @@ CLOSING = {"beginner": .3, "advanced": 1.0, "expert": 1.0}    # score lost when 
 USUAL = .3                                                    # this much risk is part of every beach break
 
 
+CAP = [(0.85, 1), (1.0, .7), (1.2, .15), (1.35, 0)]           # set waves as a share of what the beach holds at this level
+
+
 def fit(spot, level, face, period, wind, tide_frac, bias=0.0, rising=True, closing=0.0):
     q = spot["quality"][level]
     if not q:
         return 0.0
-    cap = lerp(face / spot["max_face"][level], [(0.85, 1), (1.0, .7), (1.2, .15), (1.35, 0)])
+    cap = lerp(face / spot["max_face"][level], CAP)
     open_ = 1 - CLOSING[level] * max(0, closing - USUAL) / (1 - USUAL)
     size = lerp(face, SIZE[level]) * min(cap, open_)
     if level == "advanced":

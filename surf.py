@@ -14,6 +14,8 @@
 
   python3 surf.py rebuild               rebuild here only
   python3 surf.py show [YYYY-MM-DD]     print the call for a day
+  python3 surf.py people '[{"level":"advanced","stance":"goofy","board":"fish","paddle":"normal"}]' [YYYY-MM-DD]
+                                        the best beach for these people, alone and together (engine/recommend.py)
   python3 surf.py serve [--wifi]        open the page from this computer (--wifi: also for phones on this network)
   python3 surf.py start 2027-03-01 2027-03-10 "Our surf call"
                                         a new trip for everyone here; the old one moves to trips/
@@ -30,7 +32,7 @@ import share, trip
 CMD = sys.argv[1] if len(sys.argv) > 1 else "help"
 if __name__ == "__main__" and CMD in ("update", "log", "sync"):
     share.pull()                                  # before the rest is loaded, so new code from the others is used right away
-import build, fetch, learn, model
+import build, fetch, learn, model, recommend
 
 SIZES = {"flat": .15, "ankle": .3, "knee": .5, "thigh": .7, "waist": .9, "belly": 1.05, "chest": 1.2, "shoulder": 1.4,
          "head": 1.7, "head high": 1.7, "overhead": 2.1, "well overhead": 2.7, "double overhead": 3.4, "triple overhead": 5.0}
@@ -193,6 +195,8 @@ def main(args):
         build.show(build.main())
     elif CMD == "show":
         build.show(json.loads((ROOT / "data/today.json").read_text(encoding="utf-8")), args[1] if len(args) > 1 else None)
+    elif CMD == "people":
+        recommend.main(args[1:])
     elif CMD == "start" and len(args) > 2:
         start(*args[1:4])
     elif CMD == "serve":

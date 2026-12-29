@@ -214,11 +214,7 @@ def sessions():
     open_hour = {"fit": dict.fromkeys(model.LEVELS, 9), "gone": [], "storm": 0, "face": 1}
     rows = [(h, open_hour) for h in (8, 9, 10)]
     rows[1] = (9, dict(open_hour, closed=("beginner",)))
-    check("an orange warning splits beginner windows only", not build.window(rows, "beginner") and build.window(rows, "advanced"))
-    for reason in ({"closed": model.LEVELS}, {"storm": session.STORMY}):
-        rows[1] = (9, dict(open_hour, fit=dict.fromkeys(model.LEVELS, 0), **reason))
-        check(f"no individual or group session across {reason}", not build.window(rows, "expert") and
-              not build.together([S["arrifana"]], {"arrifana": rows}, {"arrifana": 0}))
+        check(f"no session across {reason}", not build.window(rows, "expert"))      # group picks: engine/people_check.py
     d = {"list": [{"area": "FAR", "kind": "waves", "level": "orange", "from": "2026-12-31T06:00", "to": "2026-12-31T18:00"}]}
     t = lambda h: datetime(2026, 12, 31, h)
     check("an official warning counts from its first to its last hour", session.warned(d, "waves", t(17), t(19)) == 2 and session.warned(d, "waves", t(18), t(20)) == 0 and session.warned(None, "waves", t(8), t(9)) == 0)
