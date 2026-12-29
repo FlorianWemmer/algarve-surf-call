@@ -97,14 +97,15 @@ const icon = (() => {
 
   // How many rows of white water you get past before your arms are empty
   const ROW = x => `M${x + 27} 50c-.8-17-5-31-14-31-6.5 0-10.5 5-10.5 13 3-3.5 6.2-4.2 8.7-2.6 4.8 3.2 3.8 15-7.2 20.6z`;
-  const paddle = n => ["0 0 200 72", lines("M4 50h44c5 0 8.5-1.5 11-5.5") + limbs("M9 41l24-8 12 8.5") + `<circle cx="45" cy="25" r="6.5" fill="currentColor" stroke="none"/>` +
+  const paddle = n => ["0 0 200 72", lines("M4 50h44c5 0 8.5-1.5 11-5.5") + limbs("M6 43.5L22 41.5 36 35", 5.4) + limbs("M36 35.5L47 47", 3.6) + `<ellipse cx="42.5" cy="29.5" rx="4.6" ry="4" fill="currentColor" stroke="none"/>` +
     [0, 1, 2].map(i => i < n ? line("~" + ROW(68 + i * 42)) : `<g opacity=".3">${line(ROW(68 + i * 42))}</g>`).join("") +
     lines(`M62 56${"q21 20 42 0".repeat(n)}m-8.5 1l8.5-1 .5 8.5`)];
 
-  // Waves at one scale, 1 unit = 2.7 cm: the person is 1.75 m, the waves about 0.6, 1.75 and 3 m
-  const man = (x, y, on = "") => `<g transform="translate(${x} ${y})"><circle cy="-59" r="6.5" fill="currentColor" stroke="none"/>${limbs("M0-46V-26M0-26L-7-1M0-26L7-1M-12-31L0-45 12-31" + on)}</g>`;
-  const BOARD_UNDER = "M-24 1C-8 5 12 5 27-2";
-  const level = (wave, more) => ["0 0 200 156", lines("^" + wave + "V152H4z", wave) + more];
+  // Waves at one scale, 1 unit = 2.7 cm: always the same surfer (1.75 m tall, low in the knees), only the wave grows: about 0.6, 1.1, 1.8 and 3 m
+  const rider = long => `<g transform="translate(150 117)"><path d="M${-long / 2}-2.5C${-long / 4} 1.6 ${long / 4} 1.6 ${long / 2}-5.5 ${long / 4}-1.5 ${-long / 4}-1.6 ${-long / 2}-2.5z" fill="currentColor"/>` +
+    limbs("M-15-4Q-14.8-13-12.4-15.8L-4-22.5", 5.4) + limbs("M15.5-4L11-14.8Q9.8-17.6 7-18.8L-3-23.5", 5.6) + limbs("M-3.8-24.5Q-2-33 3-37.5", 9) + limbs("M3.5-39L6-43", 4.4) +
+    limbs("M4-38.5Q9.5-34 14.5-34L25-36", 3.4) + limbs("M1-38.5Q-6-36.4-10.4-37L-18.5-43", 3.4) + `<ellipse cx="7.6" cy="-46.6" rx="4" ry="4.7" transform="rotate(18 7.6 -46.6)" fill="currentColor" stroke="none"/></g>`;
+  const level = (wave, long, ...more) => ["0 0 200 156", lines("^" + wave + "V160H-6z", wave, ...more) + rider(long)];
 
   const A = {
     "board-foam": board("foam", "-M36 45V271", fin(18.5, 247, 11, 1), fin(0, 267, 11)),
@@ -114,10 +115,10 @@ const icon = (() => {
     "board-shortboard": board("shortboard", "-M36 98V280", fin(13, 249, 11, 1.2), fin(0, 269, 11)),
     "stance-regular": stance(false), "stance-goofy": stance(true),
     "paddle-building": paddle(1), "paddle-normal": paddle(2), "paddle-strong": paddle(3),
-    "level-beginner": level("M4 118c4-10 9-9 13-14 4-8 14-9 19-4 5-6 16-5 19 1 6-3 13 1 14 7 6 0 9 4 11 10h116", lines("-M4 152h192", "-M27 108c3-3 7-3 10 0M48 103c3-3 7-3 10 0") + man(136, 151)),
-    "level-intermediate": level("M4 118C40 118 62 105 79 89 87 81 95 76.5 103 76.5c4 0 5 2.5 4.5 6C105 101 114 118 142 118h54", man(160, 114, BOARD_UNDER)),
-    "level-advanced": level("M4 118C44 118 64 97 80 73 88 61 96 52.5 104 52.5c4 0 5 3 4.5 7C106 85 116 118 146 118h50", man(160, 114, BOARD_UNDER)),
-    "level-expert": level("M4 118C40 112 44 8 104 8c34 0 54 28 54 66-14-30-30-44-48-42-34 4-26 86 34 86h52", man(122, 110, BOARD_UNDER)),
+    "level-beginner": level("M-6 106C-3 97 15 94 21 99 24 90 38 89 42 96 47 89 59 91 61 99 67 95 75 98 76 105 83 103 90 107 91 113 95 113 98 115 99 118H206", 88, "-M14 110c3-3.5 8-3.5 11 0", "-M36 106c3-3.5 8-3.5 11 0", "-M60 111c3-3 7-3 10 0"),
+    "level-intermediate": level("M-6 118H0C40 118 60 105 78 89 86 81 94 76.5 102 76.5c4 0 5 2.5 4.5 6C104 101 113 118 141 118h65", 78, "-M40 118C62 116 78 106 92 92"),
+    "level-advanced": level("M-6 118H0C44 118 63 97 79 73 87 61 95 52.5 103 52.5c4 0 5 3 4.5 7C105 85 115 118 145 118h61", 68, "-M44 118C66 114 80 98 94 74", "-M74 118C86 113 93 104 97 92"),
+    "level-expert": level("M-6 118H0C52 114 62 8 124 8c36 0 56 26 58 64-13-29-30-43-48-41-35 4-30 87 28 87h44", 68, "-M34 118C76 108 78 24 120 20", "-M66 118C92 104 88 44 116 32"),
   };
 
   const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
