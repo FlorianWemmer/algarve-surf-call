@@ -838,14 +838,25 @@ function drawHour() {
   const mine = fit(s.id, h);
   $('factsNow').innerHTML = mine == null ? '' : score(mine, 'tiny' + (mine > 0 && perilous(s.id, h) ? ' look' : d.conf === 'low' ? ' early' : ''));
   $('explain').hidden = !f.ok;
-  // Four big answers, then the rest as label and value: first the wave, then you in the water. The order a surfer asks in (surf coach, 29 Dec 2026).
+  // Four columns, each a big answer and under it what belongs to it (Florian, 29 Dec 2026): the wave, its power, wind and tide, you in the water. On a phone two and two.
   const learner = person.level === 'beginner';
   if (learner && !standing(s.id, h, d)) f.paddle = null;
   const sw = d.swell[h];
   const swell = sw?.[0] != null && {icon: 'swell', label: 'Swell at sea', value: `${metres(sw[0])}, ${Math.round(sw[1])} s, ${comp(sw[2])}`, note: 'More seconds, more power', lead: {value: sw[0].toFixed(1), unit: 'm', sub: `Every ${Math.round(sw[1])} s, from the ${F.compass(sw[2])}`}};
   const wide = d.conf === 'low' && F.row(d, s.id, person, {spot: s.id, from: D.hours[h], to: D.hours[h] + 1})?.size?.range;
   if (wide && f.size?.lead) f.size.lead = {...f.size.lead, value: wide.replace(/ m$/, ''), sub: `Most likely ${f.size.lead.value} m`};
-  const lead = (learner ? [f.size, !f.stop && f.paddle, f.current, f.wind, f.tide] : [f.size, f.wind, f.tide, f.current, swell]).filter(x => x?.lead).slice(0, 4);
+  const stand = learner && !f.stop && f.paddle;
+  if (f.power && !stand) {
+    // The word leads, the energy beside it is its measure (surfers and designer, 29 Dec 2026). Far ahead and for a beginner the word is enough. The line has a quarter for each word, green as far as the word is fine for this person.
+    const k = ['Gentle', 'Medium', 'Strong', 'Heavy'].indexOf(f.power.value.replace('Very strong', 'Heavy')), kj = f.power.kj, [lo, hi] = [[8, 95], [92, 370], [190, 670], [620, 2800]][k];
+    const ok = {beginner: .25, intermediate: .5, advanced: .75, expert: 1}[person.level], bad = /care|danger/.test(f.power.tone);
+    f.power.lead = {value: f.power.value, unit: kj && !learner && d.conf !== 'low' ? kj + ' kJ' : '', at: k / 4 + .25 * Math.min(.9, Math.max(.1, kj ? Math.log(kj / lo) / Math.log(hi / lo) : .5)), good: [ok > .5 ? .25 : 0, bad ? Math.min(ok, k / 4) : ok],
+      sub: learner ? ['A soft push', 'Pushes hard', 'Breaks hard', 'Breaks very hard'][k] : swell ? `Swell ${swell.value}` : f.power.note.split(':')[0]};
+  }
+  const columns = (learner ? stand ? [[f.size, f.power], [f.paddle, f.shape], [f.wind, f.tide], [f.current, f.crowd]] : [[f.size, f.shape], [f.power, f.sets], [f.wind, f.tide], [f.current, f.crowd]]
+    : [[f.size, f.shape, f.direction && {...f.direction, value: f.direction.value === 'Both' ? 'Left and right' : f.direction.value}], [f.power || swell, f.sets, r?.ok && f.waves], [f.wind, f.tide], [f.current, f.paddle, f.crowd]]).map(c => c.filter(Boolean));
+  // At the head of each column stands a big answer. Under the wind also the tide is one: nothing else belongs there.
+  const lead = columns.flatMap((c, k) => c.filter((x, i) => x.lead && (!i || k === 2 && !learner)));
   const names = {size: 'Waves', direction: 'Direction', power: 'Power', waves: 'Your waves'};
   // The note behind "Explain" leaves out what already stands above it: the line under the number, its clock time, the number itself.
   const news = x => {
@@ -858,24 +869,22 @@ function drawHour() {
     }
     return n.replace(/^[\s.,:;]+/, '').replace(/^./, c => c.toUpperCase());
   };
-  // The word leads, the energy behind it is its measure (surfers and designer, 29 Dec 2026). Far ahead it is only about right, and a beginner needs the word alone.
   if (!learner && f.power?.kj) {
-    const far = d.conf === 'low', here = `${far ? 'about ' : ''}${far ? +f.power.kj.toPrecision(1) : f.power.kj} kJ`, sea = sw?.[0] != null && F.energy(sw[0], sw[1]);
+    const far = d.conf === 'low', here = `${far ? 'About ' : ''}${far ? +f.power.kj.toPrecision(1) : f.power.kj}\u00a0kJ`, sea = sw?.[0] != null && F.energy(sw[0], sw[1]);
     // Word and number fit in four hours of five. Where they don't, that is the beach: Tonel and Zavial break harder than their energy, Bordeira softer.
     const off = ['Gentle', 'Medium', 'Strong', 'Heavy'].indexOf(f.power.value) - [100, 300, 600].filter(x => f.power.kj >= x).length;
-    f.power = {...f.power, value: `${f.power.value}, ${here}`, note: `${f.power.note}. ${here[0].toUpperCase() + here.slice(1).replace(' kJ', '\u00a0kJ')} arrive here${sea ? `, ${sea} at sea` : ''}. Under 100 is gentle, over 600 heavy${off ? `, but this beach breaks ${off > 0 ? 'harder' : 'softer'}` : ''}`};
+    f.power.note += `. ${here} arrive here${sea ? `, ${sea} at sea` : ''}. Under 100 is gentle, over 600 heavy${off ? `, but this beach breaks ${off > 0 ? 'harder' : 'softer'}` : ''}`;
   }
-  const others = (learner ? [f.power, f.shape, f.crowd, f.tide] : [f.shape, f.power, f.direction && {...f.direction, value: f.direction.value === 'Both' ? 'Left and right' : f.direction.value}, f.sets, f.paddle, f.crowd, r?.ok && f.waves, swell]).filter(x => x && !lead.includes(x));
   // Amber stands only where it changes the plan. A busy beach does not, and what the current already says is not said again.
   const tone = x => x.tone === 'danger' ? 'danger' : x.tone === 'care' && x.key !== 'crowd' && !(x.key === 'paddle' && /care|danger/.test(f.current?.tone)) ? 'care' : '';
   const flag = x => tone(x) === 'danger' ? icon('warning', 20, /^Dangerous/.test(x.lead?.value ?? x.value) ? '' : 'Dangerous') : tone(x) ? '<i class="mark"><span class="sr">Watch out</span></i>' : '';
   const name = x => `<dt>${icon(x.icon, 20)}${names[x.key] || x.label}</dt>`, hint = x => { const n = news(x); return n ? `<dd class="hint">${say(n)}</dd>` : ''; };
   const pct = x => (100 * x).toFixed(1) + '%';
-  const big = x => { const l = x.lead; return `<div class="lead ${tone(x)}">${name(x)}<dd class="v">${l.value}${l.unit ? `<span class="u">${l.unit}</span>` : ''}${l.turn != null && +l.value ? `<span class="turn" style="rotate:${Math.round(l.turn)}deg">${icon('arrow-up', 24)}</span>` : ''}${tone(x) === 'danger' ? flag(x) : ''}</dd>
+  const big = x => { const l = x.lead; return `<div class="lead ${x.key || ''} ${tone(x)}">${name(x)}<dd class="v">${l.value}${l.unit ? `<span class="u">${l.unit}</span>` : ''}${l.turn != null && +l.value ? `<span class="turn" style="rotate:${Math.round(l.turn)}deg">${icon('arrow-up', 24)}</span>` : ''}${tone(x) === 'danger' ? flag(x) : ''}</dd>
       <dd class="rail" aria-hidden="true">${l.at == null ? '' : `${l.good ? `<i style="left:${pct(l.good[0])};right:${pct(1 - l.good[1])}"></i>` : ''}<b style="left:${pct(l.at)}"></b>`}</dd><dd class="say">${say(l.sub)}${tone(x) === 'care' ? '<span class="sr">. Watch out</span>' : ''}</dd>${hint(x)}</div>`; };
   const small = x => `<div class="fact ${tone(x)}"><dt>${names[x.key] || x.label}</dt><dd><span>${units(say(x.value))}</span>${flag(x)}</dd>${hint(x)}</div>`;
   $('facts').innerHTML = f.ok ? (f.stop && r?.ok ? `<div class="stop ${f.stop.tone || ''}">${icon(f.stop.tone ? 'warning' : 'info', 24)}<p><b>${say(f.stop.title)}.</b> ${say(f.stop.text)}</p></div>` : '') +
-    `<dl class="leads">${lead.map(big).join('')}</dl>${others.length ? `<dl class="others">${others.map(small).join('')}</dl>` : ''}` : `<p class="skel">${esc(f.why)}</p>`;
+    `<div class="columns" style="--r:${Math.max(...columns.map(c => c.length + (c[1]?.lead && lead.includes(c[1]) ? 1 : 0)))}">${[columns.slice(0, 2), columns.slice(2)].map(two => `<div class="half">${two.map(c => `<dl>${c.map(x => lead.includes(x) ? big(x) : small(x)).join('')}</dl>`).join('')}</div>`).join('')}</div>` : `<p class="skel">${esc(f.why)}</p>`;
   $('facts').classList.toggle('notes', !!S.explain);
   // Under the name stands only what is dangerous today: thunder here, official warnings from notices(). Rocks, currents and the rest are facts, further down.
   const storm = F.before(d, h, s.id, person, win).find(x => /^Thunder/.test(x.title));
