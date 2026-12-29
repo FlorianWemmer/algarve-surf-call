@@ -612,10 +612,11 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #days li{flex:1 1 auto}
 
 }
-@media(min-width:1280px){
+@media(min-width:1400px){
  /* Day and score in one line. On the start page the best beach of each day stands under them: on a beach page the same row is about this beach alone. */
  #days ol{justify-content:space-between}#days li{flex:0 1 auto}
- #days button{grid-template-columns:auto auto;place-items:center start;gap:0 var(--s2);padding:var(--s1) var(--s2);min-height:48px}
+ #days:has(small){align-items:stretch}#days button{grid-template-columns:auto auto;place-items:center start;gap:0 var(--s2);padding:var(--s1) var(--s2);min-height:48px}
+ #days:has(small) button{height:100%;align-content:start;padding-inline:6px}#days:has(small) li:first-child{margin-left:2px}#days:has(small) li:last-child{margin-right:2px}
  #days small{display:block;grid-column:1/-1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--xs);font-weight:400;line-height:20px;color:#d5e3e7}#days [aria-current] small{color:#48616b}
 }
 /* The start page on the four columns: names in the first, size, wind and crowd in the second, the hours over the third and fourth. */

@@ -150,7 +150,7 @@ function relDay(iso, long = true) {
 const span = (from, until) => p2(from) + ':00\u2013' + until;
 const middle = (from, to) => D.hours.indexOf(Math.floor((from + to) / 2));
 // "09:00–11:00", or once it has begun "Until 11:00". The day stands marked in the card below.
-const whenLine = (from, until, named) => `<p class="when"><span class="nb">${named && day().d !== todayIso() ? (/^T/.test(relDay(day().d)) ? 'Tomorrow' : dayName(day().d, {weekday: 'short'})) + ', ' : ''}${(clockNow(S.day) ?? -1) > from ? 'Until ' + until : span(from, until)}</span></p>`;
+const whenLine = (from, until, named) => `<p class="when"><span class="nb">${named && day().d !== todayIso() ? (wideScreen.matches && relDay(day().d) === 'Tomorrow' ? 'Tomorrow' : dayName(day().d, {weekday: 'short'})) + ', ' : ''}${(clockNow(S.day) ?? -1) > from ? 'Until ' + until : span(from, until)}</span></p>`;
 // The day with the way out for this hour where facts.js and beachmap.js look for it.
 function dayAt(spot, h) {
   const d = day(), w = d.ways?.[spot]?.[h], t = w && D.phrases[w[0]];
@@ -313,7 +313,7 @@ function drawDays() {
     const top = all ? null : r || good(i)[0], common = all && plan(i), v = all ? common.score : r ? r.score : top?.score ?? null, early = d.conf === 'low', look = top?.ok && lookFirst(i, top);
     const where = all ? together(common) && (common.kind === 'one' ? common.area : 'Around ' + common.area) : !r && top && spots[top.spot].name;
     const label = [all && !where ? 'No beach for all' : where, early && 'Uncertain'].filter(Boolean).join(' · ');
-    return `<li><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${esc(label)}">${relDay(d.d, false)}${score(v, 'tiny' + (look ? ' look' : early ? ' early' : ''))}${S.view === 'home' && where ? `<small aria-hidden="true">${esc(where)}</small>` : ''}${label ? `<span class="sr">${esc(label)}</span>` : ''}</button></li>`;
+    return `<li><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${esc(label)}">${relDay(d.d, false)}${score(v, 'tiny' + (look ? ' look' : early ? ' early' : ''))}${S.view === 'home' && where ? `<small aria-hidden="true">${esc(where.replace(/^Around /, ""))}</small>` : ''}${label ? `<span class="sr">${esc(label)}</span>` : ''}</button></li>`;
   }).join('') + '</ol>';
   const ol = nav.firstChild, cur = ol.querySelector('[aria-current]');
   if (old != null) ol.scrollLeft = old;
