@@ -885,7 +885,11 @@ void main(){
   vec2 thread=(driftFoam-vec2(0.,.52*world.y))*vec2(16.,4.6)+vec2(7.*eddy,3.*foam);
   float bubbles=texture2D(grain,thread/256.).g-.5;
   float white=.665+.28*foam+.12*eddy+.12*bubbles;
-  c = mix(c,vec3(.87,.96,.97)*white,cover);
+  // Split sky fill from diffuse sunlight on the aerated face.
+  float litFoam=directSun*(1.-shade);
+  float slopeLight=max(0.,dot(n,sunDir))-max(0.,sunDir.y);
+  vec3 bubblesRGB=vec3(.87,.96,.97)+litFoam*(vec3(.050,.002,-.024)+.25*slopeLight);
+  c=mix(c,bubblesRGB*white,cover);
 #ifndef JET
   // Work in the board's undisplaced coordinates so both rails follow
   // the moving face, even where it folds over in world space.
