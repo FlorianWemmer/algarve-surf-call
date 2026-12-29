@@ -11,3 +11,4 @@ Give this to a helper that has not seen our forecast. Whoever knows the forecast
 - **Give back** numbers first, one line per beach. Only then compare with the forecast.
 - **For counting close-outs** the helper gets the text of "What counts" and "How" from research/close_outs_live.md in its brief, not the file: the file shows what we said.
 - **Few pictures:** the browser tool keeps every screenshot on this computer. Take as few as the job needs.
+- **Praia da Rocha:** size by people at the waterline, not by camera height. Measured with the stored height of the camera, people come out 1.5 to 2 times too tall (29 December 2026), so waves do too.

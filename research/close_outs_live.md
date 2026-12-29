@@ -47,8 +47,17 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | 29 Dec, 09:30 | Praia da Rocha (blind) | 1.9 m, falling | 1.4 | 5 | 3 | 1 | 1 | 10% |
 | 29 Dec, 09:33 | Arrifana (blind), both closed ones were main sets | 1.9 m, falling | 2.2 | 9 | 2 | 2 | 5 | 15% |
 | **29 Dec, 09:13-09:54** | **Arrifana, every wave of six stretches** | 2.1 to 1.7 m, falling | - | 44 | 6 | 35 | 3 | 15% |
+| **29 Dec, 12:50-13:05** | **Arrifana (blind), three stretches** | 0.9 to 1.0 m, just after low | 1.9 | 29 | 5 | 15 | 9 | 40% |
+| 29 Dec, 12:50 | Amado (blind), both closed ones were main sets | 0.9 m, just after low | 2.1 | 10 | 2 | 4 | 4 | 41% |
+| 29 Dec, 12:52 | Praia da Rocha (blind) | 0.9 m, just after low | 1.1 | 6 | 3 | 1 | 2 | 28% |
+| 29 Dec, 12:55 | Luz (blind) | 0.9 m, just after low | 1.0 | 7 | 2 | 4 | 1 | 11% |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
 
 **Main sets against waves in between, 09:13 to 09:54:** 4 of 19 main sets closed (21%), 2 of 22 in between (9%). Bigger waves may close more, but these numbers are too small to show it. The remark at 09:08 and 09:33 that the big sets close rested on three waves.
 The counter had read our 15% in the table of rules before counting. The next counts start from the rules alone: whoever counts gets only the sections "What counts" and "How".
+
+**Does Arrifana close out at low tide? Partly. 29 Dec, 12:50 to 13:05:** 5 of 20 clear waves closed, 25% (11 to 47), after 15% (7 to 28) in the morning. More, in the direction the tide rule says, but the difference can be chance (p = 0.5). We had said 40%: rather too high, still inside the interval. Main sets 3 of 8, in between 2 of 12. The counter knew neither our number nor the question.
+- South and middle of the bay fall in one long section. The ride is the left towards the north, 3 to 10 seconds, and often ends with 40 to 90 m dropping at once. 14 lefts, 1 right.
+- Looked at every 2 to 4 seconds, not without a gap: 9 of 29 stayed unclear, and three of the counted ones are borderline.
+- "Main set" here was judged by how far out a wave broke, one every 1.5 to 2.5 minutes. That is a wider meaning than in `engine/sets.py` (about 8 minutes), so it is not logged as `set_gap_min`.

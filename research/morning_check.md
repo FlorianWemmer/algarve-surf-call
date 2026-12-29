@@ -15,3 +15,5 @@
 | three other beaches, seen earlier that day | 45 on 17 days | 27.6% to 20.6% | 6.8 (-0.2 to 13.4) |
 
 Both intervals just touch zero: **likely, not proven.** It stays in use with a cautious weight, because it is cheap, limited to a factor of 1.4 and fades after a day. From three beaches on, `engine/learn.py` (`shared_day`) moves the whole coast for that day, by half to three quarters of what was seen, and by 40% of that the day after.
+
+**One factor for the whole coast, or one per side? (29 Dec, 13:00)** At midday Rocha and Luz were bigger than the bare model, Amado smaller, so a split looked tempting. On 115 beach-days (22 days) it does not help: typical error (log) 0.276 as it is, 0.281 with only the own side, 0.276 with the other side at a third, 0.280 with the median. Beaches of the same side move together a little more (0.35 against 0.17, intervals overlap). Nothing changed. `python3 research/lab/judge/coasts.py`
