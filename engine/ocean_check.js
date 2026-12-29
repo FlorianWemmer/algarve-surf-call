@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {shoulders,setPlan,setWindow,lullWeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
+const {shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({shoulders,setPlan,setWindow,lullWeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
+  '\n;({shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
 
 // Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
@@ -250,8 +250,13 @@ for(const period of [4,5.5,6,7,10,13.5,16]) for(const gap of [4,4.5,5,7.5,17,101
 // ten-set cycle. A missing forecast or lab replay keeps its fixed cadence.
 for (const rhythm of [undefined,[7.9,0,0,0,.8]]) assert.equal(setPlan(13.2,rhythm)[20],0);
 const smooth=(x,a,b)=>{const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u)};
+const fixed=setPlan(10,null);
+near(groupHeight(0,Math.PI/5,40,fixed,setHeights(fixed),.6,.9,smooth),.9);
+near(groupHeight(20,Math.PI/5,40,fixed,setHeights(fixed),.6,.9,smooth),.54);
 for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]]]){
   const plan=setPlan(period,rhythm),interval=rhythm[0]*60;
+  const heights=setHeights(plan), peaks=[];
+  const group=n=>groupHeight(n*period,2*Math.PI/period,interval,plan,heights,.7,.9,smooth);
   const waits=new Set();
   let total=0,inRange=0,clock=0;
   for (let i=0;i<10;i++){
@@ -276,10 +281,17 @@ for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]
     assert.equal(opportunity(paddle-period,period,interval,plan).start+
       opportunity(paddle-period,period,interval,plan).length,next);
     for(let n=start;n<next;n++){
-      const weight=lullWeight(n*period,2*Math.PI/period,interval,plan,smooth);
-      assert.ok(Math.abs(weight-(n<=end ? 0 : 1))<1e-8);
+      const height=group(n);
+      if(n<=end) peaks.push(height);
+      else near(height,.63);
+      for (const delta of [-plan[20],plan[20]]) near(group(n+delta),height);
+      near(group(n+.5),.5*(height+group(n+1)));
     }
   }
+  // Invert the conditional Forristall tail at every actual set crest.
+  const share=f=>Math.exp(-2.263*(1.27*f**1.25)**2.126);
+  peaks.sort((a,b)=>b-a);
+  peaks.forEach((h,i)=>near(share(h)/share(.85),(i+.5)/total,1e-6));
   assert.equal(total,10*rhythm[3]);
   assert.ok(waits.size>=8 && inRange===8);
   assert.ok(Math.abs(clock+setApproach-10*interval)<=period*.5+1e-5);

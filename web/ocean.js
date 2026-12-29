@@ -54,23 +54,67 @@ function setWindow(wave,gap,plan) {
   const i=crestIndex(wave,gap);
   return [Math.round(i*gap),Math.round((i+1)*gap),i+1];
 }
-function lullWeight(time,omega,interval,plan,smooth) {
-  if (!plan[20]) return smooth(Math.abs(time-interval*Math.round(time/interval))*omega,4.7,11);
+// Sample sets.py's Forristall tail conditional on a set crest (>=85%).
+// Stratify over the whole cycle. A fixed shuffle keeps the same waves
+// after a seek, a change of camera or a switch to the shorter payload.
+function setHeights(plan) {
+  const heights=new Float32Array(40);
+  if (!plan[20]) return heights;
+  const order=[];
+  let seed=14;
+  for (let i=0;i<40;i++) {
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const start=2*Math.floor(i/4);
+    if(i%4<=plan[start+1]-plan[start]) order.push({i,seed});
+  }
+  order.sort((a,b)=>a.seed-b.seed);
+  const tail=Math.exp(-2.263*(1.27*.85**1.25)**2.126);
+  order.forEach(({i},rank)=>{
+    const share=tail*(rank+.5)/order.length;
+    heights[i]=((-Math.log(share)/2.263)**(1/2.126)/1.27)**.8;
+  });
+  return heights;
+}
+// Interpolate the envelope at group speed. Keep the beat between sets
+// without applying a second height distribution to the set crests.
+function groupHeight(time,omega,interval,plan,heights,lull,beat,smooth) {
+  const cycle=plan[20];
+  if (!cycle) {
+    const edge=Math.abs(time-interval*Math.round(time/interval))*omega;
+    return beat*(1+(lull-1)*smooth(edge,4.7,11));
+  }
   const waves=time*omega/(2*Math.PI);
-  const t=waves-plan[20]*Math.floor(waves/plan[20]);
-  let edge=plan[20]-t;
-  for(let i=0;i<20;i+=2)edge=Math.min(edge,Math.max(plan[i]-t,t-plan[i+1]));
-  return smooth(edge,0,1);
+  const t=waves-cycle*Math.floor((waves+1)/cycle);
+  for (let i=0;i<10;i++) {
+    const start=plan[2*i], end=plan[2*i+1];
+    const edge=Math.max(start-t,t-end);
+    if (edge>=1) continue;
+    const u=Math.max(0,Math.min(end,t)-start), j=Math.min(2,Math.floor(u));
+    const a=4*i+j;
+    const set=heights[a]+(heights[a+1]-heights[a])*smooth(u-j,0,1);
+    return set+(beat*lull-set)*smooth(edge,0,1);
+  }
+  return beat*lull;
 }
 const setShader=`
 uniform vec2 setPlan[11];
-float lullWeight(float time,float rate,float gap) {
+uniform vec4 setHeights[10];
+float groupHeight(float time,float rate,float gap,float lull,float beat) {
   float cycle=setPlan[10].x;
-  if(cycle<=0.) return smoothstep(4.7,11.,abs(mod(time+.5*gap,gap)-.5*gap)*rate);
-  float t=mod(time*rate/6.2831853,cycle);
-  float edge=cycle-t;
-  for(int i=0;i<10;i++)edge=min(edge,max(setPlan[i].x-t,t-setPlan[i].y));
-  return smoothstep(0.,1.,edge);
+  if(cycle<=0.) return beat*mix(1.,lull,smoothstep(4.7,11.,abs(mod(time+.5*gap,gap)-.5*gap)*rate));
+  float t=mod(time*rate/6.2831853+1.,cycle)-1.;
+  for(int i=0;i<10;i++){
+    vec2 span=setPlan[i];
+    float edge=max(span.x-t,t-span.y);
+    if(edge>=1.) continue;
+    float u=clamp(t,span.x,span.y)-span.x;
+    vec4 h=setHeights[i];
+    float height=mix(h.x,h.y,smoothstep(0.,1.,u));
+    height=mix(height,h.z,smoothstep(1.,2.,u));
+    height=mix(height,h.w,smoothstep(2.,3.,u));
+    return mix(height,beat*lull,smoothstep(0.,1.,edge));
+  }
+  return beat*lull;
 }`;
 
 // Make one attempt at each set start. Spread the other attempts
@@ -118,7 +162,8 @@ function traceShelf(spot,offset,width,arc,tide,period,h0,count,visit) {
 }
 function waveUniforms(T) {
   return {face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
-          setPlan:{value:new Float32Array(22)},groupSpeed:{value:0},interval:{value:0},between:{value:0},
+          setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
+          groupSpeed:{value:0},interval:{value:0},between:{value:0},
           crossing:{value:new T.Vector4()},shelf:{value:Array.from({length:17},()=>new T.Vector4())}};
 }
 function setTrains(sea,spot,offset,width,arc,face,period,tide) {
@@ -131,6 +176,7 @@ function setTrains(sea,spot,offset,width,arc,face,period,tide) {
   sea.omega.value=2*Math.PI/period;
   sea.groupSpeed.value=.5*sea.omega.value/k*(1+2*kh/Math.sinh(2*kh));
   sea.setPlan.value=setPlan(period,rhythm);
+  sea.setHeights.value=setHeights(sea.setPlan.value);
   sea.interval.value=Math.max(4*period,(minutes ?? 0)*60);
   // Keep rounded small-face values below sets.py's 85% threshold.
   const cap=sea.setPlan.value[20] ? .84 : 1;
@@ -369,9 +415,8 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   }
   // Group velocity carries the illustrative envelope from the shelf.
   float localTime = time-2.+alongWave(x,d)/groupSpeed+delay;
-  float set = 1.-lullWeight(localTime,omega,interval);
   float lull = between*(.86+.14*cos(.39*phase+x*.021));
-  float group = mix(lull,1.,set)*(.94+.06*cos(.72*phase+x*.037));
+  float group = groupHeight(localTime,omega,interval,lull,.94+.06*cos(.72*phase+x*.037));
   vec2 uvBed=vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},(.5+(bank-d)/${shoreStep.toFixed(1)})/${profileSize.toFixed(1)});
   float band=clamp(4.*group,1.,4.);
   vec4 weights=max(vec4(0.),1.-abs(vec4(1.,2.,3.,4.)-band));
@@ -2700,10 +2745,10 @@ function makeRider(T,scene,sea,camera,contact) {
   const offset = (x,d) => direction.z*smooth(x*x+(d-29)**2,0,400)*(.28*Math.sin(.087*x+.04*d)+.12*Math.sin(.28*x));
   // Match the wave shader at the approaching peak, including the set lull.
   function waveHeight(x,elapsed,phase) {
-    const weight=lullWeight(elapsed,sea.omega.value,sea.interval.value,sea.setPlan.value,smooth);
     const lull = sea.between.value*(.86+.14*Math.cos(.39*phase+x*.021));
-    const energy = lerp(1,lull,weight);
-    return sea.face.value*energy*(.94+.06*Math.cos(.72*phase+x*.037));
+    const beat = .94+.06*Math.cos(.72*phase+x*.037);
+    return sea.face.value*groupHeight(elapsed,sea.omega.value,sea.interval.value,
+                                      sea.setPlan.value,sea.setHeights.value,lull,beat,smooth);
   }
   const boards=[new T.Color(.78,.9,.9), new T.Color(.45,.64,.71),
                 new T.Color(.9,.54,.31), new T.Color(.72,.82,.55)];
@@ -3707,7 +3752,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           float phase=dot(train.xy,vec2(x,path.x))+train.z*trainStart.w;
           float time=trainStart.w+dot(train.xy,vec2(x,path.y))/(k*groupSpeed);
           float lull=between*(.86+.14*cos(.39*phase+x*.021));
-          float group=mix(lull,1.,1.-lullWeight(time,train.z,interval))*(.94+.06*cos(.72*phase+x*.037));
+          float group=groupHeight(time,train.z,interval,lull,.94+.06*cos(.72*phase+x*.037));
           waveCoord=vec4(phase,side,amplitude,group);
         }
         vec3 bath=sampleBed(p.xz,detail);
