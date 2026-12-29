@@ -111,7 +111,7 @@ def instrument():
         ("vec3(.88,.94,.92),min(1.,lace", "vec3(1.),min(1.,lace"),
         ("c=swashFilm(c,p,v.y,", "cover=swashFilm(vec3(cover),p,v.y,"),
         ("smoothstep(.4,1.15,column)));", "smoothstep(.4,1.15,column))).x;"),
-        ("gl_FragColor=vec4(air(c,world,1.),1.);", "gl_FragColor=vec4(cover,1.,0.,1.);"),
+        ("gl_FragColor=vec4(air(c,world,1.),alpha);", "gl_FragColor=vec4(cover,1.,0.,1.);"),
         ("  return (h, spot) => {", SAMPLE + "  return (h, spot) => {"),
     ]
     for old, new in changes:
