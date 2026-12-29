@@ -216,7 +216,7 @@ function profileAt(data,x,distance,group) {
 const rollerDuration = 'clamp(2.*face*k/omega,.18,.19*cycle)';
 
 // Moderate plunger timing used by both the lip mesh and paddlers.
-const jetTimeScale=1.616889;
+const jetTimeScale=1.616889, jetDepthScale=.622605;
 const waves = `
 uniform float clock, face, omega, k, wind, closing, pitching;
 uniform float excursion, groupSpeed, interval, between;
@@ -376,7 +376,7 @@ vec4 jetAnchor(float x,float m,float time,out vec3 C){
   C=unfolded(vec3(x,0.,-d),time,vec2(0.),c,H);
   float t=a/(${jetTimeScale}*sqrt(max(.1,H)/9.81))+.5;
   float w=pitching*smoothstep(1.1,2.1,H)*smoothstep(.1,.78,c.y)*(1.-smoothstep(31.,35.,abs(x)));
-  return vec4(.704023*H,.622605*H,t,w);
+  return vec4(.704023*H,${jetDepthScale}*H,t,w);
 }
 vec4 localJet(vec3 base,out vec3 C){
   C=base;
@@ -508,23 +508,36 @@ function crestSpray(T,uniforms) {
         bool bore=position.y<=-2.;
         if(position.y<0. && !bore){
           vec3 C;
-          float m=6.2831853*floor(phaseAt(x,bankAt(x),clock)/6.2831853+.5);
-          vec4 j=jetAnchor(x,m,clock,C);
-          if(j.w<=0. || j.z<.55 || j.z>1.7) return;
-          float touch=smoothstep(1.,1.14,j.z);
-          vec2 tip=jetTip(min(1.,j.z));
-          float dt=max(0.,j.z-1.);
+          // Keep the tip until impact, then sample the launch point once
+          // in wave time. Estimate j.z=1 using the local wave height.
+          float phase=phaseAt(x,bankAt(x),clock);
+          float m=6.2831853*floor(phase/6.2831853+.5);
+          float elapsed=(phase-m)/omega;
+          if(elapsed<=0. || elapsed>3.*sqrt(face/9.81) || pitching<=0. || face<=1. || incidence.y<.3) return;
+          float contact=.5*${jetTimeScale}*sqrt(face/9.81);
+          vec4 j=jetAnchor(x,m,clock-elapsed+min(elapsed,contact),C);
+          contact=.5*${jetTimeScale}*sqrt(j.y/(${jetDepthScale}*9.81));
+          float age=max(0.,elapsed-contact);
+          if(age>0.) j=jetAnchor(x,m,clock-age,C);
+          if(j.w<=0. || j.z<.55) return;
           float depth=j.y*j.w;
-          // Follow the edge, then disperse across the aerated band.
+          float touch=smoothstep(0.,.28*contact,age);
+          vec2 tip=jetTip(min(1.,j.z));
           vec3 splash=C;
-          splash.z+=j.x*j.w*(tip.x+.8*dt);
+          splash.z+=j.x*j.w*tip.x;
           splash.y+=depth*(jetEdge(x,j.z)-tip.y+(1.-touch)*(.12-.135*u*u));
           splash.z+=depth*(1.-touch)*(.025+.04*fract(u*19.));
-          splash.y+=depth*touch*(.14+.4*u)*(1.-smoothstep(1.17,1.66,j.z));
-          splash.z+=depth*touch*(.55*fract(u*73.)-.2);
+          // The first splash reaches back toward the crest. Bound its
+          // launch speed by the ballistic head of the local cavity.
+          float launch=(.32+.68*u)*sqrt(19.62*depth);
+          float fade=1.-smoothstep(.92,2.,age*sqrt(9.81/max(.01,depth)));
+          splash.y+=age*(launch-4.905*age)+.08*depth*touch;
+          float slope=halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
+          vec2 motion=omega/k*normalize(vec2(slope*incidence.y-incidence.x,incidence.y));
+          splash.xz+=age*((.8+.4*fract(u*73.))*motion+.18*u*u*windVelocity);
           vec4 eye=viewMatrix*vec4(splash,1.);
           float size=.5*pixelHeight*projectionMatrix[1][1]*depth*(.21+.04*touch+.19*u)/max(.15,-eye.z);
-          opacity=.36*j.w*smoothstep(1.,2.5,-eye.z)*smoothstep(.55,.89,j.z)*(1.-smoothstep(1.29,1.7,j.z))*min(1.,size);
+          opacity=.36*j.w*smoothstep(1.,2.5,-eye.z)*smoothstep(.55,.89,j.z)*fade*min(1.,size);
           patchUV=vec2(u,x)*.15;
           shade=.78+.18*u;
           gl_PointSize=clamp(size,1.,72.);
@@ -3700,7 +3713,9 @@ function oceanScene(T, canvas) {
       // recovered triangle normal as it rolls onto the underside.
       float slope=tip.y*u*(.814342+u*(1.326615+.602492*u))-4.*scallop*u*u*u;
       jetSection=vec3((1.-collapse)*(1.-smoothstep(0.,.2,back)),tip.x,slope);
-      crest=vec4(0.,.12+.47*smoothstep(.35,1.,u)+.36*smoothstep(.94,1.22,j.z),0.,1.);
+      // Build aeration with the scalloped edge. At inception the entire
+      // jet folds into a narrow line and cannot carry a full strip of foam.
+      crest=vec4(0.,.12+.47*smoothstep(.35,1.,u)*smoothstep(.23,.7,t)+.36*smoothstep(.94,1.22,j.z),0.,1.);
       // The skirt tucks under the crest. Fade across the root so its
       // steep containment face never draws a dark line on the surface.
       jetU=u-buried;
