@@ -3012,7 +3012,12 @@ function oceanScene(T, canvas) {
     // Extend the outermost rows across water behind peninsulas.
     const d = j<52 ? 6-504*Math.expm1((52-j)*.09)/Math.expm1(52*.09)-900*(1-T.MathUtils.smoothstep(j,0,16))
       : j<=148 ? 6+(j-52)*.42 : 46.32+1139.68*Math.expm1((j-148)*.041)/Math.expm1(108*.041);
-    pos.setXYZ(i,u*(72+(580+Math.abs(d)*4)*u*u+320*T.MathUtils.smoothstep(Math.abs(u),.86,1)),0,-d);
+    // Extend the outer water rows until the local and regional views
+    // converge in the atmospheric haze, even on a grazing sightline.
+    const skirt=8500*Math.max(0,1-Math.min(j,rows-j)/8)**3;
+    const reach=8500*Math.max(0,1-(1-Math.abs(u))/.08)**3;
+    pos.setXYZ(i,u*(72+(580+Math.abs(d)*4)*u*u+320*T.MathUtils.smoothstep(Math.abs(u),.86,1)+reach),0,
+               -d+(j<rows/2 ? skirt : -skirt));
   }
   const spacing=new Float32Array(pos.count*2);
   for (let i=0;i<pos.count;i++) {
