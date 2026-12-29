@@ -4046,6 +4046,9 @@ function oceanScene(T, canvas) {
     return {nearest,metres};
   }
   function follow() {
+    // A selection can precede its streamed terrain. Keep the requested
+    // beach while the camera still uses the regional coordinate frame.
+    if (regional!==S.overview) return;
     const {nearest,metres}=closest();
     manual=true;
     if (!S.overview && (target>1450 || Math.hypot(view.x-beach.x,view.z-beach.z)>740)) showRegion();
@@ -4163,7 +4166,7 @@ function oceanScene(T, canvas) {
             yaw:azimuth-bearing,pitch:tonel ? .29 : arrifana ? .14 : .18});
   }
   function resetCamera() {
-    if (S.overview) { fitted=true; travel(aerial()); }
+    if (regional) { fitted=true; travel(aerial()); }
     else home();
   }
   canvas.ondblclick = e => { if (e.pointerType!=='touch') resetCamera(); };
