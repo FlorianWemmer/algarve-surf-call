@@ -40,7 +40,9 @@ LONG = .10                         # round the cape and in the bays, waves come 
                                    # 200 webcam pictures on 110 ordinary days say .15 (.11 to .20), guides' reports .09. Direction showed nothing reliable.
 if sizes.ON:
     LONG = 0.0                     # period and direction are fitted per beach in sizes.json
-EASTERLY = 1.23                                   # same, for easterly sea on the south coast (Faro buoys)
+# Same, for easterly sea on the south coast, by period: 1.23 at the Faro buoys, and half of the cut for short sea (SHORT) undone. With the whole
+# cut, webcams saw easterly days 1.2 to 1.3 x bigger than we said (41 sightings before July 2026, 37 after). The west coast showed no such thing.
+EASTERLY = [(6, 1.69), (9, 1.39), (12, 1.23)] if not sizes.ON else [(0, 1.23)]      # sizes.json was fitted to the plain 1.23
 SHORT = [(6, .6), (9, .82), (12, 1.0)]
 SPREAD = [(5, 30), (9, 22), (13, 16), (18, 13)]   # degrees either side of the main direction, by period
 
@@ -268,7 +270,7 @@ def arriving(spot, raw, off, view, i):
     atlantic, src = trains(raw["waves"]["SW"], i, off["SW"][i])
     local, near = trains(cell_near(raw, spot["cell"], i), i, {"k": 1.0, "peak": w3["peak"]}, whole=False)      # in a bay the rest is mostly Atlantic swell, counted above
     out = [(h * reach(spot, d, t, wrap(spot, d, t)) * north(d) * west(d) ** .5, t, d) for h, t, d in atlantic]
-    out += [(h * EASTERLY * exposure(spot, view, d, t) * fade(d, (60, 0), (80, 1)) * (1 - west(d)) ** .5, t, d) for h, t, d in local]      # 215-235 deg: both cells carry the same swell and share its energy
+    out += [(h * lerp(t, EASTERLY) * exposure(spot, view, d, t) * fade(d, (60, 0), (80, 1)) * (1 - west(d)) ** .5, t, d) for h, t, d in local]      # 215-235 deg: both cells carry the same swell and share its energy
     return out, src if near else None                            # without the sea off the beach we do not know: easterly swell would be missing
 
 
@@ -286,8 +288,12 @@ def breaking(parts):
 
 # ---------- 5 wind ----------
 def local_wind(site, speed, gust, wdir):
-    """The blended forecast at the cape, corrected by the Sagres station, 2021-26: north wind as forecast, the rest 10 to 25% weaker
-    and turned 10 to 25 degrees anticlockwise. Elsewhere no station stands for the beaches: no change (research/wind.md)."""
+    """The blended forecast, corrected where a station measured it (research/wind.md). Cape: Sagres, 2021-26, north wind as forecast, the
+    rest 10 to 25% weaker and turned 10 to 25 degrees anticlockwise. Lagos to Portimao: Praia da Rocha and the airfield, 2020-26, east to
+    south-east wind up to 25% stronger, nothing from south-west over north to north-east. Elsewhere no station stands for the beaches: no change."""
+    if site in ("lagos", "portimao"):
+        k = 1 + .25 * max(0, math.cos(math.radians(wdir - 110)))
+        return speed * k, gust * k, wdir
     if site != "sagres":
         return speed, gust, wdir
     c = math.cos(math.radians(wdir))
@@ -534,6 +540,10 @@ def load_spots():
     spots = json.loads((ROOT / "engine/spots.json").read_text(encoding="utf-8"))
     f = ROOT / "data/geo/wrap.json"
     wraps = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    if os.environ.get("SURF_LEVELS") == "1":                   # candidate beach levels, on trial (engine/tune.py candidate, research/levels.md)
+        new = json.loads((ROOT / "engine/levels_candidate.json").read_text(encoding="utf-8"))
+        for s in spots:
+            s["factor"] = new.get(s["id"], s["factor"])
     for s in spots:
         if s["region"] != "west":
             s["wrap"], s["wrap_scale"] = wraps[s["id"]]["share"], wraps[s["id"]]["scale"]

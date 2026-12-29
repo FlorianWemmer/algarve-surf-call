@@ -98,10 +98,11 @@ def gaps(last):
 def factor(rep, cam):
     w, m = 1 / PRIOR ** 2, 0.0
     odd = lambda x: max(-.6, min(.6, x))                           # a day almost twice off tells about its weather data, not about the beach
-    if rep:
-        days = [odd(st.mean(v)) for v in rep.values()]
-        k = len(days) / REPORT ** 2
-        w, m = w + k, m + k * st.mean(days)
+    if rep:                                                        # so a report day that far off is left out; clipped it still pulled (Amado: one 2013 day at x8.7, research/levels.md)
+        days = [st.mean(v) for v in rep.values() if abs(st.mean(v)) <= .6]
+        if days:
+            k = len(days) / REPORT ** 2
+            w, m = w + k, m + k * st.mean(days)
     if cam:
         days = [odd(st.mean(x for x, _ in v)) for v in cam.values()]
         noise = st.mean(CAM_DAY ** 2 + (0 if d in backtest.stored() else COARSE_DAY ** 2) for d in cam)
@@ -130,6 +131,14 @@ def closes(spot, seen, scale):
     return [math.exp(t / tot[0]) for t in tot[1:]]
 
 
+def candidate():
+    """Beach levels only, without the close-out limits, into engine/levels_candidate.json. model.load_spots() uses them with SURF_LEVELS=1."""
+    spots, rep, cam, _ = gaps("2099-01-01")
+    got = {id: round(factor(rep.get(id) if len(rep.get(id, {})) > 2 else None, cam[id]), 2) for id in cam}
+    (ROOT / "engine/levels_candidate.json").write_text(json.dumps(got, indent=1) + "\n", encoding="utf-8")
+    print({id: (spots[id]["factor"], f) for id, f in got.items()})
+
+
 def main(last="2099-01-01", write=True):
     spots, rep, cam, shapes = gaps(last)
     L = json.loads((ROOT / "engine/spots.json").read_text(encoding="utf-8"))
@@ -149,4 +158,4 @@ def main(last="2099-01-01", write=True):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:2])
+    candidate() if sys.argv[1:2] == ["candidate"] else main(*sys.argv[1:2])
