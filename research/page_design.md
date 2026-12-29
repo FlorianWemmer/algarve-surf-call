@@ -5,15 +5,15 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 ## Four steps
 
 1. **Who’s surfing?** Choose a level to preview the best session. Stance, fitness and board are optional. Add friends from the header. Profiles stay in this browser (`surf-group`).
-2. **Daily picks.** The top session shows the beach, time, departure, reason and six facts. Compare alternatives in the list or open **3D coast** in the header.
-3. **Beach forecast.** Compare hours, webcam, simulated waves and the beach map. **3D waves** opens the selected hour full screen. From a beach in 3D, **Forecast** opens its details at the displayed hour.
+2. **Daily picks.** The top session shows time, departure, waves, wind and current. Open the beach name for the forecast or expand the reason for tide, direction and crowd. Compare alternatives in the list or open **3D coast** in the header.
+3. **Beach forecast.** Compare hours, webcam, simulated waves and the beach map. Hourly notes expand on demand. Warnings stay visible. **3D waves** opens the selected hour full screen. From a beach in 3D, **Forecast** opens its details at the displayed hour.
 4. **Before you get in.** Dangers first, then the time to be out, wetsuit, parking, emergency. Everything else is folded: all numbers by hour, guide, swell and weather, what people saw.
 
 ## Rules
 
 - **One number per beach.** List, day strip, coast map and beach page show the same score for the same people and hours (`ranking()` in `web/app.js`, `rank()` in `engine/recommend.js`). Only the hour table shows single hours.
 - **Today counts from now plus the drive.** A session that can no longer be reached for an hour is not offered.
-- **The pick comes first, also with a slightly lower score**, when the drive decides; then the page says so.
+- **The pick comes first, also with a slightly lower score**, when the drive decides; the reason includes the extra drive time.
 - **Groups:** `together()` gives the plan. The list counts whom a beach suits, never an average that hides a zero.
 - **Every value has a label.** An icon never stands alone, except where the column says what it is.
 - **Red-orange is danger.** Amber means think twice. A low score is grey: it is not an error.
