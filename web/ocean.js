@@ -1671,8 +1671,19 @@ function makeRider(T,scene,sea) {
       uniform vec3 sunDir;
       uniform float directSun;
       varying float level;
+#if __VERSION__ >= 300
+      uniform highp sampler2D shoreDepth;
+#endif
       void main(){
-        if (cameraPosition.y<0. && level<0.) discard;
+        if (cameraPosition.y<0.) {
+          if(level<0.) discard;
+#if __VERSION__ >= 300
+          // Both mirrors use the same projection. The figure target has
+          // twice the resolution in each dimension of the cliff depth.
+          float cliff=texelFetch(shoreDepth,ivec2(gl_FragCoord.xy*.5),0).r;
+          if(gl_FragCoord.z>cliff) discard;
+#endif
+        }
         vec3 n=normalize(materialNormal.xyz), v=normalize(toEye);
         float gloss=materialNormal.w;
         float sky=.5+.5*n.y;
@@ -2133,7 +2144,7 @@ function makeRider(T,scene,sea) {
       mesh.instanceColor.needsUpdate=true;
     }
   }
-  return {paddle,simplified};
+  return {paddle,simplified,board};
 }
 
 // Regional scale uses kilometres. The centre is 37.15 N, 8.76 W.
@@ -2675,7 +2686,7 @@ function oceanScene(T, canvas) {
   let lineup={bases:[],limit:0};
   const riders=new T.Group();
   reflected.add(riders);
-  const {paddle,simplified} = makeRider(T,riders,uniforms);
+  const {paddle,simplified,board} = makeRider(T,riders,uniforms);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   const targetView = new T.WebGLRenderTarget(1,1,{
     generateMipmaps:renderer.capabilities.isWebGL2,
@@ -2709,10 +2720,10 @@ function oceanScene(T, canvas) {
     mirror.updateMatrixWorld();
     vp.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);
     const time=uniforms.clock.value;
-    // Static/paused views reuse the previous pass. Update the smaller
-    // animated reflections at half rate unless the camera is moving.
+    // Static frames reuse both passes. Only WebGL 1 needs to redraw
+    // the coast to occlude a moving figure, so throttle that fallback.
     const same=vp.equals(uniforms.shoreMatrix.value) && Number.isFinite(mirroredTime);
-    if (same && (time===mirroredTime || (moving && time>mirroredTime && time-mirroredTime<.06))) return;
+    if (same && (time===mirroredTime || (!targetView.depthTexture && moving && time>mirroredTime && time-mirroredTime<.06))) return;
     mirroredTime=time;
     uniforms.shoreMatrix.value.copy(vp);
     const scale=320/Math.max(canvas.width,canvas.height);
@@ -2723,12 +2734,12 @@ function oceanScene(T, canvas) {
     }
     riderView.setSize(targetView.width*2,targetView.height*2);
     renderer.setRenderTarget(riderView);
-    // Write the above-water cliff depth before the nearby figures so
-    // a rider behind a stack cannot appear in front of it in the mirror.
-    coast.traverse(o=>o.material.colorWrite=false);
-    renderer.render(coast,mirror);
-    coast.traverse(o=>o.material.colorWrite=true);
-    renderer.autoClear=false;
+    if (!targetView.depthTexture) {
+      coast.traverse(o=>o.material.colorWrite=false);
+      renderer.render(coast,mirror);
+      coast.traverse(o=>o.material.colorWrite=true);
+      renderer.autoClear=false;
+    }
     renderer.render(riders,mirror);
     renderer.autoClear=true;
     renderer.setRenderTarget(null);
@@ -2776,7 +2787,8 @@ function oceanScene(T, canvas) {
     };
   }
   const groundShadow=shadowPass('ground',530,1024), riderShadow=shadowPass('rider',42,512);
-  function castShadows(focus) {
+  const riderAt=new T.Vector3(), nearest=new T.Vector3(), extent=new T.Box3();
+  function castShadows() {
     if (!groundShadow || !uniforms.directSun.value) return;
     if (groundDirty) {
       caster.geometry=coast.geometry;
@@ -2797,11 +2809,24 @@ function oceanScene(T, canvas) {
       groundShadow(caster,center.x,center.z);
       groundDirty=false;
     }
-    // Tonel's lookout is across the stack, sometimes over 100 m
-    // inside the outer break. Follow that group while looking at it.
-    if (beach.spot.id==='tonel' && Math.abs(camera.position.z-coast.position.z+11)<Math.abs(camera.position.z+29))
-      riderShadow(riders,16,coast.position.z-11);
-    else riderShadow(riders,focus.x,focus.z);
+    // A low camera can look past the entire lineup. Centre the map on
+    // visible boards, keeping the closest rider inside its soft edge.
+    const stance=board.geometry.attributes.stance;
+    extent.makeEmpty();
+    let closest=Infinity;
+    for(let i=0;i<board.count;i++){
+      const x=stance.getX(i),z=stance.getY(i);
+      riderAt.set(x,.4,z).project(camera);
+      if(riderAt.z>1 || Math.max(Math.abs(riderAt.x),Math.abs(riderAt.y))>1.35) continue;
+      riderAt.set(x,0,z);
+      extent.expandByPoint(riderAt);
+      const d=riderAt.distanceToSquared(camera.position);
+      if(d<closest){closest=d;nearest.copy(riderAt);}
+    }
+    if(!extent.isEmpty()){
+      extent.getCenter(riderAt).sub(nearest).clampLength(0,30).add(nearest);
+      riderShadow(riders,riderAt.x,riderAt.z);
+    }else riderShadow(riders);
     renderer.setRenderTarget(null);
   }
 
@@ -2971,7 +2996,7 @@ function oceanScene(T, canvas) {
       if (near>0) {
         paddle(lineup);
         simplified(true);
-        castShadows(focus);
+        castShadows();
       }
       reflectCoast(focus,floor,near);
       // From above, a 20 cm limb at this distance spans at most 2.5 px.
