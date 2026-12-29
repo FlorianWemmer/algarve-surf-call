@@ -390,6 +390,7 @@ def main(now=None, keep=False, raw=None, write=True):
                        for lv, windows in best.items()} if 0 <= (d - now.date()).days < 4 else None,
             "rhythm": {s["id"]: [rhythm(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             **({"range": {s["id"]: [None if "wave" in x["gone"] else [round(x["lo"], 1), round(x["hi"], 1)] for x in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots}} if sizes.ON else {}),      # 8 days in 10 the main sets lie between these
+            "sizeChange": {id: round(100 * (factor - 1)) for id, factor in model.size_factors(corr, key).items()},
             "h": {s["id"]: [cell(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots},
             "personal": recommend.hourly(spots, out["hours"], [zero + h for h in HOURS], [zero + h for h in light], lambda s, i: people(s, key, i - zero) if soon else None),      # what recommend.js needs to fit the day to one person
         })
@@ -425,7 +426,6 @@ def main(now=None, keep=False, raw=None, write=True):
                               for u, v in (xy(lon, lat) for lat, lon in r["outline"])]}
                   for r in rocks if r["spot"] == s["id"] and r["kind"] == "rock"]
         S.append({k: s.get(k) for k in keep} | {"rocks": stacks, "land": exposure[s["id"]], "x": round(x, 3), "y": round(y, 3), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
-                                                 "learned": round(corr["height"].get(s["id"], 1.0), 2),
                                                  "counted": know.get("spot_days", {}).get(s["id"], 0) >= 3, "lip_seen": character.SEEN.get(s["id"], 0), "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
     data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "fetched": raw["fetched"], "at_beach": model.AT_BEACH, "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
             "score": corr["score"], "notes": journal.texts("note"), "stale": raw.get("stale"), "base": json.loads((ROOT / "data/geo/basemap.json").read_text(encoding="utf-8"))}

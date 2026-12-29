@@ -205,6 +205,9 @@ def facts():
 
 def diary():
     known = {s["id"]: s for s in SPOTS}
+    factors = {"height": {"tonel": 1.1}, "daily": {"2026-12-29": {"tonel": 1.2}}}
+    check("size adjustments follow the forecast date", model.size_factors(factors, "2026-12-29")["tonel"] == 1.2
+          and model.size_factors(factors, "2026-12-30")["tonel"] == 1.1)
     shape = {"spot": "tonel", "date": "2026-12-28", "from": "12:00", "to": "13:00", "shape": "closing"}
     with patch.object(sys, "path", [str(model.ROOT), *sys.path]), patch.object(trip, "now", return_value=datetime(2026, 12, 29)):
         import surf

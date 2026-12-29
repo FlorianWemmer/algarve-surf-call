@@ -441,6 +441,10 @@ def works(spot, level, hours, a, b, **known):
 
 
 # ---------- everything ----------
+def size_factors(corr, day):
+    return corr.get("daily", {}).get(day, corr["height"])
+
+
 def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     o = off["W3" if spot["region"] == "west" else "SW"][i]
     parts, src = arriving(spot, raw, off, view, i)
@@ -455,7 +459,7 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
         raw_face, sd = sizes.fused(spot, raw_face, parts, per, tf, math.sqrt(max(0, ahead ** 2 - RANGE[0][1] ** 2)) / sizes.Z80)
     elif spot.get("tide_size"):                                     # beaches that nearly stop breaking at some tide
         raw_face *= lerp(tf, [(0.1, spot["tide_size"][0]), (0.5, spot["tide_size"][1]), (0.9, spot["tide_size"][2])])
-    face = raw_face * corr.get("daily", {}).get(day, corr["height"]).get(spot["id"], 1.0)
+    face = raw_face * size_factors(corr, day).get(spot["id"], 1.0)
     if sd is not None:
         sd = sizes.narrower(spot, sd, corr.get("sure", {}).get(day, {}).get(spot["id"], 0.0))          # what fresh sightings tell us narrows the range
     closing = shape(spot, {"face": face, "tide": tf}, corr.get("closes", {}).get(spot["id"], 1.0))
