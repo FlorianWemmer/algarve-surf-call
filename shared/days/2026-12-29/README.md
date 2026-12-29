@@ -20,7 +20,7 @@ Tide: high 06:05 (3.2 m), low 12:25 (0.9 m), high 18:40 (2.9 m). Light 07:48–1
 ## What we saw
 
 - **Arrifana** 10:00–16:00, surfed: 1.9 m seen, 1.9 m forecast (estimated); open faces. There the whole day. Conditions exactly as predicted, a few sets surely over 2 m. Nice, good waves, open faces. Quite crowded. Times and 1.9 m are estimated from these words: the page said 1.8 to 1.9 m during the day.
-- **Tonel** 17:10–17:30: 2.2 m seen, 2.8 m forecast (estimated). Seen at sunset, not surfed. Powerful, a bit larger than Arrifana but not much, even more crowded than Arrifana. 2.2 m is estimated: about a tenth more than Arrifana at that hour. Time estimated from sunset at 17:26.
+- **Tonel** 17:10–17:30: 2.8 m seen, 2.8 m forecast (estimated). Seen at sunset, not surfed. Powerful, larger than Arrifana, even more crowded than Arrifana. First words: a bit larger than Arrifana but not much, noted as 2.2 m. Then Florian, after seeing that our corrected forecast said 2.8 m: 2.8 m sounds right. So not an independent check of the 2.8. Time estimated from sunset at 17:26.
 
 ## What the webcams showed
 

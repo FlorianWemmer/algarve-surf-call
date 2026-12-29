@@ -3,10 +3,10 @@
  "from": "17:10",
  "to": "17:30",
  "spot": "tonel",
- "face_m": 2.2,
+ "face_m": 2.8,
  "approx": true,
  "surfed": false,
- "notes": "Seen at sunset, not surfed. Powerful, a bit larger than Arrifana but not much, even more crowded than Arrifana. 2.2 m is estimated: about a tenth more than Arrifana at that hour. Time estimated from sunset at 17:26.",
+ "notes": "Seen at sunset, not surfed. Powerful, larger than Arrifana, even more crowded than Arrifana. First words: a bit larger than Arrifana but not much, noted as 2.2 m. Then Florian, after seeing that our corrected forecast said 2.8 m: 2.8 m sounds right. So not an independent check of the 2.8. Time estimated from sunset at 17:26.",
  "by": "Florian",
  "predicted_m": 2.8,
  "model_m": 2.22
