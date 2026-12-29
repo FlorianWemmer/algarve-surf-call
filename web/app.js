@@ -449,10 +449,8 @@ function drawHour() {
   const s = spots[S.spot], h = S.hour, d = dayAt(s.id, h), person = profile, f = F.at(d, h, s.id, person), r = beachRow(), win = r?.ok && D.hours[h] >= r.from && D.hours[h] < r.to ? r : undefined, hour = p2(D.hours[h]) + ':00';
   markHour();
   $('factsTitle').textContent = 'At ' + hour;
-  const mine = fit(s.id, h), reach = clockNow(S.day) == null ? -9 : clockNow(S.day) + (s.drive + 10) / 60, open = d.light.filter(x => x + 1 > reach).map(x => D.hours.indexOf(x)).filter(i => F.at(d, i, s.id, person).current?.tone !== 'danger');
-  const top = open.reduce((a, i) => (fit(s.id, i) ?? -1) > (fit(s.id, a) ?? -1) ? i : a, open[0]), low = top != null && mine != null && fit(s.id, top) - mine >= .7 && F.lower(d, h, top, s.id, person);
-  const best = !r?.ok || mine == null || !f.ok || top !== h && !low ? '' : top === h ? 'Best hour' : `Best at ${p2(D.hours[top])}:00`;
-  $('factsNow').innerHTML = (mine == null ? '' : score(mine, 'tiny' + (d.conf === 'low' ? ' early' : ''))) + (best ? `<span>${best}</span>` : '');
+  const mine = fit(s.id, h);
+  $('factsNow').innerHTML = mine == null ? '' : score(mine, 'tiny' + (d.conf === 'low' ? ' early' : ''));
   $('explain').hidden = !f.ok;
   const sw = d.swell[h], swell = sw?.[0] != null && {label: 'Swell far out', value: `${metres(sw[0])}, every ${Math.round(sw[1])} s`, note: `Not the waves at the beach. From the ${F.compass(sw[2])}. More seconds, more power`};
   // What needs a second look carries a mark and a word for the screen reader, not only a colour.

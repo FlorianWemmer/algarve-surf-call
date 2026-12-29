@@ -536,7 +536,6 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 #hourbar button:active{background:color-mix(in oklab,var(--sea-tint),var(--sea) 26%)}
 #hourbar button[disabled]{background:none;color:var(--soft);opacity:.5;cursor:default}
 #hourbar+.panel{border-radius:0 0 var(--r) var(--r);padding-top:var(--s3)}
-@media(max-width:429px){#factsNow>span:not(.score){display:none}}
 @media(max-width:359px){#hourbar h2{font-size:var(--l)}#hourbar p{margin-left:4px;gap:4px}}
 /* The score that was tapped grows into the score of its beach. Only the score is lifted out: the page under it takes taps at once. */
 :root{view-transition-name:none}
