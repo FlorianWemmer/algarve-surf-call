@@ -1230,7 +1230,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
   const strips=[], indices=[];
   for (let order=0;order<2;order++) for (let j=0;j<=rows;j++) for (let i=0;i<=columns;i++) {
     const at=strips.length/3, u=2*i/columns-1;
-    strips.push(u*(46+40*u*u),j/rows,order);
+    strips.push(u*(46+66*u*u),j/rows,order);
     if (i<columns && j<rows) indices.push(at,at+columns+1,at+1,at+1,at+columns+1,at+columns+2);
   }
   const shell=new T.BufferGeometry();
@@ -1251,21 +1251,34 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         float strength,H,other,unused;
         vec3 p=onRoller(x,line,down,strength,H);
         vec3 q=onRoller(x,line,down+.12,other,unused);
+        // A section does not end in a straight cut. Its ends taper toward the
+        // toe, by a different length at every height.
+        float taper=(.5+2.6*position.y)*mix(.35,1.6,texture2D(foamTile,vec2(down*.16+line.x,x*.013+.05*clock)).b);
+        onRoller(x-taper,crestLine(x-taper,position.z),down,other,unused);
+        strength*=smoothstep(.0,.6,other);
+        onRoller(x+taper,crestLine(x+taper,position.z),down,other,unused);
+        strength*=smoothstep(.0,.6,other);
         vec3 along=normalize(vec3(0.,q.y-p.y,max(.02,q.z-p.z)));
         normalAt=vec3(0.,along.z,-along.y);
         // Each crest carries its own pattern.
         flow=vec2(x+31.*line.x,down-.55*clock*omega/k);
         heave=lumps(flow);
         // Swell up behind the crest and end in a blunt toe that wanders.
-        float toe=.80+.42*(texture2D(foamTile,vec2(x*.045+line.x,.13*clock)).b-.5);
+        // Long surges run ahead of the rest and short tongues break their edge.
+        float wander=.55*texture2D(foamTile,vec2(x*.021+line.x,.045*clock)).b+.30*texture2D(foamTile,vec2(x*.063+line.x,.13*clock)).b
+          +.15*texture2D(foamTile,vec2(x*.23+line.x,.31*clock)).b;
+        float toe=clamp(.70+1.35*(wander-.5),.42,.87);
         float front=(down/reach+.55)/1.63;
-        body=strength*smoothstep(0.,.42,front)*(1.-smoothstep(toe-.05,toe+.13,front));
+        // The heap sinks into the flat foam before the strip ends.
+        body=strength*smoothstep(0.,.42,front)*(1.-smoothstep(toe-.05,toe+.13,front))*(1.-smoothstep(84.,109.,abs(x)));
         tall=min(1.7,H)*smoothstep(.18,.5,H);
         fore=front;
         // Low mounds, uneven surges at the crest, ribs along the fall line.
         float surge=texture2D(foamTile,vec2(x*.11+line.x,.21*clock)).b;
         float rib=texture2D(foamTile,mat2(.90,-.44,.44,.90)*flow*vec2(.36,.19)).b;
-        float lift=tall*body*(.05+.20*smoothstep(.15,.85,heave)+.07*smoothstep(.30,.85,rib)
+        // No two stretches of the heap stand equally high.
+        float bulk=.62+.80*smoothstep(.25,.80,texture2D(foamTile,vec2(x*.037+line.x+.4,.06*clock)).b);
+        float lift=tall*body*bulk*(.05+.20*smoothstep(.15,.85,heave)+.07*smoothstep(.30,.85,rib)
           +.16*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)));
         p+=lift*normalize(normalAt+vec3(0.,.5,.25));
         place=p;
@@ -1280,7 +1293,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       void main(){
         float r=length(cameraPosition-place);
         vec3 a=texture2D(foamTile,flow*.47).rgb, b=texture2D(foamTile,flow*1.31+.4).rgb, d=texture2D(foamTile,flow.yx*3.7).rgb;
-        float near=1.-smoothstep(12.,60.,r);
+        float near=1.-smoothstep(12.,60.,r), afar=smoothstep(7.,46.,r);
         // Let the thin margins tear into the lace beneath.
         vec3 jet=texture2D(foamTile,mat2(.94,.34,-.34,.94)*flow*vec2(.52,.31)+.2).rgb;
         float tattered=mix(1.25,.70,smoothstep(.12,.45,fore));
@@ -1303,16 +1316,21 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         const vec2 g=vec2(.013,0.);
         vec2 grit=.012*close*vec2(texture2D(foamTile,(flow+g.xy).yx*3.7).g-d.g,texture2D(foamTile,(flow+g.yx).yx*3.7).g-d.g);
         slope+=clamp(finer/f.x,-1.5,1.5)+clamp(grit/g.x,-.8,.8);
-        slope*=.45*tall*(1.-smoothstep(90.,260.,r));
+        slope*=.45*tall*(1.-smoothstep(90.,260.,r))*(1.-.58*afar);
         vec3 across=normalize(normalAt), along=vec3(0.,-across.z,across.y);
         vec3 n=normalize(across-slope.x*vec3(1.,0.,0.)-slope.y*along);
-        float open=smoothstep(.30,.66,.62*heave+.26*a.b+.12*b.b);
+        // From afar light scattered between the clumps fills their gaps, and
+        // the heap is as white as the foam it leaves behind.
+        float open=mix(smoothstep(.30,.66,.62*heave+.26*a.b+.12*b.b),1.,.72*afar);
         // Dark water between the falls, not blue paint on them.
-        float gap=(1.-smoothstep(.10,.42,.45*jet.r+.35*a.r+.20*b.r))*(.60+.40*near)*(1.-.3*open);
+        float gap=(1.-smoothstep(.10,.42,.45*jet.r+.35*a.r+.20*b.r))*(1.-.86*afar)*(1.-.3*open);
         vec3 c=frothColour(n,place,open)*(.92+.14*mix(.5,d.g,near));
         // Packed drops: bright clots against the shade between them.
         float clot=smoothstep(.44,.66,.45*b.b+.55*texture2D(foamTile,mat2(.77,.64,-.64,.77)*flow*vec2(2.3,1.9)+.6).b);
-        c*=mix(vec3(.58,.68,.73),vec3(1.07),mix(.75,clot,1.-smoothstep(40.,140.,r)));
+        c*=mix(vec3(.66,.75,.79),vec3(1.07),mix(.86,clot,1.-.85*afar));
+        // What remains is soft blue shade in the troughs and under the front.
+        float trough=(1.-smoothstep(.30,.58,.6*heave+.4*a.b))*.8+.45*smoothstep(.42,.85,fore);
+        c*=mix(vec3(1.),vec3(.70,.80,.87),min(1.,trough)*afar);
         c=mix(c,vec3(.08,.23,.24)*(.65*sceneTint[6]+.45*sceneTint[5]*directSun),.85*gap);
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
@@ -3694,7 +3712,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         rough=mix(rough*(1.-.6*scrub),.8*bed3.x,barren)+.55*canopyRelief*scrub*(1.-.7*barren);
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
         vec3 span=fwidth(bed);
-        grad*=1.+barren*(.7-1.45*smoothstep(.12,.55,max(span.x,max(span.y,span.z))));
+        // Relief finer than a pixel would break up into 2 x 2 blocks.
+        grad*=1.+barren*(.7-1.56*smoothstep(.04,.20,max(span.x,max(span.y,span.z))));
         vec3 sandGrad=dFdx(sandRelief)*cross(dy,flatN)+dFdy(sandRelief)*cross(flatN,dx);
         #ifdef LOCAL_ROADS
           // In these dry patches the survey resolves pavements and lawns.
@@ -4022,7 +4041,7 @@ const looks={
   'ponta-ruiva':{turn:[-66,-68]},           // the red cliff
   telheiro:{turn:[64,62]},                  // the cliffs towards Cape St. Vincent
   beliche:{turn:[57,-50]},                  // phone: the end of the cliff; computer: the cape
-  tonel:{turn:[-112,-72]},                  // the rock in the bay: on the other side it stands in front of the line-up
+  tonel:{turn:[-100,-72]},                  // the rock in the bay: on the other side it stands in front of the line-up
   mareta:{turn:[-60,-62]},                  // the point of Sagres, the sun sets behind it
   martinhal:{turn:[21,28]},                 // the islets offshore
   barranco:{turn:[-62,-62]},
@@ -4091,7 +4110,7 @@ function covers(points,{left,top}) {
 // Solve the camera: as near as it can stand while the whole cloud lies in the free box, and as high as the
 // box allows (`rise` 1) or low over the water (0). `box`: w, h of the canvas; left, right, bottom of the free
 // part; `sky` the row of the horizon, or `roof` the highest one allowed; `corner` {left,top} the buttons.
-function frameShot(cloud,look,box,focal) {
+function frameShot(cloud,look,box,focal,reach=.4) {
   const s=Math.sin(look.turn), c=Math.cos(look.turn), {w,h,corner}=box;
   const all=cloud.points.map(([x,y,z])=>[c*x-s*z,y,-s*x-c*z]);
   let first=Infinity, last=-Infinity;
@@ -4099,7 +4118,7 @@ function frameShot(cloud,look,box,focal) {
   const low=Math.max(2.4,1.2+1.4*cloud.high);      // over the crest to those who wait behind it
   let best=null;
   for (let near=look.near;near<420;near*=1.03) {
-    const start=near-first, axis=.4*(last-first)+near;
+    const start=near-first, axis=reach*(last-first)+near;
     // The place of the camera across the view, then where everything lands from there.
     function shoot(height) {
       const pitch=Math.atan2(height,axis), cos=Math.cos(pitch), sin=Math.sin(pitch), middle=box.sky==null ? h/2 : box.sky+focal*Math.tan(pitch);
@@ -4130,19 +4149,21 @@ function frameShot(cloud,look,box,focal) {
     for (const rise of [look.rise,(1+look.rise)/2]) { const shot=rise<1 && shoot(low+(top.height-low)*rise); if (shot) { best=shot; break; } }
     break;
   }
-  return best;
+  // The point the camera turns about lies on the water. Land under it would lift the camera out of this picture.
+  return best && reach>0 && cloud.ground(best.x,best.z)>0 ? frameShot(cloud,look,box,focal,Math.max(0,reach-.13)) ?? best : best;
 }
 
 // The view of a beach on one day. Where a cliff or a dune stands in the way at some tide, turn towards the water step by step.
-// The whole ride is in the picture as long as a surfer sitting up stays 10 px tall, at a busy peak on a phone its first half.
+// The whole ride is in the picture as long as a surfer sitting up stays 24 px tall on a computer and 10 px on a phone.
+// Otherwise its last fifth may leave the free part, at a busy peak on a phone its second half.
 function findShot(spot,look,box,focal,together,date) {
-  const {shares,...cloud}=dayCloud(spot,together,date);
+  const {shares,...cloud}=dayCloud(spot,together,date), wide=box.w>box.h;
   for (const step of [0,1,-1,2,-2,3,-3,4,-4,5,6,7,8]) {
     const turned={...look,turn:look.turn+step*Math.sign(look.turn||1)*Math.PI/18};
     let shot=null;
-    for (const points of shares) {
+    for (const points of wide ? shares.slice(0,2) : shares) {
       shot=frameShot({...cloud,points},turned,box,focal) ?? shot;
-      if (shot?.head>=10) break;
+      if (shot?.head>=(wide ? 24 : 10)) break;
     }
     if (shot) return {look:turned,shot,step};
   }
@@ -5393,6 +5414,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
     const progress=at=>cruising ? (ramp(0,2,at)-ramp(returnSpan-2,returnSpan,at))/(returnSpan-2) : smooth(at,0,returnSpan);
     const back=progress(t-ride-.35);
     anchor.set(lerp(x,home,back)+(1-run)*acrossRun,0,lerp(z,start,back)+(early ? 0 : (t-end)*reset)+weave(t));
+    if (caught) route.riders.push({x:anchor.x,z:anchor.z,t,ride,wipe,height:rideFace,right:rightHand,wave:slot.start});
     if (visitor && t<-2) {
       const approach=depth(peak,-.3,initial)+1.7;
       const u=smooth(t,-visitor.travel,-2);
@@ -5765,6 +5787,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
   let wakeCount;
   function paddle(route) {
     const {bases:lineup,limit}=route;
+    route.riders=[];
     wakeCount=0;
     sea.hasWaiting.value=false;
     for (const wake of sea.wakes.value) wake.w=0;
@@ -7831,6 +7854,56 @@ function oceanScene(T, canvas, opened=()=>{}) {
       tap = null;
     } else tap=e;
   });
+  // Whether somebody is on a wave now and stays on it for three more seconds.
+  function ridden() {
+    paddle(lineup);
+    return lineup.riders.some(r=>!r.wipe && r.t>0 && r.ride-r.t>3);
+  }
+  // The time to open on. Of all waves in the plan of the sets: a long ride towards the camera, inside the
+  // free part of the picture, early in its set, when the water in front is still clean. Without a ride
+  // the highest wave.
+  function bestWave() {
+    const {clock,omega,interval,setPlan,setHeights,face}=uniforms, period=2*Math.PI/omega.value, plan=setPlan.value, kept=clock.value;
+    const shot=shots.get(heading().key), box=S.stage;
+    // A small wave shows once it breaks, a big one already as it stands up.
+    const rises=clamp(1.2-.5*face.value,-1.2,1);
+    let best={score:-Infinity,time:0};
+    const offer=(score,time)=>{ if (score>best.score+1e-6) best={score,time}; };
+    for (let set=0;set<(plan[20] ? 10 : 1);set++) for (let i=0;i<(plan[20] ? plan[2*set+1]-plan[2*set]+1 : 3) && i<4;i++) {
+      const wave=(plan[20] ? plan[2*set] : 0)+i, time=wave*period+2;
+      const height=groupHeight(wave*period,omega.value,interval.value,plan,setHeights.value,1,1,smoothstep);
+      offer(3*height-.6*i-20,time+(moving ? rises : peelTime));
+      clock.value=time+1;
+      paddle(lineup);
+      const riders=lineup.riders.filter(r=>r.t>-1 && r.t<r.ride).map(r=>({...r,zero:clock.value-r.t}));
+      for (const r of riders) {
+        if (r.wipe) continue;
+        let score=Math.min(r.ride,6.5)+3*height-.8*i-(riders.some(o=>o.wipe) ? 1.5 : 0);
+        let from=0;
+        if (shot?.near && box) for (const at of [1,Math.min(4,r.ride-.3)]) {
+          clock.value=r.zero+at;
+          paddle(lineup);
+          const now=lineup.riders.find(o=>o.wave===r.wave && o.right===r.right);
+          if (!now) { score-=3; continue; }
+          const [x,y,nearer]=inShot(shot,box,now.x,.9,riderZ(uniforms,now.x,now.z));
+          score+=2*Math.min(1,nearer-1);
+          // Who comes towards the camera has the white water behind, not in front.
+          if (from && nearer>from) score+=3;
+          from=nearer;
+          if (x<box.left || x>box.right || y>box.bottom || box.corner && x>box.corner.left && y>box.corner.top) score-=4;
+        }
+        offer(score,r.zero+(moving ? 0 : Math.min(2.2,.45*r.ride)));
+      }
+    }
+    clock.value=kept;
+    return best.time;
+  }
+  // Where a point of the break lands in a solved picture, and how much nearer it is than its middle.
+  function inShot(shot,{w,h},x,y,z) {
+    const {axis,height,look}=shot, s=Math.sin(look.turn), c=Math.cos(look.turn), focal=h/2/Math.tan(closeFov(w/h)*Math.PI/360);
+    const far=axis+s*(shot.x-x)+c*(shot.z-z), pitch=Math.atan2(height,axis), depth=far*Math.cos(pitch)+(height-y)*Math.sin(pitch);
+    return [w/2+focal*(c*(x-shot.x)-s*(z-shot.z))/depth,shot.shift*h+focal*((height-y)*Math.cos(pitch)-far*Math.sin(pitch))/depth,axis/far];
+  }
   function show(h, spot, flying) {
     const changed=regional!==S.overview, other=!S.overview && beach?.spot!==spot;
     // Another hour of the same place: the light glides, the water dissolves into the new one.
@@ -7949,13 +8022,6 @@ function oceanScene(T, canvas, opened=()=>{}) {
     if (last && !changed) uniforms.clock.value=sameWave(uniforms.clock.value,last,{period,interval:uniforms.interval.value,plan:uniforms.setPlan.value});
     // Open on the wave when there is nothing to fly from.
     if ((S.mode==='still' || !open) && (fresh || changed) && !flying && !manual) { rest(homePose()); handover=1; overview.detail.value=1; }
-    if (S.mode==='still' && (fresh || changed || flight?.landing!=null)) {
-      // Paused, the picture keeps the breaking wave itself.
-      const landing=h[0] ? breakTime(0,period,uniforms.interval.value,uniforms.setPlan.value)-(moving ? peelTime : 0) : 0;
-      uniforms.clock.value=landing;
-      if (flight) flight.landing=landing;
-    }
-    opens=uniforms.clock.value;
     const k=uniforms.k.value, kh=k*Math.max(.2,h[0]/.78);
     uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
     lineup=placeLineup(section,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value,D.hours[S.hour],S.mode==='still');
@@ -7973,6 +8039,13 @@ function oceanScene(T, canvas, opened=()=>{}) {
       yield* profiles;
       edgeProfile.needsUpdate=true;
       profileHeight.needsUpdate=profileRoller.needsUpdate=true;
+      if (S.mode==='still' && !manual) {
+        // A chosen beach, day or hour opens on its best ride. Who is on a wave already rides on in the new hour.
+        const start=fresh || changed || flight || !ridden() ? bestWave() : uniforms.clock.value;
+        uniforms.clock.value=start;
+        if (flight) flight.landing=start;
+      }
+      opens=uniforms.clock.value;
       if (!flying) return;
       // Above the map: hand everything to the graphics card before it is needed.
       for (const map of [bottom,uniforms.rockBed.value,edgeProfile,profileHeight,profileRoller,...texture ? [texture] : []]) { yield; renderer.initTexture(map); }
