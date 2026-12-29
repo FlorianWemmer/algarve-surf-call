@@ -3173,7 +3173,10 @@ function makeRider(T,scene,sea,camera,contact) {
           const x=lerp(home,peak,j/24), d=lerp(startDepth,approach,j/24);
           if (!visitor.clear(x,d) || !route.clear(x,d)) return route.paths[key]=false;
         }
-        if (1.5*distance>1.6*(3*period-ride-3.35)) return route.paths[key]=false;
+        // Distant seats may need another crest or two at the same paddle
+        // speed. The next set still needs a clear approach.
+        visitor.length=Math.max(3,Math.ceil((1.5*distance/1.6+ride+3.35)/period));
+        if (visitor.length>5) return route.paths[key]=false;
       }
       for(let j=0;j<=24;j++) {
         const u=j/24, at=u*ride, q=xAt(at);
@@ -3485,11 +3488,15 @@ function makeRider(T,scene,sea,camera,contact) {
   function outerTurn(route,omega,period,right) {
     const k=sea.k.value, interval=sea.interval.value;
     const plan=sea.setPlan.value, delay=right ? 2 : 1;
-    const [last,start,set]=setWindow(Math.floor(sea.clock.value/period)-3-delay,interval/period,plan);
+    const gap=interval/period, wave=Math.floor(sea.clock.value/period)-delay;
+    // Keep up to two more crests for the paddle back when the gap
+    // allows the full 30-second approach. Find the same turn on a seek.
+    const reserve=span=>clamp(span-Math.ceil(28/period),3,5);
+    let [last,start,set]=setWindow(wave-3,gap,plan);
+    if (wave<last+reserve(start-last)) [last,start,set]=setWindow(last-1,gap,plan);
     const n=start+delay;
     const t=sea.clock.value-n*period-2;
-    const end=3*period-2;
-    if(t<=-30 || t>=end) return null;
+    if(t<=-30) return null;
     const {bases}=route;
     const pool=route.pool??=bases.flatMap((base,i)=>{
       if(base.attempt || base.follow || base.z> -29 || base.z< -59) return [];
@@ -3509,24 +3516,39 @@ function makeRider(T,scene,sea,camera,contact) {
     if (slot?.set!==set) {
       slot=route[key]={set,start:n,length:3};
       const seats=pool.filter(s=>(s.x>0)===right);
+      const length=reserve(setWindow(start,gap,plan)[1]-start);
+      const approach=(start-last-reserve(start-last))*period+2;
+      // Count the third crest only when the set actually has one.
+      // Otherwise a two-wave set can repeatedly skip the same seat.
+      let turn=set;
+      if (right && plan[20]) {
+        const cycle=Math.floor(set/10), index=set-10*cycle;
+        let total=0, prior=0;
+        for (let i=0;i<10;i++) if (plan[2*i+1]-plan[2*i]>=delay) {
+          total++;
+          if (i<index) prior++;
+        }
+        turn=cycle*total+prior;
+      }
       // A short fallback interval can start with a return from set -1.
       for(let j=0;j<seats.length;j++) {
-        const seat=seats[((set+j)%seats.length+seats.length)%seats.length], x=seat.x;
+        const seat=seats[((turn+j)%seats.length+seats.length)%seats.length], x=seat.x;
         const at=2+n*period-(k*direction.x*x+offset(x,29))/omega;
         const wall=sectionAt(x,29,at,n*tau);
-        if(seat.travel>(start-last-3)*period+2 || wall.height<.45 || !wall.breaking) continue;
-        slot.seat=seat; break;
+        if(seat.length>length || seat.travel>approach || wall.height<.45 || !wall.breaking) continue;
+        slot.seat=seat; slot.length=seat.length; break;
       }
     }
     const seat=slot.seat;
-    if (!seat || t<=-seat.travel) return null;
+    const end=slot.length*period-2;
+    if (!seat || t<=-seat.travel || t>=end) return null;
     const blend=1-smooth(t,-seat.travel,2-seat.travel)+smooth(t,end-2,end);
     if(blend>0) {
       // Blend in place, preserving any surfer already on the other side.
       for (const mesh of model.children) mesh.first=mesh.count;
       // Use the seated heading at the actual handoff, even after a seek.
       if (t<0) slot.leaveYaw??=waitingMotion(seat.base,seat.i,n*period+2-seat.travel).yaw;
-      else slot.homeYaw??=waitingMotion(seat.base,seat.i,(n+3)*period).yaw;
+      else slot.homeYaw??=waitingMotion(seat.base,seat.i,(n+slot.length)*period).yaw;
       seat.sit=waitForSet(seat.base,seat.i,blend);
       for (const mesh of model.children) mesh.count=mesh.first;
       joining=blend;
