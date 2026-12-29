@@ -672,7 +672,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #camPanel{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
  #camPanel .mbar{padding-inline:16px}#camPanel .seg button{padding-inline:10px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}#ocean{transition:opacity .25s!important}}
 
 html:has(#who:not([hidden])){scroll-padding-bottom:104px}
 .brand{min-width:40px}
