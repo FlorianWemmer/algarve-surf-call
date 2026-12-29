@@ -1937,6 +1937,28 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
   return {bases,limit:riding ? limit : 0,clear,runs:{}};
 }
 
+function shoulders(sample,third) {
+  let crest=0, best=0;
+  for (let x=third ? -10 : -3;x<=3;x++) {
+    const {height,lip}=sample(x);
+    if (height*lip>best) { best=height*lip; crest=x; }
+  }
+  const can=x=>sample(x).height>=.45;
+  // A peak beyond the middle paddler puts that surfer on its right.
+  // Keep the closest eligible surfer on each side, even off centre.
+  const middle=can(-3);
+  const left=middle && crest>=-3 ? -3 : third && can(-10) ? -10 : 0;
+  const right=middle && crest< -3 ? -3 : can(3) ? 3 : 0;
+  if (!best || (!left && !right)) return null;
+  // Only split the peak when there are two distinct open shoulders.
+  const open=(x,step)=>sample(x+step).lip<.7 && sample(x+2*step).lip<.7;
+  const split=left && right && open(left,-3) && open(right,3);
+  const distance=(x,step)=>Math.abs(crest-x)+.01*sample(x+step).lip;
+  if (split) return {left,right};
+  if (!right || left && distance(left,-3)<distance(right,3)) return {left};
+  return {right};
+}
+
 // Illustrative surfers for scale. The board samples the same surface
 // as the water mesh, including the shoreward displacement of steep crests.
 function makeRider(T,scene,sea,camera,contact) {
@@ -2393,20 +2415,7 @@ function makeRider(T,scene,sea,camera,contact) {
   function priority(omega,k,period,third,n) {
     const phase=tau*n;
     const sample=x=>sectionAt(x,29,2+n*period-(k*direction.x*x+offset(x,29))/omega,phase);
-    let crest=0, best=0;
-    for (let x=third ? -10 : -3;x<=3;x++) {
-      const {height,lip}=sample(x);
-      if (height*lip>best) { best=height*lip; crest=x; }
-    }
-    const can=x=>sample(x).height>=.45;
-    const left=third && can(-10) && (crest<-6.5 || !can(-3)) ? -10 : can(-3) ? -3 : 0;
-    const right=can(3) ? 3 : 0;
-    if (!best || (!left && !right)) return [];
-    // Only split the peak when there are two distinct open shoulders.
-    const open=(x,step)=>sample(x+step).lip<.7 && sample(x+2*step).lip<.7;
-    const split=left && right && open(left,-3) && open(right,3);
-    const distance=x=>Math.abs(crest-x)+.01*sample(x+3*Math.sign(x)).lip;
-    return split ? [left,right] : [!right || left && distance(left)<distance(right) ? left : right];
+    return shoulders(sample,third);
   }
   function ride(omega,k,period,lane,owners,route,slot) {
     const {limit}=route;
@@ -2427,9 +2436,10 @@ function makeRider(T,scene,sea,camera,contact) {
     const rideFace = waveHeight(peak,elapsed,omega*elapsed);
     // Without competing shoulders there is no peak-selection filter.
     // Let a lone surfer pass up the smaller crests between sets.
-    const caught = lane ? owners.includes(lane) : slot.main && rideFace>=.45;
+    const caught = lane ? owners?.left===lane || owners?.right===lane : slot.main && rideFace>=.45;
     const drive = ramp(-.8,.2)-.3;
-    const pace = caught ? (lane>0 ? -1 : 1)*(.32+skill*(.5+2.4*open))*Math.min(1,speed/3) : 0;
+    rightHand=lane>0 || owners?.right===lane;
+    const pace = caught ? (rightHand ? -1 : 1)*(.32+skill*(.5+2.4*open))*Math.min(1,speed/3) : 0;
     const trim = caught ? smooth(t,.45,1.55)*skill*open : 0;
     // Start contenders together behind the peak each cycle. Only the
     // surfer taking a shoulder paddles far enough to get down the face.
@@ -2493,7 +2503,7 @@ function makeRider(T,scene,sea,camera,contact) {
       ride=cached.duration;
     }
     const coast=ramp(ride-.45,ride+.45);
-    const follow = -.3+(drive-coast+.3)*(caught ? 1 : (owners?.length ? .4 : 1.05)/speed);
+    const follow = -.3+(drive-coast+.3)*(caught ? 1 : (owners ? .4 : 1.05)/speed);
     const x = peak-pace*(ramp(.1,.7)-coast);
     const z = -depth(x,follow,ahead)+(t-drive);
     const turn = smooth(t,ride-.35,ride+.85), reset = smooth(t,end-2,end);
@@ -2501,8 +2511,8 @@ function makeRider(T,scene,sea,camera,contact) {
     anchor.set(lerp(x,peak,back),0,lerp(z,start,back)+(t-end)*reset);
     const stroke = (lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.69*sea.clock.value+.17*Math.sin(omega*t));
     const carve = -Math.atan2(pace,speed)*smooth(t,.1,.7);
-    const heading = lerp(carve,(lane>0 ? Math.PI : -Math.PI)-Math.atan2(peak-x,z-start),turn)*(1-reset);
-    angles.set(heading+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-smooth(t,0,.72)*(1-turn))+(lane>0 ? .15 : -.15)*trim*(1-turn));
+    const heading = lerp(carve,(rightHand ? Math.PI : -Math.PI)-Math.atan2(peak-x,z-start),turn)*(1-reset);
+    angles.set(heading+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-smooth(t,0,.72)*(1-turn))+(rightHand ? .15 : -.15)*trim*(1-turn));
     // Relative speed matters as the board paddles into an approaching crest.
     const phase = k*(direction.x*anchor.x+direction.y*(-anchor.z-29))+omega*t+offset(anchor.x,-anchor.z);
     const n=Math.round(phase/tau);
@@ -2599,7 +2609,9 @@ function makeRider(T,scene,sea,camera,contact) {
       part(knee,.066,.067,.066);
       bone.rotation.y = (side>0 ? -1.1 : -1.45)*step;
       part(foot,.05,.041,.124,skin);
-      const u = ((stroke/tau+(side>0?.5:0))%1+1)%1;
+      // Keep the middle paddler’s stroke continuous when switching shoulders.
+      const arm=lane===-3 && rightHand ? -side : side;
+      const u = ((stroke/tau+(arm>0?.5:0))%1+1)%1;
       const theta = tau*(u-.2);
       const shoulder = neck.clone().addScaledVector(across,.17*side).addScaledVector(spine,-.069);
       const hand = shoulder.clone().add(point(.2*side,-.21-.32*Math.sin(theta),.55*Math.cos(theta)));
@@ -2653,6 +2665,7 @@ function makeRider(T,scene,sea,camera,contact) {
         part(point(-1.23+.22*u+t*dx,y,1.8-.67*u+t*dz),size,size*(1.+Math.abs(verticalSpeed-9.81*t)),size,foam);
       }
     }
+    rightHand=false;
   }
   let wakeCount;
   function paddle(route) {
@@ -2675,11 +2688,7 @@ function makeRider(T,scene,sea,camera,contact) {
       const slot=opportunity(sea.clock.value,period,sea.interval.value);
       const k=sea.k.value, owners=paired ? priority(omega,k,period,third,slot.start) : null;
       ride(omega,k,period,paired ? -3 : 0,owners,route,slot);
-      if (paired) {
-        rightHand=true;
-        ride(omega,k,period,3,owners,route,slot);
-        rightHand=false;
-      }
+      if (paired) ride(omega,k,period,3,owners,route,slot);
       if (third) ride(omega,k,period,-10,owners,route,slot);
     }
     for (const mesh of model.children) {

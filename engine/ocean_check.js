@@ -4,9 +4,21 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
+const {shoulders,opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
+  '\n;({shoulders,opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
+
+// The paddler at -3 m can be on either side of an off-centre peak.
+function takeoff(peak,third=true,blocked=null,miss=null) {
+  return shoulders(x=>({height:x===miss ? .3 : 1,lip:x===peak ? 1 : x===blocked ? .8 : .2}),third);
+}
+assert.deepEqual({...takeoff(-5)},{left:-10,right:-3});
+assert.deepEqual({...takeoff(-5,true,0)},{right:-3});
+assert.deepEqual({...takeoff(-10,true,0)},{left:-10});
+assert.deepEqual({...takeoff(0)},{left:-3,right:3});
+assert.deepEqual({...takeoff(0,true,null,-3)},{left:-10,right:3});
+assert.deepEqual({...takeoff(-3,false)},{left:-3,right:3});
+assert.equal(shoulders(()=>({height:.25,lip:.6}),true),null);
 
 function shelf(depths,incident) {
   const heights=new Uint8Array(depths.length), rollers=heights.slice();
