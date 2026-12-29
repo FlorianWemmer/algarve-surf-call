@@ -1754,8 +1754,13 @@ function makeRider(T,scene,sea) {
     for (const side of [-1,1]) {
       const socket=hip.clone().add(point(.095*side,0,0));
       const pedal=side*sit*Math.sin((1.4+.24*build)*clock+seed);
-      const ankle=point((.31-.2*prone+.13*Math.sin(Math.PI*prone))*side,
-                        -.36+.52*prone+.045*pedal,.28-1.32*prone+.14*pedal);
+      // Sweep the feet under the hips and past the rails before bringing
+      // them together. Keep a small alternating kick when paddling.
+      const trail=smooth(prone,0,.68);
+      const flutter=side*trail*(1-grip)*Math.sin(4.3*clock+seed);
+      const ankle=point((.31-.2*smooth(prone,.65,1))*side,
+                        -.36+.52*prone+.045*pedal-.105*Math.sin(Math.PI*trail)+.04*flutter,
+                        .28-1.24*trail-.08*prone+.14*pedal);
       if (side===1) ankle.lerp(point(.07,.148,-.8),grip);
       else ankle.add(point(-.05*kick,.54*kick,.22*kick));
       const bend=.55-1.15*prone-(side===1 ? .75*grip : 0);
