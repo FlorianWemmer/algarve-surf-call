@@ -240,7 +240,7 @@ legend{padding:0;margin-bottom:var(--s2);font-weight:600;line-height:24px}
 .note.warn,.note.danger{color:var(--warn)}.note.care{color:var(--care)}
 #notes{--in:16px;display:grid;gap:var(--gap);margin-bottom:var(--gap)}#notes .note{background:var(--card);border-radius:var(--r);box-shadow:var(--lift);padding:var(--s3) var(--in);max-width:none}#notes:not(:has(.note)),#daynote:empty{display:none}
 button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;text-underline-offset:3px}
-#daynote{color:var(--soft)}#daynote:empty,#plan:empty{display:none}#daynote p{display:flex;gap:12px;line-height:24px;font-size:var(--xs);line-height:20px}
+#daynote{color:var(--soft);padding-top:var(--s2)}#daynote:empty,#plan:empty{display:none}#daynote p{display:flex;gap:12px;line-height:24px;font-size:var(--xs);line-height:20px}
 :is(#daynote,.note) .link{display:inline-block;min-height:0;padding-block:10px;margin-block:-10px;line-height:24px}
 /* A person: the same circle on the button at the top and over their column of scores. */
 .face{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--low);color:var(--low-ink);font-style:normal;font-size:var(--xs);line-height:1;font-weight:600}
@@ -276,6 +276,12 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 .unsure i{opacity:.6}.unsure b[class]{background:none;box-shadow:inset 0 0 0 1.5px var(--ring,var(--soft))}.unsure b.t4{--ring:var(--top)}.unsure b.t3{--ring:var(--good)}.unsure b.t2{--ring:var(--fair)}
 .track::after{content:"";position:absolute;top:-3px;bottom:-3px;left:calc((100% + 4px)*(var(--k,0) + .5)/var(--n) - 3px);width:2px;border-radius:1px;background:var(--on);box-shadow:0 0 0 2px var(--sheet)}
 .score.other{background:none;color:var(--soft);font-weight:400}
+/* At an hour outside its best time the score of a row is pale: it belongs to other hours. A dangerous hour names itself in place of the wind. */
+.row .score{transition:opacity .15s}.row.off .score{opacity:.45}.row.peril .wind{color:var(--warn);font-weight:600;gap:4px}.row.peril .wind .ic{flex:none}
+#answer .at{display:flex;align-items:center;gap:var(--s2);color:var(--warn);font-weight:600}
+/* Scrolled down on a phone: the beach on the picture keeps its name beside the buttons. */
+#tools{align-items:center}#tools #pin{display:none;margin-right:auto;place-items:initial;align-items:center;gap:var(--s2);padding:0 12px 0 4px;max-width:calc(100% - 128px)}#pin span{overflow:hidden;text-overflow:ellipsis}#pin .score{height:40px;min-width:48px;border-radius:20px}#pin .ic{color:var(--soft)}
+#hero.lifted #tools #pin{display:flex}
 .heads{display:flex;gap:4px;padding:var(--s2) 0 0}.heads .face{margin:0 6px}
 /* A score for everybody, under their circle: the name gets the first line of its own on a phone with three. */
 .tiles .row{grid-template-columns:repeat(var(--p),auto) minmax(0,1fr) auto auto;column-gap:4px}.tiles .row .nm{margin-left:var(--s2)}.tiles .row .crowd{display:none}.tiles .row .size{margin-left:var(--s2)}.tiles .row .no{grid-column:auto/-1}
@@ -300,7 +306,7 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 #hour .stats{padding:var(--s1) 0 0}
 #board .stats{--w:2}
 @media(max-width:767px){#hour .stats,#board .stats{display:grid;grid-template-columns:calc((100% + 16px)*2/7) calc((100% + 16px)*2/7) minmax(0,1fr);gap:0}#board .stats{padding-inline:var(--s2)}:is(#hour,#board) .stats>div{padding:0;border:0}#hour .slide:not(.axis){margin-inline:calc(-1*var(--s2))}}
-.rows{container-type:inline-size}@container (max-width:352px){.row{column-gap:var(--s2)}.row .crowd{display:none}}
+.rows{container-type:inline-size}@container (max-width:352px){.row{column-gap:var(--s2)}.row .crowd{display:none}}@container (max-width:408px){.far .row .crowd{display:none}}      /* far ahead the size is a range and needs the room */
 @media(max-width:479px){#who:not(.first,.ask){padding-bottom:0}#who:not(.first,.ask)>#done{bottom:-1px;margin-inline:calc(-1*var(--gut));padding:var(--s2) var(--gut) calc(var(--s2) + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}#done .now .hrs{display:none}.mates .mm{display:none}[data-view=beach] #profile .word{display:none}[data-view=beach] #top #profile.many{padding-right:10px}}@media(max-width:379px){.mates:has(small) .ic{display:none}#done .now{gap:8px}#done .now b{font-size:var(--xs);letter-spacing:-.01em}#done .main{padding-inline:12px}}
 /* A phone and a tablet: the picture takes the upper half, the board the lower one. Scrolled, a strip of the waves stays with the days and the hours (keep() in app.js). */
 @media(max-width:1023px){
@@ -656,6 +662,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  :root{--max:1920px}
 }
 @media(min-width:600px){.lower,#notes{--in:24px}}@media(min-width:1700px){.lower,#notes{--in:32px}.lower{--cg:80px}}
+body,#card,#side,#home,.panel,.glass{transition:background-color .3s,color .3s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}#ocean{transition:opacity .25s!important}}
 
 html:has(#who:not([hidden])){scroll-padding-bottom:88px}
