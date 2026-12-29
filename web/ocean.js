@@ -758,21 +758,16 @@ vec3 unfolded(vec3 base,float time,vec2 cell,out vec4 crest,out float H){
 vec4 jetAnchor(float x,float m,float time,out vec3 C){
   float group=crestGroup(x,m);
   float shift=outerShift(x,group), bank=bankAt(x)+shift;
-  float a=(phaseAt(x,bank,time)-m)/omega;
+  float over=(phaseAt(x,bank,time)-m)/omega;
   C=vec3(x,0.,-29.);
-  if(a<-3. || a>9. || incidence.y<.3 || face<=1. || pitching<=0.) return vec4(0.);
+  if(over<-3. || over>14. || incidence.y<.3 || face<=1. || pitching<=0.) return vec4(0.);
   // A section throws once peeling() passes its midpoint. Solve that for the
   // distance run past the bank, then time the lip from the crest's passage
   // there. Neighbouring columns let go one after the other at full size.
-  float run=(.375-peelDrive(x,bank,time-a,m))/peelGain;
-  float past=max(-7.,run);
-  a=(phaseAt(x,bank-past,time)-m)/omega;
-  if(run>${lipRun.toFixed(1)} || abs(a)>min(2.5,1.38*sqrt(face))) return vec4(0.);
-
-  float d=29.+(m-omega*(time-2.)-k*incidence.x*x)/(k*incidence.y);
-  for(int j=0;j<4;j++) d-=(phaseAt(x,d,time)-m)/(k*incidence.y);
-  vec4 c; float passing;
-  C=unfolded(vec3(x,0.,-d),time,vec2(0.),c,passing);
+  float run=(.375-peelDrive(x,bank,time-over,m))/peelGain;
+  float past=clamp(run,-7.,${lipRun.toFixed(1)});
+  float a=(phaseAt(x,bank-past,time)-m)/omega;
+  if(a>5.) return vec4(0.);
   // Once launched, the sheet follows the crest but retains its
   // formation dimensions. Resampling every bed cell during flight
   // would reopen and collapse the same cavity several times.
@@ -780,12 +775,19 @@ vec4 jetAnchor(float x,float m,float time,out vec3 C){
   float H=face*group*formed.x;
   // Late shoulders spill. The roller vanishes where the wave reforms.
   float strength=formed.y*(1.-smoothstep(20.,${lipRun.toFixed(1)},run));
-  float t=a/(${jetTimeScale}*sqrt(max(.1,H)/9.81))+.5;
   float w=pitching*smoothstep(1.,1.7,H)*strength*(1.-smoothstep(${(lipHalf-5).toFixed(1)},${lipHalf.toFixed(1)},abs(x)));
   // A short crest can reach its shifted bank just after selection.
-  // Fade at the carrier handoff and at the storm-wave time limit.
+  // Fade at the carrier handoff and as the crest comes into range.
   float edge=phaseAt(x,bankAt(x),time)-m;
-  w*=smoothstep(-2.,-1.5,edge)*(1.-smoothstep(3.7,4.28,edge))*(1.-smoothstep(1.95,2.5,abs(a)));
+  w*=smoothstep(-2.,-1.5,edge)*(1.-smoothstep(3.7,4.28,edge))*smoothstep(-3.,-2.4,over);
+  float d=29.+(m-omega*(time-2.)-k*incidence.x*x)/(k*incidence.y);
+  for(int j=0;j<4;j++) d-=(phaseAt(x,d,time)-m)/(k*incidence.y);
+  vec4 c; float passing;
+  C=unfolded(vec3(x,0.,-d),time,vec2(0.),c,passing);
+  float t=a/(${jetTimeScale}*sqrt(max(.1,H)/9.81))+.5;
+  // Outside the throw there is no sheet. A negative weight carries only its
+  // white water: held back before, alive after until the bore takes over.
+  if(t<-1.5 || t>2.75) return vec4(.704023*H,0.,t<0. ? -9. : 9.,-w*(1.-smoothstep(3.2,5.,a)));
   return vec4(.704023*H,${jetDepthScale}*H,t,w);
 }
 vec4 localJet(vec3 base,out vec3 C){
@@ -816,6 +818,22 @@ float jetSplash(float s,float age,float crash){
 }
 vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
   impact=0.;
+  if(j.x>0.){
+    float weight=abs(j.w), off=(p.z-C.z)/max(.01,j.x), s=off/max(weight,.35);
+    // White water is born where the sheet lands, at s = 1 and j.z = 1. From
+    // there it climbs back up the face and runs out ahead in uneven tongues.
+    // Until it arrives the wall stays green, however long ago it began to
+    // break elsewhere.
+    float born=j.z-1., tongue=.24*sin(2.3*p.x+.7*C.z)+.17*sin(5.3*p.x+1.3)+.10*sin(11.7*p.x-.4);
+    float above=1.05-2.3*born+tongue*(.5+born), ahead=1.15+3.1*max(0.,born)+1.4*tongue;
+    float reached=smoothstep(-.03,.12,born)*smoothstep(above-.32,above+.22,s)*(1.-smoothstep(ahead-.35,ahead+.45,s));
+    // Only its own wave waits. The bore of the one before runs on.
+    float held=smoothstep(0.,.25,weight)*(1.-smoothstep(1.15,1.75,born))*smoothstep(-5.,-3.,off)*(1.-smoothstep(5.,7.,off));
+    // A sheet that lands outside the bank makes its own white water. The bore
+    // takes over once the crest has crossed.
+    float made=.95*smoothstep(.05,.4,weight)*smoothstep(-.03,.12,born)*smoothstep(-2.,-.9,off)*(1.-smoothstep(4.2,5.6,off));
+    crest.z=max(crest.z,made)*mix(1.,reached,held);
+  }
   if(j.w>0.){
     float w=smoothstep(.0,.25,j.w)*smoothstep(-1.05,.55,j.z)*(1.-smoothstep(1.05,2.6,j.z));
     float s=(p.z-C.z)/max(.01,j.x*j.w);
@@ -828,7 +846,7 @@ vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
     float wall=top-j.y*j.w*cavity(arc);
     // Beyond the impact point the cavity has reached its full depth.
     // Carry the remaining drop down the original face to the trough.
-    wall-=(1.-${jetDepthScale}*j.w)*max(0.,C.y-p.y)*smoothstep(1.,2.,s);
+    wall-=(1.-${jetDepthScale}*j.w)*max(0.,C.y-p.y)*smoothstep(.45,1.9,s);
     p.y=mix(p.y,wall,w*(1.-smoothstep(1.25,5.3,s)));
     // Roll the near-impact jet into a spreading band of aerated water.
     float crash=w*smoothstep(.9,1.08,j.z)*(1.-smoothstep(1.25,1.85,j.z));
@@ -1067,7 +1085,7 @@ function crestSpray(T,uniforms) {
         vec4 eye=viewMatrix*vec4(p,1.);
         float size=.5*pixelHeight*projectionMatrix[1][1]*(.29+.37*u+.44*t)/max(.15,-eye.z);
         if(bore)size*=.68*min(1.,H);
-        opacity=.34*strength*smoothstep(1.,2.5,-eye.z)*smoothstep(.0,.12,t)*(1.-smoothstep(.38,1.,t))*min(1.,size);
+        opacity=(bore ? .34 : .13)*strength*smoothstep(1.,2.5,-eye.z)*smoothstep(.0,.12,t)*(1.-smoothstep(.38,1.,t))*min(1.,size);
         vec2 moving=travel+vec2(1.4*(u-.5),0.)+(bore ? .14 : .5+.4*against)*t*windVelocity;
         trail=filament(vec3(moving.x,launch-9.81*age,moving.y),eye.xyz,size);
         gl_PointSize=clamp(size,1.,75.);
@@ -1246,7 +1264,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         fore=front;
         // Low mounds, uneven surges at the crest, ribs along the fall line.
         float surge=texture2D(foamTile,vec2(x*.11+line.x,.21*clock)).b;
-        float rib=texture2D(foamTile,flow*vec2(.42,.10)).b;
+        float rib=texture2D(foamTile,mat2(.90,-.44,.44,.90)*flow*vec2(.36,.19)).b;
         float lift=tall*body*(.05+.20*smoothstep(.15,.85,heave)+.07*smoothstep(.30,.85,rib)
           +.16*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)));
         p+=lift*normalize(normalAt+vec3(0.,.5,.25));
@@ -1264,7 +1282,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         vec3 a=texture2D(foamTile,flow*.47).rgb, b=texture2D(foamTile,flow*1.31+.4).rgb, d=texture2D(foamTile,flow.yx*3.7).rgb;
         float near=1.-smoothstep(12.,60.,r);
         // Let the thin margins tear into the lace beneath.
-        vec3 jet=texture2D(foamTile,flow*vec2(.62,.17)+.2).rgb;
+        vec3 jet=texture2D(foamTile,mat2(.94,.34,-.34,.94)*flow*vec2(.52,.31)+.2).rgb;
         float tattered=mix(1.25,.70,smoothstep(.12,.45,fore));
         float alpha=smoothstep(.16,.40,body+min(1.,3.*body)*(tattered*(.5*a.r+.5*jet.r-.5)+.30*near*(b.b-.55)));
 #ifdef SMOOTH_EDGE
@@ -1293,7 +1311,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         float gap=(1.-smoothstep(.10,.42,.45*jet.r+.35*a.r+.20*b.r))*(.60+.40*near)*(1.-.3*open);
         vec3 c=frothColour(n,place,open)*(.92+.14*mix(.5,d.g,near));
         // Packed drops: bright clots against the shade between them.
-        float clot=smoothstep(.44,.66,.45*b.b+.55*texture2D(foamTile,flow*vec2(2.7,1.5)+.6).b);
+        float clot=smoothstep(.44,.66,.45*b.b+.55*texture2D(foamTile,mat2(.77,.64,-.64,.77)*flow*vec2(2.3,1.9)+.6).b);
         c*=mix(vec3(.58,.68,.73),vec3(1.07),mix(.75,clot,1.-smoothstep(40.,140.,r)));
         c=mix(c,vec3(.08,.23,.24)*(.65*sceneTint[6]+.45*sceneTint[5]*directSun),.85*gap);
         gl_FragColor=vec4(air(c,place,1.),alpha);
@@ -1331,7 +1349,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         float strength,H;
         vec3 p=onRoller(x,line,down,strength,H);
         if(strength<.1) return;
-        float size=min(1.5,H)*(.07+.15*h.z*h.z)*strength*smoothstep(0.,.1,u);
+        float size=min(1.5,H)*(.03+.075*h.z*h.z)*strength*smoothstep(0.,.1,u);
         float rise=ahead ? .16 : .16+.62*h.x*h.x*h.x;
         p.y+=min(1.6,H)*strength*(rise*(4.*u*(1.-u))+.10);
         p.x+=.5*(h.x-.5)*u;
@@ -1405,10 +1423,10 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         p.x+=.5*(h.x-.5)*u;
         p.xz+=.10*windVelocity*u*heap;
         vec4 eye=viewMatrix*vec4(p,1.);
-        float size=tall*(.07+.17*h.x*h.x*h.x+.07*u+.11*heap);
+        float size=tall*(.07+.17*h.x*h.x*h.x+.07*u+.11*heap+.05*fresh);
         float across=pixelHeight*projectionMatrix[1][1]*size/max(.2,-eye.z);
         if(eye.z>-1.2 || across<1.) return;
-        opacity=strength*smoothstep(0.,.18,u)*(1.-smoothstep(.62,1.,u))*mix(.42,.72,smoothstep(.02,.26,heap))*(1.-.72*smoothstep(.20,.62,heap))*(1.-.5*smoothstep(.45,1.1,heap))*mix(1.,.35+.65*fresh,smoothstep(.05,.3,heap));
+        opacity=strength*smoothstep(0.,.18,u)*(1.-smoothstep(.62,1.,u))*mix(.42,.72,smoothstep(.02,.26,heap))*(1.-.72*smoothstep(.20,.62,heap))*(1.-.5*smoothstep(.45,1.1,heap))*mix(1.,.35+.65*fresh,smoothstep(.05,.3,heap))*(1.+.45*fresh);
         thin=smoothstep(.10,.62,heap);
         open=.38+.62*fract(h.x*7.3+h.z);
         cut=h.xy*7.+vec2(0.,.06*turn);
@@ -1525,7 +1543,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       p+=age*vec3(v.x,up-3.6*age,v.z);
       cut=g.xy*7.;
       float u=age/span, fade=smoothstep(0.,.08,u)*(1.-smoothstep(.5,1.,u));
-      if(veil>.5) emit(p,vec3(0.),(.45+.8*u)*min(2.2,H),.075*live*fade);
+      if(veil>.5) emit(p,vec3(0.),(.35+.6*u)*min(2.2,H),.035*live*fade*smoothstep(-2.2,-.3,since));
       else emit(p,vec3(v.x,up-7.2*age,v.z),.011+.045*g.y*g.y*g.y,.90*live*fade);
     }`);
   // A planing board throws a fan off each rail. Reads the wakes only.
@@ -1582,10 +1600,10 @@ function finish(T,renderer) {
   const glare=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},past:{value:null},keep:{value:0}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare;uniform vec2 texel;uniform float grade,vivid;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past;uniform vec2 texel;uniform float grade,vivid,keep;varying vec2 at;'+fragmentShader});
   const bright=pass(`
     vec3 over(vec2 p){vec3 c=min(texture2D(frame,p).rgb,vec3(3.));return max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b)));}
     void main(){gl_FragColor=vec4(.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.))),1.);}`);
@@ -1602,33 +1620,48 @@ function finish(T,renderer) {
       vec3 rich=max(mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,vivid),0.);
       rich=clamp(mix(rich,rich*rich*(3.-2.*rich),.30)*1.05,0.,1.);
       c=mix(c,rich,grade);
+      // A shutter that stays open a little longer than one frame. Crisp foam
+      // that jumps several pixels between frames otherwise reads as judder.
+      if(keep>0.) c=mix(c,texture2D(past,at).rgb,keep);
       gl_FragColor=vec4(c+(hash(gl_FragCoord.xy)-.5)/255.,1.);
     }`);
+  const show=pass('void main(){gl_FragColor=vec4(texture2D(past,at).rgb,1.);}');
+  // The last picture and the one being made, swapped every frame.
+  let films=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{depthBuffer:false})), exposed=false;
   const size=new T.Vector2();
   // Some drivers list the format and then refuse the buffer.
   renderer.setRenderTarget(frame);
   const usable=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
   renderer.setRenderTarget(null);
-  const dispose=()=>{ frame.dispose(); glare.dispose(); quad.geometry.dispose(); bright.dispose(); develop.dispose(); };
+  const dispose=()=>{ for (const f of films) f.dispose(); show.dispose(); frame.dispose(); glare.dispose(); quad.geometry.dispose(); bright.dispose(); develop.dispose(); };
   if (!usable) { dispose(); return null; }
   return {
-    passes:[bright,develop].map(m=>new T.Mesh(quad.geometry,m)),
+    passes:[bright,develop,show].map(m=>new T.Mesh(quad.geometry,m)),
     dispose,
     begin() {
       renderer.getDrawingBufferSize(size);
       if (frame.width!==size.x || frame.height!==size.y) {
         frame.setSize(size.x,size.y);
         glare.setSize(Math.max(1,size.x>>2),Math.max(1,size.y>>2));
+        for (const f of films) f.setSize(size.x,size.y);
+        exposed=false;
         bright.uniforms.texel.value.set(1/size.x,1/size.y);
       }
       renderer.setRenderTarget(frame);
     },
-    end(grade,low) {
+    // keep is the share of the last picture, 0 for a sharp single one.
+    end(grade,low,keep) {
       develop.uniforms.grade.value=grade;
       develop.uniforms.vivid.value=1.22-.17*low;
       const draw=(material,target)=>{ quad.material=material; renderer.setRenderTarget(target); renderer.render(quad,eye); };
       draw(bright,glare);
-      draw(develop,null);
+      develop.uniforms.past.value=films[0].texture;
+      develop.uniforms.keep.value=exposed ? keep : 0;
+      draw(develop,films[1]);
+      show.uniforms.past.value=films[1].texture;
+      draw(show,null);
+      films.reverse();
+      exposed=true;
     }
   };
 }
@@ -7285,25 +7318,37 @@ function oceanScene(T, canvas, opened=()=>{}) {
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0, previous = 0, dirty = true, blending = false, preview=false, handover = 0;
   // Begin at 50 to 90 frames a second, whatever whole number of screen
-  // refreshes that takes, and grow toward native resolution. A machine
-  // that falls behind gives up pixels first, then every other frame, then
-  // mesh density, and on phones the multisampled finish.
-  const most=volume ? 6200000 : 2600000, least=560000;
-  let pixelBudget=volume ? 2800000 : 1600000, beat=10.5, slowFrames=0, fastFrames=0;
+  // refreshes that takes, and grow toward native resolution. Even motion
+  // comes first: a machine that misses refreshes gives up pixels, then mesh
+  // density, and only then every other frame. A phone finally drops the
+  // multisampled buffer.
+  const most=volume ? 4200000 : 2600000, least=560000, fair=950000;
+  let pixelBudget=volume ? 2800000 : 1600000, ceiling=most, beat=10.5;
+  const shot={time:0,eye:new T.Vector3()};
+  let seen=0, late=0, calm=0, steady=0, retries=2, patience=8, probing=false;
   function tuneResolution(dt) {
-    // Exclude the short two-pass handoff from the single-scene budget.
+    // Exclude the short two-pass handoff from the single-scene budget, and
+    // the moments after a beach has loaded while its shaders compile.
     // Camera gestures also draw continuously. Visibility changes reset previous.
-    if (!moving || flight || overview.detail.value<1 || !previous || dt>500) return;
-    const late=beat<20 ? 26 : 54, good=beat<20 ? 21.5 : 42;
-    slowFrames=dt>late ? slowFrames+1 : Math.max(0,slowFrames-1);
-    // A single late tick should delay recovery without restarting it.
-    fastFrames=dt<=good ? fastFrames+1 : Math.max(0,fastFrames-10);
-    if (slowFrames>=12) {
-      slowFrames=fastFrames=0;
-      if (pixelBudget>1400000) pixelBudget=Math.max(1400000,pixelBudget*.75);
+    if (!moving || flight || overview.detail.value<1 || !previous || dt>500 || previous<calm) { seen=late=0; return; }
+    // Count missed refreshes. Alternating long and short frames judder just
+    // as much as a run of long ones.
+    seen++;
+    if (dt>(beat<20 ? 21.5 : 42)) late++;
+    if (late<8 && seen<60) return;
+    const share=late/seen;
+    seen=late=0;
+    if (share>.05) {
+      steady=0;
+      // A larger size failed. Wait twice as long before the next attempt.
+      if (probing) { patience*=2; probing=false; }
+      if (pixelBudget>fair) {
+        // Remember what was too much, so the size does not swing back.
+        ceiling=Math.max(fair,pixelBudget*.86);
+        pixelBudget=Math.max(fair,pixelBudget*.74);
+      } else if (seaGrid.dense) seaGrid.lighten();
       else if (beat<20) beat=32;
-      else if (seaGrid.dense) seaGrid.lighten();
-      else if (pixelBudget>least) pixelBudget=Math.max(least,pixelBudget*.75);
+      else if (pixelBudget>least) pixelBudget=ceiling=Math.max(least,pixelBudget*.75);
       else if (film && !volume) {
         film.dispose();
         film=null;
@@ -7316,9 +7361,13 @@ function oceanScene(T, canvas, opened=()=>{}) {
           o.material.needsUpdate=true;
         });
       }
-    } else if (fastFrames>=60) {
-      fastFrames=0;
-      pixelBudget=Math.min(most,pixelBudget*1.2);
+    } else if (share<.02) {
+      steady++;
+      if (steady%patience===0 && ceiling<most) { ceiling=Math.min(most,ceiling*1.35); probing=true; }
+      if (beat>20 && retries) {
+        // The machine may only have been busy. Try full motion again.
+        if (steady>=8) { retries--; steady=0; beat=10.5; }
+      } else pixelBudget=Math.min(ceiling,pixelBudget*1.2);
     }
   }
   function floorAt(x,z) {
@@ -7539,7 +7588,12 @@ function oceanScene(T, canvas, opened=()=>{}) {
         overview.detail.value=near;
         overview.opacityScale.value=1;
       } else renderer.render(scene,camera);
-      film?.end(near*(1-overhead),uniforms.sceneTint.value[7].y);
+      // Blend only while the sea runs and the camera keeps still.
+      const ticked=uniforms.clock.value-shot.time, swung=shot.eye.distanceTo(camera.position);
+      const keep=moving && !flight && ticked>0 && ticked<.06 ? .45*Math.exp(-ticked/.036)*Math.exp(-swung*9) : 0;
+      shot.time=uniforms.clock.value;
+      shot.eye.copy(camera.position);
+      film?.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep);
       if (veil.left>0) {
         veil.mesh.material.uniforms.strength.value=smoothstep(veil.left/veil.length,0,1);
         renderer.autoClear=false;
@@ -7803,6 +7857,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
     const from=(h[3]??0)*Math.PI/180-sceneBearing;
     const metres=h[3]==null ? 0 : (h[1]??0)/3.6;
     uniforms.windVelocity.value.set(-Math.sin(from)*metres,Math.cos(from)*metres);
+    shot.time=-Infinity; // Never blend two different scenes.
     if (before && !regional) glideLight(before,length);
     if (regional) {
       if (changed && !manual) resetCamera();
@@ -7816,6 +7871,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
       const next=coming?.spot===spot ? coming : {spot,job:build(spot)};
       coming=null;
       if (!next.land) { Object.assign(next,complete(next.job)); link(next.land); }
+      calm=performance.now()+1800;
       if (coast) {
         reflected.remove(coast);
         coast.traverse(o=>{o.geometry.dispose();o.material.dispose()});
