@@ -62,4 +62,14 @@ const lineup=offset=>placeLineup(spot,offset,0,[],0,.78,10,null,.2,1);
 assert.equal(lineup(-10).limit,0);
 assert.equal(lineup(-10).bases.length,1);
 assert.ok(lineup(2).limit>1.7);
+// An aggregate camera band can spread the group without adding surfers.
+survey.waiting={test:{hours:[11,12],north_limit_m:120,groups:[
+  {east_m:100,north_m:60,spread_m:[15,12],face_m:[.7,2],tide_m:[-.5,.5],share:null}
+]}};
+const seats=hour=>placeLineup(spot,10,0,[],0,1,10,[12,10,12],.2,1,hour).bases;
+const local=seats(10), spread=seats(11);
+assert.equal(spread.length,local.length);
+assert.deepEqual(spread.slice(0,5),local.slice(0,5));
+assert.ok(spread.some(b=>b.x>70));
+assert.deepEqual(seats(13),local);
 console.log('Ocean checks passed');

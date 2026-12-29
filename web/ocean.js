@@ -997,7 +997,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun}) {
 
 const maxWaiting=17;
 // The estimate covers the whole beach. Sample a group around this peak.
-function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion) {
+function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,hour) {
   const bases=[];
   const angle=spot.facing*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
   const rocks=survey.rocks[spot.id].map(({xy:[e,n],outline})=>
@@ -1050,6 +1050,33 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion) {
   const near=spot.id==='arrifana' ? [[-16,35],[-9,38],[-24,41],[-32,34]] : [[-4,39],[4,37],[2,46],[-6,47]];
   // Keep a returning paddler clear of the rider's left shoulder.
   if (riding && bases.length<count && count>1 && spot.id!=='tonel') add(9,29,1);
+  // Stills cover only these hours, faces and tides. Reserve the first
+  // five places for the illustrated peak, including competing riders.
+  const waiting=survey.waiting?.[spot.id];
+  if (count>5 && waiting && hour>=waiting.hours[0] && hour<=waiting.hours[1]) {
+    for (const [x,d] of near) {
+      if (bases.length>=5) break;
+      add(x,d);
+    }
+    const bands=waiting.groups.filter(({face_m:[lo,hi],tide_m:[min,max]})=>
+      face>=lo && face<=hi && tide>=min && tide<=max);
+    const weight=bands.reduce((sum,b)=>sum+(b.share??1),0);
+    const reach=5+Math.min(.72/k,1.4*excursion);
+    for (let j=0;j<96 && bands.length && bases.length<count;j++) {
+      // Stable spread across the measured sections, no inferred Amado shares.
+      let t=((.5+.618034*j)%1)*weight;
+      const {east_m:e,north_m:n,spread_m:[sx,sy]}=bands.find(b=>(t-=b.share??1)<=0);
+      const a=j*1.684, radius=1.8*Math.sqrt((.5+.414214*j)%1);
+      const east=e+radius*sx*Math.cos(a), north=n+radius*sy*Math.sin(a);
+      const x=c*east-s*north, q=s*east+c*north;
+      const d=29+q-offset-bendAt(arc,width,x);
+      if (d<29 || Math.abs(x)>395 || north>waiting.north_limit_m) continue;
+      if (rocks.some(([u,v,r])=>Math.hypot(east-u,north-v)<r+reach)) continue;
+      if ([-reach,reach].some(dx=>[-reach,reach].some(dz=>
+          tide-groundAt(spot,east+dx,north+dz)<.65))) continue;
+      add(x,d);
+    }
+  }
   for (const [x,d] of [...near,[12,45],[19,37],[-19,48],[-26,39],[27,44],[-33,42],[34,47],[-5,54],[4,53],[15,54],[-17,55],[-39,37],[-13,45],[23,51],[-30,52],[30,34],[-42,44],[40,41],[12,62]]) {
     if (bases.length>=count) break;
     add(x,d);
@@ -2348,7 +2375,7 @@ function oceanScene(T, canvas) {
     const rhythm = day().rhythm?.[spot.id]?.[S.hour];
     const k = uniforms.k.value, kh = k*Math.max(.2,h[0]/.78);
     uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
-    lineup=placeLineup(spot,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value);
+    lineup=placeLineup(spot,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value,D.hours[S.hour]);
     uniforms.groupSpeed.value = .5*uniforms.omega.value/k*(1+2*kh/Math.sinh(2*kh));
     uniforms.interval.value = Math.max(4*period,(rhythm?.[0] ?? 0)*60);
     uniforms.between.value = rhythm?.[4]!=null && h[0]>0 ? Math.min(1,rhythm[4]/h[0]) : .78;
