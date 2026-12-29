@@ -808,7 +808,7 @@ focusPick(); drawSpot(); drawDiary(); drawFoot(); ro.observe($('tide'));
 // Let the overview draw while the larger beach surveys are still arriving.
 document.addEventListener('DOMContentLoaded',()=>{
   Object.assign(survey,JSON.parse($('survey').textContent));
-  if (!S.overview) drawSpot();
+  drawSpot();
 },{once:true});
 loadSea();
 }

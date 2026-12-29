@@ -1103,7 +1103,7 @@ function makeRider(T,scene,sea) {
 
 // Regional scale uses kilometres. The centre is 37.15 N, 8.76 W.
 // The underlying coordinates match engine/basemap.py and the raster bounds.
-function coastView(T, scene, camera, redraw, choose) {
+function coastView(T, scene, camera, redraw, choose, grain) {
   const layer = $('markers'), point = new T.Vector3();
   const kx = 111.32*Math.cos(37.1*Math.PI/180), ky = 110.96;
   const width = .84*kx, height = .67*ky;
@@ -1146,28 +1146,80 @@ function coastView(T, scene, camera, redraw, choose) {
     redraw();
   });
   const region = new T.Group(), centre = new T.Vector2();
-  const detail = {value:0};
+  // Resample nearby 20 m surveys into a moving 5.12 km terrain window.
+  // The survey fade is tied to the view, independent of the kilometre snap.
+  const tileSize=257, step=survey.cell_m, channels=4;
+  const tile=new T.DataTexture(new Uint8Array(tileSize*tileSize*channels),tileSize,tileSize,T.RGBAFormat);
+  tile.magFilter=tile.minFilter=T.LinearFilter;
+  tile.needsUpdate=true;
+  const middle=new T.Vector2(), tileMid=new T.Vector2(1e6,1e6), morph={value:0};
+  const origin=new T.Vector2(((-9.002-8.162)/2+8.76)*kx,(37.15-(36.94+37.61)/2)*ky);
+  function update(view) {
+    seaLevel.value=day().sea[S.hour] ?? 0;
+    middle.set(view.x/1000-origin.x,view.z/1000-origin.y);
+    morph.value=1-T.MathUtils.smoothstep(view.r,6000,14000);
+    if (!morph.value || !survey.beaches) return;
+    const X=Math.round(view.x/1000)*1000,Z=Math.round(view.z/1000)*1000;
+    if (tileMid.x===X && tileMid.y===Z) return;
+    tileMid.set(X,Z);
+    const bytes=tile.image.data, mid=(tileSize-1)/2, margin=(survey.n-3)/2;
+    bytes.fill(0);
+    for (const m of markers) {
+      const cx=mid+(m.x-X)/step, cz=mid+(m.z-Z)/step;
+      for (let j=Math.max(0,Math.ceil(cz-margin));j<tileSize && j<=cz+margin;j++) {
+        for (let i=Math.max(0,Math.ceil(cx-margin));i<tileSize && i<=cx+margin;i++) {
+          const dx=(i-cx)*step, dz=(j-cz)*step, k=channels*(i+tileSize*j);
+          const weight=Math.round(255*(1-T.MathUtils.smoothstep(Math.max(Math.abs(dx),Math.abs(dz)),435,775)));
+          if (weight<=bytes[k+2]) continue;
+          const h=Math.round(10*groundAt(m.spot,dx,-dz))+2048;
+          bytes[k]=h>>8;
+          bytes[k+1]=h&255;
+          bytes[k+2]=weight;
+        }
+      }
+    }
+    tile.needsUpdate=true;
+  }
+  const patch=`
+    uniform vec2 middle,tileMid,halfSpan,origin;
+    uniform float morph,seaLevel;
+    uniform sampler2D tile;
+    vec2 sampleBed(vec2 p) {
+      vec2 q=((p+origin)*1000.-tileMid)/${(tileSize*step).toFixed(1)};
+      vec3 b=texture2D(tile,.5+q).rgb;
+      vec2 edge=abs(p-middle);
+      float w=b.b*(1.-smoothstep(1.4,2.,max(edge.x,edge.y)));
+      return vec2((dot(b.rg,vec2(256.,1.))*255.-2048.)*.1-seaLevel,w*morph);
+    }
+  `;
+  const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ imagery, heights:{value:heights}, centre:{value:centre}, detail },
-    vertexShader:`uniform sampler2D heights;
+    uniforms:{ imagery, heights:{value:heights}, centre:{value:centre}, detail,
+      opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
+      origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
+    vertexShader:patch+`uniform sampler2D heights;
       uniform float detail;
       uniform vec2 centre;
       varying vec3 world;
       varying vec2 st;
       void main(){
-        st=uv;
         vec3 p=position;
+        // Move vertices toward the focus while preserving geographic UVs.
+        vec2 a=p.xz/halfSpan;
+        p.xz=mix(p.xz,middle+a*(2.8+max(vec2(0.),halfSpan-sign(a)*middle-2.8)*a*a),morph);
+        st=.5+vec2(1.,-1.)*p.xz/(2.*halfSpan);
+        vec2 bath=sampleBed(p.xz);
         vec2 d=abs(p.xz-centre);
         float edge=max(d.x,d.y);
-        p.y=texture2D(heights,uv).r*mix(3.06,1.02,detail);
+        p.y=mix(texture2D(heights,st).r*1.02,max(0.,bath.x*.001),bath.y)*mix(3.,1.,max(morph,detail));
         // Place the regional sea below the animated troughs. Keep the
         // measured upland elevations outside the local survey.
         p.y-=smoothstep(.6,1.,detail)*(.008*(1.-smoothstep(.0,.012,p.y))+.18*(1.-smoothstep(.52,.81,edge)));
         world=(modelMatrix*vec4(p,1.)).xyz;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
       }`,
-    fragmentShader:atmosphere+`uniform sampler2D imagery, heights;
-      uniform float detail;
+    fragmentShader:patch+atmosphere+`uniform sampler2D imagery, heights, grain;
+      uniform float detail,opacityScale;
       varying vec3 world;
       varying vec2 st;
       void main(){
@@ -1179,13 +1231,33 @@ function coastView(T, scene, camera, redraw, choose) {
         c=mix(c,c*.52+water,smoothstep(.04,.2,c.b-c.r+.09));
         float edge=min(min(st.x,1.-st.x),min(st.y,1.-st.y));
         c=mix(water,c,smoothstep(0.,.042,edge));
+        if (morph>0.) {
+          vec2 xy=(st-.5)*vec2(2.,-2.)*halfSpan;
+          vec2 b=sampleBed(xy);
+          if (b.y>0.) {
+            vec2 grainXY=texture2D(grain,xy*1.75).rg-.5;
+            float fleck=grainXY.x*.45+grainXY.y*.3+.25*(texture2D(grain,xy*.43).b-.5);
+            float y=b.x+fleck*.42;
+            float east=sampleBed(xy+vec2(.02,0.)).x-b.x;
+            float south=sampleBed(xy+vec2(0.,.02)).x-b.x;
+            float grade=length(vec2(east,south))*.05;
+            vec3 sea=mix(vec3(.035,.19,.255),vec3(.14,.54,.54),exp(min(0.,y)*.33));
+            sea=mix(sea,vec3(.82,.92,.88),(.57+fleck)*(1.-smoothstep(.03,.68,abs(y+.31))));
+            sea+=fleck*.087;
+            vec3 rock=mix(vec3(.52,.42,.31),c,.46);
+            vec3 sand=vec3(.89,.79,.61)*(.85+smoothstep(0.,2.,y)*.19);
+            vec3 land=mix(sand,mix(c,rock,smoothstep(.08,.28,grade)),max(smoothstep(.10,.28,grade),smoothstep(2.2,8.,y)));
+            land*=1.+.42*fleck+.39*clamp(east*.05,-.9,.9);
+            c=mix(c,mix(sea,land,smoothstep(-.08,.08,y)),b.y);
+          }
+        }
         float localMask=1.-smoothstep(430.,700.,length(world.xz));
         float opacity=1.-detail*localMask;
         if(opacity<.001) discard;
-        gl_FragColor=vec4(air(c,world,detail),opacity);
+        gl_FragColor=vec4(air(c,world,detail),opacity*opacityScale);
       }`
   }));
-  terrain.position.set(((-9.002-8.162)/2+8.76)*kx,0,(37.15-(36.94+37.61)/2)*ky);
+  terrain.position.set(origin.x,0,origin.y);
   region.add(terrain);
   // Blend the satellite surface into the detailed mesh during descent.
   terrain.renderOrder = 2;
@@ -1208,7 +1280,7 @@ function coastView(T, scene, camera, redraw, choose) {
     return v.set(x,0,z).applyQuaternion(region.quaternion).add(region.position);
   }
   return {
-    detail,
+    detail,update,region,opacityScale,
     altitude(x,z) {
       if (!elevations) return 0;
       const w=elevations.width, h=elevations.height;
@@ -1217,7 +1289,7 @@ function coastView(T, scene, camera, redraw, choose) {
       if (a<0 || a>=w-1 || b<0 || b>=h-1) return 0;
       const i=4*(Math.floor(b)*w+Math.floor(a)), p=elevations.data;
       const sample=j=>T.MathUtils.lerp(p[j],p[j+4],a%1);
-      return T.MathUtils.lerp(sample(i),sample(i+4*w),b%1)*4*(3-2*detail.value);
+      return T.MathUtils.lerp(sample(i),sample(i+4*w),b%1)*4*(3-2*Math.max(morph.value,detail.value));
     },
     locations:markers,
     anchor(spot, offshore) {
@@ -1426,7 +1498,7 @@ function oceanScene(T, canvas) {
     renderer.setRenderTarget(null);
   }
 
-  const overview = coastView(T,scene,camera,invalidate,selectBeach);
+  const overview = coastView(T,scene,camera,invalidate,selectBeach,grain);
   const {clamp,lerp,smoothstep} = T.MathUtils;
   const wide = () => Math.max(74000,71000*canvas.clientHeight/Math.max(1,canvas.clientWidth));
   const aerial = () => ({x:0,z:0,r:wide(),yaw:0,pitch:1.30});
@@ -1483,6 +1555,14 @@ function oceanScene(T, canvas) {
     }
     return overview.altitude(x,z);
   }
+  function lens(r,local) {
+    const fov=38+26*Math.max(0,1-camera.aspect);
+    // Keep the southern headland and the lineup in the portrait frame.
+    const bay=beach?.spot.id==='arrifana' ? Math.min(80,2*Math.atan(.361/camera.aspect)*180/Math.PI) : 0;
+    // Change the field of view slowly enough that zoom remains monotonic.
+    const close=1-smoothstep(Math.log(r),Math.log(140),Math.log(1200));
+    return lerp(40,Math.max(fov,bay),local ? close : 0);
+  }
   function render(ms) {
     frame = 0;
     if (canvas.style.visibility === 'hidden' || !visible || document.hidden || !canvas.clientWidth) return;
@@ -1499,6 +1579,7 @@ function oceanScene(T, canvas) {
       if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
         renderer.setSize(w*scale,h*scale,false);
       camera.aspect = w/h;
+      overview.update(view);
       const focus=overview.project(view);
       // Keep local detail while the camera is still easing out across the
       // regional handoff, even if the marker UI has already changed.
@@ -1510,12 +1591,7 @@ function oceanScene(T, canvas) {
       sky.visible=view.pitch<.75;
       const az = view.yaw+bearing, lift=view.pitch, reach=view.r*Math.cos(lift);
       camera.near = Math.max(.16,view.r*.001);
-      const fov=38+26*Math.max(0,1-camera.aspect);
-      // Keep the southern headland and the lineup in the portrait frame.
-      const bay=beach?.spot.id==='arrifana' ? Math.min(80,2*Math.atan(.361/camera.aspect)*180/Math.PI) : 0;
-      // Change the field of view slowly enough that zoom remains monotonic.
-      const close=1-smoothstep(Math.log(view.r),Math.log(140),Math.log(1200));
-      camera.fov = lerp(40,Math.max(fov,bay),local ? close : 0);
+      camera.fov=lens(view.r,local);
       camera.updateProjectionMatrix();
       const floor=floorAt(view.x,view.z);
       const eyeX=focus.x+reach*Math.sin(az), eyeZ=focus.z+reach*Math.cos(az);
@@ -1534,7 +1610,19 @@ function oceanScene(T, canvas) {
         castShadows();
       }
       reflectCoast(focus,floor,near);
-      renderer.render(scene,camera);
+      // Crossfade the two scales without interleaving their depth buffers.
+      if (near>0 && near<1) {
+        overview.detail.value=1;
+        renderer.render(scene,camera);
+        overview.detail.value=0;
+        overview.opacityScale.value=1-near;
+        renderer.autoClear=false;
+        renderer.clearDepth();
+        renderer.render(overview.region,camera);
+        renderer.autoClear=true;
+        overview.detail.value=near;
+        overview.opacityScale.value=1;
+      } else renderer.render(scene,camera);
     }
     if ((moving && waterGroup.visible) || flight || view.r!==target) frame=requestAnimationFrame(render);
   }
@@ -1584,11 +1672,15 @@ function oceanScene(T, canvas) {
     if (clientX!=null && view.pitch>.35) {
       // Intersect the pointer ray with the plane through the focus. Move
       // the target in proportion to the zoom, keeping that point under it.
-      const rect=canvas.getBoundingClientRect(), f=Math.tan(camera.fov*Math.PI/360);
-      const u=(2*(clientX-rect.left)/rect.width-1)*f*camera.aspect;
-      const v=(1-2*(clientY-rect.top)/rect.height)*f;
+      const rect=canvas.getBoundingClientRect();
+      const u=(2*(clientX-rect.left)/rect.width-1)*camera.aspect;
+      const v=1-2*(clientY-rect.top)/rect.height;
       const sin=Math.sin(view.pitch), cos=Math.cos(view.pitch);
-      const distance=(before-target)/Math.max(.25,sin-v*cos);
+      const span=r=>{
+        const f=Math.tan(lens(r,!S.overview)*Math.PI/360);
+        return r*f/Math.max(.25,sin-v*f*cos);
+      };
+      const distance=span(before)-span(target);
       const c=Math.cos(view.yaw), s=Math.sin(view.yaw);
       view.x=clamp(view.x+distance*(u*sin*c-v*s),-23000,26000);
       view.z=clamp(view.z-distance*(u*sin*s+v*c),-21000,18000);
