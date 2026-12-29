@@ -8,7 +8,7 @@
 @property --sun{syntax:"<color>";inherits:true;initial-value:#f0a35e}
 html{transition:--warm .9s,--sun .9s}
 :root{color-scheme:light dark;
- --bg:light-dark(#f2f6f6,#0a181d);--air:20%;--shade:color-mix(in oklab,#06181f,#3a1c14 calc(var(--warm)*45%));--card:light-dark(#fff,#11242b);--raise:light-dark(#fff,#182f37);
+ --bg:light-dark(#f2f6f6,#0a181d);--air:9%;--shade:color-mix(in oklab,#06181f,#3a1c14 calc(var(--warm)*45%));--card:light-dark(#fff,#11242b);--raise:light-dark(#fff,#182f37);
  --ink:light-dark(#0b242d,#eaf3f4);--soft:light-dark(#48616b,#a9bfc7);--line:light-dark(#d9e3e5,#223a43);
  --sea:light-dark(#0b4f66,#8adbe6);--sea-ink:light-dark(#fff,#06232c);--sea-tint:light-dark(#e2eef1,#17343e);
  --top:light-dark(#0b6b4d,#46cf9b);--top-ink:light-dark(#fff,#04231a);
@@ -20,7 +20,7 @@ html{transition:--warm .9s,--sun .9s}
  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;
  --xs:14px;--m:16px;--l:20px;--h:24px;--xl:48px;
  --r:16px;--r-m:12px;--r-s:8px;--gut:16px;--pad:16px;--gap:16px;--max:1440px;--shadow:0 1px 2px #0b242d14,0 6px 20px #0b242d14}
-@media(prefers-color-scheme:dark){:root{--air:9%}}
+@media(prefers-color-scheme:dark){:root{--air:6%}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 /* Arial runs as wide as Instrument Sans: until the font is here the lines break in the same places, nothing jumps. For the same reason widths of text are in em, not ch. */
@@ -66,7 +66,7 @@ main:focus{outline:none}
 .score{position:relative;display:inline-grid;place-items:center;width:44px;height:36px;border-radius:var(--r-s);font-weight:600;font-size:var(--l);letter-spacing:-.01em;background:var(--low);color:var(--low-ink);flex:none}
 .score.big{display:inline-flex;align-items:baseline;gap:8px;width:auto;height:auto;padding:4px 12px;border-radius:var(--r-s);font-size:var(--l);line-height:24px;font-weight:700;letter-spacing:-.01em}
 .score.big small{font-size:16px;font-weight:600;letter-spacing:0}
-.score.big.look{background:var(--warn-tint);color:var(--warn)}
+.score.look{background:var(--warn-tint);color:var(--warn)}
 .score.tiny{width:34px;height:24px;border-radius:6px;font-size:var(--xs)}
 .t4{background:var(--top);color:var(--top-ink)}.t3{background:var(--good);color:var(--good-ink)}.t2{background:var(--fair);color:var(--fair-ink)}
 .early{--ring:var(--soft);box-shadow:inset 0 0 0 1.5px var(--ring);background:none;color:var(--ink)}
@@ -81,6 +81,7 @@ main:focus{outline:none}
 :is([data-view=home],[data-view=beach]) #profile .ic{color:inherit}
 #top #share,#top #profile,#top #back{padding-inline:var(--s3);border-radius:24px}
 .brand .ic,#profile .ic{color:var(--sea)}
+[data-view=log] #profile{margin-right:calc(-1*var(--s3))}
 #top>:hover{color:var(--sea)}
 :is([data-view=home],[data-view=beach]) #top{color-scheme:dark;position:absolute;inset:0 0 auto}
 main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right))}
@@ -88,22 +89,26 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #hero{position:relative;isolation:isolate;color-scheme:dark;color:#fff;height:clamp(560px,82svh,820px);background:#0d3a47}
 #wave,#hero::before,#hero::after{position:absolute;inset:0;z-index:-1}#wave{z-index:-2}
 /* Until the 3D view is here: sky and sea, the horizon where the camera has it. */
-#wave{isolation:isolate;background:linear-gradient(#6fa9d6,color-mix(in oklab,#cfe3ee,var(--sun) calc(var(--warm)*80%)) var(--line),#1f6f80 calc(var(--line) + .2%),#0f4c5c 66%,#0a3441)}
+#wave{isolation:isolate;background:linear-gradient(#6fa9d6,color-mix(in oklab,#cfe3ee,var(--sun) calc(var(--warm)*80%)) var(--horizon),#1f6f80 calc(var(--horizon) + .2%),#0f4c5c 66%,#0a3441)}
 /* Clear air: the picture of the 3D view with more depth and colour. */
-#ocean{filter:contrast(calc(1.14 + .06*var(--warm))) saturate(calc(1.35 + .1*var(--warm))) brightness(1.04)}
+#scene:not([data-map]) #ocean{filter:contrast(calc(1.14 + .06*var(--warm))) saturate(calc(1.35 + .1*var(--warm))) brightness(1.04)}
 /* The low sun (only then: --warm). First the colours of the hour: night blue, rose, amber at the horizon, and the same light on the water. */
-#wave::before{content:"";position:absolute;inset:0;z-index:1;mix-blend-mode:color;opacity:calc(var(--warm)*.78);background:linear-gradient(var(--night),color-mix(in oklab,var(--night),var(--dusk) 45%) calc(var(--line)*.6),var(--dusk) calc(var(--line)*.86),var(--sun) var(--line),color-mix(in oklab,var(--sun),var(--water) 55%) calc(var(--line) + 3%),var(--water) calc(var(--line) + 13%),color-mix(in oklab,var(--water),#0d3a5c 45%))}
+#wave::before,#hue{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:color;opacity:calc(var(--warm)*.78);background:linear-gradient(var(--night),color-mix(in oklab,var(--night),var(--dusk) 45%) calc(var(--horizon)*.6),var(--dusk) calc(var(--horizon)*.86),var(--sun) var(--horizon),color-mix(in oklab,var(--sun),var(--water) 55%) calc(var(--horizon) + 3%),var(--water) calc(var(--horizon) + 13%),color-mix(in oklab,var(--water),#0d3a5c 45%))}
 /* Then the light itself, at the side where the sun stands: glow, sun, and its path towards you on the water. */
-#wave::after{content:"";position:absolute;inset:0;z-index:2;mix-blend-mode:screen;opacity:var(--warm);background:
- radial-gradient(38% 9% at var(--sunx) var(--line),rgb(from #fff0d0 r g b/calc(var(--near)*.95)),rgb(from var(--sun) r g b/calc(var(--near)*.75)) 45%,transparent),
- radial-gradient(130% 30% at var(--sunx) var(--line),rgb(from var(--sun) r g b/calc(var(--near)*.6)),rgb(from var(--dusk) r g b/.32) 50%,transparent),
- radial-gradient(16% 46% at var(--sunx) var(--line),rgb(from var(--sun) r g b/calc(var(--near)*.5)),transparent),
- linear-gradient(transparent calc(var(--line) - 24%),rgb(from var(--dusk) r g b/.42) calc(var(--line) - 9%),rgb(from var(--sun) r g b/.8) var(--line),rgb(from var(--sun) r g b/.42) calc(var(--line) + .3%),rgb(from var(--dusk) r g b/.16) calc(var(--line) + 9%),transparent calc(var(--line) + 24%))}
-@property --line{syntax:"<percentage>";inherits:true;initial-value:40%}
+#wave::after,#light{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:var(--warm);background:
+ radial-gradient(38% 9% at var(--sunx) var(--horizon),rgb(from #fff0d0 r g b/calc(var(--near)*.95)),rgb(from var(--sun) r g b/calc(var(--near)*.75)) 45%,transparent),
+ radial-gradient(130% 30% at var(--sunx) var(--horizon),rgb(from var(--sun) r g b/calc(var(--near)*.6)),rgb(from var(--dusk) r g b/.32) 50%,transparent),
+ radial-gradient(16% 46% at var(--sunx) var(--horizon),rgb(from var(--sun) r g b/calc(var(--near)*.5)),transparent),
+ linear-gradient(transparent calc(var(--horizon) - 24%),rgb(from var(--dusk) r g b/.42) calc(var(--horizon) - 9%),rgb(from var(--sun) r g b/.8) var(--horizon),rgb(from var(--sun) r g b/.42) calc(var(--horizon) + .3%),rgb(from var(--dusk) r g b/.16) calc(var(--horizon) + 9%),transparent calc(var(--horizon) + 24%))}
+/* In fullscreen the same two lie on the picture, under everything else. */
+:is(#hue,#light){z-index:-1}#scene:is(:not(.full),[data-map]) :is(#hue,#light){display:none}
+@property --horizon{syntax:"<percentage>";inherits:true;initial-value:40%}
+@property --sunx{syntax:"<percentage>";inherits:true;initial-value:70%}
+:is(#hero,#scene){transition:--horizon .5s,--sunx .5s}
 /* A filter in front of the sky, as on a camera: it deepens the blue, so white words read on any cloud. When the sun is low it is night blue above
-   and lets the warm light at the horizon through. --line is where the camera has the horizon. */
-#hero{--line:40%;--frame:116%;transition:--line .5s;--deep:color-mix(in oklab,var(--sky),var(--night) calc(var(--warm)*80%))}
-#hero::before{content:"";pointer-events:none;bottom:auto;height:var(--line);mix-blend-mode:multiply;background:linear-gradient(var(--deep) var(--words,54%),color-mix(in oklab,var(--deep),#fff 40%) calc(var(--words,54%) + 18%),#fff 92%)}
+   and lets the warm light at the horizon through. --horizon is where the camera has the horizon. */
+#hero{--frame:116%;--deep:color-mix(in oklab,var(--sky),var(--night) calc(var(--warm)*80%))}
+#hero::before{content:"";pointer-events:none;bottom:auto;height:var(--horizon);mix-blend-mode:multiply;background:linear-gradient(var(--deep) var(--words,54%),color-mix(in oklab,var(--deep),#fff 40%) calc(var(--words,54%) + 18%),#fff 92%)}
 #hero::after{content:"";pointer-events:none;background:linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.42))}
 .over{height:100%;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}
@@ -128,10 +133,12 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(.glass,#controls button,#tools button,#closeScene){--glass:#06181fe6}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:is(.glass,#controls button,#tools button,#closeScene){--glass:#06181f;-webkit-backdrop-filter:none;backdrop-filter:none}}
 #days ol{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;scroll-padding-inline:4px;border-radius:var(--r)}
-#days li{flex:1 0 74px}
-#days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px 0;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
+#days li{flex:1 0 auto;min-width:72px}
+#days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px 10px;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
+@media(max-width:1023px){#days ol{padding-right:24px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}}
 #days button:hover{background:#ffffff1f}
 #days [aria-current]{--low:#dde6e8;--low-ink:#40565f;background:#fff;color:#0b242d;font-weight:600;color-scheme:light}
+#days [aria-current] .score:not(.early){color-scheme:dark}
 :is(#card,#board){border-radius:24px;padding:var(--s2);--low:#ffffff29;--low-ink:#fff}
 #days ol{position:relative;border-radius:var(--r)}
 #board{padding-top:var(--s3)}
@@ -147,7 +154,7 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 .stats dt{font-size:14px;line-height:20px;color:#d5e3e7}.stats dd{margin:0;font-size:16px;line-height:24px;font-weight:600;white-space:nowrap}.stats .u{color:inherit}
 .slide{position:relative;height:48px;min-width:0}
 .slide .strip{position:absolute;inset:12px 8px auto;margin:0;gap:4px}.slide .strip i{height:8px;border-radius:4px}
-.slide .hrs{position:absolute;inset:28px 8px auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;text-align:center;font-size:12px;line-height:16px}
+.slide .hrs{position:absolute;inset:28px 8px auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;text-align:center;font-size:var(--xs);line-height:16px}
 .slide .hrs i{font-style:normal}.slide .hrs .on{font-weight:700}
 /* The knob stands exactly over the middle of its hour. */
 .slide input{--t:24px;--w:calc((100% - 16px)/var(--n));position:absolute;left:calc(8px + var(--w)/2 - var(--t)/2);width:calc(100% - 16px - var(--w) + var(--t));top:-6px;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize;touch-action:pan-y;border-radius:12px}
@@ -239,6 +246,8 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 /* One beach: on a phone two lines, name and size over time and crowd. On a computer one line of a table.
    No box: score, heading and page share the left edge, sizes and button the right one. Under the finger a row runs out to the edge of the screen. */
 .rows li+li{border-top:1px solid var(--line)}
+/* Good waves, but the current is dangerous: these stand together under one line. */
+.sub{display:flex;align-items:end;min-height:48px;padding-bottom:var(--s2)}.sub+li{border-top:0!important}
 .row{--out:var(--gut);display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 var(--s3);align-items:center;margin-inline:calc(-1*var(--out));padding:12px var(--out);min-height:72px;color:inherit;text-decoration:none;line-height:24px}
 .row:is(:hover,:active):not(.heads){background:var(--sea-tint)}
 .row>.score{grid-row:1/span 2}
@@ -277,10 +286,11 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .panel{background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px var(--line);padding:var(--pad)}
 .panel+.panel,.board+.panel{margin-top:var(--gap)}
 .panel>h2{margin-bottom:8px}
-/* Only the day and the pictures are cards. The rest stands on the page, its words on the same edge as the words in the cards. */
-.bare{padding-inline:var(--pad);margin-top:var(--s5)}
-/* The hours and what they mean are one card with a line in between. */
-#hoursPanel{border-radius:var(--r) var(--r) 0 0;margin-bottom:calc(-1*var(--gap))!important}
+/* Only the day and the pictures are cards. The rest stands on the page, on the same edge as the cards. */
+.bare{margin-top:var(--s5)}
+/* The facts of the hour and the whole day are one card with a line in between. */
+#hoursPanel{padding-bottom:0}#hoursPanel>.fold{border-top:1px solid var(--line);margin-top:var(--s2)}
+#factsPanel:has(+#hoursPanel){border-radius:0}#factsPanel+#hoursPanel{margin-top:calc(-1*var(--gap) + 1px);border-radius:0 0 var(--r) var(--r)}
 .panel>h2+.soft{margin:-4px 0 12px}
 .board{display:grid;gap:var(--gap)}.board .panel{margin:0}
 /* Not a grid: the bar with the hour sticks along everything in it. */
@@ -292,6 +302,7 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .hours>*{grid-column:1/-1}
 .hours :is(.c,.lab,.run,.best,.nil,.tide,.tides){position:relative;z-index:1;pointer-events:none}
 .hours .lab{grid-row:calc(var(--row) - 1);padding-top:var(--s2);color:var(--soft);text-align:start}
+.hours .lab{justify-self:start;padding-right:var(--s1);background:var(--card)}
 .hours .c{grid-column:var(--c);grid-row:var(--row)}
 .hours .hh{font-weight:600;line-height:32px}
 .hours .hh.sel{background:var(--sea);color:var(--sea-ink);border-radius:var(--r-s)}
@@ -355,9 +366,7 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .fact .mark{flex:none;position:relative;width:8px;height:8px;border-radius:50%;background:light-dark(#c98a00,var(--care))}
 .fact.danger dd{color:var(--warn)}
 .fact .hint{grid-column:1/-1;font-size:var(--xs);line-height:20px;color:var(--soft)}
-/* on the line of the first heading */
-#explain{position:absolute;z-index:1;right:calc(-1*var(--s2));top:-11px;padding:0 var(--s2);font-size:var(--xs);line-height:44px;color:var(--sea)}#explain:hover{text-decoration:underline}
-#explain[aria-expanded=false]~section .explanation{display:none}
+.facts:not(.notes) .explanation{display:none}
 /* From edge to edge of the card: a band, not a box in a box. */
 .facts .stop{display:grid;grid-template-columns:24px 1fr;gap:0 var(--s3);margin:calc(-1*var(--s3)) calc(-1*var(--pad)) var(--s3);padding:var(--s3) var(--pad);background:var(--sea-tint)}
 :not(#hourbar)+#factsPanel .stop{border-radius:var(--r) var(--r) 0 0}
@@ -412,7 +421,7 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 /* Lines to open. The whole line is the button, its short answer stands at the end. */
 #more{margin-top:var(--s3)}
 .fold{border-top:1px solid var(--line)}
-.fold:first-of-type{border-top:0}#factsPanel{padding-bottom:0}#factsPanel>.fold{border-top:1px solid var(--line);margin-top:var(--s3)}
+.fold:first-of-type{border-top:0}
 .fold>summary{display:flex;align-items:center;gap:var(--s3);min-height:56px;cursor:pointer;font-weight:600;list-style:none}
 .fold>summary::-webkit-details-marker{display:none}
 .fold>summary:hover{color:var(--sea)}
@@ -428,8 +437,8 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .kv div{display:grid;grid-template-columns:auto 1fr;gap:var(--s3)}
 .kv dt{color:var(--soft)}
 .kv dd{font-weight:600;text-align:end}
-.wide{overflow-x:auto;margin-inline:calc(-1*var(--pad));padding-right:var(--pad)}
-table{border-collapse:collapse;font-size:var(--xs);line-height:20px;table-layout:fixed;width:100%;min-width:calc(160px + var(--pad) + 52px*var(--n))}
+.wide{overflow-x:auto;margin-inline:calc(-1*var(--pad))}
+table{border-collapse:collapse;font-size:var(--xs);line-height:20px;table-layout:fixed;width:100%;min-width:calc(160px + var(--pad) + 64px*var(--n))}
 th,td{padding:var(--s1);text-align:center;white-space:nowrap}
 #table{position:relative}
 tbody tr:first-child>*{border-top:1px solid var(--line);padding-top:var(--s2)}tbody tr:last-child>*{padding-bottom:var(--s2)}
@@ -493,7 +502,7 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #sceneTop>div{max-width:60%}
 #placeLabel{font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.02em;text-shadow:0 1px 8px #001822b3}
 #sceneLabel{font-size:14px;margin-top:4px;text-shadow:0 1px 4px #001822}
-#dateMenu{margin-right:56px;min-height:44px;display:flex;align-items:center;font-weight:600;text-shadow:0 1px 4px #001822}
+#dateMenu{margin-right:64px;min-height:44px;display:flex;align-items:center;font-weight:600;text-shadow:0 1px 4px #001822}
 #mapCredit{position:absolute;right:var(--edge);top:max(66px,calc(env(safe-area-inset-top) + 58px));font-size:13px;color:#fff;background:#04222c99;padding:2px 6px;border-radius:5px;text-decoration:none}
 #closeScene{position:absolute;right:var(--edge);top:max(14px,env(safe-area-inset-top));width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
 #readout{bottom:max(16px,env(safe-area-inset-bottom));max-width:calc(var(--max) - 2*var(--gut));margin-inline:auto}
@@ -514,9 +523,9 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 :is(.more,#days button,#profile,.opts label,.seg button,.keys button,.fold>summary):active{background:var(--sea-tint);transition:none}
 /* The chosen hour stays in sight above everything it changes. */
 .hours{touch-action:pan-y;user-select:none;-webkit-user-select:none}
-#hourbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:4px;margin-bottom:calc(-1*var(--gap));padding:8px var(--pad);background:var(--card);box-shadow:0 0 0 1px var(--line)}
+#hourbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:4px;margin-bottom:calc(-1*var(--gap));padding:8px var(--pad);background:var(--card);border-radius:var(--r) var(--r) 0 0;box-shadow:0 0 0 1px var(--line)}
 #hourbar p{flex:1;display:flex;align-items:center;gap:8px;margin-left:8px;padding-top:2px;font-weight:600;white-space:nowrap}
-#hourbar button{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-m);color:var(--sea)}#hourbar button:last-child{margin-right:-11px}
+#hourbar button{min-width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-m);color:var(--sea)}#explain{padding-inline:12px;font-size:var(--xs)}#explain[hidden]{display:none!important}#hourbar button:last-child{margin-right:-11px}
 #hourbar button:hover{background:var(--sea-tint)}
 #hourbar button:active{background:color-mix(in oklab,var(--sea-tint),var(--sea) 26%)}
 #hourbar button[disabled]{background:none;color:var(--soft);opacity:.5;cursor:default}
@@ -545,6 +554,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 }
 
 @media(max-width:599px){
+ #who h1{font-size:40px;line-height:48px}
  #back,#share{width:48px;padding:0!important;justify-content:center}:is(#back,#share) span{display:none}#top>#back{margin-right:0}[data-view=beach] #profile{margin-inline:auto}[data-view=beach] #share{order:1}
  .dy{display:none}                                             /* the chosen day stands right below */
  .btn{padding-inline:12px}
@@ -554,7 +564,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .board{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
  .board>div{display:flex;flex-direction:column;gap:var(--gap)}.bare{margin-top:var(--s2)}#more{margin-top:0}
  .guide{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s5)}
- .wide{margin:0;padding:0}.wide table{min-width:calc(160px + 52px*var(--n))}.wide th:first-child{width:160px;padding-left:0!important}
+ .wide{margin:0;padding:0}.wide table{min-width:calc(160px + 56px*var(--n))}.wide th:first-child{width:160px;padding-left:0!important}
  /* Four levels side by side, the same line of all of them at the same height. */
  .opts.level{grid-template-columns:repeat(4,1fr)}
  .opts.level label{--ct:16px;grid-row:span 4;grid-template:subgrid/1fr;row-gap:0}
@@ -581,15 +591,15 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .stats>div+div{padding-left:var(--s2)}
 }
 @media(min-width:1024px){
- #hero{--line:42%;--frame:152%;height:clamp(560px,76svh,880px)}
+ #hero{--frame:152%;height:clamp(560px,76svh,880px)}
  /* Behind the words the sky stays darker down to the horizon, as it does on the side away from the sun. */
  #hero::before{background:radial-gradient(46% 62% at 14% 74%,color-mix(in oklab,var(--deep),#fff 10%) 30%,transparent),linear-gradient(var(--deep) 44%,color-mix(in oklab,var(--deep),#fff 50%) 70%,#fff 94%)}
  .over{padding-top:80px;padding-bottom:var(--s4)}
  .when{font-size:var(--h)}.over .line,.lede{font-size:var(--l);line-height:28px}
  #card{padding:var(--s2)}
  /* A wide screen has room for one line: the hours, and beside them what they mean. */
- :is(#hour,#board){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s4)}
- :is(#hour,#board) .slide{margin:0}#board{padding:var(--s3) var(--s2) var(--s2)}.stats{padding-bottom:var(--s2)}.stats>div{flex:0 1 auto;padding-inline:var(--s4)}
+ :is(#hour,#board){display:grid;grid-template-columns:minmax(0,1fr) 384px;align-items:center;gap:var(--s4)}
+ :is(#hour,#board) .slide{margin:0}#board{padding:var(--s3) var(--s2) var(--s2)}.stats{padding-bottom:var(--s2)}.stats>div{padding-inline:var(--s3)}
  [data-view=home] #hour .slide{display:block}[data-view=home] #hour .on{height:20px;margin-top:-6px;border-radius:4px}[data-view=home] #hour .hrs .on{height:auto;margin:0}[data-view=home] #hour .past{opacity:.4}
  #days li{flex:1 1 auto}
  #glow{height:480px}
@@ -628,7 +638,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .row:has(.line .flag) .nm{align-self:start;margin-top:var(--s2)}
 }
 @container list (min-width:1150px){
- .rows .row:not(.not){column-gap:var(--s5)}.rest{column-gap:var(--s7)}
+ .rows .row{column-gap:var(--s5)}.rest{column-gap:var(--s7)}
  .more{padding-left:calc(44px + var(--s5))}
 }
 /* Room for the longest name and the danger on one line. */

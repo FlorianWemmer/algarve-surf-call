@@ -6176,9 +6176,11 @@ function oceanScene(T, canvas) {
       film?.end();
       // The page takes its ambient light from this picture. It has to be read before the frame is handed over.
       if (typeof castLight==='function' && !(ms-lit<900)) {
-        // Where the horizon stands in the picture, from the top: the page puts the light of a low sun there.
-        const down=Math.asin(clamp(-camera.getWorldDirection(new T.Vector3()).y,-1,1));
-        lit=ms; castLight(canvas,.5-.5*Math.tan(down)/Math.tan(camera.fov*Math.PI/360));
+        // Where the horizon stands in the picture, from the top, and how many degrees
+        // the sun stands to the right of its middle: the page puts the light of a low sun there.
+        const look=camera.getWorldDirection(new T.Vector3()), sun=uniforms.sunDir.value, half=Math.tan(camera.fov*Math.PI/360);
+        const turn=(Math.atan2(sun.x,-sun.z)-Math.atan2(look.x,-look.z))*180/Math.PI;
+        lit=ms; castLight(canvas,.5-.5*Math.tan(Math.asin(clamp(-look.y,-1,1)))/half,turn,Math.atan(half*camera.aspect)*180/Math.PI);
       }
     }
     if ((moving && (waterGroup.visible || preview)) || blending || flight || view.r!==target) frame=requestAnimationFrame(render);

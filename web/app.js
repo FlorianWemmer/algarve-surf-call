@@ -111,7 +111,7 @@ function alsoGood(id, r) {
 const score = (x, cls = '') => x == null ? `<span class="score ${cls}">–</span>` : `<span class="score t${tier(x)} ${cls}">${x.toFixed(1)}<span class="sr"> out of 10</span></span>`;
 // look: a dangerous current or an official warning. Then the word is not "Excellent", however good the waves are.
 const bigScore = (x, early = false, look = false) => x == null ? ''
-  : `<span class="score big ${look ? 'look' : 't' + tier(x)}">${x.toFixed(1)}<span class="sr"> out of 10</span> <small>${look ? 'Look first' : early ? 'Unsure' : WORD[tier(x)]}</small></span>`;
+  : `<span class="score big ${look ? 'look' : 't' + tier(x) + (early ? ' early' : '')}">${x.toFixed(1)}<span class="sr"> out of 10</span> <small>${look ? 'Look first' : early ? 'Unsure' : WORD[tier(x)]}</small></span>`;
 
 // ---------- address: #/ , #/who , #/log , #/arrifana?d=2026-12-30&h=10 ----------
 function address(view, extra = {}) {
@@ -332,7 +332,7 @@ function drawHome() {
     const f = F.row(d, r.spot, p, r) || {};
     const size = f.size && d.conf === 'low' && f.size.range ? {...f.size, text: f.size.range} : f.size;      // days ahead the size is a range
     const early = d.conf === 'low';
-    $('answer').innerHTML = `<p class="lede">${relDay(d.d, false) === 'Today' ? 'Best today' : relDay(d.d, false) === 'Tomorrow' ? 'Best tomorrow' : 'Best on ' + dayName(d.d, {weekday: 'long'})}</p>
+    $('answer').innerHTML = `<p class="lede">${relDay(d.d, false) === 'Today' ? 'Best today' : relDay(d.d, false) === 'Tomorrow' ? 'Best tomorrow' : 'Best on ' + dayName(d.d, {weekday: 'short', day: 'numeric', month: 'short'})}</p>
       <h1><a class="forecast" href="${address(r.spot)}">${esc(s.name)}${icon('chevron-right', 28)}</a></h1>
       <div class="call">${bigScore(r.score, early, v.word === 'Look first')}${whenLine(d, r.from, r.until)}</div>
       ${v.caution ? `<p class="line">${say(v.caution)}</p>` : ''}`;
@@ -375,24 +375,26 @@ function drawList() {
   const d = day(), picks = good(), rest = ranking().filter(r => !picks.includes(r)), list = picks.slice(1), early = d.conf === 'low';
   const cell = (cls, f) => `<span class="${cls}">${f ? units(say(f.text.split(',')[0])) : '<span aria-hidden="true">–</span>'}</span>`;
   const danger = text => `<span class="flag">${icon('current', 16)}${esc(text)}</span>`;
+  let told = false;
   const row = r => {
     const f = F.row(d, r.spot, profile, r), size = early && f.size.range ? {text: f.size.range} : f.size;      // days ahead the size is a range
-    return `<li><a class="row" href="${address(r.spot)}">${score(r.score, early ? 'early' : '')}
+    const risk = f.current?.tone === 'danger', head = risk && !told ? (told = true, `<li class="sub">${danger('Dangerous current')}</li>`) : '';
+    return `${head}<li><a class="row" href="${address(r.spot)}">${score(r.score, risk ? 'look' : early ? 'early' : '')}
       <span class="line"><span class="nm">${esc(spots[r.spot].name)}</span>${cell('size', size)}</span>
-      <span class="line"><span class="win">${span(r.from, r.until)}</span>${dayStrip(r)}${cell('wind', f.wind)}${cell('crowd', f.crowd)}${f.current?.tone === 'danger' ? danger(f.current.text) : ''}</span></a></li>`;      // only what is dangerous for this surfer
+      <span class="line"><span class="win">${span(r.from, r.until)}</span>${dayStrip(r)}${cell('wind', f.wind)}${cell('crowd', f.crowd)}</span></a></li>`;
   };
   const not = r => { const why = whyNot(r); return `<li><a class="row not" href="${address(r.spot)}">${score(r.from == null ? null : r.score ?? 0)}<span class="nm">${esc(spots[r.spot].name)}</span>${/^Dangerous current/.test(why) ? danger('Dangerous current') : `<span class="because">${say(why)}</span>`}</a></li>`; };
   const head = `<div class="row heads" aria-hidden="true"><span></span><span class="nm"></span><span class="size">Waves</span><span class="win">Best time</span><span class="strip">${d.light.map(h => `<i>${p2(h)}</i>`).join('')}</span><span class="wind">Wind</span><span class="crowd">Crowd</span></div>`;
   $('ranking').innerHTML = `<header><h2>${picks.length ? 'Other beaches' : 'All beaches'}</h2><button class="btn map" data-coast>${icon('map', 20)}Map</button></header>
     <div class="rows${early ? ' unsure' : ''}${d.crowd ? '' : ' far'}" style="--n:${d.light.length}">${list.length ? `${head}<ul>${list.map(row).join('')}</ul>` : ''}
-    ${rest.length && picks.length ? `<button class="more" data-rest aria-expanded="${S.rest}">${S.rest ? 'Show fewer' : `Show ${rest.length} more`} ${rest.length === 1 && !S.rest ? 'beach' : 'beaches'}${icon('chevron-down', 20)}</button>` : ''}
-    ${rest.length ? `<ul class="rest" ${S.rest || !picks.length ? '' : 'hidden'}>${rest.map(not).join('')}</ul>` : ''}</div>`;
+    ${rest.length ? `<ul class="rest" ${S.rest || !picks.length ? '' : 'hidden'}>${rest.map(not).join('')}</ul>` : ''}
+    ${rest.length && picks.length ? `<button class="more" data-rest aria-expanded="${S.rest}">${S.rest ? 'Show fewer' : `Show ${rest.length} more`} ${rest.length === 1 && !S.rest ? 'beach' : 'beaches'}${icon('chevron-down', 20)}</button>` : ''}</div>`;
 }
 $('ranking').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
   if ('coast' in b.dataset) return openScene(true);
-  if ('rest' in b.dataset) { S.rest = !S.rest; drawList(); $('ranking').querySelector('[data-rest]').focus({preventScroll: true}); }
+  if ('rest' in b.dataset) { S.rest = !S.rest; drawList(); (S.rest ? $('ranking').querySelector('.rest a') : $('ranking').querySelector('[data-rest]')).focus({preventScroll: true}); }
 };
 
 // ---------- 3. one beach ----------
@@ -406,10 +408,10 @@ function drawBeach() {
   // On a computer two columns: left the hours, what they mean and what to know before getting in, right the map, the webcam and the details to open.
   const part = {
     cam: s.cams.length ? '<section class="panel media" id="camPanel" aria-label="Webcam"></section>' : '',
-    hours: '<section class="panel" id="hoursPanel"><h2>Hourly</h2><div id="hours"></div></section>',
+    hours: '<section class="panel" id="hoursPanel"><h2>Hourly</h2><div id="hours"></div>' + fold('hours', 'Hourly data', '', '<div class="wide" id="table" tabindex="0" role="region" aria-label="All numbers by hour"></div>') + '</section>',
     // The hour stays at the top of the screen, with one step back and forward, above everything it changes.
-    bar: `<div id="hourbar"><h2 id="factsTitle"></h2><p id="factsNow" aria-live="polite"></p><button data-step="-1" aria-label="One hour earlier">${icon('chevron-left', 22)}</button><button data-step="1" aria-label="One hour later">${icon('chevron-right', 22)}</button></div>`,
-    facts: `<section class="panel" id="factsPanel" aria-labelledby="factsTitle"><button id="explain" aria-controls="facts" aria-expanded="${!!S.explain}">${S.explain ? 'Hide notes' : 'Explain'}</button><div class="facts" id="facts"></div>${fold('hours', 'Hourly data', '', '<div class="wide" id="table" tabindex="0" role="region" aria-label="All numbers by hour"></div>')}</section>`,
+    bar: `<div id="hourbar"><h2 id="factsTitle"></h2><p id="factsNow" aria-live="polite"></p><button id="explain" aria-controls="facts" aria-expanded="${!!S.explain}">${S.explain ? 'Hide notes' : 'Explain'}</button><button data-step="-1" aria-label="One hour earlier">${icon('chevron-left', 22)}</button><button data-step="1" aria-label="One hour later">${icon('chevron-right', 22)}</button></div>`,
+    facts: `<section class="panel" id="factsPanel" aria-labelledby="factsTitle"><div class="facts" id="facts"></div></section>`,
     map: `<section class="panel" id="mapPanel"><h2>${!r.ok ? 'Beach map' : profile.level === 'beginner' ? 'Where to stand' : 'Where to paddle out'}</h2><div id="beachmap"></div><ul class="keys" id="keys"></ul></section>`,
     checks: '<section class="bare" id="checksPanel"><h2>Before you surf</h2><ul class="checks" id="checks"></ul></section>', more: '<section class="bare" id="more" aria-label="More about this beach"></section>'};
   const why = v ? v.caution : r.from == null || /^Too (big|small|flat)/.test(whyNot(r)) ? '' : F.verdict(d, s.id, p, r, r.score).why;
@@ -419,12 +421,13 @@ function drawBeach() {
   $('tools').innerHTML = `<button data-set>Next set</button><button data-full aria-label="3D view in fullscreen" title="Fullscreen">${icon('expand', 20)}</button>`;
   $('hour').innerHTML = '<div class="slide"></div><dl class="stats" id="sceneNow"></dl>';
   $('beach').innerHTML = `<div id="notes">${notices(d, s)}<div id="first"></div></div>
-    ${wideScreen.matches ? `<div class="board"><div><div class="day">${part.hours}${part.bar}${part.facts}</div>${part.checks}</div><div>${part.map}${part.cam}${part.more}</div></div>`
-      : `<div class="board day">${part.hours}${part.bar}${profile.level === 'beginner' ? part.map + part.facts : part.facts + part.map}${part.cam}</div>${part.checks}${part.more}`}`;
+    ${wideScreen.matches ? `<div class="board"><div><div class="day">${part.bar}${part.facts}${part.hours}</div>${part.checks}</div><div>${part.map}${part.cam}${part.more}</div></div>`
+      : `<div class="board day">${part.bar}${part.facts}${profile.level === 'beginner' ? part.map + part.hours : part.hours + part.map}${part.cam}</div>${part.checks}${part.more}`}`;
   $('explain').onclick = () => {
     S.explain = !S.explain;
     $('explain').setAttribute('aria-expanded', S.explain);
     $('explain').textContent = S.explain ? 'Hide notes' : 'Explain';
+    $('facts').classList.toggle('notes', S.explain);
   };
   drawCam(); placeScene('still'); drawHours(); drawHour(); drawMore();
   if (v) {
@@ -441,8 +444,7 @@ function drawHour() {
   const top = open.reduce((a, i) => (fit(s.id, i) ?? -1) > (fit(s.id, a) ?? -1) ? i : a, open[0]), low = top != null && mine != null && fit(s.id, top) - mine >= .7 && F.lower(d, h, top, s.id, person);
   const best = mine == null || !f.ok || top !== h && !low ? '' : top === h ? 'Best hour' : `Best at ${p2(D.hours[top])}:00`;
   $('factsNow').innerHTML = (mine == null ? '' : score(mine, 'tiny' + (d.conf === 'low' ? ' early' : ''))) + (best ? `<span>${best}</span>` : '');
-  const explain = $('explain');      // stands on the line of the first heading
-  explain.hidden = !f.ok;
+  $('explain').hidden = !f.ok;
   const sw = d.swell[h], swell = sw?.[0] != null && {label: 'Swell at sea', value: `${metres(sw[0])}, every ${Math.round(sw[1])} s`, note: `Waves far out, from the ${F.compass(sw[2])}. More seconds, more power`};
   // What needs a second look carries a mark and a word for the screen reader, not only a colour.
   const flag = tone => tone === 'danger' ? icon('warning', 20, 'Dangerous') : tone === 'care' ? '<i class="mark"><span class="sr">Watch out</span></i>' : '';
@@ -452,7 +454,7 @@ function drawHour() {
   $('facts').innerHTML = f.ok ? (f.stop && r?.ok ? `<div class="stop ${f.stop.tone || ''}">${icon(f.stop.tone ? 'warning' : 'info', 24)}<div><b>${say(f.stop.title)}</b><p>${say(f.stop.text)}</p></div></div>` : '') +
     // The order a surfer asks in (surf coach, 29 Dec 2026). Beginners stand in the white water: what happens around them comes before wind and tide.
     `<div class="cols">${(learner ? [waves, water, sea] : [waves, sea, water]).filter(list => list.slice(1).some(Boolean)).map(([title, ...list]) => `<section><h3>${title}</h3><dl>${list.map(item).join('')}</dl></section>`).join('')}</div>` : `<p class="skel">${esc(f.why)}</p>`;
-  if (f.ok) $('facts').querySelector('.cols').prepend(explain); else $('facts').before(explain);
+  $('facts').classList.toggle('notes', !!S.explain);
   // Under the name stands only what is dangerous today: thunder here, official warnings from notices(). Rocks, currents and the rest are facts, further down.
   const storm = F.before(d, h, s.id, person, win).find(x => /^Thunder/.test(x.title));
   $('first').innerHTML = storm ? `<p class="note warn">${icon('warning')}<span><b>${say(storm.title)}.</b> ${say(storm.text)}</span></p>` : '';
@@ -478,11 +480,11 @@ function markHour() {
   box.querySelectorAll(`.c[data-k="${k}"]`).forEach(c => c.classList.add('sel'));
   const dot = box.querySelector('.at');
   if (dot) { dot.hidden = k < 0; dot.style.cssText = `left:${hourScale(day()).x(D.hours[S.hour])}%;top:${tideLine(day())(D.hours[S.hour])}%`; }
-  for (const b of $('hourbar').querySelectorAll('button')) b.disabled = light[k + +b.dataset.step] == null;
+  for (const b of $('hourbar').querySelectorAll('[data-step]')) b.disabled = light[k + +b.dataset.step] == null;
 }
 // Hours that are over get narrow columns, those that count get the room. x: where a time of the day stands, in % of the width, -1 and 101 outside.
 function hourScale(d) {
-  const light = d.light, n = light.length, now = clockNow(D.days.indexOf(d)) ?? -1, gone = light.filter(h => h + 1 <= now).length, w = light.map((_, k) => gone < n && k < gone ? .6 : 1), sum = w.reduce((a, b) => a + b);
+  const light = d.light, n = light.length, now = clockNow(D.days.indexOf(d)) ?? -1, gone = light.filter(h => h + 1 <= now).length, w = light.map(() => 1), sum = w.reduce((a, b) => a + b);
   return {gone, w, x: t => { const u = t - light[0] + .5, k = Math.min(n - 1, Math.floor(u)); return u < 0 ? -1 : u > n ? 101 : +((w.slice(0, k).reduce((a, b) => a + b, 0) + w[k] * (u - k)) / sum * 100).toFixed(2); }};
 }
 // High and low tide exactly under their place on the curve. One at the edge or outside the light hours stands at the edge, and gives way when one inside needs the room.
@@ -505,7 +507,7 @@ const tideLine = d => once('tide' + d.d, () => {
 // What the wind does to the waves, in the words of facts.js. The last one: a strong wind from the land carries a beginner away.
 const SURFACE = {good: 'Smooth', ok: 'Bumpy', care: 'Messy', danger: 'Blows out to sea'};
 function drawHours() {
-  const d = day(), s = spots[S.spot], r = beachRow(), light = d.light, n = light.length, idx = light.map(h => D.hours.indexOf(h));
+  const d = day(), s = spots[S.spot], r = beachRow(), risky = r.ok && F.verdict(d, s.id, profile, r, r.score).word === 'Look first', light = d.light, n = light.length, idx = light.map(h => D.hours.indexOf(h));
   const now = clockNow(S.day) ?? -1, {gone, w: cols, x: place} = hourScale(d), early = d.conf === 'low' ? ' early' : '';
   const face = idx.map(i => at(s.id, i)[0]), top = Math.max(0, ...face), metre = Math.min(28, 112 / top), high = tideLine(d);      // a metre is as tall on every day up to 4 m: small days look small
   const wind = idx.map(i => covered(at(s.id, i)) ? F.at(d, i, s.id, profile).wind : null);
@@ -518,7 +520,7 @@ function drawHours() {
   const edge = now < light[0] ? 0 : Math.max(0, Math.min(100, place(now))), stops = `<stop offset="${edge}%" class="was"/><stop offset="${edge}%" class="will"/>`;
   const left = idx.slice(gone < n ? gone : 0).map(i => fit(s.id, i)), nil = left.every(x => x != null && x < .05), all0 = nil && idx.every(i => fit(s.id, i) < .05);      // ten times 0.0 says nothing
   $('hours').innerHTML = `<div class="hours${n > 11 ? ' long' : ''}${gone < n ? ' ahead' : ''}" style="--n:${n};--cols:${cols.map(x => `minmax(0,${x}fr)`).join(' ')};--crest:${Math.round(top * metre)}px">
-    ${r.ok ? `<span class="best t${tier(r.score)}" style="--from:${light.indexOf(r.from) + 1};--to:${light.indexOf(r.to - 1) + 2}">Best</span>` : ''}
+    ${r.ok && !risky ? `<span class="best t${tier(r.score)}" style="--from:${light.indexOf(r.from) + 1};--to:${light.indexOf(r.to - 1) + 2}">Best</span>` : ''}
     ${idx.map((i, k) => `<span class="c hh${k < gone ? ' past' : ''}" data-k="${k}" style="--row:4;--c:${k + 1}">${p2(light[k])}</span>`).join('')}
     ${nil ? `<span class="lab" style="--row:6">Score</span><span class="nil" style="--from:${all0 || gone === n ? 1 : gone + 1};--to:${n + 1}">${all0 ? '0 all day' : '0 until dark'}</span>` : row(6, 'Score', i => { const x = fit(s.id, i); return x == null ? '–' : `<span class="score tiny t${tier(x)}${early}"><span>${x.toFixed(1).replace(/\..*/, '<span class="dec">$&</span>')}</span></span>`; })}
     ${row(8, 'Waves, m', (i, k) => face[k] == null ? '–' : `<span class="bar" style="--v:${Math.round(face[k] * metre)}px">${face[k].toFixed(1)}</span>`)}
@@ -568,7 +570,7 @@ function camera(c, own) {
   clearInterval(camTimer);
   if (c.refresh && player && !c.embed) camTimer = setInterval(() => { const f = $('camframe'); if (f && !document.hidden) f.src = c.url; }, c.refresh * 6e4);
   return {view: (player ? `<iframe id="camframe" loading="lazy" src="${esc(c.url)}" title="${esc(c.place)}: ${esc(c.shows)}" allow="autoplay; fullscreen"></iframe>` : '') +
-      (c.video && !(c.embed && CAN_STREAM) ? `<a class="play" href="${esc(c.video)}" target="_blank" rel="noopener">${icon('play', 20)}Watch live</a>` : !player ? `<a class="play" href="${esc(c.page)}" target="_blank" rel="noopener">${icon('external', 20)}Open the webcam</a>` : ''),
+      (c.video && !(c.embed && CAN_STREAM) ? `<a class="play" href="${esc(c.video)}" target="_blank" rel="noopener">${icon('play', 20)}Watch live${c.nearby ? ': ' + esc(c.label) : ''}</a>` : !player ? `<a class="play" href="${esc(c.page)}" target="_blank" rel="noopener">${icon('external', 20)}Open the webcam</a>` : ''),
     words: (seen ? `<b>${units(say(seen))}</b>` : '') + `<span>${[seen ? `Seen today at ${w.time}${then && w.face_m != null ? `, forecast ${metres(then)}` : ''}` : !own && c.place, beachcam && 'Video: MEO Beachcam'].filter(Boolean).map(say).join('</span><span>')}</span>`};
 }
 function drawCam() {
@@ -773,7 +775,7 @@ function closeScene(restore = true) {
 $('closeScene').innerHTML = icon('close', 22);
 $('closeScene').onclick = () => history.back();
 addEventListener('popstate', () => { if (S.mode === 'full') { closeScene(); (S.opener?.isConnected ? S.opener : $('main')).focus({preventScroll: true}); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.mode === 'full') history.back(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.defaultPrevented) return; if (S.mode === 'full') history.back(); else if (S.view === 'beach') $('back').click(); });
 // Called by the scene: a marker was tapped, or the camera flew into a beach or back out.
 function selectBeach(id) {
   S.overview = false; S.spot = id;
@@ -803,11 +805,13 @@ function drawSlide(box) {
   box.querySelectorAll('.hrs i').forEach((x, k) => x.classList.toggle('on', idx[k] === S.hour));
 }
 // Ambient light: the water at the lower edge of the picture shines on into the page. Called by the scene about once a second.
-function castLight(canvas, horizon) {
+function castLight(canvas, horizon, turn, half) {
+  if (!S.mode || S.overview) return;
+  // The canvas is taller than its frame on the page: the lower edge that is seen lies higher up.
+  const seen = Math.min(1, (S.mode === 'full' ? canvas : $('hero')).offsetHeight / canvas.offsetHeight), root = document.documentElement.style;
+  root.setProperty('--horizon', (Math.max(.02, Math.min(.9, horizon / seen)) * 100).toFixed(1) + '%');
+  look = day().solar?.[S.spot]?.[S.hour]?.[0] - turn; view = half; sunSide();
   if (S.mode !== 'still' || $('glow').hidden) return;
-  // The canvas is taller than its frame: the lower edge that is seen lies higher up.
-  const seen = $('hero').offsetHeight / canvas.offsetHeight, line = horizon / seen;
-  if (line > .15 && line < .6) $('hero').style.setProperty('--line', (line * 100).toFixed(1) + '%');
   const g = $('glow'), c = g.getContext('2d'), h = canvas.height * seen;
   c.setTransform(1, 0, 0, -1, 0, g.height);                     // mirrored, so that it goes on where the picture ends
   c.drawImage(canvas, 0, h * .55, canvas.width, h * .45, 0, 0, g.width, g.height);
@@ -825,10 +829,14 @@ function daylight() {
   root.setProperty('--night', early ? '#2f62b5' : '#26348a');      // a morning is fresh and light, an evening deep
   root.setProperty('--water', early ? '#2b86ab' : '#3a559f');
   root.setProperty('--sky', grey ? '#2f6f9e' : '#1b6db3');
-  // Where the sun stands in the picture: the camera looks along the beach, at most beaches 30 degrees to the right of straight out (homePose() in ocean.js).
-  // Outside the picture it only colours that side, and the sky opposite the sun stays soft.
-  const look = (spots[id]?.facing ?? 200) + ({arrifana: -68, tonel: 77}[id] ?? 30), off = ((side - look) % 360 + 540) % 360 - 180, view = wideScreen.matches ? 36 : 15;
-  root.setProperty('--sunx', Math.round(Math.max(4, Math.min(96, 50 + 50 * off / view))) + '%');
+  if (S.lit !== id) { S.lit = id; look = null; }      // another beach: until the 3D view has told us, the camera looks a little to the right of straight out
+  sunSide();
+}
+// The side of the picture where the sun stands. Outside the picture it only colours that side, and the sky opposite the sun stays soft.
+let look = null, view = 15;
+function sunSide() {
+  const id = S.lit, side = day().solar?.[id]?.[S.hour]?.[0] ?? 180, off = ((side - (look ?? (spots[id]?.facing ?? 200) + 30)) % 360 + 540) % 360 - 180, root = document.documentElement.style;
+  root.setProperty('--sunx', Math.round(Math.max(2, Math.min(98, 50 + 50 * off / view))) + '%');
   root.setProperty('--near', Math.max(.3, Math.min(1, 1.25 - Math.abs(off) / 110)).toFixed(2));
 }
 function drawScene() {
@@ -837,14 +845,14 @@ function drawScene() {
   if (!S.mode) return;
   const s = spots[S.spot], h = at(s.id), d = day(), hour = p2(D.hours[S.hour]) + ':00';
   const power = covered(h) && F.at(d, S.hour, s.id, profile).power;
-  const now = [['Time', hour], ...(covered(h) ? [['Waves', units(metres(h[0]))], ['Power', power?.value || '–']] : [])];
+  const now = [['Time', hour], ...(covered(h) ? [['Waves', units(d.conf === 'low' && F.row(d, s.id, profile, {spot: s.id, from: D.hours[S.hour], to: D.hours[S.hour] + 1})?.size?.range || metres(h[0]))], ...(power?.value ? [['Power', power.value]] : [])] : [])];
   if ($('sceneNow')) $('sceneNow').innerHTML = stats(now);
   document.querySelectorAll(S.view === 'home' ? '#scene .slide' : '.slide').forEach(drawSlide);
   $('markers').hidden = !S.overview || S.mode === 'still';
   $('placeLabel').textContent = S.overview ? 'The coast' : s.name;
   $('sceneLabel').textContent = '';
   $('dateLabel').textContent = relDay(d.d, false);
-  $('board').hidden = S.overview;
+  $('board').hidden = S.overview; $('scene').toggleAttribute('data-map', S.overview);
   $('sceneForecast').hidden = S.overview || S.view === 'beach' && S.spot === S.shown;      // closing does the same
   $('conditions').innerHTML = S.overview ? '' : stats([...now, ...(covered(h) ? [['Wind', units(h[1] + ' km/h')]] : [])]);
   if (!updateOcean) return;
