@@ -588,11 +588,16 @@ function drawSpot() {
   const rhythm = d.rhythm?.[s.id]?.[S.hour];
   const watch = b && D.hours[S.hour]>=b[0] && D.hours[S.hour]<b[1] && plan?.watch?.slice(0,2).join(' ');
   const paddle = d.paddle?.[s.id];
-  const context = h[0]!=null && h[1]!=null && paddle && paddle.h===D.hours[S.hour] && (S.level==='beginner' ? paddle.beginner : !paddle.ok || paddle.levels?.includes(S.level) ? paddle.text : '');
+  const valid = h[0]!=null && h[1]!=null;
+  const flow = valid && d.current?.[s.id]?.[S.hour];
+  const atRoute = valid && paddle?.h===D.hours[S.hour];
+  const current = atRoute && paddle.current || (flow?.[2]>=2 && (flow[2]===3 ? 'Dangerous current' : 'Strong current'));
+  const context = atRoute && flow?.[2]!==3 && (S.level==='beginner' ? paddle.beginner : !paddle.ok || paddle.levels?.includes(S.level) ? paddle.text : '');
   const hazards = S.level!=='beginner' && paddle?.warn || [];
   $('spot').innerHTML = `<h2>${esc(s.name)} · ${hour}</h2>
     ${warnings(s,D.hours[S.hour],p2(D.hours[S.hour]+1)+':00')}
-    ${watch && h[0]!=null && h[1]!=null ? `<p class="note caution">${esc(watch)}</p>` : ''}
+    ${current ? `<p class="note caution"><strong>Current estimate</strong><br>${esc(current)}</p>` : ''}
+    ${watch && valid ? `<p class="note caution">${esc(watch)}</p>` : ''}
     ${rhythm ? `<p class="note">Sets of 2 to 4 waves · roughly ${Math.round(rhythm[0])} min apart. Most waits ${Math.round(rhythm[1])} to ${Math.round(rhythm[2])} min.</p>` : ''}
     ${context ? `<p class="note"><strong>Paddle out · ${p2(paddle.h)}:00</strong><br>${esc(context)}</p>${paddle.ok && S.level!=='beginner' ? '<small class="soft">Satellite estimate · conditions can change</small>' : ''}${hazards.map(w=>`<p class="note caution">${esc(w)}</p>`).join('')}` : ''}
     ${estimate ? `<p class="note">${estimate}</p>` : ''}
