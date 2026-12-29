@@ -67,8 +67,9 @@ function profileChanged() {
 function speakTo(p) { if (p === profile || !p?.level) return; profile = p; profileChanged(); }
 
 const R = recommend(D), F = surfFacts(D);
-// Today counts from now plus the drive, not from when the page was built.
-const clockNow = i => { const t = localNow(); return D.days[i].d === t.slice(0, 10) ? +t.slice(11, 13) + t.slice(14, 16) / 60 : undefined; };
+// Today counts from now, not from when the page was built. A finished day has no clock: it is shown whole, as it was, to compare with the next ones (Florian, 29 Dec 2026).
+const wallClock = i => { const t = localNow(); return D.days[i].d === t.slice(0, 10) ? +t.slice(11, 13) + t.slice(14, 16) / 60 : undefined; };
+const finished = i => i < homeDay(), clockNow = i => finished(i) ? undefined : wallClock(i);
 // Somebody who can't ride every peak yet needs one that suits: the peaks on the map say so.
 const peakless = (id, who = profile) => { const p = D.maps?.[id]?.peaks; return who.level === 'intermediate' && !!p?.length && p.every(x => x.lv > 1); };
 const risky = (d, r, who = profile) => { const f = facts(d, r.spot, who, r); return f?.current?.tone === 'danger' || f?.wind?.tone === 'danger'; };      // wind only for beginners: it carries them out to sea
@@ -170,7 +171,7 @@ const rowFor = (who, i, id) => {
 const wild = (i, id, who) => once(`wild${i}|${id}|${crew.indexOf(who)}`, () => { const L = D.days[i].light; return spots[id].levels.includes(who.level) && 2 * L.filter(h => F.at(D.days[i], D.hours.indexOf(h), id, who).current?.tone === 'danger').length >= L.length; });
 // The tile of a beach on a day: its score, nothing where it could get too big for a beginner, a red-brown dash where the wind blows out to sea or the current is dangerous.
 const tileOf = (i, r, who) => { const ok = r?.ok && !over(D.days[i], r.until), red = r && !r.ok && (r.blown || r.pull || r.from != null && wild(i, r.spot, who)), v = !r || red || r.swell && !r.ok ? null : r.score; return score(v, 'tiny' + ((ok ? lookFirst(i, r, who) : red) ? ' look' : D.days[i].conf === 'low' ? ' early' : '')); };
-const over = (d, until) => until != null && d.d + 'T' + until <= localNow();
+const past = (d, until) => until != null && d.d + 'T' + until <= localNow(), over = (d, until) => past(d, until) && !finished(D.days.indexOf(d));
 const good = (i = S.day) => ranking(i).filter(r => r.ok && !over(D.days[i], r.until));
 const dayScore = i => good(i)[0]?.score ?? null;
 function fit(id, h) {
@@ -377,7 +378,7 @@ function relDay(iso, long = true) {
 const span = (from, until) => p2(from) + ':00\u2013' + until;
 const middle = (from, to) => D.hours.indexOf(Math.floor((from + to) / 2));
 // "09:00–11:00", or once it has begun "Until 11:00". The day stands marked in the card below.
-const whenLine = (from, until, named) => `<p class="when"><span class="nb">${named && day().d !== todayIso() ? (wideScreen.matches && relDay(day().d) === 'Tomorrow' ? 'Tomorrow' : dayName(day().d, {weekday: 'short'})) + ', ' : ''}${(clockNow(S.day) ?? -1) > from ? 'Until ' + until : span(from, until)}</span></p>`;
+const whenLine = (from, until, named) => `<p class="when"><span class="nb">${named && (day().d !== todayIso() || finished(S.day)) ? (day().d === todayIso() || wideScreen.matches && /^(Tom|Yes)/.test(relDay(day().d)) ? relDay(day().d) : dayName(day().d, {weekday: 'short'})) + ', ' : ''}${(clockNow(S.day) ?? -1) > from ? 'Until ' + until : span(from, until)}</span></p>`;
 // The day with the way out for this hour where facts.js and beachmap.js look for it.
 function dayAt(spot, h) {
   const d = day(), w = d.ways?.[spot]?.[h], t = w && D.phrases[w[0]];
@@ -407,10 +408,11 @@ function address(view, extra = {}) {
   return '#/' + view + (String(q) ? '?' + q : '');
 }
 function homeDay() {
-  // After the last light, or with nothing left in the last hour of it, the question is about tomorrow.
+  // After the last light, or as soon as its sessions are over, the question is about tomorrow. A day without any stays until its last hour of light.
   const now = localNow(), i = D.days.findIndex(d => d.d === now.slice(0, 10));
   if (i < 0) return now.slice(0, 10) < D.days[0].d ? 0 : D.days.length - 1;
-  const t = now.slice(11, 16), dark = D.days[i].surf_light[1], late = t >= dark || t >= dark.replace(/^(\d\d)/, h => p2(+h - 1)) && !(profile.level && good(i).length);
+  const t = now.slice(11, 16), dark = D.days[i].surf_light[1], sessions = at => once(`left${i}|${at ?? ''}|${crew.indexOf(profile)}`, () => R.rank([profile], D.days[i], at, barred(i)).filter(r => r.ok).map(r => r.until));
+  const none = !profile.level || !sessions(wallClock(i)).some(x => x > t), late = t >= dark || none && (t >= dark.replace(/^(\d\d)/, h => p2(+h - 1)) || profile.level && sessions().length > 0);
   return late && D.days[i + 1] ? i + 1 : i;
 }
 // Every step of the history knows how far down it was: back lands where you left, a new page starts at the top.
@@ -531,8 +533,8 @@ document.addEventListener('click', e => { if (e.detail > 1 && !e.target.closest(
 
 // Danger or an official warning at this beach in its best hours: the score keeps its number and loses its green.
 const lookFirst = (i, r, who = profile) => r.risk || F.verdict(D.days[i], r.spot, who, r, r.score).word === 'Look first';
-// The days to choose from: at most seven (Florian, 29 Dec 2026), from today, or from tomorrow once the light is gone. Further ahead nobody knows.
-const week = () => { const now = D.days.findIndex(d => d.d >= todayIso()), first = Math.min(homeDay(), now < 0 ? D.days.length - 1 : Math.max(now, S.day)); return D.days.map((_, i) => i).slice(first, first + 7); };
+// The days to choose from: at most seven, from yesterday on, today also when its sessions are over (Florian, 29 Dec 2026). Further ahead nobody knows.
+const week = () => { const now = D.days.findIndex(d => d.d >= todayIso()), first = Math.max(0, S.day - 6, Math.min(S.day, (now < 0 ? homeDay() : now) - 1)); return D.days.map((_, i) => i).slice(first, first + 7); };
 function drawDays() {
   const nav = $('days'), full = S.mode === 'full', coast = full ? S.overview : S.view !== 'beach';      // the days belong to what stands above them, in full screen too
   if ($('hero').hidden) return;
@@ -541,8 +543,8 @@ function drawDays() {
     const d = D.days[i], r = coast ? null : rowFor(profile, i, S.spot);
     const top = all ? null : r || good(i)[0], common = all && (i === S.split && once('meet' + i, () => meet(crowd(), i)) || plan(i)), v = all ? common.score : top?.score ?? null, early = d.conf === 'low', look = top?.ok && lookFirst(i, top);
     const where = all ? together(common) && (common.kind === 'one' ? common.area : 'Around ' + common.area) : !r && top && spots[top.spot].name;
-    const label = [all && !where ? 'No beach for all' : where, early && 'Uncertain'].filter(Boolean).join(' · ');
-    return `<li><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${esc(label)}"><span class="long">${relDay(d.d, false)}</span><span class="short">${d.d === todayIso() ? 'Today' : dayName(d.d, {weekday: 'short'})}</span>${r ? tileOf(i, r, profile) : score(v, 'tiny' + (look ? ' look' : early ? ' early' : ''))}${!full && !r && (where || all) ? `<small aria-hidden="true">${esc(where ? where.replace(/^Around /, '') : common.kind === 'apart' ? 'Separate' : 'No beach')}</small>` : ''}${label ? `<span class="sr">${esc(label)}</span>` : ''}</button></li>`;
+    const label = [finished(i) && 'Over', all && !where ? 'No beach for all' : where, early && 'Uncertain'].filter(Boolean).join(' · ');
+    return `<li${finished(i) ? ' class="gone"' : ''}><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${esc(label)}"><span class="long">${relDay(d.d, false)}</span><span class="short">${d.d === todayIso() ? 'Today' : dayName(d.d, {weekday: 'short'})}</span>${r ? tileOf(i, r, profile) : score(v, 'tiny' + (look ? ' look' : early ? ' early' : ''))}${!full && !r && (where || all) ? `<small aria-hidden="true">${esc(where ? where.replace(/^Around /, '') : common.kind === 'apart' ? 'Separate' : 'No beach')}</small>` : ''}${label ? `<span class="sr">${esc(label)}</span>` : ''}</button></li>`;
   }).join('') + '</ol>';
 }
 $('days').onclick = e => {
@@ -694,8 +696,9 @@ function drawNotes(d) {
 }
 
 // The start page. The picture carries the name, the score and the time, everything else stands on the glass: over the bright sky a third line can't be read.
-const onDay = d => { const r = relDay(d.d, false); return /^To/.test(r) ? r.toLowerCase() : 'on ' + dayName(d.d, {weekday: 'long'}); };
-const aDay = d => { const r = relDay(d.d, false); return /^To/.test(r) ? r : dayName(d.d, {weekday: 'long'}); };
+const onDay = d => { const r = relDay(d.d, false); return /^(To|Yes)/.test(r) ? r.toLowerCase() : 'on ' + dayName(d.d, {weekday: 'long'}); };
+const was = () => finished(S.day) ? ' was' : '';
+const aDay = d => { const r = relDay(d.d, false); return /^(To|Yes)/.test(r) ? r : dayName(d.d, {weekday: 'long'}); };
 // The width of a name in the size of its type, so that every name that fits on a phone stands at full size. Measured again when the font is there.
 const pen = document.createElement('canvas').getContext('2d');
 const wide = name => { pen.font = '600 100px "Instrument Sans",Arial,sans-serif'; return (pen.measureText(name).width / 100 - .035 * name.length + .06).toFixed(2); };
@@ -711,21 +714,21 @@ function drawHome() {
   let words, card, lead;
   if (top) {
     const s = spots[top.spot], v = F.verdict(d, s.id, profile, top, top.score), look = v.word === 'Look first', told = look && /^Official/.test(v.caution);
-    words = `<p class="lede">Best ${onDay(d)}</p><h1${head(s.name)}><a class="forecast" href="${address(s.id)}">${esc(s.name)}${icon('chevron-right', 28)}</a></h1>
+    words = `<p class="lede">Best ${onDay(d)}${was()}</p><h1${head(s.name)}><a class="forecast" href="${address(s.id)}">${esc(s.name)}${icon('chevron-right', 28)}</a></h1>
       <div class="call">${bigScore(top.score, early, look)}${whenLine(top.from, top.until)}</div>${v.caution && !told ? `<p class="line">${say(v.caution)}</p>` : ''}`;
     card = `<div class="left">${glance(d, s.id, profile, top)}</div>${course(top, [[profile, s.id]], h => address(s.id, {h}), look)}`;
     lead = {spot: s.id, hour: top.open};
   } else if (many && together(p)) {
     const one = p.kind === 'one', name = one ? spots[p.people[0].spot].name : 'Around ' + p.area, look = p.people.some(x => lookFirst(S.day, x, x.who)), first = heart(p.people);
-    words = `<p class="lede">Together ${onDay(d)}</p><h1${head(name)}>${one ? `<a class="forecast" href="${address(first.spot)}">${esc(name)}${icon('chevron-right', 28)}</a>` : esc(name)}</h1>
+    words = `<p class="lede">${was() ? 'Best together' : 'Together'} ${onDay(d)}${was()}</p><h1${head(name)}>${one ? `<a class="forecast" href="${address(first.spot)}">${esc(name)}${icon('chevron-right', 28)}</a>` : esc(name)}</h1>
       <div class="call">${bigScore(p.score, early, look)}${whenLine(p.from, p.until)}</div>${either()}`;
     card = `<div class="left">${mates(p)}${one ? glance(d, first.spot, first.who, first) : ''}</div>${course(p, p.people.map(x => [x.who, x.spot]), one && (h => address(first.spot, {h})), look)}`;
     lead = {spot: first.spot, hour: bestHour(d, first, first.who)};
   } else {
-    const ended = !many && R.rank([profile], d).some(r => r.ok), title = many && S.split === S.day ? 'Separate beaches' : many && p.kind === 'apart' ? 'No beach for all' : ended && !best ? 'No sessions left' : 'No good beach';
+    const ended = !many && clockNow(S.day) != null && R.rank([profile], d).some(r => r.ok), title = many && S.split === S.day ? 'Separate beaches' : many && p.kind === 'apart' ? 'No beach for all' : ended && !best ? 'No sessions left' : 'No good beach';
     words = `<p class="lede">${aDay(d)}</p><h1${head(title)}>${title}</h1>${many ? either() : ''}`;
     const why = many ? '' : best ? `<a class="next" href="${address(best.spot)}">${score(best.score, 'tiny ' + (lookFirst(S.day, best) ? 'look' : early))}<span><small>Least bad</small><b>${esc(spots[best.spot].name)}, ${span(best.from, best.until)}</b></span>${icon('chevron-right', 16)}</a>` : ended ? '' : `<p class="say"><span>${say(d.picks[profile.level].why || 'No match for your level and board.')}</span></p>`;
-    const fine = week().filter(i => i !== S.day && (many ? together(plan(i)) : (dayScore(i) ?? 0) >= FAIR)), i = fine.find(i => i > S.day) ?? fine.at(-1) ?? -1, n = i >= 0 && (many ? plan(i) : good(i)[0]), low = i >= 0 && D.days[i].conf === 'low' ? 'early' : '';
+    const fine = week().filter(i => i !== S.day && !finished(i) && (many ? together(plan(i)) : (dayScore(i) ?? 0) >= FAIR)), i = fine.find(i => i > S.day) ?? fine.at(-1) ?? -1, n = i >= 0 && (many ? plan(i) : good(i)[0]), low = i >= 0 && D.days[i].conf === 'low' ? 'early' : '';
     const next = !n ? `<p class="say"><span>${many ? 'No other day this week suits all of you.' : 'No better day this week.'}</span></p>`
       : nextDay(i, i < S.day ? (many ? 'Day together' : n.score >= 5.5 ? 'Good day' : 'Better day') : many ? 'Next day together' : n.score >= 5.5 ? 'Next good day' : 'Next better day', `${relDay(D.days[i].d, false)}, ${many && n.kind === 'area' ? 'around ' + n.area : spots[many ? n.people[0].spot : n.spot].name}`, n.score, !many && lookFirst(i, n) ? 'look' : low);
     card = (many && p.kind === 'apart' ? `<div class="left">${mates(p)}</div>` : why) + next;
@@ -738,7 +741,7 @@ function drawHome() {
   placeScene('still');
 }
 // The title of the coast map on a day without a beach.
-const noBeach = d => R.rank([profile], d).some(r => r.ok) ? 'No sessions left today' : 'No good beach ' + (S.day === homeDay() || /^To/.test(relDay(d.d)) ? relDay(d.d).replace(/^To/, 'to') : 'on ' + relDay(d.d));
+const noBeach = d => clockNow(S.day) != null && R.rank([profile], d).some(r => r.ok) ? 'No sessions left today' : 'No good beach ' + (S.day === homeDay() || /^(To|Yes)/.test(relDay(d.d)) ? relDay(d.d).replace(/^(To|Yes)/, x => x.toLowerCase()) : 'on ' + relDay(d.d));
 $('answer').addEventListener('click', e => {
   if (!e.target.closest('[data-split]')) return;
   S.split = S.split === S.day ? null : S.day; memo.clear();
