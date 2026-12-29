@@ -71,12 +71,12 @@ def shared_hours(d, today=None):
 
     What is left must hold today and the day before it (the first day is run-up). Otherwise nothing is saved and the last page stays."""
     feeds = [*d["waves"].values(), *d["sea"].values(), *d["wind"].values()]
-    if len({tuple(f["time"]) for f in feeds}) == 1:
-        return d
     common = set.intersection(*(set(f["time"]) for f in feeds))
     today = today or trip.now().date()
     if not {f"{today - timedelta(days=back)}T{h:02d}:00" for back in (0, 1) for h in range(24)} <= common:
-        raise Offline("The last good copy is too old to be used together with the fresh data.")
+        raise Offline("The available feeds do not cover yesterday and today.")
+    if all(f["time"] == feeds[0]["time"] for f in feeds):
+        return d
     for f in feeds:
         n, at = len(f["time"]), [i for i, t in enumerate(f["time"]) if t in common]
         f.update({k: [v[i] for i in at] for k, v in f.items() if isinstance(v, list) and len(v) == n})

@@ -160,6 +160,15 @@ def clocks():
         d = fetch.shared_hours(d, max(datetime.fromisoformat(f["time"][0]) for f in [*d["waves"].values(), *d["sea"].values(), *d["wind"].values()]).date() + timedelta(days=1))
         ok &= all(f["x"] == f["time"] == d["sea"]["a"]["time"] and len(f["x"]) == 72 for p in ("waves", "sea", "wind") for f in d[p].values())
     check("a feed from yesterday is lined up with today's, hour by hour", ok)
+    aligned = {p: {"a": hours(old, 48)} for p in ("waves", "sea", "wind")}
+    check("two complete aligned days cover the forecast", fetch.shared_hours(aligned, new.date()) == aligned)
+    try:
+        fetch.shared_hours(aligned, new.date() + timedelta(days=1))
+    except fetch.Offline:
+        expired = True
+    else:
+        expired = False
+    check("matching timestamps cannot make an expired cache current", expired)
 
     forecast = date(2027, 1, 15)
     for feed in ("waves", "wind", "sea"):
