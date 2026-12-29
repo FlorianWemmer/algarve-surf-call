@@ -133,9 +133,9 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(.glass,#controls button,#tools button,#closeScene){--glass:#06181fe6}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:is(.glass,#controls button,#tools button,#closeScene){--glass:#06181f;-webkit-backdrop-filter:none;backdrop-filter:none}}
 #days ol{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;scroll-padding-inline:4px;border-radius:var(--r)}
-#days li{flex:1 0 auto;min-width:72px}
-#days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px 10px;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
-@media(max-width:1023px){#days ol{padding-right:24px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}}
+#days li{flex:1 0 auto;min-width:64px}
+#days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
+@media(max-width:1023px){#days ol{padding-right:24px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 32px),#0003);mask:linear-gradient(90deg,#000 calc(100% - 32px),#0003)}}
 #days button:hover{background:#ffffff1f}
 #days [aria-current]{--low:#dde6e8;--low-ink:#40565f;background:#fff;color:#0b242d;font-weight:600;color-scheme:light}
 #days [aria-current] .score:not(.early){color-scheme:dark}
