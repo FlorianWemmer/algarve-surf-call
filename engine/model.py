@@ -540,6 +540,10 @@ def load_spots():
     spots = json.loads((ROOT / "engine/spots.json").read_text(encoding="utf-8"))
     f = ROOT / "data/geo/wrap.json"
     wraps = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    if os.environ.get("SURF_LEVELS") == "1":                   # candidate beach levels, on trial (engine/tune.py candidate, research/levels.md)
+        new = json.loads((ROOT / "engine/levels_candidate.json").read_text(encoding="utf-8"))
+        for s in spots:
+            s["factor"] = new.get(s["id"], s["factor"])
     for s in spots:
         if s["region"] != "west":
             s["wrap"], s["wrap_scale"] = wraps[s["id"]]["share"], wraps[s["id"]]["scale"]
