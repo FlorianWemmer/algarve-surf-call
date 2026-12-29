@@ -22,6 +22,7 @@ def update_sand(survey, spots):
         first, last, count = bounds
         return [(origin + (i - (n-1)/2)*step/scale - first)*(count-1)/(last-first) for i in range(n)]
 
+    survey["unrocked"] = {}
     for key, grid in survey["beaches"].items():
         b, spot = shallows[key], spots[key]
         x = axis(b["lon"], spot["lon"], 111320*math.cos(math.radians(spot["lat"])))
@@ -31,8 +32,9 @@ def update_sand(survey, spots):
         for length in b["rock"][1:]:
             rock.extend(bytes([bit])*length)
             bit ^= 1
+        clear = survey["unrocked"][key] = []
         for i, height in enumerate(grid):
-            if not -60 < height < -16:
+            if not -60 < height < 14:
                 continue
             u, v = x[i%n], y[i//n]
             if not (0 <= u < cols-1 and 0 <= v < rows-1):
@@ -44,6 +46,12 @@ def update_sand(survey, spots):
             a, c, d, e = (b["depth_dm"][k] for k in corners)
             u, v = u%1, v%1
             depth = (a*(1-u)+c*u)*(1-v)+(d*(1-u)+e*u)*v
+            # Optical proxy only. All four cells are unflagged, depth
+            # uncertainty <= 0.6 m and close to the independent survey.
+            if height > -40 and abs(depth + height) <= 6:
+                clear.append(i)
+            if height >= -16:
+                continue
             # Taper over one metre at both ends. Keep the intertidal zone
             # and deep water from the survey. Depth is positive down.
             weight = max(0, min(1, (min(-height, depth)-16)/10, (60-max(-height, depth))/10))

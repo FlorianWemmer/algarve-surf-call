@@ -376,6 +376,28 @@ float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias) {
 uniform mat4 shoreMatrix;
 uniform float shoreWeight;
 uniform vec4 wakes[2];
+#if __VERSION__ >= 300 && !defined(JET)
+// Small-slope sunlight concentration from a shallow field of short
+// gravity waves. The four directions and amplitudes are illustrative.
+float focusing(vec2 src,vec3 sun,float height){
+  const float eta=.75;
+  const vec4 kx=vec4(9.4,-6.8,19.3,-19.7);
+  const vec4 kz=vec4(5.1,13.6,-7.8,-18.7);
+  vec4 phase=kx*src.x+kz*src.y-clock*sqrt(9.81*sqrt(kx*kx+kz*kz));
+  // Long-wave modulation breaks the alignment of successive wavelets.
+  vec4 offset=textureLod(grain,src*.006+clock*vec2(.0003,.001),0.);
+  vec4 bands=cos(phase+offset*6.8)*vec4(.0029,.0014,.0008,.00046);
+  float crossTerm=dot(bands,kx*kz);
+  mat2 slopes=mat2(dot(bands,kx*kx),crossTerm,crossTerm,dot(bands,kz*kz));
+  // Differentiate the refracted horizontal displacement at a level
+  // normal. Stronger Jacobian compression concentrates incident flux.
+  vec2 ray=sun.xz/sun.y;
+  mat2 jac=mat2(1.)-height*(1.+eta*sunDir.y/sun.y)*
+           (mat2(1.)+outerProduct(ray,ray))*slopes;
+  float area=determinant(jac);
+  return inversesqrt(.09+area*area)-1.16;
+}
+#endif
 uniform vec4 bedFrame;
 uniform float tide;
 void main(){
@@ -412,9 +434,45 @@ void main(){
   float glow = smoothstep(-.14,.62,world.y/max(.1,face))*smoothstep(.05,.5,face);
   glow = mix(.24,glow,resolved);
   vec3 body = mix(vec3(.015,.14,.19),vec3(.085,.45,.45),.2+.54*glow+.20*crest.z);
-  // A short path to the bottom reveals pale sand in the shallows.
-  float transmission = exp(-.44*column/max(.55,v.y));
-  body = mix(body,vec3(.29,.63,.56),transmission*.76);
+  float shade=0.;
+#if __VERSION__ >= 300
+  if (directSun>0.) {
+    shade=directSun*max(shadowAt(groundDepth,groundVP,world,.08/2600.),
+                        shadowAt(riderDepth,riderVP,world,.025/2600.));
+  }
+#endif
+  float path=column/max(.55,v.y);
+  vec3 bottomLight=vec3(.29,.63,.56);
+#if __VERSION__ >= 300 && !defined(JET)
+  if(column>.05 && column<4. && v.y>.08 && n.y>.45 && r<150. && edge<.43){
+    vec3 into=refract(-v,n,.75);
+    float cosine=max(.45,-into.y);
+    vec2 hit=p+into.xz*(column/cosine);
+    vec2 uv2=uv+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(hit-p)*bedFrame.w;
+    vec2 sampled=textureLod(bathymetry,uv2,0.).rg;
+    float drop=world.y+tide+18.-sampled.r*25.5;
+    float visibleBed=smoothstep(.05,.26,column)*(1.-smoothstep(2.4,4.,column))*
+               smoothstep(.08,.45,v.y)*smoothstep(.45,.87,n.y)*(1.-smoothstep(50.,150.,r));
+    path=mix(path,max(0.,drop)/cosine,visibleBed);
+    float mask=smoothstep(.91,1.,sampled.g)*smoothstep(.18,.45,drop)*(1.-smoothstep(1.65,2.35,drop));
+    if(mask>0. && directSun>0. && sunDir.y>.13 && shade<1. && r<60.){
+      vec3 lightRay=refract(-sunDir,vec3(0.,1.,0.),.75);
+      vec2 src=hit+lightRay.xz*(drop/lightRay.y);
+      vec3 entry=vec3(src.x,world.y,src.y);
+      vec2 shadowUV=(groundVP*vec4(entry,1.)).xy;
+      float known=1.-smoothstep(.84,.97,max(abs(shadowUV.x),abs(shadowUV.y)));
+      float open=1.-max(shade,shadowAt(groundDepth,groundVP,entry,.08/2600.));
+      if(reef.z>0.) known*=smoothstep(1.1,1.6,length(hit-reef.xy)/reef.z);
+      float lit=directSun*smoothstep(.13,.43,sunDir.y)*(1.-smoothstep(.35,.82,wind));
+      float detail=(1.-smoothstep(18.,60.,r))*lit;
+      float caustic=focusing(src,lightRay,drop)*detail;
+      float grainy=textureLod(grain,hit*.023,0.).r-.5;
+      bottomLight+=visibleBed*mask*known*open*vec3(1.,.88,.57)*(.046*lit+.045*grainy+.14*caustic)*(1.-smoothstep(30.,60.,r));
+    }
+  }
+#endif
+  float transmission=exp(-.44*path);
+  body=mix(body,bottomLight,transmission*.76);
   body *= .74 + .3*n.y + .35*n.z;
   // Downward reflections meet water again, not the bright sky.
   float above=smoothstep(-.07,.05,ray.y);
@@ -441,13 +499,6 @@ void main(){
     visibility*=1.-presence*figure.a;
     bounce=bounce*(1.-presence*figure.a)+presence*figure.rgb;
   }
-  float shade=0.;
-#if __VERSION__ >= 300
-  if (directSun>0.) {
-    shade=directSun*max(shadowAt(groundDepth,groundVP,world,.08/2600.),
-                        shadowAt(riderDepth,riderVP,world,.025/2600.));
-  }
-#endif
   vec3 c = mix(body*(1.-.51*shade),bounce,fresnel);
   c=mix(c,vec3(.043,.26,.27),.53*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #ifdef JET
@@ -1807,7 +1858,7 @@ function oceanScene(T, canvas) {
   grain.magFilter = T.LinearFilter;
   grain.needsUpdate = true;
   // Store the useful depth range in decimetres in one filtered channel.
-  const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n),survey.n,survey.n,renderer.capabilities.isWebGL2 ? T.RedFormat : T.LuminanceFormat);
+  const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n*2),survey.n,survey.n,renderer.capabilities.isWebGL2 ? T.RGFormat : T.LuminanceAlphaFormat);
   bottom.magFilter = bottom.minFilter = T.LinearFilter;
   function profileTexture() {
     const map=new T.DataTexture(new Uint8Array(profileSize*profileSize*4),profileSize,profileSize,T.RGBAFormat);
@@ -2332,7 +2383,11 @@ function oceanScene(T, canvas) {
       coast=headlands(T,spot,grain,uniforms.reef.value,uniforms);
       // Use the final seabed after removing the coarse summit under Tonel.
       const bed=coast.geometry.attributes.position;
-      for (let i=0;i<bottom.image.data.length;i++) bottom.image.data[i]=clamp(Math.round(10*bed.getY(i))+180,0,255);
+      for (let i=0;i<survey.n*survey.n;i++) {
+        bottom.image.data[2*i]=clamp(Math.round(10*bed.getY(i))+180,0,255);
+        bottom.image.data[2*i+1]=0;
+      }
+      for (const i of survey.unrocked[spot.id]) bottom.image.data[2*i+1]=255;
       bottom.needsUpdate=true;
       village(T,spot,coast,uniforms);
       reflected.add(coast);

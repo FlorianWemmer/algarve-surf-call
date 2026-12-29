@@ -202,6 +202,9 @@ def scene_depths():
     terrain.update_sand(grid, {s["id"]: s for s in SPOTS})
     changed = [(a, b) for k, values in grid["beaches"].items() for a, b in zip(original[k], values) if a != b]
     check("scene depth updates stay on submerged shelf", changed and all(-60 < a < -16 and -60 <= b <= -16 for a, b in changed))
+    clear = grid["unrocked"]
+    check("optical mask stays on the shallow survey", clear["tonel"] and clear.keys() == original.keys()
+          and all(-40 < original[k][i] < 14 for k, cells in clear.items() for i in cells))
     check("Beliche has usable sand depths", original["beliche"] != grid["beaches"]["beliche"])
 
 

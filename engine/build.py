@@ -445,7 +445,7 @@ def main(now=None, keep=False, raw=None, write=True):
             survey["rocks"][key].append({"way": rock["osm_way"], "xy": metres(spot, rock["summit"]), "top": rock["top_m"], "foot": None,
                                          "outline": [metres(spot, point) for point in rock["outline"]]})
     grid = {key: survey[key] for key in ("n", "cell_m")}
-    detail = {key: survey[key] for key in ("beaches", "rocks")}
+    detail = {key: survey[key] for key in ("beaches", "rocks", "unrocked")}
     lineup = json.loads((ROOT / "data/geo/lineup.json").read_text(encoding="utf-8"))
     detail["waiting"] = lineup["coverage"]
     for key, bounds in detail["waiting"].items():
