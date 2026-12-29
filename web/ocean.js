@@ -571,7 +571,7 @@ varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam,impactFoam;
 uniform vec3 reef;
-uniform sampler2D bathymetry, shoreView, riderView;
+uniform sampler2D rockBed, bathymetry, shoreView, riderView;
 #if __VERSION__ >= 300
 uniform highp sampler2DShadow riderDepth;
 uniform mat4 riderVP;
@@ -669,7 +669,7 @@ void main(){
       vec2 shadowUV=(groundVP*vec4(entry,1.)).xy;
       float known=1.-smoothstep(.84,.97,max(abs(shadowUV.x),abs(shadowUV.y)));
       float open=1.-max(shade,shadowAt(groundDepth,groundVP,entry,.08/2600.));
-      if(reef.z>0.) known*=smoothstep(1.1,1.6,length(hit-reef.xy)/reef.z);
+      known*=1.-smoothstep(.06,.46,textureLod(rockBed,uv2,0.).r);
       float lit=directSun*smoothstep(.13,.43,sunDir.y)*(1.-smoothstep(.35,.82,wind));
       float detail=(1.-smoothstep(18.,60.,r))*lit;
       float caustic=focusing(src,lightRay,drop)*detail;
@@ -756,7 +756,8 @@ void main(){
   float froth = crest.w*roller*max(crest.y,.84*crest.z);
   // White water persists on the inside after the crest passes.
   float wash = crest.w*sourceFoam*residual*(.29+.91*eddy);
-  float shoal = reef.z > 0. ? 1.-smoothstep(.82,1.47,length((p-reef.xy)/vec2(reef.z*.87,reef.z))) : 0.;
+  float cap=texture2D(rockBed,uv).r*5.1-3.1;
+  float shoal=(1.-smoothstep(.486,.499,edge))*smoothstep(-3.1,-2.45,cap)*smoothstep(-.44-.55*min(2.,face),.34,cap-tide-world.y+.5*(eddy-.65));
   float swash = 1.-smoothstep(.04,.28+.19*face,column+.18*(eddy-.6));
   float runup = max(.71*swash,.55*shoal)*(.26+.73*eddy);
   float cover = smoothstep(.3,.67,max(froth,wash)+foam-.5+runup)*smoothstep(.1,.65,face);
@@ -1048,6 +1049,49 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
   const rooftop=coastHeight(g,survey.cell_m);
   coast.geometry.userData.height=(x,z)=>Math.max(h(x,z),rooftop(x,z));
   coast.add(new T.Mesh(g,material));
+}
+
+// Rasterize the rendered cap triangles onto the survey, once per beach.
+// Encode -3.1 to 2 m in 2 cm steps, tapering contact outside each rim.
+function rockContact(texture, geometry, bearing) {
+  const {width:n,data}=texture.image, scale=n/(survey.cell_m*survey.n);
+  const c=scale*Math.cos(bearing),s=scale*Math.sin(bearing),mid=(n-1)/2;
+  const {position}=geometry.attributes, indices=geometry.index.array;
+  const u=i=>mid+c*position.getX(i)-s*(position.getZ(i)+29);
+  const v=i=>mid-s*position.getX(i)-c*(position.getZ(i)+29);
+  data.fill(0);
+  let xMin=n,xMax=0,yMin=n,yMax=0;
+  for(let i=indices.length-3;i>=0 && indices[i]>=survey.n*survey.n;i-=3){
+    const a=indices[i],b=indices[i+1],d=indices[i+2];
+    const x=u(a),y=v(a),bx=u(b)-x,by=v(b)-y,dx=u(d)-x,dy=v(d)-y;
+    const det=bx*dy-by*dx;
+    if(Math.abs(det)<1e-6) continue;
+    const h=position.getY(a),hb=position.getY(b)-h,hd=position.getY(d)-h;
+    const x0=Math.max(1,Math.ceil(x+Math.min(0,bx,dx))),x1=Math.min(n-2,x+Math.max(0,bx,dx));
+    const y0=Math.max(1,Math.ceil(y+Math.min(0,by,dy))),y1=Math.min(n-2,y+Math.max(0,by,dy));
+    for(let j=y0;j<=y1;j++) for(let l=x0;l<=x1;l++){
+      const t=((l-x)*dy-(j-y)*dx)/det,r=((j-y)*bx-(l-x)*by)/det;
+      if(t>=0 && r>=0 && t+r<=1){
+        const q=j*n+l;
+        xMin=Math.min(xMin,l); xMax=Math.max(xMax,l);
+        yMin=Math.min(yMin,j); yMax=Math.max(yMax,j);
+        data[q]=Math.min(255,Math.max(data[q],155+Math.round(50*(h+t*hb+r*hd))));
+      }
+    }
+  }
+  // Two chamfer passes spread wave contact by ~4 m per metre of relief.
+  const left=Math.max(1,xMin-7),right=Math.min(n-2,xMax+7);
+  const first=Math.max(1,yMin-7),last=Math.min(n-2,yMax+7);
+  for(const step of [1,-1]) {
+    for(let y=first;y<=last;y++) {
+      const row=(step>0 ? y : first+last-y)*n;
+      for(let x=left;x<=right;x++) {
+        const i=row+(step>0 ? x : left+right-x),j=i-n*step;
+        data[i]=Math.max(data[i],Math.max(data[i-step],data[j])-39,Math.max(data[j-1],data[j+1])-55);
+      }
+    }
+  }
+  texture.needsUpdate=true;
 }
 
 function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,edgeProfile,clock,omega,k,face,incidence}) {
@@ -2210,6 +2254,8 @@ function oceanScene(T, canvas) {
   grain.minFilter = T.LinearMipmapLinearFilter;
   grain.magFilter = T.LinearFilter;
   grain.needsUpdate = true;
+  const rocks = new T.DataTexture(new Uint8Array(512*512),512,512,renderer.capabilities.isWebGL2 ? T.RedFormat : T.LuminanceFormat);
+  rocks.minFilter=rocks.magFilter=T.LinearFilter;
   // Store the useful depth range in decimetres in one filtered channel.
   const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n*2),survey.n,survey.n,renderer.capabilities.isWebGL2 ? T.RGFormat : T.LuminanceAlphaFormat);
   bottom.magFilter = bottom.minFilter = T.LinearFilter;
@@ -2221,7 +2267,7 @@ function oceanScene(T, canvas) {
   const profileHeight=profileTexture(), profileRoller=profileTexture();
   const localTint=new T.Vector3(1,1,1);
   const edgeProfile=profileTexture(1);
-  const uniforms = {edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const uniforms = {edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},k:{value:0}};
@@ -2784,6 +2830,7 @@ function oceanScene(T, canvas) {
       beach=overview.locations.find(m=>m.spot===spot);
       bearing=spot.facing*Math.PI/180;
       coast=headlands(T,spot,grain,uniforms.reef.value,uniforms);
+      rockContact(rocks,coast.geometry,bearing);
       // Use the final seabed after removing the coarse summit under Tonel.
       const bed=coast.geometry.attributes.position;
       for (let i=0;i<survey.n*survey.n;i++) {
