@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T13:53",
- "data": "2026-12-29T13:53",
+ "made": "2026-12-29T13:56",
+ "data": "2026-12-29T13:56",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -90,6 +90,32 @@
     7.1,
     0.73,
     "Knee to waist, clean, hardly any wind. Mid tide, dropping. Close-outs likelier after 13:00."
+   ]
+  ],
+  "intermediate": [
+   [
+    "luz-beach",
+    16,
+    18,
+    6.0,
+    0.77,
+    "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, long walls. Mid tide, rising."
+   ],
+   [
+    "porto-de-mos",
+    16,
+    18,
+    5.7,
+    0.79,
+    "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, long walls. Mid tide, rising. Too low before 16:00."
+   ],
+   [
+    "meia-praia",
+    14,
+    16,
+    5.6,
+    0.63,
+    "Knee to waist, clean, light NW offshore. Gentle, lip mostly soft, long walls. Low tide, rising. Too low before 14:00."
    ]
   ],
   "advanced": [

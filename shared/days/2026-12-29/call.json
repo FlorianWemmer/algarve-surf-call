@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T13:53",
- "data": "2026-12-29T13:53",
+ "made": "2026-12-29T13:56",
+ "data": "2026-12-29T13:56",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -85,6 +85,32 @@
     4.5,
     0.75,
     "Knee to waist, mostly clean, light SE onshore. Mid tide, rising."
+   ]
+  ],
+  "intermediate": [
+   [
+    "luz-beach",
+    15,
+    18,
+    4.4,
+    0.87,
+    "Waist to chest, clean, light E cross-wind. Gentle, lip mostly soft, long walls. Mid tide, rising."
+   ],
+   [
+    "praia-da-rocha",
+    13,
+    17,
+    4.6,
+    0.99,
+    "Waist to chest, mostly clean, light SE cross-wind. Gentle, lip mostly soft, short shoulders. Mid tide, rising."
+   ],
+   [
+    "porto-de-mos",
+    15,
+    17,
+    4.3,
+    0.9,
+    "Waist to chest, mostly clean, light SE cross-wind. Gentle, lip mostly soft, short shoulders. Mid tide, rising."
    ]
   ],
   "advanced": [
