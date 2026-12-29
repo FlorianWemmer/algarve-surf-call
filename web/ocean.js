@@ -664,43 +664,96 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun}) {
   refineCliffs(vertices,indices,step);
   const stackStart=vertices.length/3;
   for (const {outline,east,north,height,foot,isLion,needle} of stacks) {
-    // Only the two central LiDAR cells reach the crown of Pedra da Agulha.
-    const profile=needle ? [1.15,1,.57,.53,.32,0] : [1.16,1,.97,.92,.72,0];
-    const levels=needle ? [0,.09,.33,.73,.95,1] : [0,.28,.56,.81,.98,1];
-    function contour(band) {
-      const ring = [];
-      for (let i=0;i<outline.length;i++) {
-        const a = outline[i], b = outline[(i+1)%outline.length];
-        for (let j=0;j<9;j++) {
-          const u = i*9+j;
-          // Correlated vertical fissures break up the sides. The mapped
-          // waterline, base and surveyed maximum constrain the silhouette.
-          const seam=Math.sin(2.72*u)+.58*Math.cos(.813*u);
-          const r = profile[band]+(band>1 && band<5 ? .055*seam+.025*Math.sin(u*13+band) : 0);
-          const dx = (a[0]+(b[0]-a[0])*j/9-east)*r;
-          const dy = (a[1]+(b[1]-a[1])*j/9-north)*r;
-          const x = east+dx, y = north+dy;
-          // Tonel's crown rises west of its lower, broad eastern shoulder.
-          const crown=isLion ? .61+.39*Math.exp(-((dx+10)**2+dy*dy)/41) : 1;
-          const h=foot+(height-foot)*levels[band];
-          const yTop=band===5 ? height*crown : Math.min(height,h*crown+.34*seam+.21*Math.cos(7*u+band));
-          ring.push([c*x-s*y,yTop,-29-s*x-c*y]);
+    // Trace concave rims before raising the cap. A fan to a single
+    // centre can fill the sea between arms of a mapped outcrop.
+    if (!isLion && !needle) {
+      const path=[];
+      for(let i=0;i<outline.length;i++) {
+        const [x,y]=outline[i];
+        for (const j of [i-1,i+1]) {
+          const [u,v]=outline[(j+outline.length)%outline.length], t=Math.min(.24,4/Math.hypot(x-u,y-v));
+          path.push(new T.Vector2(x+(u-x)*t,y+(v-y)*t));
         }
       }
-      return ring;
+      const faces=T.ShapeUtils.triangulateShape(path,[]), n=path.length, start=vertices.length/3;
+      for(const {x,y} of path) vertices.push(c*x-s*y,foot,-29-s*x-c*y);
+      const edge=(x,y)=>.5+.23*Math.cos(.09*x+.08*y)+.15*Math.sin(.23*x-.1*y)+.12*Math.sin(.7*x+.29*y);
+      const amp=Math.min(.54*(height-foot),1.4+Math.max(height,0)*.45);
+      let peak=-Infinity;
+      function push(x,y,h) {
+        const y0=Math.max(foot,groundAt(spot,x,y))+.5*amp*h;
+        peak=Math.max(peak,y0);
+        vertices.push(c*x-s*y,y0,-29-s*x-c*y);
+        return vertices.length/3-1;
+      }
+      for(const {x,y} of path) push(x,y,edge(x,y)*.68);
+      const clockwise=T.ShapeUtils.isClockWise(path);
+      for(let i=0;i<n;i++) {
+        const a=start+i,b=start+(i+1)%n;
+        if (clockwise) indices.push(a,a+n,b,b,a+n,b+n);
+        else indices.push(a,b,a+n,b,b+n,a+n);
+      }
+      const mids=new Map();
+      function mid(a,b) {
+        const id=Math.min(a,b)*n+Math.max(a,b);
+        if (!mids.has(id)) {
+          const x=(path[a].x+path[b].x)*.5,y=(path[a].y+path[b].y)*.5;
+          const side=Math.abs(a-b)===1||Math.abs(a-b)===n-1;
+          const wa=vertices[3*(start+n+a)+1],wb=vertices[3*(start+n+b)+1];
+          if(side){mids.set(id,vertices.length/3);vertices.push(c*x-s*y,(wa+wb)/2,-29-s*x-c*y);}
+          else mids.set(id,push(x,y,.31+.69*edge(x,y)));
+        }
+        return mids.get(id);
+      }
+      for(const [a,b,d] of faces) {
+        const i=mid(a,b),j=mid(b,d),k=mid(d,a);
+        indices.push(start+n+a,i,k,start+n+b,j,i,start+n+d,k,j,i,j,k);
+      }
+      for(let i=start+n;i<vertices.length/3;i++) vertices[3*i+1]=foot+(height-foot)*(vertices[3*i+1]-foot)/Math.max(1e-5,peak-foot);
+      continue;
     }
-    const start = vertices.length/3;
-    for (let j=0;j<=5;j++) {
-      const row = contour(j);
-      for (let i=0;i<row.length;i++) {
-        vertices.push(...row[i]);
-        if (j===0) continue;
-        const base = start+(j-1)*row.length;
-        const a = base+i, b = base+(i+1)%row.length;
-        indices.push(a,a+row.length,b);
-        if (j<5) indices.push(b,a+row.length,b+row.length);
+    // At Agulha two inward notches fold over if pulled to the summit.
+    // Fair only upper rings, retaining the original measured waterline.
+    const upper=needle ? outline.map((p,i)=>p.map((x,k)=>
+      .68*x+.16*(outline[(i+1)%outline.length][k]+outline[(i+outline.length-1)%outline.length][k]))) : outline;
+    const rim=[],crown=[];
+    for(let i=0;i<outline.length;i++){
+      const a=outline[i], b=outline[(i+1)%outline.length];
+      const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));
+      for(let j=0;j<n;j++){
+        for (const [line,row] of [[outline,rim],[upper,crown]]) {
+          const u=line[i],v=line[(i+1)%line.length];
+          row.push([u[0]+(v[0]-u[0])*j/n-east,u[1]+(v[1]-u[1])*j/n-north]);
+        }
       }
     }
+    // Preserve the mapped waterline and summit elevations. Intermediate
+    // rings approximate the profiles of the spire and the lower island.
+    const radii=needle ? [1.15,1,.78,.60,.57,.55,.53,.49,.43,.32,.19,.09]:[1.08,1,.97,.99,.94,.91,.80,.65,.51,.36,.21,.1];
+    const levels=needle ? [0,0,.13,.21,.28,.41,.58,.72,.86,.95,.98,1]:[0,0,.17,.29,.54,.74,.93,1,1,1,1,1];
+    const m=rim.length;
+    for(let j=0;j<radii.length;j++){
+      const start=vertices.length/3;
+      for(let i=0;i<m;i++){
+        const [ex,ny]=(j<2 ? rim : crown)[i], a=2*Math.PI*i/m;
+        const cut=Math.max(0,Math.cos(13*a+1.2*Math.sin(5*a)))**6;
+        const seam=.53*Math.sin(7*a)+.28*Math.cos(22*a)+.2*Math.sin(31*a)-1.13*cut;
+        const r=j<2 ? radii[j] : Math.min(1,radii[j]*(1.+(.042+.055*levels[j])*seam+.021*Math.sin(i*2.57+j*1.8)));
+        const dx=ex*r, dy=ny*r, x=east+dx,y=north+dy;
+        const fissure=Math.max(0,Math.sin(dx*1.94-.52*dy+.36*Math.sin(dy)))**8;
+        const cap=needle ? 1 : .61+.39*Math.exp(-((dx+9)**2+(dy-1.4)**2)/33);
+        const rough=.48*seam+.24*Math.sin(dx*.8+dy*.35)-.45*fissure+.19*Math.sin(i*1.8+j*2.41);
+        const h=j===0 ? foot : j===1 ? 0 : Math.max(.1,Math.min(height,height*cap*levels[j]+rough*Math.min(1,r*3)));
+        vertices.push(c*x-s*y,h,-29-s*x-c*y);
+        if(j){
+          const u=start+i,v=start+(i+1)%m;
+          indices.push(u-m,u,v-m,v-m,u,v);
+        }
+      }
+    }
+    const tip=vertices.length/3;
+    vertices.push(c*east-s*north,(needle ? 1 : .61)*height,-29-s*east-c*north);
+    for(let i=0;i<m;i++)indices.push(tip-m+i,tip,tip-m+(i+1)%m);
   }
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
@@ -746,36 +799,47 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun}) {
         w*=w;
         w=(w+.0001)/(dot(w,vec3(1.))+.0003);
         vec3 macro=texture2D(grain,bed.xz/(256.*12.)).rgb;
-        vec3 chips=grain3(bed*vec3(.92,.36,.92),w);
+        // Tilt the coarser joints through the darker Arrifana faces.
+        vec3 ledge=grain3(vec3(bed.x-.52*schist*bed.y,bed.y,bed.z)*vec3(.34,.12,.34),w);
+        vec3 chips=grain3(bed*vec3(.92,.56,.92),w);
         vec3 grit=grain3(bed*7.3,w);
         float seam=bed.y+dot(bed.xz,vec2(.09,.035))+
-                   schist*(bed.x*.75-bed.z*.52)+.85*macro.g+.13*chips.g;
+                   schist*(bed.x*.75-bed.z*.52)+.85*macro.g+.95*ledge.g+.24*chips.g;
         float strata=texture2D(grain,vec2(.18*(bed.x+.69*bed.z),2.1*seam)/256.).r;
-        float fissure=1.-smoothstep(.12,.34,.65*chips.r+.35*strata);
+        float cleft=1.-smoothstep(.25,.50,ledge.r+.42*(chips.r-.5));
+        float fissure=1.-smoothstep(.20,.46,.65*chips.r+.35*strata);
         float dryEdge=point.y+.18*(chips.g-.5);
         float wet=1.-smoothstep(.05,1.3,dryEdge);
         float up=abs(base.y);
-        float sand=(1.-stone)*smoothstep(.945,.992,up)*
-                   (1.-smoothstep(2.1,4.3,bed.y+macro.r));
+        float sand=(1.-stone)*smoothstep(.951,.989,up+.024*(chips.g-.5))*
+                   (1.-smoothstep(2.35,3.35,bed.y+macro.r+.64*(chips.r-.5)));
         float west=zavial*smoothstep(-120.,100.,bed.x);
+        float canopy=.44*macro.r+.35*ledge.b+.21*chips.b;
         float plants=(1.-stone)*smoothstep(3.,8.,bed.y)*
-                     smoothstep(.66,.94,up+.27*(macro.g-.5)+.09*west)*
-                     smoothstep(.17,.60,.55*macro.r+.45*chips.b+.14*west);
-        float rough=.095*chips.r+.036*strata+.008*grit.r-.055*fissure;
-        rough=mix(rough,.002*grit.b,sand);
+                     smoothstep(.72,.94,up+.23*(macro.g-.5)+.09*west)*
+                     smoothstep(.04,.49,canopy+.14*west);
+        float rough=.19*chips.r+.053*strata+.018*grit.r-.061*fissure+.27*ledge.r-.11*cleft;
+        rough=mix(rough,.68*canopy+.12*chips.b,plants);
         vec3 n=normalize(mix(base,flatN,.08+.42*stone));
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
-        n=normalize(n-grad/max(1.e-7,length(cross(dx,dy))));
+        n=normalize(n-mix(1.,.015,sand)*grad/max(1.e-7,length(cross(dx,dy))));
         float direct=directSun*max(0.,dot(n,sunDir));
-        vec3 rock=mix(vec3(.70,.54,.38),vec3(.34,.32,.30),schist);
+        vec3 rock=mix(vec3(.77,.58,.41),vec3(.345,.31,.325),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
-        rock*=.47+.32*macro.b+.36*chips.g+.23*strata+.15*grit.g-.28*fissure;
+        float relief=.36*macro.b+.53*chips.g+.18*strata+.21*grit.g+.66*ledge.g-.51*fissure-.34*cleft;
+        rock*=max(.17,1.+(.88+.24*schist-.32*stone)*(relief-.97));
+        vec2 seamXY=bed.xz+bed.y*vec2(.19,-.32);
+        float joint=abs(sin(.84*seamXY.x+.54*seamXY.y+2.4*macro.r+1.06*chips.b+.42*grit.g));
+        float gouge=1.-smoothstep(.06,.36,joint);
         rock*=1.-.44*wet;
-        vec3 beach=mix(vec3(.87,.76,.59),vec3(.48,.41,.35),wet);
+        rock*=1.-stone*(.18+.22*gouge+.21*fissure+.26*(1.-smoothstep(0.,3.,point.y)));
+        rock*=1.+stone*(.29*(grit.b-.5)+.32*(chips.r-.5)+.28*(strata-.5));
+        vec3 beach=mix(vec3(.91,.75,.58),vec3(.50,.39,.34),wet);
         beach*=.87+.16*macro.b+.10*grit.r;
-        vec3 shrub=mix(vec3(.19,.23,.13),vec3(.48,.45,.27),chips.b);
+        vec3 shrub=mix(vec3(.39,.35,.23),vec3(.20,.23,.11),smoothstep(.29,.63,canopy));
+        shrub*=.57+.43*ledge.g+.26*chips.b+.20*grit.r;
         vec3 colour=mix(mix(rock,beach,sand),shrub,plants);
-        colour*=vec3(.46,.51,.57)+.23*up+vec3(.70,.62,.49)*direct;
+        colour*=vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct;
         vec3 eye=normalize(cameraPosition-point);
         float grazing=1.-clamp(dot(n,eye),0.,1.);
         colour=mix(colour,vec3(.74,.81,.87),wet*sand*.42*grazing*grazing);
