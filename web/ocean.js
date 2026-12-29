@@ -417,19 +417,21 @@ function headlands(T, spot, grain, reef, tide) {
 // as the water mesh, including the shoreward displacement of steep crests.
 function makeRider(T,scene,sea) {
   const anchor = new T.Vector3(), angles = new T.Vector2(), dive = new T.Vector2();
+  const waitingPose=new T.Vector3(), waitingDive=new T.Vector2();
   const material = new T.ShaderMaterial({
-    uniforms:{...sea,anchor:{value:anchor},angles:{value:angles},dive:{value:dive}},
+    uniforms:{...sea,waitingPose:{value:waitingPose},waitingDive:{value:waitingDive},anchor:{value:anchor},angles:{value:angles},dive:{value:dive}},
     vertexShader: waves + `
-      attribute float seated;
-      uniform vec3 anchor, waiting;
-      uniform vec2 angles, dive;
+      attribute float lineup;
+      uniform vec3 anchor, waiting, waitingPose;
+      uniform vec2 angles, dive, waitingDive;
       varying vec3 tint;
       void main(){
         vec4 unused;
-        vec3 origin=mix(anchor,waiting,seated);
-        vec2 pose=mix(angles,vec2(3.28+.12*sin(clock*.37),.025*sin(clock*.81)),seated);
-        vec2 duck=dive*(1.-seated);
+        vec3 origin=mix(anchor,waiting,lineup);
+        vec2 pose=mix(angles,waitingPose.xy,lineup);
+        vec2 duck=mix(dive,waitingDive,lineup);
         vec3 dir = vec3(sin(pose.x),0.,cos(pose.x));
+        origin += dir*lineup*waitingPose.z;
         vec3 bow = surfaceAt(origin+.75*dir,unused);
         vec3 tail = surfaceAt(origin-.75*dir,unused);
         vec3 centre = surfaceAt(origin,unused);
@@ -508,39 +510,66 @@ function makeRider(T,scene,sea) {
     bone.quaternion.identity();
     return a.clone().lerp(b,.5).addScaledVector(pole,Math.sqrt(length*length-.25*reach*reach));
   }
-  // Draw one seated figure in the same batches as the moving surfer.
-  // Keep it in the water even when the crowd estimate is zero or absent.
-  part(point(0,.02,0),1.08,1,1.12,new T.Color(.78,.9,.9),board);
-  part(point(0,.145,-.1),.17,.12,.13);
-  const collar=point(0,.67,.06);
-  limb(collar,point(0,.14,-.1),.18);
-  part(collar,.082,.085,.08,skin);
-  part(point(0,.8,.09),.094,.121,.106,skin);
-  part(point(0,.86,.07),.1,.088,.112);
-  for (const side of [-1,1]) {
-    const knee=point(.32*side,.01,.22);
-    limb(point(.095*side,.15,-.1),knee,.087);
-    limb(knee,point(.31*side,-.42,.12),.061);
-    const elbow=point(.235*side,.29,.08), hand=point(.19*side,.10,.29);
-    part(point(.145*side,.565,.04),.085,.092,.081);
-    limb(point(.145*side,.565,.04),elbow,.059);
-    limb(elbow,hand,.047);
-    part(hand,.045,.066,.054,skin);
-  }
-  for (const mesh of model.children) {
-    const slots=new Float32Array(mesh.instanceMatrix.count);
-    slots.fill(1,0,mesh.count);
-    mesh.geometry.setAttribute('seated',new T.InstancedBufferAttribute(slots,1));
-    mesh.userData.seated=mesh.count;
-  }
   const {smoothstep:smooth,lerp,clamp} = T.MathUtils;
   const tau = 2*Math.PI;
   const direction = sea.incidence.value;
   const offset = (x,d) => direction.z*(.28*Math.sin(.087*x+.04*d)+.12*Math.sin(.28*x));
-  return () => {
-    const omega = sea.omega.value, k = sea.k.value, period = tau/omega;
-    for (const mesh of model.children) mesh.count=mesh.userData.seated;
-    if (sea.face.value<.45 || period<4) return;
+  // Match the wave shader at the approaching peak, including the set lull.
+  function waveHeight(x,elapsed,phase) {
+    const interval = sea.interval.value;
+    const age = Math.abs(elapsed-interval*Math.round(elapsed/interval));
+    const lull = sea.between.value*(.86+.14*Math.cos(.39*phase+x*.021));
+    const energy = lerp(1,lull,smooth(age*sea.omega.value,4.7,11));
+    return sea.face.value*energy*(.94+.06*Math.cos(.72*phase+x*.037));
+  }
+  const pale = new T.Color(.78,.9,.9);
+  function waitForSet() {
+    const clock=sea.clock.value, omega=sea.omega.value;
+    const x=sea.waiting.value.x, d=-sea.waiting.value.z;
+    const along=direction.x*x+direction.y*(d-29);
+    const phase=sea.k.value*along+omega*(clock-2)+offset(x,d);
+    const peak=tau*Math.round(phase/tau);
+    const elapsed=(phase-peak)/omega;
+    const height=waveHeight(x,clock-2-elapsed+along/sea.groupSpeed.value,peak);
+    // Short periods leave less time to reset between crests.
+    const dt=elapsed/Math.min(1,tau/omega/6);
+    const prone=smooth(height,.5,.95)*smooth(dt,-2.9,-1.45)*(1-smooth(dt,1.5,2.9));
+    const grip=prone*smooth(dt,-1.2,-.78)*(1-smooth(dt,.66,1.18));
+    const duck=smooth(height,.8,1.25)*smooth(dt,-.8,-.16)*(1-smooth(dt,.16,.98));
+    const pitch=.42*grip*(smooth(dt,-.5,.05)+smooth(dt,.05,.55)-1);
+    // Paddle into the set, then drift back to the waiting position.
+    const advance=prone*1.3*smooth(dt,-2.6,-.45)*(1-smooth(dt,-.35,2.5));
+    waitingDive.set(duck,pitch);
+    waitingPose.set(Math.PI+lerp(.44+.15*Math.sin(.58*clock),Math.atan2(direction.x,direction.y),prone),
+                    .035*Math.sin(clock*3.9)*(1-grip),advance);
+    const hip=point(0,.15,-.1-.13*prone);
+    const collar=point(0,.67-.31*prone+.15*grip-.2*duck,.06+.31*prone);
+    part(point(0,.02,0),1,1,1,pale,board);
+    part(hip,.17,.12,.13);
+    limb(collar,hip,.18);
+    part(collar,.082,.085,.08,skin);
+    const head=collar.clone().add(point(0,.13-.04*duck,.04+.06*prone));
+    part(head,.094,.121,.106,skin);
+    part(head.clone().add(point(0,.06,-.02)),.1,.088,.112);
+    for (const side of [-1,1]) {
+      const knee=point((.32-.19*prone)*side,.01+.17*prone,.22-.87*prone);
+      const ankle=point((.31-.2*prone)*side,-.42+.57*prone,.12-1.16*prone);
+      if (side===1) ankle.lerp(point(.07,.1,-.8),grip);
+      limb(hip.clone().add(point(.095*side,0,0)),knee,.087);
+      limb(knee,ankle,.061);
+      const shoulder=collar.clone().add(point(.15*side,-.1,0));
+      const stroke=clock*4.3+side*Math.PI/2;
+      const hand=point(.19*side,.10,.29);
+      hand.lerp(shoulder.clone().add(point(.2*side,-.21-.32*Math.sin(stroke),.55*Math.cos(stroke))),prone);
+      hand.lerp(point(.24*side,.09,.38),grip);
+      const elbow=joint(shoulder,hand,point(0,.8,-.4),.33,point(side,0,0));
+      part(shoulder,.085,.092,.081);
+      limb(shoulder,elbow,.059);
+      limb(elbow,hand,.047);
+      part(hand,.045,.066,.054,skin);
+    }
+  }
+  function ride(omega,k,period) {
     const cycle = 3*period, end = cycle-2, t = sea.clock.value%cycle-2;
     const speed = omega/k, easy = S.level==='beginner';
     const skill = easy ? 0 : S.level==='expert' ? 1 : .65;
@@ -588,12 +617,8 @@ function makeRider(T,scene,sea) {
     const set = Math.floor(sea.clock.value/cycle);
     // Sample the GLSL envelope once at the takeoff crest. Hold that energy
     // through the whole ride instead of resampling as the board advances.
-    const elapsed = set*cycle, interval = sea.interval.value;
-    const ageAtPeak = Math.abs((elapsed+interval/2)%interval-interval/2);
-    const phaseAtPeak = omega*elapsed;
-    const lull = sea.between.value*(.86+.14*Math.cos(.39*phaseAtPeak+peak*.021));
-    const energy = lerp(1,lull,smooth(ageAtPeak*omega,4.7,11));
-    const rideFace = sea.face.value*energy*(.94+.06*Math.cos(.72*phaseAtPeak+peak*.037));
+    const elapsed = set*cycle;
+    const rideFace = waveHeight(peak,elapsed,omega*elapsed);
     const wipe = (rideFace>=1.5 || (rideFace>=.8 && sea.closing.value>=.6)) && set%2===1;
     const age = t-Math.min(.94,ride*.45);
     const flight = wipe ? Math.max(0,age) : 0;
@@ -681,6 +706,19 @@ function makeRider(T,scene,sea) {
         if (y>0) part(point(-.9+r*Math.sin(angle),y,1.3+r*Math.cos(angle)),.025,.04,.025,foam);
       }
     }
+  }
+  return () => {
+    const omega=sea.omega.value, period=tau/omega;
+    for (const mesh of model.children) mesh.count=0;
+    waitForSet();
+    // Each batch starts with the same number of parts for the waiting rider.
+    for (const mesh of model.children) {
+      if (mesh.geometry.hasAttribute('lineup')) continue;
+      const slots=new Float32Array(mesh.instanceMatrix.count);
+      slots.fill(1,0,mesh.count);
+      mesh.geometry.setAttribute('lineup',new T.InstancedBufferAttribute(slots,1));
+    }
+    if (sea.face.value>=.45 && period>=4) ride(omega,sea.k.value,period);
     for (const mesh of model.children) {
       mesh.instanceMatrix.needsUpdate=true;
       mesh.instanceColor.needsUpdate=true;
