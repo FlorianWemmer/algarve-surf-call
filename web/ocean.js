@@ -597,23 +597,25 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
     // peeling section reaches it. Foam can spread ahead of the lip.
     float shape=approach+inside*developed;
     if(shape>0.){
-      // Shorten the front and lengthen the back. The unweighted
-      // mapping preserves extrema and mean at fixed depth.
+      // Shorten the front and lengthen the back in displaced space.
       float orbital=1.-travel*rate*incidence.y;
       // Across 2H a harmonic phase of 2pi/3.7 drops about .73H
       // (20 degrees). Let turbulent sections reach the toe unevenly.
       float boil=sin(1.53*x-2.4*time)*cos(.76*x+1.7*time);
       // Carini et al. (2021), fig. 6: ~22° spilling, ~30° plunging.
-      // Quadratic upper-face fit to harmonicProfile gives peak slope
-      // 2.27 / width, with width measured in local face heights.
+      // Width is in local face heights. The measured slope includes
+      // the displaced crest, underlying profile and pitching lip.
       float width=mix(5.61-1.68*pitching,3.7+.45*crossSea*boil,developed);
-      float front=clamp(width*H*rate/orbital,.24,3.14159265);
+      // Use the sinusoidal displacement already applied to z. The
+      // tangent at the crest overestimates compression down the face.
+      angle+=travel*rate*incidence.y*slope;
+      float front=clamp(width*H*rate,.24,3.14159265);
       // Martins et al. (2018), Fig. 4e. A developed roller spans
-      // about 2.9 local wave heights. Reuse the same orbital compression
-      // and trough limit as the face. Keep the open shoulder clear.
+      // about 2.9 local wave heights. Use crest speed to estimate the
+      // duration in the foam shader, capped at half a cycle.
       // Approximate gradual growth over two roller lengths.
       float toe=min(.5*run,2.91*H);
-      frontAge=developed*min(front,toe*rate/orbital)/omega;
+      frontAge=developed*min(3.14159265,toe*rate/orbital)/omega;
       float u=angle<front ? angle/front : 1.+(angle-front)/(6.2831853-front);
       float energy=pass.z*shape*smoothstep(.25,.8,H);
       y+=a*energy*(harmonicProfile(cos(3.14159265*u))-harmonicProfile(peak));
@@ -699,6 +701,9 @@ vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
     float arc=max(s,0.)+settle*edge*edge/1.7;
     float top=s>0. ? mix(C.y,p.y,settle*(1.-smoothstep(0.,.85,s))) : p.y;
     float wall=top-j.y*j.w*cavity(arc);
+    // Beyond the impact point the cavity has reached its full depth.
+    // Carry the remaining drop down the original face to the trough.
+    wall-=(1.-${jetDepthScale}*j.w)*max(0.,C.y-p.y)*smoothstep(1.,2.,s);
     p.y=mix(p.y,wall,w*(1.-smoothstep(1.25,5.3,s)));
     // Roll the near-impact jet into a spreading band of aerated water.
     float crash=w*smoothstep(.9,1.08,j.z)*(1.-smoothstep(1.25,1.85,j.z));
