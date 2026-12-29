@@ -4,7 +4,7 @@
 // R.together(people, day)                null or {area, from, to, until, people: [{spot, score, reason}, ...]}
 // R.score(person, day, spot, clockHour)  null or {score, forecast, personal, reason}
 // R.rank(people, day, now)               every beach for these people, best first: [{spot, ok, score, from, to, until, scores, good, reasons}, ...]
-// now (optional, clock hour as a number, only for today): leaves out sessions nobody can reach in time. together() takes it too.
+// now (optional, clock hour as a number, only for today): leaves out sessions with less than an hour left. together() takes it too.
 // person: {level, stance, board, paddle}, whatever is missing or null changes nothing. day: one of D.days. No page code, no state.
 function recommend(D) {
   "use strict";
@@ -192,7 +192,7 @@ function recommend(D) {
     return !x ? {score: 0, forecast: 0, personal: 0, reason: SHUT} : {score: one(x[0]), forecast: x[1], personal: one(x[0] - x[1]), reason: reason(q, day, spot, n, n + 1)};
   }
 
-  const arrival = (id, now) => now + (drive[id] + 10) / 60;     // driving, then parking and a look
+  const arrival = (id, now) => now;     // how long you need to get there is yours to judge: with the drive in it, the page sent surfers on the cliff away in the best hour (29 Dec 2026)
 
   // Every beach for these people, also the ones not worth it (ok: false). No Python twin: only the page uses it.
   // One person: the first is best(), as long as it can still be reached; the others follow by score.
