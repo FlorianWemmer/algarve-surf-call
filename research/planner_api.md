@@ -58,6 +58,7 @@ R.score(person, day, spot, clockHour)         // null or {score, forecast, perso
 
 - `D.people`: rules, and per beach `area`, `left` (0 to 1 at the usual NW swell), `sure` (0 to 1), `sources` (count), `parts` (`[["south end","left"], ...]`, ready to show)
 - `day.personal`: `clean`, `left` (% that day), `waves`: arrays in the order of `D.spots`; `closed` as above
+- `day.personal.pull` = `{spotId: "001111"}`, `1` where the current is too strong for beginners (strong or dangerous) in an hour they would get a score for, zeros at the end left out. No window for a beginner contains such an hour, alone, in a group or in the daily call; `R.score()` of the hour stays. `R.rank()` gives a beach that fails only for this `ok: false, pull: true` with the window it would have had (29 Dec 2026)
 - Good wording: `sure` 0.8 or more "only lefts"; 0.5 to 0.8 "mostly" or "more"; below that "both", without a number
 
 ## Examples

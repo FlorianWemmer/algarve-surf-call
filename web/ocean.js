@@ -3180,6 +3180,21 @@ const villageMap=`
     return vec4(townColour(col),weight);
   }`;
 
+// The mapped roads of a beach in the frame of its land, as the houses in village().
+function townRoads(spot) {
+  const area=Object.values(survey.villages).find(v=>v.offsets[spot.id]);
+  if (!area) return null;
+  const [ox,oy]=area.offsets[spot.id], a=spot.facing*Math.PI/180, c=Math.cos(a), s=Math.sin(a), ways=[];
+  for (const [size,...v] of area.ways) {
+    if (size>-4.5) continue;
+    const points=[];
+    for (let j=0;j<v.length;j+=2) { const e=(v[j]-ox)*.1, n=(v[j+1]-oy)*.1; points.push({x:c*e-s*n,z:-29-s*e-c*n}); }
+    if (points.some(p=>Math.hypot(p.x,p.z)<750)) ways.push({points,width:-size});
+  }
+  // The lane to the car park where the map of the town leaves it out.
+  for (const lane of survey.access?.[spot.id]?.lanes ?? []) ways.push({points:lane.map(([x,q])=>({x,z:-29-q})),width:4.4});
+  return {ways,town:area.ways.filter(w=>w[0]>0).length>80};
+}
 function* village(T,spot,coast,light,load,redraw) {
   const {tide,sunDir,directSun,groundDepth,groundVP,sceneTint}=light;
   // OSM x/y decimetres relative to each site's shared origin. Positive size
@@ -3188,7 +3203,7 @@ function* village(T,spot,coast,light,load,redraw) {
   if(!key)return;
   const area=survey.villages[key];
   const [ox,oy]=area.offsets[spot.id],a=spot.facing*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
-  const pos=[],uv=[],col=[],ix=[],houses=[],paved=[],h=coast.geometry.userData.height;
+  const pos=[],uv=[],col=[],ix=[],houses=[],h=coast.geometry.userData.height;
   const canvas=document.createElement('canvas');
   canvas.width=canvas.height=1024;
   const ctx=canvas.getContext('2d');
@@ -3284,7 +3299,6 @@ function* village(T,spot,coast,light,load,redraw) {
       ctx.lineWidth=3;
       ctx.stroke();
     }else{
-      if(size<=-4.5) paved.push({points:ring.map(p=>({x:p.x,z:p.y})),width:-size});
       ctx.strokeStyle='#ff0000';
       ctx.lineWidth=-size;
       ctx.beginPath();
@@ -3441,12 +3455,13 @@ function* village(T,spot,coast,light,load,redraw) {
   const buildings=new T.Mesh(g,material);
   coast.userData.roofs=g;
   coast.add(buildings);
-  const streets=yield* pavedRoads(T,paved,h,light,area.ways.filter(w=>w[0]>0).length>80);
+  const streets=yield* pavedRoads(T,coast.geometry.userData.streets,h,light);
   if (!streets) return;
   coast.add(streets);
   const paving=yield* indexHeights(streets.geometry,8), {ground}=coast.geometry.userData;
   coast.geometry.userData.ground=(x,z)=>Math.max(ground(x,z),paving(x,z));
-  coast.geometry.userData.paved=(x,z)=>paving(x,z)>-Infinity;
+  const asphalt=yield* indexHeights({attributes:streets.geometry.attributes,index:{array:streets.geometry.userData.asphalt}},8);
+  coast.geometry.userData.paved=(x,z)=>asphalt(x,z)>-Infinity;
 }
 // A hipped roof for a plain house of four corners. In the towns with an aerial photo they come from the picture.
 function plainHip(ring,size,house) {
@@ -3866,6 +3881,13 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   }
   yield* refineCliffs(vertices,indices,step,n,survey.cliffs[spot.id],fine,spot.id.startsWith('arrifana') ? 1 : 0);
   yield;
+  const mapped=townRoads(spot);
+  let streets=null;
+  if (mapped) {
+    const bare=yield* indexHeights({attributes:{position:{array:vertices}},index:{array:indices}},step);
+    streets={roads:yield* roadRows(mapped.ways,bare,mapped.town),town:mapped.town,size:fine ? 1.7 : 2.6};
+    yield* gradeRoads(vertices,indices,streets.roads,streets.size);
+  }
   const stackStart=vertices.length/3, firstRockIndex=indices.length;
   for (const {outline,east,north,height,foot,isLion,needle,grid} of stacks) {
     if (grid) {
@@ -3978,6 +4000,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   yield* shadeNormals(T,geometry);
   yield;
   rockContact(rockBed.value,geometry,bearing,firstRockIndex);
+  geometry.userData.streets=streets;
   geometry.userData.ground=geometry.userData.height=yield* indexHeights(geometry,step);
   const scrubSteps=fine ? 12 : 7;
   return new T.Mesh(geometry,new T.ShaderMaterial({
@@ -8782,7 +8805,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
       lineup.bases.length=Math.min(1,lineup.bases.length);
       if (lineup.bases.length) lineup.bases[0].chase=0;
     } else planTrips(lineup,{access:survey.access?.[spot.id],offset,lateral,level:lineup.level,bend:x=>bendAt(arc,width,x),laneDepth});
-    life.settle(survey.access?.[spot.id],{offset,lateral,level:lineup.level,crowd:crowd?.[0],paved:(x,z)=>!!coast.geometry.userData.paved?.(x+lateral,z-offset)});
+    life.settle(survey.access?.[spot.id],{offset,lateral,level:lineup.level,crowd:crowd?.[0],crew:lineup.crew,paved:(x,z)=>!!coast.geometry.userData.paved?.(x+lateral,z-offset)});
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? day().breaker?.[spot.id]?.[S.hour]?.[1] ?? 0;
     const profiles=traceProfiles(section,offset,width,arc,uniforms.tide.value,h[0],uniforms.closing.value,profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data,k);

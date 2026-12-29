@@ -247,6 +247,14 @@ def diary():
     check("no single sighting moves a beach by more than a factor 1.8", max(map(abs, learn.posterior([("amado", 9, 0, 1, 1)], SPOTS, "height").values())) <= math.log(1.8) + 1e-9)
     share = lambda live: [learn.posterior([(s, 1, 0, learn.cam_noise(known[s], live=live), 1)], SPOTS, "height", 1)[s] for s in ("arrifana", "mareta")]
     check("running video moves its spot by about a third, a still by a sixth", all(.28 < x < .38 for x in share(True)) and all(.13 < x < .2 for x in share(False)), (share(True), share(False)))
+    look = lambda t, **k: {"spot": "meia-praia", "date": "2026-12-29", "from": t, "to": t, "face_m": 1.0, "source": "cam", **k}
+    three = [look("07:50"), look("09:20", live=True, reader="blind"), look("16:42", live=True, reader="blind")]
+    def used(day):                                              # share of one day's surprise that a beach takes to a day so many days later
+        obs = [("meia-praia", 1, 0, learn.cam_noise(known["meia-praia"], live=bool(o.get("live"))) * learn.carried(o, three, known["meia-praia"], day), 0) for o in three]
+        return learn.posterior(obs, SPOTS, "height", day)["meia-praia"]
+    check("three webcam looks on one day say much about that day, a third at most about the next and a fifth about later ones", used(0) > .4 and used(1) < .34 and used(3) < .2, (used(0), used(1), used(3)))
+    mine = {**look("10:00"), "source": None}
+    check("what people report is carried on as before", learn.carried(mine, [mine], known["meia-praia"], 5) == 1)
     check("a webcam reading moves its spot by about a sixth", all(abs(learn.posterior([(s, 1, 0, learn.cam_noise(known[s]), 1)], SPOTS, "quality")[s]) < 1 for s in ("arrifana", "mareta")))
     f = model.ROOT / "data/today.json"
     if f.exists():
@@ -356,6 +364,12 @@ def sessions():
     check("an orange warning closes the hour for intermediates too, not for advanced", not build.window(rows, "intermediate") and bool(build.window(rows, "advanced")))
     rows[1] = (9, dict(open_hour, closed=("beginner",)))
     check("an hour closed for beginners closes nothing for experts", not build.window(rows, "beginner") and bool(build.window(rows, "expert")))
+    rows = [(h, dict(open_hour, ws=.9, current={"word": word})) for h, word in ((8, "noticeable"), (9, "weak"), (10, "strong"), (11, "dangerous"), (12, "weak"))]
+    span = lambda *a, **k: (lambda w: w and (w["from"], w["to"]))(build.window(rows, *a, **k))
+    check("beginners never get an hour with a strong current, the others do", span("beginner") == (8, 10) and span("beginner", pull=False) == span("intermediate") == span("advanced") == (8, 13), (span("beginner"), span("advanced")))
+    check("two hours apart are no session: then the reason is the current", not build.window(rows[2:], "beginner")
+          and build.why_not({"mareta": rows[2:]}, "beginner", [S["mareta"]]) == "The current is too strong for beginners.")
+    rows = [(h, open_hour) for h in (8, 9, 10)]
     for reason in ({"closed": model.LEVELS}, {"storm": session.STORMY}):
         rows[1] = (9, dict(open_hour, fit=dict.fromkeys(model.LEVELS, 0), **reason))
         check(f"no session across {reason}", not build.window(rows, "expert"))      # group picks: engine/people_check.py

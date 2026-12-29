@@ -106,16 +106,30 @@ function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
   }
   const ways=[lanes[0],lanes.at(-1)].map(lane=>({lane,way:beachWalk(lane)})).filter(w=>w.way);
   if (!ways.length) return vacate();
-  const road=access.drive.map(place);
-  for (const [n,base] of seats.entries()) {
-    if (n>=access.own) break;
-    const stall=place(access.stalls[n]), {x,z}=stall, last=road.at(-1);
+  const road=access.drive.map(place), taken=[];
+  // The way of a car onto its place and off again.
+  function parking([right,out,given],kind) {
+    const stall=place([right,out]), {x,z}=stall, last=road.at(-1);
     // Nose in, the boot towards the lane he came by.
-    const given=access.stalls[n][2], ahead=(last.x-x)*Math.sin(given)+(last.z-z)*Math.cos(given)>0, yaw=given+(ahead ? Math.PI : 0), f={x:Math.sin(yaw),z:Math.cos(yaw)};
+    const ahead=(last.x-x)*Math.sin(given)+(last.z-z)*Math.cos(given)>0, yaw=given+(ahead ? Math.PI : 0), f={x:Math.sin(yaw),z:Math.cos(yaw)};
     // The last point of the road can lie right behind the stall already.
     const entry={x:x-8*f.x,z:z-8*f.z}, lane=road.length>1 && gap(entry,last)<3 ? road.slice(0,-1) : road, d=gap(entry,lane.at(-1))||1;
     const dir={x:(entry.x-lane.at(-1).x)/d,z:(entry.z-lane.at(-1).z)/d}, back={x:entry.x+7*dir.x,z:entry.z+7*dir.z};
     const arrive=trackWay([...lane,entry,stall],5), reverse=trackWay([stall,entry,back],5), depart=trackWay([back,entry,...lane.slice().reverse()],4);
+    return {stall:{...stall,yaw,kind},f,arrive,reverse,depart,
+      swept:[...sweep(arrive,kind,1.3,arrive.length-60),...sweep(reverse,kind),...sweep(depart,kind,1.3,0,60)]};
+  }
+  let next=0;
+  for (const [n,base] of seats.entries()) {
+    // The next place that nobody has to drive through, and that is reached without driving through a car.
+    let spot=null;
+    while (!spot && next<(access.lot ?? access.own)) {
+      const found=parking(access.stalls[next++],ownKind(n));
+      if (taken.every(o=>!found.swept.some(p=>boxesTouch(p,o.stall)) && !o.swept.some(p=>boxesTouch(p,found.stall)))) spot=found;
+    }
+    if (!spot) break;
+    taken.push(spot);
+    const {stall,f,arrive,reverse,depart}=spot, {x,z,yaw}=stall;
     const door={x:x+1.45*f.z+.35*f.x,z:z-1.45*f.x+.35*f.z}, side={x:x+1.5*f.z-2.3*f.x,z:z-1.5*f.x-2.3*f.z}, gear={x:x-3.5*f.x+.2*f.z,z:z-3.5*f.z-.2*f.x};
     const enter=ways[0], exit=ways.at(-1), start=Math.min(enter.way.length-1,1);
     const walk=trackWay([gear,...enter.way.slice(start)],3), wade=trackWay([wet(enter.lane,enter.lane.landing),wet(enter.lane,enter.lane.distance)],1);
@@ -127,7 +141,7 @@ function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
     };
     const out=trackWay(swim(enter.lane,base),7), home=trackWay(swim(exit.lane,base).reverse(),7);
     const walking=1.32+.1*Math.sin(2.4*base.i), paddling=1.35+.12*Math.sin(5.1*base.i);
-    base.trip={n,base,stall:{...stall,yaw},arrive,reverse,depart,walk,wade,leave,out,home,gear,round:trackWay([door,side,gear],1),walking,paddling,
+    base.trip={n,base,stall:{x,z,yaw},swept:spot.swept,arrive,reverse,depart,walk,wade,leave,out,home,gear,round:trackWay([door,side,gear],1),walking,paddling,
       spans:{...fixedStages,drive:strideTime(arrive.length,8.5,8),walk:strideTime(walk.length,walking,1.6),wade:strideTime(wade.length,.75,1),
         out:strideTime(out.length,paddling,2),in:strideTime(home.length,paddling,2),leave:strideTime(leave.length,walking,1.6),
         away:strideTime(reverse.length,2,1.2)+1.2+strideTime(depart.length,8.5,8)}};
@@ -145,6 +159,18 @@ function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
     for (const name of visitStages) { trip.starts[name]=at; at+=trip.spans[name]; }
     const [name,share]=openings[trip.n%openings.length];
     trip.lead=trip.starts[name]+share*trip.spans[name];
+  }
+  // Two who would meet in the car park come a little earlier or later.
+  for (const [n,{trip}] of route.crew.entries()) {
+    const others=route.crew.slice(0,n).map(b=>b.trip), wanted=trip.lead;
+    const meets=()=>['drive','away'].some(name=>{
+      for (let t=0;t<trip.spans[name];t+=.8) {
+        const clock=trip.starts[name]+t-trip.lead, {car}=tripAt(trip,clock);
+        if (car && others.some(o=>{ const other=tripAt(o,clock).car; return other && boxesTouch(car,other,.5); })) return true;
+      }
+      return false;
+    });
+    for (let j=1;j<=40 && meets();j++) trip.lead=wanted+6*Math.ceil(j/2)*(j%2 ? 1 : -1);
   }
 }
 const roundTime=(trip,clock)=>{ const t=clock+trip.lead; return t-trip.cycle*Math.floor(t/trip.cycle); };
@@ -235,6 +261,22 @@ const turnTo=(from,to)=>{ const d=(to-from)%(2*Math.PI); return d>Math.PI ? d-2*
 // ---------- cars ----------
 // Length, width, height of the rack, distance of the axles from the middle, all in metres.
 const carKinds=[{length:4.1,width:1.76,rack:1.57,axle:1.28},{length:4.9,width:1.90,rack:2.05,axle:1.52},{length:4.55,width:1.82,rack:1.73,axle:1.36}];
+// Whether two cars, or a car and any other box on the ground, come closer than `room`.
+function boxesTouch(a,b,room=.3) {
+  const dx=b.x-a.x, dz=b.z-a.z, size=p=>p.kind===undefined ? p : carKinds[p.kind];
+  if (dx*dx+dz*dz>49) return false;
+  const reach=(p,x,z)=>.5*(size(p).length*Math.abs(Math.sin(p.yaw)*x+Math.cos(p.yaw)*z)+size(p).width*Math.abs(Math.cos(p.yaw)*x-Math.sin(p.yaw)*z));
+  return [a.yaw,a.yaw+Math.PI/2,b.yaw,b.yaw+Math.PI/2].every(yaw=>{
+    const x=Math.sin(yaw), z=Math.cos(yaw);
+    return Math.abs(dx*x+dz*z)<reach(a,x,z)+reach(b,x,z)+room;
+  });
+}
+// Everything a car covers between two places of its way.
+function sweep(way,kind,side=0,from=0,to=way.length) {
+  const out=[];
+  for (let s=Math.max(0,from);s<=to;s+=1.5) out.push({...way.at(s,side),kind});
+  return out;
+}
 const ownKind=n=>[1,0,2,0,1,2,0,2][n%8];
 // How a car stands on the ground: height of the middle, and up or down the slope along and across.
 function carStands({x,z,yaw,kind},level) {
@@ -519,7 +561,8 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     group.add(mesh);
   }
   const bone=new T.Object3D(), tint=new T.Color();
-  let parked=[], roads=[], trees=[], level=()=>0;
+  let parked=[], roads=[], trees=[], trips=[], level=()=>0;
+  const rounds=new Map();
   // What stands still keeps the shape of the ground around it in `kept` until the sun moves on.
   function shade(x,z,yaw,[wide,long,bottom,top],kept={}) {
     if (shades.count>=mostShades) return;
@@ -569,26 +612,43 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate=true;
     for (const name of ['state','box',...rises]) if (mesh.geometry.attributes[name]) mesh.geometry.attributes[name].needsUpdate=true;
   };
-  function settle(access,{offset,lateral,level:height,crowd,paved}) {
+  function settle(access,{offset,lateral,level:height,crowd,paved,crew}) {
     level=height;
-    parked=[];roads=[];trees=[];
+    parked=[];roads=[];trees=[];rounds.clear();trips=(crew ?? []).map(b=>b.trip);
     for (const mesh of all) { mesh.count=0; mesh.visible=false; }
     if (!access) return;
     const place=([x,q])=>({x:x-lateral,z:-29-q+offset});
     // The more people in the water, the fuller the car park behind it.
     const full=Math.min(.86,.26+.016*(crowd ?? 0));
+    roads=access.through.map((way,n)=>({way:trackWay(way.map(place),9),n})).filter(r=>r.way.length>200);
+    // Nobody parks where others drive or walk: the lanes of the traffic, the ways of the surfers and their cars.
+    const lanes=new Map();
+    const keep=p=>{
+      const key=Math.floor(p.x/8)+','+Math.floor(p.z/8), all=lanes.get(key) ?? [];
+      if (!lanes.has(key)) lanes.set(key,all);
+      if (!all.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<.7 && Math.abs(turnTo(q.yaw,p.yaw))<.12 && q.kind===p.kind)) all.push(p);
+    };
+    for (const {way} of roads) for (const side of [-1.55,1.55]) sweep(way,1,side).forEach(keep);
+    for (const trip of trips) {
+      [...trip.swept,...sweep(trip.arrive,1,1.3),...sweep(trip.depart,1,1.3),{...trip.stall,kind:ownKind(trip.n)}].forEach(keep);
+      for (const way of [trip.walk,trip.leave]) for (let s=0;s<way.length;s+=1.5) keep({...way.at(s,1.1),length:1,width:1.6});
+    }
+    const blocked=spot=>{
+      const i=Math.floor(spot.x/8), j=Math.floor(spot.z/8);
+      for (let a=i-1;a<=i+1;a++) for (let b=j-1;b<=j+1;b++) if (lanes.get(a+','+b)?.some(p=>boxesTouch(p,spot,.15))) return true;
+      return false;
+    };
     for (const [n,stall] of access.stalls.entries()) {
       if (parked.length>=mostParked) break;
-      if (n<access.own || hashed(n)>(n<60 ? full : .5*full+.1)) continue;
+      if (hashed(n)>(n<60 ? full : .5*full+.1)) continue;
       const pick=hashed(n+.5), kind=pick<.44 ? 0 : pick<.68 ? 1 : 2;
       const spot={...place(stall),yaw:stall[2]+(hashed(n+.2)<.3 ? Math.PI : 0)+.05*(hashed(n+.7)-.5),kind,paint:paints[Math.floor(hashed(n+.9)*paints.length)]};
-      const {pitch,lean}=carStands(spot,level);
+      const {pitch,lean}=carStands(spot,level), {length,width}=carKinds[kind], s=Math.sin(spot.yaw), c=Math.cos(spot.yaw);
       // Nobody parks on a slope, on the road or in the door of the next car.
-      if (Math.max(Math.abs(pitch),Math.abs(lean))>.2 || paved(spot.x,spot.z) || paved(spot.x+1.8*Math.sin(spot.yaw),spot.z+1.8*Math.cos(spot.yaw))) continue;
-      const reach=[...parked,...access.stalls.slice(0,access.own).map(place)].some(p=>Math.hypot(p.x-spot.x,p.z-spot.z)<2.45);
-      if (!reach) parked.push({...spot,kept:{}});
+      const onRoad=[-.5,0,.5].some(a=>[-.5,.5].some(b=>paved(spot.x+a*length*s+b*width*c,spot.z+a*length*c-b*width*s)));
+      if (Math.max(Math.abs(pitch),Math.abs(lean))>.2 || onRoad || blocked(spot) || parked.some(p=>boxesTouch(p,spot))) continue;
+      parked.push({...spot,kept:{}});
     }
-    roads=access.through.map((way,n)=>({way:trackWay(way.map(place),9),n})).filter(r=>r.way.length>200);
     const stand=(mesh,p,yaw,scale,shadeOf)=>{
       if (mesh.count>=mesh.instanceMatrix.count) return;
       const {x,z}=p, y=level(x,z);
@@ -617,6 +677,27 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     }
     for (const mesh of [pines,palms,lamps]) flush(mesh);
   }
+  // Every road has its cars both ways, with long gaps, forever. All in one direction drive at the same speed.
+  function passing(n,j,clock) {
+    const {way,n:id}=roads[n], back=j%2, k=8*id+j, speed=9.5+2.5*hashed(2*id+back+.1), loop=way.length+1300;
+    const t=clock*speed+loop*(j/8+.09*hashed(k+.3)), round=Math.floor(t/loop), s=t-loop*round;
+    if (s>=way.length || hashed(k+17*round+.8)<.35) return null;
+    const pick=hashed(k+5*round), kind=pick<.5 ? 0 : pick<.7 ? 1 : 2;
+    const at=s=>{ const p=way.at(back ? way.length-s : s,back ? -1.55 : 1.55); if (back) p.yaw+=Math.PI; return {...p,kind}; };
+    // Who would run into a surfer's car or into the traffic of another road stays at home. One look per passage.
+    const key=k+','+round;
+    if (!rounds.has(key)) {
+      let clear=true;
+      if (rounds.size>200) rounds.clear();
+      for (let q=0;q<way.length && clear;q+=5) {
+        const p=at(q), when=(q+loop*(round-j/8-.09*hashed(k+.3)))/speed, meets=other=>other && boxesTouch(p,other,.6);
+        clear=!trips.some(trip=>meets(tripAt(trip,when).car));
+        for (let m=0;m<n && clear;m++) for (let i=0;i<8 && clear;i++) clear=!meets(passing(m,i,when));
+      }
+      rounds.set(key,clear);
+    }
+    return rounds.get(key) ? {...at(s),roll:s,lights:1,paint:paints[Math.floor(hashed(k+3*round+.2)*paints.length)]} : null;
+  }
   function move(route,clock,eye,ahead) {
     // Nothing of this is seen from high above or far behind the camera.
     const seen=({x,z},reach=520)=>{
@@ -626,13 +707,9 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     for (const mesh of [...shells,gates,shades]) mesh.count=0;
     if (eye.y-Math.max(0,level(eye.x,eye.z)||0)<650) {
       for (const p of parked) if (seen(p)) car(p);
-      for (const {way,n} of roads) for (let j=0;j<8 && shells.reduce((a,m)=>a+m.count,0)<mostParked+mostMoving;j++) {
-        // Every road has its cars both ways, with long gaps, forever.
-        const id=8*n+j, speed=9.5+2.5*hashed(id+.1), loop=way.length+1300, t=clock*speed+loop*(j/8+.09*hashed(id+.3)), round=Math.floor(t/loop), s=t-loop*round;
-        if (s>=way.length || hashed(id+17*round+.8)<.35) continue;
-        const p=way.at(j%2 ? way.length-s : s,j%2 ? -1.55 : 1.55), pick=hashed(id+5*round), kind=pick<.5 ? 0 : pick<.7 ? 1 : 2;
-        if (j%2) p.yaw+=Math.PI;
-        if (seen(p,700)) car({...p,kind,roll:s,lights:1,paint:paints[Math.floor(hashed(id+3*round+.2)*paints.length)]});
+      for (let n=0;n<roads.length;n++) for (let j=0;j<8 && shells.reduce((a,m)=>a+m.count,0)<mostParked+mostMoving;j++) {
+        const p=passing(n,j,clock);
+        if (p && seen(p,700)) car(p);
       }
       for (const {trip,i} of route.crew ?? []) {
         const {car:own,person}=tripAt(trip,clock);
@@ -649,42 +726,138 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
   return {settle,move};
 }
 
-// The paved roads as strips on the drawn ground, with a kerb in the towns and lines on the wider ones.
-function* pavedRoads(T,ways,height,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,foamTile},town) {
-  const xyz=[], road=[], faces=[], met=new Map(), key=p=>Math.round(p.x*2)+','+Math.round(p.z*2);
+// Where the paved roads run: rows of points 2.5 m apart with the height of the road. On nearly level ground it
+// lies on the highest point under it. On a slope it is cut into the hill for the larger part and built up for
+// the rest. All roads that meet share the height of the crossing.
+function* roadRows(ways,height,town) {
+  const met=new Map(), key=p=>Math.round(p.x*2)+','+Math.round(p.z*2), ease=v=>v*v*(3-2*v), around=[-1,-.5,0,.5,1];
   for (const {points} of ways) for (const p of points) met.set(key(p),(met.get(key(p)) ?? 0)+1);
-  // A road is level across and lies on the highest ground under it, on a bank where the slope falls away.
-  // All roads that meet share the height of the crossing.
-  const edge=town ? 1.2 : .5, around=[-1,-.5,0,.5,1], ease=v=>v*v*(3-2*v);
-  const summit=p=>Math.max(...around.flatMap(a=>around.map(b=>height(p.x+4*a,p.z+4*b))));
-  let count=0;
-  for (const {points:mapped,width} of ways) {
-    if (count++%5===0) yield;
+  // In a town the many streets stay on top of the ground, a road in the open is laid into it.
+  const flat=town ? 1 : .25;
+  const bed=heights=>{
+    const top=Math.max(...heights), foot=Math.min(...heights), span=top-foot;
+    return {top,steep:Math.min(1,Math.max(0,span-flat)/1.5),y:span<flat ? top : foot+flat+.35*(span-flat)};
+  };
+  const roads=[];
+  for (const [n,{points:mapped,width}] of ways.entries()) {
+    if (n%5===0) yield;
     // A ring runs on a little over its own beginning.
     const ring=mapped.length>3 && key(mapped[0])===key(mapped.at(-1)), points=ring ? [...mapped,mapped[1]] : mapped;
-    const way=trackWay(points,4), half=width/2, crossings=points.filter(p=>met.get(key(p))>1).map(p=>({...p,y:summit(p)}));
+    const way=trackWay(points,4), half=width/2, side=town ? 1.2 : .5;
+    const crossings=points.filter(p=>met.get(key(p))>1).map(p=>({...p,y:bed(around.flatMap(a=>around.map(b=>height(p.x+4*a,p.z+4*b)))).y}));
     const steps=Math.max(1,Math.round(way.length/2.5)), rows=[];
     for (let i=0;i<=steps;i++) {
       const s=way.length*i/steps, at=way.at(s), c=Math.cos(at.yaw), t=Math.sin(at.yaw);
-      rows.push({...at,s,c,t,top:Math.max(...around.map(u=>height(at.x+u*half*c,at.z-u*half*t)))});
+      rows.push({...at,s,c,t,...bed(around.map(u=>height(at.x+u*(half+.4)*c,at.z-u*(half+.4)*t)))});
     }
-    let last=-1;
-    for (const [i,{x,z,s,c,t,top}] of rows.entries()) {
-      const near=rows.slice(Math.max(0,i-3),i+4), smooth=near.reduce((sum,r)=>sum+r.top,0)/near.length;
-      let y=Math.max(smooth,top,rows[i-1]?.top ?? top,rows[i+1]?.top ?? top), free=99;
+    roads.push({half,rows:rows.map((row,i)=>{
+      const near=rows.slice(Math.max(0,i-4),i+5).filter(r=>Number.isFinite(r.y)), mean=near.reduce((sum,r)=>sum+r.y,0)/near.length;
+      const steep=Math.max(...near.map(r=>r.steep)), above=Math.max(mean,row.top,rows[i-1]?.top ?? row.top,rows[i+1]?.top ?? row.top);
+      let y=above+(mean-above)*(town ? steep : 1), free=99;
       for (const p of crossings) {
-        const d=Math.hypot(p.x-x,p.z-z);
+        const d=Math.hypot(p.x-row.x,p.z-row.z);
         free=Math.min(free,d);
-        if (d<14 && Number.isFinite(p.y)) y=Math.max(top,p.y+(y-p.y)*ease(d/14));
+        if (d<14 && Number.isFinite(p.y)) y=p.y+(y-p.y)*ease(d/14);
       }
-      if (!(top>1.6) || Math.abs(x)>775 || Math.abs(z+29)>775) { last=-1; continue; }
+      // Along a slope there is room for a verge, not for a pavement.
+      return {...row,y,free,steep,edge:side+(.45-side)*steep,dug:steep>0 || row.top>y+.02,ok:row.top>1.6 && Number.isFinite(y) && Math.abs(row.x)<=775 && Math.abs(row.z+29)<=775};
+    })});
+  }
+  return roads;
+}
+// Cut the ground for the roads and fill it up below them. Triangles near a road on a slope are halved until they
+// are `size` metres long, always together with their neighbour, so no gap opens. Then every corner moves into the
+// profile of the road: level under it, a steep bank up on one side and down on the other.
+function* gradeRoads(vertices,indices,roads,size) {
+  const cell=8, bins=new Map(), bank=2.4, reach=7;
+  for (const {half,rows} of roads) for (const [i,row] of rows.entries()) {
+    if (!row.ok) continue;
+    const before=rows[i-1]?.ok ? rows[i-1] : row, after=rows[i+1]?.ok ? rows[i+1] : row, climb=(after.y-before.y)/Math.max(1,after.s-before.s);
+    const key=Math.floor(row.x/cell)+','+Math.floor(row.z/cell);
+    if (!bins.has(key)) bins.set(key,[]);
+    bins.get(key).push({...row,climb,wide:half+row.edge+.55*size});
+  }
+  if (!roads.some(r=>r.rows.some(row=>row.dug && row.ok))) return;
+  const close=(x,z,far)=>{
+    const found=[], i=Math.floor(x/cell), j=Math.floor(z/cell), n=Math.ceil(far/cell);
+    for (let a=i-n;a<=i+n;a++) for (let b=j-n;b<=j+n;b++) for (const row of bins.get(a+','+b) ?? []) if (Math.hypot(row.x-x,row.z-z)<far) found.push(row);
+    return found;
+  };
+  const at=i=>[vertices[3*i],vertices[3*i+1],vertices[3*i+2]];
+  let open=[];
+  for (let i=0;i<indices.length;i+=3) open.push(i);
+  for (let round=0;open.length && round<7;round++) {
+    const mids=new Map(), again=[], wanted=new Map();
+    const edge=(a,b)=>a<b ? a+','+b : b+','+a;
+    const split=(a,b)=>{
+      const k=edge(a,b);
+      if (!wanted.has(k)) {
+        const [x,,z]=at(a), [u,,v]=at(b), d=Math.hypot(x-u,z-v);
+        wanted.set(k,d>size && close(.5*(x+u),.5*(z+v),reach+3+.5*d).some(row=>row.dug));
+      }
+      return wanted.get(k);
+    };
+    const mid=(a,b)=>{
+      const k=edge(a,b);
+      if (!mids.has(k)) { const p=at(a), q=at(b); mids.set(k,vertices.length/3); vertices.push(.5*(p[0]+q[0]),.5*(p[1]+q[1]),.5*(p[2]+q[2])); }
+      return mids.get(k);
+    };
+    let count=0;
+    for (const i of open) {
+      if (count++%3000===0) yield;
+      let t=[indices[i],indices[i+1],indices[i+2]], cuts=t.map((a,j)=>split(a,t[(j+1)%3])), n=cuts.filter(Boolean).length;
+      if (!n) continue;
+      while (n<3 && (n===1 ? !cuts[0] : cuts[2])) { t=[t[1],t[2],t[0]]; cuts=[cuts[1],cuts[2],cuts[0]]; }
+      const [a,b,c]=t, ab=mid(a,b), parts=n===1 ? [[a,ab,c],[ab,b,c]] : n===2 ? [[a,ab,mid(b,c)],[ab,b,mid(b,c)],[a,mid(b,c),c]] : [[a,ab,mid(c,a)],[ab,b,mid(b,c)],[mid(c,a),mid(b,c),c],[ab,mid(b,c),mid(c,a)]];
+      parts.forEach((part,j)=>{
+        const to=j ? indices.length : i;
+        for (let k=0;k<3;k++) indices[to+k]=part[k];
+        again.push(to);
+      });
+    }
+    open=again;
+  }
+  yield;
+  for (let i=0;i<vertices.length/3;i++) {
+    if (i%4000===0) yield;
+    const [x,y,z]=at(i);
+    let under=null, low=-Infinity, high=Infinity, rim=null, rims=0;
+    const near=close(x,z,reach+6);
+    if (!near.some(row=>row.dug)) continue;
+    for (const row of near) {
+      const dx=x-row.x, dz=z-row.z;
+      // Beyond the end of a row the next one is responsible. On the outside of a bend they lie further apart.
+      const u=Math.abs(dx*row.c-dz*row.t), on=dx*row.t+dz*row.c;
+      if (Math.abs(on)>1.5+.3*u) continue;
+      const out=u-row.wide, deck=row.y+Math.min(1.5,Math.max(-1.5,on))*row.climb-.14;
+      if (out<=0) { if (!under || u<under.u) under={u,deck,dug:row.dug}; }
+      else if (out<reach) { high=Math.min(high,deck+bank*out); if (row.dug) low=Math.max(low,deck-bank*out); }
+      // Corners next to the rim move onto it, which makes its line clean.
+      if (row.dug && Math.abs(out)<.5*size) { rims++; if (!rim || Math.abs(out)<Math.abs(rim.out)) rim={out,x:-out*Math.sign(dx*row.c-dz*row.t)*row.c,z:out*Math.sign(dx*row.c-dz*row.t)*row.t}; }
+    }
+    if (rim && rims<3) { vertices[3*i]+=rim.x; vertices[3*i+2]+=rim.z; }
+    vertices[3*i+1]=under ? under.dug ? under.deck : Math.min(y,under.deck) : Math.min(Math.max(y,low),high);
+  }
+}
+// The roads as strips, with a kerb in the towns and lines on the wider ones.
+function* pavedRoads(T,{roads,town,size},height,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,foamTile}) {
+  const xyz=[], road=[], verge=[], faces=[], asphalt=[];
+  for (const [n,{half,rows}] of roads.entries()) {
+    if (n%5===0) yield;
+    let last=-1;
+    for (const {x,z,s,c,t,y,free,edge,steep,ok} of rows) {
+      if (!ok) { last=-1; continue; }
       const from=xyz.length/3, foot=side=>{
-        const u=side*(half+edge), drop=Math.min(6,Math.max(0,y-height(x+u*c,z-u*t))), out=u+side*(.25+.8*drop);
-        return [out,Math.max(y-9,height(x+out*c,z-out*t))-.25];
+        // A gravel shoulder covers the rim of the ground that was cut.
+        const u=side*(half+edge+steep*(.55*size+.3)), drop=Math.min(3,Math.max(0,y-height(x+u*c,z-u*t))), out=u+side*(.05+(1-steep)*(.2+.8*drop));
+        return [[out,Math.max(y-4,Math.min(y,height(x+out*c,z-out*t)))-.25],[u,y+.05-.04*steep]];
       };
-      const [left,right]=[foot(-1),foot(1)];
-      for (const [u,h] of [left,[-half-edge,y+.05],[-half,y+.05],[0,y+.07],[half,y+.05],[half+edge,y+.05],right]) { xyz.push(x+u*c,h,z-u*t); road.push(u,s,half,free); }
-      if (last>=0) for (let j=0;j<6;j++) faces.push(last+j,from+j,last+j+1,last+j+1,from+j,from+j+1);
+      for (const [u,h] of [...foot(-1),[-half-edge,y+.05],[-half,y+.05],[0,y+.07],[half,y+.05],[half+edge,y+.05],...foot(1).reverse()]) { xyz.push(x+u*c,h,z-u*t); road.push(u,s,half,free); verge.push(edge); }
+      if (last>=0) for (let j=0;j<8;j++) {
+        const two=[last+j,from+j,last+j+1,last+j+1,from+j,from+j+1];
+        faces.push(...two);
+        if (j===3 || j===4) asphalt.push(...two);
+      }
       last=from;
     }
   }
@@ -692,17 +865,21 @@ function* pavedRoads(T,ways,height,{tide,sunDir,directSun,groundDepth,groundVP,s
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
   g.setAttribute('road',new T.Float32BufferAttribute(road,4));
+  g.setAttribute('verge',new T.Float32BufferAttribute(verge,1));
   g.setIndex(faces);
   g.computeVertexNormals();
+  g.userData.asphalt=asphalt;
   return new T.Mesh(g,new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,
     uniforms:{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,foamTile},
     vertexShader:`
       uniform float tide;
       attribute vec4 road;
+      attribute float verge;
       varying vec3 point,axis;
       varying vec4 lane;
+      varying float rim;
       void main(){
-        axis=normal;lane=road;
+        axis=normal;lane=road;rim=verge;
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
@@ -712,6 +889,7 @@ function* pavedRoads(T,ways,height,{tide,sunDir,directSun,groundDepth,groundVP,s
       uniform sampler2D foamTile;
       varying vec3 point,axis;
       varying vec4 lane;
+      varying float rim;
       void main(){
         vec3 n=normalize(axis);
         if (n.y<0.) n=-n;
@@ -724,10 +902,13 @@ function* pavedRoads(T,ways,height,{tide,sunDir,directSun,groundDepth,groundVP,s
         float dash=smoothstep(0.,.1,fract(lane.y/7.5))*(1.-smoothstep(.42,.46,fract(lane.y/7.5)));
         float lines=(1.-smoothstep(.055,.055+soft,abs(lane.x)))*dash*step(2.7,lane.z)+(1.-smoothstep(.05,.05+soft,abs(abs(lane.x)-lane.z+.22)))*step(2.95,lane.z);
         paint=mix(paint,vec3(.80,.79,.75),clamp(lines,0.,1.)*plain*fade*(.55+.45*grit.b));
-        vec3 side=${town ? 'vec3(.64,.615,.57)*(.93+.14*worn.g)*(1.-.10*step(.94,fract(lane.y*.8))*(1.-smoothstep(.1,.5,fwidth(lane.y))))' : 'mix(vec3(.50,.43,.32),vec3(.60,.53,.41),worn.g)*(.85+.25*grit.g)'};
+        // Slabs where there is room for people, bare ground beside the road elsewhere.
+        vec3 dust=mix(vec3(.42,.38,.31),vec3(.52,.47,.38),worn.g)*(.85+.25*grit.g);
+        float slabs=${town ? 'smoothstep(.75,1.1,rim)*step(4.5,lane.w)' : '0.'};
+        vec3 side=mix(dust,vec3(.56,.54,.50)*(.93+.14*worn.g)*(1.-.10*step(.94,fract(lane.y*.8))*(1.-smoothstep(.1,.5,fwidth(lane.y)))),slabs);
         paint=mix(paint,side,smoothstep(-soft,soft,off)*step(${town ? '4.5' : '0.'},lane.w));
-        paint=mix(paint,vec3(.47,.42,.33)*(.75+.4*grit.g),smoothstep(-soft,soft,off-${town ? '1.2' : '.5'}));
-        ${town ? 'paint=mix(paint,vec3(.78,.765,.73),(1.-smoothstep(.07,.07+soft,abs(off-.07)))*step(4.5,lane.w));' : ''}
+        paint=mix(paint,dust*.9,smoothstep(-soft,soft,off-rim));
+        paint=mix(paint,vec3(.68,.665,.63),(1.-smoothstep(.07,.07+soft,abs(off-.07)))*slabs);
         float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n,sunDir);
         paint*=(vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]+sceneTint[5]*vec3(.76,.65,.52)*sun;
         if (cameraPosition.y<0.) discard;

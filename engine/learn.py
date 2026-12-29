@@ -47,11 +47,24 @@ def save(o):
     file_of(o).write_text(json.dumps(o, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def company(o, others):
+def company(o, others, minutes=60):
     """How many of us looked at the same spot within the hour. Two people at one beach are not two separate proofs."""
     t = lambda x: int(x["from"][:2]) * 60 + int(x["from"][3:5])
-    return sum(x["spot"] == o["spot"] and x["date"] == o["date"] and x.get("face_m") is not None and abs(t(x) - t(o)) <= 60
+    return sum(x["spot"] == o["spot"] and x["date"] == o["date"] and x.get("face_m") is not None and abs(t(x) - t(o)) <= minutes
                and (x.get("source") == "cam") == (o.get("source") == "cam") for x in others)
+
+
+def carried(o, others, spot, days):
+    """How much less a webcam says about a day this many days away from its own (None: about what lasts), as a factor on its uncertainty.
+
+    Several looks at one beach on one day measure the miss of that day better, not what lasts: for other days they count as one. From the
+    second day on, running video counts no more than a picture. 1,255 pairs of old readings: a surprise is worth .3 the next day and .1 to
+    .2 later, on every coast; three live looks carried on .5 (research/carry_over.md). What people report stays as it was."""
+    if o.get("source") != "cam" or days == 0:
+        return 1.0
+    once = math.sqrt(company(o, others, 24 * 60) / company(o, others))
+    live = o.get("live") and o.get("reader") == "blind" and (days is None or abs(days) > 1)
+    return once * (cam_noise(spot) / cam_noise(spot, live=True) if live else 1)
 
 
 def ratings(o):
@@ -262,7 +275,7 @@ def corrections(raw, today=None):
     seen = [o for o in entries() if o["spot"] in known]
     age = lambda o: max(0, (today - date.fromisoformat(o["date"])).days)
     covered = {t[:10] for t in base["times"]}
-    H = []
+    H, looks = [], []
     for o in seen:
         if o["date"] in covered:
             rows = mean_at(base["hours"][o["spot"]], base["times"], o["date"], o["from"], o["to"])
@@ -273,8 +286,13 @@ def corrections(raw, today=None):
             H.append((o["spot"], max(-1.2, min(1.2, math.log(max(.1, o["face_m"]) / o["_model"]))), age(o),
                       math.sqrt(company(o, seen)) * (1 if min(o["face_m"], o["_model"]) > .4 else 1.8) * (cam_noise(known[o["spot"]], live=o.get("live") and o.get("reader") == "blind") if o.get("source") == "cam" else 1.6 if o.get("approx") else 1),
                       date.fromisoformat(o["date"]).toordinal()))   # near flat or not measured: ratios say less
+            looks.append(o)
     sure = {}
-    size = lambda day=None: {k: math.exp(v) for k, v in posterior(H, base["spots"], "height", day).items()}
+    def size(day=None):
+        away = lambda h: None if day is None else day - h[4]
+        obs = [(*h[:3], h[3] * carried(o, seen, known[h[0]], away(h)), h[4]) for h, o in zip(H, looks)]
+        return {k: math.exp(v) for k, v in posterior(obs, base["spots"], "height", day).items()}
+
     height = size()
     daily = {d: size(date.fromisoformat(d).toordinal()) for d in sorted({t[:10] for t in base["times"]})} if H else {}
     today_ = {} if sizes.ON else shared_day(seen, height)        # the fitted structure has its own share for a day the whole coast is off

@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T22:37",
- "data": "2026-12-29T22:36",
+ "made": "2026-12-29T22:55",
+ "data": "2026-12-29T22:55",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -71,8 +71,8 @@
     "meia-praia",
     12,
     17,
-    9.4,
-    0.61,
+    9.3,
+    0.57,
     "Knee to waist, clean, light W offshore. Low tide around 13:00."
    ],
    [
@@ -88,8 +88,8 @@
     10,
     13,
     7.0,
-    0.77,
-    "Waist to chest, clean, hardly any wind. Mid tide, dropping. Close-outs likelier after 13:00."
+    0.72,
+    "Knee to waist, clean, hardly any wind. Mid tide, dropping. Close-outs likelier after 13:00."
    ]
   ],
   "intermediate": [
@@ -98,24 +98,24 @@
     16,
     18,
     6.2,
-    0.81,
+    0.8,
     "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, long walls. Mid tide, rising. Too low before 16:00."
    ],
    [
     "meia-praia",
     14,
     16,
-    6.7,
-    0.69,
+    5.9,
+    0.65,
     "Knee to waist, clean, light NW offshore. Gentle, lip mostly soft, long walls. Low tide, rising. Too low before 14:00."
    ],
    [
-    "praia-da-rocha",
-    10,
-    14,
-    5.4,
-    0.77,
-    "Waist to chest, clean, hardly any wind. Gentle, lip mostly soft, short shoulders. Low tide around 13:00. Close-outs likelier after 14:00."
+    "porto-de-mos",
+    16,
+    18,
+    5.7,
+    0.82,
+    "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, long walls. Mid tide, rising. Too low before 16:00."
    ]
   ],
   "advanced": [
@@ -128,20 +128,20 @@
     "Shoulder to head high, clean, hardly any wind. Punchy, lip may throw, long walls. Mid tide, dropping. Too low after 12:00."
    ],
    [
-    "amado",
-    8,
-    11,
-    6.4,
-    2.01,
-    "Overhead, clean, hardly any wind. Punchy, lip likely throws, short shoulders. Mid tide, dropping."
-   ],
-   [
     "cabanas-velhas",
     14,
     17,
-    5.0,
-    1.11,
+    5.1,
+    1.12,
     "Chest high, clean, light NW cross-wind. Solid, lip mostly soft. Low tide, rising. Too low before 14:00."
+   ],
+   [
+    "amado",
+    16,
+    18,
+    4.5,
+    2.06,
+    "Overhead, mostly clean, light NW onshore. Heavy, lip likely throws, short shoulders. Mid tide, rising."
    ]
   ],
   "expert": [
@@ -149,8 +149,8 @@
     "castelejo",
     8,
     11,
-    7.8,
-    2.37,
+    7.7,
+    2.43,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ],
    [
@@ -158,7 +158,7 @@
     10,
     13,
     8.3,
-    2.54,
+    2.6,
     "Well overhead, clean, hardly any wind. Heavy, lip likely throws. Mid tide, dropping. Too windy after 13:00."
    ],
    [
@@ -166,7 +166,7 @@
     9,
     12,
     7.9,
-    2.31,
+    2.37,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier before 09:00."
    ]
   ]

@@ -71,6 +71,9 @@ function recommend(D) {
     return r[0] !== null && r[1] !== null && !(shut && Number(shut[n]) >= (LEARNING.includes(q.level) ? 1 : 2));
   }
 
+  // The current is too strong for a beginner. The hour keeps its score, but no window may contain it.
+  const barred = (q, day, spot, n) => q.level === "beginner" && (day.personal.pull?.[spot] || "")[n] === "1";
+
   // [score, rating of the level] at place n of D.hours, or null when it is not open.
   function hour(q, day, spot, n) {
     if (!open(q, day, spot, n)) return null;
@@ -122,7 +125,7 @@ function recommend(D) {
   function all(q, day) {
     const at = light(day), out = [];
     for (const id of ids) {
-      const fit = at.map(n => { const x = hour(q, day, id, n); return x && x[0]; });
+      const fit = at.map(n => { const x = barred(q, day, id, n) ? null : hour(q, day, id, n); return x && x[0]; });
       const w = stretch(fit, at);
       if (!w) continue;
       const score = one(total(fit.slice(...w)) / (w[1] - w[0]));
@@ -153,7 +156,7 @@ function recommend(D) {
     const G = P.group, at = light(day), Q = people.map(person);
     const alone = people.map(p => best(p, day)), go = Q.map((_, i) => i).filter(i => alone[i]);
     if (!go.length) return null;
-    const got = go.map(i => Object.fromEntries(ids.map(id => [id, at.map(n => { const x = hour(Q[i], day, id, n); return x && !(x[0] > 0 && bar?.(people[i], id, H[n])) ? x[0] : 0; })])));
+    const got = go.map(i => Object.fromEntries(ids.map(id => [id, at.map(n => { const x = hour(Q[i], day, id, n); return x && !barred(Q[i], day, id, n) && !(x[0] > 0 && bar?.(people[i], id, H[n])) ? x[0] : 0; })])));
     const areas = new Map();
     for (const id of ids) {
       const area = P.spots[id].area || id;
@@ -202,20 +205,20 @@ function recommend(D) {
   function rank(people, day, now, bar) {
     const Q = people.map(person), out = [], least = Q.map(q => P.levels[q.level].least), solo = Q.length === 1;
     const lead = solo && Q[0].plain ? day.picks[Q[0].level].spots : [];
-    for (const {id, levels} of D.spots) {
+    const beach = ({id, levels}, pull) => {                     // pull: false asks what there would be without the rule on strong currents
       const reach = now == null ? -1 : arrival(id, now), at = light(day).filter(n => H[n] + 1 > reach);
       const none = {spot: id, ok: false, score: null, from: null, to: null, until: null, scores: Q.map(() => null), good: Q.map(() => false), reasons: Q.map(() => ""), value: -99};
-      const shut = Q.map((_, k) => bar ? at.map(n => bar(people[k], id, H[n])) : []);
+      const shut = Q.map((q, k) => at.map(n => pull && barred(q, day, id, n) || !!bar?.(people[k], id, H[n])));
       const fits = Q.map((q, k) => at.map((n, i) => { const x = levels.includes(q.level) && !shut[k][i] ? hour(q, day, id, n) : [0, 0]; return x && x[0]; }));
       const alone = fits.map(f => { const w = stretch(f, at); return w ? total(f.slice(...w)) / (w[1] - w[0]) : 0; });
       let suits = Q.map((_, i) => i).filter(i => alone[i] >= least[i]);
       if (!suits.length) suits = [alone.indexOf(Math.max(...alone))];
-      const call = solo && Q[0].plain && day.best[Q[0].level][id], own = call && call[1] - reach >= 1;       // the call of the day, unless it is too late for it
+      const call = solo && Q[0].plain && day.best[Q[0].level][id], own = pull && call && call[1] - reach >= 1;       // the call of the day, unless it is too late for it
       let a, b, scores;
       if (own) { a = H.indexOf(Math.max(call[0], Math.floor(reach))); b = H.indexOf(call[1] - 1) + 1; scores = [levels.includes(Q[0].level) ? call[2] : 0]; }
       else {
         const place = stretch(at.map((_, i) => suits.some(k => fits[k][i] === null) ? null : total(suits.map(k => fits[k][i])) / suits.length), at);
-        if (!place) { out.push(none); continue; }
+        if (!place) return none;
         a = at[place[0]]; b = at[place[1] - 1] + 1;
         scores = fits.map((f, k) => { const v = f.slice(...place); return v.includes(null) || shut[k].slice(...place).includes(true) ? 0 : one(total(v) / v.length); });
       }
@@ -223,7 +226,11 @@ function recommend(D) {
       const score = solo ? scores[0] : liked.length ? one(total(liked) / liked.length) : Math.max(...scores);
       const cost = lerp(drive[id], P.drive_cost) + P.spots[id].unseen + Math.max(...suits.map(i => wait(Q[i], day, id, a + Math.floor((b - a) / 2))));
       const first = own && id === lead[0] ? 50 : 0;              // our call stays on top as long as it can be reached. Then every beach starts equal
-      out.push({spot: id, ok: liked.length > 0, score, from: H[a], to: H[b - 1] + 1, until: until(day, H[b - 1] + 1), scores, good, reasons: Q.map(q => reason(q, day, id, a, b)), value: score - cost + first});
+      return {spot: id, ok: liked.length > 0, score, from: H[a], to: H[b - 1] + 1, until: until(day, H[b - 1] + 1), scores, good, reasons: Q.map(q => reason(q, day, id, a, b)), value: score - cost + first};
+    };
+    for (const s of D.spots) {
+      const x = beach(s, true), y = !x.ok && Q[0].level === "beginner" && solo && beach(s, false);
+      out.push(y && y.ok ? {...y, ok: false, pull: true} : x);   // only the current speaks against this beach: say so
     }
     const suited = x => x.good.filter(Boolean).length;
     out.sort((x, y) => y.ok - x.ok || y.value - x.value);
