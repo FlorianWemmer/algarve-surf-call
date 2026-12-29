@@ -193,7 +193,8 @@ vec3 sky(vec3 v){
 }`;
 
 const water = light + atmosphere + `
-uniform float face, wind, drift, k, omega;
+uniform float face, wind, drift, k, omega, pixelHeight;
+uniform mat4 projectionMatrix;
 varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
@@ -231,8 +232,8 @@ void main(){
   vec2 fine = texture2D(grain,ripple*.026).rg + texture2D(grain,(ripple*2.6-vec2(clock*.53,0.))*.026).gb - 1.;
   // Preserve long swells until a crest spans only a few pixels. Range
   // alone cannot tell whether a wave is still resolved from above.
-  float footprint=k*length(fwidth(p));
-  float resolved=1.-smoothstep(.32,1.3,footprint);
+  float footprint=2.*k*r*r/(pixelHeight*projectionMatrix[1][1]*max(1.,cameraPosition.y));
+  float resolved=(1.-smoothstep(.75,2.5,footprint))*exp(-footprint*footprint/24.);
   vec3 n = normalize(mix(vec3(0.,1.,0.),swellNormal,resolved));
   if(n.y<0.) n=-n;
   // Keep metre-scale facets offshore as the finer capillaries filter away.
@@ -1354,13 +1355,16 @@ function oceanScene(T, canvas) {
     const time=uniforms.clock.value;
     // Static/paused views reuse the previous pass. Update the smaller
     // animated reflections at half rate unless the camera is moving.
-    if (vp.equals(uniforms.shoreMatrix.value) && time-mirroredTime<.06 && time>=mirroredTime) return;
+    const same=vp.equals(uniforms.shoreMatrix.value) && Number.isFinite(mirroredTime);
+    if (same && (time===mirroredTime || (moving && time>mirroredTime && time-mirroredTime<.06))) return;
     mirroredTime=time;
     uniforms.shoreMatrix.value.copy(vp);
     const scale=320/Math.max(canvas.width,canvas.height);
     targetView.setSize(Math.max(1,Math.round(canvas.width*scale)),Math.max(1,Math.round(canvas.height*scale)));
-    renderer.setRenderTarget(targetView);
-    renderer.render(coast,mirror);
+    if (!same) {
+      renderer.setRenderTarget(targetView);
+      renderer.render(coast,mirror);
+    }
     riderView.setSize(targetView.width*2,targetView.height*2);
     renderer.setRenderTarget(riderView);
     // Write the above-water cliff depth before the nearby figures so
@@ -1393,10 +1397,11 @@ function oceanScene(T, canvas) {
     const matrix=new T.Matrix4();
     uniforms[name+'Depth']={value:depth};
     uniforms[name+'VP']={value:matrix};
-    return object=>{
+    return (object,x=0,z=-29)=>{
       cam.position.copy(uniforms.sunDir.value).multiplyScalar(1300);
-      cam.position.z-=29;
-      cam.lookAt(0,0,-29);
+      cam.position.x+=x;
+      cam.position.z+=z;
+      cam.lookAt(x,0,z);
       cam.updateMatrixWorld();
       matrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
       renderer.setRenderTarget(target);
@@ -1413,7 +1418,11 @@ function oceanScene(T, canvas) {
       groundShadow(caster);
       groundDirty=false;
     }
-    riderShadow(riders);
+    // Tonel's lookout is across the stack, sometimes over 100 m
+    // inside the outer break. Follow that group while looking at it.
+    if (beach.spot.id==='tonel' && Math.abs(camera.position.z-coast.position.z+11)<Math.abs(camera.position.z+29))
+      riderShadow(riders,16,coast.position.z-11);
+    else riderShadow(riders);
     renderer.setRenderTarget(null);
   }
 
@@ -1453,6 +1462,18 @@ function oceanScene(T, canvas) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0, previous = 0, dirty = true;
+  let pixelBudget=1400000, slowFrames=0, fastFrames=0;
+  // Keep fine detail when idle. Respond to sustained slow animation,
+  // ignoring the first draw and delays from background tabs.
+  function tuneResolution(dt) {
+    if (!moving || !waterGroup.visible || !previous || dt>140 || dirty) return;
+    slowFrames=dt>54 ? slowFrames+1 : 0;
+    fastFrames=dt<=40 ? fastFrames+1 : 0;
+    if (slowFrames>=10 || fastFrames>=180) {
+      pixelBudget=clamp(pixelBudget*(slowFrames ? .75 : 1.15),560000,1400000);
+      slowFrames=fastFrames=0;
+    }
+  }
   function floorAt(x,z) {
     if (beach && overview.detail.value>0) {
       const east=x-beach.x, north=beach.z-z;
@@ -1468,16 +1489,22 @@ function oceanScene(T, canvas) {
     if (dirty || ms-previous >= 32) {
       if (moving && previous && waterGroup.visible) uniforms.clock.value += Math.min(.12,(ms-previous)/1000);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
+      tuneResolution(ms-previous);
       animate(ms,dt);
       previous = ms;
       dirty = false;
       const w = canvas.clientWidth, h = canvas.clientHeight;
-      const scale = Math.min(devicePixelRatio,1.6,Math.sqrt(560000/(w*h)));
+      const budget=moving && waterGroup.visible ? pixelBudget : 1400000;
+      const scale = Math.min(devicePixelRatio,2.1,Math.sqrt(budget/(w*h)));
       if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
         renderer.setSize(w*scale,h*scale,false);
       camera.aspect = w/h;
       const focus=overview.project(view);
-      const near = beach && (!regional || flight) ? 1-smoothstep(Math.max(view.r,Math.hypot(focus.x,focus.z)*2),510,1550) : 0;
+      // Keep local detail while the camera is still easing out across the
+      // regional handoff, even if the marker UI has already changed.
+      const local=beach && (!regional || flight || (target>=1450 && view.r<target));
+      const near=local ? 1-Math.max(smoothstep(view.r,850,1450),
+        smoothstep(Math.hypot(view.x-beach.x,view.z-beach.z),670,740)) : 0;
       overview.detail.value=near;
       waterGroup.visible=near>0;
       sky.visible=view.pitch<.75;
@@ -1486,7 +1513,9 @@ function oceanScene(T, canvas) {
       const fov=38+26*Math.max(0,1-camera.aspect);
       // Keep the southern headland and the lineup in the portrait frame.
       const bay=beach?.spot.id==='arrifana' ? Math.min(80,2*Math.atan(.361/camera.aspect)*180/Math.PI) : 0;
-      camera.fov = lerp(40,Math.max(fov,bay),near);
+      // Change the field of view slowly enough that zoom remains monotonic.
+      const close=1-smoothstep(Math.log(view.r),Math.log(140),Math.log(1200));
+      camera.fov = lerp(40,Math.max(fov,bay),local ? close : 0);
       camera.updateProjectionMatrix();
       const floor=floorAt(view.x,view.z);
       const eyeX=focus.x+reach*Math.sin(az), eyeZ=focus.z+reach*Math.cos(az);
