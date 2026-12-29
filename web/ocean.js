@@ -2742,7 +2742,10 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         localMask=max(localMask,relief*(1.-smoothstep(.74,.80,max(extent.x,extent.y))));
         float opacity=(1.-detail*localMask)*smoothstep(0.,.045,edge);
         if(opacity<.001) discard;
-        gl_FragColor=vec4(air(c,world,detail),opacity*opacityScale);
+        // The air column is continuous when the beach mesh disappears.
+        // Ease it out as the camera climbs into the overhead map.
+        float airWeight=1.-smoothstep(1450.,6000.,cameraPosition.y);
+        gl_FragColor=vec4(air(c,world,airWeight),opacity*opacityScale);
       }`
   }));
   terrain.position.set(origin.x,0,origin.y);
@@ -2996,7 +2999,7 @@ function oceanScene(T, canvas) {
   sky.renderOrder = 1;
   // The shader writes display RGB directly. A CSS hex value here would
   // be converted to linear and leave a dark rectangle around the map.
-  scene.background = new T.Color(.025,.16,.218);
+  scene.background = new T.Color();
   scene.add(waterGroup);
   sky.frustumCulled=false;
   scene.add(sky);
@@ -3384,7 +3387,11 @@ function oceanScene(T, canvas) {
       const scale = Math.min(devicePixelRatio,2.1,Math.sqrt(budget/(w*h)));
       if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
         renderer.setSize(w*scale,h*scale,false);
-      uniforms.sceneTint.value.setScalar(1).lerp(localTint,near);
+      // Keep the sky and water exposed together across the detail handoff.
+      // Lift the map into daylight only when reading it from above.
+      const overhead=smoothstep(view.pitch,.75,1.2)*smoothstep(view.r,6000,14000);
+      const tint=uniforms.sceneTint.value.setScalar(1).lerp(localTint,1-overhead);
+      scene.background.setRGB(.025*tint.x,.16*tint.y,.218*tint.z);
       overview.detail.value=near;
       waterGroup.visible=near>0;
       sky.visible=view.pitch<.75;
@@ -3623,6 +3630,27 @@ function oceanScene(T, canvas) {
   return (h, spot) => {
     const changed=regional!==S.overview;
     regional=S.overview;
+    // The region keeps the last beach's coordinate frame even when
+    // the selected forecast changes. Refresh the sky in that frame.
+    const sceneBearing=regional ? bearing : spot.facing*Math.PI/180;
+    const [azimuth,altitude]=day().solar[spot.id][S.hour];
+    const sun=azimuth*Math.PI/180-sceneBearing, elevation=altitude*Math.PI/180;
+    uniforms.sunDir.value.set(Math.sin(sun)*Math.cos(elevation),Math.sin(elevation),-Math.cos(sun)*Math.cos(elevation));
+    // WMO 0–3 are sky categories, not measured cloud fractions.
+    // Use a diffuse sky for fog and precipitation. Missing codes retain
+    // the default scattered clouds and never change the forecast.
+    const code=day().sky?.[spot.id]?.[S.hour];
+    const diffuse=code===3 || code>=45;
+    uniforms.cloudBias.value=diffuse ? .29 : code===0 ? -1 : code===1 ? -.1 : 0;
+    uniforms.directSun.value=smoothstep(altitude,0,5)*(diffuse ? .12 : 1);
+    // Solar elevation in local time. Match the day scene at +6 degrees.
+    // Keep a readable blue floor by the end of nautical twilight.
+    const daylight=smoothstep(altitude,-12,6);
+    localTint.set(.22+.78*daylight,.29+.71*daylight,.43+.57*daylight);
+    // The model gives meteorological direction from and wind speed in km/h.
+    const from=(h[3]??0)*Math.PI/180-sceneBearing;
+    const metres=h[3]==null ? 0 : (h[1]??0)/3.6;
+    uniforms.windVelocity.value.set(-Math.sin(from)*metres,Math.cos(from)*metres);
     if (regional) {
       if (changed && !manual) resetCamera();
       invalidate();
@@ -3667,24 +3695,6 @@ function oceanScene(T, canvas) {
     const period = h[5] || 8;
     uniforms.tide.value = day().sea[S.hour];
     coast.material.uniforms.recentHigh.value=day().recentHigh[S.hour];
-    const [azimuth,altitude]=day().solar[spot.id][S.hour];
-    const sun=(azimuth-spot.facing)*Math.PI/180, elevation=altitude*Math.PI/180;
-    uniforms.sunDir.value.set(Math.sin(sun)*Math.cos(elevation),Math.sin(elevation),-Math.cos(sun)*Math.cos(elevation));
-    // WMO 0–3 are sky categories, not measured cloud fractions.
-    // Use a diffuse sky for fog and precipitation. Missing codes retain
-    // the default scattered clouds and never change the forecast.
-    const code=day().sky?.[spot.id]?.[S.hour];
-    const diffuse=code===3 || code>=45;
-    uniforms.cloudBias.value=diffuse ? .29 : code===0 ? -1 : code===1 ? -.1 : 0;
-    uniforms.directSun.value=smoothstep(altitude,0,5)*(diffuse ? .12 : 1);
-    // Solar elevation in local time. Match the day scene at +6 degrees.
-    // Keep a readable blue floor by the end of nautical twilight.
-    const daylight=smoothstep(altitude,-12,6);
-    localTint.set(.22+.78*daylight,.29+.71*daylight,.43+.57*daylight);
-    // The model gives meteorological direction from and wind speed in km/h.
-    const from=((h[3]??0)-spot.facing)*Math.PI/180;
-    const metres=h[3]==null ? 0 : (h[1]??0)/3.6;
-    uniforms.windVelocity.value.set(-Math.sin(from)*metres,Math.cos(from)*metres);
     groundDirty=true;
     const crossing = breakContour(spot,uniforms.tide.value,h[0],uniforms.bay.value);
     const width = uniforms.halfWidth.value = crossing?.width ?? 0;
