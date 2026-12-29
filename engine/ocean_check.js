@@ -125,6 +125,10 @@ survey.waiting={test:{hours:[11,12],north_limit_m:120,groups:[
 ]}};
 const seats=hour=>placeLineup(spot,10,0,[],0,1,10,[12,10,12],.2,1,hour).bases;
 const local=seats(10), spread=seats(11);
+// The outside seat takes the next crest without adding another person.
+assert.equal(local.filter(b=>b.follow).length,1);
+assert.equal(local[2].follow,true);
+assert.equal(lineup(2).bases.some(b=>b.follow),false);
 assert.equal(spread.length,local.length);
 assert.deepEqual(spread.slice(0,5),local.slice(0,5));
 assert.ok(spread.some(b=>b.x>70));
