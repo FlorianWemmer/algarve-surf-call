@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T09:26",
- "data": "2026-12-29T09:26",
+ "made": "2026-12-29T09:38",
+ "data": "2026-12-29T09:38",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -66,8 +66,8 @@
     "mareta",
     9,
     11,
-    7.0,
-    0.41,
+    7.5,
+    0.44,
     "Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too low after 11:00."
    ],
    [
@@ -75,59 +75,59 @@
     9,
     12,
     6.2,
-    0.6,
+    0.71,
     "Knee to waist, clean, light NE cross-wind. Mid tide, dropping."
    ],
    [
-    "luz-beach",
+    "burgau",
     9,
     11,
-    5.9,
-    0.75,
-    "Waist to chest, clean, light NE offshore. Mid tide, dropping. Too windy after 11:00."
+    6.6,
+    0.7,
+    "Knee to waist, clean, light NE cross-wind. Mid tide, dropping. Too windy after 11:00."
    ]
   ],
   "advanced": [
    [
     "arrifana",
-    9,
-    11,
-    7.7,
-    1.74,
-    "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
+    15,
+    17,
+    7.5,
+    1.81,
+    "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Close-outs likelier before 15:00."
    ],
    [
     "cabanas-velhas",
     9,
     14,
-    5.3,
-    1.15,
-    "Chest high, clean, light E offshore. Gentle, lip mostly soft. Low tide around 12:00."
+    6.1,
+    1.24,
+    "Chest high, clean, light E offshore. Solid, lip may throw. Low tide around 12:00."
    ],
    [
     "beliche",
     9,
     11,
-    4.7,
-    1.16,
-    "Chest high, clean, light E offshore. Solid, lip mostly soft, long walls. Mid tide, dropping. Too low after 11:00."
+    5.2,
+    1.24,
+    "Chest high, clean, light E offshore. Solid, lip may throw, long walls. Mid tide, dropping. Too low after 11:00."
    ]
   ],
   "expert": [
    [
     "tonel",
-    9,
-    14,
-    8.2,
-    2.4,
-    "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00."
+    12,
+    17,
+    7.8,
+    2.5,
+    "Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide, rising. Too full after 17:00."
    ],
    [
     "bordeira",
     9,
     11,
     8.2,
-    2.63,
+    2.84,
     "Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 11:00."
    ],
    [
@@ -135,7 +135,7 @@
     9,
     14,
     8.2,
-    2.86,
+    3.09,
     "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Low tide around 12:00."
    ]
   ]
