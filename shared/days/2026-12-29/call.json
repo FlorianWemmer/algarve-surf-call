@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T01:08",
- "data": "2026-12-29T01:07",
+ "made": "2026-12-29T01:12",
+ "data": "2026-12-29T01:12",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -24,17 +24,17 @@
   [
    7,
    12,
-   65
+   70
   ],
   [
-   7,
+   6,
    16,
-   90
+   86
   ],
   [
-   7,
+   5,
    15,
-   93
+   89
   ]
  ],
  "tides": [
@@ -67,7 +67,7 @@
     11,
     6.8,
     0.41,
-    "Ankle to knee, clean, sheltered from the NE wind. Mid tide, dropping. Too low after 11:00."
+    "Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too low after 11:00."
    ],
    [
     "burgau",
@@ -109,7 +109,7 @@
     11,
     4.4,
     1.14,
-    "Chest high, clean, light NE offshore. Solid, lip mostly soft, long walls. Mid tide, dropping. Too low after 11:00."
+    "Chest high, clean, light E offshore. Solid, lip mostly soft, long walls. Mid tide, dropping. Too low after 11:00."
    ]
   ],
   "expert": [

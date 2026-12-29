@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T01:08",
- "data": "2026-12-29T01:07",
+ "made": "2026-12-29T01:12",
+ "data": "2026-12-29T01:12",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -24,17 +24,17 @@
   [
    5,
    8,
-   54
+   58
   ],
   [
    5,
    11,
-   328
+   310
   ],
   [
    11,
    21,
-   328
+   323
   ]
  ],
  "tides": [
@@ -127,20 +127,20 @@
     "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ],
    [
+    "carrapateira-left",
+    10,
+    13,
+    8.1,
+    2.42,
+    "Overhead, clean, hardly any wind. Heavy, lip likely throws. Mid tide, dropping. Too windy after 13:00."
+   ],
+   [
     "cordoama",
     9,
     11,
     7.8,
     2.55,
     "Well overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
-   ],
-   [
-    "carrapateira-left",
-    10,
-    13,
-    8.0,
-    2.42,
-    "Overhead, clean, hardly any wind. Heavy, lip likely throws. Mid tide, dropping. Too windy after 13:00."
    ]
   ]
  },
