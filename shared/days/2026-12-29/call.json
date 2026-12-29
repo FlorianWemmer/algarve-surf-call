@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T08:33",
- "data": "2026-12-29T08:33",
+ "made": "2026-12-29T08:34",
+ "data": "2026-12-29T08:34",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -23,12 +23,12 @@
  "wind": [
   [
    8,
-   14,
+   13,
    68
   ],
   [
    9,
-   18,
+   17,
    89
   ],
   [
@@ -74,7 +74,7 @@
     "meia-praia",
     9,
     12,
-    6.2,
+    6.3,
     0.59,
     "Knee to waist, clean, light NE cross-wind. Mid tide, dropping."
    ],
