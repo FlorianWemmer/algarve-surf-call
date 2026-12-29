@@ -3751,7 +3751,11 @@ function oceanScene(T, canvas) {
     uniforms.bedFrame.value.set(Math.cos(bearing),Math.sin(bearing),29-offset,1/(survey.n*survey.cell_m));
     const crowd=day().light.includes(D.hours[S.hour]) ? day().crowd?.[spot.id]?.[S.hour] : null;
     overview.anchor(spot,offset);
-    if ((fresh || changed) && !manual) home();
+    if ((fresh || changed) && !manual) {
+      // Start a chosen break on its example set. Keep free flight continuous.
+      uniforms.clock.value=0;
+      home();
+    }
     uniforms.face.value = h[0];
     uniforms.omega.value = 2*Math.PI/period;
     uniforms.k.value = waveNumber(period,h[0]);
