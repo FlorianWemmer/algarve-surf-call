@@ -2269,6 +2269,15 @@ function makeRider(T,scene,sea,camera,contact) {
     bone.quaternion.setFromUnitVectors(vertical,axis.normalize());
     part(a.clone().lerp(b,.5),r,length*.5,r,suit,muscle);
   }
+  const fingers=new T.Vector3();
+  function palm(hand,elbow,flat) {
+    fingers.subVectors(hand,elbow).normalize();
+    fingers.multiplyScalar(1-flat);
+    fingers.z+=flat;
+    bone.quaternion.setFromUnitVectors(vertical,fingers.normalize());
+    hand.addScaledVector(fingers,.042*(1-flat));
+    part(hand,.041,.083,.027,skin);
+  }
   function joint(a,b,pole,length,reference) {
     const axis = b.clone().sub(a), reach = Math.min(1.99*length,axis.length());
     axis.normalize();
@@ -2419,7 +2428,7 @@ function makeRider(T,scene,sea,camera,contact) {
       const stroke=clock*(4.3+.21*Math.sin(seed))+seed+side*Math.PI/2;
       const reach=sit*smooth(side*sweep,.12,.96);
       const arc=Math.sin(Math.PI*reach);
-      const hand=point((.19+.22*reach)*side,.11+.084*arc-.14*reach,
+      const hand=point((.19+.22*reach)*side,.077+.084*arc-.107*reach,
                        .29+.12*arc+.185*reach-.012*side*scan);
       // A waiting paddler leans only partway down but still takes a
       // complete stroke. The hands must enter the water to pull.
@@ -2429,7 +2438,8 @@ function makeRider(T,scene,sea,camera,contact) {
       const elbow=joint(shoulder,hand,point(0,.8-.48*recovery*paddle*(1-grip),-.4-.25*sit),.33,point(side,0,0));
       limb(shoulder,elbow,.059);
       limb(elbow,hand,.047);
-      part(hand,.045,.066,.054,skin);
+      // Rest palms on the deck between strokes and turn them onto the rails to dive.
+      palm(hand,elbow,lerp((1-reach)*(1-paddle),1,grip));
     }
   }
   function lipRise(start,wall) {
@@ -2669,10 +2679,7 @@ function makeRider(T,scene,sea,camera,contact) {
       limb(elbow,hand,.044);
       part(elbow,.046,.045,.046);
       // Palm down on the rail while pushing up.
-      const fingers=hand.clone().sub(elbow).normalize();
-      if (plant>0 && reach<1) fingers.lerp(point(0,0,1),plant*(1-reach)).normalize();
-      bone.quaternion.setFromUnitVectors(vertical,fingers);
-      part(hand,.041,.083,.027,skin);
+      palm(hand,elbow,plant*(1-reach));
     }
     falling = false;
     anchor.y=0;
