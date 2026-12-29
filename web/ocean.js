@@ -155,12 +155,14 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
 
 const surface = waves + `
 attribute vec2 spacing;
+varying vec2 rest;
 varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam;
 void main() {
   float stepAngle=k*dot(abs(incidence.xy),spacing);
+  rest=position.xz;
   world = surfaceAtTime(position,clock,stepAngle,crest);
   vec4 unused;
   vec3 dx = surfaceAtTime(position+vec3(.05,0.,0.),clock,stepAngle,unused)-world;
@@ -260,6 +262,7 @@ vec3 sky(vec3 v){
 const water = light + atmosphere + `
 uniform float face, wind, drift, k, omega, pixelHeight;
 uniform mat4 projectionMatrix;
+varying vec2 rest;
 varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
@@ -278,6 +281,7 @@ float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias) {
 #endif
 uniform mat4 shoreMatrix;
 uniform float shoreWeight;
+uniform vec4 wakes[2];
 uniform vec4 bedFrame;
 uniform float tide;
 void main(){
@@ -373,6 +377,24 @@ void main(){
   cover=max(cover,traces*smoothstep(.1,.65,face));
   c *= 1.-.36*shoal;
   c = mix(c,vec3(.87,.96,.97)*(.63+.32*foam+.14*eddy),cover);
+  // Work in the board's undisplaced coordinates so both rails follow
+  // the moving face, even where it folds over in world space.
+  if (r<150.) for(int i=0;i<2;i++) {
+    vec4 w=wakes[i];
+    vec2 delta=rest-w.xy;
+    if(w.w>0. && dot(delta,delta)<12.25) {
+      vec2 axis=vec2(sin(w.z),cos(w.z));
+      float aft=-dot(delta,axis), side=abs(dot(delta,vec2(axis.y,-axis.x)));
+      float wet=w.w*(1.-smoothstep(65.,150.,r));
+      float contact=1.-smoothstep(.25,1.,4.*side*side+aft*aft);
+      c*=1.-.22*contact*wet;
+      float trail=smoothstep(-.31,.25,aft)*(1.-smoothstep(.61,3.4,aft));
+      float lane=.21+.16*max(0.,aft)+(.04+.12*max(0.,aft))*(eddy-.76);
+      float rail=1.-smoothstep(.015,.09+.07*max(0.,aft),abs(side-lane));
+      float churn=.46*smoothstep(.62,1.15,aft)*(1.-smoothstep(0.,.28+max(0.,aft)*.11,side));
+      c=mix(c,vec3(.73,.87,.9),wet*trail*max(rail,churn)*smoothstep(.18,.75,foam));
+    }
+  }
   c*=1.-shade*(.06+.34*cover);
   gl_FragColor=vec4(air(c,world,1.),1.);
 }`;
@@ -1080,6 +1102,7 @@ function makeRider(T,scene,sea) {
     const flight = wipe ? Math.max(0,age) : 0;
     const drop = caught ? (1-smooth(t,ride-.48,ride+.3))*(1-smooth(flight,.45,.94)) : 0;
     const push = smooth(t,0,.72)*drop, stand = smooth(t,.62,1.2)*drop;
+    if (push>0 && wakeCount<2) sea.wakes.value[wakeCount++].set(anchor.x,anchor.z,angles.x,push);
     const plant = smooth(t,-.2,0)*drop;
     const impact = smooth(flight,.56,.87), recovery = smooth(flight,1.18,2.55);
     const separation = smooth(flight,0,.68)*(1-recovery);
@@ -1164,7 +1187,10 @@ function makeRider(T,scene,sea) {
       }
     }
   }
+  let wakeCount;
   return ({bases:lineup,limit}) => {
+    wakeCount=0;
+    for (const wake of sea.wakes.value) wake.w=0;
     const omega=sea.omega.value, period=tau/omega;
     for (const mesh of model.children) mesh.count=0;
     const paired=lineup[0]?.attempt, third=lineup[1]?.attempt;
@@ -1442,7 +1468,7 @@ function oceanScene(T, canvas) {
     return map;
   }
   const profileHeight=profileTexture(), profileRoller=profileTexture();
-  const uniforms = {profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const uniforms = {wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},k:{value:0}};
