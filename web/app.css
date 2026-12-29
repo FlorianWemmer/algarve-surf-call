@@ -91,20 +91,24 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #wave{isolation:isolate;background:linear-gradient(#6fa9d6,color-mix(in oklab,#cfe3ee,var(--sun) calc(var(--warm)*80%)) var(--line),#1f6f80 calc(var(--line) + .2%),#0f4c5c 66%,#0a3441)}
 /* Clear air: the picture of the 3D view with more depth and colour. */
 #ocean{filter:contrast(calc(1.14 + .06*var(--warm))) saturate(calc(1.35 + .1*var(--warm))) brightness(1.04)}
-/* The low sun: the sky glows above the horizon and the light runs towards you on the water. */
-#wave::after{content:"";position:absolute;inset:0;opacity:var(--warm);background:
- radial-gradient(34% 15% at 74% var(--line),color-mix(in oklab,var(--sun),#fff 55%),color-mix(in oklab,transparent,var(--sun) 70%) 38%,transparent),
- linear-gradient(transparent calc(var(--line) - 30%),color-mix(in oklab,transparent,var(--sun) 34%) calc(var(--line) - 10%),color-mix(in oklab,transparent,var(--sun) 72%) var(--line),color-mix(in oklab,transparent,var(--sun) 30%) calc(var(--line) + .3%),transparent calc(var(--line) + 26%)),
- radial-gradient(15% 44% at 74% var(--line),color-mix(in oklab,transparent,var(--sun) 60%),transparent);mix-blend-mode:soft-light}
+/* The low sun (only then: --warm). First the colours of the hour: night blue, rose, amber at the horizon, and the same light on the water. */
+#wave::before{content:"";position:absolute;inset:0;z-index:1;mix-blend-mode:color;opacity:calc(var(--warm)*.78);background:linear-gradient(var(--night),color-mix(in oklab,var(--night),var(--dusk) 45%) calc(var(--line)*.6),var(--dusk) calc(var(--line)*.86),var(--sun) var(--line),color-mix(in oklab,var(--sun),var(--water) 55%) calc(var(--line) + 3%),var(--water) calc(var(--line) + 13%),color-mix(in oklab,var(--water),#0d3a5c 45%))}
+/* Then the light itself, at the side where the sun stands: glow, sun, and its path towards you on the water. */
+#wave::after{content:"";position:absolute;inset:0;z-index:2;mix-blend-mode:screen;opacity:var(--warm);background:
+ radial-gradient(38% 9% at var(--sunx) var(--line),rgb(from #fff0d0 r g b/calc(var(--near)*.95)),rgb(from var(--sun) r g b/calc(var(--near)*.75)) 45%,transparent),
+ radial-gradient(130% 30% at var(--sunx) var(--line),rgb(from var(--sun) r g b/calc(var(--near)*.6)),rgb(from var(--dusk) r g b/.32) 50%,transparent),
+ radial-gradient(16% 46% at var(--sunx) var(--line),rgb(from var(--sun) r g b/calc(var(--near)*.5)),transparent),
+ linear-gradient(transparent calc(var(--line) - 24%),rgb(from var(--dusk) r g b/.42) calc(var(--line) - 9%),rgb(from var(--sun) r g b/.8) var(--line),rgb(from var(--sun) r g b/.42) calc(var(--line) + .3%),rgb(from var(--dusk) r g b/.16) calc(var(--line) + 9%),transparent calc(var(--line) + 24%))}
+@property --line{syntax:"<percentage>";inherits:true;initial-value:40%}
 /* A filter in front of the sky, as on a camera: it deepens the blue, so white words read on any cloud. When the sun is low it is night blue above
    and lets the warm light at the horizon through. --line is where the camera has the horizon. */
-#hero{--line:38%;--deep:color-mix(in oklab,var(--sky),#1d3f7a calc(var(--warm)*80%))}
-#hero::before{content:"";pointer-events:none;bottom:auto;height:min(var(--words,340px),56%);mix-blend-mode:multiply;background:linear-gradient(var(--deep) 40%,color-mix(in oklab,var(--deep),#fff 46%) 62%,color-mix(in oklab,color-mix(in oklab,#fff,var(--sun) calc(var(--warm)*50%)),var(--deep) 12%) 80%,#fff)}
-#hero::after{content:"";pointer-events:none;background:radial-gradient(70% 13% at 74% var(--line),color-mix(in oklab,transparent,color-mix(in oklab,var(--sun),#fff 45%) calc(var(--warm)*80%)),color-mix(in oklab,transparent,var(--sun) calc(var(--warm)*36%)) 45%,transparent),linear-gradient(transparent 66%,rgb(from var(--shade) r g b/.42))}
+#hero{--line:40%;--frame:116%;transition:--line .5s;--deep:color-mix(in oklab,var(--sky),var(--night) calc(var(--warm)*80%))}
+#hero::before{content:"";pointer-events:none;bottom:auto;height:var(--line);mix-blend-mode:multiply;background:linear-gradient(var(--deep) var(--words,54%),color-mix(in oklab,var(--deep),#fff 40%) calc(var(--words,54%) + 18%),#fff 92%)}
+#hero::after{content:"";pointer-events:none;background:linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.42))}
 .over{height:100%;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}
 #answer{margin-bottom:auto}
-#hero:has(.line){--words:420px}
+#hero:has(.line){--words:70%}
 .lede{font-size:var(--m);line-height:24px}
 #answer h1{letter-spacing:-.035em;line-height:1}
 .call{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s3)}
@@ -158,15 +162,8 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 /* One sentence that matters, one quiet line under it. */
 #foot{max-width:var(--max);margin:var(--s6) auto 0;padding:var(--s4) var(--gut) calc(var(--s4) + env(safe-area-inset-bottom));font-size:var(--xs);line-height:20px;color:var(--soft);position:relative}
 #foot::before{content:"";position:absolute;inset:0 var(--gut) auto;border-top:1px solid var(--line)}
-#foot p{max-width:52em}#foot a{color:inherit}
-#foot div{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s4);margin-top:var(--s2)}
-#foot .from{flex:1 0 100%}
-#foot :is(div a,button){min-height:44px;display:inline-flex;align-items:center;gap:var(--s1)}
-#foot div a{text-decoration-color:color-mix(in oklab,transparent,currentColor 40%)}
-#foot button .ic{transition:transform .2s}#foot [aria-expanded=true] .ic{transform:rotate(180deg)}
-#foot :is(div a,button):hover{color:var(--ink)}
-#sources{padding-block:var(--s2)}
-[data-view=log] #foot a[href="#/log"]{display:none}
+#foot a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}#foot a:hover{color:var(--ink);text-decoration:underline}
+#log .from{margin-top:var(--s6);max-width:none;font-size:var(--xs);line-height:20px}#log .from a{color:inherit}
 
 /* who is surfing */
 #who{padding-block:var(--s2) 0}
@@ -505,7 +502,7 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #play::before{content:"";box-sizing:border-box;width:13px;height:15px;border-inline:4px solid currentColor}
 #play.paused::before{border:7px solid transparent;border-left:12px solid currentColor;border-right:0;transform:translateX(2px)}
 #status{position:absolute;top:44%;width:100%;text-align:center;text-shadow:0 2px 6px #001620;padding-inline:20px}
-#scene.still{position:absolute;inset:0;pointer-events:none;background:none}#scene.still #ocean{transition:opacity .6s}#scene.still.wait #ocean{opacity:0}
+#scene.still{position:absolute;inset:0;pointer-events:none;background:none}#scene.still #ocean{height:var(--frame);transition:opacity .6s}#scene.still.wait #ocean{opacity:0}
 #scene.still #sceneTop,#scene.still #closeScene,#scene.still #readout,#scene.still #mapCredit,#scene.still #markers,#scene.still #status{display:none}
 #scene.full{position:fixed;inset:0;z-index:20;height:100dvh}
 #scene.full::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#001420a6,transparent 24%,transparent 70%,#001420cc)}
@@ -540,7 +537,6 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .opts:not(.level) label{--ct:16px;grid-template-columns:1fr;align-content:start}
  .opts:not(.level) .pic{justify-items:start;padding:var(--s3) var(--s3) 0}
  .opts:not(.level) .pic svg{width:auto;height:56px;max-width:calc(100% - 40px)}.opts.five .pic svg{height:96px}
- #foot .from{flex:none}
  #done{margin-inline:0;padding:12px 12px 12px var(--s4);bottom:var(--s3)}#done .btn{padding-inline:var(--s5)}
  .opts:not(.level) .txt b{padding:0}
  .opts:not(.level) .txt{position:static;padding:var(--s2) var(--s3) var(--s3);align-content:start}
@@ -573,8 +569,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #log .cols{display:grid;grid-template-columns:320px minmax(0,1fr);gap:0 var(--s7)}
  .miss{position:sticky;top:var(--s4);align-self:start}
  /* The sentence left, the quiet line at the right edge. */
- #foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--s6)}#foot>p{flex:0 1 52em}#foot div{margin:0}
- #foot #sources{flex:1 0 100%;max-width:none;columns:2;column-gap:var(--s7)}
+ #log .from{columns:2;column-gap:var(--s7)}
  .looks{grid-template-columns:1fr 1fr;gap:var(--s6) var(--s7);margin-top:var(--s2);align-items:start}.looks .more{grid-column:1/-1}
 }
 @media(max-width:389px){
@@ -586,10 +581,10 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .stats>div+div{padding-left:var(--s2)}
 }
 @media(min-width:1024px){
- #hero{--line:27%;height:clamp(560px,76svh,880px)}
- /* The sky gets deeper evenly. Below the horizon only the water behind the words does, the waves on the right keep their light. */
- #hero::before{height:min(520px,64%);-webkit-mask:linear-gradient(#000 112px,transparent 272px),radial-gradient(720px 260px at calc(max(0px,50% - 720px) + 200px) 200px,#000 45%,transparent);mask:linear-gradient(#000 112px,transparent 272px),radial-gradient(720px 260px at calc(max(0px,50% - 720px) + 200px) 200px,#000 45%,transparent)}
- .over{padding-top:104px;padding-bottom:var(--s4)}
+ #hero{--line:42%;--frame:152%;height:clamp(560px,76svh,880px)}
+ /* Behind the words the sky stays darker down to the horizon, as it does on the side away from the sun. */
+ #hero::before{background:radial-gradient(46% 62% at 14% 74%,color-mix(in oklab,var(--deep),#fff 10%) 30%,transparent),linear-gradient(var(--deep) 44%,color-mix(in oklab,var(--deep),#fff 50%) 70%,#fff 94%)}
+ .over{padding-top:80px;padding-bottom:var(--s4)}
  .when{font-size:var(--h)}.over .line,.lede{font-size:var(--l);line-height:28px}
  #card{padding:var(--s2)}
  /* A wide screen has room for one line: the hours, and beside them what they mean. */

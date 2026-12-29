@@ -6175,7 +6175,11 @@ function oceanScene(T, canvas) {
       } else renderer.render(scene,camera);
       film?.end();
       // The page takes its ambient light from this picture. It has to be read before the frame is handed over.
-      if (typeof castLight==='function' && !(ms-lit<900)) { lit=ms; castLight(canvas); }
+      if (typeof castLight==='function' && !(ms-lit<900)) {
+        // Where the horizon stands in the picture, from the top: the page puts the light of a low sun there.
+        const down=Math.asin(clamp(-camera.getWorldDirection(new T.Vector3()).y,-1,1));
+        lit=ms; castLight(canvas,.5-.5*Math.tan(down)/Math.tan(camera.fov*Math.PI/360));
+      }
     }
     if ((moving && (waterGroup.visible || preview)) || blending || flight || view.r!==target) frame=requestAnimationFrame(render);
   }

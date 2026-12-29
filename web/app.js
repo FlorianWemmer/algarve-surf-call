@@ -713,23 +713,18 @@ function drawLog() {
       <p class="soft">Every report corrects the forecast for its beach and the ones nearby.</p></section>
     ${L.length ? `<div class="looks">${show.map(date => { const by = Object.groupBy(L.filter(o => o.date === date), o => o.spot);
       return `<section><header><h2>${relDay(date)}</h2><span>Forecast</span><span>Seen</span></header><ul>${Object.values(by).sort((a, b) => b.some(sized) - a.some(sized)).map(looked).join('')}</ul></section>`; }).join('')}
-      ${show.length < dates.length ? `<button class="more" data-all>Show earlier days${icon('chevron-down', 20)}</button>` : ''}</div>` : ''}</div>`;
+      ${show.length < dates.length ? `<button class="more" data-all>Show earlier days${icon('chevron-down', 20)}</button>` : ''}</div>` : ''}</div>${sources()}`;
 }
 $('log').onclick = e => {
   if (!e.target.closest('[data-all]')) return;
   S.all = true; drawLog();
   const next = $('log').querySelectorAll('.looks h2')[2]; next.tabIndex = -1; next.focus({preventScroll: true});
 };
-function drawFoot() {
-  const b = new Date(D.fetched || D.built), old = (new Date(localNow()) - b) / 36e5;
-  $('foot').innerHTML = `<p>A hobby forecast. Look at the sea before you go in.${day()?.warnings == null && S.view !== 'who' ? ' Official sea warnings not loaded: <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a>.' : ''}</p>
-  <div><span class="from">Forecast from ${b.toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}${old > 20 ? '. <b>Older than a day: ask for an update.</b>' : ''}${D.stale ? `. <b>Not updated this time: ${esc(Object.keys(D.stale).join(', '))}.</b>` : ''}</span><a href="#/log">Forecast accuracy</a><button aria-expanded="false" aria-controls="sources">Sources${icon('chevron-down', 16)}</button></div>
-  <p id="sources" hidden>Waves and wind: Météo-France, DWD, ECMWF and NOAA via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), recalculated for each beach. Satellite view contains modified Copernicus Sentinel data 2025, and paddle-out lines and sandbanks modified Copernicus Sentinel data 2022–2026. Local land imagery cropped, resampled, masked, compressed and shaded from <a href="https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d">Ortofotos 2025</a>. Fonte: Direção-Geral do Território (DGT), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Beach terrain adapted from 2011 DGT and APA coastal LiDAR via IHPT and EMODnet (590_HR_Lidar_Sul and Algarve) and EMODnet DTM 2024, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Gaps include Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the EU and ESA. Not for navigation. Regional terrain via <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a>, produced using Copernicus data and information funded by the European Union (EU-DEM). Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>`;
-}
-$('foot').onclick = e => {
-  const b = e.target.closest('button');
-  if (b) b.setAttribute('aria-expanded', !($('sources').hidden = !$('sources').hidden));
-};
+// One quiet line (Florian, 29 Dec 2026). It leads to the accuracy page, where the sources stand.
+const made = () => new Date(D.fetched || D.built).toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+function drawFoot() { $('foot').innerHTML = `<a href="#/log">Forecast from ${made()}</a>`; }
+// What others may ask us to name, and what did not load this time.
+const sources = () => `<p class="soft from">${D.stale ? `<b>Not updated this time: ${esc(Object.keys(D.stale).join(', '))}.</b> ` : ''}${day()?.warnings == null ? 'Official sea warnings not loaded: <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a>. ' : ''}Waves and wind: Météo-France, DWD, ECMWF and NOAA via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), recalculated for each beach. Satellite view contains modified Copernicus Sentinel data 2025, and paddle-out lines and sandbanks modified Copernicus Sentinel data 2022–2026. Local land imagery cropped, resampled, masked, compressed and shaded from <a href="https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d">Ortofotos 2025</a>. Fonte: Direção-Geral do Território (DGT), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Beach terrain adapted from 2011 DGT and APA coastal LiDAR via IHPT and EMODnet (590_HR_Lidar_Sul and Algarve) and EMODnet DTM 2024, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Gaps include Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the EU and ESA. Not for navigation. Regional terrain via <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a>, produced using Copernicus data and information funded by the European Union (EU-DEM). Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>`;
 
 // ---------- 4. the 3D scene: behind the call on the start page and on every beach, or full screen ----------
 let updateOcean, sea;
@@ -808,9 +803,12 @@ function drawSlide(box) {
   box.querySelectorAll('.hrs i').forEach((x, k) => x.classList.toggle('on', idx[k] === S.hour));
 }
 // Ambient light: the water at the lower edge of the picture shines on into the page. Called by the scene about once a second.
-function castLight(canvas) {
+function castLight(canvas, horizon) {
   if (S.mode !== 'still' || $('glow').hidden) return;
-  const g = $('glow'), c = g.getContext('2d'), h = canvas.height;
+  // The canvas is taller than its frame: the lower edge that is seen lies higher up.
+  const seen = $('hero').offsetHeight / canvas.offsetHeight, line = horizon / seen;
+  if (line > .15 && line < .6) $('hero').style.setProperty('--line', (line * 100).toFixed(1) + '%');
+  const g = $('glow'), c = g.getContext('2d'), h = canvas.height * seen;
   c.setTransform(1, 0, 0, -1, 0, g.height);                     // mirrored, so that it goes on where the picture ends
   c.drawImage(canvas, 0, h * .55, canvas.width, h * .45, 0, 0, g.width, g.height);
   g.classList.add('lit');
@@ -819,11 +817,19 @@ function castLight(canvas) {
 // Pages without a wave take the hour it is now.
 function daylight() {
   const wave = !$('hero').hidden, d = wave ? day() : D.days[homeDay()], h = wave ? S.hour : Math.max(0, D.hours.indexOf(+localNow().slice(11, 13))), id = spots[S.spot] ? S.spot : D.spots[0].id;
-  const high = d.solar?.[id]?.[h]?.[1], grey = (d.sky?.[id]?.[h] ?? 0) > 2, warm = high == null ? 0 : Math.min(1, Math.max(0, (14 - high) / 12)) * (grey ? .7 : 1);
+  const [side, high] = d.solar?.[id]?.[h] ?? [], early = D.hours[h] < 13, grey = (d.sky?.[id]?.[h] ?? 0) > 2, warm = high == null ? 0 : Math.min(1, Math.max(0, (14 - high) / 12)) * (grey ? .8 : 1);
   const root = document.documentElement.style;
   root.setProperty('--warm', warm.toFixed(2));
-  root.setProperty('--sun', D.hours[h] < 13 ? '#ffab92' : '#ff9d52');
-  root.setProperty('--sky', grey ? '#3b7096' : '#1f6fae');
+  root.setProperty('--sun', early ? '#ffbe85' : '#ff8636');
+  root.setProperty('--dusk', early ? '#f0a7a0' : '#d1547c');
+  root.setProperty('--night', early ? '#2f62b5' : '#26348a');      // a morning is fresh and light, an evening deep
+  root.setProperty('--water', early ? '#2b86ab' : '#3a559f');
+  root.setProperty('--sky', grey ? '#2f6f9e' : '#1b6db3');
+  // Where the sun stands in the picture: the camera looks along the beach, at most beaches 30 degrees to the right of straight out (homePose() in ocean.js).
+  // Outside the picture it only colours that side, and the sky opposite the sun stays soft.
+  const look = (spots[id]?.facing ?? 200) + ({arrifana: -68, tonel: 77}[id] ?? 30), off = ((side - look) % 360 + 540) % 360 - 180, view = wideScreen.matches ? 36 : 15;
+  root.setProperty('--sunx', Math.round(Math.max(4, Math.min(96, 50 + 50 * off / view))) + '%');
+  root.setProperty('--near', Math.max(.3, Math.min(1, 1.25 - Math.abs(off) / 110)).toFixed(2));
 }
 function drawScene() {
   daylight();
