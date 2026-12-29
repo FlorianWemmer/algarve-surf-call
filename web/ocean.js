@@ -765,7 +765,12 @@ void main(){
   cover=max(cover,traces*smoothstep(.1,.65,face));
   cover=max(cover,smoothstep(.1,.72,impactFoam*(.55+.9*foam)));
   c *= 1.-.36*shoal;
-  c = mix(c,vec3(.87,.96,.97)*(.63+.32*foam+.14*eddy),cover);
+  // The face steepens and folds through nearly vertical. Project fine
+  // bubble trails down its slope and stretch along the shoreward drift.
+  vec2 thread=(driftFoam-vec2(0.,.52*world.y))*vec2(16.,4.6)+vec2(7.*eddy,3.*foam);
+  float bubbles=texture2D(grain,thread/256.).g-.5;
+  float white=.665+.28*foam+.12*eddy+.12*bubbles;
+  c = mix(c,vec3(.87,.96,.97)*white,cover);
 #ifndef JET
   // Work in the board's undisplaced coordinates so both rails follow
   // the moving face, even where it folds over in world space.
