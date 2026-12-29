@@ -1362,7 +1362,8 @@ function makeRider(T,scene,sea) {
         vec3 dir = vec3(sin(pose.x),0.,cos(pose.x));
         vec3 bow = surfaceAt(origin+.75*dir,unused);
         vec3 tail = surfaceAt(origin-.75*dir,unused);
-        vec3 centre = surfaceAt(origin,unused);
+        vec3 surface = surfaceAt(origin,unused);
+        vec3 centre = surface;
         centre.y = mix(centre.y,-.55,duck.x);
         vec3 forward = normalize(mix(normalize(bow-tail),dir,duck.x)+vec3(0.,duck.y,0.));
         vec3 right = normalize(cross(vec3(0.,1.,0.),forward));
@@ -1371,7 +1372,9 @@ function makeRider(T,scene,sea) {
         vec3 p = centre + basis*(instanceMatrix*vec4(position,1.)).xyz;
         mat3 m = mat3(instanceMatrix);
         vec3 n = normalize(basis*m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
-        level=p.y;
+        // Clip the mirror at this board's local waterline, before the
+        // dive and board trim. The crest and trough move through sea level.
+        level=dot(p-surface,cross(bow-tail,right));
         tint=instanceColor;
         materialNormal=vec4(n,duck.z);
         toEye=cameraPosition-p;
