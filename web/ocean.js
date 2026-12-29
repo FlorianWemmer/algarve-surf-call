@@ -413,7 +413,30 @@ vec3 sky(vec3 v){
   return c+directSun*vec3(1.,.84,.63)*(.42*pow(sun,32.)+1.3*pow(sun,2500.))*mix(1.,transmission,haze);
 }`;
 
-const water = light + atmosphere + `
+const staticShadow = `
+#if __VERSION__ >= 300
+uniform highp sampler2DShadow groundDepth;
+uniform mat4 groundVP;
+float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias) {
+  vec3 q=(vp*vec4(p,1.)).xyz*.5+.5;
+  q.z-=bias;
+  float edge=max(abs(q.x-.5),abs(q.y-.5));
+  return (1.-texture(depthMap,q))*(1.-smoothstep(.43,.5,edge));
+}
+#endif
+`;
+const landLight = staticShadow + `
+float visibilityAt(vec3 point,vec3 plane,vec3 sun) {
+#if __VERSION__ >= 300
+  // Bias along the triangle normal, never along the procedural rock bumps.
+  float cosine=clamp(dot(plane,sun),0.,1.);
+  float bias=.68*(1.-cosine*cosine);
+  return 1.-shadowAt(groundDepth,groundVP,point+bias*plane,.13/2600.);
+#else
+  return 1.;
+#endif
+}`;
+const water = light + atmosphere + staticShadow + `
 uniform float face, wind, drift, k, omega, pixelHeight;
 uniform mat4 projectionMatrix;
 #ifndef JET
@@ -426,14 +449,8 @@ varying float sourceFoam,impactFoam;
 uniform vec3 reef;
 uniform sampler2D bathymetry, shoreView, riderView;
 #if __VERSION__ >= 300
-uniform highp sampler2DShadow groundDepth, riderDepth;
-uniform mat4 groundVP, riderVP;
-float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias) {
-  vec3 q=(vp*vec4(p,1.)).xyz*.5+.5;
-  q.z-=bias;
-  float edge=max(abs(q.x-.5),abs(q.y-.5));
-  return (1.-texture(depthMap,q))*(1.-smoothstep(.43,.5,edge));
-}
+uniform highp sampler2DShadow riderDepth;
+uniform mat4 riderVP;
 #endif
 #if __VERSION__ >= 300
 uniform highp sampler2D shoreDepth;
@@ -808,7 +825,7 @@ function coastHeight(geometry,step) {
   };
 }
 
-function village(T,spot,coast,{tide,sunDir,directSun,sceneTint}) {
+function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint}) {
   // OSM x/y decimetres relative to each site's shared origin. Positive size
   // is approximate building height in m, negative size is nominal road width.
   const area=Object.values(survey.villages).find(p=>p.offsets[spot.id]);
@@ -824,7 +841,7 @@ function village(T,spot,coast,{tide,sunDir,directSun,sceneTint}) {
   ctx.fillRect(-800,-800,1600,1600);
   ctx.lineCap=ctx.lineJoin='round';
 
-  const vertex=(x,y,z,tint,u=0,v=0)=>{uv.push(u,v);col.push(...tint);return pos.push(x,y,z)/3-1};
+  const vertex=(x,y,z,tint,u=0,v=0,clearance=2)=>{uv.push(u,v);col.push(...tint,clearance);return pos.push(x,y,z)/3-1};
   for (const [size,...v] of area.ways) {
     const ring=[];
     for(let j=0;j<v.length;j+=2){
@@ -841,15 +858,15 @@ function village(T,spot,coast,{tide,sunDir,directSun,sceneTint}) {
       const tile=paint<-.28 ? [.71,.66,.58] : [.76+.1*paint,.37+.07*paint,.22];
       for(const p of ring)vertex(p.x,roof,p.y,tile);
       for(const face of faces)ix.push(...face.map(j=>j+base));
-      let prev=ring.at(-1);
-      for(const p of ring){
+      let prev=ring.at(-1),last=heights.at(-1);
+      for(const [j,p] of ring.entries()){
         const span=p.distanceTo(prev)<1.9 ? 0 : Math.round(p.distanceTo(prev)/3.4),levels=(roof-foot+1)/3;
-        const i=vertex(prev.x,foot-1,prev.y,[.50,.48,.44],0,levels);
-        vertex(p.x,foot-1,p.y,[.50,.48,.44],span,levels);
-        vertex(p.x,roof,p.y,[.96,.93,.86],span,0);
-        vertex(prev.x,roof,prev.y,[.96,.93,.86]);
+        const i=vertex(prev.x,foot-1,prev.y,[.50,.48,.44],0,levels,foot-1-last);
+        vertex(p.x,foot-1,p.y,[.50,.48,.44],span,levels,foot-1-heights[j]);
+        vertex(p.x,roof,p.y,[.96,.93,.86],span,0,roof-heights[j]);
+        vertex(prev.x,roof,prev.y,[.96,.93,.86],0,0,roof-last);
         ix.push(i,i+1,i+2,i,i+2,i+3);
-        prev=p;
+        prev=p;last=heights[j];
       }
       ctx.beginPath();
       for(const p of ring)ctx.lineTo(p.x,p.y);
@@ -874,26 +891,29 @@ function village(T,spot,coast,{tide,sunDir,directSun,sceneTint}) {
   g.setIndex(ix);
   g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
-  g.setAttribute('pigment',new T.Float32BufferAttribute(col,3));
-  const material=new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms:{tide,sunDir,directSun,sceneTint},
+  g.setAttribute('pigment',new T.Float32BufferAttribute(col,4));
+  const material=new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms:{tide,sunDir,directSun,groundDepth,groundVP,sceneTint},
     vertexShader:`
       uniform float tide;
-      attribute vec3 pigment;
-      varying vec3 point,paint;
+      attribute vec4 pigment;
+      varying vec3 point; varying vec4 paint;
       varying vec2 wall;
       void main(){
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
         paint=pigment;wall=uv;
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
-    fragmentShader:atmosphere+`
+    fragmentShader:atmosphere+landLight+`
       uniform vec3 sunDir;
       uniform float directSun;
-      varying vec3 point,paint;
+      varying vec3 point; varying vec4 paint;
       varying vec2 wall;
       void main(){
         vec3 n=normalize(cross(dFdx(point),dFdy(point)));
-        vec3 lit=paint*(vec3(.49,.53,.59)+.24*abs(n.y)+vec3(.76,.65,.52)*directSun*max(0.,dot(n,sunDir)));
+        float visible=visibilityAt(point,n,sunDir);
+        vec3 lit=paint.rgb*(vec3(.49,.53,.59)+.24*abs(n.y)+vec3(.76,.65,.52)*visible*directSun*max(0.,dot(n,sunDir)));
+        // Fade the wall into contact with the sloping bed, not a flat floor.
+        lit*=mix(.54,1.,smoothstep(-.15,1.8,paint.a));
         vec2 d=abs(fract(wall)-.5),aa=min(vec2(.22),fwidth(wall));
         vec2 windowPane=1.-smoothstep(vec2(.13,.18),vec2(.20,.26)+aa,d);
         lit*=1.-.63*windowPane.x*windowPane.y*(1.-smoothstep(.27,.75,max(fwidth(wall.x),fwidth(wall.y))));
@@ -905,7 +925,7 @@ function village(T,spot,coast,{tide,sunDir,directSun,sceneTint}) {
   coast.add(new T.Mesh(g,material));
 }
 
-function headlands(T, spot, grain, reef, {tide,sunDir,directSun,bedFrame,sceneTint}) {
+function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint}) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
   const bearing = spot.facing*Math.PI/180, c = Math.cos(bearing), s = Math.sin(bearing);
@@ -1044,7 +1064,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,bedFrame,sceneTi
   geometry.computeVertexNormals();
   geometry.userData.height=coastHeight(geometry,step);
   return new T.Mesh(geometry,new T.ShaderMaterial({
-    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,bedFrame,ortho:{value:null},mapped:{value:0},sceneTint,
+    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,groundDepth,groundVP,bedFrame,ortho:{value:null},mapped:{value:0},sceneTint,
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
     vertexShader:`
@@ -1059,7 +1079,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,bedFrame,sceneTi
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
-    fragmentShader:atmosphere+`
+    fragmentShader:atmosphere+landLight+`
       uniform sampler2D grain;
       uniform vec3 sunDir;
       uniform float schist, zavial, directSun, mapped;
@@ -1108,7 +1128,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,bedFrame,sceneTi
         vec3 n=normalize(mix(base,flatN,.08+.42*stone));
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
         n=normalize(n-mix(1.,.015,sand)*grad/max(1.e-7,length(cross(dx,dy))));
-        float direct=directSun*max(0.,dot(n,sunDir));
+        float direct=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,flatN,sunDir);
         vec3 rock=mix(vec3(.77,.58,.41),vec3(.345,.31,.325),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
         float relief=.36*macro.b+.53*chips.g+.18*strata+.21*grit.g+.66*ledge.g-.51*fissure-.34*cleft;
@@ -1138,7 +1158,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,bedFrame,sceneTi
           float extent=max(abs(bed.x),abs(bed.z));
           colour=mix(colour,vec3(.43,.41,.39)*(.74+.37*direct+.13*grit.g),
                      mask.r*(1.-.62*blend)*(1.-stone)*smoothstep(1.,3.,bed.y)*(1.-smoothstep(725.,790.,extent)));
-          colour*=1.-.28*mask.g;
+          colour*=1.-.44*mask.g;
         #endif
         vec3 eye=normalize(cameraPosition-point);
         float grazing=1.-clamp(dot(n,eye),0.,1.);
@@ -2170,7 +2190,7 @@ function oceanScene(T, canvas) {
       renderer.render(object,cam);
     };
   }
-  const groundShadow=shadowPass('ground',180,512), riderShadow=shadowPass('rider',42,512);
+  const groundShadow=shadowPass('ground',530,1024), riderShadow=shadowPass('rider',42,512);
   function castShadows() {
     if (!groundShadow || !uniforms.directSun.value) return;
     if (groundDirty) {
@@ -2179,7 +2199,17 @@ function oceanScene(T, canvas) {
       if (roofCaster.visible) roofCaster.geometry=coast.children[0].geometry;
       caster.position.copy(coast.position);
       caster.position.y-=uniforms.tide.value;
-      groundShadow(caster);
+      // Keep the water in frame while covering roofs beyond the cove.
+      const center=new T.Vector3(0,0,-29);
+      if(roofCaster.visible){
+        if(!roofCaster.geometry.boundingBox) roofCaster.geometry.computeBoundingBox();
+        const box=roofCaster.geometry.boundingBox;
+        if(!box.isEmpty()){
+          box.getCenter(center).add(caster.position);
+          center.set(center.x*.5,0,(center.z-29)*.5).clampLength(0,245);
+        }
+      }
+      groundShadow(caster,center.x,center.z);
       groundDirty=false;
     }
     // Tonel's lookout is across the stack, sometimes over 100 m
