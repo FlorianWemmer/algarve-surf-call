@@ -47,21 +47,21 @@
    -6,
    "end"
   ],
-  "good": "Sheltered bay under high cliffs. The first call in north wind.",
-  "tip": "Mid tide. Near low, and with more than about 2.5 m of swell outside, it tends to close out.",
-  "hazard": "Rips at both ends after storms, rocks at the south end, shore dump at high tide. Rockfall: keep away from the cliffs.",
+  "good": "Sheltered bay under high cliffs. The first choice in north wind.",
+  "tip": "Best at mid tide. Near low tide, or with more than about 2.5 m of swell at sea, most waves break all at once.",
+  "hazard": "Currents out to sea at both ends after storms. Rocks at the south end. Waves break hard on the sand at high tide. Stones fall from the cliffs: keep away from them.",
   "cam": "arrifana",
   "more": {
    "peaks": [
-    "North end, below the harbour: right running inside, shorter left. Intermediates; smallest waves of the bay on winter swell.",
-    "Centre: both. Beginners when small; schools sit here.",
-    "South end by the rock stack: A-frame, take the left away from the rocks. Intermediate to advanced."
+    "North end, below the harbour: right, shorter left. The smallest waves of the bay in winter. Intermediates.",
+    "Middle: left and right. Beginners when it is small; the surf schools are here.",
+    "South end, by the tall rock: left and right. Take the left, away from the rocks. Intermediate to advanced."
    ],
-   "plan_b": "Lines closing across the whole middle: sit wide north, or try Zavial/Mareta. Whitecaps running into the bay (S-W wind): leave. Barely breaking here usually means Amado or Cordoama has the size you want.",
-   "check": "Clifftop viewpoint beside the car park (37.2956,-8.8656) shows the whole bay; also 37.2959,-8.8730 near the fort for the point. MEO Beachcam runs a live cam here. It looks smaller from the top than it is.",
-   "sand": "Two-year survey: winter storm groups cut rip channels at both ends of the bay and these can stay for months, so expect deeper water and stronger pull at the north and south edges after big swell, with recovery only in calm spells. Early 2026 storms stripped sand from Aljezur beaches badly enough that the council froze new surf licences (April/May 2026) and no artificial refill was planned.",
-   "access": "Paved. Park on the clifftop; the steep road down is residents only. ~5 min walk down, stiff climb back. The beach road was closed for landslip clearing in January and again in March 2026, and harbour-road rockfall clearing was funded in September 2026. The road between Carrapateira and Bordeira village was down to one lane after a landslip in February 2026.",
-   "crowd": "Busiest spot on the coast; on north-wind or oversized days everyone ends up here. Mood mostly relaxed."
+   "plan_b": "Waves breaking all at once across the middle: stay at the north end, or go to Zavial or Mareta. White caps running into the bay: leave. Hardly breaking: Amado or Cordoama will be bigger.",
+   "check": "The cliff top beside the car park shows the whole bay. Waves look smaller from up there than they are.",
+   "sand": "After big winter swells the water is deeper and pulls harder at both ends, sometimes for months.",
+   "access": "Park on the cliff top; the steep road down is for residents. 5 min down on foot, a stiff climb back. After storms the beach road can be closed.",
+   "crowd": "The busiest beach on the coast: in north wind or big swell everybody comes here. Mostly relaxed."
   },
   "wrap": [
    [
@@ -158,19 +158,19 @@
    -34,
    "end"
   ],
-  "good": "Long right over boulders below the harbour. Needs real swell.",
-  "tip": "Wakes up on the day the beach closes out. Wait your turn: mostly locals.",
-  "hazard": "Take-off in front of a rock, shallow boulders, strong current.",
+  "good": "Long right over big stones below the harbour. Needs real swell.",
+  "tip": "Works on days when the beach is too big.",
+  "hazard": "You start right in front of a rock, over shallow stones. Strong current.",
   "cam": "arrifana",
   "more": {
    "peaks": [
-    "Kangaroos: right, 50-150 m, up to ~300 m on the best days. Experts only."
+    "The point (Kangaroos): right, 50 to 150 m, up to 300 m on the best days. Experts only."
    ],
-   "plan_b": "No line wrapping the headland: not on, surf the north end of the beach instead. Sets washing through the rock: too big or too low, watch only.",
-   "check": "Clifftop by the car park (37.2956,-8.8656) or near the fort (37.2959,-8.8730). Watch at least 15 min.",
-   "sand": "Rock bottom, so not bank-dependent. The end section runs onto the beach bars, which are cut by a winter rip channel.",
-   "access": "Same car park as the beach. Paddle out via the channel beside the harbour. Harbour-road rockfall clearing funded September 2026. The road between Carrapateira and Bordeira village was down to one lane after a landslip in February 2026.",
-   "crowd": "Only a few when it is on, mostly locals; wait your turn."
+   "plan_b": "No line of waves around the headland: surf the north end of the beach instead. Waves washing over the rock: too big or too low, only watch.",
+   "check": "The cliff top by the car park, or near the fort. Watch for at least 15 min.",
+   "sand": "Rock, so it changes little. The end of the wave runs onto the beach, where a current flows out in winter.",
+   "access": "Same car park as the beach. The way out is the deep water beside the harbour.",
+   "crowd": "Few surfers, mostly locals. Wait your turn."
   },
   "wrap": [
    [
@@ -247,19 +247,19 @@
    -2,
    "end"
   ],
-  "good": "Wide, empty, exposed. For days when Arrifana is too small.",
-  "tip": "Two hours either side of mid tide. 2 km of dirt road, slow after rain.",
-  "hazard": "Strong rips and nobody around: never alone.",
+  "good": "Wide, empty and open to every swell. For days when Arrifana is too small.",
+  "tip": "Best within two hours of mid tide.",
+  "hazard": "Strong currents. Nobody around, never alone.",
   "cam": null,
   "more": {
    "peaks": [
-    "South-side left: left. Intermediate and up.",
-    "Shifting bars: both. Confident intermediates when small."
+    "South side: left. Intermediate and up.",
+    "Rest of the beach: left and right on moving sandbanks. Good intermediates when it is small."
    ],
-   "plan_b": "White water from cliff to cliff or strong side-drag: go to Arrifana. High tide touching the cliffs: wait 2 h.",
-   "check": "Car park above the beach (37.2475,-8.8669).",
-   "sand": "Bars move with every swell; no survey data. Aljezur municipality as a whole lost a lot of sand in early 2026.",
-   "access": "ER268 turn-off, ~4.6 km; map data shows asphalt at both ends and ~1.5-2 km unpaved in the middle. Passable in a normal car if slow, muddy after rain. ~2-5 min walk. The road between Carrapateira and Bordeira village was down to one lane after a landslip in February 2026.",
+   "plan_b": "White water from cliff to cliff, or a strong current along the beach: go to Arrifana. High tide up to the cliffs: wait 2 hours.",
+   "check": "The car park above the beach.",
+   "sand": "The sandbanks move with every swell.",
+   "access": "Car park above the beach, 2 to 5 min walk. 2 km of the road are dirt: slow but fine in a normal car, muddy after rain.",
    "crowd": "Usually empty."
   },
   "area": "Arrifana",
@@ -323,22 +323,22 @@
    -20,
    "end"
   ],
-  "good": "Long open beach with shifting peaks. Wants E or SE wind.",
-  "tip": "2 to 3 hours before high. Check it together with Amado, 5 minutes away.",
-  "hazard": "Rips pull north and out at the river mouth, worst after rain.",
+  "good": "Long open beach with moving sandbanks. Needs east or south-east wind.",
+  "tip": "Best 2 to 3 hours before high tide. Amado is 5 min away: look at both.",
+  "hazard": "Currents pull north and out to sea at the river mouth, most of all after rain.",
   "cam": null,
   "more": {
    "peaks": [
-    "South-end A-frame: A-frame, longer left. Advanced; at low and small it is a long soft left with a channel (surfcamps.de).",
-    "River-mouth rights: right. Advanced.",
-    "Middle bars: A-frames. Intermediate and up when small.",
-    "North stretch: both. Anyone after space; not when big."
+    "South end: left and right, the left is longer. Advanced. Small and at low tide it is a long, soft left.",
+    "River mouth: right. Advanced.",
+    "Middle: left and right. Intermediate and up when it is small.",
+    "North: left and right, with space. Not when it is big."
    ],
-   "plan_b": "Whitecaps on the bay or a brown, fast river: go to Amado (5 min). Clean but unbroken walls far out: too big, go south coast.",
-   "check": "Clifftop car parks 37.1963,-8.9075 and viewpoints 37.1988,-8.9055 / 37.1984,-8.9097 above the left.",
-   "sand": "Bars shift constantly. After rain the stream runs hard, cuts the sand around the mouth and adds current; some of the best peaks and worst rips form there. Aljezur beaches lost much sand in early 2026.",
-   "access": "Paved. Lower car park by the river (~10 min walk, usually ford the shallow stream; can be deep after rain) or clifftop car parks with boardwalk. The Bordeira boardwalk was to be demolished and rebuilt from November 2026; state now unverified, so expect a closure.",
-   "crowd": "South end busy at weekends; empty after a walk."
+   "plan_b": "White caps, or a brown and fast river: go to Amado. Smooth walls of water far out: too big, go to the south coast.",
+   "check": "The car parks and viewpoints on the cliff above the south end.",
+   "sand": "The sandbanks move all the time. After rain the river cuts through them: some of the best waves and the worst currents are there.",
+   "access": "Car park by the river, 10 min walk. You wade through a shallow stream, which can be deep after rain. Or use the cliff-top car parks and the boardwalk, if it is not closed for rebuilding.",
+   "crowd": "The south end is busy at weekends. Empty a short walk away."
   },
   "area": "Carrapateira",
   "sets": true,
@@ -402,18 +402,18 @@
    "end"
   ],
   "good": "Fast left under the headland, over shallow reef.",
-  "tip": "NW swell, SE wind, low to mid. If nobody is out on a good day, the sand is wrong.",
-  "hazard": "Rocks at the take-off, cliff close by.",
+  "tip": "North-west swell, south-east wind, low to mid tide. Nobody out on a good day means the sand is wrong.",
+  "hazard": "Rocks where you start, cliff close by.",
   "cam": null,
   "more": {
    "peaks": [
-    "The left: left, can barrel. Experts."
+    "One wave: left, can barrel. Experts."
    ],
-   "plan_b": "Sections closing into the cliff: not on, surf the middle bars.",
-   "check": "Viewpoint above it: 37.1984,-8.9097 or 37.1988,-8.9055.",
-   "sand": "Quality depends on sand filling in beside the reef; not known for this winter.",
-   "access": "Clifftop car park; boardwalk rebuild due from November 2026, state unverified.",
-   "crowd": "Locals and experienced regulars; give way."
+   "plan_b": "Waves breaking straight into the cliff: surf the middle of Bordeira instead.",
+   "check": "The viewpoint above it.",
+   "sand": "Only good when sand has filled in beside the reef.",
+   "access": "Cliff-top car park. The boardwalk may be closed for rebuilding.",
+   "crowd": "Locals and regulars. Give way."
   },
   "area": "Carrapateira",
   "sets": true,
@@ -468,22 +468,22 @@
    14,
    "end"
   ],
-  "good": "The all-rounder: several peaks and the most forgiving open beach.",
-  "tip": "Mid to high tide. The north end is cleaner in north wind.",
-  "hazard": "Rip runs out in the middle. Hidden rocks, some never show.",
+  "good": "The all-rounder: several peaks, and easier than the other open beaches.",
+  "tip": "Best at mid to high tide.",
+  "hazard": "A current runs out to sea in the middle. Rocks under the water, some never show.",
   "cam": "praia-do-amado",
   "more": {
    "peaks": [
-    "Car-park peak: left over a submerged rock. Intermediates.",
-    "Middle: A-frames. Intermediate to advanced.",
-    "North end: longer right. Intermediate; the pick in N wind.",
-    "South end by the rocks: left and right, hollower. Advanced."
+    "Below the car park: left over a rock under the water. Intermediates.",
+    "Middle: left and right. Intermediate to advanced.",
+    "North end: longer right, the best part in north wind. Intermediates.",
+    "South end by the rocks: left and right, steeper. Advanced."
    ],
-   "plan_b": "Outer sets closing across the bay: south coast. Too low on water with waves dumping on sand: Bordeira, 5 min away. Whitecaps from the NW: Arrifana, or Beliche on the way home.",
-   "check": "The car park itself; viewpoint on the north headland 37.1731,-8.9082. MEO Beachcam has a cam (praia-do-amado, not \"portimao-praia-do-amado\", which is another beach).",
-   "sand": "Bars decide everything and move often. Aljezur municipality lost much sand in early 2026 and left recovery to nature.",
-   "access": "Paved to large earth car parks right above the sand; ~3-5 min down walkways.",
-   "crowd": "Busy with schools in summer, quiet in winter mornings."
+   "plan_b": "Big waves breaking all at once across the bay: go to the south coast. Waves breaking hard on the sand at low tide: Bordeira, 5 min away. White caps: Arrifana or Beliche.",
+   "check": "The car park, or the viewpoint on the north headland.",
+   "sand": "The sandbanks decide everything and move often.",
+   "access": "Large car parks right above the sand, 3 to 5 min down.",
+   "crowd": "Surf schools in summer, quiet on winter mornings."
   },
   "area": "Carrapateira",
   "sets": true,
@@ -551,22 +551,22 @@
    -8,
    "end"
   ],
-  "good": "Open beach below big cliffs. Shows the state of the whole coast.",
-  "tip": "Rising mid tide. Look from the Miradouro de Cordoama first.",
-  "hazard": "Rips, closeouts at low, hidden rocks towards both ends. Rockfall: keep away from the cliffs.",
+  "good": "Open beach below big cliffs. Shows how big the whole coast is.",
+  "tip": "Best at mid tide, rising.",
+  "hazard": "Currents out to sea. Waves break all at once at low tide. Rocks under the water towards both ends. Stones fall from the cliffs: keep away from them.",
   "cam": "cordoama",
   "more": {
    "peaks": [
-    "Main peak: both. Intermediates; beginners in the inside white water.",
-    "South end: cleaner rights. Advanced.",
-    "North peaks: both. Intermediate and up.",
-    "Outer bar: both. Advanced to expert."
+    "Main peak: left and right. Intermediates; beginners in the white water inside.",
+    "South end: right, cleaner. Advanced.",
+    "North: left and right. Intermediate and up.",
+    "Outer sandbank: left and right. Advanced to expert."
    ],
-   "plan_b": "From the lookout: white water lined up beyond the outer bar means too big, go south coast. Waves unridden though pretty: rocks. N wind texture: Amado north end or Arrifana.",
-   "check": "Miradouro de Cordoama, 37.1056,-8.9386: Castelejo to the left, Cordoama to the right. MEO Beachcam live cam.",
-   "sand": "Bars shift monthly and get rearranged by winter storms.",
-   "access": "Asphalt from Vila do Bispo all the way to the car park (older guides still say dirt). ~3 min walk.",
-   "crowd": "Few on weekdays, busy at weekends; walk for a peak."
+   "plan_b": "White water lined up beyond the outer sandbank: too big, go to the south coast. Good waves with nobody on them: rocks. North wind on the water: the north end of Amado, or Arrifana.",
+   "check": "Miradouro de Cordoama: Castelejo on the left, Cordoama on the right.",
+   "sand": "The sandbanks move every month, and more in winter storms.",
+   "access": "Car park at the beach, 3 min walk. Paved all the way.",
+   "crowd": "Few on weekdays, busy at weekends. Walk for a free peak."
   },
   "area": "Vila do Bispo",
   "sets": true,
@@ -629,21 +629,21 @@
    14,
    "end"
   ],
-  "good": "Peaks between fixed rocks. Holds up in southerly wind.",
-  "tip": "Mid to high tide. Too rocky at low.",
-  "hazard": "Rocks in the line-up, tight take-off, strong bodyboard crew.",
+  "good": "Peaks between rocks. Still works in south wind.",
+  "tip": "Best at mid to high tide. Too many rocks at low tide.",
+  "hazard": "Rocks where surfers wait, and little room to start.",
   "cam": "cordoama",
   "more": {
    "peaks": [
-    "Central A-frame: both. Intermediate; beginners when tiny.",
-    "South-end left: left. Advanced.",
-    "North side: both. Those who know the rocks."
+    "Middle: left and right. Intermediates; beginners when it is tiny.",
+    "South end: left. Advanced.",
+    "North side: left and right. Only if you know the rocks."
    ],
-   "plan_b": "Dry rocks in the take-off: wait for mid. Straight closeouts between the rocks: Cordoama for a longer bar, or south coast if both are maxed.",
-   "check": "Miradouro de Cordoama (37.1056,-8.9386) for both beaches; Miradouro da Grota (37.0963,-8.9517) above the south end.",
-   "sand": "Bars sit between fixed rock, so peaks return to similar places. Pebbles sometimes cover the sand (official guide). No December 2026 information found.",
-   "access": "Asphalt, winding. Small car park at the beach, more on earth ~150 m back. ~2-3 min walk.",
-   "crowd": "Tight take-off; strong local bodyboarders. Wait your turn."
+   "plan_b": "Dry rocks where surfers start: wait for mid tide. Waves breaking all at once between the rocks: Cordoama. Both too big: the south coast.",
+   "check": "Miradouro de Cordoama for both beaches, Miradouro da Grota for the south end.",
+   "sand": "The sand lies between rocks, so the peaks come back to the same places. Some days small stones cover it.",
+   "access": "Small car park at the beach, more space 150 m back. 2 to 3 min walk. Winding, paved road.",
+   "crowd": "Little room and many good bodyboarders. Wait your turn."
   },
   "area": "Vila do Bispo",
   "sets": true,
@@ -706,21 +706,21 @@
    6,
    "end"
   ],
-  "good": "Long, slow left off a red rock. Best in SE wind with mid-size swell.",
-  "tip": "Mid to high tide. Park on top and walk down; the last stretch is rutted.",
-  "hazard": "Remote, no phone signal, strong rips along the point.",
+  "good": "Long, slow left along a red rock. Best in south-east wind with medium swell.",
+  "tip": "Best at mid to high tide.",
+  "hazard": "Far from help, no phone signal. Strong currents along the rocks.",
   "cam": null,
   "more": {
    "peaks": [
-    "The left point: left, 100-250 m, often fat. Longboarders and intermediates at 1-1.5 m, advanced with size.",
-    "Middle A-frames: both. Intermediate; beginners only when tiny.",
-    "North right: right, fast and heavy. Advanced shortboarders."
+    "Point: left, 100 to 250 m, often soft. Longboarders and intermediates at 1 to 1.5 m, advanced when bigger.",
+    "Middle: left and right. Intermediates; beginners only when it is tiny.",
+    "North: right, fast and heavy. Advanced."
    ],
-   "plan_b": "Look from the top before going down: no line running off the red rock means only the middle works. NW wind: turn round, go Beliche or Tonel.",
-   "check": "Miradouro da Ponta Ruiva, 37.0711,-8.9600, before you commit to the descent.",
-   "sand": "Point is rock, so it survives storms better than the beach breaks. No information on the middle bars this winter.",
-   "access": "~5 km dirt track from Sagres or Vila do Bispo, badly rutted and worse each year; last descent needs a 4x4 per the official guide. Do not take a normal rental, above all after rain. Park at the top and walk down.",
-   "crowd": "Few, but it fills when the point turns on; some localism reported."
+   "plan_b": "No line of waves along the red rock: only the middle works. North-west wind: Beliche or Tonel.",
+   "check": "Miradouro da Ponta Ruiva, before you walk down.",
+   "sand": "The point is rock, so storms change it little.",
+   "access": "Park at the top and walk down. 5 km of dirt track with deep ruts: not for a normal car, least of all after rain. The last part needs a 4x4.",
+   "crowd": "Few, more when the point works. Respect the locals."
   },
   "area": null,
   "sets": true,
@@ -784,17 +784,16 @@
    "end"
   ],
   "good": "Wild beach north of the cape, a little sheltered from north wind.",
-  "tip": "Rising mid tide. 10 to 20 minutes on foot down the cliff.",
-  "hazard": "Strong currents, submerged rocks, steep path. Never alone.",
+  "tip": "Best at mid tide, rising.",
+  "hazard": "Strong currents. Rocks under the water, steep path. Never alone.",
   "cam": null,
   "more": {
    "peaks": [
-    "Beach peaks: mostly left, some right. Advanced to expert."
+    "Whole beach: mostly left, some right. Advanced to expert."
    ],
-   "plan_b": "Water moving hard across the bay or no dry sand: Beliche or Tonel instead.",
-   "check": "Clifftop viewpoint 37.0463,-8.9784.",
-   "sand": "None found.",
-   "access": "Asphalt past Beliche towards Torre de Aspa, then ~1 km dirt track; steep trail down the cliff, 10-20 min with a board. Slippery when wet.",
+   "plan_b": "Water moving fast across the bay, or no dry sand: Beliche or Tonel.",
+   "check": "The viewpoint on the cliff top.",
+   "access": "Park on the cliff top, after 1 km of dirt track. A steep trail leads down: 10 to 20 min with a board, slippery when wet.",
    "crowd": "Nearly always empty."
   },
   "area": null,
@@ -858,21 +857,21 @@
    24,
    "end"
   ],
-  "good": "Hollow beach break in a cliff cove. Takes over when Tonel closes out.",
-  "tip": "Mid tide with N to E wind. Works at high tide too, with backwash. Looks smaller from the cliff than it is.",
-  "hazard": "Backwash and waves onto the stones at high tide, shallow banks, rips. Leave the wedge to the bodyboarders.",
+  "good": "Steep, hollow waves in a bay under cliffs. Works when Tonel is too big.",
+  "tip": "Best at mid tide, in north to east wind. High tide works too.",
+  "hazard": "At high tide waves bounce back off the beach and run onto the stones. Shallow sandbanks. Currents out to sea.",
   "cam": null,
   "more": {
    "peaks": [
-    "The wedge: left. Experts; the bodyboarders' peak, leave it to them.",
-    "Middle banks: left and right. Advanced; walk away from the stairs for space.",
-    "West cove: direction not known. Not described as a surf peak; cut-off risk on a rising tide."
+    "Under the east cliff (the wedge): steep left. Experts; leave it to the bodyboarders.",
+    "Middle: left and right. Advanced. More space away from the stairs.",
+    "West side: the rising tide can cut you off."
    ],
-   "plan_b": "Lines closing out across the whole cove, or backwash meeting the sets at high tide. From the 30-40 m cliff it always looks smaller than it is. Too small: go to Tonel. Too big: go to Mareta, or Zavial if you are an expert.",
-   "check": "Top of the stairs beside the car park shows the whole cove. No cam; the nearest is Tonel.",
-   "sand": "Banks are shallow and shift often; the swell comes out of deep water onto them, which is why it is hollow. Sand on the west side can vanish at high tide. No source describes a stable midwinter layout, so check after every big swell.",
-   "access": "On the N268 between Sagres and the cape. Roadside car park at the cliff top, then about 100 steps; 3-5 min down.",
-   "crowd": "Quiet when marginal, packed when on, worst at weekends. Territorial bodyboard crew on the wedge."
+   "plan_b": "Waves breaking all at once across the whole bay: too big, go to Mareta, or to Zavial if you are an expert. Too small: Tonel.",
+   "check": "The top of the stairs beside the car park. Waves look smaller from up there than they are.",
+   "sand": "Shallow sandbanks that move often. The sand on the west side can vanish at high tide.",
+   "access": "Car park by the road at the cliff top, then about 100 steps: 3 to 5 min down.",
+   "crowd": "Packed when it is good, most of all at weekends."
   },
   "area": "Sagres",
   "sets": true,
@@ -943,22 +942,22 @@
    32,
    "end"
   ],
-  "good": "The swell magnet of Sagres and the first check of the day.",
-  "tip": "Low to mid tide. Flat here means flat on the whole south coast.",
-  "hazard": "Rocks around the stack, strong rips beside it, clean-up sets.",
+  "good": "The biggest waves of Sagres. Look here first.",
+  "tip": "Best at low to mid tide. Flat here means flat on the whole south coast.",
+  "hazard": "Rocks around the tall rock in the water, strong currents beside it. Now and then much bigger waves break further out.",
   "cam": "sagres",
   "more": {
    "peaks": [
-    "North side (right of the stack, facing the sea): mostly right. Advanced: usually smaller but punchier; rocks in the shorebreak.",
-    "South side (left of the stack): left and right. Bigger, stronger waves; advanced and expert.",
-    "Stack A-frame: hollow left, wedging right. Experts.",
-    "Hidden beach: mellow. Small days only; do not get cut off by the tide."
+    "North side, right of the tall rock: mostly right. Often smaller but stronger, with rocks near the sand. Advanced.",
+    "South side, left of the rock: left and right, bigger. Advanced and expert.",
+    "At the rock: hollow left, steep right. Experts.",
+    "Hidden beach: soft waves on small days. Don’t let the tide cut you off."
    ],
-   "plan_b": "Whitewater right across the bay and no gap by the stack means closed out. Try Beliche (advanced) or Mareta (everyone else). Flat here means flat on the whole south coast: go to the west coast.",
-   "check": "Car park and viewpoint above the beach. MEO Beachcam 'Sagres' cam looks at Tonel.",
-   "sand": "Shifting banks on a rock base. The local guide found the paddle-out channel missing on a 3.5 m day in March 2026. No published midwinter layout.",
-   "access": "Below the fortress, edge of town. Car park at the top, 2-5 min down a steep track.",
-   "crowd": "Everyone checks it first; busiest line-up in Sagres. Some localism, manageable."
+   "plan_b": "White water right across the bay and no gap beside the rock: too big. Go to Beliche if you are advanced, otherwise to Mareta. Flat: go to the west coast.",
+   "check": "The car park and viewpoint above the beach.",
+   "sand": "The sandbanks move. Some days there is no gap to paddle out through.",
+   "access": "Car park at the top, below the fortress. 2 to 5 min down a steep track.",
+   "crowd": "The busiest waves in Sagres. Respect the locals."
   },
   "area": "Sagres",
   "sets": true,
@@ -1022,20 +1021,19 @@
    108,
    "start"
   ],
-  "good": "Sheltered town bay. Where beginners go when everything else is too big.",
-  "tip": "Low to mid tide, middle of the bay. It can go flat at high tide.",
-  "hazard": "Long lulls, then large sets. Rocks hidden at both ends, shore dump at high tide.",
+  "good": "Sheltered bay in town. For beginners when everything else is too big.",
+  "tip": "Best at low to mid tide, in the middle of the bay. At high tide it can go flat.",
+  "hazard": "Long calm times, then much bigger waves. Rocks under the water at both ends. Waves break hard on the sand at high tide.",
   "cam": null,
   "more": {
    "peaks": [
-    "Middle: left and right. Beginners and intermediate.",
-    "Ends: left and right. Avoid as a beginner: hidden rocks."
+    "Middle: left and right. Beginners and intermediates.",
+    "Both ends: left and right, over rocks. Not for beginners."
    ],
-   "plan_b": "Flat lake: the swell is too small or too northerly, go to Tonel. Waves dumping on dry sand: wrong tide, wait or try Martinhal.",
-   "check": "Street-level car park and promenade directly above the beach. No cam.",
-   "sand": "Bars shift through the middle of the bay. No source on the midwinter layout or on storm effects here.",
-   "access": "In town, walkable. Free parking above the beach, 3 min down.",
-   "crowd": "Surf schools gather here on big days. Give way to Sagres locals."
+   "plan_b": "Flat: the swell is too small or comes from too far north, go to Tonel. Waves breaking hard on dry sand: wait for the tide, or try Martinhal.",
+   "check": "The promenade above the beach.",
+   "access": "Free parking above the beach, 3 min down.",
+   "crowd": "Surf schools gather here on big days. Give way to the locals."
   },
   "area": "Sagres",
   "sets": true,
@@ -1104,17 +1102,17 @@
    101,
    "start"
   ],
-  "good": "Very gentle beach for first lessons on huge swell days.",
+  "good": "Very gentle beach for first lessons when the swell is huge.",
   "tip": "Only when Mareta is chest high or more. Mid to high tide.",
-  "hazard": "Currents in southerly storms.",
+  "hazard": "Currents when a storm comes from the south.",
   "cam": null,
   "more": {
    "peaks": [],
-   "plan_b": "Usually flat. If Mareta is only knee-high, this will be flat: do not bother.",
-   "check": "Car parks above the beach by the resort. No cam.",
-   "sand": "No source. The lagoon behind can burst across the beach after heavy rain (seen February 2017), bringing brown water.",
-   "access": "East edge of Sagres. Parking above the sand, 3 min walk.",
-   "crowd": "Sometimes schools; otherwise empty."
+   "plan_b": "Usually flat. Knee-high waves at Mareta mean none here.",
+   "check": "The car parks above the beach.",
+   "sand": "After heavy rain the lagoon can break through the beach and bring brown water.",
+   "access": "Parking above the sand, 3 min walk.",
+   "crowd": "Sometimes surf schools, otherwise empty."
   },
   "area": "Sagres",
   "sets": true,
@@ -1178,20 +1176,20 @@
    110,
    "start"
   ],
-  "good": "Mellow cove with long rights and lefts. Slower than its neighbours.",
-  "tip": "Mid tide on 2.5 to 3 m of swell. Check Zavial first: the track is rough.",
-  "hazard": "Boulders in the shore break, reef on both sides.",
+  "good": "Quiet bay with long waves to both sides, slower than its neighbours.",
+  "tip": "Best at mid tide with 2.5 to 3 m of swell. Look at Zavial first: the road here is rough.",
+  "hazard": "Big stones where the waves reach the sand, reef on both sides.",
   "cam": null,
   "more": {
    "peaks": [
-    "Right: right. Advanced, relaxed pace.",
-    "Left: left. Advanced."
+    "West side: right. Advanced.",
+    "East side: left, slower. Advanced."
    ],
-   "plan_b": "Sets closing across the whole bay: too big, go to Cabanas Velhas or Burgau. Nothing breaking: too small, go back to Beliche or Tonel. The track is a commitment, so check Zavial first.",
-   "check": "Only from the beach car park at the end of the track.",
-   "sand": "Big swells can leave good bars: the local guide credits them for perfect waves here in March 2024. Boulders stay in the shorebreak.",
-   "access": "Rough potholed track from the Raposeira side; only one of the roads suits a normal car, and it is bad after rain. Then 2 min walk.",
-   "crowd": "Mellow van crowd; fills when Zavial is packed."
+   "plan_b": "Waves breaking all at once across the bay: Cabanas Velhas or Burgau. Nothing breaking: Beliche or Tonel.",
+   "check": "Only from the car park at the beach.",
+   "sand": "Big swells can leave good sandbanks.",
+   "access": "Car park at the beach, 2 min walk. Rough track: only one of the roads is good enough for a normal car, and it is bad after rain.",
+   "crowd": "Relaxed. Fills up when Zavial is packed."
   },
   "area": "Zavial",
   "sets": true,
@@ -1255,21 +1253,20 @@
    88,
    "start"
   ],
-  "good": "Heavy left off a rock. Works a handful of days a year.",
-  "tip": "Lefts only. Five surfers fill it.",
+  "good": "Heavy left off a rock. Works a few days a year.",
+  "tip": "Only take the left.",
   "hazard": "Rocks, and a strong current pulling towards them.",
   "cam": null,
   "more": {
    "peaks": [
-    "The left: left. Experts, at most about five surfers.",
-    "The right: right. Do not: the local guide says never go right; Soul & Surf calls it a phantom point.",
-    "Middle: left and right. Average, rarely worth it."
+    "East of the rock: left. Experts.",
+    "The right: never take it.",
+    "Middle: left and right, rarely worth it."
    ],
-   "plan_b": "Water surging through the whole bay with each set: too dangerous. Go to Cabanas Velhas, as the local guide did in November 2022.",
-   "check": "Car park and beach bar overlook the whole bay.",
-   "sand": null,
-   "access": "Paved road, signed near the Zavial turn. Parking at the beach, 2 min walk.",
-   "crowd": "Feels full with five; busy at weekends."
+   "plan_b": "The whole bay surging with each set: too dangerous, go to Cabanas Velhas.",
+   "check": "The car park and the beach bar.",
+   "access": "Parking at the beach, 2 min walk. Paved road.",
+   "crowd": "Full with five surfers. Busy at weekends."
   },
   "area": "Zavial",
   "sets": true,
@@ -1325,20 +1322,19 @@
    59,
    "start"
   ],
-  "good": "Hollow right along the cliff. The big-day classic.",
-  "tip": "Low to mid tide on 2.5 m or more. Tight local crew: be patient.",
-  "hazard": "Breaks towards rocks, crowded take-off, rips.",
+  "good": "Hollow right along the cliff. The classic for big days.",
+  "tip": "Low to mid tide with 2.5 m of swell or more.",
+  "hazard": "Waves run towards the rocks. Many people where you start. Currents out to sea.",
   "cam": null,
   "more": {
    "peaks": [
-    "Z-Point: right, hollow. Experts; tight local crew, mostly bodyboarders.",
-    "Behind the point: hardly anybody knows it."
+    "The point: right, hollow. Experts, mostly bodyboarders."
    ],
-   "plan_b": "Big sets closing out the bay: go to Burgau, as the local guide did in February 2026. Small lines and an empty car park can still come good as the tide drops, so wait 20 minutes before leaving.",
-   "check": "Restaurant terrace and the path beside it look straight at the point. No cam.",
-   "sand": "Moves season to season. Very big swells can strip the bay to rock, which makes it heavier (Pure Surfcamps). In February 2026 the beach sand had gone out to sea after the storms and the local guide still got surf here.",
-   "access": "Paved road from Raposeira. About 31 spaces by the restaurant, 2 min walk. Arrive early.",
-   "crowd": "Very crowded whenever it works. Bigger days thin the line-up but not the car park."
+   "plan_b": "Big waves breaking all at once across the bay: go to Burgau. Small waves and an empty car park: wait 20 min, it can get good as the tide drops.",
+   "check": "The restaurant terrace and the path beside it.",
+   "sand": "Very big swells can strip the bay down to rock, which makes the wave heavier.",
+   "access": "About 30 spaces by the restaurant, 2 min walk. Arrive early.",
+   "crowd": "Very crowded whenever it works, with a close group of locals. Be patient."
   },
   "area": "Zavial",
   "sets": true,
@@ -1395,21 +1391,21 @@
    32,
    "start"
   ],
-  "good": "Steep, hollow beach break. Sheltered from north wind, barrels when overhead.",
-  "tip": "Mid tide. At low it can be one straight wall that closes out, fuller tide is softer. East end is easiest.",
-  "hazard": "Shore dump, sideways current, rocks to the east.",
+  "good": "Steep waves, sheltered from north wind. Barrels when they are above your head.",
+  "tip": "Best at mid tide. At low tide waves can break all at once, at high tide they are softer.",
+  "hazard": "Waves break hard on the sand. Current along the beach. Rocks to the east.",
   "cam": null,
   "more": {
    "peaks": [
-    "Middle: left and right. Steep and fast; often closes out.",
-    "East end: left and right. Easiest part: intermediates, falling tide.",
-    "Long left: left. Intermediate to advanced; bank-dependent."
+    "Middle: left and right, steep and fast. Often breaks all at once.",
+    "East end: left and right, the easiest part. Intermediates, falling tide.",
+    "Long left when the sandbank is right. Intermediate to advanced."
    ],
-   "plan_b": "Straight closeouts in the middle: try the east end, then Cabanas Velhas or Burgau. Flat: go back to Tonel or Beliche.",
-   "check": "Car park and restaurant terrace. No cam.",
-   "sand": "Banks are steep and change fast; quality varies week to week. Storms can strip the sand completely, and it then returns as offshore bars.",
-   "access": "Same car park as the point, about 5 min to the east end.",
-   "crowd": "Busy with schools and vans whenever the west coast is blown out."
+   "plan_b": "Waves breaking all at once in the middle: try the east end, then Cabanas Velhas or Burgau. Flat: Tonel or Beliche.",
+   "check": "The car park and the restaurant terrace.",
+   "sand": "Steep sandbanks that change every week. Storms can take all the sand.",
+   "access": "Car park by the restaurant, 5 min to the east end.",
+   "crowd": "Surf schools and vans when the west coast is too windy."
   },
   "area": "Zavial",
   "sets": true,
@@ -1474,18 +1470,17 @@
    72,
    "start"
   ],
-  "good": "Soft village beach that rarely breaks.",
-  "tip": "Low tide, only on 3 m of swell or more.",
-  "hazard": "Rocks and urchins at both ends.",
+  "good": "Soft waves in front of a village. Rarely breaks.",
+  "tip": "Low tide, and only with 3 m of swell or more.",
+  "hazard": "Rocks and sea urchins at both ends.",
   "cam": null,
   "more": {
    "peaks": [
     "Main beach: left and right. Beginners and longboards.",
-    "West end: steeper. Intermediate and better; rocks."
+    "West end: steeper, with rocks. Intermediate and up."
    ],
-   "plan_b": "No whitewater from the village front: it will not appear later unless the swell is rising. Go to Zavial.",
-   "check": "Village seafront. No cam.",
-   "sand": null,
+   "plan_b": "No white water in front of the village: go to Zavial.",
+   "check": "The village seafront.",
    "access": "Village parking, 2 min walk.",
    "crowd": "Usually empty."
   },
@@ -1551,21 +1546,21 @@
    44,
    "start"
   ],
-  "good": "Friendly reef rights while the west coast is far too big.",
-  "tip": "Low to mid tide on about 3 m of swell. N or E wind.",
-  "hazard": "Loose boulders at the entry, urchins.",
+  "good": "Friendly reef wave to the right, for days when the west coast is far too big.",
+  "tip": "Low to mid tide with about 3 m of swell. North or east wind.",
+  "hazard": "Loose big stones where you get in, sea urchins.",
   "cam": null,
   "more": {
    "peaks": [
-    "Reef right: right. Advanced; consistent take-off.",
-    "Lefts: left. Intermediate and up; hollow on some days.",
-    "Middle shorebreak: shorebreak. Bodysurfing."
+    "Reef: right, always starts in the same place. Advanced.",
+    "Other side of the reef: left, hollow on some days. Intermediate and up.",
+    "Middle: waves break on the sand. Bodysurfing only."
    ],
-   "plan_b": "Nothing on the reef at low tide: not enough swell. Go to Zavial or Tonel.",
-   "check": "Beach bar car park. No cam.",
-   "sand": "Severe storms can wash the sand out and leave bare rock slab, which hurts the wave (Pure Surfcamps). The reef keeps the take-off steady when sand elsewhere is a mess.",
-   "access": "Dirt turn-off to the restaurant car park, 2 min walk.",
-   "crowd": "Usually quiet; often overlooked."
+   "plan_b": "Nothing on the reef at low tide: too little swell, go to Zavial or Tonel.",
+   "check": "The car park of the beach bar.",
+   "sand": "Big storms can wash the sand away and leave bare rock, which spoils the wave.",
+   "access": "Restaurant car park at the end of a dirt road, 2 min walk.",
+   "crowd": "Usually quiet."
   },
   "area": "Burgau",
   "sets": true,
@@ -1621,21 +1616,21 @@
    26,
    "start"
   ],
-  "good": "Village beach between two reefs. Stays manageable in huge swell.",
-  "tip": "Rising mid tide. Lake-flat below about 2.5 m of swell.",
-  "hazard": "Reef at both ends, boats on the slipway. Rockfall: keep away from the cliffs.",
+  "good": "Village beach between two reefs. Not too big even in huge swell.",
+  "tip": "Best at mid tide, rising. Flat with less than about 2.5 m of swell.",
+  "hazard": "Reef at both ends. Boats on the ramp. Stones fall from the cliffs: keep away from them.",
   "cam": null,
   "more": {
    "peaks": [
-    "West right: right, can barrel. Advanced when it has size.",
-    "Middle bar: left and right. Beginners to intermediates, longboards.",
-    "East left: left. Intermediate, longboards."
+    "West end: right, can barrel. Advanced when it is big enough.",
+    "Middle: left and right. Beginners, intermediates, longboards.",
+    "East end: left. Intermediates and longboards."
    ],
-   "plan_b": "Lake-flat from the slipway means the swell is under about 2.5 m. Go to Zavial.",
-   "check": "Village car park and restaurants above the beach. No cam; nearest is Luz.",
-   "sand": "Mainly sand between two reefs, so the right keeps its shape when banks elsewhere are poor. No source on storm effects.",
+   "plan_b": "Flat: go to Zavial.",
+   "check": "The village car park and the restaurants above the beach.",
+   "sand": "The reef keeps the right in shape when sandbanks elsewhere are poor.",
    "access": "Village street parking, 1 min walk.",
-   "crowd": "Village crew plus longboarders; busy when it breaks."
+   "crowd": "Locals and longboarders. Busy when it breaks."
   },
   "area": "Burgau",
   "sets": true,
@@ -1699,20 +1694,20 @@
    23,
    "start"
   ],
-  "good": "Town beach that needs a big wrapping swell.",
-  "tip": "Mid tide. The reef on the left is for locals.",
-  "hazard": "Hidden rock at low tide, rips when big.",
+  "good": "Town beach that needs a big swell.",
+  "tip": "Best at mid tide. Leave the reef on the left to the locals.",
+  "hazard": "Rocks under the water at low tide. Currents out to sea when the waves are big.",
   "cam": "praia-da-luz",
   "more": {
    "peaks": [
     "Middle: left and right. Beginners on small days, intermediates.",
-    "West right: right. Experts, very rare."
+    "West end: right, very rare. Experts."
    ],
-   "plan_b": "Rips along the whole front with sets closing: go to Meia Praia. Flat: go west to Zavial.",
-   "check": "Promenade, or the MEO Beachcam 'Praia da Luz' cam.",
-   "sand": "No midwinter source. A stream enters mid-bay and dirties the water after heavy rain.",
+   "plan_b": "Currents along the whole beach and waves breaking all at once: Meia Praia. Flat: Zavial.",
+   "check": "The promenade.",
+   "sand": "After heavy rain a stream makes the water dirty in the middle of the bay.",
    "access": "Town parking at the beach, 2 min walk.",
-   "crowd": "Moderate when it works."
+   "crowd": "Some people when it works."
   },
   "area": "Lagos",
   "sets": true,
@@ -1775,22 +1770,22 @@
    40,
    "start"
   ],
-  "good": "The best mellow wave around Lagos, plus a reef at the west end.",
-  "tip": "About 2.5 hours around mid tide, on 3 m of swell or more.",
-  "hazard": "Strong sideways current when the swell is up. Scattered rock, urchins on the reef.",
+  "good": "The best soft waves around Lagos, and a reef at the west end.",
+  "tip": "About 2.5 hours around mid tide, with 3 m of swell or more.",
+  "hazard": "Strong current along the beach when the waves are big. Single rocks, sea urchins on the reef.",
   "cam": null,
   "more": {
    "peaks": [
-    "Reef: right on W swell. Intermediate and up; urchins.",
-    "East reef: left. Intermediate.",
-    "Centre: left and right, faster. Intermediate; sand and rock.",
+    "Reef: right in west swell. Intermediate and up.",
+    "East reef: left. Intermediates.",
+    "Middle: left and right, faster, over sand and rock. Intermediates.",
     "East sand: left and right. Beginners."
    ],
-   "plan_b": "Tide full and only shorebreak: wait. Strong W wind or big closeouts: go to Meia Praia.",
-   "check": "Car park and both restaurants look straight at it. SkylineWebcams has a live cam.",
-   "sand": "Any strong storm changes how much rock is exposed along the whole beach. The reef keeps working when the sand is poor.",
-   "access": "Large gravel car park, 2 min walk; about 6 more along the sand to the reef.",
-   "crowd": "Busy with schools and longboards; long beach spreads people out."
+   "plan_b": "High tide and waves only on the sand: wait. Strong west wind, or big waves breaking all at once: Meia Praia.",
+   "check": "The car park and both restaurants.",
+   "sand": "Storms decide how much rock shows. The reef works even when the sand is poor.",
+   "access": "Large gravel car park, 2 min walk. 6 min more along the sand to the reef.",
+   "crowd": "Surf schools and longboards, but a long beach with space."
   },
   "area": "Lagos",
   "sets": true,
@@ -1854,21 +1849,20 @@
    37,
    "start"
   ],
-  "good": "Long, gentle sand beach. Stays clean even in W to SW wind at the harbour wall.",
-  "tip": "Low to mid tide, west end by the wall. Needs huge NW swell, or SE wind swell.",
-  "hazard": "Rips when it is big, boats at the harbour mouth, school crowds.",
+  "good": "Long, gentle sand beach. Near the harbour wall smooth even in west and south-west wind.",
+  "tip": "Low to mid tide, west end. Needs huge north-west swell, or waves from south-east wind.",
+  "hazard": "Currents out to sea when the waves are big. Boats at the harbour mouth.",
   "cam": "meia-praia",
   "more": {
    "peaks": [
-    "São Roque / harbour wall: right off the wall, low to mid tide. Everyone; the best and most crowded part.",
-    "Central beach: left and right. Beginners, space.",
-    "Alvor-side end: left and right. Only with extra swell; stay out of the channel."
+    "Harbour wall: right. For everybody; the best and most crowded part.",
+    "Middle: left and right, with space. Beginners.",
+    "Alvor end: left and right, only with extra swell. Stay out of the channel."
    ],
-   "plan_b": "Calm lake at the west end: drive to Porto de Mós. Brown water and a pulling current: stay near the wall.",
-   "check": "Beach road and São Roque restaurants; MEO Beachcam 'Meia Praia'. Moored boats rocking show a set coming (local guide).",
-   "sand": "No surf source. The local guide found the beaches reshaped after the 6 m swell of November 2023. River mouth and harbour walls frame both ends.",
-   "access": "Follow the road past the station; free parking near the restaurants, about 8 min along the sand to the wall.",
-   "crowd": "Schools fill it by mid-morning; locals near the wall."
+   "plan_b": "Flat at the west end: Porto de Mós. Brown water and a current: stay near the wall.",
+   "check": "The beach road and the restaurants at São Roque. Moored boats start to rock when a set comes.",
+   "access": "Free parking near the restaurants, 8 min along the sand to the wall. Follow the road past the station.",
+   "crowd": "Surf schools from mid-morning, locals near the wall."
   },
   "area": "Lagos",
   "sets": true,
@@ -1931,20 +1925,20 @@
    61,
    "start"
   ],
-  "good": "Small bay for when Rocha is blown out by west wind.",
-  "tip": "Needs long-period swell. Sand was added here in 2026, so banks are unknown.",
-  "hazard": "Shallow ledge at the east side.",
+  "good": "Small bay for when west wind spoils Praia da Rocha.",
+  "tip": "Needs a strong swell from far away.",
+  "hazard": "Shallow rock on the east side.",
   "cam": "praia-do-vau",
   "more": {
    "peaks": [
-    "East slab: left, hollow and heavy. Expert bodyboarders; surfers at their own risk.",
-    "Beach: left and right. Intermediates; youth contests held here."
+    "East side: left, hollow and heavy over shallow rock. Expert bodyboarders.",
+    "Beach: left and right. Intermediates."
    ],
-   "plan_b": "No ledging wave on the east side: use the beach, or go to Rocha.",
-   "check": "Beach car park; MEO Beachcam 'Praia do Vau'.",
-   "sand": "Major change: about 220,000 m³ of sand was being moved from Rocha to the Vau-Três Castelos stretch from November 2025, due to finish May 2026. I could not confirm completion, or whether the slab is now buried.",
+   "plan_b": "Nothing on the east side: use the beach, or go to Praia da Rocha.",
+   "check": "The car park at the beach.",
+   "sand": "A lot of sand was added in 2025 and 2026, so the waves may have changed.",
    "access": "Car park, 4 min walk.",
-   "crowd": "Portimão bodyboard scene."
+   "crowd": "Bodyboarders from Portimão."
   },
   "area": "Portimão",
   "sets": true,
@@ -2009,20 +2003,19 @@
    "start"
   ],
   "good": "Big sand beach with a steep left at the jetty.",
-  "tip": "Mid tide, east half. At low it mostly dumps. South-west swell, or 3 m and more from the NW.",
-  "hazard": "Breakwater and the rip beside it, boat channel.",
+  "tip": "Best at mid tide, east half. At low tide most waves break hard on the sand. South-west swell, or 3 m and more from the north-west.",
+  "hazard": "Jetty, with a current out to sea beside it. Boats pass here.",
   "cam": "praia-da-rocha",
   "more": {
    "peaks": [
-    "Pico do Molhe: left, steep and hollow with size; rights next to it. Advanced and expert; older locals.",
-    "Middle: left and right. Beginners and intermediates; use this in SE wind.",
-    "Molhe Novo: direction not known. Alternative in SE wind."
+    "Jetty: left, steep and hollow when big, right next to it. Advanced and expert.",
+    "Middle: left and right, best in south-east wind. Beginners and intermediates."
    ],
-   "plan_b": "SE wind and nothing at the wall: use the middle. Blown out by W: go to Vau.",
-   "check": "Avenue viewpoints above the beach; several MEO Beachcam cams (panorama, marina, viewpoint).",
-   "sand": "Sand was taken from this beach for Vau from November 2025, so pre-2026 descriptions of the banks may be out of date. Strong S swell turns the water brown with sand.",
-   "access": "Parking by the marina and jetty, about 6 min walk.",
-   "crowd": "Local club spot, friendly by most accounts, sometimes crowded."
+   "plan_b": "South-east wind and nothing at the jetty: the middle. Too much west wind: Vau.",
+   "check": "The viewpoints on the avenue above the beach.",
+   "sand": "Sand was taken away in 2025 and 2026, so the waves may have changed. Strong south swell turns the water brown.",
+   "access": "Parking by the marina, 6 min walk.",
+   "crowd": "Local surf club, mostly friendly, sometimes crowded."
   },
   "area": "Portimão",
   "sets": true,
