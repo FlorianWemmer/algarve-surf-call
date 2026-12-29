@@ -414,13 +414,14 @@ def main(now=None, keep=False, raw=None, write=True):
     cams = json.loads((ROOT / "engine/cams.json").read_text(encoding="utf-8")) if (ROOT / "engine/cams.json").exists() else {}
     for s in spots:
         s["cams"] = cams.get(s["id"], [])
+        # The 3D view uses these map pixels as shared origins (14 px/km).
         x, y = project(s["lon"], s["lat"])
         east, north = xy(s["lon"], s["lat"])
         stacks = [{"way": r["osm_way"], "width": r["across_m"],
                    "points": [[round((u-east)*1000, 1), round((v-north)*1000, 1)]
                               for u, v in (xy(lon, lat) for lat, lon in r["outline"])]}
                   for r in rocks if r["spot"] == s["id"] and r["kind"] == "rock"]
-        S.append({k: s.get(k) for k in keep} | {"rocks": stacks, "land": exposure[s["id"]], "x": round(x, 1), "y": round(y, 1), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
+        S.append({k: s.get(k) for k in keep} | {"rocks": stacks, "land": exposure[s["id"]], "x": round(x, 3), "y": round(y, 3), "levels": [lv for lv in model.LEVELS if s["quality"][lv]],
                                                  "learned": round(corr["height"].get(s["id"], 1.0), 2),
                                                  "counted": know.get("spot_days", {}).get(s["id"], 0) >= 3, "lip_seen": character.SEEN.get(s["id"], 0), "closes": round(s["closes"]["face"] * corr["closes"].get(s["id"], 1.0), 1) if s.get("closes") else None})
     data = {"title": trip.settings().get("title", "Surf call"), "home": trip.settings().get("base", "Sagres"), "levels": trip.levels(), "built": now.isoformat(timespec="minutes"), "fetched": raw["fetched"], "at_beach": model.AT_BEACH, "hours": HOURS, "days": days, "spots": S, "diary": corr["log"],
