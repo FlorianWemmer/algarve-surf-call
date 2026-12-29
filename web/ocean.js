@@ -417,9 +417,15 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   float crossSea = 1.-smoothstep(22.,95.,abs(x)+abs(d-29.));
   y += a*crossSea*(.08*sin(x*.37+d*.43+time*1.8)+.055*sin(d*.62-x*.24+time*2.48));
   float openWall=1.-smoothstep(.15,.6,closing);
-  float section = smoothstep(-.5,.75,-.5*openWall+.68*sin(.19*x+.071*d)+.45*sin(.65*x+time*.45)
-                                      +.7*cos(.071*x-.19*phase)+.39*sin(.038*x+.13*d));
-  float lip = mix(section,1.,closing*(1.-openWall));
+  // Carry the section pattern from the bank along the moving crest.
+  // sin(phase) tracks its centre near each peak without a cycle seam.
+  float crossed=time-(bank-d)*k*incidence.y/omega;
+  float origin=-.5*openWall+.68*sin(.19*x+.071*bank)+.45*sin(.65*x+crossed*.45)
+              +.7*cos(.071*x-.19*(phase-slope))+.39*sin(.038*x+.13*bank);
+  float run=max(0.,bank-d+slope/(k*max(.38,incidence.y)));
+  // Widen active peaks instead of forcing uniform breaking along
+  // every crest. A shoulder grows at ~half the dominant lateral slope.
+  float lip=smoothstep(0.,.75,origin+.68*closing*(1.-openWall)+.065*run);
   // Turn the front of a steep crest over before it collapses. Limit
   // the fold to well sampled parts of the mesh and the larger set waves.
   H=2.*a;
@@ -439,7 +445,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   // overturn here. Sample the next lower height band at this depth.
   // The 29 m grid origin is not a distance to the beach.
   float fill=dot(rollers,vec4(weights.yzw,0.));
-  float bore=inside*mix(lip,1.,fill);
+  float bore=inside*mix(lip,1.,fill*smoothstep(0.,16.,run));
   // Steepen the incoming face gradually, then retain the developed bore.
   if(activeRoller>0. && incidence.y>.38 && H>.25){
     float angle=mod(-phase,6.2831853);
@@ -1242,7 +1248,10 @@ void main(){
   float elapsed=mod(crest.x,6.2831853)/omega;
   float cycle=6.2831853/omega;
   float duration=${rollerDuration};
-  float roller=1.-smoothstep(.12*duration,duration,min(elapsed,cycle-elapsed));
+  // Start with the .70 H jet reach. Widen the breaking front
+  // as the bore develops, preserving the two-height trail behind it.
+  float reach=.704023*(1.+smoothstep(.55,1.,crest.z));
+  float roller=1.-smoothstep(.12*duration,duration,min(elapsed,(cycle-elapsed)*2./reach));
   // Positive current goes to the right when facing the open sea.
 #ifdef JET
   vec2 driftFoam = p;
@@ -2214,7 +2223,10 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
   const bases=[];
   // Reserve the initial lead and the return dive behind each contender.
   // A sculling neighbour needs less room than a surfer paddling back out.
-  const returnRoom=9;
+  // Allow the lead at pickup, a full breaking orbital excursion and
+  // the board behind it, including the offset of oblique crests.
+  const pickup=1.7+.3*2*Math.PI/(period*k);
+  const returnRoom=Math.max(9,pickup+Math.min(.72/k,1.39*excursion)+3);
   const angle=spot.facing*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
   const rocks=survey.rocks[spot.id].map(({xy:[e,n],outline})=>
     [e,n,4+Math.max(...outline.map(([x,y])=>Math.hypot(x-e,y-n)))]);
@@ -2708,9 +2720,13 @@ function makeRider(T,scene,sea,camera,contact) {
     // breaking zone rides over the swell instead of diving through it.
     const breaking=active*smooth(db,-12,0)*(1-smooth(db,0,7));
     const openWall=1-smooth(sea.closing.value,.15,.6);
-    const section=smooth(-.5*openWall+.68*Math.sin(.19*x+.071*d)+.45*Math.sin(.65*x+time*.45)
-      +.7*Math.cos(.071*x-.19*peak)+.39*Math.sin(.038*x+.13*d),-.5,.75);
-    const lip=breaking*lerp(section,1,sea.closing.value*(1-openWall));
+    // Match unfolded at the same point on this moving crest.
+    const k=sea.k.value,slope=Math.sin(peak);
+    const crossed=time-(bank-d)*k*direction.y/sea.omega.value;
+    const origin=-.5*openWall+.68*Math.sin(.19*x+.071*bank)+.45*Math.sin(.65*x+crossed*.45)
+      +.7*Math.cos(.071*x-.19*(peak-slope))+.39*Math.sin(.038*x+.13*bank);
+    const run=Math.max(0,bank-d+slope/(k*Math.max(.38,direction.y)));
+    const lip=breaking*smooth(origin+.68*sea.closing.value*(1-openWall)+.065*run,0,.75);
     return {height,breaking,lip,bank,dives:height>=1.05 && lip>.22};
   }
   // Plant the sole on the pad between its .042 and .049 m sections.
