@@ -78,7 +78,7 @@ function run(D, name, tidy = true) {
       const x = wins[id], win = x && x.from != null ? {from: x.from, to: x.to, until: x.until} : null, score = x ? x.score : null;
       const row = F.row(day, id, who, win), v = F.verdict(day, id, who, win, score);
       for (const key in row || {}) if (row[key]) { say(row[key].text, 22, `${tag} row ${key}`); cell(row[key], tag); }
-      say(v.why, 150, `${tag} why`); say(v.short, 120, `${tag} short`); if (v.limits !== null) say(v.limits, 110, `${tag} limits`); say(v.confidence.note, 90, `${tag} confidence`);
+      say(v.why, 150, `${tag} why`); if (v.caution !== '') say(v.caution, 150, `${tag} caution`); if (v.limits !== null) say(v.limits, 110, `${tag} limits`); say(v.confidence.note, 90, `${tag} confidence`);
       const need = v.word === "Not today" && (v.limits || "").match(/(from|up to) ([\d.]+) m/), waves = v.why.match(/aves of ([\d.]+)/);
       if (need && waves && (need[1] === "up to" ? +waves[1] <= +need[2] : +waves[1] >= +need[2])) fail("no, though the size fits", tag, `${v.why} ${v.limits}`);
       const go = v.word !== "Not today", odds = win && (day.picks[level].odds || {})[id];

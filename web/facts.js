@@ -2,7 +2,7 @@
 // const F = surfFacts(D)                      D: the page data. No page code, no state, D is never changed
 // F.at(day, h, spot, person)                  one beach, one hour. h: place in D.hours. {ok, stop, size, sets, direction, ...} or {ok: false, why}
 // F.row(day, spot, person, win)               the short set for one line of the list, or null. win: {from, to, until} in clock hours, to is exclusive
-// F.verdict(day, spot, person, win, score)    {word, why, short, caution, limits, confidence: {word, note}}. short: only the size, for a line of a group
+// F.verdict(day, spot, person, win, score)    {word, why, caution, limits, confidence: {word, note}}
 // F.before(day, h, spot, person, win)         [{icon, title, text, tone, href?}], the most dangerous first
 // F.level(id) F.stance(id) F.board(id) F.paddleFitness(id) F.ask(id)      words for the setup
 // F.size(m) F.compass(degrees) F.windWord(kmh) F.range(day, h, spot, person, score)      the last one: smallest and biggest sets in m that are worth it
@@ -355,7 +355,7 @@ function surfFacts(D) {
   function verdict(day, spot, who, win, score) {
     const q = person(who), L = P.levels[q.level], N = hoursOf(q, day, spot, win), beginner = q.level === "beginner";
     const sure = confidence(q, day, spot, N);
-    if (!N.length) return {word: "Not today", caution: "No forecast for these hours.", why: "There is no forecast for these hours.", short: "There is no forecast for these hours.", limits: null, confidence: {word: "Low", note: "The forecast for waves or wind is missing."}};
+    if (!N.length) return {word: "Not today", caution: "No forecast for these hours.", why: "There is no forecast for these hours.", limits: null, confidence: {word: "Low", note: "The forecast for waves or wind is missing."}};
     const n = middle(N), R = N.map(k => day.h[spot][k]), face = mean(R.map(r => r[0])), period = mean(R.map(r => r[5])), s = sizeFor(q, spot, face), fits = range(q, spot, period, face, score);
     const from = H[N[0]], to = H[N[N.length - 1]] + 1, waves = `waves of ${m1(face)} m`;
     const F = {wind: FACTS.wind(q, day, spot, n), crowd: FACTS.crowd(q, day, spot, n), direction: FACTS.direction(q, day, spot, n)};
@@ -368,7 +368,7 @@ function surfFacts(D) {
       const why = no ? `${no.title}. ${no.text}`
         : off === "small" ? `Too small for you: ${waves}.` : force === 3 ? "The current is dangerous here at these hours." : clean <= .45 ? `Too much wind: ${Math.round(mean(R.map(r => r[1])))} km/h ${WIND[day.h[spot][n][4]][2]}.`
         : off === "big" ? `Too big for you here: ${waves}.` : closing >= .5 ? "Too big for this beach: most waves break all at once." : arms < .9 && force >= 2 ? `The current is too strong for you with ${waves}.` : arms < .7 ? `Too much power for you: ${waves}.` : "No good hour: waves, wind and tide are never right at the same time.";
-      return {word: "Not today", why, caution: why, short: why, limits: (!no || /^Too (big|flat)/.test(no.title)) && fits && off !== "right" ? `Good for you ${off === "small" ? `from ${m1(Math.max(fits[0], Number(m1(face)) + .1))} m` : `up to ${m1(Math.min(fits[1], Number(m1(face)) - .1))} m`}.` : null, confidence: sure};
+      return {word: "Not today", why, caution: why, limits: (!no || /^Too (big|flat)/.test(no.title)) && fits && off !== "right" ? `Good for you ${off === "small" ? `from ${m1(Math.max(fits[0], Number(m1(face)) + .1))} m` : `up to ${m1(Math.min(fits[1], Number(m1(face)) - .1))} m`}.` : null, confidence: sure};
     }
 
     const picks = day.picks[q.level], b = day.best[q.level][spot], same = b && b[0] === from && b[1] === to && Math.abs(b[2] - score) <= .6, odds = same && picks.odds && picks.odds[spot], plan = picks.plan && picks.plan[spot];
@@ -390,7 +390,7 @@ function surfFacts(D) {
     const tail = extra && against ? `. ${cap(extra)}, but ${against}` : extra ? `. ${cap(extra)}` : !against ? "" : s.side === "right" ? `, but ${against}` : `. ${cap(against)}`;
 
     const until = win && win.until || (clock(60 * to) < day.surf_light[1] ? clock(60 * to) : day.surf_light[1]), then = beginner || until === day.surf_light[1] && 60 * to >= minutes(until) ? null : after(q, day, spot, N);      // a learner needs one rule for the tide: the hours
-    return {word, why: `${first}${tail}.`, caution: [s.side !== "right" && cap(fit), serious && cap(serious)].filter(Boolean).map(x => x + ".").join(" "), short: `${m1(face)} m waves${s.side === "right" ? "" : ", " + fit}.${red ? " Official wave warning." : heavy ? ` ${cap(heavy)}.` : ""}`,
+    return {word, why: `${first}${tail}.`, caution: [s.side !== "right" && cap(fit), serious && cap(serious)].filter(Boolean).map(x => x + ".").join(" "),
       limits: `${then ? `After ${until} ${then}. ` : ""}${fits ? `Your range is ${m1(Math.min(fits[0], face))}–${m1(Math.max(fits[1], face))} m.` : ""}`.trim() || null, confidence: sure};
   }
 

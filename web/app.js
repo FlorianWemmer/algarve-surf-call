@@ -18,7 +18,7 @@ const lisbon = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Lisbon', date
 const localNow = () => lisbon.format(new Date()).replace(' ', 'T');
 const opened = Date.now();
 
-const S = {view: '', overview: true, who: 'all', asked: 'all', guests: null, plan: null, next: null, level: 'advanced', day: 0, hour: 3, spot: D.spots[0].id, cam: null, rest: false, open: new Set(), edit: 0, mode: null, mark: null};
+const S = {view: '', overview: true, next: null, level: 'advanced', day: 0, hour: 3, spot: D.spots[0].id, cam: null, rest: false, open: new Set(), mode: null, mark: null};
 const day = () => D.days[S.day];
 const at = (id, h = S.hour) => day().h[id][h];
 const covered = row => row[0] != null && row[1] != null;
@@ -26,89 +26,53 @@ const wideScreen = matchMedia('(min-width:1024px)');
 
 // ---------- who is surfing. Stays in this browser ----------
 const OPTIONS = {level: LEVELS, stance: ['regular', 'goofy'], board: ['foam', 'longboard', 'hybrid', 'fish', 'shortboard'], paddle: ['building', 'normal', 'strong']};
-function readCrew() {
-  const clean = p => {
-    const q = {};
-    for (const [k, all] of Object.entries(OPTIONS)) if (all.includes(p?.[k])) q[k] = p[k];
-    if (typeof p?.name === 'string' && p.name.trim()) q.name = p.name.trim().slice(0, 16);
-    return q;
-  };
+function readProfile() {
   try {
-    const saved = JSON.parse(localStorage.getItem('surf-group'));
-    if (Array.isArray(saved) && saved.length && saved.every(p => LEVELS.includes(p?.level))) return saved.slice(0, 8).map(clean);
-    const level = localStorage.getItem('surf-level');            // from the page before the crew existed
-    if (LEVELS.includes(level)) return [{level}];
+    // The first entry in the previous format was the device owner's profile.
+    const saved = JSON.parse(localStorage.getItem('surf-profile')) ?? JSON.parse(localStorage.getItem('surf-group'))?.[0];
+    if (LEVELS.includes(saved?.level)) return Object.fromEntries(Object.entries(OPTIONS)
+      .filter(([key, choices]) => choices.includes(saved[key])).map(([key]) => [key, saved[key]]));
+    const level = localStorage.getItem('surf-level');
+    if (LEVELS.includes(level)) return {level};
   } catch {}
-  return [];
+  return {};
 }
-const crew = readCrew();
-const known = () => crew.length > 0 && crew.every(p => p.level);
-// A link from a friend carries for whom it was made (level, stance, board, paddling, never a name). Until the reader wants their own view, these are the people.
-const people = () => S.guests || crew;
-const pack = list => list.map(p => Object.keys(OPTIONS).map(k => p[k]).filter(Boolean).join('.')).join(',');
-const unpack = text => (text || '').split(',').slice(0, 8).map(t => {
-  const p = {};
-  for (const v of t.split('.')) for (const [k, all] of Object.entries(OPTIONS)) if (all.includes(v)) p[k] = v;
-  return p;
-}).filter(p => p.level);
-const called = i => S.guests ? (S.guests.length > 1 ? 'Surfer ' + (i + 1) : 'Your friend') : crew[i].name || (i ? 'Friend ' + (i + 1) : 'You');
-const viewers = () => S.who === 'all' ? people() : [people()[S.who]];
-const group = () => viewers().length > 1;
-let memo = new Map();
+const profile = readProfile();
+const memo = new Map();
 const once = (key, make) => { if (!memo.has(key)) memo.set(key, make()); return memo.get(key); };
-function crewChanged() {
-  memo = new Map();
-  if (S.who !== 'all' && !people()[S.who]) S.who = S.asked = 'all';
-  if (S.guests || known()) S.level = LEVELS[Math.max(...viewers().map(p => LEVELS.indexOf(p.level)))];
-  // Somebody still without a level does not keep the others from being remembered.
-  const ready = crew.filter(p => p.level);
-  if (ready.length) try { localStorage.setItem('surf-group', JSON.stringify(ready)); } catch {}
+function profileChanged() {
+  memo.clear();
+  if (!profile.level) return;
+  S.level = profile.level;
+  try { localStorage.setItem('surf-profile', JSON.stringify(profile)); } catch {}
 }
-// Whom a beach suits, and whom its facts speak to: one person, or of a group the least experienced surfer it suits.
-const suited = id => { const r = ranking().find(x => x.spot === id), v = viewers().filter((_, i) => r?.good[i]); return v.length ? v : viewers(); };
-const speakTo = id => { const v = suited(id); return v.length > 1 ? {level: LEVELS[Math.min(...v.map(p => LEVELS.indexOf(p.level)))]} : v[0]; };
 
-// ---------- the numbers for these people ----------
 const R = recommend(D), F = surfFacts(D);
 // Today counts from now plus the drive, not from when the page was built.
 const clockNow = i => { const t = localNow(); return D.days[i].d === t.slice(0, 10) ? +t.slice(11, 13) + t.slice(14, 16) / 60 : undefined; };
-const ranking = (i = S.day) => once('rank' + i, () => R.rank(viewers(), D.days[i], clockNow(i)));
+const ranking = (i = S.day) => once('rank' + i, () => R.rank([profile], D.days[i], clockNow(i)));
 const over = (d, until) => until != null && d.d + 'T' + until <= localNow();
 const good = (i = S.day) => ranking(i).filter(r => r.ok && !over(D.days[i], r.until));
-const common = (i = S.day) => once('all' + i, () => {
-  const t = group() ? R.together(viewers(), D.days[i], clockNow(i)) : null;
-  return t && !over(D.days[i], t.until) ? t : null;
-});
-// The score of a day: the best beach for one, the average of the common plan for a group.
-const dayScore = i => once('day' + i, () => {
-  if (!group()) return good(i)[0]?.score ?? null;
-  const t = common(i);
-  if (!t) return null;
-  const all = t.people.map(p => p.score ?? 0);
-  return all.reduce((a, b) => a + b, 0) / all.length;
-});
+const dayScore = i => good(i)[0]?.score ?? null;
 function fit(id, h) {
   // On the coast map a beach has one number, the same as in the list.
   if (h == null && S.overview) { const r = ranking().find(x => x.spot === id); return r?.score ?? null; }
   h ??= S.hour;
   return once(S.day + '|' + h + '|' + id, () => {
-    const all = suited(id).map(p => spots[id].levels.includes(p.level) ? R.score(p, day(), id, D.hours[h])?.score ?? null : 0);
-    if (all.includes(null)) return null;
-    return all.reduce((a, x) => a + x, 0) / all.length;
+    return spots[id].levels.includes(profile.level) ? R.score(profile, day(), id, D.hours[h])?.score ?? null : 0;
   });
 }
 // The beach to highlight on the map, and the second best.
 function picked() {
-  if (!known()) return [null, null];
-  const t = common();
-  if (t) { const ids = [...new Set(t.people.map(p => p.spot).filter(Boolean))]; return [ids[0] ?? null, ids[1] ?? null]; }
+  if (!profile.level) return [null, null];
+
   const g = good();
   return [g[0]?.spot ?? null, g[1]?.spot ?? null];
 }
 // The second line of a label on the coast map: size and best time.
 function markNote(id) {
   const r = ranking().find(x => x.spot === id);
-  return r?.ok ? (F.row(day(), id, viewers()[0], r)?.size.text ?? '') + ', ' + span(r.from, r.until) : '';
+  return r?.ok ? (F.row(day(), id, profile, r)?.size.text ?? '') + ', ' + span(r.from, r.until) : '';
 }
 const todayIso = () => localNow().slice(0, 10);
 function relDay(iso, long = true) {
@@ -118,9 +82,9 @@ function relDay(iso, long = true) {
 const span = (from, until) => p2(from) + ':00\u2013' + until;
 const middle = (from, to) => D.hours.indexOf(Math.floor((from + to) / 2));
 // "Today, 09:00–11:00", or once it has begun "Today until 11:00".
-function whenLine(d, from, until, plan = null) {
+function whenLine(d, from, until) {
   const now = clockNow(S.day);
-  return `<p class="when"><span>${plan ? 'Group plan: ' + relDay(d.d).replace(/^To/, 'to') : relDay(d.d)}${now != null && now > from ? ' until ' + until : `, <span class="nb">${span(from, until)}</span>`}</span></p>`;
+  return `<p class="when"><span>${relDay(d.d)}${now != null && now > from ? ' until ' + until : `, <span class="nb">${span(from, until)}</span>`}</span></p>`;
 }
 // The day with the way out for this hour where facts.js and beachmap.js look for it.
 function dayAt(spot, h) {
@@ -141,11 +105,11 @@ const score = (x, cls = '') => x == null ? `<span class="score ${cls}">–</span
 const bigScore = (x, early = false, look = false) => x == null ? '<span class="score big"><span>–</span></span>'
   : `<span class="score big ${look ? 'look' : 't' + tier(x)}${early ? ' early' : ''}"><span>${x.toFixed(1)}<span class="sr"> out of 10</span></span><small>${look ? 'Look first' : early ? 'Unsure' : WORD[tier(x)]}</small></span>`;
 
-// ---------- address: #/ , #/who , #/log , #/arrifana?d=2026-12-30&h=10&with=0 ----------
+// ---------- address: #/ , #/who , #/log , #/arrifana?d=2026-12-30&h=10 ----------
 function address(view, extra = {}) {
   const q = new URLSearchParams();
   if (S.day !== homeDay()) q.set('d', day().d);
-  if (S.guests) q.set('for', pack(S.guests));
+
   for (const [k, v] of Object.entries(extra)) if (v != null) q.set(k, v);
   return '#/' + view + (String(q) ? '?' + q : '');
 }
@@ -173,27 +137,22 @@ function hold(change, find) {
 }
 function route() {
   const [path, query] = location.hash.replace(/^#\/?/, '').split('?'), q = new URLSearchParams(query);
+  // Old links keep the beach and time. Only the local profile sets the score.
+  const legacy = ['for', 'as', 'plan', 'leave'];
+  if (legacy.some(key => q.has(key))) {
+    for (const key of legacy) q.delete(key);
+    history.replaceState(history.state, '', '#/' + path + (q.size ? '?' + q : ''));
+  }
   const d = D.days.findIndex(x => x.d === q.get('d'));
   const from = S.view, left = S.spot, been = history.state?.n, back = been != null && been !== step;
   if (been == null) history.replaceState({n: Math.random(), from: from ? shown : null}, '');
   step = history.state.n;
-  memo = new Map();                                             // the clock has moved on
+  memo.clear();                                             // the clock has moved on
   S.day = d >= 0 ? d : homeDay();
-  // Somebody added a friend and changed their mind.
-  if (path !== 'who' && crew.some(p => p.level) && !known()) {
-    for (let i = crew.length; i--;) if (!crew[i].level) S.draft = crew.splice(i, 1)[0];      // waits for the next "Add a friend"
-    S.edit = 0; S.who = S.asked = 'all'; crewChanged();
-  }
   if (S.mode === 'full') closeScene(false);
-  // A shared plan opens at once, also for somebody who has not said who they are. The same people as here: nothing special.
-  const sent = path === 'who' ? [] : unpack(q.get('for'));
-  S.guests = sent.length && !(known() && pack(crew) === pack(sent)) ? sent : null;
-  const as = +(q.get('as') ?? -1), plan = (q.get('plan') || '').match(/^(\d\d?)-(\d\d?)$/);
-  S.who = people()[as] ? as : people()[S.asked] ? S.asked : 'all';
-  S.plan = plan && spots[path] && +plan[1] < +plan[2] && D.hours.includes(+plan[1]) && D.hours.includes(+plan[2] - 1) ? {from: +plan[1], to: +plan[2]} : null;
-  if (S.guests || known()) S.level = LEVELS[Math.max(...viewers().map(p => LEVELS.indexOf(p.level)))];
+
   if (path === 'log') S.view = 'log';
-  else if (path === 'who' || !known() && !S.guests) { S.view = 'who'; S.next = path && path !== 'who' && spots[path] ? location.hash : S.next; if (!crew.length) crew.push({}); }
+  else if (path === 'who' || !profile.level) { S.view = 'who'; S.next = path && path !== 'who' && spots[path] ? location.hash : S.next; }
   else if (spots[path]) {
     S.view = 'beach';
     if (from !== 'beach' || S.spot !== path) S.cam = S.mark = null, S.side = 0;
@@ -209,24 +168,16 @@ function route() {
   shown = location.hash || '#/';
   if (back || !from) scrollTo(0, places[step] || 0); else if (moved) scrollTo(0, 0);
   // Back on the list the beach you came from has the focus, everywhere else the page.
-  const row = back && from === 'beach' && S.view === 'home' && [...$(S.door || 'ranking').querySelectorAll('a,button')].find(x => (x.dataset.beach || x.hash?.slice(2).split('?')[0]) === left);
+  const row = back && from === 'beach' && S.view === 'home' && [...$(S.door || 'ranking').querySelectorAll('a,button')].find(x => (x.hash?.slice(2).split('?')[0]) === left);
   if (from && moved) (row || $('main')).focus({preventScroll: true});
 }
-// The row of the open beach. Coming from a plan for the group it keeps the hours of the plan.
-function beachRow() {
-  const r = ranking().find(x => x.spot === S.spot);
-  if (!S.plan || group()) return r;
-  const {from, to} = S.plan, hours = D.hours.slice(D.hours.indexOf(from), D.hours.indexOf(to - 1) + 1), all = hours.map(h => fit(S.spot, D.hours.indexOf(h)));
-  if (all.includes(null)) return r;
-  const x = Math.round(all.reduce((a, b) => a + b, 0) / all.length * 10) / 10, end = p2(to) + ':00';
-  return {...r, ok: true, plan: true, from, to, until: end < day().surf_light[1] ? end : day().surf_light[1], score: x, scores: [x], good: [true]};
-}
+const beachRow = () => ranking().find(x => x.spot === S.spot);
 // `swap`: the same page, shown differently (another day). Back then leads to the page before, not through every day looked at.
 const go = (hash, swap) => {
   if (swap && location.hash !== hash) history.replaceState(history.state, '', hash);
   if (location.hash === hash) route(); else location.hash = hash;
 };
-const atHour = () => address(S.spot, {h: D.hours[S.hour], ...(S.plan ? {as: S.who, plan: S.plan.from + '-' + S.plan.to} : {})});
+const atHour = () => address(S.spot, {h: D.hours[S.hour]});
 let noting = 0;
 function setHour(h) {
   S.hour = h;
@@ -240,9 +191,9 @@ function setHour(h) {
 // The one move of this page: the score that was tapped grows into the score of its beach. The rest is simply there, and a tap never waits for it.
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 let door = null, move = null;
-$('home').addEventListener('click', e => { door = e.target.closest('a[href^="#/"],[data-beach]'); if (door) S.door = door.closest('#answer,#ranking')?.id; }, true);
+$('home').addEventListener('click', e => { door = e.target.closest('a[href^="#/"]'); if (door) S.door = door.closest('#answer,#ranking')?.id; }, true);
 function travel() {
-  const from = door?.closest('.row,.mates button') || door && $('answer').querySelector('.pick'), tile = from?.querySelector('.score');
+  const from = door?.closest('.row') || door && $('answer').querySelector('.pick'), tile = from?.querySelector('.score');
   door = null; move?.skipTransition(); move = null;
   if (!tile || S.view !== 'home' || !spots[location.hash.slice(2).split('?')[0]] || calm.matches || !document.startViewTransition || tile.getBoundingClientRect().bottom < 0) return route();
   const name = (el, on) => { if (el) el.style.viewTransitionName = on ? 'tile' : ''; };
@@ -257,7 +208,9 @@ function draw() {
   const had = document.activeElement, days = $('days').contains(had);
   for (const v of ['who', 'home', 'beach', 'log']) $(v).hidden = v !== S.view;
   document.body.dataset.view = S.view;
-  drawCrew(); drawDays();
+  $('profile').hidden = S.view === 'who' || !profile.level;
+  $('profile').innerHTML = esc(NAME[profile.level]) + icon('edit', 16) + '<span class="sr">Edit profile</span>';
+  drawDays();
   if (S.view === 'who') { placeScene(null); drawWho(); }
   else if (S.view === 'home') drawHome();
   else if (S.view === 'beach') drawBeach();
@@ -265,50 +218,9 @@ function draw() {
   document.title = (S.view === 'beach' ? spots[S.spot].name + ' · ' : '') + D.title;
   if (had && !had.isConnected) (days && $('days').querySelector('[aria-current]') || $('main')).focus({preventScroll: true});      // never leave the keyboard nowhere
 }
-function drawCrew() {
-  // The same bar everywhere: on the forecast it says for whom, in the setup whose card is open.
-  const box = $('crew'), setup = S.view === 'who';
-  box.hidden = !setup && !known() && !S.guests;
-  if (box.hidden) return;
-  if (setup) {
-    box.innerHTML = (crew.length > 1 ? crew.map((p, i) => `<button class="who" data-edit="${i}" aria-pressed="${i === S.edit}">${esc(called(i))}</button>`).join('') : '') +
-      (crew.length < 8 ? `<button class="who add" data-add>${icon('plus', 18)}<span>${crew.length > 1 ? 'Add' : 'Add a friend'}</span></button>` : '');
-    return;
-  }
-  if (S.guests) {
-    box.innerHTML = `<span class="who me">${icon('share', 18)}<b>${S.guests.length > 1 ? 'Plan for ' + S.guests.length + ' surfers' : {beginner: 'For a beginner', intermediate: 'For an intermediate', advanced: 'For an advanced surfer', expert: 'For an expert'}[S.guests[0].level]}</b><span class="opt">, sent by a friend</span></span><button class="who add" data-mine>${known() ? (crew.length > 1 ? 'Show it for us' : 'And for me?') : 'And for me?'}${icon('chevron-right', 18)}</button>`;
-    return;
-  }
-  if (crew.length === 1) {
-    const p = crew[0], more = ['stance', 'board', 'paddle'].filter(k => p[k]).map(k => ({stance: F.stance, board: F.board, paddle: x => ({title: {building: 'little', normal: 'normal', strong: 'strong'}[x] + ' paddling'})})[k](p[k]).title.split(/[:,]/)[0].toLowerCase());
-    box.innerHTML = `<button class="who me" data-edit="0">${icon('user')}<b>${esc(called(0))}</b><span>${NAME[p.level]}<span class="opt">${more.map(x => ', ' + x).join('')}</span></span>${icon('edit', 16)}<span class="sr">Change</span></button><button class="who add" data-add aria-label="Add a friend">${icon('plus', 18)}<span>Add<span class="wordy"> a friend</span></span></button>`;
-  } else {
-    box.innerHTML = `<button class="who" data-who="all" aria-pressed="${S.who === 'all'}">${icon('users')}<span>Everyone</span></button>` +
-      crew.map((p, i) => `<button class="who" data-who="${i}" aria-pressed="${S.who === i}">${esc(called(i))}</button>`).join('') +
-      `<button class="who add" data-edit="${S.who === 'all' ? 0 : S.who}">${icon('edit', 18)}<span class="word">Edit</span><span class="sr"> the group</span></button>`;
-  }
-}
 // The second tap of a double tap must not hit what has just appeared under the finger.
 document.addEventListener('click', e => { if (e.detail > 1 && !e.target.closest('#scene,#hourbar')) { e.preventDefault(); e.stopPropagation(); } }, true);
-$('crew').onclick = e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  if ('mine' in b.dataset) { const here = S.view === 'beach' ? S.spot : ''; S.guests = null; const own = address(here); if (known()) go(own); else { go('#/who'); S.next = own; } return; }
-  if (b.dataset.who != null) return watch(b.dataset.who === 'all' ? 'all' : +b.dataset.who);
-  if ('add' in b.dataset) return addFriend();
-  S.edit = +b.dataset.edit; S.gone = null;
-  if (S.view !== 'who') return go('#/who');
-  drawWho(); inCrew();
-};
-// The chosen person stays in sight and keeps the focus.
-function inCrew() { const b = $('crew').querySelector('[aria-pressed=true]'); b?.scrollIntoView({block: 'nearest', inline: 'nearest'}); b?.focus({preventScroll: true}); }
-function watch(who) { S.who = S.asked = who; crewChanged(); if (S.plan) go(address(S.spot), true); else hold(draw); inCrew(); }
-function addFriend() {
-  if (crew.length > 7) return;
-  S.edit = crew.push(S.draft || {}) - 1; S.draft = S.gone = null; S.who = S.asked = 'all';
-  if (S.view !== 'who') return go('#/who');
-  drawWho(); scrollTo(0, 0); $('nm').focus({preventScroll: true});
-}
+
 function drawDays() {
   const nav = $('days');
   nav.hidden = !(S.view === 'home' || S.view === 'beach');
@@ -316,7 +228,7 @@ function drawDays() {
   const old = nav.querySelector('ol')?.scrollLeft, now = D.days.findIndex(d => d.d >= todayIso()), first = now < 0 ? D.days.length - 1 : now;
   nav.innerHTML = '<ol>' + D.days.slice(first).map((d, k) => {
     const i = first + k, r = S.view === 'beach' ? ranking(i).find(x => x.spot === S.spot) : null;
-    const v = r ? (S.plan && i === S.day ? beachRow().score : r.score) : dayScore(i), early = d.conf === 'low', where = !r && (group() ? common(i)?.area : good(i)[0]?.spot);
+    const v = r ? r.score : dayScore(i), early = d.conf === 'low', where = !r && good(i)[0]?.spot;
     const label = [where && (spots[where]?.name || where), early && 'Uncertain'].filter(Boolean).join(' · ');
     return `<li><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${esc(label)}">${relDay(d.d, false)}${score(v, 'tiny' + (early ? ' early' : ''))}${label ? `<span class="sr">${esc(label)}</span>` : ''}</button></li>`;
   }).join('') + '</ol>';
@@ -338,90 +250,62 @@ function toDay(i) {
 
 // ---------- 1. who is surfing ----------
 function choices(key, title, hint, cls, text) {
-  const p = crew[S.edit], opts = OPTIONS[key];
+  const p = profile, opts = OPTIONS[key];
   return `<fieldset><legend>${title} <span data-hint="${key}">${hint}</span></legend><div class="opts ${cls}">${opts.map(v => {
     const t = text(v);
     return `<label class="${key === 'level' && p.level && p.level !== v ? 'off' : ''}"><input type="radio" name="${key}" value="${v}" ${p[key] === v ? 'checked data-on="1"' : ''}>${icon.art(key + '-' + v)}<b>${esc(t.title)}</b><small>${say(t.line)}</small>${t.detail ? `<small>${say(t.detail)}</small>` : ''}</label>`;
   }).join('')}</div></fieldset>`;
 }
 function drawWho() {
-  S.edit = Math.min(S.edit, crew.length - 1);
-  const many = crew.length > 1, me = S.edit === 0, gone = S.gone;
-  drawCrew();
-  // With friends the title is the name of the one whose card this is, and can be typed over.
-  $('who').innerHTML = `<header><h1 id="whoTitle" class="${many ? 'sr' : ''}">${many ? 'Who’s surfing?' : 'How do you surf?'}</h1>
-    ${many ? `<div class="namebar"><label class="name"><span class="sr">Name</span><input id="nm" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="${me ? 'You' : 'Friend ' + (S.edit + 1)}" value="${esc(crew[S.edit].name)}">${icon('edit', 20)}</label><button class="btn quiet" data-drop aria-label="Remove ${esc(called(S.edit))}">${icon('trash')}Remove</button></div>`
-      : ''}</header>
-    ${gone ? `<p class="undo"><span role="status">${esc(gone.name)} removed.</span> <button class="link" data-undo>Undo</button></p>` : ''}
+  $('who').innerHTML = `<header><h1 id="whoTitle">How do you surf?</h1></header>
     <form>
-    ${choices('level', esc(levelOf()), 'Unsure? Choose the lower level.', 'level', F.level)}
-    <details class="preferences"${['stance','board','paddle'].some(k => crew[S.edit][k]) ? ' open' : ''}><summary>Stance, fitness &amp; board</summary>
+    ${choices('level', 'Your level', 'Unsure? Choose the lower level.', 'level', F.level)}
+    <details class="preferences"${['stance','board','paddle'].some(k => profile[k]) ? ' open' : ''}><summary>Stance, fitness &amp; board</summary>
     <div class="cols">${choices('stance', 'How you stand', 'optional', 'two', F.stance)}${choices('paddle', 'Paddling fitness', 'optional', 'three', F.paddleFitness)}</div>
     ${choices('board', 'Board', 'optional', 'five', F.board)}</details>
     </form>
     <div id="done"><div><div class="now" aria-live="polite"></div><button class="btn main" data-done></button></div></div>`;
   drawDone();
 }
-const levelOf = () => S.edit === 0 && !crew[0].name ? 'Your level' : called(S.edit) + '’s level';
+
 function drawDone() {
   // What we take when somebody leaves a question open.
-  const usual = D.people.levels[crew[S.edit].level];
-  for (const [k, text] of [['paddle', F.paddleFitness], ['board', F.board]]) $('who').querySelector(`[data-hint=${k}]`).textContent = 'optional' + (usual && crew[S.edit].level !== 'beginner' ? ` · default ${text(usual[k]).title.toLowerCase()}` : '');
-  const ready = known(), missing = crew.findIndex(p => !p.level), btn = $('who').querySelector('[data-done]'), now = $('who').querySelector('.now');
+  const usual = D.people.levels[profile.level];
+  for (const [k, text] of [['paddle', F.paddleFitness], ['board', F.board]]) $('who').querySelector(`[data-hint=${k}]`).textContent = 'optional' + (usual && profile.level !== 'beginner' ? ` · default ${text(usual[k]).title.toLowerCase()}` : '');
+  const ready = !!profile.level, btn = $('who').querySelector('[data-done]'), now = $('who').querySelector('.now');
   btn.setAttribute('aria-disabled', !ready);                     // stays tappable, to show what is missing
-  btn.textContent = crew.length > 1 ? 'Our forecast' : 'My forecast';
-  if (!ready) { now.innerHTML = `<p>${crew.length > 1 && missing !== S.edit ? 'Choose a level for ' + esc(called(missing)) : 'Choose a level'}</p>`; return; }
-  const keep = S.who;
-  S.who = 'all'; memo = new Map();
-  const t = common(), top = !group() && good()[0], when = relDay(day().d);
-  now.innerHTML = t ? `${score(dayScore(S.day))}<p><b>Around ${esc(t.area)}</b><br><span class="small soft">${when}, ${span(t.from, t.until)}</span></p>`
-    : top ? `${score(top.score)}<p><b>${esc(spots[top.spot].name)}</b><br><span class="small soft">${when}, ${span(top.from, top.until)}</span></p>`
-    : `<p><b>${group() ? 'No area is good for all of you' : 'No good beach'}</b><br><span class="small soft">${when}. Look at the other days.</span></p>`;
-  S.who = keep; memo = new Map();
+  btn.textContent = 'My forecast';
+  if (!ready) { now.textContent = 'Choose a level'; return; }
+  const top = good()[0], when = relDay(day().d);
+  now.innerHTML = top ? `${score(top.score)}<p><b>${esc(spots[top.spot].name)}</b><br><span class="small soft">${when}, ${span(top.from, top.until)}</span></p>`
+    : `<p><b>No good beach</b><br><span class="small soft">${when}</span></p>`;
 }
 $('who').onchange = e => {
-  if (e.target.id === 'nm') return;
+
   const box = e.target.closest('.opts');
-  crew[S.edit][e.target.name] = e.target.value;
-  crewChanged(); drawDone();
+  profile[e.target.name] = e.target.value;
+  profileChanged(); drawDone();
   if (e.target.name !== 'level') return;
   // Keep the selected level in place when the others fold on a phone.
   hold(() => { box.classList.remove('ask'); for (const l of box.children) l.classList.toggle('off', !l.control.checked); }, () => e.target.parentNode);
 };
-$('who').oninput = e => {
-  if (e.target.id !== 'nm') return;
-  const v = e.target.value.trim().slice(0, 16);
-  if (v) crew[S.edit].name = v; else delete crew[S.edit].name;
-  crewChanged();
-  $('crew').querySelector('[aria-pressed=true]').textContent = called(S.edit);
-  $('who').querySelector('legend').firstChild.textContent = levelOf() + ' ';
-};
-$('who').onkeydown = e => { if (e.key === 'Enter' && e.target.id === 'nm') ($('who').querySelector('[name=level]:checked') || $('who').querySelector('[name=level]')).focus({preventScroll: true}); };
+
 $('who').onsubmit = e => e.preventDefault();
 $('who').onclick = e => {
   // A second tap on an optional choice takes it back.
   const radio = e.target.closest('input[type=radio]');
-  if (radio) { if (radio.name !== 'level' && radio.dataset.on) { radio.checked = false; delete radio.dataset.on; delete crew[S.edit][radio.name]; crewChanged(); drawDone(); }
+  if (radio) { if (radio.name !== 'level' && radio.dataset.on) { radio.checked = false; delete radio.dataset.on; delete profile[radio.name]; profileChanged(); drawDone(); }
     else { for (const x of $('who').querySelectorAll(`[name=${radio.name}]`)) delete x.dataset.on; radio.dataset.on = 1; } return; }
   const b = e.target.closest('button');
   if (!b) return;
-  if ('drop' in b.dataset) {
-    S.gone = {i: S.edit, name: called(S.edit), p: crew.splice(S.edit, 1)[0]};
-    S.edit = 0; S.who = S.asked = 'all'; crewChanged(); drawWho(); scrollTo(0, 0); $('who').querySelector('[data-undo]').focus({preventScroll: true});
-  }
-  else if ('undo' in b.dataset) { crew.splice(S.gone.i, 0, S.gone.p); S.edit = S.gone.i; S.gone = null; crewChanged(); drawWho(); inCrew(); }
-  else if ('done' in b.dataset) {
-    if (!known()) return missing();
-    S.gone = null; crewChanged();
+  if ('done' in b.dataset) {
+    if (!profile.level) return missing();
     // Opened from the forecast or a beach: back there, to the same place. On the first visit the setup leaves no step behind.
     const next = S.next; S.next = null;
     if (!next && /^#\/(?!log)/.test(history.state?.from)) history.back(); else go(next || '#/', true);
   }
 };
-// The button was tapped too early: open the card without a level and frame its choices.
 function missing() {
-  const i = crew.findIndex(p => !p.level);
-  if (crew[S.edit].level) { S.edit = i; drawWho(); }
   const box = $('who').querySelector('.opts.level');
   box.classList.add('ask'); box.parentNode.scrollIntoView({block: 'nearest'}); box.querySelector('input').focus({preventScroll: true});
 }
@@ -434,12 +318,11 @@ function notices(d, spot) {
   return list.map(w => `<p class="note warn">${icon('warning')}<span><b>Official ${esc(w.level)} warning:</b> ${esc(w.kind)}, ${[w.from, w.to].map(t => (t.slice(0, 10) === d.d ? '' : dayName(t.slice(0, 10), {weekday: 'short'}) + ' ') + t.slice(11, 16)).join(' to ')}${w.area === 'BJA' ? ', west coast' : ''}</span></p>`).join('');
 }
 function drawHome() {
-  const d = day(), list = good(), t = common(), note = /^Live /.test(D.notes[d.d] || '') ? '' : D.notes[d.d];      // what a webcam showed at one moment stands in the reports of that beach
+  const d = day(), list = good(), note = /^Live /.test(D.notes[d.d] || '') ? '' : D.notes[d.d];      // what a webcam showed at one moment stands in the reports of that beach
   const age = (new Date(localNow()) - new Date(D.fetched || D.built)) / 36e5, ended = todayIso() > D.days.at(-1).d;
   $('daynote').innerHTML = (ended || age > 20 ? `<p class="note warn">${icon('warning')}<span><b>${ended ? 'This forecast ended on ' + dayName(D.days.at(-1).d, {day: 'numeric', month: 'long'}) : 'This forecast is almost a day old'}.</b> Get a new one before you trust it.</span></p>` : '') + (note ? `<p class="note soft">${icon('info')}<span>${say(note)}</span></p>` : '');
-  if (group()) $('answer').innerHTML = groupAnswer(d, t) + notices(d);
-  else if (list[0]) {
-    const r = list[0], s = spots[r.spot], p = viewers()[0], v = F.verdict(d, r.spot, p, r, r.score);
+  if (list[0]) {
+    const r = list[0], s = spots[r.spot], p = profile, v = F.verdict(d, r.spot, p, r, r.score);
     const f = F.row(d, r.spot, p, r) || {};
     const other = [f.direction, f.crowd, f.tide].filter(Boolean);
     const lead = [f.size, f.wind, f.current, ...other.filter(x => x.tone === 'danger')];
@@ -460,54 +343,26 @@ function drawHome() {
   S.overview = true;
   const [lead] = picked(), r = lead && ranking().find(x => x.spot === lead);
   if (lead) S.spot = lead;
-  S.hour = t ? middle(t.from, t.to) : r?.from != null ? middle(r.from, r.to) : S.hour;
+  S.hour = r?.from != null ? middle(r.from, r.to) : S.hour;
   placeScene(wideScreen.matches ? 'dock' : null);
 }
 // Nothing today: say why, and when it gets better.
 function nothing(d) {
-  const p = viewers()[0], ended = R.rank(viewers(), d).some(r => r.ok), next = D.days.findIndex((x, i) => i > S.day && (dayScore(i) ?? 0) >= 3);
+  const p = profile, ended = R.rank([profile], d).some(r => r.ok), next = D.days.findIndex((x, i) => i > S.day && (dayScore(i) ?? 0) >= 3);
   return `<h1>${ended ? 'No sessions left today' : 'No good beach ' + (S.day === homeDay() || /^To/.test(relDay(d.d)) ? relDay(d.d).replace(/^To/, 'to') : 'on ' + relDay(d.d))}</h1>
     ${ended ? '' : `<p class="why">${say(d.picks[p.level].why || 'No match for your level and board.')}</p>`}
     ${next < 0 ? '<p class="soft">No better day in range.</p>' : `<div class="acts"><button class="btn main" data-day="${next}">Next good day: ${relDay(D.days[next].d)}${icon('chevron-right')}</button></div>`}`;
-}
-// Kilometres between two beaches as the crow flies.
-function groupAnswer(d, t) {
-  S.together = null;
-  // A strong current belongs on the card, not only on the beach page.
-  const pull = (id, from, until, learner) => { const c = Math.max(-1, ...D.hours.map((h, i) => h >= from && h < +until.slice(0, 2) + until.slice(3) / 60 ? d.current?.[id]?.[i]?.[2] ?? -1 : -1));      // the worst hour of the session
-    return c === 3 || c === 2 && learner ? ` <span class="flag">${c === 3 ? 'Dangerous' : 'Strong'} current.</span>` : ''; };
-  const solo = viewers().map(p => { const r = R.rank([p], d, clockNow(S.day))[0]; return r.ok && !over(d, r.until) ? r : null; });
-  const reason = (i, m, from, until) => { const p = viewers()[i], to = D.hours.find(h => h + 1 >= +until.slice(0, 2) + until.slice(3) / 60) + 1; return F.verdict(d, m.spot, p, {from, to, until}, m.score).short.replace(/ for you\b/, i ? '' : '$&'); };
-  const line = (i, m, from, until) => {
-    const who = S.who === 'all' ? called(i) : called(S.who);
-    if (!m?.spot) return `<li><button data-solo="${i}">${score(null)}<b>${esc(who)}</b><small>${say(m?.reason || d.picks[viewers()[i].level].why || 'No good beach on this day.')}</small></button></li>`;
-    return `<li><button data-beach="${m.spot}" data-as="${S.who === 'all' ? i : S.who}">${score(m.score)}<span><b>${esc(who)}</b> at <b>${esc(spots[m.spot].name)}</b>${t ? '' : ', ' + span(from, until)}</span>
-      <small>${say(reason(i, m, from, until))}${pull(m.spot, from, until, viewers()[i].level === 'beginner')}${t && viewers()[i].level === 'beginner' && t.people.filter(x => x.spot === m.spot).length === 1 ? ` ${i ? esc(who) + ' would be' : 'You’d be'} alone here.` : ''}</small><span class="go">${icon('chevron-right')}</span></button></li>`;
-  };
-  if (t) {
-    const same = new Set(t.people.map(p => p.spot).filter(Boolean)).size === 1;
-    const ids = [...new Set(t.people.map(p => p.spot).filter(Boolean))], names = ids.map(id => spots[id].name);
-    const title = same ? 'Together at ' + names[0] : names.join(' + ').length < 34 ? names.join(' + ') : names.length + ' beaches near ' + (spots[t.area]?.name || t.area);
-    S.together = {from: t.from, to: t.to};
-    return `<h1>${esc(title)}</h1>
-      <p class="when"><span>${relDay(d.d)}, <span class="nb">${span(t.from, t.until)}</span></span></p>
-      <ul class="mates">${t.people.map((m, i) => line(i, m, t.from, t.until)).join('')}</ul>`;
-  }
-  if (!solo.some(Boolean)) return nothing(d);
-  return `<h1>No area for all of you ${/^To/.test(relDay(d.d)) ? relDay(d.d).replace(/^To/, 'to') : 'on ' + relDay(d.d)}</h1>
-    <ul class="mates">${solo.map((m, i) => line(i, m, m?.from, m?.until)).join('')}</ul>`;
 }
 $('answer').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.day) toDay(+b.dataset.day);
-  else if (b.dataset.solo) watch(+b.dataset.solo);
-  else if (b.dataset.beach) { const t = S.together; go(address(b.dataset.beach, {as: b.dataset.as, ...(t ? {plan: t.from + '-' + t.to} : {})})); }
+
 };
 // Why a beach is not worth it, in a few words.
 function whyNot(r) {
-  const p = viewers()[0];
-  if (group()) return 'Suits none of you';
+  const p = profile;
+
   if (r.from == null) return day().personal.closed[r.spot]?.includes('2') ? 'Official red warning' : clockNow(S.day) != null && day().h[r.spot].some(covered) ? 'Too late to get there' : 'No forecast';
   if (over(day(), r.until)) return 'The good hours are over';
   const why = F.verdict(day(), r.spot, p, r, r.score).why, size = why.match(/^Too (big|small|flat)\b.*?([\d.]+ m)/i);
@@ -515,21 +370,19 @@ function whyNot(r) {
 }
 const strip = id => `<span class="strip" aria-hidden="true">${day().light.map(h => `<i class="t${tier(fit(id, D.hours.indexOf(h)) ?? 0)}"></i>`).join('')}</span>`;
 function drawList() {
-  const d = day(), picks = good(), rest = ranking().filter(r => !picks.includes(r)), many = group();
-  // What the answer above names already is not repeated.
-  const named = many ? (common()?.people || []).map(p => p.spot) : picks.slice(0, 1).map(r => r.spot), others = picks.filter(r => !named.includes(r.spot)), list = many && !S.rest ? others.slice(0, 6) : others, size = rest.length + Math.max(0, many ? others.length - 6 : 0);
+  const d = day(), picks = good(), rest = ranking().filter(r => !picks.includes(r));
+  const list = picks.slice(1);
   const cell = f => f ? `<span>${icon(f.icon, 18)}${esc(f.text.split(',')[0])}</span>` : '<span class="none" aria-hidden="true">–</span>';
-  const mates = r => `<span class="crews">${r.good.every(Boolean) ? 'Everyone' : 'Only ' + r.good.map((g, i) => g && esc(called(i)).replace(/^You$/, 'you')).filter(Boolean).join(' and ')}</span>`;
   const row = r => {
-    const s = spots[r.spot], f = F.row(d, r.spot, viewers()[Math.max(0, r.scores.indexOf(Math.max(...r.scores.filter((_, i) => r.good[i]))))], r);
+    const s = spots[r.spot], f = F.row(d, r.spot, profile, r);
     const flag = f.current?.tone === 'danger' ? `<span class="flag">${icon('current', 16)}${esc(f.current.text)}</span>` : '';      // only what is dangerous for this surfer
     return `<li><a class="row" href="${address(r.spot)}">${score(r.score)}
-      <span class="nm nmw">${esc(s.name)}${many ? mates(r) : ''}</span><span class="win">${span(r.from, r.until)}</span>
-      <span class="meta"><span class="plain">${cell(f.size)}</span><span class="opt">${cell(f.wind)}</span><span class="opt">${cell(f.direction)}</span>${cell(f.crowd)}<span class="plain">${icon('car', 18)}${s.drive} min</span>${flag}</span>${many ? '' : strip(r.spot)}</a></li>`;
+      <span class="nm nmw">${esc(s.name)}</span><span class="win">${span(r.from, r.until)}</span>
+      <span class="meta"><span class="plain">${cell(f.size)}</span><span class="opt">${cell(f.wind)}</span><span class="opt">${cell(f.direction)}</span>${cell(f.crowd)}<span class="plain">${icon('car', 18)}${s.drive} min</span>${flag}</span>${strip(r.spot)}</a></li>`;
   };
   $('ranking').innerHTML = `<header>${list.length ? '<h2>Other beaches</h2>' : ''}<button class="link map" data-coast>${icon('map', 20)}Map</button></header>
     <div class="body">${list.length ? `<div class="rows"><div class="row heads" aria-hidden="true"><span>Score</span><span>Beach</span><span>Best time</span><span>Waves</span><span>Wind</span><span>Left or right</span><span>Crowd</span><span>Drive</span></div><ul>${list.map(row).join('')}</ul></div>` : ''}
-    ${size ? `<div class="rows">${picks.length ? `<button class="link more" data-rest aria-expanded="${S.rest}">${S.rest ? 'Show fewer' : `Show ${size} more`} ${size === 1 && !S.rest ? 'beach' : 'beaches'}${icon('chevron-down', 18)}</button>` : ''}<ul ${S.rest || !picks.length ? '' : 'hidden'}>${rest.map(r => `<li><a class="row not" href="${address(r.spot)}">${score(r.from == null ? null : r.score ?? 0)}<span class="nm">${esc(spots[r.spot].name)}</span><span class="soft small">${esc(whyNot(r))}</span></a></li>`).join('')}</ul></div>` : ''}</div>`;
+    ${rest.length ? `<div class="rows">${picks.length ? `<button class="link more" data-rest aria-expanded="${S.rest}">${S.rest ? 'Show fewer' : `Show ${rest.length} more`} ${rest.length === 1 && !S.rest ? 'beach' : 'beaches'}${icon('chevron-down', 18)}</button>` : ''}<ul ${S.rest || !picks.length ? '' : 'hidden'}>${rest.map(r => `<li><a class="row not" href="${address(r.spot)}">${score(r.from == null ? null : r.score ?? 0)}<span class="nm">${esc(spots[r.spot].name)}</span><span class="soft small">${esc(whyNot(r))}</span></a></li>`).join('')}</ul></div>` : ''}</div>`;
 }
 $('ranking').onclick = e => {
   const b = e.target.closest('button');
@@ -543,8 +396,8 @@ let chart, camTimer = 0;
 // Live pictures only play where the page may load other sites: GitHub Pages or our own server.
 const CAN_STREAM = /^(localhost|127\.0\.0\.1|192\.168\..+|10\..+|172\.(1[6-9]|2\d|3[01])\..+|.+\.local|.+\.github\.io)$/.test(location.hostname);
 function drawBeach() {
-  const s = spots[S.spot], d = day(), r = beachRow(), p = viewers()[0], many = group();
-  const v = r.ok && !many ? F.verdict(d, s.id, p, r, r.score) : null, gone = over(d, r.until), own = s.cams.some(c => !c.nearby), better = !r.ok && !many && good()[0];
+  const s = spots[S.spot], d = day(), r = beachRow(), p = profile;
+  const v = r.ok ? F.verdict(d, s.id, p, r, r.score) : null, gone = over(d, r.until), own = s.cams.some(c => !c.nearby), better = !r.ok && good()[0];
   chart?.destroy(); chart = null; clearInterval(camTimer);
   if ($('beach').contains($('scene'))) placeScene(null);
   // On a computer two columns: the picture and the map, beside them the hours and what they mean.
@@ -555,16 +408,15 @@ function drawBeach() {
     // The hour stays at the top of the screen, with one step back and forward, above everything it changes.
     bar: `<div id="hourbar"><h2 id="factsTitle"></h2><p id="factsNow" aria-live="polite"></p><button data-step="-1" aria-label="One hour earlier">${icon('chevron-left', 22)}</button><button data-step="1" aria-label="One hour later">${icon('chevron-right', 22)}</button></div>`,
     facts: `<section class="panel" id="factsPanel" aria-labelledby="factsTitle"><button id="explain" aria-controls="facts" aria-expanded="${!!S.explain}">${S.explain ? 'Hide notes' : 'Explain'}</button><div class="facts" id="facts"></div></section>`,
-    map: `<section class="panel" id="mapPanel"><h2>${suited(s.id).some(x => x.level === 'beginner') ? 'Where to stand' : 'Where to paddle out'}</h2><div id="beachmap"></div><ul class="keys" id="keys"></ul></section>`};
+    map: `<section class="panel" id="mapPanel"><h2>${profile.level === 'beginner' ? 'Where to stand' : 'Where to paddle out'}</h2><div id="beachmap"></div><ul class="keys" id="keys"></ul></section>`};
   $('beach').innerHTML = `<div class="tools"><a class="back" href="${address('')}">${icon('chevron-left', 20)}All beaches</a>
       <button class="btn quiet" data-share>${icon('share')}<span>Share</span></button><a class="btn quiet" href="${directions(s)}" target="_blank" rel="noopener">${icon('car')}Directions</a></div>
     <header><div class="pick">${bigScore(r.from == null ? null : r.score, d.conf === 'low', v?.word === 'Look first')}<h1>${esc(s.name)}</h1>
-      ${r.ok && !gone ? whenLine(d, r.from, r.until, r.plan && S.plan) : `<p class="when"><span>${esc(whyNot(r))}</span><span class="soft">${relDay(d.d)}</span></p>`}</div>
-    ${many ? `<ul class="mates panel">${r.scores.map((x, i) => `<li><button data-who="${i}">${score(r.good?.[i] ? x : null)}<b>${esc(called(i))}</b><small>${say(r.from == null ? whyNot(r) : F.verdict(d, s.id, crew[i], r, r.good?.[i] ? x : 0).short.replace(/ for you\b/, i ? '' : '$&'))}</small><span class="go">${icon('chevron-right')}</span></button></li>`).join('')}</ul>`
-      : `<p class="why">${say(v ? v.caution : r.from == null || /^Too (big|small|flat)/.test(whyNot(r)) ? '' : F.verdict(d, s.id, p, r, r.score).why)}</p>`}
-    ${better ? `<p class="note"><a class="link" href="${address(better.spot)}">Better for ${many ? 'you' : S.guests || S.who > 0 ? esc(called(S.who === 'all' ? 0 : S.who)) : 'you'}: ${esc(spots[better.spot].name)}, <span class="nb">${span(better.from, better.until)}</span>, <span class="nb">score ${better.score.toFixed(1)}${icon('chevron-right', 18)}</span></a></p>` : ''}
+      ${r.ok && !gone ? whenLine(d, r.from, r.until) : `<p class="when"><span>${esc(whyNot(r))}</span><span class="soft">${relDay(d.d)}</span></p>`}</div>
+    <p class="why">${say(v ? v.caution : r.from == null || /^Too (big|small|flat)/.test(whyNot(r)) ? '' : F.verdict(d, s.id, p, r, r.score).why)}</p>
+    ${better ? `<p class="note"><a class="link" href="${address(better.spot)}">Better for you: ${esc(spots[better.spot].name)}, <span class="nb">${span(better.from, better.until)}</span>, <span class="nb">score ${better.score.toFixed(1)}${icon('chevron-right', 18)}</span></a></p>` : ''}
     ${notices(d, s)}<div id="first"></div></header>
-    <div class="board">${wideScreen.matches ? `<div>${part.media}${part.map}</div><div>${part.hours}${part.cam}${part.bar}${part.facts}</div>` : part.media + part.hours + part.bar + (speakTo(s.id).level === 'beginner' ? part.map + part.facts : part.facts + part.map)}</div>
+    <div class="board">${wideScreen.matches ? `<div>${part.media}${part.map}</div><div>${part.hours}${part.cam}${part.bar}${part.facts}</div>` : part.media + part.hours + part.bar + (profile.level === 'beginner' ? part.map + part.facts : part.facts + part.map)}</div>
     <section class="panel" id="checksPanel"><h2>Before you surf</h2><ul class="checks" id="checks"></ul></section>
     <section class="panel" id="more"></section>`;
   $('explain').onclick = () => {
@@ -580,7 +432,7 @@ function drawBeach() {
   }
 }
 function drawHour() {
-  const s = spots[S.spot], h = S.hour, d = dayAt(s.id, h), person = speakTo(s.id), f = F.at(d, h, s.id, person), r = beachRow(), win = r?.ok && D.hours[h] >= r.from && D.hours[h] < r.to ? r : undefined, hour = p2(D.hours[h]) + ':00';
+  const s = spots[S.spot], h = S.hour, d = dayAt(s.id, h), person = profile, f = F.at(d, h, s.id, person), r = beachRow(), win = r?.ok && D.hours[h] >= r.from && D.hours[h] < r.to ? r : undefined, hour = p2(D.hours[h]) + ':00';
   markHour();
   $('factsTitle').textContent = 'At ' + hour;
   const mine = fit(s.id, h), reach = clockNow(S.day) == null ? -9 : clockNow(S.day) + (s.drive + 10) / 60, open = d.light.filter(x => x + 1 > reach).map(x => D.hours.indexOf(x));
@@ -638,7 +490,7 @@ function drawHours() {
     <p class="tides" style="--row:6">${tideMarks(d, light)}</p></div>`;
 }
 function drawMap() {
-  const s = spots[S.spot], opts = {D, survey, map: D.maps?.[s.id], spot: s, day: dayAt(s.id, S.hour), hour: S.hour, level: speakTo(s.id).level};
+  const s = spots[S.spot], opts = {D, survey, map: D.maps?.[s.id], spot: s, day: dayAt(s.id, S.hour), hour: S.hour, level: profile.level};
   if (chart) chart.update(opts); else chart = beachMap($('beachmap'), opts);
   drawKeys();
 }
@@ -696,7 +548,7 @@ function drawTable() {
     ['Wind, km/h', i => h[i][1]], ['Gusts, km/h', i => h[i][2]], ['Wind from', i => h[i][3] == null ? null : comp(h[i][3])], ['Tide, m', i => (.95 * d.sea[i] + 2.38).toFixed(1)], ['Swell at sea, m', i => d.swell[i]?.[0]?.toFixed(1)], ['Swell at sea, seconds', i => d.swell[i]?.[1] && Math.round(d.swell[i][1])], ['Swell from', i => d.swell[i]?.[2] == null ? null : comp(d.swell[i][2])],
     ['Current', i => d.current && ['weak', 'medium', 'strong', 'dangerous'][d.current[s.id][i]?.[2]]], ['Surfers in the water', i => { const c = d.crowd?.[s.id][i]; return c && `${c[1]}–${c[2]}`; }],
     ['Minutes between sets', i => { const x = d.rhythm?.[s.id][i]; return x && Math.round(x[0]); }], ['Air, °C', i => d.air[i]],
-    [group() ? 'Score, for those it suits' : 'Your score', i => fit(s.id, i)?.toFixed(1)]];
+    ['Your score', i => fit(s.id, i)?.toFixed(1)]];
   box.innerHTML = `<table><thead><tr><th>Hour</th>${idx.map(i => `<th class="${i === S.hour ? 'sel' : ''}">${p2(D.hours[i])}</th>`).join('')}</tr></thead><tbody>${rows.map(([t, get]) => `<tr><th scope="row">${t}</th>${idx.map(i => `<td class="${i === S.hour ? 'sel' : ''}">${get(i) ?? '–'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 const fold = (id, ic, title, hint, body) => `<details class="fold" id="f-${id}"${S.open.has(id) ? ' open' : ''}><summary>${icon(ic, 24)}<span>${title} <small>${hint}</small></span><span class="chev">${icon('chevron-down', 20)}</span></summary><div>${body}</div></details>`;
@@ -706,7 +558,7 @@ function drawMore() {
   const kv = list => `<dl class="kv">${list.filter(x => x[1] != null && x[1] !== '').map(([k, v]) => `<div><dt>${k}</dt><dd>${say(v)}</dd></div>`).join('')}</dl>`;
   $('more').innerHTML = fold('hours', 'list', 'Hourly data', '', '<div class="wide" id="table" tabindex="0" role="region" aria-label="All numbers by hour"></div>') +
     fold('guide', 'map', 'Beach guide', '', `<p>${say(s.good)} ${say(s.tip)}</p>${m.peaks?.length ? `<h3>Where waves break</h3><ul>${m.peaks.map(x => `<li>${say(x)}</li>`).join('')}</ul>` : ''}
-      ${[['How to tell if it is good', speakTo(s.id).level !== 'beginner' && m.plan_b], ['Where to look from', m.check?.replace(/ ?No cam[^.]*\./, '').replace(/ ?\(?-?\d+\.\d{3,}, ?-?\d+\.\d{3,}\)?/g, '')], ['Sand', m.sand], ['Getting there', m.access], ['Crowd', m.crowd]].filter(x => x[1]).map(([t, x]) => `<h3>${t}</h3><p>${say(x)}</p>`).join('')}`) +
+      ${[['How to tell if it is good', profile.level !== 'beginner' && m.plan_b], ['Where to look from', m.check?.replace(/ ?No cam[^.]*\./, '').replace(/ ?\(?-?\d+\.\d{3,}, ?-?\d+\.\d{3,}\)?/g, '')], ['Sand', m.sand], ['Getting there', m.access], ['Crowd', m.crowd]].filter(x => x[1]).map(([t, x]) => `<h3>${t}</h3><p>${say(x)}</p>`).join('')}`) +
     fold('sea', 'wave', 'Swell, tide and weather', relDay(d.d).toLowerCase(), kv([['Swell at sea, noon', sw?.[0] == null ? null : `${metres(sw[0])}${sw[1] == null ? '' : `, every ${Math.round(sw[1])} s`}${sw[2] == null ? '' : ', from the ' + F.compass(sw[2])}`],
       ['Tides', d.tides.map(([t, z, k]) => `${k === 'high' ? 'High' : 'Low'} ${t}`).join(', ')], ['Between low and high tide', d.tide_range && `${d.tide_range[0]} m, ${{spring: 'more than usual', neap: 'less than usual', average: 'as usual'}[d.tide_range[1]] || d.tide_range[1]}`], ['Sunrise and sunset', `${d.sun[0]} and ${d.sun[1]}`],
       ['Water', d.water == null ? null : d.water + ' °C'], ['Air at noon', d.air[noon] == null ? null : d.air[noon] + ' °C'], ['Rain', d.rain + ' mm'], ['Different forecasts', {high: 'Agree', medium: 'Mostly agree', low: 'Still unsure'}[d.conf]], ['After what people saw here', Math.abs(change) >= 5 ? `We made the waves ${Math.abs(change) >= 20 ? 'much' : 'a little'} ${change > 0 ? 'bigger' : 'smaller'}` : null]])) +
@@ -725,7 +577,7 @@ $('beach').onclick = e => {
   else if ('set' in b.dataset) $('nextSet').click();
   else if ('checks' in b.dataset) { const h = $('checksPanel').firstChild; h.tabIndex = -1; $('checksPanel').scrollIntoView({block: 'start'}); h.focus({preventScroll: true}); }
   else if ('full' in b.dataset) openScene(false);
-  else if (b.dataset.who != null) { watch(+b.dataset.who); scrollTo(0, 0); }
+
   else if ('share' in b.dataset) share(b);
 };
 // The table of hours must not move while a warning above it comes or goes.
@@ -761,10 +613,9 @@ $('beach').addEventListener('click', e => {
   e.preventDefault(); history.back();
 });
 async function share(b) {
-  const s = spots[S.spot], r = beachRow(), q = new URLSearchParams({d: day().d, for: pack(S.plan ? people() : viewers())});
-  if (S.plan) { q.set('as', S.who); q.set('plan', S.plan.from + '-' + S.plan.to); }
+  const s = spots[S.spot], q = new URLSearchParams({d: day().d, h: D.hours[S.hour]});
   const url = location.href.split('#')[0] + '#/' + s.id + '?' + q;
-  const text = `${s.name}, ${relDay(day().d).replace(/^(T|Y)/, x => /^(To|Ye)/.test(relDay(day().d)) ? x.toLowerCase() : x)}${r.ok ? ' ' + span(r.from, r.until) : ''}${r.ok ? ', score ' + r.score.toFixed(1) : ''}`;
+  const text = `${s.name}, ${relDay(day().d)} ${p2(D.hours[S.hour])}:00`;
   // Says so on the button for a moment, then the button is itself again. On a phone there is only room for a short word.
   const say = (what, brief) => {
     b.was ??= b.innerHTML; b.style.minWidth = b.offsetWidth + 'px'; $('said').textContent = what;
@@ -865,7 +716,7 @@ document.addEventListener('input', e => {
   setHour(+e.target.value);
 });
 function drawSlide(box) {
-  const idx = day().light.map(h => D.hours.indexOf(h)), key = [S.day, S.spot, S.who, idx].join();
+  const idx = day().light.map(h => D.hours.indexOf(h)), key = [S.day, S.spot, idx].join();
   if (box.dataset.key !== key || !box.firstChild) {
     box.dataset.key = key; box.style.setProperty('--n', idx.length);
     box.innerHTML = `${strip(S.spot)}<span class="hrs" aria-hidden="true">${idx.map(i => `<i>${p2(D.hours[i])}</i>`).join('')}</span><input type="range" min="${idx[0]}" max="${idx.at(-1)}" step="1" aria-label="Time">`;
@@ -877,7 +728,7 @@ function drawSlide(box) {
 function drawScene() {
   if (!S.mode) return;
   const s = spots[S.spot], h = at(s.id), d = day(), hour = p2(D.hours[S.hour]) + ':00';
-  const power = covered(h) && F.at(d, S.hour, s.id, speakTo(s.id)).power, stats = (...list) => list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  const power = covered(h) && F.at(d, S.hour, s.id, profile).power, stats = (...list) => list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   const now = [['Time', hour], ...(covered(h) ? [['Waves', metres(h[0])], ['Power', power?.value || '–']] : [])];
   if ($('sceneNow')) $('sceneNow').innerHTML = stats(...now);
   document.querySelectorAll('.slide').forEach(drawSlide);
@@ -902,7 +753,7 @@ function drawScene() {
 function start() {
   document.head.append(Object.assign(document.createElement('style'), {textContent: beachMap.css || ''}));
   document.querySelector('.brand').innerHTML = icon('wave', 26) + esc(D.title);
-  crewChanged(); drawFoot(); route();
+  profileChanged(); drawFoot(); route();
   addEventListener('hashchange', travel);
   document.addEventListener('touchstart', () => {}, {passive: true});      // Safari shows :active only on pages that listen for touches
   wideScreen.addEventListener('change', () => { if (S.mode !== 'full') draw(); });
