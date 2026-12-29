@@ -893,7 +893,12 @@ void main(){
               shadowAt(riderDepth,riderVP,world,.025/2600.,false));
   }
 #endif
-  float path=column/max(.55,v.y);
+  // Split the original vertical optical depth equally between incoming
+  // light and the return from the bed. Use Snell's law for both legs.
+  // Diffuse sky mean secant under water is 2/(1+sqrt(1-eta^2)).
+  float skyLeg=mix(1.204,inversesqrt(.4375+.5625*sunDir.y*sunDir.y),directSun);
+  float viewLeg=inversesqrt(.4375+.5625*v.y*v.y);
+  float path=.5*column*(viewLeg+skyLeg);
   vec3 bottomLight=vec3(.29,.63,.56);
 #if __VERSION__ >= 300 && !defined(JET)
   if(column>.05 && column<4. && v.y>.08 && n.y>.45 && r<150. && edge<.43){
@@ -905,7 +910,7 @@ void main(){
     float drop=world.y+tide+18.-sampled.r*25.5;
     float visibleBed=smoothstep(.05,.26,column)*(1.-smoothstep(2.4,4.,column))*
                smoothstep(.08,.45,v.y)*smoothstep(.45,.87,n.y)*(1.-smoothstep(50.,150.,r));
-    path=mix(path,max(0.,drop)/cosine,visibleBed);
+    path=mix(path,.5*max(0.,drop)*(1./cosine+skyLeg),visibleBed);
     float mask=smoothstep(.91,1.,sampled.g)*smoothstep(.18,.45,drop)*(1.-smoothstep(1.65,2.35,drop));
     if(mask>0. && directSun>0. && sunDir.y>.13 && shade<1. && r<60.){
       vec3 lightRay=refract(-sunDir,vec3(0.,1.,0.),.75);
