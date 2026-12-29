@@ -105,7 +105,7 @@ function picked() {
 // The second line of a label on the coast map: size and best time.
 function markNote(id) {
   const r = ranking().find(x => x.spot === id);
-  return r?.ok ? metres(at(id, middle(r.from, r.to))[0]) + ', ' + span(r.from, r.until) : '';
+  return r?.ok ? (F.row(day(), id, viewers()[0], r)?.size.text ?? '') + ', ' + span(r.from, r.until) : '';
 }
 const todayIso = () => localNow().slice(0, 10);
 function relDay(iso, long = true) {
