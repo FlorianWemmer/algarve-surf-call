@@ -240,12 +240,12 @@ function surfFacts(D) {
     },
     wind(q, day, id, n) {
       const r = day.h[id][n], s = surface(day, id, n), word = windWord(r[1]), rough = lerp(force(r), r[4] === "n" ? ONSHORE : ACROSS);
-      const [icon, kind] = WIND[r[4]], value = `${cap(word)} ${kind}`, tone = s > .7 ? "good" : s > .45 ? "ok" : "care", state = texture(s), waves = state === "ruined" ? "no clean waves" : `${state} waves`;
+      const [icon, kind] = WIND[r[4]], gusty = r[2] >= 18 && r[2] >= 1.5 * r[1], value = `${gusty ? "Gusty" : cap(word)} ${kind}`, tone = s > .7 ? "good" : s > .45 ? "ok" : "care", state = texture(s), waves = state === "ruined" ? "no clean waves" : `${state} waves`;
       const make = (i, value, note, t) => fact("wind", i, "Wind", value, note, t);
-      if (r[1] < 6) return make("wind", "Hardly any wind", `${r[1]} km/h${r[2] >= 14 ? `, gusts of ${r[2]}` : ""}: ${waves}`, tone);
+      if (r[1] < 6) return make("wind", gusty ? "Gusty wind" : "Hardly any wind", `${r[1]} km/h${r[2] >= 14 ? `, gusts of ${r[2]}` : ""}: ${waves}`, tone);
       if (q.level === "beginner" && r[4] === "x" && r[1] >= 25) return make(icon, value, `${r[1]} km/h: it pushes you out to sea`, "danger");
       const lee = r[4] !== "x" && s > .7 && s - rough > .15;
-      return make(icon, value, `${r[1]} km/h from the ${compass(r[3])}${lee ? ", but sheltered here" : ""}: ${waves}`, tone);
+      return make(icon, value, `${r[1]} km/h${gusty ? `, gusts of ${r[2]}` : ""}${gusty && lee ? "" : `${gusty ? "," : ""} from the ${compass(r[3])}`}${lee ? ", but sheltered here" : ""}: ${waves}`, tone);
     },
     tide(q, day, id, n) {
       const t = tideAt(day, n), like = likes(id), fits = t && tideFit(id, t.part);
