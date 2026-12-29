@@ -210,6 +210,8 @@ def scene_depths():
 
 
 def sessions():
+    log = [{"date": "2026-12-28", "from": "20:30", "to": "24:00", "surfed": True}]
+    check("a session ending at midnight counts on its diary day", session.load(log, date(2026, 12, 29)) == {"days": 1, "hours": 3.5})
     S = {s["id"]: s for s in SPOTS}
     row = lambda face, tide=.5, shape=.2: {"face": face, "parts": [(face / 1.6, 12, 300)], "tide": tide, "shape": shape}
     out = lambda id, face, z=0: session.way_out(S[id], "advanced", face, z, 11)

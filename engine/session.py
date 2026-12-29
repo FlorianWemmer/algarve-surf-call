@@ -294,7 +294,9 @@ def load(log, today):
     done = {}
     for o in log:
         if o.get("surfed"):
-            h = (datetime.fromisoformat("2000-01-01T" + o["to"]) - datetime.fromisoformat("2000-01-01T" + o["from"])).total_seconds() / 3600
+            # The diary accepts 24:00 as the end of the recorded day.
+            start, end = (60 * int(t[:2]) + int(t[3:]) for t in (o["from"], o["to"]))
+            h = (end - start) / 60
             k = o.get("by") or ""
             done.setdefault(o["date"], {})[k] = done.get(o["date"], {}).get(k, 0) + h
     n, d = 0, today - timedelta(days=1)
