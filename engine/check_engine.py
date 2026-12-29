@@ -5,7 +5,7 @@ Each check guards against a fault that once sent, or could have sent, people to 
 import copy, gzip, json, math, sys
 from datetime import date, datetime, timedelta
 
-import backtest, build, fetch, learn, model, session, tide, trip
+import backtest, build, currents, fetch, learn, model, session, tide, trip
 
 SPOTS = model.load_spots()
 VIEWS = json.loads((model.ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
@@ -211,6 +211,11 @@ def sessions():
         w_ |= {f"weather_code_{m}": [95 if h == 12 else 1 for h in range(24)] for m in session.MODELS}
     r = model.run(day)["hours"]
     check("no rating in a thunderstorm and the hour after it", not any(any(v[h]["fit"].values()) for v in r.values() for h in (12, 13)) and any(any(v[14]["fit"].values()) for v in r.values()))
+    swell = {"face": 1.64, "gone": [], "parts": [(1, 13, 320)]}
+    heading, spread = currents.incidence(S["arrifana"], swell)
+    check("a single NW swell reaches Arrifana from the right with no between-train spread", 0 < heading < 20 and spread == 0)
+    check("opposing trains widen the incident angle distribution", currents.incidence(S["arrifana"], dict(swell, parts=[(1, 13, 320), (1, 10, 220)]))[1] > 0)
+    check("no inferred heading without wave data", currents.incidence(S["arrifana"], dict(swell, gone=["wave"])) is None)
     open_hour = {"fit": dict.fromkeys(model.LEVELS, 9), "gone": [], "storm": 0, "face": 1}
     rows = [(h, open_hour) for h in (8, 9, 10)]
     rows[1] = (9, dict(open_hour, closed=("beginner",)))

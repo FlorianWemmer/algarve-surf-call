@@ -67,6 +67,27 @@ def _towards(key, view, facing, direction, period):
     return _seen[k]
 
 
+def _incident_sine(spot, depth, period, direction):
+    """Snell from deep water to breaking depth, positive from the right."""
+    key = spot["id"]
+    a, _ = _towards(key, BAYS[key]["view"], spot["facing"], direction, period)
+    return math.sin(a) * min(1.0, math.sqrt(G * depth) * 2 * math.pi / (G * period))
+
+
+def incidence(spot, row):
+    """Scene only. Flux-weighted direction and between-train spread in degrees."""
+    hb = row["face"] / SETS
+    if row["gone"] or hb <= .1:
+        return None
+    depth = hb / math.sqrt(2) / BREAK
+    trains = [(h*h*t, math.asin(_incident_sine(spot, depth, t, d))) for h, t, d in row["parts"] if h > 0 and t > 0]
+    if not trains:
+        return None
+    mean = math.atan2(sum(w*math.sin(a) for w, a in trains), sum(w*math.cos(a) for w, a in trains))
+    spread = math.sqrt(sum(w*(a-mean)**2 for w, a in trains) / sum(w for w, _ in trains))
+    return [round(math.degrees(mean), 2), round(math.degrees(spread), 2)]
+
+
 def _channel(hb, level, region, gap):
     """Outward flow through a gap this much deeper than the bank."""
     lost = lambda depth: max(0.0, hb - RANDOM * max(.1, depth)) ** 2 / hb
@@ -86,8 +107,7 @@ def current(spot, trains, face, tide, wind):
         push = low = flux = 0.0
         for h, t, d in trains:
             f = h * h * t
-            a, _ = _towards(spot["id"], bay["view"], facing, d, t)
-            s = math.sin(a) * min(1.0, math.sqrt(G * depth) * 2 * math.pi / (G * t))        # Snell, deep water to the break
+            s = _incident_sine(spot, depth, t, d)
             ends = [_towards(f"{spot['id']}/{e}", bay["ends"][e], facing, d, t)[1] for e in SIDES]
             r = (ends[1] - ends[0]) / max(max(ends), 1e-9)                                    # + the right end gets more
             push += f * s * math.sqrt(1 - s * s); low += f * r; flux += f

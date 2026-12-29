@@ -2,6 +2,8 @@
 
 The preview reads the selected hour's set face, period, wind speed, wind sector and chance of a full close-out. It never writes back to the forecast. The camera link opens the provider view separately.
 
+Nearshore direction uses the same shelter and refraction estimate as the [current model](currents.md). The scene combines the arriving wave trains by energy flux. Positive angles arrive from the right when looking out to sea. The spread between trains modulates crest irregularity. This is an estimate at the spot, without local measurements along the entire crest. A seated surfer and the moving rider give scale independently of the crowd forecast.
+
 The base amplitude is half the set face. The renderer solves the [linear dispersion relation](https://coastal.ceg.tudelft.nl/book/2a_pre_knowledge_waves.html) for wave number at the selected period. The illustrative depth uses [McCowan's 0.78 breaker index](https://personalpages.manchester.ac.uk/staff/david.d.apsley/lectures/hydraulics3/WavesTransformation.pdf#page=9). The forecast set face is a proxy for breaking height. Real breaker ratios vary with bottom slope and wave steepness.
 
 Local terrain uses the [2011 coastal survey and gap fills](terrain.md) on an 81 by 81 grid, 20 m between samples. The selected hour’s tide shifts all land and rock elevations relative to the water. At low water the illustration moves seaward along the beach facing until the grid has at least 0.65 m of water and the assumed breaking depth for the set. This is a display position, not a prediction of where to take off. This grid smooths cliffs and narrow channels. Sand and banks can have moved since the survey. Surface colours and rock weathering are illustrative. [Data credits](../data/geo/LICENSE.md).

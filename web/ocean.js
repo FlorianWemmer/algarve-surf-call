@@ -14,6 +14,7 @@ function waveNumber(period, height) {
 const waves = `
 uniform float clock, face, omega, k, wind, closing;
 uniform float excursion, groupSpeed, interval, between;
+uniform vec3 incidence;
 uniform float bay[17];
 uniform bool curved;
 float contour(float x) {
@@ -25,8 +26,11 @@ float contour(float x) {
   return mix(a,b,t*t*(3.-2.*t))+t*(1.-t)*((1.-t)*m-t*n);
 }
 float bankAt(float x) { return curved ? 29. : 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
+float alongWave(float x, float d) {
+  return dot(incidence.xy,vec2(x,d-29.));
+}
 float phaseAt(float x, float d, float time) {
-  return k*(d-29.) + omega*(time-2.) + .28*sin(x*.087+d*.04) + .12*sin(x*.28);
+  return k*alongWave(x,d) + omega*(time-2.) + incidence.z*(.28*sin(x*.087+d*.04) + .12*sin(x*.28));
 }
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
 vec3 surfaceAtTime(vec3 base, float time, out vec4 crest) {
@@ -40,7 +44,7 @@ vec3 surfaceAtTime(vec3 base, float time, out vec4 crest) {
   float phase = phaseAt(x,d,time);
   // Group velocity carries the set envelope. Start with a representative
   // three-wave set. The time is illustrative, never a real arrival time.
-  float localTime = time-2.+(d-29.)/groupSpeed;
+  float localTime = time-2.+alongWave(x,d)/groupSpeed;
   float age = abs(mod(localTime+.5*interval,interval)-.5*interval);
   float set = 1.-smoothstep(4.7,11.,age*omega);
   float lull = between*(.86+.14*cos(.39*phase+x*.021));
@@ -52,7 +56,7 @@ vec3 surfaceAtTime(vec3 base, float time, out vec4 crest) {
   float p2 = peak*peak;
   float y = a*(peak + .18*(2.*p2-1.) + .05*peak*(4.*p2-3.))/1.05;
   float cap = max(0.,peak);
-  float z = -d + travel*slope + breaking*a*(.26*peak+.19*cap*cap*cap*cap);
+  float z = -d + travel*slope*incidence.y + breaking*a*(.26*peak+.19*cap*cap*cap*cap);
   // Cross seas and short wind ripples ride on the shoaling set.
   float chop = (.012 + .085*wind)*min(1.,face*2.)*(1.-smoothstep(18.,68.,abs(x)+abs(d-29.)));
   y += chop*(sin(x*.89 + d*1.4 + time*4.) + .55*sin(d*2.71-x*1.6+time*5.6));
@@ -122,7 +126,10 @@ function crestSpray(T,uniforms) {
         vec3 q=surfaceAtTime(vec3(x,0.,-d+.05),clock-age,unused);
         float strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y);
         if(strength<.02) return;
-        p+=age*vec3(1.4*(u-.5),launch-4.905*age,.65*omega/k+2.*wind*drift);
+        // Once airborne, travel normal to the displaced crest in world space.
+        float slope = curved ? contour(x+.5)-contour(x-.5) : 0.;
+        vec2 motion = .65*omega/k*normalize(vec2(slope*incidence.y-incidence.x,incidence.y));
+        p+=age*vec3(1.4*(u-.5)+motion.x,launch-4.905*age,motion.y+2.*wind*drift);
         vec4 eye=viewMatrix*vec4(p,1.);
         float size=.5*pixelHeight*projectionMatrix[1][1]*(.04+.14*u)/max(.15,-eye.z);
         opacity=strength*smoothstep(.0,.12,t)*(1.-smoothstep(.38,1.,t))*min(1.,size);
@@ -528,7 +535,8 @@ function makeRider(T,scene,sea) {
   }
   const {smoothstep:smooth,lerp,clamp} = T.MathUtils;
   const tau = 2*Math.PI;
-  const offset = (x,d) => .28*Math.sin(.087*x+.04*d)+.12*Math.sin(.28*x);
+  const direction = sea.incidence.value;
+  const offset = (x,d) => direction.z*(.28*Math.sin(.087*x+.04*d)+.12*Math.sin(.28*x));
   return () => {
     const omega = sea.omega.value, k = sea.k.value, period = tau/omega;
     for (const mesh of model.children) mesh.count=mesh.userData.seated;
@@ -552,9 +560,9 @@ function makeRider(T,scene,sea) {
     // Track the shoreward face while crossing the moving shoulder. Invert
     // the same phase perturbation used by the water mesh before displacement.
     function depth(x,time,lead) {
-      const base = 29-speed*time-lead;
+      const base = 29-(speed*time+lead+direction.x*x)/direction.y;
       let d = base;
-      for (let i=0;i<3;i++) d = base-offset(x,d)/k;
+      for (let i=0;i<3;i++) d = base-offset(x,d)/(k*direction.y);
       return d;
     }
     const z = -depth(x,follow,ahead)+(t-drive);
@@ -567,10 +575,10 @@ function makeRider(T,scene,sea) {
     const heading = lerp(carve,-Math.PI-Math.atan2(peak-x,z-start),turn)*(1-reset);
     angles.set(heading+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-smooth(t,0,.72)*(1-turn))-.15*trim*(1-turn));
     // Relative speed matters as the board paddles into an approaching crest.
-    const phase = k*(-anchor.z-29)+omega*t+offset(anchor.x,-anchor.z);
+    const phase = k*(direction.x*anchor.x+direction.y*(-anchor.z-29))+omega*t+offset(anchor.x,-anchor.z);
     const uBack = clamp((t-ride-.35)/(end-ride-1.35),0,1);
     const closingSpeed = (z-start)*6*uBack*(1-uBack)/(end-ride-1.35);
-    const dt = Math.atan2(Math.sin(phase),Math.cos(phase))/(omega+k*closingSpeed);
+    const dt = Math.atan2(Math.sin(phase),Math.cos(phase))/(omega+k*direction.y*closingSpeed);
     const out = easy ? 0 : smooth(t-dt,ride+1,ride+1.25)*(1-smooth(t-dt,end-3,end-2));
     const grip = out*smooth(dt,-1.1,-.72)*(1-smooth(dt,.55,1.05));
     const tuck = out*smooth(dt,-.72,-.12)*(1-smooth(dt,.1,.8));
@@ -855,7 +863,7 @@ function oceanScene(T, canvas) {
   // Store the useful depth range in decimetres in one filtered channel.
   const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n),survey.n,survey.n,T.RedFormat);
   bottom.magFilter = bottom.minFilter = T.LinearFilter;
-  const uniforms = {bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const uniforms = {incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     waiting:{value:new T.Vector3()},curved:{value:false},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},drift:{value:0},k:{value:0}};
@@ -1151,6 +1159,12 @@ function oceanScene(T, canvas) {
     uniforms.tide.value = day().sea[S.hour];
     const crossing = spot.id==='arrifana' ? breakContour(spot,uniforms.tide.value,h[0],uniforms.bay.value) : null;
     uniforms.curved.value = crossing!=null;
+    const [degrees,spread] = day().incidence[spot.id][S.hour] ?? [0,0];
+    // Positive bearings arrive from the right. Remove the contour slope at
+    // the centre so the bay bend does not rotate the model heading twice.
+    const theta = degrees*Math.PI/180, normal = Math.cos(theta), arc = uniforms.bay.value;
+    const tangent = crossing==null ? 0 : (arc[9]-arc[7])/100;
+    uniforms.incidence.value.set(Math.sin(theta)+normal*tangent,normal,.2+.8*clamp(spread/15,0,1));
     const offset = crossing ?? offshoreDistance(spot,uniforms.tide.value,h[0]);
     if (!fresh && !changed && spot.id!=='tonel') {
       const delta=offset-coast.position.z;
