@@ -1531,7 +1531,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         vec3 grit=grain3(bed*7.3,w);
         float seam=bed.y+dot(bed.xz,vec2(.09,.035))+
                    schist*(bed.x*.75-bed.z*.52)+1.08*macro.g+1.24*ledge.g+.31*chips.g+.106*grit.r;
-        float strata=texture2D(grain,vec2(.18*(bed.x+.69*bed.z),2.1*seam)/256.).r;
+        float strata=texture2D(grain,vec2(.30*(bed.x+.69*bed.z),2.1*seam+.51*chips.b)/256.).r;
         float cleft=1.-smoothstep(.25,.50,ledge.r+.42*(chips.r-.5));
         float fissure=1.-smoothstep(.20,.46,.65*chips.r+.35*strata);
         float dryEdge=point.y+.18*(chips.g-.5);
@@ -1564,6 +1564,13 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         float direct=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,flatN,sunDir);
         vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
+        // The ortho resolves the broad colour of exposed rock, not the
+        // vertical face. Borrow its tint without re-lighting cast shadows.
+        float exposed=landPhoto*(1.-sand)*smoothstep(1.8,4.,bed.y)*(1.-smoothstep(.68,.93,up));
+        float lightness=dot(cover,vec3(.30,.59,.11));
+        vec3 tint=clamp(cover/max(lightness,.12),vec3(.97,.90,.72),vec3(1.24,1.05,1.03));
+        float dryStone=mix(.68,.418,schist)+.44*clamp(lightness-.53,-.28,.31);
+        rock=mix(rock,tint*dryStone,.44*exposed*smoothstep(.08,.30,lightness));
         rock=mix(rock,vec3(.52,.48,.445),stone*.72*(1.-schist));
         float relief=.36*macro.b+.53*chips.g+.18*strata+.21*grit.g+.66*ledge.g-.51*fissure-.34*cleft;
         rock*=max(.17,1.+(.88+.24*schist-.32*stone)*(relief-.97));
@@ -1572,7 +1579,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         float gouge=1.-smoothstep(.06,.36,joint);
         // Fracture shadows run across exposed beds and break up in the talus.
         float band=smoothstep(.14,.47,strata+.28*(grit.g-.5));
-        rock*=mix(.74,1.06,band)*(1.-.075*gouge-.44*wet);
+        rock*=mix(.83,1.04,band)*(1.-.075*gouge-.44*wet);
         rock*=1.-stone*(.18+.22*gouge+.21*fissure+.26*(1.-smoothstep(0.,3.,point.y)));
         rock*=1.+stone*(.29*(grit.b-.5)+.32*(chips.r-.5)+.28*(strata-.5));
         // A narrow damp edge follows the same swash envelope as the moving film.
@@ -1596,6 +1603,9 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
           colour=mix(vec3(.42,.40,.38),cover,.78*photo)*(.74+.27*chips.g+.23*grit.r)*(1.-.46*wet);
         }
         colour*=vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct;
+        // Keep detail in the brightest rock while retaining diffuse colour.
+        vec3 hot=max(colour-.79,vec3(0.));
+        colour-=exposed*(hot-hot/(1.+4.76*hot));
         #ifdef LOCAL_ROADS
           vec2 mask=texture2D(roadMask,clamp(.5+bed.xz/1600.,.0,1.)).rg;
           float extent=max(abs(bed.x),abs(bed.z));
