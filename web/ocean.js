@@ -1011,9 +1011,16 @@ void main(){
 #else
   c=mix(c,vec3(.025,.20,.24),underside*.62);
 #endif
-  float sun = max(dot(ray,sunDir),0.);
+  // The normal reflecting the sun into the eye bisects the two directions.
+  // Evaluate unresolved Cox-Munk slopes there. The glitter path narrows
+  // toward the horizon at low sun. Retain the old normal-incidence floor.
+  vec3 bisector=sunDir+v;
+  float up=max(.0001,dot(n,bisector));
+  vec3 tilt=bisector/up-n;
+  float rough=.001+slopeVariance*(missing+.5*unresolved);
+  float glint=exp(-dot(tilt,tilt)/rough);
   float spread = 1.+wind*2.+3.*smoothstep(50.,260.,r);
-  c += vec3(1.,.89,.7)*pow(sun,500./spread)*(1.65/spread)*masking*visibility*directSun*(1.-shade);
+  c += vec3(1.,.89,.7)*glint*(1.65/spread)*masking*visibility*directSun*(1.-shade);
   // Broken white water stretches shoreward and fragments into smaller patches.
   // Positive current goes to the right when facing the open sea.
   vec2 driftFoam = p-vec2(alongshore,1.12)*clock;
