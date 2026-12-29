@@ -282,7 +282,7 @@ function beachMap(host, opts) {
     const past = day().d < (S.D.built || "").slice(0, 10);
     if (lv === "beginner") {
       const no = t => stop("Not for beginners", t);
-      if (!all) return {title: "Where to stand: not known yet", none: past ? "This day is over." : "Too far ahead to say. It shows from three days before."};
+      if (!all) return {later: 1, title: "Where to stand: not known yet", none: past ? "This day is over." : "Too far ahead to say. It shows from three days before."};
       if (now && now[2] === 3) return no("Dangerous current at this hour. Stay on the sand.");
       if (!w || !w.stay || !m.stand) return no(w && w.beginner && w.beginner.split(/(?<=\.) /).filter(t => !t.startsWith("Use ")).join(" ") || "Not at this hour. Stay on the sand.");
       return face() > m.max[0] ? no("Too big for beginners at this hour. Stay on the sand.") : {stand: 1, title: "Stay here, waist deep", none: m.stand[3]};
@@ -472,7 +472,7 @@ function beachMap(host, opts) {
       first.push({key: "stand", n: null, kind: "stand", title: route.title, text: route.none, tone: "good"});
     } else {
       const home = X(edge(m.in, m.in[2])), beside = m.flow.m.filter(q => !q[3] && X(q) > 80 && X(q) < W - 80).sort((a, b) => Math.abs(X(b) - home) - Math.abs(X(a) - home))[0];
-      const spot = route.hint || !route.stop && beside || m.stand || m.in, p = step(edge(spot, spot[2]), spot[2], route.hint ? -6 : -22 / k), x = X(p), y = Y(p), key = route.stop ? "stop" : "out";
+      const spot = route.hint || !route.stop && beside || m.stand || m.in, p = step(edge(spot, spot[2]), spot[2], route.hint ? -6 : -22 / k), x = X(p), y = Y(p), key = route.stop ? "stop" : route.later ? "later" : "out";
       if (route.hint && inFrame(x, y, 12)) {
         top.unshift(group("out", `<circle class="bm-maybe" cx="${f1(x)}" cy="${f1(y)}" r="${R}"/><text class="bm-q" x="${f1(x)}" y="${f1(y)}" dy=".355em">?</text>`));
         boxes.push(box(x, y, 2 * R + 2, 2 * R + 2, "out"));
