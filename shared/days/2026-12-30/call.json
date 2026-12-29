@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T00:02",
- "data": "2026-12-29T00:02",
+ "made": "2026-12-29T00:04",
+ "data": "2026-12-29T00:04",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -15,7 +15,7 @@
    324
   ],
   [
-   1.6,
+   1.7,
    13.2,
    324
   ]
@@ -68,27 +68,27 @@
   "beginner": [
    [
     "meia-praia",
-    10,
-    15,
-    7.1,
-    0.4,
-    "Ankle to knee, clean, hardly any wind. Low tide around 13:00. Too full before 10:00."
+    13,
+    17,
+    8.9,
+    0.5,
+    "Knee to waist, clean, light NW offshore. Low tide, rising. Too full after 17:00."
    ],
    [
     "mareta",
-    10,
-    12,
-    5.3,
-    0.35,
-    "Ankle to knee, clean, hardly any wind. Mid tide, dropping. Too low after 12:00."
+    11,
+    14,
+    5.7,
+    0.38,
+    "Ankle to knee, clean, hardly any wind. Low tide around 13:00. Too full after 14:00."
    ],
    [
-    "porto-de-mos",
-    10,
-    12,
-    6.7,
-    0.61,
-    "Knee to waist, clean, hardly any wind. Mid tide, dropping. Too low after 12:00."
+    "burgau",
+    9,
+    11,
+    6.8,
+    0.48,
+    "Ankle to knee, clean, hardly any wind. Mid tide, dropping."
    ]
   ],
   "advanced": [
@@ -96,25 +96,25 @@
     "arrifana",
     10,
     12,
-    7.2,
-    1.39,
+    7.1,
+    1.38,
     "Shoulder to head high, clean, hardly any wind. Solid, lip may throw, long walls. Mid tide, dropping. Too low after 12:00."
    ],
    [
-    "tonel",
+    "amado",
+    8,
     11,
-    13,
-    5.5,
-    1.88,
-    "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Low tide, dropping."
+    6.5,
+    2.01,
+    "Overhead, clean, hardly any wind. Punchy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 11:00."
    ],
    [
     "zavial-beach",
     9,
-    12,
-    5.6,
-    1.73,
-    "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders, backwash. Mid tide, dropping. Close-outs likelier after 12:00."
+    14,
+    5.4,
+    1.71,
+    "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Low tide around 13:00."
    ]
   ],
   "expert": [
@@ -122,8 +122,8 @@
     "castelejo",
     8,
     11,
-    8.1,
-    2.31,
+    7.6,
+    2.2,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ],
    [
@@ -138,8 +138,8 @@
     "cordoama",
     9,
     11,
-    7.6,
-    2.68,
+    7.5,
+    2.62,
     "Well overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ]
   ]
