@@ -2876,7 +2876,11 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     middle.set(view.x/1000-origin.x,view.z/1000-origin.y);
     morph.value=1-T.MathUtils.smoothstep(view.r,6000,14000);
     if (!morph.value || !survey.beaches) return;
-    if (!landmarks) landmarks=regionalStacks();
+    if (!landmarks) {
+      // Markers may already be visible while the survey is streaming.
+      for (const m of markers) m.lion=tonelStack(m.spot);
+      landmarks=regionalStacks();
+    }
     let closest=Infinity;
     for(const p of landmarks.summits){
       const distance=Math.hypot(view.x-p.x,view.z-p.z);
@@ -3188,7 +3192,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     button.textContent = spot.name;
     button.onclick = () => choose(spot.id);
     layer.append(button);
-    return {spot,button,lion:tonelStack(spot),x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
+    return {spot,button,x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
   });
   // The coastal grid cannot resolve isolated spires outside the beach
   // survey. Reuse the local outline and profile in regional metres.
