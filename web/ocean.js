@@ -370,13 +370,14 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
 
 const surface = waves + `
 attribute vec2 spacing;
-varying vec2 rest;
+varying vec3 rest;
 varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam,impactFoam;
 void main() {
-  rest=position.xz;
+  // xy follows the riding line. xz includes the measured shoreline bend.
+  rest=vec3(position.xz,position.z-(halfWidth>0. ? contour(position.x) : 0.));
   // Both cross-shore samples use the same crest anchor.
   vec3 C, right, next=position+vec3(.05,0.,0.);
   vec4 j=localJet(position,C), adjacent=localJet(next,right), unused;
@@ -667,7 +668,7 @@ uniform float face, wind, alongshore, k, omega, pixelHeight;
 ${swashLayer}
 uniform mat4 projectionMatrix;
 #ifndef JET
-varying vec2 rest;
+varying vec3 rest;
 #endif
 varying vec3 world;
 varying vec3 swellNormal;
@@ -686,6 +687,10 @@ uniform vec2 shoreRange;
 uniform mat4 shoreMatrix;
 uniform float shoreWeight;
 uniform vec4 wakes[2];
+#ifdef BOARD_CONTACT
+uniform sampler2D waiting;
+uniform bool hasWaiting;
+#endif
 #if __VERSION__ >= 300 && !defined(JET)
 // Small-slope sunlight concentration from a shallow field of short
 // gravity waves. The four directions and amplitudes are illustrative.
@@ -744,6 +749,26 @@ void main(){
 #endif
   // Keep metre-scale facets offshore as the finer capillaries filter away.
   vec2 perturb = fine*(.085+.24*wind)*exp(-.005*r)+chop*(.09+.17*wind)*(1.-.12*unresolved);
+  float contactShade=0.;
+#ifdef BOARD_CONTACT
+  // The same undisturbed water coordinates as a waiting board.
+  if(hasWaiting && r<28.){
+    vec2 cell=floor(rest.xz)+.5;
+    vec4 board=texture2D(waiting,(cell-floor(cameraPosition.xz)+32.)/64.);
+    if(board.a>0.){
+      vec2 delta=rest.xz-cell-(board.xy-.5)*5.;
+      vec2 axis=vec2(sin(board.z*6.283185),cos(board.z*6.283185));
+      float aft=dot(delta,axis), lateral=dot(delta,vec2(axis.y,-axis.x));
+      float strength=board.a*(1.-smoothstep(16.,28.,r));
+      contactShade=.225*strength*(1.-smoothstep(.08,1.,.81*aft*aft+4.1*lateral*lateral));
+      vec2 arm=delta-axis*clamp(aft,-.22,.22);
+      float d=length(arm);
+      // Short illustrative sculling ripples, omega = sqrt(g k).
+      float ring=cos(18.*d-13.29*clock+.43*fine.r+.8*aft);
+      perturb+=.062*strength*(1.-smoothstep(.24,1.24,d))*ring*arm/max(.1,d);
+    }
+  }
+#endif
   n = normalize(n+vec3(perturb.x,0.,perturb.y));
   vec3 ray = reflect(-v,n);
   // Use Cox-Munk mean square slope as a roughness proxy in a Smith
@@ -895,7 +920,7 @@ void main(){
   // the moving face, even where it folds over in world space.
   if (r<150.) for(int i=0;i<2;i++) {
     vec4 w=wakes[i];
-    vec2 delta=rest-w.xy;
+    vec2 delta=rest.xy-w.xy;
     if(w.w>0. && dot(delta,delta)<12.25) {
       vec2 axis=vec2(sin(w.z),cos(w.z));
       float aft=-dot(delta,axis), side=abs(dot(delta,vec2(axis.y,-axis.x)));
@@ -912,6 +937,7 @@ void main(){
 #endif
   if(column<1.15) c=swashFilm(c,p,v.y,(1.-cover)*(1.-shoal)*(1.-smoothstep(.4,1.15,column)));
   c*=1.-diffuseShade*(.06+.34*cover);
+  c*=1.-contactShade*(1.-.55*cover);
   float alpha=1.;
 #ifdef JET
   // Let the aerated edge thin into filaments before it leaves the sheet.
@@ -1665,7 +1691,32 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
 
 // Illustrative surfers for scale. The board samples the same surface
 // as the water mesh, including the shoreward displacement of steep crests.
-function makeRider(T,scene,sea) {
+function makeRider(T,scene,sea,camera,contact) {
+  // One metre per cell, centred on the camera. The board offset in a
+  // cell keeps shader cost independent of the number of waiting surfers.
+  const cells=new Uint8Array(contact ? 64*64*4 : 0), saved=new Uint8Array(cells.length);
+  const current=new Uint32Array(cells.buffer), previous=new Uint32Array(saved.buffer);
+  if(contact) sea.waiting={value:new T.DataTexture(saved,64,64)};
+  sea.hasWaiting={value:false};
+  function markBoard(x,z,yaw,amount){
+    const ox=Math.floor(camera.position.x)-32, oz=Math.floor(camera.position.z)-32;
+    const a=Math.floor(x)-ox,b=Math.floor(z)-oz;
+    if(a<2 || a>61 || b<2 || b>61) return;
+    if(!sea.hasWaiting.value) cells.fill(0);
+    sea.hasWaiting.value=true;
+    // Project the board axis from the same bow and tail as the rider mesh.
+    const dx=.75*Math.sin(yaw),dz=.75*Math.cos(yaw);
+    const axis=Math.atan2(2*dx,riderZ(sea,x+dx,dz)-riderZ(sea,x-dx,-dz));
+    const heading=Math.round((axis+tau)%tau*255/tau);
+    // Signed ±2.5 m relative to the cell centre, 51 steps per metre.
+    for(let j=b-2;j<=b+2;j++) for(let i=a-2;i<=a+2;i++){
+      const k=4*(i+64*j);
+      cells[k]=Math.round((x-ox-i+2)*51);
+      cells[k+1]=Math.round((z-oz-j+2)*51);
+      cells[k+2]=heading;
+      cells[k+3]=Math.round(255*amount);
+    }
+  }
   const anchor = new T.Vector3(), angles = new T.Vector2(), dive = new T.Vector2();
   const material = new T.ShaderMaterial({
     uniforms:sea,
@@ -1899,6 +1950,7 @@ function makeRider(T,scene,sea) {
     // A seated surfer looks around, balances on the rails and sculls.
     // Blend back into the same grip and dive as the body goes prone.
     const sit=1-smooth(prone,0,.34), build=Math.sin(seed), width=1+.072*build;
+    if(contact && sit>0 && camera.position.y<32) markBoard(anchor.x,riderZ(sea,anchor.x,anchor.z),yaw,sit);
     const scan=sit*(.66*Math.sin(.61*clock+seed)+.37*Math.cos(.34*clock-2*seed));
     const twist=.4*scan, sweep=Math.sin(.92*clock+seed);
     const lean=.15+.064*build+.047*Math.cos(.93*clock+seed)+.10*sweep*sweep;
@@ -2158,11 +2210,19 @@ function makeRider(T,scene,sea) {
   let wakeCount;
   function paddle({bases:lineup,limit}) {
     wakeCount=0;
+    sea.hasWaiting.value=false;
     for (const wake of sea.wakes.value) wake.w=0;
     const omega=sea.omega.value, period=tau/omega;
     for (const mesh of model.children) mesh.count=0;
     const paired=lineup[0]?.attempt, third=lineup[1]?.attempt;
     for (let i=third ? 2 : paired ? 1 : 0;i<lineup.length;i++) waitForSet(lineup[i],i);
+    if(sea.hasWaiting.value){
+      for(let i=0;i<current.length;i++) if(current[i]!==previous[i]){
+        saved.set(cells);
+        sea.waiting.value.needsUpdate=true;
+        break;
+      }
+    }
     if (limit>0) {
       const slot=opportunity(sea.clock.value,period,sea.interval.value);
       const k=sea.k.value, owners=paired ? priority(omega,k,period,third,slot.start) : null;
@@ -2675,7 +2735,11 @@ function oceanScene(T, canvas) {
     spacing[i*2+1]=Math.max(pos.getZ(i)-pos.getZ(above),pos.getZ(below)-pos.getZ(i));
   }
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
+  // WebGL 1 needs seven water fragment samplers and two vertex samplers.
+  const gl=renderer.getContext();
+  const contact=renderer.capabilities.isWebGL2 || gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS)>=9;
   const sea = new T.Mesh(grid,new T.ShaderMaterial({
+    defines:contact ? {BOARD_CONTACT:1} : {},
     uniforms, extensions:{derivatives:true},vertexShader:surface, fragmentShader:water, side:T.DoubleSide
   }));
   sea.frustumCulled = false;
@@ -2727,7 +2791,7 @@ function oceanScene(T, canvas) {
   let lineup={bases:[],limit:0};
   const riders=new T.Group();
   reflected.add(riders);
-  const {paddle,simplified,board} = makeRider(T,riders,uniforms);
+  const {paddle,simplified,board} = makeRider(T,riders,uniforms,camera,contact);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   const targetView = new T.WebGLRenderTarget(1,1,{
     generateMipmaps:renderer.capabilities.isWebGL2,
