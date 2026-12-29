@@ -1,6 +1,6 @@
 # Tuesday 29 December 2026
 
-Call forecast, last updated 2026-12-29 15:42. Confidence high.
+Call forecast, last updated 2026-12-29 16:00. Confidence high.
 
 ## Conditions
 
@@ -13,9 +13,9 @@ Tide: high 06:05 (3.2 m), low 12:25 (0.9 m), high 18:40 (2.9 m). Light 07:48–1
 
 ## Our call
 
-- **Beginner:** Mareta 15–17h, 6.1/10, 0.4 m. Ankle to knee, clean, light E cross-wind. Mid tide, rising. Too full after 17:00. Or Luz 15:00–17:35 (4.4), Meia Praia 15–17h (4.3).
-- **Advanced:** Arrifana 15–17h, 7.3/10, 1.9 m. Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Too full after 17:00. Or Cabanas Velhas 15–17h (5.3), Beliche 15:00–17:35 (4.9).
-- **Expert:** Tonel 15–17h, 8.0/10, 2.5 m. Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising. Too full after 17:00. Or Carrapateira left 15–17h (8.2), Bordeira 15–17h (8.1).
+- **Beginner:** Mareta 16:00–17:35, 4.5/10, 0.4 m. Ankle to knee, clean, light E cross-wind. Mid tide, rising. Or Luz 16:00–17:35 (4.3), Burgau 16:00–17:35 (4.8).
+- **Advanced:** Arrifana 16:00–17:35, 6.3/10, 1.8 m. Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Or Beliche 16:00–17:35 (4.9), Cabanas Velhas 16:00–17:35 (4.0).
+- **Expert:** Bordeira 16:00–17:35, 7.5/10, 2.7 m. Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising. Or Castelejo 16:00–17:35 (7.0), Amado 16:00–17:35 (7.2).
 
 ## What we saw
 
