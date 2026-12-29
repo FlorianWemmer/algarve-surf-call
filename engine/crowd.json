@@ -1,5 +1,5 @@
 {
- "counts": 513,
+ "counts": 524,
  "days": 235,
  "spot_days": {
   "amado": 83,
@@ -14,19 +14,19 @@
   "tonel": 1
  },
  "spread": 0.4,
- "level": 0.827,
+ "level": 0.824,
  "level_unsure": 0.32,
  "usual": {
-  "amado": 16.37,
-  "arrifana": 22.28,
-  "beliche": 14.28,
+  "amado": 16.38,
+  "arrifana": 22.3,
+  "beliche": 13.98,
   "cabanas-velhas": 3.31,
   "luz-beach": 3.46,
   "mareta": 13.71,
   "martinhal": 1.17,
-  "meia-praia": 10.61,
+  "meia-praia": 10.59,
   "praia-da-rocha": 2.59,
-  "tonel": 30.34
+  "tonel": 29.86
  },
  "unsure": {
   "amado": 0.26,
@@ -38,20 +38,20 @@
   "martinhal": 0.6,
   "meia-praia": 0.48,
   "praia-da-rocha": 0.49,
-  "tonel": 0.69
+  "tonel": 0.68
  },
  "effects": {
-  "clean": 1.02,
-  "big": 4.241,
-  "small": 1.666,
-  "low water": -0.239,
+  "clean": 1.018,
+  "big": 4.243,
+  "small": 1.669,
+  "low water": -0.242,
   "elsewhere": -0.025,
-  "weekend": 0.023,
-  "holidays": 0.395,
+  "weekend": 0.022,
+  "holidays": 0.394,
   "summer": 1.365,
-  "early": -0.058,
-  "after noon": 0.272,
-  "evening": 0.227
+  "early": -0.096,
+  "after noon": 0.27,
+  "evening": 0.274
  },
  "effects_unsure": {
   "clean": 0.28,
@@ -64,7 +64,7 @@
   "summer": 0.25,
   "early": 0.41,
   "after noon": 0.16,
-  "evening": 0.32
+  "evening": 0.31
  },
  "counters": {
   "cam archive": 0.58,
