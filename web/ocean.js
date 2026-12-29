@@ -85,11 +85,12 @@ function opportunity(clock,period,interval,plan) {
   return {start:a+start,length:Math.round((i+1)*stride)-start,main:start===0};
 }
 
-// Seek to the paddling lead-in of the next set. Use the same rounded
-// crest as opportunity(), including sets between two whole periods.
+// Watch the first crest approach for three seconds before the two-second
+// paddle. Advance the lookup too so a second click skips to another set.
+const setApproach=3;
 function nextSetTime(clock,period,interval,plan) {
-  const [,next]=setWindow(Math.floor(clock/period),interval/period,plan);
-  return next*period+1e-6;
+  const [,next]=setWindow(Math.floor((clock+setApproach)/period),interval/period,plan);
+  return next*period-setApproach+1e-6;
 }
 
 function bankTangent(arc,width) {

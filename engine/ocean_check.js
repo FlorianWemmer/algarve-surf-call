@@ -4,19 +4,19 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {shoulders,setPlan,setWindow,lullWeight,opportunity,nextSetTime,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
+const {shoulders,setPlan,setWindow,lullWeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({shoulders,setPlan,setWindow,lullWeight,opportunity,nextSetTime,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
+  '\n;({shoulders,setPlan,setWindow,lullWeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
 
-// The seek target always lands on the first crest of a later set.
+// Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
   for (const interval of [4*period,6.5*period,97,468]) {
     let clock=0;
     for (let i=1;i<=50;i++) {
       const next=nextSetTime(clock,period,interval);
       assert.ok(next>clock);
-      assert.equal(opportunity(next,period,interval).main,true);
-      assert.ok(Math.abs(next-i*interval)<=period/2+1e-5);
+      assert.equal(opportunity(next+setApproach,period,interval).main,true);
+      assert.ok(Math.abs(next+setApproach-i*interval)<=period/2+1e-5);
       clock=next;
     }
   }
@@ -257,10 +257,12 @@ for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]
     waits.add(wait);
     if(wait>=rhythm[1] && wait<=rhythm[2])inRange++;
     clock=nextSetTime(clock,period,interval,plan);
-    assert.equal(opportunity(clock,period,interval,plan).start,next);
-    assert.ok(opportunity(clock,period,interval,plan).main);
-    assert.equal(opportunity(clock-period,period,interval,plan).start+
-      opportunity(clock-period,period,interval,plan).length,next);
+    const paddle=clock+setApproach;
+    near(next*period+2-clock,5);
+    assert.equal(opportunity(paddle,period,interval,plan).start,next);
+    assert.ok(opportunity(paddle,period,interval,plan).main);
+    assert.equal(opportunity(paddle-period,period,interval,plan).start+
+      opportunity(paddle-period,period,interval,plan).length,next);
     for(let n=start;n<next;n++){
       const weight=lullWeight(n*period,2*Math.PI/period,interval,plan,smooth);
       assert.ok(Math.abs(weight-(n<=end ? 0 : 1))<1e-8);
@@ -268,7 +270,7 @@ for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]
   }
   assert.equal(total,10*rhythm[3]);
   assert.ok(waits.size>=8 && inRange===8);
-  assert.ok(Math.abs(clock-10*interval)<=period*.5+1e-5);
+  assert.ok(Math.abs(clock+setApproach-10*interval)<=period*.5+1e-5);
   const last=opportunity(-period,period,interval,plan);
   assert.equal(last.start+last.length,0);
 }
