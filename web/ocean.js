@@ -1524,18 +1524,49 @@ function coastView(T, scene, camera, redraw, choose, grain) {
   function position(v,x,z) {
     return v.set(x,0,z).applyQuaternion(region.quaternion).add(region.position);
   }
+  // Sample the same warped triangles as the regional terrain pass.
+  const {lerp,clamp,smoothstep}=T.MathUtils;
+  function bilinear(image,x,z,channel=0) {
+    const {width:w,height:h,data:p}=image;
+    x=clamp(x,0,w-1);z=clamp(z,0,h-1);
+    const i=Math.min(w-2,Math.floor(x)), j=Math.min(h-2,Math.floor(z));
+    const row=k=>lerp(p[k],p[k+4],x-i);
+    const k=4*(i+j*w)+channel;
+    return lerp(row(k),row(k+4*w),z-j);
+  }
+  function ordinate(x,z) {
+    const u=x/1000-origin.x,v=z/1000-origin.y;
+    let h=elevations ? 4*bilinear(elevations,(.5+u/width)*elevations.width-.5,(.5+v/height)*elevations.height-.5) : 0;
+    const extent=Math.max(Math.abs(u-middle.x),Math.abs(v-middle.y));
+    if (morph.value&&extent<2&&survey.beaches) {
+      const a=(x-tileMid.x)/step+(tileSize-1)/2,b=(z-tileMid.y)/step+(tileSize-1)/2;
+      const get=i=>bilinear(tile.image,a,b,i);
+      const weight=get(2)/255*(1-smoothstep(extent,1.4,2))*morph.value;
+      const local=Math.max(0,(256*get(0)+get(1)-2048)*.1-seaLevel.value);
+      h=lerp(h,local,weight);
+    }
+    return h*(3-2*morph.value);
+  }
+  function bracket(r,mid,half,offset,count) {
+    function pos(i) {
+      const a=2*i/count-1;
+      const p=mid+a*(2.8+Math.max(0,half-Math.sign(a)*mid-2.8)*a*a);
+      return 1000*(offset+lerp(a*half,p,morph.value));
+    }
+    let i=0,j=count;
+    while(j-i>1){const k=(i+j)>>1;if(pos(k)<r)i=k;else j=k;}
+    const a=pos(i),b=pos(j);
+    return [a,b,clamp((r-a)/(b-a),0,1)];
+  }
+  function altitude(x,z) {
+    const [x0,x1,u]=bracket(x,middle.x,width/2,origin.x,map.parameters.widthSegments);
+    const [z0,z1,v]=bracket(z,middle.y,height/2,origin.y,map.parameters.heightSegments);
+    return u+v<=1 ? (1-u-v)*ordinate(x0,z0)+u*ordinate(x1,z0)+v*ordinate(x0,z1)
+      : (u+v-1)*ordinate(x1,z1)+(1-u)*ordinate(x0,z1)+(1-v)*ordinate(x1,z0);
+  }
+
   return {
-    detail,update,region,opacityScale,
-    altitude(x,z) {
-      if (!elevations) return 0;
-      const w=elevations.width, h=elevations.height;
-      const a=(.5+(x/1000-terrain.position.x)/width)*w-.5;
-      const b=(.5+(z/1000-terrain.position.z)/height)*h-.5;
-      if (a<0 || a>=w-1 || b<0 || b>=h-1) return 0;
-      const i=4*(Math.floor(b)*w+Math.floor(a)), p=elevations.data;
-      const sample=j=>T.MathUtils.lerp(p[j],p[j+4],a%1);
-      return T.MathUtils.lerp(sample(i),sample(i+4*w),b%1)*4*(3-2*Math.max(morph.value,detail.value));
-    },
+    detail,update,region,opacityScale,altitude,
     locations:markers,
     anchor(spot, offshore) {
       const m = markers.find(entry=>entry.spot===spot);
@@ -1886,7 +1917,14 @@ function oceanScene(T, canvas) {
       const rock=near>0 ? coast.geometry.userData.height(eyeX,eyeZ-coast.position.z) : -Infinity;
       const under=Number.isFinite(rock) ? Math.max(0,rock-uniforms.tide.value)
         : floorAt(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
-      const height=Math.max(floor+view.r*Math.sin(lift),under+2,1.6+uniforms.face.value*.65);
+      let height=Math.max(floor+view.r*Math.sin(lift),under+2,1.6+uniforms.face.value*.65);
+      if(!near&&view.r<7000&&lift<.45){
+        for(let i=4;i<20;i++){
+          const t=i/20;
+          const y=floorAt(view.x+t*reach*Math.sin(view.yaw),view.z+t*reach*Math.cos(view.yaw));
+          if (y>0) height=Math.max(height,floor+(y-floor+4)/t);
+        }
+      }
       camera.position.set(eyeX,height,eyeZ);
       camera.lookAt(focus.x,floor,focus.z);
       camera.updateMatrixWorld();
