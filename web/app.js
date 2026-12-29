@@ -109,10 +109,12 @@ const plan = (i = S.day) => once('plan' + i, () => {
   if (t && mean(t.people.map(p => p.score)) < FAIR) t = null;
   if (one && mean(one.scores) >= FAIR && (!t || worth(one.scores) + 1 >= worth(t.people.map(p => p.score)))) return {kind: 'one', area: spots[one.spot].name, ...each(one, one.scores.map(x => [one.spot, x]))};
   const split = t && new Set(t.people.map(p => p.spot)).size > 1;
-  if (t) return {kind: split ? 'area' : 'one', area: split ? t.area : spots[t.people[0].spot].name, ...each(t, t.people.map(p => [p.spot, p.score]))};
+  // Named after, and pictured by, the beach most of them surf: never after one where nobody goes.
+  if (t) return {kind: split ? 'area' : 'one', area: spots[heart(t.people).spot].name, ...each(t, t.people.map(p => [p.spot, p.score]))};
   const own = all.map(who => { const r = rankFor(who, i).find(r => r.ok && !over(d, r.until)); return {who, spot: r?.spot ?? null, score: r?.score ?? null, from: r?.from, to: r?.to, until: r?.until, risk: !!r?.risk}; });
   return {kind: own.some(p => p.spot) ? 'apart' : 'none', score: null, people: own};
 });
+const heart = people => people.reduce((a, p) => { const n = x => people.filter(y => y.spot === x.spot).length; return n(p) > n(a) ? p : a; });
 const FAIR = 3.5;      // below this the page does not call a beach the best of the day
 const together = p => p.kind === 'one' || p.kind === 'area';
 const over = (d, until) => until != null && d.d + 'T' + until <= localNow();
@@ -252,7 +254,7 @@ function relDay(iso, long = true) {
 const span = (from, until) => p2(from) + ':00\u2013' + until;
 const middle = (from, to) => D.hours.indexOf(Math.floor((from + to) / 2));
 // "09:00–11:00", or once it has begun "Until 11:00". The day stands marked in the card below.
-const whenLine = (from, until, named) => `<p class="when"><span class="nb">${named && day().d !== todayIso() ? (/^T/.test(relDay(day().d)) ? 'Tomorrow' : dayName(day().d, {weekday: 'short'})) + ', ' : ''}${(clockNow(S.day) ?? -1) > from ? 'Until ' + until : span(from, until)}</span></p>`;
+const whenLine = (from, until, named) => `<p class="when"><span class="nb">${named && day().d !== todayIso() ? (wideScreen.matches && relDay(day().d) === 'Tomorrow' ? 'Tomorrow' : dayName(day().d, {weekday: 'short'})) + ', ' : ''}${(clockNow(S.day) ?? -1) > from ? 'Until ' + until : span(from, until)}</span></p>`;
 // The day with the way out for this hour where facts.js and beachmap.js look for it.
 function dayAt(spot, h) {
   const d = day(), w = d.ways?.[spot]?.[h], t = w && D.phrases[w[0]];
@@ -415,7 +417,7 @@ function drawDays() {
     const top = all ? null : r || good(i)[0], common = all && plan(i), v = all ? common.score : r ? r.score : top?.score ?? null, early = d.conf === 'low', look = top?.ok && lookFirst(i, top);
     const where = all ? together(common) && (common.kind === 'one' ? common.area : 'Around ' + common.area) : !r && top && spots[top.spot].name;
     const label = [all && !where ? 'No beach for all' : where, early && 'Uncertain'].filter(Boolean).join(' · ');
-    return `<li><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${esc(label)}">${relDay(d.d, false)}${score(v, 'tiny' + (look ? ' look' : early ? ' early' : ''))}${!full && !r && where ? `<small aria-hidden="true">${esc(where)}</small>` : ''}${label ? `<span class="sr">${esc(label)}</span>` : ''}</button></li>`;
+    return `<li><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${esc(label)}">${relDay(d.d, false)}${score(v, 'tiny' + (look ? ' look' : early ? ' early' : ''))}${!full && !r && where ? `<small aria-hidden="true">${esc(where.replace(/^Around /, ""))}</small>` : ''}${label ? `<span class="sr">${esc(label)}</span>` : ''}</button></li>`;
   }).join('') + '</ol>';
   const ol = nav.firstChild, cur = ol.querySelector('[aria-current]');
   if (old != null) ol.scrollLeft = old;
@@ -577,7 +579,7 @@ function drawHome() {
     card = `<div class="left">${v.caution && !told ? `<p class="say ${look ? 'warn' : 'care'}">${icon(look ? 'warning' : 'info', 20)}<span>${say(v.caution.replace(/^([^.]*)\.$/, '$1'))}</span></p>` : ''}${glance(d, s.id, profile, top)}</div>${course(top, [[profile, s.id]], h => address(s.id, {h}), look)}`;
     lead = {spot: s.id, hour: top.open};
   } else if (many && together(p)) {
-    const one = p.kind === 'one', name = one ? spots[p.people[0].spot].name : 'Around ' + p.area, look = p.people.some(x => lookFirst(S.day, x, x.who)), first = p.people[0];
+    const one = p.kind === 'one', name = one ? spots[p.people[0].spot].name : 'Around ' + p.area, look = p.people.some(x => lookFirst(S.day, x, x.who)), first = heart(p.people);
     words = `<p class="lede">Best for all of you ${onDay(d)}</p><h1${head(name)}>${one ? `<a class="forecast" href="${address(first.spot)}">${esc(name)}${icon('chevron-right', 28)}</a>` : esc(name)}</h1>
       <div class="call">${bigScore(p.score, early, look)}${whenLine(p.from, p.until)}</div>`;
     card = `<div class="left">${mates(p)}${one ? glance(d, first.spot, first.who, first) : ''}</div>${course(p, p.people.map(x => [x.who, x.spot]), one && (h => address(first.spot, {h})), look)}`;
@@ -1168,18 +1170,22 @@ function daylight() {
   root.setProperty('--water', early ? '#2b86ab' : '#3a559f');
   root.setProperty('--sky', grey ? '#2f6f9e' : '#1b6db3');
 }
-// Where the wave may stand on the page: the middle of what words and glass leave free, from the top. The camera shifts there (ocean.js).
+// What words, buttons and glass leave free of the 3D view, in pixels of its canvas. The camera frames the line-up in there (frameShot in ocean.js):
+// the horizon right below the words, everybody above the glass and clear of the buttons.
 function setStage() {
-  if (S.mode !== 'still') return;
-  const box = $('hero').getBoundingClientRect(), top = $('answer').getBoundingClientRect().bottom - box.top, phone = !wideScreen.matches && !$('tools').hidden;
-  const low = (phone ? $('tools') : $('hour').parentNode.closest('.glass') || $('days')).getBoundingClientRect().top - box.top;
-  const words = Math.max(...[...$('answer').querySelectorAll('h1,.when,.line,.why')].map(x => { const r = document.createRange(); r.selectNodeContents(x); return r.getBoundingClientRect().right - box.left; }), 0);
-  if (words) { $('hero').style.setProperty('--ww', words + 'px'); $('hero').style.setProperty('--wh', top + 'px'); }
-  if (box.height) S.stage = Math.max(.25, Math.min(.6, (top + .56 * Math.max(0, low - top)) / box.height));
+  if (!S.mode || S.overview) return;
+  const still = S.mode === 'still', frame = (still ? $('hero') : $('scene')).getBoundingClientRect(), at = el => { const r = el.getBoundingClientRect(); return r.height ? {left: r.left - frame.left, top: r.top - frame.top, bottom: r.bottom - frame.top} : null; };
+  if (!frame.height) return;
+  const glass = at(still ? $('card') : $('board')), tools = at(still ? $('tools').querySelector('button:not([hidden])') || $('tools') : $('controls').querySelector('button:not([hidden])'));
+  const w = Math.round(frame.width), h = Math.round(frame.height), px = Math.round;
+  S.stage = {w, h, left: px(Math.max(20, w * .04)), right: px(w - Math.max(20, w * .04)), bottom: px((glass?.top ?? h * .85) - 12), corner: tools && {left: px(tools.left - 12), top: px(tools.top - 10)}, ...(still ? {sky: px(at($('answer')).bottom + 16)} : {roof: px(h * .22)})};
+  if (still) {      // the shade behind the words is as large as they are
+    const words = Math.max(...[...$('answer').querySelectorAll('h1,.when,.line,.why')].map(x => { const r = document.createRange(); r.selectNodeContents(x); return r.getBoundingClientRect().right - frame.left; }), 0);
+    if (words) { $('hero').style.setProperty('--ww', words + 'px'); $('hero').style.setProperty('--wh', at($('answer')).bottom + 'px'); }
+  }
 }
-addEventListener('resize', () => { setStage(); if (S.mode === 'still') updateOcean && drawScene(); });
+addEventListener('resize', () => { if (S.mode === 'still') updateOcean && drawScene(); });
 function drawScene() {
-  setStage();
   daylight();
   if (!S.mode && S.view === 'beach') document.querySelectorAll('.slide').forEach(drawSlide);
   if (!S.mode) return;
@@ -1207,6 +1213,7 @@ function drawScene() {
   $('nextSet').hidden = $('play').hidden || !h[0];
   $('tools').querySelector('[data-set]')?.toggleAttribute('hidden', $('nextSet').hidden);
   $('ocean').style.visibility = missing ? 'hidden' : '';
+  setStage();
   if (!missing && !pending) updateOcean(h, s);
 }
 
