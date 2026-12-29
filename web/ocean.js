@@ -2980,7 +2980,7 @@ function oceanScene(T, canvas) {
     const matrix=new T.Matrix4();
     uniforms[name+'Depth']={value:depth};
     uniforms[name+'VP']={value:matrix};
-    return (object,x=0,z=-29)=>{
+    return (object,x=0,z=-29,span=half)=>{
       cam.position.copy(uniforms.sunDir.value).multiplyScalar(1300);
       cam.position.x+=x;
       cam.position.z+=z;
@@ -2989,7 +2989,12 @@ function oceanScene(T, canvas) {
       if (name==='rider') {
         // Follow the focus in whole shadow texels to keep shadows
         // steady as the camera pans. Keep the original break as the fixed reference.
-        const e=cam.matrixWorldInverse.elements, step=2*half/size;
+        if(cam.right!==span){
+          cam.left=cam.bottom=-span;
+          cam.right=cam.top=span;
+          cam.updateProjectionMatrix();
+        }
+        const e=cam.matrixWorldInverse.elements, step=2*span/size;
         const u=e[12]-29*e[8], v=e[13]-29*e[9];
         cam.translateX(u-Math.round(u/step)*step);
         cam.translateY(v-Math.round(v/step)*step);
@@ -3001,7 +3006,7 @@ function oceanScene(T, canvas) {
     };
   }
   const groundShadow=shadowPass('ground',530,1024), riderShadow=shadowPass('rider',42,512);
-  const riderAt=new T.Vector3(), nearest=new T.Vector3(), extent=new T.Box3();
+  const riderAt=new T.Vector3(), extent=new T.Box3();
   function castShadows() {
     if (!groundShadow || !uniforms.directSun.value) return;
     if (groundDirty) {
@@ -3023,23 +3028,31 @@ function oceanScene(T, canvas) {
       groundShadow(caster,center.x,center.z);
       groundDirty=false;
     }
-    // A low camera can look past the entire lineup. Centre the map on
-    // visible boards, keeping the closest rider inside its soft edge.
+    // A low camera can look past the entire lineup.
     const stance=board.geometry.attributes.stance;
     extent.makeEmpty();
-    let closest=Infinity;
+    let onScreen=false;
     for(let i=0;i<board.count;i++){
       const x=stance.getX(i),z=riderZ(uniforms,x,stance.getY(i));
       riderAt.set(x,.4,z).project(camera);
-      if(riderAt.z>1 || Math.max(Math.abs(riderAt.x),Math.abs(riderAt.y))>1.35) continue;
+      const edge=Math.max(Math.abs(riderAt.x),Math.abs(riderAt.y));
+      if(Math.abs(riderAt.z)>1 || edge>(onScreen?1:1.35)) continue;
+      // An offscreen board can cast into an empty frame, but should
+      // never pull the whole shadow map away from the visible lineup.
+      if(!onScreen && edge<=1){
+        extent.makeEmpty();
+        onScreen=true;
+      }
       riderAt.set(x,0,z);
       extent.expandByPoint(riderAt);
-      const d=riderAt.distanceToSquared(camera.position);
-      if(d<closest){closest=d;nearest.copy(riderAt);}
     }
     if(!extent.isEmpty()){
-      extent.getCenter(riderAt).sub(nearest).clampLength(0,30).add(nearest);
-      riderShadow(riders,riderAt.x,riderAt.z);
+      extent.getCenter(riderAt);
+      // Keep boards plus orbital motion inside the unfaded 86%. Step
+      // outward in 14 m bands so paddling does not resize every texel.
+      const radius=riderAt.distanceTo(extent.max)+5;
+      const span=Math.max(42,14*Math.ceil(radius/(.86*14)));
+      riderShadow(riders,riderAt.x,riderAt.z,span);
     }else riderShadow(riders);
     renderer.setRenderTarget(null);
   }
