@@ -157,6 +157,12 @@ def clocks():
         ok &= all(f["x"] == f["time"] == d["sea"]["a"]["time"] and len(f["x"]) == 72 for p in ("waves", "sea", "wind") for f in d[p].values())
     check("a feed from yesterday is lined up with today's, hour by hour", ok)
 
+    forecast = date(2027, 1, 15)
+    for feed in ("waves", "wind", "sea"):
+        cached = {"fetched": new.replace(hour=1).isoformat(), "stale": {feed: old.replace(hour=1).isoformat()}}
+        check(f"lead for odds and confidence with cached {feed}",
+              build.forecast_lead(cached, forecast, new.date()) == (3 if feed == "sea" else 4))
+
     published = "28 05:10 28 11:31 28 17:44 28 23:40 29 06:02 29 18:39 30 06:59 30 19:39 31 08:02 31 20:46".split()      # Lagos, tide-forecast.com, read 28 Dec 2026
     got = [e[0] for e in tide.extremes(datetime(2026, 12, 28), datetime(2027, 1, 2))]
     off = max(min(abs((g - datetime(2026, 12, int(d), int(t[:2]), int(t[3:]))).total_seconds()) / 60 for g in got) for d, t in zip(published[::2], published[1::2]))

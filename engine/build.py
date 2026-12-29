@@ -209,6 +209,14 @@ def cell(r):
             *(r["fit"][lv] for lv in model.LEVELS), round(r["shape"], 2)]
 
 
+def forecast_lead(raw, day, today):
+    """Use the oldest wave or wind feed for both daily confidence and session odds."""
+    stale = raw.get("stale") or {}
+    born = min(date.fromisoformat((stale.get(name) or raw["fetched"])[:10]) for name in ("waves", "wind"))
+    noon = round(model.days_ahead(raw, f"{day}T12:00")) if day >= today else 0
+    return max((day - born).days, noon)
+
+
 def confidence(lead, spread):
     """high: measured height off Sines within 12% of ours on 8 days in 10. medium: 16%. low: 23%. The wind call fades at the same pace."""
     together = spread <= model.APART
@@ -302,8 +310,6 @@ def main(now=None, keep=False, raw=None, write=True):
                       **({k: x[k] for k in ("line", "exit", "exit_text", "why", "warn", "levels", "type", "seen_on", "metres")} if x["ok"] else {})}
     dates = sorted({t[:10] for t in times})
     first, last = date.fromisoformat(dates[1]), date.fromisoformat(dates[-1])         # the first day is only run-up
-    stale = raw.get("stale") or {}
-    born = date.fromisoformat(min(raw["fetched"], *(stale[n] for n in ("waves", "wind") if n in stale), raw["fetched"])[:10])      # the outlook is as old as its oldest feed
     fitted = recommend.Recommend({"people": recommend.constants(spots, corr, unseen, DRIVE_COST, MIN_SCORE), "spots": spots, "hours": HOURS, "levels": trip.levels(), "built": now.isoformat(timespec="minutes")})
     days, d = [], first
     while d <= last:
@@ -316,6 +322,7 @@ def main(now=None, keep=False, raw=None, write=True):
         full = {s["id"]: [(h, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in light] for s in spots}
         best = {lv: {} for lv in model.LEVELS}
         sunlight = session.light(key)
+        lead = forecast_lead(raw, d, now.date())
         picks, said, zero = {}, last_call(key), idx[f"{key}T00:00"]
         soon = 0 <= (d - now.date()).days < 7                       # the days with a crowd forecast
         for lv in model.LEVELS:
@@ -338,7 +345,7 @@ def main(now=None, keep=False, raw=None, write=True):
                 good = [kept] + [c for c in good if c != kept]
             cost = {id: c + few[id] - (STICK if kept and id == kept[2] else 0) for id, c in drive.items()}
             picks[lv] = {"spots": [c[2] for c in good[:3]]} if good else {"spots": [], "why": why_not({s["id"]: rows[s["id"]] or full[s["id"]] for s in spots}, lv, spots)}
-            sure = lambda id, a, b: model.odds(by_id[id], lv, out["hours"][id], zero + a, zero + b, max(0, (d - now.date()).days), looks[id], **known(by_id[id], lv))
+            sure = lambda id, a, b: model.odds(by_id[id], lv, out["hours"][id], zero + a, zero + b, lead, looks[id], **known(by_id[id], lv))
             if good:                                                    # new for the page: how sure, when to turn round, and where to go then
                 top, w = by_id[good[0][2]], wins[good[0][2]]
                 picks[lv]["odds"] = {c[2]: sure(c[2], wins[c[2]]["from"], wins[c[2]]["to"]) for c in good[:3]}
@@ -367,7 +374,6 @@ def main(now=None, keep=False, raw=None, write=True):
             picks[lv]["half"] = {"Morning": am, "Afternoon": pm}
         mid = idx[f"{key}T12:00"]
         o = out["offshore"]["W3"]
-        lead = max((d - born).days, round(model.days_ahead(raw, f"{key}T12:00")) if d >= now.date() else 0)      # counted from the oldest feed: further ahead, less sure
         ev = [[hhmm(e[0] % 24), round(tide.table(e[1]), 1), e[2]] for e in out["tides"] if times[0] and int(e[0] // 24) == (d - date.fromisoformat(times[0][:10])).days]
         days.append({
             "d": key, "sun": [rise.strftime("%H:%M"), set_.strftime("%H:%M")], "light": light, "tides": ev,
