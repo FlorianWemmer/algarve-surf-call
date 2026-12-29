@@ -455,6 +455,9 @@ float phaseAt(float x, float d, float time) {
   float spread = incidence.z*smoothstep(0.,400.,x*x+(d-29.)*(d-29.));
   return k*alongWave(x,d) + omega*(time-2.) + spread*(.28*sin(x*.087+d*.04) + .12*sin(x*.28));
 }
+// The crest to follow in this column. Hold on to it well past the bank, so
+// that late shoulders still throw, and take up the next one 2 radians out.
+float carrier(float phase){ return 6.2831853*floor((phase+2.)/6.2831853); }
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
 float harmonicProfile(float p){
   return (p+.18*(2.*p*p-1.)+.05*p*(4.*p*p-3.))/1.05;
@@ -689,14 +692,14 @@ vec4 jetAnchor(float x,float m,float time,out vec3 C){
   float w=pitching*smoothstep(1.,1.7,H)*strength*(1.-smoothstep(${(lipHalf-5).toFixed(1)},${lipHalf.toFixed(1)},abs(x)));
   // A short crest can reach its shifted bank just after selection.
   // Fade at the carrier handoff and at the storm-wave time limit.
-  float edge=abs(phaseAt(x,bankAt(x),time)-m);
-  w*=(1.-smoothstep(2.5,3.14159265,edge))*(1.-smoothstep(1.95,2.5,abs(a)));
+  float edge=phaseAt(x,bankAt(x),time)-m;
+  w*=smoothstep(-2.,-1.5,edge)*(1.-smoothstep(3.7,4.28,edge))*(1.-smoothstep(1.95,2.5,abs(a)));
   return vec4(.704023*H,${jetDepthScale}*H,t,w);
 }
 vec4 localJet(vec3 base,out vec3 C){
   C=base;
   if(abs(base.x)>=${lipHalf.toFixed(1)} || abs(base.z+29.)>=${lipReach.toFixed(1)} || pitching<=0. || face<=1.) return vec4(0.);
-  float m=6.2831853*floor(phaseAt(base.x,bankAt(base.x),clock)/6.2831853+.5);
+  float m=carrier(phaseAt(base.x,bankAt(base.x),clock));
   vec4 j=jetAnchor(base.x,m,clock,C);
   j.w*=1.-smoothstep(${(lipReach-3).toFixed(1)},${lipReach.toFixed(1)},abs(base.z+29.));
   return j;
@@ -845,7 +848,7 @@ function crestSpray(T,uniforms) {
           // The falling lip has its own aerated edge. Launch this splash
           // only after the local jet makes contact (j.z = 1).
           float phase=phaseAt(x,bankAt(x),clock);
-          float m=6.2831853*floor(phase/6.2831853+.5);
+          float m=carrier(phase);
           // Start the clock where this column lets go, as in jetAnchor.
           float bank=crestBank(x,m), over=(phaseAt(x,bank,clock)-m)/omega;
           float past=max(-7.,(.375-peelDrive(x,bank,clock-over,m))/peelGain);
@@ -998,11 +1001,13 @@ function crestSpray(T,uniforms) {
 // the spray, so paused waves stay whole.
 const rollerShader=`
 uniform sampler2D foamTile;
-// Find a crest near the bank. order 0 is the one breaking now, 1 is the
-// bore one wavelength further in. Returns its phase and depth coordinate.
+// Follow every other crest from 2 radians outside the bank until it is
+// nearly two wavelengths in. The other strip takes the crests in between, so
+// nothing changes over in the middle of the break.
+// Returns the phase, the depth coordinate and how far it is past the bank.
 vec3 crestLine(float x,float order){
   float rate=k*incidence.y, bank=bankAt(x), phase=phaseAt(x,bank,clock);
-  float ahead=mod(phase+3.14159265,6.2831853)-3.14159265+6.2831853*order;
+  float ahead=mod(phase+2.-6.2831853*order,12.5663706)-2.;
   float peak=phase-ahead, d=bank-ahead/rate;
   d-=(phaseAt(x,d,clock)-peak)/rate;
   return vec3(peak,d,ahead);
@@ -1013,7 +1018,7 @@ vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
   vec4 c;
   float impact=0.;
   vec3 p=unfolded(vec3(x,0.,-line.y+down),clock,vec2(0.),c,H);
-  if(line.z<4. && abs(x)<${lipHalf.toFixed(1)} && pitching>0. && face>1.){
+  if(line.z<4.28 && abs(x)<${lipHalf.toFixed(1)} && pitching>0. && face>1.){
     vec3 C;
     vec4 j=jetAnchor(x,line.x,clock,C);
     p=receiverAt(p,C,j,c,impact);
@@ -1090,7 +1095,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         vec3 a=texture2D(foamTile,flow*.47).rgb, b=texture2D(foamTile,flow*1.31+.4).rgb, d=texture2D(foamTile,flow.yx*3.7).rgb;
         float near=1.-smoothstep(12.,60.,r);
         // Let the thin margins tear into the lace beneath.
-        float alpha=smoothstep(.16,.40,body+.55*(a.r-.5)+.25*near*(b.r-.5));
+        float alpha=smoothstep(.16,.40,body+min(1.,3.*body)*(.55*(a.r-.5)+.25*near*(b.r-.5)));
 #ifdef SMOOTH_EDGE
         if(alpha<.1) discard;
 #else
@@ -1099,7 +1104,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         // Shade the drawn lumps, then finer billows down to single bubbles.
         vec3 px=dFdx(place), py=dFdy(place), flatN=cross(px,py);
         flatN*=sign(dot(flatN,cameraPosition-place))/max(1.e-7,length(flatN));
-        float relief=.19*a.b+.055*near*b.b+.007*near*d.g;
+        float relief=.19*a.b+.05*near*b.b;
         vec3 g=cross(px,py);
         float area=max(1.e-7,length(g));
         g/=area;
@@ -1134,7 +1139,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         float turn=clock/span+position.y, u=fract(turn);
         vec3 h=fract(sin(vec3(127.1,269.5,419.2)*(floor(mod(turn,512.))*.137+position.z))*43758.5453);
         float x=position.x+1.6*(h.x-.5), reach=rollerLength();
-        vec3 line=crestLine(x,step(fract(position.z*53.),.3));
+        vec3 line=crestLine(x,step(.5,fract(position.z*53.)));
         // Most are thrown off the top of the heap, the rest ahead of the toe.
         bool ahead=h.y>.72;
         float from=ahead ? .62 : -.12+.5*h.y, down=(from+(ahead ? .34 : .30)*u)*reach;
@@ -1244,6 +1249,7 @@ function finish(T,renderer) {
 // return the variance that a distant pixel can no longer resolve.
 // foam: R is a lace of bubble walls, ranked so that thresholding it at c
 // covers exactly the fraction c. G has fine bubbles, B soft billows.
+// rock: R is the relief of split blocks, G the joints between them, B stains.
 const slopeRange=4;
 function seaTiles(T,fine) {
   let seed=77;
@@ -1294,19 +1300,19 @@ function seaTiles(T,fine) {
   // Distance to the nearest seed and to the wall shared with the next one.
   function bubbles(cells,warp,reach) {
     const px=Float32Array.from({length:cells*cells},random), py=Float32Array.from({length:cells*cells},random);
-    const near=new Float32Array(m*m), wall=new Float32Array(m*m);
+    const near=new Float32Array(m*m), wall=new Float32Array(m*m), cell=new Uint16Array(m*m);
     for (let y=0,j=0;y<m;y++) for (let x=0;x<m;x++,j++) {
       const a=x*cells/m+(warp[0][j]-.5)*reach+cells, b=y*cells/m+(warp[1][j]-.5)*reach+cells;
       const i=Math.floor(a), k=Math.floor(b);
       let first=9, second=9;
       for (let q=k-1;q<=k+1;q++) for (let p=i-1;p<=i+1;p++) {
         const c=q%cells*cells+p%cells, dx=p+px[c]-a, dy=q+py[c]-b, d=dx*dx+dy*dy;
-        if (d<first) { second=first; first=d; } else if (d<second) second=d;
+        if (d<first) { second=first; first=d; cell[j]=c; } else if (d<second) second=d;
       }
       near[j]=Math.sqrt(first);
       wall[j]=Math.sqrt(second)-near[j];
     }
-    return {near,wall};
+    return {near,wall,cell,px,py};
   }
   const low=billow(5), mid=billow(13), high=billow(37), grit=billow(111);
   const warp=[new Float32Array(m*m),new Float32Array(m*m)];
@@ -1329,7 +1335,21 @@ function seaTiles(T,fine) {
   for (const v of lace) bins[bin(v)]++;
   for (let i=1;i<bins.length;i++) bins[i]+=bins[i-1];
   for (let j=0;j<m*m;j++) foam[4*j]=byte(255*bins[bin(lace[j])]/(m*m));
-  return {slopes:tile(n,slopes),foam:tile(m,foam)};
+  // Each block has its own height and tilt, so its faces break sharply.
+  const slab=bubbles(7,warp,1.1), block=bubbles(19,warp,.9), chip=bubbles(53,warp,.8), rock=new Uint8Array(4*m*m);
+  const facet=(b,j,cells)=>{
+    const c=b.cell[j], turn=6.2832*b.px[c]*7, x=(j%m)*cells/m, y=Math.floor(j/m)*cells/m;
+    const dx=x-Math.round(x-b.px[c])-b.px[c], dy=y-Math.round(y-b.py[c])-b.py[c];
+    return b.py[c]*.75+.42*(dx*Math.cos(turn)+dy*Math.sin(turn));
+  };
+  for (let j=0;j<m*m;j++) {
+    const ridge=1-Math.abs(2*mid[j]-1), joint=Math.min(1,3.4*slab.wall[j])*Math.min(1,.45+3*block.wall[j])*Math.min(1,.7+2*chip.wall[j]);
+    rock[4*j]=byte(255*(.08+.34*facet(slab,j,7)+.25*facet(block,j,19)+.12*facet(chip,j,53)+.16*ridge+.12*low[j]+.05*grit[j]));
+    rock[4*j+1]=byte(255*joint);
+    rock[4*j+2]=byte(255*(.45*low[j]+.35*mid[j]+.2*high[j]));
+    rock[4*j+3]=255;
+  }
+  return {slopes:tile(n,slopes),foam:tile(m,foam),rock:tile(m,rock)};
 }
 
 // Use one atmospheric falloff for local water, rock and regional relief.
@@ -1798,7 +1818,7 @@ void main(){
     float gain=shoreWeight*smoothstep(1.,30.,projected.w)*(1.-smoothstep(.86,.995,max(abs(ndc.x),abs(ndc.y))));
     gain*=smoothstep(-.04,.04,ray.y);
     // Filter the colour and coverage together, including the sky boundary.
-    vec4 shore=texture2D(shoreView,ndc*.5+.5,-.75+wind);
+    vec4 shore=texture2D(shoreView,ndc*.5+.5,-.5+wind+2.*lost);
     float clear=1.-gain*shore.a;
     visibility*=clear;
     bounce=bounce*clear+gain*shore.rgb;
@@ -1902,7 +1922,7 @@ void main(){
   vec3 fill=mix(vec3(.40,.52,.59),vec3(.66,.74,.79),.5+.5*foamN.y);
   vec3 bubblesRGB=fill+litFoam*vec3(.50,.45,.38)*max(0.,slopeLight);
   float white=.80+.13*lace.z+.13*lace.w;
-  c=mix(c,mix(vec3(.60,.80,.79),vec3(1.),smoothstep(.0,.42,lace.y))*bubblesRGB*white,cover);
+  c=mix(c,mix(vec3(.72,.84,.84),vec3(1.),smoothstep(.0,.42,lace.y))*bubblesRGB*white,cover);
 #ifndef JET
   // Work in the board's undisplaced coordinates so both rails follow
   // the moving face, even where it folds over in world space.
@@ -1929,7 +1949,10 @@ void main(){
       float lane=.21+.16*max(0.,aft)+(.04+.12*max(0.,aft))*(eddy-.76);
       float rail=1.-smoothstep(.015,.09+.07*max(0.,aft),abs(side-lane));
       float churn=.46*smoothstep(.62,1.15,aft)*(1.-smoothstep(0.,.28+max(0.,aft)*.11,side));
-      c=mix(c,vec3(.73,.87,.9),wet*trail*max(rail,churn)*smoothstep(.18,.75,foam));
+      // The track is torn bubbles, drawn out along the way the board went.
+      vec2 track=vec2(dot(delta,vec2(axis.y,-axis.x)),aft-.8*clock);
+      vec4 torn=foamAt(track*vec2(3.1,1.2),clamp(1.05*wet*trail*max(rail,churn),0.,1.),1.6*pixel);
+      c=mix(c,bubblesRGB*(.80+.2*torn.z),torn.x);
     }
   }
 #endif
@@ -2098,7 +2121,7 @@ function offshoreDistance(spot, tide, face) {
 }
 // Refine exposed cliff faces between survey samples. Each shared edge has
 // one midpoint, so adjacent triangles agree even at a change of resolution.
-function refineCliffs(vertices,indices,step,n,samples) {
+function refineCliffs(vertices,indices,step,n,samples,fine,schist) {
   // Sparse LiDAR midpoints on dry edges. Summing the endpoint indices
   // in each axis gives the midpoint on the half-step grid.
   const heights=new Map();
@@ -2113,7 +2136,7 @@ function refineCliffs(vertices,indices,step,n,samples) {
     const grade=(Math.max(y(a),y(b),y(c))-Math.min(y(a),y(b),y(c)))/step;
     for (const j of [a,b,c]) slope[j]=Math.max(slope[j],grade);
   }
-  const edges=new Map();
+  const edges=new Map(), surveyed=new Set();
   function midpoint(a,b) {
     if (Math.max(y(a),y(b))<2 || slope[a]+slope[b]<.68) return 0;
     const key=Math.min(a,b)*1000000+Math.max(a,b);
@@ -2129,6 +2152,7 @@ function refineCliffs(vertices,indices,step,n,samples) {
         const measured=heights.get(key);
         if (measured!==undefined) {
           vertices.push(x,measured,z);
+          surveyed.add(m);
           return m;
         }
       }
@@ -2146,7 +2170,7 @@ function refineCliffs(vertices,indices,step,n,samples) {
     }
     return m;
   }
-  for (let pass=0;pass<2;pass++) {
+  for (let pass=0;pass<(fine ? 3 : 2);pass++) {
     const triangles=pass ? indices.splice(0) : source;
     for (let i=0;i<triangles.length;i+=3) {
       let a=triangles[i], b=triangles[i+1], c=triangles[i+2];
@@ -2162,6 +2186,31 @@ function refineCliffs(vertices,indices,step,n,samples) {
         else indices.push(a,u,c,u,b,c);
       }
     }
+  }
+  if (!fine) return;
+  // A height grid leaves steep walls smooth. Cut gullies and ledges into
+  // them sideways, up to about 1.5 m, on the added points only. Every
+  // surveyed height stays where it is. The pattern is illustrative.
+  const count=vertices.length/3, normal=new Float32Array(3*count);
+  for (let i=0;i<indices.length;i+=3) {
+    const [a,b,c]=[3*indices[i],3*indices[i+1],3*indices[i+2]], v=vertices;
+    const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2], wx=v[c]-v[a],wy=v[c+1]-v[a+1],wz=v[c+2]-v[a+2];
+    const nx=uy*wz-uz*wy, ny=uz*wx-ux*wz, nz=ux*wy-uy*wx;
+    for (const j of [a,b,c]) { normal[j]+=nx; normal[j+1]+=ny; normal[j+2]+=nz; }
+  }
+  for (let i=n*n;i<count;i++) {
+    if (surveyed.has(i)) continue;
+    const j=3*i, x=vertices[j], h=vertices[j+1], z=vertices[j+2];
+    const flat=Math.hypot(normal[j],normal[j+2]), length=Math.hypot(flat,normal[j+1]);
+    const steep=Math.min(1,Math.max(0,(flat/length-.5)/.3))*Math.min(1,Math.max(0,(h-3)/4));
+    if (!steep) continue;
+    const u=x-schist*.45*h, w=z+schist*.3*h;
+    const gully=1-Math.abs(Math.sin(.21*u+.17*w+1.4*Math.sin(.083*u-.12*w)));
+    const rib=Math.sin(.67*u-.53*w+.9*Math.sin(.31*w));
+    const bed=Math.sin(1.35*h+.5*Math.sin(.13*x+.1*z));
+    const shift=steep*(-1.35*gully*gully+.32*rib+(schist ? .12 : .42)*bed)*Math.sign(normal[j+1] || 1);
+    vertices[j]+=shift*normal[j]/flat;
+    vertices[j+2]+=shift*normal[j+2]/flat;
   }
 }
 
@@ -2773,7 +2822,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
   };
 }
 
-function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,edgeProfile,clock,omega,k,face,incidence}) {
+function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,edgeProfile,clock,omega,k,face,incidence,rockTile,foamTile},fine=false) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
   const bearing = spot.facing*Math.PI/180, c = Math.cos(bearing), s = Math.sin(bearing);
@@ -2814,7 +2863,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
     const needle = rock.way===1330508158;
     stacks.push({outline,east,north,height,foot,isLion,needle,grid,clearance:rock.clearance});
   }
-  refineCliffs(vertices,indices,step,n,survey.cliffs[spot.id]);
+  refineCliffs(vertices,indices,step,n,survey.cliffs[spot.id],fine,spot.id.startsWith('arrifana') ? 1 : 0);
   const stackStart=vertices.length/3, firstRockIndex=indices.length;
   for (const {outline,east,north,height,foot,isLion,needle,grid} of stacks) {
     if (grid) {
@@ -2925,7 +2974,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
   rockContact(rockBed.value,geometry,bearing,firstRockIndex);
   geometry.userData.height=coastHeight(geometry,step);
   return new T.Mesh(geometry,new T.ShaderMaterial({
-    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
+    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},rockTile,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},
       figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
@@ -2949,8 +2998,23 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
       uniform float schist, beliche, zavial, directSun, mapped, foreshore, recentHigh;
       uniform vec4 figures[${beachCapacity}];
       uniform vec4 bedFrame;
-      uniform sampler2D ortho;
+      uniform sampler2D ortho, rockTile, foamTile;
       uniform float clock,omega,k,face;
+      // Relief in metres, joints and stain of a bedded wall, seen square on.
+      // Beds stretch the blocks along their dip: steep in the slate of the
+      // west coast, nearly level in the limestone round Sagres.
+      vec3 beds(vec2 wall,float dip,float fineness){
+        float c=cos(dip), s=sin(dip);
+        vec2 q=vec2(c*wall.x+s*wall.y,c*wall.y-s*wall.x);
+        q.y+=.6*sin(.11*q.x+.07*q.y)+2.6*(texture2D(rockTile,q*.006).b-.5);
+        vec3 a=texture2D(rockTile,q*vec2(.011,.026)).rgb, b=texture2D(rockTile,q*vec2(.04,.12)+.37).rgb;
+        // Blocks drawn out along the bed leave thin ledges with sharp edges.
+        vec3 ledge=texture2D(rockTile,q*vec2(.0045,.085)+.13).rgb, d=texture2D(rockTile,q*vec2(.17,.55)+.71).rgb;
+        // Beds crop out in places and vanish under scree in others.
+        float crop=smoothstep(.36,.62,a.b);
+        return vec3(1.8*a.r+.6*b.r+mix(.35,1.5,crop)*ledge.r+.22*fineness*d.r,
+                    mix(.42*a.r+.08,.5*ledge.r,crop)+.3*b.r+.2*mix(.5,d.r,fineness),.55*a.b+.25*ledge.b+.2*b.b);
+      }
       ${swashLayer}
       #ifdef LOCAL_ROADS
         uniform sampler2D roadMask;
@@ -3000,16 +3064,40 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         cleft*=mix(1.,.35+.58*crack,cliff);
         fissure*=mix(1.,.26+.64*crack,cliff);
         float rough=.19*chips.r+.086*strata+.026*grit.r-.092*fissure+.27*ledge.r-.11*cleft;
-        rough=mix(rough,.68*canopy+.33*chips.b,plants);
+        // Bedded walls: blend the two upright projections, never the plan view.
+        float eyeRange=length(cameraPosition-point), sharp=1.-smoothstep(40.,220.,eyeRange);
+        vec2 sides=vec2(abs(base.x),abs(base.z))+.001;
+        sides=pow(sides,vec2(3.));
+        sides/=sides.x+sides.y;
+        float dip=mix(.07,1.12,schist);
+        vec3 bed3=beds(vec2(bed.z+.35*bed.x,bed.y),dip,sharp)*sides.x+beds(vec2(bed.x-.35*bed.z,bed.y),-dip*.8,sharp)*sides.y;
+        float barren=max((1.-stone)*(1.-smoothstep(.66,.90,up)),stone);
+        // Slate weathers from blue grey to rust, limestone from cream to ochre.
+        float rust=bed3.z+.22*(macro.r-.5);
+        vec3 rockAlbedo=mix(mix(vec3(.80,.715,.56),vec3(.68,.51,.33),smoothstep(.50,.74,rust)),
+                            mix(vec3(.385,.375,.36),vec3(.43,.365,.29),smoothstep(.46,.70,rust)),schist);
+        rockAlbedo=mix(rockAlbedo,vec3(.76,.725,.65),(1.-schist)*smoothstep(.52,.34,rust));
+        rockAlbedo=mix(rockAlbedo,vec3(.50,.42,.35),west);
+        // Wind and feet pock the dry sand. The last tide leaves it smooth.
+        float dry=smoothstep(.1,.9,bed.y-recentHigh);
+        vec3 pocks=texture2D(foamTile,bed.xz*.21).rgb, dimples=texture2D(foamTile,bed.zx*.063+.2).rgb;
+        float sandRelief=(1.-smoothstep(25.,130.,eyeRange))*(dry*(.075*pocks.b+.09*dimples.b)+.006*pocks.g);
+        // Shrubs stand up from the slopes in clumps a few metres across.
+        vec3 bush=texture2D(foamTile,bed.xz*.034+.1).rgb, twig=texture2D(foamTile,bed.zx*.16).rgb;
+        float scrub=(1.-stone)*(1.-sand)*smoothstep(2.5,6.,bed.y)*smoothstep(.60,.86,up);
+        float canopyRelief=1.5*smoothstep(.35,.75,bush.b)+.45*twig.b;
         vec3 n=normalize(mix(base,flatN,.08+.19*stone));
+        rough=mix(rough,.68*canopy+.33*chips.b,plants);
+        rough=mix(rough*(1.-.6*scrub),.8*bed3.x,barren)+.55*canopyRelief*scrub*(1.-.7*barren);
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
+        vec3 sandGrad=dFdx(sandRelief)*cross(dy,flatN)+dFdy(sandRelief)*cross(flatN,dx);
         #ifdef LOCAL_ROADS
           // In these dry patches the survey resolves pavements and lawns.
           // Avoid relighting them with large procedural shrub normals.
           vec4 lot=street(en);
           grad*=1.-.83*lot.a*smoothstep(.78,.96,up)*smoothstep(3.,10.,bed.y);
         #endif
-        n=normalize(n-mix(1.,.015,max(sand,flatLand*flatLand))*grad/max(1.e-7,length(cross(dx,dy))));
+        n=normalize(n-(mix(1.,.015,max(sand,flatLand*flatLand))*grad+max(sand,.8*flatLand)*sandGrad)/max(1.e-7,length(cross(dx,dy))));
         float direct=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,flatN,sunDir);
         vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
@@ -3027,14 +3115,22 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         vec3 weather=mix(vec3(.76,.92,1.06),vec3(.74,.75,.64),ochre);
         rock*=mix(vec3(1.),weather*(1.-.28*cleft-.14*pocket+.32*(grit.b-.5)+.25*(chips.b-.5)),limestone);
         rock=mix(rock,vec3(.52,.48,.445),stone*.72*(1.-schist));
+        // The aerial survey sets the colour of the stone except on the two
+        // coves whose walls it sees edge on. Keep the weathering relative.
+        vec3 surveyed=rock*mix(rockAlbedo/vec3(.74,.63,.48),vec3(1.),.35);
+        rockAlbedo=mix(surveyed,rockAlbedo,max(.92*beliche,.80*schist));
         ${rockWear}
         rock*=1.+cliff*(.32*(chips.b-.5)+.16*(grit.g-.5)-.17*crack);
+        // Fresh faces, joints and stains on whatever is steep or bare stone.
+        float bare=max(cliff,.8*stone);
+        rock=mix(rock,rockAlbedo*(.66+.56*smoothstep(.22,.66,bed3.y))*(.86+.30*grit.g)*(1.-.42*wet),bare);
         // A narrow damp edge follows the same swash envelope as the moving film.
         float mark=point.y-foreshore*swashReach(foreshore)+.28*(macro.r-.5)+.13*(ledge.b-.5)+.046*(chips.g-.5);
         float damp=mix(wet,1.-smoothstep(-.11,.11,mark),.46);
         // Exposed sands stay darker through the ebb. This affects only the diffuse colour.
         float residual=.56*(1.-smoothstep(-.37,.16,bed.y-recentHigh+.18*(ledge.g-.5)));
-        vec3 beach=mix(vec3(.92,.785,.59),vec3(.55,.44,.365),max(damp,residual));
+        vec3 beach=mix(vec3(.86,.735,.565),vec3(.50,.405,.335),max(damp,residual));
+        beach*=1.-.20*dry*(1.-smoothstep(25.,130.,eyeRange))*(1.-smoothstep(.25,.6,pocks.b));
         float trace=1.-smoothstep(.014,.072,abs(mark+.029*(grit.r-.5)));
         beach*=.82+.10*macro.b+.105*grit.r+.052*chips.r+.056*ledge.g+.041*pale;
         beach*=1.-.25*trace*smoothstep(.25,.7,grit.b+.28*(chips.b-.5));
@@ -3045,6 +3141,8 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         float blend=max(bluff,flatLand*(1.-sand*max(damp,.7*pale)));
         float fineCover=mix(.40+.30*ledge.g+.46*chips.b+.29*grit.g,.86+.08*grit.r+.07*chips.r,flatLand);
         colour=mix(colour,cover*fineCover,.85*blend);
+        // Dark gaps between the shrubs, dry grass on their crowns.
+        colour*=mix(1.,.58+.62*smoothstep(.30,.72,.65*bush.b+.35*twig.b),scrub*(1.-.7*barren));
         #ifdef LOCAL_ROADS
           vec3 textureColour=lot.rgb*(1.+.21*(chips.g-.5)+.14*(grit.r-.5));
           colour=mix(colour,textureColour,lot.a*blend);
@@ -3352,14 +3450,14 @@ function makeRider(T,scene,sea,camera,contact) {
   const anchor = new T.Vector3(), angles = new T.Vector2(), dive = new T.Vector2();
   const material = new T.ShaderMaterial({
     vertexColors:true,
-    uniforms:sea,
+    uniforms:sea,extensions:{derivatives:true},
     vertexShader: waves + `
       attribute vec4 stance;
       attribute vec4 duck;
       varying vec4 materialNormal;
-      varying vec3 toEye;
+      varying vec3 toEye, onBody;
       varying vec3 tint;
-      varying float level;
+      varying float level, height;
       void main(){
         vec4 unused;
         vec3 origin=vec3(stance.x,0.,stance.y);
@@ -3387,12 +3485,17 @@ function makeRider(T,scene,sea,camera,contact) {
         // Clip the mirror at this board's local waterline, before the
         // dive and board trim. The crest and trough move through sea level.
         level=dot(p-surface,cross(bow-tail,right));
+        height=p.y-surface.y;
+        // Metres on the board's own axes, for folds, seams and stringer.
+        onBody=(instanceMatrix*vec4(position,1.)).xyz;
         tint=instanceColor*color;
         materialNormal=vec4(n,duck.z);
         toEye=cameraPosition-p;
         gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
       }`,
-    fragmentShader:staticShadow+`uniform vec3 sceneTint;varying vec3 tint, toEye;
+    fragmentShader:staticShadow+`uniform vec3 sceneTint;varying vec3 tint, toEye, onBody;
+      uniform sampler2D foamTile;
+      varying float height;
       varying vec4 materialNormal;
       uniform vec3 sunDir;
       uniform float directSun;
@@ -3411,7 +3514,26 @@ function makeRider(T,scene,sea,camera,contact) {
 #endif
         }
         vec3 n=normalize(materialNormal.xyz), v=normalize(toEye);
-        float gloss=materialNormal.w;
+        float gloss=materialNormal.w, range=length(toEye);
+        vec3 paint=tint;
+        float board=step(.95,gloss), skin=1.-step(.2,gloss), near=1.-smoothstep(14.,42.,range);
+        // Neoprene creases across each limb and beads with water. The hull
+        // stays smooth apart from its stringer and a worn coat of wax.
+        vec3 folds=texture2D(foamTile,onBody.xy*vec2(1.1,2.9)+onBody.zz*vec2(.7,2.1)).rgb;
+        float cloth=(1.-board)*(1.-skin);
+        vec3 px=dFdx(toEye), py=dFdy(toEye), g=cross(px,py);
+        float area=max(1.e-9,length(g));
+        g/=area;
+        float crease=(.007*cloth+.002*skin)*near*folds.b;
+        vec3 slope=(dFdx(crease)*cross(py,g)+dFdy(crease)*cross(g,px))/area;
+        // toEye runs against the surface position, which turns the sign.
+        n=normalize(n+clamp(slope,-.9,.9)*sign(dot(g,n)));
+        paint*=mix(1.,.78+.42*folds.b,cloth);
+        if(board>.5){
+          float top=smoothstep(.25,.7,n.y);
+          paint=mix(paint,paint*vec3(.55,.42,.30),top*(1.-smoothstep(.0015,.004,abs(onBody.x))));
+          paint*=1.-.06*top*smoothstep(.45,.8,texture2D(foamTile,onBody.xz*1.7).g)*step(-.35,onBody.z)*step(onBody.z,.35);
+        }
         float sky=.5+.5*n.y;
         float cosine=dot(n,sunDir);
         float wrap=mix(.36,.06,gloss);
@@ -3420,11 +3542,17 @@ function makeRider(T,scene,sea,camera,contact) {
         // The cliff can shade the lineup. Keep the skylight and wet rim.
         if(directSun>0.) lit*=1.-shadowAt(groundDepth,groundVP,cameraPosition-toEye,.08/2600.,sunDir.y<.5);
 #endif
-        vec3 c=tint*(mix(vec3(.34,.43,.46),vec3(.74,.78,.85),sky)+vec3(.57,.51,.43)*lit);
+        // Sky from above, sea light from below, and less of both in the
+        // hollow between the body and the water.
+        float hollow=mix(.62,1.,smoothstep(-.05,.45,height+.35*n.y));
+        vec3 c=paint*(mix(vec3(.17,.27,.29),vec3(.68,.74,.83),sky)*hollow+vec3(.72,.64,.53)*lit);
+        // Light enters skin and reddens where it turns away from the sun.
+        c+=skin*paint*vec3(.16,.045,.02)*directSun*smoothstep(-.35,.1,cosine)*(1.-smoothstep(.1,.5,cosine));
         float edge=pow(1.-clamp(dot(n,v),0.,1.),4.);
         float glint=pow(max(0.,dot(reflect(-v,n),sunDir)),mix(10.,86.,gloss));
-        c+=vec3(.65,.83,1.)*gloss*(.065*sky*sky+.19*edge);
-        c+=vec3(1.,.94,.81)*lit*(.08+.64*gloss)*glint;
+        c+=vec3(.65,.83,1.)*gloss*(.045*sky*sky+.24*edge)*hollow;
+        float wetness=cloth*near*smoothstep(.58,.86,folds.g);
+        c+=vec3(1.,.94,.81)*lit*((.08+.64*gloss)*glint+.55*wetness*pow(max(0.,dot(reflect(-v,n),sunDir)),12.));
         if(cameraPosition.y<0.) {
           // Keep red and the luminance-weighted green/blue average. Store
           // mirror depth d/(d+32 m) in blue so it filters with coverage.
@@ -3445,10 +3573,12 @@ function makeRider(T,scene,sea,camera,contact) {
     model.add(mesh);
     return mesh;
   }
-  const rounded = batch(new T.SphereGeometry(1,10,7),6*9+2*32+7*(maxWaiting-5));
+  const rounded = batch(new T.SphereGeometry(1,16,11),6*9+2*32+7*(maxWaiting-5));
   // Shared tapered section, from wrist to upper arm or ankle to calf.
   const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
-  const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),8*(maxWaiting+1));
+  const limbCurve=new T.SplineCurve(profile.map(([x,y])=>new T.Vector2(x,y))).getPoints(18);
+  for (const q of limbCurve) q.x=Math.max(0,q.x);
+  const muscle = batch(new T.LatheGeometry(limbCurve,16),8*(maxWaiting+1));
   // A shared head, from chin to crown. Half-widths and depths in mm,
   // using the adult NIOSH survey as a scale reference.
   function headShape(low=false) {
@@ -5394,7 +5524,7 @@ function oceanScene(T, canvas) {
   const profileHeight=profileTexture(profileRows), profileRoller=profileTexture(profileRows);
   const localTint=new T.Vector3(1,1,1);
   const edgeProfile=profileTexture(1);
-  const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},rockTile:{value:tiles.rock},edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
                     excursion:{value:0},alongshore:{value:0}};
   uniforms.lateral={value:0};
@@ -5523,7 +5653,7 @@ function oceanScene(T, canvas) {
     varying vec4 crest;
     void main(){
       float x=position.x;
-      float m=6.2831853*floor(phaseAt(x,bankAt(x),clock)/6.2831853+.5);
+      float m=carrier(phaseAt(x,bankAt(x),clock));
       vec3 C;
       vec4 j=jetAnchor(x,m,clock,C);
       // Continue around the tip into the cavity. Table 2 constrains the
@@ -6284,7 +6414,7 @@ function oceanScene(T, canvas) {
       }
       beach=overview.locations.find(m=>m.spot===spot);
       bearing=spot.facing*Math.PI/180;
-      coast=headlands(T,spot,grain,uniforms.reef.value,uniforms);
+      coast=headlands(T,spot,grain,uniforms.reef.value,uniforms,volume);
       // Use the final seabed after removing the coarse summit under Tonel.
       const bed=coast.geometry.attributes.position;
       for (let i=0;i<survey.n*survey.n;i++) {
