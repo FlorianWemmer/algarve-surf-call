@@ -951,7 +951,17 @@ void main(){
   // the moving face, even where it folds over in world space.
   if (r<150.) for(int i=0;i<2;i++) {
     vec4 w=wakes[i];
-    vec2 delta=rest.xy-w.xy;
+    vec2 delta=(w.w<0. ? world.xz : rest.xy)-w.xy;
+    if(w.w<0. && dot(delta,delta)<2.25) {
+      // The board trail has ended. Spread a short-lived aerated patch
+      // under the falling surfer, using the same bubble field as the lip.
+      float t=-w.w;
+      float radius=.19+.79*t+.46*(foam-.5)+.23*(eddy-.7);
+      float impact=1.-smoothstep(radius-.11,radius+.2,length(delta));
+      float fizz=smoothstep(.21,.65,foam+.28*eddy-.14);
+      float wet=smoothstep(0.,.11,t)*(1.-smoothstep(.22,.89,t))*(1.-smoothstep(65.,150.,r));
+      c=mix(c,bubblesRGB*white,wet*impact*fizz);
+    }
     if(w.w>0. && dot(delta,delta)<12.25) {
       vec2 axis=vec2(sin(w.z),cos(w.z));
       float aft=-dot(delta,axis), side=abs(dot(delta,vec2(axis.y,-axis.x)));
@@ -1935,7 +1945,7 @@ function makeRider(T,scene,sea,camera,contact) {
   const suit = new T.Color(.045,.065,.085), skin = new T.Color(.81,.53,.34);
   const rail = new T.Color(.97,.82,.34), vest = new T.Color(.86,.24,.085);
   const point = (x,y,z) => new T.Vector3(x,y,z);
-  const fall = new T.Matrix4(), pivot = new T.Matrix4(), foam = new T.Color(1.56,1.7,1.8);
+  const fall = new T.Matrix4(), pivot = new T.Matrix4(), foam = new T.Color(.94,1.04,1.07);
   const mirrorPose=new T.Matrix4().makeScale(-1,1,1);
   let falling, rightHand=false;
   function part(p,r,h,w,color=suit,mesh=rounded) {
@@ -2007,14 +2017,25 @@ function makeRider(T,scene,sea,camera,contact) {
     dive.set(duck,pitch);
     return {grip,press,kick,duck};
   }
+  function boardPhase(x,z) {
+    return sea.k.value*(direction.x*x-direction.y*(z+29))+sea.omega.value*(sea.clock.value-2)+offset(x,-z);
+  }
+  function orbitalTravel(height,breaking) {
+    return Math.min(.72/sea.k.value,sea.excursion.value*height/sea.face.value*(1+.39*breaking));
+  }
+  // Approximate the horizontal displacement in unfolded() for the splash.
+  function surfaceZ(x,z) {
+    const phase=boardPhase(x,z), crest=Math.cos(phase);
+    const {height,breaking}=sectionAt(x,-z,sea.clock.value,phase);
+    return riderZ(sea,x,z)+orbitalTravel(height,breaking)*Math.sin(phase)*direction.y+
+      .5*height*breaking*(.26*crest+.19*Math.max(0,crest)**4);
+  }
   function correctDrift(track,height,breaking) {
-    const omega=sea.omega.value, clock=sea.clock.value;
     if (track>0) {
       // Invert the horizontal wave displacement so the board keeps
       // moving seaward under the crest instead of drifting back with it.
-      const travel=Math.min(.72/sea.k.value,sea.excursion.value*height/sea.face.value*(1+.39*breaking));
-      const along=direction.x*anchor.x+direction.y*(-anchor.z-29);
-      const phase=sea.k.value*along+omega*(clock-2)+offset(anchor.x,-anchor.z);
+      const travel=orbitalTravel(height,breaking);
+      const phase=boardPhase(anchor.x,anchor.z);
       let drift=0;
       for (let j=0;j<5;j++) drift=travel*direction.y*Math.sin(phase+sea.k.value*direction.y*drift);
       anchor.z-=track*drift;
@@ -2204,7 +2225,8 @@ function makeRider(T,scene,sea,camera,contact) {
     // Let the legs trail through the splash before folding back onto the board.
     const drop = caught ? (wipe ? 1-smooth(flight,.70,1.50) : 1-smooth(t,ride-.48,ride+.3)) : 0;
     const push = smooth(t,0,.72)*drop, stand = smooth(t,.62,1.2)*drop;
-    const wake=push*(1-smooth(flight,0,.55));
+    const launch=Math.min(3.4,1.85+.55*rideFace), contactTime=launch/4.905;
+    const wake=push*(1-smooth(flight,0,Math.min(.55,contactTime)));
     if (wake>0 && wakeCount<2) sea.wakes.value[wakeCount++].set(anchor.x,anchor.z,angles.x,wake);
     const plant = smooth(t,-.2,0)*drop;
     const impact = smooth(flight,.56,.87), recovery = smooth(flight,1.18,2.55);
@@ -2224,7 +2246,6 @@ function makeRider(T,scene,sea,camera,contact) {
     for (const side of [-1,1]) hardware(.127*side,-.057,-.645,.007,.064,.07);
     falling = flight>0 && recovery<1;
     if (falling) {
-      const launch = Math.min(3.4,1.85+.55*rideFace);
       const arc=flight*(launch-4.905*flight);
       const rise=arc>-.8 ? arc : -.8-.5*Math.tanh((-arc-.8)*2);
       const lift = (1-recovery)*(rise+(1.04*impact*smooth(flight,1.04,1.95)));
@@ -2284,7 +2305,9 @@ function makeRider(T,scene,sea,camera,contact) {
       const hand = shoulder.clone().add(point(.2*side,-.21-.32*Math.sin(theta),.55*Math.cos(theta)));
       hand.lerp(point(.23*side,.095,.25),plant);
       hand.lerp(point(.23*side,.056,.33),grip);
-      hand.lerp(shoulder.clone().add(point(.32*side-.14*load,-.22+.08*side-(side>0 ? .47 : .05)*squat,.39*side)),stand);
+      // Clear the lead elbow while the front knee swings in and out.
+      const reach=side>0 ? smooth(t,.55,1.05)*drop*(2-drop) : stand;
+      hand.lerp(shoulder.clone().add(point(.32*side-.14*load,-.22+.08*side-(side>0 ? .47 : .05)*squat,.39*side)),reach);
       const elbow = joint(shoulder,hand,point(0,.7-1.65*stand,-.44),.33,point(side,0,0));
       limb(shoulder,elbow,.057);
       limb(elbow,hand,.044);
@@ -2293,12 +2316,33 @@ function makeRider(T,scene,sea,camera,contact) {
       part(hand,.041,.083,.027,skin);
     }
     falling = false;
-    const splash = flight-.65;
-    if (splash>0 && splash<.85) {
+    // The fall crosses its launch height at 2v/g. Spread the water
+    // entry along the body instead of ejecting a ring on one frame.
+    const splash=flight-contactTime;
+    if (splash>0 && splash<.89 && wakeCount<2) {
+      // Negative age reuses the trail slot after the rider leaves the board.
+      const side=rightHand ? 1.12 : -1.12, c=Math.cos(angles.x), s=Math.sin(angles.x);
+      // Project the offset in the displaced bow-to-tail frame. On a
+      // curved bank a sideways fall also moves along the beach normal.
+      const {x,z}=anchor;
+      const dx=1.5*s, dz=surfaceZ(x+.75*s,z+.75*c)-surfaceZ(x-.75*s,z-.75*c);
+      const length=Math.max(.01,Math.hypot(dx,dz));
+      sea.wakes.value[wakeCount++].set(x+(side*dz+1.45*dx)/length,
+        surfaceZ(x,z)+(1.45*dz-side*dx)/length,angles.x,-splash);
+    }
+    if (splash>-.06 && splash<.92) {
       for (let i=0;i<32;i++) {
-        const angle = i*2.4, r = .17+splash*(1+(i%5)*.31);
-        const y = splash*(1.5+(i%8)*.36-4.905*splash);
-        if (y>0) part(point(-.9+r*Math.sin(angle),y,1.3+r*Math.cos(angle)),.025,.04,.025,foam);
+        const u=(.5+.75487766*i)%1, v=(.25+.56984029*i)%1;
+        const t=splash+.06-.19*u, verticalSpeed=launch*(.37+.72*v);
+        const y=t*(verticalSpeed-4.905*t);
+        if (y<=0) continue;
+        const a=2.4*i+slot.start;
+        const speed=.25+1.6*((i*.41421356+.3)%1);
+        const dx=speed*Math.sin(a)-.35, dz=speed*Math.cos(a)+.44;
+        const size=(.007+.012*(1-v))*smooth(t,0,.045)*smooth(y,0,.09);
+        if (size<.001) continue;
+        bone.quaternion.setFromUnitVectors(vertical,point(dx,verticalSpeed-9.81*t,dz).normalize());
+        part(point(-1.23+.22*u+t*dx,y,1.8-.67*u+t*dz),size,size*(1.+Math.abs(verticalSpeed-9.81*t)),size,foam);
       }
     }
   }
