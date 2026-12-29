@@ -1787,9 +1787,12 @@ function makeRider(T,scene,sea) {
       const arc=Math.sin(Math.PI*reach);
       const hand=point((.19+.22*reach)*side,.11+.084*arc-.14*reach,
                        .29+.12*arc+.185*reach-.012*side*scan);
-      hand.lerp(shoulder.clone().add(point(.2*side,-.21-.32*Math.sin(stroke),.55*Math.cos(stroke))),prone);
+      // A waiting paddler leans only partway down but still takes a
+      // complete stroke. The hands must enter the water to pull.
+      const pull=Math.sin(stroke), recovery=Math.max(0,-pull), paddle=smooth(prone,0,.56);
+      hand.lerp(shoulder.clone().add(point((.2+.18*recovery)*side,-.21-.32*pull,.55*Math.cos(stroke))),paddle);
       hand.lerp(point(.23*side,.056,.33),grip);
-      const elbow=joint(shoulder,hand,point(0,.8,-.4-.25*sit),.33,point(side,0,0));
+      const elbow=joint(shoulder,hand,point(0,.8-.48*recovery*paddle*(1-grip),-.4-.25*sit),.33,point(side,0,0));
       part(shoulder,.085,.092,.081);
       limb(shoulder,elbow,.059);
       limb(elbow,hand,.047);
