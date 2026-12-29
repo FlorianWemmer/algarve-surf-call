@@ -1051,6 +1051,7 @@ void main(){
   if(n.y<0.) n=-n;
 #endif
   float wallSlope=smoothstep(.08,.72,abs(n.z));
+  float sunFacing=smoothstep(0.,max(.12,sunDir.y),dot(n,sunDir));
   // Keep metre-scale facets offshore as the finer capillaries filter away.
   // Cox & Munk (1954), section 6.3. Wind at 10 m approximates W.
   // Subtract the expected crosswind and downwind slope variance already
@@ -1221,7 +1222,8 @@ void main(){
   // Grazing sunlight contributes little diffuse irradiance on water.
   // Keep specular glints occluded independently of this contrast.
   float diffuseShade=directSun*shade*clamp(sunDir.y/.20,0.,1.);
-  vec3 c = mix(body*(1.-.51*diffuseShade),bounce,fresnel);
+  // Backlit faces already mask transmitted sunlight. Preserve the diffuse fill.
+  vec3 c = mix(body*(1.-.51*diffuseShade*sunFacing),bounce,fresnel);
 #ifndef JET
   c=mix(c,vec3(.043,.26,.27),.53*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #else
@@ -1879,7 +1881,12 @@ const rockLayers=`
         vec3 grit=grain3(bed*7.3,w);
         float seam=bed.y+dot(bed.xz,vec2(.09,.035))+
                    schist*(bed.x*.75-bed.z*.52)+1.08*macro.g+1.24*ledge.g+.31*chips.g+.106*grit.r;
-        float strata=texture2D(grain,vec2(.30*(bed.x+.69*bed.z),2.1*seam+.51*chips.b)/256.).r;
+        // Steep faces turn inside a cove. Project each bed along both
+        // walls so a diagonal face cannot stretch one column of grain.
+        vec2 run=.73*bed.xz+1.46*ledge.br+.64*chips.br;
+        float rise=2.1*seam+.51*chips.b;
+        float strata=mix(texture2D(grain,vec2(run.x,rise)/256.).r,
+                         texture2D(grain,vec2(run.y,rise)/256.).r,w.x+.5*w.y);
         float cleft=1.-smoothstep(.25,.50,ledge.r+.42*(chips.r-.5));
         float fissure=1.-smoothstep(.20,.46,.65*chips.r+.35*strata);
         float dryEdge=point.y+.18*(chips.g-.5);
@@ -2124,6 +2131,12 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         float plants=(1.-stone)*smoothstep(3.,8.,bed.y)*
                      smoothstep(.72,.94,up+.23*(macro.g-.5)+.09*west)*
                      smoothstep(.04,.49,canopy+.14*west);
+        // On steep walls the broad joint field marks zones of erosion.
+        // Concentrate the deepest occlusion along narrow broken beds.
+        float cliff=(1.-stone)*(1.-smoothstep(.66,.96,up));
+        float crack=1.-smoothstep(.23,.48,.74*strata+.26*chips.g+.18*(grit.g-.5));
+        cleft*=mix(1.,.35+.58*crack,cliff);
+        fissure*=mix(1.,.26+.64*crack,cliff);
         float rough=.19*chips.r+.086*strata+.026*grit.r-.092*fissure+.27*ledge.r-.11*cleft;
         rough=mix(rough,.68*canopy+.33*chips.b,plants);
         vec3 n=normalize(mix(base,flatN,.08+.19*stone));
@@ -2149,6 +2162,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         rock*=1.-beliche*(1.-stone)*(vec3(.20,.15,.02)+.19*cleft+.14*fissure-.32*(grit.b-.5));
         rock=mix(rock,vec3(.52,.48,.445),stone*.72*(1.-schist));
         ${rockWear}
+        rock*=1.+cliff*(.32*(chips.b-.5)+.16*(grit.g-.5)-.17*crack);
         // A narrow damp edge follows the same swash envelope as the moving film.
         float mark=point.y-foreshore*swashReach(foreshore)+.28*(macro.r-.5)+.13*(ledge.b-.5)+.046*(chips.g-.5);
         float damp=mix(wet,1.-smoothstep(-.11,.11,mark),.46);
