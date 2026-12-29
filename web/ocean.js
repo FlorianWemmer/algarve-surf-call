@@ -1503,7 +1503,10 @@ function raisedStack(vertices,indices,{outline,east,north,height,foot,needle},ad
       const dx=ex*r, dy=ny*r, x=east+dx,y=north+dy;
       const fissure=Math.max(0,Math.sin(dx*1.94-.52*dy+.36*Math.sin(dy)))**8;
       const cap=needle ? 1 : .61+.39*Math.exp(-((dx+9)**2+(dy-1.4)**2)/33);
-      const rough=.48*seam+.24*Math.sin(dx*.8+dy*.35)-.45*fissure+.19*Math.sin(i*1.8+j*2.41);
+      // Keep radial fissures on the walls. Carrying them across the flat
+      // crown would pinch all the rim joints into a single point.
+      const wall=needle ? 1 : Math.max(0,Math.min(1,(r-.57)*4));
+      const rough=.24*Math.sin(dx*.8+dy*.35)-.45*fissure+wall*(.48*seam+.19*Math.sin(i*1.8+j*2.41));
       const h=j===0 ? foot : j===1 ? 0 : Math.max(.1,Math.min(height,height*cap*levels[j]+rough*Math.min(1,r*3)));
       add(x,h,y);
       if(j){
@@ -1559,6 +1562,17 @@ const rockWear=`
         rock*=1.+stone*(.29*(grit.b-.5)+.32*(chips.r-.5)+.28*(strata-.5));
 `;
 
+// The Tonel survey gives the elevation and the coarse bed to remove.
+// Use the same finer shoreline for both local and regional geometry.
+function tonelStack(spot) {
+  const lion=spot.rocks.find(r=>r.way===1225213842);
+  if (!lion) return;
+  const outline=lion.points.slice(0,-1);
+  const [east,north]=[0,1].map(i=>outline.reduce((sum,p)=>sum+p[i],0)/outline.length);
+  const rock=survey.rocks[spot.id].find(r=>Math.hypot(r.xy[0]-east,r.xy[1]-north)<survey.cell_m);
+  if (rock) return {outline,east,north,rock,height:rock.top,foot:rock.foot??-3};
+}
+
 function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,edgeProfile,clock,omega,k,face,incidence}) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
@@ -1574,12 +1588,12 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
   // The 20 m grid smooths narrow summits. Use the rock outlines and peak
   // measurements separately, keeping the finer mapped outline at Tonel.
   const stacks=[];
-  const lion = spot.rocks.find(rock => rock.way===1225213842);
+  const lion=tonelStack(spot);
   for (const rock of survey.rocks[spot.id]) {
-    const isLion = lion && rock.outline.some(([x,y]) => Math.hypot(x-lion.points[0][0],y-lion.points[0][1])<step);
-    const outline = (isLion ? lion.points : rock.outline).slice();
+    const isLion=lion?.rock===rock;
+    const outline = (isLion ? lion.outline : rock.outline).slice();
     if (outline[0].every((v,i) => v === outline.at(-1)[i])) outline.pop();
-    const [east,north] = isLion ? [0,1].map(i => outline.reduce((sum,p) => sum+p[i],0)/outline.length) : rock.xy;
+    const [east,north] = isLion ? [lion.east,lion.north] : rock.xy;
     const width = Math.max(...outline.map(([x,y]) => Math.hypot(x-east,y-north)));
     if (!reef.z && width>=5) reef.set(c*east-s*north,-29-s*east-c*north,width);
     const height = rock.top, foot = rock.foot ?? -3;
@@ -2863,11 +2877,15 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     morph.value=1-T.MathUtils.smoothstep(view.r,6000,14000);
     if (!morph.value || !survey.beaches) return;
     if (!landmarks) landmarks=regionalStacks();
+    let closest=Infinity;
     for(const p of landmarks.summits){
-      const [az,alt]=day().solar[p.id][S.hour].map(a=>a*Math.PI/180);
-      stackSun.value.set(Math.sin(az)*Math.cos(alt),Math.sin(alt),-Math.cos(az)*Math.cos(alt))
-        .multiplyScalar(T.MathUtils.smoothstep(alt,0,.09));
       const distance=Math.hypot(view.x-p.x,view.z-p.z);
+      if (distance<closest) {
+        closest=distance;
+        const [az,alt]=day().solar[p.id][S.hour].map(a=>a*Math.PI/180);
+        stackSun.value.set(Math.sin(az)*Math.cos(alt),Math.sin(alt),-Math.cos(az)*Math.cos(alt))
+          .multiplyScalar(T.MathUtils.smoothstep(alt,0,.09));
+      }
       const strength=1-T.MathUtils.smoothstep(Math.max(view.r,distance),230,830);
       if(strength<=stackFrame.value.z)continue;
       const h=at(p.id),angle=(h[3]??0)*Math.PI/180;
@@ -2896,6 +2914,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       // into a regional pixel that can be offshore.
       const rocks=[];
       const profile=survey.rocks[m.spot.id].find(r=>r.grid)?.grid;
+      const {lion}=m;
+      const radius=lion && Math.max(...lion.rock.outline.map(([x,y])=>Math.hypot(x-lion.east,y-lion.north)));
       for (const rock of survey.rocks[m.spot.id]) {
         if (!rock.mapped || rock.top<=0) continue;
         const [x,y]=rock.xy,r=Math.max(...rock.outline.map(([u,v])=>Math.hypot(u-x,v-y)));
@@ -2918,8 +2938,10 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           bytes[k]=h>>8;
           bytes[k+1]=h&255;
           bytes[k+2]=weight;
-          bytes[k+3]=profile && dx>=profile.x && dx<=profile.x+(profile.n-1)*profile.dx &&
-            -dz>=profile.y && -dz<=profile.y+(profile.dm.length/profile.n-1)*profile.dy ? 255:0;
+          // Suppress the smoothed summit beneath either detailed mesh.
+          const shoal=profile && dx>=profile.x && dx<=profile.x+(profile.n-1)*profile.dx &&
+            -dz>=profile.y && -dz<=profile.y+(profile.dm.length/profile.n-1)*profile.dy;
+          bytes[k+3]=shoal || (lion && Math.hypot(dx-lion.east,dz+lion.north)<radius) ? 255:0;
         }
       }
     }
@@ -3166,20 +3188,28 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     button.textContent = spot.name;
     button.onclick = () => choose(spot.id);
     layer.append(button);
-    return {spot,button,x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
+    return {spot,button,lion:tonelStack(spot),x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
   });
   // The coastal grid cannot resolve isolated spires outside the beach
   // survey. Reuse the local outline and profile in regional metres.
   let landmarks;
   function regionalStacks(){
-    const vertices=[],indices=[],frames=[],seen=new Set(),summits=[];
+    const vertices=[],indices=[],frames=[],schist=[],seen=new Set(),summits=[];
     for(const m of markers) for(const rock of survey.rocks[m.spot.id]){
-      if(!rock.grid && (!rock.way || seen.has(rock.way)))continue;
+      const {lion}=m;
+      const isLion=lion?.rock===rock;
+      if(!isLion && !rock.grid && (!rock.way || seen.has(rock.way)))continue;
       // Anchor the grain to the same beach coordinates at both scales.
       const a=m.spot.facing*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
       function add(x,h,y){
         vertices.push(m.x+x,h,m.z-y);
         frames.push(c*x-s*y,-29-s*x-c*y,c,s);
+        schist.push(m.spot.id.startsWith('arrifana') ? 1 : 0);
+      }
+      if (isLion) {
+        summits.push({id:m.spot.id,x:m.x+lion.east,z:m.z-lion.north,height:lion.height});
+        raisedStack(vertices,indices,lion,add);
+        continue;
       }
       if(rock.grid){
         const g=rock.grid, i=g.dm.indexOf(Math.max(...g.dm));
@@ -3199,6 +3229,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     const geo=new T.BufferGeometry();
     geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
     geo.setAttribute('rockFrame',new T.Float32BufferAttribute(frames,4));
+    geo.setAttribute('slate',new T.Float32BufferAttribute(schist,1));
     geo.setIndex(indices);
     geo.computeVertexNormals();
     const mesh=new T.Mesh(geo,new T.ShaderMaterial({
@@ -3206,10 +3237,13 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       vertexShader:`
         uniform float seaLevel;
         attribute vec4 rockFrame;
+        attribute float slate;
+        varying float schist;
         uniform vec3 stackSun;
         varying vec3 world,slope,bed;
         varying float incidence;
         void main(){
+          schist=slate;
           bed=vec3(rockFrame.x,position.y,rockFrame.y);
           // Rotate the projection weights with the grain, keeping sunlight in world space.
           float c=rockFrame.z,s=rockFrame.w;
@@ -3222,16 +3256,14 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         uniform float detail,opacityScale;
         uniform sampler2D grain;
         varying vec3 world,slope,bed;
-        varying float incidence;
+        varying float incidence,schist;
         ${grain3}
         void main(){
           if(detail>0. || world.y<0.) discard;
-          // Both regional landmarks are Arrifana schist. Keep the same
-          // joints and wet edge as the close view without its photo pass.
-          const float schist=1., stone=1., outcrop=0.;
+          const float stone=1., outcrop=0.;
           vec3 point=world;
           ${rockLayers}
-          vec3 rock=vec3(.355,.319,.286);
+          vec3 rock=mix(vec3(.607,.519,.431),vec3(.355,.319,.286),schist);
           ${rockWear}
           float direct=max(0.,(gl_FrontFacing ? incidence : -incidence)/max(.001,length(base)));
           vec3 c=rock*(vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct);
