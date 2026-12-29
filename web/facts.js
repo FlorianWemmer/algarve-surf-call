@@ -346,7 +346,7 @@ function surfFacts(D) {
       const t = tideAt(day, n), when = x => clock((x[0] + 1440) % 1440), good = spots[id].tide ? stretch(40, x => tideFit(id, x) >= .85) : null;
       const off = good && t.part < good[0] - .02 ? "low" : good && t.part > good[1] + .02 ? "high" : "", still = !t.at && off === (t.up ? "low" : "high"), next = t.next && `${t.up ? "high" : "low"} at ${when(t.next)}`;
       if (t.at) return {value: t.at[2] === "low" ? "Low" : "High", sub: `${off ? `Too ${off} here, turns` : "Turns"} at ${when(t.at)}`, at: t.part, good};
-      return {value: t.up ? "Rising" : "Falling", sub: cap([off && `${still ? "still " : ""}too ${off}`, next].filter(Boolean).join(", ")) || "Nearly at the turn", at: t.part, good};
+      return {value: t.up ? "Rising" : "Falling", sub: off && !still && t.next ? `Too ${off} until after ${when(t.next)}` : cap([off && `${still ? "still " : ""}too ${off}`, next].filter(Boolean).join(", ")) || "Nearly at the turn", at: t.part, good};
     },
     current(q, day, id, n) {
       const c = flow(day, id, n);
