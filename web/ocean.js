@@ -4220,12 +4220,12 @@ const looks={
   'vale-figueira':{turn:[-68,-80]},         // the hills to the north
   bordeira:{turn:[64,78]},                  // the headland of Carrapateira
   'carrapateira-left':{turn:[-88,-88]},     // the headland, the long beach of Bordeira behind
-  amado:{turn:[76,72]},                     // the southern cliffs, the sun sets beside them
+  amado:{turn:[-72,-62]},                   // the red headland in the north. The lefts are the long rides here too
   cordoama:{turn:[86,72]},                  // the cliffs towards Castelejo
   castelejo:{turn:[74,68]},                 // the big hill in the south
   'ponta-ruiva':{turn:[-66,-68]},           // the red cliff
   telheiro:{turn:[64,62]},                  // the cliffs towards Cape St. Vincent
-  beliche:{turn:[57,-50]},                  // phone: the end of the cliff; computer: the cape
+  beliche:{turn:[-30,-50]},                 // the cape. On a phone the beach stands in the way of a flatter angle
   tonel:{turn:[-100,-72]},                  // the rock in the bay: on the other side it stands in front of the line-up
   mareta:{turn:[-60,-62]},                  // the point of Sagres, the sun sets behind it
   martinhal:{turn:[21,28]},                 // the islets offshore
