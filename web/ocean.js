@@ -2313,13 +2313,22 @@ function oceanScene(T, canvas) {
       cam.position.z+=z;
       cam.lookAt(x,0,z);
       cam.updateMatrixWorld();
+      if (name==='rider') {
+        // Follow the focus in whole shadow texels to keep shadows
+        // steady as the camera pans. Keep the original break as the fixed reference.
+        const e=cam.matrixWorldInverse.elements, step=2*half/size;
+        const u=e[12]-29*e[8], v=e[13]-29*e[9];
+        cam.translateX(u-Math.round(u/step)*step);
+        cam.translateY(v-Math.round(v/step)*step);
+        cam.updateMatrixWorld();
+      }
       matrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
       renderer.setRenderTarget(target);
       renderer.render(object,cam);
     };
   }
   const groundShadow=shadowPass('ground',530,1024), riderShadow=shadowPass('rider',42,512);
-  function castShadows() {
+  function castShadows(focus) {
     if (!groundShadow || !uniforms.directSun.value) return;
     if (groundDirty) {
       caster.geometry=coast.geometry;
@@ -2344,7 +2353,7 @@ function oceanScene(T, canvas) {
     // inside the outer break. Follow that group while looking at it.
     if (beach.spot.id==='tonel' && Math.abs(camera.position.z-coast.position.z+11)<Math.abs(camera.position.z+29))
       riderShadow(riders,16,coast.position.z-11);
-    else riderShadow(riders);
+    else riderShadow(riders,focus.x,focus.z);
     renderer.setRenderTarget(null);
   }
 
@@ -2467,7 +2476,7 @@ function oceanScene(T, canvas) {
       uniforms.pixelHeight.value=canvas.height;
       if (near>0) {
         paddle(lineup);
-        castShadows();
+        castShadows(focus);
       }
       reflectCoast(focus,floor,near);
       // Crossfade the two scales without interleaving their depth buffers.
