@@ -2219,6 +2219,10 @@ function makeRider(T,scene,sea,camera,contact) {
     const lip=breaking*lerp(section,1,sea.closing.value);
     return {height,breaking,lip,dives:height>=1.05 && lip>.22};
   }
+  // Plant the sole on the pad between its .042 and .049 m sections.
+  function tailFoot(deck,sole,length) {
+    return point(.07,deck+.045+sole,-.72*length);
+  }
   function divePose(dt) {
     // The board tips before the roller reaches the surfer. Submerge the
     // head and rails before the crest passes, then drive the nose up.
@@ -2294,7 +2298,8 @@ function makeRider(T,scene,sea,camera,contact) {
     // Lower body and board together. On flat water the 35 L hull
     // displaces ~31 L prone and ~34 L seated, up from ~2 L unloaded.
     anchor.y=-(.05+.012*sit)*(1-duck);
-    part(point(0,.02,0),1+.05*build,1,1.05+.12*Math.sin(2*seed),boards[i%boards.length],board);
+    const boardLength=1.05+.12*Math.sin(2*seed);
+    part(point(0,.02,0),1+.05*build,1,boardLength,boards[i%boards.length],board);
     const spine=collar.clone().sub(hip).normalize();
     const across=point(Math.cos(twist),0,-Math.sin(twist));
     across.addScaledVector(spine,-across.dot(spine)).normalize();
@@ -2312,7 +2317,7 @@ function makeRider(T,scene,sea,camera,contact) {
       const ankle=point((.31-.2*smooth(prone,.65,1))*side,
                         -.36+.52*prone+.045*pedal-.105*Math.sin(Math.PI*trail)+.04*flutter,
                         .28-1.24*trail-.08*prone+.14*pedal);
-      if (side===1) ankle.lerp(point(.07,.148,-.8),grip);
+      if (side===1) ankle.lerp(tailFoot(.02,.037,boardLength),grip);
       else ankle.add(point(-.05*kick,.54*kick,.22*kick));
       const bend=.55-1.15*prone-(side===1 ? .75*grip : 0);
       const knee=joint(socket,ankle,point(1.2*side,-bend,bend),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
@@ -2387,7 +2392,7 @@ function makeRider(T,scene,sea,camera,contact) {
     // Start contenders together behind the peak each cycle. Only the
     // surfer taking a shoulder paddles far enough to get down the face.
     const lead=Math.min(4.5,.55/k), initial=lane ? 0 : lead;
-    const ahead=lerp(initial,caught ? lead*(1-.4*trim) : initial,smooth(t,-2,0));
+    let ahead=lerp(initial,caught ? lead*(1-.4*trim) : initial,smooth(t,-2,0));
     // Track the shoreward face while crossing the moving shoulder. Invert
     // the same phase perturbation used by the water mesh before displacement.
     function depth(x,time,lead) {
@@ -2407,10 +2412,12 @@ function makeRider(T,scene,sea,camera,contact) {
       wipe=lipRise(startLip,wall)>.30;
     }
     const start = -depth(peak,-.3,initial)-1.7;
+    // Limit the trim toward the lip by the active roller length.
+    const wallLead=at=>lead-Math.min(.4*lead*skill*open,Math.max(0,lead-2*sea.face.value))*smooth(at,.45,1.55);
     function shoulder() {
       function faceAt(at) {
         const xx=peak-pace*ramp(.1,.7,at);
-        return {xx,dd:depth(xx,at,lead*(1-.4*smooth(at,.45,1.55)*skill*open))};
+        return {xx,dd:depth(xx,at,wallLead(at))};
       }
       let best=0;
       const max=.58*period;
@@ -2440,6 +2447,7 @@ function makeRider(T,scene,sea,camera,contact) {
     if (caught && !wipe && !easy && open>.4 && rideFace>=.85*sea.face.value) {
       let cached=route.runs[lane];
       if (cached?.wave!==slot.start) route.runs[lane]=cached={wave:slot.start,duration:shoulder()};
+      if(cached.duration>ride && t>0) ahead=wallLead(t);
       ride=cached.duration;
     }
     const coast=ramp(ride-.45,ride+.45);
@@ -2489,7 +2497,10 @@ function makeRider(T,scene,sea,camera,contact) {
     const impact = smooth(flight,.56,.87), recovery = smooth(flight,1.18,2.55);
     const separation = smooth(flight,0,.68)*(1-recovery);
     const boardScale = easy ? 1.15 : 1;
-    const tilt = separation*.31, shift = point(0,.031,-.22*separation);
+    // The loose nose pearls briefly. Float the board flat again as
+    // the rider hits the water, before the return turn.
+    const pearl=separation*(1-smooth(flight,contactTime*.6,contactTime+.34));
+    const tilt = pearl*.31, shift = point(0,.031,-.22*pearl);
     // Use the same loaded trim before takeoff. A board planing,
     // separated from its rider or already in a dive needs no offset.
     anchor.y=-.061*(1-push)*(1-tuck)*(1-separation);
@@ -2533,8 +2544,11 @@ function makeRider(T,scene,sea,camera,contact) {
       const foot = point(.094*side,.147,-1.07).lerp(point(.022*side,.105,.317*side-.081),step);
       foot.x+=side*.11*sweep;
       foot.y+=(side<0 ? .075 : .11)*sweep;
-      if (side===1) foot.lerp(point(.08,.13,-.78),grip);
+      if (side===1) foot.lerp(tailFoot(shift.y,.041,boardScale),grip);
       else foot.add(point(-.05*kick,.54*kick,.22*kick));
+      // Keep the knees drawn until the body has rolled upright underwater.
+      if (falling) foot.lerp(point(.14*side,.1,-.47+.08*side),
+        smooth(flight,.70,1.12)*(1-smooth(flight,1.55,2)));
       const bend = Math.PI/2+(side<0 ? 1.84 : -4.03)*step;
       const bendY=Math.SQRT1_2*Math.sin(bend);
       const knee = joint(socket,foot,point(Math.cos(bend),bendY,-bendY),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
