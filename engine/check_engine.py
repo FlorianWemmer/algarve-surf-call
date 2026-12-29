@@ -5,6 +5,7 @@ Each check guards against a fault that once sent, or could have sent, people to 
 import copy, gzip, itertools, json, math, sys, tempfile
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 import backtest, build, currents, fetch, learn, model, paddle, session, sizes, terrain, tide, trip, two_sizes
 
@@ -287,14 +288,34 @@ def trial():
     """The comparison of the two size models (engine/two_sizes.py) on made-up days."""
     with tempfile.TemporaryDirectory() as d:
         t = [f"2026-12-30T{h:02d}:00" for h in range(6, 22)]
-        for made, use, new in (("2026-12-30T07:00", 1.0, 2.0), ("2026-12-30T12:00", 9.0, 9.0)):
-            (Path(d) / f"{made.replace(':', '')}_x.json").write_text(json.dumps({"made": made, "new": {"beliche": [new] * 16}, "times": t, "faces": {"beliche": [use] * 16}}, separators=(",", ":")))
+        def forecast(hour, first):
+            made = f"2026-12-30T{hour:02d}:00"
+            values = [first + h - 10 for h in range(6, 22)]
+            data = {"made": made, "new": {"beliche": [v+1 for v in values]}, "times": t, "faces": {"beliche": values}}
+            (Path(d) / f"{made.replace(':', '')}_x.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
+
+        forecast(7, 5)
+        forecast(10, 9)
         look = {"date": "2026-12-30", "spot": "beliche", "from": "10:00", "to": "11:00"}
-        keep = two_sizes.FORECASTS, learn.entries
-        two_sizes.FORECASTS, learn.entries = Path(d), lambda: [dict(look, face_m=3.0, source="cam"), dict(look, face_m=2.0, source="video"), dict(look, date="2026-12-27", face_m=1.0)]
-        got = two_sizes.pairs()
-        two_sizes.FORECASTS, learn.entries = keep
-    check("two size models: the forecast from before the look counts, a video beats a webcam, older days don't count", got == [("2026-12-30", "beliche", "video", 2.0, 1.0, 2.0)], got)
+        observations = [dict(look, face_m=3.0, source="cam"), dict(look, face_m=0.0, source="video"),
+                        dict(look, date="2026-12-27", face_m=1.0)]
+        with patch.object(two_sizes, "FORECASTS", Path(d)), patch.object(learn, "entries", return_value=observations):
+            got = two_sizes.pairs()
+            check("trial keeps flat video, excludes same-minute forecast, end hour and old days",
+                  got == [("2026-12-30", "beliche", "video", 0.0, 5.0, 6.0)], got)
+            for start, end, expected in [("10:50", "10:50", 10), ("10:30", "11:00", 9), ("10:30", "11:01", 9.5)]:
+                observations[:] = [dict(look, **{"from": start, "to": end}, face_m=1.0)]
+                got = two_sizes.pairs()
+                check(f"trial matches diary at {start} to {end}", got and got[0][-2:] == (expected, expected+1), got)
+
+        with patch.object(build, "ROOT", Path(d)), patch.object(build.share, "me", return_value="test"), \
+                patch.object(two_sizes, "second", side_effect=[{"new": {"beliche": [2]}}, {}]):
+            now = datetime(2026, 12, 30, 7)
+            for height in (1, 3):
+                build.snapshot({"times": [t[4]], "hours": {"beliche": [{"face": height, "gone": []}]}}, now)
+            saved = json.loads(next((Path(d) / "shared/forecasts").glob("*.json")).read_text(encoding="utf-8"))
+            check("same-minute retry preserves both forecasts together", saved.get("new") == {"beliche": [2]}
+                  and saved["faces"] == {"beliche": [1]})
 
 
 if __name__ == "__main__":

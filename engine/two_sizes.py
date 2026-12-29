@@ -42,11 +42,16 @@ def pairs():
     files = [json.loads(t) for f in sorted(FORECASTS.glob("*.json")) if f.name >= START for t in [f.read_text(encoding="utf-8")] if '"new"' in t[:120]]
     best = {}
     for o in learn.entries():
-        if o["date"] < START or not o.get("face_m"):
+        if o["date"] < START or o.get("face_m") is None:
             continue
-        a, b = (int((o.get(k) or o["from"])[:2]) for k in ("from", "to"))
-        want = [f"{o['date']}T{h:02d}:00" for h in range(a, max(a, b) + 1)]
-        f = next((f for f in files[::-1] if f["made"] <= f"{o['date']}T{o['from']}" and all(t in f["times"] for t in want)), None)
+        # Use the diary's half-open interval and nearest sample for a
+        # point. Select on a complete day first so a partial archive cannot
+        # silently substitute its nearest available hour for a missing one.
+        day, start = o["date"], o["from"]
+        hours = [f"{day}T{h:02d}:00" for h in range(24)]
+        rows = learn.mean_at([{"time": t} for t in hours], hours, day, start, o.get("to") or start)
+        want = [r["time"] for r in rows]
+        f = next((f for f in reversed(files) if f["made"] < f"{day}T{start}" and all(t in f["times"] for t in want)), None)
         if not f:
             continue
         said = [[f[k][o["spot"]][f["times"].index(t)] for t in want] for k in ("faces", "new")]

@@ -223,6 +223,10 @@ def snapshot(out, now):
     at = [i for i, t in enumerate(out["times"]) if t[:10] in days and 6 <= int(t[11:13]) <= 21]
     f = ROOT / "shared/forecasts" / f"{now:%Y-%m-%dT%H%M}_{share.slug(share.me())}.json"
     f.parent.mkdir(parents=True, exist_ok=True)
+    # A retry in the same minute shares this name. The trial is throttled,
+    # so replacing the file would discard the only paired forecast.
+    if f.exists() and "new" in json.loads(f.read_text(encoding="utf-8")):
+        return
     f.write_text(json.dumps({"made": now.isoformat(timespec="minutes"), **two_sizes.second(now, [out["times"][i] for i in at]), "times": [out["times"][i] for i in at],
                              "faces": {s: [None if "wave" in rows[i]["gone"] else round(rows[i]["face"], 2) for i in at] for s, rows in out["hours"].items()}}, separators=(",", ":")) + "\n", encoding="utf-8")
 
