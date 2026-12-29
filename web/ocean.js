@@ -625,7 +625,7 @@ uniform float cloudBias;
 #ifdef VOLUME_SKY
 uniform int cloudSteps;
 #endif
-vec3 sky(vec3 v){
+vec3 sky(vec3 v,float pixel){
   float h=max(0.,v.y), sun=max(dot(v,sunDir),0.);
   float warm=smoothstep(-.21,-.015,sunDir.y)*(1.-smoothstep(.04,.42,sunDir.y));
   vec3 dusk=vec3(.85,.78,.70)+vec3(.14,.04,0.)*sun;
@@ -672,7 +672,15 @@ vec3 sky(vec3 v){
   // Retain a narrow twilight band toward the azimuth of the hidden sun.
   float twilight=warm*(1.-smoothstep(-.03,.095,sunDir.y));
   c+=vec3(1.,.28,.075)*twilight*sun*sun*sun*sun*exp(-7.*h);
-  return c+directSun*vec3(1.,.84,.63)*(.42*pow(sun,32.)+1.3*pow(sun,2500.))*mix(1.,transmission,haze);
+  float light=directSun*mix(1.,transmission,haze);
+  c+=light*vec3(1.,.71,.38)*(.27*pow(sun,32.)+.31*pow(sun,1800.));
+  if(pixel>0.) {
+    // 1919 arcseconds across at 1 AU. The water shades its own direct glint.
+    float radius=.004652;
+    float disc=1.-smoothstep(radius-.5*pixel,radius+.5*pixel,length(v-sunDir));
+    c+=disc*light*(1.-overcast)*vec3(1.,.89,.72);
+  }
+  return c;
 }`;
 
 const staticShadow = `
@@ -949,7 +957,7 @@ void main(){
   float missing=.5*smoothstep(.03,.30,pixelSpan);
   float spreadY=min(.19,sqrt(2.*slopeVariance*missing));
   float above=smoothstep(-.07-.07*unresolved-spreadY,.05+.07*unresolved+spreadY,ray.y);
-  vec3 bounce=mix(body,sky(ray),above);
+  vec3 bounce=mix(body,sky(ray,0.),above);
   float visibility=above;
   if (shoreWeight>0.) {
     // Start from a far shore, probing a mapped stack first when
@@ -3520,12 +3528,14 @@ function oceanScene(T, canvas) {
     vertexShader:`varying vec3 dir;
       void main(){ dir=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position.z=gl_Position.w; }`,
     fragmentShader:light+atmosphere+`
+      uniform float pixelHeight;
+      uniform mat4 projectionMatrix;
       varying vec3 dir;
       void main(){
         vec3 ray=normalize(dir);
         // Continue the sea plane beyond the survey with the same
         // atmospheric distance. Blend to sky only past the map.
-        vec3 c=sky(ray)*sceneTint;
+        vec3 c=sky(ray,2./(pixelHeight*projectionMatrix[1][1]))*sceneTint;
         if(ray.y<0.){
           float distanceToSea=cameraPosition.y/max(.00001,-ray.y);
           vec3 sea=air(vec3(.025,.16,.218),cameraPosition+ray*distanceToSea,regionalAir());
