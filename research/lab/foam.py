@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "engine"))
 os.environ["SURF_DEFAULT_TASTE"] = "1"
-import backtest, build, currents, journal, model, sets
+import backtest, build, currents, journal, model, sets, tide as tides
 
 
 def cells(beach, spot, day, tide):
@@ -147,10 +147,11 @@ def compare(page):
     with gzip.open(ROOT / "data/geo/shallows.json.gz") as file:
         masks = json.load(file)["beaches"]
     print("date spot absolute_area_gap iou outer_shift_m strips")
-    for day in (24, 26):
+    # Sentinel-2 tile 29SNB, UTC equals mainland local time in December.
+    for day, captured in ((24, "11:30:59"), (26, "11:30:57")):
         date = f"2026-12-{day}"
         run = model.run(backtest.stored()[date])
-        tide = (2 * run["sea"][11] + run["sea"][12]) / 3
+        tide = tides.series([f"{date}T{captured}"])[0]
         scores = []
         for spot in run["spots"]:
             key = spot["id"]
