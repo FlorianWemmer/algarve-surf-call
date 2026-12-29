@@ -194,6 +194,16 @@ def diary():
             check("the last evening of a trip still prints a call", False, e)
 
 
+def scene_depths():
+    with gzip.open(model.ROOT / "data/geo/terrain_heights.json.gz", "rt", encoding="utf-8") as f:
+        grid = json.load(f)
+    original = copy.deepcopy(grid["beaches"])
+    terrain.update_sand(grid, {s["id"]: s for s in SPOTS})
+    changed = [(a, b) for k, values in grid["beaches"].items() for a, b in zip(original[k], values) if a != b]
+    check("scene depth updates stay on submerged shelf", changed and all(-60 < a < -16 and -60 <= b <= -16 for a, b in changed))
+    check("Beliche has usable sand depths", original["beliche"] != grid["beaches"]["beliche"])
+
+
 def sessions():
     S = {s["id"]: s for s in SPOTS}
     row = lambda face, tide=.5, shape=.2: {"face": face, "parts": [(face / 1.6, 12, 300)], "tide": tide, "shape": shape}
@@ -245,7 +255,7 @@ def rocks():
 
 
 if __name__ == "__main__":
-    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, sessions, rocks):
+    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks):
         part()
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))

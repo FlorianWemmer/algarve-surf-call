@@ -16,16 +16,16 @@ uniform float clock, face, omega, k, wind, closing;
 uniform float excursion, groupSpeed, interval, between;
 uniform vec3 incidence;
 uniform float bay[17];
-uniform bool curved;
+uniform float halfWidth;
 float contour(float x) {
-  float j=clamp(8.+x/50.,0.,16.);
+  float j=clamp(8.+8.*x/halfWidth,0.,16.);
   int i=min(15,int(j));
   // Cubic interpolation avoids angular seams in the surface normals.
   float t=j-float(i), a=bay[i], b=bay[i+1];
   float m=.5*(b-bay[max(0,i-1)]), n=.5*(bay[min(16,i+2)]-a);
   return mix(a,b,t*t*(3.-2.*t))+t*(1.-t)*((1.-t)*m-t*n);
 }
-float bankAt(float x) { return curved ? 29. : 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
+float bankAt(float x) { return halfWidth>0. ? 29. : 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
 float alongWave(float x, float d) {
   return dot(incidence.xy,vec2(x,d-29.));
 }
@@ -38,7 +38,8 @@ vec3 surfaceAtTime(vec3 base, float time, float stepAngle, out vec4 crest) {
   float bank = bankAt(x);
   // Spread the loss of height across a wider zone for long orbital excursions.
   float db = (d-bank)/max(1.,.21*excursion);
-  float beach = curved ? 1.-smoothstep(400.,465.,abs(x)) : 1.;
+  // Outside the fitted section keep breaking at the last sampled offset.
+  float beach = halfWidth>0. ? 1.-smoothstep(400.,465.,abs(x)) : 1.;
   float inside = beach*(1.-smoothstep(-16.,0.,db));
   float breaking = beach*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float phase = phaseAt(x,d,time);
@@ -75,7 +76,7 @@ vec3 surfaceAtTime(vec3 base, float time, float stepAngle, out vec4 crest) {
   crest = vec4(peak,lip*breaking,inside,group*max(inside,lip*breaking)*wake);
   // The grid, board and spray all use the same shore-relative coordinates.
   // Keep the denser grid rows centred on the surveyed depth contour.
-  if (curved) z -= contour(x);
+  if (halfWidth>0.) z -= contour(x);
   return vec3(x,y,z);
 }
 vec3 surfaceAt(vec3 base, out vec4 crest) {
@@ -132,7 +133,7 @@ function crestSpray(T,uniforms) {
         float strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y);
         if(strength<.02) return;
         // Once airborne, travel normal to the displaced crest in world space.
-        float slope = curved ? contour(x+.5)-contour(x-.5) : 0.;
+        float slope = halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
         vec2 motion = .65*omega/k*normalize(vec2(slope*incidence.y-incidence.x,incidence.y));
         p+=age*vec3(1.4*(u-.5)+motion.x,launch-4.905*age,motion.y+2.*wind*drift);
         vec4 eye=viewMatrix*vec4(p,1.);
@@ -270,31 +271,57 @@ function groundAt(spot,east,north) {
     ? grid[i]*(1-u-v)+grid[i+1]*u+grid[i+n]*v
     : grid[i+n+1]*(u+v-1)+grid[i+1]*(1-v)+grid[i+n]*(1-u));
 }
-// Cross the open beach at 50 m intervals, from offshore towards land.
-// Arrifana Point has a different bearing and lies beyond this beach section.
+// Same cubic as contour() in the vertex shader, in metres.
+function bendAt(arc,width,x) {
+  if (!width) return 0;
+  const j=Math.max(0,Math.min(16,8+8*x/width)), i=Math.min(15,Math.floor(j)), t=j-i;
+  const a=arc[i], b=arc[i+1], m=.5*(b-(arc[i-1]??a)), n=.5*((arc[i+2]??b)-a);
+  return a+(b-a)*t*t*(3-2*t)+t*(1-t)*((1-t)*m-t*n);
+}
+// Trace a connected band of breaking water, narrowing at headlands or bars.
 function breakContour(spot,tide,face,arc) {
   const a=spot.facing*Math.PI/180, s=Math.sin(a), c=Math.cos(a);
   const bed=tide-Math.max(.65,face/.78);
-  const samples=[];
-  for (let x=-400;x<=400;x+=50) {
-    const elevation=q=>groundAt(spot,c*x+s*q,-s*x+c*q);
-    let deep=elevation(500);
+  const height=(x,q)=>groundAt(spot,c*x+s*q,-s*x+c*q);
+  function crossing(x) {
+    let deep=height(x,252);
     if (deep>=bed) return null;
-    for (let q=496;q>=-348;q-=4) {
-      const shallow=elevation(q);
-      if (shallow>=bed) {
-        samples.push(q+4*(shallow-bed)/(shallow-deep));
-        break;
-      }
+    for (let q=248;q>=-348;q-=4) {
+      const shallow=height(x,q);
+      if (shallow>=bed) return q+4*(shallow-bed)/(shallow-deep);
       deep=shallow;
     }
+    return null;
   }
-  if (samples.length!==arc.length) return null;
-  // Suppress isolated cell steps while keeping the centre at the crossing.
-  const smooth=i=>((samples[i-1] ?? samples[i])+2*samples[i]+(samples[i+1] ?? samples[i]))/4;
-  const centre=smooth(8);
-  for (let i=0;i<arc.length;i++) arc[i]=smooth(i)-centre;
-  return samples[8];
+  const offset=crossing(0);
+  if (offset==null) return null;
+  widths: for (const width of [400,300,200,160,120,80,60,40]) {
+    const samples=[];
+    for (let i=-8;i<=8;i++) {
+      const q=i===0 ? offset : crossing(width*i/8);
+      if (q==null) continue widths;
+      samples.push(q);
+    }
+    const smooth=i=>((samples[i-1] ?? samples[i])+2*samples[i]+(samples[i+1] ?? samples[i]))/4;
+    const centre=smooth(8);
+    for (let i=0;i<arc.length;i++) arc[i]=smooth(i)-centre;
+    let previous;
+    for (let i=-80;i<=80;i++) {
+      const x=i*width/80, q=offset+bendAt(arc,width,x);
+      const floor=height(x,q);
+      if (floor>tide-.25 || Math.abs(floor-bed)>Math.max(.5,.35*(tide-bed))) continue widths;
+      if (i>-80 && Math.abs(q-previous)>1.5*width/80) continue widths;
+      // Reject a detached shoal with a deep channel on the shoreward side.
+      if (i%5===0) {
+        for (let d=20;d<=100;d+=20) {
+          if (height(x,q-d)<bed-.5 || height(x,q+d)>bed+.5) continue widths;
+        }
+      }
+      previous=q;
+    }
+    return {width,offset};
+  }
+  return null;
 }
 // Keep the illustrative break offshore if the marker dries at low tide.
 function offshoreDistance(spot, tide, face) {
@@ -1010,7 +1037,7 @@ function oceanScene(T, canvas) {
   const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n),survey.n,survey.n,T.RedFormat);
   bottom.magFilter = bottom.minFilter = T.LinearFilter;
   const uniforms = {incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
-                    waiting:{value:new T.Vector3()},curved:{value:false},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
+                    waiting:{value:new T.Vector3()},halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},drift:{value:0},k:{value:0}};
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
@@ -1356,15 +1383,15 @@ function oceanScene(T, canvas) {
     }
     const period = h[5] || 8;
     uniforms.tide.value = day().sea[S.hour];
-    const crossing = spot.id==='arrifana' ? breakContour(spot,uniforms.tide.value,h[0],uniforms.bay.value) : null;
-    uniforms.curved.value = crossing!=null;
+    const crossing = breakContour(spot,uniforms.tide.value,h[0],uniforms.bay.value);
+    const width = uniforms.halfWidth.value = crossing?.width ?? 0;
     const [degrees,spread] = day().incidence[spot.id][S.hour] ?? [0,0];
     // Positive bearings arrive from the right. Remove the contour slope at
     // the centre so the bay bend does not rotate the model heading twice.
     const theta = degrees*Math.PI/180, normal = Math.cos(theta), arc = uniforms.bay.value;
-    const tangent = crossing==null ? 0 : (arc[9]-arc[7])/100;
+    const tangent = width ? (arc[9]-arc[7])*4/width : 0;
     uniforms.incidence.value.set(Math.sin(theta)+normal*tangent,normal,.2+.8*clamp(spread/15,0,1));
-    const offset = crossing ?? offshoreDistance(spot,uniforms.tide.value,h[0]);
+    const offset = crossing?.offset ?? offshoreDistance(spot,uniforms.tide.value,h[0]);
     if (!fresh && !changed && spot.id!=='tonel') {
       const delta=offset-coast.position.z;
       const focus=flight ? flight.to : view;
@@ -1375,7 +1402,7 @@ function oceanScene(T, canvas) {
     coast.position.z = offset;
     uniforms.bedFrame.value.set(Math.cos(bearing),Math.sin(bearing),29-offset,1/(survey.n*survey.cell_m));
     // Tonel looks across the bay towards the stack rather than out to sea.
-    if (spot.id==='tonel') uniforms.waiting.value.set(16,0,offset-11);
+    if (spot.id==='tonel') uniforms.waiting.value.set(16,0,offset-11+bendAt(arc,width,16));
     else uniforms.waiting.value.set(-4,0,-35);
     overview.anchor(spot,offset);
     if ((fresh || changed) && !manual) home();

@@ -3,13 +3,51 @@
 backwash() how much of a wave comes back off the cliff, wall or steep sand, 0 to 1. For information: it did not improve the choice of beach.
 sunny()    hours of direct sun on the sand or in the line-up, from the skyline.
 """
-import json, math, sys
+import gzip, json, math, sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 FILE = Path(__file__).resolve().parent.parent / "data/geo/terrain.json"
 BEACH = json.loads(FILE.read_text(encoding="utf-8"))["beaches"] if FILE.exists() else {}
 AT = (-1.3, 0, .6, 1.1, 1.6)          # sea level above its mean, in metres
+
+
+def update_sand(survey, spots):
+    """Blend the December depth model into submerged sand on the scene grid only."""
+    with gzip.open(FILE.with_name("shallows.json.gz"), "rt", encoding="utf-8") as f:
+        shallows = json.load(f)["beaches"]
+    n, step = survey["n"], survey["cell_m"]
+
+    def axis(bounds, origin, scale):
+        first, last, count = bounds
+        return [(origin + (i - (n-1)/2)*step/scale - first)*(count-1)/(last-first) for i in range(n)]
+
+    for key, grid in survey["beaches"].items():
+        b, spot = shallows[key], spots[key]
+        x = axis(b["lon"], spot["lon"], 111320*math.cos(math.radians(spot["lat"])))
+        y = axis(b["lat"], spot["lat"], 110960)
+        cols, rows = b["lon"][2], b["lat"][2]
+        rock, bit = bytearray(), b["rock"][0]
+        for length in b["rock"][1:]:
+            rock.extend(bytes([bit])*length)
+            bit ^= 1
+        for i, height in enumerate(grid):
+            if not -60 < height < -16:
+                continue
+            u, v = x[i%n], y[i//n]
+            if not (0 <= u < cols-1 and 0 <= v < rows-1):
+                continue
+            j = int(v)*cols + int(u)
+            corners = (j, j+1, j+cols, j+cols+1)
+            if any(rock[k] or b["depth_dm"][k] == -999 or not 0 < b["error_dm"][k] <= 6 for k in corners):
+                continue
+            a, c, d, e = (b["depth_dm"][k] for k in corners)
+            u, v = u%1, v%1
+            depth = (a*(1-u)+c*u)*(1-v)+(d*(1-u)+e*u)*v
+            # Taper over one metre at both ends. Keep the intertidal zone
+            # and deep water from the survey. Depth is positive down.
+            weight = max(0, min(1, (min(-height, depth)-16)/10, (60-max(-height, depth))/10))
+            grid[i] = round(height - weight*(depth+height))
 
 
 def backwash(id, z):

@@ -430,6 +430,7 @@ def main(now=None, keep=False, raw=None, write=True):
     # Keep the surveyed ground on the page only, out of journals and forecasts.
     with gzip.open(ROOT / "data/geo/terrain_heights.json.gz", "rt", encoding="utf-8") as file:
         survey = json.load(file)
+    terrain.update_sand(survey, by_id)
     survey["rocks"] = {key: [{"xy": r["xy"], "top": r["top_m"], "foot": r["foot_m"], "outline": r["outline"]}
                              for r in beach["rocks"] if r["kind"] != "under water" and not r.get("doubtful")] for key, beach in terrain.BEACH.items()}
     # Distant landmarks outside the survey patch, in the same local metres.
