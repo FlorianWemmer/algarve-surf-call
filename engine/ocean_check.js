@@ -389,7 +389,11 @@ for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]
     for (const p of points) {
       const [px,py]=place(p);
       assert.ok(px>box.left-.5 && px<box.right+.5 && py<box.bottom+.5,`${degrees}: ${p} lands on ${px},${py}`);
-      assert.ok(!box.corner || px<box.corner.left+.5 || py<box.corner.top+.5);
+    }
+    // Between any two of them nothing lies under the buttons either.
+    if (box.corner) for (const p of points) for (const q of points) for (const t of [0,.25,.5,.75]) {
+      const [px,py]=place(p.map((v,i)=>v+t*(q[i]-v)));
+      assert.ok(px<box.corner.left+1.5 || py<box.corner.top+1.5,`${degrees}: under the buttons at ${px},${py}`);
     }
     const [,horizon]=place([-s,0,-c],true);
     if (box.sky!=null) near(horizon,box.sky,.5); else assert.ok(horizon>=box.roof-.5);
