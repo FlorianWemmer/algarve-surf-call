@@ -582,7 +582,12 @@ float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias, bool
     float h=float(textureSize(depthMap,0).y), f=fract(q.y*h-.5);
     float a=3.-2.*f, b=1.+2.*f;
     float lo=q.y-((1.-f)/a+f)/h, hi=q.y+(1.+f/b-f)/h;
-    lit=.25*(a*texture(depthMap,vec3(q.x,lo,q.z))+b*texture(depthMap,vec3(q.x,hi,q.z)));
+    // The tent samples land at two different distances along the water.
+    // Follow the horizontal receiver in light space so submerged sand
+    // cannot shadow the next row of foam at grazing sun angles.
+    vec2 y=vec2(vp[0].y,vp[2].y), z=vec2(vp[0].z,vp[2].z);
+    float slope=dot(y,z)/max(1.e-8,dot(y,y));
+    lit=.25*(a*texture(depthMap,vec3(q.x,lo,q.z+(lo-q.y)*slope))+b*texture(depthMap,vec3(q.x,hi,q.z+(hi-q.y)*slope)));
   } else lit=texture(depthMap,q);
   return (1.-lit)*(1.-smoothstep(.43,.5,edge));
 }
@@ -1666,7 +1671,7 @@ function makeRider(T,scene,sea) {
         toEye=cameraPosition-p;
         gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
       }`,
-    fragmentShader:`uniform vec3 sceneTint;varying vec3 tint, toEye;
+    fragmentShader:staticShadow+`uniform vec3 sceneTint;varying vec3 tint, toEye;
       varying vec4 materialNormal;
       uniform vec3 sunDir;
       uniform float directSun;
@@ -1690,6 +1695,10 @@ function makeRider(T,scene,sea) {
         float cosine=dot(n,sunDir);
         float wrap=mix(.36,.06,gloss);
         float lit=max(0.,(cosine+wrap)/(1.+wrap))*directSun;
+#if __VERSION__ >= 300
+        // The cliff can shade the lineup. Keep the skylight and wet rim.
+        if(directSun>0.) lit*=1.-shadowAt(groundDepth,groundVP,cameraPosition-toEye,.08/2600.,sunDir.y<.5);
+#endif
         vec3 c=tint*(mix(vec3(.34,.43,.46),vec3(.74,.78,.85),sky)+vec3(.57,.51,.43)*lit);
         float edge=pow(1.-clamp(dot(n,v),0.,1.),4.);
         float glint=pow(max(0.,dot(reflect(-v,n),sunDir)),mix(10.,86.,gloss));
