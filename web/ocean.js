@@ -500,7 +500,11 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
     // sin(phase) also vanishes at the trough. Keep its depth unchanged.
     float approach=smoothstep(-4.,-.75,age)*(1.-developed)*smoothstep(-.85,-.12,peak)
        *smoothstep(.04,.55,activeRoller)*(1.-smoothstep(10.,20.,abs(db)));
-    if(developed*bore+approach>0.){
+    // The lip widens along the peeling crest. Use its extent for both
+    // profiles. Foam from smaller waves can fill an open shoulder
+    // without displacing the entire face at a depth-band boundary.
+    float shape=lip*(approach+inside*developed);
+    if(shape>0.){
       // Shorten the front and lengthen the back. The unweighted
       // mapping preserves extrema and mean at fixed depth.
       float orbital=1.-travel*rate*incidence.y;
@@ -513,7 +517,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
       float width=mix(5.61-1.68*pitching,3.7+.45*crossSea*boil,developed);
       float front=clamp(width*H*rate/orbital,.24,3.14159265);
       float u=angle<front ? angle/front : 1.+(angle-front)/(6.2831853-front);
-      float energy=pass.z*(bore*developed+approach)*smoothstep(.25,.8,H);
+      float energy=pass.z*shape*smoothstep(.25,.8,H);
       y+=a*energy*(harmonicProfile(cos(3.14159265*u))-harmonicProfile(peak));
     }
   }
@@ -4617,7 +4621,9 @@ function oceanScene(T, canvas) {
   };
   let view = aerial(), target = view.r, maxRange=target*1.18, flight, coast, beach, bearing = 0;
   let regional = true, fitted = true, manual = false;
+  let framingSet=null;
   function travel(to) {
+    framingSet=null;
     target = to.r;
     if (reduce.matches) { view=to; flight=null; }
     else {
@@ -4628,6 +4634,14 @@ function oceanScene(T, canvas) {
   }
   function animate(ms,dt) {
     if (!flight) {
+      if (framingSet!==null) {
+        // Keep the approach tied to wave time, including when paused.
+        const remaining=framingSet-uniforms.clock.value;
+        view=homePose(smoothstep(remaining,-3,5));
+        target=view.r;
+        if (remaining<=-3) framingSet=null;
+        return;
+      }
       view.r += (target-view.r)*(reduce.matches ? 1 : 1-Math.exp(-15*dt));
       if (Math.abs(target-view.r)<.02) view.r=target;
       return;
@@ -4641,6 +4655,8 @@ function oceanScene(T, canvas) {
     if (t>=1) { view=to; flight=null; }
   }
   function steer() {
+    framingSet=null;
+    view.home=false;
     if (flight) { target=view.r; flight=null; follow(); }
     fitted=false;
   }
@@ -4976,6 +4992,11 @@ function oceanScene(T, canvas) {
   $('nextSet').onclick = () => {
     const {clock,omega,interval}=uniforms;
     clock.value=nextSetTime(clock.value,2*Math.PI/omega.value,interval.value,uniforms.setPlan.value);
+    // Only reframe the default view. A gesture keeps its own camera.
+    if (!regional && (flight?.to??view).home) {
+      travel(homePose(1));
+      if (!reduce.matches) framingSet=clock.value+setApproach+2;
+    }
     moving=true;
     previous=0;
     playLabel();
@@ -5000,15 +5021,19 @@ function oceanScene(T, canvas) {
     const delta = {ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];
     if (delta) { e.preventDefault(); orbit(...delta); }
   };
-  function home() {
+  function home() { travel(homePose(0)); }
+  // Ease back toward the riding line as the chosen set arrives.
+  function homePose(lead) {
     const tonel=beach.spot.id==='tonel', arrifana=beach.spot.id==='arrifana';
     // Aim between the takeoff and the first turn. On the long point
     // views, look down the line so the headland stays behind the riders.
-    const x=tonel ? 2 : arrifana ? -2 : -1, z=6.7-coast.position.z;
+    const x=tonel ? 2 : arrifana ? -2 : -1, z=6.7-coast.position.z-14*lead;
     const azimuth=tonel ? -1.35 : arrifana ? 1.19 : -.52;
     const c=Math.cos(bearing), s=Math.sin(bearing);
-    travel({x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:tonel ? 21 : arrifana ? 18 : 17,
-            yaw:azimuth-bearing,pitch:.135});
+    const side=lerp(.2,.43,smoothstep(camera.aspect,.5,1.35));
+    const yaw=lerp(azimuth,Math.sign(azimuth)*side,lead);
+    return {x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:(tonel ? 21 : arrifana ? 18 : 17)+10*lead,
+            yaw:yaw-bearing,pitch:.135+.095*lead,home:true};
   }
   function resetCamera() {
     if (regional) { fitted=true; travel(aerial()); }
