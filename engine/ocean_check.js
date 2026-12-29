@@ -26,6 +26,18 @@ for (const depth of [.65,1,3]) {
     near(height(i),Math.sqrt(stable+(incident**2-stable)*Math.exp(-.15*2*i/depth)),incident/339);
   }
 }
+// Interpolate where the breaking threshold is crossed within the first
+// 2 m. The visual lead must leave the original flux integration intact.
+const start=shelf([2.04,1.95,1.9],1.56);
+const atNext=1.56*(2.04/1.95)**.25;
+const excess=atNext-.78*(1.95-.01);
+near(start.rollers[0]/255,.5-(.78*(2.04-.01)-1.56)/(excess+.78*(2.04-.01)-1.56));
+near(start.height(1),atNext,1.56/339);
+assert.equal(start.rollers[1],255);
+assert.equal(shelf([2.12,2.10,1.90],1.56).rollers[0],0);
+const crossing=d=>shelf([d,d-.1],1.56).rollers[0];
+assert.ok(crossing(2.009)>crossing(2.011));
+assert.ok(crossing(2.009)-crossing(2.011)<8);
 const small=shelf([.65,.65,.65],.4);
 near(small.height(2),.4);
 assert.deepEqual([...small.rollers],[0,0,0]);
@@ -60,7 +72,11 @@ for (const tide of [-1.5,0,.5]) {
   fillProfiles(spot,bank,0,[],tide,.78,0,tex,active,edge);
   near((256*edge[middle+4]+edge[middle+5])/32-800,-19,.032);
   fillProfiles(spot,bank,0,[],tide,.78,1,tex,active,edge);
-  near(profileAt(active,0,0,1),1);
+  // The full set first breaks just offshore of the marker. Estimate the
+  // fraction across the centred 2 m sample and check the next row is active.
+  const fraction=.5+.0078/(.78*((1/.8)**.25-1+.2));
+  near(profileAt(active,0,0,1),fraction);
+  near(profileAt(active,0,2,1),1);
   near(profileAt(active,0,0,.5),0);
   near(profileAt(tex,0,12,1),0);
 }

@@ -110,6 +110,14 @@ function propagate(depths,incident,heights,rollers,start,stride) {
     else if (height>=.78*(h-.01)) breaking=true;
     heights[index]=Math.min(255,Math.round(170*height/incident));
     rollers[index]=breaking ? Math.round(255*Math.min(1,(1-stable/flux)/.73)) : 0;
+    // The offshore lip reads row zero. Approximate the breaking fraction
+    // of a cell centred there, using the shoaling slope before dissipation.
+    if (j===1 && breaking && depths[0]>h) {
+      const atBank=incident-.78*(depths[0]-.01);
+      const next=incident*(depths[0]/h)**.25-.78*(h-.01);
+      const fraction=Math.min(1,Math.max(0,.5+atBank/(next-atBank)));
+      rollers[start]=Math.round((rollers[start] || rollers[index])*fraction);
+    }
   }
 }
 function fillProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,edge) {
