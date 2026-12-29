@@ -2296,8 +2296,9 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
         const el=m.button;
         el.hidden=point.z < -1 || point.z > 1 || x<8 || x>w-8 || y<15 || y>bottom || (x<title.right+24 && y<title.bottom+15) || (x>Math.min(date.left,credit.left)-24 && y<credit.bottom+15);
         if (el.hidden) continue;
-        const side=x>w*.60 ? -1:1;
         const length=30+7*m.spot.name.length;
+        const beside=y<title.bottom+15 && x-length<title.right;
+        const side=x>w*.60 && (!beside || x+length>w-8) ? -1:1;
         const l=side<0 ? x-length : x-10, r=side<0 ? x+10 : x+length;
         const label=!placed.some(p=>Math.abs(p.y-y)<29 && r>p.l && l<p.r);
         if (!label && placed.some(p=>Math.abs(p.y-y)<18 && x>p.l-9 && x<p.r+9)) {
@@ -2570,8 +2571,33 @@ function oceanScene(T, canvas) {
   const overview = coastView(T,scene,camera,invalidate,selectBeach,grain,uniforms.sceneTint);
   const {clamp,lerp,smoothstep} = T.MathUtils;
   const wide = () => Math.max(74000,71000*canvas.clientHeight/Math.max(1,canvas.clientWidth));
-  const aerial = () => ({x:0,z:0,r:wide(),yaw:0,pitch:1.30});
-  let view = aerial(), target = view.r, flight, coast, beach, bearing = 0;
+  const regionalFov=40;
+  const aerial = () => {
+    const pitch=1.30,h=Math.max(1,canvas.clientHeight),w=canvas.clientWidth;
+    const title=$('sceneTop').firstElementChild.getBoundingClientRect();
+    const controls=$('readout').getBoundingClientRect(), credit=$('mapCredit').getBoundingClientRect();
+    const xs=overview.locations.map(m=>m.x),zs=overview.locations.map(m=>m.z);
+    const west=Math.min(...xs),east=Math.max(...xs),north=Math.min(...zs),south=Math.max(...zs);
+    // Project the clear rectangle back onto the ground at unit camera range.
+    const f=h/(2*Math.tan(T.MathUtils.degToRad(regionalFov)*.5));
+    const ray=y=>(y-h/2)/(f*Math.sin(pitch)+(y-h/2)*Math.cos(pitch));
+    // Match the marker collision margins with 2px slack for rounded coordinates.
+    const bottom=ray(controls.top-17);
+    function fit(left,top) {
+      const upper=ray(top), near=(1-bottom*Math.cos(pitch))/f,far=(1-upper*Math.cos(pitch))/f;
+      const l=(left-w/2)*(left>w/2?far:near),r=(controls.right-w/2)*near;
+      if (l>=r || upper>=bottom) return null;
+      const range=Math.max(wide(),(east-west)/(r-l),(south-north)/(bottom-upper));
+      if(range>camera.far*.9) return null;
+      return {x:clamp(0,east-range*r,west-range*l),z:clamp(0,south-range*bottom,north-range*upper),
+              r:range,yaw:0,pitch};
+    }
+    const below=fit(controls.left,Math.max(credit.bottom,title.bottom)+17);
+    const beside=fit(title.right+26,credit.bottom+17);
+    return [below,beside].filter(Boolean).sort((a,b)=>a.r-b.r || Math.hypot(a.x,a.z)-Math.hypot(b.x,b.z))[0]
+      ?? {x:0,z:0,r:wide(),yaw:0,pitch};
+  };
+  let view = aerial(), target = view.r, maxRange=target*1.18, flight, coast, beach, bearing = 0;
   let regional = true, fitted = true, manual = false;
   function travel(to) {
     target = to.r;
@@ -2637,7 +2663,7 @@ function oceanScene(T, canvas) {
     const bay=beach?.spot.id==='arrifana' ? Math.min(80,2*Math.atan(.361/camera.aspect)*180/Math.PI) : 0;
     // Change the field of view slowly enough that zoom remains monotonic.
     const close=1-smoothstep(Math.log(r),Math.log(140),Math.log(1200));
-    return lerp(40,Math.max(fov,bay),local ? close : 0);
+    return lerp(regionalFov,Math.max(fov,bay),local ? close : 0);
   }
   function render(ms) {
     frame = 0;
@@ -2730,10 +2756,17 @@ function oceanScene(T, canvas) {
     dirty = true;
     if (!frame) frame = requestAnimationFrame(render);
   }
-  new ResizeObserver(()=>{
-    if (fitted && !flight) { view=aerial(); target=view.r; }
+  const resize=new ResizeObserver(()=>{
+    const fit=regional ? aerial() : null;
+    maxRange=(fit?.r??wide())*1.18;
+    if (fitted && fit) {
+      if(flight) flight.to=fit;
+      else view=fit;
+      target=fit.r;
+    }
     invalidate();
-  }).observe(canvas);
+  });
+  for(const el of [canvas,$('sceneTop').firstElementChild,$('readout')]) resize.observe(el);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     previous = 0;
@@ -2768,7 +2801,7 @@ function oceanScene(T, canvas) {
   function zoom(factor,clientX,clientY) {
     steer();
     const before=target;
-    target=clamp(target*factor,S.overview ? 700 : 8,wide()*1.18);
+    target=clamp(target*factor,S.overview ? 700 : 8,maxRange);
     if (clientX!=null && view.pitch>.35) {
       // Intersect the pointer ray with the plane through the focus. Move
       // the target in proportion to the zoom, keeping that point under it.
