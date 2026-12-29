@@ -12,15 +12,17 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 ## Surfing with friends (Florian, 29 Dec 2026)
 
 - **Added in the setup, up to eight:** circles above the levels, one card at a time. The level is required, the name optional, the rest is what is usual for the level. Whoever has no level is gone when the page is left; whoever is removed comes back with Undo.
-- **One plan for all,** worked out by `R.together()` and shown by `plan()` in `web/app.js`: one beach for all, or beaches close to each other in the same hours, or nothing in common. In the last case the page says so and names each one's own beach.
+- **One plan for all,** worked out by `R.together()` and shown by `plan()` in `web/app.js`: one beach for all, or beaches close to each other in the same hours, or nothing in common. In the last case the page says so and names each one's own beach. **Nobody comes along for less than 4 points** (`want` in the group rules): an average hides whoever has a bad day.
+- **One number:** on the beach page everybody keeps the hours and the score of the plan, or of the table below it (`rowFor()`). A clearly better time for one of them alone is named under "Hour by hour".
 - **A beach page is always seen through one person's eyes.** A switch under the name changes whose. Sizes, words, map and warnings follow.
-- **Nobody is sent anywhere that is not for them:** the plan keeps every rule of the single profile, wind out to sea for beginners included.
+- **Nobody is sent anywhere that is not for them:** the plan keeps every rule of the single profile, wind out to sea for beginners included. On an unsure day a beginner is not sent to a beach where the waves could get bigger than it allows for them (`outFor()`).
 
 ## The beach below the picture
 
 - **One grid.** On a computer four columns; every heading, number and sentence starts on one of these four lines. Cards end level, 16 apart, round 16, without borders. On a phone one column.
+- **Seven days at most, on seven equal columns** (Florian, 29 Dec 2026), everywhere: start page, beach, full screen, map (`week()` in `web/app.js`). Waves, wind and crowd (time, waves and power on a beach) stand exactly under the first three days, the hours of the day under the other four, and the hours of the table below on the same line. A tablet: four and three. A phone shows the whole week without scrolling, with short names.
 - **Four big answers,** in the order a surfer asks: waves, wind, tide, current (beginners: waves, where to stand, current, wind). Each has one line with a green stretch, good for this person here, and a dot for this hour. The dot never says the opposite of the words (`engine/facts_check.js`).
-- **Then the small facts,** label and value. Notes only with "Explain".
+- **Then the small facts,** label and value, without icons: those belong to the four big answers. Notes only with "Explain", and only what does not stand above them already.
 - **Hour by hour, webcam, map, before you surf.** Today the webcam comes before the map: in the morning people want to see it with their own eyes. For beginners the map comes first.
 - **A colour has one meaning everywhere:** green good, yellow fair, grey over or not worth it, amber think twice (at most one of the four), red-brown danger. An hour with danger is red-brown in every strip, table and chart, however good its waves are.
 - **The hour it is now is called "Now".** While good hours are running the page says "Until 12:00" and opens at the current hour.
@@ -28,10 +30,11 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 
 ## The look (Florian, 29 Dec 2026: clean and stunning, never slop)
 
-- **One thing is by far the biggest:** the beach (48 on a phone, 72 on a computer). All other text is 14, 16, 20 or 24. Weights 400 and 600.
+- **One thing is by far the biggest:** the beach (48 on a phone, 72 on a computer). All other text is 14, 16, 20 or 24, only the four big answers are larger (28 on a phone, 32 and 40 on a computer). Weights 400 and 600.
 - **Labels are quiet, numbers strong, units small and grey** behind their number (`units()` in `web/app.js`).
 - **Distances are 8, 16, 24, 32, 48, 64;** 4 only between a label and its value. Touch targets 44 or more. One left edge.
 - **The picture is free.** Words stand in the sky, details on the glass card at the bottom, nothing on the wave. The canvas is taller than its frame (`--frame`), so that the horizon lies lower and the wave is bigger. `#hero::before` deepens the sky like a camera filter: white words keep a contrast of 4.5 or more on any cloud.
+- **Buttons on the picture are dark glass,** never pale: white on a bright sky had a contrast of 2.1.
 - **Glass only on the moving picture** and on bars that stick. Everything below is solid.
 - **The light follows the sun, clear and never foggy.** `daylight()` takes the height of the sun at the chosen hour: by day deep blue and clear water; a morning fresh blue and peach, an evening night blue, rose and amber. The colours lie on the picture (`#wave::before`), then the light (`#wave::after`), in fullscreen the same two (`#hue`, `#light`). The 3D view tells the page where the horizon is and where the sun stands (`castLight()`), so it never rises out of the Atlantic. The page behind the cards takes only a trace. Words, cards and scores never change colour.
 - **The glow under the picture** comes from the picture itself (`castLight()`), so a grey day glows grey.

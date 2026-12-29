@@ -5815,8 +5815,8 @@ function directLight(T,altitude,diffuse) {
 
 // Regional scale uses kilometres. The centre is 37.15 N, 8.76 W.
 // The underlying coordinates match engine/basemap.py and the raster bounds.
-function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockFormat, load) {
-  const layer = $('markers'), point = new T.Vector3();
+function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load) {
+  const point = new T.Vector3();
   const kx = 111.32*Math.cos(37.1*Math.PI/180), ky = 110.96;
   const width = .84*kx, height = .67*ky;
   const map = new T.PlaneGeometry(width,height,256,256);
@@ -6366,14 +6366,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   terrain.material.transparent = true;
   scene.add(region);
   const markers = D.spots.map(spot => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.hidden = true;
-    const stats=document.createElement('small');
-    button.append(spot.name,stats);
-    button.onclick = () => choose(spot.id);
-    layer.append(button);
-    return {spot,button,stats,x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
+    return {spot,x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
   });
   const schist=terrain.material.uniforms.schistBounds.value;
   for(const m of markers) {
@@ -6561,68 +6554,13 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       return position(focus,view.x,view.z);
     },
     draw(w,h,range) {
-      const placed=[];
-      const corner={left:w,right:w,top:0,bottom:0};
-      const title=onScene('sceneTop',{left:-99,right:-99,top:0,bottom:0});
-      const date=onScene('dateMenu',corner), credit=onScene('mapCredit',corner);
-      const bottom=onScene('readout',{top:h}).top-15;
-      const [lead,backup]=picked();
-      const score=m=>fit(m.spot.id);
-      const rank=m=>m.spot.id===lead ? 100 : m.spot.id===backup ? 99 : score(m)??-1;
-      for (const m of [...markers].sort((a,b)=>rank(b)-rank(a))) {
+      // Where every beach is on the screen. What stands there and where the names go: drawMarks in app.js.
+      const points=markers.map(m=>{
         position(point,m.x,m.z).project(camera);
-        const x=(1+point.x)*w/2, spotY=(1-point.y)*h/2;
-        const el=m.button;
-        el.hidden=point.z < -1 || point.z > 1 || x<8 || x>w-8 || spotY<15 || spotY>bottom || (x<title.right+24 && spotY<title.bottom+15) || (x>Math.min(date.left,credit.left)-24 && spotY<credit.bottom+15);
-        if (el.hidden) continue;
-        const row=at(m.spot.id);
-        const summary=markNote(m.spot.id);
-        const preferred=x>w*.60 ? -1 : 1;
-        // A beach worth surfing may move its label a little rather than disappear.
-        const nudges=(score(m)??0)>=3 ? [0,18,-18,30,-30] : [0];
-        // Prefer a two-line label. Fall back to a name, then a pin,
-        // without hiding a higher-ranked beach or covering the controls.
-        let y=spotY;
-        const room=(l,r,half)=>{
-          if (l<3 || r>w-3 || y<half || y+half>bottom+13) return false;
-          if (l<title.right+6 && y-half<title.bottom+3) return false;
-          if (r>Math.min(date.left,credit.left)-6 && y-half<credit.bottom+3) return false;
-          return !placed.some(p=>Math.abs(p.y-y)<p.half+half && r>p.l && l<p.r);
-        };
-        let side=0, detail=false;
-        const nameWidth=42+7.5*m.spot.name.length;
-        for(const wide of [true,false]) {
-          if(wide && (!summary || w<900 && range>24000 && m.spot.id!==lead)) continue;
-          const length=wide ? Math.max(nameWidth,46+7*summary.length) : nameWidth;
-          const half=wide ? 23 : 15;
-          for (const [dy,dir] of nudges.flatMap(dy=>[[dy,preferred],[dy,-preferred]])) {
-            const l=dir<0 ? x-length : x-17, r=dir<0 ? x+17 : x+length;
-            y=spotY+dy;
-            if (!room(l,r,half)) continue;
-            placed.push({l,r,y,half});
-            side=dir;
-            detail=wide;
-            break;
-          }
-          if(side) break;
-        }
-        if (!side) {
-          y=spotY;
-          if (!room(x-17,x+17,14)) { el.hidden=true; continue; }
-          placed.push({l:x-17,r:x+17,y,half:14});
-        }
-        const text=detail ? summary : '';
-        if(m.stats.textContent!==text) m.stats.textContent=text;
-        el.className=(side ? 'named' : 'pin')+(detail ? ' stats':'')+(side<0 ? ' west':'')+(m.spot.id===lead ? ' first':'');
-        el.style.left=x+'px';
-        el.style.top=y+'px';
-        const value=score(m), band=tier(value);
-        el.dataset.fit=value==null ? 'unknown' : band===4 ? 'top' : band===3 ? 'good' : band===2 ? 'fair' : 'low';
-        el.dataset.score=value==null ? '–' : value.toFixed(1);
-        const rating=value==null ? 'No rating' : value+'/10 fit';
-        el.title=m.spot.name+' · '+rating;
-        el.setAttribute('aria-label',el.title+' · '+(summary || metres(row[0])));
-      }
+        return {id:m.spot.id,x:(1+point.x)*w/2,y:(1-point.y)*h/2,out:point.z < -1 || point.z > 1};
+      });
+      drawMarks({points,w,h,bottom:onScene('readout',{top:h}).top-4,close:range<24000,
+        blocks:['sceneNav','sceneTop'].map(id=>onScene(id)).filter(Boolean)});
     }
   };
 }
@@ -7054,35 +6992,37 @@ function oceanScene(T, canvas, opened=()=>{}) {
     renderer.setRenderTarget(null);
   }
 
-  const overview = coastView(T,scene,camera,arrive,selectBeach,grain,uniforms.sceneTint,rocks.format,load);
+  const overview = coastView(T,scene,camera,arrive,grain,uniforms.sceneTint,rocks.format,load);
   const {clamp,lerp,smoothstep} = T.MathUtils;
   const wide = () => Math.max(74000,71000*canvas.clientHeight/Math.max(1,canvas.clientWidth));
   const regionalFov=40;
   const aerial = () => {
     const h=Math.max(1,canvas.clientHeight),w=canvas.clientWidth;
     const pitch=h>w*1.5 ? 1.53 : 1.30;
-    const title=onScene('sceneTop',{right:-10,bottom:0});
-    const controls=onScene('readout',{left:16,right:w-16,top:h}), credit=onScene('mapCredit',{bottom:0});
+    const title=onScene('sceneTop',{right:-10,bottom:0}), full=S.mode==='full';
+    const controls=onScene('readout',{left:16,right:w-16,top:h}), credit={bottom:0};
+    // In full screen the whole coast fills the free part, with room for the names beside it.
+    if (full) Object.assign(controls,w<800 ? {left:14,right:w-16} : {left:Math.max(controls.left,214),right:Math.min(controls.right,w-110)});
     const xs=overview.locations.map(m=>m.x),zs=overview.locations.map(m=>m.z);
     const west=Math.min(...xs),east=Math.max(...xs),north=Math.min(...zs),south=Math.max(...zs);
     // Project the clear rectangle back onto the ground at unit camera range.
     const f=h/(2*Math.tan(T.MathUtils.degToRad(regionalFov)*.5));
     const ray=y=>(y-h/2)/(f*Math.sin(pitch)+(y-h/2)*Math.cos(pitch));
     // Match the marker collision margins with 2px slack for rounded coordinates.
-    const bottom=ray(controls.top-17);
+    const bottom=ray(controls.top-(!full ? 17 : h>w ? Math.min(130,controls.top*.18) : 48));      // the labels of the south coast hang below it
     function fit(left,top) {
       const upper=ray(top), near=(1-bottom*Math.cos(pitch))/f,far=(1-upper*Math.cos(pitch))/f;
       const l=(left-w/2)*(left>w/2?far:near),r=(controls.right-w/2)*near;
       if (l>=r || upper>=bottom) return null;
-      const range=Math.max(74000,(east-west)/(r-l),(south-north)/(bottom-upper));
+      const range=Math.max(full ? 30000 : 74000,(east-west)/(r-l),(south-north)/(bottom-upper));
       if(range>camera.far*.9) return null;
       // In portrait, centre the shore between the title and time bar.
       const z=h>w ? (north+south-range*(upper+bottom))/2:0;
       return {x:clamp(0,east-range*r,west-range*l),z:clamp(z,south-range*bottom,north-range*upper),
               r:range,yaw:0,pitch};
     }
-    const below=fit(controls.left,Math.max(credit.bottom,title.bottom)+17);
-    const beside=fit(title.right+26,credit.bottom+17);
+    const below=fit(controls.left,full ? h>w ? 88 : Math.min(56,h*.12) : Math.max(credit.bottom,title.bottom)+17);
+    const beside=full ? null : fit(title.right+26,credit.bottom+17);
     return [below,beside].filter(Boolean).sort((a,b)=>a.r-b.r || Math.hypot(a.x,a.z)-Math.hypot(b.x,b.z))[0]
       ?? {x:0,z:0,r:wide(),yaw:0,pitch};
   };
@@ -7566,7 +7506,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
       if(near>0) coast.userData.approach?.(camera.position);
       camera.lookAt(focus.x,floor,focus.z);
       camera.updateMatrixWorld();
-      if (S.overview && !idle) overview.draw(w,h,view.r);
+      if (S.overview && !idle) { $('toCoast').hidden=fitted; overview.draw(w,h,view.r); }
       lipMesh.visible=uniforms.face.value>1 && uniforms.pitching.value>0 && uniforms.incidence.value.y>=.3;
       puffs.visible=uniforms.face.value>.35 && camera.position.lengthSq()<260*260;
       spray.visible = uniforms.face.value>.25 && camera.position.lengthSq()<180*180;
@@ -7812,6 +7752,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
     return {x:place.x+c*x-s*z,z:place.z+s*x+c*z,r:Math.hypot(shot.axis,shot.height),yaw:shot.look.turn-bearing,
             pitch:Math.atan2(shot.height,shot.axis),shift:S.mode==='still' ? shot.shift : .5,key,home:true};
   }
+  $('toCoast').onclick = () => { if (S.overview) resetCamera(); else showRegion(); };
   function resetCamera() {
     if (regional) { fitted=true; travel(aerial()); }
     else home();

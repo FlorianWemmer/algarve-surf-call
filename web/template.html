@@ -47,21 +47,18 @@
 
 <section id="scene" aria-label="Coast and waves in 3D" hidden>
  <canvas id="ocean" tabindex="0" aria-label="Drag to move, pinch or scroll to zoom. WASD to move, arrows to turn. Double-tap or Home to reset. Space pauses the waves."></canvas>
- <div id="markers" aria-label="Beaches"></div>
+ <div id="markers" aria-label="Beaches"><button type="button" id="pick" hidden></button></div>
  <p id="status" role="status">Loading the coast…</p>
- <div id="sceneTop">
-  <div id="placeLabel"></div>
-  <i id="dateMenu"></i>
- </div>
- <button id="closeScene" aria-label="Close the 3D view"></button>
- <a id="mapCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+ <div id="sceneTop"><div id="placeLabel"></div></div>
+ <div id="sceneNav"><button id="toCoast" hidden></button><button id="closeScene" aria-label="Close the 3D view"></button></div>
  <div id="readout">
   <div id="controls">
+   <a id="mapCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
    <button id="sceneForecast">Forecast</button>
    <button id="nextSet" aria-label="Play the next simulated set">Next set</button>
    <button id="play" aria-label="Pause waves"></button>
   </div>
-  <div id="board" class="glass"><div id="timeline" class="slide"></div><dl id="conditions" class="stats"></dl></div>
+  <div id="board" class="glass"><div id="line"><button id="allDay">All day</button><div id="timeline" class="slide"></div></div><dl id="conditions" class="stats"></dl></div>
  </div>
 </section>
 <script id="data" type="application/json">/*DATA*/null</script>
