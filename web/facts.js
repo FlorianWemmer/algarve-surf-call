@@ -309,7 +309,7 @@ function surfFacts(D) {
       const speed = SPEED[q.level] * P.paddle[q.paddle].skill / P.paddle[P.levels[q.level].paddle].skill, k = SPEED[main] / speed, t = x[1] * k, dives = Math.round(x[2] * k), hold = f.along / speed;
       const hard = t > 9 || hold >= .45 || dives > 25, easy = t < 4 && hold < .3 && f.force < 2, min = Math.max(1, Math.round(t));
       const way = !x[1] ? "Breaks where you can still stand" : `${min} min out, ${dives < 2 ? "few waves on the way" : `${dives} waves to get through`}`;
-      if (f.force === 3) return fact("paddle", "paddle", "Paddling out", "No way out", "The current is faster than you can paddle", "danger");
+      if (f.force === 3) return fact("paddle", "paddle", "Paddling out", "Very hard", "The current is faster than you can paddle", "danger");
       if (out && out.tone === "danger") return null;
       return fact("paddle", "paddle", "Paddling out", hard ? "Hard work" : easy ? "Short" : "Medium", hold >= .45 ? `${way}. Keep paddling to stay in place` : hold >= .3 ? `${way}. Paddle a little to stay in place` : f.force >= 2 ? `${way}. Watch the current` : way,
         hard ? "care" : easy ? "good" : "ok");
