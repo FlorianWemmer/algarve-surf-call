@@ -641,10 +641,11 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       // Across 2H a harmonic phase of 2pi/3.7 drops about .73H
       // (20 degrees). Let turbulent sections reach the toe unevenly.
       float boil=sin(1.53*x-2.4*time)*cos(.76*x+1.7*time);
-      // Carini et al. (2021), fig. 6: ~22° spilling, ~30° plunging.
-      // Width is in local face heights. The measured slope includes
-      // the displaced crest, underlying profile and pitching lip.
-      float width=mix(5.61-1.68*pitching,3.7+.45*crossSea*boil,developed);
+      // The front gathers from about six face heights offshore to two when
+      // it throws, three when it spills. Its foot drops to the trough right
+      // there, so the whole forecast face stands in front of the surfer.
+      float gather=smoothstep(-3.4,-.35,age);
+      float width=mix(mix(5.6,mix(3.3,2.05,pitching),gather),2.7+.4*crossSea*boil,developed);
       // Use the sinusoidal displacement already applied to z. The
       // tangent at the crest overestimates compression down the face.
       angle+=travel*rate*incidence.y*slope;
@@ -656,10 +657,17 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       float toe=min(.5*run,2.91*H);
       frontAge=developed*min(3.14159265,toe*rate/orbital)/omega;
       float u=angle<front ? angle/front : 1.+(angle-front)/(6.2831853-front);
+      // A plunging face is hollow: near vertical under the lip, then a
+      // curve out to the flat. Spilling fronts stay straighter.
+      if(u<1.) u=pow(max(u,1.e-5),1.-.42*gather*mix(.35,1.,pitching)*(1.-.6*developed));
       float energy=pass.z*shape*smoothstep(.25,.8,H);
       y+=a*energy*(harmonicProfile(cos(3.14159265*u))-harmonicProfile(peak));
     }
   }
+  // In shallow water a crest stands high over a long flat trough. Near the
+  // bank about 73% of the height lies above the still level, so a trough
+  // cannot dig into the bed. The height itself does not change.
+  y+=.46*a*beach*(1.-smoothstep(8.,45.,db))*smoothstep(.2,.9,H);
   crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),bore,mix(group,localGroup,inside));
   // The grid, board and spray all use the same shore-relative coordinates.
   // Keep the denser grid rows centred on the surveyed depth contour.
@@ -773,7 +781,13 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
   return jetFace(base,vec2(0.),C,j,crest,impact);
 }`;
 
-const surface = waves + `
+// Uneven crest, drawn only. Boards keep following the smooth surface.
+const ragShader=`
+vec2 crestRag(float x,float m){
+  float a=1.7*x+2.3*m, b=3.9*x-1.1*m+.8*clock, c=.83*x+3.7*m;
+  return vec2(.55*sin(a)+.30*sin(b)+.25*sin(c),.935*cos(a)+1.17*cos(b)+.21*cos(c));
+}`;
+const surface = waves + ragShader + `
 attribute vec2 spacing;
 varying vec3 rest;
 varying vec3 world;
@@ -793,6 +807,12 @@ void main() {
   vec3 dx=jetFace(next,spacing,right,adjacent,unused,ignored)-world;
   vec3 dz=jetFace(position+vec3(0.,0.,.05),spacing,C,j,unused,ignored)-world;
   swellNormal = normalize(cross(dz,dx));
+  float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
+  float ragged=.04*height*smoothstep(.72,.97,cos(crest.x))*smoothstep(.6,1.4,height)
+    *(1.-smoothstep(55.,80.,abs(position.x)));
+  vec2 rag=ragged*crestRag(position.x,peakAt);
+  world.y+=rag.x;
+  swellNormal=normalize(swellNormal-vec3(rag.y*swellNormal.y,0.,0.));
   // Horizontal compression drives whitecaps. X stays fixed, so the
   // determinant of the horizontal displacement map is just dz/dz0.
   // Old bubbles can spread into a gap between breaking sections.
@@ -806,7 +826,7 @@ void main() {
 // Reconstruct a short ballistic arc from the most recent crest at each
 // sample. No readback or particle history, so paused flights stay coherent.
 function crestSpray(T,uniforms) {
-  const count = 2048, drops=2048, boils=1536, seeds = new Float32Array(3*(count+drops+boils));
+  const count = 2048, drops=4096, boils=1536, seeds = new Float32Array(3*(count+drops+boils));
   // Independent launch offsets prevent neighbouring seeds in one slice
   // of the moving crest from lining up in regular columns.
   let state=0;
@@ -889,7 +909,9 @@ function crestSpray(T,uniforms) {
           // 1.43 times the ballistic head speed. Model this fast tail
           // with less forward drift, keeping ordinary splash below it.
           float fine=smoothstep(.45,1.,u);
-          float launch=(.32+.68*u+.43*fine)*sqrt(19.62*depth);
+          // The sheet lands in pieces. Neighbouring drops share a burst.
+          float burst=fract(sin(floor(x*1.1)*91.7+floor(m/6.2831853+.5)*3.17)*43758.5453);
+          float launch=(.32+.68*u+.43*fine)*(.55+.85*burst*burst)*sqrt(19.62*depth);
           // Keep the fast droplets visible as they clear the crest.
           // Fade on descent, before the ballistic return to launch height.
           float flight=age*9.81/max(.01,launch);
@@ -900,8 +922,8 @@ function crestSpray(T,uniforms) {
           vec2 drift=(.8+.4*fract(u*73.)-.56*fine)*motion+.18*u*u*windVelocity;
           splash.xz+=age*drift;
           vec4 eye=viewMatrix*vec4(splash,1.);
-          float size=.5*pixelHeight*projectionMatrix[1][1]*depth*(.21+.12*touch-.06*fine)/max(.15,-eye.z);
-          opacity=.30*j.w*smoothstep(1.,2.5,-eye.z)*touch*fade*min(1.,size);
+          float size=.5*pixelHeight*projectionMatrix[1][1]*depth*(.045+.045*touch-.02*fine)/max(.15,-eye.z);
+          opacity=.62*j.w*smoothstep(1.,2.5,-eye.z)*touch*fade*min(1.,size);
           patchUV=vec2(u,x)*.15;
           vec3 speed=vec3(drift.x,launch-9.81*age,drift.y);
           trail=touch*filament(speed,eye.xyz,size);
@@ -911,7 +933,7 @@ function crestSpray(T,uniforms) {
           return;
         }
         float d,age,launch,t,peak;
-        float falloff=1.;
+        float falloff=1., against=0.;
         if(bore){
           // The turbulent roller can keep spilling after the crest leaves
           // the bank. Reconstruct its launch point for each short hop.
@@ -937,7 +959,9 @@ function crestSpray(T,uniforms) {
           peak=6.2831853*floor(phaseAt(x,d,clock)/6.2831853+.5);
           d+=crestBank(x,peak)-bankAt(x);
           age=mod(phaseAt(x,d,clock),6.2831853)/omega;
-          launch=1.7+1.45*fract(67.3*u);
+          // Offshore wind tears the crest and carries it out to sea.
+          against=smoothstep(1.5,9.,-windVelocity.y);
+          launch=1.7+1.45*fract(67.3*u)+1.1*against;
           t=age*4.905/launch;
           if(t>=1.) return;
         }
@@ -958,21 +982,21 @@ function crestSpray(T,uniforms) {
         } else {
           // Use lip strength before the jet hides foam on its receiving face.
           vec3 q=unfolded(vec3(x,0.,-d+.05),clock-age,vec2(0.),unused,H);
-          strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y)*mix(.42,1.,pitching);
+          strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y)*mix(.42,1.,pitching)*(.55+1.5*against);
         }
         if(strength<.02) return;
         // Once airborne, travel normal to the displaced crest in world space.
         float slope = halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
         vec2 motion = (bore ? .86 : .65)*omega/k*normalize(vec2(slope*incidence.y-incidence.x,incidence.y));
         // Approximate wind entrainment over the droplet flight.
-        vec2 travel=motion+(bore ? .14 : .5)*t*windVelocity;
+        vec2 travel=motion+(bore ? .14 : .5+.4*against)*t*windVelocity;
         p+=age*vec3(1.4*(u-.5)+travel.x,launch-4.905*age,travel.y);
         patchUV=vec2(u,d)*.15;
         vec4 eye=viewMatrix*vec4(p,1.);
         float size=.5*pixelHeight*projectionMatrix[1][1]*(.29+.37*u+.44*t)/max(.15,-eye.z);
         if(bore)size*=.68*min(1.,H);
         opacity=.34*strength*smoothstep(1.,2.5,-eye.z)*smoothstep(.0,.12,t)*(1.-smoothstep(.38,1.,t))*min(1.,size);
-        vec2 moving=travel+vec2(1.4*(u-.5),0.)+(bore ? .14 : .5)*t*windVelocity;
+        vec2 moving=travel+vec2(1.4*(u-.5),0.)+(bore ? .14 : .5+.4*against)*t*windVelocity;
         trail=filament(vec3(moving.x,launch-9.81*age,moving.y),eye.xyz,size);
         gl_PointSize=clamp(size,1.,75.);
         gl_Position=projectionMatrix*eye;
@@ -1030,6 +1054,13 @@ vec3 crestLine(float x,float order){
   d-=(phaseAt(x,d,clock)-peak)/rate;
   return vec3(peak,d,ahead);
 }
+// White water parts round a rider. Distances in undisplaced water.
+uniform vec4 wakes[2];
+float pocket(vec2 p){
+  float open=1.;
+  for(int i=0;i<2;i++) open*=1.-max(0.,wakes[i].w)*(1.-smoothstep(.75,2.1,length((p-wakes[i].xy)*vec2(.8,1.))));
+  return open;
+}
 // A point down metres in front of that crest, with the strength of the
 // white water there and the local wave height.
 vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
@@ -1041,8 +1072,14 @@ vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
     vec4 j=jetAnchor(x,line.x,clock,C);
     p=receiverAt(p,C,j,c,impact);
   }
-  strength=max(smoothstep(.10,.55,c.z),.9*impact);
+  strength=max(smoothstep(.10,.55,c.z),.9*impact)*pocket(vec2(x,-line.y+down));
   return p;
+}
+// Seconds since this column threw its lip, timed as in jetAnchor.
+float sinceThrow(float x,vec3 line){
+  float bank=crestBank(x,line.x), over=(phaseAt(x,bank,clock)-line.x)/omega;
+  float past=max(-7.,(.375-peelDrive(x,bank,clock-over,line.x))/peelGain);
+  return (phaseAt(x,bank-past,clock)-line.x)/omega;
 }
 float rollerLength(){ return 1.7*clamp(face,.6,3.4); }
 ${lumpShader}`;
@@ -1055,8 +1092,44 @@ vec3 frothColour(vec3 n,vec3 place,float open){
 #if __VERSION__ >= 300
   if(directSun>0.) lit*=1.-shadowAt(groundDepth,groundVP,place,.08/2600.,false);
 #endif
-  vec3 c=mix(vec3(.34,.47,.54),vec3(.68,.77,.82),.5+.5*n.y)*mix(.62,1.,open)*sceneTint[6];
-  return c+lit*sceneTint[5]*vec3(.47,.42,.35)*max(0.,(dot(n,sunDir)+.35)/1.35)*mix(.45,1.,open);
+  vec3 c=mix(vec3(.41,.47,.51),vec3(.665,.715,.75),.5+.5*n.y)*mix(.66,1.,open)*sceneTint[6];
+  return c+lit*sceneTint[5]*vec3(.44,.41,.365)*max(0.,(dot(n,sunDir)+.42)/1.42)*mix(.5,1.,open);
+}`;
+// Airborne water as short streaks along its projected flight, or soft mist.
+const airborneVertex=`
+uniform float pixelHeight;
+varying vec2 way,cut;
+varying float opacity,veil;
+varying vec3 place;
+void emit(vec3 p,vec3 speed,float size,float amount){
+  vec4 eye=viewMatrix*vec4(p,1.);
+  if(eye.z>-1. || amount<.01) return;
+  float px=.5*pixelHeight*projectionMatrix[1][1]*size/-eye.z;
+  vec3 v=mat3(viewMatrix)*speed;
+  vec2 s=vec2(1.,-1.)*(v.xy-eye.xy*v.z/eye.z);
+  way=s/(1.2+length(s))*(1.-veil);
+  opacity=amount*min(1.,px*.7)*smoothstep(1.,2.5,-eye.z);
+  place=p;
+  gl_PointSize=clamp(px,1.5,veil>.5 ? 160. : 64.);
+  gl_Position=projectionMatrix*eye;
+}`;
+const airborneFragment=`
+uniform sampler2D foamTile;
+uniform float directSun;
+varying vec2 way,cut;
+varying float opacity,veil;
+varying vec3 place;
+void main(){
+  vec2 p=2.*gl_PointCoord-1.;
+  float r=length(p), l=length(way);
+  if(r>1.) discard;
+  vec2 a=(way+vec2(1.e-4,0.))/(l+1.e-4);
+  vec2 q=vec2(dot(p,a),dot(p,vec2(-a.y,a.x))/mix(1.,.24,l));
+  vec3 f=texture2D(foamTile,cut+p*.07).rgb;
+  float streak=(1.-smoothstep(.10,1.,length(q)))*smoothstep(.34,.70,.55*f.b+.5*f.r);
+  float mist=(1.-r*r)*(1.-r*r)*(.25+1.1*f.b);
+  vec3 c=vec3(.70,.77,.82)*sceneTint[6]+directSun*sceneTint[5]*vec3(.33,.29,.24);
+  gl_FragColor=vec4(air(c,place,1.),min(1.,opacity*mix(streak,mist,veil)));
 }`;
 function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
   const defines=smooth ? {SMOOTH_EDGE:1} : {}, group=new T.Group();
@@ -1074,7 +1147,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
     vertexShader:waves+rollerShader+`
       varying vec3 place, normalAt;
       varying vec2 flow;
-      varying float body, heave, tall;
+      varying float body, heave, tall, fore;
       void main(){
         gl_Position=vec4(2.,2.,2.,1.);
         body=0.;
@@ -1094,7 +1167,12 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         float front=(down/reach+.55)/1.63;
         body=strength*smoothstep(0.,.42,front)*(1.-smoothstep(toe-.05,toe+.13,front));
         tall=min(1.7,H)*smoothstep(.18,.5,H);
-        float lift=tall*body*(.02+.62*smoothstep(.22,.78,heave));
+        fore=front;
+        // Low mounds, uneven surges at the crest, ribs along the fall line.
+        float surge=texture2D(foamTile,vec2(x*.11+line.x,.21*clock)).b;
+        float rib=texture2D(foamTile,flow*vec2(.42,.10)).b;
+        float lift=tall*body*(.05+.20*smoothstep(.15,.85,heave)+.07*smoothstep(.30,.85,rib)
+          +.16*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)));
         p+=lift*normalize(normalAt+vec3(0.,.5,.25));
         place=p;
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
@@ -1104,13 +1182,15 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       ${lumpShader}
       varying vec3 place, normalAt;
       varying vec2 flow;
-      varying float body, heave, tall;
+      varying float body, heave, tall, fore;
       void main(){
         float r=length(cameraPosition-place);
         vec3 a=texture2D(foamTile,flow*.47).rgb, b=texture2D(foamTile,flow*1.31+.4).rgb, d=texture2D(foamTile,flow.yx*3.7).rgb;
         float near=1.-smoothstep(12.,60.,r);
         // Let the thin margins tear into the lace beneath.
-        float alpha=smoothstep(.16,.40,body+min(1.,3.*body)*(.55*(a.r-.5)+.25*near*(b.r-.5)));
+        vec3 jet=texture2D(foamTile,flow*vec2(.62,.17)+.2).rgb;
+        float tattered=mix(1.25,.70,smoothstep(.12,.45,fore));
+        float alpha=smoothstep(.16,.40,body+min(1.,3.*body)*(tattered*(.5*a.r+.5*jet.r-.5)+.30*near*(b.b-.55)));
 #ifdef SMOOTH_EDGE
         if(alpha<.1) discard;
 #else
@@ -1127,23 +1207,28 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         // Single bubbles, close up only.
         float close=1.-smoothstep(5.,26.,r);
         const vec2 g=vec2(.013,0.);
-        vec2 grit=.030*close*vec2(texture2D(foamTile,(flow+g.xy).yx*3.7).g-d.g,texture2D(foamTile,(flow+g.yx).yx*3.7).g-d.g);
+        vec2 grit=.012*close*vec2(texture2D(foamTile,(flow+g.xy).yx*3.7).g-d.g,texture2D(foamTile,(flow+g.yx).yx*3.7).g-d.g);
         slope+=clamp(finer/f.x,-1.5,1.5)+clamp(grit/g.x,-.8,.8);
-        slope*=tall*(1.-smoothstep(90.,260.,r));
+        slope*=.45*tall*(1.-smoothstep(90.,260.,r));
         vec3 across=normalize(normalAt), along=vec3(0.,-across.z,across.y);
         vec3 n=normalize(across-slope.x*vec3(1.,0.,0.)-slope.y*along);
         float open=smoothstep(.30,.66,.62*heave+.26*a.b+.12*b.b);
-        // Water shows through the torn film between the lumps.
-        float torn=.6*(1.-smoothstep(.15,.65,.6*a.r+.4*b.r))*(.35+.65*near);
-        vec3 c=frothColour(n,place,open)*(.84+.22*mix(.5,d.g,near))*mix(vec3(1.),vec3(.74,.86,.90),torn);
+        // Dark water between the falls, not blue paint on them.
+        float gap=(1.-smoothstep(.10,.42,.45*jet.r+.35*a.r+.20*b.r))*(.60+.40*near)*(1.-.3*open);
+        vec3 c=frothColour(n,place,open)*(.92+.14*mix(.5,d.g,near));
+        // Packed drops: bright clots against the shade between them.
+        float clot=smoothstep(.44,.66,.45*b.b+.55*texture2D(foamTile,flow*vec2(2.7,1.5)+.6).b);
+        c*=mix(vec3(.58,.68,.73),vec3(1.07),mix(.75,clot,1.-smoothstep(40.,140.,r)));
+        c=mix(c,vec3(.08,.23,.24)*(.65*sceneTint[6]+.45*sceneTint[5]*directSun),.85*gap);
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
   })));
   let state=5;
   const random=()=>(state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296;
-  const seeds=new Float32Array(3*clumps);
-  for (let i=0;i<clumps;i++) {
-    const x=2*(i+.5)/clumps-1;
+  // Heavier drops that hide what is behind them.
+  const drops=clumps>>1, seeds=new Float32Array(3*drops);
+  for (let i=0;i<drops;i++) {
+    const x=2*(i+.5)/drops-1;
     seeds.set([x*(34+42*x*x),random(),random()],3*i);
   }
   const loose=new T.BufferGeometry();
@@ -1209,8 +1294,196 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
   })));
+  // Billows of spray and foam. Soft and overlapping, so the heap has no
+  // outline of its own. They erupt where the lip has just landed and roll
+  // lower as the bore ages.
+  const cloud=[];
+  const puffs=Math.round(clumps*2.2);
+  for (let i=0;i<puffs;i++) {
+    const u=2*(i+.5)/puffs-1;
+    cloud.push(u*(26+44*u*u),random(),random());
+  }
+  const billows=new T.BufferGeometry();
+  billows.setAttribute('position',new T.Float32BufferAttribute(cloud,3));
+  group.add(new T.Points(billows,new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,
+    vertexShader:waves+rollerShader+`
+      uniform float pixelHeight;
+      varying vec2 cut;
+      varying vec3 place;
+      varying float opacity, open, spin, thin;
+      void main(){
+        gl_Position=vec4(2.,2.,2.,1.);
+        gl_PointSize=1.; opacity=0.;
+        if(incidence.y<.38 || face<=.35) return;
+        float span=.9+.9*fract(position.y*37.), turn=clock/span+position.y, u=fract(turn);
+        vec3 h=fract(sin(vec3(127.1,269.5,419.2)*(floor(mod(turn,512.))*.137+position.z))*43758.5453);
+        float x=position.x+1.4*(h.x-.5);
+        vec3 line=crestLine(x,step(.5,fract(position.z*53.)));
+        // Tumble from behind the crest to the toe.
+        float down=(mix(-.22,.62,h.y)+.22*u)*rollerLength(), strength, H;
+        vec3 p=onRoller(x,line,down,strength,H);
+        if(strength<.1) return;
+        float tall=min(2.8,H), fresh=exp(-max(0.,sinceThrow(x,line)-.35)/1.5);
+        float heap=h.z*h.z*(.30+.75*fresh)*(1.-.75*smoothstep(.15,.7,h.y));
+        p.y+=tall*(.08+heap*(.55+1.8*u*(1.-u)));
+        p.x+=.5*(h.x-.5)*u;
+        p.xz+=.10*windVelocity*u*heap;
+        vec4 eye=viewMatrix*vec4(p,1.);
+        float size=tall*(.07+.17*h.x*h.x*h.x+.07*u+.11*heap);
+        float across=pixelHeight*projectionMatrix[1][1]*size/max(.2,-eye.z);
+        if(eye.z>-1.2 || across<1.) return;
+        opacity=strength*smoothstep(0.,.18,u)*(1.-smoothstep(.62,1.,u))*mix(.42,.80,smoothstep(.02,.26,heap))*(1.-.5*smoothstep(.45,1.1,heap));
+        thin=smoothstep(.10,.62,heap);
+        open=.38+.62*fract(h.x*7.3+h.z);
+        cut=h.xy*7.+vec2(0.,.06*turn);
+        spin=6.28*h.z+1.2*u;
+        place=p;
+        gl_PointSize=min(across,230.);
+        gl_Position=projectionMatrix*eye;
+      }`,
+    fragmentShader:atmosphere+staticShadow+frothLight+`
+      uniform sampler2D foamTile;
+      varying vec2 cut;
+      varying vec3 place;
+      varying float opacity, open, spin, thin;
+      void main(){
+        vec2 p=2.*gl_PointCoord-1.;
+        float r=length(p);
+        if(r>1.) discard;
+        vec2 q=mat2(cos(spin),sin(spin),-sin(spin),cos(spin))*p;
+        vec3 a=texture2D(foamTile,cut+q*.05).rgb, b=texture2D(foamTile,cut*1.7+q*.15).rgb;
+        // Dense in the middle, torn into drops toward the edge.
+        float body=1.-smoothstep(.05,.92,r+1.15*(.62-a.b)+.35*(.5-b.r));
+        float drops=smoothstep(.42,.80,.55*b.g+.5*b.r)*(1.-r*r);
+        float knots=smoothstep(.42,.62,.5*a.b+.5*b.b);
+        float alpha=opacity*mix(body*(.25+1.15*knots),drops*1.35,clamp(thin*.8+.4*r,0.,1.));
+        if(alpha<.01) discard;
+        vec3 n=normalize(vec3(p.x+.9*(a.b-.55),-p.y+.9*(b.b-.55),.9));
+        vec3 c=frothColour(n*mat3(viewMatrix),place,open)*(.94+.16*b.g)+.05;
+        gl_FragColor=vec4(air(c,place,1.),min(1.,alpha));
+      }`
+  })));
+  const airborne=(seeds,main)=>{
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(seeds,3));
+    group.add(new T.Points(g,new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,
+      vertexShader:waves+rollerShader+airborneVertex+main,fragmentShader:atmosphere+airborneFragment})));
+  };
+  // Bursts of 48 drops share a throw and line up into streaks. Four more
+  // points per burst are mist, marked by z >= 1.
+  const bursts=Math.round(clumps*.05), jets=[];
+  for (let b=0;b<bursts;b++) {
+    const u=2*(b+.5)/bursts-1, x=u*(30+40*u*u), s=random();
+    for (let i=0;i<52;i++) jets.push(x,s,i<48 ? (i+random())/48.01 : 1+random());
+  }
+  airborne(jets,`
+    void main(){
+      gl_Position=vec4(2.,2.,2.,1.);
+      gl_PointSize=1.; opacity=0.; veil=step(1.,position.z);
+      if(incidence.y<.38 || face<=.35) return;
+      float span=(.85+.6*fract(position.y*17.))*(1.+.9*veil);
+      float turn=clock/span+position.y, age=fract(turn)*span;
+      float gen=floor(mod(turn,512.));
+      vec3 h=fract(sin(vec3(127.1,269.5,419.2)*(gen*.137+position.y))*43758.5453);
+      vec3 g=fract(sin(vec3(91.7,173.3,311.9)*(position.z+position.y*7.+gen*.031))*24634.6345);
+      float x=position.x+3.*(h.x-.5)+.5*(g.y-.5);
+      vec3 line=crestLine(x,step(.5,fract(position.y*53.)));
+      float strength,H, toe=step(.70,h.y);
+      vec3 p=onRoller(x,line,(mix(-.10+.22*h.z,.58,toe)+.05*(g.x-.5))*rollerLength(),strength,H);
+      if(strength<.12) return;
+      float fresh=exp(-max(0.,sinceThrow(x,line)-.35)/1.3);
+      float tall=min(2.8,H), power=(.14+.86*h.z*h.z)*mix(1.,.38,toe)*(.62+.95*fresh);
+      cut=g.xy*7.;
+      p.y+=.10*tall*strength;
+      if(veil>.5){
+        float u=age/span;
+        p+=vec3((g.x-.5)*5.*tall+.35*windVelocity.x*age,tall*(.10+(.25+.55*power)*u),.35*windVelocity.y*age-.10*omega/k*age);
+        emit(p,vec3(0.),tall*(.9+1.1*u),.075*strength*smoothstep(0.,.2,u)*(1.-smoothstep(.4,1.,u)));
+        return;
+      }
+      // The strongest throws clear the crest by about .7 H.
+      float top=sqrt(19.62*tall*(.06+.64*power)), up=top*(.30+.70*g.x);
+      vec3 v=vec3(top*(.75*(h.x-.5)+.30*(g.y-.5)),up,top*(.40*(h.y-.45)+.25*(g.z-.5))-.10*omega/k);
+      v.xz+=.22*age*windVelocity;
+      float flight=age*4.905/max(.2,up);
+      if(flight>1.25) return;
+      p+=age*vec3(v.x,up-4.905*age,v.z);
+      v.y=up-9.81*age;
+      float size=(.025+.13*g.y*g.y*g.y*g.y)*min(1.3,tall)*(1.+.5*flight);
+      emit(p,v,size,.95*strength*smoothstep(0.,.06,age)*(1.-smoothstep(.75,1.25,flight)));
+    }`);
+  // The crest feathers just before and while it throws. Fine drops tear off
+  // the edge, hang and fall behind it as the wave runs on beneath them.
+  const fringe=[];
+  for (let i=0;i<Math.round(clumps*2.4);i++) {
+    const u=2*random()-1;
+    fringe.push(u*(24+36*u*u),random(),random());
+  }
+  airborne(fringe,`
+    void main(){
+      gl_Position=vec4(2.,2.,2.,1.);
+      gl_PointSize=1.; opacity=0.; veil=step(.88,position.z);
+      if(incidence.y<.38 || face<=.5) return;
+      float span=.55+.65*fract(position.y*17.), turn=clock/span+position.y, age=fract(turn)*span;
+      vec3 g=fract(sin(vec3(91.7,173.3,311.9)*(position.z*3.+position.y*7.+floor(mod(turn,512.))*.031))*24634.6345);
+      float x=position.x;
+      vec3 line=crestLine(x,step(.5,fract(position.y*53.)));
+      // Tufts: some stretches of the edge tear while others stay smooth.
+      float since=sinceThrow(x,line)-age, tuft=texture2D(foamTile,vec2(x*.055+line.x,.09*clock)).b;
+      float tearing=smoothstep(-6.,-.6,since)*(1.-smoothstep(1.1,2.6,since))*smoothstep(.34,.60,tuft);
+      if(tearing<.02) return;
+      float group=crestGroup(x,line.x), shift=outerShift(x,group), bank=bankAt(x)+shift;
+      float over=(phaseAt(x,bank,clock)-line.x)/omega;
+      float past=max(0.,(.375-peelDrive(x,bank,clock-over,line.x))/peelGain);
+      float live=sampleProfile(x,past,group,shift).y*(1.-smoothstep(16.,30.,past));
+      float strength,H;
+      vec3 p=onRoller(x,line,.02*rollerLength(),strength,H);
+      live*=tearing*mix(.4,1.,pitching)*smoothstep(.45,1.2,H);
+      if(live<.02) return;
+      float up=(.35+2.7*g.x*g.x*g.x)*sqrt(min(2.8,H)*.5);
+      vec3 v=vec3(.9*(g.y-.5),up,-(.10+.40*g.z)*omega/k);
+      v.xz+=.35*age*windVelocity;
+      p+=age*vec3(v.x,up-3.6*age,v.z);
+      cut=g.xy*7.;
+      float u=age/span, fade=smoothstep(0.,.08,u)*(1.-smoothstep(.5,1.,u));
+      if(veil>.5) emit(p,vec3(0.),(.30+.55*u)*min(2.2,H),.16*live*fade);
+      else emit(p,vec3(v.x,up-7.2*age,v.z),.022+.075*g.y*g.y*g.y,.95*live*fade);
+    }`);
+  // A planing board throws a fan off each rail. Reads the wakes only.
+  const fan=[];
+  for (let i=0;i<Math.min(4200,clumps);i++) fan.push(i%2,random(),random());
+  airborne(fan,`
+    void main(){
+      gl_Position=vec4(2.,2.,2.,1.);
+      gl_PointSize=1.; opacity=0.; veil=0.;
+      vec4 w=position.x<.5 ? wakes[0] : wakes[1], unused;
+      if(abs(w.w)<.02) return;
+      vec3 g=fract(sin(vec3(91.7,173.3,311.9)*(position.z+position.y*7.))*24634.6345);
+      cut=g.xy*7.;
+      if(w.w<0.){
+        // Crown of drops round the point where a surfer went in.
+        float age=max(0.,-w.w-.12*g.x), turn=6.2831853*position.y, up=1.4+2.6*g.y;
+        vec2 ring=vec2(sin(turn),cos(turn))*(.5+1.5*g.z);
+        vec3 p=surfaceAt(vec3(w.x,0.,w.y),unused);
+        p.xz=w.xy+ring*(.25+age);
+        p.y+=age*(up-4.905*age);
+        emit(p,vec3(ring.x,up-9.81*age,ring.y),.05+.13*g.x*g.x,.9*smoothstep(0.,.05,age)*(1.-smoothstep(.35,.88,age)));
+        return;
+      }
+      vec2 dir=vec2(sin(w.z),cos(w.z)), beam=vec2(dir.y,-dir.x);
+      float span=.42+.40*g.x, age=fract(clock/span+position.y)*span;
+      float side=position.z<.5 ? -1. : 1., speed=min(6.5,.85*omega/k);
+      // Left by the tail this long ago, on the water that is there now.
+      vec2 from=w.xy-dir*(.55+speed*age)+beam*side*.16;
+      vec3 p=surfaceAt(vec3(from.x,0.,from.y),unused);
+      float up=(1.1+2.9*g.y*g.y)*w.w, wide=(.5+2.1*g.z)*w.w;
+      vec3 v=vec3(beam.x*side*wide+dir.x*speed*.25,up,beam.y*side*wide+dir.y*speed*.25);
+      p+=age*vec3(v.x,up-4.905*age,v.z);
+      v.y=up-9.81*age;
+      emit(p,v,.03+.11*g.x*g.x*g.x,.85*w.w*smoothstep(0.,.04,age)*(1.-smoothstep(.55,1.,age/span)));
+    }`);
   for (const part of group.children) {
-    part.renderOrder=.6;
+    part.renderOrder=part.material.transparent ? 1 : .6;
     part.frustumCulled=false;
   }
   return group;
@@ -1221,7 +1494,9 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
 // Null where the browser cannot blend into such a buffer.
 function finish(T,renderer) {
   const gl=renderer.getContext();
-  if (!renderer.capabilities.isWebGL2 || !gl.getExtension('EXT_color_buffer_float')) return null;
+  if (!renderer.capabilities.isWebGL2) return null;
+  // iPhones offer the half float extension only.
+  if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) return null;
   const samples=Math.min(4,Math.max(0,...gl.getInternalformatParameter(gl.RENDERBUFFER,gl.RGBA16F,gl.SAMPLES)));
   if (samples<4) return null;
   const frame=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples});
@@ -1251,7 +1526,14 @@ function finish(T,renderer) {
       gl_FragColor=vec4(c+(hash(gl_FragCoord.xy)-.5)/255.,1.);
     }`);
   const size=new T.Vector2();
+  // Some drivers list the format and then refuse the buffer.
+  renderer.setRenderTarget(frame);
+  const usable=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+  renderer.setRenderTarget(null);
+  const dispose=()=>{ frame.dispose(); glare.dispose(); quad.geometry.dispose(); bright.dispose(); develop.dispose(); };
+  if (!usable) { dispose(); return null; }
   return {
+    dispose,
     begin() {
       renderer.getDrawingBufferSize(size);
       if (frame.width!==size.x || frame.height!==size.y) {
@@ -1294,12 +1576,20 @@ function seaTiles(T,fine) {
     return map;
   }
   const byte=v=>Math.max(0,Math.min(255,Math.round(v)));
-  const n=256, sx=new Float32Array(n*n), sy=new Float32Array(n*n), wave=new Float32Array(n);
-  for (let i=0;i<n;i++) wave[i]=Math.cos(2*Math.PI*i/n);
+  const n=fine ? 512 : 256, sx=new Float32Array(n*n), sy=new Float32Array(n*n), wave=new Float32Array(n);
+  // Slope of exp(1.5 sin), a wave with a narrow crest over a wide trough.
+  let power=0;
+  for (let i=0;i<n;i++) {
+    const turn=2*Math.PI*i/n;
+    wave[i]=Math.cos(turn)*Math.exp(1.5*Math.sin(turn));
+    power+=wave[i]**2/n;
+  }
+  for (let i=0;i<n;i++) wave[i]*=Math.SQRT1_2/Math.sqrt(power);
   const trains=64;
   for (let i=0;i<trains;i++) {
-    // Equal slope energy per octave, from two to 44 waves across the tile.
-    const cycles=2*22**((i+random())/trains), turn=(random()+random()+random()-1.5)*1.25;
+    // Equal slope energy per octave, from two waves across the tile to one
+    // in every six texels.
+    const cycles=2*(n/12)**((i+random())/trains), turn=(random()+random()+random()-1.5)*1.25;
     const u=Math.round(cycles*Math.sin(turn)), v=Math.round(cycles*Math.cos(turn)) || 1;
     const length=Math.hypot(u,v), shift=Math.floor(random()*n);
     for (let y=0,j=0;y<n;y++) for (let x=0;x<n;x++,j++) {
@@ -1567,11 +1857,13 @@ vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
   float depth=front-along;
   vec3 sheen=mix(vec3(.20,.39,.405),vec3(.67,.77,.82),pow(1.-clamp(eyeY,0.,1.),3.));
   float film=smoothstep(-.48,.44,depth);
-  vec3 wash=mix(base,sheen+.1*detail.b,film*(.95-.48*smoothstep(0.,8.,along)));
+  vec3 wash=mix(base,sheen+.1*detail.b,film*(.66-.34*smoothstep(0.,8.,along)));
   float recede=smoothstep(.28,.55,cycle)*(1.-smoothstep(.94,1.,cycle));
   float stripe=1.-smoothstep(.03,.64-.33*recede+.29*(1.-smoothstep(.12,.35,eyeY)),abs(depth));
-  float streak=smoothstep(.045,.37,run.b+.65*fizz.r+.34*detail.r);
-  float lace=smoothstep(-.21,.26,fizz.b+.48*run.g);
+  // The same bubble lace as further out, drawn down the slope by the water.
+  vec3 cells=texture2D(foamTile,drift*vec2(.23,.12)).rgb, froth=texture2D(foamTile,drift.yx*.61+.4).rgb;
+  float streak=smoothstep(.55,.88,.72*cells.r+.28*froth.r+.45*run.b);
+  float lace=smoothstep(.30,.72,.6*froth.g+.4*cells.b);
   wash+=film*((.085+.095*recede)*run.r+.13*fizz.g);
   float strands=streak*(.32+.47*recede)*film*(.39+.61*lace);
   float residue=(1.-smoothstep(.0,2.6,abs(depth+.32)))*recede*(1.-film);
@@ -1599,6 +1891,16 @@ vec4 foamAt(vec2 p,float c,float pixel){
 
 const water = atmosphere + light + staticShadow + foamShader + `
 uniform sampler2D slopeTile;
+vec3 windLayer(vec2 p,float energy);
+// The same layer without its repeat: patches some 30 m across start from
+// different places in the tile and blend into each other.
+vec3 openWater(vec2 p,float energy,float patch8){
+  float i=floor(patch8), f=smoothstep(.15,.85,patch8-i);
+  vec3 a=windLayer(p+vec2(.37,.71)*i,energy), b=windLayer(p+vec2(.37,.71)*(i+1.),energy);
+  // Mixing two independent fields loses variance. Restore it.
+  float keep=inversesqrt(f*f+(1.-f)*(1.-f));
+  return vec3(mix(a.xy,b.xy,f)*keep,mix(a.z,b.z,f));
+}
 // Mean slope of one layer and the variance lost to its mips.
 vec3 windLayer(vec2 p,float energy){
   vec3 s=texture2D(slopeTile,p).rgb;
@@ -1678,6 +1980,9 @@ void main(){
   float breeze=length(windVelocity);
   vec2 along=breeze>.1 ? windVelocity/breeze : vec2(0.,1.);
   vec2 downwind=mat2(along.y,along.x,-along.x,along.y)*p;
+  // Wander off the grid of the tile, or its repeat shows toward the horizon.
+  downwind+=vec2(3.7*sin(.021*p.y+1.3*sin(.013*p.x))+1.6*sin(.047*p.y-.031*p.x),
+                 3.3*sin(.019*p.x+1.1*sin(.017*p.y+2.))+1.5*sin(.053*p.x+.029*p.y));
   float unresolved=smoothstep(60.,420.,r);
   // Beyond the break, look down through the crests. Reduce the
   // height tint and resolve the sun-facing slopes of the wind sea.
@@ -1685,12 +1990,16 @@ void main(){
 #ifndef JET
   offshore=directSun*smoothstep(65.,130.,-rest.y)*smoothstep(.19,.57,v.y);
 #endif
-  // Four layers of the baked wind sea: 13, 5.1, 1.9 and .7 m across.
-  // Each travels at the deep water speed of its dominant wavelength.
-  vec3 sea=windLayer((downwind-vec2(0.,1.62*clock))/13.,.30);
-  sea+=windLayer((mat2(.92,-.39,.39,.92)*downwind-vec2(0.,1.01*clock))/5.1,.30);
+  // Five layers of the baked wind sea, 41 to .7 m across. Each travels at
+  // the deep water speed of its dominant wavelength.
+  float zone=8.*noiseAt(p*.031)+5.*noiseAt(p.yx*.083+7.);
+  vec3 sea=openWater((mat2(.90,.44,-.44,.90)*downwind-vec2(0.,2.83*clock))/41.,.17,zone);
+  sea+=openWater((downwind-vec2(0.,1.62*clock))/13.,.19,zone+.33);
+  sea+=openWater((mat2(.80,-.60,.60,.80)*downwind-vec2(0.,1.01*clock))/5.1,.23,zone+.67);
+  // Gusts leave smoother and rougher patches.
+  sea.xy*=.72+.56*noiseAt(p*.047+clock*.02);
   sea+=windLayer((mat2(.88,.47,-.47,.88)*downwind-vec2(0.,.62*clock))/1.9,.24);
-  sea+=windLayer((mat2(.97,-.24,.24,.97)*downwind-vec2(0.,.37*clock))/.7,.16);
+  sea+=windLayer((mat2(.97,-.24,.24,.97)*downwind-vec2(0.,.37*clock))/.7,.17);
   vec2 fine=.35*sea.xy;
   float pixelSpan=2.*r*r/(pixelHeight*projectionMatrix[1][1]*max(1.,cameraPosition.y));
   // Measure the unwrapped phase across a pixel. Both wavelength over
@@ -1717,10 +2026,20 @@ void main(){
   float amp=${chopAmplitude};
   float speed=clamp(breeze,1.,14.);
   vec2 total=mix(vec2(.0015),vec2(.003+.00192*speed,.00316*speed),min(1.,breeze));
+  // Wind sea from outside the bay keeps a calm hour from turning to glass.
+  total=max(total,vec2(.010,.015));
   vec2 residualSlope=max(vec2(0.),total-vec2(.611,1.994)*amp*amp);
   // The layers share unit variance over both axes.
   vec2 facets=sea.xy*sqrt(2.*residualSlope);
   vec2 perturb=vec2(along.y,-along.x)*facets.x+along*facets.y;
+#ifndef JET
+  // Water climbing the wall stretches its ripples into ribs. rest is fixed
+  // to the water column, so the wave passes through a standing pattern.
+  float drawn=smoothstep(.24,.62,abs(swellNormal.z))*(1.-smoothstep(20.,62.,r))
+    *smoothstep(.3,1.2,face*crest.w);
+  vec3 ribs=windLayer(vec2(rest.z*.09,rest.x*.31+.13*rest.z+.35*sin(.4*rest.x)),1.);
+  perturb.x+=.075*drawn*ribs.y;
+#endif
   float contactShade=0.;
 #ifdef BOARD_CONTACT
   // The same undisturbed water coordinates as a waiting board.
@@ -1742,10 +2061,18 @@ void main(){
   }
 #endif
   n = normalize(n+vec3(perturb.x,0.,perturb.y));
+  // Ripples hide their far sides. Ease a facet that turns away back toward
+  // the eye, without a kink, or whole patches end up at one flat Fresnel value.
+  float seen=dot(n,v), kept=.5*(seen+.09+sqrt((seen-.09)*(seen-.09)+.02));
+  n=normalize(n+v*(kept-seen));
   vec3 ray = reflect(-v,n);
+  // A ray that dips meets another facet and leaves upward, a little weaker.
+  float dip=ray.y;
+  // Its new direction stays low, so it brings back light from near the horizon.
+  if(dip<0.) ray.y=.11*(1.-exp(5.*dip));
   // Use Cox-Munk mean square slope as a roughness proxy in a Smith
   // visibility term. Fade in as unresolved facets replace short waves.
-  float slopeVariance=.003+.00512*breeze;
+  float slopeVariance=.003+.00512*max(breeze,2.7);
   float lost=clamp(sea.z,0.,1.);
   float variance=slopeVariance*max(unresolved,lost);
   float facing=max(.001,v.y+.3*max(0.,dot(n,v)-v.y));
@@ -1754,13 +2081,17 @@ void main(){
   // (Bruneton et al. 2010, eq. 26). Smith masking belongs on direct
   // glints only; applying it again would black out the grazing sky.
   float sigma=sqrt(.5*variance);
+  // A facet turned to the eye shows deeper, darker water, one turned away
+  // lets more scattered light out.
+  float tiltAway=dot(perturb,v.xz/max(1.e-3,length(v.xz)))*(1.-unresolved);
   float fresnel=.021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.*exp(-2.69*sigma))
     /(1.+22.7*sigma*sqrt(sigma));
+  fresnel=mix(fresnel,max(fresnel,.50),smoothstep(45.,320.,r)*(1.-smoothstep(.04,.22,v.y)));
   float glow = smoothstep(-.14,.62,world.y/max(.1,face))*smoothstep(.05,.5,face);
   glow = mix(.24,glow,resolved*(1.-.46*offshore));
   // Clear green Atlantic water: dark from above, brighter where the light
   // crosses a thin crest or a cloud of bubbles.
-  vec3 body = mix(vec3(.012,.092,.118),vec3(.055,.335,.325),.10+.46*glow+.30*crest.z);
+  vec3 body = mix(vec3(.016,.100,.108),vec3(.060,.335,.315),.10+.46*glow+.30*crest.z);
   // Keep occlusion independent of solar intensity, including partial sunlight.
   float shade=0.;
 #if __VERSION__ >= 300
@@ -1806,6 +2137,7 @@ void main(){
 #endif
   float transmission=exp(-.44*path);
   body=mix(body,bottomLight,transmission*.76);
+  body *= clamp(1.-1.25*tiltAway,.6,1.6);
   body *= mix(.74 + .3*n.y + .35*n.z,
               1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore);
   // Approximate the face as a wedge below the unbroken crest. At
@@ -1814,9 +2146,9 @@ void main(){
   float H=face*crest.w;
   float wall=wallSlope*(1.-unresolved)*smoothstep(.12,.55,H);
   float backlight=directSun*(1.-shade)*smoothstep(.03,.9,-dot(v,sunDir));
-  float through=exp(-2.32*max(0.,.586*H-world.y));
-  vec3 rimLight=vec3(.006,.095,.095)+mix(vec3(1.),sceneTint[5],.5)*vec3(.05,.44,.34)*backlight*(1.+.46*fine.g);
-  body=mix(body,body*vec3(.29,.43,.57)+rimLight*through,wall);
+  float through=exp(-1.5*max(0.,.586*H-world.y));
+  vec3 rimLight=vec3(.028,.165,.152)+mix(vec3(1.),sceneTint[5],.5)*vec3(.045,.185,.145)*backlight*(1.+.46*fine.g);
+  body=mix(body,body*vec3(.44,.62,.60)+rimLight*through,wall);
   // Downward reflections meet water again, not the bright sky.
   // The two fine normal bands have texels about 6 and 15 cm wide.
   // Approximate isotropic slopes. Each axis has half the variance,
@@ -1824,12 +2156,17 @@ void main(){
   // At most half the slope energy is assigned to these two bands.
   float missing=max(lost,.5*smoothstep(.03,.30,pixelSpan));
   float spreadY=min(.19,sqrt(2.*slopeVariance*missing));
-  float above=smoothstep(-.07-.07*unresolved-spreadY,.05+.07*unresolved+spreadY,ray.y);
+  float above=smoothstep(-.24-.07*unresolved-spreadY,.17+.07*unresolved+spreadY,dip);
+  // Only the first bounce can carry the sun.
+  float visibility=above;
+  // Light that needed a second bounce arrives weaker close by. Far away the
+  // pixel averages many facets and nothing changes.
+  fresnel*=mix(mix(.45,1.,smoothstep(22.,95.,r)),1.,above);
+  above=mix(mix(.52,.90,smoothstep(15.,140.,r)),1.,above);
   // Rough water shows its nearer slopes, which mirror a higher sky.
   // With a low sun they mirror the bright band above the horizon.
-  vec3 lifted=normalize(ray+vec3(0.,mix(1.7,.75,sceneTint[7].y)*sqrt(variance)*(1.-abs(v.y)),0.));
+  vec3 lifted=normalize(ray+vec3(0.,mix(1.25,.45,max(sceneTint[7].y,smoothstep(40.,160.,r)))*sqrt(variance)*(1.-abs(v.y)),0.));
   vec3 bounce=mix(body,sky(lifted,0.),above);
-  float visibility=above;
   if (shoreWeight>0.) {
     // Start from a far shore, probing a mapped stack first when
     // it overlaps this ray. The mirror depth gives the range to refine.
@@ -1860,9 +2197,9 @@ void main(){
     ndc=mix(ndc,corrected,trust);
 #endif
     float gain=shoreWeight*smoothstep(1.,30.,projected.w)*(1.-smoothstep(.86,.995,max(abs(ndc.x),abs(ndc.y))));
-    gain*=smoothstep(-.04,.04,ray.y);
     // Filter the colour and coverage together, including the sky boundary.
-    vec4 shore=texture2D(shoreView,ndc*.5+.5,-.5+wind+2.*lost);
+    vec4 shore=texture2D(shoreView,ndc*.5+.5,1.1+wind+2.*lost);
+    gain*=.72;
     float clear=1.-gain*shore.a;
     visibility*=clear;
     bounce=bounce*clear+gain*shore.rgb;
@@ -1888,9 +2225,12 @@ void main(){
   vec3 fillLight=sceneTint[6], sunLight=sceneTint[5];
   vec3 c = mix(body*fillLight*(1.-.51*diffuseShade*sunFacing),bounce,fresnel);
 #ifndef JET
-  c=mix(c,vec3(.022,.17,.175)*fillLight,.5*(1.-smoothstep(-.1,.45,swellNormal.y)));
+  c=mix(c,vec3(.022,.17,.165)*fillLight,.15*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #else
-  c=mix(c,vec3(.02,.15,.165)*fillLight+vec3(.05,.34,.27)*backlight*sunLight,underside*.62);
+  // The sheet thins toward its edge and lets the sky and sun through.
+  float thin=smoothstep(.15,.95,jetU);
+  vec3 sheet=mix(vec3(.02,.13,.125),vec3(.07,.26,.235)*mix(fillLight,sunLight,.6*backlight),thin*(.45+.55*backlight));
+  c=mix(c,sheet,max(underside*.62,.50*thin));
 #endif
   // The normal reflecting the sun into the eye bisects the two directions.
   // Evaluate unresolved Cox-Munk slopes there. The glitter path narrows
@@ -1901,7 +2241,7 @@ void main(){
   float rough=.001+slopeVariance*(missing+.5*unresolved);
   float glint=exp(-dot(tilt,tilt)/rough);
   float spread = 1.+wind*2.+3.*smoothstep(50.,260.,r);
-  c += vec3(1.,.89,.7)*sunLight*glint*(1.65/spread)*masking*visibility*directSun*(1.-shade);
+  c += vec3(1.,.89,.7)*sunLight*glint*(1.65/spread)*masking*visibility*directSun*(1.-shade)*(1.-.75*wallSlope);
   float elapsed=mod(crest.x,6.2831853)/omega;
   float cycle=6.2831853/omega;
   float duration=${rollerDuration};
@@ -1945,7 +2285,8 @@ void main(){
   amount=clamp(amount,0.,1.);
   vec4 lace=foamAt(film,amount,pixel);
   // A passing crest draws old bubbles out into strands up its face.
-  lace=mix(lace,foamAt(film*vec2(1.5,.42),amount,pixel),wallSlope*(1.-roller));
+  // A passing crest draws old bubbles out into torn strands up its face.
+  lace=mix(lace,foamAt(vec2(film.x*1.35+.35*film.y,film.y*.55),amount,pixel),wallSlope*(1.-roller));
   float cover=lace.x, foam=.25+.5*lace.w;
   c *= 1.-.36*shoal;
   // Submerged bubbles brighten the water between the strands.
@@ -3133,6 +3474,8 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         rough=mix(rough,.68*canopy+.33*chips.b,plants);
         rough=mix(rough*(1.-.6*scrub),.8*bed3.x,barren)+.55*canopyRelief*scrub*(1.-.7*barren);
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
+        vec3 span=fwidth(bed);
+        grad*=1.+barren*(.7-1.45*smoothstep(.12,.55,max(span.x,max(span.y,span.z))));
         vec3 sandGrad=dFdx(sandRelief)*cross(dy,flatN)+dFdy(sandRelief)*cross(flatN,dx);
         #ifdef LOCAL_ROADS
           // In these dry patches the survey resolves pavements and lawns.
@@ -3166,7 +3509,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         rock*=1.+cliff*(.32*(chips.b-.5)+.16*(grit.g-.5)-.17*crack);
         // Fresh faces, joints and stains on whatever is steep or bare stone.
         float bare=max(cliff,.8*stone);
-        rock=mix(rock,rockAlbedo*(.66+.56*smoothstep(.22,.66,bed3.y))*(.86+.30*grit.g)*(1.-.42*wet),bare);
+        rock=mix(rock,rockAlbedo*(.34+.66*smoothstep(.20,.62,bed3.y))*(.86+.30*grit.g)*(1.-.42*wet),bare);
         // A narrow damp edge follows the same swash envelope as the moving film.
         float mark=point.y-foreshore*swashReach(foreshore)+.28*(macro.r-.5)+.13*(ledge.b-.5)+.046*(chips.g-.5);
         float damp=mix(wet,1.-smoothstep(-.11,.11,mark),.46);
@@ -3462,9 +3805,206 @@ function shoulders(sample,third) {
   return {right};
 }
 
+// Mesh a distance field given in millimetres. One vertex per crossed cell,
+// moved onto the surface, with its normal from the field itself. The red,
+// green and blue of paint(x,y,z,open) multiply the colour of each surfer.
+// open is 1 on exposed skin and falls to 0 in a fold.
+function carve(T,field,box,cell,paint) {
+  const n=[0,1,2].map(a=>Math.ceil((box[a+3]-box[a])/cell)+1), row=n[0], page=n[0]*n[1];
+  const values=new Float32Array(page*n[2]), ids=new Int32Array(values.length).fill(-1);
+  // Test blocks of 4 x 4 x 4 samples first. Most lie wholly in or out.
+  const block=4, margin=1.5*Math.sqrt(3)*1.5*cell;
+  for (let k=0;k<n[2];k+=block) for (let j=0;j<n[1];j+=block) for (let h=0;h<n[0];h+=block) {
+    const middle=field(box[0]+(h+1.5)*cell,box[1]+(j+1.5)*cell,box[2]+(k+1.5)*cell), clear=Math.abs(middle)>margin;
+    for (let c=k;c<Math.min(k+block,n[2]);c++) for (let b=j;b<Math.min(j+block,n[1]);b++) for (let a=h;a<Math.min(h+block,n[0]);a++)
+      values[a+b*row+c*page]=clear ? middle : field(box[0]+a*cell,box[1]+b*cell,box[2]+c*cell);
+  }
+  const corners=[0,1,row,row+1,page,page+1,page+row,page+row+1];
+  const xyz=[], normals=[], rgb=[], faces=[];
+  for (let k=0;k<n[2]-1;k++) for (let j=0;j<n[1]-1;j++) for (let h=0;h<n[0]-1;h++) {
+    const at=h+j*row+k*page;
+    let inside=0;
+    for (const c of corners) if (values[at+c]<0) inside++;
+    if (!inside || inside===8) continue;
+    // Mean of the crossings on the twelve edges of the cell.
+    const q=[0,0,0];
+    let crossed=0;
+    for (let c=0;c<8;c++) for (let a=0;a<3;a++) {
+      if (c>>a&1) continue;
+      const u=values[at+corners[c]], v=values[at+corners[c|1<<a]];
+      if (u<0===v<0) continue;
+      for (let b=0;b<3;b++) q[b]+=(c>>b&1)+(a===b ? u/(u-v) : 0);
+      crossed++;
+    }
+    let [x,y,z]=[h,j,k].map((g,a)=>box[a]+(g+q[a]/crossed)*cell);
+    let nx,ny,nz;
+    for (let pass=0;pass<2;pass++) {
+      const d=field(x,y,z), e=1.2;
+      nx=field(x+e,y,z)-field(x-e,y,z); ny=field(x,y+e,z)-field(x,y-e,z); nz=field(x,y,z+e)-field(x,y,z-e);
+      const length=Math.hypot(nx,ny,nz) || 1;
+      nx/=length; ny/=length; nz/=length;
+      if (!pass) { const step=Math.max(-cell,Math.min(cell,d)); x-=step*nx; y-=step*ny; z-=step*nz; }
+    }
+    ids[at]=xyz.length/3;
+    const open=Math.max(0,Math.min(1,.5*field(x+6*nx,y+6*ny,z+6*nz)/6+.5*field(x+15*nx,y+15*ny,z+15*nz)/15));
+    xyz.push(.001*x,.001*y,.001*z);
+    normals.push(nx,ny,nz);
+    rgb.push(...paint(x,y,z,open));
+  }
+  // Join the four cells round every crossed grid edge.
+  const steps=[1,row,page];
+  for (let k=1;k<n[2]-1;k++) for (let j=1;j<n[1]-1;j++) for (let h=1;h<n[0]-1;h++) {
+    const at=h+j*row+k*page;
+    for (let a=0;a<3;a++) {
+      const from=values[at]<0;
+      if (from===values[at+steps[a]]<0) continue;
+      const u=steps[(a+1)%3], v=steps[(a+2)%3];
+      const [p,q,r,s]=[ids[at-u-v],ids[at-v],ids[at],ids[at-u]];
+      if (from) faces.push(p,q,r,p,r,s);
+      else faces.push(p,r,q,p,s,r);
+    }
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+  g.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+  g.setIndex(faces);
+  return g;
+}
+const softMin=(a,b,k)=>{ const h=Math.max(0,k-Math.abs(a-b)); return Math.min(a,b)-.25*h*h/k; };
+const ellipsoid=(x,y,z,a,b,c)=>{
+  const u=Math.hypot(x/a,y/b,z/c), v=Math.hypot(x/(a*a),y/(b*b),z/(c*c));
+  return v>0 ? u*(u-1)/v : -Math.min(a,b,c);
+};
+// A rounded cone from a to b.
+const digit=(x,y,z,ax,ay,az,bx,by,bz,ra,rb)=>{
+  const ux=bx-ax,uy=by-ay,uz=bz-az, px=x-ax,py=y-ay,pz=z-az;
+  const t=Math.max(0,Math.min(1,(px*ux+py*uy+pz*uz)/(ux*ux+uy*uy+uz*uz)));
+  return Math.hypot(px-t*ux,py-t*uy,pz-t*uz)-ra-t*(rb-ra);
+};
+// Adult proportions after the NIOSH head and face survey: 238 mm from chin
+// to crown, pupils 64 mm apart, 70 mm from chin to nose. The origin sits
+// between the ears. +z looks ahead.
+function headField(x,y,z) {
+  const ax=Math.abs(x);
+  let d=ellipsoid(x,y-42,z+14,73,80,96);
+  d=softMin(d,ellipsoid(x,y+22,z-18,61,80,61),26);
+  // Jaw, chin and the corner below the ear.
+  d=softMin(d,digit(ax,y,z,56,-46,4,19,-96,54,14,14),26);
+  d=softMin(d,ellipsoid(x,y+96,z-59,23,15,17),18);
+  // Cheekbones and brow.
+  d=softMin(d,ellipsoid(ax-43,y+18,z-53,23,16,19),26);
+  d=softMin(d,digit(ax,y,z,6,19,79,47,20,60,8,8),17);
+  // Eye sockets, then the lidded eyes.
+  d=-softMin(-d,ellipsoid(ax-32,y-3,z-91,17,10,16),13);
+  d=softMin(d,ellipsoid(ax-32,y-2,z-67,15.5,12,13),4);
+  // Nose: bridge, tip, wings.
+  d=softMin(d,digit(x,y,z,0,12,79,0,-26,94,6.5,8),13);
+  d=softMin(d,ellipsoid(x,y+30,z-95,9,8,8),8);
+  d=softMin(d,ellipsoid(ax-10,y+34,z-84,7,6.5,9),8);
+  d=-softMin(-d,ellipsoid(ax-6,y+40.5,z-88,3.2,3.4,5),3);
+  // Lips either side of a crease, and the hollow above the chin.
+  d=softMin(d,digit(ax,y,z,0,-59.5,74,23,-63,61,6,3.4),9);
+  d=softMin(d,digit(ax,y,z,0,-69.5,72,20,-67,62,7,4),9);
+  d=-softMin(-d,digit(ax,y,z,0,-64.6,83,26,-64.6,68,2.2,1.2),3);
+  d=-softMin(-d,ellipsoid(x,y+81,z-84,20,5,8),9);
+  // Ears lean back and away from the skull.
+  const ex=ax-74-.25*(-z-8), ey=y+6, ez=z+10+.2*(y+6);
+  let ear=ellipsoid(ex,ey,ez,7,31,18);
+  ear=-softMin(-ear,ellipsoid(ex-7,ey-3,ez-2,6,19,10),4);
+  d=softMin(d,ear,5);
+  // Neck, down into the collar.
+  return softMin(d,digit(x,y,z,0,-60,-18,0,-150,-34,52,56),20);
+}
+// Wet hair over the skull, from a line across the forehead, behind the
+// temples and down to the nape. Locks follow the head and part unevenly.
+function hairField(x,y,z) {
+  const turn=Math.atan2(x,z+20), lift=y*.02;
+  const locks=3.1*Math.sin(turn*15+2.3*Math.sin(lift*3.1+turn*2))+2.2*Math.sin(turn*27-lift*5)+1.7*Math.sin(.13*y+.09*x+turn*6);
+  const shell=ellipsoid(x,y-45,z+15,78,86,104)-3-locks*Math.min(1,Math.max(.35,(y+70)/110));
+  const front=.707*(z-y+4+8*Math.sin(.09*x+.8)+5*Math.sin(.23*x)+3*Math.sin(.51*x+1)), nape=-y-58+3*Math.sin(.2*x);
+  return Math.max(shell,front,nape);
+}
+function headShape(T,cell) {
+  const field=(x,y,z)=>Math.min(headField(x,y,z),hairField(x,y,z));
+  return carve(T,field,[-106,-138,-146,106,160,126],cell,(x,y,z,open)=>{
+    const shade=.42+.58*open;
+    if (hairField(x,y,z)<headField(x,y,z)) return [.13*shade,.115*shade,.10*shade];
+    // Blood shows in the lips, ears, nose and cheeks.
+    const lip=Math.max(0,1-Math.hypot(x/23,(y+65)/9))*(z>56 ? 1 : 0);
+    const flush=.5*Math.max(0,1-Math.hypot((Math.abs(x)-40)/26,(y+24)/22))+(Math.abs(x)>72 ? .7 : 0)+.6*Math.max(0,1-Math.hypot(x/15,(y+32)/13));
+    const red=Math.min(1,1.3*lip+.45*flush);
+    return [shade,shade*(1-.27*red),shade*(1-.24*red)];
+  });
+}
+// A relaxed open hand. Fingers along +y, palm toward +z, thumb on +x.
+const fingerBones=(()=>{
+  const chains=[];
+  for (const [x,y,splay,radius,curl,...bones] of [[27,49,.10,9.3,.16,41,25,21],[9,54,.02,9.6,.20,46,29,21],
+                                                  [-9,50,-.05,9.2,.26,42,27,21],[-26,40,-.16,8,.32,32,20,19]]) {
+    let at=[x,y,-2], bend=curl;
+    bones.forEach((length,i)=>{
+      const to=[at[0]+length*Math.sin(splay)*Math.cos(bend),at[1]+length*Math.cos(bend),at[2]+length*Math.sin(bend)];
+      chains.push([...at,...to,radius-1.1*i,radius-1.1*(i+1)]);
+      at=to;
+      bend+=curl+.12;
+    });
+  }
+  return chains;
+})();
+function handField(x,y,z) {
+  // The four long bones of the palm, the heel and the ball of the thumb.
+  let d=ellipsoid(x,y+34,z-1,30,30,15);
+  for (const [a,b,h] of [[13,27,49],[5,9,54],[-5,-9,50],[-13,-26,40]])
+    d=softMin(d,digit(x,y,z,a,-42,0,b,h,-2,14,10.5),11);
+  d=softMin(d,ellipsoid(x-22,y+18,z-9,16,27,13),12);
+  d=softMin(d,digit(x,y,z,0,-40,-1,0,-85,-2,23,25),16);
+  let fingers=1e3;
+  for (const f of fingerBones) fingers=Math.min(fingers,digit(x,y,z,...f));
+  d=softMin(d,fingers,5);
+  const thumb=Math.min(digit(x,y,z,28,-22,8,50,14,16,13,10.5),digit(x,y,z,50,14,16,57,44,21,10.5,8.5));
+  return softMin(d,thumb,9);
+}
+function handShape(T,cell) {
+  return carve(T,handField,[-52,-84,-34,82,170,92],cell,(x,y,z,open)=>{
+    const shade=.45+.55*open, palm=z>6 ? .4 : 0;
+    // Redder knuckles and fingertips, paler palms.
+    const red=.5*Math.max(0,1-Math.abs(y-52)/14)+(y>112 ? .5 : 0);
+    return [shade*(1+.05*palm),shade*(1-.10*red+.06*palm),shade*(1-.09*red+.08*palm)];
+  });
+}
+// A bare left or right foot flat on the deck: ankle over the origin, toes
+// along +z, big toe on +x, sole at y = -41.
+function footField(x,y,z) {
+  let d=digit(x,y,z,0,70,-2,0,4,-6,37,35);
+  d=softMin(d,ellipsoid(x,y+14,z+34,29,27,30),18);
+  d=softMin(d,digit(x,y,z,1,-4,8,8,-24,98,30,17),18);
+  d=softMin(d,digit(x,y,z,-10,-18,0,-20,-29,92,22,14),14);
+  d=softMin(d,ellipsoid(x-22,y+27,z-112,20,14,24),12);
+  d=softMin(d,ellipsoid(x+14,y+29,z-103,24,12,24),12);
+  // Ankle bones and the tendon to the heel.
+  d=softMin(d,ellipsoid(Math.abs(x)-31,y-6,z+6,8,12,11),9);
+  d=softMin(d,digit(x,y,z,0,60,-34,0,-8,-50,11,14),14);
+  let toes=digit(x,y,z,29,-28,122,27,-31,160,12.5,11);
+  for (const [a,b,h,r] of [[11,9,161,8.6],[-4,-7,153,8.1],[-18,-22,142,7.6],[-31,-35,128,7.2]])
+    toes=Math.min(toes,digit(x,y,z,a,-28,112,b,-32,h,r+.8,r));
+  d=softMin(d,toes,4);
+  // Hollow under the arch, flat where it bears weight.
+  d=-softMin(-d,ellipsoid(x-30,y+44,z-42,20,13,36),10);
+  return -softMin(-d,y+41,3);
+}
+function footShape(T,cell) {
+  return carve(T,footField,[-56,-48,-74,56,62,184],cell,(x,y,z,open)=>{
+    const shade=.45+.55*open, red=(z>126 ? .5 : 0)+(z<-44 ? .4 : 0);
+    // Nails catch the light on top of each toe.
+    const nail=z>146-.42*Math.abs(x-27) && y>-24 && open>.7 ? 1.12 : 1;
+    return [shade*nail,shade*nail*(1-.12*red),shade*nail*(1-.10*red)];
+  });
+}
+
 // Illustrative surfers for scale. The board samples the same surface
 // as the water mesh, including the shoreward displacement of steep crests.
-function makeRider(T,scene,sea,camera,contact) {
+function makeRider(T,scene,sea,camera,contact,volume) {
   // One metre per cell, centred on the camera. The board offset in a
   // cell keeps shader cost independent of the number of waiting surfers.
   const cells=new Uint8Array(contact ? 64*64*4 : 0), saved=new Uint8Array(cells.length);
@@ -3498,7 +4038,7 @@ function makeRider(T,scene,sea,camera,contact) {
       attribute vec4 stance;
       attribute vec4 duck;
       varying vec4 materialNormal;
-      varying vec3 toEye, onBody;
+      varying vec3 toEye, onBody, local;
       varying vec3 tint;
       varying float level, height;
       void main(){
@@ -3531,12 +4071,13 @@ function makeRider(T,scene,sea,camera,contact) {
         height=p.y-surface.y;
         // Metres on the board's own axes, for folds, seams and stringer.
         onBody=(instanceMatrix*vec4(position,1.)).xyz;
+        local=1000.*position;
         tint=instanceColor*color;
         materialNormal=vec4(n,duck.z);
         toEye=cameraPosition-p;
         gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
       }`,
-    fragmentShader:staticShadow+`uniform vec3 sceneTint[8];varying vec3 tint, toEye, onBody;
+    fragmentShader:staticShadow+`uniform vec3 sceneTint[8];varying vec3 tint, toEye, onBody, local;
       uniform sampler2D foamTile;
       varying float height;
       varying vec4 materialNormal;
@@ -3559,6 +4100,53 @@ function makeRider(T,scene,sea,camera,contact) {
         vec3 n=normalize(materialNormal.xyz), v=normalize(toEye);
         float gloss=materialNormal.w, range=length(toEye);
         vec3 paint=tint;
+        float moist=0.;
+#ifdef JACKET
+        // A coloured panel on the chest and back, black neoprene round it,
+        // glued and stitched seams between. y runs from the seat to the neck.
+        vec3 cut=.001*local;
+        float turnTo=abs(cut.z)/max(.001,length(cut.xz)), side=turnTo-.62-.22*(cut.y-.5)*(cut.y-.5);
+        float ends=min(cut.y-.24,.83-.10*turnTo-cut.y), inPanel=min(side*.16,ends*.55);
+        float blur=max(.0008,fwidth(inPanel));
+        paint=mix(vec3(.050,.062,.076)*(paint.r+paint.g+paint.b)/max(.001,tint.r+tint.g+tint.b),paint*.80,smoothstep(-blur,blur,inPanel));
+        paint=mix(paint,vec3(.13,.15,.17),.55*(1.-smoothstep(.0015,.0015+2.*blur,abs(inPanel))));
+#endif
+#ifdef FACE
+        // Millimetres from the middle of the head, eyes 64 mm apart. Drawn
+        // here because lids and lashes are finer than the mesh.
+        float across=abs(local.x), drawn=1.-.42*smoothstep(12.,40.,range);
+        vec3 plain=paint;
+        if(tint.r<.2){
+          // Wet locks: dark partings between glossy strands.
+          float lock=texture2D(foamTile,vec2(atan(local.x,abs(local.z+20.)<.01 ? .01 : local.z+20.)*1.9,local.y*.0035+local.z*.0016)).b;
+          paint*=.55+.95*smoothstep(.30,.72,lock);
+          moist=smoothstep(.45,.75,lock);
+        }else if(local.z>20.){
+          vec2 eye=vec2(across-32.,local.y-2.);
+          float open=3.3*(1.-eye.x*eye.x/182.), rim=eye.y-.5, inside=step(abs(eye.x),13.4);
+          float ball=(1.-smoothstep(-.7,.7,abs(rim)-open))*inside;
+          float iris=length(vec2(across-31.,local.y-3.));
+          vec3 white=vec3(.70,.67,.64)*(1.-.45*smoothstep(-1.,4.,rim));
+          vec3 pupil=mix(vec3(.015),vec3(.16,.105,.06),smoothstep(2.3,3.,iris));
+          paint=mix(paint,mix(pupil,white,smoothstep(5.2,6.2,iris)),ball);
+          moist=ball;
+          // Upper lashes, the fold of the lid and the shadow under the eye.
+          paint*=1.-.72*(1.-smoothstep(.2,1.3,abs(rim-open)))*inside*step(0.,rim+1.);
+          paint*=1.-.22*(1.-smoothstep(.3,1.6,abs(rim-open-3.4)))*inside;
+          paint*=1.-.13*(1.-smoothstep(0.,4.,abs(eye.y+8.5)))*(1.-smoothstep(8.,15.,abs(eye.x)));
+          float arch=18.5+3.6*sin(clamp((across-13.)/37.,0.,1.)*2.6), hairs=texture2D(foamTile,vec2(local.x*.05,local.y*.02)).b;
+          float thick=3.6*smoothstep(11.,17.,across)*(1.-.75*smoothstep(28.,52.,across));
+          paint*=1.-.74*(1.-smoothstep(-.8,1.6,abs(local.y-arch)-thick))*(.55+.75*hairs)*step(across,52.)*smoothstep(12.,16.,across);
+          // A day or two of beard, and the line where the lips meet.
+          float beard=(1.-smoothstep(-52.,-32.,local.y))*smoothstep(-124.,-108.,local.y)
+            +.8*(1.-smoothstep(-40.,-32.,local.y))*(1.-smoothstep(14.,26.,across));
+          beard*=smoothstep(.95,1.35,length(vec2(across/24.,(local.y+65.)/10.)));
+          paint*=1.-min(1.,beard)*(.07+.20*smoothstep(.4,.75,texture2D(foamTile,local.xy*.11+local.z*.03).g));
+          paint*=1.-.62*(1.-smoothstep(.2,1.5,abs(local.y+64.6)))*(1.-smoothstep(19.,25.,across));
+          paint=mix(plain,paint,drawn);
+          moist*=drawn;
+        }
+#endif
         float board=step(.95,gloss), skin=1.-step(.2,gloss), near=1.-smoothstep(14.,42.,range);
         // Neoprene creases across each limb and beads with water. The hull
         // stays smooth apart from its stringer and a worn coat of wax.
@@ -3594,7 +4182,7 @@ function makeRider(T,scene,sea,camera,contact) {
         float edge=pow(1.-clamp(dot(n,v),0.,1.),4.);
         float glint=pow(max(0.,dot(reflect(-v,n),sunDir)),mix(10.,86.,gloss));
         c+=sceneTint[6]*vec3(.65,.83,1.)*gloss*(.045*sky*sky+.24*edge)*hollow;
-        float wetness=cloth*near*smoothstep(.58,.86,folds.g);
+        float wetness=max(cloth*near*smoothstep(.58,.86,folds.g),max(.9*moist,.35*skin*near*smoothstep(.5,.8,folds.g)));
         c+=sceneTint[5]*vec3(1.,.94,.81)*lit*((.08+.64*gloss)*glint+.55*wetness*pow(max(0.,dot(reflect(-v,n),sunDir)),12.));
         if(cameraPosition.y<0.) {
           // Keep red and the luminance-weighted green/blue average. Store
@@ -3605,10 +4193,18 @@ function makeRider(T,scene,sea,camera,contact) {
   });
   const model = new T.Group();
   scene.add(model);
-  function batch(geometry,capacity) {
+  // Eyes, brows and beard are drawn on the skin of the near meshes.
+  const face=material.clone();
+  face.uniforms=sea;
+  face.side=material.side=T.DoubleSide;
+  face.defines={FACE:1};
+  const jacket=material.clone();
+  jacket.uniforms=sea;
+  jacket.defines={JACKET:1};
+  function batch(geometry,capacity,surface=material) {
     geometry.setAttribute('stance',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
     geometry.setAttribute('duck',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
-    const mesh = new T.InstancedMesh(geometry,material,capacity);
+    const mesh = new T.InstancedMesh(geometry,surface,capacity);
     // Compile with the instanceColor attribute before the first pose.
     mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3);
     mesh.count = 0;
@@ -3616,44 +4212,27 @@ function makeRider(T,scene,sea,camera,contact) {
     model.add(mesh);
     return mesh;
   }
-  const rounded = batch(new T.SphereGeometry(1,16,11),6*9+2*32+7*(maxWaiting-5));
+  const rounded = batch(new T.SphereGeometry(1,16,11),4*9+2*32+7*(maxWaiting-5));
   // Shared tapered section, from wrist to upper arm or ankle to calf.
   const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
   const limbCurve=new T.SplineCurve(profile.map(([x,y])=>new T.Vector2(x,y))).getPoints(18);
   for (const q of limbCurve) q.x=Math.max(0,q.x);
   const muscle = batch(new T.LatheGeometry(limbCurve,16),8*(maxWaiting+1));
-  // A shared head, from chin to crown. Half-widths and depths in mm,
-  // using the adult NIOSH survey as a scale reference.
-  function headShape(low=false) {
-    const rings = [[-111,1,55,55],[-100,38,12,80],[-76,57,-35,82],[-57,65,-58,83],
-      [-40,68,-77,85],[-22,71,-91,89],[-6,74,-99,85],[6,75,-101,84],
-      [19,75,-103,94],[43,77,-102,91],[60,78,-98,86],[78,76,-89,80],
-      [104,58,-65,60],[122,33,-37,37],[127,1,-1,1]];
-    const xyz=[], rgb=[], faces=[], n=low ? 6 : 12;
-    for (let i=0;i<rings.length;i+=(low ? 2 : 1)) for (let j=0;j<n;j++) {
-      const [y,w,back,front]=rings[i], step=j*2*Math.PI/n;
-      const a=step-(low ? 0 : .18*Math.sin(step));
-      const c=Math.cos(a), side=Math.min(j,n-j);
-      const hair=y>5+54*c;
-      const depth=.5*(front+back+c*(front-back));
-      const nose=side ? 0 : i===5 ? 20 : i===6 ? 14 : i===7 ? 8 : 0;
-      xyz.push(w*Math.sin(a)*.001,y*.001,(depth+nose)*.001);
-      const shade=side===1 && i===7 ? .26 : !side && i===3 ? .54 : 1;
-      if(hair) rgb.push(.14,.13,.12);
-      else rgb.push(shade,shade,shade);
-      if(i){
-        const row=(low ? i/2 : i)*n, k=row+j, next=row+(j+1)%n;
-        faces.push(k-n,next-n,k,k,next-n,next);
-      }
-    }
-    const g=new T.BufferGeometry();
-    g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
-    g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
-    g.setIndex(faces);
-    g.computeVertexNormals();
-    return g;
+  // Close to the camera a few surfers get finely meshed skin. Everybody
+  // else shares a light version of the same shapes, so nothing changes
+  // outline when somebody drifts across the limit.
+  const closeUp=5;
+  function flesh(shape,each,near,far,least) {
+    const mesh=batch(shape(T,far),each*(maxWaiting+1));
+    mesh.least=shape(T,least);
+    mesh.near=batch(mesh.least.clone(),each*closeUp,shape===headShape ? face : material);
+    mesh.near.least=mesh.least.clone();
+    mesh.sculpt=()=>shape(T,near);
+    return mesh;
   }
-  const heads=batch(headShape(),maxWaiting+1);
+  const heads=flesh(headShape,1,volume ? 5 : 7,15,26);
+  const hands=flesh(handShape,2,volume ? 4 : 5.5,10,17);
+  const feet=flesh(footShape,2,volume ? 5 : 6.5,11,18);
   // One suit from seat to collar. Height follows the spine, half-width
   // and depth are in metres. The dark hem closes around the leg sockets.
   function torsoShape(low=false) {
@@ -3662,13 +4241,13 @@ function makeRider(T,scene,sea,camera,contact) {
       [.17,.152,.112,.88],[.31,.141,.105,.85],[.52,.157,.107,.92],
       [.68,.181,.115,1],[.79,.206,.113,.98],[.86,.223,.097,1],
       [.91,.213,.085,.93],[.955,.164,.075,.94],[1,.076,.061,.86],[1.03,.001,.001,.72]];
-    const n=low ? 6 : 12, xyz=[], rgb=[], faces=[];
+    const n=low ? 6 : 24, xyz=[], rgb=[], faces=[];
     for (let i=0;i<rings.length;i+=low ? 2 : 1) {
       const [y,w,d,tint]=rings[i], row=xyz.length/3;
       for (let j=0;j<n;j++) {
         const a=2*Math.PI*j/n, c=Math.cos(a);
         xyz.push(w*Math.sin(a),y,d*c);
-        const shade=tint*(.76+.24*Math.abs(c));
+        const shade=(tint<.5 ? .9 : tint)*(.76+.24*Math.abs(c));
         rgb.push(shade,shade,shade);
         if(row){
           const k=row+j, next=row+(j+1)%n;
@@ -3683,14 +4262,29 @@ function makeRider(T,scene,sea,camera,contact) {
     g.computeVertexNormals();
     return g;
   }
-  const torsos=batch(torsoShape(),maxWaiting+1);
+  const torsos=batch(torsoShape(),maxWaiting+1,jacket);
+  const skinned=[heads,hands,feet].flatMap(mesh=>[mesh,mesh.near]);
   // Reflections and shadows resolve only a few pixels across each limb.
   // Share the animated pose, switching only the tessellation.
-  const limbs=[rounded,muscle,heads,torsos], full=limbs.map(mesh=>mesh.geometry);
+  const limbs=[rounded,muscle,torsos,...skinned], full=limbs.map(mesh=>mesh.geometry);
   const coarse=[new T.SphereGeometry(1,6,4),
-    new T.LatheGeometry([0,2,4,6,7].map(i=>new T.Vector2(...profile[i])),6),headShape(true),torsoShape(true)];
+    new T.LatheGeometry([0,2,4,6,7].map(i=>new T.Vector2(...profile[i])),6),torsoShape(true),...skinned.map(mesh=>mesh.least)];
   for (let i=0;i<limbs.length;i++) for (const name of ['stance','duck'])
     coarse[i].setAttribute(name,full[i].attributes[name]);
+  // The fine meshes take longest. Make them one by one while the page is
+  // idle. Until then nobody counts as close.
+  let sculpted=false;
+  const idle=window.requestIdleCallback ?? (run=>setTimeout(run,60));
+  const waitingFor=[heads,hands,feet];
+  idle(function next() {
+    const mesh=waitingFor.shift();
+    if (!mesh) { sculpted=true; return; }
+    const g=mesh.sculpt(), at=limbs.indexOf(mesh.near), old=full[at];
+    for (const name of ['stance','duck']) g.setAttribute(name,old.attributes[name]);
+    if (mesh.near.geometry===old) mesh.near.geometry=g;
+    full[at]=g;
+    idle(next);
+  });
   function simplified(low) {
     for (let i=0;i<limbs.length;i++) limbs[i].geometry=(low ? coarse : full)[i];
   }
@@ -3699,7 +4293,13 @@ function makeRider(T,scene,sea,camera,contact) {
     [-.58,.209,.027,.009],[-.22,.249,.032,0],[.06,.254,.032,0],[.38,.231,.029,.007],
     [.62,.177,.024,.023],[.82,.096,.017,.052],[.94,.028,.009,.087],[.97,.001,.002,.103]];
   const vertices = [], indices = [];
-  for (const [z,w,h,lift] of deck) {
+  // Fair the outline through the measured stations.
+  const spline=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
+  const stations=[];
+  for (let i=0;i<deck.length-1;i++) for (let j=0;j<4;j++)
+    stations.push(deck[i].map((_,a)=>j ? spline(deck[Math.max(0,i-1)][a],deck[i][a],deck[i+1][a],deck[Math.min(deck.length-1,i+2)][a],j/4) : deck[i][a]));
+  stations.push(deck.at(-1));
+  for (const [z,w,h,lift] of stations) {
     const start = vertices.length/3;
     for (let j=0;j<16;j++) {
       const a = j*Math.PI/8, y = Math.sin(a);
@@ -3753,7 +4353,19 @@ function makeRider(T,scene,sea,camera,contact) {
   shape.computeVertexNormals();
   const board = batch(shape,maxWaiting+1);
   const bone = new T.Object3D(), vertical = new T.Vector3(0,1,0);
-  const suit = new T.Color(.045,.065,.085), skin = new T.Color(.81,.53,.34);
+  const suit = new T.Color(.045,.065,.085);
+  const skins=[[.80,.58,.44],[.72,.49,.35],[.86,.66,.54],[.60,.39,.27]].map(c=>new T.Color(...c));
+  let skin=skins[0], close=false;
+  // Whose turn it is to be posed. A pose that blends into another must keep
+  // the same meshes, so only a new figure may change them.
+  // Riders are the subject of the long lens and count as close further out.
+  function figure(who,x,z,within=20) {
+    skin=skins[Math.abs(who)%skins.length];
+    if (joining>0) return;
+    close=sculpted && heads.near.count<closeUp && camera.position.y<40 &&
+      Math.hypot(camera.position.x-x,camera.position.y,camera.position.z-riderZ(sea,x,z))<within;
+  }
+  const bare=color=>skins.includes(color);
   const rail = new T.Color(.97,.82,.34), vest = new T.Color(.86,.24,.085);
   const point = (x,y,z) => new T.Vector3(x,y,z);
   const fall = new T.Matrix4(), pivot = new T.Matrix4(), foam = new T.Color(.94,1.04,1.07);
@@ -3761,6 +4373,7 @@ function makeRider(T,scene,sea,camera,contact) {
   let falling, rightHand=false, joining=0, grounded=0;
   const seated=new T.Object3D();
   function part(p,r,h,w,color=suit,mesh=rounded) {
+    if (close && mesh.near) mesh=mesh.near;
     bone.position.copy(p);
     bone.scale.set(r,h,w);
     bone.updateMatrix();
@@ -3769,7 +4382,7 @@ function makeRider(T,scene,sea,camera,contact) {
     if (rightHand) bone.matrix.premultiply(mirrorPose).multiply(mirrorPose);
     mesh.geometry.attributes.stance.setXYZW(mesh.count,anchor.x,anchor.z,angles.x,angles.y);
     // Pack the surface gloss with dive depth and pitch in the same instance buffer.
-    mesh.geometry.attributes.duck.setXYZW(mesh.count,dive.x,dive.y,mesh===board ? 1 : color===skin ? .09 : .62,grounded);
+    mesh.geometry.attributes.duck.setXYZW(mesh.count,dive.x,dive.y,mesh===board ? 1 : bare(color) ? .16 : .62,grounded);
     bone.matrix.elements[13]+=anchor.y;
     if (joining>0) {
       mesh.getMatrixAt(mesh.count,pivot);
@@ -3787,8 +4400,9 @@ function makeRider(T,scene,sea,camera,contact) {
     const front=across.clone().cross(spine);
     bone.quaternion.setFromRotationMatrix(pivot.makeBasis(across,spine,front));
     part(hip,width,hip.distanceTo(neck),1,color,torsos);
+    // Neoprene collar round the neck of the head mesh.
     bone.quaternion.setFromUnitVectors(vertical,head.clone().sub(neck).normalize());
-    part(neck.clone().lerp(head,.28),.056,.099,.057,skin);
+    part(neck.clone().lerp(head,.02),.066,.046,.066);
   }
   function limb(a,b,r) {
     const axis = a.clone().sub(b), length = axis.length();
@@ -3799,28 +4413,42 @@ function makeRider(T,scene,sea,camera,contact) {
   // Thoracic roll range exceeds board roll by about 22–23 degrees in 15 m
   // sprint trials (doi:10.1007/s12283-025-00524-5, table 1).
   function strokeLean(neck,phase,effort) {
-    neck.x+=.05*effort*Math.cos(phase);
-    neck.y-=.018*effort*Math.cos(2*phase);
-    return .20*effort*Math.sin(phase+.4);
+    neck.x+=.022*effort*Math.cos(phase);
+    neck.y-=.010*effort*Math.cos(2*phase);
+    return .30*effort*Math.sin(phase+.4);
   }
   function strokeHand(shoulder,side,phase) {
-    const pull=Math.sin(phase), recovery=Math.min(0,pull)**2;
-    // Recover with a bent elbow and keep the hand close to the rail.
-    return shoulder.clone().add(point((.2+.1*recovery)*side,-.21-.32*pull-.12*recovery,.55*Math.cos(phase)));
+    // Reach, catch at the waterline, pull deep past the rail and bring the
+    // hand back low over the water.
+    const pull=Math.sin(phase);
+    return shoulder.clone().add(point((.16-.03*pull)*side,-.25-.19*pull-.06*pull*pull,.52*Math.cos(phase)+.03));
   }
-  function palm(hand,elbow,flat) {
+  const palmward=new T.Vector3(), thumbward=new T.Vector3();
+  function palm(hand,elbow,flat,side) {
     fingers.subVectors(hand,elbow).normalize();
     fingers.multiplyScalar(1-flat);
     fingers.z+=flat;
-    bone.quaternion.setFromUnitVectors(vertical,fingers.normalize());
+    fingers.normalize();
+    // Palms face down, or in toward the body when the arm hangs.
+    const hang=smooth(Math.abs(fingers.y),.55,.95);
+    palmward.set(-side*hang,-1+hang,.15*(1-flat)).addScaledVector(fingers,-palmward.dot(fingers)).normalize();
+    thumbward.crossVectors(fingers,palmward);
+    bone.quaternion.setFromRotationMatrix(pivot.makeBasis(thumbward,fingers,palmward));
     hand.addScaledVector(fingers,.042*(1-flat));
-    part(hand,.041,.083,.027,skin);
+    // Thumb and big toe lie on the inside. rightHand mirrors the whole pose
+    // once more, so turn the shape over to keep left hands on the left arm.
+    part(hand,rightHand ? side : -side,1,1,skin,hands);
   }
-  function joint(a,b,pole,length,reference) {
+  function sole(at,side) {
+    part(at,rightHand ? side : -side,1,1,skin,feet);
+  }
+  function joint(a,b,pole,length,reference,aim,weight=0) {
     const axis = b.clone().sub(a), reach = Math.min(1.99*length,axis.length());
     axis.normalize();
     b.copy(a).addScaledVector(axis,reach);
     pole.applyQuaternion(bone.quaternion.setFromUnitVectors(reference,axis)).normalize();
+    // Point the knee or elbow where the pose wants it, square to the limb.
+    if(weight>0) pole.lerp(aim,weight).addScaledVector(axis,-pole.dot(axis)).normalize();
     bone.quaternion.identity();
     return a.clone().lerp(b,.5).addScaledVector(pole,Math.sqrt(length*length-.25*reach*reach));
   }
@@ -4031,6 +4659,7 @@ function makeRider(T,scene,sea,camera,contact) {
     const prone=turn ? lerp(1,stance,turn) : stance;
     anchor.set(base.x-distance*Math.sin(travelYaw),0,base.z-distance*Math.cos(travelYaw));
     correctDrift(track,height,breaking);
+    figure(i,anchor.x,anchor.z);
     const boardLength=1.05+.12*Math.sin(2*seed);
     angles.set(yaw,0);
     const {grip,press,kick,duck}=divePose(diveTime,motion,.5+.5*Math.sin(seed),boardLength);
@@ -4041,10 +4670,10 @@ function makeRider(T,scene,sea,camera,contact) {
     const {stand=0,floor=0,stride=0,step=0}=motion;
     grounded=stand;
     if (!turn && !stand) scull(yaw,sit);
-    const scan=sit*(.66*Math.sin(.61*clock+seed)+.37*Math.cos(.34*clock-2*seed));
-    const twist=.4*scan, sweep=Math.sin(.92*clock+seed);
-    const lean=.15+.064*build+.047*Math.cos(.93*clock+seed)+.10*sweep*sweep;
-    const sway=.046*Math.sin(.89*clock+seed);
+    const scan=sit*(.62*Math.sin(.33*clock+seed)+.34*Math.cos(.19*clock-2*seed));
+    const twist=.35*scan, sweep=Math.sin(.37*clock+seed);
+    const lean=.10+.045*build+.018*Math.cos(.47*clock+seed)+.05*sweep*sweep;
+    const sway=.022*Math.sin(.53*clock+seed);
     const lift=Math.sqrt((.51+.024*build)**2-lean*lean-sway*sway);
     const hip=point(0,.185+.29*press+.08*kick,-.1-.13*prone+.11*press);
     const collar=point(sway*sit,.67-.31*prone+.31*press-.11*duck+sit*(lift-.485),
@@ -4076,7 +4705,7 @@ function makeRider(T,scene,sea,camera,contact) {
     part(head,1,1,1,skin,heads);
     for (const side of (turn && base.x>=0 ? [1,-1] : [-1,1])) {
       const socket=hip.clone().add(point(.095*side,0,0));
-      const pedal=side*sit*Math.sin((1.4+.24*build)*clock+seed);
+      const pedal=.6*side*sit*Math.sin((.8+.15*build)*clock+seed);
       // Sweep the feet under the hips and past the rails before bringing
       // them together. Keep a small alternating kick when paddling.
       const trail=smooth(prone,0,.68);
@@ -4097,30 +4726,34 @@ function makeRider(T,scene,sea,camera,contact) {
       }
       const knee=joint(socket,ankle,point(1.2*side*(1-stand),-bend,lerp(bend,1,stand)),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
       limb(socket,knee,.087);
-      limb(knee,ankle,.061);
+      limb(knee,ankle.clone().lerp(knee,.2),.061);
       part(knee,.064,.07,.068);
       bone.rotation.x=(1-stand)*(1.1*(1-prone)+.23*pedal);
-      part(ankle,.044,.037,.115,skin);
+      sole(ankle,side);
       const shoulder=collar.clone().addScaledVector(across,.16*width*side).addScaledVector(spine,-.08);
       const stroke=strokePhase+(side>0 ? Math.PI : 0);
       const reach=sit*smooth(side*sweep,.12,.96);
       const arc=Math.sin(Math.PI*reach);
       const hand=point((.19+.22*reach)*side,.077+.084*arc-.107*reach,
                        .29+.12*arc+.185*reach-.012*side*scan);
+      // Now and then a hand rests on the thigh instead of the deck.
+      const rest=sit*(1-reach)*smooth(Math.sin(.17*clock+seed+1.9*side),-.1,.5);
+      hand.lerp(point(.17*side,.31,.13),rest);
       // A waiting paddler leans only partway down but still takes a
       // complete stroke. The hands must enter the water to pull.
       const recovery=Math.max(0,-Math.sin(stroke));
       hand.lerp(strokeHand(shoulder,side,stroke),paddle);
       gripRail(hand,side,grip,.02,1+.05*build,boardLength);
       if(stand) hand.lerp(side>0 ? point(.32,.78,.04) : point(-.25,.73,.09+.21*swing),stand);
-      const elbow=joint(shoulder,hand,point(0,.8-.48*recovery*paddle*(1-grip),-.4-.25*sit),.33,point(side,0,0));
+      const elbow=joint(shoulder,hand,point(0,.8-.48*recovery*paddle*(1-grip),-.4-.25*sit),.33,point(side,0,0),
+        point(.85*side,.42,-.2).lerp(point(.7*side,-.45,-.5),sit),(1-grip)*(1-stand));
       limb(shoulder,elbow,.059);
       limb(elbow,hand,.047);
       // Match the riding pose's elbow instance. The seated mesh has
       // just the tapered sleeves, so the joint grows from inside them.
       if (turn) part(elbow,.001,.001,.001);
       // Rest palms on the deck between strokes and turn them onto the rails to dive.
-      palm(hand,elbow,lerp((1-reach)*(1-paddle),1,grip));
+      palm(hand,elbow,lerp((1-reach)*(1-paddle),1,grip),side);
     }
     grounded=0;
     return sit;
@@ -4175,7 +4808,7 @@ function makeRider(T,scene,sea,camera,contact) {
     const railSpeed=reserved ? 2.4 : Math.min(speed,Math.sqrt(9.81*sea.face.value));
     let pace=caught ? (rightHand ? -1 : 1)*(.32+skill*(.5+railSpeed*open))*Math.min(1,speed/3) : 0;
     if(crowded) pace=Math.max(-2.4,pace);
-    const lead=Math.min(4.5,.55/k), initial=lane ? 0 : lead;
+    const lead=Math.min(4.8,.6/k,2.05*Math.max(1,sea.face.value)), initial=lane ? 0 : lead;
     // Track the shoreward face while crossing the moving shoulder. Invert
     // the same phase perturbation used by the water mesh before displacement.
     function depth(x,time,lead) {
@@ -4319,6 +4952,20 @@ function makeRider(T,scene,sea,camera,contact) {
       ride=Math.min(ride,clamp((owners ? .63 : .94)-arrival,.52,1.12));
     }
     const coast=ramp(ride-.45,ride+.45);
+    // Weave up and down the face: a short pump on top of longer linked
+    // turns. Metres toward the beach. Zero through takeoff and again before
+    // the ride ends, so every clearance and return check still applies.
+    const seed=2.4*(visitor ? visitor.i+4 : lane===3 ? 1 : lane===-10 ? 2 : lane>0 ? 3 : 0);
+    const flow=caught && !wipe ? skill*Math.sqrt(open)*clamp(sea.face.value/1.7,.35,1) : 0;
+    const beat=1.34+.16*Math.sin(seed+.7);
+    const weave=at=>{
+      const held=smooth(at,.85,1.75)*(1-smooth(at,ride-1.9,ride-.5));
+      const q=tau*(at-.9)/beat+.6*Math.sin(seed);
+      return flow*held*(.30*Math.sin(q)+.92*Math.sin(.5*q));
+    };
+    // Heading over the ground, drawn out a little through each turn.
+    const lineYaw=at=>-Math.atan2(pace,speed*Math.exp(2.2*(weave(at+.03)-weave(at-.03))/(.06*speed)))*smooth(at,tuckIn,releaseRailAt);
+    const wall=rightHand ? 1 : -1;
     const follow = -.3+(drive-coast+.3)*(caught ? 1 : (owners ? .4 : 1.05)/speed);
     const x = peak-pace*(trimRun(t)-coast);
     // Integrate a paddle-speed ramp. The wave carries the board as the
@@ -4333,7 +4980,7 @@ function makeRider(T,scene,sea,camera,contact) {
     const cruising=caught && !reserved && !easy && returnSpan>=6;
     const progress=at=>cruising ? (ramp(0,2,at)-ramp(returnSpan-2,returnSpan,at))/(returnSpan-2) : smooth(at,0,returnSpan);
     const back=progress(t-ride-.35);
-    anchor.set(lerp(x,home,back)+(1-run)*acrossRun,0,lerp(z,start,back)+(early ? 0 : (t-end)*reset));
+    anchor.set(lerp(x,home,back)+(1-run)*acrossRun,0,lerp(z,start,back)+(early ? 0 : (t-end)*reset)+weave(t));
     if (visitor && t<-2) {
       const approach=depth(peak,-.3,initial)+1.7;
       const u=smooth(t,-visitor.travel,-2);
@@ -4360,7 +5007,7 @@ function makeRider(T,scene,sea,camera,contact) {
     const commit=early && caught ? smooth(t,-2-early,-.2) : 0;
     const checkWave=early ? smooth(t,-2-early,-1.5-early)*(1-smooth(t,-1.5-early,-1.2)) : 0;
     const stroke = tau*commit+(visitor ? 2.4*visitor.i : lane===9 ? 5.1 : lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.69*sea.clock.value+.17*Math.sin(omega*t));
-    const carve = visitor && t<-2 ? visitor.yaw*(1-smooth(t,-4,-2)) : -Math.atan2(pace,speed)*smooth(t,tuckIn,releaseRailAt);
+    const carve = visitor && t<-2 ? visitor.yaw*(1-smooth(t,-4,-2)) : lineYaw(t);
     const aim=early && t<0 ? Math.atan2(-acrossRun,Math.max(1,-approach))*smooth(t,-2-early,-1.2-early)*(1-smooth(t,-.8,0)) : 0;
     const heading = lerp(carve+aim,(rightHand ? Math.PI : -Math.PI)-Math.atan2(home-x,z-start),turn)*(1-reset);
     // Once the hands plant, transfer the board from the stroke to the
@@ -4369,9 +5016,14 @@ function makeRider(T,scene,sea,camera,contact) {
     const paddleSwing=Math.sin(stroke)*(1-(caught ? smooth(t,-.2,.2)*(1-turn) : glide));
     const releaseRail=wipe ? smooth(age,0,.32) : 0;
     const edge=(rightHand ? 1 : -1)*trim*(1-turn)*(1-releaseRail);
-    const compression=-Math.sin(4*t), steer=Math.cos(4*t);
-    angles.set(heading+.045*paddleSwing+.045*edge*steer,
-               .075*paddleSwing+edge*(.15-.09*compression));
+    // Bank into each turn. The upper body looks and turns ahead of the board.
+    const turning=caught && !wipe ? smooth(t,.4,.9)*(1-turn) : 0;
+    const rate=turning*(lineYaw(t+.12)-lineYaw(t-.12))/.24;
+    const foresee=turning*clamp(lineYaw(t+.3)-lineYaw(t),-.6,.6);
+    const noise=(a,b)=>.6*Math.sin(a*t+seed)+.4*Math.sin(b*t+2.1*seed);
+    angles.set(heading+.045*paddleSwing,
+               .075*paddleSwing+.13*edge-.38*Math.tanh(.7*rate)+turning*.022*noise(2.3,4.1)
+               -(caught && !wipe ? .75*wall*turn*(1-turn) : 0));
     // Relative speed matters as the board paddles into an approaching crest.
     const phase = boardPhase(anchor.x,anchor.z)-slot.start*tau;
     const n=Math.round(phase/tau);
@@ -4426,14 +5078,17 @@ function makeRider(T,scene,sea,camera,contact) {
       // Swing the feet around the rails before blending the two prone poses.
       joining=smooth(joining,0,.45);
     }
+    figure(visitor ? visitor.i : lane===3 ? 1 : lane===-10 ? 2 : lane>0 ? 3 : 0,anchor.x,anchor.z,48);
     const flight = wipe ? Math.max(0,age) : 0;
     // Let the legs trail through the splash before folding back onto the board.
-    const drop = caught ? (wipe ? 1-smooth(flight,.70,1.50) : 1-smooth(t,ride-.48,ride+.3)) : 0;
-    const push = smooth(t,0,.72)*drop, stand = smooth(t,.62,1.2)*drop;
+    const drop = caught ? (wipe ? 1-smooth(flight,.70,1.50) : 1) : 0;
+    // Undo the pop-up in reverse: sink, hands, feet, then the chest.
+    const leave=(from,to)=>drop*(wipe ? 1 : 1-smooth(t,ride+from,ride+to));
+    const push = smooth(t,-.02,.30)*leave(-.02,.40), stand = smooth(t,.34,.80)*leave(-.90,-.36);
     const launch=Math.min(3.4,1.85+.55*rideFace), contactTime=launch/4.905;
     const wake=push*(1-smooth(flight,0,Math.min(.55,contactTime)));
     if (wake>0 && wakeCount<2) sea.wakes.value[wakeCount++].set(anchor.x,anchor.z,angles.x,wake);
-    const plant = smooth(t,-.2,0)*drop;
+    const plant = smooth(t,-.2,0)*leave(.06,.44);
     const impact = smooth(flight,.56,.87), recovery = smooth(flight,1.18,2.55);
     const separation = smooth(flight,0,.68)*(1-recovery);
     // The loose nose pearls briefly. Float the board flat again as
@@ -4461,14 +5116,17 @@ function makeRider(T,scene,sea,camera,contact) {
       fall.setPosition(-.91*separation,.55+lift,1.33*separation);
       fall.multiply(pivot.makeTranslation(0,-.55,0));
     }
-    // Sink into the rail, shift weight forward and look down the line.
-    const load = skill*open*stand, pressure=load*compression*(1-releaseRail);
-    const squat=.5*load*(1+compression);
-    const pop=.245*smooth(t,.26,.67)*(1-smooth(t,.78,1.14))*drop+.22*Math.sin(Math.PI*drop);
-    const hip = point(-.055*load-.028*pressure,.18+pop+.13*push+.39*stand+.29*press+.08*kick-.025*load-.245*squat,
-                      -.22+.16*stand+.07*load-.07*squat+.11*press);
-    const neck = point(-.17*load-.068*pressure,.365-.055*commit*(1-smooth(t,-.2,.15))+.315*push+.53*stand+.31*press-.11*tuck-.09*load-.39*squat,
-                       .345-.17*stand+.17*squat+.09*press);
+    // Land deep, rise, then load the legs through each turn up the face and
+    // extend over the top. Sit back over the heels as the knees bend.
+    const settle=smooth(t,.32,.62)*(1-smooth(t,.66,1.5));
+    const mirrored=rightHand ? -1 : 1, inward=mirrored*Math.tanh(.6*rate);
+    const crouch=clamp(.74+.30*Math.tanh(rate*wall)+.34*settle+.06*noise(1.7,3.1)+
+      (caught && !wipe ? .5*smooth(t,ride-1.05,ride-.5) : 0),0,1.2);
+    const hip = point(0,.18+.29*press+.08*kick,-.22+.11*press).lerp(point(0,.47,-.36),push)
+      .lerp(point(-.03+.06*crouch+.08*inward,.85-.29*crouch,-.12-.05*crouch+.02*noise(1.3,2.9)),stand);
+    const chest = point(-.13-.24*crouch+.20*inward,1-.34*crouch,.20+.20*crouch).normalize().multiplyScalar(.55);
+    const neck = point(0,.365-.055*commit*(1-smooth(t,-.2,.15))+.31*press-.11*tuck,.345+.09*press)
+      .lerp(point(0,.64,.18),push).lerp(chest.add(hip),stand);
     // Match the paddling side even when the middle rider changes shoulders.
     const strokePhase=stroke-.4*Math.PI+((lane===-3 || !lane) && rightHand ? Math.PI : 0);
     const effort=(1-plant)*(1-grip)*(1-glide)*(flight ? recovery : 1);
@@ -4477,39 +5135,46 @@ function makeRider(T,scene,sea,camera,contact) {
     const spine=neck.clone().sub(hip), length=lerp(spine.length(),.55,smooth(push,0,.4));
     spine.normalize();
     neck.copy(hip).addScaledVector(spine,length);
-    const twist = .92*stand+.14*pressure;
-    const across = point(Math.cos(twist),0,Math.sin(twist));
-    across.addScaledVector(spine,-across.dot(spine)).normalize();
+    // Hips stay open to the wave, shoulders turn toward the nose.
+    const lead2=mirrored*foresee;
+    const facing=a=>{
+      const v=point(Math.cos(a),0,Math.sin(a));
+      return v.addScaledVector(spine,-v.dot(spine)).normalize();
+    };
+    const pelvis=facing((1.02-.4*lead2)*stand), across=facing((.95-.95*lead2+.05*noise(1.1,2.3))*stand);
     const jersey=visitor ? suit : lane===9 ? foam : lane>0 ? boards[3] : lane===-10 ? boards[1] : vest;
     const scan=((direction.x>0)!==rightHand ? 1 : -1)*checkWave*1.18;
-    const gaze = point(Math.sin(scan)-.65*load-.16*pressure,0,Math.cos(scan)).normalize();
-    const head = neck.clone().addScaledVector(gaze,.056).add(point(0,.13,-.03*stand));
+    // Look down the line whatever the board is doing.
+    const look=lerp(scan,clamp(mirrored*(1.15*wall-heading),-1.25,.4),stand);
+    const gaze = point(Math.sin(look),0,Math.cos(look));
+    const head = neck.clone().addScaledVector(gaze,.056).addScaledVector(spine,.06*stand).add(point(0,.13-.055*stand,0));
     torso(hip,neck,head,spine,across,visitor ? 1+.072*Math.sin(2.4*visitor.i) : 1,jersey);
     const shoulders=across.clone().applyAxisAngle(spine,roll);
-    bone.rotation.set(.07+.55*press+.13*squat,Math.atan2(gaze.x,gaze.z),0,'YXZ');
+    bone.rotation.set(.07+.55*press+.04*stand,Math.atan2(gaze.x,gaze.z),0,'YXZ');
     part(head,1,1,1,skin,heads);
     for (const side of [-1,1]) {
-      const socket = hip.clone().addScaledVector(across,.088*side);
+      const socket = hip.clone().addScaledVector(pelvis,.088*side);
       // Tuck the knees out while pushing, then land the rear foot just after hand release.
       // Borgonovo-Santos et al. (2021), doi:10.3390/s21051783.
-      const step = (side<0 ? smooth(t,.34,.79) : smooth(t,.42,.94))*drop;
+      const step = side<0 ? smooth(t,.28,.68)*leave(-.42,.06) : smooth(t,.18,.60)*leave(-.34,.16);
       const sweep=Math.sin(Math.PI*step);
-      const foot = point(.094*side,.147+.035*side*effort*Math.sin(strokePhase),-1.07).lerp(point(.022*side,.105,.317*side-.081),step);
-      foot.x+=side*.11*sweep;
-      foot.y+=(side<0 ? .075 : .11)*sweep;
+      const foot = point(.07*side,.147+.03*side*effort*Math.sin(strokePhase),-1.07).lerp(point(.022*side,.105,.317*side-.081),step);
+      foot.x+=side*.07*sweep;
+      foot.y+=(side<0 ? .07 : .10)*sweep;
       if (side===1) foot.lerp(tailFoot(shift.y,.041,boardScale),grip);
       else foot.add(point(-.05*kick,.54*kick,.22*kick));
       // Unweight the rear foot first. Let the legs trail before entry.
       if (falling) foot.lerp(point(.14*side,.1+.1*(1-impact),-.47+.08*side),
         smooth(flight,side<0 ? .06 : .14,contactTime+.05)*(1-smooth(flight,1.55,2)));
-      const bend = Math.PI/2+(side<0 ? 1.84 : -4.03)*step-side*1.78*smooth(t,0,.3)*(drop-step);
-      const bendY=Math.SQRT1_2*Math.sin(bend);
-      const knee = joint(socket,foot,point(Math.cos(bend),bendY,-bendY),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
+      // Kneecaps face the deck while prone. Standing, the front knee points
+      // over the toes and the rear one tucks in behind it.
+      const knee = joint(socket,foot,point(0,-Math.SQRT1_2,Math.SQRT1_2),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2),
+        side>0 ? point(-.72,.25,.64) : point(-.62,.42,.62),smooth(step,.1,1));
       limb(socket,knee,.094);
-      limb(knee,foot,.063);
+      limb(knee,foot.clone().lerp(knee,.2),.063);
       part(knee,.066,.067,.066);
       bone.rotation.y = (side>0 ? -1.1 : -1.45)*step;
-      part(foot,.05,.041,.124,skin);
+      sole(foot,side);
       const shoulder = neck.clone().addScaledVector(shoulders,.17*side).addScaledVector(spine,-.069);
       const hand = strokeHand(shoulder,side,strokePhase+(side>0 ? Math.PI : 0));
       // Draw a hand through the water on the inside of the turn.
@@ -4522,11 +5187,13 @@ function makeRider(T,scene,sea,camera,contact) {
       gripRail(hand,side,grip,shift.y,beam,boardScale);
       if(away) hand.lerp(point(.15*side,.08,.92),away);
       // Clear the lead elbow while the front knee swings in and out.
-      const reach=side>0 ? smooth(t,.64,1.05)*drop*(2-drop) : smooth(t,.66,1.2)*drop;
+      const reach=smooth(t,side>0 ? .38 : .42,side>0 ? .84 : .92)*leave(side>0 ? -.76 : -.84,-.34);
       // The front hand guides the line, the trailing arm balances the turn.
-      const swing=.08*load*steer*(1-releaseRail);
-      hand.lerp(shoulder.clone().add(point(.32*side-.12*load-.055*pressure,
-        -.22+.08*side-(side>0 ? .26 : .05)*squat+side*swing,.39*side+.07*squat)),reach);
+      const forward=shoulders.clone().cross(spine), drift=.05*noise(1.9+.4*side,3.3);
+      const poise=shoulder.clone().addScaledVector(shoulders,side>0 ? .29 : -.24)
+        .addScaledVector(forward,(side>0 ? .31 : .17)+.6*drift);
+      poise.y+=(side>0 ? -.20 : -.13)-.09*side*inward+.07*settle+drift;
+      hand.lerp(poise,reach);
       // Fold the lead arm first, then bring both hands beside the head.
       const brace=falling ? smooth(flight,side>0 ? .025 : .1,contactTime*(side>0 ? .76 : 1.04))*
         (1-smooth(flight,.75,1.18)) : 0;
@@ -4534,12 +5201,14 @@ function makeRider(T,scene,sea,camera,contact) {
         hand.lerp(head.clone().add(point(.16*side,.085,.07*side)),brace);
         hand.x+=.65*side*brace*(1-brace);
       }
-      const elbow = joint(shoulder,hand,point(0,.7-1.65*stand,-.44),.33,point(side,0,0));
+      const elbow = joint(shoulder,hand,point(0,.7-1.65*stand,-.44),.33,point(side,0,0),
+        point(.85*side,.42,-.2).lerp(point(.35*side,.15,-.9),plant).lerp(point(-.45*forward.x,-.9,-.45*forward.z),reach),
+        (1-grip)*(1-away)*(1-smooth(flight,0,.25)));
       limb(shoulder,elbow,.057);
       limb(elbow,hand,.044);
       part(elbow,.046,.045,.046);
       // Flatten onto the rail for both the pop-up and the dive.
-      palm(hand,elbow,lerp(plant*(1-reach),1,grip));
+      palm(hand,elbow,lerp(plant*(1-reach),1,grip),side);
     }
     falling = false;
     anchor.y=0;
@@ -5262,6 +5931,16 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
             c=mix(c,stone*light*(1.+.87*grit.r+.40*cover.g+.43*rough.x),weight);
           }
           c+=vec3(.012,.024,.033)*(cover.b+.45*grit.b)*close*(1.-landMask);
+          // Behind a beach the far coast fills more of the long lens than the
+          // mosaic resolves. Break it up with gullies, scrub and stone, 20 m
+          // down to 1 m, along the slope as well as over the map.
+          if(detail>0.) {
+            vec2 side=vec2(xy.x-.7*xy.y,.0022*world.y);
+            vec3 broad=texture2D(grain,vec2(side.x*.42,side.y*.17)).rgb-.5, mid=texture2D(grain,side*vec2(1.3,.9)+.02*broad.xy).rgb-.5;
+            vec3 small=texture2D(grain,side*vec2(4.6,3.4)).rgb-.5;
+            c*=1.+detail*landMask*(.55*broad.r+.62*mid.g+.42*small.b);
+            c=mix(c,c*vec3(.72,.80,.62),detail*landMask*smoothstep(.02,.26,mid.b+.5*small.r)*.6);
+          }
         }
         // Fade along the north-up survey bounds, independent of beach rotation.
         vec2 extent=abs((st-.5)*vec2(2.,-2.)*halfSpan-centre);
@@ -5545,7 +6224,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
 }
 
 function oceanScene(T, canvas) {
-  const renderer = new T.WebGLRenderer({canvas, powerPreference:'low-power', alpha:false});
+  const renderer = new T.WebGLRenderer({canvas, powerPreference:matchMedia('(pointer:coarse)').matches ? 'low-power' : 'high-performance', alpha:false});
   // WebGL 1 can create a context while lacking the 32-bit terrain
   // indices, fragment derivatives or two profile lookups per vertex.
   if (!renderer.capabilities.isWebGL2 && (!renderer.extensions.has('OES_element_index_uint') ||
@@ -5666,21 +6345,24 @@ function oceanScene(T, canvas) {
   // Concentrate vertices in the break and use wider spacing offshore.
   // At 34 km less than 1% of the near-surface sea colour survives
   // the two-layer haze in air(). Hide the edge before the sky plane.
-  const horizon=34000, columns=volume ? 448 : 288, rows=256;
+  const horizon=34000;
+  function seaMesh(columns,rows,middle) {
   const grid = new T.PlaneGeometry(2,2,columns,rows);
   const pos = grid.attributes.position;
   for (let i=0; i<pos.count; i++) {
     const u = pos.getX(i), v = (pos.getY(i)+1)/2;
     const j=v*rows;
-    // Uniform 42 cm spacing through the break, geometric growth offshore.
+    // Uniform 42 cm spacing through the break, 21 cm on desktops, then
+    // geometric growth offshore.
     // Extend the outermost rows across water behind peninsulas.
+    const inner=rows-108, pitch=40.32/(inner-52);
     const d = j<52 ? 6-504*Math.expm1((52-j)*.09)/Math.expm1(52*.09)-900*(1-T.MathUtils.smoothstep(j,0,16))
-      : j<=148 ? 6+(j-52)*.42 : 46.32+1139.68*Math.expm1((j-148)*.041)/Math.expm1(108*.041);
+      : j<=inner ? 6+(j-52)*pitch : 46.32+1139.68*Math.expm1((j-inner)*.041)/Math.expm1(108*.041);
     // Extend the outer water rows until the local and regional views
     // converge in the atmospheric haze, even on a grazing sightline.
     const skirt=horizon*Math.max(0,1-Math.min(j,rows-j)/8)**3;
     const reach=horizon*Math.max(0,1-(1-Math.abs(u))/.08)**3;
-    pos.setXYZ(i,u*((volume ? 110 : 72)+(580+Math.abs(d)*4)*u*u+320*T.MathUtils.smoothstep(Math.abs(u),.86,1)+reach),0,
+    pos.setXYZ(i,u*(middle+(580+Math.abs(d)*4)*u*u+320*T.MathUtils.smoothstep(Math.abs(u),.86,1)+reach),0,
                -d+(j<rows/2 ? skirt : -skirt));
   }
   const spacing=new Float32Array(pos.count*2);
@@ -5693,6 +6375,9 @@ function oceanScene(T, canvas) {
     spacing[i*2+1]=Math.max(pos.getZ(i)-pos.getZ(above),pos.getZ(below)-pos.getZ(i));
   }
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
+  return grid;
+  }
+  const grid=volume ? seaMesh(760,352,74) : seaMesh(360,256,66);
   // WebGL 1 needs nine water fragment samplers and two vertex samplers.
   const gl=renderer.getContext();
   const contact=renderer.capabilities.isWebGL2 || (gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS)>=11 && gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)>=9);
@@ -5701,6 +6386,11 @@ function oceanScene(T, canvas) {
     uniforms, extensions:{derivatives:true},vertexShader:surface, fragmentShader:water, side:T.DoubleSide
   }));
   sea.frustumCulled = false;
+  const seaGrid={dense:true,lighten() {
+    seaGrid.dense=false;
+    sea.geometry.dispose();
+    sea.geometry=seaMesh(288,256,72);
+  }};
   // Blend thin water over the existing wet sand. Keep depth writes and
   // draw before the expensive sky, after opaque land and riders.
   sea.material.blending=T.CustomBlending;
@@ -5709,7 +6399,7 @@ function oceanScene(T, canvas) {
   sea.renderOrder=.5;
   const lipMesh=new T.Mesh(new T.PlaneGeometry(2*lipHalf,1,volume ? 400 : 240,22),new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,extensions:{derivatives:true},
-    transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:waves+`
+    transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:waves+ragShader+`
     varying float jetU, jetGap;
     varying vec3 world, jetSection;
     varying float sourceFoam,impactFoam,frontAge;
@@ -5729,6 +6419,8 @@ function oceanScene(T, canvas) {
       float f=u*u*(.407171+u*(.442205+.150623*u));
       float buried=1.-step(.5,row);
       world=C;
+      float formed=j.x/.704023;
+      world.y+=.04*formed*smoothstep(.6,1.4,formed)*(1.-smoothstep(55.,80.,abs(x)))*crestRag(x,m).x;
       float scallop=j.y*w*jetEdge(x,t);
       world.y+=scallop*pow(u,4.);
       world.z-=.07*buried*w;
@@ -5745,7 +6437,7 @@ function oceanScene(T, canvas) {
       jetSection=vec3((1.-collapse)*(1.-smoothstep(0.,.2,back)),tip.x,slope);
       // Build aeration with the scalloped edge. At inception the entire
       // jet folds into a narrow line and cannot carry a full strip of foam.
-      crest=vec4(0.,.12+.47*smoothstep(.35,1.,u)*smoothstep(.23,.7,t)+.36*smoothstep(.94,1.22,j.z),0.,1.);
+      crest=vec4(0.,.12+.70*smoothstep(.35,1.,u)*smoothstep(.23,.7,t)+.36*smoothstep(.94,1.22,j.z),0.,1.);
       // The skirt tucks under the crest. Fade across the root so its
       // steep containment face never draws a dark line on the surface.
       jetU=u-buried;
@@ -5754,7 +6446,7 @@ function oceanScene(T, canvas) {
       float s=(world.z-C.z)/max(.01,j.x*j.w);
       float splash=jetSplash(s,j.z,smoothstep(.9,1.08,j.z));
       float receiver=C.y-j.y*j.w*(cavity(s)-.25*splash*smoothstep(1.,1.13,j.z));
-      jetGap=mix(1.,(world.y-receiver)/max(.25,j.y*j.w),smoothstep(.94,1.04,j.z));
+      jetGap=mix(1.,(world.y-receiver)/max(.25,j.y*j.w),smoothstep(.94,1.04,j.z))*smoothstep(.10,.35,w);
       sourceFoam=0.; frontAge=0.;
       impactFoam=smoothstep(.85,1.1,j.z)*smoothstep(.42,.95,u)*(1.-collapse);
       gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
@@ -5762,9 +6454,12 @@ function oceanScene(T, canvas) {
   lipMesh.frustumCulled=false;
   waterGroup.add(lipMesh);
   const spray = crestSpray(T,uniforms);
-  const film=volume ? finish(T,renderer) : null;
+  // Phones that can blend into the buffer get the same finish and a lighter
+  // mesh. tuneResolution() drops it again on those that cannot keep up.
+  let film=finish(T,renderer);
   canvas.toggleAttribute('data-plain',!film);
-  const puffs=whitewater(T,uniforms,{columns:volume ? 420 : 180,rows:volume ? 30 : 14,clumps:volume ? 6000 : 1500,smooth:!!film});
+  const puffs=whitewater(T,uniforms,{columns:volume ? 420 : film ? 300 : 180,rows:volume ? 30 : film ? 22 : 14,
+    clumps:volume ? 6000 : film ? 3200 : 1600,smooth:!!film});
   waterGroup.add(sea,puffs,spray);
   // Reflect only the cliffs and riders. The water already shades the sky.
   const reflected = new T.Group();
@@ -5772,7 +6467,7 @@ function oceanScene(T, canvas) {
   let lineup={bases:[],limit:0};
   const riders=new T.Group();
   reflected.add(riders);
-  const {paddle,simplified,board} = makeRider(T,riders,uniforms,camera,contact);
+  const {paddle,simplified,board} = makeRider(T,riders,uniforms,camera,contact,volume);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   const targetView = new T.WebGLRenderTarget(1,1,{
     generateMipmaps:renderer.capabilities.isWebGL2,
@@ -5982,7 +6677,17 @@ function oceanScene(T, canvas) {
   let view = aerial(), target = view.r, maxRange=target*1.18, flight, coast, beach, bearing = 0;
   let regional = true, fitted = true, manual = false;
   let framingSet=null, waiting=null;
+  const chase=new T.Vector2();
+  // Hand the drift over to the view before anything else moves the camera.
+  function release() {
+    if (view.home) {
+      const c=Math.cos(bearing), s=Math.sin(bearing);
+      view={...view,x:view.x+c*chase.x-s*chase.y,z:view.z+s*chase.x+c*chase.y};
+    }
+    chase.set(0,0);
+  }
   function travel(to,leg) {
+    release();
     framingSet=null;
     target = to.r;
     if (reduce.matches) { view=to; flight=null; }
@@ -6051,6 +6756,7 @@ function oceanScene(T, canvas) {
     }
   }
   function steer() {
+    release();
     framingSet=null;
     view.home=false;
     if (flight) { target=view.r; flight=null; follow(); }
@@ -6059,20 +6765,41 @@ function oceanScene(T, canvas) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0, previous = 0, dirty = true, blending = false, preview=false;
-  let pixelBudget=1400000, slowFrames=0, fastFrames=0, shift, framing=false;
-  // Keep fine detail when idle. Respond to sustained slow animation,
-  // ignoring the first draw and delays from background tabs.
+  // Begin at 50 to 90 frames a second, whatever whole number of screen
+  // refreshes that takes, and grow toward native resolution. A machine
+  // that falls behind gives up pixels first, then every other frame, then
+  // mesh density, and on phones the multisampled finish.
+  const most=volume ? 6200000 : 2600000, least=560000;
+  let pixelBudget=volume ? 2800000 : 1600000, beat=10.5, slowFrames=0, fastFrames=0, shift, framing=false;
   function tuneResolution(dt) {
     // Exclude the short two-pass handoff from the single-scene budget.
     // Camera gestures also draw continuously. Visibility changes reset previous.
     if (!moving || overview.detail.value<1 || !previous || dt>500) return;
-    slowFrames=dt>54 ? slowFrames+1 : 0;
-    // 72 Hz displays present the capped scene every third tick (41.7 ms).
+    const late=beat<20 ? 26 : 54, good=beat<20 ? 21.5 : 42;
+    slowFrames=dt>late ? slowFrames+1 : Math.max(0,slowFrames-1);
     // A single late tick should delay recovery without restarting it.
-    fastFrames=dt<=42 ? fastFrames+1 : Math.max(0,fastFrames-10);
-    if (slowFrames>=10 || fastFrames>=90) {
-      pixelBudget=clamp(pixelBudget*(slowFrames ? .75 : 1.15),560000,1400000);
+    fastFrames=dt<=good ? fastFrames+1 : Math.max(0,fastFrames-10);
+    if (slowFrames>=12) {
       slowFrames=fastFrames=0;
+      if (pixelBudget>1400000) pixelBudget=Math.max(1400000,pixelBudget*.75);
+      else if (beat<20) beat=32;
+      else if (seaGrid.dense) seaGrid.lighten();
+      else if (pixelBudget>least) pixelBudget=Math.max(least,pixelBudget*.75);
+      else if (film && !volume) {
+        film.dispose();
+        film=null;
+        canvas.toggleAttribute('data-plain',true);
+        // Without samples to cover, cut the foam edges out again.
+        puffs.traverse(o=>{
+          if (!o.material?.alphaToCoverage) return;
+          o.material.alphaToCoverage=false;
+          delete o.material.defines.SMOOTH_EDGE;
+          o.material.needsUpdate=true;
+        });
+      }
+    } else if (fastFrames>=60) {
+      fastFrames=0;
+      pixelBudget=Math.min(most,pixelBudget*1.2);
     }
   }
   function floorAt(x,z) {
@@ -6091,9 +6818,9 @@ function oceanScene(T, canvas) {
   function lens(r) {
     if (r>=1200) return regionalFov;
     const {metres}=closest();
-    const fov=38+26*Math.max(0,1-camera.aspect);
+    const fov=24+9*Math.max(0,1-camera.aspect);
     // Keep the southern headland and the lineup in the portrait frame.
-    const bay=arrifanaMarker ? Math.min(80,2*Math.atan(.361/camera.aspect)*180/Math.PI)*
+    const bay=arrifanaMarker ? Math.min(38,2*Math.atan(.361/camera.aspect)*180/Math.PI)*
       (1-smoothstep(Math.hypot(view.x-arrifanaMarker.x,view.z-arrifanaMarker.z),140,420)) : 0;
     // Change the field of view slowly enough that zoom remains monotonic.
     const close=1-smoothstep(Math.log(r),Math.log(140),Math.log(1200));
@@ -6144,7 +6871,7 @@ function oceanScene(T, canvas) {
     // Only the survey water changes at rest. Keep gestures responsive
     // without laying out the same 26 DOM markers for each ripple.
     const idle=preview && !dirty && !flight && !blending && view.r===target;
-    if (dirty || ms-previous >= (idle ? 64 : 32)) {
+    if (dirty || ms-previous >= (idle ? 64 : beat)) {
       if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += Math.min(.12,(ms-previous)/1000);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       tuneResolution(ms-previous);
@@ -6155,6 +6882,15 @@ function oceanScene(T, canvas) {
       camera.aspect = w/h;
       updateImagery();
       const focus=overview.project(view);
+      // The default view drifts along with the first rider, most on a narrow
+      // screen. A chosen camera stays where it was put.
+      const {x:lead,y:deep,w:riding}=uniforms.wakes.value[0];
+      const follows=view.home && !flight && !regional && riding>0;
+      const pull=follows ? riding*lerp(.9,.3,smoothstep(camera.aspect,.5,1.5)) : 0;
+      const settle=reduce.matches ? 1 : 1-Math.exp(-1.6*dt);
+      chase.x+=(pull*clamp(lead-focus.x,-14,14)-chase.x)*settle;
+      chase.y+=(pull*clamp(riderZ(uniforms,lead,deep)-focus.z,-12,12)-chase.y)*settle;
+      if(view.home) { focus.x+=chase.x; focus.z+=chase.y; }
       // Blend for a short time, never indefinitely at a fixed zoom.
       const local=beach && (!regional || (overview.detail.value>0 && view.r<target));
       const distance=beach ? Math.hypot(view.x-beach.x,view.z-beach.z) : Infinity;
@@ -6164,7 +6900,7 @@ function oceanScene(T, canvas) {
         1-Math.max(smoothstep(view.r,1450,1900),smoothstep(distance,740,1020)));
       framing=false;
       blending=overview.blendUplands(ms,reduce.matches) || near!==(wantsDetail ? 1 : 0);
-      const budget=moving && near>0 ? pixelBudget : 1400000;
+      const budget=moving && near>0 ? pixelBudget : most;
       const scale = Math.min(devicePixelRatio,2.1,Math.sqrt(budget/(w*h)));
       if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
         renderer.setSize(w*scale,h*scale,false);
@@ -6460,8 +7196,8 @@ function oceanScene(T, canvas) {
     const c=Math.cos(bearing), s=Math.sin(bearing);
     const side=lerp(.2,.43,smoothstep(camera.aspect,.5,1.35));
     const yaw=lerp(azimuth,Math.sign(azimuth)*side,lead);
-    return {x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:(tonel ? 21 : arrifana ? 18 : 17)*(S.mode==='still' ? 1.4 : 1)+10*lead,
-            yaw:yaw-bearing,pitch:.135+.095*lead,home:true};
+    return {x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:(tonel ? 33 : arrifana ? 30 : 28)*(S.mode==='still' ? 1.25 : 1)+15*lead,
+            yaw:yaw-bearing,pitch:.085+.055*lead,home:true};
   }
   function resetCamera() {
     if (regional) { fitted=true; travel(aerial()); }
@@ -6514,6 +7250,7 @@ function oceanScene(T, canvas) {
     mirroredTime=-Infinity; // A paused hour or level change also moves the riders.
     const fresh=beach?.spot!==spot, first=!coast;
     if (fresh) {
+      release();
       if (coast) {
         reflected.remove(coast);
         coast.traverse(o=>{o.geometry.dispose();o.material.dispose()});
