@@ -112,6 +112,8 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #preferences select{display:block;width:100%;background:#214250;color:white;border:0;padding:9px 6px;border-radius:9px;font:inherit;font-size:16px;margin-top:2px}
 #people #removeSurfer{background:none;color:var(--soft)}
 #planner p{margin:7px 0 13px;line-height:1.35}
+#planner .solo{display:block;text-align:left;color:white;background:none;font-size:.9em;padding:7px 0;line-height:1.45}
+#planner .solo:hover{text-decoration:underline}
 #planner .match{display:flex;flex-wrap:wrap;justify-content:space-between;text-align:left;width:100%;color:var(--hot);padding:10px 0;gap:4px 12px;background:none}
 #panes>.wrap{padding-block:12px}
 #plan{display:block;margin-top:6px;line-height:1.35;font-size:15px;color:#a6f6eb;text-shadow:0 1px 3px #001822,0 0 8px #001822;pointer-events:auto}
@@ -270,7 +272,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
   <section id="planner" class="wrap" hidden>
    <div id="people" role="group" aria-label="Session planner"></div>
    <div id="preferences"></div>
-   <p class="soft">Fit is our judgement of your preferences.</p>
+   <p class="soft">Fit reflects your preferences. Choices stay in this browser.</p>
    <h2 id="matchTitle"></h2>
    <div id="matches" aria-live="polite"></div>
   </section>
@@ -375,11 +377,12 @@ function drawCall() {
     : `${spots[lead].name} · ${span(b[0],b[1],limit)}`;
   const note = D.notes[d.d] || '';
   const sure = {high: 'Forecast models agree.', medium: 'Forecast models mostly agree.', low: 'Early outlook, expect changes.'}[d.conf];
+  const backup = me.plan_b, works=me.works;
   const mine = Object.entries(me.half).map(([part,[first]]) => {
     if (!first || (first[0]===lead && first[1]===b[0] && first[2]===b[1])) return '';
+    if (first[0]===backup?.spot && first[1]<backup.to && first[2]>backup.from) return '';
     return row(part,...first);
   }).join('');
-  const backup = me.plan_b, works=me.works;
   const next=me.next, nextDay=next && D.days.find(x=>x.d===next.d);
   const watch=plan?.watch?.slice(0,2).join(' '), effort=plan?.paddle;
   const minutes=effort?.minutes ? Math.max(1,Math.round(effort.minutes)) : null;
@@ -501,8 +504,7 @@ function setLevel(level) {
   try { localStorage.setItem('surf-level', level); } catch {}
 }
 /*RECOMMEND*/
-// The group stays on this page. No names or preferences enter the forecast.
-const surfers = [];
+// The group stays in this browser. Only store the four menu choices.
 let editing=0, scoring;
 const options = {
   level:Object.fromEntries(LV.map(level=>[level,NAME[level]])),
@@ -510,6 +512,20 @@ const options = {
   board:{'':'Any',fish:'Fish',shortboard:'Shortboard',hybrid:'Hybrid',longboard:'Longboard',foam:'Foam'},
   paddle:{'':'Default',building:'Building',normal:'Normal',strong:'Strong'}
 };
+function readGroup() {
+  try {
+    const saved=JSON.parse(localStorage.getItem('surf-group'));
+    if (Array.isArray(saved) && saved.every(p=>p && LV.includes(p.level))) {
+      return saved.map(p=>Object.fromEntries(Object.entries(options).filter(([key,values])=>
+        typeof p[key]==='string' && Object.hasOwn(values,p[key])).map(([key])=>[key,p[key]])));
+    }
+  } catch {}
+  return [];
+}
+const surfers=readGroup();
+function saveGroup() {
+  try { localStorage.setItem('surf-group', JSON.stringify(surfers)); } catch {}
+}
 function drawPlanner() {
   scoring ??= recommend(D);
   if (!surfers.length) surfers.push({level:S.level});
@@ -526,14 +542,17 @@ function drawMatches() {
     : group ? 'Separate sessions' : 'Your session';
   $('matches').innerHTML=surfers.map((person,i)=>{
     const who=i ? 'Surfer '+(i+1) : 'You';
-    const match=common ? common.people[i] : scoring.best(person,d);
+    const solo=scoring.best(person,d);
+    const match=common ? common.people[i] : solo;
     if (!match?.spot) return `<p><strong>${who}</strong> · ${esc(match?.reason || d.picks[person.level].why || 'No session recommended')}</p>`;
     const {from,to,until}=common || match, spot=spots[match.spot];
     const expired=d.d+'T'+endTime(to,until)<=localNow();
+    const compare=common && solo && (solo.spot!==match.spot || solo.from!==from || solo.to!==to);
     return `<button class="match" data-index="${i}" data-s="${esc(match.spot)}" data-h="${mid(from,to)}">
       <strong>${esc(spot.name)}${common?'':' · '+span(from,to,until)}</strong>
       <span>${who} · ${match.score}/10 fit</span></button>
       ${expired ? '<p class="caution">Past forecast</p>' : warnings(spot,from,endTime(to,until))}
+      ${compare ? `<button class="solo" data-index="${i}" data-s="${esc(solo.spot)}" data-h="${mid(solo.from,solo.to)}">Solo · ${esc(spots[solo.spot].name)} · ${span(solo.from,solo.to,solo.until)} · ${solo.score}/10</button>` : ''}
       ${match.reason ? `<p class="soft">${esc(match.reason)}</p>` : ''}`;
   }).join('');
 }
@@ -545,12 +564,14 @@ $('people').onclick=e=>{
   }
   else if (e.target.dataset.person!=null) editing=+e.target.dataset.person;
   else return;
+  saveGroup();
   drawPlanner();
   drawMatches();
   $('people').querySelector('[aria-pressed=true]').focus();
 };
 $('preferences').onchange=e=>{
   surfers[editing][e.target.name]=e.target.value;
+  saveGroup();
   drawMatches();
 };
 $('matches').onclick=e=>{
