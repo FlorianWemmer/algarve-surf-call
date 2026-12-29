@@ -370,7 +370,8 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   vec4 weights=max(vec4(0.),1.-abs(vec4(1.,2.,3.,4.)-band));
   vec4 heightBands=texture2D(profileHeight,uvBed);
   float attenuation=1.5*dot(heightBands,weights);
-  float activeRoller=beach*dot(texture2D(profileRoller,uvBed),weights);
+  vec4 rollers=texture2D(profileRoller,uvBed);
+  float activeRoller=beach*dot(rollers,weights);
   float inside=activeRoller*(1.-smoothstep(-10.,0.,db));
   float breaking=activeRoller*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float loss=group*mix(1.,attenuation,beach*(1.-smoothstep(0.,6.,db)));
@@ -413,9 +414,11 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   // After breaking compare this roller with a full set at the same depth.
   // The two heights tend towards the same stable height in shallow water.
   float localGroup=min(1.,loss/max(1./170.,1.5*heightBands.w));
-  // Carry the gaps between breaking sections into the roller. Let the
-  // bores spread as they cross the remaining distance to the shoreline.
-  float bore=inside*mix(lip,1.,smoothstep(0.,bank,bank-d));
+  // An open shoulder can keep peeling until even the smaller crests
+  // overturn here. Sample the next lower height band at this depth.
+  // The 29 m grid origin is not a distance to the beach.
+  float fill=dot(rollers,vec4(weights.yzw,0.));
+  float bore=inside*mix(lip,1.,fill);
   // Steepen the incoming face gradually, then retain the developed bore.
   if(activeRoller>0. && incidence.y>.38 && H>.25){
     float angle=mod(-phase,6.2831853);
@@ -546,8 +549,7 @@ void main() {
   swellNormal = normalize(cross(dz,dx));
   // Horizontal compression drives whitecaps. X stays fixed, so the
   // determinant of the horizontal displacement map is just dz/dz0.
-  // Residual bubbles spread across the surf zone after the roller
-  // dissipates. Reserve the local flux test for active white water.
+  // Old bubbles can spread into a gap between breaking sections.
   float beach=halfWidth>0. ? 1.-smoothstep(400.,465.,abs(position.x)) : 1.;
   float db=(-position.z-bankAt(position.x))/max(1.,.21*excursion);
   sourceFoam=max(max(crest.y,crest.z),beach*(1.-smoothstep(-16.,0.,db)));
@@ -1212,6 +1214,11 @@ void main(){
   float foam = .5*noiseAt(q)+.28*noiseAt(q*3.1)+.14*noiseAt(q*9.)+.08*noiseAt(q*20.);
   // Seed the next pass with the remaining bubbles from the previous one.
   float residual=exp(-elapsed/6.5)*mix(exp(-cycle/6.5),1.,smoothstep(0.,.5*duration,elapsed));
+  // Fresh white water follows the passing roller. In the gaps leave
+  // only the cycle mean of the same exponential decay, so a passing
+  // unbroken crest cannot light up a line of old foam all at once.
+  float meanFoam=6.5*(1.-exp(-cycle/6.5))/cycle;
+  residual=mix(meanFoam,residual,smoothstep(.04,.7,max(crest.y,crest.z)));
   float froth = crest.w*roller*max(crest.y,.84*crest.z);
   // White water persists on the inside after the crest passes.
   float wash = crest.w*sourceFoam*residual*(.29+.91*eddy);
