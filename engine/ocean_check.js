@@ -4,9 +4,23 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {shoulders,opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
+const {shoulders,opportunity,nextSetTime,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({shoulders,opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
+  '\n;({shoulders,opportunity,nextSetTime,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
+
+// The seek target always lands on the first crest of a later set.
+for (const period of [6.1,12,15.7]) {
+  for (const interval of [4*period,6.5*period,97,468]) {
+    let clock=0;
+    for (let i=1;i<=50;i++) {
+      const next=nextSetTime(clock,period,interval);
+      assert.ok(next>clock);
+      assert.equal(opportunity(next,period,interval).main,true);
+      assert.ok(Math.abs(next-i*interval)<=period/2+1e-5);
+      clock=next;
+    }
+  }
+}
 
 // The paddler at -3 m can be on either side of an off-centre peak.
 function takeoff(peak,third=true,blocked=null,miss=null) {

@@ -30,6 +30,16 @@ function opportunity(clock,period,interval) {
   return {start:a+start,length:Math.round((i+1)*stride)-start,main:start===0};
 }
 
+// Seek to the paddling lead-in of the next set. Use the same rounded
+// crest as opportunity(), including sets between two whole periods.
+function nextSetTime(clock,period,interval) {
+  const wave=Math.floor(clock/period), gap=interval/period;
+  let set=Math.floor(wave/gap)+1;
+  if (Math.round(set*gap)<=wave) set++;
+  // Stay just inside the target wave even after floating-point division.
+  return Math.round(set*gap)*period+1e-6;
+}
+
 function bankTangent(arc,width) {
   return width ? (arc[centreIndex+1]-arc[centreIndex-1])*4/width : 0;
 }
@@ -4274,6 +4284,14 @@ function oceanScene(T, canvas) {
     $('play').setAttribute('aria-label',moving ? 'Pause waves' : 'Play waves');
   }
   playLabel();
+  $('nextSet').onclick = () => {
+    const {clock,omega,interval}=uniforms;
+    clock.value=nextSetTime(clock.value,2*Math.PI/omega.value,interval.value);
+    moving=true;
+    previous=0;
+    playLabel();
+    invalidate();
+  };
   $('play').onclick = () => {
     moving=!moving;
     previous=0;

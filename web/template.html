@@ -281,6 +281,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
   <div id="controls">
   <button id="region" hidden>Coast</button>
   <button id="play" hidden></button>
+  <button id="nextSet" hidden aria-label="Play next simulated set">Next set</button>
   <button id="camLink">Camera</button>
   </div>
   <div id="timeline"><output id="clock"></output><input type="range" id="scrub" min="0" step="1" aria-label="Local hour">
@@ -713,6 +714,7 @@ function drawSpot() {
     const pending = !S.overview && !survey.beaches;
     $('status').hidden = !(pending || missing);
     $('play').hidden = pending || missing;
+    $('nextSet').hidden = S.overview || pending || missing || !h[0];
     $('ocean').style.visibility = missing ? 'hidden' : '';
     if (missing) $('status').textContent = h[0] == null && h[1] == null ? 'No data for this hour'
       : h[0] == null ? 'Wave forecast unavailable' : 'Wind forecast unavailable';
