@@ -35,7 +35,7 @@ OUTSIDE = 25                # metres beyond the white water of the sets
 BREAKS = 1.5                # sets break in water this many times as deep as their face; fits the outer edge of the white water at six beaches, usual miss 15 to 60 m
 DEPTHS = (1.5, 2, 3, 4, 5, 6)
 WATCH = "Watch for ten minutes from the cliff first."
-SAFETY = ["No lifeguards in winter. Emergency: 112.", "Never alone. If the current takes you where you don't want to go, paddle across it, not against it."]
+SAFETY = ["Never alone. If the current takes you where you don't want to go, paddle across it, not against it."]
 _data = {}
 
 

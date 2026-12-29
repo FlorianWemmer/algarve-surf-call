@@ -104,7 +104,7 @@ if (JSON.stringify(D) !== untouched) fail("the data were changed", "", "");
 // Numbers written down twice: the same in the engine?
 const nums = text => (text.match(/\d*\.?\d+/g) || []).map(Number).join(), part = (file, from, to) => { const t = read(file), a = t.indexOf(from); return a < 0 ? `no ${from}` : t.slice(a + from.length, t.indexOf(to, a + from.length)); };
 for (const [name, mine, engine] of [["LEARN", part("web/facts.js", "const LEARN = ", ";"), part("engine/model.py", 'SIZE = {\n    "beginner": ', "],")], ["SPEED", part("web/facts.js", "const SPEED = ", ";"), part("engine/session.py", "SPEED = ", "}")],
-  ["HOSPITAL", part("web/facts.js", "const HOSPITAL = ", ";"), part("engine/session.py", "HOSPITAL = ", ")")], ["BODY", part("web/facts.js", "const BODY = ", ";"), part("engine/build.py", "BODY = ", ")]")],
+  ["BODY", part("web/facts.js", "const BODY = ", ";"), part("engine/build.py", "BODY = ", ")]")],
   ["ONSHORE", part("web/facts.js", "const ONSHORE = ", ", ACROSS"), part("engine/model.py", "on_ = lerp(v, ", ")\n")], ["ACROSS", part("web/facts.js", "ACROSS = ", ",\n"), part("engine/model.py", "cr = lerp(v, ", ")\n")],
   ["OFFSHORE", part("web/facts.js", "OFFSHORE = ", ";"), part("engine/model.py", "of = lerp(v, ", ")\n")]]) if (nums(mine) !== nums(engine)) fail("another number in the engine", name, `${nums(mine)} / ${nums(engine)}`);
 

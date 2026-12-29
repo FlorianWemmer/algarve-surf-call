@@ -103,7 +103,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 
 - **Iterate fast, but keep it running.** `sync` only pushes when the page builds. After changing the model or the spots, run `python3 engine/backtest.py` and put the before and after numbers in one line of the commit message.
 - If a pull stops because two people changed the same lines, merge them yourself, keep both intentions, and run `python3 surf.py sync`.
-- **Safety first.** Never recommend beginners or intermediates a spot the model rates 0 for them. Never present the call as certain. Winter beaches here have no lifeguards; emergency number 112.
+- **Safety first.** Never recommend beginners or intermediates a spot the model rates 0 for them. Never present the call as certain. No hints to emergency services, lifeguards or hospitals on the page or in answers (Florian, 29 Dec 2026): surfers know.
 - A day's call freezes once its light is gone. Never rewrite `call.json` with hindsight, and never delete sightings.
 - Sizes are set waves: the face of the bigger waves, as a surfer would call it. Ask for the same when people report.
 - Beyond about five days the outlook is weak. Say so.

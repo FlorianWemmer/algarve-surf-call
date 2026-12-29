@@ -34,7 +34,7 @@ function surfFacts(D) {
   // Same numbers as in engine/: facts_check.js compares them with the source
   const LEARN = [[.22, 0], [.4, .75], [.5, 1], [.8, 1], [1, .6], [1.25, .15], [1.4, 0]];          // model.SIZE["beginner"]
   const SPEED = {beginner: .6, intermediate: .75, advanced: .85, expert: 1.1};                                      // session.SPEED, m/s
-  const HOSPITAL = [37.103, -8.674];                                                             // session.HOSPITAL, Lagos
+
   const BODY = [[.25, "flat"], [.5, "ankle to knee high"], [.75, "knee to waist high"], [1, "waist to chest high"], [1.3, "chest high"], [1.6, "shoulder to head high"],
     [2, "just above head high"], [2.5, "above head high"], [3.2, "well above head high"], [99, "twice head high or more"]];      // the limits of build.BODY
   const WAY = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"];
@@ -479,7 +479,6 @@ function surfFacts(D) {
     if (danger) add(/rock|reef|stone|jetty/i.test(danger) ? "rocks" : "warning", "Good to know here", danger);
     if (told(/^Rain in/)) add("rain", "Water may be dirty", watch.find(x => /^Rain in/.test(x)));
 
-
     if (!beginner && s.closes == null && N.some(n => day.sea[n] < -.8)) add("tide-low", "Shallow water over rock", "Most of all near low tide. Surf where others surf, and never fall head first.");
     if (!stay) {
 
@@ -492,9 +491,6 @@ function surfFacts(D) {
       add("wetsuit", thick ? `${thick} wetsuit${rest}` : cap(rest), `Water ${day.water} °C${air == null ? "" : `, air ${air} °C`}.`);
     }
     if (s.park) { add("parking", "Car park", road(spot), null, `https://www.google.com/maps/dir/?api=1&destination=${s.park[0]},${s.park[1]}`); }
-    const help = helpAt(spot), month = Number(day.d.slice(5, 7));
-    if (help) add("phone", help.name, `${help.number}, ${help.hours}.`, null, "tel:+351" + help.number.replace(/ /g, ""));
-    add("hospital", "Emergency: call 112", `${month < 6 || month > 9 ? "No lifeguards in winter." : "There may be no lifeguard."} Hospital in Lagos, about ${hospital(spot)} min by car.`, null, "tel:112");
     const rank = {danger: 0, care: 1};
     return list.map((x, i) => [rank[x.tone] ?? 2, i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
   }
@@ -510,14 +506,6 @@ function surfFacts(D) {
     if (holds && (way.ok || /^Too big/.test(way.text))) return {title: "Don't paddle out now", text: "The waves are too big for you here.", tone: "danger"};
     return {title: "Way out", text: holds && way.text.replace(/^Watch for ten minutes from the cliff first\. ?/, "") || "We know no good way out for this hour. Watch where others paddle out."};
   }
-  const helps = {};
-  for (const d of D.days) for (const lv of Object.keys(ROW)) for (const [id, p] of Object.entries((d.picks[lv] || {}).plan || {})) if (p.help) helps[id] = p.help;
-  function helpAt(id) {                                         // "Lagos beach patrol 09-17h: 927 389 316"
-    const m = (helps[id] || "").match(/^(.*?) (\d\d)-(\d\d)h: ([\d ]+)$/);
-    return m && {name: m[1], hours: `${m[2]}:00 to ${m[3]}:00`, number: m[4]};
-  }
-  const hospital = id => five(5 + 1.6 * Math.hypot((spots[id].park[0] - HOSPITAL[0]) * 111.2, (spots[id].park[1] - HOSPITAL[1]) * 88.7));      // session.plan(), from the car park
-
   // ---------- setup ----------
   // The sizes are the curves the scores use, so they are true for the beaches we name
   function level(id) {
@@ -559,5 +547,5 @@ function surfFacts(D) {
 }
 // The whole vocabulary of web/icons.js. Only these names are used
 surfFacts.icons = ["wave", "sets", "left", "right", "both", "peel", "closeout", "power", "wind", "offshore", "onshore", "crossshore", "tide-up", "tide-down", "tide-high", "tide-low", "current", "crowd-1", "crowd-2", "crowd-3",
-  "paddle", "duckdive", "waves-each", "clock", "car", "parking", "wetsuit", "sunset", "sunrise", "warning", "info", "check", "rocks", "camera", "map", "cube", "hospital", "thermometer", "rain", "phone"];
+  "paddle", "duckdive", "waves-each", "clock", "car", "parking", "wetsuit", "sunset", "sunrise", "warning", "info", "check", "rocks", "camera", "map", "cube", "thermometer", "rain"];
 if (typeof module !== "undefined") module.exports = surfFacts;

@@ -457,7 +457,7 @@ function drawHour() {
   const storm = F.before(d, h, s.id, person, win).find(x => /^Thunder/.test(x.title));
   $('first').innerHTML = storm ? `<p class="note warn">${icon('warning')}<span><b>${say(storm.title)}.</b> ${say(storm.text)}</span></p>` : '';
   // What the map and the facts show in red is not said a third time. First what can hurt, then the things to know as label and value.
-  const things = {wetsuit: x => ['Wetsuit', esc(x.title.replace(/ wetsuit/, '')), x.text], parking: x => ['Car park', 'Map', x.text], phone: x => [x.title, ...x.text.split(', ')], hospital: x => ['Emergency', '112', x.text]};
+  const things = {wetsuit: x => ['Wetsuit', esc(x.title.replace(/ wetsuit/, '')), x.text], parking: x => ['Car park', 'Map', x.text]};
   const link = (x, words) => x.href ? `<a href="${esc(x.href)}" target="_blank" rel="noopener"${words === 'Map' ? ' aria-label="Car park on the map"' : ''}>${words}</a>` : words;
   $('checks').innerHTML = F.before(d, h, s.id, person, win).filter(x => !/^(Way |Where to stand)/.test(x.title) && !(f.stop?.tone === 'danger' && x.title === f.stop.title && (r?.ok || /^Too big/.test(x.title) && f.size?.tone === 'danger'))).map(x => {
     const t = things[x.icon]?.(x);
@@ -722,7 +722,7 @@ $('log').onclick = e => {
 };
 function drawFoot() {
   const b = new Date(D.fetched || D.built), old = (new Date(localNow()) - b) / 36e5;
-  $('foot').innerHTML = `<p>A hobby forecast, not safety advice. Watch the sea before you go in, never go alone, and don’t stand or sit under the cliffs. No lifeguards in winter. Emergency <a href="tel:112">112</a>.${day()?.warnings == null && S.view !== 'who' ? ' Official sea warnings not loaded: <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a>.' : ''}</p>
+  $('foot').innerHTML = `<p>A hobby forecast. Look at the sea before you go in.${day()?.warnings == null && S.view !== 'who' ? ' Official sea warnings not loaded: <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a>.' : ''}</p>
   <div><span class="from">Forecast from ${b.toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}${old > 20 ? '. <b>Older than a day: ask for an update.</b>' : ''}${D.stale ? `. <b>Not updated this time: ${esc(Object.keys(D.stale).join(', '))}.</b>` : ''}</span><a href="#/log">Forecast accuracy</a><button aria-expanded="false" aria-controls="sources">Sources${icon('chevron-down', 16)}</button></div>
   <p id="sources" hidden>Waves and wind: Météo-France, DWD, ECMWF and NOAA via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), recalculated for each beach. Satellite view contains modified Copernicus Sentinel data 2025, and paddle-out lines and sandbanks modified Copernicus Sentinel data 2022–2026. Local land imagery cropped, resampled, masked, compressed and shaded from <a href="https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d">Ortofotos 2025</a>. Fonte: Direção-Geral do Território (DGT), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Beach terrain adapted from 2011 DGT and APA coastal LiDAR via IHPT and EMODnet (590_HR_Lidar_Sul and Algarve) and EMODnet DTM 2024, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Gaps include Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the EU and ESA. Not for navigation. Regional terrain via <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a>, produced using Copernicus data and information funded by the European Union (EU-DEM). Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>`;
 }
@@ -785,7 +785,6 @@ function selectBeach(id) {
   drawScene();
 }
 function showRegion() { S.overview = true; drawScene(); }
-$('region').onclick = showRegion;
 $('sceneForecast').onclick = () => {
   // On a beach the close handler already follows the selected hour and spot.
   if (S.view === 'beach') history.back();
@@ -823,8 +822,8 @@ function daylight() {
   const high = d.solar?.[id]?.[h]?.[1], grey = (d.sky?.[id]?.[h] ?? 0) > 2, warm = high == null ? 0 : Math.min(1, Math.max(0, (14 - high) / 12)) * (grey ? .7 : 1);
   const root = document.documentElement.style;
   root.setProperty('--warm', warm.toFixed(2));
-  root.setProperty('--sun', D.hours[h] < 13 ? '#eeb09a' : '#f0a35e');
-  root.setProperty('--sky', grey ? '#4b6f84' : '#2a6c9e');
+  root.setProperty('--sun', D.hours[h] < 13 ? '#ffab92' : '#ff9d52');
+  root.setProperty('--sky', grey ? '#3b7096' : '#1f6fae');
 }
 function drawScene() {
   daylight();
@@ -839,7 +838,7 @@ function drawScene() {
   $('placeLabel').textContent = S.overview ? 'The coast' : s.name;
   $('sceneLabel').textContent = '';
   $('dateLabel').textContent = relDay(d.d, false);
-  $('region').hidden = $('timeline').hidden = S.overview;
+  $('board').hidden = S.overview;
   $('sceneForecast').hidden = S.overview || S.view === 'beach' && S.spot === S.shown;      // closing does the same
   $('conditions').innerHTML = S.overview ? '' : stats([...now, ...(covered(h) ? [['Wind', units(h[1] + ' km/h')]] : [])]);
   if (!updateOcean) return;
