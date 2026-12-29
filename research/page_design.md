@@ -4,7 +4,7 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 
 ## Four steps
 
-1. **How do you surf?** Four levels, each with its wave drawn against the same surfer. Stance, fitness and board are optional and say what we assume. The profile stays in this browser (`surf-profile`), the level in the header changes it.
+1. **How do you surf?** Four levels, each with its wave drawn against the same surfer. Stance, fitness and board are optional. The profile stays in this browser (`surf-profile`), the level in the header changes it.
 2. **Where and when.** The live wave of the best beach from edge to edge. In the sky: "Best today", the beach, score and hours. On one glass card: the days, then waves, wind and crowd. Below it the other beaches as a list, on a computer as a table with the hours. **Map** opens the coast in full.
 3. **The beach.** The same top with the wave of this beach at the chosen hour, a line to drag through the day, **Next set** and fullscreen. Then one card: the facts of the hour first, the whole day (Hourly) below it. The map of the beach, the webcam.
 4. **Before you surf.** What can hurt here today, then wetsuit and car park. Everything else is folded.
@@ -25,16 +25,21 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 
 - **One number per beach.** List, day strip, coast map and beach page show the same score for the same profile and hours (`ranking()` in `web/app.js`, `rank()` in `engine/recommend.js`). Only the hour table shows single hours.
 - **The best score comes first**, but never above a beach with a dangerous current at its best hour. Today counts from now: hours that are over are grey.
+- **What the picture shows is not written beside it** (Florian, 29 Dec 2026: "I can see it myself"). The score has a word only when its colour does not say it ("Look first", "Unsure"). On a computer the tall pieces of the day are the best time, on a phone the time stands in words. The line of hours shows the time, no field repeats it. The map shows left, right, where a rock lies and where the way out leads: below it stands only the rest, and a name that is on the map with nothing to add is not listed. A grey peak says why, yours say nothing.
+- **The line under the score names what is wrong,** nothing else: "Strong current.", never "Good size, but …".
+- **A column carries its unit in the head,** not in every cell.
+- **Beaches that are not worth it have a reason, no number.**
 - **Every value has a label.** An icon never stands alone, except where the column says what it is.
 - **No emergency hints** (Florian, 29 Dec 2026): no 112, no hospital, no lifeguards, no beach patrol. Surfers are careful by themselves.
-- **The footer is one line:** "Forecast from …". It opens the accuracy page, where the sources stand.
+- **The footer is one line:** "Forecast from …", on the forecast and the beaches. It opens the accuracy page, where the sources stand.
+- **The accuracy page is one number and a table:** forecast and seen, only where somebody saw a size.
 - **Changing the beach is a flight over the map:** up, across, down, as in the overview.
 - **Only real danger stands at the top** (Florian, 29 Dec 2026): official warnings, storms and thunder. Rocks, currents, low tide and sun are plain facts under "Before you surf", without colour. "Look first" on the score stays for a dangerous current, for beginners also for a strong one.
 - **About surfing, not about the drive.** No departure or arrival times, no minutes of driving in the list, no directions button. The car park under "Before you surf" opens the map. What a webcam showed at one moment stands with the reports of that beach, not on the start page.
 - **The hour shows every fact at once**, in three groups in the order a surfer asks: Waves, Conditions, In the water (beginners: In the water before Conditions). No expander. "Explain" adds the notes.
 - **Tide times stand under their place on the curve.** One outside the light hours stands at the edge and gives way when one inside needs the room. No hint when it gets dark: surfers know.
 - **The map explains itself.** No legend sentences, no "seen from the shore", no car park or current in its list: they stand elsewhere on the page.
-- **The header holds two things:** the name on the left, the level on the right. On a beach: back, level, share. The days belong to what stands above them: all beaches on the start page, this beach on its own page.
+- **The header holds two things:** the name on the left, the level on the right. On a beach: back, level, share. On the accuracy page: back. The days belong to what stands above them: all beaches on the start page, this beach on its own page.
 - **One fact, one place.** Current and rocks are one entry. The list never repeats what the answer above it names. One button opens all other beaches. No captions that name what the picture shows.
 - **The list is a table where there is room:** one straight line per beach, words without icons. The coloured pieces are the hours of the day.
 - **Cards side by side end level.**
