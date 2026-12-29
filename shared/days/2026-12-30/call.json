@@ -1,22 +1,22 @@
 {
- "made": "2026-12-29T06:15",
- "data": "2026-12-29T06:15",
+ "made": "2026-12-29T06:18",
+ "data": "2026-12-29T06:18",
  "kind": "forecast",
  "conf": "high",
  "swell": [
   [
    1.7,
-   12.6,
+   12.5,
    324
   ],
   [
    1.7,
-   12.9,
+   12.8,
    324
   ],
   [
    1.7,
-   13.2,
+   13.1,
    324
   ]
  ],
@@ -71,7 +71,7 @@
     "meia-praia",
     10,
     15,
-    7.2,
+    7.1,
     0.41,
     "Ankle to knee, clean, hardly any wind. Low tide around 13:00. Too full before 10:00."
    ],
@@ -88,7 +88,7 @@
     10,
     12,
     7.3,
-    0.57,
+    0.56,
     "Knee to waist, clean, hardly any wind. Mid tide, dropping. Too full before 10:00."
    ]
   ],
@@ -98,15 +98,15 @@
     10,
     12,
     7.2,
-    1.4,
+    1.39,
     "Shoulder to head high, clean, hardly any wind. Solid, lip may throw, long walls. Mid tide, dropping. Too low after 12:00."
    ],
    [
     "amado",
     8,
     11,
-    6.5,
-    2.03,
+    6.6,
+    2.02,
     "Overhead, clean, hardly any wind. Punchy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 11:00."
    ],
    [
@@ -124,7 +124,7 @@
     8,
     11,
     7.6,
-    2.14,
+    2.13,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ],
    [
@@ -132,7 +132,7 @@
     10,
     13,
     8.1,
-    2.42,
+    2.41,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws. Mid tide, dropping. Too windy after 13:00."
    ],
    [
@@ -140,7 +140,7 @@
     9,
     11,
     7.8,
-    2.55,
+    2.54,
     "Well overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ]
   ]
