@@ -29,32 +29,43 @@ const wideScreen = matchMedia('(min-width:1024px)');
 
 // ---------- who is surfing. Stays in this browser ----------
 const OPTIONS = {level: LEVELS, stance: ['regular', 'goofy'], board: ['foam', 'longboard', 'hybrid', 'fish', 'shortboard'], paddle: ['building', 'normal', 'strong']};
-function readProfile() {
-  try {
-    // The first entry in the previous format was the device owner's profile.
-    const saved = JSON.parse(localStorage.getItem('surf-profile')) ?? JSON.parse(localStorage.getItem('surf-group'))?.[0];
-    if (LEVELS.includes(saved?.level)) return Object.fromEntries(Object.entries(OPTIONS)
-      .filter(([key, choices]) => choices.includes(saved[key])).map(([key]) => [key, saved[key]]));
-    const level = localStorage.getItem('surf-level');
-    if (LEVELS.includes(level)) return {level};
-  } catch {}
-  return {};
+const MOST = 8;
+// Everybody who surfs, me first. The page always speaks to one of them (profile); only the plan of the start page is for all.
+function readCrew() {
+  const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const clean = p => {
+    const q = Object.fromEntries(Object.entries(OPTIONS).filter(([key, choices]) => choices.includes(p?.[key])).map(([key]) => [key, p[key]]));
+    if (typeof p?.name === 'string' && p.name.trim()) q.name = p.name.trim().slice(0, 16);
+    return q;
+  };
+  const me = clean(read('surf-profile')), saved = read('surf-group'), all = (Array.isArray(saved) ? saved : []).slice(0, MOST).map(clean).filter(p => p.level);
+  if (me.level) all[0] = {...me, ...(me.name || all[0]?.name ? {name: me.name || all[0].name} : {})};
+  if (!all.length) try { const level = localStorage.getItem('surf-level'); if (LEVELS.includes(level)) all.push({level}); } catch {}
+  return all.length ? all : [{}];
 }
-const profile = readProfile();
+const crew = readCrew();
+let profile = crew[0];
+const crowd = () => crew.filter(p => p.level);                  // somebody just added and still without a level does not count yet
+const group = () => crowd().length > 1;
+const called = p => p.name || (p === crew[0] ? 'You' : 'Friend ' + crew.indexOf(p));
 const memo = new Map();
 const once = (key, make) => { if (!memo.has(key)) memo.set(key, make()); return memo.get(key); };
 function profileChanged() {
   memo.clear();
-  if (!profile.level) return;
-  S.level = profile.level;
-  try { localStorage.setItem('surf-profile', JSON.stringify(profile)); } catch {}
+  if (profile.level) S.level = profile.level;
+  try {
+    if (crew[0].level) localStorage.setItem('surf-profile', JSON.stringify(crew[0]));
+    if (group()) localStorage.setItem('surf-group', JSON.stringify(crowd())); else localStorage.removeItem('surf-group');
+  } catch {}
 }
+// The page through the eyes of one of them.
+function speakTo(p) { if (p === profile || !p?.level) return; profile = p; profileChanged(); }
 
 const R = recommend(D), F = surfFacts(D);
 // Today counts from now plus the drive, not from when the page was built.
 const clockNow = i => { const t = localNow(); return D.days[i].d === t.slice(0, 10) ? +t.slice(11, 13) + t.slice(14, 16) / 60 : undefined; };
 // Somebody who can't ride every peak yet needs one that suits: the peaks on the map say so.
-const peakless = id => { const p = D.maps?.[id]?.peaks; return profile.level === 'intermediate' && !!p?.length && p.every(x => x.lv > 1); };
+const peakless = (id, who = profile) => { const p = D.maps?.[id]?.peaks; return who.level === 'intermediate' && !!p?.length && p.every(x => x.lv > 1); };
 const risky = (d, r) => { const f = F.row(d, r.spot, profile, r); return f?.current?.tone === 'danger' || f?.wind?.tone === 'danger'; };      // wind only for beginners: it carries them out to sea
 // The highest score comes first, but never above a dangerous current or wind. With the same score the beach that is nearer or better known.
 const ranking = (i = S.day) => once('rank' + i, () => R.rank([profile], D.days[i], clockNow(i)).map(r => r.from == null ? r : {...r, open: bestHour(D.days[i], r)}).map(r => ({...r, ok: r.ok && !peakless(r.spot), risk: r.ok && risky(D.days[i], r)}))
@@ -66,6 +77,15 @@ function bestHour(d, r) {
   for (let h = start; h < r.to; h++) { const i = D.hours.indexOf(h); if (i >= 0 && value(i) > value(best)) best = i; }
   return best;
 }
+// The plan for everybody: one beach, or one area with a beach each, at the same hours. Where that does not work, everybody's own best beach.
+// {kind: 'one', 'area', 'apart' or 'none', area, from, until, people: [{who, spot, score, from, until}]}. Somebody without a good beach has spot null.
+const planner = recommend({...D, people: {...D.people, spots: Object.fromEntries(Object.entries(D.people.spots).map(([id, s]) => [id, D.maps?.[id]?.peaks?.length && D.maps[id].peaks.every(x => x.lv > 1) ? {...s, quality: {...s.quality, intermediate: 0}} : s]))}});
+const plan = (i = S.day) => once('plan' + i, () => {
+  const all = crowd(), d = D.days[i], t = planner.together(all, d, clockNow(i));
+  if (t && !over(d, t.until) && t.people.every(p => p.spot)) return {...t, kind: new Set(t.people.map(p => p.spot)).size > 1 ? 'area' : 'one', people: t.people.map((p, k) => ({who: all[k], spot: p.spot, score: p.score, from: t.from, until: t.until}))};
+  const own = all.map(who => { const r = R.rank([who], d, clockNow(i)).find(r => r.ok && !over(d, r.until) && !peakless(r.spot, who)); return {who, spot: r?.spot ?? null, score: r?.score ?? null, from: r?.from, until: r?.until}; });
+  return {kind: own.some(p => p.spot) ? 'apart' : 'none', people: own};
+});
 const over = (d, until) => until != null && d.d + 'T' + until <= localNow();
 const good = (i = S.day) => ranking(i).filter(r => r.ok && !over(D.days[i], r.until));
 const dayScore = i => good(i)[0]?.score ?? null;
