@@ -55,9 +55,11 @@ def hourly(spots, hours, at, light, crowded):
 
     Beaches in the order of data["spots"], without their names to keep the page small.
     clean[beach][hour]  wind and tide in 1/1000. left[beach]: share of lefts that day in %. waves[beach][hour]: see offer().
-    closed: {beach: one digit per hour of the page}, only beaches with such an hour: 1 closed for beginners and intermediates (official orange warning), 2 for everybody (red, thunder)."""
+    closed: {beach: one digit per hour of the page}, only beaches with such an hour: 1 closed for beginners and intermediates (official orange warning), 2 for everybody (red, thunder).
+    pull: the same with 1 where the current is too strong for beginners, in hours they would get a score for, without the zeros at the end. No window of theirs contains one, the score stays."""
     shut = {s["id"]: "".join(str(closed(hours[s["id"]][i])) for i in at) for s in spots}
-    return {"closed": {k: v for k, v in shut.items() if v.strip("0")},
+    pull = {s["id"]: "".join(str(int(pulls(r) and r["fit"]["beginner"] > 0)) for r in (hours[s["id"]][i] for i in at)) for s in spots}
+    return {"closed": {k: v for k, v in shut.items() if v.strip("0")}, "pull": {k: v.rstrip("0") for k, v in pull.items() if v.strip("0")},
             "clean": [[clean(s, hours[s["id"]][i]) for i in at] for s in spots],
             "left": [left(s, [hours[s["id"]][i] for i in light]) for s in spots],
             "waves": [[offer(s, hours[s["id"]][i], crowded(s["id"], i)) for i in at] for s in spots]}
@@ -68,6 +70,11 @@ def closed(r):
     import session
     who = r.get("closed", ())
     return 2 if "expert" in who or r["storm"] >= session.STORMY else 1 if "beginner" in who else 0
+
+
+def pulls(r):
+    """A current too strong for somebody who is learning: faster than tired arms. Their hours at Mareta that got four stars (27 and 28 Dec 2026) had at most a noticeable one."""
+    return (r.get("current") or {}).get("word") in ("strong", "dangerous")
 
 
 def clean(spot, r):
@@ -186,6 +193,10 @@ class Recommend:
         r, shut = day["h"][spot][n], day["personal"]["closed"].get(spot)
         return r[0] is not None and r[1] is not None and not (shut and int(shut[n]) >= (1 if q["level"] in LEARNING else 2))
 
+    def _barred(self, q, day, spot, n):
+        """The current is too strong for a beginner. The hour keeps its score, but no window may contain it."""
+        return q["level"] == "beginner" and day["personal"].get("pull", {}).get(spot, "")[n:n + 1] == "1"
+
     def _hour(self, q, day, spot, n):
         """(score, rating of the level) at place n of the page's hours, or None when it is not open."""
         if not self._open(q, day, spot, n):
@@ -243,7 +254,7 @@ class Recommend:
         for s in self.D["spots"]:
             id = s["id"]
             hours = [self._hour(q, day, id, n) for n in at]
-            fit = [None if x is None else x[0] for x in hours]
+            fit = [None if x is None or self._barred(q, day, id, n) else x[0] for x, n in zip(hours, at)]
             w = self._window(fit, at)
             if not w:
                 continue
@@ -278,7 +289,7 @@ class Recommend:
         if not go:
             return None
         ids = [s["id"] for s in self.D["spots"]]
-        got = [{id: [(self._hour(Q[i], day, id, n) or (0,))[0] for n in at] for id in ids} for i in go]
+        got = [{id: [0 if self._barred(Q[i], day, id, n) else (self._hour(Q[i], day, id, n) or (0,))[0] for n in at] for id in ids} for i in go]
         areas = {}
         for id in ids:
             areas.setdefault(self.P["spots"][id]["area"] or id, []).append(id)

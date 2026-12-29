@@ -64,13 +64,14 @@ def shut(warn, region, at):
     return 3 if 3 in (waves, level("wind"), level("thunder")) else waves
 
 
-def window(rows, level):
+def window(rows, level, pull=True):
     """The best two hours, stretched for as long as it stays nearly as good (five hours at most). None when there are no two hours in a row.
 
     rows: [(hour, model row)] in daylight. Hours with missing wind or waves are gaps: a window never touches or crosses one.
+    Nor, for beginners, an hour with a strong current. Its score stays as it is. pull=False asks what there would be without that rule.
     """
     fit = [r["fit"][level] for _, r in rows]
-    good = [available(r, level) for _, r in rows]
+    good = [available(r, level) and not (pull and level == "beginner" and recommend.pulls(r)) for _, r in rows]
     joined = [good[i] and good[i + 1] and rows[i + 1][0] == rows[i][0] + 1 for i in range(len(rows) - 1)]
     if not any(joined):
         return None
@@ -148,6 +149,8 @@ def why_not(day_rows, level, spots):
     if not faces:
         return "No daylight left."
     if level == "beginner":
+        if any(w and w["score"] >= MIN_SCORE[level] for w in (window(day_rows[s["id"]], level, pull=False) for s in ok)):
+            return "The current is too strong for beginners."
         return "Too big or rough everywhere for beginners." if min(faces) > 1.0 else "Too windy or too small to learn on."
     if max(faces) < .8:
         return "Too small everywhere."

@@ -356,6 +356,12 @@ def sessions():
     check("an orange warning closes the hour for intermediates too, not for advanced", not build.window(rows, "intermediate") and bool(build.window(rows, "advanced")))
     rows[1] = (9, dict(open_hour, closed=("beginner",)))
     check("an hour closed for beginners closes nothing for experts", not build.window(rows, "beginner") and bool(build.window(rows, "expert")))
+    rows = [(h, dict(open_hour, ws=.9, current={"word": word})) for h, word in ((8, "noticeable"), (9, "weak"), (10, "strong"), (11, "dangerous"), (12, "weak"))]
+    span = lambda *a, **k: (lambda w: w and (w["from"], w["to"]))(build.window(rows, *a, **k))
+    check("beginners never get an hour with a strong current, the others do", span("beginner") == (8, 10) and span("beginner", pull=False) == span("intermediate") == span("advanced") == (8, 13), (span("beginner"), span("advanced")))
+    check("two hours apart are no session: then the reason is the current", not build.window(rows[2:], "beginner")
+          and build.why_not({"mareta": rows[2:]}, "beginner", [S["mareta"]]) == "The current is too strong for beginners.")
+    rows = [(h, open_hour) for h in (8, 9, 10)]
     for reason in ({"closed": model.LEVELS}, {"storm": session.STORMY}):
         rows[1] = (9, dict(open_hour, fit=dict.fromkeys(model.LEVELS, 0), **reason))
         check(f"no session across {reason}", not build.window(rows, "expert"))      # group picks: engine/people_check.py

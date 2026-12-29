@@ -132,6 +132,17 @@ def rules(D):
     into = [(p, x) for p in all_ for x in [R.best(p, d)] if x and any(shut(p, x["spot"], h) for h in range(x["from"], x["to"]))]
     into += [(g, x) for g in map(list, itertools.combinations_with_replacement(ALL.values(), 2)) for t in [R.together(g, d)] if t for p, x in zip(g, t["people"]) if x["spot"] and any(shut(p, x["spot"], h) for h in range(t["from"], t["to"]))]
     check("no window, alone or together, contains a closed hour or a gap", not into, into[:2])
+    learners = [p for p in all_ if p["level"] == "beginner"]
+    strong = lambda day, s, h: day["personal"]["pull"].get(s, "")[H.index(h):H.index(h) + 1] == "1"
+    marked = [(day, s, n) for day in D["days"] for s, v in day["personal"]["pull"].items() for n, x in enumerate(v) if x == "1"]
+    swept = [(day["d"], p, x) for day in D["days"] for p in learners for x in [R.best(p, day)] if x and any(strong(day, x["spot"], h) for h in range(x["from"], x["to"]))]
+    swept += [(day["d"], g, x) for day in D["days"] for g in ([who("beginner"), who("advanced")], [who("beginner", None, "shortboard"), who("expert")], [who("beginner"), who("intermediate")]) for t in [R.together(g, day)] if t
+              for p, x in zip(g, t["people"]) if p["level"] == "beginner" and x["spot"] and any(strong(day, x["spot"], h) for h in range(t["from"], t["to"]))]
+    swept += [(day["d"], s, w) for day in D["days"] for s, w in day["best"]["beginner"].items() if any(strong(day, s, h) for h in range(w[0], w[1]))]
+    check("no window for a beginner, alone or together, contains a strong current", marked and not swept, (len(marked), swept[:2]))
+    told = [(day["d"], s, n) for day in D["days"] for s, flow in (day["current"] or {}).items() for n, c in enumerate(flow) if c and (c[2] >= 2 and day["h"][s][n][6] > 0) != ((day["d"], s, n) in {(a["d"], b, c_) for a, b, c_ in marked})]
+    check("and exactly the hours the page calls strong or dangerous are marked", not told, told[:3])
+    check("such an hour keeps its score", all(R.score(who("beginner"), day, s, H[n])["score"] == day["h"][s][n][6] for day, s, n in marked if day["personal"]["closed"].get(s, "0" * 24)[n] == "0"))
     tempting = copy.deepcopy(d)
     for s in spots:                                             # perfect everywhere, also in the closed hours: an average would swallow them
         for r in tempting["h"][s]:
