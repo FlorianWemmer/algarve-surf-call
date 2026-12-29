@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T06:18",
- "data": "2026-12-29T06:18",
+ "made": "2026-12-29T06:21",
+ "data": "2026-12-29T06:20",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -76,20 +76,20 @@
     "Ankle to knee, clean, hardly any wind. Low tide around 13:00. Too full before 10:00."
    ],
    [
-    "burgau",
-    9,
-    12,
-    6.5,
-    0.47,
-    "Ankle to knee, clean, hardly any wind. Mid tide, dropping. Too low after 12:00."
-   ],
-   [
     "praia-da-rocha",
     10,
     12,
     7.3,
     0.56,
     "Knee to waist, clean, hardly any wind. Mid tide, dropping. Too full before 10:00."
+   ],
+   [
+    "salema",
+    11,
+    16,
+    6.3,
+    0.52,
+    "Knee to waist, clean, light NW offshore. Low tide around 13:00."
    ]
   ],
   "advanced": [
@@ -97,7 +97,7 @@
     "arrifana",
     10,
     12,
-    7.2,
+    7.1,
     1.39,
     "Shoulder to head high, clean, hardly any wind. Solid, lip may throw, long walls. Mid tide, dropping. Too low after 12:00."
    ],
@@ -123,7 +123,7 @@
     "castelejo",
     8,
     11,
-    7.6,
+    7.5,
     2.13,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ],
@@ -140,7 +140,7 @@
     9,
     11,
     7.8,
-    2.54,
+    2.53,
     "Well overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ]
   ]
