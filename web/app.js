@@ -1075,12 +1075,14 @@ const sources = () => `<summary>Sources${icon('chevron-down', 20)}</summary><div
   <section><h3>Map</h3><p>Map data © ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors')}. Regional terrain via ${link('https://github.com/tilezen/joerd/blob/master/docs/attribution.md', 'Mapzen')}, produced using Copernicus data and information funded by the European Union (EU-DEM).</p></section></div>`;
 
 // ---------- 4. the 3D scene: behind the call on the start page and on every beach, or full screen ----------
-let updateOcean, sea;
+let updateOcean, sea, sceneOpen = false;
 function loadSea() {
   return sea ??= import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js')
-    .then(three => { updateOcean = oceanScene(three, $('ocean')); $('ocean').hidden = false; $('scene').classList.remove('wait'); drawScene(); })
+    .then(three => { updateOcean = oceanScene(three, $('ocean'), () => { sceneOpen = true; $('scene').classList.remove('wait'); drawScene(); }); $('ocean').hidden = false; drawScene(); })      // it fades in once its first picture is complete
     .catch(() => { sea = null; $('ocean').hidden = true; $('status').hidden = false; $('status').textContent = 'The 3D view can’t load right now. Everything else works.'; });      // the next beach tries again
 }
+// Slow work waits while the camera is on its way.
+const whenCalm = run => updateOcean?.flying?.() ? setTimeout(whenCalm, 150, run) : run();
 function placeScene(mode) {
   const box = $('scene');
   S.mode = mode;
@@ -1091,8 +1093,8 @@ function placeScene(mode) {
   $('ocean').tabIndex = mode === 'still' ? -1 : 0;
   if (mode === 'still' && THRIFTY && !updateOcean) mode = S.mode = null, box.hidden = true;      // saves data: the 3D view comes with a tap on fullscreen
   if (!mode) { if (box.parentNode !== document.body) document.body.append(box); return; }
-  box.className = mode + (updateOcean ? '' : ' wait');
-  if (!updateOcean) $('status').textContent = S.overview ? 'Loading the coast…' : 'Loading the beach…';
+  box.className = mode + (sceneOpen ? '' : ' wait');
+  if (!sceneOpen) $('status').textContent = S.overview ? 'Loading the coast…' : 'Loading the beach…';
   const home = mode === 'still' ? $('wave') : document.body;
   if (box.parentNode !== home) home.prepend(box);
   if (mode === 'still') S.overview = false;
@@ -1223,7 +1225,7 @@ function drawScene() {
   if (coast) drawMarks();
   if (!updateOcean) return;
   const missing = !S.overview && !covered(h), pending = !S.overview && !survey.beaches;
-  $('status').hidden = !(missing || pending);
+  $('status').hidden = !(missing || pending || !sceneOpen);
   if (missing || pending) $('status').textContent = missing ? 'No data for this hour' : 'Loading the beach…';
   $('play').hidden = S.overview || pending || missing;
   $('nextSet').hidden = $('play').hidden || !h[0];
