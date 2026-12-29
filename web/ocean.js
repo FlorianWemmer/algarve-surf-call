@@ -288,9 +288,11 @@ void main() {
 // Reconstruct a short ballistic arc from the most recent crest at each
 // sample. No readback or particle history, so paused flights stay coherent.
 function crestSpray(T,uniforms) {
-  const count = 1536, seeds = new Float32Array(3*count);
+  const count = 2048, seeds = new Float32Array(3*count);
   for (let i=0;i<count;i++) {
-    seeds[3*i] = 100*((i+.5)/count-.5);
+    // Concentrate mist near the main peak and thin it toward the shoulders.
+    const x=2*(i+.5)/count-1;
+    seeds[3*i] = x*(15+35*x*x);
     seeds[3*i+1] = i*.75487766%1;
     seeds[3*i+2] = i*.56984029%1;
   }
@@ -299,7 +301,9 @@ function crestSpray(T,uniforms) {
   const spray = new T.Points(geometry,new T.ShaderMaterial({
     uniforms, transparent:true, depthWrite:false,
     vertexShader:waves+`
-      uniform float pixelHeight, drift;
+      uniform float pixelHeight;
+      uniform vec2 windVelocity;
+      varying vec2 patchUV;
       varying float opacity;
       void main(){
         float x=position.x, u=position.z;
@@ -321,19 +325,25 @@ function crestSpray(T,uniforms) {
         // Once airborne, travel normal to the displaced crest in world space.
         float slope = halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
         vec2 motion = .65*omega/k*normalize(vec2(slope*incidence.y-incidence.x,incidence.y));
-        p+=age*vec3(1.4*(u-.5)+motion.x,launch-4.905*age,motion.y+2.*wind*drift);
+        // Approximate wind entrainment over the droplet flight.
+        vec2 travel=motion+.5*t*windVelocity;
+        p+=age*vec3(1.4*(u-.5)+travel.x,launch-4.905*age,travel.y);
+        patchUV=vec2(u,d)*.15;
         vec4 eye=viewMatrix*vec4(p,1.);
-        float size=.5*pixelHeight*projectionMatrix[1][1]*(.04+.14*u)/max(.15,-eye.z);
-        opacity=strength*smoothstep(.0,.12,t)*(1.-smoothstep(.38,1.,t))*min(1.,size);
-        gl_PointSize=clamp(size,1.,12.);
+        float size=.5*pixelHeight*projectionMatrix[1][1]*(.29+.37*u+.44*t)/max(.15,-eye.z);
+        opacity=.34*strength*smoothstep(1.,2.5,-eye.z)*smoothstep(.0,.12,t)*(1.-smoothstep(.38,1.,t))*min(1.,size);
+        gl_PointSize=clamp(size,1.,75.);
         gl_Position=projectionMatrix*eye;
       }`,
     fragmentShader:`
       uniform vec3 sceneTint;
+      uniform sampler2D grain;
+      varying vec2 patchUV;
       varying float opacity;
       void main(){
         vec2 p=2.*gl_PointCoord-1.;
-        gl_FragColor=vec4(vec3(.94,.99,1.)*sceneTint,opacity*(1.-smoothstep(.05,1.,dot(p,p))));
+        float mist=mix(.12,1.15,texture2D(grain,patchUV+p*.047).r);
+        gl_FragColor=vec4(vec3(.94,.99,1.)*sceneTint,opacity*(1.-smoothstep(.0,1.,dot(p,p)))*mist);
       }`
   }));
   spray.frustumCulled=false;
@@ -361,7 +371,7 @@ uniform float directSun;
 uniform sampler2D grain;
 uniform float clock;
 float noiseAt(vec2 p){return texture2D(grain,p/256.).r;}
-uniform vec2 cloudFlow;
+uniform vec2 windVelocity;
 uniform float cloudBias;
 #ifdef VOLUME_SKY
 uniform int cloudSteps;
@@ -372,7 +382,7 @@ vec3 sky(vec3 v){
   vec3 dusk=vec3(.85,.78,.70)+vec3(.14,.04,0.)*sun;
   vec3 horizon=mix(vec3(.92,.92,.88),dusk,warm);
   vec3 c=mix(horizon,vec3(.16,.45,.72),1.-exp(-4.2*h));
-  vec2 drift=cloudFlow*clock/1200.;
+  vec2 drift=windVelocity*clock/1200.;
   vec2 ray=v.xz/max(.055,h);
   float haze=smoothstep(.05,.23,h);
   float transmission=1.;
@@ -2047,7 +2057,7 @@ function oceanScene(T, canvas) {
   uniforms.crossing={value:new T.Vector4()};
   uniforms.cloudSteps={value:5};
   uniforms.cloudBias={value:0};
-  uniforms.cloudFlow={value:new T.Vector2()};
+  uniforms.windVelocity={value:new T.Vector2()};
   // Keep the cheap layer for reflections, touch devices and WebGL 1.
   // No new program compilation as the existing frame budget changes.
   const volume=renderer.capabilities.isWebGL2 && !matchMedia('(pointer:coarse)').matches;
@@ -2614,7 +2624,7 @@ function oceanScene(T, canvas) {
     // The model gives meteorological direction from and wind speed in km/h.
     const from=((h[3]??0)-spot.facing)*Math.PI/180;
     const metres=h[3]==null ? 0 : (h[1]??0)/3.6;
-    uniforms.cloudFlow.value.set(-Math.sin(from)*metres,Math.cos(from)*metres);
+    uniforms.windVelocity.value.set(-Math.sin(from)*metres,Math.cos(from)*metres);
     groundDirty=true;
     const crossing = breakContour(spot,uniforms.tide.value,h[0],uniforms.bay.value);
     const width = uniforms.halfWidth.value = crossing?.width ?? 0;
