@@ -1852,7 +1852,7 @@ vec3 air(vec3 colour, vec3 point, float weight) {
   vec3 path = cameraPosition-point;
   float range = length(path);
   // Illustrative coastal air, not a visibility observation. Integrate
-  // aerosol and molecular extinction through two exponential layers.
+  // aerosol and molecular extinction through exponential layers.
   // ACE-2 Sagres optical depth .15 in one 1200 m aerosol layer,
   // plus molecular extinction at 550 nm. The third layer is the salt the
   // surf throws up: 14 m deep, it softens where the sea ends and the foot of
@@ -7071,7 +7071,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
 
   // Concentrate vertices in the break and use wider spacing offshore.
   // At 34 km less than 1% of the near-surface sea colour survives
-  // the two-layer haze in air(). Hide the edge before the sky plane.
+  // the haze in air(). Hide the edge before the sky plane.
   const horizon=34000;
   function seaMesh(columns,rows,middle) {
   const grid = new T.PlaneGeometry(2,2,columns,rows);
