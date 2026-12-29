@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = ['shore','ocean'].map(name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8')).join('\n');
-const {planTrips,tripAt,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
+const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({planTrips,tripAt,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
+  '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
 
 // Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
@@ -257,8 +257,8 @@ survey.rocks.test=[];
 // From the car into the water and back: every stage in its order, nobody jumps, feet on dry land or
 // afloat, and the round starts again where it ended.
 const level=(x,z)=>groundAt(spot,x,-29-(z-10));
-const parking={walk:[[40,-190],[60,-150],[60,-60]],drive:[[320,-240],[180,-230],[60,-200]],own:8,through:[],lamps:[],trees:[],
-  stalls:Array.from({length:8},(_,i)=>[40-2.6*i,-192,0])};
+const parking={walk:[[40,-190],[60,-150],[60,-60]],drive:[[320,-240],[180,-230],[60,-200]],own:8,lot:20,through:[],lamps:[],trees:[],
+  stalls:Array.from({length:20},(_,i)=>[40-2.6*i,-192,0])};
 planTrips(day,{access:parking,offset:10,lateral:0,level,bend:()=>0,laneDepth});
 assert.equal(day.crew.length,8);
 const cycle=day.crew[0].trip.cycle;
@@ -290,6 +290,28 @@ for (const base of day.crew) {
   assert.equal(stays(base,sit+10,sit+40),true);
   assert.equal(stays(base,sit-30,sit+10),false);
   assert.equal(stays(base,sit+trip.spans.sit-10,sit+trip.spans.sit+10),false);
+}
+// No two cars are ever in the same place, moving or parked.
+for (let t=0;t<cycle;t+=.7) {
+  const cars=day.crew.map(b=>{ const {car}=tripAt(b.trip,t); return car && {...car,kind:ownKind(b.trip.n)}; });
+  cars.forEach((a,i)=>cars.slice(0,i).forEach(b=>assert.ok(!a || !b || !boxesTouch(a,b,0),`cars meet at ${t}`)));
+}
+assert.equal(boxesTouch({x:0,z:0,yaw:0,kind:0},{x:1.9,z:0,yaw:0,kind:0},0),false);
+assert.equal(boxesTouch({x:0,z:0,yaw:0,kind:0},{x:1.9,z:0,yaw:.6,kind:0},0),true);
+// A road on a slope is cut in: no ground above the road, no gap in the mesh, no wall beside it.
+{
+  const xyz=[], tri=[], n=9, slope=.7;
+  for (let j=0;j<n;j++) for (let i=0;i<n;i++) { xyz.push(20*(i-4),60+slope*20*(i-4),-29+20*(j-4)); if (i<n-1 && j<n-1) { const k=j*n+i; tri.push(k,k+1,k+n,k+1,k+n+1,k+n); } }
+  const drawn=()=>complete(indexHeights({attributes:{position:{array:xyz}},index:{array:tri}},20));
+  const [road]=complete(roadRows([{points:[{x:3,z:-90},{x:3,z:30}],width:5.5}],drawn(),true)), area=()=>{ let sum=0; for (let i=0;i<tri.length;i+=3) { const [a,b,c]=[0,1,2].map(k=>3*tri[i+k]); sum+=(xyz[b]-xyz[a])*(xyz[c+2]-xyz[a+2])-(xyz[c]-xyz[a])*(xyz[b+2]-xyz[a+2]); } return sum; };
+  const before=area();
+  complete(gradeRoads(xyz,tri,[road],1.7));
+  near(area(),before,1e-3);
+  const after=drawn();
+  for (const {x,z,y,edge} of road.rows.slice(4,-4)) {
+    for (let u=-1;u<=1;u+=.25) assert.ok(after(x+u*(road.half+edge),z)<y && after(x+u*(road.half+edge),z)>y-.6);
+    for (const u of [-16,16]) near(after(x+u,z),60+slope*(x+u),1.2);
+  }
 }
 let afloat=0;
 for (let i=0;i<400;i++) afloat+=day.crew.filter(b=>tripAt(b.trip,cycle*i/400).person?.water).length/400;

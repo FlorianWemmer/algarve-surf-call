@@ -15,7 +15,8 @@ KX, KY = 111320 * math.cos(math.radians(37.1)), 110960      # as engine/beachmap
 N, STEP = 81, 20                                            # the survey: cells and their size
 EDGE, CELL = 780, 4                                         # metres from the marker, size of a cell of the search
 WIDTH = {"motorway": 9, "trunk": 9, "primary": 8, "secondary": 7, "tertiary": 6, "unclassified": 5, "residential": 5.5, "living_street": 4.5, "service": 3.5, "pedestrian": 5}
-CARS = {**{k: 1 for k in ("motorway", "trunk", "primary", "secondary", "tertiary")}, "unclassified": 1.3, "residential": 1.6, "living_street": 2, "service": 2.2, "track": 4}
+CARS = {**{k: 1 for k in ("motorway", "trunk", "primary", "secondary", "tertiary")}, "unclassified": 1.3, "residential": 1.6, "living_street": 2, "service": 7, "track": 12}
+DRAWN = 4.5                                                 # narrower ones are not drawn as a road, no traffic there
 STALL, LANE = (2.6, 5.0), 6.0
 NEAREST = 8                                                 # stalls kept free for those who are seen arriving
 
@@ -227,14 +228,18 @@ class Place:
                 if all(inside(k, local) for k in corners):
                     x, y = a[0] + p * u[0] + q * v[0], a[1] + p * u[1] + q * v[1]
                     h = self.height((x, y))
-                    if h is not None and h > 1.5 and self.slope((x, y)) < .36:
+                    # A mapped car park can include the road that runs through it.
+                    clear = all(off((x, y), s, t) >= WIDTH[kind] / 2 + l / 2 + .3 for line, kind, _ in self.roads for s, t in zip(line, line[1:]))
+                    if clear and h is not None and h > 1.5 and self.slope((x, y)) < .36:
                         out.append((x, y, math.atan2(-look * v[0], look * v[1])))
                 p += w
         return out
 
-    def network(self):
+    def network(self, traffic=False):
         nodes, places = {}, {}
         for line, kind, raw in self.roads + [(line, "track", raw) for line, _, raw in self.paths if raw]:
+            if traffic and WIDTH.get(kind, 0) < DRAWN:
+                continue
             keys = [(round(p["lat"] * 1e6), round(p["lon"] * 1e6)) for p in raw]
             places.update(zip(keys, line))
             for a, b, p, q in zip(keys, keys[1:], line, line[1:]):
@@ -249,9 +254,9 @@ class Place:
         """The way from the edge of the survey to the car park, and roads that pass through."""
         nodes, places = self.network()
         if not nodes:
-            return [], []
+            return [], [], []
 
-        def reach(start):
+        def reach(start, nodes=nodes):
             far, back, heap = {start: 0}, {}, [(0, start)]
             while heap:
                 d, k = heapq.heappop(heap)
@@ -263,12 +268,14 @@ class Place:
                         heapq.heappush(heap, (d + step, n))
             return far, back
 
-        def line(back, k):
-            out = [places[k]]
+        def chain(back, k):
+            out = [k]
             while k in back:
                 k = back[k]
-                out.append(places[k])
-            return thin(out, .7)
+                out.append(k)
+            return out
+
+        line = lambda keys, places: thin([places[k] for k in keys], .7)
 
         rim = lambda k: max(map(abs, places[k])) > EDGE - 170
         # Skip pieces of road that end before they reach any other.
@@ -277,21 +284,33 @@ class Place:
             if any(map(rim, far)):
                 break
         ends = sorted((d - 1.2 * max(map(abs, places[k])), k) for k, d in far.items() if rim(k) and math.dist(places[k], goal) > 160) or sorted((-d, k) for k, d in far.items())
-        drive = line(back, ends[0][1])
-        through = []
+        keys = chain(back, ends[0][1])
+        drive, lanes, through = line(keys, places), [], []
+        nodes, streets = self.network(traffic=True)
+        # The last part often follows a lane that is not drawn with the town.
+        fresh = True
+        for a, b in zip(keys, keys[1:]):
+            if any(n == b for n, _ in nodes.get(a, [])):
+                fresh = True
+                continue
+            if fresh:
+                lanes.append([places[a]])
+            lanes[-1].append(places[b])
+            fresh = False
+        places = streets
         streets = [k for k in nodes if rim(k)]
         for k in streets[::max(1, len(streets) // 12)]:
-            far, back = reach(k)
+            far, back = reach(k, nodes)
             for n in streets:
                 if n in far and math.dist(places[k], places[n]) > 650:
-                    way = line(back, n)
+                    way = line(chain(back, n), places)
                     size = sum(map(math.dist, way, way[1:]))
                     through.append((far[n] / size + size / 4000, way))
         picks = []
         for _, way in sorted(through, key=lambda t: t[0]):
             if len(picks) < 2 and all(max(min(off(p, a, b) for a, b in zip(o, o[1:])) for p, _ in along(way, 40)) > 90 for o in picks):
                 picks.append(way)
-        return drive, picks
+        return drive, picks, [thin(l, .4) for l in lanes if sum(map(math.dist, l, l[1:])) > 60]
 
     def kerbside(self):
         """Cars, lamps and trees along the streets between houses."""
@@ -369,12 +388,13 @@ def build():
         lots = sorted((r for r, _ in place.lots), key=lambda r: math.dist(r[0], walk[0] if walk else (0, 0)))
         mine = sorted(place.stalls(ring), key=lambda s: math.dist(s[:2], walk[0])) if ring else []
         rest = [s for r in lots if r is not ring for s in place.stalls(r) if chance(*s) < .62]
-        drive, through = place.drives(walk[0]) if walk else ([], [])
+        drive, through, lanes = place.drives(walk[0]) if walk else ([], [], [])
         cars, lamps, trees = place.kerbside()
         middle = lambda p: math.dist(p[:2], walk[0] if walk else (0, 0))
         parked = mine[:NEAREST] + [s for s in mine[NEAREST:] if chance(*s) < .72][:70] + sorted(rest, key=middle)[:60] + sorted(cars, key=middle)[:70]
         close = [p for p in trees if math.hypot(*p) < 760]
-        out[id] = {"walk": whole(walk), "drive": whole(drive), "through": [whole(t) for t in through], "own": min(NEAREST, len(mine)),
+        lot = NEAREST + sum(chance(*s) < .72 for s in mine[NEAREST:][:70]) if len(mine) > NEAREST else len(mine)
+        out[id] = {"walk": whole(walk), "drive": whole(drive), "through": [whole(t) for t in through], "lanes": [[[round(x, 1), round(y, 1)] for x, y in l] for l in lanes], "own": min(NEAREST, len(mine)), "lot": lot,
                    "stalls": [[round(x, 1), round(y, 1), round(a, 2)] for x, y, a in parked],
                    "lamps": whole(sorted(lamps, key=middle)[:80]), "trees": whole(sorted(close, key=middle)[:140])}
         if id not in mapped and (ways := place.town()):
