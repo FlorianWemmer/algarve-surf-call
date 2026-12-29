@@ -447,12 +447,14 @@ def main(now=None, keep=False, raw=None, write=True):
     detail = {key: survey[key] for key in ("beaches", "rocks")}
     template = template.replace("/*GRID*/null", json.dumps(grid))
     template = template.replace("/*SURVEY*/null", json.dumps(detail, separators=(",", ":")).replace("</", "<\\/"))
-    # Only the visualisation needs wave headings. Keep the forecast and journals unchanged.
+    # Keep wave headings and local sun angles out of the forecast and journals.
     scene_days = []
     for day in days:
         at = [idx[f"{day['d']}T{h:02d}:00"] for h in HOURS]
         angles = {s["id"]: [currents.incidence(s, out["hours"][s["id"]][i]) for i in at] for s in spots}
-        scene_days.append(dict(day, incidence=angles))
+        solar = {s["id"]: [[round(v, 1) for v in session.sun(datetime.fromisoformat(times[i]), s["lat"], s["lon"])]
+                           for i in at] for s in spots}
+        scene_days.append(dict(day, incidence=angles, solar=solar))
     page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(dict(data, days=scene_days), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     (ROOT / "web/index.html").write_text(page, encoding="utf-8")
     return data

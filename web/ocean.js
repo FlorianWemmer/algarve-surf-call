@@ -19,10 +19,10 @@ uniform float bay[17];
 uniform float halfWidth;
 float contour(float x) {
   float j=clamp(8.+8.*x/halfWidth,0.,16.);
-  int i=min(15,int(j));
+  int i=int(min(15.,j));
   // Cubic interpolation avoids angular seams in the surface normals.
   float t=j-float(i), a=bay[i], b=bay[i+1];
-  float m=.5*(b-bay[max(0,i-1)]), n=.5*(bay[min(16,i+2)]-a);
+  float m=.5*(b-bay[i==0 ? 0 : i-1]), n=.5*(bay[i==15 ? 16 : i+2]-a);
   return mix(a,b,t*t*(3.-2.*t))+t*(1.-t)*((1.-t)*m-t*n);
 }
 float bankAt(float x) { return halfWidth>0. ? 29. : 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
@@ -177,6 +177,8 @@ vec3 air(vec3 colour, vec3 point, float weight) {
 
 // The same sky illuminates both the horizon and the Fresnel reflection.
 const light = `
+uniform vec3 sunDir;
+uniform float directSun;
 uniform sampler2D grain;
 uniform float clock;
 float noiseAt(vec2 p){return texture2D(grain,p/256.).r;}
@@ -186,8 +188,8 @@ vec3 sky(vec3 v){
   vec2 p = v.xz/(h+.02)*4. + vec2(.017*clock,0.);
   float cloud = .58*noiseAt(p)+.27*noiseAt(2.4*p)+.15*noiseAt(6.5*p);
   c = mix(c,vec3(1.,.98,.94),smoothstep(.49,.82,cloud)*smoothstep(.0,.28,h));
-  float sun = max(dot(v,normalize(vec3(.42,.23,-1.))),0.);
-  return c + vec3(1.,.84,.63)*(.42*pow(sun,32.)+1.3*pow(sun,2500.));
+  float sun = max(dot(v,sunDir),0.);
+  return c + directSun*vec3(1.,.84,.63)*(.42*pow(sun,32.)+1.3*pow(sun,2500.));
 }`;
 
 const water = light + atmosphere + `
@@ -197,7 +199,17 @@ varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam;
 uniform vec3 reef;
-uniform sampler2D bathymetry, shoreView;
+uniform sampler2D bathymetry, shoreView, riderView;
+#if __VERSION__ >= 300
+uniform highp sampler2DShadow groundDepth, riderDepth;
+uniform mat4 groundVP, riderVP;
+float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias) {
+  vec3 q=(vp*vec4(p,1.)).xyz*.5+.5;
+  q.z-=bias;
+  float edge=max(abs(q.x-.5),abs(q.y-.5));
+  return (1.-texture(depthMap,q))*(1.-smoothstep(.43,.5,edge));
+}
+#endif
 uniform mat4 shoreMatrix;
 uniform float shoreWeight;
 uniform vec4 bedFrame;
@@ -251,12 +263,27 @@ void main(){
     float clear=1.-gain*shore.a;
     visibility*=clear;
     bounce=bounce*clear+gain*shore.rgb;
+    // A reflected torso is close to the surface. Intersect the ray with
+    // its height plane instead of sampling at the distant cliff position.
+    vec4 rider=shoreMatrix*vec4(world+ray*(.46/max(.04,ray.y)),1.);
+    vec2 uvR=rider.xy/max(.05,rider.w);
+    float presence=shoreWeight*smoothstep(.01,.09,ray.y)*(1.-smoothstep(.87,1.,max(abs(uvR.x),abs(uvR.y))));
+    vec4 figure=texture2D(riderView,uvR*.5+.5,-1.);
+    visibility*=1.-presence*figure.a;
+    bounce=bounce*(1.-presence*figure.a)+presence*figure.rgb;
   }
-  vec3 c = mix(body,bounce,fresnel);
+  float shade=0.;
+#if __VERSION__ >= 300
+  if (directSun>0.) {
+    shade=directSun*max(shadowAt(groundDepth,groundVP,world,.08/2600.),
+                        shadowAt(riderDepth,riderVP,world,.025/2600.));
+  }
+#endif
+  vec3 c = mix(body*(1.-.51*shade),bounce,fresnel);
   c=mix(c,vec3(.043,.26,.27),.53*(1.-smoothstep(-.1,.45,swellNormal.y)));
-  float sun = max(dot(ray,normalize(vec3(.42,.23,-1.))),0.);
+  float sun = max(dot(ray,sunDir),0.);
   float spread = 1.+wind*2.+3.*smoothstep(50.,260.,r);
-  c += vec3(1.,.89,.7)*pow(sun,500./spread)*(1.65/spread)*visibility;
+  c += vec3(1.,.89,.7)*pow(sun,500./spread)*(1.65/spread)*visibility*directSun*(1.-shade);
   // Broken white water stretches shoreward and fragments into smaller patches.
   vec2 driftFoam = p-vec2(.12,1.12)*clock;
   float eddy = noiseAt(driftFoam*.23)+.4*noiseAt(driftFoam*.59);
@@ -275,6 +302,7 @@ void main(){
   float cover = smoothstep(.3,.67,max(froth,wash)+foam-.5+runup)*smoothstep(.1,.65,face);
   c *= 1.-.36*shoal;
   c = mix(c,vec3(.87,.96,.97)*(.63+.32*foam+.14*eddy),cover);
+  c*=1.-shade*(.06+.34*cover);
   gl_FragColor=vec4(air(c,world,1.),1.);
 }`;
 
@@ -431,7 +459,7 @@ function coastHeight(geometry,step) {
   };
 }
 
-function headlands(T, spot, grain, reef, tide) {
+function headlands(T, spot, grain, reef, {tide,sunDir,directSun}) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
   const bearing = spot.facing*Math.PI/180, c = Math.cos(bearing), s = Math.sin(bearing);
@@ -517,7 +545,7 @@ function headlands(T, spot, grain, reef, tide) {
   geometry.computeVertexNormals();
   geometry.userData.height=coastHeight(geometry,step);
   return new T.Mesh(geometry,new T.ShaderMaterial({
-    side:T.DoubleSide, uniforms:{grain:{value:grain},tide,
+    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
     vertexShader:`
@@ -534,7 +562,8 @@ function headlands(T, spot, grain, reef, tide) {
       }`,
     fragmentShader:atmosphere+`
       uniform sampler2D grain;
-      uniform float schist, zavial;
+      uniform vec3 sunDir;
+      uniform float schist, zavial, directSun;
       varying vec3 point, slope, bed;
       varying float stone;
       vec3 grain3(vec3 p, vec3 w){
@@ -571,8 +600,7 @@ function headlands(T, spot, grain, reef, tide) {
         vec3 n=normalize(mix(base,flatN,.08+.42*stone));
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
         n=normalize(n-grad/max(1.e-7,length(cross(dx,dy))));
-        vec3 sun=normalize(vec3(.42,.23,-1.));
-        float direct=max(0.,dot(n,sun));
+        float direct=directSun*max(0.,dot(n,sunDir));
         vec3 rock=mix(vec3(.70,.54,.38),vec3(.34,.32,.30),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
         rock*=.47+.32*macro.b+.36*chips.g+.23*strata+.15*grit.g-.28*fissure;
@@ -648,6 +676,8 @@ function makeRider(T,scene,sea) {
   const material = new T.ShaderMaterial({
     uniforms:sea,
     vertexShader: waves + `
+      uniform vec3 sunDir;
+      uniform float directSun;
       attribute vec4 stance;
       attribute vec2 duck;
       varying vec3 tint;
@@ -669,7 +699,7 @@ function makeRider(T,scene,sea) {
         mat3 m = mat3(instanceMatrix);
         vec3 n = normalize(basis*m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
         level=p.y;
-        tint = instanceColor*(.56+.44*max(0.,dot(n,normalize(vec3(.5,1.,-.3))))) + .09*pow(1.-abs(dot(normalize(cameraPosition-p),n)),3.);
+        tint = instanceColor*(.58+.55*directSun*max(0.,dot(n,sunDir))) + .09*pow(1.-abs(dot(normalize(cameraPosition-p),n)),3.);
         gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
       }`,
     fragmentShader:`varying vec3 tint;
@@ -1237,9 +1267,9 @@ function oceanScene(T, canvas) {
   grain.magFilter = T.LinearFilter;
   grain.needsUpdate = true;
   // Store the useful depth range in decimetres in one filtered channel.
-  const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n),survey.n,survey.n,T.RedFormat);
+  const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n),survey.n,survey.n,renderer.capabilities.isWebGL2 ? T.RedFormat : T.LuminanceFormat);
   bottom.magFilter = bottom.minFilter = T.LinearFilter;
-  const uniforms = {incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const uniforms = {sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},k:{value:0}};
@@ -1278,7 +1308,7 @@ function oceanScene(T, canvas) {
   }
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
   const sea = new T.Mesh(grid,new T.ShaderMaterial({
-    uniforms, vertexShader:surface, fragmentShader:water, side:T.DoubleSide
+    uniforms, extensions:{derivatives:true},vertexShader:surface, fragmentShader:water, side:T.DoubleSide
   }));
   sea.frustumCulled = false;
   const spray = crestSpray(T,uniforms);
@@ -1287,11 +1317,16 @@ function oceanScene(T, canvas) {
   const reflected = new T.Group();
   waterGroup.add(reflected);
   let lineup=[];
-  const paddle = makeRider(T,reflected,uniforms);
+  const riders=new T.Group();
+  reflected.add(riders);
+  const paddle = makeRider(T,riders,uniforms);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   const targetView = new T.WebGLRenderTarget(1,1,{
-    generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter
+    generateMipmaps:renderer.capabilities.isWebGL2,
+    minFilter:renderer.capabilities.isWebGL2 ? T.LinearMipmapLinearFilter : T.LinearFilter
   });
+  const riderView=targetView.clone();
+  uniforms.riderView={value:riderView.texture};
   uniforms.shoreView={value:targetView.texture};
   uniforms.shoreMatrix={value:new T.Matrix4()};
   uniforms.shoreWeight={value:0};
@@ -1320,7 +1355,60 @@ function oceanScene(T, canvas) {
     const scale=320/Math.max(canvas.width,canvas.height);
     targetView.setSize(Math.max(1,Math.round(canvas.width*scale)),Math.max(1,Math.round(canvas.height*scale)));
     renderer.setRenderTarget(targetView);
-    renderer.render(reflected,mirror);
+    renderer.render(coast,mirror);
+    riderView.setSize(targetView.width*2,targetView.height*2);
+    renderer.setRenderTarget(riderView);
+    // Write the above-water cliff depth before the nearby figures so
+    // a rider behind a stack cannot appear in front of it in the mirror.
+    coast.material.colorWrite=false;
+    renderer.render(coast,mirror);
+    coast.material.colorWrite=true;
+    renderer.autoClear=false;
+    renderer.render(riders,mirror);
+    renderer.autoClear=true;
+    renderer.setRenderTarget(null);
+  }
+
+  // Static terrain and moving riders need different shadow resolutions.
+  // Keep the terrain pass cached through camera motions and animation.
+  let groundDirty=true;
+  const caster=new T.Mesh(undefined,new T.MeshDepthMaterial({side:T.DoubleSide,colorWrite:false,
+    polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:2}));
+  function shadowPass(name,half,size) {
+    if (!renderer.capabilities.isWebGL2) return null;
+    const cam=new T.OrthographicCamera(-half,half,half,-half,1,2601);
+    const depth=new T.DepthTexture(size,size);
+    depth.compareFunction=T.LessEqualCompare;
+    depth.magFilter=depth.minFilter=T.LinearFilter;
+    const target=new T.WebGLRenderTarget(size,size,{depthTexture:depth,format:T.RedFormat});
+    // A comparison sampler needs its attachment even if the first
+    // selected hour is dark and no shadow pass will run.
+    renderer.setRenderTarget(target);
+    renderer.setRenderTarget(null);
+    const matrix=new T.Matrix4();
+    uniforms[name+'Depth']={value:depth};
+    uniforms[name+'VP']={value:matrix};
+    return object=>{
+      cam.position.copy(uniforms.sunDir.value).multiplyScalar(1300);
+      cam.position.z-=29;
+      cam.lookAt(0,0,-29);
+      cam.updateMatrixWorld();
+      matrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
+      renderer.setRenderTarget(target);
+      renderer.render(object,cam);
+    };
+  }
+  const groundShadow=shadowPass('ground',180,512), riderShadow=shadowPass('rider',42,512);
+  function castShadows() {
+    if (!groundShadow || !uniforms.directSun.value) return;
+    if (groundDirty) {
+      caster.geometry=coast.geometry;
+      caster.position.copy(coast.position);
+      caster.position.y-=uniforms.tide.value;
+      groundShadow(caster);
+      groundDirty=false;
+    }
+    riderShadow(riders);
     renderer.setRenderTarget(null);
   }
 
@@ -1407,7 +1495,10 @@ function oceanScene(T, canvas) {
       if (S.overview) overview.draw(w,h);
       spray.visible = uniforms.face.value>.25 && camera.position.lengthSq()<180*180;
       uniforms.pixelHeight.value=canvas.height;
-      if (near>0) paddle(lineup);
+      if (near>0) {
+        paddle(lineup);
+        castShadows();
+      }
       reflectCoast(focus,floor,near);
       renderer.render(scene,camera);
     }
@@ -1589,7 +1680,7 @@ function oceanScene(T, canvas) {
       }
       beach=overview.locations.find(m=>m.spot===spot);
       bearing=spot.facing*Math.PI/180;
-      coast=headlands(T,spot,grain,uniforms.reef.value,uniforms.tide);
+      coast=headlands(T,spot,grain,uniforms.reef.value,uniforms);
       // Use the final seabed after removing the coarse summit under Tonel.
       const bed=coast.geometry.attributes.position;
       for (let i=0;i<bottom.image.data.length;i++) bottom.image.data[i]=clamp(Math.round(10*bed.getY(i))+180,0,255);
@@ -1598,6 +1689,11 @@ function oceanScene(T, canvas) {
     }
     const period = h[5] || 8;
     uniforms.tide.value = day().sea[S.hour];
+    const [azimuth,altitude]=day().solar[spot.id][S.hour];
+    const sun=(azimuth-spot.facing)*Math.PI/180, elevation=altitude*Math.PI/180;
+    uniforms.sunDir.value.set(Math.sin(sun)*Math.cos(elevation),Math.sin(elevation),-Math.cos(sun)*Math.cos(elevation));
+    uniforms.directSun.value=smoothstep(altitude,0,5);
+    groundDirty=true;
     const crossing = breakContour(spot,uniforms.tide.value,h[0],uniforms.bay.value);
     const width = uniforms.halfWidth.value = crossing?.width ?? 0;
     const [degrees,spread] = day().incidence[spot.id][S.hour] ?? [0,0];
