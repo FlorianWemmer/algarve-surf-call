@@ -1,6 +1,6 @@
 # Wednesday 30 December 2026
 
-Call forecast, last updated 2026-12-29 09:19. Confidence high.
+Call forecast, last updated 2026-12-29 09:20. Confidence high.
 
 ## Conditions
 
@@ -13,8 +13,8 @@ Tide: low 00:40 (1.1 m), high 07:00 (3.1 m), low 13:25 (1.1 m), high 19:40 (2.7 
 
 ## Our call
 
-- **Beginner:** Meia Praia 10–15h, 7.4/10, 0.4 m. Ankle to knee, clean, hardly any wind. Low tide around 13:00. Too full before 10:00. Or Luz 09–12h (6.0), Salema 11–16h (6.4).
-- **Advanced:** Arrifana 10–12h, 7.3/10, 1.4 m. Shoulder to head high, clean, hardly any wind. Solid, lip may throw, long walls. Mid tide, dropping. Too low after 12:00. Or Amado 08–11h (6.7), Zavial 09–12h (5.6).
+- **Beginner:** Meia Praia 10–15h, 7.5/10, 0.4 m. Ankle to knee, clean, hardly any wind. Low tide around 13:00. Too full before 10:00. Or Luz 09–12h (6.0), Salema 11–16h (6.4).
+- **Advanced:** Arrifana 10–12h, 7.3/10, 1.4 m. Shoulder to head high, clean, hardly any wind. Solid, lip may throw, long walls. Mid tide, dropping. Too low after 12:00. Or Amado 08–11h (6.8), Zavial 15:00–17:35 (5.5).
 - **Expert:** Castelejo 08–11h, 7.5/10, 2.1 m. Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00. Or Carrapateira left 10–13h (8.1), Cordoama 09–11h (7.8).
 
 ## What we saw

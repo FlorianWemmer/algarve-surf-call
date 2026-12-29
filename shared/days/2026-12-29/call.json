@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T09:19",
- "data": "2026-12-29T09:19",
+ "made": "2026-12-29T09:20",
+ "data": "2026-12-29T09:20",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -66,7 +66,7 @@
     "mareta",
     9,
     11,
-    6.8,
+    7.0,
     0.41,
     "Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too low after 11:00."
    ],
@@ -75,7 +75,7 @@
     9,
     12,
     6.2,
-    0.59,
+    0.6,
     "Knee to waist, clean, light NE cross-wind. Mid tide, dropping."
    ],
    [
@@ -83,8 +83,8 @@
     9,
     11,
     5.9,
-    0.72,
-    "Knee to waist, clean, light NE offshore. Mid tide, dropping. Too windy after 11:00."
+    0.75,
+    "Waist to chest, clean, light NE offshore. Mid tide, dropping. Too windy after 11:00."
    ]
   ],
   "advanced": [
@@ -93,23 +93,23 @@
     9,
     11,
     7.7,
-    1.71,
+    1.74,
     "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too low after 11:00."
    ],
    [
     "cabanas-velhas",
     9,
     14,
-    5.1,
-    1.13,
+    5.3,
+    1.15,
     "Chest high, clean, light E offshore. Gentle, lip mostly soft. Low tide around 12:00."
    ],
    [
     "beliche",
     9,
     11,
-    4.5,
-    1.14,
+    4.7,
+    1.16,
     "Chest high, clean, light E offshore. Solid, lip mostly soft, long walls. Mid tide, dropping. Too low after 11:00."
    ]
   ],
@@ -119,7 +119,7 @@
     9,
     14,
     8.2,
-    2.36,
+    2.4,
     "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00."
    ],
    [
@@ -127,7 +127,7 @@
     9,
     11,
     8.2,
-    2.59,
+    2.63,
     "Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 11:00."
    ],
    [
@@ -135,7 +135,7 @@
     9,
     14,
     8.2,
-    2.82,
+    2.86,
     "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Low tide around 12:00."
    ]
   ]

@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T09:19",
- "data": "2026-12-29T09:19",
+ "made": "2026-12-29T09:20",
+ "data": "2026-12-29T09:20",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -71,7 +71,7 @@
     "meia-praia",
     10,
     15,
-    7.4,
+    7.5,
     0.42,
     "Ankle to knee, clean, hardly any wind. Low tide around 13:00. Too full before 10:00."
    ],
@@ -80,7 +80,7 @@
     9,
     12,
     6.0,
-    0.54,
+    0.56,
     "Knee to waist, clean, hardly any wind. Mid tide, dropping. Too low after 12:00."
    ],
    [
@@ -88,7 +88,7 @@
     11,
     16,
     6.4,
-    0.52,
+    0.53,
     "Knee to waist, clean, hardly any wind. Low tide around 13:00."
    ]
   ],
@@ -98,24 +98,24 @@
     10,
     12,
     7.3,
-    1.41,
+    1.42,
     "Shoulder to head high, clean, hardly any wind. Solid, lip may throw, long walls. Mid tide, dropping. Too low after 12:00."
    ],
    [
     "amado",
     8,
     11,
-    6.7,
-    2.0,
+    6.8,
+    1.99,
     "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too low after 11:00."
    ],
    [
     "zavial-beach",
-    9,
-    12,
-    5.6,
+    15,
+    18,
+    5.5,
     1.74,
-    "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders, backwash. Mid tide, dropping. Close-outs likelier after 12:00."
+    "Head high plus, clean, light N offshore. Punchy, lip may throw, short shoulders. Mid tide, rising."
    ]
   ],
   "expert": [
@@ -124,7 +124,7 @@
     8,
     11,
     7.5,
-    2.13,
+    2.14,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ],
    [
@@ -132,7 +132,7 @@
     10,
     13,
     8.1,
-    2.41,
+    2.42,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws. Mid tide, dropping. Too windy after 13:00."
    ],
    [
@@ -140,7 +140,7 @@
     9,
     11,
     7.8,
-    2.54,
+    2.55,
     "Well overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ]
   ]
