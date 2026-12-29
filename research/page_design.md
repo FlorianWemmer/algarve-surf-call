@@ -4,9 +4,9 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 
 ## Four steps
 
-1. **This is me, this is us.** Level, stance, board, paddle fitness, as pictures. Only the level is needed. Every level card already shows its best beach of the day. Friends are added here. All of it stays in the browser (`surf-group`).
-2. **Go here.** One answer: beach, hours, when to leave, why, six facts. Below it every beach worth it with the same facts, the others folded away with the reason. Beside it the coast with the same numbers.
-3. **What it is like.** One beach: hour table, camera or 3D view, facts of the chosen hour, a map of the beach.
+1. **Who’s surfing?** Choose a level to preview the best session. Stance, fitness and board are optional. Add friends from the header. Profiles stay in this browser (`surf-group`).
+2. **Daily picks.** The top session shows the beach, time, departure, reason and six facts. Compare alternatives in the list or open **3D coast** in the header.
+3. **Beach forecast.** Compare hours, webcam, simulated waves and the beach map. **3D waves** opens the selected hour full screen. From a beach in 3D, **Forecast** opens its details at the displayed hour.
 4. **Before you get in.** Dangers first, then the time to be out, wetsuit, parking, emergency. Everything else is folded: all numbers by hour, guide, swell and weather, what people saw.
 
 ## Rules

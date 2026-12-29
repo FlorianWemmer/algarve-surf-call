@@ -376,19 +376,19 @@ function surfFacts(D) {
     // Why, as a friend would say it: the size first, then the best thing beside it, then what speaks against it
     const board = q.board !== L.board && s.side === "right" && lerp(face, curve(q, L.board)) < .8, rides = {fish: "fish", shortboard: "shortboard", hybrid: "hybrid", longboard: "longboard", foam: "foam board"}[q.board];
     const fit = board ? `a good size for your ${rides}` : beginner ? {small: "tiny but fine for learning", right: "a good size to learn", big: "big for a beginner"}[s.side] : s.side === "right" ? "a good size for you" : `a bit ${s.side} for you`;
-    const first = `${clean > .85 ? "Smooth waves" : "Waves"} of ${m1(face)} m, ${fit}`, way = F.direction && sides(day, q, spot), heavy = beginner && L.learn && L.learn[q.board] < .9 && `learning is hard on a ${rides}: take a foam board`;
+    const first = `${clean > .85 ? "Smooth " : ""}${m1(face)} m waves, ${fit}`, way = F.direction && sides(day, q, spot), heavy = beginner && L.learn && L.learn[q.board] < .9 && `learning is hard on a ${rides}: take a foam board`;
     const plus = [way && way.front && "you ride facing them", F.wind.note.includes("sheltered") && clean > .85 && "the beach is sheltered from the wind"].filter(Boolean);
     const minus = [red && "there is an official warning for waves", force === 3 && "the current is dangerous", force === 2 && "the current is strong", heavy, armsFor(q, spot, face, period) < .7 && "it takes a lot of strength", closing >= .35 && "some waves break all at once", !beginner && way && way.front === false && "you ride with your back to the wave",
       clean <= .7 && `the wind makes them ${clean > .45 ? "bumpy" : "messy"}`, F.crowd && F.crowd.icon === "crowd-3" && "it gets busy"].filter(Boolean);
-    const vague = word === "Maybe" && !minus.length && s.side === "right";
-    if (vague) minus.push(spots[spot].tide && tideAt(day, n) && tideFit(spot, tideAt(day, n).part) < .8 ? "the tide is not ideal" : "a small change in the wind or the waves can make it worse");
-    if (!minus.length) plus.push(...[!force && "there is not much current", F.crowd && F.crowd.tone === "good" && "only a few people are in the water"].filter(Boolean));      // beside a strong current an empty beach is no advantage
-    const against = minus.slice(0, 2).join(" and "), extra = vague || against.length > 60 ? "" : plus.slice(0, against ? 1 : 2).join(" and ");
+    const borderline = word === "Maybe" && !minus.length && s.side === "right";
+    if (borderline && spots[spot].tide && tideAt(day, n) && tideFit(spot, tideAt(day, n).part) < .8) minus.push("the tide is not ideal");
+    if (!borderline && !minus.length) plus.push(...[!force && "the current is weak", F.crowd && F.crowd.tone === "good" && "it’s quiet"].filter(Boolean));      // beside a strong current an empty beach is no advantage
+    const against = minus.slice(0, 2).join(" and "), extra = borderline || against.length > 60 ? "" : plus.slice(0, against ? 1 : 2).join(" and ");
     const tail = extra && against ? `. ${cap(extra)}, but ${against}` : extra ? `. ${cap(extra)}` : !against ? "" : s.side === "right" ? `, but ${against}` : `. ${cap(against)}`;
 
     const until = win && win.until || (clock(60 * to) < day.surf_light[1] ? clock(60 * to) : day.surf_light[1]), then = until === day.surf_light[1] && 60 * to >= minutes(until) ? "it gets dark" : beginner ? null : after(q, day, spot, N);      // a learner needs one rule for the tide: the hours
     return {word, why: `${first}${tail}.`, short: `${first}.${red ? " There is an official warning for waves." : heavy ? ` ${cap(heavy)}.` : ""}`,
-      limits: `${then ? `After ${until} ${then}. ` : ""}${fits ? `Waves under ${m1(Math.min(fits[0], face))} m are too small, over ${m1(Math.max(fits[1], face))} m too big.` : ""}`.trim() || null, confidence: sure};
+      limits: `${then ? `After ${until} ${then}. ` : ""}${fits ? `Your range is ${m1(Math.min(fits[0], face))}–${m1(Math.max(fits[1], face))} m.` : ""}`.trim() || null, confidence: sure};
   }
 
   // Why hour n is worse than the best hour: the one thing that falls off most, or null
@@ -511,26 +511,25 @@ function surfFacts(D) {
   // The sizes are the curves the scores use, so they are true for the beaches we name
   function level(id) {
     if (!has(P.levels, id)) return null;
-    const c = curve(person({level: id})), top = c.filter(p => p[1] === 1), ok = [];
-    for (let m = .2; m < 7; m += .05) if (8 * lerp(m, c) >= P.levels[id].least) ok.push(m);
-    const detail = `Best waves: ${m1(top[0][0])} to ${m1(top[top.length - 1][0])} m, ${{beginner: "knee to waist high", advanced: "around head high", expert: "well over head high"}[id]}. Also possible: ${m1(ok[0])} to ${m1(ok[ok.length - 1])} m.`;
+    const c = curve(person({level: id})), top = c.filter(p => p[1] === 1);
+    const detail = `Best at ${m1(top[0][0])}–${m1(top[top.length - 1][0])} m`;
     return {
-      beginner: {title: "Beginner", line: "I am learning, in white water (the foam of broken waves) and in small waves.", detail},
-      advanced: {title: "Advanced", line: "I paddle out on my own and ride along unbroken waves, also when they are head high.", detail},
-      expert: {title: "Expert", line: "I surf powerful waves well over my head, also in strong currents.", detail},
+      beginner: {title: "Beginner", line: "I’m learning in white water and small waves.", detail},
+      advanced: {title: "Advanced", line: "I paddle out unaided and ride head-high waves.", detail},
+      expert: {title: "Expert", line: "I ride waves well above my head in strong currents.", detail},
     }[id];
   }
   const pick = (o, id) => has(o, id) ? o[id] : null;
   const board = id => pick({
-    foam: {title: "Foam board", line: "Soft, long and thick. Steady: good for learning and for small waves."},
-    longboard: {title: "Longboard", line: "9 foot (2.7 m) or more, round nose. Catches small, soft waves easily."},
-    fish: {title: "Fish", line: "Short and wide, with a split tail. Fun in small to head-high waves."},
-    hybrid: {title: "Hybrid", line: "6 to 8 foot (1.8 to 2.4 m), quite thick. Good in most waves."},
-    shortboard: {title: "Shortboard", line: "Short, thin, pointed. Needs steeper waves with more power."},
+    foam: {title: "Foam board", line: "Soft and stable for learning."},
+    longboard: {title: "Longboard", line: "9 ft or longer, for gentle waves."},
+    fish: {title: "Fish", line: "Short and wide with a split tail."},
+    hybrid: {title: "Hybrid", line: "6–8 ft, for a range of waves."},
+    shortboard: {title: "Shortboard", line: "Thin and pointed for steep waves."},
   }, id);
   const stance = id => id == null ? {title: "Not sure", line: "Think of sliding on ice: the foot you put first is your front foot."} : pick({
-    regular: {title: "Regular: left foot in front", line: "You face the wave when you ride to your right."},
-    goofy: {title: "Goofy: right foot in front", line: "You face the wave when you ride to your left."},
+    regular: {title: "Regular", line: "Left foot forward."},
+    goofy: {title: "Goofy", line: "Right foot forward."},
   }, id);
   const paddleFitness = id => pick({
     building: {title: "Not much yet", line: "My arms are tired after half an hour."},
