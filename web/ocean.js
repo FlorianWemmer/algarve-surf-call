@@ -1899,18 +1899,47 @@ vec4 foamAt(vec2 p,float c,float pixel){
 const water = atmosphere + light + staticShadow + foamShader + `
 uniform sampler2D slopeTile;
 vec3 windLayer(vec2 p,float energy);
-// The same layer without its repeat: patches some 30 m across start from
-// different places in the tile and blend into each other.
-vec3 openWater(vec2 p,float energy,float patch8){
-  float i=floor(patch8), f=smoothstep(.15,.85,patch8-i);
-  vec3 a=windLayer(p+vec2(.37,.71)*i,energy), b=windLayer(p+vec2(.37,.71)*(i+1.),energy);
-  // Mixing two independent fields loses variance. Restore it.
-  float keep=inversesqrt(f*f+(1.-f)*(1.-f));
-  return vec3(mix(a.xy,b.xy,f)*keep,mix(a.z,b.z,f));
+vec3 slopeFrom(vec3 s,float energy);
+vec2 corner(vec2 cell){
+  // Integers stay small near a beach. Hash without a sine, which phones round.
+  vec3 q=fract(vec3(cell.xyx)*vec3(.1031,.1030,.0973));
+  q+=dot(q,q.yzx+33.33);
+  return fract((q.xx+q.yz)*q.zy);
+}
+// The same layer without its repeat. Every corner of a triangle grid, about
+// as wide as the tile, starts at its own random place in it. A point blends
+// the three corners round it, so no two patches match and no grid can form.
+#if __VERSION__ >= 300
+vec3 turnedPatch(vec2 p,vec2 cell,vec2 dx,vec2 dy,float energy){
+  // Up to 20 degrees either way, or the crests of all patches line up.
+  vec2 h=corner(cell);
+  float turn=.7*(fract(h.x*7.31+h.y*3.17)-.5), c=cos(turn), s=sin(turn);
+  mat2 way=mat2(c,s,-s,c);
+  vec3 a=slopeFrom(textureGrad(slopeTile,way*p+h,way*dx,way*dy).rgb,energy);
+  return vec3(a.xy*way,a.z);
+}
+#endif
+vec3 openWater(vec2 p,float energy){
+#if __VERSION__ >= 300
+  vec2 s=mat2(1.,0.,-.57735027,1.15470054)*p*1.3, cell=floor(s), f=s-cell;
+  float upper=step(1.,f.x+f.y);
+  vec2 c0=cell+upper, c1=cell+vec2(1.,0.), c2=cell+vec2(0.,1.);
+  vec3 w=upper>.5 ? vec3(f.x+f.y-1.,1.-f.y,1.-f.x) : vec3(1.-f.x-f.y,f.x,f.y);
+  // Sharper than linear, so that most of the sea shows one patch only.
+  w*=w*w;
+  w/=w.x+w.y+w.z;
+  // Take the footprint before the random jumps between corners.
+  vec2 dx=dFdx(p), dy=dFdy(p);
+  vec3 a=turnedPatch(p,c0,dx,dy,energy), b=turnedPatch(p,c1,dx,dy,energy), c=turnedPatch(p,c2,dx,dy,energy);
+  // Mixing independent fields loses variance. Restore it.
+  return vec3((a.xy*w.x+b.xy*w.y+c.xy*w.z)*inversesqrt(dot(w,w)),dot(vec3(a.z,b.z,c.z),w));
+#else
+  return windLayer(p,energy);
+#endif
 }
 // Mean slope of one layer and the variance lost to its mips.
-vec3 windLayer(vec2 p,float energy){
-  vec3 s=texture2D(slopeTile,p).rgb;
+vec3 windLayer(vec2 p,float energy){ return slopeFrom(texture2D(slopeTile,p).rgb,energy); }
+vec3 slopeFrom(vec3 s,float energy){
   vec2 m=(s.rg*255.-128.)*(${slopeRange.toFixed(1)}/127.);
   return vec3(m*sqrt(energy),energy*max(0.,s.b*${(slopeRange**2).toFixed(1)}-dot(m,m)));
 }
@@ -1999,13 +2028,12 @@ void main(){
 #endif
   // Five layers of the baked wind sea, 41 to .7 m across. Each travels at
   // the deep water speed of its dominant wavelength.
-  float zone=8.*noiseAt(p*.031)+5.*noiseAt(p.yx*.083+7.);
-  vec3 sea=openWater((mat2(.90,.44,-.44,.90)*downwind-vec2(0.,2.83*clock))/41.,.17,zone);
-  sea+=openWater((downwind-vec2(0.,1.62*clock))/13.,.19,zone+.33);
-  sea+=openWater((mat2(.80,-.60,.60,.80)*downwind-vec2(0.,1.01*clock))/5.1,.23,zone+.67);
+  vec3 sea=openWater((mat2(.90,.44,-.44,.90)*downwind-vec2(0.,2.83*clock))/41.,.17);
+  sea+=openWater((downwind-vec2(0.,1.62*clock))/13.,.19);
+  sea+=openWater((mat2(.80,-.60,.60,.80)*downwind-vec2(0.,1.01*clock))/5.1,.23);
   // Gusts leave smoother and rougher patches.
   sea.xy*=.72+.56*noiseAt(p*.047+clock*.02);
-  sea+=windLayer((mat2(.88,.47,-.47,.88)*downwind-vec2(0.,.62*clock))/1.9,.24);
+  sea+=openWater((mat2(.88,.47,-.47,.88)*downwind-vec2(0.,.62*clock))/1.9,.24);
   sea+=windLayer((mat2(.97,-.24,.24,.97)*downwind-vec2(0.,.37*clock))/.7,.17);
   vec2 fine=.35*sea.xy;
   float pixelSpan=2.*r*r/(pixelHeight*projectionMatrix[1][1]*max(1.,cameraPosition.y));
@@ -2269,7 +2297,10 @@ void main(){
   vec2 driftFoam = rest.xz;
 #endif
   driftFoam-=vec2(alongshore,1.12)*clock;
-  float eddy = noiseAt(driftFoam*.23)+.4*noiseAt(driftFoam*.59);
+  // Patches of three sizes at unrelated angles, or old foam gathers on the
+  // square lattice of the noise. Mean and spread stay those of the replay.
+  float eddy = .85*noiseAt(mat2(.80,.60,-.60,.80)*driftFoam*.23)+.53*noiseAt(mat2(.36,-.93,.93,.36)*driftFoam*.087)
+    +.3*noiseAt(driftFoam*.59)-.14;
   // A horizontal projection smears foam down a steep face. Measure
   // height along the front too, including the overturning sheet.
   vec2 film=driftFoam-vec2(0.,world.y*.78);
