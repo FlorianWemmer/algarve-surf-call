@@ -229,7 +229,7 @@ a{color:inherit;text-underline-offset:3px}a:hover{color:var(--hot)}
 .row>button:hover{color:var(--hot)}
 .row.sel>button{font-weight:600;color:var(--hot)}
 .cells{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}
-.cells span{height:30px;border-radius:4px;display:grid;place-items:center;font:500 14px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer}
+.cells>*{height:30px;scroll-margin-top:30px;border-radius:4px;display:grid;place-items:center;font:500 14px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer}
 .cells .at{box-shadow:0 0 0 2px var(--ink)}
 .row.head span{height:auto;cursor:default;color:var(--soft)}
 .best{font-size:15px;line-height:1.2;white-space:nowrap}
@@ -669,6 +669,7 @@ $('camLink').onclick = () => showTools('camera');
 $('back').onclick = closeTools;
 document.addEventListener('keydown',e => { if (e.key==='Escape' && $('details').open) closeTools(); });
 $('ocean').addEventListener('pointerdown',closeTools);
+$('markers').addEventListener('focusin',() => { if ($('details').open) closeTools(); });
 $('scrub').max = D.hours.length-1;
 $('scrub').oninput = e => { S.hour = +e.target.value; drawSpot(); };
 function drawSpot() {
@@ -791,7 +792,17 @@ function drawGrid() {
   const shown = S.all ? list : list.filter(([, b], i) => i < 3 || (i < 8 && b?.[2] >= 1.5));
   $('gridtitle').textContent = `Hour by hour, ${NAME[S.level].toLowerCase()}`;
   $('grid').innerHTML = `<div class="row head"><span></span><div class="cells">${D.hours.map(h => `<span>${p2(h)}</span>`).join('')}</div><span></span></div>` +
-    shown.map(([s, b]) => `<div class="row ${s.id === S.spot ? 'sel' : ''}"><button id="g-${s.id}" data-s="${s.id}">${esc(s.name)}</button><div class="cells">${D.hours.map((h, i) => { const v = fit(s.id, i), on = d.light.includes(h); return `<span class="c${on ? tier(v) : 0} ${s.id === S.spot && i === S.hour ? 'at' : ''}" data-s="${s.id}" data-h="${i}" title="${esc(s.name)} ${p2(h)}:00, ${v}/10, ${metres(at(s.id,i)[0])}">${on && v >= 1.5 ? Math.round(v) : ''}</span>`; }).join('')}</div><span class="best">${!b ? '<span class="soft">No data</span>' : b[2] >= 1.5 ? `${span(b[0], b[1])}, ${metres(b[3])}` : '<span class="soft">skip</span>'}</span></div>`).join('') +
+    shown.map(([s,b]) => {
+      const cells=D.hours.map((h,i) => {
+        const v=fit(s.id,i), on=d.light.includes(h);
+        const label=esc(`${s.name} ${p2(h)}:00, ${v}/10, ${metres(at(s.id,i)[0])}`);
+        const active=s.id===S.spot && i===S.hour;
+        return `<button tabindex="${i===S.hour ? 0 : -1}" class="c${on ? tier(v) : 0} ${active ? 'at' : ''}"
+          data-s="${s.id}" data-h="${i}" aria-label="${label}" title="${label}">${on && v>=1.5 ? Math.round(v) : ''}</button>`;
+      }).join('');
+      const best=!b ? '<span class="soft">No data</span>' : b[2]>=1.5 ? `${span(b[0],b[1])}, ${metres(b[3])}` : '<span class="soft">skip</span>';
+      return `<div class="row ${s.id===S.spot ? 'sel' : ''}"><button id="g-${s.id}" data-s="${s.id}">${esc(s.name)}</button><div class="cells">${cells}</div><span class="best">${best}</span></div>`;
+    }).join('') +
     (list.length > shown.length || S.all ? `<button class="more" id="more">${S.all ? 'Show only the best' : `Show all ${list.length}`}</button>` : '');
 }
 
@@ -830,8 +841,19 @@ $('map').addEventListener('click',choose);
 $('map').addEventListener('keydown',e => {
   if ((e.key === 'Enter' || e.key === ' ') && choose(e)) e.preventDefault();
 });
+$('grid').addEventListener('keydown',e => {
+  const b=e.target;
+  if (b.dataset.h==null || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  const next=e.key==='ArrowLeft' ? b.previousElementSibling : b.nextElementSibling;
+  if (next) {
+    b.tabIndex=-1;
+    next.tabIndex=0;
+    next.focus();
+  }
+});
 $('grid').addEventListener('click',e => {
-  if (e.target.id === 'more') { S.all = !S.all; drawGrid(); }
+  if (e.target.id === 'more') { S.all = !S.all; drawGrid(); $('more').focus(); }
   else choose(e);
 });
 const east = () => { const m = $('map'); $('east').classList.toggle('on', m.scrollWidth - m.clientWidth - m.scrollLeft > 260); };
