@@ -4397,7 +4397,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ ...motion,sidePass,train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,stackWash,stackSun,schistBounds:{value:new T.Vector4()},sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,photoFrame, heights:{value:heights}, centre:{value:centre}, detail,
+    uniforms:{ ...motion,sidePass,train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,stackWash,stackSun,schistBounds:{value:new T.Vector4()},zavialFrames:{value:[new T.Vector4(),new T.Vector4()]},sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,photoFrame, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights; uniform vec2 centre;
@@ -4485,7 +4485,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       uniform sampler2D stackBed;
       uniform float stackSpan,stackWash;
       uniform vec3 stackSun;
-      uniform vec4 schistBounds;
+      uniform vec4 schistBounds, zavialFrames[2];
       varying vec3 world;
       varying vec2 st;
       void main(){
@@ -4606,16 +4606,26 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
               c=mix(c,coverRGB*(1.+.15*grit.g),.88*photo*smoothstep(4.,9.,world.y));
             }
           }
-          // An overhead photo stretches across steep faces. Use the
-          // same schist colour and light as the Arrifana stacks.
+          // Keep the local cliff palette and sun direction on slopes where
+          // the overhead photo is stretched across a steep face.
           if (b.y>0. && world.y>2. && close>0.) {
             vec4 d=abs(xy.xyxy-schistBounds);
             float extent=min(max(d.x,d.y),max(d.z,d.w));
-            float weight=b.y*close*(1.-smoothstep(.54,.78,extent));
+            float schist=1.-smoothstep(.54,.78,extent);
+            float weight=b.y*close;
             vec3 n=normalize(wall);
             weight*=smoothstep(2.,9.,world.y)*(1.-smoothstep(.78,.96,n.y));
             vec3 light=vec3(.49,.53,.59)+.24*n.y+vec3(.76,.65,.52)*max(0.,dot(n,stackSun));
-            vec3 stone=mix(vec3(.355,.319,.286),c,.12);
+            vec3 stone=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
+            // Match the darker western rock in both local Zavial views.
+            float grey=0.;
+            for(int i=0;i<2;i++){
+              vec2 delta=xy-zavialFrames[i].xy;
+              float across=dot(delta,zavialFrames[i].zw);
+              grey=max(grey,smoothstep(-.12,.10,across)*(1.-smoothstep(.54,.78,length(delta))));
+            }
+            stone=mix(stone,vec3(.53,.45,.38),grey);
+            stone=mix(stone,c,mix(.45,.12,schist));
             c=mix(c,stone*light*(1.+.87*grit.r+.40*cover.g+.43*rough.x),weight);
           }
           c+=vec3(.012,.024,.033)*(cover.b+.45*grit.b)*close*(1.-landMask);
@@ -4651,6 +4661,11 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   });
   const schist=terrain.material.uniforms.schistBounds.value;
   for(const m of markers) {
+    if (m.spot.id.startsWith('zavial-')) {
+      const frame=terrain.material.uniforms.zavialFrames.value[m.spot.id==='zavial-point' ? 0 : 1];
+      const a=m.spot.facing*Math.PI/180;
+      frame.set(m.x/1000-origin.x,m.z/1000-origin.y,Math.cos(a),Math.sin(a));
+    }
     if (m.spot.id==='arrifana') schist.setX(m.x/1000-origin.x).setY(m.z/1000-origin.y);
     if (m.spot.id==='arrifana-point') schist.setZ(m.x/1000-origin.x).setW(m.z/1000-origin.y);
   }
