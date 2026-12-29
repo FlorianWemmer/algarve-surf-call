@@ -3591,13 +3591,16 @@ function oceanScene(T, canvas) {
         const terrain=overview.altitude(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
         height=Math.max(height,terrain+2);
       }
-      if(near<1 && view.r<7000 && lift<.45){
+      if(near<1 && lift<.45){
         // Fade the regional ridgeline clearance with the map.
+        // A long flight moves the near plane several metres ahead.
+        // Include the eye position and leave room for its lower corners.
+        const margin=Math.max(4,1.5*camera.near);
         let clearance=height;
-        for(let i=4;i<20;i++){
+        for(let i=4;i<=20;i++){
           const t=i/20;
           const y=overview.altitude(view.x+t*reach*Math.sin(view.yaw),view.z+t*reach*Math.cos(view.yaw));
-          if (y>0) clearance=Math.max(clearance,floor+(y-floor+4)/t);
+          if (y>0) clearance=Math.max(clearance,floor+(y-floor+margin)/t);
         }
         height=lerp(clearance,height,near);
       }
