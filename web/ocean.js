@@ -4137,8 +4137,10 @@ function oceanScene(T, canvas) {
     if (same && (!close || time===mirroredTime || (!targetView.depthTexture && moving && time>mirroredTime && time-mirroredTime<.06))) return;
     mirroredTime=time;
     uniforms.shoreMatrix.value.copy(vp);
-    const scale=320/Math.max(canvas.width,canvas.height);
-    targetView.setSize(Math.max(1,Math.round(canvas.width*scale)),Math.max(1,Math.round(canvas.height*scale)));
+    // Dynamic resolution rounds each canvas dimension independently.
+    // Use the projection aspect so a budget change cannot evict a cached coast.
+    const height=320/Math.max(1,camera.aspect);
+    targetView.setSize(Math.max(1,Math.round(height*camera.aspect)),Math.max(1,Math.round(height)));
     if (!same) {
       mirroredSun=uniforms.directSun.value;
       renderer.setRenderTarget(targetView);
@@ -4678,13 +4680,13 @@ function oceanScene(T, canvas) {
   };
   function home() {
     const tonel=beach.spot.id==='tonel', arrifana=beach.spot.id==='arrifana';
-    const x=tonel ? 38 : -4, z=tonel ? 21 : (arrifana ? 2 : 0)-coast.position.z;
-    // Look south down Arrifana towards Agulha from closer to the break
-    // than the cliff webcam, keeping the lineup legible on a phone.
-    const azimuth=tonel ? -1.24 : arrifana ? 1.35 : -.31;
+    // Aim between the takeoff and the first turn. On the long point
+    // views, look down the line so the headland stays behind the riders.
+    const x=tonel ? 2 : arrifana ? -2 : -1, z=6.7-coast.position.z;
+    const azimuth=tonel ? -1.35 : arrifana ? 1.19 : -.52;
     const c=Math.cos(bearing), s=Math.sin(bearing);
-    travel({x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:tonel ? 78 : arrifana ? 33 : 29,
-            yaw:azimuth-bearing,pitch:tonel ? .29 : arrifana ? .14 : .18});
+    travel({x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:tonel ? 21 : arrifana ? 18 : 17,
+            yaw:azimuth-bearing,pitch:.135});
   }
   function resetCamera() {
     if (regional) { fitted=true; travel(aerial()); }
@@ -4777,7 +4779,7 @@ function oceanScene(T, canvas) {
     uniforms.bankSlope.value=tangent;
     uniforms.incidence.value.set(Math.sin(theta)+normal*tangent,normal,.2+.8*clamp(spread/15,0,1));
     const offset = crossing?.offset ?? offshoreDistance(spot,uniforms.tide.value,h[0]);
-    if (!fresh && !changed && spot.id!=='tonel') {
+    if (!fresh && !changed) {
       const delta=offset-coast.position.z;
       const focus=flight ? flight.to : view;
       focus.x+=Math.sin(bearing)*delta;
