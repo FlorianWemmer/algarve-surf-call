@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T06:52",
- "data": "2026-12-29T06:52",
+ "made": "2026-12-29T06:53",
+ "data": "2026-12-29T06:53",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -23,18 +23,18 @@
  "wind": [
   [
    8,
-   13,
+   14,
    68
   ],
   [
-   8,
-   16,
-   91
+   9,
+   18,
+   89
   ],
   [
-   7,
-   15,
-   89
+   8,
+   18,
+   86
   ]
  ],
  "tides": [
@@ -71,20 +71,20 @@
     "Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too low after 11:00."
    ],
    [
-    "praia-da-rocha",
-    9,
-    12,
-    7.4,
-    0.71,
-    "Knee to waist, clean, light NE offshore. Mid tide, dropping. Too full before 09:00."
-   ],
-   [
     "burgau",
     8,
     11,
     6.5,
     0.62,
     "Knee to waist, clean, sheltered from the NE wind. Mid tide, dropping. Too windy after 11:00."
+   ],
+   [
+    "praia-da-rocha",
+    9,
+    12,
+    7.3,
+    0.71,
+    "Knee to waist, clean, light NE offshore. Mid tide, dropping. Too full before 09:00."
    ]
   ],
   "advanced": [

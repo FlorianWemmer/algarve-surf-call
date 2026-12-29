@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T06:52",
- "data": "2026-12-29T06:52",
+ "made": "2026-12-29T06:53",
+ "data": "2026-12-29T06:53",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -22,19 +22,19 @@
  ],
  "wind": [
   [
-   4,
-   8,
-   62
+   3,
+   5,
+   55
   ],
   [
-   6,
+   5,
    12,
-   323
+   336
   ],
   [
-   12,
-   22,
-   326
+   11,
+   21,
+   329
   ]
  ],
  "tides": [
@@ -81,7 +81,7 @@
     16,
     6.4,
     0.52,
-    "Knee to waist, clean, light NW offshore. Low tide around 13:00."
+    "Knee to waist, clean, hardly any wind. Low tide around 13:00."
    ],
    [
     "burgau",
@@ -105,7 +105,7 @@
     "amado",
     8,
     11,
-    6.6,
+    6.5,
     2.02,
     "Overhead, clean, hardly any wind. Punchy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 11:00."
    ],
@@ -123,7 +123,7 @@
     "castelejo",
     8,
     11,
-    7.6,
+    7.5,
     2.13,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ],
