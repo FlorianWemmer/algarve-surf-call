@@ -235,7 +235,7 @@ function route() {
   memo.clear();                                             // the clock has moved on
   if (crew[0].level && (path !== 'who' || S.view !== 'who')) speakTo(group() && spots[path] && crew[+q.get('p')]?.level ? crew[+q.get('p')] : crew[0]);      // only a beach is ever shown through a friend's eyes
   if (d < 0 && back && S.view === 'beach' && !path && S.day !== homeDay()) history.replaceState(history.state, '', address(''));
-  else S.day = d >= 0 ? d : homeDay();
+  else S.day = d >= 0 && d < homeDay() + 7 ? d : homeDay();
   if (S.mode === 'full') closeScene(false);
 
   if (path === 'log') S.view = 'log';
@@ -322,22 +322,19 @@ document.addEventListener('click', e => { if (e.detail > 1 && !e.target.closest(
 
 // Danger or an official warning at this beach in its best hours: the score keeps its number and loses its green.
 const lookFirst = (i, r, who = profile) => r.risk || F.verdict(D.days[i], r.spot, who, r, r.score).word === 'Look first';
+// The days to choose from: at most seven (Florian, 29 Dec 2026), from today, or from tomorrow once the light is gone. Further ahead nobody knows.
+const week = () => { const now = D.days.findIndex(d => d.d >= todayIso()), first = Math.min(homeDay(), now < 0 ? D.days.length - 1 : Math.max(now, S.day)); return D.days.map((_, i) => i).slice(first, first + 7); };
 function drawDays() {
   const nav = $('days');
   if ($('hero').hidden) return;
-  const old = nav.querySelector('ol')?.scrollLeft, now = D.days.findIndex(d => d.d >= todayIso()), first = Math.min(homeDay(), now < 0 ? D.days.length - 1 : Math.max(now, S.day)), all = S.view === 'home' && group();      // after the last light the row starts with tomorrow
-  nav.innerHTML = '<ol>' + D.days.slice(first).map((d, k) => {
-    const i = first + k, r = S.view === 'beach' ? rowFor(profile, i, S.spot) : null;
+  const all = S.view === 'home' && group();
+  nav.innerHTML = '<ol>' + week().map(i => {
+    const d = D.days[i], r = S.view === 'beach' ? rowFor(profile, i, S.spot) : null;
     const top = all ? null : r || good(i)[0], common = all && plan(i), v = all ? common.score : top?.score ?? null, early = d.conf === 'low', look = top?.ok && lookFirst(i, top);
     const where = all ? together(common) && (common.kind === 'one' ? common.area : 'Around ' + common.area) : !r && top && spots[top.spot].name;
     const label = [all && !where ? 'No beach for all' : where, early && 'Uncertain'].filter(Boolean).join(' · ');
-    return `<li><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${esc(label)}">${relDay(d.d, false)}${r ? tileOf(i, r, profile) : score(v, 'tiny' + (look ? ' look' : early ? ' early' : ''))}${S.view === 'home' && where ? `<small aria-hidden="true">${esc(where.replace(/^Around /, ""))}</small>` : ''}${label ? `<span class="sr">${esc(label)}</span>` : ''}</button></li>`;
+    return `<li><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${esc(label)}"><span class="long">${relDay(d.d, false)}</span><span class="short">${d.d === todayIso() ? 'Today' : dayName(d.d, {weekday: 'short'})}</span>${r ? tileOf(i, r, profile) : score(v, 'tiny' + (look ? ' look' : early ? ' early' : ''))}${S.view === 'home' && (where || all) ? `<small aria-hidden="true">${esc(where ? where.replace(/^Around /, '') : common.kind === 'apart' ? 'Separate' : 'No beach')}</small>` : ''}${label ? `<span class="sr">${esc(label)}</span>` : ''}</button></li>`;
   }).join('') + '</ol>';
-  const ol = nav.firstChild, cur = ol.querySelector('[aria-current]');
-  if (old != null) ol.scrollLeft = old;
-  const fade = () => ol.style.setProperty('--gone', Math.min(32, ol.scrollLeft) + 'px'); ol.onscroll = fade;      // days that are cut off on the left fade out, as on the right
-  if (cur) { const l = cur.parentNode.offsetLeft - ol.offsetLeft; if (l < ol.scrollLeft + (ol.scrollLeft ? 32 : 0) || l + cur.offsetWidth > ol.scrollLeft + ol.clientWidth - 32) ol.scrollLeft = l - 36; }
-  fade();
 }
 $('days').onclick = e => {
   const b = e.target.closest('button');
@@ -496,8 +493,8 @@ function drawHome() {
     const ended = !many && R.rank([profile], d).some(r => r.ok), title = many && p.kind === 'apart' ? 'No beach for all' : ended && !best ? 'No sessions left' : 'No good beach';
     words = `<p class="lede">${aDay(d)}</p><h1${head(title)}>${title}</h1>`;
     const why = many ? '' : best ? `<a class="next" href="${address(best.spot)}">${score(best.score, 'tiny ' + (lookFirst(S.day, best) ? 'look' : early))}<span><small>Least bad</small><b>${esc(spots[best.spot].name)}, ${span(best.from, best.until)}</b></span>${icon('chevron-right', 16)}</a>` : ended ? '' : `<p class="say"><span>${say(d.picks[profile.level].why || 'No match for your level and board.')}</span></p>`;
-    const i = D.days.findIndex((x, i) => i > S.day && (many ? together(plan(i)) : (dayScore(i) ?? 0) >= FAIR)), n = i >= 0 && (many ? plan(i) : good(i)[0]), low = i >= 0 && D.days[i].conf === 'low' ? 'early' : '';
-    const next = !n ? `<p class="say"><span>${many ? 'No later day suits all of you.' : 'No better day in this forecast.'}</span></p>`
+    const i = week().find(i => i > S.day && (many ? together(plan(i)) : (dayScore(i) ?? 0) >= FAIR)) ?? -1, n = i >= 0 && (many ? plan(i) : good(i)[0]), low = i >= 0 && D.days[i].conf === 'low' ? 'early' : '';
+    const next = !n ? `<p class="say"><span>${many ? 'No other day this week suits all of you.' : 'No better day this week.'}</span></p>`
       : nextDay(i, many ? 'Next day together' : n.score >= 5.5 ? 'Next good day' : 'Next better day', `${relDay(D.days[i].d, false)}, ${many && n.kind === 'area' ? 'around ' + n.area : spots[many ? n.people[0].spot : n.spot].name}`, n.score, !many && lookFirst(i, n) ? 'look' : low);
     card = (many && p.kind === 'apart' ? `<div class="left">${mates(p)}</div>` : why) + next;
     const own = many && p.people.find(x => x.spot);

@@ -119,15 +119,13 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 :is(.glass,#controls button,#tools button,#closeScene){--glass:color-mix(in oklab,#082430,#2a1c18 calc(var(--warm)*45%));--glass:rgb(from color-mix(in oklab,#082430,#2a1c18 calc(var(--warm)*45%)) r g b/.68);color-scheme:dark;color:#fff;background:var(--glass);border-radius:var(--r);box-shadow:inset 0 0 0 1px #ffffff2b,inset 0 1px 0 #ffffff24;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(.glass,#controls button,#tools button,#closeScene){--glass:#06181fe6}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:is(.glass,#controls button,#tools button,#closeScene){--glass:#06181f;-webkit-backdrop-filter:none;backdrop-filter:none}}
-#days ol{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;scroll-padding-inline:4px;border-radius:var(--r)}
-#days li{flex:1 0 auto;min-width:64px}
-#days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
-@media(max-width:767px){#days ol{padding-right:24px;--fade:linear-gradient(90deg,#0003,#000 var(--gone,0px),#000 calc(100% - 32px),#0003);-webkit-mask:var(--fade);mask:var(--fade)}}
-@media(min-width:768px) and (max-width:1023px){#days li{min-width:52px}#days button{padding-inline:4px}}
+/* Seven days, seven equal columns. A phone shows the whole week without scrolling. */
+#days ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px 0;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
+#days .long{display:none}@media(min-width:768px){#days .long{display:inline}#days .short{display:none}}
 #days button:not([aria-current]):hover{background:#ffffff1f}#days small{display:none}
 #days [aria-current]{--low:#dde6e8;--low-ink:#40565f;background:#fff;color:#0b242d;font-weight:600;color-scheme:light}
 :is(#card,#board){border-radius:24px;padding:var(--s2);--low:#ffffff29;--low-ink:#fff}
-#days ol{position:relative;border-radius:var(--r)}
 #board{padding-top:var(--s3)}
 #hour:not(:empty){margin-top:var(--s2);border-top:1px solid #ffffff29;padding-top:var(--s3)}
 :is(#hour,#board) .slide{margin:0 0 var(--s2)}[data-view=home] #hour .slide{display:none}
@@ -137,7 +135,7 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #tools [data-full]{padding:0}
 :is(#tools,#controls) button:hover,#closeScene:hover{background:#0d3a47}
 .stats{display:flex;margin:0;padding:0 0 var(--s2)}
-.stats>div{flex:1 1 auto;padding:0 var(--s2)}.stats>div+div{padding-left:var(--s3)}@media(max-width:1023px){#hour .stats>div:first-child{padding-left:0}}.stats>div+div{border-left:1px solid #ffffff29}
+.stats>div{flex:1 1 auto;padding:0 var(--s2)}.stats>div+div{padding-left:var(--s3)}.stats>div+div{border-left:1px solid #ffffff29}
 .stats dt{font-size:14px;line-height:20px;color:#d5e3e7}.stats dd{margin:0;font-size:16px;line-height:24px;font-weight:600;white-space:nowrap}.stats .u{color:inherit}
 .slide{position:relative;height:48px;min-width:0}
 .slide .strip{position:absolute;inset:12px 8px auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}.slide .strip i{height:8px;border-radius:4px}
@@ -250,7 +248,10 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 /* On the glass: what to know, who goes where, the next good day. */
 .left{display:grid;gap:12px}
 p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}p.say.care .ic{color:var(--care)}p.say.warn .ic{color:var(--warn)}
-#hour{margin-inline:var(--s2)}[data-view=beach] #hour .slide{margin-inline:calc(-1*var(--s2))}[data-view=home] .stats{justify-content:space-between;gap:var(--s3)}[data-view=home] .stats>div{flex:none;padding:0;border:0}
+#hour{margin-inline:var(--s2)}
+/* Phone: the facts stand under the first, third and sixth day. */
+@media(max-width:767px){[data-view] #hour .stats{display:grid;grid-template-columns:calc((100% + 16px)*2/7) calc((100% + 16px)*3/7) minmax(0,1fr);gap:0}[data-view] #hour .stats>div{padding:0;border:0}}
+[data-view=beach] #hour .slide{margin-inline:calc(-1*var(--s2))}[data-view=home] .stats{justify-content:space-between;gap:var(--s3)}[data-view=home] .stats>div{flex:none;padding:0;border:0}
 :is(.mates,.each,.next) .nm{font-weight:400;font-size:var(--m)}
 .each{display:flex;flex-wrap:wrap;gap:0 20px;margin-block:-10px}.each a{display:flex;align-items:center;gap:var(--s2);min-height:44px}.each .nm{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mates{margin-block:-8px -4px}.mates :is(a,p){display:flex;align-items:center;gap:12px;min-height:44px;white-space:nowrap}.mates .nm{flex:1 0 auto;max-width:7em;margin-right:auto;overflow:hidden;text-overflow:ellipsis}.mates b{overflow:hidden;text-overflow:ellipsis}.mates .nil{font-weight:400}
@@ -306,14 +307,17 @@ a.row:is(:hover,:active){background:linear-gradient(var(--sea-tint),var(--sea-ti
  #ranking .more{min-height:64px}.why{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--cg);padding-block:var(--s2) var(--s5)}.why>ul{grid-column:1/-1;columns:2;column-gap:var(--cg)}
  .why li{border-top:1px solid var(--line);break-inside:avoid}.why h3{margin-bottom:var(--s2)}
  #daynote{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--cg)}
- #home{--name:236px;--when:calc(100% - 320px)}.tiles{--name:284px;--when:calc(100% - 368px)}
- [data-view=home] #hour{display:grid;grid-template-columns:minmax(0,1fr) calc(100% - 320px);align-items:center;gap:0}[data-view=home] #hour:has(.mates){grid-template-columns:minmax(0,1fr) calc(100% - 368px)}
- [data-view=home] .left{padding-right:var(--s4)}[data-view=home] .stats{justify-content:start;gap:var(--s4)}
- .left+.next,.say+.next,.next+.next{border:0;margin:0;padding:0}[data-view=home] #hour>.say{padding-right:var(--s4)}
+ #home,#home .tiles{--name:236px;--when:calc((100% + 8px)*3/7 - 8px)}#home .tiles{--name:296px}
+ .left+.next,.say+.next,.next+.next{border:0;margin:0;padding:0}
  [data-view=home] #hour .slide.day{display:block;height:auto;margin:0}.day .track{height:20px}.day .track b[class]{height:20px;border-radius:4px}.day .track b.look{background:var(--risk)}.slide.day .hrs{position:static;display:grid;margin-top:var(--s2);color:#d5e3e7}.slide.day .hrs a{position:relative;margin:0;padding:0}.slide.day .hrs a::before{content:"";position:absolute;inset:-32px 0 -4px;border-radius:8px}.slide.day .hrs .on{color:#fff}
 }
 @media(min-width:768px) and (max-width:1023px){
- [data-view=home] .stats{gap:var(--s3)}
+ /* A tablet: the facts under the first four days, the hours under the last three. */
+ #days ol,[data-view] #hour{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 8px}
+ #days ol{padding:4px 8px}#days button{justify-items:start;margin-inline:-8px;padding-inline:8px;width:auto;min-width:56px}.track b[class]{justify-self:end;width:100%;min-width:max-content;padding-inline:4px}
+ [data-view] #hour{align-items:start}[data-view] #hour>*{grid-row:1;grid-column:5/-1}[data-view] #hour>:is(.left,.stats,.say:first-child:not(:last-child),a.next){grid-column:1/5;min-width:0}[data-view] #hour>:only-child{grid-column:1/-1}
+ [data-view] #hour .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;margin:0;padding:0}[data-view] #hour .stats>div{padding:0;border:0}[data-view] #hour .stats>:nth-child(2){grid-column:2/4}
+ [data-view=home] #hour .slide.day .hrs{margin:0;line-height:24px}[data-view=beach] #hour .slide{height:44px;margin:0 -8px}[data-view=beach] #hour .strip{inset:6px 8px auto}[data-view=beach] #hour .slide .hrs{inset:20px 8px auto;line-height:24px}[data-view=beach] #hour .slide input{top:-12px}
  #home .suits{--name:220px;--when:calc(100% - 352px)}.suits .row{grid-template-columns:var(--name) 68px minmax(0,1fr) var(--when)}.rows.suits .row:is(a,div)>.crowd{display:block}
 }
 .seg{display:inline-flex;background:var(--sea-tint);border-radius:var(--r-m);padding:2px}
@@ -608,37 +612,45 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .when{font-size:var(--h)}.over .line,.lede{font-size:var(--l);line-height:28px}
  #card{padding:var(--s2)}
  /* A wide screen has room for one line: the hours, and beside them what they mean. */
- :is(#hour,#board){display:grid;grid-template-columns:minmax(0,1fr) 384px;align-items:center;gap:var(--s4)}
- :is(#hour,#board) .slide{margin:0}#board{padding:var(--s3) var(--s2) var(--s2)}.stats{padding-bottom:var(--s2)}.stats>div{padding-inline:var(--s3)}
- #days li{flex:1 1 auto}
+ #board{display:grid;grid-template-columns:minmax(0,1fr) 384px;align-items:center;gap:var(--s4)}
+ #board .slide{margin:0}#board{padding:var(--s3) var(--s2) var(--s2)}#board .stats{padding-bottom:var(--s2)}#board .stats>div{padding-inline:var(--s3)}
 
 }
 @media(min-width:1400px){
  .lead .v{font-size:40px}
- [data-view=beach] #hour{grid-template-columns:minmax(0,1fr) calc(25% - var(--cg)*.75);gap:var(--cg)}[data-view=beach] #hour .stats>div{padding-inline:12px}[data-view=beach] #hour .stats>div:first-child{padding-left:0}[data-view=beach] #hour .stats>div:last-child{padding-right:0}
+ #home{--name:240px}.row{grid-template-columns:var(--name) 92px 128px minmax(0,1fr) var(--when)}
  /* Day and score in one line. On the start page the best beach of each day stands under them: on a beach page the same row is about this beach alone. */
- #days ol{justify-content:space-between}#days li{flex:0 1 auto}
- #days:has(small){align-items:stretch}#days button{grid-template-columns:auto auto;place-items:center start;gap:0 var(--s2);padding:var(--s1) var(--s2);min-height:48px}
- #days:has(small) button{height:100%;align-content:start;padding-inline:6px}#days:has(small) li:first-child{margin-left:2px}#days:has(small) li:last-child{margin-right:2px}
- #days small{display:block;grid-column:1/-1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--xs);font-weight:400;line-height:20px;color:#d5e3e7}#days [aria-current] small{color:#48616b}
 }
-/* The start page on the four columns: names in the first, size, wind and crowd in the second, the hours over the third and fourth. */
+/* The glass card on seven columns (Florian, 29 Dec 2026): the days, under the first three of them the facts, under the other four the hours of the day. The table below puts its hours over the same line. */
+@media(min-width:1024px){
+ :root{--dg:16px;--gi:16px}
+ #days ol,[data-view] #hour,[data-view=home] #hour:has(.mates){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 var(--dg)}
+ #days ol{padding:4px var(--gi)}
+ #days button{grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:0 var(--s2);width:auto;max-width:calc(100% + 24px);margin-inline:-12px;padding:8px 12px;min-height:48px;line-height:20px}#days:has(small) button{align-content:start;min-height:60px}
+ #days small{display:block;grid-column:1/-1;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:var(--xs);font-weight:400;line-height:20px;color:#d5e3e7}#days [aria-current] small{color:#48616b}
+ [data-view] #hour{margin:var(--s2) var(--gi) 0;padding-bottom:var(--s2);align-items:start}
+ [data-view] #hour>:is(.left,.stats,.say:first-child:not(:last-child),a.next){grid-column:1/4;padding:0;min-width:0}[data-view] #hour>*{grid-column:4/-1}[data-view] #hour>:only-child{grid-column:1/-1}
+ #hour>*{grid-row:1}#hour:has(.mates,.each)>.left{min-height:72px}
+ [data-view] #hour :is(.stats,.mates,.each){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--dg);margin:0;padding:0}[data-view] #hour .stats>div{padding:0;border:0}
+ #hour:has([style*="--m:4"])>.left{grid-column:1/5}#hour:has([style*="--m:4"])>:not(.left){grid-column:5/-1}[data-view] #hour .mates[style*="--m:4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+ /* The strip sits on the line of the labels, its hours on the line of the values. */
+ [data-view=home] #hour .slide.day .hrs{margin:0;line-height:24px}
+ [data-view=beach] #hour .slide{height:44px;margin:0 -8px}[data-view=beach] #hour .strip{inset:6px 8px auto}[data-view=beach] #hour .slide .hrs{inset:20px 8px auto;line-height:24px}[data-view=beach] #hour .slide input{top:-12px}
+}
+@media(min-width:1280px){:root{--dg:24px;--gi:24px}#days button{font-size:var(--m)}}
+/* The start page: names, size, wind and crowd over the first three of the seven columns, the hours over the other four. */
 @media(min-width:1024px){
  #hero{--cg:64px}
- #home{--when:calc(50% - var(--cg)/2);--name:calc(25% + var(--cg)/4)}#home .tiles{--name:300px;--when:calc(50% - var(--cg)/2)}
+ #home,#home .tiles{--when:calc((100% + var(--dg))*4/7 - var(--dg));--name:216px}#home .tiles{--name:300px}
  #ranking h2{font-size:var(--h);line-height:32px}#ranking.panel{padding-bottom:0}
  .row,.tiles .row{grid-template-columns:var(--name) 84px minmax(0,1fr) var(--when)}.rows .row:is(a,div)>.crowd{display:block}
- #days ol{padding-inline:var(--s3)}
- #hour{margin:var(--s2) var(--s3) 0}[data-view=home] #hour,[data-view=home] #hour:has(.mates){grid-template-columns:minmax(0,1fr) calc(50% - var(--cg)/2)}
  .mates{display:grid;grid-template-columns:repeat(var(--m),auto);justify-content:start;gap:0 var(--s3);margin:0}.mates.mates :is(a,p){display:grid;grid-template:"name tile" 24px "beach beach" 24px "time time" auto/auto minmax(34px,1fr);gap:0 var(--s2);align-items:center;min-height:48px}
  .by .nm{white-space:nowrap}.mates .nm{grid-area:name;font-size:var(--xs);color:#d5e3e7;text-align:start}.mates .score{grid-area:tile;height:20px;line-height:20px}.mates b{grid-area:beach}.mates small{grid-area:time;line-height:24px}.mates .ic{display:none}
  .next{width:auto;justify-self:start}
 }
 @media(min-width:1280px){
  #hero{--cg:80px}.rows .row:is(a,div)>.wind{display:block}.track .mm{display:inline}.far .heads .crowd{visibility:hidden}
- .row,.tiles .row{grid-template-columns:var(--name) 80px 124px minmax(0,1fr) var(--when)}#home .tiles{--name:calc(25% + var(--cg)/4)}
- #days ol{padding-inline:var(--s3)}#hour{margin-inline:var(--s4)}[data-view=home] #hour{padding-bottom:var(--s2)}.mates{grid-template-columns:repeat(4,minmax(0,1fr))}:is(.by,.long){grid-template-columns:repeat(var(--m),minmax(0,max-content));gap:0 var(--s5)}
- [data-view=home] .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--s3)}
+ #home{--name:228px}.row,.tiles .row{grid-template-columns:var(--name) 76px 112px minmax(0,1fr) var(--when)}
  .why{grid-template-columns:repeat(4,minmax(0,1fr))}.why .broad{grid-column:span 2}.why .broad ul{columns:2;column-gap:var(--cg)}.why>ul{columns:4}
  #daynote{grid-template-columns:repeat(4,minmax(0,1fr))}#daynote .say{grid-column:span 2}
 }
