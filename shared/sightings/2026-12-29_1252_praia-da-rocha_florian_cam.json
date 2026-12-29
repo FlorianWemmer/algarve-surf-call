@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-29",
+ "from": "12:52",
+ "to": "12:54",
+ "spot": "praia-da-rocha",
+ "face_m": 1.1,
+ "approx": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "shape": "mixed",
+ "waves_seen": 6,
+ "waves_closed": 3,
+ "waves_open": 1,
+ "small_m": 0.6,
+ "lip": "soft",
+ "short": "seen live 12:52 to 12:54: clean, 3 of 4 waves closed, the open one near the jetty.",
+ "notes": "Read without knowing the forecast, 0.8 to 1.5 m. By people at the waterline 1.0 to 1.1 m, by camera height 1.4 to 1.8 m: people come out 1.5 to 2 times too tall that way, so the people count. 8 to 11 in the water, some may be bathers.",
+ "by": "Florian",
+ "predicted_m": 0.97,
+ "model_m": 0.67
+}
