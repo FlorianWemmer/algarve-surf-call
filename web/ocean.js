@@ -837,10 +837,10 @@ void main(){
 #endif
   vec2 chop=texture2D(grain,patchUV*vec2(.00145,.00285),-1.3*unresolved*(1.-offshore)).gb-.5;
   vec2 fine = texture2D(grain,ripple*.026).rg + texture2D(grain,(ripple*2.6-vec2(clock*.53,0.))*.026).gb - 1.;
-  // Preserve long swells until a crest spans only a few pixels. Range
-  // alone cannot tell whether a wave is still resolved from above.
   float pixelSpan=2.*r*r/(pixelHeight*projectionMatrix[1][1]*max(1.,cameraPosition.y));
-  float footprint=k*pixelSpan;
+  // Measure the unwrapped phase across a pixel. Both wavelength over
+  // the shelf and viewing angle change how many pixels span a wave.
+  float footprint=length(vec2(dFdx(crest.x),dFdy(crest.x)));
   float resolved=(1.-smoothstep(.75,2.5,footprint))*exp(-footprint*footprint/24.);
 #ifdef JET
   vec3 n=normalize(cross(dFdx(world),dFdy(world)));
