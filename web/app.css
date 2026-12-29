@@ -90,32 +90,15 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #wave,#hero::before,#hero::after{position:absolute;inset:0;z-index:-1}#wave{z-index:-2}
 /* Until the 3D view is here: the colours of sky and sea at this hour, without a horizon. Nothing in it can jump when the picture fades in. */
 #wave{isolation:isolate;background:linear-gradient(color-mix(in oklab,#3f86c4,var(--night) calc(var(--warm)*90%)),color-mix(in oklab,#6fa3bd,var(--dusk) calc(var(--warm)*70%)) 34%,color-mix(in oklab,#1f6f80,var(--water) calc(var(--warm)*70%)) 62%,#0a3441)}
-/* Clear air: the picture of the 3D view with more depth and colour. */
-#scene:not([data-map]) #ocean{filter:contrast(calc(1.14 + .06*var(--warm))) saturate(calc(1.35 + .1*var(--warm))) brightness(1.1)}
-/* The low sun (only then: --warm). First the colours of the hour: night blue, rose, amber at the horizon, and the same light on the water. */
-#wave::before,#hue{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:color;opacity:calc(var(--warm)*.78);background:linear-gradient(var(--night),color-mix(in oklab,var(--night),var(--dusk) 45%) calc(var(--horizon)*.55),color-mix(in oklab,var(--dusk),var(--sun) 40%) calc(var(--horizon) - 5%),color-mix(in oklab,var(--dusk),var(--water) 35%) calc(var(--horizon) + 7%),var(--water) calc(var(--horizon) + 24%),color-mix(in oklab,var(--water),#0d3a5c 45%))}
-/* Then the light itself, at the side where the sun stands: glow, sun, and its path towards you on the water. */
-#wave::after,#light{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:var(--warm);background:
- radial-gradient(38% 9% at var(--sunx) var(--horizon),rgb(from #fff0d0 r g b/calc(var(--near)*.95)),rgb(from var(--sun) r g b/calc(var(--near)*.75)) 45%,transparent),
- radial-gradient(130% 30% at var(--sunx) var(--horizon),rgb(from var(--sun) r g b/calc(var(--near)*.6)),rgb(from var(--dusk) r g b/.32) 50%,transparent),
- radial-gradient(16% 46% at var(--sunx) var(--horizon),rgb(from var(--sun) r g b/calc(var(--near)*.5)),transparent),
- linear-gradient(transparent calc(var(--horizon) - 26%),rgb(from var(--dusk) r g b/.3) calc(var(--horizon) - 10%),rgb(from var(--sun) r g b/.46) var(--horizon),rgb(from var(--dusk) r g b/.16) calc(var(--horizon) + 11%),transparent calc(var(--horizon) + 26%))}
-/* In fullscreen the same two lie on the picture, under everything else. */
-:is(#hue,#light){z-index:-1}#scene:is(:not(.full),[data-map]) :is(#hue,#light){display:none}
-/* The light comes only once the camera stands and has measured its horizon: it fades in, it never travels. */
-#wave::before,#wave::after{transition:opacity .9s}
-#wave:not([data-lit])::before,#wave:not([data-lit])::after{opacity:0;transition-duration:.2s}
-:root{--horizon:40%;--sunx:70%}
-/* A filter in front of the sky, as on a camera: it deepens the blue, so white words read on any cloud. When the sun is low it is night blue above
-   and lets the warm light at the horizon through. --horizon is where the camera has the horizon. */
-#hero{--frame:116%;--deep:color-mix(in oklab,var(--sky),var(--night) calc(var(--warm)*80%))}
-#hero::before{content:"";pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(var(--deep) calc(var(--words,54%)*.4),color-mix(in oklab,var(--deep),#fff 40%) calc(var(--words,54%)*.4 + 6%),color-mix(in oklab,var(--deep),#fff 82%) calc(var(--words,54%)*.4 + 13%),#fff calc(var(--words,54%)*.4 + 22%))}
+/* The light of the hour is in the 3D view itself (hourLight() in ocean.js): sky, sun, haze and water take it from there. No colour lies over the picture.
+   Only where the graphics card can't develop the picture, the browser adds the contrast. */
+#scene:not([data-map]) #ocean[data-plain]{filter:contrast(1.14) saturate(1.25)}
+/* A soft shade from the top edge behind the words. It ends in nothing. */
+#hero::before{content:"";pointer-events:none;background:linear-gradient(rgb(from var(--night) r g b/.5),rgb(from var(--night) r g b/.34) 18%,rgb(from var(--night) r g b/.12) 30%,transparent 42%)}
 #hero::after{content:"";pointer-events:none;background:linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.42))}
 .over{height:100%;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}
 #answer{margin-bottom:auto}
-[data-view=home] #hero{--words:68%}
-#hero:has(.line){--words:72%}
 .lede{font-size:var(--m);line-height:24px}
 #answer h1{letter-spacing:-.035em;line-height:1}
 /* One line on every phone: a long name is set a little smaller. */
@@ -168,9 +151,6 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 .slide input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--t);height:var(--t);margin-top:10px;border:3px solid #06181f;border-radius:50%;background:#fff}
 .slide input::-moz-range-track{background:none}.slide input::-moz-range-thumb{box-sizing:border-box;width:var(--t);height:var(--t);border:3px solid #06181f;border-radius:50%;background:#fff}
 /* Ambient light: what the water at the lower edge shines on into the page. No light without a picture. */
-#glow{position:absolute;z-index:-1;left:0;width:100%;height:320px;opacity:0;transition:opacity .8s;filter:blur(40px);pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
-#glow.lit{opacity:0}      /* on a light page the glow of dark water is only haze */
-@media(prefers-color-scheme:dark){#glow.lit{opacity:.3}}
 
 /* One sentence that matters, one quiet line under it. */
 #foot{max-width:var(--max);margin:var(--s6) auto 0;padding:var(--s4) var(--gut) calc(var(--s4) + env(safe-area-inset-bottom));font-size:var(--xs);line-height:20px;color:var(--soft);position:relative}
@@ -517,7 +497,7 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #play::before{content:"";box-sizing:border-box;width:13px;height:15px;border-inline:4px solid currentColor}
 #play.paused::before{border:7px solid transparent;border-left:12px solid currentColor;border-right:0;transform:translateX(2px)}
 #status{position:absolute;top:44%;width:100%;text-align:center;text-shadow:0 2px 6px #001620;padding-inline:20px}
-#scene.still{position:absolute;inset:0;pointer-events:none;background:none}#scene.still #ocean{height:var(--frame);transition:opacity .6s}#scene.still.wait #ocean{opacity:0}
+#scene.still{position:absolute;inset:0;pointer-events:none;background:none}#scene.still #ocean{transition:opacity .8s}#scene.still.wait #ocean{opacity:0}
 #scene.still #sceneTop,#scene.still #closeScene,#scene.still #readout,#scene.still #mapCredit,#scene.still #markers,#scene.still #status{display:none}
 #scene.full{position:fixed;inset:0;z-index:20;height:100dvh}
 #scene.full::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#001420a6,transparent 24%,transparent 70%,#001420cc)}
@@ -596,9 +576,8 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .stats>div+div{padding-left:var(--s2)}
 }
 @media(min-width:1024px){
- #hero{--frame:152%;height:clamp(560px,76svh,880px)}
+ #hero{height:clamp(560px,76svh,880px)}
  /* Behind the words the sky stays darker down to the horizon, as it does on the side away from the sun. */
- #hero::before{background:radial-gradient(70% 46% at 0 26%,color-mix(in oklab,var(--deep),#fff 26%) 16%,color-mix(in oklab,var(--deep),#fff 66%) 54%,color-mix(in oklab,var(--deep),#fff 92%) 82%,#fff),linear-gradient(var(--deep) 11%,color-mix(in oklab,var(--deep),#fff 44%) 28%,color-mix(in oklab,var(--deep),#fff 88%) 42%,#fff 54%);background-blend-mode:multiply}
  .over{padding-top:80px;padding-bottom:var(--s4)}
  .when{font-size:var(--h)}.over .line,.lede{font-size:var(--l);line-height:28px}
  #card{padding:var(--s2)}
@@ -607,7 +586,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  :is(#hour,#board) .slide{margin:0}#board{padding:var(--s3) var(--s2) var(--s2)}.stats{padding-bottom:var(--s2)}.stats>div{padding-inline:var(--s3)}
  [data-view=home] #hour .slide{display:block}[data-view=home] #hour .strip .on{height:20px;margin-top:-6px;border-radius:4px}[data-view=home] #hour .past{opacity:.4}
  #days li{flex:1 1 auto}
- #glow{height:480px}
+
 }
 @media(min-width:1440px){
  /* Day and score in one line. */

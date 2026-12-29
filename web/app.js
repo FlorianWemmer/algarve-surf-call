@@ -219,7 +219,7 @@ function draw() {
   for (const v of ['who', 'home', 'beach', 'log']) $(v).hidden = v !== S.view;
   document.body.dataset.view = S.view;
   const wave = S.view === 'home' || S.view === 'beach';
-  $('hero').hidden = $('glow').hidden = !wave;
+  $('hero').hidden = !wave;
   document.querySelector('.brand').hidden = S.view === 'beach'; $('back').hidden = $('share').hidden = $('tools').hidden = S.view !== 'beach';
   $('back').href = address('');
   $('profile').hidden = S.view === 'who' || !profile.level;
@@ -811,23 +811,6 @@ function drawSlide(box) {
   input.value = S.hour; input.setAttribute('aria-valuetext', p2(D.hours[S.hour]) + ':00');
   box.querySelectorAll('.hrs i').forEach((x, k) => x.classList.toggle('on', idx[k] === S.hour));
 }
-// Ambient light: the water at the lower edge of the picture shines on into the page. Called by the scene about once a second.
-function castLight(canvas, horizon, turn, half) {
-  if (!S.mode || S.overview) return;
-  // The canvas is taller than its frame on the page: the lower edge that is seen lies higher up.
-  const seen = Math.min(1, (S.mode === 'full' ? canvas : $('hero')).offsetHeight / canvas.offsetHeight), root = document.documentElement.style;
-  // On the page the light waits until the camera stands: it fades in where it belongs and never travels over the picture.
-  const line = Math.max(-.4, Math.min(.9, horizon / seen)), still = Math.abs(line - S.line) < .004 && line > .12;
-  S.line = line;
-  if (S.mode === 'still') $('wave').toggleAttribute('data-lit', still);
-  if (still || S.mode === 'full') root.setProperty('--horizon', (line * 100).toFixed(1) + '%');
-  look = day().solar?.[S.spot]?.[S.hour]?.[0] - turn; view = half; sunSide();
-  if (S.mode !== 'still' || $('glow').hidden) return;
-  const g = $('glow'), c = g.getContext('2d'), h = canvas.height * seen;
-  c.setTransform(1, 0, 0, -1, 0, g.height);                     // mirrored, so that it goes on where the picture ends
-  c.drawImage(canvas, 0, h * .55, canvas.width, h * .45, 0, 0, g.width, g.height);
-  g.classList.add('lit');
-}
 // The light of the hour, from the height of the sun the 3D view uses too: warm below 14 degrees, warmest on the horizon, half as much under clouds.
 // Pages without a wave take the hour it is now.
 function daylight() {
@@ -840,17 +823,17 @@ function daylight() {
   root.setProperty('--night', early ? '#2f62b5' : '#26348a');      // a morning is fresh and light, an evening deep
   root.setProperty('--water', early ? '#2b86ab' : '#3a559f');
   root.setProperty('--sky', grey ? '#2f6f9e' : '#1b6db3');
-  if (S.lit !== id) { S.lit = id; look = null; }      // another beach: until the 3D view has told us, the camera looks a little to the right of straight out
-  sunSide();
 }
-// The side of the picture where the sun stands. Outside the picture it only colours that side, and the sky opposite the sun stays soft.
-let look = null, view = 15;
-function sunSide() {
-  const id = S.lit, side = day().solar?.[id]?.[S.hour]?.[0] ?? 180, off = ((side - (look ?? (spots[id]?.facing ?? 200) + 30)) % 360 + 540) % 360 - 180, root = document.documentElement.style;
-  root.setProperty('--sunx', Math.round(Math.max(2, Math.min(98, 50 + 50 * off / view))) + '%');
-  root.setProperty('--near', Math.max(.3, Math.min(1, 1.25 - Math.abs(off) / 110)).toFixed(2));
+// Where the wave may stand on the page: the middle of what words and glass leave free, from the top. The camera shifts there (ocean.js).
+function setStage() {
+  if (S.mode !== 'still') return;
+  const box = $('hero').getBoundingClientRect(), top = $('answer').getBoundingClientRect().bottom - box.top, phone = !wideScreen.matches && !$('tools').hidden;
+  const low = (phone ? $('tools') : $('hour').parentNode.closest('.glass') || $('days')).getBoundingClientRect().top - box.top;
+  if (box.height) S.stage = Math.max(.25, Math.min(.6, (top + .56 * Math.max(0, low - top)) / box.height));
 }
+addEventListener('resize', () => { setStage(); if (S.mode === 'still') updateOcean && drawScene(); });
 function drawScene() {
+  setStage();
   daylight();
   if (!S.mode && S.view === 'beach') document.querySelectorAll('.slide').forEach(drawSlide);
   if (!S.mode) return;

@@ -978,7 +978,7 @@ function crestSpray(T,uniforms) {
         gl_Position=projectionMatrix*eye;
       }`,
     fragmentShader:`
-      uniform vec3 sceneTint;
+      uniform vec3 sceneTint[8];
       uniform sampler2D grain, foamTile;
       varying vec2 patchUV;
       varying float shade;
@@ -997,7 +997,7 @@ function crestSpray(T,uniforms) {
         p+=.42*(grains.gb-.5)*stretch*max(0.,1.-dot(p,p));
         float fleck=texture2D(foamTile,patchUV*3.+p*.13).g;
         float drops=smoothstep(.60,.86,fleck+.22*(grains.r-.5));
-        gl_FragColor=vec4(vec3(.90,.95,.98)*sceneTint*shade,min(1.,opacity*(1.-smoothstep(.0,1.,dot(p,p)))*(.62*mist+1.9*drops)));
+        gl_FragColor=vec4(vec3(.90,.95,.98)*mix(sceneTint[6],sceneTint[5],.35)*sceneTint[0]*shade,min(1.,opacity*(1.-smoothstep(.0,1.,dot(p,p)))*(.62*mist+1.9*drops)));
       }`
   }));
   // Draw the spray after the transparent lip and keep depth testing.
@@ -1055,8 +1055,8 @@ vec3 frothColour(vec3 n,vec3 place,float open){
 #if __VERSION__ >= 300
   if(directSun>0.) lit*=1.-shadowAt(groundDepth,groundVP,place,.08/2600.,false);
 #endif
-  vec3 c=mix(vec3(.34,.47,.54),vec3(.68,.77,.82),.5+.5*n.y)*mix(.62,1.,open);
-  return c+lit*vec3(.47,.42,.35)*max(0.,(dot(n,sunDir)+.35)/1.35)*mix(.45,1.,open);
+  vec3 c=mix(vec3(.34,.47,.54),vec3(.68,.77,.82),.5+.5*n.y)*mix(.62,1.,open)*sceneTint[6];
+  return c+lit*sceneTint[5]*vec3(.47,.42,.35)*max(0.,(dot(n,sunDir)+.35)/1.35)*mix(.45,1.,open);
 }`;
 function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
   const defines=smooth ? {SMOOTH_EDGE:1} : {}, group=new T.Group();
@@ -1228,10 +1228,10 @@ function finish(T,renderer) {
   const glare=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare;uniform vec2 texel;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare;uniform vec2 texel;uniform float grade,vivid;varying vec2 at;'+fragmentShader});
   const bright=pass(`
     vec3 over(vec2 p){vec3 c=min(texture2D(frame,p).rgb,vec3(3.));return max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b)));}
     void main(){gl_FragColor=vec4(.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.))),1.);}`);
@@ -1244,6 +1244,10 @@ function finish(T,renderer) {
       vec3 high=max(c-.70,0.);
       c=min(c,.70)+.30*(1.-exp(-high/.30));
       c=mix(c,c*c*(3.-2.*c),.22);
+      // Clear air: more contrast and colour. The coast map keeps its own.
+      vec3 rich=max(mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,vivid),0.);
+      rich=clamp(mix(rich,rich*rich*(3.-2.*rich),.30)*1.05,0.,1.);
+      c=mix(c,rich,grade);
       gl_FragColor=vec4(c+(hash(gl_FragCoord.xy)-.5)/255.,1.);
     }`);
   const size=new T.Vector2();
@@ -1257,7 +1261,9 @@ function finish(T,renderer) {
       }
       renderer.setRenderTarget(frame);
     },
-    end() {
+    end(grade,low) {
+      develop.uniforms.grade.value=grade;
+      develop.uniforms.vivid.value=1.22-.17*low;
       const draw=(material,target)=>{ quad.material=material; renderer.setRenderTarget(target); renderer.render(quad,eye); };
       draw(bright,glare);
       draw(develop,null);
@@ -1380,8 +1386,16 @@ function seaTiles(T,fine) {
 
 // Use one atmospheric falloff for local water, rock and regional relief.
 // A shorter path through the near-surface layer when looking down.
+// The light of the hour, the same for sky, water, land and people (hourLight() below):
+// 0 brightness of the whole scene at dusk, 1 and 2 the horizon away from and towards the sun,
+// 3 the sky a hand above the horizon, 4 the sky high up, 5 sunlight, 6 light from the sky,
+// 7 the way to the sun over the ground, and how low it stands.
 const atmosphere = `
-uniform vec3 sceneTint;
+uniform vec3 sceneTint[8];
+vec3 horizonLight(vec3 way){
+  float side=.5+.5*dot(normalize(way.xz+1e-5),sceneTint[7].xz);
+  return mix(sceneTint[1],sceneTint[2],side*side*mix(1.,side*side,sceneTint[7].y));
+}
 // Fade the air column out equally over the survey and distant sea
 // as the camera climbs into the overhead map.
 float regionalAir() { return 1.-smoothstep(1450.,6000.,cameraPosition.y); }
@@ -1398,8 +1412,8 @@ vec3 air(vec3 colour, vec3 point, float weight) {
   vec2 density=exp(-min(eye,ground)/scale)*(1.-exp(-dz))/dz;
   float haze=1.-exp(-range*dot(density,vec2(.15/1200.,.00001356)));
   // A mirrored shore is exposed once, when the water is shaded.
-  vec3 tint=cameraPosition.y<0. ? vec3(1.) : sceneTint;
-  return mix(colour,vec3(.80,.86,.88),weight*haze)*tint;
+  vec3 tint=cameraPosition.y<0. ? vec3(1.) : sceneTint[0];
+  return mix(colour,horizonLight(-path),weight*haze)*tint;
 }`;
 
 // The same sky illuminates both the horizon and the Fresnel reflection.
@@ -1416,22 +1430,23 @@ uniform int cloudSteps;
 #endif
 vec3 sky(vec3 v,float pixel){
   float h=max(0.,v.y), sun=max(dot(v,sunDir),0.);
-  float warm=smoothstep(-.21,-.015,sunDir.y)*(1.-smoothstep(.04,.42,sunDir.y));
-  vec3 dusk=vec3(.85,.78,.70)+vec3(.14,.04,0.)*sun;
-  vec3 horizon=mix(vec3(.92,.92,.88),dusk,warm);
-  vec3 c=mix(horizon,vec3(.16,.45,.72),1.-exp(-4.2*h));
+  float low=sceneTint[7].y;
+  // Horizon, the band above it, the deep sky: the same horizon that the haze takes.
+  vec3 c=mix(mix(horizonLight(v),sceneTint[3],1.-exp(-mix(8.5,13.,low)*h)),sceneTint[4],1.-exp(-mix(16.,24.,low)*h*h));
   vec2 drift=windVelocity*clock/1200.;
   vec2 ray=v.xz/max(.055,h);
   float haze=smoothstep(.05,.23,h);
   float transmission=1.;
   float overcast=smoothstep(.05,.25,cloudBias);
-  c=mix(c,vec3(.69,.74,.80)-.15*h,overcast);
+  // A closed cover: grey by day. A low sun shines in under its edge.
+  vec3 cover=mix(vec3(.69,.75,.82)-.45*h,mix(sceneTint[3],mix(sceneTint[3],sceneTint[4],.62),1.-exp(-6.*h)),.85*low);
+  c=mix(c,cover,overcast*mix(1.,smoothstep(.0,.17,h),low));
 #ifdef VOLUME_SKY
   if(h>.05 && cloudBias>-.5){
     // A low maritime cloud layer with 1200 m base and 180 m depth.
     // Trace from below. Height interpolates independent noise channels.
     vec3 scatter=vec3(0.);
-    vec3 illumination=mix(vec3(.95,.98,1.),vec3(1.,.87,.74),warm);
+    vec3 illumination=mix(vec3(.97,.99,1.),mix(sceneTint[3],sceneTint[2],.62),low);
     vec2 mid=(ray*1.075-drift)*2.35;
     float erosion=.095*noiseAt(mid*9.)+.046*noiseAt(mid*23.)+.019*noiseAt(mid*45.);
     for(int i=0;i<cloudSteps;i++){
@@ -1445,7 +1460,7 @@ vec3 sky(vec3 v,float pixel){
       vec2 sunSample=texture2D(grain,(p+.32*sunDir.xz)/256.).rg;
       float lightCloud=mix(sunSample.x,sunSample.y,(y+.2)*.66);
       float lightness=clamp(.8+2.4*(macro-lightCloud)+.53*y-2.4*density-.47*macro,0.,1.);
-      vec3 lit=mix(vec3(.38,.48,.62),illumination,.12+.88*skySun*lightness+.22*overcast);
+      vec3 lit=mix(mix(vec3(.38,.50,.68),mix(sceneTint[3],sceneTint[4],.25+.5*clamp(2.5*h,0.,1.)),low),illumination,.12+.88*skySun*lightness+.22*overcast);
       float opacity=1.-exp(-density*15.75/float(cloudSteps)/max(.24,h));
       scatter+=transmission*opacity*lit;
       transmission*=1.-opacity;
@@ -1456,13 +1471,13 @@ vec3 sky(vec3 v,float pixel){
   vec2 p=(ray*1.075-drift)*2.35;
   float cloud=.63*noiseAt(p)+.25*noiseAt(3.5*p)+.12*noiseAt(11.*p);
   transmission=1.-smoothstep(.46,.76,cloud+cloudBias);
-  c=mix(c,vec3(.95,.95,.91)-overcast*vec3(.32,.26,.17),(1.-transmission)*haze);
+  c=mix(c,mix(vec3(.95,.96,.95),mix(sceneTint[3],sceneTint[2],.7),low)-overcast*vec3(.32,.26,.17),(1.-transmission)*haze);
 #endif
   // Retain a narrow twilight band toward the azimuth of the hidden sun.
-  float twilight=warm*(1.-smoothstep(-.03,.095,sunDir.y));
-  c+=vec3(1.,.28,.075)*twilight*sun*sun*sun*sun*exp(-7.*h);
+  float wide=sun*sun; wide*=wide; wide*=wide;
+  c+=sceneTint[5]*vec3(.34,.20,.10)*low*(1.-overcast)*wide*exp(-6.*h);
   float light=skySun*mix(1.,transmission,haze);
-  c+=light*vec3(1.,.71,.38)*(.27*pow(sun,32.)+.31*pow(sun,1800.));
+  c+=light*sceneTint[5]*vec3(.95,.72,.48)*(.24*pow(sun,40.)+.34*pow(sun,1800.));
   if(pixel>0.) {
     // 1919 arcseconds across at 1 AU. The water shades its own direct glint.
     float radius=.004652;
@@ -1582,7 +1597,7 @@ vec4 foamAt(vec2 p,float c,float pixel){
               mix(a.g,b.g,.55),.6*a.b+.4*b.b);
 }`;
 
-const water = light + atmosphere + staticShadow + foamShader + `
+const water = atmosphere + light + staticShadow + foamShader + `
 uniform sampler2D slopeTile;
 // Mean slope of one layer and the variance lost to its mips.
 vec3 windLayer(vec2 p,float energy){
@@ -1800,7 +1815,7 @@ void main(){
   float wall=wallSlope*(1.-unresolved)*smoothstep(.12,.55,H);
   float backlight=directSun*(1.-shade)*smoothstep(.03,.9,-dot(v,sunDir));
   float through=exp(-2.32*max(0.,.586*H-world.y));
-  vec3 rimLight=vec3(.006,.095,.095)+vec3(.05,.44,.34)*backlight*(1.+.46*fine.g);
+  vec3 rimLight=vec3(.006,.095,.095)+mix(vec3(1.),sceneTint[5],.5)*vec3(.05,.44,.34)*backlight*(1.+.46*fine.g);
   body=mix(body,body*vec3(.29,.43,.57)+rimLight*through,wall);
   // Downward reflections meet water again, not the bright sky.
   // The two fine normal bands have texels about 6 and 15 cm wide.
@@ -1811,7 +1826,8 @@ void main(){
   float spreadY=min(.19,sqrt(2.*slopeVariance*missing));
   float above=smoothstep(-.07-.07*unresolved-spreadY,.05+.07*unresolved+spreadY,ray.y);
   // Rough water shows its nearer slopes, which mirror a higher sky.
-  vec3 lifted=normalize(ray+vec3(0.,1.7*sqrt(variance)*(1.-abs(v.y)),0.));
+  // With a low sun they mirror the bright band above the horizon.
+  vec3 lifted=normalize(ray+vec3(0.,mix(1.7,.75,sceneTint[7].y)*sqrt(variance)*(1.-abs(v.y)),0.));
   vec3 bounce=mix(body,sky(lifted,0.),above);
   float visibility=above;
   if (shoreWeight>0.) {
@@ -1869,11 +1885,12 @@ void main(){
   // Keep specular glints occluded independently of this contrast.
   float diffuseShade=directSun*shade*clamp(sunDir.y/.20,0.,1.);
   // Backlit faces already mask transmitted sunlight. Preserve the diffuse fill.
-  vec3 c = mix(body*(1.-.51*diffuseShade*sunFacing),bounce,fresnel);
+  vec3 fillLight=sceneTint[6], sunLight=sceneTint[5];
+  vec3 c = mix(body*fillLight*(1.-.51*diffuseShade*sunFacing),bounce,fresnel);
 #ifndef JET
-  c=mix(c,vec3(.022,.17,.175),.5*(1.-smoothstep(-.1,.45,swellNormal.y)));
+  c=mix(c,vec3(.022,.17,.175)*fillLight,.5*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #else
-  c=mix(c,vec3(.02,.15,.165)+vec3(.05,.34,.27)*backlight,underside*.62);
+  c=mix(c,vec3(.02,.15,.165)*fillLight+vec3(.05,.34,.27)*backlight*sunLight,underside*.62);
 #endif
   // The normal reflecting the sun into the eye bisects the two directions.
   // Evaluate unresolved Cox-Munk slopes there. The glitter path narrows
@@ -1884,7 +1901,7 @@ void main(){
   float rough=.001+slopeVariance*(missing+.5*unresolved);
   float glint=exp(-dot(tilt,tilt)/rough);
   float spread = 1.+wind*2.+3.*smoothstep(50.,260.,r);
-  c += vec3(1.,.89,.7)*glint*(1.65/spread)*masking*visibility*directSun*(1.-shade);
+  c += vec3(1.,.89,.7)*sunLight*glint*(1.65/spread)*masking*visibility*directSun*(1.-shade);
   float elapsed=mod(crest.x,6.2831853)/omega;
   float cycle=6.2831853/omega;
   float duration=${rollerDuration};
@@ -1932,7 +1949,7 @@ void main(){
   float cover=lace.x, foam=.25+.5*lace.w;
   c *= 1.-.36*shoal;
   // Submerged bubbles brighten the water between the strands.
-  c=mix(c,vec3(.16,.44,.43)*(.72+.38*directSun*(1.-shade)),.42*smoothstep(.12,.95,amount)*(1.-cover));
+  c=mix(c,vec3(.16,.44,.43)*(.72*fillLight+.38*sunLight*directSun*(1.-shade)),.42*smoothstep(.12,.95,amount)*(1.-cover));
   // Dense froth stands proud of the surface. Light its relief, letting
   // the detail go once a pixel spans several bubbles.
   // Difference the tile, as screen derivatives leave 2 x 2 pixel blocks.
@@ -1946,7 +1963,7 @@ void main(){
   // Many bubble walls scatter the light. Shadows fill with blue skylight,
   // and a thin film lets the water through.
   vec3 fill=mix(vec3(.40,.52,.59),vec3(.66,.74,.79),.5+.5*foamN.y);
-  vec3 bubblesRGB=fill+litFoam*vec3(.50,.45,.38)*max(0.,slopeLight);
+  vec3 bubblesRGB=fill*fillLight+litFoam*sunLight*vec3(.50,.45,.38)*max(0.,slopeLight);
   float white=.80+.13*lace.z+.13*lace.w;
   c=mix(c,mix(vec3(.72,.84,.84),vec3(1.),smoothstep(.0,.42,lace.y))*bubblesRGB*white,cover);
 #ifndef JET
@@ -2457,7 +2474,7 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
           vec2 tileShade=cos(6.283185*courses)*detail;
           base*=1.+clay*dot(tileShade,vec2(.105,.021));
         }
-        vec3 lit=base*(vec3(.49,.53,.59)+.24*abs(n.y)+vec3(.76,.65,.52)*visible*directSun*max(0.,dot(n,sunDir)));
+        vec3 lit=base*((vec3(.49,.53,.59)+.24*abs(n.y))*sceneTint[6]+sceneTint[5]*vec3(.76,.65,.52)*visible*directSun*max(0.,dot(n,sunDir)));
         // Fade the wall into contact with the sloping bed, not a flat floor.
         lit*=mix(.54,1.,smoothstep(-.15,1.8,paint.a));
         if(!roof) {
@@ -2734,7 +2751,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
       void main(){
         vec3 n=normalize(axis);
         float sun=visibilityAt(point,vec3(0.,1.,0.),sunDir)*directSun*max(0.,dot(n,sunDir));
-        gl_FragColor=vec4(air(shade*(vec3(.58,.61,.66)+.14*n.y+vec3(.72,.63,.50)*sun),point,1.),1.);
+        gl_FragColor=vec4(air(shade*((vec3(.58,.61,.66)+.14*n.y)*sceneTint[6]+sceneTint[5]*vec3(.72,.63,.50)*sun),point,1.),1.);
       }`
   });
   const mesh=new T.InstancedMesh(new T.SphereGeometry(1,8,6),material,beachCapacity*21);
@@ -3177,7 +3194,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
           float photo=mapped*up*(1.-smoothstep(746.,800.,extentEN));
           colour=mix(vec3(.42,.40,.38),cover,.78*photo)*(.74+.27*chips.g+.23*grit.r)*(1.-.46*wet);
         }
-        colour*=vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct;
+        colour*=(vec3(.49,.53,.59)+.24*up)*sceneTint[6]+sceneTint[5]*vec3(.76,.65,.52)*direct;
         // Soft contact under nearby walkers and seated figures.
         if(cameraPosition.y>0. && cameraPosition.y<320. && point.y>.2 && bed.y<4.6 && up>.93){
           // Discard distant groups before evaluating individual shadows.
@@ -3519,7 +3536,7 @@ function makeRider(T,scene,sea,camera,contact) {
         toEye=cameraPosition-p;
         gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
       }`,
-    fragmentShader:staticShadow+`uniform vec3 sceneTint;varying vec3 tint, toEye, onBody;
+    fragmentShader:staticShadow+`uniform vec3 sceneTint[8];varying vec3 tint, toEye, onBody;
       uniform sampler2D foamTile;
       varying float height;
       varying vec4 materialNormal;
@@ -3571,19 +3588,19 @@ function makeRider(T,scene,sea,camera,contact) {
         // Sky from above, sea light from below, and less of both in the
         // hollow between the body and the water.
         float hollow=mix(.62,1.,smoothstep(-.05,.45,height+.35*n.y));
-        vec3 c=paint*(mix(vec3(.17,.27,.29),vec3(.68,.74,.83),sky)*hollow+vec3(.72,.64,.53)*lit);
+        vec3 c=paint*(mix(vec3(.17,.27,.29),vec3(.68,.74,.83),sky)*hollow*sceneTint[6]+sceneTint[5]*vec3(.72,.64,.53)*lit);
         // Light enters skin and reddens where it turns away from the sun.
         c+=skin*paint*vec3(.16,.045,.02)*directSun*smoothstep(-.35,.1,cosine)*(1.-smoothstep(.1,.5,cosine));
         float edge=pow(1.-clamp(dot(n,v),0.,1.),4.);
         float glint=pow(max(0.,dot(reflect(-v,n),sunDir)),mix(10.,86.,gloss));
-        c+=vec3(.65,.83,1.)*gloss*(.045*sky*sky+.24*edge)*hollow;
+        c+=sceneTint[6]*vec3(.65,.83,1.)*gloss*(.045*sky*sky+.24*edge)*hollow;
         float wetness=cloth*near*smoothstep(.58,.86,folds.g);
-        c+=vec3(1.,.94,.81)*lit*((.08+.64*gloss)*glint+.55*wetness*pow(max(0.,dot(reflect(-v,n),sunDir)),12.));
+        c+=sceneTint[5]*vec3(1.,.94,.81)*lit*((.08+.64*gloss)*glint+.55*wetness*pow(max(0.,dot(reflect(-v,n),sunDir)),12.));
         if(cameraPosition.y<0.) {
           // Keep red and the luminance-weighted green/blue average. Store
           // mirror depth d/(d+32 m) in blue so it filters with coverage.
           gl_FragColor=vec4(c.r,mix(c.g,c.b,.17),1./(1.+32.*gl_FragCoord.w),1.);
-        } else gl_FragColor=vec4(c*sceneTint,1.);
+        } else gl_FragColor=vec4(c*sceneTint[0],1.);
       }`
   });
   const model = new T.Group();
@@ -4724,6 +4741,24 @@ function makeRider(T,scene,sea,camera,contact) {
 function diffuseSky(code) {
   return code===3 || code>=45;
 }
+// The light of the hour as eight colours, in the order the shaders read them (atmosphere above).
+// By day deep blue and clear, in the morning fresh blue and peach, in the evening
+// night blue, rose and amber. All values are display colours.
+function hourLight(T,altitude,morning,clear) {
+  const {smoothstep,lerp}=T.MathUtils;
+  const day=[[1,1,1],[.66,.80,.91],[.82,.89,.93],[.27,.56,.82],[.035,.24,.56],[1,1,1],[1,1,1]];
+  const low=morning
+    ? [[1,1,1],[.78,.76,.84],[1.0,.84,.70],[.63,.70,.84],[.13,.33,.62],[1.18,.90,.70],[.88,.92,1.02]]
+    : [[1,1,1],[.68,.57,.69],[1.0,.72,.50],[.57,.45,.62],[.105,.155,.38],[1.24,.83,.56],[.80,.76,.91]];
+  // Warm from 16 degrees, full at 4. A little less under high cloud, only a trace of it in rain and fog.
+  const w=(1-smoothstep(altitude,4,16))*clear;
+  // Solar elevation in local time. Keep a readable blue floor by the end of nautical twilight.
+  const daylight=smoothstep(altitude,-12,6);
+  const all=day.map((c,i)=>new T.Vector3(...c.map((x,k)=>lerp(x,low[i][k],w))));
+  all[0].set(.22+.78*daylight,.29+.71*daylight,.43+.57*daylight);
+  all.push(new T.Vector3(0,w,-1));
+  return all;
+}
 function directLight(T,altitude,diffuse) {
   return T.MathUtils.smoothstep(altitude,0,5)*(diffuse ? .12 : 1);
 }
@@ -5549,9 +5584,10 @@ function oceanScene(T, canvas) {
   const volume=renderer.capabilities.isWebGL2 && !matchMedia('(pointer:coarse)').matches;
   const tiles=seaTiles(T,volume);
   const profileHeight=profileTexture(profileRows), profileRoller=profileTexture(profileRows);
-  const localTint=new T.Vector3(1,1,1);
+  let localTint=hourLight(T,40,true,1);
+  const mapTint=hourLight(T,40,true,1);
   const edgeProfile=profileTexture(1);
-  const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},rockTile:{value:tiles.rock},edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},rockTile:{value:tiles.rock},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
                     excursion:{value:0},alongshore:{value:0}};
   uniforms.lateral={value:0};
@@ -5601,7 +5637,7 @@ function oceanScene(T, canvas) {
     uniforms, defines:volume ? {VOLUME_SKY:1} : {}, side:T.BackSide, depthWrite:false,
     vertexShader:`varying vec3 dir;
       void main(){ dir=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position.z=gl_Position.w; }`,
-    fragmentShader:light+atmosphere+`
+    fragmentShader:atmosphere+light+`
       uniform float pixelHeight;
       uniform mat4 projectionMatrix;
       varying vec3 dir;
@@ -5609,7 +5645,7 @@ function oceanScene(T, canvas) {
         vec3 ray=normalize(dir);
         // Continue the sea plane beyond the survey with the same
         // atmospheric distance. Blend to sky only past the map.
-        vec3 c=sky(ray,2./(pixelHeight*projectionMatrix[1][1]))*sceneTint;
+        vec3 c=sky(ray,2./(pixelHeight*projectionMatrix[1][1]))*sceneTint[0];
         if(ray.y<0.){
           float distanceToSea=cameraPosition.y/max(.00001,-ray.y);
           vec3 sea=air(vec3(.025,.16,.218),cameraPosition+ray*distanceToSea,regionalAir());
@@ -5727,6 +5763,7 @@ function oceanScene(T, canvas) {
   waterGroup.add(lipMesh);
   const spray = crestSpray(T,uniforms);
   const film=volume ? finish(T,renderer) : null;
+  canvas.toggleAttribute('data-plain',!film);
   const puffs=whitewater(T,uniforms,{columns:volume ? 420 : 180,rows:volume ? 30 : 14,clumps:volume ? 6000 : 1500,smooth:!!film});
   waterGroup.add(sea,puffs,spray);
   // Reflect only the cliffs and riders. The water already shades the sky.
@@ -5773,6 +5810,7 @@ function oceanScene(T, canvas) {
     uniforms.shoreRange?.value.set(camera.near,camera.far);
     mirror.projectionMatrix.elements[0]*=.69;
     mirror.projectionMatrix.elements[5]*=.69;
+    mirror.projectionMatrix.elements[9]*=.69;
     mirror.updateMatrixWorld();
     vp.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);
     const time=uniforms.clock.value;
@@ -6021,7 +6059,7 @@ function oceanScene(T, canvas) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0, previous = 0, dirty = true, blending = false, preview=false;
-  let pixelBudget=1400000, slowFrames=0, fastFrames=0, lit;
+  let pixelBudget=1400000, slowFrames=0, fastFrames=0, shift, framing=false;
   // Keep fine detail when idle. Respond to sustained slow animation,
   // ignoring the first draw and delays from background tabs.
   function tuneResolution(dt) {
@@ -6124,6 +6162,7 @@ function oceanScene(T, canvas) {
       const step=reduce.matches ? 1 : dt/.22;
       const near=clamp(overview.detail.value+(wantsDetail ? step : -step),0,
         1-Math.max(smoothstep(view.r,1450,1900),smoothstep(distance,740,1020)));
+      framing=false;
       blending=overview.blendUplands(ms,reduce.matches) || near!==(wantsDetail ? 1 : 0);
       const budget=moving && near>0 ? pixelBudget : 1400000;
       const scale = Math.min(devicePixelRatio,2.1,Math.sqrt(budget/(w*h)));
@@ -6132,7 +6171,8 @@ function oceanScene(T, canvas) {
       // Keep the sky and water exposed together across the detail handoff.
       // Lift the map into daylight only when reading it from above.
       const overhead=smoothstep(view.pitch,.75,1.2)*smoothstep(view.r,6000,14000);
-      const tint=uniforms.sceneTint.value.setScalar(1).lerp(localTint,1-overhead);
+      uniforms.sceneTint.value.forEach((c,i)=>c.copy(mapTint[i]).lerp(localTint[i],1-overhead));
+      const tint=uniforms.sceneTint.value[0];
       scene.background.setRGB(.025*tint.x,.16*tint.y,.218*tint.z);
       overview.detail.value=near;
       waterGroup.visible=near>0;
@@ -6143,6 +6183,12 @@ function oceanScene(T, canvas) {
       const az = view.yaw+bearing, lift=view.pitch, reach=view.r*Math.cos(lift);
       camera.near = Math.max(.16,view.r*.001);
       camera.fov=lens(view.r);
+      // On the page words cover the top and the glass card the bottom. A lens shift
+      // brings the line-up into the middle of what is free, without tilting the horizon.
+      const aim=S.mode==='still' ? S.stage??.5 : .5;
+      shift=reduce.matches || shift==null ? aim : lerp(shift,aim,1-Math.exp(-dt*5));
+      if (Math.abs(aim-shift)<.0005) shift=aim; else framing=true;
+      camera.setViewOffset(w,h,0,(.5-shift)*h,w,h);
       camera.updateProjectionMatrix();
       // Frame an isolated spire at half-height, with full eye clearance.
       overview.showLandmarks(near<1 && view.r<14000);
@@ -6221,17 +6267,9 @@ function oceanScene(T, canvas) {
         overview.detail.value=near;
         overview.opacityScale.value=1;
       } else renderer.render(scene,camera);
-      film?.end();
-      // The page takes its ambient light from this picture. It has to be read before the frame is handed over.
-      if (typeof castLight==='function' && !(ms-lit<(flight ? 120 : 900))) {
-        // Where the horizon stands in the picture, from the top, and how many degrees
-        // the sun stands to the right of its middle: the page puts the light of a low sun there.
-        const look=camera.getWorldDirection(new T.Vector3()), sun=uniforms.sunDir.value, half=Math.tan(camera.fov*Math.PI/360);
-        const turn=(Math.atan2(sun.x,-sun.z)-Math.atan2(look.x,-look.z))*180/Math.PI;
-        lit=ms; castLight(canvas,.5-.5*Math.tan(Math.asin(clamp(-look.y,-1,1)))/half,turn,Math.atan(half*camera.aspect)*180/Math.PI);
-      }
+      film?.end(near*(1-overhead),uniforms.sceneTint.value[7].y);
     }
-    if (!frame && ((moving && (waterGroup.visible || preview)) || blending || flight || view.r!==target)) frame=requestAnimationFrame(render);
+    if (!frame && ((moving && (waterGroup.visible || preview)) || blending || framing || flight || view.r!==target)) frame=requestAnimationFrame(render);
   }
   function invalidate() {
     dirty = true;
@@ -6422,7 +6460,7 @@ function oceanScene(T, canvas) {
     const c=Math.cos(bearing), s=Math.sin(bearing);
     const side=lerp(.2,.43,smoothstep(camera.aspect,.5,1.35));
     const yaw=lerp(azimuth,Math.sign(azimuth)*side,lead);
-    return {x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:(tonel ? 21 : arrifana ? 18 : 17)+10*lead,
+    return {x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:(tonel ? 21 : arrifana ? 18 : 17)*(S.mode==='still' ? 1.4 : 1)+10*lead,
             yaw:yaw-bearing,pitch:.135+.095*lead,home:true};
   }
   function resetCamera() {
@@ -6461,10 +6499,8 @@ function oceanScene(T, canvas) {
     const diffuse=diffuseSky(code);
     uniforms.cloudBias.value=diffuse ? .29 : code===0 ? -1 : code===1 ? -.1 : 0;
     uniforms.skySun.value=uniforms.directSun.value=directLight(T,altitude,diffuse);
-    // Solar elevation in local time. Match the day scene at +6 degrees.
-    // Keep a readable blue floor by the end of nautical twilight.
-    const daylight=smoothstep(altitude,-12,6);
-    localTint.set(.22+.78*daylight,.29+.71*daylight,.43+.57*daylight);
+    localTint=hourLight(T,altitude,D.hours[S.hour]<13,code>=45 ? .3 : diffuse ? .85 : 1);
+    localTint[7].set(Math.sin(sun),localTint[7].y,-Math.cos(sun));
     // The model gives meteorological direction from and wind speed in km/h.
     const from=(h[3]??0)*Math.PI/180-sceneBearing;
     const metres=h[3]==null ? 0 : (h[1]??0)/3.6;
