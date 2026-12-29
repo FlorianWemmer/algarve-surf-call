@@ -4314,10 +4314,11 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     const button = document.createElement('button');
     button.type = 'button';
     button.hidden = true;
-    button.textContent = spot.name;
+    const stats=document.createElement('small');
+    button.append(spot.name,stats);
     button.onclick = () => choose(spot.id);
     layer.append(button);
-    return {spot,button,x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
+    return {spot,button,stats,x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
   });
   const schist=terrain.material.uniforms.schistBounds.value;
   for(const m of markers) {
@@ -4499,7 +4500,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     project(view) {
       return position(focus,view.x,view.z);
     },
-    draw(w,h) {
+    draw(w,h,range) {
       const placed=[];
       const title=$('sceneTop').firstElementChild.getBoundingClientRect();
       const date=$('dateMenu').getBoundingClientRect(), credit=$('mapCredit').getBoundingClientRect();
@@ -4513,27 +4514,43 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         const el=m.button;
         el.hidden=point.z < -1 || point.z > 1 || x<8 || x>w-8 || y<15 || y>bottom || (x<title.right+24 && y<title.bottom+15) || (x>Math.min(date.left,credit.left)-24 && y<credit.bottom+15);
         if (el.hidden) continue;
-        const length=30+7*m.spot.name.length;
-        const beside=y<title.bottom+15 && x-length<title.right;
-        const preferred=x>w*.60 && (!beside || x+length>w-8) ? -1:1;
-        let l,r;
-        const clear=dir=>{
-          l=dir<0 ? x-length : x-12;
-          r=dir<0 ? x+12 : x+length;
-          return !placed.some(p=>Math.abs(p.y-y)<29 && r>p.l && l<p.r);
+        const row=at(m.spot.id);
+        const summary=covered(row) && row[5]>0 ? metres(row[0])+' · '+row[5]+' s' : '';
+        const preferred=x>w*.60 ? -1 : 1;
+        // Prefer a two-line label. Fall back to a name, then a pin,
+        // without hiding a higher-ranked beach or covering the controls.
+        const room=(l,r,half)=>{
+          if (l<3 || r>w-3 || y<half || y+half>bottom+13) return false;
+          if (l<title.right+6 && y-half<title.bottom+3) return false;
+          if (r>Math.min(date.left,credit.left)-6 && y-half<credit.bottom+3) return false;
+          return !placed.some(p=>Math.abs(p.y-y)<p.half+half && r>p.l && l<p.r);
         };
-        const flip=preferred<0 ? x+length<w-8 : x-length>0 && !beside;
-        const side=clear(preferred) ? preferred : flip && clear(-preferred) ? -preferred : 0;
-        const label=side!==0;
-        if (!label && placed.some(p=>Math.abs(p.y-y)<18 && x>p.l-9 && x<p.r+9)) {
-          el.hidden = true;
-          continue;
+        let side=0, detail=false;
+        const nameWidth=28+7*m.spot.name.length;
+        for(const wide of [true,false]) {
+          if(wide && (!summary || w<600 && range>24000 && m.spot.id!==lead)) continue;
+          const length=wide ? Math.max(nameWidth,96) : nameWidth;
+          const half=wide ? 23 : 15;
+          for (const dir of [preferred,-preferred]) {
+            const l=dir<0 ? x-length : x-12, r=dir<0 ? x+12 : x+length;
+            if (!room(l,r,half)) continue;
+            placed.push({l,r,y,half});
+            side=dir;
+            detail=wide;
+            break;
+          }
+          if(side) break;
         }
-        placed.push({l:label?l:x-9,r:label?r:x+9,y});
-        el.className=(label ? 'named' : 'pin')+(side<0 ? ' west':'')+(m.spot.id===lead ? ' first':'');
+        if (!side) {
+          if (!room(x-13,x+13,14)) { el.hidden=true; continue; }
+          placed.push({l:x-13,r:x+13,y,half:14});
+        }
+        const text=detail ? summary : '';
+        if(m.stats.textContent!==text) m.stats.textContent=text;
+        el.className=(side ? 'named' : 'pin')+(detail ? ' stats':'')+(side<0 ? ' west':'')+(m.spot.id===lead ? ' first':'');
         el.style.left=x+'px';
         el.style.top=y+'px';
-        el.setAttribute('aria-label',m.spot.name+' '+metres(at(m.spot.id)[0]));
+        el.setAttribute('aria-label',m.spot.name+' '+(summary || metres(row[0])));
       }
     }
   };
@@ -5179,7 +5196,7 @@ function oceanScene(T, canvas) {
       if(near>0) coast.userData.approach?.(camera.position);
       camera.lookAt(focus.x,floor,focus.z);
       camera.updateMatrixWorld();
-      if (S.overview && !idle) overview.draw(w,h);
+      if (S.overview && !idle) overview.draw(w,h,view.r);
       lipMesh.visible=uniforms.face.value>1 && uniforms.pitching.value>0 && uniforms.incidence.value.y>=.3;
       spray.visible = uniforms.face.value>.25 && camera.position.lengthSq()<180*180;
       uniforms.cloudSteps.value=budget<800000 ? 3 : 5;

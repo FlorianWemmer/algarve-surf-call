@@ -43,6 +43,10 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 @media(max-height:480px){#mapCredit{top:56px}}
 #markers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #markers button{border-radius:16px;position:absolute;pointer-events:auto;transform:translate(-12px,-50%);border:none;min-height:25px;font-size:13px;white-space:nowrap;background:#001820be;padding:3px 9px 3px 25px;line-height:18px;box-shadow:0 1px 6px #03192366}
+#markers .stats{padding-block:4px 5px;border-radius:12px;line-height:16px;text-align:left;font-weight:600;background-color:#021d2ae0}
+#markers .stats small{display:block;font-size:11px;font-weight:500;line-height:14px;color:#a8edf0;font-variant-numeric:tabular-nums}
+#markers .stats::before{top:calc(50% - 5px)}
+#markers .stats.first small,#markers .stats:hover small,#markers .stats:focus small{color:#125b70}
 #markers .west{transform:translate(calc(-100% + 12px),-50%);padding:3px 25px 3px 9px}
 #markers .pin{width:22px;font-size:0;padding:0;background:none;box-shadow:none;opacity:.88}
 #markers button::before{content:"";width:10px;height:10px;border-radius:50%;background:#57e4db;border:2px solid #fff;position:absolute;left:5px;top:6px;box-shadow:0 1px 5px #04253599}
