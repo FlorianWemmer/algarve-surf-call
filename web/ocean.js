@@ -4102,15 +4102,16 @@ function frameShot(cloud,look,box,focal,reach=.4) {
 }
 
 // The view of a beach on one day. Where a cliff or a dune stands in the way at some tide, turn towards the water step by step.
-// The whole ride is in the picture as long as a surfer sitting up stays 10 px tall, at a busy peak on a phone its first half.
+// The whole ride is in the picture as long as a surfer sitting up stays 24 px tall on a computer and 10 px on a phone.
+// Otherwise its last fifth may leave the free part, at a busy peak on a phone its second half.
 function findShot(spot,look,box,focal,together,date) {
-  const {shares,...cloud}=dayCloud(spot,together,date);
+  const {shares,...cloud}=dayCloud(spot,together,date), wide=box.w>box.h;
   for (const step of [0,1,-1,2,-2,3,-3,4,-4,5,6,7,8]) {
     const turned={...look,turn:look.turn+step*Math.sign(look.turn||1)*Math.PI/18};
     let shot=null;
-    for (const points of shares) {
+    for (const points of wide ? shares.slice(0,2) : shares) {
       shot=frameShot({...cloud,points},turned,box,focal) ?? shot;
-      if (shot?.head>=10) break;
+      if (shot?.head>=(wide ? 24 : 10)) break;
     }
     if (shot) return {look:turned,shot,step};
   }
@@ -7776,29 +7777,32 @@ function oceanScene(T, canvas, opened=()=>{}) {
       tap = null;
     } else tap=e;
   });
-  // Whether somebody is on a wave now and stays on it for another moment.
+  // Whether somebody is on a wave now and stays on it for three more seconds.
   function ridden() {
     paddle(lineup);
-    return lineup.riders.some(r=>!r.wipe && r.t>0 && r.ride-r.t>1.5);
+    return lineup.riders.some(r=>!r.wipe && r.t>0 && r.ride-r.t>3);
   }
-  // The time to open on. Of all waves in the plan of the sets: a long ride, close to the camera, inside the
+  // The time to open on. Of all waves in the plan of the sets: a long ride towards the camera, inside the
   // free part of the picture, early in its set, when the water in front is still clean. Without a ride
-  // the highest wave, as it stands up.
+  // the highest wave.
   function bestWave() {
     const {clock,omega,interval,setPlan,setHeights,face}=uniforms, period=2*Math.PI/omega.value, plan=setPlan.value, kept=clock.value;
     const shot=shots.get(heading().key), box=S.stage;
+    // A small wave shows once it breaks, a big one already as it stands up.
+    const rises=clamp(1.2-.5*face.value,-1.2,1);
     let best={score:-Infinity,time:0};
     const offer=(score,time)=>{ if (score>best.score+1e-6) best={score,time}; };
     for (let set=0;set<(plan[20] ? 10 : 1);set++) for (let i=0;i<(plan[20] ? plan[2*set+1]-plan[2*set]+1 : 3) && i<4;i++) {
       const wave=(plan[20] ? plan[2*set] : 0)+i, time=wave*period+2;
       const height=groupHeight(wave*period,omega.value,interval.value,plan,setHeights.value,1,1,smoothstep);
-      offer(3*height-.1*i-20,time+(moving ? 0 : peelTime));
+      offer(3*height-.6*i-20,time+(moving ? rises : peelTime));
       clock.value=time+1;
       paddle(lineup);
       const riders=lineup.riders.filter(r=>r.t>-1 && r.t<r.ride).map(r=>({...r,zero:clock.value-r.t}));
       for (const r of riders) {
         if (r.wipe) continue;
         let score=Math.min(r.ride,6.5)+3*height-.8*i-(riders.some(o=>o.wipe) ? 1.5 : 0);
+        let from=0;
         if (shot?.near && box) for (const at of [1,Math.min(4,r.ride-.3)]) {
           clock.value=r.zero+at;
           paddle(lineup);
@@ -7806,6 +7810,9 @@ function oceanScene(T, canvas, opened=()=>{}) {
           if (!now) { score-=3; continue; }
           const [x,y,nearer]=inShot(shot,box,now.x,.9,riderZ(uniforms,now.x,now.z));
           score+=2*Math.min(1,nearer-1);
+          // Who comes towards the camera has the white water behind, not in front.
+          if (from && nearer>from) score+=3;
+          from=nearer;
           if (x<box.left || x>box.right || y>box.bottom || box.corner && x>box.corner.left && y>box.corner.top) score-=4;
         }
         offer(score,r.zero+(moving ? 0 : Math.min(2.2,.45*r.ride)));
