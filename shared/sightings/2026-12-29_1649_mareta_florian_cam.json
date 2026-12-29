@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-29",
+ "from": "16:49",
+ "to": "16:55",
+ "spot": "mareta",
+ "face_m": 1.0,
+ "approx": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "shape": "mixed",
+ "small_m": 0.5,
+ "crowd": 3,
+ "short": "seen live 16:49 to 16:55: smooth, sets about 1 m, 0.5 m in between, 3 in the water.",
+ "notes": "Second reader, without knowing the forecast or the first reading, 0.8 to 1.4 m, 13 waves measured. Breaks 15 to 20 m from the sand. By camera height 0.95, by people up to 1.4.",
+ "by": "Florian",
+ "predicted_m": 0.42,
+ "model_m": 0.55
+}
