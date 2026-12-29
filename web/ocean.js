@@ -355,7 +355,10 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   // After breaking compare this roller with a full set at the same depth.
   // The two heights tend towards the same stable height in shallow water.
   float localGroup=min(1.,loss/max(1./170.,1.5*heightBands.w));
-  crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),inside,mix(group,localGroup,inside));
+  // Carry the gaps between breaking sections into the roller. Let the
+  // bores spread as they cross the remaining distance to the shoreline.
+  float bore=inside*mix(lip,1.,smoothstep(0.,bank,bank-d));
+  crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),bore,mix(group,localGroup,inside));
   // The grid, board and spray all use the same shore-relative coordinates.
   // Keep the denser grid rows centred on the surveyed depth contour.
   z-=bow;
@@ -1069,7 +1072,10 @@ void main(){
   // Positive current goes to the right when facing the open sea.
   vec2 driftFoam = p-vec2(alongshore,1.12)*clock;
   float eddy = noiseAt(driftFoam*.23)+.4*noiseAt(driftFoam*.59);
-  vec2 q = driftFoam*1.6 + 3.*vec2(eddy,noiseAt(driftFoam*.36));
+  // A horizontal projection smears foam down a steep face. Measure
+  // height along the front too, including the overturning sheet.
+  vec2 film=driftFoam-vec2(0.,world.y*.78);
+  vec2 q = film*1.6 + 3.*vec2(eddy,noiseAt(film*.36));
   float foam = .5*noiseAt(q)+.28*noiseAt(q*3.1)+.14*noiseAt(q*9.)+.08*noiseAt(q*20.);
   float elapsed=mod(crest.x,6.2831853)/omega;
   float cycle=6.2831853/omega;
@@ -1091,9 +1097,14 @@ void main(){
   c *= 1.-.36*shoal;
   // The face steepens and folds through nearly vertical. Project fine
   // bubble trails down its slope and stretch along the shoreward drift.
-  vec2 thread=(driftFoam-vec2(0.,.52*world.y))*vec2(16.,4.6)+vec2(7.*eddy,3.*foam);
-  float bubbles=texture2D(grain,thread/256.).g-.5;
-  float white=.665+.28*foam+.12*eddy+.12*bubbles;
+  vec2 thread=film*vec2(16.,7.)+vec2(7.*eddy,3.*foam);
+  vec3 cells=texture2D(grain,thread/256.).rgb-.5;
+  // Stretch and split the foam film around pockets of exposed water.
+  // The smaller pores vanish into the filtered mean at a distance.
+  vec2 pores=texture2D(grain,(film*54.+cells.rg*2.)/256.).rg-.5;
+  float voids=smoothstep(.04,.31,cells.g+.56*pores.r+.25*foam-.125);
+  cover*=1.-voids*(.88-.62*cover)*smoothstep(.08,.38,cover);
+  float white=.63+.28*foam+.14*eddy+.21*cells.b+.22*pores.g;
   // Split sky fill from diffuse sunlight on the aerated face.
   float litFoam=directSun*(1.-shade);
   float slopeLight=max(0.,dot(n,sunDir))-max(0.,sunDir.y);
