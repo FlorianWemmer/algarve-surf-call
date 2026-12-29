@@ -1053,7 +1053,7 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
 
 // Rasterize the rendered cap triangles onto the survey, once per beach.
 // Encode -3.1 to 2 m in 2 cm steps, tapering contact outside each rim.
-function rockContact(texture, geometry, bearing) {
+function rockContact(texture, geometry, bearing, start) {
   const {width:n,data}=texture.image, scale=n/(survey.cell_m*survey.n);
   const c=scale*Math.cos(bearing),s=scale*Math.sin(bearing),mid=(n-1)/2;
   const {position}=geometry.attributes, indices=geometry.index.array;
@@ -1061,7 +1061,7 @@ function rockContact(texture, geometry, bearing) {
   const v=i=>mid-s*position.getX(i)-c*(position.getZ(i)+29);
   data.fill(0);
   let xMin=n,xMax=0,yMin=n,yMax=0;
-  for(let i=indices.length-3;i>=0 && indices[i]>=survey.n*survey.n;i-=3){
+  for(let i=start;i<indices.length;i+=3){
     const a=indices[i],b=indices[i+1],d=indices[i+2];
     const x=u(a),y=v(a),bx=u(b)-x,by=v(b)-y,dx=u(d)-x,dy=v(d)-y;
     const det=bx*dy-by*dx;
@@ -1094,7 +1094,7 @@ function rockContact(texture, geometry, bearing) {
   texture.needsUpdate=true;
 }
 
-function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,edgeProfile,clock,omega,k,face,incidence}) {
+function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,edgeProfile,clock,omega,k,face,incidence}) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
   const bearing = spot.facing*Math.PI/180, c = Math.cos(bearing), s = Math.sin(bearing);
@@ -1131,7 +1131,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
     stacks.push({outline,east,north,height,foot,isLion,needle});
   }
   refineCliffs(vertices,indices,step);
-  const stackStart=vertices.length/3;
+  const stackStart=vertices.length/3, firstRockIndex=indices.length;
   for (const {outline,east,north,height,foot,isLion,needle} of stacks) {
     // Trace concave rims before raising the cap. A fan to a single
     // centre can fill the sea between arms of a mapped outcrop.
@@ -1259,6 +1259,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
   geometry.setAttribute('stack',new T.BufferAttribute(stack,1));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
+  rockContact(rockBed.value,geometry,bearing,firstRockIndex);
   geometry.userData.height=coastHeight(geometry,step);
   return new T.Mesh(geometry,new T.ShaderMaterial({
     extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
@@ -2830,7 +2831,6 @@ function oceanScene(T, canvas) {
       beach=overview.locations.find(m=>m.spot===spot);
       bearing=spot.facing*Math.PI/180;
       coast=headlands(T,spot,grain,uniforms.reef.value,uniforms);
-      rockContact(rocks,coast.geometry,bearing);
       // Use the final seabed after removing the coarse summit under Tonel.
       const bed=coast.geometry.attributes.position;
       for (let i=0;i<survey.n*survey.n;i++) {
