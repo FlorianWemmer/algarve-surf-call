@@ -161,10 +161,21 @@ varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
 uniform vec3 reef;
+uniform sampler2D bathymetry;
+uniform vec4 bedFrame;
+uniform float tide;
 void main(){
   vec3 v = normalize(cameraPosition-world);
   float r = length(cameraPosition-world);
   vec2 p = world.xz;
+  // Undo the beach rotation and tide-dependent origin shift. Sample the
+  // survey south to north, on the same grid as the local ground mesh.
+  vec2 local = p+vec2(0.,bedFrame.z);
+  vec2 uv = .5 + mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*local*bedFrame.w;
+  float edge = max(abs(uv.x-.5),abs(uv.y-.5));
+  float bed = texture2D(bathymetry,uv).r*25.5-18.;
+  float depth = mix(tide-bed,18.,smoothstep(.45,.49,edge));
+  float column = max(0.,depth+world.y);
   vec2 ripple = p - vec2(.11,drift*.34)*clock;
   vec2 chop = texture2D(grain,(p-vec2(.36,1.2)*clock)*vec2(.0018,.0045)).gb-.5;
   vec2 fine = texture2D(grain,ripple*.026).rg + texture2D(grain,(ripple*2.6-vec2(clock*.53,0.))*.026).gb - 1.;
@@ -178,6 +189,9 @@ void main(){
   float glow = smoothstep(-.25,.7,crest.x)*smoothstep(.05,.5,face);
   glow *= 1.-.85*smoothstep(55.,260.,r);
   vec3 body = mix(vec3(.015,.14,.19),vec3(.085,.45,.45),.2+.54*glow+.20*crest.z);
+  // A short path to the bottom reveals pale sand in the shallows.
+  float transmission = exp(-.44*column/max(.55,v.y));
+  body = mix(body,vec3(.29,.63,.56),transmission*.76);
   body *= .74 + .3*n.y + .35*n.z;
   vec3 c = mix(body,sky(ray),fresnel);
   float sun = max(dot(ray,normalize(vec3(.42,.23,-1.))),0.);
@@ -192,7 +206,8 @@ void main(){
   // White water persists on the inside after the crest passes.
   float wash = .25*crest.z*eddy+crest.w*(.18+.36*eddy);
   float shoal = reef.z > 0. ? 1.-smoothstep(.82,1.47,length((p-reef.xy)/vec2(reef.z*.87,reef.z))) : 0.;
-  float cover = smoothstep(.3,.67,froth+foam-.5+wash+.76*shoal)*smoothstep(.1,.65,face);
+  float swash = 1.-smoothstep(.04,.28+.19*face,column+.18*(eddy-.6));
+  float cover = smoothstep(.3,.67,froth+foam-.5+wash+.76*shoal+.78*swash)*smoothstep(.1,.65,face);
   c *= 1.-.36*shoal;
   c = mix(c,vec3(.87,.96,.97)*(.77+.32*foam),cover);
   gl_FragColor=vec4(mix(c,vec3(.85,.87,.83),1.-exp(-.0016*r*mix(1.,.19,smoothstep(.1,.85,v.y)))),1.);
@@ -796,7 +811,11 @@ function oceanScene(T, canvas) {
   grain.minFilter = T.LinearMipmapLinearFilter;
   grain.magFilter = T.LinearFilter;
   grain.needsUpdate = true;
-  const uniforms = {waiting:{value:new T.Vector3()},curved:{value:false},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
+  // Store the useful depth range in decimetres in one filtered channel.
+  const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n),survey.n,survey.n,T.RedFormat);
+  bottom.magFilter = bottom.minFilter = T.LinearFilter;
+  const uniforms = {bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+                    waiting:{value:new T.Vector3()},curved:{value:false},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},drift:{value:0},k:{value:0}};
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
@@ -1080,6 +1099,9 @@ function oceanScene(T, canvas) {
       }
       beach=overview.locations.find(m=>m.spot===spot);
       bearing=spot.facing*Math.PI/180;
+      const bed=survey.beaches[spot.id];
+      for (let i=0;i<bed.length;i++) bottom.image.data[i]=clamp(bed[i]+180,0,255);
+      bottom.needsUpdate=true;
       coast=headlands(T,spot,grain,uniforms.reef.value,uniforms.tide);
       waterGroup.add(coast);
     }
@@ -1096,6 +1118,7 @@ function oceanScene(T, canvas) {
     }
     uniforms.reef.value.y += offset-coast.position.z;
     coast.position.z = offset;
+    uniforms.bedFrame.value.set(Math.cos(bearing),Math.sin(bearing),29-offset,1/(survey.n*survey.cell_m));
     // Tonel looks across the bay towards the stack rather than out to sea.
     if (spot.id==='tonel') uniforms.waiting.value.set(16,0,offset-11);
     else uniforms.waiting.value.set(-4,0,-35);
