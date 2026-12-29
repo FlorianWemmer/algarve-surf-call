@@ -540,26 +540,57 @@ function headlands(T, spot, grain, reef, tide) {
   }));
 }
 
+const maxWaiting=10;
+// The estimate covers the whole beach. Sample a group around this peak.
+function placeLineup(spot,offset,width,arc,tide,face,period,crowd) {
+  const bases=[];
+  const angle=spot.facing*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
+  const rocks=survey.rocks[spot.id].map(({xy:[e,n],outline})=>
+    [e,n,4+Math.max(...outline.map(([x,y])=>Math.hypot(x-e,y-n)))]);
+  function add(x,d,depthNeeded=Math.max(.65,face/.78)) {
+    const q=offset+d-29+bendAt(arc,width,x), e=c*x+s*q, n=-s*x+c*q;
+    if (rocks.some(([u,v,r])=>Math.hypot(e-u,n-v)<r)) return;
+    for (const delta of [-3,0,3]) {
+      const depth=tide-groundAt(spot,e+s*delta,n+c*delta);
+      if (depth<(delta===0 ? depthNeeded : .65)) return;
+    }
+    if (bases.some(b=>Math.hypot(b.x-x,b.z+d)<5)) return;
+    bases.push({x,z:-d});
+  }
+  const riding=face>=.45 && period>=4;
+  const count=Math.max(1,Math.min(maxWaiting,(crowd?.[0] ?? 0)-Number(riding)));
+  if (spot.id==='tonel') {
+    for (const [x,q] of [[16,-18],[22,-13],[9,-19]]) {
+      if (bases.length>=count) break;
+      add(x,29+q-offset-bendAt(arc,width,x),.8);
+    }
+  }
+  const near=spot.id==='arrifana' ? [[-16,35],[-9,38],[-24,41],[-32,34]] : [[-4,39],[4,37],[2,46],[-6,47]];
+  for (const [x,d] of [...near,[12,45],[19,37],[-19,48],[-26,39],[27,44],[9,34],[-33,42],[34,47],[-5,54],[4,53],[15,54],[-17,55]]) {
+    if (bases.length>=count) break;
+    add(x,d);
+  }
+  // Very flat profiles can leave the entire near group on a shallow bank.
+  for (let d=60;!bases.length && d<=150;d+=10) add(4,d);
+  return bases;
+}
+
 // Illustrative surfers for scale. The board samples the same surface
 // as the water mesh, including the shoreward displacement of steep crests.
 function makeRider(T,scene,sea) {
   const anchor = new T.Vector3(), angles = new T.Vector2(), dive = new T.Vector2();
-  const waitingPose=new T.Vector3(), waitingDive=new T.Vector2();
   const material = new T.ShaderMaterial({
-    uniforms:{...sea,waitingPose:{value:waitingPose},waitingDive:{value:waitingDive},anchor:{value:anchor},angles:{value:angles},dive:{value:dive}},
+    uniforms:sea,
     vertexShader: waves + `
-      attribute float lineup;
-      uniform vec3 anchor, waiting, waitingPose;
-      uniform vec2 angles, dive, waitingDive;
+      attribute vec4 stance;
+      attribute vec2 duck;
       varying vec3 tint;
       varying float level;
       void main(){
         vec4 unused;
-        vec3 origin=mix(anchor,waiting,lineup);
-        vec2 pose=mix(angles,waitingPose.xy,lineup);
-        vec2 duck=mix(dive,waitingDive,lineup);
+        vec3 origin=vec3(stance.x,0.,stance.y);
+        vec2 pose=stance.zw;
         vec3 dir = vec3(sin(pose.x),0.,cos(pose.x));
-        origin += dir*lineup*waitingPose.z;
         vec3 bow = surfaceAt(origin+.75*dir,unused);
         vec3 tail = surfaceAt(origin-.75*dir,unused);
         vec3 centre = surfaceAt(origin,unused);
@@ -585,16 +616,18 @@ function makeRider(T,scene,sea) {
   const model = new T.Group();
   scene.add(model);
   function batch(geometry,capacity) {
+    geometry.setAttribute('stance',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
+    geometry.setAttribute('duck',new T.InstancedBufferAttribute(new Float32Array(capacity*2),2));
     const mesh = new T.InstancedMesh(geometry,material,capacity);
     mesh.count = 0;
     mesh.frustumCulled = false;
     model.add(mesh);
     return mesh;
   }
-  const rounded = batch(new T.SphereGeometry(1,10,7),68);
+  const rounded = batch(new T.SphereGeometry(1,10,7),60+8*maxWaiting);
   // Shared tapered section, from wrist to upper arm or ankle to calf.
   const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
-  const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),18);
+  const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),9*(maxWaiting+1));
   // Cross-sections from squash tail to lifted nose, metres.
   const deck = [[-.96,.003,.002,.04],[-.93,.13,.012,.036],[-.81,.172,.021,.022],
     [-.58,.209,.027,.009],[-.22,.249,.032,0],[.06,.254,.032,0],[.38,.231,.029,.007],
@@ -615,7 +648,7 @@ function makeRider(T,scene,sea) {
   shape.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
   shape.setIndex(indices);
   shape.computeVertexNormals();
-  const board = batch(shape,2);
+  const board = batch(shape,maxWaiting+1);
   const bone = new T.Object3D(), vertical = new T.Vector3(0,1,0);
   const suit = new T.Color(.045,.065,.085), skin = new T.Color(.81,.53,.34);
   const rail = new T.Color(.97,.82,.34), vest = new T.Color(.86,.24,.085);
@@ -627,6 +660,8 @@ function makeRider(T,scene,sea) {
     bone.scale.set(r,h,w);
     bone.updateMatrix();
     if (falling) bone.matrix.premultiply(fall);
+    mesh.geometry.attributes.stance.setXYZW(mesh.count,anchor.x,anchor.z,angles.x,angles.y);
+    mesh.geometry.attributes.duck.setXY(mesh.count,dive.x,dive.y);
     mesh.setMatrixAt(mesh.count,bone.matrix);
     mesh.setColorAt(mesh.count++,color);
     bone.quaternion.identity();
@@ -656,15 +691,20 @@ function makeRider(T,scene,sea) {
     const energy = lerp(1,lull,smooth(age*sea.omega.value,4.7,11));
     return sea.face.value*energy*(.94+.06*Math.cos(.72*phase+x*.037));
   }
-  const pale = new T.Color(.78,.9,.9);
-  function waitForSet() {
-    const clock=sea.clock.value, omega=sea.omega.value;
-    const x=sea.waiting.value.x, d=-sea.waiting.value.z;
+  const boards=[new T.Color(.78,.9,.9), new T.Color(.45,.64,.71),
+                new T.Color(.9,.54,.31), new T.Color(.72,.82,.55)];
+  function waitForSet(base,i) {
+    const clock=sea.clock.value, omega=sea.omega.value, seed=i*2.4;
+    const seaYaw=-Math.atan2(direction.x,direction.y);
+    // Time the dive where the board will meet the crest after paddling.
+    const x=base.x-1.3*Math.sin(seaYaw), d=-base.z+1.3*Math.cos(seaYaw);
     const along=direction.x*x+direction.y*(d-29);
     const phase=sea.k.value*along+omega*(clock-2)+offset(x,d);
     const peak=tau*Math.round(phase/tau);
     const elapsed=(phase-peak)/omega;
-    const height=waveHeight(x,clock-2-elapsed+along/sea.groupSpeed.value,peak);
+    const bank=sea.halfWidth.value ? 29 : 29+(1-sea.closing.value)*(6*Math.sin(.093*x)+3*Math.sin(.21*x));
+    const loss=.27+.73*smooth((d-bank)/Math.max(1,.21*sea.excursion.value),-16,0);
+    const height=loss*waveHeight(x,clock-2-elapsed+along/sea.groupSpeed.value,peak);
     // Short periods leave less time to reset between crests.
     const dt=elapsed/Math.min(1,tau/omega/6);
     const prone=smooth(height,.5,.95)*smooth(dt,-2.9,-1.45)*(1-smooth(dt,1.5,2.9));
@@ -673,12 +713,13 @@ function makeRider(T,scene,sea) {
     const pitch=.42*grip*(smooth(dt,-.5,.05)+smooth(dt,.05,.55)-1);
     // Paddle into the set, then drift back to the waiting position.
     const advance=prone*1.3*smooth(dt,-2.6,-.45)*(1-smooth(dt,-.35,2.5));
-    waitingDive.set(duck,pitch);
-    waitingPose.set(Math.PI+lerp(.44+.15*Math.sin(.58*clock),Math.atan2(direction.x,direction.y),prone),
-                    .035*Math.sin(clock*3.9)*(1-grip),advance);
+    const yaw=Math.PI+lerp(.44*Math.cos(seed)+.15*Math.sin(.58*clock+seed),seaYaw,prone);
+    anchor.set(base.x+advance*Math.sin(yaw),0,base.z+advance*Math.cos(yaw));
+    dive.set(duck,pitch);
+    angles.set(yaw,.035*Math.sin(clock*3.9+seed)*(1-grip));
     const hip=point(0,.15,-.1-.13*prone);
     const collar=point(0,.67-.31*prone+.15*grip-.2*duck,.06+.31*prone);
-    part(point(0,.02,0),1,1,1,pale,board);
+    part(point(0,.02,0),1,1,1,boards[i%boards.length],board);
     part(hip,.17,.12,.13);
     limb(collar,hip,.18);
     part(collar,.082,.085,.08,skin);
@@ -694,7 +735,7 @@ function makeRider(T,scene,sea) {
       limb(socket,knee,.087);
       limb(knee,ankle,.061);
       const shoulder=collar.clone().add(point(.15*side,-.1,0));
-      const stroke=clock*4.3+side*Math.PI/2;
+      const stroke=clock*(4.3+.21*Math.sin(seed))+seed+side*Math.PI/2;
       const hand=point(.19*side,.10,.29);
       hand.lerp(shoulder.clone().add(point(.2*side,-.21-.32*Math.sin(stroke),.55*Math.cos(stroke))),prone);
       hand.lerp(point(.24*side,.09,.38),grip);
@@ -843,19 +884,16 @@ function makeRider(T,scene,sea) {
       }
     }
   }
-  return () => {
+  return lineup => {
     const omega=sea.omega.value, period=tau/omega;
     for (const mesh of model.children) mesh.count=0;
-    waitForSet();
-    // Each batch starts with the same number of parts for the waiting rider.
-    for (const mesh of model.children) {
-      if (mesh.geometry.hasAttribute('lineup')) continue;
-      const slots=new Float32Array(mesh.instanceMatrix.count);
-      slots.fill(1,0,mesh.count);
-      mesh.geometry.setAttribute('lineup',new T.InstancedBufferAttribute(slots,1));
-    }
+    lineup.forEach(waitForSet);
     if (sea.face.value>=.45 && period>=4) ride(omega,sea.k.value,period);
     for (const mesh of model.children) {
+      mesh.visible=mesh.count>0;
+      if (!mesh.visible) continue;
+      mesh.geometry.attributes.stance.needsUpdate=true;
+      mesh.geometry.attributes.duck.needsUpdate=true;
       mesh.instanceMatrix.needsUpdate=true;
       mesh.instanceColor.needsUpdate=true;
     }
@@ -1037,7 +1075,7 @@ function oceanScene(T, canvas) {
   const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n),survey.n,survey.n,T.RedFormat);
   bottom.magFilter = bottom.minFilter = T.LinearFilter;
   const uniforms = {incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
-                    waiting:{value:new T.Vector3()},halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
+                    halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},drift:{value:0},k:{value:0}};
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
@@ -1083,6 +1121,7 @@ function oceanScene(T, canvas) {
   // Reflect only the cliffs and riders. The water already shades the sky.
   const reflected = new T.Group();
   waterGroup.add(reflected);
+  let lineup=[];
   const paddle = makeRider(T,reflected,uniforms);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   const targetView = new T.WebGLRenderTarget(1,1);
@@ -1192,7 +1231,7 @@ function oceanScene(T, canvas) {
       if (S.overview) overview.draw(w,h);
       spray.visible = uniforms.face.value>.25 && camera.position.lengthSq()<180*180;
       uniforms.pixelHeight.value=canvas.height;
-      if (near>0) paddle();
+      if (near>0) paddle(lineup);
       reflectCoast(focus,floor,near);
       renderer.render(scene,camera);
     }
@@ -1329,7 +1368,7 @@ function oceanScene(T, canvas) {
     const tonel=beach.spot.id==='tonel', arrifana=beach.spot.id==='arrifana';
     const x=tonel ? 38 : -4, z=tonel ? 21 : -coast.position.z;
     // Look south down Arrifana towards Agulha from closer to the break
-    // than the cliff webcam, keeping the two surfers legible on a phone.
+    // than the cliff webcam, keeping the lineup legible on a phone.
     const azimuth=tonel ? -1.24 : arrifana ? 1.15 : -.31;
     const c=Math.cos(bearing), s=Math.sin(bearing);
     travel({x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:tonel ? 78 : arrifana ? 46 : 29,
@@ -1401,9 +1440,8 @@ function oceanScene(T, canvas) {
     uniforms.reef.value.y += offset-coast.position.z;
     coast.position.z = offset;
     uniforms.bedFrame.value.set(Math.cos(bearing),Math.sin(bearing),29-offset,1/(survey.n*survey.cell_m));
-    // Tonel looks across the bay towards the stack rather than out to sea.
-    if (spot.id==='tonel') uniforms.waiting.value.set(16,0,offset-11+bendAt(arc,width,16));
-    else uniforms.waiting.value.set(-4,0,-35);
+    const crowd=day().light.includes(D.hours[S.hour]) ? day().crowd?.[spot.id]?.[S.hour] : null;
+    lineup=placeLineup(spot,offset,width,arc,uniforms.tide.value,h[0],period,crowd);
     overview.anchor(spot,offset);
     if ((fresh || changed) && !manual) home();
     uniforms.face.value = h[0];
