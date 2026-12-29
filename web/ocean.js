@@ -1267,10 +1267,10 @@ function makeRider(T,scene,sea) {
   const material = new T.ShaderMaterial({
     uniforms:sea,
     vertexShader: waves + `
-      uniform vec3 sunDir;
-      uniform float directSun;
       attribute vec4 stance;
-      attribute vec2 duck;
+      attribute vec3 duck;
+      varying vec4 materialNormal;
+      varying vec3 toEye;
       varying vec3 tint;
       varying float level;
       void main(){
@@ -1290,21 +1290,37 @@ function makeRider(T,scene,sea) {
         mat3 m = mat3(instanceMatrix);
         vec3 n = normalize(basis*m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
         level=p.y;
-        tint = instanceColor*(.58+.55*directSun*max(0.,dot(n,sunDir))) + .09*pow(1.-abs(dot(normalize(cameraPosition-p),n)),3.);
+        tint=instanceColor;
+        materialNormal=vec4(n,duck.z);
+        toEye=cameraPosition-p;
         gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
       }`,
-    fragmentShader:`uniform vec3 sceneTint;varying vec3 tint;
+    fragmentShader:`uniform vec3 sceneTint;varying vec3 tint, toEye;
+      varying vec4 materialNormal;
+      uniform vec3 sunDir;
+      uniform float directSun;
       varying float level;
       void main(){
         if (cameraPosition.y<0. && level<0.) discard;
-        gl_FragColor=vec4(cameraPosition.y<0. ? tint : tint*sceneTint,1.);
+        vec3 n=normalize(materialNormal.xyz), v=normalize(toEye);
+        float gloss=materialNormal.w;
+        float sky=.5+.5*n.y;
+        float cosine=dot(n,sunDir);
+        float wrap=mix(.36,.06,gloss);
+        float lit=max(0.,(cosine+wrap)/(1.+wrap))*directSun;
+        vec3 c=tint*(mix(vec3(.34,.43,.46),vec3(.74,.78,.85),sky)+vec3(.57,.51,.43)*lit);
+        float edge=pow(1.-clamp(dot(n,v),0.,1.),4.);
+        float glint=pow(max(0.,dot(reflect(-v,n),sunDir)),mix(10.,86.,gloss));
+        c+=vec3(.65,.83,1.)*gloss*(.065*sky*sky+.19*edge);
+        c+=vec3(1.,.94,.81)*lit*(.08+.64*gloss)*glint;
+        gl_FragColor=vec4(cameraPosition.y<0. ? c : c*sceneTint,1.);
       }`
   });
   const model = new T.Group();
   scene.add(model);
   function batch(geometry,capacity) {
     geometry.setAttribute('stance',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
-    geometry.setAttribute('duck',new T.InstancedBufferAttribute(new Float32Array(capacity*2),2));
+    geometry.setAttribute('duck',new T.InstancedBufferAttribute(new Float32Array(capacity*3),3));
     const mesh = new T.InstancedMesh(geometry,material,capacity);
     mesh.count = 0;
     mesh.frustumCulled = false;
@@ -1351,7 +1367,8 @@ function makeRider(T,scene,sea) {
     // Mirror weight, gaze and stance while preserving triangle winding.
     if (rightHand) bone.matrix.premultiply(mirrorPose).multiply(mirrorPose);
     mesh.geometry.attributes.stance.setXYZW(mesh.count,anchor.x,anchor.z,angles.x,angles.y);
-    mesh.geometry.attributes.duck.setXY(mesh.count,dive.x,dive.y);
+    // Pack the surface gloss with dive depth and pitch in the same instance buffer.
+    mesh.geometry.attributes.duck.setXYZ(mesh.count,dive.x,dive.y,mesh===board ? 1 : color===skin ? .09 : .62);
     mesh.setMatrixAt(mesh.count,bone.matrix);
     mesh.setColorAt(mesh.count++,color);
     bone.quaternion.identity();
@@ -1445,19 +1462,30 @@ function makeRider(T,scene,sea) {
     anchor.set(base.x-advance*Math.sin(seaYaw),0,base.z-advance*Math.cos(seaYaw));
     correctDrift(track,height,breaking);
     angles.set(yaw,.035*Math.sin(clock*3.9+seed)*(1-grip));
+    // A seated surfer looks around, balances on the rails and sculls.
+    // Blend back into the same grip and dive as the body goes prone.
+    const sit=1-smooth(prone,0,.34), build=Math.sin(seed), width=1+.072*build;
+    const scan=sit*(.66*Math.sin(.61*clock+seed)+.37*Math.cos(.34*clock-2*seed));
+    const twist=.4*scan, sweep=Math.sin(.92*clock+seed);
+    const lean=.15+.064*build+.047*Math.cos(.93*clock+seed)+.10*sweep*sweep;
+    const sway=.046*Math.sin(.89*clock+seed);
+    const lift=Math.sqrt((.51+.024*build)**2-lean*lean-sway*sway);
     const hip=point(0,.185+.29*press+.08*kick,-.1-.13*prone+.11*press);
-    const collar=point(0,.67-.31*prone+.31*press-.11*duck,.06+.31*prone+.09*press);
-    part(point(0,.02,0),1,1,1,boards[i%boards.length],board);
-    part(hip,.17,.12,.13);
-    limb(collar,hip,.18);
+    const collar=point(sway*sit,.67-.31*prone+.31*press-.11*duck+sit*(lift-.485),
+                       .06+.31*prone+.09*press+sit*(lean-.16));
+    part(point(0,.02,0),1+.05*build,1,1.05+.12*Math.sin(2*seed),boards[i%boards.length],board);
+    part(hip,.17*width,.12,.13);
+    limb(collar,hip,.18*width);
     part(collar,.082,.085,.08,skin);
-    const head=collar.clone().add(point(0,.13-.04*duck,.04+.06*prone));
+    const head=collar.clone().add(point(.053*Math.sin(scan),.13-.04*duck,.053*Math.cos(scan)+.047*prone));
     part(head,.094,.121,.106,skin);
-    part(head.clone().add(point(0,-.004,.096)),.021,.026,.018,skin);
+    part(head.clone().add(point(.09*Math.sin(scan),-.004,.096*Math.cos(scan))),.021,.026,.018,skin);
     part(head.clone().add(point(0,.06,-.02)),.1,.088,.112);
     for (const side of [-1,1]) {
       const socket=hip.clone().add(point(.095*side,0,0));
-      const ankle=point((.31-.2*prone+.13*Math.sin(Math.PI*prone))*side,-.36+.52*prone,.28-1.32*prone);
+      const pedal=side*sit*Math.sin((1.4+.24*build)*clock+seed);
+      const ankle=point((.31-.2*prone+.13*Math.sin(Math.PI*prone))*side,
+                        -.36+.52*prone+.045*pedal,.28-1.32*prone+.14*pedal);
       if (side===1) ankle.lerp(point(.07,.148,-.8),grip);
       else ankle.add(point(-.05*kick,.54*kick,.22*kick));
       const bend=.55-1.15*prone-(side===1 ? .75*grip : 0);
@@ -1465,14 +1493,18 @@ function makeRider(T,scene,sea) {
       limb(socket,knee,.087);
       limb(knee,ankle,.061);
       part(knee,.064,.07,.068);
-      bone.rotation.x=1.1*(1-prone);
+      bone.rotation.x=1.1*(1-prone)+.23*pedal;
       part(ankle,.044,.037,.115,skin);
-      const shoulder=collar.clone().add(point(.15*side,-.1,0));
+      const shoulder=collar.clone().add(point(.15*width*side*Math.cos(twist),-.1+.02*side*scan,
+                                             -.15*width*side*Math.sin(twist)));
       const stroke=clock*(4.3+.21*Math.sin(seed))+seed+side*Math.PI/2;
-      const hand=point(.19*side,.10,.29);
+      const reach=sit*smooth(side*sweep,.12,.96);
+      const arc=Math.sin(Math.PI*reach);
+      const hand=point((.19+.22*reach)*side,.11+.084*arc-.14*reach,
+                       .29+.12*arc+.185*reach-.012*side*scan);
       hand.lerp(shoulder.clone().add(point(.2*side,-.21-.32*Math.sin(stroke),.55*Math.cos(stroke))),prone);
       hand.lerp(point(.23*side,.056,.33),grip);
-      const elbow=joint(shoulder,hand,point(0,.8,-.4),.33,point(side,0,0));
+      const elbow=joint(shoulder,hand,point(0,.8,-.4-.25*sit),.33,point(side,0,0));
       part(shoulder,.085,.092,.081);
       limb(shoulder,elbow,.059);
       limb(elbow,hand,.047);
