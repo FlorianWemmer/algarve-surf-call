@@ -95,11 +95,12 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
    Only where the graphics card can't develop the picture, the browser adds the contrast. */
 #scene:not([data-map]) #ocean[data-plain]{filter:contrast(1.14) saturate(1.25)}
 /* A soft shade from the top edge behind the words. It ends in nothing. */
-#hero::before{content:"";pointer-events:none;background:linear-gradient(rgb(from var(--night) r g b/.5),rgb(from var(--night) r g b/.34) 18%,rgb(from var(--night) r g b/.12) 30%,transparent 42%)}
+/* A soft shade in the corner where the words stand, as wide and as tall as they are, fading out long before the wave. */
+#hero::before{content:"";pointer-events:none;--n:from var(--night) r g b;background:radial-gradient(ellipse calc(var(--ww,50%)*1.75) calc(var(--wh,40%)*1.75) at 0 0,rgb(var(--n)/.5),rgb(var(--n)/.49) 45%,rgb(var(--n)/.41) 66%,rgb(var(--n)/.2) 83%,rgb(var(--n)/.06) 94%,transparent),linear-gradient(rgb(var(--n)/.34),transparent 22%)}
 #hero::after{content:"";pointer-events:none;background:linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.42))}
 .over{height:100%;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}
-#answer{margin-bottom:auto}
+#answer{margin-bottom:auto;text-shadow:0 0 24px rgb(from var(--night) r g b/.5)}#answer .score{text-shadow:none}
 .lede{font-size:var(--m);line-height:24px}
 #answer h1{letter-spacing:-.035em;line-height:1}
 /* One line on every phone: a long name is set a little smaller. */

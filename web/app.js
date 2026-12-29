@@ -839,6 +839,8 @@ function setStage() {
   if (S.mode !== 'still') return;
   const box = $('hero').getBoundingClientRect(), top = $('answer').getBoundingClientRect().bottom - box.top, phone = !wideScreen.matches && !$('tools').hidden;
   const low = (phone ? $('tools') : $('hour').parentNode.closest('.glass') || $('days')).getBoundingClientRect().top - box.top;
+  const words = Math.max(...[...$('answer').querySelectorAll('h1,.when,.line,.why')].map(x => { const r = document.createRange(); r.selectNodeContents(x); return r.getBoundingClientRect().right - box.left; }), 0);
+  if (words) { $('hero').style.setProperty('--ww', words + 'px'); $('hero').style.setProperty('--wh', top + 'px'); }
   if (box.height) S.stage = Math.max(.25, Math.min(.6, (top + .56 * Math.max(0, low - top)) / box.height));
 }
 addEventListener('resize', () => { setStage(); if (S.mode === 'still') updateOcean && drawScene(); });
