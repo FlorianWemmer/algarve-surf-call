@@ -144,6 +144,25 @@ B = {
     no=[dict(kind="rip", at=(-208, 95), len=210, turn=-14, name="Rip", text="Runs out along the breakwater.")]),
 }
 
+WALK = {"arrifana": "On the clifftop. 5 minutes down, a stiff climb back.", "arrifana-point": "Same car park as the beach, on the clifftop.",
+        "vale-figueira": "End of a partly unpaved road. 2 to 5 minutes on foot.", "bordeira": "By the river, 10 minutes on foot, often through the shallow stream. Or on the clifftop.",
+        "carrapateira-left": "On the clifftop above the wave.", "amado": "Right above the sand. 3 to 5 minutes down the walkways.", "cordoama": "Paved all the way. 3 minutes on foot.",
+        "castelejo": "Small, at the beach. 2 to 3 minutes on foot.", "ponta-ruiva": "5 km of rough track, not for a normal rental car. Park at the top and walk down.",
+        "telheiro": "1 km of dirt track, then a steep trail down: 10 to 20 minutes with a board.", "beliche": "By the road on the clifftop, then about 100 steps.",
+        "tonel": "At the top. 2 to 5 minutes down a steep track.", "mareta": "Free, above the beach. 3 minutes down.", "martinhal": "Above the sand. 3 minutes on foot.",
+        "barranco": "End of a rough track, bad after rain. 2 minutes on foot.", "ingrina": "At the beach. 2 minutes on foot.", "zavial-point": "About 31 spaces by the restaurant: come early. 2 minutes on foot.",
+        "zavial-beach": "By the restaurant. About 5 minutes to the east end.", "salema": "In the village. 2 minutes on foot.", "cabanas-velhas": "By the restaurant, at the end of a dirt road. 2 minutes on foot.",
+        "burgau": "In the village streets. 1 minute on foot.", "luz-beach": "In town, at the beach. 2 minutes on foot.", "porto-de-mos": "Large gravel car park, 2 minutes on foot. 6 more along the sand to the west reef.",
+        "meia-praia": "Free, near the restaurants past the station. About 8 minutes along the sand to the wall.", "vau": "4 minutes on foot.", "praia-da-rocha": "By the marina and the jetty. About 6 minutes on foot."}
+
+# Where beginners stand, the place only: the hour is chosen elsewhere on the page.
+STAND = {"arrifana": "Middle of the beach, 250 m or more from the harbour corner.", "zavial-beach": "East third of the beach, 100 m or more from the rocks.",
+         "amado": "North of the middle, between the rip in the centre and the rocks at the north end.", "mareta": "Middle of the bay, away from the rocks at both ends.",
+         "cordoama": "In front of the beach access, in the white water.", "bordeira": "Middle of the beach. If the water pulls you sideways or out, get out and move 100 m.",
+         "castelejo": "Middle of the beach, between the rocks.", "martinhal": "Middle of the beach.", "meia-praia": "Central beach, 400 m or more from the wall.",
+         "porto-de-mos": "Left half of the beach, over sand.", "salema": "Middle of the beach, away from the rocks at both ends.", "burgau": "Middle of the beach, between the two reefs.",
+         "luz-beach": "Middle of the beach.", "vau": "Middle of the beach, away from the ledge on the left.", "praia-da-rocha": "Middle of the beach, 500 m or more from the breakwater."}
+
 # Where the current runs on the map, for the points: their own frame differs from the beach they start from.
 FLOW = {"arrifana-point": dict(l=(-330, 60, 60, 1), r=(170, 40, 20, 1), m=[(-235, 40, 0, 1), (-110, 0, 0, 1)]),
         "carrapateira-left": dict(l=(-70, 40, 0, 1), r=(250, 60, -20, 1), m=[(205, 25, 10, 1), (-20, 25, 0, 1)])}
@@ -206,12 +225,13 @@ def build():
         flow = {k: [list(x) for x in v] if k == "m" else list(v) for k, v in FLOW[id].items()} if id in FLOW else ends
         out[id] = {"at": [spot["lat"], spot["lon"]], "view": view, "box": list(b["box"]), "peaks": peaks, "no": no,
                    "in": [*at(b.get("exit", way["exit"]["s"])), angle(b.get("exit", way["exit"]["s"]))], "in_t": way["exit"]["text"],
+                   "stand": [*at(way["beginner"]["s"]), angle(way["beginner"]["s"]), STAND[id]] if way["beginner"].get("s") is not None else None,
                    "hint": [[*at(ch["entry_s"]), angle(ch["entry_s"]), ch["landmark"], int("advanced" not in ch.get("level", ["advanced"]))] for ch in way["channels"] if not ch.get("hidden")],
                    "max": [min(spot["max_face"][lv], most or 99) if lv != "beginner" else spot["max_face"][lv] for lv in ("beginner", "advanced", "expert")],
                    "brk": [b.get("brk", round(way["break_m"])), way["sits"]["to_face"] if way.get("sits") else 0],
                    "way": next(([round(way["break_m"]), round(row(ch["turn_s"])[4] - row(ch["turn_s"])[5]), round(row(ch["turn_s"])[6] - row(ch["turn_s"])[5]), angle(ch["turn_s"])] for ch in hits if "turn_s" in ch), None),
                    "low": 0 if any(ch.get("by_tide") for ch in hits) else 1,
-                   "park": seen(spot["park"]), "steps": steps[:1], "marks": [list(x) for x in b.get("marks", [])],
+                   "park": seen(spot["park"]), "walk": WALK[id], "steps": steps[:1], "marks": [list(x) for x in b.get("marks", [])],
                    "flow": flow, "shore": [at(m) for m in range(0, long + 1, 100)], "sand": b["sand"], "photo": b["photo"]}
         crowd = [[*turn(g["east_m"], g["north_m"]), *g["spread_m"], *g["tide_m"], *g["face_m"], round(5 + 12 * (g["share"] or .4))] for g in lineup["groups"] if g["beach"] == id]
         if crowd:

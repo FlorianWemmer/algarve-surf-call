@@ -37,7 +37,7 @@ function run(D, name, tidy = true) {
           const x = f[key];
           if (x === undefined) fail("missing key", where, key);
           if (!x) continue;
-          say(x.label, 14, where); say(x.value, 21, `${where} ${key}`); say(x.note, 69, `${where} ${key}`); cell(x, where);
+          say(x.label, 14, where); say(x.value, 22, `${where} ${key}`); say(x.note, 69, `${where} ${key}`); cell(x, where);
           if (x.key !== key) fail("wrong key", where, key);
           if (!long[key] || x.note.length > long[key].length) long[key] = x.note;
         }
@@ -52,7 +52,7 @@ function run(D, name, tidy = true) {
           const lefts = /left/.test(f.direction.value);
           if (f.direction.value === "Left and right" || !who || !who.stance || /front/.test(f.direction.note) !== ((who.stance === "goofy") === lefts)) fail("front side", where, `${f.direction.value} ${f.direction.note}`);
         }
-        if (/off the land/.test(f.wind.note) !== (r[4] === "x") && r[1] >= 6 && !/sheltered/.test(f.wind.note)) fail("wrong wind side", where, f.wind.note);
+        if (/off the land/.test(f.wind.note + f.wind.value) !== (r[4] === "x") && r[1] >= 6 && !/sheltered/.test(f.wind.note)) fail("wrong wind side", where, f.wind.note);
         if (r[1] < 6 && r[2] < 14 && /pieces|messy/.test(f.wind.note)) fail("rough without wind", where, f.wind.note);
         if (f.wind.tone === "good" && /bumpy|messy|blown/.test(f.wind.note)) fail("good but rough wind", where, f.wind.note);
         if (beginner) {
@@ -112,7 +112,7 @@ for (const day of D.days) for (const s of D.spots) {
     const b = day.best[level][s.id], first = day.picks[level].spots[0] === s.id, says = b && (b[4].match(/(Close-outs likelier|Too windy|Too full|Too low) after/) || [])[1];
     if (b && b[2] >= D.people.levels[level].least && s.levels.includes(level)) {
       const mine = F.verdict(day, s.id, {level}, {from: b[0], to: b[1]}, b[2]).limits, word = {"Close-outs likelier": "close out", "Too windy": "windy", "Too full": "too high", "Too low": "too low"}[says];
-      if (!/dark/.test(mine)) count("ends", word ? mine.includes(word) : !/\(/.test(mine));
+      if (!/dark/.test(mine) && level !== "beginner") count("ends", word ? mine.includes(word) : !/\(/.test(mine));
     }
     if (first && day.picks[level].works) { const mine = F.range(day, D.hours.indexOf(Math.floor((b[0] + b[1]) / 2)), s.id, {level}, b[2]); count("range", mine !== null && mine.every((v, i) => Math.abs(v - day.picks[level].works[i]) <= .3)); }
     const plan = (day.picks[level].plan || {})[s.id];

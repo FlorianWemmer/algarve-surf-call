@@ -207,7 +207,7 @@ function recommend(D) {
       if (!suits.length) suits = [alone.indexOf(Math.max(...alone))];
       const call = solo && Q[0].plain && day.best[Q[0].level][id], own = call && call[1] - reach >= 1;       // the call of the day, unless it is too late for it
       let a, b, scores;
-      if (own) { a = H.indexOf(call[0]); b = H.indexOf(call[1] - 1) + 1; scores = [levels.includes(Q[0].level) ? call[2] : 0]; }
+      if (own) { a = H.indexOf(Math.max(call[0], Math.floor(reach))); b = H.indexOf(call[1] - 1) + 1; scores = [levels.includes(Q[0].level) ? call[2] : 0]; }
       else {
         const place = stretch(at.map((_, i) => suits.some(k => fits[k][i] === null) ? null : total(suits.map(k => fits[k][i])) / suits.length), at);
         if (!place) { out.push(none); continue; }
@@ -217,7 +217,7 @@ function recommend(D) {
       const good = scores.map((x, i) => x >= least[i]), liked = scores.filter((_, i) => good[i]);
       const score = solo ? scores[0] : liked.length ? one(total(liked) / liked.length) : Math.max(...scores);
       const cost = lerp(drive[id], P.drive_cost) + P.spots[id].unseen + Math.max(...suits.map(i => wait(Q[i], day, id, a + Math.floor((b - a) / 2))));
-      const first = own && lead.includes(id) ? 50 - lead.indexOf(id) : 0;
+      const first = own && id === lead[0] ? 50 : 0;              // our call stays on top as long as it can be reached. Then every beach starts equal
       out.push({spot: id, ok: liked.length > 0, score, from: H[a], to: H[b - 1] + 1, until: until(day, H[b - 1] + 1), scores, good, reasons: Q.map(q => reason(q, day, id, a, b)), value: score - cost + first});
     }
     const suited = x => x.good.filter(Boolean).length;
