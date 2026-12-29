@@ -1,0 +1,60 @@
+# Zavial, Cabanas Velhas, Beliche: why 28 December was bigger than we said
+
+**Verdict: no rule found that would have been right on other days, so no patch.** Direction, spread and a hidden second swell are ruled out as the main cause. Most likely it was a one-day miss shared by the bays, plus a reading that runs about 10% high and picks the biggest sets. That mix is my judgement, not measured. A lasting "x1.35 or more" at these beaches is unlikely, but not excluded at Beliche.
+
+Gaps are in points (about %). Brackets: 95%, whole weeks (pictures: days) resampled.
+
+## The seven ideas
+
+| Idea | Result |
+|---|---|
+| 1. Direction or spread | **No.** Turned 20 deg to the west, Zavial goes from 1.9 to 2.2 m (seen 2.9), but Mareta from 0.7 to 1.2 (seen 0.55). Spread 25 deg wider: Zavial unchanged, Mareta 1.0. The swells of GFS and DWD give Zavial 1.8 and 1.9 |
+| 2. Hidden second swell | **No.** Zavial needs at least 2 m more from 240 deg. Mareta would then be 2.1 m |
+| 3. Meteo-France's own cells | **No.** Closer at Zavial that day (2.5 m), but Mareta's cell gives 3.1 m. On 57 other sightings 32 points worse [20, 43]. Webcams: the cell adds nothing (-0.01 [-0.18, 0.20]) |
+| 4. Measuring | **A part.** The camera stood about 5 m (Zavial) and 7 m (Cabanas) above the water; that reads some 7 to 13% high. Zoom unknown, so an estimate |
+| 5. Period | **No.** Fits 28 Dec, but makes other days 17 points worse [7, 27] |
+| 6. Bigger sets in the bays | **No.** Waves in between are 0.73 of the main sets on films there, 0.75 at Tonel. But the biggest wave of an hour is x1.22 our set size, and the clips show sets |
+| 7. Tide | **No.** Beliche was 24 to 30 points above us at low and at high tide |
+
+## Judged on days they were not made from
+57 reports and films at the three beaches since October 2021, 39 weeks. Plus = better than now.
+
+| Rule | Films (7) | All (57) |
+|---|---|---|
+| Three beaches x1.35 (fits 27-28 Dec) | +6.5 [-13, 24] | **-8.2 [-16, -0.7]** |
+| One constant, learned from other weeks | +1.9 [-1.8, 5.4] | -1.2 [-2.8, 0.4] |
+| Swell turned 20 deg west | +10 [3, 17] | -2.2 [-6.6, 2.4] |
+| More from the north-west | -2.7 [-12, 4.7] | -6.1 [-12, -0.9] |
+| `SURF_SIZE=new` (has seen these reports; no better on 27-28 Dec either) | +4.8 [-5.6, 15] | -0.7 [-3.2, 2.2] |
+
+- I also let 14 ideas learn their number from the other weeks (73 sightings, seven bays). Best: "less growth with offshore height", +3.2 [0.0, 6.4]. Satellite pictures don't confirm it (-0.08 [-0.24, 0.09] against -0.44), so it probably comes from people going when it is good. About 45 looks in all, many overlapping: a lucky hit or two was to be expected.
+
+## Two rulers disagree about the usual level
+- **Films say too small:** at the seven bays without a webcam they read x1.45 [1.2, 1.7] higher against our size than elsewhere (9 films against 29). I chose that grouping after seeing the data. Films pick peak and day: at Beliche on 17 Feb 2024 a film of the wedge gives 2.6 m, the surf school in the same bay 1.2 m.
+- **Satellites say about right:** pictures nobody chose, up to 81 per bay. Depth at the outermost foam divided by our size, against the open coast: Beliche 0.88, Zavial 0.86, Cabanas 0.86; six bays 0.91 to 1.01 in eight variants. Sand has moved since the 2011 survey and beaches differ by 10 to 25%, so good to about a quarter for the three.
+- **Same weather, other days** (NW 311-331 deg, 12-15.5 s, 2.2-3.6 m, 10 or 11 pictures each): foam against each beach's usual, Zavial +4 +-11, Beliche -2 +-7, Cabanas +12 +-14 points. Nothing special about this kind of swell.
+- **How odd was 28 Dec?** Bays that far ahead of the open beaches: 3 of 91 picture days. Rare, not impossible, and we looked because it was odd.
+
+## What this means now
+- The diary carries 28 Dec forward: Zavial x1.37, Cabanas x1.39, Beliche x1.23 on 30 Dec, still x1.33, x1.34 and x1.20 on 3 Jan. In satellite pictures and southern webcams a surprise is gone after about 3 days (4 to 8 days later: -0.13 [-0.40, 0.16] in the bays). The surf school's own reports say otherwise (+0.77, 14 pairs).
+- I tested halving that memory. As it would run in the app: +0.3 [-0.1, 0.8]; after people or films +1.2 [-0.6, 3.1]. **Not proven, so not delivered** (`work/not_proven_surprise.patch`).
+- Keep the north-west extra of 28 Dec: without it reports get 1.4 points worse [0.1, 2.8].
+- 2.9 m and 1.5 m lie just outside our 8-in-10 range (up to 2.8 and 1.4 m). Say "can be half as big again" at these beaches until this is settled.
+
+## What to watch
+Divide what you measure by the **bare** model, without the diary's correction.
+
+| When | Where | What it decides |
+|---|---|---|
+| **3 Jan, about 14:30**, mid tide: 2.7 m, 12 s, 321 deg, nearly a twin of 28 Dec | Zavial and Cabanas (bare 1.9 and 0.9 m), Tonel the same afternoon (2.7) | Under x1.18: one-day miss. Over: lasting |
+| 1 Jan: 3.6 m, 15 s, 328 deg | same | Lasting and long-swell ideas both say clearly bigger |
+| First swell from 300 deg or less (none before 6 Jan) | Zavial, Beliche | Gap only on NW days: direction after all |
+| Any day | Beliche: middle and wedge separately, low and high tide | Which peak the films show |
+| 29 and 31 Dec, 3 Jan, about 11:30 UTC (from the usual rhythm) | next satellite pictures | Foam wider than usual: banks have changed |
+
+- One day proves little (usual miss about 25%). Three separate days with two bays each tell x1.0 from x1.4 at almost 3 sigma, if our error estimates hold.
+- Film ten minutes without stopping, horizon in view, no zoom. Note the guess by eye first: at Cabanas the eye said 0.55 m, the video 1.5.
+- Tonel by the same ruler is the control. If Tonel also reads x1.3, it is the ruler or the day, not the bays.
+
+## Limits
+Own days: three beaches, two days. I checked the frames of both videos (Zavial 2.8, Cabanas 1.4 to 1.7 before the camera height), knowing the first values. Reports after July 2025 and the open half were used, so they are no longer a clean final test. Sealed file not opened, no Open-Meteo calls, nothing changed in the project. Scripts: `smallbays/work/`.

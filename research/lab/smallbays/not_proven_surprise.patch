@@ -1,0 +1,56 @@
+--- a/engine/learn.py	2026-12-29 09:21:50
++++ b/engine/learn.py	2026-12-29 09:21:50
+@@ -11,7 +11,7 @@
+ Older observations fade (sandbanks move): their error grows with a 10-day half-life.
+ Quality scores (1-5 stars) are learned the same way, as points on the 0-10 rating.
+ """
+-import json, math
++import json, math, os
+ from datetime import date, datetime, timedelta
+ from pathlib import Path
+ 
+@@ -22,6 +22,8 @@
+ SD = {"height": {"all": .07, "region": .13, "spot": .22, "noise": .20},
+       "quality": {"all": .5, "region": .5, "spot": 1.1, "noise": 1.6}}
+ SPOT_SD = {"sagres": .34, "south": .40}      # height: starting values are weaker where swell has to wrap, so learn faster there
++if os.environ.get("SURF_SURPRISE") == "short":  # on trial, off by default: south of the cape a surprise is mostly gone after two or three days, so it moves the days after less.
++    SPOT_SD = {k: v / 2 for k, v in SPOT_SD.items()}      # 244 old sightings, whole weeks left together: miss 1.3 points smaller (0.7 to 2.2); at the bays without a webcam not proven (21)
+ CAP = {"height": math.log(1.8), "quality": 2.5}
+ HALF_LIFE = 10.0
+ SWELL = .12                                  # spread of the miss that belongs to one swell and fades within a day or two
+--- a/engine/check_engine.py	2026-12-29 09:21:50
++++ b/engine/check_engine.py	2026-12-29 09:21:50
+@@ -2,7 +2,7 @@
+ 
+ Each check guards against a fault that once sent, or could have sent, people to the wrong beach. Run it after every change to engine/.
+ """
+-import copy, gzip, itertools, json, math, os, subprocess, sys, tempfile
++import copy, gzip, importlib.util, itertools, json, math, os, subprocess, sys, tempfile
+ from datetime import date, datetime, timedelta
+ from pathlib import Path
+ from unittest.mock import patch
+@@ -472,8 +472,23 @@
+                   and saved["faces"] == {"beliche": [1]})
+ 
+ 
++def surprise():
++    """On trial (SURF_SURPRISE=short): what we saw at a beach south of the cape counts less for the days after."""
++    def moved(switch, spot, gap=math.log(1.5), noise=None):
++        with patch.dict(os.environ, {"SURF_SURPRISE": switch}):
++            spec = importlib.util.spec_from_file_location("learn_trial", learn.__file__)
++            m = importlib.util.module_from_spec(spec)
++            spec.loader.exec_module(m)
++        s = next(s for s in SPOTS if s["id"] == spot)
++        return m.posterior([(spot, gap, 5, m.cam_noise(s) if noise == "cam" else 1, 1)], SPOTS, "height", 6)[spot]
++    old, new = moved("", "zavial-beach"), moved("short", "zavial-beach")
++    check("short surprises: a video at Zavial moves the days after less, but still moves them", .4 * old < new < .85 * old, (old, new))
++    check("short surprises: the west coast stays as it is", abs(moved("", "amado") - moved("short", "amado")) < 1e-9)
++    check("short surprises: a webcam still moves its beach by no more than a sixth", 0 < moved("short", "mareta", 1, "cam") < 1 / 6)
++
++
+ if __name__ == "__main__":
+-    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, live, close_outs, unchanged):
++    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, surprise, trial, live, close_outs, unchanged):
+         part()
+     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
+     sys.exit(bool(bad))

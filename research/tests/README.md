@@ -46,3 +46,6 @@ A second half of these reports is sealed for the final version.
 ## What it means
 
 With weather data as good as today's, size is typically 20% off on filmed days and 33% off in reports that include bad days. The old years mainly test the old weather. Close-outs are the weakest part. On bad days we say too much.
+
+## Used up, 29 December 2026
+The study of the small bays (`research/small_bays.md`) and the close-out study used the reports after July 2025 and the open half. For those two questions they are no longer a clean final test. Clean are the sealed half and every day from now on.
