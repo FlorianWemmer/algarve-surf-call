@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T17:23",
- "data": "2026-12-29T17:23",
+ "made": "2026-12-29T17:29",
+ "data": "2026-12-29T17:29",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -23,18 +23,18 @@
  "wind": [
   [
    4,
-   8,
-   48
+   7,
+   50
   ],
   [
    4,
    11,
-   318
+   312
   ],
   [
    11,
    21,
-   324
+   325
   ]
  ],
  "tides": [
@@ -86,10 +86,10 @@
    [
     "praia-da-rocha",
     10,
-    13,
-    7.1,
-    0.76,
-    "Waist to chest, clean, hardly any wind. Mid tide, dropping. Close-outs likelier after 13:00."
+    12,
+    7.5,
+    0.75,
+    "Knee to waist, clean, hardly any wind. Mid tide, dropping. Too full before 10:00."
    ]
   ],
   "intermediate": [
@@ -139,7 +139,7 @@
     "cabanas-velhas",
     14,
     17,
-    5.0,
+    5.1,
     1.1,
     "Chest high, clean, light NW offshore. Solid, lip mostly soft. Low tide, rising. Too low before 14:00."
    ]
@@ -149,7 +149,7 @@
     "castelejo",
     8,
     11,
-    7.7,
+    7.8,
     2.36,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ],
@@ -157,17 +157,17 @@
     "carrapateira-left",
     10,
     13,
-    8.1,
+    8.2,
     2.5,
     "Well overhead, clean, hardly any wind. Heavy, lip likely throws. Mid tide, dropping. Too windy after 13:00."
    ],
    [
-    "tonel",
-    10,
-    13,
-    7.4,
-    2.05,
-    "Overhead, clean, hardly any wind. Punchy, lip likely throws, short shoulders. Mid tide, dropping. Too windy after 13:00."
+    "bordeira",
+    9,
+    12,
+    7.8,
+    2.28,
+    "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier before 09:00."
    ]
   ]
  },
