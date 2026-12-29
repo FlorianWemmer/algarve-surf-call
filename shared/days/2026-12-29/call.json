@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T00:13",
- "data": "2026-12-29T00:13",
+ "made": "2026-12-29T00:15",
+ "data": "2026-12-29T00:15",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -143,12 +143,12 @@
   "area": "Sagres",
   "from": 8,
   "to": 11,
+  "until": "11:00",
   "who": {
    "beginner": "mareta",
    "advanced": "beliche",
    "expert": "tonel"
-  },
-  "until": "11:00"
+  }
  },
  "first": {
   "made": "2026-12-28T20:24",
