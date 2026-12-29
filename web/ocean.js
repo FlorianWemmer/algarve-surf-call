@@ -143,10 +143,80 @@ const peelTime=3.2;
 function breakTime(clock,period,interval,plan) {
   return nextSetTime(clock,period,interval,plan)+setApproach+2+peelTime;
 }
-// Ease from 0 to 1. A flight that is redirected keeps its climb rate as `push`.
-function glide(u,push=0) {
+// Ease in, cruise and settle. Speed and acceleration are zero at both ends.
+const easeIn=.3, easeOut=.45;
+function cruise(u) {
+  const ramp=x=>x*x*x*(1-.5*x), area=1-.5*(easeIn+easeOut);
   u=Math.min(1,Math.max(0,u));
-  return u*u*(3-2*u)+push*u*(1-u)*(1-u);
+  return (u<easeIn ? easeIn*ramp(u/easeIn) : u>1-easeOut ? area-easeOut*ramp((1-u)/easeOut) : u-.5*easeIn)/area;
+}
+// One continuous way from a view over the coast to another. The range is the
+// optimal zoom and pan of van Wijk and Nuij (2003). Zooming, tilting and panning
+// share one pace, so that the picture itself moves evenly: `work` is its length.
+function flightPath(from,to,top,tilt,turn) {
+  top=Math.max(top,1.02*from.r,1.02*to.r);
+  const distance=Math.hypot(to.x-from.x,to.z-from.z);
+  const c=Math.acosh(top/from.r), length=c+Math.acosh(top/to.r);
+  const start=Math.tanh(c), span=start+Math.tanh(length-c), steps=128, step=length/steps;
+  const place=p=>{
+    const r=top/Math.cosh(p-c), u=(Math.tanh(p-c)+start)/span;
+    const low=Math.log(from.r)+u*Math.log(to.r/from.r);
+    const high=Math.min(1,Math.max(0,(Math.log(r)-low)/(Math.log(top)-low)));
+    const level=from.pitch+u*(to.pitch-from.pitch);
+    return {r,x:from.x+u*(to.x-from.x),z:from.z+u*(to.z-from.z),pitch:level+high*(tilt-level)};
+  };
+  const cost=[], done=[0];
+  for(let i=0;i<=steps;i++) {
+    const p=i*step, a=place(p-.01), b=place(p+.01);
+    // Shares of the picture height per unit of the path, through the lens of the map.
+    cost.push(Math.hypot(.45,(b.pitch-a.pitch)/.014,distance/(.73*top*span*Math.cosh(p-c))));
+    if(i) done.push(done[i-1]+.5*(cost[i-1]+cost[i])*step);
+  }
+  return {work:done[steps],at(u) {
+    const share=cruise(u), goal=share*done[steps];
+    let i=1;
+    while(i<steps && done[i]<goal) i++;
+    // The pace changes linearly within a step. Solve for the place, so that no step shows.
+    const a=cost[i-1], slope=(cost[i]-a)/step, rest=Math.max(0,goal-done[i-1]);
+    const view=place((i-1)*step+2*rest/(a+Math.sqrt(Math.max(0,a*a+2*slope*rest))));
+    view.yaw=from.yaw+turn*share;
+    return view;
+  }};
+}
+// Work that takes longer than a frame is written as a generator: it pauses at each
+// yield. Finish it at once here, or in slices while the camera is on its way.
+function complete(job) {
+  let step;
+  do step=job.next(); while(!step.done);
+  return step.value;
+}
+// Between two values of one kind: numbers, vectors, or lists of either. Two directions
+// stay on the unit sphere.
+function between(a,b,t) {
+  if(typeof b==='number') return a+(b-a)*t;
+  if(b.isColor) return b.clone().lerpColors(a,b,t);
+  if(b.lerpVectors) {
+    const v=b.clone().lerpVectors(a,b,t), unit=x=>Math.abs(x.length()-1)<1e-5;
+    return b.isVector3 && unit(a) && unit(b) && v.length()>1e-3 ? v.normalize() : v;
+  }
+  return Array.from(b,(x,i)=>between(a[i],x,t));
+}
+const copied=v=>typeof v==='number' ? v : v.clone ? v.clone() : Array.from(v,copied);
+// Keep every object and array that a shader already refers to.
+function assign(uniform,value) {
+  const old=uniform.value;
+  if(typeof value==='number') uniform.value=value;
+  else if(old.copy) old.copy(value);
+  else value.forEach((x,i)=>{ if(typeof x==='number') old[i]=x; else old[i].copy(x); });
+}
+// The same moment of the same wave after a change of period or of the set plan: the crest
+// keeps its place in the picture, its place in the set and its distance to the next one.
+function sameWave(clock,before,after) {
+  const n=Math.floor(clock/before.period), f=clock/before.period-n;
+  const [a,b]=setWindow(n,before.interval/before.period,before.plan);
+  const [c,d]=setWindow(Math.floor(clock/after.period),after.interval/after.period,after.plan);
+  const m=n-a<=b-n ? Math.min(d-1,c+n-a) : Math.max(c,d-(b-n));
+  return (m+f)*after.period;
 }
 
 function bankTangent(arc,width) {
@@ -284,12 +354,14 @@ function propagate(depths,incident,heights,rollers,start,stride) {
     }
   }
 }
-function fillProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,edge,k=0) {
+const fillProfiles=(...sea)=>complete(traceProfiles(...sea));
+function* traceProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,edge,k=0) {
   const a=spot.facing*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
   const outer=Math.min(outerLimit,1.9/k);
   const offshore=new Float32Array(outerLimit/shoreStep+1);
   const depths=new Float32Array(profileSize), shifted=new Float32Array(profileSize);
   for (let i=0;i<profileSize;i++) {
+    if (i%24===0) yield;
     const x=(i-(profileSize-1)/2)*lateralStep;
     const bank=width ? bendAt(arc,width,x) : (1-closing)*(6*Math.sin(.093*x)+3*Math.sin(.21*x));
     for (let j=0;j<profileSize;j++) {
@@ -1540,6 +1612,7 @@ function finish(T,renderer) {
   const dispose=()=>{ frame.dispose(); glare.dispose(); quad.geometry.dispose(); bright.dispose(); develop.dispose(); };
   if (!usable) { dispose(); return null; }
   return {
+    passes:[bright,develop].map(m=>new T.Mesh(quad.geometry,m)),
     dispose,
     begin() {
       renderer.getDrawingBufferSize(size);
@@ -2404,6 +2477,33 @@ void main(){
 }`;
 
 // Where a control lies on the canvas, which can be docked anywhere on the page. A control that is not shown is no obstacle.
+// Pictures for the 3D view. Decoded before they are handed over, off the main thread where
+// the browser can, so that none of them stops a movement. `awaiting` counts the open ones.
+const awaiting=new Set();
+function pictures(T) {
+  const loader=new T.TextureLoader(), agent=navigator.userAgent;
+  // Safari and Firefox ignored or changed the options of createImageBitmap for years.
+  const bitmaps=typeof createImageBitmap==='function' && location.protocol!=='file:' && /Chrom(e|ium)\//.test(agent);
+  return (url,done,fail=()=>{})=>{
+    const request={dropped:false};
+    const end=(use,value)=>{ if(!awaiting.delete(request)) return; use(value); };
+    awaiting.add(request);
+    const plain=()=>loader.load(url,map=>{
+      const ready=()=>end(done,map);
+      map.image.decode ? map.image.decode().then(ready,ready) : ready();
+    },undefined,()=>end(fail));
+    if(!bitmaps) { plain(); return request; }
+    fetch(url).then(r=>{ if(!r.ok) throw r; return r.blob(); })
+      .then(blob=>createImageBitmap(blob,{imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'}))
+      .then(image=>{
+        const map=new T.Texture(image);
+        map.flipY=false;                    // the picture is turned already
+        map.needsUpdate=true;
+        end(done,map);
+      },plain);
+    return request;
+  };
+}
 function onScene(id, absent) {
   const frame=$('scene').getBoundingClientRect(), el=id==='sceneTop' ? $(id).firstElementChild : $(id), r=el.getBoundingClientRect();
   if (!r.width || !r.height) return absent;
@@ -2555,7 +2655,7 @@ function offshoreDistance(spot, tide, face) {
 }
 // Refine exposed cliff faces between survey samples. Each shared edge has
 // one midpoint, so adjacent triangles agree even at a change of resolution.
-function refineCliffs(vertices,indices,step,n,samples,fine,schist) {
+function* refineCliffs(vertices,indices,step,n,samples,fine,schist) {
   // Sparse LiDAR midpoints on dry edges. Summing the endpoint indices
   // in each axis gives the midpoint on the half-step grid.
   const heights=new Map();
@@ -2607,6 +2707,7 @@ function refineCliffs(vertices,indices,step,n,samples,fine,schist) {
   for (let pass=0;pass<(fine ? 3 : 2);pass++) {
     const triangles=pass ? indices.splice(0) : source;
     for (let i=0;i<triangles.length;i+=3) {
+      if (i%2400===0) yield;
       let a=triangles[i], b=triangles[i+1], c=triangles[i+2];
       let u=midpoint(a,b), v=midpoint(b,c), w=midpoint(c,a);
       if (u && v && w) indices.push(a,u,w,u,b,v,w,v,c,u,v,w);
@@ -2627,12 +2728,14 @@ function refineCliffs(vertices,indices,step,n,samples,fine,schist) {
   // surveyed height stays where it is. The pattern is illustrative.
   const count=vertices.length/3, normal=new Float32Array(3*count);
   for (let i=0;i<indices.length;i+=3) {
+    if (i%15000===0) yield;
     const [a,b,c]=[3*indices[i],3*indices[i+1],3*indices[i+2]], v=vertices;
     const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2], wx=v[c]-v[a],wy=v[c+1]-v[a+1],wz=v[c+2]-v[a+2];
     const nx=uy*wz-uz*wy, ny=uz*wx-ux*wz, nz=ux*wy-uy*wx;
     for (const j of [a,b,c]) { normal[j]+=nx; normal[j+1]+=ny; normal[j+2]+=nz; }
   }
   for (let i=n*n;i<count;i++) {
+    if (i%8000===0) yield;
     if (surveyed.has(i)) continue;
     const j=3*i, x=vertices[j], h=vertices[j+1], z=vertices[j+2];
     const flat=Math.hypot(normal[j],normal[j+2]), length=Math.hypot(flat,normal[j+1]);
@@ -2648,12 +2751,32 @@ function refineCliffs(vertices,indices,step,n,samples,fine,schist) {
   }
 }
 
+// computeVertexNormals() of three.js, in slices.
+function* shadeNormals(T,geometry) {
+  const p=geometry.attributes.position.array, t=geometry.index.array, n=new Float32Array(p.length);
+  for (let i=0;i<t.length;i+=3) {
+    if (i%15000===0) yield;
+    const a=3*t[i],b=3*t[i+1],c=3*t[i+2];
+    const ux=p[c]-p[b],uy=p[c+1]-p[b+1],uz=p[c+2]-p[b+2], wx=p[a]-p[b],wy=p[a+1]-p[b+1],wz=p[a+2]-p[b+2];
+    const x=uy*wz-uz*wy,y=uz*wx-ux*wz,z=ux*wy-uy*wx;
+    n[a]+=x;n[a+1]+=y;n[a+2]+=z; n[b]+=x;n[b+1]+=y;n[b+2]+=z; n[c]+=x;n[c+1]+=y;n[c+2]+=z;
+  }
+  yield;
+  for (let i=0;i<n.length;i+=3) {
+    const l=Math.sqrt(n[i]*n[i]+n[i+1]*n[i+1]+n[i+2]*n[i+2]) || 1;
+    n[i]/=l;n[i+1]/=l;n[i+2]/=l;
+  }
+  geometry.setAttribute('normal',new T.BufferAttribute(n,3));
+}
+
 // Camera collision uses the finished mesh, including overhangs and stacks.
 // Index projected triangles once per beach, then test only the eye's cell.
-function coastHeight(geometry,step) {
+const coastHeight=(geometry,step)=>complete(indexHeights(geometry,step));
+function* indexHeights(geometry,step) {
   const p=geometry.attributes.position.array, t=geometry.index.array;
   const cell=v=>Math.floor(v/step), bins=new Map();
   for (let i=0;i<t.length;i+=3) {
+    if (i%7500===0) yield;
     const a=3*t[i], b=3*t[i+1], c=3*t[i+2];
     const right=cell(Math.max(p[a],p[b],p[c])), high=cell(Math.max(p[a+2],p[b+2],p[c+2]));
     for (let x=cell(Math.min(p[a],p[b],p[c]));x<=right;x++) {
@@ -2694,7 +2817,7 @@ const villageMap=`
     return vec4(townColour(col),weight);
   }`;
 
-function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint},redraw) {
+function* village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint},load,redraw) {
   // OSM x/y decimetres relative to each site's shared origin. Positive size
   // is approximate building height in m, negative size is nominal road width.
   const key=Object.keys(survey.villages).find(k=>survey.villages[k].offsets[spot.id]);
@@ -2714,7 +2837,9 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
   const vertex=(x,y,z,tint,u=0,v=0,clearance=2)=>{uv.push(u,v);col.push(...tint,clearance);return pos.push(x,y,z)/3-1};
   const local=(e,n)=>new T.Vector2(c*e-s*n,-29-s*e-c*n);
   const walls=new Map();
+  let count=0;
   for (const [size,...v] of area.ways) {
+    if (count++%40===0) yield;
     const ring=[];
     for(let j=0;j<v.length;j+=2) ring.push(local((v[j]-ox)*.1,(v[j+1]-oy)*.1));
     if(!ring.some(p=>p.length()<750))continue;
@@ -2810,15 +2935,17 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
     const z=eye.z-coast.position.z+29;
     if (eye.y>520 || Math.abs(c*eye.x-s*z-frame.x)>320 || Math.abs(-s*eye.x-c*z-frame.y)>320) return;
     coast.userData.approach=null;
-    let disposed=false;
-    const tile=new T.TextureLoader().load('land/towns/'+key+'.webp',texture=>{
-      if(disposed) return;
-      texture.anisotropy=2;
-      town.value=texture;
-      frame.z=1;
-      redraw();
+    let disposed=false, tile;
+    load('land/towns/'+key+'.webp',texture=>{
+      if(disposed) return texture.dispose();
+      redraw(()=>{
+        tile=texture;
+        texture.anisotropy=2;
+        town.value=texture;
+        frame.z=1;
+      },texture);
     });
-    coast.material.addEventListener('dispose',()=>{disposed=true;tile.dispose()});
+    coast.material.addEventListener('dispose',()=>{disposed=true;tile?.dispose()});
   };
   const material=new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms:{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,ortho,mapped,town,townFrame},
     vertexShader:`
@@ -2903,7 +3030,7 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
         gl_FragColor=vec4(air(lit,point,1.),1.);
       }`
   });
-  const rooftop=coastHeight(g,survey.cell_m);
+  const rooftop=yield* indexHeights(g,survey.cell_m);
   coast.geometry.userData.height=(x,z)=>Math.max(h(x,z),rooftop(x,z));
   coast.add(new T.Mesh(g,material));
 }
@@ -3081,6 +3208,7 @@ function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
     canvas.width=canvas.height=320;
     const ctx=canvas.getContext('2d');
     if(!ctx) return [];
+    if(!photo.flipY) { ctx.translate(0,320); ctx.scale(1,-1); }
     ctx.drawImage(photo.image,0,0,320,320);
     pixels=photo.userData.sand=ctx.getImageData(0,0,320,320).data;
   }
@@ -3166,15 +3294,17 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
     part(a.clone().lerp(b,.5),r,.5*a.distanceTo(b)+r*.77,r,colour);
   }
   let paths=[], version=-1;
-  return (coast,photo,eye,seed)=>{
+  const plan=(coast,photo)=>{
+    if(!photo || version===edgeProfile.value.version) return;
+    paths=sandPaths(coast,photo,{edgeProfile,tide,bedFrame});
+    version=edgeProfile.value.version;
+  };
+  const place=(coast,photo,eye,seed)=>{
     mesh.visible=false;
     const contacts=coast.material.uniforms.figures.value;
     for(const p of contacts) p.w=0;
     if(!photo || sunDir.value.y<=0 || eye.y>320) return;
-    if(version!==edgeProfile.value.version) {
-      paths=sandPaths(coast,photo,{edgeProfile,tide,bedFrame});
-      version=edgeProfile.value.version;
-    }
+    plan(coast,photo);
     mesh.position.copy(coast.position);
     mesh.position.y-=tide.value;
     mesh.count=0;
@@ -3254,9 +3384,10 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
     mesh.instanceMatrix.needsUpdate=true;
     mesh.instanceColor.needsUpdate=true;
   };
+  return Object.assign(place,{plan});
 }
 
-function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,edgeProfile,clock,omega,k,face,incidence,rockTile,foamTile},fine=false) {
+function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,edgeProfile,clock,omega,k,face,incidence,rockTile,foamTile},fine=false) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
   const bearing = spot.facing*Math.PI/180, c = Math.cos(bearing), s = Math.sin(bearing);
@@ -3297,7 +3428,8 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
     const needle = rock.way===1330508158;
     stacks.push({outline,east,north,height,foot,isLion,needle,grid,clearance:rock.clearance});
   }
-  refineCliffs(vertices,indices,step,n,survey.cliffs[spot.id],fine,spot.id.startsWith('arrifana') ? 1 : 0);
+  yield* refineCliffs(vertices,indices,step,n,survey.cliffs[spot.id],fine,spot.id.startsWith('arrifana') ? 1 : 0);
+  yield;
   const stackStart=vertices.length/3, firstRockIndex=indices.length;
   for (const {outline,east,north,height,foot,isLion,needle,grid} of stacks) {
     if (grid) {
@@ -3381,8 +3513,10 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
       a=b;
     }
   }
+  yield;
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  yield;
   const stack = new Float32Array(vertices.length/3);
   // Detached outcrops also occupy the coarser ground beneath their caps.
   // Suppress the beach and dune material on the supporting cells.
@@ -3403,10 +3537,12 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
   stack.fill(2,quayStart);
   for(const i of apron) stack[i]=1;
   geometry.setAttribute('stack',new T.BufferAttribute(stack,1));
+  yield;
   geometry.setIndex(indices);
-  geometry.computeVertexNormals();
+  yield* shadeNormals(T,geometry);
+  yield;
   rockContact(rockBed.value,geometry,bearing,firstRockIndex);
-  geometry.userData.height=coastHeight(geometry,step);
+  geometry.userData.height=yield* indexHeights(geometry,step);
   return new T.Mesh(geometry,new T.ShaderMaterial({
     extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},rockTile,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},
@@ -5679,13 +5815,12 @@ function directLight(T,altitude,diffuse) {
 
 // Regional scale uses kilometres. The centre is 37.15 N, 8.76 W.
 // The underlying coordinates match engine/basemap.py and the raster bounds.
-function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockFormat) {
+function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockFormat, load) {
   const layer = $('markers'), point = new T.Vector3();
   const kx = 111.32*Math.cos(37.1*Math.PI/180), ky = 110.96;
   const width = .84*kx, height = .67*ky;
   const map = new T.PlaneGeometry(width,height,256,256);
   map.rotateX(-Math.PI/2);
-  const loader = new T.TextureLoader();
   // Project the coastline into the regional raster once. The same path
   // supplies the first frame and masks offshore noise in the elevation tiles.
   const land = new Path2D(D.base.land);
@@ -5708,19 +5843,26 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     return ctx;
   }
   const imagery = {value:new T.CanvasTexture(coastRaster(1024,1024).canvas)};
-  loader.load('algarve.jpg',texture=>{
+  load('algarve.jpg',texture=>redraw(()=>{
     imagery.value.dispose();
     imagery.value=texture;
-    redraw();
-  });
+  },texture));
   let elevations;
-  const heights = loader.load('terrain.png',texture=>{
-    const {image} = texture;
-    const ctx=coastRaster(image.width,image.height,image);
-    texture.image=ctx.canvas;
-    elevations=ctx.getImageData(0,0,image.width,image.height);
-    redraw();
-  });
+  const heights = new T.Texture(), ground = new Image();
+  const relief={};
+  awaiting.add(relief);
+  // Read as numbers: this one always comes as an image and through a canvas.
+  ground.onload=()=>{
+    awaiting.delete(relief);
+    const ctx=coastRaster(ground.width,ground.height,ground);
+    redraw(()=>{
+      heights.image=ctx.canvas;
+      heights.needsUpdate=true;
+      elevations=ctx.getImageData(0,0,ground.width,ground.height);
+    });
+  };
+  ground.onerror=()=>awaiting.delete(relief);
+  ground.src='terrain.png';
   const region = new T.Group(), centre = new T.Vector2();
   // Resample nearby 20 m surveys into a moving 5.12 km terrain window.
   // The survey fade is tied to the view, independent of the kilometre snap.
@@ -5738,22 +5880,22 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   let requested, failed, loadedAt;
   // Stream one regional tile around the focus, even before a beach is
   // selected. Adjacent breaks can share the same 5.12 km square.
-  function uplands(view) {
+  function uplands(view,ahead) {
     if (view.r>6500) {
       failed=null;
-      return;
+      if (!ahead) return;
     }
     const distance=m=>Math.hypot(view.x-m.x,view.z-m.z);
-    if (requested && distance(requested)<1200) return;
-    let nearest, range=1900;
-    for (const m of markers) {
+    if (ahead ? requested===ahead : requested && distance(requested)<1200) return;
+    let nearest=ahead, range=1900;
+    if (!ahead) for (const m of markers) {
       const d=distance(m);
       if (d<range) { nearest=m; range=d; }
     }
     if (!nearest || requested===nearest || failed===nearest) return;
     failed=null;
     requested=nearest;
-    loader.load('land/uplands/'+nearest.spot.id+'.webp',texture=>{
+    const lay=texture=>{
       if (requested!==nearest) { texture.dispose(); return; }
       // Keep the overlapping footprint so roads across the seam stay in view.
       prior.value?.dispose();
@@ -5770,10 +5912,26 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       }
       inlandFrame.value.set(x,z,0);
       redraw();
-    },undefined,()=>{
-      // Keep the regional mosaic and retry on a later visit, never every frame.
-      if (requested===nearest) { failed=nearest; requested=null; }
-    });
+    };
+    // Keep the regional mosaic after a failure and retry on a later visit, never every frame.
+    const miss=()=>{ if (requested===nearest) { failed=nearest; requested=null; } };
+    const stock=fetched;
+    fetched=null;
+    if (stock?.m===nearest) {
+      if (stock.texture) lay(stock.texture);
+      else { stock.done=lay; stock.fail=miss; }
+      return;
+    }
+    if (stock) { stock.done=texture=>texture.dispose(); stock.texture?.dispose(); }
+    load('land/uplands/'+nearest.spot.id+'.webp',lay,miss);
+  }
+  // Load the land around the next beach at take-off. It is laid out later, at the top.
+  let fetched=null;
+  function fetchLand(m) {
+    if (requested===m || fetched?.m===m) return;
+    if (fetched) { fetched.done=texture=>texture.dispose(); fetched.texture?.dispose(); }
+    const stock=fetched={m,done:texture=>{ stock.texture=texture; },fail(){ if (fetched===stock) fetched=null; }};
+    load('land/uplands/'+m.spot.id+'.webp',texture=>stock.done(texture),()=>stock.fail());
   }
   // Continue the nearest break on the regional survey without drawing
   // its full water grid. Fade at a tie between forecast markers.
@@ -5821,8 +5979,9 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     train.value.w*=1-smoothstep(footprint,.7,1.8);
     return train.value.w>.04;
   }
-  function update(view,photo,texture) {
-    uplands(view);
+  // `ahead` is where a flight will land: its land is laid out while the map is far below.
+  function update(view,photo,texture,ahead) {
+    uplands(view,ahead);
     // The photo follows the focus before any beach is selected. Its
     // footprint is independent of the last local mesh's origin.
     coastPhoto.value=texture;
@@ -5832,7 +5991,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     seaLevel.value=day().sea[S.hour] ?? 0;
     middle.set(view.x/1000-origin.x,view.z/1000-origin.y);
     morph.value=1-T.MathUtils.smoothstep(view.r,6000,14000);
-    if (!morph.value || !survey.beaches) return;
+    if (!survey.beaches || !morph.value && !ahead && landmarks) return;
     if (!landmarks) {
       // Markers may already be visible while the survey is streaming.
       for (const m of markers) m.lion=tonelStack(m.spot);
@@ -5869,7 +6028,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       }
       stackBed.value=p.contact;
     }
-    const X=Math.round(view.x/1000)*1000,Z=Math.round(view.z/1000)*1000;
+    const {x,z}=ahead ?? view, X=Math.round(x/1000)*1000,Z=Math.round(z/1000)*1000;
     if (tileMid.x===X && tileMid.y===Z) return;
     tileMid.set(X,Z);
     const bytes=tile.image.data, mid=(tileSize-1)/2, margin=(survey.n-3)/2;
@@ -6361,7 +6520,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   }
 
   return {
-    detail,update,region,opacityScale,altitude,
+    detail,update,region,opacityScale,altitude,fetchLand,
     blendUplands(ms,instant) {
       if (!inland.value || inlandFrame.value.z===1) return false;
       inlandFrame.value.z=instant ? 1 : T.MathUtils.smoothstep(ms-loadedAt,0,220);
@@ -6468,7 +6627,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   };
 }
 
-function oceanScene(T, canvas) {
+function oceanScene(T, canvas, opened=()=>{}) {
   const renderer = new T.WebGLRenderer({canvas, powerPreference:matchMedia('(pointer:coarse)').matches ? 'low-power' : 'high-performance', alpha:false});
   // WebGL 1 can create a context while lacking the 32-bit terrain
   // indices, fragment derivatives or two profile lookups per vertex.
@@ -6495,8 +6654,13 @@ function oceanScene(T, canvas) {
   grain.magFilter = T.LinearFilter;
   grain.anisotropy = 2;
   grain.needsUpdate = true;
-  const rocks = new T.DataTexture(new Uint8Array(512*512),512,512,renderer.capabilities.isWebGL2 ? T.RedFormat : T.LuminanceFormat);
-  rocks.minFilter=rocks.magFilter=T.LinearFilter;
+  const load=pictures(T);
+  const rockMap=()=>{
+    const map=new T.DataTexture(new Uint8Array(512*512),512,512,renderer.capabilities.isWebGL2 ? T.RedFormat : T.LuminanceFormat);
+    map.minFilter=map.magFilter=T.LinearFilter;
+    return map;
+  };
+  const rocks=rockMap();
   // Store the useful depth range in decimetres in one filtered channel.
   const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n*2),survey.n,survey.n,renderer.capabilities.isWebGL2 ? T.RGFormat : T.LuminanceAlphaFormat);
   bottom.magFilter = bottom.minFilter = T.LinearFilter;
@@ -6508,7 +6672,7 @@ function oceanScene(T, canvas) {
   const volume=renderer.capabilities.isWebGL2 && !matchMedia('(pointer:coarse)').matches;
   const tiles=seaTiles(T,volume);
   const profileHeight=profileTexture(profileRows), profileRoller=profileTexture(profileRows);
-  let localTint=hourLight(T,40,true,1);
+  const localTint=hourLight(T,40,true,1);
   const mapTint=hourLight(T,40,true,1);
   const edgeProfile=profileTexture(1);
   const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},rockTile:{value:tiles.rock},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
@@ -6837,9 +7001,8 @@ function oceanScene(T, canvas) {
   const groundShadow=shadowPass('ground',530,1024), riderShadow=shadowPass('rider',42,512);
   const riderAt=new T.Vector3(), extent=new T.Box3();
   const ashore=beachgoers(T,waterGroup,uniforms);
-  function castShadows() {
-    if (!groundShadow || !uniforms.directSun.value) return;
-    if (groundDirty) {
+  function castGround() {
+    if (!groundShadow || !uniforms.directSun.value || !groundDirty) return;
       caster.geometry=coast.geometry;
       roofCaster.visible=coast.children.length>0;
       if (roofCaster.visible) roofCaster.geometry=coast.children[0].geometry;
@@ -6857,7 +7020,11 @@ function oceanScene(T, canvas) {
       }
       groundShadow(caster,center.x,center.z);
       groundDirty=false;
-    }
+      renderer.setRenderTarget(null);
+  }
+  function castShadows() {
+    if (!groundShadow || !uniforms.directSun.value) return;
+    castGround();
     // A low camera can look past the entire lineup.
     const stance=board.geometry.attributes.stance;
     extent.makeEmpty();
@@ -6887,7 +7054,7 @@ function oceanScene(T, canvas) {
     renderer.setRenderTarget(null);
   }
 
-  const overview = coastView(T,scene,camera,invalidate,selectBeach,grain,uniforms.sceneTint,rocks.format);
+  const overview = coastView(T,scene,camera,arrive,selectBeach,grain,uniforms.sceneTint,rocks.format,load);
   const {clamp,lerp,smoothstep} = T.MathUtils;
   const wide = () => Math.max(74000,71000*canvas.clientHeight/Math.max(1,canvas.clientWidth));
   const regionalFov=40;
@@ -6921,94 +7088,272 @@ function oceanScene(T, canvas) {
   };
   let view = aerial(), target = view.r, maxRange=target*1.18, flight, coast, beach, bearing = 0;
   let regional = true, fitted = true, manual = false;
-  let framingSet=null, waiting=null;
-  function travel(to,leg) {
-    framingSet=null;
-    target = to.r;
-    if (reduce.matches) { view=to; flight=null; }
-    else {
-      const yaw = to.yaw-view.yaw;
-      flight={from:{...view},to,start:performance.now(),turn:Math.atan2(Math.sin(yaw),Math.cos(yaw)),leg};
-    }
+  let waiting=null;
+  // How fast the camera moves, per millisecond. A new way starts at the speed of the old one.
+  const still={r:0,x:0,z:0,yaw:0,pitch:0,shift:0};
+  let rate=still;
+  // Where the camera will rest when everything that moves it is over.
+  let goal=view;
+  const heading=()=>flight || slides.length ? goal : view;
+  function fly(to,length,at) {
+    target=to.r;
+    goal=to;
+    slides.length=0;
+    if (reduce.matches) { view={...to}; flight=null; }
+    else flight={at,length,time:0,rate:flight ? rate : still,extra:{...still}};
     invalidate();
   }
-  // Behind the page the next beach is reached over the coast map, in one
-  // movement of two legs. The map covers the change of beach at the top.
-  const climb=1450;
+  const turning=to=>Math.atan2(Math.sin(to.yaw-view.yaw),Math.cos(to.yaw-view.yaw));
+  function travel(to) {
+    const from=view, turn=turning(to), zoom=Math.log(to.r/from.r);
+    fly(to,Math.max(1350,240*Math.abs(zoom)),u=>{
+      const t=cruise(u), r=from.r*Math.exp(zoom*t);
+      // Keep the destination in frame while descending across several decades.
+      const f=Math.abs(to.r-from.r)>1 ? (r-from.r)/(to.r-from.r) : t;
+      return {r,x:lerp(from.x,to.x,f),z:lerp(from.z,to.z,f),yaw:from.yaw+turn*t,pitch:lerp(from.pitch,to.pitch,t),shift:lerp(from.shift??.5,to.shift??.5,t)};
+    });
+  }
+  // Another beach is reached over the coast map, in one movement: up until both fit
+  // into the picture, across, and down until the camera settles in front of the set.
+  // The compass direction turns once, evenly, so the map never spins.
   function depart(h,spot) {
-    if (waiting?.spot===spot) { waiting.h=h; return; }
+    if (waiting?.spot===spot) {
+      waiting.h=h;
+      if (goal.key!==shotKey(overview.locations.find(m=>m.spot===spot))) aim(arrival(h,spot));
+      return;
+    }
+    const from=view, to=arrival(h,spot), map=aerial();
     waiting={h,spot};
-    new Image().src='land/'+spot.id+'.webp';
-    const map=aerial(), to=overview.locations.find(m=>m.spot===spot);
-    // Lean the map towards both beaches, so that it glides while it turns.
-    const lean=m=>({x:lerp(map.x,m.x,.15),z:lerp(map.z,m.z,.15)});
-    const height=Math.log(map.r/view.r);
-    const length=climb*clamp(Math.sqrt(height/Math.log(map.r/17)),.4,1);
-    const push=height>.05 ? clamp((flight?.leg?.rate??0)*length/height,-2,3) : 0;
-    const over=lean(to);
+    prepare(spot);
     regional=true;
     fitted=false;
-    travel({...map,...over},{time:0,length,push,rate:0,pan:[lean(view.r<map.r*.3 ? beach : view),over]});
+    const top=clamp(2*Math.hypot(to.x-view.x,to.z-view.z),14000,Math.min(map.r,60000));
+    const path=flightPath(view,to,top,Math.min(1.25,map.pitch),turning(to));
+    fly(to,380*path.work,u=>({...path.at(u),shift:lerp(from.shift??.5,to.shift??.5,cruise(u))}));
   }
-  function animate(ms,dt) {
+  // Another resting place for the camera. On the way there the difference is spread over
+  // what is left of the flight, so that it lands right the first time.
+  const slides=[];
+  function aim(to,length=flight ? Math.max(300,flight.length-flight.time) : 1000) {
+    const old=heading();
+    if (reduce.matches && !flight) { goal=to; view={...to}; target=to.r; return; }
+    const by={r:Math.log(to.r/old.r),x:to.x-old.x,z:to.z-old.z,yaw:Math.atan2(Math.sin(to.yaw-old.yaw),Math.cos(to.yaw-old.yaw)),
+              pitch:to.pitch-old.pitch,shift:(to.shift??.5)-(old.shift??.5)};
+    goal=to;
+    slides.push({by,length,time:0,share:0});
+  }
+  function rest(pose) {
+    view=goal=pose;
+    target=pose.r;
+    flight=null;
+    rate=still;
+    slides.length=0;
+  }
+  // The words on the page, the window or the day are others than when this view was solved.
+  const outdated=()=>heading().key!==shotKey();
+  // Move the camera and its resting place by the same step.
+  function nudge({x,z}) {
+    const both=slides.length>0;
+    view={...view,x:view.x+x,z:view.z+z};
+    goal=both ? {...goal,x:goal.x+x,z:goal.z+z} : view;
+  }
+  function add(pose,by,share=1) {
+    pose.r*=Math.exp(by.r*share);
+    for (const k of ['x','z','yaw','pitch']) pose[k]+=by[k]*share;
+    pose.shift=(pose.shift??.5)+by.shift*share;
+    return pose;
+  }
+  function animate(dt) {
+    // A slow frame delays a movement but never skips a part of it.
+    const tick=Math.min(50,1000*dt);
+    for (const s of slides) {
+      const share=cruise((s.time+=tick)/s.length), step=share-s.share;
+      s.share=share;
+      if (flight) for (const k in flight.extra) flight.extra[k]+=s.by[k]*step;
+      else view=add({...view},s.by,step);
+    }
+    if (slides.length && !flight) target=view.r;
+    if (slides.length && slides.every(s=>s.share>=1)) {
+      slides.length=0;
+      if (!flight) { view={...goal}; target=view.r; }
+    }
+    if (easing) {
+      const u=cruise((easing.time+=tick)/easing.length);
+      easing.list.forEach((x,i)=>assign(x,between(easing.from[i],easing.to[i],u)));
+      relight(u>=1);
+      if (u>=1) easing=null;
+    }
+    veil.left=Math.max(0,veil.left-tick);
     if (!flight) {
-      if (framingSet!==null) {
-        // Keep the approach tied to wave time, including when paused.
-        const remaining=framingSet-uniforms.clock.value;
-        view=homePose(smoothstep(remaining,-3,5));
-        target=view.r;
-        if (remaining<=-3) framingSet=null;
-        return;
-      }
       view.r += (target-view.r)*(reduce.matches ? 1 : 1-Math.exp(-15*dt));
       if (Math.abs(target-view.r)<.02) view.r=target;
       return;
     }
-    const {from,to,start,turn,leg,landing} = flight;
-    // A slow frame, such as the change of beach, delays a leg but never skips a part of it.
-    if (leg) leg.time+=Math.min(60,1000*dt);
-    const u=leg ? leg.time/leg.length : (ms-start)/1350;
-    const t=leg ? glide(u,leg.push) : smoothstep(ms-start,0,1350);
-    const r=Math.exp(lerp(Math.log(from.r),Math.log(to.r),t));
-    if (leg) {
-      leg.rate=Math.log(r/view.r)/Math.max(1,Math.min(60,1000*dt));
-      const [a,b]=leg.pan, over=glide(leg.down ? .5+u : u-.5);
-      Object.assign(leg.down ? from : to,{x:lerp(a.x,b.x,over),z:lerp(a.z,b.z,over)});
+    const way=flight, old=view;
+    way.time+=tick;
+    const u=Math.min(1,way.time/way.length);
+    // Let the speed before a change of plan run out over half a second.
+    const run=way.time*Math.max(0,1-way.time/500)**3;
+    view=add(add({...way.at(u)},way.extra),way.rate,run);
+    if (tick>0) {
+      rate={r:Math.log(view.r/old.r)/tick};
+      for (const k of ['x','z','yaw','pitch','shift']) rate[k]=(view[k]-(old[k]??.5))/tick;
     }
     // The set runs with the approach, also while the map hides the water.
-    if (landing!=null) uniforms.clock.value=landing-Math.max(0,1-u)*(leg?.length??1350)/1000;
-    // Keep the destination in frame while descending across several decades.
-    const f=Math.abs(to.r-from.r)>1 ? (r-from.r)/(to.r-from.r) : t;
-    view={r,x:lerp(from.x,to.x,f),z:lerp(from.z,to.z,f),yaw:from.yaw+turn*t,pitch:lerp(from.pitch,to.pitch,t)};
+    if (way.landing!=null) uniforms.clock.value=way.landing-(way.length-Math.min(way.length,way.time))/1000;
+    if (waiting && view.r>1900 && overview.detail.value===0 && (coming?.land || view.r<old.r && view.r<9000)) {
+      const {h,spot}=waiting;
+      waiting=null;
+      show(h,spot,true);
+    }
     if (u>=1) {
-      view=to;
       flight=null;
-      if (waiting) {
-        const {h,spot}=waiting;
-        waiting=null;
-        show(h,spot,leg.pan);
-      }
+      rate=still;
+      if (!slides.length) view={...goal};
+      target=view.r;
     }
   }
+  // Where the camera will stand at a beach, before that beach is built.
+  function arrival(h,spot) {
+    const section=breakFrame(spot), tide=day().sea[S.hour];
+    const offset=(breakContour(section,tide,h[0],new Float32Array(baySize)) ?? {offset:offshoreDistance(section,tide,h[0])}).offset;
+    return homePose(overview.locations.find(m=>m.spot===spot),section.lateral??0,offset);
+  }
+  // The next beach is built in slices while the camera climbs, and sent to the graphics
+  // card at the top, where only the map is in the picture.
+  let coming=null;
+  function* build(spot) {
+    const reef=new T.Vector3(), rockBed=rockMap();
+    const land=yield* headlands(T,spot,grain,reef,{...uniforms,rockBed:{value:rockBed}},volume);
+    yield* village(T,spot,land,uniforms,load,arrive);
+    return {land,reef,rockBed};
+  }
+  function prepare(spot) {
+    if (coming?.spot===spot) return;
+    coming?.photo?.dispose();
+    coming=beach?.spot===spot ? null : {spot,job:build(spot)};
+    if (!coming) return;
+    const next=coming;
+    overview.fetchLand(overview.locations.find(m=>m.spot===spot));
+    load('land/'+spot.id+'.webp',map=>{
+      if (coming===next) next.photo=map;
+      else if (beach?.spot===spot && photo!==beach) arrive(()=>develop(beach,map),map);
+      else map.dispose();
+    },()=>{ if (beach?.spot===spot && photo!==beach) wanted=null; });
+  }
+  // One frame's share of the open work: the swapped beach first, then the coming one.
+  const chores=[];
+  function work(limit) {
+    const end=performance.now()+limit;
+    while (chores.length) {
+      if (chores[0].next().done) chores.shift();
+      if (performance.now()>=end) return;
+    }
+    while (coming && !coming.land) {
+      const {done,value}=coming.job.next();
+      if (done) { Object.assign(coming,value); link(coming.land); }
+      if (performance.now()>=end) return;
+    }
+  }
+  // Programs are linked in the background, and one material of each kind is kept: a new
+  // beach would otherwise compile the same land once more, in the middle of a flight.
+  const kept=new Map();
+  let linking=0;
+  function link(land) {
+    const fresh=[];
+    land.traverse(({geometry,material:m})=>{
+      const kinds=m===land.material ? [undefined,{LOCAL_ROADS:1}] : [m.defines];
+      for (const defines of kinds) {
+        const key=m.fragmentShader+JSON.stringify(defines ?? {});
+        if (kept.has(key)) continue;
+        kept.set(key,new T.Mesh(geometry,new T.ShaderMaterial({defines:defines ?? {},uniforms:{},vertexShader:m.vertexShader,fragmentShader:m.fragmentShader,side:m.side,extensions:m.extensions})));
+        fresh.push(kept.get(key));
+      }
+    });
+    if (kept.size && !waterGroup.userData.linked) { waterGroup.userData.linked=true; fresh.push(waterGroup,caster); }
+    if (!fresh.length) return;
+    linking++;
+    linked(fresh,()=>{ linking--; for (const o of kept.values()) o.geometry=undefined; });
+  }
+  // Compile without waiting for the graphics driver. A material that is gone meanwhile counts as done.
+  function linked(objects,then) {
+    const open=new Set();
+    for (const o of objects) for (const m of renderer.compile(o,camera,scene)) open.add(m);
+    (function look() {
+      for (const m of open) if (renderer.properties.get(m).currentProgram?.isReady()!==false) open.delete(m);
+      if (open.size) return setTimeout(look,16);
+      then();
+      invalidate();
+    })();
+  }
+  // Something that was still missing has come. In a picture that is already seen it fades in.
+  function arrive(change=()=>{},map) {
+    if (map && open) renderer.initTexture(map);
+    if (open && !flight) hold(500);
+    change();
+    mirroredTime=-Infinity;
+    invalidate();
+  }
+  // The last picture stays on top and fades out. For everything that can not move by itself:
+  // another tide, another swell, a cut to another beach.
+  const veil={left:0,length:1,eye:new T.Camera(),mesh:new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+    uniforms:{picture:{value:null},strength:{value:0}},transparent:true,depthTest:false,depthWrite:false,
+    vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
+    fragmentShader:'uniform sampler2D picture;uniform float strength;varying vec2 at;void main(){gl_FragColor=vec4(texture2D(picture,at).rgb,strength);}'
+  }))};
+  veil.mesh.frustumCulled=false;
+  let paint=null;
+  function hold(length) {
+    if (!paint || !visible || document.hidden || canvas.style.visibility==='hidden') return;
+    const {picture}=veil.mesh.material.uniforms, old=picture.value;
+    paint();
+    if (old?.image.width!==canvas.width || old.image.height!==canvas.height) {
+      old?.dispose();
+      picture.value=new T.FramebufferTexture(canvas.width,canvas.height);
+      picture.value.minFilter=picture.value.magFilter=T.LinearFilter;
+    }
+    renderer.copyFramebufferToTexture(new T.Vector2(),picture.value);
+    veil.left=veil.length=length;
+  }
+  // The light of the hour glides to the next one. Whatever show() sets for the light belongs in this list.
+  const lights=[uniforms.sunDir,uniforms.skySun,uniforms.cloudBias,{value:localTint}];
+  let easing=null, lastShow=-Infinity;
+  function glideLight(from,length) {
+    const to=lights.map(x=>copied(x.value));
+    lights.forEach((x,i)=>assign(x,from[i]));
+    easing={list:lights,from,to,length,time:0};
+  }
+  function relight(last) {
+    groundDirty=true;
+    if (last || uniforms.clock.value-mirroredTime>.12) mirroredTime=-Infinity;
+  }
   function steer() {
-    framingSet=null;
+    slides.length=0;
+    if (waiting) {
+      // A hand on the camera ends the flight. Enter the beach that was chosen, from where the camera is.
+      const {h,spot}=waiting;
+      waiting=null;
+      manual=true;
+      show(h,spot);
+      manual=false;
+    }
     view.home=false;
-    if (flight) { target=view.r; flight=null; follow(); }
+    if (flight) { target=view.r; flight=null; rate=still; follow(); }
     fitted=false;
   }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let frame = 0, previous = 0, dirty = true, blending = false, preview=false;
+  let frame = 0, previous = 0, dirty = true, blending = false, preview=false, handover = 0;
   // Begin at 50 to 90 frames a second, whatever whole number of screen
   // refreshes that takes, and grow toward native resolution. A machine
   // that falls behind gives up pixels first, then every other frame, then
   // mesh density, and on phones the multisampled finish.
   const most=volume ? 6200000 : 2600000, least=560000;
-  let pixelBudget=volume ? 2800000 : 1600000, beat=10.5, slowFrames=0, fastFrames=0, shift, framing=false;
+  let pixelBudget=volume ? 2800000 : 1600000, beat=10.5, slowFrames=0, fastFrames=0;
   function tuneResolution(dt) {
     // Exclude the short two-pass handoff from the single-scene budget.
     // Camera gestures also draw continuously. Visibility changes reset previous.
-    if (!moving || overview.detail.value<1 || !previous || dt>500) return;
+    if (!moving || flight || overview.detail.value<1 || !previous || dt>500) return;
     const late=beat<20 ? 26 : 54, good=beat<20 ? 21.5 : 42;
     slowFrames=dt>late ? slowFrames+1 : Math.max(0,slowFrames-1);
     // A single late tick should delay recovery without restarting it.
@@ -7058,14 +7403,22 @@ function oceanScene(T, canvas) {
   }
   // Use one beach tile for both the regional approach and the full survey.
   let photo, texture=null, wanted, pending, retry;
-  const loader=new T.TextureLoader();
+  function develop(marker,map) {
+    if (texture!==map) texture?.dispose();
+    texture=map;
+    texture.anisotropy=2;
+    photo=wanted=marker;
+    pending=null;
+  }
   function updateImagery() {
     let focus=beach;
     if (regional) {
-      const hit=view.r<3100 && closest();
+      const hit=!flight && view.r<3100 && closest();
       focus=hit && hit.metres<800 ? hit.nearest : null;
       // Avoid cycling between nearby markers inside one clear footprint.
       if (focus && wanted && Math.hypot(view.x-wanted.x,view.z-wanted.z)<400) focus=wanted;
+      // Zooming in by hand: build the beach before the camera enters it.
+      if (focus && open && S.overview) prepare(focus.spot);
     }
     if (wanted!==focus || (!regional && retry)) {
       wanted=focus;
@@ -7073,16 +7426,10 @@ function oceanScene(T, canvas) {
       pending=null;
       if (focus && focus!==photo) {
         const approach=regional;
-        const request=pending=loader.load('land/'+focus.spot.id+'.webp',map=>{
-          if (pending!==map) { map.dispose(); return; }
-          pending=null;
-          texture?.dispose();
-          texture=map;
-          texture.anisotropy=2;
-          photo=focus;
-          mirroredTime=-Infinity;
-          invalidate();
-        },undefined,()=>{
+        const request=pending=load('land/'+focus.spot.id+'.webp',map=>{
+          if (pending!==request) { map.dispose(); return; }
+          arrive(()=>develop(focus,map),map);
+        },()=>{
           // One retry on entering the beach if its approach failed.
           if (pending===request) { pending=null; retry=approach; invalidate(); }
         });
@@ -7093,19 +7440,55 @@ function oceanScene(T, canvas) {
       local.ortho.value=photo===beach ? texture : null;
       local.mapped.value=photo===beach ? 1 : 0;
     }
-    overview.update(view,photo,texture);
+    // From the middle of a flight on, the map prepares the place where it will land.
+    const ahead=flight && flight.time>.4*flight.length && goal.home ? waiting ? overview.locations.find(m=>m.spot===waiting.spot) : beach : null;
+    overview.update(view,photo,texture,ahead);
+  }
+  // The first picture is seen when it is complete: land, photo, water and riders in place,
+  // every program linked and drawn once. After six seconds it opens with what is there.
+  const born=performance.now();
+  let open=false, compiled=null, opens=0;
+  function ready(ms) {
+    if (S.overview ? regional===false : !coast) return false;
+    if (!compiled) {
+      compiled={done:false};
+      updateImagery();
+      // A visit that only looks at the map does not wait for the water.
+      const all=[coast ? scene : overview.region,sky,veil.mesh,...film ? film.passes : []];
+      linked(all,()=>{ compiled.done=true; });
+    }
+    return compiled.done && !linking && (!awaiting.size || ms-born>6000);
+  }
+  function reveal() {
+    // Wait until the graphics card has finished this picture.
+    const gl=renderer.getContext(), fence=gl.fenceSync?.(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+    gl.flush();
+    compiled.done=false;
+    const since=Date.now();
+    (function look() {
+      if (fence && Date.now()-since<3000 && gl.getSyncParameter(fence,gl.SYNC_STATUS)!==gl.SIGNALED) return setTimeout(look,16);
+      if (fence) gl.deleteSync(fence);
+      open=compiled.done=true;
+      previous=0;
+      // The first wave breaks when the picture has faded in.
+      uniforms.clock.value=opens-(moving ? .5 : 0);
+      opened();
+      invalidate();
+    })();
   }
   function render(ms) {
     frame = 0;
     if (canvas.style.visibility === 'hidden' || !visible || document.hidden || !canvas.clientWidth) return;
     // Only the survey water changes at rest. Keep gestures responsive
     // without laying out the same 26 DOM markers for each ripple.
+    if (!open && !ready(ms)) { if (compiled && !compiled.done) return; frame=requestAnimationFrame(render); return; }
     const idle=preview && !dirty && !flight && !blending && view.r===target;
-    if (dirty || ms-previous >= (idle ? 64 : beat)) {
+    // Over the map every picture the screen can show, also on a slow machine.
+    if (dirty || ms-previous >= (idle ? 64 : flight ? 10.5 : beat)) {
       if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += Math.min(.12,(ms-previous)/1000);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       tuneResolution(ms-previous);
-      animate(ms,dt);
+      animate(dt);
       previous = ms;
       dirty = false;
       const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -7113,15 +7496,16 @@ function oceanScene(T, canvas) {
       updateImagery();
       const focus=overview.project(view);
       // Blend for a short time, never indefinitely at a fixed zoom.
-      const local=beach && (!regional || (overview.detail.value>0 && view.r<target));
+      const local=beach && (!regional || (overview.detail.value>0 && (waiting || view.r<target)));
       const distance=beach ? Math.hypot(view.x-beach.x,view.z-beach.z) : Infinity;
-      const wantsDetail=local && view.r<=1450 && distance<=740;
-      const step=reduce.matches ? 1 : dt/.22;
-      const near=clamp(overview.detail.value+(wantsDetail ? step : -step),0,
-        1-Math.max(smoothstep(view.r,1450,1900),smoothstep(distance,740,1020)));
-      framing=false;
+      const wantsDetail=local && !linking && view.r<=1450 && distance<=740;
+      const step=reduce.matches ? 1 : dt/.3;
+      handover=clamp(handover+(wantsDetail ? step : -step),0,1);
+      const near=Math.min(smoothstep(handover,0,1),1-Math.max(smoothstep(view.r,1450,1900),smoothstep(distance,740,1020)));
+      if (!near) handover=0;
+      else while (chores.length) complete(chores.shift());
       blending=overview.blendUplands(ms,reduce.matches) || near!==(wantsDetail ? 1 : 0);
-      const budget=moving && near>0 ? pixelBudget : most;
+      const budget=moving && (near>0 || flight) ? pixelBudget : most;
       const scale = Math.min(devicePixelRatio,2.1,Math.sqrt(budget/(w*h)));
       if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
         renderer.setSize(w*scale,h*scale,false);
@@ -7142,10 +7526,7 @@ function oceanScene(T, canvas) {
       camera.fov=lens(view.r);
       // On the page words cover the top and the glass card the bottom. A lens shift
       // puts the horizon right below the words without tilting the picture (frameShot).
-      const aim=(flight?.to??view).shift ?? .5;
-      shift=reduce.matches || shift==null ? aim : lerp(shift,aim,1-Math.exp(-dt*5));
-      if (Math.abs(aim-shift)<.0005) shift=aim; else framing=true;
-      camera.setViewOffset(w,h,0,(.5-shift)*h,w,h);
+      camera.setViewOffset(w,h,0,(.5-(view.shift??.5))*h,w,h);
       camera.updateProjectionMatrix();
       // Frame an isolated spire at half-height, with full eye clearance.
       overview.showLandmarks(near<1 && view.r<14000);
@@ -7203,6 +7584,7 @@ function oceanScene(T, canvas) {
       reflectCoast(focus,floor,near);
       // From above, a 20 cm limb at this distance spans at most 2.5 px.
       if (near>0) simplified(camera.position.y>10+.04*canvas.height*camera.projectionMatrix.elements[5]);
+      paint=()=>{
       // Crossfade the two scales without interleaving their depth buffers.
       film?.begin();
       if (near>0 && near<1) {
@@ -7218,8 +7600,18 @@ function oceanScene(T, canvas) {
         overview.opacityScale.value=1;
       } else renderer.render(scene,camera);
       film?.end(near*(1-overhead),uniforms.sceneTint.value[7].y);
+      if (veil.left>0) {
+        veil.mesh.material.uniforms.strength.value=smoothstep(veil.left/veil.length,0,1);
+        renderer.autoClear=false;
+        renderer.render(veil.mesh,veil.eye);
+        renderer.autoClear=true;
+      }
+      };
+      paint();
+      if (!open && (!awaiting.size || ms-born>6000)) { reveal(); return; }
+      if (coming || chores.length) work(4);
     }
-    if (!frame && ((moving && (waterGroup.visible || preview)) || blending || framing || flight || view.r!==target)) frame=requestAnimationFrame(render);
+    if (!frame && ((moving && (waterGroup.visible || preview)) || blending || flight || easing || veil.left>0 || slides.length || view.r!==target || !open)) frame=requestAnimationFrame(render);
   }
   function invalidate() {
     dirty = true;
@@ -7249,11 +7641,16 @@ function oceanScene(T, canvas) {
     const fit=regional ? aerial() : null;
     maxRange=(fit?.r??wide())*1.18;
     if (fitted && fit) {
-      if(flight) flight.to=fit;
+      if(flight) travel(fit);
       else view=fit;
       target=fit.r;
     }
     invalidate();
+    // Before this frame reaches the screen: a stretched picture is never seen.
+    if (open && Math.abs(canvas.width/Math.max(1,canvas.height)-canvas.clientWidth/Math.max(1,canvas.clientHeight))>.01) {
+      cancelAnimationFrame(frame);
+      render(performance.now());
+    }
   });
   for(const el of [canvas,$('sceneTop').firstElementChild,$('readout')]) resize.observe(el);
   new IntersectionObserver(([entry]) => {
@@ -7369,12 +7766,9 @@ function oceanScene(T, canvas) {
   playLabel();
   $('nextSet').onclick = () => {
     const {clock,omega,interval}=uniforms;
+    // The water of the next set fades in over this one.
+    if (!regional) hold(400);
     clock.value=nextSetTime(clock.value,2*Math.PI/omega.value,interval.value,uniforms.setPlan.value);
-    // Only reframe the default view. A gesture keeps its own camera.
-    if (!regional && (flight?.to??view).home) {
-      travel(homePose(1));
-      if (!reduce.matches) framingSet=clock.value+setApproach+2;
-    }
     moving=true;
     previous=0;
     playLabel();
@@ -7399,21 +7793,23 @@ function oceanScene(T, canvas) {
     const delta = {ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];
     if (delta) { e.preventDefault(); orbit(...delta); }
   };
-  function home() { travel(homePose(0)); }
-  // Ease back toward the riding line as the chosen set arrives.
+  function home() { travel(homePose()); }
   // One camera for a beach and a day: the same at every hour, so that the slider moves the water and never the view.
-  let shot=null;
-  const shotKey=()=>[beach.spot.id,S.day,S.mode,...Object.values(S.stage ?? {}).flatMap(v=>v && typeof v==='object' ? Object.values(v) : v)].join();
-  function homePose() {
-    const key=shotKey();
-    if (shot?.key!==key) {
+  // A flight asks for it before the beach is there: `lateral` and `offset` say where its break will be.
+  const shots=new Map();
+  const shotKey=(place=beach)=>[place.spot.id,S.day,S.mode,...Object.values(S.stage ?? {}).flatMap(v=>v && typeof v==='object' ? Object.values(v) : v)].join();
+  function homePose(place=beach,lateral=-coast.position.x,offset=coast.position.z) {
+    const key=shotKey(place), bearing=place.spot.facing*Math.PI/180;
+    let shot=shots.get(key);
+    if (!shot) {
       const box=S.stage ?? {w:canvas.clientWidth,h:canvas.clientHeight,left:16,right:canvas.clientWidth-16,roof:0,bottom:.8*canvas.clientHeight};
-      const look=lookAt(beach.spot.id,box.w>box.h), focal=box.h/2/Math.tan(closeFov(box.w/box.h)*Math.PI/360);
-      const found=findShot(beach.spot,look,box,focal,S.mode==='still');
-      shot={key,look:found.look,...found.shot};
+      const look=lookAt(place.spot.id,box.w>box.h), focal=box.h/2/Math.tan(closeFov(box.w/box.h)*Math.PI/360);
+      const found=findShot(place.spot,look,box,focal,S.mode==='still');
+      if (shots.size>30) shots.clear();
+      shots.set(key,shot={look:found.look,...found.shot});
     }
-    const x=shot.x-coast.position.x, z=shot.z+29-coast.position.z, c=Math.cos(bearing), s=Math.sin(bearing);
-    return {x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:Math.hypot(shot.axis,shot.height),yaw:shot.look.turn-bearing,
+    const x=shot.x+lateral, z=shot.z+29-offset, c=Math.cos(bearing), s=Math.sin(bearing);
+    return {x:place.x+c*x-s*z,z:place.z+s*x+c*z,r:Math.hypot(shot.axis,shot.height),yaw:shot.look.turn-bearing,
             pitch:Math.atan2(shot.height,shot.axis),shift:S.mode==='still' ? shot.shift : .5,key,home:true};
   }
   function resetCamera() {
@@ -7436,8 +7832,16 @@ function oceanScene(T, canvas) {
       tap = null;
     } else tap=e;
   });
-  function show(h, spot, pan) {
-    const changed=regional!==S.overview;
+  function show(h, spot, flying) {
+    const changed=regional!==S.overview, other=!S.overview && beach?.spot!==spot;
+    // Another hour of the same place: the light glides, the water dissolves into the new one.
+    // While a finger runs along the day every step follows at once.
+    const seen=open && !flying && !regional && !S.overview && !!coast && staged===S.mode;
+    const length=seen ? other || reduce.matches ? 250 : performance.now()-lastShow<400 ? 220 : 800 : 0;
+    if (seen && !flight) hold(length);
+    lastShow=performance.now();
+    const before=length && !other ? lights.map(x=>copied(x.value)) : null;
+    easing=null;
     regional=S.overview;
     // The region keeps the last beach's coordinate frame even when
     // the selected forecast changes. Refresh the sky in that frame.
@@ -7452,12 +7856,13 @@ function oceanScene(T, canvas) {
     const diffuse=diffuseSky(code);
     uniforms.cloudBias.value=diffuse ? .29 : code===0 ? -1 : code===1 ? -.1 : 0;
     uniforms.skySun.value=uniforms.directSun.value=directLight(T,altitude,diffuse);
-    localTint=hourLight(T,altitude,D.hours[S.hour]<13,code>=45 ? .3 : diffuse ? .85 : 1);
+    assign({value:localTint},hourLight(T,altitude,D.hours[S.hour]<13,code>=45 ? .3 : diffuse ? .85 : 1));
     localTint[7].set(Math.sin(sun),localTint[7].y,-Math.cos(sun));
     // The model gives meteorological direction from and wind speed in km/h.
     const from=(h[3]??0)*Math.PI/180-sceneBearing;
     const metres=h[3]==null ? 0 : (h[1]??0)/3.6;
     uniforms.windVelocity.value.set(-Math.sin(from)*metres,Math.cos(from)*metres);
+    if (before && !regional) glideLight(before,length);
     if (regional) {
       if (changed && !manual) resetCamera();
       invalidate();
@@ -7467,13 +7872,21 @@ function oceanScene(T, canvas) {
     mirroredTime=-Infinity; // A paused hour or level change also moves the riders.
     const fresh=beach?.spot!==spot, first=!coast;
     if (fresh) {
-        if (coast) {
+      const next=coming?.spot===spot ? coming : {spot,job:build(spot)};
+      coming=null;
+      if (!next.land) { Object.assign(next,complete(next.job)); link(next.land); }
+      if (coast) {
         reflected.remove(coast);
         coast.traverse(o=>{o.geometry.dispose();o.material.dispose()});
+        uniforms.rockBed.value.dispose();
       }
       beach=overview.locations.find(m=>m.spot===spot);
       bearing=spot.facing*Math.PI/180;
-      coast=headlands(T,spot,grain,uniforms.reef.value,uniforms,volume);
+      coast=next.land;
+      uniforms.rockBed.value=next.rockBed;
+      uniforms.reef.value.copy(next.reef);
+      if (next.photo) develop(beach,next.photo);
+      else if (next.photo===undefined && flying) wanted=beach;
       // Use the final seabed after removing the coarse summit under Tonel.
       const bed=coast.geometry.attributes.position;
       for (let i=0;i<survey.n*survey.n;i++) {
@@ -7482,12 +7895,9 @@ function oceanScene(T, canvas) {
       }
       for (const i of survey.unrocked[spot.id]) bottom.image.data[2*i+1]=255;
       bottom.needsUpdate=true;
-      village(T,spot,coast,uniforms,()=>{mirroredTime=-Infinity;invalidate()});
       reflected.add(coast);
-      // Link the beach programs together while flying in. No extra
-      // draws, and no compilation for overview-only visits.
-      if (first) renderer.compile(waterGroup,camera,scene);
     }
+    const last=first || fresh ? null : {period:2*Math.PI/uniforms.omega.value,interval:uniforms.interval.value,plan:uniforms.setPlan.value};
     const period = h[5] || 8;
     uniforms.tide.value = day().sea[S.hour];
     coast.material.uniforms.recentHigh.value=day().recentHigh[S.hour];
@@ -7506,11 +7916,10 @@ function oceanScene(T, canvas) {
     uniforms.incidence.value.set(Math.sin(theta)+normal*tangent,normal,.2+.8*clamp(spread/15,0,1));
     const offset = crossing?.offset ?? offshoreDistance(section,uniforms.tide.value,h[0]);
     if (!fresh && !changed) {
+      // The camera keeps its place in front of the break, which moves with the tide.
       const delta=offset-coast.position.z;
-      const focus=flight ? flight.to : view;
-      focus.x+=Math.sin(bearing)*delta;
-      focus.z-=Math.cos(bearing)*delta;
-      if (flight?.from && !flight.leg) { flight.from.x+=Math.sin(bearing)*delta; flight.from.z-=Math.cos(bearing)*delta; }
+      // At rest the wave stays where it is in the picture, and the land dissolves into its new distance.
+      if (!flight) nudge({x:Math.sin(bearing)*delta,z:-Math.cos(bearing)*delta});
     }
     uniforms.lateral.value=lateral;
     uniforms.reef.value.x-=lateral+coast.position.x;
@@ -7523,26 +7932,29 @@ function oceanScene(T, canvas) {
     if ((fresh || changed) && !manual) {
       // Start a chosen break on its example set. Keep free flight continuous.
       uniforms.clock.value=0;
-      home();
+      if (flying && fresh && flight) {
+        // The hour may have changed on the way. Move the landing place, not the camera.
+        aim(homePose());
+      } else home();
     }
-    // Other words on the page, another size of the window, another day or fullscreen: the same view, framed anew.
-    const now=flight?.to ?? view;
-    if (!fresh && !changed && now.home && now.key!==shotKey()) {
-      if (flight?.leg) Object.assign(flight.to,homePose());
-      else home();
+    // Another day is framed anew. Under the dissolve the new view is simply there.
+    if (!fresh && !changed && heading().home) {
+      if (flight) aim(homePose());
+      else if (outdated() && length) rest(homePose());
+      else if (outdated()) aim(homePose());
     }
     setTrains(uniforms,section,offset,width,arc,h,period,uniforms.tide.value,smoothstep);
-    if (S.mode==='still' && (fresh || changed)) {
-      // Come down to the wave, or open on it when there is nothing to fly from.
-      if (pan && flight) flight.leg={time:0,length:climb,push:0,rate:0,pan,down:true};
-      else if (!changed || first) { view=homePose(0); flight=null; overview.detail.value=1; }
-    }
+    // The wave in front of the camera stays the same wave.
+    if (last && !changed) uniforms.clock.value=sameWave(uniforms.clock.value,last,{period,interval:uniforms.interval.value,plan:uniforms.setPlan.value});
+    // Open on the wave when there is nothing to fly from.
+    if ((S.mode==='still' || !open) && (fresh || changed) && !flying && !manual) { rest(homePose()); handover=1; overview.detail.value=1; }
     if (S.mode==='still' && (fresh || changed || flight?.landing!=null)) {
       // Paused, the picture keeps the breaking wave itself.
       const landing=h[0] ? breakTime(0,period,uniforms.interval.value,uniforms.setPlan.value)-(moving ? peelTime : 0) : 0;
       uniforms.clock.value=landing;
       if (flight) flight.landing=landing;
     }
+    opens=uniforms.clock.value;
     const k=uniforms.k.value, kh=k*Math.max(.2,h[0]/.78);
     uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
     lineup=placeLineup(section,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value,D.hours[S.hour],S.mode==='still');
@@ -7555,16 +7967,56 @@ function oceanScene(T, canvas) {
     }
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? day().breaker?.[spot.id]?.[S.hour]?.[1] ?? 0;
-    fillProfiles(section,offset,width,arc,uniforms.tide.value,h[0],uniforms.closing.value,profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data,k);
-    edgeProfile.needsUpdate=true;
-    profileHeight.needsUpdate=profileRoller.needsUpdate=true;
+    const profiles=traceProfiles(section,offset,width,arc,uniforms.tide.value,h[0],uniforms.closing.value,profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data,k);
+    function* finishing() {
+      yield* profiles;
+      edgeProfile.needsUpdate=true;
+      profileHeight.needsUpdate=profileRoller.needsUpdate=true;
+      if (!flying) return;
+      // Above the map: hand everything to the graphics card before it is needed.
+      for (const map of [bottom,uniforms.rockBed.value,edgeProfile,profileHeight,profileRoller,...texture ? [texture] : []]) { yield; renderer.initTexture(map); }
+      yield;
+      castGround();
+      yield;
+      ashore.plan(coast,photo===beach ? texture : null);
+      yield;
+      paddle(lineup);
+      // Draw the land once where nobody sees it: the next picture starts by clearing this one.
+      yield;
+      const culled=[];
+      coast.traverse(o=>{ culled.push([o,o.frustumCulled]); o.frustumCulled=false; });
+      if (!linking) {
+        if (film) film.begin(); else renderer.setRenderTarget(targetView);
+        renderer.render(coast,camera);
+        renderer.setRenderTarget(null);
+        mirroredTime=-Infinity;
+      }
+      for (const [o,was] of culled) o.frustumCulled=was;
+    }
+    chores.length=0;
+    if (flying) chores.push(finishing());
+    else complete(finishing());
     invalidate();
   }
-  return (h, spot) => {
-    // Fly only from a beach that is in the picture. Another hour of the same beach stays there.
-    const flying=S.mode==='still' && visible && beach && !S.overview && !reduce.matches;
-    if (flying && (waiting || (!regional && beach.spot!==spot))) return depart(h,spot);
+  let asked, row, staged;
+  const scenery=(h, spot) => {
+    // Fly to another beach when the camera sees one or the map. Another hour of the same beach stays there.
+    const flying=open && visible && !S.overview && !manual && !reduce.matches && (S.mode==='still' ? !!beach : regional);
+    if (flying && beach?.spot!==spot) return depart(h,spot);
+    const back=flying && !!waiting;                    // on the way to another beach, and back again
     waiting=null;
-    show(h,spot);
+    // The page asks more often than something changes.
+    const key=[spot.id,S.day,S.hour,S.mode,S.overview,regional].join();
+    if (key===asked && h===row && !back) {
+      if (!regional && !S.overview && heading().home && outdated()) aim(homePose());
+      return invalidate();
+    }
+    show(h,spot,back);
+    asked=[spot.id,S.day,S.hour,S.mode,S.overview,regional].join();
+    staged=S.mode;
+    row=h;
   };
+  // The page puts off its own slow work while the camera is on its way.
+  scenery.flying=()=>!!flight && visible && !document.hidden;
+  return scenery;
 }

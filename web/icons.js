@@ -55,6 +55,9 @@ const icon = (() => {
     "arrow-right": "M3.5 12h17M14 5.5l6.5 6.5-6.5 6.5",
     "arrow-up": "M12 20.5v-17M5.5 10L12 3.5l6.5 6.5",
     external: "M14 3.5h6.5V10M20.5 3.5L11 13|M18 14v4a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V8.5A2.5 2.5 0 0 1 6 6h4",
+    user: "o 12 8 3.75|M5 20c.4-3.9 2.9-5.75 7-5.75s6.6 1.85 7 5.75",
+    "user-plus": "o 9 8 3.75|M2.75 20c.4-3.7 2.7-5.5 6.25-5.5s5.85 1.8 6.25 5.5|M18.75 8.25v6.5M15.5 11.5h6.5",
+    plus: "M4.5 12h15M12 4.5v15",
     users: "o 9 8 3.75|M2.75 20c.4-3.7 2.7-5.5 6.25-5.5s5.85 1.8 6.25 5.5|M15.5 4.4a3.75 3.75 0 0 1 0 7.2M18 14.9c1.9.8 3 2.5 3.25 5.1",
     edit: "M3.75 20.25l1-4.75L16 4.25a2 2 0 0 1 2.85 0l.9.9a2 2 0 0 1 0 2.85L8.5 19.25z|M13.5 6.75l3.75 3.75",
     calendar: "# 3.5 5 17 15.5 2.75|M3.5 10h17M8 3v4M16 3v4",
@@ -83,29 +86,15 @@ const icon = (() => {
     return (m === "~" || m === "^" ? `<path d="${q}" fill="currentColor" fill-opacity=".1" stroke="none"/>` : "") + (m === "^" ? "" :
       `<path d="${q}" vector-effect="non-scaling-stroke"${m === "-" ? ' opacity=".6"' : ""}/>`); };
   const lines = (...d) => d.map(line).join("");
-  const limbs = (d, w = 4.5) => `<path d="${d}" stroke-width="${w}"/>`;                    // people: this line grows with the drawing
   const fin = (x, y, len, lean = 0) => { const s = k => `M${36 + k * x} ${y}l${k * lean} ${-len}`; return x ? s(1) + s(-1) : s(1); };
   const board = (k, ...more) => ["0 0 72 286", lines("~" + BOARD[k], ...more)];
 
-  // Two feet on a board that points to the right, seen from above. Regular: left foot in front, toes to the right of the way you go.
+  // Two feet on a board that points up like the other boards, seen from above. Regular: left foot in front, toes to the right of the way you go.
   const SOLE = "M-5.2-5.4C-5.3-8.6-2.8-9.4.2-8.8 3.6-8 6-5.8 5.9-2 5.8 2 4.8 5 4.7 8.6 4.6 12 3 13.8.5 13.8-2.3 13.8-3.9 11.9-3.7 8.9-3.5 5.6-2.4 3.7-3 .7-3.4-1.6-5.1-3-5.2-5.4z";
   const TOES = [[-3.4, -12, 2.3], [.7, -12.1, 1.6], [3.7, -10.9, 1.5], [6, -9, 1.35], [7.6, -6.6, 1.2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("");
   const foot = (x, y, turn, left) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${left ? -1.25 : 1.25} 1.25)" fill="currentColor" stroke="none"><path d="${SOLE}"/>${TOES}</g>`;
-  const LET = {L: "v15h8", R: "v15m0-15h5a4.1 4.1 0 0 1 0 8.2h-5m4.5 0l5 6.8"};
-  const stance = goofy => ["0 0 200 60", `<g transform="matrix(0 1 -1 0 288.5 -6)">${lines("~" + BOARD.shortboard)}</g>` +
-    foot(48, 30, goofy ? 6 : 174, goofy) + foot(138, 30, goofy ? 35 : 145, !goofy) + limbs(`M71 22.5${LET[goofy ? "L" : "R"]}M108 22.5${LET[goofy ? "R" : "L"]}`, 3)];
-
-  // How many rows of white water you get past before your arms are empty
-  const ROW = x => `M${x + 27} 50c-.8-17-5-31-14-31-6.5 0-10.5 5-10.5 13 3-3.5 6.2-4.2 8.7-2.6 4.8 3.2 3.8 15-7.2 20.6z`;
-  const paddle = n => ["0 0 200 72", lines("M4 50h44c5 0 8.5-1.5 11-5.5") + limbs("M6 43.5L22 41.5 36 35", 5.4) + limbs("M36 35.5L47 47", 3.6) + `<ellipse cx="42.5" cy="29.5" rx="4.6" ry="4" fill="currentColor" stroke="none"/>` +
-    [0, 1, 2].map(i => i < n ? line("~" + ROW(68 + i * 42)) : `<g opacity=".3">${line(ROW(68 + i * 42))}</g>`).join("") +
-    lines(`M62 56${"q21 20 42 0".repeat(n)}m-8.5 1l8.5-1 .5 8.5`)];
-
-  // Waves at one scale, 1 unit = 2.7 cm: always the same surfer (1.75 m tall, low in the knees), only the wave grows: about 0.6, 1.1, 1.8 and 3 m
-  const rider = long => `<g transform="translate(150 117)"><path d="M${-long / 2}-2.5C${-long / 4} 1.6 ${long / 4} 1.6 ${long / 2}-5.5 ${long / 4}-1.5 ${-long / 4}-1.6 ${-long / 2}-2.5z" fill="currentColor"/>` +
-    limbs("M-15-4Q-14.8-13-12.4-15.8L-4-22.5", 5.4) + limbs("M15.5-4L11-14.8Q9.8-17.6 7-18.8L-3-23.5", 5.6) + limbs("M-3.8-24.5Q-2-33 3-37.5", 9) + limbs("M3.5-39L6-43", 4.4) +
-    limbs("M4-38.5Q9.5-34 14.5-34L25-36", 3.4) + limbs("M1-38.5Q-6-36.4-10.4-37L-18.5-43", 3.4) + `<ellipse cx="7.6" cy="-46.6" rx="4" ry="4.7" transform="rotate(18 7.6 -46.6)" fill="currentColor" stroke="none"/></g>`;
-  const level = (wave, long, ...more) => ["0 0 200 156", lines("^" + wave + "V160H-6z", wave, ...more) + rider(long)];
+  const stance = goofy => ["0 0 60 200", `<g transform="matrix(0 -1 1 0 0 200)"><g transform="matrix(0 1 -1 0 288.5 -6)">${lines("~" + BOARD.shortboard)}</g>` +
+    foot(48, 30, goofy ? 6 : 174, goofy) + foot(138, 30, goofy ? 35 : 145, !goofy) + "</g>"];
 
   const A = {
     "board-foam": board("foam", "-M36 45V271", fin(18.5, 247, 11, 1), fin(0, 267, 11)),
@@ -114,11 +103,6 @@ const icon = (() => {
     "board-fish": board("fish", "-M36 108V267", fin(14.5, 264, 22, 1.5)),
     "board-shortboard": board("shortboard", "-M36 98V280", fin(13, 249, 11, 1.2), fin(0, 269, 11)),
     "stance-regular": stance(false), "stance-goofy": stance(true),
-    "paddle-building": paddle(1), "paddle-normal": paddle(2), "paddle-strong": paddle(3),
-    "level-beginner": level("M-6 106C-3 97 15 94 21 99 24 90 38 89 42 96 47 89 59 91 61 99 67 95 75 98 76 105 83 103 90 107 91 113 95 113 98 115 99 118H206", 88, "-M14 110c3-3.5 8-3.5 11 0", "-M36 106c3-3.5 8-3.5 11 0", "-M60 111c3-3 7-3 10 0"),
-    "level-intermediate": level("M-6 118H0C40 118 60 105 78 89 86 81 94 76.5 102 76.5c4 0 5 2.5 4.5 6C104 101 113 118 141 118h65", 78, "-M40 118C62 116 78 106 92 92"),
-    "level-advanced": level("M-6 118H0C44 118 63 97 79 73 87 61 95 52.5 103 52.5c4 0 5 3 4.5 7C105 85 115 118 145 118h61", 68, "-M44 118C66 114 80 98 94 74", "-M74 118C86 113 93 104 97 92"),
-    "level-expert": level("M-6 118H0C52 114 62 8 124 8c36 0 56 26 58 64-13-29-30-43-48-41-35 4-30 87 28 87h44", 68, "-M34 118C76 108 78 24 120 20", "-M66 118C92 104 88 44 116 32"),
   };
 
   const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");

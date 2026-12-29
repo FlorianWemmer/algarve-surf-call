@@ -4,10 +4,27 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 
 ## Four steps
 
-1. **How do you surf?** Four levels, each with its wave drawn against the same surfer. Stance, fitness and board are optional. The profile stays in this browser (`surf-profile`), the level in the header changes it.
-2. **Where and when.** The live wave of the best beach from edge to edge. In the sky: "Best today", the beach, score and hours. On one glass card: the days, then waves, wind and crowd. Below it the other beaches as a list, on a computer as a table with the hours. **Map** opens the coast in full.
-3. **The beach.** The same top with the wave of this beach at the chosen hour, a line to drag through the day, **Next set** and fullscreen. Then one card: the facts of the hour first, the whole day (Hourly) below it. The map of the beach, the webcam.
-4. **Before you surf.** What can hurt here today, then wetsuit and car park. Everything else is folded.
+1. **How do you surf?** Four levels as large as the screen: pictures from our own 3D view, one camera and one surfer, only the wave grows. The first tap brings the answer, the second opens it. A shared link says which beach the question is for. Later the waves are small, with stance, fitness and board open below them. Everything stays in this browser: `surf-profile` (you), `surf-group` (all, you first).
+2. **Where and when.** The live wave of the best beach from edge to edge. In the sky: "Best today", the beach, score and hours. Below it the other beaches as a list, on a computer as a table with the hours. **Map** opens the coast in full.
+3. **The beach.** The same top with the wave of this beach at the chosen hour, a line to drag through the day, **Next set** and fullscreen. Below it four cards, see "The beach below the picture".
+4. **Before you surf.** What can hurt here today, then wetsuit and car park. Three doors hold the rest: all numbers, beach guide, surf reports.
+
+## Surfing with friends (Florian, 29 Dec 2026)
+
+- **Added in the setup, up to eight:** circles above the levels, one card at a time. The level is required, the name optional, the rest is what is usual for the level. Whoever has no level is gone when the page is left; whoever is removed comes back with Undo.
+- **One plan for all,** worked out by `R.together()` and shown by `plan()` in `web/app.js`: one beach for all, or beaches close to each other in the same hours, or nothing in common. In the last case the page says so and names each one's own beach.
+- **A beach page is always seen through one person's eyes.** A switch under the name changes whose. Sizes, words, map and warnings follow.
+- **Nobody is sent anywhere that is not for them:** the plan keeps every rule of the single profile, wind out to sea for beginners included.
+
+## The beach below the picture
+
+- **One grid.** On a computer four columns; every heading, number and sentence starts on one of these four lines. Cards end level, 16 apart, round 16, without borders. On a phone one column.
+- **Four big answers,** in the order a surfer asks: waves, wind, tide, current (beginners: waves, where to stand, current, wind). Each has one line with a green stretch, good for this person here, and a dot for this hour. The dot never says the opposite of the words (`engine/facts_check.js`).
+- **Then the small facts,** label and value. Notes only with "Explain".
+- **Hour by hour, webcam, map, before you surf.** Today the webcam comes before the map: in the morning people want to see it with their own eyes. For beginners the map comes first.
+- **A colour has one meaning everywhere:** green good, yellow fair, grey over or not worth it, amber think twice (at most one of the four), red-brown danger. An hour with danger is red-brown in every strip, table and chart, however good its waves are.
+- **The hour it is now is called "Now".** While good hours are running the page says "Until 12:00" and opens at the current hour.
+- **The headline takes the strictest word** and agrees with the facts below it. What turns dangerous right after the recommended hours is said beside the time.
 
 ## The look (Florian, 29 Dec 2026: clean and stunning, never slop)
 
@@ -15,7 +32,7 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 - **Labels are quiet, numbers strong, units small and grey** behind their number (`units()` in `web/app.js`).
 - **Distances are 8, 16, 24, 32, 48, 64;** 4 only between a label and its value. Touch targets 44 or more. One left edge.
 - **The picture is free.** Words stand in the sky, details on the glass card at the bottom, nothing on the wave. The canvas is taller than its frame (`--frame`), so that the horizon lies lower and the wave is bigger. `#hero::before` deepens the sky like a camera filter: white words keep a contrast of 4.5 or more on any cloud.
-- **Glass only on the moving picture** and on bars that stick. Everything below is solid, most of it without a box.
+- **Glass only on the moving picture** and on bars that stick. Everything below is solid.
 - **The light follows the sun, clear and never foggy.** `daylight()` takes the height of the sun at the chosen hour: by day deep blue and clear water; a morning fresh blue and peach, an evening night blue, rose and amber. The colours lie on the picture (`#wave::before`), then the light (`#wave::after`), in fullscreen the same two (`#hue`, `#light`). The 3D view tells the page where the horizon is and where the sun stands (`castLight()`), so it never rises out of the Atlantic. The page behind the cards takes only a trace. Words, cards and scores never change colour.
 - **The glow under the picture** comes from the picture itself (`castLight()`), so a grey day glows grey.
 - **Only the wave moves.** No decoration, no icon on every line, no box in a box, no gradients for show.
@@ -32,16 +49,19 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 - **Every value has a label.** An icon never stands alone, except where the column says what it is.
 - **No emergency hints** (Florian, 29 Dec 2026): no 112, no hospital, no lifeguards, no beach patrol. Surfers are careful by themselves.
 - **The footer is one line:** "Forecast from …", on the forecast and the beaches. It opens the accuracy page, where the sources stand.
-- **The accuracy page is one number and a table:** forecast and seen, only where somebody saw a size.
+- **The accuracy page is one sentence and one line for each beach:** every report is a mark between smaller and bigger than forecast, filled at the beach, a ring from a webcam. The reports open with a tap, the sources stay closed. Back leads to the beach you came from.
 - **Changing the beach is a flight over the map:** up, across, down, as in the overview.
+- **Wind of 25 km/h or more from the land closes a beach for beginners,** on the page, in the list and on the map: it carries them out to sea.
 - **Only real danger stands at the top** (Florian, 29 Dec 2026): official warnings, storms and thunder. Rocks, currents, low tide and sun are plain facts under "Before you surf", without colour. "Look first" on the score stays for a dangerous current, for beginners also for a strong one.
-- **About surfing, not about the drive.** No departure or arrival times, no minutes of driving in the list, no directions button. The car park under "Before you surf" opens the map. What a webcam showed at one moment stands with the reports of that beach, not on the start page.
-- **The hour shows every fact at once**, in three groups in the order a surfer asks: Waves, Conditions, In the water (beginners: In the water before Conditions). No expander. "Explain" adds the notes.
+- **About surfing, not about the drive.** No departure or arrival times, no minutes of driving, no directions button. The recommended hours don't count the drive either: whoever stands on the cliff sees the best hour. The car park under "Before you surf" opens the map. What a webcam showed at one moment stands with the reports of that beach, not on the start page.
+- **The hour shows every fact at once.** No expander for the facts of the hour.
 - **Tide times stand under their place on the curve.** One outside the light hours stands at the edge and gives way when one inside needs the room. No hint when it gets dark: surfers know.
 - **The map explains itself.** No legend sentences, no "seen from the shore", no car park or current in its list: they stand elsewhere on the page.
-- **The header holds two things:** the name on the left, the level on the right. On a beach: back, level, share. On the accuracy page: back. The days belong to what stands above them: all beaches on the start page, this beach on its own page.
+- **The header holds two things:** the name on the left, on the right who is surfing: alone the level, with friends their initials and "3 surfers". On a beach: back, who, share. On the accuracy page: back. The days belong to what stands above them: all beaches on the start page, this beach on its own page.
 - **One fact, one place.** Current and rocks are one entry. The list never repeats what the answer above it names. One button opens all other beaches. No captions that name what the picture shows.
-- **The list is a table where there is room:** one straight line per beach, words without icons. The coloured pieces are the hours of the day.
+- **The list is a table where there is room:** one straight line per beach, words without icons. The thin lines are the hours of the day, the block is the best time and says it. On the start page every day names its beach, on a beach page the same row is about this beach alone.
+- **Below 3.5 nothing is called the best.** The page says "No good beach", names the least bad one and the next better day.
+- **Several people get one plan** (`plan()` in `web/app.js`): one beach for all, else beaches of one area at the same hours, else "No beach for all" with everybody's own. Hours with a dangerous current, for beginners also with wind out to sea, are out for that person (`barred()`). On a beach page a switch under the score says whose page it is. Alone nothing of this shows.
 - **Cards side by side end level.**
 - **Red-orange is danger.** Amber means think twice. A low score is grey: it is not an error.
 - **Left and right:** currents and places are seen from the sand, with the sea at the top of the map. Waves are named as the surfer rides.
@@ -51,4 +71,4 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 
 ## Addresses
 
-`#/` forecast, `#/who` profile, `#/arrifana?d=2026-12-30&h=10` a beach on a day at an hour, `#/log` what was seen and how good the forecast was.
+`#/` forecast, `#/who` profile, `#/arrifana?d=2026-12-30&h=10` a beach on a day at an hour, with friends also `&p=1` through the eyes of the second of them, `#/log` what was seen and how good the forecast was.

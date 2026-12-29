@@ -5,6 +5,7 @@
 // R.score(person, day, spot, clockHour)  null or {score, forecast, personal, reason}
 // R.rank(people, day, now)               every beach for these people, best first: [{spot, ok, score, from, to, until, scores, good, reasons}, ...]
 // now (optional, clock hour as a number, only for today): leaves out sessions with less than an hour left. together() takes it too.
+// bar (optional, both): (person, spot, clockHour) => true where the page knows a danger the scores don't: this person never goes there at that hour.
 // person: {level, stance, board, paddle}, whatever is missing or null changes nothing. day: one of D.days. No page code, no state.
 function recommend(D) {
   "use strict";
@@ -147,11 +148,11 @@ function recommend(D) {
   }
 
   // One area, one window. The weakest score counts most, then the average; under 4 hurts, under the level's minimum never.
-  function together(people, day, now) {
+  function together(people, day, now, bar) {
     const G = P.group, at = light(day), Q = people.map(person);
     const alone = people.map(p => best(p, day)), go = Q.map((_, i) => i).filter(i => alone[i]);
     if (!go.length) return null;
-    const got = go.map(i => Object.fromEntries(ids.map(id => [id, at.map(n => { const x = hour(Q[i], day, id, n); return x ? x[0] : 0; })])));
+    const got = go.map(i => Object.fromEntries(ids.map(id => [id, at.map(n => { const x = hour(Q[i], day, id, n); return x && !(x[0] > 0 && bar?.(people[i], id, H[n])) ? x[0] : 0; })])));
     const areas = new Map();
     for (const id of ids) {
       const area = P.spots[id].area || id;
@@ -197,13 +198,14 @@ function recommend(D) {
   // Every beach for these people, also the ones not worth it (ok: false). No Python twin: only the page uses it.
   // One person: the first is best(), as long as it can still be reached; the others follow by score.
   // A group: one window per beach, the best for those it suits, most surfers first; score = average of those it suits.
-  function rank(people, day, now) {
+  function rank(people, day, now, bar) {
     const Q = people.map(person), out = [], least = Q.map(q => P.levels[q.level].least), solo = Q.length === 1;
     const lead = solo && Q[0].plain ? day.picks[Q[0].level].spots : [];
     for (const {id, levels} of D.spots) {
       const reach = now == null ? -1 : arrival(id, now), at = light(day).filter(n => H[n] + 1 > reach);
       const none = {spot: id, ok: false, score: null, from: null, to: null, until: null, scores: Q.map(() => null), good: Q.map(() => false), reasons: Q.map(() => ""), value: -99};
-      const fits = Q.map(q => at.map(n => { const x = levels.includes(q.level) ? hour(q, day, id, n) : [0, 0]; return x && x[0]; }));
+      const shut = Q.map((_, k) => bar ? at.map(n => bar(people[k], id, H[n])) : []);
+      const fits = Q.map((q, k) => at.map((n, i) => { const x = levels.includes(q.level) && !shut[k][i] ? hour(q, day, id, n) : [0, 0]; return x && x[0]; }));
       const alone = fits.map(f => { const w = stretch(f, at); return w ? total(f.slice(...w)) / (w[1] - w[0]) : 0; });
       let suits = Q.map((_, i) => i).filter(i => alone[i] >= least[i]);
       if (!suits.length) suits = [alone.indexOf(Math.max(...alone))];
@@ -214,7 +216,7 @@ function recommend(D) {
         const place = stretch(at.map((_, i) => suits.some(k => fits[k][i] === null) ? null : total(suits.map(k => fits[k][i])) / suits.length), at);
         if (!place) { out.push(none); continue; }
         a = at[place[0]]; b = at[place[1] - 1] + 1;
-        scores = fits.map(f => { const v = f.slice(...place); return v.includes(null) ? 0 : one(total(v) / v.length); });
+        scores = fits.map((f, k) => { const v = f.slice(...place); return v.includes(null) || shut[k].slice(...place).includes(true) ? 0 : one(total(v) / v.length); });
       }
       const good = scores.map((x, i) => x >= least[i]), liked = scores.filter((_, i) => good[i]);
       const score = solo ? scores[0] : liked.length ? one(total(liked) / liked.length) : Math.max(...scores);
