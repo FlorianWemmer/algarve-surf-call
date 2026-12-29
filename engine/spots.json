@@ -12,7 +12,7 @@
   "facing": 252,
   "cell": "W1",
   "wind": "arrifana",
-  "factor": 0.96,
+  "factor": 0.98,
   "quality": {
    "beginner": 0.95,
    "advanced": 0.9,
@@ -88,17 +88,17 @@
   "current": 1,
   "hollow": 0.5,
   "closes": {
-   "face": 3.2,
+   "face": 3.39,
    "tide": [
-    0.65,
-    0.89
+    0.69,
+    0.86
    ],
    "guides": [
     2.33,
     1,
     0.75
    ],
-   "from": "83 webcam pictures on 69 days (engine/tune.py)"
+   "from": "114 webcam pictures on 100 days (engine/tune.py)"
   },
   "calm": [
    [
@@ -478,17 +478,17 @@
   "current": 2,
   "hollow": 0.5,
   "closes": {
-   "face": 3.91,
+   "face": 3.77,
    "tide": [
-    0.88,
-    0.85
+    0.91,
+    0.81
    ],
    "guides": [
     3.87,
     0.75,
     1
    ],
-   "from": "68 webcam pictures on 59 days (engine/tune.py)"
+   "from": "91 webcam pictures on 82 days (engine/tune.py)"
   }
  },
  {
@@ -1043,7 +1043,7 @@
   "facing": 126,
   "cell": "S1",
   "wind": "sagres",
-  "factor": 0.9,
+  "factor": 0.86,
   "quality": {
    "beginner": 0.6,
    "advanced": 0,
@@ -1622,7 +1622,7 @@
   "facing": 171,
   "cell": "S3",
   "wind": "burgau",
-  "factor": 1.01,
+  "factor": 1.03,
   "quality": {
    "beginner": 0.65,
    "advanced": 0.75,
@@ -1923,7 +1923,7 @@
   "facing": 198,
   "cell": "S6",
   "wind": "portimao",
-  "factor": 0.85,
+  "factor": 0.89,
   "quality": {
    "beginner": 0.75,
    "advanced": 0.8,

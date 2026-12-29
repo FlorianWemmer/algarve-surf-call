@@ -31,7 +31,7 @@ Tide: high 05:10 (3.4 m), low 11:35 (0.7 m), high 17:45 (3.0 m), low 23:45 (1.0 
 
 - **Arrifana** 09:00–09:20: size not noted; total close-out. Whole bay closing out, nobody in the water.
 - **Amado** 13:00–13:30: size not noted. Big: several lines of white water, spray off the top, nobody visible in the water.
-- **Arrifana** 15:00–15:15: 1.9 m seen, 2.0 m by the model afterwards (estimated); open faces. Long, clean, well-shaped lines, many surfers in the water.
+- **Arrifana** 15:00–15:15: 1.9 m seen, 2.1 m by the model afterwards (estimated); open faces. Long, clean, well-shaped lines, many surfers in the water.
 - **Arrifana** 15:50–16:05: size not noted; total close-out. White water across the whole bay.
 - **Arrifana** 19:15–21:15: size not noted; open faces. Separate lines with gaps and open ends on a dropping tide, little chaos between them (five night pictures, near the beach only).
 
