@@ -284,7 +284,7 @@ def main(now=None, keep=False, raw=None, write=True):
     def in_short(s, day, h):                                    # paddling, duck dives, waves per person, sun: see session.brief()
         i = idx[f"{day}T{h:02d}:00"]
         sky = session.codes(raw["wind"][s["wind"]], i)
-        return session.brief(s, trip.main_level(), out["hours"][s["id"]][i], z[i], datetime.fromisoformat(times[i]), sky[0] if sky else None, people(s["id"], day, h) or [4, 1, 10], crowd.SPOTS[s["id"]][1])
+        return session.brief(s, trip.main_level(), out["hours"][s["id"]][i], datetime.fromisoformat(times[i]), sky[0] if sky else None, people(s["id"], day, h) or [4, 1, 10], crowd.SPOTS[s["id"]][1])
     def flow(r):                                                # [m/s along the beach, + to the right seen from the sand; m/s out to sea; 0 weak / 1 noticeable / 2 strong / 3 dangerous; where it goes out]
         c = r["current"]
         return None if r["gone"] else [c["along"], c["out"], currents.WORDS.index(c["word"]), c["where"]]
@@ -349,7 +349,7 @@ def main(now=None, keep=False, raw=None, write=True):
                 picks[lv]["plan"] = {}
                 for n, c in enumerate(good[:3]):                    # what the session itself will be like
                     q, x = by_id[c[2]], wins[c[2]]
-                    pl = session.plan(q, lv, x["rows"], z[zero:zero + 24], (raw["wind"][q["wind"]], zero), key, lambda h, id=c[2]: people(id, key, h) if soon else None, crowd.SPOTS[c[2]][1], model.breaking, warn)
+                    pl = session.plan(q, lv, x["rows"], (raw["wind"][q["wind"]], zero), key, lambda h, id=c[2]: people(id, key, h) if soon else None, crowd.SPOTS[c[2]][1], model.breaking, warn)
                     dusk = f"{sunlight['out_by']:%H:%M}"
                     pl["until"] = ends(x["to"], dusk)
                     if b and not n:

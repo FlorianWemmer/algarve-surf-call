@@ -471,7 +471,7 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     water = currents.current(spot, parts, face, (tf, z[i], trend), (sp, gu, wd))                # for information: in the score it did not beat the value from local knowledge
     lo, hi = (math.exp(-sizes.Z80 * sd), math.exp(sizes.Z80 * sd)) if sd is not None else AT_BEACH
     return {"gone": gone, "storm": storm, "parts": parts, "face": face, "lo": face * lo, "hi": face * hi, "sd": sd, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
-            "ws": ws, "tide": tf, "trend": trend, "shape": closing, "current": water, "drift": abs(water["along"]), "backwash": terrain.backwash(spot["id"], z[i]), "spread": o["spread"], "src": src,
+            "ws": ws, "tide": tf, "tide_m": z[i], "trend": trend, "shape": closing, "current": water, "drift": abs(water["along"]), "backwash": terrain.backwash(spot["id"], z[i]), "spread": o["spread"], "src": src,
             "fit": {lv: fit(spot, lv, face, per, ws, tf, corr["quality"].get(lv, {}).get(spot["id"], 0), trend > 0, closing) if not gone and storm < after.STORMY else 0.0 for lv in LEVELS}}
 
 

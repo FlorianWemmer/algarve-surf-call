@@ -7,7 +7,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
-import backtest, build, currents, fetch, learn, model, paddle, session, sizes, terrain, tide, trip, two_sizes
+import backtest, build, currents, fetch, learn, model, paddle, recommend, session, sets, sizes, terrain, tide, trip, two_sizes
 
 SPOTS = model.load_spots()
 VIEWS = json.loads((model.ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
@@ -219,10 +219,18 @@ def sessions():
     log = [{"date": "2026-12-28", "from": "20:30", "to": "24:00", "surfed": True}]
     check("a session ending at midnight counts on its diary day", session.load(log, date(2026, 12, 29)) == {"days": 1, "hours": 3.5})
     S = {s["id"]: s for s in SPOTS}
-    row = lambda face, tide=.5, shape=.2: {"face": face, "parts": [(face / 1.6, 12, 300)], "tide": tide, "shape": shape}
+    row = lambda face, tide_m=0, shape=.2: {"face": face, "parts": [(face / 1.6, 12, 300)], "tide_m": tide_m, "shape": shape}
     out = lambda id, face, z=0: session.way_out(S[id], "advanced", face, z, 11)
     worse = [(s["id"], f) for s in SPOTS for f in (1.2, 1.8, 2.4) if not out(s["id"], f)[1] <= out(s["id"], f + .4)[1]]
     check("bigger surf never makes the paddle out shorter", not worse, worse[:3])
+    # Near high tide at neaps, a fraction close to 1 can mean just 30 cm above mean sea level.
+    neap = dict(row(2.5, .305), tide=.99, gone=[])
+    args = S["amado"], "advanced", neap, [5, 3, 8], 16
+    beat = sets.rhythm(neap["parts"], neap["face"])["wave_every"]
+    minutes = session.way_out(*args[:2], neap["face"], neap["tide_m"], beat)[1]
+    check("wave count and planner use the same tide in metres as the paddle route",
+          session.waves(*args) == session.waves(*args, minutes=minutes)
+          and recommend.offer(args[0], neap, args[3]) % 100 == round(minutes))
     w = [session.waves(S["beliche"], "advanced", row(1.5), [n, n, n], 14)[0] for n in range(0, 40, 4)]
     check("more surfers never mean more waves for you, alone about 20 an hour", w == sorted(w, reverse=True) and 12 < w[0] < 25, w)
     check("paddling only ever lowers a rating, by the weight at most", all(.8 - 1e-9 <= session.paddle_factor(s, f / 4, t / 4, .2) <= 1 for s in SPOTS for f in range(1, 16) for t in range(5)))
@@ -232,7 +240,9 @@ def sessions():
     day = copy.deepcopy(backtest.stored()["2026-12-28"])
     for w_ in day["wind"].values():
         w_ |= {f"weather_code_{m}": [95 if h == 12 else 1 for h in range(24)] for m in session.MODELS}
-    r = model.run(day)["hours"]
+    forecast = model.run(day)
+    r = forecast["hours"]
+    check("hourly water levels stay in metres above mean sea level", [x["tide_m"] for x in r["amado"]] == list(forecast["sea"]))
     check("no rating in a thunderstorm and the hour after it", not any(any(v[h]["fit"].values()) for v in r.values() for h in (12, 13)) and any(any(v[14]["fit"].values()) for v in r.values()))
     swell = {"face": 1.64, "gone": [], "parts": [(1, 13, 320)]}
     heading, spread = currents.incidence(S["arrifana"], swell)

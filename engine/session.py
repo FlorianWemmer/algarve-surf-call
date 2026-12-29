@@ -103,13 +103,13 @@ def drift(spot, face):
     return min(1.0, .15 * spot.get("current", 1) * math.sqrt(max(0, face) / 1.5))
 
 
-def effort(spot, level, now, z, waves):
+def effort(spot, level, now, waves):
     """{"metres", "minutes", "dives", "hold" share of the time spent paddling only to stay in place, "per_hour" minutes of paddling, "word"}
 
     Recreational surfers paddle 27 minutes of an hour (SD 6) at 80% of their highest heart rate [M, Barlow 2014].
     """
     beat = sets.rhythm(now["parts"], now["face"])["wave_every"]
-    m, t, n = way_out(spot, level, now["face"], z, beat)
+    m, t, n = way_out(spot, level, now["face"], now["tide_m"], beat)
     hold = min(1.0, now.get("drift", drift(spot, now["face"])) / SPEED[level])
     if level == "beginner":
         word = "easy" if spot.get("current", 1) <= 1 else "normal"
@@ -140,7 +140,7 @@ def waves(spot, level, now, people, full, minutes=None):
         return 0.0, 0.0, 0.0
     offered = 3600 / r["wave_every"] * r["worth"] * (1 - now["shape"])      # per peak and hour, worth taking and not closing out
     if minutes is None:
-        minutes = way_out(spot, level, now["face"], (now["tide"] - .5) * 2, r["wave_every"])[1]
+        minutes = way_out(spot, level, now["face"], now["tide_m"], r["wave_every"])[1]
     alone = 3600 / (RIDE + REST + 30 * minutes)
     def share(n):
         each = max(1.0, (n + 1) * PER_PEAK / full)
@@ -310,8 +310,8 @@ HELP = {"luz-beach": "Lagos beach patrol 09-17h: 927 389 316", "porto-de-mos": "
 HOSPITAL = (37.103, -8.674)         # [M] Lagos, basic emergency day and night; Portimão is the full hospital
 
 
-def plan(spot, level, rows, z, wind, day, people, full, size, warn=None):
-    """Everything about one session. rows: [(hour, model row)] of the window; z: water level per hour of the day; wind: the wind feed of
+def plan(spot, level, rows, wind, day, people, full, size, warn=None):
+    """Everything about one session. rows: [(hour, model row)] of the window; wind: the wind feed of
     this beach with the index of hour 0; people(hour) -> [n, low, high, word] or None."""
     feed, zero = wind
     mid = rows[len(rows) // 2]
@@ -319,7 +319,7 @@ def plan(spot, level, rows, z, wind, day, people, full, size, warn=None):
     n = [sum(p[k] for p in who) / len(who) for k in range(3)] if who else None
     out = {}
     w = waves(spot, level, mid[1], n or [4, 1, 10], full)
-    e = effort(spot, level, mid[1], z[mid[0]], w[0])
+    e = effort(spot, level, mid[1], w[0])
     start, end = (datetime.fromisoformat(day) + timedelta(hours=h) for h in (rows[0][0], rows[-1][0] + 1))
     sky = [codes(feed, zero + h) for h, _ in rows]
     shine = [glare(spot, start + timedelta(hours=k, minutes=30), sky[k][0] if sky[k] else None) for k in range(len(rows))]
@@ -332,12 +332,12 @@ def plan(spot, level, rows, z, wind, day, people, full, size, warn=None):
     return out
 
 
-def brief(spot, level, now, z, when, code, people, full):
+def brief(spot, level, now, when, code, people, full):
     """One hour for the page: [paddling 0 easy / 1 normal / 2 hard, minutes out, duck dives, waves per person and hour, from, to, sun in the eyes 0 or 1]"""
     if now["gone"] or not spot["quality"][level] or now["face"] < .3:
         return None
     w = waves(spot, level, now, people[:3], full)
-    e = effort(spot, level, now, z, w[0])
+    e = effort(spot, level, now, w[0])
     return [("easy", "normal", "hard").index(e["word"]), max(1, round(e["minutes"])) if e["minutes"] else 0, e["dives"], *(round(x) for x in w), int(glare(spot, when + timedelta(minutes=30), code) >= .6)]
 
 
@@ -421,13 +421,13 @@ def check():
     """Against numbers measured by others and our own notes."""
     import model
     S = {s["id"]: s for s in model.load_spots()}
-    row = lambda face, per, tide=.5, shape=.3: {"face": face, "parts": [(face / 1.6, per, 300)], "tide": tide, "shape": shape}
+    row = lambda face, per, tide=.5, shape=.3: {"face": face, "parts": [(face / 1.6, per, 300)], "tide_m": (tide - .5) * 2, "shape": shape}
     print("alone in easy chest-high surf:", waves(S["cabanas-velhas"], "advanced", row(1.1, 10), [0, 0, 0], 10)[0], "waves an hour; measured 20.6, SD 11.4 (Barlow 2014)")
     print("six on a peak, head high:", waves(S["arrifana"], "advanced", row(1.6, 12), [17, 10, 25], 24), "world mean of GPS watches about 6.4 (skill 1)")
     for name, face, tide, said in (("beliche", 1.5, .7, "our choice twice, no complaint"), ("cabanas-velhas", 1.5, .45, "4 stars"), ("arrifana", 1.9, .5, "busy, clean"), ("zavial-beach", 2.9, .45, "intense, a lot of white water"),
                                    ("tonel", 2.3, .3, "too powerful: current"), ("tonel", 2.8, .4, "very strong current"), ("telheiro", 3.0, .5, "too much for our paddle fitness"), ("amado", 3.2, .3, "nobody in")):
         w = waves(S[name], "advanced", row(face, 13, tide), [8, 3, 15], 16)
-        e = effort(S[name], "advanced", row(face, 13, tide), (tide - .5) * 2, w[0])
+        e = effort(S[name], "advanced", row(face, 13, tide), w[0])
         print(f"{name:<15}{face:.1f} m  {e['metres']:>4} m out, {e['minutes']:>4.1f} min, {e['dives']:>3} dives, hold {e['hold']:.2f}, {e['per_hour']} min/h, {e['word']:<7} we said: {said}")
     d = light("2026-12-28")
     print("28 Dec: sunrise", f"{d['rise']:%H:%M}, sunset {d['set']:%H:%M}, dusk {d['dusk']:%H:%M}; the feed says 07:48 and 17:25")

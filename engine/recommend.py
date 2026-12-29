@@ -102,7 +102,7 @@ def offer(spot, r, people):
     if not x["wave_every"] or not x["worth"]:
         return 0
     each = max(1.0, (people[0] + 1) * session.PER_PEAK / crowd.SPOTS[spot["id"]][1])
-    out = session.way_out(spot, "advanced", r["face"], (r["tide"] - .5) * 2, x["wave_every"])[1]
+    out = session.way_out(spot, "advanced", r["face"], r["tide_m"], x["wave_every"])[1]
     return 100 * round(36000 / x["wave_every"] * x["worth"] * (1 - r["shape"]) * session.TAKE / each) + min(99, round(out))
 
 
