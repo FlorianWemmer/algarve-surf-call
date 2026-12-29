@@ -1,0 +1,30 @@
+# Close-outs, counted on live video
+
+Our weakest forecast: on unseen reports the higher risk was said on closing days in 58-61% of comparisons, guessing gives 50%.
+Rules written on 29 December 2026 before the first count, after three short looks at Arrifana that morning.
+
+## What counts
+- **Wave:** breaks in the picture, and is at least about half as high as the main sets at that time.
+- **Closing:** the lip comes down along 50 m or more faster than anybody can ride, 12 m per second or more, and no open shoulder of three seconds is left.
+- **Open:** at least one shoulder runs for three seconds or longer in front of the white water.
+- **Unclear:** partly outside the picture, hidden by glare, or two waves in one. Counted, not used.
+- Main sets and waves in between are counted apart when they can be told apart.
+
+## How
+1. Four to five minutes of running video per look, at three fixed times a day. The tide moves by about 50 minutes a day, so all tides come up within a week.
+2. Count first, then look at what the forecast said for that hour.
+3. `research/lab/live/closing.js` measures how fast the breaking point runs along the beach. By eye and by script are kept apart.
+4. Watching only: no recording, no stored pictures (terms of MEO Beachcam).
+5. Log: `"source":"cam","live":true,"waves_seen":14,"waves_closed":5`. `shape` stays the overall word: closing from two thirds closed, open below one third.
+
+## Where
+Arrifana first, the camera stands still and shows the whole bay. Praia da Rocha and Luz when time allows. Amado's camera turns: by eye only. Beliche, Zavial, Cabanas and Tonel have no camera: only what people report.
+
+## When something changes
+- Not before 15 looks at Arrifana on 5 days, with low, mid and high tide each seen on at least 3 days.
+- The limits of the beach are then fitted on the first two thirds of the days and must beat the present ones on the last third.
+- The sealed reports stay sealed.
+
+## Counts
+| Date, time | Beach | Tide | Sets, m | Seen | Closed | Open | Unclear | We said |
+|---|---|---|---|---|---|---|---|---|

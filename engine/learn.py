@@ -206,7 +206,7 @@ def prior_forecast(o, forecasts, *fields):
 def entry(o):
     """What the page and the journal show for one diary entry."""
     said = o.get("predicted_m") if o.get("predicted_m") is not None else o["_model"]
-    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "shape", "lip", "set_gap_min", "set_waves", "small_m", "crowd", "wave_s", "live", "short", "notes", "by")
+    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "shape", "lip", "set_gap_min", "set_waves", "small_m", "crowd", "wave_s", "live", "waves_seen", "waves_closed", "short", "notes", "by")
     return {k: o.get(k) for k in keep} | {"ratings": ratings(o), "said": None if said is None else round(said, 2), "blind": o.get("predicted_m") is not None}
 
 
