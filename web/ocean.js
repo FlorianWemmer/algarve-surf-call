@@ -552,10 +552,12 @@ function makeRider(T,scene,sea) {
     part(head,.094,.121,.106,skin);
     part(head.clone().add(point(0,.06,-.02)),.1,.088,.112);
     for (const side of [-1,1]) {
-      const knee=point((.32-.19*prone)*side,.01+.17*prone,.22-.87*prone);
-      const ankle=point((.31-.2*prone)*side,-.42+.57*prone,.12-1.16*prone);
+      const socket=hip.clone().add(point(.095*side,0,0));
+      const ankle=point((.31-.2*prone+.13*Math.sin(Math.PI*prone))*side,-.42+.57*prone,.12-1.16*prone);
       if (side===1) ankle.lerp(point(.07,.1,-.8),grip);
-      limb(hip.clone().add(point(.095*side,0,0)),knee,.087);
+      const bend=.8-1.4*prone-(side===1 ? .75*grip : 0);
+      const knee=joint(socket,ankle,point(1.2*side,-bend,bend),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
+      limb(socket,knee,.087);
       limb(knee,ankle,.061);
       const shoulder=collar.clone().add(point(.15*side,-.1,0));
       const stroke=clock*4.3+side*Math.PI/2;
