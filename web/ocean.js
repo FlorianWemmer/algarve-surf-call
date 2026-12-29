@@ -6592,7 +6592,11 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load)
         position(point,m.x,m.z).project(camera);
         return {id:m.spot.id,x:(1+point.x)*w/2,y:(1-point.y)*h/2,out:point.z < -1 || point.z > 1};
       });
-      drawMarks({points,w,h,bottom:onScene('readout',{top:h}).top-4,close:range<24000,
+      const towns=TOWNS.map(([name,lat,lon,side])=>{
+        position(point,1000*kx*(lon+8.76),1000*ky*(37.15-lat)).project(camera);
+        return {name,side,x:(1+point.x)*w/2,y:(1-point.y)*h/2,out:point.z < -1 || point.z > 1};
+      });
+      drawMarks({points,towns,w,h,bottom:onScene('readout',{top:h}).top-4,close:range<24000,
         blocks:['sceneNav','sceneTop'].map(id=>onScene(id)).filter(Boolean)});
     }
   };

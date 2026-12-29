@@ -39,7 +39,7 @@ function beachMap(host, opts) {
   const hourNow = () => S.D.hours[S.hour];
   // Who a peak suits, from the words of data/geo/beachmaps.json: -1 above this level, 0 easier or not worth it, 1 right.
   const reach = q => /bodyboard|rarely/i.test(q.who) && !/better/i.test(q.who) ? -1 : /better|everyone|confident|advanced|expert/i.test(q.who) ? 3 : /intermediate/i.test(q.who) ? 1 : 0;
-  // The peak where the way out of this day ends: for every level that may use the way it is number 1.
+  // The peak where the way out of this day ends: for every level that may use the way it stands first in the list.
   const lead = rank => {
     const lv = RANK[rank], w = ((day().ways || {})[id()] || []).find(w => w && w[2] && (S.D.phrases[w[0]].levels || []).includes(lv)), end = w && local(w[2][w[2].length - 1]);
     return end ? M().peaks.map((q, i) => [Math.hypot(q.p[0] - end[0], q.p[1] - end[1]), i, q]).filter(x => x[0] < 200 && x[2].lv <= rank && reach(x[2]) >= 0).sort((a, b) => a[0] - b[0]).map(x => x[1])[0] : undefined;
@@ -511,10 +511,11 @@ function beachMap(host, opts) {
     const wild = c && c[2] === 3, turned = ((day().incidence || {})[id()] || [])[S.hour], fair = !route.stop && !wild && fits(S.level) && S.good !== false && !(S.score != null && S.score <= 0), fit = suits(rank);
     const from = t => t && t[0] > -10, asleep = q => /swell from the east/.test(q.t), turns = ((day().incidence || {})[id()] || []).filter(Boolean), sleeps = turns.filter(from).length * 2 > turns.length;      // a peak that needs east swell, on a day mostly without
     const reef = q => rank <= 1 && (/reef|ledge|urchin/i.test(q.n + " " + q.t) || /rock/i.test(q.t) && !/sand/i.test(q.t)) ? 1 : 0;
-    const order2 = m.peaks.map((q, i) => ({i, f: fit[i] >= 1 && sleeps && asleep(q) ? .5 : fit[i], r: reef(q)})).sort((a, b) => b.f - a.f || a.r - b.r || a.i - b.i).map(x => x.i);      // their numbers follow the list: the one the way out leads to, yours, sand before reef for those who still learn, easier ones, those above your level. The same all day
+    const order2 = m.peaks.map((q, i) => ({i, f: fit[i] >= 1 && sleeps && asleep(q) ? .5 : fit[i], r: reef(q)})).sort((a, b) => b.f - a.f || a.r - b.r || a.i - b.i).map(x => x.i);      // the order of the list: the one the way out leads to, yours, sand before reef for those who still learn, easier ones, those above your level. The same all day
+    const number = i => 1 + m.peaks.filter((o, k) => o.p[0] < m.peaks[i].p[0] || o.p[0] === m.peaks[i].p[0] && k < i).length;      // from the left as you stand on the sand: the same number for everybody and every hour, friends meet by it
     const yours = m.peaks.map((q, i) => fit[i] === 2 && !!route.line || fair && fit[i] >= 1 && !(from(turned) && asleep(q)));      // where the way out ends is never a grey peak
     const reason = (q, i) => yours[i] || S.good === false || route.stop ? "" : q.lv > rank ? "Above your level" : /bodyboard/i.test(q.who) && reach(q) < 0 ? "For bodyboarders" : reach(q) < 0 ? "Rarely worth it" : from(turned) && asleep(q) ? "Needs east swell" : fair && route.line && fit[i] === 0 ? "Easier" : "";      // a grey peak says why, unless the whole beach or hour is not worth it: that stands on the map
-    const tips = [], blades = [], pk = (beginner || route.stop ? [] : order2).map((i, n) => { const q = m.peaks[i], p = peakAt(q); return {q, i, n: n + 1, mine: yours[i], r: yours[i] ? R : small ? 11 : 12, x: X(p), y: Y(p), tx: X(p), ty: Y(p)}; });
+    const tips = [], blades = [], pk = (beginner || route.stop ? [] : order2).map(i => { const q = m.peaks[i], p = peakAt(q); return {q, i, n: number(i), mine: yours[i], r: yours[i] ? R : small ? 11 : 12, x: X(p), y: Y(p), tx: X(p), ty: Y(p)}; });
     for (let n = 0; n < 30; n++) for (const a of pk) for (const b of pk) if (a !== b) { const dx = b.x - a.x || .1, dy = b.y - a.y, d = Math.hypot(dx, dy), need = 2 * R + 6; if (d < need) { const s = (need - d) / 2 / d; a.x -= dx * s; a.y -= dy * s; b.x += dx * s; b.y += dy * s; } }
     for (const {q, i, n, mine, r: R, x, y, tx, ty} of [...pk].sort((a, b) => b.mine - a.mine)) {
       const key = "peak" + (i + 1), sure = q.sure === "seen", ring = Math.max(R + 7, Math.min(q.r * k, small ? 34 : 56));
