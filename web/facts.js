@@ -189,7 +189,7 @@ function surfFacts(D) {
       if (face < .25) return make("Flat: nothing to ride", null);
       if (out && s.side === "big") return make(`${body}. ${beginner ? "Too big for beginners" : out.title}`, out.tone);
       if (out && out.tone === "danger") return make(`${body}. Size is not the problem here`, null);
-      if (beginner) return s.side === "small" ? make(`${body}. Tiny but fine for a first try`, "ok") : s.side === "right" ? make(`${body}. A good size to learn`, "good")
+      if (beginner) return s.side === "small" ? make(`${body}. Tiny but fine for learning`, "ok") : s.side === "right" ? make(`${body}. A good size to learn`, "good")
         : make(`${body}. Only with an instructor`, "care");
       const most = rh && rh[6] > face + .1 ? `The biggest each hour: about ${m1(rh[6])} m` : `Could be ${likely(day, id, [n])}`;
       if (s.side === "small") return make(`${body}. ${s.fit >= .35 ? "A bit small" : "Too small"} for you`, s.fit >= .35 ? "ok" : null);
@@ -375,7 +375,7 @@ function surfFacts(D) {
 
     // Why, as a friend would say it: the size first, then the best thing beside it, then what speaks against it
     const board = q.board !== L.board && s.side === "right" && lerp(face, curve(q, L.board)) < .8, rides = {fish: "fish", shortboard: "shortboard", hybrid: "hybrid", longboard: "longboard", foam: "foam board"}[q.board];
-    const fit = board ? `a good size for your ${rides}` : beginner ? {small: "tiny but fine for a first try", right: "a good size to learn", big: "big for a beginner"}[s.side] : s.side === "right" ? "a good size for you" : `a bit ${s.side} for you`;
+    const fit = board ? `a good size for your ${rides}` : beginner ? {small: "tiny but fine for learning", right: "a good size to learn", big: "big for a beginner"}[s.side] : s.side === "right" ? "a good size for you" : `a bit ${s.side} for you`;
     const first = `${clean > .85 ? "Smooth waves" : "Waves"} of ${m1(face)} m, ${fit}`, way = F.direction && sides(day, q, spot), heavy = beginner && L.learn && L.learn[q.board] < .9 && `learning is hard on a ${rides}: take a foam board`;
     const plus = [way && way.front && "you ride facing them", F.wind.note.includes("sheltered") && clean > .85 && "the beach is sheltered from the wind"].filter(Boolean);
     const minus = [red && "there is an official warning for waves", force === 3 && "the current is dangerous", force === 2 && "the current is strong", heavy, armsFor(q, spot, face, period) < .7 && "it takes a lot of strength", closing >= .35 && "some waves break all at once", !beginner && way && way.front === false && "you ride with your back to the wave",
@@ -396,7 +396,7 @@ function surfFacts(D) {
     const q = person(who), A = day.h[spot][n], B = day.h[spot][best], c = curve(q);
     if (!covered(A) || !covered(B)) return null;
     const t = tideAt(day, n), u = tideAt(day, best), ratio = (a, b) => b ? a / b : 1;
-    const drops = [[ratio(surface(day, spot, n), surface(day, spot, best)), "more wind on the waves"], [t && u ? ratio(tideFit(spot, t.part) ?? 1, tideFit(spot, u.part) ?? 1) : 1, t && u && t.part > u.part ? "the tide is too high" : "the tide is too low"],
+    const drops = [[ratio(surface(day, spot, n), surface(day, spot, best)), "more wind on the waves"], [t && u ? ratio(tideFit(spot, t.part) ?? 1, tideFit(spot, u.part) ?? 1) : 1, t && u && t.part > u.part ? "the tide is higher than this beach likes" : "the tide is lower than this beach likes"],
       [ratio(lerp(A[0], c), lerp(B[0], c)), A[0] > B[0] ? "the waves get too big for you" : "the waves are smaller"], [ratio(1 - Math.max(0, A[9] - .15), 1 - Math.max(0, B[9] - .15)), "more waves break all at once"]].sort((a, b) => a[0] - b[0]);
     return drops[0][0] < .95 ? drops[0][1] : null;
   }

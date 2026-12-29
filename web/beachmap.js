@@ -347,7 +347,7 @@ function beachMap(host, opts) {
     // what to keep away from
     m.no.forEach((q, i) => {
       const key = "avoid" + (i + 1);
-      list.push({key, n: null, kind: "avoid", title: q.n, text: q.t, tone: "warn"});
+      list.push({key, n: null, kind: "avoid", title: q.n, text: q.t + (/\b(left|right|middle)\b/i.test(q.t + q.n) || Math.abs(q.p[0]) < 60 ? "" : q.p[0] > 0 ? " On the right." : " On the left."), tone: "warn"});
       if (q.k === "rip") {
         const a = readGround() ? step(edge(q.p, q.a), q.a, 8) : q.p, l = q.len * clamp(.55 + face() * .3, .7, 1.25), w0 = Math.max(9, 15 * k), b = step(a, q.a, l);
         const A = [X(a), Y(a)], B = [X(b), Y(b)], n = [Math.cos(q.a * RAD), Math.sin(q.a * RAD)], w1 = w0 * 1.9, mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;

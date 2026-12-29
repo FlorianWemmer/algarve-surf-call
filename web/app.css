@@ -525,3 +525,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 body:has(#who:not([hidden])) #foot{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 html:has(#who:not([hidden])){scroll-padding-bottom:104px}
 .brand{min-width:40px}
+.score.big.look{background:var(--warn-tint);color:var(--warn);box-shadow:none}
+.flag.care{color:var(--care)}
+.playday{position:absolute;right:12px;bottom:12px;z-index:4;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:#04222cf2;color:#fff;font-weight:600}
+.playday:hover{background:#0b4f66}
