@@ -2511,6 +2511,12 @@ void main(){
       // Undo coverage and depth encoding together before the comparison.
       float depth=32.*figure.b/max(.001,figure.a-figure.b);
       presence*=smoothstep(-.3,.5,depth-start.w);
+      // Nor one behind the next crest, unless the ray clears it. Without this the
+      // line-up lies as dark patches on the flat water in front of a green face.
+      float climb=k*dot(incidence.xy,vec2(ray.x,-ray.z)), turn=mod(crest.x,6.2831853);
+      float toCrest=(climb>0. ? 6.2831853-turn : turn)/max(1.e-4,abs(climb));
+      float beyond=smoothstep(.85,1.05,(depth-start.w)/max(.05,dir.w)/max(.1,toCrest));
+      presence*=1.-beyond*(1.-smoothstep(-.1,.5,world.y+ray.y*toCrest-.7*face*crest.w));
       visibility*=1.-presence*figure.a;
       bounce=bounce*(1.-presence*figure.a)+presence*figure.rgg;
     }
