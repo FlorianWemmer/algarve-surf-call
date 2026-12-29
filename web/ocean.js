@@ -268,6 +268,55 @@ function offshoreDistance(spot, tide, face) {
   }
   return 0;
 }
+// Refine exposed cliff faces between survey samples. Each shared edge has
+// one midpoint, so adjacent triangles agree even at a change of resolution.
+function refineCliffs(vertices,indices,step) {
+  const source=indices.splice(0), slope=new Array(vertices.length/3).fill(0);
+  const y=i=>vertices[3*i+1];
+  for (let i=0;i<source.length;i+=3) {
+    const a=source[i], b=source[i+1], c=source[i+2];
+    const grade=(Math.max(y(a),y(b),y(c))-Math.min(y(a),y(b),y(c)))/step;
+    for (const j of [a,b,c]) slope[j]=Math.max(slope[j],grade);
+  }
+  const edges=new Map();
+  function midpoint(a,b) {
+    if (Math.max(y(a),y(b))<2 || slope[a]+slope[b]<.68) return 0;
+    const key=Math.min(a,b)*1000000+Math.max(a,b);
+    let m=edges.get(key);
+    if (m===undefined) {
+      m=slope.length;
+      edges.set(key,m);
+      const x=.5*(vertices[3*a]+vertices[3*b]), z=.5*(vertices[3*a+2]+vertices[3*b+2]);
+      const h=.5*(y(a)+y(b)), grade=.5*(slope[a]+slope[b]);
+      slope.push(grade);
+      // Vary relief across joints and beds. Original elevations and the
+      // shore remain fixed. This detail is illustrative below survey scale.
+      const seam=Math.sin(x*.61+z*.41+h*.09)*Math.cos(x*.15-z*.31)+.5*Math.sin(h*1.6-x*.32);
+      const scale=Math.min(.95,grade*.84)*Math.min(1,Math.max(0,(h-1.5)/3));
+      const span=Math.hypot(vertices[3*a]-vertices[3*b],vertices[3*a+2]-vertices[3*b+2]);
+      vertices.push(x,h+seam*scale*span*.18,z);
+    }
+    return m;
+  }
+  for (let pass=0;pass<2;pass++) {
+    const triangles=pass ? indices.splice(0) : source;
+    for (let i=0;i<triangles.length;i+=3) {
+      let a=triangles[i], b=triangles[i+1], c=triangles[i+2];
+      let u=midpoint(a,b), v=midpoint(b,c), w=midpoint(c,a);
+      if (u && v && w) indices.push(a,u,w,u,b,v,w,v,c,u,v,w);
+      else if (!u && !v && !w) indices.push(a,b,c);
+      else {
+        // Rotate the split edge to AB and the unsplit one to CA.
+        if (u && w) [a,b,c,u,v,w]=[c,a,b,w,u,v];
+        else if (!u && v) [a,b,c,u,v,w]=[b,c,a,v,w,u];
+        else if (!u) [a,b,c,u,v,w]=[c,a,b,w,u,v];
+        if (v) indices.push(a,u,c,u,v,c,u,b,v);
+        else indices.push(a,u,c,u,b,c);
+      }
+    }
+  }
+}
+
 function headlands(T, spot, grain, reef, tide) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
@@ -282,6 +331,7 @@ function headlands(T, spot, grain, reef, tide) {
   }
   // The 20 m grid smooths narrow summits. Use the rock outlines and peak
   // measurements separately, keeping the finer mapped outline at Tonel.
+  const stacks=[];
   const lion = spot.rocks.find(rock => rock.way===1225213842);
   for (const rock of survey.rocks[spot.id]) {
     const isLion = lion && rock.outline.some(([x,y]) => Math.hypot(x-lion.points[0][0],y-lion.points[0][1])<step);
@@ -300,19 +350,28 @@ function headlands(T, spot, grain, reef, tide) {
           vertices[y] = Math.min(vertices[y],foot);
         }
     }
+    stacks.push({outline,east,north,height,foot,isLion});
+  }
+  refineCliffs(vertices,indices,step);
+  const stackStart=vertices.length/3;
+  for (const {outline,east,north,height,foot,isLion} of stacks) {
     function contour(band) {
       const ring = [];
       for (let i=0;i<outline.length;i++) {
         const a = outline[i], b = outline[(i+1)%outline.length];
         for (let j=0;j<9;j++) {
           const u = i*9+j;
-          const r = [1.15,1,.91,.76,.48,0][band]+(band===5 ? 0 : .047*Math.sin(37*u+band));
+          // Correlated vertical fissures break up the sides. The mapped
+          // waterline, base and surveyed maximum constrain the silhouette.
+          const seam=Math.sin(2.72*u)+.58*Math.cos(.813*u);
+          const r = [1.16,1,.97,.92,.72,0][band]+(band>1 && band<5 ? .055*seam+.025*Math.sin(u*13+band) : 0);
           const dx = (a[0]+(b[0]-a[0])*j/9-east)*r;
           const dy = (a[1]+(b[1]-a[1])*j/9-north)*r;
           const x = east+dx, y = north+dy;
-          const shoulder = isLion ? .7+.3*Math.exp(-((dx+10)**2+dy*dy)/48) : 1;
-          const h = foot+(height-foot)*[0,.28,.55,.82,.95,1][band];
-          const yTop = band===5 ? height : Math.min(height,h*shoulder+.18*Math.cos(7*u+band));
+          // Tonel's crown rises west of its lower, broad eastern shoulder.
+          const crown=isLion ? .61+.39*Math.exp(-((dx+10)**2+dy*dy)/41) : 1;
+          const h=foot+(height-foot)*[0,.28,.56,.81,.98,1][band];
+          const yTop=band===5 ? height*crown : Math.min(height,h*crown+.34*seam+.21*Math.cos(7*u+band));
           ring.push([c*x-s*y,yTop,-29-s*x-c*y]);
         }
       }
@@ -334,7 +393,7 @@ function headlands(T, spot, grain, reef, tide) {
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
   const stack = new Float32Array(vertices.length/3);
-  stack.fill(1,n*n);
+  stack.fill(1,stackStart);
   geometry.setAttribute('stack',new T.BufferAttribute(stack,1));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
