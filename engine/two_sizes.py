@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FORECASTS = ROOT / "shared/forecasts"
 START, NEED, OWN = "2026-12-29", 25, ("cabanas-velhas", "zavial-beach", "zavial-point", "beliche")
-RANK = {"video": 0, "eye": 1, "cam": 2}                          # what is taken when a beach was seen more than once on a day
+RANK = {"video": 0, "eye": 1, "blind": 2, "cam": 3}              # what is taken when a beach was seen more than once on a day; blind: webcam, read without knowing the forecast
 
 
 def second(now, times):
@@ -54,7 +54,7 @@ def pairs():
         said = learn.prior_forecast(o, reversed(files), "faces", "new")
         if said is None:
             continue
-        kind = o["source"] if o.get("source") in ("cam", "video") else "eye"
+        kind = "blind" if o.get("reader") == "blind" else o["source"] if o.get("source") in ("cam", "video") else "eye"
         key = (o["date"], o["spot"])
         if key not in best or RANK[kind] < RANK[best[key][2]]:
             best[key] = (*key, kind, o["face_m"], *said)

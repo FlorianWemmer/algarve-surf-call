@@ -116,6 +116,8 @@ def clean(o, known):
             raise SystemExit(f"Not saved. {who}: {k} is a number from 0 to {most}.")
     if (o.get("waves_closed") or 0) + (o.get("waves_open") or 0) > (o.get("waves_seen") or 0):
         raise SystemExit(f"Not saved. {who}: more waves closed and open than seen.")
+    if o.get("reader") not in (None, "blind"):
+        raise SystemExit(f"Not saved. {who}: \"reader\" is \"blind\" when whoever read the size did not know the forecast.")
     if o.get("dumps") not in (None, True, False):
         raise SystemExit(f"Not saved. {who}: \"dumps\" is true when the waves only break straight onto the sand.")
     def valid_stars(n):

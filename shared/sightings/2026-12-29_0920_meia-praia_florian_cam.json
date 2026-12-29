@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-29",
+ "from": "09:20",
+ "to": "09:22",
+ "spot": "meia-praia",
+ "face_m": 0.8,
+ "approx": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "waves_seen": 10,
+ "waves_closed": 2,
+ "waves_open": 2,
+ "small_m": 0.45,
+ "crowd": 0,
+ "shape": "mixed",
+ "short": "seen live 09:20 to 09:22: small and clean, short peaks close to the sand.",
+ "notes": "Read without knowing the forecast, 0.55 to 1.1 m. Closed 2, open 2, unclear 6 of 10 waves.",
+ "by": "Florian",
+ "predicted_m": 0.59,
+ "model_m": 0.53
+}

@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-29",
+ "from": "09:33",
+ "to": "09:36",
+ "spot": "arrifana",
+ "face_m": 2.2,
+ "approx": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "waves_seen": 9,
+ "waves_closed": 2,
+ "waves_open": 2,
+ "small_m": 1.0,
+ "crowd": 14,
+ "shape": "mixed",
+ "short": "seen live 09:33 to 09:36: clean, both big set waves closed, smaller ones open left and right.",
+ "notes": "Read without knowing the forecast, 1.7 to 2.7 m. Closed 2, open 2, unclear 5 of 9 waves.",
+ "by": "Florian",
+ "predicted_m": 1.73,
+ "model_m": 1.68
+}

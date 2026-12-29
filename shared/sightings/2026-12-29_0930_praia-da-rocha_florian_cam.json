@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-29",
+ "from": "09:30",
+ "to": "09:32",
+ "spot": "praia-da-rocha",
+ "face_m": 1.4,
+ "approx": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "waves_seen": 5,
+ "waves_closed": 3,
+ "waves_open": 1,
+ "small_m": 0.8,
+ "crowd": 3,
+ "shape": "mixed",
+ "short": "seen live 09:30 to 09:32: clean, waves mostly closing about 40 m out.",
+ "notes": "Read without knowing the forecast, 1.0 to 2.0 m. Closed 3, open 1, unclear 1 of 5 waves.",
+ "by": "Florian",
+ "predicted_m": 0.74,
+ "model_m": 0.67
+}

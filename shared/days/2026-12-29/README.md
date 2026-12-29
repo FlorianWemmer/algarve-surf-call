@@ -1,6 +1,6 @@
 # Tuesday 29 December 2026
 
-Call forecast, last updated 2026-12-29 09:26. Confidence high.
+Call forecast, last updated 2026-12-29 09:39. Confidence high.
 
 ## Conditions
 
@@ -13,9 +13,9 @@ Tide: high 06:05 (3.2 m), low 12:25 (0.9 m), high 18:40 (2.9 m). Light 07:48–1
 
 ## Our call
 
-- **Beginner:** Mareta 09–11h, 7.0/10, 0.4 m. Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too low after 11:00. Or Meia Praia 09–12h (6.2), Luz 09–11h (5.9).
-- **Advanced:** Arrifana 09–11h, 7.7/10, 1.7 m. Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00. Or Cabanas Velhas 09–14h (5.3), Beliche 09–11h (4.7).
-- **Expert:** Tonel 09–14h, 8.2/10, 2.4 m. Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00. Or Bordeira 09–11h (8.2), Carrapateira left 09–14h (8.2).
+- **Beginner:** Mareta 09–11h, 7.5/10, 0.4 m. Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too low after 11:00. Or Meia Praia 09–12h (6.2), Burgau 09–11h (6.6).
+- **Advanced:** Arrifana 15–17h, 7.5/10, 1.8 m. Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Close-outs likelier before 15:00. Or Cabanas Velhas 09–14h (6.1), Beliche 09–11h (5.2).
+- **Expert:** Tonel 12–17h, 7.8/10, 2.5 m. Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide, rising. Too full after 17:00. Or Bordeira 09–11h (8.2), Carrapateira left 09–14h (8.2).
 
 ## What we saw
 
@@ -33,5 +33,10 @@ Nothing logged yet.
 - **Amado** 08:11–08:13: 2.3 m seen, 2.5 m forecast (estimated); some close-outs; lip soft, 1 surfers. Two minutes of running video from a camera that turns, so no wave interval. Size from camera height 20 m and the horizon, plus or minus 0.5 m, the reader knew the forecast. One paddler seen.
 - **Arrifana** 08:35–08:37: 1.7 m seen, 1.7 m forecast (estimated); some close-outs; lip soft, 21 surfers. About two minutes of running video. Waves about 14 s apart. One good left from the middle of the group towards the harbour, one wave broke as a long wall. Size against the rider, plus or minus 0.3 m, the reader knew the forecast.
 - **Arrifana** 09:08–09:10: 1.8 m seen, 1.7 m forecast (estimated); open faces; 20 surfers. Looks every few seconds on running video. Three open, one closing (the biggest set), one unclear. One left ran open for more than ten seconds. The reader knew the forecast. Plus or minus 0.3 m.
-- **Amado** 09:09–09:13: 2.2 m seen, 2.5 m forecast (estimated); open faces; 7 surfers. Read by a helper that did not know the forecast, 1.8 to 2.6 m, by a sitting surfer and by camera height. Of 11 waves 3 closed, 3 open, 5 unclear.
-- **Luz** 09:17–09:19: 0.8 m seen, 0.7 m forecast (estimated); some close-outs; 3 surfers. Read by a helper that did not know the forecast, 0.55 to 1.1 m, against walkers. Of 7 waves 4 closed, 1 open, 2 unclear.
+- **Amado** 09:09–09:13: 2.2 m seen, 2.5 m forecast (estimated); some close-outs; 1.3 m in between, 7 surfers. Read without knowing the forecast, 1.8 to 2.6 m. Closed 3, open 3, unclear 5 of 11 waves.
+- **Luz** 09:17–09:19: 0.8 m seen, 0.7 m forecast (estimated); some close-outs; 0.4 m in between, 3 surfers. Read without knowing the forecast, 0.55 to 1.1 m. Closed 4, open 1, unclear 2 of 7 waves.
+- **Meia Praia** 09:20–09:22: 0.8 m seen, 0.6 m forecast (estimated); some close-outs; 0.5 m in between, 0 surfers. Read without knowing the forecast, 0.55 to 1.1 m. Closed 2, open 2, unclear 6 of 10 waves.
+- **Praia da Rocha** 09:23–09:26: 1.4 m seen, 0.7 m forecast (estimated); some close-outs; 0.8 m in between, 1 surfers. Read without knowing the forecast, 1.0 to 1.9 m. Closed 4, open 1, unclear 2 of 7 waves.
+- **Amado** 09:27–09:29: 2.5 m seen, 2.5 m forecast (estimated); some close-outs; 1.3 m in between, 4 surfers. Read without knowing the forecast, 1.9 to 3.1 m. Closed 2, open 3, unclear 4 of 9 waves.
+- **Praia da Rocha** 09:30–09:32: 1.4 m seen, 0.7 m forecast (estimated); some close-outs; 0.8 m in between, 3 surfers. Read without knowing the forecast, 1.0 to 2.0 m. Closed 3, open 1, unclear 1 of 5 waves.
+- **Arrifana** 09:33–09:36: 2.2 m seen, 1.7 m forecast (estimated); some close-outs; 1.0 m in between, 14 surfers. Read without knowing the forecast, 1.7 to 2.7 m. Closed 2, open 2, unclear 5 of 9 waves.

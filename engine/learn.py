@@ -26,7 +26,8 @@ CAP = {"height": math.log(1.8), "quality": 2.5}
 HALF_LIFE = 10.0
 SWELL = .12                                  # spread of the miss that belongs to one swell and fades within a day or two
 CAM_SHARE = 1 / 6                            # how far one webcam still moves its own spot, on every coast
-LIVE_SHARE = 1 / 3                           # the same for a look at running video ("live"): whole sets and riders for scale. A choice of the group, 29 Dec 2026, not a fit
+LIVE_SHARE = 1 / 3                           # the same for running video ("live") read by somebody who did not know the forecast ("reader": "blind"). A choice, 29 Dec 2026,
+                                             # not a fit. Who knows the forecast reads too close to it: on that day 1.8 against 2.2 m at Arrifana, half an hour apart
 
 
 def entries():
@@ -217,7 +218,7 @@ def prior_forecast(o, forecasts, *fields):
 def entry(o):
     """What the page and the journal show for one diary entry."""
     said = o.get("predicted_m") if o.get("predicted_m") is not None else o["_model"]
-    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "shape", "lip", "set_gap_min", "set_waves", "small_m", "crowd", "wave_s", "live", "waves_seen", "waves_closed", "waves_open", "dumps", "short", "notes", "by")
+    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "shape", "lip", "set_gap_min", "set_waves", "small_m", "crowd", "wave_s", "live", "waves_seen", "waves_closed", "waves_open", "dumps", "reader", "short", "notes", "by")
     return {k: o.get(k) for k in keep} | {"ratings": ratings(o), "said": None if said is None else round(said, 2), "blind": o.get("predicted_m") is not None}
 
 
@@ -270,7 +271,7 @@ def corrections(raw, today=None):
             o["_model"] = o.get("model_m")
         if o.get("face_m") is not None and (o["_model"] or 0) > .1:
             H.append((o["spot"], max(-1.2, min(1.2, math.log(max(.1, o["face_m"]) / o["_model"]))), age(o),
-                      math.sqrt(company(o, seen)) * (1 if min(o["face_m"], o["_model"]) > .4 else 1.8) * (cam_noise(known[o["spot"]], live=o.get("live")) if o.get("source") == "cam" else 1.6 if o.get("approx") else 1),
+                      math.sqrt(company(o, seen)) * (1 if min(o["face_m"], o["_model"]) > .4 else 1.8) * (cam_noise(known[o["spot"]], live=o.get("live") and o.get("reader") == "blind") if o.get("source") == "cam" else 1.6 if o.get("approx") else 1),
                       date.fromisoformat(o["date"]).toordinal()))   # near flat or not measured: ratios say less
     sure = {}
     size = lambda day=None: {k: math.exp(v) for k, v in posterior(H, base["spots"], "height", day).items()}
