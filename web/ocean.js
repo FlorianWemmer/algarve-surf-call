@@ -560,8 +560,15 @@ float regionalAir() { return 1.-smoothstep(1450.,6000.,cameraPosition.y); }
 vec3 air(vec3 colour, vec3 point, float weight) {
   vec3 path = cameraPosition-point;
   float range = length(path);
-  float down = smoothstep(.1,.85,path.y/max(.01,range));
-  float haze = 1.-exp(-.00048*range*mix(1.,.22,down));
+  // Illustrative coastal air, not a visibility observation. Integrate
+  // aerosol and molecular extinction through two exponential layers.
+  // ACE-2 Sagres optical depth .15 in one 1200 m aerosol layer,
+  // plus molecular extinction at 550 nm.
+  vec2 scale=vec2(1200.,8000.);
+  float eye=abs(cameraPosition.y), ground=max(0.,point.y);
+  vec2 dz=max(vec2(.001),abs(eye-ground)/scale);
+  vec2 density=exp(-min(eye,ground)/scale)*(1.-exp(-dz))/dz;
+  float haze=1.-exp(-range*dot(density,vec2(.15/1200.,.00001356)));
   // A mirrored shore is exposed once, when the water is shaded.
   vec3 tint=cameraPosition.y<0. ? vec3(1.) : sceneTint;
   return mix(colour,vec3(.80,.86,.88),weight*haze)*tint;
