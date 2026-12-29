@@ -5077,7 +5077,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         float west=st.x+.045*smoothstep(0.,8.,world.y);
         float remaining=min(1.-st.x,min(st.y,1.-st.y));
         float edge=min(west,remaining);
-        c=mix(water,c,smoothstep(0.,.042,edge));
+        // Open water takes a long fade, so that the end of the picture never shows as a line. Land keeps the short one.
+        c=mix(water,c,smoothstep(0.,mix(.2,.042,smoothstep(0.,8.,world.y)),edge));
         float relief=0.;
         if (morph>0.) {
           vec2 xy=(st-.5)*vec2(2.,-2.)*halfSpan;

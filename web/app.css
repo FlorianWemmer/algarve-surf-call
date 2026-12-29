@@ -483,8 +483,9 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #top{padding-block:8px}
  #crew{justify-content:safe flex-end;margin-inline:0 -14px;padding-inline:2px 0}
  #home{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,42vw - 150px,540px);gap:var(--gap);align-items:start;padding-top:24px}
- #coast{margin:0;position:sticky;top:96px}
- #scene.dock{height:clamp(460px,calc(100dvh - 148px),clamp(340px,42vw - 150px,540px)*1.3)}
+ /* The map starts and ends level with the column beside it. A longer list scrolls past it. */
+ #coast{margin:0;align-self:stretch;min-height:460px}
+ #scene.dock{position:sticky;top:96px;height:min(100%,100dvh - 120px)}
  #days li{flex:1 1 0}
  .board{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
  .board>div{display:grid;gap:var(--gap)}
@@ -552,7 +553,6 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 @media(min-width:1700px){
  :root{--max:1680px}
  #home{grid-template-columns:minmax(0,1fr) 700px}
- #scene.dock{height:clamp(460px,calc(100dvh - 148px),860px)}
 }
 @media(min-width:1024px){
  /* the webcam as a card beside the 3D view: picture left, what it shows right */
@@ -574,6 +574,5 @@ body:has(#who:not([hidden])) #foot{padding-bottom:calc(112px + env(safe-area-ins
 html:has(#who:not([hidden])){scroll-padding-bottom:104px}
 .brand{min-width:40px}
 .score.big.look{background:var(--warn-tint);color:var(--warn);box-shadow:none}
-.flag.care{color:var(--care)}
 .playday{position:absolute;right:12px;bottom:12px;z-index:4;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:#04222cf2;color:#fff;font-weight:600}
 .playday:hover{background:#0b4f66}

@@ -16,6 +16,9 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 - **The pick comes first, also with a slightly lower score**, when the drive decides; the reason includes the extra drive time.
 - **Groups:** `together()` gives the plan. The list counts whom a beach suits, never an average that hides a zero.
 - **Every value has a label.** An icon never stands alone, except where the column says what it is.
+- **Only real danger stands at the top** (Florian, 29 Dec 2026): official warnings, storms and thunder. Rocks, currents, low tide and sun are plain facts under "Before you surf", without colour. "Look first" on the score stays for a dangerous current, for beginners also for a strong one.
+- **About surfing, not about the drive.** No departure or arrival times anywhere, no directions on the start page. What a webcam showed at one moment stands with the reports of that beach, not on the start page.
+- **The map starts and ends level with the column beside it**, and the open sea fades out softly.
 - **Red-orange is danger.** Amber means think twice. A low score is grey: it is not an error.
 - **Left and right:** currents and places are seen from the sand, with the sea at the top of the map. Waves are named as the surfer rides.
 - **Beginners** see where to stand, never a line to paddle out.
