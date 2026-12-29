@@ -18,3 +18,7 @@ sea floor from the EMODnet high resolution LiDAR of 2011 (DGT, APA, IHPT), CC BY
 
 `shallows.json.gz`: our own estimate of the sea floor on 26 December 2026 from the coastal LiDAR of 2011 (DGT, APA, IHPT through EMODnet, CC BY 4.0)
 and modified Copernicus Sentinel data 2022-2026. Not for navigation.
+
+`landmarks.json`: Pedra da Agulha footprint © OpenStreetMap contributors (way 1330508158, ODbL).
+Summit from DGT and APA coastal LiDAR 2011, published by IHPT through EMODnet
+(590_HR_Lidar_Sul, CC BY 4.0), converted from chart datum to estimated mean sea level.

@@ -432,6 +432,16 @@ def main(now=None, keep=False, raw=None, write=True):
         survey = json.load(file)
     survey["rocks"] = {key: [{"xy": r["xy"], "top": r["top_m"], "foot": r["foot_m"], "outline": r["outline"]}
                              for r in beach["rocks"] if r["kind"] != "under water"] for key, beach in terrain.BEACH.items()}
+    # Distant landmarks outside the survey patch, in the same local metres.
+    def metres(spot, point):
+        origin = xy(spot["lon"], spot["lat"])
+        return [round(1000*(v-u), 1) for u, v in zip(origin, xy(*point))]
+
+    for rock in json.loads((ROOT / "data/geo/landmarks.json").read_text(encoding="utf-8")):
+        for key in rock["spots"]:
+            spot = by_id[key]
+            survey["rocks"][key].append({"way": rock["osm_way"], "xy": metres(spot, rock["summit"]), "top": rock["top_m"], "foot": None,
+                                         "outline": [metres(spot, point) for point in rock["outline"]]})
     template = template.replace("/*SURVEY*/null", json.dumps(survey, separators=(",", ":")))
     # Only the visualisation needs wave headings. Keep the forecast and journals unchanged.
     scene_days = []

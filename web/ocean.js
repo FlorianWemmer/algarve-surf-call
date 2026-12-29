@@ -361,11 +361,15 @@ function headlands(T, spot, grain, reef, tide) {
           vertices[y] = Math.min(vertices[y],foot);
         }
     }
-    stacks.push({outline,east,north,height,foot,isLion});
+    const needle = rock.way===1330508158;
+    stacks.push({outline,east,north,height,foot,isLion,needle});
   }
   refineCliffs(vertices,indices,step);
   const stackStart=vertices.length/3;
-  for (const {outline,east,north,height,foot,isLion} of stacks) {
+  for (const {outline,east,north,height,foot,isLion,needle} of stacks) {
+    // Only the two central LiDAR cells reach the crown of Pedra da Agulha.
+    const profile=needle ? [1.15,1,.57,.53,.32,0] : [1.16,1,.97,.92,.72,0];
+    const levels=needle ? [0,.09,.33,.73,.95,1] : [0,.28,.56,.81,.98,1];
     function contour(band) {
       const ring = [];
       for (let i=0;i<outline.length;i++) {
@@ -375,13 +379,13 @@ function headlands(T, spot, grain, reef, tide) {
           // Correlated vertical fissures break up the sides. The mapped
           // waterline, base and surveyed maximum constrain the silhouette.
           const seam=Math.sin(2.72*u)+.58*Math.cos(.813*u);
-          const r = [1.16,1,.97,.92,.72,0][band]+(band>1 && band<5 ? .055*seam+.025*Math.sin(u*13+band) : 0);
+          const r = profile[band]+(band>1 && band<5 ? .055*seam+.025*Math.sin(u*13+band) : 0);
           const dx = (a[0]+(b[0]-a[0])*j/9-east)*r;
           const dy = (a[1]+(b[1]-a[1])*j/9-north)*r;
           const x = east+dx, y = north+dy;
           // Tonel's crown rises west of its lower, broad eastern shoulder.
           const crown=isLion ? .61+.39*Math.exp(-((dx+10)**2+dy*dy)/41) : 1;
-          const h=foot+(height-foot)*[0,.28,.56,.81,.98,1][band];
+          const h=foot+(height-foot)*levels[band];
           const yTop=band===5 ? height*crown : Math.min(height,h*crown+.34*seam+.21*Math.cos(7*u+band));
           ring.push([c*x-s*y,yTop,-29-s*x-c*y]);
         }
@@ -1213,10 +1217,14 @@ function oceanScene(T, canvas) {
     if (delta) { e.preventDefault(); orbit(...delta); }
   };
   function home() {
-    const tonel=beach.spot.id==='tonel', x=tonel ? 38 : -4, z=tonel ? 21 : -coast.position.z;
+    const tonel=beach.spot.id==='tonel', arrifana=beach.spot.id==='arrifana';
+    const x=tonel ? 38 : -4, z=tonel ? 21 : -coast.position.z;
+    // Look south down Arrifana towards Agulha from closer to the break
+    // than the cliff webcam, keeping the two surfers legible on a phone.
+    const azimuth=tonel ? -1.24 : arrifana ? 1.15 : -.31;
     const c=Math.cos(bearing), s=Math.sin(bearing);
-    travel({x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:tonel ? 78 : 29,
-            yaw:(tonel ? -1.24 : -.31)-bearing,pitch:tonel ? .29 : .18});
+    travel({x:beach.x+c*x-s*z,z:beach.z+s*x+c*z,r:tonel ? 78 : arrifana ? 46 : 29,
+            yaw:azimuth-bearing,pitch:tonel ? .29 : arrifana ? .12 : .18});
   }
   function resetCamera() {
     if (S.overview) { fitted=true; travel(aerial()); }
