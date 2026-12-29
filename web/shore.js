@@ -50,22 +50,25 @@ function metresAfter(t,metres,speed,ramp) {
 }
 
 // The stages of one round, in order. The long ones are walked or paddled, the others have a fixed length.
-const visitStages=['drive','alight','change','unload','walk','leash','wade','mount','out','sit','in','dismount','leave','load','undress','board','away','gone'];
-const fixedStages={alight:6,change:36,unload:4,leash:7,mount:2.4,dismount:2.4,load:4,undress:30,board:6,gone:18};
-// What can be seen when a beach opens: somebody at the edge of the water, somebody coming in, somebody at the car.
-const openings=[['leash',.2],['in',.72],['change',.12],['walk',.45],['leave',.35],['undress',.2],['drive',.45],['out',.5]];
+const visitStages=['drive','alight','change','unload','walk','look','leash','wade','mount','out','sit','in','dismount','leave','load','undress','rest','board','away','gone'];
+const fixedStages={alight:6,change:36,unload:4,look:26,leash:7,mount:2.4,dismount:2.4,load:4,undress:30,rest:40,board:6,gone:12};
+// What can be seen when a beach opens: some watch the waves from the sand, some change at the car, some are on
+// their way back, and about as many are in the water.
+const openings=[['look',.3],['in',.72],['change',.12],['sit',.3],['leave',.35],['out',.5],['rest',.25],['sit',.7]];
 
 // Give some of the surfers a car, a way to the water and a turn. `level` is the ground above the water in
 // the frame of the scene, `bend` the curve of the coast that the water adds to every z.
 function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
-  const seats=route.bases.filter(b=>b.visitor), lanes=route.lanes;
+  const visitors=route.bases.filter(b=>b.visitor), regulars=visitors.filter(b=>!b.extra), lanes=route.lanes;
+  // Friends share a car: one who has a seat among the estimate, and one on top.
+  const pairs=visitors.filter(b=>b.extra).map((b,n)=>[regulars[n],b]);
   route.crew=[];
   // Nobody sits in the seat of somebody who can not get there.
   const vacate=()=>{
     for (const peak of [route,...route.others]) for (let j=peak.bases.length;j--;) if (peak.bases[j].extra && !peak.bases[j].trip) peak.bases.splice(j,1);
     route.bases.forEach((b,i)=>b.i=i);
   };
-  if (!access?.walk || !lanes.length || !seats.length) return vacate();
+  if (!access?.walk || !lanes.length || !pairs.length) return vacate();
   const place=([x,q])=>({x:x-lateral,z:-29-q+offset});
   const gap=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z), wet=(lane,at)=>({x:lane.x,z:-laneDepth+at-bend(lane.x)});
   const dry=(a,b)=>{
@@ -120,7 +123,7 @@ function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
       swept:[...sweep(arrive,kind,1.3,arrive.length-60),...sweep(reverse,kind),...sweep(depart,kind,1.3,0,60)]};
   }
   let next=0;
-  for (const [n,base] of seats.entries()) {
+  for (const [n,pair] of pairs.entries()) {
     // The next place that nobody has to drive through, and that is reached without driving through a car.
     let spot=null;
     while (!spot && next<(access.lot ?? access.own)) {
@@ -130,22 +133,30 @@ function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
     if (!spot) break;
     taken.push(spot);
     const {stall,f,arrive,reverse,depart}=spot, {x,z,yaw}=stall;
-    const door={x:x+1.45*f.z+.35*f.x,z:z-1.45*f.x+.35*f.z}, side={x:x+1.5*f.z-2.3*f.x,z:z-1.5*f.x-2.3*f.z}, gear={x:x-3.5*f.x+.2*f.z,z:z-3.5*f.z-.2*f.x};
-    const enter=ways[0], exit=ways.at(-1), start=Math.min(enter.way.length-1,1);
-    const walk=trackWay([gear,...enter.way.slice(start)],3), wade=trackWay([wet(enter.lane,enter.lane.landing),wet(enter.lane,enter.lane.distance)],1);
-    const leave=trackWay([wet(exit.lane,exit.lane.distance),...exit.way.slice(start).reverse(),gear],3);
-    // Behind everybody else to the own seat, and the same way home.
-    const swim=(lane,seat)=>{
-      const far=Math.max(laneDepth-4,-seat.z+7);
-      return [{x:lane.x,z:-laneDepth+lane.distance},{x:lane.x,z:-far},...Math.abs(lane.x-seat.x)>6 ? [{x:seat.x+4*Math.sign(lane.x-seat.x),z:-far}] : [],{x:seat.x,z:seat.z}];
-    };
-    const out=trackWay(swim(enter.lane,base),7), home=trackWay(swim(exit.lane,base).reverse(),7);
-    const walking=1.32+.1*Math.sin(2.4*base.i), paddling=1.35+.12*Math.sin(5.1*base.i);
-    base.trip={n,base,stall:{x,z,yaw},swept:spot.swept,arrive,reverse,depart,walk,wade,leave,out,home,gear,round:trackWay([door,side,gear],1),walking,paddling,
-      spans:{...fixedStages,drive:strideTime(arrive.length,8.5,8),walk:strideTime(walk.length,walking,1.6),wade:strideTime(wade.length,.75,1),
-        out:strideTime(out.length,paddling,2),in:strideTime(home.length,paddling,2),leave:strideTime(leave.length,walking,1.6),
-        away:strideTime(reverse.length,2,1.2)+1.2+strideTime(depart.length,8.5,8)}};
-    route.crew.push(base);
+    const enter=ways[0], exit=ways.at(-1), start=Math.min(enter.way.length-1,1), walking=1.32+.1*Math.sin(2.4*n);
+    for (const [mate,base] of pair.entries()) {
+      // One gets out on the left and one on the right, and they walk and wade next to each other.
+      const hand=mate ? -1 : 1, beside=(forth,left)=>({x:x+forth*f.x+left*hand*f.z,z:z+forth*f.z-left*hand*f.x});
+      const door=beside(.35,1.45), corner=beside(-2.3,1.5), gear=beside(-3.5,.55);
+      const near=lane=>({...lane,x:lane.x+(mate ? 1.6 : 0)}), into=near(enter.lane), from=near(exit.lane);
+      const walk=trackWay([gear,...enter.way.slice(start,-1),wet(into,into.landing)],3), wade=trackWay([wet(into,into.landing),wet(into,into.distance)],1);
+      const leave=trackWay([wet(from,from.distance),wet(from,from.landing),...exit.way.slice(start,-1).reverse(),gear],3);
+      // Behind everybody else to the own seat, and the same way home.
+      const swim=lane=>{
+        const far=Math.max(laneDepth-4,-base.z+7);
+        return [{x:lane.x,z:-laneDepth+lane.distance},{x:lane.x,z:-far},...Math.abs(lane.x-base.x)>6 ? [{x:base.x+4*Math.sign(lane.x-base.x),z:-far}] : [],{x:base.x,z:base.z}];
+      };
+      const out=trackWay(swim(into),7), home=trackWay(swim(from).reverse(),7), paddling=1.35+.12*Math.sin(5.1*base.i);
+      base.trip={n,mate,hand,base,stall:{x,z,yaw},swept:spot.swept,arrive,reverse,depart,walk,wade,leave,out,home,gear,round:trackWay([door,corner,gear],1),walking,paddling,
+        spans:{...fixedStages,look:fixedStages.look+24*hashed(n+.4),rest:fixedStages.rest+30*hashed(n+.6),
+          drive:strideTime(arrive.length,8.5,8),walk:strideTime(walk.length,walking,1.6),wade:strideTime(wade.length,.75,1),
+          out:strideTime(out.length,paddling,2),in:strideTime(home.length,paddling,2),leave:strideTime(leave.length,walking,1.6),
+          away:strideTime(reverse.length,2,1.2)+1.2+strideTime(depart.length,8.5,8)}};
+      route.crew.push(base);
+    }
+    // On land they wait for each other. Only the way to the own seat and the time there differ.
+    const [a,b]=pair.map(p=>p.trip.spans);
+    for (const name of ['walk','wade','leave']) a[name]=b[name]=Math.max(a[name],b[name]);
   }
   vacate();
   // Everybody needs the same time for a round, who has a short way stays in the water longer. They sit for a third of it.
@@ -160,9 +171,10 @@ function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
     const [name,share]=openings[trip.n%openings.length];
     trip.lead=trip.starts[name]+share*trip.spans[name];
   }
-  // Two who would meet in the car park come a little earlier or later.
-  for (const [n,{trip}] of route.crew.entries()) {
-    const others=route.crew.slice(0,n).map(b=>b.trip), wanted=trip.lead;
+  // Two cars that would meet in the car park come a little earlier or later.
+  const drivers=route.crew.map(b=>b.trip).filter(t=>!t.mate);
+  for (const [n,trip] of drivers.entries()) {
+    const others=drivers.slice(0,n), wanted=trip.lead;
     const meets=()=>['drive','away'].some(name=>{
       for (let t=0;t<trip.spans[name];t+=.8) {
         const clock=trip.starts[name]+t-trip.lead, {car}=tripAt(trip,clock);
@@ -171,6 +183,7 @@ function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
       return false;
     });
     for (let j=1;j<=40 && meets();j++) trip.lead=wanted+6*Math.ceil(j/2)*(j%2 ? 1 : -1);
+    for (const {trip:other} of route.crew) if (other.n===trip.n) other.lead=trip.lead;
   }
 }
 const roundTime=(trip,clock)=>{ const t=clock+trip.lead; return t-trip.cycle*Math.floor(t/trip.cycle); };
@@ -189,7 +202,7 @@ function tripAt(trip,clock) {
   const ease=(a,b)=>{ const v=Math.min(1,Math.max(0,(u-a)/(b-a))); return v*v*(3-2*v); };
   const car={...trip.stall,kind:ownKind(trip.n),roll:0,gate:0,moving:false};
   const person={stage:name,share,u,side:0,walked:0,stride:0,dress:0,carry:0,...trip.gear,yaw:trip.stall.yaw};
-  const foot=(way,metres,speed,side=1.1)=>{
+  const foot=(way,metres,speed,side=1.1+.6*trip.hand)=>{
     const s=metresAfter(u,metres,speed,1.6), end=strideTime(metres,speed,1.6);
     Object.assign(person,way.at(s,side),{walked:s,stride:Math.min(ease(0,1.4),1-ease(end-1.4,end))});
   };
@@ -218,27 +231,30 @@ function tripAt(trip,clock) {
     const v=name==='alight' ? u-1 : spans.board-1-u;
     if (v<=0) return {name,car,person:null};
     const smooth=(a,b)=>{ const w=Math.min(1,Math.max(0,(v-a)/(b-a))); return w*w*(3-2*w); };
-    const {x,z,yaw}=trip.stall, seat={x:x+.45*Math.cos(yaw)+.2*Math.sin(yaw),z:z-.45*Math.sin(yaw)+.2*Math.cos(yaw)};
+    const {x,z,yaw}=trip.stall, seat={x:x+.45*trip.hand*Math.cos(yaw)+.2*Math.sin(yaw),z:z-.45*trip.hand*Math.sin(yaw)+.2*Math.cos(yaw)};
     const p=v<1 ? between(seat,trip.round.point(0),smooth(0,1)) : trip.round.point(trip.round.length*smooth(1,5));
     Object.assign(person,p,{stoop:1-smooth(.1,1.1),stride:smooth(1,1.8)*(1-smooth(4.2,5)),walked:trip.round.length*smooth(1,5),
-      yaw:yaw+Math.PI*(name==='alight' ? .5+.5*smooth(1,1.8)+.25*smooth(3,3.4)+.75*smooth(4.2,5) : .25*smooth(3,3.4)*(1-smooth(4.2,5))+.5*(1-smooth(.3,1)))});
+      yaw:yaw+trip.hand*Math.PI*(name==='alight' ? .5+.5*smooth(1,1.8)+.25*smooth(3,3.4)+.75*smooth(4.2,5) : .25*smooth(3,3.4)*(1-smooth(4.2,5))+.5*(1-smooth(.3,1)))});
     car.gate=name==='alight' ? smooth(4.2,5) : smooth(4,5);
     return {name,car,person};
   }
-  if (['change','undress','unload','load'].includes(name)) {
+  if (['change','undress','unload','load','rest'].includes(name)) {
     car.gate=1-(name==='unload' ? ease(2,3.6) : name==='load' ? 1-ease(.2,1.6) : 0);
-    const free=name==='change' ? share : name==='undress' ? 1-share : 1;
+    const free=name==='change' ? share : name==='undress' ? 1-share : name==='rest' ? 0 : 1;
     Object.assign(person,{dress:free,changing:name==='change' || name==='undress',carry:name==='unload' ? ease(.4,3.2) : name==='load' ? 1-ease(.6,3.4) : 0});
     // Turn towards the way at the end, and to the boot at the beginning.
     const way=name==='unload' ? trip.walk.at(.5).yaw : name==='load' ? trip.leave.at(trip.leave.length-.5).yaw : person.yaw;
     person.yaw+=turnTo(person.yaw,way)*(name==='unload' ? ease(2.6,4) : 1-ease(0,1.2));
+    // Back in dry clothes they turn to each other and talk about the waves.
+    if (name==='rest') person.yaw-=trip.hand*1.25*ease(.5,2.2)*(1-ease(spans.rest-2.2,spans.rest-.5));
     return {name,car,person};
   }
   Object.assign(person,{dress:1,carry:1});
   if (name==='walk') foot(trip.walk,trip.walk.length,trip.walking);
-  else if (name==='leash') {
-    Object.assign(person,trip.walk.at(trip.walk.length),{kneel:ease(.5,1.6)*(1-ease(4.6,5.8))});
-    person.yaw+=turnTo(person.yaw,trip.wade.at(.5).yaw)*ease(5.2,7);
+  else if (name==='look' || name==='leash') {
+    // They stop on the sand and watch a few waves before the leash goes on.
+    Object.assign(person,trip.walk.at(trip.walk.length),{kneel:name==='leash' ? ease(.5,1.6)*(1-ease(4.6,5.8)) : 0});
+    person.yaw+=turnTo(person.yaw,trip.wade.at(.5).yaw)*(name==='look' ? ease(.2,2) : 1);
   }
   else if (name==='wade') { foot(trip.wade,trip.wade.length,.75,0); person.wading=true; }
   else if (name==='leave') foot(trip.leave,trip.leave.length,trip.walking);
@@ -631,7 +647,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     for (const {way} of roads) for (const side of [-1.55,1.55]) sweep(way,1,side).forEach(keep);
     for (const trip of trips) {
       [...trip.swept,...sweep(trip.arrive,1,1.3),...sweep(trip.depart,1,1.3),{...trip.stall,kind:ownKind(trip.n)}].forEach(keep);
-      for (const way of [trip.walk,trip.leave]) for (let s=0;s<way.length;s+=1.5) keep({...way.at(s,1.1),length:1,width:1.6});
+      for (const way of [trip.walk,trip.leave]) for (let s=0;s<way.length;s+=1.5) keep({...way.at(s,1.1),length:1,width:2.4});
     }
     const blocked=spot=>{
       const i=Math.floor(spot.x/8), j=Math.floor(spot.z/8);
@@ -691,7 +707,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
       if (rounds.size>200) rounds.clear();
       for (let q=0;q<way.length && clear;q+=5) {
         const p=at(q), when=(q+loop*(round-j/8-.09*hashed(k+.3)))/speed, meets=other=>other && boxesTouch(p,other,.6);
-        clear=!trips.some(trip=>meets(tripAt(trip,when).car));
+        clear=!trips.some(trip=>!trip.mate && meets(tripAt(trip,when).car));
         for (let m=0;m<n && clear;m++) for (let i=0;i<8 && clear;i++) clear=!meets(passing(m,i,when));
       }
       rounds.set(key,clear);
@@ -713,7 +729,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
       }
       for (const {trip,i} of route.crew ?? []) {
         const {car:own,person}=tripAt(trip,clock);
-        if (own && seen(own,700)) car({...own,lights:own.moving ? 1 : 0,brake:own.backwards ? 1 : 0,paint:paints[(3*trip.n+1)%paints.length]});
+        if (own && !trip.mate && seen(own,700)) car({...own,lights:own.moving ? 1 : 0,brake:own.backwards ? 1 : 0,paint:paints[(3*trip.n+1)%paints.length]});
         if (person && !person.water && seen(person,160)) {
           shade(person.x,person.z,person.yaw,[.17,.11,.05,1.62*(1-.3*(person.kneel??0))]);
           if (person.carry===1) shade(person.x+.3*Math.cos(person.yaw),person.z-.3*Math.sin(person.yaw),person.yaw,[.05,.95,.75,1.25]);

@@ -4353,7 +4353,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   }));
 }
 
-const maxWaiting=40, maxCrew=8, maxPeaks=5, maxPeople=maxWaiting+maxCrew;
+const maxWaiting=40, maxCrew=16, maxPeaks=5, maxPeople=maxWaiting+maxCrew;
 // The estimate covers the whole beach. Everybody waits at one of its peaks,
 // most of them where most people surf.
 function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion) {
@@ -4456,9 +4456,9 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion) {
   const others=peaks.slice(1).map(peak=>({...peak,seats:gather(peak,peak.count),limit:runs([peak.x-6,peak.x,peak.x+6])})).filter(p=>p.seats.length);
   for (const {seats} of others) for (const seat of seats) seat.away=true;
   // Some of them come and go. Who is on the sand or at the car is not part of the estimate, which counts
-  // the people in the water. About half of the crew is ashore, so every second one has a seat on top.
+  // the people in the water. More than half of the crew is ashore, so every second one has a seat on top.
   if (lanes.length) {
-    const own=survey.access?.[spot.id]?.own ?? 0, pairs=Math.floor(Math.min(maxCrew,own,Math.max(2,Math.ceil(everyone/3)))/2);
+    const own=survey.access?.[spot.id]?.own ?? 0, pairs=Math.min(maxCrew/2,own,Math.max(2,Math.ceil(everyone/3)));
     const open=b=>!b.attempt && !b.follow && lanes.every(l=>{
       const far=Math.max(laneDepth-4,7-b.z), steps=Math.ceil(Math.abs(l.x-b.x)/8);
       for (let i=0;i<=steps;i++) {
@@ -5681,8 +5681,10 @@ function makeRider(T,scene,sea,camera,contact,volume) {
   }
   // A board on the rack lies on its deck, the fins up.
   const rack=new T.Quaternion(), carried=new T.Quaternion(), tilt=new T.Euler();
-  function racked(car,x,z,yaw,floor) {
-    const {y,pitch}=carStands(car,ground), c=Math.cos(yaw), s=Math.sin(yaw), dx=car.x-x, dz=car.z-z, turn=car.yaw-yaw;
+  function racked(car,hand,x,z,yaw,floor) {
+    // Two boards lie next to each other.
+    const {y,pitch}=carStands(car,ground), c=Math.cos(yaw), s=Math.sin(yaw), turn=car.yaw-yaw;
+    const dx=car.x+.29*hand*Math.cos(car.yaw)-x, dz=car.z-.29*hand*Math.sin(car.yaw)-z;
     rack.setFromEuler(tilt.set(-pitch,turn,Math.PI,'YXZ'));
     return point(c*dx-s*dz,y+carKinds[car.kind].rack-floor,s*dx+c*dz);
   }
@@ -5697,7 +5699,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
       dive.set(0,0);
       angles.set(yaw,0);
       anchor.set(x,floor,z+bendAt(sea.bay.value,sea.halfWidth.value,x));
-      const at=racked(trip.car,x,z,yaw,floor);
+      const at=racked(trip.car,base.trip.hand,x,z,yaw,floor);
       bone.quaternion.copy(rack);
       part(at,1+.05*Math.sin(seed),1,boardLength,boards[i%boards.length],board);
       grounded=0;
@@ -5750,7 +5752,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
     const held=point(.29*smooth(stand,0,.7),.02+.99*stand-.3*kneel,.06*stand);
     if (carry<1) {
       // Over the head from the roof to under the arm, and back up.
-      const up=racked(car,anchor.x,anchor.z-bendAt(sea.bay.value,sea.halfWidth.value,anchor.x),yaw,floor);
+      const up=racked(car,base.trip.hand,anchor.x,anchor.z-bendAt(sea.bay.value,sea.halfWidth.value,anchor.x),yaw,floor);
       carried.copy(bone.quaternion);
       held.lerp(up,1-carry);
       held.y+=.55*Math.sin(Math.PI*carry);
