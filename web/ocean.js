@@ -2173,7 +2173,8 @@ function tonelStack(spot) {
   if (rock) return {outline,east,north,rock,height:rock.top,foot:rock.foot??-3};
 }
 
-const sandSetbacks=[0,12,4,0,8,16,0,4], sandGroups=sandSetbacks.length;
+const sandSetbacks=[0,12,4,0,8,16,0,4,12,0,8,4,16,0];
+const partySize=5, beachCapacity=sandSetbacks.length*partySize;
 // Illustrative figures only. Start on the same surveyed shore as swash,
 // and check the whole path against the rendered bed and local orthophoto.
 function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
@@ -2198,11 +2199,11 @@ function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
   const edge=edgeProfile.value.image.data;
   const shore=i=>(edge[i]*256+edge[i+1])/32-800;
   const paths=[];
-  for(let j=0;j<110 && paths.length<sandGroups;j++) {
+  for(let j=0;j<110 && paths.length<sandSetbacks.length;j++) {
     const col=Math.ceil(j/2)*(j%2 ? -1 : 1), i=4*((profileSize-1)/2+col);
     if(!edge[i+2] || edge[i+2]>200 || !edge[i-2] || !edge[i+6]) continue;
     const x=col*lateralStep-coast.position.x, slope=(shore(i+4)-shore(i-4))/(2*lateralStep);
-    const spacing=10+2*Math.min(4,paths.length);
+    const spacing=11+Math.min(3,paths.length);
     if(Math.abs(slope)>1 || paths.some(p=>Math.abs(p.x-x)<spacing)) continue;
     // Offset groups inland when the dry strip is wide enough.
     let limit=159, slot=null;
@@ -2248,7 +2249,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
         gl_FragColor=vec4(air(shade*(vec3(.58,.61,.66)+.14*n.y+vec3(.72,.63,.50)*sun),point,1.),1.);
       }`
   });
-  const mesh=new T.InstancedMesh(new T.SphereGeometry(1,8,6),material,sandGroups*2*21);
+  const mesh=new T.InstancedMesh(new T.SphereGeometry(1,8,6),material,beachCapacity*21);
   mesh.setColorAt(0,new T.Color());
   mesh.frustumCulled=false;
   mesh.visible=false;
@@ -2282,25 +2283,29 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
     mesh.position.y-=tide.value;
     mesh.count=0;
     const ground=coast.geometry.userData.height, time=clock.value;
-    for(const [pair,path] of paths.entries()) {
+    for(const [group,path] of paths.entries()) {
       if(Math.hypot(path.x+mesh.position.x-eye.x,path.z+mesh.position.z-eye.z)>350) continue;
-      const seated=pair===1 || pair===4 || pair===6, standing=pair===2 || pair===7;
-      const u=.21*time+(seed%13)*.47+pair*1.39;
+      const seated=group%5===1 || group%5===4, standing=group%5===2;
+      const u=.21*time+(seed%13)*.47+group*1.39;
       const range=4.6/Math.hypot(1,path.slope);
-      const resting=seated || standing, count=pair && (seed+pair*pair)%5===2 ? 1 : 2;
+      const resting=seated || standing;
+      // Walkers share a narrow track. On wider patches friends sit
+      // facing the water or gather in a loose circle to talk.
+      const count=resting ? 3+(seed+group)%3 : 2+(seed+group)%2;
       for(let i=0;i<count;i++){
-        const across=i-(count-1)*.5;
-        const run=resting ? 1.1*across : range*Math.sin(u);
-        const x=path.x+run, z=path.z+path.slope*run+(resting ? 0 : across*1.42);
+        const across=i-(count-1)*.5, angle=i*2*Math.PI/count+.37*group;
+        const run=standing ? .89*Math.sin(angle) : seated ? 1.13*across : range*Math.sin(u);
+        const inset=standing ? .89*Math.cos(angle) : seated ? .32*Math.cos(angle) : across*.91;
+        const x=path.x+run, z=path.z+path.slope*run+inset;
         const y=ground(x,z), speed=Math.cos(u);
-        const yaw=resting ? Math.PI+(standing ? 2.1 : .62)*across+.28*path.slope : Math.atan2(speed,.085+path.slope*speed);
+        const yaw=resting ? Math.PI+(standing ? angle : .23*across+.28*path.slope) : Math.atan2(speed,.085+path.slope*speed);
         const c=Math.cos(yaw),s=Math.sin(yaw);
         const p=(a,b,d)=>new T.Vector3(x+c*a+s*d,y+b,z+c*d-s*a);
         const duration=1.23-.08*i, cycle=time/duration+.2*i;
         const step=2*Math.PI*cycle, stride=resting ? 0 : Math.abs(speed);
-        const hip=seated ? .135 : .87-.06*i+.018*Math.cos(2*step)*stride;
-        contacts[2*pair+i].set(x,y,z,hip+.84);
-        const id=seed+2*pair+i, chest=hip+.35, skin=complexions[id%complexions.length];
+        const hip=seated ? .135 : .87-.03*(i%3)+.018*Math.cos(2*step)*stride;
+        contacts[group*partySize+i].set(x,y,z,hip+.84);
+        const id=seed+group*partySize+i, chest=hip+.35, skin=complexions[id%complexions.length];
         const shirt=coat[id%coat.length], trousers=pants[id%pants.length], hair=id%3===1 ? 0x795335 : 0x352620;
         bone.rotation.set(0,yaw,0);
         part(p(0,hip,0),.175,.14,.137,trousers);
@@ -2335,7 +2340,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
           part(ankle,.058,.05,.13,0x28282b);
           const arm=p(.222*side,chest-.09,seated ? (stretch ? -.14 : .28) : -.10*swing);
           const hand=p(.196*side,seated ? (stretch ? .06 : .445) : hip-.115,seated ? (stretch ? -.23 : .49) : .125-.24*swing);
-          if(standing && count===2 && side===(i ? 1 : -1)){
+          if(standing && i===group%count && side===1){
             const gesture=.5+.5*Math.sin(7*u+3*i);
             hand.y+=.29+.19*gesture;
             hand.x+=s*(.18+.07*gesture);
@@ -2509,7 +2514,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
   return new T.Mesh(geometry,new T.ShaderMaterial({
     extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},
-      figures:{value:Array.from({length:2*sandGroups},()=>new T.Vector4(0,0,0,0))},
+      figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
       beliche:{value:spot.id==='beliche' ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
@@ -2529,7 +2534,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
       uniform sampler2D grain;
       uniform vec3 sunDir;
       uniform float schist, beliche, zavial, directSun, mapped, foreshore, recentHigh;
-      uniform vec4 figures[${2*sandGroups}];
+      uniform vec4 figures[${beachCapacity}];
       uniform vec4 bedFrame;
       uniform sampler2D ortho;
       uniform float clock,omega,k,face;
@@ -2638,15 +2643,21 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         colour*=vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct;
         // Soft contact under nearby walkers and seated figures.
         if(cameraPosition.y>0. && cameraPosition.y<320. && point.y>.2 && bed.y<4.6 && up>.93){
-          for(int i=0;i<${2*sandGroups};i++){
-            vec4 f=figures[i];
-            vec2 q=bed.xz-f.xz;
-            float d=dot(q,q);
-            if(f.w<=0. || d>64.) continue;
-            float t=clamp(-dot(q,sunDir.xz)/max(.001,1.-sunDir.y*sunDir.y),0.,
-                          max(0.,f.w+f.y-bed.y)/max(.14,sunDir.y));
-            float shade=1.-smoothstep(.06,.21+.055*t,length(q+t*sunDir.xz));
-            colour*=1.-.23*(1.-smoothstep(.006,.30,d))-.66*direct*shade;
+          // Discard distant groups before evaluating individual shadows.
+          for(int first=0;first<${beachCapacity};first+=${partySize}){
+            vec4 start=figures[first];
+            vec2 gap=bed.xz-start.xz;
+            if(start.w<=0. || dot(gap,gap)>196.) continue;
+            for(int i=0;i<${partySize};i++){
+              vec4 f=figures[first+i];
+              vec2 q=bed.xz-f.xz;
+              float d=dot(q,q);
+              if(f.w<=0. || d>64.) continue;
+              float t=clamp(-dot(q,sunDir.xz)/max(.001,1.-sunDir.y*sunDir.y),0.,
+                            max(0.,f.w+f.y-bed.y)/max(.14,sunDir.y));
+              float shade=1.-smoothstep(.06,.21+.055*t,length(q+t*sunDir.xz));
+              colour*=1.-.23*(1.-smoothstep(.006,.30,d))-.66*direct*shade;
+            }
           }
         }
         // Keep detail in the brightest rock while retaining diffuse colour.
@@ -2790,7 +2801,7 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
   // allowing for the same wave excursion as the offshore seats.
   function clear(x,d) {
     // Leave the full shore lane free even while its surfer is at sea.
-    if (bases.some(b=>b.trip && Math.abs(b.x-x)<4 && d<4-b.z && d> -b.z-b.trip.distance-4)) return false;
+    if (bases.some(b=>b.trip && Math.abs(b.x-x)<4 && d<4-b.z && d> -b.z-b.trip.landing-4)) return false;
     const q=offset+d-29+bendAt(arc,width,x);
     const reach=1.4+Math.min(.72/k,1.4*excursion);
     const e=c*x+s*q, n=-s*x+c*q;
@@ -2820,44 +2831,50 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
   // Reserve a flank of the actual lineup for shore traffic. Trace a
   // continuous wet strip to a gently shelving edge. Reject rocks, an
   // intervening shoal, or an unsurveyed end instead of crossing them.
-  function beachDistance(base) {
+  function shorePath(base) {
     const {x,z}=base;
-    if (Math.abs(x)<18 || Math.abs(x)>150 || z< -64 || z> -29) return 0;
-    if (bases.some(b=>b!==base && Math.abs(b.x-x)<5 && b.z>z-5)) return 0;
+    if (Math.abs(x)<18 || Math.abs(x)>150 || z< -64 || z> -29) return;
+    if (bases.some(b=>b!==base && Math.abs(b.x-x)<5 && b.z>z-5)) return;
     const start=offset-z-29+bendAt(arc,width,x);
     function depth(at,side=0) {
       const q=start-at;
       return tide-groundAt(spot,c*(x+side)+s*q,-s*(x+side)+c*q);
     }
-    let end=0;
-    for(let at=0;at<=250;at+=2){
+    let distance=0, waterline=0;
+    const levels=[];
+    for(let at=0;at<=265;at++){
       const h=depth(at);
-      if (!Number.isFinite(h)) return 0;
+      if (!Number.isFinite(h)) return;
       const q=start-at, e=c*x+s*q, n=-s*x+c*q;
-      if (rocks.some(([u,v,r])=>Math.hypot(e-u,n-v)<r+3)) return 0;
-      if (h<=0) {
-        const rise=-depth(at+6);
-        if (end<24 || at-end>40 || !(rise>=.08 && rise<=1.1)) return 0;
-        return end;
-      }
-      if (depth(at,-2)<.1 || depth(at,2)<.1) {
-        if(h>.45) return 0;
-      }
+      if (rocks.some(([u,v,r])=>Math.hypot(e-u,n-v)<r+3)) return;
+      levels.push(-h);
       if(h>=.62) {
-        if(end && at-end>2) return 0;
-        end=at;
+        if(distance && at-distance>1) return;
+        distance=at;
       }
+      if (h>.45 && (depth(at,-2)<.1 || depth(at,2)<.1)) return;
+      if (!waterline && h<=0) {
+        if (distance<24 || at-distance>40) return;
+        waterline=at;
+      }
+      if (h<.62 && distance) {
+        // Keep the board and both feet clear of steep banks and ledges.
+        if (Math.abs(levels[at]-levels[at-1])>.2 ||
+            [-1,1].some(side=>!(Math.abs(depth(at,side)-h)<=.2))) return;
+      }
+      if (!waterline) continue;
+      if (h>0 || at-waterline>14 || -h>1.1) return;
+      if (at-waterline>=6 && -h>=.3) return {distance,landing:at,levels};
     }
-    return 0;
   }
   if (crowd && visible>=5) {
     const candidates=bases.filter(b=>!b.attempt && !b.follow).sort((a,b)=>Math.abs(b.x)-Math.abs(a.x));
     let first=0;
     for(const b of candidates) {
       if (b.x*first>0) continue;
-      const distance=beachDistance(b);
-      if(!distance) continue;
-      b.trip={distance,out:!first};
+      const path=shorePath(b);
+      if(!path) continue;
+      b.trip={...path,out:!first};
       if(first || visible<12) break;
       first=b.x;
     }
@@ -2921,7 +2938,7 @@ function makeRider(T,scene,sea,camera,contact) {
     uniforms:sea,
     vertexShader: waves + `
       attribute vec4 stance;
-      attribute vec3 duck;
+      attribute vec4 duck;
       varying vec4 materialNormal;
       varying vec3 toEye;
       varying vec3 tint;
@@ -2937,6 +2954,13 @@ function makeRider(T,scene,sea,camera,contact) {
         vec3 centre = surface;
         centre.y = mix(centre.y,-.55,duck.x);
         vec3 forward = normalize(mix(normalize(bow-tail),dir,duck.x)+vec3(0.,duck.y,0.));
+        // A planted foot follows the fixed, curved coastline. Remove
+        // both orbital displacement and board pitch during the transfer.
+        if(duck.w>0.){
+          float bend=halfWidth>0. ? contour(origin.x) : 0.;
+          centre=mix(centre,origin-vec3(0.,0.,bend),duck.w);
+          forward=normalize(mix(forward,dir,duck.w));
+        }
         vec3 right = normalize(cross(vec3(0.,1.,0.),forward));
         vec3 up = cross(forward,right);
         mat3 basis = mat3(right*cos(pose.y)+up*sin(pose.y),up*cos(pose.y)-right*sin(pose.y),forward);
@@ -2995,7 +3019,7 @@ function makeRider(T,scene,sea,camera,contact) {
   scene.add(model);
   function batch(geometry,capacity) {
     geometry.setAttribute('stance',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
-    geometry.setAttribute('duck',new T.InstancedBufferAttribute(new Float32Array(capacity*3),3));
+    geometry.setAttribute('duck',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
     const mesh = new T.InstancedMesh(geometry,material,capacity);
     // Compile with the instanceColor attribute before the first pose.
     mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3);
@@ -3144,7 +3168,7 @@ function makeRider(T,scene,sea,camera,contact) {
   const point = (x,y,z) => new T.Vector3(x,y,z);
   const fall = new T.Matrix4(), pivot = new T.Matrix4(), foam = new T.Color(.94,1.04,1.07);
   const mirrorPose=new T.Matrix4().makeScale(-1,1,1);
-  let falling, rightHand=false, joining=0;
+  let falling, rightHand=false, joining=0, grounded=0;
   const seated=new T.Object3D();
   function part(p,r,h,w,color=suit,mesh=rounded) {
     bone.position.copy(p);
@@ -3155,7 +3179,7 @@ function makeRider(T,scene,sea,camera,contact) {
     if (rightHand) bone.matrix.premultiply(mirrorPose).multiply(mirrorPose);
     mesh.geometry.attributes.stance.setXYZW(mesh.count,anchor.x,anchor.z,angles.x,angles.y);
     // Pack the surface gloss with dive depth and pitch in the same instance buffer.
-    mesh.geometry.attributes.duck.setXYZ(mesh.count,dive.x,dive.y,mesh===board ? 1 : color===skin ? .09 : .62);
+    mesh.geometry.attributes.duck.setXYZW(mesh.count,dive.x,dive.y,mesh===board ? 1 : color===skin ? .09 : .62,grounded);
     bone.matrix.elements[13]+=anchor.y;
     if (joining>0) {
       mesh.getMatrixAt(mesh.count,pivot);
@@ -3379,19 +3403,27 @@ function makeRider(T,scene,sea,camera,contact) {
     }
     return {yaw,travelYaw,distance,track,height,breaking,lip,stance,drive,diveTime:dives ? dt : Infinity};
   }
-  // Distances in the beach frame are metres. Integrate a two-second
-  // acceleration and coast to a stop before turning in the shallows.
+  // Reverse the same route on re-entry. Slow to a stop to dismount
+  // in knee-deep water and again to turn on dry sand.
   function shoreMotion(base,i,clock) {
-    const {distance,out}=base.trip;
-    const speed=1.15+.18*Math.sin(i*2.4), leg=distance/speed+2;
+    const {distance,landing,levels,out}=base.trip;
+    const speed=1.15+.18*Math.sin(i*2.4), swim=distance/speed+2;
+    const transfer=2.1, walk=landing-distance+2, leg=swim+transfer+walk;
     const pause=7, span=2*leg+pause, cycle=span+95+5*i;
-    const time=clock+(out ? span-Math.min(24,leg*.72) : Math.min(12,leg*.35));
+    const time=clock+(out ? span-Math.min(24,swim*.72) : Math.min(12,swim*.35));
     const t=time-cycle*Math.floor(time/cycle);
-    const u=Math.max(0,Math.min(leg,t,span-t));
-    const at=speed*(u<2 ? u*u/4 : u>leg-2 ? leg-2-(leg-u)**2/4 : u-1);
+    const u=clamp(Math.min(t,span-t),0,leg);
+    const travel=(v,end)=>v<2 ? v*v/4 : v>end-2 ? end-2-(end-v)**2/4 : v-1;
+    const walked=travel(Math.max(0,u-swim-transfer),walk);
+    const at=speed*travel(Math.min(u,swim),swim)+walked;
     const z=base.z+at, x=base.x;
     const yaw=Math.PI*(smooth(t,leg+1,leg+pause-1)+smooth(t,cycle-4,cycle));
-    const effort=smooth(u,0,2)*(1-smooth(u,leg-2,leg));
+    const effort=smooth(u,0,2)*(1-smooth(u,swim-2,swim));
+    const stand=smooth(u,swim,swim+transfer);
+    const j=Math.min(landing-1,Math.floor(at));
+    const floor=lerp(levels[j],levels[j+1],at-j);
+    const stride=smooth(walked,0,.65)*(1-smooth(at,landing-.65,landing));
+    const step=(t<leg ? walked : 2*(landing-distance)-walked)/1.2;
     const phase=boardPhase(x,z), peak=tau*Math.round(phase/tau);
     const elapsed=(phase-peak)/sea.omega.value;
     const wall=sectionAt(x,-z,clock-elapsed,peak);
@@ -3399,7 +3431,7 @@ function makeRider(T,scene,sea,camera,contact) {
     const dive=t>leg+pause && t<cycle-4 && distance-at>12 && needsDive(wall,-z);
     const dt=elapsed/Math.min(1,tau/sea.omega.value/6);
     const brace=dive ? smooth(dt,-2.8,-1.85)*(1-smooth(dt,1.35,2.7)) : 0;
-    return {...wall,yaw,travelYaw:0,distance:-at,track:0,
+    return {...wall,yaw,travelYaw:0,distance:-at,track:0,stand,floor,stride,step,
       stance:Math.max(brace,effort),diveTime:dive ? dt : Infinity};
   }
   function waitForSet(base,i,turn=0) {
@@ -3416,7 +3448,9 @@ function makeRider(T,scene,sea,camera,contact) {
     // A seated surfer looks around, balances on the rails and sculls.
     // Blend back into the same grip and dive as the body goes prone.
     const sit=1-smooth(prone,0,.34), build=Math.sin(seed), width=1+.072*build;
-    if (!turn) scull(yaw,sit);
+    const {stand=0,floor=0,stride=0,step=0}=motion;
+    grounded=stand;
+    if (!turn && !stand) scull(yaw,sit);
     const scan=sit*(.66*Math.sin(.61*clock+seed)+.37*Math.cos(.34*clock-2*seed));
     const twist=.4*scan, sweep=Math.sin(.92*clock+seed);
     const lean=.15+.064*build+.047*Math.cos(.93*clock+seed)+.10*sweep*sweep;
@@ -3428,7 +3462,16 @@ function makeRider(T,scene,sea,camera,contact) {
     // Lower body and board together. On flat water the 35 L hull
     // displaces ~31 L prone and ~34 L seated, up from ~2 L unloaded.
     anchor.y=-(.05+.012*sit)*(1-duck);
-    part(point(0,.02,0),1+.05*build,1,boardLength,boards[i%boards.length],board);
+    const swing=stride*Math.sin(2*Math.PI*step);
+    if(stand){
+      anchor.y=lerp(anchor.y,floor,stand);
+      angles.y*=1-stand;
+      const rise=.87-.04*swing*swing;
+      hip.lerp(point(0,rise,0),stand);
+      collar.lerp(point(0,rise+.51,.045),stand);
+      bone.rotation.z=smooth(stand,.38,1)*Math.PI/2;
+    }
+    part(point(.29*smooth(stand,0,.7),.02+.99*stand,.06*stand),1+.05*build,1,boardLength,boards[i%boards.length],board);
     const strokePhase=clock*(4.3+.21*Math.sin(seed))+seed-Math.PI/2;
     const drive=motion.drive??1;
     const paddle=drive*smooth(prone,0,.56);
@@ -3454,11 +3497,19 @@ function makeRider(T,scene,sea,camera,contact) {
       if (side===1) ankle.lerp(tailFoot(.02,.037,boardLength),grip);
       else ankle.add(point(-.05*kick,.54*kick,.22*kick));
       const bend=.55-1.15*prone-(side===1 ? .75*grip : 0);
-      const knee=joint(socket,ankle,point(1.2*side,-bend,bend),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
+      if(stand){
+        // Hold the foot fixed during the support half of each stride.
+        const phase=T.MathUtils.euclideanModulo(step+(side>0 ? .75 : .25),1);
+        const advance=smooth(phase,.5,1);
+        const lift=.105*stride*Math.sin(Math.PI*advance);
+        const reach=1.2*stride*(.25-phase+advance);
+        ankle.lerp(point(.105*side,.045+lift,reach),stand);
+      }
+      const knee=joint(socket,ankle,point(1.2*side*(1-stand),-bend,lerp(bend,1,stand)),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
       limb(socket,knee,.087);
       limb(knee,ankle,.061);
       part(knee,.064,.07,.068);
-      bone.rotation.x=1.1*(1-prone)+.23*pedal;
+      bone.rotation.x=(1-stand)*(1.1*(1-prone)+.23*pedal);
       part(ankle,.044,.037,.115,skin);
       const shoulder=collar.clone().addScaledVector(across,.16*width*side).addScaledVector(spine,-.08);
       const stroke=strokePhase+(side>0 ? Math.PI : 0);
@@ -3471,6 +3522,7 @@ function makeRider(T,scene,sea,camera,contact) {
       const recovery=Math.max(0,-Math.sin(stroke));
       hand.lerp(strokeHand(shoulder,side,stroke),paddle);
       gripRail(hand,side,grip,.02,1+.05*build,boardLength);
+      if(stand) hand.lerp(side>0 ? point(.32,.78,.04) : point(-.25,.73,.09+.21*swing),stand);
       const elbow=joint(shoulder,hand,point(0,.8-.48*recovery*paddle*(1-grip),-.4-.25*sit),.33,point(side,0,0));
       limb(shoulder,elbow,.059);
       limb(elbow,hand,.047);
@@ -3480,6 +3532,7 @@ function makeRider(T,scene,sea,camera,contact) {
       // Rest palms on the deck between strokes and turn them onto the rails to dive.
       palm(hand,elbow,lerp((1-reach)*(1-paddle),1,grip));
     }
+    grounded=0;
     return sit;
   }
   function lipRise(start,wall) {
@@ -4355,7 +4408,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ ...motion,sidePass,train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,stackWash,stackSun,schistBounds:{value:new T.Vector4()},sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,photoFrame, heights:{value:heights}, centre:{value:centre}, detail,
+    uniforms:{ ...motion,sidePass,train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,stackWash,stackSun,schistBounds:{value:new T.Vector4()},zavialFrames:{value:[new T.Vector4(),new T.Vector4()]},sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,photoFrame, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights; uniform vec2 centre;
@@ -4443,7 +4496,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       uniform sampler2D stackBed;
       uniform float stackSpan,stackWash;
       uniform vec3 stackSun;
-      uniform vec4 schistBounds;
+      uniform vec4 schistBounds, zavialFrames[2];
       varying vec3 world;
       varying vec2 st;
       void main(){
@@ -4564,16 +4617,26 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
               c=mix(c,coverRGB*(1.+.15*grit.g),.88*photo*smoothstep(4.,9.,world.y));
             }
           }
-          // An overhead photo stretches across steep faces. Use the
-          // same schist colour and light as the Arrifana stacks.
+          // Keep the local cliff palette and sun direction on slopes where
+          // the overhead photo is stretched across a steep face.
           if (b.y>0. && world.y>2. && close>0.) {
             vec4 d=abs(xy.xyxy-schistBounds);
             float extent=min(max(d.x,d.y),max(d.z,d.w));
-            float weight=b.y*close*(1.-smoothstep(.54,.78,extent));
+            float schist=1.-smoothstep(.54,.78,extent);
+            float weight=b.y*close;
             vec3 n=normalize(wall);
             weight*=smoothstep(2.,9.,world.y)*(1.-smoothstep(.78,.96,n.y));
             vec3 light=vec3(.49,.53,.59)+.24*n.y+vec3(.76,.65,.52)*max(0.,dot(n,stackSun));
-            vec3 stone=mix(vec3(.355,.319,.286),c,.12);
+            vec3 stone=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
+            // Match the darker western rock in both local Zavial views.
+            float grey=0.;
+            for(int i=0;i<2;i++){
+              vec2 delta=xy-zavialFrames[i].xy;
+              float across=dot(delta,zavialFrames[i].zw);
+              grey=max(grey,smoothstep(-.12,.10,across)*(1.-smoothstep(.54,.78,length(delta))));
+            }
+            stone=mix(stone,vec3(.53,.45,.38),grey);
+            stone=mix(stone,c,mix(.45,.12,schist));
             c=mix(c,stone*light*(1.+.87*grit.r+.40*cover.g+.43*rough.x),weight);
           }
           c+=vec3(.012,.024,.033)*(cover.b+.45*grit.b)*close*(1.-landMask);
@@ -4609,6 +4672,11 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   });
   const schist=terrain.material.uniforms.schistBounds.value;
   for(const m of markers) {
+    if (m.spot.id.startsWith('zavial-')) {
+      const frame=terrain.material.uniforms.zavialFrames.value[m.spot.id==='zavial-point' ? 0 : 1];
+      const a=m.spot.facing*Math.PI/180;
+      frame.set(m.x/1000-origin.x,m.z/1000-origin.y,Math.cos(a),Math.sin(a));
+    }
     if (m.spot.id==='arrifana') schist.setX(m.x/1000-origin.x).setY(m.z/1000-origin.y);
     if (m.spot.id==='arrifana-point') schist.setZ(m.x/1000-origin.x).setW(m.z/1000-origin.y);
   }
