@@ -22,3 +22,5 @@ and modified Copernicus Sentinel data 2022-2026. Not for navigation.
 `landmarks.json`: Pedra da Agulha footprint © OpenStreetMap contributors (way 1330508158, ODbL).
 Summit from DGT and APA coastal LiDAR 2011, published by IHPT through EMODnet
 (590_HR_Lidar_Sul, CC BY 4.0), converted from chart datum to estimated mean sea level.
+
+`coast-osm.json` contains building outlines and road centrelines © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Overpass extract from 29 December 2026, within 750 m of Arrifana, Arrifana Point and Tonel. Coordinates are east and north in decimetres from each area's marker. Positive first values are illustrative building heights in metres, negative values are nominal road widths.

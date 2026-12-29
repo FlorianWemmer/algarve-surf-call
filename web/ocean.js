@@ -664,6 +664,103 @@ function coastHeight(geometry,step) {
   };
 }
 
+function village(T,spot,coast,{tide,sunDir,directSun}) {
+  // OSM x/y decimetres relative to each site's shared origin. Positive size
+  // is approximate building height in m, negative size is nominal road width.
+  const area=Object.values(survey.villages).find(p=>p.offsets[spot.id]);
+  if(!area)return;
+  const [ox,oy]=area.offsets[spot.id],a=spot.facing*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+  const pos=[],uv=[],col=[],ix=[],h=coast.geometry.userData.height;
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=1024;
+  const ctx=canvas.getContext('2d');
+  ctx.translate(512,512);
+  ctx.scale(1024/1600,1024/1600);
+  ctx.fillStyle='black';
+  ctx.fillRect(-800,-800,1600,1600);
+  ctx.lineCap=ctx.lineJoin='round';
+
+  const vertex=(x,y,z,tint,u=0,v=0)=>{uv.push(u,v);col.push(...tint);return pos.push(x,y,z)/3-1};
+  for (const [size,...v] of area.ways) {
+    const ring=[];
+    for(let j=0;j<v.length;j+=2){
+      const e=(v[j]-ox)*.1,n=(v[j+1]-oy)*.1;
+      ring.push(new T.Vector2(c*e-s*n,-29-s*e-c*n));
+    }
+    if(!ring.some(p=>p.length()<750))continue;
+    if(size>0){
+      const heights=ring.map(p=>h(p.x,p.y)),top=Math.max(...heights),foot=Math.min(...heights);
+      if(!Number.isFinite(top)||foot<2||top-foot>10)continue;
+      const faces=T.ShapeUtils.triangulateShape(ring,[]);
+      if(!faces.length)continue;
+      const roof=top+size,base=pos.length/3,paint=Math.sin(v[0]*.051+v[1]*.015);
+      const tile=paint<-.28 ? [.71,.66,.58] : [.76+.1*paint,.37+.07*paint,.22];
+      for(const p of ring)vertex(p.x,roof,p.y,tile);
+      for(const face of faces)ix.push(...face.map(j=>j+base));
+      let prev=ring.at(-1);
+      for(const p of ring){
+        const span=p.distanceTo(prev)<1.9 ? 0 : Math.round(p.distanceTo(prev)/3.4),levels=(roof-foot+1)/3;
+        const i=vertex(prev.x,foot-1,prev.y,[.50,.48,.44],0,levels);
+        vertex(p.x,foot-1,p.y,[.50,.48,.44],span,levels);
+        vertex(p.x,roof,p.y,[.96,.93,.86],span,0);
+        vertex(prev.x,roof,prev.y,[.96,.93,.86]);
+        ix.push(i,i+1,i+2,i,i+2,i+3);
+        prev=p;
+      }
+      ctx.beginPath();
+      for(const p of ring)ctx.lineTo(p.x,p.y);
+      ctx.closePath();
+      ctx.strokeStyle='#00ff00';
+      ctx.lineWidth=3;
+      ctx.stroke();
+    }else{
+      ctx.strokeStyle='#ff0000';
+      ctx.lineWidth=-size;
+      ctx.beginPath();
+      for(const p of ring)ctx.lineTo(p.x,p.y);
+      ctx.stroke();
+    }
+  }
+  const mask=new T.CanvasTexture(canvas);
+  mask.flipY=false;
+  coast.material.defines={LOCAL_ROADS:1};
+  coast.material.uniforms.roadMask={value:mask};
+  coast.material.addEventListener('dispose',()=>mask.dispose());
+  const g=new T.BufferGeometry();
+  g.setIndex(ix);
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('pigment',new T.Float32BufferAttribute(col,3));
+  const material=new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms:{tide,sunDir,directSun},
+    vertexShader:`
+      uniform float tide;
+      attribute vec3 pigment;
+      varying vec3 point,paint;
+      varying vec2 wall;
+      void main(){
+        point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
+        paint=pigment;wall=uv;
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,
+    fragmentShader:atmosphere+`
+      uniform vec3 sunDir;
+      uniform float directSun;
+      varying vec3 point,paint;
+      varying vec2 wall;
+      void main(){
+        vec3 n=normalize(cross(dFdx(point),dFdy(point)));
+        vec3 lit=paint*(vec3(.49,.53,.59)+.24*abs(n.y)+vec3(.76,.65,.52)*directSun*max(0.,dot(n,sunDir)));
+        vec2 d=abs(fract(wall)-.5),aa=min(vec2(.22),fwidth(wall));
+        vec2 windowPane=1.-smoothstep(vec2(.13,.18),vec2(.20,.26)+aa,d);
+        lit*=1.-.63*windowPane.x*windowPane.y*(1.-smoothstep(.27,.75,max(fwidth(wall.x),fwidth(wall.y))));
+        gl_FragColor=vec4(air(lit,point,1.),1.);
+      }`
+  });
+  const rooftop=coastHeight(g,survey.cell_m);
+  coast.geometry.userData.height=(x,z)=>Math.max(h(x,z),rooftop(x,z));
+  coast.add(new T.Mesh(g,material));
+}
+
 function headlands(T, spot, grain, reef, {tide,sunDir,directSun}) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
@@ -822,6 +919,9 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun}) {
       uniform sampler2D grain;
       uniform vec3 sunDir;
       uniform float schist, zavial, directSun;
+      #ifdef LOCAL_ROADS
+        uniform sampler2D roadMask;
+      #endif
       varying vec3 point, slope, bed;
       varying float stone;
       vec3 grain3(vec3 p, vec3 w){
@@ -879,6 +979,13 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun}) {
         shrub*=.57+.43*ledge.g+.26*chips.b+.20*grit.r;
         vec3 colour=mix(mix(rock,beach,sand),shrub,plants);
         colour*=vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct;
+        #ifdef LOCAL_ROADS
+          vec2 mask=texture2D(roadMask,clamp(.5+bed.xz/1600.,.0,1.)).rg;
+          float extent=max(abs(bed.x),abs(bed.z));
+          colour=mix(colour,vec3(.43,.41,.39)*(.74+.37*direct+.13*grit.g),
+                     mask.r*(1.-stone)*smoothstep(1.,3.,bed.y)*(1.-smoothstep(725.,790.,extent)));
+          colour*=1.-.28*mask.g;
+        #endif
         vec3 eye=normalize(cameraPosition-point);
         float grazing=1.-clamp(dot(n,eye),0.,1.);
         colour=mix(colour,vec3(.74,.81,.87),wet*sand*.42*grazing*grazing);
@@ -1818,9 +1925,9 @@ function oceanScene(T, canvas) {
     renderer.setRenderTarget(riderView);
     // Write the above-water cliff depth before the nearby figures so
     // a rider behind a stack cannot appear in front of it in the mirror.
-    coast.material.colorWrite=false;
+    coast.traverse(o=>o.material.colorWrite=false);
     renderer.render(coast,mirror);
-    coast.material.colorWrite=true;
+    coast.traverse(o=>o.material.colorWrite=true);
     renderer.autoClear=false;
     renderer.render(riders,mirror);
     renderer.autoClear=true;
@@ -1832,6 +1939,8 @@ function oceanScene(T, canvas) {
   let groundDirty=true;
   const caster=new T.Mesh(undefined,new T.MeshDepthMaterial({side:T.DoubleSide,colorWrite:false,
     polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:2}));
+  const roofCaster=new T.Mesh(undefined,caster.material);
+  caster.add(roofCaster);
   function shadowPass(name,half,size) {
     if (!renderer.capabilities.isWebGL2) return null;
     const cam=new T.OrthographicCamera(-half,half,half,-half,1,2601);
@@ -1862,6 +1971,8 @@ function oceanScene(T, canvas) {
     if (!groundShadow || !uniforms.directSun.value) return;
     if (groundDirty) {
       caster.geometry=coast.geometry;
+      roofCaster.visible=coast.children.length>0;
+      if (roofCaster.visible) roofCaster.geometry=coast.children[0].geometry;
       caster.position.copy(coast.position);
       caster.position.y-=uniforms.tide.value;
       groundShadow(caster);
@@ -2187,8 +2298,7 @@ function oceanScene(T, canvas) {
     if (fresh) {
       if (coast) {
         reflected.remove(coast);
-        coast.geometry.dispose();
-        coast.material.dispose();
+        coast.traverse(o=>{o.geometry.dispose();o.material.dispose()});
       }
       beach=overview.locations.find(m=>m.spot===spot);
       bearing=spot.facing*Math.PI/180;
@@ -2197,6 +2307,7 @@ function oceanScene(T, canvas) {
       const bed=coast.geometry.attributes.position;
       for (let i=0;i<bottom.image.data.length;i++) bottom.image.data[i]=clamp(Math.round(10*bed.getY(i))+180,0,255);
       bottom.needsUpdate=true;
+      village(T,spot,coast,uniforms);
       reflected.add(coast);
     }
     const period = h[5] || 8;

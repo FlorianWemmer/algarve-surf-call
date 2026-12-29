@@ -445,6 +445,7 @@ def main(now=None, keep=False, raw=None, write=True):
                                          "outline": [metres(spot, point) for point in rock["outline"]]})
     grid = {key: survey[key] for key in ("n", "cell_m")}
     detail = {key: survey[key] for key in ("beaches", "rocks")}
+    detail["villages"] = json.loads((ROOT / "data/geo/coast-osm.json").read_text(encoding="utf-8"))
     template = template.replace("/*GRID*/null", json.dumps(grid))
     template = template.replace("/*SURVEY*/null", json.dumps(detail, separators=(",", ":")).replace("</", "<\\/"))
     # Keep wave headings and local sun angles out of the forecast and journals.
