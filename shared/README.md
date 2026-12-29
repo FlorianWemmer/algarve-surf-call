@@ -9,12 +9,12 @@
 
 ## Size corrections learned so far
 
-- Cabanas Velhas: +38%
-- Zavial: +36%
-- Zavial point: +29%
+- Cabanas Velhas: +39%
+- Zavial: +37%
+- Zavial point: +30%
 - Mareta: -29%
 - Martinhal: -24%
-- Beliche: +22%
+- Beliche: +23%
 - Barranco: +7%
 - Ingrina: +7%
 - Salema: +7%

@@ -506,36 +506,45 @@ function coastView(T, scene, camera, redraw, choose) {
   const map = new T.PlaneGeometry(width,height,256,256);
   map.rotateX(-Math.PI/2);
   const loader = new T.TextureLoader();
-  const imagery = loader.load('algarve.jpg',redraw,undefined,() => {
-    // File URLs can block textures. Keep the coast and markers usable offline.
-    const fallback = document.createElement('canvas');
-    fallback.width = fallback.height = 1024;
-    const ctx = fallback.getContext('2d');
-    ctx.fillStyle = '#063548';
-    ctx.fillRect(0,0,1024,1024);
-    ctx.scale(1024/(14*width),1024/(14*height));
+  // Project the coastline into the regional raster once. The same path
+  // supplies the first frame and masks offshore noise in the elevation tiles.
+  const land = new Path2D(D.base.land);
+  function coastRaster(w,h,source) {
+    const buffer = document.createElement('canvas');
+    buffer.width=w;
+    buffer.height=h;
+    const ctx=buffer.getContext('2d');
+    ctx.fillStyle=source ? '#000' : '#063548';
+    ctx.fillRect(0,0,w,h);
+    ctx.scale(w/(14*width),h/(14*height));
     ctx.translate(-.173*kx*14,.248*ky*14);
-    ctx.fillStyle = '#566649';
-    ctx.fill(new Path2D(D.base.land));
-    terrain.material.uniforms.imagery.value = new T.CanvasTexture(fallback);
+    ctx.clip(land,'evenodd');
+    ctx.resetTransform();
+    if (source) ctx.drawImage(source,0,0,w,h);
+    else {
+      ctx.fillStyle='#566649';
+      ctx.fillRect(0,0,w,h);
+    }
+    return ctx;
+  }
+  const imagery = {value:new T.CanvasTexture(coastRaster(1024,1024).canvas)};
+  loader.load('algarve.jpg',texture=>{
+    imagery.value.dispose();
+    imagery.value=texture;
     redraw();
   });
   let elevations;
   const heights = loader.load('terrain.png',texture=>{
-    // A small CPU copy keeps the orbit above terrain without GPU readbacks.
     const {image} = texture;
-    const buffer = document.createElement('canvas');
-    buffer.width=image.width;
-    buffer.height=image.height;
-    const ctx=buffer.getContext('2d');
-    ctx.drawImage(image,0,0);
+    const ctx=coastRaster(image.width,image.height,image);
+    texture.image=ctx.canvas;
     elevations=ctx.getImageData(0,0,image.width,image.height);
     redraw();
   });
   const region = new T.Group(), centre = new T.Vector2();
   const detail = {value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ imagery:{value:imagery}, heights:{value:heights}, centre:{value:centre}, detail },
+    uniforms:{ imagery, heights:{value:heights}, centre:{value:centre}, detail },
     vertexShader:`uniform sampler2D heights;
       uniform float detail;
       uniform vec2 centre;
