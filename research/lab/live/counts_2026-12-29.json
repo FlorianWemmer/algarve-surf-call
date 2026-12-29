@@ -1,0 +1,1111 @@
+{
+ "day": "2026-12-29",
+ "beach": "arrifana",
+ "size_classes": "main = main set, between = in between, small = below half of the main sets by eye (does not count as a wave under close_outs_live.md)",
+ "eye_from": "pictures 1.5 to 2 s apart, so shoulder seconds are good to about 1.5 s",
+ "stretches": [
+  {
+   "stretch": 1,
+   "from": "09:12",
+   "role": "development, not blind: I had seen the script's map of two of these waves before writing them down",
+   "camera_above_water_used_m": 46,
+   "waves": [
+    {
+     "id": "1a",
+     "time": "09:13:45",
+     "player_s": [
+      134,
+      147
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 12,
+     "beach_m": null,
+     "script": "no numbers kept",
+     "script_open_s": null,
+     "script_wave_at_s": null,
+     "note": "right away from the camera, 495->172 px"
+    },
+    {
+     "id": "1b",
+     "time": "09:13:48",
+     "player_s": [
+      137,
+      142
+     ],
+     "size": "between",
+     "eye": "closing",
+     "open_shoulder_s": 1,
+     "beach_m": null,
+     "script": "no numbers kept",
+     "script_open_s": null,
+     "script_wave_at_s": null,
+     "note": "inside wave, 100 m in 3-4 s"
+    },
+    {
+     "id": "1c",
+     "time": "09:14:00",
+     "player_s": [
+      149,
+      158
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 7,
+     "beach_m": null,
+     "script": "no numbers kept",
+     "script_open_s": null,
+     "script_wave_at_s": null,
+     "note": "two sections, shoulder between them 7 s"
+    },
+    {
+     "id": "1d",
+     "time": "09:15:08",
+     "player_s": [
+      217,
+      226
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 4,
+     "beach_m": [
+      90,
+      250
+     ],
+     "script": "open",
+     "script_open_s": 3.8,
+     "script_wave_at_s": 218.9,
+     "note": "weak, crumbling; seen only until 225"
+    },
+    {
+     "id": "1e",
+     "time": "09:15:29",
+     "player_s": [
+      238,
+      248
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 9,
+     "beach_m": [
+      97,
+      296
+     ],
+     "script": "open",
+     "script_open_s": 8.5,
+     "script_wave_at_s": 238.2,
+     "note": "left towards the camera"
+    },
+    {
+     "id": "1f",
+     "time": "09:15:43",
+     "player_s": [
+      252,
+      259
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 4,
+     "beach_m": [
+      96,
+      300
+     ],
+     "script": "open",
+     "script_open_s": 3.5,
+     "script_wave_at_s": 250.9,
+     "note": "starts in three places, short left"
+    }
+   ]
+  },
+  {
+   "stretch": 2,
+   "from": "09:20",
+   "role": "development",
+   "camera_above_water_used_m": 46,
+   "waves": [
+    {
+     "id": "2a",
+     "time": "09:20:03",
+     "player_s": [
+      55,
+      66
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 8,
+     "beach_m": [
+      169,
+      409
+     ],
+     "script": "open",
+     "script_open_s": 3,
+     "script_wave_at_s": 56.7,
+     "note": "right away from the camera; near half falls in 3.5 s"
+    },
+    {
+     "id": "2b",
+     "time": "09:20:27",
+     "player_s": [
+      79,
+      88
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 8,
+     "beach_m": [
+      96,
+      256
+     ],
+     "script": "open",
+     "script_open_s": 3.8,
+     "script_wave_at_s": 75.4,
+     "note": "crumbles towards the camera on old foam"
+    },
+    {
+     "id": "2c",
+     "time": "09:21:23",
+     "player_s": [
+      135,
+      142
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 6,
+     "beach_m": [
+      138,
+      200
+     ],
+     "script": "open",
+     "script_open_s": 9,
+     "script_wave_at_s": 131.2,
+     "note": "already breaking when I looked"
+    },
+    {
+     "id": "2d",
+     "time": "09:21:38",
+     "player_s": [
+      150,
+      159
+     ],
+     "size": "between",
+     "eye": "unclear",
+     "open_shoulder_s": null,
+     "beach_m": [
+      247,
+      288
+     ],
+     "script": "open",
+     "script_open_s": 7,
+     "script_wave_at_s": 149.7,
+     "note": "small patch at the far end"
+    },
+    {
+     "id": "2e",
+     "time": "09:21:42",
+     "player_s": [
+      154,
+      160
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 5,
+     "beach_m": [
+      120,
+      250
+     ],
+     "script": "open",
+     "script_open_s": 7,
+     "script_wave_at_s": 149.7,
+     "note": "small, on old foam"
+    },
+    {
+     "id": "2f",
+     "time": "09:21:46",
+     "player_s": [
+      158,
+      172
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 12,
+     "beach_m": [
+      105,
+      314
+     ],
+     "script": "open",
+     "script_open_s": 6.8,
+     "script_wave_at_s": 159.2,
+     "note": "both ways"
+    },
+    {
+     "id": "2g",
+     "time": "09:21:58",
+     "player_s": [
+      170,
+      179
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 8,
+     "beach_m": [
+      130,
+      313
+     ],
+     "script": "open",
+     "script_open_s": 6.4,
+     "script_wave_at_s": 171.9,
+     "note": "stream stopped at 178.7"
+    }
+   ]
+  },
+  {
+   "stretch": 3,
+   "from": "09:27",
+   "role": "eye written first; used for tuning afterwards",
+   "camera_above_water_used_m": 46,
+   "waves": [
+    {
+     "id": "3a",
+     "time": "09:27:33",
+     "player_s": [
+      39,
+      47
+     ],
+     "size": "between",
+     "eye": "unclear",
+     "open_shoulder_s": null,
+     "beach_m": [
+      137,
+      345
+     ],
+     "script": "open",
+     "script_open_s": 8,
+     "script_wave_at_s": 40.1,
+     "note": "already breaking when I started"
+    },
+    {
+     "id": "3b",
+     "time": "09:27:52",
+     "player_s": [
+      58,
+      66
+     ],
+     "size": "small",
+     "eye": "open",
+     "open_shoulder_s": 5,
+     "beach_m": [
+      207,
+      279
+     ],
+     "script": "open",
+     "script_open_s": 4,
+     "script_wave_at_s": 58.4,
+     "note": "edge of old foam, slow to both sides"
+    },
+    {
+     "id": "3c",
+     "time": "09:27:55",
+     "player_s": [
+      61,
+      71
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 8,
+     "beach_m": [
+      90,
+      147
+     ],
+     "script": "open",
+     "script_open_s": 4,
+     "script_wave_at_s": 58.4,
+     "note": "right, near end outside the picture"
+    },
+    {
+     "id": "3d",
+     "time": "09:28:04",
+     "player_s": [
+      70,
+      78
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 5,
+     "beach_m": [
+      143,
+      173
+     ],
+     "script": "open",
+     "script_open_s": 9.8,
+     "script_wave_at_s": 75.2,
+     "note": "surfers on it; not seen after 75.7"
+    },
+    {
+     "id": "3e",
+     "time": "09:28:06",
+     "player_s": [
+      72,
+      78
+     ],
+     "size": "small",
+     "eye": "open",
+     "open_shoulder_s": 3,
+     "beach_m": [
+      117,
+      167
+     ],
+     "script": "open",
+     "script_open_s": 5,
+     "script_wave_at_s": 71.9,
+     "note": "borderline; not seen after 75.7"
+    },
+    {
+     "id": "3f",
+     "time": "09:28:49",
+     "player_s": [
+      115,
+      122
+     ],
+     "size": "small",
+     "eye": "open",
+     "open_shoulder_s": 4,
+     "beach_m": [
+      168,
+      244
+     ],
+     "script": "open",
+     "script_open_s": 5.5,
+     "script_wave_at_s": 111.4,
+     "note": "on old foam"
+    },
+    {
+     "id": "3g",
+     "time": "09:28:59",
+     "player_s": [
+      125,
+      130
+     ],
+     "size": "small",
+     "eye": "open",
+     "open_shoulder_s": 3,
+     "beach_m": [
+      215,
+      284
+     ],
+     "script": "closing",
+     "script_open_s": 2.5,
+     "script_wave_at_s": 126.4,
+     "note": "borderline"
+    },
+    {
+     "id": "3h",
+     "time": "09:29:02",
+     "player_s": [
+      128,
+      142
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 11,
+     "beach_m": [
+      185,
+      300
+     ],
+     "script": "open",
+     "script_open_s": 5.8,
+     "script_wave_at_s": 130.9,
+     "note": "left towards the camera, 8 m/s"
+    },
+    {
+     "id": "3i",
+     "time": "09:29:13",
+     "player_s": [
+      139,
+      150
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 8,
+     "beach_m": [
+      91,
+      124
+     ],
+     "script": "open",
+     "script_open_s": 5.8,
+     "script_wave_at_s": 130.9,
+     "note": "right, near end outside the picture"
+    },
+    {
+     "id": "3j",
+     "time": "09:30:02",
+     "player_s": [
+      188,
+      197
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 5,
+     "beach_m": [
+      142,
+      376
+     ],
+     "script": "open",
+     "script_open_s": 5.8,
+     "script_wave_at_s": 189.7,
+     "note": "200 m fall in 3 s, a 20 m pocket at 140-160 m stays open 5 s"
+    },
+    {
+     "id": "3k",
+     "time": "09:30:19",
+     "player_s": [
+      205,
+      214
+     ],
+     "size": "small",
+     "eye": "open",
+     "open_shoulder_s": 6,
+     "beach_m": [
+      107,
+      267
+     ],
+     "script": "open",
+     "script_open_s": 6.5,
+     "script_wave_at_s": 205.9,
+     "note": "on old foam"
+    },
+    {
+     "id": "3m",
+     "time": "09:30:30",
+     "player_s": [
+      216,
+      225
+     ],
+     "size": "small",
+     "eye": "unclear",
+     "open_shoulder_s": null,
+     "beach_m": [
+      145,
+      259
+     ],
+     "script": "open",
+     "script_open_s": 7.5,
+     "script_wave_at_s": 214.2,
+     "note": "on old foam, two pieces"
+    }
+   ]
+  },
+  {
+   "stretch": 4,
+   "from": "09:35",
+   "role": "eye written first; used for tuning afterwards",
+   "camera_above_water_used_m": 48.6,
+   "waves": [
+    {
+     "id": "4b",
+     "time": "09:36:08",
+     "player_s": [
+      38,
+      51
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 10,
+     "beach_m": [
+      119,
+      205
+     ],
+     "script": "open",
+     "script_open_s": 9.3,
+     "script_wave_at_s": 37.7,
+     "note": "two pieces, the gap at 120-150 m stays open"
+    },
+    {
+     "id": "4c",
+     "time": "09:36:20",
+     "player_s": [
+      50,
+      67
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 12,
+     "beach_m": [
+      101,
+      311
+     ],
+     "script": "open",
+     "script_open_s": 6,
+     "script_wave_at_s": 52.4,
+     "note": "far half falls in 4 s, then left towards the camera"
+    },
+    {
+     "id": "4d",
+     "time": "09:36:37",
+     "player_s": [
+      67,
+      79
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 9,
+     "beach_m": [
+      100,
+      320
+     ],
+     "script": "open",
+     "script_open_s": 7.5,
+     "script_wave_at_s": 68.9,
+     "note": "left towards the camera"
+    },
+    {
+     "id": "4e",
+     "time": "09:36:59",
+     "player_s": [
+      89,
+      94
+     ],
+     "size": "small",
+     "eye": "closing",
+     "open_shoulder_s": 1,
+     "beach_m": [
+      101,
+      172
+     ],
+     "script": "closing",
+     "script_open_s": 2.8,
+     "script_wave_at_s": 85.7,
+     "note": "near the camera, 60 m in 2.5 s"
+    },
+    {
+     "id": "4f",
+     "time": "09:36:55",
+     "player_s": [
+      85,
+      94
+     ],
+     "size": "small",
+     "eye": "unclear",
+     "open_shoulder_s": null,
+     "beach_m": [
+      171,
+      300
+     ],
+     "script": "closing",
+     "script_open_s": 2.8,
+     "script_wave_at_s": 85.7,
+     "note": "on old foam"
+    },
+    {
+     "id": "4g",
+     "time": "09:37:04",
+     "player_s": [
+      94,
+      107
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 10,
+     "beach_m": [
+      97,
+      269
+     ],
+     "script": "open",
+     "script_open_s": 9.5,
+     "script_wave_at_s": 93.9,
+     "note": "75 m fall in 2 s, then left towards the camera"
+    },
+    {
+     "id": "4i",
+     "time": "09:37:18",
+     "player_s": [
+      108,
+      121
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 11,
+     "beach_m": [
+      104,
+      311
+     ],
+     "script": "open",
+     "script_open_s": 6.5,
+     "script_wave_at_s": 109.7,
+     "note": "left towards the camera"
+    },
+    {
+     "id": "4j",
+     "time": "09:37:37",
+     "player_s": [
+      127,
+      142
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 10,
+     "beach_m": [
+      111,
+      292
+     ],
+     "script": "open",
+     "script_open_s": 13.3,
+     "script_wave_at_s": 126.9,
+     "note": "two pieces, both ways"
+    },
+    {
+     "id": "4l",
+     "time": "09:37:46",
+     "player_s": [
+      136,
+      150
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 10,
+     "beach_m": [
+      126,
+      297
+     ],
+     "script": "open",
+     "script_open_s": 8.5,
+     "script_wave_at_s": 138.2,
+     "note": "surfer on it, left towards the camera"
+    },
+    {
+     "id": "4n",
+     "time": "09:37:53",
+     "player_s": [
+      143,
+      154
+     ],
+     "size": "main",
+     "eye": "closing",
+     "open_shoulder_s": 2,
+     "beach_m": [
+      143,
+      475
+     ],
+     "script": "closing",
+     "script_open_s": 2.5,
+     "script_wave_at_s": 146.9,
+     "note": "190 m fall in 2 s, rest in 4 s"
+    },
+    {
+     "id": "4o",
+     "time": "09:38:08",
+     "player_s": [
+      158,
+      166
+     ],
+     "size": "main",
+     "eye": "closing",
+     "open_shoulder_s": 1,
+     "beach_m": [
+      146,
+      452
+     ],
+     "script": "closing",
+     "script_open_s": 0,
+     "script_wave_at_s": 160.4,
+     "note": "three pieces, joined in 3 s"
+    },
+    {
+     "id": "4p",
+     "time": "09:38:20",
+     "player_s": [
+      170,
+      180
+     ],
+     "size": "main",
+     "eye": "unclear",
+     "open_shoulder_s": null,
+     "beach_m": [
+      90,
+      430
+     ],
+     "script": "closing",
+     "script_open_s": 2,
+     "script_wave_at_s": 169.7,
+     "note": "I did not see the rest"
+    },
+    {
+     "id": "4q",
+     "time": "09:38:57",
+     "player_s": [
+      207,
+      228
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 9,
+     "beach_m": [
+      121,
+      454
+     ],
+     "script": "open",
+     "script_open_s": 10.8,
+     "script_wave_at_s": 212.9,
+     "note": "far half falls in 2-3 s, then left towards the camera"
+    },
+    {
+     "id": "4r",
+     "time": "09:39:07",
+     "player_s": [
+      217,
+      235
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 6,
+     "beach_m": [
+      124,
+      430
+     ],
+     "script": "open",
+     "script_open_s": 3.5,
+     "script_wave_at_s": 226.9,
+     "note": "200 m fall in 2 s, then left towards the camera; not seen to the end"
+    }
+   ]
+  },
+  {
+   "stretch": 5,
+   "from": "09:43",
+   "role": "TEST: script frozen before, eye written first",
+   "camera_above_water_used_m": 48.7,
+   "waves": [
+    {
+     "id": "5b",
+     "time": "09:44:00",
+     "player_s": [
+      61,
+      73
+     ],
+     "size": "small",
+     "eye": "open",
+     "open_shoulder_s": 8,
+     "beach_m": [
+      99,
+      297
+     ],
+     "script": "open",
+     "script_open_s": 6.5,
+     "script_wave_at_s": 57.6,
+     "note": "two pieces, near one runs slowly towards the camera"
+    },
+    {
+     "id": "5c",
+     "time": "09:44:10",
+     "player_s": [
+      71,
+      78
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 4,
+     "beach_m": [
+      109,
+      303
+     ],
+     "script": "open",
+     "script_open_s": 8.5,
+     "script_wave_at_s": 70.6,
+     "note": "near 80 m fall in 3 s, pocket at 195-245 m stays 4-5 s"
+    },
+    {
+     "id": "5d",
+     "time": "09:44:20",
+     "player_s": [
+      81,
+      90
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 6,
+     "beach_m": [
+      113,
+      319
+     ],
+     "script": "open",
+     "script_open_s": 6.5,
+     "script_wave_at_s": 81.6,
+     "note": "near 75 m fall in 4 s, pocket at 190-260 m stays 6 s"
+    },
+    {
+     "id": "5e",
+     "time": "09:44:38",
+     "player_s": [
+      99,
+      108
+     ],
+     "size": "between",
+     "eye": "closing",
+     "open_shoulder_s": 1.5,
+     "beach_m": [
+      95,
+      331
+     ],
+     "script": "open",
+     "script_open_s": 3.8,
+     "script_wave_at_s": 99.1,
+     "note": "from the middle to both ends, 14 m/s and faster"
+    },
+    {
+     "id": "5f",
+     "time": "09:44:46",
+     "player_s": [
+      107,
+      119
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 10,
+     "beach_m": [
+      95,
+      330
+     ],
+     "script": "open",
+     "script_open_s": 6.8,
+     "script_wave_at_s": 108.6,
+     "note": "two pieces, left towards the camera"
+    },
+    {
+     "id": "5g",
+     "time": "09:44:55",
+     "player_s": [
+      116,
+      129
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 10,
+     "beach_m": [
+      93,
+      335
+     ],
+     "script": "open",
+     "script_open_s": 7.8,
+     "script_wave_at_s": 115.6,
+     "note": "two pieces, left towards the camera"
+    },
+    {
+     "id": "5h",
+     "time": "09:45:05",
+     "player_s": [
+      126,
+      137
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 8,
+     "beach_m": [
+      120,
+      357
+     ],
+     "script": "open",
+     "script_open_s": 7.3,
+     "script_wave_at_s": 126.8,
+     "note": "two pieces, pocket between them"
+    },
+    {
+     "id": "5i",
+     "time": "09:45:20",
+     "player_s": [
+      141,
+      149
+     ],
+     "size": "main",
+     "eye": "closing",
+     "open_shoulder_s": 2.5,
+     "beach_m": [
+      120,
+      437
+     ],
+     "script": "closing",
+     "script_open_s": 2.8,
+     "script_wave_at_s": 141.6,
+     "note": "borderline: 200 m fall in 3 s, a pocket of 30 m stays 2-3 s"
+    }
+   ]
+  },
+  {
+   "stretch": 6,
+   "from": "09:51",
+   "role": "TEST: script frozen before, eye written first",
+   "camera_above_water_used_m": 48.7,
+   "waves": [
+    {
+     "id": "6a",
+     "time": "09:51:58",
+     "player_s": [
+      45,
+      53
+     ],
+     "size": "main",
+     "eye": "closing",
+     "open_shoulder_s": 2.5,
+     "beach_m": [
+      142,
+      344
+     ],
+     "script": "open",
+     "script_open_s": 6,
+     "script_wave_at_s": 45.7,
+     "note": "borderline: 115 m fall in 3.5 s, the gap at 262-310 m stays just under 3 s"
+    },
+    {
+     "id": "6b",
+     "time": "09:52:13",
+     "player_s": [
+      60,
+      72
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 6,
+     "beach_m": [
+      121,
+      284
+     ],
+     "script": "open",
+     "script_open_s": 10,
+     "script_wave_at_s": 62.7,
+     "note": "crumbles slowly away from the camera, then the rest at once"
+    },
+    {
+     "id": "6c",
+     "time": "09:52:41",
+     "player_s": [
+      88,
+      96
+     ],
+     "size": "small",
+     "eye": "closing",
+     "open_shoulder_s": 1,
+     "beach_m": [
+      90,
+      180
+     ],
+     "script": "missed",
+     "script_open_s": null,
+     "script_wave_at_s": null,
+     "note": "inside, 90 m in 1.7 s"
+    },
+    {
+     "id": "6d",
+     "time": "09:52:51",
+     "player_s": [
+      98,
+      111
+     ],
+     "size": "between",
+     "eye": "open",
+     "open_shoulder_s": 10,
+     "beach_m": [
+      87,
+      283
+     ],
+     "script": "open",
+     "script_open_s": 5.3,
+     "script_wave_at_s": 99.4,
+     "note": "left towards the camera, 10 m/s"
+    },
+    {
+     "id": "6e",
+     "time": "09:52:57",
+     "player_s": [
+      104,
+      116
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 4,
+     "beach_m": [
+      111,
+      330
+     ],
+     "script": "open",
+     "script_open_s": 5,
+     "script_wave_at_s": 104.2,
+     "note": "borderline: 140 m fall at 20 m/s, a pocket of 20 m at 145-165 m stays 4-5 s"
+    },
+    {
+     "id": "6f",
+     "time": "09:53:13",
+     "player_s": [
+      120,
+      131
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 5,
+     "beach_m": [
+      93,
+      290
+     ],
+     "script": "open",
+     "script_open_s": 3.8,
+     "script_wave_at_s": 120.7,
+     "note": "left, first 14 m/s, last 45 m in 5 s"
+    },
+    {
+     "id": "6g",
+     "time": "09:53:30",
+     "player_s": [
+      137,
+      148
+     ],
+     "size": "small",
+     "eye": "open",
+     "open_shoulder_s": 5,
+     "beach_m": [
+      165,
+      361
+     ],
+     "script": "open",
+     "script_open_s": 4,
+     "script_wave_at_s": 137.2,
+     "note": "crumbles on old foam, both ways"
+    },
+    {
+     "id": "6h",
+     "time": "09:53:42",
+     "player_s": [
+      149,
+      160
+     ],
+     "size": "small",
+     "eye": "unclear",
+     "open_shoulder_s": null,
+     "beach_m": [
+      185,
+      250
+     ],
+     "script": "open",
+     "script_open_s": 6.5,
+     "script_wave_at_s": 149.2,
+     "note": "foam behind foam"
+    },
+    {
+     "id": "6i",
+     "time": "09:53:52",
+     "player_s": [
+      159,
+      168
+     ],
+     "size": "main",
+     "eye": "open",
+     "open_shoulder_s": 6,
+     "beach_m": [
+      111,
+      350
+     ],
+     "script": "open",
+     "script_open_s": 3.5,
+     "script_wave_at_s": 159.9,
+     "note": "two pieces, 70 m gap closes in 5.5 s"
+    }
+   ]
+  }
+ ]
+}
