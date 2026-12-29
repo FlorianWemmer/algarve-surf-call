@@ -270,7 +270,7 @@ class Recommend:
         return {"spot": id, "from": H[a], "to": H[b - 1] + 1, "until": self._until(day, H[b - 1] + 1), "score": score, "reason": self._reason(q, day, id, a, b)}
 
     def together(self, people, day):
-        """One area, one window. The weakest score counts most, then the average; under 4 hurts, under the level's minimum never."""
+        """One area, one window. The weakest score counts most, then the average; nobody gets less than the group's minimum (4) or their level's."""
         G, H, at = self.P["group"], self.D["hours"], self._light(day)
         Q = [self.person(p) for p in people]
         alone = [self.best(p, day) for p in people]

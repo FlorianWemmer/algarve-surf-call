@@ -68,3 +68,13 @@ The counter had read our 15% in the table of rules before counting. The next cou
 
 **Arrifana, 16:40 to 16:55:** 1 of 13 clear waves closed, 8% (1 to 33); we had said 22%. Rather too kind: three of seven main sets stayed unclear and two more probably closed while nobody looked. The reader saw the provider's number for the open sea by accident, so this one is not marked blind. 11 lefts, 1 right.
 **First day together, Arrifana:** 6 of 41 falling from high, 5 of 20 just after low, 1 of 13 rising to high. The order low, mid, high is the one the tide rule expects. One day, one swell: nothing is changed.
+
+**First day together, west against south** (clear waves only, our number weighted by the waves counted):
+
+| | Closed | Said |
+|---|---|---|
+| Arrifana | 12 of 74, 16% | 23% |
+| Amado | 7 of 25, 28% | 33% |
+| Luz, Meia Praia, Praia da Rocha, Mareta | 22 of 37, 59% | 10% |
+
+The west fits. On the south coast three of five waves closed and we had said one in ten. Small waves close to the sand (0.8 to 1.4 m), so mostly the second kind, dumping. Meia Praia was the open one (3 of 9). One day in an easterly: nothing is changed, but this is the miss to watch first tomorrow.

@@ -75,3 +75,7 @@ Own days: three beaches, two days. I checked the frames of both videos (Zavial 2
 **Careful with the camera at Mareta:** on 27 and 28 December our webcam readers read 0.7 m and 0.6 to 1.0 m where Florian, on the beach, called 0.5 and 0.55 m. 1.0 m on the camera may be 0.7 to 0.8 m in Florian's words. Best check: Florian names the size at Mareta while a reader looks.
 `python3 research/lab/smallbays/easterly.py`
 
+**The whole day, against the forecast of the evening before (28 December, 21:42):** seen / said, average of all readings per beach: Luz x1.4, Meia Praia x1.8, Mareta x2.5, Praia da Rocha x2.6, together x2.0. West coast: Arrifana x1.2, Amado x0.8.
+
+**Written down before 30 December, as a check of the cause:** the wind turns to west and north-west and the easterly is gone. If the easterly made the south coast bigger, the same four beaches come within x0.75 to x1.35 of what the evening before says (average of the readings per beach, then of the beaches). If they are x1.6 or more again, it is not the easterly: then either the model is too small on the south coast in a north-westerly swell of 13 s, or the camera readers read small waves too big. In between: open.
+
