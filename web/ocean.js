@@ -603,7 +603,7 @@ vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
 }`;
 
 const water = light + atmosphere + staticShadow + `
-uniform float face, wind, drift, k, omega, pixelHeight;
+uniform float face, wind, drift, alongshore, k, omega, pixelHeight;
 ${swashLayer}
 uniform mat4 projectionMatrix;
 #ifndef JET
@@ -785,7 +785,8 @@ void main(){
   float spread = 1.+wind*2.+3.*smoothstep(50.,260.,r);
   c += vec3(1.,.89,.7)*pow(sun,500./spread)*(1.65/spread)*visibility*directSun*(1.-shade);
   // Broken white water stretches shoreward and fragments into smaller patches.
-  vec2 driftFoam = p-vec2(.12,1.12)*clock;
+  // Positive current goes to the right when facing the open sea.
+  vec2 driftFoam = p-vec2(alongshore,1.12)*clock;
   float eddy = noiseAt(driftFoam*.23)+.4*noiseAt(driftFoam*.59);
   vec2 q = driftFoam*1.6 + 3.*vec2(eddy,noiseAt(driftFoam*.36));
   float foam = .5*noiseAt(q)+.28*noiseAt(q*3.1)+.14*noiseAt(q*9.)+.08*noiseAt(q*20.);
@@ -2324,7 +2325,7 @@ function oceanScene(T, canvas) {
   const uniforms = {edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     halfWidth:{value:0},straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
-                    omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},k:{value:0}};
+                    omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},alongshore:{value:0},k:{value:0}};
   uniforms.shelf={value:Array.from({length:17},()=>new T.Vector4())};
   uniforms.crossing={value:new T.Vector4()};
   uniforms.cloudSteps={value:5};
@@ -2969,6 +2970,7 @@ function oceanScene(T, canvas) {
     uniforms.interval.value = Math.max(4*period,(rhythm?.[0] ?? 0)*60);
     uniforms.between.value = rhythm?.[4]!=null && h[0]>0 ? Math.min(1,rhythm[4]/h[0]) : .78;
     uniforms.wind.value = Math.min(1,h[1]/35);
+    uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? 0;
     uniforms.drift.value = h[4] === 'x' ? -1 : h[4] === 'n' ? 1 : 0;
     uniforms.closing.value = h[9];
     fillProfiles(spot,offset,width,arc,uniforms.tide.value,h[0],h[9],profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data);
