@@ -1,21 +1,21 @@
 # Tuesday 29 December 2026
 
-Call forecast, last updated 2026-12-29 16:27. Confidence high.
+Call forecast, last updated 2026-12-29 16:58. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
 | Swell offshore | 2.2 m, 13 s, NW (320°) | 2.1 m, 13 s, NW (320°) | 2.1 m, 13 s, NW (320°) |
-| Wind at Sagres | 8 km/h E, gusts 14 | 9 km/h E, gusts 18 | 9 km/h E, gusts 18 |
+| Wind at Sagres | 8 km/h E, gusts 14 | 9 km/h E, gusts 18 | 9 km/h E, gusts 17 |
 
 Tide: high 06:05 (3.2 m), low 12:25 (0.9 m), high 18:40 (2.9 m). Light 07:48–17:26. Water 16 °C.
 
 ## Our call
 
-- **Beginner:** Mareta 16:00–17:35, 4.5/10, 0.4 m. Ankle to knee, clean, light E cross-wind. Mid tide, rising. Or Luz 16:00–17:35 (4.3), Burgau 16:00–17:35 (4.8).
-- **Advanced:** Arrifana 16:00–17:35, 6.3/10, 1.8 m. Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Or Beliche 16:00–17:35 (4.9), Cabanas Velhas 16:00–17:35 (4.0).
-- **Expert:** Bordeira 16:00–17:35, 7.5/10, 2.7 m. Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising. Or Castelejo 16:00–17:35 (7.0), Amado 16:00–17:35 (7.2).
+- **Beginner:** Mareta 16:00–17:35, 5.8/10, 0.5 m. Ankle to knee, clean, light E cross-wind. Mid tide, rising. Or Burgau 16:00–17:35 (4.9), Luz 16:00–17:35 (3.5).
+- **Advanced:** Beliche 16:00–17:35, 6.1/10, 1.3 m. Shoulder to head high, clean, light E offshore. Solid, lip may throw, short shoulders, backwash. Mid tide, rising. Or Cabanas Velhas 16:00–17:35 (5.0), Arrifana 16:00–17:35 (5.0).
+- **Expert:** Bordeira 16:00–17:35, 7.2/10, 3.0 m. Well overhead, clean, some close-outs, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising. Or Amado 16:00–17:35 (7.2), Castelejo 16:00–17:35 (6.3).
 
 ## What we saw
 
@@ -45,6 +45,11 @@ Nothing logged yet.
 - **Arrifana** 12:50–13:05: 1.9 m seen, 1.9 m forecast (estimated); open faces; lip throwing, 1.2 m in between, 27 surfers. Read without knowing the forecast, 1.5 to 2.4 m. Main sets 3 closed, 5 open, 3 unclear; in between 2 closed, 10 open, 6 unclear. Open ones: 14 lefts, 1 right. South and middle fall in one long section, the ride is the left towards the north, 3 to 10 s, often ending in a long drop. 12 to 20 of the people in the line-up, the rest in the white water.
 - **Praia da Rocha** 12:52–12:54: 1.1 m seen, 1.0 m forecast (estimated); some close-outs; lip soft, 0.6 m in between. Read without knowing the forecast, 0.8 to 1.5 m. By people at the waterline 1.0 to 1.1 m, by camera height 1.4 to 1.8 m: people come out 1.5 to 2 times too tall that way, so the people count. 8 to 11 in the water, some may be bathers.
 - **Luz** 12:55–12:57: 1.0 m seen, 0.8 m forecast (estimated); open faces; lip crumbling, 0.5 m in between, 3 surfers. Read without knowing the forecast, 0.8 to 1.3 m, next to a standing rider.
+- **Arrifana** 16:40–16:55: 2.1 m seen, 1.9 m forecast (estimated); open faces; lip throwing, 1.4 m in between, 52 surfers. 1.7 to 2.6 m. Not quite blind: the reader saw the provider number for the open sea (1.9 m), not ours. Main sets 4 open, 3 unclear; in between 8 open, 1 closed. Two more main sets probably closed while nobody looked. 42 in the line-up, 10 in the white water. Main sets throw a little, in between soft.
+- **Mareta** 16:40–16:42: 1.0 m seen, 0.4 m forecast (estimated); some close-outs; 0.6 m in between, 3 surfers. Read without knowing the forecast, 0.8 to 1.2 m, one set only, against people at the waterline.
+- **Meia Praia** 16:42–16:45: 0.9 m seen, 0.8 m forecast (estimated); open faces; lip crumbling, 0.6 m in between, 1 surfers. Read without knowing the forecast, 0.7 to 1.1 m, by people at the waterline 0.8 to 0.95. Only the Lagos end in the picture. 6 of 11 waves unclear.
+- **Amado** 16:45–16:47: 1.7 m seen, 2.5 m forecast (estimated); open faces; lip crumbling, 1.1 m in between, 13 surfers. Read without knowing the forecast, 1.4 to 2.1 m. 5 of 13 waves unclear, some of them long white walls. More rights than lefts.
+- **Mareta** 16:49–16:55: 1.0 m seen, 0.4 m forecast (estimated); some close-outs; 0.5 m in between, 3 surfers. Second reader, without knowing the forecast or the first reading, 0.8 to 1.4 m, 13 waves measured. Breaks 15 to 20 m from the sand. By camera height 0.95, by people up to 1.4.
 
 ## What we learned
 

@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T16:27",
- "data": "2026-12-29T16:27",
+ "made": "2026-12-29T17:01",
+ "data": "2026-12-29T17:01",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -24,17 +24,17 @@
   [
    4,
    8,
-   44
+   48
   ],
   [
-   5,
-   12,
-   324
+   4,
+   11,
+   318
   ],
   [
    11,
    21,
-   327
+   324
   ]
  ],
  "tides": [
@@ -71,25 +71,25 @@
     "meia-praia",
     12,
     17,
-    9.1,
-    0.56,
+    9.4,
+    0.61,
     "Knee to waist, clean, light NW offshore. Low tide around 13:00."
    ],
    [
     "mareta",
     14,
     17,
-    7.4,
-    0.45,
-    "Ankle to knee, clean, light NW offshore. Low tide, rising. Too full after 17:00."
+    8.1,
+    0.5,
+    "Knee to waist, clean, light NW offshore. Low tide, rising. Too low before 14:00."
    ],
    [
     "praia-da-rocha",
     10,
-    12,
-    7.5,
-    0.72,
-    "Knee to waist, clean, hardly any wind. Mid tide, dropping. Too full before 10:00."
+    13,
+    7.1,
+    0.76,
+    "Waist to chest, clean, hardly any wind. Mid tide, dropping. Close-outs likelier after 13:00."
    ]
   ],
   "intermediate": [
@@ -97,25 +97,25 @@
     "luz-beach",
     16,
     18,
-    6.0,
-    0.77,
-    "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, long walls. Mid tide, rising."
-   ],
-   [
-    "porto-de-mos",
-    16,
-    18,
-    5.7,
-    0.79,
+    6.2,
+    0.8,
     "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, long walls. Mid tide, rising. Too low before 16:00."
    ],
    [
     "meia-praia",
     14,
     16,
-    5.6,
-    0.63,
+    6.7,
+    0.69,
     "Knee to waist, clean, light NW offshore. Gentle, lip mostly soft, long walls. Low tide, rising. Too low before 14:00."
+   ],
+   [
+    "praia-da-rocha",
+    10,
+    14,
+    5.3,
+    0.77,
+    "Waist to chest, clean, hardly any wind. Gentle, lip mostly soft, short shoulders. Low tide around 13:00. Close-outs likelier after 14:00."
    ]
   ],
   "advanced": [
@@ -123,25 +123,25 @@
     "arrifana",
     10,
     12,
-    7.5,
-    1.46,
-    "Shoulder to head high, clean, hardly any wind. Solid, lip may throw, long walls. Mid tide, dropping. Too low after 12:00."
+    7.6,
+    1.53,
+    "Shoulder to head high, clean, hardly any wind. Punchy, lip may throw, long walls. Mid tide, dropping. Too low after 12:00."
    ],
    [
     "amado",
     8,
     11,
-    6.3,
-    2.03,
+    6.6,
+    2.01,
     "Overhead, clean, hardly any wind. Punchy, lip likely throws, short shoulders. Mid tide, dropping."
    ],
    [
-    "tonel",
-    10,
-    12,
-    5.3,
-    1.93,
-    "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too full before 10:00."
+    "cabanas-velhas",
+    14,
+    17,
+    5.0,
+    1.1,
+    "Chest high, clean, light NW offshore. Solid, lip mostly soft. Low tide, rising. Too low before 14:00."
    ]
   ],
   "expert": [
@@ -149,36 +149,36 @@
     "castelejo",
     8,
     11,
-    7.8,
-    2.28,
+    7.7,
+    2.36,
     "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 11:00."
    ],
    [
     "carrapateira-left",
     10,
     13,
-    8.0,
-    2.42,
-    "Overhead, clean, hardly any wind. Heavy, lip likely throws. Mid tide, dropping. Too windy after 13:00."
+    8.1,
+    2.5,
+    "Well overhead, clean, hardly any wind. Heavy, lip likely throws. Mid tide, dropping. Too windy after 13:00."
    ],
    [
-    "bordeira",
-    9,
-    11,
-    7.8,
-    2.25,
-    "Overhead, clean, hardly any wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too full before 09:00."
+    "tonel",
+    10,
+    13,
+    7.4,
+    2.05,
+    "Overhead, clean, hardly any wind. Punchy, lip likely throws, short shoulders. Mid tide, dropping. Too windy after 13:00."
    ]
   ]
  },
  "together": {
   "area": "Sagres",
-  "from": 11,
-  "to": 14,
-  "until": "14:00",
+  "from": 15,
+  "to": 18,
+  "until": "17:35",
   "who": {
    "beginner": "mareta",
-   "advanced": "tonel",
+   "advanced": "beliche",
    "expert": "tonel"
   }
  },

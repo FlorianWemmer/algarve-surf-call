@@ -58,3 +58,20 @@ Divide what you measure by the **bare** model, without the diary's correction.
 
 ## Limits
 Own days: three beaches, two days. I checked the frames of both videos (Zavial 2.8, Cabanas 1.4 to 1.7 before the camera height), knowing the first values. Reports after July 2025 and the open half were used, so they are no longer a clean final test. Sealed file not opened, no Open-Meteo calls, nothing changed in the project. Scripts: `smallbays/work/`.
+
+## Mareta and the easterly, 29 December 2026
+**Seen:** sets of 1.0 m at 16:40 and again at 16:49 to 16:55, two readers who knew neither our number (0.42 m) nor each other's. All south beaches came out bigger than the bare model that day, x1.2 to x2.1 at Luz, Meia Praia, Praia da Rocha and Mareta; Amado x0.7 to x1.0. East wind of 9 to 15 km/h all day, crests at Mareta only 6 to 8 s apart.
+
+**On 255 older webcam readings (156 days, five south beaches)** the model is x1.31 too small after hours of easterly over 10 km/h (27 readings, 16 days), and x1.29 with periods under 8 s, x0.90 over 12 s. With whole days left out (typical error, log):
+
+| Added | Error | Against as it is |
+|---|---|---|
+| nothing | 0.431 | |
+| period | 0.414 | -1.7 points (-3.2 to -0.1) |
+| east wind | 0.425 | -0.6 (-1.5 to +0.2) |
+| both | 0.414 | -1.6 (-3.0 to -0.3) |
+
+**Not changed.** Six variants were tried and the best one only just clears zero. The size model on trial already has a term for period and one for the easterly share, so `engine/two_sizes.py` decides this.
+**Careful with the camera at Mareta:** on 27 and 28 December our webcam readers read 0.7 m and 0.6 to 1.0 m where Florian, on the beach, called 0.5 and 0.55 m. 1.0 m on the camera may be 0.7 to 0.8 m in Florian's words. Best check: Florian names the size at Mareta while a reader looks.
+`python3 research/lab/smallbays/easterly.py`
+
