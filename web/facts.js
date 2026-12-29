@@ -5,6 +5,7 @@
 // F.verdict(day, spot, person, win, score)    {word, why, caution, limits, confidence: {word, note}}
 // F.before(day, h, spot, person, win)         [{icon, title, text, tone, href?}], the most dangerous first
 // F.level(id) F.stance(id) F.board(id) F.paddleFitness(id) F.ask(id)      words for the setup
+// F.danger(day, h, spot, person)              true where the current or, for beginners, the wind is a danger to this person: the same rule as the tones of F.at, without its words
 // F.sizeWord(spot, person, m)                 {side: small / right / big, text: "a bit big for you"}
 // F.size(m) F.compass(degrees) F.windWord(kmh) F.range(day, h, spot, person, score)      the last one: smallest and biggest sets in m that are worth it
 // person: {level, stance, board, paddle} or null, as in engine/recommend.js
@@ -566,7 +567,12 @@ function surfFacts(D) {
     paddle: "Strong currents and big waves need strong arms. We leave out what is too much.",
   }, id);
 
-  return {at, row, verdict, sizeWord: (spot, who, m) => sizeWord(person(who), spot, m), before, lower, level, board, stance, paddleFitness, ask, size, windWord, compass, range: (day, h, spot, who, score) => range(person(who), spot, day.h[spot][h][5], day.h[spot][h][0], score)};
+  function danger(day, h, spot, who) {
+    const beginner = person(who).level === "beginner";
+    return strength(day, spot, h) >= (beginner ? 2 : 3) || beginner && carries(day.h[spot][h]);
+  }
+
+  return {at, row, verdict, danger, sizeWord: (spot, who, m) => sizeWord(person(who), spot, m), before, lower, level, board, stance, paddleFitness, ask, size, windWord, compass, range: (day, h, spot, who, score) => range(person(who), spot, day.h[spot][h][5], day.h[spot][h][0], score)};
 }
 // The whole vocabulary of web/icons.js. Only these names are used
 surfFacts.icons = ["wave", "sets", "left", "right", "both", "peel", "closeout", "power", "wind", "offshore", "onshore", "crossshore", "tide-up", "tide-down", "tide-high", "tide-low", "current", "crowd-1", "crowd-2", "crowd-3",

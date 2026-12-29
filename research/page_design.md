@@ -57,9 +57,11 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 - **The hour shows every fact at once.** No expander for the facts of the hour.
 - **Tide times stand under their place on the curve.** One outside the light hours stands at the edge and gives way when one inside needs the room. No hint when it gets dark: surfers know.
 - **The map explains itself.** No legend sentences, no "seen from the shore", no car park or current in its list: they stand elsewhere on the page.
-- **The header holds two things:** the name on the left, the level on the right. On a beach: back, level, share. On the accuracy page: back. The days belong to what stands above them: all beaches on the start page, this beach on its own page.
+- **The header holds two things:** the name on the left, on the right who is surfing: alone the level, with friends their initials and "3 surfers". On a beach: back, who, share. On the accuracy page: back. The days belong to what stands above them: all beaches on the start page, this beach on its own page.
 - **One fact, one place.** Current and rocks are one entry. The list never repeats what the answer above it names. One button opens all other beaches. No captions that name what the picture shows.
-- **The list is a table where there is room:** one straight line per beach, words without icons. The coloured pieces are the hours of the day.
+- **The list is a table where there is room:** one straight line per beach, words without icons. The thin lines are the hours of the day, the block is the best time and says it. On the start page every day names its beach, on a beach page the same row is about this beach alone.
+- **Below 3.5 nothing is called the best.** The page says "No good beach", names the least bad one and the next better day.
+- **Several people get one plan** (`plan()` in `web/app.js`): one beach for all, else beaches of one area at the same hours, else "No beach for all" with everybody's own. Hours with a dangerous current, for beginners also with wind out to sea, are out for that person (`barred()`). On a beach page a switch under the score says whose page it is. Alone nothing of this shows.
 - **Cards side by side end level.**
 - **Red-orange is danger.** Amber means think twice. A low score is grey: it is not an error.
 - **Left and right:** currents and places are seen from the sand, with the sea at the top of the map. Waves are named as the surfer rides.
@@ -69,4 +71,4 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 
 ## Addresses
 
-`#/` forecast, `#/who` profile, `#/arrifana?d=2026-12-30&h=10` a beach on a day at an hour, `#/log` what was seen and how good the forecast was.
+`#/` forecast, `#/who` profile, `#/arrifana?d=2026-12-30&h=10` a beach on a day at an hour, with friends also `&p=1` through the eyes of the second of them, `#/log` what was seen and how good the forecast was.
