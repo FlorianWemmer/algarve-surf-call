@@ -19,8 +19,8 @@ Tide: high 06:05 (3.2 m), low 12:25 (0.9 m), high 18:40 (2.9 m). Light 07:48–1
 
 ## What we saw
 
-- **Arrifana** 10:00–16:00, surfed: 1.9 m seen, 1.9 m forecast (estimated); open faces. There the whole day. Conditions exactly as predicted, a few sets surely over 2 m. Nice, good waves, open faces. Quite crowded. Times and 1.9 m are estimated from these words: the page said 1.8 to 1.9 m during the day.
-- **Tonel** 17:10–17:30: 2.8 m seen, 2.8 m forecast (estimated). Seen at sunset, not surfed. Powerful, larger than Arrifana, even more crowded than Arrifana. First words: a bit larger than Arrifana but not much, noted as 2.2 m. Then Florian, after seeing that our corrected forecast said 2.8 m: 2.8 m sounds right. So not an independent check of the 2.8. Time estimated from sunset at 17:26.
+- **Arrifana** 10:00–16:00, surfed: 1.9 m seen, 1.9 m forecast (estimated); open faces. There the whole day. Conditions as predicted, nice, good waves, open faces. Quite crowded. The largest sets 2 m, forecast accurate (Florian, final word; in between he had said over 2 m, maybe 2.5 m in the largest). 1.9 m for the usual main sets is estimated from that, the page said 1.8 to 1.9 m during the day, which he knew. Session times are estimated.
+- **Tonel** 17:10–17:30: 2.5 m seen, 2.8 m forecast (estimated). Seen at sunset by two people, not surfed. Powerful, larger than Arrifana, even more crowded than Arrifana. The largest 2.8 m (Florian, final word, after seeing that our corrected forecast said 2.8 m). 2.5 m for the usual main sets is estimated from that. Time estimated from sunset at 17:26.
 
 ## What the webcams showed
 
@@ -54,4 +54,4 @@ Tide: high 06:05 (3.2 m), low 12:25 (0.9 m), high 18:40 (2.9 m). Light 07:48–1
 
 ## What we learned
 
-Against the evening before: Arrifana came 20% bigger than said, Amado 20% smaller, the four south beaches with a camera about twice as big. Corrected with the morning's webcams, the call was closer, but Mareta at 16:40 was still 1.0 m instead of 0.4 m and broke onto the sand: too rough for the beginners we had recommended it to. Close-outs fitted in the west (Arrifana 12 of 74 waves, said 23%) and were far too low in the south (22 of 37, said 10%). Arrifana had 52 people at 16:51, we expected about 18. Nobody has reported from Beliche or Tonel, our picks for the advanced, so whether that call was good is open.
+Against the evening before: Arrifana came 20% bigger than said, Amado 20% smaller, the four south beaches with a camera about twice as big. Corrected with the morning's webcams, the call was closer, but Mareta at 16:40 was still 1.0 m instead of 0.4 m and broke onto the sand: too rough for the beginners we had recommended it to. Close-outs fitted in the west (Arrifana 12 of 74 waves, said 23%) and were far too low in the south (22 of 37, said 10%). Arrifana had 52 people at 16:51, we expected about 18. The group surfed Arrifana all day: good open waves, main sets about 1.9 m and the largest 2 m, as the call of the day said (1.8 to 1.9). At sunset Tonel was powerful, the largest 2.8 m, main sets about 2.5 m, and even more crowded than Arrifana: we had expected 4 to 5 people there. Nobody has reported from Beliche.
