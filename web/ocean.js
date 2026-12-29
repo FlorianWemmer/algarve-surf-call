@@ -2412,6 +2412,15 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
     landmarkAt(x,z) {
       return landmarks ? landmarks.height(x,z)-seaLevel.value : -Infinity;
     },
+    landmarkFocus(x,z) {
+      // Aim halfway up the spire without snapping to individual ledges.
+      let target=0;
+      if (landmarks) for(const p of landmarks.summits) {
+        const weight=1-smoothstep(Math.hypot(x-p.x,z-p.z),0,2*p.height);
+        target=Math.max(target,.5*(p.height-seaLevel.value)*weight);
+      }
+      return target;
+    },
     minRange(view) {
       // Allow close inspection only where there is surveyed geometry.
       let range=700;
@@ -2854,7 +2863,7 @@ function oceanScene(T, canvas) {
       camera.updateProjectionMatrix();
       // Frame an isolated spire at half-height, with full eye clearance.
       overview.showLandmarks(near<1 && view.r<14000);
-      const floor=Math.max(floorAt(view.x,view.z),.5*overview.landmarkAt(view.x,view.z));
+      const floor=Math.max(floorAt(view.x,view.z),overview.landmarkFocus(view.x,view.z));
       const eyeX=focus.x+reach*Math.sin(az), eyeZ=focus.z+reach*Math.cos(az);
       const rock=near>0 ? coast.geometry.userData.height(eyeX,eyeZ-coast.position.z) : -Infinity;
       const under=Number.isFinite(rock) ? Math.max(0,rock-uniforms.tide.value)
