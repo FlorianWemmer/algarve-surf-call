@@ -80,6 +80,7 @@ function run(D, name, tidy = true) {
           if (!long[key] || x.note.length > long[key].length) long[key] = x.note;
         }
         // What must never happen together
+        if (F.danger(day, n, id, who) !== (f.current?.tone === "danger" || f.wind?.tone === "danger")) fail("danger() and the words disagree", where, `${f.current?.tone} ${f.wind?.tone}`);
         if (parseFloat(f.size.value) !== Number(r[0].toFixed(1))) fail("wrong size", where, f.size.value);
         if (flow && f.current.tone === "good" && flow[2]) fail("good current that is not weak", where, f.current.value);
         if (flow && beginner && flow[2] >= 2 && f.current.tone !== "danger") fail("strong current for beginners", where, f.current.tone);
