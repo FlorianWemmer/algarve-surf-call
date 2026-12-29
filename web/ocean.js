@@ -1740,7 +1740,7 @@ function coastView(T, scene, camera, redraw, choose, grain) {
     draw(w,h) {
       const placed=[];
       const title=$('sceneTop').firstElementChild.getBoundingClientRect();
-      const date=$('dateMenu').getBoundingClientRect();
+      const date=$('dateMenu').getBoundingClientRect(), credit=$('mapCredit').getBoundingClientRect();
       const bottom=$('readout').getBoundingClientRect().top-15;
       const lead=day().picks[S.level].spots[0];
       const rank = m => m.spot.id===lead ? 100 : fit(m.spot.id);
@@ -1748,7 +1748,7 @@ function coastView(T, scene, camera, redraw, choose, grain) {
         position(point,m.x,m.z).project(camera);
         const x=(1+point.x)*w/2, y=(1-point.y)*h/2;
         const el=m.button;
-        el.hidden=point.z < -1 || point.z > 1 || x<8 || x>w-8 || y<15 || y>bottom || (x<title.right+24 && y<title.bottom+15) || (x>date.left-24 && y<date.bottom+15);
+        el.hidden=point.z < -1 || point.z > 1 || x<8 || x>w-8 || y<15 || y>bottom || (x<title.right+24 && y<title.bottom+15) || (x>Math.min(date.left,credit.left)-24 && y<credit.bottom+15);
         if (el.hidden) continue;
         const side=x>w*.60 ? -1:1;
         const length=30+7*m.spot.name.length;

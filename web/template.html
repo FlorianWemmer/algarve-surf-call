@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sagres surf call</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23062938'/%3E%3Cpath d='M3 23Q8 23 12 14T28 12Q18 9 20 17T29 23Z' fill='%2357e4db'/%3E%3C/svg%3E">
 <link id="three" rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Daily surf forecast map for the Algarve coast from Arrifana to Portimão. Shows where and when to surf for beginners, advanced surfers and experts, with a spot map, a tide curve that works as the time slider, an hour-by-hour table and a diary of what was seen against what was forecast. Surf report, surf spot finder, wave forecast.">
@@ -52,8 +53,10 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #region[hidden],#markers[hidden],#camLink[hidden]{display:none}
 #controls{display:flex;gap:6px}
 #scene.regional #controls,#scene.regional #conditions{display:none}
-#scene.regional #sceneTop,#scene.regional #readout{pointer-events:none}
-#scene.regional #sceneTop label,#scene.regional #readout>*{pointer-events:auto}
+#sceneTop,#readout{pointer-events:none}
+#sceneTop label,#sceneTop button,#readout button,#readout input{pointer-events:auto}
+#placeLabel button{font:inherit;letter-spacing:inherit;text-shadow:inherit}
+#placeLabel button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 #scene.regional #placeLabel{font-size:clamp(26px,3.2vw,40px)}
 #scene.regional::after{background:linear-gradient(#001420a6,transparent 29%,transparent 75%,#001420d9),radial-gradient(ellipse 450px 260px at 4% 8%,#001421ba,transparent)}
 #scene :focus-visible,#scene label:focus-within{outline:2px solid white;outline-offset:4px}
@@ -140,6 +143,8 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 }
 @media(max-height:480px){
  #sceneTop{top:8px}#readout{bottom:6px;gap:4px}
+ #conditions,#controls{flex-basis:auto}
+ #timeline{flex-basis:160px}
  #conditions{width:auto}#conditions b{font-size:22px}
 }
 .call{padding-block:6px 0}
@@ -695,7 +700,12 @@ function drawSpot() {
   $('region').hidden = S.overview || $('ocean').hidden;
   $('markers').hidden = !S.overview;
   $('sceneLabel').textContent = S.overview ? 'West Algarve · Daily pick' : updateOcean && h[0]!=null && h[1]!=null ? 'Simulation · Surfers for scale' : 'Algarve · Forecast';
-  $('placeLabel').textContent = S.overview ? (lead ? spots[lead].name : relDay()) : s.name;
+  if (S.overview && lead) {
+    const pick=document.createElement('button');
+    pick.textContent=spots[lead].name;
+    pick.onclick=()=>selectBeach(lead);
+    $('placeLabel').replaceChildren(pick);
+  } else $('placeLabel').textContent=S.overview ? relDay() : s.name;
   $('dateSelect').value = S.day;
   $('dateLabel').textContent = $('dateSelect').selectedOptions[0].text;
   $('scrub').value = S.hour;
@@ -717,12 +727,15 @@ function drawSpot() {
   if ($('local').hidden) return;
   drawTide();
   const rhythm = d.rhythm?.[s.id]?.[S.hour];
-  const watch = b && D.hours[S.hour]>=b[0] && D.hours[S.hour]<b[1] && plan?.watch?.slice(0,2).join(' ');
+  let watch = b && D.hours[S.hour]>=b[0] && D.hours[S.hour]<b[1] && plan?.watch?.slice(0,2).join(' ');
   const paddle = d.paddle?.[s.id];
   const valid = h[0]!=null && h[1]!=null;
   const flow = valid && d.current?.[s.id]?.[S.hour];
   const atRoute = valid && paddle?.h===D.hours[S.hour];
   const current = atRoute && paddle.current || (flow?.[2]>=2 && (flow[2]===3 ? 'Dangerous current' : 'Strong current'));
+  if (watch && /^strong current\b/i.test(current)) {
+    watch=watch.replace(/Strong current: ([a-z])/,(_,letter)=>letter.toUpperCase());
+  }
   const context = atRoute && flow?.[2]!==3 && (S.level==='beginner' ? paddle.beginner : !paddle.ok || paddle.levels?.includes(S.level) ? paddle.text : '');
   const hazards = S.level!=='beginner' && paddle?.warn || [];
   $('spot').innerHTML = `<h2>${esc(s.name)} · ${hour}</h2>
