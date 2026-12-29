@@ -273,8 +273,10 @@ const rollerDuration = 'clamp(2.*face*k/omega,.18,.19*cycle)';
 
 // Moderate plunger timing used by both the lip mesh and paddlers.
 const jetTimeScale=1.616889, jetDepthScale=.622605;
+const chopAmplitude = '(.012+.085*wind)*min(1.,face*2.)';
 const waves = `
 uniform float clock, face, omega, k, wind, closing, pitching;
+uniform vec2 windVelocity;
 uniform float excursion, groupSpeed, interval, between;
 ${setShader}
 uniform vec3 incidence;
@@ -385,13 +387,19 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   if(sideAmp>0.) y=y*sqrt(1.-sideAmp*sideAmp)+a*sideAmp*sidePass*cos(sidePhase);
   float cap = max(0.,peak);
   float z = -d + pass.x*travel*slope*incidence.y + breaking*a*(.26*peak+.19*cap*cap*cap*cap);
-  // Cross seas and short wind ripples ride on the shoaling set.
-  float chop = (.012 + .085*wind)*min(1.,face*2.)*(1.-smoothstep(18.,68.,abs(x)+abs(d-29.)));
-  // Spread short waves into two bands. Each side component follows
-  // omega = sqrt(g |k|). Preserve the mean square amplitude per band.
-  vec3 longRipples=sin(x*vec3(.89,.13,1.27)+d*vec3(1.4,1.48,.76)+time*vec3(4.,3.82,3.81)+vec3(0.,1.2,3.9));
-  vec3 shortRipples=sin(x*vec3(-1.6,-.32,-2.01)+d*vec3(2.71,2.33,1.58)+time*vec3(5.6,4.80,5.01)+vec3(0.,5.1,2.3));
-  y+=chop*dot(vec3(.74,.52,.427),longRipples+.55*shortRipples);
+  // Orient gravity waves in the local downwind frame, including the
+  // cross-shore offset of a curved bank. Positive z points shoreward.
+  float breeze=length(windVelocity);
+  vec2 axis=breeze>.1 ? windVelocity/breeze : vec2(0.,1.);
+  vec2 fetch=mat2(axis.y,axis.x,-axis.x,axis.y)*vec2(x,-d-bow);
+  // Frequencies use sqrt(g |k|). Limit the energy in each band where
+  // neighbouring vertices would see more than half a cycle.
+  float stepLength=max(cell.x,cell.y);
+  float chop=${chopAmplitude};
+  vec3 longRipples=sin(fetch.x*vec3(.89,.13,-1.27)+fetch.y*vec3(1.4,1.48,1.27)-time*vec3(4.03,3.82,4.2)+vec3(0.,1.2,3.9));
+  vec3 shortRipples=sin(fetch.x*vec3(-1.6,-.32,1.01)+fetch.y*vec3(2.71,2.33,2.58)-time*vec3(5.56,4.8,5.21)+vec3(0.,5.1,2.3));
+  vec2 bandPass=1.-smoothstep(vec2(1.25),vec2(3.14),stepLength*vec2(1.8,3.15));
+  y+=chop*dot(vec3(.74,.52,.427),longRipples*bandPass.x+.55*shortRipples*bandPass.y);
   // Cross two smaller wave trains at different angles and periods.
   float crossSea = 1.-smoothstep(22.,95.,abs(x)+abs(d-29.));
   y += a*crossSea*(.08*sin(x*.37+d*.43+time*1.8)+.055*sin(d*.62-x*.24+time*2.48));
@@ -591,7 +599,6 @@ function crestSpray(T,uniforms) {
     uniforms, transparent:true, depthWrite:false,
     vertexShader:waves+`
       uniform float pixelHeight;
-      uniform vec2 windVelocity;
       varying vec2 patchUV;
       varying float shade;
       varying float opacity;
@@ -1020,7 +1027,18 @@ void main(){
 #endif
   float wallSlope=smoothstep(.08,.72,abs(n.z));
   // Keep metre-scale facets offshore as the finer capillaries filter away.
-  vec2 perturb = fine*(.085+.24*wind)*exp(-.005*r)+chop*(.09+.17*wind)*(1.-.12*unresolved);
+  // Cox & Munk (1954), section 6.3. Wind at 10 m approximates W.
+  // Subtract the expected crosswind and downwind slope variance already
+  // in the six resolved wind waves: sum .5*(amplitude*wavenumber)^2.
+  float amp=${chopAmplitude};
+  float speed=clamp(breeze,1.,14.);
+  vec2 total=mix(vec2(.0015),vec2(.003+.00192*speed,.00316*speed),min(1.,breeze));
+  vec2 residualSlope=max(vec2(0.),total-vec2(.611,1.994)*amp*amp);
+  // A bilinear sample of uniform noise has mean variance 1/27.
+  // Give the three independent samples an equal share before filtering.
+  vec2 bands=fine*exp(-.005*r)+chop*(1.-.12*unresolved);
+  vec2 facets=bands*sqrt(9.*residualSlope);
+  vec2 perturb=vec2(along.y,-along.x)*facets.x+along*facets.y;
   float contactShade=0.;
 #ifdef BOARD_CONTACT
   // The same undisturbed water coordinates as a waiting board.
