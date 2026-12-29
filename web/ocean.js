@@ -3256,8 +3256,12 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         }
         // Fade along the north-up survey bounds, independent of beach rotation.
         vec2 extent=abs((st-.5)*vec2(2.,-2.)*halfSpan-centre);
-        float localMask=1.-smoothstep(.52,.77,max(extent.x,extent.y));
-        localMask=max(localMask,relief*(1.-smoothstep(.74,.80,max(extent.x,extent.y))));
+        // Keep mapped villages and roads clear until the local aerial
+        // fades at 710–785 m. Waves still need a broader transition.
+        float edgeKm=max(extent.x,extent.y);
+        float dry=smoothstep(2.,9.,world.y);
+        float localMask=1.-mix(smoothstep(.52,.77,edgeKm),smoothstep(.71,.785,edgeKm),dry);
+        localMask=max(localMask,relief*(1.-smoothstep(.74,.80,edgeKm)));
         float opacity=(1.-detail*localMask)*smoothstep(0.,.045,edge);
         if(opacity<.001) discard;
         gl_FragColor=vec4(air(c,world,regionalAir()),opacity*opacityScale);
