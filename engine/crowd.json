@@ -1,5 +1,5 @@
 {
- "counts": 511,
+ "counts": 513,
  "days": 235,
  "spot_days": {
   "amado": 83,
@@ -10,62 +10,65 @@
   "mareta": 66,
   "martinhal": 27,
   "meia-praia": 27,
-  "praia-da-rocha": 39
+  "praia-da-rocha": 39,
+  "tonel": 1
  },
  "spread": 0.4,
- "level": 0.742,
- "level_unsure": 0.33,
+ "level": 0.827,
+ "level_unsure": 0.32,
  "usual": {
-  "amado": 16.21,
-  "arrifana": 22.1,
-  "beliche": 14.53,
-  "cabanas-velhas": 3.06,
-  "luz-beach": 3.33,
-  "mareta": 13.47,
-  "martinhal": 1.09,
-  "meia-praia": 10.27,
-  "praia-da-rocha": 2.48
+  "amado": 16.37,
+  "arrifana": 22.28,
+  "beliche": 14.28,
+  "cabanas-velhas": 3.31,
+  "luz-beach": 3.46,
+  "mareta": 13.71,
+  "martinhal": 1.17,
+  "meia-praia": 10.61,
+  "praia-da-rocha": 2.59,
+  "tonel": 30.34
  },
  "unsure": {
   "amado": 0.26,
   "arrifana": 0.22,
-  "beliche": 0.54,
-  "cabanas-velhas": 0.77,
+  "beliche": 0.53,
+  "cabanas-velhas": 0.76,
   "luz-beach": 0.45,
   "mareta": 0.31,
-  "martinhal": 0.61,
-  "meia-praia": 0.49,
-  "praia-da-rocha": 0.49
+  "martinhal": 0.6,
+  "meia-praia": 0.48,
+  "praia-da-rocha": 0.49,
+  "tonel": 0.69
  },
  "effects": {
-  "clean": 1.013,
-  "big": 4.299,
-  "small": 1.645,
+  "clean": 1.02,
+  "big": 4.241,
+  "small": 1.666,
   "low water": -0.239,
-  "elsewhere": -0.031,
-  "weekend": 0.028,
-  "holidays": 0.373,
-  "summer": 1.359,
-  "early": -0.042,
-  "after noon": 0.265,
-  "evening": 0.107
+  "elsewhere": -0.025,
+  "weekend": 0.023,
+  "holidays": 0.395,
+  "summer": 1.365,
+  "early": -0.058,
+  "after noon": 0.272,
+  "evening": 0.227
  },
  "effects_unsure": {
   "clean": 0.28,
   "big": 0.73,
   "small": 0.32,
   "low water": 0.17,
-  "elsewhere": 0.18,
+  "elsewhere": 0.17,
   "weekend": 0.13,
   "holidays": 0.18,
   "summer": 0.25,
   "early": 0.41,
   "after noon": 0.16,
-  "evening": 0.34
+  "evening": 0.32
  },
  "counters": {
   "cam archive": 0.58,
-  "cam south": 0.89,
-  "cam west": 1.23
+  "cam south": 0.88,
+  "cam west": 1.22
  }
 }
