@@ -19,7 +19,7 @@ function shelfProfile(spot,offset,width,arc,sea,period,second) {
   const [p2,angle,share]=second || [period,0,0];
   const k2=waveNumber(p2,h0*.78);
   const theta=angle*Math.PI/180, cos=Math.cos(theta);
-  const tangent=width ? (arc[9]-arc[7])*4/width : 0;
+  const tangent=width ? (arc[centreIndex+1]-arc[centreIndex-1])*4/width : 0;
   sea.crossing.value.set(k2*(Math.sin(theta)+cos*tangent),2*Math.PI/p2,share,cos);
   const shelf=sea.shelf.value;
   shelf[0].set(0,0,1,36*k2);
@@ -68,6 +68,9 @@ function shelfAt(sea,x,d) {
 // Each column starts at the fitted bank, then marches shoreward in metres.
 // The four channels represent quarter, half, three-quarter and full sets.
 const profileSize=161, lateralStep=5, shoreStep=2;
+// The central 17 crossings fit the connected bank. Each end can follow
+// another 360 m of surveyed margin, independently, at the grid spacing.
+const centreIndex=26, baySize=2*centreIndex+1, flankStep=20;
 function propagate(depths,incident,heights,rollers,start,stride) {
   let flux=0, breaking=false, dry=false;
   for (let j=0;j<depths.length;j++) {
@@ -147,15 +150,19 @@ uniform float clock, face, omega, k, wind, closing, pitching;
 uniform float excursion, groupSpeed, interval, between;
 uniform vec3 incidence;
 uniform vec4 shelf[17], crossing;
-uniform float bay[17];
+uniform float bay[${baySize}];
 uniform sampler2D profileHeight,profileRoller;
 uniform float halfWidth, straighten, bankSlope;
 float contour(float x) {
-  float j=clamp(8.+8.*x/halfWidth,0.,16.);
-  int i=int(min(15.,j));
-  // Cubic interpolation avoids angular seams in the surface normals.
+  float margin=max(0.,abs(x)-halfWidth);
+  float j=${centreIndex}.+sign(x)*(min(8.,8.*abs(x)/halfWidth)+min(${centreIndex-8}.,margin/${flankStep}.));
+  int i=int(min(${baySize-2}.,j));
   float t=j-float(i), a=bay[i], b=bay[i+1];
-  float m=.5*(b-bay[i==0 ? 0 : i-1]), n=.5*(bay[i==15 ? 16 : i+2]-a);
+  float m=.5*(b-bay[i==0 ? 0 : i-1]), n=.5*(bay[i==${baySize-2} ? ${baySize-1} : i+2]-a);
+  // Convert the shared derivative at each join into this segment's units.
+  float factor=2.*(margin>0. ? ${8*flankStep}. : halfWidth)/(halfWidth+${8*flankStep}.);
+  if(i==${centreIndex-8} || i==${centreIndex+8}) m*=factor;
+  if(i==${centreIndex-9} || i==${centreIndex+7}) n*=factor;
   return mix(a,b,t*t*(3.-2.*t))+t*(1.-t)*((1.-t)*m-t*n);
 }
 float bankAt(float x) { return halfWidth>0. ? 29. : 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
@@ -855,8 +862,13 @@ function groundAt(spot,east,north) {
 // Same cubic as contour() in the vertex shader, in metres.
 function bendAt(arc,width,x) {
   if (!width) return 0;
-  const j=Math.max(0,Math.min(16,8+8*x/width)), i=Math.min(15,Math.floor(j)), t=j-i;
-  const a=arc[i], b=arc[i+1], m=.5*(b-(arc[i-1]??a)), n=.5*((arc[i+2]??b)-a);
+  const margin=Math.max(0,Math.abs(x)-width);
+  const j=centreIndex+Math.sign(x)*(Math.min(8,8*Math.abs(x)/width)+Math.min(centreIndex-8,margin/flankStep));
+  const i=Math.min(baySize-2,Math.floor(j)), t=j-i;
+  const a=arc[i], b=arc[i+1];
+  const factor=2*(margin>0 ? 8*flankStep : width)/(width+8*flankStep);
+  const m=.5*(b-(arc[i-1]??a))*(Math.abs(i-centreIndex)===8 ? factor : 1);
+  const n=.5*((arc[i+2]??b)-a)*(Math.abs(i+1-centreIndex)===8 ? factor : 1);
   return a+(b-a)*t*t*(3-2*t)+t*(1-t)*((1-t)*m-t*n);
 }
 // Trace a connected band of breaking water, narrowing at headlands or bars.
@@ -885,7 +897,9 @@ function breakContour(spot,tide,face,arc) {
     }
     const smooth=i=>((samples[i-1] ?? samples[i])+2*samples[i]+(samples[i+1] ?? samples[i]))/4;
     const centre=smooth(8);
-    for (let i=0;i<arc.length;i++) arc[i]=smooth(i)-centre;
+    for (let i=-8;i<=8;i++) arc[centreIndex+i]=smooth(i+8)-centre;
+    arc.fill(arc[centreIndex-8],0,centreIndex-8);
+    arc.fill(arc[centreIndex+8],centreIndex+9);
     let previous;
     for (let i=-80;i<=80;i++) {
       const x=i*width/80, q=offset+bendAt(arc,width,x);
@@ -899,6 +913,20 @@ function breakContour(spot,tide,face,arc) {
         }
       }
       previous=q;
+    }
+    // A cliff on one side must not freeze the opposite end of the bay.
+    // Stop at a detached shoal, steep jump or the limit of the profiles.
+    for (const side of [-1,1]) {
+      let q=offset+arc[centreIndex+side*8], connected=true;
+      for (let j=9;j<=centreIndex;j++) {
+        const x=side*(width+(j-8)*flankStep);
+        const next=connected && Math.abs(x)<=400 ? crossing(x) : null;
+        connected=next!==null && Math.abs(next-q)<=1.5*flankStep;
+        for(let d=20;connected && d<=100;d+=20)
+          if(height(x,next-d)<bed-.5 || height(x,next+d)>bed+.5) connected=false;
+        if(connected) q=next;
+        arc[centreIndex+side*j]=q-offset;
+      }
     }
     return {width,offset};
   }
@@ -2348,7 +2376,7 @@ function oceanScene(T, canvas) {
   const localTint=new T.Vector3(1,1,1);
   const edgeProfile=profileTexture(1);
   const uniforms = {edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
-                    halfWidth:{value:0},straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
+                    halfWidth:{value:0},straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},alongshore:{value:0},k:{value:0}};
   uniforms.shelf={value:Array.from({length:17},()=>new T.Vector4())};
@@ -3003,7 +3031,7 @@ function oceanScene(T, canvas) {
     const theta = degrees*Math.PI/180, normal = Math.cos(theta), arc = uniforms.bay.value;
     // Limit the change of offshore distance to half a metre per metre.
     uniforms.straighten.value=width ? Math.max(220,3.75*Math.max(...arc),-3.75*Math.min(...arc)) : 220;
-    const tangent = width ? (arc[9]-arc[7])*4/width : 0;
+    const tangent = width ? (arc[centreIndex+1]-arc[centreIndex-1])*4/width : 0;
     uniforms.bankSlope.value=tangent;
     uniforms.incidence.value.set(Math.sin(theta)+normal*tangent,normal,.2+.8*clamp(spread/15,0,1));
     const offset = crossing?.offset ?? offshoreDistance(spot,uniforms.tide.value,h[0]);

@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,waveNumber,survey} =
+const {propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,waveNumber,baySize,centreIndex,breakContour,bendAt,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,waveNumber,survey})');
+  '\n;({propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,waveNumber,baySize,centreIndex,breakContour,bendAt,survey})');
 
 function shelf(depths,incident) {
   const heights=new Uint8Array(depths.length), rollers=heights.slice();
@@ -98,7 +98,7 @@ for(let i=1;i<shelfGrid.length;i++){
 near(shelfGrid[16].x-shelfGrid[15].x,shelfGrid[15].x-shelfGrid[14].x);
 // At a bank tilted 1 in 5, head-on crests and their group must recover
 // the same timing at the same world depth offshore, on either shoulder.
-const arc=Array.from({length:17},(_,i)=>(i-8)*4);
+const arc=Array.from({length:baySize},(_,i)=>(i-centreIndex)*4);
 Object.assign(sea,{k:{value:k},straighten:{value:220},bankSlope:{value:.2},
                    halfWidth:{value:160},bay:{value:arc},incidence:{value:{y:1}}});
 for(const x of [-100,0,100]){
@@ -114,5 +114,23 @@ for(const x of [-100,0,100]){
   const distant=shelfAt(sea,x,865-.2*x);
   near(distant.phase+800*k,shelfGrid[16].x);
   near(distant.delay+800/sea.groupSpeed.value,shelfGrid[16].y);
+}
+// A headland interrupts the west transects at 180 m. The opposite
+// beach continues curving offshore, with the 1 m isobath at q=30 m.
+survey.beaches.test=Array.from({length:81*81},(_,i)=>{
+  const x=(i%81-40)*20;
+  return x<=-180 ? 100 : -20*(Math.floor(i/81)-39)+Math.max(0,x-160)*.5;
+});
+const curve=new Float32Array(baySize);
+const fit=breakContour(spot,0,.78,curve);
+near(fit.width,160);
+near(fit.offset,-10);
+near(bendAt(curve,fit.width,0),0);
+near(bendAt(curve,fit.width,-240),0);
+near(fit.offset+bendAt(curve,fit.width,240),30);
+// Tangents agree in metres across the change in knot spacing.
+for(const w of [40,80,120,200,300]) for(const x of [-w,w]) {
+  const y=bendAt(arc,w,x), eps=.0001;
+  near((y-bendAt(arc,w,x-eps))/eps,(bendAt(arc,w,x+eps)-y)/eps,.0001);
 }
 console.log('Ocean checks passed');
