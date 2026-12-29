@@ -389,8 +389,9 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 .opts.level.ask label{box-shadow:inset 0 0 0 2px var(--sea)}
 @media(max-width:1023px){
  .opts.level .off{padding-block:8px}.opts.level .off svg{height:36px}.opts.level .off small{display:none}
- [data-view=beach] #days{position:static}[data-view=beach]{--under:0px}
 }
+/* On a beach the days stand under its name, over the hours: they are the days of this beach. */
+#beach #days{position:static;background:none;box-shadow:none;margin:12px calc(-1*var(--gut)) 0!important}[data-view=beach]{--under:0px}
 /* The chosen hour stays in sight above everything it changes. */
 .hours{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #hourbar{position:sticky;top:var(--under,69px);z-index:4;display:flex;align-items:center;gap:4px;margin-bottom:calc(-1*var(--gap));padding:8px var(--pad);background:var(--card);border-radius:var(--r) var(--r) 0 0;box-shadow:0 0 0 1px var(--line)}
@@ -496,24 +497,23 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 @container lead (min-width:600px){
  .row .meta .opt:not(:has(.none)){display:inline-flex}
 }
+/* A table: every row is one straight line. */
 @container lead (min-width:800px){
- .rows .row{grid-template-columns:44px minmax(0,1fr) 98px 44px 114px 92px 92px 48px;gap:0 12px}
- .rows .row:has(.strip){grid-template-rows:auto 20px}
- .rows .row:has(.strip) .score{align-self:center}.rows .row:has(.strip):not(:has(.flag)) .nm{grid-row:1/-1;align-self:center}
+ .rows .row{grid-template-columns:44px minmax(0,1fr) 100px 52px 116px 96px 92px;gap:0 14px;align-items:center;padding-block:12px}
+ .rows .row .score{grid-row:auto}
  .rows .row .meta{display:contents}
  .rows .row .meta span{line-height:24px}
- .rows .row .meta .ic{display:none}
+ .rows .row .meta .ic,.rows .row .strip,.byhour{display:none}
  .rows .row .meta :is(.none,:has(>.none)){display:inline-flex}
- .rows .row .strip{grid-column:3;grid-row:2;align-self:center;margin:0}
  .rows .row .flag{grid-column:2;grid-row:2;line-height:20px;font-size:var(--xs)}
  .rows .row .flag .ic{display:block}
  .rows .row.heads{display:grid;font-size:var(--xs);color:var(--soft);padding-block:12px 8px;border-bottom:1px solid var(--line);background:none}
  /* The reason stands where the other rows have their best time. */
- .rows .row.not{grid-template-columns:44px minmax(0,1fr) 548px}
+ .rows .row.not{grid-template-columns:44px minmax(0,1fr) 512px;padding-block:8px}
 }
-@container lead (min-width:880px){
- .rows .row{grid-template-columns:44px minmax(0,1fr) 98px 52px 138px 108px 112px 48px}
- .rows .row .meta .ic:not(.plain .ic){display:block}
+@container lead (min-width:860px){
+ .rows .row{grid-template-columns:44px minmax(0,1fr) 100px 90px 52px 116px 96px 92px}
+ .rows .row .strip{display:grid;grid-column:4;grid-row:1;margin:0}.byhour{display:inline}
  .rows .row.not{grid-template-columns:44px minmax(0,1fr) 616px}
 }
 @media(min-width:1700px){

@@ -84,7 +84,7 @@ const middle = (from, to) => D.hours.indexOf(Math.floor((from + to) / 2));
 // "Today, 09:00–11:00", or once it has begun "Today until 11:00".
 function whenLine(d, from, until) {
   const now = clockNow(S.day);
-  return `<p class="when"><span>${relDay(d.d)}${now != null && now > from ? ' until ' + until : `, <span class="nb">${span(from, until)}</span>`}</span></p>`;
+  return `<p class="when"><span>${relDay(d.d, false)}${now != null && now > from ? ' until ' + until : `, <span class="nb">${span(from, until)}</span>`}</span></p>`;
 }
 // The day with the way out for this hour where facts.js and beachmap.js look for it.
 function dayAt(spot, h) {
@@ -99,7 +99,6 @@ function alsoGood(id, r) {
   const best = runs.filter(([a, b]) => b - a >= 2 && b !== r.from && a !== r.to).sort((x, y) => (y[1] - y[0]) - (x[1] - x[0]))[0];
   return best ? `Also good ${span(best[0], p2(best[1]) + ':00')}` : '';
 }
-const directions = s => `https://www.google.com/maps/dir/?api=1&destination=${s.park[0]},${s.park[1]}`;
 const score = (x, cls = '') => x == null ? `<span class="score ${cls}">–</span>` : `<span class="score t${tier(x)} ${cls}">${x.toFixed(1)}<span class="sr"> out of 10</span></span>`;
 // look: a dangerous current or an official warning. Then the word is not "Excellent", however good the waves are.
 const bigScore = (x, early = false, look = false) => x == null ? '<span class="score big"><span>–</span></span>'
@@ -223,6 +222,7 @@ document.addEventListener('click', e => { if (e.detail > 1 && !e.target.closest(
 
 function drawDays() {
   const nav = $('days');
+  if (S.view !== 'beach') $('main').before(nav);
   nav.hidden = !(S.view === 'home' || S.view === 'beach');
   if (nav.hidden) return;
   const old = nav.querySelector('ol')?.scrollLeft, now = D.days.findIndex(d => d.d >= todayIso()), first = now < 0 ? D.days.length - 1 : now;
@@ -378,10 +378,10 @@ function drawList() {
     const flag = f.current?.tone === 'danger' ? `<span class="flag">${icon('current', 16)}${esc(f.current.text)}</span>` : '';      // only what is dangerous for this surfer
     return `<li><a class="row" href="${address(r.spot)}">${score(r.score)}
       <span class="nm nmw">${esc(s.name)}</span><span class="win">${span(r.from, r.until)}</span>
-      <span class="meta"><span class="plain">${cell(f.size)}</span><span class="opt">${cell(f.wind)}</span><span class="opt">${cell(f.direction)}</span>${cell(f.crowd)}<span class="plain">${icon('car', 18)}${s.drive} min</span>${flag}</span>${strip(r.spot)}</a></li>`;
+      <span class="meta"><span class="plain">${cell(f.size)}</span><span class="opt">${cell(f.wind)}</span><span class="opt">${cell(f.direction)}</span>${cell(f.crowd)}${flag}</span>${strip(r.spot)}</a></li>`;
   };
   $('ranking').innerHTML = `<header>${list.length ? '<h2>Other beaches</h2>' : ''}<button class="link map" data-coast>${icon('map', 20)}Map</button></header>
-    <div class="body">${list.length ? `<div class="rows"><div class="row heads" aria-hidden="true"><span>Score</span><span>Beach</span><span>Best time</span><span>Waves</span><span>Wind</span><span>Left or right</span><span>Crowd</span><span>Drive</span></div><ul>${list.map(row).join('')}</ul></div>` : ''}
+    <div class="body">${list.length ? `<div class="rows"><div class="row heads" aria-hidden="true"><span>Score</span><span>Beach</span><span>Best time</span><span class="byhour">By hour</span><span>Waves</span><span>Wind</span><span>Left or right</span><span>Crowd</span></div><ul>${list.map(row).join('')}</ul></div>` : ''}
     ${rest.length ? `<div class="rows">${picks.length ? `<button class="link more" data-rest aria-expanded="${S.rest}">${S.rest ? 'Show fewer' : `Show ${rest.length} more`} ${rest.length === 1 && !S.rest ? 'beach' : 'beaches'}${icon('chevron-down', 18)}</button>` : ''}<ul ${S.rest || !picks.length ? '' : 'hidden'}>${rest.map(r => `<li><a class="row not" href="${address(r.spot)}">${score(r.from == null ? null : r.score ?? 0)}<span class="nm">${esc(spots[r.spot].name)}</span><span class="soft small">${esc(whyNot(r))}</span></a></li>`).join('')}</ul></div>` : ''}</div>`;
 }
 $('ranking').onclick = e => {
@@ -409,16 +409,21 @@ function drawBeach() {
     bar: `<div id="hourbar"><h2 id="factsTitle"></h2><p id="factsNow" aria-live="polite"></p><button data-step="-1" aria-label="One hour earlier">${icon('chevron-left', 22)}</button><button data-step="1" aria-label="One hour later">${icon('chevron-right', 22)}</button></div>`,
     facts: `<section class="panel" id="factsPanel" aria-labelledby="factsTitle"><button id="explain" aria-controls="facts" aria-expanded="${!!S.explain}">${S.explain ? 'Hide notes' : 'Explain'}</button><div class="facts" id="facts"></div></section>`,
     map: `<section class="panel" id="mapPanel"><h2>${profile.level === 'beginner' ? 'Where to stand' : 'Where to paddle out'}</h2><div id="beachmap"></div><ul class="keys" id="keys"></ul></section>`};
+  const days = $('days'), along = days.firstChild?.scrollLeft;
+  $('main').before(days);
   $('beach').innerHTML = `<div class="tools"><a class="back" href="${address('')}">${icon('chevron-left', 20)}All beaches</a>
-      <button class="btn quiet" data-share>${icon('share')}<span>Share</span></button><a class="btn quiet" href="${directions(s)}" target="_blank" rel="noopener">${icon('car')}Directions</a></div>
+      <button class="btn quiet" data-share>${icon('share')}<span>Share</span></button></div>
     <header><div class="pick">${bigScore(r.from == null ? null : r.score, d.conf === 'low', v?.word === 'Look first')}<h1>${esc(s.name)}</h1>
-      ${r.ok && !gone ? whenLine(d, r.from, r.until) : `<p class="when"><span>${esc(whyNot(r))}</span><span class="soft">${relDay(d.d)}</span></p>`}</div>
+      ${r.ok && !gone ? whenLine(d, r.from, r.until) : `<p class="when"><span>${esc(whyNot(r))}</span><span class="soft">${relDay(d.d, false)}</span></p>`}</div>
     <p class="why">${say(v ? v.caution : r.from == null || /^Too (big|small|flat)/.test(whyNot(r)) ? '' : F.verdict(d, s.id, p, r, r.score).why)}</p>
     ${better ? `<p class="note"><a class="link" href="${address(better.spot)}">Better for you: ${esc(spots[better.spot].name)}, <span class="nb">${span(better.from, better.until)}</span>, <span class="nb">score ${better.score.toFixed(1)}${icon('chevron-right', 18)}</span></a></p>` : ''}
     ${notices(d, s)}<div id="first"></div></header>
     <div class="board">${wideScreen.matches ? `<div>${part.media}${part.map}</div><div>${part.hours}${part.cam}${part.bar}${part.facts}</div>` : part.media + part.hours + part.bar + (profile.level === 'beginner' ? part.map + part.facts : part.facts + part.map)}</div>
     <section class="panel" id="checksPanel"><h2>Before you surf</h2><ul class="checks" id="checks"></ul></section>
     <section class="panel" id="more"></section>`;
+  // On a beach the days are the days of this beach: right under its name, so they stay in place whatever the day has to say.
+  $('beach').querySelector('.pick').after(days);
+  if (days.firstChild) days.firstChild.scrollLeft = along;
   $('explain').onclick = () => {
     S.explain = !S.explain;
     $('explain').setAttribute('aria-expanded', S.explain);
