@@ -442,7 +442,10 @@ def main(now=None, keep=False, raw=None, write=True):
             spot = by_id[key]
             survey["rocks"][key].append({"way": rock["osm_way"], "xy": metres(spot, rock["summit"]), "top": rock["top_m"], "foot": None,
                                          "outline": [metres(spot, point) for point in rock["outline"]]})
-    template = template.replace("/*SURVEY*/null", json.dumps(survey, separators=(",", ":")))
+    grid = {key: survey[key] for key in ("n", "cell_m")}
+    detail = {key: survey[key] for key in ("beaches", "rocks")}
+    template = template.replace("/*GRID*/null", json.dumps(grid))
+    template = template.replace("/*SURVEY*/null", json.dumps(detail, separators=(",", ":")).replace("</", "<\\/"))
     # Only the visualisation needs wave headings. Keep the forecast and journals unchanged.
     scene_days = []
     for day in days:

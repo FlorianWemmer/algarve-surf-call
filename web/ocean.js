@@ -250,7 +250,7 @@ void main(){
 }`;
 
 // 20 m coastal survey, south to north, decimetres above mean sea level.
-const survey = /*SURVEY*/null;
+const survey = /*GRID*/null;
 // Sample the same two triangles used by the ground mesh.
 function groundAt(spot,east,north) {
   const {n,cell_m:step} = survey, grid=survey.beaches[spot.id], mid=(n-1)/2;

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sagres surf call</title>
+<link id="three" rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Daily surf forecast map for the Algarve coast from Arrifana to Portimão. Shows where and when to surf for beginners, advanced surfers and experts, with a spot map, a tide curve that works as the time slider, an hour-by-hour table and a diary of what was seen against what was forecast. Surf report, surf spot finder, wave forecast.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -469,7 +470,7 @@ function drawCam() {
 let updateOcean;
 async function loadSea() {
   try {
-    const three = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js');
+    const three = await import($('three').href);
     updateOcean = oceanScene(three,$('ocean'));
     drawSpot();
   } catch {
@@ -614,10 +615,12 @@ function drawSpot() {
   const tides = d.tides.map(t => `${t[2] === 'high' ? 'High' : 'Low'} ${t[0]}`).join(', ');
   if (updateOcean) {
     const missing = !S.overview && (h[0] == null || h[1] == null);
-    $('status').hidden = !missing;
-    $('play').hidden = missing;
+    const pending = !S.overview && !survey.beaches;
+    $('status').hidden = !(pending || missing);
+    $('play').hidden = pending || missing;
     $('ocean').style.visibility = missing ? 'hidden' : '';
     if (missing) $('status').textContent = 'No data for this hour';
+    else if (pending) $('status').textContent = 'Loading beach terrain…';
     else updateOcean(h,s);
   }
   const hour = p2(D.hours[S.hour]) + ':00';
@@ -781,8 +784,14 @@ function refreshTimes() {
 setInterval(refreshTimes,30000);
 document.addEventListener('visibilitychange',()=>{ if (!document.hidden) refreshTimes(); });
 focusPick(); drawSpot(); drawDiary(); drawFoot(); ro.observe($('tide'));
+// Let the overview draw while the larger beach surveys are still arriving.
+document.addEventListener('DOMContentLoaded',()=>{
+  Object.assign(survey,JSON.parse($('survey').textContent));
+  if (!S.overview) drawSpot();
+},{once:true});
 loadSea();
 }
 </script>
+<script id="survey" type="application/json">/*SURVEY*/null</script>
 </body>
 </html>
