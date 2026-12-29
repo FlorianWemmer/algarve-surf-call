@@ -6223,7 +6223,7 @@ function oceanScene(T, canvas) {
       } else renderer.render(scene,camera);
       film?.end();
       // The page takes its ambient light from this picture. It has to be read before the frame is handed over.
-      if (typeof castLight==='function' && !(ms-lit<900)) {
+      if (typeof castLight==='function' && !(ms-lit<(flight ? 120 : 900))) {
         // Where the horizon stands in the picture, from the top, and how many degrees
         // the sun stands to the right of its middle: the page puts the light of a low sun there.
         const look=camera.getWorldDirection(new T.Vector3()), sun=uniforms.sunDir.value, half=Math.tan(camera.fov*Math.PI/360);

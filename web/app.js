@@ -333,7 +333,7 @@ function drawHome() {
     const size = f.size && d.conf === 'low' && f.size.range ? {...f.size, text: f.size.range} : f.size;      // days ahead the size is a range
     const early = d.conf === 'low';
     $('answer').innerHTML = `<p class="lede">${relDay(d.d, false) === 'Today' ? 'Best today' : relDay(d.d, false) === 'Tomorrow' ? 'Best tomorrow' : 'Best on ' + dayName(d.d, {weekday: 'short', day: 'numeric', month: 'short'})}</p>
-      <h1><a class="forecast" href="${address(r.spot)}">${esc(s.name)}${icon('chevron-right', 28)}</a></h1>
+      <h1 style="--len:${s.name.length}"><a class="forecast" href="${address(r.spot)}">${esc(s.name)}${icon('chevron-right', 28)}</a></h1>
       <div class="call">${bigScore(r.score, early, v.word === 'Look first')}${whenLine(d, r.from, r.until)}</div>
       ${v.caution ? `<p class="line">${say(v.caution)}</p>` : ''}`;
     $('hour').innerHTML = `<div class="slide" aria-hidden="true">${dayStrip(r)}<span class="hrs">${d.light.map(h => `<i${h >= r.from && h < r.to ? ' class="on"' : ''}>${p2(h)}</i>`).join('')}</span></div><dl class="stats">${stats([size && ['Waves', units(size.text)], f.wind && ['Wind', f.wind.text], f.crowd && ['Crowd', f.crowd.text.replace(/^.*, a/, 'A')]].filter(Boolean))}</dl>`;
@@ -415,7 +415,7 @@ function drawBeach() {
     map: `<section class="panel" id="mapPanel"><h2>${!r.ok ? 'Beach map' : profile.level === 'beginner' ? 'Where to stand' : 'Where to paddle out'}</h2><div id="beachmap"></div><ul class="keys" id="keys"></ul></section>`,
     checks: '<section class="bare" id="checksPanel"><h2>Before you surf</h2><ul class="checks" id="checks"></ul></section>', more: '<section class="bare" id="more" aria-label="More about this beach"></section>'};
   const why = v ? v.caution : r.from == null || /^Too (big|small|flat)/.test(whyNot(r)) ? '' : F.verdict(d, s.id, p, r, r.score).why;
-  $('answer').innerHTML = `<h1>${esc(s.name)}</h1>
+  $('answer').innerHTML = `<h1 style="--len:${s.name.length}">${esc(s.name)}</h1>
     <div class="call">${r.ok ? bigScore(r.score, d.conf === 'low', v?.word === 'Look first') : ''}${r.ok && !gone ? whenLine(d, r.from, r.until) : `<p class="when"><span>${esc(whyNot(r))}</span></p>`}</div>
     ${better ? `<p class="line"><a href="${address(better.spot)}">Better for you: ${esc(spots[better.spot].name)}, <span class="nb">${span(better.from, better.until)}</span>${icon('chevron-right', 18)}</a></p>` : why ? `<p class="line">${say(why)}</p>` : ''}`;
   $('tools').innerHTML = `<button data-set>Next set</button><button data-full aria-label="3D view in fullscreen" title="Fullscreen">${icon('expand', 20)}</button>`;
@@ -809,7 +809,9 @@ function castLight(canvas, horizon, turn, half) {
   if (!S.mode || S.overview) return;
   // The canvas is taller than its frame on the page: the lower edge that is seen lies higher up.
   const seen = Math.min(1, (S.mode === 'full' ? canvas : $('hero')).offsetHeight / canvas.offsetHeight), root = document.documentElement.style;
-  root.setProperty('--horizon', (Math.max(.02, Math.min(.9, horizon / seen)) * 100).toFixed(1) + '%');
+  const aloft = horizon / seen < .12;                            // on the way over the map: no horizon, so no light on it, and the sky behind the words stays
+  $('wave').toggleAttribute('data-aloft', aloft && S.mode === 'still');
+  if (!aloft || S.mode === 'full') root.setProperty('--horizon', (Math.max(-.4, Math.min(.9, horizon / seen)) * 100).toFixed(1) + '%');
   look = day().solar?.[S.spot]?.[S.hour]?.[0] - turn; view = half; sunSide();
   if (S.mode !== 'still' || $('glow').hidden) return;
   const g = $('glow'), c = g.getContext('2d'), h = canvas.height * seen;

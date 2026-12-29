@@ -91,7 +91,7 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 /* Until the 3D view is here: sky and sea, the horizon where the camera has it. */
 #wave{isolation:isolate;background:linear-gradient(#6fa9d6,color-mix(in oklab,#cfe3ee,var(--sun) calc(var(--warm)*80%)) var(--horizon),#1f6f80 calc(var(--horizon) + .2%),#0f4c5c 66%,#0a3441)}
 /* Clear air: the picture of the 3D view with more depth and colour. */
-#scene:not([data-map]) #ocean{filter:contrast(calc(1.14 + .06*var(--warm))) saturate(calc(1.35 + .1*var(--warm))) brightness(1.04)}
+#scene:not([data-map]) #ocean{filter:contrast(calc(1.14 + .06*var(--warm))) saturate(calc(1.35 + .1*var(--warm))) brightness(1.1)}
 /* The low sun (only then: --warm). First the colours of the hour: night blue, rose, amber at the horizon, and the same light on the water. */
 #wave::before,#hue{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:color;opacity:calc(var(--warm)*.78);background:linear-gradient(var(--night),color-mix(in oklab,var(--night),var(--dusk) 45%) calc(var(--horizon)*.6),var(--dusk) calc(var(--horizon)*.86),var(--sun) var(--horizon),color-mix(in oklab,var(--sun),var(--water) 55%) calc(var(--horizon) + 3%),var(--water) calc(var(--horizon) + 13%),color-mix(in oklab,var(--water),#0d3a5c 45%))}
 /* Then the light itself, at the side where the sun stands: glow, sun, and its path towards you on the water. */
@@ -102,20 +102,25 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
  linear-gradient(transparent calc(var(--horizon) - 24%),rgb(from var(--dusk) r g b/.42) calc(var(--horizon) - 9%),rgb(from var(--sun) r g b/.8) var(--horizon),rgb(from var(--sun) r g b/.42) calc(var(--horizon) + .3%),rgb(from var(--dusk) r g b/.16) calc(var(--horizon) + 9%),transparent calc(var(--horizon) + 24%))}
 /* In fullscreen the same two lie on the picture, under everything else. */
 :is(#hue,#light){z-index:-1}#scene:is(:not(.full),[data-map]) :is(#hue,#light){display:none}
+#wave::before,#wave::after{transition:opacity .3s}
+#wave[data-aloft]::before,#wave[data-aloft]::after{opacity:0}
 @property --horizon{syntax:"<percentage>";inherits:true;initial-value:40%}
 @property --sunx{syntax:"<percentage>";inherits:true;initial-value:70%}
 :is(#hero,#scene){transition:--horizon .5s,--sunx .5s}
 /* A filter in front of the sky, as on a camera: it deepens the blue, so white words read on any cloud. When the sun is low it is night blue above
    and lets the warm light at the horizon through. --horizon is where the camera has the horizon. */
 #hero{--frame:116%;--deep:color-mix(in oklab,var(--sky),var(--night) calc(var(--warm)*80%))}
-#hero::before{content:"";pointer-events:none;bottom:auto;height:var(--horizon);mix-blend-mode:multiply;background:linear-gradient(var(--deep) var(--words,54%),color-mix(in oklab,var(--deep),#fff 40%) calc(var(--words,54%) + 18%),#fff 92%)}
+#hero::before{content:"";pointer-events:none;bottom:auto;height:var(--horizon);mix-blend-mode:multiply;background:linear-gradient(var(--deep) var(--words,54%),color-mix(in oklab,var(--deep),#fff 40%) calc(var(--words,54%) + 14%),#fff 96%)}
 #hero::after{content:"";pointer-events:none;background:linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.42))}
 .over{height:100%;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}
 #answer{margin-bottom:auto}
-#hero:has(.line){--words:70%}
+[data-view=home] #hero{--words:68%}
+#hero:has(.line){--words:72%}
 .lede{font-size:var(--m);line-height:24px}
 #answer h1{letter-spacing:-.035em;line-height:1}
+/* One line on every phone: a long name is set a little smaller. */
+@media(max-width:599px){#answer h1{font-size:min(var(--xl),(100vw - 76px)/(var(--len,8)*.5));line-height:48px;white-space:nowrap}}
 .call{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s3)}
 .when{display:flex;flex-wrap:wrap;gap:0 var(--s2);font-size:var(--l);line-height:24px;font-weight:600}
 .when .soft{color:inherit;font-weight:400}
@@ -163,7 +168,7 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 .slide input::-moz-range-track{background:none}.slide input::-moz-range-thumb{box-sizing:border-box;width:var(--t);height:var(--t);border:3px solid #06181f;border-radius:50%;background:#fff}
 /* Ambient light: what the water at the lower edge shines on into the page. No light without a picture. */
 #glow{position:absolute;z-index:-1;left:0;width:100%;height:320px;opacity:0;transition:opacity .8s;filter:blur(40px);pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
-#glow.lit{opacity:.16}
+#glow.lit{opacity:0}      /* on a light page the glow of dark water is only haze */
 @media(prefers-color-scheme:dark){#glow.lit{opacity:.3}}
 
 /* One sentence that matters, one quiet line under it. */
@@ -593,7 +598,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 @media(min-width:1024px){
  #hero{--frame:152%;height:clamp(560px,76svh,880px)}
  /* Behind the words the sky stays darker down to the horizon, as it does on the side away from the sun. */
- #hero::before{background:radial-gradient(46% 62% at 14% 74%,color-mix(in oklab,var(--deep),#fff 10%) 30%,transparent),linear-gradient(var(--deep) 44%,color-mix(in oklab,var(--deep),#fff 50%) 70%,#fff 94%)}
+ #hero::before{background:radial-gradient(44% 60% at 14% 74%,color-mix(in oklab,var(--deep),#fff 34%) 30%,transparent),linear-gradient(var(--deep) 30%,color-mix(in oklab,var(--deep),#fff 50%) 66%,#fff 94%)}
  .over{padding-top:80px;padding-bottom:var(--s4)}
  .when{font-size:var(--h)}.over .line,.lede{font-size:var(--l);line-height:28px}
  #card{padding:var(--s2)}
