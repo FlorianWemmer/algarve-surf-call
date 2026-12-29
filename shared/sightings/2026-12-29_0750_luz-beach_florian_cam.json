@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-29",
+ "from": "07:50",
+ "to": "07:50",
+ "spot": "luz-beach",
+ "face_m": 0.6,
+ "approx": true,
+ "source": "cam",
+ "short": "small waves breaking on the sand at 07:50.",
+ "notes": "Measured against people standing at the water, plus or minus 0.2 m. Model says 0.7.",
+ "by": "Florian",
+ "predicted_m": 0.74,
+ "model_m": 0.69
+}

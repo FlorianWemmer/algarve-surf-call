@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-29",
+ "from": "07:50",
+ "to": "07:50",
+ "spot": "meia-praia",
+ "face_m": 0.7,
+ "approx": true,
+ "shape": "open",
+ "source": "cam",
+ "short": "clean little peeling waves at 07:50.",
+ "notes": "Narrow view beside the harbour wall, size from the camera height, plus or minus 0.3 m. Model says 0.6.",
+ "by": "Florian",
+ "predicted_m": 0.57,
+ "model_m": 0.53
+}
