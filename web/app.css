@@ -411,7 +411,7 @@ a.row:is(:hover,:active){background:linear-gradient(var(--sea-tint),var(--sea-ti
 .others{margin-top:var(--s4);padding-top:var(--s2);border-top:1px solid var(--line)}
 .fact{display:grid;grid-template-columns:auto 1fr;gap:0 var(--s3);align-items:center;min-height:44px;line-height:24px}
 .fact dd:not(.hint){display:flex;align-items:center;justify-content:end;gap:var(--s2);font-weight:600;text-align:end}
-@media(min-width:640px) and (max-width:1023px){.others{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s5)}}
+@media(min-width:640px) and (max-width:1023px){.others{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s4)}}
 .fact dd>:is(.mark,.ic){order:-1}
 .fact .mark{flex:none;width:8px;height:8px;border-radius:50%;background:light-dark(#c98a00,var(--care))}
 .hint{grid-column:1/-1;font-size:var(--xs);line-height:20px;color:var(--soft)}.lead .hint{margin-top:var(--s2)}.fact .hint{padding-bottom:var(--s2)}
