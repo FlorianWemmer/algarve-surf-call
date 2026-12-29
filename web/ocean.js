@@ -416,22 +416,29 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   // Carry the gaps between breaking sections into the roller. Let the
   // bores spread as they cross the remaining distance to the shoreline.
   float bore=inside*mix(lip,1.,smoothstep(0.,bank,bank-d));
-  // A developed bore has a steep front even after the jet disappears.
-  if(bore>0. && incidence.y>.38 && H>.25){
+  // Steepen the incoming face gradually, then retain the developed bore.
+  if(activeRoller>0. && incidence.y>.38 && H>.25){
     float angle=mod(-phase,6.2831853);
     float rate=k*incidence.y;
-    float age=(slope+(bank-d)*rate)/omega;
-    float developed=smoothstep(1.5,2.55,age*sqrt(9.81/face));
-    if(developed>0.){
-      // Shorten the front and lengthen the back. The two half cycles
-      // retain the same extrema and cancel the mean shift at fixed depth.
+    float age=(slope+(bank-d)*rate)*sqrt(9.81/face)/omega;
+    float developed=smoothstep(1.5,2.55,age);
+    // sin(phase) also vanishes at the trough. Keep its depth unchanged.
+    float approach=smoothstep(-4.,-.75,age)*(1.-developed)*smoothstep(-.85,-.12,peak)
+       *smoothstep(.04,.55,activeRoller)*(1.-smoothstep(10.,20.,abs(db)));
+    if(developed*bore+approach>0.){
+      // Shorten the front and lengthen the back. The unweighted
+      // mapping preserves extrema and mean at fixed depth.
       float orbital=1.-travel*rate*incidence.y;
       // Across 2H a harmonic phase of 2pi/3.7 drops about .73H
       // (20 degrees). Let turbulent sections reach the toe unevenly.
       float boil=sin(1.53*x-2.4*time)*cos(.76*x+1.7*time);
-      float front=clamp((3.7+.45*crossSea*boil)*H*rate/orbital,.24,3.14159265);
+      // Carini et al. (2021), fig. 6: ~22° spilling, ~30° plunging.
+      // Quadratic upper-face fit to harmonicProfile gives peak slope
+      // 2.27 / width, with width measured in local face heights.
+      float width=mix(5.61-1.68*pitching,3.7+.45*crossSea*boil,developed);
+      float front=clamp(width*H*rate/orbital,.24,3.14159265);
       float u=angle<front ? angle/front : 1.+(angle-front)/(6.2831853-front);
-      float energy=pass.z*bore*developed*smoothstep(.25,.8,H);
+      float energy=pass.z*(bore*developed+approach)*smoothstep(.25,.8,H);
       y+=a*energy*(harmonicProfile(cos(3.14159265*u))-harmonicProfile(peak));
     }
   }
