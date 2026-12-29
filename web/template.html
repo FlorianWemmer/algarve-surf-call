@@ -475,7 +475,9 @@ function drawTide() {
   const until=match ? match.until : d.picks[S.level].plan?.[S.spot]?.until;
   const [hh,mm]=to ? endTime(to,until).split(':').map(Number) : [0,0];
   const win = match || b?.[2]>=1.5 ? `<rect class="win" x="${X(from - D.hours[0])}" y="${base}" width="${X(hh+mm/60 - D.hours[0]) - X(from - D.hours[0])}" height="4" rx="2"/>` : '';
-  const x = X(S.hour), side = x > W - 170 ? 'end' : 'start', off = side === 'end' ? -10 : 10;
+  const x = X(S.hour), room = 170;
+  const side = W < 2 * room ? 'middle' : x > W - room ? 'end' : 'start';
+  const labelX = side === 'middle' ? W / 2 : x + (side === 'end' ? -10 : 10);
   // The next hourly sample can already be on the other side of a turn.
   const time = p2(D.hours[S.hour]) + ':00';
   const turn = d.tides.find(([at]) => at >= time);
@@ -486,7 +488,7 @@ function drawTide() {
   svg.innerHTML = `<path class="wave" d="${path}L${X(n - 1)} ${base}L${X(0)} ${base}Z"/>${win}
     ${D.hours.map((h, i) => i % step ? '' : `<text x="${X(i)}" y="${H-4}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${p2(h)}</text>`).join('')}
     <line class="bar" x1="${x}" x2="${x}" y1="18" y2="${base}"/><circle class="knob" cx="${x}" cy="${Y(z[S.hour])}" r="7"/>
-    <text class="now" x="${x + off}" y="16" text-anchor="${side}">${time}, tide ${phase}</text>`;
+    <text class="now" x="${labelX}" y="16" text-anchor="${side}">${time}, tide ${phase}</text>`;
   $('hour').value = S.hour;
   $('hour').setAttribute('aria-valuetext', `${p2(D.hours[S.hour])}:00`);
 }
@@ -731,7 +733,8 @@ function drawSpot() {
   const summary=match && (past ? 'Past forecast · ' : '')+`${match.label} · ${span(match.from,match.to,match.until)}`+
     (match.score==null ? '' : ` · ${match.score}/10 fit`);
   $('callLine').textContent = match ? summary : session && session[2] >= 1.5
-    ? (past ? 'Past forecast · ' : '')+span(session[0],session[1],plan?.until) + ' · ' + metres(session[3]) + (S.overview ? '' : ' · ' + session[2] + '/10')
+    ? (past ? 'Past forecast · ' : S.overview ? '' : 'Best ')+span(session[0],session[1],plan?.until)
+      + ' · ' + (S.overview ? metres(session[3]) : session[2] + '/10')
     : !S.overview && !s.levels.includes(S.level) ? 'Outside this level'
     : (S.overview ? !Object.values(d.best[S.level]).some(Boolean) : !b) ? 'No data' : 'No recommended session';
   if (!match && (S.overview || lead===s.id) && best) $('callLine').insertAdjacentHTML('beforeend', leave(lead,best[0]));
