@@ -302,14 +302,53 @@ uniform float directSun;
 uniform sampler2D grain;
 uniform float clock;
 float noiseAt(vec2 p){return texture2D(grain,p/256.).r;}
+uniform vec2 cloudFlow;
+#ifdef VOLUME_SKY
+uniform int cloudSteps;
+#endif
 vec3 sky(vec3 v){
-  float h = max(0.,v.y);
-  vec3 c = mix(vec3(.92,.90,.81),vec3(.19,.53,.78),1.-exp(-5.5*h));
-  vec2 p = v.xz/(h+.02)*4. + vec2(.017*clock,0.);
-  float cloud = .58*noiseAt(p)+.27*noiseAt(2.4*p)+.15*noiseAt(6.5*p);
-  c = mix(c,vec3(1.,.98,.94),smoothstep(.49,.82,cloud)*smoothstep(.0,.28,h));
-  float sun = max(dot(v,sunDir),0.);
-  return c + directSun*vec3(1.,.84,.63)*(.42*pow(sun,32.)+1.3*pow(sun,2500.));
+  float h=max(0.,v.y), sun=max(dot(v,sunDir),0.);
+  float warm=directSun*(1.-smoothstep(.04,.42,sunDir.y));
+  vec3 dusk=vec3(.85,.78,.70)+vec3(.14,.04,0.)*sun;
+  vec3 horizon=mix(vec3(.92,.92,.88),dusk,warm);
+  vec3 c=mix(horizon,vec3(.16,.45,.72),1.-exp(-4.2*h));
+  vec2 drift=cloudFlow*clock/1200.;
+  vec2 ray=v.xz/max(.055,h);
+  float haze=smoothstep(.05,.23,h);
+  float transmission=1.;
+#ifdef VOLUME_SKY
+  if(h>.05){
+    // A low maritime cloud layer with 1200 m base and 180 m depth.
+    // Trace from below. Height interpolates independent noise channels.
+    vec3 scatter=vec3(0.);
+    vec3 illumination=mix(vec3(.95,.98,1.),vec3(1.,.87,.74),warm);
+    vec2 mid=(ray*1.075-drift)*2.35;
+    float erosion=.095*noiseAt(mid*9.)+.046*noiseAt(mid*23.)+.019*noiseAt(mid*45.);
+    for(int i=0;i<cloudSteps;i++){
+      float y=(float(i)+.5)/float(cloudSteps);
+      vec2 p=(ray*(1.+.15*y)-drift)*2.35;
+      vec2 n=texture2D(grain,p/256.).rg;
+      float macro=mix(n.x,n.y,y*.66);
+      vec2 detail=texture2D(grain,mix(mid,p,.55)*(3.5/256.)).gb;
+      float shape=.625*macro+.215*mix(detail.x,detail.y,y)+erosion;
+      float density=max(0.,shape-.5-.59*(y-.44)*(y-.44));
+      vec2 sunSample=texture2D(grain,(p+.32*sunDir.xz)/256.).rg;
+      float lightCloud=mix(sunSample.x,sunSample.y,(y+.2)*.66);
+      float lightness=clamp(.8+2.4*(macro-lightCloud)+.53*y-2.4*density-.47*macro,0.,1.);
+      vec3 lit=mix(vec3(.38,.48,.62),illumination,.12+.88*directSun*lightness);
+      float opacity=1.-exp(-density*15.75/float(cloudSteps)/max(.24,h));
+      scatter+=transmission*opacity*lit;
+      transmission*=1.-opacity;
+    }
+    c=mix(c,c*transmission+scatter,haze);
+  }
+#else
+  vec2 p=(ray*1.075-drift)*2.35;
+  float cloud=.63*noiseAt(p)+.25*noiseAt(3.5*p)+.12*noiseAt(11.*p);
+  transmission=1.-smoothstep(.46,.76,cloud);
+  c=mix(c,vec3(.95,.95,.91),(1.-transmission)*haze);
+#endif
+  return c+directSun*vec3(1.,.84,.63)*(.42*pow(sun,32.)+1.3*pow(sun,2500.))*mix(1.,transmission,haze);
 }`;
 
 const water = light + atmosphere + `
@@ -1646,13 +1685,19 @@ function oceanScene(T, canvas) {
                     halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},k:{value:0}};
+  uniforms.cloudSteps={value:5};
+  uniforms.cloudFlow={value:new T.Vector2()};
+  // Keep the cheap layer for reflections, touch devices and WebGL 1.
+  // No new program compilation as the existing frame budget changes.
+  const volume=renderer.capabilities.isWebGL2 && !matchMedia('(pointer:coarse)').matches;
+  // Render against the far depth after opaque land and waves to skip hidden pixels.
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
-    uniforms, side:T.BackSide, depthWrite:false,
+    uniforms, defines:volume ? {VOLUME_SKY:1} : {}, side:T.BackSide, depthWrite:false,
     vertexShader:`varying vec3 dir;
-      void main(){ dir=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); }`,
+      void main(){ dir=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position.z=gl_Position.w; }`,
     fragmentShader:light+'varying vec3 dir; void main(){ vec3 ray=normalize(dir); gl_FragColor=vec4(mix(vec3(.025,.16,.218),sky(ray),smoothstep(-.08,0.,ray.y)),1.); }'
   }));
-  sky.renderOrder = -1;
+  sky.renderOrder = 1;
   scene.background = new T.Color(0x062938);
   scene.add(waterGroup);
   sky.frustumCulled=false;
@@ -1944,6 +1989,7 @@ function oceanScene(T, canvas) {
       if (S.overview) overview.draw(w,h);
       lipMesh.visible=uniforms.face.value>1 && uniforms.pitching.value>0 && uniforms.incidence.value.y>=.3;
       spray.visible = uniforms.face.value>.25 && camera.position.lengthSq()<180*180;
+      uniforms.cloudSteps.value=budget<800000 ? 3 : 5;
       uniforms.pixelHeight.value=canvas.height;
       if (near>0) {
         paddle(lineup);
@@ -2159,6 +2205,10 @@ function oceanScene(T, canvas) {
     const sun=(azimuth-spot.facing)*Math.PI/180, elevation=altitude*Math.PI/180;
     uniforms.sunDir.value.set(Math.sin(sun)*Math.cos(elevation),Math.sin(elevation),-Math.cos(sun)*Math.cos(elevation));
     uniforms.directSun.value=smoothstep(altitude,0,5);
+    // The model gives meteorological direction from and wind speed in km/h.
+    const from=((h[3]??0)-spot.facing)*Math.PI/180;
+    const metres=h[3]==null ? 0 : (h[1]??0)/3.6;
+    uniforms.cloudFlow.value.set(-Math.sin(from)*metres,Math.cos(from)*metres);
     groundDirty=true;
     const crossing = breakContour(spot,uniforms.tide.value,h[0],uniforms.bay.value);
     const width = uniforms.halfWidth.value = crossing?.width ?? 0;
