@@ -205,6 +205,8 @@ function profileAt(data,x,distance,group) {
 // Time for a roller two face heights long to pass at crest speed.
 const rollerDuration = 'clamp(2.*face*k/omega,.18,.19*cycle)';
 
+// Moderate plunger timing used by both the lip mesh and paddlers.
+const jetTimeScale=1.616889;
 const waves = `
 uniform float clock, face, omega, k, wind, closing, pitching;
 uniform float excursion, groupSpeed, interval, between;
@@ -362,7 +364,7 @@ vec4 jetAnchor(float x,float m,float time,out vec3 C){
   for(int j=0;j<4;j++) d-=(phaseAt(x,d,time)-m)/(k*incidence.y);
   vec4 c; float H;
   C=unfolded(vec3(x,0.,-d),time,vec2(0.),c,H);
-  float t=a/(1.616889*sqrt(max(.1,H)/9.81))+.5;
+  float t=a/(${jetTimeScale}*sqrt(max(.1,H)/9.81))+.5;
   float w=pitching*smoothstep(1.1,2.1,H)*smoothstep(.1,.78,c.y)*(1.-smoothstep(31.,35.,abs(x)));
   return vec4(.704023*H,.622605*H,t,w);
 }
@@ -2304,7 +2306,7 @@ function makeRider(T,scene,sea,camera,contact) {
     const section=smooth(.68*Math.sin(.19*x+.071*d)+.45*Math.sin(.65*x+time*.45)
       +.7*Math.cos(.071*x-.19*peak)+.39*Math.sin(.038*x+.13*d),-.5,.75);
     const lip=breaking*lerp(section,1,sea.closing.value);
-    return {height,breaking,lip,dives:height>=1.05 && lip>.22};
+    return {height,breaking,lip,bank,dives:height>=1.05 && lip>.22};
   }
   // Plant the sole on the pad between its .042 and .049 m sections.
   function tailFoot(deck,sole,length) {
@@ -2532,6 +2534,21 @@ function makeRider(T,scene,sea,camera,contact) {
     const turn = smooth(t,ride-.35,ride+.85), reset = smooth(t,end-2,end);
     const back = smooth(t,ride+.35,end-1);
     anchor.set(lerp(x,peak,back),0,lerp(z,start,back)+(t-end)*reset);
+    // A paddler yielding a pitching shoulder can still be in the jet
+    // when the failed takeoff stroke crosses the crest near t=-.3.
+    // Ease off by up to one orbital excursion, then rejoin the return.
+    if (lane && !caught && t>-2 && t<ride+.85 && sea.face.value>1 && sea.pitching.value>0 && direction.y>=.3) {
+      const {height,lip,bank}=sectionAt(peak,depth(peak,-.3,0),elapsed+1.7,slot.start*tau);
+      const sheet=sea.pitching.value*smooth(height,1.1,2.1)*smooth(lip,.1,.78);
+      // Match jetFace's sheet strength and fully formed time window.
+      if (sheet>0) {
+        const sec=(k*(direction.x*peak+direction.y*(bank-29))+offset(peak,bank))/omega-.3;
+        const age=.5+sec/(jetTimeScale*Math.sqrt(height/9.81));
+        const hold=Math.min(lead,sea.excursion.value)*smooth(sheet,0,.25);
+        if (age>0 && age<1.28 && route.clear(peak,hold-start))
+          anchor.z-=hold*smooth(t,-2,0)*(1-smooth(t,0,ride+.85));
+      }
+    }
     const stroke = (lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.69*sea.clock.value+.17*Math.sin(omega*t));
     const carve = -Math.atan2(pace,speed)*smooth(t,.1,.7);
     const heading = lerp(carve,(rightHand ? Math.PI : -Math.PI)-Math.atan2(peak-x,z-start),turn)*(1-reset);
