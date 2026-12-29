@@ -1,6 +1,6 @@
 # Tuesday 29 December 2026
 
-Call forecast, last updated 2026-12-29 07:32. Confidence high.
+Call forecast, last updated 2026-12-29 07:33. Confidence high.
 
 ## Conditions
 
@@ -15,7 +15,7 @@ Tide: high 06:05 (3.2 m), low 12:25 (0.9 m), high 18:40 (2.9 m). Light 07:48–1
 
 - **Beginner:** Mareta 09–11h, 6.8/10, 0.4 m. Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too low after 11:00. Or Burgau 08–11h (6.5), Praia da Rocha 09–12h (7.3).
 - **Advanced:** Arrifana 09–11h, 7.7/10, 1.7 m. Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too low after 11:00. Or Cabanas Velhas 09–14h (5.1), Beliche 08–11h (4.4).
-- **Expert:** Tonel 09–14h, 8.2/10, 2.4 m. Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00. Too full before 09:00. Or Carrapateira left 09–14h (8.2), Bordeira 08–11h (7.9).
+- **Expert:** Tonel 09–14h, 8.2/10, 2.4 m. Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00. Too full before 09:00. Or Amado 08–10h (8.2), Carrapateira left 09–14h (8.2).
 
 ## What we saw
 
@@ -23,4 +23,5 @@ Nothing logged yet.
 
 ## What the webcams showed
 
+- **Amado** 07:25–07:25: 2.4 m seen, 2.5 m forecast (estimated); some close-outs. One picture before sunrise, two short breaking peaks far out, offshore spray, long line of white water inside. Size from camera height 20 m and the horizon, plus or minus 0.6 m. Model says 2.5.
 - **Arrifana** 07:27–07:27: 1.8 m seen, 1.7 m forecast (estimated); open faces. One picture before sunrise, high tide just past. Two waves with long unbroken shoulders, not closing out. Size from camera height 48 m and the horizon, checked with the two sitting surfers; plus or minus 0.4 m. Model says 1.7.

@@ -1,5 +1,5 @@
 {
- "made": "2026-12-29T07:32",
+ "made": "2026-12-29T07:33",
  "data": "2026-12-29T07:31",
  "kind": "forecast",
  "conf": "high",
@@ -123,20 +123,20 @@
     "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00. Too full before 09:00."
    ],
    [
+    "amado",
+    8,
+    10,
+    8.2,
+    2.47,
+    "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 10:00."
+   ],
+   [
     "carrapateira-left",
     9,
     14,
     8.2,
-    2.82,
+    2.81,
     "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Low tide around 12:00. Too full before 09:00."
-   ],
-   [
-    "bordeira",
-    8,
-    11,
-    7.9,
-    2.59,
-    "Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 11:00."
    ]
   ]
  },
