@@ -1340,7 +1340,8 @@ function placeScene(mode) {
   if (box.parentNode !== home) home.prepend(box);
   if (mode === 'still') S.overview = false;
   loadSea();
-  if (!swift) drawScene();
+  // The words first. A beach page draws its scene with the rest of its cards (drawHour), every other page one frame later.
+  if (!swift) drawScene(); else if (S.view !== 'beach') requestAnimationFrame(() => setTimeout(drawScene));
 }
 function openScene(overview) {
   S.shown = S.spot;
