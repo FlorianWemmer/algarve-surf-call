@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T08:00",
- "data": "2026-12-29T08:00",
+ "made": "2026-12-29T08:01",
+ "data": "2026-12-29T08:01",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -71,20 +71,20 @@
     "Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too low after 11:00."
    ],
    [
-    "burgau",
-    8,
-    11,
-    6.5,
-    0.62,
-    "Knee to waist, clean, sheltered from the NE wind. Mid tide, dropping. Too windy after 11:00."
-   ],
-   [
-    "praia-da-rocha",
+    "meia-praia",
     9,
     12,
-    7.3,
-    0.71,
-    "Knee to waist, clean, light NE offshore. Mid tide, dropping. Too full before 09:00."
+    6.2,
+    0.6,
+    "Knee to waist, clean, light NE cross-wind. Mid tide, dropping."
+   ],
+   [
+    "luz-beach",
+    8,
+    11,
+    5.7,
+    0.72,
+    "Knee to waist, clean, light NE offshore. Mid tide, dropping. Too windy after 11:00."
    ]
   ],
   "advanced": [
@@ -93,23 +93,23 @@
     9,
     11,
     7.7,
-    1.69,
+    1.71,
     "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too low after 11:00."
    ],
    [
     "cabanas-velhas",
     9,
     14,
-    5.1,
-    1.13,
+    5.2,
+    1.14,
     "Chest high, clean, light E offshore. Gentle, lip mostly soft. Low tide around 12:00. Too full before 09:00."
    ],
    [
     "beliche",
     8,
     11,
-    4.4,
-    1.14,
+    4.5,
+    1.15,
     "Chest high, clean, light E offshore. Solid, lip mostly soft, long walls. Mid tide, dropping. Too low after 11:00."
    ]
   ],
@@ -119,7 +119,7 @@
     9,
     14,
     8.2,
-    2.35,
+    2.37,
     "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00. Too full before 09:00."
    ],
    [
@@ -127,7 +127,7 @@
     8,
     10,
     8.2,
-    2.47,
+    2.49,
     "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too low after 10:00."
    ],
    [
@@ -135,7 +135,7 @@
     9,
     14,
     8.2,
-    2.81,
+    2.84,
     "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Low tide around 12:00. Too full before 09:00."
    ]
   ]
