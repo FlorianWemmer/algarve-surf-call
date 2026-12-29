@@ -809,11 +809,12 @@ void main(){
   float glow = smoothstep(-.14,.62,world.y/max(.1,face))*smoothstep(.05,.5,face);
   glow = mix(.24,glow,resolved*(1.-.46*offshore));
   vec3 body = mix(vec3(.015,.14,.19),vec3(.085,.45,.45),.2+.54*glow+.20*crest.z);
+  // Keep occlusion independent of solar intensity, including partial sunlight.
   float shade=0.;
 #if __VERSION__ >= 300
   if (directSun>0.) {
-    shade=directSun*max(shadowAt(groundDepth,groundVP,world,.08/2600.,sunDir.y<.5),
-                        shadowAt(riderDepth,riderVP,world,.025/2600.,false));
+    shade=max(shadowAt(groundDepth,groundVP,world,.08/2600.,sunDir.y<.5),
+              shadowAt(riderDepth,riderVP,world,.025/2600.,false));
   }
 #endif
   float path=column/max(.55,v.y);
@@ -907,7 +908,7 @@ void main(){
   }
   // Grazing sunlight contributes little diffuse irradiance on water.
   // Keep specular glints occluded independently of this contrast.
-  float diffuseShade=shade*clamp(sunDir.y/.20,0.,1.);
+  float diffuseShade=directSun*shade*clamp(sunDir.y/.20,0.,1.);
   vec3 c = mix(body*(1.-.51*diffuseShade),bounce,fresnel);
   c=mix(c,vec3(.043,.26,.27),.53*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #ifdef JET
