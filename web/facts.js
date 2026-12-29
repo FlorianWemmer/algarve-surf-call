@@ -371,7 +371,7 @@ function surfFacts(D) {
       [closing < .35 ? 1 : 1 - (closing - .3) / .7, `${closing >= .6 ? "most" : "some"} waves break all at once`, `${closing >= .6 ? "a lot of" : "some"} waves that break all at once`],
       [armsFor(q, id, face, period), "it is hard work for your arms", "hard work for your arms"], [1 - thrown, "the waves are steep and fast", "steep, fast waves"],
       [S.min_face ? lerp(face / S.min_face, [[.7, 0], [.95, .8], [1.1, 1]]) : 1, "this beach needs bigger waves", "a beach that needs bigger waves"]];
-    if (gust < 14 && clean > .7) all.shift();
+    if (gust < 18 && clean > .7) all.shift();      // from 18 km/h on the wind line says it too
     return all.filter(x => x[0] < .9).sort((a, b) => a[0] - b[0]);
   }
 
