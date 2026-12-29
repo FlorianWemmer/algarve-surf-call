@@ -109,10 +109,12 @@ const plan = (i = S.day) => once('plan' + i, () => {
   if (t && mean(t.people.map(p => p.score)) < FAIR) t = null;
   if (one && mean(one.scores) >= FAIR && (!t || worth(one.scores) + 1 >= worth(t.people.map(p => p.score)))) return {kind: 'one', area: spots[one.spot].name, ...each(one, one.scores.map(x => [one.spot, x]))};
   const split = t && new Set(t.people.map(p => p.spot)).size > 1;
-  if (t) return {kind: split ? 'area' : 'one', area: split ? t.area : spots[t.people[0].spot].name, ...each(t, t.people.map(p => [p.spot, p.score]))};
+  // Named after, and pictured by, the beach most of them surf: never after one where nobody goes.
+  if (t) return {kind: split ? 'area' : 'one', area: spots[heart(t.people).spot].name, ...each(t, t.people.map(p => [p.spot, p.score]))};
   const own = all.map(who => { const r = rankFor(who, i).find(r => r.ok && !over(d, r.until)); return {who, spot: r?.spot ?? null, score: r?.score ?? null, from: r?.from, to: r?.to, until: r?.until, risk: !!r?.risk}; });
   return {kind: own.some(p => p.spot) ? 'apart' : 'none', score: null, people: own};
 });
+const heart = people => people.reduce((a, p) => { const n = x => people.filter(y => y.spot === x.spot).length; return n(p) > n(a) ? p : a; });
 const FAIR = 3.5;      // below this the page does not call a beach the best of the day
 const together = p => p.kind === 'one' || p.kind === 'area';
 const over = (d, until) => until != null && d.d + 'T' + until <= localNow();
@@ -467,7 +469,7 @@ function drawHome() {
     card = `<div class="left">${v.caution && !told ? `<p class="say ${look ? 'warn' : 'care'}">${icon(look ? 'warning' : 'info', 20)}<span>${say(v.caution.replace(/^([^.]*)\.$/, '$1'))}</span></p>` : ''}${glance(d, s.id, profile, top)}</div>${course(top, [[profile, s.id]], h => address(s.id, {h}), look)}`;
     lead = {spot: s.id, hour: top.open};
   } else if (many && together(p)) {
-    const one = p.kind === 'one', name = one ? spots[p.people[0].spot].name : 'Around ' + p.area, look = p.people.some(x => lookFirst(S.day, x, x.who)), first = p.people[0];
+    const one = p.kind === 'one', name = one ? spots[p.people[0].spot].name : 'Around ' + p.area, look = p.people.some(x => lookFirst(S.day, x, x.who)), first = heart(p.people);
     words = `<p class="lede">Best for all of you ${onDay(d)}</p><h1${head(name)}>${one ? `<a class="forecast" href="${address(first.spot)}">${esc(name)}${icon('chevron-right', 28)}</a>` : esc(name)}</h1>
       <div class="call">${bigScore(p.score, early, look)}${whenLine(p.from, p.until)}</div>`;
     card = `<div class="left">${mates(p)}${one ? glance(d, first.spot, first.who, first) : ''}</div>${course(p, p.people.map(x => [x.who, x.spot]), one && (h => address(first.spot, {h})), look)}`;

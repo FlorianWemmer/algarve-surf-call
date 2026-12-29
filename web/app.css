@@ -486,8 +486,8 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 .gaps summary small{font-size:var(--xs);color:var(--soft);margin-left:var(--s1)}.gaps summary:hover .nm b{color:var(--sea)}
 .gaps .off{color:var(--soft)}.gaps .off b{color:var(--ink)}
 /* The line in the middle is our forecast. */
-.line{grid-area:2/1/auto/-1;position:relative;height:32px;margin:var(--s1) 6px 0;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,linear-gradient(var(--soft),var(--soft)) center/1px 100% no-repeat}
-.line:empty{display:none}.line i{position:absolute;top:calc(50% - 6px);margin-left:-6px}
+.gaps .line{grid-area:2/1/auto/-1;position:relative;height:32px;margin:var(--s1) 6px 0;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,linear-gradient(var(--soft),var(--soft)) center/1px 100% no-repeat}
+.gaps .line:empty{display:none}.gaps .line i{position:absolute;top:calc(50% - 6px);margin-left:-6px}
 :is(.gaps,.from) summary .ic{color:var(--sea);transition:rotate .2s}:is(.gaps,.from) [open]>summary .ic,.from[open]>summary .ic{rotate:180deg}
 .gaps details>ul{display:grid;gap:var(--s3);padding-block:var(--s2) var(--s4);font-size:var(--xs);line-height:20px;color:var(--soft)}
 .gaps details li b{color:var(--ink)}.gaps details li :is(p,.u){font-size:var(--xs)}
