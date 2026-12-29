@@ -445,6 +445,11 @@ def main(now=None, keep=False, raw=None, write=True):
                                          "outline": [metres(spot, point) for point in rock["outline"]]})
     grid = {key: survey[key] for key in ("n", "cell_m")}
     detail = {key: survey[key] for key in ("beaches", "rocks")}
+    lineup = json.loads((ROOT / "data/geo/lineup.json").read_text(encoding="utf-8"))
+    detail["waiting"] = lineup["coverage"]
+    for key, bounds in detail["waiting"].items():
+        bounds["groups"] = [{k: group[k] for k in ("east_m", "north_m", "spread_m", "face_m", "tide_m", "share")}
+                            for group in lineup["groups"] if group["beach"] == key]
     detail["villages"] = json.loads((ROOT / "data/geo/coast-osm.json").read_text(encoding="utf-8"))
     template = template.replace("/*GRID*/null", json.dumps(grid))
     template = template.replace("/*SURVEY*/null", json.dumps(detail, separators=(",", ":")).replace("</", "<\\/"))
