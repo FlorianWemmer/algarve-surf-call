@@ -8,19 +8,12 @@ on those dates, not performance on an unseen day.
 import gzip
 import json
 import math
-import os
 from pathlib import Path
 import statistics
 import sys
-from datetime import datetime
-from unittest.mock import patch
 
-from playwright.sync_api import sync_playwright
-
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "engine"))
-os.environ["SURF_DEFAULT_TASTE"] = "1"
-import backtest, build, currents, journal, model, sets, tide as tides
+from replay import ROOT, archived_page, replay
+import backtest, build, currents, model, sets, tide as tides
 
 
 def cells(beach, spot, day, tide):
@@ -105,11 +98,7 @@ window.sampleFoam=async ({key,cell,angle,rhythm,tide,along,points})=>{
 
 def instrument():
     """Build in memory. Replace colours only in the test copy of the shader."""
-    with gzip.open(ROOT / "data/runs/2026-12-28T2216.json.gz") as file:
-        raw = json.load(file)
-    with patch.object(journal, "record", return_value={}), patch.object(Path, "write_text") as output:
-        build.main(datetime(2026, 12, 28, 22, 16), raw=raw)
-    html = next(call.args[0] for call in output.call_args_list if "function oceanScene" in call.args[0])
+    html = archived_page()
     # Fixed grain, black unfoamed film, white lace on both sides of the waterline.
     changes = [
         ("vec3 wash=mix(base,sheen+.1*detail.b", "vec3 wash=mix(base,vec3(0.)"),
@@ -142,6 +131,8 @@ def outer_foam(frames):
 
 
 def compare(page):
+    page.evaluate("openBeach()")
+    page.wait_for_function("typeof sampleFoam==='function' && document.getElementById('status').hidden")
     with gzip.open(ROOT / "data/geo/shallows.json.gz") as file:
         masks = json.load(file)["beaches"]
     print("date spot absolute_area_gap iou outer_shift_m strips")
@@ -170,33 +161,7 @@ def compare(page):
 
 def main(three):
     html = instrument()
-    origin = "http://localhost/"
-
-    def serve(route):
-        url = route.request.url
-        if url == origin:
-            route.fulfill(body=html, content_type="text/html; charset=utf-8")
-        elif url.endswith("/three.module.min.js"):
-            route.fulfill(path=three, content_type="application/javascript", headers={"Access-Control-Allow-Origin": "*"})
-        elif url.startswith(origin) and url.endswith(("algarve.jpg", "terrain.png", ".webp")):
-            route.fulfill(path=ROOT / "web" / url[len(origin):])
-        else:
-            route.fulfill(status=204)
-
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="chrome")
-        page = browser.new_page(viewport={"width": 780, "height": 520}, reduced_motion="reduce")
-        errors = []
-        page.on("pageerror", errors.append)
-        page.route("**/*", serve)
-        page.goto(origin)
-        page.wait_for_selector("#markers button.first")
-        page.evaluate("openBeach()")
-        page.wait_for_function("typeof sampleFoam==='function' && document.getElementById('status').hidden")
-        compare(page)
-        browser.close()
-        if errors:
-            raise RuntimeError(errors)
+    replay(three, html, compare)
 
 
 if __name__ == "__main__":
