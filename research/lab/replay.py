@@ -44,8 +44,11 @@ def replay(three, html, check):
         errors = []
         page.on("pageerror", errors.append)
         page.route("**/*", serve)
-        page.goto(origin)
-        page.wait_for_selector("#markers button.first")
+        # The scene loads on demand. Open a beach full screen.
+        page.add_init_script("localStorage.setItem('surf-level','expert')")
+        page.goto(origin + "#/arrifana")
+        page.click("[data-full]")
+        page.wait_for_selector("#scene.full #ocean:not([hidden])")
         check(page)
         browser.close()
         if errors:
