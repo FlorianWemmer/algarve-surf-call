@@ -1852,7 +1852,20 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
   }
   // Very flat profiles can leave the entire near group on a shallow bank.
   for (let d=60;!bases.length && d<=150;d+=10) add(4,d);
-  return {bases,limit:riding ? limit : 0};
+  // Check the swept board on the way down and the return to the peak,
+  // allowing for the same wave excursion as the offshore seats.
+  function clear(x,d) {
+    const q=offset+d-29+bendAt(arc,width,x);
+    const reach=1.4+Math.min(.72/k,1.4*excursion);
+    const e=c*x+s*q, n=-s*x+c*q;
+    if (rocks.some(([u,v,r])=>Math.hypot(e-u,n-v)<r+reach)) return false;
+    for (const lateral of [-1.4,0,1.4]) for(let i=-2;i<=2;i++){
+      const depth=tide-groundAt(spot,e+c*lateral+s*i*reach/2,n-s*lateral+c*i*reach/2);
+      if (!(depth>.42)) return false;
+    }
+    return true;
+  }
+  return {bases,limit:riding ? limit : 0,clear,runs:{}};
 }
 
 // Illustrative surfers for scale. The board samples the same surface
@@ -2321,13 +2334,14 @@ function makeRider(T,scene,sea,camera,contact) {
     const distance=x=>Math.abs(crest-x)+.01*sample(x+3*Math.sign(x)).lip;
     return split ? [left,right] : [!right || left && distance(left)<distance(right) ? left : right];
   }
-  function ride(omega,k,period,lane,owners,limit,slot) {
+  function ride(omega,k,period,lane,owners,route,slot) {
+    const {limit}=route;
     const cycle=slot.length*period, elapsed=slot.start*period;
     const end=cycle-2, t=sea.clock.value-elapsed-2;
     const speed = omega/k, easy = S.level==='beginner';
     const skill = easy ? 0 : S.level==='expert' ? 1 : .65;
     const open = 1-sea.closing.value;
-    const ride = Math.min(limit,3.8,14/speed,period*.58);
+    let ride = Math.min(limit,3.8,14/speed,period*.58);
     // Integral of a smooth velocity ramp. Ease onto the crest and off again.
     const ramp = (a,b,at=t) => {
       const u = clamp((at-a)/(b-a),0,1);
@@ -2341,9 +2355,7 @@ function makeRider(T,scene,sea,camera,contact) {
     // Let a lone surfer pass up the smaller crests between sets.
     const caught = lane ? owners.includes(lane) : slot.main && rideFace>=.45;
     const drive = ramp(-.8,.2)-.3;
-    const follow = -.3+(drive-ramp(ride-.45,ride+.45)+.3)*(caught ? 1 : (owners?.length ? .4 : 1.05)/speed);
     const pace = caught ? (lane>0 ? -1 : 1)*(.32+skill*(.5+2.4*open))*Math.min(1,speed/3) : 0;
-    const x = peak-pace*(ramp(.1,.7)-ramp(ride-.45,ride+.45));
     const trim = caught ? smooth(t,.45,1.55)*skill*open : 0;
     // Start contenders together behind the peak each cycle. Only the
     // surfer taking a shoulder paddles far enough to get down the face.
@@ -2357,10 +2369,58 @@ function makeRider(T,scene,sea,camera,contact) {
       for (let i=0;i<3;i++) d = base-offset(x,d)/(k*direction.y);
       return d;
     }
+    // Test the lip along the rider’s own line, including a split peak.
+    // Sample the same crest twice and keep the decision fixed for the ride.
+    const release=Math.min(.94,ride*.45), age=t-release;
+    let wipe=false;
+    if (caught) {
+      const next=peak-pace*ramp(.1,.7,release), phase=slot.start*tau;
+      const startLip=sectionAt(peak,depth(peak,0,0),elapsed+2,phase);
+      const wall=sectionAt(next,depth(next,release,0),elapsed+2+release,phase);
+      wipe=lipRise(startLip,wall)>.30;
+    }
+    const start = -depth(peak,-.3,initial)-1.7;
+    function shoulder() {
+      function faceAt(at) {
+        const xx=peak-pace*ramp(.1,.7,at);
+        return {xx,dd:depth(xx,at,lead*(1-.4*smooth(at,.45,1.55)*skill*open))};
+      }
+      let best=0;
+      const max=.58*period;
+      for(let at=.16;at<=max;at+=.16){
+        const {xx,dd}=faceAt(at);
+        if (!route.clear(xx,dd)) break;
+        if (at<=ride) continue;
+        const distance=Math.hypot(peak-xx,riderZ(sea,peak,start)-riderZ(sea,xx,-dd));
+        // The eased return peaks at 1.5 times its mean speed.
+        // Reserve time to turn and paddle back within three periods.
+        if (1.5*distance>1.6*(3*period-at-3.35)) break;
+        if (sectionAt(xx,dd,elapsed+2+at,slot.start*tau).height<.6) break;
+        best=at;
+      }
+      // Trace a shorter return only if the longest ride cuts across a bar.
+      for(let at=best;at>ride;at-=.16){
+        const {xx,dd}=faceAt(at);
+        let safe=true;
+        for(let j=1;j<20;j++) if(!route.clear(lerp(peak,xx,j/20),lerp(-start,dd,j/20))){
+          safe=false;
+          break;
+        }
+        if (safe) return at;
+      }
+      return ride;
+    }
+    if (caught && !wipe && !easy && open>.4 && rideFace>=.85*sea.face.value) {
+      let cached=route.runs[lane];
+      if (cached?.wave!==slot.start) route.runs[lane]=cached={wave:slot.start,duration:shoulder()};
+      ride=cached.duration;
+    }
+    const coast=ramp(ride-.45,ride+.45);
+    const follow = -.3+(drive-coast+.3)*(caught ? 1 : (owners?.length ? .4 : 1.05)/speed);
+    const x = peak-pace*(ramp(.1,.7)-coast);
     const z = -depth(x,follow,ahead)+(t-drive);
     const turn = smooth(t,ride-.35,ride+.85), reset = smooth(t,end-2,end);
     const back = smooth(t,ride+.35,end-1);
-    const start = -depth(peak,-.3,initial)-1.7;
     anchor.set(lerp(x,peak,back),0,lerp(z,start,back)+(t-end)*reset);
     const stroke = (lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.69*sea.clock.value+.17*Math.sin(omega*t));
     const carve = -Math.atan2(pace,speed)*smooth(t,.1,.7);
@@ -2391,16 +2451,6 @@ function makeRider(T,scene,sea,camera,contact) {
       }
     }
     const {grip,press,kick,duck:tuck}=divePose(dt);
-    // Test the lip along the rider’s own line, including a split peak.
-    // Sample the same crest twice and keep the decision fixed for the ride.
-    const release=Math.min(.94,ride*.45), age=t-release;
-    let wipe=false;
-    if (caught) {
-      const next=peak-pace*ramp(.1,.7,release), phase=slot.start*tau;
-      const startLip=sectionAt(peak,depth(peak,0,0),elapsed+2,phase);
-      const wall=sectionAt(next,depth(next,release,0),elapsed+2+release,phase);
-      wipe=lipRise(startLip,wall)>.30;
-    }
     const flight = wipe ? Math.max(0,age) : 0;
     // Let the legs trail through the splash before folding back onto the board.
     const drop = caught ? (wipe ? 1-smooth(flight,.70,1.50) : 1-smooth(t,ride-.48,ride+.3)) : 0;
@@ -2522,7 +2572,8 @@ function makeRider(T,scene,sea,camera,contact) {
     }
   }
   let wakeCount;
-  function paddle({bases:lineup,limit}) {
+  function paddle(route) {
+    const {bases:lineup,limit}=route;
     wakeCount=0;
     sea.hasWaiting.value=false;
     for (const wake of sea.wakes.value) wake.w=0;
@@ -2540,13 +2591,13 @@ function makeRider(T,scene,sea,camera,contact) {
     if (limit>0) {
       const slot=opportunity(sea.clock.value,period,sea.interval.value);
       const k=sea.k.value, owners=paired ? priority(omega,k,period,third,slot.start) : null;
-      ride(omega,k,period,paired ? -3 : 0,owners,limit,slot);
+      ride(omega,k,period,paired ? -3 : 0,owners,route,slot);
       if (paired) {
         rightHand=true;
-        ride(omega,k,period,3,owners,limit,slot);
+        ride(omega,k,period,3,owners,route,slot);
         rightHand=false;
       }
-      if (third) ride(omega,k,period,-10,owners,limit,slot);
+      if (third) ride(omega,k,period,-10,owners,route,slot);
     }
     for (const mesh of model.children) {
       mesh.visible=mesh.count>0;

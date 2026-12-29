@@ -86,6 +86,13 @@ const lineup=offset=>placeLineup(spot,offset,0,[],0,.78,10,null,.2,1);
 assert.equal(lineup(-10).limit,0);
 assert.equal(lineup(-10).bases.length,1);
 assert.ok(lineup(2).limit>1.7);
+// Extending a ride needs clearance for the whole board and displacement.
+const ridePath=lineup(2);
+assert.ok(ridePath.clear(0,29));
+assert.equal(ridePath.clear(0,13),false); // centre afloat, shoreward edge too shallow
+survey.rocks.test=[{xy:[6,2],outline:[[7,2]]}];
+assert.equal(lineup(2).clear(0,29),false);
+survey.rocks.test=[];
 // An aggregate camera band can spread the group without adding surfers.
 survey.waiting={test:{hours:[11,12],north_limit_m:120,groups:[
   {east_m:100,north_m:60,spread_m:[15,12],face_m:[.7,2],tide_m:[-.5,.5],share:null}
