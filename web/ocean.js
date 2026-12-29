@@ -3667,6 +3667,7 @@ function oceanScene(T, canvas) {
     uniforms.omega.value = 2*Math.PI/period;
     uniforms.k.value = waveNumber(period,h[0]);
     const rhythm = day().rhythm?.[spot.id]?.[S.hour];
+    const [minutes,small] = rhythm ? [rhythm[0],rhythm[4]] : day().setTiming?.[spot.id]?.[S.hour] ?? [];
     const k = uniforms.k.value, kh = k*Math.max(.2,h[0]/.78);
     uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
     lineup=placeLineup(spot,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value,D.hours[S.hour]);
@@ -3678,8 +3679,8 @@ function oceanScene(T, canvas) {
     }
     uniforms.groupSpeed.value = .5*uniforms.omega.value/k*(1+2*kh/Math.sinh(2*kh));
     shelfProfile(spot,offset,width,arc,uniforms,period,day().incidence[spot.id][S.hour]?.[2]);
-    uniforms.interval.value = Math.max(4*period,(rhythm?.[0] ?? 0)*60);
-    uniforms.between.value = rhythm?.[4]!=null && h[0]>0 ? Math.min(1,rhythm[4]/h[0]) : .78;
+    uniforms.interval.value = Math.max(4*period,(minutes ?? 0)*60);
+    uniforms.between.value = small!=null && h[0]>0 ? Math.min(1,small/h[0]) : .78;
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? 0;
     uniforms.closing.value = h[9];

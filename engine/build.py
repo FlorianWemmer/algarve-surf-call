@@ -276,13 +276,15 @@ def main(now=None, keep=False, raw=None, write=True):
         x = character.describe(s, r["face"], r["period"], r["tide"], r["shape"])
         b = r["backwash"] if terrain.BEACH.get(s["id"], {}).get("backwash", {}).get("reaches_lineup") else 0
         return [x["throws"], character.POWERS.index(x["power"]), character.WALLS.index(x["open_face"]) if x["open_face"] else None, int(x["wall"]), b]
-    def rhythm(r):                                              # [minutes between main sets, 8 of 10 waits from, to, waves per set, m of the smaller waves, s between them, biggest in an hour, word]
+    def rhythm(r, scene=False):                                 # [minutes between main sets, 8 of 10 waits from, to, waves per set, m of the smaller waves, s between them, biggest in an hour, word]
         if r["gone"]:
             return None
         x = sets.rhythm(r["parts"], r["face"])
         if x["word"] == "flat" or not x["set_every"]:
             return None
         n = lambda v, d: None if v is None else round(v, d)
+        if scene:
+            return [n(x["set_every"], 1), n(x["small_face"], 1)]
         return [n(x["set_every"], 1), n(x["set_every_range"][0], 1), n(x["set_every_range"][1], 1), n(x["set_waves"], 1), n(x["small_face"], 1), n(x["small_every"], 0), n(x["biggest"], 1), RHYTHM.index(x["word"])]
     def in_short(s, day, h):                                    # paddling, duck dives, waves per person, sun: see session.brief()
         i = idx[f"{day}T{h:02d}:00"]
@@ -481,7 +483,12 @@ def main(now=None, keep=False, raw=None, write=True):
             sky[spot["id"]] = [codes[i] if codes else None for i in at]
         # The last half-cycle of hourly tide samples sets an illustrative damp-sand limit.
         recent_high = [round(max(z[max(0,i-6):i+1]), 2) for i in at]
-        scene_days.append(dict(day, incidence=angles, solar=solar, sky=sky, recentHigh=recent_high))
+        scene = dict(day, incidence=angles, solar=solar, sky=sky, recentHigh=recent_high)
+        # The detailed wait forecast covers seven days. Other scenes still
+        # need the set interval and the wave height between sets.
+        if day["rhythm"] is None:
+            scene["setTiming"] = {s["id"]: [rhythm(out["hours"][s["id"]][i], scene=True) for i in at] for s in spots}
+        scene_days.append(scene)
     page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(dict(data, days=scene_days), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     (ROOT / "web/index.html").write_text(page, encoding="utf-8")
     return data
