@@ -482,6 +482,8 @@ float peelDrive(float x,float bank,float crossed,float crestPhase){
               +.7*cos(.071*x-.19*crestPhase)+.39*sin(.038*x+.13*bank);
   return origin+.68*closing*(1.-openWall);
 }
+// How far inside a breaking section the last point lay, about .3 per metre of beach.
+float seam=0.;
 float peeling(float x,float bank,float crossed,float crestPhase,float run){
   // Widen active peaks instead of forcing uniform breaking along
   // every crest. A shoulder grows at ~half the dominant lateral slope.
@@ -489,7 +491,8 @@ float peeling(float x,float bank,float crossed,float crestPhase,float run){
   // the drive by about .35 per metre. Keep a pitching transition
   // at least one face height wide, centred on the same threshold.
   float spread=.375+.25*max(0.,face-1.5)*pitching;
-  return smoothstep(.375-spread,.375+spread,peelDrive(x,bank,crossed,crestPhase)+peelGain*run);
+  seam=peelDrive(x,bank,crossed,crestPhase)+peelGain*run;
+  return smoothstep(.375-spread,.375+spread,seam);
 }
 `;
 const waves = `
@@ -883,7 +886,7 @@ varying vec3 rest;
 varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
-varying float sourceFoam,impactFoam,frontAge;
+varying float sourceFoam,impactFoam,frontAge,section;
 void main() {
   // xy follows the riding line. xz includes the measured shoreline bend.
   rest=vec3(position.xz,position.z-(halfWidth>0. ? contour(position.x) : 0.));
@@ -893,6 +896,7 @@ void main() {
   float ignored;
   float height;
   world=unfolded(position,clock,spacing,crest,height,frontAge);
+  section=seam;
   world=receiverAt(world,C,j,crest,impactFoam);
   vec3 dx=jetFace(next,spacing,right,adjacent,unused,ignored)-world;
   vec3 dz=jetFace(position+vec3(0.,0.,.05),spacing,C,j,unused,ignored)-world;
@@ -1151,17 +1155,23 @@ float pocket(vec2 p){
   for(int i=0;i<2;i++) open*=1.-max(0.,wakes[i].w)*(1.-smoothstep(.75,2.1,length((p-wakes[i].xy)*vec2(.8,1.))));
   return open;
 }
+// How far the heap has risen at the last point, from the first bubbles to full height.
+uniform float fray;
+float risen=1.;
 // A point down metres in front of that crest, with the strength of the
 // white water there and the local wave height.
 vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
   vec4 c;
-  float impact=0.;
+  float impact=0., landed=1.;
   vec3 p=unfolded(vec3(x,0.,-line.y+down),clock,vec2(0.),c,H);
   if(line.z<4.28 && abs(x)<${lipHalf.toFixed(1)} && pitching>0. && face>1.){
     vec3 C;
     vec4 j=jetAnchor(x,line.x,clock,C);
     p=receiverAt(p,C,j,c,impact);
+    // Under a lip it takes about a second from the landing.
+    landed=mix(1.,smoothstep(0.,1.4,j.z-1.),smoothstep(0.,.25,abs(j.w)));
   }
+  risen=mix(1.,smoothstep(.20,1.25,c.z)*landed,fray);
   strength=max(smoothstep(.10,.55,c.z),.9*impact)*pocket(vec2(x,-line.y+down));
   return p;
 }
@@ -1254,6 +1264,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         vec3 line=crestLine(x,position.z);
         float strength,H,other,unused;
         vec3 p=onRoller(x,line,down,strength,H);
+        float heap=risen;
         vec3 q=onRoller(x,line,down+.12,other,unused);
         // A section does not end in a straight cut. Its ends taper toward the
         // toe, by a different length at every height.
@@ -1273,14 +1284,15 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
           +.15*texture2D(foamTile,vec2(x*.23+line.x,.31*clock)).b;
         float toe=clamp(.70+1.35*(wander-.5),.42,.87);
         float front=(down/reach+.55)/1.63;
-        // A dying bore breaks up into pieces.
+        // A dying bore breaks up into pieces, a new one does not begin with them.
         float surge=texture2D(foamTile,vec2(x*.11+line.x,.21*clock)).b;
-        strength*=mix(smoothstep(.40,.62,surge),1.,smoothstep(.25,.80,strength));
+        strength*=mix(1.,mix(smoothstep(.40,.62,surge),1.,smoothstep(.25,.80,strength)),max(1.-fray,smoothstep(1.2,2.6,line.z)));
         // Where the strip lets go of one crest and takes up another, two columns
         // side by side lie two wavelengths apart. Nothing may show between them.
         strength*=smoothstep(-2.,-1.7,line.z)*(1.-smoothstep(10.,10.4,line.z));
-        // The heap sinks into the flat foam before the strip ends.
-        body=strength*smoothstep(0.,.42,front)*(1.-smoothstep(toe-.05,toe+.13,front))*(1.-smoothstep(84.,109.,abs(x)));
+        // The heap sinks into the flat foam before the strip ends. It starts as
+        // torn lace and closes as it rises, so no white blob pops up on a green face.
+        body=heap*strength*smoothstep(0.,.42,front)*(1.-smoothstep(toe-.05,toe+.13,front))*(1.-smoothstep(84.,109.,abs(x)));
         tall=min(1.7,H)*smoothstep(.18,.5,H);
         fore=front;
         // Low mounds, uneven surges at the crest, ribs along the fall line.
@@ -2094,6 +2106,7 @@ vec4 foamAt(vec2 p,float c,float pixel){
 
 const water = atmosphere + light + staticShadow + swellLight + foamShader + `
 uniform sampler2D slopeTile;
+uniform float fray;
 vec3 windLayer(vec2 p,vec2 dx,vec2 dy,float energy);
 vec3 slopeFrom(vec3 s,float energy);
 vec2 corner(vec2 cell){
@@ -2156,7 +2169,7 @@ varying vec3 jetSection;
 #endif
 varying vec3 world;
 varying vec4 crest;
-varying float sourceFoam,impactFoam,frontAge;
+varying float sourceFoam,impactFoam,frontAge,section;
 uniform vec3 reef;
 uniform sampler2D rockBed, bathymetry, shoreView, riderView;
 #if __VERSION__ >= 300
@@ -2547,16 +2560,19 @@ void main(){
   // Positive current goes to the right when facing the open sea.
 #ifdef JET
   vec2 driftFoam = p;
+  float inshore=0.;
 #else
   // Residual bubbles follow the orbital excursion of the surface grid.
   vec2 driftFoam = rest.xz;
+  float inshore=smoothstep(1.,8.,rest.y+29.);
 #endif
   driftFoam-=vec2(alongshore,1.12)*clock;
   vec2 pulled=driftFoam*vec2(.40,1.);
   // Patches of three sizes, drawn out along the shore, each turned a little,
   // or old foam gathers on the square lattice of the noise.
+  float curls=noiseAt(mat2(.88,.47,-.47,.88)*pulled*.59);
   float eddy = .85*noiseAt(mat2(.96,.28,-.28,.96)*pulled*.23)+.53*noiseAt(mat2(.94,-.34,.34,.94)*pulled*.087)
-    +.3*noiseAt(mat2(.88,.47,-.47,.88)*pulled*.59)-.14
+    +.3*curls-.14
     +.42*(noiseAt(mat2(.61,.79,-.79,.61)*pulled*.031+9.)-.5);
   // A horizontal projection smears foam down a steep face. Measure
   // height along the front too, including the overturning sheet.
@@ -2581,7 +2597,10 @@ void main(){
   // Old bubbles collect where the water runs together: lines along the shore.
   float strand=1.-abs(2.*noiseAt(pulled*vec2(.05,.16)+.09*eddy)-1.);
   float gathered=mix(1.,.12+1.45*smoothstep(.45,.98,strand),smoothstep(.95,.35,residual)*(1.-smoothstep(.12,.45,pixel)));
-  float wash = mix(.10,1.,sqrt(size*(2.-size)))*sourceFoam*residual*(.30+eddy)*gathered;
+  // A carpet does not end in a straight cut across the beach, which shows when
+  // looking along it. Its ends fray into lace, more so with age. Inshore it has spread.
+  float ends=section+.12-.30*clamp(eddy-.3,0.,1.)-.55*curls-min(.5,.10*elapsed)+1.5*inshore;
+  float wash = mix(.10,1.,sqrt(size*(2.-size)))*sourceFoam*mix(1.,smoothstep(-.35,.95,ends),fray)*residual*(.30+eddy)*gathered;
   float cap=texture2D(rockBed,uv).r*5.1-3.1;
   float shoal=(1.-smoothstep(.486,.499,edge))*smoothstep(-3.1,-2.45,cap)*smoothstep(-.44-.55*min(2.,face),.34,cap-tide-world.y+.5*(eddy-.65));
   float swash = 1.-smoothstep(.04,.28+.19*face,column+.18*(eddy-.6));
@@ -6881,6 +6900,9 @@ function oceanScene(T, canvas, opened=()=>{}) {
                     straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
                     excursion:{value:0},alongshore:{value:0}};
   uniforms.lateral={value:0};
+  // A narrow picture looks along the breaking wave, where every straight end of
+  // its white water shows. 1 frays them. The wide picture looks across and keeps them.
+  uniforms.fray={value:volume ? 0 : 1};
   uniforms.cloudSteps={value:5};
   uniforms.cloudBias={value:0};
   uniforms.windVelocity={value:new T.Vector2()};
@@ -7013,7 +7035,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
     transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:waves+ragShader+`
     varying float jetU, jetGap;
     varying vec3 world, jetSection;
-    varying float sourceFoam,impactFoam,frontAge;
+    varying float sourceFoam,impactFoam,frontAge,section;
     varying vec4 crest;
     void main(){
       float x=position.x;
@@ -7058,7 +7080,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
       float splash=jetSplash(s,j.z,smoothstep(.9,1.08,j.z));
       float receiver=C.y-j.y*j.w*(cavity(s)-.25*splash*smoothstep(1.,1.13,j.z));
       jetGap=mix(1.,(world.y-receiver)/max(.25,j.y*j.w),smoothstep(.94,1.04,j.z))*smoothstep(.10,.35,w);
-      sourceFoam=0.; frontAge=0.;
+      sourceFoam=0.; frontAge=0.; section=0.;
       impactFoam=smoothstep(.85,1.1,j.z)*smoothstep(.42,.95,u)*(1.-collapse);
       gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
     }`}));
