@@ -45,8 +45,8 @@ def cells(beach, spot, day, tide):
             yield [round(x, 2), round(q, 2), foam[j]]
 
 
-# Sample water coverage before lighting. The green/blue pair identifies
-# water so terrain or a surfer occluding the surface does not count as foam.
+# Sample foam before lighting. The water contributes green in proportion
+# to its opacity, retaining the foam in any visible swash below.
 SAMPLE = """
 window.openBeach=()=>{
   S.day=D.days.findIndex(d=>d.d==='2026-12-29');
@@ -81,7 +81,7 @@ window.sampleFoam=async ({key,cell,angle,rhythm,tide,along,points})=>{
       let sum=0,n=0;
       for(let dy=-4;dy<=4;dy++) for(let dx=-4;dx<=4;dx++){
         const j=4*((Y+dy)*width+X+dx);
-        if(pixels[j+1]===255 && pixels[j+2]===0){sum+=pixels[j];n++;}
+        if(pixels[j+1]>0 && pixels[j+2]===0){sum+=pixels[j];n++;}
       }
       if(n<=40)continue;
       total++;
@@ -103,7 +103,7 @@ def instrument():
     with patch.object(journal, "record", return_value={}), patch.object(Path, "write_text") as output:
         build.main(datetime(2026, 12, 28, 22, 16), raw=raw)
     html = next(call.args[0] for call in output.call_args_list if "function oceanScene" in call.args[0])
-    # Fixed grain, black unfoamed film, white lace. Read its scalar blend on the water side.
+    # Fixed grain, black unfoamed film, white lace on both sides of the waterline.
     changes = [
         ("for (let i=0; i<texels.length; i++) texels[i] = Math.random()*256;",
          "let seed=14; for(let i=0;i<texels.length;i++) texels[i]=(seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>24;"),
@@ -111,7 +111,9 @@ def instrument():
         ("vec3(.88,.94,.92),min(1.,lace", "vec3(1.),min(1.,lace"),
         ("c=swashFilm(c,p,v.y,", "cover=swashFilm(vec3(cover),p,v.y,"),
         ("smoothstep(.4,1.15,column)));", "smoothstep(.4,1.15,column))).x;"),
-        ("gl_FragColor=vec4(air(c,world,1.),alpha);", "gl_FragColor=vec4(cover,1.,0.,1.);"),
+        ("if (cameraPosition.y>0. && sand>.01", "colour=vec3(0.); if (cameraPosition.y>0. && sand>.01"),
+        ("gl_FragColor=vec4(air(colour,point,1.),1.);", "gl_FragColor=vec4(colour.r,0.,0.,1.);"),
+        ("gl_FragColor=vec4(air(c,world,1.),alpha);", "gl_FragColor=vec4(cover,1.,0.,alpha);"),
         ("  return (h, spot) => {", SAMPLE + "  return (h, spot) => {"),
     ]
     for old, new in changes:

@@ -635,7 +635,7 @@ vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
   if (min(left.b,right.b)==0.) return base;
   vec4 info=mix(left,right,fract(column));
   float along=p.y-(dot(info.rg,vec2(256.,1.))*255./32.-800.);
-  float toe=1.-smoothstep(.5,4.,-along);
+  float toe=1.-smoothstep(2.,7.,-along);
   float weight=strength*toe*(1.-smoothstep(375.,400.,abs(p.x)))*smoothstep(.08,.47,face);
   if (weight<.01 || along>21.) return base;
   float slope0=clamp(.2*info.b,.025,.12);
@@ -938,7 +938,7 @@ void main(){
   if(column<1.15) c=swashFilm(c,p,v.y,(1.-cover)*(1.-shoal)*(1.-smoothstep(.4,1.15,column)));
   c*=1.-diffuseShade*(.06+.34*cover);
   c*=1.-contactShade*(1.-.55*cover);
-  float alpha=1.;
+  float alpha=mix(smoothstep(0.,.175,column),1.,shoal);
 #ifdef JET
   // Let the aerated edge thin into filaments before it leaves the sheet.
   vec2 rim=vec2(world.x,jetU);
@@ -2768,6 +2768,12 @@ function oceanScene(T, canvas) {
     uniforms, extensions:{derivatives:true},vertexShader:surface, fragmentShader:water, side:T.DoubleSide
   }));
   sea.frustumCulled = false;
+  // Blend thin water over the existing wet sand. Keep depth writes and
+  // draw before the expensive sky, after opaque land and riders.
+  sea.material.blending=T.CustomBlending;
+  sea.material.blendSrc=T.SrcAlphaFactor;
+  sea.material.blendDst=T.OneMinusSrcAlphaFactor;
+  sea.renderOrder=.5;
   const lipMesh=new T.Mesh(new T.PlaneGeometry(70,1,200,22),new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,extensions:{derivatives:true},
     transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:waves+`
