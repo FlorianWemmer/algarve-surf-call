@@ -2667,6 +2667,37 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   const stackFrame={value:new T.Vector4()}, stackWind={value:new T.Vector4()}, stackWave={value:new T.Vector2()};
   const stackSun={value:new T.Vector3()}, stackBed={value:null}, stackSpan={value:128};
   const coastPhoto={value:null}, coastMapped={value:0};
+  const inland={value:null}, inlandFrame={value:new T.Vector3()};
+  let requested, failed;
+  // Stream one regional tile around the focus, even before a beach is
+  // selected. Adjacent breaks can share the same 5.12 km square.
+  function uplands(view) {
+    if (view.r>6500) {
+      failed=null;
+      return;
+    }
+    const distance=m=>Math.hypot(view.x-m.x,view.z-m.z);
+    if (requested && distance(requested)<1200) return;
+    let nearest, range=1900;
+    for (const m of markers) {
+      const d=distance(m);
+      if (d<range) { nearest=m; range=d; }
+    }
+    if (!nearest || requested===nearest || failed===nearest) return;
+    failed=null;
+    requested=nearest;
+    loader.load('land/uplands/'+nearest.spot.id+'.webp',texture=>{
+      if (requested!==nearest) { texture.dispose(); return; }
+      inland.value?.dispose();
+      texture.anisotropy=2;
+      inland.value=texture;
+      inlandFrame.value.set(nearest.x/1000-origin.x,nearest.z/1000-origin.y,1);
+      redraw();
+    },undefined,()=>{
+      // Keep the regional mosaic and retry on a later visit, never every frame.
+      if (requested===nearest) { failed=nearest; requested=null; }
+    });
+  }
   // Continue the nearest break on the regional survey without drawing
   // its full water grid. Fade at a tie between forecast markers.
   const train={value:new T.Vector4()}, trainStart={value:new T.Vector4()};
@@ -2707,6 +2738,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     return train.value.w>.04;
   }
   function update(view,local) {
+    uplands(view);
     // Reuse the existing beach texture as the detailed mesh fades.
     coastPhoto.value=local?.ortho.value ?? null;
     coastMapped.value=local?.mapped.value ?? 0;
@@ -2795,7 +2827,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,sceneTint, imagery,coastPhoto,coastMapped, heights:{value:heights}, centre:{value:centre}, detail,
+    uniforms:{ train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,sceneTint, imagery,inland,inlandFrame,coastPhoto,coastMapped, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights;
@@ -2832,7 +2864,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         // so an outer wave or hillside cannot cut through the feather.
         gl_Position.z+=projectionMatrix[3][2]*aerial*.20;
       }`,
-    fragmentShader:patch+atmosphere+`uniform sampler2D imagery, heights, grain, coastPhoto;
+    fragmentShader:patch+atmosphere+`uniform sampler2D imagery, heights, grain, coastPhoto, inland;
+      uniform vec3 inlandFrame;
       uniform float coastMapped;
       uniform float detail,opacityScale;
       uniform vec2 centre;
@@ -2930,6 +2963,14 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           vec3 soil=mix(c,vec3(.19,.225,.115),.52*scrub);
           soil*=1.+.46*cover.g+.42*grit.r+.24*rough.y;
           c=mix(c,soil,close*landMask);
+          vec2 inlandOffset=xy-inlandFrame.xy;
+          float fade=1.-smoothstep(1.75,2.54,max(abs(inlandOffset.x),abs(inlandOffset.y)));
+          float usePhoto=inlandFrame.z*fade*smoothstep(4.,12.,world.y)*close;
+          if(usePhoto>0.) {
+            vec4 rgb=texture2D(inland,.5+inlandOffset*vec2(1.,-1.)/5.12);
+            vec3 colour=max(vec3(0.),(rgb.rgb-.12)*vec3(1.13,1.12,1.06));
+            c=mix(c,colour*(1.+.15*grit.g),.94*usePhoto*rgb.a);
+          }
           // DGT tile is north up in the marker's frame. Limit to dry
           // uplands so the photographed waterline never replaces today's tide.
           if(coastMapped>0. && detail<1.) {

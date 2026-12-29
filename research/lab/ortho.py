@@ -5,7 +5,9 @@ Ortofotos 25 cm Portugal Continental 2025, cropped, resampled, offshore masked,
 WebP encoded. Fonte: Direção-Geral do Território (DGT), CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
 https://snig.dgterritorio.gov.pt/rndg/srv/api/records/96d83932-f957-40d6-a2ea-3a25751c4b2d
-Mask derived from data/geo/terrain_heights.json.gz, see data/geo/LICENSE.md.
+Local mask from data/geo/terrain_heights.json.gz, wider coast mask from
+data/geo/coastline.json, © OpenStreetMap contributors (ODbL 1.0).
+See data/geo/LICENSE.md.
 Never needed at runtime or in CI.
 """
 import argparse
@@ -17,7 +19,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 # 2025 DGT 25 cm orthos traced in metres east/north of each marker.
 # Also visible in 2023 imagery and co-located with rock cells in
@@ -33,21 +35,21 @@ OUTCROPS = {
 }
 
 
-def url(spot):
+def url(spot, side=1600, pixels=1600):
     # Match engine/geometry.py. WMS 1.3.0 uses latitude first in EPSG:4326.
     lat, lon = spot["lat"], spot["lon"]
-    x = 800 / (111320 * math.cos(math.radians(37.1)))
-    y = 800 / 110960
+    x = side / 2 / (111320 * math.cos(math.radians(37.1)))
+    y = side / 2 / 110960
     return ("https://geo.dgterritorio.gov.pt/wms/ortos2025?LAYERS=Ortos2025-RGB&STYLES=&FORMAT=image/jpeg"
-            f"&CRS=EPSG:4326&WIDTH=1600&HEIGHT=1600&BBOX={lat-y},{lon-x},{lat+y},{lon+x}"
+            f"&CRS=EPSG:4326&WIDTH={pixels}&HEIGHT={pixels}&BBOX={lat-y},{lon-x},{lat+y},{lon+x}"
             "&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap")
 
 
-def get(spot):
+def get(spot, side=1600, pixels=1600):
     for attempt in range(3):
         time.sleep(.4 * 4**attempt)
         try:
-            with urllib.request.urlopen(url(spot), timeout=30) as response:
+            with urllib.request.urlopen(url(spot, side, pixels), timeout=30) as response:
                 return response.read()
         except OSError:
             if attempt == 2:
@@ -80,10 +82,36 @@ def bake(raw, grid, key):
     return buf.getvalue()
 
 
+def uplands(raw, spot, coast):
+    """5 m regional colour, with the coast masked out before compression."""
+    with Image.open(io.BytesIO(raw), formats=["JPEG"]) as frame:
+        if frame.size != (2048, 2048):
+            raise ValueError("Expected 5120 m square at 2.5 m per pixel")
+        image = frame.convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS)
+    # The main chain runs from the north of this area to its eastern edge.
+    kx = 111320 * math.cos(math.radians(37.1))
+    points = [(512+(lon-spot["lon"])*kx/5, 512+(spot["lat"]-lat)*110960/5) for lon,lat in coast]
+    mask = Image.new("L", image.size)
+    ImageDraw.Draw(mask).polygon(points + [(points[-1][0], points[0][1])], fill=255)
+    mask = mask.filter(ImageFilter.MinFilter(5))
+    hist = image.convert("L").histogram(mask)
+    if sum(hist[25:245]) < image.width * image.height * .05:
+        raise ValueError("Missing mainland data")
+    image.putalpha(mask)
+    buf = io.BytesIO()
+    image.save(buf, "WEBP", quality=78, method=5)
+    return buf.getvalue()
+
+
 def main():
     parser = argparse.ArgumentParser(description="Bake one local colour texture per beach")
     parser.add_argument("output", type=Path)
-    out = parser.parse_args().output
+    parser.add_argument("--uplands", action="store_true", help="Bake the wider 5.12 km regional tiles")
+    args = parser.parse_args()
+    out = args.output
+    if args.uplands:
+        out = out / "uplands"
+        coast = max(json.loads(Path("data/geo/coastline.json").read_text(encoding="utf8"))["chains"], key=len)
     spots = json.loads(Path("engine/spots.json").read_text(encoding="utf8"))
     with gzip.open("data/geo/terrain_heights.json.gz", "rt", encoding="utf8") as f:
         survey = json.load(f)
@@ -92,7 +120,10 @@ def main():
     tiles = {}
     for spot in spots:
         key = spot["id"]
-        tiles[key] = bake(get(spot), survey["beaches"][key], key)
+        if args.uplands:
+            tiles[key] = uplands(get(spot, 5120, 2048), spot, coast)
+        else:
+            tiles[key] = bake(get(spot), survey["beaches"][key], key)
         print(key, len(tiles[key]))
     out.mkdir(parents=True, exist_ok=True)
     for key, data in tiles.items():

@@ -62,6 +62,8 @@ Local land colours from [Ortofotos 25 cm Portugal Continental 2025](https://snig
 
 For each marker use one north-up 1600 m square. Source Direct WMS 1.3.0 Ortos2025-RGB, EPSG:4326 latitude first, 1600×1600 JPEG; ground scale uses engine/geometry.py. Bake with `python research/lab/ortho.py web/land` using Pillow 12.2.0, 1024×1024 WebP at quality 78, 1.5625 m per pixel. The shader leaves steep walls, stacks and water to the detailed local materials. Runtime loads only the selected beach's local tile. If the request fails, the renderer keeps procedural colours.
 
+The wider view loads one nearby 5.12 km square on approach, with no tile request at the initial regional scale. Bake the same 2025 DGT source at 2048×2048 with `python research/lab/ortho.py web/land --uplands`. The 1024×1024 output covers 5 m per pixel. An inset [OpenStreetMap coastline mask](../data/geo/LICENSE.md) and a height fade keep this land colour off the sea. The regional mosaic remains available on a failed request.
+
 At Arrifana, Arrifana Point, Tonel and the part of Mareta covered by the Tonel extract, the scene places buildings and roads using [OpenStreetMap outlines](../data/geo/LICENSE.md). Roof heights, colours and road widths are approximations. Roads follow the survey surface.
 
 While approaching a beach, the regional survey previews the nearest forecast's wave trains at up to 16 frames per second. The band follows 17 samples of the breaking contour. Wavelength changes with the estimated depth 250 m offshore. This overlay shows the main swell only. It fades between neighbouring markers and stops beyond 3.5 km, when paused or when crests are too small to resolve. The local simulation starts on an example set when a beach is selected explicitly. Free flight keeps its clock.
