@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-29",
+ "from": "09:08",
+ "to": "09:10",
+ "spot": "arrifana",
+ "face_m": 1.8,
+ "approx": true,
+ "shape": "open",
+ "source": "cam",
+ "live": true,
+ "waves_seen": 5,
+ "waves_closed": 1,
+ "crowd": 20,
+ "short": "seen live 09:08 to 09:10: waves of normal size peel open to the left, the biggest set closed out.",
+ "notes": "Looks every few seconds on running video. Three open, one closing (the biggest set), one unclear. One left ran open for more than ten seconds. The reader knew the forecast. Plus or minus 0.3 m.",
+ "by": "Florian",
+ "predicted_m": 1.69,
+ "model_m": 1.68
+}
