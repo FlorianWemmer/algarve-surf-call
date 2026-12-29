@@ -1340,7 +1340,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
   geometry.userData.height=coastHeight(geometry,step);
   return new T.Mesh(geometry,new T.ShaderMaterial({
     extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
-      foreshore:{value:survey.foreshore[spot.id]},
+      foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
     vertexShader:`
@@ -1358,7 +1358,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
     fragmentShader:atmosphere+landLight+`
       uniform sampler2D grain;
       uniform vec3 sunDir;
-      uniform float schist, zavial, directSun, mapped, foreshore;
+      uniform float schist, zavial, directSun, mapped, foreshore, recentHigh;
       uniform vec4 bedFrame;
       uniform sampler2D ortho;
       uniform float clock,omega,k,face;
@@ -1402,7 +1402,10 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         float extentEN=max(abs(en.x),abs(en.y));
         // Retain bright dry sand where adjacent cliffs tilt the vertex normals.
         // Do not bake the tide in the aerial photo into water movement.
-        float pale=mapped*(1.-smoothstep(710.,785.,extentEN))*smoothstep(.73,.87,cover.r)*smoothstep(.065,.13,cover.r-cover.b);
+        float landPhoto=mapped*(1.-stone)*(1.-smoothstep(710.,785.,extentEN));
+        float pale=landPhoto*smoothstep(.73,.87,cover.r)*smoothstep(.065,.13,cover.r-cover.b);
+        // Low dunes and car parks behind the beach also lie near sea level.
+        float flatLand=landPhoto*smoothstep(.91,.98,up)*smoothstep(.6,1.1,bed.y)*(1.-smoothstep(6.,9.,bed.y));
         float sand=(1.-stone)*smoothstep(.946,.989,up+.082*pale+.017*(chips.g-.5))*
                    (1.-smoothstep(2.4,3.35,bed.y+.65*macro.r+.42*(chips.r-.5)-.26*pale));
         float west=zavial*smoothstep(-120.,100.,bed.x);
@@ -1414,7 +1417,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         rough=mix(rough,.68*canopy+.12*chips.b,plants);
         vec3 n=normalize(mix(base,flatN,.08+.42*stone));
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
-        n=normalize(n-mix(1.,.015,sand)*grad/max(1.e-7,length(cross(dx,dy))));
+        n=normalize(n-mix(1.,.015,max(sand,flatLand*flatLand))*grad/max(1.e-7,length(cross(dx,dy))));
         float direct=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,flatN,sunDir);
         vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
@@ -1431,16 +1434,19 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         // A narrow damp edge follows the same swash envelope as the moving film.
         float mark=point.y-foreshore*swashReach(foreshore)+.28*(macro.r-.5)+.13*(ledge.b-.5)+.046*(chips.g-.5);
         float damp=mix(wet,1.-smoothstep(-.11,.11,mark),.46);
-        vec3 beach=mix(vec3(.92,.785,.59),vec3(.55,.44,.365),damp);
+        // Exposed sands stay darker through the ebb. This affects only the diffuse colour.
+        float residual=.56*(1.-smoothstep(-.37,.16,bed.y-recentHigh+.18*(ledge.g-.5)));
+        vec3 beach=mix(vec3(.92,.785,.59),vec3(.55,.44,.365),max(damp,residual));
         float trace=1.-smoothstep(.014,.072,abs(mark+.029*(grit.r-.5)));
         beach*=.82+.10*macro.b+.105*grit.r+.052*chips.r+.056*ledge.g+.041*pale;
         beach*=1.-.25*trace*smoothstep(.25,.7,grit.b+.28*(chips.b-.5));
         vec3 shrub=mix(vec3(.39,.35,.23),vec3(.20,.23,.11),smoothstep(.29,.63,canopy));
         shrub*=.57+.43*ledge.g+.26*chips.b+.20*grit.r;
         vec3 colour=mix(mix(rock,beach,sand),shrub,plants);
-        float blend=mapped*(1.-stone)*smoothstep(4.,9.,bed.y)*smoothstep(.74,.97,up)*
-                    (1.-smoothstep(710.,785.,extentEN));
-        colour=mix(colour,cover*(.64+.18*ledge.g+.22*chips.b+.18*grit.g),.85*blend);
+        float bluff=landPhoto*smoothstep(4.,9.,bed.y)*smoothstep(.74,.97,up);
+        float blend=max(bluff,flatLand*(1.-sand*max(damp,.7*pale)));
+        float fineCover=mix(.64+.18*ledge.g+.22*chips.b+.18*grit.g,.86+.08*grit.r+.07*chips.r,flatLand);
+        colour=mix(colour,cover*fineCover,.85*blend);
         if(feature>1.5) {
           float photo=mapped*up*(1.-smoothstep(746.,800.,extentEN));
           colour=mix(vec3(.42,.40,.38),cover,.78*photo)*(.74+.27*chips.g+.23*grit.r)*(1.-.46*wet);
@@ -3004,6 +3010,7 @@ function oceanScene(T, canvas) {
     }
     const period = h[5] || 8;
     uniforms.tide.value = day().sea[S.hour];
+    coast.material.uniforms.recentHigh.value=day().recentHigh[S.hour];
     const [azimuth,altitude]=day().solar[spot.id][S.hour];
     const sun=(azimuth-spot.facing)*Math.PI/180, elevation=altitude*Math.PI/180;
     uniforms.sunDir.value.set(Math.sin(sun)*Math.cos(elevation),Math.sin(elevation),-Math.cos(sun)*Math.cos(elevation));

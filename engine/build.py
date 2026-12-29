@@ -474,7 +474,9 @@ def main(now=None, keep=False, raw=None, write=True):
         for spot in spots:
             codes = raw["wind"][spot["wind"]].get("weather_code_best_match")
             sky[spot["id"]] = [codes[i] if codes else None for i in at]
-        scene_days.append(dict(day, incidence=angles, solar=solar, sky=sky))
+        # The last half-cycle of hourly tide samples sets an illustrative damp-sand limit.
+        recent_high = [round(max(z[max(0,i-6):i+1]), 2) for i in at]
+        scene_days.append(dict(day, incidence=angles, solar=solar, sky=sky, recentHigh=recent_high))
     page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(dict(data, days=scene_days), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     (ROOT / "web/index.html").write_text(page, encoding="utf-8")
     return data
