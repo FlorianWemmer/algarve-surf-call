@@ -2173,7 +2173,7 @@ function tonelStack(spot) {
   if (rock) return {outline,east,north,rock,height:rock.top,foot:rock.foot??-3};
 }
 
-const sandSetbacks=[0,12,4,0,8], sandGroups=sandSetbacks.length;
+const sandSetbacks=[0,12,4,0,8,16,0,4], sandGroups=sandSetbacks.length;
 // Illustrative figures only. Start on the same surveyed shore as swash,
 // and check the whole path against the rendered bed and local orthophoto.
 function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
@@ -2202,7 +2202,7 @@ function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
     const col=Math.ceil(j/2)*(j%2 ? -1 : 1), i=4*((profileSize-1)/2+col);
     if(!edge[i+2] || edge[i+2]>200 || !edge[i-2] || !edge[i+6]) continue;
     const x=col*lateralStep-coast.position.x, slope=(shore(i+4)-shore(i-4))/(2*lateralStep);
-    const spacing=10+3*paths.length;
+    const spacing=10+2*Math.min(4,paths.length);
     if(Math.abs(slope)>1 || paths.some(p=>Math.abs(p.x-x)<spacing)) continue;
     // Offset groups inland when the dry strip is wide enough.
     let limit=159, slot=null;
@@ -2284,7 +2284,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
     const ground=coast.geometry.userData.height, time=clock.value;
     for(const [pair,path] of paths.entries()) {
       if(Math.hypot(path.x+mesh.position.x-eye.x,path.z+mesh.position.z-eye.z)>350) continue;
-      const seated=pair===1 || pair===4, standing=pair===2;
+      const seated=pair===1 || pair===4 || pair===6, standing=pair===2 || pair===7;
       const u=.21*time+(seed%13)*.47+pair*1.39;
       const range=4.6/Math.hypot(1,path.slope);
       const resting=seated || standing, count=pair && (seed+pair*pair)%5===2 ? 1 : 2;
