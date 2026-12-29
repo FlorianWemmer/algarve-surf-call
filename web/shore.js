@@ -1,0 +1,736 @@
+// What happens behind the beach: the way of a surfer from the car into the water and back, and the
+// cars, streets, lamps and trees he passes. Everything is a function of the clock of the scene, as in
+// ocean.js, so the picture is the same after a jump in time. Positions come from engine/access.py.
+
+// A way with rounded corners, looked up by the metres covered. yaw as everywhere: 0 looks towards +z.
+function track(points,radius=3,step=.5) {
+  const path=[points[0]];
+  for (let i=1;i<points.length-1;i++) {
+    const [a,b,c]=[points[i-1],points[i],points[i+1]], before=Math.hypot(a.x-b.x,a.z-b.z), after=Math.hypot(c.x-b.x,c.z-b.z);
+    if (before<.05 || after<.05) continue;
+    const u=Math.min(radius,.48*before)/before, v=Math.min(radius,.48*after)/after;
+    for (let j=0;j<=6;j++) {
+      const t=j/6, s=1-t;
+      path.push({x:b.x+s*s*u*(a.x-b.x)+t*t*v*(c.x-b.x),z:b.z+s*s*u*(a.z-b.z)+t*t*v*(c.z-b.z)});
+    }
+  }
+  path.push(points.at(-1));
+  const xs=[path[0].x], zs=[path[0].z];
+  let rest=0;
+  for (let i=1;i<path.length;i++) {
+    const a=path[i-1], b=path[i], length=Math.hypot(b.x-a.x,b.z-a.z);
+    let at=step-rest;
+    for (;at<=length;at+=step) { xs.push(a.x+(b.x-a.x)*at/length); zs.push(a.z+(b.z-a.z)*at/length); }
+    rest=length-at+step;
+  }
+  const length=step*(xs.length-1)+rest, end=path.at(-1);
+  if (rest>1e-6 || xs.length<2) { xs.push(end.x); zs.push(end.z); }
+  const point=s=>{
+    const t=Math.min(length,Math.max(0,s))/step, i=Math.min(xs.length-2,Math.floor(t));
+    const span=i===xs.length-2 && rest>1e-6 ? rest/step : 1, u=Math.min(1,(t-i)/span);
+    return {x:xs[i]+(xs[i+1]-xs[i])*u,z:zs[i]+(zs[i+1]-zs[i])*u};
+  };
+  return {length,point,at(s,side=0) {
+    const p=point(s), a=point(s-.9), b=point(s+.9), dx=b.x-a.x, dz=b.z-a.z, d=Math.hypot(dx,dz)||1;
+    // Two who meet pass on the right, and use the middle at both ends.
+    const shift=side*Math.min(1,s/9,(length-s)/9);
+    return {x:p.x-shift*dz/d,z:p.z+shift*dx/d,yaw:Math.atan2(dx,dz)};
+  }};
+}
+// From rest to rest over a distance: the seconds it takes and the metres after t seconds.
+const strideTime=(metres,speed,ramp)=>metres<speed*ramp ? 2*Math.sqrt(metres*ramp/speed) : metres/speed+ramp;
+function metresAfter(t,metres,speed,ramp) {
+  const end=strideTime(metres,speed,ramp);
+  if (t<=0) return 0;
+  if (t>=end) return metres;
+  const most=Math.min(ramp,end/2), rate=speed/ramp;
+  if (t<most) return .5*rate*t*t;
+  if (t>end-most) return metres-.5*rate*(end-t)**2;
+  return .5*rate*most*most+speed*(t-most);
+}
+
+// The stages of one round, in order. The long ones are walked or paddled, the others have a fixed length.
+const visitStages=['drive','alight','change','unload','walk','leash','wade','mount','out','sit','in','dismount','leave','load','undress','board','away','gone'];
+const fixedStages={alight:6,change:36,unload:4,leash:7,mount:2.4,dismount:2.4,load:4,undress:30,board:6,gone:18};
+// What can be seen when a beach opens: somebody at the edge of the water, somebody coming in, somebody at the car.
+const openings=[['leash',.2],['in',.72],['change',.12],['walk',.45],['leave',.35],['undress',.2],['drive',.45],['out',.5]];
+
+// Give some of the surfers a car, a way to the water and a turn. `level` is the ground above the water in
+// the frame of the scene, `bend` the curve of the coast that the water adds to every z.
+function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
+  const seats=route.bases.filter(b=>b.visitor), lanes=route.lanes;
+  route.crew=[];
+  // Nobody sits in the seat of somebody who can not get there.
+  const vacate=()=>{
+    for (const peak of [route,...route.others]) for (let j=peak.bases.length;j--;) if (peak.bases[j].extra && !peak.bases[j].trip) peak.bases.splice(j,1);
+    route.bases.forEach((b,i)=>b.i=i);
+  };
+  if (!access?.walk || !lanes.length || !seats.length) return vacate();
+  const place=([x,q])=>({x:x-lateral,z:-29-q+offset});
+  const gap=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z), wet=(lane,at)=>({x:lane.x,z:-laneDepth+at-bend(lane.x)});
+  const dry=(a,b)=>{
+    for (let s=3;s<gap(a,b);s+=3) if (!(level(a.x+(b.x-a.x)*s/gap(a,b),a.z+(b.z-a.z)*s/gap(a,b))>.2)) return false;
+    return true;
+  };
+  // Down the path to the sand, then along dry sand to where the way into the water starts. Who does not
+  // need the last bends of the path leaves it earlier.
+  function beachWalk(lane) {
+    const path=access.walk.map(place), length=way=>way.reduce((sum,p,i)=>i ? sum+gap(p,way[i-1]) : 0,0);
+    let best=null;
+    for (let n=path.length;n>Math.max(1,path.length-6);n--) {
+      if (!(level(path[n-1].x,path[n-1].z)>.5)) continue;
+      const way=along(path.slice(0,n),lane);
+      if (way && (!best || length(way)<length(best)-15)) best=way;
+    }
+    return best;
+  }
+  function along(way,lane) {
+    const from=way.at(-1), to=wet(lane,lane.landing), steps=Math.ceil(gap(from,to)/9);
+    let shift=0;
+    for (let i=1;i<steps;i++) {
+      const x=from.x+(to.x-from.x)*i/steps, z=from.z+(to.z-from.z)*i/steps;
+      let found=null;
+      for (let j=0;j<=60 && found===null;j++) for (const d of j ? [shift+2*j,shift-2*j] : [shift]) {
+        const h=level(x,z+d);
+        if (h>.45 && h<5.5 && Math.abs(level(x,z+d+2)-h)<1.1 && Math.abs(level(x+2,z+d)-h)<1.1) { found=d; break; }
+      }
+      if (found===null) return null;
+      // Along the edge of a bay the next dry place can be far, but never on the other side of the water.
+      const next={x,z:z+found};
+      if (!dry(way.at(-1),next)) return null;
+      shift=found;
+      way.push(next);
+    }
+    way.push(to);
+    return dry(way.at(-2),to) ? way : null;
+  }
+  const ways=[lanes[0],lanes.at(-1)].map(lane=>({lane,way:beachWalk(lane)})).filter(w=>w.way);
+  if (!ways.length) return vacate();
+  const road=access.drive.map(place);
+  for (const [n,base] of seats.entries()) {
+    if (n>=access.own) break;
+    const stall=place(access.stalls[n]), {x,z}=stall, last=road.at(-1);
+    // Nose in, the boot towards the lane he came by.
+    const given=access.stalls[n][2], ahead=(last.x-x)*Math.sin(given)+(last.z-z)*Math.cos(given)>0, yaw=given+(ahead ? Math.PI : 0), f={x:Math.sin(yaw),z:Math.cos(yaw)};
+    // The last point of the road can lie right behind the stall already.
+    const entry={x:x-8*f.x,z:z-8*f.z}, lane=road.length>1 && gap(entry,last)<3 ? road.slice(0,-1) : road, d=gap(entry,lane.at(-1))||1;
+    const dir={x:(entry.x-lane.at(-1).x)/d,z:(entry.z-lane.at(-1).z)/d}, back={x:entry.x+7*dir.x,z:entry.z+7*dir.z};
+    const arrive=track([...lane,entry,stall],5), reverse=track([stall,entry,back],5), depart=track([back,entry,...lane.slice().reverse()],4);
+    const door={x:x+1.45*f.z+.35*f.x,z:z-1.45*f.x+.35*f.z}, side={x:x+1.5*f.z-2.3*f.x,z:z-1.5*f.x-2.3*f.z}, gear={x:x-3.5*f.x+.2*f.z,z:z-3.5*f.z-.2*f.x};
+    const enter=ways[0], exit=ways.at(-1), start=Math.min(enter.way.length-1,1);
+    const walk=track([gear,...enter.way.slice(start)],3), wade=track([wet(enter.lane,enter.lane.landing),wet(enter.lane,enter.lane.distance)],1);
+    const leave=track([wet(exit.lane,exit.lane.distance),...exit.way.slice(start).reverse(),gear],3);
+    // Behind everybody else to the own seat, and the same way home.
+    const swim=(lane,seat)=>{
+      const far=Math.max(laneDepth-4,-seat.z+7);
+      return [{x:lane.x,z:-laneDepth+lane.distance},{x:lane.x,z:-far},...Math.abs(lane.x-seat.x)>6 ? [{x:seat.x+4*Math.sign(lane.x-seat.x),z:-far}] : [],{x:seat.x,z:seat.z}];
+    };
+    const out=track(swim(enter.lane,base),7), home=track(swim(exit.lane,base).reverse(),7);
+    const walking=1.32+.1*Math.sin(2.4*base.i), paddling=1.35+.12*Math.sin(5.1*base.i);
+    base.trip={n,base,stall:{...stall,yaw},arrive,reverse,depart,walk,wade,leave,out,home,gear,round:track([door,side,gear],1),walking,paddling,
+      spans:{...fixedStages,drive:strideTime(arrive.length,8.5,8),walk:strideTime(walk.length,walking,1.6),wade:strideTime(wade.length,.75,1),
+        out:strideTime(out.length,paddling,2),in:strideTime(home.length,paddling,2),leave:strideTime(leave.length,walking,1.6),
+        away:strideTime(reverse.length,2,1.2)+1.2+strideTime(depart.length,8.5,8)}};
+    route.crew.push(base);
+  }
+  vacate();
+  // Everybody needs the same time for a round, who has a short way stays in the water longer. They sit for a third of it.
+  const moving=trip=>Object.values(trip.spans).reduce((a,b)=>a+b,0);
+  const cycle=Math.ceil(1.5*Math.max(...route.crew.map(b=>moving(b.trip))));
+  for (const {trip} of route.crew) {
+    trip.spans.sit=cycle-moving(trip);
+    trip.cycle=cycle;
+    trip.starts={};
+    let at=0;
+    for (const name of visitStages) { trip.starts[name]=at; at+=trip.spans[name]; }
+    const [name,share]=openings[trip.n%openings.length];
+    trip.lead=trip.starts[name]+share*trip.spans[name];
+  }
+}
+const roundTime=(trip,clock)=>{ const t=clock+trip.lead; return t-trip.cycle*Math.floor(t/trip.cycle); };
+// Whether somebody sits in the line-up without a break between two times.
+function stays(base,from,to) {
+  if (!base.trip) return true;
+  const {starts,spans}=base.trip, t=roundTime(base.trip,from)-starts.sit;
+  return t>4 && t+to-from<spans.sit-4;
+}
+// Where somebody and the car are at this moment. x and z are metres in the scene on land and in the frame
+// of the water grid from the first stroke to the last. `dress` runs from the clothes to the closed suit,
+// `carry` from the roof of the car to under the arm.
+function tripAt(trip,clock) {
+  const t=roundTime(trip,clock), {spans,starts,base}=trip, seed=2.4*base.i;
+  const name=visitStages.findLast(k=>t>=starts[k]), u=t-starts[name], share=spans[name] ? u/spans[name] : 1;
+  const ease=(a,b)=>{ const v=Math.min(1,Math.max(0,(u-a)/(b-a))); return v*v*(3-2*v); };
+  const car={...trip.stall,kind:ownKind(trip.n),roll:0,gate:0,moving:false};
+  const person={stage:name,share,u,side:0,walked:0,stride:0,dress:0,carry:0,...trip.gear,yaw:trip.stall.yaw};
+  const foot=(way,metres,speed,side=1.1)=>{
+    const s=metresAfter(u,metres,speed,1.6), end=strideTime(metres,speed,1.6);
+    Object.assign(person,way.at(s,side),{walked:s,stride:Math.min(ease(0,1.4),1-ease(end-1.4,end))});
+  };
+  const swim=way=>Object.assign(person,way.at(metresAfter(u,way.length,trip.paddling,2)),{water:true,effort:Math.min(ease(0,2),1-ease(spans[name]-2,spans[name]))});
+  const between=(a,b,v)=>({x:a.x+(b.x-a.x)*v,z:a.z+(b.z-a.z)*v});
+  if (name==='gone') return {name,car:null,person:null};
+  if (name==='drive') {
+    const s=metresAfter(u,trip.arrive.length,8.5,8);
+    Object.assign(car,trip.arrive.at(s,1.3),{roll:s,moving:u<spans.drive-.2});
+    return {name,car,person:null};
+  }
+  if (name==='away') {
+    const back=strideTime(trip.reverse.length,2,1.2);
+    if (u<back+1.2) {
+      const s=metresAfter(u,trip.reverse.length,2,1.2);
+      Object.assign(car,trip.reverse.at(s),{roll:-s,moving:true,backwards:u<back});
+      car.yaw+=Math.PI;
+    } else {
+      const s=metresAfter(u-back-1.2,trip.depart.length,8.5,8);
+      Object.assign(car,trip.depart.at(s,1.3),{roll:s,moving:true});
+    }
+    return {name,car,person:null};
+  }
+  if (name==='alight' || name==='board') {
+    // Out of the driver's door and round to the boot, and back in the opposite order.
+    const v=name==='alight' ? u-1 : spans.board-1-u;
+    if (v<=0) return {name,car,person:null};
+    const smooth=(a,b)=>{ const w=Math.min(1,Math.max(0,(v-a)/(b-a))); return w*w*(3-2*w); };
+    const {x,z,yaw}=trip.stall, seat={x:x+.45*Math.cos(yaw)+.2*Math.sin(yaw),z:z-.45*Math.sin(yaw)+.2*Math.cos(yaw)};
+    const p=v<1 ? between(seat,trip.round.point(0),smooth(0,1)) : trip.round.point(trip.round.length*smooth(1,5));
+    Object.assign(person,p,{stoop:1-smooth(.1,1.1),stride:smooth(1,1.8)*(1-smooth(4.2,5)),walked:trip.round.length*smooth(1,5),
+      yaw:yaw+Math.PI*(name==='alight' ? .5+.5*smooth(1,1.8)+.25*smooth(3,3.4)+.75*smooth(4.2,5) : .25*smooth(3,3.4)*(1-smooth(4.2,5))+.5*(1-smooth(.3,1)))});
+    car.gate=name==='alight' ? smooth(4.2,5) : smooth(4,5);
+    return {name,car,person};
+  }
+  if (['change','undress','unload','load'].includes(name)) {
+    car.gate=1-(name==='unload' ? ease(2,3.6) : name==='load' ? 1-ease(.2,1.6) : 0);
+    const free=name==='change' ? share : name==='undress' ? 1-share : 1;
+    Object.assign(person,{dress:free,changing:name==='change' || name==='undress',carry:name==='unload' ? ease(.4,3.2) : name==='load' ? 1-ease(.6,3.4) : 0});
+    // Turn towards the way at the end, and to the boot at the beginning.
+    const way=name==='unload' ? trip.walk.at(.5).yaw : name==='load' ? trip.leave.at(trip.leave.length-.5).yaw : person.yaw;
+    person.yaw+=turnTo(person.yaw,way)*(name==='unload' ? ease(2.6,4) : 1-ease(0,1.2));
+    return {name,car,person};
+  }
+  Object.assign(person,{dress:1,carry:1});
+  if (name==='walk') foot(trip.walk,trip.walk.length,trip.walking);
+  else if (name==='leash') {
+    Object.assign(person,trip.walk.at(trip.walk.length),{kneel:ease(.5,1.6)*(1-ease(4.6,5.8))});
+    person.yaw+=turnTo(person.yaw,trip.wade.at(.5).yaw)*ease(5.2,7);
+  }
+  else if (name==='wade') { foot(trip.wade,trip.wade.length,.75,0); person.wading=true; }
+  else if (name==='leave') foot(trip.leave,trip.leave.length,trip.walking);
+  else if (name==='mount' || name==='dismount') {
+    const way=name==='mount' ? trip.out : trip.home;
+    Object.assign(person,way.at(name==='mount' ? 0 : way.length),{water:true,effort:0,stand:name==='mount' ? 1-ease(0,2.2) : ease(.1,2.4)});
+  }
+  else if (name==='out') swim(trip.out);
+  else if (name==='in') swim(trip.home);
+  else Object.assign(person,{x:base.x,z:base.z,water:true,sit:1});
+  // Take the place of the one who waits, and leave it, without a jump. `free` says how far the paddler can
+  // dive on his own: not while he still climbs onto the board or settles down among the others.
+  if (name==='out') Object.assign(person,{sit:ease(spans.out-3,spans.out),free:ease(0,1.5)*(1-ease(spans.out-5.5,spans.out-3))});
+  if (name==='in') Object.assign(person,{sit:1-ease(0,3),free:ease(3,5.5)});
+  person.side=Math.sin(seed);
+  return {name,car,person};
+}
+const turnTo=(from,to)=>{ const d=(to-from)%(2*Math.PI); return d>Math.PI ? d-2*Math.PI : d<-Math.PI ? d+2*Math.PI : d; };
+
+// ---------- cars ----------
+// Length, width, height of the rack, distance of the axles from the middle, all in metres.
+const carKinds=[{length:4.1,width:1.76,rack:1.57,axle:1.28},{length:4.9,width:1.90,rack:2.05,axle:1.52},{length:4.55,width:1.82,rack:1.73,axle:1.36}];
+const ownKind=n=>[1,0,2,0,1,2,0,2][n%8];
+// How a car stands on the ground: height of the middle, and up or down the slope along and across.
+function carStands({x,z,yaw,kind},level) {
+  const s=Math.sin(yaw), c=Math.cos(yaw), a=carKinds[kind].axle, b=.75;
+  const front=level(x+a*s,z+a*c), rear=level(x-a*s,z-a*c), left=level(x+b*c,z-b*s), right=level(x-b*c,z+b*s);
+  return {y:.25*(front+rear+left+right),pitch:Math.atan2(front-rear,2*a),lean:Math.atan2(left-right,2*b)};
+}
+// The outline of a car from the nose to the tail: place, sill, belt, roof, width and how far the glass leans in.
+const carShells=[
+  [[2.05,.32,.56,.58,.80,.95],[1.99,.24,.66,.69,.90,.95],[1.72,.20,.76,.80,.97,.93],[1.22,.19,.86,.91,1,.90],[.84,.19,.91,.97,1,.88],[.10,.19,.93,1.40,1,.77],[-.30,.19,.95,1.48,1,.75],
+   [-1.05,.19,.98,1.46,1,.75],[-1.62,.20,1.00,1.36,.985,.74],[-1.93,.23,.99,1.03,.96,.86],[-2.02,.30,.80,.86,.93,.92],[-2.05,.38,.62,.66,.88,.93]],
+  [[2.45,.34,.62,.66,.84,.95],[2.39,.25,.80,.85,.92,.95],[2.12,.21,.98,1.03,.98,.92],[1.72,.21,1.06,1.12,1,.90],[1.02,.21,1.10,1.80,1,.83],[.66,.21,1.10,1.95,1,.82],
+   [-2.05,.21,1.10,1.95,1,.82],[-2.34,.23,1.09,1.88,.985,.82],[-2.43,.30,1.04,1.60,.965,.86],[-2.45,.40,.80,1.10,.94,.95]],
+  [[2.275,.34,.60,.63,.80,.95],[2.21,.26,.74,.78,.90,.95],[1.95,.22,.87,.92,.97,.93],[1.36,.21,.95,1.01,1,.90],[.92,.21,.99,1.06,1,.88],[.22,.21,1.01,1.54,1,.78],[-.15,.21,1.02,1.64,1,.76],
+   [-1.55,.21,1.05,1.61,1,.76],[-1.98,.23,1.06,1.42,.985,.76],[-2.20,.27,1.02,1.08,.96,.88],[-2.26,.34,.82,.90,.93,.92],[-2.275,.42,.66,.70,.89,.93]]];
+function carShape(T,kind) {
+  const {width,axle}=carKinds[kind], xyz=[], zone=[], tall=[], faces=[], half=width/2;
+  const put=(x,y,z,v,h)=>{ xyz.push(x,y,z); zone.push(v); tall.push(h); return zone.length-1; };
+  const rings=carShells[kind].map(([z,sill,belt,top,wide,lean])=>{
+    const w=half*wide, t=w*lean, side=[[0,sill,-1],[.84*w,sill,-1],[w-.01,sill+.09,-.8],[w,.5*(sill+belt),-.4],[.985*w,belt,0],[t+.03,top-.09,.86],[t-.07,top-.015,.97],[.5*t,top+.012,1],[0,top+.02,1]];
+    return [...side,...side.slice(1,-1).reverse().map(([x,y,v])=>[-x,y,v])].map(([x,y,v])=>put(x,y,z,v,top-belt));
+  });
+  const n=rings[0].length;
+  rings.forEach((ring,i)=>{ if (i) for (let j=0;j<n;j++) {
+    const k=(j+1)%n, a=rings[i-1];
+    faces.push(a[j],ring[j],a[k],a[k],ring[j],ring[k]);
+  } });
+  for (const [ring,way] of [[rings[0],1],[rings.at(-1),-1]]) for (let j=1;j<n-1;j++) faces.push(ring[0],...way>0 ? [ring[j],ring[j+1]] : [ring[j+1],ring[j]]);
+  // Wheels stand a finger proud of the arches that the shader draws.
+  for (const z of [axle,-axle]) for (const side of [-1,1]) {
+    const from=zone.length, m=14, out=side*(half+.012), inside=side*(half-.2);
+    put(out-.02*side,.31,z,5,z);
+    for (const [x,r] of [[out-.02*side,.20],[out,.285],[out-.03*side,.31],[inside,.31]]) for (let j=0;j<m;j++) put(x,.31+r*Math.cos(2*Math.PI*j/m),z+r*Math.sin(2*Math.PI*j/m),5,z);
+    for (let j=0;j<m;j++) {
+      const k=(j+1)%m, tri=(a,b,c)=>side>0 ? faces.push(from+a,from+b,from+c) : faces.push(from+a,from+c,from+b);
+      tri(0,1+j,1+k);
+      for (let r=0;r<3;r++) { const a=1+r*m; tri(a+j,a+m+j,a+k); tri(a+k,a+m+j,a+m+k); }
+    }
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+  g.setAttribute('zone',new T.Float32BufferAttribute(zone,1));
+  g.setAttribute('tall',new T.Float32BufferAttribute(tall,1));
+  g.setIndex(faces);
+  g.computeVertexNormals();
+  return g;
+}
+const paints=[[.86,.87,.87],[.86,.87,.87],[.58,.60,.62],[.33,.35,.37],[.12,.125,.135],[.10,.19,.36],[.55,.075,.06],[.70,.66,.56],[.17,.27,.24],[.36,.55,.62]];
+
+// Bare geometry with a colour for every vertex, put together from simple parts.
+function propShape(T,parts) {
+  const xyz=[], normals=[], rgb=[], glow=[];
+  for (const [shape,colour,lit=0] of parts) {
+    const g=shape.index ? shape.toNonIndexed() : shape, p=g.attributes.position;
+    if (!g.attributes.normal) g.computeVertexNormals();
+    for (let i=0;i<p.count;i++) {
+      xyz.push(p.getX(i),p.getY(i),p.getZ(i));
+      normals.push(g.attributes.normal.getX(i),g.attributes.normal.getY(i),g.attributes.normal.getZ(i));
+      const shade=typeof colour==='function' ? colour(p.getX(i),p.getY(i),p.getZ(i)) : colour;
+      rgb.push(...shade);
+      glow.push(lit);
+    }
+  }
+  const all=new T.BufferGeometry();
+  all.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+  all.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+  all.setAttribute('pigment',new T.Float32BufferAttribute(rgb,3));
+  all.setAttribute('glow',new T.Float32BufferAttribute(glow,1));
+  return all;
+}
+const lumpy=(g,amount,scale)=>{
+  // The crown of a tree: a ball that bulges where its leaves are thick.
+  const p=g.attributes.position;
+  for (let i=0;i<p.count;i++) {
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i), f=1+amount*(Math.sin(scale*x+1.3*y)+Math.sin(scale*1.31*y-z*2.1)+Math.sin(scale*.83*z+2.7*x))/3;
+    p.setXYZ(i,f*x,f*y,f*z);
+  }
+  g.computeVertexNormals();
+  return g;
+};
+function pineShape(T) {
+  const leaf=(x,y)=>{ const v=Math.min(1,Math.max(0,(y-3.4)/2.4)); return [.11+.13*v,.17+.15*v,.07+.06*v]; };
+  const crown=[[0,4.7,0,1.9,.85],[1.25,4.4,.3,1.25,.7],[-1.1,4.5,.7,1.3,.72],[-.2,4.35,-1.25,1.35,.7],[.6,5.15,-.4,1.2,.62]];
+  return propShape(T,[[new T.CylinderGeometry(.10,.17,4.3,6,3).translate(0,2,0),[.30,.23,.18]],
+    ...crown.map(([x,y,z,r,h],i)=>[lumpy(new T.IcosahedronGeometry(1,2),.24,5+i).scale(r,h,r).translate(x,y,z),leaf])]);
+}
+function palmShape(T) {
+  const parts=[[new T.CylinderGeometry(.13,.19,6.4,7,5).translate(0,3,0),(x,y)=>{ const ring=.85+.15*Math.sin(9*y); return [.34*ring,.28*ring,.22*ring]; }]];
+  for (let i=0;i<15;i++) {
+    // A frond is a folded blade that hangs down towards its tip.
+    const a=2.39996*i, lift=.75-.085*i, xyz=[], n=6;
+    const at=u=>[2.7*u*Math.cos(.6*lift*(1-u)),6.2+2.2*u*lift-2.1*u*u,0];
+    for (let j=0;j<n;j++) {
+      const [x0,y0]=at(j/n), [x1,y1]=at((j+1)/n), w0=.34*Math.sin(Math.PI*Math.min(1,.12+.88*j/n)), w1=.34*Math.sin(Math.PI*Math.min(1,.12+.88*(j+1)/n));
+      for (const s of [-1,1]) {
+        const v=[[x0,y0,0],[x1,y1,0],[x0,y0-.5*w0,s*w0],[x1,y1,0],[x1,y1-.5*w1,s*w1],[x0,y0-.5*w0,s*w0]];
+        for (const p of s>0 ? v : v.reverse()) xyz.push(...p);
+      }
+    }
+    const blade=new T.BufferGeometry();
+    blade.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+    blade.rotateY(a);
+    parts.push([blade,i>10 ? [.34,.29,.16] : [.17+.01*(i%4),.26+.012*(i%3),.10]]);
+  }
+  return propShape(T,parts);
+}
+const lampShape=T=>propShape(T,[[new T.CylinderGeometry(.045,.08,6.6,6).translate(0,3.3,0),[.46,.48,.49]],
+  [new T.CylinderGeometry(.03,.04,1.3,5).rotateZ(Math.PI/2).translate(.6,6.6,0),[.46,.48,.49]],
+  [new T.BoxGeometry(.52,.09,.2).translate(1.2,6.58,0),[.36,.38,.40]],[new T.BoxGeometry(.44,.03,.15).translate(1.2,6.52,0),[.85,.85,.80],1]]);
+
+const hashed=n=>{ const x=Math.sin(127.1*n+11.7)*43758.5453; return x-Math.floor(x); };
+const mostParked=64, mostMoving=16;
+
+// Cars, lamps, trees and the shadows under all of them and under everybody on land. One set of meshes for
+// all beaches: `settle` puts the standing things of a beach in place, `move` drives the rest by the clock.
+function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
+  const uniforms={sunDir,directSun,groundDepth,groundVP,sceneTint}, dusk='float dusk=1.-smoothstep(.03,.13,sunDir.y);';
+  const mostCars=mostParked+mostMoving+maxCrew;
+  const body=shell=>new T.ShaderMaterial({extensions:{derivatives:true},uniforms:{...uniforms,shell:{value:shell}},
+    vertexShader:`
+      attribute float zone,tall;
+      attribute vec4 state;
+      varying vec3 point,at,normalAt,axis,tint;
+      varying float part,glass;
+      varying vec4 mode;
+      void main(){
+        vec3 p=position, n=normal;
+        if (zone>4.) {
+          float a=state.x/.31, c=cos(a), s=sin(a);
+          vec2 q=p.yz-vec2(.31,tall);
+          p.yz=vec2(.31,tall)+vec2(c*q.x-s*q.y,s*q.x+c*q.y);
+          n.yz=vec2(c*n.y-s*n.z,s*n.y+c*n.z);
+        }
+        at=position;normalAt=normal;part=zone;glass=tall;mode=state;tint=instanceColor;
+        axis=mat3(instanceMatrix)*n;
+        point=(modelMatrix*instanceMatrix*vec4(p,1.)).xyz;
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,
+    fragmentShader:atmosphere+landLight+`
+      uniform vec3 sunDir;
+      uniform float directSun;
+      uniform vec4 shell;                 // half length, half width, axle, screen base
+      varying vec3 point,at,normalAt,axis,tint;
+      varying float part,glass;
+      varying vec4 mode;
+      float line(float x,float w){ return 1.-smoothstep(w,w+max(.004,fwidth(x)),abs(x)); }
+      void main(){
+        ${dusk}
+        vec3 n=normalize(axis), m=normalize(normalAt), eye=normalize(cameraPosition-point), paint=tint, shine=vec3(0.);
+        float gloss=.55, far=length(cameraPosition-point), fine=1.-smoothstep(60.,140.,far);
+        if (part>4.) {
+          float r=length(vec2(at.y-.31,at.z-glass));
+          float spoke=.5+.5*cos(5.*atan(at.y-.31,at.z-glass+1.e-4));
+          paint=r<.205 ? mix(vec3(.62),vec3(.10),smoothstep(.35,.75,spoke)*step(.05,r)*step(r,.185)) : vec3(.035);
+          gloss=r<.205 ? .4 : .05;
+        } else {
+          float side=smoothstep(.55,.80,abs(m.x)), nose=shell.x-at.z, tail=shell.x+at.z, wide=abs(at.x)/shell.y;
+          paint=mix(paint,vec3(.055,.06,.065),1.-smoothstep(.29,.31,at.y));
+          float wheel=length(vec2(abs(at.z)-shell.z,at.y-.31));
+          paint=mix(paint,vec3(.018),side*(1.-smoothstep(.365,.38,wheel)));
+          // Doors, their handles, the bonnet and the boot are only lines.
+          float low=side*(1.-step(.02,part))*step(.32,at.y);
+          float seams=low*max(max(line(at.z-shell.w,.004),line(at.z-shell.w+1.08,.004)),line(at.z-shell.w+2.05,.004)*step(-shell.z+.2,at.z));
+          seams=max(seams,side*line(part+.02,.012)*step(.2,glass)*.7);
+          paint*=1.-.72*fine*seams;
+          float grip=low*fine*step(abs(at.y-.84-.2*step(.93,shell.y)),.018)*step(abs(abs(at.z-shell.w+1.44)-.48),.09);
+          paint=mix(paint,paint*.45,grip);
+          // Glass all round with the pillars between, darker than the street.
+          float pillars=max(line(at.z-shell.w+1.08,.045),max(line(at.z-shell.w+2.08,.05),step(at.z,-shell.x+.42)));
+          float pane=side*step(.2,glass)*smoothstep(.06,.10,part)*(1.-smoothstep(.84,.88,part))*(1.-pillars);
+          float screen=smoothstep(.24,.30,abs(m.z))*(1.-side)*step(shell.w>.8 ? .98 : .94,at.y)*step(.1,m.y+.4)*(1.-smoothstep(.80,.84,wide))*step(.35,part);
+          float window=max(pane,screen*step(.045,glass+.03*step(.9,part)));
+          paint=mix(paint,vec3(.045,.06,.07),window);
+          gloss=mix(gloss,1.,window);
+          // Lamps in the corners, plates, a dark grille.
+          float front=step(.35,m.z), rear=step(m.z,-.35);
+          float head=step(nose,.42)*step(.60,wide)*smoothstep(.56,.58,at.y)*(1.-smoothstep(.72,.74,at.y))*step(.12,m.z+.3*side);
+          float stop=step(tail,.34)*step(.70,wide)*smoothstep(.72,.74,at.y)*(1.-smoothstep(1.0,1.02,at.y))*step(.1,-m.z+.35*side);
+          paint=mix(paint,vec3(.80,.83,.85),head);
+          paint=mix(paint,vec3(.42,.02,.02),stop);
+          shine+=head*vec3(1.3,1.2,1.)*mode.y*(.25+1.6*dusk)+stop*vec3(1.1,.05,.03)*(mode.y*.7*dusk+1.1*step(.5,mode.z));
+          paint=mix(paint,vec3(.05),front*step(nose,.3)*(1.-step(.55,wide))*step(.36,at.y)*step(at.y,.56));
+          paint=mix(paint,vec3(.82),(front+rear)*step(abs(at.x),.26)*step(abs(at.y-(m.z>0. ? .42 : .52)),.055)*fine);
+          gloss=mix(gloss,.1,step(at.y,.3));
+          // The open boot shows its dark inside.
+          float boot=rear*step(.60,at.y)*step(wide,.86)*step(tail,.75)*step(.5,mode.w);
+          paint=mix(paint,vec3(.03,.032,.035),boot);
+          gloss*=1.-boot;
+        }
+        float sun=visibilityAt(point,vec3(0.,1.,0.),sunDir)*directSun, up=.5+.5*n.y;
+        vec3 c=paint*((mix(vec3(.30,.29,.27),vec3(.62,.68,.76),up))*sceneTint[6]+sceneTint[5]*vec3(.76,.67,.54)*sun*max(0.,dot(n,sunDir)));
+        vec3 bounce=reflect(-eye,n);
+        float rim=mix(.06,.15,step(.95,gloss))+.85*pow(1.-clamp(dot(n,eye),0.,1.),5.);
+        c+=gloss*mix(.35,1.,step(.95,gloss))*rim*mix(vec3(.22,.21,.19),horizonLight(bounce)*sceneTint[6]*1.1,smoothstep(-.12,.10,bounce.y));
+        c+=gloss*sceneTint[5]*sun*pow(max(0.,dot(bounce,sunDir)),220.)*2.2;
+        c*=mix(.45,1.,smoothstep(.05,.5,at.y));
+        gl_FragColor=vec4(air(c,point,1.)+shine,1.);
+      }`});
+  const shells=carKinds.map(({length,width,axle},kind)=>{
+    const g=carShape(T,kind), mesh=new T.InstancedMesh(g,body(new T.Vector4(length/2,width/2,axle,[.72,1.02,.80][kind])),mostCars);
+    g.setAttribute('state',new T.InstancedBufferAttribute(new Float32Array(4*mostCars),4));
+    return mesh;
+  });
+  const prop=new T.ShaderMaterial({side:T.DoubleSide,uniforms,
+    vertexShader:`
+      attribute vec3 pigment;
+      attribute float glow;
+      varying vec3 point,axis,tint;
+      varying float lamp;
+      void main(){
+        mat3 m=mat3(instanceMatrix);
+        axis=m*normal;tint=pigment*instanceColor;lamp=glow;
+        point=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,
+    fragmentShader:atmosphere+landLight+`
+      uniform vec3 sunDir;
+      uniform float directSun;
+      varying vec3 point,axis,tint;
+      varying float lamp;
+      void main(){
+        ${dusk}
+        vec3 n=normalize(axis)*(gl_FrontFacing ? 1. : -1.);
+        float sun=visibilityAt(point,vec3(0.,1.,0.),sunDir)*directSun*(.25+.75*max(0.,dot(n,sunDir)));
+        vec3 c=tint*(mix(vec3(.36,.37,.38),vec3(.62,.67,.74),.5+.5*n.y)*sceneTint[6]+sceneTint[5]*vec3(.76,.66,.52)*sun);
+        gl_FragColor=vec4(air(c,point,1.)+lamp*dusk*vec3(1.2,.85,.5),1.);
+      }`});
+  const pines=new T.InstancedMesh(pineShape(T),prop,140), palms=new T.InstancedMesh(palmShape(T),prop,90), lamps=new T.InstancedMesh(lampShape(T),prop,80);
+  // The tailgate swings up over whoever changes behind the car.
+  const gates=new T.InstancedMesh(propShape(T,[[new T.BoxGeometry(1.3,.05,.98).translate(0,0,-.49),[1,1,1]],[new T.BoxGeometry(1.05,.054,.40).translate(0,.001,-.32),[.07,.09,.10]]]),prop,maxCrew);
+  // Shadows lie on the ground as a patch each. The shape of a box swept along the sun, and the dark right under it.
+  // Every patch follows the ground with five by five heights above its middle, which is always 0 and left out.
+  const patch=new T.PlaneGeometry(2,2,4,4).rotateX(-Math.PI/2), mostShades=mostCars+2*maxCrew+310, corners=patch.attributes.position;
+  const rises=[0,1,2,3,4,5].map(i=>`rise${i}`), folds=[];
+  for (let i=0;i<corners.count;i++) if (corners.getX(i) || corners.getZ(i)) folds.push([corners.getX(i),corners.getZ(i)]);
+  let next=0;
+  patch.setAttribute('corner',new T.Float32BufferAttribute(Array.from({length:corners.count},(_,i)=>corners.getX(i) || corners.getZ(i) ? next++ : -1),1));
+  for (const name of ['box',...rises]) patch.setAttribute(name,new T.InstancedBufferAttribute(new Float32Array(4*mostShades),4));
+  const shades=new T.InstancedMesh(patch,new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6,
+    vertexShader:`
+      attribute vec4 box,${rises};
+      attribute float corner;
+      float riseOf(vec4 four,float first){ return dot(four,vec4(equal(vec4(corner),first+vec4(0.,1.,2.,3.)))); }
+      varying vec3 point;
+      varying vec2 at,sunward;
+      varying vec4 size;
+      uniform vec3 sunDir;
+      void main(){
+        mat3 m=mat3(instanceMatrix);
+        at=position.xz*vec2(length(m[0]),length(m[2]));
+        sunward=vec2(dot(normalize(m[0]),vec3(sunDir.x,0.,sunDir.z)),dot(normalize(m[2]),vec3(sunDir.x,0.,sunDir.z)))/max(.16,sunDir.y);
+        size=box;
+        point=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
+        point.y+=${rises.map((name,i)=>`riseOf(${name},${4*i}.)`).join('+')};
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,
+    fragmentShader:atmosphere+landLight+`
+      uniform vec3 sunDir;
+      uniform float directSun;
+      varying vec3 point;
+      varying vec2 at,sunward;
+      varying vec4 size;                 // half width, half length, bottom and top
+      float outside(vec2 q){ vec2 d=abs(q)-size.xy; return length(max(d,0.))+min(max(d.x,d.y),0.); }
+      void main(){
+        float under=1.-smoothstep(-.12,.38,outside(at)), dark=0.;
+        for (int i=0;i<7;i++) {
+          float h=mix(size.z,size.w,float(i)/6.), blur=.04+.05*h;
+          dark=max(dark,1.-smoothstep(-blur,blur,outside(at+h*sunward)));
+        }
+        // Dark cloth and lacquer let nothing through, the crown of a tree a little.
+        float sun=directSun*visibilityAt(point,vec3(0.,1.,0.),sunDir);
+        float veil=1.-(1.-.52*under*(1.-step(1.,size.z)))*(1.-.60*dark*sun);
+        float haze=exp(-length(cameraPosition-point)/2600.);
+        gl_FragColor=vec4(vec3(.05,.06,.075)*sceneTint[0],veil*haze);
+      }`}),mostShades);
+  shades.renderOrder=1;
+  const all=[...shells,pines,palms,lamps,gates,shades];
+  for (const mesh of all) {
+    if (mesh!==shades) mesh.setColorAt(0,new T.Color(1,1,1));
+    mesh.frustumCulled=false;
+    mesh.count=0;
+    group.add(mesh);
+  }
+  const bone=new T.Object3D(), tint=new T.Color();
+  let parked=[], roads=[], trees=[], level=()=>0;
+  // What stands still keeps the shape of the ground around it in `kept` until the sun moves on.
+  function shade(x,z,yaw,[wide,long,bottom,top],kept={}) {
+    if (shades.count>=mostShades) return;
+    const y=level(x,z), s=Math.sin(yaw), c=Math.cos(yaw), reach=top/Math.max(.16,sunDir.value.y)*Math.hypot(sunDir.value.x,sunDir.value.z), span=Math.min(14,reach)+.6;
+    if (!Number.isFinite(y)) return;
+    if (kept.span!==span) {
+      kept.span=span;
+      kept.rises=folds.map(([a,b])=>{
+        const p=a*(wide+span), q=b*(long+span), rise=level(x+c*p+s*q,z-s*p+c*q)-y;
+        return Number.isFinite(rise) ? rise : 0;
+      });
+    }
+    rises.forEach((name,i)=>patch.attributes[name].array.set(kept.rises.slice(4*i,4*i+4),4*shades.count));
+    bone.rotation.set(0,yaw,0);
+    bone.position.set(x,y+.06,z);
+    bone.scale.set(wide+span,1,long+span);
+    bone.updateMatrix();
+    shades.setMatrixAt(shades.count,bone.matrix);
+    patch.attributes.box.setXYZW(shades.count++,wide,long,bottom,top);
+  }
+  function car({x,z,yaw,kind,roll=0,lights=0,brake=0,gate=0,paint,kept}) {
+    const mesh=shells[kind];
+    if (mesh.count>=mostCars) return;
+    const {y,pitch,lean}=carStands({x,z,yaw,kind},level), {length,width}=carKinds[kind];
+    if (!Number.isFinite(y+pitch+lean) || Math.abs(pitch)>.5) return;
+    bone.position.set(x,y,z);
+    bone.rotation.set(-pitch,yaw,lean,'YXZ');
+    bone.scale.setScalar(1);
+    bone.updateMatrix();
+    mesh.setMatrixAt(mesh.count,bone.matrix);
+    mesh.setColorAt(mesh.count,tint.setRGB(...paint));
+    mesh.geometry.attributes.state.setXYZW(mesh.count++,roll,lights,brake,gate);
+    if (gate>.02 && gates.count<maxCrew) {
+      const roof=[1.40,1.86,1.48][kind], s=Math.sin(yaw), c=Math.cos(yaw), back=length/2-[.36,.12,.28][kind];
+      bone.position.set(x-back*s,y+roof-back*Math.sin(pitch),z-back*c);
+      bone.rotation.set(-pitch+(.18*gate-1.35*(1-gate)),yaw,lean,'YXZ');
+      bone.updateMatrix();
+      gates.setMatrixAt(gates.count,bone.matrix);
+      gates.setColorAt(gates.count++,tint);
+    }
+    shade(x,z,yaw,[width/2-.03,length/2-.06,.22,kind===1 ? 1.85 : 1.35],kept);
+  }
+  const flush=mesh=>{
+    mesh.visible=mesh.count>0;
+    if (!mesh.visible) return;
+    mesh.instanceMatrix.needsUpdate=true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate=true;
+    for (const name of ['state','box',...rises]) if (mesh.geometry.attributes[name]) mesh.geometry.attributes[name].needsUpdate=true;
+  };
+  function settle(access,{offset,lateral,level:height,crowd,paved}) {
+    level=height;
+    parked=[];roads=[];trees=[];
+    for (const mesh of all) { mesh.count=0; mesh.visible=false; }
+    if (!access) return;
+    const place=([x,q])=>({x:x-lateral,z:-29-q+offset});
+    // The more people in the water, the fuller the car park behind it.
+    const full=Math.min(.86,.26+.016*(crowd ?? 0));
+    for (const [n,stall] of access.stalls.entries()) {
+      if (parked.length>=mostParked) break;
+      if (n<access.own || hashed(n)>(n<60 ? full : .5*full+.1)) continue;
+      const pick=hashed(n+.5), kind=pick<.44 ? 0 : pick<.68 ? 1 : 2;
+      const spot={...place(stall),yaw:stall[2]+(hashed(n+.2)<.3 ? Math.PI : 0)+.05*(hashed(n+.7)-.5),kind,paint:paints[Math.floor(hashed(n+.9)*paints.length)]};
+      const {pitch,lean}=carStands(spot,level);
+      // Nobody parks on a slope, on the road or in the door of the next car.
+      if (Math.max(Math.abs(pitch),Math.abs(lean))>.2 || paved(spot.x,spot.z) || paved(spot.x+1.8*Math.sin(spot.yaw),spot.z+1.8*Math.cos(spot.yaw))) continue;
+      const reach=[...parked,...access.stalls.slice(0,access.own).map(place)].some(p=>Math.hypot(p.x-spot.x,p.z-spot.z)<2.45);
+      if (!reach) parked.push({...spot,kept:{}});
+    }
+    roads=access.through.map((way,n)=>({way:track(way.map(place),9),n})).filter(r=>r.way.length>200);
+    const stand=(mesh,p,yaw,scale,shadeOf)=>{
+      if (mesh.count>=mesh.instanceMatrix.count) return;
+      const {x,z}=p, y=level(x,z);
+      if (!(y>1.5)) return;
+      bone.position.set(x,y-.12,z);
+      bone.rotation.set(0,yaw,0);
+      bone.scale.setScalar(scale);
+      bone.updateMatrix();
+      mesh.setMatrixAt(mesh.count,bone.matrix);
+      mesh.setColorAt(mesh.count++,tint.setRGB(...[0,1,2].map(i=>.88+.2*hashed(x+i))));
+      trees.push({x,z,yaw,box:shadeOf.map(v=>v*scale),kept:{}});
+    };
+    for (const [n,p] of access.trees.entries()) {
+      const palm=hashed(n+.31)<.34, scale=.75+.5*hashed(n+.6);
+      stand(palm ? palms : pines,place(p),6.283*hashed(n),scale,palm ? [1.1,1.1,5,6.4] : [1.35,1.35,3.8,5.2]);
+    }
+    for (const [n,p] of access.lamps.entries()) {
+      // The arm reaches over the road next to it.
+      const at=place(p);
+      let yaw=6.283*hashed(n+.4), best=14;
+      for (const {way} of roads) for (let s=0;s<way.length;s+=6) {
+        const q=way.point(s), d=Math.hypot(q.x-at.x,q.z-at.z);
+        if (d<best) { best=d; yaw=Math.atan2(-(q.z-at.z),q.x-at.x); }
+      }
+      stand(lamps,at,yaw,1,[.05,.05,.2,6.4]);
+    }
+    for (const mesh of [pines,palms,lamps]) flush(mesh);
+  }
+  function move(route,clock,eye,ahead) {
+    // Nothing of this is seen from high above or far behind the camera.
+    const seen=({x,z},reach=520)=>{
+      const dx=x-eye.x, dz=z-eye.z, d=Math.hypot(dx,dz);
+      return d<reach && (d<25 || dx*ahead.x+dz*ahead.z>-.1*d);
+    };
+    for (const mesh of [...shells,gates,shades]) mesh.count=0;
+    if (eye.y-Math.max(0,level(eye.x,eye.z)||0)<650) {
+      for (const p of parked) if (seen(p)) car(p);
+      for (const {way,n} of roads) for (let j=0;j<8 && shells.reduce((a,m)=>a+m.count,0)<mostParked+mostMoving;j++) {
+        // Every road has its cars both ways, with long gaps, forever.
+        const id=8*n+j, speed=9.5+2.5*hashed(id+.1), loop=way.length+1300, t=clock*speed+loop*(j/8+.09*hashed(id+.3)), round=Math.floor(t/loop), s=t-loop*round;
+        if (s>=way.length || hashed(id+17*round+.8)<.35) continue;
+        const p=way.at(j%2 ? way.length-s : s,j%2 ? -1.55 : 1.55), pick=hashed(id+5*round), kind=pick<.5 ? 0 : pick<.7 ? 1 : 2;
+        if (j%2) p.yaw+=Math.PI;
+        if (seen(p,700)) car({...p,kind,roll:s,lights:1,paint:paints[Math.floor(hashed(id+3*round+.2)*paints.length)]});
+      }
+      for (const {trip,i} of route.crew ?? []) {
+        const {car:own,person}=tripAt(trip,clock);
+        if (own && seen(own,700)) car({...own,lights:own.moving ? 1 : 0,brake:own.backwards ? 1 : 0,paint:paints[(3*trip.n+1)%paints.length]});
+        if (person && !person.water && seen(person,160)) {
+          shade(person.x,person.z,person.yaw,[.17,.11,.05,1.62*(1-.3*(person.kneel??0))]);
+          if (person.carry===1) shade(person.x+.3*Math.cos(person.yaw),person.z-.3*Math.sin(person.yaw),person.yaw,[.05,.95,.75,1.25]);
+        }
+      }
+      for (const tree of trees) if (seen(tree,380)) shade(tree.x,tree.z,tree.yaw,tree.box,tree.kept);
+    }
+    for (const mesh of [...shells,gates,shades]) flush(mesh);
+  }
+  return {settle,move};
+}
+
+// The paved roads as strips on the drawn ground, with a kerb in the towns and lines on the wider ones.
+function* pavedRoads(T,ways,height,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,foamTile},town) {
+  const xyz=[], road=[], faces=[], met=new Map(), key=p=>Math.round(p.x*2)+','+Math.round(p.z*2);
+  for (const {points} of ways) for (const p of points) met.set(key(p),(met.get(key(p)) ?? 0)+1);
+  // A road is level across and lies on the highest ground under it, on a bank where the slope falls away.
+  // All roads that meet share the height of the crossing.
+  const edge=town ? 1.2 : .5, around=[-1,-.5,0,.5,1], ease=v=>v*v*(3-2*v);
+  const summit=p=>Math.max(...around.flatMap(a=>around.map(b=>height(p.x+4*a,p.z+4*b))));
+  let count=0;
+  for (const {points:mapped,width} of ways) {
+    if (count++%5===0) yield;
+    // A ring runs on a little over its own beginning.
+    const ring=mapped.length>3 && key(mapped[0])===key(mapped.at(-1)), points=ring ? [...mapped,mapped[1]] : mapped;
+    const way=track(points,4), half=width/2, crossings=points.filter(p=>met.get(key(p))>1).map(p=>({...p,y:summit(p)}));
+    const steps=Math.max(1,Math.round(way.length/2.5)), rows=[];
+    for (let i=0;i<=steps;i++) {
+      const s=way.length*i/steps, at=way.at(s), c=Math.cos(at.yaw), t=Math.sin(at.yaw);
+      rows.push({...at,s,c,t,top:Math.max(...around.map(u=>height(at.x+u*half*c,at.z-u*half*t)))});
+    }
+    let last=-1;
+    for (const [i,{x,z,s,c,t,top}] of rows.entries()) {
+      const near=rows.slice(Math.max(0,i-3),i+4), smooth=near.reduce((sum,r)=>sum+r.top,0)/near.length;
+      let y=Math.max(smooth,top,rows[i-1]?.top ?? top,rows[i+1]?.top ?? top), free=99;
+      for (const p of crossings) {
+        const d=Math.hypot(p.x-x,p.z-z);
+        free=Math.min(free,d);
+        if (d<14 && Number.isFinite(p.y)) y=Math.max(top,p.y+(y-p.y)*ease(d/14));
+      }
+      if (!(top>1.6) || Math.abs(x)>775 || Math.abs(z+29)>775) { last=-1; continue; }
+      const from=xyz.length/3, foot=side=>{
+        const u=side*(half+edge), drop=Math.min(6,Math.max(0,y-height(x+u*c,z-u*t))), out=u+side*(.25+.8*drop);
+        return [out,Math.max(y-9,height(x+out*c,z-out*t))-.25];
+      };
+      const [left,right]=[foot(-1),foot(1)];
+      for (const [u,h] of [left,[-half-edge,y+.05],[-half,y+.05],[0,y+.07],[half,y+.05],[half+edge,y+.05],right]) { xyz.push(x+u*c,h,z-u*t); road.push(u,s,half,free); }
+      if (last>=0) for (let j=0;j<6;j++) faces.push(last+j,from+j,last+j+1,last+j+1,from+j,from+j+1);
+      last=from;
+    }
+  }
+  if (!faces.length) return null;
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+  g.setAttribute('road',new T.Float32BufferAttribute(road,4));
+  g.setIndex(faces);
+  g.computeVertexNormals();
+  return new T.Mesh(g,new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,
+    uniforms:{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,foamTile},
+    vertexShader:`
+      uniform float tide;
+      attribute vec4 road;
+      varying vec3 point,axis;
+      varying vec4 lane;
+      void main(){
+        axis=normal;lane=road;
+        point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,
+    fragmentShader:atmosphere+landLight+`
+      uniform vec3 sunDir;
+      uniform float directSun;
+      uniform sampler2D foamTile;
+      varying vec3 point,axis;
+      varying vec4 lane;
+      void main(){
+        vec3 n=normalize(axis);
+        if (n.y<0.) n=-n;
+        float off=abs(lane.x)-lane.z, soft=max(.02,fwidth(lane.x));
+        vec3 grit=texture2D(foamTile,point.xz*.21).rgb, worn=texture2D(foamTile,point.xz*.017).rgb;
+        vec3 paint=mix(vec3(.265,.262,.26),vec3(.36,.35,.335),worn.b)*(.86+.26*grit.g);
+        // Wheels polish two tracks on each side, the lines wear off at every crossing.
+        paint*=1.-.10*(1.-smoothstep(.15,.45,abs(abs(abs(lane.x)-.5*lane.z)-.72)));
+        float plain=smoothstep(5.,8.,lane.w), fade=1.-smoothstep(.10,.45,soft);
+        float dash=smoothstep(0.,.1,fract(lane.y/7.5))*(1.-smoothstep(.42,.46,fract(lane.y/7.5)));
+        float lines=(1.-smoothstep(.055,.055+soft,abs(lane.x)))*dash*step(2.7,lane.z)+(1.-smoothstep(.05,.05+soft,abs(abs(lane.x)-lane.z+.22)))*step(2.95,lane.z);
+        paint=mix(paint,vec3(.80,.79,.75),clamp(lines,0.,1.)*plain*fade*(.55+.45*grit.b));
+        vec3 side=${town ? 'vec3(.64,.615,.57)*(.93+.14*worn.g)*(1.-.10*step(.94,fract(lane.y*.8))*(1.-smoothstep(.1,.5,fwidth(lane.y))))' : 'mix(vec3(.50,.43,.32),vec3(.60,.53,.41),worn.g)*(.85+.25*grit.g)'};
+        paint=mix(paint,side,smoothstep(-soft,soft,off)*step(${town ? '4.5' : '0.'},lane.w));
+        paint=mix(paint,vec3(.47,.42,.33)*(.75+.4*grit.g),smoothstep(-soft,soft,off-${town ? '1.2' : '.5'}));
+        ${town ? 'paint=mix(paint,vec3(.78,.765,.73),(1.-smoothstep(.07,.07+soft,abs(off-.07)))*step(4.5,lane.w));' : ''}
+        float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n,sunDir);
+        paint*=(vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]+sceneTint[5]*vec3(.76,.65,.52)*sun;
+        if (cameraPosition.y<0.) discard;
+        gl_FragColor=vec4(air(paint,point,1.),1.);
+      }`}));
+}

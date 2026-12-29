@@ -473,7 +473,7 @@ def main(now=None, keep=False, raw=None, write=True):
     data["calls"] = {d: {"made": c["made"], "kind": c["kind"]} for d, c in journal.record(data, corr, now).items()}
     (ROOT / "data/today.json").write_text(json.dumps({k: v for k, v in data.items() if k != "base"}, separators=(",", ":")), encoding="utf-8")
     template = (ROOT / "web/template.html").read_text(encoding="utf-8")
-    for mark, file in (("CSS", "web/app.css"), ("ICONS", "web/icons.js"), ("FACTS", "web/facts.js"), ("BEACHMAP", "web/beachmap.js"), ("RECOMMEND", "engine/recommend.js"), ("APP", "web/app.js"), ("OCEAN", "web/ocean.js")):
+    for mark, file in (("CSS", "web/app.css"), ("ICONS", "web/icons.js"), ("FACTS", "web/facts.js"), ("BEACHMAP", "web/beachmap.js"), ("RECOMMEND", "engine/recommend.js"), ("APP", "web/app.js"), ("SHORE", "web/shore.js"), ("OCEAN", "web/ocean.js")):
         template = template.replace(f"/*{mark}*/", (ROOT / file).read_text(encoding="utf-8"))
     # Keep the surveyed ground on the page only, out of journals and forecasts.
     with gzip.open(ROOT / "data/geo/terrain_heights.json.gz", "rt", encoding="utf-8") as file:
@@ -502,14 +502,11 @@ def main(now=None, keep=False, raw=None, write=True):
     detail["harbour"] = {key: [{"ring": b["line"][:-1], "crest": b["crest_m"]}
                                for b in beach["breakwaters"] if b["closed"] and b["crest_m"] is not None]
                          for key, beach in terrain.BEACH.items() if beach["breakwaters"]}
-    lineup = json.loads((ROOT / "data/geo/lineup.json").read_text(encoding="utf-8"))
     with gzip.open(ROOT / "data/geo/cliff_edges.json.gz", "rt", encoding="utf-8") as file:
         detail["cliffs"] = json.load(file)
     detail["foreshore"] = {key: beach["beach"]["slope_high_tide"] for key, beach in terrain.BEACH.items()}
-    detail["waiting"] = lineup["coverage"]
-    for key, bounds in detail["waiting"].items():
-        bounds["groups"] = [{k: group[k] for k in ("east_m", "north_m", "spread_m", "face_m", "tide_m", "share")}
-                            for group in lineup["groups"] if group["beach"] == key]
+    detail["lineups"] = beachmap.lineups()
+    detail["access"] = json.loads((ROOT / "data/geo/access.json").read_text(encoding="utf-8"))
     detail["villages"] = json.loads((ROOT / "data/geo/coast-osm.json").read_text(encoding="utf-8"))
     roofs = json.loads((ROOT / "data/geo/tile-roofs.json").read_text(encoding="utf-8"))
     for key, village in detail["villages"].items():

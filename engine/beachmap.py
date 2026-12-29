@@ -10,7 +10,8 @@ s = metres along the beach from its left end, as in data/geo/channels.json.
 
 sure: seen = people were counted there, said = guides name the place, guess = only the kind of place is known. r: how far off
 it can be, in metres. dir: the way the wave runs for the surfer, L left, R right, B both, Lr left and a shorter right, Rl right
-and a shorter left. On the map a left runs to the right, because the surfer faces the sand.
+and a shorter left. On the map a left runs to the right, because the surfer faces the sand. share: part of the people in the
+water, only where they were counted (research/lineup.md) or where the words leave no doubt.
 """
 import gzip, json, math
 from pathlib import Path
@@ -28,9 +29,9 @@ BEG, INT, ADV, EXP = 0, 1, 2, 3                                  # least level f
 # below which the aerial picture shows water. peaks: s or at, dir, least level, for whom, sure, r, name, sentence.
 B = {
 "arrifana": dict(box=(-340, 480, -300, 90), sand="b8a798", photo=-.4, peaks=[
-    dict(at=(222, -62), dir="Rl", lv=INT, sure="seen", r=35, name="North end", who="Intermediate and better", text="Most reliable peak and the usual crowd. Smallest waves of the bay."),
-    dict(at=(30, -62), dir="B", lv=BEG, sure="seen", r=40, name="Middle", who="Beginners when small", text="First part to close out as the waves get bigger."),
-    dict(s=110, dir="L", lv=ADV, sure="said", r=60, name="South end", who="Advanced", text="Biggest and steepest. Take the left, away from the rocks.")],
+    dict(at=(222, -62), dir="Rl", lv=INT, sure="seen", share=.72, r=35, name="North end", who="Intermediate and better", text="Most reliable peak and the usual crowd. Smallest waves of the bay."),
+    dict(at=(30, -62), dir="B", lv=BEG, sure="seen", share=.18, r=40, name="Middle", who="Beginners when small", text="First part to close out as the waves get bigger."),
+    dict(s=110, dir="L", lv=ADV, sure="said", share=.1, r=60, name="South end", who="Advanced", text="Biggest and steepest. Take the left, away from the rocks.")],
     no=[dict(kind="rock", at=(-345, -50), r=(75, 45), turn=-10, name="Rocks and current", text="After storms a strong current runs out here, beside rocks under the water.")],
     marks=[("Harbour", 452, 28)]),
 "arrifana-point": dict(box=(-480, 190, -190, 190), sand="b8a898", photo=-.4, peaks=[
@@ -203,7 +204,7 @@ def build():
                 run = {"L": a + 112, "R": a - 112}
                 k = k * q["k"] if q.get("k", 9) < 5 else q.get("k", k)
             peaks.append({"p": p, "a": calm, "k": round(k), "w": list(w), "d": q["dir"], "go": [run[x.upper()] for x in ("LR" if q["dir"] == "B" else q["dir"])],
-                          "lv": q["lv"], "sure": q["sure"], "r": q["r"], "n": q["name"], "who": q["who"], "t": q["text"]})
+                          "lv": q["lv"], "sure": q["sure"], "r": q["r"], "n": q["name"], "who": q["who"], "t": q["text"]} | ({"share": q["share"]} if "share" in q else {}))
         no = []
         for q in b["no"]:
             z = {"k": q["kind"], "n": q["name"], "t": q["text"]}
@@ -237,6 +238,31 @@ def build():
         if crowd:
             out[id]["crowd"] = crowd
     out["praia-da-rocha"]["raise"] = wider("praia-da-rocha", spots["praia-da-rocha"])
+    return out
+
+
+# Where the scene opens beside the mapped peak: Beliche's sandy bay by the steps, and at Zavial the part of the point where the shelf leaves room to ride.
+OPENS = {"beliche": -120, "zavial-point": 126}
+TRUST = {"seen": 1, "said": .7, "guess": .4}
+
+
+def lineups(maps=None):
+    """The peaks for the 3D scene (web/ocean.js), metres to the right of the marker. home: the peak it opens on, 0 when the marker
+    is as good. share: part of the people. enter, leave: where they go in and come out. spread: how far they sit apart along the beach."""
+    out = {}
+    for id, b in (maps or load()).items():
+        peaks = []
+        for p in b["peaks"]:
+            seen = [c for c in b.get("crowd", []) if c[4] > -1.3 and abs(c[0] - p["p"][0]) < 60]
+            x = round(sum(c[0] * c[8] for c in seen) / sum(c[8] for c in seen)) if seen else p["p"][0]
+            peaks.append({"x": x, "dir": p["d"], "lv": p["lv"], "share": p.get("share", TRUST[p["sure"]]), "spread": max((c[3] for c in seen), default=14), "r": p["r"]})
+        home = OPENS.get(id)
+        if home is None and peaks:
+            best = max(peaks, key=lambda p: p["share"] * math.exp(-abs(p["x"]) / 300) * (.5 if p["lv"] == EXP and len(peaks) > 1 else 1))
+            home = best["x"] if abs(best["x"]) > best["r"] else 0
+        way = [h[0] for h in b["hint"]] + [s[0] for s in b["steps"]]
+        out[id] = {"home": home or 0, "max": b["max"], "enter": way[0] if way else b["in"][0], "leave": b["in"][0],
+                   "peaks": [{k: v for k, v in p.items() if k != "r"} for p in peaks]}
     return out
 
 
