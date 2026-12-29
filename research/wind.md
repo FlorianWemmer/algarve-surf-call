@@ -72,3 +72,28 @@ Rank 0.253 / 0.253, top five 0.472 / 0.497, missed 0.313 / 0.288: four sessions 
 ## Didn't help
 
 One shelter rule for all beaches; sea grid cells (1-4 kn too strong); the 07 h station reading (useless after 3 h). Weaker W-NW wind at Rocha isn't applied: buildings probably shelter the station.
+
+# Added on 29 December 2026
+
+## East wind from Lagos to Portimao: corrected
+Praia da Rocha and Portimao airfield, October to April, about 70 days each; error in knots, tested on weeks left out, intervals by day.
+
+| | All directions | East to south-east |
+|---|---|---|
+| Rocha | 3.53 to 3.31, gain .22 (.10 to .37) | 3.49 to 2.73, gain .76 (.32 to 1.14) |
+| Airfield | 2.72 to 2.69, gain .03 (-.07 to .12) | 2.73 to 2.33, gain .40 (.13 to .63) |
+
+`local_wind()`: speed x (1 + .25 x cos(direction - 110)), never below 1. Fitted early and tested late it gains .56 (.28 to .82), the other way round .74 (-.03 to 1.21); one and two days ahead the same, from three days on not proven. Not west of Lagos: Burgau lies half way to Sagres, which shows no such excess. Albufeira shows none either. Mornings before 10 h may be corrected too much. Eight shapes tried, a full curve gains only at Rocha, where buildings shelter the station from the west.
+**It makes the wind truer, not the choice of beach:** on 84 pictures clean and bumpy are told apart as before (0.836).
+
+## A reading from the same morning: not used
+It helps for two to three hours (Sagres 2.40 to 1.95 knots after one hour, 2.20 after two), but readings appear up to 1.6 hours late: .1 to .2 knots are left. For "shall we go now" at the cape: forecast + .8 x .7^hours x (measured - forecast).
+
+## Usual miss
+Means over three hours: Sagres 3.7 km/h, airfield 4.1, Rocha 5.5. `MISS_WIND` = 5 is right in the south, a little wide at the cape. Not changed.
+
+## Trap: the Sagres vane
+From 20 February to 8 March 2026 it read 70 to 95 degrees wrong. Leave those directions out of every fit. The errors in degrees for Sagres one to five days ahead in section 1 are too large because of it.
+
+## Surface
+See `carry_over.md`, section 3.

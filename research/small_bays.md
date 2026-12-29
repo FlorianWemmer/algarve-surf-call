@@ -79,3 +79,19 @@ Own days: three beaches, two days. I checked the frames of both videos (Zavial 2
 
 **Written down before 30 December, as a check of the cause:** the wind turns to west and north-west and the easterly is gone. If the easterly made the south coast bigger, the same four beaches come within x0.75 to x1.35 of what the evening before says (average of the readings per beach, then of the beaches). If they are x1.6 or more again, it is not the easterly: then either the model is too small on the south coast in a north-westerly swell of 13 s, or the camera readers read small waves too big. In between: open.
 
+## Easterly sea was cut too much, 29 December 2026
+Short waves break smaller than the formula says, so `SHORT` cuts them (at 4 to 6 s to .6 of the height). On easterly days that is too much on the south coast. **Now only half of the cut is used there** (`EASTERLY` in `engine/model.py`: 1.23 from 12 s, 1.69 at 6 s). Typical error (log) x 100, weeks left out for the usual level, intervals by week; `python3 research/lab/judge/easterly_cut.py`:
+
+| | Whole cut | Half | No cut |
+|---|---|---|---|
+| Webcams, easterly days before July 2026 (23) | 42.5 | -7.5 (-10.5 to -3.4) | -11.7 (-19.6 to -2.0) |
+| Webcams, easterly days since July 2026 (29) | 41.4 | -5.1 (-7.3 to -1.9) | -8.5 (-12.3 to +1.4) |
+| Webcams, other days (208) | 45.1 | -0.4 (-0.9 to 0.0) | -0.7 (-1.7 to +0.3) |
+| Reports, all days (129) | 36.6 | +0.1 (-0.2 to +0.5) | +0.5 (-0.2 to +1.3) |
+
+- Two people wrote the test apart from each other, with the same result. About 39 variants were looked at that day (wind over 6 to 24 hours, a growth law, a bigger share, the period): none did better.
+- The buoy off Faro says height (x1.21 of the wave model) and period (6.3 against 6.0 s) of the easterly sea are right: the fault lies between there and the beach.
+- **It explains a part only.** 29 December, plain model: Luz .70 to .76, Meia Praia .55 to .63, Mareta .44 to .49, Praia da Rocha .68 to .69; seen 1.0, .9, 1.0 and 1.1 to 1.4.
+- The west coast shows no such thing and stays as it was.
+- The check for 30 December above was written before this change and is judged with the forecast of 28 and 29 December (last one before: `2026-12-29T2238_forecast.json`).
+- Wind of the hour (offshore, cross, onshore) changes the seen size by nothing that can be proven.
