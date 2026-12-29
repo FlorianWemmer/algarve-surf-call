@@ -17,7 +17,20 @@ import time
 import urllib.request
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
+
+# 2025 DGT 25 cm orthos traced in metres east/north of each marker.
+# Also visible in 2023 imagery and co-located with rock cells in
+# shallows.json.gz. The alpha mask changes colour only, never elevation.
+OUTCROPS = {
+    "amado": [[(124,297), (129,298), (134,300), (140,296), (143,291),
+               (142,282), (138,273), (132,272), (128,277), (130,279),
+               (126,280), (124,287), (125,290)],
+              [(149,302), (151,300), (150,294), (148,294)]],
+    "ingrina": [[(38,41), (53,49), (61,44), (67,40), (80,35), (84,27),
+                 (81,12), (76,5), (71,-3), (68,-18), (61,-14), (63,-2),
+                 (56,-6), (52,-6), (60,13), (54,17), (45,18), (39,16)]],
+}
 
 
 def url(spot):
@@ -41,7 +54,7 @@ def get(spot):
                 raise
 
 
-def bake(raw, grid):
+def bake(raw, grid, key):
     with Image.open(io.BytesIO(raw), formats=["JPEG"]) as frame:
         if frame.size != (1600, 1600):
             raise ValueError("Expected 1600 m square at 1 m per pixel")
@@ -56,7 +69,14 @@ def bake(raw, grid):
                    for i in range(max(0,x-1), min(81,x+3))) < 0:
                 image.paste((140,131,108), (20*x,20*y,20*x+20,20*y+20))
     buf = io.BytesIO()
-    image.resize((1024,1024), Image.Resampling.LANCZOS).save(buf, "WEBP", quality=78, method=5)
+    image = image.resize((1024,1024), Image.Resampling.LANCZOS)
+    if key in OUTCROPS:
+        mask = Image.new("L", (3200,3200), 255)
+        draw = ImageDraw.Draw(mask)
+        for path in OUTCROPS[key]:
+            draw.polygon([(1600+2*e,1600-2*n) for e,n in path], fill=32)
+        image.putalpha(mask.resize(image.size, Image.Resampling.BOX))
+    image.save(buf, "WEBP", quality=78, method=5)
     return buf.getvalue()
 
 
@@ -72,7 +92,7 @@ def main():
     tiles = {}
     for spot in spots:
         key = spot["id"]
-        tiles[key] = bake(get(spot), survey["beaches"][key])
+        tiles[key] = bake(get(spot), survey["beaches"][key], key)
         print(key, len(tiles[key]))
     out.mkdir(parents=True, exist_ok=True)
     for key, data in tiles.items():

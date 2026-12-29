@@ -1548,7 +1548,13 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         float stone=min(1.,feature);
         // The orthophoto is north-up in the marker's projected frame.
         vec2 en=mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bed.xz+vec2(0.,29.));
-        vec3 cover=texture2D(ortho,.5+en/1600.).rgb;
+        vec4 aerial=texture2D(ortho,.5+en/1600.);
+        // Photo-traced intertidal outcrops share this tile's alpha.
+        // Keep the surveyed bed and let the tide cover it naturally.
+        float outcrop=(1.-aerial.a)*mapped*(1.-smoothstep(.6,1.6,bed.y));
+        outcrop=clamp(outcrop*(1.16+.45*(chips.r-.5)+.35*(grit.g-.5)),0.,1.);
+        stone=max(stone,outcrop);
+        vec3 cover=aerial.rgb;
         cover=clamp((cover-.12)*vec3(1.13,1.12,1.06),.0,1.);
         float extentEN=max(abs(en.x),abs(en.y));
         // Retain bright dry sand where adjacent cliffs tilt the vertex normals.
@@ -1588,7 +1594,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         // Fracture shadows run across exposed beds and break up in the talus.
         float band=smoothstep(.14,.47,strata+.28*(grit.g-.5));
         rock*=mix(.83,1.04,band)*(1.-.075*gouge-.44*wet);
-        rock*=1.-stone*(.18+.22*gouge+.21*fissure+.26*(1.-smoothstep(0.,3.,point.y)));
+        rock*=1.-stone*(.18+.22*gouge+.21*fissure+.26*(1.-smoothstep(0.,3.,point.y)))*(1.-.55*outcrop);
         rock*=1.+stone*(.29*(grit.b-.5)+.32*(chips.r-.5)+.28*(strata-.5));
         // A narrow damp edge follows the same swash envelope as the moving film.
         float mark=point.y-foreshore*swashReach(foreshore)+.28*(macro.r-.5)+.13*(ledge.b-.5)+.046*(chips.g-.5);
