@@ -3,7 +3,7 @@
 // ocean.js, so the picture is the same after a jump in time. Positions come from engine/access.py.
 
 // A way with rounded corners, looked up by the metres covered. yaw as everywhere: 0 looks towards +z.
-function track(points,radius=3,step=.5) {
+function trackWay(points,radius=3,step=.5) {
   const path=[points[0]];
   for (let i=1;i<points.length-1;i++) {
     const [a,b,c]=[points[i-1],points[i],points[i+1]], before=Math.hypot(a.x-b.x,a.z-b.z), after=Math.hypot(c.x-b.x,c.z-b.z);
@@ -115,19 +115,19 @@ function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
     // The last point of the road can lie right behind the stall already.
     const entry={x:x-8*f.x,z:z-8*f.z}, lane=road.length>1 && gap(entry,last)<3 ? road.slice(0,-1) : road, d=gap(entry,lane.at(-1))||1;
     const dir={x:(entry.x-lane.at(-1).x)/d,z:(entry.z-lane.at(-1).z)/d}, back={x:entry.x+7*dir.x,z:entry.z+7*dir.z};
-    const arrive=track([...lane,entry,stall],5), reverse=track([stall,entry,back],5), depart=track([back,entry,...lane.slice().reverse()],4);
+    const arrive=trackWay([...lane,entry,stall],5), reverse=trackWay([stall,entry,back],5), depart=trackWay([back,entry,...lane.slice().reverse()],4);
     const door={x:x+1.45*f.z+.35*f.x,z:z-1.45*f.x+.35*f.z}, side={x:x+1.5*f.z-2.3*f.x,z:z-1.5*f.x-2.3*f.z}, gear={x:x-3.5*f.x+.2*f.z,z:z-3.5*f.z-.2*f.x};
     const enter=ways[0], exit=ways.at(-1), start=Math.min(enter.way.length-1,1);
-    const walk=track([gear,...enter.way.slice(start)],3), wade=track([wet(enter.lane,enter.lane.landing),wet(enter.lane,enter.lane.distance)],1);
-    const leave=track([wet(exit.lane,exit.lane.distance),...exit.way.slice(start).reverse(),gear],3);
+    const walk=trackWay([gear,...enter.way.slice(start)],3), wade=trackWay([wet(enter.lane,enter.lane.landing),wet(enter.lane,enter.lane.distance)],1);
+    const leave=trackWay([wet(exit.lane,exit.lane.distance),...exit.way.slice(start).reverse(),gear],3);
     // Behind everybody else to the own seat, and the same way home.
     const swim=(lane,seat)=>{
       const far=Math.max(laneDepth-4,-seat.z+7);
       return [{x:lane.x,z:-laneDepth+lane.distance},{x:lane.x,z:-far},...Math.abs(lane.x-seat.x)>6 ? [{x:seat.x+4*Math.sign(lane.x-seat.x),z:-far}] : [],{x:seat.x,z:seat.z}];
     };
-    const out=track(swim(enter.lane,base),7), home=track(swim(exit.lane,base).reverse(),7);
+    const out=trackWay(swim(enter.lane,base),7), home=trackWay(swim(exit.lane,base).reverse(),7);
     const walking=1.32+.1*Math.sin(2.4*base.i), paddling=1.35+.12*Math.sin(5.1*base.i);
-    base.trip={n,base,stall:{...stall,yaw},arrive,reverse,depart,walk,wade,leave,out,home,gear,round:track([door,side,gear],1),walking,paddling,
+    base.trip={n,base,stall:{...stall,yaw},arrive,reverse,depart,walk,wade,leave,out,home,gear,round:trackWay([door,side,gear],1),walking,paddling,
       spans:{...fixedStages,drive:strideTime(arrive.length,8.5,8),walk:strideTime(walk.length,walking,1.6),wade:strideTime(wade.length,.75,1),
         out:strideTime(out.length,paddling,2),in:strideTime(home.length,paddling,2),leave:strideTime(leave.length,walking,1.6),
         away:strideTime(reverse.length,2,1.2)+1.2+strideTime(depart.length,8.5,8)}};
@@ -588,7 +588,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
       const reach=[...parked,...access.stalls.slice(0,access.own).map(place)].some(p=>Math.hypot(p.x-spot.x,p.z-spot.z)<2.45);
       if (!reach) parked.push({...spot,kept:{}});
     }
-    roads=access.through.map((way,n)=>({way:track(way.map(place),9),n})).filter(r=>r.way.length>200);
+    roads=access.through.map((way,n)=>({way:trackWay(way.map(place),9),n})).filter(r=>r.way.length>200);
     const stand=(mesh,p,yaw,scale,shadeOf)=>{
       if (mesh.count>=mesh.instanceMatrix.count) return;
       const {x,z}=p, y=level(x,z);
@@ -662,7 +662,7 @@ function* pavedRoads(T,ways,height,{tide,sunDir,directSun,groundDepth,groundVP,s
     if (count++%5===0) yield;
     // A ring runs on a little over its own beginning.
     const ring=mapped.length>3 && key(mapped[0])===key(mapped.at(-1)), points=ring ? [...mapped,mapped[1]] : mapped;
-    const way=track(points,4), half=width/2, crossings=points.filter(p=>met.get(key(p))>1).map(p=>({...p,y:summit(p)}));
+    const way=trackWay(points,4), half=width/2, crossings=points.filter(p=>met.get(key(p))>1).map(p=>({...p,y:summit(p)}));
     const steps=Math.max(1,Math.round(way.length/2.5)), rows=[];
     for (let i=0;i<=steps;i++) {
       const s=way.length*i/steps, at=way.at(s), c=Math.cos(at.yaw), t=Math.sin(at.yaw);
