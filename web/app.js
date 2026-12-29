@@ -112,7 +112,7 @@ function meet(all, i, same) {
   const d = D.days[i];
   const each = (win, list) => ({from: win.from, to: win.to, until: win.until, score: mean(list.map(x => x[1])), people: list.map(([spot, score], k) => ({who: all[k], spot, score, from: win.from, to: win.to, until: win.until, risk: false}))});
   const fair = v => Math.min(...v) >= D.people.group.want, one = R.rank(all, d, clockNow(i), poor(i)).filter(r => r.ok && !over(d, r.until) && r.good.every(Boolean) && fair(r.scores)).sort((a, b) => worth(b.scores) - worth(a.scores))[0];
-  let t = same ? null : R.together(all, d, clockNow(i), poor(i));
+  let t = same ? null : R.together(all, d, clockNow(i), poor(i), D.people.group.want);
   if (t && (over(d, t.until) || !t.people.every(p => p.spot))) t = null;
   if (t && !fair(t.people.map(p => p.score))) t = null;
   if (one && (!t || worth(one.scores) + 1 >= worth(t.people.map(p => p.score)))) return {kind: 'one', area: spots[one.spot].name, ...each(one, one.scores.map(x => [one.spot, x]))};
