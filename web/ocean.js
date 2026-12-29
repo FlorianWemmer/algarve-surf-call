@@ -373,6 +373,10 @@ float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias) {
   return (1.-texture(depthMap,q))*(1.-smoothstep(.43,.5,edge));
 }
 #endif
+#if __VERSION__ >= 300
+uniform highp sampler2D shoreDepth;
+uniform vec2 shoreRange;
+#endif
 uniform mat4 shoreMatrix;
 uniform float shoreWeight;
 uniform vec4 wakes[2];
@@ -479,10 +483,34 @@ void main(){
   vec3 bounce=mix(body,sky(ray),above);
   float visibility=above;
   if (shoreWeight>0.) {
-    // Project a point along the reflected ray. A representative distance
-    // approximates the opposite cliff without a second depth lookup.
-    vec4 projected=shoreMatrix*vec4(world+100.*ray,1.);
+    // Start from a far shore, probing a mapped stack first when
+    // it overlaps this ray. The mirror depth gives the range to refine.
+    vec4 start=shoreMatrix*vec4(world,1.);
+    vec4 dir=shoreMatrix*vec4(ray,0.);
+    vec4 projected=start+100.*dir;
     vec2 ndc=projected.xy/max(.05,projected.w);
+#if __VERSION__ >= 300
+    float probe=250.;
+    vec2 delta=reef.xy-world.xz;
+    float along=dot(delta,ray.xz)/max(.1,dot(ray.xz,ray.xz));
+    if(reef.z>0. && along>.75*reef.z && along<110.){
+      float miss=length(delta-along*ray.xz);
+      float hit=max(3.,along-.62*reef.z);
+      probe=mix(hit,probe,smoothstep(.9,1.25,miss/reef.z));
+    }
+    vec4 guess=start+probe*dir;
+    vec2 sampleUV=.5+.5*guess.xy/max(.05,guess.w);
+    float z=textureLod(shoreDepth,sampleUV,0.).r;
+    float range=shoreRange.x/(1.-z*(1.-shoreRange.x/shoreRange.y));
+    float t=(range-start.w)/max(.1,dir.w);
+    vec4 atDepth=start+t*dir;
+    vec2 corrected=atDepth.xy/max(.05,atDepth.w);
+    float trust=smoothstep(1.,8.,t)*(1.-smoothstep(550.,900.,range))*smoothstep(.15,.6,dir.w);
+    float checkZ=textureLod(shoreDepth,corrected*.5+.5,0.).r;
+    float checkRange=shoreRange.x/(1.-checkZ*(1.-shoreRange.x/shoreRange.y));
+    trust*=1.-smoothstep(.12,.8,abs(checkRange-range)/max(1.,range));
+    ndc=mix(ndc,corrected,trust);
+#endif
     float gain=shoreWeight*smoothstep(1.,30.,projected.w)*(1.-smoothstep(.86,.995,max(abs(ndc.x),abs(ndc.y))));
     gain*=smoothstep(-.04,.04,ray.y);
     // Filter the colour and coverage together, including the sky boundary.
@@ -1977,6 +2005,11 @@ function oceanScene(T, canvas) {
     minFilter:renderer.capabilities.isWebGL2 ? T.LinearMipmapLinearFilter : T.LinearFilter
   });
   const riderView=targetView.clone();
+  if(renderer.capabilities.isWebGL2){
+    targetView.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
+    uniforms.shoreDepth={value:targetView.depthTexture};
+    uniforms.shoreRange={value:new T.Vector2()};
+  }
   uniforms.riderView={value:riderView.texture};
   uniforms.shoreView={value:targetView.texture};
   uniforms.shoreMatrix={value:new T.Matrix4()};
@@ -1993,6 +2026,7 @@ function oceanScene(T, canvas) {
     mirror.lookAt(focus.x,-floor,focus.z);
     // Include scenery just outside the camera for sloping water facets.
     mirror.projectionMatrix.copy(camera.projectionMatrix);
+    uniforms.shoreRange?.value.set(camera.near,camera.far);
     mirror.projectionMatrix.elements[0]*=.69;
     mirror.projectionMatrix.elements[5]*=.69;
     mirror.updateMatrixWorld();
