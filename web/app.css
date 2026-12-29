@@ -522,7 +522,10 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #markers .line{position:absolute;left:var(--x);top:var(--y);height:2px;margin-top:-1px;transform-origin:0 50%;background:#fff;box-shadow:0 0 0 1px #04202b80}
 #markers .tag{position:absolute;inset:0;display:flex;align-items:center;gap:8px}#markers .left .tag{flex-direction:row-reverse}#markers .dot .tag{display:none}
 #markers .score{flex:none;width:36px;height:28px;font-size:var(--m);box-shadow:0 0 0 2px #04202b}#markers .early{background:#04202b;box-shadow:0 0 0 2px #04202b,inset 0 0 0 1.5px var(--ring)}
-#markers .faces{margin:0 2px 0 8px}#markers .left .faces{order:-1;margin:0 8px 0 2px}#markers .faces .face{width:22px;height:22px;box-shadow:0 0 0 2px #04202b}#markers .faces .face+.face{margin-left:-4px}
+#markers .faces{margin:0 2px 0 8px}#markers .left .faces{order:-1;margin:0 8px 0 2px}#markers .faces .face{width:22px;height:22px;box-shadow:0 0 0 2px #04202b}#markers .faces .face+.face{margin-left:2px}#markers .faces .all{width:auto;padding:0 7px;border-radius:11px}
+/* what suits only some of the friends stands back */
+#markers .some b{font-weight:400;color:#d5e3e7}#markers .some .face{background:#b9c9cf}#markers .card.some b{color:inherit}
+#towns i{position:absolute;font-style:normal;font-size:var(--xs);line-height:20px;color:#dfe8eb;opacity:.9;white-space:nowrap;text-shadow:0 0 8px #04202b,0 0 3px #04202b}
 /* A soft shade under the words: on the water nobody sees it, on land they stay easy to read. */
 #markers .lab{color:#fff}#markers :is(.full,.name) .lab{border-radius:4px;background:#04202b8c;box-shadow:0 0 10px 8px #04202b8c}
 #markers b{display:flex;align-items:center;font-size:var(--m);line-height:22px}#markers .left b{justify-content:end}#markers .try{position:absolute;visibility:hidden;white-space:nowrap;font-size:var(--xs)}#markers .big{font-size:var(--m);font-weight:600}#markers small{display:block;font-size:var(--xs);line-height:18px;white-space:nowrap}
