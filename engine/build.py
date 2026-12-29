@@ -293,12 +293,11 @@ def main(now=None, keep=False, raw=None, write=True):
     def flow(r):                                                # [m/s along the beach, + to the right seen from the sand; m/s out to sea; 0 weak / 1 noticeable / 2 strong / 3 dangerous; where it goes out]
         c = r["current"]
         return None if r["gone"] else [c["along"], c["out"], currents.WORDS.index(c["word"]), c["where"]]
-    def way_out(s, key, best):                                  # the way to the line-up in the middle of the best hours: only a line where satellite pictures and people agree
-        w = best.get("advanced", {}).get(s["id"]) or best.get("expert", {}).get(s["id"])
-        h = (w[0] + w[1] - 1) // 2 if w else 12
+    def way_out(s, key, level, w):
+        h = session_hour(w)
         i = idx[f"{key}T{h:02d}:00"]
         r, o = out["hours"][s["id"]][i], out["offshore"]["W3" if s["region"] == "west" else "SW"][i]
-        if not available(r, "advanced"):
+        if not available(r, level):
             return None
         x = paddle.route(s["id"], r, times[i], out["sea"][i], o["dir"], limits=s["max_face"])
         if x and not available(r, "beginner"):
@@ -387,7 +386,8 @@ def main(now=None, keep=False, raw=None, write=True):
             "session": {s["id"]: [in_short(s, key, h) for h in HOURS] for s in spots} if soon else None,
             "current": {s["id"]: [flow(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if soon else None,
             "feel": {s["id"]: [feel(s, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
-            "paddle": {s["id"]: way_out(s, key, best) for s in spots if s["id"] in paddle.data()} if 0 <= (d - now.date()).days < 4 else None,
+            "paddle": {lv: {id: way_out(by_id[id], key, lv, w) for id, w in windows.items() if id in paddle.data()}
+                       for lv, windows in best.items()} if 0 <= (d - now.date()).days < 4 else None,
             "rhythm": {s["id"]: [rhythm(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             **({"range": {s["id"]: [None if "wave" in x["gone"] else [round(x["lo"], 1), round(x["hi"], 1)] for x in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots}} if sizes.ON else {}),      # 8 days in 10 the main sets lie between these
             "h": {s["id"]: [cell(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots},
@@ -503,6 +503,27 @@ def chances(o):
     return f"Good session: {n(o[0])}. Wasted: {n(o[1])}. Average {o[2]}/10."
 
 
+def session_hour(w):
+    """Same middle row as session.plan, with an exclusive end hour."""
+    return (w[0] + w[1]) // 2
+
+
+def paddle_notes(day, hours, level, spot):
+    if level == "beginner":
+        return ()
+    hour = session_hour(day["best"][level][spot])
+    routes = day.get("paddle") or {}
+    # Earlier saved calls carry one hour per beach, shared across levels.
+    way = routes.get(level, routes).get(spot)
+    flow = (day.get("current") or {}).get(spot)
+    current = flow[hours.index(hour)] if flow else None
+    if not way or way["h"] != hour:
+        return (currents.WORDS[current[2]].capitalize() + " current",) if current and current[2] >= 2 else ()
+    if not current or current[2] == 3 or way["ok"] and level not in way.get("levels", ()):
+        return (way["current"],)
+    return (" ".join([way["text"], *(way.get("warn") or [])[:2]]), way["current"])
+
+
 def show(data, day=None):
     """The same call as text, for the terminal and for the daily chat."""
     now = datetime.fromisoformat(data["built"])
@@ -540,10 +561,8 @@ def show(data, day=None):
         if not p["spots"]:
             print(f"\n{lv.upper():9} {p['lines'][0]}")
         for n, s in enumerate(p["spots"]):
-            way = (D.get("paddle") or {}).get(s)
-            out_ = " ".join([way["text"], *(way.get("warn") or [])[:2]]) if way and lv != "beginner" else ""
             print(f"\n{lv.upper() if n == 0 else '   or':9} " + "\n          ".join(p["plan"][s]["lines"]))
-            for more in (out_, way["current"] if way and lv != "beginner" else ""):
+            for more in paddle_notes(D, data["hours"], lv, s):
                 if more:
                     print(f"          {more}")
             print(f"          {chances(p['odds'][s])}{waits(s, *D['best'][lv][s][:2])}")

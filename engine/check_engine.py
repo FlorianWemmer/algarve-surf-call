@@ -263,6 +263,18 @@ def scene_depths():
 
 
 def sessions():
+    route = {"h": 10, "text": "west", "current": "strong", "ok": True, "levels": ["expert"]}
+    day = {"best": {"expert": {"bay": [8, 12]}}, "current": {"bay": [[0, 0, 2]]}, "paddle": {"expert": {"bay": route}}}
+    notes = lambda: build.paddle_notes(day, [10], "expert", "bay")
+    check("even windows use the same middle hour as the session plan", notes() == ("west", "strong"))
+    route["levels"] = ["advanced"]
+    check("a line restricted to another level stays hidden", notes() == ("strong",))
+    route.update(levels=["expert"], current="dangerous")
+    day["current"]["bay"][0][2] = 3
+    check("dangerous currents suppress the line but retain the warning", notes() == ("dangerous",))
+    day["paddle"] = {"bay": dict(route, h=16, current="weak")}
+    check("a legacy afternoon route cannot override the morning current", notes() == ("Dangerous current",))
+
     log = [{"date": "2026-12-28", "from": "20:30", "to": "24:00", "surfed": True}]
     check("a session ending at midnight counts on its diary day", session.load(log, date(2026, 12, 29)) == {"days": 1, "hours": 3.5})
     S = {s["id"]: s for s in SPOTS}

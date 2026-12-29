@@ -398,7 +398,8 @@ function pickWindow(id,from,to,until) {
 }
 const row = (who,id,a,b,until) => `<button class="pick" ${pickWindow(id,a,b,until)}>
   <span class="who">${esc(who)}</span><span class="where">${esc(spots[id].name)}</span><span class="when">${span(a,b,until)}</span></button>`;
-const mid = (a, b) => Math.floor((a + b - 1) / 2);
+// Use the same middle hour as the session plan and paddle route.
+const mid = (a, b) => Math.floor((a + b) / 2);
 function drawCall() {
   const d = day(), past = d.d < today, me = d.picks[S.level], lead = me.spots[0], b = lead && d.best[S.level][lead];
   const missing = !Object.values(d.best[S.level]).some(Boolean);
@@ -779,12 +780,12 @@ function drawSpot() {
   drawTide();
   const rhythm = d.rhythm?.[s.id]?.[S.hour];
   let watch = b && D.hours[S.hour]>=b[0] && D.hours[S.hour]<b[1] && plan?.watch?.slice(0,2).join(' ');
-  const paddle = d.paddle?.[s.id];
+  const paddle = d.paddle?.[S.level]?.[s.id];
   const valid = h[0]!=null && h[1]!=null;
   const flow = valid && d.current?.[s.id]?.[S.hour];
   const atRoute = valid && paddle?.h===D.hours[S.hour];
   const current = atRoute && paddle.current || (flow?.[2]>=2 && (flow[2]===3 ? 'Dangerous current' : 'Strong current'));
-  if (watch && /^strong current\b/i.test(current)) {
+  if (watch && flow?.[2]>=2) {
     watch=watch.replace(/Strong current: ([a-z])/,(_,letter)=>letter.toUpperCase());
   }
   const context = atRoute && flow?.[2]!==3 && (S.level==='beginner' ? paddle.beginner : !paddle.ok || paddle.levels?.includes(S.level) ? paddle.text : '');
