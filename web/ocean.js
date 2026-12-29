@@ -464,7 +464,8 @@ float peeling(float x,float bank,float crossed,float crestPhase,float run){
   // every crest. A shoulder grows at ~half the dominant lateral slope.
   return smoothstep(0.,.75,origin+.68*closing*(1.-openWall)+.065*run);
 }
-vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
+vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out float frontAge) {
+  frontAge=0.;
   float stepAngle=k*dot(abs(incidence.xy),cell);
   float x = base.x, d = -base.z;
   float bank = bankAt(x);
@@ -607,6 +608,12 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
       // 2.27 / width, with width measured in local face heights.
       float width=mix(5.61-1.68*pitching,3.7+.45*crossSea*boil,developed);
       float front=clamp(width*H*rate/orbital,.24,3.14159265);
+      // Martins et al. (2018), Fig. 4e. A developed roller spans
+      // about 2.9 local wave heights. Reuse the same orbital compression
+      // and trough limit as the face. Keep the open shoulder clear.
+      // Approximate gradual growth over two roller lengths.
+      float toe=min(.5*run,2.91*H);
+      frontAge=developed*min(front,toe*rate/orbital)/omega;
       float u=angle<front ? angle/front : 1.+(angle-front)/(6.2831853-front);
       float energy=pass.z*shape*smoothstep(.25,.8,H);
       y+=a*energy*(harmonicProfile(cos(3.14159265*u))-harmonicProfile(peak));
@@ -617,6 +624,10 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   // Keep the denser grid rows centred on the surveyed depth contour.
   z-=bow;
   return vec3(x,y,z);
+}
+vec3 unfolded(vec3 base,float time,vec2 cell,out vec4 crest,out float H){
+  float ignored;
+  return unfolded(base,time,cell,crest,H,ignored);
 }
 // At a fixed cross-shore section solve phase = m, then sample the
 // original Dally-attenuated surface at that crest. The jet and its
@@ -718,7 +729,7 @@ varying vec3 rest;
 varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
-varying float sourceFoam,impactFoam;
+varying float sourceFoam,impactFoam,frontAge;
 void main() {
   // xy follows the riding line. xz includes the measured shoreline bend.
   rest=vec3(position.xz,position.z-(halfWidth>0. ? contour(position.x) : 0.));
@@ -726,7 +737,9 @@ void main() {
   vec3 C, right, next=position+vec3(.05,0.,0.);
   vec4 j=localJet(position,C), adjacent=localJet(next,right), unused;
   float ignored;
-  world=jetFace(position,spacing,C,j,crest,impactFoam);
+  float height;
+  world=unfolded(position,clock,spacing,crest,height,frontAge);
+  world=receiverAt(world,C,j,crest,impactFoam);
   vec3 dx=jetFace(next,spacing,right,adjacent,unused,ignored)-world;
   vec3 dz=jetFace(position+vec3(0.,0.,.05),spacing,C,j,unused,ignored)-world;
   swellNormal = normalize(cross(dz,dx));
@@ -1136,7 +1149,7 @@ varying vec3 jetSection;
 #endif
 varying vec3 world;
 varying vec4 crest;
-varying float sourceFoam,impactFoam;
+varying float sourceFoam,impactFoam,frontAge;
 uniform vec3 reef;
 uniform sampler2D rockBed, bathymetry, shoreView, riderView;
 #if __VERSION__ >= 300
@@ -1414,10 +1427,11 @@ void main(){
   float elapsed=mod(crest.x,6.2831853)/omega;
   float cycle=6.2831853/omega;
   float duration=${rollerDuration};
-  // Start with the .70 H jet reach. Widen the breaking front
-  // as the bore develops, preserving the two-height trail behind it.
-  float reach=.704023*(1.+smoothstep(.55,1.,crest.z));
-  float roller=1.-smoothstep(.12*duration,duration,min(elapsed,(cycle-elapsed)*2./reach));
+  // The shoreward toe grows independently of the trailing film.
+  float reach=.5*.704023*duration*(1.+smoothstep(.55,1.,crest.z));
+  float front=max(reach,frontAge);
+  float roller=1.-min(smoothstep(.12*duration,duration,elapsed),
+      smoothstep(.12*reach+.53*(front-reach),front,cycle-elapsed));
   // Positive current goes to the right when facing the open sea.
 #ifdef JET
   vec2 driftFoam = p;
@@ -4581,7 +4595,7 @@ function oceanScene(T, canvas) {
     transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:waves+`
     varying float jetU, jetGap;
     varying vec3 world, jetSection;
-    varying float sourceFoam,impactFoam;
+    varying float sourceFoam,impactFoam,frontAge;
     varying vec4 crest;
     void main(){
       float x=position.x;
@@ -4624,7 +4638,7 @@ function oceanScene(T, canvas) {
       float splash=jetSplash(s,j.z,smoothstep(.9,1.08,j.z));
       float receiver=C.y-j.y*j.w*(cavity(s)-.25*splash*smoothstep(1.,1.13,j.z));
       jetGap=mix(1.,(world.y-receiver)/max(.25,j.y*j.w),smoothstep(.94,1.04,j.z));
-      sourceFoam=0.;
+      sourceFoam=0.; frontAge=0.;
       impactFoam=smoothstep(.85,1.1,j.z)*smoothstep(.42,.95,u)*(1.-collapse);
       gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
     }`}));
