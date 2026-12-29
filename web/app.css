@@ -15,7 +15,8 @@
  --r:16px;--r-m:12px;--r-s:8px;--gut:16px;--pad:16px;--gap:16px;--max:1440px;--shadow:0 1px 2px #0b242d14,0 6px 20px #0b242d14}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;accent-color:var(--sea)}
+/* Arial runs as wide as Instrument Sans: until the font is here the lines break in the same places, nothing jumps. For the same reason widths of text are in em, not ch. */
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Instrument Sans",Arial,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;accent-color:var(--sea)}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 p,small{text-wrap:pretty}
 ul,ol{list-style:none}
@@ -42,8 +43,8 @@ main:focus{outline:none}
 .btn:hover{background:color-mix(in oklab,var(--sea-tint),var(--sea) 12%)}
 .btn.main{background:var(--sea);color:var(--sea-ink)}
 .btn.main:hover{background:color-mix(in oklab,var(--sea),var(--ink) 22%)}
-.btn:not([disabled]):active{scale:.98}
-.btn[disabled]{background:var(--low);color:var(--low-ink);cursor:default}
+.btn:not([disabled],[aria-disabled=true]):active{scale:.98}
+.btn[disabled],.btn[aria-disabled=true]{background:var(--low);color:var(--low-ink);cursor:default}
 .btn.quiet{background:none;padding-inline:12px}
 .btn.quiet:hover{background:var(--sea-tint)}
 .link{color:var(--sea);font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px}
@@ -90,13 +91,8 @@ main{max-width:var(--max);margin-inline:auto;padding-inline:max(var(--gut),env(s
 
 /* who is surfing */
 #who{padding-block:12px 128px}
-#who>header{max-width:62ch;margin-bottom:20px}
+#who>header{max-width:41.3em;margin-bottom:20px}
 #who>header p{margin-top:8px;color:var(--soft)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
-.tabs button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;font-weight:600;background:var(--sea-tint);color:var(--sea)}
-.tabs [aria-pressed=true]{background:var(--sea);color:var(--sea-ink)}
-.tabs .plain{background:none}
-.tabs .plain:hover{background:var(--sea-tint)}
 fieldset{border:0;margin:0 0 28px;padding:0}
 legend{padding:0;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;font-weight:600;font-size:var(--h);line-height:1.2;letter-spacing:-.012em}
 label .ans{margin-top:4px;color:var(--ink)}
@@ -116,9 +112,13 @@ legend span{font-weight:400;font-size:var(--xs);letter-spacing:0;color:var(--sof
 .opts small{font-size:var(--xs);line-height:1.35;color:var(--soft)}
 .opts small:first-of-type{color:var(--ink)}
 .opts .ans b{font-weight:600}
-.name input{width:min(100%,320px);min-height:48px;padding:0 14px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--card);font-size:16px}
-.namebar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin-bottom:28px}
-.namebar label{display:grid;gap:6px;font-weight:600;flex:0 1 320px}
+.namebar{display:flex;gap:12px;align-items:center;margin-top:4px}
+.name{display:flex;align-items:center;gap:8px;flex:0 1 380px;border-bottom:2px solid var(--line);color:var(--sea);cursor:text}
+.name:hover,.name:focus-within{border-color:var(--sea)}
+.name input{flex:1;width:0;min-height:52px;padding:0;border:0;background:none;outline:none;color:var(--ink);font-size:28px;font-weight:600;letter-spacing:-.02em}
+.name input::placeholder{color:var(--soft);opacity:1}
+.namebar .btn{margin-right:-12px}
+.undo{margin:-8px 0 16px}
 #done{position:fixed;inset:auto 0 0;z-index:7;background:var(--raise);box-shadow:0 -1px var(--line),0 -8px 24px #0b242d14;padding:12px max(var(--gut),env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(var(--gut),env(safe-area-inset-left))}
 #done>div{max-width:calc(var(--max) - 2*var(--gut));margin-inline:auto;display:flex;align-items:center;gap:12px 16px}
 #done .now{flex:1;line-height:1.3;display:flex;gap:12px;align-items:center}
@@ -134,11 +134,11 @@ legend span{font-weight:400;font-size:var(--xs);letter-spacing:0;color:var(--sof
 h1+.when{margin-top:2px}
 .when .soft{display:inline-flex;align-items:center;gap:6px;font-weight:400;font-size:16px}
 .when .soft,.nb{white-space:nowrap}
-.why{margin-top:12px;max-width:62ch}
+.why{margin-top:12px;max-width:41.3em}
 .note{display:flex;gap:12px;align-items:flex-start;margin-top:12px;line-height:1.4}
 .note .ic{margin-top:1px}
 .note.warn,.note.danger{color:var(--warn)}.note.care{color:var(--care)}
-button.note{text-align:start;max-width:72ch}button.note u{white-space:nowrap;text-underline-offset:3px}
+button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;text-underline-offset:3px}
 .flag{color:var(--warn)}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .chip{display:grid;grid-template-columns:24px 1fr;grid-template-rows:auto 1fr;gap:0 12px;align-items:start}
@@ -154,8 +154,7 @@ button.note{text-align:start;max-width:72ch}button.note u{white-space:nowrap;tex
 .mates .score{grid-row:1/span 2;align-self:start}
 .mates small{font-size:var(--xs);color:var(--soft);line-height:1.35}
 .mates .go{grid-row:1/span 2;grid-column:3;color:var(--soft)}
-#ranking{margin-top:32px;scroll-margin-top:80px}
-#done .side{display:none}
+#ranking{margin-top:32px;scroll-margin-top:4px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
 .seg{display:inline-flex;background:var(--sea-tint);border-radius:var(--r-m);padding:2px}
 .mbar .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
@@ -184,7 +183,9 @@ button.note{text-align:start;max-width:72ch}button.note u{white-space:nowrap;tex
 .row.not .score{grid-row:1}
 .row.not .small{text-align:end}.row.not .nm{font-weight:400;font-size:16px}
 .crews{display:block;font-size:var(--xs);line-height:20px;font-weight:400;color:var(--soft)}
-.more{width:100%;justify-content:center;border-top:1px solid var(--line);min-height:52px}
+.more{width:100%;justify-content:center;min-height:52px}
+.more:last-child,.more+ul:not([hidden]){border-top:1px solid var(--line)}
+.more .ic{transition:transform .2s}.more[aria-expanded=true] .ic{transform:rotate(180deg)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:var(--soft)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:18px;height:12px;border-radius:4px;background:var(--low)}
@@ -259,11 +260,12 @@ button.note{text-align:start;max-width:72ch}button.note u{white-space:nowrap;tex
 #beachmap{border-radius:var(--r-m);overflow:hidden;background:var(--sea-tint);position:relative}
 /* The marks look like the marks on the map. */
 .keys{margin-top:8px}
-.keys li{display:grid;grid-template-columns:28px 1fr;gap:0 12px;padding:8px;margin-inline:-8px;border-radius:var(--r-s);align-items:start;break-inside:avoid}
-.keys li.on,.keys li:hover{background:var(--sea-tint)}
-.keys b{line-height:1.3}.keys .whole{display:block;column-span:all}.keys .whole:hover{background:none}
-.keys p{font-size:var(--xs);line-height:1.4;color:var(--soft)}
-.keys .warn p,.keys .warn b{color:var(--warn)}
+.keys li{break-inside:avoid}
+.keys button{display:grid;grid-template-columns:28px 1fr;gap:0 12px;width:calc(100% + 16px);padding:8px;margin-inline:-8px;border-radius:var(--r-s);align-items:start}
+.keys .on button,.keys button:hover{background:var(--sea-tint)}.keys .on button{box-shadow:inset 0 0 0 2px var(--sea)}
+.keys b{display:block;line-height:1.3}.keys .whole{display:block;column-span:all}
+.keys small{display:block;font-size:var(--xs);line-height:1.4;color:var(--soft)}
+.keys .warn small,.keys .warn b{color:var(--warn)}
 .tag{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mark);color:#fff;box-shadow:0 0 0 1px light-dark(transparent,var(--soft));font-weight:600;font-size:var(--xs)}
 .tag.out,.tag.park{background:var(--way)}.tag.park{border-radius:var(--r-s)}.tag.park::before{content:"P"}.tag.park .ic{display:none}
 .tag.stand{background:var(--top);color:var(--top-ink)}
@@ -364,6 +366,39 @@ td.sel,th.sel{background:var(--sea-tint)}
 #scene.full #region[aria-hidden=true]{display:none}
 body:has(#scene.full){overflow:hidden}
 
+/* moving through the page: what answers a tap, and what stays in sight */
+button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn[aria-disabled=true]:hover{background:var(--low)}
+:is(.mates button,.more,#days button,#crew button,.opts label,.seg button,.keys button,.fold>summary):active{background:var(--sea-tint);transition:none}
+/* The whole answer leads to the beach, other links on it stay on top. No scaling here: it would shrink the area while the finger is on it. */
+#answer{position:relative}
+#answer .main[href]::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+#answer .main[href]:active{scale:none;background:color-mix(in oklab,var(--sea),var(--ink) 40%);transition:none}
+#answer .note a,#answer .acts a:not(.main){position:relative;z-index:1}
+/* Setup: the bar with the people stays, so it is always clear whose card is open. */
+[data-view=who] #top{position:sticky;top:0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+[data-view=who] #crew>.add{margin-left:auto}
+.opts.level.ask label{box-shadow:inset 0 0 0 2px var(--sea)}
+@media(max-width:1023px){
+ .opts.level .off{padding-block:8px}.opts.level .off svg{height:36px}.opts.level .off small:not(.ans){display:none}.opts.level .off .ans{margin:0}
+ [data-view=beach] #days{position:static}[data-view=beach]{--under:0px}
+}
+/* The chosen hour stays in sight above everything it changes. */
+.hours{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#hourbar{position:sticky;top:var(--under,69px);z-index:4;display:flex;align-items:center;gap:4px;margin-bottom:calc(-1*var(--gap));padding:8px 8px 8px var(--pad);background:var(--card);border-radius:var(--r) var(--r) 0 0;box-shadow:0 0 0 1px var(--line)}
+#hourbar p{flex:1;display:flex;align-items:center;gap:8px;margin-left:8px;font-weight:600}
+#hourbar button{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-m);background:var(--sea-tint);color:var(--sea)}
+#hourbar button:active{background:color-mix(in oklab,var(--sea-tint),var(--sea) 26%)}
+#hourbar button[disabled]{background:none;color:var(--soft);opacity:.5;cursor:default}
+#hourbar+.panel{border-radius:0 0 var(--r) var(--r);padding-top:12px}
+/* The score that was tapped grows into the score of its beach. Only the score is lifted out: the page under it takes taps at once. */
+:root{view-transition-name:none}
+::view-transition{pointer-events:none}
+::view-transition-group(tile){animation-duration:.22s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+::view-transition-old(tile){display:none}
+::view-transition-new(tile){animation:none;height:100%}
+#scene.wait~.openup span{visibility:hidden}
+
 @media(min-width:600px){
  :root{--gut:24px;--pad:24px;--xl:40px}
  .score.big{font-size:32px}
@@ -425,8 +460,8 @@ body:has(#scene.full){overflow:hidden}
  .opts.five svg{grid-row:1/span 3;height:76px;margin:0;justify-self:center}
  .opts.five label::after{grid-column:3}
  .opts.five b{grid-column:2;grid-row:1}.opts.five small{grid-column:2/-1}
- fieldset{margin-bottom:24px}#who>header{max-width:80ch}
- #done .side{display:inline-flex}.inflow{display:none}
+ fieldset{margin-bottom:24px}#who>header{max-width:53.3em}
+ .inflow{display:none}
  #who .cols{display:grid;grid-template-columns:calc((100% - 64px)*.4 + 16px) 1fr;gap:0 16px}
 }
 @media(max-width:389px){
@@ -486,7 +521,7 @@ body:has(#scene.full){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-.brand:has(+ #crew[hidden]){font-size:16px;gap:8px}
+.brand:has(+ #crew[hidden]),[data-view=who] #top:not(:has([aria-pressed])) .brand{font-size:16px;gap:8px}
 body:has(#who:not([hidden])) #foot{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 html:has(#who:not([hidden])){scroll-padding-bottom:104px}
 .brand{min-width:40px}

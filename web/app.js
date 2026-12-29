@@ -15,7 +15,7 @@ const lisbon = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Lisbon', date
 const localNow = () => lisbon.format(new Date()).replace(' ', 'T');
 const opened = Date.now();
 
-const S = {view: '', overview: true, who: 'all', asked: 'all', top: 0, guests: null, plan: null, next: null, level: 'advanced', day: 0, hour: 3, spot: D.spots[0].id, cam: null, map: false, rest: false, all: false, open: new Set(), edit: 0, mode: null};
+const S = {view: '', overview: true, who: 'all', asked: 'all', guests: null, plan: null, next: null, level: 'advanced', day: 0, hour: 3, spot: D.spots[0].id, cam: null, map: false, rest: false, all: false, open: new Set(), edit: 0, mode: null, mark: null};
 const day = () => D.days[S.day];
 const at = (id, h = S.hour) => day().h[id][h];
 const covered = row => row[0] != null && row[1] != null;
@@ -56,10 +56,10 @@ const once = (key, make) => { if (!memo.has(key)) memo.set(key, make()); return 
 function crewChanged() {
   memo = new Map();
   if (S.who !== 'all' && !people()[S.who]) S.who = S.asked = 'all';
-  if (known()) {
-    S.level = LEVELS[Math.max(...viewers().map(p => LEVELS.indexOf(p.level)))];
-    try { localStorage.setItem('surf-group', JSON.stringify(crew)); } catch {}
-  }
+  if (S.guests || known()) S.level = LEVELS[Math.max(...viewers().map(p => LEVELS.indexOf(p.level)))];
+  // Somebody still without a level does not keep the others from being remembered.
+  const ready = crew.filter(p => p.level);
+  if (ready.length) try { localStorage.setItem('surf-group', JSON.stringify(ready)); } catch {}
 }
 // Whom a beach suits, and whom its facts speak to: one person, or of a group the least experienced surfer it suits.
 const suited = id => { const r = ranking().find(x => x.spot === id), v = viewers().filter((_, i) => r?.good[i]); return v.length ? v : viewers(); };
@@ -157,15 +157,35 @@ function homeDay() {
   if (i < 0) return now.slice(0, 10) < D.days[0].d ? 0 : D.days.length - 1;
   return now.slice(11, 16) >= D.days[i].surf_light[1].replace(/^(\d\d)/, h => p2(+h - 1)) && D.days[i + 1] ? i + 1 : i;
 }
+// Every step of the history knows how far down it was: back lands where you left, a new page starts at the top.
+let places = {}, step = 0, shown = '', swift = false;
+try { history.scrollRestoration = 'manual'; places = JSON.parse(sessionStorage.getItem('surf-places')) || {}; } catch {}
+addEventListener('scroll', () => { places[step] = scrollY; }, {passive: true});
+addEventListener('pagehide', () => { try { sessionStorage.setItem('surf-places', JSON.stringify(places)); } catch {} });
+// Redraw, and what the person looks at stays where it is: `find` gives the part that must not move, or it is the one in the middle of the screen.
+function hold(change, find) {
+  if (!find && scrollY > 40) {
+    const y = innerHeight / 2, id = [...document.querySelectorAll('#ranking,#beach .panel[id]')].filter(x => { const r = x.getBoundingClientRect(); return r.top <= y && r.bottom > y; }).pop()?.id;
+    find = () => id && $(id);
+  }
+  const top = () => find?.()?.getBoundingClientRect().top, was = top();
+  change();
+  const by = top() - was;
+  if (Math.abs(by) >= 1) scrollBy(0, by);
+}
 function route() {
   const [path, query] = location.hash.replace(/^#\/?/, '').split('?'), q = new URLSearchParams(query);
   const d = D.days.findIndex(x => x.d === q.get('d'));
-  const before = S.view + S.spot, back = S.view === 'beach' ? S.top : 0;
-  if (S.view === 'home') S.top = scrollY;
+  const from = S.view, left = S.spot, been = history.state?.n, back = been != null && been !== step;
+  if (been == null) history.replaceState({n: Math.random(), from: from ? shown : null}, '');
+  step = history.state.n;
   memo = new Map();                                             // the clock has moved on
   S.day = d >= 0 ? d : homeDay();
   // Somebody added a friend and changed their mind.
-  if (path !== 'who' && crew.some(p => p.level) && !known()) { crew.splice(0, crew.length, ...crew.filter(p => p.level)); S.who = S.asked = 'all'; crewChanged(); }
+  if (path !== 'who' && crew.some(p => p.level) && !known()) {
+    for (let i = crew.length; i--;) if (!crew[i].level) S.draft = crew.splice(i, 1)[0];      // waits for the next "Add a friend"
+    S.edit = 0; S.who = S.asked = 'all'; crewChanged();
+  }
   if (S.mode === 'full') closeScene(false);
   // A shared plan opens at once, also for somebody who has not said who they are. The same people as here: nothing special.
   const sent = path === 'who' ? [] : unpack(q.get('for'));
@@ -178,15 +198,21 @@ function route() {
   else if (path === 'who' || !known() && !S.guests) { S.view = 'who'; S.next = path && path !== 'who' && spots[path] ? location.hash : S.next; if (!crew.length) crew.push({}); }
   else if (spots[path]) {
     S.view = 'beach';
-    if (S.spot !== path) S.cam = null, S.side = 0;
+    if (S.spot !== path) S.cam = S.mark = null, S.side = 0;
     S.spot = path;
     const h = day().light.includes(+q.get('h')) ? D.hours.indexOf(+q.get('h')) : -1;
     const r = beachRow();
     S.hour = h >= 0 && q.get('h') ? h : r?.from != null ? middle(r.from, r.to) : middle(12, 12);
   } else S.view = 'home';
-  draw();
-  if (before !== S.view + S.spot || S.view !== 'beach') scrollTo(0, S.view === 'home' && back || 0);
-  if (before && before !== S.view + S.spot) $('main').focus({preventScroll: true});
+  const moved = from !== S.view || (from === 'beach' && left !== S.spot);
+  swift = moved && from && !back;
+  if (moved) draw(); else hold(draw);
+  swift = false;
+  shown = location.hash || '#/';
+  if (back || !from) scrollTo(0, places[step] || 0); else if (moved) scrollTo(0, 0);
+  // Back on the list the beach you came from has the focus, everywhere else the page.
+  const row = back && from === 'beach' && S.view === 'home' && [...$(S.door || 'ranking').querySelectorAll('a,button')].find(x => (x.dataset.beach || x.hash?.slice(2).split('?')[0]) === left);
+  if (from && moved) (row || $('main')).focus({preventScroll: true});
 }
 // The row of the open beach. Coming from a plan for the group it keeps the hours of the plan.
 function beachRow() {
@@ -197,17 +223,42 @@ function beachRow() {
   const x = Math.round(all.reduce((a, b) => a + b, 0) / all.length * 10) / 10, end = p2(to) + ':00';
   return {...r, ok: true, plan: true, from, to, until: end < day().surf_light[1] ? end : day().surf_light[1], score: x, scores: [x], good: [true]};
 }
-const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
+// `swap`: the same page, shown differently (another day). Back then leads to the page before, not through every day looked at.
+const go = (hash, swap) => {
+  if (swap && location.hash !== hash) history.replaceState(history.state, '', hash);
+  if (location.hash === hash) route(); else location.hash = hash;
+};
+const atHour = () => address(S.spot, {h: D.hours[S.hour], ...(S.plan ? {as: S.who, plan: S.plan.from + '-' + S.plan.to, leave: S.plan.leave} : {})});
+let noting = 0;
 function setHour(h) {
   S.hour = h;
-  if (S.view === 'beach') { history.replaceState(null, '', address(S.spot, {h: D.hours[h], ...(S.plan ? {as: S.who, plan: S.plan.from + '-' + S.plan.to, leave: S.plan.leave} : {})})); drawHour(); }
-  drawScene();
+  if (S.view !== 'beach') return drawScene();
+  drawHour();
+  // The address follows when the hour stands still: Safari stops a page that changes it more than 100 times in 30 seconds.
+  const here = step;
+  clearTimeout(noting);
+  noting = setTimeout(() => { if (here === step && S.mode !== 'full') { history.replaceState(history.state, '', atHour()); shown = location.hash; } }, 250);
+}
+// The one move of this page: the score that was tapped grows into the score of its beach. The rest is simply there, and a tap never waits for it.
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+let door = null, move = null;
+$('home').addEventListener('click', e => { door = e.target.closest('a[href^="#/"],[data-beach]'); if (door) S.door = door.closest('#answer,#ranking')?.id; }, true);
+function travel() {
+  const from = door?.closest('.row,.mates button') || door && $('answer').querySelector('.pick'), tile = from?.querySelector('.score');
+  door = null; move?.skipTransition(); move = null;
+  if (!tile || S.view !== 'home' || !spots[location.hash.slice(2).split('?')[0]] || calm.matches || !document.startViewTransition || tile.getBoundingClientRect().bottom < 0) return route();
+  const name = (el, on) => { if (el) el.style.viewTransitionName = on ? 'tile' : ''; };
+  let to;
+  name(tile, true);
+  move = document.startViewTransition(() => { name(tile, false); route(); name(to = $('beach').querySelector('.pick .score'), true); });
+  move.finished.finally(() => name(to, false));
 }
 
 // ---------- frame ----------
 function draw() {
   const had = document.activeElement, days = $('days').contains(had);
   for (const v of ['who', 'home', 'beach', 'log']) $(v).hidden = v !== S.view;
+  document.body.dataset.view = S.view;
   drawCrew(); drawDays();
   if (S.view === 'who') { placeScene(null); drawWho(); }
   else if (S.view === 'home') drawHome();
@@ -217,9 +268,15 @@ function draw() {
   if (had && !had.isConnected) (days && $('days').querySelector('[aria-current]') || $('main')).focus({preventScroll: true});      // never leave the keyboard nowhere
 }
 function drawCrew() {
-  const box = $('crew');
-  box.hidden = S.view === 'who' || !known() && !S.guests;
+  // The same bar everywhere: on the forecast it says for whom, in the setup whose card is open.
+  const box = $('crew'), setup = S.view === 'who';
+  box.hidden = !setup && !known() && !S.guests;
   if (box.hidden) return;
+  if (setup) {
+    box.innerHTML = (crew.length > 1 ? crew.map((p, i) => `<button class="who" data-edit="${i}" aria-pressed="${i === S.edit}">${esc(called(i))}</button>`).join('') : '') +
+      (crew.length < 8 ? `<button class="who add" data-add>${icon('plus', 18)}<span>${crew.length > 1 ? 'Add' : 'Add a friend'}</span></button>` : '');
+    return;
+  }
   if (S.guests) {
     const say = p => [NAME[p.level].toLowerCase(), p.stance, p.board].filter(Boolean).join(', ');
     box.innerHTML = `<span class="who me">${icon('share', 18)}<b>A friend’s plan</b><span class="opt"> for ${S.guests.length > 1 ? S.guests.length + ' surfers' : 'one ' + say(S.guests[0]) + ' surfer'}</span></span><button class="who add" data-mine>${known() ? (crew.length > 1 ? 'Show it for us' : 'Show it for me') : 'Is it good for me?'}${icon('chevron-right', 18)}</button>`;
@@ -235,18 +292,26 @@ function drawCrew() {
   }
 }
 // The second tap of a double tap must not hit what has just appeared under the finger.
-document.addEventListener('click', e => { if (e.detail > 1 && !e.target.closest('#scene')) { e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener('click', e => { if (e.detail > 1 && !e.target.closest('#scene,#hourbar')) { e.preventDefault(); e.stopPropagation(); } }, true);
 $('crew').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
   if ('mine' in b.dataset) { const here = S.view === 'beach' ? S.spot : ''; S.guests = null; const own = address(here); if (known()) go(own); else { go('#/who'); S.next = own; } return; }
-  if (b.dataset.who != null) {
-    S.who = S.asked = b.dataset.who === 'all' ? 'all' : +b.dataset.who;
-    crewChanged();
-    if (S.plan) go(address(S.spot)); else draw();
-    $('crew').querySelector('[aria-pressed=true]')?.focus();
-  } else { S.edit = 'add' in b.dataset ? crew.push({}) - 1 : +b.dataset.edit; go('#/who'); }
+  if (b.dataset.who != null) return watch(b.dataset.who === 'all' ? 'all' : +b.dataset.who);
+  if ('add' in b.dataset) return addFriend();
+  S.edit = +b.dataset.edit; S.gone = null;
+  if (S.view !== 'who') return go('#/who');
+  drawWho(); inCrew();
 };
+// The chosen person stays in sight and keeps the focus.
+function inCrew() { const b = $('crew').querySelector('[aria-pressed=true]'); b?.scrollIntoView({block: 'nearest', inline: 'nearest'}); b?.focus({preventScroll: true}); }
+function watch(who) { S.who = S.asked = who; crewChanged(); if (S.plan) go(address(S.spot), true); else hold(draw); inCrew(); }
+function addFriend() {
+  if (crew.length > 7) return;
+  S.edit = crew.push(S.draft || {}) - 1; S.draft = S.gone = null; S.who = S.asked = 'all';
+  if (S.view !== 'who') return go('#/who');
+  drawWho(); scrollTo(0, 0); $('nm').focus({preventScroll: true});
+}
 function drawDays() {
   const nav = $('days');
   nav.hidden = $('daysFor').hidden = !(S.view === 'home' || S.view === 'beach');
@@ -259,67 +324,84 @@ function drawDays() {
     return `<li><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${early ? 'Still unsure, can change' : ''}">${relDay(d.d, false)}${score(v, 'tiny' + (early ? ' early' : ''))}${where ? `<span class="where">${esc(spots[where]?.name || where)}</span>` : ''}</button></li>`;
   }).join('') + '</ol>';
   const ol = nav.firstChild, cur = ol.querySelector('[aria-current]');
+  document.documentElement.style.setProperty('--under', nav.offsetHeight + 'px');      // the bar with the hour stops below the days
   if (old != null) ol.scrollLeft = old;
   if (cur) { const l = cur.parentNode.offsetLeft - ol.offsetLeft; if (l < ol.scrollLeft || l + cur.offsetWidth > ol.scrollLeft + ol.clientWidth) ol.scrollLeft = l - 16; }
 }
 $('days').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
-  S.day = +b.dataset.day;
-  go(address(S.view === 'beach' ? S.spot : ''));
-  $('days').querySelector('[aria-current]')?.focus({preventScroll: true});
+  toDay(+b.dataset.day);
 };
+function toDay(i) {
+  S.day = i;
+  go(address(S.view === 'beach' ? S.spot : ''), true);
+  $('days').querySelector('[aria-current]')?.focus({preventScroll: true});
+}
 
 // ---------- 1. who is surfing ----------
 function choices(key, title, hint, cls, text) {
   const p = crew[S.edit], opts = OPTIONS[key].filter(v => key !== 'level' || D.levels.includes(v));
   return `<fieldset><legend>${title} <span data-hint="${key}">${hint}</span></legend><div class="opts ${cls}">${opts.map(v => {
     const t = text(v), top = key === 'level' && once('level' + v, () => R.rank([{level: v}], day(), clockNow(S.day))[0]);
-    return `<label><input type="radio" name="${key}" value="${v}" ${p[key] === v ? 'checked' : ''}>${icon.art(key + '-' + v)}<b>${esc(t.title)}</b><small>${esc(t.line)}</small>${t.detail ? `<small>${esc(t.detail)}</small>` : ''}${top ? `<small class="ans">${relDay(day().d)}: ${top.ok ? `<b>${esc(spots[top.spot].name)}</b>, ${top.score.toFixed(1)} out of 10` : 'no good beach'}</small>` : ''}</label>`;
+    return `<label class="${key === 'level' && p.level && p.level !== v ? 'off' : ''}"><input type="radio" name="${key}" value="${v}" ${p[key] === v ? 'checked data-on="1"' : ''}>${icon.art(key + '-' + v)}<b>${esc(t.title)}</b><small>${esc(t.line)}</small>${t.detail ? `<small>${esc(t.detail)}</small>` : ''}${top ? `<small class="ans">${relDay(day().d)}: ${top.ok ? `<b>${esc(spots[top.spot].name)}</b>, ${top.score.toFixed(1)} out of 10` : 'no good beach'}</small>` : ''}</label>`;
   }).join('')}</div></fieldset>`;
 }
 function drawWho() {
   S.edit = Math.min(S.edit, crew.length - 1);
-  const many = crew.length > 1, me = S.edit === 0;
-  $('who').innerHTML = `<header><h1 id="whoTitle">${many ? 'Who’s surfing?' : 'Tell us how you surf'}</h1>
-    <p>We find your best beach between Arrifana and Portimão, hour by hour. The same waves can be great for one surfer and dangerous for another. We only need your level, and it stays on this device.</p></header>
-    ${many ? `<div class="tabs" role="group" aria-label="Surfers">${crew.map((_, i) => `<button data-tab="${i}" aria-pressed="${i === S.edit}">${esc(called(i))}</button>`).join('')}<button class="plain" data-more>${icon('plus', 18)}Add a friend</button></div>
-    <div class="namebar"><label>Name <span class="name"><input id="nm" maxlength="16" autocomplete="off" placeholder="${me ? 'You' : 'Friend ' + (S.edit + 1)}" value="${esc(crew[S.edit].name)}"></span></label><button class="btn quiet" data-drop>${icon('trash')}Remove</button></div>` : ''}
+  const many = crew.length > 1, me = S.edit === 0, gone = S.gone;
+  drawCrew();
+  // With friends the title is the name of the one whose card this is, and can be typed over.
+  $('who').innerHTML = `<header><h1 id="whoTitle" class="${many ? 'sr' : ''}">${many ? 'Who’s surfing?' : 'Tell us how you surf'}</h1>
+    ${many ? `<div class="namebar"><label class="name"><span class="sr">Name</span><input id="nm" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="${me ? 'You' : 'Friend ' + (S.edit + 1)}" value="${esc(crew[S.edit].name)}">${icon('edit', 20)}</label><button class="btn quiet" data-drop aria-label="Remove ${esc(called(S.edit))}">${icon('trash')}Remove</button></div>`
+      : `<p>We find your best beach between Arrifana and Portimão, hour by hour. The same waves can be great for one surfer and dangerous for another. We only need your level, and it stays on this device.</p>`}</header>
+    ${gone ? `<p class="undo"><span role="status">${esc(gone.name)} removed.</span> <button class="link" data-undo>Undo</button></p>` : ''}
     <form>
-    ${choices('level', many ? 'Level' : 'Your level', 'Not sure? Take the lower one.', 'level', F.level)}
+    ${choices('level', esc(levelOf()), 'Not sure? Take the lower one.', 'level', F.level)}
     <div class="cols">${choices('stance', 'How you stand', 'optional', 'two', F.stance)}${choices('paddle', 'Paddling fitness', 'optional', 'three', F.paddleFitness)}</div>
     ${choices('board', 'Board', 'optional', 'five', F.board)}
-    </form>${many ? '' : `<button class="btn inflow" data-more>${icon('plus')}Add a friend</button>`}
-    <div id="done"><div><div class="now" aria-live="polite"></div>${many ? '' : `<button class="btn side" data-more>${icon('plus')}Add a friend</button>`}<button class="btn main" data-done></button></div></div>`;
+    </form><button class="btn inflow" data-more>${icon('plus')}Add a friend</button>
+    <div id="done"><div><div class="now" aria-live="polite"></div><button class="btn main" data-done></button></div></div>`;
   drawDone();
 }
+const levelOf = () => S.edit === 0 && !crew[0].name ? 'Your level' : called(S.edit) + '’s level';
 function drawDone() {
   // What we take when somebody leaves a question open.
   const usual = D.people.levels[crew[S.edit].level];
   for (const [k, text] of [['paddle', F.paddleFitness], ['board', F.board]]) $('who').querySelector(`[data-hint=${k}]`).textContent = 'optional' + (usual && crew[S.edit].level !== 'beginner' ? `, otherwise we take “${text(usual[k]).title.toLowerCase()}”` : '');
   const ready = known(), missing = crew.findIndex(p => !p.level), btn = $('who').querySelector('[data-done]'), now = $('who').querySelector('.now');
-  btn.disabled = !ready;
+  btn.setAttribute('aria-disabled', !ready);                     // stays tappable, to show what is missing
   btn.textContent = crew.length > 1 ? 'Show our forecast' : 'Show my forecast';
   if (!ready) { now.innerHTML = `<p>${crew.length > 1 && missing !== S.edit ? 'Choose a level for ' + esc(called(missing)) : 'Choose a level to see the best beach'}</p>`; return; }
   const keep = S.who;
-  S.who = 'all'; if (keep !== 'all') memo = new Map();
+  S.who = 'all'; memo = new Map();
   const t = common(), top = !group() && good()[0], when = relDay(day().d);
   now.innerHTML = t ? `${score(dayScore(S.day))}<p><b>Around ${esc(t.area)}</b><br><span class="small soft">${when}, ${span(t.from, t.until)}</span></p>`
     : top ? `${score(top.score)}<p><b>${esc(spots[top.spot].name)}</b><br><span class="small soft">${when}, ${span(top.from, top.until)}</span></p>`
     : `<p><b>${group() ? 'No area is good for all of you' : 'No good beach'}</b><br><span class="small soft">${when}. Look at the other days.</span></p>`;
+  S.who = keep; memo = new Map();
 }
 $('who').onchange = e => {
   if (e.target.id === 'nm') return;
+  const first = e.target.name === 'level' && !crew[S.edit].level, box = e.target.closest('.opts');
   crew[S.edit][e.target.name] = e.target.value;
   crewChanged(); drawDone();
+  if (e.target.name !== 'level') return;
+  // On a phone the other levels fold to one line and, the first time, the next question comes into view above the bar.
+  hold(() => { box.classList.remove('ask'); for (const l of box.children) l.classList.toggle('off', !l.control.checked); }, () => e.target.parentNode);
+  if (!first || wideScreen.matches) return;
+  const edge = x => x.getBoundingClientRect(), by = Math.min(edge($('who').querySelector('.cols fieldset')).bottom + 8 - edge($('done')).top, edge(e.target.parentNode).top - edge($('top')).bottom - 8);
+  if (by > 0) scrollBy({top: by, behavior: calm.matches ? 'auto' : 'smooth'});      // never so far that the chosen card leaves the screen
 };
 $('who').oninput = e => {
   if (e.target.id !== 'nm') return;
   const v = e.target.value.trim().slice(0, 16);
   if (v) crew[S.edit].name = v; else delete crew[S.edit].name;
   crewChanged();
-  $('who').querySelector(`[data-tab="${S.edit}"]`).textContent = called(S.edit);
+  $('crew').querySelector('[aria-pressed=true]').textContent = called(S.edit);
+  $('who').querySelector('legend').firstChild.textContent = levelOf() + ' ';
 };
+$('who').onkeydown = e => { if (e.key === 'Enter' && e.target.id === 'nm') ($('who').querySelector('[name=level]:checked') || $('who').querySelector('[name=level]')).focus({preventScroll: true}); };
 $('who').onsubmit = e => e.preventDefault();
 $('who').onclick = e => {
   // A second tap on an optional choice takes it back.
@@ -328,11 +410,27 @@ $('who').onclick = e => {
     else { for (const x of $('who').querySelectorAll(`[name=${radio.name}]`)) delete x.dataset.on; radio.dataset.on = 1; } return; }
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.tab != null) { S.edit = +b.dataset.tab; drawWho(); $('who').querySelector('[aria-pressed=true]').focus(); }
-  else if ('more' in b.dataset) { if (crew.length < 8) { S.edit = crew.push({}) - 1; drawWho(); scrollTo(0, 0); $('nm').focus({preventScroll: true}); } }
-  else if ('drop' in b.dataset) { crew.splice(S.edit, 1); S.edit = 0; S.who = S.asked = 'all'; crewChanged(); drawWho(); $('who').querySelector('[aria-pressed=true], input').focus(); }
-  else if ('done' in b.dataset) { S.who = S.asked = 'all'; crewChanged(); go(S.next || '#/'); }
+  if ('more' in b.dataset) addFriend();
+  else if ('drop' in b.dataset) {
+    S.gone = {i: S.edit, name: called(S.edit), p: crew.splice(S.edit, 1)[0]};
+    S.edit = 0; S.who = S.asked = 'all'; crewChanged(); drawWho(); scrollTo(0, 0); $('who').querySelector('[data-undo]').focus({preventScroll: true});
+  }
+  else if ('undo' in b.dataset) { crew.splice(S.gone.i, 0, S.gone.p); S.edit = S.gone.i; S.gone = null; crewChanged(); drawWho(); inCrew(); }
+  else if ('done' in b.dataset) {
+    if (!known()) return missing();
+    S.gone = null; crewChanged();
+    // Opened from the forecast or a beach: back there, to the same place. On the first visit the setup leaves no step behind.
+    const next = S.next; S.next = null;
+    if (!next && /^#\/(?!log)/.test(history.state?.from)) history.back(); else go(next || '#/', true);
+  }
 };
+// The button was tapped too early: open the card without a level and frame its three choices.
+function missing() {
+  const i = crew.findIndex(p => !p.level);
+  if (crew[S.edit].level) { S.edit = i; drawWho(); }
+  const box = $('who').querySelector('.opts.level');
+  box.classList.add('ask'); box.parentNode.scrollIntoView({block: 'nearest'}); box.querySelector('input').focus({preventScroll: true});
+}
 
 // ---------- 2. the forecast ----------
 const chip = (f, cls = 'chip') => f ? `<div class="${cls} ${f.tone || ''}">${icon(f.icon, 24)}<small>${esc(f.label)}</small><b>${esc(f.value)}</b></div>` : '';
@@ -405,8 +503,8 @@ function groupAnswer(d, t) {
 $('answer').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.day) { S.day = +b.dataset.day; go(address('')); }
-  else if (b.dataset.solo) { S.who = S.asked = +b.dataset.solo; crewChanged(); draw(); }
+  if (b.dataset.day) toDay(+b.dataset.day);
+  else if (b.dataset.solo) watch(+b.dataset.solo);
   else if (b.dataset.beach) { const t = S.together; go(address(b.dataset.beach, {as: b.dataset.as, ...(t ? {plan: t.from + '-' + t.to, leave: t.leave} : {})})); }
 };
 // Why a beach is not worth it, in a few words.
@@ -433,15 +531,18 @@ function drawList() {
   $('ranking').innerHTML = `<div class="bar"><h2>${list.length ? (many ? 'Beaches for the group' : 'Beaches for ' + (S.who === 'all' || S.who === 0 ? 'you' : esc(called(S.who)))) : 'The coast'}</h2>
     <div class="seg listmap" role="group" aria-label="Show as"><button data-map="0" aria-pressed="${!S.map}">${icon('list', 18)}List</button><button data-map="1" aria-pressed="${S.map}">${icon('map', 18)}Map</button></div></div>
     <div class="body" ${S.map && !wideScreen.matches ? 'hidden' : ''}>${list.length ? `<div class="rows"><div class="row heads" aria-hidden="true"><span>Score</span><span>Beach</span><span>Best time</span><span>Waves</span><span>Wind</span><span>Left or right</span><span>Crowd</span><span>Drive</span></div><ul>${(many && !S.all ? list.slice(0, 6) : list).map(row).join('')}</ul>${many && list.length > 6 ? `<button class="link more" data-all aria-expanded="${S.all}">${S.all ? 'Show only the best six' : `Show all ${list.length} beaches that suit one of you`}${icon('chevron-down', 18)}</button>` : ''}</div><p class="small soft">Scores go from 0 to 10. ${many ? 'Beaches that suit most of you come first.' : 'Our choice comes first, because a short drive counts too.'}${many ? '' : ` The coloured bar shows the score of every hour from ${p2(d.light[0])}:00 to ${p2(d.light.at(-1) + 1)}:00.`}</p>` : ''}
-    ${rest.length ? `<div class="rows"><ul ${S.rest || !list.length ? '' : 'hidden'}>${rest.map(r => `<li><a class="row not" href="${address(r.spot)}">${score(r.from == null ? null : r.score ?? 0)}<span class="nm">${esc(spots[r.spot].name)}</span><span class="soft small">${esc(whyNot(r))}</span></a></li>`).join('')}</ul>
-      ${list.length ? `<button class="link more" data-rest aria-expanded="${S.rest}">${S.rest ? 'Hide these beaches' : `Show ${rest.length} beaches not for ${many ? 'any of you' : 'you'} ${/^To/.test(relDay(d.d)) ? relDay(d.d).replace(/^To/, 'to') : 'on this day'}`}${icon('chevron-down', 18)}</button>` : ''}</div>` : ''}</div>`;
+    ${rest.length ? `<div class="rows">${list.length ? `<button class="link more" data-rest aria-expanded="${S.rest}">${S.rest ? 'Hide these beaches' : `Show ${rest.length} beaches not for ${many ? 'any of you' : 'you'} ${/^To/.test(relDay(d.d)) ? relDay(d.d).replace(/^To/, 'to') : 'on this day'}`}${icon('chevron-down', 18)}</button>` : ''}<ul ${S.rest || !list.length ? '' : 'hidden'}>${rest.map(r => `<li><a class="row not" href="${address(r.spot)}">${score(r.from == null ? null : r.score ?? 0)}<span class="nm">${esc(spots[r.spot].name)}</span><span class="soft small">${esc(whyNot(r))}</span></a></li>`).join('')}</ul></div>` : ''}</div>`;
 }
 $('ranking').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.map) { S.map = b.dataset.map === '1'; drawList(); placeScene(wideScreen.matches || S.map ? 'dock' : null); $('ranking').scrollIntoView({block: 'start'}); $('ranking').querySelector(`[data-map="${+S.map}"]`).focus({preventScroll: true}); }
-  else if ('all' in b.dataset) { S.all = !S.all; drawList(); $('ranking').querySelector('[data-all]').focus(); }
-  else if ('rest' in b.dataset) { S.rest = !S.rest; drawList(); $('ranking').querySelector('[data-rest]').focus(); }
+  else if ('all' in b.dataset) {
+    // Open: the next beaches appear where the button was. Close: the button stays under the finger.
+    const find = () => $('ranking').querySelector('[data-all]');
+    S.all = !S.all; hold(drawList, S.all ? () => $('ranking') : find); find().focus({preventScroll: true});
+  }
+  else if ('rest' in b.dataset) { S.rest = !S.rest; drawList(); $('ranking').querySelector('[data-rest]').focus({preventScroll: true}); }
 };
 
 // ---------- 3. one beach ----------
@@ -458,7 +559,9 @@ function drawBeach() {
     media: '<section class="panel media" id="media" aria-label="The forecast in 3D"></section>',
     cam: own ? '<section class="panel media" id="camPanel" aria-label="Webcam"></section>' : '',
     hours: '<section class="panel" id="hoursPanel"><h2>Choose an hour</h2><div id="hours"></div></section>',
-    facts: '<section class="panel" id="factsPanel"><h2 id="factsTitle"></h2><p class="soft" id="hourScore"></p><div class="facts" id="facts"></div></section>',
+    // The hour stays at the top of the screen, with one step back and forward, above everything it changes.
+    bar: `<div id="hourbar"><h2 id="factsTitle"></h2><p id="factsNow" aria-live="polite"></p><button data-step="-1" aria-label="One hour earlier">${icon('chevron-left', 22)}</button><button data-step="1" aria-label="One hour later">${icon('chevron-right', 22)}</button></div>`,
+    facts: '<section class="panel" id="factsPanel" aria-labelledby="factsTitle"><p class="soft" id="hourScore"></p><div class="facts" id="facts"></div></section>',
     map: `<section class="panel" id="mapPanel"><h2>${suited(s.id).some(x => x.level === 'beginner') ? 'Where to stand' : 'Where to paddle out'}</h2><p class="soft small">Seen from the sand: the sea is at the top.</p><div id="beachmap"></div><ul class="keys" id="keys"></ul></section>`};
   $('beach').innerHTML = `<div class="tools"><a class="back" href="${address('')}">${icon('chevron-left', 20)}All beaches</a>
       <button class="btn quiet" data-share>${icon('share')}<span>Send<span class="opt"> to friends</span></span></button><a class="btn" href="${directions(s)}" target="_blank" rel="noopener">${icon('car')}Directions</a></div>
@@ -468,18 +571,19 @@ function drawBeach() {
       : `<p class="why">${v ? `${esc(v.why)} <span class="soft">${esc(v.limits || '')}${alsoGood(s.id, r) ? ' ' + alsoGood(s.id, r) + '.' : ''}</span>` : esc(r.from == null ? '' : F.verdict(d, s.id, p, r, r.score).why)}</p>`}
     ${better ? `<p class="note"><a class="link" href="${address(better.spot)}">Better for ${many ? 'you' : S.guests || S.who > 0 ? esc(called(S.who === 'all' ? 0 : S.who)) : 'you'}: ${esc(spots[better.spot].name)}, ${span(better.from, better.until)}, score ${better.score.toFixed(1)}${icon('chevron-right', 18)}</a></p>` : ''}
     ${notices(d, s)}<div id="first"></div></header>
-    <div class="board">${wideScreen.matches ? `<div>${part.media}${part.map}</div><div>${part.hours}${part.cam}${part.facts}</div>` : part.media + part.hours + (speakTo(s.id).level === 'beginner' ? part.map + part.facts : part.facts + part.map)}</div>
+    <div class="board">${wideScreen.matches ? `<div>${part.media}${part.map}</div><div>${part.hours}${part.cam}${part.bar}${part.facts}</div>` : part.media + part.hours + part.bar + (speakTo(s.id).level === 'beginner' ? part.map + part.facts : part.facts + part.map)}</div>
     <section class="panel" id="checksPanel"><h2>Before you get in</h2><ul class="checks" id="checks"></ul></section>
     <section class="panel" id="more"></section>`;
-  drawMedia(); drawHour(); drawMore();
+  drawMedia(); drawHours(); drawHour(); drawMore();
 }
 function drawHour() {
   const s = spots[S.spot], h = S.hour, d = dayAt(s.id, h), person = speakTo(s.id), f = F.at(d, h, s.id, person), r = beachRow(), win = r?.ok && D.hours[h] >= r.from && D.hours[h] < r.to ? r : undefined, hour = p2(D.hours[h]) + ':00';
-  drawHours();
+  markHour();
   $('factsTitle').textContent = 'At ' + hour;
   const mine = fit(s.id, h), reach = clockNow(S.day) == null ? -9 : clockNow(S.day) + (s.drive + 10) / 60, open = d.light.filter(x => x + 1 > reach).map(x => D.hours.indexOf(x));
   const top = open.reduce((a, i) => (fit(s.id, i) ?? -1) > (fit(s.id, a) ?? -1) ? i : a, open[0]), low = top != null && mine != null && fit(s.id, top) - mine >= .7 && F.lower(d, h, top, s.id, person);
-  $('hourScore').textContent = mine == null || !f.ok ? '' : `Score ${mine.toFixed(1)}` + (top === h ? ', the best hour of the day.' : low ? `, lower than at ${p2(D.hours[top])}:00: ${low}.` : '.');
+  $('factsNow').innerHTML = (mine == null ? '' : score(mine, 'tiny')) + (at(s.id, h)[0] == null ? '' : `<span>${metres(at(s.id, h)[0])}</span>`);
+  $('hourScore').textContent = mine == null || !f.ok || top !== h && !low ? '' : `Score ${mine.toFixed(1)}` + (top === h ? ', the best hour of the day.' : low ? `, lower than at ${p2(D.hours[top])}:00: ${low}.` : '.');
   const sw = d.swell[h], swell = sw?.[0] != null && {icon: 'wave', label: 'Swell at sea', value: `${sw[0]} m, every ${Math.round(sw[1])} s`, note: `Waves far out, from the ${F.compass(sw[2])}. More seconds, more power`};
   const item = x => x ? `<div class="fact ${x.tone || ''}">${icon(x.icon, 24)}<div class="k"><span>${esc(x.label)}</span><b>${esc(x.value)}</b></div>${x.note ? `<p>${esc(x.note)}</p>` : ''}</div>` : '';
   $('facts').innerHTML = f.ok ? (f.stop ? `<div class="stop">${icon('warning', 24)}<div><b>${esc(f.stop.title)}</b><p>${esc(f.stop.text)}</p></div></div>` : '') +
@@ -488,7 +592,18 @@ function drawHour() {
   const first = F.before(d, h, s.id, person, win).find(x => ['danger', 'care'].includes(x.tone) && !/^(Official|Car park|Out of)/.test(x.title)), told = first && $('beach').querySelector('.why')?.textContent.includes(first.title);      // not twice below each other
   $('first').innerHTML = first && !told ? `<button class="note ${first.tone}" data-checks>${icon(first.icon, 22)}<span><b>${esc(first.title)}.</b> ${esc(first.text.split(/(?<=\.) /)[0])} <u>Read more before you get in</u></span></button>` : '';
   $('checks').innerHTML = F.before(d, h, s.id, person, win).filter(x => !/^(Way |Where to stand|Leave )/.test(x.title)).map(x => `<li class="${x.tone || ''}">${icon(x.icon, 24)}<div><b>${x.href ? `<a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</b>${x.text ? `<p>${esc(x.text)}</p>` : ''}</div></li>`).join('');
-  drawMap(); drawTable(); drawScene();
+  // Map and 3D are the slow part. On a new page the words come first, and while a finger moves across the hours they wait until it rests.
+  const rest = () => { if (S.view === 'beach') { drawMap(); drawTable(); drawScene(); } };
+  clearTimeout(resting);
+  if (drag?.on) resting = setTimeout(rest, 90); else if (swift) requestAnimationFrame(() => { resting = setTimeout(rest); }); else rest();
+}
+let resting = 0;
+// The table is drawn once per day, the hour only moves its mark: nothing under the finger is replaced.
+function markHour() {
+  const box = $('hours'), light = day().light.map(h => D.hours.indexOf(h));
+  for (const b of box.querySelectorAll('button.h')) { const on = +b.dataset.h === S.hour; b.setAttribute('aria-pressed', on); b.tabIndex = on || !light.includes(S.hour) ? 0 : -1; }
+  box.querySelectorAll('.c.hh').forEach((c, k) => c.classList.toggle('sel', light[k] === S.hour));
+  for (const b of $('hourbar').querySelectorAll('button')) b.disabled = light[light.indexOf(S.hour) + +b.dataset.step] == null;
 }
 function drawHours() {
   const d = day(), s = spots[S.spot], r = beachRow(), light = d.light, n = light.length, idx = light.map(h => D.hours.indexOf(h));
@@ -497,7 +612,7 @@ function drawHours() {
   for (let i = first; i <= last; i++) path += `L${X(i)} ${Y(z[i])}`;
   path += `L100 ${Y((z[last] + z[Math.min(z.length - 1, last + 1)]) / 2)}`;
   const reach = clockNow(S.day) == null ? -1 : clockNow(S.day) + (s.drive + 10) / 60, past = h => h + 1 <= reach ? ' past' : '';      // too late to be there
-  const line = (row, name, ic, make) => `<span class="lab${row === 1 ? ' hh' : ''}" style="--row:${row}">${ic ? icon(ic, 20) : ''}<span>${name}</span></span>` + idx.map((i, k) => `<span class="c${past(light[k])}${row === 1 ? ' hh' : ''}${row === 1 && i === S.hour ? ' sel' : ''}" style="--row:${row};--c:${k + 1}">${make(i, light[k])}</span>`).join('');
+  const line = (row, name, ic, make) => `<span class="lab${row === 1 ? ' hh' : ''}" style="--row:${row}">${ic ? icon(ic, 20) : ''}<span>${name}</span></span>` + idx.map((i, k) => `<span class="c${past(light[k])}${row === 1 ? ' hh' : ''}" style="--row:${row};--c:${k + 1}">${make(i, light[k])}</span>`).join('');
   $('hours').innerHTML = `<div class="hours" style="--n:${n}">
     ${r.ok ? `<span class="in${tier(r.score) < 3 ? ' f' : ''}" style="--from:${light.indexOf(r.from) + 1};--to:${light.indexOf(r.to - 1) + 2}"></span>` : ''}
     ${line(1, 'Hour', 'clock', (i, h) => p2(h))}
@@ -505,7 +620,7 @@ function drawHours() {
     ${line(3, 'Waves, m', 'wave', i => at(s.id, i)[0]?.toFixed(1) ?? '–')}
     ${line(4, 'Wind, km/h', 'wind', i => { const w = at(s.id, i); return w[1] == null ? '–' : `<span class="wd"><span style="transform:rotate(${(w[3] ?? 0) + 180}deg);display:block">${icon('arrow-up', 16)}</span>${w[1]}</span>`; })}
     <span class="lab" style="--row:5">${icon('tide-high', 20)}<span>Tide</span></span><svg class="tide" style="--row:5" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="${path}L100 40L0 40Z"/><path class="ln" d="${path}"/></svg>
-    ${idx.map((i, k) => `<button class="h" style="--c:${k + 1}" data-h="${i}" aria-pressed="${i === S.hour}" aria-label="${p2(light[k])}:00, ${fit(s.id, i) == null ? 'no data' : Math.round(fit(s.id, i)) + ' out of 10'}"></button>`).join('')}</div>
+    ${idx.map((i, k) => `<button class="h" style="--c:${k + 1}" data-h="${i}" aria-label="${p2(light[k])}:00, ${fit(s.id, i) == null ? 'no data' : Math.round(fit(s.id, i)) + ' out of 10'}"></button>`).join('')}</div>
     <p class="tides">${d.tides.map(([t, m, k]) => `<span>${icon(k === 'high' ? 'tide-high' : 'tide-low', 18)}<em>${k === 'high' ? 'High' : 'Low'} ${t}<span class="opt">, ${m} m</span></em></span>`).join('')}</p>`;
 }
 function drawMap() {
@@ -518,7 +633,18 @@ function drawKeys() {
   const legend = typeof chart.legend === 'function' ? chart.legend() : chart.legend;
   // Whole sentences only, as many as fit.
   const brief = (text, most = 130) => { let out = ''; for (const x of String(text || '').split(/(?<=[.!?]) /)) { if (out && (out + ' ' + x).length > most) break; out += (out ? ' ' : '') + x; } return out; };
-  $('keys').innerHTML = legend.map(k => `<li data-key="${esc(k.key)}" class="${k.tone === 'danger' || k.tone === 'care' || k.kind === 'avoid' || k.kind === 'stop' ? 'warn' : ''}"><span class="tag ${k.kind}">${k.n ?? icon({out: 'arrow-up', in: 'arrow-up', stand: 'check', stop: 'warning', later: 'clock', avoid: 'warning', crowd: 'users', park: 'parking', current: 'current'}[k.kind] || 'info', 16)}</span><div><b>${esc(k.title)}</b>${k.text ? `<p>${esc(k.kind === 'current' ? 'The arrows show where it pushes.' : k.kind === 'park' ? brief(k.text, 100) : k.text)}</p>` : ''}</div></li>`).join('') + (chart.note ? `<li class="soft small whole">${esc(chart.note)}</li>` : '');
+  if (!legend.some(k => k.key === S.mark)) S.mark = null;
+  chart.highlight?.(S.mark);
+  $('keys').innerHTML = legend.map(k => `<li class="${k.key === S.mark ? 'on ' : ''}${k.tone === 'danger' || k.tone === 'care' || k.kind === 'avoid' || k.kind === 'stop' ? 'warn' : ''}"><button data-key="${esc(k.key)}" aria-pressed="${k.key === S.mark}"><span class="tag ${k.kind}">${k.n ?? icon({out: 'arrow-up', in: 'arrow-up', stand: 'check', stop: 'warning', later: 'clock', avoid: 'warning', crowd: 'users', park: 'parking', current: 'current'}[k.kind] || 'info', 16)}</span><span><b>${esc(k.title)}</b>${k.text ? `<small>${esc(k.kind === 'current' ? 'The arrows show where it pushes.' : k.kind === 'park' ? brief(k.text, 100) : k.text)}</small>` : ''}</span></button></li>`).join('') + (chart.note ? `<li class="soft small whole">${esc(chart.note)}</li>` : '');
+}
+// A mark on the map and its line below belong together: a tap on one lights up both and brings the other into view. A second tap ends it.
+function pinMark(key, seek) {
+  const was = document.activeElement?.dataset?.key;
+  S.mark = S.mark === key ? null : key;
+  drawKeys();
+  const line = S.mark && $('keys').querySelector('.on');
+  if (was) $('keys').querySelector(`[data-key="${CSS.escape(was)}"]`)?.focus({preventScroll: true});
+  if (line) (seek === 'map' ? $('beachmap') : line).scrollIntoView({block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth'});
 }
 // The 3D view shows the forecast of the chosen hour at every beach. The webcam stands beside it, on a phone behind a switch.
 const THRIFTY = navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || '');
@@ -546,7 +672,7 @@ function drawMedia() {
   }
   if (tab === null) { if (THRIFTY && !updateOcean) $('media').querySelector('.openup span').textContent = 'Load the 3D view'; else placeScene('still'); }
 }
-// Runs through the light hours of the day, so everybody sees how the waves change.
+// Runs once around the light hours of the day, so everybody sees how the waves change, and ends at the hour it began with.
 let playing = 0;
 function stopDay() {
   clearInterval(playing); playing = 0;
@@ -555,11 +681,12 @@ function stopDay() {
 }
 function playDay() {
   if (playing) return stopDay();
-  const hours = day().light.map(h => D.hours.indexOf(h));
-  let k = hours.indexOf(S.hour) === hours.length - 1 ? 0 : Math.max(0, hours.indexOf(S.hour));
-  setHour(hours[k]);
+  const hours = day().light.map(h => D.hours.indexOf(h)), first = Math.max(0, hours.indexOf(S.hour));
+  let k = first;
+  const next = () => { k = (k + 1) % hours.length; hold(() => setHour(hours[k])); if (k === first) stopDay(); };
   $('beach').querySelector('[data-play]').innerHTML = `${icon('pause', 18)}<span>Stop</span>`;
-  playing = setInterval(() => { if (++k >= hours.length || document.hidden) return stopDay(); setHour(hours[k]); }, 3000);
+  next();                                                       // the tap is answered at once
+  playing = setInterval(() => document.hidden ? stopDay() : next(), 3000);
 }
 function drawTable() {
   const box = $('table');
@@ -591,33 +718,64 @@ $('beach').addEventListener('toggle', e => { const id = e.target.id?.slice(2); i
 $('beach').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.h != null) { const h = +b.dataset.h; stopDay(); setHour(h); $('hours').querySelector(`[data-h="${h}"]`).focus({preventScroll: true}); }
+  if (b.dataset.h != null) pickHour(+b.dataset.h);
+  else if (b.dataset.step) { const light = day().light.map(h => D.hours.indexOf(h)); stopDay(); hold(() => setHour(light[light.indexOf(S.hour) + +b.dataset.step])); }
+  else if (b.dataset.key) pinMark(b.dataset.key, 'map');
   else if (b.dataset.cam != null) { S.cam = b.dataset.cam === '' ? null : +b.dataset.cam; stopDay(); drawMedia(); $('media').querySelector(`[data-cam="${S.cam ?? ''}"]`)?.focus({preventScroll: true}); }
   else if (b.dataset.side != null) { S.side = +b.dataset.side; drawMedia(); $('camPanel').querySelector(`[data-side="${S.side}"]`)?.focus({preventScroll: true}); }
   else if ('play' in b.dataset) playDay();
-  else if ('checks' in b.dataset) $('checksPanel').scrollIntoView({block: 'start'});
+  else if ('checks' in b.dataset) { const h = $('checksPanel').firstChild; h.tabIndex = -1; $('checksPanel').scrollIntoView({block: 'start'}); h.focus({preventScroll: true}); }
   else if ('full' in b.dataset) openScene(false);
-  else if (b.dataset.who != null) { S.who = S.asked = +b.dataset.who; crewChanged(); draw(); scrollTo(0, 0); }
+  else if (b.dataset.who != null) { watch(+b.dataset.who); scrollTo(0, 0); }
   else if ('share' in b.dataset) share(b);
 };
-$('beach').addEventListener('keydown', e => {
-  const step = {ArrowLeft: -1, ArrowRight: 1}[e.key], b = e.target.closest?.('button.h');
-  if (!step || !b) return;
+// The table of hours must not move while a warning above it comes or goes.
+const pickHour = h => { stopDay(); hold(() => setHour(h), () => $('hoursPanel')); };
+// Arrow keys change the hour as soon as the page is open, not only from the table.
+document.addEventListener('keydown', e => {
+  const by = {ArrowLeft: -1, ArrowRight: 1}[e.key], cell = e.target.closest?.('button.h');
+  if (!by || S.view !== 'beach' || S.mode === 'full' || e.altKey || e.metaKey || e.ctrlKey || !(cell || e.target === $('main') || e.target === document.body)) return;
+  const next = $('hours').querySelector(`[data-h="${S.hour + by}"]`);
   e.preventDefault();
-  const next = $('hours').querySelector(`[data-h="${+b.dataset.h + step}"]`);
-  if (next) { setHour(+next.dataset.h); $('hours').querySelector(`[data-h="${S.hour}"]`).focus({preventScroll: true}); }
+  if (next) { pickHour(S.hour + by); if (cell) next.focus({preventScroll: true}); }
 });
+// A finger or the mouse can be drawn across the hours. Up and down still scrolls the page (touch-action in app.css).
+let drag = null;
+$('beach').addEventListener('pointerdown', e => { drag = e.isPrimary && !e.button && e.target.closest('.hours') ? {x: e.clientX, y: e.clientY} : null; });
+$('beach').addEventListener('pointermove', e => {
+  if (!e.buttons) drag = null;                                  // let go somewhere else
+  if (!drag || !e.isPrimary) return;
+  if (!drag.on) {
+    if (Math.abs(e.clientX - drag.x) < 8 || Math.abs(e.clientX - drag.x) < Math.abs(e.clientY - drag.y)) return;
+    drag.on = true; $('hours').setPointerCapture(e.pointerId);
+  }
+  const all = [...$('hours').querySelectorAll('button.h')], h = +(all.find(b => e.clientX < b.getBoundingClientRect().right) || all.at(-1)).dataset.h;
+  if (h !== S.hour) pickHour(h);
+});
+for (const type of ['pointerup', 'pointercancel']) $('beach').addEventListener(type, () => { drag = null; });
 $('beach').addEventListener('bm-legend', () => drawKeys());
-$('beach').addEventListener('bm-select', e => { const k = $('keys').querySelector(`[data-key="${CSS.escape(e.detail.key)}"]`); for (const x of $('keys').children) x.classList.toggle('on', x === k); });
-for (const [type, on] of [['mouseover', true], ['mouseout', false], ['focusin', true]]) $('beach').addEventListener(type, e => { const k = e.target.closest?.('[data-key]'); if (k) chart?.highlight?.(on ? k.dataset.key : null); });
+$('beach').addEventListener('bm-select', e => pinMark(e.detail.key, 'keys'));
+for (const [type, on] of [['mouseover', true], ['mouseout', false]]) $('beach').addEventListener(type, e => { const k = e.target.closest?.('[data-key]'); if (k) chart?.highlight?.(on ? k.dataset.key : S.mark); });
+// "All beaches" is the way back when you came from there: the list stands where you left it.
+$('beach').addEventListener('click', e => {
+  if (!e.target.closest('.back') || e.ctrlKey || e.metaKey || e.shiftKey || history.state?.from !== address('')) return;
+  e.preventDefault(); history.back();
+});
 async function share(b) {
   const s = spots[S.spot], r = beachRow(), q = new URLSearchParams({d: day().d, for: pack(S.plan ? people() : viewers())});
   if (S.plan) { q.set('as', S.who); q.set('plan', S.plan.from + '-' + S.plan.to); if (S.plan.leave) q.set('leave', S.plan.leave); }
   const url = location.href.split('#')[0] + '#/' + s.id + '?' + q, leave = S.plan?.leave || leaveAt(s.id, r.from);
   const text = `${s.name}, ${relDay(day().d).replace(/^(T|Y)/, x => /^(To|Ye)/.test(relDay(day().d)) ? x.toLowerCase() : x)}${r.ok ? ' ' + span(r.from, r.until) : ''}${r.ok ? ', score ' + r.score.toFixed(1) : ''}${leave ? `, leave ${D.home} at ${leave}` : ''}`;
-  try { if (navigator.share) return await navigator.share({text, url}); await navigator.clipboard.writeText(text + '\n' + url); b.lastChild.textContent = 'Link copied'; }
-  catch (err) { if (err.name !== 'AbortError') b.lastChild.textContent = 'Copy the page address'; }
+  // Says so on the button for a moment, then the button is itself again. On a phone there is only room for a short word.
+  const say = (what, brief) => {
+    b.was ??= b.innerHTML; b.style.minWidth = b.offsetWidth + 'px'; $('said').textContent = what;
+    b.textContent = matchMedia('(min-width:600px)').matches ? what : brief;
+    clearTimeout(saying); saying = setTimeout(() => { b.innerHTML = b.was; $('said').textContent = ''; }, 3000);
+  };
+  try { if (navigator.share) return await navigator.share({text, url}); await navigator.clipboard.writeText(text + '\n' + url); say('Link copied', 'Copied'); }
+  catch (err) { if (err.name !== 'AbortError') say('Copy the page address', 'Not copied'); }
 }
+let saying = 0;
 
 // ---------- what was seen, and how good we were ----------
 function sighting(o) {
@@ -643,36 +801,38 @@ function drawFoot() {
 let updateOcean, sea;
 function loadSea() {
   return sea ??= import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js')
-    .then(three => { updateOcean = oceanScene(three, $('ocean')); drawScene(); })
-    .catch(() => { sea = 'failed'; $('ocean').hidden = true; $('status').hidden = false; $('status').textContent = 'The 3D view can’t load right now. Everything else works.'; });
+    .then(three => { updateOcean = oceanScene(three, $('ocean')); $('ocean').hidden = false; $('scene').classList.remove('wait'); drawScene(); })
+    .catch(() => { sea = null; $('ocean').hidden = true; $('status').hidden = false; $('status').textContent = 'The 3D view can’t load right now. Everything else works.'; });      // the next beach tries again
 }
 function placeScene(mode) {
   const box = $('scene');
   S.mode = mode;
   for (const id of ['top', 'days', 'main', 'foot']) $(id).inert = mode === 'full';
   box.hidden = !mode;
+  $('ocean').tabIndex = mode === 'still' ? -1 : 0;
   if (!mode) { if (box.parentNode !== document.body) document.body.append(box); return; }
-  box.className = mode;
+  box.className = mode + (updateOcean ? '' : ' wait');
+  if (!updateOcean) $('status').textContent = mode === 'dock' ? 'Loading the coast…' : 'Loading the beach…';
   const home = mode === 'dock' ? $('coast') : mode === 'still' ? $('media').querySelector('.view') : document.body;
   if (box.parentNode !== home) home.prepend(box);
   if (mode === 'dock') S.overview = true;
   if (mode === 'still') S.overview = false;
   loadSea();
-  drawScene();
+  if (!swift) drawScene();
 }
 function openScene(overview) {
-  S.back = S.mode;
+  S.back = S.mode; S.shown = S.spot;
   S.overview = overview;
   placeScene('full');
-  history.pushState(null, '');                                  // the back button closes the 3D view
+  history.pushState({n: Math.random(), from: shown}, '');       // the back button closes the 3D view
   $('closeScene').focus();
 }
 function closeScene(restore = true) {
-  const mode = S.back, moved = S.view === 'beach' && !S.overview && S.shown !== S.spot;
+  const moved = !S.overview && S.shown !== S.spot;               // flown to another beach
   placeScene(null);
   if (!restore) return;
-  if (S.view === 'home') { drawHome(); }
-  else if (S.view === 'beach') { if (moved) go(address(S.spot, {h: D.hours[S.hour]})); else { S.overview = false; draw(); } }
+  if (S.view === 'home') hold(drawHome);
+  else if (S.view === 'beach') { if (!moved) S.spot = S.shown; S.overview = false; go(moved ? address(S.spot, {h: D.hours[S.hour]}) : atHour(), !moved); }
 }
 $('closeScene').innerHTML = icon('close', 22);
 $('closeScene').onclick = () => history.back();
@@ -713,7 +873,8 @@ function start() {
   document.head.append(Object.assign(document.createElement('style'), {textContent: beachMap.css || ''}));
   document.querySelector('.brand').innerHTML = icon('wave', 26) + esc(D.title);
   crewChanged(); drawFoot(); route();
-  addEventListener('hashchange', route);
+  addEventListener('hashchange', travel);
+  document.addEventListener('touchstart', () => {}, {passive: true});      // Safari shows :active only on pages that listen for touches
   wideScreen.addEventListener('change', draw);
   // The surveys of the beaches arrive after the call is on screen.
   document.addEventListener('DOMContentLoaded', () => {
