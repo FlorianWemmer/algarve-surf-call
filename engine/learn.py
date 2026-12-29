@@ -206,8 +206,18 @@ def prior_forecast(o, forecasts, *fields):
 def entry(o):
     """What the page and the journal show for one diary entry."""
     said = o.get("predicted_m") if o.get("predicted_m") is not None else o["_model"]
-    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "shape", "lip", "set_gap_min", "set_waves", "small_m", "crowd", "short", "notes", "by")
+    keep = ("date", "from", "to", "spot", "face_m", "approx", "surfed", "source", "shape", "lip", "set_gap_min", "set_waves", "small_m", "crowd", "wave_s", "live", "short", "notes", "by")
     return {k: o.get(k) for k in keep} | {"ratings": ratings(o), "said": None if said is None else round(said, 2), "blind": o.get("predicted_m") is not None}
+
+
+def watched(log, today):
+    """{beach: what the newest look at running video showed, today only}, for the page."""
+    out = {}
+    for o in sorted(log, key=lambda o: (o["date"], o["from"])):
+        if o.get("live") and o["date"] == today.isoformat():
+            got = {"date": o["date"], "time": o["to"], "face_m": o["face_m"], "period_s": o.get("wave_s"), "people": o.get("crowd")}
+            out[o["spot"]] = {k: v for k, v in got.items() if v is not None}
+    return out
 
 
 SHARED, OWN, NEXT_DAY = .027, .065, .4      # variance of the miss all beaches share on one day; of the rest plus reading one picture; what is left of it a day later

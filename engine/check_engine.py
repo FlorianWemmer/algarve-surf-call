@@ -390,6 +390,16 @@ def fitted():
     check("and more about its own beach than about others", move("video", 0, "amado") > move("video", 0, "cordoama") > move("video", 0, "meia-praia") >= 0)
 
 
+def live():
+    """What was seen on running video reaches the page on its own day only."""
+    o = lambda **k: {"date": "2026-12-30", "from": "08:00", "to": "08:10", "spot": "arrifana", "face_m": 1.8, "live": True, "wave_s": 13.5, "crowd": None, **k}
+    day = date(2026, 12, 30)
+    got = learn.watched([o(), o(**{"from": "09:00", "to": "09:10", "crowd": 16}), o(spot="amado", live=None), o(spot="tonel", date="2026-12-29")], day)
+    check("only today's newest look at running video goes to the page, without unknowns", got == {"arrifana": {"date": "2026-12-30", "time": "09:10", "face_m": 1.8, "period_s": 13.5, "people": 16}}, got)
+    cams = [c for v in json.loads((model.ROOT / "engine/cams.json").read_text(encoding="utf-8")).values() for c in v]
+    check("no camera whose owner forbids it is embedded", all(("youtube" in c["url"]) == c["embed"] and "beachcam" not in c["url"] for c in cams))
+
+
 def trial():
     """The comparison of the two size models (engine/two_sizes.py) on made-up days."""
     with tempfile.TemporaryDirectory() as d:
@@ -436,7 +446,7 @@ def trial():
 
 
 if __name__ == "__main__":
-    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial):
+    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, live):
         part()
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))
