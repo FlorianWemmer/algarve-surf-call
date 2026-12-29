@@ -56,6 +56,13 @@ def available(row, level):
     return not row["gone"] and level not in row.get("closed", ()) and row["storm"] < session.STORMY
 
 
+def shut(warn, region, at):
+    """2: closed for beginners this hour, 3: for everybody. Orange waves, and any red warning for waves, wind or thunder; the west coast also follows Beja."""
+    level = lambda kind: max(session.warned(warn, kind, at, at + timedelta(hours=1), area) for area in (("FAR", "BJA") if region == "west" else ("FAR",)))
+    waves = level("waves")
+    return 3 if 3 in (waves, level("wind"), level("thunder")) else waves
+
+
 def window(rows, level):
     """The best two hours, stretched for as long as it stays nearly as good (five hours at most). None when there are no two hours in a row.
 
@@ -251,12 +258,14 @@ def main(now=None, keep=False, raw=None, write=True):
         snapshot(out, now)
     times, spots = out["times"], out["spots"]
     warn = session.warnings(now)
-    for i, t in enumerate(times):                               # official warnings outrank our own numbers: orange closes the sea for beginners, red for everybody
+    for i, t in enumerate(times):                               # official warnings outrank our own numbers: orange waves close the sea for beginners, any red one for everybody. West coast beaches also follow Beja
         at = datetime.fromisoformat(t)
-        red = session.warned(warn, "waves", at, at + timedelta(hours=1))
-        for rows_ in out["hours"].values() if red >= 2 else ():
-            rows_[i]["closed"] = model.LEVELS if red == 3 else ("beginner",)
-            rows_[i]["fit"] = {lv: 0.0 if lv in rows_[i]["closed"] else x for lv, x in rows_[i]["fit"].items()}
+        for s in spots:
+            red = shut(warn, s["region"], at)
+            if red >= 2:
+                r = out["hours"][s["id"]][i]
+                r["closed"] = model.LEVELS if red == 3 else ("beginner",)
+                r["fit"] = {lv: 0.0 if lv in r["closed"] else x for lv, x in r["fit"].items()}
     # A drive has to be worth it. So has a sheltered beach none of us has looked at yet: those are the least certain sizes.
     seen = {o["spot"] for o in corr["log"]}
     unseen = {s["id"]: 1.0 if s["region"] != "west" and s["id"] not in seen else 0 for s in spots}

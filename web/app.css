@@ -182,7 +182,7 @@ button.note{text-align:start;max-width:72ch}button.note u{white-space:nowrap;tex
 #daynote{display:grid;gap:8px;margin-top:16px}#daynote:empty{display:none}#daynote .note{margin:0;font-size:var(--xs)}#daynote .ic{margin-top:-1px}
 .row.not{grid-template-columns:44px 1fr auto;align-items:center;padding-block:8px}
 .row.not .score{grid-row:1}
-.row.not .nm{font-weight:400;font-size:16px}
+.row.not .small{text-align:end}.row.not .nm{font-weight:400;font-size:16px}
 .crews{display:block;font-size:var(--xs);line-height:20px;font-weight:400;color:var(--soft)}
 .more{width:100%;justify-content:center;border-top:1px solid var(--line);min-height:52px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:var(--soft)}
@@ -219,7 +219,7 @@ button.note{text-align:start;max-width:72ch}button.note u{white-space:nowrap;tex
 .hours .c.sel{background:var(--sea);color:var(--sea-ink);border-radius:10px 10px 0 0}
 .hours .c{grid-column:var(--c);padding-block:5px;line-height:1.2}
 .hours .c.hh{font-weight:600;padding-block:8px 6px}
-.hours .past{opacity:.45}
+.hours .past{color:var(--soft)}.hours .past .score{background:var(--low);color:var(--low-ink)}
 .hours .c .tiny{width:calc(100% - 4px);max-width:44px}
 .hours .in{grid-column:var(--from)/var(--to);grid-row:1/-1;align-self:stretch;background:var(--good-tint);border-radius:10px}
 .hours .in.f{background:var(--fair-tint)}
@@ -487,3 +487,5 @@ body:has(#scene.full){overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .brand:has(+ #crew[hidden]){font-size:16px;gap:8px}
+body:has(#who:not([hidden])) #foot{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+html:has(#who:not([hidden])){scroll-padding-bottom:104px}

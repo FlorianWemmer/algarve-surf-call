@@ -279,14 +279,15 @@ function beachMap(host, opts) {
     const m = M(), lv = S.level, all = day().paddle, w = all && all[lv] && all[lv][id()], rank = ["beginner", "advanced", "expert"].indexOf(lv);
     const c = (day().current || {})[id()], now = c && c[S.hour], plain = t => t.replace(/Watch for ten minutes( from the cliff)?( first)?/g, "Watch from the cliff first");
     const stop = (title, none) => ({stop: 1, title, none}), open = (none, hint) => ({title: "No marked way out", none, hint});
+    const past = day().d < (S.D.built || "").slice(0, 10);
     if (lv === "beginner") {
       const no = t => stop("Not for beginners", t);
-      if (!all) return no("Too far ahead to say where to stand. It shows from three days before.");
+      if (!all) return {title: "Where to stand: not known yet", none: past ? "This day is over." : "Too far ahead to say. It shows from three days before."};
       if (now && now[2] === 3) return no("Dangerous current at this hour. Stay on the sand.");
       if (!w || !w.stay || !m.stand) return no(w && w.beginner && w.beginner.split(/(?<=\.) /).filter(t => !t.startsWith("Use ")).join(" ") || "Not at this hour. Stay on the sand.");
       return face() > m.max[0] ? no("Too big for beginners at this hour. Stay on the sand.") : {stand: 1, title: "Stay here, waist deep", none: m.stand[3]};
     }
-    if (!all) return open("Too far ahead to say. The way out shows from three days before.");
+    if (!all) return open(past ? "This day is over." : "Too far ahead to say. The way out shows from three days before.");
     if (!w) return stop("No surf at this hour", "No light, a storm or no forecast.");
     if (now && now[2] === 3) return stop("Dangerous current", "Faster than most can paddle at this hour. No way out shown.");
     if (face() > m.max[rank]) return stop("Too big now", "Too big to paddle out here at this hour.");

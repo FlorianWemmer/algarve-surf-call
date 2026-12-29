@@ -4895,8 +4895,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       const date=onScene('dateMenu',corner), credit=onScene('mapCredit',corner);
       const bottom=onScene('readout',{top:h}).top-15;
       const [lead,backup]=picked();
-      const daylight=day().light.includes(D.hours[S.hour]);
-      const score=m=>daylight && m.spot.levels.includes(S.level) ? fit(m.spot.id) : null;
+      const score=m=>fit(m.spot.id);
       const rank=m=>m.spot.id===lead ? 100 : m.spot.id===backup ? 99 : score(m)??-1;
       for (const m of [...markers].sort((a,b)=>rank(b)-rank(a))) {
         position(point,m.x,m.z).project(camera);

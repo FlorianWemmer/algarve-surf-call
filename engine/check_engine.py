@@ -353,6 +353,10 @@ def sessions():
     d = {"list": [{"area": "FAR", "kind": "waves", "level": "orange", "from": "2026-12-31T06:00", "to": "2026-12-31T18:00"}]}
     t = lambda h: datetime(2026, 12, 31, h)
     check("an official warning counts from its first to its last hour", session.warned(d, "waves", t(17), t(19)) == 2 and session.warned(d, "waves", t(18), t(20)) == 0 and session.warned(None, "waves", t(8), t(9)) == 0)
+    red = lambda **k: {"list": [dict({"area": "FAR", "kind": "waves", "level": "red", "from": "2026-12-31T06:00", "to": "2026-12-31T18:00"}, **k)]}
+    check("a red warning for Beja closes the west coast and only that", build.shut(red(area="BJA"), "west", t(9)) == 3 and build.shut(red(area="BJA"), "south", t(9)) == 0)
+    check("a red warning for wind or thunder closes every beach", all(build.shut(red(kind=k), r, t(9)) == 3 for k in ("wind", "thunder") for r in ("west", "sagres", "south")))
+    check("orange wind closes nothing, orange waves close the sea for beginners", build.shut(red(kind="wind", level="orange"), "west", t(9)) == 0 and build.shut(d, "south", t(9)) == 2)
 
 
 def rocks():
