@@ -3532,7 +3532,8 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
     paths=sandPaths(coast,photo,{edgeProfile,tide,bedFrame});
     version=edgeProfile.value.version;
   };
-  const place=(coast,photo,eye,seed)=>{
+  // `covered` says whether a place lies behind the card of the page. Nobody stands or walks there.
+  const place=(coast,photo,eye,seed,covered=null)=>{
     mesh.visible=false;
     const contacts=coast.material.uniforms.figures.value;
     for(const p of contacts) p.w=0;
@@ -3548,6 +3549,10 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
       const u=.21*time+(seed%13)*.47+group*1.39;
       const range=4.6/Math.hypot(1,path.slope);
       const resting=seated || standing;
+      if(covered && [-1,0,1].some(way=>{
+        const x=path.x+way*(resting ? 1.4 : range), z=path.z+way*(resting ? 0 : path.slope*range);
+        return covered(x+mesh.position.x,ground(x,z)+mesh.position.y,z+mesh.position.z);
+      })) continue;
       // Walkers share a narrow track. On wider patches friends sit
       // facing the water or gather in a loose circle to talk.
       const count=resting ? 3+(seed+group)%3 : 2+(seed+group)%2;
@@ -4289,14 +4294,14 @@ const looks={
   'arrifana-point':{turn:[-80,-85]},        // down the point, the cliff on the right
   'vale-figueira':{turn:[-68,-80]},         // the hills to the north
   bordeira:{turn:[64,78]},                  // the headland of Carrapateira
-  'carrapateira-left':{turn:[-88,-88]},     // the headland, the long beach of Bordeira behind
+  'carrapateira-left':{turn:[-66,-68],near:44}, // the long beach of Bordeira behind. Nearer, a heavy wave hides who rides it
   amado:{turn:[-72,-62]},                   // the red headland in the north. The lefts are the long rides here too
-  cordoama:{turn:[86,72]},                  // the cliffs towards Castelejo
+  cordoama:{turn:[-78,72]},                 // phone: the cliffs in the north, the lefts come towards the camera; computer: towards Castelejo
   castelejo:{turn:[74,68]},                 // the big hill in the south
   'ponta-ruiva':{turn:[-66,-68]},           // the red cliff
   telheiro:{turn:[64,62]},                  // the cliffs towards Cape St. Vincent
   beliche:{turn:[-30,-50]},                 // the cape. On a phone the beach stands in the way of a flatter angle
-  tonel:{turn:[-100,-72]},                  // the rock in the bay: on the other side it stands in front of the line-up
+  tonel:{turn:[-67,-72]},                   // the rock in the bay: on the other side it stands in front of the line-up
   mareta:{turn:[-60,-62]},                  // the point of Sagres, the sun sets behind it
   martinhal:{turn:[21,28]},                 // the islets offshore
   barranco:{turn:[-62,-62]},
@@ -4310,7 +4315,7 @@ const looks={
   'porto-de-mos':{turn:[-88,-80]},
   'meia-praia':{turn:[-58,-65]},
   vau:{turn:[-66,-75]},
-  'praia-da-rocha':{turn:[-126,-112]},      // from the water: the cliffs behind the beach
+  'praia-da-rocha':{turn:[-90,-112]},       // computer: from the water, the cliffs behind the beach. On a phone that shows only the back of the wave
 };
 const lookAt=(id,wide)=>{
   const {turn=-35,...rest}=looks[id] ?? {};
@@ -5217,8 +5222,8 @@ function makeRider(T,scene,sea,camera,contact,volume) {
     const peel=smooth(origin+.68*sea.closing.value*(1-openWall)+.065*run,.375-spread,.375+spread), lip=breaking*peel;
     return {height,breaking,lip,bank,roller:active,dives:height>=1.05 && lip>.22,group,run,peel};
   }
-  // How much of the next 23 m on the way of a rider is still a green face, 0 to 1, and whether the water
-  // behind is white already. The same white water as in the shaders (`bore`).
+  // How much of the next 23 m on the way of a rider is still a green face, 0 to 1, whether the water behind is
+  // white already, and how much of the face under the rider is gone, to foam or because the wave runs out. The same white water as in the shaders (`bore`).
   function shoulderOf({x,right,wave}) {
     const {omega,k,face,excursion,profileRoller,clock}=sea, way=right ? 1 : -1, peak=tau*wave;
     function greenAt(x) {
@@ -5229,7 +5234,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
       const fill=profileAt(data,x,bank-d-offshoreShift(data,x,group),Math.min(1,group)-.25);
       return (1-smooth(inside*lerp(peel,1,fill*smooth(run,0,16)),.1,.45))*Math.min(1,height/(.8*face.value));
     }
-    return {ahead:[1.5,4,7,11,16,23].reduce((sum,q)=>sum+greenAt(x+way*q),0)/6,behind:1-greenAt(x-3.5*way)};
+    return {ahead:[1.5,4,7,11,16,23].reduce((sum,q)=>sum+greenAt(x+way*q),0)/6,behind:1-greenAt(x-3.5*way),gone:1-greenAt(x)};
   }
   // At 33 cm up the unscaled hull the half beam is 23.46 cm.
   // Keep the palm centred at the rail with its heel on the deck.
@@ -7350,7 +7355,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
     fragmentShader:'void main(){gl_FragColor=vec4(1.);}'}));
   swellCaster.frustumCulled=false;
   const riderAt=new T.Vector3(), extent=new T.Box3();
-  const ashore=beachgoers(T,waterGroup,uniforms);
+  const ashore=beachgoers(T,waterGroup,uniforms), feet=new T.Vector3();
   function castGround() {
     if (!groundShadow || !uniforms.directSun.value || !groundDirty) return;
       caster.geometry=coast.geometry;
@@ -7943,7 +7948,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
         // Fade into regional lighting before the camera reaches cloud base.
         const shadow=(1-smoothstep(camera.position.y,600,1200))*(1-cloudTransmission());
         uniforms.directSun.value=uniforms.skySun.value*(1-.88*shadow);
-        ashore(coast,photo===beach ? texture : null,camera.position,Math.abs(Math.round(beach.x)));
+        ashore(coast,photo===beach ? texture : null,camera.position,Math.abs(Math.round(beach.x)),S.mode==='still' && S.stage ? behindCard : null);
         paddle(lineup);
         simplified(true);
         castShadows();
@@ -8205,10 +8210,10 @@ function oceanScene(T, canvas, opened=()=>{}) {
       tap = null;
     } else tap=e;
   });
-  // Whether somebody is on a wave now and stays on it for three more seconds.
+  // Whether somebody is on an open face now and stays on the wave for three more seconds.
   function ridden() {
     paddle(lineup);
-    return lineup.riders.some(r=>!r.wipe && r.t>0 && r.ride-r.t>3);
+    return lineup.riders.some(r=>!r.wipe && r.t>0 && r.ride-r.t>3 && shoulderOf(r).ahead>.5);
   }
   // The time to open on. Of all waves in the plan of the sets: a surfer who stands on an open face for the
   // next seconds, green ahead and white only behind, on the way towards the camera, inside the free part of
@@ -8235,8 +8240,10 @@ function oceanScene(T, canvas, opened=()=>{}) {
           paddle(lineup);
           const now=lineup.riders.find(o=>o.wave===r.wave && o.right===r.right);
           if (!now) break;
-          const {ahead,behind}=shoulderOf(now);
-          score+=3.2*ahead+.5*behind;
+          const {ahead,behind,gone}=shoulderOf(now);
+          score+=3.2*ahead+.5*behind-1.2*gone;
+          // Nor should a second one stand in the white water beside this ride.
+          for (const other of lineup.riders) if (other!==now && other.t>0 && other.t<other.ride && shoulderOf(other).ahead<.3) score-=.4;
           if (!shot?.near || !box) continue;
           const [x,y,nearer]=inShot(shot,box,now.x,.9,riderZ(uniforms,now.x,now.z));
           score+=.8*Math.min(1,nearer-1);
@@ -8251,6 +8258,11 @@ function oceanScene(T, canvas, opened=()=>{}) {
     }
     clock.value=kept;
     return best.time;
+  }
+  // Whether the feet of somebody at this place of the scene stand behind the card or below it.
+  function behindCard(x,y,z) {
+    feet.set(x,y,z).project(camera);
+    return feet.z<1 && (1-feet.y)/2*S.stage.h>S.stage.bottom;
   }
   // Where a point of the break lands in a solved picture, and how much nearer it is than its middle.
   function inShot(shot,{w,h},x,y,z) {
