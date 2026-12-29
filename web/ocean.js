@@ -1186,6 +1186,51 @@ function rockContact(texture, geometry, bearing, start) {
   texture.needsUpdate=true;
 }
 
+function raisedStack(vertices,indices,{outline,east,north,height,foot,needle},add) {
+  // At Agulha two inward notches fold over if pulled to the summit.
+  // Fair only upper rings, retaining the original measured waterline.
+  const upper=needle ? outline.map((p,i)=>p.map((x,k)=>
+    .68*x+.16*(outline[(i+1)%outline.length][k]+outline[(i+outline.length-1)%outline.length][k]))) : outline;
+  const rim=[],crown=[];
+  for(let i=0;i<outline.length;i++){
+    const a=outline[i], b=outline[(i+1)%outline.length];
+    const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));
+    for(let j=0;j<n;j++){
+      for (const [line,row] of [[outline,rim],[upper,crown]]) {
+        const u=line[i],v=line[(i+1)%line.length];
+        row.push([u[0]+(v[0]-u[0])*j/n-east,u[1]+(v[1]-u[1])*j/n-north]);
+      }
+    }
+  }
+  // Preserve the mapped waterline and summit elevations. Intermediate
+  // rings approximate the profiles of the spire and the lower island.
+  const radii=needle ? [1.15,1,.78,.60,.57,.55,.53,.49,.43,.32,.19,.09]:[1.08,1,.97,.99,.94,.91,.80,.65,.51,.36,.21,.1];
+  const levels=needle ? [0,0,.13,.21,.28,.41,.58,.72,.86,.95,.98,1]:[0,0,.17,.29,.54,.74,.93,1,1,1,1,1];
+  const m=rim.length;
+  for(let j=0;j<radii.length;j++){
+    const start=vertices.length/3;
+    for(let i=0;i<m;i++){
+      const [ex,ny]=(j<2 ? rim : crown)[i], a=2*Math.PI*i/m;
+      const cut=Math.max(0,Math.cos(13*a+1.2*Math.sin(5*a)))**6;
+      const seam=.53*Math.sin(7*a)+.28*Math.cos(22*a)+.2*Math.sin(31*a)-1.13*cut;
+      const r=j<2 ? radii[j] : Math.min(1,radii[j]*(1.+(.042+.055*levels[j])*seam+.021*Math.sin(i*2.57+j*1.8)));
+      const dx=ex*r, dy=ny*r, x=east+dx,y=north+dy;
+      const fissure=Math.max(0,Math.sin(dx*1.94-.52*dy+.36*Math.sin(dy)))**8;
+      const cap=needle ? 1 : .61+.39*Math.exp(-((dx+9)**2+(dy-1.4)**2)/33);
+      const rough=.48*seam+.24*Math.sin(dx*.8+dy*.35)-.45*fissure+.19*Math.sin(i*1.8+j*2.41);
+      const h=j===0 ? foot : j===1 ? 0 : Math.max(.1,Math.min(height,height*cap*levels[j]+rough*Math.min(1,r*3)));
+      add(x,h,y);
+      if(j){
+        const u=start+i,v=start+(i+1)%m;
+        indices.push(u-m,u,v-m,v-m,u,v);
+      }
+    }
+  }
+  const tip=vertices.length/3;
+  add(east,(needle ? 1 : .61)*height,north);
+  for(let i=0;i<m;i++)indices.push(tip-m+i,tip,tip-m+(i+1)%m);
+}
+
 function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,edgeProfile,clock,omega,k,face,incidence}) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
@@ -1273,48 +1318,8 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
       for(let i=start+n;i<vertices.length/3;i++) vertices[3*i+1]=foot+(height-foot)*(vertices[3*i+1]-foot)/Math.max(1e-5,peak-foot);
       continue;
     }
-    // At Agulha two inward notches fold over if pulled to the summit.
-    // Fair only upper rings, retaining the original measured waterline.
-    const upper=needle ? outline.map((p,i)=>p.map((x,k)=>
-      .68*x+.16*(outline[(i+1)%outline.length][k]+outline[(i+outline.length-1)%outline.length][k]))) : outline;
-    const rim=[],crown=[];
-    for(let i=0;i<outline.length;i++){
-      const a=outline[i], b=outline[(i+1)%outline.length];
-      const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));
-      for(let j=0;j<n;j++){
-        for (const [line,row] of [[outline,rim],[upper,crown]]) {
-          const u=line[i],v=line[(i+1)%line.length];
-          row.push([u[0]+(v[0]-u[0])*j/n-east,u[1]+(v[1]-u[1])*j/n-north]);
-        }
-      }
-    }
-    // Preserve the mapped waterline and summit elevations. Intermediate
-    // rings approximate the profiles of the spire and the lower island.
-    const radii=needle ? [1.15,1,.78,.60,.57,.55,.53,.49,.43,.32,.19,.09]:[1.08,1,.97,.99,.94,.91,.80,.65,.51,.36,.21,.1];
-    const levels=needle ? [0,0,.13,.21,.28,.41,.58,.72,.86,.95,.98,1]:[0,0,.17,.29,.54,.74,.93,1,1,1,1,1];
-    const m=rim.length;
-    for(let j=0;j<radii.length;j++){
-      const start=vertices.length/3;
-      for(let i=0;i<m;i++){
-        const [ex,ny]=(j<2 ? rim : crown)[i], a=2*Math.PI*i/m;
-        const cut=Math.max(0,Math.cos(13*a+1.2*Math.sin(5*a)))**6;
-        const seam=.53*Math.sin(7*a)+.28*Math.cos(22*a)+.2*Math.sin(31*a)-1.13*cut;
-        const r=j<2 ? radii[j] : Math.min(1,radii[j]*(1.+(.042+.055*levels[j])*seam+.021*Math.sin(i*2.57+j*1.8)));
-        const dx=ex*r, dy=ny*r, x=east+dx,y=north+dy;
-        const fissure=Math.max(0,Math.sin(dx*1.94-.52*dy+.36*Math.sin(dy)))**8;
-        const cap=needle ? 1 : .61+.39*Math.exp(-((dx+9)**2+(dy-1.4)**2)/33);
-        const rough=.48*seam+.24*Math.sin(dx*.8+dy*.35)-.45*fissure+.19*Math.sin(i*1.8+j*2.41);
-        const h=j===0 ? foot : j===1 ? 0 : Math.max(.1,Math.min(height,height*cap*levels[j]+rough*Math.min(1,r*3)));
-        vertices.push(c*x-s*y,h,-29-s*x-c*y);
-        if(j){
-          const u=start+i,v=start+(i+1)%m;
-          indices.push(u-m,u,v-m,v-m,u,v);
-        }
-      }
-    }
-    const tip=vertices.length/3;
-    vertices.push(c*east-s*north,(needle ? 1 : .61)*height,-29-s*east-c*north);
-    for(let i=0;i<m;i++)indices.push(tip-m+i,tip,tip-m+(i+1)%m);
+    raisedStack(vertices,indices,{outline,east,north,height,foot,needle},
+                (x,h,y)=>vertices.push(c*x-s*y,h,-29-s*x-c*y));
   }
   // Keep the full harbour outlines where they extend beyond the 20 m grid.
   // LiDAR gives a representative crest, not the side profile.
@@ -2148,6 +2153,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
     middle.set(view.x/1000-origin.x,view.z/1000-origin.y);
     morph.value=1-T.MathUtils.smoothstep(view.r,6000,14000);
     if (!morph.value || !survey.beaches) return;
+    if (!landmarks) landmarks=regionalStacks();
     const X=Math.round(view.x/1000)*1000,Z=Math.round(view.z/1000)*1000;
     if (tileMid.x===X && tileMid.y===Z) return;
     tileMid.set(X,Z);
@@ -2276,6 +2282,54 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
     layer.append(button);
     return {spot,button,x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
   });
+  // The coastal grid cannot resolve isolated spires outside the beach
+  // survey. Reuse the local outline and profile in regional metres.
+  let landmarks;
+  function regionalStacks(){
+    const vertices=[],indices=[],seen=new Set(),summits=[];
+    for(const m of markers) for(const rock of survey.rocks[m.spot.id]){
+      if(!rock.way || seen.has(rock.way))continue;
+      seen.add(rock.way);
+      const [east,north]=rock.xy, outline=rock.outline.slice();
+      if(outline[0].every((v,i)=>v===outline.at(-1)[i])) outline.pop();
+      summits.push({x:m.x+east,z:m.z-north,height:rock.top});
+      raisedStack(vertices,indices,{outline,east,north,height:rock.top,foot:rock.foot??-3,needle:true},
+                  (x,h,y)=>vertices.push(m.x+x,h,m.z-y));
+    }
+    const geo=new T.BufferGeometry();
+    geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    const mesh=new T.Mesh(geo,new T.ShaderMaterial({
+      side:T.DoubleSide,transparent:true,uniforms:{seaLevel,sceneTint,opacityScale,detail,grain:{value:grain}},
+      vertexShader:`
+        uniform float seaLevel;
+        varying vec3 world,slope,bed;
+        void main(){
+          bed=position;
+          slope=normal;
+          world=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,seaLevel,0.);
+          gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
+        }`,
+      fragmentShader:atmosphere+`
+        uniform float detail,opacityScale;
+        uniform sampler2D grain;
+        varying vec3 world,slope,bed;
+        void main(){
+          if(detail>0. || world.y<0.) discard;
+          vec2 uv=vec2(bed.x+.37*bed.z,bed.y);
+          float seams=texture2D(grain,uv*vec2(.024,.007)).r;
+          float side=dot(normalize(slope),normalize(vec3(-.6,.8,.2)));
+          vec3 c=vec3(.32,.29,.245)*(.43+.41*side+.53*seams);
+          c*=.62+.38*smoothstep(.0,2.,world.y);
+          gl_FragColor=vec4(air(c,world,1.),opacityScale);
+        }`
+    }));
+    mesh.scale.setScalar(.001);
+    mesh.renderOrder=3;
+    region.add(mesh);
+    return {mesh,summits,height:coastHeight(geo,20)};
+  }
   // Store the camera in regional metres. Transform its focus and every pin
   // together when the local origin moves to a beach.
   region.scale.setScalar(1000);
@@ -2326,6 +2380,19 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint) {
 
   return {
     detail,update,region,opacityScale,altitude,
+    landmarkAt(x,z) {
+      return landmarks ? landmarks.height(x,z)-seaLevel.value : -Infinity;
+    },
+    minRange(view) {
+      // Allow close inspection only where there is surveyed geometry.
+      let range=700;
+      if (landmarks) for(const p of landmarks.summits)
+        range=Math.min(range,Math.max(2*p.height,Math.hypot(view.x-p.x,view.z-p.z)));
+      return range;
+    },
+    showLandmarks(visible) {
+      if (landmarks) landmarks.mesh.visible=visible;
+    },
     locations:markers,
     anchor(spot, offshore) {
       const m = markers.find(entry=>entry.spot===spot);
@@ -2756,12 +2823,15 @@ function oceanScene(T, canvas) {
       camera.near = Math.max(.16,view.r*.001);
       camera.fov=lens(view.r,local);
       camera.updateProjectionMatrix();
-      const floor=floorAt(view.x,view.z);
+      // Frame an isolated spire at half-height, with full eye clearance.
+      overview.showLandmarks(near<1 && view.r<14000);
+      const floor=Math.max(floorAt(view.x,view.z),.5*overview.landmarkAt(view.x,view.z));
       const eyeX=focus.x+reach*Math.sin(az), eyeZ=focus.z+reach*Math.cos(az);
       const rock=near>0 ? coast.geometry.userData.height(eyeX,eyeZ-coast.position.z) : -Infinity;
       const under=Number.isFinite(rock) ? Math.max(0,rock-uniforms.tide.value)
         : floorAt(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
-      let height=Math.max(floor+view.r*Math.sin(lift),under+2,1.6+uniforms.face.value*.65);
+      const peak=overview.landmarkAt(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
+      let height=Math.max(floor+view.r*Math.sin(lift),under+2,peak+2,1.6+uniforms.face.value*.65);
       // During the blend the regional terrain can sit above the survey.
       if (near>0 && near<1) {
         const terrain=overview.altitude(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
@@ -2853,12 +2923,12 @@ function oceanScene(T, canvas) {
       if (h[0]!=null && h[1]!=null) selectBeach(nearest.spot.id);
     }
     manual=false;
-    if (S.overview) target=Math.max(target,700);
+    if (S.overview) target=Math.max(target,overview.minRange(view));
   }
   function zoom(factor,clientX,clientY) {
     steer();
     const before=target;
-    target=clamp(target*factor,S.overview ? 700 : 8,maxRange);
+    target=clamp(target*factor,S.overview ? overview.minRange(view) : 8,maxRange);
     if (clientX!=null && view.pitch>.35) {
       // Intersect the pointer ray with the plane through the focus. Move
       // the target in proportion to the zoom, keeping that point under it.
