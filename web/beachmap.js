@@ -273,7 +273,7 @@ function beachMap(host, opts) {
     }
     if (!readGround()) return [near, far];
     const mid = near.map(p => p[1]).sort((x, y) => x - y)[near.length >> 1], keep = near.map((p, i) => Math.abs(p[1] - mid) < 22 && i);
-    return [near, far].map(l => l.filter((_, i) => keep[i] !== false).map(([s, i]) => step(step([u, v], a + 90, s), a, i)));
+    return [near, far].map(l => l.filter((_, i) => keep[i] !== false)).map(l => l.map(([s, i], n) => step(step([u, v], a + 90, s), a, ((l[n - 1] || l[n])[1] + 2 * i + (l[n + 1] || l[n])[1]) / 4)));
   }
   function way() {                                                // what we know about the way out: a line, or the reason for none
     const m = M(), lv = S.level, all = day().paddle, w = all && all[lv] && all[lv][id()], rank = ["beginner", "advanced", "expert"].indexOf(lv);
@@ -383,7 +383,7 @@ function beachMap(host, opts) {
       const sea = q => q[3] ? q : step(edge(q, q[2]), q[2], 34);
       if (Math.abs(along) >= .1) for (const q of m.flow.m) { const p = sea(q); arrows.push([X(p), Y(p), q[2] + (along > 0 ? 90 : -90), 1]); }
       for (const side of ["l", "r"]) if (where === "both ends" || where === (side === "l" ? "left end" : "right end")) { const q = m.flow[side], p = step(sea(q), q[2], q[3] ? 0 : 14); arrows.push([X(p), Y(p), q[2], 0]); }
-      if (!arrows.length) for (const q of m.flow.m) { const p = sea(q); arrows.push([X(p), Y(p), q[2], 1]); }      // no push and no fixed place: out, all along
+      if (!arrows.length && !shown.has("current")) for (const q of m.flow.m) { const p = sea(q); arrows.push([X(p), Y(p), q[2], 1]); }      // no push and no fixed place: out, all along
       flow = () => {                                              // where nothing else is, two along the beach at most
         const free = (list, tight) => {
           let sideways = 0;
@@ -397,6 +397,7 @@ function beachMap(host, opts) {
         };
         const nudged = [0, 14, 28, 44, -14].flatMap(n => arrows.map(([x, y, a, s]) => [x, y - n, a, s]));
         let draw = free(arrows);
+        if (!draw.length && shown.has("current")) return "";      // a rip on the map shows it already
         if (!draw.length) draw = free(nudged);
         if (!draw.length) draw = free(nudged, true).slice(0, 1);      // crowded: one arrow at least
         if (!draw.length) return "";
@@ -469,7 +470,8 @@ function beachMap(host, opts) {
       shown.add("stand");
       first.push({key: "stand", n: null, kind: "stand", title: route.title, text: route.none, tone: "good"});
     } else {
-      const spot = route.hint || m.stand || m.in, p = step(edge(spot, spot[2]), spot[2], route.hint ? -6 : -22 / k), x = X(p), y = Y(p), key = route.stop ? "stop" : "out";
+      const home = X(edge(m.in, m.in[2])), beside = m.flow.m.filter(q => !q[3] && X(q) > 80 && X(q) < W - 80).sort((a, b) => Math.abs(X(b) - home) - Math.abs(X(a) - home))[0];
+      const spot = route.hint || !route.stop && beside || m.stand || m.in, p = step(edge(spot, spot[2]), spot[2], route.hint ? -6 : -22 / k), x = X(p), y = Y(p), key = route.stop ? "stop" : "out";
       if (route.hint && inFrame(x, y, 12)) {
         top.unshift(group("out", `<circle class="bm-maybe" cx="${f1(x)}" cy="${f1(y)}" r="${R}"/><text class="bm-q" x="${f1(x)}" y="${f1(y)}" dy=".355em">?</text>`));
         boxes.push(box(x, y, 2 * R + 2, 2 * R + 2, "out"));
@@ -480,16 +482,16 @@ function beachMap(host, opts) {
     }
 
     // back to the sand
-    if (!beginner) {
+    if (!beginner && !route.stop) {
       const p = edge(m.in, m.in[2]), a = m.in[2], far = step(p, a, clamp((face() || .6) * m.brk[0] * .55, 30 / k, 48 / k + 10)), x = X(p), y = Y(p), x2 = X(far), y2 = Y(far);
       if (inFrame(x, y, 8)) {
         const free = !soft.concat(boxes).some(o => hit(box((x + x2) / 2, (y + y2) / 2, 8 + Math.abs(x - x2), Math.abs(y - y2) - R), o));
         mid.push(group("in", `${free ? `<path class="bm-inback" d="${path([[x2, y2], [x, y]])}"/><path class="bm-in" d="${path([[x2, y2], [x, y]])}"/>` : ""}<circle class="bm-end" cx="${f1(x)}" cy="${f1(y)}" r="${R - 2}"/>${arrow(x, y, a + 180, R * .48, "bm-inarrow")}`));
         boxes.push(box(x, y, 2 * R, 2 * R, "in")); shown.add("in");
         if (free) soft.push(box(mix(x, x2, .5), mix(y, y2, .5), 12, 20), box(x2, y2, 12, 14));
-        names.push({text: "Come in here", x, y, gap: R - 2, key: "in", rank: 1, must: 1, down: 1});
+        names.push({text: "Back to the sand", x, y, gap: R - 2, key: "in", rank: 1, must: 1, down: 1});
       }
-      list.push({key: "in", n: null, kind: "in", title: "Come in here", text: m.in_t, tone: null});
+      list.push({key: "in", n: null, kind: "in", title: "Back to the sand", text: m.in_t, tone: null});
     }
 
     // car park and steps
@@ -521,9 +523,9 @@ function beachMap(host, opts) {
       for (const far of q.plate ? [0, 12, 24, 38, 54, 72, 96, 130] : q.gap < 1 ? [0, 14, 26, 40] : [4, 10, 18, 30, 44, 62, 84, 110]) for (let a = 0; a < 360; a += 22.5) {
         const s = Math.sin(a * RAD), t = -Math.cos(a * RAD), reach = q.gap + far, x = q.x + s * (reach + w / 2 * Math.abs(s)), y = q.y + t * (reach + h / 2 * Math.abs(t)), b = box(x, y, w, h, q.key);
         if (b.x < 7 || b.y < 7 || b.x + w > W - 7 || b.y + h > H - 7 || boxes.some(o => hit(b, o, 3))) continue;
-        let cost = far * 1.1 + 26 * soft.filter(o => hit(b, o, 1)).length;
+        let cost = far * 1.1 + (q.plate ? 70 : 26) * soft.filter(o => hit(b, o, 1)).length;
         if (q.up) cost += 9 * (1 - Math.cos(a * RAD));
-        if (q.key === "out" || q.down) cost += 10 * (1 + Math.cos(a * RAD));
+        if (q.key === "out" || q.down) cost += (q.plate ? 30 : 10) * (1 + Math.cos(a * RAD));
         if (!best || cost < best.cost) best = {cost, b, far, x, y};
       }
       if (!best || !q.must && best.cost > (q.rank === 3 ? small ? 50 : 120 : q.rank === 5 ? 30 : 90)) continue;
@@ -533,7 +535,7 @@ function beachMap(host, opts) {
     }
 
     if (small) stairs();
-    if (parked) list.push({key: "park", n: null, kind: "park", title: parked, text: m.walk, tone: null});
+    if (parked) list.push({key: "park", n: null, kind: "park", title: parked, text: (parked[0] === "S" ? "The car park is off this map. " : "") + m.walk, tone: null});
     const flowing = flow();
     crowd = crowd.filter(([x, y]) => inFrame(x, y, 6) && !boxes.some(o => hit(box(x, y, 5, 5), o, 1)));
     if (crowd.length > 2) shown.add("crowd"), mid.unshift(group("crowd", crowd.map(([x, y]) => `<circle class="bm-person" cx="${f1(x)}" cy="${f1(y)}" r="${small ? 2.2 : 3}"/>`).join("")));
@@ -570,6 +572,11 @@ function beachMap(host, opts) {
         const see = 28 * (r - l) / w, wide = extent(q)[0], L = Math.min(l, q.p[0] + wide - see), R = Math.max(r, q.p[0] - wide + see);
         if (R - L < 800) [l, r] = [L, R];
       }
+    }
+    const pulls = light.map(i => ((day().current || {})[id()] || [])[i]).filter(c => c && c[2] > 1).map(c => c[3]);      // the end where a strong current goes out
+    for (const [side, q] of [["left end", m.flow.l], ["right end", m.flow.r]]) if (pulls.includes(side) || pulls.includes("both ends")) {
+      const pad = 34 * (r - l) / w, L = Math.min(l, q[0] - pad), R = Math.max(r, q[0] + pad);
+      if (R - L < 860) [l, r] = [L, R];
     }
     for (const x of S.level === "beginner" ? m.stand ? [m.stand[0]] : [] : u) { const pad = arms * (r - l) / w; l = Math.min(l, x - pad); r = Math.max(r, x + pad); }
     const wide = r - l;
