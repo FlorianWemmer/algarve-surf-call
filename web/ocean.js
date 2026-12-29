@@ -465,8 +465,14 @@ vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
   if(j.w>0.){
     float w=smoothstep(.0,.25,j.w)*smoothstep(-.45,0.,j.z)*(1.-smoothstep(1.28,1.85,j.z));
     float s=(p.z-C.z)/max(.01,j.x*j.w);
-    float wall=C.y-j.y*j.w*cavity(s);
-    if(s>0.) p.y=mix(p.y,wall,w*(1.-smoothstep(1.25,5.3,s)));
+    // As the sheet settles, round the join to the incoming swell.
+    // Quadratic blend of max(s,0) with matching slopes at both ends.
+    float settle=smoothstep(1.,1.28,j.z);
+    float edge=max(0.,.425-abs(s));
+    float arc=max(s,0.)+settle*edge*edge/1.7;
+    float top=s>0. ? mix(C.y,p.y,settle*(1.-smoothstep(0.,.85,s))) : p.y;
+    float wall=top-j.y*j.w*cavity(arc);
+    p.y=mix(p.y,wall,w*(1.-smoothstep(1.25,5.3,s)));
     // Roll the near-impact jet into a spreading band of aerated water.
     float crash=w*smoothstep(.9,1.08,j.z)*(1.-smoothstep(1.25,1.85,j.z));
     float splash=jetSplash(s,j.z,crash);
