@@ -3232,6 +3232,11 @@ function makeRider(T,scene,sea,camera,contact) {
   function tailFoot(deck,sole,length) {
     return point(.07,deck+.045+sole,-.72*length);
   }
+  // Inside the break the pitching lip can be spent while a deep
+  // roller still crosses both outbound and returning paddlers.
+  function needsDive(wall,d) {
+    return wall.dives || (wall.height>1.05 && wall.roller>.55 && wall.bank-d>5);
+  }
   function divePose(dt,section,skill,length) {
     let hit=0, stop=0;
     if (Math.abs(dt)<1.82 && sea.face.value>1 && direction.y>=.3) {
@@ -3357,8 +3362,7 @@ function makeRider(T,scene,sea,camera,contact) {
     const elapsed=(phase-peak)/sea.omega.value;
     const wall=sectionAt(x,-z,clock-elapsed,peak);
     // A spent bore can still reach a paddler well inside the bank.
-    const dive=t>leg+pause && t<cycle-4 && distance-at>12 && wall.height>1.05 &&
-      (wall.dives || wall.roller>.55 && wall.bank+z>5);
+    const dive=t>leg+pause && t<cycle-4 && distance-at>12 && needsDive(wall,-z);
     const dt=elapsed/Math.min(1,tau/sea.omega.value/6);
     const brace=dive ? smooth(dt,-2.8,-1.85)*(1-smooth(dt,1.35,2.7)) : 0;
     return {...wall,yaw,travelYaw:0,distance:-at,track:0,
@@ -3693,8 +3697,9 @@ function makeRider(T,scene,sea,camera,contact) {
     // Relative speed matters as the board paddles into an approaching crest.
     const phase = boardPhase(anchor.x,anchor.z)-slot.start*tau;
     const n=Math.round(phase/tau);
-    let dt=Infinity, encounter;
-    if (!easy && n>0 && n<slot.length && t>ride+.45 && t<end-2) {
+    let dt=Infinity, encounter, releaseBoard=false;
+    const isolated=easy && !lane && route.bases.length<=1;
+    if ((!easy || isolated) && n>0 && n<slot.length && t>ride+.45 && t<end-2) {
       // Solve for crest arrival along the smooth return path. Sample the
       // wave there so a changing section cannot cancel a dive mid-stroke.
       const relative=direction.x*(home-x)+direction.y*(z-start);
@@ -3707,16 +3712,27 @@ function makeRider(T,scene,sea,camera,contact) {
         sec-=residual/(omega+k*relative*rate);
       }
       const u=progress(sec-ride-.35), span=Math.min(1,period/6);
-      encounter=sectionAt(lerp(x,home,u),-lerp(z,start,u),elapsed+sec+2,(slot.start+n)*tau);
-      if (sec>ride+.45+1.82*span && sec<end-2-1.28*span && encounter.dives) {
-        dt=(t-sec)/span;
+      const depthAtCrest=-lerp(z,start,u);
+      encounter=sectionAt(lerp(x,home,u),depthAtCrest,elapsed+sec+2,(slot.start+n)*tau);
+      if (sec>ride+.45+1.82*span && sec<end-2-1.28*span && needsDive(encounter,depthAtCrest)) {
+        releaseBoard=isolated && period>=9 && encounter.height>1.5 && sec>ride+3 && sec<end-5 &&
+          route.bases.every(b=>!b.trip && Math.abs(b.x-lerp(x,home,u))>5);
+        if (!easy || releaseBoard) dt=(t-sec)/span;
         const window=dt<0 ? sec-ride-.45 : end-2-sec;
         const track=(1-smooth(Math.abs(t-sec),(dt<0 ? 1.82 : 1.28)*span,window))*(1-smooth(Math.abs(phase-n*tau),1.8,Math.PI));
-        correctDrift(track,encounter.height,encounter.breaking);
+        if (!easy || releaseBoard) correctDrift(track,encounter.height,encounter.breaking);
       }
     }
     const boardScale = visitor ? 1.05+.12*Math.sin(4.8*visitor.i) : easy ? 1.15 : 1;
-    const {grip,press,kick,duck:tuck}=divePose(dt,encounter,skill,boardScale);
+    // Slide clear of the floating board, swim under the roller and
+    // rejoin it after the crest. The board stays on the surface.
+    const away=releaseBoard ? smooth(dt,-2.05,-1.18)*(1-smooth(dt,1.24,2.68)) : 0;
+    let {grip,press,kick,duck:tuck}=divePose(dt,encounter,releaseBoard ? 1 : skill,boardScale);
+    if (away) {
+      grip=press=kick=0;
+      tuck=smooth(dt,-1.42,-.63)*(1-smooth(dt,.22,1.39));
+      dive.set(0,0);
+    }
     if (visitor && joining>0) {
       const {stance,duck}=board.geometry.attributes;
       anchor.x=lerp(anchor.x,stance.getX(board.count),joining);
@@ -3748,10 +3764,16 @@ function makeRider(T,scene,sea,camera,contact) {
     const tilt = pearl*.31, shift = point(0,.031,-.22*pearl);
     // Use the same loaded trim before takeoff. A board planing,
     // separated from its rider or already in a dive needs no offset.
-    anchor.y=-.061*(1-push)*(1-tuck)*(1-separation);
+    anchor.y=-.061*(1-push)*(1-(away ? 0 : tuck))*(1-separation)+.058*away;
     bone.rotation.x = tilt;
     const beam=visitor ? 1+.05*Math.sin(2.4*visitor.i) : boardScale;
     part(shift,beam,1,boardScale,visitor ? boards[visitor.i%boards.length] : lane===9 ? boards[2] : lane>0 ? boards[1] : lane===-10 ? boards[3] : rail,board);
+    if (away) {
+      dive.set(tuck,-.4*smooth(dt,-1.55,-.92)*(1-smooth(dt,-.84,-.36))+.23*tuck*smooth(dt,-.36,.2));
+      anchor.y=-.061-.13*away;
+      anchor.x+=away*(route.bases[0]?.x>home ? -.92 : .92);
+      anchor.z-=away*(.4+.74*smooth(dt,-.42,.64));
+    }
     falling = flight>0 && recovery<1;
     if (falling) {
       const arc=flight*(launch-4.905*flight);
@@ -3820,6 +3842,7 @@ function makeRider(T,scene,sea,camera,contact) {
       hand.x+=.42*side*clear;
       hand.y+=.26*clear;
       gripRail(hand,side,grip,shift.y,beam,boardScale);
+      if(away) hand.lerp(point(.15*side,.08,.92),away);
       // Clear the lead elbow while the front knee swings in and out.
       const reach=side>0 ? smooth(t,.64,1.05)*drop*(2-drop) : smooth(t,.66,1.2)*drop;
       // The front hand guides the line, the trailing arm balances the turn.

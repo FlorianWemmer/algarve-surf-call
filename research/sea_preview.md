@@ -60,6 +60,8 @@ Central paddlers above beginner level look back and start the approach up to 4.4
 
 On open faces, skilled riders angle the board into the shoulder during the drop. The extra lateral speed scales with the square root of gravity times face height, capped at the crest speed. This is an animation estimate. A shorter line leaves room for another surfer or the paddle back.
 
+Both the paddle out and the return can meet whitewater after the pitching lip is gone. The animation checks the roller at the predicted crossing. An isolated beginner on a larger broken wave can slide off early and swim beneath it while the board floats. These illustrative events do not predict behaviour or give instructions.
+
 A steepening lip across the line can knock a rider off. Solo and competing riders use the same illustrative threshold for lip growth. The rider separates from the board on a gravity-driven arc and resurfaces. It does not estimate the risk of falling.
 
 The local mesh includes breakwaters with closed OpenStreetMap outlines and a crest height in the terrain survey. Their decks use one elevation per outline. The vertical sides are approximate. Open lines do not establish the width of a structure.
