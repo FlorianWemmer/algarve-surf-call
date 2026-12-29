@@ -137,6 +137,18 @@ function nextSetTime(clock,period,interval,plan) {
   return next*period-setApproach+1e-6;
 }
 
+// The first main wave stands up as its crest passes the centre and peels
+// across the picture this much later. A still view opens in between.
+const peelTime=1.2;
+function breakTime(clock,period,interval,plan) {
+  return nextSetTime(clock,period,interval,plan)+setApproach+2+peelTime;
+}
+// Ease from 0 to 1. A flight that is redirected keeps its climb rate as `push`.
+function glide(u,push=0) {
+  u=Math.min(1,Math.max(0,u));
+  return u*u*(3-2*u)+push*u*(1-u)*(1-u);
+}
+
 function bankTangent(arc,width) {
   return width ? (arc[centreIndex+1]-arc[centreIndex-1])*4/width : 0;
 }
@@ -5931,16 +5943,34 @@ function oceanScene(T, canvas) {
   };
   let view = aerial(), target = view.r, maxRange=target*1.18, flight, coast, beach, bearing = 0;
   let regional = true, fitted = true, manual = false;
-  let framingSet=null;
-  function travel(to) {
+  let framingSet=null, waiting=null;
+  function travel(to,leg) {
     framingSet=null;
     target = to.r;
     if (reduce.matches) { view=to; flight=null; }
     else {
       const yaw = to.yaw-view.yaw;
-      flight={from:{...view},to,start:performance.now(),turn:Math.atan2(Math.sin(yaw),Math.cos(yaw))};
+      flight={from:{...view},to,start:performance.now(),turn:Math.atan2(Math.sin(yaw),Math.cos(yaw)),leg};
     }
     invalidate();
+  }
+  // Behind the page the next beach is reached over the coast map, in one
+  // movement of two legs. The map covers the change of beach at the top.
+  const climb=1450;
+  function depart(h,spot) {
+    if (waiting?.spot===spot) { waiting.h=h; return; }
+    waiting={h,spot};
+    new Image().src='land/'+spot.id+'.webp';
+    const map=aerial(), to=overview.locations.find(m=>m.spot===spot);
+    // Lean the map towards both beaches, so that it glides while it turns.
+    const lean=m=>({x:lerp(map.x,m.x,.15),z:lerp(map.z,m.z,.15)});
+    const height=Math.log(map.r/view.r);
+    const length=climb*clamp(Math.sqrt(height/Math.log(map.r/17)),.4,1);
+    const push=height>.05 ? clamp((flight?.leg?.rate??0)*length/height,-2,3) : 0;
+    const over=lean(to);
+    regional=true;
+    fitted=false;
+    travel({...map,...over},{time:0,length,push,rate:0,pan:[lean(view.r<map.r*.3 ? beach : view),over]});
   }
   function animate(ms,dt) {
     if (!flight) {
@@ -5956,13 +5986,31 @@ function oceanScene(T, canvas) {
       if (Math.abs(target-view.r)<.02) view.r=target;
       return;
     }
-    const {from,to,start,turn} = flight;
-    const t=smoothstep(ms-start,0,1350);
+    const {from,to,start,turn,leg,landing} = flight;
+    // A slow frame, such as the change of beach, delays a leg but never skips a part of it.
+    if (leg) leg.time+=Math.min(60,1000*dt);
+    const u=leg ? leg.time/leg.length : (ms-start)/1350;
+    const t=leg ? glide(u,leg.push) : smoothstep(ms-start,0,1350);
     const r=Math.exp(lerp(Math.log(from.r),Math.log(to.r),t));
+    if (leg) {
+      leg.rate=Math.log(r/view.r)/Math.max(1,Math.min(60,1000*dt));
+      const [a,b]=leg.pan, over=glide(leg.down ? .5+u : u-.5);
+      Object.assign(leg.down ? from : to,{x:lerp(a.x,b.x,over),z:lerp(a.z,b.z,over)});
+    }
+    // The set runs with the approach, also while the map hides the water.
+    if (landing!=null) uniforms.clock.value=landing-Math.max(0,1-u)*(leg?.length??1350)/1000;
     // Keep the destination in frame while descending across several decades.
     const f=Math.abs(to.r-from.r)>1 ? (r-from.r)/(to.r-from.r) : t;
     view={r,x:lerp(from.x,to.x,f),z:lerp(from.z,to.z,f),yaw:from.yaw+turn*t,pitch:lerp(from.pitch,to.pitch,t)};
-    if (t>=1) { view=to; flight=null; }
+    if (u>=1) {
+      view=to;
+      flight=null;
+      if (waiting) {
+        const {h,spot}=waiting;
+        waiting=null;
+        show(h,spot,leg.pan);
+      }
+    }
   }
   function steer() {
     framingSet=null;
@@ -6183,7 +6231,7 @@ function oceanScene(T, canvas) {
         lit=ms; castLight(canvas,.5-.5*Math.tan(Math.asin(clamp(-look.y,-1,1)))/half,turn,Math.atan(half*camera.aspect)*180/Math.PI);
       }
     }
-    if ((moving && (waterGroup.visible || preview)) || blending || flight || view.r!==target) frame=requestAnimationFrame(render);
+    if (!frame && ((moving && (waterGroup.visible || preview)) || blending || flight || view.r!==target)) frame=requestAnimationFrame(render);
   }
   function invalidate() {
     dirty = true;
@@ -6397,7 +6445,7 @@ function oceanScene(T, canvas) {
       tap = null;
     } else tap=e;
   });
-  return (h, spot) => {
+  function show(h, spot, pan) {
     const changed=regional!==S.overview;
     regional=S.overview;
     // The region keeps the last beach's coordinate frame even when
@@ -6428,9 +6476,8 @@ function oceanScene(T, canvas) {
     }
     fitted=false;
     mirroredTime=-Infinity; // A paused hour or level change also moves the riders.
-    const fresh=beach?.spot!==spot;
+    const fresh=beach?.spot!==spot, first=!coast;
     if (fresh) {
-      const first=!coast;
       if (coast) {
         reflected.remove(coast);
         coast.traverse(o=>{o.geometry.dispose();o.material.dispose()});
@@ -6489,6 +6536,17 @@ function oceanScene(T, canvas) {
       home();
     }
     setTrains(uniforms,section,offset,width,arc,h,period,uniforms.tide.value,smoothstep);
+    if (S.mode==='still' && (fresh || changed)) {
+      // Come down to the wave, or open on it when there is nothing to fly from.
+      if (pan && flight) flight.leg={time:0,length:climb,push:0,rate:0,pan,down:true};
+      else if (!changed || first) { view=homePose(0); flight=null; overview.detail.value=1; }
+    }
+    if (S.mode==='still' && (fresh || changed || flight?.landing!=null)) {
+      // Paused, the picture keeps the breaking wave itself.
+      const landing=h[0] ? breakTime(0,period,uniforms.interval.value,uniforms.setPlan.value)-(moving ? peelTime : 0) : 0;
+      uniforms.clock.value=landing;
+      if (flight) flight.landing=landing;
+    }
     const k=uniforms.k.value, kh=k*Math.max(.2,h[0]/.78);
     uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
     lineup=placeLineup(section,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value,D.hours[S.hour]);
@@ -6505,5 +6563,12 @@ function oceanScene(T, canvas) {
     edgeProfile.needsUpdate=true;
     profileHeight.needsUpdate=profileRoller.needsUpdate=true;
     invalidate();
+  }
+  return (h, spot) => {
+    // Fly only from a beach that is in the picture. Another hour of the same beach stays there.
+    const flying=S.mode==='still' && visible && beach && !S.overview && !reduce.matches;
+    if (flying && (waiting || (!regional && beach.spot!==spot))) return depart(h,spot);
+    waiting=null;
+    show(h,spot);
   };
 }
