@@ -391,6 +391,16 @@ function surfFacts(D) {
       limits: `${then ? `After ${until} ${then}. ` : ""}${fits ? `Waves under ${m1(Math.min(fits[0], face))} m are too small, over ${m1(Math.max(fits[1], face))} m too big.` : ""}`.trim() || null, confidence: sure};
   }
 
+  // Why hour n is worse than the best hour: the one thing that falls off most, or null
+  function lower(day, n, best, spot, who) {
+    const q = person(who), A = day.h[spot][n], B = day.h[spot][best], c = curve(q);
+    if (!covered(A) || !covered(B)) return null;
+    const t = tideAt(day, n), u = tideAt(day, best), ratio = (a, b) => b ? a / b : 1;
+    const drops = [[ratio(surface(day, spot, n), surface(day, spot, best)), "more wind on the waves"], [t && u ? ratio(tideFit(spot, t.part) ?? 1, tideFit(spot, u.part) ?? 1) : 1, t && u && t.part > u.part ? "the tide is too high" : "the tide is too low"],
+      [ratio(lerp(A[0], c), lerp(B[0], c)), A[0] > B[0] ? "the waves get too big for you" : "the waves are smaller"], [ratio(1 - Math.max(0, A[9] - .15), 1 - Math.max(0, B[9] - .15)), "more waves break all at once"]].sort((a, b) => a[0] - b[0]);
+    return drops[0][0] < .95 ? drops[0][1] : null;
+  }
+
   // The day's word, one step lower at a sheltered beach nobody in the group has looked at
   function confidence(q, day, id, N) {
     const step = Math.max(0, {high: 2, medium: 1, low: 0}[day.conf] - (P.spots[id].unseen ? 1 : 0)), word = ["Low", "Medium", "High"][step];
@@ -534,7 +544,7 @@ function surfFacts(D) {
     paddle: "Strong currents and big waves need strong arms. We leave out what is too much.",
   }, id);
 
-  return {at, row, verdict, before, level, board, stance, paddleFitness, ask, size, windWord, compass, range: (day, h, spot, who, score) => range(person(who), spot, day.h[spot][h][5], day.h[spot][h][0], score)};
+  return {at, row, verdict, before, lower, level, board, stance, paddleFitness, ask, size, windWord, compass, range: (day, h, spot, who, score) => range(person(who), spot, day.h[spot][h][5], day.h[spot][h][0], score)};
 }
 // The whole vocabulary of web/icons.js. Only these names are used
 surfFacts.icons = ["wave", "sets", "left", "right", "both", "peel", "closeout", "power", "wind", "offshore", "onshore", "crossshore", "tide-up", "tide-down", "tide-high", "tide-low", "current", "crowd-1", "crowd-2", "crowd-3",

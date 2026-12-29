@@ -72,8 +72,9 @@ main{max-width:var(--max);margin-inline:auto;padding-inline:max(var(--gut),env(s
 #daysFor{max-width:var(--max);margin-inline:auto;padding:2px var(--gut) 0;font-size:13px;color:var(--soft)}
 #days{position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 1px var(--line)}
 #days ol{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:var(--max);margin-inline:auto;padding:4px var(--gut) 6px;scroll-padding-inline:var(--gut)}
-#days li{flex:1 0 68px}
+#days li{flex:1 0 76px}
 #days button{width:100%;display:grid;justify-items:center;gap:4px;padding:6px 4px 8px;border-radius:12px;font-size:14px;line-height:1.2;color:var(--soft);white-space:nowrap}
+#days .where{display:none;font-size:13px;font-weight:400}
 #days button:hover{background:var(--sea-tint)}
 #days [aria-current]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 2px var(--sea)}
 
@@ -405,6 +406,7 @@ body:has(#scene.full){overflow:hidden}
  #done .side{display:inline-flex}.inflow{display:none}
  #who .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
 }
+@media(min-width:1280px){#days .where{display:block}}
 @media(min-width:1700px){
  :root{--max:1680px}
  #home{grid-template-columns:minmax(0,1fr) 700px}
