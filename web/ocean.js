@@ -2968,8 +2968,9 @@ function makeRider(T,scene,sea,camera,contact) {
     part(head,1,1,1,skin,heads);
     for (const side of [-1,1]) {
       const socket = hip.clone().addScaledVector(across,.088*side);
-      // Rear foot under the hips first. Lift each foot clear of the deck.
-      const step = (side<0 ? smooth(t,.43,.95) : smooth(t,.59,1.18))*drop;
+      // Tuck the knees out while pushing, then land the rear foot just after hand release.
+      // Borgonovo-Santos et al. (2021), doi:10.3390/s21051783.
+      const step = (side<0 ? smooth(t,.34,.79) : smooth(t,.42,.94))*drop;
       const sweep=Math.sin(Math.PI*step);
       const foot = point(.094*side,.147,-1.07).lerp(point(.022*side,.105,.317*side-.081),step);
       foot.x+=side*.11*sweep;
@@ -2979,7 +2980,7 @@ function makeRider(T,scene,sea,camera,contact) {
       // Keep the knees drawn until the body has rolled upright underwater.
       if (falling) foot.lerp(point(.14*side,.1,-.47+.08*side),
         smooth(flight,.70,1.12)*(1-smooth(flight,1.55,2)));
-      const bend = Math.PI/2+(side<0 ? 1.84 : -4.03)*step;
+      const bend = Math.PI/2+(side<0 ? 1.84 : -4.03)*step-side*1.78*smooth(t,0,.3)*(drop-step);
       const bendY=Math.SQRT1_2*Math.sin(bend);
       const knee = joint(socket,foot,point(Math.cos(bend),bendY,-bendY),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
       limb(socket,knee,.094);
@@ -3000,7 +3001,7 @@ function makeRider(T,scene,sea,camera,contact) {
       hand.y+=.26*clear;
       hand.lerp(point(.23*side,.056,.33),grip);
       // Clear the lead elbow while the front knee swings in and out.
-      const reach=side>0 ? smooth(t,.55,1.05)*drop*(2-drop) : stand;
+      const reach=side>0 ? smooth(t,.64,1.05)*drop*(2-drop) : smooth(t,.66,1.2)*drop;
       hand.lerp(shoulder.clone().add(point(.32*side-.14*load,-.22+.08*side-(side>0 ? .47 : .05)*squat,.39*side)),reach);
       const elbow = joint(shoulder,hand,point(0,.7-1.65*stand,-.44),.33,point(side,0,0));
       limb(shoulder,elbow,.057);
