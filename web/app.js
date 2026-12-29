@@ -1029,18 +1029,22 @@ function daylight() {
   root.setProperty('--water', early ? '#2b86ab' : '#3a559f');
   root.setProperty('--sky', grey ? '#2f6f9e' : '#1b6db3');
 }
-// Where the wave may stand on the page: the middle of what words and glass leave free, from the top. The camera shifts there (ocean.js).
+// What words, buttons and glass leave free of the 3D view, in pixels of its canvas. The camera frames the line-up in there (frameShot in ocean.js):
+// the horizon right below the words, everybody above the glass and clear of the buttons.
 function setStage() {
-  if (S.mode !== 'still') return;
-  const box = $('hero').getBoundingClientRect(), top = $('answer').getBoundingClientRect().bottom - box.top, phone = !wideScreen.matches && !$('tools').hidden;
-  const low = (phone ? $('tools') : $('hour').parentNode.closest('.glass') || $('days')).getBoundingClientRect().top - box.top;
-  const words = Math.max(...[...$('answer').querySelectorAll('h1,.when,.line,.why')].map(x => { const r = document.createRange(); r.selectNodeContents(x); return r.getBoundingClientRect().right - box.left; }), 0);
-  if (words) { $('hero').style.setProperty('--ww', words + 'px'); $('hero').style.setProperty('--wh', top + 'px'); }
-  if (box.height) S.stage = Math.max(.25, Math.min(.6, (top + .56 * Math.max(0, low - top)) / box.height));
+  if (!S.mode || S.overview) return;
+  const still = S.mode === 'still', frame = (still ? $('hero') : $('scene')).getBoundingClientRect(), at = el => { const r = el.getBoundingClientRect(); return r.height ? {left: r.left - frame.left, top: r.top - frame.top, bottom: r.bottom - frame.top} : null; };
+  if (!frame.height) return;
+  const glass = at(still ? $('card') : $('board')), tools = at(still ? $('tools').querySelector('button:not([hidden])') || $('tools') : $('controls').querySelector('button:not([hidden])'));
+  const w = Math.round(frame.width), h = Math.round(frame.height), px = Math.round;
+  S.stage = {w, h, left: px(Math.max(20, w * .04)), right: px(w - Math.max(20, w * .04)), bottom: px((glass?.top ?? h * .85) - 12), corner: tools && {left: px(tools.left - 12), top: px(tools.top - 10)}, ...(still ? {sky: px(at($('answer')).bottom + 16)} : {roof: px(h * .22)})};
+  if (still) {      // the shade behind the words is as large as they are
+    const words = Math.max(...[...$('answer').querySelectorAll('h1,.when,.line,.why')].map(x => { const r = document.createRange(); r.selectNodeContents(x); return r.getBoundingClientRect().right - frame.left; }), 0);
+    if (words) { $('hero').style.setProperty('--ww', words + 'px'); $('hero').style.setProperty('--wh', at($('answer')).bottom + 'px'); }
+  }
 }
-addEventListener('resize', () => { setStage(); if (S.mode === 'still') updateOcean && drawScene(); });
+addEventListener('resize', () => { if (S.mode === 'still') updateOcean && drawScene(); });
 function drawScene() {
-  setStage();
   daylight();
   if (!S.mode && S.view === 'beach') document.querySelectorAll('.slide').forEach(drawSlide);
   if (!S.mode) return;
@@ -1062,6 +1066,7 @@ function drawScene() {
   $('nextSet').hidden = $('play').hidden || !h[0];
   $('tools').querySelector('[data-set]')?.toggleAttribute('hidden', $('nextSet').hidden);
   $('ocean').style.visibility = missing ? 'hidden' : '';
+  setStage();
   if (!missing && !pending) updateOcean(h, s);
 }
 
