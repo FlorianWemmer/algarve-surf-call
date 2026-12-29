@@ -718,7 +718,7 @@ void main() {
 // Reconstruct a short ballistic arc from the most recent crest at each
 // sample. No readback or particle history, so paused flights stay coherent.
 function crestSpray(T,uniforms) {
-  const count = 2048, drops=448, boils=768, seeds = new Float32Array(3*(count+drops+boils));
+  const count = 2048, drops=1024, boils=768, seeds = new Float32Array(3*(count+drops+boils));
   // Independent launch offsets prevent neighbouring seeds in one slice
   // of the moving crest from lining up in regular columns.
   let state=0;
@@ -774,7 +774,7 @@ function crestSpray(T,uniforms) {
           float phase=phaseAt(x,bankAt(x),clock);
           float m=6.2831853*floor(phase/6.2831853+.5);
           float elapsed=(phaseAt(x,crestBank(x,m),clock)-m)/omega;
-          if(elapsed<=0. || elapsed>3.*sqrt(face/9.81) || pitching<=0. || face<=1. || incidence.y<.3) return;
+          if(elapsed<=0. || elapsed>4.*sqrt(face/9.81) || pitching<=0. || face<=1. || incidence.y<.3) return;
           float contact=.5*${jetTimeScale}*sqrt(face/9.81);
           vec4 j=jetAnchor(x,m,clock-elapsed+contact,C);
           if(j.y<=0.) return;
@@ -784,24 +784,30 @@ function crestSpray(T,uniforms) {
           j=jetAnchor(x,m,clock-age,C);
           if(j.w<=0.) return;
           float depth=j.y*j.w;
+          // Distribute releases over the lip's immersion (j.z = 1 to 1.28).
+          age-=.56*contact*fract(u*47.);
+          if(age<=0.) return;
           float touch=smoothstep(0.,.28*contact,age);
           vec2 tip=jetTip(min(1.,j.z));
           vec3 splash=C;
           splash.z+=j.x*j.w*tip.x;
           splash.y+=depth*(jetEdge(x,j.z)-tip.y+(1.-touch)*(.12-.135*u*u));
           splash.z+=depth*(1.-touch)*(.025+.04*fract(u*19.));
-          // The first splash reaches back toward the crest. Bound its
-          // launch speed by the ballistic head of the local cavity.
-          float launch=(.32+.68*u)*sqrt(19.62*depth);
-          float fade=1.-smoothstep(.92,2.,age*sqrt(9.81/max(.01,depth)));
+          // Erinin et al. Part 2, table 3, I-A. Some droplets clear
+          // the crest at 1.05 m/s. Clearing 65 + 12 mm requires at least
+          // 1.43 times the ballistic head speed. Model this fast tail
+          // with less forward drift, keeping ordinary splash below it.
+          float fine=smoothstep(.45,1.,u);
+          float launch=(.32+.68*u+.43*fine)*sqrt(19.62*depth);
+          float fade=1.-smoothstep(.92,2.,age*sqrt(9.81/max(.01,depth))/(1.+.43*fine));
           splash.y+=age*(launch-4.905*age)+.08*depth*touch;
           float slope=halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
           vec2 motion=omega/k*normalize(vec2(slope*incidence.y-incidence.x,incidence.y));
-          vec2 drift=(.8+.4*fract(u*73.))*motion+.18*u*u*windVelocity;
+          vec2 drift=(.8+.4*fract(u*73.)-.56*fine)*motion+.18*u*u*windVelocity;
           splash.xz+=age*drift;
           vec4 eye=viewMatrix*vec4(splash,1.);
-          float size=.5*pixelHeight*projectionMatrix[1][1]*depth*(.21+.04*touch+.19*u)/max(.15,-eye.z);
-          opacity=.36*j.w*smoothstep(1.,2.5,-eye.z)*touch*fade*min(1.,size);
+          float size=.5*pixelHeight*projectionMatrix[1][1]*depth*(.21+.12*touch-.06*fine)/max(.15,-eye.z);
+          opacity=.21*j.w*smoothstep(1.,2.5,-eye.z)*touch*fade*min(1.,size);
           patchUV=vec2(u,x)*.15;
           vec3 speed=vec3(drift.x,launch-9.81*age,drift.y);
           trail=touch*filament(speed,eye.xyz,size);
@@ -3337,7 +3343,14 @@ function makeRider(T,scene,sea,camera,contact) {
     const carve = visitor && t<-2 ? visitor.yaw*(1-smooth(t,-4,-2)) : -Math.atan2(pace,speed)*smooth(t,.1,.7);
     const aim=early && t<0 ? Math.atan2(-acrossRun,Math.max(1,-approach))*smooth(t,-2-early,-1.2-early)*(1-smooth(t,-.8,0)) : 0;
     const heading = lerp(carve+aim,(rightHand ? Math.PI : -Math.PI)-Math.atan2(home-x,z-start),turn)*(1-reset);
-    angles.set(heading+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-smooth(t,0,.72)*(1-turn))+(rightHand ? .15 : -.15)*trim*(1-turn));
+    // Once the hands plant, transfer the board from the stroke to the
+    // feet. Load the inside rail in compression, ease it on extension.
+    const paddleSwing=Math.sin(stroke)*(1-(caught ? smooth(t,-.2,.2)*(1-turn) : 0));
+    const releaseRail=wipe ? smooth(age,0,.32) : 0;
+    const edge=(rightHand ? 1 : -1)*trim*(1-turn)*(1-releaseRail);
+    const compression=-Math.sin(4*t), steer=Math.cos(4*t);
+    angles.set(heading+.045*paddleSwing+.045*edge*steer,
+               .075*paddleSwing+edge*(.15-.09*compression));
     // Relative speed matters as the board paddles into an approaching crest.
     const phase = k*(direction.x*anchor.x+direction.y*(-anchor.z-29))+omega*t+offset(anchor.x,-anchor.z);
     const n=Math.round(phase/tau);
@@ -3409,12 +3422,12 @@ function makeRider(T,scene,sea,camera,contact) {
       fall.multiply(pivot.makeTranslation(0,-.55,0));
     }
     // Sink into the rail, shift weight forward and look down the line.
-    const load = skill*open*stand, pump = load*Math.sin(4*t);
-    const squat=.5*(load-pump);
+    const load = skill*open*stand, pressure=load*compression*(1-releaseRail);
+    const squat=.5*load*(1+compression);
     const pop=.245*smooth(t,.26,.67)*(1-smooth(t,.78,1.14))*drop+.22*Math.sin(Math.PI*drop);
-    const hip = point(-.055*load,.18+pop+.13*push+.39*stand+.29*press+.08*kick-.025*load-.245*squat,
+    const hip = point(-.055*load-.028*pressure,.18+pop+.13*push+.39*stand+.29*press+.08*kick-.025*load-.245*squat,
                       -.22+.16*stand+.07*load-.07*squat+.11*press);
-    const neck = point(-.17*load,.365-.055*commit*(1-smooth(t,-.2,.15))+.315*push+.53*stand+.31*press-.11*tuck-.09*load-.39*squat,
+    const neck = point(-.17*load-.068*pressure,.365-.055*commit*(1-smooth(t,-.2,.15))+.315*push+.53*stand+.31*press-.11*tuck-.09*load-.39*squat,
                        .345-.17*stand+.17*squat+.09*press);
     // Match the paddling side even when the middle rider changes shoulders.
     const strokePhase=stroke-.4*Math.PI+((lane===-3 || !lane) && rightHand ? Math.PI : 0);
@@ -3424,12 +3437,12 @@ function makeRider(T,scene,sea,camera,contact) {
     const spine=neck.clone().sub(hip), length=lerp(spine.length(),.55,smooth(push,0,.4));
     spine.normalize();
     neck.copy(hip).addScaledVector(spine,length);
-    const twist = .92*stand;
+    const twist = .92*stand+.14*pressure;
     const across = point(Math.cos(twist),0,Math.sin(twist));
     across.addScaledVector(spine,-across.dot(spine)).normalize();
     const jersey=visitor ? suit : lane===9 ? foam : lane>0 ? boards[3] : lane===-10 ? boards[1] : vest;
     const scan=((direction.x>0)!==rightHand ? 1 : -1)*checkWave*1.18;
-    const gaze = point(Math.sin(scan)-.65*load,0,Math.cos(scan)).normalize();
+    const gaze = point(Math.sin(scan)-.65*load-.16*pressure,0,Math.cos(scan)).normalize();
     const head = neck.clone().addScaledVector(gaze,.056).add(point(0,.13,-.03*stand));
     torso(hip,neck,head,spine,across,visitor ? 1+.072*Math.sin(2.4*visitor.i) : 1,jersey);
     const shoulders=across.clone().applyAxisAngle(spine,roll);
@@ -3467,7 +3480,10 @@ function makeRider(T,scene,sea,camera,contact) {
       gripRail(hand,side,grip,shift.y,beam,boardScale);
       // Clear the lead elbow while the front knee swings in and out.
       const reach=side>0 ? smooth(t,.64,1.05)*drop*(2-drop) : smooth(t,.66,1.2)*drop;
-      hand.lerp(shoulder.clone().add(point(.32*side-.14*load,-.22+.08*side-(side>0 ? .47 : .05)*squat,.39*side)),reach);
+      // The front hand guides the line, the trailing arm balances the turn.
+      const swing=.08*load*steer*(1-releaseRail);
+      hand.lerp(shoulder.clone().add(point(.32*side-.12*load-.055*pressure,
+        -.22+.08*side-(side>0 ? .26 : .05)*squat+side*swing,.39*side+.07*squat)),reach);
       const elbow = joint(shoulder,hand,point(0,.7-1.65*stand,-.44),.33,point(side,0,0));
       limb(shoulder,elbow,.057);
       limb(elbow,hand,.044);
