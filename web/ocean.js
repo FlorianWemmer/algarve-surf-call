@@ -3739,7 +3739,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
     extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},rockTile,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},
       figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
-      schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
+      slate:{value:spot.id.startsWith('arrifana') ? 1 : 0},
+      amado:{value:spot.id==='amado' ? 1 : 0},
       beliche:{value:spot.id==='beliche' ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
     vertexShader:`
@@ -3757,7 +3758,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
     fragmentShader:atmosphere+landLight+`
       uniform sampler2D grain;
       uniform vec3 sunDir;
-      uniform float schist, beliche, zavial, directSun, mapped, foreshore, recentHigh;
+      uniform float slate, amado, beliche, zavial, directSun, mapped, foreshore, recentHigh;
       uniform vec4 figures[${beachCapacity}];
       uniform vec4 bedFrame;
       uniform sampler2D ortho, rockTile, foamTile;
@@ -3786,12 +3787,15 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
       varying float feature;
       ${grain3}
       void main(){
+        // The orthophoto is north-up in the marker's projected frame.
+        vec2 en=mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bed.xz+vec2(0.,29.));
+        // At Amado dark slate forms the southern headland and red sandstone
+        // the cliffs north of the beach, as the aerial and ground photos show.
+        float schist=max(slate,amado*(1.-smoothstep(-300.,-160.,en.y))), redbed=amado*smoothstep(60.,260.,en.y);
         vec3 dx=dFdx(bed), dy=dFdy(bed);
         vec3 flatN=normalize(cross(dx,dy));
         ${rockLayers}
         float stone=min(1.,feature);
-        // The orthophoto is north-up in the marker's projected frame.
-        vec2 en=mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bed.xz+vec2(0.,29.));
         vec4 aerial=texture2D(ortho,.5+en/1600.);
         // Photo-traced intertidal outcrops share this tile's alpha.
         // Keep the surveyed bed and let the tide cover it naturally.
@@ -3840,6 +3844,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
                             mix(vec3(.385,.375,.36),vec3(.43,.365,.29),smoothstep(.46,.70,rust)),schist);
         rockAlbedo=mix(rockAlbedo,vec3(.76,.725,.65),(1.-schist)*(1.-smoothstep(.34,.52,rust)));
         rockAlbedo=mix(rockAlbedo,vec3(.50,.42,.35),west);
+        rockAlbedo=mix(rockAlbedo,mix(vec3(.60,.33,.22),vec3(.68,.47,.33),smoothstep(.40,.66,rust)),redbed);
         // Wind and feet pock the dry sand. The last tide leaves it smooth.
         float dry=smoothstep(.1,.9,bed.y-recentHigh);
         vec3 pocks=texture2D(foamTile,bed.xz*.21).rgb, dimples=texture2D(foamTile,bed.zx*.063+.2).rgb;
@@ -3866,6 +3871,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float direct=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,flatN,sunDir);
         vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
+        rock=mix(rock,vec3(.62,.37,.26),redbed);
         // The ortho resolves the broad colour of exposed rock, not the
         // vertical face. Borrow its tint without re-lighting cast shadows.
         float exposed=landPhoto*(1.-sand)*smoothstep(1.8,4.,bed.y)*(1.-smoothstep(.68,.93,up));
@@ -6569,14 +6575,33 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load)
           }
           c+=vec3(.012,.024,.033)*(cover.b+.45*grit.b)*close*(1.-landMask);
           // Behind a beach the far coast fills more of the long lens than the
-          // mosaic resolves. Break it up with gullies, scrub and stone, 20 m
-          // down to 1 m, along the slope as well as over the map.
-          if(detail>0.) {
-            vec2 side=vec2(xy.x-.7*xy.y,.0022*world.y);
-            vec3 broad=texture2D(grain,vec2(side.x*.42,side.y*.17)).rgb-.5, mid=texture2D(grain,side*vec2(1.3,.9)+.02*broad.xy).rgb-.5;
-            vec3 small=texture2D(grain,side*vec2(4.6,3.4)).rgb-.5;
-            c*=1.+detail*landMask*(.55*broad.r+.62*mid.g+.42*small.b);
-            c=mix(c,c*vec3(.72,.80,.62),detail*landMask*smoothstep(.02,.26,mid.b+.5*small.r)*.6);
+          // mosaic resolves, and the photo stretches into streaks down every
+          // slope. Take only its broad colour. Slope and light come from the
+          // measured heights, scrub, bare ground and folds from noise.
+          if(detail>0. && landMask>0.) {
+            vec2 e=vec2(.0016,0.);
+            vec2 rise=1020.*vec2(texture2D(heights,st+e.xy).r-texture2D(heights,st-e.xy).r,
+                                 texture2D(heights,st-e.yx).r-texture2D(heights,st+e.yx).r)/(4000.*e.x*halfSpan);
+            if(b.y>0.) rise=mix(rise,-wall.xz/20.,b.y);
+            vec2 hill=xy+.012*(texture2D(grain,xy*.31).rg-.5);
+            float fold=.6*texture2D(grain,hill*.085+.3).r+.4*texture2D(grain,hill*.19).b-.5;
+            vec3 clump=texture2D(grain,hill*.36).rgb-.5, bush=texture2D(grain,hill*1.15).rgb-.5;
+            // Dense scrub in the folds and on gentle ground, thin on spurs.
+            float steep=length(rise);
+            float thick=smoothstep(-.16,.12,.62*clump.r+.45*bush.g-.75*fold+.35*(texture2D(grain,hill*.09).g-.5)+.15-.30*smoothstep(.35,.8,steep));
+            vec3 broad=max(vec3(.10),mix(c,vec3(dot(c,vec3(.33))),.25));
+            float tone=clamp(dot(broad,vec3(.3,.59,.11)),.20,.42);
+            vec3 ground=mix(vec3(.47,.405,.31),vec3(.37,.355,.345),smoothstep(.30,.75,steep))*(.72+.75*tone);
+            vec3 scrubby=mix(vec3(.165,.185,.105),vec3(.255,.245,.150),smoothstep(-.10,.22,bush.b));
+            vec3 land=mix(ground,scrubby,thick)*(1.+.55*bush.r+.34*clump.g);
+            // Bushes catch the light on one side and shade the other.
+            vec2 sun=stackSun.xz/max(.05,length(stackSun.xz));
+            float relief=texture2D(grain,(hill+.0045*sun)*1.15).g-texture2D(grain,(hill-.0045*sun)*1.15).g;
+            float folds=texture2D(grain,(hill+.013*sun)*.19).b-texture2D(grain,(hill-.013*sun)*.19).b;
+            vec3 hillN=normalize(vec3(-rise.x,1.,-rise.y));
+            float lit=max(0.,dot(hillN,stackSun)-(.62*relief+.28*folds)*length(stackSun));
+            land*=(vec3(.60,.65,.72)+.22*hillN.y)*sceneTint[6]+sceneTint[5]*vec3(1.05,.93,.76)*lit;
+            c=mix(c,land,.90*detail*landMask);
           }
         }
         // Fade along the north-up survey bounds, independent of beach rotation.
