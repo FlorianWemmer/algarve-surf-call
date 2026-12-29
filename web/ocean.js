@@ -2712,7 +2712,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       const date=$('dateMenu').getBoundingClientRect(), credit=$('mapCredit').getBoundingClientRect();
       const bottom=$('readout').getBoundingClientRect().top-15;
       const lead=day().picks[S.level].spots[0];
-      const rank = m => m.spot.id===lead ? 100 : fit(m.spot.id);
+      const backup=day().picks[S.level].plan_b?.spot;
+      const rank = m => m.spot.id===lead ? 100 : m.spot.id===backup ? 99 : fit(m.spot.id);
       for (const m of [...markers].sort((a,b)=>rank(b)-rank(a))) {
         position(point,m.x,m.z).project(camera);
         const x=(1+point.x)*w/2, y=(1-point.y)*h/2;
@@ -2721,9 +2722,16 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         if (el.hidden) continue;
         const length=30+7*m.spot.name.length;
         const beside=y<title.bottom+15 && x-length<title.right;
-        const side=x>w*.60 && (!beside || x+length>w-8) ? -1:1;
-        const l=side<0 ? x-length : x-10, r=side<0 ? x+10 : x+length;
-        const label=!placed.some(p=>Math.abs(p.y-y)<29 && r>p.l && l<p.r);
+        const preferred=x>w*.60 && (!beside || x+length>w-8) ? -1:1;
+        let l,r;
+        const clear=dir=>{
+          l=dir<0 ? x-length : x-12;
+          r=dir<0 ? x+12 : x+length;
+          return !placed.some(p=>Math.abs(p.y-y)<29 && r>p.l && l<p.r);
+        };
+        const flip=preferred<0 ? x+length<w-8 : x-length>0 && !beside;
+        const side=clear(preferred) ? preferred : flip && clear(-preferred) ? -preferred : 0;
+        const label=side!==0;
         if (!label && placed.some(p=>Math.abs(p.y-y)<18 && x>p.l-9 && x<p.r+9)) {
           el.hidden = true;
           continue;
@@ -3033,7 +3041,8 @@ function oceanScene(T, canvas) {
   const wide = () => Math.max(74000,71000*canvas.clientHeight/Math.max(1,canvas.clientWidth));
   const regionalFov=40;
   const aerial = () => {
-    const pitch=1.30,h=Math.max(1,canvas.clientHeight),w=canvas.clientWidth;
+    const h=Math.max(1,canvas.clientHeight),w=canvas.clientWidth;
+    const pitch=h>w*1.5 ? 1.53 : 1.30;
     const title=$('sceneTop').firstElementChild.getBoundingClientRect();
     const controls=$('readout').getBoundingClientRect(), credit=$('mapCredit').getBoundingClientRect();
     const xs=overview.locations.map(m=>m.x),zs=overview.locations.map(m=>m.z);
@@ -3047,9 +3056,11 @@ function oceanScene(T, canvas) {
       const upper=ray(top), near=(1-bottom*Math.cos(pitch))/f,far=(1-upper*Math.cos(pitch))/f;
       const l=(left-w/2)*(left>w/2?far:near),r=(controls.right-w/2)*near;
       if (l>=r || upper>=bottom) return null;
-      const range=Math.max(wide(),(east-west)/(r-l),(south-north)/(bottom-upper));
+      const range=Math.max(74000,(east-west)/(r-l),(south-north)/(bottom-upper));
       if(range>camera.far*.9) return null;
-      return {x:clamp(0,east-range*r,west-range*l),z:clamp(0,south-range*bottom,north-range*upper),
+      // In portrait, centre the shore between the title and time bar.
+      const z=h>w ? (north+south-range*(upper+bottom))/2:0;
+      return {x:clamp(0,east-range*r,west-range*l),z:clamp(z,south-range*bottom,north-range*upper),
               r:range,yaw:0,pitch};
     }
     const below=fit(controls.left,Math.max(credit.bottom,title.bottom)+17);

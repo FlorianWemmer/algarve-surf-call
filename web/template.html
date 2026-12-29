@@ -354,7 +354,7 @@ function focusPick() {
   S.cam = 0;
   S.spot = p || S.spot || 'amado';
   const b = day().best[S.level][S.spot];
-  if (b) S.hour = Math.max(0, D.hours.indexOf(Math.floor((b[0] + b[1] - 1) / 2)));
+  if (b) S.hour = Math.max(0, D.hours.indexOf(mid(b[0],b[1])));
 }
 
 function relDay() {
@@ -704,7 +704,7 @@ function drawSpot() {
   if (S.overview && lead) {
     const pick=document.createElement('button');
     pick.textContent=spots[lead].name;
-    pick.onclick=()=>selectBeach(lead);
+    pick.onclick=()=>{focusPick();selectBeach(lead)};
     $('placeLabel').replaceChildren(pick);
   } else $('placeLabel').textContent=S.overview ? relDay() : s.name;
   $('dateSelect').value = S.day;
