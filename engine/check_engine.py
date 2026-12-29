@@ -247,6 +247,14 @@ def diary():
     check("no single sighting moves a beach by more than a factor 1.8", max(map(abs, learn.posterior([("amado", 9, 0, 1, 1)], SPOTS, "height").values())) <= math.log(1.8) + 1e-9)
     share = lambda live: [learn.posterior([(s, 1, 0, learn.cam_noise(known[s], live=live), 1)], SPOTS, "height", 1)[s] for s in ("arrifana", "mareta")]
     check("running video moves its spot by about a third, a still by a sixth", all(.28 < x < .38 for x in share(True)) and all(.13 < x < .2 for x in share(False)), (share(True), share(False)))
+    look = lambda t, **k: {"spot": "meia-praia", "date": "2026-12-29", "from": t, "to": t, "face_m": 1.0, "source": "cam", **k}
+    three = [look("07:50"), look("09:20", live=True, reader="blind"), look("16:42", live=True, reader="blind")]
+    def used(day):                                              # share of one day's surprise that a beach takes to a day so many days later
+        obs = [("meia-praia", 1, 0, learn.cam_noise(known["meia-praia"], live=bool(o.get("live"))) * learn.carried(o, three, known["meia-praia"], day), 0) for o in three]
+        return learn.posterior(obs, SPOTS, "height", day)["meia-praia"]
+    check("three webcam looks on one day say much about that day, a third at most about the next and a fifth about later ones", used(0) > .4 and used(1) < .34 and used(3) < .2, (used(0), used(1), used(3)))
+    mine = {**look("10:00"), "source": None}
+    check("what people report is carried on as before", learn.carried(mine, [mine], known["meia-praia"], 5) == 1)
     check("a webcam reading moves its spot by about a sixth", all(abs(learn.posterior([(s, 1, 0, learn.cam_noise(known[s]), 1)], SPOTS, "quality")[s]) < 1 for s in ("arrifana", "mareta")))
     f = model.ROOT / "data/today.json"
     if f.exists():
