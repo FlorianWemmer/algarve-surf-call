@@ -41,5 +41,10 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | 29 Dec, 09:08 | Arrifana | 2.1 m, falling | 1.8 | 5 | 1 | 3 | 1 | 15% |
 | 29 Dec, 09:09 | Amado (blind) | 2.1 m, falling | 2.2 | 11 | 3 | 3 | 5 | 25% |
 | 29 Dec, 09:17 | Luz (blind), dumps on the sand | 2.0 m, falling | 0.8 | 7 | 4 | 1 | 2 | 8% |
+| 29 Dec, 09:20 | Meia Praia (blind) | 2.0 m, falling | 0.8 | 10 | 2 | 2 | 6 | 4% |
+| 29 Dec, 09:23 | Praia da Rocha (blind) | 2.0 m, falling | 1.4 | 7 | 4 | 1 | 2 | 10% |
+| 29 Dec, 09:27 | Amado (blind) | 1.9 m, falling | 2.5 | 9 | 2 | 3 | 4 | 25% |
+| 29 Dec, 09:30 | Praia da Rocha (blind) | 1.9 m, falling | 1.4 | 5 | 3 | 1 | 1 | 10% |
+| 29 Dec, 09:33 | Arrifana (blind), both closed ones were main sets | 1.9 m, falling | 2.2 | 9 | 2 | 2 | 5 | 15% |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
