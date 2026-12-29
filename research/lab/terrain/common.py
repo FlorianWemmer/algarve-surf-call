@@ -1,7 +1,7 @@
 import json, math, numpy as np
 from pathlib import Path
 R=Path(__file__).resolve().parent.parent
-MSL=2.1                       # mean sea level above lowest tide (LAT): 2.0 chart zero to Cascais datum, about 0.1 to 0.2 rise since
+MSL=2.4                       # zero of engine/tide.py above the survey zero (LAT): calm waterlines on 8 satellite scenes and the Lagos tide table, +-0.15 (2.1 until 29 Dec 2026)
 SPOTS=json.load(open(R/'engine/spots.json')); BY={s['id']:s for s in SPOTS}
 _L=np.load(R/'work/lidar.npz'); LO0,LA0,ST=float(_L['lon0']),float(_L['lat0']),float(_L['step'])
 Z,TOP,LOW=_L['mean'],_L['top'],_L['low']

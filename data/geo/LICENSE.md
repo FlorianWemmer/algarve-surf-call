@@ -15,3 +15,6 @@ CC BY 4.0, not for navigation); skyline from the Copernicus DEM GLO-30 (© DLR e
 
 `channels.json`: shoreline and rocks from OpenStreetMap (ODbL 1.0); counts and waterlines contain modified Copernicus Sentinel data 2022-2026;
 sea floor from the EMODnet high resolution LiDAR of 2011 (DGT, APA, IHPT), CC BY 4.0.
+
+`shallows.json.gz`: our own estimate of the sea floor on 26 December 2026 from the coastal LiDAR of 2011 (DGT, APA, IHPT through EMODnet, CC BY 4.0)
+and modified Copernicus Sentinel data 2022-2026. Not for navigation.
