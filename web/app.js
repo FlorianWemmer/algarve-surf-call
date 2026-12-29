@@ -90,6 +90,13 @@ function relDay(iso, long = true) {
 }
 const span = (from, until) => p2(from) + ':00\u2013' + until;
 const middle = (from, to) => D.hours.indexOf(Math.floor((from + to) / 2));
+// A page opens on the best hour of the window it recommends; of equal hours on the one nearest the middle.
+function bestHour(r) {
+  const start = Math.min(r.to - 1, Math.max(r.from, Math.floor(clockNow(S.day) ?? 0)));
+  let best = Math.max(middle(r.from, r.to), D.hours.indexOf(start));
+  for (let h = start; h < r.to; h++) { const i = D.hours.indexOf(h); if (i >= 0 && (fit(r.spot, i) ?? -1) > (fit(r.spot, best) ?? -1)) best = i; }
+  return best;
+}
 // "Today, 09:00–11:00", or once it has begun "Today until 11:00".
 function whenLine(d, from, until) {
   const now = clockNow(S.day);
@@ -169,7 +176,7 @@ function route() {
     S.spot = path;
     const h = day().light.includes(+q.get('h')) ? D.hours.indexOf(+q.get('h')) : -1;
     const r = beachRow();
-    S.hour = h >= 0 && q.get('h') ? h : r?.from != null ? middle(r.from, r.to) : middle(12, 12);
+    S.hour = h >= 0 && q.get('h') ? h : r?.from != null ? bestHour(r) : middle(12, 12);
   } else S.view = 'home';
   const moved = from !== S.view || (from === 'beach' && left !== S.spot);
   swift = moved && from && !back;
@@ -343,7 +350,7 @@ function drawHome() {
   drawList();
   const [lead] = picked(), r = lead && ranking().find(x => x.spot === lead);
   if (lead) S.spot = lead;
-  S.hour = r?.from != null ? middle(r.from, r.to) : S.hour;
+  S.hour = r?.from != null ? bestHour(r) : S.hour;
   placeScene('still');
 }
 // Nothing today: say why, and when it gets better.

@@ -11,9 +11,10 @@ html{transition:--warm .9s,--sun .9s}
  --bg:light-dark(#f2f6f6,#0a181d);--air:9%;--shade:color-mix(in oklab,#06181f,#3a1c14 calc(var(--warm)*45%));--card:light-dark(#fff,#11242b);--raise:light-dark(#fff,#182f37);
  --ink:light-dark(#0b242d,#eaf3f4);--soft:light-dark(#48616b,#a9bfc7);--line:light-dark(#d9e3e5,#223a43);
  --sea:light-dark(#0b4f66,#8adbe6);--sea-ink:light-dark(#fff,#06232c);--sea-tint:light-dark(#e2eef1,#17343e);
- --top:light-dark(#0b6b4d,#46cf9b);--top-ink:light-dark(#fff,#04231a);
- --good:light-dark(#92dcb8,#2b7d5e);--good-ink:light-dark(#05301f,#f1fff9);--good-tint:light-dark(#e4f5ec,#12332a);
- --fair:light-dark(#ffd67d,#8a6414);--fair-ink:light-dark(#3a2700,#fff8e6);--fair-tint:light-dark(#fff4dc,#33290f);
+ /* One colour per word, on light and dark, on the picture and in the list. */
+ --top:#3fc692;--top-ink:#04231a;--yes:light-dark(#0b6b4d,#46cf9b);
+ --good:#a3dfc3;--good-ink:#05301f;--good-tint:light-dark(#e4f5ec,#12332a);
+ --fair:#f6d182;--fair-ink:#3a2700;--fair-tint:light-dark(#fff4dc,#33290f);
  --low:light-dark(#dde6e8,#29424b);--low-ink:light-dark(#40565f,#b9cbd1);
  --care:light-dark(#7d5200,#f2c265);--warn:light-dark(#ad330a,#ff9d75);--warn-tint:light-dark(#fdeee7,#3a2017);
  --way:#0a4a86;--mark:#0b2433;
@@ -70,7 +71,7 @@ main:focus{outline:none}
 .score.tiny{width:34px;height:24px;border-radius:6px;font-size:var(--xs)}
 .t4{background:var(--top);color:var(--top-ink)}.t3{background:var(--good);color:var(--good-ink)}.t2{background:var(--fair);color:var(--fair-ink)}
 .early{--ring:var(--soft);box-shadow:inset 0 0 0 1.5px var(--ring);background:none;color:var(--ink)}
-.early.t4,.early.t3{--ring:var(--top)}.early.t2{--ring:light-dark(#c98a00,#c2922d)}
+.early.t4,.early.t3{--ring:var(--yes)}.early.t2{--ring:light-dark(#c98a00,#c2922d)}
 
 /* frame: on the wave the bar is part of the picture */
 #top{position:relative;z-index:6;display:flex;align-items:center;gap:var(--s2);padding:max(8px,env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) 8px max(var(--gut),env(safe-area-inset-left));max-width:var(--max);margin-inline:auto}
@@ -102,7 +103,7 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 .lede{font-size:var(--m);line-height:24px}
 #answer h1{letter-spacing:-.035em;line-height:1}
 /* One line on every phone: a long name is set a little smaller. */
-@media(max-width:599px){#answer h1{font-size:min(var(--xl),(100vw - 76px)/(var(--len,8)*.5));line-height:48px;white-space:nowrap}}
+@media(max-width:599px){#answer h1{font-size:min(var(--xl),(100vw - 76px)/(var(--len,8)*.5));line-height:48px;white-space:nowrap}#answer h1:not([style]){font-size:40px;line-height:44px;white-space:normal}}
 .call{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s3)}
 .when{display:flex;flex-wrap:wrap;gap:0 var(--s2);font-size:var(--l);line-height:24px;font-weight:600}
 .when .soft{color:inherit;font-weight:400}
@@ -125,7 +126,6 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 @media(max-width:1023px){#days ol{padding-right:24px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 32px),#0003);mask:linear-gradient(90deg,#000 calc(100% - 32px),#0003)}}
 #days button:hover{background:#ffffff1f}
 #days [aria-current]{--low:#dde6e8;--low-ink:#40565f;background:#fff;color:#0b242d;font-weight:600;color-scheme:light}
-#days [aria-current] .score:not(.early){color-scheme:dark}
 :is(#card,#board){border-radius:24px;padding:var(--s2);--low:#ffffff29;--low-ink:#fff}
 #days ol{position:relative;border-radius:var(--r)}
 #board{padding-top:var(--s3)}
