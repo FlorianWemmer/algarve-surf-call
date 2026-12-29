@@ -699,7 +699,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun}) {
 
 const maxWaiting=17;
 // The estimate covers the whole beach. Sample a group around this peak.
-function placeLineup(spot,offset,width,arc,tide,face,period,crowd) {
+function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion) {
   const bases=[];
   const angle=spot.facing*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
   const rocks=survey.rocks[spot.id].map(({xy:[e,n],outline})=>
@@ -714,7 +714,20 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd) {
     if (bases.some(b=>Math.hypot(b.x-x,b.z+d)<5)) return;
     bases.push({x,z:-d});
   }
-  const riding=face>=.45 && period>=4;
+  // Reserve the initial lead and the wave's horizontal excursion before
+  // allocating a ride. A short exposed bank can run out of water first.
+  let room=24;
+  for (let d=2;d<=24;d++) {
+    if ([-12,-6,0].some(x=>{
+      const q=offset-d+bendAt(arc,width,x);
+      return tide-groundAt(spot,c*x+s*q,-s*x+c*q)<.15;
+    })) {
+      room=d-1;
+      break;
+    }
+  }
+  const limit=(room-4.5-excursion)*k*period/(2*Math.PI);
+  const riding=face>=.45 && period>=4 && limit>=1.7;
   // A slightly busier scene within the forecast range. Never change the
   // actual estimate, which covers the whole beach rather than this peak.
   const visible=crowd ? Math.min(crowd[2],Math.round(crowd[0]*1.2)) : 0;
@@ -735,6 +748,7 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd) {
       add(x,29+q-offset-bendAt(arc,width,x),.8);
     }
   }
+  if (!riding && count===1 && spot.id!=='tonel') add(-2,35);
   const near=spot.id==='arrifana' ? [[-16,35],[-9,38],[-24,41],[-32,34]] : [[-4,39],[4,37],[2,46],[-6,47]];
   // Keep a returning paddler clear of the rider's left shoulder.
   if (riding && bases.length<count && count>1 && spot.id!=='tonel') add(9,29,1);
@@ -744,7 +758,7 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd) {
   }
   // Very flat profiles can leave the entire near group on a shallow bank.
   for (let d=60;!bases.length && d<=150;d+=10) add(4,d);
-  return bases;
+  return {bases,limit:riding ? limit : 0};
 }
 
 // Illustrative surfers for scale. The board samples the same surface
@@ -994,12 +1008,12 @@ function makeRider(T,scene,sea) {
     }
     return {winners,fall};
   }
-  function ride(omega,k,period,lane,owners) {
+  function ride(omega,k,period,lane,owners,limit) {
     const cycle = 3*period, end = cycle-2, t = sea.clock.value%cycle-2;
     const speed = omega/k, easy = S.level==='beginner';
     const skill = easy ? 0 : S.level==='expert' ? 1 : .65;
     const open = 1-sea.closing.value;
-    const ride = Math.min(3.8,14/speed,period*.58);
+    const ride = Math.min(limit,3.8,14/speed,period*.58);
     // Integral of a smooth velocity ramp. Ease onto the crest and off again.
     const ramp = (a,b) => {
       const u = clamp((t-a)/(b-a),0,1);
@@ -1150,20 +1164,20 @@ function makeRider(T,scene,sea) {
       }
     }
   }
-  return lineup => {
+  return ({bases:lineup,limit}) => {
     const omega=sea.omega.value, period=tau/omega;
     for (const mesh of model.children) mesh.count=0;
     const paired=lineup[0]?.attempt, third=lineup[1]?.attempt;
     for (let i=third ? 2 : paired ? 1 : 0;i<lineup.length;i++) waitForSet(lineup[i],i);
-    if (sea.face.value>=.45 && period>=4) {
+    if (limit>0) {
       const k=sea.k.value, owners=paired ? priority(omega,k,period,third) : null;
-      ride(omega,k,period,paired ? -3 : 0,owners);
+      ride(omega,k,period,paired ? -3 : 0,owners,limit);
       if (paired) {
         rightHand=true;
-        ride(omega,k,period,3,owners);
+        ride(omega,k,period,3,owners,limit);
         rightHand=false;
       }
-      if (third) ride(omega,k,period,-10,owners);
+      if (third) ride(omega,k,period,-10,owners,limit);
     }
     for (const mesh of model.children) {
       mesh.visible=mesh.count>0;
@@ -1475,7 +1489,7 @@ function oceanScene(T, canvas) {
   // Reflect only the cliffs and riders. The water already shades the sky.
   const reflected = new T.Group();
   waterGroup.add(reflected);
-  let lineup=[];
+  let lineup={bases:[],limit:0};
   const riders=new T.Group();
   reflected.add(riders);
   const paddle = makeRider(T,riders,uniforms);
@@ -1920,7 +1934,6 @@ function oceanScene(T, canvas) {
     coast.position.z = offset;
     uniforms.bedFrame.value.set(Math.cos(bearing),Math.sin(bearing),29-offset,1/(survey.n*survey.cell_m));
     const crowd=day().light.includes(D.hours[S.hour]) ? day().crowd?.[spot.id]?.[S.hour] : null;
-    lineup=placeLineup(spot,offset,width,arc,uniforms.tide.value,h[0],period,crowd);
     overview.anchor(spot,offset);
     if ((fresh || changed) && !manual) home();
     uniforms.face.value = h[0];
@@ -1929,6 +1942,7 @@ function oceanScene(T, canvas) {
     const rhythm = day().rhythm?.[spot.id]?.[S.hour];
     const k = uniforms.k.value, kh = k*Math.max(.2,h[0]/.78);
     uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
+    lineup=placeLineup(spot,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value);
     uniforms.groupSpeed.value = .5*uniforms.omega.value/k*(1+2*kh/Math.sinh(2*kh));
     uniforms.interval.value = Math.max(4*period,(rhythm?.[0] ?? 0)*60);
     uniforms.between.value = rhythm?.[4]!=null && h[0]>0 ? Math.min(1,rhythm[4]/h[0]) : .78;

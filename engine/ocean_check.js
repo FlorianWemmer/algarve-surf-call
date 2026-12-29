@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {propagate,profileAt,profileSize,offshoreDistance,fillProfiles,survey} =
+const {propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({propagate,profileAt,profileSize,offshoreDistance,fillProfiles,survey})');
+  '\n;({propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,survey})');
 
 function shelf(depths,incident) {
   const heights=new Uint8Array(depths.length), rollers=heights.slice();
@@ -56,4 +56,10 @@ for (const tide of [-1.5,0,.5]) {
   near(profileAt(active,0,0,.5),0);
   near(profileAt(tex,0,12,1),0);
 }
+// A narrow strip of water leaves room to wait, but not to run down the face.
+survey.rocks={test:[]};
+const lineup=offset=>placeLineup(spot,offset,0,[],0,.78,10,null,.2,1);
+assert.equal(lineup(-10).limit,0);
+assert.equal(lineup(-10).bases.length,1);
+assert.ok(lineup(2).limit>1.7);
 console.log('Ocean checks passed');
