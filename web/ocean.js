@@ -234,7 +234,7 @@ function fillProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,ed
       const z=distance-29-bank;
       const stored=Math.round((z+800)*32), q=offset+771-stored/32;
       const slope=(depths[j-1]-depths[j])/shoreStep;
-      if (slope<.18 && Math.abs(groundAt(spot,c*x+s*q,-s*x+c*q)-tide)<.10) {
+      if (slope<.2 && Math.abs(groundAt(spot,c*x+s*q,-s*x+c*q)-tide)<.10) {
         edge[u]=stored>>8;
         edge[u+1]=stored&255;
         edge[u+2]=Math.max(1,Math.round(slope*1275));
@@ -252,7 +252,12 @@ function fillProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,ed
     if (z!==null && previous!==null && Math.abs(previous-z)>12) edge[i+2]=edge[i-2]=0;
     previous=z;
   }
-  for (let i=0;i<edge.length;i+=4) if (!edge[i+2]) edge.fill(0,i,i+4);
+  // A terminal sample carries no film. Ease out over the last 5 m
+  // without blending its surveyed position against a missing one.
+  for (let i=0;i<edge.length;i+=4) {
+    if (!edge[i+2]) edge.fill(0,i,i+4);
+    else if (!edge[i-2] || !edge[i+6]) edge[i+2]=255;
+  }
 }
 // Match the filtered texture read when a surfer meets the same crest.
 function profileAt(data,x,distance,group) {
@@ -910,9 +915,12 @@ vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
   vec4 info=mix(left,right,fract(column));
   float along=p.y-(dot(info.rg,vec2(256.,1.))*255./32.-800.);
   float toe=1.-smoothstep(2.,7.,-along);
-  float weight=strength*toe*(1.-smoothstep(375.,400.,abs(p.x)))*smoothstep(.08,.47,face);
+  float shore=mix(1.-smoothstep(.8,1.,left.b),1.-smoothstep(.8,1.,right.b),fract(column));
+  float weight=strength*shore*toe*(1.-smoothstep(375.,400.,abs(p.x)))*smoothstep(.08,.47,face);
   if (weight<.01 || along>21.) return base;
-  float slope0=clamp(.2*info.b,.025,.12);
+  // A terminal marker affects opacity only. Keep the slope of its neighbour.
+  float grade=left.b==1. ? right.b : right.b==1. ? left.b : info.b;
+  float slope0=clamp(.2*grade,.025,.12);
   float path=(info.w*255.-1.)*1.35-10.;
   vec3 detail=texture2D(grain,p*.0042).rgb-.5;
   vec3 bands=texture2D(grain,p*.00038).rgb-.5;
@@ -920,17 +928,26 @@ vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
   float cycle=fract(phase/6.2831853+.18*bands.g);
   float t=min(cycle/.36,(1.-cycle)/.64);
   float reach=swashReach(slope0)*(.78+.34*bands.b);
-  float front=reach*t*(2.-t)+.81*detail.r+1.32*bands.r;
+  float excursion=reach*t*(2.-t);
+  // Advect the bubbles with the film. Both limbs meet at zero excursion.
+  vec2 drift=vec2(p.x,p.y-.84*excursion);
+  drift+=.63*(texture2D(grain,drift*.0028).rg-.5);
+  vec3 run=texture2D(grain,drift*vec2(.017,.006)).rgb-.5;
+  vec3 fizz=texture2D(grain,(drift+.21*run.xy)*vec2(.082,.042)).rgb-.5;
+  float front=excursion+.64*detail.r+1.32*bands.r+.35*run.g+.09*fizz.r;
   float depth=front-along;
   vec3 sheen=mix(vec3(.20,.39,.405),vec3(.67,.77,.82),pow(1.-clamp(eyeY,0.,1.),3.));
   float film=smoothstep(-.48,.44,depth);
   vec3 wash=mix(base,sheen+.1*detail.b,film*(.95-.48*smoothstep(0.,8.,along)));
-  float stripe=1.-smoothstep(.08,.9+.59*(1.-smoothstep(.12,.35,eyeY)),abs(depth));
-  float recede=smoothstep(.3,.62,cycle)*(1.-smoothstep(.85,1.,cycle))*
-               (1.-smoothstep(.2,3.8,abs(depth+2.3+.9*detail.r)));
-  float streak=smoothstep(.09,.39,detail.b+.37*bands.r);
-  float lace=mix(.4,.95,smoothstep(-.3,.31,detail.g));
-  wash=mix(wash,vec3(.88,.94,.92),min(1.,lace*stripe+.48*streak*recede+.14*streak*film));
+  float recede=smoothstep(.28,.55,cycle)*(1.-smoothstep(.94,1.,cycle));
+  float stripe=1.-smoothstep(.03,.64-.33*recede+.29*(1.-smoothstep(.12,.35,eyeY)),abs(depth));
+  float streak=smoothstep(.045,.37,run.b+.65*fizz.r+.34*detail.r);
+  float lace=smoothstep(-.21,.26,fizz.b+.48*run.g);
+  wash+=film*((.085+.095*recede)*run.r+.13*fizz.g);
+  float strands=streak*(.32+.47*recede)*film*(.39+.61*lace);
+  float residue=(1.-smoothstep(.0,2.6,abs(depth+.32)))*recede*(1.-film);
+  strands+=.32*residue*smoothstep(.13,.5,detail.r+.45*fizz.b);
+  wash=mix(wash,vec3(.88,.94,.92),min(1.,(.4+.59*lace)*stripe+strands));
   return mix(base,wash,weight);
 }`;
 

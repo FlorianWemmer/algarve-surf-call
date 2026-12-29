@@ -102,7 +102,8 @@ def instrument():
     # Fixed grain, black unfoamed film, white lace on both sides of the waterline.
     changes = [
         ("vec3 wash=mix(base,sheen+.1*detail.b", "vec3 wash=mix(base,vec3(0.)"),
-        ("vec3(.88,.94,.92),min(1.,lace", "vec3(1.),min(1.,lace"),
+        ("wash+=film*", "wash+=0.*"),
+        ("wash=mix(wash,vec3(.88,.94,.92)", "wash=mix(wash,vec3(1.)"),
         ("c=swashFilm(c,p,v.y,", "cover=swashFilm(vec3(cover),p,v.y,"),
         ("smoothstep(.4,1.15,column)));", "smoothstep(.4,1.15,column))).x;"),
         ("if (cameraPosition.y>0. && sand>.01", "colour=vec3(0.); if (cameraPosition.y>0. && sand>.01"),
