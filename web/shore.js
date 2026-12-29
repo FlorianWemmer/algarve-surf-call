@@ -308,11 +308,27 @@ const carShells=[
    [-2.05,.21,1.10,1.95,1,.82],[-2.34,.23,1.09,1.88,.985,.82],[-2.43,.30,1.04,1.60,.965,.86],[-2.45,.40,.80,1.10,.94,.95]],
   [[2.275,.34,.60,.63,.80,.95],[2.21,.26,.74,.78,.90,.95],[1.95,.22,.87,.92,.97,.93],[1.36,.21,.95,1.01,1,.90],[.92,.21,.99,1.06,1,.88],[.22,.21,1.01,1.54,1,.78],[-.15,.21,1.02,1.64,1,.76],
    [-1.55,.21,1.05,1.61,1,.76],[-1.98,.23,1.06,1.42,.985,.76],[-2.20,.27,1.02,1.08,.96,.88],[-2.26,.34,.82,.90,.93,.92],[-2.275,.42,.66,.70,.89,.93]]];
+// More rows between the given ones, on a curve that never swings past them.
+function smoothRows(rows,parts) {
+  const slope=(a,b,j)=>(b[j]-a[j])/(b[0]-a[0]), out=[];
+  const lean=(i,j)=>{
+    if (!i || i===rows.length-1) return i ? slope(rows[i-1],rows[i],j) : slope(rows[0],rows[1],j);
+    const a=slope(rows[i-1],rows[i],j), b=slope(rows[i],rows[i+1],j);
+    return a*b>0 ? 2*a*b/(a+b) : 0;
+  };
+  for (let i=0;i<rows.length-1;i++) for (let k=0;k<parts;k++) {
+    const a=rows[i], b=rows[i+1], h=b[0]-a[0], u=k/parts, v=1-u;
+    out.push(a.map((p,j)=>j ? v*v*(1+2*u)*p+u*u*(3-2*u)*b[j]+h*u*v*(v*lean(i,j)-u*lean(i+1,j)) : p+h*u));
+  }
+  return [...out,rows.at(-1)];
+}
 function carShape(T,kind) {
   const {width,axle}=carKinds[kind], xyz=[], zone=[], tall=[], faces=[], half=width/2;
   const put=(x,y,z,v,h)=>{ xyz.push(x,y,z); zone.push(v); tall.push(h); return zone.length-1; };
-  const rings=carShells[kind].map(([z,sill,belt,top,wide,lean])=>{
-    const w=half*wide, t=w*lean, side=[[0,sill,-1],[.84*w,sill,-1],[w-.01,sill+.09,-.8],[w,.5*(sill+belt),-.4],[.985*w,belt,0],[t+.03,top-.09,.86],[t-.07,top-.015,.97],[.5*t,top+.012,1],[0,top+.02,1]];
+  const rings=smoothRows(carShells[kind],3).map(([z,sill,belt,top,wide,lean])=>{
+    const w=half*wide, t=w*lean, pane=.5*(belt+top-.09);
+    const side=[[0,sill,-1],[.84*w,sill,-1],[.95*w,sill+.025,-.9],[w-.01,sill+.10,-.8],[w,.5*(sill+belt),-.4],[1.004*w,belt-.10,-.12],[.985*w,belt,0],
+      [.5*(.985*w+t+.03)+.012,pane,.43],[t+.03,top-.09,.86],[t-.015,top-.04,.93],[t-.09,top-.01,.97],[.5*t,top+.012,1],[0,top+.02,1]];
     return [...side,...side.slice(1,-1).reverse().map(([x,y,v])=>[-x,y,v])].map(([x,y,v])=>put(x,y,z,v,top-belt));
   });
   const n=rings[0].length;
@@ -331,6 +347,21 @@ function carShape(T,kind) {
       tri(0,1+j,1+k);
       for (let r=0;r<3;r++) { const a=1+r*m; tri(a+j,a+m+j,a+k); tri(a+k,a+m+j,a+m+k); }
     }
+  }
+  // Mirrors in the colour of the car, and black bars across the roof for the boards.
+  const {rack}=carKinds[kind], base=carShells[kind].find(r=>r[3]-r[2]>.3);
+  const add=(shape,x,y,z,v)=>{
+    const from=zone.length, p=shape.attributes.position;
+    for (let i=0;i<p.count;i++) put(p.getX(i)+x,p.getY(i)+y,p.getZ(i)+z,v,0);
+    for (const i of shape.index.array) faces.push(from+i);
+  };
+  for (const side of [-1,1]) {
+    add(new T.SphereGeometry(1,10,7).scale(.115,.08,.065),side*(half+.09),base[2]+.09,base[0]+.33,2);
+    add(new T.BoxGeometry(.10,.03,.04),side*(half-.02),base[2]+.05,base[0]+.33,3);
+  }
+  for (const z of kind===1 ? [.35,-1.45] : [-.35,-1.15]) {
+    add(new T.BoxGeometry(1.86*half*base[5],.028,.055),0,rack-.055,z,3);
+    for (const side of [-1,1]) add(new T.BoxGeometry(.05,.09,.09),side*.86*half*base[5],rack-.10,z,3);
   }
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
@@ -448,9 +479,14 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
           float spoke=.5+.5*cos(5.*atan(at.y-.31,at.z-glass+1.e-4));
           paint=r<.205 ? mix(vec3(.62),vec3(.10),smoothstep(.35,.75,spoke)*step(.05,r)*step(r,.185)) : vec3(.035);
           gloss=r<.205 ? .4 : .05;
+        } else if (part>1.5) {
+          if (part>2.5) { paint=vec3(.035); gloss=.25; }
         } else {
           float side=smoothstep(.55,.80,abs(m.x)), nose=shell.x-at.z, tail=shell.x+at.z, wide=abs(at.x)/shell.y;
-          paint=mix(paint,vec3(.055,.06,.065),1.-smoothstep(.29,.31,at.y));
+          // Bumpers and sills of black plastic, and the dust of the tracks on everything low.
+          paint=mix(paint,vec3(.055,.06,.065),1.-smoothstep(.29,.31,at.y-.09*step(min(nose,tail),.42)));
+          float dirt=.5+.5*sin(at.z*3.1+tint.r*40.)*sin(at.z*7.7+at.y*9.);
+          paint=mix(paint,vec3(.40,.34,.26),(.20+.25*dirt)*(1.-smoothstep(.25,.75,at.y)));
           float wheel=length(vec2(abs(at.z)-shell.z,at.y-.31));
           paint=mix(paint,vec3(.018),side*(1.-smoothstep(.365,.38,wheel)));
           // Doors, their handles, the bonnet and the boot are only lines.
@@ -464,18 +500,30 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
           float pillars=max(line(at.z-shell.w+1.08,.045),max(line(at.z-shell.w+2.08,.05),step(at.z,-shell.x+.42)));
           float pane=side*step(.2,glass)*smoothstep(.06,.10,part)*(1.-smoothstep(.84,.88,part))*(1.-pillars);
           float screen=smoothstep(.24,.30,abs(m.z))*(1.-side)*step(shell.w>.8 ? .98 : .94,at.y)*step(.1,m.y+.4)*(1.-smoothstep(.80,.84,wide))*step(.35,part);
-          float window=max(pane,screen*step(.045,glass+.03*step(.9,part)));
-          paint=mix(paint,vec3(.045,.06,.07),window);
+          float window=max(pane,screen*step(.085,glass));
+          // Black rubber around the glass, and the seats behind it.
+          float rubber=side*step(.2,glass)*smoothstep(.02,.05,part)*(1.-smoothstep(.90,.93,part));
+          paint=mix(paint,vec3(.03),max(rubber*(1.-line(at.z-shell.w+1.08,.03)*.3),0.)*fine);
+          float seat=length(vec2(1.9*(fract((at.z-shell.w+.62)/.98)-.5),(part-.22)*.8))-.26;
+          paint=mix(paint,mix(vec3(.050,.066,.078),vec3(.016,.018,.02),pane*(1.-smoothstep(0.,.05,seat))),window);
           gloss=mix(gloss,1.,window);
           // Lamps in the corners, plates, a dark grille.
           float front=step(.35,m.z), rear=step(m.z,-.35);
           float head=step(nose,.42)*step(.60,wide)*smoothstep(.56,.58,at.y)*(1.-smoothstep(.72,.74,at.y))*step(.12,m.z+.3*side);
           float stop=step(tail,.34)*step(.70,wide)*smoothstep(.72,.74,at.y)*(1.-smoothstep(1.0,1.02,at.y))*step(.1,-m.z+.35*side);
-          paint=mix(paint,vec3(.80,.83,.85),head);
-          paint=mix(paint,vec3(.42,.02,.02),stop);
+          // A round reflector in a dark housing under clear glass, amber at the outer end.
+          float bulb=length(vec2(wide-.76,(at.y-.65)/shell.y));
+          paint=mix(paint,mix(mix(vec3(.16,.17,.18),vec3(.66,.34,.10),smoothstep(.27,.30,nose)),vec3(.86,.89,.92),1.-smoothstep(.055,.085,bulb)),head);
+          paint=mix(paint,mix(vec3(.42,.02,.02),vec3(.60,.58,.55),step(abs(at.y-.80),.022)),stop);
+          gloss=mix(gloss,.95,max(head,stop));
           shine+=head*vec3(1.3,1.2,1.)*mode.y*(.25+1.6*dusk)+stop*vec3(1.1,.05,.03)*(mode.y*.7*dusk+1.1*step(.5,mode.z));
-          paint=mix(paint,vec3(.05),front*step(nose,.3)*(1.-step(.55,wide))*step(.36,at.y)*step(at.y,.56));
-          paint=mix(paint,vec3(.82),(front+rear)*step(abs(at.x),.26)*step(abs(at.y-(m.z>0. ? .42 : .52)),.055)*fine);
+          float grille=front*step(nose,.3)*(1.-step(.55,wide))*step(.36,at.y)*step(at.y,.56);
+          paint=mix(paint,vec3(.05)+.10*fine*step(.72,fract(at.y*28.)),grille);
+          // A plate with its dark letters and the blue end.
+          vec2 plate=vec2(at.x*sign(m.z),at.y-(m.z>0. ? .42 : .52));
+          float tag=(front+rear)*step(abs(plate.x),.26)*step(abs(plate.y),.055)*fine;
+          float letter=step(abs(plate.y),.034)*step(abs(plate.x),.19)*step(.3,fract(plate.x*15.8+.5))*step(.35,fract(sin(floor(plate.x*31.6)*12.9+floor(plate.y*60.)*78.2+tint.b*9.)*437.5));
+          paint=mix(paint,mix(mix(vec3(.82),vec3(.06),letter),vec3(.05,.12,.45),step(.22,plate.x)),tag);
           gloss=mix(gloss,.1,step(at.y,.3));
           // The open boot shows its dark inside.
           float boot=rear*step(.60,at.y)*step(wide,.86)*step(tail,.75)*step(.5,mode.w);
@@ -856,7 +904,7 @@ function* gradeRoads(vertices,indices,roads,size) {
   }
 }
 // The roads as strips, with a kerb in the towns and lines on the wider ones.
-function* pavedRoads(T,{roads,town,size},height,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,foamTile}) {
+function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,foamTile}) {
   const xyz=[], road=[], verge=[], faces=[], asphalt=[];
   for (const [n,{half,rows}] of roads.entries()) {
     if (n%5===0) yield;
@@ -885,7 +933,7 @@ function* pavedRoads(T,{roads,town,size},height,{tide,sunDir,directSun,groundDep
   g.setIndex(faces);
   g.computeVertexNormals();
   g.userData.asphalt=asphalt;
-  return new T.Mesh(g,new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,
+  const paved=new T.Mesh(g,new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,
     uniforms:{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,foamTile},
     vertexShader:`
       uniform float tide;
@@ -906,12 +954,30 @@ function* pavedRoads(T,{roads,town,size},height,{tide,sunDir,directSun,groundDep
       varying vec3 point,axis;
       varying vec4 lane;
       varying float rim;
+      float speck(vec2 p){
+        vec2 i=floor(p), f=fract(p); f*=f*(3.-2.*f);
+        vec4 h=fract(sin(vec4(0.,1.,57.,58.)+mod(i.x,509.)+57.*mod(i.y,509.))*43758.5453);
+        return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);
+      }
       void main(){
         vec3 n=normalize(axis);
         if (n.y<0.) n=-n;
-        float off=abs(lane.x)-lane.z, soft=max(.02,fwidth(lane.x));
-        vec3 grit=texture2D(foamTile,point.xz*.21).rgb, worn=texture2D(foamTile,point.xz*.017).rgb;
-        vec3 paint=mix(vec3(.265,.262,.26),vec3(.36,.35,.335),worn.b)*(.86+.26*grit.g);
+        float soft=max(.02,fwidth(lane.x)), close=1.-smoothstep(.012,.05,soft), mid=1.-smoothstep(.05,.22,soft);
+        // The edge crumbles where no kerb holds it.
+        float ragged=(speck(point.xz*1.7)-.5)*.34+(speck(point.xz*6.3)-.5)*.14, kerb=${town ? 'smoothstep(.75,1.1,rim)*step(4.5,lane.w)' : '0.'};
+        float off=abs(lane.x)-lane.z+ragged*(1.-kerb)*step(.01,rim);
+        vec3 worn=texture2D(foamTile,point.xz*.017).rgb;
+        vec3 grit=mix(vec3(.5),vec3(speck(point.xz*9.),speck(point.xz*47.),speck(point.zx*21.)),vec3(mid,close,mid));
+        vec3 paint=mix(vec3(.25,.247,.245),vec3(.36,.35,.335),worn.b)*(.80+.24*grit.g+.14*grit.r);
+        // Here and there a darker repair with a seam of tar, and cracks in the old surface.
+        vec2 cell=vec2(floor(lane.y/11.),step(0.,lane.x)), inside=vec2(fract(lane.y/11.)*11.-5.5,abs(lane.x)-.5*lane.z);
+        float chance=fract(sin(cell.x*91.7+cell.y*37.3+floor(lane.z*9.))*4375.5);
+        vec2 border=abs(inside)-vec2(1.+3.4*fract(chance*7.),.35+.7*fract(chance*13.)*.5*lane.z);
+        float mend=max(border.x,border.y), mended=step(.62,chance)*step(6.,lane.w);
+        paint=mix(paint,paint*.84,mended*(1.-smoothstep(0.,soft,mend)));
+        paint*=1.-.28*mended*mid*(1.-smoothstep(.02,.02+soft,abs(mend)));
+        float crack=abs(speck(point.xz*.38+.35*vec2(speck(point.xz*2.3),speck(point.zx*2.3+7.)))-.5);
+        paint*=1.-.30*mid*(1.-smoothstep(.003,.008+.35*soft,crack))*smoothstep(.45,.7,worn.g);
         // Wheels polish two tracks on each side, the lines wear off at every crossing.
         paint*=1.-.10*(1.-smoothstep(.15,.45,abs(abs(abs(lane.x)-.5*lane.z)-.72)));
         float plain=smoothstep(5.,8.,lane.w), fade=1.-smoothstep(.10,.45,soft);
@@ -920,8 +986,12 @@ function* pavedRoads(T,{roads,town,size},height,{tide,sunDir,directSun,groundDep
         paint=mix(paint,vec3(.80,.79,.75),clamp(lines,0.,1.)*plain*fade*(.55+.45*grit.b));
         // Slabs where there is room for people, bare ground beside the road elsewhere.
         vec3 dust=mix(vec3(.42,.38,.31),vec3(.52,.47,.38),worn.g)*(.85+.25*grit.g);
-        float slabs=${town ? 'smoothstep(.75,1.1,rim)*step(4.5,lane.w)' : '0.'};
+        // Tufts of dry grass stand in the gravel.
+        dust=mix(dust,vec3(.27,.29,.15)*(.7+.6*grit.r),smoothstep(.56,.74,speck(point.xz*.9)*.7+.3*grit.b)*smoothstep(.12,.5,off));
+        float slabs=kerb;
         vec3 side=mix(dust,vec3(.56,.54,.50)*(.93+.14*worn.g)*(1.-.10*step(.94,fract(lane.y*.8))*(1.-smoothstep(.1,.5,fwidth(lane.y)))),slabs);
+        // Sand blown over the outermost hand of asphalt.
+        paint=mix(paint,dust,.55*(1.-slabs)*smoothstep(-.75,.05,off+.5*(grit.r-.5)));
         paint=mix(paint,side,smoothstep(-soft,soft,off)*step(${town ? '4.5' : '0.'},lane.w));
         paint=mix(paint,dust*.9,smoothstep(-soft,soft,off-rim));
         paint=mix(paint,vec3(.68,.665,.63),(1.-smoothstep(.07,.07+soft,abs(off-.07)))*slabs);
@@ -929,5 +999,56 @@ function* pavedRoads(T,{roads,town,size},height,{tide,sunDir,directSun,groundDep
         paint*=(vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]+sceneTint[5]*vec3(.76,.65,.52)*sun;
         if (cameraPosition.y<0.) discard;
         gl_FragColor=vec4(air(paint,point,1.),1.);
+      }`}));
+  const rail=guardRails(T,{roads,size,open},height,{tide,sunDir,directSun,groundDepth,groundVP,sceneTint});
+  if (rail) paved.add(rail);
+  return paved;
+}
+// A steel rail on posts where the ground falls away beside the road, with gaps for everybody who walks or parks there.
+function guardRails(T,{roads,size,open},height,uniforms) {
+  const xyz=[], faces=[], post=new T.BoxGeometry(.09,1.2,.12), free=(x,z)=>open.every(o=>Math.hypot(o.x-x,o.z-z)>o.room);
+  // The two waves of the beam, seen from the road: how far out and how high.
+  const beam=[[0,.44],[-.07,.50],[-.07,.55],[0,.60],[-.07,.65],[-.07,.70],[0,.76]];
+  for (const {half,rows} of roads) for (const side of [-1,1]) {
+    let run=[];
+    const finish=()=>{
+      if (run.length>5) run.forEach(({x,z,y,s},i)=>{
+        const from=xyz.length/3, low=i && i<run.length-1 ? 0 : -.38;
+        for (const [u,h] of beam) xyz.push(x+side*u*s.c,y+h+low,z-side*u*s.t);
+        if (i) for (let j=0;j<beam.length-1;j++) { const a=from-beam.length-post.attributes.position.count+j; faces.push(a,from+j,a+1,a+1,from+j,from+j+1); }
+        const p=post.attributes.position, first=xyz.length/3;
+        for (let k=0;k<p.count;k++) { const u=side*(.07+p.getX(k)), v=p.getZ(k); xyz.push(x+u*s.c+v*s.t,y+low+.13+p.getY(k),z-u*s.t+v*s.c); }
+        for (const k of post.index.array) faces.push(first+k);
+      });
+      run=[];
+    };
+    for (const s of rows) {
+      const u=side*(half+s.edge+.12), x=s.x+u*s.c, z=s.z-u*s.t, out=side*(half+s.edge+s.steep*(.55*size+.3)+2.6);
+      if (s.ok && s.free>9 && height(s.x+out*s.c,s.z-out*s.t)<s.y-1.5 && free(x,z)) run.push({x,z,y:s.y,s}); else finish();
+    }
+    finish();
+  }
+  if (!faces.length) return null;
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+  g.setIndex(faces);
+  return new T.Mesh(g,new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms,
+    vertexShader:`
+      uniform float tide;
+      varying vec3 point;
+      void main(){
+        point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,
+    fragmentShader:atmosphere+landLight+`
+      uniform vec3 sunDir;
+      uniform float directSun;
+      varying vec3 point;
+      void main(){
+        vec3 n=normalize(cross(dFdx(point),dFdy(point)));
+        if (dot(n,cameraPosition-point)<0.) n=-n;
+        float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,vec3(0.,1.,0.),sunDir);
+        vec3 steel=vec3(.60,.61,.61)*((vec3(.49,.53,.59)+.26*n.y)*sceneTint[6]+sceneTint[5]*vec3(.76,.65,.52)*sun);
+        gl_FragColor=vec4(air(steel,point,1.),1.);
       }`}));
 }

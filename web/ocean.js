@@ -3193,7 +3193,10 @@ function townRoads(spot) {
   }
   // The lane to the car park where the map of the town leaves it out.
   for (const lane of survey.access?.[spot.id]?.lanes ?? []) ways.push({points:lane.map(([x,q])=>({x,z:-29-q})),width:4.4});
-  return {ways,town:area.ways.filter(w=>w[0]>0).length>80};
+  // Everywhere surfers walk or park there is no rail beside the road.
+  const {walk=[],drive=[],stalls=[],lot=0}=survey.access?.[spot.id] ?? {}, open=stalls.slice(0,lot).map(([x,q])=>({x,z:-29-q,room:9}));
+  for (const way of [walk,drive].filter(w=>w.length>1).map(w=>trackWay(w.map(([x,q])=>({x,z:-29-q})),3))) for (let m=0;m<=way.length;m+=1.5) open.push({...way.point(m),room:2.4});
+  return {ways,open,town:area.ways.filter(w=>w[0]>0).length>80};
 }
 function* village(T,spot,coast,light,load,redraw) {
   const {tide,sunDir,directSun,groundDepth,groundVP,sceneTint}=light;
@@ -3885,7 +3888,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   let streets=null;
   if (mapped) {
     const bare=yield* indexHeights({attributes:{position:{array:vertices}},index:{array:indices}},step);
-    streets={roads:yield* roadRows(mapped.ways,bare,mapped.town),town:mapped.town,size:fine ? 1.7 : 2.6};
+    streets={roads:yield* roadRows(mapped.ways,bare,mapped.town),town:mapped.town,open:mapped.open,size:fine ? 1.7 : 2.6};
     yield* gradeRoads(vertices,indices,streets.roads,streets.size);
   }
   const stackStart=vertices.length/3, firstRockIndex=indices.length;
