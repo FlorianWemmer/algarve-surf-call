@@ -11,33 +11,84 @@ function waveNumber(period, height) {
   return k;
 }
 
-// Make one attempt near each set centre. Spread the other attempts
+// Ten illustrative sets, with starts rounded to actual crests. Stratify
+// the middle 80% of waits on a shifted exponential between the model's
+// 10th and 90th percentiles. Close the cycle at the predicted mean.
+function setPlan(period,rhythm) {
+  const plan=new Float32Array(22);
+  if (!(rhythm?.[1]>0 && rhythm[2]>rhythm[1] && rhythm[3]>=2)) return plan;
+  const [mean,lo,hi,waves]=rhythm;
+  const cycle=Math.round(600*mean/period);
+  if (cycle<70) return plan;
+  const extra=Math.round(10*(waves-2));
+  // The model chains large neighbours geometrically. Fold the upper
+  // tail into four crests and distribute the rest to retain the mean.
+  const four=Math.round(10*(1-1/(waves-1))**2);
+  const ranks=[4,0,7,3,9,2,6,8,1,5];
+  let elapsed=0;
+  for(let i=0;i<10;i++){
+    const rank=(2+7*i)%10;
+    const count=rank<four ? 4 : rank<extra-four ? 3 : 2;
+    const p=(ranks[i]+.5)/10;
+    elapsed+=60*(lo+(hi-lo)*Math.log(.9/(1-p))/Math.log(9))/period;
+    // Leave at least three intervening crests as in sets.py.
+    const start=plan[i*2];
+    plan[i*2+1]=start+count-1;
+    plan[i*2+2]=Math.max(start+count+3,Math.min(cycle-7*(9-i),Math.round(elapsed)));
+  }
+  plan[20]=cycle;
+  return plan;
+}
+function crestIndex(wave,gap) {
+  const i=Math.floor(wave/gap);
+  return wave>=Math.round((i+1)*gap) ? i+1 : i;
+}
+function setWindow(wave,gap,plan) {
+  if (plan?.[20]) {
+    const base=plan[20]*Math.floor(wave/plan[20]);
+    let i=0;
+    while(plan[i+2]<=wave-base)i+=2;
+    return [base+plan[i],base+plan[i+2]];
+  }
+  const i=crestIndex(wave,gap);
+  return [Math.round(i*gap),Math.round((i+1)*gap)];
+}
+function lullWeight(time,omega,interval,plan,smooth) {
+  if (!plan[20]) return smooth(Math.abs(time-interval*Math.round(time/interval))*omega,4.7,11);
+  const waves=time*omega/(2*Math.PI);
+  const t=waves-plan[20]*Math.floor(waves/plan[20]);
+  let edge=plan[20]-t;
+  for(let i=0;i<20;i+=2)edge=Math.min(edge,Math.max(plan[i]-t,t-plan[i+1]));
+  return smooth(edge,0,1);
+}
+const setShader=`
+uniform vec2 setPlan[11];
+float lullWeight(float time,float rate,float gap) {
+  float cycle=setPlan[10].x;
+  if(cycle<=0.) return smoothstep(4.7,11.,abs(mod(time+.5*gap,gap)-.5*gap)*rate);
+  float t=mod(time*rate/6.2831853,cycle);
+  float edge=cycle-t;
+  for(int i=0;i<10;i++)edge=min(edge,max(setPlan[i].x-t,t-setPlan[i].y));
+  return smoothstep(0.,1.,edge);
+}`;
+
+// Make one attempt at each set start. Spread the other attempts
 // as evenly as possible, about every third crest, without drifting past
 // a set when its interval is not a multiple of three wave periods.
-function opportunity(clock,period,interval) {
-  // Find the last rounded boundary at or before this wave, including
-  // exact half-wave ties. Repeated calls never advance a hidden clock.
-  const index=(wave,gap)=>{
-    const i=Math.floor(wave/gap);
-    return wave>=Math.round((i+1)*gap) ? i+1 : i;
-  };
-  const wave=Math.floor(clock/period), gap=interval/period;
-  const set=index(wave,gap);
-  const a=Math.round(set*gap), count=Math.round((set+1)*gap)-a;
+function opportunity(clock,period,interval,plan) {
+  const wave=Math.floor(clock/period);
+  const [a,b]=setWindow(wave,interval/period,plan), count=b-a;
   // Allow at least three waves to ride, turn and paddle back out.
   const stride=count/Math.max(1,Math.floor(count/3));
-  const i=index(wave-a,stride), start=Math.round(i*stride);
+  const i=crestIndex(wave-a,stride), start=Math.round(i*stride);
   return {start:a+start,length:Math.round((i+1)*stride)-start,main:start===0};
 }
 
 // Seek to the paddling lead-in of the next set. Use the same rounded
 // crest as opportunity(), including sets between two whole periods.
-function nextSetTime(clock,period,interval) {
-  const wave=Math.floor(clock/period), gap=interval/period;
-  let set=Math.floor(wave/gap)+1;
-  if (Math.round(set*gap)<=wave) set++;
-  // Stay just inside the target wave even after floating-point division.
-  return Math.round(set*gap)*period+1e-6;
+function nextSetTime(clock,period,interval,plan) {
+  const [,next]=setWindow(Math.floor(clock/period),interval/period,plan);
+  return next*period+1e-6;
 }
 
 function bankTangent(arc,width) {
@@ -65,20 +116,23 @@ function traceShelf(spot,offset,width,arc,tide,period,h0,count,visit) {
 }
 function waveUniforms(T) {
   return {face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
-          groupSpeed:{value:0},interval:{value:0},between:{value:0},
+          setPlan:{value:new Float32Array(22)},groupSpeed:{value:0},interval:{value:0},between:{value:0},
           crossing:{value:new T.Vector4()},shelf:{value:Array.from({length:17},()=>new T.Vector4())}};
 }
 function setTrains(sea,spot,offset,width,arc,face,period,tide) {
-  const rhythm=day().rhythm?.[spot.id]?.[S.hour];
-  const [minutes,small]=rhythm ? [rhythm[0],rhythm[4]] : day().setTiming?.[spot.id]?.[S.hour] ?? [];
+  const rhythm=day().rhythm?.[spot.id]?.[S.hour] ?? day().setTiming?.[spot.id]?.[S.hour];
+  const minutes=rhythm?.[0], small=rhythm?.[4];
   const k=waveNumber(period,face),kh=k*Math.max(.2,face/.78);
   sea.face.value=face;
   sea.tide.value=tide;
   sea.k.value=k;
   sea.omega.value=2*Math.PI/period;
   sea.groupSpeed.value=.5*sea.omega.value/k*(1+2*kh/Math.sinh(2*kh));
+  sea.setPlan.value=setPlan(period,rhythm);
   sea.interval.value=Math.max(4*period,(minutes ?? 0)*60);
-  sea.between.value=small!=null && face>0 ? Math.min(1,small/face) : .78;
+  // Keep rounded small-face values below sets.py's 85% threshold.
+  const cap=sea.setPlan.value[20] ? .84 : 1;
+  sea.between.value=small!=null && face>0 ? Math.min(cap,small/face) : .78;
   shelfProfile(spot,offset,width,arc,sea,period,day().incidence[spot.id][S.hour]?.[2]);
 }
 function shelfProfile(spot,offset,width,arc,sea,period,second) {
@@ -220,6 +274,7 @@ const jetTimeScale=1.616889, jetDepthScale=.622605;
 const waves = `
 uniform float clock, face, omega, k, wind, closing, pitching;
 uniform float excursion, groupSpeed, interval, between;
+${setShader}
 uniform vec3 incidence;
 uniform vec4 shelf[17], crossing;
 uniform float bay[${baySize}];
@@ -300,11 +355,9 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
     }
     stepAngle=abs(k*incidence.x+incidence.y*across.x)*cell.x+abs(incidence.y)*rate.x/50.*cell.y;
   }
-  // Group velocity carries the set envelope. Start with a representative
-  // three-wave set. The time is illustrative, never a real arrival time.
+  // Group velocity carries the illustrative envelope from the shelf.
   float localTime = time-2.+alongWave(x,d)/groupSpeed+delay;
-  float age = abs(mod(localTime+.5*interval,interval)-.5*interval);
-  float set = 1.-smoothstep(4.7,11.,age*omega);
+  float set = 1.-lullWeight(localTime,omega,interval);
   float lull = between*(.86+.14*cos(.39*phase+x*.021));
   float group = mix(lull,1.,set)*(.94+.06*cos(.72*phase+x*.037));
   vec2 uvBed=vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},(.5+(bank-d)/${shoreStep.toFixed(1)})/${profileSize.toFixed(1)});
@@ -2359,10 +2412,9 @@ function makeRider(T,scene,sea,camera,contact) {
   const offset = (x,d) => direction.z*smooth(x*x+(d-29)**2,0,400)*(.28*Math.sin(.087*x+.04*d)+.12*Math.sin(.28*x));
   // Match the wave shader at the approaching peak, including the set lull.
   function waveHeight(x,elapsed,phase) {
-    const interval = sea.interval.value;
-    const age = Math.abs(elapsed-interval*Math.round(elapsed/interval));
+    const weight=lullWeight(elapsed,sea.omega.value,sea.interval.value,sea.setPlan.value,smooth);
     const lull = sea.between.value*(.86+.14*Math.cos(.39*phase+x*.021));
-    const energy = lerp(1,lull,smooth(age*sea.omega.value,4.7,11));
+    const energy = lerp(1,lull,weight);
     return sea.face.value*energy*(.94+.06*Math.cos(.72*phase+x*.037));
   }
   const boards=[new T.Color(.78,.9,.9), new T.Color(.45,.64,.71),
@@ -2837,7 +2889,7 @@ function makeRider(T,scene,sea,camera,contact) {
       }
     }
     if (limit>0) {
-      const slot=opportunity(sea.clock.value,period,sea.interval.value);
+      const slot=opportunity(sea.clock.value,period,sea.interval.value,sea.setPlan.value);
       const k=sea.k.value, owners=paired ? priority(omega,k,period,third,slot.start) : null;
       ride(omega,k,period,paired ? -3 : 0,owners,route,slot);
       if (paired) ride(omega,k,period,3,owners,route,slot);
@@ -2845,7 +2897,7 @@ function makeRider(T,scene,sea,camera,contact) {
       // The outer paddler has the next crest to themselves while the
       // first contenders paddle back. Shift the whole cycle, not the pose.
       if (extra) {
-        const next=opportunity(sea.clock.value-period,period,sea.interval.value);
+        const next=opportunity(sea.clock.value-period,period,sea.interval.value,sea.setPlan.value);
         next.start++;
         const x=lineup[2].x;
         const sample=q=>sectionAt(q,29,2+next.start*period-(k*direction.x*q+offset(q,29))/omega,tau*next.start);
@@ -3134,6 +3186,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       uniform vec2 trainArc[17];
       uniform vec4 shelf[17],crossing;
       uniform float k,groupSpeed,interval,between;
+      ${setShader}
       varying vec4 waveCoord;
       uniform float detail;
       varying vec3 world;
@@ -3171,9 +3224,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           float side=crossing.x*x+crossing.w*(path.z-tilt)*shelf[0].w/36.+crossing.y*trainStart.w;
           float phase=dot(train.xy,vec2(x,path.x))+train.z*trainStart.w;
           float time=trainStart.w+dot(train.xy,vec2(x,path.y))/(k*groupSpeed);
-          float age=abs(mod(time+.5*interval,interval)-.5*interval);
           float lull=between*(.86+.14*cos(.39*phase+x*.021));
-          float group=mix(lull,1.,1.-smoothstep(4.7,11.,age*train.z))*(.94+.06*cos(.72*phase+x*.037));
+          float group=mix(lull,1.,1.-lullWeight(time,train.z,interval))*(.94+.06*cos(.72*phase+x*.037));
           waveCoord=vec4(phase,side,amplitude,group);
         }
         vec3 bath=sampleBed(p.xz,detail);
@@ -4368,7 +4420,7 @@ function oceanScene(T, canvas) {
   playLabel();
   $('nextSet').onclick = () => {
     const {clock,omega,interval}=uniforms;
-    clock.value=nextSetTime(clock.value,2*Math.PI/omega.value,interval.value);
+    clock.value=nextSetTime(clock.value,2*Math.PI/omega.value,interval.value,uniforms.setPlan.value);
     moving=true;
     previous=0;
     playLabel();

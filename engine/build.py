@@ -283,9 +283,8 @@ def main(now=None, keep=False, raw=None, write=True):
         if x["word"] == "flat" or not x["set_every"]:
             return None
         n = lambda v, d: None if v is None else round(v, d)
-        if scene:
-            return [n(x["set_every"], 1), n(x["small_face"], 1)]
-        return [n(x["set_every"], 1), n(x["set_every_range"][0], 1), n(x["set_every_range"][1], 1), n(x["set_waves"], 1), n(x["small_face"], 1), n(x["small_every"], 0), n(x["biggest"], 1), RHYTHM.index(x["word"])]
+        timing = [n(x["set_every"], 1), n(x["set_every_range"][0], 1), n(x["set_every_range"][1], 1), n(x["set_waves"], 1), n(x["small_face"], 1)]
+        return timing if scene else timing + [n(x["small_every"], 0), n(x["biggest"], 1), RHYTHM.index(x["word"])]
     def in_short(s, day, h):                                    # paddling, duck dives, waves per person, sun: see session.brief()
         i = idx[f"{day}T{h:02d}:00"]
         sky = session.codes(raw["wind"][s["wind"]], i)
@@ -489,7 +488,7 @@ def main(now=None, keep=False, raw=None, write=True):
         recent_high = [round(max(z[max(0,i-6):i+1]), 2) for i in at]
         scene = dict(day, incidence=angles, solar=solar, sky=sky, recentHigh=recent_high)
         # The detailed wait forecast covers seven days. Other scenes still
-        # need the set interval and the wave height between sets.
+        # need the wait range, group size and smaller waves for playback.
         if day["rhythm"] is None:
             scene["setTiming"] = {s["id"]: [rhythm(out["hours"][s["id"]][i], scene=True) for i in at] for s in spots}
         scene_days.append(scene)

@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {shoulders,opportunity,nextSetTime,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
+const {shoulders,setPlan,lullWeight,opportunity,nextSetTime,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({shoulders,opportunity,nextSetTime,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
+  '\n;({shoulders,setPlan,lullWeight,opportunity,nextSetTime,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
 
 // The seek target always lands on the first crest of a later set.
 for (const period of [6.1,12,15.7]) {
@@ -233,5 +233,37 @@ for(const period of [4,5.5,6,7,10,13.5,16]) for(const gap of [4,4.5,5,7.5,17,101
     if(wave===main) assert.equal(slot.start,wave);
     assert.equal(slot.main,slot.start===Math.round(Math.round(slot.start/gap)*gap));
   }
+}
+// Set starts, paddling attempts and the shader envelope share the same
+// ten-set cycle. A missing forecast or lab replay keeps its fixed cadence.
+for (const rhythm of [undefined,[7.9,0,0,0,.8]]) assert.equal(setPlan(13.2,rhythm)[20],0);
+const smooth=(x,a,b)=>{const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u)};
+for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]]]){
+  const plan=setPlan(period,rhythm),interval=rhythm[0]*60;
+  const waits=new Set();
+  let total=0,inRange=0,clock=0;
+  for (let i=0;i<10;i++){
+    const [start,end,next]=plan.subarray(2*i,2*i+3);
+    const size=end-start+1;
+    assert.ok(size>=2 && size<=4 && next-end>=4);
+    total+=size;
+    const wait=(next-start)*period/60;
+    waits.add(wait);
+    if(wait>=rhythm[1] && wait<=rhythm[2])inRange++;
+    clock=nextSetTime(clock,period,interval,plan);
+    assert.equal(opportunity(clock,period,interval,plan).start,next);
+    assert.ok(opportunity(clock,period,interval,plan).main);
+    assert.equal(opportunity(clock-period,period,interval,plan).start+
+      opportunity(clock-period,period,interval,plan).length,next);
+    for(let n=start;n<next;n++){
+      const weight=lullWeight(n*period,2*Math.PI/period,interval,plan,smooth);
+      assert.ok(Math.abs(weight-(n<=end ? 0 : 1))<1e-8);
+    }
+  }
+  assert.equal(total,10*rhythm[3]);
+  assert.ok(waits.size>=8 && inRange===8);
+  assert.ok(Math.abs(clock-10*interval)<=period*.5+1e-5);
+  const last=opportunity(-period,period,interval,plan);
+  assert.equal(last.start+last.length,0);
 }
 console.log('Ocean checks passed');
