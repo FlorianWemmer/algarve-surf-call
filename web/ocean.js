@@ -2695,7 +2695,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   const stackSun={value:new T.Vector3()}, stackBed={value:null}, stackSpan={value:128};
   const coastPhoto={value:null}, coastMapped={value:0};
   const inland={value:null}, inlandFrame={value:new T.Vector3()};
-  let requested, failed;
+  const prior={value:null}, priorFrame={value:new T.Vector3()};
+  let requested, failed, loadedAt;
   // Stream one regional tile around the focus, even before a beach is
   // selected. Adjacent breaks can share the same 5.12 km square.
   function uplands(view) {
@@ -2715,10 +2716,20 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     requested=nearest;
     loader.load('land/uplands/'+nearest.spot.id+'.webp',texture=>{
       if (requested!==nearest) { texture.dispose(); return; }
-      inland.value?.dispose();
+      // Keep the overlapping footprint so roads across the seam stay in view.
+      prior.value?.dispose();
+      prior.value=inland.value;
+      priorFrame.value.copy(inlandFrame.value);
+      loadedAt=performance.now();
       texture.anisotropy=2;
       inland.value=texture;
-      inlandFrame.value.set(nearest.x/1000-origin.x,nearest.z/1000-origin.y,1);
+      const x=nearest.x/1000-origin.x, z=nearest.z/1000-origin.y;
+      if (Math.max(Math.abs(x-priorFrame.value.x),Math.abs(z-priorFrame.value.y))>=5.12) {
+        prior.value?.dispose();
+        prior.value=null;
+        priorFrame.value.z=0;
+      }
+      inlandFrame.value.set(x,z,0);
       redraw();
     },undefined,()=>{
       // Keep the regional mosaic and retry on a later visit, never every frame.
@@ -2860,7 +2871,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,sceneTint, imagery,inland,inlandFrame,coastPhoto,coastMapped, heights:{value:heights}, centre:{value:centre}, detail,
+    uniforms:{ train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,coastMapped, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights;
@@ -2911,7 +2922,15 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         gl_Position.z+=projectionMatrix[3][2]*aerial*.20;
       }`,
     fragmentShader:patch+atmosphere+`uniform sampler2D imagery, heights, grain, coastPhoto, inland;
-      uniform vec3 inlandFrame;
+      uniform sampler2D prior;
+      uniform vec3 inlandFrame, priorFrame;
+      vec4 upland(sampler2D photo,vec3 frame,vec2 xy) {
+        vec2 d=xy-frame.xy;
+        float w=frame.z*(1.-smoothstep(1.75,2.54,max(abs(d.x),abs(d.y))));
+        if(w<=0.)return vec4(0.);
+        vec4 p=texture2D(photo,.5+d*vec2(1.,-1.)/5.12);
+        return vec4(p.rgb,1.)*(p.a*w);
+      }
       uniform float coastMapped;
       uniform float detail,opacityScale;
       uniform vec2 centre;
@@ -2930,7 +2949,10 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         c *= 1.+clamp(slope*3.,-.26,.22);
         vec3 water=vec3(.025,.16,.218);
         c=mix(c,c*.52+water,smoothstep(.04,.2,c.b-c.r+.09));
-        float edge=min(min(st.x,1.-st.x),min(st.y,1.-st.y));
+        // The west border is only 434 m off Cabo de São Vicente. Fade
+        // the open sea into the background without fading the headland.
+        float west=st.x+.045*smoothstep(0.,8.,world.y);
+        float edge=min(min(west,1.-st.x),min(st.y,1.-st.y));
         c=mix(water,c,smoothstep(0.,.042,edge));
         float relief=0.;
         if (morph>0.) {
@@ -3009,13 +3031,12 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           vec3 soil=mix(c,vec3(.19,.225,.115),.52*scrub);
           soil*=1.+.46*cover.g+.42*grit.r+.24*rough.y;
           c=mix(c,soil,close*landMask);
-          vec2 inlandOffset=xy-inlandFrame.xy;
-          float fade=1.-smoothstep(1.75,2.54,max(abs(inlandOffset.x),abs(inlandOffset.y)));
-          float usePhoto=inlandFrame.z*fade*smoothstep(4.,12.,world.y)*close;
+          float usePhoto=smoothstep(4.,12.,world.y)*close;
           if(usePhoto>0.) {
-            vec4 rgb=texture2D(inland,.5+inlandOffset*vec2(1.,-1.)/5.12);
-            vec3 colour=max(vec3(0.),(rgb.rgb-.12)*vec3(1.13,1.12,1.06));
-            c=mix(c,colour*(1.+.15*grit.g),.94*usePhoto*rgb.a);
+            vec4 rgb=upland(inland,inlandFrame,xy);
+            if(rgb.a<1.) rgb+=(1.-rgb.a)*upland(prior,priorFrame,xy);
+            vec3 colour=max(vec3(0.),(rgb.rgb-.12*rgb.a)*vec3(1.13,1.12,1.06));
+            c+=.94*usePhoto*(colour*(1.+.15*grit.g)-c*rgb.a);
           }
           // DGT tile is north up in the marker's frame. Limit to dry
           // uplands so the photographed waterline never replaces today's tide.
@@ -3181,6 +3202,11 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
 
   return {
     detail,update,region,opacityScale,altitude,
+    blendUplands(ms,instant) {
+      if (!inland.value || inlandFrame.value.z===1) return false;
+      inlandFrame.value.z=instant ? 1 : T.MathUtils.smoothstep(ms-loadedAt,0,220);
+      return inlandFrame.value.z<1;
+    },
     landmarkAt(x,z) {
       return landmarks ? landmarks.height(x,z)-seaLevel.value : -Infinity;
     },
@@ -3715,7 +3741,7 @@ function oceanScene(T, canvas) {
       const step=reduce.matches ? 1 : dt/.22;
       const near=clamp(overview.detail.value+(wantsDetail ? step : -step),0,
         1-Math.max(smoothstep(view.r,1450,1900),smoothstep(distance,740,1020)));
-      blending=near!==(wantsDetail ? 1 : 0);
+      blending=overview.blendUplands(ms,reduce.matches) || near!==(wantsDetail ? 1 : 0);
       const budget=moving && near>0 ? pixelBudget : 1400000;
       const scale = Math.min(devicePixelRatio,2.1,Math.sqrt(budget/(w*h)));
       if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
