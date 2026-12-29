@@ -140,6 +140,8 @@ function nextSetTime(clock,period,interval,plan) {
 // The first main wave stands up as its crest passes the centre and peels
 // across the picture this much later. A still view opens in between.
 const peelTime=3.2;
+// When a ride is judged for the opening, seconds after the takeoff.
+const rideTimes=[.5,1.4,2.3,3.2,4.1];
 function breakTime(clock,period,interval,plan) {
   return nextSetTime(clock,period,interval,plan)+setApproach+2+peelTime;
 }
@@ -4124,7 +4126,7 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
 // Where the camera stands, by hand after looking at every beach. `turn` in degrees: 0 looks straight out
 // to sea, + stands to the right and looks left along the wave, - the other way round. Two numbers: phone, computer.
 const looks={
-  arrifana:{turn:[74,70]},                  // the southern cliff and the Agulha stack behind the wave
+  arrifana:{turn:[-72,-66]},                // the village above the cliff. The lefts are the long rides here: they come towards the camera
   'arrifana-point':{turn:[-80,-85]},        // down the point, the cliff on the right
   'vale-figueira':{turn:[-68,-80]},         // the hills to the north
   bordeira:{turn:[64,78]},                  // the headland of Carrapateira
@@ -5018,8 +5020,22 @@ function makeRider(T,scene,sea,camera,contact,volume) {
       +.7*Math.cos(.071*x-.19*(peak-slope))+.39*Math.sin(.038*x+.13*bank);
     const run=Math.max(0,bank-d+slope/(k*Math.max(.38,direction.y)));
     const spread=.375+.25*Math.max(0,sea.face.value-1.5)*sea.pitching.value;
-    const lip=breaking*smooth(origin+.68*sea.closing.value*(1-openWall)+.065*run,.375-spread,.375+spread);
-    return {height,breaking,lip,bank,roller:active,dives:height>=1.05 && lip>.22};
+    const peel=smooth(origin+.68*sea.closing.value*(1-openWall)+.065*run,.375-spread,.375+spread), lip=breaking*peel;
+    return {height,breaking,lip,bank,roller:active,dives:height>=1.05 && lip>.22,group,run,peel};
+  }
+  // How much of the next 23 m on the way of a rider is still a green face, 0 to 1, and whether the water
+  // behind is white already. The same white water as in the shaders (`bore`).
+  function shoulderOf({x,right,wave}) {
+    const {omega,k,face,excursion,profileRoller,clock}=sea, way=right ? 1 : -1, peak=tau*wave;
+    function greenAt(x) {
+      let d=29;
+      for (let i=0;i<3;i++) d=29+((peak-omega.value*(clock.value-2)-offset(x,d))/k.value-direction.x*x)/direction.y;
+      const {height,roller,bank,run,peel,group}=sectionAt(x,d,clock.value,peak), data=profileRoller.value.image.data;
+      const inside=roller*(1-smooth((d-bank)/Math.max(1,.21*excursion.value),-10,0));
+      const fill=profileAt(data,x,bank-d-offshoreShift(data,x,group),Math.min(1,group)-.25);
+      return (1-smooth(inside*lerp(peel,1,fill*smooth(run,0,16)),.1,.45))*Math.min(1,height/(.8*face.value));
+    }
+    return {ahead:[1.5,4,7,11,16,23].reduce((sum,q)=>sum+greenAt(x+way*q),0)/6,behind:1-greenAt(x-3.5*way)};
   }
   // At 33 cm up the unscaled hull the half beam is 23.46 cm.
   // Keep the palm centred at the rail with its heel on the deck.
@@ -5935,7 +5951,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
       mesh.instanceColor.needsUpdate=true;
     }
   }
-  return {paddle,simplified,board};
+  return {paddle,simplified,board,shoulderOf};
 }
 
 function diffuseSky(code) {
@@ -6970,7 +6986,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
   let lineup={bases:[],limit:0};
   const riders=new T.Group();
   reflected.add(riders);
-  const {paddle,simplified,board} = makeRider(T,riders,uniforms,camera,contact,volume);
+  const {paddle,simplified,board,shoulderOf} = makeRider(T,riders,uniforms,camera,contact,volume);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   const targetView = new T.WebGLRenderTarget(1,1,{
     generateMipmaps:renderer.capabilities.isWebGL2,
@@ -7955,9 +7971,9 @@ function oceanScene(T, canvas, opened=()=>{}) {
     paddle(lineup);
     return lineup.riders.some(r=>!r.wipe && r.t>0 && r.ride-r.t>3);
   }
-  // The time to open on. Of all waves in the plan of the sets: a long ride towards the camera, inside the
-  // free part of the picture, early in its set, when the water in front is still clean. Without a ride
-  // the highest wave.
+  // The time to open on. Of all waves in the plan of the sets: a surfer who stands on an open face for the
+  // next seconds, green ahead and white only behind, on the way towards the camera, inside the free part of
+  // the picture, early in the set, when the water in front is still clean. Without a ride the highest wave.
   function bestWave() {
     const {clock,omega,interval,setPlan,setHeights,face}=uniforms, period=2*Math.PI/omega.value, plan=setPlan.value, kept=clock.value;
     const shot=shots.get(heading().key), box=S.stage;
@@ -7974,21 +7990,24 @@ function oceanScene(T, canvas, opened=()=>{}) {
       const riders=lineup.riders.filter(r=>r.t>-1 && r.t<r.ride).map(r=>({...r,zero:clock.value-r.t}));
       for (const r of riders) {
         if (r.wipe) continue;
-        let score=Math.min(r.ride,6.5)+3*height-.8*i-(riders.some(o=>o.wipe) ? 1.5 : 0);
-        let from=0;
-        if (shot?.near && box) for (const at of [1,Math.min(4,r.ride-.3)]) {
+        let score=3*height-.8*i-(riders.some(o=>o.wipe) ? 1.5 : 0), from=0, last=0;
+        for (const at of rideTimes) if (at<r.ride-.2) {
           clock.value=r.zero+at;
           paddle(lineup);
           const now=lineup.riders.find(o=>o.wave===r.wave && o.right===r.right);
-          if (!now) { score-=3; continue; }
+          if (!now) break;
+          const {ahead,behind}=shoulderOf(now);
+          score+=3.2*ahead+.5*behind;
+          if (!shot?.near || !box) continue;
           const [x,y,nearer]=inShot(shot,box,now.x,.9,riderZ(uniforms,now.x,now.z));
-          score+=2*Math.min(1,nearer-1);
-          // Who comes towards the camera has the white water behind, not in front.
-          if (from && nearer>from) score+=3;
-          from=nearer;
-          if (x<box.left || x>box.right || y>box.bottom || box.corner && x>box.corner.left && y>box.corner.top) score-=4;
+          score+=.8*Math.min(1,nearer-1);
+          if (x<box.left || x>box.right || y>box.bottom || box.corner && x>box.corner.left && y>box.corner.top) score-=2;
+          from||=nearer;
+          last=nearer;
         }
-        offer(score,r.zero+(moving ? 0 : Math.min(2.2,.45*r.ride)));
+        // Who comes towards the camera shows the face ahead and hides the white water.
+        if (last>from) score+=2.5;
+        offer(score,r.zero+(moving ? .3 : Math.min(1.4,.45*r.ride)));
       }
     }
     clock.value=kept;
