@@ -20,18 +20,24 @@
 <a class="skip" href="#main">Skip to the forecast</a>
 <header id="top">
  <a class="brand" href="#/">Sagres surf call</a>
+ <a class="back" id="back" href="#/" hidden></a>
+ <button id="share" aria-label="Share" hidden></button>
  <a id="profile" href="#/who" hidden></a>
 </header>
-<nav id="days" aria-label="Day" hidden></nav>
 <main id="main" tabindex="-1">
+ <section id="hero" aria-label="The call" hidden>
+  <div id="wave"></div>
+  <div class="over">
+   <div id="answer" aria-live="polite"></div>
+   <nav id="days" class="glass" aria-label="Day"></nav>
+   <div id="hour" class="glass" hidden></div>
+  </div>
+ </section>
+ <canvas id="glow" width="8" height="4" aria-hidden="true" hidden></canvas>
  <section id="who" aria-labelledby="whoTitle" hidden></section>
  <section id="home" hidden>
-  <div class="lead">
-   <div id="answer" aria-live="polite"></div>
-   <div id="daynote"></div>
-   <div id="ranking"></div>
-  </div>
-  <aside id="coast" aria-label="Map of the coast"></aside>
+  <div id="daynote"></div>
+  <div class="lead" id="ranking"></div>
  </section>
  <article id="beach" hidden></article>
  <section id="log" hidden></section>

@@ -5973,7 +5973,7 @@ function oceanScene(T, canvas) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0, previous = 0, dirty = true, blending = false, preview=false;
-  let pixelBudget=1400000, slowFrames=0, fastFrames=0;
+  let pixelBudget=1400000, slowFrames=0, fastFrames=0, lit;
   // Keep fine detail when idle. Respond to sustained slow animation,
   // ignoring the first draw and delays from background tabs.
   function tuneResolution(dt) {
@@ -6174,6 +6174,8 @@ function oceanScene(T, canvas) {
         overview.opacityScale.value=1;
       } else renderer.render(scene,camera);
       film?.end();
+      // The page takes its ambient light from this picture. It has to be read before the frame is handed over.
+      if (typeof castLight==='function' && !(ms-lit<900)) { lit=ms; castLight(canvas); }
     }
     if ((moving && (waterGroup.visible || preview)) || blending || flight || view.r!==target) frame=requestAnimationFrame(render);
   }
