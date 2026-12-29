@@ -1095,23 +1095,38 @@ function breakContour(spot,tide,face,arc) {
       samples.push(q);
     }
     const smooth=i=>((samples[i-1] ?? samples[i])+2*samples[i]+(samples[i+1] ?? samples[i]))/4;
-    const centre=smooth(8);
-    for (let i=-8;i<=8;i++) arc[centreIndex+i]=smooth(i+8)-centre;
-    arc.fill(arc[centreIndex-8],0,centreIndex-8);
-    arc.fill(arc[centreIndex+8],centreIndex+9);
-    let previous;
-    for (let i=-80;i<=80;i++) {
-      const x=i*width/80, q=offset+bendAt(arc,width,x);
-      const floor=height(x,q);
-      if (floor>tide-.25 || Math.abs(floor-bed)>Math.max(.5,.35*(tide-bed))) continue widths;
-      if (i>-80 && Math.abs(q-previous)>1.5*width/80) continue widths;
-      // Reject a detached shoal with a deep channel on the shoreward side.
-      if (i%5===0) {
-        for (let d=20;d<=100;d+=20) {
-          if (height(x,q-d)<bed-.5 || height(x,q+d)>bed+.5) continue widths;
+    function setArc(centre) {
+      for (let i=-8;i<=8;i++) arc[centreIndex+i]=i ? smooth(i+8)-centre : 0;
+      arc.fill(arc[centreIndex-8],0,centreIndex-8);
+      arc.fill(arc[centreIndex+8],centreIndex+9);
+    }
+    function fit(centre) {
+      setArc(centre);
+      let previous, error=0, core=0;
+      for (let i=-80;i<=80;i++) {
+        const x=i*width/80, q=offset+bendAt(arc,width,x);
+        const floor=height(x,q);
+        if (floor>tide-.25 || Math.abs(floor-bed)>Math.max(.5,.35*(tide-bed))) return null;
+        if (i>-80 && Math.abs(q-previous)>1.5*width/80) return null;
+        // Reject a detached shoal with a deep channel on the shoreward side.
+        if (i%5===0) {
+          for (let d=20;d<=100;d+=20) {
+            if (height(x,q-d)<bed-.5 || height(x,q+d)>bed+.5) return null;
+          }
         }
+        error+=Math.abs(floor-bed);
+        if (Math.abs(x)<=100) core+=Math.abs(floor-bed);
+        previous=q;
       }
-      previous=q;
+      return {error,core};
+    }
+    // Anchor the middle to its actual crossing without translating the rest
+    // of the bank. Keep the connected span and check the takeoff area too.
+    const centre=smooth(8), original=fit(centre);
+    if (!original) continue widths;
+    if (centre!==offset && face/.78>=.65) {
+      const pinned=fit(offset);
+      if (!pinned || pinned.error>=original.error || pinned.core>original.core) setArc(centre);
     }
     // A cliff on one side must not freeze the opposite end of the bay.
     // Stop at a detached shoal, steep jump or the limit of the profiles.

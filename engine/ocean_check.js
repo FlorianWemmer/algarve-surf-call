@@ -172,6 +172,13 @@ for(const w of [40,80,120,200,300]) for(const x of [-w,w]) {
   const y=bendAt(arc,w,x), eps=.0001;
   near((y-bendAt(arc,w,x-eps))/eps,(bendAt(arc,w,x+eps)-y)/eps,.0001);
 }
+// A narrow bar at the takeoff point moves the 1 m contour by 8 m.
+// Smoothing it must not shift a flat section 150 m away.
+survey.beaches.test=Array.from({length:81*81},(_,i)=>
+  -10*(Math.floor(i/81)-40)+Math.max(0,4-2*Math.abs(i%81-40)));
+const bar=breakContour(spot,0,.78,curve);
+near(bar.offset,28);
+near(bar.offset+bendAt(curve,bar.width,150),20);
 // Every set gets the nearest crest even when the interval drifts past
 // the old three-wave cycle. Exact half waves round forward.
 for(const period of [4,5.5,6,7,10,13.5,16]) for(const gap of [4,4.5,5,7.5,17,101/7,35.5]) {
