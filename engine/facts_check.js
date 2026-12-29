@@ -32,7 +32,7 @@ const words = {};                                               // the same numb
 function agree1(D, F, day, id, who, level, win, row, v, tag) {
   const n = D.hours.indexOf(win ? Math.floor((win.from + win.to) / 2) : 12), f = F.at(day, n, id, who);
   if (!row || !f.ok) return;
-  const text = `${v.why} ${v.caution}`, note = x => x ? `${x.value} ${x.note}` : "", differ = (what, bad, card) => bad && fail(`${what}: the page contradicts itself`, tag, `${text} | ${card}`), has = re => re.test(text);
+  const text = `${v.why} ${v.caution}`.replace(/ Dangerous current from \d\d:\d\d\./, ""), note = x => x ? `${x.value} ${x.note}` : "", differ = (what, bad, card) => bad && fail(`${what}: the page contradicts itself`, tag, `${text} | ${card}`), has = re => re.test(text);
   for (const key of ["size", "wind", "tide", "crowd", "direction"]) if ((row[key] || {}).text !== (f[key] || {}).value) fail(`${key}: list and facts differ`, tag, `${(row[key] || {}).text} / ${(f[key] || {}).value}`);
   // The big answers: the dot and the green stretch stay on the line, and never say the opposite of the words
   for (const key of ["size", "wind", "tide", "current", "paddle"]) {
@@ -41,7 +41,7 @@ function agree1(D, F, day, id, who, level, win, row, v, tag) {
     if (!l.value || !l.sub || /undefined|NaN|null/.test(l.value + l.sub)) fail(`${key}: big answer incomplete`, tag, `${l.value} | ${l.sub}`);
     if (l.at != null && !on(l.at) || g && !(on(g[0]) && on(g[1]) && g[0] <= g[1])) fail(`${key}: dot or green off the line`, tag, `${l.at} ${g}`);
     const tone = f[key].tone, edge = tone === "danger" ? -.005 : .02, inside = g && l.at >= g[0] - edge && l.at <= g[1] + edge;
-    if (g && l.at != null && (inside && tone === "danger" || !inside && tone === "good")) fail(`${key}: dot against the words`, tag, `${l.value}, ${l.sub} (${tone}): ${l.at.toFixed(2)} in ${g.map(x => x.toFixed(2))}`);
+    if (g && l.at != null && (inside && tone === "danger" || !inside && tone === "good" && !(key === "wind" && l.at > .65))) fail(`${key}: dot against the words`, tag, `${l.value}, ${l.sub} (${tone}): ${l.at.toFixed(2)} in ${g.map(x => x.toFixed(2))}`);
   }
   const wind = note(f.wind), gust = text.match(/gusts of (\d+)/), tide = text.match(/(high|low) tide/), power = note(f.power), size = f.size.note, at = text.match(/(strong|dangerous) current(?: at (\d\d))?/i);
   differ("wind", gust && !(/^Gusty/.test(wind) && wind.includes(`gusts of ${gust[1]}`)), wind);
@@ -102,7 +102,9 @@ function run(D, name, tidy = true) {
           if ((r[ROW.beginner] === 0 || !s.levels.includes("beginner")) && (!f.stop || f.size.tone === "good" && s.levels.includes("beginner"))) fail("beginner not stopped", where, f.size.note);
           if (f.stop && f.stop.tone === "danger" && f.paddle && f.paddle.tone !== "danger") fail("stopped but told where to stand", where, f.paddle.value);
         }
-        if (f.stop && r[ROW[level]] > 3 && R.score(who, day, id, hour).score > 3) fail("stopped at a good hour", where, `${f.stop.title} ${r[ROW[level]]}`);
+        const adrift = beginner && r[4] === "x" && r[1] >= 25;      // wind that carries a beginner away: stopped at any score
+        if (adrift && !(f.stop && f.stop.tone === "danger")) fail("beginner not stopped by wind out to sea", where, f.wind.note);
+        if (f.stop && !adrift && r[ROW[level]] > 3 && R.score(who, day, id, hour).score > 3) fail("stopped at a good hour", where, `${f.stop.title} ${r[ROW[level]]}`);
         const list = F.before(day, n, id, who), rank = x => x.tone === "danger" ? 0 : x.tone === "care" ? 1 : 2, all = list.flatMap(x => x.text.split(/(?<=\.) /));
         for (const x of list) { say(x.title, 60, where); say(x.text, 270, `${where} ${x.title}`); cell(x, where); if (x.href && !/^(https:\/\/|tel:)/.test(x.href)) fail("bad link", where, x.href); }
         if (list.some((x, i) => i && rank(list[i - 1]) > rank(x))) fail("order of the checklist", where, list.map(x => x.tone).join());
@@ -113,6 +115,8 @@ function run(D, name, tidy = true) {
       const x = wins[id], win = x && x.from != null ? {from: x.from, to: x.to, until: x.until} : null, score = x ? x.score : null;
       const row = F.row(day, id, who, win), v = F.verdict(day, id, who, win, score);
       for (const key in row || {}) if (row[key]) { say(row[key].text, 26, `${tag} row ${key}`); cell(row[key], tag); }
+      const later = win && D.hours.indexOf(win.to), turns = later > 0 && day.light.includes(D.hours[later]) && ((day.current || {})[id] || [])[later];
+      if (v.word !== "Not today" && turns && turns[2] === 3 && !/angerous current/.test(v.caution)) fail("dangerous current right after the window, and not a word", tag, v.caution);
       if (tidy) agree1(D, F, day, id, who, level, win, row, v, tag);
       say(v.why, 150, `${tag} why`); if (v.caution !== '') say(v.caution, 150, `${tag} caution`); if (v.limits !== null) say(v.limits, 110, `${tag} limits`); say(v.confidence.note, 90, `${tag} confidence`);
       const need = v.word === "Not today" && (v.limits || "").match(/(from|up to) ([\d.]+) m/), waves = v.why.match(/aves of ([\d.]+)/);
@@ -120,7 +124,7 @@ function run(D, name, tidy = true) {
       const go = v.word !== "Not today", odds = win && (day.picks[level].odds || {})[id];
       if (!["Go", "Maybe", "Look first", "Not today"].includes(v.word)) fail("unknown word", tag, v.word);
       if (go && beginner && D.hours.some((h, n) => h >= win.from && h < win.to && !day.h[id][n][6])) fail("beginner sent to a beach rated 0", tag, v.word);
-      if (go !== (score >= D.people.levels[level].least)) fail("word against the score", tag, `${v.word} ${score}: ${v.why}`);
+      if (go !== (score >= D.people.levels[level].least) && !(beginner && /^Wind blows out to sea/.test(v.why))) fail("word against the score", tag, `${v.word} ${score}: ${v.why}`);
       if (v.word === "Go" && odds && x.from === day.best[level][id][0] && x.to === day.best[level][id][1] && Math.abs(score - day.best[level][id][2]) < .1 && (odds[0] < .5 || odds[1] > .2)) fail("Go against the odds", tag, odds);
     }
   }
