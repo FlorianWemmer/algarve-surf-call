@@ -701,7 +701,7 @@ uniform highp sampler2D shoreDepth;
 uniform vec2 shoreRange;
 #endif
 uniform mat4 shoreMatrix;
-uniform float shoreWeight;
+uniform float shoreWeight, riderWeight;
 uniform vec4 wakes[2];
 #ifdef BOARD_CONTACT
 uniform sampler2D waiting;
@@ -897,18 +897,20 @@ void main(){
     float clear=1.-gain*shore.a;
     visibility*=clear;
     bounce=bounce*clear+gain*shore.rgb;
-    // A reflected torso is close to the surface. Intersect the ray with
-    // its height plane instead of sampling at the distant cliff position.
-    vec4 rider=shoreMatrix*vec4(world+ray*(.46/max(.04,ray.y)),1.);
-    vec2 uvR=rider.xy/max(.05,rider.w);
-    float presence=shoreWeight*smoothstep(.01,.09,ray.y)*(1.-smoothstep(.87,1.,max(abs(uvR.x),abs(uvR.y))));
-    vec4 figure=texture2D(riderView,uvR*.5+.5,-1.);
-    // A wave behind the surfer cannot reflect their silhouette.
-    // Undo coverage and depth encoding together before the comparison.
-    float depth=32.*figure.b/max(.001,figure.a-figure.b);
-    presence*=smoothstep(-.3,.5,depth-start.w);
-    visibility*=1.-presence*figure.a;
-    bounce=bounce*(1.-presence*figure.a)+presence*figure.rgg;
+    if (riderWeight>0.) {
+      // A reflected torso is close to the surface. Intersect the ray with
+      // its height plane instead of sampling at the distant cliff position.
+      vec4 rider=shoreMatrix*vec4(world+ray*(.46/max(.04,ray.y)),1.);
+      vec2 uvR=rider.xy/max(.05,rider.w);
+      float presence=riderWeight*smoothstep(.01,.09,ray.y)*(1.-smoothstep(.87,1.,max(abs(uvR.x),abs(uvR.y))));
+      vec4 figure=texture2D(riderView,uvR*.5+.5,-1.);
+      // A wave behind the surfer cannot reflect their silhouette.
+      // Undo coverage and depth encoding together before the comparison.
+      float depth=32.*figure.b/max(.001,figure.a-figure.b);
+      presence*=smoothstep(-.3,.5,depth-start.w);
+      visibility*=1.-presence*figure.a;
+      bounce=bounce*(1.-presence*figure.a)+presence*figure.rgg;
+    }
   }
   // Grazing sunlight contributes little diffuse irradiance on water.
   // Keep specular glints occluded independently of this contrast.
@@ -3220,12 +3222,19 @@ function oceanScene(T, canvas) {
   uniforms.shoreView={value:targetView.texture};
   uniforms.shoreMatrix={value:new T.Matrix4()};
   uniforms.shoreWeight={value:0};
+  uniforms.riderWeight={value:0};
   renderer.setClearColor(0,0);
   mirror.up.set(0,-1,0);
   let mirroredTime=-Infinity;
   function reflectCoast(focus,floor,near) {
-    const strength=near*(1-smoothstep(view.r,120,240))*(1-smoothstep(view.pitch,.62,1.18));
+    // A low eye still sees the headland mirrored across the bay when
+    // the orbit target is hundreds of metres away.
+    const close=1-smoothstep(view.r,120,240);
+    const grazing=(1-smoothstep(camera.position.y,16,45))*(1-smoothstep(view.r,460,800));
+    const facing=near*(1-smoothstep(view.pitch,.62,1.18));
+    const strength=facing*Math.max(close,grazing);
     uniforms.shoreWeight.value=strength;
+    uniforms.riderWeight.value=facing*close;
     if (!strength) return;
     mirror.position.copy(camera.position);
     mirror.position.y*=-1;
@@ -3241,7 +3250,7 @@ function oceanScene(T, canvas) {
     // Static frames reuse both passes. Only WebGL 1 needs to redraw
     // the coast to occlude a moving figure, so throttle that fallback.
     const same=vp.equals(uniforms.shoreMatrix.value) && Number.isFinite(mirroredTime);
-    if (same && (time===mirroredTime || (!targetView.depthTexture && moving && time>mirroredTime && time-mirroredTime<.06))) return;
+    if (same && (!close || time===mirroredTime || (!targetView.depthTexture && moving && time>mirroredTime && time-mirroredTime<.06))) return;
     mirroredTime=time;
     uniforms.shoreMatrix.value.copy(vp);
     const scale=320/Math.max(canvas.width,canvas.height);
@@ -3249,6 +3258,10 @@ function oceanScene(T, canvas) {
     if (!same) {
       renderer.setRenderTarget(targetView);
       renderer.render(coast,mirror);
+    }
+    if (!close) {
+      renderer.setRenderTarget(null);
+      return;
     }
     riderView.setSize(targetView.width*2,targetView.height*2);
     renderer.setRenderTarget(riderView);
