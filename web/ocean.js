@@ -520,6 +520,11 @@ float visibilityAt(vec3 point,vec3 plane,vec3 sun) {
 const swashLayer=`
 uniform sampler2D edgeProfile;
 uniform vec3 incidence;
+// Swash scale only, using the height proxy from research/lab/terrain/backwash.py.
+float swashReach(float grade){
+  float scale=sqrt((face/1.5)*1.56*(.563*grade*grade+.004))*6.2831853/omega;
+  return min(17.,.35*scale/grade);
+}
 vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
   // Never interpolate a surveyed position against an invalid column.
   float column=.5*${(profileSize-1).toFixed(1)}+p.x/${lateralStep.toFixed(1)};
@@ -539,10 +544,7 @@ vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
   float phase=omega*(clock-2.)+k*(p.x*incidence.x-incidence.y*path);
   float cycle=fract(phase/6.2831853+.18*bands.g);
   float t=min(cycle/.36,(1.-cycle)/.64);
-  // Swash scale only, not an extreme run-up prediction. Use the same
-  // offshore height proxy as research/lab/terrain/backwash.py.
-  float scale=sqrt((face/1.5)*1.56*(.563*slope0*slope0+.004))*6.2831853/omega;
-  float reach=min(17.,.35*scale/slope0)*(.78+.34*bands.b);
+  float reach=swashReach(slope0)*(.78+.34*bands.b);
   float front=reach*t*(2.-t)+.81*detail.r+1.32*bands.r;
   float depth=front-along;
   vec3 sheen=mix(vec3(.20,.39,.405),vec3(.67,.77,.82),pow(1.-clamp(eyeY,0.,1.),3.));
@@ -1216,6 +1218,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
   geometry.userData.height=coastHeight(geometry,step);
   return new T.Mesh(geometry,new T.ShaderMaterial({
     extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
+      foreshore:{value:survey.foreshore[spot.id]},
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
     vertexShader:`
@@ -1233,7 +1236,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
     fragmentShader:atmosphere+landLight+`
       uniform sampler2D grain;
       uniform vec3 sunDir;
-      uniform float schist, zavial, directSun, mapped;
+      uniform float schist, zavial, directSun, mapped, foreshore;
       uniform vec4 bedFrame;
       uniform sampler2D ortho;
       uniform float clock,omega,k,face;
@@ -1262,7 +1265,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
         vec3 chips=grain3(bed*vec3(.92,.56,.92),w);
         vec3 grit=grain3(bed*7.3,w);
         float seam=bed.y+dot(bed.xz,vec2(.09,.035))+
-                   schist*(bed.x*.75-bed.z*.52)+.85*macro.g+.95*ledge.g+.24*chips.g;
+                   schist*(bed.x*.75-bed.z*.52)+1.08*macro.g+1.24*ledge.g+.31*chips.g+.106*grit.r;
         float strata=texture2D(grain,vec2(.18*(bed.x+.69*bed.z),2.1*seam)/256.).r;
         float cleft=1.-smoothstep(.25,.50,ledge.r+.42*(chips.r-.5));
         float fissure=1.-smoothstep(.20,.46,.65*chips.r+.35*strata);
@@ -1270,40 +1273,50 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun,groundDepth,grou
         float wet=1.-smoothstep(.05,1.3,dryEdge);
         float up=abs(base.y);
         float stone=min(1.,feature);
-        float sand=(1.-stone)*smoothstep(.951,.989,up+.024*(chips.g-.5))*
-                   (1.-smoothstep(2.35,3.35,bed.y+macro.r+.64*(chips.r-.5)));
+        // The orthophoto is north-up in the marker's projected frame.
+        vec2 en=mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bed.xz+vec2(0.,29.));
+        vec3 cover=texture2D(ortho,.5+en/1600.).rgb;
+        cover=clamp((cover-.12)*vec3(1.13,1.12,1.06),.0,1.);
+        float extentEN=max(abs(en.x),abs(en.y));
+        // Retain bright dry sand where adjacent cliffs tilt the vertex normals.
+        // Do not bake the tide in the aerial photo into water movement.
+        float pale=mapped*(1.-smoothstep(710.,785.,extentEN))*smoothstep(.73,.87,cover.r)*smoothstep(.065,.13,cover.r-cover.b);
+        float sand=(1.-stone)*smoothstep(.946,.989,up+.082*pale+.017*(chips.g-.5))*
+                   (1.-smoothstep(2.4,3.35,bed.y+.65*macro.r+.42*(chips.r-.5)-.26*pale));
         float west=zavial*smoothstep(-120.,100.,bed.x);
         float canopy=.44*macro.r+.35*ledge.b+.21*chips.b;
         float plants=(1.-stone)*smoothstep(3.,8.,bed.y)*
                      smoothstep(.72,.94,up+.23*(macro.g-.5)+.09*west)*
                      smoothstep(.04,.49,canopy+.14*west);
-        float rough=.19*chips.r+.053*strata+.018*grit.r-.061*fissure+.27*ledge.r-.11*cleft;
+        float rough=.19*chips.r+.086*strata+.026*grit.r-.092*fissure+.27*ledge.r-.11*cleft;
         rough=mix(rough,.68*canopy+.12*chips.b,plants);
         vec3 n=normalize(mix(base,flatN,.08+.42*stone));
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
         n=normalize(n-mix(1.,.015,sand)*grad/max(1.e-7,length(cross(dx,dy))));
         float direct=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,flatN,sunDir);
-        vec3 rock=mix(vec3(.77,.58,.41),vec3(.345,.31,.325),schist);
+        vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
         float relief=.36*macro.b+.53*chips.g+.18*strata+.21*grit.g+.66*ledge.g-.51*fissure-.34*cleft;
         rock*=max(.17,1.+(.88+.24*schist-.32*stone)*(relief-.97));
         vec2 seamXY=bed.xz+bed.y*vec2(.19,-.32);
         float joint=abs(sin(.84*seamXY.x+.54*seamXY.y+2.4*macro.r+1.06*chips.b+.42*grit.g));
         float gouge=1.-smoothstep(.06,.36,joint);
-        rock*=1.-.44*wet;
+        // Fracture shadows run across exposed beds and break up in the talus.
+        float band=smoothstep(.14,.47,strata+.28*(grit.g-.5));
+        rock*=mix(.74,1.06,band)*(1.-.075*gouge-.44*wet);
         rock*=1.-stone*(.18+.22*gouge+.21*fissure+.26*(1.-smoothstep(0.,3.,point.y)));
         rock*=1.+stone*(.29*(grit.b-.5)+.32*(chips.r-.5)+.28*(strata-.5));
-        vec3 beach=mix(vec3(.91,.75,.58),vec3(.50,.39,.34),wet);
-        beach*=.87+.16*macro.b+.10*grit.r;
+        // A narrow damp edge follows the same swash envelope as the moving film.
+        float mark=point.y-foreshore*swashReach(foreshore)+.28*(macro.r-.5)+.13*(ledge.b-.5)+.046*(chips.g-.5);
+        float damp=mix(wet,1.-smoothstep(-.11,.11,mark),.46);
+        vec3 beach=mix(vec3(.92,.785,.59),vec3(.55,.44,.365),damp);
+        float trace=1.-smoothstep(.014,.072,abs(mark+.029*(grit.r-.5)));
+        beach*=.82+.10*macro.b+.105*grit.r+.052*chips.r+.056*ledge.g+.041*pale;
+        beach*=1.-.25*trace*smoothstep(.25,.7,grit.b+.28*(chips.b-.5));
         vec3 shrub=mix(vec3(.39,.35,.23),vec3(.20,.23,.11),smoothstep(.29,.63,canopy));
         shrub*=.57+.43*ledge.g+.26*chips.b+.20*grit.r;
         vec3 colour=mix(mix(rock,beach,sand),shrub,plants);
-        // The orthophoto is north-up in the marker's projected frame.
-        vec2 en=mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bed.xz+vec2(0.,29.));
-        vec3 cover=texture2D(ortho,.5+en/1600.).rgb;
-        cover=clamp((cover-.12)*vec3(1.13,1.12,1.06),.0,1.);
-        float extentEN=max(abs(en.x),abs(en.y));
-        float blend=mapped*(1.-stone)*smoothstep(2.2,5.5,bed.y)*smoothstep(.59,.96,up)*
+        float blend=mapped*(1.-stone)*smoothstep(4.,9.,bed.y)*smoothstep(.74,.97,up)*
                     (1.-smoothstep(710.,785.,extentEN));
         colour=mix(colour,cover*(.64+.18*ledge.g+.22*chips.b+.18*grit.g),.85*blend);
         if(feature>1.5) {

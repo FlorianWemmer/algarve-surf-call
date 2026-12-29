@@ -455,6 +455,7 @@ def main(now=None, keep=False, raw=None, write=True):
                                for b in beach["breakwaters"] if b["closed"] and b["crest_m"] is not None]
                          for key, beach in terrain.BEACH.items() if beach["breakwaters"]}
     lineup = json.loads((ROOT / "data/geo/lineup.json").read_text(encoding="utf-8"))
+    detail["foreshore"] = {key: beach["beach"]["slope_high_tide"] for key, beach in terrain.BEACH.items()}
     detail["waiting"] = lineup["coverage"]
     for key, bounds in detail["waiting"].items():
         bounds["groups"] = [{k: group[k] for k in ("east_m", "north_m", "spread_m", "face_m", "tide_m", "share")}
