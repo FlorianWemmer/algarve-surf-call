@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-29",
+ "from": "08:11",
+ "to": "08:13",
+ "spot": "amado",
+ "face_m": 2.3,
+ "approx": true,
+ "shape": "mixed",
+ "lip": "soft",
+ "source": "cam",
+ "live": true,
+ "crowd": 1,
+ "short": "seen live 08:11 to 08:13: big, clean, long white sections with open shoulders at the ends, almost nobody out.",
+ "notes": "Two minutes of running video from a camera that turns, so no wave interval. Size from camera height 20 m and the horizon, plus or minus 0.5 m, the reader knew the forecast. One paddler seen.",
+ "by": "Florian",
+ "predicted_m": 2.5,
+ "model_m": 2.46
+}
