@@ -746,38 +746,33 @@ function makeRider(T,scene,sea) {
   }
   const boards=[new T.Color(.78,.9,.9), new T.Color(.45,.64,.71),
                 new T.Color(.9,.54,.31), new T.Color(.72,.82,.55)];
-  function waitForSet(base,i) {
-    const clock=sea.clock.value, omega=sea.omega.value, seed=i*2.4;
-    const seaYaw=-Math.atan2(direction.x,direction.y);
-    // Time the dive where the board will meet the crest after paddling.
-    const x=base.x-1.3*Math.sin(seaYaw), d=-base.z+1.3*Math.cos(seaYaw);
+  function sectionAt(x,d,time,peak) {
     const along=direction.x*x+direction.y*(d-29);
-    const phase=sea.k.value*along+omega*(clock-2)+offset(x,d);
-    const peak=tau*Math.round(phase/tau);
-    const elapsed=(phase-peak)/omega;
     const bank=sea.halfWidth.value ? 29 : 29+(1-sea.closing.value)*(6*Math.sin(.093*x)+3*Math.sin(.21*x));
     const db=(d-bank)/Math.max(1,.21*sea.excursion.value);
     const loss=.27+.73*smooth(db,-16,0);
-    const height=loss*waveHeight(x,clock-2-elapsed+along/sea.groupSpeed.value,peak);
+    const height=loss*waveHeight(x,time-2+along/sea.groupSpeed.value,peak);
     // Evaluate the section once at crest arrival. A surfer outside the
     // breaking zone rides over the swell instead of diving through it.
     const breaking=smooth(db,-12,0)*(1-smooth(db,0,7));
-    const section=smooth(.68*Math.sin(.19*x+.071*d)+.45*Math.sin(.65*x+(clock-elapsed)*.45)
+    const section=smooth(.68*Math.sin(.19*x+.071*d)+.45*Math.sin(.65*x+time*.45)
       +.7*Math.cos(.071*x-.19*peak)+.39*Math.sin(.038*x+.13*d),-.5,.75);
     const dives=height>=1.05 && breaking*lerp(section,1,sea.closing.value)>.22;
-    const dt=elapsed/Math.min(1,tau/omega/6);
-    const active=dives ? 1 : .65*smooth(height,.6,1.4)*smooth(Math.cos(.67*peak+seed),.12,.85);
-    const prone=active*smooth(dt,-2.9,-1.45)*(1-smooth(dt,1.55,2.9));
-    const grip=dives ? smooth(dt,-1.35,-.93)*(1-smooth(dt,.78,1.28)) : 0;
-    const press=grip*smooth(dt,-1.08,-.64)*(1-smooth(dt,-.52,-.04));
-    const kick=grip*smooth(dt,-.97,-.49)*(1-smooth(dt,-.33,.26));
-    const duck=grip*smooth(dt,-.78,-.04)*(1-smooth(dt,.06,.97));
-    const pitch=-.61*press+.48*grip*smooth(dt,-.12,.37)*(1-smooth(dt,.48,.99));
-    const span=Math.min(6,.49*tau/omega);
-    const track=dives ? smooth(elapsed,-span,-.95)*(1-smooth(elapsed,.95,span)) : 0;
-    const advance=dives ? track*2.6*smooth(dt,-1.65,1.65) : prone*.9*smooth(dt,-2.4,-.3);
-    const yaw=Math.PI+lerp(.44*Math.cos(seed)+.15*Math.sin(.58*clock+seed),seaYaw,prone);
-    anchor.set(base.x-advance*Math.sin(seaYaw),0,base.z-advance*Math.cos(seaYaw));
+    return {height,breaking,dives};
+  }
+  function divePose(dt) {
+    // The board tips before the roller reaches the surfer. Submerge the
+    // head and rails before the crest passes, then drive the nose up.
+    const grip=smooth(dt,-1.82,-1.42)*(1-smooth(dt,.78,1.28));
+    const press=grip*smooth(dt,-1.54,-1.08)*(1-smooth(dt,-.9,-.33));
+    const kick=grip*smooth(dt,-1.28,-.84)*(1-smooth(dt,-.55,.03));
+    const duck=grip*smooth(dt,-1.22,-.48)*(1-smooth(dt,.06,.97));
+    const pitch=-.61*press+.48*grip*smooth(dt,-.25,.3)*(1-smooth(dt,.48,.99));
+    dive.set(duck,pitch);
+    return {grip,press,kick,duck};
+  }
+  function correctDrift(track,height,breaking) {
+    const omega=sea.omega.value, clock=sea.clock.value;
     if (track>0) {
       // Invert the horizontal wave displacement so the board keeps
       // moving seaward under the crest instead of drifting back with it.
@@ -788,7 +783,27 @@ function makeRider(T,scene,sea) {
       for (let j=0;j<5;j++) drift=travel*direction.y*Math.sin(phase+sea.k.value*direction.y*drift);
       anchor.z-=track*drift;
     }
-    dive.set(duck,pitch);
+  }
+  function waitForSet(base,i) {
+    const clock=sea.clock.value, omega=sea.omega.value, seed=i*2.4;
+    const seaYaw=-Math.atan2(direction.x,direction.y);
+    // Time the dive where the board will meet the crest after paddling.
+    const x=base.x-1.3*Math.sin(seaYaw), d=-base.z+1.3*Math.cos(seaYaw);
+    const along=direction.x*x+direction.y*(d-29);
+    const phase=sea.k.value*along+omega*(clock-2)+offset(x,d);
+    const peak=tau*Math.round(phase/tau);
+    const elapsed=(phase-peak)/omega;
+    const {height,breaking,dives}=sectionAt(x,d,clock-elapsed,peak);
+    const dt=elapsed/Math.min(1,tau/omega/6);
+    const active=dives ? 1 : .65*smooth(height,.6,1.4)*smooth(Math.cos(.67*peak+seed),.12,.85);
+    const prone=active*smooth(dt,-2.9,-1.85)*(1-smooth(dt,1.55,2.9));
+    const {grip,press,kick,duck}=divePose(dives ? dt : Infinity);
+    const span=Math.min(6,.49*tau/omega);
+    const track=dives ? smooth(elapsed,-span,-.95)*(1-smooth(elapsed,.95,span)) : 0;
+    const advance=dives ? track*2.6*smooth(dt,-1.65,1.65) : prone*.9*smooth(dt,-2.4,-.3);
+    const yaw=Math.PI+lerp(.44*Math.cos(seed)+.15*Math.sin(.58*clock+seed),seaYaw,prone);
+    anchor.set(base.x-advance*Math.sin(seaYaw),0,base.z-advance*Math.cos(seaYaw));
+    correctDrift(track,height,breaking);
     angles.set(yaw,.035*Math.sin(clock*3.9+seed)*(1-grip));
     const hip=point(0,.185+.29*press+.08*kick,-.1-.13*prone+.11*press);
     const collar=point(0,.67-.31*prone+.31*press-.11*duck,.06+.31*prone+.09*press);
@@ -835,11 +850,18 @@ function makeRider(T,scene,sea) {
       const u = clamp((t-a)/(b-a),0,1);
       return (b-a)*u*u*u*(1-.5*u)+Math.max(0,t-b);
     };
-    const drive = ramp(-.8,.2)-.3, follow = drive-ramp(ride-.45,ride+.45);
-    const pace = (.32+skill*(.5+2.4*open))*Math.min(1,speed/3);
     const peak = -3*open;
+    const set = Math.floor(sea.clock.value/cycle);
+    // Sample the GLSL envelope once at the takeoff crest. Hold that energy
+    // through the whole ride instead of resampling as the board advances.
+    const elapsed = set*cycle;
+    const rideFace = waveHeight(peak,elapsed,omega*elapsed);
+    const caught = rideFace>=.45;
+    const drive = ramp(-.8,.2)-.3;
+    const follow = -.3+(drive-ramp(ride-.45,ride+.45)+.3)*(caught ? 1 : 1.05/speed);
+    const pace = caught ? (.32+skill*(.5+2.4*open))*Math.min(1,speed/3) : 0;
     const x = peak-pace*(ramp(.1,.7)-ramp(ride-.45,ride+.45));
-    const trim = smooth(t,.45,1.55)*skill*open;
+    const trim = caught ? smooth(t,.45,1.55)*skill*open : 0;
     const initial = Math.min(4.5,.55/k), ahead = initial*(1-.4*trim);
     // Track the shoreward face while crossing the moving shoulder. Invert
     // the same phase perturbation used by the water mesh before displacement.
@@ -860,24 +882,35 @@ function makeRider(T,scene,sea) {
     angles.set(heading+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-smooth(t,0,.72)*(1-turn))-.15*trim*(1-turn));
     // Relative speed matters as the board paddles into an approaching crest.
     const phase = k*(direction.x*anchor.x+direction.y*(-anchor.z-29))+omega*t+offset(anchor.x,-anchor.z);
-    const uBack = clamp((t-ride-.35)/(end-ride-1.35),0,1);
-    const closingSpeed = (z-start)*6*uBack*(1-uBack)/(end-ride-1.35);
-    const dt = Math.atan2(Math.sin(phase),Math.cos(phase))/(omega+k*direction.y*closingSpeed);
-    const out = easy ? 0 : smooth(t-dt,ride+1,ride+1.25)*(1-smooth(t-dt,end-3,end-2));
-    const grip = out*smooth(dt,-1.1,-.72)*(1-smooth(dt,.55,1.05));
-    const tuck = out*smooth(dt,-.72,-.12)*(1-smooth(dt,.1,.8));
-    dive.set(tuck,grip*.45*(smooth(dt,-.42,.04)+smooth(dt,.02,.42)-1));
+    const n=Math.round(phase/tau);
+    let dt=Infinity;
+    if (!easy && (n===1 || n===2) && t>ride+.45 && t<end-2) {
+      // Solve for crest arrival along the smooth return path. Sample the
+      // wave there so a changing section cannot cancel a dive mid-stroke.
+      const duration=end-ride-1.35, relative=direction.x*(peak-x)+direction.y*(z-start);
+      let sec=n*period;
+      for (let j=0;j<4;j++) {
+        const v=clamp((sec-ride-.35)/duration,0,1), u=v*v*(3-2*v);
+        const xx=lerp(x,peak,u), d=-lerp(z,start,u);
+        const residual=k*(direction.x*xx+direction.y*(d-29))+omega*sec+offset(xx,d)-n*tau;
+        sec-=residual/(omega+k*relative*6*v*(1-v)/duration);
+      }
+      const u=smooth(sec,ride+.35,end-1), span=Math.min(1,period/6);
+      const encounter=sectionAt(lerp(x,peak,u),-lerp(z,start,u),elapsed+sec+2,(3*set+n)*tau);
+      if (sec>ride+.45+1.82*span && sec<end-2-1.28*span && encounter.dives) {
+        dt=(t-sec)/span;
+        const window=Math.min(5,sec-ride-.45,end-2-sec);
+        const track=(1-smooth(Math.abs(t-sec),.7*span,window))*(1-smooth(Math.abs(phase-n*tau),1.8,Math.PI));
+        correctDrift(track,encounter.height,encounter.breaking);
+      }
+    }
+    const {grip,press,kick,duck:tuck}=divePose(dt);
     // Alternate an example wipeout with a clean ride in larger or closing surf.
     // This is animation timing, never a probability of falling.
-    const set = Math.floor(sea.clock.value/cycle);
-    // Sample the GLSL envelope once at the takeoff crest. Hold that energy
-    // through the whole ride instead of resampling as the board advances.
-    const elapsed = set*cycle;
-    const rideFace = waveHeight(peak,elapsed,omega*elapsed);
     const wipe = (rideFace>=1.5 || (rideFace>=.8 && sea.closing.value>=.6)) && set%2===1;
     const age = t-Math.min(.94,ride*.45);
     const flight = wipe ? Math.max(0,age) : 0;
-    const drop = (1-smooth(t,ride-.48,ride+.3))*(1-smooth(flight,.45,.94));
+    const drop = caught ? (1-smooth(t,ride-.48,ride+.3))*(1-smooth(flight,.45,.94)) : 0;
     const push = smooth(t,0,.72)*drop, stand = smooth(t,.62,1.2)*drop;
     const plant = smooth(t,-.2,0)*drop;
     const impact = smooth(flight,.56,.87), recovery = smooth(flight,1.18,2.55);
@@ -906,10 +939,10 @@ function makeRider(T,scene,sea) {
     }
     // Sink into the rail, shift weight forward and look down the line.
     const load = skill*open*stand, pump = load*Math.sin(4*t);
-    const hip = point(-.055*load,.18+.13*push+.39*stand+.09*grip-.075*load+.045*pump,
-                      -.22+.16*stand+.075*load);
-    const neck = point(-.17*load,.365+.315*push+.53*stand+.19*grip-.24*tuck-.14*load+.065*pump,
-                       .345-.17*stand+.025*pump);
+    const hip = point(-.055*load,.18+.13*push+.39*stand+.29*press+.08*kick-.075*load+.045*pump,
+                      -.22+.16*stand+.075*load+.11*press);
+    const neck = point(-.17*load,.365+.315*push+.53*stand+.31*press-.11*tuck-.14*load+.065*pump,
+                       .345-.17*stand+.025*pump+.09*press);
     const spine = neck.clone().sub(hip), length = spine.length();
     spine.normalize();
     const twist = .92*stand;
@@ -929,7 +962,8 @@ function makeRider(T,scene,sea) {
     for (const side of [-1,1]) {
       const socket = hip.clone().addScaledVector(across,.088*side);
       const foot = point(.094*side,.147,-1.07).lerp(point(.022*side,.114,.317*side-.081),stand);
-      if (side===1) foot.lerp(point(.08,.115,-.78),grip);
+      if (side===1) foot.lerp(point(.08,.13,-.78),grip);
+      else foot.add(point(-.05*kick,.54*kick,.22*kick));
       const bend = .9-(.8+.31*side)*stand;
       const knee = joint(socket,foot,point(-.1-stand,bend,-bend),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
       limb(socket,knee,.094);
@@ -943,7 +977,7 @@ function makeRider(T,scene,sea) {
       part(shoulder,.083,.083,.084);
       const hand = shoulder.clone().add(point(.2*side,-.21-.32*Math.sin(theta),.55*Math.cos(theta)));
       hand.lerp(point(.23*side,.095,.25),plant);
-      hand.lerp(point(.25*side,.09,.38),grip);
+      hand.lerp(point(.23*side,.056,.33),grip);
       hand.lerp(shoulder.clone().add(point(.32*side-.14*load,-.22+.14*side+.05*pump,.39*side)),stand);
       const elbow = joint(shoulder,hand,point(0,.7-1.65*stand,-.44),.33,point(side,0,0));
       limb(shoulder,elbow,.057);
