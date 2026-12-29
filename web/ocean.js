@@ -1336,7 +1336,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         float size=tall*(.07+.17*h.x*h.x*h.x+.07*u+.11*heap);
         float across=pixelHeight*projectionMatrix[1][1]*size/max(.2,-eye.z);
         if(eye.z>-1.2 || across<1.) return;
-        opacity=strength*smoothstep(0.,.18,u)*(1.-smoothstep(.62,1.,u))*mix(.42,.80,smoothstep(.02,.26,heap))*(1.-.5*smoothstep(.45,1.1,heap))*mix(1.,.35+.65*fresh,smoothstep(.05,.3,heap));
+        opacity=strength*smoothstep(0.,.18,u)*(1.-smoothstep(.62,1.,u))*mix(.42,.72,smoothstep(.02,.26,heap))*(1.-.72*smoothstep(.20,.62,heap))*(1.-.5*smoothstep(.45,1.1,heap))*mix(1.,.35+.65*fresh,smoothstep(.05,.3,heap));
         thin=smoothstep(.10,.62,heap);
         open=.38+.62*fract(h.x*7.3+h.z);
         cut=h.xy*7.+vec2(0.,.06*turn);
@@ -1378,7 +1378,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
   };
   // Bursts of 48 drops share a throw and line up into streaks. Four more
   // points per burst are mist, marked by z >= 1.
-  const bursts=Math.round(clumps*.05), jets=[];
+  const bursts=Math.round(clumps*.10), jets=[];
   for (let b=0;b<bursts;b++) {
     const u=2*(b+.5)/bursts-1, x=u*(30+40*u*u), s=random();
     for (let i=0;i<52;i++) jets.push(x,s,i<48 ? (i+random())/48.01 : 1+random());
@@ -1393,7 +1393,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       float gen=floor(mod(turn,512.));
       vec3 h=fract(sin(vec3(127.1,269.5,419.2)*(gen*.137+position.y))*43758.5453);
       vec3 g=fract(sin(vec3(91.7,173.3,311.9)*(position.z+position.y*7.+gen*.031))*24634.6345);
-      float x=position.x+3.*(h.x-.5)+.5*(g.y-.5);
+      float x=position.x+3.*(h.x-.5)+1.3*(g.y-.5);
       vec3 line=crestLine(x,step(.5,fract(position.y*53.)));
       float strength,H, toe=step(.70,h.y);
       vec3 p=onRoller(x,line,(mix(-.10+.22*h.z,.58,toe)+.05*(g.x-.5))*rollerLength(),strength,H);
@@ -1405,7 +1405,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       if(veil>.5){
         float u=age/span;
         p+=vec3((g.x-.5)*5.*tall+.35*windVelocity.x*age,tall*(.10+(.25+.55*power)*u),.35*windVelocity.y*age-.10*omega/k*age);
-        emit(p,vec3(0.),tall*(.9+1.1*u),.075*strength*smoothstep(0.,.2,u)*(1.-smoothstep(.4,1.,u)));
+        emit(p,vec3(0.),tall*(1.2+1.4*u),.034*strength*smoothstep(0.,.2,u)*(1.-smoothstep(.4,1.,u)));
         return;
       }
       // The strongest throws clear the crest by about .7 H.
@@ -1416,7 +1416,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       if(flight>1.25) return;
       p+=age*vec3(v.x,up-4.905*age,v.z);
       v.y=up-9.81*age;
-      float size=(.025+.13*g.y*g.y*g.y*g.y)*min(1.3,tall)*(1.+.5*flight);
+      float size=(.014+.085*g.y*g.y*g.y*g.y*g.y)*min(1.3,tall)*(1.+.5*flight);
       emit(p,v,size,.95*strength*smoothstep(0.,.06,age)*(1.-smoothstep(.75,1.25,flight)));
     }`);
   // The crest feathers just before and while it throws. Fine drops tear off
@@ -1453,8 +1453,8 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       p+=age*vec3(v.x,up-3.6*age,v.z);
       cut=g.xy*7.;
       float u=age/span, fade=smoothstep(0.,.08,u)*(1.-smoothstep(.5,1.,u));
-      if(veil>.5) emit(p,vec3(0.),(.30+.55*u)*min(2.2,H),.16*live*fade);
-      else emit(p,vec3(v.x,up-7.2*age,v.z),.022+.075*g.y*g.y*g.y,.95*live*fade);
+      if(veil>.5) emit(p,vec3(0.),(.45+.8*u)*min(2.2,H),.075*live*fade);
+      else emit(p,vec3(v.x,up-7.2*age,v.z),.011+.045*g.y*g.y*g.y,.90*live*fade);
     }`);
   // A planing board throws a fan off each rail. Reads the wakes only.
   const fan=[];
@@ -1487,7 +1487,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
       vec3 v=vec3(beam.x*side*wide+dir.x*speed*.25,up,beam.y*side*wide+dir.y*speed*.25);
       p+=age*vec3(v.x,up-4.905*age,v.z);
       v.y=up-9.81*age;
-      emit(p,v,.022+.085*g.x*g.x*g.x,.80*w.w*smoothstep(0.,.04,age)*(1.-smoothstep(.55,1.,age/span)));
+      emit(p,v,.014+.065*g.x*g.x*g.x,.80*w.w*smoothstep(0.,.04,age)*(1.-smoothstep(.55,1.,age/span)));
     }`);
   for (const part of group.children) {
     part.renderOrder=part.material.transparent ? 1 : .6;
@@ -1889,8 +1889,11 @@ vec4 foamAt(vec2 p,float c,float pixel){
   vec4 a=texture2D(foamTile,p*.137), b=texture2D(foamTile,mat2(.82,.57,-.57,.82)*p*.413+.37);
   float z=.68*a.r+.32*b.r;
   z=z<.32 ? z*z/.4352 : z>.68 ? 1.-(1.-z)*(1.-z)/.4352 : (z-.16)/.68;
+  // Crumble the edges with a finer field. It has no mean, so the cover stays.
+  float crumb=texture2D(foamTile,mat2(.47,-.88,.88,.47)*p*1.31+.71).r-.5;
+  z+=.30*crumb*min(1.,5.*c*(1.-c))*(1.-smoothstep(.03,.22,pixel));
   // Once a pixel spans several bubbles draw their mean cover instead.
-  float width=.10+.16*smoothstep(.02,.25,pixel);
+  float width=.035+.225*smoothstep(.004,.25,pixel);
   float lace=smoothstep(-width,width,c*(1.+2.*width)-width-(1.-z));
   return vec4(mix(lace,c,smoothstep(.22,1.1,pixel)),max(0.,c-1.+z),
               mix(a.g,b.g,.55),.6*a.b+.4*b.b);
@@ -1899,18 +1902,47 @@ vec4 foamAt(vec2 p,float c,float pixel){
 const water = atmosphere + light + staticShadow + foamShader + `
 uniform sampler2D slopeTile;
 vec3 windLayer(vec2 p,float energy);
-// The same layer without its repeat: patches some 30 m across start from
-// different places in the tile and blend into each other.
-vec3 openWater(vec2 p,float energy,float patch8){
-  float i=floor(patch8), f=smoothstep(.15,.85,patch8-i);
-  vec3 a=windLayer(p+vec2(.37,.71)*i,energy), b=windLayer(p+vec2(.37,.71)*(i+1.),energy);
-  // Mixing two independent fields loses variance. Restore it.
-  float keep=inversesqrt(f*f+(1.-f)*(1.-f));
-  return vec3(mix(a.xy,b.xy,f)*keep,mix(a.z,b.z,f));
+vec3 slopeFrom(vec3 s,float energy);
+vec2 corner(vec2 cell){
+  // Integers stay small near a beach. Hash without a sine, which phones round.
+  vec3 q=fract(vec3(cell.xyx)*vec3(.1031,.1030,.0973));
+  q+=dot(q,q.yzx+33.33);
+  return fract((q.xx+q.yz)*q.zy);
+}
+// The same layer without its repeat. Every corner of a triangle grid, about
+// as wide as the tile, starts at its own random place in it. A point blends
+// the three corners round it, so no two patches match and no grid can form.
+#if __VERSION__ >= 300
+vec3 turnedPatch(vec2 p,vec2 cell,vec2 dx,vec2 dy,float energy){
+  // Up to 20 degrees either way, or the crests of all patches line up.
+  vec2 h=corner(cell);
+  float turn=.7*(fract(h.x*7.31+h.y*3.17)-.5), c=cos(turn), s=sin(turn);
+  mat2 way=mat2(c,s,-s,c);
+  vec3 a=slopeFrom(textureGrad(slopeTile,way*p+h,way*dx,way*dy).rgb,energy);
+  return vec3(a.xy*way,a.z);
+}
+#endif
+vec3 openWater(vec2 p,float energy){
+#if __VERSION__ >= 300
+  vec2 s=mat2(1.,0.,-.57735027,1.15470054)*p*1.3, cell=floor(s), f=s-cell;
+  float upper=step(1.,f.x+f.y);
+  vec2 c0=cell+upper, c1=cell+vec2(1.,0.), c2=cell+vec2(0.,1.);
+  vec3 w=upper>.5 ? vec3(f.x+f.y-1.,1.-f.y,1.-f.x) : vec3(1.-f.x-f.y,f.x,f.y);
+  // Sharper than linear, so that most of the sea shows one patch only.
+  w*=w*w;
+  w/=w.x+w.y+w.z;
+  // Take the footprint before the random jumps between corners.
+  vec2 dx=dFdx(p), dy=dFdy(p);
+  vec3 a=turnedPatch(p,c0,dx,dy,energy), b=turnedPatch(p,c1,dx,dy,energy), c=turnedPatch(p,c2,dx,dy,energy);
+  // Mixing independent fields loses variance. Restore it.
+  return vec3((a.xy*w.x+b.xy*w.y+c.xy*w.z)*inversesqrt(dot(w,w)),dot(vec3(a.z,b.z,c.z),w));
+#else
+  return windLayer(p,energy);
+#endif
 }
 // Mean slope of one layer and the variance lost to its mips.
-vec3 windLayer(vec2 p,float energy){
-  vec3 s=texture2D(slopeTile,p).rgb;
+vec3 windLayer(vec2 p,float energy){ return slopeFrom(texture2D(slopeTile,p).rgb,energy); }
+vec3 slopeFrom(vec3 s,float energy){
   vec2 m=(s.rg*255.-128.)*(${slopeRange.toFixed(1)}/127.);
   return vec3(m*sqrt(energy),energy*max(0.,s.b*${(slopeRange**2).toFixed(1)}-dot(m,m)));
 }
@@ -1999,13 +2031,12 @@ void main(){
 #endif
   // Five layers of the baked wind sea, 41 to .7 m across. Each travels at
   // the deep water speed of its dominant wavelength.
-  float zone=8.*noiseAt(p*.031)+5.*noiseAt(p.yx*.083+7.);
-  vec3 sea=openWater((mat2(.90,.44,-.44,.90)*downwind-vec2(0.,2.83*clock))/41.,.17,zone);
-  sea+=openWater((downwind-vec2(0.,1.62*clock))/13.,.19,zone+.33);
-  sea+=openWater((mat2(.80,-.60,.60,.80)*downwind-vec2(0.,1.01*clock))/5.1,.23,zone+.67);
+  vec3 sea=openWater((mat2(.90,.44,-.44,.90)*downwind-vec2(0.,2.83*clock))/41.,.17);
+  sea+=openWater((downwind-vec2(0.,1.62*clock))/13.,.19);
+  sea+=openWater((mat2(.80,-.60,.60,.80)*downwind-vec2(0.,1.01*clock))/5.1,.23);
   // Gusts leave smoother and rougher patches.
   sea.xy*=.72+.56*noiseAt(p*.047+clock*.02);
-  sea+=windLayer((mat2(.88,.47,-.47,.88)*downwind-vec2(0.,.62*clock))/1.9,.24);
+  sea+=openWater((mat2(.88,.47,-.47,.88)*downwind-vec2(0.,.62*clock))/1.9,.24);
   sea+=windLayer((mat2(.97,-.24,.24,.97)*downwind-vec2(0.,.37*clock))/.7,.17);
   vec2 fine=.35*sea.xy;
   float pixelSpan=2.*r*r/(pixelHeight*projectionMatrix[1][1]*max(1.,cameraPosition.y));
@@ -2098,7 +2129,7 @@ void main(){
   glow = mix(.24,glow,resolved*(1.-.46*offshore));
   // Clear green Atlantic water: dark from above, brighter where the light
   // crosses a thin crest or a cloud of bubbles.
-  vec3 body = mix(vec3(.016,.100,.108),vec3(.060,.335,.315),.10+.46*glow+.30*crest.z);
+  vec3 body = mix(vec3(.022,.128,.134),vec3(.060,.335,.315),.10+.46*glow+.30*crest.z);
   // Keep occlusion independent of solar intensity, including partial sunlight.
   float shade=0.;
 #if __VERSION__ >= 300
@@ -2144,7 +2175,7 @@ void main(){
 #endif
   float transmission=exp(-.44*path);
   body=mix(body,bottomLight,transmission*.76);
-  body *= clamp(1.-1.25*tiltAway,.6,1.6);
+  body *= clamp(1.-mix(1.25,.45,wallSlope)*tiltAway,.6,1.6);
   body *= mix(.74 + .3*n.y + .35*n.z,
               1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore);
   // Approximate the face as a wedge below the unbroken crest. At
@@ -2269,7 +2300,10 @@ void main(){
   vec2 driftFoam = rest.xz;
 #endif
   driftFoam-=vec2(alongshore,1.12)*clock;
-  float eddy = noiseAt(driftFoam*.23)+.4*noiseAt(driftFoam*.59);
+  // Patches of three sizes at unrelated angles, or old foam gathers on the
+  // square lattice of the noise. Mean and spread stay those of the replay.
+  float eddy = .85*noiseAt(mat2(.80,.60,-.60,.80)*driftFoam*.23)+.53*noiseAt(mat2(.36,-.93,.93,.36)*driftFoam*.087)
+    +.3*noiseAt(driftFoam*.59)-.14;
   // A horizontal projection smears foam down a steep face. Measure
   // height along the front too, including the overturning sheet.
   vec2 film=driftFoam-vec2(0.,world.y*.78);
@@ -2295,13 +2329,18 @@ void main(){
   float pixel=max(length(dFdx(film)),length(dFdy(film)));
   amount=clamp(amount,0.,1.);
   vec4 lace=foamAt(film,amount,pixel);
-  // A passing crest draws old bubbles out into strands up its face.
   // A passing crest draws old bubbles out into torn strands up its face.
   lace=mix(lace,foamAt(vec2(film.x*1.35+.35*film.y,film.y*.55),amount,pixel),wallSlope*(1.-roller));
-  float cover=lace.x, foam=.25+.5*lace.w;
+  // Thin froth is a net of bubbles with water in its meshes. It closes only
+  // where it lies thick. From afar the mean remains.
+  float close=1.-smoothstep(.03,.20,pixel);
+  float mesh=texture2D(foamTile,mat2(.91,-.41,.41,.91)*film*.83+.19).r;
+  float closed=smoothstep(-.10,.10,mesh-.62+1.9*lace.y);
+  float cover=lace.x*mix(1.,mix(.30,1.,closed)*mix(.72,1.,smoothstep(.0,.30,lace.y)),close), foam=.25+.5*lace.w;
   c *= 1.-.36*shoal;
   // Submerged bubbles brighten the water between the strands.
-  c=mix(c,vec3(.16,.44,.43)*(.72*fillLight+.38*sunLight*directSun*(1.-shade)),.42*smoothstep(.12,.95,amount)*(1.-cover));
+  c=mix(c,vec3(.16,.44,.43)*(.72*fillLight+.38*sunLight*directSun*(1.-shade))
+    ,(.16*smoothstep(.02,.20,amount)+.46*smoothstep(.12,.85,amount))*(1.-cover));
   // Dense froth stands proud of the surface. Light its relief, letting
   // the detail go once a pixel spans several bubbles.
   // Difference the tile, as screen derivatives leave 2 x 2 pixel blocks.

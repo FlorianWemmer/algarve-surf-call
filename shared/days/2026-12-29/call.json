@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T15:42",
- "data": "2026-12-29T15:42",
+ "made": "2026-12-29T16:00",
+ "data": "2026-12-29T16:00",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -64,111 +64,111 @@
   "beginner": [
    [
     "mareta",
-    15,
-    17,
-    6.1,
-    0.44,
-    "Ankle to knee, clean, light E cross-wind. Mid tide, rising. Too full after 17:00."
+    16,
+    18,
+    4.5,
+    0.38,
+    "Ankle to knee, clean, light E cross-wind. Mid tide, rising."
    ],
    [
     "luz-beach",
-    15,
+    16,
     18,
-    4.4,
-    0.87,
+    4.3,
+    0.86,
     "Waist to chest, clean, light E cross-wind. Mid tide, rising."
    ],
    [
-    "meia-praia",
-    15,
-    17,
-    4.3,
-    0.75,
-    "Knee to waist, mostly clean, light SE onshore. Mid tide, rising."
+    "burgau",
+    16,
+    18,
+    4.8,
+    0.71,
+    "Knee to waist, mostly clean, light E onshore. Mid tide, rising."
    ]
   ],
   "intermediate": [
    [
     "luz-beach",
-    15,
+    16,
     18,
     4.4,
-    0.87,
+    0.86,
     "Waist to chest, clean, light E cross-wind. Gentle, lip mostly soft, long walls. Mid tide, rising."
    ],
    [
     "praia-da-rocha",
-    15,
-    17,
-    4.8,
+    16,
+    18,
+    4.2,
     0.98,
-    "Waist to chest, mostly clean, light SE cross-wind. Gentle, lip mostly soft, short shoulders. Mid tide, rising."
+    "Waist to chest, clean, light SE cross-wind. Gentle, lip mostly soft, short shoulders. Mid tide, rising."
    ],
    [
     "porto-de-mos",
-    15,
-    17,
-    4.3,
-    0.9,
-    "Waist to chest, mostly clean, light SE cross-wind. Gentle, lip mostly soft, short shoulders. Mid tide, rising."
+    16,
+    18,
+    3.9,
+    0.89,
+    "Waist to chest, mostly clean, light SE onshore. Gentle, lip mostly soft, short shoulders. Mid tide, rising."
    ]
   ],
   "advanced": [
    [
     "arrifana",
-    15,
-    17,
-    7.3,
-    1.86,
-    "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Too full after 17:00."
-   ],
-   [
-    "cabanas-velhas",
-    15,
-    17,
-    5.3,
-    1.22,
-    "Chest high, clean, sheltered from the E wind. Solid, lip may throw. Mid tide, rising. Too full after 17:00."
+    16,
+    18,
+    6.3,
+    1.84,
+    "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, rising."
    ],
    [
     "beliche",
-    15,
+    16,
     18,
     4.9,
-    1.19,
-    "Chest high, clean, light E offshore. Solid, lip mostly soft, short shoulders. Mid tide, rising."
+    1.18,
+    "Chest high, clean, light E offshore. Solid, lip mostly soft, short shoulders, backwash. Mid tide, rising."
+   ],
+   [
+    "cabanas-velhas",
+    16,
+    18,
+    4.0,
+    1.21,
+    "Chest high, clean, light E cross-wind. Solid, lip may throw, backwash. Mid tide, rising."
    ]
   ],
   "expert": [
    [
-    "tonel",
-    15,
-    17,
-    8.0,
-    2.48,
-    "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising. Too full after 17:00."
-   ],
-   [
-    "carrapateira-left",
-    15,
-    17,
-    8.2,
-    2.99,
-    "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Mid tide, rising. Too full after 17:00."
-   ],
-   [
     "bordeira",
-    15,
-    17,
-    8.1,
-    2.73,
-    "Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising. Too full after 17:00."
+    16,
+    18,
+    7.5,
+    2.69,
+    "Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising."
+   ],
+   [
+    "castelejo",
+    16,
+    18,
+    7.0,
+    2.81,
+    "Well overhead, clean, some close-outs, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising."
+   ],
+   [
+    "amado",
+    16,
+    18,
+    7.2,
+    2.46,
+    "Overhead, clean, some close-outs, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising."
    ]
   ]
  },
  "together": {
   "area": "Sagres",
-  "from": 15,
+  "from": 16,
   "to": 18,
   "until": "17:35",
   "who": {
