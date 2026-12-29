@@ -591,7 +591,7 @@ function headlands(T, spot, grain, reef, tide) {
   }));
 }
 
-const maxWaiting=10;
+const maxWaiting=17;
 // The estimate covers the whole beach. Sample a group around this peak.
 function placeLineup(spot,offset,width,arc,tide,face,period,crowd) {
   const bases=[];
@@ -609,7 +609,20 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd) {
     bases.push({x,z:-d});
   }
   const riding=face>=.45 && period>=4;
-  const count=Math.max(1,Math.min(maxWaiting,(crowd?.[0] ?? 0)-Number(riding)));
+  // A slightly busier scene within the forecast range. Never change the
+  // actual estimate, which covers the whole beach rather than this peak.
+  const visible=crowd ? Math.min(crowd[2],Math.round(crowd[0]*1.2)) : 0;
+  const count=Math.max(1,Math.min(maxWaiting,visible-Number(riding)));
+  // Reserve places from this same pool for surfers contesting a crest.
+  // Both shoulders need room to run before a split ride is possible.
+  if (riding && count>=2 && spot.id!=='tonel' && [-15,-9,-3,3,9,15].every(x=>{
+    const q=offset-20+bendAt(arc,width,x);
+    return tide-groundAt(spot,c*x+s*q,-s*x+c*q)>.2;
+  })) {
+    add(3,29,.9);
+    if (bases.length && count>=4) add(-10,29,.9);
+    for (const b of bases) b.attempt=true;
+  }
   if (spot.id==='tonel') {
     for (const [x,q] of [[16,-18],[22,-13],[9,-19]]) {
       if (bases.length>=count) break;
@@ -618,8 +631,8 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd) {
   }
   const near=spot.id==='arrifana' ? [[-16,35],[-9,38],[-24,41],[-32,34]] : [[-4,39],[4,37],[2,46],[-6,47]];
   // Keep a returning paddler clear of the rider's left shoulder.
-  if (riding && count>1 && spot.id!=='tonel') add(9,29,1);
-  for (const [x,d] of [...near,[12,45],[19,37],[-19,48],[-26,39],[27,44],[-33,42],[34,47],[-5,54],[4,53],[15,54],[-17,55]]) {
+  if (riding && bases.length<count && count>1 && spot.id!=='tonel') add(9,29,1);
+  for (const [x,d] of [...near,[12,45],[19,37],[-19,48],[-26,39],[27,44],[-33,42],[34,47],[-5,54],[4,53],[15,54],[-17,55],[-39,37],[-13,45],[23,51],[-30,52],[30,34],[-42,44],[40,41],[12,62]]) {
     if (bases.length>=count) break;
     add(x,d);
   }
@@ -677,7 +690,7 @@ function makeRider(T,scene,sea) {
     model.add(mesh);
     return mesh;
   }
-  const rounded = batch(new T.SphereGeometry(1,10,7),60+13*maxWaiting);
+  const rounded = batch(new T.SphereGeometry(1,10,7),3*20+32+13*(maxWaiting-2));
   // Shared tapered section, from wrist to upper arm or ankle to calf.
   const profile = [[0,-1.22],[.61,-1.1],[.68,-.84],[.82,-.3],[1,.27],[.94,.77],[.77,1],[0,1.24]];
   const muscle = batch(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),10),9*(maxWaiting+1));
@@ -707,12 +720,15 @@ function makeRider(T,scene,sea) {
   const rail = new T.Color(.97,.82,.34), vest = new T.Color(.86,.24,.085);
   const point = (x,y,z) => new T.Vector3(x,y,z);
   const fall = new T.Matrix4(), pivot = new T.Matrix4(), foam = new T.Color(1.56,1.7,1.8);
-  let falling;
+  const mirrorPose=new T.Matrix4().makeScale(-1,1,1);
+  let falling, rightHand=false;
   function part(p,r,h,w,color=suit,mesh=rounded) {
     bone.position.copy(p);
     bone.scale.set(r,h,w);
     bone.updateMatrix();
     if (falling) bone.matrix.premultiply(fall);
+    // Mirror weight, gaze and stance while preserving triangle winding.
+    if (rightHand) bone.matrix.premultiply(mirrorPose).multiply(mirrorPose);
     mesh.geometry.attributes.stance.setXYZW(mesh.count,anchor.x,anchor.z,angles.x,angles.y);
     mesh.geometry.attributes.duck.setXY(mesh.count,dive.x,dive.y);
     mesh.setMatrixAt(mesh.count,bone.matrix);
@@ -757,8 +773,8 @@ function makeRider(T,scene,sea) {
     const breaking=smooth(db,-12,0)*(1-smooth(db,0,7));
     const section=smooth(.68*Math.sin(.19*x+.071*d)+.45*Math.sin(.65*x+time*.45)
       +.7*Math.cos(.071*x-.19*peak)+.39*Math.sin(.038*x+.13*d),-.5,.75);
-    const dives=height>=1.05 && breaking*lerp(section,1,sea.closing.value)>.22;
-    return {height,breaking,dives};
+    const lip=breaking*lerp(section,1,sea.closing.value);
+    return {height,breaking,lip,dives:height>=1.05 && lip>.22};
   }
   function divePose(dt) {
     // The board tips before the roller reaches the surfer. Submerge the
@@ -839,7 +855,35 @@ function makeRider(T,scene,sea) {
       part(hand,.045,.066,.054,skin);
     }
   }
-  function ride(omega,k,period) {
+  // Find the strongest pitching section at the time the crest reaches
+  // each board. The closest eligible paddler has priority on each side.
+  function priority(omega,k,period,third) {
+    const n=3*Math.floor(sea.clock.value/(3*period)), phase=tau*n;
+    const sample=x=>sectionAt(x,29,2+n*period-(k*direction.x*x+offset(x,29))/omega,phase);
+    let crest=0, best=0;
+    for (let x=third ? -10 : -3;x<=3;x++) {
+      const {height,lip}=sample(x);
+      if (height*lip>best) { best=height*lip; crest=x; }
+    }
+    const can=x=>sample(x).height>=.45;
+    const left=third && can(-10) && (crest<-6.5 || !can(-3)) ? -10 : can(-3) ? -3 : 0;
+    const right=can(3) ? 3 : 0;
+    if (!best || (!left && !right)) return {winners:[],fall:0};
+    // Only split the peak when there are two distinct open shoulders.
+    const open=(x,step)=>sample(x+step).lip<.7 && sample(x+2*step).lip<.7;
+    const split=left && right && open(left,-3) && open(right,3);
+    const distance=x=>Math.abs(crest-x)+.01*sample(x+3*Math.sign(x)).lip;
+    const winners=split ? [left,right] : [!right || left && distance(left)<distance(right) ? left : right];
+    // A lip that closes suddenly across the chosen line can catch a rider.
+    let fall=0, steepest=.30;
+    for (const x of winners) {
+      const start=sample(x), wall=sample(x+3*Math.sign(x));
+      const rise=wall.height*(wall.lip-start.lip);
+      if (wall.height>=.9 && wall.lip>=.60 && rise>steepest) { fall=x; steepest=rise; }
+    }
+    return {winners,fall};
+  }
+  function ride(omega,k,period,lane,owners) {
     const cycle = 3*period, end = cycle-2, t = sea.clock.value%cycle-2;
     const speed = omega/k, easy = S.level==='beginner';
     const skill = easy ? 0 : S.level==='expert' ? 1 : .65;
@@ -850,16 +894,16 @@ function makeRider(T,scene,sea) {
       const u = clamp((t-a)/(b-a),0,1);
       return (b-a)*u*u*u*(1-.5*u)+Math.max(0,t-b);
     };
-    const peak = -3*open;
+    const peak = lane || -3*open;
     const set = Math.floor(sea.clock.value/cycle);
     // Sample the GLSL envelope once at the takeoff crest. Hold that energy
     // through the whole ride instead of resampling as the board advances.
     const elapsed = set*cycle;
     const rideFace = waveHeight(peak,elapsed,omega*elapsed);
-    const caught = rideFace>=.45;
+    const caught = lane ? owners.winners.includes(lane) : rideFace>=.45;
     const drive = ramp(-.8,.2)-.3;
-    const follow = -.3+(drive-ramp(ride-.45,ride+.45)+.3)*(caught ? 1 : 1.05/speed);
-    const pace = caught ? (.32+skill*(.5+2.4*open))*Math.min(1,speed/3) : 0;
+    const follow = -.3+(drive-ramp(ride-.45,ride+.45)+.3)*(caught ? 1 : (owners?.winners.length ? .4 : 1.05)/speed);
+    const pace = caught ? (lane>0 ? -1 : 1)*(.32+skill*(.5+2.4*open))*Math.min(1,speed/3) : 0;
     const x = peak-pace*(ramp(.1,.7)-ramp(ride-.45,ride+.45));
     const trim = caught ? smooth(t,.45,1.55)*skill*open : 0;
     const initial = Math.min(4.5,.55/k), ahead = initial*(1-.4*trim);
@@ -876,10 +920,10 @@ function makeRider(T,scene,sea) {
     const back = smooth(t,ride+.35,end-1);
     const start = -depth(peak,-.3,initial)-1.7;
     anchor.set(lerp(x,peak,back),0,lerp(z,start,back)+(t-end)*reset);
-    const stroke = tau*(Math.round(.69*cycle)*t/cycle+.17*Math.sin(omega*t));
+    const stroke = (lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(Math.round(.69*cycle)*t/cycle+.17*Math.sin(omega*t));
     const carve = -Math.atan2(pace,speed)*smooth(t,.1,.7);
-    const heading = lerp(carve,-Math.PI-Math.atan2(peak-x,z-start),turn)*(1-reset);
-    angles.set(heading+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-smooth(t,0,.72)*(1-turn))-.15*trim*(1-turn));
+    const heading = lerp(carve,(lane>0 ? Math.PI : -Math.PI)-Math.atan2(peak-x,z-start),turn)*(1-reset);
+    angles.set(heading+.045*Math.sin(stroke),.075*Math.sin(stroke)*(1-smooth(t,0,.72)*(1-turn))+(lane>0 ? .15 : -.15)*trim*(1-turn));
     // Relative speed matters as the board paddles into an approaching crest.
     const phase = k*(direction.x*anchor.x+direction.y*(-anchor.z-29))+omega*t+offset(anchor.x,-anchor.z);
     const n=Math.round(phase/tau);
@@ -905,9 +949,8 @@ function makeRider(T,scene,sea) {
       }
     }
     const {grip,press,kick,duck:tuck}=divePose(dt);
-    // Alternate an example wipeout with a clean ride in larger or closing surf.
     // This is animation timing, never a probability of falling.
-    const wipe = (rideFace>=1.5 || (rideFace>=.8 && sea.closing.value>=.6)) && set%2===1;
+    const wipe = lane ? owners.fall===lane : caught && (rideFace>=1.5 || (rideFace>=.8 && sea.closing.value>=.6)) && set%2===1;
     const age = t-Math.min(.94,ride*.45);
     const flight = wipe ? Math.max(0,age) : 0;
     const drop = caught ? (1-smooth(t,ride-.48,ride+.3))*(1-smooth(flight,.45,.94)) : 0;
@@ -918,7 +961,7 @@ function makeRider(T,scene,sea) {
     const boardScale = easy ? 1.15 : 1;
     const tilt = separation*.31, shift = point(0,.031,-.22*separation);
     bone.rotation.x = tilt;
-    part(shift,boardScale,1,boardScale,rail,board);
+    part(shift,boardScale,1,boardScale,lane>0 ? boards[1] : lane===-10 ? boards[3] : rail,board);
     function hardware(x,y,z,w,h,l,color=suit) {
       bone.rotation.x = tilt;
       const p = point(x*boardScale,y,z*boardScale).applyQuaternion(bone.quaternion).add(shift);
@@ -950,7 +993,7 @@ function makeRider(T,scene,sea) {
     across.addScaledVector(spine,-across.dot(spine)).normalize();
     const front = across.clone().cross(spine);
     bone.quaternion.setFromRotationMatrix(pivot.makeBasis(across,spine,front));
-    part(hip.clone().lerp(neck,.47),.185,.48*length,.109,vest,muscle);
+    part(hip.clone().lerp(neck,.47),.185,.48*length,.109,lane>0 ? boards[3] : lane===-10 ? boards[1] : vest,muscle);
     bone.quaternion.setFromRotationMatrix(pivot);
     part(hip,.156,.126,.114);
     const gaze = point(-.65*load,0,1).normalize();
@@ -999,8 +1042,18 @@ function makeRider(T,scene,sea) {
   return lineup => {
     const omega=sea.omega.value, period=tau/omega;
     for (const mesh of model.children) mesh.count=0;
-    lineup.forEach(waitForSet);
-    if (sea.face.value>=.45 && period>=4) ride(omega,sea.k.value,period);
+    const paired=lineup[0]?.attempt, third=lineup[1]?.attempt;
+    for (let i=third ? 2 : paired ? 1 : 0;i<lineup.length;i++) waitForSet(lineup[i],i);
+    if (sea.face.value>=.45 && period>=4) {
+      const k=sea.k.value, owners=paired ? priority(omega,k,period,third) : null;
+      ride(omega,k,period,paired ? -3 : 0,owners);
+      if (paired) {
+        rightHand=true;
+        ride(omega,k,period,3,owners);
+        rightHand=false;
+      }
+      if (third) ride(omega,k,period,-10,owners);
+    }
     for (const mesh of model.children) {
       mesh.visible=mesh.count>0;
       if (!mesh.visible) continue;
