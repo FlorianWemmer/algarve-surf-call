@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T22:23",
- "data": "2026-12-29T22:23",
+ "made": "2026-12-29T22:37",
+ "data": "2026-12-29T22:36",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -24,17 +24,17 @@
   [
    4,
    6,
-   54
+   51
   ],
   [
-   3,
-   9,
-   293
+   4,
+   10,
+   300
   ],
   [
    12,
    23,
-   319
+   320
   ]
  ],
  "tides": [
@@ -113,7 +113,7 @@
     "praia-da-rocha",
     10,
     14,
-    5.3,
+    5.4,
     0.77,
     "Waist to chest, clean, hardly any wind. Gentle, lip mostly soft, short shoulders. Low tide around 13:00. Close-outs likelier after 14:00."
    ]
