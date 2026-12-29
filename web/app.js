@@ -71,7 +71,7 @@ const R = recommend(D), F = surfFacts(D);
 const clockNow = i => { const t = localNow(); return D.days[i].d === t.slice(0, 10) ? +t.slice(11, 13) + t.slice(14, 16) / 60 : undefined; };
 // Somebody who can't ride every peak yet needs one that suits: the peaks on the map say so.
 const peakless = (id, who = profile) => { const p = D.maps?.[id]?.peaks; return who.level === 'intermediate' && !!p?.length && p.every(x => x.lv > 1); };
-const risky = (d, r, who = profile) => { const f = F.row(d, r.spot, who, r); return f?.current?.tone === 'danger' || f?.wind?.tone === 'danger'; };      // wind only for beginners: it carries them out to sea
+const risky = (d, r, who = profile) => { const f = facts(d, r.spot, who, r); return f?.current?.tone === 'danger' || f?.wind?.tone === 'danger'; };      // wind only for beginners: it carries them out to sea
 // The highest score comes first, but never above a dangerous current or wind. With the same score the beach that is nearer or better known.
 const rankFor = (who, i = S.day) => once('rank' + i + '|' + crew.indexOf(who), () => R.rank([who], D.days[i], clockNow(i)).map(r => r.from == null ? r : sheltered(i, r, who)).map(r => r.from == null ? r : {...r, open: isNow(Math.floor(clockNow(i) ?? -1), i) && clockNow(i) >= r.from && clockNow(i) < r.to ? D.hours.indexOf(Math.floor(clockNow(i))) : bestHour(D.days[i], r, who)})
   .map(r => ({...r, ok: r.ok && !peakless(r.spot, who), risk: r.ok && risky(D.days[i], r, who)}))
@@ -92,6 +92,8 @@ function sheltered(i, r, who) {
   return c?.ok ? {...r, score: c.scores[0], from: c.from, to: c.to, until: c.until} : {...r, ok: false, ...why};
 }
 // A page opens on the best hour of the window it recommends, never on one that is over.
+// The facts of a session stand for its best hour, alone and with friends: one beach at the same hours has one size.
+const facts = (d, id, who, r) => F.row(d, id, who, r?.from != null && r.open == null ? {...r, open: bestHour(d, {...r, spot: id}, who)} : r);
 function bestHour(d, r, who = profile) {
   const start = Math.min(r.to - 1, Math.max(r.from, Math.floor(clockNow(D.days.indexOf(d)) ?? 0))), value = i => R.score(who, d, r.spot, D.hours[i])?.score ?? -1;
   let best = Math.max(middle(r.from, r.to), D.hours.indexOf(start));
@@ -101,7 +103,7 @@ function bestHour(d, r, who = profile) {
 // Hours that are out for this person whatever the score says: a dangerous current, for beginners wind out to sea or waves that could get too big, no peak or no beach of their level. Asked thousands of times, so per level.
 const barred = i => (who, id, hour) => once(`bar${i}|${hour}|${id}|${who.level}`, () => !spots[id].levels.includes(who.level) || peakless(id, who) || F.danger(D.days[i], D.hours.indexOf(hour), id, who) || !!outFor(D.days[i], id, hour, who));
 // Every beach for all of them, those that suit most people first. scores and good stand in the order of crowd().
-const shared = (i = S.day) => once('all' + i, () => R.rank(crowd(), D.days[i], clockNow(i), barred(i)).map(r => { const good = r.good.map((g, k) => g && r.scores[k] >= enough()); return {...r, good, ok: r.ok && good.some(Boolean) && !over(D.days[i], r.until)}; }).sort((a, b) => b.ok - a.ok));
+const shared = (i = S.day) => once('all' + i, () => R.rank(crowd(), D.days[i], clockNow(i), poor(i)).map(r => { const good = r.good.map((g, k) => g && r.scores[k] >= enough()); return {...r, good, ok: r.ok && good.some(Boolean) && !over(D.days[i], r.until)}; }).sort((a, b) => b.ok - a.ok));
 // The plan for everybody: one beach, or one area with a beach each, at the same hours. Where that does not work, everybody's own best beach.
 // {kind: 'one', 'area', 'apart' or 'none', area, score, from, to, until, people: [{who, spot, score, from, to, until, risk}]}. Somebody without a good beach has spot null.
 // Friends want to be in the water together: one beach for all wins as long as nobody has to give up much for it. The weakest score counts most, as in R.together(),
@@ -215,11 +217,11 @@ function friendsMark(id, h) {
   const suits = plain ? there : all.map((who, k) => ({who, score: v[k], ...(r && {from: r.from, to: r.to, until: r.until})})).filter((x, k) => r ? r.ok && r.good[k] : x.score >= Math.max(enough(), D.people.levels[x.who.level].least));
   if (!suits.length) return {why: r && r.good.some(Boolean) && over(d, r.until) ? 'The good hours are over' : 'Good for nobody'};
   const main = p.score != null && there.length > 0 || suits.length === all.length && Math.min(...suits.map(x => x.score)) >= D.people.group.want, x = suits[0];
-  return {who: suits.map(x => x.who), scores: suits.length > 1 && suits.map(x => x.score), main, score: mean(suits.map(x => x.score)), look: suits.some(x => x.risk) ? 'look' : d.conf === 'low' ? 'early' : '', rank: 100 * main + 20 * (plain && there.length > 0) + suits.reduce((a, x) => a + Math.max(0, x.score - 3), 0) / 10, best: x};
+  return {who: suits.map(x => x.who), scores: suits.map(x => x.score), main, score: mean(suits.map(x => x.score)), look: suits.some(x => x.risk) ? 'look' : d.conf === 'low' ? 'early' : '', rank: 100 * main + 20 * (plain && there.length > 0) + suits.reduce((a, x) => a + Math.max(0, x.score - 3), 0) / 10, best: x};
 }
 const coastMarks = () => once('coast' + S.day + '|' + S.mapHour, () => {
   const d = day(), h = S.mapHour, early = d.conf === 'low', row = h == null ? null : id => { const x = at(id, h); return covered(x) ? [metres(x[0]), x[1] + ' km/h'] : null; };
-  const size = (id, who, r) => { const f = F.row(d, id, who, r)?.size; return (early && f?.range || f?.text || '').split(',')[0]; };
+  const size = (id, who, r) => { const f = facts(d, id, who, r)?.size; return (early && f?.range || f?.text || '').split(',')[0]; };
   return Object.fromEntries(ranking().map(r => {
     const id = r.spot, name = spots[id].name;
     if (group()) { const m = friendsMark(id, h); return [id, {name, ...m, values: row ? row(id) : m.best && [size(id, m.best.who, {...m.best, spot: id}), span(m.best.from, m.best.until)]}]; }
@@ -244,7 +246,7 @@ const tagged = (m, open) => {
 };
 // The card under the map stands beside the label of the same beach: it says what the label does not.
 const aside = (id, m) => {
-  const h = S.mapHour, who = m.best?.who || profile, r = m.values && (m.best ? {...m.best, spot: id} : ranking().find(r => r.spot === id)), f = !r ? null : h == null ? F.row(day(), id, who, r) : F.at(day(), h, id, who);
+  const h = S.mapHour, who = m.best?.who || profile, r = m.values && (m.best ? {...m.best, spot: id} : ranking().find(r => r.spot === id)), f = !r ? null : h == null ? facts(day(), id, who, r) : F.at(day(), h, id, who);
   const wind = h == null ? f?.wind?.text : f?.wind?.sub, crowd = h == null ? f?.crowd?.text : f?.crowd?.value;
   return wind && crowd ? {...m, values: [wind, crowd === 'Medium' ? 'Medium crowd' : crowd]} : m;
 };
@@ -537,7 +539,7 @@ function drawDays() {
   const all = coast && group();
   nav.innerHTML = '<ol>' + week().map(i => {
     const d = D.days[i], r = coast ? null : rowFor(profile, i, S.spot);
-    const top = all ? null : r || good(i)[0], common = all && plan(i), v = all ? common.score : top?.score ?? null, early = d.conf === 'low', look = top?.ok && lookFirst(i, top);
+    const top = all ? null : r || good(i)[0], common = all && (i === S.split && once('meet' + i, () => meet(crowd(), i)) || plan(i)), v = all ? common.score : top?.score ?? null, early = d.conf === 'low', look = top?.ok && lookFirst(i, top);
     const where = all ? together(common) && (common.kind === 'one' ? common.area : 'Around ' + common.area) : !r && top && spots[top.spot].name;
     const label = [all && !where ? 'No beach for all' : where, early && 'Uncertain'].filter(Boolean).join(' · ');
     return `<li><button data-day="${i}" ${i === S.day ? 'aria-current="date"' : ''} title="${esc(label)}"><span class="long">${relDay(d.d, false)}</span><span class="short">${d.d === todayIso() ? 'Today' : dayName(d.d, {weekday: 'short'})}</span>${r ? tileOf(i, r, profile) : score(v, 'tiny' + (look ? ' look' : early ? ' early' : ''))}${!full && !r && (where || all) ? `<small aria-hidden="true">${esc(where ? where.replace(/^Around /, '') : common.kind === 'apart' ? 'Separate' : 'No beach')}</small>` : ''}${label ? `<span class="sr">${esc(label)}</span>` : ''}</button></li>`;
@@ -700,7 +702,7 @@ const wide = name => { pen.font = '600 100px "Instrument Sans",Arial,sans-serif'
 const head = name => ` style="--em:${wide(name)}" data-name="${esc(name)}"`;
 document.fonts?.ready.then(() => document.querySelectorAll('#answer h1[data-name]').forEach(x => x.style.setProperty('--em', wide(x.dataset.name))));
 const sizeOf = (d, f) => d.conf === 'low' && f?.size?.range ? {...f.size, text: f.size.range} : f?.size;      // days ahead the size is a range
-const glance = (d, spot, who, win) => { const f = F.row(d, spot, who, win) || {}, size = sizeOf(d, f); return `<dl class="stats">${stats([size && ['Waves', units(size.text)], f.wind && ['Wind', say(f.wind.text.split(',')[0])], f.crowd && ['Crowd', say(f.crowd.text)]].filter(Boolean))}</dl>`; };
+const glance = (d, spot, who, win) => { const f = facts(d, spot, who, win) || {}, size = sizeOf(d, f); return `<dl class="stats">${stats([size && ['Waves', units(size.text)], f.wind && ['Wind', say(f.wind.text.split(',')[0])], f.crowd && ['Crowd', say(f.crowd.text)]].filter(Boolean))}</dl>`; };
 const nextDay = (i, title, text, x, cls = '') => `<button class="next" data-day="${i}">${score(x, 'tiny ' + cls)}<span><small>${title}</small><b>${esc(text)}</b></span>${icon('chevron-right', 16)}</button>`;
 const either = () => { const x = otherWay(); return x ? `<p class="line"><button data-split>${x.text}: ${x.score.toFixed(1)}${x.more}${icon('chevron-right', 18)}</button></p>` : ''; };
 function drawHome() {
@@ -801,8 +803,10 @@ const REASONS = [['Too small', /small|flat/i, w => /m$/.test(w) ? w.replace(/^.*
   ['Dangerous current', /^(Dangerous current|Current too strong)/, () => ''],      // a heading of its own: said once, not behind every name
   ['No good hour', /^(?!.*(level|beginner|expert|too easy))/i, brief], ['Not your level', /./, w => /^(Experts only|Too easy)$/.test(w) ? w : '']];
 const roomy = matchMedia('(min-width:768px)');
-// Somebody the common hours do not suit, but others of the day: the number of the beach page, without colour.
-const elsewhen = (who, id) => { const r = rankFor(who).find(x => x.spot === id); return r?.ok && !r.risk && !over(day(), r.until) ? `<span class="score other" title="${span(r.from, r.until)}">${r.score.toFixed(1)}<span class="sr"> out of 10, ${span(r.from, r.until)}</span></span>` : score(null); };
+// Somebody the common hours do not suit, but others of the day: the number of the beach page, without colour. With four and more a grey circle.
+const ownTime = (who, id) => { const r = rankFor(who).find(x => x.spot === id); return r?.ok && !r.risk && !over(day(), r.until) && r.score >= FAIR ? r : null; };
+const suiting = (r, all) => `<span class="faces">${all.map((x, k) => { const own = !r?.good[k] && r && ownTime(x, r.spot); return r?.good[k] ? faceIn(x, r.scores[k]) : own ? face(x).replace('class="face" title="', `class="face off" title="${span(own.from, own.until)}, `) : ''; }).join('')}</span>`;
+const elsewhen = (who, id) => { const r = ownTime(who, id); return r ? `<span class="score other" title="${span(r.from, r.until)}">${r.score.toFixed(1)}<span class="sr"> out of 10, ${span(r.from, r.until)}</span></span>` : score(null); };
 // Why a beach suits nobody in the group: what most of them would read there alone. A danger for one of them is always named.
 const RISKY = /^(Dangerous current|Current too strong|Wind blows out|Official)/;
 function causeFor(r, all) {
@@ -815,12 +819,12 @@ function drawList() {
   const taken = new Set(many ? p.people.map(x => x.spot) : [good()[0]?.spot]), every = many ? shared() : ranking(), picks = many ? every.filter(r => r.ok) : good();
   const list = picks.filter(r => !taken.has(r.spot)), rest = every.filter(r => !picks.includes(r) && !taken.has(r.spot)), bare = !list.length;      // nothing to put into the table: the reasons stand there at once
   const row = r => {
-    const who = many ? all.filter((_, k) => r.good[k]) : all, lead = who[0], look = many ? who.some(x => lookFirst(S.day, r, x)) : lookFirst(S.day, r), f = F.row(d, r.spot, lead, many ? {...r, open: bestHour(d, r, lead)} : r) || {}, size = sizeOf(d, f), k = crew.indexOf(lead);
+    const who = many ? all.filter((_, k) => r.good[k]) : all, lead = who[0], look = many ? who.some(x => lookFirst(S.day, r, x)) : lookFirst(S.day, r), f = facts(d, r.spot, lead, r) || {}, size = sizeOf(d, f), k = crew.indexOf(lead);
     const scores = tiles ? all.map((x, i) => `<span class="sr">${esc(called(x))} </span>` + (r.good[i] ? score(r.scores[i], (look ? 'look' : early) + (x === lead ? ' mine' : '')) : elsewhen(x, r.spot))).join('') : score(r.score, look ? 'look' : early);
-    return `<li><a class="row${r.risk ? ' risk' : ''}" href="${address(r.spot, {p: k || null})}"><span class="who">${scores}<span class="nm">${esc(spots[r.spot].name)}</span></span><span class="size">${size ? units(say(size.text)) : '–'}</span><span class="wind">${f.wind ? say(f.wind.text.split(',')[0]) : ''}</span><span class="crowd">${many && !tiles ? `<span class="faces">${all.map((x, k) => r.good[k] ? faceIn(x, r.scores[k]) : '').join('')}</span>` : f.crowd ? say(f.crowd.text) : ''}</span>${track(r, who.map(x => [x, r.spot]), true, look)}</a></li>`;
+    return `<li><a class="row${r.risk ? ' risk' : ''}" href="${address(r.spot, {p: k || null})}"><span class="who">${scores}<span class="nm">${esc(spots[r.spot].name)}</span></span><span class="size">${size ? units(say(size.text)) : '–'}</span><span class="wind">${f.wind ? say(f.wind.text.split(',')[0]) : ''}</span><span class="crowd">${many && !tiles ? suiting(r, all) : f.crowd ? say(f.crowd.text) : ''}</span>${track(r, who.map(x => [x, r.spot]), true, look)}</a></li>`;
   };
   // Beaches with a danger stand last, under one heading that names it.
-  const safe = list.filter(r => !r.risk), risk = list.filter(r => r.risk), kinds = new Set(risk.map(r => F.row(d, r.spot, profile, r).current?.tone === 'danger' ? 'current' : 'wind'));
+  const safe = list.filter(r => !r.risk), risk = list.filter(r => r.risk), kinds = new Set(risk.map(r => facts(d, r.spot, profile, r).current?.tone === 'danger' ? 'current' : 'wind'));
   const danger = kinds.size > 1 ? 'Dangerous current or wind' : kinds.has('wind') ? 'Wind out to sea' : 'Dangerous current';
   const heads = `<div class="row heads" aria-hidden="true"><span class="who">${tiles ? all.map(face).join('') : ''}</span><span class="size">Waves</span><span class="wind">Wind</span><span class="crowd">${many && !tiles ? 'Suits' : d.crowd ? 'Crowd' : ''}</span><span class="hrs">${d.light.map(h => `<i>${nowOr(h)}</i>`).join('')}</span></div>`;
   const name = (r, news) => `<li><a href="${address(r.spot)}"><span>${esc(spots[r.spot].name)}</span>${news ? `<small${/^(Dangerous current|Current too strong|Wind out|Official)/.test(news) ? ' class="flag"' : ''}>${units(say(news))}</small>` : ''}</a></li>`;
@@ -1161,7 +1165,7 @@ function drawFound() {
   on = text.trim() && list.length ? 0 : -1;
   $('found').innerHTML = list.map((s, k) => {
     const r = rows.find(x => x.spot === s.id), who = many ? all.filter((_, i) => r?.good[i]) : [], lead = who.length && !who.includes(profile) ? who[0] : profile, area = areaOf(s);
-    return `<li role="option" id="found${k}" aria-selected="${k === on}"><a tabindex="-1" data-spot="${s.id}" href="${address(s.id, {p: crew.indexOf(lead) || null, h: null})}">${many ? '' : tileOf(S.day, r, profile)}<b>${esc(s.name)}</b>${many ? `<span class="faces">${all.map((x, i) => r?.good[i] ? faceIn(x, r.scores[i]) : '').join('')}</span>` : area && area !== s.name ? `<small>${esc(area)}</small>` : ''}</a></li>`;
+    return `<li role="option" id="found${k}" aria-selected="${k === on}"><a tabindex="-1" data-spot="${s.id}" href="${address(s.id, {p: crew.indexOf(lead) || null, h: null})}">${many ? '' : tileOf(S.day, r, profile)}<b>${esc(s.name)}</b>${many ? suiting(r, all) : area && area !== s.name ? `<small>${esc(area)}</small>` : ''}</a></li>`;
   }).join('') || `<li class="none">No beach called “${esc(text.trim())}”</li>`;
   $('found').scrollTop = 0; mark(on);
 }
