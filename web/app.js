@@ -862,7 +862,9 @@ function drawHour() {
   // The word leads, the energy behind it is its measure (surfers and designer, 29 Dec 2026). Far ahead it is only about right, and a beginner needs the word alone.
   if (!learner && f.power?.kj) {
     const far = d.conf === 'low', here = `${far ? 'about ' : ''}${far ? +f.power.kj.toPrecision(1) : f.power.kj} kJ`, sea = sw?.[0] != null && F.energy(sw[0], sw[1]);
-    f.power = {...f.power, value: `${f.power.value}, ${here}`, note: `${f.power.note}. ${here[0].toUpperCase() + here.slice(1).replace(' kJ', '\u00a0kJ')} arrive here${sea ? `, ${sea} at sea` : ''}. Under 100 is gentle, over 600 heavy`};
+    // Word and number fit in four hours of five. Where they don't, that is the beach: Tonel and Zavial break harder than their energy, Bordeira softer.
+    const off = ['Gentle', 'Medium', 'Strong', 'Heavy'].indexOf(f.power.value) - [100, 300, 600].filter(x => f.power.kj >= x).length;
+    f.power = {...f.power, value: `${f.power.value}, ${here}`, note: `${f.power.note}. ${here[0].toUpperCase() + here.slice(1).replace(' kJ', '\u00a0kJ')} arrive here${sea ? `, ${sea} at sea` : ''}. Under 100 is gentle, over 600 heavy${off ? `, but this beach breaks ${off > 0 ? 'harder' : 'softer'}` : ''}`};
   }
   const others = (learner ? [f.power, f.shape, f.crowd, f.tide] : [f.shape, f.power, f.direction && {...f.direction, value: f.direction.value === 'Both' ? 'Left and right' : f.direction.value}, f.sets, f.paddle, f.crowd, r?.ok && f.waves, swell]).filter(x => x && !lead.includes(x));
   // Amber stands only where it changes the plan. A busy beach does not, and what the current already says is not said again.

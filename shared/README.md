@@ -17,13 +17,13 @@
 - Mareta: -25%
 - Beliche: +23%
 - Martinhal: -20%
-- Luz: +13%
+- Luz: +14%
 - Barranco: +11%
 - Ingrina: +11%
 - Salema: +11%
 - Burgau: +11%
 - Porto de Mós: +11%
 - Vau: +11%
-- Amado: -8%
+- Amado: -7%
 - Arrifana: +5%
 - Tonel: +4%
