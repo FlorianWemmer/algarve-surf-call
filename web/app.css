@@ -46,6 +46,7 @@ main:focus{outline:none}
 #days [aria-current]:focus-visible{outline-width:2px;outline-offset:-5px}
 .soft{color:var(--soft)}
 .small{font-size:var(--xs);line-height:1.4}
+.u{font-style:normal;font-weight:400;font-size:var(--xs);color:var(--soft)}.danger .u{color:inherit}
 .ic{flex:none;display:block}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:30;background:var(--card);padding:12px 16px;border-radius:var(--r-s)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -247,36 +248,47 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .panel{background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px var(--line);padding:var(--pad)}
 .panel+.panel,.board+.panel{margin-top:var(--gap)}
 .panel>h2{margin-bottom:8px}
+/* Only the day and the pictures are cards. The rest stands on the page, its words on the same edge as the words in the cards. */
+.bare{padding-inline:var(--pad);margin-top:var(--s5)}
+/* The hours and what they mean are one card with a line in between. */
+#hoursPanel{border-radius:var(--r) var(--r) 0 0;margin-bottom:calc(-1*var(--gap))!important}
 .panel>h2+.soft{margin:-4px 0 12px}
 .board{display:grid;gap:var(--gap)}.board .panel{margin:0}
+/* Not a grid: the bar with the hour sticks along everything in it. */
+.day{display:flex;flex-direction:column;gap:var(--gap)}
 
 /* The day as one chart: every row on the same hours. The label stands over its row, with more room beside it. Rows by number, so an empty one takes no space. */
 #hoursPanel{container:hours/inline-size}
-.hours{--lab:0px;position:relative;display:grid;grid-template:repeat(14,auto)/repeat(var(--n),minmax(0,1fr));font-size:var(--xs);line-height:20px;text-align:center}
+.hours{--lab:0px;position:relative;display:grid;grid-template:repeat(14,auto)/var(--cols);font-size:var(--xs);line-height:20px;text-align:center}
 .hours>*{grid-column:1/-1}
-.hours :is(.c,.lab,.run,.best,.tide,.tides){position:relative;z-index:1;pointer-events:none}
+.hours :is(.c,.lab,.run,.best,.nil,.tide,.tides){position:relative;z-index:1;pointer-events:none}
 .hours .lab{grid-row:calc(var(--row) - 1);padding-top:var(--s2);color:var(--soft);text-align:start}
 .hours .c{grid-column:var(--c);grid-row:var(--row)}
 .hours .hh{font-weight:600;line-height:32px}
-.hours .hh.sel{background:var(--sea);color:var(--sea-ink);border-radius:var(--r-s) var(--r-s) 0 0}
+.hours .hh.sel{background:var(--sea);color:var(--sea-ink);border-radius:var(--r-s)}
 .hours .past{color:var(--soft);font-weight:400}
-.hours .in{grid-column:var(--from)/var(--to);grid-row:2/14;background:var(--good-tint);border-radius:var(--r-s)}
-.hours .in.f{background:light-dark(var(--fair-tint),color-mix(in oklab,var(--fair-tint) 60%,var(--card)))}
-.hours .best{grid-column:var(--from)/var(--to);grid-row:2;font-weight:600;line-height:28px;white-space:nowrap}
+/* What is over keeps its place on the clock and the tide, its numbers come back when it is chosen. */
+.ahead .past:not(.hh,.sel){color:transparent}.ahead .past:not(.sel) :is(.score,.wd){visibility:hidden}
+/* A stretch of hours is a line with a word, here and for the wind. */
+.hours .best{grid-column:var(--from)/var(--to);grid-row:2;margin:0 2px var(--s2);border-bottom:4px solid var(--good);border-radius:2px;background:none;color:var(--ink);font-weight:600;line-height:24px;white-space:nowrap}
+.hours .best.t4{border-color:var(--top)}.hours .best:is(.t2,.t1,.t0){border-color:var(--fair)}
+.hours .nil{grid-column:var(--from)/var(--to);grid-row:6;color:var(--soft);line-height:32px;text-align:start}
 .hours button.h{grid-column:var(--c);grid-row:4/14;border-radius:var(--r-s)}
 .hours button.h:hover{background:color-mix(in oklab,transparent,var(--sea) 7%)}
-.hours button.h[aria-pressed=true]{background:color-mix(in oklab,transparent,var(--sea) 13%)}
-.hours .score{display:grid;width:auto;height:28px;margin-inline:1px;border-radius:6px;letter-spacing:-.03em}
-.hours .sel .score:is(.t0,.t1):not(.early){background:var(--card)}
+.hours button.h[aria-pressed=true]{background:color-mix(in oklab,transparent,var(--sea) 9%)}
+.hours .score{display:grid;width:auto;height:32px;margin-inline:2px;border-radius:6px;font-size:var(--m);letter-spacing:-.03em}
+/* Only an hour that is worth it has a colour. */
+.hours .score:is(.t0,.t1){background:none;box-shadow:none;color:var(--soft);font-weight:400}
 .hours .past .score{background:none;box-shadow:none;color:inherit;font-weight:400}
 /* Sets as columns from the sand up, the size on top. */
-.hours .bar{display:grid;align-content:end;height:calc(var(--top) + 24px)}
-.hours .bar::after{content:"";justify-self:center;width:min(24px,100% - 8px);height:var(--v);margin-top:2px;border-radius:4px 4px 0 0;background:color-mix(in oklab,var(--sea) 55%,var(--card))}
+.hours .bar{display:grid;align-content:end;height:calc(var(--crest) + 24px)}
+.hours .bar::after{content:"";justify-self:center;width:min(24px,100% - 8px);height:var(--v);margin-top:2px;border-radius:4px 4px 0 0;background:color-mix(in oklab,var(--sea) 34%,var(--card))}
 .hours .sel .bar{font-weight:600}.hours .sel .bar::after{background:var(--sea)}
-.hours .past .bar::after{background:var(--low)}.hours .past.sel .bar::after{background:var(--soft)}
-.hours .wd{display:grid;justify-items:center;gap:2px}.hours .wd .ic{stroke-width:2}
-.hours .sel .wd{font-weight:600}
-.hours .run{grid-column:var(--from)/var(--to);grid-row:11;display:flex;justify-content:center;min-height:28px;margin:4px 1px 0;padding-top:4px;border-top:4px solid var(--low);white-space:nowrap}
+.hours .past .bar::after{background:color-mix(in oklab,var(--low) 60%,var(--card))}.hours .past.sel .bar::after{background:var(--soft)}
+.hours .wd{display:grid;justify-items:center;gap:2px;color:var(--soft)}.hours .wd .ic{stroke-width:2}
+.hours .sel .wd{font-weight:600;color:var(--ink)}
+.hours .run{grid-column:var(--from)/var(--to);grid-row:11;display:flex;justify-content:center;min-height:28px;margin:4px 2px 0;padding-top:4px;border-top:4px solid var(--low);border-radius:2px;color:var(--soft);white-space:nowrap}
+.ahead .run.past{border-color:transparent}
 .hours .run.l{justify-content:start}.hours .run.r{justify-content:end}
 .hours .run.good{border-color:var(--good)}.hours .run.care{border-color:var(--fair)}.hours .run.danger{border-color:var(--warn)}
 .hours .tide{grid-row:13;height:64px}
@@ -292,26 +304,28 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .tides>.l{left:0;text-align:left}.tides>.r{left:auto;right:0;text-align:right}
 .tides b{display:block;font-weight:600;color:var(--ink)}
 @container hours (max-width:599px){.hours.long .dec{display:none}}
+@container hours (max-width:319px){.hours .score{font-size:var(--xs);margin-inline:1px}}
 @container hours (min-width:480px){
- .hours{--lab:88px;grid-template-columns:var(--lab) repeat(var(--n),minmax(0,1fr))}
+ .hours{--lab:88px;grid-template-columns:var(--lab) var(--cols)}
  .hours>*{grid-column:2/-1}
  .hours .lab{grid-column:1;grid-row:var(--row);padding:0;align-self:center}
  .hours .c,.hours button.h{grid-column:calc(var(--c) + 1)}
- .hours :is(.in,.best,.run){grid-column:calc(var(--from) + 1)/calc(var(--to) + 1)}
- .hours :is(.c,.lab):not(.hh),.hours .tide{margin-top:var(--s2)}
+ .hours :is(.best,.run,.nil){grid-column:calc(var(--from) + 1)/calc(var(--to) + 1)}
+ .hours :is(.c,.lab,.nil):not(.hh),.hours .tide{margin-top:var(--s2)}
 }
 
-/* Label quiet, value strong. Three columns when the card is wide, lines on a phone. */
+/* Label quiet, value strong. Lines on a phone, the values on one right edge; three columns when the card is wide. */
 #factsPanel{container:facts/inline-size;padding-top:var(--s3)}
 .facts .cols{position:relative}
-.facts section+section{border-top:1px solid var(--line);margin-top:var(--s3);padding-top:var(--s3)}
+.facts section+section{border-top:1px solid var(--line);margin-top:var(--s2);padding-top:var(--s3)}
 .facts h3{margin-bottom:var(--s1);line-height:24px}
-.fact{display:grid;grid-template-columns:112px 1fr;gap:0 var(--s2);padding-block:6px;line-height:24px}
+.fact{display:grid;grid-template-columns:auto 1fr;gap:0 var(--s3);padding-block:var(--s2);line-height:24px}
 .fact dt{color:var(--soft)}
-.fact dd b{display:flex;align-items:center;gap:var(--s2)}
+.fact dd:not(.hint){display:flex;align-items:center;justify-content:end;gap:var(--s2);font-weight:600;text-align:end}
+.fact dd>:is(.mark,.ic){order:-1}
 .fact .mark{flex:none;position:relative;width:8px;height:8px;border-radius:50%;background:light-dark(#c98a00,var(--care))}
-.fact.danger b{color:var(--warn)}
-.fact p{font-size:var(--xs);line-height:20px;color:var(--soft)}
+.fact.danger dd{color:var(--warn)}
+.fact .hint{grid-column:1/-1;font-size:var(--xs);line-height:20px;color:var(--soft)}
 /* on the line of the first heading */
 #explain{position:absolute;z-index:1;right:calc(-1*var(--s2));top:-11px;padding:0 var(--s2);font-size:var(--xs);line-height:44px;color:var(--sea)}#explain:hover{text-decoration:underline}
 #explain[aria-expanded=false]~section .explanation{display:none}
@@ -320,10 +334,12 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 :not(#hourbar)+#factsPanel .stop{border-radius:var(--r) var(--r) 0 0}
 .facts :is(.stop.danger,.stop.care){background:var(--warn-tint);color:var(--warn)}
 @container facts (min-width:520px){
- .facts .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--s4)}
+ .facts .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(6,auto);gap:0 var(--s4)}
  .facts section+section{border:0;margin:0;padding:0}
- .fact{display:block;padding-block:var(--s2)}
+ .facts section{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-content:start}.facts dl{display:grid;grid-row:2/-1;grid-template-rows:subgrid}
+ .fact{display:block}
  .fact dt{font-size:var(--xs);line-height:20px}
+ .fact dd:not(.hint){justify-content:start;text-align:start}.fact dd>:is(.mark,.ic){order:0}
 }
 
 .panel.media{overflow:hidden;padding:0}
@@ -331,10 +347,10 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 /* Only a link to the owner's page: no big empty picture. */
 #camPanel .view:not(:has(iframe)){aspect-ratio:auto;height:144px}
 .media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.media .mbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px var(--pad)}
+.media .mbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px var(--pad)}
 .media .mbar .btn{min-height:44px;padding-inline:16px}
 .mbar:not(:has(*)){display:none!important}
-.media .mbar p{flex:1 1 140px;font-size:var(--xs);line-height:1.35}
+.media .mbar p{flex:1 1 140px;font-size:var(--xs);line-height:20px}.mbar p>*{display:block}.mbar p b{font-size:var(--m);line-height:24px;color:var(--ink)}
 .play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:26px;background:#04222cf2;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px #0006}
 .play:hover{background:#0b4f66}
 #beachmap{border-radius:var(--r-m);overflow:hidden;background:var(--sea-tint);position:relative}
@@ -349,21 +365,25 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .keys em{font-style:normal;font-size:var(--xs);line-height:24px;color:var(--soft)}
 .keys small{grid-column:1/-1;font-size:var(--xs);line-height:20px;color:var(--soft)}
 .keys .you em{color:var(--top);font-weight:600}
-.keys .dim b{color:var(--soft);font-weight:400}
+.keys .dim b{color:var(--soft);font-weight:400}.keys .dim button{min-height:44px;padding-block:10px}.keys .dim .bm-mark{margin-block:-2px}
 .keys .warn :is(b,small){color:var(--warn)}
 
-.checks{display:grid}
-.checks li{display:grid;grid-template-columns:24px 1fr;gap:0 var(--s3);padding-block:var(--s3);border-top:1px solid var(--line);line-height:24px}
-.checks li:first-child{border-top:0;padding-top:var(--s2)}.checks li:last-child{padding-bottom:0}
-.checks .ic{color:var(--sea)}
-.checks a{display:inline-block;padding-block:10px;margin-block:-10px}
+/* First what can hurt, in words. Then label and value on one line each. */
+.checks{display:grid;margin-top:var(--s2)}
+.checks li{padding-block:var(--s2);line-height:24px}
+.checks b{display:flex;align-items:center;gap:var(--s2)}
 .checks p{color:var(--soft)}
-.checks .danger .ic,.checks .danger b{color:var(--warn)}.checks .care .ic,.checks .care b{color:var(--care)}
+.checks .danger b{color:var(--warn)}.checks .care b{color:var(--care)}
+.checks .thing{display:grid;grid-template-columns:1fr auto;gap:0 var(--s3);border-top:1px solid var(--line);padding-block:12px}
+.checks li:not(.thing)+.thing{margin-top:var(--s2)}
+.thing>span{color:var(--soft)}
+.thing p{grid-column:1/-1;font-size:var(--xs);line-height:20px}
+.thing a{display:inline-block;padding:10px 0 10px var(--s4);margin-block:-10px}
 
 /* Lines to open. The whole line is the button, its short answer stands at the end. */
-#more{padding-block:var(--s2)}
+#more{margin-top:var(--s3)}
 .fold{border-top:1px solid var(--line)}
-.fold:first-of-type{border-top:0}
+.fold:first-of-type{border-top:0}#factsPanel{padding-bottom:0}#factsPanel>.fold{border-top:1px solid var(--line);margin-top:var(--s3)}
 .fold>summary{display:flex;align-items:center;gap:var(--s3);min-height:56px;cursor:pointer;font-weight:600;list-style:none}
 .fold>summary::-webkit-details-marker{display:none}
 .fold>summary:hover{color:var(--sea)}
@@ -376,15 +396,15 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .fold ul:not(.plain){list-style:disc;padding-left:20px}
 .guide{display:grid;gap:var(--s4)}
 .kv{display:grid;gap:var(--s2);line-height:24px}
-.kv div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--s3)}
+.kv div{display:grid;grid-template-columns:auto 1fr;gap:var(--s3)}
 .kv dt{color:var(--soft)}
-.kv dd{font-weight:600}
+.kv dd{font-weight:600;text-align:end}
 .wide{overflow-x:auto;margin-inline:calc(-1*var(--pad));padding-right:var(--pad)}
-table{border-collapse:collapse;font-size:var(--xs);line-height:20px;table-layout:fixed;width:100%;min-width:calc(176px + 72px*var(--n))}
-th,td{padding:var(--s1) var(--s2);text-align:center;white-space:nowrap}
+table{border-collapse:collapse;font-size:var(--xs);line-height:20px;table-layout:fixed;width:100%;min-width:calc(160px + var(--pad) + 52px*var(--n))}
+th,td{padding:var(--s1);text-align:center;white-space:nowrap}
 #table{position:relative}
 tbody tr:first-child>*{border-top:1px solid var(--line);padding-top:var(--s2)}tbody tr:last-child>*{padding-bottom:var(--s2)}
-th:first-child{width:176px;position:sticky;left:0;z-index:1;padding-left:var(--pad);background:var(--card);text-align:start;color:var(--soft);font-weight:400}
+th:first-child{width:calc(160px + var(--pad));position:sticky;left:0;z-index:1;padding-left:var(--pad);background:var(--card);text-align:start;color:var(--soft);font-weight:400}
 thead th{font-weight:600}
 td.past,thead .past{color:var(--soft);font-weight:400}
 td.sel,th.sel{background:var(--sea-tint);font-weight:600}
@@ -393,7 +413,7 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 .obs:focus{outline:none}.fold .obs:first-child{border-top:0;padding-top:0}
 .cmp{max-width:440px;display:grid;grid-template-columns:64px minmax(0,1fr) 48px;gap:var(--s1) var(--s2);align-items:center;font-size:var(--xs);line-height:20px}
 .cmp i{height:8px;border-radius:4px;background:var(--sea)}.cmp i.f{background:color-mix(in oklab,var(--card),var(--soft) 44%)}
-.cmp span:nth-child(3n){text-align:end}
+.cmp span:nth-child(3n){text-align:end}.fold .cmp{max-width:none}
 #log{padding-top:var(--s2)}
 #log h1{margin-bottom:var(--s4)}
 #log h2{font-size:var(--l);line-height:24px;letter-spacing:-.01em;margin-bottom:var(--s3)}
@@ -458,9 +478,10 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 :is(.more,#days button,#profile,.opts label,.seg button,.keys button,.fold>summary):active{background:var(--sea-tint);transition:none}
 /* The chosen hour stays in sight above everything it changes. */
 .hours{touch-action:pan-y;user-select:none;-webkit-user-select:none}
-#hourbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:4px;margin-bottom:calc(-1*var(--gap));padding:8px var(--pad);background:var(--card);border-radius:var(--r) var(--r) 0 0;box-shadow:0 0 0 1px var(--line)}
+#hourbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:4px;margin-bottom:calc(-1*var(--gap));padding:8px var(--pad);background:var(--card);box-shadow:0 0 0 1px var(--line)}
 #hourbar p{flex:1;display:flex;align-items:center;gap:8px;margin-left:8px;padding-top:2px;font-weight:600;white-space:nowrap}
-#hourbar button{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-m);background:var(--sea-tint);color:var(--sea)}
+#hourbar button{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-m);color:var(--sea)}#hourbar button:last-child{margin-right:-11px}
+#hourbar button:hover{background:var(--sea-tint)}
 #hourbar button:active{background:color-mix(in oklab,var(--sea-tint),var(--sea) 26%)}
 #hourbar button[disabled]{background:none;color:var(--soft);opacity:.5;cursor:default}
 #hourbar+.panel{border-radius:0 0 var(--r) var(--r);padding-top:var(--s3)}
@@ -494,14 +515,9 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 @media(min-width:1024px){
  :root{--gut:32px;--gap:24px}
  .board{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
- /* Both columns end level: the last card of the shorter one takes the rest. */
- .board>div{display:flex;flex-direction:column;gap:var(--gap)}.board>div>:last-child{flex:1}#hourbar{margin-bottom:calc(-1*var(--gap))}
- /* Three beside each other: no lines, the space holds them apart. */
- .checks{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4) var(--s5);padding-top:var(--s2)}.checks li,.checks li:first-child{border:0;padding:0}
- .guide{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4) var(--s5)}
- .kv{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4) var(--s5)}.kv div{display:block}.kv dt{font-size:var(--xs);line-height:20px}
- .keys{columns:2;column-gap:32px}
- .wide{margin:0;padding:0}.wide th:first-child{padding-left:0!important}
+ .board>div{display:flex;flex-direction:column;gap:var(--gap)}.bare{margin-top:var(--s2)}#more{margin-top:0}
+ .guide{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s5)}
+ .wide{margin:0;padding:0}.wide table{min-width:calc(160px + 52px*var(--n))}.wide th:first-child{width:160px;padding-left:0!important}
  /* Four levels side by side, the same line of all of them at the same height. */
  .opts.level{grid-template-columns:repeat(4,1fr)}
  .opts.level label{grid-row:span 4;grid-template:subgrid/1fr;row-gap:0}
