@@ -1178,11 +1178,14 @@ uniform vec3 sunDir;
 uniform float directSun;
 // Measured foam reflects about half the light. Shadows fill from the sky.
 vec3 frothColour(vec3 n,vec3 place,float open){
-  float lit=directSun;
+  float lit=directSun, dark=0.;
 #if __VERSION__ >= 300
-  if(directSun>0.) lit*=1.-shadowAt(groundDepth,groundVP,place,.08/2600.,false);
+  if(directSun>0.) dark=.75*swellShade(place+vec3(0.,.35,0.));
+  if(directSun>0.) lit*=(1.-shadowAt(groundDepth,groundVP,place,.08/2600.,false))*(1.-dark);
 #endif
   vec3 c=mix(vec3(.41,.47,.51),vec3(.665,.715,.75),.5+.5*n.y)*mix(.66,1.,open)*sceneTint[6];
+  // In shade only the blue of the sky is left, scattered on by the foam around.
+  c*=mix(vec3(1.),vec3(1.02,1.14,1.26),dark);
   return c+lit*sceneTint[5]*vec3(.44,.41,.365)*max(0.,(dot(n,sunDir)+.42)/1.42)*mix(.5,1.,open);
 }`;
 // Airborne water as short streaks along its projected flight, or soft mist.
@@ -1290,7 +1293,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         place=p;
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`,
-    fragmentShader:atmosphere+staticShadow+frothLight+`
+    fragmentShader:atmosphere+staticShadow+swellLight+frothLight+`
       uniform sampler2D foamTile;
       ${lumpShader}
       varying vec3 place, normalAt;
@@ -1388,7 +1391,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         gl_PointSize=min(across*(1.+1.1*u),200.);
         gl_Position=projectionMatrix*eye;
       }`,
-    fragmentShader:atmosphere+staticShadow+frothLight+`
+    fragmentShader:atmosphere+staticShadow+swellLight+frothLight+`
       uniform sampler2D foamTile;
       varying vec2 patchUV;
       varying vec3 place;
@@ -1459,7 +1462,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         gl_PointSize=min(across,230.);
         gl_Position=projectionMatrix*eye;
       }`,
-    fragmentShader:atmosphere+staticShadow+frothLight+`
+    fragmentShader:atmosphere+staticShadow+swellLight+frothLight+`
       uniform sampler2D foamTile;
       varying vec2 cut;
       varying vec3 place;
@@ -1611,18 +1614,22 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
   return group;
 }
 
-// Draw into a multisampled half float buffer. The scene shaders write
+// Draw into a multisampled buffer, half float where possible. The scene shaders write
 // display RGB, so roll off what exceeds white and add a faint glare there.
 // Null where the browser cannot blend into such a buffer.
-function finish(T,renderer) {
+function finish(T,renderer,light=false) {
   const gl=renderer.getContext();
   if (!renderer.capabilities.isWebGL2) return null;
+  // The light version takes a quarter of the memory traffic for phones that
+  // are too slow, or cannot blend into half floats. Edges stay smooth.
   // iPhones offer the half float extension only.
-  if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) return null;
-  const samples=Math.min(4,Math.max(0,...gl.getInternalformatParameter(gl.RENDERBUFFER,gl.RGBA16F,gl.SAMPLES)));
-  if (samples<4) return null;
-  const frame=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples});
-  const glare=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
+  const deep=!light && (gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
+  const most=format=>Math.max(0,...gl.getInternalformatParameter(gl.RENDERBUFFER,format,gl.SAMPLES) ?? []);
+  const samples=Math.min(4,most(deep ? gl.RGBA16F : gl.RGBA8));
+  if (samples<2) return deep ? finish(T,renderer,true) : null;
+  const type=deep ? T.HalfFloatType : T.UnsignedByteType;
+  const frame=new T.WebGLRenderTarget(1,1,{type,samples});
+  const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
   const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},past:{value:null},keep:{value:0}},
@@ -1659,10 +1666,10 @@ function finish(T,renderer) {
   const usable=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
   renderer.setRenderTarget(null);
   const dispose=()=>{ for (const f of films) f.dispose(); show.dispose(); frame.dispose(); glare.dispose(); quad.geometry.dispose(); bright.dispose(); develop.dispose(); };
-  if (!usable) { dispose(); return null; }
+  if (!usable) { dispose(); return deep ? finish(T,renderer,true) : null; }
   return {
     passes:[bright,develop,show].map(m=>new T.Mesh(quad.geometry,m)),
-    dispose,
+    dispose,light:!deep,
     begin() {
       renderer.getDrawingBufferSize(size);
       if (frame.width!==size.x || frame.height!==size.y) {
@@ -1966,6 +1973,24 @@ float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias, bool
 }
 #endif
 `;
+// Shadows of the waves themselves, from a coarse copy of the breaking zone.
+const swellLight=`
+#if __VERSION__ >= 300
+uniform highp sampler2DShadow swellDepth;
+uniform mat4 swellVP;
+uniform float swellCast;
+float swellShade(vec3 p){
+  if(swellCast<=0.) return 0.;
+  // A ragged crest and its spray leave no sharp edge.
+  float dark=0.;
+  for(int i=0;i<4;i++){
+    vec2 at=vec2(float(i)-1.5,mod(float(i)*2.,4.)-1.5+step(2.,float(i)));
+    dark+=shadowAt(swellDepth,swellVP,p+.42*vec3(at.x,0.,at.y),.06/2600.,false);
+  }
+  return .25*swellCast*dark;
+}
+#endif
+`;
 const landLight = staticShadow + `
 float visibilityAt(vec3 point,vec3 plane,vec3 sun) {
 #if __VERSION__ >= 300
@@ -2040,8 +2065,21 @@ const foamShader=`
 uniform sampler2D foamTile;
 // Height in metres of the froth that foamAt draws.
 float frothRelief(vec4 lace){ return (.085*lace.w+.022*lace.z)*smoothstep(.02,.55,lace.y); }
+// One tile, laid down at a different place every ten metres or so and blended
+// in between. Repeated as it is, its thick spots form a grid of clumps.
+vec4 scattered(vec2 at,vec2 p){
+  float k=11.*noiseAt(p*.041+17.), i=floor(k), t=smoothstep(.25,.75,k-i);
+  vec2 first=fract(vec2(i*.6180,i*.7549)), second=fract(vec2((i+1.)*.6180,(i+1.)*.7549));
+#if __VERSION__ >= 300
+  vec2 dx=dFdx(at), dy=dFdy(at);
+  return mix(textureGrad(foamTile,at+first,dx,dy),textureGrad(foamTile,at+second,dx,dy),t);
+#else
+  return mix(texture2D(foamTile,at+first),texture2D(foamTile,at+second),t);
+#endif
+}
 vec4 foamAt(vec2 p,float c,float pixel){
-  vec4 a=texture2D(foamTile,p*.137), b=texture2D(foamTile,mat2(.82,.57,-.57,.82)*p*.413+.37);
+  vec2 wander=2.2*vec2(noiseAt(p*.19+5.),noiseAt(p.yx*.17+40.));
+  vec4 a=scattered(p*.137,p), b=texture2D(foamTile,mat2(.82,.57,-.57,.82)*(p+wander)*.413+.37);
   float z=.80*a.r+.20*b.r;
   z=z<.20 ? z*z/.32 : z>.80 ? 1.-(1.-z)*(1.-z)/.32 : (z-.10)/.80;
   // Crumble the edges with a finer field. It has no mean, so the cover stays.
@@ -2054,7 +2092,7 @@ vec4 foamAt(vec2 p,float c,float pixel){
               mix(a.g,b.g,.55),.6*a.b+.4*b.b);
 }`;
 
-const water = atmosphere + light + staticShadow + foamShader + `
+const water = atmosphere + light + staticShadow + swellLight + foamShader + `
 uniform sampler2D slopeTile;
 vec3 windLayer(vec2 p,vec2 dx,vec2 dy,float energy);
 vec3 slopeFrom(vec3 s,float energy);
@@ -2377,6 +2415,11 @@ void main(){
   float H=face*crest.w;
   float wall=wallSlope*(1.-unresolved)*smoothstep(.12,.55,H);
   float backlight=directSun*(1.-shade)*smoothstep(.03,.9,-dot(v,sunDir));
+  // Light passes through a crest, so only what lies on the surface or
+  // mirrors the sun takes the shadow of a wave.
+#if __VERSION__ >= 300
+  if (directSun>0. && r<260.) shade=max(shade,swellShade(world+vec3(0.,.16,0.)+.12*n));
+#endif
   float through=exp(-1.5*max(0.,.586*H-world.y));
   vec3 rimLight=vec3(.028,.165,.152)+mix(vec3(1.),sceneTint[5],.5)*vec3(.045,.185,.145)*backlight*(1.+.46*fine.g);
   rimLight*=mix(vec3(.92,.74,.80),vec3(1.),directSun);
@@ -2439,10 +2482,11 @@ void main(){
 #else
     vec4 shore=texture2D(shoreView,ndc*.5+.5,1.1+wind+2.*lost);
 #endif
-    gain*=.72;
+    // A ray that would dip shows water, not the far shore.
+    gain*=.72*smoothstep(-.12,.10,dip);
     float clear=1.-gain*shore.a;
     visibility*=clear;
-    bounce=bounce*clear+gain*shore.rgb;
+    bounce=sqrt(bounce*bounce*clear+gain*shore.rgb*shore.rgb);
     if (riderWeight>0.) {
       // A reflected torso is close to the surface. Intersect the ray with
       // its height plane instead of sampling at the distant cliff position.
@@ -2512,7 +2556,8 @@ void main(){
   // Patches of three sizes, drawn out along the shore, each turned a little,
   // or old foam gathers on the square lattice of the noise.
   float eddy = .85*noiseAt(mat2(.96,.28,-.28,.96)*pulled*.23)+.53*noiseAt(mat2(.94,-.34,.34,.94)*pulled*.087)
-    +.3*noiseAt(mat2(.88,.47,-.47,.88)*pulled*.59)-.14;
+    +.3*noiseAt(mat2(.88,.47,-.47,.88)*pulled*.59)-.14
+    +.42*(noiseAt(mat2(.61,.79,-.79,.61)*pulled*.031+9.)-.5);
   // A horizontal projection smears foam down a steep face. Measure
   // height along the front too, including the overturning sheet.
   // Bigger waves stir up bigger cells. The passing water draws them out along the shore.
@@ -2573,6 +2618,8 @@ void main(){
   // and a thin film lets the water through.
   vec3 fill=mix(vec3(.40,.52,.59),vec3(.66,.74,.79),.5+.5*foamN.y);
   vec3 bubblesRGB=fill*fillLight+litFoam*sunLight*vec3(.50,.45,.38)*max(0.,slopeLight);
+  // In shade the blue of the sky is left, scattered on by the foam around.
+  bubblesRGB*=mix(vec3(1.),vec3(1.04,1.16,1.30),diffuseShade);
   float white=.80+.13*lace.z+.13*lace.w;
   c=mix(c,mix(vec3(.72,.84,.84),vec3(1.),smoothstep(.0,.42,lace.y))*bubblesRGB*white,cover);
 #ifndef JET
@@ -2609,7 +2656,7 @@ void main(){
   }
 #endif
   if(column<1.15) c=swashFilm(c,p,v.y,(1.-cover)*(1.-shoal)*(1.-smoothstep(.4,1.15,column)));
-  c*=1.-diffuseShade*(.06+.34*cover);
+  c*=1.-diffuseShade*(.12+.12*cover);
   c*=1.-contactShade*(1.-.55*cover);
   float alpha=mix(smoothstep(0.,.175,column),1.,shoal);
 #ifdef JET
@@ -4407,9 +4454,11 @@ function hairField(x,y,z) {
   return Math.max(shell,front,nape);
 }
 function headShape(T,cell) {
+  // Hollows of a coarse head are a few cells wide and would look like bruises.
+  const depth=cell>8 ? .30 : .58;
   const field=(x,y,z)=>Math.min(headField(x,y,z),hairField(x,y,z));
   return carve(T,field,[-106,-138,-146,106,160,126],cell,(x,y,z,open)=>{
-    const shade=.42+.58*open;
+    const shade=1-depth+depth*open;
     if (hairField(x,y,z)<headField(x,y,z)) return [.13*shade,.115*shade,.10*shade];
     // Blood shows in the lips, ears, nose and cheeks.
     const lip=Math.max(0,1-Math.hypot(x/23,(y+65)/9))*(z>56 ? 1 : 0);
@@ -4558,7 +4607,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
         toEye=cameraPosition-p;
         gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
       }`,
-    fragmentShader:staticShadow+`uniform vec3 sceneTint[8];varying vec3 tint, toEye, onBody, local;
+    fragmentShader:staticShadow+swellLight+`uniform vec3 sceneTint[8];varying vec3 tint, toEye, onBody, local;
       uniform sampler2D foamTile;
       varying float height;
       varying vec4 materialNormal;
@@ -4595,7 +4644,10 @@ function makeRider(T,scene,sea,camera,contact,volume) {
 #ifdef FACE
         // Millimetres from the middle of the head, eyes 64 mm apart. Drawn
         // here because lids and lashes are finer than the mesh.
-        float across=abs(local.x), drawn=1.-.42*smoothstep(12.,40.,range);
+        // They fade once a pixel spans several millimetres. Sampled thinner
+        // than that they turn into smudges.
+        float grain=.5*(length(dFdx(local))+length(dFdy(local)));
+        float across=abs(local.x), drawn=1.-smoothstep(2.2,7.5,grain);
         vec3 plain=paint;
         if(tint.r<.2){
           // Wet locks: dark partings between glossy strands.
@@ -4624,7 +4676,11 @@ function makeRider(T,scene,sea,camera,contact,volume) {
           beard*=smoothstep(.95,1.35,length(vec2(across/24.,(local.y+65.)/10.)));
           paint*=1.-min(1.,beard)*(.07+.20*smoothstep(.4,.75,texture2D(foamTile,local.xy*.11+local.z*.03).g));
           paint*=1.-.62*(1.-smoothstep(.2,1.5,abs(local.y+64.6)))*(1.-smoothstep(19.,25.,across));
-          paint=mix(plain,paint,drawn);
+          // From further off only the brows and the shade of the eyes remain.
+          vec4 from=vec4(across-32.,local.y-vec3(19.,3.,-65.))/vec4(11.,6.,6.5,5.);
+          vec4 spot=exp(-.5*from*from);
+          float hint=spot.x*(.24*spot.y+.20*spot.z)+.10*spot.w*exp(-.5*across*across/289.);
+          paint=mix(plain*(1.-hint),paint,drawn);
           moist*=drawn;
         }
 #endif
@@ -4652,7 +4708,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
         float lit=max(0.,(cosine+wrap)/(1.+wrap))*directSun;
 #if __VERSION__ >= 300
         // The cliff can shade the lineup. Keep the skylight and wet rim.
-        if(directSun>0.) lit*=1.-shadowAt(groundDepth,groundVP,cameraPosition-toEye,.08/2600.,sunDir.y<.5);
+        if(directSun>0.) lit*=(1.-shadowAt(groundDepth,groundVP,cameraPosition-toEye,.08/2600.,sunDir.y<.5))*(1.-swellShade(cameraPosition-toEye+vec3(0.,.3,0.)));
 #endif
         // Sky from above, sea light from below, and less of both in the
         // hollow between the body and the water.
@@ -4737,7 +4793,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
   // Close to the camera a few surfers get finely meshed skin. Everybody
   // else shares a light version of the same shapes, so nothing changes
   // outline when somebody drifts across the limit.
-  const closeUp=5;
+  const closeUp=volume ? 8 : 5;
   function flesh(shape,each,near,far,least) {
     const mesh=batch(shape(T,far),each*(maxWaiting+1));
     mesh.least=shape(T,least);
@@ -4746,7 +4802,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
     mesh.sculpt=()=>shape(T,near);
     return mesh;
   }
-  const heads=flesh(headShape,1,volume ? 5 : 7,15,26);
+  const heads=flesh(headShape,1,volume ? 5 : 7,volume ? 9 : 11,26);
   const hands=flesh(handShape,2,volume ? 4 : 5.5,10,17);
   const feet=flesh(footShape,2,volume ? 5 : 6.5,11,18);
   // One suit from seat to collar. Height follows the spine, half-width
@@ -4882,8 +4938,10 @@ function makeRider(T,scene,sea,camera,contact,volume) {
   function figure(who,x,z,within=20) {
     skin=skins[Math.abs(who)%skins.length];
     if (joining>0) return;
+    // A long lens or a dense screen brings a surfer closer.
+    const lens=sea.pixelHeight.value*camera.projectionMatrix.elements[5]/2100;
     close=sculpted && heads.near.count<closeUp && camera.position.y<40 &&
-      Math.hypot(camera.position.x-x,camera.position.y,camera.position.z-riderZ(sea,x,z))<within;
+      Math.hypot(camera.position.x-x,camera.position.y,camera.position.z-riderZ(sea,x,z))<within*Math.max(1,lens);
   }
   const bare=color=>skins.includes(color);
   const rail = new T.Color(.97,.82,.34), vest = new T.Color(.86,.24,.085);
@@ -4942,21 +5000,45 @@ function makeRider(T,scene,sea,camera,contact,volume) {
     neck.y-=.010*effort*Math.cos(2*phase);
     return .30*effort*Math.sin(phase+.4);
   }
-  function strokeHand(shoulder,side,phase) {
-    // Reach, catch at the waterline, pull deep past the rail and bring the
-    // hand back low over the water.
-    const pull=Math.sin(phase);
-    return shoulder.clone().add(point((.16-.03*pull)*side,-.25-.19*pull-.06*pull*pull,.52*Math.cos(phase)+.03));
+  // One stroke at eight even steps, in metres from the shoulder: outward, up
+  // and ahead for the hand, then the way the elbow points. The hand enters
+  // ahead of the board, presses down with the elbow above it, pushes past the
+  // hip and swings back wide and low, just clear of the water.
+  const strokeKeys=[
+    [.10,-.27,.55, .80,.50,-.10],[.13,-.43,.42, .92,.40,.02],[.18,-.55,.14, .94,.28,-.15],[.19,-.51,-.17, .78,.32,-.52],
+    [.23,-.37,-.42, .66,.36,-.66],[.36,-.24,-.36, .74,.44,-.50],[.47,-.18,.04, .80,.46,-.38],[.29,-.20,.40, .82,.50,-.20]];
+  function strokeAt(phase,first) {
+    const n=strokeKeys.length, f=n*(phase/tau-Math.floor(phase/tau)), i=Math.floor(f)%n, t=f-Math.floor(f);
+    const [a,b,c,d]=[n-1,0,1,2].map(j=>strokeKeys[(i+j)%n]);
+    return point(...[0,1,2].map(k=>{
+      const j=first+k;
+      return b[j]+.5*t*(c[j]-a[j]+t*(2*a[j]-5*b[j]+4*c[j]-d[j]+t*(3*(b[j]-c[j])+d[j]-a[j])));
+    }));
   }
+  function strokeHand(shoulder,side,phase) {
+    const at=strokeAt(phase,0);
+    at.x*=side;
+    return at.add(shoulder);
+  }
+  function strokeElbow(side,phase) {
+    const way=strokeAt(phase,3);
+    way.x*=side;
+    return way;
+  }
+  // How much the hand presses against the water, from the catch to the hip.
+  const strokePull=phase=>Math.max(0,Math.sin(phase-.25))**.7;
   const palmward=new T.Vector3(), thumbward=new T.Vector3();
-  function palm(hand,elbow,flat,side) {
+  function palm(hand,elbow,flat,side,pull=0) {
     fingers.subVectors(hand,elbow).normalize();
     fingers.multiplyScalar(1-flat);
     fingers.z+=flat;
     fingers.normalize();
     // Palms face down, or in toward the body when the arm hangs.
     const hang=smooth(Math.abs(fingers.y),.55,.95);
-    palmward.set(-side*hang,-1+hang,.15*(1-flat)).addScaledVector(fingers,-palmward.dot(fingers)).normalize();
+    palmward.set(-side*hang,-1+hang,.15*(1-flat));
+    // Against the water it faces aft.
+    if (pull>0) palmward.lerp(thumbward.set(-.2*side,-.25,-1),pull);
+    palmward.addScaledVector(fingers,-palmward.dot(fingers)).normalize();
     thumbward.crossVectors(fingers,palmward);
     bone.quaternion.setFromRotationMatrix(pivot.makeBasis(thumbward,fingers,palmward));
     hand.addScaledVector(fingers,.042*(1-flat));
@@ -5267,12 +5349,11 @@ function makeRider(T,scene,sea,camera,contact,volume) {
       hand.lerp(point(.17*side,.31,.13),rest);
       // A waiting paddler leans only partway down but still takes a
       // complete stroke. The hands must enter the water to pull.
-      const recovery=Math.max(0,-Math.sin(stroke));
       hand.lerp(strokeHand(shoulder,side,stroke),paddle);
       gripRail(hand,side,grip,.02,1+.05*build,boardLength);
       if(stand) hand.lerp(side>0 ? point(.32,.78,.04) : point(-.25,.73,.09+.21*swing),stand);
-      const elbow=joint(shoulder,hand,point(0,.8-.48*recovery*paddle*(1-grip),-.4-.25*sit),.33,point(side,0,0),
-        point(.85*side,.42,-.2).lerp(point(.7*side,-.45,-.5),sit),(1-grip)*(1-stand));
+      const elbow=joint(shoulder,hand,point(0,.8,-.4-.25*sit),.33,point(side,0,0),
+        strokeElbow(side,stroke).lerp(point(.7*side,-.45,-.5),sit),(1-grip)*(1-stand));
       const inner=shoulder.clone().lerp(hand,.5).sub(elbow);
       limb(shoulder,elbow,1,bones.upper,inner);
       limb(elbow,hand,1,bones.fore,inner);
@@ -5280,7 +5361,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
       // just the tapered sleeves, so the joint grows from inside them.
       if (turn) part(elbow,.001,.001,.001);
       // Rest palms on the deck between strokes and turn them onto the rails to dive.
-      palm(hand,elbow,lerp((1-reach)*(1-paddle),1,grip),side);
+      palm(hand,elbow,lerp((1-reach)*(1-paddle),1,grip),side,strokePull(stroke)*paddle*(1-grip));
     }
     grounded=0;
     return sit;
@@ -5705,7 +5786,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
       bone.rotation.y = (side>0 ? -1.1 : -1.45)*step;
       sole(foot,side);
       const shoulder = neck.clone().addScaledVector(shoulders,.163*side).addScaledVector(spine,-.088);
-      const hand = strokeHand(shoulder,side,strokePhase+(side>0 ? Math.PI : 0));
+      const stroke=strokePhase+(side>0 ? Math.PI : 0), hand = strokeHand(shoulder,side,stroke);
       // Draw a hand through the water on the inside of the turn.
       if (glide) hand.lerp(point(.31*side,.04-.13*smooth(side*heading,0,.55),-.06),glide);
       // Arc over the rail before bearing weight on the palms.
@@ -5731,14 +5812,14 @@ function makeRider(T,scene,sea,camera,contact,volume) {
         hand.x+=.65*side*brace*(1-brace);
       }
       const elbow = joint(shoulder,hand,point(0,.7-1.65*stand,-.44),.33,point(side,0,0),
-        point(.85*side,.42,-.2).lerp(point(.35*side,.15,-.9),plant).lerp(point(-.45*forward.x,-.9,-.45*forward.z),reach),
+        strokeElbow(side,stroke).lerp(point(.35*side,.15,-.9),plant).lerp(point(-.45*forward.x,-.9,-.45*forward.z),reach),
         (1-grip)*(1-away)*(1-smooth(flight,0,.25)));
       const inner=shoulder.clone().lerp(hand,.5).sub(elbow);
       limb(shoulder,elbow,1,bones.upper,inner);
       limb(elbow,hand,1,bones.fore,inner);
       part(elbow,.0405,.0405,.0405);
       // Flatten onto the rail for both the pop-up and the dive.
-      palm(hand,elbow,lerp(plant*(1-reach),1,grip),side);
+      palm(hand,elbow,lerp(plant*(1-reach),1,grip),side,strokePull(stroke)*effort*(1-reach));
     }
     falling = false;
     anchor.y=0;
@@ -6722,7 +6803,9 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load)
 }
 
 function oceanScene(T, canvas, opened=()=>{}) {
-  const renderer = new T.WebGLRenderer({canvas, powerPreference:matchMedia('(pointer:coarse)').matches ? 'low-power' : 'high-performance', alpha:false});
+  // WebGL 2 smooths edges in finish(). The old version needs the canvas to do it.
+  const antialias=!window.WebGL2RenderingContext;
+  const renderer = new T.WebGLRenderer({canvas, antialias, powerPreference:matchMedia('(pointer:coarse)').matches ? 'low-power' : 'high-performance', alpha:false});
   // WebGL 1 can create a context while lacking the 32-bit terrain
   // indices, fragment derivatives or two profile lookups per vertex.
   if (!renderer.capabilities.isWebGL2 && (!renderer.extensions.has('OES_element_index_uint') ||
@@ -7093,6 +7176,23 @@ function oceanScene(T, canvas, opened=()=>{}) {
     };
   }
   const groundShadow=shadowPass('ground',530,1024), riderShadow=shadowPass('rider',42,512);
+  // The breaking zone as the sun sees it: the swell, its lip and the bulk of
+  // the white water, at about 70 cm.
+  const swellShadow=shadowPass('swell',96,volume ? 1024 : 640);
+  uniforms.swellCast={value:0};
+  const swellCaster=new T.Mesh(new T.PlaneGeometry(184,92,volume ? 264 : 150,volume ? 132 : 84),new T.ShaderMaterial({
+    uniforms,side:T.DoubleSide,colorWrite:false,polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:3,
+    vertexShader:waves+`
+      void main(){
+        vec4 crest;
+        vec3 p=surfaceAt(vec3(position.x,0.,-position.y-34.),crest);
+        p.y+=.16*min(face,3.)*crest.z;
+        // Sink the rim, or the edge of this patch casts a line of its own.
+        p.y-=3.*smoothstep(.90,1.,max(abs(position.x)/92.,abs(position.y)/46.));
+        gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+      }`,
+    fragmentShader:'void main(){gl_FragColor=vec4(1.);}'}));
+  swellCaster.frustumCulled=false;
   const riderAt=new T.Vector3(), extent=new T.Box3();
   const ashore=beachgoers(T,waterGroup,uniforms);
   function castGround() {
@@ -7117,8 +7217,15 @@ function oceanScene(T, canvas, opened=()=>{}) {
       renderer.setRenderTarget(null);
   }
   function castShadows() {
+    uniforms.swellCast.value=0;
     if (!groundShadow || !uniforms.directSun.value) return;
     castGround();
+    // Under cloud there is no shadow to see, and none on a flat sea.
+    const cast=smoothstep(uniforms.directSun.value,.15,.6)*smoothstep(uniforms.face.value,.35,.9);
+    if (cast>0 && camera.position.lengthSq()<300*300) {
+      swellShadow(swellCaster,0,-34);
+      uniforms.swellCast.value=cast;
+    }
     // A low camera can look past the entire lineup.
     const stance=board.geometry.attributes.stance;
     extent.makeEmpty();
@@ -7366,7 +7473,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
         fresh.push(kept.get(key));
       }
     });
-    if (kept.size && !waterGroup.userData.linked) { waterGroup.userData.linked=true; fresh.push(waterGroup,caster); }
+    if (kept.size && !waterGroup.userData.linked) { waterGroup.userData.linked=true; fresh.push(waterGroup,caster,swellCaster); }
     if (!fresh.length) return;
     linking++;
     linked(fresh,()=>{ linking--; for (const o of kept.values()) o.geometry=undefined; });
@@ -7472,17 +7579,9 @@ function oceanScene(T, canvas, opened=()=>{}) {
       } else if (seaGrid.dense) seaGrid.lighten();
       else if (beat<20) beat=32;
       else if (pixelBudget>least) pixelBudget=ceiling=Math.max(least,pixelBudget*.75);
-      else if (film && !volume) {
+      else if (film && !volume && !film.light) {
         film.dispose();
-        film=null;
-        canvas.toggleAttribute('data-plain',true);
-        // Without samples to cover, cut the foam edges out again.
-        puffs.traverse(o=>{
-          if (!o.material?.alphaToCoverage) return;
-          o.material.alphaToCoverage=false;
-          delete o.material.defines.SMOOTH_EDGE;
-          o.material.needsUpdate=true;
-        });
+        film=finish(T,renderer,true);
       }
     } else if (share<.02) {
       steady++;
