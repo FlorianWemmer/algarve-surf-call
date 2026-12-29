@@ -2868,6 +2868,18 @@ function makeRider(T,scene,sea,camera,contact) {
     part(a.clone().lerp(b,.5),r,length*.5,r,suit,muscle);
   }
   const fingers=new T.Vector3();
+  // Thoracic roll range exceeds board roll by about 22–23 degrees in 15 m
+  // sprint trials (doi:10.1007/s12283-025-00524-5, table 1).
+  function strokeLean(neck,phase,effort) {
+    neck.x+=.05*effort*Math.cos(phase);
+    neck.y-=.018*effort*Math.cos(2*phase);
+    return .20*effort*Math.sin(phase+.4);
+  }
+  function strokeHand(shoulder,side,phase) {
+    const pull=Math.sin(phase), recovery=Math.min(0,pull)**2;
+    // Recover with a bent elbow and keep the hand close to the rail.
+    return shoulder.clone().add(point((.2+.1*recovery)*side,-.21-.32*pull-.12*recovery,.55*Math.cos(phase)));
+  }
   function palm(hand,elbow,flat) {
     fingers.subVectors(hand,elbow).normalize();
     fingers.multiplyScalar(1-flat);
@@ -2920,12 +2932,17 @@ function makeRider(T,scene,sea,camera,contact) {
     const lip=breaking*smooth(origin+.68*sea.closing.value*(1-openWall)+.065*run,0,.75);
     return {height,breaking,lip,bank,dives:height>=1.05 && lip>.22};
   }
+  // At 33 cm up the unscaled hull the half beam is 23.46 cm.
+  // Keep the palm centred at the rail with its heel on the deck.
+  function gripRail(hand,side,grip,deck,beam,length) {
+    if (grip>0) hand.lerp(point(.23*side*beam,deck+.047,.33*length),grip);
+  }
   // Plant the sole on the pad between its .042 and .049 m sections.
   function tailFoot(deck,sole,length) {
     return point(.07,deck+.045+sole,-.72*length);
   }
   function divePose(dt,section,skill,length) {
-    let hit=0;
+    let hit=0, stop=0;
     if (Math.abs(dt)<1.82 && sea.face.value>1 && direction.y>=.3) {
       // Estimate clearance as the nose meets the breaking front. Use
       // the same crest height, jet envelope and dive as the vertex code.
@@ -2943,20 +2960,23 @@ function makeRider(T,scene,sea,camera,contact) {
         // The tucked crown is ~.51 m above the board. A glancing
         // contact catches less than a whole head (roughly .24 m).
         const overlap=.51+jetDepthScale*height*sheet-cover;
-        hit=smooth(overlap,0,.24)*smooth(dt,-lead,.28)*(1-smooth(dt,.36,1.28));
+        stop=smooth(overlap,0,.24)*smooth(dt,-lead,.28);
+        hit=stop*(1-smooth(dt,.36,1.28));
         dt-=lag*(1-smooth(dt,0,1.28));
       }
     }
     // The board tips before the roller reaches the surfer. Submerge the
     // head and rails before the crest passes, then drive the nose up.
     const grip=smooth(dt,-1.82,-1.42)*(1-smooth(dt,.78,1.28));
-    const press=grip*smooth(dt,-1.54,-1.08)*(1-smooth(dt,-.9,-.33));
-    const kick=grip*smooth(dt,-1.28,-.84)*(1-smooth(dt,-.55,.03));
+    // The shove fades on the back of the wave. A failed press stays
+    // arrested for this stroke so the surfer cannot dive a second time.
+    const press=(1-stop)*grip*smooth(dt,-1.54,-1.08)*(1-smooth(dt,-.9,-.33));
+    const kick=(1-stop)*grip*smooth(dt,-1.28,-.84)*(1-smooth(dt,-.55,.03));
     const duck=grip*smooth(dt,-1.22,-.48)*(1-smooth(dt,.06,.97));
-    const pitch=-.61*press+.48*grip*smooth(dt,-.25,.3)*(1-smooth(dt,.48,.99));
+    const pitch=-.61*press+.48*(1-stop)*grip*smooth(dt,-.25,.3)*(1-smooth(dt,.48,.99));
     // The roller arrests the dive, lifts the nose and pushes the
     // paddler back. Keep hands on the rails through the rebound.
-    dive.set(duck*(1-hit),pitch+.42*hit);
+    dive.set(duck*(1-stop),pitch+.42*hit);
     anchor.z+=.55*hit;
     angles.y+=.48*hit;
     return {grip,press,kick,duck:dive.x};
@@ -3056,11 +3076,15 @@ function makeRider(T,scene,sea,camera,contact) {
     // displaces ~31 L prone and ~34 L seated, up from ~2 L unloaded.
     anchor.y=-(.05+.012*sit)*(1-duck);
     part(point(0,.02,0),1+.05*build,1,boardLength,boards[i%boards.length],board);
+    const strokePhase=clock*(4.3+.21*Math.sin(seed))+seed-Math.PI/2;
+    const paddle=smooth(prone,0,.56);
+    const roll=strokeLean(collar,strokePhase,prone*(1-grip));
     const spine=collar.clone().sub(hip).normalize();
     const across=point(Math.cos(twist),0,-Math.sin(twist));
     across.addScaledVector(spine,-across.dot(spine)).normalize();
     const head=collar.clone().add(point(.046*Math.sin(scan),.13-.04*duck,.046*Math.cos(scan)+.03*prone));
     torso(hip,collar,head,spine,across,width,suit);
+    across.applyAxisAngle(spine,roll);
     bone.rotation.set(.07+.55*press,scan,0,'YXZ');
     part(head,1,1,1,skin,heads);
     for (const side of (turn && base.x>=0 ? [1,-1] : [-1,1])) {
@@ -3083,16 +3107,16 @@ function makeRider(T,scene,sea,camera,contact) {
       bone.rotation.x=1.1*(1-prone)+.23*pedal;
       part(ankle,.044,.037,.115,skin);
       const shoulder=collar.clone().addScaledVector(across,.16*width*side).addScaledVector(spine,-.08);
-      const stroke=clock*(4.3+.21*Math.sin(seed))+seed+side*Math.PI/2;
+      const stroke=strokePhase+(side>0 ? Math.PI : 0);
       const reach=sit*smooth(side*sweep,.12,.96);
       const arc=Math.sin(Math.PI*reach);
       const hand=point((.19+.22*reach)*side,.077+.084*arc-.107*reach,
                        .29+.12*arc+.185*reach-.012*side*scan);
       // A waiting paddler leans only partway down but still takes a
       // complete stroke. The hands must enter the water to pull.
-      const pull=Math.sin(stroke), recovery=Math.max(0,-pull), paddle=smooth(prone,0,.56);
-      hand.lerp(shoulder.clone().add(point((.2+.18*recovery)*side,-.21-.32*pull,.55*Math.cos(stroke))),paddle);
-      hand.lerp(point(.23*side,.056,.33),grip);
+      const recovery=Math.max(0,-Math.sin(stroke));
+      hand.lerp(strokeHand(shoulder,side,stroke),paddle);
+      gripRail(hand,side,grip,.02,1+.05*build,boardLength);
       const elbow=joint(shoulder,hand,point(0,.8-.48*recovery*paddle*(1-grip),-.4-.25*sit),.33,point(side,0,0));
       limb(shoulder,elbow,.059);
       limb(elbow,hand,.047);
@@ -3392,6 +3416,10 @@ function makeRider(T,scene,sea,camera,contact) {
                       -.22+.16*stand+.07*load-.07*squat+.11*press);
     const neck = point(-.17*load,.365-.055*commit*(1-smooth(t,-.2,.15))+.315*push+.53*stand+.31*press-.11*tuck-.09*load-.39*squat,
                        .345-.17*stand+.17*squat+.09*press);
+    // Match the paddling side even when the middle rider changes shoulders.
+    const strokePhase=stroke-.4*Math.PI+((lane===-3 || !lane) && rightHand ? Math.PI : 0);
+    const effort=(1-plant)*(1-grip)*(flight ? recovery : 1);
+    const roll=strokeLean(neck,strokePhase,effort);
     // Rotate the trunk into a crouch while preserving its standing length.
     const spine=neck.clone().sub(hip), length=lerp(spine.length(),.55,smooth(push,0,.4));
     spine.normalize();
@@ -3404,6 +3432,7 @@ function makeRider(T,scene,sea,camera,contact) {
     const gaze = point(Math.sin(scan)-.65*load,0,Math.cos(scan)).normalize();
     const head = neck.clone().addScaledVector(gaze,.056).add(point(0,.13,-.03*stand));
     torso(hip,neck,head,spine,across,visitor ? 1+.072*Math.sin(2.4*visitor.i) : 1,jersey);
+    const shoulders=across.clone().applyAxisAngle(spine,roll);
     bone.rotation.set(.07+.55*press+.13*squat,Math.atan2(gaze.x,gaze.z),0,'YXZ');
     part(head,1,1,1,skin,heads);
     for (const side of [-1,1]) {
@@ -3412,7 +3441,7 @@ function makeRider(T,scene,sea,camera,contact) {
       // Borgonovo-Santos et al. (2021), doi:10.3390/s21051783.
       const step = (side<0 ? smooth(t,.34,.79) : smooth(t,.42,.94))*drop;
       const sweep=Math.sin(Math.PI*step);
-      const foot = point(.094*side,.147,-1.07).lerp(point(.022*side,.105,.317*side-.081),step);
+      const foot = point(.094*side,.147+.035*side*effort*Math.sin(strokePhase),-1.07).lerp(point(.022*side,.105,.317*side-.081),step);
       foot.x+=side*.11*sweep;
       foot.y+=(side<0 ? .075 : .11)*sweep;
       if (side===1) foot.lerp(tailFoot(shift.y,.041,boardScale),grip);
@@ -3428,18 +3457,14 @@ function makeRider(T,scene,sea,camera,contact) {
       part(knee,.066,.067,.066);
       bone.rotation.y = (side>0 ? -1.1 : -1.45)*step;
       part(foot,.05,.041,.124,skin);
-      // Keep the middle paddler’s stroke continuous when switching shoulders.
-      const arm=(lane===-3 || !lane) && rightHand ? -side : side;
-      const u = ((stroke/tau+(arm>0?.5:0))%1+1)%1;
-      const theta = tau*(u-.2);
-      const shoulder = neck.clone().addScaledVector(across,.17*side).addScaledVector(spine,-.069);
-      const hand = shoulder.clone().add(point(.2*side,-.21-.32*Math.sin(theta),.55*Math.cos(theta)));
+      const shoulder = neck.clone().addScaledVector(shoulders,.17*side).addScaledVector(spine,-.069);
+      const hand = strokeHand(shoulder,side,strokePhase+(side>0 ? Math.PI : 0));
       // Arc over the rail before bearing weight on the palms.
       hand.lerp(point(.207*side,.082,.25),plant);
       const clear=plant*(1-plant);
       hand.x+=.42*side*clear;
       hand.y+=.26*clear;
-      hand.lerp(point(.23*side,.056,.33),grip);
+      gripRail(hand,side,grip,shift.y,beam,boardScale);
       // Clear the lead elbow while the front knee swings in and out.
       const reach=side>0 ? smooth(t,.64,1.05)*drop*(2-drop) : smooth(t,.66,1.2)*drop;
       hand.lerp(shoulder.clone().add(point(.32*side-.14*load,-.22+.08*side-(side>0 ? .47 : .05)*squat,.39*side)),reach);
@@ -3447,8 +3472,8 @@ function makeRider(T,scene,sea,camera,contact) {
       limb(shoulder,elbow,.057);
       limb(elbow,hand,.044);
       part(elbow,.046,.045,.046);
-      // Palm down on the rail while pushing up.
-      palm(hand,elbow,plant*(1-reach));
+      // Flatten onto the rail for both the pop-up and the dive.
+      palm(hand,elbow,lerp(plant*(1-reach),1,grip));
     }
     falling = false;
     anchor.y=0;
