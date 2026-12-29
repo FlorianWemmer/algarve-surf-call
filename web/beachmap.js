@@ -12,6 +12,7 @@
    m.destroy()
    host fires "bm-select" with {key} when somebody taps an item, "bm-legend" when the list has changed.
 
+   tall, if given: the least height in px, so that the map can be as tall as the words beside it.
    score, if given: this level's score at the hour; at 0 no peak is yours. good: false when the beach does not suit today: then neither.
    stop: F.at().stop of web/facts.js, who has to stay out. The map uses its words and never has a limit of its own.
    spot: an entry of D.spots or its id. day: an entry of D.days or its number. hour: number in D.hours.
@@ -618,7 +619,7 @@ function beachMap(host, opts) {
     for (const x of S.level === "beginner" ? m.stand ? [m.stand[0]] : [] : u) { const pad = arms * (r - l) / w; l = Math.min(l, x - pad); r = Math.max(r, x + pad); }
     const wide = r - l;
     const ratio = S.ratio || clamp(tall / wide * 1.12, w < 520 ? .82 : .58, w < 520 ? 1.08 : .7);
-    const h = Math.round(w * ratio), d = Math.min(3, (doc.defaultView || window).devicePixelRatio || 1);
+    const h = Math.max(Math.round(w * ratio), S.tall || 0), d = Math.min(3, (doc.defaultView || window).devicePixelRatio || 1);
     k = Math.min((w - 16) / wide, (h - 16) / tall);
     cu = (l + r) / 2;
     const spare = h / k - tall;                                    // room left over: down to the car park when that is near, otherwise shared

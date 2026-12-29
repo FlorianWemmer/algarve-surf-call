@@ -420,14 +420,17 @@ function drawBeach() {
   const v = r.ok ? F.verdict(d, s.id, p, r, r.score) : null, gone = over(d, r.until), own = s.cams.some(c => !c.nearby), better = !r.ok && good()[0];
   chart?.destroy(); chart = null; clearInterval(camTimer);
   // One axis for everything below the picture: four columns on a computer, one on a phone (research/page_design.md).
+  // A beach with few places to point out leaves room beside its map: then the notes stand there.
+  const mapTitle = `<h2>${!r.ok ? 'Beach map' : p.level === 'beginner' ? 'Where to stand' : 'Where to paddle out'}</h2>`, beside = wideScreen.matches && (p.level === 'beginner' || (D.maps?.[s.id]?.peaks.length ?? 0) < 3);
+  const checks = (tag, look) => `<${tag} class="${look}" id="checksPanel"><h2>Before you surf</h2><ul class="checks" id="checks"></ul></${tag}>`;
   const part = {
     // The hour stays at the top of a phone's screen, with one step back and forward, above everything it changes.
     bar: `<div id="hourbar"><h2 id="factsTitle"></h2><p id="factsNow" aria-live="polite"></p><button id="explain" aria-controls="facts" aria-expanded="${!!S.explain}">${S.explain ? 'Hide notes' : 'Explain'}</button><button data-step="-1" aria-label="One hour earlier">${icon('chevron-left', 22)}</button><button data-step="1" aria-label="One hour later">${icon('chevron-right', 22)}</button></div>`,
     facts: `<section class="panel" id="factsPanel" aria-labelledby="factsTitle"><div class="facts" id="facts"></div></section>`,
     hours: `<section class="panel" id="hoursPanel"><h2>Hour by hour</h2><div id="hours"></div>${v ? `<p class="limits">${say([v.limits, alsoGood(s.id, r) && alsoGood(s.id, r) + '.'].filter(Boolean).join(' '))}</p>` : ''}</section>`,
     cam: s.cams.length ? '<section class="panel" id="camPanel" aria-label="Webcam"></section>' : '',
-    map: `<section class="panel" id="mapPanel"><h2>${!r.ok ? 'Beach map' : p.level === 'beginner' ? 'Where to stand' : 'Where to paddle out'}</h2><div id="beachmap"></div><ul class="keys" id="keys"></ul></section>`,
-    checks: '<section class="panel" id="checksPanel"><h2>Before you surf</h2><ul class="checks" id="checks"></ul></section>', more: '<section class="panel" id="more" aria-label="More about this beach"></section>'};
+    map: `<section class="panel" id="mapPanel">${wideScreen.matches ? `<div id="beachmap"></div><div class="side">${mapTitle}<ul class="keys" id="keys"></ul>${beside ? checks('div', '') : ''}</div>` : `${mapTitle}<div id="beachmap"></div><ul class="keys" id="keys"></ul>`}</section>`,
+    checks: beside ? '' : checks('section', 'panel'), more: '<section class="panel" id="more" aria-label="More about this beach"></section>'};
   const why = v ? v.caution : r.from == null || /^(Flat|(Too|A bit) (big|small|flat))/.test(whyNot(r)) ? '' : F.verdict(d, s.id, p, r, r.score).why.replace(/^.*?[:.]( |$)/, '').replace(/^./, c => c.toUpperCase());
   $('answer').innerHTML = `<h1 style="--len:${s.name.length}">${esc(s.name)}</h1>
     <div class="call">${r.ok ? bigScore(r.score, d.conf === 'low', v?.word === 'Look first') : ''}${r.ok && !gone ? whenLine(r.from, r.until) : `<p class="when"><span>${esc(whyNot(r))}</span></p>`}</div>
@@ -478,7 +481,7 @@ function drawHour() {
   const things = F.before(d, h, s.id, person, win).filter(x => !/^(Way |Where to stand)/.test(x.title) && !(f.stop?.tone === 'danger' && x.title === f.stop.title && (r?.ok || /^Too big/.test(x.title) && f.size?.tone === 'danger')));
   const thing = x => `<div class="${x.tone || ''}"><h3>${icon(x.tone === 'danger' ? 'warning' : x.icon, 20)}${x.href && x.icon !== 'parking' ? link(x, esc(x.title)) : esc(x.title)}${x.icon === 'parking' ? link(x, 'Map') : ''}</h3>${x.text ? `<p>${units(say(x.text))}</p>` : ''}</div>`;
   const bring = things.filter(x => /^(wetsuit|parking)$/.test(x.icon)), know = things.filter(x => !bring.includes(x));
-  $('checks').innerHTML = know.map(x => `<li>${thing(x)}</li>`).join('') + (bring.length ? `<li class="two">${bring.map(thing).join('')}</li>` : '');
+  $('checks').innerHTML = know.map(x => `<li>${thing(x)}</li>`).join('') + (know.length > 2 ? `<li class="two">${bring.map(thing).join('')}</li>` : bring.map(x => `<li>${thing(x)}</li>`).join(''));
   // Map and 3D are the slow part. On a new page the words come first, and while a finger moves across the hours they wait until it rests.
   const rest = () => { if (S.view === 'beach') { drawMap(); drawTable(); drawScene(); } };
   clearTimeout(resting);
@@ -545,9 +548,14 @@ function drawHours() {
     <p class="tides">${tideMarks(d, light)}</p></div>`;
 }
 function drawMap() {
-  const s = spots[S.spot], opts = {D, survey, map: D.maps?.[s.id], spot: s, day: dayAt(s.id, S.hour), hour: S.hour, level: profile.level, score: fit(s.id, S.hour), stop: F.at(day(), S.hour, s.id, profile).stop, good: !!beachRow()?.ok};
+  const s = spots[S.spot], opts = {D, survey, map: D.maps?.[s.id], spot: s, day: dayAt(s.id, S.hour), hour: S.hour, level: profile.level, score: fit(s.id, S.hour), stop: F.at(day(), S.hour, s.id, profile).stop, good: !!beachRow()?.ok, tall: chart?.tall?.key === S.day + s.id && wideScreen.matches ? Math.round(chart.tall.h) : 0};
   if (chart) chart.update(opts); else chart = beachMap($('beachmap'), opts);
   drawKeys();
+  // As tall as the words beside it. It only grows while the hours change, so nothing jumps.
+  const words = $('mapPanel').querySelector('.side'), key = S.day + s.id;
+  if (!words) return void delete chart.tall;
+  chart.tall = {key, h: Math.max(chart.tall?.key === key ? chart.tall.h : 0, [...words.children].at(-1).getBoundingClientRect().bottom - words.getBoundingClientRect().top + 24)};
+  if (chart.tall.h > $('beachmap').offsetHeight) { chart.update({tall: Math.round(chart.tall.h)}); drawKeys(); }
 }
 function drawKeys() {
   if (!chart) return;

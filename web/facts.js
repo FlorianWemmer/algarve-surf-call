@@ -327,13 +327,15 @@ function surfFacts(D) {
   const LEAD = {
     size(q, day, id, n, all) {
       const face = day.h[id][n][0], end = REACH[q.level], w = sizeWord(q, id, face), no = all.stop && /^Too big/.test(all.stop.title);
-      return {value: m1(face), unit: "m", sub: face < .25 ? "Flat" : no ? "Too big for you here" : w.side === "right" && q.level !== "beginner" ? cap(size(face)) : cap(w.text), at: Math.min(1, face / end), good: stretch(10 * end, x => x > 0 && sizeWord(q, id, x * end).side === "right")};
+      return {value: m1(face), unit: "m", sub: face < .25 ? "Flat" : no ? "Too big for you here" : w.side === "right" && q.level !== "beginner" ? cap(size(face)) : cap(w.text), at: Math.min(1, face / end), good: stretch(20 * end, x => x > 0 && sizeWord(q, id, x * end).side === "right" || Math.abs(x * end - face) < .025 && w.side === "right")};
     },
     wind(q, day, id, n) {
       const r = day.h[id][n], s = surface(day, id, n), end = 40, now = Math.min(end, force(r)), line = {n: ONSHORE, c: ACROSS, x: OFFSHORE}[r[4]], gusts = gusty(r), kind = WIND[r[4]][1];
       let calm = stretch(end, x => lerp(x * end, line) > .7)[1] * end;      // up to here the water stays smooth, a little further where cliffs give shelter
       calm = s > .7 ? Math.max(calm, now + 2) : Math.min(calm, now - 2);
-      const out = q.level === "beginner" && carries(r), words = r[1] < 6 ? (gusts ? "Gusts" : "Hardly any wind") : gusts ? cap(kind) : `${cap(windWord(r[1]))} ${kind}`;
+      const out = q.level === "beginner" && carries(r);
+      if (out) calm = Math.min(calm, now - 2);      // smooth, but it carries a beginner away
+      const words = r[1] < 6 ? (gusts ? "Gusts" : "Hardly any wind") : gusts ? cap(kind) : `${cap(windWord(r[1]))} ${kind}`;
       return {value: String(r[1]), unit: "km/h", sub: out ? "Blows out to sea" : words + (gusts ? `, gusts of ${r[2]}` : s > .7 ? "" : `, ${texture(s)} waves`), at: now / end, good: calm > 0 ? [0, Math.min(1, calm / end)] : null, turn: (r[3] + 180 - spots[id].facing + 720) % 360};      // turn: where it blows to, with the sea at the top as on the map
     },
     tide(q, day, id, n) {
@@ -342,7 +344,7 @@ function surfFacts(D) {
     },
     current(q, day, id, n) {
       const c = flow(day, id, n);
-      return {value: cap(FORCE[c.force]), sub: !c.force ? "Not much now" : c.force === 3 && c.out ? `Out to sea ${c.out}` : c.side ? `To the ${c.side}` : c.out ? `Out to sea ${c.out}` : "In no fixed place", at: [.1, .37, .63, .9][c.force], good: [0, .5]};
+      return {value: cap(FORCE[c.force]), sub: !c.force ? "Not much now" : c.force === 3 && c.out ? `Out to sea ${c.out}` : c.side ? `To the ${c.side}` : c.out ? `Out to sea ${c.out}` : "Can pull you out to sea", at: [.1, .37, .63, .9][c.force], good: [0, .5]};
     },
     paddle: q => q.level === "beginner" ? {value: "Waist deep", sub: "Ride the white water in", at: null, good: null} : null,
   };

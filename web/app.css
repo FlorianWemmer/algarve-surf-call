@@ -334,6 +334,7 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .lead .v{display:flex;align-items:baseline;height:40px;margin-top:var(--s1);font-size:28px;line-height:40px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
 .lead .v .u{margin-left:6px;font-size:16px;font-weight:400;letter-spacing:0;color:var(--soft)}
 .lead .v .ic{align-self:center;margin-left:var(--s2)}
+@media (max-width:699px){.lead.danger .v{font-size:clamp(24px,7vw,28px)}.lead.danger .v .ic{display:none}}      /* the word and its colour say it */
 .lead .turn{align-self:center;margin-left:var(--s2);display:grid;color:var(--soft)}.lead .turn .ic{margin:0}
 .rail{position:relative;height:4px;margin:12px 0 var(--s2);border-radius:2px;background:var(--low)}
 .rail:empty{background:none}
@@ -380,7 +381,7 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .checks{display:grid;gap:20px}
 .checks p{margin-top:var(--s1);line-height:24px;color:var(--soft)}
 .checks .danger h3,.checks .danger .ic{color:var(--warn)}
-.checks h3 a{font-weight:600}.checks h3 .ic+a:last-child:not(:nth-child(2)),.two h3 a{margin-left:auto;text-decoration:none}
+.checks h3 a{font-weight:600;text-decoration:none}.checks h3 a:hover{text-decoration:underline;text-underline-offset:4px}.checks a[aria-label]{margin-left:auto}
 .two{display:grid;gap:20px}
 
 /* Doors: name, what is behind, arrow. One is open at a time. */
@@ -529,15 +530,17 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #hoursPanel{padding-bottom:var(--s4)}
  #camPanel .view{aspect-ratio:auto;min-height:360px}
  /* The map to the edge of its half, what it shows in two columns beside it. */
- #mapPanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:0 var(--gap);padding:0;overflow:hidden}
- #mapPanel>h2{grid-area:1/2;margin:var(--s4) var(--in) 0}#beachmap{grid-area:1/1/3/2;margin:0;align-self:start}
- #mapPanel>.keys{grid-area:2/2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2) var(--cg);align-content:start;margin:var(--s3) var(--in) var(--s4)}
+ #mapPanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);padding:0;overflow:hidden}
+ #beachmap{margin:0;align-self:start}.side{padding:var(--s4) var(--in) var(--s3)}.side h2{font-size:var(--h);line-height:32px}.side>#checksPanel>h2{margin-bottom:12px}
+ .side>.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1) var(--cg);align-content:start;margin:12px 0 0}
+ .side>#checksPanel{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)}.side .checks{grid-template-columns:repeat(2,minmax(0,1fr))}
  /* The mark beside the name, the text from the edge of the column. */
- .keys button{display:block;min-height:0;padding:var(--s2)}.keys button>span{display:block}.keys button>.bm-mark{float:left;margin:-4px var(--s2) -4px -4px}.keys b{display:inline}.keys em{float:right}.keys small{display:block;clear:both;padding-top:var(--s1)}
+ .keys button{display:block;min-height:0;padding:var(--s2)}.keys button>span{display:block}.keys button>.bm-mark{float:left;margin:-3px var(--s2) -3px -1px}.keys b{display:inline}.keys em{float:right}.keys small{display:block;clear:both;padding-top:var(--s1)}
  #more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--cg)}
  [data-door]{min-height:88px;border:0!important}.behind{order:1;grid-column:1/-1;border-top:1px solid var(--line);padding-block:var(--s4) var(--s5)}
  .kv{margin-bottom:var(--s4)}.kv div{display:block}.kv dt{font-size:var(--xs);line-height:20px}.kv dd{text-align:start;margin-top:var(--s1)}
  .wide{margin:0}.wide table{min-width:calc(160px + 56px*var(--n))}.wide th:first-child{width:160px;padding-left:0!important}
+ @media(max-width:1279px){.keys em{float:none;display:block;margin:var(--s1) 0 0}}
  /* Four levels side by side, the same line of all of them at the same height. */
  .opts.level{grid-template-columns:repeat(4,1fr)}
  .opts.level label{--ct:16px;grid-row:span 4;grid-template:subgrid/1fr;row-gap:0}
