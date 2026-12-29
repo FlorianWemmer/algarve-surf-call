@@ -800,7 +800,12 @@ void main(){
   float variance=slopeVariance*unresolved;
   float facing=max(.001,v.y+.3*max(0.,dot(n,v)-v.y));
   float masking=2.*facing/(facing+sqrt(facing*facing+variance*(1.-facing*facing)));
-  float fresnel = .021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.);
+  // Mean Fresnel over visible facets for the sky and reflected coast
+  // (Bruneton et al. 2010, eq. 26). Smith masking belongs on direct
+  // glints only; applying it again would black out the grazing sky.
+  float sigma=sqrt(.5*variance);
+  float fresnel=.021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.*exp(-2.69*sigma))
+    /(1.+22.7*sigma*sqrt(sigma));
   float glow = smoothstep(-.14,.62,world.y/max(.1,face))*smoothstep(.05,.5,face);
   glow = mix(.24,glow,resolved*(1.-.46*offshore));
   vec3 body = mix(vec3(.015,.14,.19),vec3(.085,.45,.45),.2+.54*glow+.20*crest.z);
@@ -903,7 +908,7 @@ void main(){
   // Grazing sunlight contributes little diffuse irradiance on water.
   // Keep specular glints occluded independently of this contrast.
   float diffuseShade=shade*clamp(sunDir.y/.20,0.,1.);
-  vec3 c = mix(body*(1.-.51*diffuseShade),bounce,fresnel*masking);
+  vec3 c = mix(body*(1.-.51*diffuseShade),bounce,fresnel);
   c=mix(c,vec3(.043,.26,.27),.53*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #ifdef JET
   c=mix(c,vec3(.025,.20,.24),underside*.62);
