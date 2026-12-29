@@ -3508,7 +3508,12 @@ function oceanScene(T, canvas) {
   renderer.outputColorSpace=T.LinearSRGBColorSpace;
   const scene = new T.Scene(), waterGroup = new T.Group(), camera = new T.PerspectiveCamera(38, 1, .2, 500000);
   const texels = new Uint8Array(256*256*4);
-  for (let i=0; i<texels.length; i++) texels[i] = Math.random()*256;
+  // Keep the same cloud and foam field as the satellite replay in research/lab/foam.py.
+  let seed=14;
+  for (let i=0; i<texels.length; i++) {
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    texels[i]=seed>>>24;
+  }
   const grain = new T.DataTexture(texels,256,256);
   grain.generateMipmaps = true;
   grain.wrapS = grain.wrapT = T.RepeatWrapping;

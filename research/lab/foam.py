@@ -112,8 +112,6 @@ def instrument():
     html = next(call.args[0] for call in output.call_args_list if "function oceanScene" in call.args[0])
     # Fixed grain, black unfoamed film, white lace on both sides of the waterline.
     changes = [
-        ("for (let i=0; i<texels.length; i++) texels[i] = Math.random()*256;",
-         "let seed=14; for(let i=0;i<texels.length;i++) texels[i]=(seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>24;"),
         ("vec3 wash=mix(base,sheen+.1*detail.b", "vec3 wash=mix(base,vec3(0.)"),
         ("vec3(.88,.94,.92),min(1.,lace", "vec3(1.),min(1.,lace"),
         ("c=swashFilm(c,p,v.y,", "cover=swashFilm(vec3(cover),p,v.y,"),
