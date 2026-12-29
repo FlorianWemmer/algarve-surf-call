@@ -1,40 +1,40 @@
 {
- "made": "2026-12-29T11:43",
- "data": "2026-12-29T11:43",
+ "made": "2026-12-29T12:49",
+ "data": "2026-12-29T12:49",
  "kind": "forecast",
  "conf": "high",
  "swell": [
   [
+   2.2,
+   12.9,
+   320
+  ],
+  [
+   2.1,
+   12.8,
+   320
+  ],
+  [
    2.1,
    12.9,
-   321
-  ],
-  [
-   2.1,
-   12.8,
-   321
-  ],
-  [
-   2.1,
-   12.8,
-   322
+   320
   ]
  ],
  "wind": [
   [
    8,
    14,
-   69
+   74
+  ],
+  [
+   9,
+   19,
+   89
   ],
   [
    9,
    18,
-   89
-  ],
-  [
-   10,
-   19,
-   89
+   87
   ]
  ],
  "tides": [
@@ -66,25 +66,25 @@
     "mareta",
     12,
     17,
-    5.6,
+    5.9,
     0.45,
     "Ankle to knee, clean, light E cross-wind. Low tide, rising. Too full after 17:00."
-   ],
-   [
-    "meia-praia",
-    11,
-    16,
-    5.2,
-    0.74,
-    "Knee to waist, mostly clean, light E onshore. Low tide around 12:00."
    ],
    [
     "luz-beach",
     15,
     18,
     4.8,
-    0.81,
-    "Waist to chest, mostly clean, light E cross-wind. Mid tide, rising."
+    0.82,
+    "Waist to chest, clean, light E cross-wind. Mid tide, rising."
+   ],
+   [
+    "meia-praia",
+    12,
+    16,
+    4.7,
+    0.74,
+    "Knee to waist, mostly clean, light E onshore. Low tide, rising."
    ]
   ],
   "advanced": [
@@ -92,24 +92,24 @@
     "arrifana",
     15,
     17,
-    7.5,
-    1.81,
+    7.4,
+    1.85,
     "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Close-outs likelier before 15:00."
    ],
    [
     "cabanas-velhas",
-    11,
+    12,
     16,
     5.8,
     1.23,
-    "Chest high, clean, sheltered from the E wind. Solid, lip may throw. Low tide around 12:00."
+    "Chest high, clean, sheltered from the E wind. Solid, lip may throw. Low tide, rising."
    ],
    [
     "beliche",
     15,
     18,
-    4.8,
-    1.18,
+    4.9,
+    1.2,
     "Chest high, clean, light E offshore. Solid, lip mostly soft, short shoulders. Mid tide, rising."
    ]
   ],
@@ -119,7 +119,7 @@
     12,
     17,
     7.8,
-    2.5,
+    2.53,
     "Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide, rising. Too full after 17:00."
    ],
    [
@@ -127,16 +127,16 @@
     15,
     17,
     8.1,
-    2.73,
+    2.76,
     "Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising. Too full after 17:00."
    ],
    [
     "carrapateira-left",
-    11,
-    16,
+    12,
+    17,
     8.1,
-    3.06,
-    "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Low tide around 12:00."
+    3.03,
+    "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Low tide, rising. Too full after 17:00."
    ]
   ]
  },
