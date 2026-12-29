@@ -185,7 +185,8 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 .wave input,.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 :is(.wave,.opts label):has(:focus-visible){outline:3px solid var(--sea);outline-offset:2px}
 .waves{display:grid;gap:var(--s2)}
-.ask .wave{height:max(96px,(100svh - 336px)/4)}
+.ask .wave{height:max(112px,(100svh - 336px)/4)}
+@media(max-width:1023px){.ask .wave::before{background:linear-gradient(90deg,#04161da6,#04161d00 58%),linear-gradient(#04161d00 12%,#04161ddb 64%)}.ask .wave img{object-position:100% 30%}}
 /* The first time: nothing but the sea, from edge to edge. With the first tap it makes room for the answer. */
 #who.first{position:relative;max-width:none;padding:0;gap:0;--side:max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)))}
 body:has(#who.first:not([hidden])) #top{position:absolute;inset:0 0 auto;color-scheme:dark}body:has(#who.first:not([hidden])) :is(.brand,.brand .ic){color:#fff}
