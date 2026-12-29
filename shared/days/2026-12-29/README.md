@@ -1,6 +1,6 @@
 # Tuesday 29 December 2026
 
-Call forecast, last updated 2026-12-29 08:14. Confidence high.
+Call forecast, last updated 2026-12-29 08:15. Confidence high.
 
 ## Conditions
 
@@ -14,8 +14,8 @@ Tide: high 06:05 (3.2 m), low 12:25 (0.9 m), high 18:40 (2.9 m). Light 07:48–1
 ## Our call
 
 - **Beginner:** Mareta 09–11h, 6.8/10, 0.4 m. Ankle to knee, clean, sheltered from the E wind. Mid tide, dropping. Too low after 11:00. Or Meia Praia 09–12h (6.2), Luz 08–11h (5.7).
-- **Advanced:** Arrifana 09–11h, 7.7/10, 1.7 m. Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too low after 11:00. Or Cabanas Velhas 09–14h (5.2), Beliche 08–11h (4.5).
-- **Expert:** Tonel 09–14h, 8.2/10, 2.4 m. Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00. Too full before 09:00. Or Amado 08–10h (8.2), Carrapateira left 09–14h (8.2).
+- **Advanced:** Arrifana 09–11h, 7.7/10, 1.7 m. Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too low after 11:00. Or Cabanas Velhas 09–14h (5.1), Beliche 08–11h (4.5).
+- **Expert:** Tonel 09–14h, 8.2/10, 2.4 m. Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Low tide around 12:00. Too full before 09:00. Or Carrapateira left 09–14h (8.2), Bordeira 08–11h (7.9).
 
 ## What we saw
 
@@ -29,3 +29,5 @@ Nothing logged yet.
 - **Mareta** 07:48–07:48: 0.4 m seen, 0.3 m forecast (estimated). Against the sun, plus or minus 0.2 m. Model says 0.3.
 - **Luz** 07:50–07:50: 0.6 m seen, 0.7 m forecast (estimated). Measured against people standing at the water, plus or minus 0.2 m. Model says 0.7.
 - **Meia Praia** 07:50–07:50: 0.7 m seen, 0.6 m forecast (estimated); open faces. Narrow view beside the harbour wall, size from the camera height, plus or minus 0.3 m. Model says 0.6.
+- **Arrifana** 08:04–08:09: 1.8 m seen, 1.7 m forecast (estimated); open faces; lip soft, 16 surfers. Four minutes of running video. Waves 13.5 s apart (model 12.9). Size against riders and sitting surfers, plus or minus 0.3 m, the reader knew the forecast. Three rides seen, one at least six seconds long. One stretch of five bigger waves in a row at 08:08.
+- **Amado** 08:11–08:13: 2.3 m seen, 2.5 m forecast (estimated); some close-outs; lip soft, 1 surfers. Two minutes of running video from a camera that turns, so no wave interval. Size from camera height 20 m and the horizon, plus or minus 0.5 m, the reader knew the forecast. One paddler seen.
