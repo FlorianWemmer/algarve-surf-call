@@ -769,7 +769,7 @@ void main() {
 // Reconstruct a short ballistic arc from the most recent crest at each
 // sample. No readback or particle history, so paused flights stay coherent.
 function crestSpray(T,uniforms) {
-  const count = 2048, drops=1024, boils=768, seeds = new Float32Array(3*(count+drops+boils));
+  const count = 2048, drops=2048, boils=1536, seeds = new Float32Array(3*(count+drops+boils));
   // Independent launch offsets prevent neighbouring seeds in one slice
   // of the moving crest from lining up in regular columns.
   let state=0;
@@ -825,7 +825,7 @@ function crestSpray(T,uniforms) {
           float phase=phaseAt(x,bankAt(x),clock);
           float m=6.2831853*floor(phase/6.2831853+.5);
           float elapsed=(phaseAt(x,crestBank(x,m),clock)-m)/omega;
-          if(elapsed<=0. || elapsed>4.*sqrt(face/9.81) || pitching<=0. || face<=1. || incidence.y<.3) return;
+          if(elapsed<=0. || elapsed>5.*sqrt(face/9.81) || pitching<=0. || face<=1. || incidence.y<.3) return;
           float contact=.5*${jetTimeScale}*sqrt(face/9.81);
           vec4 j=jetAnchor(x,m,clock-elapsed+contact,C);
           if(j.y<=0.) return;
@@ -850,7 +850,10 @@ function crestSpray(T,uniforms) {
           // with less forward drift, keeping ordinary splash below it.
           float fine=smoothstep(.45,1.,u);
           float launch=(.32+.68*u+.43*fine)*sqrt(19.62*depth);
-          float fade=1.-smoothstep(.92,2.,age*sqrt(9.81/max(.01,depth))/(1.+.43*fine));
+          // Keep the fast droplets visible as they clear the crest.
+          // Fade on descent, before the ballistic return to launch height.
+          float flight=age*9.81/max(.01,launch);
+          float fade=1.-smoothstep(.92,1.95,flight);
           splash.y+=age*(launch-4.905*age)+.08*depth*touch;
           float slope=halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
           vec2 motion=omega/k*normalize(vec2(slope*incidence.y-incidence.x,incidence.y));
@@ -858,7 +861,7 @@ function crestSpray(T,uniforms) {
           splash.xz+=age*drift;
           vec4 eye=viewMatrix*vec4(splash,1.);
           float size=.5*pixelHeight*projectionMatrix[1][1]*depth*(.21+.12*touch-.06*fine)/max(.15,-eye.z);
-          opacity=.21*j.w*smoothstep(1.,2.5,-eye.z)*touch*fade*min(1.,size);
+          opacity=.30*j.w*smoothstep(1.,2.5,-eye.z)*touch*fade*min(1.,size);
           patchUV=vec2(u,x)*.15;
           vec3 speed=vec3(drift.x,launch-9.81*age,drift.y);
           trail=touch*filament(speed,eye.xyz,size);
