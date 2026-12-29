@@ -14,7 +14,8 @@ for f in ('Sul','Algarve'):
         i,j=int(round((la-LAT0)/STEP-.5)),int(round((lo-LON0)/STEP-.5))
         c=int(p[6] or 1)
         if n[i,j]>=c: continue
-        top[i,j]=-float(p[2]); low[i,j]=-float(p[3]); mean[i,j]=-float(p[4]); n[i,j]=c
+        # The file stores depths. Negating them reverses the order of the extrema.
+        top[i,j]=-float(p[3]); low[i,j]=-float(p[2]); mean[i,j]=-float(p[4]); n[i,j]=c
 np.savez_compressed(R/'work/lidar.npz',top=top,mean=mean,low=low,n=n,lon0=LON0,lat0=LAT0,step=STEP)
 print(top.shape,(n>0).sum(),np.nanmin(low),np.nanmax(top))
 print('below 0',(mean<0).sum(),'below -2',(mean<-2).sum(),'below -5',(mean<-5).sum())
