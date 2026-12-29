@@ -400,12 +400,16 @@ void main() {
 // sample. No readback or particle history, so paused flights stay coherent.
 function crestSpray(T,uniforms) {
   const count = 2048, drops=448, seeds = new Float32Array(3*(count+drops));
+  // Independent launch offsets prevent neighbouring seeds in one slice
+  // of the moving crest from lining up in regular columns.
+  let state=0;
+  const sample=()=> (state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296;
   for (let i=0;i<count;i++) {
     // Concentrate mist near the main peak and thin it toward the shoulders.
     const x=2*(i+.5)/count-1;
     seeds[3*i] = x*(15+35*x*x);
-    seeds[3*i+1] = i*.75487766%1;
-    seeds[3*i+2] = i*.56984029%1;
+    seeds[3*i+1] = sample();
+    seeds[3*i+2] = sample();
   }
   // Reserve the last points for the advancing line of impact.
   for (let i=0;i<drops;i++) {
