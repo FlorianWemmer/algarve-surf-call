@@ -176,6 +176,12 @@ def facts():
 
 def diary():
     known = {s["id"]: s for s in SPOTS}
+    shape = {"spot": "tonel", "date": "2026-12-28", "from": "12:00", "to": "13:00", "shape": "closing"}
+    sized = {"times": ["2026-12-29T12:00"], "hours": {"tonel": [{"face": 2, "tide": .5}]}}
+    check("an unmatched shape leaves the guide limit alone", not learn.limits([shape], sized, known))
+    current = dict(shape, date="2026-12-29")
+    limit = learn.limits([current], sized, known)
+    check("only matched shapes inform the limit", "tonel" in limit and learn.limits([shape, current], sized, known) == limit)
     sighting = [("amado", math.log(1.5), 0, 1, 1)]
     k = learn.posterior(sighting, SPOTS, "height", 1)
     check("a sighting moves its own beach most, its coast a little, others hardly", k["amado"] > 2 * k["cordoama"] > 2 * k["meia-praia"] > 0, {x: round(k[x], 3) for x in ("amado", "cordoama", "meia-praia")})

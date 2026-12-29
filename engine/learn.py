@@ -147,12 +147,14 @@ def limits(seen, sized, known):
     """
     grid = [.4 + .02 * i for i in range(91)]
     out = {}
-    for id in {o["spot"] for o in seen if o.get("shape")}:
+    days = {t[:10] for t in sized["times"]}
+    matched = [o for o in seen if o.get("shape") in SHAPES and o["date"] in days]
+    for id in {o["spot"] for o in matched}:
         spot, w = known[id], [math.exp(-.5 * (math.log(m) / .25) ** 2) for m in grid]
         if not spot.get("closes"):
             continue
-        for o in seen:
-            if o["spot"] != id or o.get("shape") not in SHAPES or o["date"] not in {t[:10] for t in sized["times"]}:
+        for o in matched:
+            if o["spot"] != id:
                 continue
             rows = mean_at(sized["hours"][id], sized["times"], o["date"], o["from"], o["to"])
             face = o["face_m"] if o.get("face_m") is not None else sum(r["face"] for r in rows) / len(rows)
