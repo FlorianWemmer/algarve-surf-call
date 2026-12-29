@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T09:21",
- "data": "2026-12-29T09:20",
+ "made": "2026-12-29T09:22",
+ "data": "2026-12-29T09:22",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -94,14 +94,6 @@
   ],
   "advanced": [
    [
-    "arrifana",
-    10,
-    12,
-    7.3,
-    1.42,
-    "Shoulder to head high, clean, hardly any wind. Solid, lip may throw, long walls. Mid tide, dropping. Too low after 12:00."
-   ],
-   [
     "amado",
     8,
     11,
@@ -110,12 +102,20 @@
     "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too low after 11:00."
    ],
    [
+    "arrifana",
+    10,
+    12,
+    7.3,
+    1.42,
+    "Shoulder to head high, clean, hardly any wind. Solid, lip may throw, short shoulders. Mid tide, dropping. Too low after 12:00."
+   ],
+   [
     "zavial-beach",
-    15,
+    16,
     18,
-    5.5,
-    1.74,
-    "Head high plus, clean, light N offshore. Punchy, lip may throw, short shoulders. Mid tide, rising."
+    5.7,
+    1.73,
+    "Head high plus, clean, light N offshore. Punchy, lip may throw, short shoulders. Mid tide, rising. Close-outs likelier before 16:00."
    ]
   ],
   "expert": [
