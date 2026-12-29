@@ -63,7 +63,8 @@ window.sampleFoam=async ({key,cell,angle,rhythm,tide,along,points})=>{
   d.h[key][i]=cell;
   showBeach(key,S.day,i);
   if(beach.spot.id!==key || S.hour!==i) throw Error('The scene did not open '+key);
-  await new Promise(requestAnimationFrame);
+  // The new beach appears once its programs are linked.
+  for(let i=0;i<600 && (i<2 || linking || overview.detail.value<1 || !waterGroup.visible);i++) await new Promise(requestAnimationFrame);
   const gl=renderer.getContext(), width=gl.drawingBufferWidth, height=gl.drawingBufferHeight;
   const half=310*width/height;
   const cam=new T.OrthographicCamera(-half,half,310,-310,1,1600);
@@ -137,7 +138,7 @@ def outer_foam(frames):
 
 def compare(page):
     page.evaluate("openBeach()")
-    page.wait_for_function("typeof sampleFoam==='function' && document.querySelector('#scene.full:not(.wait)')")
+    page.wait_for_function("typeof sampleFoam==='function' && document.querySelector('#scene.full:not(.wait)')", timeout=90000)
     with gzip.open(ROOT / "data/geo/shallows.json.gz") as file:
         masks = json.load(file)["beaches"]
     print("date spot absolute_area_gap iou outer_shift_m strips")

@@ -236,8 +236,8 @@ near(regular(day.others[0])/wanted,.3,.04);
 near(regular(day.others[1])/wanted,.1,.04);
 assert.equal(day.bases.filter(b=>b.away).length,day.others.reduce((n,p)=>n+p.bases.length,0));
 for (const p of day.others) assert.ok(p.bases.every(b=>Math.abs(b.x-p.centre)<60 && b.z<=-29));
-// The estimate counts the people in the water. Half of those who come and go are ashore and have a seat on top.
-assert.equal(crew.length,8);
+// The estimate counts the people in the water. At least half of those who come and go are ashore and have a seat on top.
+assert.equal(crew.length,16);
 assert.equal(day.bases.length,wanted+crew.length/2);
 assert.ok(crew.every(b=>!b.attempt && !b.follow));
 assert.ok(day.bases.every((b,i)=>day.bases.every((o,j)=>i===j || Math.hypot(b.x-o.x,b.z-o.z)>=5)));
@@ -260,7 +260,8 @@ const level=(x,z)=>groundAt(spot,x,-29-(z-10));
 const parking={walk:[[40,-190],[60,-150],[60,-60]],drive:[[320,-240],[180,-230],[60,-200]],own:8,lot:20,through:[],lamps:[],trees:[],
   stalls:Array.from({length:20},(_,i)=>[40-2.6*i,-192,0])};
 planTrips(day,{access:parking,offset:10,lateral:0,level,bend:()=>0,laneDepth});
-assert.equal(day.crew.length,8);
+assert.equal(day.crew.length,16);
+for (const {trip} of day.crew.filter(b=>b.trip.mate)) for (const name of ['drive','walk','look','leave','rest','away']) near(trip.starts[name],day.crew.find(b=>b.trip.n===trip.n).trip.starts[name],1e-6);
 const cycle=day.crew[0].trip.cycle;
 for (const base of day.crew) {
   const {trip}=base, met=[];
@@ -293,7 +294,7 @@ for (const base of day.crew) {
 }
 // No two cars are ever in the same place, moving or parked.
 for (let t=0;t<cycle;t+=.7) {
-  const cars=day.crew.map(b=>{ const {car}=tripAt(b.trip,t); return car && {...car,kind:ownKind(b.trip.n)}; });
+  const cars=day.crew.filter(b=>!b.trip.mate).map(b=>{ const {car}=tripAt(b.trip,t); return car && {...car,kind:ownKind(b.trip.n)}; });
   cars.forEach((a,i)=>cars.slice(0,i).forEach(b=>assert.ok(!a || !b || !boxesTouch(a,b,0),`cars meet at ${t}`)));
 }
 assert.equal(boxesTouch({x:0,z:0,yaw:0,kind:0},{x:1.9,z:0,yaw:0,kind:0},0),false);
