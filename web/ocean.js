@@ -335,6 +335,11 @@ float cavity(float s){
 vec2 jetTip(float t){
   return t*t*vec2(1.86131-.86131*t,1.00594-.00594*t);
 }
+// A common edge keeps the falling drops on the scalloped lip.
+float jetEdge(float x,float t) {
+  float scallop=.55*sin(3.2*x+2.*clock)+.45*sin(8.3*x-3.*clock);
+  return .061*scallop*smoothstep(.23,.7,t)*(1.-smoothstep(.79,.96,t));
+}
 vec3 jetFace(vec3 base,vec2 cell,vec3 C,vec4 j,out vec4 crest,out float impact){
   impact=0.;
   float H;
@@ -437,7 +442,8 @@ function crestSpray(T,uniforms) {
           // Follow the edge, then disperse across the aerated band.
           vec3 splash=C;
           splash.z+=j.x*j.w*(tip.x+.8*dt);
-          splash.y-=depth*tip.y;
+          splash.y+=depth*(jetEdge(x,j.z)-tip.y+(1.-touch)*(.12-.135*u*u));
+          splash.z+=depth*(1.-touch)*(.025+.04*fract(u*19.));
           splash.y+=depth*touch*(.14+.4*u)*(1.-smoothstep(1.17,1.66,j.z));
           splash.z+=depth*touch*(.55*fract(u*73.)-.2);
           vec4 eye=viewMatrix*vec4(splash,1.);
@@ -486,6 +492,8 @@ function crestSpray(T,uniforms) {
         gl_FragColor=vec4(vec3(.94,.99,1.)*sceneTint*shade,opacity*(1.-smoothstep(.0,1.,dot(p,p)))*mist);
       }`
   }));
+  // Draw the spray after the transparent lip and keep depth testing.
+  spray.renderOrder=1;
   spray.frustumCulled=false;
   return spray;
 }
@@ -648,6 +656,9 @@ vec3 swashFilm(vec3 base,vec2 p,float eyeY,float strength) {
 }`;
 
 const water = light + atmosphere + staticShadow + `
+#ifdef JET
+varying float jetU;
+#endif
 uniform float face, wind, alongshore, k, omega, pixelHeight;
 ${swashLayer}
 uniform mat4 projectionMatrix;
@@ -893,7 +904,14 @@ void main(){
 #endif
   if(column<1.15) c=swashFilm(c,p,v.y,(1.-cover)*(1.-shoal)*(1.-smoothstep(.4,1.15,column)));
   c*=1.-diffuseShade*(.06+.34*cover);
-  gl_FragColor=vec4(air(c,world,1.),1.);
+  float alpha=1.;
+#ifdef JET
+  // Let the aerated edge thin into filaments before it leaves the sheet.
+  vec2 rim=vec2(world.x,jetU);
+  float drop=.62*noiseAt(rim*vec2(12.,9.))+.38*noiseAt(rim*vec2(60.,52.));
+  alpha=1.-smoothstep(.75+.19*drop,1.,jetU);
+#endif
+  gl_FragColor=vec4(air(c,world,1.),alpha);
 }`;
 
 // 20 m coastal survey, south to north, decimetres above mean sea level.
@@ -2650,7 +2668,8 @@ function oceanScene(T, canvas) {
   sea.frustumCulled = false;
   const lipMesh=new T.Mesh(new T.PlaneGeometry(70,1,200,22),new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,extensions:{derivatives:true},
-    defines:{JET:1},fragmentShader:water,vertexShader:waves+`
+    transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:waves+`
+    varying float jetU;
     varying vec3 world, swellNormal;
     varying float sourceFoam,impactFoam;
     varying vec4 crest;
@@ -2669,8 +2688,7 @@ function oceanScene(T, canvas) {
       float f=u*u*(.407171+u*(.442205+.150623*u));
       float buried=1.-step(.5,row);
       world=C;
-      float scallop=.55*sin(3.2*x+2.*clock)+.45*sin(8.3*x-3.*clock);
-      world.y+=.061*j.y*w*scallop*pow(u,4.)*smoothstep(.23,.7,t)*(1.-smoothstep(.79,.96,t));
+      world.y+=j.y*w*jetEdge(x,t)*pow(u,4.);
       world.z-=.07*buried*w;
       vec2 tip=j.xy*w*jetTip(t);
       world.z+=tip.x*(u-.11*back);
@@ -2681,6 +2699,7 @@ function oceanScene(T, canvas) {
       world.y=mix(world.y,min(world.y,floorY),collapse)-.09*buried*w;
       swellNormal=vec3(0.,1.,0.);
       crest=vec4(0.,.12+.47*smoothstep(.35,1.,u)+.36*smoothstep(.94,1.22,j.z),0.,1.);
+      jetU=u;
       sourceFoam=0.;
       impactFoam=smoothstep(.85,1.1,j.z)*smoothstep(.42,.95,u)*(1.-collapse);
       gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
