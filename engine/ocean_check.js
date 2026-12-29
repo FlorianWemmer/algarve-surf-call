@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
+const {shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
+  '\n;({shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
 
 // Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
@@ -418,4 +418,49 @@ for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]
   const last=opportunity(-period,period,interval,plan);
   assert.equal(last.start+last.length,0);
 }
+// The view of a beach: everybody inside what the words, the glass and the buttons leave free, the
+// horizon on its row, the camera above the ground and nothing in the way. Checked with a camera of our own.
+{
+  const boxes=[
+    {w:390,h:692,left:20,right:370,bottom:447,sky:228,corner:{left:212,top:393}},
+    {w:1280,h:608,left:20,right:1260,bottom:410,sky:256,corner:{left:1086,top:357}},
+    {w:390,h:844,left:20,right:370,bottom:600,roof:186,corner:{left:150,top:590}},
+    {w:1280,h:800,left:20,right:1260,bottom:640,roof:176,corner:null},
+  ];
+  // Flat water, a sloping beach, and a cliff on the left.
+  const lands=[()=>-3,(x,z)=>(z-20)*.06,(x,z)=>Math.max((z-20)*.06,x<-60 ? 30 : -3)];
+  const groups=[[[0,0,-35],[0,1.1,-35]],[-20,-12,-4,4,12,20].flatMap(x=>[-52,-44,-36].flatMap(z=>[[x,0,z],[x,1.1,z]]))];
+  let shots=0;
+  for (const box of boxes) for (const land of lands) for (const people of groups) for (const face of [.3,1.5,3.5]) for (const degrees of [-85,-60,-30,0,40,75,100]) {
+    const points=[...people,[-18,face,-29],[18,face,-29],[-8,0,-16],[8,0,-16]];
+    const focal=box.h/2/Math.tan((38+26*Math.max(0,1-box.w/box.h))*Math.PI/360), turn=degrees*Math.PI/180;
+    const shot=frameShot({points,high:face,ground:land},{turn,rise:.8,side:.5,near:18},box,focal);
+    if (!shot) continue;
+    shots++;
+    const s=Math.sin(turn), c=Math.cos(turn), eye=[shot.x+s*shot.axis,shot.height,shot.z+c*shot.axis];
+    const long=Math.hypot(shot.axis,shot.height), f=[-s*shot.axis/long,-shot.height/long,-c*shot.axis/long];
+    const up=[f[0]*-f[1]*long/shot.axis,shot.axis/long,f[2]*-f[1]*long/shot.axis];
+    const middle=(box.sky==null ? .5 : shot.shift)*box.h;
+    const place=([x,y,z],far=false)=>{
+      const d=far ? [x,y,z] : [x-eye[0],y-eye[1],z-eye[2]], dot=v=>v[0]*d[0]+v[1]*d[1]+v[2]*d[2];
+      return [box.w/2+focal*dot([c,0,-s])/dot(f),middle-focal*dot(up)/dot(f)];
+    };
+    for (const p of points) {
+      const [px,py]=place(p);
+      assert.ok(px>box.left-.5 && px<box.right+.5 && py<box.bottom+.5,`${degrees}: ${p} lands on ${px},${py}`);
+    }
+    // Between any two of them nothing lies under the buttons either.
+    if (box.corner) for (const p of points) for (const q of points) for (const t of [0,.25,.5,.75]) {
+      const [px,py]=place(p.map((v,i)=>v+t*(q[i]-v)));
+      assert.ok(px<box.corner.left+1.5 || py<box.corner.top+1.5,`${degrees}: under the buttons at ${px},${py}`);
+    }
+    const [,horizon]=place([-s,0,-c],true);
+    if (box.sky!=null) near(horizon,box.sky,.5); else assert.ok(horizon>=box.roof-.5);
+    assert.ok(eye[1]>=land(eye[0],eye[2])+2.5 && eye[1]>=1.6+.65*face);
+    assert.ok(eye[1]>=clearView(shot.axis,t=>land(shot.x+t*(eye[0]-shot.x),shot.z+t*(eye[2]-shot.z)))-1e-6);
+  }
+  assert.ok(shots>400,shots+' solved views');
+  for (const [id,look] of Object.entries(looks)) for (const turn of [look.turn].flat()) assert.ok(Math.abs(turn)<=180,id);
+}
+
 console.log('Ocean checks passed');

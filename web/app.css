@@ -14,7 +14,7 @@
  /* One colour per word, on light and dark, on the picture and in the list. */
  --top:#3fc692;--top-ink:#04231a;--yes:light-dark(#0b6b4d,#46cf9b);
  --good:#a3dfc3;--good-ink:#05301f;--good-tint:light-dark(#e4f5ec,#12332a);
- --fair:#f6d182;--fair-ink:#3a2700;--fair-tint:light-dark(#fff4dc,#33290f);
+ --risk:#c65a36;--fair:#f6d182;--fair-ink:#3a2700;--fair-tint:light-dark(#fff4dc,#33290f);
  --low:light-dark(#dde6e8,#29424b);--low-ink:light-dark(#40565f,#b9cbd1);
  --care:light-dark(#7d5200,#f2c265);--warn:light-dark(#ad330a,#ff9d75);--warn-tint:light-dark(#fdeee7,#3a2017);
  --way:#0a4a86;--mark:#0b2433;
@@ -246,7 +246,7 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .row .line>.flag{align-self:center}
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}
 .strip i{height:6px;border-radius:2px;background:var(--low)}
-.strip .t4{background:var(--top)}.strip .t3{background:var(--good)}.strip .t2{background:var(--fair)}
+.strip .look{background:var(--risk)}.strip .t4{background:var(--top)}.strip .t3{background:var(--good)}.strip .t2{background:var(--fair)}
 .row .strip{align-items:center;height:24px}
 .row .strip i{height:4px}
 .row .strip .on{height:16px;border-radius:4px}
@@ -533,13 +533,16 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #mapPanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);padding:0;overflow:hidden}
  #beachmap{margin:0;align-self:start}.side{padding:var(--s4) var(--in) var(--s3)}.side h2{font-size:var(--h);line-height:32px}.side>#checksPanel>h2{margin-bottom:12px}
  .side>.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1) var(--cg);align-content:start;margin:12px 0 0}
+ .side:has(>#keys:empty)>:is(#mapTitle,#keys){display:none}.side>#keys:empty+#checksPanel{margin:0!important;padding:0!important;border:0!important}
  .side>#checksPanel{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)}.side .checks{grid-template-columns:repeat(2,minmax(0,1fr))}
  /* The mark beside the name, the text from the edge of the column. */
  .keys button{display:block;min-height:0;padding:var(--s2)}.keys button>span{display:block}.keys button>.bm-mark{float:left;margin:-3px var(--s2) -3px -1px}.keys b{display:inline}.keys em{float:right}.keys small{display:block;clear:both;padding-top:var(--s1)}
  #more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--cg)}
  [data-door]{min-height:88px;border:0!important}.behind{order:1;grid-column:1/-1;border-top:1px solid var(--line);padding-block:var(--s4) var(--s5)}
+ /* One report to a column. */
+ #d-seen .plain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--cg);max-width:none}#d-seen .plain li{border:0!important;margin:0;padding:0;align-content:start}
  .kv{margin-bottom:var(--s4)}.kv div{display:block}.kv dt{font-size:var(--xs);line-height:20px}.kv dd{text-align:start;margin-top:var(--s1)}
- .wide{margin:0}.wide table{min-width:calc(160px + 56px*var(--n))}.wide th:first-child{width:160px;padding-left:0!important}
+ .wide{margin:0}.wide table{min-width:calc(160px + 64px*var(--n))}.wide th:first-child{width:160px;padding-left:0!important}
  @media(max-width:1279px){.keys em{float:none;display:block;margin:var(--s1) 0 0}}
  /* Four levels side by side, the same line of all of them at the same height. */
  .opts.level{grid-template-columns:repeat(4,1fr)}

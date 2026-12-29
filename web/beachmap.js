@@ -310,6 +310,7 @@ function beachMap(host, opts) {
       const no = t => stop("Not for beginners", t);
       if (!all) return {later: 1, title: past ? "This day is over" : "Too far ahead to say where to stand", none: ""};
       if (now && now[2] === 3) return no("Dangerous current at this hour. Stay on the sand.");
+      if (/^Wind/.test((halt() || {}).title || "")) return stop(halt().title, halt().text);
       if (!w || !w.stay || !m.stand) return no(w && w.beginner && w.beginner.split(/(?<=\.) /).filter(t => !t.startsWith("Use ")).join(" ") || "Not at this hour. Stay on the sand.");
       return face() > m.max[0] ? no("Too big for beginners at this hour. Stay on the sand.") : {stand: 1, title: "Waist deep at most", none: m.stand[3]};
     }
