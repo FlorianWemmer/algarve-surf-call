@@ -14,17 +14,22 @@ function waveNumber(period, height) {
 const waves = `
 uniform float clock, face, omega, k, wind, closing;
 uniform float excursion, groupSpeed, interval, between;
-vec3 surfaceAt(vec3 base, out vec4 crest) {
+float bankAt(float x) { return 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
+float phaseAt(float x, float d, float time) {
+  return k*(d-29.) + omega*(time-2.) + .28*sin(x*.087+d*.04) + .12*sin(x*.28);
+}
+float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
+vec3 surfaceAtTime(vec3 base, float time, out vec4 crest) {
   float x = base.x, d = -base.z;
-  float bank = 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x));
+  float bank = bankAt(x);
   // Spread the loss of height across a wider zone for long orbital excursions.
   float db = (d-bank)/max(1.,.21*excursion);
   float inside = 1.-smoothstep(-16.,0.,db);
   float breaking = smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
-  float phase = k*(d-29.) + omega*(clock-2.) + .28*sin(x*.087+d*.04) + .12*sin(x*.28);
+  float phase = phaseAt(x,d,time);
   // Group velocity carries the set envelope. Start with a representative
-  // three-wave set. The clock is illustrative, never a real arrival time.
-  float localTime = clock-2.+(d-29.)/groupSpeed;
+  // three-wave set. The time is illustrative, never a real arrival time.
+  float localTime = time-2.+(d-29.)/groupSpeed;
   float age = abs(mod(localTime+.5*interval,interval)-.5*interval);
   float set = 1.-smoothstep(4.7,11.,age*omega);
   float lull = between*(.86+.14*cos(.39*phase+x*.021));
@@ -39,10 +44,10 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
   float z = -d + travel*slope + breaking*a*(.26*peak+.19*cap*cap*cap*cap);
   // Cross seas and short wind ripples ride on the shoaling set.
   float chop = (.012 + .085*wind)*min(1.,face*2.)*(1.-smoothstep(18.,68.,abs(x)+abs(d-29.)));
-  y += chop*(sin(x*.89 + d*1.4 + clock*4.) + .55*sin(d*2.71-x*1.6+clock*5.6));
+  y += chop*(sin(x*.89 + d*1.4 + time*4.) + .55*sin(d*2.71-x*1.6+time*5.6));
   // Cross two smaller wave trains at different angles and periods.
-  y += a*(.08*sin(x*.37+d*.43+clock*1.8)+.055*sin(d*.62-x*.24+clock*2.48));
-  float section = smoothstep(-.5,.75,sin(.22*x+.071*d)+.45*sin(.65*x+clock*.45));
+  y += a*(.08*sin(x*.37+d*.43+time*1.8)+.055*sin(d*.62-x*.24+time*2.48));
+  float section = smoothstep(-.5,.75,sin(.22*x+.071*d)+.45*sin(.65*x+time*.45));
   float lip = mix(section,1.,closing);
   // Positive slope marks a crest that just passed this point. Near the
   // peak, 2(1-cos phase) approximates phase squared, avoiding an acos.
@@ -50,6 +55,9 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
   float wake = smoothstep(0.,.22,slope)*(1.-smoothstep(.5,9.,age2));
   crest = vec4(peak,lip*breaking,inside,group*max(inside,lip*breaking)*wake);
   return vec3(x,y,z);
+}
+vec3 surfaceAt(vec3 base, out vec4 crest) {
+  return surfaceAtTime(base,clock,crest);
 }`;
 
 const surface = waves + `
@@ -64,10 +72,58 @@ void main() {
   swellNormal = normalize(cross(dz,dx));
   // Horizontal compression drives whitecaps. X stays fixed, so the
   // determinant of the horizontal displacement map is just dz/dz0.
-  float squeeze = 1.-smoothstep(.32,.80,dz.z/.05);
-  crest.y *= .18+.82*squeeze;
+  crest.y *= .18+.82*compression(dz.z);
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
 }`;
+
+// Reconstruct a short ballistic arc from the most recent crest at each
+// sample. No readback or particle history, so paused flights stay coherent.
+function crestSpray(T,uniforms) {
+  const count = 1536, seeds = new Float32Array(3*count);
+  for (let i=0;i<count;i++) {
+    seeds[3*i] = 100*((i+.5)/count-.5);
+    seeds[3*i+1] = i*.75487766%1;
+    seeds[3*i+2] = i*.56984029%1;
+  }
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute('position',new T.BufferAttribute(seeds,3));
+  const spray = new T.Points(geometry,new T.ShaderMaterial({
+    uniforms, transparent:true, depthWrite:false,
+    vertexShader:waves+`
+      uniform float pixelHeight, drift;
+      varying float opacity;
+      void main(){
+        float x=position.x, u=position.z;
+        float d=bankAt(x)+(14.*position.y-8.)*max(1.,.21*excursion);
+        float age=mod(phaseAt(x,d,clock),6.2831853)/omega;
+        float launch=1.7+1.45*fract(67.3*u);
+        float t=age*4.905/launch;
+        gl_Position=vec4(2.,2.,2.,1.);
+        gl_PointSize=1.;
+        opacity=0.;
+        if(t>=1.) return;
+        vec4 c, unused;
+        vec3 p=surfaceAtTime(vec3(x,0.,-d),clock-age,c);
+        vec3 q=surfaceAtTime(vec3(x,0.,-d+.05),clock-age,unused);
+        float strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y);
+        if(strength<.02) return;
+        p+=age*vec3(1.4*(u-.5),launch-4.905*age,.65*omega/k+2.*wind*drift);
+        vec4 eye=viewMatrix*vec4(p,1.);
+        float size=.5*pixelHeight*projectionMatrix[1][1]*(.04+.14*u)/max(.15,-eye.z);
+        opacity=strength*smoothstep(.0,.12,t)*(1.-smoothstep(.38,1.,t))*min(1.,size);
+        gl_PointSize=clamp(size,1.,12.);
+        gl_Position=projectionMatrix*eye;
+      }`,
+    fragmentShader:`
+      varying float opacity;
+      void main(){
+        vec2 p=2.*gl_PointCoord-1.;
+        gl_FragColor=vec4(.94,.99,1.,opacity*(1.-smoothstep(.05,1.,dot(p,p))));
+      }`
+  }));
+  spray.frustumCulled=false;
+  return spray;
+}
 
 // The same sky illuminates both the horizon and the Fresnel reflection.
 const light = `
@@ -669,7 +725,7 @@ function oceanScene(T, canvas) {
   grain.minFilter = T.LinearMipmapLinearFilter;
   grain.magFilter = T.LinearFilter;
   grain.needsUpdate = true;
-  const uniforms = {tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
+  const uniforms = {pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},drift:{value:0},k:{value:0}};
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
@@ -696,7 +752,8 @@ function oceanScene(T, canvas) {
     uniforms, vertexShader:surface, fragmentShader:water, side:T.DoubleSide
   }));
   sea.frustumCulled = false;
-  waterGroup.add(sea);
+  const spray = crestSpray(T,uniforms);
+  waterGroup.add(sea,spray);
   const paddle = makeRider(T,waterGroup,uniforms);
 
   const overview = coastView(T,scene,camera,invalidate,selectBeach);
@@ -774,6 +831,8 @@ function oceanScene(T, canvas) {
       camera.lookAt(focus.x,floor,focus.z);
       camera.updateMatrixWorld();
       if (S.overview) overview.draw(w,h);
+      spray.visible = uniforms.face.value>.25 && camera.position.lengthSq()<180*180;
+      uniforms.pixelHeight.value=canvas.height;
       if (near>0) paddle();
       renderer.render(scene,camera);
     }
