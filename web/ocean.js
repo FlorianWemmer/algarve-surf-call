@@ -11,11 +11,67 @@ function waveNumber(period, height) {
   return k;
 }
 
+// Dally, Dean & Dalrymple (1985), shallow-water energy flux H² sqrt(h).
+// Each column starts at the fitted bank, then marches shoreward in metres.
+// The four channels represent quarter, half, three-quarter and full sets.
+const profileSize=161, lateralStep=5, shoreStep=2;
+function propagate(depths,incident,heights,rollers,start,stride) {
+  let flux=0, breaking=false, dry=false;
+  for (let j=0;j<depths.length;j++) {
+    const h=depths[j], index=start+j*stride;
+    if (!(h>0) || !Number.isFinite(h)) dry=true;
+    if (dry || !incident) {
+      heights[index]=rollers[index]=0;
+      continue;
+    }
+    const root=Math.sqrt(h);
+    if (!j) flux=incident*incident*root;
+    const stable=(.4*h)**2*root;
+    // Relax only the excess flux. Integrating this term exactly at the
+    // local depth avoids negative energy at the waterline.
+    if (j && breaking) flux+=Math.max(0,flux-stable)*Math.expm1(-.15*shoreStep/h);
+    const height=Math.sqrt(flux/root);
+    if (flux<=stable) breaking=false;
+    else if (height>=.78*(h-.01)) breaking=true;
+    heights[index]=Math.min(255,Math.round(170*height/incident));
+    rollers[index]=breaking ? Math.round(255*Math.min(1,(1-stable/flux)/.73)) : 0;
+  }
+}
+function fillProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers) {
+  const a=spot.facing*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  const depths=new Float32Array(profileSize);
+  for (let i=0;i<profileSize;i++) {
+    const x=(i-(profileSize-1)/2)*lateralStep;
+    const bank=width ? bendAt(arc,width,x) : (1-closing)*(6*Math.sin(.093*x)+3*Math.sin(.21*x));
+    for (let j=0;j<profileSize;j++) {
+      const q=offset+bank-j*shoreStep;
+      depths[j]=tide-groundAt(spot,c*x+s*q,-s*x+c*q);
+    }
+    for (let band=0;band<4;band++) {
+      propagate(depths,face*(band+1)/4,heights,rollers,i*4+band,4*profileSize);
+    }
+  }
+}
+// Match the filtered texture read when a surfer meets the same crest.
+function profileAt(data,x,distance,group) {
+  const limit=v=>Math.min(profileSize-1,Math.max(0,v));
+  const u=limit((profileSize-1)/2+x/lateralStep), v=limit(distance/shoreStep);
+  const i=Math.min(profileSize-2,Math.floor(u)), j=Math.min(profileSize-2,Math.floor(v));
+  const band=Math.max(0,Math.min(3,4*group-1)), b=Math.min(2,Math.floor(band));
+  const sample=(x,y)=>{
+    const k=(y*profileSize+x)*4+b;
+    return data[k]+(band-b)*(data[k+1]-data[k]);
+  };
+  const row=y=>(1-u+i)*sample(i,y)+(u-i)*sample(i+1,y);
+  return ((1-v+j)*row(j)+(v-j)*row(j+1))/255;
+}
+
 const waves = `
 uniform float clock, face, omega, k, wind, closing, pitching;
 uniform float excursion, groupSpeed, interval, between;
 uniform vec3 incidence;
 uniform float bay[17];
+uniform sampler2D profileHeight,profileRoller;
 uniform float halfWidth;
 float contour(float x) {
   float j=clamp(8.+8.*x/halfWidth,0.,16.);
@@ -39,12 +95,10 @@ float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
 vec3 surfaceAtTime(vec3 base, float time, float stepAngle, out vec4 crest) {
   float x = base.x, d = -base.z;
   float bank = bankAt(x);
-  // Spread the loss of height across a wider zone for long orbital excursions.
+  // Spread the overturning crest across a wider zone for long orbital excursions.
   float db = (d-bank)/max(1.,.21*excursion);
   // Outside the fitted section keep breaking at the last sampled offset.
   float beach = halfWidth>0. ? 1.-smoothstep(400.,465.,abs(x)) : 1.;
-  float inside = beach*(1.-smoothstep(-16.,0.,db));
-  float breaking = beach*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float phase = phaseAt(x,d,time);
   // Group velocity carries the set envelope. Start with a representative
   // three-wave set. The time is illustrative, never a real arrival time.
@@ -53,7 +107,14 @@ vec3 surfaceAtTime(vec3 base, float time, float stepAngle, out vec4 crest) {
   float set = 1.-smoothstep(4.7,11.,age*omega);
   float lull = between*(.86+.14*cos(.39*phase+x*.021));
   float group = mix(lull,1.,set)*(.94+.06*cos(.72*phase+x*.037));
-  float loss = group*(1.-.73*inside);
+  vec2 uvBed=vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},(.5+(bank-d)/${shoreStep.toFixed(1)})/${profileSize.toFixed(1)});
+  float band=clamp(4.*group,1.,4.);
+  vec4 weights=max(vec4(0.),1.-abs(vec4(1.,2.,3.,4.)-band));
+  float attenuation=1.5*dot(texture2D(profileHeight,uvBed),weights);
+  float activeRoller=beach*dot(texture2D(profileRoller,uvBed),weights);
+  float inside=activeRoller*(1.-smoothstep(-10.,0.,db));
+  float breaking=activeRoller*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
+  float loss=group*mix(1.,attenuation,beach*(1.-smoothstep(0.,6.,db)));
   float a = .5*face*loss;
   float peak = cos(phase), slope = sin(phase);
   float travel = min(.72/k,excursion*loss*(1.+.39*breaking));
@@ -107,7 +168,11 @@ void main() {
   swellNormal = normalize(cross(dz,dx));
   // Horizontal compression drives whitecaps. X stays fixed, so the
   // determinant of the horizontal displacement map is just dz/dz0.
-  sourceFoam=max(crest.y,crest.z);
+  // Residual bubbles spread across the surf zone after the roller
+  // dissipates. Reserve the local flux test for active white water.
+  float beach=halfWidth>0. ? 1.-smoothstep(400.,465.,abs(position.x)) : 1.;
+  float db=(-position.z-bankAt(position.x))/max(1.,.21*excursion);
+  sourceFoam=max(crest.y,beach*(1.-smoothstep(-16.,0.,db)));
   crest.y *= .18+.82*compression(dz.z);
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
 }`;
@@ -296,7 +361,7 @@ void main(){
   // Seed the next pass with the remaining bubbles from the previous one.
   float duration=clamp(2.*face*k/omega,.18,.19*cycle);
   float roller=1.-smoothstep(.12*duration,duration,min(elapsed,cycle-elapsed));
-  float residual=exp(-elapsed/5.5)*mix(exp(-cycle/5.5),1.,smoothstep(0.,.5*duration,elapsed));
+  float residual=exp(-elapsed/6.5)*mix(exp(-cycle/6.5),1.,smoothstep(0.,.5*duration,elapsed));
   float froth = crest.w*roller*max(crest.y,.84*crest.z);
   // White water persists on the inside after the crest passes.
   float wash = crest.w*sourceFoam*residual*(.29+.91*eddy);
@@ -376,12 +441,19 @@ function breakContour(spot,tide,face,arc) {
   }
   return null;
 }
-// Keep the illustrative break offshore if the marker dries at low tide.
+// Without a connected contour use the closest crossing on the centre
+// transect. A deep marker can put the breaking point shoreward of it.
 function offshoreDistance(spot, tide, face) {
   const angle=spot.facing*Math.PI/180, depth=Math.max(.65,face/.78);
   const east=Math.sin(angle), north=Math.cos(angle);
-  for (let d=0;d<(survey.n-1)*survey.cell_m/2;d+=2) {
-    if (tide-groundAt(spot,d*east,d*north)>=depth) return d;
+  const gap=d=>tide-groundAt(spot,d*east,d*north)-depth;
+  let previous=gap(0);
+  const step=previous<0 ? 2 : -2;
+  for (let d=step;Math.abs(d)<(survey.n-1)*survey.cell_m/2;d+=step) {
+    const current=gap(d);
+    if (previous===0) return d-step;
+    if (current*previous<=0) return d-step*current/(current-previous);
+    previous=current;
   }
   return 0;
 }
@@ -802,11 +874,14 @@ function makeRider(T,scene,sea) {
     const along=direction.x*x+direction.y*(d-29);
     const bank=sea.halfWidth.value ? 29 : 29+(1-sea.closing.value)*(6*Math.sin(.093*x)+3*Math.sin(.21*x));
     const db=(d-bank)/Math.max(1,.21*sea.excursion.value);
-    const loss=.27+.73*smooth(db,-16,0);
-    const height=loss*waveHeight(x,time-2+along/sea.groupSpeed.value,peak);
+    const incoming=waveHeight(x,time-2+along/sea.groupSpeed.value,peak);
+    const group=sea.face.value ? incoming/sea.face.value : 0;
+    const gain=1.5*profileAt(sea.profileHeight.value.image.data,x,bank-d,group);
+    const height=incoming*lerp(gain,1,smooth(db,0,6));
+    const active=profileAt(sea.profileRoller.value.image.data,x,bank-d,group);
     // Evaluate the section once at crest arrival. A surfer outside the
     // breaking zone rides over the swell instead of diving through it.
-    const breaking=smooth(db,-12,0)*(1-smooth(db,0,7));
+    const breaking=active*smooth(db,-12,0)*(1-smooth(db,0,7));
     const section=smooth(.68*Math.sin(.19*x+.071*d)+.45*Math.sin(.65*x+time*.45)
       +.7*Math.cos(.071*x-.19*peak)+.39*Math.sin(.038*x+.13*d),-.5,.75);
     const lip=breaking*lerp(section,1,sea.closing.value);
@@ -1347,7 +1422,13 @@ function oceanScene(T, canvas) {
   // Store the useful depth range in decimetres in one filtered channel.
   const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n),survey.n,survey.n,renderer.capabilities.isWebGL2 ? T.RedFormat : T.LuminanceFormat);
   bottom.magFilter = bottom.minFilter = T.LinearFilter;
-  const uniforms = {sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  function profileTexture() {
+    const map=new T.DataTexture(new Uint8Array(profileSize*profileSize*4),profileSize,profileSize,T.RGBAFormat);
+    map.minFilter=map.magFilter=T.LinearFilter;
+    return map;
+  }
+  const profileHeight=profileTexture(), profileRoller=profileTexture();
+  const uniforms = {profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},k:{value:0}};
@@ -1854,6 +1935,8 @@ function oceanScene(T, canvas) {
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.drift.value = h[4] === 'x' ? -1 : h[4] === 'n' ? 1 : 0;
     uniforms.closing.value = h[9];
+    fillProfiles(spot,offset,width,arc,uniforms.tide.value,h[0],h[9],profileHeight.image.data,profileRoller.image.data);
+    profileHeight.needsUpdate=profileRoller.needsUpdate=true;
     const chance=day().feel?.[spot.id]?.[S.hour]?.[0];
     uniforms.pitching.value=chance==null ? smoothstep(h[0],1.2,2) : smoothstep(chance,.25,.59);
     invalidate();

@@ -1,0 +1,59 @@
+// Run with node engine/ocean_check.js. No browser or forecast download.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
+const {propagate,profileAt,profileSize,offshoreDistance,fillProfiles,survey} =
+  vm.runInNewContext(source.replace('/*GRID*/null','{}')+
+  '\n;({propagate,profileAt,profileSize,offshoreDistance,fillProfiles,survey})');
+
+function shelf(depths,incident) {
+  const heights=new Uint8Array(depths.length), rollers=heights.slice();
+  propagate(depths,incident,heights,rollers,0,1);
+  return {height:i=>incident*heights[i]/170, rollers};
+}
+function near(actual,expected,tolerance=.002) {
+  assert.ok(Math.abs(actual-expected)<tolerance,actual+' differs from '+expected);
+}
+// The analytical constant-depth solution, rounded to the nearest texture unit.
+for (const depth of [.65,1,3]) {
+  const incident=.78*depth;
+  const {height,rollers}=shelf(Array(61).fill(depth),incident);
+  assert.equal(rollers[0],255);
+  for(let i=0;i<=60;i++){
+    const stable=(.4*depth)**2;
+    near(height(i),Math.sqrt(stable+(incident**2-stable)*Math.exp(-.15*2*i/depth)),incident/339);
+  }
+}
+const small=shelf([.65,.65,.65],.4);
+near(small.height(2),.4);
+assert.deepEqual([...small.rollers],[0,0,0]);
+const channel=shelf([.65,.65,2,2,.35,0,1],.51);
+assert.ok(channel.rollers[1]>0 && channel.rollers[2]===0 && channel.rollers[4]>0);
+near(channel.height(2),channel.height(1)*(.65/2)**.25,.004);
+near(channel.height(6),0);
+near(shelf([1,Infinity,1],.4).height(2),0);
+// Bilinear sampling across transects and linear interpolation across set sizes.
+const tex=new Uint8Array(4*profileSize**2);
+for(let j=0;j<profileSize;j++) for(let i=0;i<profileSize;i++)
+  for(let b=0;b<4;b++) tex[4*(j*profileSize+i)+b]=i+Math.min(80,j)+5*b;
+near(profileAt(tex,2.5,1,.625)*255,88.5);
+near(profileAt(tex,-500,-10,0),0);
+near(profileAt(tex,500,400,1),1);
+// A marker can sit on either side of the breaking depth. This synthetic
+// north-facing beach deepens by 10 cm per metre, with 2 m at the marker.
+survey.n=81;
+survey.cell_m=20;
+survey.beaches={test:Array.from({length:81*81},(_,i)=>-20*(Math.floor(i/81)-39))};
+const spot={id:'test',facing:0};
+for (const tide of [-1.5,0,.5]) {
+  const bank=offshoreDistance(spot,tide,.78);
+  near(bank,-10*(1+tide));
+  const active=tex.slice();
+  fillProfiles(spot,bank,0,[],tide,.78,1,tex,active);
+  near(profileAt(active,0,0,1),1);
+  near(profileAt(active,0,0,.5),0);
+  near(profileAt(tex,0,12,1),0);
+}
+console.log('Ocean checks passed');
