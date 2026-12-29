@@ -551,11 +551,21 @@ const staticShadow = `
 #if __VERSION__ >= 300
 uniform highp sampler2DShadow groundDepth;
 uniform mat4 groundVP;
-float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias) {
+float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias, bool soften) {
   vec3 q=(vp*vec4(p,1.)).xyz*.5+.5;
   q.z-=bias;
   float edge=max(abs(q.x-.5),abs(q.y-.5));
-  return (1.-texture(depthMap,q))*(1.-smoothstep(.43,.5,edge));
+  if (edge>=.5) return 0.;
+  float lit;
+  if (soften) {
+    // At low sun the vertical texel footprint stretches across the water.
+    // Two bilinear comparisons give a 1:2:1 tent along that axis.
+    float h=float(textureSize(depthMap,0).y), f=fract(q.y*h-.5);
+    float a=3.-2.*f, b=1.+2.*f;
+    float lo=q.y-((1.-f)/a+f)/h, hi=q.y+(1.+f/b-f)/h;
+    lit=.25*(a*texture(depthMap,vec3(q.x,lo,q.z))+b*texture(depthMap,vec3(q.x,hi,q.z)));
+  } else lit=texture(depthMap,q);
+  return (1.-lit)*(1.-smoothstep(.43,.5,edge));
 }
 #endif
 `;
@@ -565,7 +575,7 @@ float visibilityAt(vec3 point,vec3 plane,vec3 sun) {
   // Bias along the triangle normal, never along the procedural rock bumps.
   float cosine=clamp(dot(plane,sun),0.,1.);
   float bias=.68*(1.-cosine*cosine);
-  return 1.-shadowAt(groundDepth,groundVP,point+bias*plane,.13/2600.);
+  return 1.-shadowAt(groundDepth,groundVP,point+bias*plane,.13/2600.,false);
 #else
   return 1.;
 #endif
@@ -709,8 +719,8 @@ void main(){
   float shade=0.;
 #if __VERSION__ >= 300
   if (directSun>0.) {
-    shade=directSun*max(shadowAt(groundDepth,groundVP,world,.08/2600.),
-                        shadowAt(riderDepth,riderVP,world,.025/2600.));
+    shade=directSun*max(shadowAt(groundDepth,groundVP,world,.08/2600.,sunDir.y<.5),
+                        shadowAt(riderDepth,riderVP,world,.025/2600.,false));
   }
 #endif
   float path=column/max(.55,v.y);
@@ -733,7 +743,7 @@ void main(){
       vec3 entry=vec3(src.x,world.y,src.y);
       vec2 shadowUV=(groundVP*vec4(entry,1.)).xy;
       float known=1.-smoothstep(.84,.97,max(abs(shadowUV.x),abs(shadowUV.y)));
-      float open=1.-max(shade,shadowAt(groundDepth,groundVP,entry,.08/2600.));
+      float open=1.-max(shade,shadowAt(groundDepth,groundVP,entry,.08/2600.,false));
       known*=1.-smoothstep(.06,.46,textureLod(rockBed,uv2,0.).r);
       float lit=directSun*smoothstep(.13,.43,sunDir.y)*(1.-smoothstep(.35,.82,wind));
       float detail=(1.-smoothstep(18.,60.,r))*lit;
