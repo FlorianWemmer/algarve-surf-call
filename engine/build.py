@@ -209,10 +209,14 @@ def together(R, day):
 
 
 def incoming_energy(r):
-    """Mean energy density in kJ/m² from sheltered significant wave heights."""
+    """The kJ surfers know: energy of one wave per metre of crest, of the swell that reaches this beach, to two digits.
+
+    Density (rho g H² / 8) times length of a wave in deep water (g T² / 2 pi), so size and period both count twice. The big surf
+    sites use the same: 2.5 m at 14 s is 2400 kJ (Surf-Forecast: 2450), 1 m at 8 s is 125. Several swells add up."""
     if "wave" in r["gone"]:
         return None
-    return round(1025 * 9.81 / 16000 * sum(h * h for h, _, _ in r["parts"]), 2)
+    kj = 1.025 * 9.81 ** 2 / (16 * math.pi) * sum((h * t) ** 2 for h, t, _ in r["parts"])
+    return int(float(f"{kj:.2g}")) if kj >= 1 else 0
 
 
 def cell(r):

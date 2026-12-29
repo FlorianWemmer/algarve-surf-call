@@ -47,7 +47,7 @@ main:focus{outline:none}
 #days [aria-current]:focus-visible{outline-width:2px;outline-offset:-5px}
 .soft{color:var(--soft)}
 .small{font-size:var(--xs);line-height:1.4}
-.u{font-style:normal;font-weight:400;font-size:var(--xs);color:var(--soft)}.danger .u{color:inherit}
+.u{font-style:normal;font-weight:400;font-size:var(--xs);color:var(--soft)}
 .ic{flex:none;display:block}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:30;background:var(--card);padding:12px 16px;border-radius:var(--r-s)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -399,7 +399,7 @@ a.row:is(:hover,:active){background:linear-gradient(var(--sea-tint),var(--sea-ti
 .lead .v{display:flex;align-items:baseline;height:40px;margin-top:var(--s1);font-size:28px;line-height:40px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
 .lead .v .u{margin-left:6px;font-size:16px;font-weight:400;letter-spacing:0;color:var(--soft)}
 .lead .v .ic{align-self:center;margin-left:var(--s2)}
-@media (max-width:699px){.lead.danger .v{font-size:clamp(24px,7vw,28px)}.lead.danger .v .ic{display:none}}      /* the word and its colour say it */
+@media (max-width:699px){.lead.danger .v .ic{display:none}}@media (max-width:379px){.lead.danger .v{font-size:25px}}      /* the word and its colour say it */
 .lead .turn{align-self:center;margin-left:var(--s2);display:grid;color:var(--soft)}.lead .turn .ic{margin:0}
 .rail{position:relative;height:4px;margin:12px 0 var(--s2);border-radius:2px;background:var(--low)}
 .rail:empty{background:none}
@@ -415,7 +415,7 @@ a.row:is(:hover,:active){background:linear-gradient(var(--sea-tint),var(--sea-ti
 .fact dd>:is(.mark,.ic){order:-1}
 .fact .mark{flex:none;width:8px;height:8px;border-radius:50%;background:light-dark(#c98a00,var(--care))}
 .hint{grid-column:1/-1;font-size:var(--xs);line-height:20px;color:var(--soft)}.lead .hint{margin-top:var(--s2)}.fact .hint{padding-bottom:var(--s2)}
-.facts:not(.notes) .hint{display:none}
+.facts:not(.notes) .hint{display:none}.notes .fact{align-content:start}
 .facts .stop{display:flex;gap:var(--s3);margin-bottom:var(--s4);padding:12px var(--s3);border-radius:var(--r-m);background:var(--sea-tint);line-height:24px}
 .facts :is(.stop.danger,.stop.care){background:var(--warn-tint);color:var(--warn)}
 .limits{margin:var(--s2) 0;color:var(--soft);line-height:24px}.limits:empty{display:none}
@@ -565,7 +565,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 .hours{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #hourbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;margin-bottom:calc(-1*var(--gap));padding:var(--s2) var(--in) 0;background:var(--card);border-radius:var(--r) var(--r) 0 0}
 #hourbar p{flex:1;display:flex;margin-left:12px}#hourbar .score{width:44px;height:32px;border-radius:var(--r-s);font-size:16px}
-#hourbar button{min-width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-m);color:var(--sea)}#explain{padding-inline:12px;font-weight:600}#explain[hidden]{display:none!important}#hourbar button:last-child{margin-right:-11px}
+#hourbar button{min-width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-m);color:var(--sea)}#explain{padding-inline:12px;font-weight:600}#explain[hidden]{display:none!important}#hourbar button:last-child{margin-right:-16px}
 #hourbar button:hover{background:var(--sea-tint)}
 #hourbar button:active{background:color-mix(in oklab,var(--sea-tint),var(--sea) 26%)}
 #hourbar button[disabled]{background:none;color:var(--soft);opacity:.5;cursor:default}

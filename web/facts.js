@@ -254,7 +254,7 @@ function surfFacts(D) {
     power(q, day, id, n) {
       const feel = day.feel && day.feel[id][n], r = day.h[id][n];
       if (!feel || r[0] < .25) return null;
-      const k = feel[1], arms = armsFor(q, id, r[0], r[5]), value = ["Gentle", "Medium", "Strong", "Very strong"][k], make = (note, tone) => fact("power", "power", "Wave power", value, note, tone);
+      const k = feel[1], arms = armsFor(q, id, r[0], r[5]), value = ["Gentle", "Medium", "Strong", q.level === "beginner" ? "Very strong" : "Heavy"][k], make = (note, tone) => ({...fact("power", "power", "Wave power", value, note, tone), kj: day.energy?.[id]?.[n]});
       if (q.level === "beginner") return !k && stop(q, day, id, n) ? make("A soft push", null) : make(["A soft push, right for learning", "Pushes hard for a beginner", "Breaks hard: not for beginners", "Breaks very hard: not for beginners"][k], ["good", "care", "danger", "danger"][k]);
       if (arms < .2) return make(k ? "Far too much for your paddling fitness" : "A soft push, but far too much paddling for you", k ? "danger" : "care");
       if (arms < .9) return make(`${k ? "A lot of power, and" : "A soft push, but"} a lot of paddling for you`, "care");
@@ -572,7 +572,9 @@ function surfFacts(D) {
     return strength(day, spot, h) >= (beginner ? 2 : 3) || beginner && carries(day.h[spot][h]);
   }
 
-  return {at, row, verdict, danger, sizeWord: (spot, who, m) => sizeWord(person(who), spot, m), before, lower, level, board, stance, paddleFitness, ask, size, windWord, compass, range: (day, h, spot, who, score) => range(person(who), spot, day.h[spot][h][5], day.h[spot][h][0], score)};
+  // kJ of one wave per metre of crest, two digits: the same sum as build.incoming_energy, for one swell.
+  const energy = (metres, seconds) => +(1.025 * 9.81 ** 2 / (16 * Math.PI) * (metres * seconds) ** 2).toPrecision(2);
+  return {at, energy, row, verdict, danger, sizeWord: (spot, who, m) => sizeWord(person(who), spot, m), before, lower, level, board, stance, paddleFitness, ask, size, windWord, compass, range: (day, h, spot, who, score) => range(person(who), spot, day.h[spot][h][5], day.h[spot][h][0], score)};
 }
 // The whole vocabulary of web/icons.js. Only these names are used
 surfFacts.icons = ["wave", "sets", "left", "right", "both", "peel", "closeout", "power", "wind", "offshore", "onshore", "crossshore", "tide-up", "tide-down", "tide-high", "tide-low", "current", "crowd-1", "crowd-2", "crowd-3",

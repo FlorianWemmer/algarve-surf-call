@@ -11,7 +11,7 @@ const LEVELS = ['beginner', 'intermediate', 'advanced', 'expert'], NAME = {begin
 const spots = Object.assign(Object.create(null), Object.fromEntries(D.spots.map(s => [s.id, s])));
 const p2 = n => String(n).padStart(2, '0');
 // The number is strong, its unit small and grey behind it.
-const units = html => html.replace(/(\d)[ \u00a0](km\/h|min|mm|°C|m|s)(?![\w/])/g, '$1\u00a0<i class="u">$2</i>');
+const units = html => html.replace(/(\d)[ \u00a0](km\/h|min|mm|kJ|°C|m|s)(?![\w/])/g, '$1\u00a0<i class="u">$2</i>');
 const metres = x => x == null ? 'No data' : x.toFixed(1) + ' m';
 // Three short facts side by side.
 const stats = list => list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
@@ -832,10 +832,16 @@ function drawHour() {
     if (lead.includes(x)) {
       const l = x.lead, time = l.sub?.match(/\d\d:\d\d/)?.[0];
       if (l.sub && n.startsWith(l.sub)) n = n.slice(l.sub.length); else if (time) n = n.split(/(?<=\.) /).filter(s => !s.includes(time)).join(' ');
+      if (l.sub) n = n.split(/(?<=[.:]) /).filter(s => s.replace(/[.:]$/, '').toLowerCase() !== l.sub.toLowerCase()).join(' ').replace(/[.:]$/, '');
       if (l.unit && n.startsWith(`${l.value} ${l.unit}: `)) n = n.slice(`${l.value} ${l.unit}: `.length);
     }
     return n.replace(/^[\s.,:;]+/, '').replace(/^./, c => c.toUpperCase());
   };
+  // The word leads, the energy behind it is its measure (surfers and designer, 29 Dec 2026). Far ahead it is only about right, and a beginner needs the word alone.
+  if (!learner && f.power?.kj) {
+    const far = d.conf === 'low', here = `${far ? 'about ' : ''}${far ? +f.power.kj.toPrecision(1) : f.power.kj} kJ`, sea = sw?.[0] != null && F.energy(sw[0], sw[1]);
+    f.power = {...f.power, value: `${f.power.value}, ${here}`, note: `${f.power.note}. ${here[0].toUpperCase() + here.slice(1).replace(' kJ', '\u00a0kJ')} arrive here${sea ? `, ${sea} at sea` : ''}. Under 100 is gentle, over 600 heavy`};
+  }
   const others = (learner ? [f.power, f.shape, f.crowd, f.tide] : [f.shape, f.power, f.direction && {...f.direction, value: f.direction.value === 'Both' ? 'Left and right' : f.direction.value}, f.sets, f.paddle, f.crowd, r?.ok && f.waves, swell]).filter(x => x && !lead.includes(x));
   // Amber stands only where it changes the plan. A busy beach does not, and what the current already says is not said again.
   const tone = x => x.tone === 'danger' ? 'danger' : x.tone === 'care' && x.key !== 'crowd' && !(x.key === 'paddle' && /care|danger/.test(f.current?.tone)) ? 'care' : '';
@@ -985,9 +991,9 @@ function drawTable() {
   const d = day(), s = spots[S.spot], idx = d.light.map(h => D.hours.indexOf(h)), h = d.h[s.id];
   const now = clockNow(S.day) ?? -1, kind = i => [i === S.hour && 'sel', D.hours[i] + 1 <= now && 'past'].filter(Boolean).join(' ');
   const groups = [[['Your score', i => fit(s.id, i)?.toFixed(1)]],
-    [['Wave size, m', i => h[i][0]?.toFixed(1)], ['Period, s', i => h[i][5] ? Math.round(h[i][5]) : null], ['Sets every, min', i => { const x = d.rhythm?.[s.id][i]; return x && Math.round(x[0]); }]],
+    [['Wave size, m', i => h[i][0]?.toFixed(1)], ['Period, s', i => h[i][5] ? Math.round(h[i][5]) : null], ['Energy, kJ', i => d.energy?.[s.id][i]], ['Sets every, min', i => { const x = d.rhythm?.[s.id][i]; return x && Math.round(x[0]); }]],
     [['Wind, km/h', i => h[i][1]], ['Gusts, km/h', i => h[i][2]], ['Wind from', i => h[i][3] == null ? null : comp(h[i][3])]],
-    [['Tide, m', i => (.95 * d.sea[i] + 2.38).toFixed(1)], ['Swell at sea, m', i => d.swell[i]?.[0]?.toFixed(1)], ['Swell period, s', i => d.swell[i]?.[1] && Math.round(d.swell[i][1])], ['Swell from', i => d.swell[i]?.[2] == null ? null : comp(d.swell[i][2])]],
+    [['Tide, m', i => (.95 * d.sea[i] + 2.38).toFixed(1)], ['Swell at sea, m', i => d.swell[i]?.[0]?.toFixed(1)], ['Swell period, s', i => d.swell[i]?.[1] && Math.round(d.swell[i][1])], ['Swell energy, kJ', i => d.swell[i]?.[0] != null && F.energy(d.swell[i][0], d.swell[i][1])], ['Swell from', i => d.swell[i]?.[2] == null ? null : comp(d.swell[i][2])]],
     [['Current', i => d.current && ['weak', 'medium', 'strong', 'danger'][d.current[s.id][i]?.[2]]], ['Surfers', i => { const c = d.crowd?.[s.id][i]; return c && `${c[1]}–${c[2]}`; }], ['Air, °C', i => d.air[i]]]];
   box.innerHTML = `<table style="--n:${idx.length}"><thead><tr><th>Hour</th>${idx.map(i => `<th scope="col" class="${kind(i)}">${p2(D.hours[i])}</th>`).join('')}</tr></thead>${groups.map(rows => `<tbody>${rows.map(([t, get]) => `<tr><th scope="row">${t}</th>${idx.map(i => `<td class="${kind(i)}">${get(i) ?? '–'}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}</table>`;
   showHour();
@@ -1278,7 +1284,7 @@ function drawScene() {
   if (!S.mode) return;
   const s = spots[S.spot], h = at(s.id), d = day();
   const power = covered(h) && F.at(d, S.hour, s.id, profile).power;
-  const now = [['Time', p2(D.hours[S.hour]) + ':00'], ...(covered(h) ? [['Waves', units(d.conf === 'low' && F.row(d, s.id, profile, {spot: s.id, from: D.hours[S.hour], to: D.hours[S.hour] + 1})?.size?.range || metres(h[0]))], ...(power?.value ? [['Power', power.value]] : [])] : [])];
+  const now = [['Time', p2(D.hours[S.hour]) + ':00'], ...(covered(h) ? [['Waves', units(d.conf === 'low' && F.row(d, s.id, profile, {spot: s.id, from: D.hours[S.hour], to: D.hours[S.hour] + 1})?.size?.range || metres(h[0]))], ...(power?.value ? [['Power', units(power.kj && profile.level !== 'beginner' && d.conf !== 'low' ? `${power.value}, ${power.kj} kJ` : power.value)]] : [])] : [])];
   if ($('sceneNow')) $('sceneNow').innerHTML = stats(now);
   document.querySelectorAll(S.view === 'home' ? '#scene .slide' : '.slide').forEach(drawSlide);
   $('markers').hidden = !S.overview || S.mode === 'still';
