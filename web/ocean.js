@@ -4731,7 +4731,9 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       const bottom=$('readout').getBoundingClientRect().top-15;
       const lead=day().picks[S.level].spots[0];
       const backup=day().picks[S.level].plan_b?.spot;
-      const rank = m => m.spot.id===lead ? 100 : m.spot.id===backup ? 99 : fit(m.spot.id);
+      const daylight=day().light.includes(D.hours[S.hour]);
+      const score=m=>daylight && m.spot.levels.includes(S.level) ? fit(m.spot.id) : null;
+      const rank=m=>m.spot.id===lead ? 100 : m.spot.id===backup ? 99 : score(m)??-1;
       for (const m of [...markers].sort((a,b)=>rank(b)-rank(a))) {
         position(point,m.x,m.z).project(camera);
         const x=(1+point.x)*w/2, y=(1-point.y)*h/2;
@@ -4774,7 +4776,12 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         el.className=(side ? 'named' : 'pin')+(detail ? ' stats':'')+(side<0 ? ' west':'')+(m.spot.id===lead ? ' first':'');
         el.style.left=x+'px';
         el.style.top=y+'px';
-        el.setAttribute('aria-label',m.spot.name+' '+(summary || metres(row[0])));
+        const value=score(m), band=tier(value);
+        el.dataset.fit=value==null ? 'unknown' : band>=3 ? 'good' : band===2 ? 'fair' : 'low';
+        el.dataset.score=value==null ? '' : Math.round(value);
+        const rating=value==null ? 'No rating' : value+'/10 fit';
+        el.title=m.spot.name+' · '+rating;
+        el.setAttribute('aria-label',el.title+' · '+(summary || metres(row[0])));
       }
     }
   };
