@@ -1,7 +1,9 @@
 // The words of web/facts.js over every beach, day, hour and kind of surfer:  node engine/facts_check.js [data file, default data/today.json]
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), read = f => fs.readFileSync(path.join(root, f), "utf8").replace(/\r\n/g, "\n");
 const surfFacts = require("../web/facts.js"), recommend = require("./recommend.js");
-const D = JSON.parse(fs.readFileSync(process.argv[2] || path.join(root, "data/today.json"), "utf8")), untouched = JSON.stringify(D);
+const D = JSON.parse(fs.readFileSync(process.argv[2] || path.join(root, "data/today.json"), "utf8"));
+D.maps = JSON.parse(read("data/geo/beachmaps.json"));           // as on the page
+const untouched = JSON.stringify(D);
 const PEOPLE = [null, {level: "beginner"}, {level: "beginner", stance: "goofy", board: "fish", paddle: "strong"}, {level: "advanced"}, {level: "advanced", stance: "goofy", board: "fish", paddle: "building"},
   {level: "advanced", stance: "regular", board: "longboard", paddle: "strong"}, {level: "advanced", stance: "regular", board: "foam", paddle: "normal"}, {level: "expert"}, {level: "expert", stance: "goofy", board: "shortboard", paddle: "building"},
   {level: "intermediate"}, {level: "intermediate", stance: "goofy", board: "longboard", paddle: "strong"}];
@@ -24,6 +26,29 @@ const cell = (c, where) => {
   if (!surfFacts.icons.includes(c.icon)) fail("unknown icon", where, c.icon);
   if (!TONES.includes(c.tone)) fail("unknown tone", where, c.tone);
 };
+
+// One voice: the list, the sentence under the score and the facts of the hour the page of the beach opens with (middle() in app.js) use the same words
+const words = {};                                               // the same number is always the same word
+function agree1(D, F, day, id, who, level, win, row, v, tag) {
+  const n = D.hours.indexOf(win ? Math.floor((win.from + win.to) / 2) : 12), f = F.at(day, n, id, who);
+  if (!row || !f.ok) return;
+  const text = `${v.why} ${v.caution}`, note = x => x ? `${x.value} ${x.note}` : "", differ = (what, bad, card) => bad && fail(`${what}: the page contradicts itself`, tag, `${text} | ${card}`), has = re => re.test(text);
+  for (const key of ["size", "wind", "tide", "crowd", "direction"]) if ((row[key] || {}).text !== (f[key] || {}).value) fail(`${key}: list and facts differ`, tag, `${(row[key] || {}).text} / ${(f[key] || {}).value}`);
+  const wind = note(f.wind), gust = text.match(/gusts of (\d+)/), tide = text.match(/(high|low) tide/), power = note(f.power), size = f.size.note, at = text.match(/(strong|dangerous) current(?: at (\d\d))?/i);
+  differ("wind", gust && !(/^Gusty/.test(wind) && wind.includes(`gusts of ${gust[1]}`)), wind);
+  differ("wind", has(/bumpy waves|waves bumpy/) && !/bumpy/.test(wind) || has(/messy waves|waves messy/) && !/messy|no clean/.test(wind) || has(/^Smooth/) && /bumpy|messy|no clean/.test(wind) || has(/Too much wind/) && /^(Hardly|Light)/.test(wind), wind);
+  differ("tide", tide && (!f.tide || !f.tide.value.toLowerCase().startsWith(tide[0]) || f.tide.tone === "good"), note(f.tide));
+  if (f.power) differ("power", has(/steep(,| and) fast/) && /^Gentle/.test(power) || has(/weak waves|waves are weak/) && !/^Gentle/.test(power) || /^Gentle/.test(power) && /lot of power/.test(power), power);
+  differ("size", has(/good size/i) && !/good size|Could be|biggest/i.test(size), size);
+  for (const [said] of text.matchAll(/(a bit|too) (small|big) for (you|this beach|beginners)|(small|big) for a beginner|tiny but fine/gi)) differ("size", !size.toLowerCase().includes(said.toLowerCase()) && !has(/break all at once/), size);
+  if (f.crowd) differ("crowd", has(/busy|crowded/) && !/^(Busy|Crowded)/.test(f.crowd.value) || has(/quiet/) && !/^Quiet/.test(f.crowd.value), f.crowd.value);
+  if (at) { const card = (F.at(day, at[2] ? D.hours.indexOf(+at[2]) : n, id, who).current || {}).value || ""; differ("current", !card.toLowerCase().startsWith(at[1].toLowerCase()) && !has(/current is too strong/), card); }
+  if (f.shape) differ("close-outs", has(/some waves (that )?break all/) && f.shape.value !== "Some waves" || has(/(most|lot of) waves (that )?break all/) && f.shape.value !== "Most waves", f.shape.value);
+  const same = (key, word) => { if ((words[key] ||= word) !== word) fail("two words for one number", tag, `${key}: ${words[key]} / ${word}`); };
+  if (f.crowd && /about/.test(f.crowd.value)) same("crowd" + f.crowd.value.match(/\d+/)[0], f.crowd.value.split(",")[0]);
+  const board = JSON.stringify([level, (who || {}).board]), word = size.match(/(small|big) for (you|a beginner)|good size|tiny|Could be|biggest/i);
+  if (!f.stop && word && !/this beach/.test(size)) same(`${board} ${f.size.value}`, word[0].replace(/Could be|biggest/, "good size").toLowerCase());
+}
 
 function run(D, name, tidy = true) {
   const F = surfFacts(D), R = recommend(D);
@@ -77,7 +102,8 @@ function run(D, name, tidy = true) {
       });
       const x = wins[id], win = x && x.from != null ? {from: x.from, to: x.to, until: x.until} : null, score = x ? x.score : null;
       const row = F.row(day, id, who, win), v = F.verdict(day, id, who, win, score);
-      for (const key in row || {}) if (row[key]) { say(row[key].text, 22, `${tag} row ${key}`); cell(row[key], tag); }
+      for (const key in row || {}) if (row[key]) { say(row[key].text, 26, `${tag} row ${key}`); cell(row[key], tag); }
+      if (tidy) agree1(D, F, day, id, who, level, win, row, v, tag);
       say(v.why, 150, `${tag} why`); if (v.caution !== '') say(v.caution, 150, `${tag} caution`); if (v.limits !== null) say(v.limits, 110, `${tag} limits`); say(v.confidence.note, 90, `${tag} confidence`);
       const need = v.word === "Not today" && (v.limits || "").match(/(from|up to) ([\d.]+) m/), waves = v.why.match(/aves of ([\d.]+)/);
       if (need && waves && (need[1] === "up to" ? +waves[1] <= +need[2] : +waves[1] >= +need[2])) fail("no, though the size fits", tag, `${v.why} ${v.limits}`);
@@ -112,7 +138,7 @@ for (const [name, mine, engine] of [["LEARN", part("web/facts.js", "const LEARN 
 const F = surfFacts(D), R = recommend(D), agree = {size: [0, 0], ends: [0, 0], range: [0, 0], paddling: [0, 0]}, count = (k, same) => { agree[k][0] += same; agree[k][1]++; };
 for (const day of D.days) for (const s of D.spots) {
   for (const who of PEOPLE.slice(3)) if (s.levels.includes(who.level)) for (const h of day.light) {
-    const n = D.hours.indexOf(h), said = (R.score(who, day, s.id, h) || {}).reason || "", word = /small for/.test(said) ? /mall for/ : /big for/.test(said) ? /biggest|Could be|Too big/ : /your size|good size/.test(said) ? /biggest|Could be/ : null;
+    const n = D.hours.indexOf(h), said = (R.score(who, day, s.id, h) || {}).reason || "", word = /small for/.test(said) ? /mall for/ : /big for/.test(said) ? /biggest|Could be| big / : /your size|good size/.test(said) ? /biggest|Could be|this beach/ : null;
     if (word) count("size", word.test(F.at(day, n, s.id, who).size.note));
   }
   for (const level of Object.keys(D.people.levels)) {
@@ -123,7 +149,7 @@ for (const day of D.days) for (const s of D.spots) {
     }
     if (first && day.picks[level].works) { const mine = F.range(day, D.hours.indexOf(Math.floor((b[0] + b[1]) / 2)), s.id, {level}, b[2]); count("range", mine !== null && mine.every((v, i) => Math.abs(v - day.picks[level].works[i]) <= .3)); }
     const plan = (day.picks[level].plan || {})[s.id];
-    if (plan && level !== "beginner") { const mine = F.at(day, D.hours.indexOf(Math.floor((b[0] + b[1]) / 2)), s.id, {level}).paddle; if (mine) count("paddling", {easy: "Easy", normal: "Medium", hard: "Hard work"}[plan.paddle.word] === mine.value); }
+    if (plan && level !== "beginner") { const mine = F.at(day, D.hours.indexOf(Math.floor((b[0] + b[1]) / 2)), s.id, {level}).paddle; if (mine) count("paddling", {easy: "Short", normal: "Medium", hard: "Hard work"}[plan.paddle.word] === mine.value); }
   }
 }
 for (const [k, [same, all]] of Object.entries(agree)) if (all && same / all < .9) fail("against the engine", k, `${same} of ${all}`);

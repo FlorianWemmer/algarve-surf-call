@@ -70,7 +70,7 @@ This is a hobby forecast, not safety advice.
 - Look at the water for 15 minutes before you paddle out, and never surf alone.
 - Beginners: only small days (up to about waist high), sandy beaches, best with an instructor or a local surf school.
 - Keep away from the foot of the cliffs: rockfall is common on this coast.
-- Most of these beaches have no lifeguards in winter. Check the official sea warnings at [ipma.pt](https://www.ipma.pt).
+- Check the official sea warnings at [ipma.pt](https://www.ipma.pt).
 
 ## Data and credits
 

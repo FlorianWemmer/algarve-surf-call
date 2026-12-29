@@ -31,7 +31,7 @@ B = {
     dict(at=(222, -62), dir="Rl", lv=INT, sure="seen", r=35, name="North end", who="Intermediate and better", text="Most reliable peak and the usual crowd. Smallest waves of the bay."),
     dict(at=(30, -62), dir="B", lv=BEG, sure="seen", r=40, name="Middle", who="Beginners when small", text="First part to close out as the waves get bigger."),
     dict(s=110, dir="L", lv=ADV, sure="said", r=60, name="South end", who="Advanced", text="Biggest and steepest. Take the left, away from the rocks.")],
-    no=[dict(kind="rock", at=(-345, -50), r=(75, 45), turn=-10, name="Rocks and rip", text="After storms a strong rip runs out here, beside rocks under the water.")],
+    no=[dict(kind="rock", at=(-345, -50), r=(75, 45), turn=-10, name="Rocks and current", text="After storms a strong current runs out here, beside rocks under the water.")],
     marks=[("Harbour", 452, 28)]),
 "arrifana-point": dict(box=(-480, 190, -190, 190), sand="b8a898", photo=-.4, peaks=[
     dict(at=(50, 32), run=-98, dir="R", lv=EXP, sure="said", r=30, name="Kangaroos", who="Experts only", text="Runs along the rocks for 50 to 150 m, more on the best days. Take-off in front of a rock.")],
@@ -40,12 +40,12 @@ B = {
 "vale-figueira": dict(box=(-480, 280, -260, 100), sand="b7a89a", photo=-.8, peaks=[
     dict(s=300, dir="L", lv=INT, sure="said", r=80, name="South side", who="Intermediate and better", text="A left on the south half. Best at mid tide, rising."),
     dict(s=500, dir="B", lv=INT, sure="guess", r=90, name="Shifting banks", who="Confident, and only when small", text="The banks move with every swell. Look from the top first.")],
-    no=[dict(kind="rip", s=690, name="Rip", text="Water runs out through a gap at the north end of the sand."), dict(kind="rock", at=(150, -165), r=(95, 38), turn=2, name="Rock shelf", text="Rock instead of sand from here on.")]),
+    no=[dict(kind="rip", s=690, name="Current", text="Water runs out through a gap at the north end of the sand."), dict(kind="rock", at=(150, -165), r=(95, 38), turn=2, name="Rock shelf", text="Rock instead of sand from here on.")]),
 "bordeira": dict(box=(-420, 470, -270, 110), sand="ddc8b1", photo=-1, peaks=[
     dict(s=170, dir="R", lv=ADV, sure="said", r=70, name="River mouth", who="Advanced", text="Fast rights in front of the stream, mid to high tide. Worst current of the beach."),
     dict(s=330, dir="Lr", lv=ADV, sure="said", r=70, name="South end", who="Advanced", text="Peak off the headland, the left is longer. Gets the crowd."),
     dict(s=820, dir="B", lv=INT, sure="guess", r=90, name="Middle banks", who="Intermediate and better, when small", text="Banks about 300 m apart that move. More of them further north, with more space.")],
-    no=[dict(kind="rip", s=600, name="Rip", text="A gap between the banks, seen on 26 Dec. It moves."), dict(kind="rock", at=(-375, 5), r=(65, 50), turn=-35, name="Rocks", text="Rocks along the headland. After rain the river adds current here.")]),
+    no=[dict(kind="rip", s=600, name="Current", text="Runs out through a gap between the banks, seen on 26 Dec. It moves."), dict(kind="rock", at=(-375, 5), r=(65, 50), turn=-35, name="Rocks", text="Rocks along the headland. After rain the river adds current here.")]),
 "carrapateira-left": dict(brk=45, exit=250, box=(-190, 470, -210, 230), sand="e8d6be", photo=-.8, peaks=[
     dict(at=(66, 100), run=113, dir="L", lv=EXP, sure="said", r=35, name="The left", who="Experts only", text="Below the viewpoint, can barrel. Take-off close to the cliff and to rocks.")],
     no=[dict(kind="rock", at=(20, -50), r=(170, 42), turn=3, name="Rocks and cliff", text="Scattered rocks under the cliff, all along the inside.")],
@@ -53,20 +53,20 @@ B = {
 "amado": dict(box=(-400, 400, -260, 120), sand="c8af99", photo=-.4, peaks=[
     dict(s=695, dir="R", lv=INT, sure="said", r=50, name="North end", who="Intermediate", text="The longer right. First choice in north wind."),
     dict(at=(66, -100), dir="L", lv=INT, sure="seen", r=30, name="Below the car park", who="Intermediate", text="A left over a rock that never shows."),
-    dict(at=(-36, -82), dir="B", lv=INT, sure="seen", r=35, name="Middle", who="Intermediate and better", text="Beside the main rip."),
+    dict(at=(-36, -82), dir="B", lv=INT, sure="seen", r=35, name="Middle", who="Intermediate and better", text="Beside the main current."),
     dict(at=(-282, -9), dir="B", lv=ADV, sure="seen", r=50, name="South end", who="Advanced", text="Hollower, fewer people. Ten minutes on foot.")],
-    no=[dict(kind="rip", s=425, name="Rip", text="The main rip of the beach. Strong from head high up."), dict(kind="rock", at=(345, -72), r=(62, 40), turn=20, name="Rocks", text="Hidden rocks, some never show."), dict(kind="rock", at=(-470, 55), r=(60, 60), name="Rocks", text="Rocks at the south end.")]),
+    no=[dict(kind="rip", s=425, name="Current", text="The main current of the beach, out to sea. Strong from head high up."), dict(kind="rock", at=(345, -72), r=(62, 40), turn=20, name="Rocks", text="Hidden rocks, some never show."), dict(kind="rock", at=(-470, 55), r=(60, 60), name="Rocks", text="Rocks at the south end.")]),
 "cordoama": dict(box=(-420, 520, -310, 70), sand="d1b5a0", photo=-1.6, peaks=[
     dict(s=830, dir="B", lv=INT, sure="said", r=60, name="Main peak", who="Intermediate, beginners inside", text="In front of the beach access. Gets the crowd."),
     dict(s=330, dir="R", lv=ADV, sure="said", r=80, name="South end", who="Advanced", text="Cleaner rights towards Castelejo, over hidden rocks."),
     dict(s=1130, dir="B", lv=INT, sure="guess", r=90, name="North peaks", who="Intermediate and better", text="Fewer people the further you walk."),
     dict(at=(230, 25), dir="B", k=.6, lv=EXP, sure="guess", r=80, name="Outer bank", who="Experts, on bigger days", text="Breaks further out when it is big.")],
-    no=[dict(kind="rip", s=560, name="Rip", text="100 to 200 m south of the access, seen on 24 Dec.")]),
+    no=[dict(kind="rip", s=560, name="Current", text="Runs out 100 to 200 m south of the access, seen on 24 Dec.")]),
 "castelejo": dict(box=(-330, 430, -290, 110), sand="ccae99", photo=-.8, peaks=[
     dict(s=375, dir="B", lv=INT, sure="said", r=50, name="Centre", who="Intermediate, beginners when tiny", text="In front of the car park, between the rocks. Tight take-off."),
     dict(s=120, dir="L", lv=ADV, sure="said", r=60, name="South end", who="Advanced", text="Shallow left off the south rocks, with a current beside them."),
     dict(s=565, dir="R", lv=ADV, sure="said", r=60, name="North rocks", who="Advanced, who know the rocks", text="A right away from the big rock. Many hidden rocks from here to Cordoama.")],
-    no=[dict(kind="rock", at=(-55, -88), r=(42, 32), name="Rock", text="Nearly covered at high tide."), dict(kind="rock", at=(355, -45), r=(82, 62), name="Big rock", text="The current pulls along it. Keep 60 m off."), dict(kind="rip", at=(-228, -80), len=200, turn=-4, name="Rip", text="Runs out along the south headland.")]),
+    no=[dict(kind="rock", at=(-55, -88), r=(42, 32), name="Rock", text="Nearly covered at high tide."), dict(kind="rock", at=(355, -45), r=(82, 62), name="Big rock", text="The current pulls along it. Keep 60 m off."), dict(kind="rip", at=(-228, -80), len=200, turn=-4, name="Current", text="Runs out along the south headland.")]),
 "ponta-ruiva": dict(box=(-310, 370, -290, 170), sand="b8a18f", photo=0, peaks=[
     dict(at=(-103, 112), run=140, dir="L", lv=INT, sure="said", r=40, name="The point", who="Longboards when small, advanced with size", text="A long left off the red rock, 100 to 250 m."),
     dict(s=390, dir="B", lv=INT, sure="said", r=70, name="Middle", who="Intermediate", text="Peaks over sand. Works on small swell."),
@@ -79,12 +79,12 @@ B = {
     dict(s=65, dir="L", lv=EXP, sure="said", r=40, name="The wedge", who="Bodyboarders. Leave it to them", text="A heavy left under the east cliff."),
     dict(s=265, dir="B", lv=ADV, sure="said", r=60, name="Middle banks", who="Advanced", text="Shallow banks that shift. Walk away from the stairs for space."),
     dict(s=400, dir="R", lv=ADV, sure="guess", r=70, name="West side", who="Advanced", text="Mellower rights on a rising tide.")],
-    no=[dict(kind="rip", s=165, name="Rip", text="Runs out between the two banks."), dict(kind="rock", at=(262, 60), r=(38, 85), turn=22, name="Caves", text="On big days the current pulls towards the caves in this cliff.")]),
+    no=[dict(kind="rip", s=165, name="Current", text="Runs out between the two banks."), dict(kind="rock", at=(262, 60), r=(38, 85), turn=22, name="Caves", text="On big days the current pulls towards the caves in this cliff.")]),
 "tonel": dict(exit=105, box=(-300, 370, -260, 110), sand="b19986", photo=.2, peaks=[
     dict(s=130, dir="B", lv=ADV, sure="said", r=65, name="South side", who="Advanced and expert", text="Bigger and stronger, towards the fortress."),
     dict(at=(42, 52), k=.5, dir="B", lv=EXP, sure="said", r=40, name="At the rock", who="Experts, on big days", text="Hollow left, wedging right, in front of the rock."),
     dict(s=520, dir="Rl", lv=ADV, sure="said", r=65, name="North side", who="Advanced", text="Usually smaller but punchy. Rocks in the shore break.")],
-    no=[dict(kind="rock", at=(60, -28), r=(48, 46), name="Big rock", text="Small rocks around it show only at low tide."), dict(kind="rip", s=215, name="Rip", text="Runs out through the gap left of the big rock.")]),
+    no=[dict(kind="rock", at=(60, -28), r=(48, 46), name="Big rock", text="Small rocks around it show only at low tide."), dict(kind="rip", s=215, name="Current", text="Runs out through the gap left of the big rock.")]),
 "mareta": dict(box=(-430, 430, -250, 110), sand="bba28c", photo=-.4, peaks=[
     dict(s=430, dir="B", lv=BEG, sure="said", r=80, name="Middle", who="Beginners and intermediate", text="Over sand. Long lulls, then a few big ones.")],
     no=[dict(kind="rock", at=(-375, 60), r=(48, 110), turn=-28, name="Hidden rocks", text="Rocks under the water at the east end."), dict(kind="rock", at=(365, 50), r=(58, 70), turn=30, name="Hidden rocks", text="Rocks under the water at the west end.")]),
@@ -99,7 +99,7 @@ B = {
     dict(at=(8, 8), k=0, w=(0, 0), dir="B", lv=ADV, sure="guess", r=35, name="Middle", who="Rarely worth it", text="Short beach break.")],
     no=[dict(kind="rock", at=(-68, 15), r=(28, 58), turn=-18, name="Rocks", text="The current runs onto these rocks."), dict(kind="rock", at=(92, 92), r=(30, 58), turn=24, name="Never go right", text="Rock that shows only below mid tide. The local guide says never go right here.")]),
 "zavial-point": dict(box=(-270, 340, -310, 160), sand="ad9988", photo=-.4, peaks=[
-    dict(at=(172, 82), run=-127, dir="R", lv=EXP, sure="said", r=35, name="Z-Point", who="Experts only", text="Hollow right along the rocks. Tight local crew, mostly bodyboarders.")],
+    dict(at=(172, 82), run=-127, dir="R", lv=EXP, sure="said", r=35, name="Zavial point", who="Experts only", text="Hollow right along the rocks. Tight local crew, mostly bodyboarders.")],
     no=[dict(kind="rock", at=(182, 12), r=(34, 100), turn=48, name="Rocks", text="The wave breaks towards these rocks.")],
     marks=[("Zavial beach", -190, -150)]),
 "zavial-beach": dict(box=(-390, 360, -200, 150), sand="ac9988", photo=-.4, peaks=[
@@ -129,7 +129,7 @@ B = {
     dict(s=690, dir="B", lv=INT, sure="said", r=80, name="Centre", who="Intermediate", text="Faster, over sand and rock."),
     dict(s=360, dir="L", lv=INT, sure="said", r=60, name="East reef", who="Intermediate", text="Needs swell from the east."),
     dict(s=230, dir="B", lv=BEG, sure="said", r=80, name="East sand", who="Beginners", text="Sand from the first restaurant to the left end.")],
-    no=[dict(kind="rock", at=(395, -85), r=(135, 38), turn=0, name="Rock shelf", text="Rock and urchins, bare at low tide."), dict(kind="rip", s=880, name="Rip", text="Runs out through the gap beside the rock shelf.")]),
+    no=[dict(kind="rock", at=(395, -85), r=(135, 38), turn=0, name="Rock shelf", text="Rock and urchins, bare at low tide."), dict(kind="rip", s=880, name="Current", text="Runs out through the gap beside the rock shelf.")]),
 "meia-praia": dict(box=(-420, 340, -270, 260), sand="dbd1bf", photo=-.6, peaks=[
     dict(s=800, dir="R", lv=BEG, sure="said", r=50, name="Harbour wall", who="Everyone. Most crowded", text="A right off the wall, low to mid tide."),
     dict(s=330, dir="B", lv=BEG, sure="said", r=110, name="Central beach", who="Beginners", text="Small peaks with space, 4 km of them.")],
@@ -141,7 +141,7 @@ B = {
 "praia-da-rocha": dict(box=(-330, 470, -310, 210), sand="d8c8b2", photo=-1.6, peaks=[
     dict(s=110, dir="Lr", lv=ADV, sure="said", r=50, name="At the jetty", who="Advanced and expert", text="Steep left beside the breakwater, hollow with size. Rights next to it."),
     dict(s=620, dir="B", lv=BEG, sure="said", r=110, name="Middle", who="Beginners and intermediate", text="Sand without rocks. Use it in south-east wind.")],
-    no=[dict(kind="rip", at=(-208, 95), len=210, turn=-14, name="Rip", text="Runs out along the breakwater.")]),
+    no=[dict(kind="rip", at=(-208, 95), len=210, turn=-14, name="Current", text="Runs out along the breakwater.")]),
 }
 
 WALK = {"arrifana": "On the clifftop. 5 minutes down, a stiff climb back.", "arrifana-point": "Same car park as the beach, on the clifftop.",
@@ -157,7 +157,7 @@ WALK = {"arrifana": "On the clifftop. 5 minutes down, a stiff climb back.", "arr
 
 # Where beginners stand, the place only: the hour is chosen elsewhere on the page.
 STAND = {"arrifana": "Middle of the beach, 250 m or more from the harbour corner.", "zavial-beach": "East third of the beach, 100 m or more from the rocks.",
-         "amado": "North of the middle, between the rip in the centre and the rocks at the north end.", "mareta": "Middle of the bay, away from the rocks at both ends.",
+         "amado": "North of the middle, between the current in the centre and the rocks at the north end.", "mareta": "Middle of the bay, away from the rocks at both ends.",
          "cordoama": "In front of the beach access, in the white water.", "bordeira": "Middle of the beach. If the water pulls you sideways or out, get out and move 100 m.",
          "castelejo": "Middle of the beach, between the rocks.", "martinhal": "Middle of the beach.", "meia-praia": "Central beach, 400 m or more from the wall.",
          "porto-de-mos": "Left half of the beach, over sand.", "salema": "Middle of the beach, away from the rocks at both ends.", "burgau": "Middle of the beach, between the two reefs.",

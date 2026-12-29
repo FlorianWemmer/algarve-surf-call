@@ -4,14 +4,15 @@
    m.update({hour: 4})      any of the options again; also after survey.beaches has arrived
    m.legend                 [{key, n, kind, title, text, tone, mark, fit, quiet}] for the list beside the map: exactly what is drawn, mark is the same
                             sign as on the map. kind: out, stand (where beginners stay), stop (not for this level now), peak, in, avoid,
-                            current, park. fit, only for peaks: "For you", "Easier" or "Above your level"; those for you come first.
+                            current, park. fit, only for peaks: "For you" or in two or three words why not; those for you come first.
    m.highlight(key)         brings one item forward; without a key everything is equal again
    m.source                 where it comes from, in one line
    m.note                   what the signs on this map mean, at most 140 characters
    m.destroy()
    host fires "bm-select" with {key} when somebody taps an item, "bm-legend" when the list has changed.
 
-   score, if given: this level's score at the hour; at 0 no peak is "For you".
+   score, if given: this level's score at the hour; at 0 no peak is "For you". good: false when the beach does not suit today: then neither.
+   stop: F.at().stop of web/facts.js, who has to stay out. The map uses its words and never has a limit of its own.
    spot: an entry of D.spots or its id. day: an entry of D.days or its number. hour: number in D.hours.
    Land and dry sand are the aerial picture land/<id>.webp, water is drawn from the survey of the sea floor for the tide of the
    hour, with white water where its sets break (in water 1.28 times as deep as their face). Places: data/geo/beachmaps.json. */
@@ -49,6 +50,7 @@ function beachMap(host, opts) {
   };
   const tide = i => { const z = day().sea; return z ? z[i == null ? S.hour : i] : -.4; };
   const fits = lv => { const s = (S.D.spots || []).find(x => x.id === id()); return !s || !s.levels || s.levels.includes(lv); };
+  const halt = () => S.stop && S.stop.tone && S.stop;
   const face = i => { const r = (day().h || {})[id()], c = r && r[i == null ? S.hour : i]; return c && c[0] || 0; };
   const local = p => {                                            // latitude, longitude -> metres right and out
     const m = M(), e = (p[1] - m.at[1]) * KX, n = (p[0] - m.at[0]) * KY, c = Math.cos(m.view * RAD), s = Math.sin(m.view * RAD);
@@ -308,13 +310,12 @@ function beachMap(host, opts) {
       return face() > m.max[0] ? no("Too big for beginners at this hour. Stay on the sand.") : {stand: 1, title: "Stay here, waist deep", none: m.stand[3]};
     }
     if (!all) return {later: 1, ...open(past ? "This day is over." : "Too far ahead to say. The way out shows from three days before.")};
-    if (!w) return stop("No surf at this hour", "No light, a storm or no forecast.");
+    if (!w) return {...stop("No surf at this hour", "No light, a storm or no forecast."), calm: 1};
     if (now && now[2] === 3) return stop("Dangerous current", "Faster than most can paddle. No way out shown.");
-    if (lv === "intermediate" && !fits(lv)) return stop("Not for intermediates", "Rocks, steep waves or a difficult way in. For advanced surfers.");
-    if (face() > m.max[rank]) return stop("Too big now", "Wait for smaller waves or choose another beach.");
-    if (/^Too big/.test(w.text)) return stop("Too big now", "Wait for smaller waves or choose another beach.");
+    if (halt()) return {...stop(halt().title, halt().text), calm: !/^Stay out/.test(halt().title)};
+    if (/^Too big/.test(w.text)) return open("We know no way out at this size. Watch where others paddle out.");
     if (!w.ok) return open(plain(w.text), m.hint.find(h => rank > 1 && w.text.includes("easier: " + h[3]) && (rank === 3 || !h[4])));      // the place the text names, never as a line
-    if (!w.levels.includes(lv)) return stop("Experts only", "No way out shown for your level here.");
+    if (!w.levels.includes(lv)) return open("We know no way out for your level at this size. Watch where others paddle out.");
     if (!m.low && tide() < -.8) return open("At low tide the usual way out rarely helps.");
     const line = w.line.map(local), at = S.D.hours.indexOf(w.h), g = readGround();
     if (m.way && at >= 0) {                                       // drawn for one hour of the day: move the outer end to this hour's break
@@ -346,9 +347,10 @@ function beachMap(host, opts) {
   };
   const head = (x, y, a, s, cls) => `<path class="${cls}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" d="M0 ${-s}L${f1(s * .82)} ${f1(s * .62)}L0 ${f1(s * .22)}L${f1(-s * .82)} ${f1(s * .62)}Z"/>`;
   // The signs. The list beside the map shows the very same ones.
-  const SIGN = {out: "M0 5.5V-5.5M-4.7-.9L0-5.6 4.7-.9", in: "M0-5.5V5.5M-4.7 .9L0 5.6 4.7 .9", stand: "M-5 .5L-1.6 3.9 5.2-3.6", avoid: "M0-5.4V.8M0 4.9V5", stop: "M0-5.4V.8M0 4.9V5", current: "M-4.6 5L0 .8 4.6 5M-4.6-.6L0-4.8 4.6-.6",
+  const SIGN = {out: "M0 5.5V-5.5M-4.7-.9L0-5.6 4.7-.9", in: "M0-5.5V5.5M-4.7 .9L0 5.6 4.7 .9", stand: "M-5 .5L-1.6 3.9 5.2-3.6", avoid: "M0-5.4V.8M0 4.9V5", stop: "M0-5.4V.8M0 4.9V5", rock: "M0-5.4V.8M0 4.9V5", current: "M-4.6 5L0 .8 4.6 5M-4.6-.6L0-4.8 4.6-.6",
     later: "M0-5V.4L3.6 2.6", look: "M-7 0C-3.6-5.6 3.6-5.6 7 0 3.6 5.6-3.6 5.6-7 0ZM0-.1V.1"};
-  const SHAPE = {out: "bm-start", in: "bm-end", stand: "bm-ok", avoid: "bm-bang", stop: "bm-bang", current: "bm-bang", hint: "bm-maybe", peak: "bm-dot", later: "bm-calm", look: "bm-calm", park: "bm-calm"};
+  const SHAPE = {out: "bm-start", in: "bm-end", stand: "bm-ok", avoid: "bm-bang", stop: "bm-bang", rock: "bm-rock", current: "bm-calm",      // red only where the sea can carry you away or nobody of this level should go in
+    hint: "bm-maybe", peak: "bm-dot", later: "bm-calm", look: "bm-calm", park: "bm-calm"};
   const sign = (kind, x, y, r, n = "") => `<circle class="${SHAPE[kind]}" cx="${f1(x)}" cy="${f1(y)}" r="${r}"/>` + (SIGN[kind] ? `<path class="bm-s bm-s-${SHAPE[kind].slice(3)}" transform="translate(${f1(x)} ${f1(y)}) scale(${f1(r / 1.3) / 10})" d="${SIGN[kind]}"/>` : `<text class="bm-n bm-n-${SHAPE[kind].slice(3)}" x="${f1(x)}" y="${f1(y)}" dy=".355em" font-size="${r > 14 ? 16 : 14}">${n}</text>`);
   const badge = (kind, n, quiet) => `<svg class="bm-mark${quiet ? " bm-quiet" : ""}" width="32" height="32" viewBox="-16 -16 32 32" aria-hidden="true">${sign(kind, 0, 0, quiet ? 12 : kind === "in" || kind === "hint" ? 13 : 14, n)}</svg>`;
   const group = (key, inner, more = "", also = "") => `<g class="bm-i${lit && (lit === key || lit === also) ? " on" : ""}${more}" data-k="${key}"${also ? ` data-also="${also}"` : ""}>${inner}</g>`;
@@ -376,7 +378,7 @@ function beachMap(host, opts) {
     // what to keep away from
     m.no.forEach((q, i) => {
       const key = "avoid" + (i + 1);
-      list.push({key, n: null, kind: "avoid", title: q.n, text: q.t, tone: "warn", at: /\b(left|right|middle|end|cliff)\b/i.test(q.t + q.n) || Math.abs(q.p[0]) < 60 ? "" : q.p[0] > 0 ? " On the right." : " On the left."});
+      list.push({key, n: null, kind: "avoid", sign: q.k === "rip" ? "avoid" : "rock", title: q.n, text: q.t, tone: "warn", at: /\b(left|right|middle|end|cliff)\b/i.test(q.t + q.n) || Math.abs(q.p[0]) < 60 ? "" : q.p[0] > 0 ? " On the right." : " On the left."});
       if (q.k === "rip") {
         const a = readGround() ? step(edge(q.p, q.a), q.a, 8) : q.p, l = q.len * clamp(.55 + face() * .3, .7, 1.25), w0 = Math.max(9, 15 * k), b = step(a, q.a, l);
         const A = [X(a), Y(a)], B = [X(b), Y(b)], n = [Math.cos(q.a * RAD), Math.sin(q.a * RAD)], w1 = w0 * 1.9, mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
@@ -385,17 +387,17 @@ function beachMap(host, opts) {
         back.push(group(key, `<path class="bm-no" d="M${a1}Q${m1} ${b1}Q${f1(B[0] + Math.sin(q.a * RAD) * w1 * .9)} ${f1(B[1] - Math.cos(q.a * RAD) * w1 * .9)} ${b2}Q${m2} ${a2}Z"/><path class="bm-ripline" d="${path([from, tip])}"/>${head(tip[0], tip[1], q.a, small ? 8 : 10, "bm-riphead")}`, "", c && c[3] === "middle channels" ? "current" : ""));
         if (inFrame(mx, my, 4) || inFrame(A[0], A[1], 4)) { shown.add(key); if (c && c[3] === "middle channels") shown.add("current"); }
         for (const t of [.12, .3, .5, .7, .88]) thing(mix(A[0], B[0], t), mix(A[1], B[1], t), w0 * (t < .2 ? 3.6 : 2.2), l * k / 5, key);
-        names.push({text: "Rip", kind: "avoid", key, rank: 1, spots: [.5, .6, .4, .7, .3, .8, .2, .95, .05].map(t => [mix(A[0], B[0], t), mix(A[1], B[1], t)])});
+        names.push({text: q.n, kind: "avoid", key, rank: 1, spots: [.5, .6, .4, .7, .3, .8, .2, .95, .05].map(t => [mix(A[0], B[0], t), mix(A[1], B[1], t)])});
       } else {
         const x = X(q.p), y = Y(q.p), rx = Math.max(13, q.r[0] * k), ry = Math.max(13, q.r[1] * k), blob = [], [ex, ey] = extent(q).map(r => Math.max(13, r * k));
         if (x + ex < 12 || x - ex > W - 12 || y + ey < 12 || y - ey > H - 12) return;
         shown.add(key);
         for (let j = 0; j < 12; j++) { const t = j * 30 * RAD, s = 1 + .09 * Math.sin(j * 2.4 + i * 1.7 + 1); blob.push([rx * Math.cos(t) * s, ry * Math.sin(t) * s]); }
         const loop = blob.map((p, j) => { const n = blob[(j + 1) % 12]; return `${j ? "" : `M${f1((blob[11][0] + p[0]) / 2)} ${f1((blob[11][1] + p[1]) / 2)}`}Q${f1(p[0])} ${f1(p[1])} ${f1((p[0] + n[0]) / 2)} ${f1((p[1] + n[1]) / 2)}`; }).join("") + "Z";
-        back.push(group(key, `<path class="bm-no" transform="translate(${f1(x)} ${f1(y)}) rotate(${q.a})" d="${loop}"/>`));
+        back.push(group(key, `<path class="bm-no bm-hard" transform="translate(${f1(x)} ${f1(y)}) rotate(${q.a})" d="${loop}"/>`));
         thing(x, y, ex * 1.9, ey * 1.9, key);
         const c0 = Math.cos(q.a * RAD), s0 = Math.sin(q.a * RAD);
-        names.push({text: q.k === "boat" ? "Boats" : q.n, kind: "avoid", key, rank: 1, spots: [[0, 0], [.35, 0], [-.35, 0], [0, .4], [0, -.4], [.65, 0], [-.65, 0], [.45, .45], [-.45, .45], [.45, -.45], [-.45, -.45], [.85, 0], [-.85, 0], [0, .8], [0, -.8]].map(([a, b]) => [x + a * rx * c0 - b * ry * s0, y + a * rx * s0 + b * ry * c0])});
+        names.push({text: q.n, kind: "avoid", sign: "rock", key, rank: 1, spots: [[0, 0], [.35, 0], [-.35, 0], [0, .4], [0, -.4], [.65, 0], [-.65, 0], [.45, .45], [-.45, .45], [.45, -.45], [-.45, -.45], [.85, 0], [-.85, 0], [0, .8], [0, -.8]].map(([a, b]) => [x + a * rx * c0 - b * ry * s0, y + a * rx * s0 + b * ry * c0])});
       }
     });
 
@@ -403,7 +405,7 @@ function beachMap(host, opts) {
     if (c && c[2]) {
       const [along, off, word, where] = c, len = [18, 22, 30, 38][word] * (small ? .84 : 1), arrows = [];
       const sea = q => q[3] ? q : step(edge(q, q[2]), q[2], 34);
-      if (Math.abs(along) >= .1) for (const q of m.flow.m) { const p = sea(q); arrows.push([X(p), Y(p), q[2] + (along > 0 ? 90 : -90), 1]); }
+      if (Math.abs(along) >= .2) for (const q of m.flow.m) { const p = sea(q); arrows.push([X(p), Y(p), q[2] + (along > 0 ? 90 : -90), 1]); }
       for (const side of ["l", "r"]) if (where === "both ends" || where === (side === "l" ? "left end" : "right end")) { const q = m.flow[side], p = step(sea(q), q[2], q[3] ? 0 : 14); arrows.push([X(p), Y(p), q[2], 0]); }
       if (!arrows.length && !shown.has("current")) for (const q of m.flow.m) { const p = sea(q); arrows.push([X(p), Y(p), q[2], 1]); }      // no push and no fixed place: out, all along
       flow = () => {                                              // where nothing else is, two along the beach at most
@@ -423,26 +425,30 @@ function beachMap(host, opts) {
         if (!draw.length) draw = free(nudged);
         if (!draw.length) draw = free(nudged, true).slice(0, 1);      // crowded: one arrow at least
         if (!draw.length) return "";
+        if (Math.abs(along) >= .2 && !draw.some(q => q[3])) { const side = nudged.filter(q => q[3]), more = free(side); draw = draw.concat((more.length ? more : free(side, true)).slice(0, 1)); }      // "to the right" beside the map needs its arrow
         shown.add("current");
         const wing = small ? 5 : 6, count = [2, 2, 3, 4][word], one = i => { const y = i * (len - wing) / (count - 1) - len / 2; return `M${-wing} ${f1(y + wing * .8)}L0 ${f1(y)}L${wing} ${f1(y + wing * .8)}`; }, d = [...Array(count)].map((_, i) => one(i)).join("");
         return group("current", draw.map(([x, y, a]) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" class="bm-flow${word === 3 ? " bm-bad" : ""}"><path class="bm-flowback" d="${d}"/><path class="bm-flowline" d="${d}"/></g>`).join(""));
       };
       const w = ["Weak", "Medium", "Strong", "Dangerous"][word];
-      const push = Math.abs(along) < .1 ? "Little push along the beach" : `Pushes ${along > 0 ? "right" : "left"} along the beach`;
+      const push = Math.abs(along) < .2 ? "Little push along the beach" : `Pushes ${along > 0 ? "right" : "left"} along the beach`;
       const goes = {"left end": "goes out at the left end", "right end": "goes out at the right end", "both ends": "goes out at both ends", "middle channels": "goes out through the gaps", spread: "seeps out all along"}[where] || "";
       list.push({key: "current", n: null, kind: "current", title: w + " current", text: `${push}${goes ? ", " + goes : ""}.` + (word === 3 ? " Faster than most can paddle." : word === 2 ? " Faster than tired arms." : ""), tone: word === 3 ? "warn" : null});
     }
 
     // the peaks: not for beginners, they get the place to stand
     const tail = route.line && [X(route.line[route.line.length - 1]), Y(route.line[route.line.length - 1])];
-    const wild = c && c[2] === 3, turned = ((day().incidence || {})[id()] || [])[S.hour], fair = !route.stop && !wild && fits(S.level) && !(S.score != null && S.score <= 0) && face() <= m.max[rank], fit = suits(rank);
-    const order2 = m.peaks.map((_, i) => i).sort((a, b) => fit[b] - fit[a] || a - b);      // their numbers follow the list: yours, easier ones, those above your level. The same all day
-    const yours = m.peaks.map((q, i) => fair && fit[i] === 1 && !(turned && turned[0] > -10 && /swell from the east/.test(q.t)));
+    const wild = c && c[2] === 3, turned = ((day().incidence || {})[id()] || [])[S.hour], fair = !route.stop && !wild && fits(S.level) && S.good !== false && !(S.score != null && S.score <= 0), fit = suits(rank);
+    const from = t => t && t[0] > -10, asleep = q => /swell from the east/.test(q.t), turns = ((day().incidence || {})[id()] || []).filter(Boolean), sleeps = turns.filter(from).length * 2 > turns.length;      // a peak that needs east swell, on a day mostly without
+    const reef = q => rank <= 1 && (/reef|ledge|urchin/i.test(q.n + " " + q.t) || /rock/i.test(q.t) && !/sand/i.test(q.t)) ? 1 : 0;
+    const order2 = m.peaks.map((q, i) => ({i, f: fit[i] === 1 && sleeps && asleep(q) ? .5 : fit[i], r: reef(q)})).sort((a, b) => b.f - a.f || a.r - b.r || a.i - b.i).map(x => x.i);      // their numbers follow the list: yours, sand before reef for those who still learn, easier ones, those above your level. The same all day
+    const yours = m.peaks.map((q, i) => fair && fit[i] === 1 && !(from(turned) && asleep(q)));
+    const reason = (q, i) => yours[i] ? "For you" : q.lv > rank ? "Above your level" : /bodyboard/i.test(q.who) && reach(q) < 0 ? "For bodyboarders" : reach(q) < 0 ? "Rarely worth it" : from(turned) && asleep(q) ? "Needs east swell" : fit[i] === 0 ? "Easier" : S.stop && !S.stop.tone ? S.stop.title : S.good === false ? "Not today" : "Not now";      // a grey peak says why
     const tips = [], blades = [], pk = (beginner ? [] : order2).map((i, n) => { const q = m.peaks[i], p = peakAt(q); return {q, i, n: n + 1, mine: yours[i], r: yours[i] ? R : small ? 11 : 12, x: X(p), y: Y(p), tx: X(p), ty: Y(p)}; });
     for (let n = 0; n < 30; n++) for (const a of pk) for (const b of pk) if (a !== b) { const dx = b.x - a.x || .1, dy = b.y - a.y, d = Math.hypot(dx, dy), need = 2 * R + 6; if (d < need) { const s = (need - d) / 2 / d; a.x -= dx * s; a.y -= dy * s; b.x += dx * s; b.y += dy * s; } }
     for (const {q, i, n, mine, r: R, x, y, tx, ty} of [...pk].sort((a, b) => b.mine - a.mine)) {
       const key = "peak" + (i + 1), sure = q.sure === "seen", ring = Math.max(R + 7, Math.min(q.r * k, small ? 34 : 56));
-      list.push({key, n, kind: "peak", title: q.n, text: about(q), sure: q.sure, tone: mine ? null : "muted", quiet: !mine, fit: mine ? "For you" : fit[i] < 0 ? "Above your level" : fit[i] === 0 && fair && reach(q) >= 0 ? "Easier" : ""});
+      list.push({key, n, kind: "peak", title: q.n, text: about(q), sure: q.sure, tone: mine ? null : "muted", quiet: !mine, fit: reason(q, i)});
       if (!inFrame(x, y, 2)) continue;
       shown.add(key);
       if (!sure && mine) back.push(group(key, `<circle class="bm-halo" cx="${f1(tx)}" cy="${f1(ty)}" r="${f1(ring)}"/>`));
@@ -484,6 +490,11 @@ function beachMap(host, opts) {
       const w = route.w;
       shown.add("out");
       first.push({key: "out", n: null, kind: "out", title: "Paddle out here", text: [w.text.replace(/^Paddle out (.)/, (_, c) => c.toUpperCase()).replace(/ \((right|left)\)/, ""), ...(w.warn || [])].join(" "), side: (w.text.match(/\((right|left)\)/) || [])[1], tone: "way", note: route.other ? `Worked out for ${String(w.h).padStart(2, "0")}:00. Tide or waves differ now, so look again.` : null});
+      const end = route.line[route.line.length - 1], seen = pk.filter(q => shown.has("peak" + (q.i + 1))).map(q => ({...q, u: peakAt(q.q)})), to = seen.map(q => [Math.hypot(q.u[0] - end[0], q.u[1] - end[1]), q]).sort((a, b) => a[0] - b[0])[0], own = seen.filter(q => q.mine).sort((a, b) => a.n - b.n)[0];
+      if (to && to[0] < 150) {                                    // where the way leads, and how to get to your first peak from there
+        const far = own && own !== to[1] ? own.u[0] - to[1].u[0] : 0;
+        first[0].text += ` Leads to peak ${to[1].n}, ${to[1].q.n}.` + (Math.abs(far) >= 75 ? ` Peak ${own.n} is about ${Math.round(Math.abs(far) / 50) * 50} m to the ${far > 0 ? "right" : "left"}.` : "");
+      }
       if (first[0].note) first[0].text += " " + first[0].note;
     } else if (route.stand) {
       const [near, far] = stand().map(l => l.map(q => [X(q), Y(q)])), n = near.length >> 1, x = (near[n][0] + far[n][0]) / 2, y = (near[n][1] + far[n][1]) / 2, d = path(near.concat([...far].reverse())) + "Z";
@@ -499,9 +510,9 @@ function beachMap(host, opts) {
         top.unshift(group("out", sign("hint", x, y, R, "?")));
         boxes.push(box(x, y, 2 * R + 2, 2 * R + 2, "out"));
         names.push({text: "Often easier here", x, y, r: R, key, tone: "maybe", rank: 0});
-      } else if (route.stop) names.push({text: route.title, kind: "stop", key, tone: "stop", rank: 0, must: 1, plate: 1, spots: [0, 10, 20, 32, 46, 62, 80, 104, 130].flatMap(r => (r ? [180, 150, 210, 120, 240, 90, 270, 60, 300, 0] : [0]).map(a => [clamp(x, 90, W - 90) + Math.sin(a * RAD) * r * 1.5, y - Math.cos(a * RAD) * r]))});      // said on the sand, not a place
+      } else if (route.stop) names.push({text: route.title, kind: "stop", sign: route.calm ? "rock" : "stop", key, tone: route.calm ? "calm" : "stop", rank: 0, must: 1, plate: 1, spots: [0, 10, 20, 32, 46, 62, 80, 104, 130].flatMap(r => (r ? [180, 150, 210, 120, 240, 90, 270, 60, 300, 0] : [0]).map(a => [clamp(x, 90, W - 90) + Math.sin(a * RAD) * r * 1.5, y - Math.cos(a * RAD) * r]))});      // said on the sand, not a place
       shown.add(key);
-      first.push({key, n: route.hint ? "?" : null, kind: key, sign: route.stop ? "stop" : route.later ? "later" : route.hint ? "hint" : "look", title: route.title, text: route.none, tone: route.stop ? "danger" : null});
+      first.push({key, n: route.hint ? "?" : null, kind: key, sign: route.calm ? "rock" : route.stop ? "stop" : route.later ? "later" : route.hint ? "hint" : "look", title: route.title, text: route.none, tone: route.stop && !route.calm ? "danger" : null});
     }
 
     // back to the sand
@@ -556,7 +567,7 @@ function beachMap(host, opts) {
       const best = tries.sort((a, b) => a.cost - b.cost)[0], clear = best && (q.must || best.cost < 40);
       if (q.kind === "avoid" && !clear) {                         // no room for the name: the sign alone
         const at = q.spots.find(([x, y]) => { const b = box(x, y, h, h, q.key); return free(b, 1) && !soft.some(o => !own(o) && hit(b, o)); });
-        if (at) tags.push(group(q.key, sign("avoid", ...at, r0))), boxes.push(box(...at, h, h, q.key));
+        if (at) tags.push(group(q.key, sign(q.sign || "avoid", ...at, r0))), boxes.push(box(...at, h, h, q.key));
       }
       if (!clear && q.short) names.unshift({...q, text: q.short, short: ""});
       if (!clear) continue;
@@ -566,7 +577,7 @@ function beachMap(host, opts) {
       const tx = mark || s === 0 ? b.x + b.w / 2 : q.spots ? (s > 0 ? b.x + h : b.x + 10) + tw / 2 : s > 0 ? b.x + b.w - 10 - tw / 2 : b.x + 10 + tw / 2;
       const text = `<text class="bm-t bm-t-${tone}" x="${f1(tx)}" y="${f1(b.y + b.h / 2)}" dy=".345em" font-size="14">${esc(q.text)}</text>`, pill = `<rect class="bm-tag bm-tag-${tone}" x="${f1(b.x)}" y="${f1(b.y)}" width="${f1(b.w)}" height="${b.h}" rx="${b.h / 2}"/>`;
       if (mark) tags.push(group(q.key, text));
-      else if (q.spots) tags.push(group(q.key, pill + text + sign(q.kind, best.x, best.y, r0)));
+      else if (q.spots) tags.push(group(q.key, pill + text + sign(q.sign || q.kind, best.x, best.y, r0)));
       else pills.push(group(q.key, pill + text));                // under its sign
     }
     for (const o of list) if (o.at) o.text += o.at;
@@ -663,8 +674,8 @@ beachMap.css = `
 .bm-i{transition:opacity .16s;cursor:pointer}
 .bm[data-lit] .bm-i{opacity:.25}.bm[data-lit] .bm-i.on{opacity:1}
 .bm-s,.bm-way,.bm-wayback,.bm-run,.bm-runback,.bm-in,.bm-inback,.bm-ripline,.bm-flow path,.bm-steps{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.bm-start,.bm-ok,.bm-bang,.bm-dot,.bm-calm{stroke:var(--bm-paper);stroke-width:2}
-.bm-start{fill:var(--bm-way)}.bm-ok{fill:var(--bm-good)}.bm-bang{fill:var(--bm-warn)}.bm-dot{fill:var(--bm-ink)}.bm-calm{fill:#56707b}
+.bm-start,.bm-ok,.bm-bang,.bm-rock,.bm-dot,.bm-calm{stroke:var(--bm-paper);stroke-width:2}
+.bm-start{fill:var(--bm-way)}.bm-ok{fill:var(--bm-good)}.bm-bang{fill:var(--bm-warn)}.bm-dot,.bm-rock{fill:var(--bm-ink)}.bm-calm{fill:#56707b}
 .bm-end{fill:var(--bm-paper);stroke:var(--bm-ink);stroke-width:2}.bm-maybe{fill:var(--bm-paper);stroke:var(--bm-way);stroke-width:2}
 .bm-s{stroke:#fff;stroke-width:2.6}.bm-s-end{stroke:var(--bm-ink)}.bm-s-calm{stroke-width:2.2}
 .bm-n{fill:#fff}.bm-n-maybe{fill:var(--bm-way)}
@@ -674,13 +685,13 @@ beachMap.css = `
 .bm-halo{fill:#fff;opacity:.2}
 .bm-run{stroke:#fff;stroke-width:3}.bm-runback{stroke:var(--bm-ink);stroke-width:5.4}.bm-runhead{fill:#fff}.bm-runheadback{fill:var(--bm-ink);stroke:var(--bm-ink);stroke-width:2.6;stroke-linejoin:round}
 .bm-in{stroke:var(--bm-ink);stroke-width:2.6;stroke-dasharray:.1 6}.bm-inback{stroke:#fff;stroke-width:6}
-.bm-no{fill:#ff5a36;fill-opacity:.34;stroke:var(--bm-warn);stroke-width:1.5}
+.bm-no{fill:#ff5a36;fill-opacity:.34;stroke:var(--bm-warn);stroke-width:1.5}.bm-hard{fill:var(--bm-ink);fill-opacity:.24;stroke:var(--bm-ink)}
 .bm-ripline{stroke:var(--bm-warn);stroke-width:3}.bm-riphead{fill:var(--bm-warn)}
 .bm-flow .bm-flowback{stroke:#fff;stroke-width:4.6;opacity:.7}.bm-flow .bm-flowline{stroke:#2f5566;stroke-width:2.2}.bm-bad .bm-flowline{stroke:var(--bm-warn);stroke-width:2.8}
 .bm-stand,.bm-standback{stroke-linejoin:round}.bm-standback{fill:none;stroke:#fff;stroke-width:6}.bm-stand{fill:#bfe9d2;fill-opacity:.7;stroke:var(--bm-good);stroke-width:2.6}
 .bm-tag{fill:var(--bm-paper);stroke:rgba(11,36,51,.2);stroke-width:1}.bm-tag-way{fill:var(--bm-way);stroke:#fff;stroke-width:2}.bm-tag-good{fill:var(--bm-good);stroke:#fff;stroke-width:2}
-.bm-tag-stop{fill:var(--bm-warn);stroke:#fff;stroke-width:2}.bm-tag-stop~.bm-bang,.bm-tag-good~.bm-ok{stroke:none}.bm-tag-maybe{stroke:var(--bm-way);stroke-width:2}
-.bm-t{fill:var(--bm-ink)}.bm-t-maybe{fill:var(--bm-way)}.bm-t-way,.bm-t-good,.bm-t-stop{fill:#fff}
+.bm-tag-stop{fill:var(--bm-warn);stroke:#fff;stroke-width:2}.bm-tag-calm{fill:var(--bm-ink);stroke:#fff;stroke-width:2}.bm-tag-stop~.bm-bang,.bm-tag-calm~.bm-rock,.bm-tag-good~.bm-ok{stroke:none}.bm-tag-maybe{stroke:var(--bm-way);stroke-width:2}
+.bm-t{fill:var(--bm-ink)}.bm-t-maybe{fill:var(--bm-way)}.bm-t-way,.bm-t-good,.bm-t-stop,.bm-t-calm{fill:#fff}
 .bm-t-mark{paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:4px;stroke-linejoin:round}
 .bm-p{fill:#fff;stroke:rgba(11,36,51,.35)}.bm-pt{fill:var(--bm-ink);font-size:14px}.bm-steps{stroke:var(--bm-ink);stroke-width:2}
 .bm-scale rect,.bm-north circle,.bm-north path{fill:#fff}.bm-north path{stroke:rgba(11,36,51,.25);stroke-width:2}.bm-scale rect{opacity:.85}.bm-scale path{fill:none;stroke:var(--bm-ink);stroke-width:2}.bm-scale text,.bm-north text{fill:var(--bm-ink)}
