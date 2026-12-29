@@ -1,5 +1,5 @@
 // The words of web/facts.js over every beach, day, hour and kind of surfer:  node engine/facts_check.js [data file, default data/today.json]
-const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), read = f => fs.readFileSync(path.join(root, f), "utf8");
+const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), read = f => fs.readFileSync(path.join(root, f), "utf8").replace(/\r\n/g, "\n");
 const surfFacts = require("../web/facts.js"), recommend = require("./recommend.js");
 const D = JSON.parse(fs.readFileSync(process.argv[2] || path.join(root, "data/today.json"), "utf8")), untouched = JSON.stringify(D);
 const PEOPLE = [null, {level: "beginner"}, {level: "beginner", stance: "goofy", board: "fish", paddle: "strong"}, {level: "advanced"}, {level: "advanced", stance: "goofy", board: "fish", paddle: "building"},
