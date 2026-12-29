@@ -1500,7 +1500,10 @@ function makeRider(T,scene,sea) {
     const pace = caught ? (lane>0 ? -1 : 1)*(.32+skill*(.5+2.4*open))*Math.min(1,speed/3) : 0;
     const x = peak-pace*(ramp(.1,.7)-ramp(ride-.45,ride+.45));
     const trim = caught ? smooth(t,.45,1.55)*skill*open : 0;
-    const initial = Math.min(4.5,.55/k), ahead = initial*(1-.4*trim);
+    // Start contenders together behind the peak each cycle. Only the
+    // surfer taking a shoulder paddles far enough to get down the face.
+    const lead=Math.min(4.5,.55/k), initial=lane ? 0 : lead;
+    const ahead=lerp(initial,caught ? lead*(1-.4*trim) : initial,smooth(t,-2,0));
     // Track the shoreward face while crossing the moving shoulder. Invert
     // the same phase perturbation used by the water mesh before displacement.
     function depth(x,time,lead) {
