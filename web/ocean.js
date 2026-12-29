@@ -2517,8 +2517,8 @@ void main(){
       // line-up lies as dark patches on the flat water in front of a green face.
       float climb=k*dot(incidence.xy,vec2(ray.x,-ray.z)), turn=mod(crest.x,6.2831853);
       float toCrest=(climb>0. ? 6.2831853-turn : turn)/max(1.e-4,abs(climb));
-      float beyond=smoothstep(.85,1.05,(depth-start.w)/max(.05,dir.w)/max(.1,toCrest));
-      presence*=1.-beyond*(1.-smoothstep(-.1,.5,world.y+ray.y*toCrest-.7*face*crest.w));
+      float beyond=smoothstep(.6,.85,(depth-start.w)/max(.05,dir.w)/max(.1,toCrest));
+      presence*=1.-beyond*(1.-smoothstep(.8,2.,world.y+ray.y*toCrest-.7*face*crest.w));
       visibility*=1.-presence*figure.a;
       bounce=bounce*(1.-presence*figure.a)+presence*figure.rgg;
     }
