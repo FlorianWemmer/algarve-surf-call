@@ -147,6 +147,17 @@ function crestSpray(T,uniforms) {
   return spray;
 }
 
+// Use one atmospheric falloff for local water, rock and regional relief.
+// A shorter path through the near-surface layer when looking down.
+const atmosphere = `
+vec3 air(vec3 colour, vec3 point, float weight) {
+  vec3 path = cameraPosition-point;
+  float range = length(path);
+  float down = smoothstep(.1,.85,path.y/max(.01,range));
+  float haze = 1.-exp(-.00048*range*mix(1.,.22,down));
+  return mix(colour,vec3(.80,.86,.88),weight*haze);
+}`;
+
 // The same sky illuminates both the horizon and the Fresnel reflection.
 const light = `
 uniform sampler2D grain;
@@ -162,7 +173,7 @@ vec3 sky(vec3 v){
   return c + vec3(1.,.84,.63)*(.42*pow(sun,32.)+1.3*pow(sun,2500.));
 }`;
 
-const water = light + `
+const water = light + atmosphere + `
 uniform float face, wind, drift;
 varying vec3 world;
 varying vec3 swellNormal;
@@ -218,7 +229,7 @@ void main(){
   float cover = smoothstep(.3,.67,froth+foam-.5+wash+runup)*smoothstep(.1,.65,face);
   c *= 1.-.36*shoal;
   c = mix(c,vec3(.87,.96,.97)*(.77+.32*foam),cover);
-  gl_FragColor=vec4(mix(c,vec3(.85,.87,.83),1.-exp(-.0016*r*mix(1.,.19,smoothstep(.1,.85,v.y)))),1.);
+  gl_FragColor=vec4(air(c,world,1.),1.);
 }`;
 
 // 20 m coastal survey, south to north, decimetres above mean sea level.
@@ -413,7 +424,7 @@ function headlands(T, spot, grain, reef, tide) {
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
-    fragmentShader:`
+    fragmentShader:atmosphere+`
       uniform sampler2D grain;
       uniform float schist, zavial;
       varying vec3 point, slope, bed;
@@ -466,8 +477,7 @@ function headlands(T, spot, grain, reef, tide) {
         vec3 eye=normalize(cameraPosition-point);
         float grazing=1.-clamp(dot(n,eye),0.,1.);
         colour=mix(colour,vec3(.74,.81,.87),wet*sand*.42*grazing*grazing);
-        float haze=1.-exp(-.0012*distance(cameraPosition,point)*mix(1.,.25,smoothstep(.1,.85,eye.y)));
-        gl_FragColor=vec4(mix(colour,vec3(.85,.87,.83),haze),1.);
+        gl_FragColor=vec4(air(colour,point,1.),1.);
       }`
   }));
 }
@@ -852,7 +862,7 @@ function coastView(T, scene, camera, redraw, choose) {
         world=(modelMatrix*vec4(p,1.)).xyz;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
       }`,
-    fragmentShader:`uniform sampler2D imagery, heights;
+    fragmentShader:atmosphere+`uniform sampler2D imagery, heights;
       uniform float detail;
       varying vec3 world;
       varying vec2 st;
@@ -865,11 +875,10 @@ function coastView(T, scene, camera, redraw, choose) {
         c=mix(c,c*.52+water,smoothstep(.04,.2,c.b-c.r+.09));
         float edge=min(min(st.x,1.-st.x),min(st.y,1.-st.y));
         c=mix(water,c,smoothstep(0.,.042,edge));
-        float fog=detail*(1.-exp(-.0012*distance(cameraPosition,world)));
         float localMask=1.-smoothstep(430.,700.,length(world.xz));
         float opacity=1.-detail*localMask;
         if(opacity<.001) discard;
-        gl_FragColor=vec4(mix(c,vec3(.88,.87,.79),fog),opacity);
+        gl_FragColor=vec4(air(c,world,detail),opacity);
       }`
   }));
   terrain.position.set(((-9.002-8.162)/2+8.76)*kx,0,(37.15-(36.94+37.61)/2)*ky);
