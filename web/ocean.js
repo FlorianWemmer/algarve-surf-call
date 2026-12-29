@@ -742,7 +742,13 @@ void main(){
   vec2 ripple=p-.34*clock*along;
   vec2 patchUV=mat2(along.y,along.x,-along.x,along.y)*p-vec2(0.,clock*2.07);
   float unresolved=smoothstep(35.,190.,r);
-  vec2 chop=texture2D(grain,patchUV*vec2(.00145,.00285),-1.3*unresolved).gb-.5;
+  // Beyond the break, look down through the crests. Reduce the
+  // height tint and resolve the sun-facing slopes of the wind sea.
+  float offshore=0.;
+#ifndef JET
+  offshore=directSun*smoothstep(65.,130.,-rest.y)*smoothstep(.19,.57,v.y);
+#endif
+  vec2 chop=texture2D(grain,patchUV*vec2(.00145,.00285),-1.3*unresolved*(1.-offshore)).gb-.5;
   vec2 fine = texture2D(grain,ripple*.026).rg + texture2D(grain,(ripple*2.6-vec2(clock*.53,0.))*.026).gb - 1.;
   // Preserve long swells until a crest spans only a few pixels. Range
   // alone cannot tell whether a wave is still resolved from above.
@@ -786,7 +792,7 @@ void main(){
   float masking=2.*facing/(facing+sqrt(facing*facing+variance*(1.-facing*facing)));
   float fresnel = .021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.);
   float glow = smoothstep(-.14,.62,world.y/max(.1,face))*smoothstep(.05,.5,face);
-  glow = mix(.24,glow,resolved);
+  glow = mix(.24,glow,resolved*(1.-.46*offshore));
   vec3 body = mix(vec3(.015,.14,.19),vec3(.085,.45,.45),.2+.54*glow+.20*crest.z);
   float shade=0.;
 #if __VERSION__ >= 300
@@ -827,7 +833,8 @@ void main(){
 #endif
   float transmission=exp(-.44*path);
   body=mix(body,bottomLight,transmission*.76);
-  body *= .74 + .3*n.y + .35*n.z;
+  body *= mix(.74 + .3*n.y + .35*n.z,
+              1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore);
   // Downward reflections meet water again, not the bright sky.
   float above=smoothstep(-.07-.07*unresolved,.05+.07*unresolved,ray.y);
   vec3 bounce=mix(body,sky(ray),above);
