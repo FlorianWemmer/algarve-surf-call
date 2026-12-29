@@ -557,6 +557,14 @@ function crestSpray(T,uniforms) {
       varying vec2 patchUV;
       varying float shade;
       varying float opacity;
+      varying vec2 trail;
+      // Project droplet motion onto the image plane, including perspective.
+      // gl_PointCoord runs down the screen.
+      vec2 filament(vec3 speed,vec3 eye,float size){
+        vec3 v=mat3(viewMatrix)*speed;
+        vec2 d=vec2(1.,-1.)*(v.xy+eye.xy*v.z/max(.15,-eye.z));
+        return smoothstep(4.,18.,size)*d*inversesqrt(9.+dot(d,d));
+      }
       void main(){
         float x=position.x, u=position.z;
         gl_Position=vec4(2.,2.,2.,1.);
@@ -592,11 +600,14 @@ function crestSpray(T,uniforms) {
           splash.y+=age*(launch-4.905*age)+.08*depth*touch;
           float slope=halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
           vec2 motion=omega/k*normalize(vec2(slope*incidence.y-incidence.x,incidence.y));
-          splash.xz+=age*((.8+.4*fract(u*73.))*motion+.18*u*u*windVelocity);
+          vec2 drift=(.8+.4*fract(u*73.))*motion+.18*u*u*windVelocity;
+          splash.xz+=age*drift;
           vec4 eye=viewMatrix*vec4(splash,1.);
           float size=.5*pixelHeight*projectionMatrix[1][1]*depth*(.21+.04*touch+.19*u)/max(.15,-eye.z);
           opacity=.36*j.w*smoothstep(1.,2.5,-eye.z)*smoothstep(.55,.89,j.z)*fade*min(1.,size);
           patchUV=vec2(u,x)*.15;
+          vec3 speed=vec3(drift.x,launch-9.81*age,drift.y);
+          trail=touch*filament(speed,eye.xyz,size);
           shade=.78+.18*u;
           gl_PointSize=clamp(size,1.,72.);
           gl_Position=projectionMatrix*eye;
@@ -661,6 +672,8 @@ function crestSpray(T,uniforms) {
         float size=.5*pixelHeight*projectionMatrix[1][1]*(.29+.37*u+.44*t)/max(.15,-eye.z);
         if(bore)size*=.68*min(1.,H);
         opacity=.34*strength*smoothstep(1.,2.5,-eye.z)*smoothstep(.0,.12,t)*(1.-smoothstep(.38,1.,t))*min(1.,size);
+        vec2 moving=travel+vec2(1.4*(u-.5),0.)+(bore ? .14 : .5)*t*windVelocity;
+        trail=filament(vec3(moving.x,launch-9.81*age,moving.y),eye.xyz,size);
         gl_PointSize=clamp(size,1.,75.);
         gl_Position=projectionMatrix*eye;
       }`,
@@ -670,9 +683,18 @@ function crestSpray(T,uniforms) {
       varying vec2 patchUV;
       varying float shade;
       varying float opacity;
+      varying vec2 trail;
       void main(){
         vec2 p=2.*gl_PointCoord-1.;
-        float mist=mix(.12,1.15,texture2D(grain,patchUV+p*.047).r);
+        // Narrow the cloud across the flight and preserve projected mass.
+        vec2 axis=vec2(trail.y,-trail.x);
+        p+=axis*dot(axis,p);
+        float stretch=dot(axis,axis);
+        vec3 grains=texture2D(grain,patchUV+p*.047).rgb;
+        // Separate bright filaments from diffuse mist without another texture.
+        float tuft=.12+1.03*grains.r;
+        float mist=(1.+stretch)*mix(tuft,.17+.93*smoothstep(.26,.74,grains.r),stretch);
+        p+=.42*(grains.gb-.5)*stretch*max(0.,1.-dot(p,p));
         gl_FragColor=vec4(vec3(.94,.99,1.)*sceneTint*shade,opacity*(1.-smoothstep(.0,1.,dot(p,p)))*mist);
       }`
   }));
@@ -956,6 +978,7 @@ void main(){
   vec3 n = normalize(mix(vec3(0.,1.,0.),swellNormal,resolved));
   if(n.y<0.) n=-n;
 #endif
+  float wallSlope=smoothstep(.08,.72,abs(n.z));
   // Keep metre-scale facets offshore as the finer capillaries filter away.
   vec2 perturb = fine*(.085+.24*wind)*exp(-.005*r)+chop*(.09+.17*wind)*(1.-.12*unresolved);
   float contactShade=0.;
@@ -1042,6 +1065,15 @@ void main(){
   body=mix(body,bottomLight,transmission*.76);
   body *= mix(.74 + .3*n.y + .35*n.z,
               1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore);
+  // Approximate the face as a wedge below the unbroken crest. At
+  // phase zero the height harmonics peak at (1+.18+.05)/2.1.
+  // Tint the transmitted lobe before Fresnel, leaving reflections intact.
+  float H=face*crest.w;
+  float wall=wallSlope*(1.-unresolved)*smoothstep(.12,.55,H);
+  float backlight=directSun*(1.-shade)*smoothstep(.03,.9,-dot(v,sunDir));
+  float through=exp(-2.32*max(0.,.586*H-world.y));
+  vec3 rimLight=vec3(.004,.104,.112)+vec3(.006,.37,.305)*backlight*(1.+.46*fine.g);
+  body=mix(body,body*vec3(.29,.43,.57)+rimLight*through,wall);
   // Downward reflections meet water again, not the bright sky.
   // The two fine normal bands have texels about 6 and 15 cm wide.
   // Approximate isotropic slopes. Each axis has half the variance,
