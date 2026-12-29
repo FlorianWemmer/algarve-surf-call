@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-29",
+ "from": "16:42",
+ "to": "16:45",
+ "spot": "meia-praia",
+ "face_m": 0.9,
+ "approx": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "shape": "open",
+ "waves_seen": 11,
+ "waves_closed": 1,
+ "waves_open": 4,
+ "small_m": 0.55,
+ "lip": "crumbling",
+ "crowd": 1,
+ "short": "seen live 16:42 to 16:45: choppy, small peaks, 4 of 5 waves open, one person in.",
+ "notes": "Read without knowing the forecast, 0.7 to 1.1 m, by people at the waterline 0.8 to 0.95. Only the Lagos end in the picture. 6 of 11 waves unclear.",
+ "by": "Florian",
+ "predicted_m": 0.75,
+ "model_m": 0.56
+}

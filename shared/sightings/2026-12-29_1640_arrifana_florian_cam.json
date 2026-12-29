@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-29",
+ "from": "16:40",
+ "to": "16:55",
+ "spot": "arrifana",
+ "face_m": 2.1,
+ "approx": true,
+ "source": "cam",
+ "live": true,
+ "shape": "open",
+ "waves_seen": 16,
+ "waves_closed": 1,
+ "waves_open": 12,
+ "wave_s": 13,
+ "small_m": 1.4,
+ "lip": "throwing",
+ "crowd": 52,
+ "short": "seen live 16:40 to 16:55: clean, 12 of 13 waves open, nearly all lefts, 52 in the water.",
+ "notes": "1.7 to 2.6 m. Not quite blind: the reader saw the provider number for the open sea (1.9 m), not ours. Main sets 4 open, 3 unclear; in between 8 open, 1 closed. Two more main sets probably closed while nobody looked. 42 in the line-up, 10 in the white water. Main sets throw a little, in between soft.",
+ "by": "Florian",
+ "predicted_m": 1.87,
+ "model_m": 1.66
+}
