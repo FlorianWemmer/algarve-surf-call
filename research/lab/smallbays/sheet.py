@@ -1,5 +1,5 @@
 import cv2,numpy as np
-S='/private/tmp/claude-501/s/261589857428/scratchpad/'
+S='WORK/'
 def sheet(f,times,w,out):
     c=cv2.VideoCapture(S+f); fps=c.get(5); ims=[]
     for t in times:

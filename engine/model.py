@@ -442,6 +442,13 @@ def honest(odds):
     return [round(TRUST * odds[0] + (1 - TRUST) * OFTEN[0], 2), round(TRUST * odds[1] + (1 - TRUST) * OFTEN[1], 2), odds[2]]
 
 
+def at_beach(lift=1.0):
+    """The honest range as shares of the size we state. lift: what our own sightings added to the bare model. Whether that lasts beyond a few days
+    nobody has shown (research/small_bays.md), so the range reaches half of the way back to what the bare model would allow."""
+    back = math.sqrt(max(.4, min(2.5, lift)))
+    return AT_BEACH[0] / max(1, back), AT_BEACH[1] / min(1, back)
+
+
 def works(spot, level, hours, a, b, **known):
     """(smallest, biggest) set waves in metres with which these hours are still worth it, everything else as forecast."""
     face = sum(hours[i]["face"] for i in range(a, b)) / (b - a)
@@ -482,7 +489,7 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     ws, sector, lee = wind_score(sp, gu, wd, spot)
     storm = after.thunder(w, i)
     water = currents.current(spot, parts, face, (tf, z[i], trend), (sp, gu, wd))                # for information: in the score it did not beat the value from local knowledge
-    lo, hi = (math.exp(-sizes.Z80 * sd), math.exp(sizes.Z80 * sd)) if sd is not None else AT_BEACH
+    lo, hi = (math.exp(-sizes.Z80 * sd), math.exp(sizes.Z80 * sd)) if sd is not None else at_beach(size_factors(corr, day).get(spot["id"], 1.0))
     return {"gone": gone, "storm": storm, "parts": parts, "face": face, "lo": face * lo, "hi": face * hi, "sd": sd, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
             "ws": ws, "tide": tf, "tide_m": z[i], "trend": trend, "shape": closing, "current": water, "drift": abs(water["along"]), "backwash": terrain.backwash(spot["id"], z[i]), "spread": o["spread"], "src": src,
             "fit": {lv: fit(spot, lv, face, per, ws, tf, corr["quality"].get(lv, {}).get(spot["id"], 0), trend > 0, closing) if not gone and storm < after.STORMY else 0.0 for lv in LEVELS}}

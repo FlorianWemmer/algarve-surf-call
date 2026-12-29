@@ -427,6 +427,12 @@ def close_outs():
     check("waves that only dump on the sand don't move the limit", got(look(waves_seen=9, waves_closed=9, dumps=True)) == 1)
 
 
+def ranges():
+    """The range we state."""
+    f = model.at_beach
+    check("the range reaches back towards the bare model when our sightings moved it", f(1) == model.AT_BEACH and f(1.4)[0] < .56 and f(1.4)[1] == model.AT_BEACH[1] and f(.7)[1] > 1.7 and f(.7)[0] == model.AT_BEACH[0], (f(1.4), f(.7)))
+
+
 def trial():
     """The comparison of the two size models (engine/two_sizes.py) on made-up days."""
     with tempfile.TemporaryDirectory() as d:
@@ -473,7 +479,7 @@ def trial():
 
 
 if __name__ == "__main__":
-    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, live, close_outs, unchanged):
+    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, live, close_outs, ranges, unchanged):
         part()
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))
