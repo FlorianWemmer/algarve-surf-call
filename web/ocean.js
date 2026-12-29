@@ -760,7 +760,8 @@ void main(){
   vec2 fine = texture2D(grain,ripple*.026).rg + texture2D(grain,(ripple*2.6-vec2(clock*.53,0.))*.026).gb - 1.;
   // Preserve long swells until a crest spans only a few pixels. Range
   // alone cannot tell whether a wave is still resolved from above.
-  float footprint=2.*k*r*r/(pixelHeight*projectionMatrix[1][1]*max(1.,cameraPosition.y));
+  float pixelSpan=2.*r*r/(pixelHeight*projectionMatrix[1][1]*max(1.,cameraPosition.y));
+  float footprint=k*pixelSpan;
   float resolved=(1.-smoothstep(.75,2.5,footprint))*exp(-footprint*footprint/24.);
 #ifdef JET
   vec3 n=normalize(cross(dFdx(world),dFdy(world)));
@@ -795,7 +796,8 @@ void main(){
   vec3 ray = reflect(-v,n);
   // Use Cox-Munk mean square slope as a roughness proxy in a Smith
   // visibility term. Fade in as unresolved facets replace short waves.
-  float variance=(.003+.00512*breeze)*unresolved;
+  float slopeVariance=.003+.00512*breeze;
+  float variance=slopeVariance*unresolved;
   float facing=max(.001,v.y+.3*max(0.,dot(n,v)-v.y));
   float masking=2.*facing/(facing+sqrt(facing*facing+variance*(1.-facing*facing)));
   float fresnel = .021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.);
@@ -844,7 +846,13 @@ void main(){
   body *= mix(.74 + .3*n.y + .35*n.z,
               1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore);
   // Downward reflections meet water again, not the bright sky.
-  float above=smoothstep(-.07-.07*unresolved,.05+.07*unresolved,ray.y);
+  // The two fine normal bands have texels about 6 and 15 cm wide.
+  // Approximate isotropic slopes. Each axis has half the variance,
+  // and reflection through a tilted facet doubles the angle.
+  // At most half the slope energy is assigned to these two bands.
+  float missing=.5*smoothstep(.03,.30,pixelSpan);
+  float spreadY=min(.19,sqrt(2.*slopeVariance*missing));
+  float above=smoothstep(-.07-.07*unresolved-spreadY,.05+.07*unresolved+spreadY,ray.y);
   vec3 bounce=mix(body,sky(ray),above);
   float visibility=above;
   if (shoreWeight>0.) {
