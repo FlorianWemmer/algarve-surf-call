@@ -1,5 +1,6 @@
-/* One font, one spacing step (4px), one set of colours. Red-orange means danger and nothing else.
-   Sizes: 14 labels and notes, 16 text, 18 values and names, 22 section, 32/40 title. Weights: 400, 600; 700 only in the big score.
+/* One font, one grid, one set of colours. Red-orange means danger and nothing else.
+   Grid: every distance is a multiple of 8 (--s2 8, --s3 16, --s4 24, --s5 32, --s6 48, --s7 64); 4 (--s1) only between a label and its value.
+   Type scale, nothing between: 14 labels and notes, 16 text, 20 values and names, 24 section, 40/64 the beach. Weights: 400, 600; 700 only in the big score.
    --pad is the inside of every card, --gap the space between two cards and between two columns. */
 :root{color-scheme:light dark;
  --bg:light-dark(#f2f6f6,#0a181d);--card:light-dark(#fff,#11242b);--raise:light-dark(#fff,#182f37);
@@ -11,7 +12,8 @@
  --low:light-dark(#dde6e8,#29424b);--low-ink:light-dark(#40565f,#b9cbd1);
  --care:light-dark(#7d5200,#f2c265);--warn:light-dark(#ad330a,#ff9d75);--warn-tint:light-dark(#fdeee7,#3a2017);
  --way:#0a4a86;--mark:#0b2433;
- --xs:14px;--l:18px;--h:22px;--xl:32px;
+ --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;
+ --xs:14px;--m:16px;--l:20px;--h:24px;--xl:40px;
  --r:16px;--r-m:12px;--r-s:8px;--gut:16px;--pad:16px;--gap:16px;--max:1440px;--shadow:0 1px 2px #0b242d14,0 6px 20px #0b242d14}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -414,7 +416,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 /* The longest label, “Where to stand”, on one line. */
 @media(min-width:390px){.fact{--g:0px;grid-template-columns:40px 122px 1fr}}
 @media(min-width:600px){
- :root{--gut:24px;--pad:24px;--xl:40px}
+ :root{--gut:24px;--pad:24px;--xl:64px}
  .score.big{font-size:32px}
  /* Small choices stand side by side, the picture on top. */
  .opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}.opts.five{grid-template-columns:repeat(5,1fr)}

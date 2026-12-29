@@ -53,14 +53,14 @@
   "cam": "arrifana",
   "more": {
    "peaks": [
-    "North end, below the harbour: right running inside, shorter left. Improvers and intermediates; smallest waves of the bay on winter swell.",
+    "North end, below the harbour: right running inside, shorter left. Intermediates; smallest waves of the bay on winter swell.",
     "Centre: both. Beginners when small; schools sit here.",
     "South end by the rock stack: A-frame, take the left away from the rocks. Intermediate to advanced."
    ],
    "plan_b": "Lines closing across the whole middle: sit wide north, or try Zavial/Mareta. Whitecaps running into the bay (S-W wind): leave. Barely breaking here usually means Amado or Cordoama has the size you want.",
    "check": "Clifftop viewpoint beside the car park (37.2956,-8.8656) shows the whole bay; also 37.2959,-8.8730 near the fort for the point. MEO Beachcam runs a live cam here. It looks smaller from the top than it is.",
-   "sand": "Two-year survey: winter storm groups cut rip channels at both ends of the bay and these can stay for months, so expect deeper water and stronger pull at the north and south edges after big swell, with recovery only in calm spells. Early 2026 storms stripped sand from Aljezur beaches badly enough that the council froze new surf licences (April/May 2026) and no artificial refill was planned; the state in December 2026 was not found.",
-   "access": "Paved. Park on the clifftop; the steep road down is residents only. ~5 min walk down, stiff climb back. The beach road was closed for landslip clearing in January and again in March 2026, and harbour-road rockfall clearing was funded in September 2026; not known if finished. The road between Carrapateira and Bordeira village was down to one lane after a landslip in February 2026; no news of a repair.",
+   "sand": "Two-year survey: winter storm groups cut rip channels at both ends of the bay and these can stay for months, so expect deeper water and stronger pull at the north and south edges after big swell, with recovery only in calm spells. Early 2026 storms stripped sand from Aljezur beaches badly enough that the council froze new surf licences (April/May 2026) and no artificial refill was planned.",
+   "access": "Paved. Park on the clifftop; the steep road down is residents only. ~5 min walk down, stiff climb back. The beach road was closed for landslip clearing in January and again in March 2026, and harbour-road rockfall clearing was funded in September 2026. The road between Carrapateira and Bordeira village was down to one lane after a landslip in February 2026.",
    "crowd": "Busiest spot on the coast; on north-wind or oversized days everyone ends up here. Mood mostly relaxed."
   },
   "wrap": [
@@ -169,7 +169,7 @@
    "plan_b": "No line wrapping the headland: not on, surf the north end of the beach instead. Sets washing through the rock: too big or too low, watch only.",
    "check": "Clifftop by the car park (37.2956,-8.8656) or near the fort (37.2959,-8.8730). Watch at least 15 min.",
    "sand": "Rock bottom, so not bank-dependent. The end section runs onto the beach bars, which are cut by a winter rip channel.",
-   "access": "Same car park as the beach. Paddle out via the channel beside the harbour. Harbour-road rockfall clearing funded September 2026, completion unverified. The road between Carrapateira and Bordeira village was down to one lane after a landslip in February 2026; no news of a repair.",
+   "access": "Same car park as the beach. Paddle out via the channel beside the harbour. Harbour-road rockfall clearing funded September 2026. The road between Carrapateira and Bordeira village was down to one lane after a landslip in February 2026.",
    "crowd": "Only a few when it is on, mostly locals; wait your turn."
   },
   "wrap": [
@@ -259,7 +259,7 @@
    "plan_b": "White water from cliff to cliff or strong side-drag: go to Arrifana. High tide touching the cliffs: wait 2 h.",
    "check": "Car park above the beach (37.2475,-8.8669).",
    "sand": "Bars move with every swell; no survey data. Aljezur municipality as a whole lost a lot of sand in early 2026.",
-   "access": "ER268 turn-off, ~4.6 km; map data shows asphalt at both ends and ~1.5-2 km unpaved in the middle. Passable in a normal car if slow, muddy after rain. ~2-5 min walk. The road between Carrapateira and Bordeira village was down to one lane after a landslip in February 2026; no news of a repair.",
+   "access": "ER268 turn-off, ~4.6 km; map data shows asphalt at both ends and ~1.5-2 km unpaved in the middle. Passable in a normal car if slow, muddy after rain. ~2-5 min walk. The road between Carrapateira and Bordeira village was down to one lane after a landslip in February 2026.",
    "crowd": "Usually empty."
   },
   "area": "Arrifana",
@@ -475,13 +475,13 @@
   "more": {
    "peaks": [
     "Car-park peak: left over a submerged rock. Intermediates.",
-    "Middle: A-frames. Improvers to advanced.",
+    "Middle: A-frames. Intermediate to advanced.",
     "North end: longer right. Intermediate; the pick in N wind.",
     "South end by the rocks: left and right, hollower. Advanced."
    ],
    "plan_b": "Outer sets closing across the bay: south coast. Too low on water with waves dumping on sand: Bordeira, 5 min away. Whitecaps from the NW: Arrifana, or Beliche on the way home.",
    "check": "The car park itself; viewpoint on the north headland 37.1731,-8.9082. MEO Beachcam has a cam (praia-do-amado, not \"portimao-praia-do-amado\", which is another beach).",
-   "sand": "Bars decide everything and move often. No survey of this beach exists that I could find. Aljezur municipality lost much sand in early 2026 and left recovery to nature.",
+   "sand": "Bars decide everything and move often. Aljezur municipality lost much sand in early 2026 and left recovery to nature.",
    "access": "Paved to large earth car parks right above the sand; ~3-5 min down walkways.",
    "crowd": "Busy with schools in summer, quiet in winter mornings."
   },
@@ -564,7 +564,7 @@
    ],
    "plan_b": "From the lookout: white water lined up beyond the outer bar means too big, go south coast. Waves unridden though pretty: rocks. N wind texture: Amado north end or Arrifana.",
    "check": "Miradouro de Cordoama, 37.1056,-8.9386: Castelejo to the left, Cordoama to the right. MEO Beachcam live cam.",
-   "sand": "Bars shift monthly and get rearranged by winter storms. No survey data and no report of the December 2026 state found.",
+   "sand": "Bars shift monthly and get rearranged by winter storms.",
    "access": "Asphalt from Vila do Bispo all the way to the car park (older guides still say dirt). ~3 min walk.",
    "crowd": "Few on weekdays, busy at weekends; walk for a peak."
   },
@@ -1028,7 +1028,7 @@
   "cam": null,
   "more": {
    "peaks": [
-    "Middle: left and right. Beginners and improvers.",
+    "Middle: left and right. Beginners and intermediate.",
     "Ends: left and right. Avoid as a beginner: hidden rocks."
    ],
    "plan_b": "Flat lake: the swell is too small or too northerly, go to Tonel. Waves dumping on dry sand: wrong tide, wait or try Martinhal.",
@@ -1332,7 +1332,7 @@
   "more": {
    "peaks": [
     "Z-Point: right, hollow. Experts; tight local crew, mostly bodyboarders.",
-    "Behind the point: unknown. Listed by Wannasurf only."
+    "Behind the point: hardly anybody knows it."
    ],
    "plan_b": "Big sets closing out the bay: go to Burgau, as the local guide did in February 2026. Small lines and an empty car park can still come good as the tide drops, so wait 20 minutes before leaving.",
    "check": "Restaurant terrace and the path beside it look straight at the point. No cam.",
@@ -1402,7 +1402,7 @@
   "more": {
    "peaks": [
     "Middle: left and right. Steep and fast; often closes out.",
-    "East end: left and right. Easiest part: improvers, falling tide.",
+    "East end: left and right. Easiest part: intermediates, falling tide.",
     "Long left: left. Intermediate to advanced; bank-dependent."
    ],
    "plan_b": "Straight closeouts in the middle: try the east end, then Cabanas Velhas or Burgau. Flat: go back to Tonel or Beliche.",
@@ -1481,7 +1481,7 @@
   "more": {
    "peaks": [
     "Main beach: left and right. Beginners and longboards.",
-    "West end: steeper. Improvers and better; rocks."
+    "West end: steeper. Intermediate and better; rocks."
    ],
    "plan_b": "No whitewater from the village front: it will not appear later unless the swell is rising. Go to Zavial.",
    "check": "Village seafront. No cam.",

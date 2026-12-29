@@ -279,8 +279,8 @@ function beachMap(host, opts) {
   }
   function way() {                                                // what we know about the way out: a line, or the reason for none
     const m = M(), lv = S.level, all = day().paddle, w = all && all[lv] && all[lv][id()], rank = RANK.indexOf(lv);
-    const c = (day().current || {})[id()], now = c && c[S.hour], plain = t => t.replace(/Watch for ten minutes( from the cliff)?( first)?/g, "Watch from the cliff first");
-    const stop = (title, none) => ({stop: 1, title, none}), open = (none, hint) => ({title: "No marked way out", none, hint});
+    const c = (day().current || {})[id()], now = c && c[S.hour], plain = t => t.replace(/Watch for ten minutes( from the cliff)?( first)?/g, "Watch a few sets first").replace(rank === 1 ? / ?Often easier: [^.]*\./ : /$^/, "");
+    const stop = (title, none) => ({stop: 1, title, none}), open = (none, hint) => ({title: "Way out", none, hint});
     const past = day().d < (S.D.built || "").slice(0, 10);
     if (lv === "beginner") {
       const no = t => stop("Not for beginners", t);
@@ -289,14 +289,14 @@ function beachMap(host, opts) {
       if (!w || !w.stay || !m.stand) return no(w && w.beginner && w.beginner.split(/(?<=\.) /).filter(t => !t.startsWith("Use ")).join(" ") || "Not at this hour. Stay on the sand.");
       return face() > m.max[0] ? no("Too big for beginners at this hour. Stay on the sand.") : {stand: 1, title: "Stay here, waist deep", none: m.stand[3]};
     }
-    if (!all) return open(past ? "This day is over." : "Too far ahead to say. The way out shows from three days before.");
+    if (!all) return {later: 1, ...open(past ? "This day is over." : "Too far ahead to say. The way out shows from three days before.")};
     if (!w) return stop("No surf at this hour", "No light, a storm or no forecast.");
     if (now && now[2] === 3) return stop("Dangerous current", "Faster than most can paddle at this hour. No way out shown.");
     if (lv === "intermediate" && !fits(lv)) return stop("Not for intermediates", "Rocks, steep waves or a difficult way in. For advanced surfers.");
     if (face() > m.max[rank]) return stop("Too big now", "Too big to paddle out here at this hour.");
     if (!w.ok) return open(plain(w.text), m.hint.find(h => rank > 1 && w.text.includes("easier: " + h[3]) && (rank === 3 || !h[4])));      // the place the text names, never as a line
     if (!w.levels.includes(lv)) return stop("Experts only", "No way out shown for your level here.");
-    if (!m.low && tide() < -.8) return open("At low tide the usual way out rarely helps. Watch from the cliff first.");
+    if (!m.low && tide() < -.8) return open("At low tide the usual way out rarely helps. Watch a few sets first.");
     const line = w.line.map(local), at = S.D.hours.indexOf(w.h), g = readGround();
     if (m.way && at >= 0) {                                       // drawn for one hour of the day: move the outer end to this hour's break
       const [far, low, high, a] = m.way, sea = t => t < -.4 ? low * clamp(-.4 - t, 0, 1.2) : high * clamp(t + .4, 0, 1.4);
