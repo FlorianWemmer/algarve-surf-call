@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
+const {opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
+  '\n;({opportunity,propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakContour,bendAt,riderZ,survey})');
 
 function shelf(depths,incident) {
   const heights=new Uint8Array(depths.length), rollers=heights.slice();
@@ -132,6 +132,13 @@ near(shelfGrid[16].x-shelfGrid[15].x,shelfGrid[15].x-shelfGrid[14].x);
 // At a bank tilted 1 in 5, head-on crests and their group must recover
 // the same timing at the same world depth offshore, on either shoulder.
 const arc=Array.from({length:baySize},(_,i)=>(i-centreIndex)*4);
+// Distant knots must not change the direction at the takeoff point.
+near(bankTangent(arc,160),.2);
+const curved=arc.slice();
+curved[centreIndex+2]=-12;
+near(bankTangent(curved,160),.2);
+near(bankTangent(curved,0),0);
+near(straightenSpan(curved,160),Math.max(220,3.75*arc.at(-1)));
 Object.assign(sea,{k:{value:k},straighten:{value:220},bankSlope:{value:.2},
                    halfWidth:{value:160},bay:{value:arc},incidence:{value:{y:1}}});
 for(const x of [-100,0,100]){

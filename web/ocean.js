@@ -30,32 +30,44 @@ function opportunity(clock,period,interval) {
   return {start:a+start,length:Math.round((i+1)*stride)-start,main:start===0};
 }
 
+function bankTangent(arc,width) {
+  return width ? (arc[centreIndex+1]-arc[centreIndex-1])*4/width : 0;
+}
+function straightenSpan(arc,width) {
+  return width ? Math.max(220,3.75*Math.max(...arc),-3.75*Math.min(...arc)) : 220;
+}
 // March offshore from the edge of the lineup. Keep the last known
 // depth outside the survey and use the median across five transects.
-function shelfProfile(spot,offset,width,arc,sea,period,second) {
+function traceShelf(spot,offset,width,arc,tide,period,h0,count,visit) {
   const a=spot.facing*Math.PI/180, s=Math.sin(a), c=Math.cos(a);
+  let h=h0;
+  for(let j=1;j<count;j++) {
+    const r=36+(j-.5)*50, depths=[];
+    for(const x of [-100,-50,0,50,100]) {
+      const d=offset+bendAt(arc,width,x)+r;
+      const depth=tide-groundAt(spot,c*x+s*d,-s*x+c*d);
+      if(Number.isFinite(depth) && depth>0) depths.push(depth);
+    }
+    if(depths.length>=3) h=Math.max(h0,depths.sort((u,v)=>u-v)[depths.length>>1]);
+    const k=waveNumber(period,.78*h);
+    visit(j,h,k);
+  }
+}
+function shelfProfile(spot,offset,width,arc,sea,period,second) {
   const h0=Math.max(.2,sea.face.value/.78), vg=sea.groupSpeed.value;
   const [p2,angle,share]=second || [period,0,0];
   const k2=waveNumber(p2,h0*.78);
   const theta=angle*Math.PI/180, cos=Math.cos(theta);
-  const tangent=width ? (arc[centreIndex+1]-arc[centreIndex-1])*4/width : 0;
+  const tangent=bankTangent(arc,width);
   sea.crossing.value.set(k2*(Math.sin(theta)+cos*tangent),2*Math.PI/p2,share,cos);
   const shelf=sea.shelf.value;
   shelf[0].set(0,0,1,36*k2);
-  let h=h0;
-  for(let j=1;j<shelf.length;j++) {
-    const r=36+(j-.5)*50, depths=[];
-    for(const x of [-100,-50,0,50,100]) {
-      const d=offset+bendAt(arc,width,x)+r;
-      const depth=sea.tide.value-groundAt(spot,c*x+s*d,-s*x+c*d);
-      if(Number.isFinite(depth) && depth>0) depths.push(depth);
-    }
-    if(depths.length>=3) h=Math.max(h0,depths.sort((u,v)=>u-v)[depths.length>>1]);
-    const k=waveNumber(period,.78*h), kh=k*h;
+  traceShelf(spot,offset,width,arc,sea.tide.value,period,h0,shelf.length,(j,h,k)=>{
+    const kh=k*h;
     const speed=.5*sea.omega.value/k*(1+2*kh/Math.sinh(2*kh));
     const prev=shelf[j-1], q=share ? waveNumber(p2,.78*h) : k;
     shelf[j].set(prev.x+50*k,prev.y+50/speed,Math.sqrt(vg/speed),prev.w+50*q);
-  }
+  });
 }
 
 // The offshore wave travels on the shelf profile in unfolded(). Cache
@@ -2716,7 +2728,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   // Continue the nearest break on the regional survey without drawing
   // its full water grid. Fade at a tie between forecast markers.
   const train={value:new T.Vector4()}, trainStart={value:new T.Vector4()};
-  const trainAxis={value:new T.Vector4()}, trainArc={value:new Float32Array(17)};
+  const trainAxis={value:new T.Vector4()}, trainArc={value:new Float32Array(17*3)};
   const profile=new Float32Array(baySize);
   let forecast;
   function preview(view,clock,heightPx){
@@ -2736,11 +2748,17 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       const theta=m.spot.facing*Math.PI/180, a=angle*Math.PI/180, tide=day().sea[S.hour];
       const fit=breakContour(m.spot,tide,face,profile);
       const q=fit?.offset??offshoreDistance(m.spot,tide,face);
-      for(let i=0;i<17;i++)trainArc.value[i]=bendAt(profile,fit?.width??0,50*(i-8));
-      const h2=tide-groundAt(m.spot,(q+250)*Math.sin(theta),(q+250)*Math.cos(theta));
-      const k2=waveNumber(period,Number.isFinite(h2) ? Math.max(face,.78*h2) : face);
-      const k=waveNumber(period,face);
-      trainAxis.value.set(Math.sin(theta),-Math.cos(theta),k2/k,(trainArc.value[9]-trainArc.value[7])*.01);
+      const width=fit?.width??0, k=waveNumber(period,face), arc=trainArc.value;
+      // Interleave 25 m contour samples and the integrated offshore phase
+      // in the original 17 vertex uniform slots.
+      for(let i=0;i<17;i++) {
+        arc[3*i]=bendAt(profile,width,50*(i-8));
+        arc[3*i+1]=bendAt(profile,width,50*(i-8)+25);
+      }
+      traceShelf(m.spot,q,width,profile,tide,period,Math.max(.2,face/.78),17,(j,h,kj)=>{
+        arc[3*j+2]=arc[3*j-1]+50*kj/k;
+      });
+      trainAxis.value.set(Math.sin(theta),-Math.cos(theta),straightenSpan(profile,width),bankTangent(profile,width));
       train.value.set(k*Math.sin(a),k*Math.cos(a),2*Math.PI/period,0);
       trainStart.value.set(m.x+q*Math.sin(theta),m.z-q*Math.cos(theta),face/.78,0);
       forecast=h;
@@ -2846,8 +2864,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights;
-      uniform vec4 trainAxis,trainStart;
-      uniform float trainArc[17];
+      uniform vec4 trainAxis,trainStart,train;
+      uniform vec3 trainArc[17];
       varying vec2 waveCoord;
       uniform float detail;
       varying vec3 world;
@@ -2858,15 +2876,28 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         vec2 a=p.xz/halfSpan;
         p.xz=mix(p.xz,middle+a*(2.8+max(vec2(0.),halfSpan-sign(a)*middle-2.8)*a*a),morph);
         st=.5+vec2(1.,-1.)*p.xz/(2.*halfSpan);
-        vec2 p0=(p.xz+origin)*1000.-trainStart.xy;
-        float x=dot(p0,vec2(-trainAxis.y,trainAxis.x));
-        float u=clamp(8.+x/50.,0.,16.);
-        int j=int(min(15.,u));
-        float d=dot(p0,trainAxis.xy)-mix(trainArc[j],trainArc[j+1],u-float(j))+x*trainAxis.w;
-        // Integrate a linear change of wave number through the first
-        // 250 m, then keep the last sampled wavelength.
-        float r=clamp(d,0.,250.);
-        waveCoord=vec2(x,d+(trainAxis.z-1.)*(r*r/500.+max(0.,d-250.)));
+        waveCoord=vec2(0.);
+        if(train.w>0.){
+          vec2 p0=(p.xz+origin)*1000.-trainStart.xy;
+          float x=dot(p0,vec2(-trainAxis.y,trainAxis.x));
+          float u=clamp(8.+x/50.,0.,16.);
+          int j=int(min(15.,u));
+          float t=2.*(u-float(j));
+          vec2 pair=trainArc[j].xy;
+          float bow=t<1. ? mix(pair.x,pair.y,t) : mix(pair.y,trainArc[j+1].x,t-1.);
+          float d=dot(p0,trainAxis.xy)-bow, tilt=x*trainAxis.w;
+          float r=d-36.;
+          if (r>0.) {
+            // Same straightening and slope correction as unfolded(). Linear
+            // shelf segments suffice at the resolution of the regional mesh.
+            float s=clamp((r+bow*smoothstep(0.,trainAxis.z,r))/50.,0.,16.);
+            int i=int(min(15.,s));
+            float path=mix(trainArc[i].z,trainArc[i+1].z,s-float(i));
+            d=36.+path;
+            tilt*=1.-smoothstep(0.,length(vec2(48.,3.*tilt)),path);
+          }
+          waveCoord=vec2(x,d+tilt);
+        }
         vec3 bath=sampleBed(p.xz,detail);
         p.y=mix(texture2D(heights,st).r*1.02,max(0.,bath.x*.001),bath.y)*mix(3.,1.,max(morph,detail));
         // Keep uplands at their measured height. Only recess the flat sea
@@ -4025,8 +4056,8 @@ function oceanScene(T, canvas) {
     // the centre so the bay bend does not rotate the model heading twice.
     const theta = degrees*Math.PI/180, normal = Math.cos(theta), arc = uniforms.bay.value;
     // Limit the change of offshore distance to half a metre per metre.
-    uniforms.straighten.value=width ? Math.max(220,3.75*Math.max(...arc),-3.75*Math.min(...arc)) : 220;
-    const tangent = width ? (arc[centreIndex+1]-arc[centreIndex-1])*4/width : 0;
+    uniforms.straighten.value=straightenSpan(arc,width);
+    const tangent = bankTangent(arc,width);
     uniforms.bankSlope.value=tangent;
     uniforms.incidence.value.set(Math.sin(theta)+normal*tangent,normal,.2+.8*clamp(spread/15,0,1));
     const offset = crossing?.offset ?? offshoreDistance(spot,uniforms.tide.value,h[0]);
