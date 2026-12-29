@@ -42,10 +42,17 @@ def cells(beach, spot, day, tide):
 # to its opacity, retaining the foam in any visible swash below.
 SAMPLE = """
 window.openBeach=()=>{
-  S.day=D.days.findIndex(d=>d.d==='2026-12-29');
-  S.hour=D.hours.indexOf(9);
   S.level='expert';
-  selectBeach('arrifana');
+  // Only the full view changes beaches without a flight.
+  if(S.mode!=='full') openScene(false);
+  window.showBeach('arrifana',D.days.findIndex(d=>d.d==='2026-12-29'),D.hours.indexOf(9));
+};
+// Choosing a beach also picks its best hour. Put the wanted one back.
+window.showBeach=(key,dayIndex,hour)=>{
+  selectBeach(key);
+  S.day=dayIndex;
+  S.hour=hour;
+  drawScene();
 };
 window.sampleFoam=async ({key,cell,angle,rhythm,tide,along,points})=>{
   const d=day(), i=S.hour;
@@ -54,7 +61,8 @@ window.sampleFoam=async ({key,cell,angle,rhythm,tide,along,points})=>{
   d.rhythm[key][i]=rhythm;
   d.sea[i]=tide;
   d.h[key][i]=cell;
-  selectBeach(key);
+  showBeach(key,S.day,i);
+  if(beach.spot.id!==key || S.hour!==i) throw Error('The scene did not open '+key);
   await new Promise(requestAnimationFrame);
   const gl=renderer.getContext(), width=gl.drawingBufferWidth, height=gl.drawingBufferHeight;
   const half=310*width/height;
@@ -109,7 +117,7 @@ def instrument():
         ("if (cameraPosition.y>0. && sand>.01", "colour=vec3(0.); if (cameraPosition.y>0. && sand>.01"),
         ("gl_FragColor=vec4(air(colour,point,1.),1.);", "gl_FragColor=vec4(colour.r,0.,0.,1.);"),
         ("gl_FragColor=vec4(air(c,world,1.),alpha);", "gl_FragColor=vec4(cover,1.,0.,alpha);"),
-        ("  return (h, spot) => {", SAMPLE + "  return (h, spot) => {"),
+        ("  const scenery=(h, spot) => {", SAMPLE + "  const scenery=(h, spot) => {"),
     ]
     for old, new in changes:
         if html.count(old) != 1:
@@ -133,7 +141,7 @@ def outer_foam(frames):
 
 def compare(page):
     page.evaluate("openBeach()")
-    page.wait_for_function("typeof sampleFoam==='function' && document.getElementById('status').hidden")
+    page.wait_for_function("typeof sampleFoam==='function' && document.querySelector('#scene.full:not(.wait)')")
     with gzip.open(ROOT / "data/geo/shallows.json.gz") as file:
         masks = json.load(file)["beaches"]
     print("date spot absolute_area_gap iou outer_shift_m strips")
