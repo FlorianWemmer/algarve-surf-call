@@ -2388,7 +2388,11 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   const origin=new T.Vector2(((-9.002-8.162)/2+8.76)*kx,(37.15-(36.94+37.61)/2)*ky);
   const stackFrame={value:new T.Vector4()}, stackWind={value:new T.Vector4()}, stackWave={value:new T.Vector2()};
   const stackSun={value:new T.Vector3()}, stackBed={value:null};
-  function update(view) {
+  const coastPhoto={value:null}, coastMapped={value:0};
+  function update(view,local) {
+    // Reuse the existing beach texture as the detailed mesh fades.
+    coastPhoto.value=local?.ortho.value ?? null;
+    coastMapped.value=local?.mapped.value ?? 0;
     stackFrame.value.z=0;
     seaLevel.value=day().sea[S.hour] ?? 0;
     middle.set(view.x/1000-origin.x,view.z/1000-origin.y);
@@ -2450,7 +2454,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ stackFrame,stackWind,stackWave,stackBed,sceneTint, imagery, heights:{value:heights}, centre:{value:centre}, detail,
+    uniforms:{ stackFrame,stackWind,stackWave,stackBed,sceneTint, imagery,coastPhoto,coastMapped, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights;
@@ -2475,7 +2479,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         // so an outer wave or hillside cannot cut through the feather.
         gl_Position.z+=projectionMatrix[3][2]*aerial*.20;
       }`,
-    fragmentShader:patch+atmosphere+`uniform sampler2D imagery, heights, grain;
+    fragmentShader:patch+atmosphere+`uniform sampler2D imagery, heights, grain, coastPhoto;
+      uniform float coastMapped;
       uniform float detail,opacityScale;
       uniform vec2 centre;
       uniform vec4 stackFrame;
@@ -2553,6 +2558,18 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           vec3 soil=mix(c,vec3(.19,.225,.115),.52*scrub);
           soil*=1.+.46*cover.g+.42*grit.r+.24*rough.y;
           c=mix(c,soil,close*landMask);
+          // DGT tile is north up in the marker's frame. Limit to dry
+          // uplands so the photographed waterline never replaces today's tide.
+          if(coastMapped>0. && detail<1.) {
+            vec2 d=xy-centre;
+            float radius=length(d*d);
+            float photo=close*(1.-smoothstep(.75,1.,detail))*(1.-smoothstep(.06,.61,radius));
+            if(photo>0.) {
+              vec3 rgb=texture2D(coastPhoto,.5+d*vec2(.625,-.625)).rgb;
+              vec3 coverRGB=max(vec3(0.),(rgb-.12)*vec3(1.13,1.12,1.06));
+              c=mix(c,coverRGB*(1.+.15*grit.g),.88*photo*smoothstep(4.,9.,world.y));
+            }
+          }
           c+=vec3(.012,.024,.033)*(cover.b+.45*grit.b)*close*(1.-landMask);
         }
         // Fade along the north-up survey bounds, independent of beach rotation.
@@ -3169,7 +3186,7 @@ function oceanScene(T, canvas) {
       dirty = false;
       const w = canvas.clientWidth, h = canvas.clientHeight;
       camera.aspect = w/h;
-      overview.update(view);
+      overview.update(view,coast?.material.uniforms);
       const focus=overview.project(view);
       // Blend for a short time, never indefinitely at a fixed zoom.
       const local=beach && (!regional || (overview.detail.value>0 && view.r<target));
