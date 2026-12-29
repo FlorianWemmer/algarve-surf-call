@@ -2098,6 +2098,9 @@ const maxWaiting=17;
 // The estimate covers the whole beach. Sample a group around this peak.
 function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,hour) {
   const bases=[];
+  // Reserve the initial lead and the return dive behind each contender.
+  // A sculling neighbour needs less room than a surfer paddling back out.
+  const returnRoom=9;
   const angle=spot.facing*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
   const rocks=survey.rocks[spot.id].map(({xy:[e,n],outline})=>
     [e,n,4+Math.max(...outline.map(([x,y])=>Math.hypot(x-e,y-n)))]);
@@ -2109,6 +2112,8 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
       if (depth<(delta===0 ? depthNeeded : .65)) return;
     }
     if (bases.some(b=>Math.hypot(b.x-x,b.z+d)<5)) return;
+    if (riding && Math.abs(x+3)<3 && d>=29 && d<29+returnRoom) return;
+    if (bases.some(b=>(b.attempt || b.follow) && Math.abs(b.x-x)<3 && d>=-b.z && d+b.z<returnRoom)) return;
     const place={x,z:-d};
     bases.push(place);
     return place;
@@ -2210,6 +2215,22 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
       if (!(depth>.42)) return false;
     }
     return true;
+  }
+  // Leave a board length between a paddler chasing shoreward and a
+  // neighbour ducking 2.6 m towards them in the same channel.
+  if (riding || bases.length>1) for(const b of bases) {
+    let room=2.2;
+    for(const other of bases) {
+      if (other.z>b.z && Math.abs(other.x-b.x)<3) {
+        // Returning contenders start several metres behind their nominal
+        // seat, unlike sculling neighbours whose advance is bounded.
+        const buffer=other.attempt || other.follow ? returnRoom : 5;
+        room=Math.min(room,Math.max(.35,other.z-b.z-buffer));
+      }
+    }
+    // The initial rider has no separate entry in bases.
+    if (riding && Math.abs(b.x+3)<3 && b.z< -29) room=Math.min(room,Math.max(.35,-29-returnRoom-b.z));
+    b.chase=room;
   }
   return {bases,limit:riding ? limit : 0,clear,runs:{},paths:{}};
 }
@@ -2633,18 +2654,35 @@ function makeRider(T,scene,sea,camera,contact) {
     const elapsed=(phase-peak)/omega;
     const {height,breaking,dives}=sectionAt(x,d,clock-elapsed+(shelf?.delay??0),peak);
     const dt=elapsed/Math.min(1,tau/omega/6);
-    const active=dives ? 1 : .65*smooth(height*(shelf?.shoal??1),.6,1.4)*smooth(Math.cos(.67*peak+seed),.12,.85);
-    const stance=active*smooth(dt,-2.9,-1.85)*(1-smooth(dt,1.55,2.9));
+    // Give each paddler a different cadence and preference for larger
+    // waves. Base the choice on the arriving crest, never frame time.
+    const H=height*(shelf?.shoal??1);
+    const effort=.5+.5*Math.sin(seed);
+    const chance=.10+.18*effort+.16*smooth(H,.62*sea.face.value,.9*sea.face.value);
+    const chase=base.chase && !dives && H>=.45 && Math.cos(.618034*peak+seed)>Math.cos(Math.PI*chance);
+    const active=dives ? 1 : .65*smooth(H,.6,1.4)*smooth(Math.cos(.67*peak+seed),.12,.85);
+    const span=Math.min(6,.49*tau/omega);
+    const u=elapsed/span;
+    const stance=chase ? smooth(u,-.85,-.51)*(1-smooth(u,.78,1))
+                       : active*smooth(dt,-2.9,-1.85)*(1-smooth(dt,1.55,2.9));
     const prone=turn ? lerp(1,stance,turn) : stance;
     const {grip,press,kick,duck}=divePose(dives ? dt : Infinity);
-    const span=Math.min(6,.49*tau/omega);
     const track=dives ? smooth(elapsed,-span,-.95)*(1-smooth(elapsed,.95,span)) : 0;
     // Continue through the pull. Drift back only after the arms ease
     // off, with room to settle before the next crest is sampled.
     const advance=dives ? track*2.6*smooth(dt,-1.65,1.65)
       : active*.9*smooth(dt,-2.4,2.3)*(1-smooth(dt,2.3,Math.max(2.94,span)));
-    const yaw=Math.PI+lerp(.44*Math.cos(seed)+.15*Math.sin(.58*clock+seed),seaYaw,stance);
-    anchor.set(base.x-advance*Math.sin(seaYaw),0,base.z-advance*Math.cos(seaYaw));
+    let yaw=Math.PI+lerp(.44*Math.cos(seed)+.15*Math.sin(.58*clock+seed),seaYaw,stance);
+    let travelYaw=seaYaw, distance=advance;
+    if (chase) {
+      // Turn, sprint down the swell, then turn out before paddling back.
+      const turnIn=smooth(u,-1,-.48)*(1-smooth(u,.12,.58));
+      travelYaw=clamp(seaYaw,-.35,.35);
+      yaw+=turnIn*(travelYaw-yaw);
+      distance=-Math.min(base.chase,.40*span)*(.78+.22*effort)*
+              smooth(u,-.49,.16)*(1-smooth(u,.55,1));
+    }
+    anchor.set(base.x-distance*Math.sin(travelYaw),0,base.z-distance*Math.cos(travelYaw));
     correctDrift(track,height,breaking);
     angles.set(yaw,.035*Math.sin(clock*3.9+seed)*(1-grip));
     // A seated surfer looks around, balances on the rails and sculls.
@@ -4807,6 +4845,7 @@ function oceanScene(T, canvas) {
     if (altitude<-.83) {
       lineup.limit=0;
       lineup.bases.length=Math.min(1,lineup.bases.length);
+      if (lineup.bases.length) lineup.bases[0].chase=0;
     }
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? 0;
