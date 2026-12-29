@@ -574,25 +574,32 @@ function drawPlanner() {
     `<label>${key[0].toUpperCase()+key.slice(1)}<select name="${key}">${Object.entries(values).map(([value,label])=>
       `<option value="${value}"${person[key]===value?' selected':''}>${label}</option>`).join('')}</select></label>`).join('');
 }
+// A solo alternative may end before the group's window even starts.
+function planNotice(spot,{from,to,until}) {
+  const end=endTime(to,until), expires=day().d+'T'+end;
+  return expires<=localNow() ? '<p class="caution">Past forecast</p>'
+    : `<div data-session-end="${expires}">${day().warnings==null ? '' : warnings(spot,from,end)}</div>`;
+}
 function drawMatches() {
   const d=day(), group=surfers.length>1, common=group && scoring.together(surfers,d);
   $('matchTitle').textContent=common ? common.area+' · '+span(common.from,common.to,common.until)
     : group ? 'Separate sessions' : 'Your session';
   const choices=[];
-  $('matches').innerHTML=surfers.map((person,i)=>{
+  const status=d.warnings==null ? '<small class="soft">IPMA warnings unavailable</small>' : '';
+  $('matches').innerHTML=status+surfers.map((person,i)=>{
     const who=i ? 'Surfer '+(i+1) : 'You';
     const solo=scoring.best(person,d);
     const match=common ? common.people[i] : solo;
     if (!match?.spot) return `<p><strong>${who}</strong> · ${esc(match?.reason || d.picks[person.level].why || 'No session recommended')}</p>`;
     const {from,to,until}=common || match, spot=spots[match.spot];
     choices[i]={match:{...match,from,to,until},solo};
-    const expired=d.d+'T'+endTime(to,until)<=localNow();
-    const compare=common && solo && (solo.spot!==match.spot || solo.from!==from || solo.to!==to);
+    const compare=common && solo?.spot && (solo.spot!==match.spot || solo.from!==from ||
+      endTime(solo.to,solo.until)!==endTime(to,until));
     return `<button class="match" data-index="${i}" data-s="${esc(match.spot)}">
       <strong>${esc(spot.name)}${common?'':' · '+span(from,to,until)}</strong>
       <span>${who} · ${match.score}/10 fit</span></button>
-      ${expired ? '<p class="caution">Past forecast</p>' : warnings(spot,from,endTime(to,until))}
-      ${compare ? `<button class="solo" data-index="${i}" data-s="${esc(solo.spot)}">Solo · ${esc(spots[solo.spot].name)} · ${span(solo.from,solo.to,solo.until)} · ${solo.score}/10</button>` : ''}
+      ${planNotice(spot,choices[i].match)}
+      ${compare ? `<button class="solo" data-index="${i}" data-s="${esc(solo.spot)}">Solo · ${esc(spots[solo.spot].name)} · ${span(solo.from,solo.to,solo.until)} · ${solo.score}/10</button>${planNotice(spots[solo.spot],solo)}` : ''}
       ${match.reason ? `<p class="soft">${esc(match.reason)}</p>` : ''}`;
   }).join('');
   $('matches').onclick=e=>{
@@ -706,15 +713,23 @@ function drawSpot() {
   const session = S.overview ? best : b;
   const plan = d.picks[S.level].plan?.[S.overview ? lead : s.id];
   const match=activeMatch();
-  const summary=match && `${match.label} · ${span(match.from,match.to,match.until)}`+
+  const expires=match ? d.d+'T'+endTime(match.to,match.until)
+    : session && session[2]>=1.5 && d.d+'T'+endTime(session[1],plan?.until);
+  const past=expires && expires<=localNow();
+  const upcoming=expires && !past ? expires : '';
+  $('callLine').dataset.sessionEnd=upcoming;
+  const summary=match && (past ? 'Past forecast · ' : '')+`${match.label} · ${span(match.from,match.to,match.until)}`+
     (match.score==null ? '' : ` · ${match.score}/10 fit`);
   $('callLine').textContent = match ? summary : session && session[2] >= 1.5
-    ? span(session[0],session[1],plan?.until) + ' · ' + metres(session[3]) + (S.overview ? '' : ' · ' + session[2] + '/10')
+    ? (past ? 'Past forecast · ' : '')+span(session[0],session[1],plan?.until) + ' · ' + metres(session[3]) + (S.overview ? '' : ' · ' + session[2] + '/10')
     : !S.overview && !s.levels.includes(S.level) ? 'Outside this level'
     : (S.overview ? !Object.values(d.best[S.level]).some(Boolean) : !b) ? 'No data' : 'No recommended session';
   if (!match && (S.overview || lead===s.id) && best) $('callLine').insertAdjacentHTML('beforeend', leave(lead,best[0]));
   const backup = d.picks[S.level].plan_b;
-  $('plan').textContent = S.overview && backup ? 'Plan B · '+spots[backup.spot].name+' '+span(backup.from,backup.to,backup.until) : '';
+  const backupEnd=S.overview && backup && d.d+'T'+endTime(backup.to,backup.until);
+  const backupPast=backupEnd && backupEnd<=localNow();
+  $('plan').dataset.sessionEnd=backupEnd && !backupPast ? backupEnd : '';
+  $('plan').textContent = backupEnd ? (backupPast ? 'Past forecast · ' : '')+'Plan B · '+spots[backup.spot].name+' '+span(backup.from,backup.to,backup.until) : '';
   $('plan').onclick = () => {
     if (!backup) return;
     const {spot,from,to,until}=backup;
@@ -782,7 +797,7 @@ function drawSpot() {
       <div><b>${s.drive} min</b>drive from ${esc(D.home)}</div>
     </div>
     <div class="fits">${LV.map(l => s.levels.includes(l) ? `<span class="chip c${tier(fit(s.id, S.hour, l))}">${NAME[l]} ${fit(s.id, S.hour, l).toFixed(0)}</span>` : '').join('')}</div>
-    ${match ? `<p class="note"><strong>${esc(summary)}.</strong> ${esc(match.reason)}</p>` : b && b[2] >= 1.5 && s.levels.includes(S.level) ? `<p class="note"><strong>Best ${span(b[0], b[1])}.</strong> ${esc(b[4])}</p>` : s.levels.includes(S.level) ? '' : `<p class="note"><strong>Not a ${NAME[S.level].toLowerCase()} spot.</strong></p>`}
+    ${match ? `<p class="note"><strong data-session-end="${upcoming}">${esc(summary)}.</strong> ${esc(match.reason)}</p>` : b && b[2] >= 1.5 && s.levels.includes(S.level) ? `<p class="note"><strong>Best ${span(b[0], b[1])}.</strong> ${esc(b[4])}</p>` : s.levels.includes(S.level) ? '' : `<p class="note"><strong>Not a ${NAME[S.level].toLowerCase()} spot.</strong></p>`}
     <p class="note">${esc(s.tip)}</p><p class="note"><strong>Watch out:</strong> ${esc(s.hazard)}</p>
     <p class="note">${tides}. Light ${d.sun[0]} to ${d.sun[1]}. ${d.water == null ? '' : `Water ${d.water}°.`} ${d.air[S.hour] == null ? '' : `Air ${d.air[S.hour]}°.`}${d.rain >= 1 ? ` Rain ${d.rain} mm.` : ''}</p>
     ${Math.abs(s.learned - 1) >= .05 ? `<p class="note soft">Size ${s.learned > 1 ? 'raised' : 'lowered'} ${Math.round(Math.abs(s.learned - 1) * 100)}% from our diary.</p>` : ''}
@@ -900,6 +915,15 @@ const ro = new ResizeObserver(() => { if (!$('local').hidden) drawTide(); drawMa
 // Retire departure advice on pages left open during the morning.
 function refreshTimes() {
   const current = localNow();
+  // Update in place so an expiring option preserves keyboard focus.
+  for (const el of document.querySelectorAll('[data-session-end]')) {
+    if (!el.dataset.sessionEnd || el.dataset.sessionEnd>current) continue;
+    delete el.dataset.sessionEnd;
+    if (el.closest('#matches')) {
+      el.classList.add('caution');
+      el.textContent='Past forecast';
+    } else el.prepend('Past forecast · ');
+  }
   for (const time of document.querySelectorAll('#callLine time')) {
     if (time.dateTime <= current) time.remove();
   }
