@@ -92,7 +92,7 @@ float phaseAt(float x, float d, float time) {
   return k*alongWave(x,d) + omega*(time-2.) + spread*(.28*sin(x*.087+d*.04) + .12*sin(x*.28));
 }
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
-vec3 surfaceAtTime(vec3 base, float time, float stepAngle, out vec4 crest) {
+vec3 unfolded(vec3 base, float time, float stepAngle, out vec4 crest,out float H) {
   float x = base.x, d = -base.z;
   float bank = bankAt(x);
   // Spread the overturning crest across a wider zone for long orbital excursions.
@@ -135,7 +135,9 @@ vec3 surfaceAtTime(vec3 base, float time, float stepAngle, out vec4 crest) {
   float lip = mix(section,1.,closing);
   // Turn the front of a steep crest over before it collapses. Limit
   // the fold to well sampled parts of the mesh and the larger set waves.
-  float curl=breaking*pitching*smoothstep(.85,2.,face*group)*(.23+.77*lip)
+  H=2.*a;
+  float outer=incidence.y<.3 ? 1. : smoothstep(31.,35.,abs(x));
+  float curl=outer*breaking*pitching*smoothstep(.85,2.,face*group)*(.23+.77*lip)
              *smoothstep(.3,.83,peak)*(1.-smoothstep(.12,.32,stepAngle));
   float nose=smoothstep(-.22,.04,slope)*(1.-smoothstep(.04,.43,slope));
   float drop=smoothstep(-.13,.04,slope)*(1.-smoothstep(.04,.23,slope));
@@ -149,8 +151,54 @@ vec3 surfaceAtTime(vec3 base, float time, float stepAngle, out vec4 crest) {
   if (halfWidth>0.) z -= contour(x);
   return vec3(x,y,z);
 }
+// At a fixed cross-shore section solve phase = m, then sample the
+// original Dally-attenuated surface at that crest. The jet and its
+// receiving face share one clock and the same displaced point C.
+// Erinin et al. (2023) table 2, moderate plunger. Similarity sketch
+// using local H as the formation height, not a measured barrel forecast.
+vec4 jetAnchor(float x,float m,float time,out vec3 C){
+  float a=(phaseAt(x,bankAt(x),time)-m)/omega;
+  C=vec3(x,0.,-29.);
+  if(abs(a)>min(2.5,.86*sqrt(face)) || incidence.y<.3 || face<=1. || pitching<=0.) return vec4(0.);
+
+  float d=29.+(m-omega*(time-2.)-k*incidence.x*x)/(k*incidence.y);
+  for(int j=0;j<4;j++) d-=(phaseAt(x,d,time)-m)/(k*incidence.y);
+  vec4 c; float H;
+  C=unfolded(vec3(x,0.,-d),time,0.,c,H);
+  float t=a/(1.616889*sqrt(max(.1,H)/9.81))+.5;
+  float w=pitching*smoothstep(1.1,2.1,H)*smoothstep(.1,.78,c.y)*(1.-smoothstep(31.,35.,abs(x)));
+  return vec4(.704023*H,.622605*H,t,w);
+}
+vec4 localJet(vec3 base,out vec3 C){
+  C=base;
+  if(abs(base.x)>=35. || abs(base.z+29.)>=27. || pitching<=0. || face<=1.) return vec4(0.);
+  float m=6.2831853*floor(phaseAt(base.x,bankAt(base.x),clock)/6.2831853+.5);
+  return jetAnchor(base.x,m,clock,C);
+}
+vec3 jetFace(vec3 base,float st,vec3 C,vec4 j,out vec4 crest,out float impact){
+  impact=0.;
+  float H;
+  vec3 p=unfolded(base,clock,st,crest,H);
+  if(j.w>0.){
+    float w=smoothstep(.0,.25,j.w)*smoothstep(-.45,0.,j.z)*(1.-smoothstep(1.28,1.85,j.z));
+    float s=(p.z-C.z)/max(.01,j.x*j.w);float u=clamp(s/.85,0.,1.);
+    float wall=C.y-j.y*j.w*u*(.5+u*(2.-1.5*u));
+    if(s>0.) p.y=mix(p.y,wall,w*(1.-smoothstep(1.25,5.3,s)));
+    // Roll the near-impact jet into a spreading band of aerated water.
+    float crash=w*smoothstep(.9,1.08,j.z)*(1.-smoothstep(1.25,1.85,j.z));
+    float dx=s-1.-.8*max(0.,j.z-1.);
+    float splash=crash*(1.-smoothstep(.12,.81,abs(dx)));
+    p.y+=j.y*j.w*.25*splash*smoothstep(1.,1.13,j.z);
+    impact=splash;
+    crest.y*=1.-.92*w*(1.-smoothstep(1.25,3.5,abs(s)))*(1.-smoothstep(.96,1.64,j.z));
+  }
+  return p;
+}
 vec3 surfaceAt(vec3 base, out vec4 crest) {
-  return surfaceAtTime(base,clock,0.,crest);
+  float impact;
+  vec3 C;
+  vec4 j=localJet(base,C);
+  return jetFace(base,0.,C,j,crest,impact);
 }`;
 
 const surface = waves + `
@@ -159,14 +207,17 @@ varying vec2 rest;
 varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
-varying float sourceFoam;
+varying float sourceFoam,impactFoam;
 void main() {
   float stepAngle=k*dot(abs(incidence.xy),spacing);
   rest=position.xz;
-  world = surfaceAtTime(position,clock,stepAngle,crest);
-  vec4 unused;
-  vec3 dx = surfaceAtTime(position+vec3(.05,0.,0.),clock,stepAngle,unused)-world;
-  vec3 dz = surfaceAtTime(position+vec3(0.,0.,.05),clock,stepAngle,unused)-world;
+  // Both cross-shore samples use the same crest anchor.
+  vec3 C, right, next=position+vec3(.05,0.,0.);
+  vec4 j=localJet(position,C), adjacent=localJet(next,right), unused;
+  float ignored;
+  world=jetFace(position,stepAngle,C,j,crest,impactFoam);
+  vec3 dx=jetFace(next,stepAngle,right,adjacent,unused,ignored)-world;
+  vec3 dz=jetFace(position+vec3(0.,0.,.05),stepAngle,C,j,unused,ignored)-world;
   swellNormal = normalize(cross(dz,dx));
   // Horizontal compression drives whitecaps. X stays fixed, so the
   // determinant of the horizontal displacement map is just dz/dz0.
@@ -206,8 +257,10 @@ function crestSpray(T,uniforms) {
         opacity=0.;
         if(t>=1.) return;
         vec4 c, unused;
-        vec3 p=surfaceAtTime(vec3(x,0.,-d),clock-age,0.,c);
-        vec3 q=surfaceAtTime(vec3(x,0.,-d+.05),clock-age,0.,unused);
+        // Use lip strength before the jet hides foam on its receiving face.
+        float H;
+        vec3 p=unfolded(vec3(x,0.,-d),clock-age,0.,c,H);
+        vec3 q=unfolded(vec3(x,0.,-d+.05),clock-age,0.,unused,H);
         float strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y)*mix(.42,1.,pitching);
         if(strength<.02) return;
         // Once airborne, travel normal to the displaced crest in world space.
@@ -262,11 +315,13 @@ vec3 sky(vec3 v){
 const water = light + atmosphere + `
 uniform float face, wind, drift, k, omega, pixelHeight;
 uniform mat4 projectionMatrix;
+#ifndef JET
 varying vec2 rest;
+#endif
 varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
-varying float sourceFoam;
+varying float sourceFoam,impactFoam;
 uniform vec3 reef;
 uniform sampler2D bathymetry, shoreView, riderView;
 #if __VERSION__ >= 300
@@ -303,8 +358,13 @@ void main(){
   // alone cannot tell whether a wave is still resolved from above.
   float footprint=2.*k*r*r/(pixelHeight*projectionMatrix[1][1]*max(1.,cameraPosition.y));
   float resolved=(1.-smoothstep(.75,2.5,footprint))*exp(-footprint*footprint/24.);
+#ifdef JET
+  vec3 n=normalize(cross(dFdx(world),dFdy(world)));
+  float underside=1.-smoothstep(-.2,.2,n.y);
+#else
   vec3 n = normalize(mix(vec3(0.,1.,0.),swellNormal,resolved));
   if(n.y<0.) n=-n;
+#endif
   // Keep metre-scale facets offshore as the finer capillaries filter away.
   vec2 perturb = fine*(.085+.24*wind)*exp(-.005*r)+chop*(.09+.17*wind)*exp(-.002*r);
   n = normalize(n+vec3(perturb.x,0.,perturb.y));
@@ -351,6 +411,9 @@ void main(){
 #endif
   vec3 c = mix(body*(1.-.51*shade),bounce,fresnel);
   c=mix(c,vec3(.043,.26,.27),.53*(1.-smoothstep(-.1,.45,swellNormal.y)));
+#ifdef JET
+  c=mix(c,vec3(.025,.20,.24),underside*.62);
+#endif
   float sun = max(dot(ray,sunDir),0.);
   float spread = 1.+wind*2.+3.*smoothstep(50.,260.,r);
   c += vec3(1.,.89,.7)*pow(sun,500./spread)*(1.65/spread)*visibility*directSun*(1.-shade);
@@ -375,8 +438,10 @@ void main(){
   float cover = smoothstep(.3,.67,max(froth,wash)+foam-.5+runup)*smoothstep(.1,.65,face);
   float traces=.72*sqrt(max(0.,crest.w))*sourceFoam*residual*smoothstep(.22,.72,foam+.31*eddy-.18);
   cover=max(cover,traces*smoothstep(.1,.65,face));
+  cover=max(cover,smoothstep(.1,.72,impactFoam*(.55+.9*foam)));
   c *= 1.-.36*shoal;
   c = mix(c,vec3(.87,.96,.97)*(.63+.32*foam+.14*eddy),cover);
+#ifndef JET
   // Work in the board's undisplaced coordinates so both rails follow
   // the moving face, even where it folds over in world space.
   if (r<150.) for(int i=0;i<2;i++) {
@@ -395,6 +460,7 @@ void main(){
       c=mix(c,vec3(.73,.87,.9),wet*trail*max(rail,churn)*smoothstep(.18,.75,foam));
     }
   }
+#endif
   c*=1.-shade*(.06+.34*cover);
   gl_FragColor=vec4(air(c,world,1.),1.);
 }`;
@@ -1510,6 +1576,43 @@ function oceanScene(T, canvas) {
     uniforms, extensions:{derivatives:true},vertexShader:surface, fragmentShader:water, side:T.DoubleSide
   }));
   sea.frustumCulled = false;
+  const lipMesh=new T.Mesh(new T.PlaneGeometry(70,1,200,22),new T.ShaderMaterial({
+    uniforms,side:T.DoubleSide,extensions:{derivatives:true},
+    defines:{JET:1},fragmentShader:water,vertexShader:waves+`
+    varying vec3 world, swellNormal;
+    varying float sourceFoam,impactFoam;
+    varying vec4 crest;
+    void main(){
+      float x=position.x;
+      float m=6.2831853*floor(phaseAt(x,bankAt(x),clock)/6.2831853+.5);
+      vec3 C;
+      vec4 j=jetAnchor(x,m,clock,C);
+      // Continue around the tip into the cavity. Table 2 constrains the
+      // upper surface only. Concentrate return samples near the free edge.
+      float row=uv.y*22.;
+      float back=clamp((row-13.)/9.,0.,1.);
+      float u=clamp((row-1.)/12.,0.,1.)-back*back;
+      float w=j.w*smoothstep(.15,.25,j.z)*(1.-smoothstep(1.35,1.68,j.z));
+      float t=clamp(j.z,0.,1.);
+      float f=u*u*(.407171+u*(.442205+.150623*u));
+      float buried=1.-step(.5,row);
+      world=C;
+      float scallop=.55*sin(3.2*x+2.*clock)+.45*sin(8.3*x-3.*clock);
+      world.y+=.061*j.y*w*scallop*pow(u,4.)*smoothstep(.23,.7,t)*(1.-smoothstep(.79,.96,t));
+      world.z-=.07*buried*w;
+      float depth=j.y*w*t*t*(1.00594-.00594*t);
+      float span=j.x*w*t*t*(1.86131-.86131*t);
+      world.z+=span*(u-.11*back);
+      world.y-=depth*(f+back*(.23+.21*back));
+      world.y-=.09*buried*w+1.65*j.y*w*smoothstep(1.,1.42,j.z)*(.05+.95*u);
+      swellNormal=vec3(0.,1.,0.);
+      crest=vec4(0.,.12+.47*smoothstep(.35,1.,u)+.36*smoothstep(.94,1.22,j.z),0.,1.);
+      sourceFoam=0.;
+      impactFoam=smoothstep(.85,1.1,j.z)*smoothstep(.42,.95,u);
+      gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
+    }`}));
+  lipMesh.frustumCulled=false;
+  waterGroup.add(lipMesh);
   const spray = crestSpray(T,uniforms);
   waterGroup.add(sea,spray);
   // Reflect only the cliffs and riders. The water already shades the sky.
@@ -1724,6 +1827,7 @@ function oceanScene(T, canvas) {
       camera.lookAt(focus.x,floor,focus.z);
       camera.updateMatrixWorld();
       if (S.overview) overview.draw(w,h);
+      lipMesh.visible=uniforms.face.value>1 && uniforms.pitching.value>0 && uniforms.incidence.value.y>=.3;
       spray.visible = uniforms.face.value>.25 && camera.position.lengthSq()<180*180;
       uniforms.pixelHeight.value=canvas.height;
       if (near>0) {
