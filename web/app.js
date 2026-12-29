@@ -103,29 +103,51 @@ const shared = (i = S.day) => once('all' + i, () => R.rank(crowd(), D.days[i], c
 // {kind: 'one', 'area', 'apart' or 'none', area, score, from, to, until, people: [{who, spot, score, from, to, until, risk}]}. Somebody without a good beach has spot null.
 // Friends want to be in the water together: one beach for all wins as long as nobody has to give up much for it. The weakest score counts most, as in R.together(),
 // and nobody comes along for less than `want` (4): then the page says so and gives everybody their own beach (three friends walked every day, 29 Dec 2026).
-const plan = (i = S.day) => once('plan' + i, () => {
-  const all = crowd(), d = D.days[i], worth = v => Math.min(...v) + D.people.group.mean * mean(v);
+const FAIR = 3.5;      // below this the page does not call a beach the best of the day
+// And no hour of it is a bad one for anybody (FAIR): 5.8, 4.6 and 2.9 are 4.4 on average, and a wasted last hour.
+const poor = i => (who, id, hour) => barred(i)(who, id, hour) || once(`poor${i}|${hour}|${id}|${crew.indexOf(who)}`, () => (R.score(who, D.days[i], id, hour)?.score ?? 0) < FAIR);
+const worth = v => Math.min(...v) + D.people.group.mean * mean(v);
+// The same beach, or beaches of one area, for these people at the same hours. null where it does not work.
+function meet(all, i, same) {
+  const d = D.days[i];
   const each = (win, list) => ({from: win.from, to: win.to, until: win.until, score: mean(list.map(x => x[1])), people: list.map(([spot, score], k) => ({who: all[k], spot, score, from: win.from, to: win.to, until: win.until, risk: false}))});
-  const fair = v => Math.min(...v) >= D.people.group.want, one = shared(i).filter(r => r.ok && r.good.every(Boolean) && fair(r.scores)).sort((a, b) => worth(b.scores) - worth(a.scores))[0];
-  let t = R.together(all, d, clockNow(i), barred(i));
+  const fair = v => Math.min(...v) >= D.people.group.want, one = R.rank(all, d, clockNow(i), poor(i)).filter(r => r.ok && !over(d, r.until) && r.good.every(Boolean) && fair(r.scores)).sort((a, b) => worth(b.scores) - worth(a.scores))[0];
+  let t = same ? null : R.together(all, d, clockNow(i), poor(i));
   if (t && (over(d, t.until) || !t.people.every(p => p.spot))) t = null;
   if (t && !fair(t.people.map(p => p.score))) t = null;
   if (one && (!t || worth(one.scores) + 1 >= worth(t.people.map(p => p.score)))) return {kind: 'one', area: spots[one.spot].name, ...each(one, one.scores.map(x => [one.spot, x]))};
   const split = t && new Set(t.people.map(p => p.spot)).size > 1;
   // Named after, and pictured by, the beach most of them surf: never after one where nobody goes.
-  if (t) return {kind: split ? 'area' : 'one', area: spots[heart(t.people).spot].name, ...each(t, t.people.map(p => [p.spot, p.score]))};
+  return t && {kind: split ? 'area' : 'one', area: spots[heart(t.people).spot].name, ...each(t, t.people.map(p => [p.spot, p.score]))};
+}
+const plan = (i = S.day) => once('plan' + i, () => {
+  const all = crowd(), d = D.days[i], t = meet(all, i);
+  if (t) return t;
   const own = all.map(who => { const r = rankFor(who, i).find(r => r.ok && !over(d, r.until)); return {who, spot: r?.spot ?? null, score: r?.score ?? null, from: r?.from, to: r?.to, until: r?.until, risk: !!r?.risk}; });
-  return {kind: own.some(p => p.spot) ? 'apart' : 'none', score: null, people: own};
+  return {kind: own.some(p => p.spot) ? 'apart' : 'none', score: null, get people() { return once('pairs' + i, () => pairs(own, i)); }};
 });
+// No beach for all: but whoever can share one with somebody else does, at the same hours, if it costs nobody more than 1.5 points of their own best session.
+function pairs(own, i) {
+  const out = [...own], offer = ks => { const t = meet(ks.map(k => own[k].who), i, true); return t?.people.every((x, j) => x.score >= own[ks[j]].score - 1.5) ? {ks, t, value: worth(t.people.map(x => x.score))} : null; };
+  let free = own.map((x, k) => k).filter(k => own[k].spot);
+  while (free.length > 1 && own.length > 2) {
+    let top = null;
+    for (const a of free) for (const b of free) if (a < b) { const x = offer([a, b]); if (x && (!top || x.value > top.value)) top = x; }
+    if (!top) break;
+    for (const k of free) if (!top.ks.includes(k)) top = offer([...top.ks, k].sort((a, b) => a - b)) ?? top;
+    top.ks.forEach((k, j) => { out[k] = top.t.people[j]; });
+    free = free.filter(k => !top.ks.includes(k));
+  }
+  return out;
+}
 const heart = people => people.reduce((a, p) => { const n = x => people.filter(y => y.spot === x.spot).length; return n(p) > n(a) ? p : a; });
-const FAIR = 3.5;      // below this the page does not call a beach the best of the day
 const together = p => p.kind === 'one' || p.kind === 'area';
 // This beach on that day for one of them. With friends the hours and the score of the plan, or of the table below it: the beach page never says another number than the start page.
 const rowFor = (who, i, id) => {
   const r = rankFor(who, i).find(x => x.spot === id);
   if (!r || !group()) return r;
   const p = plan(i), all = p.people.some(x => x.spot === id) ? null : shared(i).find(x => x.spot === id), k = crowd().indexOf(who);
-  const x = all ? all.ok && all.good[k] && {...all, score: all.scores[k]} : together(p) && p.people.find(x => x.who === who && x.spot === id);
+  const x = all ? all.ok && all.good[k] && {...all, score: all.scores[k]} : p.people.find(x => x.who === who && x.spot === id);
   if (!x || x.from === r.from && x.until === r.until) return r;
   const w = {...r, ok: true, score: x.score, from: x.from, to: x.to, until: x.until}, now = Math.floor(clockNow(i) ?? -1);
   return {...w, risk: risky(D.days[i], w, who), open: isNow(now, i) && now >= w.from && now < w.to ? D.hours.indexOf(now) : bestHour(D.days[i], w, who), alone: r.ok && r.score >= x.score + .5 ? r : null};
@@ -639,9 +661,9 @@ function drawHome() {
     const ended = !many && R.rank([profile], d).some(r => r.ok), title = many && p.kind === 'apart' ? 'No beach for all' : ended && !best ? 'No sessions left' : 'No good beach';
     words = `<p class="lede">${aDay(d)}</p><h1${head(title)}>${title}</h1>`;
     const why = many ? '' : best ? `<a class="next" href="${address(best.spot)}">${score(best.score, 'tiny ' + (lookFirst(S.day, best) ? 'look' : early))}<span><small>Least bad</small><b>${esc(spots[best.spot].name)}, ${span(best.from, best.until)}</b></span>${icon('chevron-right', 16)}</a>` : ended ? '' : `<p class="say"><span>${say(d.picks[profile.level].why || 'No match for your level and board.')}</span></p>`;
-    const i = week().find(i => i > S.day && (many ? together(plan(i)) : (dayScore(i) ?? 0) >= FAIR)) ?? -1, n = i >= 0 && (many ? plan(i) : good(i)[0]), low = i >= 0 && D.days[i].conf === 'low' ? 'early' : '';
+    const fine = week().filter(i => i !== S.day && (many ? together(plan(i)) : (dayScore(i) ?? 0) >= FAIR)), i = fine.find(i => i > S.day) ?? fine.at(-1) ?? -1, n = i >= 0 && (many ? plan(i) : good(i)[0]), low = i >= 0 && D.days[i].conf === 'low' ? 'early' : '';
     const next = !n ? `<p class="say"><span>${many ? 'No other day this week suits all of you.' : 'No better day this week.'}</span></p>`
-      : nextDay(i, many ? 'Next day together' : n.score >= 5.5 ? 'Next good day' : 'Next better day', `${relDay(D.days[i].d, false)}, ${many && n.kind === 'area' ? 'around ' + n.area : spots[many ? n.people[0].spot : n.spot].name}`, n.score, !many && lookFirst(i, n) ? 'look' : low);
+      : nextDay(i, i < S.day ? (many ? 'Day together' : n.score >= 5.5 ? 'Good day' : 'Better day') : many ? 'Next day together' : n.score >= 5.5 ? 'Next good day' : 'Next better day', `${relDay(D.days[i].d, false)}, ${many && n.kind === 'area' ? 'around ' + n.area : spots[many ? n.people[0].spot : n.spot].name}`, n.score, !many && lookFirst(i, n) ? 'look' : low);
     card = (many && p.kind === 'apart' ? `<div class="left">${mates(p)}</div>` : why) + next;
     const own = many && p.people.find(x => x.spot);
     if (own) lead = {spot: own.spot, hour: bestHour(d, own, own.who)}; else if (best) lead = {spot: best.spot, hour: best.open};
@@ -659,9 +681,10 @@ function mates(p) {
   const early = S.day >= 0 && day().conf === 'low' ? 'early' : '', link = x => address(x.spot, {p: crew.indexOf(x.who) || null}), tile = x => score(x.score, 'tiny ' + (x.spot && lookFirst(S.day, x, x.who) ? 'look' : early)), long = p.people.some(x => called(x.who).length > 8) ? ' long' : '';
   const name = x => `<span class="nm">${esc(called(x.who))}</span>`;
   if (p.kind === 'one') return `<ul class="each" id="mates">${p.people.map(x => `<li><a href="${link(x)}">${name(x)}${tile(x)}</a></li>`).join('')}</ul>`;
-  if (p.people.length < 5) return `<ul class="mates${long}" id="mates" style="--m:${p.people.length}">${p.people.map(x => x.spot ? `<li><a href="${link(x)}">${tile(x)}${name(x)}<b>${esc(spots[x.spot].name)}</b>${p.kind === 'apart' ? `<small>${clocks(x.from, x.until)}</small>` : ''}${icon('chevron-right', 16)}</a></li>` : `<li><p>${tile(x)}${name(x)}<b class="nil">No good beach</b></p></li>`).join('')}</ul>`;
+  if (p.people.length < 5) return `<ul class="mates${long}" id="mates" style="--m:${p.people.length}">${[...p.people].sort((a, b) => p.people.findIndex(x => x.spot === a.spot) - p.people.findIndex(x => x.spot === b.spot)).map(x => x.spot ? `<li><a href="${link(x)}">${tile(x)}${name(x)}<b>${esc(spots[x.spot].name)}</b>${p.kind === 'apart' ? `<small>${clocks(x.from, x.until)}</small>` : ''}${icon('chevron-right', 16)}</a></li>` : `<li><p>${tile(x)}${name(x)}<b class="nil">No good beach</b></p></li>`).join('')}</ul>`;
+  const when = x => p.kind === 'apart' ? `<small>${clocks(x.from, x.until)}</small>` : '';
   const places = [...new Set(p.people.map(x => x.spot))].map(id => p.people.filter(x => x.spot === id)).sort((a, b) => !a[0].spot - !b[0].spot || b.length - a.length);
-  return `<ul class="mates by" id="mates" style="--m:${Math.min(4, places.length)}">${places.map(list => { const x = list[0], names = `<span class="nm">${list.map(y => esc(called(y.who))).join(', ')}</span>`; return x.spot ? `<li><a href="${link(x)}">${score(list.reduce((a, y) => a + y.score, 0) / list.length, 'tiny ' + (list.some(y => lookFirst(S.day, y, y.who)) ? 'look' : early))}${names}<b>${esc(spots[x.spot].name)}</b>${icon('chevron-right', 16)}</a></li>` : `<li><p>${score(null, 'tiny')}${names}<b class="nil">No good beach</b></p></li>`; }).join('')}</ul>`;
+  return `<ul class="mates by" id="mates" style="--m:${Math.min(4, places.length)}">${places.map(list => { const x = list[0], names = `<span class="nm"><span class="faces" aria-hidden="true">${list.map(y => face(y.who)).join('')}</span><span class="sr">${list.map(y => esc(called(y.who))).join(', ')}</span></span>`; return x.spot ? `<li><a href="${link(x)}">${score(list.reduce((a, y) => a + y.score, 0) / list.length, 'tiny ' + (list.some(y => lookFirst(S.day, y, y.who)) ? 'look' : early))}${names}<b>${esc(spots[x.spot].name)}</b>${when(x)}${icon('chevron-right', 16)}</a></li>` : `<li><p>${score(null, 'tiny')}${names}<b class="nil">No good beach</b></p></li>`; }).join('')}</ul>`;
 }
 // Why a beach is not worth it, in a few words.
 function whyNot(r) {
@@ -962,10 +985,10 @@ function drawTable() {
   const d = day(), s = spots[S.spot], idx = d.light.map(h => D.hours.indexOf(h)), h = d.h[s.id];
   const now = clockNow(S.day) ?? -1, kind = i => [i === S.hour && 'sel', D.hours[i] + 1 <= now && 'past'].filter(Boolean).join(' ');
   const groups = [[['Your score', i => fit(s.id, i)?.toFixed(1)]],
-    [['Wave size, m', i => h[i][0]?.toFixed(1)], ['Seconds between waves', i => h[i][5] ? Math.round(h[i][5]) : null], ['Minutes between sets', i => { const x = d.rhythm?.[s.id][i]; return x && Math.round(x[0]); }]],
+    [['Wave size, m', i => h[i][0]?.toFixed(1)], ['Period, s', i => h[i][5] ? Math.round(h[i][5]) : null], ['Sets every, min', i => { const x = d.rhythm?.[s.id][i]; return x && Math.round(x[0]); }]],
     [['Wind, km/h', i => h[i][1]], ['Gusts, km/h', i => h[i][2]], ['Wind from', i => h[i][3] == null ? null : comp(h[i][3])]],
-    [['Tide, m', i => (.95 * d.sea[i] + 2.38).toFixed(1)], ['Swell far out, m', i => d.swell[i]?.[0]?.toFixed(1)], ['Swell far out, seconds', i => d.swell[i]?.[1] && Math.round(d.swell[i][1])], ['Swell from', i => d.swell[i]?.[2] == null ? null : comp(d.swell[i][2])]],
-    [['Current', i => d.current && ['weak', 'medium', 'strong', 'danger'][d.current[s.id][i]?.[2]]], ['Surfers in the water', i => { const c = d.crowd?.[s.id][i]; return c && `${c[1]}–${c[2]}`; }], ['Air, °C', i => d.air[i]]]];
+    [['Tide, m', i => (.95 * d.sea[i] + 2.38).toFixed(1)], ['Swell at sea, m', i => d.swell[i]?.[0]?.toFixed(1)], ['Swell period, s', i => d.swell[i]?.[1] && Math.round(d.swell[i][1])], ['Swell from', i => d.swell[i]?.[2] == null ? null : comp(d.swell[i][2])]],
+    [['Current', i => d.current && ['weak', 'medium', 'strong', 'danger'][d.current[s.id][i]?.[2]]], ['Surfers', i => { const c = d.crowd?.[s.id][i]; return c && `${c[1]}–${c[2]}`; }], ['Air, °C', i => d.air[i]]]];
   box.innerHTML = `<table style="--n:${idx.length}"><thead><tr><th>Hour</th>${idx.map(i => `<th scope="col" class="${kind(i)}">${p2(D.hours[i])}</th>`).join('')}</tr></thead>${groups.map(rows => `<tbody>${rows.map(([t, get]) => `<tr><th scope="row">${t}</th>${idx.map(i => `<td class="${kind(i)}">${get(i) ?? '–'}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}</table>`;
   showHour();
 }
@@ -1097,7 +1120,8 @@ function drawLog() {
   // What people measured at the beach counts most, webcams only where nobody was.
   const [miss, n, from] = q.blind ? [q.blind_miss, q.blind, 'at the beach'] : q.checks ? [q.miss, q.checks, 'from the beach'] : [q.cam_miss, q.cam_sized, 'from webcams'];
   const beaches = D.spots.map(s => ({s, all: L.filter(o => o.spot === s.id)})).filter(x => x.all.length).map(x => ({...x, seen: x.all.filter(sized)}))
-    .map(x => ({...x, off: x.seen.length && x.seen.reduce((a, o) => a + o.face_m - o.said, 0) / x.seen.length})).sort((a, b) => b.seen.length - a.seen.length || Math.abs(a.off) - Math.abs(b.off));
+    .map(x => { const own = x.seen.filter(o => o.source !== 'cam'), by = own.length ? own : x.seen; return {...x, off: by.length && mean(by.map(o => o.face_m - o.said))}; })      // what people saw at the beach counts first, a webcam only where nobody was
+   .sort((a, b) => b.seen.length - a.seen.length || Math.abs(a.off) - Math.abs(b.off));
   const key = (cls, name, x, many) => many ? `<li><i class="${cls}"></i>${name}, ${x.toFixed(1)} m off</li>` : '';
   const missing = [D.stale && `Not updated this time: ${esc(Object.keys(D.stale).join(', '))}.`, day()?.warnings == null && 'Official sea warnings are not loaded: <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a>'].filter(Boolean);
   $('log').innerHTML = `<header><h1>${n ? `About ${miss.toFixed(1)} m off` : 'No reports yet'}</h1>
@@ -1266,7 +1290,7 @@ function drawScene() {
   $('allDay').hidden = !coast; $('allDay').setAttribute('aria-pressed', S.mapHour == null); $('line').hidden = false;
   $('toCoast').innerHTML = icon('map', 20) + `<span>${coast ? 'Whole coast' : 'Map'}</span>`; if (!coast) $('toCoast').hidden = false;      // on the map it comes when you have moved (ocean.js)
   $('sceneForecast').hidden = S.overview || S.view === 'beach' && S.spot === S.shown;      // closing does the same
-  $('conditions').innerHTML = stats([...now.slice(1), ...(covered(h) ? [['Wind', units(h[1] + ' km/h')]] : [])]); $('conditions').hidden = coast || !covered(h);
+  $('conditions').innerHTML = stats(now); $('conditions').hidden = coast || !covered(h);
   if (coast) drawMarks();
   if (!updateOcean) return;
   const missing = !S.overview && !covered(h), pending = !S.overview && !survey.beaches;
