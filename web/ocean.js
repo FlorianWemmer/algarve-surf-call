@@ -53,6 +53,24 @@ function traceShelf(spot,offset,width,arc,tide,period,h0,count,visit) {
     visit(j,h,k);
   }
 }
+function waveUniforms(T) {
+  return {face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
+          groupSpeed:{value:0},interval:{value:0},between:{value:0},
+          crossing:{value:new T.Vector4()},shelf:{value:Array.from({length:17},()=>new T.Vector4())}};
+}
+function setTrains(sea,spot,offset,width,arc,face,period,tide) {
+  const rhythm=day().rhythm?.[spot.id]?.[S.hour];
+  const [minutes,small]=rhythm ? [rhythm[0],rhythm[4]] : day().setTiming?.[spot.id]?.[S.hour] ?? [];
+  const k=waveNumber(period,face),kh=k*Math.max(.2,face/.78);
+  sea.face.value=face;
+  sea.tide.value=tide;
+  sea.k.value=k;
+  sea.omega.value=2*Math.PI/period;
+  sea.groupSpeed.value=.5*sea.omega.value/k*(1+2*kh/Math.sinh(2*kh));
+  sea.interval.value=Math.max(4*period,(minutes ?? 0)*60);
+  sea.between.value=small!=null && face>0 ? Math.min(1,small/face) : .78;
+  shelfProfile(spot,offset,width,arc,sea,period,day().incidence[spot.id][S.hour]?.[2]);
+}
 function shelfProfile(spot,offset,width,arc,sea,period,second) {
   const h0=Math.max(.2,sea.face.value/.78), vg=sea.groupSpeed.value;
   const [p2,angle,share]=second || [period,0,0];
@@ -2759,7 +2777,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   // Continue the nearest break on the regional survey without drawing
   // its full water grid. Fade at a tie between forecast markers.
   const train={value:new T.Vector4()}, trainStart={value:new T.Vector4()};
-  const trainAxis={value:new T.Vector4()}, trainArc={value:new Float32Array(17*3)};
+  const trainAxis={value:new T.Vector4()}, trainArc={value:new Float32Array(17*2)};
+  const motion=waveUniforms(T), sidePass={value:0};
   const profile=new Float32Array(baySize);
   let forecast;
   function preview(view,clock,heightPx){
@@ -2779,16 +2798,13 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       const theta=m.spot.facing*Math.PI/180, a=angle*Math.PI/180, tide=day().sea[S.hour];
       const fit=breakContour(m.spot,tide,face,profile);
       const q=fit?.offset??offshoreDistance(m.spot,tide,face);
-      const width=fit?.width??0, k=waveNumber(period,face), arc=trainArc.value;
-      // Interleave 25 m contour samples and the integrated offshore phase
-      // in the original 17 vertex uniform slots.
+      const width=fit?.width??0, arc=trainArc.value;
+      setTrains(motion,m.spot,q,width,profile,face,period,tide);
+      const k=motion.k.value;
       for(let i=0;i<17;i++) {
-        arc[3*i]=bendAt(profile,width,50*(i-8));
-        arc[3*i+1]=bendAt(profile,width,50*(i-8)+25);
+        arc[2*i]=bendAt(profile,width,50*(i-8));
+        arc[2*i+1]=bendAt(profile,width,50*(i-8)+25);
       }
-      traceShelf(m.spot,q,width,profile,tide,period,Math.max(.2,face/.78),17,(j,h,kj)=>{
-        arc[3*j+2]=arc[3*j-1]+50*kj/k;
-      });
       trainAxis.value.set(Math.sin(theta),-Math.cos(theta),straightenSpan(profile,width),bankTangent(profile,width));
       train.value.set(k*Math.sin(a),k*Math.cos(a),2*Math.PI/period,0);
       trainStart.value.set(m.x+q*Math.sin(theta),m.z-q*Math.cos(theta),face/.78,0);
@@ -2798,6 +2814,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     const {smoothstep}=T.MathUtils;
     train.value.w=smoothstep(next-d,0,180)*(1-smoothstep(view.r,2200,3500))*smoothstep(face,.16,1.4);
     const footprint=.728*view.r*Math.hypot(train.value.x,train.value.y)/heightPx;
+    const secondary=.728*view.r*motion.shelf.value[0].w/(36*heightPx);
+    sidePass.value=1-smoothstep(secondary,.7,1.8);
     train.value.w*=1-smoothstep(footprint,.7,1.8);
     return train.value.w>.04;
   }
@@ -2891,13 +2909,15 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,coastMapped, heights:{value:heights}, centre:{value:centre}, detail,
+    uniforms:{ ...motion,sidePass,train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,sceneTint, imagery,inland,inlandFrame,prior,priorFrame,coastPhoto,coastMapped, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights;
       uniform vec4 trainAxis,trainStart,train;
-      uniform vec3 trainArc[17];
-      varying vec2 waveCoord;
+      uniform vec2 trainArc[17];
+      uniform vec4 shelf[17],crossing;
+      uniform float k,groupSpeed,interval,between;
+      varying vec4 waveCoord;
       uniform float detail;
       varying vec3 world;
       varying vec2 st;
@@ -2907,7 +2927,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         vec2 a=p.xz/halfSpan;
         p.xz=mix(p.xz,middle+a*(2.8+max(vec2(0.),halfSpan-sign(a)*middle-2.8)*a*a),morph);
         st=.5+vec2(1.,-1.)*p.xz/(2.*halfSpan);
-        waveCoord=vec2(0.);
+        waveCoord=vec4(0.);
         if(train.w>0.){
           vec2 p0=(p.xz+origin)*1000.-trainStart.xy;
           float x=dot(p0,vec2(-trainAxis.y,trainAxis.x));
@@ -2917,17 +2937,27 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           vec2 pair=trainArc[j].xy;
           float bow=t<1. ? mix(pair.x,pair.y,t) : mix(pair.y,trainArc[j+1].x,t-1.);
           float d=dot(p0,trainAxis.xy)-bow, tilt=x*trainAxis.w;
-          float r=d-36.;
-          if (r>0.) {
-            // Same straightening and slope correction as unfolded(). Linear
-            // shelf segments suffice at the resolution of the regional mesh.
+          float r=d-36., amplitude=0.;
+          vec3 path=vec3(d+tilt);
+          if(r>0.) {
             float s=clamp((r+bow*smoothstep(0.,trainAxis.z,r))/50.,0.,16.);
             int i=int(min(15.,s));
-            float path=mix(trainArc[i].z,trainArc[i+1].z,s-float(i));
-            d=36.+path;
-            tilt*=1.-smoothstep(0.,length(vec2(48.,3.*tilt)),path);
+            // The same accumulated phase and group delay as unfolded().
+            vec3 p=mix(shelf[i].xyw,shelf[i+1].xyw,s-float(i));
+            vec3 legs=(p-shelf[0].xyw)*vec3(1./k,groupSpeed,36./shelf[0].w);
+            legs+=36.+tilt*(1.-smoothstep(vec3(0.),vec3(length(vec2(48.,3.*tilt))),legs));
+            path=legs;
+            amplitude=sqrt(crossing.z)*smoothstep(0.,1.5,s);
           }
-          waveCoord=vec2(x,d+tilt);
+          // crossing.x already includes the bank tangent. Keep its offshore
+          // correction but do not add the takeoff slope a second time.
+          float side=crossing.x*x+crossing.w*(path.z-tilt)*shelf[0].w/36.+crossing.y*trainStart.w;
+          float phase=dot(train.xy,vec2(x,path.x))+train.z*trainStart.w;
+          float time=trainStart.w+dot(train.xy,vec2(x,path.y))/(k*groupSpeed);
+          float age=abs(mod(time+.5*interval,interval)-.5*interval);
+          float lull=between*(.86+.14*cos(.39*phase+x*.021));
+          float group=mix(lull,1.,1.-smoothstep(4.7,11.,age*train.z))*(.94+.06*cos(.72*phase+x*.037));
+          waveCoord=vec4(phase,side,amplitude,group);
         }
         vec3 bath=sampleBed(p.xz,detail);
         p.y=mix(texture2D(heights,st).r*1.02,max(0.,bath.x*.001),bath.y)*mix(3.,1.,max(morph,detail));
@@ -2955,7 +2985,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       uniform float detail,opacityScale;
       uniform vec2 centre;
       uniform vec4 train,trainStart,stackFrame;
-      varying vec2 waveCoord;
+      uniform float sidePass;
+      varying vec4 waveCoord;
       uniform vec4 stackWind;
       uniform vec2 stackWave;
       uniform sampler2D stackBed;
@@ -2997,10 +3028,15 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
             sea+=fleck*.087;
             if (detail==0. && train.w>0. && y<0.) {
               vec2 p=(xy+origin)*1000.-trainStart.xy;
-              float phase=dot(train.xy,waveCoord)+train.z*trainStart.w+.9*rough.y+.38*cover.r;
+              float phase=waveCoord.x+.9*rough.y+.38*cover.r;
               float d=-y/trainStart.z;
               float weight=train.w*(1.-smoothstep(290.,640.,length(p)));
               float peak=cos(phase);
+              if(waveCoord.z>0.) {
+                float a=waveCoord.z;
+                peak=peak*sqrt(max(0.,1.-a*a))+a*sidePass*cos(waveCoord.y);
+              }
+              weight*=waveCoord.w;
               float crest=smoothstep(.15,.98,peak)*(.68+.58*rough.x+.38*cover.g);
               sea+=vec3(.015,.066,.052)*crest*weight;
               float foam=(1.-smoothstep(.71,1.17,d))*smoothstep(.12,.97,peak+1.35*fleck+.65*cover.b);
@@ -3328,12 +3364,9 @@ function oceanScene(T, canvas) {
   const profileHeight=profileTexture(), profileRoller=profileTexture();
   const localTint=new T.Vector3(1,1,1);
   const edgeProfile=profileTexture(1);
-  const uniforms = {edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
-                    halfWidth:{value:0},straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
-                    excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
-                    omega:{value:0},closing:{value:0},pitching:{value:0},alongshore:{value:0},k:{value:0}};
-  uniforms.shelf={value:Array.from({length:17},()=>new T.Vector4())};
-  uniforms.crossing={value:new T.Vector4()};
+  const uniforms = {...waveUniforms(T),edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+                    halfWidth:{value:0},straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
+                    excursion:{value:0},closing:{value:0},pitching:{value:0},alongshore:{value:0}};
   uniforms.cloudSteps={value:5};
   uniforms.cloudBias={value:0};
   uniforms.windVelocity={value:new T.Vector2()};
@@ -4129,12 +4162,8 @@ function oceanScene(T, canvas) {
       uniforms.clock.value=0;
       home();
     }
-    uniforms.face.value = h[0];
-    uniforms.omega.value = 2*Math.PI/period;
-    uniforms.k.value = waveNumber(period,h[0]);
-    const rhythm = day().rhythm?.[spot.id]?.[S.hour];
-    const [minutes,small] = rhythm ? [rhythm[0],rhythm[4]] : day().setTiming?.[spot.id]?.[S.hour] ?? [];
-    const k = uniforms.k.value, kh = k*Math.max(.2,h[0]/.78);
+    setTrains(uniforms,spot,offset,width,arc,h[0],period,uniforms.tide.value);
+    const k=uniforms.k.value, kh=k*Math.max(.2,h[0]/.78);
     uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
     lineup=placeLineup(spot,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value,D.hours[S.hour]);
     // Keep one stationary scale reference outside daylight, without
@@ -4143,10 +4172,6 @@ function oceanScene(T, canvas) {
       lineup.limit=0;
       lineup.bases.length=Math.min(1,lineup.bases.length);
     }
-    uniforms.groupSpeed.value = .5*uniforms.omega.value/k*(1+2*kh/Math.sinh(2*kh));
-    shelfProfile(spot,offset,width,arc,uniforms,period,day().incidence[spot.id][S.hour]?.[2]);
-    uniforms.interval.value = Math.max(4*period,(minutes ?? 0)*60);
-    uniforms.between.value = small!=null && h[0]>0 ? Math.min(1,small/h[0]) : .78;
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? 0;
     uniforms.closing.value = h[9];
