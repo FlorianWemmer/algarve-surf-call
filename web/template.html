@@ -157,6 +157,11 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
  #conditions,#controls{flex-basis:auto}
  #conditions{width:auto}#conditions b{font-size:22px}
 }
+@media(max-width:480px){
+ #conditions{gap:5px}
+ #conditions b,#panelConditions b{font-size:clamp(15px,4.75vw,21px)}
+ #conditions small,#panelConditions small{font-size:clamp(11px,3.25vw,13px)}
+}
 .call{padding-block:6px 0}
 .pick{display:grid;grid-template-columns:71px 1fr auto;gap:5px 9px;width:100%;align-items:baseline;min-height:42px;padding-block:9px}
 .pick .who{color:var(--soft);font-size:14px}
@@ -799,9 +804,11 @@ function drawSpot() {
   $('dateLabel').textContent = $('dateSelect').selectedOptions[0].text;
   $('scrub').value = S.hour;
   $('scrub').setAttribute('aria-valuetext',hour);
+  const energy = d.energy[s.id][S.hour];
   const readings = `<div><b>${metres(h[0])}</b><small>Set face</small></div>
     <div><b>${h[0] == null ? 'No data' : h[5] ? esc(h[5]) + ' s' : '–'}</b><small>Period</small></div>
-    <div><b>${esc(speed(h[1]))}</b><small>${h[3] == null ? 'Wind' : comp(h[3])+' · '+kind}</small></div>`;
+    <div><b>${esc(speed(h[1]))}</b><small>${h[3] == null ? 'Wind' : comp(h[3])+' · '+kind}</small></div>
+    ${energy==null ? '' : `<div title="Incoming wave energy per square metre"><b>${energy.toFixed(2)} kJ</b><small>Energy / m²</small></div>`}`;
   $('conditions').innerHTML = readings;
   $('clock').textContent = hour;
   const cam = s.cams[Math.min(S.cam,s.cams.length-1)];
@@ -822,7 +829,6 @@ function drawSpot() {
   if ($('local').hidden) return;
   $('panelConditions').innerHTML = readings;
   drawTide();
-  const energy = d.energy[s.id][S.hour];
   const rhythm = d.rhythm?.[s.id]?.[S.hour];
   const inSession = b && D.hours[S.hour]>=b[0] && D.hours[S.hour]<b[1];
   const paddle = d.paddle?.[S.level]?.[s.id];
@@ -844,7 +850,6 @@ function drawSpot() {
     ${current ? `<p class="note caution"><strong>Current estimate</strong><br>${esc(current)}</p>` : ''}
     ${watch && valid ? `<p class="note caution">${esc(watch)}</p>` : ''}
     ${s.watched?.date===d.d ? `<p class="note seen">${esc(liveReading(s.watched))}</p>` : ''}
-    ${energy==null ? '' : `<p class="note">Incoming wave energy · <strong>${energy.toFixed(2)} kJ/m²</strong></p>`}
     ${rhythm ? `<p class="note">Sets of 2 to 4 waves · roughly ${Math.round(rhythm[0])} min apart. Most waits ${Math.round(rhythm[1])} to ${Math.round(rhythm[2])} min.</p>` : ''}
     ${context ? `<p class="note"><strong>Paddle out · ${p2(paddle.h)}:00</strong><br>${esc(context)}</p>${paddle.ok && S.level!=='beginner' ? '<small class="soft">Satellite estimate · conditions can change</small>' : ''}${hazards.map(w=>`<p class="note caution">${esc(w)}</p>`).join('')}` : ''}
     ${estimate ? `<p class="note">${estimate}</p>` : ''}
