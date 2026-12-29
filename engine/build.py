@@ -3,7 +3,7 @@ import functools, gzip, json, math, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import character, crowd, currents, journal, learn, model, paddle, recommend, session, sets, share, terrain, tide, trip
+import character, crowd, currents, journal, learn, model, paddle, recommend, session, sets, share, sizes, terrain, tide, trip, two_sizes
 from basemap import project
 from geometry import xy
 
@@ -223,7 +223,7 @@ def snapshot(out, now):
     at = [i for i, t in enumerate(out["times"]) if t[:10] in days and 6 <= int(t[11:13]) <= 21]
     f = ROOT / "shared/forecasts" / f"{now:%Y-%m-%dT%H%M}_{share.slug(share.me())}.json"
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps({"made": now.isoformat(timespec="minutes"), "times": [out["times"][i] for i in at],
+    f.write_text(json.dumps({"made": now.isoformat(timespec="minutes"), **two_sizes.second(now, [out["times"][i] for i in at]), "times": [out["times"][i] for i in at],
                              "faces": {s: [None if "wave" in rows[i]["gone"] else round(rows[i]["face"], 2) for i in at] for s, rows in out["hours"].items()}}, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
@@ -353,7 +353,7 @@ def main(now=None, keep=False, raw=None, write=True):
                     c_ = [p for p in (people(c[2], key, h) for h, _ in x["rows"]) if p] if soon else []
                     size_ = model.works(q, lv, out["hours"][c[2]], zero + x["from"], zero + x["to"], **known(q, lv)) if n else picks[lv]["works"]
                     other = f"{by_id[b['spot']]['name']} {b['from']:02d}:00 to {ends(b['to'], dusk)}, {b['drive']} min away" if b and not n else ""
-                    pl["lines"] = session.lines(q["name"], x["from"], pl["until"], q["drive"], trip.settings().get("base", "Sagres"), x["score"], x["face"], [x["face"] * k for k in model.AT_BEACH], best[lv][c[2]][4],
+                    pl["lines"] = session.lines(q["name"], x["from"], pl["until"], q["drive"], trip.settings().get("base", "Sagres"), x["score"], x["face"], [st.mean(r_[k] for _, r_ in x["rows"]) for k in ("lo", "hi")], best[lv][c[2]][4],
                                                 pl, (crowd.WORDS[max(p[3] for p in c_)], round(sum(p[0] for p in c_) / len(c_))) if c_ else None, picks[lv]["odds"][c[2]], size_, other)
                     picks[lv]["plan"][c[2]] = pl
             am, pm = half(spots, rows, lv, cost, 0, 13), half(spots, rows, lv, cost, 12, 24)
@@ -382,6 +382,7 @@ def main(now=None, keep=False, raw=None, write=True):
             "feel": {s["id"]: [feel(s, out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             "paddle": {s["id"]: way_out(s, key, best) for s in spots if s["id"] in paddle.data()} if 0 <= (d - now.date()).days < 4 else None,
             "rhythm": {s["id"]: [rhythm(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
+            **({"range": {s["id"]: [None if "wave" in x["gone"] else [round(x["lo"], 1), round(x["hi"], 1)] for x in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots}} if sizes.ON else {}),      # 8 days in 10 the main sets lie between these
             "h": {s["id"]: [cell(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots},
             "personal": recommend.hourly(spots, out["hours"], [zero + h for h in HOURS], [zero + h for h in light], lambda s, i: people(s, key, i - zero) if soon else None),      # what recommend.js needs to fit the day to one person
         })

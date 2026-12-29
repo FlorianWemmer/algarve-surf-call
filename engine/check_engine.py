@@ -2,10 +2,11 @@
 
 Each check guards against a fault that once sent, or could have sent, people to the wrong beach. Run it after every change to engine/.
 """
-import copy, gzip, itertools, json, math, sys
+import copy, gzip, itertools, json, math, sys, tempfile
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
-import backtest, build, currents, fetch, learn, model, paddle, session, terrain, tide, trip
+import backtest, build, currents, fetch, learn, model, paddle, session, sizes, terrain, tide, trip, two_sizes
 
 SPOTS = model.load_spots()
 VIEWS = json.loads((model.ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
@@ -254,8 +255,47 @@ def rocks():
     check("every line for the way out stays 40 m off every rock", n > 20 and not near, near[:3] or n)
 
 
+def fitted():
+    """The learned sizes and ranges (engine/sizes.json)."""
+    if not sizes.ON:
+        return print("skip learned sizes are switched off")
+    P, known = sizes.P, {s["id"]: s for s in SPOTS}
+    check("learned sizes cover every beach", set(P["beach"]) == set(known) == set(P["order"]) and sizes.FILE.stat().st_size < 100_000)
+    def at(spot, *trains, t=.5):
+        off = {"k": 1.0, "peak": model.PEAK}
+        parts = model.arriving(spot, sea(*trains), {"W3": [off], "SW": [off]}, VIEWS[spot["id"]], 0)[0]
+        flux = sum(h * h * p for h, p, _ in parts)
+        return sizes.fused(spot, model.breaking(parts), parts, sum(h * h * p * p for h, p, _ in parts) / flux if flux else 0, t)
+    seas = [(h, p, d) for h in (.5, 1, 2, 3.5, 6) for p in (5, 8, 11, 14) for d in (180, 230, 270, 300, 315, 330, 350)]
+    less = [(s["id"], a) for s in SPOTS for a in seas if at(s, (a[0] * 1.3, *a[1:]))[0] < at(s, a)[0] - .01]
+    check("a higher swell never makes a smaller wave, with what we learned", not less, less[:3])
+    odd = [(s["id"], a, round(k, 2)) for s in SPOTS for a in seas if face(s, a) > .3 for t in (.1, .5, .9) for k in [at(s, a, t=t)[0] / face(s, a)] if not .4 < k < 3]
+    check("what we learned stays within x0.4 to x3 of the bare physics", not odd, odd[:3])
+    wide = [(s["id"], a, round(z, 2)) for s in SPOTS for a in seas for f, z in [at(s, a)] if f > .5 and not .1 <= z <= .85]
+    check("ranges are neither certain nor endless", not wide, wide[:3])
+    n = P.get("used", 0) + 1
+    move = lambda src, days, spot: sizes.update([{"spot": "amado", "n": n, "gap": math.log(1.4), "sd": sd, "ruler": r, "ruler_sd": rs, "face": 1.3} for y, sd, rs, r in [sizes.reading({"spot": "amado", "source": src, "face_m": 1.8, "by": "x"}, 1.3, "west")]], [(spot, n + days, 1.3)], SPOTS)[0][0]
+    check("a video says more than an eye, an eye more than a webcam", move("video", 0, "amado") > move("eye", 0, "amado") > move("cam", 0, "amado") > 0)
+    check("a sighting says more about today than tomorrow, tomorrow than next week", move("video", 0, "amado") > move("video", 1, "amado") > move("video", 7, "amado") >= 0)
+    check("and more about its own beach than about others", move("video", 0, "amado") > move("video", 0, "cordoama") > move("video", 0, "meia-praia") >= 0)
+
+
+def trial():
+    """The comparison of the two size models (engine/two_sizes.py) on made-up days."""
+    with tempfile.TemporaryDirectory() as d:
+        t = [f"2026-12-30T{h:02d}:00" for h in range(6, 22)]
+        for made, use, new in (("2026-12-30T07:00", 1.0, 2.0), ("2026-12-30T12:00", 9.0, 9.0)):
+            (Path(d) / f"{made.replace(':', '')}_x.json").write_text(json.dumps({"made": made, "new": {"beliche": [new] * 16}, "times": t, "faces": {"beliche": [use] * 16}}, separators=(",", ":")))
+        look = {"date": "2026-12-30", "spot": "beliche", "from": "10:00", "to": "11:00"}
+        keep = two_sizes.FORECASTS, learn.entries
+        two_sizes.FORECASTS, learn.entries = Path(d), lambda: [dict(look, face_m=3.0, source="cam"), dict(look, face_m=2.0, source="video"), dict(look, date="2026-12-27", face_m=1.0)]
+        got = two_sizes.pairs()
+        two_sizes.FORECASTS, learn.entries = keep
+    check("two size models: the forecast from before the look counts, a video beats a webcam, older days don't count", got == [("2026-12-30", "beliche", "video", 2.0, 1.0, 2.0)], got)
+
+
 if __name__ == "__main__":
-    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks):
+    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial):
         part()
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))
