@@ -3537,7 +3537,9 @@ function oceanScene(T, canvas) {
   scene.add(sky);
 
   // Concentrate vertices in the break and use wider spacing offshore.
-  const columns=288, rows=256;
+  // At 34 km less than 1% of the near-surface sea colour survives
+  // the two-layer haze in air(). Hide the edge before the sky plane.
+  const horizon=34000, columns=288, rows=256;
   const grid = new T.PlaneGeometry(2,2,columns,rows);
   const pos = grid.attributes.position;
   for (let i=0; i<pos.count; i++) {
@@ -3549,8 +3551,8 @@ function oceanScene(T, canvas) {
       : j<=148 ? 6+(j-52)*.42 : 46.32+1139.68*Math.expm1((j-148)*.041)/Math.expm1(108*.041);
     // Extend the outer water rows until the local and regional views
     // converge in the atmospheric haze, even on a grazing sightline.
-    const skirt=8500*Math.max(0,1-Math.min(j,rows-j)/8)**3;
-    const reach=8500*Math.max(0,1-(1-Math.abs(u))/.08)**3;
+    const skirt=horizon*Math.max(0,1-Math.min(j,rows-j)/8)**3;
+    const reach=horizon*Math.max(0,1-(1-Math.abs(u))/.08)**3;
     pos.setXYZ(i,u*(72+(580+Math.abs(d)*4)*u*u+320*T.MathUtils.smoothstep(Math.abs(u),.86,1)+reach),0,
                -d+(j<rows/2 ? skirt : -skirt));
   }
