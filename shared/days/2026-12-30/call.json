@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T23:57",
- "data": "2026-12-29T23:57",
+ "made": "2026-12-29T23:59",
+ "data": "2026-12-29T23:59",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -23,18 +23,18 @@
  "wind": [
   [
    4,
-   6,
-   50
+   7,
+   51
   ],
   [
    3,
    10,
-   304
+   305
   ],
   [
-   12,
-   23,
-   319
+   11,
+   22,
+   322
   ]
  ],
  "tides": [
@@ -73,13 +73,13 @@
     17,
     9.1,
     0.55,
-    "Knee to waist, clean, light W offshore. Low tide around 13:00."
+    "Knee to waist, clean, light NW offshore. Low tide around 13:00."
    ],
    [
     "mareta",
     14,
     17,
-    8.0,
+    8.1,
     0.49,
     "Ankle to knee, clean, light NW offshore. Low tide, rising. Too low before 14:00."
    ],
@@ -99,7 +99,7 @@
     18,
     6.0,
     0.77,
-    "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, long walls. Mid tide, rising. Too low before 16:00."
+    "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, long walls. Mid tide, rising."
    ],
    [
     "praia-da-rocha",
@@ -121,11 +121,11 @@
   "advanced": [
    [
     "arrifana",
-    16,
-    18,
-    7.6,
-    1.49,
-    "Shoulder to head high, clean, sheltered from the N wind. Solid, lip may throw, long walls. Mid tide, rising. Too low before 16:00."
+    10,
+    12,
+    7.5,
+    1.54,
+    "Shoulder to head high, clean, hardly any wind. Punchy, lip may throw, long walls. Mid tide, dropping. Too low after 12:00."
    ],
    [
     "cabanas-velhas",
@@ -133,13 +133,13 @@
     17,
     4.9,
     1.1,
-    "Chest high, clean, light NW cross-wind. Solid, lip mostly soft. Low tide, rising. Too low before 14:00."
+    "Chest high, clean, light NW offshore. Solid, lip mostly soft. Low tide, rising. Too low before 14:00."
    ],
    [
     "amado",
     16,
     18,
-    4.8,
+    4.9,
     2.03,
     "Overhead, mostly clean, light NW onshore. Punchy, lip likely throws, short shoulders. Mid tide, rising."
    ]
