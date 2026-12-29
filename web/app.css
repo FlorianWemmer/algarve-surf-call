@@ -96,7 +96,7 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #scene:not([data-map]) #ocean[data-plain]{filter:contrast(1.14) saturate(1.25)}
 /* A soft shade from the top edge behind the words. It ends in nothing. */
 /* A soft shade in the corner where the words stand, as wide and as tall as they are, fading out long before the wave. */
-#hero::before{content:"";pointer-events:none;--n:from var(--night) r g b;background:radial-gradient(ellipse calc(var(--ww,50%)*1.75) calc(var(--wh,40%)*1.75) at 0 0,rgb(var(--n)/.64),rgb(var(--n)/.63) 45%,rgb(var(--n)/.52) 66%,rgb(var(--n)/.25) 83%,rgb(var(--n)/.07) 94%,transparent),linear-gradient(rgb(var(--n)/.34),transparent 22%)}
+#hero::before{content:"";pointer-events:none;--n:from color-mix(in oklab,var(--night),#06203c 40%) r g b;background:radial-gradient(ellipse calc(var(--ww,50%)*1.75) calc(var(--wh,40%)*1.75) at 0 0,rgb(var(--n)/.62),rgb(var(--n)/.64) 40%,rgb(var(--n)/.62) 60%,rgb(var(--n)/.46) 74%,rgb(var(--n)/.24) 85%,rgb(var(--n)/.07) 94%,transparent),linear-gradient(rgb(var(--n)/.34),transparent 22%)}
 #hero::after{content:"";pointer-events:none;background:linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.42))}
 .over{width:100%;min-width:0;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}
