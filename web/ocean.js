@@ -12,7 +12,7 @@ function waveNumber(period, height) {
 }
 
 const waves = `
-uniform float clock, face, omega, k, wind, closing;
+uniform float clock, face, omega, k, wind, closing, pitching;
 uniform float excursion, groupSpeed, interval, between;
 uniform vec3 incidence;
 uniform float bay[17];
@@ -72,11 +72,17 @@ vec3 surfaceAtTime(vec3 base, float time, float stepAngle, out vec4 crest) {
   float section = smoothstep(-.5,.75,.68*sin(.19*x+.071*d)+.45*sin(.65*x+time*.45)
                                       +.7*cos(.071*x-.19*phase)+.39*sin(.038*x+.13*d));
   float lip = mix(section,1.,closing);
-  // Positive slope marks a crest that just passed this point. Near the
-  // peak, 2(1-cos phase) approximates phase squared, avoiding an acos.
-  float age2 = 2.*(1.-peak)/(omega*omega);
-  float wake = smoothstep(0.,.22,slope)*(1.-smoothstep(.5,9.,age2));
-  crest = vec4(peak,lip*breaking,inside,group*max(inside,lip*breaking)*wake);
+  // Turn the front of a steep crest over before it collapses. Limit
+  // the fold to well sampled parts of the mesh and the larger set waves.
+  float curl=breaking*pitching*smoothstep(.85,2.,face*group)*(.23+.77*lip)
+             *smoothstep(.3,.83,peak)*(1.-smoothstep(.12,.32,stepAngle));
+  float nose=smoothstep(-.22,.04,slope)*(1.-smoothstep(.04,.43,slope));
+  float drop=smoothstep(-.13,.04,slope)*(1.-smoothstep(.04,.23,slope));
+  float wall=smoothstep(.05,.28,-slope)*(1.-smoothstep(.29,.85,-slope));
+  z+=a*curl*(1.02*nose-.21*wall);
+  y+=a*curl*(.23*nose-.34*drop-.55*wall);
+  // Distinguish the aerated leading edge from the bubbles it leaves behind.
+  crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),inside,group);
   // The grid, board and spray all use the same shore-relative coordinates.
   // Keep the denser grid rows centred on the surveyed depth contour.
   if (halfWidth>0.) z -= contour(x);
@@ -91,6 +97,7 @@ attribute vec2 spacing;
 varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
+varying float sourceFoam;
 void main() {
   float stepAngle=k*dot(abs(incidence.xy),spacing);
   world = surfaceAtTime(position,clock,stepAngle,crest);
@@ -100,6 +107,7 @@ void main() {
   swellNormal = normalize(cross(dz,dx));
   // Horizontal compression drives whitecaps. X stays fixed, so the
   // determinant of the horizontal displacement map is just dz/dz0.
+  sourceFoam=max(crest.y,crest.z);
   crest.y *= .18+.82*compression(dz.z);
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
 }`;
@@ -133,7 +141,7 @@ function crestSpray(T,uniforms) {
         vec4 c, unused;
         vec3 p=surfaceAtTime(vec3(x,0.,-d),clock-age,0.,c);
         vec3 q=surfaceAtTime(vec3(x,0.,-d+.05),clock-age,0.,unused);
-        float strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y);
+        float strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y)*mix(.42,1.,pitching);
         if(strength<.02) return;
         // Once airborne, travel normal to the displaced crest in world space.
         float slope = halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
@@ -183,10 +191,11 @@ vec3 sky(vec3 v){
 }`;
 
 const water = light + atmosphere + `
-uniform float face, wind, drift, k;
+uniform float face, wind, drift, k, omega;
 varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
+varying float sourceFoam;
 uniform vec3 reef;
 uniform sampler2D bathymetry, shoreView;
 uniform mat4 shoreMatrix;
@@ -244,6 +253,7 @@ void main(){
     bounce=bounce*clear+gain*shore.rgb;
   }
   vec3 c = mix(body,bounce,fresnel);
+  c=mix(c,vec3(.043,.26,.27),.53*(1.-smoothstep(-.1,.45,swellNormal.y)));
   float sun = max(dot(ray,normalize(vec3(.42,.23,-1.))),0.);
   float spread = 1.+wind*2.+3.*smoothstep(50.,260.,r);
   c += vec3(1.,.89,.7)*pow(sun,500./spread)*(1.65/spread)*visibility;
@@ -252,15 +262,19 @@ void main(){
   float eddy = noiseAt(driftFoam*.23)+.4*noiseAt(driftFoam*.59);
   vec2 q = driftFoam*1.6 + 3.*vec2(eddy,noiseAt(driftFoam*.36));
   float foam = .5*noiseAt(q)+.28*noiseAt(q*3.1)+.14*noiseAt(q*9.)+.08*noiseAt(q*20.);
-  float froth = crest.y*smoothstep(.42,.99,crest.x)+crest.z*(.1+.20*crest.x);
+  float elapsed=mod(crest.x,6.2831853)/omega;
+  float cycle=6.2831853/omega;
+  float roller=1.-smoothstep(.12,.83,min(elapsed,cycle-elapsed));
+  float residual=smoothstep(0.,.45,elapsed)*exp(-elapsed*.36)*(1.-smoothstep(.74*cycle,cycle,elapsed));
+  float froth = crest.w*roller*max(crest.y,.84*crest.z);
   // White water persists on the inside after the crest passes.
-  float wash = .25*crest.z*eddy+crest.w*(.18+.36*eddy);
+  float wash = crest.w*sourceFoam*residual*(.29+.91*eddy);
   float shoal = reef.z > 0. ? 1.-smoothstep(.82,1.47,length((p-reef.xy)/vec2(reef.z*.87,reef.z))) : 0.;
   float swash = 1.-smoothstep(.04,.28+.19*face,column+.18*(eddy-.6));
   float runup = max(.71*swash,.55*shoal)*(.26+.73*eddy);
-  float cover = smoothstep(.3,.67,froth+foam-.5+wash+runup)*smoothstep(.1,.65,face);
+  float cover = smoothstep(.3,.67,max(froth,wash)+foam-.5+runup)*smoothstep(.1,.65,face);
   c *= 1.-.36*shoal;
-  c = mix(c,vec3(.87,.96,.97)*(.77+.32*foam),cover);
+  c = mix(c,vec3(.87,.96,.97)*(.63+.32*foam+.14*eddy),cover);
   gl_FragColor=vec4(air(c,world,1.),1.);
 }`;
 
@@ -1141,7 +1155,7 @@ function oceanScene(T, canvas) {
   const uniforms = {incidence:{value:new T.Vector3()},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
-                    omega:{value:0},closing:{value:0},drift:{value:0},k:{value:0}};
+                    omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},k:{value:0}};
   const sky = new T.Mesh(new T.SphereGeometry(10000,32,16),new T.ShaderMaterial({
     uniforms, side:T.BackSide, depthWrite:false,
     vertexShader:`varying vec3 dir;
@@ -1531,6 +1545,8 @@ function oceanScene(T, canvas) {
     uniforms.wind.value = Math.min(1,h[1]/35);
     uniforms.drift.value = h[4] === 'x' ? -1 : h[4] === 'n' ? 1 : 0;
     uniforms.closing.value = h[9];
+    const chance=day().feel?.[spot.id]?.[S.hour]?.[0];
+    uniforms.pitching.value=chance==null ? smoothstep(h[0],1.2,2) : smoothstep(chance,.25,.59);
     invalidate();
   };
 }
