@@ -403,8 +403,9 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
   // that footprint from accelerating the entire sheet up and down.
   // Approximate a low-pass filter over the diameter of the roll.
   float radius=.70*a;
-  float sheet=pitching*smoothstep(.9,1.5,2.*a)*smoothstep(.36,.91,peak)
-             *(1.-smoothstep(5.,14.,abs(db)));
+  float sheet=pitching*smoothstep(.9,1.5,2.*a)*(1.-smoothstep(5.,14.,abs(db)));
+  // Continue the same footprint through the aerated bore after landing.
+  sheet=max(sheet,inside)*smoothstep(.36,.91,peak);
   bandPass/=1.+sheet*radius*radius*vec2(2.65,8.2);
   y+=chop*dot(vec3(.74,.52,.427),longRipples*bandPass.x+.55*shortRipples*bandPass.y);
   // Cross two smaller wave trains at different angles and periods.
