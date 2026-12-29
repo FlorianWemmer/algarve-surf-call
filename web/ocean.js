@@ -2213,7 +2213,10 @@ function makeRider(T,scene,sea,camera,contact) {
     const {grip,press,kick,duck}=divePose(dives ? dt : Infinity);
     const span=Math.min(6,.49*tau/omega);
     const track=dives ? smooth(elapsed,-span,-.95)*(1-smooth(elapsed,.95,span)) : 0;
-    const advance=dives ? track*2.6*smooth(dt,-1.65,1.65) : prone*.9*smooth(dt,-2.4,-.3);
+    // Continue through the pull. Drift back only after the arms ease
+    // off, with room to settle before the next crest is sampled.
+    const advance=dives ? track*2.6*smooth(dt,-1.65,1.65)
+      : active*.9*smooth(dt,-2.4,2.3)*(1-smooth(dt,2.3,Math.max(2.94,span)));
     const yaw=Math.PI+lerp(.44*Math.cos(seed)+.15*Math.sin(.58*clock+seed),seaYaw,prone);
     anchor.set(base.x-advance*Math.sin(seaYaw),0,base.z-advance*Math.cos(seaYaw));
     correctDrift(track,height,breaking);
@@ -2447,7 +2450,11 @@ function makeRider(T,scene,sea,camera,contact) {
       const theta = tau*(u-.2);
       const shoulder = neck.clone().addScaledVector(across,.17*side).addScaledVector(spine,-.069);
       const hand = shoulder.clone().add(point(.2*side,-.21-.32*Math.sin(theta),.55*Math.cos(theta)));
-      hand.lerp(point(.23*side,.095,.25),plant);
+      // Arc over the rail before bearing weight on the palms.
+      hand.lerp(point(.207*side,.082,.25),plant);
+      const clear=plant*(1-plant);
+      hand.x+=.42*side*clear;
+      hand.y+=.26*clear;
       hand.lerp(point(.23*side,.056,.33),grip);
       // Clear the lead elbow while the front knee swings in and out.
       const reach=side>0 ? smooth(t,.55,1.05)*drop*(2-drop) : stand;
@@ -2456,7 +2463,10 @@ function makeRider(T,scene,sea,camera,contact) {
       limb(shoulder,elbow,.057);
       limb(elbow,hand,.044);
       part(elbow,.046,.045,.046);
-      bone.quaternion.setFromUnitVectors(vertical,hand.clone().sub(elbow).normalize());
+      // Palm down on the rail while pushing up.
+      const fingers=hand.clone().sub(elbow).normalize();
+      if (plant>0 && reach<1) fingers.lerp(point(0,0,1),plant*(1-reach)).normalize();
+      bone.quaternion.setFromUnitVectors(vertical,fingers);
       part(hand,.041,.083,.027,skin);
     }
     falling = false;
