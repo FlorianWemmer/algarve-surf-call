@@ -3263,13 +3263,17 @@ function oceanScene(T, canvas) {
     }
     return overview.altitude(x,z);
   }
-  function lens(r,local) {
+  const arrifanaMarker=overview.locations.find(m=>m.spot.id==='arrifana');
+  function lens(r) {
+    if (r>=1200) return regionalFov;
+    const {metres}=closest();
     const fov=38+26*Math.max(0,1-camera.aspect);
     // Keep the southern headland and the lineup in the portrait frame.
-    const bay=beach?.spot.id==='arrifana' ? Math.min(80,2*Math.atan(.361/camera.aspect)*180/Math.PI) : 0;
+    const bay=arrifanaMarker ? Math.min(80,2*Math.atan(.361/camera.aspect)*180/Math.PI)*
+      (1-smoothstep(Math.hypot(view.x-arrifanaMarker.x,view.z-arrifanaMarker.z),140,420)) : 0;
     // Change the field of view slowly enough that zoom remains monotonic.
     const close=1-smoothstep(Math.log(r),Math.log(140),Math.log(1200));
-    return lerp(regionalFov,Math.max(fov,bay),local ? close : 0);
+    return lerp(regionalFov,Math.max(fov,bay),close*(1-smoothstep(metres,420,740)));
   }
   function render(ms) {
     frame = 0;
@@ -3303,7 +3307,7 @@ function oceanScene(T, canvas) {
       sky.visible=view.pitch<.75;
       const az = view.yaw+bearing, lift=view.pitch, reach=view.r*Math.cos(lift);
       camera.near = Math.max(.16,view.r*.001);
-      camera.fov=lens(view.r,local);
+      camera.fov=lens(view.r);
       camera.updateProjectionMatrix();
       // Frame an isolated spire at half-height, with full eye clearance.
       overview.showLandmarks(near<1 && view.r<14000);
@@ -3405,12 +3409,14 @@ function oceanScene(T, canvas) {
       if (h[0]!=null && h[1]!=null) selectBeach(nearest.spot.id);
     }
     manual=false;
-    if (S.overview) target=Math.max(target,overview.minRange(view));
+    // Preserve a close pan across the edge of the local mesh.
+    // Recover the regional minimum with distance beyond the survey.
+    if (S.overview) target=Math.max(target,Math.min(overview.minRange(view),Math.max(8,metres-740)));
   }
   function zoom(factor,clientX,clientY) {
     steer();
     const before=target;
-    target=clamp(target*factor,S.overview ? overview.minRange(view) : 8,maxRange);
+    target=clamp(target*factor,S.overview ? Math.min(target,overview.minRange(view)) : 8,maxRange);
     if (clientX!=null && view.pitch>.35) {
       // Intersect the pointer ray with the plane through the focus. Move
       // the target in proportion to the zoom, keeping that point under it.
@@ -3419,7 +3425,7 @@ function oceanScene(T, canvas) {
       const v=1-2*(clientY-rect.top)/rect.height;
       const sin=Math.sin(view.pitch), cos=Math.cos(view.pitch);
       const span=r=>{
-        const f=Math.tan(lens(r,!S.overview)*Math.PI/360);
+        const f=Math.tan(lens(r)*Math.PI/360);
         return r*f/Math.max(.25,sin-v*f*cos);
       };
       const distance=span(before)-span(target);
