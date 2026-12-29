@@ -76,6 +76,7 @@ window.sampleFoam=async ({key,cell,angle,rhythm,tide,along,points})=>{
     renderer.render(scene,cam);
     gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
     let hit=0,miss=0,extra=0,total=0;
+    const strips=Array.from({length:11},()=>[[],[]]);
     for(const [x,q,ref] of points){
       const X=Math.round(width/2+x*height/620), Y=Math.round(height/2+q*height/620);
       let sum=0,n=0;
@@ -85,11 +86,17 @@ window.sampleFoam=async ({key,cell,angle,rhythm,tide,along,points})=>{
       }
       if(n<=40)continue;
       total++;
-      if(Math.round(sum/n)>=13){if(ref)hit++;else extra++;}
+      const visible=Math.round(sum/n)>=13;
+      const strip=strips[5+Math.floor(x/50+.5)];
+      if(strip){
+        if(ref)strip[0].push(q);
+        if(visible)strip[1].push(q);
+      }
+      if(visible){if(ref)hit++;else extra++;}
       else if(ref)miss++;
     }
     if(!total || gl.getError()) throw Error('Missing water samples for '+key);
-    frames.push([(miss-extra)/total,hit/Math.max(1,hit+miss+extra)]);
+    frames.push([(miss-extra)/total,hit/Math.max(1,hit+miss+extra),strips]);
   }
   return frames;
 };
@@ -123,10 +130,23 @@ def instrument():
     return html
 
 
+def outer_foam(frames):
+    """Median cross-shore shift in metres, positive seaward. Compare only paired strips."""
+    def edge(points):
+        return statistics.quantiles(points, n=10, method="inclusive")[-1]
+
+    offsets = []
+    for strip in zip(*frames):
+        paired = [edge(sim) - edge(ref) for ref, sim in strip if min(len(sim), len(ref)) >= 4]
+        if len(paired) > len(frames) / 2:
+            offsets.append(statistics.median(paired))
+    return offsets
+
+
 def compare(page):
     with gzip.open(ROOT / "data/geo/shallows.json.gz") as file:
         masks = json.load(file)["beaches"]
-    print("date spot absolute_area_gap iou")
+    print("date spot absolute_area_gap iou outer_shift_m strips")
     for day in (24, 26):
         date = f"2026-12-{day}"
         run = model.run(backtest.stored()[date])
@@ -140,9 +160,12 @@ def compare(page):
                 key=key, cell=build.cell(row), angle=currents.incidence(spot, row, scene=True),
                 rhythm=[r["set_every"] or 1, 0, 0, 0, r["small_face"]], tide=tide,
                 along=row["current"]["along"], points=list(cells(masks[key], spot, day, tide))))
-            gap, iou = map(statistics.mean, zip(*frames))
+            gaps, overlaps, strips = zip(*frames)
+            gap, iou = statistics.mean(gaps), statistics.mean(overlaps)
+            offsets = outer_foam(strips)
+            shift = f"{statistics.median(offsets):+.1f}" if offsets else "NA"
             scores.append((abs(gap), iou))
-            print(date, key, f"{abs(gap):.5f} {iou:.5f}")
+            print(date, key, f"{abs(gap):.5f} {iou:.5f} {shift} {len(offsets)}")
         print(date, "mean", *(f"{statistics.mean(col):.5f}" for col in zip(*scores)))
 
 
