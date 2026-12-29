@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T05:53",
- "data": "2026-12-29T05:53",
+ "made": "2026-12-29T05:54",
+ "data": "2026-12-29T05:54",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -23,18 +23,18 @@
  "wind": [
   [
    7,
-   12,
-   70
+   13,
+   71
   ],
   [
    7,
-   15,
-   85
+   16,
+   84
   ],
   [
    6,
    15,
-   86
+   85
   ]
  ],
  "tides": [
@@ -99,8 +99,8 @@
    [
     "cabanas-velhas",
     9,
-    13,
-    5.2,
+    14,
+    5.0,
     1.13,
     "Chest high, clean, light E offshore. Gentle, lip mostly soft. Low tide around 12:00. Too full before 09:00."
    ],
