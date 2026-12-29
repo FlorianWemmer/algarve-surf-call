@@ -870,10 +870,10 @@ vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
     float above=1.05-2.3*born+tongue*(.5+born), ahead=1.15+3.1*max(0.,born)+1.4*tongue;
     float reached=smoothstep(-.03,.12,born)*smoothstep(above-.32,above+.22,s)*(1.-smoothstep(ahead-.35,ahead+.45,s));
     // Only its own wave waits. The bore of the one before runs on.
-    float held=smoothstep(.12,.55,weight)*(1.-smoothstep(1.15,1.75,born))*smoothstep(-5.,-3.,off)*(1.-smoothstep(5.,7.,off));
+    float held=smoothstep(.12,.55,weight)*(1.-smoothstep(1.15,1.75,born))*smoothstep(-5.,-3.,off)*(1.-smoothstep(2.8,4.4,off));
     // A sheet that lands outside the bank makes its own white water. The bore
     // takes over once the crest has crossed.
-    float made=.95*smoothstep(.05,.4,weight)*smoothstep(-.03,.12,born)*smoothstep(-2.,-.9,off)*(1.-smoothstep(4.2,5.6,off));
+    float made=.95*smoothstep(.05,.4,weight)*smoothstep(-.03,.12,born)*smoothstep(-2.,-.9,off)*(1.-smoothstep(2.3,3.5,off));
     crest.z=max(crest.z,made)*mix(1.,reached,held);
   }
   if(j.w>0.){
@@ -921,6 +921,16 @@ vec2 crestRag(float x,float m){
 }`;
 const surface = waves + ragShader + `
 attribute vec2 spacing;
+#if __VERSION__ >= 300
+uniform sampler2D bathymetry;
+uniform vec4 bedFrame;
+uniform float lateral, tide;
+// Follow x up to half the limit, then ease toward it.
+float eased(float x,float limit){
+  float h=max(.01,.5*limit);
+  return x<h ? x : h+h*(1.-exp((h-x)/h));
+}
+#endif
 varying vec3 rest;
 varying vec3 world;
 varying vec3 swellNormal;
@@ -946,6 +956,17 @@ void main() {
   vec2 rag=ragged*crestRag(position.x,peakAt);
   world.y+=rag.x;
   swellNormal=normalize(swellNormal-vec3(rag.y*swellNormal.y,0.,0.));
+#if __VERSION__ >= 300
+  // Water cannot fall below its own bed. Over ledges beside the surveyed break
+  // the full swell would bare them in every trough and leave holes in the sea.
+  vec2 cell=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(world.xz+vec2(lateral,bedFrame.z))*bedFrame.w;
+  float surveyed=1.-smoothstep(.44,.49,max(abs(cell.x-.5),abs(cell.y-.5)));
+  if(surveyed>0.){
+    float still=max(0.,tide+18.-25.5*texture2D(bathymetry,cell).r), free=world.y;
+    world.y=mix(free,free<0. ? -eased(-free,.70*still) : eased(free,1.1*still+.3),surveyed);
+    swellNormal=normalize(mix(vec3(0.,1.,0.),swellNormal,abs(free)<.01 ? 1. : clamp(world.y/free,.15,1.)));
+  }
+#endif
   // Horizontal compression drives whitecaps. X stays fixed, so the
   // determinant of the horizontal displacement map is just dz/dz0.
   // Old bubbles can spread into a gap between breaking sections.
@@ -1341,6 +1362,10 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         float lift=tall*body*bulk*(.05+.20*smoothstep(.15,.85,heave)+.07*smoothstep(.30,.85,rib)
           +.16*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)));
         p+=lift*normalize(normalAt+vec3(0.,.5,.25));
+        // The mesh of the sea is coarser and rises above the true surface between
+        // its columns. Move toward the eye, or it cuts the heap into teeth.
+        vec3 toward=cameraPosition-p;
+        p+=toward*min(.02,.30/max(1.,length(toward)));
         place=p;
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`,
@@ -2211,21 +2236,25 @@ uniform sampler2D foamTile;
 // Height in metres of the froth that foamAt draws. Leave out the single bubbles
 // in lace.z: there is one in every cell of a grid, and lit they show as rows.
 float frothRelief(vec4 lace){ return .085*lace.w*smoothstep(.02,.55,lace.y); }
-// One tile, laid down at a different place every ten metres or so and blended
-// in between. Repeated as it is, its thick spots form a grid of clumps.
-vec4 scattered(vec2 at,vec2 p){
-  float k=11.*noiseAt(p*.041+17.), i=floor(k), t=smoothstep(.25,.75,k-i);
+// One tile, laid down at another place about once per repeat and blended in
+// between. Seen from above, even three repeats in a row show as a grid. at is the
+// place in the tile. Each layer changes over along lines of its own.
+vec4 scattered(vec2 at,float layer){
+  float k=7.*noiseAt(at*.61+31.*layer+17.), i=floor(k), t=smoothstep(.2,.8,k-i);
+  i+=11.*layer;
   vec2 first=fract(vec2(i*.6180,i*.7549)), second=fract(vec2((i+1.)*.6180,(i+1.)*.7549));
 #if __VERSION__ >= 300
   vec2 dx=dFdx(at), dy=dFdy(at);
-  return mix(textureGrad(foamTile,at+first,dx,dy),textureGrad(foamTile,at+second,dx,dy),t);
+  // Every other place shows the tile mirrored across its diagonal.
+  bool odd=mod(i,2.)>.5;
+  return mix(odd ? textureGrad(foamTile,at.yx+first,dx.yx,dy.yx) : textureGrad(foamTile,at+first,dx,dy),
+             odd ? textureGrad(foamTile,at+second,dx,dy) : textureGrad(foamTile,at.yx+second,dx.yx,dy.yx),t);
 #else
   return mix(texture2D(foamTile,at+first),texture2D(foamTile,at+second),t);
 #endif
 }
 vec4 foamAt(vec2 p,float c,float pixel){
-  vec2 wander=2.2*vec2(noiseAt(p*.19+5.),noiseAt(p.yx*.17+40.));
-  vec4 a=scattered(p*.137,p), b=texture2D(foamTile,mat2(.82,.57,-.57,.82)*(p+wander)*.413+.37);
+  vec4 a=scattered(p*.137,0.), b=scattered(mat2(.82,.57,-.57,.82)*p*.413,1.);
   float z=.80*a.r+.20*b.r;
   z=z<.20 ? z*z/.32 : z>.80 ? 1.-(1.-z)*(1.-z)/.32 : (z-.10)/.80;
   // Crumble the edges with a finer field. It has no mean, so the cover stays.
@@ -2234,7 +2263,7 @@ vec4 foamAt(vec2 p,float c,float pixel){
   // Once a pixel spans several bubbles draw their mean cover instead.
   float width=.085+.175*smoothstep(.004,.25,pixel);
   float lace=smoothstep(-width,width,c*(1.+2.*width)-width-(1.-z));
-  return vec4(mix(lace,c,smoothstep(.22,1.1,pixel)),max(0.,c-1.+z),
+  return vec4(mix(lace,c,smoothstep(.18,.9,pixel)),max(0.,c-1.+z),
               mix(a.g,b.g,.55),.6*a.b+.4*b.b);
 }`;
 
