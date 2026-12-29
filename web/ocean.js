@@ -291,8 +291,11 @@ void main(){
   float foam = .5*noiseAt(q)+.28*noiseAt(q*3.1)+.14*noiseAt(q*9.)+.08*noiseAt(q*20.);
   float elapsed=mod(crest.x,6.2831853)/omega;
   float cycle=6.2831853/omega;
-  float roller=1.-smoothstep(.12,.83,min(elapsed,cycle-elapsed));
-  float residual=smoothstep(0.,.45,elapsed)*exp(-elapsed*.36)*(1.-smoothstep(.74*cycle,cycle,elapsed));
+  // Convert a roller length in wave heights to seconds at crest speed.
+  // Seed the next pass with the remaining bubbles from the previous one.
+  float duration=clamp(2.*face*k/omega,.18,.19*cycle);
+  float roller=1.-smoothstep(.12*duration,duration,min(elapsed,cycle-elapsed));
+  float residual=exp(-elapsed/5.5)*mix(exp(-cycle/5.5),1.,smoothstep(0.,.5*duration,elapsed));
   float froth = crest.w*roller*max(crest.y,.84*crest.z);
   // White water persists on the inside after the crest passes.
   float wash = crest.w*sourceFoam*residual*(.29+.91*eddy);
@@ -300,6 +303,8 @@ void main(){
   float swash = 1.-smoothstep(.04,.28+.19*face,column+.18*(eddy-.6));
   float runup = max(.71*swash,.55*shoal)*(.26+.73*eddy);
   float cover = smoothstep(.3,.67,max(froth,wash)+foam-.5+runup)*smoothstep(.1,.65,face);
+  float traces=.72*sqrt(max(0.,crest.w))*sourceFoam*residual*smoothstep(.22,.72,foam+.31*eddy-.18);
+  cover=max(cover,traces*smoothstep(.1,.65,face));
   c *= 1.-.36*shoal;
   c = mix(c,vec3(.87,.96,.97)*(.63+.32*foam+.14*eddy),cover);
   c*=1.-shade*(.06+.34*cover);
