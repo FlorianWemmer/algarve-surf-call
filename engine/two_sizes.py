@@ -28,12 +28,19 @@ def second(now, times):
         return {}
 
 
+def at_hours(out, indices):
+    """Keep both versions on identical rows, including gaps in wave coverage."""
+    def face(row):
+        return None if "wave" in row["gone"] else round(row["face"], 2)
+    return {s: [face(rows[i]) for i in indices] for s, rows in out["hours"].items()}
+
+
 def faces(now, times):
     import learn, model
     raw = model.load()
-    out = model.run(raw, learn.corrections(raw, now.date()))
+    out = model.run(raw, learn.corrections(raw, now.date()), lazy=True)
     at = [out["times"].index(t) for t in times]
-    return {s: [None if "wave" in rows[i]["gone"] else round(rows[i]["face"], 2) for i in at] for s, rows in out["hours"].items()}
+    return at_hours(out, at)
 
 
 def pairs():

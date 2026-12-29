@@ -114,6 +114,16 @@ def one_cell():
                         v[i] = None
         return model.run(r)["hours"]
     full, one, none = model.run(copy.deepcopy(raw))["hours"], blank(["S2"]), blank(["S1", "S2", "S3", "S4", "S5", "S6"])
+    with patch.object(model, "hour", wraps=model.hour) as evaluated:
+        lazy = model.run(copy.deepcopy(raw), lazy=True)["hours"]
+        for spot, start, end in (("arrifana", "09:30", "11:00"), ("tonel", "12:30", "12:30")):
+            window = (t, t[24][:10], start, end)
+            check(f"{spot} diary samples agree with the full run",
+                  learn.mean_at(lazy[spot], *window) == learn.mean_at(full[spot], *window))
+        check("two overlapping hours and one point require three model rows", evaluated.call_count == 3)
+    check("both size forecasts sample the same hours and gaps",
+          two_sizes.at_hours({"hours": lazy}, at) == two_sizes.at_hours({"hours": full}, at)
+          and all(x is None for x in two_sizes.at_hours({"hours": none}, at)["salema"]))
     worst = max(abs(one[s][i]["raw_face"] - full[s][i]["raw_face"]) for s in one for i in at)
     check("one wave cell without data never moves a beach by more than 0.3 m", worst <= .3, round(worst, 2))
     check("without any cell off the south coast there is no rating there", all(none["salema"][i]["gone"] for i in at))

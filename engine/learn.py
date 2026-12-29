@@ -171,8 +171,14 @@ def limits(seen, sized, known):
 def mean_at(series, times, day, start, end):
     """Hourly blocks overlapping [start, end), as in build.window. Use the nearest sample for a point check."""
     a, b = (int(t[:2]) + int(t[3:5]) / 60 for t in (start, end))
-    rows = [h for t, h in zip(times, series) if t.startswith(day) and a < b and a - 1 < int(t[11:13]) < b and not h.get("gone")]
-    return rows or [min(zip(times, series), key=lambda p: abs(datetime.fromisoformat(p[0]) - datetime.fromisoformat(f"{day}T{start}")))[1]]
+    # Filter timestamps first so diary fitting evaluates only the overlapping hours.
+    overlap = (series[i] for i, t in enumerate(times) if t.startswith(day) and a < b and a - 1 < int(t[11:13]) < b)
+    rows = [h for h in overlap if not h.get("gone")]
+    if rows:
+        return rows
+    point = datetime.fromisoformat(f"{day}T{start}")
+    nearest = min(range(len(times)), key=lambda i: abs(datetime.fromisoformat(times[i]) - point))
+    return [series[nearest]]
 
 
 def prior_forecast(o, forecasts, *fields):
@@ -229,7 +235,7 @@ def shared_day(seen, height):
 def corrections(raw, today=None):
     """Two passes: size first, then quality judged at the corrected size. Returns what model.run() takes, plus the log."""
     today = today or date.today()
-    base = model.run(raw)
+    base = model.run(raw, lazy=True)
     known = {s["id"]: s for s in base["spots"]}
     seen = [o for o in entries() if o["spot"] in known]
     age = lambda o: max(0, (today - date.fromisoformat(o["date"])).days)
@@ -258,10 +264,10 @@ def corrections(raw, today=None):
                 break
     if sizes.ON:
         height, daily, sure = fitted(seen, base, today) if H else ({}, {}, {})
-    sized = model.run(raw, {"height": height, "daily": daily, "quality": {}}) if height else base
+    sized = model.run(raw, {"height": height, "daily": daily, "quality": {}}, lazy=True) if height else base
     closes = limits(seen, sized, known)
     if closes:
-        sized = model.run(raw, {"height": height, "daily": daily, "quality": {}, "closes": closes})
+        sized = model.run(raw, {"height": height, "daily": daily, "quality": {}, "closes": closes}, lazy=True)
     Q, log = {}, []
     for o in seen:
         if o["date"] not in covered:

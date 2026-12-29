@@ -231,7 +231,7 @@ def snapshot(out, now):
     if f.exists() and "new" in json.loads(f.read_text(encoding="utf-8")):
         return
     f.write_text(json.dumps({"made": now.isoformat(timespec="minutes"), **two_sizes.second(now, [out["times"][i] for i in at]), "times": [out["times"][i] for i in at],
-                             "faces": {s: [None if "wave" in rows[i]["gone"] else round(rows[i]["face"], 2) for i in at] for s, rows in out["hours"].items()}}, separators=(",", ":")) + "\n", encoding="utf-8")
+                             "faces": two_sizes.at_hours(out, at)}, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 def main(now=None, keep=False, raw=None, write=True):

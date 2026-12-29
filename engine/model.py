@@ -507,7 +507,16 @@ def load_spots():
     return [sizes.pure(s) for s in spots] if sizes.ON else spots
 
 
-def run(raw=None, corr=None):
+class _Hours:
+    """Diary passes read individual hours by index, often at only one or two beaches."""
+    def __init__(self, at):
+        self.at = at
+
+    def __getitem__(self, i):
+        return self.at(i)
+
+
+def run(raw=None, corr=None, *, lazy=False):
     raw = raw or load()
     corr = corr or {"height": {}, "quality": {}}
     spots = load_spots()
@@ -516,8 +525,14 @@ def run(raw=None, corr=None):
     times = raw["sea"]["sagres"]["time"]
     z, t0 = tide.series(times), datetime.fromisoformat(times[0])
     ext = [((t - t0).total_seconds() / 3600, v, k) for t, v, k in tide.extremes(t0 - timedelta(hours=8), t0 + timedelta(hours=len(times) + 8))]
+
+    def series(spot):
+        def at(i):
+            return hour(spot, raw, off, z, ext, views[spot["id"]], i, corr, times[i][:10])
+        return _Hours(at) if lazy else [at(i) for i in range(len(times))]
+
     return {"times": times, "tides": ext, "sea": z, "offshore": off, "spots": spots,
-            "hours": {s["id"]: [hour(s, raw, off, z, ext, views[s["id"]], i, corr, times[i][:10]) for i in range(len(times))] for s in spots}}
+            "hours": {s["id"]: series(s) for s in spots}}
 
 
 import currents  # noqa: E402  last, because it uses the helpers above
