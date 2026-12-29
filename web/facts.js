@@ -217,7 +217,7 @@ function surfFacts(D) {
       const r = day.h[id][n], face = r[0], w = sizeWord(q, id, face), body = cap(size(face)), rh = day.rhythm && day.rhythm[id][n], beginner = q.level === "beginner";
       const out = stop(q, day, id, n), value = m1(face) + " m", make = (note, tone) => fact("size", "wave", "Wave size", value, note, tone);
       if (face < .25) return make("Flat: nothing to ride", null);
-      if (out && (/^Too big/.test(out.title) || beginner && w.side === "big")) return make(`${body}. ${beginner ? "Too big for beginners" : out.title}`, out.tone);
+      if (out && (/^Too big/.test(out.title) || beginner && w.side === "big")) return make(`${body}. ${beginner ? "Too big for beginners" : out.title}`, /^(beginner|intermediate)$/.test(q.level) ? out.tone : "care");      // red is a hazard: for advanced surfers a wave that is too big is a wrong choice, not one
       if (out && out.tone === "danger") return make(body, null);
       if (beginner) return make(`${body}. ${cap(w.text)}${w.side === "big" ? ": only with an instructor" : ""}`, {small: /^too/.test(w.text) ? null : "ok", right: "good", big: "care"}[w.side]);
       const most = rh && rh[6] > face + .1 ? `The biggest each hour: about ${m1(rh[6])} m` : `Could be ${likely(day, id, [n])}`;
