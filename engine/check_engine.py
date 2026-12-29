@@ -214,6 +214,9 @@ def sessions():
     open_hour = {"fit": dict.fromkeys(model.LEVELS, 9), "gone": [], "storm": 0, "face": 1}
     rows = [(h, open_hour) for h in (8, 9, 10)]
     rows[1] = (9, dict(open_hour, closed=("beginner",)))
+    check("an hour closed for beginners closes nothing for experts", not build.window(rows, "beginner") and bool(build.window(rows, "expert")))
+    for reason in ({"closed": model.LEVELS}, {"storm": session.STORMY}):
+        rows[1] = (9, dict(open_hour, fit=dict.fromkeys(model.LEVELS, 0), **reason))
         check(f"no session across {reason}", not build.window(rows, "expert"))      # group picks: engine/people_check.py
     d = {"list": [{"area": "FAR", "kind": "waves", "level": "orange", "from": "2026-12-31T06:00", "to": "2026-12-31T18:00"}]}
     t = lambda h: datetime(2026, 12, 31, h)
