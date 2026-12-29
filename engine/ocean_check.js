@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
+const {shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,breakTime,peelTime,glide,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
+  '\n;({shoulders,setPlan,setWindow,setHeights,groupHeight,opportunity,nextSetTime,setApproach,breakTime,peelTime,glide,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
 
 // Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
@@ -21,6 +21,21 @@ for (const period of [6.1,12,15.7]) {
       clock=next;
     }
   }
+}
+
+// A still view opens as the first crest of a main set passes the centre.
+for (const period of [6.1,12,15.7]) for (const interval of [97,468]) {
+  const crest=breakTime(0,period,interval)-peelTime;
+  near(Math.round((crest-2)/period)*period+2,crest,1e-5);
+  assert.equal(opportunity(crest-2,period,interval).main,true);
+}
+// Each leg of a flight ends at rest. A redirected one starts at the old climb rate.
+for (const push of [-2,-.7,0,1.4,3]) {
+  near(glide(0,push),0,1e-9);
+  near(glide(1,push),1,1e-9);
+  near(glide(1e-5,push)/1e-5,push,1e-3);
+  near((1-glide(1-1e-5,push))/1e-5,0,1e-3);
+  for (let u=.02;u<=1;u+=.02) assert.ok(glide(u,push)<=1+1e-9 && (push<0 || glide(u,push)>=glide(u-.02,push)));
 }
 
 // The paddler at -3 m can be on either side of an off-centre peak.
