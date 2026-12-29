@@ -28,3 +28,6 @@ Arrifana first, the camera stands still and shows the whole bay. Praia da Rocha 
 ## Counts
 | Date, time | Beach | Tide | Sets, m | Seen | Closed | Open | Unclear | We said |
 |---|---|---|---|---|---|---|---|---|
+| 29 Dec, 09:08 | Arrifana | 2.1 m, falling | 1.8 | 5 | 1 | 3 | 1 | 15% |
+
+29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
