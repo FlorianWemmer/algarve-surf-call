@@ -109,11 +109,11 @@ def instrument():
     html = archived_page()
     # Fixed grain, black unfoamed film, white lace on both sides of the waterline.
     changes = [
-        ("vec3 wash=mix(base,sheen+.1*detail.b", "vec3 wash=mix(base,vec3(0.)"),
+        ("vec3 wash=mix(base,sheen+.05*detail.b", "vec3 wash=mix(base,vec3(0.)"),
         ("wash+=film*", "wash+=0.*"),
         ("wash=mix(wash,vec3(.88,.94,.92)", "wash=mix(wash,vec3(1.)"),
         ("c=swashFilm(c,p,v.y,", "cover=swashFilm(vec3(cover),p,v.y,"),
-        ("smoothstep(.4,1.15,column)));", "smoothstep(.4,1.15,column))).x;"),
+        ("smoothstep(.4,1.15,column)),-depth,length(fall));", "smoothstep(.4,1.15,column)),-depth,length(fall)).x;"),
         ("if (cameraPosition.y>0. && sand>.01", "colour=vec3(0.); if (cameraPosition.y>0. && sand>.01"),
         ("gl_FragColor=vec4(air(colour,point,1.),1.);", "gl_FragColor=vec4(colour.r,0.,0.,1.);"),
         ("gl_FragColor=vec4(air(c,world,1.),alpha);", "gl_FragColor=vec4(cover,1.,0.,alpha);"),
