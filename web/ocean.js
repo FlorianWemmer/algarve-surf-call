@@ -1728,6 +1728,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
     extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
+      beliche:{value:spot.id==='beliche' ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
     vertexShader:`
       attribute float stack;
@@ -1744,7 +1745,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
     fragmentShader:atmosphere+landLight+`
       uniform sampler2D grain;
       uniform vec3 sunDir;
-      uniform float schist, zavial, directSun, mapped, foreshore, recentHigh;
+      uniform float schist, beliche, zavial, directSun, mapped, foreshore, recentHigh;
       uniform vec4 bedFrame;
       uniform sampler2D ortho;
       uniform float clock,omega,k,face;
@@ -1785,7 +1786,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
                      smoothstep(.72,.94,up+.23*(macro.g-.5)+.09*west)*
                      smoothstep(.04,.49,canopy+.14*west);
         float rough=.19*chips.r+.086*strata+.026*grit.r-.092*fissure+.27*ledge.r-.11*cleft;
-        rough=mix(rough,.68*canopy+.12*chips.b,plants);
+        rough=mix(rough,.68*canopy+.33*chips.b,plants);
         vec3 n=normalize(mix(base,flatN,.08+.19*stone));
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
         n=normalize(n-mix(1.,.015,max(sand,flatLand*flatLand))*grad/max(1.e-7,length(cross(dx,dy))));
@@ -1799,6 +1800,8 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         vec3 tint=clamp(cover/max(lightness,.12),vec3(.97,.90,.72),vec3(1.24,1.05,1.03));
         float dryStone=mix(.68,.418,schist)+.44*clamp(lightness-.53,-.28,.31);
         rock=mix(rock,tint*dryStone,.44*exposed*smoothstep(.08,.30,lightness));
+        // Pale limestone at Beliche weathers into deep, shaded pockets.
+        rock*=1.-beliche*(1.-stone)*(vec3(.20,.15,.02)+.19*cleft+.14*fissure-.32*(grit.b-.5));
         rock=mix(rock,vec3(.52,.48,.445),stone*.72*(1.-schist));
         ${rockWear}
         // A narrow damp edge follows the same swash envelope as the moving film.
@@ -1815,7 +1818,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         vec3 colour=mix(mix(rock,beach,sand),shrub,plants);
         float bluff=landPhoto*smoothstep(4.,9.,bed.y)*smoothstep(.74,.97,up);
         float blend=max(bluff,flatLand*(1.-sand*max(damp,.7*pale)));
-        float fineCover=mix(.64+.18*ledge.g+.22*chips.b+.18*grit.g,.86+.08*grit.r+.07*chips.r,flatLand);
+        float fineCover=mix(.40+.30*ledge.g+.46*chips.b+.29*grit.g,.86+.08*grit.r+.07*chips.r,flatLand);
         colour=mix(colour,cover*fineCover,.85*blend);
         if(feature>1.5) {
           float photo=mapped*up*(1.-smoothstep(746.,800.,extentEN));
