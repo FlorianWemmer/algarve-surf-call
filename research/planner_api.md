@@ -35,7 +35,7 @@ R.score(person, day, spot, clockHour)         // null or {score, forecast, perso
 **together**: people in the order you gave. One area, one window. Each person may be at another beach of the area.
 - Somebody without any session that day: `{spot: null, score: null, reason: "why"}`. The others still get a plan.
 - `null`: nothing works together. Call `best()` for each person and show the split.
-- Order of rules: nobody under the minimum (3, beginners and intermediates 3.5); under 4 costs double; then lowest score + 0.4 x average - drive; the same beach for all is worth 0.3.
+- Order of rules: nobody under the minimum (4 for a group since 29 Dec 2026, before 3; alone 3, beginners and intermediates 3.5); then lowest score + 0.4 x average - drive; the same beach for all is worth 0.3.
 - `area` is a name to show ("Sagres"), or the beach name where a beach has no area.
 
 **score**: `null` = no forecast for this hour. `score` = `forecast` + `personal`.

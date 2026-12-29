@@ -209,7 +209,7 @@ function surfFacts(D) {
   }
 
   // One word per number at every beach. When a beach "feels full" is only our guess (research/crowds.md), so it can't decide the word
-  const CROWD = ["Quiet", "Moderate", "Busy", "Crowded"], packed = c => { const n = five(c[0]); return n <= 5 ? 0 : n <= 15 ? 1 : n < 40 ? 2 : 3; };
+  const CROWD = ["Quiet", "Medium", "Busy", "Crowded"], packed = c => { const n = five(c[0]); return n <= 5 ? 0 : n <= 15 ? 1 : n < 40 ? 2 : 3; };
 
   // ---------- the facts ----------
   const FACTS = {
@@ -518,7 +518,7 @@ function surfFacts(D) {
     const alone = people && people[0] < 1.5 && P.spots[spot].current >= 2;
     if (alone && !stay) add("crowd-1", "Don't go in alone", "There is probably nobody else to help you.");
     const danger = hazard(spot, c, alone, ok ? r[0] : 9);
-    for (const [title, text] of sorted(danger)) add(/^(Rocks|Falling)/.test(title) ? "rocks" : title === "Shore break" ? "wave" : title === "Current" ? "current" : "warning", title, text);
+    for (const [title, text] of sorted(danger)) add(/^(Rocks|Falling)/.test(title) ? "rocks" : title === "Shore break" ? "closeout" : title === "Current" ? "current" : "warning", title, text);
     if (told(/^Rain in/)) add("rain", "Water may be dirty", watch.find(x => /^Rain in/.test(x)));
 
     if (!beginner && s.closes == null && N.some(n => day.sea[n] < -.8)) add("tide-low", "Shallow water over rock", "Most of all near low tide. Never fall head first.");

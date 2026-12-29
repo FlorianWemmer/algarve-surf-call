@@ -94,9 +94,8 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 /* The light of the hour is in the 3D view itself (hourLight() in ocean.js): sky, sun, haze and water take it from there. No colour lies over the picture.
    Only where the graphics card can't develop the picture, the browser adds the contrast. */
 #scene:not([data-map]) #ocean[data-plain]{filter:contrast(1.14) saturate(1.25)}
-/* A soft shade from the top edge behind the words. It ends in nothing. */
-/* A soft shade in the corner where the words stand, as wide and as tall as they are, fading out long before the wave. */
-#hero::before{content:"";pointer-events:none;--n:from color-mix(in oklab,var(--night),#06203c 40%) r g b;background:radial-gradient(ellipse calc(var(--ww,50%)*1.75) calc(var(--wh,40%)*1.75) at 0 0,rgb(var(--n)/.62),rgb(var(--n)/.64) 40%,rgb(var(--n)/.62) 60%,rgb(var(--n)/.46) 74%,rgb(var(--n)/.24) 85%,rgb(var(--n)/.07) 94%,transparent),linear-gradient(rgb(var(--n)/.34),transparent 22%)}
+/* A soft shade behind the words: the whole sky gets deeper towards the top, a little more on the side of the words. Never a dark corner. */
+#hero::before{content:"";pointer-events:none;--n:from color-mix(in oklab,var(--night),#06203c 40%) r g b;--w:calc(var(--wh,40%)*1.8);background:radial-gradient(ellipse calc(var(--ww,40%)*2.4) var(--w) at 0 0,rgb(var(--n)/.46),rgb(var(--n)/.46) 35%,rgb(var(--n)/.42) 50%,rgb(var(--n)/.33) 62%,rgb(var(--n)/.19) 76%,rgb(var(--n)/.06) 90%,transparent),linear-gradient(rgb(var(--n)/.44),rgb(var(--n)/.42) calc(var(--w)*.35),rgb(var(--n)/.32) calc(var(--w)*.55),rgb(var(--n)/.12) calc(var(--w)*.8),transparent var(--w))}
 #hero::after{content:"";pointer-events:none;background:linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.42))}
 .over{width:100%;min-width:0;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}
@@ -246,6 +245,7 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 /* On a beach page with friends: whose page this is. One row, on many people it moves sideways. */
 #eyes{display:flex;gap:4px;width:fit-content;max-width:100%;margin-top:var(--s3);padding:4px;overflow-x:auto;scrollbar-width:none;text-shadow:none;scroll-padding-inline:4px}
 #eyes button{flex:none;display:flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 12px;border-radius:var(--r-m);white-space:nowrap}#eyes button:not([aria-pressed=true]):hover{background:#ffffff1f}#eyes button:focus-visible{outline-offset:-3px}
+@media(max-width:479px){#eyes{width:auto;display:grid;grid-auto-flow:column;grid-auto-columns:auto}#eyes button{min-width:0;gap:6px;padding:0 8px}#eyes button>.score{flex:none}#eyes:has(button:nth-child(4)){display:flex}#eyes:has(button:nth-child(4)) button{padding:0 12px}}
 #eyes button>span:first-child{max-width:8em;overflow:hidden;text-overflow:ellipsis}#eyes [aria-pressed=true]{--low:#dde6e8;--low-ink:#40565f;background:#fff;color:#0b242d;font-weight:600;color-scheme:light}#eyes [aria-pressed=true]:focus-visible{outline-color:var(--sea)}
 /* On the glass: what to know, who goes where, the next good day. */
 .left{display:grid;gap:12px}
@@ -256,7 +256,7 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 [data-view=beach] #hour .slide{margin-inline:calc(-1*var(--s2))}[data-view=home] .stats{justify-content:space-between;gap:var(--s3)}[data-view=home] .stats>div{flex:none;padding:0;border:0}
 :is(.mates,.each,.next) .nm{font-weight:400;font-size:var(--m)}
 .each{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin-block:-10px}.each a{display:flex;align-items:center;gap:var(--s2);min-height:44px}.each .nm{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mates{margin-block:-8px -4px}.mates :is(a,p){display:flex;align-items:center;gap:12px;min-height:44px;white-space:nowrap}.mates .nm{flex:1 1 0;min-width:28px;overflow:hidden;text-overflow:ellipsis}.mates b{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}.mates small{flex:none}.mates .nil{font-weight:400}
+.mates{margin-block:-8px -4px}.mates :is(a,p){display:flex;align-items:center;gap:12px;min-height:44px;white-space:nowrap}.mates .nm{flex:1 1 0;min-width:32px;overflow:hidden;text-overflow:ellipsis}.mates b{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}.mates small{flex:none}.mates .nil{font-weight:400}
 .mates .ic{opacity:.8;margin-left:-4px}.mates small{font-size:var(--m);color:#d5e3e7}.mates.by :is(a,p){display:grid;grid-template:"tile beach time go" 24px "tile name name go" 24px/auto minmax(0,1fr) auto auto;gap:0 12px;padding-block:var(--s2)}.by .score{grid-area:tile}.by b{grid-area:beach;line-height:24px}.by small{grid-area:time;line-height:24px}.by .nm{grid-area:name}.by .ic{grid-area:go;margin:0}.by .faces{display:flex;gap:4px}.by .faces .face{width:24px;height:24px;margin:0;font-size:11px}#mates .face .ic{display:block;margin:0;opacity:1}
 :is(.mates,.each) a{color:inherit;text-decoration:none}:is(.mates,.each) a:hover :is(b,.nm){text-decoration:underline;text-underline-offset:4px}
 .next{color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;width:100%;min-height:48px;line-height:20px}.next small{display:block;font-size:var(--xs);color:#d5e3e7}.next b{display:block;line-height:24px}.next span:not(.score){flex:1}.next .ic{opacity:.8}.next:hover b{text-decoration:underline;text-underline-offset:4px}
@@ -280,7 +280,7 @@ a.row:is(:hover,:active){background:linear-gradient(var(--sea-tint),var(--sea-ti
 .tiles .who{gap:4px;grid-column:1/-1}.tiles .who>.score{width:40px}.tiles .nm{margin-left:var(--s2)}.tiles .track{padding-left:calc(var(--p)*44px + var(--s2))}.tiles .size{grid-area:crowd;font-size:var(--m)}.tiles .row .crowd,.tiles .row .wind{display:none}
 .tiles .heads{display:grid;padding:var(--s1) 0 0}.tiles .face{margin:0 6px}
 @media(max-width:767px){.tiles .heads>:not(.who){display:none}}
-@media(max-width:389px){:is(.tiles .track,.mates) .mm{display:none}}
+@media(max-width:389px){.tiles .track .mm{display:none}}@media(max-width:479px){#who:not(.first,.ask)>#done{bottom:0;margin-inline:calc(-1*var(--gut));padding:var(--s2) var(--gut) calc(var(--s2) + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}#done .now .more{display:none}.mates .mm{display:none}[data-view=beach] #profile .word{display:none}[data-view=beach] #top #profile.many{padding-right:10px}}@media(max-width:379px){.mates:has(small) .ic{display:none}}
 /* Good waves, but the current is dangerous: these stand together under one line that names it. */
 .rows .danger{padding:var(--s3) 0 var(--s1);color:var(--warn)}.rows .danger .ic{color:inherit}.rows ul+.danger{border-top:1px solid var(--line)}
 .more{display:flex;align-items:center;gap:var(--s2);width:100%;min-height:56px;font-weight:600;color:var(--sea)}
@@ -337,7 +337,8 @@ a.row:is(:hover,:active){background:linear-gradient(var(--sea-tint),var(--sea-ti
 #found{overflow-y:auto;overscroll-behavior:contain;padding:var(--s1) 0;scroll-padding:var(--s1)}
 #found a{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:0 var(--pad);color:inherit;text-decoration:none;white-space:nowrap}#found b{font-weight:600;font-size:var(--m);line-height:24px;flex:1;overflow:hidden;text-overflow:ellipsis}
 #found small{font-size:var(--xs);color:var(--soft)}#found .score{width:44px;height:32px;font-size:var(--m);line-height:24px;margin:0;flex:none}#found :is(a:hover,[aria-selected=true]>a){background:var(--sea-tint)}
-#found .face{box-shadow:0 0 0 2px var(--card)}#found a:has(.faces:empty) b{color:var(--soft);font-weight:400}
+:is(#found,.rows) .face{color-scheme:inherit;box-shadow:0 0 0 2px var(--card)}.face.t4{background:var(--top)!important;color:var(--top-ink)!important}.face.t3{background:var(--good)!important;color:var(--good-ink)!important}.face.t2{background:var(--fair)!important;color:var(--fair-ink)!important}:is(#found,.rows) .face:is(.t0,.t1){background:var(--low);color:var(--low-ink)}
+#found a:has(.faces:empty) b{color:var(--soft);font-weight:400}
 #found .none{padding:var(--s3) var(--pad);color:var(--soft)}
 @media(min-width:768px){#finder{top:88px;max-height:min(664px,100dvh - 112px)}}
 .seg{display:inline-flex;background:var(--sea-tint);border-radius:var(--r-m);padding:2px}
@@ -481,7 +482,7 @@ a.row:is(:hover,:active){background:linear-gradient(var(--sea-tint),var(--sea-ti
 .kv dt{color:var(--soft)}
 .kv dd{font-weight:600;text-align:end}
 .wide{overflow-x:auto;margin-inline:calc(-1*var(--in))}
-table{border-collapse:collapse;font-size:var(--xs);line-height:20px;table-layout:fixed;width:100%;min-width:calc(112px + var(--in) + 48px*var(--n))}
+table{border-collapse:collapse;font-size:var(--xs);line-height:20px;table-layout:fixed;width:100%;min-width:calc(112px + var(--in) + 58px*var(--n))}
 th,td{padding:var(--s1);text-align:center;white-space:nowrap}
 #table{position:relative}
 tbody tr:first-child>*{border-top:1px solid var(--line);padding-top:var(--s2)}tbody tr:last-child>*{padding-bottom:var(--s2)}
@@ -581,7 +582,9 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 /* The chosen hour stays in sight above everything it changes. */
 .hours{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #hourbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;margin-bottom:calc(-1*var(--gap));padding:var(--s2) var(--in) 0;background:var(--card);border-radius:var(--r) var(--r) 0 0}
-#hourbar p{flex:1;display:flex;margin-left:12px}#hourbar .score{width:44px;height:32px;border-radius:var(--r-s);font-size:16px}
+#hourbar h2{flex:1}
+/* On a phone the bar stays at the top: what scrolls away under it fades. */
+#hourbar::after{content:"";position:absolute;inset:100% 0 auto;height:8px;pointer-events:none;background:linear-gradient(var(--card),transparent)}
 #hourbar button{min-width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-m);color:var(--sea)}#explain{padding-inline:12px;font-weight:600}#explain[hidden]{display:none!important}#hourbar button:last-child{margin-right:-16px}
 #hourbar button:hover{background:var(--sea-tint)}
 #hourbar button:active{background:color-mix(in oklab,var(--sea-tint),var(--sea) 26%)}
@@ -607,7 +610,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .lower{--in:24px;--cg:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .lower>*{grid-column:1/-1}.lower>:is(#hoursPanel,#camPanel){grid-column:auto}.nocam>#hoursPanel{grid-column:1/-1}
  .panel{padding-block:var(--s4) var(--s5)}.panel>h2{font-size:var(--h);line-height:32px}
- #hourbar{position:static;padding-top:var(--s4)}#hourbar+.panel{padding-top:var(--s4)}#hourbar h2{font-size:var(--h);line-height:32px}
+ #hourbar::after{display:none}#hourbar{position:static;padding-top:var(--s4)}#hourbar+.panel{padding-top:var(--s4)}#hourbar h2{font-size:var(--h);line-height:32px}
  .checks,.guide,.kv{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4) var(--cg)}
  .lead dt{line-height:24px}.lead .v{height:48px;margin-top:var(--s2);font-size:32px;line-height:48px}.lead .v .u{font-size:var(--l)}.rail{margin:var(--s3) 0 12px}.lead .say{font-size:var(--m);line-height:24px}
  .columns{--row:40px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(var(--r),auto);gap:var(--row) var(--cg)}.half{grid-area:auto/span 2;grid-row:span var(--r);grid-template-columns:subgrid;grid-template-rows:subgrid}.half+.half{border:0;padding:0}.fact dd:not(.hint){margin-top:var(--s1)}
@@ -620,7 +623,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  /* Nothing to say about the map: its half shows only the checks. */
  .side:not(:has(>:is(#keys,#rest)>*))>:is(#mapTitle,#keys){display:none}.side:not(:has(>:is(#keys,#rest)>*))>#checksPanel{margin:0;padding:0;border:0}
  .side>#checksPanel{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)}.side .checks{grid-template-columns:repeat(2,minmax(0,1fr))}
- #more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--cg)}
+ #more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--cg)}
  [data-door]{min-height:88px;border:0!important}.behind{order:1;grid-column:1/-1;border-top:1px solid var(--line);padding-block:var(--s4) var(--s5)}
  /* One report to a column. */
  #d-seen .plain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--cg);max-width:none}#d-seen .plain li{border:0!important;margin:0;padding:0;align-content:start}
@@ -661,7 +664,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #days small{display:block;grid-column:1/-1;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:var(--xs);font-weight:400;line-height:20px;color:#d5e3e7}#days [aria-current] small{color:#48616b}
  [data-view] #hour{margin:var(--s2) var(--gi) 0;padding-bottom:var(--s2);align-items:start}
  [data-view] #hour>:is(.left,.stats,.say:first-child:not(:last-child),a.next){grid-column:1/4;padding:0;min-width:0}[data-view] #hour>*{grid-column:4/-1}[data-view] #hour>:only-child{grid-column:1/-1}
- #hour>*{grid-row:1}#hour:has(.mates,.each)>.left{min-height:72px}
+ #hour>*{grid-row:1}
  [data-view] #hour :is(.stats,.mates,.each){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--dg);margin:0;padding:0}[data-view] #hour .stats>div{padding:0;border:0}
  #hour:has([style*="--m:4"])>.left{grid-column:1/5}#hour:has([style*="--m:4"])>:not(.left){grid-column:5/-1}[data-view] #hour .mates[style*="--m:4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
  /* The strip sits on the line of the labels, its hours on the line of the values. */

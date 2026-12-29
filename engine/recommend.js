@@ -148,7 +148,7 @@ function recommend(D) {
   }
 
   // One area, one window. The weakest score counts most, then the average; under 4 hurts, under the level's minimum never.
-  // least: what everybody must get. The page asks for more than the engine does: then two hours that suit all come before three that suit nobody quite.
+  // least: what everybody must get, 4 in the engine and on the page: two hours that suit all come before three that suit nobody quite.
   function together(people, day, now, bar, least = P.group.least) {
     const G = P.group, at = light(day), Q = people.map(person);
     const alone = people.map(p => best(p, day)), go = Q.map((_, i) => i).filter(i => alone[i]);

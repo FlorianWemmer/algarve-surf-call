@@ -209,13 +209,17 @@ def together(R, day):
 
 
 def incoming_energy(r):
-    """The kJ surfers know: energy of one wave per metre of crest, of the swell that reaches this beach, to two digits.
+    """The kJ surfers know: energy of one wave per metre of crest, for the waves that break here, to two digits.
 
     Density (rho g H² / 8) times length of a wave in deep water (g T² / 2 pi), so size and period both count twice. The big surf
-    sites use the same: 2.5 m at 14 s is 2400 kJ (Surf-Forecast: 2450), 1 m at 8 s is 125. Several swells add up."""
+    sites use the same: 2.5 m at 14 s is 2400 kJ (Surf-Forecast: 2450), 1 m at 8 s is 125. Several swells add up.
+    What we saw at a beach corrects the wave size (its factor, the sightings, the tide). The same correction belongs into the energy, turned
+    round through the breaker formula (size = flux ** 0.4): else Zavial had 1.9 m with 80 kJ beside Amado's 2.0 m with 590."""
     if "wave" in r["gone"]:
         return None
     kj = 1.025 * 9.81 ** 2 / (16 * math.pi) * sum((h * t) ** 2 for h, t, _ in r["parts"])
+    raw = model.breaking(r["parts"])
+    kj *= (r["face"] / raw) ** 2.5 if raw else 0
     return int(float(f"{kj:.2g}")) if kj >= 1 else 0
 
 

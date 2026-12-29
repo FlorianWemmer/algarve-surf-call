@@ -71,11 +71,13 @@ def feeds():
                     c[k][h] = value
         return change
     good = rows()
-    two = good["amado"][12] | {"parts": [(1.2, 9, 290), (1.6, 13, 310)]}
-    kj = lambda *parts: build.incoming_energy(two | {"parts": list(parts)})
+    sea = lambda *parts, size=1: good["amado"][12] | {"parts": list(parts), "face": size * model.breaking(parts)}
+    kj = lambda *parts, size=1: build.incoming_energy(sea(*parts, size=size))
+    two = sea((1.2, 9, 290), (1.6, 13, 310))
     check("energy in kJ as the big surf sites count it", (kj((2.5, 14, 300)), kj((1, 8, 300))) == (2400, 130), (kj((2.5, 14, 300)), kj((1, 8, 300))))
     check("two swells add their energy, twice the period is four times the energy", build.incoming_energy(two) == 1100 and kj((1, 16, 300)) == 500, (build.incoming_energy(two), kj((1, 16, 300))))
-    check("a calm sea has zero incoming energy", build.incoming_energy(two | {"parts": []}) == 0)
+    check("a calm sea has zero incoming energy", kj() == 0)
+    check("a beach with bigger waves than its swell says has their energy too", kj((1.5, 13, 300), size=1.2) == float(f"{1.2 ** 2.5 * 1.025 * 9.81 ** 2 / (16 * math.pi) * (1.5 * 13) ** 2:.2g}"), kj((1.5, 13, 300), size=1.2))
     check("missing waves have no energy reading", build.incoming_energy(two | {"gone": ["wave"]}) is None)
     for part, hours in (("wind", range(8, 18)), ("waves", range(8, 18)), ("wind", range(24)), ("waves", range(24))):
         r = rows(blank(part, hours))

@@ -747,7 +747,7 @@ beachMap.css = `
 .bm-i{transition:opacity .16s;cursor:pointer}
 .bm-o{background:linear-gradient(#06181f59,transparent 26%,transparent 68%,#06181f8c)}
 .bm[data-lit] .bm-i{opacity:.3}.bm[data-lit] .bm-i.on{opacity:1}
-.bm path{stroke-linecap:round;stroke-linejoin:round}
+.bm path,.bm-mark path{stroke-linecap:round;stroke-linejoin:round}
 .bm-s,.bm-way,.bm-wayback,.bm-run,.bm-runback,.bm-ripline,.bm-riphead,.bm-flow path,.bm-steps,.bm-scale path,.bm-north path{fill:none}
 .bm-start,.bm-ok,.bm-bang,.bm-rock,.bm-dot,.bm-calm{stroke:#fff;stroke-width:2}
 .bm-start{fill:var(--bm-way)}.bm-ok{fill:var(--bm-good)}.bm-bang{fill:var(--bm-warn)}.bm-dot,.bm-rock{fill:var(--bm-ink)}.bm-calm{fill:#56707b}
