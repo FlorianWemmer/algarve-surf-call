@@ -3,11 +3,11 @@
  "from": "10:00",
  "to": "16:00",
  "spot": "arrifana",
- "face_m": 1.9,
+ "face_m": 2.2,
  "approx": true,
  "shape": "open",
  "surfed": true,
- "notes": "There the whole day. Conditions exactly as predicted, a few sets surely over 2 m. Nice, good waves, open faces. Quite crowded. Times and 1.9 m are estimated from these words: the page said 1.8 to 1.9 m during the day.",
+ "notes": "There the whole day. Conditions as predicted, nice, good waves, open faces. Quite crowded. Main sets over 2 m, the largest maybe 2.5 m (first noted as 1.9 m from the words: few sets for sure over 2 m). Session times are estimated.",
  "by": "Florian",
  "predicted_m": 1.85,
  "model_m": 1.68
