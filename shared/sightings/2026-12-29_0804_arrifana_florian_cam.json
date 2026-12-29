@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-29",
+ "from": "08:04",
+ "to": "08:09",
+ "spot": "arrifana",
+ "face_m": 1.8,
+ "approx": true,
+ "shape": "open",
+ "lip": "soft",
+ "source": "cam",
+ "live": true,
+ "wave_s": 13.5,
+ "crowd": 16,
+ "short": "seen live 08:04 to 08:09: clean waves peeling right, some longer sections, about 16 people out.",
+ "notes": "Four minutes of running video. Waves 13.5 s apart (model 12.9). Size against riders and sitting surfers, plus or minus 0.3 m, the reader knew the forecast. Four rides seen, the longest over ten seconds. One stretch of five bigger waves in a row at 08:08.",
+ "by": "Florian",
+ "predicted_m": 1.72,
+ "model_m": 1.69
+}
