@@ -822,6 +822,7 @@ function drawSpot() {
   if ($('local').hidden) return;
   $('panelConditions').innerHTML = readings;
   drawTide();
+  const energy = d.energy[s.id][S.hour];
   const rhythm = d.rhythm?.[s.id]?.[S.hour];
   const inSession = b && D.hours[S.hour]>=b[0] && D.hours[S.hour]<b[1];
   const paddle = d.paddle?.[S.level]?.[s.id];
@@ -843,6 +844,7 @@ function drawSpot() {
     ${current ? `<p class="note caution"><strong>Current estimate</strong><br>${esc(current)}</p>` : ''}
     ${watch && valid ? `<p class="note caution">${esc(watch)}</p>` : ''}
     ${s.watched?.date===d.d ? `<p class="note seen">${esc(liveReading(s.watched))}</p>` : ''}
+    ${energy==null ? '' : `<p class="note">Incoming wave energy · <strong>${energy.toFixed(2)} kJ/m²</strong></p>`}
     ${rhythm ? `<p class="note">Sets of 2 to 4 waves · roughly ${Math.round(rhythm[0])} min apart. Most waits ${Math.round(rhythm[1])} to ${Math.round(rhythm[2])} min.</p>` : ''}
     ${context ? `<p class="note"><strong>Paddle out · ${p2(paddle.h)}:00</strong><br>${esc(context)}</p>${paddle.ok && S.level!=='beginner' ? '<small class="soft">Satellite estimate · conditions can change</small>' : ''}${hazards.map(w=>`<p class="note caution">${esc(w)}</p>`).join('')}` : ''}
     ${estimate ? `<p class="note">${estimate}</p>` : ''}

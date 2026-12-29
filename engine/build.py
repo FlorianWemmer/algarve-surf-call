@@ -198,6 +198,13 @@ def together(R, day):
     return {"area": t["area"], "from": t["from"], "to": t["to"], "until": t["until"], "who": {lv: x["spot"] for lv, x in zip(group, t["people"])}} if t and all(x["spot"] for x in t["people"]) else None
 
 
+def incoming_energy(r):
+    """Mean energy density in kJ/m² from sheltered significant wave heights."""
+    if "wave" in r["gone"]:
+        return None
+    return round(1025 * 9.81 / 16000 * sum(h * h for h, _, _ in r["parts"]), 2)
+
+
 def cell(r):
     """One beach and hour for the page: [set waves m, wind, gusts, from, sector, period, rating per level, chance of close-outs]"""
     return [None if "wave" in r["gone"] else round(r["face"], 2), *([None] * 3 if "wind" in r["gone"] else [round(r["wind"]), round(r["gust"]), round(r["wdir"])]), {"onshore": "n", "cross": "c", "offshore": "x"}[r["sector"]], round(r["period"], 1),
@@ -390,6 +397,7 @@ def main(now=None, keep=False, raw=None, write=True):
             "rhythm": {s["id"]: [rhythm(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots} if 0 <= (d - now.date()).days < 7 else None,
             **({"range": {s["id"]: [None if "wave" in x["gone"] else [round(x["lo"], 1), round(x["hi"], 1)] for x in (out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]] for h in HOURS)] for s in spots}} if sizes.ON else {}),      # 8 days in 10 the main sets lie between these
             "sizeChange": {id: round(100 * (factor - 1)) for id, factor in model.size_factors(corr, key).items()},
+            "energy": {s["id"]: [incoming_energy(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots},
             "h": {s["id"]: [cell(out["hours"][s["id"]][idx[f"{key}T{h:02d}:00"]]) for h in HOURS] for s in spots},
             "personal": recommend.hourly(spots, out["hours"], [zero + h for h in HOURS], [zero + h for h in light], lambda s, i: people(s, key, i - zero) if soon else None),      # what recommend.js needs to fit the day to one person
         })

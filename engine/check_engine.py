@@ -68,6 +68,10 @@ def feeds():
                     c[k][h] = value
         return change
     good = rows()
+    two = good["amado"][12] | {"parts": [(1.2, 9, 290), (1.6, 13, 310)]}
+    check("independent trains add energy per square metre", build.incoming_energy(two) == 2.51)
+    check("a calm sea has zero incoming energy", build.incoming_energy(two | {"parts": []}) == 0)
+    check("missing waves have no energy reading", build.incoming_energy(two | {"gone": ["wave"]}) is None)
     for part, hours in (("wind", range(8, 18)), ("waves", range(8, 18)), ("wind", range(24)), ("waves", range(24))):
         r = rows(blank(part, hours))
         check(f"no {part} for {len(hours)} hours: no rating at any beach, and it says so", all(x["gone"] and not any(x["fit"].values()) for v in r.values() for x in v[9:17]))
