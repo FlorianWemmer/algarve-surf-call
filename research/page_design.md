@@ -5,9 +5,23 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 ## Four steps
 
 1. **How do you surf?** Four levels as large as the screen: pictures from our own 3D view, one camera and one surfer, only the wave grows. The first tap brings the answer, the second opens it. A shared link says which beach the question is for. Later the waves are small, with stance, fitness and board open below them. Everything stays in this browser: `surf-profile` (you), `surf-group` (all, you first).
-2. **Where and when.** The live wave of the best beach from edge to edge. In the sky: "Best today", the beach, score and hours. Below it the other beaches as a list, on a computer as a table with the hours. **Map** opens the coast in full.
-3. **The beach.** The same top with the wave of this beach at the chosen hour, a line to drag through the day, **Next set** and fullscreen. Below it four cards, see "The beach below the picture".
+2. **Where and when: one screen** (29 Dec 2026, see "The board"). The live wave of the best beach, the days, the hours, and every beach on the same line of time. A tap on a beach brings its waves into the picture, a finger on the lines moves the time.
+3. **The beach.** On a phone one more tap on the chosen beach or its name: the same picture, its days, a line to drag through the day, below it four cards, see "The beach below the picture". On a computer these stand beside the board from the start.
 4. **Before you surf.** What can hurt here today, then wetsuit and car park. Three doors hold the rest: all numbers, beach guide, surf reports.
+
+## The board (29 Dec 2026)
+
+A friend of Florian who designs for a living said there is a change that makes the page ten times easier and more beautiful. Three experts looked for it on their own; two answers were built together.
+
+- **Picture, beaches and hours live on one screen.** Before, comparing three beaches at three hours took nine page changes. Now it is one finger on one board. Numbers change at once, the picture follows.
+- **One line of time.** The hours stand once, over the list. Each beach has its day as a line below them: colour by hour, the thick piece is the best time. One mark runs through all lines at the chosen hour (`--k`), and size, wind and crowd in every row are those of that hour (`drawNow()`).
+- **A row:** score · beach · crowd, wind with its arrow (up is out to sea), size. No heads: a word, an arrow and "1.6 m" say what they are. Where it is narrow the crowd goes first, never the name.
+- **What a tap does:** on a beach, its waves; on its line, its waves at that hour; on the chosen beach once more, everything about it (phone). An hour somebody chose stays when they change the beach; until then each beach opens on its best one (`S.timed`). Sideways on the picture is the next beach.
+- **The beach on the picture always has its row,** also when it is not worth it, with the reason instead of numbers.
+- **Phone:** when the list scrolls, a strip of the waves stays with days and hours (`keep()`). **Computer:** the board stands on the left and stays, the beach fills the rest.
+- **A beach has one score for a group** (`common()`), on the board, over the picture and in the row of days.
+
+**The light of the picture is the light of the page.** Before, a dark shade lay on the brightest thing we have, with near-black glass on it and a white page below. Now there is no shade: by day dark ink on milky glass, around sunrise and sunset white ink on smoked glass, from the first card to the last (`data-light`, set by `daylight()` from the height of the sun). Only the name of the beach stands on the open sky, in ink on a pale one, in white on a blue one (`data-sky`, from the clouds of that hour). Score, time and the one sentence lie on glass. A device in dark mode keeps dark cards all day.
 
 ## Surfing with friends (Florian, 29 Dec 2026)
 
@@ -40,10 +54,10 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 - **One thing is by far the biggest:** the beach (48 on a phone, 72 on a computer). All other text is 14, 16, 20 or 24, only the four big answers are larger (28 on a phone, 32 and 40 on a computer). Weights 400 and 600.
 - **Labels are quiet, numbers strong, units small and grey** behind their number (`units()` in `web/app.js`).
 - **Distances are 8, 16, 24, 32, 48, 64;** 4 only between a label and its value. Touch targets 44 or more. One left edge.
-- **The picture is free.** Words stand in the sky, details on the glass card at the bottom, nothing on the wave. The canvas is taller than its frame (`--frame`), so that the horizon lies lower and the wave is bigger. `#hero::before` deepens the sky behind the words like a camera filter: white words keep a contrast of 4.5 or more on any cloud.
-- **Buttons on the picture are dark glass,** never pale: white on a bright sky had a contrast of 2.1.
-- **Glass only on the moving picture** and on bars that stick. Everything below is solid.
-- **The light follows the sun, clear and never foggy.** `daylight()` takes the height of the sun at the chosen hour: by day deep blue and clear water; a morning fresh blue and peach, an evening night blue, rose and amber. The colours lie on the picture (`#wave::before`), then the light (`#wave::after`), in fullscreen the same two (`#hue`, `#light`). The 3D view tells the page where the horizon is and where the sun stands (`castLight()`), so it never rises out of the Atlantic. The page behind the cards takes only a trace. Words, cards and scores never change colour.
+- **The picture is free.** Words stand in the sky, the board below or beside it, nothing on the wave. The canvas is taller than its frame (`--frame`), so that the horizon lies lower and the wave is bigger. `#hero::before` is only a breath of haze behind the name, or a deeper blue: words keep a contrast of 4.5 or more, the name (48 px) at least 3.
+- **Buttons on the picture are the same glass as the cards:** milk by day, smoke at dusk, always with the ink of the page.
+- **Glass only for small things on the moving picture.** The board and everything below it are solid (`--sheet`, `--card`): calm to read, and light work for a phone.
+- **The light follows the sun, clear and never foggy.** `daylight()` takes the height of the sun at the chosen hour: by day deep blue and clear water; a morning fresh blue and peach, an evening night blue, rose and amber. The colours lie on the picture (`#wave::before`), then the light (`#wave::after`), in fullscreen the same two (`#hue`, `#light`). The 3D view tells the page where the horizon is and where the sun stands (`castLight()`), so it never rises out of the Atlantic. Cards and words follow in two steps, day and dusk. The colours of the scores never change.
 - **The glow under the picture** comes from the picture itself (`castLight()`), so a grey day glows grey.
 - **Only the wave moves.** No decoration, no icon on every line, no box in a box, no gradients for show.
 - **A computer is not a wide phone:** all days in one line, hours and facts side by side, two columns that end level, a real table.
@@ -69,19 +83,19 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 - **The map explains itself.** No legend sentences, no "seen from the shore", no car park or current in its list: they stand elsewhere on the page.
 - **The header holds two things:** the name on the left, on the right who is surfing: alone the level, with friends their initials and "3 surfers". On a beach: back, who, share. On the accuracy page: back. The days belong to what stands above them: all beaches on the start page, this beach on its own page.
 - **One fact, one place.** Current and rocks are one entry. The list never repeats what the answer above it names. One button opens all other beaches. No captions that name what the picture shows.
-- **The list is a table where there is room:** one straight line per beach, words without icons. The thin lines are the hours of the day, the block is the best time and says it. On the start page every day names its beach, on a beach page the same row is about this beach alone.
+- **The board is the same everywhere,** on a phone, a tablet and a computer: learn it once.
 - **A note for a day** ("Good to know") goes only to whom it concerns: sentences for beginners only where one surfs, and on a beach page only what is about its coast (`noted()`).
 - **Below 3.5 nothing is called the best.** The page says "No good beach", names the least bad one and the next better day.
 - **Several people get one plan** (`plan()` in `web/app.js`): one beach for all, else beaches of one area at the same hours, else "No beach for all" with everybody's own. Hours with a dangerous current, for beginners also with wind out to sea, are out for that person (`barred()`). On a beach page a switch under the score says whose page it is. Alone nothing of this shows.
 - **Cards side by side end level.**
 - **A beach that is ruled out for somebody never shows them a good number.** Wind out to sea for a beginner is a red dash on the day, in the hours and in the table.
 - **"Suits" starts at 3.5** alone and at 4 with friends, in the list, the search and on the map. With four or more friends a beach shows their circles, each in the colour of that person's score.
-- **The shade behind the headline** lies only where words stand. On a phone that is the whole width; on a computer it runs out to the right, so that sky and cliffs keep their light. Never a dark corner. White words have a contrast of at least 4.5 to 1 against the brightest cloud behind them.
+- **The haze behind the headline** lies only where words stand (`--wx`, `--ww`, `--wh` from `setStage()`). Never a dark corner.
 - **Red-orange is danger.** Amber means think twice. Waves that are too big are a hazard for beginners and intermediates, for advanced and experts a wrong choice: amber.
 - **Gusts out to sea are named for beginners** from 20 km/h, or gusts of 35, under the score: "Strong gusts out to sea." From 25 km/h the beach is closed for them.
 - **A beginner is never recommended an hour that is dangerous for them:** strong current, wind out to sea, on an unsure day waves over their limit. The window is the best run without such hours, with the score of exactly those; if none is left, the beach has a red dash and a reason (`sheltered()` in `web/app.js`).
 - **The bigger the day, the louder.** Where the current is dangerous for at least half of the light hours, the headline says so, the hours are red-brown and the day has a red dash, also when the waves alone are too big already (`wild()`). In the list these beaches have one heading of their own, "Dangerous current", not the words behind every name. Beaches of another level stay grey: "Experts only".
-- **The first card lies on the lower edge of the picture** (`--lap`, 40 px): the sea goes on behind it, without a hard line.
+- **On a phone the board's card closes the picture,** with round corners, and goes on into the list without a seam. On a computer the sea dissolves into the light of the page (`--lap`, 40 px).
 - **Arrow keys change the hour,** on the page, in full screen and on the map, also after a day was tapped.
 - **The headline of a beach names the danger first,** then the size. "A bit big" only where the score is 1 or more, below that it is "Too big". A low score is grey: it is not an error.
 - **Left and right:** currents and places are seen from the sand, with the sea at the top of the map. Waves are named as the surfer rides.
@@ -91,8 +105,8 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 
 ## Addresses
 
-`#/` forecast, `#/who` profile, `#/arrifana?d=2026-12-30&h=10` a beach on a day at an hour, with friends also `&p=1` through the eyes of the second of them, `#/log` what was seen and how good the forecast was.
+`#/` the board, on a phone `#/?b=amado&h=10` with this beach on the picture, `#/who` profile, `#/arrifana?d=2026-12-30&h=10` a beach on a day at an hour, with friends also `&p=1` through the eyes of the second of them, `#/log` what was seen and how good the forecast was.
 - **Crowd in words only** (Florian, 29 Dec 2026): Quiet (up to 5 surfers), Medium (up to 15), Busy, Crowded (from 40). No number of people anywhere on the page, not in the notes and not in what was seen. `engine/facts_check.js` fails if one comes back.
 - **Find a beach** (Florian, 29 Dec 2026): one button at the top of every page and on the map, or the key `/`. Accents, "Praia da", one wrong letter and the name of the next town do not matter. Behind each beach stands its score of the chosen day, or whom it suits.
-- **List of beaches:** every column is as wide as its longest word and all distances between them are equal. The unit stands behind the number, not in the head.
+- **Rows of the board:** crowd, wind and size stand in columns, numbers end on one line. The unit stands behind the number, not in a head.
 - **Facts of an hour: every fact stands under the heading it belongs to** (Florian, 29 Dec 2026). Four columns with one big answer each: Waves (close-outs, direction), Power with energy and swell (sets, your waves), Wind (and the tide), Current (paddling out, crowd). Beginners: Waves (power), Where to stand (close-outs), Wind (tide), Current (crowd). On a phone the first two columns, a line, the other two. All columns share their rows: a big answer is exactly as high as two small ones with their gap. The line under Power has a quarter for each word (gentle, medium, strong, heavy), the dot moves inside it with the energy.

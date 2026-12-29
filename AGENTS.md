@@ -82,7 +82,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `engine/baselines.py` | is the model better than simple rules? With intervals, on reports, webcams and our own sightings. Run it with every change; webcams and own sightings count most |
 | `engine/backtest.py` | replays about 100 past days with known conditions |
 | `web/template.html` | the page's skeleton; `engine/build.py` puts the files below into it, one self-contained page |
-| `web/app.js`, `web/app.css` | the page: who is surfing, the answer, all beaches ranked, one beach in full. One font, one set of colours at the top of the CSS, red only for danger. The flow and why: `research/page_design.md` |
+| `web/app.js`, `web/app.css` | the page: who is surfing, the board (picture, all beaches and hours on one screen), one beach in full. One font, one set of colours at the top of the CSS for day and dusk, red only for danger. The flow and why: `research/page_design.md` |
 | `web/facts.js` | the forecast in words for one person: facts per hour, verdict, what to check before getting in, the texts of the setup. `node engine/facts_check.js` tests all beaches, days and hours |
 | `web/beachmap.js`, `engine/beachmap.py`, `data/geo/beachmaps.json` | the map of one beach seen from the sand: peaks, way out and in, rocks, current, on the aerial photo at the hour's tide. `share` of a peak in `B` is its part of the people; `lineups()` hands peaks, shares and directions to the 3D scene |
 | `web/icons.js` | all icons and drawings, one line weight |
