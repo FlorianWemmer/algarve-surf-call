@@ -66,6 +66,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `engine/currents.py`, `data/geo/bays.json` | current along the beach and out to sea, in words. Never measured here, good to a factor of 1.5; not in the score |
 | `engine/recommend.js`, `engine/recommend.py` | which beach suits whom: level, stance, board, paddle power, alone or as a group. Same rules in both languages, `engine/people_check.py` compares them. Never changes the forecast (`research/planner_api.md`) |
 | `data/geo/shallows.json.gz` | depth of the shallows and the foam seen on 24 and 26 Dec 2026, 26 beaches (`research/shallows.md`) |
+| `data/geo/lineup.json` | where surfers wait at Arrifana and Amado, groups only, from 21 days of webcam stills (`research/lineup.md`) |
 | `engine/sets.py` | how often main sets come, how big and frequent the waves in between are; tested on 12 buoys (`research/sets.md`) |
 | `engine/check_engine.py` | about 40 self-tests in 2 seconds: run it after every change to the engine |
 | `engine/crowd.py` | surfers to expect at each beach and hour. Learns from `research/crowd_counts*.csv` and from `crowd` in the diary: `python3 engine/crowd.py fit` |

@@ -1,0 +1,315 @@
+{
+ "about": "Where surfers wait, from webcam stills. Metres east and north of the marker in engine/spots.json. Pairs are [east, north]. spread_m: scatter of single people inside the group (1 sd). error_m: 1 sd of the group's place from camera, tide and marking. day_to_day_m: how far the group's middle moves between days. face_m: set face as the cam readers noted it. tide: metres, engine/tide.py. People in the white water (learners, waders) are left out. No single positions are given.",
+ "warning": "Arrifana: the numbers support one long band of people, not separate peaks (one group fits better than two or three); the sections are my cut. Amado: south and the rest are separate, middle and car park are not proven separate.",
+ "groups": [
+  {
+   "beach": "arrifana",
+   "group": "main crowd, middle to north",
+   "east_m": 15,
+   "north_m": 186,
+   "spread_m": [
+    20,
+    34
+   ],
+   "share": 0.7,
+   "share_range": [
+    0.5,
+    1.0
+   ],
+   "tide": "mid and high (-0.5 to +0.5 m)",
+   "face_m": [
+    0.7,
+    2.0
+   ],
+   "days": 9,
+   "people": 139,
+   "error_m": [
+    16,
+    17
+   ],
+   "day_to_day_m": [
+    21,
+    23
+   ],
+   "from_waterline_m": 114,
+   "weak": false,
+   "blind": "Harbour corner beyond about 357 m north and the point: outside the picture. South of about 150 m south of the marker a sitting surfer is under 3 pixels. People behind a wave or in the sun's glare. Pictures are from about 10:20 to 12:30 only."
+  },
+  {
+   "beach": "arrifana",
+   "group": "south of the middle",
+   "east_m": 50,
+   "north_m": 39,
+   "spread_m": [
+    13,
+    44
+   ],
+   "share": 0.2,
+   "share_range": [
+    0,
+    0.43
+   ],
+   "tide": "mid and high (-0.5 to +0.5 m)",
+   "face_m": [
+    0.7,
+    2.0
+   ],
+   "days": 8,
+   "people": 44,
+   "error_m": [
+    16,
+    17
+   ],
+   "day_to_day_m": [
+    22,
+    26
+   ],
+   "from_waterline_m": 130,
+   "weak": false,
+   "blind": "Harbour corner beyond about 357 m north and the point: outside the picture. South of about 150 m south of the marker a sitting surfer is under 3 pixels. People behind a wave or in the sun's glare. Pictures are from about 10:20 to 12:30 only."
+  },
+  {
+   "beach": "arrifana",
+   "group": "towards the harbour",
+   "east_m": -31,
+   "north_m": 293,
+   "spread_m": [
+    12,
+    18
+   ],
+   "share": 0.09,
+   "share_range": [
+    0,
+    0.38
+   ],
+   "tide": "mid and high (-0.5 to +0.5 m)",
+   "face_m": [
+    1.2,
+    2.0
+   ],
+   "days": 6,
+   "people": 23,
+   "error_m": [
+    16,
+    18
+   ],
+   "day_to_day_m": [
+    6,
+    24
+   ],
+   "from_waterline_m": 103,
+   "weak": true,
+   "blind": "Harbour corner beyond about 357 m north and the point: outside the picture. South of about 150 m south of the marker a sitting surfer is under 3 pixels. People behind a wave or in the sun's glare. Pictures are from about 10:20 to 12:30 only. This group sits at the edge of the picture: its true share can be larger."
+  },
+  {
+   "beach": "arrifana",
+   "group": "low tide, all",
+   "east_m": -58,
+   "north_m": 104,
+   "spread_m": [
+    19,
+    59
+   ],
+   "share": 1.0,
+   "share_range": null,
+   "tide": "low (-1.4 to -1.6 m)",
+   "face_m": [
+    1.5,
+    1.9
+   ],
+   "days": 3,
+   "people": 14,
+   "error_m": [
+    16,
+    18
+   ],
+   "day_to_day_m": [
+    37,
+    5
+   ],
+   "from_waterline_m": 148,
+   "weak": true,
+   "blind": "Harbour corner beyond about 357 m north and the point: outside the picture. South of about 150 m south of the marker a sitting surfer is under 3 pixels. People behind a wave or in the sun's glare. Pictures are from about 10:20 to 12:30 only. Only 2, 5 and 7 people: use as a hint."
+  },
+  {
+   "beach": "amado",
+   "group": "middle",
+   "east_m": 77,
+   "north_m": -48,
+   "spread_m": [
+    17,
+    32
+   ],
+   "share": null,
+   "share_note": "Only two pictures show all three places at once: 21 people in the middle, 18 below the car park, 1 in the south. Not enough for a share.",
+   "tide": "low to high (-1.3 to +0.9 m); about 60 m further out at low tide",
+   "face_m": [
+    1.0,
+    1.8
+   ],
+   "days": 5,
+   "days_in_view": 6,
+   "people": 65,
+   "error_m": [
+    12,
+    15
+   ],
+   "day_to_day_m": [
+    35,
+    14
+   ],
+   "from_waterline_m": 114,
+   "weak": false,
+   "blind": "The camera turns and zooms: most pictures show 17 degrees. Nothing north of about 85 m north of the marker is in any picture I could place, so the north end is unknown. Pictures are from about 10:30 to 15:00 only."
+  },
+  {
+   "beach": "amado",
+   "group": "below the car park, north of the middle",
+   "east_m": 138,
+   "north_m": 42,
+   "spread_m": [
+    13,
+    15
+   ],
+   "share": null,
+   "share_note": "Only two pictures show all three places at once: 21 people in the middle, 18 below the car park, 1 in the south. Not enough for a share.",
+   "tide": "mid and high (-0.1 to +0.9 m)",
+   "face_m": [
+    1.0,
+    1.5
+   ],
+   "days": 5,
+   "days_in_view": 3,
+   "people": 41,
+   "error_m": [
+    12,
+    14
+   ],
+   "day_to_day_m": [
+    36,
+    10
+   ],
+   "from_waterline_m": 102,
+   "weak": false,
+   "blind": "The camera turns and zooms: most pictures show 17 degrees. Nothing north of about 85 m north of the marker is in any picture I could place, so the north end is unknown. Pictures are from about 10:30 to 15:00 only. 3 days show the place fully, 2 only its edge. It may go on further north."
+  },
+  {
+   "beach": "amado",
+   "group": "south, beside the rocks",
+   "east_m": -45,
+   "north_m": -278,
+   "spread_m": [
+    37,
+    40
+   ],
+   "share": null,
+   "share_note": "Only two pictures show all three places at once: 21 people in the middle, 18 below the car park, 1 in the south. Not enough for a share.",
+   "tide": "low to mid (-1.3 to +0.1 m)",
+   "face_m": [
+    1.0,
+    1.9
+   ],
+   "days": 5,
+   "days_in_view": 8,
+   "people": 30,
+   "error_m": [
+    15,
+    17
+   ],
+   "day_to_day_m": [
+    34,
+    48
+   ],
+   "from_waterline_m": 106,
+   "weak": true,
+   "blind": "The camera turns and zooms: most pictures show 17 degrees. Nothing north of about 85 m north of the marker is in any picture I could place, so the north end is unknown. Pictures are from about 10:30 to 15:00 only. 25 of the 30 people are from two days (2 Nov, 8 Dec)."
+  }
+ ],
+ "take_off_check": {
+  "arrifana": {
+   "line_ends_east_north_m": {
+    "mid_high_tide": [
+     [
+      -33,
+      12
+     ],
+     [
+      215,
+      240
+     ]
+    ],
+    "low_tide": [
+     [
+      -103,
+      -75
+     ],
+     [
+      173,
+      189
+     ]
+    ]
+   },
+   "crowd_minus_line_m": [
+    22,
+    -63
+   ],
+   "sd_between_days_m": [
+    29,
+    29
+   ],
+   "days": 11,
+   "verdict": "distance from the beach agrees (116 m seen, 119 m in our line). The line ends about 60 m north of the middle of the crowd, inside the band"
+  },
+  "amado": {
+   "line_ends_east_north_m": [
+    [
+     -42,
+     58
+    ],
+    [
+     126,
+     126
+    ]
+   ],
+   "seen_from_waterline_m": 116,
+   "line_from_waterline_m": 185,
+   "days": 9,
+   "verdict": "the end point itself was never in a picture. On the parts we see, people wait 0.54 to 0.66 of the distance our rule gives, on all 9 days"
+  }
+ },
+ "second_marking": {
+  "a_1201": {
+   "first": 22,
+   "second": 24,
+   "same": 22,
+   "median_m": 0.8,
+   "p90_m": 1.6,
+   "shift_of_middle_m": 0.5
+  },
+  "a_1018": {
+   "first": 22,
+   "second": 23,
+   "same": 20,
+   "median_m": 1.2,
+   "p90_m": 3.3,
+   "shift_of_middle_m": 14.9
+  },
+  "m_0906": {
+   "first": 27,
+   "second": 27,
+   "same": 27,
+   "median_m": 1.2,
+   "p90_m": 3.3,
+   "shift_of_middle_m": 0.9
+  },
+  "m_1208": {
+   "first": 16,
+   "second": 18,
+   "same": 16,
+   "median_m": 2.7,
+   "p90_m": 5.2,
+   "shift_of_middle_m": 10.5
+  }
+ },
+ "takeoffs_per_wave": null
+}

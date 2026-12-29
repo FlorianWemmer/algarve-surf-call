@@ -1,14 +1,14 @@
 {
- "about": "What a webcam reading has to be multiplied by, measured with horizon and camera height (research/perspective.md). size: beach -> reader -> factor on the size read, its uncertainty (log), frames measured. set: what a still misses of the main sets, common to all cameras. sees: lineup = share of the line-up in the picture, countable = share of the surfers in the picture that can be told from foam, people = share of all surfers a count holds (they gather where the camera points, so between lineup x countable and countable); crowd counts are divided by people.",
+ "about": "What a webcam reading has to be multiplied by, measured with horizon and camera height (research/perspective.md). size: beach -> reader -> factor on the size read, its uncertainty (log), frames measured. set: what a still misses of the main sets, common to all cameras. sees: lineup = share of the line-up in the picture, countable = share of the surfers in the picture that can be told from foam, people = share of all surfers a count holds (they gather where the camera points, so between lineup x countable and countable); crowd counts are divided by people. Amado lowered by 11% on 29 Dec 2026: camera about 20 m above the sea, not 22.5.",
  "size": {
   "amado": {
    "A": {
-    "factor": 0.79,
+    "factor": 0.7,
     "sd": 0.15,
     "frames": 5
    },
    "B": {
-    "factor": 0.98,
+    "factor": 0.87,
     "sd": 0.15,
     "frames": 6
    }

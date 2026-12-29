@@ -77,3 +77,15 @@ The season archive adds 95 picture days (now 26 to 76 per beach, before 14 to 48
 ## Sources
 
 [OpenStreetMap](https://www.openstreetmap.org) (ODbL), [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/), Windy players (ids in `cams.json`), `engine/sets.py`. Related: [Almar et al. 2012](https://hal-univ-tlse3.archives-ouvertes.fr/hal-00724936), abstract only.
+
+## Second look, 29 December
+Placing surfers in the pictures (`lineup.md`) showed the sea stacks at Amado in the wrong place. The size read from a picture depends on the camera's height, not on its zoom.
+
+| Amado camera above the sea | |
+|---|---|
+| This study | 22.5 m |
+| New fit with a mapped house, headland and rocks | 17.5 m |
+| Ground there, laser survey | 20.5 m |
+| **Taken** | **20 ±2 m** |
+
+Sizes read at Amado count 11% less in `engine/cam_scale.json`. Tuned again, the beach would go from 0.93 to 0.90; that waits for the next change of the model. Arrifana stays: 46 to 50 m both fit, 4 to 7% in size. The zoom at Amado was probably noted too wide, so a count there may miss more people than we think.

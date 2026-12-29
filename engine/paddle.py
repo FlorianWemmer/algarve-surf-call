@@ -78,14 +78,17 @@ def at(spot, s, sea, out=0.0):
 
 def edge(spot, s, sea, face):
     """Metres from the waterline to where the sets start to break: the further of two estimates, the white water on satellite
-    pictures (per metre of face) and the survey of the sea floor."""
+    pictures (per metre of face) and the survey of the sea floor. Checked against 21 days of surfers on webcam stills (research/lineup.md)."""
     seen = spot["break_m"] * face
     rows = spot["shore"]
     row = min(rows, key=lambda r: abs(r[0] - s))
     pts = [(d, m) for d, m in zip(DEPTHS, row[7]) if m is not None]
     water = lerp(sea, [(-1.4, row[4]), (-.4, row[5]), (.6, row[6])])
     floor = lerp(BREAKS * face - sea, pts) - water if len(pts) > 1 else 0
-    return max(35, min(450, max(seen, min(floor, seen + 80))))
+    out = max(seen, min(floor, seen + 80))
+    if spot.get("sits"):                                          # where people were seen waiting, the survey is only needed for bigger waves
+        out = lerp(face, [(spot["sits"]["to_face"], seen), (spot["sits"]["to_face"] + .6, out)])
+    return max(35, min(450, out))
 
 
 def tide_word(sea):
