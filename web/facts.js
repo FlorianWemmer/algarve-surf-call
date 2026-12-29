@@ -5,7 +5,7 @@
 // F.verdict(day, spot, person, win, score)    {word, why, limits, confidence: {word, note}}
 // F.before(day, h, spot, person, win)         [{icon, title, text, tone, href?}], the most dangerous first
 // F.level(id) F.stance(id) F.board(id) F.paddleFitness(id) F.ask(id)      words for the setup
-// F.size(m) F.compass(degrees) F.windWord(kmh)
+// F.size(m) F.compass(degrees) F.windWord(kmh) F.range(day, h, spot, person, score)      the last one: smallest and biggest sets in m that are worth it
 // person: {level, stance, board, paddle} or null, as in engine/recommend.js
 //
 // tone    good: suits this person   ok: fine   care: think twice   danger: a real hazard for this person   null: plain information, no judgement
@@ -80,6 +80,8 @@ function surfFacts(D) {
     const c = curve(q), fit = lerp(face, c), best = c.filter(p => p[1] === 1), max = (P.spots[id].max_face || {})[q.level];
     return {fit, side: fit >= .8 ? "right" : face < best[0][0] ? "small" : "big", over: max && face / max >= 1.1};
   }
+  // "1.1 to 2.4 m": where the sets lie on 8 days in 10. day.range comes with the second size model
+  const likely = (day, id, N) => [0, 1].map(k => m1(mean(N.map(n => day.range && day.range[id][n] ? day.range[id][n][k] : day.h[id][n][0] * D.at_beach[k])))).join(" to ") + " m";
   // share of the power this person has the arms for, 1 = no problem
   function armsFor(q, id, face, period) {
     const L = P.levels[q.level];
@@ -102,10 +104,10 @@ function surfFacts(D) {
     OFFSHORE = [[0, .97], [5, 1], [22, 1], [32, .82], [42, .55], [55, .25]];                      // model.wind_score()
   const force = r => .7 * r[1] + .3 * Math.max(r[1], .75 * r[2]);
   // How clean the wind leaves the waves, 0-1. personal.clean is wind x tide: with the tide taken out it is exactly the wind score of the model.
-  // Without "tide" in D.spots only an estimate from speed and side, too low where cliffs shelter the beach
+  // Without "tide" in D.spots, and when the sea is closed (clean = 0), an estimate from speed and side, too low where cliffs shelter the beach
   function surface(day, id, n) {
     const r = day.h[id][n], both = day.personal.clean[place[id]][n] / 1000, t = spots[id].tide && tideAt(day, n);
-    return t ? Math.min(1, both / tideFit(id, t.part)) : Math.max(lerp(force(r), {n: ONSHORE, c: ACROSS, x: OFFSHORE}[r[4]]), both);
+    return t && both ? Math.min(1, both / tideFit(id, t.part)) : Math.max(lerp(force(r), {n: ONSHORE, c: ACROSS, x: OFFSHORE}[r[4]]), both);
   }
   const texture = s => s > .85 ? "smooth" : s > .7 ? "mostly smooth" : s > .45 ? "bumpy" : s > .2 ? "messy" : "ruined";
 
@@ -138,7 +140,7 @@ function surfFacts(D) {
   const FORCE = ["weak", "medium", "strong", "dangerous"];
   function flow(day, id, n) {                                   // {force 0-3, side: left / right / null, out: where it leaves the beach or null}
     const c = day.current && day.current[id][n];
-    return c ? {force: c[2], side: Math.abs(c[0]) < .2 ? null : c[0] > 0 ? "right" : "left", out: c[1] < .1 ? null : OUT[c[3]] || null, along: Math.abs(c[0]), pull: c[1]} : null;
+    return c ? {force: c[2], side: Math.abs(c[0]) < .2 ? null : c[0] > 0 ? "right" : "left", out: c[1] < .1 ? null : OUT[c[3]] || null, along: Math.abs(c[0])} : null;
   }
 
   // ---------- left and right ----------
@@ -185,7 +187,7 @@ function surfFacts(D) {
       if (out && out.tone === "danger") return make(`${body}. Size is not the problem here`, null);
       if (beginner) return s.side === "small" ? make(`${body}. Tiny, fine for a first try`, "ok") : s.side === "right" ? make(`${body}. A good size to learn`, "good")
         : make(`${body}. Only with an instructor`, "care");
-      const most = rh && rh[6] > face + .1 ? `Biggest in an hour about ${m1(rh[6])} m` : `Likely ${m1(face * D.at_beach[0])} to ${m1(face * D.at_beach[1])} m`;
+      const most = rh && rh[6] > face + .1 ? `Biggest in an hour about ${m1(rh[6])} m` : `Likely ${likely(day, id, [n])}`;
       if (s.side === "small") return make(`${body}. ${s.fit >= .35 ? "On the small side" : "Too small"} for you`, s.fit >= .35 ? "ok" : null);
       return make(`${body}. ${most}`, s.side === "right" && !s.over ? "good" : "care");
     },
@@ -251,7 +253,7 @@ function surfFacts(D) {
       const value = cap(FORCE[c.force]) + (c.side && c.force && c.force < 3 ? `, to the ${c.side}` : ""), end = c.out && c.out.includes("end");
       const tone = beginner ? ["ok", "care", "danger", "danger"][c.force] : ["good", "ok", "care", "danger"][c.force];
       const note = !c.force ? "Little pull now, but any beach can pull you out" : beginner ? `${c.out ? `Runs out ${c.out}` : "Can pull you out"}: stay ${out && out.tone === "danger" ? "on the sand" : "where you can stand"}`
-        : c.force === 3 ? `Stronger than most arms. ${end ? `Runs out ${c.out}, seen from the sand` : `Runs out to sea ${c.out || "in no fixed place"}`}` : `Runs out to sea ${c.out || "in no fixed place"}${end || c.side ? ", seen from the sand" : ""}`;
+        : c.force === 3 ? `Beats most arms. ${end ? `Runs out ${c.out}, seen from the sand` : `Runs out to sea ${c.out || "in no fixed place"}`}` : `Runs out to sea ${c.out || "in no fixed place"}${end || c.side ? ", seen from the sand" : ""}`;
       return fact("current", "current", "Current", value, note, tone);
     },
     crowd(q, day, id, n) {
@@ -283,7 +285,7 @@ function surfFacts(D) {
       const rate = skill => w >= 100 ? 1 / ((103 + 30 * (w % 100)) / 3600 + 10 / (Math.floor(w / 100) * skill)) : 0;            // as in recommend.js
       const mine = rate(L.skill * P.paddle[q.paddle].skill / P.paddle[L.paddle].skill * P.boards[q.board].catch / P.boards[L.board].catch), usual = rate(P.levels[main].skill || 1);
       const each = Math.max(1, Math.round(mine)), k = usual ? mine / usual : 1, lo = x && Math.max(1, Math.round(x[4] * k)), hi = x && Math.max(each + 1, Math.round(x[5] * k));
-      return fact("waves", "waves-each", "Waves for you", mine < .5 ? "Hardly any" : `About ${each} an hour`, x && mine >= .5 ? `Likely ${Math.min(lo, each)} to ${hi}, fewer when more people come` : "Few waves worth taking", mine >= 6 ? "good" : mine >= 3 ? "ok" : "care");
+      return fact("waves", "waves-each", "Waves for you", mine < .5 ? "Hardly any" : `About ${each} an hour`, mine < .5 ? "Few waves worth taking" : x ? `Likely ${Math.min(lo, each)} to ${hi}, fewer when more people come` : "Fewer when more people come", mine >= 6 ? "good" : mine >= 3 ? "ok" : "care");
     },
   };
   const gap = r => r[0] == null && r[1] == null ? "No forecast for this hour" : r[0] == null ? "No wave forecast for this hour" : "No wind forecast for this hour";
@@ -331,7 +333,7 @@ function surfFacts(D) {
 
   // ---------- go or not ----------
   const official = (day, id, from, to, kind) => (day.warnings || []).filter(w => (!kind || w.kind === kind) && (w.area === "FAR" || spots[id].region === "west") && w.from < `${day.d}T${clock(to)}` && w.to > `${day.d}T${clock(from)}`);
-  const GO = 7;                                                 // score from which our own calls were a Go when we had worked out the odds (15 days: 9 in 10 the same)
+  const GO = 6.8;                                               // without worked out odds: the score that gives the same word as the odds for 122 of 135 picks
 
   // the hour after the window: what makes it worse. The rules of build.words()
   function after(q, day, id, N) {
@@ -350,17 +352,17 @@ function surfFacts(D) {
     if (!N.length) return {word: "Not today", why: "There is no forecast for these hours.", limits: null, confidence: {word: "Low", note: "Wave or wind data are missing."}};
     const n = middle(N), R = N.map(k => day.h[spot][k]), face = mean(R.map(r => r[0])), period = mean(R.map(r => r[5])), s = sizeFor(q, spot, face), fits = range(q, spot, period, face, score);
     const from = H[N[0]], to = H[N[N.length - 1]] + 1, sets = `sets of ${m1(face)} m`, holds = fits && `${m1(fits[0])} and ${m1(fits[1])} m`;
-    const F = {wind: FACTS.wind(q, day, spot, n), crowd: FACTS.crowd(q, day, spot, n), direction: FACTS.direction(q, day, spot, n), power: FACTS.power(q, day, spot, n)};
+    const F = {wind: FACTS.wind(q, day, spot, n), crowd: FACTS.crowd(q, day, spot, n), direction: FACTS.direction(q, day, spot, n)};
     const force = Math.max(...N.map(k => (flow(day, spot, k) || {force: -1}).force)), closing = mean(R.map(r => r[9])), clean = mean(N.map(k => surface(day, spot, k)));
     const red = official(day, spot, 60 * from, 60 * to, "waves").some(w => w.level === "orange" || w.level === "red");
     const no = stop(q, day, spot, n);
 
     if (no || score == null || score < L.least) {
+      const off = !fits ? s.side : face < fits[0] ? "small" : face > fits[1] ? "big" : "right", arms = armsFor(q, spot, face, period);
       const why = no ? `${no.title}. ${no.text}`
-        : s.side === "small" ? `Too small for you: ${sets}.` : force === 3 ? "The current is dangerous here at these hours." : clean <= .45 ? `Too much wind: ${Math.round(mean(R.map(r => r[1])))} km/h ${{n: "off the sea", c: "along the beach", x: "off the land"}[day.h[spot][n][4]]}.`
-        : s.side === "big" || s.over ? `Too big for you here: ${sets}.` : closing >= .5 ? "Too big for the sandbanks: most waves close out." : armsFor(q, spot, face, period) < .5 ? `Too powerful for you: ${sets}.` : "Size, wind and tide do not fit together at any hour.";
-      const size_ = !no || /^Too (big|flat)/.test(no.title);
-      return {word: "Not today", why, limits: size_ && fits && (s.side !== "right" || s.over) ? `It would take sets between ${holds}.` : null, confidence: sure};
+        : off === "small" ? `Too small for you: ${sets}.` : force === 3 ? "The current is dangerous here at these hours." : clean <= .45 ? `Too much wind: ${Math.round(mean(R.map(r => r[1])))} km/h ${{n: "off the sea", c: "along the beach", x: "off the land"}[day.h[spot][n][4]]}.`
+        : off === "big" ? `Too big for you here: ${sets}.` : closing >= .5 ? "Too big for the sandbanks: most waves close out." : arms < .9 && force >= 2 ? `Too much for you: ${sets} and a strong current.` : arms < .7 ? `Too powerful for you: ${sets}.` : "Size, wind and tide do not fit together at any hour.";
+      return {word: "Not today", why, limits: (!no || /^Too (big|flat)/.test(no.title)) && fits && off !== "right" ? `It would take sets of ${off === "small" ? `at least ${m1(Math.max(fits[0], Number(m1(face)) + .1))} m` : `${m1(Math.min(fits[1], Number(m1(face)) - .1))} m at most`}.` : null, confidence: sure};
     }
 
     const picks = day.picks[q.level], b = day.best[q.level][spot], same = b && b[0] === from && b[1] === to && Math.abs(b[2] - score) <= .6, odds = same && picks.odds && picks.odds[spot], plan = picks.plan && picks.plan[spot];
@@ -368,9 +370,9 @@ function surfFacts(D) {
     const word = red || force === 3 || beginner && force === 2 ? "Look first" : good && !(plan && same && plan.thunder) ? "Go" : "Maybe";
 
     // Why: the size, the best thing beside it, and what speaks against it
-    const first = `${cap(sets)} are ${beginner ? {small: "tiny, fine for a first try", right: "a good size to learn", big: "big for a beginner"}[s.side] : s.side === "right" ? "your size" : `${s.side} for you`}`;
+    const first = `${cap(sets)} are ${beginner ? {small: "tiny but fine for a first try", right: "a good size to learn", big: "big for a beginner"}[s.side] : s.side === "right" ? "your size" : `${s.side} for you`}`;
     const lee = F.wind.note.includes("sheltered"), front = F.direction && F.direction.tone === "good";
-    const plus = [front && `${F.direction.value.toLowerCase()} are your front side`, F.wind.icon === "wind" ? "there is hardly any wind" : clean > .85 && (lee ? "the beach is sheltered from the wind" : "the wind leaves them smooth"),
+    const plus = [front && `the ${F.direction.icon}s are your front side`, F.wind.icon === "wind" ? "there is hardly any wind" : clean > .85 && (lee ? "the beach is sheltered from the wind" : "the wind leaves them smooth"),
       !force && "there is little current", F.crowd && F.crowd.tone === "good" && "it is quiet"].filter(Boolean);
     const minus = [red && "there is an official warning for waves", force === 3 && "the current is dangerous", force === 2 && "the current is strong", armsFor(q, spot, face, period) < .7 && "they are powerful for you", closing >= .35 && "some of them close out",
       clean <= .7 && "the wind makes them bumpy", F.crowd && F.crowd.icon === "crowd-3" && "it gets busy"].filter(Boolean);
@@ -381,11 +383,11 @@ function surfFacts(D) {
     return {word, why, limits: `Works until ${until}${then ? ` (${then})` : ""}${holds ? `${then ? "" : ","} with sets between ${holds}` : ""}.`, confidence: sure};
   }
 
-  // The day's word, one step lower at a sheltered beach nobody of the group has looked at. Odds only while they are firm.
+  // The day's word, one step lower at a sheltered beach nobody in the group has looked at
   function confidence(q, day, id, N) {
     const step = Math.max(0, {high: 2, medium: 1, low: 0}[day.conf] - (P.spots[id].unseen ? 1 : 0)), word = ["Low", "Medium", "High"][step];
-    const face = N.length ? mean(N.map(n => day.h[id][n][0])) : 0, sets = face >= .25 ? ` Sets could be ${m1(face * D.at_beach[0])} to ${m1(face * D.at_beach[1])} m.` : "";
-    return {word, note: (day.conf === "low" ? "Early outlook: look again the day before." : P.spots[id].unseen ? "Nobody of the group has checked this beach yet." : day.conf === "high" ? "The forecast models agree." : "The forecast models mostly agree.") + sets};
+    const face = N.length ? mean(N.map(n => day.h[id][n][0])) : 0, sets = face >= .25 ? ` Sets could be ${likely(day, id, N)}.` : "";
+    return {word, note: (day.conf === "low" ? "Early outlook: look again the day before." : P.spots[id].unseen ? "Nobody in the group has checked this beach yet." : day.conf === "high" ? "The forecast models agree." : "The forecast models mostly agree.") + sets};
   }
 
   // ---------- before you get in ----------
@@ -399,12 +401,11 @@ function surfFacts(D) {
     for (const [a, b] of PLAIN) text = text.replace(a, b);
     return text.trim().replace(/\s+/g, " ").replace(/(^|\. )([a-z])/g, (all, a, b) => a + b.toUpperCase()).replace(/([^.])$/, "$1.");
   }
-  // One or two sentences on the car park and the road, from the beach guide
+  // The car park and, where it matters, the state of the road, from the beach guide
   function road(id) {
-    const all = ((spots[id].more || {}).access || "").replace(/~/g, "about ").replace(/(\d)-(\d)/g, "$1 to $2").split(/(?<=[a-z)]\.) (?=[A-Za-z])/).filter(x => !/^(Paved|Asphalt, winding)\.$/.test(x));
-    const bad = /4x4|normal (car|rental)|rutted|potholed|muddy|one lane|closure|unpaved/, first = all.find(x => /park/i.test(x)) || all.find(x => /walk/i.test(x)) || all[0] || "", rough = all.find(x => bad.test(x) && x !== first);
-    const text = [first, rough && rough.split(";")[0].replace(/\.?$/, ".")].filter(Boolean).map(cap).join(" ");
-    return {text, tone: bad.test(text) ? "care" : null};
+    const all = ((spots[id].more || {}).access || "").replace(/~/g, "about ").replace(/(\d)-(\d)/g, "$1 to $2").replace(/([a-z)]\.) (?=[A-Za-z])/g, "$1\n").split("\n").map(cap);
+    const bad = [/4x4|normal (car|rental)/, /one lane|closure|dirt track/], find = re => all.find(x => re.test(x)), rough = bad.map(find).find(Boolean), park = find(/\bpark/i) || find(/walk/) || all[0];
+    return {text: all.filter(x => x === park || x === rough).join(" "), tone: rough ? "care" : null};
   }
 
   // win: the session, if known. Then the current and warnings are the worst of it, and the drive is for its first hour
@@ -422,7 +423,7 @@ function surfFacts(D) {
       w.level === "yellow" ? "care" : "danger", "https://www.ipma.pt");
     if (told(/^Thunder/)) add("warning", "Thunderstorms possible", "Out at the first thunder. Back in 30 minutes after the last.", "danger");
     if (c && c.force >= (beginner ? 1 : 2)) add("current", `${cap(FORCE[c.force])} current`, `${c.side ? `Pushes to the ${c.side}${c.out ? ` and runs out ${c.out}` : ""}` : c.out ? `Runs out to sea ${c.out}` : "Runs out to sea in no fixed place"}${c.side || c.out && c.out.includes("end") ? ", seen from the sand" : ""}.${c.force > (flow(day, spot, h) || c).force ? ` Strongest around ${p2(H[hard])}:00.` : ""}${
-      stay ? "" : `${beginner ? " Stay where you can stand." : c.force === 3 ? " Faster than most can paddle." : " Pick a mark on land. Get out if you can't hold it."} If it takes you: paddle across it, never against it.`}`, beginner && c.force === 1 ? "care" : c.force === 3 || beginner ? "danger" : "care");
+      stay ? "" : `${beginner ? " Stay where you can stand." : c.force === 3 ? " Faster than most can paddle." : " Pick a mark on land. Get out if you can't hold it."} If it takes you: ${beginner ? "keep hold of your board and " : ""}paddle across it, never against it.`}`, beginner && c.force === 1 ? "care" : c.force === 3 || beginner ? "danger" : "care");
     if (ok && beginner && r[4] === "x" && r[1] >= 25) add("offshore", "Wind blows out to sea", "It pushes learners away from the beach. Go no deeper than your waist.", "danger");
     if (told(/^New long/)) add("sets", "New long swell arriving", "Its sets are rare and much bigger than the rest. Watch for 15 minutes.", "care");
     if (told(/^Swell builds/)) add("sets", "Swell is building", "Sets get bigger during the session.", "care");
@@ -434,7 +435,7 @@ function surfFacts(D) {
     if (told(/^Rain in/)) add("rain", "Water may be dirty", watch.find(x => /^Rain in/.test(x)), "care");
     if (!beginner && day.session && day.session[spot][h] && day.session[spot][h][6]) add("sunset", "Sun in your eyes", "The sun stands behind the waves: sets are hard to see coming.", "care");
 
-    if (day.warnings === null) add("info", "Official warnings not known", "No word from the weather service for this day here. Check ipma.pt.", "care", "https://www.ipma.pt");
+    if (day.warnings == null) add("info", "Official warnings not known", "We have no word from the weather service for this day. Check ipma.pt.", "care", "https://www.ipma.pt");
     else if (!W.length) add("check", "No official warning", "From the weather service, for these hours.", null, "https://www.ipma.pt");
 
     if (!stay) {
@@ -469,7 +470,7 @@ function surfFacts(D) {
     const holds = way && (Math.abs(way.h - H[h]) <= 1 || water(day.sea[h]) === water(day.sea[H.indexOf(way.h)]));
     if (holds && way.ok && way.levels.includes(level)) return {title: "Way out", text: [way.text, ...(way.warn || [])].join(" ").replace(/\bStrong current/, "Current"), back: way.exit_text};
     if (holds && (way.ok || /^Too big/.test(way.text))) return {title: "No way out now", text: "Too big for you to paddle out here.", tone: "danger"};
-    return {title: "Way out", text: holds && way.text.replace(/^Watch for ten minutes from the cliff first\. ?/, "") || "No clear channel known for this hour. Watch where others get out."};
+    return {title: "Way out", text: holds && way.text.replace(/^Watch for ten minutes from the cliff first\. ?/, "") || "No clear channel known for this hour. Watch where others paddle out."};
   }
   const helps = {};
   for (const d of D.days) for (const lv of Object.keys(ROW)) for (const [id, p] of Object.entries((d.picks[lv] || {}).plan || {})) if (p.help) helps[id] = p.help;
@@ -480,14 +481,16 @@ function surfFacts(D) {
   const hospital = id => five(5 + 1.6 * Math.hypot((spots[id].park[0] - HOSPITAL[0]) * 111.2, (spots[id].park[1] - HOSPITAL[1]) * 88.7));      // session.plan(), from the car park
 
   // ---------- setup ----------
-  const likesSize = lv => { const c = curve(person({level: lv})), top = c.filter(p => p[1] === 1); return [top[0][0], top[top.length - 1][0], c.find((p, i) => i > 3 && p[1] <= .3)[0]]; };
+  // The sizes are the curves the scores use, so they are true for the beaches we name
   function level(id) {
     if (!has(P.levels, id)) return null;
-    const [a, b, max] = likesSize(id), sizes = `Best with sets of ${m1(a)} to ${m1(b)} m, ${{beginner: "knee to waist high", advanced: "around head high", expert: "overhead and more"}[id]}. Nothing above about ${m1(max)} m.`;
+    const c = curve(person({level: id})), top = c.filter(p => p[1] === 1), ok = [];
+    for (let m = .2; m < 7; m += .05) if (8 * lerp(m, c) >= P.levels[id].least) ok.push(m);
+    const detail = `Best in waves of ${m1(top[0][0])} to ${m1(top[top.length - 1][0])} m, ${{beginner: "knee to waist high", advanced: "around head high", expert: "overhead and more"}[id]}. We look between ${m1(ok[0])} and ${m1(ok[ok.length - 1])} m.`;
     return {
-      beginner: {title: "Beginner", line: "I ride the white water, or I am still learning to stand up.", detail: sizes},
-      advanced: {title: "Advanced", line: "I paddle out on my own, catch unbroken waves and ride along them.", detail: sizes},
-      expert: {title: "Expert", line: "I am at ease in big, powerful waves and strong currents.", detail: sizes},
+      beginner: {title: "Beginner", line: "I am learning, in white water and small, gentle waves.", detail},
+      advanced: {title: "Advanced", line: "I paddle out on my own and ride along unbroken waves, also when they are head high.", detail},
+      expert: {title: "Expert", line: "I am at home in powerful waves well over my head, and in strong currents.", detail},
     }[id];
   }
   const pick = (o, id) => has(o, id) ? o[id] : null;
@@ -495,7 +498,7 @@ function surfFacts(D) {
     foam: {title: "Foam board", line: "Soft top, long and thick. Steady, for learning and small waves."},
     longboard: {title: "Longboard", line: "9 foot or more, round nose. Glides early into small, soft waves."},
     fish: {title: "Fish", line: "Short, wide, split tail. Lively in small to head-high waves."},
-    hybrid: {title: "Hybrid", line: "6 to 8 foot with extra volume. Works in most waves. Not sure? Take this."},
+    hybrid: {title: "Hybrid", line: "6 to 8 foot with extra volume. Works in most waves."},
     shortboard: {title: "Shortboard", line: "Short, thin, pointed. Needs steeper waves with push."},
   }, id);
   const stance = id => id == null ? {title: "Not sure", line: "Think of sliding on ice: the foot you put first is your front foot."} : pick({
@@ -509,7 +512,7 @@ function surfFacts(D) {
   }, id);
   const ask = id => pick({
     level: "Decides which beaches and wave sizes we suggest. Between two? Take the lower one.",
-    stance: "Waves you ride facing are easier. We tell you where they break your way.",
+    stance: "Waves are easier when you face them. We show where they break your way.",
     board: "Big boards work in small, soft waves, short ones need more push.",
     paddle: "Tired arms and strong currents don't mix. We leave out what costs too much.",
   }, id);

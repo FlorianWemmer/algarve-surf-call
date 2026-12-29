@@ -15,7 +15,7 @@ const lisbon = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Lisbon', date
 const localNow = () => lisbon.format(new Date()).replace(' ', 'T');
 const opened = Date.now();
 
-const S = {view: '', overview: true, who: 'all', level: 'advanced', day: 0, hour: 3, spot: D.spots[0].id, cam: null, map: false, rest: false, all: false, edit: 0, mode: null};
+const S = {view: '', overview: true, who: 'all', level: 'advanced', day: 0, hour: 3, spot: D.spots[0].id, cam: null, map: false, rest: false, all: false, open: new Set(), edit: 0, mode: null};
 const day = () => D.days[S.day];
 const at = (id, h = S.hour) => day().h[id][h];
 const covered = row => row[0] != null && row[1] != null;
@@ -238,7 +238,7 @@ function drawWho() {
     ${many ? `<div class="tabs" role="group" aria-label="Surfers">${crew.map((_, i) => `<button data-tab="${i}" aria-pressed="${i === S.edit}">${esc(called(i))}</button>`).join('')}<button class="plain" data-more>${icon('plus', 18)}Add</button></div>
     <div class="namebar"><label>Name <span class="name"><input id="nm" maxlength="16" autocomplete="off" placeholder="${me ? 'You' : 'Friend ' + (S.edit + 1)}" value="${esc(crew[S.edit].name)}"></span></label><button class="btn quiet" data-drop>${icon('trash')}Remove</button></div>` : ''}
     <form>
-    ${choices('level', me ? 'Your level' : 'Level', 'Between two? Take the lower one.', 'level', F.level)}
+    ${choices('level', many ? 'Level' : 'Your level', 'Between two? Take the lower one.', 'level', F.level)}
     <div class="cols">${choices('stance', 'Stance', 'optional', 'two', F.stance)}${choices('paddle', 'Paddle fitness', 'optional', 'three', F.paddleFitness)}</div>
     ${choices('board', 'Board', 'optional', 'five', F.board)}
     </form>${many ? '' : `<button class="btn inflow" data-more>${icon('plus')}Add a friend</button>`}
@@ -296,6 +296,7 @@ function drawHome() {
   if (group()) $('answer').innerHTML = groupAnswer(d, t) + notices(d) + early;
   else if (list[0]) {
     const r = list[0], s = spots[r.spot], p = viewers()[0], v = F.verdict(d, r.spot, p, r, r.score), f = F.at(dayAt(r.spot, middle(r.from, r.to)), middle(r.from, r.to), r.spot, p);
+    if (f.ok) f.size = {...f.size, value: F.row(d, r.spot, p, r).size.text};       // the average of the session, as in the list
     const higher = list.slice(1).find(x => x.score > r.score && spots[x.spot].drive > s.drive);
     $('answer').innerHTML = `<div class="pick">${bigScore(r.score)}<h1>${esc(s.name)}</h1>
       ${whenLine(d, r.spot, r.from, r.until)}</div>
@@ -318,7 +319,7 @@ function nothing(d) {
     ${next < 0 ? '<p class="soft">No better day in sight yet.</p>' : `<div class="acts"><button class="btn main" data-day="${next}">Next good day: ${relDay(D.days[next].d)}${icon('chevron-right')}</button></div>`}`;
 }
 function groupAnswer(d, t) {
-  const solo = viewers().map(p => R.best(p, d));
+  const solo = viewers().map(p => { const r = R.rank([p], d, clockNow(S.day))[0]; return r.ok && !over(d, r.until) ? {...r, reason: r.reasons[0]} : null; });
   const line = (i, m, from, until) => {
     const who = S.who === 'all' ? called(i) : called(S.who), mine = solo[i], better = t && m?.spot && mine?.spot && mine.spot !== m.spot && mine.score - m.score >= .8;
     if (!m?.spot) return `<li><button data-solo="${i}">${score(null)}<b>${esc(who)}</b><small>${esc(m?.reason || d.picks[crew[i].level].why || 'Nothing worth it that day.')}</small></button></li>`;
@@ -406,12 +407,14 @@ function drawBeach() {
   drawMedia(); drawHour(); drawMore();
 }
 function drawHour() {
-  const s = spots[S.spot], h = S.hour, d = dayAt(s.id, h), person = speakTo(s.id), f = F.at(d, h, s.id, person), hour = p2(D.hours[h]) + ':00';
+  const s = spots[S.spot], h = S.hour, d = dayAt(s.id, h), person = speakTo(s.id), f = F.at(d, h, s.id, person), r = ranking().find(x => x.spot === s.id), win = r?.ok && D.hours[h] >= r.from && D.hours[h] < r.to ? r : undefined, hour = p2(D.hours[h]) + ':00';
   drawHours();
   $('factsTitle').textContent = 'At ' + hour;
   const item = x => x ? `<div class="fact ${x.tone || ''}">${icon(x.icon, 24)}<div class="k"><span>${esc(x.label)}</span><b>${esc(x.value)}</b></div>${x.note ? `<p>${esc(x.note)}</p>` : ''}</div>` : '';
-  $('facts').innerHTML = f.ok ? [f.size, f.sets, f.direction, f.shape, f.wind, f.tide, f.current, f.paddle, f.crowd].map(item).join('') : `<p class="skel">${esc(f.why)}</p>`;
-  $('checks').innerHTML = F.before(d, h, s.id, person).filter(x => !/^(Way |Where to stand|Leave )/.test(x.title)).map(x => `<li class="${x.tone || ''}">${icon(x.icon, 24)}<div><b>${x.href ? `<a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</b>${x.text ? `<p>${esc(x.text)}</p>` : ''}</div></li>`).join('');
+  $('facts').innerHTML = f.ok ? (f.stop ? `<div class="stop">${icon('warning', 24)}<div><b>${esc(f.stop.title)}</b><p>${esc(f.stop.text)}</p></div></div>` : '') +
+    [f.size, f.wind, f.current, f.shape, f.direction, f.sets, f.tide, f.paddle, f.crowd].map(item).join('') +
+    ([f.power, f.waves].some(Boolean) ? `<details class="fold" id="f-extra"${S.open.has('extra') ? ' open' : ''}><summary><span>Power, and waves for you</span><span class="chev">${icon('chevron-down', 20)}</span></summary>${[f.power, f.waves].map(item).join('')}</details>` : '') : `<p class="skel">${esc(f.why)}</p>`;
+  $('checks').innerHTML = F.before(d, h, s.id, person, win).filter(x => !/^(Way |Where to stand|Leave )/.test(x.title)).map(x => `<li class="${x.tone || ''}">${icon(x.icon, 24)}<div><b>${x.href ? `<a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</b>${x.text ? `<p>${esc(x.text)}</p>` : ''}</div></li>`).join('');
   drawMap(); drawTable(); drawScene();
 }
 function drawHours() {
@@ -477,7 +480,7 @@ function drawTable() {
     ...LEVELS.filter(l => s.levels.includes(l)).map(l => ['Score, ' + l, i => h[i][6 + LEVELS.indexOf(l)]?.toFixed(1)])];
   box.innerHTML = `<table><thead><tr><th>Hour</th>${idx.map(i => `<th class="${i === S.hour ? 'sel' : ''}">${p2(D.hours[i])}</th>`).join('')}</tr></thead><tbody>${rows.map(([t, get]) => `<tr><th scope="row">${t}</th>${idx.map(i => `<td class="${i === S.hour ? 'sel' : ''}">${get(i) ?? '–'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
-const fold = (id, ic, title, hint, body) => `<details class="fold" id="f-${id}"><summary>${icon(ic, 24)}<span>${title} <small>${hint}</small></span><span class="chev">${icon('chevron-down', 20)}</span></summary><div>${body}</div></details>`;
+const fold = (id, ic, title, hint, body) => `<details class="fold" id="f-${id}"${S.open.has(id) ? ' open' : ''}><summary>${icon(ic, 24)}<span>${title} <small>${hint}</small></span><span class="chev">${icon('chevron-down', 20)}</span></summary><div>${body}</div></details>`;
 function drawMore() {
   const s = spots[S.spot], d = day(), m = s.more || {}, noon = middle(12, 12), sw = d.swell[noon], change = d.sizeChange?.[s.id] ?? 0;
   const seen = [...D.diary].filter(o => o.spot === s.id).reverse();
@@ -492,6 +495,7 @@ function drawMore() {
     fold('seen', 'camera', 'What people saw here', seen.length ? seen.length + (seen.length === 1 ? ' look' : ' looks') : 'nothing yet', seen.length ? `<ul class="plain">${seen.slice(0, 8).map(sighting).join('')}</ul><p><a href="#/log">All beaches, and how good the forecast was</a></p>` : '<p>Nobody has logged this beach yet, so its sizes are the least certain ones.</p>');
   drawTable();
 }
+$('beach').addEventListener('toggle', e => { const id = e.target.id?.slice(2); if (e.target.classList.contains('fold')) S.open[e.target.open ? 'add' : 'delete'](id); }, true);
 $('beach').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;

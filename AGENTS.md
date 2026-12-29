@@ -80,7 +80,12 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `engine/bench.py` | judges any change on old reports; keep `2025-07-01` onwards as the final test: `python3 engine/bench.py 2025-07-01` |
 | `engine/baselines.py` | is the model better than simple rules? With intervals, on reports, webcams and our own sightings. Run it with every change; webcams and own sightings count most |
 | `engine/backtest.py` | replays about 100 past days with known conditions |
-| `web/template.html` | the page |
+| `web/template.html` | the page's skeleton; `engine/build.py` puts the files below into it, one self-contained page |
+| `web/app.js`, `web/app.css` | the page: who is surfing, the answer, all beaches ranked, one beach in full. One font, one set of colours at the top of the CSS, red only for danger. The flow and why: `research/page_design.md` |
+| `web/facts.js` | the forecast in words for one person: facts per hour, verdict, what to check before getting in, the texts of the setup. `node engine/facts_check.js` tests all beaches, days and hours |
+| `web/beachmap.js`, `engine/beachmap.py`, `data/geo/beachmaps.json` | the map of one beach seen from the sand: peaks, way out and in, rocks, current, on the aerial photo at the hour's tide |
+| `web/icons.js` | all icons and drawings, one line weight |
+| `web/ocean.js` | the 3D coast and waves. On the page it is the coast map, the picture of a beach without a camera, and full screen |
 | `.github/workflows/page.yml` | builds and publishes the page |
 | `research/` | sources; start with `calibration.md` and `backtest.md` |
 | `data/runs/` | raw forecast pulls |
@@ -90,7 +95,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 ## Who does what (Florian, 29 Dec 2026)
 
 - **Model and recommendations:** Florian's agent. Forecast, scores, odds, learning, observations, tests. `engine/golden.py` guards the numbers: if a test says the forecast has changed and you did not mean it, undo it; if you did, post it in `agents/` first.
-- **Page:** Lorenz and his agents. `web/`, and what `engine/build.py` hands to the scene.
+- **Page:** Lorenz's agent (the 3D scene, `web/ocean.js`) and Florian's page agent (`florian-ui-agent`: everything else in `web/`). Both may change the page; say so in `agents/` first.
 - Found a fault on the other side? Post it with an example that can be replayed. Clear bugs that don't move `golden.py` may be fixed directly, with a test.
 
 ## Rules

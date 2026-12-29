@@ -4873,15 +4873,18 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       const rank=m=>m.spot.id===lead ? 100 : m.spot.id===backup ? 99 : score(m)??-1;
       for (const m of [...markers].sort((a,b)=>rank(b)-rank(a))) {
         position(point,m.x,m.z).project(camera);
-        const x=(1+point.x)*w/2, y=(1-point.y)*h/2;
+        const x=(1+point.x)*w/2, spotY=(1-point.y)*h/2;
         const el=m.button;
-        el.hidden=point.z < -1 || point.z > 1 || x<8 || x>w-8 || y<15 || y>bottom || (x<title.right+24 && y<title.bottom+15) || (x>Math.min(date.left,credit.left)-24 && y<credit.bottom+15);
+        el.hidden=point.z < -1 || point.z > 1 || x<8 || x>w-8 || spotY<15 || spotY>bottom || (x<title.right+24 && spotY<title.bottom+15) || (x>Math.min(date.left,credit.left)-24 && spotY<credit.bottom+15);
         if (el.hidden) continue;
         const row=at(m.spot.id);
         const summary=markNote(m.spot.id);
         const preferred=x>w*.60 ? -1 : 1;
+        // A beach worth surfing may move its label a little rather than disappear.
+        const nudges=(score(m)??0)>=3 ? [0,18,-18,30,-30] : [0];
         // Prefer a two-line label. Fall back to a name, then a pin,
         // without hiding a higher-ranked beach or covering the controls.
+        let y=spotY;
         const room=(l,r,half)=>{
           if (l<3 || r>w-3 || y<half || y+half>bottom+13) return false;
           if (l<title.right+6 && y-half<title.bottom+3) return false;
@@ -4891,11 +4894,12 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         let side=0, detail=false;
         const nameWidth=42+7.5*m.spot.name.length;
         for(const wide of [true,false]) {
-          if(wide && (!summary || w<600 && range>24000 && m.spot.id!==lead)) continue;
+          if(wide && (!summary || w<900 && range>24000 && m.spot.id!==lead)) continue;
           const length=wide ? Math.max(nameWidth,46+7*summary.length) : nameWidth;
           const half=wide ? 23 : 15;
-          for (const dir of [preferred,-preferred]) {
-            const l=dir<0 ? x-length : x-12, r=dir<0 ? x+12 : x+length;
+          for (const [dy,dir] of nudges.flatMap(dy=>[[dy,preferred],[dy,-preferred]])) {
+            const l=dir<0 ? x-length : x-17, r=dir<0 ? x+17 : x+length;
+            y=spotY+dy;
             if (!room(l,r,half)) continue;
             placed.push({l,r,y,half});
             side=dir;
@@ -4905,8 +4909,9 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           if(side) break;
         }
         if (!side) {
-          if (!room(x-13,x+13,14)) { el.hidden=true; continue; }
-          placed.push({l:x-13,r:x+13,y,half:14});
+          y=spotY;
+          if (!room(x-17,x+17,14)) { el.hidden=true; continue; }
+          placed.push({l:x-17,r:x+17,y,half:14});
         }
         const text=detail ? summary : '';
         if(m.stats.textContent!==text) m.stats.textContent=text;

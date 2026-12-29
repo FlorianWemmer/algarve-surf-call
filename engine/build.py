@@ -429,7 +429,7 @@ def main(now=None, keep=False, raw=None, write=True):
 
     rocks = json.loads((ROOT / "data/geo/rocks.json").read_text(encoding="utf-8"))
     exposure = json.loads((ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
-    keep = ("id", "name", "facing", "region", "bottom", "drive", "hazard", "tip", "park", "label", "good", "cams", "more")
+    keep = ("id", "name", "facing", "region", "bottom", "drive", "hazard", "tip", "park", "label", "good", "cams", "more", "tide")
     S, live = [], learn.watched(corr["log"], now.date())
     cams = json.loads((ROOT / "engine/cams.json").read_text(encoding="utf-8")) if (ROOT / "engine/cams.json").exists() else {}
     for s in spots:

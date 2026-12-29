@@ -2,7 +2,7 @@
 
 Where to surf today between Arrifana and Portimão, at what time, and what to expect, for beginners, advanced surfers and experts. It blends public forecasts with what you see at the beach, and gets better with every surf you log.
 
-![The page: a map of the coast with a rating per spot, the day's call, and the tide as the time slider](docs/page.png)
+![The page: the best beach for you today, all beaches ranked with their facts, and the coast with the same numbers](docs/page.png)
 
 **The page:** https://florianwemmer.github.io/algarve-surf-call/ (rebuilds itself every two hours and after every change)
 

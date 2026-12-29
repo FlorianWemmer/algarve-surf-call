@@ -53,6 +53,7 @@ function run(D, name, tidy = true) {
           if (f.direction.value === "Left and right" || !who || !who.stance || /front/.test(f.direction.note) !== ((who.stance === "goofy") === lefts)) fail("front side", where, `${f.direction.value} ${f.direction.note}`);
         }
         if (/off the land/.test(f.wind.note) !== (r[4] === "x") && r[1] >= 6 && !/sheltered/.test(f.wind.note)) fail("wrong wind side", where, f.wind.note);
+        if (r[1] < 6 && r[2] < 14 && /pieces|messy/.test(f.wind.note)) fail("rough without wind", where, f.wind.note);
         if (f.wind.tone === "good" && /bumpy|messy|blown/.test(f.wind.note)) fail("good but rough wind", where, f.wind.note);
         if (beginner) {
           if (f.waves || /Paddl|dive|get through/.test(f.paddle ? f.paddle.label + f.paddle.note : "")) fail("paddle-out or wave count for beginners", where, "");
@@ -61,7 +62,7 @@ function run(D, name, tidy = true) {
         }
         if (f.stop && r[ROW[level]] > 3 && R.score(who, day, id, hour).score > 3) fail("stopped at a good hour", where, `${f.stop.title} ${r[ROW[level]]}`);
         const list = F.before(day, n, id, who), rank = x => x.tone === "danger" ? 0 : x.tone === "care" ? 1 : 2, all = list.flatMap(x => x.text.split(/(?<=\.) /));
-        for (const x of list) { say(x.title, 60, where); say(x.text, 260, `${where} ${x.title}`); cell(x, where); if (x.href && !/^(https:\/\/|tel:)/.test(x.href)) fail("bad link", where, x.href); }
+        for (const x of list) { say(x.title, 60, where); say(x.text, 270, `${where} ${x.title}`); cell(x, where); if (x.href && !/^(https:\/\/|tel:)/.test(x.href)) fail("bad link", where, x.href); }
         if (list.some((x, i) => i && rank(list[i - 1]) > rank(x))) fail("order of the checklist", where, list.map(x => x.tone).join());
         if (new Set(list.map(x => x.title)).size < list.length || new Set(all).size < all.length) fail("said twice", where, all.join(" | "));
         if ((list.map(x => `${x.title} ${x.text}`).join(" ").match(/strong (sideways )?currents?|dangerous currents?/gi) || []).length > 1) fail("severity said twice", where, "");
@@ -71,6 +72,8 @@ function run(D, name, tidy = true) {
       const row = F.row(day, id, who, win), v = F.verdict(day, id, who, win, score);
       for (const key in row || {}) if (row[key]) { say(row[key].text, 22, `${tag} row ${key}`); cell(row[key], tag); }
       say(v.why, 150, `${tag} why`); if (v.limits !== null) say(v.limits, 110, `${tag} limits`); say(v.confidence.note, 90, `${tag} confidence`);
+      const need = v.word === "Not today" && (v.limits || "").match(/([\d.]+) m( at most)?/), sets = v.why.match(/ets of ([\d.]+)/);
+      if (need && sets && (need[2] ? +sets[1] <= +need[1] : +sets[1] >= +need[1])) fail("no, though the size fits", tag, `${v.why} ${v.limits}`);
       const go = v.word !== "Not today", odds = win && (day.picks[level].odds || {})[id];
       if (!["Go", "Maybe", "Look first", "Not today"].includes(v.word)) fail("unknown word", tag, v.word);
       if (go && beginner && D.hours.some((h, n) => h >= win.from && h < win.to && !day.h[id][n][6])) fail("beginner sent to a beach rated 0", tag, v.word);
@@ -86,7 +89,7 @@ run(D, "data");
 // Days that are not in the file: gaps, closed hours, warnings, no detailed week, no data on tides
 const copy = change => { const x = JSON.parse(untouched); x.days = x.days.slice(1, 5); x.days.forEach(change); return x; };
 run(copy(day => { for (const id in day.h) { day.h[id][3][0] = null; day.h[id][5] = day.h[id][5].map((v, i) => i > 0 && i < 4 ? null : v); day.h[id][8][0] = day.h[id][8][1] = null; } }), "gaps", false);
-run(copy(day => { for (const s of D.spots) day.personal.closed[s.id] = "000111222000"; for (const id in day.h) day.h[id].forEach((r, n) => { if (n > 5 && n < 9) r[6] = r[7] = r[8] = 0; else if (n > 2 && n < 6) r[6] = 0; });
+run(copy(day => { for (const s of D.spots) day.personal.closed[s.id] = "000111222000"; for (const v of day.personal.clean) v.fill(0, 6, 9); for (const id in day.h) day.h[id].forEach((r, n) => { if (n > 5 && n < 9) r[6] = r[7] = r[8] = 0; else if (n > 2 && n < 6) r[6] = 0; });
   day.warnings = [{area: "FAR", kind: "waves", level: "orange", from: `${day.d}T10:00`, to: `${day.d}T13:00`}, {area: "BJA", kind: "wind", level: "yellow", from: `${day.d}T06:00`, to: `${day.d}T23:00`}]; }), "warnings", false);
 run(copy(day => { for (const k of ["rhythm", "crowd", "session", "current", "feel", "paddle", "warnings"]) day[k] = null; day.tides = []; day.wear = null; day.water = null; day.air = day.air.map(() => null); }), "far", false);
 if (JSON.stringify(D) !== untouched) fail("the data were changed", "", "");
@@ -118,7 +121,7 @@ for (const day of D.days) for (const s of D.spots) {
 }
 for (const [k, [same, all]] of Object.entries(agree)) if (all && same / all < .9) fail("against the engine", k, `${same} of ${all}`);
 
-for (const id of ["beginner", "advanced", "expert"]) { const x = F.level(id); say(x.title, 30, id); say(x.line, 80, id); say(x.detail, 90, id); }
+for (const id of ["beginner", "advanced", "expert"]) { const x = F.level(id); say(x.title, 30, id); say(x.line, 90, id); say(x.detail, 100, id); }
 for (const [f, ids] of [["board", ["foam", "longboard", "fish", "hybrid", "shortboard"]], ["stance", [null, "regular", "goofy"]], ["paddleFitness", ["building", "normal", "strong"]]]) for (const id of ids) { const x = F[f](id); say(x.title, 30, f + id); say(x.line, 80, f + id); }
 for (const id of ["level", "stance", "board", "paddle"]) say(F.ask(id), 90, id);
 

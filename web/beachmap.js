@@ -22,7 +22,7 @@ function beachMap(host, opts) {
   const cx = canvas.getContext("2d");
   const pen = doc.createElement("canvas").getContext("2d");       // measures text
   let W = 0, H = 0, k = 1, cu = 0, cv = 0, dpr = 1, items = [], source = "", lit = null, dead = false;
-  let photo = null, photoFor = null, ground = null, land = null, water = null;
+  let photo = null, photoFor = null, ground = null, shape = null, land = null;
 
   const id = () => typeof S.spot === "string" ? S.spot : S.spot.id;
   const day = () => typeof S.day === "number" ? S.D.days[S.day] : S.day;
@@ -125,8 +125,30 @@ function beachMap(host, opts) {
     return t;
   })());
 
+  // The points that are drawn, a little coarser than the screen because water is soft anyway: height of the ground, slope, texture.
+  function readFrame(g) {
+    const key = [id(), W, H, k, cu, cv].join();
+    if (shape && shape.key === key) return shape;
+    const q = Math.min(1.15, Math.sqrt(2.3e5 / (W * H))), w = Math.round(W * q), h = Math.round(H * q), N = w * h, m1 = 1 / (k * q), F = M().view * RAD, e = Math.cos(F), n = Math.sin(F);
+    const z = new Float32Array(N), slope = new Float32Array(N), grain = new Float32Array(N), gx = new Float32Array(N), gy = new Float32Array(N), size = g.cell / FINE, {h: H4, N: G} = g, top = G - 1.001;
+    for (let j = 0, i = 0; j < h; j++) for (let l = 0; l < w; l++, i++) {
+      const u = (l + .5 - w / 2) * m1 + cu, v = (h / 2 - j - .5) * m1 + cv;
+      let x = (u * e + v * n + g.half) / size, y = (-u * n + v * e + g.half) / size;
+      x = x < 0 ? 0 : x > top ? top : x; y = y < 0 ? 0 : y > top ? top : y;
+      const a = x | 0, b = y | 0, c = b * G + a, f = x - a, t = y - b;
+      z[i] = (H4[c] * (1 - f) + H4[c + 1] * f) * (1 - t) + (H4[c + G] * (1 - f) + H4[c + G + 1] * f) * t;
+      gx[i] = x; gy[i] = y;
+      grain[i] = GRAIN[((v / 34 * 32 & 255) << 8) + (u / 110 * 32 & 255)] * .55 + GRAIN[((v / 9 * 32 + 90 & 255) << 8) + (u / 22 * 32 + 40 & 255)] * .45;
+    }
+    for (let j = 0, i = 0; j < h; j++) for (let l = 0; l < w; l++, i++) {
+      const dx = z[l < w - 1 ? i + 1 : i] - z[l ? i - 1 : i], dy = z[j < h - 1 ? i + w : i] - z[j ? i - w : i];
+      slope[i] = Math.sqrt(dx * dx + dy * dy) / (2 * m1);
+    }
+    const small = doc.createElement("canvas"); small.width = w; small.height = h;
+    return shape = {key, w, h, z, slope, grain, gx, gy, away: new Float32Array(N), run: new Float32Array(w), before: new Float32Array(w), small, img: new ImageData(w, h), edge: k * q};
+  }
   function drawLand() {                                           // everything that does not move with the tide; once per size
-    const m = M(), g = readGround(), key = [id(), W, H, dpr, k, cv, !!photo, !!g].join();
+    const m = M(), g = readGround(), key = [id(), W, H, dpr, k, cu, cv, !!photo, !!g].join();
     if (land && land.key === key) return land;
     const c = doc.createElement("canvas"), x = c.getContext("2d"), K = k * dpr, F = m.view * RAD, s = .64;
     c.width = canvas.width; c.height = canvas.height;
@@ -141,38 +163,29 @@ function beachMap(host, opts) {
       x.globalCompositeOperation = "source-over"; x.globalAlpha = .09; x.fillStyle = "#ffeccb"; x.fillRect(0, 0, c.width, c.height);
       x.globalAlpha = 1;
     }
-    land = {key, c};
-    if (!g) return land;
-    // The same points for every hour: height of the ground, slope, texture. Coarser than the screen, the water is soft anyway.
-    const q = Math.min(1.15, Math.sqrt(2.3e5 / (W * H))), w = Math.round(W * q), h = Math.round(H * q), N = w * h;
-    const z = new Float32Array(N), slope = new Float32Array(N), grain = new Float32Array(N), gx = new Float32Array(N), gy = new Float32Array(N), img = new ImageData(w, h);
-    const e = Math.cos(F), n = Math.sin(F), m1 = 1 / (k * q), sand = hex(m.sand), size = g.cell / FINE;
-    for (let j = 0, i = 0; j < h; j++) for (let l = 0; l < w; l++, i++) {
-      const u = (l + .5 - w / 2) * m1 + cu, v = (h / 2 - j - .5) * m1 + cv, E = u * e + v * n, V = -u * n + v * e;
-      z[i] = height(g, E, V);
-      const a = GRAIN[((v / 34 * 32 & 255) << 8) + (u / 110 * 32 & 255)], b = GRAIN[((v / 9 * 32 + 90 & 255) << 8) + (u / 22 * 32 + 40 & 255)];
-      grain[i] = a * .55 + b * .45;
-      gx[i] = clamp((E + g.half) / size, 0, g.N - 1.001); gy[i] = clamp((V + g.half) / size, 0, g.N - 1.001);
-      // Bare ground where the picture has none: sand, or dark rock where it is steep.
-      const hx = height(g, E + size, V) - height(g, E - size, V), hy = height(g, E, V + size) - height(g, E, V - size);
-      slope[i] = Math.hypot(hx, hy) / (2 * size);
-      if (z[i] < 3) {
-        const px = clamp((E + 800) / 20 - .5, 0, 78.99), py = clamp((800 - V) / 20 - .5, 0, 78.99), pa = px | 0, pb = py | 0, fx = px - pa, fy = py - pb;
-        const f = (g.cover[pb * 81 + pa] * (1 - fx) + g.cover[pb * 81 + pa + 1] * fx) * (1 - fy) + (g.cover[(pb + 1) * 81 + pa] * (1 - fx) + g.cover[(pb + 1) * 81 + pa + 1] * fx) * fy;
-        const no = Math.max(smooth(.02, .5, f), photo ? smooth(m.photo + .45, m.photo - .15, z[i]) : 1);
-        if (no > 0) {
-          const rock = smooth(.1, .2, slope[i]), t = (grain[i] - .5) * 26;
-          img.data[i * 4] = mix(sand[0] + 14, 118, rock) + t; img.data[i * 4 + 1] = mix(sand[1] + 13, 110, rock) + t; img.data[i * 4 + 2] = mix(sand[2] + 12, 102, rock) + t; img.data[i * 4 + 3] = 255 * no;
+    if (g) {
+      const {w, h, z, slope, grain, gx, gy, small, img} = readFrame(g), px = img.data, sand = hex(m.sand), {n, cover} = g;
+      for (let i = 0, o = 0, N = w * h; i < N; i++, o += 4) {
+        px[o + 3] = 0;
+        if (z[i] < 3) {                                           // bare ground where the picture has none: sand, or dark rock where it is steep
+          let no = photo ? smooth(m.photo + .45, m.photo - .15, z[i]) : 1;
+          if (no < 1 && z[i] < 1) {
+            const x = clamp(gx[i] / FINE - .5, 0, n - 2.01), y = clamp((n - 1) - gy[i] / FINE - .5, 0, n - 2.01), a = x | 0, b = y | 0, f = x - a, t = y - b, r = b * n + a;
+            no = Math.max(no, smooth(.02, .5, (cover[r] * (1 - f) + cover[r + 1] * f) * (1 - t) + (cover[r + n] * (1 - f) + cover[r + n + 1] * f) * t));
+          }
+          if (no > 0) {
+            const rock = smooth(.1, .2, slope[i]), t = (grain[i] - .5) * 26;
+            px[o] = mix(sand[0] + 14, 118, rock) + t; px[o + 1] = mix(sand[1] + 13, 110, rock) + t; px[o + 2] = mix(sand[2] + 12, 102, rock) + t; px[o + 3] = 255 * no;
+          }
+        } else if (!photo) {                                      // no picture: plain land with a little relief
+          const l = i % w && i >= w ? clamp((z[i] - z[i - 1] + z[i] - z[i - w]) * 9, -34, 34) : 0;
+          px[o] = 190 + l; px[o + 1] = 188 + l; px[o + 2] = 160 + l; px[o + 3] = 255;
         }
-      } else if (!photo) {
-        const lightness = clamp(.5 - hx * .012 + hy * .012, 0, 1) * 60 - 30;
-        img.data[i * 4] = 186 + lightness; img.data[i * 4 + 1] = 186 + lightness; img.data[i * 4 + 2] = 158 + lightness; img.data[i * 4 + 3] = 255;
       }
+      small.getContext("2d").putImageData(img, 0, 0);
+      x.imageSmoothingQuality = "high"; x.drawImage(small, 0, 0, c.width, c.height);
     }
-    const small = doc.createElement("canvas"); small.width = w; small.height = h;
-    small.getContext("2d").putImageData(img, 0, 0);
-    x.imageSmoothingQuality = "high"; x.drawImage(small, 0, 0, c.width, c.height);
-    return Object.assign(land, {w, h, z, slope, grain, gx, gy, away: new Float32Array(N), q, small, img: new ImageData(w, h), edge: k * q});
+    return land = {key, c};
   }
 
   function paint() {
@@ -180,21 +193,26 @@ function beachMap(host, opts) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(base.c, 0, 0);
     if (!g) return plainWater();
-    const {w, h, z, slope, grain, gx, gy, img, small} = base, px = img.data, sea = tide(), high = face(), breaks = Math.max(.45, high / .78), calm = high < .15;
-    const turn = ((day().incidence || {})[id()] || [])[S.hour], open = openTo(g, M().view + (turn ? turn[0] : 0)), away = base.away;
+    const {w, h, z, slope, grain, gx, gy, img, small, edge: scale} = readFrame(g), px = img.data, sea = tide(), high = face(), breaks = Math.max(.45, high / .78), calm = high < .15;
+    const turn = ((day().incidence || {})[id()] || [])[S.hour], open = openTo(g, M().view + (turn ? turn[0] : 0)), {away} = shape;
     // The outer edge of the white water, as engine/paddle.py has it: satellite pictures (metres per metre of face) or the depth
     // of the survey, whichever is further, at most 80 m apart. Where people were seen waiting, the survey is not needed.
     const [far, sits] = M().brk, seen = Math.max(35, far * high), trust = sits ? smooth(sits + .6, sits, high) : 0;
-    // Metres back to the sand, looking towards it: one sweep from the bottom of the picture up. Cliffs at the side count little.
-    const one = 1 / base.edge, aslant = one * 2.2;
+    // Metres back to the sand, looking towards it: one sweep from the bottom of the picture up. Cliffs at the side count less,
+    // and a rock standing in the water does not count as a beach.
+    const one = 1 / scale, aslant = one * 1.7, run = shape.run.fill(0), before = shape.before.fill(0);
     for (let y = h - 1; y >= 0; y--) {
-      let i = y * w, last = 0;
-      for (let x = 0; x < w; x++, i++) away[i] = z[i] >= sea ? 0 : y === h - 1 ? 500 : Math.min(away[i + w] + one, x ? away[i + w - 1] + aslant : 9e3, x < w - 1 ? away[i + w + 1] + aslant : 9e3);
-      i = y * w; last = away[i];                                  // and softened along the shore
-      for (let x = 0; x < w; x++, i++) last = away[i] = away[i] && last + (away[i] - last) * .5;
+      const row = y * w;
+      for (let x = 0, i = row; x < w; x++, i++) {
+        if (z[i] >= sea) { if (!run[x]) before[x] = y === h - 1 ? 0 : away[i + w]; run[x] += one; away[i] = run[x] < 75 && before[x] > 12 ? before[x] + run[x] : 0; continue; }
+        run[x] = 0;
+        away[i] = y === h - 1 ? 500 : Math.min(away[i + w] + one, x ? away[i + w - 1] + aslant : 9e3, x < w - 1 ? away[i + w + 1] + aslant : 9e3);
+      }
+      for (let x = 1, i = row + 1; x < w; x++, i++) if (away[i]) away[i] += (away[i - 1] - away[i]) * .5;      // softened along the shore
+      for (let x = w - 2, i = row + x; x >= 0; x--, i--) if (away[i]) away[i] += (away[i + 1] - away[i]) * .5;
     }
     for (let i = 0, o = 0, N = w * h; i < N; i++, o += 4) {
-      const d = sea - z[i], on = d / (slope[i] + .006) * base.edge;           // on: distance from the waterline in points
+      const d = sea - z[i], on = d / (slope[i] + .006) * scale;           // on: distance from the waterline in points
       if (on <= -.6) {                                            // sand the last waves have just left is darker
         const wet = d > -.6 && slope[i] < .16 ? 1 + d / .6 : 0;
         px[o] = 112; px[o + 1] = 90; px[o + 2] = 70; px[o + 3] = 70 * wet;
@@ -215,7 +233,8 @@ function beachMap(host, opts) {
         }
       }
       if (on < 3.2) f = Math.max(f, .85 * (1 - on / 3.2));         // the last bit of foam running up the sand
-      for (const line of [2, 5, 10]) { const s = Math.abs(d - line) * base.edge / (slope[i] + .004); if (s < 1.1) { const l = .2 * (1.1 - s); r += (255 - r) * l; b1 += (255 - b1) * l; b2 += (255 - b2) * l; } }
+      const line = Math.abs(d - (d < 3.5 ? 2 : d < 7.5 ? 5 : 10)) * scale / (slope[i] + .004);      // depth lines at 2, 5 and 10 m
+      if (line < 1.1) { const l = .2 * (1.1 - line); r += (255 - r) * l; b1 += (255 - b1) * l; b2 += (255 - b2) * l; }
       px[o] = r + (252 - r) * f; px[o + 1] = b1 + (254 - b1) * f; px[o + 2] = b2 + (253 - b2) * f; px[o + 3] = Math.max(a, f * 255) * clamp(on + .6, 0, 1);
     }
     small.getContext("2d").putImageData(img, 0, 0);
@@ -272,14 +291,16 @@ function beachMap(host, opts) {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const f1 = x => Math.round(x * 10) / 10;
   const path = pts => pts.map((p, i) => (i ? "L" : "M") + f1(p[0]) + " " + f1(p[1])).join("");
-  const rounded = (p, r) => {                                     // a line with soft corners
-    let d = `M${f1(p[0][0])} ${f1(p[0][1])}`;
+  const rounded = (p, r) => {                                     // a line with soft corners, as points
+    const out = [p[0]], go = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3); for (let i = 1; i <= n; i++) out.push([mix(a[0], b[0], i / n), mix(a[1], b[1], i / n)]); };
     for (let i = 1; i < p.length - 1; i++) {
-      const [a, b, c] = [p[i - 1], p[i], p[i + 1]], la = Math.hypot(a[0] - b[0], a[1] - b[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]), t = Math.min(r, la * .48), s = Math.min(r, lc * .48);
-      d += `L${f1(b[0] + (a[0] - b[0]) * t / la)} ${f1(b[1] + (a[1] - b[1]) * t / la)}Q${f1(b[0])} ${f1(b[1])} ${f1(b[0] + (c[0] - b[0]) * s / lc)} ${f1(b[1] + (c[1] - b[1]) * s / lc)}`;
+      const [a, b, c] = [p[i - 1], p[i], p[i + 1]], la = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, lc = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1, t = Math.min(r, la * .48) / la, s = Math.min(r, lc * .48) / lc;
+      const from = [mix(b[0], a[0], t), mix(b[1], a[1], t)], to = [mix(b[0], c[0], s), mix(b[1], c[1], s)];
+      go(out[out.length - 1], from);
+      for (let j = 1; j <= 9; j++) { const f = j / 9; out.push([0, 1].map(k => (1 - f) ** 2 * from[k] + 2 * f * (1 - f) * b[k] + f * f * to[k])); }
     }
-    const e = p[p.length - 1];
-    return d + `L${f1(e[0])} ${f1(e[1])}`;
+    go(out[out.length - 1], p[p.length - 1]);
+    return out;
   };
   const head = (x, y, a, s, cls) => `<path class="${cls}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" d="M0 ${-s}L${f1(s * .82)} ${f1(s * .62)}L0 ${f1(s * .22)}L${f1(-s * .82)} ${f1(s * .62)}Z"/>`;
   const group = (key, inner, more = "") => `<g class="bm-i${lit === key ? " on" : ""}${more}" data-k="${key}">${inner}</g>`;
@@ -295,10 +316,12 @@ function beachMap(host, opts) {
     const c = ((day().current || {})[id()] || [])[S.hour], route = way();
 
     // corners: scale and north
-    const bar = 100 * k, sx = 12, sy = H - 14;
-    const full = x => m.no.some(q => { const a = X(q.p), b = Y(q.p) - (q.len || 0) * k / 2, r = q.r ? Math.max(...q.r) * k : q.len * k / 2; return Math.abs(a - x) < r + 24 && Math.abs(b - 33) < r + 24; }) || m.peaks.some(q => Math.hypot(X(peakAt(q)) - x, Y(peakAt(q)) - 33) < 60);
-    const nx = full(W - 33) && !full(33) ? 33 : W - 33;
-    boxes.push({x: 6, y: H - 36, w: bar + 20, h: 32}, {x: nx - 27, y: 6, w: 54, h: 54});
+    const bar = 100 * k, sy = H - 14;
+    const at = [m.park, ...m.steps].map(q => [X(q), Y(q)]), low = x => at.some(q => Math.abs(q[0] - x) < bar / 2 + 24 && q[1] > H - 52);
+    const busy = ([x, y]) => m.no.reduce((t, q) => { const a = X(q.p), b = Y(q.p) - (q.len || 0) * k / 2, r = q.r ? Math.max(...q.r) * k : q.len * k / 2; return t + (Math.abs(a - x) < r + 24 && Math.abs(b - y) < r + 24); }, 0)
+      + 3 * m.peaks.filter(q => { const p = peakAt(q); return Math.hypot(X(p) - x, Y(p) - y) < 62; }).length + 3 * at.filter(q => Math.hypot(q[0] - x, q[1] - y) < 44).length;
+    const [nx, ny] = [[W - 33, 33], [33, 33], [W - 33, H - 33]].map((c, i) => [busy(c) + i * .1, c]).sort((a, b) => a[0] - b[0])[0][1], left = !low(6 + bar / 2 + 9) || ny > 33 ? 6 : W - 24 - bar, sx = left + 6;
+    boxes.push({x: left, y: H - 36, w: bar + 20, h: 32}, {x: nx - 27, y: ny - 27, w: 54, h: 54});
 
     // what to keep away from
     m.no.forEach((q, i) => {
@@ -388,11 +411,11 @@ function beachMap(host, opts) {
     // the way out, or where beginners stand
     const first = [];
     if (route.line) {
-      const p = route.line.map(q => [X(q), Y(q)]), e = p[p.length - 1], b = p[p.length - 2];
-      for (const q of pk) { const d = Math.hypot(e[0] - q.x, e[1] - q.y), need = R + 12; if (d < need) { const l = Math.hypot(b[0] - e[0], b[1] - e[1]) || 1, cut = Math.min(l * .7, need - d + 4); e[0] += (b[0] - e[0]) / l * cut; e[1] += (b[1] - e[1]) / l * cut; } }
-      const d = rounded(p, Math.max(18, 45 * k)), a = Math.atan2(e[1] - b[1], e[0] - b[0]) / RAD + 90, s = p[0];
-      top.unshift(group("out", `<path class="bm-wayback" d="${d}"/>${head(e[0], e[1], a, small ? 13 : 15.5, "bm-wayheadback")}<path class="bm-way" pathLength="1" d="${d}"/><path class="bm-ants" d="${d}"/>${head(e[0], e[1], a, small ? 11 : 13, "bm-wayhead")}<circle class="bm-start" cx="${f1(s[0])}" cy="${f1(s[1])}" r="${R}"/>${arrow(s[0], s[1], Math.atan2(p[1][1] - s[1], p[1][0] - s[0]) / RAD + 90, R * .55)}`));
-      p.forEach((q, i) => { if (i) for (let t = 0; t <= 1; t += .12) soft.push(box(mix(p[i - 1][0], q[0], t), mix(p[i - 1][1], q[1], t), 14, 14)); });
+      const p = route.line.map(q => [X(q), Y(q)]), size = small ? 11 : 13, line = rounded(p, Math.max(18, 45 * k));
+      while (line.length > 9 && pk.some(q => Math.hypot(line[line.length - 1][0] - q.x, line[line.length - 1][1] - q.y) < R + size + 7)) line.pop();      // stop in front of a peak, not on it
+      const e = line[line.length - 1], b = line[Math.max(0, line.length - 4)], a = Math.atan2(e[1] - b[1], e[0] - b[0]) / RAD + 90, s = p[0], d = path(line);
+      top.unshift(group("out", `<path class="bm-wayback" d="${d}"/>${head(e[0], e[1], a, size, "bm-wayheadback")}<path class="bm-way" pathLength="1" d="${d}"/><path class="bm-ants" d="${d}"/>${head(e[0], e[1], a, size, "bm-wayhead")}<circle class="bm-start" cx="${f1(s[0])}" cy="${f1(s[1])}" r="${R}"/>${arrow(s[0], s[1], Math.atan2(p[1][1] - s[1], p[1][0] - s[0]) / RAD + 90, R * .55)}`));
+      line.forEach((q, i) => { if (i % 3 === 0) soft.push(box(q[0], q[1], 14, 14)); });
       boxes.push(box(s[0], s[1], 2 * R + 2, 2 * R + 2, "out"));
       names.push({text: "Paddle out here", x: s[0], y: s[1], gap: R, key: "out", tone: "way", rank: 0, must: 1});
       const w = route.w;
@@ -417,12 +440,13 @@ function beachMap(host, opts) {
     } else first.push({key: "out", n: null, kind: "out", title: beginner ? "Not for beginners" : "No marked way out", text: route.none, tone: "warn"});
 
     // back to the sand
-    if (!beginner || route.stay) {
+    if (!beginner) {
       const p = edge(m.in, m.in[2]), a = m.in[2], far = step(p, a, clamp((face() || .6) * m.brk[0] * .55, 30 / k, 48 / k + 10)), x = X(p), y = Y(p), x2 = X(far), y2 = Y(far);
-      if (!route.stay && inFrame(x, y, 8)) {
-        mid.push(group("in", `<path class="bm-inback" d="${path([[x2, y2], [x, y]])}"/><path class="bm-in" d="${path([[x2, y2], [x, y]])}"/><circle class="bm-end" cx="${f1(x)}" cy="${f1(y)}" r="${R - 2}"/>${arrow(x, y, a + 180, R * .48, "bm-inarrow")}`));
+      if (inFrame(x, y, 8)) {
+        const free = !soft.concat(boxes).some(o => hit(box((x + x2) / 2, (y + y2) / 2, 8 + Math.abs(x - x2), Math.abs(y - y2) - R), o));
+        mid.push(group("in", `${free ? `<path class="bm-inback" d="${path([[x2, y2], [x, y]])}"/><path class="bm-in" d="${path([[x2, y2], [x, y]])}"/>` : ""}<circle class="bm-end" cx="${f1(x)}" cy="${f1(y)}" r="${R - 2}"/>${arrow(x, y, a + 180, R * .48, "bm-inarrow")}`));
         boxes.push(box(x, y, 2 * R, 2 * R, "in"));
-        soft.push(box(mix(x, x2, .5), mix(y, y2, .5), 12, 20), box(x2, y2, 12, 14));
+        if (free) soft.push(box(mix(x, x2, .5), mix(y, y2, .5), 12, 20), box(x2, y2, 12, 14));
         names.push({text: "Come in here", x, y, gap: R - 2, key: "in", rank: 1, must: 1, down: 1});
       }
       list.push({key: "in", n: null, kind: "in", title: "Come in here", text: m.in_t, tone: null});
@@ -434,12 +458,15 @@ function beachMap(host, opts) {
       back.push(group("park", `<rect class="bm-p" x="${f1(P[0] - 10)}" y="${f1(P[1] - 10)}" width="20" height="20" rx="5"/><text class="bm-pt" x="${f1(P[0])}" y="${f1(P[1])}" dy=".355em">P</text>`));
       boxes.push(box(P[0], P[1], 22, 22, "park"));
     }
-    for (const q of m.steps) {
-      const x = X(q), y = Y(q);
-      if (!inFrame(x, y, 14) || boxes.some(b => hit(box(x, y, 20, 20), b, 2))) continue;
-      back.push(group("park", `<rect class="bm-p" x="${f1(x - 9)}" y="${f1(y - 9)}" width="18" height="18" rx="5"/><path class="bm-steps" d="M${f1(x - 5)} ${f1(y - 4.5)}h3.4v3.2h3.4v3.2h3.4v3"/>`));
-      boxes.push(box(x, y, 20, 20, "park"));
-    }
+    const stairs = () => {
+      for (const q of m.steps) {
+        const x = X(q), y = Y(q);
+        if (!inFrame(x, y, 14) || boxes.some(b => hit(box(x, y, 20, 20), b, 2))) continue;
+        back.push(group("park", `<rect class="bm-p" x="${f1(x - 9)}" y="${f1(y - 9)}" width="18" height="18" rx="5"/><path class="bm-steps" d="M${f1(x - 5)} ${f1(y - 4.5)}h3.4v3.2h3.4v3.2h3.4v3"/>`));
+        boxes.push(box(x, y, 20, 20, "park"));
+      }
+    };
+    if (!small) stairs();
     const said = ((S.spot && S.spot.more) || ((S.D.spots || []).find(s => s.id === id()) || {}).more || {}).access;
     list.push({key: "park", n: null, kind: "park", title: inFrame(P[0], P[1], 14) ? "Car park" : "Car park, outside the map", text: said || "", tone: null});
     if (people.length) list.push({key: "crowd", n: null, kind: "crowd", title: "Where people wait", text: "The dots show the area, from webcam pictures of many days at this tide and size. Not a count for today.", tone: null});
@@ -466,12 +493,13 @@ function beachMap(host, opts) {
       tags.push(group(q.key, string + (mark ? "" : `<rect class="bm-tag bm-${q.tone || "plain"}" x="${f1(b.x)}" y="${f1(b.y)}" width="${w}" height="${h}" rx="${h / 2}"/>`) + `<text class="bm-t bm-t-${q.tone || "plain"}" x="${f1(b.x + w / 2)}" y="${f1(b.y + h / 2)}" dy=".345em" font-size="${size}">${esc(q.text)}</text>`, q.plain ? " bm-quiet" : ""));
     }
 
+    if (small) stairs();
     const flowing = flow();
     crowd = crowd.filter(([x, y]) => inFrame(x, y, 6) && !boxes.some(o => hit(box(x, y, 5, 5), o, 1)));
     if (crowd.length) mid.unshift(group("crowd", crowd.map(([x, y]) => `<circle class="bm-person" cx="${f1(x)}" cy="${f1(y)}" r="${small ? 2.2 : 3}"/>`).join("")));
     const north = -m.view;
-    const frame = `<g class="bm-scale"><rect x="6" y="${H - 34}" width="${f1(bar + 18)}" height="28" rx="8"/><text x="${f1(sx + bar / 2 + 3)}" y="${H - 18}" font-size="13">100 m</text><path d="M${sx + 3} ${sy - 3}v4h${f1(bar)}v-4"/></g>`
-      + `<g class="bm-north" transform="translate(${nx} 33)"><circle r="15"/><path class="bm-needle" transform="rotate(${north})" d="M0 -26L7.6 -16.4Q0 -19.6 -7.6 -16.4Z"/><text dy=".355em" font-size="14">N</text></g>`;
+    const frame = `<g class="bm-scale"><rect x="${f1(left)}" y="${H - 34}" width="${f1(bar + 18)}" height="28" rx="8"/><text x="${f1(sx + bar / 2 + 3)}" y="${H - 18}" font-size="13">100 m</text><path d="M${f1(sx + 3)} ${sy - 3}v4h${f1(bar)}v-4"/></g>`
+      + `<g class="bm-north" transform="translate(${nx} ${ny})"><circle r="15"/><path class="bm-needle" transform="rotate(${north})" d="M0 -26L7.6 -16.4Q0 -19.6 -7.6 -16.4Z"/><text dy=".355em" font-size="14">N</text></g>`;
     const label = `Map of the beach seen from the sand, sea at the top. ${first[0].title}. ${list.filter(x => x.kind === "peak").map(x => `Peak ${x.n}: ${x.title}`).join(", ")}.`;
     over.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}"><defs><pattern id="bm-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" class="bm-hatch"/></pattern></defs>${back.join("")}${mid.join("")}${flowing}${top.join("")}${tags.join("")}${frame}</svg>`;
     const order = {out: 0, peak: 1, in: 2, avoid: 3, current: 4, crowd: 5, park: 6};
@@ -488,10 +516,19 @@ function beachMap(host, opts) {
   function fit() {
     const w = Math.round(host.clientWidth || root.clientWidth), m = M();
     if (!w || !m) return false;
-    const [l, r, near] = m.box, light = S.D.hours.map((_, i) => i).filter(i => face(i));
-    const far = Math.max(m.box[3], ...m.peaks.flatMap(q => light.map(i => outer(q, i)[1] + 70))), wide = r - l, tall = far - near;      // the same frame all day
-
-    const ratio = S.ratio || clamp(tall / wide * 1.12, w < 520 ? .92 : .58, w < 520 ? 1.08 : .7);
+    let [l, r, near] = m.box;
+    const light = S.D.hours.map((_, i) => i).filter(i => face(i)), arms = w < 520 ? 48 : 70;
+    const far = Math.max(m.box[3], ...m.peaks.flatMap(q => light.map(i => outer(q, i)[1] + 70))), tall = far - near;      // the same frame all day
+    const u = m.peaks.map(q => q.p[0]);
+    if (w < 520) {                                                // small screens: closer in, what lies further off is cut by the edge
+      const v = [...u, m.in[0], ...(m.way ? [m.hint[0][0]] : []), ...m.no.filter(q => q.k === "rip").map(q => q.p[0])], a = Math.min(...v), b = Math.max(...v), pad = Math.max(60, arms * (b - a) / (w - 2 * arms));
+      [l, r] = [a - pad, b + pad];
+      const rocks = m.no.filter(q => q.r), L = Math.min(l, ...rocks.map(q => q.p[0] - q.r[0] * .1)), R = Math.max(r, ...rocks.map(q => q.p[0] + q.r[0] * .1));
+      if (R - L < 640) [l, r] = [L, R];                           // but show the rocks when they are close
+    }
+    for (const x of u) { const pad = arms * (r - l) / w; l = Math.min(l, x - pad); r = Math.max(r, x + pad); }
+    const wide = r - l;
+    const ratio = S.ratio || clamp(tall / wide * 1.12, w < 520 ? .82 : .58, w < 520 ? 1.08 : .7);
     const h = Math.round(w * ratio), d = Math.min(3, (doc.defaultView || window).devicePixelRatio || 1);
     k = Math.min((w - 16) / wide, (h - 16) / tall);
     cu = (l + r) / 2;
