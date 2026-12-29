@@ -554,6 +554,9 @@ function crestSpray(T,uniforms) {
 // A shorter path through the near-surface layer when looking down.
 const atmosphere = `
 uniform vec3 sceneTint;
+// Fade the air column out equally over the survey and distant sea
+// as the camera climbs into the overhead map.
+float regionalAir() { return 1.-smoothstep(1450.,6000.,cameraPosition.y); }
 vec3 air(vec3 colour, vec3 point, float weight) {
   vec3 path = cameraPosition-point;
   float range = length(path);
@@ -2866,10 +2869,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         localMask=max(localMask,relief*(1.-smoothstep(.74,.80,max(extent.x,extent.y))));
         float opacity=(1.-detail*localMask)*smoothstep(0.,.045,edge);
         if(opacity<.001) discard;
-        // The air column is continuous when the beach mesh disappears.
-        // Ease it out as the camera climbs into the overhead map.
-        float airWeight=1.-smoothstep(1450.,6000.,cameraPosition.y);
-        gl_FragColor=vec4(air(c,world,airWeight),opacity*opacityScale);
+        gl_FragColor=vec4(air(c,world,regionalAir()),opacity*opacityScale);
       }`
   }));
   terrain.position.set(origin.x,0,origin.y);
@@ -3131,7 +3131,21 @@ function oceanScene(T, canvas) {
     uniforms, defines:volume ? {VOLUME_SKY:1} : {}, side:T.BackSide, depthWrite:false,
     vertexShader:`varying vec3 dir;
       void main(){ dir=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position.z=gl_Position.w; }`,
-    fragmentShader:light+'uniform vec3 sceneTint; varying vec3 dir; void main(){ vec3 ray=normalize(dir); gl_FragColor=vec4(mix(vec3(.025,.16,.218),sky(ray),smoothstep(-.08,0.,ray.y))*sceneTint,1.); }'
+    fragmentShader:light+atmosphere+`
+      varying vec3 dir;
+      void main(){
+        vec3 ray=normalize(dir);
+        // Continue the sea plane beyond the survey with the same
+        // atmospheric distance. Blend to sky only past the map.
+        vec3 c=sky(ray)*sceneTint;
+        if(ray.y<0.){
+          float distanceToSea=cameraPosition.y/max(.00001,-ray.y);
+          vec3 sea=air(vec3(.025,.16,.218),cameraPosition+ray*distanceToSea,regionalAir());
+          float horizon=clamp(cameraPosition.y/80000.,.001,.08);
+          c=mix(sea,c,smoothstep(-horizon,0.,ray.y));
+        }
+        gl_FragColor=vec4(c,1.);
+      }`
   }));
   sky.renderOrder = 1;
   // The shader writes display RGB directly. A CSS hex value here would
