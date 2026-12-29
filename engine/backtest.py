@@ -28,7 +28,7 @@ def stored():
             for c in _days.get(d, {"waves": {}})["waves"].keys() & cells.keys():
                 _days[d]["waves"][c] |= {k: v for k, v in cells[c].items() if not k.endswith("meteofrance_wave")}
         for raw in _days.values():
-            local(raw)
+            local(raw, raw.get("offset", 0))
     return _days
 
 
