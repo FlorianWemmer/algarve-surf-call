@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = ['shore','ocean'].map(name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8')).join('\n');
-const {planTrips,tripAt,turnTo,stays,track,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
+const {planTrips,tripAt,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({planTrips,tripAt,turnTo,stays,track,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
+  '\n;({planTrips,tripAt,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
 
 // Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
@@ -301,7 +301,7 @@ assert.equal(cut.crew.length,0);
 assert.equal(cut.bases.length,wanted);
 assert.ok(cut.bases.every((b,i)=>b.i===i && !b.extra));
 // Rounded corners keep to the way, and the time over a distance is the one that was asked for.
-const lane=track([{x:0,z:0},{x:0,z:40},{x:30,z:40}],5);
+const lane=trackWay([{x:0,z:0},{x:0,z:40},{x:30,z:40}],5);
 near(lane.length,70-10+5*1.62,.5);
 near(lane.at(lane.length).x,30,1e-6);
 for (const metres of [.5,4,300]) {

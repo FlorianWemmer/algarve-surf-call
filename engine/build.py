@@ -1,5 +1,5 @@
 """Model output -> the day's picks, the words, and one self-contained page (web/index.html)."""
-import functools, gzip, json, math, statistics as st
+import functools, gzip, json, math, re, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -473,8 +473,14 @@ def main(now=None, keep=False, raw=None, write=True):
     data["calls"] = {d: {"made": c["made"], "kind": c["kind"]} for d, c in journal.record(data, corr, now).items()}
     (ROOT / "data/today.json").write_text(json.dumps({k: v for k, v in data.items() if k != "base"}, separators=(",", ":")), encoding="utf-8")
     template = (ROOT / "web/template.html").read_text(encoding="utf-8")
+    names = {}
     for mark, file in (("CSS", "web/app.css"), ("ICONS", "web/icons.js"), ("FACTS", "web/facts.js"), ("BEACHMAP", "web/beachmap.js"), ("RECOMMEND", "engine/recommend.js"), ("APP", "web/app.js"), ("SHORE", "web/shore.js"), ("OCEAN", "web/ocean.js")):
-        template = template.replace(f"/*{mark}*/", (ROOT / file).read_text(encoding="utf-8"))
+        source = (ROOT / file).read_text(encoding="utf-8")
+        # All scripts share one page: a name two of them define breaks it (29 Dec 2026: track() in app.js and shore.js, the start page stayed empty).
+        for name in re.findall(r"^(?:async )?(?:function\*? *|const +|let +|var +|class +)([A-Za-z_$][\w$]*)", source, re.M) if file.endswith(".js") else ():
+            if names.setdefault(name, file) != file:
+                raise SystemExit(f"{file} and {names[name]} both define {name}: rename one, the page would break")
+        template = template.replace(f"/*{mark}*/", source)
     # Keep the surveyed ground on the page only, out of journals and forecasts.
     with gzip.open(ROOT / "data/geo/terrain_heights.json.gz", "rt", encoding="utf-8") as file:
         survey = json.load(file)
