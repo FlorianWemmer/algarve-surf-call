@@ -30,7 +30,10 @@ float alongWave(float x, float d) {
   return dot(incidence.xy,vec2(x,d-29.));
 }
 float phaseAt(float x, float d, float time) {
-  return k*alongWave(x,d) + omega*(time-2.) + incidence.z*(.28*sin(x*.087+d*.04) + .12*sin(x*.28));
+  // Preserve the model heading at the takeoff point. A sinusoid alone
+  // adds a systematic sideways slope there, even for head-on waves.
+  float spread = incidence.z*smoothstep(0.,400.,x*x+(d-29.)*(d-29.));
+  return k*alongWave(x,d) + omega*(time-2.) + spread*(.28*sin(x*.087+d*.04) + .12*sin(x*.28));
 }
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
 vec3 surfaceAtTime(vec3 base, float time, float stepAngle, out vec4 crest) {
@@ -682,7 +685,7 @@ function makeRider(T,scene,sea) {
   const {smoothstep:smooth,lerp,clamp} = T.MathUtils;
   const tau = 2*Math.PI;
   const direction = sea.incidence.value;
-  const offset = (x,d) => direction.z*(.28*Math.sin(.087*x+.04*d)+.12*Math.sin(.28*x));
+  const offset = (x,d) => direction.z*smooth(x*x+(d-29)**2,0,400)*(.28*Math.sin(.087*x+.04*d)+.12*Math.sin(.28*x));
   // Match the wave shader at the approaching peak, including the set lull.
   function waveHeight(x,elapsed,phase) {
     const interval = sea.interval.value;
