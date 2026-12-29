@@ -46,9 +46,10 @@ window.checkLineup=async ()=>{
           const start=setPlan.value[2*i];
           if(i){
             $('nextSet').click();
-            if(!moving || Math.abs(clock.value+3-start*period)>.001 || D.hours[S.hour]!==hour)
+            if(!moving || Math.abs(clock.value+9-(start*period+2))>.001 || D.hours[S.hour]!==hour)
               throw Error(id+' missed set '+i);
             $('play').click();
+            for(let j=0;j<7;j+=.2) positions(start*period-7+j);
           }
           for(let j=0;j<4*period;j+=.2) positions(start*period+j);
           if(lineup.turn?.seat) left++;

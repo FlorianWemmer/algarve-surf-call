@@ -15,6 +15,7 @@ for (const period of [6.1,12,15.7]) {
     for (let i=1;i<=50;i++) {
       const next=nextSetTime(clock,period,interval);
       assert.ok(next>clock);
+      near(Math.round((next+setApproach)/period)*period+2-next,9,1e-5);
       assert.equal(opportunity(next+setApproach,period,interval).main,true);
       assert.ok(Math.abs(next+setApproach-i*interval)<=period/2+1e-5);
       clock=next;
@@ -275,7 +276,7 @@ for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]
     if(wait>=rhythm[1] && wait<=rhythm[2])inRange++;
     clock=nextSetTime(clock,period,interval,plan);
     const paddle=clock+setApproach;
-    near(next*period+2-clock,5);
+    near(next*period+2-clock,9);
     assert.equal(opportunity(paddle,period,interval,plan).start,next);
     assert.ok(opportunity(paddle,period,interval,plan).main);
     assert.equal(opportunity(paddle-period,period,interval,plan).start+

@@ -129,9 +129,9 @@ function opportunity(clock,period,interval,plan) {
   return {start:a+start,length:Math.round((i+1)*stride)-start,main:start===0};
 }
 
-// Include the approach before the two-second pickup. Advance the
-// lookup too so a second click skips to another set.
-const setApproach=3;
+// Leave four seconds to see the approaching set before even the longest
+// paddle starts. The centre crest follows the pickup mark by two seconds.
+const sprintLead=3, setApproach=4+sprintLead;
 function nextSetTime(clock,period,interval,plan) {
   const [,next]=setWindow(Math.floor((clock+setApproach)/period),interval/period,plan);
   return next*period-setApproach+1e-6;
@@ -3439,7 +3439,7 @@ function makeRider(T,scene,sea,camera,contact) {
       // Keep the last return crest free for the end of the dive (1.28 s),
       // a second for the encounter offset, the turn and pickup (2 s each).
       const reserve=1.28+1+2+2;
-      const early=Math.min(setApproach,Math.max(0,period-reserve))*(S.level==='beginner' ? 0 : S.level==='expert' ? 1 : .8);
+      const early=Math.min(sprintLead,Math.max(0,period-reserve))*(S.level==='beginner' ? 0 : S.level==='expert' ? 1 : .8);
       const slot=opportunity(sea.clock.value+early,period,sea.interval.value,sea.setPlan.value);
       slot.early=early;
       const k=sea.k.value, owners=paired ? priority(omega,k,period,third,slot.start) : null;
