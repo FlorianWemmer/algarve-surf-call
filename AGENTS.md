@@ -86,7 +86,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `web/facts.js` | the forecast in words for one person: facts per hour, verdict, what to check before getting in, the texts of the setup. `node engine/facts_check.js` tests all beaches, days and hours |
 | `web/beachmap.js`, `engine/beachmap.py`, `data/geo/beachmaps.json` | the map of one beach seen from the sand: peaks, way out and in, rocks, current, on the aerial photo at the hour's tide |
 | `web/icons.js` | all icons and drawings, one line weight |
-| `web/ocean.js` | the 3D coast and waves. On the page it is the coast map, the picture of a beach without a camera, and full screen |
+| `web/ocean.js` | the 3D coast and waves. On the page it is the live wave at the top of the start page and of every beach (`still`), and the coast map and a beach in full screen (`full`) |
 | `.github/workflows/page.yml` | builds and publishes the page |
 | `research/` | sources; start with `calibration.md` and `backtest.md` |
 | `data/runs/` | raw forecast pulls |
