@@ -384,8 +384,11 @@ function leave(id, from) {
   const at = day().d+'T'+time;
   return drive >= 10 && t >= 0 && at > localNow() ? `<time datetime="${at}">leave ${time}</time>` : '';
 }
-const row = (who,id,a,b) => `<button class="pick" data-s="${id}" data-h="${mid(a,b)}">
-  <span class="who">${esc(who)}</span><span class="where">${esc(spots[id].name)}</span><span class="when">${span(a,b)}</span></button>`;
+function pickWindow(id,from,to,until) {
+  return `data-s="${esc(id)}" data-from="${from}" data-to="${to}" data-until="${endTime(to,until)}"`;
+}
+const row = (who,id,a,b,until) => `<button class="pick" ${pickWindow(id,a,b,until)}>
+  <span class="who">${esc(who)}</span><span class="where">${esc(spots[id].name)}</span><span class="when">${span(a,b,until)}</span></button>`;
 const mid = (a, b) => Math.floor((a + b - 1) / 2);
 function drawCall() {
   const d = day(), past = d.d < today, me = d.picks[S.level], lead = me.spots[0], b = lead && d.best[S.level][lead];
@@ -401,7 +404,7 @@ function drawCall() {
   const mine = Object.entries(me.half).map(([part,[first]]) => {
     if (!first || (first[0]===lead && first[1]===b[0] && first[2]===b[1])) return '';
     if (first[0]===backup?.spot && first[1]<backup.to && first[2]>backup.from) return '';
-    return row(part,...first);
+    return row(part,first[0],first[1],first[2]);
   }).join('');
   const next=me.next, nextDay=next && D.days.find(x=>x.d===next.d);
   const watch=plan?.watch?.slice(0,2).join(' '), effort=plan?.paddle;
@@ -413,13 +416,13 @@ function drawCall() {
     ${minutes ? `<p class="soft">${minutes} min paddle · ${esc(effort.word)}${effort.dives>=2 ? ' · ~'+effort.dives+' duck dives' : ''}</p>` : ''}
     <p class="soft">${esc(missing ? me.why : [note || (past ? 'Past forecast' : sure), !lead && me.why].filter(Boolean).join(' '))}</p>
     ${nextDay ? `<p>Next · ${dayName(next.d,{weekday:'short',day:'numeric'})} · ${esc(spots[next.spot].name)} ${span(next.from,next.to,next.until || nextDay.surf_light?.[1])}</p>` : ''}`;
-  $('call').innerHTML = (backup ? row('Plan B',backup.spot,backup.from,backup.to) : '') + mine + together(d.picks.together);
+  $('call').innerHTML = (backup ? row('Plan B',backup.spot,backup.from,backup.to,backup.until) : '') + mine + together(d.picks.together);
 }
 function together(t) {
   if (!t) return '';
   const by = {}, who = {beginner: 'beginners', advanced: 'advanced', expert: 'experts'};
   for (const l of LV) (by[t.who[l]] ??= []).push(who[l]);
-  return `<button class="pick" data-s="${t.who[S.level]}" data-h="${t.from + 1}"><span class="who">Together</span><span class="where">Around ${esc(t.area)}</span><span class="when">${span(t.from, t.to, t.until)}</span><span class="txt">${Object.entries(by).map(([s, l]) => `${esc(spots[s].name)} for ${l.join(' and ')}`).join(', ')}. Minutes apart.</span></button>`;
+  return `<button class="pick" ${pickWindow(t.who[S.level],t.from,t.to,t.until)}><span class="who">Together</span><span class="where">Around ${esc(t.area)}</span><span class="when">${span(t.from, t.to, t.until)}</span><span class="txt">${Object.entries(by).map(([s, l]) => `${esc(spots[s].name)} for ${l.join(' and ')}`).join(', ')}. Minutes apart.</span></button>`;
 }
 
 const arrow = (x, y, from, len) => {
@@ -511,6 +514,10 @@ async function loadSea() {
     drawSpot();
   }
 }
+function openSession(session,label) {
+  S.hour = D.hours.indexOf(mid(session.from,session.to));
+  selectBeach(session.spot,{...session,label});
+}
 function selectBeach(id,match=null) {
   S.match=match;
   closeTools();
@@ -594,8 +601,7 @@ function drawMatches() {
     editing=+b.dataset.index;
     const pick=b.classList.contains('solo') ? choices[editing].solo : choices[editing].match;
     S.level=surfers[editing].level;
-    S.hour=D.hours.indexOf(mid(pick.from,pick.to));
-    selectBeach(pick.spot,pick);
+    openSession(pick,b.classList.contains('solo') ? 'Solo' : 'Plan');
   };
 }
 $('people').onclick=e=>{
@@ -700,7 +706,8 @@ function drawSpot() {
   const session = S.overview ? best : b;
   const plan = d.picks[S.level].plan?.[S.overview ? lead : s.id];
   const match=activeMatch();
-  const summary=match && `Plan · ${span(match.from,match.to,match.until)} · ${match.score}/10 fit`;
+  const summary=match && `${match.label} · ${span(match.from,match.to,match.until)}`+
+    (match.score==null ? '' : ` · ${match.score}/10 fit`);
   $('callLine').textContent = match ? summary : session && session[2] >= 1.5
     ? span(session[0],session[1],plan?.until) + ' · ' + metres(session[3]) + (S.overview ? '' : ' · ' + session[2] + '/10')
     : !S.overview && !s.levels.includes(S.level) ? 'Outside this level'
@@ -710,8 +717,8 @@ function drawSpot() {
   $('plan').textContent = S.overview && backup ? 'Plan B · '+spots[backup.spot].name+' '+span(backup.from,backup.to,backup.until) : '';
   $('plan').onclick = () => {
     if (!backup) return;
-    S.hour = D.hours.indexOf(mid(backup.from,backup.to));
-    selectBeach(backup.spot);
+    const {spot,from,to,until}=backup;
+    openSession({spot,from,to,until},'Plan B');
   };
   $('scene').classList.toggle('regional',S.overview && !$('ocean').hidden);
   $('region').hidden = S.overview || $('ocean').hidden;
@@ -827,8 +834,8 @@ const pick = e => e.target.closest('[data-s]');
 $('picks').addEventListener('click', e => {
   const b = e.target.closest('button[data-s]');
   if (!b) return;
-  S.hour = D.hours.indexOf(+b.dataset.h);
-  selectBeach(b.dataset.s);
+  const {s,from,to,until}=b.dataset;
+  openSession({spot:s,from:+from,to:+to,until},b.querySelector('.who').textContent);
 });
 function choose(e) {
   const b = pick(e);
