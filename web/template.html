@@ -52,7 +52,9 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #markers .first::before{background:#f96935;border-color:#ffdbc2}
 #region[hidden],#markers[hidden],#camLink[hidden]{display:none}
 #controls{display:flex;gap:6px}
-#scene.regional #controls,#scene.regional #conditions{display:none}
+#scene.regional:not(.waves) #controls,#scene.regional #camLink,#scene.regional #conditions{display:none}
+#scene.regional #controls{flex-basis:auto}
+#scene.regional #timeline{flex-basis:0}
 #sceneTop,#readout{pointer-events:none}
 #sceneTop label,#sceneTop button,#readout button,#readout input{pointer-events:auto}
 #placeLabel button{font:inherit;letter-spacing:inherit;text-shadow:inherit}

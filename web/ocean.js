@@ -2542,6 +2542,45 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   const stackFrame={value:new T.Vector4()}, stackWind={value:new T.Vector4()}, stackWave={value:new T.Vector2()};
   const stackSun={value:new T.Vector3()}, stackBed={value:null}, stackSpan={value:128};
   const coastPhoto={value:null}, coastMapped={value:0};
+  // Continue the nearest break on the regional survey without drawing
+  // its full water grid. Fade at a tie between forecast markers.
+  const train={value:new T.Vector4()}, trainStart={value:new T.Vector4()};
+  const trainAxis={value:new T.Vector4()}, trainArc={value:new Float32Array(17)};
+  const profile=new Float32Array(baySize);
+  let forecast;
+  function preview(view,clock,heightPx){
+    train.value.w=0;
+    if (view.r>=3500 || !survey.beaches) return false;
+    let m, d=920, next=920;
+    for(const a of markers){
+      const r=Math.hypot(view.x-a.x,view.z-a.z);
+      if(r<d){next=d;d=r;m=a}
+      else if(r<next)next=r;
+    }
+    if(!m)return false;
+    const id=m.spot.id,h=at(id),period=h[5],face=h[0];
+    const angle=day().incidence[id][S.hour]?.[0];
+    if(!(face>0) || !(period>0) || angle==null || Math.abs(angle)>=90) return false;
+    if (forecast!==h) {
+      const theta=m.spot.facing*Math.PI/180, a=angle*Math.PI/180, tide=day().sea[S.hour];
+      const fit=breakContour(m.spot,tide,face,profile);
+      const q=fit?.offset??offshoreDistance(m.spot,tide,face);
+      for(let i=0;i<17;i++)trainArc.value[i]=bendAt(profile,fit?.width??0,50*(i-8));
+      const h2=tide-groundAt(m.spot,(q+250)*Math.sin(theta),(q+250)*Math.cos(theta));
+      const k2=waveNumber(period,Number.isFinite(h2) ? Math.max(face,.78*h2) : face);
+      const k=waveNumber(period,face);
+      trainAxis.value.set(Math.sin(theta),-Math.cos(theta),k2/k,(trainArc.value[9]-trainArc.value[7])*.01);
+      train.value.set(k*Math.sin(a),k*Math.cos(a),2*Math.PI/period,0);
+      trainStart.value.set(m.x+q*Math.sin(theta),m.z-q*Math.cos(theta),face/.78,0);
+      forecast=h;
+    }
+    trainStart.value.w=clock-2;
+    const {smoothstep}=T.MathUtils;
+    train.value.w=smoothstep(next-d,0,180)*(1-smoothstep(view.r,2200,3500))*smoothstep(face,.16,1.4);
+    const footprint=.728*view.r*Math.hypot(train.value.x,train.value.y)/heightPx;
+    train.value.w*=1-smoothstep(footprint,.7,1.8);
+    return train.value.w>.04;
+  }
   function update(view,local) {
     // Reuse the existing beach texture as the detailed mesh fades.
     coastPhoto.value=local?.ortho.value ?? null;
@@ -2631,10 +2670,13 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   `;
   const detail = {value:0}, opacityScale={value:1}, seaLevel={value:0};
   const terrain = new T.Mesh(map,new T.ShaderMaterial({
-    uniforms:{ stackFrame,stackWind,stackWave,stackBed,stackSpan,sceneTint, imagery,coastPhoto,coastMapped, heights:{value:heights}, centre:{value:centre}, detail,
+    uniforms:{ train,trainStart,trainAxis,trainArc,stackFrame,stackWind,stackWave,stackBed,stackSpan,sceneTint, imagery,coastPhoto,coastMapped, heights:{value:heights}, centre:{value:centre}, detail,
       opacityScale,seaLevel,grain:{value:grain},middle:{value:middle},tileMid:{value:tileMid},morph,tile:{value:tile},
       origin:{value:origin},halfSpan:{value:new T.Vector2(width*.5,height*.5)} },
     vertexShader:patch+`uniform sampler2D heights;
+      uniform vec4 trainAxis,trainStart;
+      uniform float trainArc[17];
+      varying vec2 waveCoord;
       uniform float detail;
       varying vec3 world;
       varying vec2 st;
@@ -2644,6 +2686,15 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         vec2 a=p.xz/halfSpan;
         p.xz=mix(p.xz,middle+a*(2.8+max(vec2(0.),halfSpan-sign(a)*middle-2.8)*a*a),morph);
         st=.5+vec2(1.,-1.)*p.xz/(2.*halfSpan);
+        vec2 p0=(p.xz+origin)*1000.-trainStart.xy;
+        float x=dot(p0,vec2(-trainAxis.y,trainAxis.x));
+        float u=clamp(8.+x/50.,0.,16.);
+        int j=int(min(15.,u));
+        float d=dot(p0,trainAxis.xy)-mix(trainArc[j],trainArc[j+1],u-float(j))+x*trainAxis.w;
+        // Integrate a linear change of wave number through the first
+        // 250 m, then keep the last sampled wavelength.
+        float r=clamp(d,0.,250.);
+        waveCoord=vec2(x,d+(trainAxis.z-1.)*(r*r/500.+max(0.,d-250.)));
         vec3 bath=sampleBed(p.xz,detail);
         p.y=mix(texture2D(heights,st).r*1.02,max(0.,bath.x*.001),bath.y)*mix(3.,1.,max(morph,detail));
         // Keep uplands at their measured height. Only recess the flat sea
@@ -2660,7 +2711,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       uniform float coastMapped;
       uniform float detail,opacityScale;
       uniform vec2 centre;
-      uniform vec4 stackFrame;
+      uniform vec4 train,trainStart,stackFrame;
+      varying vec2 waveCoord;
       uniform vec4 stackWind;
       uniform vec2 stackWave;
       uniform sampler2D stackBed;
@@ -2697,6 +2749,17 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
             vec3 sea=mix(vec3(.035,.19,.255),vec3(.14,.54,.54),exp(min(0.,y)*.33));
             sea=mix(sea,vec3(.82,.92,.88),(.57+fleck)*(1.-smoothstep(.03,.68,abs(y+.31))));
             sea+=fleck*.087;
+            if (detail==0. && train.w>0. && y<0.) {
+              vec2 p=(xy+origin)*1000.-trainStart.xy;
+              float phase=dot(train.xy,waveCoord)+train.z*trainStart.w+.9*rough.y+.38*cover.r;
+              float d=-y/trainStart.z;
+              float weight=train.w*(1.-smoothstep(290.,640.,length(p)));
+              float peak=cos(phase);
+              float crest=smoothstep(.15,.98,peak)*(.68+.58*rough.x+.38*cover.g);
+              sea+=vec3(.015,.066,.052)*crest*weight;
+              float foam=(1.-smoothstep(.71,1.17,d))*smoothstep(.12,.97,peak+1.35*fleck+.65*cover.b);
+              sea=mix(sea,vec3(.76,.88,.88),weight*foam*.56);
+            }
             vec3 rock=mix(vec3(.52,.42,.31),c,.46);
             vec3 sand=vec3(.89,.79,.61)*(.85+smoothstep(0.,2.,y)*.19);
             vec3 land=mix(sand,mix(c,rock,smoothstep(.08,.28,grade)),max(smoothstep(.10,.28,grade),smoothstep(2.2,8.,y)));
@@ -2931,7 +2994,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
     showLandmarks(visible) {
       if (landmarks) landmarks.mesh.visible=visible;
     },
-    locations:markers,
+    locations:markers,preview,
     anchor(spot, offshore) {
       const m = markers.find(entry=>entry.spot===spot);
       region.rotation.y = spot.facing*Math.PI/180;
@@ -3353,7 +3416,7 @@ function oceanScene(T, canvas) {
   }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let frame = 0, previous = 0, dirty = true, blending = false;
+  let frame = 0, previous = 0, dirty = true, blending = false, preview=false;
   let pixelBudget=1400000, slowFrames=0, fastFrames=0;
   // Keep fine detail when idle. Respond to sustained slow animation,
   // ignoring the first draw and delays from background tabs.
@@ -3397,8 +3460,11 @@ function oceanScene(T, canvas) {
   function render(ms) {
     frame = 0;
     if (canvas.style.visibility === 'hidden' || !visible || document.hidden || !canvas.clientWidth) return;
-    if (dirty || ms-previous >= 32) {
-      if (moving && previous && waterGroup.visible) uniforms.clock.value += Math.min(.12,(ms-previous)/1000);
+    // Only the survey water changes at rest. Keep gestures responsive
+    // without laying out the same 26 DOM markers for each ripple.
+    const idle=preview && !dirty && !flight && !blending && view.r===target;
+    if (dirty || ms-previous >= (idle ? 64 : 32)) {
+      if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += Math.min(.12,(ms-previous)/1000);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       tuneResolution(ms-previous);
       animate(ms,dt);
@@ -3427,6 +3493,9 @@ function oceanScene(T, canvas) {
       scene.background.setRGB(.025*tint.x,.16*tint.y,.218*tint.z);
       overview.detail.value=near;
       waterGroup.visible=near>0;
+      const active=near<1 && overview.preview(view,uniforms.clock.value,canvas.height);
+      if (preview!==active) $('scene').classList.toggle('waves',active);
+      preview=active;
       sky.visible=view.pitch<.75;
       const az = view.yaw+bearing, lift=view.pitch, reach=view.r*Math.cos(lift);
       camera.near = Math.max(.16,view.r*.001);
@@ -3459,7 +3528,7 @@ function oceanScene(T, canvas) {
       camera.position.set(eyeX,height,eyeZ);
       camera.lookAt(focus.x,floor,focus.z);
       camera.updateMatrixWorld();
-      if (S.overview) overview.draw(w,h);
+      if (S.overview && !idle) overview.draw(w,h);
       lipMesh.visible=uniforms.face.value>1 && uniforms.pitching.value>0 && uniforms.incidence.value.y>=.3;
       spray.visible = uniforms.face.value>.25 && camera.position.lengthSq()<180*180;
       uniforms.cloudSteps.value=budget<800000 ? 3 : 5;
@@ -3486,7 +3555,7 @@ function oceanScene(T, canvas) {
         overview.opacityScale.value=1;
       } else renderer.render(scene,camera);
     }
-    if ((moving && waterGroup.visible) || blending || flight || view.r!==target) frame=requestAnimationFrame(render);
+    if ((moving && (waterGroup.visible || preview)) || blending || flight || view.r!==target) frame=requestAnimationFrame(render);
   }
   function invalidate() {
     dirty = true;
@@ -3619,7 +3688,7 @@ function oceanScene(T, canvas) {
   };
   canvas.onkeydown = e => {
     if (e.key==='Home') { e.preventDefault(); resetCamera(); }
-    if (e.key===' ' && !S.overview) {
+    if (e.key===' ' && (!S.overview || preview)) {
       e.preventDefault();
       if (!e.repeat) $('play').click();
     }
