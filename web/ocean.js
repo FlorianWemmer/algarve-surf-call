@@ -3886,9 +3886,12 @@ function dayCloud(spot,together,date=day()) {
     if (face==null) continue;
     const fit=breakContour(section,tide,face,arc), width=fit?.width ?? 0;
     const offset=fit?.offset ?? offshoreDistance(section,tide,face), k=waveNumber(period,face);
-    const {bases,limit}=placeLineup(section,offset,width,arc,tide,face,period,date.crowd?.[spot.id]?.[i],k,.5*face/Math.tanh(k*Math.max(.2,face/.78)),hour,together);
+    const excursion=.5*face/Math.tanh(k*Math.max(.2,face/.78));
+    const {bases,limit}=placeLineup(section,offset,width,arc,tide,face,period,date.crowd?.[spot.id]?.[i],k,excursion,hour,together);
     const at=(x,y,z,list=people)=>list.push([x,y,z-bendAt(arc,width,x)]);
-    for (const {x,z} of bases) if (Math.abs(x)<60) { at(x,0,z); at(x,1.1,z); }
+    // Every swell carries those who wait towards the sand and back out.
+    const drift=Math.min(.72/k,excursion);
+    for (const {x,z} of bases) if (Math.abs(x)<60) for (const move of [-drift,drift]) { at(x,0,z+move); at(x,1.1,z+move); }
     // Rides run up to 30 m along the beach, and closer to the sand the bigger the wave (measured over whole sets).
     rideShares.forEach((ride,i)=>{
       const list=paths[i], reach=limit ? ride*Math.min(28,18*face) : 0, end=-29+ride*(29+Math.min(22,14*face-14));
