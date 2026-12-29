@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-29",
+ "from": "09:27",
+ "to": "09:29",
+ "spot": "amado",
+ "face_m": 2.5,
+ "approx": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "waves_seen": 9,
+ "waves_closed": 2,
+ "waves_open": 3,
+ "small_m": 1.3,
+ "crowd": 4,
+ "shape": "mixed",
+ "short": "seen live 09:27 to 09:29: big and clean, about half the waves open, half closing.",
+ "notes": "Read without knowing the forecast, 1.9 to 3.1 m. Closed 2, open 3, unclear 4 of 9 waves.",
+ "by": "Florian",
+ "predicted_m": 2.46,
+ "model_m": 2.45
+}
