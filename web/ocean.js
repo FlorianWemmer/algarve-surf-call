@@ -1394,6 +1394,48 @@ function raisedStack(vertices,indices,{outline,east,north,height,foot,needle},ad
   for(let i=0;i<m;i++)indices.push(tip-m+i,tip,tip-m+(i+1)%m);
 }
 
+const grain3=`
+      vec3 grain3(vec3 p, vec3 w){
+        p/=256.;
+        return texture2D(grain,p.zy).rgb*w.x+
+               texture2D(grain,p.xz).rgb*w.y+
+               texture2D(grain,p.xy).rgb*w.z;
+      }
+`;
+
+const rockLayers=`
+        vec3 base=gl_FrontFacing ? slope : -slope;
+        vec3 w=base*base;
+        w*=w;
+        w=(w+.0001)/(dot(w,vec3(1.))+.0003);
+        vec3 macro=texture2D(grain,bed.xz/(256.*12.)).rgb;
+        // Tilt the coarser joints through the darker Arrifana faces.
+        vec3 ledge=grain3(vec3(bed.x-.52*schist*bed.y,bed.y,bed.z)*vec3(.34,.12,.34),w);
+        vec3 chips=grain3(bed*vec3(.92,.56,.92),w);
+        vec3 grit=grain3(bed*7.3,w);
+        float seam=bed.y+dot(bed.xz,vec2(.09,.035))+
+                   schist*(bed.x*.75-bed.z*.52)+1.08*macro.g+1.24*ledge.g+.31*chips.g+.106*grit.r;
+        float strata=texture2D(grain,vec2(.30*(bed.x+.69*bed.z),2.1*seam+.51*chips.b)/256.).r;
+        float cleft=1.-smoothstep(.25,.50,ledge.r+.42*(chips.r-.5));
+        float fissure=1.-smoothstep(.20,.46,.65*chips.r+.35*strata);
+        float dryEdge=point.y+.18*(chips.g-.5);
+        float wet=1.-smoothstep(.05,1.3,dryEdge);
+        float up=abs(base.y);
+`;
+
+const rockWear=`
+        float relief=.36*macro.b+.53*chips.g+.18*strata+.21*grit.g+.66*ledge.g-.51*fissure-.34*cleft;
+        rock*=max(.17,1.+(.88+.24*schist-.32*stone)*(relief-.97));
+        vec2 seamXY=bed.xz+bed.y*vec2(.19,-.32);
+        float joint=abs(sin(.84*seamXY.x+.54*seamXY.y+2.4*macro.r+1.06*chips.b+.42*grit.g));
+        float gouge=1.-smoothstep(.06,.36,joint);
+        // Fracture shadows run across exposed beds and break up in the talus.
+        float band=smoothstep(.14,.47,strata+.28*(grit.g-.5));
+        rock*=mix(.83,1.04,band)*(1.-.075*gouge-.44*wet);
+        rock*=1.-stone*(.18+.22*gouge+.21*fissure+.26*(1.-smoothstep(0.,3.,point.y)))*(1.-.55*outcrop);
+        rock*=1.+stone*(.29*(grit.b-.5)+.32*(chips.r-.5)+.28*(strata-.5));
+`;
+
 function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,edgeProfile,clock,omega,k,face,incidence}) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
@@ -1575,32 +1617,11 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
       #endif
       varying vec3 point, slope, bed;
       varying float feature;
-      vec3 grain3(vec3 p, vec3 w){
-        p/=256.;
-        return texture2D(grain,p.zy).rgb*w.x+
-               texture2D(grain,p.xz).rgb*w.y+
-               texture2D(grain,p.xy).rgb*w.z;
-      }
+      ${grain3}
       void main(){
         vec3 dx=dFdx(bed), dy=dFdy(bed);
         vec3 flatN=normalize(cross(dx,dy));
-        vec3 base=gl_FrontFacing ? slope : -slope;
-        vec3 w=base*base;
-        w*=w;
-        w=(w+.0001)/(dot(w,vec3(1.))+.0003);
-        vec3 macro=texture2D(grain,bed.xz/(256.*12.)).rgb;
-        // Tilt the coarser joints through the darker Arrifana faces.
-        vec3 ledge=grain3(vec3(bed.x-.52*schist*bed.y,bed.y,bed.z)*vec3(.34,.12,.34),w);
-        vec3 chips=grain3(bed*vec3(.92,.56,.92),w);
-        vec3 grit=grain3(bed*7.3,w);
-        float seam=bed.y+dot(bed.xz,vec2(.09,.035))+
-                   schist*(bed.x*.75-bed.z*.52)+1.08*macro.g+1.24*ledge.g+.31*chips.g+.106*grit.r;
-        float strata=texture2D(grain,vec2(.30*(bed.x+.69*bed.z),2.1*seam+.51*chips.b)/256.).r;
-        float cleft=1.-smoothstep(.25,.50,ledge.r+.42*(chips.r-.5));
-        float fissure=1.-smoothstep(.20,.46,.65*chips.r+.35*strata);
-        float dryEdge=point.y+.18*(chips.g-.5);
-        float wet=1.-smoothstep(.05,1.3,dryEdge);
-        float up=abs(base.y);
+        ${rockLayers}
         float stone=min(1.,feature);
         // The orthophoto is north-up in the marker's projected frame.
         vec2 en=mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bed.xz+vec2(0.,29.));
@@ -1642,16 +1663,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         float dryStone=mix(.68,.418,schist)+.44*clamp(lightness-.53,-.28,.31);
         rock=mix(rock,tint*dryStone,.44*exposed*smoothstep(.08,.30,lightness));
         rock=mix(rock,vec3(.52,.48,.445),stone*.72*(1.-schist));
-        float relief=.36*macro.b+.53*chips.g+.18*strata+.21*grit.g+.66*ledge.g-.51*fissure-.34*cleft;
-        rock*=max(.17,1.+(.88+.24*schist-.32*stone)*(relief-.97));
-        vec2 seamXY=bed.xz+bed.y*vec2(.19,-.32);
-        float joint=abs(sin(.84*seamXY.x+.54*seamXY.y+2.4*macro.r+1.06*chips.b+.42*grit.g));
-        float gouge=1.-smoothstep(.06,.36,joint);
-        // Fracture shadows run across exposed beds and break up in the talus.
-        float band=smoothstep(.14,.47,strata+.28*(grit.g-.5));
-        rock*=mix(.83,1.04,band)*(1.-.075*gouge-.44*wet);
-        rock*=1.-stone*(.18+.22*gouge+.21*fissure+.26*(1.-smoothstep(0.,3.,point.y)))*(1.-.55*outcrop);
-        rock*=1.+stone*(.29*(grit.b-.5)+.32*(chips.r-.5)+.28*(strata-.5));
+        ${rockWear}
         // A narrow damp edge follows the same swash envelope as the moving film.
         float mark=point.y-foreshore*swashReach(foreshore)+.28*(macro.r-.5)+.13*(ledge.b-.5)+.046*(chips.g-.5);
         float damp=mix(wet,1.-smoothstep(-.11,.11,mark),.46);
@@ -2719,7 +2731,9 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
             sea*=1.-.27*contact;
             contact*=mix(.19,1.,exposure)*smoothstep(.1,1.1,stackFrame.w);
             sea=mix(sea,vec3(.76,.89,.88),contact*smoothstep(-.26,.33,froth+.13));
-            c=mix(c,sea,stackFrame.z*(1.-smoothstep(.0,.2,world.y))*(1.-smoothstep(240.,950.,r)));
+            float closeSea=stackFrame.z*(1.-smoothstep(240.,950.,r));
+            float wash=smoothstep(0.,.12,stackFrame.z)*(1.-smoothstep(680.,950.,r));
+            c=mix(c,sea,mix(closeSea,wash,contact)*(1.-smoothstep(.0,.2,world.y)));
           }
           float close=morph*(1.-smoothstep(3600.,8200.,length(world-cameraPosition)));
           float landMask=smoothstep(1.,8.,world.y);
@@ -2772,37 +2786,49 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   // survey. Reuse the local outline and profile in regional metres.
   let landmarks;
   function regionalStacks(){
-    const vertices=[],indices=[],seen=new Set(),summits=[];
+    const vertices=[],indices=[],frames=[],seen=new Set(),summits=[];
     for(const m of markers) for(const rock of survey.rocks[m.spot.id]){
+      if(!rock.grid && (!rock.way || seen.has(rock.way)))continue;
+      // Anchor the grain to the same beach coordinates at both scales.
+      const a=m.spot.facing*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+      function add(x,h,y){
+        vertices.push(m.x+x,h,m.z-y);
+        frames.push(c*x-s*y,-29-s*x-c*y,c,s);
+      }
       if(rock.grid){
         const g=rock.grid, i=g.dm.indexOf(Math.max(...g.dm));
         const col=i%g.n,row=Math.floor(i/g.n);
         const radius=Math.max(g.dx*Math.max(col,g.n-1-col),g.dy*Math.max(row,g.dm.length/g.n-1-row));
         const span=16*Math.ceil((radius+8)/8);
         summits.push({id:m.spot.id,x:m.x+g.x+g.dx*col,z:m.z-g.y-g.dy*row,height:rock.top,span});
-        surveyedStack(vertices,indices,g,(x,h,y)=>vertices.push(m.x+x,h,m.z-y));
+        surveyedStack(vertices,indices,g,add);
         continue;
       }
-      if(!rock.way || seen.has(rock.way))continue;
       seen.add(rock.way);
       const [east,north]=rock.xy, outline=rock.outline.slice();
       if(outline[0].every((v,i)=>v===outline.at(-1)[i])) outline.pop();
       summits.push({id:m.spot.id,x:m.x+east,z:m.z-north,height:rock.top});
-      raisedStack(vertices,indices,{outline,east,north,height:rock.top,foot:rock.foot??-3,needle:true},
-                  (x,h,y)=>vertices.push(m.x+x,h,m.z-y));
+      raisedStack(vertices,indices,{outline,east,north,height:rock.top,foot:rock.foot??-3,needle:true},add);
     }
     const geo=new T.BufferGeometry();
     geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+    geo.setAttribute('rockFrame',new T.Float32BufferAttribute(frames,4));
     geo.setIndex(indices);
     geo.computeVertexNormals();
     const mesh=new T.Mesh(geo,new T.ShaderMaterial({
       side:T.DoubleSide,transparent:true,uniforms:{seaLevel,sceneTint,opacityScale,detail,stackSun,grain:{value:grain}},
       vertexShader:`
         uniform float seaLevel;
+        attribute vec4 rockFrame;
+        uniform vec3 stackSun;
         varying vec3 world,slope,bed;
+        varying float incidence;
         void main(){
-          bed=position;
-          slope=normal;
+          bed=vec3(rockFrame.x,position.y,rockFrame.y);
+          // Rotate the projection weights with the grain, keeping sunlight in world space.
+          float c=rockFrame.z,s=rockFrame.w;
+          slope=vec3(c*normal.x+s*normal.z,normal.y,-s*normal.x+c*normal.z);
+          incidence=dot(normal,stackSun);
           world=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,seaLevel,0.);
           gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
         }`,
@@ -2810,18 +2836,19 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         uniform float detail,opacityScale;
         uniform sampler2D grain;
         varying vec3 world,slope,bed;
-        uniform vec3 stackSun;
+        varying float incidence;
+        ${grain3}
         void main(){
           if(detail>0. || world.y<0.) discard;
-          vec2 uv=vec2(bed.x+.37*bed.z,bed.y);
-          float seams=texture2D(grain,uv*vec2(.024,.007)).r;
-          float side=dot(normalize(slope),stackSun);
-          vec3 grainy=texture2D(grain,uv*vec2(.037,.129)).rgb-.5;
-          vec3 crack=texture2D(grain,uv*vec2(.004,.043)+seams*.004).rgb-.5;
-          seams+=.52*grainy.x+.48*crack.y;
-          seams-=.25*smoothstep(.21,.44,abs(crack.x+.18*grainy.y));
-          vec3 c=vec3(.32,.29,.245)*(.43+.41*side+.53*seams);
-          c*=.46+.54*smoothstep(.15,2.5,world.y+seams+grainy.b);
+          // Both regional landmarks are Arrifana schist. Keep the same
+          // joints and wet edge as the close view without its photo pass.
+          const float schist=1., stone=1., outcrop=0.;
+          vec3 point=world;
+          ${rockLayers}
+          vec3 rock=vec3(.355,.319,.286);
+          ${rockWear}
+          float direct=max(0.,(gl_FrontFacing ? incidence : -incidence)/max(.001,length(base)));
+          vec3 c=rock*(vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct);
           gl_FragColor=vec4(air(c,world,1.),opacityScale);
         }`
     }));
