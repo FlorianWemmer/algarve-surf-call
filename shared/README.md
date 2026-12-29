@@ -15,14 +15,14 @@
 - Mareta: -28%
 - Martinhal: -23%
 - Beliche: +23%
-- Praia da Rocha: +17%
-- Meia Praia: +13%
-- Luz: +8%
+- Praia da Rocha: +16%
+- Meia Praia: +10%
 - Barranco: +8%
 - Ingrina: +8%
 - Salema: +8%
 - Burgau: +8%
 - Porto de Mós: +8%
 - Vau: +8%
+- Luz: +7%
 - Tonel: +5%
 - Arrifana: +5%
