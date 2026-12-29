@@ -397,7 +397,7 @@ def verdict(odds, warning=0, thunder=0.0):
     """odds: [share of good sessions, share of wasted ones, average]. An orange warning or thunder about: never a plain go."""
     if warning >= 2:
         return "Look first"
-    return "Go" if odds and odds[0] >= .5 and odds[1] <= .2 and not thunder else "Maybe"
+    return "Go" if odds and odds[0] >= .45 and odds[1] <= .25 and not thunder else "Maybe"
 
 
 def lines(name, a, until, drive, base, score, face, near, text, p, crowd, odds, works, other):

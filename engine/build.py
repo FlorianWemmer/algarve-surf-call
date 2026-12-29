@@ -347,7 +347,7 @@ def main(now=None, keep=False, raw=None, write=True):
                 good = [kept] + [c for c in good if c != kept]
             cost = {id: c + few[id] - (STICK if kept and id == kept[2] else 0) for id, c in drive.items()}
             picks[lv] = {"spots": [c[2] for c in good[:3]]} if good else {"spots": [], "why": why_not({s["id"]: rows[s["id"]] or full[s["id"]] for s in spots}, lv, spots)}
-            sure = lambda id, a, b: model.odds(by_id[id], lv, out["hours"][id], zero + a, zero + b, lead, looks[id], **known(by_id[id], lv))
+            sure = lambda id, a, b: model.honest(model.odds(by_id[id], lv, out["hours"][id], zero + a, zero + b, lead, looks[id], **known(by_id[id], lv)))
             if good:                                                    # new for the page: how sure, when to turn round, and where to go then
                 top, w = by_id[good[0][2]], wins[good[0][2]]
                 picks[lv]["odds"] = {c[2]: sure(c[2], wins[c[2]]["from"], wins[c[2]]["to"]) for c in good[:3]}

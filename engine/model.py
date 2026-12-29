@@ -433,6 +433,15 @@ def odds(spot, level, hours, a, b, lead=0.0, looks=0, **known):
     return [round(sum(x >= GOOD for x in got) / len(got), 2), round(sum(x < WASTED for x in got) / len(got), 2), round(sum(got) / len(got), 1)]
 
 
+TRUST, OFTEN = .5, (.4, .3)      # how far our own odds are believed; how often sessions in surfable size were good and bad anyway (100 reports nobody selected, research/score_check.md)
+
+
+def honest(odds):
+    """The odds as we may state them. On old reports "0 in 100" came true in a third of the cases: the spread we price in is not all that can go
+    differently, and people differ. Half trust is a choice: the reports, with their coarse weather, would trust us even less."""
+    return [round(TRUST * odds[0] + (1 - TRUST) * OFTEN[0], 2), round(TRUST * odds[1] + (1 - TRUST) * OFTEN[1], 2), odds[2]]
+
+
 def works(spot, level, hours, a, b, **known):
     """(smallest, biggest) set waves in metres with which these hours are still worth it, everything else as forecast."""
     face = sum(hours[i]["face"] for i in range(a, b)) / (b - a)

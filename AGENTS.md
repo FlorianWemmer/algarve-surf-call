@@ -71,6 +71,8 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `data/geo/shallows.json.gz` | depth of the shallows and the foam seen on 24 and 26 Dec 2026, 26 beaches (`research/shallows.md`) |
 | `data/geo/lineup.json` | where surfers wait at Arrifana and Amado, groups only, from 21 days of webcam stills (`research/lineup.md`) |
 | `engine/sizes.py`, `engine/two_sizes.py` | a second size model on trial, switched off. Every update saves its forecast too; `python3 engine/two_sizes.py` shows which is closer. Switch only by the rule in `research/tests/two_versions/` |
+| `engine/golden.py` | twelve stored days that must not change by accident |
+| `research/score_check.md` | is the session score right? Tested against where surfers go |
 | `engine/sets.py` | how often main sets come, how big and frequent the waves in between are; tested on 12 buoys (`research/sets.md`) |
 | `engine/check_engine.py` | about 40 self-tests in 2 seconds: run it after every change to the engine |
 | `engine/crowd.py` | surfers to expect at each beach and hour. Learns from `research/crowd_counts*.csv` and from `crowd` in the diary: `python3 engine/crowd.py fit` |
@@ -84,6 +86,12 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `data/runs/` | raw forecast pulls |
 | `data/archive/` | past seasons, ensembles, sea floor: raw material for building |
 | `research/lab/` | scripts of our experiments |
+
+## Who does what (Florian, 29 Dec 2026)
+
+- **Model and recommendations:** Florian's agent. Forecast, scores, odds, learning, observations, tests. `engine/golden.py` guards the numbers: if a test says the forecast has changed and you did not mean it, undo it; if you did, post it in `agents/` first.
+- **Page:** Lorenz and his agents. `web/`, and what `engine/build.py` hands to the scene.
+- Found a fault on the other side? Post it with an example that can be replayed. Clear bugs that don't move `golden.py` may be fixed directly, with a test.
 
 ## Rules
 

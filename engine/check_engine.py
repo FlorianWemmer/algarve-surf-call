@@ -2,7 +2,7 @@
 
 Each check guards against a fault that once sent, or could have sent, people to the wrong beach. Run it after every change to engine/.
 """
-import copy, gzip, itertools, json, math, sys, tempfile
+import copy, gzip, itertools, json, math, os, subprocess, sys, tempfile
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
@@ -406,6 +406,12 @@ def live():
     check("no camera whose owner forbids it is embedded", all(("youtube" in c["url"]) == c["embed"] and "beachcam" not in c["url"] for c in cams))
 
 
+def unchanged():
+    """The forecast itself, on twelve stored days."""
+    got = subprocess.run([sys.executable, str(model.ROOT / "engine/golden.py")], capture_output=True, text=True, env={k: v for k, v in os.environ.items() if k != "SURF_SIZE"})      # on its own: the group's taste must not matter
+    check("the forecast has not changed by accident (meant and proven? python3 engine/golden.py write)", got.returncode == 0, (got.stdout or got.stderr)[-300:])
+
+
 def trial():
     """The comparison of the two size models (engine/two_sizes.py) on made-up days."""
     with tempfile.TemporaryDirectory() as d:
@@ -452,7 +458,7 @@ def trial():
 
 
 if __name__ == "__main__":
-    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, live):
+    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, live, unchanged):
         part()
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))

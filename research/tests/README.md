@@ -37,7 +37,7 @@ Mind: most films are edited and show picked waves on good days, so sizes lie clo
 | Size with 18 more days of 2015 | 50% off (40 to 62), usual size 49% |
 | On days called good / bad | seen / said 0.98 / 0.74 |
 | Flat days get the lower size | 94% of pairs |
-| Good days get the higher score | 69 to 72% of pairs, 64% at the same beach |
+| Good days get the higher score | 69 to 72% of pairs, **but that includes flat days: without them 59% (47 to 71), not proven** (`research/score_check.md`) |
 | Clean water gets the better wind score | 87% of pairs |
 | Close-outs get the higher risk | 58% of pairs: hardly better than chance |
 
