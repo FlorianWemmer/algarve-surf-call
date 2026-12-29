@@ -179,7 +179,9 @@ varying vec3 world;
 varying vec3 swellNormal;
 varying vec4 crest;
 uniform vec3 reef;
-uniform sampler2D bathymetry;
+uniform sampler2D bathymetry, shoreView;
+uniform mat4 shoreMatrix;
+uniform float shoreWeight;
 uniform vec4 bedFrame;
 uniform float tide;
 void main(){
@@ -211,10 +213,25 @@ void main(){
   float transmission = exp(-.44*column/max(.55,v.y));
   body = mix(body,vec3(.29,.63,.56),transmission*.76);
   body *= .74 + .3*n.y + .35*n.z;
-  vec3 c = mix(body,sky(ray),fresnel);
+  vec3 bounce=sky(ray);
+  float visibility=1.;
+  if (shoreWeight>0.) {
+    // Project a flat-water reflection, then perturb it by the difference
+    // between the surface and flat reflected rays. Fade off-screen samples.
+    vec3 delta=ray-vec3(-v.x,v.y,-v.z);
+    vec3 samplePoint=vec3(p.x,0.,p.y)+delta*(.24*min(r,60.));
+    vec4 projected=shoreMatrix*vec4(samplePoint,1.);
+    vec2 ndc=projected.xy/max(.05,projected.w);
+    float gain=shoreWeight*smoothstep(.1,1.,projected.w)*(1.-smoothstep(.88,.995,max(abs(ndc.x),abs(ndc.y))));
+    gain*=smoothstep(-.04,.06,ray.y);
+    vec4 shore=texture2D(shoreView,ndc*.5+.5);
+    visibility=1.-gain*shore.a;
+    bounce=bounce*visibility+gain*shore.rgb;
+  }
+  vec3 c = mix(body,bounce,fresnel);
   float sun = max(dot(ray,normalize(vec3(.42,.23,-1.))),0.);
   float spread = 1.+wind*2.+3.*smoothstep(50.,260.,r);
-  c += vec3(1.,.89,.7)*pow(sun,500./spread)*(1.65/spread);
+  c += vec3(1.,.89,.7)*pow(sun,500./spread)*(1.65/spread)*visibility;
   // Broken white water stretches shoreward and fragments into smaller patches.
   vec2 driftFoam = p-vec2(.12,1.12)*clock;
   float eddy = noiseAt(driftFoam*.23)+.4*noiseAt(driftFoam*.59);
@@ -481,6 +498,7 @@ function headlands(T, spot, grain, reef, tide) {
         vec3 eye=normalize(cameraPosition-point);
         float grazing=1.-clamp(dot(n,eye),0.,1.);
         colour=mix(colour,vec3(.74,.81,.87),wet*sand*.42*grazing*grazing);
+        if (cameraPosition.y<0. && point.y<0.) discard;
         gl_FragColor=vec4(air(colour,point,1.),1.);
       }`
   }));
@@ -498,6 +516,7 @@ function makeRider(T,scene,sea) {
       uniform vec3 anchor, waiting, waitingPose;
       uniform vec2 angles, dive, waitingDive;
       varying vec3 tint;
+      varying float level;
       void main(){
         vec4 unused;
         vec3 origin=mix(anchor,waiting,lineup);
@@ -516,10 +535,16 @@ function makeRider(T,scene,sea) {
         vec3 p = centre + basis*(instanceMatrix*vec4(position,1.)).xyz;
         mat3 m = mat3(instanceMatrix);
         vec3 n = normalize(basis*m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
+        level=p.y;
         tint = instanceColor*(.56+.44*max(0.,dot(n,normalize(vec3(.5,1.,-.3))))) + .09*pow(1.-abs(dot(normalize(cameraPosition-p),n)),3.);
         gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
       }`,
-    fragmentShader:'varying vec3 tint; void main(){ gl_FragColor=vec4(tint,1.); }'
+    fragmentShader:`varying vec3 tint;
+      varying float level;
+      void main(){
+        if (cameraPosition.y<0. && level<0.) discard;
+        gl_FragColor=vec4(tint,1.);
+      }`
   });
   const model = new T.Group();
   scene.add(model);
@@ -1005,7 +1030,40 @@ function oceanScene(T, canvas) {
   sea.frustumCulled = false;
   const spray = crestSpray(T,uniforms);
   waterGroup.add(sea,spray);
-  const paddle = makeRider(T,waterGroup,uniforms);
+  // Reflect only the cliffs and riders. The water already shades the sky.
+  const reflected = new T.Group();
+  waterGroup.add(reflected);
+  const paddle = makeRider(T,reflected,uniforms);
+  const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
+  const targetView = new T.WebGLRenderTarget(1,1);
+  uniforms.shoreView={value:targetView.texture};
+  uniforms.shoreMatrix={value:new T.Matrix4()};
+  uniforms.shoreWeight={value:0};
+  renderer.setClearColor(0,0);
+  mirror.up.set(0,-1,0);
+  let mirroredTime=-Infinity;
+  function reflectCoast(focus,floor,near) {
+    const strength=near*(1-smoothstep(view.r,120,240))*(1-smoothstep(view.pitch,.62,1.18));
+    uniforms.shoreWeight.value=strength;
+    if (!strength) return;
+    mirror.position.copy(camera.position);
+    mirror.position.y*=-1;
+    mirror.lookAt(focus.x,-floor,focus.z);
+    mirror.projectionMatrix.copy(camera.projectionMatrix);
+    mirror.updateMatrixWorld();
+    vp.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);
+    const time=uniforms.clock.value;
+    // Static/paused views reuse the previous pass. Update the smaller
+    // animated reflections at half rate unless the camera is moving.
+    if (vp.equals(uniforms.shoreMatrix.value) && time-mirroredTime<.06 && time>=mirroredTime) return;
+    mirroredTime=time;
+    uniforms.shoreMatrix.value.copy(vp);
+    const scale=320/Math.max(canvas.width,canvas.height);
+    targetView.setSize(Math.max(1,Math.round(canvas.width*scale)),Math.max(1,Math.round(canvas.height*scale)));
+    renderer.setRenderTarget(targetView);
+    renderer.render(reflected,mirror);
+    renderer.setRenderTarget(null);
+  }
 
   const overview = coastView(T,scene,camera,invalidate,selectBeach);
   const {clamp,lerp,smoothstep} = T.MathUtils;
@@ -1085,6 +1143,7 @@ function oceanScene(T, canvas) {
       spray.visible = uniforms.face.value>.25 && camera.position.lengthSq()<180*180;
       uniforms.pixelHeight.value=canvas.height;
       if (near>0) paddle();
+      reflectCoast(focus,floor,near);
       renderer.render(scene,camera);
     }
     if ((moving && waterGroup.visible) || flight || view.r!==target) frame=requestAnimationFrame(render);
@@ -1255,10 +1314,11 @@ function oceanScene(T, canvas) {
       return;
     }
     fitted=false;
+    mirroredTime=-Infinity; // A paused hour or level change also moves the riders.
     const fresh=beach?.spot!==spot;
     if (fresh) {
       if (coast) {
-        waterGroup.remove(coast);
+        reflected.remove(coast);
         coast.geometry.dispose();
         coast.material.dispose();
       }
@@ -1269,7 +1329,7 @@ function oceanScene(T, canvas) {
       const bed=coast.geometry.attributes.position;
       for (let i=0;i<bottom.image.data.length;i++) bottom.image.data[i]=clamp(Math.round(10*bed.getY(i))+180,0,255);
       bottom.needsUpdate=true;
-      waterGroup.add(coast);
+      reflected.add(coast);
     }
     const period = h[5] || 8;
     uniforms.tide.value = day().sea[S.hour];
