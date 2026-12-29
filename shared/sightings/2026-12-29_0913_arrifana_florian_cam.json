@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-29",
+ "from": "09:13",
+ "to": "09:54",
+ "spot": "arrifana",
+ "source": "cam",
+ "live": true,
+ "shape": "open",
+ "waves_seen": 44,
+ "waves_closed": 6,
+ "waves_open": 35,
+ "short": "seen live 09:13 to 09:54: 35 of 41 clear waves open, 6 closed out.",
+ "notes": "Counted wave by wave in six stretches of live video, waves below half the main sets left out, 3 unclear. One look at one tide, not six. The reader had seen our 15% in the table of rules.",
+ "by": "Florian",
+ "predicted_m": 1.71,
+ "model_m": 1.68
+}
