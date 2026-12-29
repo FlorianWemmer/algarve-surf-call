@@ -484,6 +484,7 @@ function route() {
   swift = false;
   shown = location.hash || '#/';
   if (back || !from) scrollTo(0, places[step] || 0); else if (moved) scrollTo(0, 0);
+  places[step] = scrollY;
   // Back on the board the beach you came from has the focus, everywhere else the page.
   const row = from === 'beach' && S.view === 'home' && $('ranking').querySelector(`[data-spot="${left}"]`);
   if (from && moved) (row || $('main')).focus({preventScroll: true});
@@ -573,7 +574,8 @@ function toDay(i) {
     $('days').querySelector('[aria-current]')?.focus({preventScroll: true});
     return;
   }
-  go(S.view === 'beach' ? address(S.spot) : address('', {b: S.pick}), true);
+  const h = S.timed && day().light.includes(D.hours[S.hour]) && !(D.hours[S.hour] + 1 <= (clockNow(i) ?? -1)) ? D.hours[S.hour] : null;
+  go(S.view === 'beach' ? address(S.spot, {h}) : address('', {b: S.pick, h}), true);
   $('days').querySelector('[aria-current]')?.focus({preventScroll: true});
 }
 
@@ -806,7 +808,7 @@ const tone = (pairs, h) => once(`tone${S.day}|${h}|` + pairs.map(([who, id]) => 
 function track(r, pairs, danger) {
   const now = clockNow(S.day) ?? -1, L = day().light, [who, id] = pairs[0], mine = pairs.length === 1 && who === profile;      // for one surfer the same colours as on the page of the beach
   const block = r.from == null ? '' : `<b class="${danger ? 'look' : 't' + tier(r.score)}" style="grid-column:${Math.max(1, L.indexOf(r.from) + 1)}/span ${L.filter(h => h >= r.from && h < r.to).length || 1}"></b>`;
-  return `<span class="track${day().conf === 'low' ? ' unsure' : ''}">${L.map((h, k) => block && h >= r.from && h < r.to ? '' : `<i class="${h + 1 <= now ? 't0' : mine ? hue(id, D.hours.indexOf(h)) : tone(pairs, h).cls}" style="grid-column:${k + 1}"></i>`).join('')}${block}</span>`;
+  return `<span class="track${day().conf === 'low' ? ' unsure' : ''}">${L.map((h, k) => block && !danger && h >= r.from && h < r.to ? '' : `<i class="${h + 1 <= now ? 't0' : mine ? hue(id, D.hours.indexOf(h)) : tone(pairs, h).cls}" style="grid-column:${k + 1}"></i>`).join('')}${block}</span>`;
 }
 // The first fault is enough beside a name.
 const SHORT = [[/^No good hour|never fit together/, ''], [/^Waves that come close/, 'Waves close together'], [/^Some waves that break/, 'Waves break at once'], [/^Wind blows out/, 'Wind out to sea'], [/^The good hours are over/, 'Already over']];
@@ -837,41 +839,42 @@ const board = () => once('board' + S.day, () => {
 const onPicture = () => S.view === 'beach' || S.pick || !$('beach').hidden || !group() && good()[0]?.score >= FAIR || group() && plan().kind === 'one' ? S.spot : null;
 function drawList() {
   const d = day(), many = group(), all = many ? crowd() : [profile], early = d.conf === 'low' ? 'early' : '', tiles = many && all.length < 4, {list, rest, away} = board(), bare = !list.length;
-  const now = onPicture(), extra = now && !list.some(r => r.spot === now) && !away.has(now) && rest.find(r => r.spot === now);      // the beach on the picture always has its row
+  const now = onPicture(), open = rest.length && (S.rest || bare), extra = now && !list.some(r => r.spot === now) && !away.has(now) && !(open && wideScreen.matches) && rest.find(r => r.spot === now);      // the beach on the picture always has its row
   const row = r => {
     const fine = r.ok && r !== extra, who = many && fine ? all.filter((_, k) => r.good[k]) : all, look = many ? fine && who.some(x => lookFirst(S.day, r, x)) : fine && lookFirst(S.day, r);
     const scores = !fine ? score(null) : tiles ? all.map((x, i) => `<span class="sr">${esc(called(x))} </span>` + (r.good[i] ? score(r.scores[i], look ? 'look' : early) : elsewhen(x, r.spot))).join('') : score(r.score, look ? 'look' : early);
     const on = r.spot === now, go = on && !wideScreen.matches;
-    return `<li><a class="row${r.risk ? ' risk' : ''}" data-spot="${r.spot}"${fine ? ` data-from="${r.from}" data-to="${r.to}"` : ''} href="${wideScreen.matches || go ? address(r.spot, {p: null}) : address('', {b: r.spot})}"${on ? ' aria-current="true"' : ''}>${scores}<span class="nm"><b>${esc(spots[r.spot].name)}</b>${go ? icon('chevron-right', 18) : ''}</span>${fine ? `<span class="crowd">${many && !tiles ? suiting(r, all) : ''}</span><span class="wind"></span><span class="size"></span>` : `<span class="no">${esc(many ? 'Not for all of you' : whyNot(r))}</span>`}${track(fine ? r : {}, who.map(x => [x, r.spot]), look)}</a></li>`;
+    return `<li><a class="row${r.risk ? ' risk' : ''}" data-spot="${r.spot}"${fine ? ` data-from="${r.from}" data-to="${r.to}" data-open="${r.open ?? bestHour(d, r, who[0])}"` : ''} href="${wideScreen.matches || go ? address(r.spot, {p: null}) : address('', {b: r.spot})}"${on ? ' aria-current="true"' : ''}>${scores}<span class="nm"><b>${esc(spots[r.spot].name)}</b>${go ? icon('chevron-right', 18) : ''}</span>${fine ? `<span class="crowd">${many && !tiles ? suiting(r, all) : ''}</span><span class="wind"></span><span class="size"></span>` : `<span class="no">${esc(many ? 'Not for all of you' : whyNot(r))}</span>`}${track(fine ? r : {}, who.map(x => [x, r.spot]), look)}</a></li>`;
   };
   const safe = list.filter(r => !r.risk), risk = list.filter(r => r.risk), kinds = new Set(risk.map(r => facts(d, r.spot, profile, r).current?.tone === 'danger' ? 'current' : 'wind'));
   const danger = kinds.size > 1 ? 'Dangerous current or wind' : kinds.has('wind') ? 'Wind out to sea' : 'Dangerous current';
-  const name = (r, news) => `<li><a href="${address(r.spot, {p: null})}"><span>${esc(spots[r.spot].name)}</span>${news ? `<small${/^(Dangerous current|Current too strong|Wind out|Official)/.test(news) ? ' class="flag"' : ''}>${units(say(news))}</small>` : ''}</a></li>`;
+  const name = (r, news) => `<li><a href="${address(r.spot, {p: null})}"${r.spot === now ? ' aria-current="true"' : ''}><span>${esc(spots[r.spot].name)}</span>${news ? `<small${/^(Dangerous current|Current too strong|Wind out|Official)/.test(news) ? ' class="flag"' : ''}>${units(say(news))}</small>` : ''}</a></li>`;
   const groups = () => {
     const sorted = REASONS.map(() => []);
     for (const r of rest) { const w = many ? null : whyNot(r), k = many ? 0 : REASONS.findIndex(x => x[1].test(w)), [n, news] = many ? causeFor(r, all) : [k, REASONS[k][2](w)]; sorted[n].push(name(r, news)); }
     return `<div class="why">${sorted.map((x, k) => !x.length ? '' : bare ? `<details data-why="${k}"${S.why.has(k) ? ' open' : ''}><summary><h3${k === 2 ? ' class="flag"' : ''}>${REASONS[k][0]}</h3><span>${x.length}</span>${icon('chevron-down', 20)}</summary><ul>${x.join('')}</ul></details>` : `<section><h3${k === 2 ? ' class="flag"' : ''}>${REASONS[k][0]}</h3><ul>${x.join('')}</ul></section>`).join('')}</div>`;
   };
   const more = `${rest.length} ${many ? (rest.length === 1 ? 'beach suits' : 'beaches suit') + ' none of you' : rest.length === 1 ? 'more beach' : 'more beaches'}`;
-  $('ranking').innerHTML = `<div class="rows${tiles ? ' tiles' : many ? ' suits' : ''}${early ? ' far' : ''}" style="--n:${d.light.length};--p:${tiles ? all.length : 1}">${tiles && list.length ? `<div class="heads" aria-hidden="true">${all.map(face).join('')}</div>` : ''}${safe.length ? `<ul>${safe.map(row).join('')}</ul>` : ''}${risk.length ? `<h3 class="danger">${icon('warning', 20)}${danger}</h3><ul>${risk.map(row).join('')}</ul>` : ''}${extra ? `<ul>${row(extra)}</ul>` : ''}</div>
-    ${rest.length && !bare ? `<button class="more" data-rest aria-expanded="${S.rest}">${more}${icon('chevron-down', 20)}</button>` : ''}${rest.length && (S.rest || bare) ? groups() : ''}`;
+  $('ranking').innerHTML = `<div class="rows${tiles ? ' tiles' : many ? ' suits' : ''}${early ? ' far' : ''}${finished(S.day) ? ' over' : ''}" style="--n:${d.light.length};--p:${tiles ? all.length : 1}">${tiles && list.length ? `<div class="heads" aria-hidden="true">${all.map(face).join('')}</div>` : ''}${extra ? `<ul class="own">${row(extra)}</ul>` : ''}${safe.length ? `<ul>${safe.map(row).join('')}</ul>` : ''}${risk.length ? `<h3 class="danger">${icon('warning', 20)}${danger}</h3><ul>${risk.map(row).join('')}</ul>` : ''}</div>
+    ${rest.length && !bare ? `<button class="more" data-rest aria-expanded="${S.rest}">${more}${icon('chevron-down', 20)}</button>` : ''}${open ? groups() : ''}`;
   drawNow();
 }
 // What the board says about the chosen hour: called for every step of the line, so it only changes words.
 const arrowFor = (id, x) => x[1] == null ? '' : `<span class="way" style="rotate:${Math.round((x[3] ?? 0) + 540 - spots[id].facing) % 360}deg">${icon('arrow-up', 16)}</span>`;
+const gusty = x => x[2] >= 18 && x[2] >= 1.5 * x[1];      // as in facts.js
 // What makes an hour dangerous for this person, in two words, or nothing.
 const peril = (id, h) => { if (!perilous(id, h) || !alive(id)) return ''; const f = F.at(day(), h, id, profile); return f.current?.tone === 'danger' ? f.current.value.split(',')[0].replace(/ current$/i, '') + ' current' : 'Wind out to sea'; };
 function drawNow() {
-  const d = day(), h = S.hour, k = d.light.indexOf(D.hours[h]);
-  $('home').style.setProperty('--k', k);
+  const d = day(), free = !S.timed, k = d.light.indexOf(D.hours[S.hour]);
+  $('home').style.setProperty('--k', k); $('home').classList.toggle('free', free);
   for (const row of $('ranking').querySelectorAll('.row')) {
-    const id = row.dataset.spot, x = at(id, h), put = (name, html, tone) => { const el = row.querySelector('.' + name); if (el && !(name === 'crowd' && el.firstChild?.className === 'faces')) { el.innerHTML = html; if (name === 'wind') el.dataset.tone = tone || ''; } };
-    row.classList.toggle('off', row.dataset.from != null && !(D.hours[h] >= +row.dataset.from && D.hours[h] < +row.dataset.to));      // the score is that of other hours
+    const id = row.dataset.spot, h = free && row.dataset.open != null ? +row.dataset.open : S.hour, x = at(id, h), put = (name, html, tone) => { const el = row.querySelector('.' + name); if (el && !(name === 'crowd' && el.firstChild?.className === 'faces')) { el.innerHTML = html; if (name === 'wind') el.dataset.tone = tone || ''; } };
+    row.classList.toggle('off', !free && row.dataset.from != null && !(D.hours[h] >= +row.dataset.from && D.hours[h] < +row.dataset.to));      // the score is that of other hours
     if (!covered(x)) { put('size', '–'); put('wind', ''); put('crowd', ''); continue; }
     const f = F.at(d, h, id, profile), range = d.conf === 'low' && F.row(d, id, profile, {spot: id, from: D.hours[h], to: D.hours[h] + 1})?.size?.range, bad = row.dataset.from != null && peril(id, h);
     row.classList.toggle('peril', !!bad);
     put('size', units(range || metres(x[0])));
-    put('wind', bad ? `${icon('warning', 16)}<span>${bad.startsWith('Wind') ? 'Wind' : 'Current'}</span>` : `<span class="sr">${say(f.wind?.value ?? '')} </span>${x[1]}${arrowFor(id, x)}`, bad ? 'danger' : f.wind?.tone);
+    put('wind', bad ? `${icon('warning', 16)}<span>${bad.startsWith('Wind') ? 'Wind' : 'Current'}</span>` : `<span class="sr">${say(f.wind?.value ?? '')} </span>${x[1]}${gusty(x) ? `<span class="gust">–${x[2]}</span>` : ''}${row.hasAttribute('aria-current') ? '<span class="unit">km/h</span>' : ''}${arrowFor(id, x)}`, bad ? 'danger' : gusty(x) && f.wind?.tone === 'good' ? 'ok' : f.wind?.tone);
     put('crowd', bad ? '' : f.crowd ? say(f.crowd.value ?? f.crowd.text) : '');
   }
   warnHour();
@@ -895,12 +898,12 @@ $('ranking').onclick = e => {
   choose(row.dataset.spot, e.detail && e.target.closest('.track') ? hourAt(e.clientX) : null);
 };
 // A tap on a name shows this beach, a tap on its line this beach at that hour. On a phone a second tap on the name opens its page.
-function choose(id, h) {
+function choose(id, h, leaf) {
   const here = id === onPicture(), wide = wideScreen.matches;
   if (here && h != null) return setHour(h);
-  S.timed = true;
-  const clock = D.hours[h ?? S.hour];
-  if (wide || here) go(address(id, {h: clock, p: null}), S.view === 'beach'); else go(address('', {b: id, h: clock}), !!S.pick);
+  if (h != null) S.timed = true;
+  const clock = h != null ? D.hours[h] : S.timed ? D.hours[S.hour] : null;
+  if (wide || here) go(address(id, {h: clock, p: null}), leaf && S.view === 'beach'); else go(address('', {b: id, h: clock}), leaf && !!S.pick);
 }
 // Drawn sideways across the board the line of time follows, up and down still scrolls (touch-action in app.css).
 $('ranking').addEventListener('pointerdown', e => { pull = e.isPrimary && !e.button && e.target.closest('.rows') ? {x: e.clientX, y: e.clientY} : null; });
@@ -915,13 +918,22 @@ $('ranking').addEventListener('pointermove', e => {
 });
 $('ranking').addEventListener('pointercancel', () => { pull = null; });
 $('ranking').addEventListener('dragstart', e => e.preventDefault());
+let tug = null;
+$('hour').addEventListener('pointerdown', e => { tug = e.isPrimary && !e.button && e.target.closest('.axis') ? {x: e.clientX, y: e.clientY} : null; });
+$('hour').addEventListener('pointermove', e => {
+  if (!e.buttons || !tug) return;
+  if (!tug.on) { if (Math.abs(e.clientX - tug.x) < 8 || Math.abs(e.clientX - tug.x) < Math.abs(e.clientY - tug.y)) return; tug.on = true; $('hour').setPointerCapture(e.pointerId); }
+  const h = hourAt(e.clientX); if (h !== S.hour) setHour(h);
+});
+$('hour').addEventListener('click', e => { if (!e.target.closest('.axis')) return; if (!tug?.on && e.detail) setHour(hourAt(e.clientX)); tug = null; });
+$('hour').addEventListener('pointercancel', () => { tug = null; });
 // Up and down on the board: the next beach.
 $('ranking').addEventListener('keydown', e => {
-  const by = {ArrowUp: -1, ArrowDown: 1}[e.key], row = e.target.closest('.row');
-  if (!by || !row) return;
-  const all = [...$('ranking').querySelectorAll('.row')], next = all[all.indexOf(row) + by];
+ const by = {ArrowUp: -1, ArrowDown: 1}[e.key], all = [...$('ranking').querySelectorAll('.row')], row = e.target.closest('.row') || all.find(x => x.hasAttribute('aria-current'));
+  if (!by || !all.length || e.target.closest('.why')) return;
+  const next = row ? all[all.indexOf(row) + by] : all[by > 0 ? 0 : all.length - 1];
   e.preventDefault();
-  if (next) { const id = next.dataset.spot; next.focus(); choose(id); $('ranking').querySelector(`[data-spot="${id}"]`)?.focus({preventScroll: true}); }
+  if (next) { const id = next.dataset.spot; next.focus(); choose(id, null, true); $('ranking').querySelector(`[data-spot="${id}"]`)?.focus({preventScroll: true}); }
 });
 // A swipe across the picture: the next beach of the board.
 let swipe = null;
@@ -930,7 +942,7 @@ $('hero').addEventListener('pointerup', e => {
   const x = swipe && e.clientX - swipe.x;
   if (!x || Math.abs(x) < 48 || Math.abs(x) < 2 * Math.abs(e.clientY - swipe.y)) return void (swipe = null);
   swipe.on = true;
-  const all = board().list.map(r => r.spot), k = all.indexOf(S.spot), next = all[k < 0 ? 0 : k + (x < 0 ? 1 : -1)], clock = D.hours[S.hour];
+  const all = board().list.map(r => r.spot), k = all.indexOf(S.spot), next = all[k < 0 ? 0 : k + (x < 0 ? 1 : -1)], clock = S.timed ? D.hours[S.hour] : null;
   if (next) go(S.view === 'beach' ? address(next, {h: clock}) : address('', {b: next, h: clock}), S.view === 'beach' || !!S.pick);
 });
 $('hero').addEventListener('click', e => { if (swipe?.on) { swipe = null; e.preventDefault(); e.stopPropagation(); } }, true);
@@ -1510,12 +1522,14 @@ function drawSlide(box) {
 }
 // The light of the hour, from the height of the sun the 3D view uses too: warm below 14 degrees, warmest on the horizon, half as much under clouds.
 // Pages without a wave take the hour it is now.
+let lighting = 0;
 function daylight() {
   const wave = !$('hero').hidden, d = wave ? day() : D.days[homeDay()], h = wave ? S.hour : Math.max(0, D.hours.indexOf(+localNow().slice(11, 13))), id = spots[S.spot] ? S.spot : D.spots[0].id;
   const [side, high] = d.solar?.[id]?.[h] ?? [], early = D.hours[h] < 13, grey = (d.sky?.[id]?.[h] ?? 0) > 2, warm = high == null ? 0 : Math.min(1, Math.max(0, (14 - high) / 12)) * (grey ? .8 : 1);
   const root = document.documentElement.style, seen = document.documentElement.dataset;
   // The whole page takes the light of the picture. Under clouds and haze the sky is pale, else it is blue enough for white words.
-  seen.light = wave && warm >= .4 ? 'dusk' : 'day'; seen.sky = seen.light === 'dusk' || !grey && (d.sky?.[id]?.[h] ?? 0) < 2 ? 'deep' : 'pale';
+  const lit = () => { seen.light = wave && warm >= .4 ? 'dusk' : 'day'; seen.sky = seen.light === 'dusk' || !grey && (d.sky?.[id]?.[h] ?? 0) < 2 ? 'deep' : 'pale'; };
+  clearTimeout(lighting); if (pull?.on || sliding) lighting = setTimeout(lit, 400); else lit();
   root.setProperty('--warm', warm.toFixed(2));
   root.setProperty('--sun', early ? '#ffbe85' : '#ff8636');
   root.setProperty('--dusk', early ? '#f0a7a0' : '#d1547c');
@@ -1532,7 +1546,7 @@ function setStage() {
   const glass = at(still ? $('card') : $('board')), tools = at(still ? $('tools').querySelector('button:not([hidden])') || $('tools') : $('controls').querySelector('button:not([hidden])'));
   const w = Math.round(frame.width), h = Math.round(frame.height), px = Math.round;
   const beside = still && wideScreen.matches, side = beside ? $('side').getBoundingClientRect().right - frame.left + 24 : Math.max(20, w * .04);
-  S.stage = {w, h, left: px(side), right: px(w - Math.max(20, w * .04)), bottom: px(beside ? h - 56 : (glass?.top ?? h * .85) - 12), corner: tools && {left: px(tools.left - 12), top: px(tools.top - 10)}, ...(still ? {sky: px(at($('answer')).bottom + 16)} : {roof: px(h * .22)})};
+  S.stage = {w, h, left: px(side), right: px(w - Math.max(20, w * .04)), bottom: px(beside ? h - 56 : (glass?.top ?? h * .85) - (still ? 36 : 12)), corner: tools && {left: px(tools.left - 12), top: px(tools.top - 10)}, ...(still ? {sky: px(at($('answer')).bottom + 16)} : {roof: px(h * .22)})};
   if (still) {      // the shade behind the words is as large as they are
     const words = Math.max(...[...$('answer').querySelectorAll('h1,.when,.line,.why')].map(x => { const r = document.createRange(); r.selectNodeContents(x); return r.getBoundingClientRect().right - frame.left; }), 0);
     if (words) { $('hero').style.setProperty('--wx', at($('answer')).left + 'px'); $('hero').style.setProperty('--ww', words - at($('answer')).left + 'px'); $('hero').style.setProperty('--wh', at($('answer')).bottom + 'px'); }

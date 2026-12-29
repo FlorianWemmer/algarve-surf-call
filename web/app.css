@@ -23,7 +23,7 @@
  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;
  --xs:14px;--m:16px;--l:20px;--h:24px;--xl:48px;
  --r:16px;--r-m:12px;--r-s:8px;--gut:16px;--pad:16px;--gap:16px;--max:1440px;--shadow:0 1px 2px #0b242d14,0 6px 20px #0b242d14}
-:root[data-light=dusk]{color-scheme:dark;--dye:color-mix(in oklab,#1f2530,var(--night) 14%);
+:root[data-light=dusk] :is(#answer,#tools,#top,#scene,#hero .over>.glass){color-scheme:dark;--dye:color-mix(in oklab,#1f2530,var(--night) 14%);
  --bg:color-mix(in oklab,var(--dye),#000 26%);--card:color-mix(in oklab,var(--dye),#fff 5%);--raise:color-mix(in oklab,var(--dye),#fff 10%);--sheet:color-mix(in oklab,var(--dye),#000 12%);--milk:rgb(from color-mix(in oklab,var(--dye),#000 12%) r g b/.7);
  --ink:#f5f4f7;--soft:#c5c8d2;--low:#ffffff2b;--low-ink:#ecedf1;--sea:#ffd0a6;--sea-ink:#2a1420;--sea-tint:#ffffff1a;--pick:#ffffff1f}
 *{box-sizing:border-box;min-width:0}
@@ -103,11 +103,11 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #hero::before{content:"";pointer-events:none;background:linear-gradient(rgb(var(--air)/var(--a)),rgb(var(--air)/calc(var(--a)*.86)) calc(var(--wh,190px)*.72),transparent calc(var(--wh,190px)*1.15))}
 @media(min-width:1024px){#hero::before{background:radial-gradient(ellipse calc(var(--ww,300px)*1.9) calc(var(--wh,220px)*1.6) at var(--wx,0px) 0,rgb(var(--air)/calc(var(--a)*1.2)),rgb(var(--air)/calc(var(--a)*1.1)) 45%,rgb(var(--air)/calc(var(--a)*.5)) 70%,transparent)}}
 /* On a computer the sea dissolves into the light of the page. */
-@media(min-width:1024px){#hero::after{content:"";pointer-events:none;background:linear-gradient(transparent calc(100% - 160px),var(--bg))}}
+
 .over{width:100%;min-width:0;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) calc(var(--s3) + var(--lap)) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}.over{touch-action:pan-y}
 /* Only the name stands on the open sky. Score, time and the one sentence lie on glass: no cliff and no cloud can swallow them. */
-#answer{margin-bottom:auto}#answer :is(h1,.lede){color:var(--word)}
+#answer{margin-bottom:auto}#answer :is(h1,.lede){color:var(--word)}[data-sky=deep] #answer .lede{text-shadow:0 0 12px rgb(var(--air)/.9),0 1px 2px rgb(var(--air)/.6)}
 .lede{font-size:var(--m);line-height:24px}
 #answer h1{letter-spacing:-.035em;line-height:1}
 /* One line on every phone: a long name is set a little smaller. */
@@ -261,7 +261,7 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 #card{border-radius:24px 24px 0 0;padding:var(--s2) var(--gut) var(--s2);margin-inline:calc(-1*var(--gut))}
 #hour{margin-top:var(--s2)}
 .slide.axis{height:36px;touch-action:pan-y}.axis .hrs{inset:0;gap:0 4px;align-items:center}.axis .hrs i{line-height:28px;border-radius:14px;color:var(--soft)}.axis .hrs .on{background:var(--on);color:var(--on-ink);font-weight:600}
-.axis input{--w:calc(100%/var(--n));left:calc(var(--w)/2 - var(--t)/2);width:calc(100% - var(--w) + var(--t));top:-4px;opacity:0}.axis:has(input:focus-visible) .on{outline:3px solid var(--sea);outline-offset:2px}
+.axis input{pointer-events:none;--w:calc(100%/var(--n));left:calc(var(--w)/2 - var(--t)/2);width:calc(100% - var(--w) + var(--t));top:-4px;opacity:0}.axis:has(input:focus-visible) .on{outline:3px solid var(--sea);outline-offset:2px}
 #home{background:var(--sheet);padding:var(--s1) max(var(--gut),env(safe-area-inset-right)) var(--s3) max(var(--gut),env(safe-area-inset-left))}
 .rows{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
 .row{position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-auto-rows:auto;align-items:center;gap:6px 12px;padding:10px 0 12px;color:inherit;text-decoration:none;line-height:24px;white-space:nowrap;-webkit-user-drag:none}
@@ -272,9 +272,10 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 .row .wind{display:flex;align-items:center;justify-content:end;gap:2px;min-width:40px}.way{display:grid}.way .ic{stroke-width:2.4}.wind[data-tone=good] .way{color:light-dark(#0c8a5f,var(--good))}.wind[data-tone=ok] .way{color:var(--ink)}.wind[data-tone=care] .way{color:light-dark(#b87900,var(--fair))}.wind[data-tone=danger] .way{color:var(--warn)}
 .track{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 4px;align-items:center;height:12px}
 .track i{grid-row:1;height:4px;border-radius:2px;background:var(--low)}.track b{grid-row:1;height:12px;border-radius:4px;background:var(--low)}
-.track .t4{background:light-dark(#2fb883,var(--top))}.track .t3{background:light-dark(#86d3b1,var(--good))}.track .t2{background:light-dark(#efc060,var(--fair))}.track .look{background:var(--risk)}
+.track b.look{background:none;box-shadow:inset 0 0 0 2px var(--risk)}.rows.over .score{background:var(--low);color:var(--low-ink);box-shadow:none}.rows .own{padding-bottom:var(--s1);margin-bottom:var(--s1);border-bottom:1px solid var(--line)}.row .unit{margin-left:2px}
+.track .t4{background:light-dark(#23a877,var(--top))}.track .t3{background:light-dark(#5fc39a,var(--good))}.track .t2{background:light-dark(#dba23a,var(--fair))}.row .gust{color:var(--soft);font-weight:400}.track .look{background:var(--risk)}
 .unsure i{opacity:.6}.unsure b[class]{background:none;box-shadow:inset 0 0 0 1.5px var(--ring,var(--soft))}.unsure b.t4{--ring:var(--top)}.unsure b.t3{--ring:var(--good)}.unsure b.t2{--ring:var(--fair)}
-.track::after{content:"";position:absolute;top:-3px;bottom:-3px;left:calc((100% + 4px)*(var(--k,0) + .5)/var(--n) - 3px);width:2px;border-radius:1px;background:var(--on);box-shadow:0 0 0 2px var(--sheet)}
+.free .track::after{display:none}.track::after{content:"";position:absolute;top:-3px;bottom:-3px;left:calc((100% + 4px)*(var(--k,0) + .5)/var(--n) - 3px);width:2px;border-radius:1px;background:var(--on);box-shadow:0 0 0 2px var(--sheet)}
 .score.other{background:none;color:var(--soft);font-weight:400}
 /* At an hour outside its best time the score of a row is pale: it belongs to other hours. A dangerous hour names itself in place of the wind. */
 .row .score{transition:opacity .15s}.row.off .score{opacity:.45}.row.peril .wind{color:var(--warn);font-weight:600;gap:4px}.row.peril .wind .ic{flex:none}
@@ -291,7 +292,7 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 .more{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);width:100%;min-height:56px;margin-top:var(--s1);border-top:1px solid var(--line);font-weight:600}
 .more .ic{color:var(--sea);transition:transform .2s}.more[aria-expanded=true] .ic{transform:rotate(180deg)}.more:hover{text-decoration:underline;text-underline-offset:4px}
 /* Not worth the way: sorted by the reason, the name on the left, what is still news on the right. */
-.why{display:grid;gap:var(--s4);padding-block:var(--s1) var(--s3)}.why a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;color:inherit;text-decoration:none;white-space:nowrap}.why a:hover span{text-decoration:underline;text-underline-offset:4px}
+.why{display:grid;gap:var(--s4);padding-block:var(--s1) var(--s3)}.why a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;color:inherit;text-decoration:none;white-space:nowrap}.why a[aria-current]{margin-inline:calc(-1*var(--s2));padding-inline:var(--s2);border-radius:var(--r-m);background:var(--raise);box-shadow:var(--rim);font-weight:600}.why a:hover span{text-decoration:underline;text-underline-offset:4px}
 .why small{font-size:var(--xs);color:var(--soft)}.why .flag{color:var(--warn);font-weight:600}
 .why:has(details){gap:0;padding:0}.why details{border-top:1px solid var(--line)}.why details[open]{padding-bottom:var(--s2)}
 .why summary{display:flex;align-items:center;gap:12px;min-height:48px;list-style:none;cursor:pointer}.why summary::-webkit-details-marker{display:none}.why summary h3{flex:1}.why summary span{color:var(--soft)}.why summary .ic{color:var(--sea);transition:transform .2s}.why [open]>summary .ic{transform:rotate(180deg)}
@@ -306,7 +307,7 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 #hour .stats{padding:var(--s1) 0 0}
 #board .stats{--w:2}
 @media(max-width:767px){#hour .stats,#board .stats{display:grid;grid-template-columns:calc((100% + 16px)*2/7) calc((100% + 16px)*2/7) minmax(0,1fr);gap:0}#board .stats{padding-inline:var(--s2)}:is(#hour,#board) .stats>div{padding:0;border:0}#hour .slide:not(.axis){margin-inline:calc(-1*var(--s2))}}
-.rows{container-type:inline-size}@container (max-width:352px){.row{column-gap:var(--s2)}.row .crowd{display:none}}@container (max-width:408px){.far .row .crowd{display:none}}      /* far ahead the size is a range and needs the room */
+.rows{container-type:inline-size}@container (max-width:352px){.row{column-gap:var(--s2)}.rows:not(.suits) .row .crowd,.suits .row .size{display:none}}@container (max-width:408px){.far .row .crowd{display:none}}      /* far ahead the size is a range and needs the room */
 @media(max-width:479px){#who:not(.first,.ask){padding-bottom:0}#who:not(.first,.ask)>#done{bottom:-1px;margin-inline:calc(-1*var(--gut));padding:var(--s2) var(--gut) calc(var(--s2) + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}#done .now .hrs{display:none}.mates .mm{display:none}[data-view=beach] #profile .word{display:none}[data-view=beach] #top #profile.many{padding-right:10px}}@media(max-width:379px){.mates:has(small) .ic{display:none}#done .now{gap:8px}#done .now b{font-size:var(--xs);letter-spacing:-.01em}#done .main{padding-inline:12px}}
 /* A phone and a tablet: the picture takes the upper half, the board the lower one. Scrolled, a strip of the waves stays with the days and the hours (keep() in app.js). */
 @media(max-width:1023px){
@@ -359,7 +360,7 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 .hours .lab{justify-self:start;padding-right:var(--s1)}
 .hours .c{grid-column:var(--c);grid-row:var(--row)}
 .hours .hh{color:var(--soft);line-height:32px}
-.hours .hh.sel{font-weight:600;background:var(--sea);color:var(--sea-ink);border-radius:var(--r-s)}
+.hours .hh.sel{font-weight:600;background:var(--on);color:var(--on-ink);border-radius:var(--r-s)}
 .hours .past{color:var(--soft);font-weight:400}
 /* What is over keeps its place on the clock and the tide, its numbers come back when it is chosen. */
 .ahead .past:not(.hh,.sel){color:transparent}.ahead .past:not(.sel) :is(.score,.wd){visibility:hidden}
@@ -375,7 +376,7 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 /* Sets as columns from the sand up, the size on top. */
 .hours .bar{display:grid;align-content:end;height:calc(var(--crest) + 24px)}
 .hours .bar::after{content:"";justify-self:center;width:min(24px,100% - 8px);height:var(--v);margin-top:2px;border-radius:4px 4px 0 0;background:color-mix(in oklab,var(--sea) 34%,var(--card))}
-.hours .sel .bar{font-weight:600}.hours .sel .bar::after{background:var(--sea)}
+.hours .sel .bar{font-weight:600}.hours .sel .bar::after{background:var(--on)}
 .hours .past .bar::after{background:color-mix(in oklab,var(--low) 60%,var(--card))}.hours .past.sel .bar::after{background:var(--soft)}
 .hours .wd{display:grid;justify-items:center;gap:2px;color:var(--soft)}.hours .wd .ic{stroke-width:2}
 .hours .sel .wd{font-weight:600;color:var(--ink)}
@@ -636,8 +637,8 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .over{max-width:none;padding:88px var(--edge) calc(var(--s3) + var(--lap)) calc(var(--edge) + var(--board) + 40px)}
  .when{font-size:var(--h)}.lede{font-size:var(--l);line-height:28px}#answer .line{font-size:var(--m);line-height:24px}#tools{margin:0}
  [data-view=home] #main:has(#beach[hidden]) #hero{min-height:100dvh;--lap:0px}      /* no beach to show in full: the picture has the whole window */
- #side{grid-area:1/2/3/3;position:sticky;top:var(--s4);z-index:2;margin:80px 0 var(--s4);max-height:calc(100dvh - 104px);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;border-radius:24px;background:var(--sheet);box-shadow:var(--rim)}
- #side::after{content:"";position:sticky;z-index:1;bottom:0;display:block;height:var(--s3);margin-top:calc(-1*var(--s3));background:linear-gradient(transparent,var(--sheet));pointer-events:none}      /* rows go on below the edge */
+ #side{grid-area:1/2/3/3;position:sticky;top:var(--s4);z-index:2;margin:80px 0 var(--s4);max-height:calc(100dvh - 104px);overflow:hidden auto;scrollbar-width:none;border-radius:24px;background:var(--sheet);box-shadow:var(--rim)}
+ #side .more{position:sticky;z-index:2;bottom:0;background:var(--sheet);box-shadow:0 -16px 16px -4px var(--sheet)}#side:has(.more)::after{display:none}#side::after{content:"";position:sticky;z-index:1;bottom:0;display:block;height:var(--s3);margin-top:calc(-1*var(--s3));background:linear-gradient(transparent,var(--sheet));pointer-events:none}      /* rows go on below the edge */
  #side #card{position:sticky;z-index:2;top:0;margin:0;padding:var(--s2) var(--s3);border-radius:0;background:var(--sheet);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}#side #home{padding:0 var(--s3) var(--s2);background:none}
  #main #beach{grid-area:2/4;margin:-40px 0 0;padding:0;--gut:0px;max-width:none;z-index:1}
  #foot{max-width:none;margin:0 var(--edge) 0 calc(var(--edge) + var(--board) + 40px);padding-inline:var(--s4)}
@@ -709,3 +710,13 @@ html:has(#who:not([hidden])){scroll-padding-bottom:88px}
 }
 @media(min-width:1700px){.wave small{min-height:0}}
 #scene:not([data-map]) #mapCredit{text-shadow:0 0 6px #04202b,0 0 2px #04202b}
+
+/* The details of a beach are one sheet in the colour of the board, sections parted by a hairline: the board and the beach are two calm surfaces. */
+#beach .lower{background:var(--sheet);border-radius:var(--r);gap:0;box-shadow:0 8px 28px light-dark(#06303c1f,#0000);overflow:clip}
+#beach .byhour{gap:0}
+#beach :is(.panel,#hourbar){background:none;box-shadow:none;border-radius:0}
+#beach #hourbar{margin:0}
+#beach .panel+.panel,#beach :is(#mapPanel,#checksPanel,#more){border-top:1px solid var(--line)}
+@media(min-width:1024px){#beach #camPanel{border-left:1px solid var(--line)}}
+@media(max-width:599px){#beach .lower{margin-inline:calc(-1*var(--gut));border-radius:0;box-shadow:none}}
+#beach .rail b{box-shadow:0 0 0 3px var(--sheet)}
