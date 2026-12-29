@@ -1230,9 +1230,11 @@ function makeRider(T,scene,sea) {
     const wipe = lane ? owners.fall===lane : caught && (rideFace>=1.5 || (rideFace>=.8 && sea.closing.value>=.6)) && set%2===1;
     const age = t-Math.min(.94,ride*.45);
     const flight = wipe ? Math.max(0,age) : 0;
-    const drop = caught ? (1-smooth(t,ride-.48,ride+.3))*(1-smooth(flight,.45,.94)) : 0;
+    // Let the legs trail through the splash before folding back onto the board.
+    const drop = caught ? (wipe ? 1-smooth(flight,.70,1.50) : 1-smooth(t,ride-.48,ride+.3)) : 0;
     const push = smooth(t,0,.72)*drop, stand = smooth(t,.62,1.2)*drop;
-    if (push>0 && wakeCount<2) sea.wakes.value[wakeCount++].set(anchor.x,anchor.z,angles.x,push);
+    const wake=push*(1-smooth(flight,0,.55));
+    if (wake>0 && wakeCount<2) sea.wakes.value[wakeCount++].set(anchor.x,anchor.z,angles.x,wake);
     const plant = smooth(t,-.2,0)*drop;
     const impact = smooth(flight,.56,.87), recovery = smooth(flight,1.18,2.55);
     const separation = smooth(flight,0,.68)*(1-recovery);
@@ -1252,7 +1254,8 @@ function makeRider(T,scene,sea) {
     falling = flight>0 && recovery<1;
     if (falling) {
       const launch = Math.min(3.4,1.85+.55*rideFace);
-      const rise = Math.max(-1.3,flight*(launch-4.905*flight));
+      const arc=flight*(launch-4.905*flight);
+      const rise=arc>-.8 ? arc : -.8-.5*Math.tanh((-arc-.8)*2);
       const lift = (1-recovery)*(rise+(1.04*impact*smooth(flight,1.04,1.95)));
       fall.makeRotationFromEuler(new T.Euler(2.35*smooth(flight,0,.96)*(1-smooth(flight,1,1.83)),0,.7*separation));
       fall.setPosition(-.91*separation,.55+lift,1.33*separation);
@@ -1260,12 +1263,16 @@ function makeRider(T,scene,sea) {
     }
     // Sink into the rail, shift weight forward and look down the line.
     const load = skill*open*stand, pump = load*Math.sin(4*t);
-    const hip = point(-.055*load,.18+.13*push+.39*stand+.29*press+.08*kick-.075*load+.045*pump,
-                      -.22+.16*stand+.075*load+.11*press);
-    const neck = point(-.17*load,.365+.315*push+.53*stand+.31*press-.11*tuck-.14*load+.065*pump,
-                       .345-.17*stand+.025*pump+.09*press);
-    const spine = neck.clone().sub(hip), length = spine.length();
+    const squat=.5*(load-pump);
+    const pop=.245*smooth(t,.26,.67)*(1-smooth(t,.78,1.14))*drop+.22*Math.sin(Math.PI*drop);
+    const hip = point(-.055*load,.18+pop+.13*push+.39*stand+.29*press+.08*kick-.025*load-.245*squat,
+                      -.22+.16*stand+.07*load-.07*squat+.11*press);
+    const neck = point(-.17*load,.365+.315*push+.53*stand+.31*press-.11*tuck-.09*load-.39*squat,
+                       .345-.17*stand+.17*squat+.09*press);
+    // Rotate the trunk into a crouch while preserving its standing length.
+    const spine=neck.clone().sub(hip), length=lerp(spine.length(),.55,smooth(push,0,.4));
     spine.normalize();
+    neck.copy(hip).addScaledVector(spine,length);
     const twist = .92*stand;
     const across = point(Math.cos(twist),0,Math.sin(twist));
     across.addScaledVector(spine,-across.dot(spine)).normalize();
@@ -1282,15 +1289,21 @@ function makeRider(T,scene,sea) {
     part(head.clone().addScaledVector(gaze,-.022).add(point(0,.055,0)),.093,.086,.105);
     for (const side of [-1,1]) {
       const socket = hip.clone().addScaledVector(across,.088*side);
-      const foot = point(.094*side,.147,-1.07).lerp(point(.022*side,.114,.317*side-.081),stand);
+      // Rear foot under the hips first. Lift each foot clear of the deck.
+      const step = (side<0 ? smooth(t,.43,.95) : smooth(t,.59,1.18))*drop;
+      const sweep=Math.sin(Math.PI*step);
+      const foot = point(.094*side,.147,-1.07).lerp(point(.022*side,.105,.317*side-.081),step);
+      foot.x+=side*.11*sweep;
+      foot.y+=(side<0 ? .075 : .11)*sweep;
       if (side===1) foot.lerp(point(.08,.13,-.78),grip);
       else foot.add(point(-.05*kick,.54*kick,.22*kick));
-      const bend = .9-(.8+.31*side)*stand;
-      const knee = joint(socket,foot,point(-.1-stand,bend,-bend),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
+      const bend = Math.PI/2+(side<0 ? 1.84 : -4.03)*step;
+      const bendY=Math.SQRT1_2*Math.sin(bend);
+      const knee = joint(socket,foot,point(Math.cos(bend),bendY,-bendY),.431,point(0,-Math.SQRT1_2,-Math.SQRT1_2));
       limb(socket,knee,.094);
       limb(knee,foot,.063);
       part(knee,.066,.067,.066);
-      bone.rotation.y = (side>0 ? -1.1 : -1.45)*stand;
+      bone.rotation.y = (side>0 ? -1.1 : -1.45)*step;
       part(foot,.05,.041,.124,skin);
       const u = ((stroke/tau+(side>0?.5:0))%1+1)%1;
       const theta = tau*(u-.2);
@@ -1299,7 +1312,7 @@ function makeRider(T,scene,sea) {
       const hand = shoulder.clone().add(point(.2*side,-.21-.32*Math.sin(theta),.55*Math.cos(theta)));
       hand.lerp(point(.23*side,.095,.25),plant);
       hand.lerp(point(.23*side,.056,.33),grip);
-      hand.lerp(shoulder.clone().add(point(.32*side-.14*load,-.22+.14*side+.05*pump,.39*side)),stand);
+      hand.lerp(shoulder.clone().add(point(.32*side-.14*load,-.22+.08*side-(side>0 ? .47 : .05)*squat,.39*side)),stand);
       const elbow = joint(shoulder,hand,point(0,.7-1.65*stand,-.44),.33,point(side,0,0));
       limb(shoulder,elbow,.057);
       limb(elbow,hand,.044);
