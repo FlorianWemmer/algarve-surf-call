@@ -127,7 +127,7 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #days .long{display:none}@media(min-width:768px){#days .long{display:inline}#days .short{display:none}}
 #days button:not([aria-current]):hover{background:#ffffff1f}#days small{display:none}
 /* Finished days, to compare: they step back a little, the scores stay readable. */
-#days .gone button:not([aria-current],:hover,:focus-visible){opacity:.7}
+#days .gone button:not([aria-current],:hover,:focus-visible){opacity:.8}
 #days [aria-current]{--low:#dde6e8;--low-ink:#40565f;background:#fff;color:#0b242d;font-weight:600;color-scheme:light}
 :is(#card,#board){border-radius:24px;padding:var(--s2);--low:#ffffff29;--low-ink:#fff}
 #board{padding-top:var(--s3)}
@@ -564,7 +564,7 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #sceneTop{top:max(16px,env(safe-area-inset-top));display:flex;padding-right:112px}
 #sceneNav{position:absolute;right:var(--edge);top:max(16px,env(safe-area-inset-top));display:flex;gap:var(--s2)}
 #placeLabel{display:flex;align-items:center;gap:12px;font-size:var(--h);font-weight:600;line-height:32px;min-height:48px;letter-spacing:-.012em}#placeLabel:empty{display:none}
-#placeLabel .score{height:32px;font-size:var(--m)}
+
 #toCoast,#closeScene,#findMap{height:48px;border-radius:24px!important;display:flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:600;white-space:nowrap}#toCoast{padding:0 var(--s3)}#closeScene,#findMap{width:48px}#scene:not([data-map]) #findMap{display:none}
 #mapCredit{margin-right:auto;align-self:end;font-size:14px;line-height:20px;color:#fff;opacity:.75;text-decoration:none;pointer-events:auto}[data-map] #mapCredit{margin:0 0 0 auto}
 #controls{flex-wrap:wrap}#controls #sceneForecast{background:#fff;color:#0b242d;box-shadow:none}

@@ -1457,10 +1457,10 @@ function drawScene() {
   if ($('sceneNow')) $('sceneNow').innerHTML = stats(now);
   document.querySelectorAll(S.view === 'home' ? '#scene .slide' : '.slide').forEach(drawSlide);
   $('markers').hidden = !S.overview || S.mode === 'still';
-  const full = S.mode === 'full', coast = full && S.overview, x = rated(s.id, S.hour), none = coast && (group() ? plan().kind === 'none' : !good().length);
+  const full = S.mode === 'full', coast = full && S.overview, none = coast && (group() ? plan().kind === 'none' : !good().length);
   if (full) drawDays();
-  // The name and the score of the hour. The map needs a title only when there is nothing to show.
-  $('placeLabel').innerHTML = coast ? none && S.mapHour == null ? noBeach(d) : S.mapHour != null && !Object.values(coastMarks()).some(m => m.rank != null) ? `No good beach at ${p2(D.hours[S.mapHour])}:00` : '' : `<span>${esc(s.name)}</span>${x == null ? '' : score(x, x > 0 && perilous(s.id, S.hour) ? 'look' : d.conf === 'low' ? 'early' : '')}`;
+  // The name alone: the score of the day stands in the row of days, the hours are the colours of the line. Two scores of one beach on one screen look like a mistake (Florian, 29 Dec 2026). The map needs a title only when there is nothing to show.
+  $('placeLabel').innerHTML = coast ? none && S.mapHour == null ? noBeach(d) : S.mapHour != null && !Object.values(coastMarks()).some(m => m.rank != null) ? `No good beach at ${p2(D.hours[S.mapHour])}:00` : '' : esc(s.name);
   $('scene').toggleAttribute('data-map', S.overview);
   $('allDay').hidden = !coast; $('allDay').setAttribute('aria-pressed', S.mapHour == null); $('line').hidden = false;
   $('toCoast').innerHTML = icon('map', 20) + `<span>${coast ? 'Whole coast' : 'Map'}</span>`; if (!coast) $('toCoast').hidden = false;      // on the map it comes when you have moved (ocean.js)
