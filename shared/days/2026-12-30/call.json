@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T11:18",
- "data": "2026-12-29T11:18",
+ "made": "2026-12-29T11:31",
+ "data": "2026-12-29T11:31",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -24,7 +24,7 @@
   [
    4,
    6,
-   48
+   46
   ],
   [
    6,
@@ -84,12 +84,12 @@
     "Knee to waist, clean, hardly any wind. Mid tide, dropping."
    ],
    [
-    "burgau",
+    "luz-beach",
     9,
     12,
-    6.9,
-    0.5,
-    "Ankle to knee, clean, hardly any wind. Mid tide, dropping. Too low after 12:00."
+    6.1,
+    0.58,
+    "Knee to waist, clean, hardly any wind. Mid tide, dropping. Too low after 12:00."
    ]
   ],
   "advanced": [
@@ -115,7 +115,7 @@
     18,
     5.5,
     1.79,
-    "Head high plus, clean, light N offshore. Punchy, lip may throw, short shoulders. Mid tide, rising. Close-outs likelier before 16:00."
+    "Head high plus, clean, light NW offshore. Punchy, lip may throw, short shoulders. Mid tide, rising. Close-outs likelier before 16:00."
    ]
   ],
   "expert": [
@@ -131,7 +131,7 @@
     "carrapateira-left",
     10,
     13,
-    8.0,
+    8.1,
     2.51,
     "Well overhead, clean, hardly any wind. Heavy, lip likely throws. Mid tide, dropping. Too windy after 13:00."
    ],
