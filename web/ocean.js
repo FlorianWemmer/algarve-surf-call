@@ -2600,6 +2600,7 @@ function oceanScene(T, canvas) {
   grain.wrapS = grain.wrapT = T.RepeatWrapping;
   grain.minFilter = T.LinearMipmapLinearFilter;
   grain.magFilter = T.LinearFilter;
+  grain.anisotropy = 2;
   grain.needsUpdate = true;
   const rocks = new T.DataTexture(new Uint8Array(512*512),512,512,renderer.capabilities.isWebGL2 ? T.RedFormat : T.LuminanceFormat);
   rocks.minFilter=rocks.magFilter=T.LinearFilter;
