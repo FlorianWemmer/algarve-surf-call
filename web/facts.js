@@ -209,7 +209,7 @@ function surfFacts(D) {
   }
 
   // One word per number at every beach. When a beach "feels full" is only our guess (research/crowds.md), so it can't decide the word
-  const CROWD = ["Quiet", "Moderate", "Busy", "Crowded"], packed = c => { const n = five(c[0]); return n <= 5 ? 0 : n <= 15 ? 1 : n < 40 ? 2 : 3; };
+  const CROWD = ["Quiet", "Medium", "Busy", "Crowded"], packed = c => { const n = five(c[0]); return n <= 5 ? 0 : n <= 15 ? 1 : n < 40 ? 2 : 3; };
 
   // ---------- the facts ----------
   const FACTS = {

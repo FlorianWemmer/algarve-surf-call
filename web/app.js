@@ -1036,7 +1036,7 @@ function drawTable() {
     [['Wave size, m', i => h[i][0]?.toFixed(1)], ['Period, s', i => h[i][5] ? Math.round(h[i][5]) : null], ['Energy, kJ', i => d.energy?.[s.id][i]], ['Sets every, min', i => { const x = d.rhythm?.[s.id][i]; return x && Math.round(x[0]); }]],
     [['Wind, km/h', i => h[i][1]], ['Gusts, km/h', i => h[i][2]], ['Wind from', i => h[i][3] == null ? null : comp(h[i][3])]],
     [['Tide, m', i => (.95 * d.sea[i] + 2.38).toFixed(1)], ['Swell at sea, m', i => d.swell[i]?.[0]?.toFixed(1)], ['Swell period, s', i => d.swell[i]?.[1] && Math.round(d.swell[i][1])], ['Swell energy, kJ', i => d.swell[i]?.[0] != null && F.energy(d.swell[i][0], d.swell[i][1])], ['Swell from', i => d.swell[i]?.[2] == null ? null : comp(d.swell[i][2])]],
-    [['Current', i => d.current && ['weak', 'medium', 'strong', 'danger'][d.current[s.id][i]?.[2]]], ['Crowd', i => { const c = d.crowd?.[s.id][i]; return c && ['quiet', 'medium', 'busy', 'full'][F.packed(c)]; }], ['Air, °C', i => d.air[i]]]];
+    [['Current', i => d.current && ['weak', 'medium', 'strong', 'danger'][d.current[s.id][i]?.[2]]], ['Crowd', i => { const c = d.crowd?.[s.id][i]; return c && ['quiet', 'medium', 'busy', 'crowded'][F.packed(c)]; }], ['Air, °C', i => d.air[i]]]];
   box.innerHTML = `<table style="--n:${idx.length}"><thead><tr><th>Hour</th>${idx.map(i => `<th scope="col" class="${kind(i)}">${p2(D.hours[i])}</th>`).join('')}</tr></thead>${groups.map(rows => `<tbody>${rows.map(([t, get]) => `<tr><th scope="row">${t}</th>${idx.map(i => `<td class="${kind(i)}">${get(i) ?? '–'}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}</table>`;
   showHour();
 }
@@ -1187,14 +1187,14 @@ const METHOD = /\b(model|forecast|reader|camera|horizon|plus or minus|measured|c
 const COUNTS = /,? ?(about )?(half the waves open, half closing|\d+ of \d+ (clear )?waves (open|closed)( out)?|\d+ closed( out)?|\d+ in(?= *$)|(waves )?mostly closing( about \d+ m out)?|(about )?\d+ people out|two people out|almost nobody out|nobody in|\d+ in the water)(?=[,.]| *$)/gi;
 function seenAs(o) {
   const all = o.notes || '', plain = s => s.replace(/ ?\([^)]*\)/g, '').split(/(?<=\.) +/).filter(x => x && !METHOD.test(x)), cut = s => cap(s.replace(/^[,: ]+|[,: ]+$/g, ''));
-  const cap = s => s && s[0].toUpperCase() + s.slice(1), people = o.crowd == null ? '' : o.crowd ? `${['Quiet', 'Moderate crowd', 'Busy', 'Crowded'][F.packed([o.crowd])]}.` : 'Nobody in the water.';
+  const cap = s => s && s[0].toUpperCase() + s.slice(1), people = o.crowd == null ? '' : o.crowd ? `${['Quiet', 'Medium crowd', 'Busy', 'Crowded'][F.packed([o.crowd])]}.` : 'Nobody in the water.';
   if (o.source !== 'cam') { const said = plain(all).join(' '); return [said, /\bcrowd/i.test(said) ? '' : people].filter(Boolean).join(' '); }
   const main = all.match(/main sets (\d+) closed, (\d+) open/i), [closed, open] = main ? main.slice(1).map(Number) : [o.waves_closed, o.waves_open], n = closed + open;
   const side = all.match(/(\d+) lefts?, (\d+) rights?/), L = side && +side[1], share = side && Math.max(L, side[2]) / (L + +side[2]), ride = all.match(/\bride[^.]*?(\d+) to (\d+) s\b/);
   const way = side && share >= .65 ? `${share === 1 ? 'All' : share >= .85 ? 'Almost all' : 'Mostly'} ${L > side[2] ? 'lefts' : 'rights'}` : '', rides = ride ? `rides of ${ride[1]} to ${ride[2]} seconds` : '';
   let short = (o.short || '').replace(/^seen live \d\d:\d\d to \d\d:\d\d/i, '').replace(/ (at|near) (\d\d:\d\d|low tide)/g, '').replace(/\d+ of \d+ waves closed, both main sets/, 'both main sets closed').replace(/\.$/, '');
   if (n || people) short = short.replace(COUNTS, '');
-  short = short.replace(/about \d+ people out/i, x => ['quiet', 'moderate crowd', 'busy', 'crowded'][F.packed([+x.match(/\d+/)[0]])]);      // how many is never said (Florian, 29 Dec 2026)
+  short = short.replace(/about \d+ people out/i, x => ['quiet', 'medium crowd', 'busy', 'crowded'][F.packed([+x.match(/\d+/)[0]])]);      // how many is never said (Florian, 29 Dec 2026)
   if (way) short = short.replace(/,? ?mostly (lefts|rights)/, '');
   return [cut(short), n >= 3 ? `${open} of ${n} ${main ? 'main sets' : 'waves'} stayed open` : '', cut([way, rides].filter(Boolean).join(', ')), !short && !n ? plain(all).join(' ').replace(/\.$/, '') : '', people.slice(0, -1)].filter(Boolean).join('. ').replace(/([^.])$/, '$1.');
 }

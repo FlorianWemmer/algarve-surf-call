@@ -482,7 +482,7 @@ a.row:is(:hover,:active){background:linear-gradient(var(--sea-tint),var(--sea-ti
 .kv dt{color:var(--soft)}
 .kv dd{font-weight:600;text-align:end}
 .wide{overflow-x:auto;margin-inline:calc(-1*var(--in))}
-table{border-collapse:collapse;font-size:var(--xs);line-height:20px;table-layout:fixed;width:100%;min-width:calc(112px + var(--in) + 48px*var(--n))}
+table{border-collapse:collapse;font-size:var(--xs);line-height:20px;table-layout:fixed;width:100%;min-width:calc(112px + var(--in) + 58px*var(--n))}
 th,td{padding:var(--s1);text-align:center;white-space:nowrap}
 #table{position:relative}
 tbody tr:first-child>*{border-top:1px solid var(--line);padding-top:var(--s2)}tbody tr:last-child>*{padding-bottom:var(--s2)}
@@ -583,6 +583,8 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 .hours{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #hourbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;margin-bottom:calc(-1*var(--gap));padding:var(--s2) var(--in) 0;background:var(--card);border-radius:var(--r) var(--r) 0 0}
 #hourbar h2{flex:1}
+/* On a phone the bar stays at the top: what scrolls away under it fades. */
+#hourbar::after{content:"";position:absolute;inset:100% 0 auto;height:8px;pointer-events:none;background:linear-gradient(var(--card),transparent)}
 #hourbar button{min-width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-m);color:var(--sea)}#explain{padding-inline:12px;font-weight:600}#explain[hidden]{display:none!important}#hourbar button:last-child{margin-right:-16px}
 #hourbar button:hover{background:var(--sea-tint)}
 #hourbar button:active{background:color-mix(in oklab,var(--sea-tint),var(--sea) 26%)}
@@ -608,7 +610,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .lower{--in:24px;--cg:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .lower>*{grid-column:1/-1}.lower>:is(#hoursPanel,#camPanel){grid-column:auto}.nocam>#hoursPanel{grid-column:1/-1}
  .panel{padding-block:var(--s4) var(--s5)}.panel>h2{font-size:var(--h);line-height:32px}
- #hourbar{position:static;padding-top:var(--s4)}#hourbar+.panel{padding-top:var(--s4)}#hourbar h2{font-size:var(--h);line-height:32px}
+ #hourbar::after{display:none}#hourbar{position:static;padding-top:var(--s4)}#hourbar+.panel{padding-top:var(--s4)}#hourbar h2{font-size:var(--h);line-height:32px}
  .checks,.guide,.kv{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4) var(--cg)}
  .lead dt{line-height:24px}.lead .v{height:48px;margin-top:var(--s2);font-size:32px;line-height:48px}.lead .v .u{font-size:var(--l)}.rail{margin:var(--s3) 0 12px}.lead .say{font-size:var(--m);line-height:24px}
  .columns{--row:40px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(var(--r),auto);gap:var(--row) var(--cg)}.half{grid-area:auto/span 2;grid-row:span var(--r);grid-template-columns:subgrid;grid-template-rows:subgrid}.half+.half{border:0;padding:0}.fact dd:not(.hint){margin-top:var(--s1)}
