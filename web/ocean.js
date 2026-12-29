@@ -737,10 +737,11 @@ uniform float face, wind, alongshore, k, omega, pixelHeight;
 ${swashLayer}
 uniform mat4 projectionMatrix;
 #ifndef JET
-varying vec3 rest;
+varying vec3 rest, swellNormal;
+#else
+varying vec3 jetSection;
 #endif
 varying vec3 world;
-varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam,impactFoam;
 uniform vec3 reef;
@@ -818,6 +819,10 @@ void main(){
   float resolved=(1.-smoothstep(.75,2.5,footprint))*exp(-footprint*footprint/24.);
 #ifdef JET
   vec3 n=normalize(cross(dFdx(world),dFdy(world)));
+  vec2 crossSection=jetSection.yz/max(.0001,length(jetSection.yz));
+  float facingSide=dot(n.yz,crossSection);
+  n=normalize(mix(n,vec3(n.x,sign(facingSide)*length(n.yz)*crossSection),
+                  jetSection.x*smoothstep(.1,.3,abs(facingSide))));
   float underside=1.-smoothstep(-.2,.2,n.y);
 #else
   vec3 n = normalize(mix(vec3(0.,1.,0.),swellNormal,resolved));
@@ -969,8 +974,9 @@ void main(){
   // Keep specular glints occluded independently of this contrast.
   float diffuseShade=directSun*shade*clamp(sunDir.y/.20,0.,1.);
   vec3 c = mix(body*(1.-.51*diffuseShade),bounce,fresnel);
+#ifndef JET
   c=mix(c,vec3(.043,.26,.27),.53*(1.-smoothstep(-.1,.45,swellNormal.y)));
-#ifdef JET
+#else
   c=mix(c,vec3(.025,.20,.24),underside*.62);
 #endif
   float sun = max(dot(ray,sunDir),0.);
@@ -1049,7 +1055,7 @@ void main(){
   // Let the aerated edge thin into filaments before it leaves the sheet.
   vec2 rim=vec2(world.x,jetU);
   float drop=.62*noiseAt(rim*vec2(12.,9.))+.38*noiseAt(rim*vec2(60.,52.));
-  alpha=(1.-smoothstep(.75+.19*drop,1.,jetU))*smoothstep(.01,.085,jetGap);
+  alpha=smoothstep(0.,.05,jetU)*(1.-smoothstep(.75+.19*drop,1.,jetU))*smoothstep(.01,.085,jetGap);
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
 }`;
@@ -3409,7 +3415,7 @@ function oceanScene(T, canvas) {
     uniforms,side:T.DoubleSide,extensions:{derivatives:true},
     transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:waves+`
     varying float jetU, jetGap;
-    varying vec3 world, swellNormal;
+    varying vec3 world, jetSection;
     varying float sourceFoam,impactFoam;
     varying vec4 crest;
     void main(){
@@ -3427,7 +3433,8 @@ function oceanScene(T, canvas) {
       float f=u*u*(.407171+u*(.442205+.150623*u));
       float buried=1.-step(.5,row);
       world=C;
-      world.y+=j.y*w*jetEdge(x,t)*pow(u,4.);
+      float scallop=j.y*w*jetEdge(x,t);
+      world.y+=scallop*pow(u,4.);
       world.z-=.07*buried*w;
       vec2 tip=j.xy*w*jetTip(t);
       world.z+=tip.x*(u-.11*back);
@@ -3436,9 +3443,14 @@ function oceanScene(T, canvas) {
       float collapse=smoothstep(1.,1.28,j.z);
       float floorY=C.y-j.y*w*(cavity(u-.11*back)+.05+.19*u);
       world.y=mix(world.y,min(world.y,floorY),collapse)-.09*buried*w;
-      swellNormal=vec3(0.,1.,0.);
+      // Analytic cross-section tangent of the pitching sheet. Keep the
+      // recovered triangle normal as it rolls onto the underside.
+      float slope=tip.y*u*(.814342+u*(1.326615+.602492*u))-4.*scallop*u*u*u;
+      jetSection=vec3((1.-collapse)*(1.-smoothstep(0.,.2,back)),tip.x,slope);
       crest=vec4(0.,.12+.47*smoothstep(.35,1.,u)+.36*smoothstep(.94,1.22,j.z),0.,1.);
-      jetU=u;
+      // The skirt tucks under the crest. Fade across the root so its
+      // steep containment face never draws a dark line on the surface.
+      jetU=u-buried;
       // The sheet can meet the rising water anywhere along its span,
       // well before the free edge disappears. Fade across that seam.
       float s=(world.z-C.z)/max(.01,j.x*j.w);
