@@ -34,6 +34,15 @@ function agree1(D, F, day, id, who, level, win, row, v, tag) {
   if (!row || !f.ok) return;
   const text = `${v.why} ${v.caution}`, note = x => x ? `${x.value} ${x.note}` : "", differ = (what, bad, card) => bad && fail(`${what}: the page contradicts itself`, tag, `${text} | ${card}`), has = re => re.test(text);
   for (const key of ["size", "wind", "tide", "crowd", "direction"]) if ((row[key] || {}).text !== (f[key] || {}).value) fail(`${key}: list and facts differ`, tag, `${(row[key] || {}).text} / ${(f[key] || {}).value}`);
+  // The big answers: the dot and the green stretch stay on the line, and never say the opposite of the words
+  for (const key of ["size", "wind", "tide", "current", "paddle"]) {
+    const l = (f[key] || {}).lead, g = l && l.good, on = x => x >= 0 && x <= 1;
+    if (!l) continue;
+    if (!l.value || !l.sub || /undefined|NaN|null/.test(l.value + l.sub)) fail(`${key}: big answer incomplete`, tag, `${l.value} | ${l.sub}`);
+    if (l.at != null && !on(l.at) || g && !(on(g[0]) && on(g[1]) && g[0] <= g[1])) fail(`${key}: dot or green off the line`, tag, `${l.at} ${g}`);
+    const tone = f[key].tone, edge = tone === "danger" ? -.005 : .02, inside = g && l.at >= g[0] - edge && l.at <= g[1] + edge;
+    if (g && l.at != null && (inside && tone === "danger" || !inside && tone === "good")) fail(`${key}: dot against the words`, tag, `${l.value}, ${l.sub} (${tone}): ${l.at.toFixed(2)} in ${g.map(x => x.toFixed(2))}`);
+  }
   const wind = note(f.wind), gust = text.match(/gusts of (\d+)/), tide = text.match(/(high|low) tide/), power = note(f.power), size = f.size.note, at = text.match(/(strong|dangerous) current(?: at (\d\d))?/i);
   differ("wind", gust && !(/^Gusty/.test(wind) && wind.includes(`gusts of ${gust[1]}`)), wind);
   differ("wind", has(/bumpy waves|waves bumpy/) && !/bumpy/.test(wind) || has(/messy waves|waves messy/) && !/messy|no clean/.test(wind) || has(/^Smooth/) && /bumpy|messy|no clean/.test(wind) || has(/Too much wind/) && /^(Hardly|Light)/.test(wind), wind);

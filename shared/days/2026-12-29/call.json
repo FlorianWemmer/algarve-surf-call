@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T15:07",
- "data": "2026-12-29T15:07",
+ "made": "2026-12-29T15:42",
+ "data": "2026-12-29T15:42",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -28,13 +28,13 @@
   ],
   [
    9,
-   19,
+   18,
    89
   ],
   [
    9,
    18,
-   87
+   88
   ]
  ],
  "tides": [
@@ -102,7 +102,7 @@
     17,
     4.8,
     0.98,
-    "Waist to chest, mostly clean, light SE cross-wind. Gentle, lip mostly soft, short shoulders. Mid tide, rising. Too full after 17:00."
+    "Waist to chest, mostly clean, light SE cross-wind. Gentle, lip mostly soft, short shoulders. Mid tide, rising."
    ],
    [
     "porto-de-mos",
@@ -118,7 +118,7 @@
     "arrifana",
     15,
     17,
-    7.4,
+    7.3,
     1.86,
     "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Too full after 17:00."
    ],
@@ -149,20 +149,20 @@
     "Overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising. Too full after 17:00."
    ],
    [
+    "carrapateira-left",
+    15,
+    17,
+    8.2,
+    2.99,
+    "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Mid tide, rising. Too full after 17:00."
+   ],
+   [
     "bordeira",
     15,
     17,
     8.1,
     2.73,
     "Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising. Too full after 17:00."
-   ],
-   [
-    "carrapateira-left",
-    15,
-    17,
-    8.1,
-    2.99,
-    "Well overhead, clean, sheltered from the E wind. Heavy, lip likely throws. Mid tide, rising. Too full after 17:00."
    ]
   ]
  },

@@ -33,7 +33,6 @@
    <div id="card" class="glass"><nav id="days" aria-label="Day"></nav><div id="hour"></div></div>
   </div>
  </section>
- <canvas id="glow" width="8" height="4" aria-hidden="true" hidden></canvas>
  <section id="who" aria-labelledby="whoTitle" hidden></section>
  <section id="home" hidden>
   <div id="daynote"></div>
@@ -47,12 +46,11 @@
 
 <section id="scene" aria-label="Coast and waves in 3D" hidden>
  <canvas id="ocean" tabindex="0" aria-label="Drag to move, pinch or scroll to zoom. WASD to move, arrows to turn. Double-tap or Home to reset. Space pauses the waves."></canvas>
- <i id="hue"></i><i id="light"></i>
  <div id="markers" aria-label="Beaches"></div>
  <p id="status" role="status">Loading the coast…</p>
  <div id="sceneTop">
-  <div><div id="placeLabel"></div><p id="sceneLabel"></p></div>
-  <label id="dateMenu"><span id="dateLabel"></span></label>
+  <div id="placeLabel"></div>
+  <i id="dateMenu"></i>
  </div>
  <button id="closeScene" aria-label="Close the 3D view"></button>
  <a id="mapCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
