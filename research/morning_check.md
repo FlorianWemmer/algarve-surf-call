@@ -7,10 +7,11 @@
 - **44% of the model's variance is shared by all beaches on a day.** It is not the weather archive: days with their own forecast show the same.
 - **It lasts one day**: correlation with other beaches 0.18 a day later, nothing after two days.
 
-| Known in the morning | Typical miss at the other beaches |
-|---|---|
-| nothing | 19% |
-| at least three other beaches seen | 15% |
-| everything seen the day before (all days) | 21% to 20% |
+**Checked again on 29 Dec, 00:10, after Lorenz's agent found two flaws**: the level of each beach and reader had been fitted with the test day included, and "same day" is not "earlier the same day". Now whole days are left out of everything (`python3 research/lab/judge/morning_check.py`):
 
-So: from three beaches on, `engine/learn.py` (`shared_day`) moves the whole coast for that day, by half to three quarters of what was seen, and by 40% of that the day after. Whole days were left out in the test. Three beaches or more on 107 beach-days only, so the size of the gain is uncertain.
+| Known | Beach-days | Typical miss | Gain in points |
+|---|---|---|---|
+| three other beaches, same day | 107 on 20 days | 21.1% to 15.8% | 5.0 (-0.6 to 9.8) |
+| three other beaches, seen earlier that day | 45 on 17 days | 27.6% to 20.6% | 6.8 (-0.2 to 13.4) |
+
+Both intervals just touch zero: **likely, not proven.** It stays in use with a cautious weight, because it is cheap, limited to a factor of 1.4 and fades after a day. From three beaches on, `engine/learn.py` (`shared_day`) moves the whole coast for that day, by half to three quarters of what was seen, and by 40% of that the day after.

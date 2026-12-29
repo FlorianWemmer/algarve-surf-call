@@ -159,7 +159,8 @@ def shared_day(seen, height):
     """{day: log factor for every beach} on days when at least three beaches were seen, by people, on video or on the webcams.
 
     On some days the whole coast is bigger or smaller than forecast. 222 webcam readings on 71 days: 44% of the model's variance is shared like
-    this. With three or more beaches seen the same morning, the typical miss at the OTHER beaches fell from 19 to 15%. Two days later nothing is left.
+    this. With three other beaches seen earlier the same day the typical miss fell from 28 to 21%, but the interval just touches zero
+    (research/morning_check.md). Two days later nothing is left.
     """
     days = {}
     for o in seen:
