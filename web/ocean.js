@@ -1507,13 +1507,24 @@ function village(T,spot,coast,{tide,sunDir,directSun,groundDepth,groundVP,sceneT
       const roof=top+size,base=pos.length/3;
       // Sample inside each footprint to limit road and shadow spill.
       const mid=ring.reduce((a,p)=>a.add(p),new T.Vector2()).multiplyScalar(1/ring.length);
-      for(const p of ring) {
+      const roofVertex=(p,rise)=>{
         const x=.7*p.x+.3*mid.x,z=.7*p.y+.3*mid.y+29;
         // Roof vertices carry metres along and across the building.
         const u=p.x-mid.x,v=p.y-mid.y;
-        vertex(p.x,roof,p.y,[u*axis.x+v*axis.y,v*axis.x-u*axis.y,0],.5+(c*x-s*z)/1600,.5-(s*x+c*z)/1600);
-      }
-      for(const face of faces)ix.push(...face.map(j=>j+base));
+        return vertex(p.x,roof+rise,p.y,[u*axis.x+v*axis.y,v*axis.x-u*axis.y,0],.5+(c*x-s*z)/1600,.5-(s*x+c*z)/1600);
+      };
+      for(const p of ring)roofVertex(p,0);
+      const hip=area.roofs[v.join(',')];
+      if(hip){
+        // Both ridge ends are convex combinations of the four corners.
+        // Reuse the original perimeter so the walls still meet the eaves.
+        const [first,inset,rise]=hip;
+        const [a,b,c,d]=[0,1,2,3].map(i=>(first+i)%4);
+        const left=ring[a].clone().lerp(ring[d],.5),right=ring[b].clone().lerp(ring[c],.5);
+        const l=roofVertex(left.clone().lerp(right,inset),rise)-base;
+        const r=roofVertex(right.lerp(left,inset),rise)-base;
+        ix.push(...[a,b,r, a,r,l, b,c,r, c,d,l, c,l,r, d,a,l].map(j=>j+base));
+      } else for(const face of faces)ix.push(...face.map(j=>j+base));
       let prev=ring.at(-1),last=heights.at(-1);
       for(const [j,p] of ring.entries()){
         const span=p.distanceTo(prev)<1.9 ? 0 : Math.round(p.distanceTo(prev)/3.4),levels=(roof-foot+1)/3;

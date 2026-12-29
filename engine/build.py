@@ -471,6 +471,9 @@ def main(now=None, keep=False, raw=None, write=True):
         bounds["groups"] = [{k: group[k] for k in ("east_m", "north_m", "spread_m", "face_m", "tide_m", "share")}
                             for group in lineup["groups"] if group["beach"] == key]
     detail["villages"] = json.loads((ROOT / "data/geo/coast-osm.json").read_text(encoding="utf-8"))
+    roofs = json.loads((ROOT / "data/geo/tile-roofs.json").read_text(encoding="utf-8"))
+    for key, village in detail["villages"].items():
+        village["roofs"] = roofs.get(key, {})
     template = template.replace("/*GRID*/null", json.dumps(grid))
     template = template.replace("/*SURVEY*/null", json.dumps(detail, separators=(",", ":")).replace("</", "<\\/"))
     # Keep wave headings and local sun angles out of the forecast and journals.
