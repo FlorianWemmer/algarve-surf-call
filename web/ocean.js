@@ -162,11 +162,17 @@ function traceShelf(spot,offset,width,arc,tide,period,h0,count,visit) {
 }
 function waveUniforms(T) {
   return {face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
+          closing:{value:0},pitching:{value:0},halfWidth:{value:0},
           setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
           groupSpeed:{value:0},interval:{value:0},between:{value:0},
           crossing:{value:new T.Vector4()},shelf:{value:Array.from({length:17},()=>new T.Vector4())}};
 }
-function setTrains(sea,spot,offset,width,arc,face,period,tide) {
+function setTrains(sea,spot,offset,width,arc,h,period,tide,smooth) {
+  const face=h[0];
+  const chance=day().feel?.[spot.id]?.[S.hour]?.[0] ?? day().breaker?.[spot.id]?.[S.hour]?.[0];
+  sea.halfWidth.value=width;
+  sea.closing.value=h[9];
+  sea.pitching.value=chance==null ? 0 : smooth(chance,.25,.59);
   const rhythm=day().rhythm?.[spot.id]?.[S.hour] ?? day().setTiming?.[spot.id]?.[S.hour];
   const minutes=rhythm?.[0], small=rhythm?.[4];
   const k=waveNumber(period,face),kh=k*Math.max(.2,face/.78);
@@ -378,8 +384,27 @@ const rollerDuration = 'clamp(2.*face*k/omega,.18,.19*cycle)';
 // Moderate plunger timing used by both the lip mesh and paddlers.
 const jetTimeScale=1.616889, jetDepthScale=.622605;
 const chopAmplitude = '(.012+.085*wind)*min(1.,face*2.)';
+const sectionShader=`
+uniform float face, closing, pitching, halfWidth;
+float bankAt(float x) { return halfWidth>0. ? 29. : 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
+float peeling(float x,float bank,float crossed,float crestPhase,float run){
+  float openWall=1.-smoothstep(.15,.6,closing);
+  // Carry the section pattern from the bank along the moving crest.
+  // sin(phase) tracks its centre near each peak without a cycle seam.
+  float origin=-.5*openWall+.68*sin(.19*x+.071*bank)+.45*sin(.65*x+crossed*.45)
+              +.7*cos(.071*x-.19*crestPhase)+.39*sin(.038*x+.13*bank);
+  // Widen active peaks instead of forcing uniform breaking along
+  // every crest. A shoulder grows at ~half the dominant lateral slope.
+  // The dominant .65 rad/m term and the slower bands can change
+  // the drive by about .5 per metre. Keep a pitching transition
+  // at least one face height wide, centred on the same threshold.
+  float spread=.375+.25*max(0.,face-1.5)*pitching;
+  return smoothstep(.375-spread,.375+spread,origin+.68*closing*(1.-openWall)+.065*run);
+}
+`;
 const waves = `
-uniform float clock, face, omega, k, wind, closing, pitching;
+uniform float clock, omega, k, wind;
+${sectionShader}
 uniform vec2 windVelocity;
 uniform float excursion, groupSpeed, interval, between;
 ${setShader}
@@ -387,7 +412,7 @@ uniform vec3 incidence;
 uniform vec4 shelf[17], crossing;
 uniform float bay[${baySize}];
 uniform sampler2D profileHeight,profileRoller;
-uniform float halfWidth, straighten, bankSlope;
+uniform float straighten, bankSlope;
 float contour(float x) {
   float margin=max(0.,abs(x)-halfWidth);
   float j=${centreIndex}.+sign(x)*(min(8.,8.*abs(x)/halfWidth)+min(${centreIndex-8}.,margin/${flankStep}.));
@@ -400,7 +425,6 @@ float contour(float x) {
   if(i==${centreIndex-9} || i==${centreIndex+7}) n*=factor;
   return mix(a,b,t*t*(3.-2.*t))+t*(1.-t)*((1.-t)*m-t*n);
 }
-float bankAt(float x) { return halfWidth>0. ? 29. : 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
 vec4 bandWeights(float band) {
   return max(vec4(0.),1.-abs(vec4(1.,2.,3.,4.)-band));
 }
@@ -453,20 +477,6 @@ vec4 sampleProfile(float x,float distance,float group,float offshore){
     rollers=texture2D(profileRoller,lower);
   }
   return vec4(attenuation,activeRoller,1.5*heightBands.w,dot(rollers,vec4(weights.yzw,0.)));
-}
-float peeling(float x,float bank,float crossed,float crestPhase,float run){
-  float openWall=1.-smoothstep(.15,.6,closing);
-  // Carry the section pattern from the bank along the moving crest.
-  // sin(phase) tracks its centre near each peak without a cycle seam.
-  float origin=-.5*openWall+.68*sin(.19*x+.071*bank)+.45*sin(.65*x+crossed*.45)
-              +.7*cos(.071*x-.19*crestPhase)+.39*sin(.038*x+.13*bank);
-  // Widen active peaks instead of forcing uniform breaking along
-  // every crest. A shoulder grows at ~half the dominant lateral slope.
-  // The dominant .65 rad/m term and the slower bands can change
-  // the drive by about .5 per metre. Keep a pitching transition
-  // at least one face height wide, centred on the same threshold.
-  float spread=.375+.25*max(0.,face-1.5)*pitching;
-  return smoothstep(.375-spread,.375+spread,origin+.68*closing*(1.-openWall)+.065*run);
 }
 vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out float frontAge) {
   frontAge=0.;
@@ -2694,6 +2704,9 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
   // A sculling neighbour needs less room than a surfer paddling back out.
   // Allow the lead at pickup, a full breaking orbital excursion and
   // the board behind it, including the offset of oblique crests.
+  // A duck dive advances 2.6 m plus the orbital drift cancelled by
+  // correctDrift. Reserve that travel and a board length in either order.
+  const diveRoom=5+Math.min(.72/k,1.4*excursion);
   const pickup=1.7+.3*2*Math.PI/(period*k);
   const returnRoom=Math.max(9,pickup+Math.min(.72/k,1.39*excursion)+3);
   const angle=spot.facing*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
@@ -2706,7 +2719,8 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
       const depth=tide-groundAt(spot,e+s*delta,n+c*delta);
       if (depth<(delta===0 ? depthNeeded : .65)) return;
     }
-    if (bases.some(b=>Math.hypot(b.x-x,b.z+d)<5)) return;
+    if (bases.some(b=>Math.hypot(b.x-x,b.z+d)<5 ||
+        (Math.abs(b.x-x)<3 && Math.abs(b.z+d)<diveRoom))) return;
     if (riding && Math.abs(x+3)<3 && d>=29 && d<29+returnRoom) return;
     if (bases.some(b=>(b.attempt || b.follow) && Math.abs(b.x-x)<3 && d>=-b.z && d+b.z<returnRoom)) return;
     const place={x,z:-d};
@@ -2770,7 +2784,7 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
     const bands=waiting.groups.filter(({face_m:[lo,hi],tide_m:[min,max]})=>
       face>=lo && face<=hi && tide>=min && tide<=max);
     const weight=bands.reduce((sum,b)=>sum+(b.share??1),0);
-    const reach=5+Math.min(.72/k,1.4*excursion);
+    const reach=diveRoom;
     // Try the measured positions first. If the bank lies farther out,
     // retain the alongshore spread and leave room for board movement.
     const samples=96;
@@ -2826,7 +2840,7 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,ho
       if (other.z>b.z && Math.abs(other.x-b.x)<3) {
         // Returning contenders start several metres behind their nominal
         // seat, unlike sculling neighbours whose advance is bounded.
-        const buffer=other.attempt || other.follow ? returnRoom : 5;
+        const buffer=other.attempt || other.follow ? returnRoom : diveRoom;
         room=Math.min(room,Math.max(.35,other.z-b.z-buffer));
       }
     }
@@ -4285,7 +4299,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       const fit=breakContour(frame,tide,face,profile);
       const q=fit?.offset??offshoreDistance(frame,tide,face);
       const width=fit?.width??0, arc=trainArc.value;
-      setTrains(motion,frame,q,width,profile,face,period,tide);
+      setTrains(motion,frame,q,width,profile,h,period,tide,T.MathUtils.smoothstep);
       const k=motion.k.value;
       for(let i=0;i<17;i++) {
         arc[2*i]=bendAt(profile,width,50*(i-8));
@@ -4424,6 +4438,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       uniform float k,groupSpeed,interval,between;
       ${setShader}
       varying vec4 waveCoord;
+      varying vec2 section;
       uniform float detail;
       varying vec3 world;
       varying vec2 st;
@@ -4434,6 +4449,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
         p.xz=mix(p.xz,middle+a*(2.8+max(vec2(0.),halfSpan-sign(a)*middle-2.8)*a*a),morph);
         st=.5+vec2(1.,-1.)*p.xz/(2.*halfSpan);
         waveCoord=vec4(0.);
+        section=vec2(0.);
         if(train.w>0.){
           vec2 p0=(p.xz+origin)*1000.-trainStart.xy;
           float x=dot(p0,vec2(-trainAxis.y,trainAxis.x));
@@ -4443,6 +4459,7 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
           vec2 pair=trainArc[j].xy;
           float bow=t<1. ? mix(pair.x,pair.y,t) : mix(pair.y,trainArc[j+1].x,t-1.);
           float d=dot(p0,trainAxis.xy)-bow, tilt=x*trainAxis.w;
+          section=vec2(x,d);
           float r=d-36., amplitude=0.;
           vec3 path=vec3(d+tilt);
           if(r>0.) {
@@ -4495,8 +4512,10 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       uniform float detail,opacityScale;
       uniform vec2 centre;
       uniform vec4 train,trainStart,stackFrame;
-      uniform float sidePass;
+      uniform float sidePass, k;
+      ${sectionShader}
       varying vec4 waveCoord;
+      varying vec2 section;
       uniform vec4 stackWind;
       uniform vec2 stackWave;
       uniform sampler2D stackBed;
@@ -4557,6 +4576,14 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
               float crest=smoothstep(.15,.98,peak)*(.68+.58*rough.x+.38*cover.g);
               sea+=vec3(.015,.066,.052)*crest*weight;
               float foam=(1.-smoothstep(.71,1.17,d))*smoothstep(.12,.97,peak+1.35*fleck+.65*cover.b);
+              // As in unfolded(), pin the breaking pattern to the
+              // moving crest. Let spent whitewater fill in toward shore.
+              float slope=sin(waveCoord.x);
+              float bank=bankAt(section.x), inside=bank-29.-section.y;
+              float run=max(0.,inside+slope/max(.38*k,train.y));
+              float crossed=trainStart.w+2.-inside*train.y/train.z;
+              float lip=peeling(section.x,bank,crossed,waveCoord.x-slope,run);
+              foam*=mix(lip,1.,smoothstep(0.,16.,run));
               sea=mix(sea,vec3(.76,.88,.88),weight*foam*.56);
             }
             vec3 rock=mix(vec3(.52,.42,.31),c,.46);
@@ -4970,8 +4997,8 @@ function oceanScene(T, canvas) {
   const localTint=new T.Vector3(1,1,1);
   const edgeProfile=profileTexture(1);
   const uniforms = {...waveUniforms(T),edgeProfile:{value:edgeProfile},sceneTint:{value:new T.Vector3(1,1,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
-                    halfWidth:{value:0},straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
-                    excursion:{value:0},closing:{value:0},pitching:{value:0},alongshore:{value:0}};
+                    straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
+                    excursion:{value:0},alongshore:{value:0}};
   uniforms.lateral={value:0};
   uniforms.cloudSteps={value:5};
   uniforms.cloudBias={value:0};
@@ -5876,7 +5903,7 @@ function oceanScene(T, canvas) {
     groundDirty=true;
     const section=breakFrame(spot), lateral=section.lateral??0;
     const crossing = breakContour(section,uniforms.tide.value,h[0],uniforms.bay.value);
-    const width = uniforms.halfWidth.value = crossing?.width ?? 0;
+    const width = crossing?.width ?? 0;
     const [degrees,spread] = day().incidence[spot.id][S.hour] ?? [0,0];
     // Positive bearings arrive from the right. Remove the contour slope at
     // the centre so the bay bend does not rotate the model heading twice.
@@ -5906,7 +5933,7 @@ function oceanScene(T, canvas) {
       uniforms.clock.value=0;
       home();
     }
-    setTrains(uniforms,section,offset,width,arc,h[0],period,uniforms.tide.value);
+    setTrains(uniforms,section,offset,width,arc,h,period,uniforms.tide.value,smoothstep);
     const k=uniforms.k.value, kh=k*Math.max(.2,h[0]/.78);
     uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
     lineup=placeLineup(section,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value,D.hours[S.hour]);
@@ -5918,13 +5945,10 @@ function oceanScene(T, canvas) {
       if (lineup.bases.length) { lineup.bases[0].chase=0; delete lineup.bases[0].trip; }
     }
     uniforms.wind.value = Math.min(1,h[1]/35);
-    uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? 0;
-    uniforms.closing.value = h[9];
-    fillProfiles(section,offset,width,arc,uniforms.tide.value,h[0],h[9],profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data,k);
+    uniforms.alongshore.value = day().current?.[spot.id]?.[S.hour]?.[0] ?? day().breaker?.[spot.id]?.[S.hour]?.[1] ?? 0;
+    fillProfiles(section,offset,width,arc,uniforms.tide.value,h[0],uniforms.closing.value,profileHeight.image.data,profileRoller.image.data,edgeProfile.image.data,k);
     edgeProfile.needsUpdate=true;
     profileHeight.needsUpdate=profileRoller.needsUpdate=true;
-    const chance=day().feel?.[spot.id]?.[S.hour]?.[0];
-    uniforms.pitching.value=chance==null ? smoothstep(h[0],1.2,2) : smoothstep(chance,.25,.59);
     invalidate();
   };
 }

@@ -513,6 +513,11 @@ def main(now=None, keep=False, raw=None, write=True):
         # need the wait range, group size and smaller waves for playback.
         if day["rhythm"] is None:
             scene["setTiming"] = {s["id"]: [rhythm(out["hours"][s["id"]][i], scene=True) for i in at] for s in spots}
+            # Keep the renderer on the same lip and drift model beyond the
+            # seven-day guide without extending the detailed current advice.
+            scene["breaker"] = {
+                s["id"]: [None if r["gone"] else [round(character.throws(r["face"]), 2), r["current"]["along"]]
+                          for r in (out["hours"][s["id"]][i] for i in at)] for s in spots}
         scene_days.append(scene)
     page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(dict(data, days=scene_days, maps=beachmap.load()), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     (ROOT / "web/index.html").write_text(page, encoding="utf-8")
