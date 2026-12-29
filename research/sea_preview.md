@@ -8,7 +8,7 @@ Nearshore direction uses the same shelter and refraction estimate as the [curren
 
 Beliche's marker stays by the central rocks. The local view follows a surveyed section 120 m alongshore towards the steps. The main group waits in that sandy bay. Larger lineups can include a few boards towards the rocks if water depth and clearance allow. The placement uses local feedback and the mapped shoreline. The split is illustrative.
 
-A few beachgoers walk or rest on dry sand in daylight. Their paths use gently sloping ground, colour from the aerial image and a buffer beyond the simulated waterline. They are scale figures and do not count towards the surf crowd.
+In daylight up to fourteen small groups walk, talk or sit on dry sand where space allows. Their paths use gently sloping ground, colour from the aerial image and a buffer beyond the simulated waterline. They are scale figures and do not count towards the surf crowd.
 
 In daylight up to two surfers from a busy lineup paddle to the shallows, step off and carry their boards onto the beach. They turn on ground at least 30 cm above the forecast tide, wade back in and paddle out through incoming waves. Individual waves can wash over the path. The animation checks a continuous strip of the survey for water depth, other riders, mapped rocks and gentle ground at the waterline. The lanes are illustrative. Only the separate paddle forecast evaluates a route for the session.
 

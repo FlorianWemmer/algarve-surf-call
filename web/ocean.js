@@ -2173,7 +2173,8 @@ function tonelStack(spot) {
   if (rock) return {outline,east,north,rock,height:rock.top,foot:rock.foot??-3};
 }
 
-const sandSetbacks=[0,12,4,0,8,16,0,4], sandGroups=sandSetbacks.length;
+const sandSetbacks=[0,12,4,0,8,16,0,4,12,0,8,4,16,0];
+const partySize=5, beachCapacity=sandSetbacks.length*partySize;
 // Illustrative figures only. Start on the same surveyed shore as swash,
 // and check the whole path against the rendered bed and local orthophoto.
 function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
@@ -2198,11 +2199,11 @@ function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
   const edge=edgeProfile.value.image.data;
   const shore=i=>(edge[i]*256+edge[i+1])/32-800;
   const paths=[];
-  for(let j=0;j<110 && paths.length<sandGroups;j++) {
+  for(let j=0;j<110 && paths.length<sandSetbacks.length;j++) {
     const col=Math.ceil(j/2)*(j%2 ? -1 : 1), i=4*((profileSize-1)/2+col);
     if(!edge[i+2] || edge[i+2]>200 || !edge[i-2] || !edge[i+6]) continue;
     const x=col*lateralStep-coast.position.x, slope=(shore(i+4)-shore(i-4))/(2*lateralStep);
-    const spacing=10+2*Math.min(4,paths.length);
+    const spacing=11+Math.min(3,paths.length);
     if(Math.abs(slope)>1 || paths.some(p=>Math.abs(p.x-x)<spacing)) continue;
     // Offset groups inland when the dry strip is wide enough.
     let limit=159, slot=null;
@@ -2248,7 +2249,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
         gl_FragColor=vec4(air(shade*(vec3(.58,.61,.66)+.14*n.y+vec3(.72,.63,.50)*sun),point,1.),1.);
       }`
   });
-  const mesh=new T.InstancedMesh(new T.SphereGeometry(1,8,6),material,sandGroups*2*21);
+  const mesh=new T.InstancedMesh(new T.SphereGeometry(1,8,6),material,beachCapacity*21);
   mesh.setColorAt(0,new T.Color());
   mesh.frustumCulled=false;
   mesh.visible=false;
@@ -2282,25 +2283,29 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
     mesh.position.y-=tide.value;
     mesh.count=0;
     const ground=coast.geometry.userData.height, time=clock.value;
-    for(const [pair,path] of paths.entries()) {
+    for(const [group,path] of paths.entries()) {
       if(Math.hypot(path.x+mesh.position.x-eye.x,path.z+mesh.position.z-eye.z)>350) continue;
-      const seated=pair===1 || pair===4 || pair===6, standing=pair===2 || pair===7;
-      const u=.21*time+(seed%13)*.47+pair*1.39;
+      const seated=group%5===1 || group%5===4, standing=group%5===2;
+      const u=.21*time+(seed%13)*.47+group*1.39;
       const range=4.6/Math.hypot(1,path.slope);
-      const resting=seated || standing, count=pair && (seed+pair*pair)%5===2 ? 1 : 2;
+      const resting=seated || standing;
+      // Walkers share a narrow track. On wider patches friends sit
+      // facing the water or gather in a loose circle to talk.
+      const count=resting ? 3+(seed+group)%3 : 2+(seed+group)%2;
       for(let i=0;i<count;i++){
-        const across=i-(count-1)*.5;
-        const run=resting ? 1.1*across : range*Math.sin(u);
-        const x=path.x+run, z=path.z+path.slope*run+(resting ? 0 : across*1.42);
+        const across=i-(count-1)*.5, angle=i*2*Math.PI/count+.37*group;
+        const run=standing ? .89*Math.sin(angle) : seated ? 1.13*across : range*Math.sin(u);
+        const inset=standing ? .89*Math.cos(angle) : seated ? .32*Math.cos(angle) : across*.91;
+        const x=path.x+run, z=path.z+path.slope*run+inset;
         const y=ground(x,z), speed=Math.cos(u);
-        const yaw=resting ? Math.PI+(standing ? 2.1 : .62)*across+.28*path.slope : Math.atan2(speed,.085+path.slope*speed);
+        const yaw=resting ? Math.PI+(standing ? angle : .23*across+.28*path.slope) : Math.atan2(speed,.085+path.slope*speed);
         const c=Math.cos(yaw),s=Math.sin(yaw);
         const p=(a,b,d)=>new T.Vector3(x+c*a+s*d,y+b,z+c*d-s*a);
         const duration=1.23-.08*i, cycle=time/duration+.2*i;
         const step=2*Math.PI*cycle, stride=resting ? 0 : Math.abs(speed);
-        const hip=seated ? .135 : .87-.06*i+.018*Math.cos(2*step)*stride;
-        contacts[2*pair+i].set(x,y,z,hip+.84);
-        const id=seed+2*pair+i, chest=hip+.35, skin=complexions[id%complexions.length];
+        const hip=seated ? .135 : .87-.03*(i%3)+.018*Math.cos(2*step)*stride;
+        contacts[group*partySize+i].set(x,y,z,hip+.84);
+        const id=seed+group*partySize+i, chest=hip+.35, skin=complexions[id%complexions.length];
         const shirt=coat[id%coat.length], trousers=pants[id%pants.length], hair=id%3===1 ? 0x795335 : 0x352620;
         bone.rotation.set(0,yaw,0);
         part(p(0,hip,0),.175,.14,.137,trousers);
@@ -2335,7 +2340,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
           part(ankle,.058,.05,.13,0x28282b);
           const arm=p(.222*side,chest-.09,seated ? (stretch ? -.14 : .28) : -.10*swing);
           const hand=p(.196*side,seated ? (stretch ? .06 : .445) : hip-.115,seated ? (stretch ? -.23 : .49) : .125-.24*swing);
-          if(standing && count===2 && side===(i ? 1 : -1)){
+          if(standing && i===group%count && side===1){
             const gesture=.5+.5*Math.sin(7*u+3*i);
             hand.y+=.29+.19*gesture;
             hand.x+=s*(.18+.07*gesture);
@@ -2509,7 +2514,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
   return new T.Mesh(geometry,new T.ShaderMaterial({
     extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,groundDepth,groundVP,bedFrame,edgeProfile,clock,omega,k,face,incidence,ortho:{value:null},mapped:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},
-      figures:{value:Array.from({length:2*sandGroups},()=>new T.Vector4(0,0,0,0))},
+      figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
       beliche:{value:spot.id==='beliche' ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
@@ -2529,7 +2534,7 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
       uniform sampler2D grain;
       uniform vec3 sunDir;
       uniform float schist, beliche, zavial, directSun, mapped, foreshore, recentHigh;
-      uniform vec4 figures[${2*sandGroups}];
+      uniform vec4 figures[${beachCapacity}];
       uniform vec4 bedFrame;
       uniform sampler2D ortho;
       uniform float clock,omega,k,face;
@@ -2638,15 +2643,21 @@ function headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDe
         colour*=vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct;
         // Soft contact under nearby walkers and seated figures.
         if(cameraPosition.y>0. && cameraPosition.y<320. && point.y>.2 && bed.y<4.6 && up>.93){
-          for(int i=0;i<${2*sandGroups};i++){
-            vec4 f=figures[i];
-            vec2 q=bed.xz-f.xz;
-            float d=dot(q,q);
-            if(f.w<=0. || d>64.) continue;
-            float t=clamp(-dot(q,sunDir.xz)/max(.001,1.-sunDir.y*sunDir.y),0.,
-                          max(0.,f.w+f.y-bed.y)/max(.14,sunDir.y));
-            float shade=1.-smoothstep(.06,.21+.055*t,length(q+t*sunDir.xz));
-            colour*=1.-.23*(1.-smoothstep(.006,.30,d))-.66*direct*shade;
+          // Discard distant groups before evaluating individual shadows.
+          for(int first=0;first<${beachCapacity};first+=${partySize}){
+            vec4 start=figures[first];
+            vec2 gap=bed.xz-start.xz;
+            if(start.w<=0. || dot(gap,gap)>196.) continue;
+            for(int i=0;i<${partySize};i++){
+              vec4 f=figures[first+i];
+              vec2 q=bed.xz-f.xz;
+              float d=dot(q,q);
+              if(f.w<=0. || d>64.) continue;
+              float t=clamp(-dot(q,sunDir.xz)/max(.001,1.-sunDir.y*sunDir.y),0.,
+                            max(0.,f.w+f.y-bed.y)/max(.14,sunDir.y));
+              float shade=1.-smoothstep(.06,.21+.055*t,length(q+t*sunDir.xz));
+              colour*=1.-.23*(1.-smoothstep(.006,.30,d))-.66*direct*shade;
+            }
           }
         }
         // Keep detail in the brightest rock while retaining diffuse colour.
