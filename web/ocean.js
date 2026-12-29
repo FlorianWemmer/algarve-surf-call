@@ -416,7 +416,7 @@ void main() {
 // Reconstruct a short ballistic arc from the most recent crest at each
 // sample. No readback or particle history, so paused flights stay coherent.
 function crestSpray(T,uniforms) {
-  const count = 2048, drops=448, seeds = new Float32Array(3*(count+drops));
+  const count = 2048, drops=448, boils=768, seeds = new Float32Array(3*(count+drops+boils));
   // Independent launch offsets prevent neighbouring seeds in one slice
   // of the moving crest from lining up in regular columns.
   let state=0;
@@ -435,6 +435,12 @@ function crestSpray(T,uniforms) {
     seeds[3*(count+i)+1]=-1;
     seeds[3*(count+i)+2]=i*.56984029%1;
   }
+  for(let i=0;i<boils;i++) {
+    const j=3*(i+count+drops), q=2*(i+.5)/boils-1;
+    seeds[j]=q*(22+33*q*q);
+    seeds[j+1]=-2-sample();
+    seeds[j+2]=sample();
+  }
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position',new T.BufferAttribute(seeds,3));
   const spray = new T.Points(geometry,new T.ShaderMaterial({
@@ -451,7 +457,8 @@ function crestSpray(T,uniforms) {
         gl_PointSize=1.;
         opacity=0.;
         shade=1.;
-        if(position.y<0.){
+        bool bore=position.y<=-2.;
+        if(position.y<0. && !bore){
           vec3 C;
           float m=6.2831853*floor(phaseAt(x,bankAt(x),clock)/6.2831853+.5);
           vec4 j=jetAnchor(x,m,clock,C);
@@ -476,27 +483,51 @@ function crestSpray(T,uniforms) {
           gl_Position=projectionMatrix*eye;
           return;
         }
-        float d=bankAt(x)+(14.*position.y-8.)*max(1.,.21*excursion);
-        float age=mod(phaseAt(x,d,clock),6.2831853)/omega;
-        float launch=1.7+1.45*fract(67.3*u);
-        float t=age*4.905/launch;
-        if(t>=1.) return;
+        float d,age,launch,t;
+        float falloff=1.;
+        if(bore){
+          // The turbulent roller can keep spilling after the crest leaves
+          // the bank. Reconstruct its launch point for each short hop.
+          if(incidence.y<.38) return;
+          launch=(.28+.22*u)*min(4.8,sqrt(9.81*face));
+          t=fract(clock*4.905/launch-position.y);
+          age=t*launch/4.905;
+          float bank=bankAt(x), time=clock-age, rate=k*incidence.y;
+          float phase=phaseAt(x,bank,time);
+          float offset=mod(phase+3.14159265,6.2831853)-3.14159265;
+          d=bank-offset/rate;
+          d-=(phaseAt(x,d,time)-(phase-offset))/rate;
+          falloff=(1.-smoothstep(2.4,3.14,abs(offset)))*smoothstep(-26.,-18.,d-bank)*(1.-smoothstep(1.,5.,d-bank));
+          if(falloff<=0.)return;
+        } else {
+          d=bankAt(x)+(14.*position.y-8.)*max(1.,.21*excursion);
+          age=mod(phaseAt(x,d,clock),6.2831853)/omega;
+          launch=1.7+1.45*fract(67.3*u);
+          t=age*4.905/launch;
+          if(t>=1.) return;
+        }
         vec4 c, unused;
-        // Use lip strength before the jet hides foam on its receiving face.
-        float H;
+        float H,strength;
         vec3 p=unfolded(vec3(x,0.,-d),clock-age,vec2(0.),c,H);
-        vec3 q=unfolded(vec3(x,0.,-d+.05),clock-age,vec2(0.),unused,H);
-        float strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y)*mix(.42,1.,pitching);
+        if(bore){
+          strength=2.1*falloff*max(c.y,.84*c.z)*smoothstep(.18,1.25,H);
+          shade=.83+.17*u;
+        } else {
+          // Use lip strength before the jet hides foam on its receiving face.
+          vec3 q=unfolded(vec3(x,0.,-d+.05),clock-age,vec2(0.),unused,H);
+          strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y)*mix(.42,1.,pitching);
+        }
         if(strength<.02) return;
         // Once airborne, travel normal to the displaced crest in world space.
         float slope = halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
-        vec2 motion = .65*omega/k*normalize(vec2(slope*incidence.y-incidence.x,incidence.y));
+        vec2 motion = (bore ? .86 : .65)*omega/k*normalize(vec2(slope*incidence.y-incidence.x,incidence.y));
         // Approximate wind entrainment over the droplet flight.
-        vec2 travel=motion+.5*t*windVelocity;
+        vec2 travel=motion+(bore ? .14 : .5)*t*windVelocity;
         p+=age*vec3(1.4*(u-.5)+travel.x,launch-4.905*age,travel.y);
         patchUV=vec2(u,d)*.15;
         vec4 eye=viewMatrix*vec4(p,1.);
         float size=.5*pixelHeight*projectionMatrix[1][1]*(.29+.37*u+.44*t)/max(.15,-eye.z);
+        if(bore)size*=.68*min(1.,H);
         opacity=.34*strength*smoothstep(1.,2.5,-eye.z)*smoothstep(.0,.12,t)*(1.-smoothstep(.38,1.,t))*min(1.,size);
         gl_PointSize=clamp(size,1.,75.);
         gl_Position=projectionMatrix*eye;
