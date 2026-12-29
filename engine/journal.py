@@ -9,7 +9,7 @@ import json
 from datetime import date, datetime
 from pathlib import Path
 
-import trip
+import session, trip
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "shared/days"
@@ -34,7 +34,7 @@ def record(data, corr, now):
         at = [data["hours"].index(h) for h in (9, 12, 15)]
         mid = [d["swell"][i] for i in at]
         entry = {"made": now.isoformat(timespec="minutes"), "data": data["fetched"], "kind": "reconstructed afterwards" if over else "forecast", "conf": d["conf"],
-                 "swell": mid, "wind": [d["h"]["tonel"][i][1:4] for i in at], "tides": d["tides"], "sun": d["sun"], "water": d["water"],
+                 "swell": mid, "wind": [d["h"]["tonel"][i][1:4] for i in at], "tides": d["tides"], "sun": d["sun"], "out_by": d["surf_light"][1], "water": d["water"],
                  "picks": {lv: [[s, *d["best"][lv][s]] for s in d["picks"][lv]["spots"]] or d["picks"][lv]["why"] for lv in LV},
                  "together": d["picks"]["together"]}
         first = calls.get(d["d"], {}).get("first") or {"made": entry["made"], "picks": {lv: (d["picks"][lv]["spots"] or [None])[0] for lv in LV}}
@@ -56,6 +56,14 @@ def line(o, name, sign=False):
     stars = "; ".join(x for x in (stars, ", ".join(x for x in more if x)) if x)
     guess = " (estimated)" if o["approx"] and o["face_m"] is not None else ""
     return f"- **{name[o['spot']]}** {o['from']}–{o['to']}{', surfed' if o['surfed'] else ''}: {size}{guess}" + (f"; {stars}" if stars else "") + (f". {o['notes']}" if o["notes"] else "") + (f" ({o['by']})" if sign and o["by"] else "")
+
+
+def window(call, start, end):
+    """Use the cutoff recorded that day. Preserve the original hours on older calls."""
+    until = session.ends(end, call.get("out_by", "24:00"))
+    if until != f"{end:02d}:00":
+        return f"{start:02d}:00–{until}"
+    return f"{start:02d}–{end:02d}h"
 
 
 def write(calls, data, corr):
@@ -80,8 +88,8 @@ def write(calls, data, corr):
                 L.append(f"- **{lv.capitalize()}:** no session. {p}")
             else:
                 s, a, b, sc, face, txt = p[0]
-                alt = ", ".join(f"{name.get(x[0], x[0])} {x[1]:02d}–{x[2]:02d}h ({x[3]})" for x in p[1:])
-                L.append(f"- **{lv.capitalize()}:** {name.get(s, s)} {a:02d}–{b:02d}h, {sc}/10, {face:.1f} m. {txt}" + (f" Or {alt}." if alt else ""))
+                alt = ", ".join(f"{name.get(x[0], x[0])} {window(c, x[1], x[2])} ({x[3]})" for x in p[1:])
+                L.append(f"- **{lv.capitalize()}:** {name.get(s, s)} {window(c, a, b)}, {sc}/10, {face:.1f} m. {txt}" + (f" Or {alt}." if alt else ""))
         for title, part in (("What we saw", ours), ("What the webcams showed", [o for o in seen if o["source"] == "cam"])):
             if part or title == "What we saw":
                 L += ["", f"## {title}", ""] + ([] if part else ["Nothing logged yet."]) + [line(o, name, len(people) > 1) for o in part]
@@ -91,7 +99,7 @@ def write(calls, data, corr):
         m, w = c["swell"][1], c["wind"][1]
         p = c["picks"][main]
         index.append(f"| [{date.fromisoformat(d):%a} {date.fromisoformat(d).day} {date.fromisoformat(d):%b}](days/{d}/README.md) | {'no data' if None in m else f'{m[0]} m {round(m[1])} s {comp(m[2])}'} | {'no data' if None in w else f'{w[0]} km/h {comp(w[2])}'} | "
-                     + ("no session" if isinstance(p, str) else f"{name.get(p[0][0])} {p[0][1]:02d}–{p[0][2]:02d}h") + " | "
+                     + ("no session" if isinstance(p, str) else f"{name.get(p[0][0])} {window(c, p[0][1], p[0][2])}") + " | "
                      + (", ".join(f"{name[o['spot']]} " + ("size?" if o["face_m"] is None else "flat" if o["face_m"] < .25 else f"{o['face_m']:.1f} m") + "".join(f" {n:g}/5" for lv, n in o["ratings"].items() if lv == main) for o in ours) or "–") + " |")
     moved = sorted(((k, v) for k, v in corr["height"].items() if abs(v - 1) >= .03), key=lambda p: -abs(p[1] - 1))
     index += ["", "## Size corrections learned so far", "", "\n".join(f"- {name[k]}: {(v - 1) * 100:+.0f}%" for k, v in moved) or "None yet: no sizes logged."]

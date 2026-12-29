@@ -178,6 +178,11 @@ def glare(spot, when, code=None):
     return round(lerp(side, [(25, 1), (60, 0)]) * lerp(up, [(-1, 0), (0, 1), (12, 1), (35, 0)]), 2)
 
 
+def ends(to, out_by):
+    """When a window really ends, HH:MM: the full hour, or when it is time to be out of the water."""
+    return min(f"{to:02d}:00", out_by)
+
+
 @lru_cache(maxsize=None)
 def light(day):
     """(first, last) minute of light to surf in, and civil dawn and dusk, as datetimes. [G] 10 minutes after sunset you should be on your way in."""

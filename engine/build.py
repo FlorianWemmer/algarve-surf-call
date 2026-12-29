@@ -41,11 +41,6 @@ def body(m):
 RHYTHM = ("steady", "clear sets", "long lulls")
 
 
-def ends(to, out_by):
-    """When a window really ends, HH:MM: the full hour, or when it is time to be out of the water."""
-    return min(f"{to:02d}:00", out_by)
-
-
 def compass(d):
     return COMPASS[round(d / 45) % 8]
 
@@ -358,12 +353,12 @@ def main(now=None, keep=False, raw=None, write=True):
                     q, x = by_id[c[2]], wins[c[2]]
                     pl = session.plan(q, lv, x["rows"], (raw["wind"][q["wind"]], zero), key, lambda h, id=c[2]: people(id, key, h) if soon else None, crowd.SPOTS[c[2]][1], model.breaking, warn)
                     dusk = f"{sunlight['out_by']:%H:%M}"
-                    pl["until"] = ends(x["to"], dusk)
+                    pl["until"] = session.ends(x["to"], dusk)
                     if b and not n:
-                        b["until"] = ends(b["to"], dusk)
+                        b["until"] = session.ends(b["to"], dusk)
                     c_ = [p for p in (people(c[2], key, h) for h, _ in x["rows"]) if p] if soon else []
                     size_ = model.works(q, lv, out["hours"][c[2]], zero + x["from"], zero + x["to"], **known(q, lv)) if n else picks[lv]["works"]
-                    other = f"{by_id[b['spot']]['name']} {b['from']:02d}:00 to {ends(b['to'], dusk)}, {b['drive']} min away" if b and not n else ""
+                    other = f"{by_id[b['spot']]['name']} {b['from']:02d}:00 to {session.ends(b['to'], dusk)}, {b['drive']} min away" if b and not n else ""
                     pl["lines"] = session.lines(q["name"], x["from"], pl["until"], q["drive"], trip.settings().get("base", "Sagres"), x["score"], x["face"], [st.mean(r_[k] for _, r_ in x["rows"]) for k in ("lo", "hi")], best[lv][c[2]][4],
                                                 pl, (crowd.WORDS[max(p[3] for p in c_)], round(sum(p[0] for p in c_) / len(c_))) if c_ else None, picks[lv]["odds"][c[2]], size_, other)
                     picks[lv]["plan"][c[2]] = pl
@@ -408,7 +403,7 @@ def main(now=None, keep=False, raw=None, write=True):
             nxt = next((x for x in days[n + 1:] if x["picks"][lv]["spots"]), None)
             if nxt:
                 id = nxt["picks"][lv]["spots"][0]
-                p["next"] = {"d": nxt["d"], "spot": id, "from": nxt["best"][lv][id][0], "to": nxt["best"][lv][id][1], "score": nxt["best"][lv][id][2], "conf": nxt["conf"], "until": ends(nxt["best"][lv][id][1], nxt["surf_light"][1])}
+                p["next"] = {"d": nxt["d"], "spot": id, "from": nxt["best"][lv][id][0], "to": nxt["best"][lv][id][1], "score": nxt["best"][lv][id][2], "conf": nxt["conf"], "until": session.ends(nxt["best"][lv][id][1], nxt["surf_light"][1])}
             when = date.fromisoformat(nxt["d"]) if nxt else None
             p["lines"] = [f"No session. {p['why']}", f"Next chance: {when:%a} {when.day} {when:%b}, {names[p['next']['spot']]} {p['next']['from']:02d}:00 to {p['next']['until']}, {p['next']['score']:g}/10" + ("." if nxt["conf"] == "high" else f", {nxt['conf']} confidence.") if nxt else "No better day in sight yet.",
                           session.instead(p["why"])]

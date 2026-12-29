@@ -7,7 +7,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
-import backtest, build, currents, fetch, learn, model, paddle, recommend, session, sets, sizes, terrain, tide, trip, two_sizes
+import backtest, build, currents, fetch, journal, learn, model, paddle, recommend, session, sets, sizes, terrain, tide, trip, two_sizes
 
 SPOTS = model.load_spots()
 VIEWS = json.loads((model.ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
@@ -122,6 +122,10 @@ def one_cell():
 def daylight():
     """No sentence and no window we hand out ends after it is time to be out of the water."""
     import re
+    call = {"out_by": "17:35"}
+    check("the journal clips late calls without rewriting historical hours",
+          journal.window(call, 16, 18) == "16:00–17:35" and journal.window(call, 15, 17) == "15–17h"
+          and journal.window({}, 16, 18) == "16–18h")
     late = []
     data = json.loads((backtest.ROOT / "data/today.json").read_text(encoding="utf-8")) if (backtest.ROOT / "data/today.json").exists() else {"days": []}
     for D in data["days"]:
