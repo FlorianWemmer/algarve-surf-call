@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T13:08",
- "data": "2026-12-29T13:08",
+ "made": "2026-12-29T13:27",
+ "data": "2026-12-29T13:27",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -24,17 +24,17 @@
   [
    8,
    14,
-   69
+   74
+  ],
+  [
+   9,
+   19,
+   89
   ],
   [
    9,
    18,
-   89
-  ],
-  [
-   10,
-   19,
-   88
+   87
   ]
  ],
  "tides": [
@@ -74,15 +74,15 @@
     "luz-beach",
     15,
     18,
-    4.3,
+    4.4,
     0.87,
-    "Waist to chest, mostly clean, light E cross-wind. Mid tide, rising."
+    "Waist to chest, clean, light E cross-wind. Mid tide, rising."
    ],
    [
     "meia-praia",
     13,
     17,
-    4.4,
+    4.5,
     0.75,
     "Knee to waist, mostly clean, light SE onshore. Mid tide, rising."
    ]
@@ -94,15 +94,15 @@
     17,
     7.4,
     1.86,
-    "Head high plus, clean, light NW cross-wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Close-outs likelier before 15:00."
+    "Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Close-outs likelier before 15:00."
    ],
    [
     "cabanas-velhas",
     13,
-    17,
-    5.4,
-    1.22,
-    "Chest high, clean, sheltered from the E wind. Solid, lip may throw. Mid tide, rising. Too full after 17:00."
+    16,
+    5.7,
+    1.23,
+    "Chest high, clean, sheltered from the E wind. Solid, lip may throw. Low tide, rising."
    ],
    [
     "beliche",

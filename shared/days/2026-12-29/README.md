@@ -1,20 +1,20 @@
 # Tuesday 29 December 2026
 
-Call forecast, last updated 2026-12-29 13:08. Confidence high.
+Call forecast, last updated 2026-12-29 13:27. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
 | Swell offshore | 2.2 m, 13 s, NW (320°) | 2.1 m, 13 s, NW (320°) | 2.1 m, 13 s, NW (320°) |
-| Wind at Sagres | 8 km/h E, gusts 14 | 9 km/h E, gusts 18 | 10 km/h E, gusts 19 |
+| Wind at Sagres | 8 km/h E, gusts 14 | 9 km/h E, gusts 19 | 9 km/h E, gusts 18 |
 
 Tide: high 06:05 (3.2 m), low 12:25 (0.9 m), high 18:40 (2.9 m). Light 07:48–17:26. Water 16 °C.
 
 ## Our call
 
-- **Beginner:** Mareta 13–17h, 5.8/10, 0.5 m. Ankle to knee, clean, light E cross-wind. Mid tide, rising. Too full after 17:00. Or Luz 15:00–17:35 (4.3), Meia Praia 13–17h (4.4).
-- **Advanced:** Arrifana 15–17h, 7.4/10, 1.9 m. Head high plus, clean, light NW cross-wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Close-outs likelier before 15:00. Or Cabanas Velhas 13–17h (5.4), Beliche 15:00–17:35 (4.9).
+- **Beginner:** Mareta 13–17h, 5.8/10, 0.5 m. Ankle to knee, clean, light E cross-wind. Mid tide, rising. Too full after 17:00. Or Luz 15:00–17:35 (4.4), Meia Praia 13–17h (4.5).
+- **Advanced:** Arrifana 15–17h, 7.4/10, 1.9 m. Head high plus, clean, hardly any wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Close-outs likelier before 15:00. Or Cabanas Velhas 13–16h (5.7), Beliche 15:00–17:35 (4.9).
 - **Expert:** Tonel 13–17h, 7.8/10, 2.5 m. Well overhead, clean, light E offshore. Heavy, lip likely throws, short shoulders. Mid tide, rising. Too full after 17:00. Or Bordeira 15–17h (8.1), Carrapateira left 13–17h (8.1).
 
 ## What we saw
