@@ -895,7 +895,7 @@ function village(T,spot,coast,{tide,sunDir,directSun}) {
   coast.add(new T.Mesh(g,material));
 }
 
-function headlands(T, spot, grain, reef, {tide,sunDir,directSun}) {
+function headlands(T, spot, grain, reef, {tide,sunDir,directSun,bedFrame}) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
   const bearing = spot.facing*Math.PI/180, c = Math.cos(bearing), s = Math.sin(bearing);
@@ -1034,7 +1034,7 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun}) {
   geometry.computeVertexNormals();
   geometry.userData.height=coastHeight(geometry,step);
   return new T.Mesh(geometry,new T.ShaderMaterial({
-    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,
+    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},tide,sunDir,directSun,bedFrame,ortho:{value:null},mapped:{value:0},
       schist:{value:spot.id.startsWith('arrifana') ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
     vertexShader:`
@@ -1052,7 +1052,9 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun}) {
     fragmentShader:atmosphere+`
       uniform sampler2D grain;
       uniform vec3 sunDir;
-      uniform float schist, zavial, directSun;
+      uniform float schist, zavial, directSun, mapped;
+      uniform vec4 bedFrame;
+      uniform sampler2D ortho;
       #ifdef LOCAL_ROADS
         uniform sampler2D roadMask;
       #endif
@@ -1112,12 +1114,20 @@ function headlands(T, spot, grain, reef, {tide,sunDir,directSun}) {
         vec3 shrub=mix(vec3(.39,.35,.23),vec3(.20,.23,.11),smoothstep(.29,.63,canopy));
         shrub*=.57+.43*ledge.g+.26*chips.b+.20*grit.r;
         vec3 colour=mix(mix(rock,beach,sand),shrub,plants);
+        // The orthophoto is north-up in the marker's projected frame.
+        vec2 en=mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bed.xz+vec2(0.,29.));
+        vec3 cover=texture2D(ortho,.5+en/1600.).rgb;
+        cover=clamp((cover-.12)*vec3(1.13,1.12,1.06),.0,1.);
+        float extentEN=max(abs(en.x),abs(en.y));
+        float blend=mapped*(1.-stone)*smoothstep(2.2,5.5,bed.y)*smoothstep(.59,.96,up)*
+                    (1.-smoothstep(710.,785.,extentEN));
+        colour=mix(colour,cover*(.64+.18*ledge.g+.22*chips.b+.18*grit.g),.85*blend);
         colour*=vec3(.49,.53,.59)+.24*up+vec3(.76,.65,.52)*direct;
         #ifdef LOCAL_ROADS
           vec2 mask=texture2D(roadMask,clamp(.5+bed.xz/1600.,.0,1.)).rg;
           float extent=max(abs(bed.x),abs(bed.z));
           colour=mix(colour,vec3(.43,.41,.39)*(.74+.37*direct+.13*grit.g),
-                     mask.r*(1.-stone)*smoothstep(1.,3.,bed.y)*(1.-smoothstep(725.,790.,extent)));
+                     mask.r*(1.-.62*blend)*(1.-stone)*smoothstep(1.,3.,bed.y)*(1.-smoothstep(725.,790.,extent)));
           colour*=1.-.28*mask.g;
         #endif
         vec3 eye=normalize(cameraPosition-point);
@@ -2492,6 +2502,16 @@ function oceanScene(T, canvas) {
       for (const i of survey.unrocked[spot.id]) bottom.image.data[2*i+1]=255;
       bottom.needsUpdate=true;
       village(T,spot,coast,uniforms);
+      const selected=coast;
+      const map=new T.TextureLoader().load('land/'+spot.id+'.webp',texture=>{
+        if (coast!==selected) { texture.dispose(); return; }
+        texture.anisotropy=2;
+        selected.material.uniforms.ortho.value=texture;
+        selected.material.uniforms.mapped.value=1;
+        mirroredTime=-Infinity;
+        invalidate();
+      },undefined,()=>map.dispose());
+      selected.material.addEventListener('dispose',()=>map.dispose());
       reflected.add(coast);
     }
     const period = h[5] || 8;

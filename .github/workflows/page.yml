@@ -44,6 +44,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 surf.py update
           mkdir site && cp web/index.html web/algarve.jpg web/terrain.png site/
+          cp -R web/land site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
