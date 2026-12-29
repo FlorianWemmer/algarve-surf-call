@@ -40,7 +40,8 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
   // Cross seas and short wind ripples ride on the shoaling set.
   float chop = (.012 + .085*wind)*min(1.,face*2.)*(1.-smoothstep(18.,68.,abs(x)+abs(d-29.)));
   y += chop*(sin(x*.89 + d*1.4 + clock*4.) + .55*sin(d*2.71-x*1.6+clock*5.6));
-  y += a*.12*sin(x*.37+d*.43+clock*1.8);
+  // Cross two smaller wave trains at different angles and periods.
+  y += a*(.08*sin(x*.37+d*.43+clock*1.8)+.055*sin(d*.62-x*.24+clock*2.48));
   float section = smoothstep(-.5,.75,sin(.22*x+.071*d)+.45*sin(.65*x+clock*.45));
   float lip = mix(section,1.,closing);
   // Positive slope marks a crest that just passed this point. Near the
@@ -94,10 +95,13 @@ void main(){
   float r = length(cameraPosition-world);
   vec2 p = world.xz;
   vec2 ripple = p - vec2(.11,drift*.34)*clock;
+  vec2 chop = texture2D(grain,(p-vec2(.36,1.2)*clock)*vec2(.0018,.0045)).gb-.5;
   vec2 fine = texture2D(grain,ripple*.026).rg + texture2D(grain,(ripple*2.6-vec2(clock*.53,0.))*.026).gb - 1.;
   vec3 n = normalize(mix(swellNormal,vec3(0.,1.,0.),.86*smoothstep(56.,220.,r)));
   if(n.y<0.) n=-n;
-  n = normalize(n+vec3(fine.x,0.,fine.y)*(.085+.24*wind)*exp(-.005*r));
+  // Keep metre-scale facets offshore as the finer capillaries filter away.
+  vec2 perturb = fine*(.085+.24*wind)*exp(-.005*r)+chop*(.09+.17*wind)*exp(-.002*r);
+  n = normalize(n+vec3(perturb.x,0.,perturb.y));
   vec3 ray = reflect(-v,n);
   float fresnel = .021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.);
   float glow = smoothstep(-.25,.7,crest.x)*smoothstep(.05,.5,face);
@@ -105,7 +109,8 @@ void main(){
   body *= .74 + .3*n.y + .35*n.z;
   vec3 c = mix(body,sky(ray),fresnel);
   float sun = max(dot(ray,normalize(vec3(.42,.23,-1.))),0.);
-  c += vec3(1.,.89,.7)*pow(sun,500.)*2.;
+  float spread = 1.+wind*2.+3.*smoothstep(50.,260.,r);
+  c += vec3(1.,.89,.7)*pow(sun,500./spread)*(1.65/spread);
   // Broken white water stretches shoreward and fragments into smaller patches.
   vec2 driftFoam = p-vec2(.12,1.12)*clock;
   float eddy = noiseAt(driftFoam*.23)+.4*noiseAt(driftFoam*.59);
