@@ -134,6 +134,7 @@ header b{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif}
 #scene:has(+ #details[open]) #readout{visibility:hidden}
 @media(max-height:500px){
  #details{max-height:64dvh}
+ #scene:has(+ #details[open]) #plan{visibility:hidden}
  #panelNav{padding-top:0}
 }
 @media(max-width:660px){
@@ -255,6 +256,13 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 #spot>h2{margin-bottom:6px}
 #spot .fits{margin-bottom:0}
 #spot .links a{color:var(--hot)}
+@media(min-width:568px){
+ #picks,#local{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ #picks{column-gap:36px}
+ #local{max-width:1330px;margin-inline:auto;grid-template-rows:max-content 1fr}
+ #local>.wrap{width:100%}
+ #spot{grid-column:2;grid-row:1 / span 2}
+}
 @media(max-width:900px){.cam .grow{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
