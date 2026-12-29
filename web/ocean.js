@@ -5532,8 +5532,8 @@ function directLight(T,altitude,diffuse) {
 
 // Regional scale uses kilometres. The centre is 37.15 N, 8.76 W.
 // The underlying coordinates match engine/basemap.py and the raster bounds.
-function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockFormat) {
-  const layer = $('markers'), point = new T.Vector3();
+function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat) {
+  const point = new T.Vector3();
   const kx = 111.32*Math.cos(37.1*Math.PI/180), ky = 110.96;
   const width = .84*kx, height = .67*ky;
   const map = new T.PlaneGeometry(width,height,256,256);
@@ -6060,23 +6060,8 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
   terrain.material.transparent = true;
   scene.add(region);
   const markers = D.spots.map(spot => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.hidden = true;
-    button.innerHTML='<span class="sign"></span><span class="lab"><b></b><small></small></span>';
-    layer.append(button);
-    return {spot,button,sea:spot.facing>225 && spot.facing<330 ? 'west' : 'east',x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
+    return {spot,x:1000*(spot.x/14-.415*kx),z:1000*(spot.y/14-.212*ky)};
   });
-  // The signs of neighbours overlap for a finger: the nearest one takes the tap. A name and the keyboard always mean their own beach.
-  layer.onclick = e => {
-    const own=markers.find(m=>m.button===e.target.closest('button'));
-    if (!own) return;
-    const frame=layer.getBoundingClientRect(), far=m=>Math.hypot(m.left-e.clientX+frame.left,m.top-e.clientY+frame.top);
-    const near=e.detail && !e.target.closest('.lab') ? markers.filter(m=>!m.button.hidden).sort((a,b)=>far(a)-far(b))[0] : own;
-    choose(near.spot.id);
-  };
-  const pen=document.createElement('canvas').getContext('2d'), family=getComputedStyle(document.body).fontFamily;
-  const wide=(text,font)=>{ pen.font=font+' '+family; return Math.ceil(pen.measureText(text).width); };
   const schist=terrain.material.uniforms.schistBounds.value;
   for(const m of markers) {
     if (m.spot.id.startsWith('zavial-')) {
@@ -6263,64 +6248,13 @@ function coastView(T, scene, camera, redraw, choose, grain, sceneTint, rockForma
       return position(focus,view.x,view.z);
     },
     draw(w,h,range) {
-      const marks=coastMarks(), placed=[], blocks=['closeScene','toCoast','sceneTop'].map(id=>onScene(id)).filter(Boolean);
-      const bottom=onScene('readout',{top:h}).top-4, close=range<24000, TW=36, TH=28;
-      const over=(a,b,g=0)=>a.l<b.r+g && b.l<a.r+g && a.t<b.b+g && b.t<a.b+g;
-      for (const b of blocks) placed.push({l:b.left-8,r:b.right+8,t:b.top-8,b:b.bottom+8});
-      const seen=[];
-      for (const m of markers) {
+      // Where every beach is on the screen. What stands there and where the names go: drawMarks in app.js.
+      const points=markers.map(m=>{
         position(point,m.x,m.z).project(camera);
-        m.left=(1+point.x)*w/2; m.top=(1-point.y)*h/2; m.mark=marks[m.spot.id] ?? {name:m.spot.name};
-        const at={l:m.left-4,r:m.left+4,t:m.top-4,b:m.top+4};
-        m.button.hidden=point.z < -1 || point.z > 1 || at.l<0 || at.r>w || at.t<0 || at.b>bottom || placed.some(b=>over(at,b));
-        if (!m.button.hidden) seen.push(m);
-      }
-      const best=seen.filter(m=>m.mark.rank!=null).sort((a,b)=>b.mark.rank-a.mark.rank);
-      const half=m=>(m.mark.who ? 28+22*(m.mark.who.length-1) : TW)/2;
-      // Scores that would touch move apart up and down, north stays above south.
-      const north=[...best].sort((a,b)=>a.top-b.top);
-      for (const m of best) m.left=Math.min(w-half(m)-8,Math.max(half(m)+8,m.left));
-      for (let n=0;n<30;n++) for (let i=0;i<north.length;i++) for (let j=i+1;j<north.length;j++) {
-        const a=north[i], b=north[j], d=TH+4-(b.top-a.top);
-        if (d>0 && Math.abs(a.left-b.left)<half(a)+half(b)+4) { a.top-=d/2; b.top+=d/2; }
-      }
-      const sign=m=>({l:m.left-half(m),r:m.left+half(m),t:m.top-TH/2,b:m.top+TH/2});
-      for (const m of best) placed.push(sign(m));
-      // Names stand on the water where there is room: left of the west coast, right of the south coast or below it. One without room is left out.
-      const name=(m,note)=>{
-        const width=Math.max(wide(m.mark.name,'600 16px'),note ? wide(note,'400 14px') : 0)+4, tall=note ? 40 : 24, s=m.mark.rank!=null ? sign(m) : {l:m.left-6,r:m.left+6,t:m.top-6,b:m.top+6};
-        const spot={west:{l:s.l-8-width,t:m.top-tall/2},east:{l:s.r+8,t:m.top-tall/2},south:{l:m.left-width/2,t:s.b+2},north:{l:m.left-width/2,t:s.t-2-tall}};
-        for (const side of new Set([m.side,...(m.sea==='west' ? ['west','east','north','south'] : ['east','south','west','north'])])) {
-          const q=spot[side];
-          if (!q) continue;
-          const b={l:q.l,r:q.l+width,t:q.t,b:q.t+tall};
-          if (b.l<8 || b.r>w-8 || b.t<8 || b.b>bottom || placed.some(o=>over(b,o,2))) continue;
-          placed.push(b); m.side=side;
-          return true;
-        }
-        return false;
-      };
-      for (const m of markers) m.shows='';
-      for (const m of best) {
-        const note=m.mark.note && (w>=900 || close || m===best[0]);
-        if (note && name(m,m.mark.note)) m.shows='two'; else if (name(m)) m.shows='one';
-      }
-      if (close) for (const m of seen) if (m.mark.rank==null && name(m)) m.shows='one';
-      for (const m of seen) {
-        const {mark,button:el}=m, on=mark.rank!=null;
-        const key=[S.day,S.mapHour,mark.score,mark.look,mark.why,mark.note,mark.who?.map(called)].join('|');
-        if (m.key!==key) {
-          m.key=key;
-          el.querySelector('.sign').innerHTML=mark.who ? `<span class="faces">${mark.who.map(p=>`<span class="face">${p.name ? esc([...p.name][0].toUpperCase()) : icon('users',16)}</span>`).join('')}</span>` : on ? score(mark.score,mark.look) : '';
-          el.querySelector('b').textContent=mark.name;
-          el.querySelector('small').textContent=on ? mark.note ?? '' : mark.why ?? '';
-          el.setAttribute('aria-label',[mark.name,mark.who?.map(called).join(' and '),mark.score!=null && mark.score.toFixed(1)+' out of 10',on ? mark.note : mark.why].filter(Boolean).join(', '));
-        }
-        const side=m.shows ? m.side : m.left>w*.6 ? 'west' : 'east', hidden=!on && best.some(b=>over({l:m.left-2,r:m.left+2,t:m.top-2,b:m.top+2},sign(b)));
-        el.className=[on ? 'mk' : 'dot',m.shows || 'none',side,hidden && 'under'].filter(Boolean).join(' ');
-        el.style.left=m.left+'px';
-        el.style.top=m.top+'px';
-      }
+        return {id:m.spot.id,x:(1+point.x)*w/2,y:(1-point.y)*h/2,out:point.z < -1 || point.z > 1};
+      });
+      drawMarks({points,w,h,bottom:onScene('readout',{top:h}).top-4,close:range<24000,
+        blocks:['sceneNav','sceneTop'].map(id=>onScene(id)).filter(Boolean)});
     }
   };
 }
@@ -6744,7 +6678,7 @@ function oceanScene(T, canvas) {
     renderer.setRenderTarget(null);
   }
 
-  const overview = coastView(T,scene,camera,invalidate,selectBeach,grain,uniforms.sceneTint,rocks.format);
+  const overview = coastView(T,scene,camera,invalidate,grain,uniforms.sceneTint,rocks.format);
   const {clamp,lerp,smoothstep} = T.MathUtils;
   const wide = () => Math.max(74000,71000*canvas.clientHeight/Math.max(1,canvas.clientWidth));
   const regionalFov=40;
@@ -6754,14 +6688,14 @@ function oceanScene(T, canvas) {
     const title=onScene('sceneTop',{right:-10,bottom:0}), full=S.mode==='full';
     const controls=onScene('readout',{left:16,right:w-16,top:h}), credit={bottom:0};
     // In full screen the whole coast fills the free part, with room for the names beside it.
-    if (full) Object.assign(controls,w<800 ? {left:34,right:w-34} : {left:Math.max(controls.left,190),right:Math.min(controls.right,w-160)});
+    if (full) Object.assign(controls,w<800 ? {left:22,right:w-26} : {left:Math.max(controls.left,214),right:Math.min(controls.right,w-110)});
     const xs=overview.locations.map(m=>m.x),zs=overview.locations.map(m=>m.z);
     const west=Math.min(...xs),east=Math.max(...xs),north=Math.min(...zs),south=Math.max(...zs);
     // Project the clear rectangle back onto the ground at unit camera range.
     const f=h/(2*Math.tan(T.MathUtils.degToRad(regionalFov)*.5));
     const ray=y=>(y-h/2)/(f*Math.sin(pitch)+(y-h/2)*Math.cos(pitch));
     // Match the marker collision margins with 2px slack for rounded coordinates.
-    const bottom=ray(controls.top-17);
+    const bottom=ray(controls.top-(full ? 48 : 17));
     function fit(left,top) {
       const upper=ray(top), near=(1-bottom*Math.cos(pitch))/f,far=(1-upper*Math.cos(pitch))/f;
       const l=(left-w/2)*(left>w/2?far:near),r=(controls.right-w/2)*near;

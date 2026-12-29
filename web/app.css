@@ -505,20 +505,23 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #markers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 /* The coast map: a score where it is worth going, a point where it is not. Names have the outline of a chart, no box. The colours are those of the list, always the dark ones. */
 #markers{color-scheme:dark}
-#markers button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;pointer-events:auto;white-space:nowrap}
-#markers .mk{z-index:1}#markers button:is(:hover,:focus-visible){z-index:2}#markers button:focus-visible{outline-offset:-4px}
-#markers .score{width:36px;height:28px;font-size:var(--m);box-shadow:0 0 0 2px #04202b;grid-area:1/1}
-#markers .faces{display:flex}#markers .face{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e6eef0;color:#0b242d;box-shadow:0 0 0 2px #04202b;font-size:14px;line-height:1;font-weight:600}#markers .face+.face{margin-left:-6px}
-#markers .dot::before{content:"";grid-area:1/1;width:8px;height:8px;border-radius:50%;background:#c4d3d8;box-shadow:0 0 0 2px #04202bcc}
-#markers .dot:is(:hover,:focus-visible)::before{width:12px;height:12px;background:#fff}#markers .under{visibility:hidden}
-#markers .lab{position:absolute;color:#fff;-webkit-text-stroke:4px #04202bb8;paint-order:stroke;stroke-linejoin:round}
-#markers b{display:block;font-size:16px;line-height:24px}#markers small{display:none;white-space:nowrap;font-size:14px;line-height:16px;color:#d5e3e7}#markers .two small{display:block}
-#markers .east .lab{left:48px;top:50%;transform:translateY(-50%)}#markers .west .lab{right:48px;top:50%;transform:translateY(-50%);text-align:right}
-#markers .south .lab{top:38px;text-align:center}#markers .north .lab{bottom:38px;text-align:center}
-#markers .dot.east .lab{left:36px}#markers .dot.west .lab{right:36px}
-#markers .none .lab{display:none}
-/* What a point is and why it is only a point, under the mouse or the keyboard. */
-#markers .dot:is(:hover,:focus-visible) .lab{display:flex;gap:8px;padding:6px 12px;border-radius:8px;background:#fff;color:#0b242d;-webkit-text-stroke:0}#markers .dot:is(:hover,:focus-visible) :is(b,small){display:block;font-size:14px;line-height:20px;color:#0b242d}
+#markers button{position:absolute;padding:0;pointer-events:none;white-space:nowrap;text-align:start}#markers :is(.tag,.pt){pointer-events:auto}
+#markers :is(.full,.sign){z-index:1}#markers button:is(:hover,:focus-visible){z-index:2}#markers .card{z-index:3}
+/* the beach itself, with room for a finger around it */
+#markers .pt{position:absolute;left:var(--x);top:var(--y);width:8px;height:8px;margin:-4px;border-radius:50%;background:#c4d3d8;box-shadow:0 0 0 2px #04202bcc}#markers .pt::after{content:"";position:absolute;inset:-18px;border-radius:50%}
+#markers :is(.good,.card) .pt{background:#fff}
+#markers .line{position:absolute;left:var(--x);top:var(--y);height:2px;margin-top:-1px;transform-origin:0 50%;background:#fff;box-shadow:0 0 0 1px #04202b80}#markers .line[hidden]{display:none}
+#markers .tag{position:absolute;inset:0;display:flex;align-items:center;gap:8px}#markers .left .tag{flex-direction:row-reverse}#markers .dot .tag{display:none}#markers .sign .lab{display:none}
+#markers .score{flex:none;width:36px;height:28px;font-size:var(--m);box-shadow:0 0 0 2px #04202b}
+#markers .faces .face{color:#0b242d;box-shadow:0 0 0 2px #04202b}#markers .faces .face+.face{margin-left:-4px}
+#markers .lab{color:#fff;-webkit-text-stroke:4px #04202bb8;paint-order:stroke;stroke-linejoin:round}
+#markers b{display:block;font-size:var(--m);line-height:22px}#markers small{display:block;font-size:var(--xs);line-height:18px;white-space:nowrap}
+#markers .vals{display:grid;grid-template-columns:var(--c0) var(--c1);gap:0 12px;font-size:var(--xs);line-height:18px;font-variant-numeric:tabular-nums}
+#markers .u{font-style:normal;font-size:1em;color:#c4d3d8}
+#markers .left .lab{text-align:end}#markers .left .vals{justify-content:end;text-align:start}
+#markers .name b{font-size:var(--xs);font-weight:400;line-height:24px;color:#d5e3e7}
+/* the chosen beach */
+#markers .card .tag{padding:0 8px 0 12px;border-radius:var(--r-m);background:#fff;box-shadow:0 0 0 2px #04202b,0 8px 24px #04202b80}#markers .card .lab{flex:1;color:#0b242d;-webkit-text-stroke:0}#markers .card :is(small,.vals,.u,svg){color:#3f5963}#markers .card svg{flex:none}#markers .card .score{box-shadow:none;color-scheme:light}
 #scene{--edge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right),(100vw - var(--max))/2 + var(--gut))}      /* name, close and bar stand on the edges of the page */
 #sceneTop,#readout{position:absolute;left:var(--edge);right:var(--edge);pointer-events:none}
 #sceneTop{top:max(16px,env(safe-area-inset-top));display:flex;padding-right:112px}
@@ -532,7 +535,7 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #readout :is(button,#board){pointer-events:auto}
 #readout #board{padding:var(--s2)}#board #days{padding-bottom:var(--s2);border-bottom:1px solid #ffffff29}#line{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:var(--s2);padding-top:var(--s2)}#board .slide{margin:0}#board .stats{padding-block:var(--s1) var(--s2)}
 [data-map] #line{grid-template-columns:auto minmax(0,1fr)}#allDay{min-height:44px;padding:0 12px;border-radius:var(--r-m);font-size:var(--xs);font-weight:600}#allDay[aria-pressed=true]{background:#fff;color:#0b242d}#allDay:not([aria-pressed=true]):hover{background:#ffffff1f}
-#timeline .on:not(.hrs *){height:16px;margin-top:-4px}#timeline .past{opacity:.4}#timeline.all input::-webkit-slider-thumb{opacity:0}#timeline.all input::-moz-range-thumb{opacity:0}
+#timeline.all input::-webkit-slider-thumb{opacity:0}#timeline.all input::-moz-range-thumb{opacity:0}
 #play{padding:0!important}
 #play::before{content:"";box-sizing:border-box;width:13px;height:15px;border-inline:4px solid currentColor}
 #play.paused::before{border:7px solid transparent;border-left:12px solid currentColor;border-right:0;transform:translateX(2px)}
