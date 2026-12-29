@@ -462,7 +462,7 @@ def main(now=None, keep=False, raw=None, write=True):
     scene_days = []
     for day in days:
         at = [idx[f"{day['d']}T{h:02d}:00"] for h in HOURS]
-        angles = {s["id"]: [currents.incidence(s, out["hours"][s["id"]][i]) for i in at] for s in spots}
+        angles = {s["id"]: [currents.incidence(s, out["hours"][s["id"]][i], scene=True) for i in at] for s in spots}
         solar = {s["id"]: [[round(v, 1) for v in session.sun(datetime.fromisoformat(times[i]), s["lat"], s["lon"])]
                            for i in at] for s in spots}
         scene_days.append(dict(day, incidence=angles, solar=solar))

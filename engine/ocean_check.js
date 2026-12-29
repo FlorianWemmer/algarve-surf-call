@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
-const {propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,survey} =
+const {propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,waveNumber,survey} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,survey})');
+  '\n;({propagate,profileAt,profileSize,offshoreDistance,fillProfiles,placeLineup,shelfProfile,waveNumber,survey})');
 
 function shelf(depths,incident) {
   const heights=new Uint8Array(depths.length), rollers=heights.slice();
@@ -72,4 +72,20 @@ assert.equal(spread.length,local.length);
 assert.deepEqual(spread.slice(0,5),local.slice(0,5));
 assert.ok(spread.some(b=>b.x>70));
 assert.deepEqual(seats(13),local);
+// Over a deepening shelf phase still increases, but distant crests
+// spread out. Beyond the survey continue with the last measured depth.
+function vector() {
+  return {set(x,y,z,w){Object.assign(this,{x,y,z,w});}};
+}
+const period=12, omega=2*Math.PI/period, k=waveNumber(period,1.56);
+const shelfGrid=Array.from({length:17},vector);
+const sea={tide:{value:0},face:{value:1.56},omega:{value:omega},crossing:{value:vector()},
+           shelf:{value:shelfGrid},groupSpeed:{value:.5*omega/k*(1+4*k/Math.sinh(4*k))}};
+shelfProfile(spot,0,0,[],sea,period,[17,0,.25]);
+near(sea.crossing.value.z,.25);
+for(let i=1;i<shelfGrid.length;i++){
+  const a=shelfGrid[i-1], b=shelfGrid[i];
+  assert.ok(b.x>a.x && b.x-a.x<50*k && b.y>a.y && b.z>0 && b.w>a.w);
+}
+near(shelfGrid[16].x-shelfGrid[15].x,shelfGrid[15].x-shelfGrid[14].x);
 console.log('Ocean checks passed');

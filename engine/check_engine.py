@@ -229,7 +229,12 @@ def sessions():
     swell = {"face": 1.64, "gone": [], "parts": [(1, 13, 320)]}
     heading, spread = currents.incidence(S["arrifana"], swell)
     check("a single NW swell reaches Arrifana from the right with no between-train spread", 0 < heading < 20 and spread == 0)
-    check("opposing trains widen the incident angle distribution", currents.incidence(S["arrifana"], dict(swell, parts=[(1, 13, 320), (1, 10, 220)]))[1] > 0)
+    mixed = dict(swell, parts=[(1, 13, 320), (1, 10, 220)])
+    arriving = currents.incidence(S["arrifana"], mixed)
+    check("opposing trains widen the incident angle distribution", arriving[1] > 0)
+    scene = currents.incidence(S["arrifana"], mixed, scene=True)
+    check("a second train keeps its period and share without rotating the local swell",
+          scene[:2] == arriving and scene[2][0] == 10 and scene[2][2] == round(10/23, 4))
     check("no inferred heading without wave data", currents.incidence(S["arrifana"], dict(swell, gone=["wave"])) is None)
     open_hour = {"fit": dict.fromkeys(model.LEVELS, 9), "gone": [], "storm": 0, "face": 1}
     rows = [(h, open_hour) for h in (8, 9, 10)]

@@ -74,18 +74,25 @@ def _incident_sine(spot, depth, period, direction):
     return math.sin(a) * min(1.0, math.sqrt(G * depth) * 2 * math.pi / (G * period))
 
 
-def incidence(spot, row):
+def incidence(spot, row, *, scene=False):
     """Scene only. Flux-weighted direction and between-train spread in degrees."""
     hb = row["face"] / SETS
     if row["gone"] or hb <= .1:
         return None
     depth = hb / math.sqrt(2) / BREAK
-    trains = [(h*h*t, math.asin(_incident_sine(spot, depth, t, d))) for h, t, d in row["parts"] if h > 0 and t > 0]
+    trains = [(h*h*t, math.asin(_incident_sine(spot, depth, t, d)), t) for h, t, d in row["parts"] if h > 0 and t > 0]
     if not trains:
         return None
-    mean = math.atan2(sum(w*math.sin(a) for w, a in trains), sum(w*math.cos(a) for w, a in trains))
-    spread = math.sqrt(sum(w*(a-mean)**2 for w, a in trains) / sum(w for w, _ in trains))
-    return [round(math.degrees(mean), 2), round(math.degrees(spread), 2)]
+    mean = math.atan2(sum(w*math.sin(a) for w, a, _ in trains), sum(w*math.cos(a) for w, a, _ in trains))
+    flux = sum(w for w, _, _ in trains)
+    spread = math.sqrt(sum(w*(a-mean)**2 for w, a, _ in trains) / flux)
+    angles = [round(math.degrees(mean), 2), round(math.degrees(spread), 2)]
+    if scene and len(trains) > 1:
+        # The strongest other train supplies the offshore interference component.
+        power, angle, period = sorted(trains, reverse=True)[1]
+        if round(power/flux, 4):
+            angles.append([round(period, 2), round(math.degrees(angle), 2), round(power/flux, 4)])
+    return angles
 
 
 def _channel(hb, level, region, gap):

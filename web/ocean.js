@@ -11,6 +11,34 @@ function waveNumber(period, height) {
   return k;
 }
 
+// March offshore from the edge of the lineup. Keep the last known
+// depth outside the survey and use the median across five transects.
+function shelfProfile(spot,offset,width,arc,sea,period,second) {
+  const a=spot.facing*Math.PI/180, s=Math.sin(a), c=Math.cos(a);
+  const h0=Math.max(.2,sea.face.value/.78), vg=sea.groupSpeed.value;
+  const [p2,angle,share]=second || [period,0,0];
+  const k2=waveNumber(p2,h0*.78);
+  const theta=angle*Math.PI/180, cos=Math.cos(theta);
+  const tangent=width ? (arc[9]-arc[7])*4/width : 0;
+  sea.crossing.value.set(k2*(Math.sin(theta)+cos*tangent),2*Math.PI/p2,share,cos);
+  const shelf=sea.shelf.value;
+  shelf[0].set(0,0,1,36*k2);
+  let h=h0;
+  for(let j=1;j<shelf.length;j++) {
+    const r=36+(j-.5)*50, depths=[];
+    for(const x of [-100,-50,0,50,100]) {
+      const d=offset+bendAt(arc,width,x)+r;
+      const depth=sea.tide.value-groundAt(spot,c*x+s*d,-s*x+c*d);
+      if(Number.isFinite(depth) && depth>0) depths.push(depth);
+    }
+    if(depths.length>=3) h=Math.max(h0,depths.sort((u,v)=>u-v)[depths.length>>1]);
+    const k=waveNumber(period,.78*h), kh=k*h;
+    const speed=.5*sea.omega.value/k*(1+2*kh/Math.sinh(2*kh));
+    const prev=shelf[j-1], q=share ? waveNumber(p2,.78*h) : k;
+    shelf[j].set(prev.x+50*k,prev.y+50/speed,Math.sqrt(vg/speed),prev.w+50*q);
+  }
+}
+
 // Dally, Dean & Dalrymple (1985), shallow-water energy flux H² sqrt(h).
 // Each column starts at the fitted bank, then marches shoreward in metres.
 // The four channels represent quarter, half, three-quarter and full sets.
@@ -70,6 +98,7 @@ const waves = `
 uniform float clock, face, omega, k, wind, closing, pitching;
 uniform float excursion, groupSpeed, interval, between;
 uniform vec3 incidence;
+uniform vec4 shelf[17], crossing;
 uniform float bay[17];
 uniform sampler2D profileHeight,profileRoller;
 uniform float halfWidth;
@@ -92,7 +121,8 @@ float phaseAt(float x, float d, float time) {
   return k*alongWave(x,d) + omega*(time-2.) + spread*(.28*sin(x*.087+d*.04) + .12*sin(x*.28));
 }
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
-vec3 unfolded(vec3 base, float time, float stepAngle, out vec4 crest,out float H) {
+vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H) {
+  float stepAngle=k*dot(abs(incidence.xy),cell);
   float x = base.x, d = -base.z;
   float bank = bankAt(x);
   // Spread the overturning crest across a wider zone for long orbital excursions.
@@ -100,9 +130,34 @@ vec3 unfolded(vec3 base, float time, float stepAngle, out vec4 crest,out float H
   // Outside the fitted section keep breaking at the last sampled offset.
   float beach = halfWidth>0. ? 1.-smoothstep(400.,465.,abs(x)) : 1.;
   float phase = phaseAt(x,d,time);
+  float delay=0., shoal=1., sidePhase=0., sideAmp=0., sidePass=0.;
+  if(d>65.){
+    float u=(d-65.)/50.;
+    int j=int(min(15.,u));
+    vec4 a0=shelf[j], b0=shelf[j+1];
+    vec4 delta=b0-a0;
+    // A continuous phase gradient keeps the normals from forming seams.
+    vec4 m=j==0 ? vec4(50.*k,50./groupSpeed,0.,delta.w) : .5*(b0-shelf[j-1]);
+    vec4 n=j==15 ? delta : .5*(shelf[j+2]-a0);
+    float t=min(1.,u-float(j));
+    vec4 path=mix(a0,b0,t*t*(3.-2.*t))+t*(1.-t)*((1.-t)*m-t*n);
+    path+=max(0.,u-16.)*vec4(delta.x,delta.y,0.,delta.w);
+    vec4 rate=6.*t*(1.-t)*delta+(1.-t)*(1.-3.*t)*m+t*(3.*t-2.)*n;
+    phase+=incidence.y*(path.x-u*50.*k);
+    delay=incidence.y*(path.y-u*50./groupSpeed);
+    shoal=path.z;
+    if(crossing.z>0.){
+      sideAmp=sqrt(crossing.z)*smoothstep(0.,1.5,u);
+      sidePhase=x*crossing.x+path.w*crossing.w+crossing.y*(time-2.);
+      float sideStep=abs(crossing.x)*cell.x+abs(crossing.w)*rate.w/50.*cell.y;
+      sidePass=1.-smoothstep(1.2,3.14,sideStep);
+    }
+    // Depth changes the cross-shore phase gradient only.
+    stepAngle=k*abs(incidence.x)*cell.x+abs(incidence.y)*rate.x/50.*cell.y;
+  }
   // Group velocity carries the set envelope. Start with a representative
   // three-wave set. The time is illustrative, never a real arrival time.
-  float localTime = time-2.+alongWave(x,d)/groupSpeed;
+  float localTime = time-2.+alongWave(x,d)/groupSpeed+delay;
   float age = abs(mod(localTime+.5*interval,interval)-.5*interval);
   float set = 1.-smoothstep(4.7,11.,age*omega);
   float lull = between*(.86+.14*cos(.39*phase+x*.021));
@@ -115,13 +170,14 @@ vec3 unfolded(vec3 base, float time, float stepAngle, out vec4 crest,out float H
   float inside=activeRoller*(1.-smoothstep(-10.,0.,db));
   float breaking=activeRoller*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float loss=group*mix(1.,attenuation,beach*(1.-smoothstep(0.,6.,db)));
-  float a = .5*face*loss;
+  float a = .5*face*loss*shoal;
   float peak = cos(phase), slope = sin(phase);
   float travel = min(.72/k,excursion*loss*(1.+.39*breaking));
   float p2 = peak*peak;
   // Remove harmonics before their phase spans half a cycle per grid cell.
   vec3 pass = 1.-smoothstep(vec3(1.2),vec3(3.14),stepAngle*vec3(1.,2.,3.));
   float y = a*(pass.x*peak + pass.y*.18*(2.*p2-1.) + pass.z*.05*peak*(4.*p2-3.))/1.05;
+  if(sideAmp>0.) y=y*sqrt(1.-sideAmp*sideAmp)+a*sideAmp*sidePass*cos(sidePhase);
   float cap = max(0.,peak);
   float z = -d + pass.x*travel*slope*incidence.y + breaking*a*(.26*peak+.19*cap*cap*cap*cap);
   // Cross seas and short wind ripples ride on the shoaling set.
@@ -164,7 +220,7 @@ vec4 jetAnchor(float x,float m,float time,out vec3 C){
   float d=29.+(m-omega*(time-2.)-k*incidence.x*x)/(k*incidence.y);
   for(int j=0;j<4;j++) d-=(phaseAt(x,d,time)-m)/(k*incidence.y);
   vec4 c; float H;
-  C=unfolded(vec3(x,0.,-d),time,0.,c,H);
+  C=unfolded(vec3(x,0.,-d),time,vec2(0.),c,H);
   float t=a/(1.616889*sqrt(max(.1,H)/9.81))+.5;
   float w=pitching*smoothstep(1.1,2.1,H)*smoothstep(.1,.78,c.y)*(1.-smoothstep(31.,35.,abs(x)));
   return vec4(.704023*H,.622605*H,t,w);
@@ -175,10 +231,10 @@ vec4 localJet(vec3 base,out vec3 C){
   float m=6.2831853*floor(phaseAt(base.x,bankAt(base.x),clock)/6.2831853+.5);
   return jetAnchor(base.x,m,clock,C);
 }
-vec3 jetFace(vec3 base,float st,vec3 C,vec4 j,out vec4 crest,out float impact){
+vec3 jetFace(vec3 base,vec2 cell,vec3 C,vec4 j,out vec4 crest,out float impact){
   impact=0.;
   float H;
-  vec3 p=unfolded(base,clock,st,crest,H);
+  vec3 p=unfolded(base,clock,cell,crest,H);
   if(j.w>0.){
     float w=smoothstep(.0,.25,j.w)*smoothstep(-.45,0.,j.z)*(1.-smoothstep(1.28,1.85,j.z));
     float s=(p.z-C.z)/max(.01,j.x*j.w);float u=clamp(s/.85,0.,1.);
@@ -198,7 +254,7 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
   float impact;
   vec3 C;
   vec4 j=localJet(base,C);
-  return jetFace(base,0.,C,j,crest,impact);
+  return jetFace(base,vec2(0.),C,j,crest,impact);
 }`;
 
 const surface = waves + `
@@ -209,15 +265,14 @@ varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam,impactFoam;
 void main() {
-  float stepAngle=k*dot(abs(incidence.xy),spacing);
   rest=position.xz;
   // Both cross-shore samples use the same crest anchor.
   vec3 C, right, next=position+vec3(.05,0.,0.);
   vec4 j=localJet(position,C), adjacent=localJet(next,right), unused;
   float ignored;
-  world=jetFace(position,stepAngle,C,j,crest,impactFoam);
-  vec3 dx=jetFace(next,stepAngle,right,adjacent,unused,ignored)-world;
-  vec3 dz=jetFace(position+vec3(0.,0.,.05),stepAngle,C,j,unused,ignored)-world;
+  world=jetFace(position,spacing,C,j,crest,impactFoam);
+  vec3 dx=jetFace(next,spacing,right,adjacent,unused,ignored)-world;
+  vec3 dz=jetFace(position+vec3(0.,0.,.05),spacing,C,j,unused,ignored)-world;
   swellNormal = normalize(cross(dz,dx));
   // Horizontal compression drives whitecaps. X stays fixed, so the
   // determinant of the horizontal displacement map is just dz/dz0.
@@ -259,8 +314,8 @@ function crestSpray(T,uniforms) {
         vec4 c, unused;
         // Use lip strength before the jet hides foam on its receiving face.
         float H;
-        vec3 p=unfolded(vec3(x,0.,-d),clock-age,0.,c,H);
-        vec3 q=unfolded(vec3(x,0.,-d+.05),clock-age,0.,unused,H);
+        vec3 p=unfolded(vec3(x,0.,-d),clock-age,vec2(0.),c,H);
+        vec3 q=unfolded(vec3(x,0.,-d+.05),clock-age,vec2(0.),unused,H);
         float strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y)*mix(.42,1.,pitching);
         if(strength<.02) return;
         // Once airborne, travel normal to the displaced crest in world space.
@@ -1909,6 +1964,8 @@ function oceanScene(T, canvas) {
                     halfWidth:{value:0},bay:{value:new Float32Array(17)},pixelHeight:{value:0},tide:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},face:{value:0},wind:{value:0},
                     excursion:{value:0},groupSpeed:{value:0},interval:{value:0},between:{value:0},
                     omega:{value:0},closing:{value:0},pitching:{value:0},drift:{value:0},k:{value:0}};
+  uniforms.shelf={value:Array.from({length:17},()=>new T.Vector4())};
+  uniforms.crossing={value:new T.Vector4()};
   uniforms.cloudSteps={value:5};
   uniforms.cloudFlow={value:new T.Vector2()};
   // Keep the cheap layer for reflections, touch devices and WebGL 1.
@@ -2477,6 +2534,7 @@ function oceanScene(T, canvas) {
     uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
     lineup=placeLineup(spot,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value,D.hours[S.hour]);
     uniforms.groupSpeed.value = .5*uniforms.omega.value/k*(1+2*kh/Math.sinh(2*kh));
+    shelfProfile(spot,offset,width,arc,uniforms,period,day().incidence[spot.id][S.hour]?.[2]);
     uniforms.interval.value = Math.max(4*period,(rhythm?.[0] ?? 0)*60);
     uniforms.between.value = rhythm?.[4]!=null && h[0]>0 ? Math.min(1,rhythm[4]/h[0]) : .78;
     uniforms.wind.value = Math.min(1,h[1]/35);
