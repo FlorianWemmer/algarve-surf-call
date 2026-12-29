@@ -7,7 +7,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
-import backtest, build, currents, fetch, journal, learn, model, paddle, recommend, session, sets, sizes, terrain, tide, trip, two_sizes
+import backtest, beachmap, build, currents, fetch, journal, learn, model, paddle, recommend, session, sets, sizes, terrain, tide, trip, two_sizes
 
 SPOTS = model.load_spots()
 VIEWS = json.loads((model.ROOT / "data/geo/exposure.json").read_text(encoding="utf-8"))
@@ -52,6 +52,9 @@ def physics():
     check("a rating stays between 0 and 10 and rises with the wind score", all(0 <= f(w / 50, b) <= f(w / 50 + .02, b) <= 10 for w in range(50) for b in (-2.5, 0, 2.5)))
     check("what we learned never lifts a hopeless hour", f(.02, 2.5) < 1, f(.02, 2.5))
     check("a level that has no business at a spot gets 0", all(model.fit(s, lv, x / 4, 12, 1, .5, 2.5) == 0 for s in SPOTS for lv in model.LEVELS if not s["quality"][lv] for x in range(20)))
+    left = {lv: [model.pulled(lv, 10.0, {"word": w}) for w in ("weak", "noticeable", "strong", "dangerous")] for lv in model.LEVELS}
+    check("a strong current takes 6% off for intermediates, a dangerous one 16%, and nothing for the other levels", left.pop("intermediate") == [10, 10, 9.4, 8.4] and all(x == [10] * 4 for x in left.values())
+          and model.pulled("intermediate", 10.0, None) == 10, left)
 
 
 def feeds():
@@ -297,7 +300,7 @@ def sessions():
     def warning(hold, *words, level="expert", trend=""):
         p = dict(warning=0, thunder=0, trend=trend, paddle={"hold": hold}, alone=False, fog=False, dirty=False, glare=0)
         rows = [(h, {"face": 1, "wind": 5, "current": {"word": word}}) for h, word in enumerate(words, 8)]
-        return " ".join(session.watch({"current": 2}, level, p, rows, datetime(2026, 12, 29, 10))[:2])
+        return " ".join(session.watch({"current": 2}, level, p, rows)[:2])
     check("current and advice share one of the two visible warnings", "Strong current. Pick a mark" in warning(.5, "strong", trend="building"))
     check("beginners see the dangerous current without paddle advice", warning(.5, "dangerous", level="beginner") == "Dangerous current.")
     check("a dangerous rip can coincide with little alongshore drift", warning(.1, "dangerous", "dangerous").startswith("Dangerous current."))
@@ -345,6 +348,8 @@ def sessions():
     check("no inferred heading without wave data", currents.incidence(S["arrifana"], dict(swell, gone=["wave"])) is None)
     open_hour = {"fit": dict.fromkeys(model.LEVELS, 9), "gone": [], "storm": 0, "face": 1}
     rows = [(h, open_hour) for h in (8, 9, 10)]
+    rows[1] = (9, dict(open_hour, closed=build.LEARNING))
+    check("an orange warning closes the hour for intermediates too, not for advanced", not build.window(rows, "intermediate") and bool(build.window(rows, "advanced")))
     rows[1] = (9, dict(open_hour, closed=("beginner",)))
     check("an hour closed for beginners closes nothing for experts", not build.window(rows, "beginner") and bool(build.window(rows, "expert")))
     for reason in ({"closed": model.LEVELS}, {"storm": session.STORMY}):
@@ -398,6 +403,37 @@ def fitted():
     check("a video says more than an eye, an eye more than a webcam", move("video", 0, "amado") > move("eye", 0, "amado") > move("cam", 0, "amado") > 0)
     check("a sighting says more about today than tomorrow, tomorrow than next week", move("video", 0, "amado") > move("video", 1, "amado") > move("video", 7, "amado") >= 0)
     check("and more about its own beach than about others", move("video", 0, "amado") > move("video", 0, "cordoama") > move("video", 0, "meia-praia") >= 0)
+
+
+def beach_maps():
+    """data/geo/beachmaps.json is what engine/beachmap.py makes today. A new constant once took the name of the tide: the peaks moved by 10 to 50 m and nobody noticed."""
+    check("places on the beach maps are drawn for a tide of -0.4 m and waves of 1.5 m", (beachmap.MID, beachmap.FACE) == (-.4, 1.5), (beachmap.MID, beachmap.FACE))
+    with patch.object(beachmap, "wider", return_value=[]):        # the slow part: new sand, no places
+        new, old = beachmap.build(), beachmap.load()
+    places = lambda m: [*(x["p"] for x in m["peaks"] + m["no"]), m["in"][:2], *([m["stand"][:2]] if m["stand"] else [])]
+    check("a fresh build has the same beaches and places", {k: len(places(m)) for k, m in new.items()} == {k: len(places(m)) for k, m in old.items()})
+    off = [(k, a, b) for k in new.keys() & old.keys() for a, b in zip(places(new[k]), places(old[k])) if math.dist(a, b) > 1.5]
+    check("and puts every peak, rip, rock and way in where the stored map has it", not off, off[:3])
+    old_max = [(k, new[k]["max"], old[k]["max"]) for k in new.keys() & old.keys() if any(abs(a - b) > .01 for a, b in zip(new[k]["max"], old[k]["max"]))]
+    check("the stored maps carry today's size limits (else: python3 engine/beachmap.py)", not old_max, old_max[:3])
+
+
+def small_groups():
+    """A trip without "advanced" surfers gets its log too, also for days called before their level existed. Nothing is written into shared/."""
+    pick = {"mareta": [11, 13, 6.5, .9, "Waist to chest high."]}
+    day = {"d": "2026-12-29", "light": list(range(8, 18)), "conf": "high", "swell": [[1.5, 12.0, 310]] * 12, "h": {"tonel": [[1.0, 10, 14, 20, "x", 12.0]] * 12}, "tides": [["05:46", 2.9, "high"]], "sun": ["07:48", "17:25"],
+           "surf_light": ["07:33", "17:35", "17:53"], "water": 16, "best": {lv: pick for lv in model.LEVELS}, "picks": {lv: {"spots": ["mareta"]} for lv in model.LEVELS} | {"together": None}}
+    seen = {"date": "2026-12-29", "from": "11:00", "to": "12:00", "spot": "mareta", "face_m": 1.0, "ratings": {"intermediate": 4}, "source": "eye", "surfed": True, "approx": False, "shape": "open", "said": .9, "blind": True, "notes": "", "by": "x"}
+    for group in (["beginner", "intermediate"], ["intermediate"]):
+        with tempfile.TemporaryDirectory() as d, patch.object(journal, "DIR", Path(d) / "days"), patch.object(trip, "settings", return_value={"levels": group}):
+            data = {"fetched": "2026-12-29T07:00", "hours": list(range(7, 19)), "days": [day], "spots": SPOTS, "levels": trip.levels()}
+            calls = journal.record(data, {"log": [seen], "height": {}}, datetime(2026, 12, 29, 8))
+            old = {k: v for k, v in calls["2026-12-29"]["picks"].items() if k != "intermediate"}
+            (Path(d) / "days/2026-12-28").mkdir()
+            journal.write({"2026-12-28": dict(calls["2026-12-29"], picks=old)} | calls, data, {"log": [seen], "height": {}})
+            text, before, index = ((Path(d) / f).read_text(encoding="utf-8") for f in ("days/2026-12-29/README.md", "days/2026-12-28/README.md", "README.md"))
+        check(f"the log works for a trip with only {' and '.join(group)}", text.count(":** Mareta 11–13h, 6.5/10") == len(group) and "**Intermediate:**" in text and "**Advanced:**" not in text and "**Intermediate:**" not in before
+              and "Call (intermediate)" in index and "| Mareta 11–13h | Mareta 1.0 m 4/5 |" in index and "km/h N | – | – |" in index, (text, before, index))
 
 
 def live():
@@ -483,7 +519,7 @@ def trial():
 
 
 if __name__ == "__main__":
-    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, live, close_outs, ranges, unchanged):
+    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, beach_maps, small_groups, live, close_outs, ranges, unchanged):
         part()
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))

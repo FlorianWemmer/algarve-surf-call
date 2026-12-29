@@ -5,7 +5,7 @@
     R.together(people, day)                      None or {"area", "from", "to", "until", "people": [{"spot", "score", "reason"}, ...]}
     R.score(person, day, spot, clock_hour)       None or {"score", "forecast", "personal", "reason"}
 
-person: {"level": beginner / advanced / expert, "stance": regular / goofy, "board": fish / shortboard / hybrid / longboard / foam,
+person: {"level": beginner / intermediate / advanced / expert, "stance": regular / goofy, "board": fish / shortboard / hybrid / longboard / foam,
          "paddle": building / normal / strong}. Whatever is missing or None is unknown and changes nothing.
 
 score = the rating of the level from the forecast + what the person adds. That second part is our preference rules (engine/people.json),
@@ -30,11 +30,16 @@ def constants(spots, corr, unseen, drive_cost, least):
     mine, L = model.PROFILE, rules["levels"]
     L["advanced"] |= {"size": model.MY_SIZE, "period": model.PERIOD["advanced"], "closing": model.CLOSING["advanced"], "current": mine["current_weight"], "hollow": mine["hollow_weight"],
                       "power_ok": {k: mine["power_ok"] * v for k, v in L["advanced"].pop("power").items()}}
+    half = model.TASTE["intermediate"]
+    L["intermediate"] |= {"size": model.SIZE["intermediate"], "period": model.PERIOD["intermediate"], "closing": model.CLOSING["intermediate"], "current": half["current_weight"], "hollow": half["hollow_weight"],
+                          "power_ok": {k: half["power_ok"] * v for k, v in L["intermediate"].pop("power").items()}}
+    for lv, loss in model.PULL.items():
+        L[lv]["pull"] = loss
     L["expert"] |= {"size": model.SIZE["expert"], "period": model.PERIOD["expert"], "closing": model.CLOSING["expert"], "hollow": 0}
     for lv in L:
         L[lv]["least"] = least[lv]
     bias = lambda lv, id: round(corr.get("quality", {}).get(lv, {}).get(id, 0), 3)
-    grown = ("advanced", "expert")
+    grown = ("intermediate", "advanced", "expert")
     return {"levels": L, "boards": rules["boards"], "paddle": rules["paddle"], "group": rules["group"], "drive_cost": drive_cost,
             "power": [[x / model.MY_POWER[0][0], y] for x, y in model.MY_POWER], "cap": model.CAP, "usual": model.USUAL, "crowd_cost": CROWD,
             "spots": {s["id"]: {"area": s["area"], "unseen": unseen[s["id"]], "current": s["current"], "hollow": s["hollow"], "min_face": s.get("min_face"),
@@ -50,7 +55,7 @@ def hourly(spots, hours, at, light, crowded):
 
     Beaches in the order of data["spots"], without their names to keep the page small.
     clean[beach][hour]  wind and tide in 1/1000. left[beach]: share of lefts that day in %. waves[beach][hour]: see offer().
-    closed: {beach: one digit per hour of the page}, only beaches with such an hour: 1 closed for beginners (official orange warning), 2 for everybody (red, thunder)."""
+    closed: {beach: one digit per hour of the page}, only beaches with such an hour: 1 closed for beginners and intermediates (official orange warning), 2 for everybody (red, thunder)."""
     shut = {s["id"]: "".join(str(closed(hours[s["id"]][i])) for i in at) for s in spots}
     return {"closed": {k: v for k, v in shut.items() if v.strip("0")},
             "clean": [[clean(s, hours[s["id"]][i]) for i in at] for s in spots],
@@ -131,7 +136,8 @@ def one(x):
 
 NAME = {"fish": "a fish", "shortboard": "a shortboard", "hybrid": "a hybrid", "longboard": "a longboard", "foam": "a foam board"}
 SHUT = "Stay out: official warning or thunder."
-LEVEL = {"beginner": 0, "advanced": 1, "expert": 2}          # place in a row of day["h"], after the six numbers of the sea
+LEVEL = {"beginner": 6, "advanced": 7, "expert": 8, "intermediate": 10}      # place in a row of day["h"], see build.cell()
+LEARNING = ("beginner", "intermediate")      # out of the water at an orange warning, as in build.py
 
 
 class Recommend:
@@ -150,12 +156,12 @@ class Recommend:
         q["plain"] = L[lv]["learn"][board] == 1 if lv == "beginner" else board == L[lv]["board"] and paddle == L[lv]["paddle"] and stance is None      # arms and stance hardly matter in white water
         return q
 
-    def _parts(self, q, spot, face, period, closing, clean, left):
+    def _parts(self, q, spot, face, period, closing, clean, left, force=0):
         """model.fit() again, with this person's board, arms and stance. Preference rules, except what is marked."""
         P, B, L = self.P, self.P["spots"][spot], self.P["levels"][q["level"]]
         b, u, lv = P["boards"][q["board"]], P["boards"][L["board"]], q["level"]
         top = lambda x: 1 if x["big"] is None else min(1, x["big"] * L["slack"] / L["size"][4][0])
-        low, high = b["small"] / u["small"], top(b) / top(u)
+        low, high = max(L.get("low", 0), b["small"] / u["small"]), top(b) / top(u)
         range_ = [[min(x * low, L["size"][4][0] * high) if n < 4 else x * high, y] for n, (x, y) in enumerate(L["size"])]
         size = lerp(face, range_)
         beach = min(lerp(face / B["max_face"][lv], P["cap"]), 1 - L["closing"] * max(0, closing - P["usual"]) / (1 - P["usual"]))                     # evidence: what the beach holds
@@ -170,19 +176,22 @@ class Recommend:
         side = 1 + L["side"] * (2 * front - 1) * (1 + .5 * min(1, B["hollow"] / 2)) * lerp(face, [[.6, .5], [1.4, 1]])
         needs = lerp(face / B["min_face"], [[.7, 0], [.95, .8], [1.1, 1]]) if B["min_face"] else 1                                                    # evidence
         s = 10 * B["quality"][lv] * size * beach * arms * steep * weak * side * needs * clean / 1000 * lerp(period, L["period"])
-        return {"raw": max(0, min(10, s + B["bias"][lv] * min(1, s / 2.5))), "size": size, "small": face < range_[3][0], "arms": arms, "steep": steep, "weak": weak, "front": front, "side": side}
+        s = max(0, min(10, s + B["bias"][lv] * min(1, s / 2.5)))
+        if L.get("pull"):                                       # model.pulled(): little with weak arms, a quarter of that with normal ones, nothing with strong ones
+            s *= 1 - L["pull"][force] * P["paddle"][q["paddle"]]["pull"]
+        return {"raw": s, "size": size, "small": face < range_[3][0], "arms": arms, "steep": steep, "weak": weak, "front": front, "side": side}
 
     def _open(self, q, day, spot, n):
         """False in a gap of the forecast and when the sea is closed for this level. No window may contain such an hour, however good the others are."""
         r, shut = day["h"][spot][n], day["personal"]["closed"].get(spot)
-        return r[0] is not None and r[1] is not None and not (shut and int(shut[n]) >= (1 if q["level"] == "beginner" else 2))
+        return r[0] is not None and r[1] is not None and not (shut and int(shut[n]) >= (1 if q["level"] in LEARNING else 2))
 
     def _hour(self, q, day, spot, n):
         """(score, rating of the level) at place n of the page's hours, or None when it is not open."""
         if not self._open(q, day, spot, n):
             return None
         r = day["h"][spot][n]
-        base = r[6 + LEVEL[q["level"]]]
+        base = r[LEVEL[q["level"]]]
         if q["plain"]:
             return base, base
         if q["level"] == "beginner":
@@ -190,7 +199,8 @@ class Recommend:
         clean = day["personal"]["clean"][self.at[spot]][n]
         if not clean or not self.P["spots"][spot]["quality"][q["level"]]:
             return 0, base
-        sea = (spot, r[0], r[5], r[9], clean, day["personal"]["left"][self.at[spot]])
+        flow = (day.get("current") or {}).get(spot)
+        sea = (spot, r[0], r[5], r[9], clean, day["personal"]["left"][self.at[spot]], flow[n][2] if flow and flow[n] else 0)
         return max(0, min(10, base + (self._parts(q, *sea)["raw"] - self._parts(self.person({"level": q["level"]}), *sea)["raw"]))), base
 
     def _light(self, day):

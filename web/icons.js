@@ -118,6 +118,7 @@ const icon = (() => {
     "stance-regular": stance(false), "stance-goofy": stance(true),
     "paddle-building": paddle(1), "paddle-normal": paddle(2), "paddle-strong": paddle(3),
     "level-beginner": level("M4 118c4-10 9-9 13-14 4-8 14-9 19-4 5-6 16-5 19 1 6-3 13 1 14 7 6 0 9 4 11 10h116", lines("-M4 152h192", "-M27 108c3-3 7-3 10 0M48 103c3-3 7-3 10 0") + man(136, 151)),
+    "level-intermediate": level("M4 118C40 118 62 105 79 89 87 81 95 76.5 103 76.5c4 0 5 2.5 4.5 6C105 101 114 118 142 118h54", man(160, 114, BOARD_UNDER)),
     "level-advanced": level("M4 118C44 118 64 97 80 73 88 61 96 52.5 104 52.5c4 0 5 3 4.5 7C106 85 116 118 146 118h50", man(160, 114, BOARD_UNDER)),
     "level-expert": level("M4 118C40 112 44 8 104 8c34 0 54 28 54 66-14-30-30-44-48-42-34 4-26 86 34 86h52", man(122, 110, BOARD_UNDER)),
   };

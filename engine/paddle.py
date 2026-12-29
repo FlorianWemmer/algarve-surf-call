@@ -17,7 +17,7 @@ The rule
  4 Above the size the channel holds, or with swell from outside the known directions, the confidence falls.
    Places marked hidden were measured but have rocks or too few pictures: never shown.
  5 Below LINE, or when no report names the place, no line is drawn: "Watch for ten minutes from the cliff first."
-A channel is usually a rip current. Lines are for advanced and expert surfers, never for beginners.
+A channel is usually a rip current. Lines are for surfers who paddle out on their own (intermediate and better), never for beginners.
 """
 import json, math, sys
 from datetime import date
@@ -143,7 +143,7 @@ def route(spot_id, row, when=None, sea=None, swell=None, drift=0.0, limits=None)
     ranked = sorted(((confidence(c, sea, face, swell, when), c) for c in spot["channels"] if face >= c.get("face_min", 0) and not c.get("hidden")), key=lambda x: -x[0])
     p, ch = ranked[0] if ranked else (0.0, None)
     limits = limits or {}
-    levels = [lv for lv in (ch or {}).get("level", ["advanced", "expert"]) if face <= limits.get(lv, 99)]
+    levels = [lv for lv in (ch or {}).get("level", ["intermediate", "advanced", "expert"]) if face <= limits.get(lv, 99)]
     out = {"spot": spot_id, "when": when, "ok": bool(ch) and p >= LINE and bool(levels) and bool(ch["sources"]), "confidence": p, "side": ch and ch["side"], "landmark": ch and ch["landmark"],
            "type": ch and ch["type"], "seen_on": ch and ch.get("last_seen"), "levels": levels, "line": [], "entry": None, "takeoff": None, "exit": None,
            "why": ch and ch["why"], "warn": list(ch["warn"]) if ch else [], "avoid": [dict(a, at=[round(v, 5) for v in at(spot, a["s"], sea)]) for a in spot.get("avoid", [])],

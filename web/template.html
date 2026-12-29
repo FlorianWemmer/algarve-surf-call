@@ -21,9 +21,7 @@
 <header id="top">
  <a class="brand" href="#/">Sagres surf call</a>
  <div id="crew"></div>
- <button id="explore" class="btn main" aria-controls="scene" hidden></button>
 </header>
-<p id="daysFor" hidden></p>
 <nav id="days" aria-label="Day" hidden></nav>
 <main id="main" tabindex="-1">
  <section id="who" aria-labelledby="whoTitle" hidden></section>
@@ -52,14 +50,14 @@
  <button id="closeScene" aria-label="Close the 3D view"></button>
  <a id="mapCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
  <div id="readout">
-  <div id="conditions"></div>
+  <dl id="conditions" class="stats"></dl>
   <div id="controls">
    <button id="region">Coast</button>
    <button id="sceneForecast">Forecast</button>
    <button id="play" aria-label="Pause waves"></button>
    <button id="nextSet" aria-label="Play the next simulated set">Next set</button>
   </div>
-  <div id="timeline"><output id="clock"></output><input type="range" id="scrub" min="0" step="1" aria-label="Hour"></div>
+  <div id="timeline" class="slide"></div>
  </div>
 </section>
 <script id="data" type="application/json">/*DATA*/null</script>

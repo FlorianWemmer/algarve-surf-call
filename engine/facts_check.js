@@ -3,8 +3,9 @@ const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".
 const surfFacts = require("../web/facts.js"), recommend = require("./recommend.js");
 const D = JSON.parse(fs.readFileSync(process.argv[2] || path.join(root, "data/today.json"), "utf8")), untouched = JSON.stringify(D);
 const PEOPLE = [null, {level: "beginner"}, {level: "beginner", stance: "goofy", board: "fish", paddle: "strong"}, {level: "advanced"}, {level: "advanced", stance: "goofy", board: "fish", paddle: "building"},
-  {level: "advanced", stance: "regular", board: "longboard", paddle: "strong"}, {level: "advanced", stance: "regular", board: "foam", paddle: "normal"}, {level: "expert"}, {level: "expert", stance: "goofy", board: "shortboard", paddle: "building"}];
-const KEYS = ["size", "sets", "direction", "shape", "power", "wind", "tide", "current", "crowd", "paddle", "waves"], TONES = ["good", "ok", "care", "danger", null], ROW = {beginner: 6, advanced: 7, expert: 8};
+  {level: "advanced", stance: "regular", board: "longboard", paddle: "strong"}, {level: "advanced", stance: "regular", board: "foam", paddle: "normal"}, {level: "expert"}, {level: "expert", stance: "goofy", board: "shortboard", paddle: "building"},
+  {level: "intermediate"}, {level: "intermediate", stance: "goofy", board: "longboard", paddle: "strong"}];
+const KEYS = ["size", "sets", "direction", "shape", "power", "wind", "tide", "current", "crowd", "paddle", "waves"], TONES = ["good", "ok", "care", "danger", null], ROW = {beginner: 6, advanced: 7, expert: 8, intermediate: 10};
 const wrong = {}, long = {};
 const JARGON = /\b(rips?|off ?shore|on ?shore|cross-?shore|lefts|rights|line-?up|take-?off|shore dump|backwash|overhead|punchy|lulls?|outlook|sets of|closes? out|closing out|blown out)\b/i;      // words a beginner has never heard: research/wording.md
 
@@ -58,6 +59,9 @@ function run(D, name, tidy = true) {
         if (/from the land|land wind/.test(f.wind.note + f.wind.value) !== (r[4] === "x") && r[1] >= 6 && !/sheltered/.test(f.wind.note)) fail("wrong wind side", where, f.wind.note);
         if (r[1] < 6 && r[2] < 14 && /no clean|messy/.test(f.wind.note)) fail("rough without wind", where, f.wind.note);
         if (f.wind.tone === "good" && /bumpy|messy|no clean/.test(f.wind.note)) fail("good but rough wind", where, f.wind.note);
+        if (level === "intermediate" && flow && flow[2] === 3 && F.verdict(day, id, who, {from: hour, to: hour + 1}, 9).word === "Go") fail("intermediate sent into a dangerous current", where, "");
+        if (level === "intermediate" && (day.personal.closed[id] || "")[n] === "1" && !f.stop) fail("intermediate not stopped by an orange warning", where, f.size.note);
+        if (!beginner && flow && flow[2] === 3 && F.before(day, n, id, who).some(x => x.title === "Way out")) fail("way out in a current too strong for this level", where, "");
         if (beginner) {
           if (f.waves || /Paddl|dive|get through/.test(f.paddle ? f.paddle.label + f.paddle.note : "")) fail("paddle-out or wave count for beginners", where, "");
           if ((r[ROW.beginner] === 0 || !s.levels.includes("beginner")) && (!f.stop || f.size.tone === "good" && s.levels.includes("beginner"))) fail("beginner not stopped", where, f.size.note);
@@ -92,7 +96,7 @@ run(D, "data");
 // Days that are not in the file: gaps, closed hours, warnings, no detailed week, no data on tides
 const copy = change => { const x = JSON.parse(untouched); x.days = x.days.slice(1, 5); x.days.forEach(change); return x; };
 run(copy(day => { for (const id in day.h) { day.h[id][3][0] = null; day.h[id][5] = day.h[id][5].map((v, i) => i > 0 && i < 4 ? null : v); day.h[id][8][0] = day.h[id][8][1] = null; } }), "gaps", false);
-run(copy(day => { for (const s of D.spots) day.personal.closed[s.id] = "000111222000"; for (const v of day.personal.clean) v.fill(0, 6, 9); for (const id in day.h) day.h[id].forEach((r, n) => { if (n > 5 && n < 9) r[6] = r[7] = r[8] = 0; else if (n > 2 && n < 6) r[6] = 0; });
+run(copy(day => { for (const s of D.spots) day.personal.closed[s.id] = "000111222000"; for (const v of day.personal.clean) v.fill(0, 6, 9); for (const id in day.h) day.h[id].forEach((r, n) => { if (n > 5 && n < 9) r[6] = r[7] = r[8] = r[10] = 0; else if (n > 2 && n < 6) r[6] = r[10] = 0; });
   day.warnings = [{area: "FAR", kind: "waves", level: "orange", from: `${day.d}T10:00`, to: `${day.d}T13:00`}, {area: "BJA", kind: "wind", level: "yellow", from: `${day.d}T06:00`, to: `${day.d}T23:00`}]; }), "warnings", false);
 run(copy(day => { for (const k of ["rhythm", "crowd", "session", "current", "feel", "paddle", "warnings"]) day[k] = null; day.tides = []; day.wear = null; day.water = null; day.air = day.air.map(() => null); }), "far", false);
 if (JSON.stringify(D) !== untouched) fail("the data were changed", "", "");
@@ -111,7 +115,7 @@ for (const day of D.days) for (const s of D.spots) {
     const n = D.hours.indexOf(h), said = (R.score(who, day, s.id, h) || {}).reason || "", word = /small for/.test(said) ? /mall for/ : /big for/.test(said) ? /biggest|Could be|Too big/ : /your size|good size/.test(said) ? /biggest|Could be/ : null;
     if (word) count("size", word.test(F.at(day, n, s.id, who).size.note));
   }
-  for (const level of D.levels) {
+  for (const level of Object.keys(D.people.levels)) {
     const b = day.best[level][s.id], first = day.picks[level].spots[0] === s.id, says = b && (b[4].match(/(Close-outs likelier|Too windy|Too full|Too low) after/) || [])[1];
     if (b && b[2] >= D.people.levels[level].least && s.levels.includes(level)) {
       const mine = F.verdict(day, s.id, {level}, {from: b[0], to: b[1]}, b[2]).limits || "", word = {"Close-outs likelier": "all at once", "Too windy": "too much wind", "Too full": "too high", "Too low": "too low"}[says];

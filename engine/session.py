@@ -38,7 +38,7 @@ ROUND = {"arrifana-point": 350, "carrapateira-left": 200, "ingrina": 150, "zavia
 DEPTH = 1.56                        # [D] main sets break in 1.56 x their face: face = 0.8 of trough to crest, which breaks at 0.8 of the depth
 #                                     Against 14 satellite readings on 9 beaches: on average 15% too far, typically off by a factor 1.5, by 3 in very small surf
 WADE = 1.0                          # [G] up to here you walk
-SPEED = {"beginner": .6, "advanced": .85, "expert": 1.1}      # m/s. [M] 0.8-1.1 over six minutes for trained surfers, 1.15 for competitors; "advanced" at the low end: back after a break [G]
+SPEED = {"beginner": .6, "intermediate": .75, "advanced": .85, "expert": 1.1}      # m/s. [M] 0.8-1.1 over six minutes for trained surfers, 1.15 for competitors; "advanced" at the low end: back after a break [G]
 UNDER, BACK = 4.0, 4.0              # [G] per broken wave: seconds under and coming up again, and metres pushed back per metre of white water
 BORE = .5                           # [M] white water is about half as high as the water is deep
 
@@ -124,7 +124,7 @@ RIDE = 13                           # [M] seconds, average ride of 39 recreation
 REST = 90                           # [D] seconds to rest and choose a wave: makes 19 waves an hour alone in easy surf, measured 20.6 (SD 11)
 TAKE = .43                          # [D] scaled so that six surfers on a peak in ordinary surf get 6.4 each: 68,008 waves in 7,969 sessions
 #                                     of GPS watch wearers worldwide is 8.5 per session, about 80 minutes long
-SKILL = {"advanced": .8, "expert": 1.3}      # [G] share of the waves you get against the average surfer beside you
+SKILL = {"intermediate": .5, "advanced": .8, "expert": 1.3}      # [G] share of the waves you get against the average surfer beside you
 SPREAD = (.8, 1.25)                 # [G] on top of the range of the crowd; single surfers differ more: SD 55% of the mean in the same study
 
 
@@ -249,6 +249,8 @@ def board(level, face, closing=0.0):
     """[G] what coaches advise: foam and length to learn on, more volume than usual after a break, more length once it is overhead."""
     if level == "beginner":
         return "soft-top, 8 foot or longer"
+    if level == "intermediate":
+        return "a longboard, or a hybrid of 7 foot or more"
     if level == "advanced":
         return "your biggest board" if face < 1.0 else "your everyday board with some extra volume" if face < 2.0 else "a longer board you trust"
     return "small-wave board" if face < 1.3 else "shortboard" if face < 2.3 else "step-up"
@@ -333,7 +335,7 @@ def plan(spot, level, rows, wind, day, people, full, size, warn=None):
             "warning": max(warned(warn, "waves", start, end), warned(warn, "waves", start, end, "BJA") if spot["region"] == "west" else 0),
             "alone": bool(n) and n[0] < 1.5 and spot.get("current", 1) >= 2, "help": HELP.get(spot["id"])}
     out["hospital"] = round(5 + 1.6 * math.hypot((spot["lat"] - HOSPITAL[0]) * 111.2, (spot["lon"] - HOSPITAL[1]) * 88.7))      # [D] minutes, roughly
-    out["watch"] = watch(spot, level, out, rows, end)
+    out["watch"] = watch(spot, level, out, rows)
     return out
 
 
@@ -346,9 +348,8 @@ def brief(spot, level, now, when, code, people, full):
     return [("easy", "normal", "hard").index(e["word"]), max(1, round(e["minutes"])) if e["minutes"] else 0, e["dives"], *(round(x) for x in w), int(glare(spot, when + timedelta(minutes=30), code) >= .6)]
 
 
-def watch(spot, level, p, rows, end):
+def watch(spot, level, p, rows):
     """What could spoil or endanger this session, the worst first. The page and the call show the first one or two."""
-    face, dark = max(r["face"] for _, r in rows), light(end.date().isoformat())["out_by"]
     say = []
     if p["warning"] >= 2:
         say.append(f"Official {COLOUR[p['warning']]} warning for waves. Look from the cliff, not from the rocks.")
@@ -379,8 +380,6 @@ def watch(spot, level, p, rows, end):
         say.append("Strong wind off the land: it pushes learners out to sea, stay where you can stand.")
     if p["alone"]:
         say.append("Probably nobody else there: not alone.")
-    if end > dark:
-        say.append(f"Out of the water by {dark:%H:%M}, dark by {light(end.date().isoformat())['dusk']:%H:%M}.")
     if p["fog"]:
         say.append("Fog likely: if you can't see the line-up, stay out.")
     if p["dirty"]:
@@ -400,13 +399,12 @@ def verdict(odds, warning=0, thunder=0.0):
     return "Go" if odds and odds[0] >= .45 and odds[1] <= .25 and not thunder else "Maybe"
 
 
-def lines(name, a, until, drive, base, score, face, near, text, p, crowd, odds, works, other):
+def lines(name, a, until, score, face, near, text, p, crowd, odds, works, other):
     """At most four lines per pick: go or not and what it looks like, when it stops being worth it, how hard and how many waves, what to watch.
     text: build.words(), its first sentence is the look, the rest the timing. near: likely range of the size. crowd: (word, surfers) or None. other: text of plan B."""
     look, _, timing = text.partition(". ")
     e, w = p["paddle"], p["waves"]
-    leave = datetime(2000, 1, 1, a) - timedelta(minutes=(drive + 10 + 4) // 5 * 5)      # 10 minutes to park and look, as on the page
-    one = f"{verdict(odds, p['warning'], p['thunder'])}: {name} {a:02d}:00 to {until}, {score:g}/10. {look}. Sets {face:.1f} m, likely {near[0]:.1f} to {near[1]:.1f}." + (f" Leave {base} {leave:%H:%M}." if drive >= 10 else "")
+    one = f"{verdict(odds, p['warning'], p['thunder'])}: {name} {a:02d}:00 to {until}, {score:g}/10. {look}. Sets {face:.1f} m, likely {near[0]:.1f} to {near[1]:.1f}."
     two = timing + (f" Fine with sets of {works[0]:.1f} to {works[1]:.1f} m" if works else "") + ((", otherwise " if works else " Otherwise ") + other if other else "") + "." * bool(works or other)
     if e["minutes"]:
         dives = "hardly any duck dives" if e["dives"] < 2 else f"about {e['dives']} duck dives"

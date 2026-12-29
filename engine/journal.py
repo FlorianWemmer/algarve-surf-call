@@ -13,7 +13,7 @@ import session, trip
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "shared/days"
-LV = ("beginner", "advanced", "expert")
+LV = trip.LEVELS
 
 
 def texts(name):
@@ -83,7 +83,9 @@ def write(calls, data, corr):
              "| Wind at Sagres | " + " | ".join("no data" if s is None else f"{s} km/h {comp(x)}, gusts {g}" for s, g, x in c["wind"]) + " |", "",
              "Tide: " + ", ".join(f"{k} {t} ({v} m)" for t, v, k in c["tides"]) + f". Light {c['sun'][0]}–{c['sun'][1]}. Water {'?' if c['water'] is None else c['water']} °C.", "", "## Our call", ""]
         for lv in data["levels"]:
-            p = c["picks"][lv]
+            p = c["picks"].get(lv)
+            if p is None:                                         # a call from before this level existed
+                continue
             if isinstance(p, str):
                 L.append(f"- **{lv.capitalize()}:** no session. {p}")
             else:
@@ -97,9 +99,9 @@ def write(calls, data, corr):
             L += ["", "## What we learned", "", notes[d]]
         (DIR / d / "README.md").write_text("\n".join(L) + "\n", encoding="utf-8")
         m, w = c["swell"][1], c["wind"][1]
-        p = c["picks"][main]
+        p = c["picks"].get(main)                                  # None: a call from before this level existed
         index.append(f"| [{date.fromisoformat(d):%a} {date.fromisoformat(d).day} {date.fromisoformat(d):%b}](days/{d}/README.md) | {'no data' if None in m else f'{m[0]} m {round(m[1])} s {comp(m[2])}'} | {'no data' if None in w else f'{w[0]} km/h {comp(w[2])}'} | "
-                     + ("no session" if isinstance(p, str) else f"{name.get(p[0][0])} {window(c, p[0][1], p[0][2])}") + " | "
+                     + ("–" if p is None else "no session" if isinstance(p, str) else f"{name.get(p[0][0])} {window(c, p[0][1], p[0][2])}") + " | "
                      + (", ".join(f"{name[o['spot']]} " + ("size?" if o["face_m"] is None else "flat" if o["face_m"] < .25 else f"{o['face_m']:.1f} m") + "".join(f" {n:g}/5" for lv, n in o["ratings"].items() if lv == main) for o in ours) or "–") + " |")
     moved = sorted(((k, v) for k, v in corr["height"].items() if abs(v - 1) >= .03), key=lambda p: -abs(p[1] - 1))
     index += ["", "## Size corrections learned so far", "", "\n".join(f"- {name[k]}: {(v - 1) * 100:+.0f}%" for k, v in moved) or "None yet: no sizes logged."]

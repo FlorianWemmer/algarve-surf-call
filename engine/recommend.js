@@ -8,7 +8,7 @@
 // person: {level, stance, board, paddle}, whatever is missing or null changes nothing. day: one of D.days. No page code, no state.
 function recommend(D) {
   "use strict";
-  const P = D.people, H = D.hours, ROW = {beginner: 6, advanced: 7, expert: 8};
+  const P = D.people, H = D.hours, ROW = {beginner: 6, advanced: 7, expert: 8, intermediate: 10}, LEARNING = ["beginner", "intermediate"];
   const NAME = {fish: "a fish", shortboard: "a shortboard", hybrid: "a hybrid", longboard: "a longboard", foam: "a foam board"};
   const SHUT = "Stay out: official warning or thunder.";
   const drive = {}, name = {}, place = {}, ids = D.spots.map(s => s.id);
@@ -42,10 +42,10 @@ function recommend(D) {
   }
 
   // model.fit() again, with this person's board, arms and stance. Preference rules, except beach and needs.
-  function parts(q, spot, face, period, closing, clean, left) {
+  function parts(q, spot, face, period, closing, clean, left, force = 0) {
     const B = P.spots[spot], L = P.levels[q.level], b = P.boards[q.board], u = P.boards[L.board], lv = q.level;
     const top = x => x.big === null ? 1 : Math.min(1, x.big * L.slack / L.size[4][0]);
-    const low = b.small / u.small, high = top(b) / top(u);
+    const low = Math.max(L.low || 0, b.small / u.small), high = top(b) / top(u);
     const range = L.size.map(([x, y], n) => [n < 4 ? Math.min(x * low, L.size[4][0] * high) : x * high, y]), size = lerp(face, range);
     const beach = Math.min(lerp(face / B.max_face[lv], P.cap), 1 - L.closing * Math.max(0, closing - P.usual) / (1 - P.usual));
     const ok = L.power_ok[q.paddle];
@@ -58,14 +58,16 @@ function recommend(D) {
     const front = q.stance === null ? .5 : .5 + B.sure * ((q.stance === "goofy" ? left : 100 - left) / 100 - .5);
     const side = 1 + L.side * (2 * front - 1) * (1 + .5 * Math.min(1, B.hollow / 2)) * lerp(face, [[.6, .5], [1.4, 1]]);
     const needs = B.min_face ? lerp(face / B.min_face, [[.7, 0], [.95, .8], [1.1, 1]]) : 1;
-    const s = 10 * B.quality[lv] * size * beach * arms * steep * weak * side * needs * clean / 1000 * lerp(period, L.period);
-    return {raw: Math.max(0, Math.min(10, s + B.bias[lv] * Math.min(1, s / 2.5))), size, small: face < range[3][0], arms, steep, weak, front, side};
+    let s = 10 * B.quality[lv] * size * beach * arms * steep * weak * side * needs * clean / 1000 * lerp(period, L.period);
+    s = Math.max(0, Math.min(10, s + B.bias[lv] * Math.min(1, s / 2.5)));
+    if (L.pull) s *= 1 - L.pull[force] * P.paddle[q.paddle].pull;      // model.pulled(): little with weak arms, a quarter of that with normal ones, nothing with strong ones
+    return {raw: s, size, small: face < range[3][0], arms, steep, weak, front, side};
   }
 
   // False in a gap of the forecast and when the sea is closed for this level. No window may contain such an hour, however good the others are.
   function open(q, day, spot, n) {
     const r = day.h[spot][n], shut = day.personal.closed[spot];
-    return r[0] !== null && r[1] !== null && !(shut && Number(shut[n]) >= (q.level === "beginner" ? 1 : 2));
+    return r[0] !== null && r[1] !== null && !(shut && Number(shut[n]) >= (LEARNING.includes(q.level) ? 1 : 2));
   }
 
   // [score, rating of the level] at place n of D.hours, or null when it is not open.
@@ -77,7 +79,7 @@ function recommend(D) {
     if (q.level === "beginner") return [base * P.levels.beginner.learn[q.board], base];
     const clean = day.personal.clean[place[spot]][n];
     if (!clean || !P.spots[spot].quality[q.level]) return [0, base];
-    const sea = [spot, r[0], r[5], r[9], clean, day.personal.left[place[spot]]];
+    const flow = day.current && day.current[spot], sea = [spot, r[0], r[5], r[9], clean, day.personal.left[place[spot]], flow && flow[n] ? flow[n][2] : 0];
     return [Math.max(0, Math.min(10, base + (parts(q, ...sea).raw - parts(person({level: q.level}), ...sea).raw))), base];
   }
 

@@ -33,7 +33,7 @@ a{color:var(--sea);text-underline-offset:3px;text-decoration-thickness:1px}
 main:focus{outline:none}
 /* Inside boxes that clip, the ring goes inwards. */
 :is(.row,.more,.seg button,#days button,#crew button,.hours button):focus-visible{outline-offset:-3px}
-:is(.openup,.play,.playday):focus-visible{outline-color:#fff;outline-offset:-3px}.openup:focus-visible{border-radius:var(--r) var(--r) 0 0}
+:is(.play,.glass,.slide input):focus-visible{outline-color:#fff;outline-offset:-3px}
 /* What is chosen has a ring already: the focus stands inside it. */
 :is(#days [aria-current],#crew [aria-pressed=true]):focus-visible{outline-width:2px;outline-offset:-5px}
 .soft{color:var(--soft)}
@@ -82,11 +82,7 @@ main{max-width:var(--max);margin-inline:auto;padding-inline:max(var(--gut),env(s
 #foot summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
 
 /* days */
-#daysFor{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:var(--max);margin-inline:auto;padding:0 var(--gut) 2px;font-size:var(--xs);line-height:20px;color:var(--soft)}
-#explore{flex:none;min-height:44px;padding:0 14px}
-#top:has(#explore:not([hidden])) #crew{margin-right:0;padding-right:0}
-#daysFor .key{display:inline-flex;align-items:center;gap:6px}
-#daysFor i{width:18px;height:12px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--top)}
+
 #days{position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 1px var(--line)}
 #days ol{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:var(--max);margin-inline:auto;padding:4px var(--gut) 6px;scroll-padding-inline:var(--gut)}
 #days li{flex:1 0 76px}
@@ -168,10 +164,10 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .mates small{font-size:var(--xs);color:var(--soft);line-height:1.35}
 .mates .go{grid-row:1/span 2;grid-column:3;color:var(--soft)}
 #ranking{margin-top:20px;scroll-margin-top:4px}
-#ranking h2{margin-bottom:12px}
+#ranking h2{margin:0}
 .seg{display:inline-flex;background:var(--sea-tint);border-radius:var(--r-m);padding:2px}
 .mbar .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
-.seg button{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;color:var(--sea)}
+.seg button{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;font-weight:600;color:var(--sea)}
 .seg [aria-pressed=true]{background:light-dark(var(--card),var(--low));color:var(--ink);box-shadow:0 1px 3px #0b242d2e}
 .rows{background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px var(--line);overflow:hidden}
 .rows+.rows{margin-top:12px}
@@ -214,7 +210,7 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .tools{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .tools>*{flex:none}
 .tools .back{margin-right:auto}
-.tools .btn{min-height:44px;padding-inline:16px}
+.tools .btn{min-height:44px;padding-inline:16px}.tools .btn:last-child{margin-right:-16px}
 .back{margin-left:-14px;padding-inline:8px;font-weight:600;color:var(--sea);min-height:44px;display:inline-flex;gap:4px;align-items:center;justify-self:start;text-decoration:none}
 .back:hover{text-decoration:underline}
 .panel{background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px var(--line);padding:var(--pad)}
@@ -269,13 +265,32 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .media .mbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px var(--pad)}
 .media .mbar .btn{min-height:44px;padding-inline:16px}
+.mbar:not(:has(*)){display:none!important}
 .media .mbar p{flex:1 1 140px;font-size:var(--xs);line-height:1.35}
 .play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:26px;background:#04222cf2;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px #0006}
 .play:hover{background:#0b4f66}
-.openup{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;align-items:start;padding:12px;width:100%}
-.openup b{color:#fff;font-size:var(--l);padding:4px 12px;border-radius:var(--r-s);background:#04222cd9}
-.openup span{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#04222cf2;color:#fff;font-weight:600}
-.openup:hover span{background:#0b4f66}
+/* What lies on the picture: numbers top left, fullscreen top right, the day to drag along at the bottom. One dark glass for all of it. */
+.glass,.stats:not(:empty),.dayline .slide,#timeline{color-scheme:dark;background:#04222cd9;color:#fff;border-radius:12px}
+.glass{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;min-height:48px;padding:0 16px;font-weight:600;white-space:nowrap}
+.glass:hover{background:#0b4f66}
+.stats{display:flex;margin:0;padding:7px 0;font-variant-numeric:tabular-nums}
+.stats div{padding:0 14px}.stats div+div{border-left:1px solid #ffffff38}
+.stats dt{font-size:12px;line-height:14px;color:#bfdce3}.stats dd{margin:0;font-size:17px;line-height:20px;font-weight:600;white-space:nowrap}
+.media .view{container:view/inline-size;cursor:pointer}
+.view .stats{position:absolute;z-index:3;left:12px;top:12px}
+.view .big{position:absolute;z-index:3;right:12px;top:12px}
+.dayline{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;display:flex;gap:8px;cursor:default}
+.slide{position:relative;height:48px;flex:1;min-width:0;padding:0 12px}
+.slide .strip{position:absolute;inset:12px 12px auto;margin:0;gap:3px}.slide .strip i{height:8px;border-radius:3px}
+.slide .hrs{position:absolute;inset:28px 12px auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;text-align:center;font-size:12px;line-height:14px;color:#bfdce3}
+.slide .hrs i{font-style:normal}.slide .hrs .on{color:#fff;font-weight:700}
+/* The knob stands exactly over the middle of its hour. */
+.slide input{--t:24px;--w:calc((100% - 24px)/var(--n));position:absolute;left:calc(12px + var(--w)/2 - var(--t)/2);width:calc(100% - 24px - var(--w) + var(--t));top:-6px;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize;touch-action:pan-y;border-radius:12px}
+.slide input::-webkit-slider-runnable-track{height:44px;background:none}
+.slide input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--t);height:var(--t);margin-top:10px;border:3px solid #04222c;border-radius:50%;background:#fff}
+.slide input::-moz-range-track{background:none}.slide input::-moz-range-thumb{box-sizing:border-box;width:var(--t);height:var(--t);border:3px solid #04222c;border-radius:50%;background:#fff}
+@container view (max-width:345px){.dayline .hrs i:nth-child(even):not(.on){visibility:hidden}}
+@container view (max-width:460px){.big span{display:none}.big{padding:0}.stats div{padding-inline:11px}.dayline .glass{padding-inline:12px}}
 
 #beachmap{border-radius:var(--r-m);overflow:hidden;background:var(--sea-tint);position:relative}
 /* The marks look like the marks on the map. */
@@ -298,6 +313,7 @@ button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;tex
 .checks li:first-child{border-top:0}
 .checks .ic{color:var(--sea);margin-top:1px}
 .checks b{line-height:1.35}
+.checks a{display:inline-block;padding-block:11px;margin-block:-11px}
 .checks p{line-height:1.4;color:var(--soft)}
 .checks .danger .ic,.checks .danger b{color:var(--warn)}.checks .care .ic,.checks .care b{color:var(--care)}
 
@@ -364,19 +380,13 @@ td.sel,th.sel{background:var(--sea-tint)}
 #closeScene{position:absolute;right:var(--edge);top:max(14px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#04222cd9;color:#fff}
 #closeScene:hover{background:#0b4f66}
 #readout{bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-#conditions{display:flex;flex-wrap:wrap;gap:4px 24px;margin-right:auto;padding-right:12px;text-shadow:0 1px 4px #031420,0 0 14px #021624a8}
-#conditions b{display:block;font-size:24px;line-height:1.15;letter-spacing:-.015em}
-#conditions small{font-size:14px}
-#controls{display:flex;flex-wrap:wrap;gap:6px}
-#controls button{pointer-events:auto;display:grid;place-items:center;min-height:44px;min-width:44px;padding:0 16px;border-radius:22px;background:#04222cd9;font-weight:600}
+#conditions{margin-right:auto}#controls{display:flex;flex-wrap:wrap;gap:8px}#timeline{pointer-events:auto;flex:1 1 100%}#timeline[hidden]{display:none}
+#controls button{pointer-events:auto;display:grid;place-items:center;min-height:48px;min-width:48px;padding:0 16px;border-radius:12px;background:#04222cd9;font-weight:600}
 #controls button:hover{background:#0b4f66}
-@media(max-width:420px){#controls button{padding-inline:9px;font-size:14px}}
+@media(max-width:479px){#conditions,#controls{flex:1 1 100%}#conditions div{flex:1;padding-inline:0;text-align:center}#controls button{flex:1 1 auto;padding-inline:9px}#conditions dd{font-size:16px}}
 #play{padding:0!important}
 #play::before{content:"";box-sizing:border-box;width:13px;height:15px;border-inline:4px solid currentColor}
 #play.paused::before{border:7px solid transparent;border-left:12px solid currentColor;border-right:0;transform:translateX(2px)}
-#timeline{pointer-events:auto;display:flex;align-items:center;gap:12px;flex:1 1 260px;background:#04222cd9;border-radius:22px;padding:0 18px;min-height:44px}
-#clock{font-weight:600}
-#timeline input{flex:1;accent-color:#fff;height:44px;margin:0;cursor:ew-resize}
 #status{position:absolute;top:44%;width:100%;text-align:center;text-shadow:0 2px 6px #001620;padding-inline:20px}
 #scene.dock{border-radius:var(--r);height:min(72dvh,640px)}
 #scene.dock #sceneTop,#scene.dock #closeScene,#scene.dock #readout{display:none}
@@ -421,7 +431,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 ::view-transition-group(tile){animation-duration:.22s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
 ::view-transition-old(tile){display:none}
 ::view-transition-new(tile){animation:none;height:100%}
-#scene.wait~.openup span{visibility:hidden}
+#scene.wait~.dayline [data-set]{visibility:hidden}
 
 /* The longest label, “Where to stand”, on one line. */
 @media(min-width:390px){.fact{--g:0px;grid-template-columns:40px 122px 1fr}}
@@ -460,21 +470,18 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #top{gap:0}
  .row .strip{display:none}
  .pick h1{font-size:clamp(23px,6.6vw,30px)}
- #explore{font-size:14px;padding-inline:10px;gap:5px;margin-left:6px}
- #top:has(#explore:not([hidden])) #crew .who{padding-inline:7px}
- #crew .me+.add .wordy,#crew button.me>.ic:first-child{display:none}
+ #crew button.me>.ic:first-child{display:none}
  #crew button.me b{display:none}
  #crew button.me>span:not(.sr){color:var(--ink);font-weight:600}
- #crew .me+.add{margin-left:auto}
- #top:has(#crew [data-who],#crew [data-mine]){flex-wrap:wrap;justify-content:space-between}
- #top #crew:has([data-who],[data-mine]){order:1;flex-basis:100%}
+ #crew:has(.me){margin-right:-12px;padding-right:0}#crew .me{margin-left:auto}
  .brand{font-size:0;gap:0}
- .btn,.tools .btn{padding-inline:12px}
+ .btn,.tools .btn{padding-inline:12px}.tools .btn:last-child{margin-right:-12px}
  #crew [data-mine] .ic,#crew span.me .ic{display:none}
  #crew .who{padding-inline:12px}
  #done>div{gap:12px}
  .namebar{flex-wrap:nowrap}.namebar label{flex:1}
- #crew .add[data-edit]{position:sticky;right:0;background:var(--bg);border-radius:0;padding-inline:8px var(--gut);box-shadow:-10px 0 10px var(--bg)}
+ #crew .add[data-edit]{position:sticky;right:0;background:var(--bg);border-radius:0;padding-inline:10px var(--gut);margin-left:auto;box-shadow:-8px 0 8px var(--bg)}
+ #crew:has([data-who]){padding-right:0;gap:2px}#crew [data-who]{padding-inline:10px}#crew [data-who] .ic,#crew [data-edit] .word{display:none}
  [data-view=who] #crew>.add{margin-left:auto}
 }
 @media(min-width:1024px){
@@ -484,17 +491,19 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #home{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,42vw - 150px,540px);gap:var(--gap);align-items:start;padding-top:24px}
  /* The map starts and ends level with the column beside it. A longer list scrolls past it. */
  #coast{margin:0;align-self:stretch;min-height:460px}
- #scene.dock{position:sticky;top:96px;height:min(100%,100dvh - 120px)}
+ #scene.dock{position:sticky;top:96px;height:min(100%,max(100dvh - 120px,960px))}
  #days li{flex:1 1 0}
- .board{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
- .board>div{display:grid;gap:var(--gap)}
+ .board{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ /* Both columns end level: the last card of the shorter one takes the rest. */
+ .board>div{display:flex;flex-direction:column;gap:var(--gap)}.board>div>:last-child{flex:1}#hourbar{margin-bottom:calc(-1*var(--gap))}
  .checks{grid-template-columns:1fr 1fr}.checks li:nth-child(2){border-top:0}.checks li:last-child:nth-child(odd){grid-column:1/-1}
  .keys{columns:2;column-gap:32px}
  /* Five columns: two for the stance, three for the paddling, five for the board. */
  .wide{margin:0;padding:0}.wide th:first-child{padding-left:0!important}
- .opts{gap:16px}.opts.level{grid-template-columns:repeat(3,1fr)}
- /* The same line of all three levels stands at the same height. */
- .opts.level label{grid-row:span 4;grid-template-rows:subgrid;row-gap:2px;align-content:start;padding-block:14px}.opts.level svg{grid-row:1/-1}
+ .opts{gap:16px}.opts.level{grid-template-columns:repeat(4,1fr)}
+ /* Four levels side by side: the drawing on top, and the same line of all of them at the same height. */
+ .opts.level label{grid-template-columns:1fr 22px;grid-row:span 4;grid-template-rows:subgrid;row-gap:2px;align-content:start;padding-block:16px}
+ .opts.level svg{grid-column:1;grid-row:1;width:112px;max-height:none;justify-self:start;margin-bottom:8px}.opts.level label::after{grid-column:2}.opts.level :is(b,small){grid-column:1/-1;grid-row:auto}
  .opts.five label{grid-template-columns:28px 1fr 22px;gap:2px 12px;padding-block:12px}
  .opts.five svg{grid-row:1/span 3;height:76px;margin:0;justify-self:center}
  .opts.five label::after{grid-column:3}
@@ -503,14 +512,14 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  #who .cols{display:grid;grid-template-columns:calc((100% - 64px)*.4 + 16px) 1fr;gap:0 16px}
 }
 @media(max-width:389px){
- .tools .btn .ic,.mbar .seg .ic,.wordy{display:none}.tools .btn{padding-inline:10px}
+ .tools .btn .ic,.mbar .seg .ic{display:none}.tools .btn{padding-inline:10px}.tools .btn:last-child{margin-right:-10px}
 }
 @media(max-width:359px){
  :root{--xl:28px}
  .metrics{font-size:14px;gap:6px}
  .score.big{width:72px;height:72px;font-size:26px}.pick{column-gap:12px}
  #done .now .small{display:none}
- #crew .who{padding-inline:8px}#explore .ic,#crew .me+.add span{display:none}
+ #crew .who{padding-inline:8px}#crew .me+.add span{display:none}
  #crew .me+.add{width:44px;justify-content:center}
  #crew button.me{font-size:14px}
  .row{column-gap:8px}.row .win{font-size:var(--xs)}
@@ -532,7 +541,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 @container lead (min-width:800px){
  .rows .row{grid-template-columns:44px minmax(0,1fr) 98px 44px 114px 92px 92px 48px;gap:0 12px}
  .rows .row:has(.strip){grid-template-rows:auto 20px}
- .rows .row:has(.strip) .score{align-self:center}
+ .rows .row:has(.strip) .score{align-self:center}.rows .row:has(.strip):not(:has(.flag)) .nm{grid-row:1/-1;align-self:center}
  .rows .row .meta{display:contents}
  .rows .row .meta span{line-height:24px}
  .rows .row .meta .ic{display:none}
@@ -573,5 +582,5 @@ body:has(#who:not([hidden])) #foot{padding-bottom:calc(112px + env(safe-area-ins
 html:has(#who:not([hidden])){scroll-padding-bottom:104px}
 .brand{min-width:40px}
 .score.big.look{background:var(--warn-tint);color:var(--warn);box-shadow:none}
-.playday{position:absolute;right:12px;bottom:12px;z-index:4;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:#04222cf2;color:#fff;font-weight:600}
-.playday:hover{background:#0b4f66}
+#ranking>header{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:4px}
+@media(min-width:1024px){#ranking .map{display:none}#ranking>header:not(:has(h2)){display:none}}

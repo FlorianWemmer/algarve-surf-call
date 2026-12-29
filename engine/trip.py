@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SHARED = ROOT / "shared"
 FILE = SHARED / "trip.json"
-LEVELS = ("beginner", "advanced", "expert")
+LEVELS = ("beginner", "intermediate", "advanced", "expert")
 AHEAD = 15                                    # days the wave and wind models reach
 
 

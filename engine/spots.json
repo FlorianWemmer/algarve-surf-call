@@ -15,11 +15,13 @@
   "factor": 0.98,
   "quality": {
    "beginner": 0.95,
+   "intermediate": 0.95,
    "advanced": 0.9,
    "expert": 0.7
   },
   "max_face": {
    "beginner": 1.23,
+   "intermediate": 1.5,
    "advanced": 2.32,
    "expert": 2.68
   },
@@ -124,11 +126,13 @@
   "factor": 0.92,
   "quality": {
    "beginner": 0,
+   "intermediate": 0,
    "advanced": 0,
    "expert": 0.95
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.22,
    "advanced": 1.22,
    "expert": 5.49
   },
@@ -211,11 +215,13 @@
   "factor": 1.0,
   "quality": {
    "beginner": 0,
+   "intermediate": 0.4,
    "advanced": 0.8,
    "expert": 0.85
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.2,
    "advanced": 2.44,
    "expert": 3.17
   },
@@ -285,11 +291,13 @@
   "factor": 0.86,
   "quality": {
    "beginner": 0.5,
+   "intermediate": 0.55,
    "advanced": 0.85,
    "expert": 0.9
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.3,
    "advanced": 2.56,
    "expert": 3.9
   },
@@ -361,11 +369,13 @@
   "factor": 1.0,
   "quality": {
    "beginner": 0,
+   "intermediate": 0,
    "advanced": 0,
    "expert": 0.9
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.22,
    "advanced": 1.22,
    "expert": 4.15
   },
@@ -426,11 +436,13 @@
   "factor": 0.93,
   "quality": {
    "beginner": 0.95,
+   "intermediate": 0.95,
    "advanced": 0.95,
    "expert": 0.85
   },
   "max_face": {
    "beginner": 1.4,
+   "intermediate": 1.5,
    "advanced": 2.93,
    "expert": 3.66
   },
@@ -507,11 +519,13 @@
   "factor": 1.02,
   "quality": {
    "beginner": 0.75,
+   "intermediate": 0.85,
    "advanced": 0.95,
    "expert": 0.9
   },
   "max_face": {
    "beginner": 1.29,
+   "intermediate": 1.4,
    "advanced": 2.81,
    "expert": 3.54
   },
@@ -583,11 +597,13 @@
   "factor": 0.87,
   "quality": {
    "beginner": 0.6,
+   "intermediate": 0.6,
    "advanced": 0.9,
    "expert": 0.9
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.3,
    "advanced": 2.44,
    "expert": 3.17
   },
@@ -658,11 +674,13 @@
   "factor": 0.89,
   "quality": {
    "beginner": 0,
+   "intermediate": 0.5,
    "advanced": 0.7,
    "expert": 0.8
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.5,
    "advanced": 2.68,
    "expert": 3.9
   },
@@ -733,11 +751,13 @@
   "factor": 1.0,
   "quality": {
    "beginner": 0,
+   "intermediate": 0,
    "advanced": 0.45,
    "expert": 0.6
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.22,
    "advanced": 1.95,
    "expert": 3.05
   },
@@ -806,11 +826,13 @@
   "factor": 1.0,
   "quality": {
    "beginner": 0,
+   "intermediate": 0,
    "advanced": 0.85,
    "expert": 0.95
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.22,
    "advanced": 1.95,
    "expert": 3.05
   },
@@ -889,11 +911,13 @@
   "factor": 1.2,
   "quality": {
    "beginner": 0.5,
+   "intermediate": 0.45,
    "advanced": 0.95,
    "expert": 0.9
   },
   "max_face": {
    "beginner": 1.01,
+   "intermediate": 1.2,
    "advanced": 2.44,
    "expert": 3.66
   },
@@ -966,11 +990,13 @@
   "factor": 1.09,
   "quality": {
    "beginner": 0.95,
+   "intermediate": 0.9,
    "advanced": 0.75,
    "expert": 0.5
   },
   "max_face": {
    "beginner": 1.34,
+   "intermediate": 1.5,
    "advanced": 2.44,
    "expert": 3.05
   },
@@ -1046,11 +1072,13 @@
   "factor": 0.86,
   "quality": {
    "beginner": 0.6,
+   "intermediate": 0.4,
    "advanced": 0,
    "expert": 0
   },
   "max_face": {
    "beginner": 1.23,
+   "intermediate": 1.22,
    "advanced": 1.22,
    "expert": 1.22
   },
@@ -1118,11 +1146,13 @@
   "factor": 0.99,
   "quality": {
    "beginner": 0,
+   "intermediate": 0,
    "advanced": 0.88,
    "expert": 0.7
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.22,
    "advanced": 2.32,
    "expert": 2.44
   },
@@ -1193,11 +1223,13 @@
   "factor": 1.2,
   "quality": {
    "beginner": 0,
+   "intermediate": 0,
    "advanced": 0,
    "expert": 0.7
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.22,
    "advanced": 1.22,
    "expert": 2.44
   },
@@ -1261,11 +1293,13 @@
   "factor": 1.29,
   "quality": {
    "beginner": 0,
+   "intermediate": 0,
    "advanced": 0,
    "expert": 1
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.22,
    "advanced": 1.22,
    "expert": 3.17
   },
@@ -1329,11 +1363,13 @@
   "factor": 1.29,
   "quality": {
    "beginner": 0.45,
+   "intermediate": 0.6,
    "advanced": 0.9,
    "expert": 0.8
   },
   "max_face": {
    "beginner": 1.01,
+   "intermediate": 1.2,
    "advanced": 2.32,
    "expert": 2.68
   },
@@ -1406,11 +1442,13 @@
   "factor": 1.0,
   "quality": {
    "beginner": 0.6,
+   "intermediate": 0.55,
    "advanced": 0.35,
    "expert": 0
   },
   "max_face": {
    "beginner": 1.23,
+   "intermediate": 1.4,
    "advanced": 1.83,
    "expert": 1.22
   },
@@ -1481,11 +1519,13 @@
   "factor": 0.89,
   "quality": {
    "beginner": 0,
+   "intermediate": 0.4,
    "advanced": 0.9,
    "expert": 0.75
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.2,
    "advanced": 2.32,
    "expert": 2.68
   },
@@ -1549,11 +1589,13 @@
   "factor": 0.86,
   "quality": {
    "beginner": 0.75,
+   "intermediate": 0.8,
    "advanced": 0.8,
    "expert": 0.5
   },
   "max_face": {
    "beginner": 1.23,
+   "intermediate": 1.5,
    "advanced": 2.07,
    "expert": 2.44
   },
@@ -1625,11 +1667,13 @@
   "factor": 1.03,
   "quality": {
    "beginner": 0.65,
+   "intermediate": 0.75,
    "advanced": 0.75,
    "expert": 0.4
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.4,
    "advanced": 2.2,
    "expert": 2.44
   },
@@ -1699,11 +1743,13 @@
   "factor": 1.02,
   "quality": {
    "beginner": 0.7,
+   "intermediate": 0.75,
    "advanced": 0.85,
    "expert": 0.5
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.4,
    "advanced": 2.07,
    "expert": 2.44
   },
@@ -1776,11 +1822,13 @@
   "factor": 0.96,
   "quality": {
    "beginner": 0.9,
+   "intermediate": 0.85,
    "advanced": 0.65,
    "expert": 0.35
   },
   "max_face": {
    "beginner": 1.34,
+   "intermediate": 1.5,
    "advanced": 2.2,
    "expert": 2.44
   },
@@ -1851,11 +1899,13 @@
   "factor": 0.81,
   "quality": {
    "beginner": 0.4,
+   "intermediate": 0.55,
    "advanced": 0.6,
    "expert": 0.5
   },
   "max_face": {
    "beginner": 1.12,
+   "intermediate": 1.4,
    "advanced": 2.07,
    "expert": 2.44
   },
@@ -1926,11 +1976,13 @@
   "factor": 0.89,
   "quality": {
    "beginner": 0.75,
+   "intermediate": 0.75,
    "advanced": 0.8,
    "expert": 0.75
   },
   "max_face": {
    "beginner": 1.23,
+   "intermediate": 1.4,
    "advanced": 2.44,
    "expert": 2.68
   },

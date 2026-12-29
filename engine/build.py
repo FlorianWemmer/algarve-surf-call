@@ -8,7 +8,8 @@ from basemap import project
 from geometry import xy
 
 ROOT = Path(__file__).resolve().parent.parent
-MIN_SCORE = {"beginner": 3.5, "advanced": 3.0, "expert": 3.0}      # below this we say so instead of picking
+LEARNING = ("beginner", "intermediate")       # an official orange warning for waves closes the sea for them
+MIN_SCORE = {"beginner": 3.5, "intermediate": 3.5, "advanced": 3.0, "expert": 3.0}      # below this we say so instead of picking
 DRIVE_COST = [(0, 0), (20, 0.1), (45, 0.7), (75, 1.6), (100, 2.4)]  # points a drive has to be worth
 STICK = 0.5                        # our call for a day only changes when another beach is this many points better: 9 instead of 23 changes in 100 updates
 
@@ -135,7 +136,7 @@ def why_not(day_rows, level, spots):
     """One line when nothing suits a level."""
     rows = [r for v in day_rows.values() for _, r in v]
     if any(r.get("closed") and level in r["closed"] for r in rows):
-        return "Official warning for dangerous waves: nobody goes in." if level != "beginner" else "Official warning for dangerous waves: not a day to learn."
+        return {"beginner": "Official warning for dangerous waves: not a day to learn.", "intermediate": "Official warning for dangerous waves: not a day for your level."}.get(level, "Official warning for dangerous waves: nobody goes in.")
     if rows and sum(r["storm"] >= session.STORMY for r in rows) * 2 > len(rows):
         return "Thunderstorms most of the day."
     ok = [s for s in spots if s["quality"][level]]
@@ -150,6 +151,8 @@ def why_not(day_rows, level, spots):
         return "Too big or rough everywhere for beginners." if min(faces) > 1.0 else "Too windy or too small to learn on."
     if max(faces) < .8:
         return "Too small everywhere."
+    if level == "intermediate" and min(faces) > 1.6:
+        return "Too big everywhere for intermediates."
     shut = [st.mean(r["shape"] for _, r in day_rows[s["id"]]) for s in ok if day_rows[s["id"]]]
     if sum(x > .85 for x in shut) > len(shut) / 2:
         return "Too big for the sandbanks: most beaches close out."
@@ -213,9 +216,10 @@ def incoming_energy(r):
 
 
 def cell(r):
-    """One beach and hour for the page: [set waves m, wind, gusts, from, sector, period, rating per level, chance of close-outs]"""
+    """One beach and hour for the page: [set waves m, wind, gusts, from, sector, period, rating of beginner, advanced, expert, chance of close-outs, rating of intermediate]
+    The newest level stands last, so that every other number keeps its place (recommend.LEVEL)."""
     return [None if "wave" in r["gone"] else round(r["face"], 2), *([None] * 3 if "wind" in r["gone"] else [round(r["wind"]), round(r["gust"]), round(r["wdir"])]), {"onshore": "n", "cross": "c", "offshore": "x"}[r["sector"]], round(r["period"], 1),
-            *(r["fit"][lv] for lv in model.LEVELS), round(r["shape"], 2)]
+            *(r["fit"][lv] for lv in ("beginner", "advanced", "expert")), round(r["shape"], 2), r["fit"]["intermediate"]]
 
 
 def forecast_lead(raw, day, today):
@@ -258,13 +262,13 @@ def main(now=None, keep=False, raw=None, write=True):
         snapshot(out, now)
     times, spots = out["times"], out["spots"]
     warn = session.warnings(now)
-    for i, t in enumerate(times):                               # official warnings outrank our own numbers: orange waves close the sea for beginners, any red one for everybody. West coast beaches also follow Beja
+    for i, t in enumerate(times):                               # official warnings outrank our own numbers: orange waves close the sea for beginners and intermediates, any red one for everybody. West coast beaches also follow Beja
         at = datetime.fromisoformat(t)
         for s in spots:
             red = shut(warn, s["region"], at)
             if red >= 2:
                 r = out["hours"][s["id"]][i]
-                r["closed"] = model.LEVELS if red == 3 else ("beginner",)
+                r["closed"] = model.LEVELS if red == 3 else LEARNING
                 r["fit"] = {lv: 0.0 if lv in r["closed"] else x for lv, x in r["fit"].items()}
     # A drive has to be worth it. So has a sheltered beach none of us has looked at yet: those are the least certain sizes.
     seen = {o["spot"] for o in corr["log"]}
@@ -383,7 +387,7 @@ def main(now=None, keep=False, raw=None, write=True):
                     c_ = [p for p in (people(c[2], key, h) for h, _ in x["rows"]) if p] if soon else []
                     size_ = model.works(q, lv, out["hours"][c[2]], zero + x["from"], zero + x["to"], **known(q, lv)) if n else picks[lv]["works"]
                     other = f"{by_id[b['spot']]['name']} {b['from']:02d}:00 to {session.ends(b['to'], dusk)}, {b['drive']} min away" if b and not n else ""
-                    pl["lines"] = session.lines(q["name"], x["from"], pl["until"], q["drive"], trip.settings().get("base", "Sagres"), x["score"], x["face"], [st.mean(r_[k] for _, r_ in x["rows"]) for k in ("lo", "hi")], best[lv][c[2]][4],
+                    pl["lines"] = session.lines(q["name"], x["from"], pl["until"], x["score"], x["face"], [st.mean(r_[k] for _, r_ in x["rows"]) for k in ("lo", "hi")], best[lv][c[2]][4],
                                                 pl, (crowd.WORDS[max(p[3] for p in c_)], round(sum(p[0] for p in c_) / len(c_))) if c_ else None, picks[lv]["odds"][c[2]], size_, other)
                     picks[lv]["plan"][c[2]] = pl
             am, pm = half(spots, rows, lv, cost, 0, 13), half(spots, rows, lv, cost, 12, 24)
@@ -584,7 +588,7 @@ def show(data, day=None):
         return f" Main sets about every {m(0):.0f} min{between}, biggest in an hour {m(6):.1f} m."
     print(f"{D['d']}  swell {mid[0]} m {mid[1]} s {compass(mid[2])}  confidence {D['conf']}{within}  light {D['sun'][0]}-{D['sun'][1]}")
     print("tides  " + "  ".join(f"{k} {t} ({v:.1f} m)" for t, v, k in D["tides"]) + (f"  {D['tide_range'][1]} tide, {D['tide_range'][0]:.1f} m" if D["tide_range"] else ""))
-    print(f"wear   {D['wear'] or 'water temperature unknown'}, water {D['water']} C, air {min((x for x in D['air'] if x is not None), default='?')} to {max((x for x in D['air'] if x is not None), default='?')} C  out of the water by {D['surf_light'][1]}")
+    print(f"wear   {D['wear'] or 'water temperature unknown'}, water {D['water']} C, air {min((x for x in D['air'] if x is not None), default='?')} to {max((x for x in D['air'] if x is not None), default='?')} C")
     if D["warnings"] is None:
         print("official warnings: not known for this day, see ipma.pt")
     for w in D["warnings"] or []:

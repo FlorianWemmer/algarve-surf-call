@@ -23,7 +23,7 @@ from statistics import NormalDist
 import session as after, sizes, terrain, tide, trip
 
 ROOT = Path(__file__).resolve().parent.parent
-LEVELS = ("beginner", "advanced", "expert")
+LEVELS = ("beginner", "intermediate", "advanced", "expert")         # weakest first
 FACE = 1.0                       # sizes are set waves (1.27 x the average large wave) as surfers call them (0.8 of trough to crest)
 G = 9.81
 BUOY = {"ncep_gfswave016": 1.05}                  # measured / modelled at the Sines buoys, five winters (research/buoy_validation.md)
@@ -362,17 +362,23 @@ MY_SIZE = [(.35 * _a, 0), (.62 * _a, .35), (.83 * _a, .7), (_a, 1), (_b, 1), (1.
 MY_POWER = [(_p, 1), (1.33 * _p, .8), (1.78 * _p, .45), (2.22 * _p, .2), (2.9 * _p, 0)]
 SIZE = {
     "beginner": [(0.22, 0), (0.4, .75), (0.5, 1), (0.8, 1), (1.0, .6), (1.25, .15), (1.4, 0)],      # above waist high only with an instructor
+    "intermediate": [(.42, 0), (.52, .3), (.6, .6), (.8, 1), (1.2, 1), (1.35, .75), (1.5, .4), (1.7, 0)],      # [G] waist to chest high, from the guides' words for the peaks
     "advanced": MY_SIZE,
     "expert":   [(0.85, 0), (1.3, .4), (1.9, .85), (2.3, 1), (3.7, 1), (4.7, .7), (5.8, .3), (6.8, 0)],
 }
 PERIOD = {
     "beginner": [(4.5, .1), (6, .45), (8, .9), (12, 1), (15, .9), (18, .75)],      # below 6 s it is wind chop, not surf
+    "intermediate": [(4.5, .1), (6, .4), (8, .85), (10, 1), (15, 1), (18, .85)],
     "advanced": [(5, .15), (7, .5), (9, .85), (12, 1), (18, 1)],
     "expert":   [(5, .1), (7, .4), (9, .75), (12, .95), (14, 1), (18, 1)],
 }
 
 
-CLOSING = {"beginner": .3, "advanced": 1.0, "expert": 1.0}    # score lost when every set closes out: no open face, no surf (beginners still have white water)
+TASTE = {"intermediate": {"power_ok": 24, "current_weight": .2, "hollow_weight": .2},      # [G] about half the power of "advanced"; steep waves cost more, the current of the hour does in PULL
+         "advanced": PROFILE}
+
+
+CLOSING = {"beginner": .3, "intermediate": 1.0, "advanced": 1.0, "expert": 1.0}    # score lost when every set closes out: no open face, no surf (beginners still have white water)
 
 
 USUAL = .3                                                    # this much risk is part of every beach break
@@ -388,9 +394,10 @@ def fit(spot, level, face, period, wind, tide_frac, bias=0.0, rising=True, closi
     cap = lerp(face / spot["max_face"][level], CAP)
     open_ = 1 - CLOSING[level] * max(0, closing - USUAL) / (1 - USUAL)
     size = lerp(face, SIZE[level]) * min(cap, open_)
-    if level == "advanced":
-        power = face * face * period * (1 + PROFILE["current_weight"] * (spot["current"] - 1))
-        throw = PROFILE["hollow_weight"] * spot["hollow"] * lerp(face, [(1.2, .6), (1.8, 1), (2.5, 2)])      # hollow spots start barrelling with size
+    if level in TASTE:
+        me = TASTE[level]
+        power = face * face * period * (1 + me["current_weight"] * (spot["current"] - 1)) * _p / me["power_ok"]
+        throw = me["hollow_weight"] * spot["hollow"] * lerp(face, [(1.2, .6), (1.8, 1), (2.5, 2)])      # hollow spots start barrelling with size
         size *= lerp(power, MY_POWER) * max(0, 1 - throw)
     if spot.get("min_face"):                                      # points and reefs that need size before they break
         size *= lerp(face / spot["min_face"], [(.7, 0), (.95, .8), (1.1, 1)])
@@ -398,6 +405,14 @@ def fit(spot, level, face, period, wind, tide_frac, bias=0.0, rising=True, closi
     t *= 1 if rising else spot.get("falling", 1)                   # some beaches are clearly better on the way in
     s = 10 * q * size * wind ** (0.8 if level == "beginner" else 1.0) * t * lerp(period, PERIOD[level])
     return round(max(0.0, min(10.0, s + bias * min(1, s / 2.5))), 1)      # what we learned fades in, so a hopeless hour stays hopeless
+
+
+PULL = {"intermediate": (0, 0, .06, .16)}                     # [G] share of the score a weak, noticeable, strong, dangerous current takes with little paddle power. Small on purpose (Florian, 29 Dec 2026): with enough power it is fine, see people.json
+
+
+def pulled(level, score, water):
+    """The current of this hour takes a little off. For the older levels only the value of the beach counts: their hours did not get better with it."""
+    return round(score * (1 - PULL[level][currents.WORDS.index(water["word"])]), 1) if level in PULL and water else score
 
 
 # ---------- 9 how sure ----------
@@ -418,7 +433,7 @@ def session(spot, level, hours, a, b, size=1.0, wind=0.0, late=0.0, turn=0.0, bi
         speed, gust = (max(0.0, p[k] * (1 - f) + q[k] * f + wind * w) for k, w in (("wind", 1), ("gust", 1.3)))
         ws = wind_score(speed, max(speed, gust), (p["wdir"] + angdiff(q["wdir"], p["wdir"]) * f + turn) % 360, spot)[0]
         face = r["face"] * size
-        tot += fit(spot, level, face, r["period"], ws, r["tide"], bias, r["trend"] > 0, shape(spot, {"face": face, "tide": r["tide"]}, hold))
+        tot += pulled(level, fit(spot, level, face, r["period"], ws, r["tide"], bias, r["trend"] > 0, shape(spot, {"face": face, "tide": r["tide"]}, hold)), r.get("current"))
     return tot / (b - a)
 
 
@@ -492,7 +507,7 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     lo, hi = (math.exp(-sizes.Z80 * sd), math.exp(sizes.Z80 * sd)) if sd is not None else at_beach(size_factors(corr, day).get(spot["id"], 1.0))
     return {"gone": gone, "storm": storm, "parts": parts, "face": face, "lo": face * lo, "hi": face * hi, "sd": sd, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
             "ws": ws, "tide": tf, "tide_m": z[i], "trend": trend, "shape": closing, "current": water, "drift": abs(water["along"]), "backwash": terrain.backwash(spot["id"], z[i]), "spread": o["spread"], "src": src,
-            "fit": {lv: fit(spot, lv, face, per, ws, tf, corr["quality"].get(lv, {}).get(spot["id"], 0), trend > 0, closing) if not gone and storm < after.STORMY else 0.0 for lv in LEVELS}}
+            "fit": {lv: pulled(lv, fit(spot, lv, face, per, ws, tf, corr["quality"].get(lv, {}).get(spot["id"], 0), trend > 0, closing), water) if not gone and storm < after.STORMY else 0.0 for lv in LEVELS}}
 
 
 def blend_wind(w, i):

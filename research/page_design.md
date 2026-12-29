@@ -5,9 +5,9 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 ## Four steps
 
 1. **Who’s surfing?** Choose a level to preview the best session. Stance, fitness and board are optional. Add friends from the header. Profiles stay in this browser (`surf-group`).
-2. **Daily picks.** The top session shows time, departure, waves, wind and current. Open the beach name for the forecast or expand the reason for tide, direction and crowd. Compare alternatives in the list or open **3D coast** in the header.
-3. **Beach forecast.** Compare hours, webcam, simulated waves and the beach map. Hourly notes expand on demand. Warnings stay visible. **3D waves** opens the selected hour full screen. From a beach in 3D, **Forecast** opens its details at the displayed hour.
-4. **Before you get in.** Dangers first, then the time to be out, wetsuit, parking, emergency. Everything else is folded: all numbers by hour, guide, swell and weather, what people saw.
+2. **Daily picks.** The top session shows time, waves, wind and current. Open the beach name for the forecast or expand the reason for tide, direction and crowd. Compare alternatives in the list; the coast map stands beside it, on a phone behind **Map**.
+3. **Beach forecast.** The 3D picture with time, wave size and power; a line to drag through the day, coloured by score; **Next set**; **Fullscreen**. Then the hours, the webcam, the facts of the hour and the beach map.
+4. **Before you get in.** What is special here and today, then wetsuit, car park, emergency. Everything else is folded: all numbers by hour, guide, swell and weather, what people saw.
 
 ## Rules
 
@@ -22,9 +22,14 @@ Rebuilt on 29 December 2026 from what users said: they had to search for the rat
 - **The hour shows every fact at once**, in three groups in the order a surfer asks: Waves, Conditions, In the water (beginners: In the water before Conditions). No expander. "Explain" adds the notes.
 - **Tide times stand under their place on the curve.** One outside the light hours stands at the edge and gives way when one inside needs the room. No hint when it gets dark: surfers know.
 - **The map explains itself.** No legend sentences, no "seen from the shore", no car park or current in its list: they stand elsewhere on the page.
+- **The header holds two things:** the name on the left, the people on the right, both level with the edges of the page. Then the days. No key, no other buttons.
+- **One fact, one place.** Current and rocks are one entry. The list never repeats what the answer above it names. One button opens all other beaches. No captions that name what the picture shows.
+- **On the 3D picture everything is one kind of dark glass:** numbers top left, fullscreen top right, the day at the bottom. The knob stands over its hour.
+- **Cards side by side end level.**
 - **Red-orange is danger.** Amber means think twice. A low score is grey: it is not an error.
 - **Left and right:** currents and places are seen from the sand, with the sea at the top of the map. Waves are named as the surfer rides.
 - **Beginners** see where to stand, never a line to paddle out.
+- **Intermediates** see the peaks that suit them and, unless the current is dangerous, the way out. With a dangerous current there is no line and the verdict is “Look first”; a strong one is named and takes a little off the score. An official orange warning for waves keeps them out, like beginners.
 - One font (Instrument Sans), steps of 4 px, no text under 13 px, light and dark.
 - The words and the list come first; three.js loads after them, on a phone only when somebody opens the map or the 3D view.
 

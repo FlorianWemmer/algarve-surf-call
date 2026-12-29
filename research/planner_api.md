@@ -17,15 +17,16 @@ R.score(person, day, spot, clockHour)         // null or {score, forecast, perso
 
 | Field | Values | Missing, null or unknown value |
 |---|---|---|
-| `level` | `beginner` `advanced` `expert` | the main level of the trip (`advanced` if there is one) |
+| `level` | `beginner` `intermediate` `advanced` `expert` | the main level of the trip (`advanced` if there is one) |
 | `stance` | `regular` `goofy` | no effect |
 | `board` | `fish` `shortboard` `hybrid` `longboard` `foam` | no effect |
 | `paddle` | `building` `normal` `strong` | no effect |
 
-"No effect" means what the rating already assumes: beginner = foam; advanced = hybrid and building (our group); expert = shortboard and strong. Naming exactly these changes nothing either.
+"No effect" means what the rating already assumes: beginner = foam; intermediate = hybrid and building; advanced = hybrid and building (our group); expert = shortboard and strong. Naming exactly these changes nothing either.
 
 - Nothing set: `best()` returns today's call for that level, same beach, hours and score.
 - Beginners: stance and paddle never matter. Foam and longboard are neutral, the other boards score lower.
+- Intermediates: a strong or dangerous current of the hour takes 6 or 16% off with `building`, a quarter of that with `normal`, nothing with `strong`.
 
 ## Answers
 
@@ -34,7 +35,7 @@ R.score(person, day, spot, clockHour)         // null or {score, forecast, perso
 **together**: people in the order you gave. One area, one window. Each person may be at another beach of the area.
 - Somebody without any session that day: `{spot: null, score: null, reason: "why"}`. The others still get a plan.
 - `null`: nothing works together. Call `best()` for each person and show the split.
-- Order of rules: nobody under the minimum (3, beginners 3.5); under 4 costs double; then lowest score + 0.4 x average - drive; the same beach for all is worth 0.3.
+- Order of rules: nobody under the minimum (3, beginners and intermediates 3.5); under 4 costs double; then lowest score + 0.4 x average - drive; the same beach for all is worth 0.3.
 - `area` is a name to show ("Sagres"), or the beach name where a beach has no area.
 
 **score**: `null` = no forecast for this hour. `score` = `forecast` + `personal`.
@@ -51,7 +52,7 @@ R.score(person, day, spot, clockHour)         // null or {score, forecast, perso
 
 ## Closed hours
 
-`day.personal.closed` = `{spotId: "000110020000"}`, one digit per place in `D.hours`, only for beaches that have such an hour: `1` closed for beginners (orange), `2` closed for everybody (red, thunder). A gap in the data is `null` in `day.h`. No window contains such an hour, alone or together.
+`day.personal.closed` = `{spotId: "000110020000"}`, one digit per place in `D.hours`, only for beaches that have such an hour: `1` closed for beginners and intermediates (orange), `2` closed for everybody (red, thunder). A gap in the data is `null` in `day.h`. No window contains such an hour, alone or together.
 
 ## New in the page data (57 KB)
 

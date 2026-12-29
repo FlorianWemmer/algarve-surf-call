@@ -2,7 +2,7 @@
 
 At most four lines per pick, always in this order. `session.lines()` writes them, `picks[level].plan[spot].lines` holds them.
 
-1. **Go or not, where, when, how it looks, when to leave.**
+1. **Go or not, where, when, how it looks.**
 2. **What ends it, and where to go then.**
 3. **What it costs and gives:** paddling, people, waves each.
 4. **What to watch.** Two things at most, the most dangerous first.
@@ -11,7 +11,7 @@ First word: **Go** = good in at least 5 of 10 versions of the day and wasted in 
 
 ## Good day
 
-> Go: Arrifana 11:00 to 13:00, 7.8/10. Shoulder to head high, clean, powerful, sheltered from the N wind. Sets 1.5 m, likely 1.0 to 2.2. Leave Sagres 09:45.
+> Go: Arrifana 11:00 to 13:00, 7.8/10. Shoulder to head high, clean, powerful, sheltered from the N wind. Sets 1.5 m, likely 1.0 to 2.2.
 > Mid tide, dropping. Close-outs likelier after 13:00. Fine with sets of 0.9 to 2.3 m, otherwise Cabanas Velhas 16-18h, 47 min away.
 > Easy paddling: 2 min out, about 4 duck dives. Busy, about 28 surfers: about 5 waves an hour each (2 to 12).
 > Before you go in: watch ten minutes for the biggest set and the current.
@@ -42,17 +42,18 @@ No second-best beach here: people would go.
 5. Swell building
 6. Strong current; for beginners, wind off the land, then current
 7. Probably nobody else there
-8. Time to be out of the water
-9. Fog
-10. Stream after rain
-11. Sun behind the waves
-12. Swell fading
+8. Fog
+9. Stream after rain
+10. Sun behind the waves
+11. Swell fading
+
+No departure times and no "out of the water by" (Florian, 29 Dec 2026): the hours of a pick already end with the light.
 
 When the other agents' parts arrive: rocks and backwash after 6, the channel at the end of line 3 ("way out: north corner, beside the harbour").
 
 ## Once per day, not per pick
 
-Tides with spring or neap, wetsuit, water and air, time to be out of the water, official warnings or "not known", and after three days in a row: take the easier pick.
+Tides with spring or neap, wetsuit, water and air, official warnings or "not known", and after three days in a row: take the easier pick.
 
 ## Rules
 

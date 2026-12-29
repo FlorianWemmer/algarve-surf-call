@@ -15,6 +15,7 @@
    hour, with white water where its sets break (in water 1.28 times as deep as their face). Places: data/geo/beachmaps.json. */
 function beachMap(host, opts) {
   const KX = 111320 * Math.cos(37.1 * Math.PI / 180), KY = 110960, RAD = Math.PI / 180;
+  const RANK = ["beginner", "intermediate", "advanced", "expert"];      // m.max and the lv of a peak follow this order
   const S = {...opts}, doc = host.ownerDocument;
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, f) => a + (b - a) * f;
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
@@ -33,6 +34,7 @@ function beachMap(host, opts) {
   const surveyed = () => !!(S.survey && S.survey.beaches && S.survey.beaches[id()]);
   const hourNow = () => S.D.hours[S.hour];
   const tide = i => { const z = day().sea; return z ? z[i == null ? S.hour : i] : -.4; };
+  const fits = lv => { const s = (S.D.spots || []).find(x => x.id === id()); return !s || !s.levels || s.levels.includes(lv); };
   const face = i => { const r = (day().h || {})[id()], c = r && r[i == null ? S.hour : i]; return c && c[0] || 0; };
   const local = p => {                                            // latitude, longitude -> metres right and out
     const m = M(), e = (p[1] - m.at[1]) * KX, n = (p[0] - m.at[0]) * KY, c = Math.cos(m.view * RAD), s = Math.sin(m.view * RAD);
@@ -276,7 +278,7 @@ function beachMap(host, opts) {
     return [near, far].map(l => l.filter((_, i) => keep[i] !== false)).map(l => l.map(([s, i], n) => step(step([u, v], a + 90, s), a, ((l[n - 1] || l[n])[1] + 2 * i + (l[n + 1] || l[n])[1]) / 4)));
   }
   function way() {                                                // what we know about the way out: a line, or the reason for none
-    const m = M(), lv = S.level, all = day().paddle, w = all && all[lv] && all[lv][id()], rank = ["beginner", "advanced", "expert"].indexOf(lv);
+    const m = M(), lv = S.level, all = day().paddle, w = all && all[lv] && all[lv][id()], rank = RANK.indexOf(lv);
     const c = (day().current || {})[id()], now = c && c[S.hour], plain = t => t.replace(/Watch for ten minutes( from the cliff)?( first)?/g, "Watch from the cliff first");
     const stop = (title, none) => ({stop: 1, title, none}), open = (none, hint) => ({title: "No marked way out", none, hint});
     const past = day().d < (S.D.built || "").slice(0, 10);
@@ -290,8 +292,9 @@ function beachMap(host, opts) {
     if (!all) return open(past ? "This day is over." : "Too far ahead to say. The way out shows from three days before.");
     if (!w) return stop("No surf at this hour", "No light, a storm or no forecast.");
     if (now && now[2] === 3) return stop("Dangerous current", "Faster than most can paddle at this hour. No way out shown.");
+    if (lv === "intermediate" && !fits(lv)) return stop("Not for intermediates", "Rocks, steep waves or a difficult way in. For advanced surfers.");
     if (face() > m.max[rank]) return stop("Too big now", "Too big to paddle out here at this hour.");
-    if (!w.ok) return open(plain(w.text), m.hint.find(h => w.text.includes("easier: " + h[3]) && (rank === 2 || !h[4])));      // the place the text names, never as a line
+    if (!w.ok) return open(plain(w.text), m.hint.find(h => rank > 1 && w.text.includes("easier: " + h[3]) && (rank === 3 || !h[4])));      // the place the text names, never as a line
     if (!w.levels.includes(lv)) return stop("Experts only", "No way out shown for your level here.");
     if (!m.low && tide() < -.8) return open("At low tide the usual way out rarely helps. Watch from the cliff first.");
     const line = w.line.map(local), at = S.D.hours.indexOf(w.h), g = readGround();
@@ -333,7 +336,7 @@ function beachMap(host, opts) {
     const box = (x, y, w, h, key) => ({x: x - w / 2, y: y - h / 2, w, h, key});
     const hit = (a, b, g = 0) => a.x < b.x + b.w + g && b.x < a.x + a.w + g && a.y < b.y + b.h + g && b.y < a.y + a.h + g;
     const inFrame = (x, y, g = 0) => x > g && y > g && x < W - g && y < H - g;
-    const beginner = S.level === "beginner", rank = ["beginner", "advanced", "expert"].indexOf(S.level);
+    const beginner = S.level === "beginner", rank = RANK.indexOf(S.level);
     const c = ((day().current || {})[id()] || [])[S.hour], route = way();
 
     // corners: scale and north
@@ -418,7 +421,7 @@ function beachMap(host, opts) {
     pk.forEach(({q, i, x, y, tx, ty}) => {
       const key = "peak" + (i + 1), no = q.lv > rank, sure = q.sure === "seen", ring = Math.max(R + 7, Math.min(q.r * k, small ? 34 : 56));
       const side = {L: "Left", R: "Right", B: "Left and right", Lr: "Left, shorter right", Rl: "Right, shorter left"}[q.d];
-      const item = {key, n: i + 1, kind: "peak", title: q.n, text: `${side}. ${q.who}. ${q.t}`, side, who: q.who, sure: q.sure, tone: q.lv === 2 ? "expert" : no ? "muted" : null};
+      const item = {key, n: i + 1, kind: "peak", title: q.n, text: `${side}. ${q.who}. ${q.t}`, side, who: q.who, sure: q.sure, tone: q.lv === 3 ? "expert" : no ? "muted" : null};
       list.push(item);
       if (!inFrame(x, y, 2)) return;
       shown.add(key);
@@ -651,7 +654,7 @@ beachMap.css = `
 .bm-t-mark{fill:var(--bm-ink);paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:4px;stroke-linejoin:round}
 .bm-string{stroke:var(--bm-paper);stroke-width:1.6}
 .bm-p{fill:var(--bm-way);stroke:#fff;stroke-width:1.5}.bm-pt{fill:#fff;font-size:14px}.bm-steps{stroke:#fff;stroke-width:2}
-.bm-scale rect,.bm-north circle{fill:rgba(255,255,255,.88)}.bm-scale path{fill:none;stroke:var(--bm-ink);stroke-width:2}.bm-scale text,.bm-north text{fill:var(--bm-ink)}.bm-needle{fill:var(--bm-warn)}
+.bm-scale rect,.bm-north circle{fill:rgba(255,255,255,.88)}.bm-scale path{fill:none;stroke:var(--bm-ink);stroke-width:2}.bm-scale text,.bm-north text{fill:var(--bm-ink)}.bm-needle{fill:var(--bm-ink)}
 @media (prefers-reduced-motion:no-preference){.bm-ants{animation:bm-ants 1.1s linear 14}.bm-new .bm-way{stroke-dasharray:1;animation:bm-draw 1.1s .15s cubic-bezier(.3,.6,.2,1) backwards}}
 @keyframes bm-ants{to{stroke-dashoffset:-11.1}}@keyframes bm-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (prefers-color-scheme:dark){.bm-c{filter:brightness(.84)}}

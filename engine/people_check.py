@@ -9,7 +9,7 @@ import collections, copy, gzip, itertools, json, os, sys
 from datetime import datetime
 
 os.environ["SURF_DEFAULT_TASTE"] = "1"                       # the cases must not move when the group changes its taste
-import backtest, build, model, recommend, session, trip
+import backtest, build, currents, model, recommend, session, trip
 
 ROOT = recommend.ROOT
 RUN, NOW, DAYS = "2026-12-28T2216", datetime(2026, 12, 28, 22, 16), ("2026-12-29", "2026-12-31", "2027-01-01", "2027-01-02")
@@ -32,6 +32,7 @@ def who(level=None, stance=None, board=None, paddle=None):
 TEN = {"beginner": who("beginner"), "beginner, shortboard": who("beginner", None, "shortboard"), "the group (advanced)": who("advanced"), "advanced goofy": who("advanced", "goofy"), "advanced regular, strong": who("advanced", "regular", None, "strong"),
        "advanced, shortboard, normal": who("advanced", None, "shortboard", "normal"), "advanced, fish": who("advanced", None, "fish"), "advanced, longboard": who("advanced", None, "longboard"),
        "expert": who("expert"), "expert goofy, longboard, normal": who("expert", "goofy", "longboard", "normal")}
+ALL = TEN | {"intermediate": who("intermediate"), "intermediate goofy, longboard": who("intermediate", "goofy", "longboard"), "intermediate, shortboard, strong": who("intermediate", None, "shortboard", "strong"), "intermediate, foam": who("intermediate", "regular", "foam")}
 
 
 def page():
@@ -59,7 +60,7 @@ def page():
 
 def small(D):
     """Only what recommend() reads."""
-    day = lambda d: {k: d[k] for k in ("d", "light", "surf_light", "h", "personal")} | {"picks": {lv: {k: v for k, v in d["picks"][lv].items() if k in ("spots", "why")} for lv in LEVELS},
+    day = lambda d: {k: d[k] for k in ("d", "light", "surf_light", "h", "personal", "current")} | {"picks": {lv: {k: v for k, v in d["picks"][lv].items() if k in ("spots", "why")} for lv in LEVELS},
                                                                                        "best": {lv: {s: d["best"][lv][s][:3] for s in d["picks"][lv]["spots"]} for lv in LEVELS}}
     return {"built": D["built"], "hours": D["hours"], "levels": D["levels"], "people": D["people"], "spots": [{k: s[k] for k in ("id", "name", "drive")} for s in D["spots"]], "days": [day(d) for d in D["days"] if d["d"] in DAYS]}
 
@@ -69,10 +70,14 @@ def questions():
     singles = [*TEN.values(), {}, None, {"level": "advanced"}, who("advanced", None, "hybrid", "building"), who("advanced", "goofy", "fish", "normal"), who("expert", "regular"), who("expert", None, "fish", "building"), who("beginner", "goofy", None, "strong"), {"level": "alien", "board": "door"}]
     groups = [[who("advanced"), who("advanced", "goofy", "fish")], [who("beginner"), who("advanced"), who("expert")], [who("beginner", "regular", "foam"), who("advanced", "goofy", "longboard", "normal"), who("advanced", "regular", "shortboard", "strong"), who("expert", "goofy", "shortboard")],
               [who("expert"), who("beginner")], [who("advanced", None, "longboard"), who("expert", None, "shortboard")], [who("advanced")], [who("beginner", None, "shortboard"), who("advanced", "regular")]]
+    middle = [p for p in ALL.values() if p["level"] == "intermediate"]
     for d in DAYS:
         yield from (("best", d, [p]) for p in singles)
         yield from (("together", d, [g]) for g in groups)
         yield from (("score", d, [p, s, h]) for p in [singles[k] for k in (0, 3, 5, 7, 9)] for s, h in (("arrifana", 10), ("cabanas-velhas", 14), ("tonel", 9), ("ingrina", 13), ("mareta", 11), ("arrifana", 5)))
+        yield from (("best", d, [p]) for p in middle)
+        yield from (("together", d, [g]) for g in ([who("beginner"), middle[0]], [middle[1], who("advanced", "goofy")], [middle[0], middle[2], who("expert")], [who(lv) for lv in LEVELS]))
+        yield from (("score", d, [p, s, h]) for p in middle for s, h in (("arrifana", 10), ("beliche", 14), ("tonel", 9), ("mareta", 11)))
 
 
 def ask(D):
@@ -113,42 +118,42 @@ def rules(D):
     all_ = [who(*x) for x in itertools.product(LEVELS, STANCES, BOARDS, ARMS)]
     wrong = [(d["d"], s, n, p) for d, s, n in every[::3] for p in all_ for x in [val(p, d, s, n)] if x is not None and (not 0 <= x <= 10 or x > 0 and (not d["personal"]["clean"][R.at[s]][n] or (d["h"][s][n][6] == 0 if p["level"] == "beginner" else not P[s]["quality"][p["level"]])))]
     check("scores stay between 0 and 10, and 0 where the level has no business", not wrong, wrong[:3])
-    jump = [0, None]
+    jump, most = {lv: [0, None] for lv in LEVELS[1:]}, {"intermediate": 1.1}      # their curve climbs from nothing to good within 38 cm, a longboard squeezes the steepest part into 12: steep, but no step
     for s, lv, b, st in itertools.product(spots, LEVELS[1:], BOARDS[1:], STANCES[1:]):
         q = R.person(who(lv, st, b))
         v = [R._parts(q, s, f / 100, 13, .3, 950, 30)["raw"] for f in range(20, 500, 2)]
-        jump = max(jump, [max(abs(x - y) for x, y in zip(v, v[1:])), (s, lv, b)], key=lambda x: x[0])
-    check("no cliffs: 2 cm more never move anybody's score by more than one point (the level itself: up to 0.4)", jump[0] < 1, jump)
-    print("     steepest:", round(jump[0], 2), jump[1])
+        jump[lv] = max(jump[lv], [max(abs(x - y) for x, y in zip(v, v[1:])), (s, b)], key=lambda x: x[0])
+    check("no cliffs: 2 cm more never move anybody's score by more than one point, 1.1 for intermediates (the level itself: up to 0.4, intermediates 0.7)", all(x[0] < most.get(lv, 1) for lv, x in jump.items()), jump)
+    print("     steepest:", {lv: (round(x, 2), *at) for lv, (x, at) in jump.items()})
     d = next(d for d in D["days"] if d["d"] == MADE_UP)
     shut = lambda p, s, h: not R._open(R.person(p), d, s, H.index(h))
-    check("closed hours are marked: thunder and red for everybody, orange for beginners", d["personal"]["closed"]["tonel"][1:9] == "22110020" and d["personal"]["closed"]["amado"][1:9] == "00110020", d["personal"]["closed"])
+    check("closed hours are marked: thunder and red for everybody, orange for beginners and intermediates", d["personal"]["closed"]["tonel"][1:9] == "22110020" and d["personal"]["closed"]["amado"][1:9] == "00110020", d["personal"]["closed"])
     check("and only on those days", {x["d"] for x in D["days"] if x["personal"]["closed"]} == {MADE_UP, ORANGE})
     into = [(p, x) for p in all_ for x in [R.best(p, d)] if x and any(shut(p, x["spot"], h) for h in range(x["from"], x["to"]))]
-    into += [(g, x) for g in map(list, itertools.combinations_with_replacement(TEN.values(), 2)) for t in [R.together(g, d)] if t for p, x in zip(g, t["people"]) if x["spot"] and any(shut(p, x["spot"], h) for h in range(t["from"], t["to"]))]
+    into += [(g, x) for g in map(list, itertools.combinations_with_replacement(ALL.values(), 2)) for t in [R.together(g, d)] if t for p, x in zip(g, t["people"]) if x["spot"] and any(shut(p, x["spot"], h) for h in range(t["from"], t["to"]))]
     check("no window, alone or together, contains a closed hour or a gap", not into, into[:2])
     tempting = copy.deepcopy(d)
     for s in spots:                                             # perfect everywhere, also in the closed hours: an average would swallow them
         for r in tempting["h"][s]:
-            r[6:9] = [10.0 if r[1] is not None else 0.0] * 3
+            r[6], r[7], r[8], r[10] = [10.0 if r[1] is not None else 0.0] * 4
     lure = [(q["level"], x) for lv in LEVELS for q in [R.person(who(lv))] for x in R._all(q, tempting) if any(shut(q, x[1], H[n]) for n in range(x[2], x[3]))]
     both = R.together([who("beginner"), who("expert")], tempting)
     check("not even when every hour is rated 10", not lure and both and not any(shut(p, x["spot"], h) for p, x in zip((who("beginner"), who("expert")), both["people"]) for h in range(both["from"], both["to"])), (lure[:2], both))
     storm = next(x for x in D["days"] if x["d"] == ORANGE)
-    told = [R.best(p, storm) for p in TEN.values() if p["level"] != "beginner"]
+    told = [R.best(p, storm) for p in ALL.values() if p["level"] not in recommend.LEARNING]
     check("on an orange day everybody who may still go is told to look first", all(x["reason"].startswith("Official orange warning, look first") for x in told if x) and any(told), told)
     check("a closed hour says so", R.score(who("advanced", "goofy"), d, "tonel", 14) == {"score": 0, "forecast": 0, "personal": 0, "reason": recommend.SHUT} and R.score(who("beginner"), d, "mareta", 11)["reason"] == recommend.SHUT and R.score(who("advanced"), d, "arrifana", 11) is None)
     for day_, digit, name in ((1, "1", "orange"), (4, "2", "red")):
         d = copy.deepcopy(D["days"][day_ + 1])
         d["personal"]["closed"] = {s: digit * len(H) for s in spots}
-        for lv in LEVELS[:1] if digit == "1" else LEVELS:
+        for lv in recommend.LEARNING if digit == "1" else LEVELS:
             d["picks"][lv] = {"spots": [], "why": "Official warning for dangerous waves: nobody goes in."}
         t = R.together([who("beginner"), who("advanced"), who("beginner", None, "longboard")], d)
         if digit == "1":
-            check("orange all day: beginners stay out whatever their board, the others still get a plan", R.best(who("beginner", None, "shortboard"), d) is None and t and [bool(x["spot"]) for x in t["people"]] == [False, True, False] and t["people"][0]["reason"] == d["picks"]["beginner"]["why"], t)
+            check("orange all day: beginners and intermediates stay out whatever their board, the others still get a plan", R.best(who("beginner", None, "shortboard"), d) is None and R.best(who("intermediate"), d) is None and R.best(who("intermediate", "goofy", "longboard"), d) is None and t and [bool(x["spot"]) for x in t["people"]] == [False, True, False] and t["people"][0]["reason"] == d["picks"]["beginner"]["why"], t)
         else:
             check("red all day: nobody goes in, alone or together", t is None and not any(R.best(p, d) for p in all_))
-    crews, unfair = [list(c) for c in itertools.combinations(TEN.values(), 3)][::4], []
+    crews, unfair = [list(c) for c in itertools.combinations(ALL.values(), 3)][::4], []
     for d in D["days"]:
         for g in crews:
             t = R.together(g, d)
@@ -169,19 +174,20 @@ def replay(n=30):
     P = recommend.constants(spots, {}, {s["id"]: 0 for s in spots}, build.DRIVE_COST, build.MIN_SCORE)
     days = [d for d in sorted(backtest.stored()) if d[5:7] in ("11", "12", "01", "02", "03") and d >= "2021-10"]
     days = days[::max(1, len(days) // n)][:n]
-    tally, rows = {k: collections.Counter() for k in TEN}, []
+    tally, rows = {k: collections.Counter() for k in ALL}, []
     for key in days:
         out = model.run(backtest.stored()[key])
         t = session.light(key)
         light = [h for h in H if h + .75 >= t["rise"].hour + t["rise"].minute / 60 and h + .5 <= t["set"].hour + t["set"].minute / 60 + 1 / 6]
         D = {"people": P, "spots": spots, "hours": H, "levels": list(LEVELS), "built": "2000-01-01T00:00"}
         day = {"d": key, "light": light, "surf_light": [f"{t[k]:%H:%M}" for k in ("first", "out_by", "dusk")], "h": {s["id"]: [build.cell(out["hours"][s["id"]][h]) for h in H] for s in spots},
-               "personal": recommend.hourly(spots, out["hours"], H, light, lambda s, i: None), "picks": {}, "best": {}}
+               "personal": recommend.hourly(spots, out["hours"], H, light, lambda s, i: None), "picks": {}, "best": {},
+               "current": {s["id"]: [None if r["gone"] else [0, 0, currents.WORDS.index(r["current"]["word"]), None] for r in (out["hours"][s["id"]][h] for h in H)] for s in spots}}
         R = recommend.Recommend(D)
         for lv in LEVELS:
             x = R._all(R.person({"level": lv}), day)
             day["picks"][lv], day["best"][lv] = {"spots": [y[1] for y in x[:3]], "why": "Nothing suits."}, {y[1]: [H[y[2]], H[y[3] - 1] + 1, y[4]] for y in x}
-        got = {k: R.best(p, day) for k, p in TEN.items()}
+        got = {k: R.best(p, day) for k, p in ALL.items()}
         for k, x in got.items():
             tally[k][x["spot"] if x else "-"] += 1
         rows.append((key, out["offshore"]["W3"][12], got))
