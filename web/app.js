@@ -170,7 +170,7 @@ const rowFor = (who, i, id) => {
 // A day on which the current is dangerous for this person at half of the light hours or more, on a beach of their level. The bigger the day, the louder: it is red also where the waves alone are too big already.
 const wild = (i, id, who) => once(`wild${i}|${id}|${crew.indexOf(who)}`, () => { const L = D.days[i].light; return spots[id].levels.includes(who.level) && 2 * L.filter(h => F.at(D.days[i], D.hours.indexOf(h), id, who).current?.tone === 'danger').length >= L.length; });
 // The tile of a beach on a day: its score, nothing where it could get too big for a beginner, a red-brown dash where the wind blows out to sea or the current is dangerous.
-const tileOf = (i, r, who) => { const ok = r?.ok && !over(D.days[i], r.until), red = r && !r.ok && (r.blown || r.pull || r.from != null && wild(i, r.spot, who)), v = !r || red || r.swell && !r.ok ? null : r.score; return score(v, 'tiny' + ((ok ? lookFirst(i, r, who) : red) ? ' look' : D.days[i].conf === 'low' ? ' early' : '')); };
+const tileOf = (i, r, who) => { const ok = r?.ok && !over(D.days[i], r.until), red = r && !r.ok && (r.blown || r.pull || r.from != null && wild(i, r.spot, who)), v = !r || red || r.swell && !r.ok ? null : r.score; return red ? `<span class="score tiny look">${icon('warning', 16, 'Dangerous')}</span>` : score(v, 'tiny' + ((ok ? lookFirst(i, r, who) : red) ? ' look' : D.days[i].conf === 'low' ? ' early' : '')); };
 const past = (d, until) => until != null && d.d + 'T' + until <= localNow(), over = (d, until) => past(d, until) && !finished(D.days.indexOf(d));
 const good = (i = S.day) => ranking(i).filter(r => r.ok && !over(D.days[i], r.until));
 const dayScore = i => good(i)[0]?.score ?? null;
@@ -395,7 +395,7 @@ function alsoGood(id, r) {
 }
 const score = (x, cls = '') => x == null ? `<span class="score ${cls.replace('early', '')}">–</span>` : `<span class="score t${tier(x)} ${cls}">${x.toFixed(1)}<span class="sr"> out of 10</span></span>`;
 // look: a dangerous current or an official warning, however good the waves are.
-const bigScore = (x, early = false, look = false) => x == null ? ''
+const bigScore = (x, early = false, look = false, over = '') => x == null ? '' : finished(S.day) ? `<span class="score big done">${x.toFixed(1)}<span class="sr"> out of 10</span>${over && ` <small>${over}</small>`}</span>`
   : `<span class="score big ${look ? 'look' : 't' + tier(x) + (early ? ' early' : '')}">${x.toFixed(1)}<span class="sr"> out of 10</span>${look || early ? ` <small>${look ? 'Look first' : 'Unsure'}</small>` : ''}</span>`;
 
 // ---------- address: #/ , #/who , #/log , #/arrifana?d=2026-12-30&h=10 , with friends also &p=1: through the eyes of the second of them ----------
@@ -889,7 +889,7 @@ function drawBeach() {
     checks: beside ? '' : checks('section', 'panel'), more: '<section class="panel" id="more" aria-label="More about this beach"></section>'};
   const why = v ? v.caution : r.from == null || /^(Flat|(Too|A bit) (big|small|flat))/.test(whyNot(r)) ? '' : F.verdict(d, s.id, p, r, r.score).why.replace(/^.*?[:.]( |$)/, '').replace(/^./, c => c.toUpperCase());
   $('answer').innerHTML = `<h1 style="--len:${s.name.length}">${esc(s.name)}</h1>
-    <div class="call">${r.ok ? bigScore(r.score, d.conf === 'low', v?.word === 'Look first') : ''}${r.ok && !gone ? whenLine(r.from, r.until, true) : `<p class="when"><span>${esc(whyNot(r).replace(/, [\d.]+ m$| at \d\d:\d\d$/, ''))}</span></p>`}</div>${group() ? eyes() : ''}
+    <div class="call">${r.ok ? bigScore(r.score, d.conf === 'low', v?.word === 'Look first', 'Over') : ''}${r.ok && !gone ? whenLine(r.from, r.until, true) : `<p class="when"><span>${esc(whyNot(r).replace(/, [\d.]+ m$| at \d\d:\d\d$/, ''))}</span></p>`}</div>${group() ? eyes() : ''}
     ${better ? `<p class="line"><a href="${address(better.spot)}">Better: ${esc(spots[better.spot].name)}${icon('chevron-right', 18)}</a></p>` : why ? `<p class="line">${say(why)}</p>` : ''}`;
   showMine();
   $('tools').innerHTML = `<button data-set>Next set</button><button data-full aria-label="3D view in fullscreen" title="Fullscreen">${icon('expand', 20)}</button>`;
@@ -1460,7 +1460,7 @@ function drawScene() {
   const full = S.mode === 'full', coast = full && S.overview, none = coast && (group() ? plan().kind === 'none' : !good().length);
   if (full) drawDays();
   // The name alone: the score of the day stands in the row of days, the hours are the colours of the line. Two scores of one beach on one screen look like a mistake (Florian, 29 Dec 2026). The map needs a title only when there is nothing to show.
-  $('placeLabel').innerHTML = coast ? none && S.mapHour == null ? noBeach(d) : S.mapHour != null && !Object.values(coastMarks()).some(m => m.rank != null) ? `No good beach at ${p2(D.hours[S.mapHour])}:00` : '' : esc(s.name);
+  $('placeLabel').innerHTML = coast ? none && S.mapHour == null ? noBeach(d) : S.mapHour != null && !Object.values(coastMarks()).some(m => m.rank != null) ? `No good beach at ${p2(D.hours[S.mapHour])}:00` : finished(S.day) ? `How ${relDay(d.d).replace(/^(To|Yes)/, x => x.toLowerCase())} was` : '' : esc(s.name);
   $('scene').toggleAttribute('data-map', S.overview);
   $('allDay').hidden = !coast; $('allDay').setAttribute('aria-pressed', S.mapHour == null); $('line').hidden = false;
   $('toCoast').innerHTML = icon('map', 20) + `<span>${coast ? 'Whole coast' : 'Map'}</span>`; if (!coast) $('toCoast').hidden = false;      // on the map it comes when you have moved (ocean.js)

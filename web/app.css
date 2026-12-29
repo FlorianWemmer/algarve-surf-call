@@ -96,9 +96,9 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
    Only where the graphics card can't develop the picture, the browser adds the contrast. */
 #scene:not([data-map]) #ocean[data-plain]{filter:contrast(1.14) saturate(1.25)}
 /* A soft shade behind the words, as high as they are, in the blue of deep water; towards sunrise and sunset in the tone of the hour. Below the words the picture is free. Never a dark corner. */
-#hero::before{content:"";pointer-events:none;--n:from color-mix(in oklab,#0c3b5c,var(--night) calc(var(--warm)*70%)) r g b;--w:calc(var(--wh,40%)*1.45);background:linear-gradient(rgb(var(--n)/.70),rgb(var(--n)/.70) calc(var(--w)*.69),rgb(var(--n)/.42) calc(var(--w)*.8),rgb(var(--n)/.15) calc(var(--w)*.91),transparent var(--w))}
+#hero::before{content:"";pointer-events:none;--n:from color-mix(in oklab,#002c4e,var(--night) calc(var(--warm)*70%)) r g b;--w:calc(var(--wh,40%)*1.45);background:linear-gradient(rgb(var(--n)/.60),rgb(var(--n)/.60) calc(var(--w)*.69),rgb(var(--n)/.36) calc(var(--w)*.8),rgb(var(--n)/.13) calc(var(--w)*.91),transparent var(--w))}
 /* On a wide screen the words take only the left side: there the shade lies, and the sky, the cliffs and the light on the right stay clear. */
-@media(min-width:1024px){#hero::before{--w:calc(var(--wh,40%)*1.85);background:radial-gradient(ellipse calc(var(--ww,40%)*3.2) var(--w) at 0 0,rgb(var(--n)/.68),rgb(var(--n)/.68) 45%,rgb(var(--n)/.63) 56%,rgb(var(--n)/.50) 68%,rgb(var(--n)/.28) 81%,rgb(var(--n)/.09) 93%,transparent),linear-gradient(rgb(var(--n)/.14),rgb(var(--n)/.13) calc(var(--w)*.35),rgb(var(--n)/.10) calc(var(--w)*.55),rgb(var(--n)/.04) calc(var(--w)*.8),transparent var(--w))}}
+@media(min-width:1024px){#hero::before{--w:calc(var(--wh,40%)*1.85);background:radial-gradient(ellipse calc(var(--ww,40%)*3.2) var(--w) at 0 0,rgb(var(--n)/.60),rgb(var(--n)/.60) 45%,rgb(var(--n)/.56) 56%,rgb(var(--n)/.44) 68%,rgb(var(--n)/.25) 81%,rgb(var(--n)/.08) 93%,transparent),linear-gradient(rgb(var(--n)/.14),rgb(var(--n)/.13) calc(var(--w)*.35),rgb(var(--n)/.10) calc(var(--w)*.55),rgb(var(--n)/.04) calc(var(--w)*.8),transparent var(--w))}}
 #hero::after{content:"";pointer-events:none;background:linear-gradient(transparent 62%,rgb(from var(--shade) r g b/.42))}
 .over{width:100%;min-width:0;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) calc(var(--s3) + var(--lap)) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}
@@ -126,8 +126,8 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px 0;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
 #days .long{display:none}@media(min-width:768px){#days .long{display:inline}#days .short{display:none}}
 #days button:not([aria-current]):hover{background:#ffffff1f}#days small{display:none}
-/* Finished days, to compare: they step back a little, the scores stay readable. */
-#days .gone button:not([aria-current],:hover,:focus-visible){opacity:.8}
+/* Finished days, to compare: plain numbers without a box, a quiet name. Filled is a day to surf, an outline is unsure. */
+#days .gone .score{background:none;box-shadow:none;color:inherit}#days .gone button:not([aria-current]) :is(.long,.short,.score){color:#c3d3d8}.score.big.done{background:#ffffff2e;color:#fff}
 #days [aria-current]{--low:#dde6e8;--low-ink:#40565f;background:#fff;color:#0b242d;font-weight:600;color-scheme:light}
 :is(#card,#board){border-radius:24px;padding:var(--s2);--low:#ffffff29;--low-ink:#fff}
 #board{padding-top:var(--s3)}
