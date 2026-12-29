@@ -4474,7 +4474,7 @@ const looks={
   'porto-de-mos':{turn:[-88,-80]},
   'meia-praia':{turn:[-58,-65]},
   vau:{turn:[-66,-75]},
-  'praia-da-rocha':{turn:[70,-112]},        // phone: the harbour wall behind, the rights come towards the camera; computer: from the water, the cliffs behind the beach
+  'praia-da-rocha':{turn:[60,75]},          // the harbour wall in the east, the rights come towards the camera
 };
 const lookAt=(id,wide)=>{
   const {turn=-35,...rest}=looks[id] ?? {};
@@ -5696,7 +5696,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
     let caught = lane ? owners?.left===lane || owners?.right===lane : slot.main && rideFace>=.45;
     // From as far as the page shows a beach, so small a wave has no visible face, and whoever rides it seems
     // to stand on flat water. There they let it pass and wait.
-    if (S.mode==='still' && rideFace<.7) caught=false;
+    if (S.mode==='still' && rideFace<.75) caught=false;
     const drive = ramp(-.8,.2)-.3;
     rightHand=lane>0 || owners?.right===lane;
     // Keep the shorter line where the next paddler is already committed.
@@ -8395,13 +8395,14 @@ function oceanScene(T, canvas, opened=()=>{}) {
     for (let set=0;set<(plan[20] ? 10 : 1);set++) for (let i=0;i<(plan[20] ? plan[2*set+1]-plan[2*set]+1 : 3) && i<4;i++) {
       const wave=(plan[20] ? plan[2*set] : 0)+i, time=wave*period+2;
       const height=groupHeight(wave*period,omega.value,interval.value,plan,setHeights.value,1,1,smoothstep);
-      offer(3*height-.6*i-20,time+(moving ? rises : peelTime));
       clock.value=time+1;
       paddle(lineup);
       const riders=lineup.riders.filter(r=>r.t>-1 && r.t<r.ride).map(r=>({...r,zero:clock.value-r.t}));
+      // Without a ride worth showing, a wave that everybody lets pass.
+      offer(3*height-.6*i-20-(riders.length ? 5 : 0),time+(moving ? rises : peelTime));
       for (const r of riders) {
         if (r.wipe) continue;
-        let score=3*height-.8*i-(riders.some(o=>o.wipe) ? 1.5 : 0), from=0, last=0;
+        let score=3*height-.8*i-(riders.some(o=>o.wipe) ? 1.5 : 0), from=0, last=0, green=0;
         for (const at of rideTimes) if (at<r.ride-.2) {
           clock.value=r.zero+at;
           paddle(lineup);
@@ -8409,8 +8410,9 @@ function oceanScene(T, canvas, opened=()=>{}) {
           if (!now) break;
           const {ahead,behind,gone}=shoulderOf(now);
           score+=3.2*ahead+.5*behind-1.2*gone;
-          // Nor should a second one stand in the white water beside this ride.
-          for (const other of lineup.riders) if (other!==now && other.t>0 && other.t<other.ride && shoulderOf(other).ahead<.3) score-=.4;
+          if (at<3) green+=ahead/3;
+          // One rider alone on the wave reads best, and a second one is worst in the white water beside this ride.
+          for (const other of lineup.riders) if (other!==now && other.t>0 && other.t<other.ride) score-=shoulderOf(other).ahead<.3 ? .4 : .2;
           if (!shot?.near || !box) continue;
           const [x,y,nearer]=inShot(shot,box,now.x,.9,riderZ(uniforms,now.x,now.z));
           score+=.8*Math.min(1,nearer-1);
@@ -8419,13 +8421,15 @@ function oceanScene(T, canvas, opened=()=>{}) {
             const [u,v]=inShot(shot,box,p.x,.9,riderZ(uniforms,p.x,p.z));
             return Math.hypot(u-x,v-y)/metre;
           }));
-          score-=1.5*(1-gap/4);
+          score-=2*(1-gap/4);
           if (x<box.left || x>box.right || y>box.bottom || box.corner && x>box.corner.left && y>box.corner.top) score-=2;
           from||=nearer;
           last=nearer;
         }
         // Who comes towards the camera shows the face ahead and hides the white water.
         if (last>from) score+=2.5;
+        // A small wave that closes at once shows nothing but foam on flat water.
+        if (r.height<.9 && green<.7) continue;
         offer(score,r.zero+(moving ? .3 : Math.min(1.4,.45*r.ride)));
       }
     }
