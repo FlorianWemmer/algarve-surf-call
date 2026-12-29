@@ -18,5 +18,5 @@
   "normal": {"current": 0.5, "pull": 0.25, "skill": 0.9},
   "strong": {"current": 0.25, "pull": 0, "skill": 1}
  },
- "group": {"mean": 0.4, "least": 3, "want": 4, "short": 2, "same_beach": 0.3, "hours": [3, 2]}
+ "group": {"mean": 0.4, "least": 4, "want": 4, "short": 2, "same_beach": 0.3, "hours": [3, 2]}
 }
