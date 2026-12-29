@@ -96,9 +96,28 @@ function groupHeight(time,omega,interval,plan,heights,lull,beat,smooth) {
   }
   return beat*lull;
 }
+// A crest is not equally high all along. It stands up where it is about to
+// break, with the same bands that place the sections in peelDrive(), and drops
+// off toward the shoulders. In the middle of the line-up, where the forecast
+// holds, every wave keeps exactly the forecast height, and so does the mean of
+// the whole crest. `uneven` comes from the spread of the swell and the close-outs.
+const crestBands=[[.52,.071,-.19,0],[.20,.19,0,.071*29-Math.PI/2],[.34,.038,0,.13*29-Math.PI/2]], crestCentre=45;
+function crestRise(x,phase,uneven) {
+  const bands=x=>crestBands.reduce((sum,[a,along,wave,start])=>sum+a*Math.cos(along*x+wave*phase+start),0);
+  return 1+uneven*(bands(x)-bands(0)*Math.exp(-((x/crestCentre)**2)));
+}
 const setShader=`
 uniform vec2 setPlan[11];
 uniform vec4 setHeights[10];
+uniform float uneven;
+float crestBands(float x,float phase){
+  return ${crestBands.map(([a,along,wave,start])=>`${a.toFixed(2)}*cos(${along.toFixed(3)}*x+(${wave.toFixed(2)})*phase+(${start.toFixed(5)}))`).join('+')};
+}
+// Below 0 on a low shoulder, above at a peak, 0 in the middle. As crestRise() above.
+float crestPeak(float x,float phase){
+  return crestBands(x,phase)-crestBands(0.,phase)*exp(-x*x/${(crestCentre**2).toFixed(1)});
+}
+float crestRise(float x,float phase){ return 1.+uneven*crestPeak(x,phase); }
 float groupHeight(float time,float rate,float gap,float lull,float beat) {
   float cycle=setPlan[10].x;
   if(cycle<=0.) return beat*mix(1.,lull,smoothstep(4.7,11.,abs(mod(time+.5*gap,gap)-.5*gap)*rate));
@@ -246,7 +265,7 @@ function traceShelf(spot,offset,width,arc,tide,period,h0,count,visit) {
 }
 function waveUniforms(T) {
   return {face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
-          closing:{value:0},pitching:{value:0},halfWidth:{value:0},
+          closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},
           setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
           groupSpeed:{value:0},interval:{value:0},between:{value:0},
           crossing:{value:new T.Vector4()},shelf:{value:Array.from({length:17},()=>new T.Vector4())}};
@@ -256,6 +275,10 @@ function setTrains(sea,spot,offset,width,arc,h,period,tide,smooth) {
   const chance=day().feel?.[spot.id]?.[S.hour]?.[0] ?? day().breaker?.[spot.id]?.[S.hour]?.[0];
   sea.halfWidth.value=width;
   sea.closing.value=h[9];
+  // Waves from several directions make short, peaky crests. A wall that closes
+  // out stands up nearly even.
+  const spread=day().incidence?.[spot.id]?.[S.hour]?.[1] ?? 0;
+  sea.uneven.value=(.19+.15*Math.min(1,spread/15))*(1-.45*h[9]);
   sea.pitching.value=chance==null ? 0 : smooth(chance,.25,.59);
   const rhythm=day().rhythm?.[spot.id]?.[S.hour] ?? day().setTiming?.[spot.id]?.[S.hour];
   const minutes=rhythm?.[0], small=rhythm?.[4];
@@ -470,7 +493,7 @@ const rollerDuration = 'clamp(2.*face*k/omega,.18,.19*cycle)';
 // Moderate plunger timing used by both the lip mesh and paddlers.
 const jetTimeScale=1.616889, jetDepthScale=.622605;
 // Follow the lip this far along the beach, across it and past the bank, metres.
-const lipHalf=62, lipReach=44, lipRun=30;
+const lipHalf=62, lipReach=44, lipRun=15;
 const chopAmplitude = '(.012+.085*wind)*min(1.,face*2.)';
 const sectionShader=`
 uniform float face, closing, pitching, halfWidth;
@@ -530,7 +553,7 @@ float outerShift(float x,float group){
 }
 float crestGroup(float x,float m){
   float lull=between*(.86+.14*cos(.39*m+x*.021));
-  return groupHeight(m/omega,omega,interval,lull,.94+.06*cos(.72*m+x*.037));
+  return groupHeight(m/omega,omega,interval,lull,.94+.06*cos(.72*m+x*.037))*crestRise(x,m);
 }
 float crestBank(float x,float m){
   return bankAt(x)+outerShift(x,crestGroup(x,m));
@@ -630,7 +653,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   // Group velocity carries the illustrative envelope from the shelf.
   float localTime = time-2.+alongWave(x,d)/groupSpeed+delay;
   float lull = between*(.86+.14*cos(.39*phase+x*.021));
-  float group = groupHeight(localTime,omega,interval,lull,.94+.06*cos(.72*phase+x*.037));
+  float group = groupHeight(localTime,omega,interval,lull,.94+.06*cos(.72*phase+x*.037))*crestRise(x,phase);
   float offshore=outerShift(x,group);
   bank+=offshore;
   // Spread the overturning crest across a wider zone for long orbital excursions.
@@ -723,8 +746,11 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       // The front gathers from about six face heights offshore to two when
       // it throws, three when it spills. Its foot drops to the trough right
       // there, so the whole forecast face stands in front of the surfer.
-      float gather=smoothstep(-3.4,-.35,age);
-      float width=mix(mix(5.6,mix(3.3,2.05,pitching),gather),2.7+.4*crossSea*boil,developed);
+      // Along the crest the peaks lead and the shoulders lag behind.
+      float ahead=uneven*(3.2*crestPeak(x,phase-slope)+1.6*sin(.113*x+.31*(phase-slope)+1.7));
+      ahead/=1.+.6*abs(ahead);
+      float gather=smoothstep(-3.4,-.35,age+ahead);
+      float width=mix(mix(5.6,mix(3.3,2.05,pitching),gather)*(1.-.42*ahead),2.7+.4*crossSea*boil,developed);
       // Use the sinusoidal displacement already applied to z. The
       // tangent at the crest overestimates compression down the face.
       angle+=travel*rate*incidence.y*slope;
@@ -780,8 +806,9 @@ vec4 jetAnchor(float x,float m,float time,out vec3 C){
   // would reopen and collapse the same cavity several times.
   vec4 formed=sampleProfile(x,max(0.,past),group,shift);
   float H=face*group*formed.x;
-  // Late shoulders spill. The roller vanishes where the wave reforms.
-  float strength=formed.y*(1.-smoothstep(20.,${lipRun.toFixed(1)},run));
+  // Late shoulders spill: further in, the bore has reached them before they
+  // could throw. The roller vanishes where the wave reforms.
+  float strength=formed.y*(1.-smoothstep(6.,${lipRun.toFixed(1)},run));
   float w=pitching*smoothstep(1.,1.7,H)*strength*(1.-smoothstep(${(lipHalf-5).toFixed(1)},${lipHalf.toFixed(1)},abs(x)));
   // A short crest can reach its shifted bank just after selection.
   // Fade at the carrier handoff and as the crest comes into range.
@@ -835,7 +862,7 @@ vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
     float above=1.05-2.3*born+tongue*(.5+born), ahead=1.15+3.1*max(0.,born)+1.4*tongue;
     float reached=smoothstep(-.03,.12,born)*smoothstep(above-.32,above+.22,s)*(1.-smoothstep(ahead-.35,ahead+.45,s));
     // Only its own wave waits. The bore of the one before runs on.
-    float held=smoothstep(0.,.25,weight)*(1.-smoothstep(1.15,1.75,born))*smoothstep(-5.,-3.,off)*(1.-smoothstep(5.,7.,off));
+    float held=smoothstep(.12,.55,weight)*(1.-smoothstep(1.15,1.75,born))*smoothstep(-5.,-3.,off)*(1.-smoothstep(5.,7.,off));
     // A sheet that lands outside the bank makes its own white water. The bore
     // takes over once the crest has crossed.
     float made=.95*smoothstep(.05,.4,weight)*smoothstep(-.03,.12,born)*smoothstep(-2.,-.9,off)*(1.-smoothstep(4.2,5.6,off));
@@ -2122,8 +2149,9 @@ Wash washAt(vec2 p,float strength,float height,float grade) {
 // fields has a trapezoidal density. Undo it so the drawn fraction stays c.
 const foamShader=`
 uniform sampler2D foamTile;
-// Height in metres of the froth that foamAt draws.
-float frothRelief(vec4 lace){ return (.085*lace.w+.022*lace.z)*smoothstep(.02,.55,lace.y); }
+// Height in metres of the froth that foamAt draws. Leave out the single bubbles
+// in lace.z: there is one in every cell of a grid, and lit they show as rows.
+float frothRelief(vec4 lace){ return .085*lace.w*smoothstep(.02,.55,lace.y); }
 // One tile, laid down at a different place every ten metres or so and blended
 // in between. Repeated as it is, its thick spots form a grid of clumps.
 vec4 scattered(vec2 at,vec2 p){
@@ -5309,7 +5337,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
   function waveHeight(x,elapsed,phase) {
     const lull = sea.between.value*(.86+.14*Math.cos(.39*phase+x*.021));
     const beat = .94+.06*Math.cos(.72*phase+x*.037);
-    return sea.face.value*groupHeight(elapsed,sea.omega.value,sea.interval.value,
+    return sea.face.value*crestRise(x,phase,sea.uneven.value)*groupHeight(elapsed,sea.omega.value,sea.interval.value,
                                       sea.setPlan.value,sea.setHeights.value,lull,beat,smooth);
   }
   const boards=[new T.Color(.78,.9,.9), new T.Color(.45,.64,.71),
@@ -6628,7 +6656,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load)
           float phase=dot(train.xy,vec2(x,path.x))+train.z*trainStart.w;
           float time=trainStart.w+dot(train.xy,vec2(x,path.y))/(k*groupSpeed);
           float lull=between*(.86+.14*cos(.39*phase+x*.021));
-          float group=groupHeight(time,train.z,interval,lull,.94+.06*cos(.72*phase+x*.037));
+          float group=groupHeight(time,train.z,interval,lull,.94+.06*cos(.72*phase+x*.037))*crestRise(x,phase);
           waveCoord=vec4(phase,side,amplitude,group);
         }
         vec3 bath=sampleBed(p.xz,detail);
