@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-29",
+ "from": "09:17",
+ "to": "09:19",
+ "spot": "luz-beach",
+ "face_m": 0.8,
+ "approx": true,
+ "shape": "mixed",
+ "source": "cam",
+ "live": true,
+ "waves_seen": 7,
+ "waves_closed": 4,
+ "crowd": 3,
+ "short": "seen live 09:17 to 09:19: small shore break, mostly closing, one ride by the reef.",
+ "notes": "Read by a helper that did not know the forecast, 0.55 to 1.1 m, against walkers. Of 7 waves 4 closed, 1 open, 2 unclear.",
+ "by": "Florian",
+ "predicted_m": 0.72,
+ "model_m": 0.69
+}
