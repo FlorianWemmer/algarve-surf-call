@@ -1,6 +1,6 @@
 {
- "made": "2026-12-29T16:40",
- "data": "2026-12-29T16:40",
+ "made": "2026-12-29T16:49",
+ "data": "2026-12-29T16:48",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -34,7 +34,7 @@
   [
    9,
    17,
-   88
+   89
   ]
  ],
  "tides": [
@@ -74,7 +74,7 @@
     "luz-beach",
     16,
     18,
-    4.3,
+    4.4,
     0.86,
     "Waist to chest, clean, light E cross-wind. Mid tide, rising."
    ],
@@ -92,7 +92,7 @@
     "luz-beach",
     16,
     18,
-    4.4,
+    4.5,
     0.86,
     "Waist to chest, clean, light E cross-wind. Gentle, lip mostly soft, long walls. Mid tide, rising."
    ],
