@@ -120,6 +120,10 @@ def clean(o, known):
         raise SystemExit(f"Not saved. {who}: \"reader\" is \"blind\" when whoever read the size did not know the forecast.")
     if o.get("dumps") not in (None, True, False):
         raise SystemExit(f"Not saved. {who}: \"dumps\" is true when the waves only break straight onto the sand.")
+    if o.get("look") not in (None, "arrival"):                    # the check from the sand of engine/gate.py: was it done, and did they move?
+        raise SystemExit(f"Not saved. {who}: \"look\" is \"arrival\" for the check from the sand before paddling out.")
+    if o.get("moved_to") is not None and (o["moved_to"] not in known or o["moved_to"] == o["spot"]):
+        raise SystemExit(f"Not saved. {who}: \"moved_to\" is the beach they drove on to after the check, another one of: {', '.join(sorted(known))}")
     def valid_stars(n):
         return not isinstance(n, bool) and isinstance(n, (int, float)) and 1 <= n <= 5
 

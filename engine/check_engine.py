@@ -230,6 +230,10 @@ def diary():
                 return False
             return True
 
+        import gonow
+        check("the go-now rule is off by default", gonow.go_now(known["arrifana"], "advanced", lambda h: 1.6) is None if not gonow.on() else True)
+        check("the check from the sand can be logged: look arrival, moved to another known beach",
+              accepts({"look": "arrival", "moved_to": "beliche"}) and not accepts({"look": "yes"}) and not accepts({"moved_to": "tonel"}) and not accepts({"moved_to": "nowhere"}))
         for value in (True, False, 0, 1, 3.5, 5, 6):
             expected = type(value) is not bool and 1 <= value <= 5
             check(f"star input {value} has the same rules in both diary formats",

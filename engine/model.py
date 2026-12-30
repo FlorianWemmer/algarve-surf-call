@@ -456,12 +456,19 @@ def odds(spot, level, hours, a, b, lead=0.0, looks=0, **known):
 
 
 TRUST, OFTEN = .5, (.4, .3)      # how far our own odds are believed; how often sessions in surfable size were good and bad anyway (100 reports nobody selected, research/score_check.md)
+HOPELESS = .15                    # below this chance of a good session (above 1 - this of a wasted one) the pull fades out: see honest()
 
 
 def honest(odds):
     """The odds as we may state them. On old reports "0 in 100" came true in a third of the cases: the spread we price in is not all that can go
-    differently, and people differ. Half trust is a choice: the reports, with their coarse weather, would trust us even less."""
-    return [round(TRUST * odds[0] + (1 - TRUST) * OFTEN[0], 2), round(TRUST * odds[1] + (1 - TRUST) * OFTEN[1], 2), odds[2]]
+    differently, and people differ. Half trust is a choice: the reports, with their coarse weather, would trust us even less.
+
+    The pull towards OFTEN fades out on hours we call hopeless. Pulled all the way, such hours read "2 in 10 good" where 1 in 100 came true: on the
+    hours the page shows, 281 webcam days of tune and dev weeks, intermediates were told 31% and got 17%, now 23%. Where the call is open (our own
+    chance 15% or more) and at the top, nothing changes (research/odds.md, 30 Dec 2026)."""
+    good, bad = odds[0], odds[1]
+    pg, pb = (1 - TRUST) * min(1, good / HOPELESS), (1 - TRUST) * min(1, (1 - bad) / HOPELESS)
+    return [round(good + pg * (OFTEN[0] - good), 2), round(bad + pb * (OFTEN[1] - bad), 2), odds[2]]
 
 
 def at_beach(lift=1.0):
