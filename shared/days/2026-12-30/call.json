@@ -1,6 +1,6 @@
 {
- "made": "2026-12-30T15:16",
- "data": "2026-12-30T15:16",
+ "made": "2026-12-30T15:49",
+ "data": "2026-12-30T15:49",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -29,11 +29,11 @@
   [
    3,
    9,
-   308
+   297
   ],
   [
    11,
-   20,
+   21,
    311
   ]
  ],
@@ -97,7 +97,7 @@
     "praia-da-rocha",
     15,
     18,
-    4.9,
+    5.0,
     0.75,
     "Knee to waist, clean, light W cross-wind. Gentle, lip mostly soft, short shoulders. Mid tide, rising."
    ],
@@ -123,9 +123,9 @@
     "arrifana",
     16,
     18,
-    7.4,
+    7.5,
     1.48,
-    "Shoulder to head high, clean, light NW cross-wind. Solid, lip may throw, short shoulders. Mid tide, rising. Too low before 16:00."
+    "Shoulder to head high, clean, light N cross-wind. Solid, lip may throw, short shoulders. Mid tide, rising. Too low before 16:00."
    ],
    [
     "zavial-beach",
@@ -149,7 +149,7 @@
     "amado",
     16,
     18,
-    5.8,
+    5.7,
     2.0,
     "Head high plus, mostly clean, light NW onshore. Punchy, lip may throw, short shoulders. Mid tide, rising. Too low before 16:00."
    ],
@@ -164,10 +164,10 @@
    [
     "carrapateira-left",
     15,
-    18,
+    17,
     5.2,
-    2.03,
-    "Overhead, bumpy, light NW onshore. Heavy, lip likely throws. Mid tide, rising."
+    2.01,
+    "Overhead, bumpy, light NW onshore. Punchy, lip likely throws. Mid tide, rising."
    ]
   ]
  },
@@ -184,11 +184,10 @@
  },
  "gate": {
   "beginner": [
-   "Check from the sand: switch to Praia da Rocha if sets are under 0.3 m or over 1.1 m, or the surface is blown out (onshore wind 23 km/h or more).",
+   "Check from the sand: switch to Praia da Rocha if sets are under 0.3 m or over 1.1 m, or the surface is blown out (onshore wind 24 km/h or more).",
    "Plan B: Praia da Rocha 16:00 to 17:35, 7/10."
   ],
   "intermediate": [
-   "Marginal at 4.9/10: go only if the check from the sand passes.",
    "Check from the sand: switch to Luz if sets are under 0.6 m or over 1.3 m, the surface is bumpy or worse (onshore wind 14 km/h or more), or 6 in 10 sets or more close out.",
    "Plan B: Luz 16:00 to 17:35, 4.5/10."
   ],

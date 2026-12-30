@@ -1,6 +1,6 @@
 {
- "made": "2026-12-30T15:16",
- "data": "2026-12-30T15:16",
+ "made": "2026-12-30T15:49",
+ "data": "2026-12-30T15:49",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -32,8 +32,8 @@
    355
   ],
   [
-   27,
-   50,
+   28,
+   51,
    350
   ]
  ],
@@ -89,7 +89,7 @@
     18,
     6.8,
     0.5,
-    "Ankle to knee, clean, strong N offshore. Low tide, rising."
+    "Ankle to knee, mostly clean, strong N offshore. Low tide, rising."
    ]
   ],
   "intermediate": [
@@ -115,7 +115,7 @@
     18,
     5.0,
     0.6,
-    "Knee to waist, clean, moderate N offshore. Gentle, lip mostly soft, long walls. Low tide, rising."
+    "Knee to waist, clean, moderate N offshore. Gentle, lip mostly soft, long walls. Low tide, rising. Too low before 16:00."
    ]
   ],
   "advanced": [
@@ -149,7 +149,7 @@
     "zavial-point",
     14,
     18,
-    8.3,
+    8.2,
     2.35,
     "Overhead, clean, strong N offshore. Heavy, lip likely throws. Low tide, rising. Too low before 14:00."
    ],

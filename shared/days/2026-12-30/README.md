@@ -1,25 +1,25 @@
 # Wednesday 30 December 2026
 
-Call forecast, last updated 2026-12-30 15:16. Confidence high.
+Call forecast, last updated 2026-12-30 15:49. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
 | Swell offshore | 1.7 m, 13 s, NW (321°) | 1.7 m, 13 s, NW (322°) | 1.7 m, 14 s, NW (322°) |
-| Wind at Sagres | 4 km/h NE, gusts 7 | 3 km/h NW, gusts 9 | 11 km/h NW, gusts 20 |
+| Wind at Sagres | 4 km/h NE, gusts 7 | 3 km/h NW, gusts 9 | 11 km/h NW, gusts 21 |
 
 Tide: low 00:40 (1.1 m), high 07:00 (3.1 m), low 13:25 (1.1 m), high 19:40 (2.7 m). Light 07:48–17:26. Water 16 °C.
 
 ## Our call
 
 - **Beginner:** Meia Praia 15–17h, 8.7/10, 0.5 m. Ankle to knee, clean, light NW offshore. Mid tide, rising. Too full after 17:00. Or Mareta 15:00–17:35 (6.7), Praia da Rocha 15:00–17:35 (6.7).
-  - Check from the sand: switch to Praia da Rocha if sets are under 0.3 m or over 1.1 m, or the surface is blown out (onshore wind 23 km/h or more).
+  - Check from the sand: switch to Praia da Rocha if sets are under 0.3 m or over 1.1 m, or the surface is blown out (onshore wind 24 km/h or more).
   - Plan B: Praia da Rocha 16:00 to 17:35, 7/10.
-- **Advanced:** Arrifana 16:00–17:35, 7.4/10, 1.5 m. Shoulder to head high, clean, light NW cross-wind. Solid, lip may throw, short shoulders. Mid tide, rising. Too low before 16:00. Or Zavial 15:00–17:35 (6.0), Amado 16:00–17:35 (4.8).
+- **Advanced:** Arrifana 16:00–17:35, 7.5/10, 1.5 m. Shoulder to head high, clean, light N cross-wind. Solid, lip may throw, short shoulders. Mid tide, rising. Too low before 16:00. Or Zavial 15:00–17:35 (6.0), Amado 16:00–17:35 (4.8).
   - Check from the sand: leave it if sets are under 1.0 m or over 2.2 m, the surface is messy or worse (onshore wind 17 km/h or more), or 8 in 10 sets or more close out.
   - No plan B within reach: rest and look again after the next update.
-- **Expert:** Amado 16:00–17:35, 5.8/10, 2.0 m. Head high plus, mostly clean, light NW onshore. Punchy, lip may throw, short shoulders. Mid tide, rising. Too low before 16:00. Or Zavial point 15:00–17:35 (5.5), Carrapateira left 15:00–17:35 (5.2).
+- **Expert:** Amado 16:00–17:35, 5.7/10, 2.0 m. Head high plus, mostly clean, light NW onshore. Punchy, lip may throw, short shoulders. Mid tide, rising. Too low before 16:00. Or Zavial point 15:00–17:35 (5.5), Carrapateira left 15–17h (5.2).
   - Check from the sand: leave it if sets are under 1.4 m or over 3.8 m, the surface is messy or worse (onshore wind 18 km/h or more), or 6 in 10 sets or more close out.
   - No plan B within reach: rest and look again after the next update.
 
