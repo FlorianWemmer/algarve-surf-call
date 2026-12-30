@@ -1472,7 +1472,7 @@ const graphics = async () => {
 function loadSea() {
   return sea ??= Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js'), graphics()])
     .then(([three, draw]) => { updateOcean = oceanScene(three, $('ocean'), () => { sceneOpen = true; $('scene').classList.remove('wait'); drawScene(); }, draw); $('ocean').hidden = false; drawScene(); })      // it fades in once its first picture is complete
-    .catch(e => { console.warn('3D view:', e); sea = null; $('ocean').hidden = true; $('status').hidden = false; $('status').textContent = navigator.gpu ? 'The 3D view can’t load right now. Everything else works.' : 'The 3D view needs a newer browser, on an iPhone iOS 26. Everything else works.'; });      // the next beach tries again
+    .catch(e => { console.warn('3D view:', e); sea = null; $('ocean').hidden = true; $('status').hidden = false; $('status').textContent = navigator.gpu ? `The 3D view can’t load right now. Everything else works. (${String(e?.message ?? e).slice(0, 160)})` : 'The 3D view needs a newer browser, on an iPhone iOS 26. Everything else works.'; });      // the next beach tries again
 }
 // Slow work waits while the camera is on its way.
 const whenCalm = run => updateOcean?.flying?.() ? setTimeout(whenCalm, 150, run) : run();
