@@ -25,6 +25,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
    `python3 surf.py log '[{"date":"2026-12-28","from":"10:00","to":"12:00","spot":"amado","face_m":1.6,"ratings":{"advanced":4},"surfed":true,"notes":"..."}]'`
    - `face_m` is the wave face of the main sets. For body words pass `"size":"head high"` instead (`SIZES` in `surf.py`). If the size is only implied ("a bit smaller than yesterday"), estimate it, add `"approx":true`, and tell them which numbers are yours.
    - Log what they saw and did not surf too (flat, blown out, too big): keep the size, leave out `ratings`.
+   - The call gives each pick a check from the sand and a plan B (`engine/gate.py`). If they did the check, add `"look":"arrival"`, and `"moved_to":"<spot>"` when they drove on to plan B. Only these entries can show later whether the check saves sessions.
    - `shape` is `open` (peeling), `mixed` (many close-outs but still open sections, which can be fine) or `closing` (total close-out: no surf). Ask if they didn't say. It teaches the size at which each beach shuts down.
    - Ask after every session, one short question for all of it: how did the lip behave (`lip`: `crumbling`, `soft`, `throwing`, `barrelling`), minutes between main sets (`set_gap_min`), waves per set (`set_waves`), size of the smaller waves in between (`small_m`), surfers in the water (`crowd`, whole beach). Leave out what they don't know, never fill it in yourself.
    - `ratings` are 1-5 stars per level. The group's own stars are "advanced".
@@ -72,6 +73,8 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `data/geo/lineup.json` | where surfers wait at Arrifana and Amado, groups only, from 21 days of webcam stills (`research/lineup.md`) |
 | `engine/sizes.py`, `engine/two_sizes.py` | a second size model on trial, switched off. Every update saves its forecast too; `python3 engine/two_sizes.py` shows which is closer. Switch only by the rule in `research/tests/two_versions/` |
 | `engine/golden.py` | twelve stored days that must not change by accident |
+| `engine/gate.py` | the check from the sand for each first pick: the sizes, surface and close-outs at which it is not worth it, and plan B. On; `SURF_GATE=0` turns it off |
+| `research/big_search.md` | the search of 29-30 Dec 2026 for a big step in accuracy: what went in, and the many ideas that did not hold up. Read it before testing a new idea |
 | `research/score_check.md` | is the session score right? Tested against where surfers go |
 | `engine/sets.py` | how often main sets come, how big and frequent the waves in between are; tested on 12 buoys (`research/sets.md`) |
 | `research/intermediate_level.md` | what "intermediate" means: sizes, beaches, current, all still our judgement |
