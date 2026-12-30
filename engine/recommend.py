@@ -23,7 +23,7 @@ SIDES = ROOT / "engine/sides.json"
 
 
 # ---------- what the page data needs, once ----------
-def constants(spots, corr, unseen, drive_cost, least):
+def constants(spots, corr, unseen, least):
     """data["people"]: rules, tables and beaches for both twins."""
     import model
     rules, sides = (json.loads(f.read_text(encoding="utf-8")) for f in (RULES, SIDES))
@@ -40,7 +40,7 @@ def constants(spots, corr, unseen, drive_cost, least):
         L[lv]["least"] = least[lv]
     bias = lambda lv, id: round(corr.get("quality", {}).get(lv, {}).get(id, 0), 3)
     grown = ("intermediate", "advanced", "expert")
-    return {"levels": L, "boards": rules["boards"], "paddle": rules["paddle"], "group": rules["group"], "drive_cost": drive_cost,
+    return {"levels": L, "boards": rules["boards"], "paddle": rules["paddle"], "group": rules["group"],
             "power": [[x / model.MY_POWER[0][0], y] for x, y in model.MY_POWER], "cap": model.CAP, "usual": model.USUAL, "crowd_cost": CROWD,
             "spots": {s["id"]: {"area": s["area"], "unseen": unseen[s["id"]], "current": s["current"], "hollow": s["hollow"], "min_face": s.get("min_face"),
                                 "quality": {lv: s["quality"][lv] for lv in grown}, "max_face": {lv: s["max_face"][lv] for lv in grown}, "bias": {lv: bias(lv, s["id"]) for lv in grown},
@@ -150,7 +150,7 @@ LEARNING = ("beginner", "intermediate")      # out of the water at an orange war
 class Recommend:
     def __init__(self, data):
         self.D, self.P = data, data["people"]
-        self.drive, self.at = {s["id"]: s["drive"] for s in data["spots"]}, {s["id"]: k for k, s in enumerate(data["spots"])}
+        self.at = {s["id"]: k for k, s in enumerate(data["spots"])}
 
     def person(self, p):
         """Everything filled in. plain: nothing known, or only what is usual for the level, so the call of the day is the answer."""
@@ -250,7 +250,7 @@ class Recommend:
 
     def _all(self, q, day):
         """Every beach worth it for this person: [value, spot, first place, last place + 1, score], best first."""
-        at, out = self._light(day), []
+        at, out, risky = self._light(day), [], {}
         for s in self.D["spots"]:
             id = s["id"]
             hours = [self._hour(q, day, id, n) for n in at]
@@ -261,9 +261,11 @@ class Recommend:
             score = one(total(fit[w[0]:w[1]]) / (w[1] - w[0]))
             if score < self.P["levels"][q["level"]]["least"]:
                 continue
-            cost = lerp(s["drive"], self.P["drive_cost"]) + self.P["spots"][id]["unseen"] + self._wait(q, day, id, at[w[0] + (w[1] - w[0]) // 2])
+            cost = self.P["spots"][id]["unseen"] + self._wait(q, day, id, at[w[0] + (w[1] - w[0]) // 2])
+            flow = (day.get("current") or {}).get(id) or []
+            risky[id] = any(n < len(flow) and flow[n] and flow[n][2] == 3 for n in at[w[0]:w[1]])
             out.append([score - cost, id, at[w[0]], at[w[1] - 1] + 1, score])
-        out.sort(key=lambda x: -x[0])
+        out.sort(key=lambda x: (risky[x[1]], -x[4], -x[0]))   # a dangerous current last, then the score; a full line-up or an unseen beach only breaks ties. No drive time (Florian, 30 Dec 2026)
         return out
 
     def best(self, person, day):
@@ -309,7 +311,7 @@ class Recommend:
                             if any(x < max(G["least"], self.P["levels"][Q[i]["level"]]["least"]) for x, i in zip(v, go)):
                                 continue
                             low = min(v)
-                            cost = max(lerp(self.drive[id], self.P["drive_cost"]) + self.P["spots"][id]["unseen"] for id in who)
+                            cost = max(self.P["spots"][id]["unseen"] for id in who)
                             value = low + G["mean"] * total(v) / len(v) - G["short"] * max(0, G["want"] - low) - cost + (G["same_beach"] if len(set(who)) == 1 else 0)
                             if best is None or value > best[0] + 1e-9:
                                 best = (value, area, a, size, who, v)

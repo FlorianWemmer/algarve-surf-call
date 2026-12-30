@@ -13,7 +13,7 @@ the pick's hours drops under model.WASTED. Everything else stays as forecast, so
   closing  the share of sets that close out across the whole beach, the number counted from live video (waves_closed / waves_seen)
   marginal the pick scores under MARGINAL: go only if the check passes
 
-Plan B is build.plan_b(): the best other beach for the rest of the day after the drive from the pick, minus the drive. Not computed twice here.
+Plan B is build.plan_b(): the best other beach by score for the rest of the day, from an hour after the pick starts. Not computed twice here.
 Nothing here changes a score; golden.py does not move.
 """
 import math, os
@@ -82,7 +82,7 @@ def lines(pick, score, until_b, names, lim, b):
         if when:
             out.append(f"Check from the sand: {'switch to ' + names[b['spot']] if b else 'leave it'} if " + (", ".join(when[:-1]) + ", or " + when[-1] if len(when) > 1 else when[0]) + ".")
     if b:
-        out.append(f"Plan B: {names[b['spot']]} {b['from']:02d}:00 to {until_b}, {b['score']:g}/10, {b['drive']} min from {names[pick]}.")
+        out.append(f"Plan B: {names[b['spot']]} {b['from']:02d}:00 to {until_b}, {b['score']:g}/10.")
     else:
         out.append("No plan B within reach: rest and look again after the next update.")
     return out

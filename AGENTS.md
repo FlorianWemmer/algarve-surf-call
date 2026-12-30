@@ -16,7 +16,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 **A new trip** (for everyone who shares the repository): ask for the dates, where they stay, who is in the group, and what they like: size, power, current, barrels, crowds, paddle fitness. Then `python3 surf.py start <first> <last> "<title>"` (the old trip moves to `trips/`), and:
 - `shared/trip.json`: `base` and `levels` (`beginner`, `intermediate`, `advanced`, `expert`; leave out what nobody is). They decide the shared plan and the daily log; the page offers all four to everybody.
 - `shared/profile.json`: `sweet_spot_m` (favourite wave face, from and to), `power_ok` (face squared x period that is still fun; waist to chest high is about 15 to 20, head high about 40, overhead 60 and more), `current_weight`, `hollow_weight`, and the reason in `because`.
-- Drive times in `engine/spots.json` are from Sagres. Change them if they stay elsewhere.
+- Drive times in `engine/spots.json` are information only: no ranking uses them. Beaches are ranked by score alone, and the call, the plan and the page name the same beach (Florian, 30 Dec 2026: "We are NOT a route planner").
 - `python3 surf.py update`.
 
 ## Daily routine (the user says "update", or tells you what they surfed)

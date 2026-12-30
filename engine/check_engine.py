@@ -567,15 +567,15 @@ def gates():
           and lim["surface"] == gate.surface(lim["calm"]) and lim["wind"] and model.wind_score(lim["wind"] - 1, (lim["wind"] - 1) * 7 / 4, min(range(8), key=lambda k: s["wind8"][k]) * 45, s)[0] > lim["calm"], lim)
     check("and so does the share of close-outs", score(closing=lim["closing"]) < 3 <= score(closing=lim["closing"] - gate.CLOSING), lim)
     names = {k: v["name"] for k, v in S.items()}
-    b = {"spot": "amado", "from": 12, "to": 15, "score": 5.5, "drive": 29}
+    b = {"spot": "amado", "from": 12, "to": 15, "score": 5.5}
     said = gate.lines("arrifana", 4.2, "15:00", names, lim, b)
     check("a pick under 5 is marginal, the check names plan B and its limits", said[0].startswith("Marginal") and "switch to Amado if sets are under" in said[1]
-          and said[2] == "Plan B: Amado 12:00 to 15:00, 5.5/10, 29 min from Arrifana." and not gate.lines("arrifana", 5.0, "", names, lim, b)[0].startswith("Marginal"), said)
+          and said[2] == "Plan B: Amado 12:00 to 15:00, 5.5/10." and not gate.lines("arrifana", 5.0, "", names, lim, b)[0].startswith("Marginal"), said)
     row = {"fit": {lv: 6.0}, "gone": [], "storm": 0, "face": 1.5}
     rows = {id: [(h, row) for h in range(9, 17)] for id in ("arrifana", "amado", "bordeira")}
     first = build.window(rows["arrifana"], lv)
     other = build.plan_b([S[id] for id in rows], rows, lv, s, first, dict.fromkeys(rows, 0))
-    check("plan B is another beach, after the drive", other and other["spot"] != "arrifana" and other["from"] >= first["from"] + 1, other)
+    check("plan B is another beach, an hour after the first window starts", other and other["spot"] != "arrifana" and other["from"] >= first["from"] + 1, other)
     got = subprocess.run([sys.executable, "-c", "import gate; print(gate.ON)"], capture_output=True, text=True, cwd=model.ROOT / "engine", env={k: v for k, v in os.environ.items() if k != "SURF_GATE"})
     check("the gate is on by default", got.stdout.strip() == "True", got.stdout + got.stderr)
     off = subprocess.run([sys.executable, "-c", "import gate; print(gate.ON)"], capture_output=True, text=True, cwd=model.ROOT / "engine", env={**os.environ, "SURF_GATE": "0"})
