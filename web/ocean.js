@@ -5977,7 +5977,14 @@ function makeRider(T,scene,sea,camera,volume) {
     rack.setFromEuler(tilt.set(-pitch,turn,Math.PI,'YXZ'));
     return point(c*dx-s*dz,y+carKinds[car.kind].rack-floor,s*dx+c*dz);
   }
-  function waitForSet(base,i,turn=0) {
+  // Whether a place lies well outside the picture: past the mirror's wider view (1.45) and the reach of a
+  // shadow, or behind the eye. Who waits there is counted, but not posed.
+  const seen=new T.Vector3();
+  const unseen=(x,z)=>{
+    seen.set(x,.4,riderZ(sea,x,z)).project(camera);
+    return !(Math.abs(seen.z)<=1) || Math.max(Math.abs(seen.x),Math.abs(seen.y))>1.6;
+  };
+  function waitForSet(base,i,turn=0,cull=false) {
     const clock=sea.clock.value, seed=i*2.4, boardLength=1.05+.12*Math.sin(2*seed);
     const trip=base.trip && tripAt(base.trip,clock);
     if (trip && !trip.person) {
@@ -6000,6 +6007,7 @@ function makeRider(T,scene,sea,camera,volume) {
     anchor.set((motion.x??base.x)-distance*Math.sin(travelYaw),0,(motion.z??base.z)-distance*Math.cos(travelYaw));
     correctDrift(track,height,breaking);
     figure(i,anchor.x,anchor.z);
+    if (cull && unseen(anchor.x,anchor.z)) return 1-smooth(prone,0,.34);
     angles.set(yaw,0);
     // Half back in his seat a surfer dives half as deep.
     const {rise=0,dip=1}=motion, pose=divePose(diveTime,motion,.5+.5*Math.sin(seed),boardLength);
@@ -6804,7 +6812,7 @@ function makeRider(T,scene,sea,camera,volume) {
       }
     }
     for (let i=extra ? 3 : third ? 2 : paired ? 1 : 0;i<lineup.length;i++)
-      if (!busy.has(i)) waitForSet(lineup[i],i);
+      if (!busy.has(i)) waitForSet(lineup[i],i,0,true);
     if(sea.hasWaiting.value){
       for(let i=0;i<current.length;i++) if(current[i]!==previous[i]){
         saved.set(cells);
