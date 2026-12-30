@@ -101,7 +101,8 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 :root{--word:#07222c}[data-sky=deep]{--word:#fff}
 #hero::before{content:"";pointer-events:none;background:linear-gradient(rgb(var(--air)/var(--a)),rgb(var(--air)/calc(var(--a)*.86)) calc(var(--wh,190px)*.72),transparent calc(var(--wh,190px)*1.15))}
 @media(min-width:1024px){#hero::before{background:radial-gradient(ellipse calc(var(--ww,300px)*1.9) calc(var(--wh,220px)*1.6) at var(--wx,0px) 0,rgb(var(--air)/calc(var(--a)*1.2)),rgb(var(--air)/calc(var(--a)*1.1)) 45%,rgb(var(--air)/calc(var(--a)*.5)) 70%,transparent)}}
-/* On a computer the sea dissolves into the light of the page. */
+/* On a computer the sea dissolves into the light of the page: no edge where the picture ends beside the board. */
+@media(min-width:1024px){#hero::after{content:"";pointer-events:none;inset:auto 0 0;height:calc(var(--lap) + 96px);background:linear-gradient(transparent,color-mix(in oklab,var(--bg),transparent 30%) 55%,var(--bg))}}
 
 .over{width:100%;min-width:0;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) calc(var(--s3) + var(--lap)) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
 /* Up and down scrolls. Sideways nothing happens: Android would take it for a step back and leave the page. */
@@ -741,8 +742,10 @@ html:has(#who:not([hidden])){scroll-padding-bottom:88px}
  #hour .slide.axis{height:48px}#hour .axis .hrs{line-height:24px}
  [data-view=beach] #hour .slide{height:44px;margin:0 -8px}[data-view=beach] #hour .strip{inset:6px 8px auto}[data-view=beach] #hour .slide .hrs{inset:20px 8px auto;line-height:24px}[data-view=beach] #hour .slide input{top:-12px}
  main>#home{max-width:none;margin:calc(-1*var(--lap)) max(var(--gut),(100% - var(--max))/2 + var(--gut)) 0;padding:var(--s2) var(--in) var(--s3);border-radius:24px;position:relative;z-index:1;box-shadow:0 8px 28px light-dark(#06303c1f,#0000)}
- main>#beach{margin-top:calc(-1*var(--lap));position:relative;z-index:1}
- #home:has(#plan:empty):has(#daynote:empty) #ranking{padding-top:var(--s2)}
+ main>#beach{margin:calc(-1*var(--lap)) max(var(--gut),(100% - var(--max))/2 + var(--gut)) 0;max-width:none;padding-inline:0;position:relative;z-index:1;background:var(--sheet);border-radius:24px;box-shadow:0 8px 28px light-dark(#06303c1f,#0000);overflow:clip}
+ /* One sheet, as on the start page: what the forecast says about itself is its first line, not a box above it. */
+ #beach .lower{background:none;box-shadow:none;border-radius:0}#beach #notes{gap:0;margin:0;padding-top:var(--s1)}#beach #notes .note{background:none;box-shadow:none;border-radius:0;margin-inline:var(--in);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+ #home #ranking{padding-top:var(--s1)}#home:has(#plan:empty):has(#daynote:empty) #ranking{padding-top:var(--s2)}
  #plan:not(:empty),#daynote:not(:empty){padding-block:var(--s2)}
  #foot{padding-inline:calc(var(--gut) + var(--in))}
  /* The board as one table: every column as wide as its longest word, the hours over the line of the card. */
@@ -762,8 +765,42 @@ html:has(#who:not([hidden])){scroll-padding-bottom:88px}
  /* Who goes where: one line each, their hours over the same four columns. */
  #home .mates :is(a,p){display:flex;flex-wrap:nowrap;align-items:center;column-gap:12px;min-height:48px;padding-block:var(--s1)}#home .mates :is(a,p)>*{grid-area:auto}
  #home .mates .nm{flex:1 1 0}#home .mates .track{order:9;flex:0 0 var(--when);margin:0 0 0 var(--s3)}
+ /* The chosen row is tinted, not lifted: a card inside the sheet looked like a hover that stuck. */
+ .row[aria-current]::before{background:color-mix(in oklab,var(--pick) 72%,transparent);box-shadow:none}
+ /* The chosen hour as one column through all rows, under the hour in the card: the board reads as one table. It replaces the thin mark on each line. */
+ .rows>ul{position:relative}
+ #home:not(.free) .rows>ul::before{content:"";position:absolute;top:0;bottom:0;left:calc(100% - var(--when) + (var(--when) + 4px)*var(--k,0)/var(--n) - 4px);width:calc((var(--when) + 4px)/var(--n) + 4px);border-radius:10px;background:color-mix(in oklab,var(--sea) 9%,transparent);pointer-events:none;transition:left .2s cubic-bezier(.2,.8,.2,1)}
+ #home .rows .track::after{display:none}
+ /* The words of every row start on one line; the eye of "Still on" hangs in front of it. */
+ .row .crowd .seen .ic{margin-left:-20px}
+ /* Map and webcam split the sheet in the middle, and what stands to the right begins on the third column of the facts above (half of their gap). */
+ #beach #mapPanel{column-gap:0}#beach :is(#mapPanel .side,#camPanel .under){padding-left:calc(var(--cg)/2)}
+ /* The buttons on the picture keep their distance from the card; on dark the sheets keep an edge. */
+ #tools{margin-bottom:var(--s2)}
+ main>:is(#home,#beach){box-shadow:0 8px 28px light-dark(#06303c1f,#0000),inset 0 0 0 1px light-dark(#0000,#ffffff12),inset 0 1px 0 light-dark(#0000,#ffffff1a)}
 }
 @media(min-width:1280px){:root{--in:32px}}
+/* A computer: what is chosen lies in the glass, not on it. The brightest thing on the screen is the name of the beach, not a white box (art director, product designer, 30 Dec 2026). */
+@media(min-width:1024px){
+ #hero #card #days [aria-current],#hero #card .axis .hrs .on{background:color-mix(in oklab,var(--ink) 14%,transparent);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 26%,transparent)}
+ #hero #card #days [aria-current] small{color:var(--soft)}
+ #hero #card #days button,#hero #card .axis .hrs i{transition:background-color .18s,box-shadow .18s}
+ @media(hover:hover){#hero #card #days button:not([aria-current]):hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}}
+ /* One quiet glass for everything that lies on the picture: lighter, thinner, without a shadow of its own. */
+ :is([data-view=home],[data-view=beach]) #top>:is(#back,#share,#profile,#mate,#find),#tools button{min-height:40px;font-weight:500;background:rgb(from var(--milk) r g b/.46);box-shadow:inset 0 0 0 1px light-dark(#ffffff8c,#ffffff2e),inset 0 1px 0 light-dark(#fff,#ffffff26);transition:background-color .15s}
+ #tools button{height:40px;min-width:40px;padding-inline:14px}#tools [data-full]{width:40px;padding:0}:is([data-view=home],[data-view=beach]) #top>:is(#back,#share,#profile,#mate,#find){padding-inline:14px}
+ #top{padding-block:12px}
+ /* Under the name one pane of glass, not a stack of toasts: score and time, then each line under a hairline. Its width is that of its longest line; the name may be wider. */
+ #answer{display:grid;grid-template-columns:minmax(0,max-content);align-content:start}
+ #answer :is(h1,.lede){contain:inline-size;white-space:nowrap}#answer h1{margin-bottom:var(--s3)}
+ #answer :is(.call,.line){width:auto;margin:0;border-radius:0;background:rgb(from var(--milk) r g b/.62);box-shadow:none}
+ #answer .call{border-radius:20px 20px 0 0;box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff26);padding:8px 20px 8px 8px}#answer .call:not(:has(.score)){padding:12px 20px}
+ #answer .call:not(:has(~ .line)){border-radius:20px}#answer .line:not(:has(~ .line)){border-radius:0 0 20px 20px}
+ #answer .line{padding:10px 20px;border-top:1px solid var(--line)}#answer .line:has(a,button){padding-block:0}
+ #answer h1{font-size:clamp(72px,6vw,112px);letter-spacing:-.04em}#answer h1 .ic{width:.36em;height:.36em;opacity:.6;transition:translate .2s,opacity .2s}
+ .forecast:hover{text-decoration:none}.forecast:hover .ic{translate:4px 0;opacity:1}
+ @media(hover:hover){:is([data-view=home],[data-view=beach]) #top>:is(#back,#share,#profile,#mate,#find):hover,#tools button:hover{background:rgb(from var(--milk) r g b/.72);color:var(--ink)}}
+}
 /* Less room: what the table of 29 Dec dropped first goes first, never the name. */
 @media(min-width:1024px) and (max-width:1399px){.row .unit{display:none}.tiles .row .wind{display:none}.rows.tiles{grid-template-columns:repeat(var(--p),max-content) minmax(0,1fr) max-content var(--when)}}
 @media(min-width:1024px) and (max-width:1279px){.rows:not(.tiles){grid-template-columns:max-content minmax(0,1fr) repeat(3,max-content) var(--when)}.row .nm{font-size:var(--m);line-height:24px}.rows,.rows .row{column-gap:12px}.row .crowd:not(:has(.seen)){display:none}.row:has(.seen) .wind{display:none}}

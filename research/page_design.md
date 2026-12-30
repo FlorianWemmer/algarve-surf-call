@@ -63,7 +63,7 @@ A friend of Florian who designs for a living said there is a change that makes t
 
 ## The look (Florian, 29 Dec 2026: clean and stunning, never slop)
 
-- **One thing is by far the biggest:** the beach (48 on a phone, 72 on a computer). All other text is 14, 16, 20 or 24, only the four big answers are larger (28 on a phone, 32 and 40 on a computer). Weights 400 and 600.
+- **One thing is by far the biggest:** the beach (48 on a phone, 72 to 112 on a computer, with the width of the screen). All other text is 14, 16, 20 or 24, only the four big answers are larger (28 on a phone, 32 and 40 on a computer). Weights 400 and 600.
 - **Labels are quiet, numbers strong, units small and grey** behind their number (`units()` in `web/app.js`).
 - **Distances are 8, 16, 24, 32, 48, 64;** 4 only between a label and its value. Touch targets 44 or more. One left edge.
 - **The picture is free.** Words stand in the sky, the board below or beside it, nothing on the wave. The canvas is taller than its frame (`--frame`), so that the horizon lies lower and the wave is bigger. `#hero::before` is only a breath of haze behind the name, or a deeper blue: words keep a contrast of 4.5 or more, the name (48 px) at least 3.
@@ -73,6 +73,15 @@ A friend of Florian who designs for a living said there is a change that makes t
 - **The glow under the picture** comes from the picture itself (`castLight()`), so a grey day glows grey.
 - **Only the wave moves.** No decoration, no icon on every line, no box in a box, no gradients for show.
 - **A computer is not a wide phone:** all days in one line, hours and facts side by side, two columns that end level, a real table.
+
+- **A computer, 30 Dec 2026** (three critics: art director, product designer, detail reviewer; the owner asked for "stunning"):
+  - The sea dissolves into the page: no edge where the picture ends beside the board (`#hero::after`).
+  - Under the name one pane of glass: score and time, then each line under a hairline, as wide as its longest line. No stack of toasts.
+  - What is chosen lies in the glass: the chosen day and hour are a tint with a thin ring, not a white box. The brightest thing on the screen is the name.
+  - One quiet glass, 40 px high and without a shadow of its own, for every button on the picture.
+  - A picked hour is one soft column through all rows, exactly under the hour in the card. The chosen row is tinted, not lifted.
+  - One sheet per page: a warning is its first line, not a box above it. On dark the sheets keep a faint edge.
+  - Map and webcam split the beach sheet in the middle; the text to the right begins on the third column of the facts.
 
 ## Rules
 
