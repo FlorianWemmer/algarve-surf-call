@@ -5,7 +5,7 @@
 // Pictures are drawn bottom row first, as WebGL does, so that every shader finds what it expects
 // in gl_FragCoord, dFdy and the pictures of earlier passes. Only present() turns them over.
 
-const FORMAT={1023:['rgba8unorm',4],1028:['r8unorm',1],1030:['rg8unorm',2]}, HALF=1016;
+const FLOAT=1015, FORMAT={1023:['rgba8unorm',4],1028:['r8unorm',1],1030:['rg8unorm',2]}, HALF=1016;
 const WRAP={1000:'repeat',1001:'clamp-to-edge',1002:'mirror-repeat'};
 const LINEAR=new Set([1006,1007,1008]), MIPPED=new Set([1004,1005,1007,1008]);
 const FACTOR={200:'zero',201:'one',202:'src',203:'one-minus-src',204:'src-alpha',205:'one-minus-src-alpha',206:'dst-alpha',207:'one-minus-dst-alpha',208:'dst',209:'one-minus-dst'};
@@ -70,12 +70,13 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
 
   // ---- textures ----
   const pictures=new WeakMap(), samplers=new Map();
-  const wrapPicture=(gpu,extra)=>({gpu,view:gpu.createView(),id:++serial,...extra});
+  const wrapPicture=(gpu,extra)=>({gpu,view:gpu.createView(extra.dimension ? {dimension:extra.dimension} : {}),id:++serial,...extra});
   const blank=(()=>{
     const gpu=device.createTexture({size:[1,1],format:'rgba8unorm',usage:everything});
     return wrapPicture(gpu,{version:0});
   })();
   const blankDepth=wrapPicture(device.createTexture({size:[1,1],format:'depth32float',usage:COPY.TEXTURE_BINDING|COPY.RENDER_ATTACHMENT}),{version:0});
+  const blankStack=wrapPicture(device.createTexture({size:[1,1,2],format:'rgba8unorm',usage:everything}),{version:0,dimension:'2d-array'});
   const samplerFor=(t,kind)=>{
     const key=t ? [kind,t.wrapS,t.wrapT,t.magFilter,t.minFilter,t.anisotropy].join() : 'x'+kind;
     let s=samplers.get(key);
@@ -128,7 +129,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
   function picture(t) {
     if (!t) return blank;
     const kept=pictures.get(t);
-    if (t.isRenderTargetTexture || t.isDepthTexture || t.isFramebufferTexture) return kept ?? (t.isDepthTexture ? blankDepth : blank);
+    if (t.isSimulated || t.isRenderTargetTexture || t.isDepthTexture || t.isFramebufferTexture) return kept ?? (t.isDepthTexture ? blankDepth : blank);
     if (kept && kept.version===t.version) return kept;
     const image=t.image;
     if (!t.version || !image || image.complete===false || !(image.width>0)) return kept ?? blank;
@@ -189,7 +190,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     // A shadow map is depth alone.
     const shadow=!!t.depthTexture?.compareFunction;
     if (!shadow) {
-      s.format=t.texture.type===HALF ? 'rgba16float' : FORMAT[t.texture.format][0];
+      s.format=t.texture.type===HALF ? 'rgba16float' : t.texture.type===FLOAT ? 'rgba32float' : FORMAT[t.texture.format][0];
       const gpu=make(s.format,1,everything,t.texture.generateMipmaps ? levels(width,height) : 1), entry=wrapPicture(gpu,{version:0});
       owned.push(gpu);
       pictures.set(t.texture,entry);
@@ -310,8 +311,8 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
         layout:device.createBindGroupLayout({entries:[
           ...stage.at<0 ? [] : [{binding:stage.at,visibility:VISIBLE[i],buffer:{type:'uniform',hasDynamicOffset:true,minBindingSize:stage.size}}],
           ...stage.textures.flatMap(([,at,sampler,kind])=>[
-            {binding:at,visibility:VISIBLE[i],texture:{sampleType:['float','depth','unfilterable-float'][kind]}},
-            {binding:sampler,visibility:VISIBLE[i],sampler:{type:['filtering','comparison','non-filtering'][kind]}}])]}),groups:new Map()});
+            {binding:at,visibility:VISIBLE[i],texture:{sampleType:['float','depth','unfilterable-float','float'][kind],viewDimension:kind===3 ? '2d-array' : '2d'}},
+            {binding:sampler,visibility:VISIBLE[i],sampler:{type:['filtering','comparison','non-filtering','filtering'][kind]}}])]}),groups:new Map()});
       p={key,id:++serial,points:source.points,stages,layout:device.createPipelineLayout({bindGroupLayouts:stages.filter(Boolean).map(s=>s.layout)})};
       compiled.set(key,p);
     }
@@ -388,7 +389,8 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
   }
   function collect(object,camera,items,background) {
     if (!object.visible) return;
-    if (object.layers.test(camera.layers) && (object.isMesh || object.isPoints)) {
+    if (object.native) items[1].push({object,native:object.native,z:0,order:object.renderOrder});
+    else if (object.layers.test(camera.layers) && (object.isMesh || object.isPoints)) {
       if (!object.frustumCulled || frustum.intersectsObject(object)) {
         at.setFromMatrixPosition(object.matrixWorld).applyMatrix4(viewProjection);
         const m=object.material;
@@ -440,7 +442,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
         const pictures_=stage.textures.map(([name,,,kind])=>{
           const t=m.uniforms[name]?.value;
           const e=picture(t);
-          return kind===1 && e===blank ? blankDepth : e;
+          return e!==blank ? e : kind===1 ? blankDepth : kind===3 ? blankStack : e;
         });
         const key=pictures_.map((e,k)=>e.id+(stage.textures[k][3]===1 ? 'c' : '')).join();
         let group=stage.groups.get(key);
@@ -463,7 +465,9 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
       } else pass.draw(Math.min(position.count-range.start,range.count),count,range.start);
     };
     for (const list of items) for (const item of list) {
-      if (item.m.transparent && item.m.side===2 && !item.m.forceSinglePass) { draw(item,1); draw(item,0); }
+      // Drawn by a simulation from its own buffers.
+      if (item.native) { item.native(pass,{camera,surface:s}); last=null; }
+      else if (item.m.transparent && item.m.side===2 && !item.m.forceSinglePass) { draw(item,1); draw(item,0); }
       else draw(item,item.m.side);
     }
     pass.end();
@@ -500,6 +504,8 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     capabilities:{isWebGL2:true,maxTextureSize:device.limits.maxTextureDimension2D,maxVertexTextures:16,getMaxAnisotropy:()=>16},
     extensions:{has:()=>true},info:{programs:[]},
     render,compile,pour,present,picture,surface,
+    // A texture that a compute pass fills, for shaders that read it as any other.
+    adopt(t,gpu,dimension) { pictures.set(t,wrapPicture(gpu,{version:0,dimension})); },
     setSize:resize,
     getDrawingBufferSize:v=>v.set(screen.width,screen.height),
     setRenderTarget(t) { target=t ?? null; if (target) surface(target); },

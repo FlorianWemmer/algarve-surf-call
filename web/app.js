@@ -1464,9 +1464,9 @@ let updateOcean, sea, sceneOpen = false;
 // On trial with ?gpu in the address: the scene drawn with WebGPU. Whatever fails there leads back to WebGL, in a fresh page, as a canvas cannot change over.
 const webgpu = async () => {
   if (!/[?&]gpu\b/.test(location.search) || !navigator.gpu || sessionStorage.getItem('surf-webgl')) return null;
-  const {prepare, createRenderer} = await import('./gpu/renderer.js'), kit = await prepare('gpu/');
+  const [{prepare, createRenderer}, {createSurf}, {createSea}] = await Promise.all([import('./gpu/renderer.js'), import('./gpu/surf.js'), import('./gpu/sea.js')]), kit = await prepare('gpu/');
   kit?.device.lost.then(e => { if (e.reason !== 'destroyed') backToWebgl(e.message); });
-  return kit && ((T, canvas) => createRenderer(T, canvas, kit));
+  return kit && ((T, canvas) => Object.assign(createRenderer(T, canvas, kit), {simulate: createSurf, windSea: createSea}));
 };
 const backToWebgl = why => { console.error('WebGPU:', why); sessionStorage.setItem('surf-webgl', 1); location.reload(); };
 function loadSea() {

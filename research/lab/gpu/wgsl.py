@@ -118,7 +118,7 @@ def layout(reflection, code):
         uniforms.append([p["name"], p["binding"]["offset"], kind, count])
         size = max(size, p["binding"]["offset"] + p["binding"]["size"])
     block = re.search(r"@binding\((\d+)\) @group\(0\) var<uniform>", code)
-    textures = [[n, int(b), int(re.search(rf"@binding\((\d+)\) @group\(0\) var {n}_sampler_0\b", code)[1]), 1 if "depth" in kind else 2 if n in DEPTHS else 0]
+    textures = [[n, int(b), int(re.search(rf"@binding\((\d+)\) @group\(0\) var {n}_sampler_0\b", code)[1]), 1 if "depth" in kind else 2 if n in DEPTHS else 3 if "array" in kind else 0]
                 for b, n, kind in re.findall(r"@binding\((\d+)\) @group\(0\) var (\w+)_texture_0 : (\w+)", code)]
     return {"at": int(block[1]) if block else -1, "size": (size + 15) // 16 * 16, "uniforms": uniforms if block else [], "textures": textures}
 
@@ -169,6 +169,13 @@ def translate(job, slangc, folder):
     return name, out
 
 
+BLIND = """
+const none=()=>{}, __blind={isWebGPU:true,capabilities:{isWebGL2:true,maxTextureSize:8192,maxVertexTextures:16,getMaxAnisotropy:()=>16},extensions:{has:()=>true},autoClear:true,
+  render:none,setRenderTarget:none,setClearColor:none,clearDepth:none,initTexture:none,copyFramebufferToTexture:none,present:none,done:()=>Promise.resolve(),pour:(map,late,then)=>then(),
+  compile(o){const s=new Set();o.traverse(x=>x.material&&s.add(x.material));return s;},setSize(w,h){this.w=w;this.h=h;},getDrawingBufferSize(v){return v.set(this.w||1,this.h||1);},
+  properties:{get:()=>({currentProgram:{isReady:()=>true}})},simulate:()=>({update:none,spray:{isObject3D:true,parent:null,removeFromParent:none,dispatchEvent:none,traverse:none,updateMatrixWorld:none}})};
+"""
+
 COLLECT = """async beaches=>{
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   for (const id of beaches) { location.hash='#/'+id; await wait(4500); }
@@ -186,6 +193,10 @@ def collect(three):
     from playwright.sync_api import sync_playwright
     html, mark = archived_page(), "oceanScene(three,"
     assert html.count(mark) == 1
+    # A renderer that draws nothing is enough to make every material, and needs no WGSL yet.
+    gate = "webgpu().catch(() => null)"
+    assert html.count(gate) == 1
+    html = html.replace(gate, "Promise.resolve(() => __blind)").replace("<head>", "<head><script>" + BLIND + "</script>", 1)
     html = html.replace(mark, "oceanScene({...three,ShaderMaterial:class extends three.ShaderMaterial{constructor(p){super(p);(window.__materials??=[]).push(this);}}},")
     beaches = sorted(p.stem for p in (ROOT / "web/land").glob("*.webp"))
     found, origin = {}, "http://localhost/"

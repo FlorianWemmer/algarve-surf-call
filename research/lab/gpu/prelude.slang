@@ -18,12 +18,14 @@ float tex_(sampler2DShadow s,vec3 p){return s.SampleCmpLevelZero(p.xy,p.z);}
 #define texture2D tex_
 #define texture tex_
 vec4 texLod_(sampler2D s,vec2 p,float l){return s.SampleLevel(p,l);}
+vec4 texLod_(sampler2DArray s,vec3 p,float l){return s.SampleLevel(p,l);}
 #define textureLod texLod_
 #define texture2DLodEXT texLod_
 vec4 depthAt_(sampler2D s,vec2 p){return s.SampleLevel(p,0.);}
 vec4 depthAt_(sampler2D s,vec2 p,float l){return s.SampleLevel(p,l);}
 #ifdef STAGE_FRAGMENT
 vec4 texGrad_(sampler2D s,vec2 p,vec2 x,vec2 y){return s.SampleGrad(p,x,y);}
+vec4 texGrad_(sampler2DArray s,vec3 p,vec2 x,vec2 y){return s.SampleGrad(p,x,y);}
 #define textureGrad texGrad_
 #endif
 #define V(N) vector<float,N>
