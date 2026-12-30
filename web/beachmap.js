@@ -381,7 +381,7 @@ function beachMap(host, opts) {
     if (!all) return {later: 1, ...open(past ? "This day is over." : "Too far ahead to say. The way out shows from three days before.")};
     if (!w) return {...stop("No surf at this hour", "No light, a storm or no forecast."), calm: 1};
     if (/^Too big/.test(w.text)) return open("We know no way out at this size.");
-    if (!w.ok) return open(plain(w.text), m.hint.find(h => rank > 1 && w.text.includes("easier: " + h[3]) && (rank === 3 || !h[4])));      // the place the text names, never as a line
+    if (!w.ok) return open(plain(w.text) || "No marked channel here.", m.hint.find(h => rank > 1 && w.text.includes("easier: " + h[3]) && (rank === 3 || !h[4])));      // the place the text names, never as a line
     if (!w.levels.includes(lv)) return open("We know no way out for your level at this size.");
     if (!m.low && tide() < -.8) return open("At low tide the usual way out rarely helps.");
     const line = w.line.map(local), at = S.D.hours.indexOf(w.h), g = readGround();
@@ -419,7 +419,7 @@ function beachMap(host, opts) {
   const SHAPE = {out: "bm-start", in: "bm-end", stand: "bm-ok", avoid: "bm-bang", strong: "bm-amber", water: "bm-rock", stop: "bm-bang", rock: "bm-rock", mind: "bm-rock", current: "bm-calm",      // red only where the sea can carry you away or nobody of this level should go in
     hint: "bm-maybe", peak: "bm-dot", later: "bm-calm", look: "bm-calm", park: "bm-calm"};
   const sign = (kind, x, y, r, n = "") => `<circle class="${SHAPE[kind]}" cx="${f1(x)}" cy="${f1(y)}" r="${r}"/>` + (SIGN[kind] ? `<path class="bm-s bm-s-${SHAPE[kind].slice(3)}" transform="translate(${f1(x)} ${f1(y)}) scale(${f1(r / 1.3) / 10})" d="${SIGN[kind]}"/>` : `<text class="bm-n bm-n-${SHAPE[kind].slice(3)}" x="${f1(x)}" y="${f1(y)}" dy=".355em" font-size="${r > 14 ? 15 : r > 11 ? 13 : 11}">${n}</text>`);
-  const badge = (kind, n, quiet) => `<svg class="bm-mark${quiet ? " bm-quiet" : ""}" width="32" height="32" viewBox="-16 -16 32 32" aria-hidden="true">${sign(kind, 0, 0, quiet ? 12 : kind === "in" || kind === "hint" ? 13 : 14, n)}</svg>`;
+  const badge = (kind, n, quiet, turn) => `<svg class="bm-mark${quiet ? " bm-quiet" : ""}" width="32" height="32" viewBox="-16 -16 32 32" aria-hidden="true"><g${turn ? ` transform="rotate(${turn})"` : ""}>${sign(kind, 0, 0, quiet ? 12 : kind === "in" || kind === "hint" ? 13 : 14, n)}</g></svg>`;
   const group = (key, inner, more = "", also = "") => `<g class="bm-i${lit && (lit === key || lit === also) ? " on" : ""}${more}" data-k="${key}"${also ? ` data-also="${also}"` : ""}>${inner}</g>`;
 
   function overlay() {
@@ -467,7 +467,7 @@ function beachMap(host, opts) {
         back.push(group(key, `<path class="bm-no bm-hard" transform="translate(${f1(x)} ${f1(y)}) rotate(${q.a})" d="${loop}"/>`));
         thing(x, y, ex * 1.9, ey * 1.9, key);
         const c0 = Math.cos(q.a * RAD), s0 = Math.sin(q.a * RAD);
-        names.push({text: title, short: small && q.k !== "boat" ? (/reef|ledge|caves|boulders/i.exec(title) || ["Rocks"])[0].replace(/^./, c => c.toUpperCase()) : "", kind: "avoid", sign: q.k === "boat" ? "mind" : "rock", key, rank: 1, spots: [[0, 0], [.35, 0], [-.35, 0], [0, .4], [0, -.4], [.65, 0], [-.65, 0], [.45, .45], [-.45, .45], [.45, -.45], [-.45, -.45], [.85, 0], [-.85, 0], [0, .8], [0, -.8], [0, 1.2], [0, -1.2], [0, 1.5], [0, -1.5], [.5, 1.1], [-.5, 1.1], [.5, -1.1], [-.5, -1.1]].map(([a, b]) => [clamp(x + a * rx * c0 - b * ry * s0, 23, W - 23), clamp(y + a * rx * s0 + b * ry * c0, 23, H - 23)])});      // of a zone cut by the edge the sign stands in what is left
+        names.push({text: title, short: small && q.k !== "boat" ? (/reef|ledge|caves|boulders/i.exec(title) || ["Rocks"])[0].replace(/^./, c => c.toUpperCase()) : "", kind: "avoid", sign: q.k === "boat" ? "mind" : "rock", key, rank: 1, spots: [[.85, 0], [-.85, 0], [0, -.8], [0, .8], [.65, .45], [-.65, .45], [.65, -.45], [-.65, -.45], [0, 1.2], [0, -1.2], [.5, 1.1], [-.5, 1.1], [.5, -1.1], [-.5, -1.1], [0, 1.5], [0, -1.5], [.65, 0], [-.65, 0], [.35, 0], [-.35, 0], [0, .4], [0, -.4], [0, 0]].map(([a, b]) => [clamp(x + a * rx * c0 - b * ry * s0, 23, W - 23), clamp(y + a * rx * s0 + b * ry * c0, 23, H - 23)])});      // of a zone cut by the edge the sign stands in what is left
       }
     });
 
@@ -505,7 +505,7 @@ function beachMap(host, opts) {
       const w = ["Weak", "Medium", "Strong", "Dangerous"][word];
       const push = Math.abs(along) < .2 ? "Little push along the beach" : `Pushes ${along > 0 ? "right" : "left"} along the beach`;
       const goes = {"left end": "goes out at the left end", "right end": "goes out at the right end", "both ends": "goes out at both ends", "middle channels": "goes out through the gaps", spread: "seeps out all along"}[where] || "";
-      list.push({key: "current", n: null, kind: "current", sign: pull, title: w + " current", text: `${push}${goes ? ", " + goes : ""}.` + (word === 3 ? " Faster than anybody can paddle." : word === 2 ? " Go with it and paddle across." : ""), tone: word === 3 ? "warn" : null});
+      list.push({key: "current", n: null, kind: "current", sign: pull, turn: Math.abs(along) >= .2 ? (along > 0 ? 90 : -90) : 0, title: w + " current", text: `${push}${goes ? ", " + goes : ""}.` + (word === 3 ? " Faster than anybody can paddle." : word === 2 ? " Go with it and paddle across." : ""), tone: word === 3 ? "warn" : null});
     }
 
     // the peaks: not for beginners, they get the place to stand
@@ -662,7 +662,7 @@ function beachMap(host, opts) {
     const label = `Map of the beach seen from the sand, sea at the top. ${first[0].title}. ${list.filter(x => x.kind === "peak").map(x => `Peak ${x.n}: ${x.title}`).join(", ")}.`;
     over.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}">${back.join("")}${mid.join("")}${flowing}${pills.join("")}${top.join("")}${last}${tags.join("")}${frame}</svg>`;
     const order = {stop: 0, stand: 0, out: 0, peak: 1, in: 2, avoid: 3, current: 4, park: 5};
-    items = first.concat(list).filter(x => shown.has(x.key)).sort((a, b) => order[a.kind] - order[b.kind] || (a.n || 0) - (b.n || 0)).map(({sign: s, ...x}) => ({...x, mark: badge(s || x.kind, x.n, x.quiet)}));
+    items = first.concat(list).filter(x => shown.has(x.key)).sort((a, b) => order[a.kind] - order[b.kind] || (a.n || 0) - (b.n || 0)).map(({sign: s, ...x}) => ({...x, mark: badge(s || x.kind, x.n, x.quiet, x.turn)}));
     source = [route.line ? `Way out from satellite pictures${route.w.seen_on ? `, last seen ${date(route.w.seen_on)}` : ""}.` : "", beginner ? "" : m.peaks.length ? m.peaks.some(q => q.sure === "seen") ? "Peaks from webcam pictures and local knowledge, approximate." : "Peaks are approximate." : "No fixed peaks known.",
       surveyed() && face() ? `White water: where sets of ${face().toFixed(1)} m break at this tide.` : "", "Aerial picture 2025, sea floor survey 2011: sandbanks move."].filter(Boolean).join(" ");
   }
@@ -764,7 +764,7 @@ beachMap.css = `
 .bm-run{stroke:var(--bm-ink);stroke-width:2.25}.bm-runback{stroke:#fff;stroke-opacity:.55;stroke-width:5.5}
 /* What is not yours stays in the water, quiet: small, see-through, its arrows thin and white. Yours are the darkest and strongest marks. */
 .bm-quiet .bm-dot{fill:#0b2433;fill-opacity:.38;stroke:#fff;stroke-opacity:.75;stroke-width:1.5}.bm-quiet .bm-n{fill:#fff}.bm-quiet .bm-run{stroke:#fff;stroke-opacity:.6;stroke-width:1.5}.bm-quiet .bm-runback{display:none}
-.bm-mark.bm-quiet .bm-dot{fill:light-dark(#dfe8eb,#2a4652);fill-opacity:1;stroke:none}.bm-mark.bm-quiet .bm-n{fill:light-dark(#35515d,#c4d3d8)}.bm-mark .bm-dot{stroke:none}
+.bm-mark.bm-quiet .bm-dot{fill:light-dark(#dfe8eb,#2a4652);fill-opacity:1;stroke:none}.bm-mark.bm-quiet .bm-n{fill:light-dark(#35515d,#c4d3d8)}.bm-mark circle:not(.bm-end){stroke:none}.bm-mark :is(.bm-dot,.bm-rock,.bm-calm){fill:light-dark(var(--bm-ink),#46707f)}.bm-mark .bm-start{fill:light-dark(var(--bm-way),#2f6fb0)}
 .bm-wayback{stroke:#fff;stroke-width:9}.bm-way{stroke:var(--bm-way);stroke-width:5}
 .bm-no{stroke:#fff;stroke-opacity:.6;stroke-width:1.25}.bm-hard{fill:var(--bm-ink);fill-opacity:.34;stroke:#fff;stroke-width:2;stroke-dasharray:.1 6;stroke-opacity:.9}
 .bm-ripline,.bm-riphead{stroke:#fff;stroke-width:2.75}
