@@ -531,10 +531,12 @@ function waveProfile(data,x,distance,group) {
 // Time for a roller two face heights long to pass at crest speed.
 const rollerDuration = 'clamp(2.*face*k/omega,.18,.19*cycle)';
 
-// Moderate plunger timing used by both the lip mesh and paddlers.
+// Moderate plunger timing used by the simulated lip and by paddlers.
 const jetTimeScale=1.616889, jetDepthScale=.622605;
 // Follow the lip this far along the beach, across it and past the bank, metres.
-const lipHalf=62, lipReach=44, lipRun=15;
+const lipHalf=110, lipReach=44, lipRun=15;
+// The line along the crest where it throws: this far to each side, in this many cells.
+const throwHalf=128, throwCells=512;
 const chopAmplitude = '(.012+.085*wind)*min(1.,face*2.)';
 const sectionShader=`
 uniform float face, closing, pitching, halfWidth;
@@ -618,6 +620,18 @@ float phaseAt(float x, float d, float time) {
 }
 // The crest to follow in this column. Hold on to it well past the bank, so
 // that late shoulders still throw, and take up the next one 2 radians out.
+// How far past the bank wave m throws at x, metres. A section that lets go takes the crest beside
+// it along, at 4 to 5 m/s at the least, so the break runs on and never ends in a cut.
+// Worked out once for each wave, as the crest passes: see waveMaps().
+uniform sampler2D throws;
+float throwAlone(float x,float m){
+  float bank=crestBank(x,m), over=(phaseAt(x,bank,clock)-m)/omega;
+  return (.375-peelDrive(x,bank,clock-over,m))/peelGain;
+}
+float throwRun(float x,float m){
+  if(abs(x)>${(throwHalf-1).toFixed(1)}) return max(-7.,throwAlone(x,m));
+  return textureLod(throws,vec2(.5+x*${(.5*(throwCells-1)/throwCells/throwHalf).toFixed(8)},.25+.5*mod(floor(m/6.2831853+.5),2.)),0.).r;
+}
 float carrier(float phase){ return 6.2831853*floor((phase+2.)/6.2831853); }
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
 float harmonicProfile(float p){
@@ -846,7 +860,7 @@ vec4 jetAnchor(float x,float m,float time,out vec3 C){
   // A section throws once peeling() passes its midpoint. Solve that for the
   // distance run past the bank, then time the lip from the crest's passage
   // there. Neighbouring columns let go one after the other at full size.
-  float run=(.375-peelDrive(x,bank,time-over,m))/peelGain;
+  float run=throwRun(x,m);
   float past=clamp(run,-7.,${lipRun.toFixed(1)});
   float a=(phaseAt(x,bank-past,time)-m)/omega;
   if(a>5.) return vec4(0.);
@@ -885,15 +899,6 @@ float cavity(float s){
   float u=clamp(s/.85,0.,1.);
   return u*(.5+u*(2.-1.5*u));
 }
-// Width and depth of the free edge, shared by the sheet and mist.
-vec2 jetTip(float t){
-  return t*t*vec2(1.86131-.86131*t,1.00594-.00594*t);
-}
-// A common edge keeps the falling drops on the scalloped lip.
-float jetEdge(float x,float t) {
-  float scallop=.55*sin(3.2*x+2.*clock)+.45*sin(8.3*x-3.*clock);
-  return .061*scallop*smoothstep(.23,.7,t)*(1.-smoothstep(.79,.96,t));
-}
 // Height of the aerated receiver under the collapsing sheet.
 float jetSplash(float s,float age,float crash){
   float dx=s-1.-.8*max(0.,age-1.);
@@ -907,8 +912,8 @@ vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
     // there it climbs back up the face and runs out ahead in uneven tongues.
     // Until it arrives the wall stays green, however long ago it began to
     // break elsewhere.
-    float born=j.z-1., tongue=.24*sin(2.3*p.x+.7*C.z)+.17*sin(5.3*p.x+1.3)+.10*sin(11.7*p.x-.4);
-    float above=1.05-2.3*born+tongue*(.5+born), ahead=1.15+3.1*max(0.,born)+1.4*tongue;
+    float tongue=.24*sin(2.3*p.x+.7*C.z)+.17*sin(5.3*p.x+1.3)+.10*sin(11.7*p.x-.4), born=j.z-1.-.10-.20*tongue;
+    float above=1.05-1.9*born+tongue*(.5+born), ahead=1.10+2.2*max(0.,born)+1.4*tongue;
     float reached=smoothstep(-.03,.12,born)*smoothstep(above-.32,above+.22,s)*(1.-smoothstep(ahead-.35,ahead+.45,s));
     // Only its own wave waits. The bore of the one before runs on.
     float held=smoothstep(.12,.55,weight)*(1.-smoothstep(1.15,1.75,born))*smoothstep(-5.,-3.,off)*(1.-smoothstep(2.8,4.4,off));
@@ -934,7 +939,7 @@ vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
     // ridge from the crest far toward the beach.
     p.y=mix(p.y,wall,w*(1.-smoothstep(1.2,3.4,s)));
     // Roll the near-impact jet into a spreading band of aerated water.
-    float crash=w*smoothstep(.9,1.08,j.z)*(1.-smoothstep(1.25,1.85,j.z));
+    float crash=w*smoothstep(.95,1.5,j.z+.05*sin(1.1*p.x+.7*C.z))*(1.-smoothstep(1.45,1.95,j.z));
     float splash=jetSplash(s,j.z,crash);
     p.y+=j.y*j.w*.25*splash*smoothstep(1.,1.13,j.z);
     // Keep aeration on the face as the upper sheet disappears.
@@ -958,10 +963,11 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
 
 // What the simulation of the white water in gpu/surf.js has to know of the wave, drawn into
 // two small pictures. `waves` looks down on the surf: height, how much it breaks, speed of the
-// water toward the beach and upward. `lip` runs along the crest, one row for each question.
+// water toward the beach and upward. `lip` runs along the crest: where it is and how much it
+// throws, its speed and how far the throw is, its height and the number of the wave.
 function waveMaps(T,renderer,uniforms,fine) {
-  const lipColumns=fine ? 512 : 256, frame={x:0,z:-16,width:384,depth:192}, cells=fine ? [1024,512] : [512,256];
-  const waves_=new T.WebGLRenderTarget(cells[0],cells[1],{type:T.HalfFloatType}), lip=new T.WebGLRenderTarget(lipColumns,5,{type:T.FloatType,depthBuffer:false});
+  const lipColumns=fine ? 800 : 384, lipRows=fine ? 40 : 24, frame={x:0,z:-16,width:384,depth:192}, cells=fine ? [1024,512] : [512,256];
+  const waves_=new T.WebGLRenderTarget(cells[0],cells[1],{type:T.HalfFloatType}), lip=new T.WebGLRenderTarget(lipColumns,4,{type:T.FloatType,depthBuffer:false});
   const columns=fine ? 420 : 210, rows=fine ? 300 : 150, wide=frame.width+24, deep=frame.depth+130;
   // Row 0 of the picture is the seaward edge, as z grows toward the beach. Looking down with
   // the beach on top would mirror x, so left and right are swapped.
@@ -1006,38 +1012,48 @@ function waveMaps(T,renderer,uniforms,fine) {
   surface.frustumCulled=false;
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,
     vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:waves+`
-    vec3 edgeAt(vec4 j,vec3 C,float x){
-      float w=j.w*smoothstep(.15,.25,j.z)*(1.-smoothstep(1.28,1.68,j.z)), t=clamp(j.z,0.,1.);
-      vec2 tip=j.xy*w*jetTip(t);
-      return C+vec3(0.,j.y*w*jetEdge(x,t)-tip.y,tip.x);
-    }
+    fragmentShader:waves+ragShader+`
     void main(){
       float x=${lipHalf.toFixed(1)}*(2.*floor(gl_FragCoord.x)/${(lipColumns-1).toFixed(1)}-1.);
       int row=int(gl_FragCoord.y);
       float m=carrier(phaseAt(x,bankAt(x),clock));
-      vec3 C, B, now=vec3(0.), before=vec3(0.);
-      vec4 j=vec4(0.);
+      vec3 C, before;
       const float dt=.04;
-      for(int i=0;i<2;i++){
-        vec3 at;
-        vec4 q=jetAnchor(x,m,clock-(i==1 ? dt : 0.),at);
-        if(i==0){ j=q; C=at; now=edgeAt(q,at,x); } else before=edgeAt(q,at,x);
-      }
-      float flying=max(0.,j.w)*smoothstep(.28,.45,j.z)*(1.-smoothstep(1.02,1.12,j.z));
-      float landing=max(0.,abs(j.w))*smoothstep(.96,1.03,j.z)*(1.-smoothstep(1.15,2.1,j.z));
+      vec4 j=jetAnchor(x,m,clock,C);
+      jetAnchor(x,m,clock-dt,before);
       vec4 c;
       float H;
       vec3 crest=unfolded(vec3(x,0.,C.z+(halfWidth>0. ? contour(x) : 0.)),clock,vec2(0.),c,H);
-      gl_FragColor=row==0 ? vec4(now,flying)
-        : row==1 ? vec4((now-before)/dt,clamp(j.z,0.,2.))
-        : row==2 ? vec4(C.x,C.y-j.y*abs(j.w)*(cavity(1.)-.12),C.z+j.x*abs(j.w),landing)
-        : row==3 ? vec4(crest+vec3(0.,.05,0.),smoothstep(.1,.6,c.y)*smoothstep(.6,1.5,H))
-        : vec4(j.x/.704023,j.y,j.z,m/6.2831853);
+      float high=j.x/.704023;
+      // The sheet leaves from the crest as it is drawn, with its uneven height.
+      vec3 drawn=C+vec3(0.,.04*high*smoothstep(.6,1.4,high)*(1.-smoothstep(55.,80.,abs(x)))*crestRag(x,m).x,0.);
+      gl_FragColor=row==0 ? vec4(drawn,j.w)
+        : row==1 ? vec4((C-before)/dt,j.z)
+        : row==2 ? vec4(high,m/6.2831853,0.,0.)
+        : vec4(crest+vec3(0.,.05,0.),smoothstep(.1,.6,c.y)*smoothstep(.6,1.5,H));
     }`}));
   quad.frustumCulled=false;
   const flat=new T.Camera();
-  return {frame,cells,columns:lipColumns,lipHalf,waves:waves_,lip,parts:[surface,quad],draw() {
+  // One row for each of the two waves that crestLine() follows.
+  const line=new T.WebGLRenderTarget(throwCells,2,{type:T.HalfFloatType,depthBuffer:false});
+  const spread=new T.Mesh(quad.geometry,new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,vertexShader:quad.material.vertexShader,
+    fragmentShader:waves+`
+    void main(){
+      float x=${throwHalf.toFixed(1)}*(2.*floor(gl_FragCoord.x)/${(throwCells-1).toFixed(1)}-1.), order=floor(gl_FragCoord.y);
+      float phase=phaseAt(x,bankAt(x),clock), m=phase+2.-mod(phase+2.-6.2831853*order,12.5663706);
+      float run=1.e4;
+      for(int i=-30;i<=30;i++){
+        float there=x+.4*float(i);
+        // Even where a whole stretch goes at once, some of it goes first.
+        float first=-7.+1.7*(1.+.62*sin(.31*there+1.9*m)+.38*sin(.83*there-1.1*m));
+        run=min(run,max(first,throwAlone(there,m))+1.6*abs(there-x));
+      }
+      gl_FragColor=vec4(run,0.,0.,1.);
+    }`}));
+  spread.frustumCulled=false;
+  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,waves:waves_,lip,parts:[spread,surface,quad],draw() {
+    renderer.setRenderTarget(line);
+    renderer.render(spread,flat);
     renderer.setRenderTarget(waves_);
     renderer.setClearColor(0,0);
     renderer.render(surface,top);
@@ -1046,6 +1062,35 @@ function waveMaps(T,renderer,uniforms,fine) {
     renderer.setRenderTarget(null);
   }};
 }
+
+// The simulated sheet of gpu/lip.js as a mesh: its upper side, and its lower side one thickness
+// further in. A corner knows its column, its row and its side.
+function lipSheet(T,{columns,rows}) {
+  const corners=new Float32Array(6*columns*rows), index=[], lower=columns*rows;
+  for (let side=0;side<2;side++) for (let r=0;r<rows;r++) for (let c=0;c<columns;c++) corners.set([c,r,side],3*(side*lower+r*columns+c));
+  const quad=(a,b,c,d)=>index.push(a,b,c,b,d,c);
+  for (let c=0;c<columns-1;c++) {
+    for (let r=0;r<rows-1;r++) for (const side of [0,lower]) { const a=side+r*columns+c; quad(a,a+1,a+columns,a+columns+1); }
+    const tip=(rows-1)*columns+c;
+    quad(tip,tip+1,lower+tip,lower+tip+1);
+  }
+  const shape=new T.BufferGeometry();
+  shape.setAttribute('position',new T.BufferAttribute(corners,3));
+  shape.setIndex(new T.BufferAttribute(new Uint32Array(index),1));
+  return shape;
+}
+const lipVertex=`
+uniform highp sampler2D lipPlaces, lipNormals, lipWaters;
+vec3 lipPoint(out vec3 normal,out vec4 water,out float whole){
+  ivec2 cell=ivec2(position.xy);
+  vec4 place=texelFetch(lipPlaces,cell,0), faces=texelFetch(lipNormals,cell,0);
+  water=texelFetch(lipWaters,cell,0);
+  whole=faces.w;
+  normal=position.z>.5 ? -faces.xyz : faces.xyz;
+  // Tuck the root under the crest.
+  float root=1.-smoothstep(0.,1.5,position.y);
+  return place.xyz-position.z*place.w*faces.xyz-root*vec3(0.,.05,.07);
+}`;
 
 // Uneven crest, drawn only. Boards keep following the smooth surface.
 const ragShader=`
@@ -1166,17 +1211,16 @@ vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
     vec3 C;
     vec4 j=jetAnchor(x,line.x,clock,C);
     p=receiverAt(p,C,j,c,impact);
-    // Under a lip it takes about a second from the landing.
-    landed=mix(1.,smoothstep(0.,1.4,j.z-1.),smoothstep(0.,.25,abs(j.w)));
+    // Under a lip it rises once the sheet has come down, or it would stick out through it.
+    landed=mix(1.,smoothstep(.22,.95,j.z-1.+.09*sin(1.9*x+2.1*down+line.x)+.05*sin(4.3*x-1.7*down)),smoothstep(.02,.07,abs(j.w)));
   }
-  risen=mix(1.,smoothstep(.20,1.25,c.z)*landed,fray);
+  risen=mix(1.,smoothstep(.20,1.25,c.z),fray)*landed;
   strength=max(smoothstep(.10,.55,c.z),.9*impact)*pocket(vec2(x,-line.y+down));
   return p;
 }
 // Seconds since this column threw its lip, timed as in jetAnchor.
 float sinceThrow(float x,vec3 line){
-  float bank=crestBank(x,line.x), over=(phaseAt(x,bank,clock)-line.x)/omega;
-  float past=max(-7.,(.375-peelDrive(x,bank,clock-over,line.x))/peelGain);
+  float bank=crestBank(x,line.x), past=throwRun(x,line.x);
   return (phaseAt(x,bank-past,clock)-line.x)/omega;
 }
 float rollerLength(){ return 1.7*clamp(face,.6,3.4); }
@@ -1194,11 +1238,11 @@ vec3 frothColour(vec3 n,vec3 place,float open){
   c*=mix(vec3(1.),vec3(1.02,1.14,1.26),dark);
   return c+lit*sceneTint[5]*vec3(.44,.41,.365)*max(0.,(dot(n,sunDir)+.42)/1.42)*mix(.5,1.,open);
 }`;
-// Airborne water as short streaks along its projected flight, or soft mist.
+// Water off a board as short streaks along its projected flight.
 const airborneVertex=`
 uniform float pixelHeight;
 varying vec2 way,cut;
-varying float opacity,veil,grown;
+varying float opacity,grown;
 varying vec3 place;
 void emit(vec3 p,vec3 speed,float size,float amount){
   vec4 eye=viewMatrix*vec4(p,1.);
@@ -1206,18 +1250,18 @@ void emit(vec3 p,vec3 speed,float size,float amount){
   float px=.5*pixelHeight*projectionMatrix[1][1]*size/-eye.z;
   vec3 v=mat3(viewMatrix)*speed;
   vec2 s=vec2(1.,-1.)*(v.xy-eye.xy*v.z/eye.z);
-  way=s/(1.2+length(s))*(1.-.22*veil);
+  way=s/(1.2+length(s));
   opacity=amount*min(1.,px*.7)*smoothstep(1.,2.5,-eye.z);
   place=p;
   grown=smoothstep(14.,44.,px);
-  gl_PointSize=clamp(px,1.5,veil>.5 ? 160. : 64.);
+  gl_PointSize=clamp(px,1.5,64.);
   gl_Position=projectionMatrix*eye;
 }`;
 const airborneFragment=`
 uniform sampler2D foamTile;
 uniform float directSun;
 varying vec2 way,cut;
-varying float opacity,veil,grown;
+varying float opacity,grown;
 varying vec3 place;
 void main(){
   vec2 p=2.*gl_PointCoord-1.;
@@ -1225,15 +1269,13 @@ void main(){
   if(r>1.) discard;
   vec2 a=(way+vec2(1.e-4,0.))/(l+1.e-4);
   vec2 q=vec2(dot(p,a),dot(p,vec2(-a.y,a.x))/mix(1.,.24,l));
-  // Mist is torn into threads along the wind, never a round cloud.
-  vec3 f=texture2D(foamTile,cut+mix(p*.07,vec2(.045,.20)*vec2(dot(p,a),dot(p,vec2(-a.y,a.x))),veil)).rgb;
+  vec3 f=texture2D(foamTile,cut+p*.07).rgb;
   // A small sprite is one drop drawn out by its flight. Only a large one has
   // room for a cluster of them.
   float one=1.-smoothstep(0.,1.,length(q)), many=smoothstep(.34,.70,.55*f.b+.5*f.r);
   float streak=one*one*mix(1.7,2.2*many,grown);
-  float mist=(1.-r*r)*max(0.,1.-dot(q,q)*.5)*smoothstep(.50,.86,.6*f.b+.5*f.r);
   vec3 c=vec3(.70,.77,.82)*sceneTint[6]+directSun*sceneTint[5]*vec3(.33,.29,.24);
-  gl_FragColor=vec4(air(c,place,1.),min(1.,opacity*mix(streak,mist,veil)));
+  gl_FragColor=vec4(air(c,place,1.),min(1.,opacity*streak));
 }`;
 function whitewater(T,uniforms,{columns,rows,clumps}) {
   const group=new T.Group();
@@ -1424,8 +1466,8 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
       }`
   })));
   // Billows of spray and foam. Soft and overlapping, so the heap has no
-  // outline of its own. They erupt where the lip has just landed and roll
-  // lower as the bore ages.
+  // outline of its own. They heap up where the lip has just landed and roll
+  // lower as the bore ages. What flies higher is simulated in gpu/surf.js.
   const cloud=[];
   const puffs=Math.round(clumps*2.2);
   for (let i=0;i<puffs;i++) {
@@ -1453,7 +1495,7 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         vec3 p=onRoller(x,line,down,strength,H);
         if(strength<.1) return;
         float tall=min(2.8,H), fresh=exp(-max(0.,sinceThrow(x,line)-.35)/1.5);
-        float heap=h.z*h.z*(.07+.98*fresh)*(1.-.75*smoothstep(.15,.7,h.y));
+        float heap=h.z*h.z*(.07+.36*fresh)*(1.-.75*smoothstep(.15,.7,h.y));
         p.y+=tall*(.08+heap*(.55+1.8*u*(1.-u)));
         p.x+=.5*(h.x-.5)*u;
         p.xz+=.10*windVelocity*u*heap;
@@ -1501,94 +1543,13 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
     group.add(new T.Points(g,new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,
       vertexShader:waves+rollerShader+airborneVertex+main,fragmentShader:atmosphere+airborneFragment})));
   };
-  // Bursts of 48 drops share a throw and line up into streaks. Four more
-  // points per burst are mist, marked by z >= 1.
-  const bursts=Math.round(clumps*.10), jets=[];
-  for (let b=0;b<bursts;b++) {
-    const u=2*(b+.5)/bursts-1, x=u*(30+40*u*u), s=random();
-    for (let i=0;i<52;i++) jets.push(x,s,i<48 ? (i+random())/48.01 : 1+random());
-  }
-  airborne(jets,`
-    void main(){
-      gl_Position=vec4(2.,2.,2.,1.);
-      gl_PointSize=1.; opacity=0.; veil=step(1.,position.z);
-      if(incidence.y<.38 || face<=.35) return;
-      float span=(.85+.6*fract(position.y*17.))*(1.+.9*veil);
-      float turn=clock/span+position.y, age=fract(turn)*span;
-      float gen=floor(mod(turn,512.));
-      vec3 h=fract(sin(vec3(127.1,269.5,419.2)*(gen*.137+position.y))*43758.5453);
-      vec3 g=fract(sin(vec3(91.7,173.3,311.9)*(position.z+position.y*7.+gen*.031))*24634.6345);
-      float x=position.x+3.*(h.x-.5)+1.3*(g.y-.5);
-      vec3 line=crestLine(x,step(.5,fract(position.y*53.)));
-      float strength,H, toe=step(.70,h.y);
-      vec3 p=onRoller(x,line,(mix(-.10+.22*h.z,.58,toe)+.05*(g.x-.5))*rollerLength(),strength,H);
-      if(strength<.12) return;
-      float fresh=exp(-max(0.,sinceThrow(x,line)-.35)/1.3);
-      float tall=min(2.8,H), power=(.14+.86*h.z*h.z)*mix(1.,.38,toe)*(.62+.95*fresh);
-      cut=g.xy*7.;
-      p.y+=.10*tall*strength;
-      if(veil>.5){
-        float u=age/span;
-        vec3 v=vec3(.5*windVelocity.x+1.2*(g.y-.5),tall*(.25+.55*power)/span,.5*windVelocity.y-.12*omega/k);
-        p+=vec3((g.x-.5)*4.*tall,tall*.10,0.)+age*v;
-        emit(p,v,tall*(.38+.95*u),.16*strength*smoothstep(0.,.15,u)*(1.-smoothstep(.3,1.,u)));
-        return;
-      }
-      // The strongest throws clear the crest by about .7 H.
-      float top=sqrt(19.62*tall*(.06+.64*power)), up=top*(.30+.70*g.x);
-      vec3 v=vec3(top*(.75*(h.x-.5)+.30*(g.y-.5)),up,top*(.40*(h.y-.45)+.25*(g.z-.5))-.10*omega/k);
-      v.xz+=.22*age*windVelocity;
-      float flight=age*4.905/max(.2,up);
-      if(flight>1.25) return;
-      p+=age*vec3(v.x,up-4.905*age,v.z);
-      v.y=up-9.81*age;
-      float size=(.014+.085*g.y*g.y*g.y*g.y*g.y)*min(2.,tall)*(1.+.5*flight);
-      emit(p,v,size,.95*strength*smoothstep(0.,.06,age)*(1.-smoothstep(.75,1.25,flight)));
-    }`);
-  // The crest feathers just before and while it throws. Fine drops tear off
-  // the edge, hang and fall behind it as the wave runs on beneath them.
-  const fringe=[];
-  for (let i=0;i<Math.round(clumps*2.4);i++) {
-    const u=2*random()-1;
-    fringe.push(u*(24+36*u*u),random(),random());
-  }
-  airborne(fringe,`
-    void main(){
-      gl_Position=vec4(2.,2.,2.,1.);
-      gl_PointSize=1.; opacity=0.; veil=step(.88,position.z);
-      if(incidence.y<.38 || face<=.5) return;
-      float span=.55+.65*fract(position.y*17.), turn=clock/span+position.y, age=fract(turn)*span;
-      vec3 g=fract(sin(vec3(91.7,173.3,311.9)*(position.z*3.+position.y*7.+floor(mod(turn,512.))*.031))*24634.6345);
-      float x=position.x;
-      vec3 line=crestLine(x,step(.5,fract(position.y*53.)));
-      // Tufts: some stretches of the edge tear while others stay smooth.
-      float since=sinceThrow(x,line)-age, tuft=texture2D(foamTile,vec2(x*.055+line.x,.09*clock)).b;
-      float tearing=smoothstep(-6.,-.6,since)*(1.-smoothstep(1.1,2.6,since))*smoothstep(.34,.60,tuft);
-      if(tearing<.02) return;
-      float group=crestGroup(x,line.x), shift=outerShift(x,group), bank=bankAt(x)+shift;
-      float over=(phaseAt(x,bank,clock)-line.x)/omega;
-      float past=max(0.,(.375-peelDrive(x,bank,clock-over,line.x))/peelGain);
-      float live=sampleProfile(x,past,group,shift).y*(1.-smoothstep(16.,30.,past));
-      float strength,H;
-      vec3 p=onRoller(x,line,.02*rollerLength(),strength,H);
-      live*=tearing*mix(.4,1.,pitching)*smoothstep(.45,1.2,H);
-      if(live<.02) return;
-      float up=(.35+2.7*g.x*g.x*g.x)*sqrt(min(2.8,H)*.5);
-      vec3 v=vec3(.9*(g.y-.5),up,-(.10+.40*g.z)*omega/k);
-      v.xz+=.35*age*windVelocity;
-      p+=age*vec3(v.x,up-3.6*age,v.z);
-      cut=g.xy*7.;
-      float u=age/span, fade=smoothstep(0.,.08,u)*(1.-smoothstep(.5,1.,u));
-      if(veil>.5) emit(p,vec3(v.x,up-7.2*age,v.z),(.25+.55*u)*min(2.2,H),.10*live*fade*smoothstep(-2.2,-.3,since));
-      else emit(p,vec3(v.x,up-7.2*age,v.z),.011+.045*g.y*g.y*g.y,.90*live*fade);
-    }`);
   // A planing board throws a fan off each rail. Reads the wakes only.
   const fan=[];
   for (let i=0;i<Math.min(4200,clumps);i++) fan.push(i%2,random(),random());
   airborne(fan,`
     void main(){
       gl_Position=vec4(2.,2.,2.,1.);
-      gl_PointSize=1.; opacity=0.; veil=0.;
+      gl_PointSize=1.; opacity=0.;
       vec4 w=position.x<.5 ? wakes[0] : wakes[1], unused;
       if(abs(w.w)<.02) return;
       vec3 g=fract(sin(vec3(91.7,173.3,311.9)*(position.z+position.y*7.))*24634.6345);
@@ -2212,7 +2173,9 @@ vec3 slopeFrom(vec3 s,float energy){
   return vec3(m*sqrt(energy),energy*max(0.,s.b*${(slopeRange**2).toFixed(1)}-dot(m,m)));
 }
 #ifdef JET
-varying float jetU, jetGap;
+varying vec4 jetWater;     // along the crest and along the stream in metres, thickness, how whole
+varying float jetU;        // 0 at the crest, 1 at the tip
+varying float jetHere;     // 1 where both columns of a triangle carry a sheet of the same wave
 #endif
 uniform float face, wind, alongshore, k, omega, pixelHeight;
 ${swashLayer}
@@ -2220,7 +2183,7 @@ uniform mat4 projectionMatrix;
 #ifndef JET
 varying vec3 rest, swellNormal;
 #else
-varying vec3 jetSection;
+varying vec3 jetNormal;
 #endif
 varying vec3 world;
 varying vec4 crest;
@@ -2345,11 +2308,11 @@ void main(){
 #endif
   float resolved=(1.-smoothstep(.75,2.5,footprint))*exp(-footprint*footprint/24.);
 #ifdef JET
-  vec3 n=normalize(cross(dFdx(world),dFdy(world)));
-  vec2 crossSection=jetSection.yz/max(.0001,length(jetSection.yz));
-  float facingSide=dot(n.yz,crossSection);
-  n=normalize(mix(n,vec3(n.x,sign(facingSide)*length(n.yz)*crossSection),
-                  jetSection.x*smoothstep(.1,.3,abs(facingSide))));
+  // Round the rim, where the upper side turns into the lower one.
+  vec3 n=normalize(jetNormal+vec3(0.,.002,.01));
+  // Water that is drawn out shows ribs along the stream.
+  vec3 rib=windLayer(jetWater.xy*vec2(.42,.055),dFdx(jetWater.xy)*vec2(.42,.055),dFdy(jetWater.xy)*vec2(.42,.055),1.);
+  n=normalize(n+vec3(.075*rib.x,.03*rib.y,0.)*smoothstep(.02,.3,jetU));
   float underside=1.-smoothstep(-.2,.2,n.y);
 #else
   vec3 n = normalize(mix(vec3(0.,1.,0.),swellNormal,resolved));
@@ -2608,10 +2571,12 @@ void main(){
 #ifndef JET
   c=mix(c,vec3(.035,.145,.135)*fillLight,.15*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #else
-  // The sheet thins toward its edge and lets the sky and sun through.
-  float thin=smoothstep(.15,.95,jetU);
-  vec3 sheet=mix(vec3(.025,.115,.108),vec3(.085,.235,.200)*mix(fillLight,sunLight,.6*backlight),thin*(.45+.55*backlight));
-  c=mix(c,sheet,max(underside*.62,.50*thin));
+  // The thinner the sheet, the more of the sky and the sun comes through.
+  float thin=exp(-5.5*jetWater.z);
+  // Below it hangs in the light that the face throws back, and in what comes from above.
+  vec3 passes=mix(fillLight,sunLight,.35+.5*backlight)*(1.-.45*shade);
+  vec3 sheet=mix(vec3(.050,.170,.160),vec3(.150,.345,.300),thin)*passes*(1.+.35*backlight);
+  c=mix(c,sheet,mix(.45*thin,.86,underside));
 #endif
   // The normal reflecting the sun into the eye bisects the two directions.
   // Evaluate unresolved Cox-Munk slopes there. The glitter path narrows
@@ -2633,7 +2598,8 @@ void main(){
       smoothstep(.12*reach+.53*(front-reach),front,cycle-elapsed));
   // Positive current goes to the right when facing the open sea.
 #ifdef JET
-  vec2 driftFoam = p;
+  // Its bubbles and streaks move with the water it is made of.
+  vec2 driftFoam = jetWater.xy+vec2(alongshore,1.12)*clock;
   float inshore=0.;
 #else
   // Residual bubbles follow the orbital excursion of the surface grid.
@@ -2652,7 +2618,11 @@ void main(){
   // height along the front too, including the overturning sheet.
   // Bigger waves stir up bigger cells. The passing water draws them out along the shore.
   float boils=mix(2.6,2.1,smoothstep(.5,3.,face));
+#ifdef JET
+  vec2 film=boils*jetWater.xy*vec2(1.,.55);
+#else
   vec2 film=boils*(pulled*vec2(1.3,1.)-vec2(0.,world.y*.78));
+#endif
   // What a pixel spans of it, from the same smooth footprint as the ripples.
   float pixel=boils*max(length(pixelX.xz*vec2(.52,1.)-vec2(0.,.78*pixelX.y)),length(pixelY.xz*vec2(.52,1.)-vec2(0.,.78*pixelY.y)));
   // Seed the next pass with the remaining bubbles from the previous one.
@@ -2691,6 +2661,9 @@ void main(){
   // and eddies have carried it. Further out the same foam is estimated from the phase.
   vec2 place=(world.xz-foamFrame.xy)/foamFrame.zw+.5;
   float simulated=smoothstep(0.,.05,min(min(place.x,place.y),min(1.-place.x,1.-place.y)));
+#ifdef JET
+  simulated=0.;
+#endif
   if(simulated>0.){
     vec4 left_=textureLod(foamField,place,0.);
     float fresh=smoothstep(.02,.85,left_.r*(.72+.42*eddy)), lace=left_.g*(.36+.66*eddy)*mix(1.,.66,smoothstep(1.5,11.,left_.b));
@@ -2732,6 +2705,11 @@ void main(){
   // Split sky fill from diffuse sunlight on the aerated face.
   float litFoam=directSun*(1.-shade);
   float slopeLight=(dot(foamN,sunDir)+.25)/1.25;
+#ifdef JET
+  // Loose water is lit through and from both sides.
+  litFoam*=.55;
+  foamN.y=abs(foamN.y);
+#endif
   // Many bubble walls scatter the light. Shadows fill with blue skylight,
   // and a thin film lets the water through.
   vec3 fill=mix(vec3(.40,.52,.59),vec3(.66,.74,.79),.5+.5*foamN.y);
@@ -2781,10 +2759,12 @@ void main(){
   // The land draws the last film itself, as water over sand.
   float alpha=mix(smoothstep(.03,.34,column),1.,shoal);
 #ifdef JET
-  // Let the aerated edge thin into filaments before it leaves the sheet.
-  vec2 rim=vec2(world.x,jetU);
-  float drop=.62*noiseAt(rim*vec2(12.,9.))+.38*noiseAt(rim*vec2(60.,52.));
-  alpha=smoothstep(0.,.05,jetU)*(1.-smoothstep(.75+.19*drop,1.,jetU))*smoothstep(.01,.085,jetGap);
+  // Torn water hangs together in strands along the stream until they part as well.
+  vec2 rim=jetWater.xy;
+  float strands=.50*noiseAt(rim*vec2(3.1,.9))+.32*noiseAt(rim*vec2(9.,2.6)+4.)+.18*noiseAt(rim*vec2(27.,11.));
+  float hold=jetWater.w*(1.-.55*smoothstep(.84,1.,jetU));
+  alpha=smoothstep(-.10,.10,hold-.95*strands);
+  if(alpha<.03 || jetHere<.999) discard;
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
 }`;
@@ -7645,59 +7625,28 @@ function oceanScene(T, canvas, opened, createRenderer) {
   sea.material.blendSrc=T.SrcAlphaFactor;
   sea.material.blendDst=T.OneMinusSrcAlphaFactor;
   sea.renderOrder=.5;
-  const lipMesh=new T.Mesh(new T.PlaneGeometry(2*lipHalf,1,volume ? 400 : 240,22),new T.ShaderMaterial({
+  const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
+  Object.assign(uniforms,{lipPlaces:{value:null},lipNormals:{value:null},lipWaters:{value:null},throws:{value:null}});
+  const lipShape=lipSheet(T,maps);
+  const lipMesh=new T.Mesh(lipShape,new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,extensions:{derivatives:true},
-    transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:waves+ragShader+`
-    varying float jetU, jetGap;
-    varying vec3 world, jetSection;
-    varying float sourceFoam,impactFoam,frontAge,section;
-    varying vec3 spilled;
-    varying vec4 crest;
+    transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:lipVertex+`
+    varying vec4 jetWater, crest;
+    varying float jetU, jetHere, sourceFoam, impactFoam, frontAge, section;
+    varying vec3 world, jetNormal, spilled;
     void main(){
-      float x=position.x;
-      float m=carrier(phaseAt(x,bankAt(x),clock));
-      vec3 C;
-      vec4 j=jetAnchor(x,m,clock,C);
-      // Continue around the tip into the cavity. Table 2 constrains the
-      // upper surface only. Concentrate return samples near the free edge.
-      float row=uv.y*22.;
-      float back=clamp((row-13.)/9.,0.,1.);
-      float u=clamp((row-1.)/12.,0.,1.)-back*back;
-      float w=j.w*smoothstep(.15,.25,j.z)*(1.-smoothstep(1.28,1.68,j.z));
-      float t=clamp(j.z,0.,1.);
-      float f=u*u*(.407171+u*(.442205+.150623*u));
-      float buried=1.-step(.5,row);
-      world=C;
-      float formed=j.x/.704023;
-      world.y+=.04*formed*smoothstep(.6,1.4,formed)*(1.-smoothstep(55.,80.,abs(x)))*crestRag(x,m).x;
-      float scallop=j.y*w*jetEdge(x,t);
-      world.y+=scallop*pow(u,4.);
-      world.z-=.07*buried*w;
-      vec2 tip=j.xy*w*jetTip(t);
-      world.z+=tip.x*(u-.11*back);
-      world.y-=tip.y*(f+back*(.23+.21*back));
-      // From contact onward let the sheet settle into the receiving face.
-      float collapse=smoothstep(1.,1.28,j.z);
-      float floorY=C.y-j.y*w*(cavity(u-.11*back)+.05+.19*u);
-      world.y=mix(world.y,min(world.y,floorY),collapse)-.09*buried*w;
-      // Analytic cross-section tangent of the pitching sheet. Keep the
-      // recovered triangle normal as it rolls onto the underside.
-      float slope=tip.y*u*(.814342+u*(1.326615+.602492*u))-4.*scallop*u*u*u;
-      jetSection=vec3((1.-collapse)*(1.-smoothstep(0.,.2,back)),tip.x,slope);
-      // Build aeration with the scalloped edge. At inception the entire
-      // jet folds into a narrow line and cannot carry a full strip of foam.
-      crest=vec4(0.,.12+.70*smoothstep(.35,1.,u)*smoothstep(.23,.7,t)+.36*smoothstep(.94,1.22,j.z),0.,1.);
-      // The skirt tucks under the crest. Fade across the root so its
-      // steep containment face never draws a dark line on the surface.
-      jetU=u-buried;
-      // The sheet can meet the rising water anywhere along its span,
-      // well before the free edge disappears. Fade across that seam.
-      float s=(world.z-C.z)/max(.01,j.x*j.w);
-      float splash=jetSplash(s,j.z,smoothstep(.9,1.08,j.z));
-      float receiver=C.y-j.y*j.w*(cavity(s)-.25*splash*smoothstep(1.,1.13,j.z));
-      jetGap=mix(1.,(world.y-receiver)/max(.25,j.y*j.w),smoothstep(.94,1.04,j.z))*smoothstep(.10,.35,w);
+      vec4 water;
+      float whole;
+      world=lipPoint(jetNormal,water,whole);
+      // Over the stream it left in, not over the sheet it was drawn out to.
+      jetU=water.y/${(maps.rows-1).toFixed(1)};
+      float thick=texelFetch(lipPlaces,ivec2(position.xy),0).w;
+      jetWater=vec4(water.x,.30*water.y,thick,whole);
+      // Air is drawn in where the sheet is thin and tears.
+      crest=vec4(0.,.08+.50*smoothstep(.72,1.,jetU)+.55*(1.-smoothstep(.35,.98,whole))+.22*(1.-smoothstep(.008,.05,thick))*smoothstep(.2,.8,jetU),0.,1.);
       sourceFoam=0.; frontAge=0.; section=0.; spilled=vec3(0.);
-      impactFoam=smoothstep(.85,1.1,j.z)*smoothstep(.42,.95,u)*(1.-collapse);
+      impactFoam=.8*smoothstep(1.5,2.,water.w);
+      jetHere=water.z;
       gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
     }`}));
   lipMesh.frustumCulled=false;
@@ -7853,9 +7802,26 @@ function oceanScene(T, canvas, opened, createRenderer) {
       }`,
     fragmentShader:'void main(){gl_FragColor=vec4(1.);}'}));
   swellCaster.frustumCulled=false;
-  const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
+  const lipCaster=new T.Mesh(lipShape,new T.ShaderMaterial({
+    uniforms,side:T.DoubleSide,colorWrite:false,polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:3,
+    vertexShader:lipVertex+`
+      varying float whole, here;
+      void main(){
+        vec3 normal;
+        vec4 water;
+        vec3 p=lipPoint(normal,water,whole);
+        here=water.z;
+        gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+      }`,
+    fragmentShader:`
+      varying float whole, here;
+      void main(){ if(whole<.45 || here<.999) discard; gl_FragColor=vec4(1.); }`}));
+  lipCaster.frustumCulled=false;
+  swellCaster.add(lipCaster);
   const surf=renderer.simulate(T,renderer,{uniforms,maps,fine:volume,shade:{vp:()=>uniforms.swellVP.value,depth:()=>uniforms.swellDepth.value}});
   uniforms.foamFrame.value.set(field.x,field.z,field.width,field.depth);
+  uniforms.throws.value=maps.throws;
+  ['lipPlaces','lipNormals','lipWaters'].forEach((name,i)=>uniforms[name].value=surf.sheet[i]);
   waterGroup.add(surf.spray);
   const riderAt=new T.Vector3(), extent=new T.Box3();
   const ashore=beachgoers(T,waterGroup,uniforms), life=streetLife(T,waterGroup,uniforms), ahead=new T.Vector3(), feet=new T.Vector3();
@@ -8473,7 +8439,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       camera.lookAt(focus.x,floor,focus.z);
       camera.updateMatrixWorld();
       if (S.overview && !idle) { $('toCoast').hidden=fitted; overview.draw(w,h,view.r); }
-      lipMesh.visible=uniforms.face.value>1 && uniforms.pitching.value>0 && uniforms.incidence.value.y>=.3;
+      lipCaster.visible=lipMesh.visible=uniforms.face.value>1 && uniforms.pitching.value>0 && uniforms.incidence.value.y>=.3;
       puffs.visible=uniforms.face.value>.35 && camera.position.lengthSq()<260*260;
       surf.spray.visible=uniforms.face.value>.25;
       uniforms.cloudSteps.value=budget<800000 ? 3 : 5;
@@ -8487,8 +8453,8 @@ function oceanScene(T, canvas, opened, createRenderer) {
         paddle(lineup);
         simplified(true);
         windSea.update();
-        castShadows();
         surf.update([beach.spot.id,S.day,S.hour].join());
+        castShadows();
       }
       reflectCoast(focus,floor,near);
       // From above, a 20 cm limb at this distance spans at most 2.5 px.
