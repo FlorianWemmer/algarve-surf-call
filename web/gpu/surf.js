@@ -302,7 +302,7 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
   const once=(key,make)=>{ if (!groups.has(key)) { if (groups.size>24) groups.clear(); groups.set(key,make()); } return groups.get(key); };
   function advance(dt,throwing) {
     step++;
-    maps.draw(dt);
+    maps.draw(throwing);
     fill(dt);
     const waves=renderer.picture(maps.waves.texture), lip=renderer.picture(maps.lip.texture);
     const encoder=device.createCommandEncoder(), pass=encoder.beginComputePass();
@@ -329,15 +329,16 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
     queue.writeTexture({texture:fields[turn]},zero,{bytesPerRow:8*cells[0]},cells);
     queue.submit([encoder.finish()]);
   }
-  // Bring the white water to the time of the clock. After a jump, another hour or another beach
-  // it lives through the last seconds quickly, so that no picture starts without foam.
+  // Bring the white water to the time of the clock. After a jump or at another beach it lives
+  // through the last half minute quickly, so that no picture starts without foam. Another hour
+  // of the same beach goes on with the foam that lies there.
   function update(key) {
     const now=uniforms.clock.value, passed=now-(last?.time ?? -1e9);
     if (!last || last.key!==key || passed<0 || passed>.5) {
       clear();
-      const warm=60, coarse=.4;
-      for (let t=warm;t>1.6;t-=coarse) { uniforms.clock.value=now-t; advance(coarse,false); }
-      for (let i=39;i>=0;i--) { uniforms.clock.value=now-.04*i; advance(.04,true); }
+      const warm=30, coarse=.6;
+      for (let t=warm;t>1.4;t-=coarse) { uniforms.clock.value=now-t; advance(coarse,false); }
+      for (let i=23;i>=0;i--) { uniforms.clock.value=now-.06*i; advance(.06,true); }
       uniforms.clock.value=now;
     } else if (passed>0) advance(passed,true);
     last={time:now,key};

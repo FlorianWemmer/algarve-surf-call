@@ -399,6 +399,22 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     }
     for (const child of object.children) collect(child,camera,items,background);
   }
+  // A large mesh can say which part of it lies where: g.cells=[{start,count,box}], in triangles'
+  // corners or in instances. Only what the camera can see is drawn. g.shifted moves a box to where
+  // the shader puts its corners.
+  const box=new T.Box3(), cells=[];
+  function seen(g,object) {
+    cells.length=0;
+    for (const cell of g.cells) {
+      box.copy(cell.box);
+      g.shifted?.(box);
+      if (!frustum.intersectsBox(box.applyMatrix4(object.matrixWorld))) continue;
+      const last=cells[cells.length-1];
+      if (last && last.start+last.count===cell.start) last.count+=cell.count;
+      else cells.push({start:cell.start,count:cell.count});
+    }
+    return cells;
+  }
   const view=new T.Vector2();
   function render(root,camera) {
     if (root.matrixWorldAutoUpdate) root.updateMatrixWorld();
@@ -415,7 +431,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     const pass=encoder.beginRenderPass({
       colorAttachments:s.format ? [{view:s.many ?? s.view,...s.many ? {resolveTarget:s.view} : {},clearValue:{r:back.r,g:back.g,b:back.b,a:root.background?.isColor ? 1 : clearColour.a},
         loadOp:clears ? 'clear' : 'load',storeOp:s.many && !api.continues ? 'discard' : 'store'}] : [],
-      ...s.depth ? {depthStencilAttachment:{view:s.depth,depthClearValue:1,depthLoadOp:clears || clearsDepth ? 'clear' : 'load',depthStoreOp:s.single || s.samples===1 || api.continues ? 'store' : 'discard'}} : {}});
+      ...s.depth ? {depthStencilAttachment:{view:s.depth,depthClearValue:1,depthLoadOp:clears || clearsDepth ? 'clear' : 'load',depthStoreOp:s.single && api.keepsDepth || s.samples===1 || api.continues ? 'store' : 'discard'}} : {}});
     clearsDepth=false;
     s.drawn=true;
     let used=0, last=null;
@@ -423,6 +439,8 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
       const g=object.geometry, p=program(m), {wires,found}=pipeline(p,object,m,side,s);
       const count=object.isInstancedMesh ? object.count : g.isInstancedBufferGeometry ? g.instanceCount : 1;
       if (!count) return;
+      const parts=g.cells && seen(g,object);
+      if (parts && !parts.length) return;
       watch(g);
       if (found.gpu!==last) pass.setPipeline(last=found.gpu);
       modelView.multiplyMatrices(camera.matrixWorldInverse,object.matrixWorld);
@@ -461,8 +479,10 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
       else if (g.index) {
         const b=upload(g.index,true);
         pass.setIndexBuffer(b.gpu,b.format);
-        pass.drawIndexed(Math.min(g.index.count-range.start,range.count),count,range.start);
-      } else pass.draw(Math.min(position.count-range.start,range.count),count,range.start);
+        if (parts) for (const part of parts) pass.drawIndexed(part.count,count,part.start);
+        else pass.drawIndexed(Math.min(g.index.count-range.start,range.count),count,range.start);
+      } else if (parts) for (const part of parts) pass.draw(position.count,part.count,0,part.start);
+      else pass.draw(Math.min(position.count-range.start,range.count),count,range.start);
     };
     for (const list of items) for (const item of list) {
       // Drawn by a simulation from its own buffers.
@@ -471,7 +491,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
       else draw(item,item.m.side);
     }
     pass.end();
-    if (s.single) resolveDepth(encoder,s);
+    if (s.single && api.keepsDepth) resolveDepth(encoder,s);
     if (s.colour?.mipLevelCount>1) mipmaps(s.colour,encoder);
     if (used) queue.writeBuffer(ring,0,staging,0,used);
     queue.submit([encoder.finish()]);
@@ -503,6 +523,8 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     device,autoClear:true,main:null,
     // Set while a second pass will go on drawing into the same picture.
     continues:false,
+    // Whether a pass after this one reads the depth of a multisampled picture.
+    keepsDepth:true,
     capabilities:{maxTextureSize:device.limits.maxTextureDimension2D},
     render,compile,pour,present,picture,surface,
     // A texture that a compute pass fills, for shaders that read it as any other.
