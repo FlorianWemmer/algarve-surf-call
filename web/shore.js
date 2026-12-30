@@ -49,6 +49,36 @@ function metresAfter(t,metres,speed,ramp) {
   return .5*rate*most*most+speed*(t-most);
 }
 
+// How a car that keeps `speed` on the straight takes a way: no more than 2 m/s² across in a bend, braking at
+// 2 m/s² before it and speeding up at 1.2 m/s² after. Measured in metres at full speed (speed times the seconds),
+// so that cars in a row keep their gaps in time and slow down where the car ahead did.
+function paceWay(way,speed,back=false) {
+  const n=Math.max(1,Math.ceil(way.length)), step=way.length/n, v=new Float32Array(n+1), u=new Float32Array(n+1);
+  const at=i=>way.point(back ? way.length-i*step : i*step);
+  for (let i=0;i<=n;i++) {
+    const a=at(i-4/step), b=at(i), c=at(i+4/step), ab=Math.hypot(a.x-b.x,a.z-b.z), bc=Math.hypot(c.x-b.x,c.z-b.z), ca=Math.hypot(a.x-c.x,a.z-c.z);
+    const area=Math.abs((b.x-a.x)*(c.z-a.z)-(c.x-a.x)*(b.z-a.z))/2, radius=area>1e-6 ? ab*bc*ca/(4*area) : Infinity;
+    v[i]=Math.min(speed,Math.sqrt(2*radius));
+  }
+  for (let i=1;i<=n;i++) v[i]=Math.min(v[i],Math.sqrt(v[i-1]**2+2*1.2*step));
+  for (let i=n;i--;) v[i]=Math.min(v[i],Math.sqrt(v[i+1]**2+2*2*step));
+  for (let i=1;i<=n;i++) u[i]=u[i-1]+2*speed*step/(v[i-1]+v[i]);
+  return {total:u[n],
+    // Whether the car brakes there: the stop lamps light up.
+    braking:s=>{ const i=Math.min(n-1,Math.max(0,Math.floor(s/step))); return v[i+1]<v[i]-.02*step; },
+    // Metres at full speed to reach a point of the way, and the point after some of them.
+    cruise:s=>{ const t=Math.min(n,Math.max(0,s/step)), i=Math.min(n-1,Math.floor(t)); return u[i]+(u[i+1]-u[i])*(t-i); },
+    metres:m=>{
+      if (m<=0) return 0;
+      if (m>=u[n]) return way.length;
+      let lo=0, hi=n;
+      while (hi-lo>1) { const mid=(lo+hi)>>1; if (u[mid]<=m) lo=mid; else hi=mid; }
+      // Even acceleration across the step, the same as the time it takes above.
+      const t=(m-u[lo])/speed, a=v[lo], rate=(v[lo+1]**2-a*a)/(2*step);
+      return (lo+Math.min(1,Math.max(0,a*t+.5*rate*t*t)/step))*step;
+    }};
+}
+
 // The stages of one round, in order. The long ones are walked or paddled, the others have a fixed length.
 const visitStages=['drive','alight','change','unload','walk','look','leash','wade','mount','out','sit','in','dismount','leave','load','undress','rest','board','away','gone'];
 const fixedStages={alight:6,change:36,unload:4,look:26,leash:7,mount:2.4,dismount:2.4,load:4,undress:30,rest:40,board:6,gone:12};
@@ -686,7 +716,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     const place=([x,q])=>({x:x-lateral,z:-29-q+offset});
     // The more people in the water, the fuller the car park behind it.
     const full=Math.min(.86,.26+.016*(crowd ?? 0));
-    roads=access.through.map((way,n)=>({way:trackWay(way.map(place),9),n})).filter(r=>r.way.length>200);
+    roads=access.through.map((way,n)=>({way:trackWay(way.map(place),9),n,pace:[]})).filter(r=>r.way.length>200);
     // Nobody parks where others drive or walk: the lanes of the traffic, the ways of the surfers and their cars.
     const lanes=new Map();
     const keep=p=>{
@@ -743,11 +773,14 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     }
     for (const mesh of [pines,palms,lamps]) flush(mesh);
   }
-  // Every road has its cars both ways, with long gaps, forever. All in one direction drive at the same speed.
+  // Every road has its cars both ways, with long gaps, forever. All in one direction drive at the same speed,
+  // and slow down for the same bends.
   function passing(n,j,clock) {
-    const {way,n:id}=roads[n], back=j%2, k=8*id+j, speed=9.5+2.5*hashed(2*id+back+.1), loop=way.length+1300;
-    const t=clock*speed+loop*(j/8+.09*hashed(k+.3)), round=Math.floor(t/loop), s=t-loop*round;
-    if (s>=way.length || hashed(k+17*round+.8)<.35) return null;
+    const road=roads[n], {way,n:id}=road, back=j%2, k=8*id+j, speed=9.5+2.5*hashed(2*id+back+.1);
+    const pace=road.pace[back]??=paceWay(way,speed,!!back), loop=pace.total+1300;
+    const t=clock*speed+loop*(j/8+.09*hashed(k+.3)), round=Math.floor(t/loop), run=t-loop*round;
+    if (run>=pace.total || hashed(k+17*round+.8)<.35) return null;
+    const s=pace.metres(run);
     const pick=hashed(k+5*round), kind=pick<.5 ? 0 : pick<.7 ? 1 : 2;
     const at=s=>{ const p=way.at(back ? way.length-s : s,back ? -1.55 : 1.55); if (back) p.yaw+=Math.PI; return {...p,kind}; };
     // Who would run into a surfer's car or into the traffic of another road stays at home. One look per passage.
@@ -756,13 +789,13 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
       let clear=true;
       if (rounds.size>200) rounds.clear();
       for (let q=0;q<way.length && clear;q+=5) {
-        const p=at(q), when=(q+loop*(round-j/8-.09*hashed(k+.3)))/speed, meets=other=>other && boxesTouch(p,other,.6);
+        const p=at(q), when=(pace.cruise(q)+loop*(round-j/8-.09*hashed(k+.3)))/speed, meets=other=>other && boxesTouch(p,other,.6);
         clear=!trips.some(trip=>!trip.mate && meets(tripAt(trip,when).car));
         for (let m=0;m<n && clear;m++) for (let i=0;i<8 && clear;i++) clear=!meets(passing(m,i,when));
       }
       rounds.set(key,clear);
     }
-    return rounds.get(key) ? {...at(s),roll:s,lights:1,paint:paints[Math.floor(hashed(k+3*round+.2)*paints.length)]} : null;
+    return rounds.get(key) ? {...at(s),roll:s,lights:1,brake:pace.braking(s) ? 1 : 0,paint:paints[Math.floor(hashed(k+3*round+.2)*paints.length)]} : null;
   }
   function move(route,clock,eye,ahead) {
     // Nothing of this is seen from high above or far behind the camera.
