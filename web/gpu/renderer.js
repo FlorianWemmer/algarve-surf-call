@@ -1,0 +1,520 @@
+// The 3D scene on WebGPU. Implements the part of THREE.WebGLRenderer that web/ocean.js uses and
+// keeps three.js for the scene graph, cameras, geometry and maths. The shaders come from
+// shaders.json, translated from the GLSL of the scene by research/lab/gpu/wgsl.py.
+//
+// Pictures are drawn bottom row first, as WebGL does, so that every shader finds what it expects
+// in gl_FragCoord, dFdy and the pictures of earlier passes. Only present() turns them over.
+
+const FORMAT={1023:['rgba8unorm',4],1028:['r8unorm',1],1030:['rg8unorm',2]}, HALF=1016;
+const WRAP={1000:'repeat',1001:'clamp-to-edge',1002:'mirror-repeat'};
+const LINEAR=new Set([1006,1007,1008]), MIPPED=new Set([1004,1005,1007,1008]);
+const FACTOR={200:'zero',201:'one',202:'src',203:'one-minus-src',204:'src-alpha',205:'one-minus-src-alpha',206:'dst-alpha',207:'one-minus-dst-alpha',208:'dst',209:'one-minus-dst'};
+const RING=1<<21;
+
+// The same 53-bit hash (cyrb53) as key() in wgsl.py.
+export function shaderKey(vertex,fragment,defines) {
+  const text=vertex+'\0'+fragment+'\0'+JSON.stringify(defines);
+  let a=0xdeadbeef, b=0x41c6ce57;
+  for (let i=0;i<text.length;i++) {
+    const c=text.charCodeAt(i);
+    a=Math.imul(a^c,2654435761);
+    b=Math.imul(b^c,1597334677);
+  }
+  a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);
+  b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
+  return (4294967296*(2097151&b)+(a>>>0)).toString(16);
+}
+
+// Everything that has to be awaited, before the scene is built. Null where WebGPU is missing.
+export async function prepare(folder) {
+  const adapter=await navigator.gpu?.requestAdapter({powerPreference:'high-performance'});
+  if (!adapter) return null;
+  const want=['timestamp-query','float32-filterable'].filter(f=>adapter.features.has(f));
+  const [device,programs]=await Promise.all([
+    adapter.requestDevice({requiredFeatures:want,requiredLimits:{maxStorageBufferBindingSize:adapter.limits.maxStorageBufferBindingSize,maxBufferSize:adapter.limits.maxBufferSize}}),
+    fetch(folder+'shaders.json').then(r=>{ if(!r.ok) throw r; return r.json(); })]);
+  return {adapter,device,programs};
+}
+
+const BLIT=`
+@group(0) @binding(0) var source:texture_2d<f32>;
+@group(0) @binding(1) var soft:sampler;
+struct V{@builtin(position) at:vec4f,@location(0) uv:vec2f};
+@vertex fn v(@builtin(vertex_index) i:u32)->V{
+  let c=vec2f(f32((i<<1)&2),f32(i&2));
+  return V(vec4f(c*2.-1.,0.,1.),vec2f(c.x,c.y));
+}
+// Level by level a picture keeps its rows, on the canvas the first row is the top.
+@fragment fn half(p:V)->@location(0) vec4f{return textureSampleLevel(source,soft,vec2f(p.uv.x,1.-p.uv.y),0.);}
+@fragment fn turn(p:V)->@location(0) vec4f{return textureLoad(source,vec2i(vec2f(textureDimensions(source))*p.uv),0);}`;
+const NEAREST_DEPTH=`
+@group(0) @binding(0) var source:texture_depth_multisampled_2d;
+@vertex fn v(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{return vec4f(vec2f(f32((i<<1)&2),f32(i&2))*2.-1.,0.,1.);}
+@fragment fn f(@builtin(position) p:vec4f)->@builtin(frag_depth) f32{return textureLoad(source,vec2i(p.xy),0);}`;
+// Depth alone, for the cached shadow of the land.
+const CASTER={points:0,vertex:{at:0,size:128,uniforms:[['modelViewMatrix',0,16,1],['projectionMatrix',64,16,1]],textures:[],inputs:[['position',0,3]],code:`
+struct U{view:mat4x4f,projection:mat4x4f};
+@group(0) @binding(0) var<uniform> u:U;
+@vertex fn main(@location(0) position:vec3f)->@builtin(position) vec4f{
+  let p=u.projection*u.view*vec4f(position,1.);
+  return vec4f(p.x,-p.y,.5*(p.z+p.w),p.w);
+}`},fragment:null};
+
+export function createRenderer(T,canvas,{adapter,device,programs}) {
+  const context=canvas.getContext('webgpu'), shown=navigator.gpu.getPreferredCanvasFormat();
+  context.configure({device,format:shown,alphaMode:'opaque'});
+  const queue=device.queue, COPY=GPUTextureUsage;
+  const everything=COPY.TEXTURE_BINDING|COPY.COPY_DST|COPY.COPY_SRC|COPY.RENDER_ATTACHMENT;
+  let serial=0, target=null, clearsDepth=false, scheduled=false;
+  const clearColour={r:0,g:0,b:0,a:1};
+
+  // ---- textures ----
+  const pictures=new WeakMap(), samplers=new Map();
+  const wrapPicture=(gpu,extra)=>({gpu,view:gpu.createView(),id:++serial,...extra});
+  const blank=(()=>{
+    const gpu=device.createTexture({size:[1,1],format:'rgba8unorm',usage:everything});
+    return wrapPicture(gpu,{version:0});
+  })();
+  const blankDepth=wrapPicture(device.createTexture({size:[1,1],format:'depth32float',usage:COPY.TEXTURE_BINDING|COPY.RENDER_ATTACHMENT}),{version:0});
+  const samplerFor=(t,kind)=>{
+    const key=t ? [kind,t.wrapS,t.wrapT,t.magFilter,t.minFilter,t.anisotropy].join() : 'x'+kind;
+    let s=samplers.get(key);
+    if (!s) {
+      const plain=kind===2, mag=plain || !t || !LINEAR.has(t.magFilter) ? 'nearest' : 'linear', min=plain || !t || !LINEAR.has(t.minFilter) ? 'nearest' : 'linear';
+      const mip=plain || !t || t.minFilter!==1008 && t.minFilter!==1005 ? 'nearest' : 'linear', all=mag==='linear' && min==='linear' && mip==='linear';
+      s=device.createSampler({addressModeU:WRAP[t?.wrapS] ?? 'clamp-to-edge',addressModeV:WRAP[t?.wrapT] ?? 'clamp-to-edge',magFilter:mag,minFilter:min,mipmapFilter:mip,
+        maxAnisotropy:all ? Math.max(1,Math.min(16,t.anisotropy ?? 1)) : 1,...kind===1 ? {compare:'less-equal'} : {}});
+      samplers.set(key,s);
+    }
+    return s;
+  };
+  const blitModule=device.createShaderModule({code:BLIT}), blitLayout=device.createBindGroupLayout({entries:[
+    {binding:0,visibility:GPUShaderStage.FRAGMENT,texture:{}},{binding:1,visibility:GPUShaderStage.FRAGMENT,sampler:{}}]});
+  const blits=new Map(), soft=device.createSampler({magFilter:'linear',minFilter:'linear'});
+  function blitPipeline(entry,format) {
+    const key=entry+format;
+    if (!blits.has(key)) blits.set(key,device.createRenderPipeline({layout:device.createPipelineLayout({bindGroupLayouts:[blitLayout]}),
+      vertex:{module:blitModule,entryPoint:'v'},fragment:{module:blitModule,entryPoint:entry,targets:[{format}]}}));
+    return blits.get(key);
+  }
+  function blit(encoder,entry,from,to,format) {
+    const pass=encoder.beginRenderPass({colorAttachments:[{view:to,loadOp:'clear',storeOp:'store'}]});
+    pass.setPipeline(blitPipeline(entry,format));
+    pass.setBindGroup(0,device.createBindGroup({layout:blitLayout,entries:[{binding:0,resource:from},{binding:1,resource:soft}]}));
+    pass.draw(3);
+    pass.end();
+  }
+  const levels=(w,h)=>1+Math.floor(Math.log2(Math.max(w,h)));
+  function mipmaps(gpu,encoder) {
+    const own=!encoder;
+    encoder??=device.createCommandEncoder();
+    for (let i=1;i<gpu.mipLevelCount;i++)
+      blit(encoder,'half',gpu.createView({baseMipLevel:i-1,mipLevelCount:1}),gpu.createView({baseMipLevel:i,mipLevelCount:1}),gpu.format);
+    if (own) queue.submit([encoder.finish()]);
+  }
+  function forget(event) {
+    const t=event.target, kept=pictures.get(t);
+    t.removeEventListener('dispose',forget);
+    pictures.delete(t);
+    kept?.gpu.destroy();
+  }
+  const own=(t,entry)=>{ if (!pictures.has(t)) t.addEventListener('dispose',forget); pictures.set(t,entry); return entry; };
+  function store(t,width,height,format,mips) {
+    const kept=pictures.get(t);
+    if (kept && kept.gpu.width===width && kept.gpu.height===height && kept.gpu.format===format && kept.gpu.mipLevelCount===mips) return kept;
+    kept?.gpu.destroy();
+    return own(t,wrapPicture(device.createTexture({size:[width,height],format,mipLevelCount:mips,usage:everything}),{version:-1}));
+  }
+  function picture(t) {
+    if (!t) return blank;
+    const kept=pictures.get(t);
+    if (t.isRenderTargetTexture || t.isDepthTexture || t.isFramebufferTexture) return kept ?? (t.isDepthTexture ? blankDepth : blank);
+    if (kept && kept.version===t.version) return kept;
+    const image=t.image;
+    if (!t.version || !image || image.complete===false || !(image.width>0)) return kept ?? blank;
+    const mips=t.generateMipmaps && MIPPED.has(t.minFilter) ? levels(image.width,image.height) : 1;
+    let entry;
+    if (t.isDataTexture) {
+      const [format,bytes]=FORMAT[t.format];
+      entry=store(t,image.width,image.height,format,mips);
+      queue.writeTexture({texture:entry.gpu},image.data,{bytesPerRow:image.width*bytes},[image.width,image.height]);
+    } else {
+      entry=store(t,image.width,image.height,'rgba8unorm',mips);
+      queue.copyExternalImageToTexture({source:image,flipY:t.flipY},{texture:entry.gpu},[image.width,image.height]);
+    }
+    if (mips>1) mipmaps(entry.gpu);
+    entry.version=t.version;
+    return entry;
+  }
+  // A big photo in strips, one per frame, so that the waves run on.
+  function pour(t,late,then) {
+    const {width,height}=t.image, strip=Math.max(64,Math.ceil(height/24));
+    if (pictures.has(t) || !(typeof ImageBitmap==='function' && t.image instanceof ImageBitmap)) return then();
+    const entry=store(t,width,height,'rgba8unorm',levels(width,height));
+    let row=0;
+    (function next() {
+      if (late()) return then();
+      if (row<height) {
+        const rows=Math.min(strip,height-row);
+        queue.copyExternalImageToTexture({source:t.image,origin:[0,row]},{texture:entry.gpu,origin:[0,row]},[width,rows]);
+        row+=rows;
+        return requestAnimationFrame(next);
+      }
+      mipmaps(entry.gpu);
+      entry.version=t.version;
+      requestAnimationFrame(then);
+    })();
+  }
+
+  // ---- targets ----
+  const surfaces=new WeakMap();
+  const screen={width:1,height:1,gpu:null};
+  function resize(width,height) {
+    screen.gpu?.destroy();
+    screen.width=canvas.width=Math.floor(width);
+    screen.height=canvas.height=Math.floor(height);
+    screen.gpu=device.createTexture({size:[screen.width,screen.height],format:'rgba8unorm',usage:everything});
+    screen.view=screen.gpu.createView();
+  }
+  resize(canvas.width,canvas.height);
+  // What a render pass draws into: views and formats of a render target, or of the screen.
+  function surface(t) {
+    if (!t) return {width:screen.width,height:screen.height,view:screen.view,format:'rgba8unorm',samples:1,depthFormat:undefined};
+    const kept=surfaces.get(t), wantsDepth=!!t.depthBuffer || !!t.depthTexture;
+    if (kept && kept.width===t.width && kept.height===t.height && kept.depthTexture===(t.depthTexture ?? null)) return kept;
+    for (const x of kept?.owned ?? []) x.destroy();
+    const {width,height}=t, size=[width,height], samples=t.samples>1 ? 4 : 1, owned=[];
+    const make=(format,sampleCount,usage,mipLevelCount=1)=>device.createTexture({size,format,sampleCount,usage,mipLevelCount});
+    const s={width,height,samples,owned,depthTexture:t.depthTexture ?? null,format:null,depthFormat:wantsDepth ? 'depth32float' : undefined};
+    // A shadow map is depth alone.
+    const shadow=!!t.depthTexture?.compareFunction;
+    if (!shadow) {
+      s.format=t.texture.type===HALF ? 'rgba16float' : FORMAT[t.texture.format][0];
+      const gpu=make(s.format,1,everything,t.texture.generateMipmaps ? levels(width,height) : 1), entry=wrapPicture(gpu,{version:0});
+      owned.push(gpu);
+      pictures.set(t.texture,entry);
+      s.colour=gpu;
+      s.view=gpu.createView({mipLevelCount:1});
+      if (samples>1) { const many=make(s.format,samples,COPY.RENDER_ATTACHMENT); owned.push(many); s.many=many.createView(); }
+    }
+    if (wantsDepth) {
+      const read=!!t.depthTexture, gpu=make('depth32float',samples,COPY.RENDER_ATTACHMENT|(read ? COPY.TEXTURE_BINDING : 0));
+      owned.push(gpu);
+      s.depth=gpu.createView();
+      if (read) {
+        let single=gpu;
+        if (samples>1) { single=make('depth32float',1,COPY.RENDER_ATTACHMENT|COPY.TEXTURE_BINDING); owned.push(single); s.single=single.createView(); }
+        pictures.set(t.depthTexture,wrapPicture(single,{version:0}));
+      }
+    }
+    if (!kept) t.addEventListener('dispose',function gone() { t.removeEventListener('dispose',gone); for (const x of surfaces.get(t)?.owned ?? []) x.destroy(); surfaces.delete(t); });
+    surfaces.set(t,s);
+    return s;
+  }
+  let depthPipeline;
+  function resolveDepth(encoder,s) {
+    if (!depthPipeline) {
+      const module=device.createShaderModule({code:NEAREST_DEPTH});
+      depthPipeline=device.createRenderPipeline({layout:'auto',vertex:{module,entryPoint:'v'},fragment:{module,entryPoint:'f',targets:[]},depthStencil:{format:'depth32float',depthCompare:'always',depthWriteEnabled:true}});
+    }
+    s.resolver??=device.createBindGroup({layout:depthPipeline.getBindGroupLayout(0),entries:[{binding:0,resource:s.depth}]});
+    const pass=encoder.beginRenderPass({colorAttachments:[],depthStencilAttachment:{view:s.single,depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'store'}});
+    pass.setPipeline(depthPipeline);
+    pass.setBindGroup(0,s.resolver);
+    pass.draw(3);
+    pass.end();
+  }
+
+  // ---- geometry ----
+  const buffers=new WeakMap(), known=new WeakSet();
+  // Everything but floats is spread out to floats. Three-byte colours do not exist here.
+  function floats(a) {
+    if (a.array instanceof Float32Array) return a.array;
+    const out=new Float32Array(a.count*a.itemSize), get=['getX','getY','getZ','getW'];
+    for (let i=0;i<a.count;i++) for (let k=0;k<a.itemSize;k++) out[i*a.itemSize+k]=a[get[k]](i);
+    return out;
+  }
+  function upload(a,index) {
+    let b=buffers.get(a);
+    if (b && b.version===a.version) return b;
+    let data=index ? a.array : floats(a);
+    if (data.byteLength%4) { const more=new data.constructor(data.length+1); more.set(data); data=more; }
+    if (!b || b.gpu.size<data.byteLength) {
+      b?.gpu.destroy();
+      b={gpu:device.createBuffer({size:Math.max(16,data.byteLength),usage:GPUBufferUsage.COPY_DST|(index ? GPUBufferUsage.INDEX : GPUBufferUsage.VERTEX|GPUBufferUsage.STORAGE)}),format:data instanceof Uint32Array ? 'uint32' : 'uint16'};
+      buffers.set(a,b);
+    }
+    queue.writeBuffer(b.gpu,0,data);
+    b.version=a.version;
+    return b;
+  }
+  function watch(geometry) {
+    if (known.has(geometry)) return;
+    known.add(geometry);
+    geometry.addEventListener('dispose',()=>{
+      for (const a of [geometry.index,...Object.values(geometry.attributes)]) if (a) { buffers.get(a)?.gpu.destroy(); buffers.delete(a); }
+      known.delete(geometry);
+    });
+  }
+  // Eight buffers are all that every device takes. The four rows of a matrix share one, and
+  // if there are still too many, everything that belongs to an instance goes into a single one.
+  const packed=new WeakMap();
+  function wiring(wires,object) {
+    const slots=new Map();
+    for (const w of wires) {
+      const id=w.attribute ?? w;
+      if (!slots.has(id)) slots.set(id,{attribute:w.attribute,stride:w.stride,instanced:w.instanced,parts:[]});
+      slots.get(id).parts.push(w);
+    }
+    let list=[...slots.values()];
+    if (list.length>8) {
+      const own=list.filter(s=>s.instanced && s.attribute), stride=own.reduce((n,s)=>n+s.stride,0);
+      let base=0;
+      const parts=own.flatMap(s=>{ const at=base; base+=s.stride; return s.parts.map(w=>({...w,offset:w.offset+at})); });
+      list=[...list.filter(s=>!own.includes(s)),{pack:own.map(s=>s.attribute),owner:object.geometry,stride,instanced:true,parts}];
+    }
+    return list;
+  }
+  function pack({pack:list,owner,stride}) {
+    const version=list.map(a=>a.version).join(), n=stride/4, count=Math.min(...list.map(a=>a.count));
+    let b=packed.get(owner);
+    if (b?.version===version) return b.gpu;
+    if (!b) packed.set(owner,b={gpu:device.createBuffer({size:stride*count,usage:GPUBufferUsage.VERTEX|GPUBufferUsage.COPY_DST}),data:new Float32Array(n*count)});
+    let base=0;
+    for (const a of list) {
+      const from=a.array, k=a.itemSize;
+      for (let i=0;i<count;i++) for (let j=0;j<k;j++) b.data[n*i+base+j]=from[k*i+j];
+      base+=k;
+    }
+    queue.writeBuffer(b.gpu,0,b.data);
+    b.version=version;
+    return b.gpu;
+  }
+  const nothing=device.createBuffer({size:16,usage:GPUBufferUsage.VERTEX|GPUBufferUsage.COPY_DST});
+
+  // ---- programs and pipelines ----
+  const ring=device.createBuffer({size:RING,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+  const staging=new ArrayBuffer(RING), F=new Float32Array(staging), I=new Int32Array(staging);
+  const compiled=new Map(), kept=new WeakMap(), pipelines=new Map();
+  const VISIBLE=[GPUShaderStage.VERTEX,GPUShaderStage.FRAGMENT];
+  function program(material) {
+    const before=kept.get(material);
+    if (before?.version===material.version) return before.p;
+    const key=material.isMeshDepthMaterial ? 'caster' : shaderKey(material.vertexShader,material.fragmentShader,material.defines ?? {});
+    let p=compiled.get(key);
+    if (!p) {
+      const source=key==='caster' ? CASTER : programs[key];
+      if (!source) throw new Error('No WGSL for '+(material.name || key));
+      const stages=[source.vertex,source.fragment].map((stage,i)=>stage && {...stage,visibility:VISIBLE[i],
+        module:device.createShaderModule({code:'diagnostic(off,derivative_uniformity);\n'+stage.code}),
+        layout:device.createBindGroupLayout({entries:[
+          ...stage.at<0 ? [] : [{binding:stage.at,visibility:VISIBLE[i],buffer:{type:'uniform',hasDynamicOffset:true,minBindingSize:stage.size}}],
+          ...stage.textures.flatMap(([,at,sampler,kind])=>[
+            {binding:at,visibility:VISIBLE[i],texture:{sampleType:['float','depth','unfilterable-float'][kind]}},
+            {binding:sampler,visibility:VISIBLE[i],sampler:{type:['filtering','comparison','non-filtering'][kind]}}])]}),groups:new Map()});
+      p={key,id:++serial,points:source.points,stages,layout:device.createPipelineLayout({bindGroupLayouts:stages.filter(Boolean).map(s=>s.layout)})};
+      compiled.set(key,p);
+    }
+    kept.set(material,{p,version:material.version});
+    return p;
+  }
+  const blend=m=>{
+    if (m.blending===5) {
+      const src=FACTOR[m.blendSrc], dst=FACTOR[m.blendDst], part=(a,b)=>({srcFactor:a,dstFactor:b,operation:'add'});
+      return {color:part(src,dst),alpha:part(FACTOR[m.blendSrcAlpha] ?? src,FACTOR[m.blendDstAlpha] ?? dst)};
+    }
+    if (!m.transparent || !m.blending) return undefined;
+    const on=m.blending===2 ? 'one' : 'one-minus-src-alpha';
+    return {color:{srcFactor:'src-alpha',dstFactor:on,operation:'add'},alpha:{srcFactor:'one',dstFactor:on,operation:'add'}};
+  };
+  // Which buffer feeds which input. An attribute that the geometry lacks reads as zero.
+  function inputs(p,object) {
+    const g=object.geometry;
+    return p.stages[0].inputs.map(([name,location,size])=>{
+      const matrix=/^instanceMatrix_(\d)$/.exec(name);
+      if (matrix) return {location,size:4,attribute:object.instanceMatrix,offset:16*matrix[1],stride:64,instanced:true};
+      const attribute=name==='instanceColor' ? object.instanceColor : g.attributes[name];
+      const n=attribute?.itemSize ?? size;
+      return {location,size:Math.min(n,4),attribute,offset:0,stride:attribute ? 4*n : 0,instanced:p.points===1 || name==='instanceColor' || !!attribute?.isInstancedBufferAttribute};
+    });
+  }
+  function pipeline(p,object,m,side,s,later) {
+    const wires=wiring(inputs(p,object),object), flipped=(side===1)!==(object.matrixWorld.determinant()<0), depth=!!s.depthFormat;
+    const mix=blend(m), key=[p.id,s.format,s.samples,s.depthFormat,side,flipped,m.depthTest,m.depthWrite,m.depthFunc,m.colorWrite,m.alphaToCoverage,m.polygonOffset && [m.polygonOffsetFactor,m.polygonOffsetUnits],
+      mix && JSON.stringify(mix),wires.map(w=>[w.stride,w.instanced,w.parts.map(x=>[x.location,x.size,x.offset])])].join('|');
+    let found=pipelines.get(key);
+    if (found?.gpu || found && later) return {wires,found};
+    const [v,f]=p.stages, targets=s.format ? [{format:s.format,writeMask:m.colorWrite ? 15 : 0,...mix ? {blend:mix} : {}}] : [];
+    const descriptor={layout:p.layout,
+      vertex:{module:v.module,entryPoint:'main',buffers:wires.map(w=>({arrayStride:w.stride,stepMode:w.instanced ? 'instance' : 'vertex',attributes:w.parts.map(x=>({shaderLocation:x.location,offset:x.offset,format:x.size===1 ? 'float32' : 'float32x'+x.size}))}))},
+      ...f ? {fragment:{module:f.module,entryPoint:'main',targets}} : targets.length ? {fragment:undefined} : {},
+      // Turning the picture over also turns the way its triangles run.
+      primitive:{topology:p.points ? 'triangle-strip' : 'triangle-list',frontFace:flipped ? 'ccw' : 'cw',cullMode:side===2 || p.points ? 'none' : 'back'},
+      ...depth ? {depthStencil:{format:s.depthFormat,depthWriteEnabled:m.depthTest && m.depthWrite,depthCompare:m.depthTest ? 'less-equal' : 'always',
+        ...m.polygonOffset && !p.points ? {depthBias:m.polygonOffsetUnits,depthBiasSlopeScale:m.polygonOffsetFactor} : {}}} : {},
+      multisample:{count:s.samples,alphaToCoverageEnabled:!!m.alphaToCoverage && s.samples>1}};
+    if (later) {
+      found={gpu:null};
+      pipelines.set(key,found);
+      device.createRenderPipelineAsync(descriptor).then(gpu=>{ found.gpu??=gpu; },error=>{ found.error=error; console.error('WebGPU pipeline',error.message); });
+    } else {
+      found??={};
+      found.gpu=device.createRenderPipeline(descriptor);
+      pipelines.set(key,found);
+    }
+    return {wires,found};
+  }
+
+  // ---- drawing ----
+  const viewProjection=new T.Matrix4(), frustum=new T.Frustum(), at=new T.Vector3(), modelView=new T.Matrix4(), normal=new T.Matrix3();
+  const vector=(o,kind,value)=>{
+    if (value.isColor) { F[o]=value.r; F[o+1]=value.g; F[o+2]=value.b; return; }
+    F[o]=value.x; F[o+1]=value.y;
+    if (kind>2) F[o+2]=value.z;
+    if (kind>3) F[o+3]=value.w;
+  };
+  function write(base,[name,offset,kind,count],value) {
+    const o=(base+offset)>>2;
+    if (value==null) return;
+    if (kind===16) return F.set(value.elements,o);
+    if (kind===9) { const e=value.elements; for (let c=0;c<3;c++) for (let r=0;r<3;r++) F[o+4*c+r]=e[3*c+r]; return; }
+    if (kind===0) { I[o]=+value; return; }
+    if (count===1) return kind===1 ? void (F[o]=value) : vector(o,kind,value);
+    const flat=typeof value[0]==='number';
+    for (let i=0;i<count;i++) {
+      if (!flat) { if (value[i]) vector(o+4*i,kind,value[i]); }
+      else for (let k=0;k<kind;k++) F[o+4*i+k]=value[kind*i+k] ?? 0;
+    }
+  }
+  function collect(object,camera,items,background) {
+    if (!object.visible) return;
+    if (object.layers.test(camera.layers) && (object.isMesh || object.isPoints)) {
+      if (!object.frustumCulled || frustum.intersectsObject(object)) {
+        at.setFromMatrixPosition(object.matrixWorld).applyMatrix4(viewProjection);
+        const m=object.material;
+        if (m.visible && object.geometry) items[m.transparent ? 1 : 0].push({object,m,z:at.z,order:object.renderOrder});
+      }
+    }
+    for (const child of object.children) collect(child,camera,items,background);
+  }
+  const view=new T.Vector2();
+  function render(root,camera) {
+    if (root.matrixWorldAutoUpdate) root.updateMatrixWorld();
+    if (!camera.parent && camera.matrixWorldAutoUpdate) camera.updateMatrixWorld();
+    viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+    frustum.setFromProjectionMatrix(viewProjection);
+    const items=[[],[]];
+    collect(root,camera,items);
+    items[0].sort((a,b)=>a.order-b.order || a.m.id-b.m.id || a.z-b.z || a.object.id-b.object.id);
+    items[1].sort((a,b)=>a.order-b.order || b.z-a.z || a.object.id-b.object.id);
+    const s=surface(target), encoder=device.createCommandEncoder(), clears=api.autoClear || !s.drawn;
+    const back=root.background?.isColor ? root.background : clearColour;
+    view.set(s.width,s.height);
+    const pass=encoder.beginRenderPass({
+      colorAttachments:s.format ? [{view:s.many ?? s.view,...s.many ? {resolveTarget:s.view} : {},clearValue:{r:back.r,g:back.g,b:back.b,a:root.background?.isColor ? 1 : clearColour.a},
+        loadOp:clears ? 'clear' : 'load',storeOp:s.many && !api.continues ? 'discard' : 'store'}] : [],
+      ...s.depth ? {depthStencilAttachment:{view:s.depth,depthClearValue:1,depthLoadOp:clears || clearsDepth ? 'clear' : 'load',depthStoreOp:s.single || s.samples===1 || api.continues ? 'store' : 'discard'}} : {}});
+    clearsDepth=false;
+    s.drawn=true;
+    let used=0, last=null;
+    const draw=({object,m},side)=>{
+      const g=object.geometry, p=program(m), {wires,found}=pipeline(p,object,m,side,s);
+      const count=object.isInstancedMesh ? object.count : 1;
+      if (!count) return;
+      watch(g);
+      if (found.gpu!==last) pass.setPipeline(last=found.gpu);
+      modelView.multiplyMatrices(camera.matrixWorldInverse,object.matrixWorld);
+      p.stages.forEach((stage,i)=>{
+        if (!stage) return;
+        const offset=used;
+        if (stage.at>=0) {
+          if (used+stage.size>RING) throw new Error('Too many draws for the ring of uniforms');
+          for (const u of stage.uniforms) {
+            const name=u[0];
+            write(offset,u,name==='modelMatrix' ? object.matrixWorld : name==='viewMatrix' ? camera.matrixWorldInverse : name==='projectionMatrix' ? camera.projectionMatrix
+              : name==='modelViewMatrix' ? modelView : name==='normalMatrix' ? normal.getNormalMatrix(modelView) : name==='cameraPosition' ? at.setFromMatrixPosition(camera.matrixWorld)
+              : name==='pointView_' ? view : m.uniforms?.[name.replace(/_b$/,'')]?.value ?? m.uniforms?.[name]?.value);
+          }
+          used+=Math.ceil(stage.size/256)*256;
+        }
+        const pictures_=stage.textures.map(([name,,,kind])=>{
+          const t=m.uniforms[name]?.value;
+          const e=picture(t);
+          return kind===1 && e===blank ? blankDepth : e;
+        });
+        const key=pictures_.map((e,k)=>e.id+(stage.textures[k][3]===1 ? 'c' : '')).join();
+        let group=stage.groups.get(key);
+        if (!group) {
+          if (stage.groups.size>48) stage.groups.clear();
+          group=device.createBindGroup({layout:stage.layout,entries:[
+            ...stage.at<0 ? [] : [{binding:stage.at,resource:{buffer:ring,size:stage.size}}],
+            ...stage.textures.flatMap(([name,where,sampler,kind],k)=>[{binding:where,resource:pictures_[k].view},{binding:sampler,resource:samplerFor(m.uniforms[name]?.value,kind)}])]});
+          stage.groups.set(key,group);
+        }
+        pass.setBindGroup(i,group,stage.at<0 ? [] : [offset]);
+      });
+      wires.forEach((w,i)=>pass.setVertexBuffer(i,w.pack ? pack(w) : w.attribute ? upload(w.attribute).gpu : nothing));
+      const range=g.drawRange, position=g.attributes.position;
+      if (p.points) pass.draw(4,Math.min(position.count-range.start,range.count),0,range.start);
+      else if (g.index) {
+        const b=upload(g.index,true);
+        pass.setIndexBuffer(b.gpu,b.format);
+        pass.drawIndexed(Math.min(g.index.count-range.start,range.count),count,range.start);
+      } else pass.draw(Math.min(position.count-range.start,range.count),count,range.start);
+    };
+    for (const list of items) for (const item of list) {
+      if (item.m.transparent && item.m.side===2 && !item.m.forceSinglePass) { draw(item,1); draw(item,0); }
+      else draw(item,item.m.side);
+    }
+    pass.end();
+    if (s.single) resolveDepth(encoder,s);
+    if (s.colour?.mipLevelCount>1) mipmaps(s.colour,encoder);
+    if (used) queue.writeBuffer(ring,0,staging,0,used);
+    queue.submit([encoder.finish()]);
+    if (!target && !scheduled) { scheduled=true; queueMicrotask(present); }
+  }
+  function present() {
+    scheduled=false;
+    const encoder=device.createCommandEncoder();
+    blit(encoder,'turn',screen.view,context.getCurrentTexture().createView(),shown);
+    queue.submit([encoder.finish()]);
+  }
+  // Build what the main picture needs without waiting for it.
+  const waiting=new WeakMap();
+  function compile(root) {
+    const found=new Set(), s=api.main ? surface(api.main) : surface(null);
+    root.traverse(object=>{
+      const m=object.material;
+      if (!m || !object.geometry) return;
+      found.add(m);
+      const p=program(m), list=waiting.get(m) ?? [];
+      waiting.set(m,list);
+      const sides=m.transparent && m.side===2 && !m.forceSinglePass ? [1,0] : [m.side];
+      for (const side of sides) list.push(pipeline(p,object,m,side,object.frustumCulled===false && !object.parent && !m.depthTest ? {...s,samples:1,depthFormat:undefined,format:s.format} : s,true).found);
+    });
+    return found;
+  }
+
+  const api={
+    isWebGPU:true,device,adapter,domElement:canvas,autoClear:true,outputColorSpace:'',continues:false,main:null,
+    capabilities:{isWebGL2:true,maxTextureSize:device.limits.maxTextureDimension2D,maxVertexTextures:16,getMaxAnisotropy:()=>16},
+    extensions:{has:()=>true},info:{programs:[]},
+    render,compile,pour,present,picture,surface,
+    setSize:resize,
+    getDrawingBufferSize:v=>v.set(screen.width,screen.height),
+    setRenderTarget(t) { target=t ?? null; if (target) surface(target); },
+    setClearColor(colour,alpha=1) { const c=new T.Color(colour); Object.assign(clearColour,{r:c.r,g:c.g,b:c.b,a:alpha}); },
+    clearDepth() { clearsDepth=true; },
+    initTexture:picture,
+    copyFramebufferToTexture(_,t) {
+      const {width,height}=screen, entry=store(t,width,height,'rgba8unorm',1), encoder=device.createCommandEncoder();
+      encoder.copyTextureToTexture({texture:screen.gpu},{texture:entry.gpu},[width,height]);
+      queue.submit([encoder.finish()]);
+    },
+    properties:{get:m=>({currentProgram:{isReady:()=>(waiting.get(m) ?? []).every(x=>x.gpu || x.error)}})},
+    // Resolves once the graphics card has finished everything so far.
+    done:()=>queue.onSubmittedWorkDone(),
+    dispose() { device.destroy(); }
+  };
+  return api;
+}

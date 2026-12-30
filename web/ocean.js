@@ -1754,14 +1754,14 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
 // display RGB, so roll off what exceeds white and add a faint glare there.
 // Null where the browser cannot blend into such a buffer.
 function finish(T,renderer,light=false) {
-  const gl=renderer.getContext();
+  const gpu=!!renderer.isWebGPU, gl=gpu ? null : renderer.getContext();
   if (!renderer.capabilities.isWebGL2) return null;
   // The light version takes a quarter of the memory traffic for phones that
   // are too slow, or cannot blend into half floats. Edges stay smooth.
   // iPhones offer the half float extension only.
-  const deep=!light && (gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
+  const deep=!light && (gpu || gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
   const most=format=>Math.max(0,...gl.getInternalformatParameter(gl.RENDERBUFFER,format,gl.SAMPLES) ?? []);
-  const samples=Math.min(4,most(deep ? gl.RGBA16F : gl.RGBA8));
+  const samples=gpu ? 4 : Math.min(4,most(deep ? gl.RGBA16F : gl.RGBA8));
   if (samples<2) return deep ? finish(T,renderer,true) : null;
   const type=deep ? T.HalfFloatType : T.UnsignedByteType;
   const frame=new T.WebGLRenderTarget(1,1,{type,samples});
@@ -1842,7 +1842,8 @@ function finish(T,renderer,light=false) {
   const size=new T.Vector2();
   // Some drivers list the format and then refuse the buffer.
   renderer.setRenderTarget(frame);
-  const usable=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+  const usable=gpu || gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+  if (gpu) renderer.main=frame;
   renderer.setRenderTarget(null);
   const dispose=()=>{ for (const f of [...films,...hollow]) f.dispose(); frame.depthTexture.dispose(); occlude.dispose(); smoothen.dispose(); show.dispose(); frame.dispose(); glare.dispose(); quad.geometry.dispose(); bright.dispose(); develop.dispose(); };
   if (!usable) { dispose(); return deep ? finish(T,renderer,true) : null; }
@@ -7573,10 +7574,10 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
 // Seen from the water the aerial photo lies almost edge on. With less than this
 // the filter smears it into streaks.
 const landFilter=typeof matchMedia==='function' && matchMedia('(pointer:coarse)').matches ? 6 : 16;
-function oceanScene(T, canvas, opened=()=>{}) {
+function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
   // WebGL 2 smooths edges in finish(). The old version needs the canvas to do it.
   const antialias=!window.WebGL2RenderingContext;
-  const renderer = new T.WebGLRenderer({canvas, antialias, powerPreference:matchMedia('(pointer:coarse)').matches ? 'low-power' : 'high-performance', alpha:false});
+  const renderer = webgpu ? webgpu(T,canvas) : new T.WebGLRenderer({canvas, antialias, powerPreference:matchMedia('(pointer:coarse)').matches ? 'low-power' : 'high-performance', alpha:false});
   // WebGL 1 can create a context while lacking the 32-bit terrain
   // indices, fragment derivatives or two profile lookups per vertex.
   if (!renderer.capabilities.isWebGL2 && (!renderer.extensions.has('OES_element_index_uint') ||
@@ -7739,7 +7740,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
   }
   const grid=volume ? seaMesh(760,352,74) : seaMesh(360,256,66);
   // WebGL 1 needs nine water fragment samplers and two vertex samplers.
-  const gl=renderer.getContext();
+  const gl=renderer.isWebGPU ? null : renderer.getContext();
   const contact=renderer.capabilities.isWebGL2 || (gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS)>=11 && gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)>=9);
   const sea = new T.Mesh(grid,new T.ShaderMaterial({
     defines:contact ? {BOARD_CONTACT:1} : {},
@@ -8436,6 +8437,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
   // Sixteen million pixels in one go would stop the waves for a tenth of a second.
   // Hand them to the graphics card in strips, one per frame.
   function pour(map,late,then) {
+    if (renderer.isWebGPU) return renderer.pour(map,late,then);
     const gl=renderer.getContext(), {width,height}=map.image;
     if (renderer.properties.get(map).__webglInit || typeof ImageBitmap!=='function' || !(map.image instanceof ImageBitmap)) return then();
     const store=gl.createTexture(), strip=Math.max(64,Math.ceil(height/24)), sharp=gl.getExtension('EXT_texture_filter_anisotropic');
@@ -8536,6 +8538,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
   }
   function reveal() {
     // Wait until the graphics card has finished this picture.
+    if (renderer.isWebGPU) { compiled.done=false; renderer.done().then(show); return; }
     const gl=renderer.getContext(), fence=gl.fenceSync?.(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
     gl.flush();
     compiled.done=false;
@@ -8543,13 +8546,16 @@ function oceanScene(T, canvas, opened=()=>{}) {
     (function look() {
       if (fence && Date.now()-since<3000 && gl.getSyncParameter(fence,gl.SYNC_STATUS)!==gl.SIGNALED) return setTimeout(look,16);
       if (fence) gl.deleteSync(fence);
+      show();
+    })();
+    function show() {
       open=compiled.done=true;
       previous=0;
       // The first wave breaks when the picture has faded in.
       uniforms.clock.value=opens-(moving ? .5 : 0);
       opened();
       invalidate();
-    })();
+    }
   }
   function render(ms) {
     frame = 0;
@@ -8665,7 +8671,9 @@ function oceanScene(T, canvas, opened=()=>{}) {
       film?.begin();
       if (near>0 && near<1) {
         overview.detail.value=1;
+        renderer.continues=true;
         renderer.render(scene,camera);
+        renderer.continues=false;
         overview.detail.value=0;
         overview.opacityScale.value=1-near;
         renderer.autoClear=false;

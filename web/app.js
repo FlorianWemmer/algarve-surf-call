@@ -1461,10 +1461,19 @@ const sources = () => `<summary>Sources${icon('chevron-down', 20)}</summary><div
 
 // ---------- 4. the 3D scene: behind the call on the start page and on every beach, or full screen ----------
 let updateOcean, sea, sceneOpen = false;
+// On trial with ?gpu in the address: the scene drawn with WebGPU. Whatever fails there leads back to WebGL, in a fresh page, as a canvas cannot change over.
+const webgpu = async () => {
+  if (!/[?&]gpu\b/.test(location.search) || !navigator.gpu || sessionStorage.getItem('surf-webgl')) return null;
+  const {prepare, createRenderer} = await import('./gpu/renderer.js'), kit = await prepare('gpu/');
+  kit?.device.lost.then(e => { if (e.reason !== 'destroyed') backToWebgl(e.message); });
+  return kit && ((T, canvas) => createRenderer(T, canvas, kit));
+};
+const backToWebgl = why => { console.error('WebGPU:', why); sessionStorage.setItem('surf-webgl', 1); location.reload(); };
 function loadSea() {
-  return sea ??= import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js')
-    .then(three => { updateOcean = oceanScene(three, $('ocean'), () => { sceneOpen = true; $('scene').classList.remove('wait'); drawScene(); }); $('ocean').hidden = false; drawScene(); })      // it fades in once its first picture is complete
-    .catch(() => { sea = null; $('ocean').hidden = true; $('status').hidden = false; $('status').textContent = 'The 3D view can’t load right now. Everything else works.'; });      // the next beach tries again
+  let gpu = null;
+  return sea ??= Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js'), webgpu().catch(() => null)])
+    .then(([three, kit]) => { gpu = kit; updateOcean = oceanScene(three, $('ocean'), () => { sceneOpen = true; $('scene').classList.remove('wait'); drawScene(); }, gpu); $('ocean').hidden = false; drawScene(); })      // it fades in once its first picture is complete
+    .catch(e => { if (gpu) return backToWebgl(e); sea = null; $('ocean').hidden = true; $('status').hidden = false; $('status').textContent = 'The 3D view can’t load right now. Everything else works.'; });      // the next beach tries again
 }
 // Slow work waits while the camera is on its way.
 const whenCalm = run => updateOcean?.flying?.() ? setTimeout(whenCalm, 150, run) : run();
