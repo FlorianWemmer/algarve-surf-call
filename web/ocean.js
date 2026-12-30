@@ -272,16 +272,28 @@ function traceShelf(spot,offset,width,arc,tide,period,h0,count,visit) {
 }
 function waveUniforms(T) {
   return {face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
-          closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},
+          closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},peelGain:{value:.065},
           setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
           groupSpeed:{value:0},interval:{value:0},between:{value:0},
           crossing:{value:new T.Vector4()},shelf:{value:Array.from({length:17},()=>new T.Vector4())}};
+}
+// Metres from the line of the break to the sand, the middle one of seven places round the peak.
+function surfZone(spot,offset,width,arc,tide) {
+  const a=spot.facing*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  return [-36,-24,-12,0,12,24,36].map(x=>{
+    let d=0;
+    for (const start=offset+bendAt(arc,width,x);d<200 && groundAt(spot,c*x+s*(start-d),-s*x+c*(start-d))<tide;) d+=2;
+    return d;
+  }).sort((a,b)=>a-b)[3];
 }
 function setTrains(sea,spot,offset,width,arc,h,period,tide,smooth) {
   const face=h[0];
   const chance=day().feel?.[spot.id]?.[S.hour]?.[0] ?? day().breaker?.[spot.id]?.[S.hour]?.[0];
   sea.halfWidth.value=width;
   sea.closing.value=h[9];
+  // The last section goes white 35 m past the bank, but no later than after 30 % of the way to the sand.
+  // There the wave is as high as 1.1 times the depth, about as far as any wave gets without breaking.
+  sea.peelGain.value=.065*Math.min(5,Math.max(1,35/(.3*surfZone(spot,offset,width,arc,tide))));
   // Waves from several directions make short, peaky crests. A wall that closes
   // out stands up nearly even.
   const spread=day().incidence?.[spot.id]?.[S.hour]?.[1] ?? 0;
@@ -541,7 +553,8 @@ const chopAmplitude = '(.012+.085*wind)*min(1.,face*2.)';
 const sectionShader=`
 uniform float face, closing, pitching, halfWidth;
 float bankAt(float x) { return halfWidth>0. ? 29. : 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
-const float peelGain=.065;
+// How soon a section breaks as it runs on past the bank, per metre: see setTrains().
+uniform float peelGain;
 float peelDrive(float x,float bank,float crossed,float crestPhase){
   float openWall=1.-smoothstep(.15,.6,closing);
   // Carry the section pattern from the bank along the moving crest.
@@ -5745,7 +5758,7 @@ function makeRider(T,scene,sea,camera,volume) {
       +.7*Math.cos(.071*x-.19*(peak-slope))+.39*Math.sin(.038*x+.13*bank);
     const run=Math.max(0,bank-d+slope/(k*Math.max(.38,direction.y)));
     const spread=.375+.25*Math.max(0,sea.face.value-1.5)*sea.pitching.value;
-    const peel=smooth(origin+.68*sea.closing.value*(1-openWall)+.065*run,.375-spread,.375+spread), lip=breaking*peel;
+    const peel=smooth(origin+.68*sea.closing.value*(1-openWall)+sea.peelGain.value*run,.375-spread,.375+spread), lip=breaking*peel;
     return {height,breaking,lip,bank,roller:active,dives:height>=1.05 && lip>.22,group,run,peel};
   }
   // How much of the next 23 m on the way of a rider is still a green face, 0 to 1, whether the water behind is

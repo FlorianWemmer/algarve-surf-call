@@ -112,3 +112,5 @@ A step of the hour slider used to replay a minute of foam and search the best wa
 ## Scale
 
 The wave map of the simulation was read back over whole sets at eight beaches and hours. From crest to trough a wave in the set is typically 0.80 to 1.05 times the forecast face, 1.4 times on a half metre day, and 1.3 to 1.6 times at its highest peak. Riders measure 1.64 to 1.69 m from the board to the head in a crouch, boards about 2 m, and who sits in the line-up rises some 0.85 m above the water. The scale is not exaggerated anywhere. Waves looked small on phones because the camera stood 110 m away to hold the whole line-up. It now comes to within 50 to 60 m, where a face of 1.8 m is 19 instead of 10 pixels tall.
+
+An open wave does not break along its whole crest at once. Its last sections used to go white 35 m further in than the first ones, at every beach. At Barranco, with 40 to 60 m from the break to the sand at a face of 0.8 m, the wave had by then lost half its height unseen and looked like 0.4 m on the shore. The lag is now at most 30 % of the way to the sand, where a wave is about 1.1 times as high as the water is deep. Wide beaches keep the 35 m.
