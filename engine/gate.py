@@ -60,7 +60,7 @@ def limits(spot, level, hours, a, b, **known):
     ws = next((k * CALM for k in range(math.floor(calm / CALM), -1, -1) if score(surface=k * CALM) < model.WASTED), None)
     if ws is not None and ws < calm:                            # the first surface that spoils it, and the onshore wind that makes it
         out |= {"surface": surface(ws), "calm": round(ws, 2), "wind": onshore(spot, ws, sum(max(1, r["gust"] / max(1, r["wind"])) for r in rows) / len(rows))}
-    now = sum(model.shape(spot, {"face": r["face"], "tide": r["tide"]}, known.get("hold", 1.0)) for r in rows) / len(rows)
+    now = sum(model.shape(spot, {"face": r["face"], "tide": r["tide"]}, known.get("hold", 1.0) * r.get("held", 1.0)) for r in rows) / len(rows)
     for k in range(math.ceil(now / CLOSING), round(1 / CLOSING) + 1):
         if score(closing=k * CLOSING) < model.WASTED:
             out["closing"] = round(k * CLOSING, 2) if k * CLOSING > now else None      # already that bad in the forecast: the size limit says it

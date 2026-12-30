@@ -156,18 +156,24 @@ ALIKE = .2                                   # how alike two waves of one look a
 LIPS = ("crumbling", "soft", "throwing", "barrelling")
 
 
-def limits(seen, sized, known):
+def shaped(o):
+    """A look that says something about the size the banks hold: open, mixed or closing, or counted. Not waves that only dump on the sand."""
+    return (o.get("shape") in SHAPES or o.get("waves_seen")) and not o.get("dumps")
+
+
+def limits(seen, sized, known, centre=None, spread=.25):
     """{spot: factor} on the size at which a beach closes out, from sightings that say open, mixed or closing.
 
     We start from the guides' limit, +-25%, and weigh every possible limit by how well it explains what was seen. Counted waves say more than a
     word. Waves that only dump on the sand ("dumps") say nothing about the size the banks can hold.
+    centre, spread: start from these factors instead, with this spread (log); same_day() uses it for the part of the limit that belongs to one day.
     """
     grid = [math.exp(-.92 + .02 * i) for i in range(91)]           # even steps in per cent, so that no evidence means no change
     out = {}
     days = {t[:10] for t in sized["times"]}
-    matched = [o for o in seen if (o.get("shape") in SHAPES or o.get("waves_seen")) and not o.get("dumps") and o["date"] in days]
+    matched = [o for o in seen if shaped(o) and o["date"] in days]
     for id in {o["spot"] for o in matched}:
-        spot, w = known[id], [math.exp(-.5 * (math.log(m) / .25) ** 2) for m in grid]
+        spot, w, c = known[id], [math.exp(-.5 * (math.log(m) / spread) ** 2) for m in grid], (centre or {}).get(id, 1.0)
         if not spot.get("closes"):
             continue
         for o in matched:
@@ -182,14 +188,48 @@ def limits(seen, sized, known):
             if clear:                                              # waves of one look are alike: ten count like three and a half independent ones
                 alike = 1 / (1 + (clear - 1) * ALIKE)
                 for i, m in enumerate(grid):
-                    x = min(.97, max(.03, model.shape(spot, now, m)))
+                    x = min(.97, max(.03, model.shape(spot, now, c * m)))
                     w[i] *= (x ** shut * (1 - x) ** (clear - shut)) ** alike
                 continue
             for i, m in enumerate(grid):
-                x = model.shape(spot, now, m)
+                x = model.shape(spot, now, c * m)
                 fits = .05 + .9 * x if o["shape"] == "closing" else .05 + .9 * (1 - x) if o["shape"] == "open" else .1 + .9 * math.exp(-((x - .4) / .25) ** 2)
                 w[i] *= fits ** power
-        out[id] = math.exp(sum(math.log(m) * x for m, x in zip(grid, w)) / sum(w))
+        out[id] = c * math.exp(sum(math.log(m) * x for m, x in zip(grid, w)) / sum(w))
+    return out
+
+
+DAY_SD = .15             # spread (log) of the part of a beach's close-out limit that belongs to one day: banks, swell and tide of the moment. A choice
+                         # (30 Dec 2026), kept small because the evidence is weak: research/close_outs_2.md, "Seen closing today"
+
+
+def closed_out(o):
+    """The whole beach seen closing: the word, or two thirds of the clear waves counted (research/close_outs_live.md). Mixed is fine."""
+    if not shaped(o):
+        return False
+    shut, open_ = o.get("waves_closed"), o.get("waves_open")
+    if shut is not None and open_ is not None and shut + open_ >= 3:
+        return shut >= 2 * open_
+    return o.get("shape") == "closing"
+
+
+def same_day(seen, sized, known, closes):
+    """{day: {spot: [log shift of the limit, hour, face, tide of the newest look]}} on days when people or running video saw a beach close out.
+
+    One still is one moment (research/close_outs_2.md), so only people and live video start it. Every shaped look of that beach and day counts,
+    so an open one later pulls it back. It only lowers the limit; model.today() lets it fade with time, tide and smaller waves."""
+    days = {t[:10] for t in sized["times"]}
+    out = {}
+    for d, id in sorted({(o["date"], o["spot"]) for o in seen if closed_out(o) and (o.get("source") != "cam" or o.get("live")) and o["date"] in days}):
+        looks = [o for o in seen if o["date"] == d and o["spot"] == id and shaped(o)]
+        got = limits(looks, sized, known, closes, DAY_SD).get(id)
+        if not got or got >= closes.get(id, 1.0):
+            continue
+        last = max(looks, key=lambda o: o["from"])
+        rows = mean_at(sized["hours"][id], sized["times"], d, last["from"], last["to"])
+        face = last["face_m"] if last.get("face_m") is not None else sum(r["face"] for r in rows) / len(rows)
+        at = (int(last["from"][:2]) + int(last["from"][3:5]) / 60 + int(last["to"][:2]) + int(last["to"][3:5]) / 60) / 2
+        out.setdefault(d, {})[id] = [round(math.log(got / closes.get(id, 1.0)), 3), round(at, 2), face, round(sum(r["tide"] for r in rows) / len(rows), 2)]
     return out
 
 
@@ -267,6 +307,27 @@ def shared_day(seen, height):
     return out
 
 
+def own_day(seen, height):
+    """{day: {beach: (its own gap, the coast factor from the other beaches alone)}} for every beach seen with a size, also near flat ones."""
+    gaps = {}
+    for o in seen:
+        if o.get("face_m") is not None and (o["_model"] or 0) > .1:
+            gaps.setdefault(o["date"], {}).setdefault(o["spot"], []).append(math.log(max(.3, o["face_m"]) / max(.3, o["_model"] * height.get(o["spot"], 1.0))))
+    return {d: {s: (sum(v) / len(v), shared_day([o for o in seen if o["date"] == d and o["spot"] != s], height).get(d, 0.0)) for s, v in spots.items()}
+            for d, spots in gaps.items()}
+
+
+def coast(e, own, now):
+    """The coast factor (log) for one beach. own: (its own gap that day, the coast factor without it) or None; now: its day correction so far, log.
+
+    A beach seen that day keeps its own reading: the other beaches may pull it towards what was seen there, never past it or against it.
+    On 30 Dec 2026 0.3 m at Luz and 0.5 at Rocha took Amado from 2.0 to 1.8 m, while Amado itself was read at 2.2 on live video."""
+    if own is None:
+        return e
+    left, other = own[0] - now, own[1]
+    return max(min(0.0, left), min(max(0.0, left), other))
+
+
 def corrections(raw, today=None):
     """Two passes: size first, then quality judged at the corrected size. Returns what model.run() takes, plus the log."""
     today = today or date.today()
@@ -296,18 +357,21 @@ def corrections(raw, today=None):
     height = size()
     daily = {d: size(date.fromisoformat(d).toordinal()) for d in sorted({t[:10] for t in base["times"]})} if H else {}
     today_ = {} if sizes.ON else shared_day(seen, height)        # the fitted structure has its own share for a day the whole coast is off
+    own = {} if sizes.ON else own_day(seen, height)
     for d in daily:
         for back, keep in ((0, 1.0), (1, NEXT_DAY)):
-            e = today_.get((date.fromisoformat(d) - timedelta(days=back)).isoformat())
+            on = (date.fromisoformat(d) - timedelta(days=back)).isoformat()
+            e = today_.get(on)
             if e:
-                daily[d] = {s: daily[d].get(s, 1.0) * math.exp(keep * e) for s in known}
+                daily[d] = {s: daily[d].get(s, 1.0) * math.exp(keep * coast(e, own.get(on, {}).get(s), math.log(daily[d].get(s, 1.0) / height.get(s, 1.0)))) for s in known}
                 break
     if sizes.ON:
         height, daily, sure = fitted(seen, base, today) if H else ({}, {}, {})
     sized = model.run(raw, {"height": height, "daily": daily, "quality": {}}, lazy=True) if height else base
     closes = limits(seen, sized, known)
+    shut = same_day(seen, sized, known, closes)                     # seen closing today: lower for the rest of the day, fading
     if closes:
-        sized = model.run(raw, {"height": height, "daily": daily, "quality": {}, "closes": closes}, lazy=True)
+        sized = model.run(raw, {"height": height, "daily": daily, "quality": {}, "closes": closes, "closes_day": shut}, lazy=True)
     Q, log = {}, []
     for o in seen:
         if o["date"] not in covered:
@@ -324,6 +388,6 @@ def corrections(raw, today=None):
     sized_ = [o for o in log if o["face_m"] is not None and o["said"] is not None]
     ours, cams = [o for o in sized_ if o["source"] != "cam"], [o for o in sized_ if o["source"] == "cam"]
     blind = [o for o in ours if o["blind"]]
-    return {"closes": closes, "height": height, "daily": daily, "sure": sure, "quality": {lv: posterior(q, base["spots"], "quality") for lv, q in Q.items()}, "log": log,
+    return {"closes": closes, "closes_day": shut, "height": height, "daily": daily, "sure": sure, "quality": {lv: posterior(q, base["spots"], "quality") for lv, q in Q.items()}, "log": log,
             "score": {"checks": len(ours), "miss": miss(ours), "blind": len(blind), "blind_miss": miss(blind),
                       "cams": sum(o["source"] == "cam" for o in log), "cam_sized": len(cams), "cam_miss": miss(cams)}}

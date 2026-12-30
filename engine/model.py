@@ -355,6 +355,19 @@ def shape(spot, now, hold=1.0):
     return 1 / (1 + (limit / now["face"]) ** SHUTS)
 
 
+DAY_HALF, DAY_TIDE, DAY_SMALLER = 3.0, .35, .15     # a close-out seen today: half gone after this many hours; gone with this change in tide (0 low, 1 high), and in waves this much smaller (log)
+
+
+def today(seen, hour, face, tide):
+    """Factor on the limit for one hour of the day a beach was seen closing. seen: [log shift, hour, face, tide] from learn.same_day(), or None.
+    At that size and bigger it holds; it fades with the hours, with the tide and once the sets are clearly smaller."""
+    if not seen:
+        return 1.0
+    shift, at, f, t = seen
+    small = min(0.0, math.log(max(.05, face) / max(.05, f)) + .1)
+    return math.exp(shift * .5 ** (abs(hour - at) / DAY_HALF) * math.exp(-((tide - t) / DAY_TIDE) ** 2 - (small / DAY_SMALLER) ** 2))
+
+
 def shape_word(x):
     return "open" if x < .35 else "some close-outs" if x < .6 else "closing out"
 
@@ -440,7 +453,7 @@ def session(spot, level, hours, a, b, size=1.0, wind=0.0, late=0.0, turn=0.0, bi
         speed, gust = (max(0.0, p[k] * (1 - f) + q[k] * f + wind * w) for k, w in (("wind", 1), ("gust", 1.3)))
         ws = wind_score(speed, max(speed, gust), (p["wdir"] + angdiff(q["wdir"], p["wdir"]) * f + turn) % 360, spot)[0] if surface is None else surface
         face = r["face"] * size
-        tot += pulled(level, fit(spot, level, face, r["period"], ws, r["tide"], bias, r["trend"] > 0, shape(spot, {"face": face, "tide": r["tide"]}, hold) if closing is None else closing), r.get("current"))
+        tot += pulled(level, fit(spot, level, face, r["period"], ws, r["tide"], bias, r["trend"] > 0, shape(spot, {"face": face, "tide": r["tide"]}, hold * r.get("held", 1.0)) if closing is None else closing), r.get("current"))
     return tot / (b - a)
 
 
@@ -507,7 +520,8 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     face = raw_face * size_factors(corr, day).get(spot["id"], 1.0)
     if sd is not None:
         sd = sizes.narrower(spot, sd, corr.get("sure", {}).get(day, {}).get(spot["id"], 0.0))          # what fresh sightings tell us narrows the range
-    closing = shape(spot, {"face": face, "tide": tf}, corr.get("closes", {}).get(spot["id"], 1.0))
+    held = today(corr.get("closes_day", {}).get(day, {}).get(spot["id"]), int(raw["sea"]["sagres"]["time"][i][11:13]) + .5, face, tf) if day else 1.0
+    closing = shape(spot, {"face": face, "tide": tf}, corr.get("closes", {}).get(spot["id"], 1.0) * held)
     w = raw["wind"][spot["wind"]]
     sp, gu, wd = blend_wind(w, i)
     if sp is not None:
@@ -520,7 +534,7 @@ def hour(spot, raw, off, z, ext, view, i, corr, day=None):
     water = currents.current(spot, parts, face, (tf, z[i], trend), (sp, gu, wd))                # for information: in the score it did not beat the value from local knowledge
     lo, hi = (math.exp(-sizes.Z80 * sd), math.exp(sizes.Z80 * sd)) if sd is not None else at_beach(size_factors(corr, day).get(spot["id"], 1.0))
     return {"gone": gone, "storm": storm, "parts": parts, "face": face, "lo": face * lo, "hi": face * hi, "sd": sd, "raw_face": raw_face, "period": per, "wind": sp, "gust": gu, "wdir": wd, "sector": sector, "lee": lee,
-            "ws": ws, "tide": tf, "tide_m": z[i], "trend": trend, "shape": closing, "current": water, "drift": abs(water["along"]), "backwash": terrain.backwash(spot["id"], z[i]), "spread": o["spread"], "src": src,
+            "ws": ws, "tide": tf, "tide_m": z[i], "trend": trend, "shape": closing, "held": held, "current": water, "drift": abs(water["along"]), "backwash": terrain.backwash(spot["id"], z[i]), "spread": o["spread"], "src": src,
             "fit": {lv: pulled(lv, fit(spot, lv, face, per, ws, tf, corr["quality"].get(lv, {}).get(spot["id"], 0), trend > 0, closing), water) if not gone and storm < after.STORMY else 0.0 for lv in LEVELS}}
 
 

@@ -487,6 +487,18 @@ def close_outs():
     n = round(100 * risk)
     check("counts that match the forecast change nothing", abs(got(look(waves_seen=100, waves_closed=n, waves_open=100 - n)) - 1) < .02, got(look(waves_seen=100, waves_closed=n, waves_open=100 - n)))
     check("waves that only dump on the sand don't move the limit", got(look(waves_seen=9, waves_closed=9, dumps=True)) == 1)
+    day = lambda *o: learn.same_day(list(o), sized, known, {}).get("2026-12-30", {}).get("arrifana")
+    shut = day(look(live=True, waves_seen=9, waves_closed=6, waves_open=1))
+    check("a close-out seen on live video lowers that beach for the same day; mixed, a still or dumps do not",
+          shut and shut[0] < 0 and not day(look(live=True, shape="mixed", waves_seen=9, waves_closed=3, waves_open=4)) and not day(look(shape="closing"))
+          and not day(look(live=True, shape="closing", dumps=True)), shut)
+    check("an open look later that day pulls it back", (day(look(live=True, waves_seen=9, waves_closed=6, waves_open=1), look(**{"from": "12:00", "to": "12:10"}, live=True, waves_seen=9, waves_closed=0, waves_open=8)) or [0])[0] > shut[0])
+    f = lambda h, face=2.0, tide=.5: model.today(shut, h, face, tide)
+    check("it fades with the hours, the tide and smaller sets, not with bigger ones",
+          f(10.5) < f(14) < f(20) < 1 and f(10.5) < f(10.5, tide=.9) and f(10.5) < f(10.5, face=1.4) and f(10.5, face=2.6) == f(10.5) and model.today(None, 10, 2, .5) == 1, (f(10.5), f(14), f(20)))
+    c = learn.coast
+    check("a beach's own reading that day wins over the coast factor: towards it, never past or against it",
+          c(-.1, None, 0) == -.1 and c(-.14, (.07, -.14), 0) == 0 and c(.11, (.18, .11), .03) == .11 and c(-.1, (-.6, -.02), 0) == -.02 and c(-.3, (-.2, -.3), 0) == -.2)
 
 
 def ranges():
