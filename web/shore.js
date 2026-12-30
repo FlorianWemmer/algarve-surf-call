@@ -172,13 +172,15 @@ function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
     trip.lead=trip.starts[name]+share*trip.spans[name];
   }
   // Two cars that would meet in the car park come a little earlier or later.
+  // The way past a parked one was cleared when the places were given out.
   const drivers=route.crew.map(b=>b.trip).filter(t=>!t.mate);
   for (const [n,trip] of drivers.entries()) {
     const others=drivers.slice(0,n), wanted=trip.lead;
     const meets=()=>['drive','away'].some(name=>{
-      for (let t=0;t<trip.spans[name];t+=.8) {
+      // At most 3 m between two looks, less than a car is long.
+      for (let t=0;t<trip.spans[name];t+=.35) {
         const clock=trip.starts[name]+t-trip.lead, {car}=tripAt(trip,clock);
-        if (car && others.some(o=>{ const other=tripAt(o,clock).car; return other && boxesTouch(car,other,.5); })) return true;
+        if (car && others.some(o=>{ const other=tripAt(o,clock).car; return other?.moving && boxesTouch(car,other,.5); })) return true;
       }
       return false;
     });

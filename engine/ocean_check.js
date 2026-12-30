@@ -235,7 +235,10 @@ const regular=p=>p.bases.filter(b=>!b.extra).length;
 near(regular(day.others[0])/wanted,.3,.04);
 near(regular(day.others[1])/wanted,.1,.04);
 assert.equal(day.bases.filter(b=>b.away).length,day.others.reduce((n,p)=>n+p.bases.length,0));
-for (const p of day.others) assert.ok(p.bases.every(b=>Math.abs(b.x-p.centre)<60 && b.z<=-29));
+// This bed falls by a tenth, so a face of 1 m breaks 7.2 m inside the marker, wherever the fitted line lies.
+// Everybody waits a little outside of that, at the side peaks too. At Tonel they once sat 56 m too far out.
+const outside=b=>10-29-b.z-10*(1/.78-2);
+for (const p of day.others) assert.ok(p.bases.every(b=>Math.abs(b.x-p.centre)<60 && outside(b)>2.5 && outside(b)<34));
 // The estimate counts the people in the water. At least half of those who come and go are ashore and have a seat on top.
 assert.equal(crew.length,16);
 assert.equal(day.bases.length,wanted+crew.length/2);

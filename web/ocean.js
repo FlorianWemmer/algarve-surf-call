@@ -4527,7 +4527,30 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion) {
     const outside=add(9,29,1);
     if (outside && bases[1]?.attempt) outside.follow=true;
   }
-  for (const [x,d] of near) if (bases.length<count) add(x,d);
+  // The line of the break is fitted around the middle of the scene. Away from it a bar can
+  // lie much closer in or further out, so ask the bed in front of each seat where the same
+  // wave breaks there: metres outside the fitted line. At Tonel the side peaks sat 56 m too
+  // far out without it.
+  const breaks=tide-Math.max(.65,face/.78), rims=new Map();
+  function rim(x) {
+    const key=Math.round(x);
+    if (!rims.has(key)) {
+      const line=offset+bendAt(arc,width,x), bed=q=>groundAt(spot,c*x+s*q,-s*x+c*q);
+      let found=0, deep=bed(line+90);
+      // From the sea inward, to the first bed that is shallow enough. None there: keep the line.
+      for (let q=line+86;deep<breaks && q>=line-130;q-=4) {
+        const h=bed(q);
+        if (h>=breaks) { found=q+4*(h-breaks)/(h-deep)-line; break; }
+        deep=h;
+      }
+      rims.set(key,found);
+    }
+    return rims.get(key);
+  }
+  // On webcam stills of 21 days people waited 116 m from the waterline at Arrifana and at
+  // Amado (research/lineup.md). With seats up to 24 m outside the break ours were 121 and 124.
+  const nearer=d=>29+.68*(d-29);
+  for (const [x,d] of near) if (bases.length<count) add(x,nearer(d)+rim(x));
   // Golden steps fill a band evenly, from its middle outwards. Where webcams
   // counted a peak its band is as long as they saw it.
   function gather(peak,want,first=0,fits=()=>true) {
@@ -4535,9 +4558,9 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion) {
     for (let j=first;j<150 && seats.length<want;j++) {
       const u=(.5+.618034*j)%1, v=(.5+.7548777*j)%1, wide=Math.min(1,.4+.6*(j+1)/Math.max(3,want));
       const x=peak.x+(2*u-1)*1.75*peak.spread*wide;
-      // Off the fitted bank the bottom can lie shallower: sit further out there.
-      for (let out=0;out<=48;out+=12) {
-        const seat=add(x,33+20*v*v+out,Math.max(1,face/.78));
+      // A bump in the bed can still make it too shallow. Then sit a little further out.
+      for (let out=0;out<=16;out+=8) {
+        const seat=add(x,32+13*v*v+rim(x)+out,Math.max(1,face/.78));
         if (seat && !fits(seat)) bases.pop();
         else if (seat) { seats.push(seat); break; }
         if (!peak.x) break;
@@ -4549,11 +4572,11 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion) {
   for (const [x,d] of [[-9,42],[8,42],[12,37],[-13,38],[-1,50],[11,47],[-16,43],[15,42],[-12,48],[6,51],[-19,38],[18,37],[-9,53],
       [-19,48],[-26,39],[27,44],[-33,42],[34,47],[-5,54],[4,53],[15,54],[-17,55],[-39,37],[-13,45],[23,51],[-30,52],[30,34],[-42,44],[40,41],[12,62]]) {
     if (bases.length>=count) break;
-    add(x,d);
+    add(x,nearer(d)+rim(x));
   }
   if (bases.length) gather(home,count-bases.length,bases.length);
   // Very flat profiles can leave the entire near group on a shallow bank.
-  for (let d=60;!bases.length && d<=150;d+=10) add(4,d);
+  for (let d=36;!bases.length && d<=150;d+=6) add(4,d+rim(4));
   const others=peaks.slice(1).map(peak=>({...peak,seats:gather(peak,peak.count),limit:runs([peak.x-6,peak.x,peak.x+6])})).filter(p=>p.seats.length);
   for (const {seats} of others) for (const seat of seats) seat.away=true;
   // Some of them come and go. Who is on the sand or at the car is not part of the estimate, which counts
