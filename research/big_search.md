@@ -22,7 +22,7 @@ On real webcam days the first pick for advanced was a wasted session (under 3 on
 | Easterly sea on the south coast keeps half of the cut for short periods | 52 webcam readings on easterly days: 41.9 to 35.7 (log x 100), gain 4.2 to 8.4; other days the same | `small_bays.md`, on |
 | East to south-east wind Lagos to Portimao up to 25% stronger | stations Rocha and Portimao airfield: 3.15 to 2.55 knots | `wind.md`, on |
 | Beach levels without a broken 2013 report day | webcams one week out -0.010 (-0.014 to -0.006); reports do not confirm | `levels.md`, **off**, `SURF_LEVELS=1` |
-| Plan B with a check from the sand for each first pick | advanced wasted 0.40 to 0.30 against forecast only; against the morning webcam round -0.045 (-0.13 to +0.03) | `engine/gate.py`, **off**, `SURF_GATE=1` |
+| Plan B with a check from the sand for each first pick (text only, no score changes) | advanced wasted 0.40 to 0.30 against forecast only; against the morning webcam round -0.045 (-0.13 to +0.03) | `engine/gate.py`, on since 30 Dec (Florian), `SURF_GATE=0` turns it off |
 
 ## Tested and not taken
 | Idea | Claimed | After the skeptic |

@@ -401,7 +401,7 @@ def main(now=None, keep=False, raw=None, write=True):
                     pl["lines"] = session.lines(q["name"], x["from"], pl["until"], x["score"], x["face"], [st.mean(r_[k] for _, r_ in x["rows"]) for k in ("lo", "hi")], best[lv][c[2]][4],
                                                 pl, (crowd.WORDS[max(p[3] for p in c_)], round(sum(p[0] for p in c_) / len(c_))) if c_ else None, picks[lv]["odds"][c[2]], size_, other)
                     picks[lv]["plan"][c[2]] = pl
-                if gate.ON and 0 <= (d - now.date()).days < gate.DAYS:   # on trial: what to check from the sand, and where to go when it fails (engine/gate.py)
+                if gate.ON and 0 <= (d - now.date()).days < gate.DAYS:   # what to check from the sand, and where to go when it fails (engine/gate.py; SURF_GATE=0 turns it off)
                     picks[lv]["gate"] = gate.pick(top, lv, out["hours"][top["id"]], zero + w["from"], zero + w["to"], w["score"], b, b and b["until"], {k: v["name"] for k, v in by_id.items()}, **known(top, lv))
             am, pm = half(spots, rows, lv, cost, 0, 13), half(spots, rows, lv, cost, 12, 24)
             if am and pm and am[0][0] == pm[0][0] and len(pm if am[0][3] >= pm[0][3] else am) > 1:
