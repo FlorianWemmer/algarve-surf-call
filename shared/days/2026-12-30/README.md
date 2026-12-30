@@ -1,6 +1,6 @@
 # Wednesday 30 December 2026
 
-Call forecast, last updated 2026-12-30 16:20. Confidence high.
+Call forecast, last updated 2026-12-30 16:50. Confidence high.
 
 ## Conditions
 
@@ -16,10 +16,10 @@ Tide: low 00:40 (1.1 m), high 07:00 (3.1 m), low 13:25 (1.1 m), high 19:40 (2.7 
 - **Beginner:** Meia Praia 16:00–17:35, 8.0/10, 0.5 m. Ankle to knee, clean, light NW offshore. Mid tide, rising. Or Praia da Rocha 16:00–17:35 (7.0), Mareta 16:00–17:35 (6.8).
   - Check from the sand: leave it if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 22 km/h or more).
   - No plan B within reach: rest and look again after the next update.
-- **Advanced:** Arrifana 16:00–17:35, 7.5/10, 1.5 m. Shoulder to head high, clean, light N cross-wind. Solid, lip may throw, short shoulders. Mid tide, rising. Or Zavial 16:00–17:35 (6.2), Amado 16:00–17:35 (4.8).
+- **Advanced:** Arrifana 16:00–17:35, 7.5/10, 1.5 m. Shoulder to head high, clean, light N cross-wind. Punchy, lip may throw, short shoulders. Mid tide, rising. Or Zavial 16:00–17:35 (6.2), Amado 16:00–17:35 (4.7).
   - Check from the sand: leave it if sets are under 1.0 m or over 2.2 m, the surface is messy or worse (onshore wind 17 km/h or more), or 8 in 10 sets or more close out.
   - No plan B within reach: rest and look again after the next update.
-- **Expert:** Amado 16:00–17:35, 5.7/10, 2.0 m. Head high plus, mostly clean, light NW onshore. Punchy, lip may throw, short shoulders. Mid tide, rising. Or Zavial point 16:00–17:35 (5.5), Cordoama 16:00–17:35 (5.0).
+- **Expert:** Amado 16:00–17:35, 5.7/10, 2.0 m. Overhead, mostly clean, light NW onshore. Punchy, lip likely throws, short shoulders. Mid tide, rising. Or Zavial point 16:00–17:35 (5.3), Cordoama 16:00–17:35 (5.0).
   - Check from the sand: leave it if sets are under 1.4 m or over 3.8 m, the surface is messy or worse (onshore wind 18 km/h or more), or 6 in 10 sets or more close out.
   - No plan B within reach: rest and look again after the next update.
 

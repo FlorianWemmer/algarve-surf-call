@@ -14,10 +14,10 @@
 - Zavial: +34%
 - Zavial point: +28%
 - Mareta: -27%
-- Martinhal: -22%
+- Martinhal: -23%
 - Beliche: +22%
-- Praia da Rocha: +10%
-- Meia Praia: +10%
+- Praia da Rocha: +9%
+- Meia Praia: +9%
 - Barranco: +7%
 - Ingrina: +7%
 - Salema: +7%
@@ -26,4 +26,4 @@
 - Vau: +7%
 - Arrifana: +6%
 - Tonel: +5%
-- Luz: +4%
+- Luz: +3%
