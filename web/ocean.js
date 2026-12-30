@@ -2298,10 +2298,15 @@ void main(){
   // to the water column, so the wave passes through a standing pattern.
   float drawn=smoothstep(.20,.55,abs(swellNormal.z))*(1.-smoothstep(12.,45.,r))
     *smoothstep(.3,1.2,face*crest.w);
-  vec3 ribs=windLayer(vec2(rest.z*.09,rest.x*.31+.13*rest.z+.35*sin(.4*rest.x)),
-    vec2(pixelX.z*.09,pixelX.x*.31+.13*pixelX.z),vec2(pixelY.z*.09,pixelY.x*.31+.13*pixelY.z),1.);
-  perturb+=drawn*vec2(.040*ribs.y,.030*ribs.x);
-  drawnFace=clamp(.8*ribs.y,-1.,1.)*drawn;
+  // They lean this way and that and fade in and out, or the wall looks combed.
+  float sway=2.6*(noiseAt(vec2(rest.x*.13,rest.z*.10))-.5), patchy=.35+1.1*noiseAt(vec2(rest.x*.21+7.,rest.z*.16));
+  vec3 ribs=windLayer(vec2(rest.z*.11,rest.x*.31+.04*rest.z+.8*sway),
+    vec2(pixelX.z*.11,pixelX.x*.31+.04*pixelX.z),vec2(pixelY.z*.11,pixelY.x*.31+.04*pixelY.z),1.);
+  // A second, finer set of them, or the wall looks like one smooth tube.
+  vec3 fineRibs=windLayer(vec2(.55*rest.x-.05*rest.z-sway,.27*rest.z),
+    vec2(.55*pixelX.x-.05*pixelX.z,.27*pixelX.z),vec2(.55*pixelY.x-.05*pixelY.z,.27*pixelY.z),1.);
+  perturb+=drawn*patchy*vec2(.06*ribs.y+.05*fineRibs.x,.045*ribs.x+.06*fineRibs.y);
+  drawnFace=clamp(.6*ribs.y+.5*fineRibs.x+.3*fineRibs.y,-1.,1.)*drawn*patchy;
 #endif
   float contactShade=0.;
 #ifdef BOARD_CONTACT
@@ -2407,7 +2412,7 @@ void main(){
   float transmission=exp(-.44*path);
   body=mix(body,bottomLight,transmission*.76);
   // A gentle response without limits. Clipped, the ripples fall into two tones.
-  float leaning=mix(1.5,.6,wallSlope)*tiltAway;
+  float leaning=mix(1.5,1.3,wallSlope)*tiltAway;
   // Looking steeply down, ripples show mostly by the light they let out.
   float below=smoothstep(.22,.62,v.y);
   leaning*=1.+1.3*below;
@@ -2433,7 +2438,7 @@ void main(){
   rimLight*=mix(vec3(.62,.46,.52),vec3(.92),directSun);
   // Foam streaks and the water drawn up the wall break its colour.
   float height0=smoothstep(-.1,.75,world.y/max(.4,H)), streaks=.5+.5*drawnFace;
-  body=mix(body,body*mix(vec3(.50,.60,.62),vec3(.80,.90,.88),height0)*mix(.98,1.02,streaks)+rimLight*through,wall);
+  body=mix(body,body*mix(vec3(.50,.60,.62),vec3(.80,.90,.88),height0)*mix(.82,1.17,streaks)+rimLight*through*mix(.86,1.13,streaks),wall);
   // Downward reflections meet water again, not the bright sky.
   // The two fine normal bands have texels about 6 and 15 cm wide.
   // Approximate isotropic slopes. Each axis has half the variance,
@@ -2603,7 +2608,12 @@ void main(){
   float eddy=.7, curls=.5, foam=.5, cover=0., white=.9;
   vec3 bubblesRGB=vec3(.60,.68,.73)*fillLight*(1.-1.2*hidden)+directSun*(1.-shade)*sunLight*vec3(.42,.38,.32);
   // Most of the sea is bare. Nothing of what follows is worked out there.
-  bool bare=simulated>=1. && left_.r+left_.g<.004 && impactFoam<.01 && column>1.65 && (cap<-3.09 || edge>.499);
+  // A wave that stands up inside the bank draws what is left of old foam up its wall.
+  float drawnUp=0.;
+#ifndef JET
+  drawnUp=wall*(1.-smoothstep(30.,48.,-rest.y))*smoothstep(.8,1.8,H);
+#endif
+  bool bare=simulated>=1. && drawnUp<.02 && left_.r+left_.g<.004 && impactFoam<.01 && column>1.65 && (cap<-3.09 || edge>.499);
 #ifndef JET
   for(int i=0;i<2;i++) if(wakes[i].w!=0.) {
     vec2 delta=(wakes[i].w<0. ? world.xz : rest.xy)-wakes[i].xy;
@@ -2657,6 +2667,7 @@ void main(){
       float fresh=smoothstep(.02,.85,left_.r*(.72+.42*eddy)), lace=left_.g*max(0.,mix(.36+.66*eddy,1.30*eddy-.06,smoothstep(.8,4.,left_.b)))*mix(1.,.66,smoothstep(1.5,11.,left_.b));
       amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(.86,lace))),simulated);
     }
+    amount=max(amount,.34*drawnUp*smoothstep(.55,1.05,eddy)*gate);
     // What the lip throws up lands in clots with water between them.
     amount=max(amount,.94*smoothstep(.10,.80,impactFoam*(.40+.62*eddy+.55*(curls-.35))));
     if(column<1.6){
