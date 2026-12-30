@@ -4,7 +4,8 @@ current(spot, trains, face, tide, wind) -> {"along", "out", "pulse", "where", "w
   along    push along the beach in the line-up, + is to the right as seen from the beach
   out      the outward flow where it is strongest. "where": left end / right end / both ends / middle channels / spread
   pulse    what that flow can reach for some minutes, mostly after big sets
-  word     weak / noticeable / strong / dangerous, for somebody on a board. Weak is not safe: every surf beach can pull people out
+  word     weak / noticeable / strong / dangerous, for somebody on a board: under .5, .5 to .9, .9 to 1.3, from 1.3 m/s. Weak is not safe: every surf beach can pull people out.
+           For somebody learning "noticeable" is already too strong (LEARN)
   swim     rip index 1 to 5 for swimmers and beginners in the white water
 
 1 along    waves arriving at an angle drive a current: Komar 1979, as in the US Coastal Engineering Manual II-4-40. Plus wind drift, 3% of the wind
@@ -39,9 +40,11 @@ PULSE = 2.0             # headland rips swing to 2-3 x their mean within the hou
 EBB = 1.15              # rips run 20-45% stronger on the ebb than on the flood (Bruneau et al. 2014)
 DRIFT = .03             # surface drift per wind speed
 WORDS = ("weak", "noticeable", "strong", "dangerous")
-HOLD = (.2, .5, .9)     # what you must paddle against: hazard to swimmers starts at .2 (Moulton et al. 2017), recreational surfers race 400 m at .9,
-                        # rested (7 people, 452 s, PMC6915460), .5 is our mark for tired arms: no study measured them
-CROSS = (.2, .64, 99)   # a gap you can paddle out of sideways: .64 is where lifeguards start calling it moderate (Castelle et al. 2025, .91 x MEASURED)
+HOLD = (.5, .9, 1.3)    # the words for somebody on a board (Florian, 30 Dec 2026: "not that bad, not a reason to flag everything"): .5 is our mark for tired arms,
+                        # no study measured them; recreational surfers race 400 m at .9, rested (7 people, 452 s, PMC6915460); 1.3 nobody holds, as in load().
+                        # Swimmers are in danger from .2 (Moulton et al. 2017), a surfer on a board is not. The formula is good to a factor of 1.5
+CROSS = (.64, 99, 99)   # a gap you can paddle out of sideways, the way surfers get out: .64 is where lifeguards start calling it moderate (Castelle et al. 2025, .91 x MEASURED)
+LEARN = 1               # from this word on the current is too strong for somebody learning (.5 m/s, the same bar as before 30 Dec 2026): recommend.pulls()
 HUGE = 2.5              # significant breaker height from which New Zealand's lifeguard forecast is at its top level whatever the beach and tide
 SIDES = ("left", "right")
 WAY = ("north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west")
@@ -152,8 +155,8 @@ def current(spot, trains, face, tide, wind):
     step = lambda v, marks: sum(v >= m for m in marks)
     level_ = max(step(max(abs(along), *(v for k, v in rips.items() if k.endswith("end"))) if rips else abs(along), HOLD),
                  step(rips.get("middle channels", 0), CROSS))
-    if hb > HUGE:
-        level_ = max(level_, 3 if out >= HOLD[2] else 2)
+    if hb > HUGE:                                                                             # big surf: never "weak", and the bar for learners always
+        level_ = max(level_, 2 if out >= HOLD[1] else LEARN)
     word = WORDS[level_]
     return {"along": round(along, 2), "out": round(out, 2), "pulse": round(PULSE * out, 2), "where": where, "word": word,
             "whole_bay": cells < 8 and hb >= 2, "swim": swim(hb, frac, bay["gap"] != "none"), "rips": {k: round(v, 2) for k, v in rips.items()}, "say": say(spot, along, out, where, word, frac)}
@@ -179,7 +182,7 @@ def say(spot, along, out, where, word, frac):
     pull = {"middle channels": "goes out through the gaps", "both ends": "goes out at both ends", "spread": "seeps out all along, no fixed place"}.get(where, f"goes out at the {where}")
     if out < .1:
         pull = "little going out"
-    more = {"weak": "still watch for rips", "noticeable": "check your mark on land", "strong": "faster than tired arms", "dangerous": "faster than most can paddle"}[word]
+    more = {"weak": "still watch for rips", "noticeable": "check your mark on land", "strong": "go with it and paddle across, not against it", "dangerous": "faster than anybody can paddle"}[word]
     return f"{word.capitalize()} current: {push}, {pull}{', worst around low tide' if out > abs(along) and frac > .5 else ''}; {more}."
 
 

@@ -53,7 +53,7 @@ def physics():
     check("what we learned never lifts a hopeless hour", f(.02, 2.5) < 1, f(.02, 2.5))
     check("a level that has no business at a spot gets 0", all(model.fit(s, lv, x / 4, 12, 1, .5, 2.5) == 0 for s in SPOTS for lv in model.LEVELS if not s["quality"][lv] for x in range(20)))
     left = {lv: [model.pulled(lv, 10.0, {"word": w}) for w in ("weak", "noticeable", "strong", "dangerous")] for lv in model.LEVELS}
-    check("a strong current takes 6% off for intermediates, a dangerous one 16%, and nothing for the other levels", left.pop("intermediate") == [10, 10, 9.4, 8.4] and all(x == [10] * 4 for x in left.values())
+    check("a noticeable current (from .5 m/s) takes 6% off for intermediates, a strong or dangerous one (from .9) 16%, and nothing for the other levels", left.pop("intermediate") == [10, 9.4, 8.4, 8.4] and all(x == [10] * 4 for x in left.values())
           and model.pulled("intermediate", 10.0, None) == 10, left)
 
 
@@ -357,6 +357,8 @@ def sessions():
     check("a single NW swell reaches Arrifana from the right with no between-train spread", 0 < heading < 20 and spread == 0)
     mixed = dict(swell, parts=[(1, 13, 320), (1, 10, 220)])
     arriving = currents.incidence(S["arrifana"], mixed)
+    check("the words for a surfer: weak under .5 m/s, noticeable to .9, strong to 1.3, then dangerous; learners stop at noticeable",
+          currents.HOLD == (.5, .9, 1.3) and currents.WORDS[currents.LEARN] == "noticeable")
     check("opposing trains widen the incident angle distribution", arriving[1] > 0)
     scene = currents.incidence(S["arrifana"], mixed, scene=True)
     check("a second train keeps its period and share without rotating the local swell",
@@ -368,9 +370,9 @@ def sessions():
     check("an orange warning closes the hour for intermediates too, not for advanced", not build.window(rows, "intermediate") and bool(build.window(rows, "advanced")))
     rows[1] = (9, dict(open_hour, closed=("beginner",)))
     check("an hour closed for beginners closes nothing for experts", not build.window(rows, "beginner") and bool(build.window(rows, "expert")))
-    rows = [(h, dict(open_hour, ws=.9, current={"word": word})) for h, word in ((8, "noticeable"), (9, "weak"), (10, "strong"), (11, "dangerous"), (12, "weak"))]
+    rows = [(h, dict(open_hour, ws=.9, current={"word": word})) for h, word in ((8, "weak"), (9, "weak"), (10, "noticeable"), (11, "dangerous"), (12, "weak"))]
     span = lambda *a, **k: (lambda w: w and (w["from"], w["to"]))(build.window(rows, *a, **k))
-    check("beginners never get an hour with a strong current, the others do", span("beginner") == (8, 10) and span("beginner", pull=False) == span("intermediate") == span("advanced") == (8, 13), (span("beginner"), span("advanced")))
+    check("beginners never get an hour with a current from .5 m/s (noticeable for a surfer), the others do", span("beginner") == (8, 10) and span("beginner", pull=False) == span("intermediate") == span("advanced") == (8, 13), (span("beginner"), span("advanced")))
     check("two hours apart are no session: then the reason is the current", not build.window(rows[2:], "beginner")
           and build.why_not({"mareta": rows[2:]}, "beginner", [S["mareta"]]) == "The current is too strong for beginners.")
     rows = [(h, open_hour) for h in (8, 9, 10)]

@@ -426,7 +426,8 @@ def fit(spot, level, face, period, wind, tide_frac, bias=0.0, rising=True, closi
     return round(max(0.0, min(10.0, s + bias * min(1, s / 2.5))), 1)      # what we learned fades in, so a hopeless hour stays hopeless
 
 
-PULL = {"intermediate": (0, 0, .06, .16)}                     # [G] share of the score a weak, noticeable, strong, dangerous current takes with little paddle power. Small on purpose (Florian, 29 Dec 2026): with enough power it is fine, see people.json
+PULL = {"intermediate": (0, .06, .16, .16)}                   # [G] share of the score a weak, noticeable, strong, dangerous current takes with little paddle power. Small on purpose (Florian, 29 Dec 2026): with enough power it is fine, see people.json.
+                                                              # The same m/s as before the words moved up a step on 30 Dec 2026: from .5 a little, from .9 more
 
 
 def pulled(level, score, water):
