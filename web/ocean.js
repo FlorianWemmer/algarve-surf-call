@@ -6922,7 +6922,10 @@ function hourLight(T,altitude,morning,clear) {
   // Warm from 16 degrees, full at 4. A little less under high cloud, only a trace of it in rain and fog.
   const w=(1-smoothstep(altitude,4,16))*clear;
   // Solar elevation in local time. Keep a readable blue floor by the end of nautical twilight.
-  const daylight=smoothstep(altitude,-12,6);
+  // A camera opens up as the light goes: 405 surf-guide photos keep their median L* at 55 to 60
+  // with the sun 0 to 5 degrees high as at noon. So the picture darkens only once the sun is
+  // down (it took a fifth off at sunset, about 10 L*).
+  const daylight=smoothstep(altitude,-14,2);
   const all=day.map((c,i)=>new T.Vector3(...c.map((x,k)=>lerp(x,low[i][k],w))));
   all[0].set(.22+.78*daylight,.29+.71*daylight,.43+.57*daylight);
   // Under a closed cover the horizon turns pale grey, for the sky and the haze alike.
