@@ -500,9 +500,10 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
   }
 
   const api={
-    isWebGPU:true,device,adapter,domElement:canvas,autoClear:true,outputColorSpace:'',continues:false,main:null,
-    capabilities:{isWebGL2:true,maxTextureSize:device.limits.maxTextureDimension2D,maxVertexTextures:16,getMaxAnisotropy:()=>16},
-    extensions:{has:()=>true},info:{programs:[]},
+    device,autoClear:true,main:null,
+    // Set while a second pass will go on drawing into the same picture.
+    continues:false,
+    capabilities:{maxTextureSize:device.limits.maxTextureDimension2D},
     render,compile,pour,present,picture,surface,
     // A texture that a compute pass fills, for shaders that read it as any other.
     adopt(t,gpu,dimension) { pictures.set(t,wrapPicture(gpu,{version:0,dimension})); },
@@ -517,7 +518,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
       encoder.copyTextureToTexture({texture:screen.gpu},{texture:entry.gpu},[width,height]);
       queue.submit([encoder.finish()]);
     },
-    properties:{get:m=>({currentProgram:{isReady:()=>(waiting.get(m) ?? []).every(x=>x.gpu || x.error)}})},
+    isReady:m=>(waiting.get(m) ?? []).every(x=>x.gpu || x.error),
     // Resolves once the graphics card has finished everything so far.
     done:()=>queue.onSubmittedWorkDone(),
     dispose() { device.destroy(); }

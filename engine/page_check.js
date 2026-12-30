@@ -36,9 +36,10 @@ const HARNESS = `<script>(() => {
   const fail = text => { out.errors.push(text); send('error'); };      // at once: the 3D scene may keep the page busy for a long time afterwards
   addEventListener('error', e => { if (e instanceof ErrorEvent) fail((e.error && e.error.stack || e.message) + ' (line ' + e.lineno + ':' + e.colno + ')'); }, true);
   addEventListener('unhandledrejection', e => fail('unhandled rejection: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason)));
-  const said = console.error; console.error = (...a) => { out.console.push(a.map(String).join(' ').slice(0, 300)); said.apply(console, a); };
+  for (const kind of ['error', 'warn']) { const said = console[kind]; console[kind] = (...a) => { out.console.push(a.map(String).join(' ').slice(0, 300)); said.apply(console, a); }; }
   const txt = el => (el && el.textContent || '').replace(/\\s+/g, ' ').trim();
   const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && +s.opacity !== 0; };
+  let card = false; navigator.gpu && navigator.gpu.requestAdapter().then(a => { card = !!a; }, () => {});
   const look = () => {
     const $ = id => document.getElementById(id), names = [];
     try { for (const s of JSON.parse($('data').textContent).spots || []) names.push(s.name); } catch {}
@@ -48,7 +49,8 @@ const HARNESS = `<script>(() => {
     return {hash: location.hash, start: !!$('hero') && !$('hero').hidden && !!$('home') && !$('home').hidden,
       title: txt(h1), titleSeen: seen(h1), lede: txt($('answer') && $('answer').querySelector('.lede')),
       beach: names.find(n => txt(h1).includes(n)) || names.find(n => words.includes(n)) || '', score: scores.length ? txt(scores[0]).replace(/ out of 10/, '') : '', scores: scores.length,
-      days: $('days') ? $('days').children.length : 0, day: txt(current), daySeen: seen(current), spots: names.length};
+      days: $('days') ? $('days').children.length : 0, day: txt(current), daySeen: seen(current), spots: names.length,
+      scene: card && $('status') && !$('status').hidden && /load right now/.test(txt($('status'))) ? 'failed' : ''};      // a graphics card, and still no 3D view: its shaders or its script are broken
   };
   function send(tag) { try { fetch('/__page_check', {method: 'POST', body: JSON.stringify({...out, tag, at: Math.round(performance.now()), loaded, state: document.body ? look() : null}), keepalive: true}).catch(() => {}); } catch {} }
   // The page draws the call before DOMContentLoaded and starts the 3D scene on it; this listener comes first, so it reports the start page before the scene.
@@ -109,6 +111,7 @@ function judge(r) {
     if (!s.beach) bad.push(`no beach named on the start page (of ${s.spots})`);
     if (!s.score) bad.push("no score on the start page");
     if (!s.days || !s.day || !s.daySeen) bad.push("no day on the start page");
+    if (s.scene) bad.push("the 3D view does not start" + (r.report.console.length ? ": " + r.report.console[0] : ""));
   }
   return bad;
 }
@@ -121,8 +124,8 @@ async function main() {
   await new Promise(r => server.listen(0, "127.0.0.1", r));
   const port = server.address().port, t0 = Date.now(), failed = [], notes = [];
   const levels = (process.env.PAGE_CHECK_LEVELS || LEVELS.join(",")).split(",");
-  // Every level with the 3D scene (software WebGL, as a phone without a graphics chip), and the first one once more without WebGL at all.
-  const GL = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
+  // Every level with the 3D scene (software WebGPU, as a phone without a graphics chip), and the first one once more without a graphics card at all.
+  const GL = ["--enable-unsafe-webgpu", "--use-webgpu-adapter=swiftshader", "--enable-unsafe-swiftshader"];
   const cases = [...levels.map(level => ({name: level, level, flags: GL})), ...(process.env.PAGE_CHECK_NO_FLAT ? [] : [{name: levels[0] + " without 3D", level: levels[0], flags: ["--disable-3d-apis"]}])];
   const many = Math.max(1, +(process.env.PAGE_CHECK_PARALLEL || 1)), results = [], queue = [...cases];
   await Promise.all(Array.from({length: Math.min(many, cases.length)}, async () => {      // several Chromes at once on a runner with cores to spare

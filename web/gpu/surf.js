@@ -66,13 +66,13 @@ fn launch(id:u32)->Drop{
       if(land.w<.03){return d;}
       let burst=lattice(vec2f(column*.19,form.w*1.7+floor(sea.time.x*.6)));
       let force=land.w*mix(.25,1.5,burst*burst*1.6);
-      if(rnd()>force*dt*16.){return d;}
+      if(rnd()>force*dt*26.){return d;}
       let r=rnd();
       let head=sqrt(19.62*depth);
       d.at=land.xyz+vec3f((rnd()-.5)*.7,.05+.1*rnd(),(rnd()-.35)*.9*depth);
       let up=head*(.18+.75*r*r+.42*step(.93,r)*rnd())*mix(.75,1.25,burst);
       d.speed=vec3f((rnd()-.5)*(1.2+.35*head),up,pace*(.55+.5*rnd())+(rnd()-.42)*head*.55);
-      d.size=.012+.075*pow(rnd(),2.6);
+      d.size=.007+.055*pow(rnd(),3.6);
       d.left=3.;
       if(rnd()<.05){d.size=-(.18+.40*rnd()); d.left=.9+1.2*rnd(); d.speed*=.55;}
     }else{
@@ -94,7 +94,7 @@ fn launch(id:u32)->Drop{
     let r=rnd();
     d.at=vec3f(sea.frame.x+p.x*sea.frame.z,w.x+.12,sea.frame.y+p.y*sea.frame.w);
     d.speed=vec3f((rnd()-.5)*1.6,head*(.22+.55*r*r)*mix(.6,1.3,boil),max(w.z,pace*.55)*(.8+.4*rnd()));
-    d.size=.014+.07*pow(rnd(),2.4);
+    d.size=.008+.05*pow(rnd(),3.2);
     d.left=2.2;
     if(rnd()<.03){d.size=-(.20+.35*rnd()); d.left=.7+1.*rnd();}
   }
@@ -154,7 +154,7 @@ const FOAM=COMMON+`
 // Eddies left by the breaker stir the foam into streaks and cells.
 fn stream(p:vec2f)->f32{
   let t=sea.time.x;
-  return 1.1*lattice(p*.19+vec2f(.05*t,-.03*t))+.42*lattice(p*.53+vec2f(-.09*t,.06*t)+17.)+.12*lattice(p*1.37+vec2f(.13*t,.17*t)+41.);
+  return 7.*lattice(p*.055+vec2f(.021*t,-.013*t))+1.9*lattice(p*.19+vec2f(.05*t,-.03*t))+.42*lattice(p*.53+vec2f(-.09*t,.06*t)+17.)+.12*lattice(p*1.37+vec2f(.13*t,.17*t)+41.);
 }
 @compute @workgroup_size(8,8) fn drift(@builtin(global_invocation_id) id:vec3u){
   let cells=vec2u(sea.size.xy);
@@ -173,12 +173,15 @@ fn stream(p:vec2f)->f32{
   var fresh=was.x*(1.-ripe);
   var lace=was.y+was.x*ripe*.92;
   // Foam thins out faster where there is little of it. Patches outlive specks.
-  let life=sea.lip.w*mix(.75,2.1,smoothstep(.05,.6,lace));
+  let life=sea.lip.w*mix(1.,3.4,smoothstep(.05,.55,lace));
   lace*=exp(-dt/life);
   let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
   // It breaks in clumps along the crest. The gaps close as the foam spreads.
   let clump=lattice(vec2f(p.x*.42,p.y*.30-1.9*sea.time.x))*.6+lattice(vec2f(p.x*1.3+7.,p.y*.9-2.3*sea.time.x))*.4;
-  fresh=max(fresh,w.y*smoothstep(-.15,.55,clump+w.y-.45));
+  // The forecast wave lets go in straight sections. Real ones lean and overlap.
+  let lean=vec2f(lattice(vec2f(p.x*.11,p.y*.13+.35*sea.time.x))-.5+.45*(lattice(p*.41+31.)-.5),0.)*9.;
+  let born=max(w.y*smoothstep(.2,.9,w.y),textureSampleLevel(waves,soft,uv+lean/sea.frame.zw,0.).y);
+  fresh=max(fresh,born*smoothstep(-.15,.55,clump+born-.45));
   fresh=min(1.,fresh+.5*drops);
   lace=min(1.,lace+.6*drops);
   let age=select((was.z+dt),0.,w.y>.35);
@@ -224,7 +227,7 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   let away=length(eye);
   let q=shadeVP*vec4f(d.at,1.); let s=q.xyz*.5+.5;
   let inside=all(s.xy>vec2f(0.)) && all(s.xy<vec2f(1.));
-  let sun=sea.sun.w*select(1.,mix(.25,1.,textureSampleCompareLevel(shade,compare,s.xy,s.z-.0002)),inside);
+  let sun=sea.sun.w*select(1.,mix(.5,1.,textureSampleCompareLevel(shade,compare,s.xy,s.z-.0002)),inside);
   let near=smoothstep(.8,2.4,-eye.z);
   let cover=select(thin*thin*min(1.,2.*radius/(2.*radius+long)+.25),.045*smoothstep(0.,.5,d.left),mist)*near;
   v.look=vec4f(cover,select(0.,1.,mist),f32(hash(i)&1023u)/1023.,1.-exp(-away*sea.haze.w));
@@ -232,14 +235,18 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   let ahead=max(0.,dot(normalize((transpose(mat3x3f(sea.view[0].xyz,sea.view[1].xyz,sea.view[2].xyz))*eye)),sea.sun.xyz));
   // Deep in the cloud little light arrives. Its top and its rim are bright.
   let ground=textureSampleLevel(waves,soft,uvOf(d.at.xz),0.).x;
-  let open=mix(.50,1.,smoothstep(-.1,.5*max(.6,sea.wind.z),d.at.y-ground))*(.82+.30*f32(hash(i+77u)&255u)/255.);
-  v.light=vec4f((sea.sky.rgb*vec3f(.58,.655,.70)+sea.sunlight.rgb*vec3f(.40,.375,.335)*sun*(.62+1.25*pow(ahead,6.)))*open,1.);
+  let open=mix(.72,1.,smoothstep(-.1,.5*max(.6,sea.wind.z),d.at.y-ground))*(.86+.28*f32(hash(i+77u)&255u)/255.);
+  v.light=vec4f((sea.sky.rgb*vec3f(.66,.72,.76)+sea.sunlight.rgb*vec3f(.42,.40,.355)*sun*(.70+1.2*pow(ahead,6.)))*open,smoothstep(1.5,5.,wide));
   return v;
 }
 @fragment fn fragment(v:V)->@location(0) vec4f{
   let r=dot(v.p,v.p);
   if(r>1.){discard;}
-  let soft=select(smoothstep(1.,.35,r),(1.-r)*(1.-r),v.look.y>.5);
+  // A clot of water is ragged and full of holes, only the smallest drops are round.
+  let q=v.p*2.3+v.look.z*vec2f(61.,37.);
+  let torn=lattice(q)*.62+lattice(q*2.7+9.)*.38;
+  let drop=smoothstep(1.,.35,r+1.1*v.light.a*(torn-.42));
+  let soft=select(drop,(1.-r)*(1.-r)*smoothstep(.15,.75,torn),v.look.y>.5);
   let a=min(1.,v.look.x*soft);
   let c=mix(v.light.rgb,sea.haze.rgb,v.look.w);
   return vec4f(c*a,a);
@@ -317,7 +324,7 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
     const now=uniforms.clock.value, passed=now-(last?.time ?? -1e9);
     if (!last || last.key!==key || passed<0 || passed>.5) {
       clear();
-      const warm=34, coarse=.34;
+      const warm=60, coarse=.4;
       for (let t=warm;t>1.6;t-=coarse) { uniforms.clock.value=now-t; advance(coarse,false); }
       for (let t=1.6;t>0;t-=.04) { uniforms.clock.value=now-t; advance(.04,true); }
       uniforms.clock.value=now;

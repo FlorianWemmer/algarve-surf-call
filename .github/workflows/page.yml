@@ -49,7 +49,7 @@ jobs:
       - name: Files for the page
         run: |
           mkdir site && cp web/index.html web/algarve.jpg web/terrain.png site/
-          cp -R web/land site/
+          cp -R web/land web/gpu site/
           printf '{"published": "%s", "commit": "%s", "run": "%s"}\n' "$(date -u +%Y-%m-%dT%H:%MZ)" "$(git rev-parse --short HEAD)" "$GITHUB_RUN_ID" > site/made.json
       - uses: actions/upload-pages-artifact@v3
         with:

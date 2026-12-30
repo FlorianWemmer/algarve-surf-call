@@ -96,7 +96,6 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #wave{isolation:isolate;background:linear-gradient(color-mix(in oklab,#3f86c4,var(--night) calc(var(--warm)*90%)),color-mix(in oklab,#6fa3bd,var(--dusk) calc(var(--warm)*70%)) 34%,color-mix(in oklab,#1f6f80,var(--water) calc(var(--warm)*70%)) 62%,#0a3441)}
 /* The light of the hour is in the 3D view itself (hourLight() in ocean.js): sky, sun, haze and water take it from there. No colour lies over the picture.
    Only where the graphics card can't develop the picture, the browser adds the contrast. */
-#scene:not([data-map]) #ocean[data-plain]{filter:contrast(1.14) saturate(1.25)}
 /* No shade on the picture. The bright sky gets a breath of haze behind the name, a blue one is a little deeper at the top, as through a polarising filter. Both end right under the words. */
 #hero{--word:#07222c;--air:240 247 250;--a:.42}[data-sky=deep] #hero{--word:#fff;--air:6 58 128;--a:.42}[data-light=dusk] #hero{--air:30 24 62;--a:.4}
 :root{--word:#07222c}[data-sky=deep]{--word:#fff}

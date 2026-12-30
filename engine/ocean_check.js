@@ -544,4 +544,13 @@ for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]
   for (const [id,look] of Object.entries(looks)) for (const turn of [look.turn].flat()) assert.ok(Math.abs(turn)<=180,id);
 }
 
+// The scene is drawn from web/gpu/shaders.json, translated from this GLSL. A shader that was
+// changed here and not translated again would leave the page without its 3D view.
+{
+  const {readFileSync}=require('node:fs'), {createHash}=require('node:crypto'), web=require('node:path').join(__dirname,'../web/');
+  const text=['ocean.js','shore.js'].map(f=>readFileSync(web+f,'utf8').replaceAll('\r\n','\n')).join('');
+  const parts=[...text.match(/`(?:[^`\\]|\\.)*`/gs).filter(t=>/\b(?:uniform|varying|vec[234]|float)\b/.test(t)),...text.match(/^const [^\n]*;$/gm)];
+  assert.equal(JSON.parse(readFileSync(web+'gpu/shaders.json','utf8')).source,createHash('sha256').update(parts.join('\n')).digest('hex').slice(0,16),
+    'A shader changed: run research/lab/gpu/wgsl.py');
+}
 console.log('Ocean checks passed');

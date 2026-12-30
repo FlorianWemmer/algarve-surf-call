@@ -1055,7 +1055,6 @@ vec2 crestRag(float x,float m){
 }`;
 const surface = waves + ragShader + `
 attribute vec2 spacing;
-#if __VERSION__ >= 300
 uniform sampler2D bathymetry;
 uniform vec4 bedFrame;
 uniform float lateral, tide;
@@ -1064,7 +1063,6 @@ float eased(float x,float limit){
   float h=max(.01,.5*limit);
   return x<h ? x : h+h*(1.-exp((h-x)/h));
 }
-#endif
 varying vec3 rest;
 varying vec3 world;
 varying vec3 swellNormal;
@@ -1104,7 +1102,6 @@ void main() {
   vec2 rag=ragged*crestRag(position.x,peakAt);
   world.y+=rag.x;
   swellNormal=normalize(swellNormal-vec3(rag.y*swellNormal.y,0.,0.));
-#if __VERSION__ >= 300
   // Water cannot fall below its own bed. Over ledges beside the surveyed break
   // the full swell would bare them in every trough and leave holes in the sea.
   vec2 cell=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(world.xz+vec2(lateral,bedFrame.z))*bedFrame.w;
@@ -1114,7 +1111,6 @@ void main() {
     world.y=mix(free,free<0. ? -eased(-free,.70*still) : eased(free,1.1*still+.3),surveyed);
     swellNormal=normalize(mix(vec3(0.,1.,0.),swellNormal,abs(free)<.01 ? 1. : clamp(world.y/free,.15,1.)));
   }
-#endif
   // Horizontal compression drives whitecaps. X stays fixed, so the
   // determinant of the horizontal displacement map is just dz/dz0.
   // Old bubbles can spread into a gap between breaking sections.
@@ -1125,213 +1121,6 @@ void main() {
   crest.y *= .18+.82*compression(dz.z);
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
 }`;
-
-// Reconstruct a short ballistic arc from the most recent crest at each
-// sample. No readback or particle history, so paused flights stay coherent.
-function crestSpray(T,uniforms) {
-  const count = 2048, drops=4096, boils=1536, seeds = new Float32Array(3*(count+drops+boils));
-  // Independent launch offsets prevent neighbouring seeds in one slice
-  // of the moving crest from lining up in regular columns.
-  let state=0;
-  const sample=()=> (state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296;
-  for (let i=0;i<count;i++) {
-    // Concentrate mist near the main peak and thin it toward the shoulders.
-    const x=2*(i+.5)/count-1;
-    seeds[3*i] = x*(15+35*x*x);
-    seeds[3*i+1] = sample();
-    seeds[3*i+2] = sample();
-  }
-  // Reserve the last points for the advancing line of impact.
-  for (let i=0;i<drops;i++) {
-    const x=2*(i+.5)/drops-1;
-    seeds[3*(count+i)]=x*(14+21*x*x);
-    seeds[3*(count+i)+1]=-1;
-    seeds[3*(count+i)+2]=i*.56984029%1;
-  }
-  for(let i=0;i<boils;i++) {
-    const j=3*(i+count+drops), q=2*(i+.5)/boils-1;
-    seeds[j]=q*(22+33*q*q);
-    seeds[j+1]=-2-sample();
-    seeds[j+2]=sample();
-  }
-  const geometry = new T.BufferGeometry();
-  geometry.setAttribute('position',new T.BufferAttribute(seeds,3));
-  const spray = new T.Points(geometry,new T.ShaderMaterial({
-    uniforms, transparent:true, depthWrite:false,
-    vertexShader:waves+`
-      uniform float pixelHeight;
-      varying vec2 patchUV;
-      varying float shade;
-      varying float opacity;
-      varying vec2 trail;
-      // Project droplet motion onto the image plane, including perspective.
-      // gl_PointCoord runs down the screen.
-      vec2 filament(vec3 speed,vec3 eye,float size){
-        vec3 v=mat3(viewMatrix)*speed;
-        vec2 d=vec2(1.,-1.)*(v.xy+eye.xy*v.z/max(.15,-eye.z));
-        return smoothstep(4.,18.,size)*d*inversesqrt(9.+dot(d,d));
-      }
-      void main(){
-        float x=position.x, u=position.z;
-        gl_Position=vec4(2.,2.,2.,1.);
-        gl_PointSize=1.;
-        opacity=0.;
-        shade=1.;
-        bool bore=position.y<=-2.;
-        if(position.y<0. && !bore){
-          vec3 C;
-          // The falling lip has its own aerated edge. Launch this splash
-          // only after the local jet makes contact (j.z = 1).
-          float phase=phaseAt(x,bankAt(x),clock);
-          float m=carrier(phase);
-          // Start the clock where this column lets go, as in jetAnchor.
-          float bank=crestBank(x,m), over=(phaseAt(x,bank,clock)-m)/omega;
-          float past=max(-7.,(.375-peelDrive(x,bank,clock-over,m))/peelGain);
-          float elapsed=(phaseAt(x,bank-past,clock)-m)/omega;
-          if(elapsed<=0. || elapsed>5.*sqrt(face/9.81) || pitching<=0. || face<=1. || incidence.y<.3) return;
-          float contact=.5*${jetTimeScale}*sqrt(face/9.81);
-          vec4 j=jetAnchor(x,m,clock-elapsed+contact,C);
-          if(j.y<=0.) return;
-          contact=.5*${jetTimeScale}*sqrt(j.y/(${jetDepthScale}*9.81));
-          float age=elapsed-contact;
-          if(age<=0.) return;
-          j=jetAnchor(x,m,clock-age,C);
-          if(j.w<=0.) return;
-          float depth=j.y*j.w;
-          // Distribute releases over the lip's immersion (j.z = 1 to 1.28).
-          age-=.56*contact*fract(u*47.);
-          if(age<=0.) return;
-          float touch=smoothstep(0.,.28*contact,age);
-          vec2 tip=jetTip(min(1.,j.z));
-          vec3 splash=C;
-          splash.z+=j.x*j.w*tip.x;
-          splash.y+=depth*(jetEdge(x,j.z)-tip.y+(1.-touch)*(.12-.135*u*u));
-          splash.z+=depth*(1.-touch)*(.025+.04*fract(u*19.));
-          // Erinin et al. Part 2, table 3, I-A. Some droplets clear
-          // the crest at 1.05 m/s. Clearing 65 + 12 mm requires at least
-          // 1.43 times the ballistic head speed. Model this fast tail
-          // with less forward drift, keeping ordinary splash below it.
-          float fine=smoothstep(.45,1.,u);
-          // The sheet lands in pieces. Neighbouring drops share a burst.
-          float burst=fract(sin(floor(x*1.1)*91.7+floor(m/6.2831853+.5)*3.17)*43758.5453);
-          float launch=(.32+.68*u+.43*fine)*(.55+.85*burst*burst)*sqrt(19.62*depth);
-          // Keep the fast droplets visible as they clear the crest.
-          // Fade on descent, before the ballistic return to launch height.
-          float flight=age*9.81/max(.01,launch);
-          float fade=1.-smoothstep(.92,1.95,flight);
-          splash.y+=age*(launch-4.905*age)+.08*depth*touch;
-          float slope=halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
-          vec2 motion=omega/k*normalize(vec2(slope*incidence.y-incidence.x,incidence.y));
-          vec2 drift=(.8+.4*fract(u*73.)-.56*fine)*motion+.18*u*u*windVelocity;
-          splash.xz+=age*drift;
-          vec4 eye=viewMatrix*vec4(splash,1.);
-          float size=.5*pixelHeight*projectionMatrix[1][1]*depth*(.045+.045*touch-.02*fine)/max(.15,-eye.z);
-          opacity=.62*j.w*smoothstep(1.,2.5,-eye.z)*touch*fade*min(1.,size);
-          patchUV=vec2(u,x)*.15;
-          vec3 speed=vec3(drift.x,launch-9.81*age,drift.y);
-          trail=touch*filament(speed,eye.xyz,size);
-          shade=.78+.18*u;
-          gl_PointSize=clamp(size,1.,72.);
-          gl_Position=projectionMatrix*eye;
-          return;
-        }
-        float d,age,launch,t,peak;
-        float falloff=1., against=0.;
-        if(bore){
-          // The turbulent roller can keep spilling after the crest leaves
-          // the bank. Reconstruct its launch point for each short hop.
-          if(incidence.y<.38) return;
-          launch=(.28+.22*u)*min(4.8,sqrt(9.81*face));
-          t=fract(clock*4.905/launch-position.y);
-          age=t*launch/4.905;
-          float bank=bankAt(x), time=clock-age, rate=k*incidence.y;
-          float phase=phaseAt(x,bank,time);
-          float offset=mod(phase+3.14159265,6.2831853)-3.14159265;
-          peak=phase-offset;
-          d=bank-offset/rate;
-          d-=(phaseAt(x,d,time)-peak)/rate;
-          // Launch across the moving roller instead of along a single line.
-          bank=crestBank(x,peak);
-          float cycle=6.2831853/omega;
-          float across=fract(position.y+u)-.5;
-          d+=across*${rollerDuration}*omega/rate;
-          falloff=(1.-smoothstep(2.4,3.14,abs(offset)))*smoothstep(-26.,-18.,d-bank)*(1.-smoothstep(1.,5.,d-bank));
-          if(falloff<=0.)return;
-        } else {
-          d=bankAt(x)+(14.*position.y-8.)*max(1.,.21*excursion);
-          peak=6.2831853*floor(phaseAt(x,d,clock)/6.2831853+.5);
-          d+=crestBank(x,peak)-bankAt(x);
-          age=mod(phaseAt(x,d,clock),6.2831853)/omega;
-          // Offshore wind tears the crest and carries it out to sea.
-          against=smoothstep(1.5,9.,-windVelocity.y);
-          launch=1.7+1.45*fract(67.3*u)+1.1*against;
-          t=age*4.905/launch;
-          if(t>=1.) return;
-        }
-        vec4 c, unused;
-        float H,strength;
-        vec3 p=unfolded(vec3(x,0.,-d),clock-age,vec2(0.),c,H);
-        if(bore){
-          // The overturning lip can lower the receiving face by over a
-          // metre. Launch each boil from that displaced face at release.
-          if(abs(x)<${lipHalf.toFixed(1)} && abs(d-29.)<${lipReach.toFixed(1)} && pitching>0. && face>1.){
-            vec3 C;
-            vec4 j=jetAnchor(x,peak,clock-age,C);
-            float impact;
-            p=receiverAt(p,C,j,c,impact);
-          }
-          strength=2.1*falloff*max(c.y,.84*c.z)*smoothstep(.18,1.25,H);
-          shade=.83+.17*u;
-        } else {
-          // Use lip strength before the jet hides foam on its receiving face.
-          vec3 q=unfolded(vec3(x,0.,-d+.05),clock-age,vec2(0.),unused,H);
-          strength=c.y*compression(q.z-p.z)*smoothstep(.25,.85,p.y)*mix(.42,1.,pitching)*(.55+1.5*against);
-        }
-        if(strength<.02) return;
-        // Once airborne, travel normal to the displaced crest in world space.
-        float slope = halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
-        vec2 motion = (bore ? .86 : .65)*omega/k*normalize(vec2(slope*incidence.y-incidence.x,incidence.y));
-        // Approximate wind entrainment over the droplet flight.
-        vec2 travel=motion+(bore ? .14 : .5+.4*against)*t*windVelocity;
-        p+=age*vec3(1.4*(u-.5)+travel.x,launch-4.905*age,travel.y);
-        patchUV=vec2(u,d)*.15;
-        vec4 eye=viewMatrix*vec4(p,1.);
-        float size=.5*pixelHeight*projectionMatrix[1][1]*(.29+.37*u+.44*t)/max(.15,-eye.z);
-        if(bore)size*=.68*min(1.,H);
-        opacity=(bore ? .34 : .13)*strength*smoothstep(1.,2.5,-eye.z)*smoothstep(.0,.12,t)*(1.-smoothstep(.38,1.,t))*min(1.,size);
-        vec2 moving=travel+vec2(1.4*(u-.5),0.)+(bore ? .14 : .5+.4*against)*t*windVelocity;
-        trail=filament(vec3(moving.x,launch-9.81*age,moving.y),eye.xyz,size);
-        gl_PointSize=clamp(size,1.,75.);
-        gl_Position=projectionMatrix*eye;
-      }`,
-    fragmentShader:`
-      uniform vec3 sceneTint[9];
-      uniform sampler2D grain, foamTile;
-      varying vec2 patchUV;
-      varying float shade;
-      varying float opacity;
-      varying vec2 trail;
-      void main(){
-        vec2 p=2.*gl_PointCoord-1.;
-        // Narrow the cloud across the flight and preserve projected mass.
-        vec2 axis=vec2(trail.y,-trail.x);
-        p+=axis*dot(axis,p);
-        float stretch=dot(axis,axis);
-        vec3 grains=texture2D(grain,patchUV+p*.047).rgb;
-        // Separate bright filaments from diffuse mist without another texture.
-        float tuft=.12+1.03*grains.r;
-        float mist=(1.+stretch)*mix(tuft,.17+.93*smoothstep(.26,.74,grains.r),stretch);
-        p+=.42*(grains.gb-.5)*stretch*max(0.,1.-dot(p,p));
-        float fleck=texture2D(foamTile,patchUV*3.+p*.13).g;
-        float drops=smoothstep(.60,.86,fleck+.22*(grains.r-.5));
-        gl_FragColor=vec4(vec3(.90,.95,.98)*mix(sceneTint[6],sceneTint[5],.35)*sceneTint[0]*shade,min(1.,opacity*(1.-smoothstep(.0,1.,dot(p,p)))*(.62*mist+1.9*drops)));
-      }`
-  }));
-  // Draw the spray after the transparent lip and keep depth testing.
-  spray.renderOrder=1;
-  spray.frustumCulled=false;
-  return spray;
-}
 
 // The broken front is a tumbling heap, not a painted slope. A strip of mesh
 // follows each crest with 12 cm rows down its face, far finer than the sea
@@ -1398,10 +1187,8 @@ uniform float directSun;
 // Measured foam reflects about half the light. Shadows fill from the sky.
 vec3 frothColour(vec3 n,vec3 place,float open){
   float lit=directSun, dark=0.;
-#if __VERSION__ >= 300
   if(directSun>0.) dark=.75*swellShade(place+vec3(0.,.35,0.));
   if(directSun>0.) lit*=(1.-shadowAt(groundDepth,groundVP,place,.08/2600.,false))*(1.-dark);
-#endif
   vec3 c=mix(vec3(.41,.47,.51),vec3(.665,.715,.75),.5+.5*n.y)*mix(.66,1.,open)*sceneTint[6];
   // In shade only the blue of the sky is left, scattered on by the foam around.
   c*=mix(vec3(1.),vec3(1.02,1.14,1.26),dark);
@@ -1448,8 +1235,8 @@ void main(){
   vec3 c=vec3(.70,.77,.82)*sceneTint[6]+directSun*sceneTint[5]*vec3(.33,.29,.24);
   gl_FragColor=vec4(air(c,place,1.),min(1.,opacity*mix(streak,mist,veil)));
 }`;
-function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
-  const defines=smooth ? {SMOOTH_EDGE:1} : {}, group=new T.Group();
+function whitewater(T,uniforms,{columns,rows,clumps}) {
+  const group=new T.Group();
   const strips=[], indices=[];
   for (let order=0;order<2;order++) for (let j=0;j<=rows;j++) for (let i=0;i<=columns;i++) {
     const at=strips.length/3, u=2*i/columns-1;
@@ -1460,7 +1247,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
   shell.setAttribute('position',new T.Float32BufferAttribute(strips,3));
   shell.setIndex(indices);
   group.add(new T.Mesh(shell,new T.ShaderMaterial({
-    uniforms,side:T.DoubleSide,extensions:{derivatives:true},alphaToCoverage:smooth,defines,
+    uniforms,side:T.DoubleSide,extensions:{derivatives:true},alphaToCoverage:true,
     vertexShader:waves+rollerShader+`
       varying vec3 place, normalAt;
       varying vec2 flow;
@@ -1536,11 +1323,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         vec3 jet=texture2D(foamTile,mat2(.94,.34,-.34,.94)*flow*vec2(.52,.31)+.2).rgb;
         float tattered=mix(1.25,.70,smoothstep(.12,.45,fore));
         float alpha=smoothstep(.16,.40,body+min(1.,3.*body)*(tattered*(.5*a.r+.5*jet.r-.5)+.30*near*(b.b-.55)));
-#ifdef SMOOTH_EDGE
         if(alpha<.1) discard;
-#else
-        if(alpha<.5) discard;
-#endif
         // Shade the drawn lumps, then finer billows down to single bubbles.
         // Screen derivatives are constant over 2 x 2 pixels and would show as
         // a mosaic. Difference the tile along the strip's own axes instead.
@@ -1584,7 +1367,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
   const loose=new T.BufferGeometry();
   loose.setAttribute('position',new T.BufferAttribute(seeds,3));
   group.add(new T.Points(loose,new T.ShaderMaterial({
-    uniforms,alphaToCoverage:smooth,defines,
+    uniforms,alphaToCoverage:true,
     vertexShader:waves+rollerShader+`
       uniform float pixelHeight;
       varying vec2 patchUV;
@@ -1634,11 +1417,7 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         vec3 fleck=texture2D(foamTile,patchUV*2.3+p*.11).rgb;
         float limit=.56+.32*r+.20*tear;
         float alpha=smoothstep(limit,limit+.16,.62*fleck.g+.5*b.r)*(1.-r*r);
-#ifdef SMOOTH_EDGE
         if(alpha<.12) discard;
-#else
-        if(alpha<.5) discard;
-#endif
         vec3 n=normalize(vec3(p.x+1.3*(a.b-.5),-p.y+1.3*(b.b-.5),.8));
         vec3 c=frothColour(n*mat3(viewMatrix),place,open)*(.88+.2*a.g);
         gl_FragColor=vec4(air(c,place,1.),alpha);
@@ -1843,31 +1622,21 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
   return group;
 }
 
-// Draw into a multisampled buffer, half float where possible. The scene shaders write
-// display RGB, so roll off what exceeds white and add a faint glare there.
-// Null where the browser cannot blend into such a buffer.
-function finish(T,renderer,light=false) {
-  const gpu=!!renderer.isWebGPU, gl=gpu ? null : renderer.getContext();
-  if (!renderer.capabilities.isWebGL2) return null;
-  // The light version takes a quarter of the memory traffic for phones that
-  // are too slow, or cannot blend into half floats. Edges stay smooth.
-  // iPhones offer the half float extension only.
-  const deep=!light && (gpu || gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
-  const most=format=>Math.max(0,...gl.getInternalformatParameter(gl.RENDERBUFFER,format,gl.SAMPLES) ?? []);
-  const samples=gpu ? 4 : Math.min(4,most(deep ? gl.RGBA16F : gl.RGBA8));
-  if (samples<2) return deep ? finish(T,renderer,true) : null;
-  const type=deep ? T.HalfFloatType : T.UnsignedByteType;
-  const frame=new T.WebGLRenderTarget(1,1,{type,samples});
-  frame.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
+// Draw into a multisampled half float buffer. The scene shaders write display RGB, so
+// roll off what exceeds white and add a faint glare there.
+function finish(T,renderer) {
+  const type=T.HalfFloatType, frame=new T.WebGLRenderTarget(1,1,{type,samples:4});
+  frame.depthTexture=new T.DepthTexture(1,1);
+  renderer.main=frame;
   // How much of the sky each point sees past its surroundings, at half size.
   const hollow=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{depthBuffer:false}));
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},coarse:{value:0}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion,coarse;uniform vec2 texel,step;uniform float grade,vivid,lift,keep;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step;uniform float grade,vivid,lift,keep;varying vec2 at;'+fragmentShader});
   const bright=pass(`
     vec3 over(vec2 p){vec3 c=min(texture2D(frame,p).rgb,vec3(3.));return max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b)));}
     void main(){gl_FragColor=vec4(.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.))),1.);}`);
@@ -1882,9 +1651,7 @@ function finish(T,renderer,light=false) {
       // Take the smaller step on either side, so that edges keep their normal.
       vec3 l=c-place(at-vec2(texel.x,0.)), o=place(at+vec2(texel.x,0.))-c, d=c-place(at-vec2(0.,texel.y)), u=place(at+vec2(0.,texel.y))-c;
       vec3 n=normalize(cross(abs(l.z)<abs(o.z)?l:o,abs(d.z)<abs(u.z)?d:u));
-      // An iPhone hands out the depth in some 65,000 steps. Far out one step is
-      // metres deep, and flat water would show each of them as a level line.
-      float reach=max(.75,-.016*c.z), sure=1.-smoothstep(.10,.35,coarse*c.z*c.z/reach), radius=min(.12,.5*reach*project[1][1]/-c.z), sum=0.;
+      float reach=max(.75,-.016*c.z), radius=min(.12,.5*reach*project[1][1]/-c.z), sum=0.;
       vec2 cell=mod(floor(gl_FragCoord.xy),4.);
       float turn=6.2831853*fract((cell.x+4.*cell.y)*.4375+.13*cell.y), aspect=texel.x/texel.y;
       for(int i=0;i<8;i++){
@@ -1893,7 +1660,7 @@ function finish(T,renderer,light=false) {
         float far=dot(v,v), up=dot(v,n)-.008*reach-.0007*-c.z;
         sum+=max(0.,1.-far/(reach*reach))*max(0.,up)/sqrt(far+.0004);
       }
-      gl_FragColor=vec4(vec3(max(0.,1.-.62*sure*sum)),1.);
+      gl_FragColor=vec4(vec3(max(0.,1.-.62*sum)),1.);
     }`);
   const smoothen=pass(`
     float deep(vec2 p){vec4 q=unproject*vec4(0.,0.,2.*texture2D(depths,p).r-1.,1.);return -q.z/q.w;}
@@ -1933,16 +1700,8 @@ function finish(T,renderer,light=false) {
   // The last picture and the one being made, swapped every frame.
   let films=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{depthBuffer:false})), exposed=false;
   const size=new T.Vector2();
-  // Some drivers list the format and then refuse the buffer.
-  renderer.setRenderTarget(frame);
-  const usable=gpu || gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
-  if (gpu) renderer.main=frame;
-  renderer.setRenderTarget(null);
-  const dispose=()=>{ for (const f of [...films,...hollow]) f.dispose(); frame.depthTexture.dispose(); occlude.dispose(); smoothen.dispose(); show.dispose(); frame.dispose(); glare.dispose(); quad.geometry.dispose(); bright.dispose(); develop.dispose(); };
-  if (!usable) { dispose(); return deep ? finish(T,renderer,true) : null; }
   return {
     passes:[bright,occlude,smoothen,develop,show].map(m=>new T.Mesh(quad.geometry,m)),
-    dispose,light:!deep,
     begin() {
       renderer.getDrawingBufferSize(size);
       if (frame.width!==size.x || frame.height!==size.y) {
@@ -1969,7 +1728,6 @@ function finish(T,renderer,light=false) {
       if (view) {
         for (const m of [occlude,smoothen]) m.uniforms.unproject.value.copy(view.projectionMatrixInverse);
         occlude.uniforms.project.value.copy(view.projectionMatrix);
-        occlude.uniforms.coarse.value=matchMedia('(pointer:coarse)').matches ? 1/(65535*view.near) : 0;
         draw(occlude,hollow[0]);
         smoothen.uniforms.shut.value=hollow[0].texture;
         draw(smoothen,hollow[1]);
@@ -2197,11 +1955,7 @@ float noiseAt(vec2 p){return texture2D(grain,p/256.).r;}
 // spread would leave 2 x 2 blocks on the water, so mirrored clouds use one.
 vec3 cloudGrain(vec2 at,float pixel){
   vec3 direct=texture2D(grain,at).rgb;
-#if __VERSION__ >= 300
   return pixel>0. ? direct : textureLod(grain,at,1.5).rgb;
-#else
-  return direct;
-#endif
 }
 uniform vec2 windVelocity;
 uniform float cloudBias;
@@ -2280,7 +2034,6 @@ vec3 sky(vec3 v,float pixel){
 }`;
 
 const staticShadow = `
-#if __VERSION__ >= 300
 uniform highp sampler2DShadow groundDepth;
 uniform mat4 groundVP;
 float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias, bool soften) {
@@ -2304,11 +2057,9 @@ float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias, bool
   } else lit=texture(depthMap,q);
   return (1.-lit)*(1.-smoothstep(.43,.5,edge));
 }
-#endif
 `;
 // Shadows of the waves themselves, from a coarse copy of the breaking zone.
 const swellLight=`
-#if __VERSION__ >= 300
 uniform highp sampler2DShadow swellDepth;
 uniform mat4 swellVP;
 uniform float swellCast;
@@ -2323,18 +2074,13 @@ float swellShade(vec3 p){
   // One of the four can dip under a sloping surface. That is no shadow.
   return swellCast*smoothstep(.25,1.,.25*dark);
 }
-#endif
 `;
 const landLight = staticShadow + `
 float visibilityAt(vec3 point,vec3 plane,vec3 sun) {
-#if __VERSION__ >= 300
   // Bias along the triangle normal, never along the procedural rock bumps.
   float cosine=clamp(dot(plane,sun),0.,1.);
   float bias=.68*(1.-cosine*cosine);
   return 1.-shadowAt(groundDepth,groundVP,point+bias*plane,.13/2600.,false);
-#else
-  return 1.;
-#endif
 }`;
 // Shared veneer on either side of the surveyed waterline.
 const swashLayer=`
@@ -2400,15 +2146,11 @@ vec4 scattered(vec2 at,float layer){
   float k=7.*noiseAt(at*.61+31.*layer+17.), i=floor(k), t=smoothstep(.2,.8,k-i);
   i+=11.*layer;
   vec2 first=fract(vec2(i*.6180,i*.7549)), second=fract(vec2((i+1.)*.6180,(i+1.)*.7549));
-#if __VERSION__ >= 300
   vec2 dx=dFdx(at), dy=dFdy(at);
   // Every other place shows the tile mirrored across its diagonal.
   bool odd=mod(i,2.)>.5;
   return mix(odd ? textureGrad(foamTile,at.yx+first,dx.yx,dy.yx) : textureGrad(foamTile,at+first,dx,dy),
              odd ? textureGrad(foamTile,at+second,dx,dy) : textureGrad(foamTile,at.yx+second,dx.yx,dy.yx),t);
-#else
-  return mix(texture2D(foamTile,at+first),texture2D(foamTile,at+second),t);
-#endif
 }
 vec4 foamAt(vec2 p,float c,float pixel){
   vec4 a=scattered(p*.137,0.), b=scattered(mat2(.82,.57,-.57,.82)*p*.413,1.);
@@ -2441,7 +2183,6 @@ vec2 corner(vec2 cell){
 // The same layer without its repeat. Every corner of a triangle grid, about
 // as wide as the tile, starts at its own random place in it. A point blends
 // the three corners round it, so no two patches match and no grid can form.
-#if __VERSION__ >= 300
 vec3 turnedPatch(vec2 p,vec2 cell,vec2 dx,vec2 dy,float energy){
   // Up to 20 degrees either way, or the crests of all patches line up.
   vec2 h=corner(cell);
@@ -2450,9 +2191,7 @@ vec3 turnedPatch(vec2 p,vec2 cell,vec2 dx,vec2 dy,float energy){
   vec3 a=slopeFrom(textureGrad(slopeTile,way*p+h,way*dx,way*dy).rgb,energy);
   return vec3(a.xy*way,a.z);
 }
-#endif
 vec3 openWater(vec2 p,vec2 dx,vec2 dy,float energy){
-#if __VERSION__ >= 300
   vec2 s=mat2(1.,0.,-.57735027,1.15470054)*p*1.3, cell=floor(s), f=s-cell;
   float upper=step(1.,f.x+f.y);
   vec2 c0=cell+upper, c1=cell+vec2(1.,0.), c2=cell+vec2(0.,1.);
@@ -2463,17 +2202,10 @@ vec3 openWater(vec2 p,vec2 dx,vec2 dy,float energy){
   vec3 a=turnedPatch(p,c0,dx,dy,energy), b=turnedPatch(p,c1,dx,dy,energy), c=turnedPatch(p,c2,dx,dy,energy);
   // Mixing independent fields loses variance. Restore it.
   return vec3((a.xy*w.x+b.xy*w.y+c.xy*w.z)*inversesqrt(dot(w,w)),dot(vec3(a.z,b.z,c.z),w));
-#else
-  return windLayer(p,dx,dy,energy);
-#endif
 }
 // Mean slope of one layer and the variance lost to its mips.
 vec3 windLayer(vec2 p,vec2 dx,vec2 dy,float energy){
-#if __VERSION__ >= 300
   return slopeFrom(textureGrad(slopeTile,p,dx,dy).rgb,energy);
-#else
-  return slopeFrom(texture2D(slopeTile,p).rgb,energy);
-#endif
 }
 vec3 slopeFrom(vec3 s,float energy){
   vec2 m=(s.rg*255.-128.)*(${slopeRange.toFixed(1)}/127.);
@@ -2496,14 +2228,10 @@ varying float sourceFoam,impactFoam,frontAge,section;
 varying vec3 spilled;
 uniform vec3 reef;
 uniform sampler2D rockBed, bathymetry, shoreView, riderView;
-#if __VERSION__ >= 300
 uniform highp sampler2DShadow riderDepth;
 uniform mat4 riderVP;
-#endif
-#if __VERSION__ >= 300
 uniform highp sampler2D shoreDepth;
 uniform vec2 shoreRange;
-#endif
 uniform mat4 shoreMatrix;
 uniform float shoreWeight, riderWeight;
 uniform vec4 wakes[2];
@@ -2511,7 +2239,7 @@ uniform vec4 wakes[2];
 uniform sampler2D waiting;
 uniform bool hasWaiting;
 #endif
-#if __VERSION__ >= 300 && !defined(JET)
+#ifndef JET
 // Small-slope sunlight concentration from a shallow field of short
 // gravity waves. The four directions and amplitudes are illustrative.
 float focusing(vec2 src,vec3 sun,float height){
@@ -2704,12 +2432,10 @@ void main(){
   vec3 body = mix(vec3(.098,.178,.205),vec3(.190,.312,.312),.10+.46*glow+.30*crest.z);
   // Keep occlusion independent of solar intensity, including partial sunlight.
   float shade=0.;
-#if __VERSION__ >= 300
   if (directSun>0.) {
     shade=max(shadowAt(groundDepth,groundVP,world,.08/2600.,sunDir.y<.5),
               shadowAt(riderDepth,riderVP,world,.025/2600.,false));
   }
-#endif
   // Split the original vertical optical depth equally between incoming
   // light and the return from the bed. Use Snell's law for both legs.
   // Diffuse sky mean secant under water is 2/(1+sqrt(1-eta^2)).
@@ -2718,7 +2444,7 @@ void main(){
   float path=.5*column*(viewLeg+skyLeg);
   // Sand shows its own colour until enough water lies over it.
   vec3 bottomLight=mix(vec3(.55,.53,.44),vec3(.33,.51,.46),smoothstep(.0,.95,column));
-#if __VERSION__ >= 300 && !defined(JET)
+#ifndef JET
   if(column>.05 && column<4. && v.y>.08 && n.y>.45 && r<150. && edge<.43){
     vec3 into=refract(-v,n,.75);
     float cosine=max(.45,-into.y);
@@ -2768,9 +2494,7 @@ void main(){
   float backlight=directSun*(1.-shade)*smoothstep(.03,.9,-dot(v,sunDir));
   // Light passes through a crest, so only what lies on the surface or
   // mirrors the sun takes the shadow of a wave.
-#if __VERSION__ >= 300
   if (directSun>0. && r<260.) shade=max(shade,swellShade(world+vec3(0.,.34,0.)+.22*n));
-#endif
   float through=exp(-3.4*max(0.,.586*H-world.y)/max(.6,H));
   through*=.55+.45*through;
   vec3 rimLight=vec3(.050,.112,.102)+mix(vec3(1.),sceneTint[5],.5)*vec3(.062,.158,.112)*backlight*(1.+.46*fine.g);
@@ -2806,7 +2530,6 @@ void main(){
     vec4 dir=shoreMatrix*vec4(ray,0.);
     vec4 projected=start+100.*dir;
     vec2 ndc=projected.xy/max(.05,projected.w);
-#if __VERSION__ >= 300
     float probe=250.;
     vec2 delta=reef.xy-world.xz;
     float along=dot(delta,ray.xz)/max(.1,dot(ray.xz,ray.xz));
@@ -2829,14 +2552,9 @@ void main(){
     // Rough water spreads the mirror image. Its exact place no longer matters.
     trust*=1.-smoothstep(.10,.45,lost);
     ndc=mix(ndc,corrected,trust);
-#endif
     float gain=shoreWeight*smoothstep(1.,30.,projected.w)*(1.-smoothstep(.86,.995,max(abs(ndc.x),abs(ndc.y))));
     // Filter the colour and coverage together, including the sky boundary.
-#if __VERSION__ >= 300
-    vec4 shore=textureLod(shoreView,ndc*.5+.5,1.8+wind+2.6*lost);
-#else
-    vec4 shore=texture2D(shoreView,ndc*.5+.5,1.1+wind+2.*lost);
-#endif
+    vec4 shore=textureLod(shoreView,ndc*.5+.5,2.2+wind+2.6*lost);
     // A ray that would dip shows water, not the far shore.
     gain*=.72*smoothstep(-.12,.10,dip);
     shored=gain*shore.a;
@@ -4329,7 +4047,6 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
                     mix(mix(.72,1.,smoothstep(.1,.7,.5*thick.g+.3*thin.g+.2*gully.g)),min(1.,.42*thick.g+.34*thin.g+.34*chip.g),.3+.7*slaty));
       }
       ${swashLayer}
-#if __VERSION__ >= 300
       // Bushes and tufts one metre high, as the height of their crowns, 0 to 1.
       // The sharp photo shows each of them as a dark spot.
       float crowns(vec2 q,float level){
@@ -4340,7 +4057,6 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float tuft=textureLod(foamTile,q*.052,level).b, stand=textureLod(foamTile,q.yx*.017+.3,max(0.,level-1.6)).b;
         return smoothstep(.41,.70,tuft+.75*(stand-.5));
       }
-#endif
       // What lies in the mirror of thin water or wet sand: sky, sun and cliffs.
       vec3 mirrored(vec3 at,vec3 ray,float blur){
         ray.y=abs(ray.y)+.01;
@@ -4353,11 +4069,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           vec4 shore=vec4(0.);
           for(int i=0;i<4;i++){
             vec2 at=ndc*.5+.5+vec2(i<2 ? -.5 : .5,mod(float(i),2.)-.5)*exp2(blur)*.0032;
-#if __VERSION__ >= 300
             shore+=.25*textureLod(shoreMirror,at,blur);
-#else
-            shore+=.25*texture2D(shoreMirror,at);
-#endif
           }
           float gain=shoreWeight*smoothstep(1.,30.,q.w)*(1.-smoothstep(.86,.995,max(abs(ndc.x),abs(ndc.y))));
           seen=seen*(1.-gain*shore.a)+gain*shore.rgb;
@@ -4582,7 +4294,6 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float close=1.-smoothstep(180.,620.,eyeRange), leafy=1.-smoothstep(.26,.44,lightness);
         shown*=1.+close*(.20*(grit.g-.5)+.30*(chips.b-.5)+1.1*leafy*(texture2D(foamTile,bed.xz*.31).g-.5)+(1.-leafy)*(1.-smoothstep(.66,.95,up))*(.85*(bed3.y-.45)+.22*(bed3.x-1.6)));
         colour=mix(colour,shown,.96*pictured);
-#if __VERSION__ >= 300
         // The photo has one pixel in 1.5 m and lies almost edge on from the
         // water. Give what is dark in it, so not sand, standing scrub: follow the
         // line of sight down through the crowns until it meets one.
@@ -4619,7 +4330,6 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           vec3 soil=mix(seen,vec3(.60,.52,.40),.35*(1.-finely))*(mix(.80,1.,finely)+.25*leaf*(1.-.6*finely));
           colour=mix(colour,mix(soil,plant,smoothstep(.0,.34,crown)),.85*growth);
         }
-#endif
         #ifdef LOCAL_ROADS
           vec3 textureColour=lot.rgb*(1.+.21*(chips.g-.5)+.14*(grit.r-.5));
           colour=mix(colour,textureColour,lot.a*blend);
@@ -5254,12 +4964,12 @@ function footShape(T,cell) {
 
 // Illustrative surfers for scale. The board samples the same surface
 // as the water mesh, including the shoreward displacement of steep crests.
-function makeRider(T,scene,sea,camera,contact,volume) {
+function makeRider(T,scene,sea,camera,volume) {
   // One metre per cell, centred on the camera. The board offset in a
   // cell keeps shader cost independent of the number of waiting surfers.
-  const cells=new Uint8Array(contact ? 64*64*4 : 0), saved=new Uint8Array(cells.length);
+  const cells=new Uint8Array(64*64*4), saved=new Uint8Array(cells.length);
   const current=new Uint32Array(cells.buffer), previous=new Uint32Array(saved.buffer);
-  if(contact) sea.waiting={value:new T.DataTexture(saved,64,64)};
+  sea.waiting={value:new T.DataTexture(saved,64,64)};
   sea.hasWaiting={value:false};
   function markBoard(x,z,yaw,amount){
     const ox=Math.floor(camera.position.x)-32, oz=Math.floor(camera.position.z)-32;
@@ -5339,18 +5049,14 @@ function makeRider(T,scene,sea,camera,contact,volume) {
       uniform vec3 sunDir;
       uniform float directSun;
       varying float level;
-#if __VERSION__ >= 300
       uniform highp sampler2D shoreDepth;
-#endif
       void main(){
         if (cameraPosition.y<0.) {
           if(level<0.) discard;
-#if __VERSION__ >= 300
           // Both mirrors use the same projection. The figure target has
           // twice the resolution in each dimension of the cliff depth.
           float cliff=texelFetch(shoreDepth,ivec2(gl_FragCoord.xy*.5),0).r;
           if(gl_FragCoord.z>cliff) discard;
-#endif
         }
         vec3 n=normalize(materialNormal.xyz), v=normalize(toEye);
         float gloss=materialNormal.w, range=length(toEye);
@@ -5433,10 +5139,8 @@ function makeRider(T,scene,sea,camera,contact,volume) {
         float cosine=dot(n,sunDir);
         float wrap=mix(.36,.06,gloss);
         float lit=max(0.,(cosine+wrap)/(1.+wrap))*directSun;
-#if __VERSION__ >= 300
         // The cliff can shade the lineup. Keep the skylight and wet rim.
         if(directSun>0.) lit*=(1.-shadowAt(groundDepth,groundVP,cameraPosition-toEye,.08/2600.,sunDir.y<.5))*(1.-swellShade(cameraPosition-toEye+vec3(0.,.3,0.)));
-#endif
         // Sky from above, sea light from below, and less of both in the
         // hollow between the body and the water.
         float hollow=mix(.62,1.,smoothstep(-.05,.45,height+.35*n.y));
@@ -5930,7 +5634,7 @@ function makeRider(T,scene,sea,camera,contact,volume) {
     }
   }
   function scull(yaw,sit) {
-    if (contact && sit>0 && camera.position.y<32)
+    if (sit>0 && camera.position.y<32)
       markBoard(anchor.x,riderZ(sea,anchor.x,anchor.z),yaw,sit);
   }
   function waitingMotion(base,i,clock) {
@@ -7677,20 +7381,8 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
 // Seen from the water the aerial photo lies almost edge on. With less than this
 // the filter smears it into streaks.
 const landFilter=typeof matchMedia==='function' && matchMedia('(pointer:coarse)').matches ? 6 : 16;
-function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
-  // WebGL 2 smooths edges in finish(). The old version needs the canvas to do it.
-  const antialias=!window.WebGL2RenderingContext;
-  const renderer = webgpu ? webgpu(T,canvas) : new T.WebGLRenderer({canvas, antialias, powerPreference:matchMedia('(pointer:coarse)').matches ? 'low-power' : 'high-performance', alpha:false});
-  // WebGL 1 can create a context while lacking the 32-bit terrain
-  // indices, fragment derivatives or two profile lookups per vertex.
-  if (!renderer.capabilities.isWebGL2 && (!renderer.extensions.has('OES_element_index_uint') ||
-      !renderer.extensions.has('OES_standard_derivatives') || renderer.capabilities.maxVertexTextures<2)) {
-    renderer.dispose();
-    throw new Error('Missing WebGL terrain or wave features');
-  }
-  // Custom shaders already emit display RGB. Match the render targets'
-  // program key so shadows and mirrors reuse the same shaders on screen.
-  renderer.outputColorSpace=T.LinearSRGBColorSpace;
+function oceanScene(T, canvas, opened, createRenderer) {
+  const renderer=createRenderer(T,canvas);
   const scene = new T.Scene(), waterGroup = new T.Group(), camera = new T.PerspectiveCamera(38, 1, .2, 500000);
   const texels = new Uint8Array(256*256*4);
   // Keep the same cloud and foam field as the satellite replay in research/lab/foam.py.
@@ -7708,20 +7400,20 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
   grain.needsUpdate = true;
   const load=pictures(T);
   const rockMap=()=>{
-    const map=new T.DataTexture(new Uint8Array(512*512),512,512,renderer.capabilities.isWebGL2 ? T.RedFormat : T.LuminanceFormat);
+    const map=new T.DataTexture(new Uint8Array(512*512),512,512,T.RedFormat);
     map.minFilter=map.magFilter=T.LinearFilter;
     return map;
   };
   const rocks=rockMap();
   // Store the useful depth range in decimetres in one filtered channel.
-  const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n*2),survey.n,survey.n,renderer.capabilities.isWebGL2 ? T.RGFormat : T.LuminanceAlphaFormat);
+  const bottom = new T.DataTexture(new Uint8Array(survey.n*survey.n*2),survey.n,survey.n,T.RGFormat);
   bottom.magFilter = bottom.minFilter = T.LinearFilter;
   function profileTexture(rows=profileSize) {
     const map=new T.DataTexture(new Uint8Array(profileSize*rows*4),profileSize,rows,T.RGBAFormat);
     map.minFilter=map.magFilter=T.LinearFilter;
     return map;
   }
-  const volume=renderer.capabilities.isWebGL2 && !matchMedia('(pointer:coarse)').matches;
+  const volume=!matchMedia('(pointer:coarse)').matches;
   const tiles=seaTiles(T,volume);
   const profileHeight=profileTexture(profileRows), profileRoller=profileTexture(profileRows);
   const localTint=hourLight(T,40,true,1);
@@ -7737,7 +7429,7 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
   uniforms.cloudSteps={value:5};
   uniforms.cloudBias={value:0};
   uniforms.windVelocity={value:new T.Vector2()};
-  // Keep the cheap layer for reflections, touch devices and WebGL 1.
+  // Keep the cheap layer for reflections and touch devices.
   // No new program compilation as the existing frame budget changes.
   uniforms.skySun={value:0};
   // Use one moving cloud field for the local beach. Retain the forecast
@@ -7842,11 +7534,8 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
   return grid;
   }
   const grid=volume ? seaMesh(760,352,74) : seaMesh(360,256,66);
-  // WebGL 1 needs nine water fragment samplers and two vertex samplers.
-  const gl=renderer.isWebGPU ? null : renderer.getContext();
-  const contact=renderer.capabilities.isWebGL2 || (gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS)>=11 && gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)>=9);
   const sea = new T.Mesh(grid,new T.ShaderMaterial({
-    defines:contact ? {BOARD_CONTACT:1} : {},
+    defines:{BOARD_CONTACT:1},
     uniforms, extensions:{derivatives:true},vertexShader:surface, fragmentShader:water, side:T.DoubleSide
   }));
   sea.frustumCulled = false;
@@ -7918,19 +7607,13 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
     }`}));
   lipMesh.frustumCulled=false;
   waterGroup.add(lipMesh);
-  const spray = crestSpray(T,uniforms);
-  // Phones that can blend into the buffer get the same finish and a lighter
-  // mesh. tuneResolution() drops it again on those that cannot keep up.
-  let film=finish(T,renderer);
-  canvas.toggleAttribute('data-plain',!film);
-  const puffs=whitewater(T,uniforms,{columns:volume ? 620 : film ? 320 : 180,rows:volume ? 40 : film ? 24 : 14,
-    clumps:volume ? 6000 : film ? 3200 : 1600,smooth:!!film});
-  waterGroup.add(sea,puffs,spray);
+  const film=finish(T,renderer);
+  const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
+  waterGroup.add(sea,puffs);
   // White water and spray as a simulation on the graphics card.
-  let surf=null;
   uniforms.foamField={value:null};
   Object.assign(uniforms,{seaSlope:{value:null},seaHeight:{value:null},seaCells:{value:volume ? 256 : 128}});
-  const windSea=renderer.windSea?.(T,renderer,{uniforms,fine:volume});
+  const windSea=renderer.windSea(T,renderer,{uniforms,fine:volume});
   uniforms.foamFrame={value:new T.Vector4(0,0,-1,-1)};
   // Reflect only the cliffs and riders. The water already shades the sky.
   const reflected = new T.Group();
@@ -7938,18 +7621,15 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
   let lineup={bases:[],limit:0};
   const riders=new T.Group();
   reflected.add(riders);
-  const {paddle,simplified,board,shoulderOf} = makeRider(T,riders,uniforms,camera,contact,volume);
+  const {paddle,simplified,board,shoulderOf} = makeRider(T,riders,uniforms,camera,volume);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   const targetView = new T.WebGLRenderTarget(1,1,{
-    generateMipmaps:renderer.capabilities.isWebGL2,
-    minFilter:renderer.capabilities.isWebGL2 ? T.LinearMipmapLinearFilter : T.LinearFilter
+    generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter
   });
   const riderView=targetView.clone();
-  if(renderer.capabilities.isWebGL2){
-    targetView.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
-    uniforms.shoreDepth={value:targetView.depthTexture};
-    uniforms.shoreRange={value:new T.Vector2()};
-  }
+  targetView.depthTexture=new T.DepthTexture(1,1);
+  uniforms.shoreDepth={value:targetView.depthTexture};
+  uniforms.shoreRange={value:new T.Vector2()};
   uniforms.riderView={value:riderView.texture};
   uniforms.shoreView={value:targetView.texture};
   // The land mirrors itself in the wash. It must not read the picture while
@@ -7977,24 +7657,23 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
     mirror.lookAt(focus.x,-floor,focus.z);
     // Include scenery just outside the camera for sloping water facets.
     mirror.projectionMatrix.copy(camera.projectionMatrix);
-    uniforms.shoreRange?.value.set(camera.near,camera.far);
+    uniforms.shoreRange.value.set(camera.near,camera.far);
     mirror.projectionMatrix.elements[0]*=.69;
     mirror.projectionMatrix.elements[5]*=.69;
     mirror.projectionMatrix.elements[9]*=.69;
     mirror.updateMatrixWorld();
     vp.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);
     const time=uniforms.clock.value;
-    // Static frames reuse both passes. Only WebGL 1 needs to redraw
-    // the coast to occlude a moving figure, so throttle that fallback.
+    // Static frames reuse both passes.
     // Refresh the static coast only after a visible change in cloud cover.
     const same=vp.equals(uniforms.shoreMatrix.value) && Number.isFinite(mirroredTime)
       && Math.abs(uniforms.directSun.value-mirroredSun)<.05;
-    if (same && (!close || time===mirroredTime || (!targetView.depthTexture && moving && time>mirroredTime && time-mirroredTime<.06))) return;
+    if (same && (!close || time===mirroredTime)) return;
     mirroredTime=time;
     uniforms.shoreMatrix.value.copy(vp);
     // Dynamic resolution rounds each canvas dimension independently.
     // Use the projection aspect so a budget change cannot evict a cached coast.
-    const height=320/Math.max(1,camera.aspect);
+    const height=(volume ? 1080 : 560)/Math.max(1,camera.aspect);
     targetView.setSize(Math.max(1,Math.round(height*camera.aspect)),Math.max(1,Math.round(height)));
     if (!same) {
       mirroredSun=uniforms.directSun.value;
@@ -8009,14 +7688,7 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
     }
     riderView.setSize(targetView.width*2,targetView.height*2);
     renderer.setRenderTarget(riderView);
-    if (!targetView.depthTexture) {
-      coast.traverse(o=>o.material.colorWrite=false);
-      renderer.render(coast,mirror);
-      coast.traverse(o=>o.material.colorWrite=true);
-      renderer.autoClear=false;
-    }
     renderer.render(riders,mirror);
-    renderer.autoClear=true;
     renderer.setRenderTarget(null);
   }
 
@@ -8028,7 +7700,6 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
   const roofCaster=new T.Mesh(undefined,caster.material);
   caster.add(roofCaster);
   function shadowPass(name,half,size) {
-    if (!renderer.capabilities.isWebGL2) return null;
     const cam=new T.OrthographicCamera(-half,half,half,-half,1,2601);
     const depth=new T.DepthTexture(size,size);
     depth.compareFunction=T.LessEqualCompare;
@@ -8085,17 +7756,14 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
       }`,
     fragmentShader:'void main(){gl_FragColor=vec4(1.);}'}));
   swellCaster.frustumCulled=false;
-  if (renderer.simulate) {
-    const maps=waveMaps(T,renderer,uniforms,volume), {frame}=maps;
-    surf=renderer.simulate(T,renderer,{uniforms,maps,fine:volume,shade:{vp:()=>uniforms.swellVP.value,depth:()=>uniforms.swellDepth.value}});
-    uniforms.foamFrame.value.set(frame.x,frame.z,frame.width,frame.depth);
-    waterGroup.add(surf.spray);
-    spray.removeFromParent();
-  }
+  const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
+  const surf=renderer.simulate(T,renderer,{uniforms,maps,fine:volume,shade:{vp:()=>uniforms.swellVP.value,depth:()=>uniforms.swellDepth.value}});
+  uniforms.foamFrame.value.set(field.x,field.z,field.width,field.depth);
+  waterGroup.add(surf.spray);
   const riderAt=new T.Vector3(), extent=new T.Box3();
   const ashore=beachgoers(T,waterGroup,uniforms), life=streetLife(T,waterGroup,uniforms), ahead=new T.Vector3(), feet=new T.Vector3();
   function castGround() {
-    if (!groundShadow || !uniforms.directSun.value || !groundDirty) return;
+    if (!uniforms.directSun.value || !groundDirty) return;
       caster.geometry=coast.geometry;
       roofCaster.visible=!!coast.userData.roofs;
       if (roofCaster.visible) roofCaster.geometry=coast.userData.roofs;
@@ -8117,7 +7785,7 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
   }
   function castShadows() {
     uniforms.swellCast.value=0;
-    if (!groundShadow || !uniforms.directSun.value) return;
+    if (!uniforms.directSun.value) return;
     castGround();
     // Under cloud there is no shadow to see, and none on a flat sea.
     const cast=smoothstep(uniforms.directSun.value,.15,.6)*smoothstep(uniforms.face.value,.35,.9);
@@ -8155,7 +7823,7 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
     renderer.setRenderTarget(null);
   }
 
-  const overview = coastView(T,scene,camera,arrive,grain,uniforms.sceneTint,rocks.format,load,pour);
+  const overview = coastView(T,scene,camera,arrive,grain,uniforms.sceneTint,rocks.format,load,renderer.pour);
   const {clamp,lerp,smoothstep} = T.MathUtils;
   const wide = () => Math.max(74000,71000*canvas.clientHeight/Math.max(1,canvas.clientWidth));
   const regionalFov=40;
@@ -8401,7 +8069,7 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
     const open=new Set();
     for (const o of objects) for (const m of renderer.compile(o,camera,scene)) open.add(m);
     (function look() {
-      for (const m of open) if (renderer.properties.get(m).currentProgram?.isReady()!==false) open.delete(m);
+      for (const m of open) if (renderer.isReady(m)) open.delete(m);
       if (open.size) return setTimeout(look,16);
       then();
       invalidate();
@@ -8471,8 +8139,7 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
   // Begin at 50 to 90 frames a second, whatever whole number of screen
   // refreshes that takes, and grow toward native resolution. Even motion
   // comes first: a machine that misses refreshes gives up pixels, then mesh
-  // density, and only then every other frame. A phone finally drops the
-  // multisampled buffer.
+  // density, and only then every other frame.
   const most=volume ? 5200000 : 2600000, least=560000, fair=950000;
   let pixelBudget=volume ? 2800000 : 1600000, ceiling=most, beat=10.5;
   const shot={time:0,eye:new T.Vector3()};
@@ -8500,10 +8167,6 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
       } else if (seaGrid.dense) seaGrid.lighten();
       else if (beat<20) beat=32;
       else if (pixelBudget>least) pixelBudget=ceiling=Math.max(least,pixelBudget*.75);
-      else if (film && !volume && !film.light) {
-        film.dispose();
-        film=finish(T,renderer,true);
-      }
     } else if (share<.02) {
       steady++;
       if (steady%patience===0 && ceiling<most) { ceiling=Math.min(most,ceiling*1.35); probing=true; }
@@ -8538,7 +8201,7 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
   // The sharp version follows once the beach is open, so that nobody waits for it.
   // It is 0.8 MB, a quarter of that on phones.
   let fine=null, ordered=null;
-  const finest=renderer.capabilities.isWebGL2 && !navigator.connection?.saveData && renderer.capabilities.maxTextureSize>=4096;
+  const finest=!navigator.connection?.saveData && renderer.capabilities.maxTextureSize>=4096;
   function sharpen() {
     if (!finest || !open || regional || flight || photo!==beach || fine===beach || ordered===beach) return;
     const marker=ordered=beach;
@@ -8547,51 +8210,8 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
       const late=()=>photo!==marker || wanted!==marker || ordered!==marker;
       const drop=()=>{ map.dispose(); if (ordered===marker) ordered=null; };
       if (late()) return drop();
-      pour(map,late,()=>late() ? drop() : arrive(()=>{ develop(marker,map); fine=marker; },map));
+      renderer.pour(map,late,()=>late() ? drop() : arrive(()=>{ develop(marker,map); fine=marker; },map));
     });
-  }
-  // Sixteen million pixels in one go would stop the waves for a tenth of a second.
-  // Hand them to the graphics card in strips, one per frame.
-  function pour(map,late,then) {
-    if (renderer.isWebGPU) return renderer.pour(map,late,then);
-    const gl=renderer.getContext(), {width,height}=map.image;
-    if (renderer.properties.get(map).__webglInit || typeof ImageBitmap!=='function' || !(map.image instanceof ImageBitmap)) return then();
-    const store=gl.createTexture(), strip=Math.max(64,Math.ceil(height/24)), sharp=gl.getExtension('EXT_texture_filter_anisotropic');
-    let row=0;
-    (function next() {
-      // A phone may take the graphics context away in between. The handle is dead
-      // then, and three.js uploads the picture itself.
-      if (gl.isContextLost() || row && !gl.isTexture(store)) return then();
-      if (late()) { gl.deleteTexture(store); renderer.state.unbindTexture(); return then(); }
-      renderer.state.bindTexture(gl.TEXTURE_2D,store);
-      if (!row) {
-        gl.texStorage2D(gl.TEXTURE_2D,1+Math.floor(Math.log2(Math.max(width,height))),gl.RGBA8,width,height);
-        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-        if (sharp) gl.texParameterf(gl.TEXTURE_2D,sharp.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(landFilter,renderer.capabilities.getMaxAnisotropy()));
-      }
-      if (row<height) {
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
-        gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
-        gl.pixelStorei(gl.UNPACK_SKIP_ROWS,row);
-        gl.texSubImage2D(gl.TEXTURE_2D,0,0,row,width,Math.min(strip,height-row),gl.RGBA,gl.UNSIGNED_BYTE,map.image);
-        gl.pixelStorei(gl.UNPACK_SKIP_ROWS,0);
-        row+=strip;
-        return requestAnimationFrame(next);
-      }
-      gl.generateMipmap(gl.TEXTURE_2D);
-      // From here on it is an uploaded texture like any other. After a lost
-      // context three.js forgets this entry and uploads the picture itself.
-      Object.assign(renderer.properties.get(map),{__webglInit:true,__webglTexture:store,__version:map.version});
-      map.addEventListener('dispose',()=>{
-        if (renderer.properties.get(map).__webglTexture!==store) return;
-        gl.deleteTexture(store);
-        renderer.properties.remove(map);
-      });
-      requestAnimationFrame(then);
-    })();
   }
   function develop(marker,map) {
     if (texture!==map) texture?.dispose();
@@ -8647,31 +8267,22 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
       compiled={done:false};
       updateImagery();
       // A visit that only looks at the map does not wait for the water.
-      const all=[coast ? scene : overview.region,sky,veil.mesh,...film ? film.passes : []];
+      const all=[coast ? scene : overview.region,sky,veil.mesh,...film.passes];
       linked(all,()=>{ compiled.done=true; });
     }
     return compiled.done && !linking && (!awaiting.size || ms-born>6000);
   }
   function reveal() {
     // Wait until the graphics card has finished this picture.
-    if (renderer.isWebGPU) { compiled.done=false; renderer.done().then(show); return; }
-    const gl=renderer.getContext(), fence=gl.fenceSync?.(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
-    gl.flush();
     compiled.done=false;
-    const since=Date.now();
-    (function look() {
-      if (fence && Date.now()-since<3000 && gl.getSyncParameter(fence,gl.SYNC_STATUS)!==gl.SIGNALED) return setTimeout(look,16);
-      if (fence) gl.deleteSync(fence);
-      show();
-    })();
-    function show() {
+    renderer.done().then(()=>{
       open=compiled.done=true;
       previous=0;
       // The first wave breaks when the picture has faded in.
       uniforms.clock.value=opens-(moving ? .5 : 0);
       opened();
       invalidate();
-    }
+    });
   }
   function render(ms) {
     frame = 0;
@@ -8766,7 +8377,7 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
       if (S.overview && !idle) { $('toCoast').hidden=fitted; overview.draw(w,h,view.r); }
       lipMesh.visible=uniforms.face.value>1 && uniforms.pitching.value>0 && uniforms.incidence.value.y>=.3;
       puffs.visible=uniforms.face.value>.35 && camera.position.lengthSq()<260*260;
-      spray.visible = uniforms.face.value>.25 && camera.position.lengthSq()<180*180;
+      surf.spray.visible=uniforms.face.value>.25;
       uniforms.cloudSteps.value=budget<800000 ? 3 : 5;
       uniforms.pixelHeight.value=canvas.height;
       if (near>0) {
@@ -8777,16 +8388,16 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
         life.move(lineup,uniforms.clock.value,camera.position,camera.getWorldDirection(ahead));
         paddle(lineup);
         simplified(true);
-        windSea?.update();
+        windSea.update();
         castShadows();
-        surf?.update([beach.spot.id,S.day,S.hour].join());
+        surf.update([beach.spot.id,S.day,S.hour].join());
       }
       reflectCoast(focus,floor,near);
       // From above, a 20 cm limb at this distance spans at most 2.5 px.
       if (near>0) simplified(camera.position.y>10+.04*canvas.height*camera.projectionMatrix.elements[5]);
       paint=()=>{
       // Crossfade the two scales without interleaving their depth buffers.
-      film?.begin();
+      film.begin();
       if (near>0 && near<1) {
         overview.detail.value=1;
         renderer.continues=true;
@@ -8806,7 +8417,7 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
       const keep=moving && !flight && ticked>0 && ticked<.06 ? .45*Math.exp(-ticked/.036)*Math.exp(-swung*9) : 0;
       shot.time=uniforms.clock.value;
       shot.eye.copy(camera.position);
-      film?.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null);
+      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null);
       if (veil.left>0) {
         veil.mesh.material.uniforms.strength.value=smoothstep(veil.left/veil.length,0,1);
         renderer.autoClear=false;
@@ -8824,26 +8435,6 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
     dirty = true;
     if (!frame) frame = requestAnimationFrame(render);
   }
-  // Release the old context's terrain and imagery listeners before
-  // a beach switch or resize can try to delete their GPU handles.
-  canvas.addEventListener('webglcontextlost',()=>{
-    coast?.traverse(o=>o.geometry.dispose());
-    for (const root of [coast,overview.region]) root?.traverse(o=>{
-      for (const uniform of Object.values(o.material?.uniforms??{}))
-        if (uniform.value?.isTexture) uniform.value.dispose();
-    });
-    targetView.dispose();
-    riderView.dispose();
-  });
-  // Three rebuilds GPU resources after context loss. The old frame,
-  // static shadows and reflections are gone even while paused.
-  canvas.addEventListener('webglcontextrestored',()=>{
-    renderer.setClearColor(0,0);
-    groundDirty=true;
-    mirroredTime=-Infinity;
-    previous=0;
-    invalidate();
-  });
   const resize=new ResizeObserver(()=>{
     const fit=regional ? aerial() : null;
     maxRange=(fit?.r??wide())*1.18;
@@ -9329,7 +8920,7 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
       const culled=[];
       coast.traverse(o=>{ culled.push([o,o.frustumCulled]); o.frustumCulled=false; });
       if (!linking) {
-        if (film) film.begin(); else renderer.setRenderTarget(targetView);
+        film.begin();
         renderer.render(coast,camera);
         renderer.setRenderTarget(null);
         mirroredTime=-Infinity;
@@ -9363,6 +8954,6 @@ function oceanScene(T, canvas, opened=()=>{}, webgpu=null) {
   scenery.flying=()=>!!flight && visible && !document.hidden;
   // Everything but the land is known already. Let the graphics driver compile it
   // while the land is built, which takes about as long.
-  linked([scene,sky,veil.mesh,...film ? film.passes : []],()=>{});
+  linked([scene,sky,veil.mesh,...film.passes],()=>{});
   return scenery;
 }

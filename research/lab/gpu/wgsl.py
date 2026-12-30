@@ -9,7 +9,7 @@ web/gpu/shaders.json, keyed by a hash of the GLSL. Run it after every change to 
 whose GLSL is not in the file stays on WebGL. Needs Playwright and Chrome, as replay.py does.
 """
 from concurrent.futures import ThreadPoolExecutor
-import json, re, subprocess, sys, tempfile
+import hashlib, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -25,6 +25,13 @@ QUAD = """
   vec2 c_=vec2(gl_VertexIndex&1,gl_VertexIndex>>1);
   spriteAt=vec2(c_.x,1.-c_.y);
   gl_Position.xy+=(2.*c_-1.)*pointSize_/pointView_*gl_Position.w;"""
+
+
+def digest():
+    """A fingerprint of all GLSL and the constants that go into it. engine/ocean_check.js compares it."""
+    text = "".join((ROOT / "web" / f).read_text(encoding="utf-8").replace("\r\n", "\n") for f in ("ocean.js", "shore.js"))
+    parts = [t for t in re.findall(r"`(?:[^`\\]|\\.)*`", text) if re.search(r"\b(?:uniform|varying|vec[234]|float)\b", t)] + re.findall(r"^const [^\n]*;$", text, re.M)
+    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
 def key(vertex, fragment, defines):
@@ -170,10 +177,10 @@ def translate(job, slangc, folder):
 
 
 BLIND = """
-const none=()=>{}, __blind={isWebGPU:true,capabilities:{isWebGL2:true,maxTextureSize:8192,maxVertexTextures:16,getMaxAnisotropy:()=>16},extensions:{has:()=>true},autoClear:true,
+const none=()=>{}, __blind={capabilities:{maxTextureSize:8192},autoClear:true,
   render:none,setRenderTarget:none,setClearColor:none,clearDepth:none,initTexture:none,copyFramebufferToTexture:none,present:none,done:()=>Promise.resolve(),pour:(map,late,then)=>then(),
   compile(o){const s=new Set();o.traverse(x=>x.material&&s.add(x.material));return s;},setSize(w,h){this.w=w;this.h=h;},getDrawingBufferSize(v){return v.set(this.w||1,this.h||1);},
-  properties:{get:()=>({currentProgram:{isReady:()=>true}})},simulate:()=>({update:none,spray:{isObject3D:true,parent:null,removeFromParent:none,dispatchEvent:none,traverse:none,updateMatrixWorld:none}})};
+  isReady:()=>true,windSea:()=>({update:none}),simulate:()=>({update:none,spray:{isObject3D:true,parent:null,removeFromParent:none,dispatchEvent:none,traverse:none,updateMatrixWorld:none}})};
 """
 
 COLLECT = """async beaches=>{
@@ -194,9 +201,9 @@ def collect(three):
     html, mark = archived_page(), "oceanScene(three,"
     assert html.count(mark) == 1
     # A renderer that draws nothing is enough to make every material, and needs no WGSL yet.
-    gate = "webgpu().catch(() => null)"
+    gate = ".js'), graphics()])"
     assert html.count(gate) == 1
-    html = html.replace(gate, "Promise.resolve(() => __blind)").replace("<head>", "<head><script>" + BLIND + "</script>", 1)
+    html = html.replace(gate, ".js'), () => __blind])").replace("<head>", "<head><script>" + BLIND + "</script>", 1)
     html = html.replace(mark, "oceanScene({...three,ShaderMaterial:class extends three.ShaderMaterial{constructor(p){super(p);(window.__materials??=[]).push(this);}}},")
     beaches = sorted(p.stem for p in (ROOT / "web/land").glob("*.webp"))
     found, origin = {}, "http://localhost/"
@@ -233,5 +240,6 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(8) as pool:
         programs = dict(pool.map(lambda job: translate(job, slangc, folder), sorted(jobs.items())))
     target = ROOT / "web/gpu/shaders.json"
+    programs["source"] = digest()
     target.write_text(json.dumps(programs, separators=(",", ":"), sort_keys=True), encoding="utf-8")
-    print(len(programs), "programs,", target.stat().st_size // 1024, "KB")
+    print(len(programs) - 1, "programs,", target.stat().st_size // 1024, "KB")

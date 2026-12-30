@@ -40,7 +40,8 @@ fn energy(k:vec2f)->f32{
   let spread=mix(pow(max(0.,.5+.5*along),7.)*2.7,.62+.38*(2.*along*along-1.)*.75+.18*along,far)/TAU;
   let blown=.0081*smoothstep(.4,4.5,wind.speed)*exp(-1.25*pow(peak/s,2.))*(1.+1.6*exp(-pow((sqrt(s/peak)-1.)/.10,2.)*.5))*spread;
   let swell=normalize(vec2f(.35,1.)); let onward=dot(way,swell);
-  let left=.0030*exp(-1.25*pow(.55/s,2.))*exp(-pow(s/9.,1.5))*(.25+.75*max(0.,onward))/TAU*1.6;
+  // Even glassy water is never a mirror. Its last ripples run every way.
+  let left=(.0030*exp(-1.25*pow(.55/s,2.))*exp(-pow(s/9.,1.5))*(.25+.75*max(0.,onward))*1.6+.0021*smoothstep(3.,20.,s)*exp(-pow(s/150.,2.)))/TAU;
   // The skin of the water stops waves of a few millimetres.
   return .5*(blown+left)/(s*s*s*s)*exp(-pow(s/420.,2.));
 }
