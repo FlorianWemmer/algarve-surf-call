@@ -1,6 +1,6 @@
 {
- "made": "2026-12-30T09:11",
- "data": "2026-12-30T09:11",
+ "made": "2026-12-30T10:11",
+ "data": "2026-12-30T10:11",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -22,7 +22,7 @@
  ],
  "wind": [
   [
-   22,
+   21,
    40,
    9
   ],
@@ -32,7 +32,7 @@
    356
   ],
   [
-   28,
+   29,
    52,
    350
   ]
@@ -76,20 +76,20 @@
     "Knee to waist, clean, moderate N offshore. Low tide around 14:00."
    ],
    [
-    "praia-da-rocha",
-    11,
-    13,
-    7.6,
-    0.63,
-    "Knee to waist, clean, moderate N offshore. Mid tide, dropping. Too full before 11:00."
-   ],
-   [
     "mareta",
     16,
     18,
     6.5,
     0.48,
     "Ankle to knee, clean, strong N offshore. Low tide, rising. Too low before 16:00."
+   ],
+   [
+    "praia-da-rocha",
+    11,
+    14,
+    7.3,
+    0.64,
+    "Knee to waist, clean, moderate N offshore. Mid tide, dropping. Too full before 11:00."
    ]
   ],
   "intermediate": [

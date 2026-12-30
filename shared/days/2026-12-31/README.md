@@ -1,19 +1,19 @@
 # Thursday 31 December 2026
 
-Call forecast, last updated 2026-12-30 09:11. Confidence high.
+Call forecast, last updated 2026-12-30 10:11. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
 | Swell offshore | 2.2 m, 13 s, NW (331°) | 2.5 m, 14 s, NW (330°) | 2.9 m, 15 s, NW (330°) |
-| Wind at Sagres | 22 km/h N, gusts 40 | 24 km/h N, gusts 46 | 28 km/h N, gusts 52 |
+| Wind at Sagres | 21 km/h N, gusts 40 | 24 km/h N, gusts 46 | 29 km/h N, gusts 52 |
 
 Tide: low 01:40 (1.3 m), high 08:00 (2.9 m), low 14:25 (1.2 m), high 20:45 (2.7 m). Light 07:49–17:27. Water 16 °C.
 
 ## Our call
 
-- **Beginner:** Meia Praia 13:00–17:35, 8.5/10, 0.5 m. Knee to waist, clean, moderate N offshore. Low tide around 14:00. Or Praia da Rocha 11–13h (7.6), Mareta 16:00–17:35 (6.5).
+- **Beginner:** Meia Praia 13:00–17:35, 8.5/10, 0.5 m. Knee to waist, clean, moderate N offshore. Low tide around 14:00. Or Mareta 16:00–17:35 (6.5), Praia da Rocha 11–14h (7.3).
   - Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 22 km/h or more).
   - Plan B: Mareta 16:00 to 17:35, 6.5/10, 37 min from Meia Praia.
 - **Advanced:** Cabanas Velhas 16:00–17:35, 7.2/10, 1.3 m. Shoulder to head high, clean, moderate N offshore. Solid, lip may throw. Low tide, rising. Too low before 16:00. Or Arrifana 11–13h (7.8), Beliche 16:00–17:35 (5.3).
