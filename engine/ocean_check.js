@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = ['shore','ocean'].map(name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8')).join('\n');
-const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey} =
+const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey})');
+  '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids})');
 
 // Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
@@ -551,6 +551,15 @@ for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]
   for (const [id,look] of Object.entries(looks)) for (const turn of [look.turn].flat()) assert.ok(Math.abs(turn)<=180,id);
 }
 
+// Every grid of the sea, that of a slow phone too, has rows close enough to hold a breaking wave: at most
+// .7 m apart through the break. They run on evenly to both sides and never turn back.
+for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow]) {
+  const rows=seaRows(...shares), step=rows.slice(1).map((d,i)=>d-rows[i]);
+  assert.ok(columns>=150 && step.every(s=>s>0));
+  // Beside the break they may widen by a seventh of the way.
+  rows.slice(1).forEach((d,i)=>{ if (d>-30 && d<80) assert.ok(step[i]<.7+Math.max(0,5.9-rows[i],d-46.4)/7,`${step[i]} m between rows at ${d} m`); });
+  assert.ok(rows[0]<-1300 && rows[rows.length-1]>1180);
+}
 // The scene is drawn from web/gpu/shaders.json, translated from this GLSL. A shader that was
 // changed here and not translated again would leave the page without its 3D view.
 {

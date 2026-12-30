@@ -616,7 +616,7 @@ float outerShift(float x,float group){
   return ${outerLimit.toFixed(1)}*dot(texture2D(profileRoller,uv),bandWeights(min(4.,16.*(group-1.))));
 }
 float crestGroup(float x,float m){
-  float lull=between*(.86+.14*cos(.39*m+x*.021));
+  float lull=between*(1.+.14*cos(.39*m+x*.021));
   return groupHeight(m/omega,omega,interval,lull,.94+.06*cos(.72*m+x*.037));
 }
 float crestBank(float x,float m){
@@ -728,7 +728,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   }
   // Group velocity carries the illustrative envelope from the shelf.
   float localTime = time-2.+alongWave(x,d)/groupSpeed+delay;
-  float lull = between*(.86+.14*cos(.39*phase+x*.021));
+  float lull = between*(1.+.14*cos(.39*phase+x*.021));
   float group = groupHeight(localTime,omega,interval,lull,.94+.06*cos(.72*phase+x*.037));
   float offshore=outerShift(x,group);
   bank+=offshore;
@@ -5726,7 +5726,7 @@ function makeRider(T,scene,sea,camera,volume) {
   const offset = (x,d) => direction.z*smooth(x*x+(d-29)**2,0,400)*(.28*Math.sin(.087*x+.04*d)+.12*Math.sin(.28*x));
   // Match the wave shader at the approaching peak, including the set lull.
   function waveHeight(x,elapsed,phase) {
-    const lull = sea.between.value*(.86+.14*Math.cos(.39*phase+x*.021));
+    const lull = sea.between.value*(1+.14*Math.cos(.39*phase+x*.021));
     const beat = .94+.06*Math.cos(.72*phase+x*.037);
     return sea.face.value*groupHeight(elapsed,sea.omega.value,sea.interval.value,
                                       sea.setPlan.value,sea.setHeights.value,lull,beat,smooth);
@@ -7151,7 +7151,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
           float side=crossing.x*x+crossing.w*(path.z-tilt)*shelf[0].w/36.+crossing.y*trainStart.w;
           float phase=dot(train.xy,vec2(x,path.x))+train.z*trainStart.w;
           float time=trainStart.w+dot(train.xy,vec2(x,path.y))/(k*groupSpeed);
-          float lull=between*(.86+.14*cos(.39*phase+x*.021));
+          float lull=between*(1.+.14*cos(.39*phase+x*.021));
           float group=groupHeight(time,train.z,interval,lull,.94+.06*cos(.72*phase+x*.037))*crestRise(x,phase);
           waveCoord=vec4(phase,side,amplitude,group);
         }
@@ -7607,6 +7607,29 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
 // Seen from the water the aerial photo lies almost edge on. With less than this
 // the filter smears it into streaks.
 const landFilter=typeof matchMedia==='function' && matchMedia('(pointer:coarse)').matches ? 6 : 16;
+// Metres from the marker out to sea of each row of the sea's grid: `shore` rows toward the beach and across
+// the land behind it, `surf` even ones through the break, `sea` ever wider ones to the horizon.
+// A breaking wave is about four metres from its crest to its foot. With rows further apart than a
+// quarter of that it loses its face, and with ten metres, as on slow phones on 30 December 2026, it
+// is gone and people ride on flat water. So a cheaper grid saves columns and outer rows, never these.
+function seaRows(shore,surf,sea) {
+  const near=6, wide=40.32, pitch=wide/surf;
+  // The growth with which n rows span this far and start as wide as those in the break.
+  const growth=(n,span)=>{
+    let low=1e-4, high=.4;
+    for (let i=0;i<50;i++) { const r=(low+high)/2; if (span*Math.expm1(r)/Math.expm1(r*n)>pitch) low=r; else high=r; }
+    return low;
+  };
+  const back=growth(shore,504), out=growth(sea,1139.68), rows=[];
+  for (let j=0;j<=shore+surf+sea;j++) {
+    const u=Math.min(1,j/(.31*shore));
+    rows.push(j<shore ? near-504*Math.expm1((shore-j)*back)/Math.expm1(shore*back)-900*(1-u*u*(3-2*u))
+      : j<=shore+surf ? near+(j-shore)*pitch : near+wide+1139.68*Math.expm1((j-shore-surf)*out)/Math.expm1(sea*out));
+  }
+  return rows;
+}
+// Columns, rows as above, and how many metres to each side the columns stand close.
+const seaGrids={fine:[[760,[52,192,108],74],[420,[44,96,84],74]],phone:[[360,[52,96,108],66],[232,[44,72,66],66]],slow:[170,[40,60,46],66]};
 function oceanScene(T, canvas, opened, createRenderer) {
   const renderer=createRenderer(T,canvas);
   const scene = new T.Scene(), waterGroup = new T.Group(), camera = new T.PerspectiveCamera(38, 1, .2, 500000);
@@ -7728,18 +7751,12 @@ function oceanScene(T, canvas, opened, createRenderer) {
   // At 34 km less than 1% of the near-surface sea colour survives
   // the haze in air(). Hide the edge before the sky plane.
   const horizon=34000;
-  function seaMesh(columns,rows,middle) {
+  function seaMesh(columns,shares,middle) {
+  const lines=seaRows(...shares), rows=lines.length-1;
   const grid = new T.PlaneGeometry(2,2,columns,rows);
   const pos = grid.attributes.position;
   for (let i=0; i<pos.count; i++) {
-    const u = pos.getX(i), v = (pos.getY(i)+1)/2;
-    const j=v*rows;
-    // Uniform 42 cm spacing through the break, 21 cm on desktops, then
-    // geometric growth offshore.
-    // Extend the outermost rows across water behind peninsulas.
-    const inner=rows-108, pitch=40.32/(inner-52);
-    const d = j<52 ? 6-504*Math.expm1((52-j)*.09)/Math.expm1(52*.09)-900*(1-T.MathUtils.smoothstep(j,0,16))
-      : j<=inner ? 6+(j-52)*pitch : 46.32+1139.68*Math.expm1((j-inner)*.041)/Math.expm1(108*.041);
+    const u = pos.getX(i), j=Math.round((pos.getY(i)+1)/2*rows), d=lines[j];
     // Extend the outer water rows until the local and regional views
     // converge in the atmospheric haze, even on a grazing sightline.
     const skirt=horizon*Math.max(0,1-Math.min(j,rows-j)/8)**3;
@@ -7770,7 +7787,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   }
   // A fine grid for close up and a coarser one from where its rows would be hardly a pixel tall.
   // Triangles that small cost several times their pixels and show nothing more.
-  const grids=(volume ? [[760,352,74],[420,236,74]] : [[360,256,66],[220,192,66]]).map(size=>seaMesh(...size));
+  const grids=(volume ? seaGrids.fine : seaGrids.phone).map(size=>seaMesh(...size));
   const sea = new T.Mesh(grids[1],new T.ShaderMaterial({
     defines:{BOARD_CONTACT:1},
     uniforms, extensions:{derivatives:true},vertexShader:surface, fragmentShader:water, side:T.DoubleSide
@@ -7783,7 +7800,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       seaGrid.dense=false;
       for (const g of grids) g.dispose();
       grids[0]=null;
-      grids[1]=sea.geometry=seaMesh(150,164,70);
+      grids[1]=sea.geometry=seaMesh(...seaGrids.slow);
     }};
   // Blend thin water over the existing wet sand. Keep depth writes and
   // draw before the expensive sky, after opaque land and riders.
