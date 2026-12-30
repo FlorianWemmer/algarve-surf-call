@@ -54,5 +54,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # GitHub lists an upload a moment after it has taken it. Asked in the same second, the deployment found nothing (30 Dec 2026, twice).
+      - run: sleep 20
       - id: deploy
         uses: actions/deploy-pages@v4
