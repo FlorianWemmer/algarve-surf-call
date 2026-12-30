@@ -82,6 +82,14 @@ A friend of Florian who designs for a living said there is a change that makes t
   - A picked hour is one soft column through all rows, exactly under the hour in the card. The chosen row is tinted, not lifted.
   - One sheet per page: a warning is its first line, not a box above it. On dark the sheets keep a faint edge.
   - Map and webcam split the beach sheet in the middle; the text to the right begins on the third column of the facts.
+- **Second round, 30 Dec 2026** (a new art director and an advanced surfer, who had not seen the first round):
+  - Each day reads like each beach below it: the score first, then day and beach. The seven scores start their columns, over Time, Waves and Power. Below 1400 px the beach name runs under score and day.
+  - What is over is quiet, not empty: on a beach line one thin line up to now; in the hour chart a short dash at the height the waves had. Wide empty boxes looked like a page still loading.
+  - The chosen hour is a soft column everywhere: the card, the list, the hour chart. No black pill, no black bar.
+  - A score of other hours is softer (72 %, less colour), not switched off.
+  - On a computer the tide stands among the small facts: its word on their line, its rail and time on the next. Every row keeps one baseline.
+  - With friends, person and beach are two columns, as name and crowd in the rows below.
+  - The webcam line says the crowd in words, like everywhere else.
 
 ## Rules
 

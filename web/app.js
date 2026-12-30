@@ -1271,7 +1271,7 @@ function pinMark(key, seek) {
 const THRIFTY = navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || '');
 function camera(c, own) {
   const s = spots[S.spot], w = s.watched, today = own && w?.date === todayIso() && day().d === w.date, then = today && day().h[S.spot][D.hours.indexOf(+w.time.slice(0, 2))]?.[0];
-  const seen = today ? [w.face_m != null && metres(w.face_m), w.people != null && w.people + (w.people === 1 ? ' person' : ' people')].filter(Boolean).join(', ') : '';
+  const seen = today ? [w.face_m != null && metres(w.face_m), w.people != null && ['quiet', 'medium crowd', 'busy', 'crowded'][F.packed([w.people])]].filter(Boolean).join(', ') : '';
   const player = CAN_STREAM && (c.embed || !c.live);
   clearInterval(camTimer);
   if (c.refresh && player && !c.embed) camTimer = setInterval(() => { const f = $('camframe'); if (f && !document.hidden) f.src = c.url; }, c.refresh * 6e4);

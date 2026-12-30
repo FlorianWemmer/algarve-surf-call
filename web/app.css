@@ -238,7 +238,7 @@ legend{padding:0;margin-bottom:var(--s2);font-weight:600;line-height:24px}
 #beach{position:relative;z-index:1;margin-top:var(--s3)}
 .note{display:flex;gap:12px;align-items:flex-start;line-height:24px}
 .note .ic{margin-top:2px}
-.note.warn,.note.danger{color:var(--warn)}.note.care{color:var(--care)}
+.note.warn,.note.danger{color:var(--warn)}.note.care{color:var(--care)}.note.care .link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 #notes{--in:16px;display:grid;gap:var(--gap);margin-bottom:var(--gap)}#notes .note{background:var(--card);border-radius:var(--r);box-shadow:var(--lift);padding:var(--s3) var(--in);max-width:none}#notes:not(:has(.note)),#daynote:empty{display:none}
 button.note{text-align:start;max-width:48em}button.note u{white-space:nowrap;text-underline-offset:3px}
 #daynote{color:var(--soft);padding-top:var(--s2)}#daynote:empty,#plan:empty{display:none}#daynote p{display:flex;gap:12px;line-height:24px;font-size:var(--xs);line-height:20px}
@@ -273,13 +273,15 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 .row .wind{display:flex;align-items:center;justify-content:end;gap:2px;min-width:40px}.way{display:grid}.way .ic{stroke-width:2.4}.wind[data-tone=good] .way{color:light-dark(#0c8a5f,var(--good))}.wind[data-tone=ok] .way{color:var(--ink)}.wind[data-tone=care] .way{color:light-dark(#b87900,var(--fair))}.wind[data-tone=danger] .way{color:var(--warn)}
 .track{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 4px;align-items:center;height:12px}
 .track i{grid-row:1;height:4px;border-radius:2px;background:var(--low)}.track b{grid-row:1;height:12px;border-radius:4px;background:var(--low)}
-.track b.look{background:none;box-shadow:inset 0 0 0 2px var(--risk)}.rows.over .score{background:var(--low);color:var(--low-ink);box-shadow:none}.rows .own{padding-top:var(--s1);margin-top:var(--s1);border-top:1px solid var(--line)}.row .mine{font-weight:600;color:var(--ink)}.row .unit{margin-left:2px}
+.track b.look{background:none;box-shadow:inset 0 0 0 2px var(--risk)}
+/* What is over is one thin line up to now, not dashes waiting for colour (critics, 30 Dec 2026). */
+.track i.t0{height:2px;margin-inline:-2px;border-radius:1px;background:color-mix(in oklab,var(--soft) 28%,transparent)}.track i.t0:first-child{margin-left:0}.rows.over .score{background:var(--low);color:var(--low-ink);box-shadow:none}.rows .own{padding-top:var(--s1);margin-top:var(--s1);border-top:1px solid var(--line)}.row .mine{font-weight:600;color:var(--ink)}.row .unit{margin-left:2px}
 .track .t4{background:light-dark(#23a877,var(--top))}.track .t3{background:light-dark(#5fc39a,var(--good))}.track .t2{background:light-dark(#dba23a,var(--fair))}.row .seen{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:light-dark(#a86e00,var(--fair))}.row .seen.on{color:light-dark(#0c8a5f,var(--good))}#answer .glance{display:flex;align-items:center;gap:var(--s2)}#answer .glance .ic{flex:none}#answer .glance a{color:inherit;font-weight:600;text-underline-offset:3px}#answer .glance.changed b{color:light-dark(#8a5a00,var(--fair))}.row .gust{color:var(--soft);font-weight:400}.track .look{background:var(--risk)}
 .unsure i{opacity:.6}.unsure b[class]{background:none;box-shadow:inset 0 0 0 1.5px var(--ring,var(--soft))}.unsure b.t4{--ring:var(--top)}.unsure b.t3{--ring:var(--good)}.unsure b.t2{--ring:var(--fair)}
 .free .track::after{display:none}.track::after{content:"";position:absolute;top:-3px;bottom:-3px;left:calc((100% + 4px)*(var(--k,0) + .5)/var(--n) - 3px);width:2px;border-radius:1px;background:var(--on);box-shadow:0 0 0 2px var(--sheet)}
 .score.other{background:none;color:var(--soft);font-weight:400}
 /* At an hour outside its best time the score of a row is pale: it belongs to other hours. A dangerous hour names itself in place of the wind. */
-.row .score{transition:opacity .15s}.row.off .score{opacity:.45}.row.peril .wind{color:var(--warn);font-weight:600;gap:4px}.row.peril .wind .ic{flex:none}
+.row .score{transition:opacity .15s}.row.off .score{opacity:.72;filter:saturate(.35)}.row.peril .wind{color:var(--warn);font-weight:600;gap:4px}.row.peril .wind .ic{flex:none}
 #answer .at{display:flex;align-items:center;gap:var(--s2);color:var(--warn);font-weight:600}
 /* Scrolled down on a phone: the beach on the picture keeps its name beside the buttons. */
 #tools{align-items:center}#tools #pin{display:none;margin-right:auto;place-items:initial;align-items:center;gap:var(--s2);padding:0 12px 0 4px;max-width:calc(100% - 128px)}#pin span{overflow:hidden;text-overflow:ellipsis}#pin .score{height:40px;min-width:48px;border-radius:20px}#pin .ic{color:var(--soft)}
@@ -361,7 +363,8 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 .hours .lab{justify-self:start;padding-right:var(--s1)}
 .hours .c{grid-column:var(--c);grid-row:var(--row)}
 .hours .hh{color:var(--soft);line-height:32px}
-.hours .hh.sel{font-weight:600;background:var(--on);color:var(--on-ink);border-radius:var(--r-s)}
+/* The chosen hour is the soft column of its button, the same as on the start page; its label and bar stand in it, nothing black. */
+.hours .hh.sel{font-weight:600;color:var(--ink)}
 .hours .past{color:var(--soft);font-weight:400}
 /* What is over keeps its place on the clock and the tide, its numbers come back when it is chosen. */
 .ahead .past:not(.hh,.sel){color:transparent}.ahead .past:not(.sel) :is(.score,.wd){visibility:hidden}
@@ -377,8 +380,9 @@ p.say{display:flex;gap:var(--s2);line-height:24px}p.say .ic{margin:2px 0 0 -2px}
 /* Sets as columns from the sand up, the size on top. */
 .hours .bar{display:grid;align-content:end;height:calc(var(--crest) + 24px)}
 .hours .bar::after{content:"";justify-self:center;width:min(24px,100% - 8px);height:var(--v);margin-top:2px;border-radius:4px 4px 0 0;background:color-mix(in oklab,var(--sea) 34%,var(--card))}
-.hours .sel .bar{font-weight:600}.hours .sel .bar::after{background:var(--on)}
-.hours .past .bar::after{background:color-mix(in oklab,var(--low) 60%,var(--card))}.hours .past.sel .bar::after{background:var(--soft)}
+.hours .sel .bar{font-weight:600}.hours .sel .bar::after{background:var(--sea)}
+/* What is over is a short dash at the height its waves had: how the size went, not an empty box waiting for numbers. */
+.ahead .past:not(.sel) .bar::after{border-radius:2px;background:linear-gradient(color-mix(in oklab,var(--soft) 50%,var(--card)) 0 3px,transparent 3px)}.hours .past .bar::after{background:color-mix(in oklab,var(--low) 60%,var(--card))}.hours .past.sel .bar::after{background:var(--soft)}
 .hours .wd{display:grid;justify-items:center;gap:2px;color:var(--soft)}.hours .wd .ic{stroke-width:2}
 .hours .sel .wd{font-weight:600;color:var(--ink)}
 .hours .run{grid-column:var(--from)/var(--to);grid-row:11;display:flex;justify-content:center;min-height:28px;margin:4px 2px 0;padding-top:4px;border-top:4px solid var(--low);border-radius:2px;color:var(--soft);white-space:nowrap}
@@ -611,6 +615,11 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .checks,.guide,.kv{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4) var(--cg)}
  .lead dt{line-height:24px}.lead .v{height:48px;margin-top:var(--s2);line-height:48px}.lead .v .u{font-size:var(--m)}.rail{margin:var(--s3) 0 12px}.lead .say{font-size:var(--m);line-height:24px}
  .columns{--row:40px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(var(--r),auto);gap:var(--row) var(--cg)}.half{grid-area:auto/span 2;grid-row:span var(--r);grid-template-columns:subgrid;grid-template-rows:subgrid}.half+.half{border:0;padding:0}.fact dd:not(.hint){margin-top:var(--s1)}
+ /* A second answer in a column stands among the small facts: its word on their line, its rail and time on the next. Every row keeps one baseline. */
+ .half .lead+.lead{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}.half .lead+.lead>*{grid-row:1;grid-column:1}
+ .half .lead+.lead dt{align-self:start;font-size:var(--xs);line-height:20px}.half .lead+.lead dt .ic{display:none}
+ .half .lead+.lead .v{align-self:end;height:24px;margin:0;font-size:16px;line-height:24px;letter-spacing:0}
+ .half .lead+.lead :is(.rail,.say,.hint){grid-row:2}.half .lead+.lead .rail{align-self:start;margin:8px 0 0}.half .lead+.lead .say{align-self:end}
  #hoursPanel{padding-bottom:var(--s4)}
  #camPanel .view{aspect-ratio:auto;min-height:360px}
  /* The map to the edge of its half, what it shows in two columns beside it. */
@@ -765,12 +774,30 @@ html:has(#who:not([hidden])){scroll-padding-bottom:88px}
  /* Who goes where: one line each, their hours over the same four columns. */
  #home .mates :is(a,p){display:flex;flex-wrap:nowrap;align-items:center;column-gap:12px;min-height:48px;padding-block:var(--s1)}#home .mates :is(a,p)>*{grid-area:auto}
  #home .mates .nm{flex:1 1 0}#home .mates .track{order:9;flex:0 0 var(--when);margin:0 0 0 var(--s3)}
+ /* Who goes where reads like the beaches under it: the same score box, the same type, the same height. */
+ #home .mates .score.tiny{width:44px;height:32px;border-radius:var(--r-s);font-size:var(--m)}#home .mates :is(a,p){min-height:50px;column-gap:var(--s2)}
+ #home .mates :is(.nm,b){font-size:var(--l);line-height:28px}#home .mates .nm{flex:0 0 160px;color:var(--soft)}#home .mates.long .nm{flex-basis:224px}#home .mates b{font-weight:500}#home .mates :is(a,p)>.ic:not(.track *){margin-right:auto}#home .mates :is(a,p):not(:has(>.ic)) b{margin-right:auto}
  /* The chosen row is tinted, not lifted: a card inside the sheet looked like a hover that stuck. */
  .row[aria-current]::before{background:color-mix(in oklab,var(--pick) 72%,transparent);box-shadow:none}
  /* The chosen hour as one column through all rows, under the hour in the card: the board reads as one table. It replaces the thin mark on each line. */
  .rows>ul{position:relative}
  #home:not(.free) .rows>ul::before{content:"";position:absolute;top:0;bottom:0;left:calc(100% - var(--when) + (var(--when) + 4px)*var(--k,0)/var(--n) - 4px);width:calc((var(--when) + 4px)/var(--n) + 4px);border-radius:10px;background:color-mix(in oklab,var(--sea) 9%,transparent);pointer-events:none;transition:left .2s cubic-bezier(.2,.8,.2,1)}
  #home .rows .track::after{display:none}
+ /* Each day as each beach below it: the score first, then day and beach. The seven scores stand on one line, at the start of their column. */
+ #card #days button{grid-template-columns:auto minmax(0,1fr);column-gap:12px;width:calc(100% + 16px);max-width:none;margin-inline:-8px;padding-inline:8px}
+ #card #days button>.score{grid-column:1;grid-row:1/span 2;align-self:center}#card #days button>:is(.long,.short){grid-row:1}#card #days button>small{grid-row:2}#card #days button>:is(.long,.short,small){grid-column:2}
+ #card #days .score:not(.t0,.t1,.t2,.t3,.t4,.t5,.look){background:none;box-shadow:none;color:var(--soft);font-weight:400}
+ #card #days [aria-current]{background:color-mix(in oklab,var(--ink) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 18%,transparent)}
+ #card #days .long{font-weight:600}#days [aria-current] .long{font-weight:600}
+ @media(min-width:1280px){#hero #card .stats dd{font-size:20px;line-height:28px;letter-spacing:-.015em}}
+ #card #days button>small{white-space:nowrap}
+ /* Where a column is too narrow for score and a long beach name side by side, the name runs under both. */
+ @media(max-width:1399px){#card #days button>.score{grid-row:1}#card #days button>small:not(.long){grid-column:1/-1}}
+ /* The time is the answer next to the name: big enough to read from across the room. Links in the pane show themselves on hover. */
+ #answer .when{font-size:28px;letter-spacing:-.02em}#answer .lede{opacity:.85}
+ #answer .line a{text-decoration-color:transparent;transition:text-decoration-color .15s}#answer .line a:hover{text-decoration-color:currentColor}
+ /* More beaches: the arrow stands at its words, not across the screen. */
+ #home .more{justify-content:flex-start;gap:6px;color:var(--sea)}
  /* The words of every row start on one line; the eye of "Still on" hangs in front of it. */
  .row .crowd .seen .ic{margin-left:-20px}
  /* Map and webcam split the sheet in the middle, and what stands to the right begins on the third column of the facts above (half of their gap). */
