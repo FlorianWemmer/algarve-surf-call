@@ -247,8 +247,8 @@ function beachMap(host, opts) {
       x.setTransform(K * e / s, -K * n / s, K * n / s, K * e / s, K * left + c.width / 2, c.height / 2 - K * up);
       x.drawImage(photo, 0, 0);
       x.setTransform(1, 0, 0, 1, 0, 0);
-      x.globalCompositeOperation = "saturation"; x.globalAlpha = .12; x.fillStyle = "#808080"; x.fillRect(0, 0, c.width, c.height);
-            x.globalCompositeOperation = "source-over"; x.globalAlpha = .06; x.fillStyle = "#ffeccb"; x.fillRect(0, 0, c.width, c.height);
+      x.globalCompositeOperation = "saturation"; x.globalAlpha = .34; x.fillStyle = "#808080"; x.fillRect(0, 0, c.width, c.height);
+            x.globalCompositeOperation = "source-over"; x.globalAlpha = .1; x.fillStyle = "#f6efe3"; x.fillRect(0, 0, c.width, c.height);
       x.globalAlpha = 1;
     }
     if (g) {
@@ -415,10 +415,10 @@ function beachMap(host, opts) {
   const head = (x, y, a, s, cls) => `<path class="${cls}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" d="M${f1(-s * .72)} ${f1(s * .72)}L0 0L${f1(s * .72)} ${f1(s * .72)}"/>`;
   // The signs. The list beside the map shows the very same ones.
   const SIGN = {out: "M0 5.5V-5.5M-4.7-.9L0-5.6 4.7-.9", in: "M0-5.5V5.5M-4.7 .9L0 5.6 4.7 .9", stand: "M-5 .5L-1.6 3.9 5.2-3.6", avoid: "M-4.4 .2L0-4.2 4.4 .2M-4.4 5L0 .6 4.4 5", strong: "M-4.4 .2L0-4.2 4.4 .2M-4.4 5L0 .6 4.4 5", water: "M-4.4 .2L0-4.2 4.4 .2M-4.4 5L0 .6 4.4 5", stop: "M0-5.4V.8M0 4.9V5", rock: "M-6 4.4L-2.2-4.2 .8 .4 2.4-1.8 6 4.4Z", mind: "M0-5.4V.8M0 4.9V5", current: "M-4.6 5L0 .8 4.6 5M-4.6-.6L0-4.8 4.6-.6",
-    later: "M0-5V.4L3.6 2.6", look: "M-7 0C-3.6-5.6 3.6-5.6 7 0 3.6 5.6-3.6 5.6-7 0ZM0-.1V.1"};
+    later: "M0-5V.4L3.6 2.6", hint: "M0 5.5V-5.5M-4.7-.9L0-5.6 4.7-.9", look: "M-7 0C-3.6-5.6 3.6-5.6 7 0 3.6 5.6-3.6 5.6-7 0ZM0-.1V.1"};
   const SHAPE = {out: "bm-start", in: "bm-end", stand: "bm-ok", avoid: "bm-bang", strong: "bm-amber", water: "bm-rock", stop: "bm-bang", rock: "bm-rock", mind: "bm-rock", current: "bm-calm",      // red only where the sea can carry you away or nobody of this level should go in
     hint: "bm-maybe", peak: "bm-dot", later: "bm-calm", look: "bm-calm", park: "bm-calm"};
-  const sign = (kind, x, y, r, n = "") => `<circle class="${SHAPE[kind]}" cx="${f1(x)}" cy="${f1(y)}" r="${r}"/>` + (SIGN[kind] ? `<path class="bm-s bm-s-${SHAPE[kind].slice(3)}" transform="translate(${f1(x)} ${f1(y)}) scale(${f1(r / 1.3) / 10})" d="${SIGN[kind]}"/>` : `<text class="bm-n bm-n-${SHAPE[kind].slice(3)}" x="${f1(x)}" y="${f1(y)}" dy=".355em" font-size="${r > 14 ? 16 : 14}">${n}</text>`);
+  const sign = (kind, x, y, r, n = "") => `<circle class="${SHAPE[kind]}" cx="${f1(x)}" cy="${f1(y)}" r="${r}"/>` + (SIGN[kind] ? `<path class="bm-s bm-s-${SHAPE[kind].slice(3)}" transform="translate(${f1(x)} ${f1(y)}) scale(${f1(r / 1.3) / 10})" d="${SIGN[kind]}"/>` : `<text class="bm-n bm-n-${SHAPE[kind].slice(3)}" x="${f1(x)}" y="${f1(y)}" dy=".355em" font-size="${r > 14 ? 15 : r > 11 ? 13 : 11}">${n}</text>`);
   const badge = (kind, n, quiet) => `<svg class="bm-mark${quiet ? " bm-quiet" : ""}" width="32" height="32" viewBox="-16 -16 32 32" aria-hidden="true">${sign(kind, 0, 0, quiet ? 12 : kind === "in" || kind === "hint" ? 13 : 14, n)}</svg>`;
   const group = (key, inner, more = "", also = "") => `<g class="bm-i${lit && (lit === key || lit === also) ? " on" : ""}${more}" data-k="${key}"${also ? ` data-also="${also}"` : ""}>${inner}</g>`;
 
@@ -516,7 +516,7 @@ function beachMap(host, opts) {
     const number = i => 1 + m.peaks.filter((o, k) => o.p[0] < m.peaks[i].p[0] || o.p[0] === m.peaks[i].p[0] && k < i).length;      // from the left as you stand on the sand: the same number for everybody and every hour, friends meet by it
     const yours = m.peaks.map((q, i) => fit[i] === 2 && !!route.line || fair && fit[i] >= 1 && !(from(turned) && asleep(q)));      // where the way out ends is never a grey peak
     const reason = (q, i) => yours[i] || S.good === false || route.stop ? "" : q.lv > rank ? "Above your level" : /bodyboard/i.test(q.who) && reach(q) < 0 ? "For bodyboarders" : reach(q) < 0 ? "Rarely worth it" : from(turned) && asleep(q) ? "Needs east swell" : fair && route.line && fit[i] === 0 ? "Easier" : "";      // a grey peak says why, unless the whole beach or hour is not worth it: that stands on the map
-    const tips = [], blades = [], pk = (beginner || route.stop ? [] : order2).map(i => { const q = m.peaks[i], p = peakAt(q); return {q, i, n: number(i), mine: yours[i], r: yours[i] ? R : small ? 11 : 12, x: X(p), y: Y(p), tx: X(p), ty: Y(p)}; });
+    const tips = [], blades = [], pk = (beginner || route.stop ? [] : order2).map(i => { const q = m.peaks[i], p = peakAt(q); return {q, i, n: number(i), mine: yours[i], r: yours[i] ? R : small ? 9 : 10, x: X(p), y: Y(p), tx: X(p), ty: Y(p)}; });
     for (let n = 0; n < 30; n++) for (const a of pk) for (const b of pk) if (a !== b) { const dx = b.x - a.x || .1, dy = b.y - a.y, d = Math.hypot(dx, dy), need = 2 * R + 6; if (d < need) { const s = (need - d) / 2 / d; a.x -= dx * s; a.y -= dy * s; b.x += dx * s; b.y += dy * s; } }
     for (const {q, i, n, mine, r: R, x, y, tx, ty} of [...pk].sort((a, b) => b.mine - a.mine)) {
       const key = "peak" + (i + 1), sure = q.sure === "seen", ring = Math.max(R + 7, Math.min(q.r * k, small ? 34 : 56));
@@ -535,7 +535,7 @@ function beachMap(host, opts) {
         const x0 = x + s * (R + 3), y0 = y + t * (R + 3), x1 = x + s * (R + l), y1 = y + t * (R + l), mx = (x0 + x1) / 2 + t * bend, my = (y0 + y1) / 2 - s * bend;
         const turn = Math.atan2(y1 - my, x1 - mx) / RAD + 90;
         const d = `M${f1(x0)} ${f1(y0)}Q${f1(mx)} ${f1(my)} ${f1(x1)} ${f1(y1)}`;
-        runs += `<path class="bm-runback" d="${d}"/>${head(x1, y1, turn, small ? 7.5 : 9, "bm-runback")}<path class="bm-run" d="${d}"/>${head(x1, y1, turn, small ? 7.5 : 9, "bm-run")}`;
+        runs += `<path class="bm-runback" d="${d}"/>${head(x1, y1, turn, small ? 6.5 : 7.5, "bm-runback")}<path class="bm-run" d="${d}"/>${head(x1, y1, turn, small ? 6.5 : 7.5, "bm-run")}`;
         for (const f of [.2, .5, .8, 1]) thing(mix(x0, x1, f) + (f < 1 ? t * bend / 2 : 0), mix(y0, y1, f) - (f < 1 ? s * bend / 2 : 0), 11, 11);
       });
       mid.push(group(key, runs, mine ? "" : " bm-quiet"));
@@ -746,7 +746,7 @@ beachMap.css = `
 .bm-c,.bm-o,.bm-o svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bm text,.bm-mark text{font-family:inherit;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
 .bm-i{transition:opacity .16s;cursor:pointer}
-.bm-o{background:linear-gradient(#06181f59,transparent 26%,transparent 68%,#06181f8c)}
+.bm-o{background:none}
 .bm[data-lit] .bm-i{opacity:.3}.bm[data-lit] .bm-i.on{opacity:1}
 .bm path,.bm-mark path{stroke-linecap:round;stroke-linejoin:round}
 .bm-s,.bm-way,.bm-wayback,.bm-run,.bm-runback,.bm-ripline,.bm-riphead,.bm-flow path,.bm-steps,.bm-scale path,.bm-north path{fill:none}
@@ -755,24 +755,27 @@ beachMap.css = `
 .bm-amber{fill:var(--bm-care);stroke:#fff;stroke-width:2}.bm-s-amber{stroke:var(--bm-ink)!important}
 .bm-end{fill:#fff;stroke:var(--bm-ink);stroke-width:2}.bm-maybe{fill:#fff;stroke:var(--bm-way);stroke-width:2}
 .bm-s{stroke:#fff;stroke-width:2.4}.bm-s-end{stroke:var(--bm-ink)}.bm-s-calm{stroke-width:2.2}.bm-s-rock[d$=Z]{fill:#fff;stroke-width:1}
-.bm-n{fill:#fff}.bm-n-maybe{fill:var(--bm-way)}
-.bm-run{stroke:var(--bm-ink);stroke-width:2.75}.bm-runback{stroke:#fff;stroke-opacity:.62;stroke-width:6.5}
-.bm-quiet .bm-dot{fill:#fff;fill-opacity:.82;stroke:none}.bm-quiet .bm-n{fill:#35515d}.bm-mark.bm-quiet .bm-dot{fill:light-dark(#dfe8eb,#c4d3d8);fill-opacity:1}.bm-quiet .bm-run{stroke:#35515d;stroke-width:2;opacity:.7}.bm-quiet .bm-runback{stroke-opacity:.4;stroke-width:5}
+.bm-n{fill:#fff;font-weight:700}.bm-n-maybe{fill:var(--bm-way)}.bm-s-maybe{stroke:var(--bm-way)}
+.bm-run{stroke:var(--bm-ink);stroke-width:2.25}.bm-runback{stroke:#fff;stroke-opacity:.55;stroke-width:5.5}
+/* What is not yours stays in the water, quiet: small, see-through, its arrows thin and white. Yours are the darkest and strongest marks. */
+.bm-quiet .bm-dot{fill:#0b2433;fill-opacity:.38;stroke:#fff;stroke-opacity:.75;stroke-width:1.5}.bm-quiet .bm-n{fill:#fff}.bm-quiet .bm-run{stroke:#fff;stroke-opacity:.6;stroke-width:1.5}.bm-quiet .bm-runback{display:none}
+.bm-mark.bm-quiet .bm-dot{fill:light-dark(#dfe8eb,#2a4652);fill-opacity:1;stroke:none}.bm-mark.bm-quiet .bm-n{fill:light-dark(#35515d,#c4d3d8)}
 .bm-wayback{stroke:#fff;stroke-width:9}.bm-way{stroke:var(--bm-way);stroke-width:5}
 .bm-no{stroke:none}.bm-hard{fill:var(--bm-ink);fill-opacity:.34;stroke:#fff;stroke-width:2;stroke-dasharray:.1 6;stroke-opacity:.9}
 .bm-ripline,.bm-riphead{stroke:#fff;stroke-width:2.75}
 .bm-flow .bm-flowback{stroke:#fff;stroke-width:6;opacity:.62}.bm-flow .bm-flowline{stroke:var(--bm-ink);stroke-width:2.75}.bm-bad .bm-flowline{stroke:var(--bm-warn);stroke-width:3}.bm-care .bm-flowback{stroke:var(--bm-ink);opacity:.8}.bm-care .bm-flowline{stroke:var(--bm-care)}
 .bm-stand,.bm-standback{stroke-linejoin:round}.bm-standback{fill:none;stroke:#fff;stroke-width:6}.bm-stand{fill:#bfe9d2;fill-opacity:.7;stroke:var(--bm-good);stroke-width:2.6}
-.bm-tag{fill:#fff}.bm-tag-dim{fill-opacity:0}.bm-tag-way{fill:var(--bm-way);stroke:#fff;stroke-width:2}.bm-tag-good{fill:var(--bm-good);stroke:#fff;stroke-width:2}
-.bm-tag-stop{fill:var(--bm-warn);stroke:#fff;stroke-width:2}.bm-tag-calm{fill:var(--bm-ink);stroke:#fff;stroke-width:2}.bm-tag-stop~.bm-bang,.bm-tag-calm~.bm-rock,.bm-tag-good~.bm-ok{stroke:none}.bm-tag-maybe{stroke:var(--bm-way);stroke-width:2}
-.bm-t{fill:var(--bm-ink)}.bm-t-dim{fill:#1d3b47;stroke:#fff;stroke-opacity:.72;stroke-width:4;paint-order:stroke}.bm-t-maybe{fill:var(--bm-way)}.bm-t-way,.bm-t-good,.bm-t-stop,.bm-t-calm{fill:#fff}
+/* One kind of label: a pill on a soft shadow, no white rim. */
+.bm-tag{fill:#fff;filter:drop-shadow(0 1px 1px #06181f33) drop-shadow(0 3px 8px #06181f2e)}.bm-tag-dim{fill-opacity:0;filter:none}.bm-tag-way{fill:var(--bm-way)}.bm-tag-good{fill:var(--bm-good)}
+.bm-tag-stop{fill:var(--bm-warn)}.bm-tag-calm{fill:var(--bm-ink)}.bm-tag-stop~.bm-bang,.bm-tag-calm~.bm-rock,.bm-tag-good~.bm-ok{stroke:none}.bm-tag-maybe{stroke:var(--bm-way);stroke-width:2}
+.bm-t{fill:var(--bm-ink)}.bm-t-dim{fill:#fff;font-size:13px;font-weight:500;filter:drop-shadow(0 1px 2px #06181fcc)}.bm-t-maybe{fill:var(--bm-way)}.bm-t-way,.bm-t-good,.bm-t-stop,.bm-t-calm{fill:#fff}
 .bm-t-mark{fill:#fff;filter:drop-shadow(0 0 3px #06181f)}
 .bm-p{fill:#fff}.bm-pt{fill:var(--bm-ink);font-size:14px}.bm-steps{stroke:var(--bm-ink);stroke-width:2}
 .bm-scale,.bm-north{filter:drop-shadow(0 0 3px #06181f99)}.bm-scale path,.bm-north path{stroke:#fff;stroke-width:2}.bm .bm-scale text{fill:#fff;text-anchor:start}.bm-north text{fill:#fff}
 .bm-mark{display:block;flex:none}
 @media (prefers-reduced-motion:no-preference){.bm-new .bm-way{stroke-dasharray:1;animation:bm-draw 1.1s .15s cubic-bezier(.3,.6,.2,1) backwards}}
 @keyframes bm-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media (prefers-color-scheme:dark){.bm-c{filter:brightness(.93) saturate(.95)}}
+@media (prefers-color-scheme:dark){.bm-c{filter:brightness(.82) saturate(.88)}}
 @media print{.bm{break-inside:avoid}}
 `;
 if (typeof module !== "undefined") module.exports = {beachMap};
