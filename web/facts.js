@@ -194,9 +194,9 @@ function surfFacts(D) {
     if (q.level === "beginner") {
       if (shut) return {title: "Stay out of the water", text: "Official warning for dangerous waves: not a day to learn.", tone: "danger"};
       if (!spots[id].levels.includes("beginner")) return {title: "Not a beach for beginners", text: "Rocks, currents or a difficult way in, even when the waves are small.", tone: "danger"};
-      if (r[6] === 0) return r[0] < .3 ? {title: "Too flat to learn", text: "The waves are too weak to push a board.", tone: null}
-        : {title: "Too big for beginners", text: `${waves}: stay on the sand.`, tone: "danger"};
-      if (carries(r)) return {title: "Wind blows out to sea", text: `${r[1]} km/h from the land push you away from the beach.`, tone: "danger"};
+      if (r[6] === 0 && r[0] >= .3) return {title: "Too big for beginners", text: `${waves}: stay on the sand.`, tone: "danger"};
+      if (carries(r)) return {title: "Wind blows out to sea", text: `${r[1]} km/h from the land push you away from the beach.`, tone: "danger"};      // also when it is flat: a board drifts out all the same (Mareta, 4 Jan 2027)
+      if (r[6] === 0) return {title: "Too flat to learn", text: "The waves are too weak to push a board.", tone: null};
       return null;
     }
     if (shut && q.level === "intermediate") return {title: "Stay out of the water", text: "Official warning for dangerous waves: not a day for your level.", tone: "danger"};
@@ -344,7 +344,7 @@ function surfFacts(D) {
       return {value: String(r[1]), unit: "km/h", sub: out ? "Blows out to sea" : q.level === "beginner" && r[4] === "x" && r[2] >= 30 ? `Out to sea, gusts of ${r[2]}` : words + (gusts ? `, gusts of ${r[2]}` : s > .7 ? "" : `, ${texture(s)} waves`), at: now / end, good: calm > 0 ? [0, Math.min(1, calm / end)] : null, turn: (r[3] + 180 - spots[id].facing + 720) % 360};      // turn: where it blows to, with the sea at the top as on the map
     },
     tide(q, day, id, n) {
-      const t = tideAt(day, n), when = x => clock((x[0] + 1440) % 1440), good = spots[id].tide ? stretch(40, x => tideFit(id, x) >= .85) : null;
+      const t = tideAt(day, n), when = x => clock((x[0] + 1440) % 1440), good = spots[id].tide ? stretch(200, x => tideFit(id, x) >= .85) : null;      // fine enough that the green ends where the tone stops being good (in steps of 1/40 the dot fell outside at Barranco, 7 Jan 2027)
       const off = good && t.part < good[0] - .02 ? "low" : good && t.part > good[1] + .02 ? "high" : "", still = !t.at && off === (t.up ? "low" : "high"), next = t.next && `${t.up ? "high" : "low"} at ${when(t.next)}`;
       if (t.at) return {value: t.at[2] === "low" ? "Low" : "High", sub: `${off ? `Too ${off} here, turns` : "Turns"} at ${when(t.at)}`, at: t.part, good};
       return {value: t.up ? "Rising" : "Falling", sub: off && !still && t.next ? `Too ${off} until after ${when(t.next)}` : cap([off && `${still ? "still " : ""}too ${off}`, next].filter(Boolean).join(", ")) || "Nearly at the turn", at: t.part, good};
