@@ -1131,6 +1131,7 @@ varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam,impactFoam,frontAge,section;
 varying vec3 spilled;
+varying float hood;
 // A crest runs through the rows of the grid at a slant. Between two rows it would be cut off, and
 // the notches would run along the wave as it comes in. So all rows around a crest move by up to half
 // a row, until one of the rows of seaRows() lies on it. Where the crest goes over to the next
@@ -1179,6 +1180,14 @@ void main() {
     else dz=p-world;
   }
   swellNormal = normalize(cross(dz,dx));
+  // The face under a flying lip, from the crest to where the tip has got to: the lip hides
+  // the sky above it and keeps off the wind.
+  hood=0.;
+  if(j.x>0. && j.w>0.){
+    float under=(world.z-C.z)/max(.01,j.x*j.w);
+    hood=smoothstep(0.,.25,j.w)*smoothstep(.12,.40,j.z)*(1.-smoothstep(1.,1.35,j.z))
+      *smoothstep(-.10,.15,under)*(1.-smoothstep(j.z-.10,j.z+.20,under))*smoothstep(.04,.30,(C.y-world.y)/max(.3,j.x));
+  }
   world.y+=open.z;
   float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
   float ragged=.04*height*smoothstep(.72,.97,cos(crest.x))*smoothstep(.6,1.4,height)
@@ -1267,15 +1276,26 @@ ${lumpShader}`;
 const frothLight=`
 uniform vec3 sunDir;
 uniform float directSun;
+// The sunlight that reached the last point frothColour() lit.
+float frothSun=0.;
 // Measured foam reflects about half the light. Shadows fill from the sky.
 vec3 frothColour(vec3 n,vec3 place,float open){
   float lit=directSun, dark=0.;
   if(directSun>0.) dark=.75*swellShade(place+vec3(0.,.35,0.));
   if(directSun>0.) lit*=(1.-shadowAt(groundDepth,groundVP,place,.08/2600.,false))*(1.-dark);
+  frothSun=lit;
   vec3 c=mix(vec3(.41,.47,.51),vec3(.665,.715,.75),.5+.5*n.y)*mix(.66,1.,open)*sceneTint[6];
   // In shade only the blue of the sky is left, scattered on by the foam around.
   c*=mix(vec3(1.),vec3(1.02,1.14,1.26),dark);
   return c+lit*sceneTint[5]*vec3(.44,.41,.365)*max(0.,(dot(n,sunDir)+.42)/1.42)*mix(.5,1.,open);
+}
+// Thin foam seen against the sun lets light through, scattered forward: torn margins, wisps
+// and drops shine where the thick of the heap stays in its own shade. Henyey-Greenstein,
+// g = .5, normalised to 1 straight at the sun. Call after frothColour().
+vec3 frothThrough(vec3 place,float thin){
+  float toward=-dot(normalize(cameraPosition-place),sunDir);
+  float lobe=.125/pow(max(.25,1.25-toward),1.5);
+  return frothSun*thin*lobe*sceneTint[5]*vec3(.50,.49,.45);
 }`;
 // Water off a board as short streaks along its projected flight.
 const airborneVertex=`
@@ -1434,6 +1454,7 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         float trough=(1.-smoothstep(.16,.72,.6*heave+.4*a.b))*.8+.45*smoothstep(.42,.85,fore);
         c*=mix(vec3(1.),vec3(.76,.85,.91),min(1.,trough)*afar);
         c=mix(c,vec3(.08,.23,.24)*(.65*sceneTint[6]+.45*sceneTint[5]*directSun),.85*gap*(1.-.7*smoothstep(.35,.85,body)));
+        c+=frothThrough(place,(1.-smoothstep(.22,.70,body))*(1.-.6*gap));
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
   })));
@@ -1501,6 +1522,7 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         if(alpha<.12) discard;
         vec3 n=normalize(vec3(p.x+1.3*(a.b-.5),-p.y+1.3*(b.b-.5),.8));
         vec3 c=frothColour(n*mat3(viewMatrix),place,open)*(.88+.2*a.g);
+        c+=frothThrough(place,.35+.4*tear);
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
   })));
@@ -1573,6 +1595,7 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         if(alpha<.01) discard;
         vec3 n=normalize(vec3(p.x+.9*(a.b-.55),-p.y+.9*(b.b-.55),.9));
         vec3 c=frothColour(n*mat3(viewMatrix),place,open)*(.78+.34*b.g);
+        c+=frothThrough(place,.25+.5*max(thin,r*r));
         gl_FragColor=vec4(air(c,place,1.),min(1.,alpha));
       }`
   })));
@@ -2228,8 +2251,10 @@ ${swashLayer}
 uniform mat4 projectionMatrix;
 #ifndef JET
 varying vec3 rest, swellNormal;
+varying float hood;
 #else
 varying vec3 jetNormal;
+float hood=0.;
 #endif
 varying vec3 world;
 varying vec4 crest;
@@ -2400,6 +2425,8 @@ void main(){
     }
   }
 #endif
+  // Under the lip the face is drawn smooth.
+  perturb*=1.-.6*hood;
   // The far side of a ripple hides behind its crest. Press slopes that lean
   // away from the eye together below the angle at which they would vanish or
   // mirror the water in front, so that each keeps its own shade.
@@ -2500,7 +2527,7 @@ void main(){
   // Tint the transmitted lobe before Fresnel, leaving reflections intact.
   float H=face*crest.w;
   float wall=wallSlope*(1.-unresolved)*smoothstep(.12,.55,H);
-  float backlight=directSun*(1.-shade)*smoothstep(.03,.9,-dot(v,sunDir));
+  float clearSun=directSun*(1.-shade), backlight=clearSun*smoothstep(.03,.9,-dot(v,sunDir));
   // Light passes through a crest, so only what lies on the surface or
   // mirrors the sun takes the shadow of a wave.
   if (directSun>0. && r<260.) shade=max(shade,swellShade(world+vec3(0.,.34,0.)+.22*n));
@@ -2531,6 +2558,8 @@ void main(){
   lifted.y*=mix(1.,.5,max(sceneTint[7].y,smoothstep(40.,200.,r)));
   lifted=normalize(lifted);
   vec3 bounce=mix(body,sky(lifted,0.),above);
+  // A ray from under the lip meets the green underside of the sheet, not the sky.
+  bounce=mix(bounce,body*sceneTint[6]*(1.+.4*backlight),.55*hood);
   float shored=0.;
   if (shoreWeight>0.) {
     // Start from a far shore, probing a mapped stack first when
@@ -2601,7 +2630,7 @@ void main(){
   // A wave hides part of the sky from the water in front of it and from its own
   // foot. Under cloud that is the only shade there is, and gives it its depth.
   float ahead=mod(-crest.x,6.2831853)/k, hidden=wallHides(max(0.,.62*H-world.y),ahead);
-  body*=1.-hidden;
+  body*=(1.-hidden)*(1.-.22*hood);
   // Reflected and scattered light add up as energy. Mixing the display
   // colours instead leaves the sky far too weak and the sea a flat paint.
   // Averaged over the sky that a rough facet mirrors, blue is less deep.
@@ -2623,6 +2652,15 @@ void main(){
   vec3 passes=mix(fillLight,sunLight,.35+.5*backlight)*(1.-.45*shade);
   vec3 sheet=mix(vec3(.050,.170,.160),vec3(.150,.345,.300),thin)*passes*(1.+.35*backlight);
   c=mix(c,sheet,mix(.45*thin,.86,underside));
+  // Against the sun the sheet lights up with what it scatters forward on the way through
+  // (Henyey-Greenstein, g = .6, 1 straight at the sun). Its bubbles scatter, the water
+  // takes the red: near the crest the light has come through the whole top of the wave and
+  // glows green-turquoise, the thin tip glows nearly white.
+  float toward=-dot(v,sunDir), lobe=.064/pow(max(.16,1.36-1.2*toward),1.5);
+  float sunPath=jetWater.z/max(.25,abs(dot(n,sunDir)));
+  c+=clearSun*sunLight*(.12+.88*lobe)*(1.-exp(-7.*sunPath))*exp(-vec3(.45,.09,.12)*(sunPath+mix(1.4,.15,jetU)))*.85;
+  // A thin glassy sheet lets through what lies behind it, unless it mirrors.
+  float glass=.55*thin*thin*(1.-fresnel);
 #endif
   // The normal reflecting the sun into the eye bisects the two directions.
   // Evaluate unresolved Cox-Munk slopes there. The glitter path narrows
@@ -2729,6 +2767,11 @@ void main(){
     amount=max(amount,min(.96,wash)*gate);
     if(simulated>0.){
       float fresh=smoothstep(.02,.85,left_.r*(.72+.42*eddy)), lace=left_.g*(.36+.66*eddy)*mix(1.,.66,smoothstep(1.5,11.,left_.b));
+      // Lace that has lain a while is drawn together where the water converges: strands and
+      // patches along the shore with dark water opening between them. Close by only, from
+      // afar the mean stays.
+      float strand=1.-abs(2.*noiseAt(pulled*vec2(.05,.16)+.09*eddy)-1.);
+      lace*=mix(1.,.22+1.3*smoothstep(.42,.96,strand),smoothstep(2.5,14.,left_.b)*(1.-smoothstep(.12,.45,pixel)));
       amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(.86,lace))),simulated);
     }
     // What the lip throws up lands in clots with water between them.
@@ -2837,6 +2880,7 @@ void main(){
   float hold=jetWater.w*(1.-.55*smoothstep(.84,1.,jetU));
   alpha=smoothstep(-.10,.10,hold-.95*strands);
   if(alpha<.03 || jetHere<.999) discard;
+  alpha*=1.-glass*(1.-cover);
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
 }`;
