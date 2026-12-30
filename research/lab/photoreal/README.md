@@ -17,3 +17,11 @@ All three merge cleanly into one state except the generated `web/gpu/shaders.jso
 of the same beaches, with a target table: what the water still lacks, loudest first. The photos are private and were only measured.
 
 Pictures are phone views (390x844) of Arrifana on 31 Dec, rendered on a software GPU: before from `ba86714`, after from each branch alone.
+
+## Update, 30 Dec 23:50, after Lorenz's foam push (`3e55430`)
+
+- Against main `22ce7bf`: the sea and the riders merge cleanly (only `shaders.json`, which is translated again anyway). The breaking wave
+  conflicts in `web/ocean.js` and `web/gpu/surf.js`: its foam, lace and spray parts overlap the new foam threads and the removed smoke.
+  Its lip parts (`lipSun`, `lipHood`, `sheetGlass`, the see-through sheet) belong to the wave face and are independent of that.
+- The roller-shell lead in riders.md is void. On a real card the shell takes 0.04 ms of a 1.1 ms main pass (Lorenz, RTX 3080, phone build);
+  its 58 s here is a quirk of the software GPU.
