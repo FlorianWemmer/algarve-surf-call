@@ -61,11 +61,10 @@
  <div id="readout">
   <div id="controls">
    <a id="mapCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
-   <button id="sceneForecast">Forecast</button>
-   <button id="nextSet" aria-label="Play the next simulated set" title="Next set"><span>Next set</span></button>
+   <button id="nextSet" class="onward">Skip to next set</button>
    <button id="play" aria-label="Pause waves"></button>
   </div>
-  <div id="board" class="glass"><div id="line"><button id="allDay">All day</button><div id="timeline" class="slide"></div></div><dl id="conditions" class="stats"></dl></div>
+  <div id="board" class="glass"><button id="pullUp" aria-label="Open the forecast" title="Forecast"></button><div id="line"><button id="allDay">All day</button><div id="timeline" class="slide"></div></div><dl id="conditions" class="stats"></dl></div>
  </div>
 </section>
 <script id="data" type="application/json">/*DATA*/null</script>

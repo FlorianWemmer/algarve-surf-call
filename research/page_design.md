@@ -84,6 +84,7 @@ A friend of Florian who designs for a living said there is a change that makes t
 - **Beaches that are not worth it have a reason, no number.**
 - **Every value has a label.** An icon never stands alone, except where the column says what it is.
 - **No emergency hints** (Florian, 29 Dec 2026): no 112, no hospital, no lifeguards, no beach patrol. Surfers are careful by themselves.
+- **In full screen the panel is the way to the forecast** (Lorenz, 30 Dec 2026): a tap on its numbers or a pull upward opens it, the bar on top says so and takes the keyboard. No button of its own. The waves always run, without a pause button; the space bar stops them, and who asked the system for less motion keeps the button. "Skip to next set" says what it does.
 - **The footer is one line:** "Forecast from …", on the forecast and the beaches. It opens the accuracy page, where the sources stand.
 - **The accuracy page is one sentence and one line for each beach:** every report is a mark between smaller and bigger than forecast, filled at the beach, a ring from a webcam. The reports open with a tap, the sources stay closed. Back leads to the beach you came from.
 - **Changing the beach is a flight over the map:** up, across, down, as in the overview.

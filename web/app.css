@@ -556,22 +556,21 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 
 #toCoast,#closeScene,#findMap{height:48px;border-radius:24px!important;display:flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:600;white-space:nowrap}#toCoast{padding:0 var(--s3)}#closeScene,#findMap{width:48px}#scene:not([data-map]) #findMap{display:none}
 #mapCredit{margin-right:auto;align-self:end;font-size:14px;line-height:20px;color:#fff;opacity:.75;text-decoration:none;pointer-events:auto}[data-map] #mapCredit{margin:0 0 0 auto}
-#controls{flex-wrap:wrap}#controls #sceneForecast{background:var(--on);color:var(--on-ink)}
 #readout{bottom:max(16px,env(safe-area-inset-bottom));max-width:calc(var(--max) - 2*var(--gut));margin-inline:auto}
 #readout :is(button,#board){pointer-events:auto}
-#readout #board{padding:var(--s2)}#board #days{padding-bottom:var(--s2);border-bottom:1px solid var(--line)}#line{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:var(--s2);padding-top:var(--s2)}#board .slide{margin:0}#board .stats{padding-block:var(--s1) var(--s2)}
+#readout #board{padding:var(--s2)}#board{position:relative;transition:translate .25s cubic-bezier(.2,.8,.3,1)}#board.held{transition:none}#scene:not([data-map]) #readout #board{padding-top:20px;cursor:pointer}
+/* The bar says that the panel can be pulled up. */
+#readout #pullUp{position:absolute;inset:0 0 auto;height:20px;padding:0;background:none}#pullUp::before{content:"";position:absolute;left:50%;top:8px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--soft);opacity:.55}#pullUp:hover::before{opacity:1}#board #days{padding-bottom:var(--s2);border-bottom:1px solid var(--line)}#line{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:var(--s2);padding-top:var(--s2)}#board .slide{margin:0}#board .stats{padding-block:var(--s1) var(--s2)}
 [data-map] #line{grid-template-columns:auto minmax(0,1fr)}#allDay{min-height:44px;padding:0 12px;border-radius:var(--r-m);font-size:var(--xs);font-weight:600}#allDay[aria-pressed=true]{background:var(--on);color:var(--on-ink)}#allDay:not([aria-pressed=true]):hover{background:var(--pick)}
 #timeline.all input::-webkit-slider-thumb{opacity:0}#timeline.all input::-moz-range-thumb{opacity:0}
 #play{padding:0!important}
 #play::before{content:"";box-sizing:border-box;width:13px;height:15px;border-inline:4px solid currentColor}
 #play.paused::before{border:7px solid transparent;border-left:12px solid currentColor;border-right:0;transform:translateX(2px)}
-/* One row on a phone, however many buttons there are: the two of the player share one pill. */
-@media(max-width:599px){
- #controls{flex-wrap:nowrap;align-items:center}#controls button{min-width:44px;min-height:44px}#mapCredit{align-self:center;font-size:12px;white-space:nowrap}
- #controls #sceneForecast{padding:0 14px}#nextSet{padding:0!important}#nextSet span{display:none}
- #nextSet::before{content:"";box-sizing:border-box;width:15px;height:14px;background:linear-gradient(currentColor 0 0) right/3px 100% no-repeat,linear-gradient(currentColor 0 0) left/11px 100% no-repeat;clip-path:polygon(0 0,11px 50%,12px 0,100% 0,100% 100%,12px 100%,11px 50%,0 100%)}
- #nextSet:not([hidden]){border-radius:22px 0 0 22px}#nextSet:not([hidden])+#play{border-radius:0 22px 22px 0;margin-left:calc(-1*var(--s2))}
-}
+/* The waves always run. Who asked the system for less motion starts them here, for everybody else the space bar is enough. */
+@media not (prefers-reduced-motion:reduce){#play{display:none!important}}
+:is(#tools,#controls) .onward{display:flex;align-items:center;gap:var(--s2)}
+.onward::after{content:"";width:13px;height:12px;background:linear-gradient(currentColor 0 0) right/3px 100% no-repeat,linear-gradient(currentColor 0 0) left/9px 100% no-repeat;clip-path:polygon(0 0,9px 50%,10px 0,100% 0,100% 100%,10px 100%,9px 50%,0 100%)}
+@media(max-width:599px){#controls{align-items:center}#controls button{min-height:44px;border-radius:22px}#mapCredit{align-self:center;font-size:12px;white-space:nowrap}}
 #status{position:absolute;top:44%;width:100%;text-align:center;text-shadow:0 2px 6px #001620;padding-inline:20px}
 #scene.still{position:absolute;inset:0;pointer-events:none;background:none}#ocean{transition:opacity .8s cubic-bezier(.4,0,.3,1)}#scene.wait #ocean{opacity:0}
 #scene.still :is(#sceneTop,#sceneNav,#readout,#markers,#status){display:none}

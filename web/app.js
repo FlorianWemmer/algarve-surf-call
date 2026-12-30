@@ -1075,7 +1075,7 @@ function showMine() {
 }
 document.fonts?.addEventListener('loadingdone', showMine);      // the names are wider in our own font
 const pin = () => { const id = onPicture(); if (!id || wideScreen.matches || S.view !== 'home') return ''; const r = common(id) ?? rowFor(profile, S.day, id); return `<button id="pin" data-top aria-label="Up to ${esc(spots[id].name)}">${r?.ok ? score(r.score) : ''}<span>${esc(spots[id].name)}</span>${icon('chevron-up', 18)}</button>`; };
-const drawTools = () => { $('tools').innerHTML = pin() + `${S.view === 'home' && !besideBoard.matches ? '' : '<button data-set>Next set</button>'}${S.view === 'home' || besideBoard.matches ? `<button data-coast>${icon('map', 20)}Map</button>` : ''}<button data-full aria-label="3D view in fullscreen" title="Fullscreen">${icon('expand', 20)}</button>`; };
+const drawTools = () => { $('tools').innerHTML = pin() + `${S.view === 'home' && !besideBoard.matches ? '' : '<button data-set class="onward">Skip to next set</button>'}${S.view === 'home' || besideBoard.matches ? `<button data-coast>${icon('map', 20)}Map</button>` : ''}<button data-full aria-label="3D view in fullscreen" title="Fullscreen">${icon('expand', 20)}</button>`; };
 function drawBeach() {
   $('answer').innerHTML = beachWords(S.spot, '');
   warnHour(); showMine();
@@ -1605,11 +1605,41 @@ function selectBeach(id) {
   drawScene();
 }
 function showRegion() { S.overview = true; S.pin = S.spot; drawScene(); }
-$('sceneForecast').onclick = () => {
+let leaving = -Infinity;      // going back takes a moment: a second tap must not go back once more
+function openForecast() {
+  if (performance.now() - leaving < 700) return;
+  leaving = performance.now();
   // On a beach the close handler already follows the selected hour and spot.
   if (S.view === 'beach') history.back();
   else go(address(S.spot, {h: D.hours[S.hour]}), true);
-};
+}
+// Under the picture lies the forecast: a tap on the panel or a pull upward brings it. Days, hours and buttons keep their own taps.
+let lift = null, moved = -Infinity;
+$('board').addEventListener('pointerdown', e => {
+  if (lift && !e.isPrimary || e.button) return;      // one finger pulls, a second one changes nothing
+  lift = S.mode === 'full' && !S.overview && !e.target.closest('.slide') ? {id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp, far: 0} : null;
+});
+$('board').addEventListener('pointermove', e => {
+  if (lift?.id !== e.pointerId) return;
+  const up = lift.y - e.clientY, aside = Math.abs(e.clientX - lift.x);
+  lift.far = Math.max(lift.far, aside, Math.abs(up));
+  if (!lift.on) {
+    if (up < 8 || aside > up) return;
+    lift.on = true; $('board').setPointerCapture(e.pointerId); $('board').classList.add('held');
+  }
+  $('board').style.translate = `0 ${-Math.max(0, up) / (1 + Math.max(0, up) / 160)}px`;      // it follows ever more slowly, as something that opens on release
+});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) $('board').addEventListener(type, e => {
+  if (lift?.id !== e.pointerId || type === 'lostpointercapture' && e.target !== $('board')) return;      // a day hands its finger over to the panel: that is no end
+  const {on, y, at, far} = lift, up = y - e.clientY, quick = up / Math.max(1, e.timeStamp - at) > .4;
+  lift = null; $('board').classList.remove('held'); $('board').style.translate = '';
+  if (far > 10) moved = e.timeStamp;
+  if (on && type === 'pointerup' && (up > 56 || quick && up > 20)) openForecast();
+});
+$('board').addEventListener('click', e => {
+  if (e.timeStamp - moved < 350 && !e.target.closest('.slide')) { e.preventDefault(); e.stopPropagation(); return; }      // the end of a pull is no tap
+  if (S.mode === 'full' && !S.overview && (e.target.closest('#pullUp') || !e.target.closest('button,a,input,.slide'))) openForecast();
+}, true);
 // The day as a line to drag along, in the small view and in fullscreen: one piece per light hour, in the colour of its score.
 let sliding = 0;
 document.addEventListener('input', e => {
@@ -1655,7 +1685,7 @@ function daylight() {
 // the horizon right below the words, everybody above the glass and clear of the buttons.
 function setStage() {
   if (!S.mode || S.overview) return;
-  const still = S.mode === 'still', frame = (still ? $('hero') : $('scene')).getBoundingClientRect(), at = el => { const r = el.getBoundingClientRect(); return r.height ? {left: r.left - frame.left, top: r.top - frame.top, bottom: r.bottom - frame.top} : null; };
+  const still = S.mode === 'still', frame = (still ? $('hero') : $('scene')).getBoundingClientRect(), at = el => { const r = el?.getBoundingClientRect(); return r?.height ? {left: r.left - frame.left, top: r.top - frame.top, bottom: r.bottom - frame.top} : null; };
   if (!frame.height) return;
   const glass = at(still ? $('card') : $('board')), tools = at(still ? $('tools').querySelector('button:not([hidden])') || $('tools') : $('controls').querySelector('button:not([hidden])'));
   const w = Math.round(frame.width), h = Math.round(frame.height), px = Math.round;
@@ -1691,7 +1721,7 @@ function drawScene() {
   $('scene').toggleAttribute('data-map', S.overview);
   $('allDay').hidden = !coast; $('allDay').setAttribute('aria-pressed', S.mapHour == null); $('line').hidden = false;
   $('toCoast').innerHTML = icon('map', 20) + `<span>${coast ? 'Whole coast' : 'Map'}</span>`; if (!coast) $('toCoast').hidden = false;      // on the map it comes when you have moved (ocean.js)
-  $('sceneForecast').hidden = S.overview || S.view === 'beach' && S.spot === S.shown;      // closing does the same
+  $('pullUp').hidden = S.overview;
   $('conditions').innerHTML = stats(now); $('conditions').hidden = coast || !covered(h);
   if (coast) drawMarks();
   if (!updateOcean) return;
