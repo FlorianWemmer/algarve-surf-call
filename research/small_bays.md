@@ -79,6 +79,8 @@ Own days: three beaches, two days. I checked the frames of both videos (Zavial 2
 
 **Written down before 30 December, as a check of the cause:** the wind turns to west and north-west and the easterly is gone. If the easterly made the south coast bigger, the same four beaches come within x0.75 to x1.35 of what the evening before says (average of the readings per beach, then of the beaches). If they are x1.6 or more again, it is not the easterly: then either the model is too small on the south coast in a north-westerly swell of 13 s, or the camera readers read small waves too big. In between: open.
 
+**Result, 30 December** (evening forecast of 29 Dec, 22:38; one to two blind camera readings per beach): Luz x0.47, Meia Praia x0.82, Mareta x2.08, Praia da Rocha x0.56, together **x0.98**, inside x0.75 to x1.35: it fits the easterly as the cause of 29 December. One day only, and the beaches scatter both ways around the mean. Mareta is the odd one: x2.5 and x2.1 on the cameras on 29 and 30 Dec, while Florian by eye on 27 and 28 Dec called it about half the model. Two rulers disagree there; nothing changed until Florian names the size at Mareta while a reader looks.
+
 ## Easterly sea was cut too much, 29 December 2026
 Short waves break smaller than the formula says, so `SHORT` cuts them (at 4 to 6 s to .6 of the height). On easterly days that is too much on the south coast. **Now only half of the cut is used there** (`EASTERLY` in `engine/model.py`: 1.23 from 12 s, 1.69 at 6 s). Typical error (log) x 100, weeks left out for the usual level, intervals by week; `python3 research/lab/judge/easterly_cut.py`:
 
