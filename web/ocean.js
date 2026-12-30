@@ -1787,6 +1787,16 @@ function finish(T,renderer,fine) {
       develop.uniforms.vivid.value=1.02-.04*low-.10*cloud;
       develop.uniforms.lift.value=.05;
       const draw=(material,target)=>{ quad.material=material; renderer.setRenderTarget(target); renderer.render(quad,eye); };
+      // The glare too comes from the steadied picture, else glints that come and go would pulse.
+      bright.uniforms.frame.value=develop.uniforms.frame.value=frame.texture;
+      if (rested) {
+        // The first picture at rest starts the series alone.
+        resolve.uniforms.past.value=history[0].texture;
+        resolve.uniforms.keep.value=rested>1 ? .15 : 1;
+        draw(resolve,history[1]);
+        bright.uniforms.frame.value=develop.uniforms.frame.value=history[1].texture;
+        history.reverse();
+      }
       draw(bright,glare);
       develop.uniforms.occlusion.value=view ? .70 : 0;
       hollowed=!!view;
@@ -1797,15 +1807,6 @@ function finish(T,renderer,fine) {
         smoothen.uniforms.shut.value=hollow[0].texture;
         draw(smoothen,hollow[1]);
         develop.uniforms.shut.value=hollow[1].texture;
-      }
-      develop.uniforms.frame.value=frame.texture;
-      if (rested) {
-        // The first picture at rest starts the series alone.
-        resolve.uniforms.past.value=history[0].texture;
-        resolve.uniforms.keep.value=rested>1 ? .15 : 1;
-        draw(resolve,history[1]);
-        develop.uniforms.frame.value=history[1].texture;
-        history.reverse();
       }
       develop.uniforms.past.value=films[0].texture;
       develop.uniforms.keep.value=exposed ? keep : 0;
