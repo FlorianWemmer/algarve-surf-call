@@ -1771,10 +1771,10 @@ function finish(T,renderer,light=false) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},coarse:{value:0}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step;uniform float grade,vivid,lift,keep;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion,coarse;uniform vec2 texel,step;uniform float grade,vivid,lift,keep;varying vec2 at;'+fragmentShader});
   const bright=pass(`
     vec3 over(vec2 p){vec3 c=min(texture2D(frame,p).rgb,vec3(3.));return max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b)));}
     void main(){gl_FragColor=vec4(.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.))),1.);}`);
@@ -1789,7 +1789,9 @@ function finish(T,renderer,light=false) {
       // Take the smaller step on either side, so that edges keep their normal.
       vec3 l=c-place(at-vec2(texel.x,0.)), o=place(at+vec2(texel.x,0.))-c, d=c-place(at-vec2(0.,texel.y)), u=place(at+vec2(0.,texel.y))-c;
       vec3 n=normalize(cross(abs(l.z)<abs(o.z)?l:o,abs(d.z)<abs(u.z)?d:u));
-      float reach=max(.75,-.016*c.z), radius=min(.12,.5*reach*project[1][1]/-c.z), sum=0.;
+      // An iPhone hands out the depth in some 65,000 steps. Far out one step is
+      // metres deep, and flat water would show each of them as a level line.
+      float reach=max(.75,-.016*c.z), sure=1.-smoothstep(.10,.35,coarse*c.z*c.z/reach), radius=min(.12,.5*reach*project[1][1]/-c.z), sum=0.;
       vec2 cell=mod(floor(gl_FragCoord.xy),4.);
       float turn=6.2831853*fract((cell.x+4.*cell.y)*.4375+.13*cell.y), aspect=texel.x/texel.y;
       for(int i=0;i<8;i++){
@@ -1798,7 +1800,7 @@ function finish(T,renderer,light=false) {
         float far=dot(v,v), up=dot(v,n)-.008*reach-.0007*-c.z;
         sum+=max(0.,1.-far/(reach*reach))*max(0.,up)/sqrt(far+.0004);
       }
-      gl_FragColor=vec4(vec3(max(0.,1.-.62*sum)),1.);
+      gl_FragColor=vec4(vec3(max(0.,1.-.62*sure*sum)),1.);
     }`);
   const smoothen=pass(`
     float deep(vec2 p){vec4 q=unproject*vec4(0.,0.,2.*texture2D(depths,p).r-1.,1.);return -q.z/q.w;}
@@ -1873,6 +1875,7 @@ function finish(T,renderer,light=false) {
       if (view) {
         for (const m of [occlude,smoothen]) m.uniforms.unproject.value.copy(view.projectionMatrixInverse);
         occlude.uniforms.project.value.copy(view.projectionMatrix);
+        occlude.uniforms.coarse.value=matchMedia('(pointer:coarse)').matches ? 1/(65535*view.near) : 0;
         draw(occlude,hollow[0]);
         smoothen.uniforms.shut.value=hollow[0].texture;
         draw(smoothen,hollow[1]);
