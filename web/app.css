@@ -130,7 +130,7 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 /* Seven days, seven equal columns. A phone shows the whole week without scrolling. */
 #days ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 #days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px 0;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
-#days .long{display:none}@media(min-width:768px){#days .long{display:inline}#days .short{display:none}}
+#days .long{display:none}@media(min-width:768px){#days .long{display:inline}#days .short{display:none}}#days small{display:none}      /* the best beach of each day: a computer has room for it (app.css, one column) */
 #days button:not([aria-current]):hover{background:var(--pick)}
 /* Finished days, to compare: plain numbers without a box, a quiet name. Filled is a day to surf, an outline is unsure. */
 #days .gone .score{background:none;box-shadow:none;color:inherit}#days .gone button:not([aria-current]) :is(.long,.short,.score){color:var(--soft)}.score.big.done{background:var(--low);color:var(--ink)}
@@ -592,11 +592,12 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .btn{padding-inline:12px}
 }
 @media(min-width:1024px){:root{--gut:32px;--gap:24px}}
-@media(min-width:1400px){
+/* A computer: the facts of a beach in two wide columns, as before the board beside the picture. */
+@media(min-width:1024px){
  .lower{--in:24px;--cg:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .lower>*{grid-column:1/-1}.lower>:is(#hoursPanel,#camPanel){grid-column:auto}.nocam>#hoursPanel{grid-column:1/-1}
  .panel{padding-block:var(--s4) var(--s5)}.panel>h2{font-size:var(--h);line-height:32px}
- #hourbar{padding-top:var(--s4)}#hourbar+.panel{padding-top:var(--s4)}#hourbar h2{font-size:var(--h);line-height:32px}
+ #hourbar::after{display:none}#hourbar{position:static;padding-top:var(--s4)}#hourbar+.panel{padding-top:var(--s4)}#hourbar h2{font-size:var(--h);line-height:32px}
  .checks,.guide,.kv{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4) var(--cg)}
  .lead dt{line-height:24px}.lead .v{height:48px;margin-top:var(--s2);line-height:48px}.lead .v .u{font-size:var(--m)}.rail{margin:var(--s3) 0 12px}.lead .say{font-size:var(--m);line-height:24px}
  .columns{--row:40px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(var(--r),auto);gap:var(--row) var(--cg)}.half{grid-area:auto/span 2;grid-row:span var(--r);grid-template-columns:subgrid;grid-template-rows:subgrid}.half+.half{border:0;padding:0}.fact dd:not(.hint){margin-top:var(--s1)}
@@ -628,27 +629,11 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  .brand{font-size:0!important;gap:0!important}
  .stats>div+div{padding-left:var(--s2)}
 }
-/* A computer: the board stands on the left, always there, the picture runs behind it from edge to edge, the beach lies to its right. */
-@media(min-width:1024px){
- :root{--board:352px;--edge:max(var(--gut),(100vw - var(--max))/2 + var(--gut))}
- :is([data-view=home],[data-view=beach]) #main{display:grid;grid-template-columns:var(--edge) var(--board) 40px minmax(0,1fr) var(--edge);align-items:start}
- #hero{grid-area:1/1/2/-1;--lap:40px;min-height:calc(clamp(480px,74svh,860px) + var(--lap))}
- .over{max-width:none;padding:88px var(--edge) calc(var(--s3) + var(--lap)) calc(var(--edge) + var(--board) + 40px)}
- .when{font-size:var(--h)}.lede{font-size:var(--l);line-height:28px}#answer .line{font-size:var(--m);line-height:24px}#tools{margin:0}
- [data-view=home] #main:has(#beach[hidden]) #hero{min-height:100dvh;--lap:0px}      /* no beach to show in full: the picture has the whole window */
- #side{grid-area:1/2/3/3;position:sticky;top:var(--s4);z-index:2;margin:80px 0 var(--s4);max-height:calc(100dvh - 104px);overflow:hidden auto;scrollbar-width:none;border-radius:24px;background:var(--sheet);box-shadow:var(--rim)}
- #side .more{position:sticky;z-index:2;bottom:0;background:var(--sheet);box-shadow:0 -16px 16px -4px var(--sheet)}#side:has(.more)::after{display:none}#side::after{content:"";position:sticky;z-index:1;bottom:0;display:block;height:var(--s3);margin-top:calc(-1*var(--s3));background:linear-gradient(transparent,var(--sheet));pointer-events:none}      /* rows go on below the edge */
- #side #card{position:sticky;z-index:2;top:0;margin:0;padding:var(--s2) var(--s3);border-radius:0;background:var(--sheet);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}#side #home{padding:0 var(--s3) var(--s2);background:none}
- #main #beach{grid-area:2/4;margin:-40px 0 0;padding:0;--gut:0px;max-width:none;z-index:1}
- #foot{max-width:none;margin:0 var(--edge) 0 calc(var(--edge) + var(--board) + 40px);padding-inline:var(--s4)}
-}
-@media(min-width:1400px){:root{--board:408px}}
 /* The bar over the 3D view in full screen on seven columns: the days, under them the facts and the hours. On the map "All day" stands under the first day, the hours under the others. */
 @media(min-width:1024px){
  :root{--dg:16px;--gi:16px}
  #board #days ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 var(--dg);padding:4px 0}
  #board #days button{grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:0 var(--s2);width:auto;max-width:calc(100% + 24px);margin-inline:-12px;padding:8px 12px;min-height:48px;line-height:20px}
- #days .long{display:none}#days .short{display:inline}#board #days .long{display:inline}#board #days .short{display:none}
  #readout #board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 var(--dg);align-items:start;padding-inline:calc(var(--s2) + var(--gi))}
  #board #days{grid-column:1/-1}#board .stats{grid-area:2/1/auto/4;display:grid;grid-template-columns:subgrid;padding:12px 0 var(--s2)}#board .stats>div{padding:0;border:0}
  #board #line{grid-area:2/4/auto/-1;padding-top:12px}#board .slide{height:44px;margin:0 -8px}#board .strip{inset:6px 8px auto}#board .slide .hrs{inset:20px 8px auto;line-height:24px}#board .slide input{top:-12px}
@@ -661,7 +646,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
 @media(min-width:2200px){
  :root{--max:1920px}
 }
-@media(min-width:600px){.lower,#notes{--in:24px}}@media(min-width:1700px){.lower,#notes{--in:32px}.lower{--cg:80px}}
+@media(min-width:600px){.lower,#notes{--in:24px}}@media(min-width:1280px){.lower,#notes{--in:32px}.lower{--cg:80px}}
 body,#card,#side,#home,.panel,.glass{transition:background-color .3s,color .3s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}#ocean{transition:opacity .25s!important}}
 
@@ -726,3 +711,50 @@ html:has(#who:not([hidden])){scroll-padding-bottom:88px}
 .mates.by :is(a,p){grid-template:"tile beach time go" 24px "tile name name go" 24px "line line line line" auto/auto minmax(0,1fr) auto auto}
 .mates.by .track{margin-top:var(--s2)}
 .faces{isolation:isolate}[data-light=dusk] #eyes [aria-pressed=true]{--low:#d5e0e3;--low-ink:#304a55;--ink:#07222c;--soft:#3a545f}
+
+/* A computer: one column, as before the board beside the picture (Florian, 30 Dec 2026). The name on the sky, the card of days and hours on the foot of the picture, under it one sheet: the board, or the beach.
+   Seven columns run through card and board: the days; under the first three the facts of the hour, and in every row name, crowd, wind and size; under the other four the hours, in the card and in every row.
+   Card and sheet share their edges (those of the name) and their inside (--in). */
+@media(min-width:1024px){
+ :root{--in:24px;--lap:40px}
+ #hero{--lap:40px;min-height:calc(clamp(560px,76svh,880px) + var(--lap))}
+ .over{padding-top:80px;padding-bottom:calc(var(--gap) + var(--lap))}
+ .when{font-size:var(--h)}.lede{font-size:var(--l);line-height:28px}#answer .line{font-size:var(--m);line-height:24px}
+ #hero #card{margin:0;padding:var(--s2);border-radius:24px}
+ #days ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 var(--dg);padding:4px calc(var(--in) - var(--s2))}
+ #days button{grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:0 var(--s2);width:auto;max-width:calc(100% + 24px);margin-inline:-12px;padding:8px 12px;min-height:48px;line-height:20px}
+ #days:has(small) button{align-content:start;min-height:60px}
+ #days small{display:block;grid-column:1/-1;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:var(--xs);font-weight:400;line-height:20px;color:var(--soft)}#days [aria-current] small{color:#48616b}
+ #days .long{display:inline}#days .short{display:none}
+ #hour{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 var(--dg);align-items:start;margin:var(--s2) calc(var(--in) - var(--s2)) 0;padding-bottom:var(--s2)}
+ #hour>*{grid-row:1;grid-column:4/-1;min-width:0}
+ #hour>.stats{grid-column:1/4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--dg);margin:0;padding:0}#hour .stats>div{padding:0;border:0}
+ #hour .slide.axis{height:48px}#hour .axis .hrs{line-height:24px}
+ [data-view=beach] #hour .slide{height:44px;margin:0 -8px}[data-view=beach] #hour .strip{inset:6px 8px auto}[data-view=beach] #hour .slide .hrs{inset:20px 8px auto;line-height:24px}[data-view=beach] #hour .slide input{top:-12px}
+ main>#home{max-width:none;margin:calc(-1*var(--lap)) max(var(--gut),(100% - var(--max))/2 + var(--gut)) 0;padding:var(--s2) var(--in) var(--s3);border-radius:24px;position:relative;z-index:1;box-shadow:0 8px 28px light-dark(#06303c1f,#0000)}
+ main>#beach{margin-top:calc(-1*var(--lap));position:relative;z-index:1}
+ #home:has(#plan:empty):has(#daynote:empty) #ranking{padding-top:var(--s2)}
+ #plan:not(:empty),#daynote:not(:empty){padding-block:var(--s2)}
+ #foot{padding-inline:calc(var(--gut) + var(--in))}
+ /* The board as one table: every column as wide as its longest word, the hours over the line of the card. */
+ #home{--when:calc((100% + var(--dg))*4/7 - var(--dg))}
+ .rows{display:grid;grid-template-columns:max-content minmax(0,2fr) repeat(2,minmax(max-content,1fr)) max-content var(--when);column-gap:var(--s3)}      /* the hours keep their width, the room left goes between the words */
+ .rows>*{grid-column:1/-1}
+ .rows>ul,.rows>ul>li{display:grid;grid-column:1/-1;grid-template-columns:subgrid}
+ /* Not worth the way: the reasons side by side, four to a line. */
+ #home .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:var(--s4) var(--s5);padding-block:var(--s2) var(--s4)}
+ .rows .row{grid-column:1/-1;grid-template-columns:subgrid;grid-template-rows:none;align-items:center;gap:0 var(--s3);min-height:56px;padding:var(--s1) 0}
+ .row>*{grid-row:1}.row>.track{grid-column:-2;height:12px}.row>.size{grid-column:-3}
+ .row .score{width:44px;height:32px;font-size:var(--m)}.row .nm{font-size:var(--l);line-height:28px}
+ .row :is(.crowd,.wind,.no){font-size:var(--m)}.row .no{grid-column:3/-2}.row>.size{padding-right:var(--s3)}
+ .tiles .row .nm{margin-left:0}.tiles .row .size{margin-left:0}
+ .rows.tiles{grid-template-columns:repeat(var(--p),max-content) minmax(0,2fr) minmax(max-content,1fr) max-content var(--when)}.tiles .row .no{grid-column:auto/-2}      /* with friends no crowd column: their circles stand there */.tiles .row{column-gap:var(--s3)}
+ .rows .own{padding-bottom:var(--s1)}
+ /* Who goes where: one line each, their hours over the same four columns. */
+ #home .mates :is(a,p){display:flex;flex-wrap:nowrap;align-items:center;column-gap:12px;min-height:48px;padding-block:var(--s1)}#home .mates :is(a,p)>*{grid-area:auto}
+ #home .mates .nm{flex:1 1 0}#home .mates .track{order:9;flex:0 0 var(--when);margin:0 0 0 var(--s3)}
+}
+@media(min-width:1280px){:root{--in:32px}}
+/* Less room: what the table of 29 Dec dropped first goes first, never the name. */
+@media(min-width:1024px) and (max-width:1399px){.row .unit{display:none}.tiles .row .wind{display:none}.rows.tiles{grid-template-columns:repeat(var(--p),max-content) minmax(0,1fr) max-content var(--when)}}
+@media(min-width:1024px) and (max-width:1279px){.rows:not(.tiles){grid-template-columns:max-content minmax(0,1fr) repeat(3,max-content) var(--when)}.row .nm{font-size:var(--m);line-height:24px}.rows,.rows .row{column-gap:12px}.row .crowd:not(:has(.seen)){display:none}.row:has(.seen) .wind{display:none}}
