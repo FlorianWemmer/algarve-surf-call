@@ -55,6 +55,8 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | 29 Dec, 16:45 | Amado (blind) | 2.4 m, rising | 1.7 | 13 | 0 | 8 | 5 | 37% |
 | 29 Dec, 16:42 | Meia Praia (blind) | 2.4 m, rising | 0.9 | 11 | 1 | 4 | 6 | 9% |
 | 29 Dec, 16:40 | Mareta (blind), breaks close to the sand | 2.4 m, rising | 1.0 | 5 | 3 | 1 | 1 | 2% |
+| 30 Dec, 12:53 | Arrifana (blind), all three closed ones were main sets, none on the sand | 0.3 m, low | 1.5 | 7 | 3 | 1 | 3 | 20% |
+| 30 Dec, 12:58 | Amado (blind), camera pans, so many unclear | 0.3 m, low | 2.0 | 9 | 0 | 3 | 6 | 23% |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
 
