@@ -228,7 +228,7 @@ survey.access={test:{own:8}};
 survey.lineups={...survey.lineups,test:{home:0,max:[1.1,1.3,2.5,3],enter:70,leave:-70,peaks:[
   {x:0,dir:'LR',lv:1,share:.6,spread:20},{x:170,dir:'L',lv:1,share:.3,spread:14},{x:-200,dir:'R',lv:1,share:.1,spread:14}]}};
 const busy=()=>placeLineup(spot,10,0,[],0,face,10,full,.2,1);
-const day=busy(), crew=day.bases.filter(b=>b.visitor), wanted=Math.round(24*1.2)-1;
+const day=busy(), crew=day.bases.filter(b=>b.visitor), wanted=24-1;
 assert.deepEqual([...day.others.map(p=>p.centre)],[170,-200]);
 assert.deepEqual([...day.others].map(p=>({...p.way})),[{plus:true,minus:false},{plus:false,minus:true}]);
 const regular=p=>p.bases.filter(b=>!b.extra).length;
@@ -244,6 +244,10 @@ assert.equal(crew.length,16);
 assert.equal(day.bases.length,wanted+crew.length/2);
 assert.ok(crew.every(b=>!b.attempt && !b.follow));
 assert.ok(day.bases.every((b,i)=>day.bases.every((o,j)=>i===j || Math.hypot(b.x-o.x,b.z-o.z)>=5)));
+// As many as estimated, whoever rides included, and always one for scale: alone on a wave, or waiting where nobody can ride.
+const inWater=(crowd,dark)=>{ const l=placeLineup(spot,2,0,[],0,face,10,crowd,.2,1,dark); return l.bases.filter(b=>!b.extra).length+Number(l.limit>=1.7 && !dark); };
+for (const n of [1,2,3,8,20]) assert.equal(inWater([n,0,40]),n);
+for (const none of [null,[0,0,0]]) { assert.equal(inWater(none),1); assert.equal(inWater(none,true),1); }
 // Without an estimate there is one figure for scale, and nobody drives to the beach.
 assert.equal(lineup(2).bases.some(b=>b.follow || b.visitor),false);
 assert.equal(lineup(2).lanes.length,0);

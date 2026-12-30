@@ -4573,10 +4573,11 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   }));
 }
 
-const maxWaiting=40, maxCrew=16, maxPeaks=5, maxPeople=maxWaiting+maxCrew;
+const maxWaiting=48, maxCrew=16, maxPeaks=5, maxPeople=maxWaiting+maxCrew;
 // The estimate covers the whole beach. Everybody waits at one of its peaks,
 // most of them where most people surf.
-function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion) {
+// `dark`: nobody rides.
+function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,dark=false) {
   const bases=[], lanes=[];
   // Reserve the initial lead and the return dive behind each contender.
   // A sculling neighbour needs less room than a surfer paddling back out.
@@ -4622,13 +4623,13 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion) {
     return (room-4.5-excursion)*k*period/(2*Math.PI);
   }
   const limit=runs([-12,-6,0]);
-  const riding=face>=.45 && period>=4 && limit>=1.7;
-  // A slightly busier scene within the forecast range. Never change the
-  // actual estimate, which covers the whole beach rather than this peak.
-  const visible=crowd ? Math.min(crowd[2],Math.round(crowd[0]*1.2)) : 0;
-  const everyone=Math.max(1,Math.min(maxWaiting,visible-Number(riding)));
-  const peaks=peaksOf(spot,face,everyone), home=peaks[0], count=Math.max(1,home.count);
-  if (visible) lanes.push(...shoreLanes());
+  const riding=!dark && face>=.45 && period>=4 && limit>=1.7;
+  // As many in the water as estimated for the whole beach, whoever rides included. Where nobody is
+  // expected, or nobody knows, one surfer stays for scale.
+  const visible=crowd ? Math.max(1,crowd[0]) : 1;
+  const everyone=Math.min(maxWaiting,visible-Number(riding));
+  const peaks=peaksOf(spot,face,everyone), home=peaks[0], count=everyone ? Math.max(1,home.count) : 0;
+  if (!dark && crowd?.[0]) lanes.push(...shoreLanes());
   // Reserve places from this same pool for surfers contesting a crest.
   // Both shoulders need room to run before a split ride is possible.
   if (riding && count>=2 && [-15,-9,-3,3,9,15].every(x=>{
@@ -4695,7 +4696,7 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion) {
   }
   if (bases.length) gather(home,count-bases.length,bases.length);
   // Very flat profiles can leave the entire near group on a shallow bank.
-  for (let d=36;!bases.length && d<=150;d+=6) add(4,d+rim(4));
+  for (let d=36;count && !bases.length && d<=150;d+=6) add(4,d+rim(4));
   const others=peaks.slice(1).map(peak=>({...peak,seats:gather(peak,peak.count),limit:runs([peak.x-6,peak.x,peak.x+6])})).filter(p=>p.seats.length);
   for (const {seats} of others) for (const seat of seats) seat.away=true;
   // Some of them come and go. Who is on the sand or at the car is not part of the estimate, which counts
@@ -4711,6 +4712,8 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion) {
       return Math.abs(l.x-b.x)<260;
     });
     const regular=bases.filter(open);
+    // Somebody is always out there: whoever rides, or else one who does not come and go.
+    if (!riding && regular.length===bases.length) regular.shift();
     for (let n=0;n<Math.min(pairs,regular.length);n++) {
       const seat=regular[Math.floor((n+.5)*regular.length/Math.min(pairs,regular.length))], peak=others.find(p=>p.seats.includes(seat));
       const [extra]=gather(peak ?? home,1,bases.length,open);
@@ -9163,7 +9166,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
     if ((S.mode==='still' || !open) && (fresh || changed) && !flying && !manual) { rest(homePose()); handover=1; overview.detail.value=1; }
     const k=uniforms.k.value, kh=k*Math.max(.2,h[0]/.78);
     uniforms.excursion.value = .5*h[0]/Math.tanh(kh);
-    lineup=placeLineup(section,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value);
+    lineup=placeLineup(section,offset,width,arc,uniforms.tide.value,h[0],period,crowd,k,uniforms.excursion.value,altitude<-.83);
     // The feet and the wheels stand on the drawn ground, above roofs or below them.
     const {ground}=coast.geometry.userData, water=uniforms.tide.value;
     lineup.level=(x,z)=>ground(x+lateral,z-offset)-water;
