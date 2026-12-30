@@ -6012,7 +6012,11 @@ function makeRider(T,scene,sea,camera,volume) {
                        .06+.31*prone+.09*press+sit*(lean-.16));
     // Lower body and board together. On flat water the 35 L hull
     // displaces ~31 L prone and ~34 L seated, up from ~2 L unloaded.
-    anchor.y=-(.05+.012*sit)*(1-duck);
+    // Seated, the hull alone can not carry a 75 kg surfer: hips and legs
+    // take the rest, and photos of the line-up show the water at the waist.
+    // The weight on the tail lifts the nose out of the water.
+    const perch=sit*(1-grip)*(1-rise);
+    anchor.y=-(.05+.012*sit+.15*perch)*(1-duck);
     const swing=stride*Math.sin(2*Math.PI*step);
     if(stand){
       anchor.y=lerp(anchor.y,floor,stand);
@@ -6030,6 +6034,13 @@ function makeRider(T,scene,sea,camera,volume) {
       held.lerp(up,1-carry);
       held.y+=.55*Math.sin(Math.PI*carry);
       bone.quaternion.copy(rack).slerp(carried,smooth(carry,.35,1));
+    }
+    // Nose up about 17 degrees, turned about the seat 20 cm behind the middle.
+    const nose=.30*perch*(1-stand);
+    if (nose>0) {
+      bone.rotation.x-=nose;
+      held.y+=.2*Math.sin(nose);
+      held.z-=.2*(1-Math.cos(nose));
     }
     part(held,1+.05*build,1,boardLength,boards[i%boards.length],board);
     const strokePhase=clock*(4.3+.21*Math.sin(seed))+seed-Math.PI/2;
@@ -6384,7 +6395,8 @@ function makeRider(T,scene,sea,camera,volume) {
     // by two complete stroke cycles. Seeking cannot reset an arm mid-pull.
     const commit=caught ? 2*smooth(t,-2-Math.max(early,1.8),-.2) : 0;
     const checkWave=early ? smooth(t,-2-early,-1.5-early)*(1-smooth(t,-1.5-early,-1.2)) : 0;
-    const stroke = tau*commit+(visitor ? 2.4*visitor.i : lane===9 ? 5.1 : lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.69*sea.clock.value+.17*Math.sin(omega*t));
+    // About 60 strokes a minute on the way back, some 130 in the sprint for the wave.
+    const stroke = tau*commit+(visitor ? 2.4*visitor.i : lane===9 ? 5.1 : lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.52*sea.clock.value+.17*Math.sin(omega*t));
     const carve = visitor && t<-2 ? visitor.yaw*(1-smooth(t,-4,-2)) : lineYaw(t);
     const aim=early && t<0 ? Math.atan2(-acrossRun,Math.max(1,-approach))*smooth(t,-2-early,-1.2-early)*(1-smooth(t,-.8,0)) : 0;
     // Who can, points the board down the line before the wave stands up.
@@ -6401,8 +6413,10 @@ function makeRider(T,scene,sea,camera,volume) {
     const rate=turning*(lineYaw(t+.12)-lineYaw(t-.12))/.24;
     const foresee=turning*clamp(lineYaw(t+.3)-lineYaw(t),-.6,.6);
     const noise=(a,b)=>.6*Math.sin(a*t+seed)+.4*Math.sin(b*t+2.1*seed);
+    // A turn at speed v and yaw rate w banks the board by atan(v w/g), most of it on the rail.
+    const bank=Math.atan(.8*Math.hypot(speed,pace)*rate/9.81);
     angles.set(heading+.045*paddleSwing,
-               .075*paddleSwing+.13*edge-.38*Math.tanh(.7*rate)+turning*.022*noise(2.3,4.1)
+               .075*paddleSwing+.13*edge-clamp(bank,-.9,.9)+turning*.022*noise(2.3,4.1)
                -(caught && !wipe ? .75*wall*turn*(1-turn) : 0));
     // Relative speed matters as the board paddles into an approaching crest.
     const phase = boardPhase(anchor.x,anchor.z)-slot.start*tau;
