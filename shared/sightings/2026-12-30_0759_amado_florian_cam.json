@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-30",
+ "from": "07:59",
+ "to": "08:02",
+ "spot": "amado",
+ "face_m": 2.2,
+ "approx": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "shape": "mixed",
+ "lip": "throwing",
+ "small_m": 1.4,
+ "crowd": 0,
+ "waves_seen": 7,
+ "waves_closed": 2,
+ "waves_open": 1,
+ "short": "seen live 08:00: sets about 2.2 m, closing sections, nobody in.",
+ "notes": "Blind reader, live video, 13 looks, camera turning. 1.8 to 2.8 m by camera height only, nobody for scale. Closed: one main set across the whole view and one inside wave; open: one left shoulder for about 5 s, borderline; 4 unclear. 10-15 s between waves. Lip throws on the closing sections. Nobody in the water or on the sand.",
+ "by": "Florian",
+ "predicted_m": 2.16,
+ "model_m": 2.04
+}
