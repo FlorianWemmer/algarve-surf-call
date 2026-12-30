@@ -6013,10 +6013,11 @@ function makeRider(T,scene,sea,camera,volume) {
     // Lower body and board together. On flat water the 35 L hull
     // displaces ~31 L prone and ~34 L seated, up from ~2 L unloaded.
     // Seated, the hull alone can not carry a 75 kg surfer: hips and legs
-    // take the rest, and photos of the line-up show the water at the waist.
+    // take the rest. In photos of the line-up the water is at the belly and
+    // the top of the head 0.45 to 0.6 m above it (0.87 m here before, 0.67 now).
     // The weight on the tail lifts the nose out of the water.
     const perch=sit*(1-grip)*(1-rise);
-    anchor.y=-(.05+.012*sit+.15*perch)*(1-duck);
+    anchor.y=-(.05+.012*sit+.20*perch)*(1-duck);
     const swing=stride*Math.sin(2*Math.PI*step);
     if(stand){
       anchor.y=lerp(anchor.y,floor,stand);
@@ -6395,7 +6396,7 @@ function makeRider(T,scene,sea,camera,volume) {
     // by two complete stroke cycles. Seeking cannot reset an arm mid-pull.
     const commit=caught ? 2*smooth(t,-2-Math.max(early,1.8),-.2) : 0;
     const checkWave=early ? smooth(t,-2-early,-1.5-early)*(1-smooth(t,-1.5-early,-1.2)) : 0;
-    // About 60 strokes a minute on the way back, some 130 in the sprint for the wave.
+    // About 60 strokes a minute on the way back, faster in the sprint for the wave.
     const stroke = tau*commit+(visitor ? 2.4*visitor.i : lane===9 ? 5.1 : lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.52*sea.clock.value+.17*Math.sin(omega*t));
     const carve = visitor && t<-2 ? visitor.yaw*(1-smooth(t,-4,-2)) : lineYaw(t);
     const aim=early && t<0 ? Math.atan2(-acrossRun,Math.max(1,-approach))*smooth(t,-2-early,-1.2-early)*(1-smooth(t,-.8,0)) : 0;
