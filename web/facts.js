@@ -154,7 +154,9 @@ function surfFacts(D) {
 
   // ---------- current ----------
   const OUT = {"left end": "at the left end", "right end": "at the right end", "both ends": "at both ends", "middle channels": "through gaps in the middle"};
-  const FORCE = ["weak", "medium", "strong", "dangerous"];
+  const FORCE = ["weak", "medium", "strong", "dangerous"];      // for somebody on a board: under .5, .5 to .9, .9 to 1.3, from 1.3 m/s (currents.HOLD, 30 Dec 2026)
+  const LEARNER = 1;                                            // from here too strong for somebody learning (currents.LEARN): they read it one word louder
+  const felt = (q, force) => q.level === "beginner" && force >= LEARNER ? Math.min(3, force + 1) : force;
   function flow(day, id, n) {                                   // {force 0-3, side: left / right / null, out: where it leaves the beach or null}
     const c = day.current && day.current[id][n];
     return c ? {force: c[2], side: Math.abs(c[0]) < .2 ? null : c[0] > 0 ? "right" : "left", out: c[1] < .1 ? null : OUT[c[3]] || null, along: Math.abs(c[0])} : null;
@@ -282,10 +284,10 @@ function surfFacts(D) {
     current(q, day, id, n) {
       const c = flow(day, id, n), beginner = q.level === "beginner", out = stop(q, day, id, n);
       if (!c) return null;
-      const value = cap(FORCE[c.force]) + (c.side && c.force && c.force < 3 ? `, to the ${c.side}` : ""), end = /(left|right) end/.test(c.out);
-      const tone = beginner ? ["ok", "ok", "danger", "danger"][c.force] : ["good", "ok", arms(q) ? "ok" : "care", "danger"][c.force];
+      const value = cap(FORCE[felt(q, c.force)]) + (c.side && c.force && felt(q, c.force) < 3 ? `, to the ${c.side}` : ""), end = /(left|right) end/.test(c.out);
+      const tone = beginner ? ["ok", "danger", "danger", "danger"][c.force] : ["good", "ok", arms(q) ? "ok" : "care", "danger"][c.force];
       const note = !c.force ? "Not much now, but every beach can have a current out to sea" : beginner ? `${c.out ? `Runs out to sea ${c.out}` : "It can pull you out to sea"}: stay ${out && out.tone === "danger" ? "on the sand" : "where you can stand"}`
-        : c.force === 3 ? `Faster than most can paddle. ${c.out ? `Runs out ${c.out}` : "It can pull you out to sea"}` : c.force === 2 && onRocks(id, day.current[id][n][0]) ? `Towards the rocks${c.out ? `, and out to sea ${c.out}` : ". It can also pull you out to sea"}` : c.out ? `Out to sea ${c.out}${c.side || end ? ", as seen from the sand" : ""}` : c.side ? `${cap(c.side)} as seen from the sand. It can also pull you out to sea`
+        : c.force === 3 ? `Faster than anybody can paddle. ${c.out ? `Runs out ${c.out}` : "It can pull you out to sea"}` : c.force === 2 && onRocks(id, day.current[id][n][0]) ? `Towards the rocks${c.out ? `, and out to sea ${c.out}` : ". It can also pull you out to sea"}` : c.out ? `Out to sea ${c.out}${c.side || end ? ", as seen from the sand" : ""}` : c.side ? `${cap(c.side)} as seen from the sand. It can also pull you out to sea`
         : "It can pull you out to sea, in no fixed place";
       return fact("current", "current", "Current", value, note, tone);
     },
@@ -302,8 +304,8 @@ function surfFacts(D) {
     paddle(q, day, id, n) {
       const r = day.h[id][n], x = day.session && day.session[id][n], f = flow(day, id, n), out = stop(q, day, id, n);
       if (q.level === "beginner") return out && out.tone === "danger" ? fact("paddle", "paddle", "Where to stand", "On the sand", "Not a beach or an hour for beginners", "danger")
-        : r[0] < .25 ? null : fact("paddle", "paddle", "Where to stand", "Waist deep at most", "Ride the white water, the foam of a broken wave, to the beach", f && f.force >= 2 ? "care" : "ok");
-      if (f && f.force < 3 && f.force >= 1 && !x && day.session && spots[id].levels.includes(q.level) && !(out && out.tone === "danger")) return fact("paddle", "paddle", "Paddling out", "Not known", "We don’t know the way out here. Ask somebody who surfs here", null);
+        : r[0] < .25 ? null : fact("paddle", "paddle", "Where to stand", "Waist deep at most", "Ride the white water, the foam of a broken wave, to the beach", f && f.force >= LEARNER ? "care" : "ok");
+      if (f && f.force === 1 && !x && day.session && spots[id].levels.includes(q.level) && !(out && out.tone === "danger")) return fact("paddle", "paddle", "Paddling out", "Not known", "We don’t know the way out here. Ask somebody who surfs here", null);
       if (!x || !f || main === "beginner" || !spots[id].levels.includes(q.level)) return null;
       // Effort as in session.effort(): the way out plus holding your place against the current, at this person's speed (paddle fitness: our judgement)
       const speed = SPEED[q.level] * P.paddle[q.paddle].skill / P.paddle[P.levels[q.level].paddle].skill, k = SPEED[main] / speed, t = x[1] * k, dives = Math.round(x[2] * k), hold = f.along / speed;
@@ -351,7 +353,7 @@ function surfFacts(D) {
     },
     current(q, day, id, n) {
       const c = flow(day, id, n);
-      return {value: cap(FORCE[c.force]), sub: !c.force ? "Not much now" : c.out ? `Out to sea ${c.out}` : q.level === "beginner" && c.force === 1 ? "Stay where you can stand" : c.side ? `To the ${c.side}` : "Can pull you out to sea", at: [.1, .37, .63, .9][c.force], good: [0, arms(q) ? .75 : .5]};
+      return {value: cap(FORCE[felt(q, c.force)]), sub: !c.force ? "Not much now" : c.out ? `Out to sea ${c.out}` : q.level === "beginner" ? "Stay where you can stand" : c.side ? `To the ${c.side}` : "Can pull you out to sea", at: [.1, .37, .63, .9][felt(q, c.force)], good: [0, q.level === "beginner" ? .25 : arms(q) ? .75 : .5]};
     },
     paddle: q => q.level === "beginner" ? {value: "Waist deep", sub: "Ride the white water in", at: null, good: null} : null,
   };
@@ -436,14 +438,14 @@ function surfFacts(D) {
       const side = !fits ? s.side : face < fits[0] ? "small" : face > fits[1] ? "big" : "right", off = side === s.side && !/fine/.test(s.text) ? side : "right";      // never "too small" with a size that is good elsewhere
       const arms = armsFor(q, spot, face, period), bad = drags(q, day, spot, n);      // the tide changes: alone it is no reason for a whole day
       const why = no ? `${no.title}. ${no.text}`
-        : face < .25 ? "Flat: nothing to ride." : off === "small" ? `${cap(s.text)}: ${waves}.` : out ? `No good hour: ${out}.` : force === 3 ? `Dangerous current${at || " at this hour"}.` : clean <= .45 ? `Too much wind: ${gusty(r) ? `gusts of ${r[2]}` : r[1]} km/h ${WIND[r[4]][2]}.`
-        : off === "big" ? `${cap(s.text)}: ${waves}.` : closing >= .6 ? "Too big for this beach: most waves break all at once." : arms < .9 && force >= 2 ? `The current is too strong for you with ${waves}.` : arms < .7 ? `Too much power for you: ${waves}.` : `No good hour: ${things(bad.filter(x => !/tide$/.test(x[2]))) || (bad.length ? "waves, wind and tide never fit together" : `other beaches are better for ${beginner ? "beginners" : "your level"}`)}.`;
+        : face < .25 ? "Flat: nothing to ride." : off === "small" ? `${cap(s.text)}: ${waves}.` : out ? `No good hour: ${out}.` : felt(q, force) === 3 ? `Dangerous current${at || " at this hour"}.` : clean <= .45 ? `Too much wind: ${gusty(r) ? `gusts of ${r[2]}` : r[1]} km/h ${WIND[r[4]][2]}.`
+        : off === "big" ? `${cap(s.text)}: ${waves}.` : closing >= .6 ? "Too big for this beach: most waves break all at once." : arms < .9 && felt(q, force) >= 2 ? `The current is too strong for you with ${waves}.` : arms < .7 ? `Too much power for you: ${waves}.` : `No good hour: ${things(bad.filter(x => !/tide$/.test(x[2]))) || (bad.length ? "waves, wind and tide never fit together" : `other beaches are better for ${beginner ? "beginners" : "your level"}`)}.`;
       return {word: "Not today", why, caution: why, limits: (!no || /^Too (big|flat)/.test(no.title)) && fits && off !== "right" ? `Good for you ${off === "small" ? `from ${m1(Math.max(fits[0], Number(m1(face)) + .1))} m` : `up to ${m1(Math.min(fits[1], Number(m1(face)) - .1))} m`}.` : null, confidence: sure};
     }
 
     const picks = day.picks[q.level], b = day.best[q.level][spot], same = b && b[0] === from && b[1] === to && Math.abs(b[2] - score) <= .6, odds = same && picks.odds && picks.odds[spot], plan = picks.plan && picks.plan[spot];
     const good = odds ? odds[0] >= .5 && odds[1] <= .2 : score >= GO;
-    const word = red || force === 3 || out || beginner && force === 2 ? "Look first" : good && !(plan && same && plan.thunder) ? "Go" : "Maybe";
+    const word = red || force === 3 || out || beginner && force >= LEARNER ? "Look first" : good && !(plan && same && plan.thunder) ? "Go" : "Maybe";
 
     // Why, as a friend would say it: the size first, then the best thing beside it, then what speaks against it
     const board = q.board !== L.board && s.side === "right" && lerp(face, curve(q, L.board)) < .8, rides = {fish: "fish", shortboard: "shortboard", hybrid: "hybrid", longboard: "longboard", foam: "foam board"}[q.board];
@@ -451,7 +453,7 @@ function surfFacts(D) {
     const way = F.direction && sides(day, q, spot), heavy = beginner && L.learn && L.learn[q.board] < .9 ? ` A foam board is easier than a ${rides}.` : "";
     const plus = [way && way.front && "you ride facing them", F.wind.note.includes("sheltered") && clean > .85 && "the beach is sheltered from the wind"].filter(Boolean);
     // [as a sentence, as a thing, does it belong on top of the page? The rest stands beside it as a fact]. Danger first
-    const danger = [red && ["there is an official warning for waves", "an official warning for waves", 1], out && [`there is ${out}`, out, 1], !out && beginner && N.some(k => tugs(day.h[spot][k])) && ["strong gusts blow out to sea", "strong gusts out to sea", 1], force === 3 && [`the current is dangerous${at}`, `a dangerous current${at}`, 1], force === 2 && [`the current is strong${at}`, `a strong current${at}`, beginner]].filter(Boolean);
+    const danger = [red && ["there is an official warning for waves", "an official warning for waves", 1], out && [`there is ${out}`, out, 1], !out && beginner && N.some(k => tugs(day.h[spot][k])) && ["strong gusts blow out to sea", "strong gusts out to sea", 1], force === 3 && [`the current is dangerous${at}`, `a dangerous current${at}`, 1], force < 3 && felt(q, force) >= 2 && [`the current is strong${at}`, `a strong current${at}`, beginner]].filter(Boolean);
     const poor = score < 5.5, top = poor ? drags(q, day, spot, n).filter(x => !(out && /gusts|the wind/.test(x[1]))).slice(0, 2).map(x => [x[1], x[2], 1]) : [];
     const minus = poor ? [...danger.filter(x => x[2]), ...top, ...danger.filter(x => !x[2]).map(x => [x[0], x[1], top.length < 2])]
       : [...danger, armsFor(q, spot, face, period) < .7 && ["it is hard work for your arms", "hard work for your arms", 1], closing >= .35 && ["some waves break all at once", "some waves that break all at once", 1], !beginner && way && way.front === false && ["you ride with your back to the wave"],
@@ -571,7 +573,7 @@ function surfFacts(D) {
 
   function danger(day, h, spot, who) {
     const beginner = person(who).level === "beginner";
-    return strength(day, spot, h) >= (beginner ? 2 : 3) || beginner && carries(day.h[spot][h]);
+    return strength(day, spot, h) >= (beginner ? LEARNER : 3) || beginner && carries(day.h[spot][h]);
   }
 
   // kJ of one wave per metre of crest, two digits: the same sum as build.incoming_energy, for one swell.

@@ -140,8 +140,8 @@ def rules(D):
               for p, x in zip(g, t["people"]) if p["level"] == "beginner" and x["spot"] and any(strong(day, x["spot"], h) for h in range(t["from"], t["to"]))]
     swept += [(day["d"], s, w) for day in D["days"] for s, w in day["best"]["beginner"].items() if any(strong(day, s, h) for h in range(w[0], w[1]))]
     check("no window for a beginner, alone or together, contains a strong current", marked and not swept, (len(marked), swept[:2]))
-    told = [(day["d"], s, n) for day in D["days"] for s, flow in (day["current"] or {}).items() for n, c in enumerate(flow) if c and (c[2] >= 2 and day["h"][s][n][6] > 0) != ((day["d"], s, n) in {(a["d"], b, c_) for a, b, c_ in marked})]
-    check("and exactly the hours the page calls strong or dangerous are marked", not told, told[:3])
+    told = [(day["d"], s, n) for day in D["days"] for s, flow in (day["current"] or {}).items() for n, c in enumerate(flow) if c and (c[2] >= currents.LEARN and day["h"][s][n][6] > 0) != ((day["d"], s, n) in {(a["d"], b, c_) for a, b, c_ in marked})]
+    check("and exactly the hours the page calls too strong for learners are marked", not told, told[:3])
     check("such an hour keeps its score", all(R.score(who("beginner"), day, s, H[n])["score"] == day["h"][s][n][6] for day, s, n in marked if day["personal"]["closed"].get(s, "0" * 24)[n] == "0"))
     tempting = copy.deepcopy(d)
     for s in spots:                                             # perfect everywhere, also in the closed hours: an average would swallow them

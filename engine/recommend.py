@@ -73,8 +73,9 @@ def closed(r):
 
 
 def pulls(r):
-    """A current too strong for somebody who is learning: faster than tired arms. Their hours at Mareta that got four stars (27 and 28 Dec 2026) had at most a noticeable one."""
-    return (r.get("current") or {}).get("word") in ("strong", "dangerous")
+    """A current too strong for somebody who is learning: from .5 m/s, faster than tired arms, what a surfer calls noticeable. Their hours at Mareta that got four stars (27 and 28 Dec 2026) stayed under it."""
+    import currents
+    return currents.WORDS.index((r.get("current") or {}).get("word", "weak")) >= currents.LEARN
 
 
 def clean(spot, r):

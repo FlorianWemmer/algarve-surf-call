@@ -12,7 +12,12 @@
 4. **Tide:** gap rips peak around low and run 20-45% stronger on the ebb [7]. Above about 3 m, high tide helps little [5, 8].
 5. **After big sets:** headland rips swing to 2-3 times their mean for minutes [4]. We show twice.
 
-**Words** (person on a board): weak under 0.2 m/s, noticeable to 0.5, strong to 0.9, dangerous above. A gap you can leave sideways is "strong" from 0.64 and "dangerous" only with breakers over 2.5 m. Seven rested recreational surfers raced 400 m at 0.9 m/s [9]. **I found no measurement of tired surfers: 0.5 is an assumption.**
+**Words** (person on a board, since 30 Dec 2026): weak under 0.5 m/s, noticeable to 0.9, strong to 1.3, dangerous above. A gap you can leave sideways, the way surfers get out, is at most "noticeable", from 0.64. With breakers over 2.5 m never "weak", and "strong" when the outflow reaches 0.9. Seven rested recreational surfers raced 400 m at 0.9 m/s [9]; 1.3 nobody holds. **I found no measurement of tired surfers: 0.5 is an assumption.**
+
+Before 30 Dec 2026 the words were one step louder (weak under 0.2, noticeable to 0.5, strong to 0.9, dangerous above), and 64% of all daylight hours at the 26 beaches read "strong" or "dangerous". On 31 Dec to 3 Jan 10 to 17 beaches a day were red, Praia da Rocha at 0.9 m among them, while the group surfed Arrifana at 2 m all day and loved it. Florian, 30 Dec: "It's not that bad and also it's not a reason to flag everything as unsurfable." Now "dangerous" is left at Telheiro, Arrifana point and Carrapateira left on the big days, at 2 to 5 m. Nothing in m/s changed:
+- Somebody learning still stops at 0.5 m/s (now "noticeable", `currents.LEARN`), and reads it one word louder on the page.
+- The cut for intermediates is the same per m/s (`model.PULL`).
+- The 1,248 stored values did not move.
 
 `swim` is New Zealand's rip index for people without a board: 98% of 8,911 rescues came at level 2 or higher, but so did 92% of all hours [10].
 

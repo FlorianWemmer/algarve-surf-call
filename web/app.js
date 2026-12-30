@@ -1099,7 +1099,7 @@ function drawDetails() {
   drawCam(); placeScene('still'); drawHours(); drawHour(); drawMore();
 }
 // Where a beginner may stand: the same rule as the green area on the map.
-const standing = (id, h, d) => { const m = D.maps?.[id], w = d.paddle?.beginner?.[id]; return !!w?.stay && !!m?.stand && at(id, h)[0] <= m.max[0] && !F.at(d, h, id, profile).stop && d.current?.[id]?.[h]?.[2] !== 3; };
+const standing = (id, h, d) => { const m = D.maps?.[id], w = d.paddle?.beginner?.[id]; return !!w?.stay && !!m?.stand && at(id, h)[0] <= m.max[0] && !F.at(d, h, id, profile).stop && !(d.current?.[id]?.[h]?.[2] >= 2); };
 function drawHour() {
   const s = spots[S.spot], h = S.hour, d = dayAt(s.id, h), person = profile, f = F.at(d, h, s.id, person), r = beachRow(), win = r?.ok && D.hours[h] >= r.from && D.hours[h] < r.to ? r : undefined, hour = p2(D.hours[h]) + ':00';
   markHour();

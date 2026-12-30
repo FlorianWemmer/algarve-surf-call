@@ -372,8 +372,8 @@ def watch(spot, level, p, rows):
     if hazard != "dangerous":
         if level == "beginner" and spot.get("current", 1) >= 2:
             current = (current or "Current.") + " Stay where you can stand."
-        if level != "beginner" and p["paddle"]["hold"] >= .45:
-            current = (current or "Current along the beach.") + " Pick a mark on land, and get out if you can't hold it."
+        if level != "beginner" and hazard and p["paddle"]["hold"] >= .45:           # only beside a strong one: the way out names every current already (Florian, 30 Dec 2026: "not that bad")
+            current += " Pick a mark on land."
     if current:
         say.append(current)
     if level == "beginner" and max(r["wind"] for _, r in rows) >= 25 and rows[len(rows) // 2][1]["sector"] == "offshore":

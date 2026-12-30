@@ -370,13 +370,13 @@ function beachMap(host, opts) {
     if (lv === "beginner") {
       const no = t => stop("Not for beginners", t);
       if (!all && past) return {later: 1, title: "This day is over", none: ""};
-      if (now && now[2] === 3) return no("Dangerous current at this hour. Stay on the sand.");
+      if (now && now[2] >= 2) return no("Dangerous current at this hour. Stay on the sand.");      // from .9 m/s, one word louder for learners (facts.js felt)
       if (halt() && (!all || /^Wind/.test(halt().title))) return stop(halt().title, halt().text);
       if (!all) return {later: 1, title: "Too far ahead to say where to stand", none: ""};
       if (!w || !w.stay || !m.stand) return no(w && w.beginner && w.beginner.split(/(?<=\.) /).filter(t => !t.startsWith("Use ")).join(" ") || "Not at this hour. Stay on the sand.");
       return face() > m.max[0] ? no("Too big for beginners at this hour. Stay on the sand.") : {stand: 1, title: "Waist deep at most", none: m.stand[3]};
     }
-    if (now && now[2] === 3 && !past) return stop("Dangerous current", "Faster than most can paddle. No way out shown.");      // danger speaks first, also on the days that are too far off for a way out
+    if (now && now[2] === 3 && !past) return stop("Dangerous current", "Faster than anybody can paddle. No way out shown.");      // danger speaks first, also on the days that are too far off for a way out
     if (halt() && !past) return {...stop(halt().title, halt().text), calm: !/^Stay out/.test(halt().title)};
     if (!all) return {later: 1, ...open(past ? "This day is over." : "Too far ahead to say. The way out shows from three days before.")};
     if (!w) return {...stop("No surf at this hour", "No light, a storm or no forecast."), calm: 1};
@@ -504,7 +504,7 @@ function beachMap(host, opts) {
       const w = ["Weak", "Medium", "Strong", "Dangerous"][word];
       const push = Math.abs(along) < .2 ? "Little push along the beach" : `Pushes ${along > 0 ? "right" : "left"} along the beach`;
       const goes = {"left end": "goes out at the left end", "right end": "goes out at the right end", "both ends": "goes out at both ends", "middle channels": "goes out through the gaps", spread: "seeps out all along"}[where] || "";
-      list.push({key: "current", n: null, kind: "current", sign: pull, title: w + " current", text: `${push}${goes ? ", " + goes : ""}.` + (word === 3 ? " Faster than most can paddle." : word === 2 ? " Faster than tired arms." : ""), tone: word === 3 ? "warn" : null});
+      list.push({key: "current", n: null, kind: "current", sign: pull, title: w + " current", text: `${push}${goes ? ", " + goes : ""}.` + (word === 3 ? " Faster than anybody can paddle." : word === 2 ? " Go with it and paddle across." : ""), tone: word === 3 ? "warn" : null});
     }
 
     // the peaks: not for beginners, they get the place to stand
