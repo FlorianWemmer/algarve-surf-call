@@ -1,0 +1,245 @@
+{
+ "about": "Full engine inputs exactly as pulled by `surf.py update`, with their issue time. model.run(raw) on them is the call as made then. Lead of a valid day = its date minus `issued`.",
+ "runs": [
+  {
+   "issued": "2026-12-28T19:44",
+   "file": "data/runs/2026-12-28T1944.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam025",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-28T19:50",
+   "file": "data/runs/2026-12-28T1950.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam025",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-28T19:52",
+   "file": "data/runs/2026-12-28T1952.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam025",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-28T19:59",
+   "file": "data/runs/2026-12-28T1959.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-28T21:00",
+   "file": "data/runs/2026-12-28T2100.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-28T21:26",
+   "file": "data/runs/2026-12-28T2126.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-28T22:16",
+   "file": "data/runs/2026-12-28T2216.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-29T00:05",
+   "file": "data/runs/2026-12-29T0005.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-29T07:31",
+   "file": "data/runs/2026-12-29T0731.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-29T07:57",
+   "file": "data/runs/2026-12-29T0757.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-29T08:34",
+   "file": "data/runs/2026-12-29T0834.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-29T12:49",
+   "file": "data/runs/2026-12-29T1249.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-29T12:50",
+   "file": "data/runs/2026-12-29T1250.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-29T16:39",
+   "file": "data/runs/2026-12-29T1639.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  },
+  {
+   "issued": "2026-12-29T19:20",
+   "file": "data/runs/2026-12-29T1920.json.gz",
+   "clock": "Europe/Lisbon",
+   "valid": [
+    "2026-12-26",
+    "2027-01-10"
+   ],
+   "models": [
+    "ecmwf_wam",
+    "ewam",
+    "gwam",
+    "meteofrance_wave",
+    "ncep_gfswave016"
+   ]
+  }
+ ]
+}

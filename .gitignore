@@ -17,3 +17,5 @@ web/artifact.json
 .claude/settings.local.json
 # pictures and raw material that belong to others: a private repository of its own
 private/
+# engine/proof.py: forecasts per engine version, and git snapshots of main
+data/proof_cache/

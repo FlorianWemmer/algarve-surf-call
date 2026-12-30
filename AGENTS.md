@@ -78,6 +78,9 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 | `engine/check_engine.py` | about 40 self-tests in 2 seconds: run it after every change to the engine |
 | `engine/crowd.py` | surfers to expect at each beach and hour. Learns from `research/crowd_counts*.csv` and from `crowd` in the diary: `python3 engine/crowd.py fit` |
 | `engine/tune.py` | sizes and close-out limits of the beaches with a webcam, from old reports and `research/cam_archive.json` |
+| `engine/proof.py`, `research/proof.md`, `research/proof/` | **the one judge of every change to the forecast** (29 Dec 2026): every ruler (webcams, own eye, films, live video, guides, satellite foam) with its noise measured, error against the true size, fixed date splits, a log of every run. `SURF_<NAME>=1 python3 engine/proof.py --against main` compares a candidate. Learning and odds are not judged there yet |
+| `engine/page_gate.py`, `engine/page_check.js` | the gate before the page goes online: the fast self-tests, then the start page in Chrome for every level. If it fails, nothing is published and the last good page stays. `.github/workflows/page-age.yml` checks every hour that the live page is under 3 h old |
+| `research/big_search.md` | 29 Dec 2026: 18 wave effects read, 10 tested, none holds up; what leading systems do |
 | `engine/bench.py` | judges any change on old reports; keep `2025-07-01` onwards as the final test: `python3 engine/bench.py 2025-07-01` |
 | `engine/baselines.py` | is the model better than simple rules? With intervals, on reports, webcams and our own sightings. Run it with every change; webcams and own sightings count most |
 | `engine/backtest.py` | replays about 100 past days with known conditions |

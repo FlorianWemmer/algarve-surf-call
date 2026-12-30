@@ -21,7 +21,7 @@ concurrency:
 jobs:
   page:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -43,8 +43,14 @@ jobs:
           git config user.name "forecast"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 surf.py update
+      # Stops the job before publishing if anything is broken: the last good page stays online and the run says why.
+      - name: Gate, self-tests and the start page in Chrome
+        run: python3 engine/page_gate.py -j 4
+      - name: Files for the page
+        run: |
           mkdir site && cp web/index.html web/algarve.jpg web/terrain.png site/
           cp -R web/land site/
+          printf '{"published": "%s", "commit": "%s", "run": "%s"}\n' "$(date -u +%Y-%m-%dT%H:%MZ)" "$(git rev-parse --short HEAD)" "$GITHUB_RUN_ID" > site/made.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

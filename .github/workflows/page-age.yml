@@ -1,0 +1,20 @@
+# Is the live page fresh? Fails (and GitHub mails the repository's owner) when the page online is 3 hours old or more
+# during the day, when the Page workflow publishes every two hours. Run by hand: Actions > Page age > Run workflow.
+name: Page age
+on:
+  schedule:
+    - cron: "40 6-22 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  age:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: engine/page_age.py
+          sparse-checkout-cone-mode: false
+      - name: The live page is younger than 3 hours
+        run: python3 engine/page_age.py "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" 3
