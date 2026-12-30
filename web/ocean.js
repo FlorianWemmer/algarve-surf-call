@@ -983,17 +983,27 @@ varying vec3 spilled;
 void main() {
   // xy follows the riding line. xz includes the measured shoreline bend.
   rest=vec3(position.xz,position.z-(halfWidth>0. ? contour(position.x) : 0.));
-  // Both cross-shore samples use the same crest anchor.
-  vec3 C, right, next=position+vec3(.05,0.,0.);
-  vec4 j=localJet(position,C), adjacent=localJet(next,right), unused;
-  float ignored;
+  // The point itself, one beside it and one behind it. As a loop the wave is
+  // compiled once instead of five times, which is most of the wait on a first
+  // visit. Both cross-shore samples use the same crest anchor.
+  vec3 C, right, dx, dz, open;
+  vec4 j, adjacent;
   float height;
-  world=unfolded(position,clock,spacing,crest,height,frontAge);
-  section=seam;
-
-  world=receiverAt(world,C,j,crest,impactFoam);
-  vec3 dx=jetFace(next,spacing,right,adjacent,unused,ignored)-world;
-  vec3 dz=jetFace(position+vec3(0.,0.,.05),spacing,C,j,unused,ignored)-world;
+  for(int i=0;i<2;i++){
+    vec3 at;
+    vec4 jet=localJet(position+vec3(i==0 ? 0. : .05,0.,0.),at);
+    if(i==0){ j=jet; C=at; } else { adjacent=jet; right=at; }
+  }
+  for(int i=0;i<3;i++){
+    vec4 bent;
+    float tall, age, landed;
+    vec3 p=unfolded(position+vec3(i==1 ? .05 : 0.,0.,i==2 ? .05 : 0.),clock,spacing,bent,tall,age);
+    if(i==0){ section=seam; open=vec3(spill,0.); }
+    p=receiverAt(p,i==1 ? right : C,i==1 ? adjacent : j,bent,landed);
+    if(i==0){ world=p; crest=bent; height=tall; frontAge=age; impactFoam=landed; }
+    else if(i==1) dx=p-world;
+    else dz=p-world;
+  }
   swellNormal = normalize(cross(dz,dx));
   float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
   float ragged=.04*height*smoothstep(.72,.97,cos(crest.x))*smoothstep(.6,1.4,height)
@@ -1017,7 +1027,7 @@ void main() {
   // Old bubbles can spread into a gap between breaking sections.
   float beach=halfWidth>0. ? 1.-smoothstep(400.,465.,abs(position.x)) : 1.;
   float db=(-position.z-bankAt(position.x))/max(1.,.21*excursion);
-  spilled=vec3(spill,.4*smoothstep(1.4,3.2,face)*beach*(1.-smoothstep(-16.,0.,db)));
+  spilled=vec3(open.xy,.4*smoothstep(1.4,3.2,face)*beach*(1.-smoothstep(-16.,0.,db)));
   sourceFoam=max(smoothstep(.04,.55,max(crest.y,crest.z)),spilled.z);
   crest.y *= .18+.82*compression(dz.z);
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
@@ -1367,18 +1377,22 @@ function whitewater(T,uniforms,{columns,rows,clumps,smooth}) {
         body=0.;
         if(incidence.y<.38 || face<=.35) return;
         float x=position.x, reach=rollerLength(), down=mix(-.55,1.08,position.y)*reach;
-        vec3 line=crestLine(x,position.z);
-        float strength,H,other,unused;
-        vec3 p=onRoller(x,line,down,strength,H);
-        float heap=risen;
-        vec3 q=onRoller(x,line,down+.12,other,unused);
-        // A section does not end in a straight cut. Its ends taper toward the
-        // toe, by a different length at every height.
-        float taper=(.7+5.2*position.y)*mix(.30,1.7,texture2D(foamTile,vec2(down*.16+line.x,x*.013+.05*clock)).b);
-        onRoller(x-taper,crestLine(x-taper,position.z),down,other,unused);
-        strength*=smoothstep(.0,.6,other);
-        onRoller(x+taper,crestLine(x+taper,position.z),down,other,unused);
-        strength*=smoothstep(.0,.6,other);
+        vec3 line, p, q;
+        float strength=0., H=0., heap=1., taper=0., ends=1.;
+        // Here, a little further down, and to either side. A section does not end
+        // in a straight cut. Its ends taper toward the toe, by a different length
+        // at every height. As a loop the wave is compiled only once.
+        for(int i=0;i<4;i++){
+          float aside=i==2 ? -taper : i==3 ? taper : 0., here, tallness;
+          vec3 mark=crestLine(x+aside,position.z);
+          vec3 found=onRoller(x+aside,mark,down+(i==1 ? .12 : 0.),here,tallness);
+          if(i==0){
+            line=mark; p=found; strength=here; H=tallness; heap=risen;
+            taper=(.7+5.2*position.y)*mix(.30,1.7,texture2D(foamTile,vec2(down*.16+line.x,x*.013+.05*clock)).b);
+          } else if(i==1) q=found;
+          else ends*=smoothstep(.0,.6,here);
+        }
+        strength*=ends;
         vec3 along=normalize(vec3(0.,q.y-p.y,max(.02,q.z-p.z)));
         normalAt=vec3(0.,along.z,-along.y);
         // Each crest carries its own pattern.
@@ -5175,9 +5189,11 @@ function makeRider(T,scene,sea,camera,contact,volume) {
         vec3 origin=vec3(stance.x,0.,stance.y);
         vec2 pose=stance.zw;
         vec3 dir = vec3(sin(pose.x),0.,cos(pose.x));
-        vec3 bow = surfaceAt(origin+.75*dir,unused);
-        vec3 tail = surfaceAt(origin-.75*dir,unused);
-        vec3 surface = surfaceAt(origin,unused);
+        vec3 bow, tail, surface;
+        for(int i=0;i<3;i++){
+          vec3 found=surfaceAt(origin+(i==0 ? .75 : i==1 ? -.75 : 0.)*dir,unused);
+          if(i==0) bow=found; else if(i==1) tail=found; else surface=found;
+        }
         vec3 centre = surface;
         centre.y = mix(centre.y,-.55,duck.x);
         vec3 forward = normalize(mix(normalize(bow-tail),dir,min(1.,duck.x))+vec3(0.,duck.y,0.));
@@ -6766,7 +6782,7 @@ function directLight(T,altitude,diffuse) {
 
 // Regional scale uses kilometres. The centre is 37.15 N, 8.76 W.
 // The underlying coordinates match engine/basemap.py and the raster bounds.
-function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load) {
+function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load, pour) {
   const point = new T.Vector3();
   const kx = 111.32*Math.cos(37.1*Math.PI/180), ky = 110.96;
   const width = .84*kx, height = .67*ky;
@@ -6794,10 +6810,21 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load)
     return ctx;
   }
   const imagery = {value:new T.CanvasTexture(coastRaster(1024,1024).canvas)};
-  load('algarve.jpg',texture=>redraw(()=>{
-    imagery.value.dispose();
-    imagery.value=texture;
-  },texture));
+  // The coast from above, 1.1 MB. No picture of a beach shows it, so it comes
+  // with the first map or once the first beach is open.
+  let sought=false;
+  function seek(seen) {
+    if (sought) return;
+    sought=true;
+    load('algarve.jpg',texture=>{
+      const use=()=>redraw(()=>{
+        imagery.value.dispose();
+        imagery.value=texture;
+      },texture);
+      // Behind a moving sea it takes its time.
+      if (seen) pour(texture,()=>false,use); else use();
+    });
+  }
   let elevations;
   const heights = new T.Texture(), ground = new Image();
   const relief={};
@@ -7501,6 +7528,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load)
       }
       return target;
     },
+    seek,
     minRange(view) {
       // Allow close inspection only where there is surveyed geometry.
       let range=700;
@@ -8007,7 +8035,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
     renderer.setRenderTarget(null);
   }
 
-  const overview = coastView(T,scene,camera,arrive,grain,uniforms.sceneTint,rocks.format,load);
+  const overview = coastView(T,scene,camera,arrive,grain,uniforms.sceneTint,rocks.format,load,pour);
   const {clamp,lerp,smoothstep} = T.MathUtils;
   const wide = () => Math.max(74000,71000*canvas.clientHeight/Math.max(1,canvas.clientWidth));
   const regionalFov=40;
@@ -8396,9 +8424,53 @@ function oceanScene(T, canvas, opened=()=>{}) {
     const marker=ordered=beach;
     load('land/sharp/'+(volume ? '' : 'small/')+marker.spot.id+'.webp',map=>{
       // Another beach may have been chosen while it came.
-      if (photo!==marker || wanted!==marker || ordered!==marker) { map.dispose(); if (ordered===marker) ordered=null; return; }
-      arrive(()=>{ develop(marker,map); fine=marker; },map);
+      const late=()=>photo!==marker || wanted!==marker || ordered!==marker;
+      const drop=()=>{ map.dispose(); if (ordered===marker) ordered=null; };
+      if (late()) return drop();
+      pour(map,late,()=>late() ? drop() : arrive(()=>{ develop(marker,map); fine=marker; },map));
     });
+  }
+  // Sixteen million pixels in one go would stop the waves for a tenth of a second.
+  // Hand them to the graphics card in strips, one per frame.
+  function pour(map,late,then) {
+    const gl=renderer.getContext(), {width,height}=map.image;
+    if (renderer.properties.get(map).__webglInit || typeof ImageBitmap!=='function' || !(map.image instanceof ImageBitmap)) return then();
+    const store=gl.createTexture(), strip=Math.max(64,Math.ceil(height/24)), sharp=gl.getExtension('EXT_texture_filter_anisotropic');
+    let row=0;
+    (function next() {
+      // A phone may take the graphics context away in between. The handle is dead
+      // then, and three.js uploads the picture itself.
+      if (gl.isContextLost() || row && !gl.isTexture(store)) return then();
+      if (late()) { gl.deleteTexture(store); renderer.state.unbindTexture(); return then(); }
+      renderer.state.bindTexture(gl.TEXTURE_2D,store);
+      if (!row) {
+        gl.texStorage2D(gl.TEXTURE_2D,1+Math.floor(Math.log2(Math.max(width,height))),gl.RGBA8,width,height);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        if (sharp) gl.texParameterf(gl.TEXTURE_2D,sharp.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(landFilter,renderer.capabilities.getMaxAnisotropy()));
+      }
+      if (row<height) {
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+        gl.pixelStorei(gl.UNPACK_SKIP_ROWS,row);
+        gl.texSubImage2D(gl.TEXTURE_2D,0,0,row,width,Math.min(strip,height-row),gl.RGBA,gl.UNSIGNED_BYTE,map.image);
+        gl.pixelStorei(gl.UNPACK_SKIP_ROWS,0);
+        row+=strip;
+        return requestAnimationFrame(next);
+      }
+      gl.generateMipmap(gl.TEXTURE_2D);
+      // From here on it is an uploaded texture like any other. After a lost
+      // context three.js forgets this entry and uploads the picture itself.
+      Object.assign(renderer.properties.get(map),{__webglInit:true,__webglTexture:store,__version:map.version});
+      map.addEventListener('dispose',()=>{
+        if (renderer.properties.get(map).__webglTexture!==store) return;
+        gl.deleteTexture(store);
+        renderer.properties.remove(map);
+      });
+      requestAnimationFrame(then);
+    })();
   }
   function develop(marker,map) {
     if (texture!==map) texture?.dispose();
@@ -8442,6 +8514,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
     // From the middle of a flight on, the map prepares the place where it will land.
     const ahead=flight && flight.time>.4*flight.length && goal.home ? waiting ? overview.locations.find(m=>m.spot===waiting.spot) : beach : null;
     overview.update(view,photo,texture,ahead);
+    if (open || S.overview) overview.seek(open);
   }
   // The first picture is seen when it is complete: land, photo, water and riders in place,
   // every program linked and drawn once. After six seconds it opens with what is there.
@@ -9159,5 +9232,8 @@ function oceanScene(T, canvas, opened=()=>{}) {
   };
   // The page puts off its own slow work while the camera is on its way.
   scenery.flying=()=>!!flight && visible && !document.hidden;
+  // Everything but the land is known already. Let the graphics driver compile it
+  // while the land is built, which takes about as long.
+  linked([scene,sky,veil.mesh,...film ? film.passes : []],()=>{});
   return scenery;
 }

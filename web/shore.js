@@ -833,14 +833,17 @@ function* roadRows(ways,height,town) {
 // are `size` metres long, always together with their neighbour, so no gap opens. Then every corner moves into the
 // profile of the road: level under it, a steep bank up on one side and down on the other.
 function* gradeRoads(vertices,indices,roads,size) {
-  const cell=8, bins=new Map(), bank=2.4, reach=7;
+  const cell=8, bins=new Map(), bank=2.4, reach=7, block=32, cuttings=new Set();
   for (const {half,rows} of roads) for (const [i,row] of rows.entries()) {
     if (!row.ok) continue;
     const before=rows[i-1]?.ok ? rows[i-1] : row, after=rows[i+1]?.ok ? rows[i+1] : row, climb=(after.y-before.y)/Math.max(1,after.s-before.s);
     const key=Math.floor(row.x/cell)+','+Math.floor(row.z/cell);
     if (!bins.has(key)) bins.set(key,[]);
     bins.get(key).push({...row,climb,wide:half+row.edge+.55*size});
+    if (row.dug) for (let a=-1;a<=1;a++) for (let b=-1;b<=1;b++) cuttings.add((Math.floor(row.x/block)+a)*4096+Math.floor(row.z/block)+b);
   }
+  // Most of the ground lies far from any cutting. Rule that out before searching.
+  const mayCut=(x,z,far)=>far>block || cuttings.has(Math.floor(x/block)*4096+Math.floor(z/block));
   if (!roads.some(r=>r.rows.some(row=>row.dug && row.ok))) return;
   const close=(x,z,far)=>{
     const found=[], i=Math.floor(x/cell), j=Math.floor(z/cell), n=Math.ceil(far/cell);
@@ -857,7 +860,8 @@ function* gradeRoads(vertices,indices,roads,size) {
       const k=edge(a,b);
       if (!wanted.has(k)) {
         const [x,,z]=at(a), [u,,v]=at(b), d=Math.hypot(x-u,z-v);
-        wanted.set(k,d>size && close(.5*(x+u),.5*(z+v),reach+3+.5*d).some(row=>row.dug));
+        const far=reach+3+.5*d;
+        wanted.set(k,d>size && mayCut(.5*(x+u),.5*(z+v),far) && close(.5*(x+u),.5*(z+v),far).some(row=>row.dug));
       }
       return wanted.get(k);
     };
@@ -886,6 +890,7 @@ function* gradeRoads(vertices,indices,roads,size) {
     if (i%4000===0) yield;
     const [x,y,z]=at(i);
     let under=null, low=-Infinity, high=Infinity, rim=null, rims=0;
+    if (!mayCut(x,z,reach+6)) continue;
     const near=close(x,z,reach+6);
     if (!near.some(row=>row.dug)) continue;
     for (const row of near) {
