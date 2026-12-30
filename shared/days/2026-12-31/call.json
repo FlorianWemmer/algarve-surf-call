@@ -1,6 +1,6 @@
 {
- "made": "2026-12-30T00:12",
- "data": "2026-12-30T00:12",
+ "made": "2026-12-30T00:16",
+ "data": "2026-12-30T00:13",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -23,7 +23,7 @@
  "wind": [
   [
    21,
-   39,
+   40,
    9
   ],
   [
@@ -33,7 +33,7 @@
   ],
   [
    29,
-   52,
+   53,
    350
   ]
  ],
@@ -71,7 +71,7 @@
     "meia-praia",
     12,
     17,
-    8.6,
+    8.5,
     0.54,
     "Knee to waist, clean, moderate N offshore. Low tide around 14:00."
    ],
@@ -85,11 +85,11 @@
    ],
    [
     "praia-da-rocha",
-    10,
-    12,
-    6.9,
-    0.66,
-    "Knee to waist, clean, moderate N offshore. Mid tide, dropping. Too full before 10:00."
+    11,
+    13,
+    7.6,
+    0.69,
+    "Knee to waist, clean, moderate N offshore. Mid tide, dropping. Too full before 11:00."
    ]
   ],
   "intermediate": [
@@ -105,7 +105,7 @@
     "praia-da-rocha",
     14,
     18,
-    5.4,
+    5.3,
     0.93,
     "Waist to chest, clean, moderate N offshore. Gentle, lip mostly soft, may close out at low tide. Low tide, rising."
    ],
@@ -149,7 +149,7 @@
     "zavial-point",
     14,
     18,
-    8.4,
+    8.3,
     2.52,
     "Well overhead, clean, strong N offshore. Heavy, lip likely throws. Low tide, rising."
    ],
