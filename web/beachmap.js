@@ -381,7 +381,7 @@ function beachMap(host, opts) {
     if (!all) return {later: 1, ...open(past ? "This day is over." : "Too far ahead to say. The way out shows from three days before.")};
     if (!w) return {...stop("No surf at this hour", "No light, a storm or no forecast."), calm: 1};
     if (/^Too big/.test(w.text)) return open("We know no way out at this size.");
-    if (!w.ok) return open(plain(w.text) || "No marked channel here.", m.hint.find(h => rank > 1 && w.text.includes("easier: " + h[3]) && (rank === 3 || !h[4])));      // the place the text names, never as a line
+    if (!w.ok) return open(plain(w.text) || (/Watch for ten minutes[^.]*\./.exec(w.text) || ["No marked channel here."])[0], m.hint.find(h => rank > 1 && w.text.includes("easier: " + h[3]) && (rank === 3 || !h[4])));      // the place the text names, never as a line
     if (!w.levels.includes(lv)) return open("We know no way out for your level at this size.");
     if (!m.low && tide() < -.8) return open("At low tide the usual way out rarely helps.");
     const line = w.line.map(local), at = S.D.hours.indexOf(w.h), g = readGround();
@@ -425,7 +425,7 @@ function beachMap(host, opts) {
   function overlay() {
     const m = M(), small = W < 520, R = small ? 13 : 15, boxes = [], soft = [], names = [], list = [];
     const back = [], mid = [], pills = [], top = [];
-    let last = "", flow = () => "";
+    let last = "", flow = () => "", band = 0;      // band: a rip is drawn, with its own sign
     signs = [];
     const shown = new Set();                                       // what is really drawn inside the frame: the list beside the map names just that
     const box = (x, y, w, h, key) => ({x: x - w / 2, y: y - h / 2, w, h, key});
@@ -455,7 +455,7 @@ function beachMap(host, opts) {
         const side = (p, w) => [`${f1(p[0] + n[0] * w)} ${f1(p[1] + n[1] * w)}`, `${f1(p[0] - n[0] * w)} ${f1(p[1] - n[1] * w)}`], [a1, a2] = side(A, w1), [m1, m2] = side([mx, my], w0 * .82), [b1, b2] = side(B, w1 * .95);
         const tip = [mix(A[0], B[0], .86), mix(A[1], B[1], .86)], from = [mix(A[0], B[0], .2), mix(A[1], B[1], .2)];
         back.push(group(key, `<linearGradient id="bm-${key}" gradientUnits="userSpaceOnUse" x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B[0])}" y2="${f1(B[1])}"><stop stop-color="${tint}" stop-opacity="${word > 1 ? .5 : .34}"/><stop offset="1" stop-color="${tint}" stop-opacity="${word > 1 ? .26 : .16}"/></linearGradient><path class="bm-no" style="fill:url(#bm-${key})" d="M${a1}Q${m1} ${b1}Q${f1(B[0] + Math.sin(q.a * RAD) * w1 * .9)} ${f1(B[1] - Math.cos(q.a * RAD) * w1 * .9)} ${b2}Q${m2} ${a2}Z"/><path class="bm-ripline" d="${path([from, tip])}"/>${head(tip[0], tip[1], q.a, small ? 9 : 11, "bm-riphead")}`, "", c && c[3] === "middle channels" ? "current" : ""));
-        if (inFrame(mx, my, 4) || inFrame(A[0], A[1], 4)) { shown.add(key); if (c && c[3] === "middle channels") shown.add("current"); }
+        if (inFrame(mx, my, 4) || inFrame(A[0], A[1], 4)) { shown.add(key); band = 1; if (c && c[3] === "middle channels") shown.add("current"); }
         for (const t of [.12, .3, .5, .7, .88]) thing(mix(A[0], B[0], t), mix(A[1], B[1], t), w0 * (t < .2 ? 3.6 : 2.2), l * k / 5, key);
         names.push({text: title, kind: "avoid", sign: pull, key, rank: .5, spots: [.5, .6, .4, .7, .3, .8, .2, .95, .05].map(t => [mix(A[0], B[0], t), mix(A[1], B[1], t)])});
       } else {
@@ -505,7 +505,7 @@ function beachMap(host, opts) {
       const w = ["Weak", "Medium", "Strong", "Dangerous"][word];
       const push = Math.abs(along) < .2 ? "Little push along the beach" : `Pushes ${along > 0 ? "right" : "left"} along the beach`;
       const goes = {"left end": "goes out at the left end", "right end": "goes out at the right end", "both ends": "goes out at both ends", "middle channels": "goes out through the gaps", spread: "seeps out all along"}[where] || "";
-      list.push({key: "current", n: null, kind: "current", sign: pull, turn: Math.abs(along) >= .2 ? (along > 0 ? 90 : -90) : 0, title: w + " current", text: `${push}${goes ? ", " + goes : ""}.` + (word === 3 ? " Faster than anybody can paddle." : word === 2 ? " Go with it and paddle across." : ""), tone: word === 3 ? "warn" : null});
+      list.push({key: "current", n: null, kind: "current", sign: pull, turn: !band && Math.abs(along) >= .2 ? (along > 0 ? 90 : -90) : 0, title: w + " current", text: `${push}${goes ? ", " + goes : ""}.` + (word === 3 ? " Faster than anybody can paddle." : word === 2 ? " Go with it and paddle across." : ""), tone: word === 3 ? "warn" : null});
     }
 
     // the peaks: not for beginners, they get the place to stand
@@ -627,7 +627,9 @@ function beachMap(host, opts) {
     while (names.length) {
       const q = names.shift(), mark = q.tone === "mark", tw = Math.ceil(pen.measureText(q.text).width), own = o => o.key === q.key && q.key, full = tw + h + 9, tries = [];
       const free = (b, g = 3) => b.x >= 7 && b.y >= 7 && b.x + b.w <= W - 7 && b.y + b.h <= H - 7 && !boxes.some(o => !own(o) && hit(b, o, g));
-      const add = (b, cost, more) => { if (free(b)) tries.push({b, cost: cost + 40 * soft.filter(o => !own(o) && hit(b, o, 1)).length, ...more}); };
+      // a zone's name lies beside it, so what it names stays in sight: the share of the words over their own zone costs
+      const cover = b => q.kind !== "avoid" ? 0 : Math.max(0, ...soft.filter(own).map(o => Math.max(0, Math.min(b.x + b.w, o.x + o.w) - Math.max(b.x, o.x)) * Math.max(0, Math.min(b.y + b.h, o.y + o.h) - Math.max(b.y, o.y)) / (b.w * b.h)));
+      const add = (b, cost, more) => { if (free(b)) tries.push({b, cost: cost + 40 * soft.filter(o => !own(o) && hit(b, o, 1)).length + 36 * cover(b), ...more}); };
       if (mark) add(box(...q.spots[0], tw + 4, 18, "mark"), 0);
       else if (q.spots) q.spots.forEach(([x, y], i) => {          // the sign may stand anywhere in its zone, and is part of the label
         if (!q.plate) for (const s of [1, -1]) add({x: s > 0 ? x - h / 2 : x + h / 2 - full, y: y - h / 2, w: full, h, key: q.key}, i * 2 + (s < 0), {x, y, s});
