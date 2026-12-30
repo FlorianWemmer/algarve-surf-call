@@ -440,7 +440,7 @@ function beachMap(host, opts) {
     const at = [m.park, ...m.steps].map(q => [X(q), Y(q)]), low = x => at.some(q => Math.abs(q[0] - x) < bar / 2 + 24 && q[1] > H - 60);
     const busy = ([x, y]) => m.no.reduce((t, q) => { const a = X(q.p), b = Y(q.p) - (q.len || 0) * k / 2, r = q.r ? Math.max(...q.r) * k : q.len * k / 2; return t + (Math.abs(a - x) < r + 24 && Math.abs(b - y) < r + 24); }, 0)
       + 3 * m.peaks.filter(q => !beginner).filter(q => { const p = peakAt(q); return Math.hypot(X(p) - x, Y(p) - y) < 62; }).length + 3 * at.filter(q => Math.hypot(q[0] - x, q[1] - y) < 44).length;
-    const [nx, ny] = [[W - inset - 16, inset + 16], [inset + 16, inset + 16], [W - inset - 16, H - inset - 16]].map((c, i) => [busy(c) + i * .1, c]).sort((a, b) => a[0] - b[0])[0][1], left = !low(inset + bar / 2) ? inset - 9 : W - inset - 9 - bar - (ny > 60 ? 54 : 0), sx = left + 6;
+    const [nx, ny] = (small ? [[W - inset - 16, H - inset - 16], [W - inset - 16, inset + 16], [inset + 16, inset + 16]] : [[W - inset - 16, inset + 16], [inset + 16, inset + 16], [W - inset - 16, H - inset - 16]]).map((c, i) => [busy(c) + i * .1, c]).sort((a, b) => a[0] - b[0])[0][1], left = !low(inset + bar / 2) ? inset - 9 : W - inset - 9 - bar - (ny > 60 ? 54 : 0), sx = left + 6;
     boxes.push({x: left, y: H - inset - 34, w: bar + 20, h: 40}, {x: nx - 24, y: ny - 24, w: 48, h: 48});
 
     // The current has the colours of the checklist: red when it is dangerous, amber when it is strong, else the ink of every other sign.
@@ -542,7 +542,7 @@ function beachMap(host, opts) {
       mid.push(group(key, runs, mine ? "" : " bm-quiet"));
       top.push(group(key, sign("peak", x, y, R, n), mine ? "" : " bm-quiet")); signs.push({key, x, y});
       boxes.push(box(x, y, 2 * R + 2, 2 * R + 2, key));
-      if (!small) names.push({text: q.n, x, y, r: R, key, rank: mine ? 2 : 4, tone: mine ? "plain" : "dim", up: 1});
+      if (!small && mine) names.push({text: q.n, x, y, r: R, key, rank: 2, tone: "plain", up: 1});
     }
 
     // the way out, or where beginners stand
@@ -550,6 +550,7 @@ function beachMap(host, opts) {
     if (route.line) {
       const p = route.line.map(q => [X(q), Y(q)]), size = small ? 11 : 13, line = rounded(p, Math.max(18, 45 * k));
       const beside = ([x, y], [a, b, c, d]) => { const f = clamp(((x - a) * (c - a) + (y - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2), 0, 1); return Math.hypot(x - mix(a, c, f), y - mix(b, d, f)); };
+      { const full = line.length, hits = line.findIndex((e, i) => i > full * .55 && pk.some(q => Math.hypot(e[0] - q.x, e[1] - q.y) < R + size + 5)); if (hits > 0) line.length = hits + 1; }      // the first peak it reaches ends it: it never runs through a number
       for (const full = line.length; line.length > full * .55;) {      // stop in front of a peak and beside its wave, not on them
         const end = line[line.length - 1];
         if (pk.some(q => Math.hypot(end[0] - q.x, end[1] - q.y) < R + size + 5) || line.length > full * .8 && blades.some(q => beside(end, q) < size + 4)) line.pop(); else break;
@@ -763,7 +764,7 @@ beachMap.css = `
 .bm-run{stroke:var(--bm-ink);stroke-width:2.25}.bm-runback{stroke:#fff;stroke-opacity:.55;stroke-width:5.5}
 /* What is not yours stays in the water, quiet: small, see-through, its arrows thin and white. Yours are the darkest and strongest marks. */
 .bm-quiet .bm-dot{fill:#0b2433;fill-opacity:.38;stroke:#fff;stroke-opacity:.75;stroke-width:1.5}.bm-quiet .bm-n{fill:#fff}.bm-quiet .bm-run{stroke:#fff;stroke-opacity:.6;stroke-width:1.5}.bm-quiet .bm-runback{display:none}
-.bm-mark.bm-quiet .bm-dot{fill:light-dark(#dfe8eb,#2a4652);fill-opacity:1;stroke:none}.bm-mark.bm-quiet .bm-n{fill:light-dark(#35515d,#c4d3d8)}
+.bm-mark.bm-quiet .bm-dot{fill:light-dark(#dfe8eb,#2a4652);fill-opacity:1;stroke:none}.bm-mark.bm-quiet .bm-n{fill:light-dark(#35515d,#c4d3d8)}.bm-mark .bm-dot{stroke:none}
 .bm-wayback{stroke:#fff;stroke-width:9}.bm-way{stroke:var(--bm-way);stroke-width:5}
 .bm-no{stroke:#fff;stroke-opacity:.6;stroke-width:1.25}.bm-hard{fill:var(--bm-ink);fill-opacity:.34;stroke:#fff;stroke-width:2;stroke-dasharray:.1 6;stroke-opacity:.9}
 .bm-ripline,.bm-riphead{stroke:#fff;stroke-width:2.75}
