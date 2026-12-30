@@ -7416,8 +7416,10 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
     },
     seek,
     minRange(view) {
-      // Allow close inspection only where there is surveyed geometry.
-      let range=700;
+      // Allow close inspection only where there is surveyed geometry. Inland there is
+      // nothing but the satellite picture, which dissolves into blotches from close up.
+      const inland=Math.min(...markers.map(m=>Math.hypot(view.x-m.x,view.z-m.z)))-1800;
+      let range=700+clamp(3*inland,0,11300);
       if (landmarks) for(const p of landmarks.summits)
         range=Math.min(range,Math.max(2*p.height,Math.hypot(view.x-p.x,view.z-p.z)));
       return range;
@@ -8610,33 +8612,58 @@ function oceanScene(T, canvas, opened, createRenderer) {
   // A swipe across a phone turns the view by a third, across a wide screen by half.
   const perPixel=()=>2.4/clamp(canvas.clientWidth,440,900);
   const gap = (a,b) => Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
-  canvas.onpointerdown = e => {
+  // Two fingers turn the view only when they mean it: a pinch always twists a little.
+  const twist=.2;
+  let wrung=0, twisting=false, resting=null;
+  // The labels of the map lie over the canvas. A hand that starts on one moves the map as well.
+  function press(e) {
+    // The first finger of a new touch. Whatever is still noted got lost: the phone took it for a
+    // gesture of its own and never said that it had left.
+    if (e.isPrimary) pointers.clear();
     // Crossing the detail boundary must not change the active gesture.
     if (!pointers.size) dragOverview=S.overview;
-    canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,e);
+    // With a second finger it is no tap any more, not on the label under the first one either.
+    if (pointers.size>1) for (const id of pointers.keys()) canvas.setPointerCapture(id);
+    else if (e.target===canvas) canvas.setPointerCapture(e.pointerId);
     letGo();
+    wrung=0;
+    twisting=false;
+    resting=null;
     pace.dx=pace.dy=0;
-    touchStart = e.pointerType==='touch' && e.isPrimary && pointers.size===1 ? e : null;
+    touchStart = e.pointerType==='touch' && e.isPrimary && pointers.size===1 && e.target===canvas ? e : null;
     if (!touchStart) tap=null;
-  };
-  canvas.onpointermove = e => {
+  }
+  function drag(e) {
     const last = pointers.get(e.pointerId);
     if (!last) return;
+    // The button was let go where nobody told us, over a menu or another control.
+    if (e.pointerType==='mouse' && !e.buttons) return lift(e);
+    if (!canvas.hasPointerCapture(e.pointerId)) {
+      // Still a tap on the label until it moves or a second finger comes.
+      if (pointers.size===1 && gap(e,last)<9) return;
+      canvas.setPointerCapture(e.pointerId);
+    }
     if (touchStart && gap(e,touchStart)>9) touchStart=tap=null;
     const dx = e.clientX-last.clientX, dy = e.clientY-last.clientY;
     pointers.set(e.pointerId,e);
-    if (pointers.size === 2) {
-      const other = [...pointers.values()].find(p => p !== e);
+    if (pointers.size>1) {
+      // The first two fingers count, a third one or the palm does nothing.
+      const [one,two] = pointers.values();
+      if (e!==one && e!==two) return;
+      const other = e===one ? two : one;
       zoom(Math.max(5,gap(last,other))/Math.max(5,gap(e,other)),(last.clientX+other.clientX)/2,(last.clientY+other.clientY)/2);
       if (gap(e,other)>28) {
-        const angle = p=>Math.atan2(p.clientY-other.clientY,p.clientX-other.clientX);
-        const turn = angle(e)-angle(last);
-        orbit(Math.atan2(Math.sin(turn),Math.cos(turn)),0);
+        const angle = p=>Math.atan2(p.clientY-other.clientY,p.clientX-other.clientX), by = angle(e)-angle(last), turn = Math.atan2(Math.sin(by),Math.cos(by));
+        if (twisting) orbit(turn,0);
+        else twisting=Math.abs(wrung+=turn)>twist;
       }
       pan(dx/2,dy/2);
       spun=e.timeStamp;
     } else {
+      // The fingers of a pinch never leave at the same moment. The last one must not tug.
+      if (resting && gap(e,resting)<16) return;
+      resting=null;
       const panning=dragOverview !== (e.shiftKey || e.buttons===2), span=Math.max(1,e.timeStamp-last.timeStamp), share=1-Math.exp(-span/30);
       pace.pan=panning;
       pace.at=e.timeStamp;
@@ -8645,19 +8672,32 @@ function oceanScene(T, canvas, opened, createRenderer) {
       if (panning) pan(dx,dy);
       else orbit(-dx*perPixel(),dy*.7*perPixel());
     }
-  };
-  canvas.onpointerup = canvas.onlostpointercapture = e => {
-    if (!pointers.delete(e.pointerId) || pointers.size) return;
+  }
+  function lift(e) {
+    if (!pointers.delete(e.pointerId)) return;
+    if (pointers.size) {
+      wrung=0;
+      twisting=false;
+      resting=pointers.size===1 ? [...pointers.values()][0] : null;
+      return;
+    }
     // Run on at the speed of the hand and slow down. Not after a pinch, whose
     // fingers never leave at the same moment, nor after a hand that had stopped.
-    if (!reduce.matches && e.timeStamp-pace.at<60 && e.timeStamp-spun>250 && Math.hypot(pace.dx,pace.dy)>.08) {
+    if (e.type!=='pointercancel' && !reduce.matches && e.timeStamp-pace.at<60 && e.timeStamp-spun>250 && Math.hypot(pace.dx,pace.dy)>.08) {
       const carry=1000/5.5;
       if (pace.pan) pan(pace.dx*carry,pace.dy*carry);
       else orbit(-pace.dx*carry*perPixel(),pace.dy*carry*.7*perPixel());
       loose=true;
     }
     pace.dx=pace.dy=0;
-  };
+  }
+  for (const el of [canvas,$('markers')]) {
+    el.addEventListener('pointerdown',press);
+    el.addEventListener('pointermove',drag);
+    el.addEventListener('pointerup',lift);
+    el.addEventListener('pointercancel',lift);
+  }
+  canvas.addEventListener('lostpointercapture',lift);
   canvas.oncontextmenu = e => e.preventDefault();
   function wheel(e) {
     e.preventDefault();
@@ -8734,10 +8774,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   }
   let touched=-Infinity;
   canvas.ondblclick = e => { if (e.timeStamp-touched>700) approach(e); };
-  canvas.onpointercancel = e => {
-    pointers.delete(e.pointerId);
-    touchStart=tap=null;
-  };
+  canvas.addEventListener('pointercancel',() => { touchStart=tap=null; });
   canvas.addEventListener('pointerup',e => {
     if (!touchStart || touchStart.pointerId!==e.pointerId || gap(e,touchStart)>9 || e.timeStamp-touchStart.timeStamp>300) {
       touchStart=tap=null;

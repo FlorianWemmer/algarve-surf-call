@@ -208,7 +208,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
         pictures.set(t.depthTexture,wrapPicture(single,{version:0}));
       }
     }
-    if (!kept) t.addEventListener('dispose',function gone() { t.removeEventListener('dispose',gone); for (const x of surfaces.get(t)?.owned ?? []) x.destroy(); surfaces.delete(t); });
+    if (!kept) t.addEventListener('dispose',function gone() { t.removeEventListener('dispose',gone); for (const x of surfaces.get(t)?.owned ?? []) x.destroy(); surfaces.delete(t); pictures.delete(t.texture); if (t.depthTexture) pictures.delete(t.depthTexture); });
     surfaces.set(t,s);
     return s;
   }
