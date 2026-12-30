@@ -50,9 +50,10 @@ function metresAfter(t,metres,speed,ramp) {
 }
 
 // How a car that keeps `speed` on the straight takes a way: no more than 2 m/s² across in a bend, braking at
-// 2 m/s² before it and speeding up at 1.2 m/s² after. Measured in metres at full speed (speed times the seconds),
-// so that cars in a row keep their gaps in time and slow down where the car ahead did.
-function paceWay(way,speed,back=false) {
+// `down` m/s² before it and speeding up at `up` m/s² after, from rest and to rest if it stops at both ends.
+// Measured in metres at full speed (speed times the seconds), so that cars in a row keep their gaps in time
+// and slow down where the car ahead did.
+function paceWay(way,speed,{back=false,rest=false,up=1.2,down=2}={}) {
   const n=Math.max(1,Math.ceil(way.length)), step=way.length/n, v=new Float32Array(n+1), u=new Float32Array(n+1);
   const at=i=>way.point(back ? way.length-i*step : i*step);
   for (let i=0;i<=n;i++) {
@@ -60,9 +61,11 @@ function paceWay(way,speed,back=false) {
     const area=Math.abs((b.x-a.x)*(c.z-a.z)-(c.x-a.x)*(b.z-a.z))/2, radius=area>1e-6 ? ab*bc*ca/(4*area) : Infinity;
     v[i]=Math.min(speed,Math.sqrt(2*radius));
   }
-  for (let i=1;i<=n;i++) v[i]=Math.min(v[i],Math.sqrt(v[i-1]**2+2*1.2*step));
-  for (let i=n;i--;) v[i]=Math.min(v[i],Math.sqrt(v[i+1]**2+2*2*step));
-  for (let i=1;i<=n;i++) u[i]=u[i-1]+2*speed*step/(v[i-1]+v[i]);
+  if (rest) v[0]=v[n]=0;
+  for (let i=1;i<=n;i++) v[i]=Math.min(v[i],Math.sqrt(v[i-1]**2+2*up*step));
+  for (let i=n;i--;) v[i]=Math.min(v[i],Math.sqrt(v[i+1]**2+2*down*step));
+  // A way shorter than a metre, from rest to rest: half of it speeding up, half braking.
+  for (let i=1;i<=n;i++) u[i]=u[i-1]+speed*(v[i-1]+v[i]>1e-4 ? 2*step/(v[i-1]+v[i]) : Math.sqrt(2*step/up)+Math.sqrt(2*step/down));
   return {total:u[n],
     // Whether the car brakes there: the stop lamps light up.
     braking:s=>{ const i=Math.min(n-1,Math.max(0,Math.floor(s/step))); return v[i+1]<v[i]-.02*step; },
@@ -75,6 +78,7 @@ function paceWay(way,speed,back=false) {
       while (hi-lo>1) { const mid=(lo+hi)>>1; if (u[mid]<=m) lo=mid; else hi=mid; }
       // Even acceleration across the step, the same as the time it takes above.
       const t=(m-u[lo])/speed, a=v[lo], rate=(v[lo+1]**2-a*a)/(2*step);
+      if (a+v[lo+1]<=1e-4) return (lo+Math.min(1,(m-u[lo])/(u[lo+1]-u[lo])))*step;
       return (lo+Math.min(1,Math.max(0,a*t+.5*rate*t*t)/step))*step;
     }};
 }
@@ -149,7 +153,9 @@ function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
     const entry={x:x-8*f.x,z:z-8*f.z}, lane=road.length>1 && gap(entry,last)<3 ? road.slice(0,-1) : road, d=gap(entry,lane.at(-1))||1;
     const dir={x:(entry.x-lane.at(-1).x)/d,z:(entry.z-lane.at(-1).z)/d}, back={x:entry.x+7*dir.x,z:entry.z+7*dir.z};
     const arrive=trackWay([...lane,entry,stall],5), reverse=trackWay([stall,entry,back],5), depart=trackWay([back,entry,...lane.slice().reverse()],4);
-    return {stall:{...stall,yaw,kind},f,arrive,reverse,depart,
+    // Slow round the bends of the car park, as on the road.
+    const paced={arrive:paceWay(arrive,8.5,{rest:true,up:1.1,down:1.5}),depart:paceWay(depart,8.5,{rest:true,up:1.1,down:1.5})};
+    return {stall:{...stall,yaw,kind},f,arrive,reverse,depart,paced,
       swept:[...sweep(arrive,kind,1.3,arrive.length-60),...sweep(reverse,kind),...sweep(depart,kind,1.3,0,60)]};
   }
   let next=0;
@@ -162,7 +168,7 @@ function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
     }
     if (!spot) break;
     taken.push(spot);
-    const {stall,f,arrive,reverse,depart}=spot, {x,z,yaw}=stall;
+    const {stall,f,arrive,reverse,depart,paced}=spot, {x,z,yaw}=stall;
     const enter=ways[0], exit=ways.at(-1), start=Math.min(enter.way.length-1,1), walking=1.32+.1*Math.sin(2.4*n);
     for (const [mate,base] of pair.entries()) {
       // One gets out on the left and one on the right, and they walk and wade next to each other.
@@ -177,11 +183,11 @@ function planTrips(route,{access,offset,lateral,level,bend,laneDepth}) {
         return [{x:lane.x,z:-laneDepth+lane.distance},{x:lane.x,z:-far},...Math.abs(lane.x-base.x)>6 ? [{x:base.x+4*Math.sign(lane.x-base.x),z:-far}] : [],{x:base.x,z:base.z}];
       };
       const out=trackWay(swim(into),7), home=trackWay(swim(from).reverse(),7), paddling=1.35+.12*Math.sin(5.1*base.i);
-      base.trip={n,mate,hand,base,stall:{x,z,yaw},swept:spot.swept,arrive,reverse,depart,walk,wade,leave,out,home,gear,round:trackWay([door,corner,gear],1),walking,paddling,
+      base.trip={n,mate,hand,base,stall:{x,z,yaw},swept:spot.swept,arrive,reverse,depart,paced,walk,wade,leave,out,home,gear,round:trackWay([door,corner,gear],1),walking,paddling,
         spans:{...fixedStages,look:fixedStages.look+24*hashed(n+.4),rest:fixedStages.rest+30*hashed(n+.6),
-          drive:strideTime(arrive.length,8.5,8),walk:strideTime(walk.length,walking,1.6),wade:strideTime(wade.length,.75,1),
+          drive:paced.arrive.total/8.5,walk:strideTime(walk.length,walking,1.6),wade:strideTime(wade.length,.75,1),
           out:strideTime(out.length,paddling,2),in:strideTime(home.length,paddling,2),leave:strideTime(leave.length,walking,1.6),
-          away:strideTime(reverse.length,2,1.2)+1.2+strideTime(depart.length,8.5,8)}};
+          away:strideTime(reverse.length,2,1.2)+1.2+paced.depart.total/8.5}};
       route.crew.push(base);
     }
     // On land they wait for each other. Only the way to the own seat and the time there differ.
@@ -242,8 +248,8 @@ function tripAt(trip,clock) {
   const between=(a,b,v)=>({x:a.x+(b.x-a.x)*v,z:a.z+(b.z-a.z)*v});
   if (name==='gone') return {name,car:null,person:null};
   if (name==='drive') {
-    const s=metresAfter(u,trip.arrive.length,8.5,8);
-    Object.assign(car,trip.arrive.at(s,1.3),{roll:s,moving:u<spans.drive-.2});
+    const s=trip.paced.arrive.metres(8.5*u);
+    Object.assign(car,trip.arrive.at(s,1.3),{roll:s,moving:u<spans.drive-.2,brake:trip.paced.arrive.braking(s)});
     return {name,car,person:null};
   }
   if (name==='away') {
@@ -253,8 +259,8 @@ function tripAt(trip,clock) {
       Object.assign(car,trip.reverse.at(s),{roll:-s,moving:true,backwards:u<back});
       car.yaw+=Math.PI;
     } else {
-      const s=metresAfter(u-back-1.2,trip.depart.length,8.5,8);
-      Object.assign(car,trip.depart.at(s,1.3),{roll:s,moving:true});
+      const s=trip.paced.depart.metres(8.5*(u-back-1.2));
+      Object.assign(car,trip.depart.at(s,1.3),{roll:s,moving:true,brake:trip.paced.depart.braking(s)});
     }
     return {name,car,person:null};
   }
@@ -777,7 +783,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
   // and slow down for the same bends.
   function passing(n,j,clock) {
     const road=roads[n], {way,n:id}=road, back=j%2, k=8*id+j, speed=9.5+2.5*hashed(2*id+back+.1);
-    const pace=road.pace[back]??=paceWay(way,speed,!!back), loop=pace.total+1300;
+    const pace=road.pace[back]??=paceWay(way,speed,{back:!!back}), loop=pace.total+1300;
     const t=clock*speed+loop*(j/8+.09*hashed(k+.3)), round=Math.floor(t/loop), run=t-loop*round;
     if (run>=pace.total || hashed(k+17*round+.8)<.35) return null;
     const s=pace.metres(run);
@@ -812,7 +818,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
       }
       for (const {trip,i} of route.crew ?? []) {
         const {car:own,person}=tripAt(trip,clock);
-        if (own && !trip.mate && seen(own,700)) car({...own,lights:own.moving ? 1 : 0,brake:own.backwards ? 1 : 0,paint:paints[(3*trip.n+1)%paints.length]});
+        if (own && !trip.mate && seen(own,700)) car({...own,lights:own.moving ? 1 : 0,brake:own.backwards || own.brake ? 1 : 0,paint:paints[(3*trip.n+1)%paints.length]});
         if (person && !person.water && seen(person,160)) {
           shade(person.x,person.z,person.yaw,[.17,.11,.05,1.62*(1-.3*(person.kneel??0))]);
           if (person.carry===1) shade(person.x+.3*Math.cos(person.yaw),person.z-.3*Math.sin(person.yaw),person.yaw,[.05,.95,.75,1.25]);
