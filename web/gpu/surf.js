@@ -247,9 +247,10 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   v.look=vec4f(cover,select(0.,1.,mist),f32(hash(i)&1023u)/1023.,1.-exp(-away*sea.haze.w));
   // Drops pass light on forward, so they glow against the sun: half of it scattered evenly
   // among the drops, half in one Henyey-Greenstein lobe of g = .7, the mean of 1 over the sphere.
-  // Seen against a low sun a thin veil of spray shines brighter than the foam it left.
+  // Seen against a low sun a thin veil of spray shines brighter than the foam it left. The lobe
+  // is cut at 4, about 28 degrees off the sun: closer in, a camera exposed for the beach clips.
   let ahead=dot(normalize((transpose(mat3x3f(sea.view[0].xyz,sea.view[1].xyz,sea.view[2].xyz))*eye)),sea.sun.xyz);
-  let lobe=min(7.,.51/pow(1.49-1.4*ahead,1.5));
+  let lobe=min(4.,.51/pow(1.49-1.4*ahead,1.5));
   // Deep in the cloud little light arrives. Its top and its rim are bright.
   let open=mix(select(.72,.94,mist),1.,smoothstep(-.1,.5*max(.6,sea.wind.z),d.at.y-ground))*(.86+.28*f32(hash(i+77u)&255u)/255.);
   v.light=vec4f((sea.sky.rgb*vec3f(.66,.72,.76)+sea.sunlight.rgb*vec3f(.42,.40,.355)*sun*(.45+.55*lobe))*open*select(1.,1.3,mist),smoothstep(1.5,5.,wide));
