@@ -559,6 +559,11 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   // Beside the break they may widen by a seventh of the way.
   rows.slice(1).forEach((d,i)=>{ if (d>-30 && d<80) assert.ok(step[i]<.7+Math.max(0,5.9-rows[i],d-46.4)/7,`${step[i]} m between rows at ${d} m`); });
   assert.ok(rows[0]<-1300 && rows[rows.length-1]>1180);
+  // onCrest() in ocean.js works out from two numbers where the rows lie.
+  rows.forEach((d,i)=>{
+    const j=i-shares[0]-shares[1], at=j<0 ? j*rows.pitch : rows.pitch*Math.expm1(rows.growth*j)/Math.expm1(rows.growth);
+    if (i>=shares[0]) assert.ok(Math.abs(d-46.32-at)<.01,`row ${i} at ${d} m`);
+  });
 }
 // The scene is drawn from web/gpu/shaders.json, translated from this GLSL. A shader that was
 // changed here and not translated again would leave the page without its 3D view.

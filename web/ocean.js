@@ -1107,6 +1107,8 @@ vec3 lipPoint(out vec3 normal,out vec4 water,out float whole){
   return place.xyz-position.z*place.w*faces.xyz-root*vec3(0.,.05,.07);
 }`;
 
+// The even rows of the sea's grid: from how many metres out to sea, and over how many. See seaRows().
+const surfRows={near:6,wide:40.32};
 // Uneven crest, drawn only. Boards keep following the smooth surface.
 const ragShader=`
 vec2 crestRag(float x,float m){
@@ -1114,7 +1116,7 @@ vec2 crestRag(float x,float m){
   return vec2(.55*sin(a)+.30*sin(b)+.25*sin(c),.935*cos(a)+1.17*cos(b)+.21*cos(c));
 }`;
 const surface = waves + ragShader + `
-attribute vec2 spacing;
+attribute vec2 spacing, evenRows;
 uniform sampler2D bathymetry;
 uniform vec4 bedFrame;
 uniform float lateral, tide;
@@ -1129,9 +1131,29 @@ varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam,impactFoam,frontAge,section;
 varying vec3 spilled;
+// A crest runs through the rows of the grid at a slant. Between two rows it would be cut off, and
+// the notches would run along the wave as it comes in. So all rows around a crest move by up to half
+// a row, until one of the rows of seaRows() lies on it. Where the crest goes over to the next
+// row, the quads are split from corner to corner. That has to be the way it runs, hence the mirror.
+vec3 onCrest(){
+  vec3 p=vec3(incidence.x>0. ? -position.x : position.x,position.yz);
+  float rate=k*incidence.y, d=-p.z, c=d;
+  if(incidence.y<.3) return p;
+  float m=6.2831853*floor(phaseAt(p.x,d,clock)/6.2831853+.5);
+  for(int i=0;i<3;i++) c-=(phaseAt(p.x,c,clock)-m)/rate;
+  float off=c-d, reach=min(20.,3.14159265/rate);
+  // Even rows through the break, then each one wider than the last by the same factor.
+  float pitch=evenRows.x, growth=evenRows.y, past=c-${(surfRows.near+surfRows.wide).toFixed(2)};
+  float row=past<0. ? floor(past/pitch+.5)*pitch
+    : pitch*(exp(growth*floor(log(1.+past*(exp(growth)-1.)/pitch)/growth+.5))-1.)/(exp(growth)-1.);
+  float held=(1.-smoothstep(.4*reach,.85*reach,abs(off)))*smoothstep(${surfRows.near.toFixed(1)},${(surfRows.near+2).toFixed(1)},c)*(1.-smoothstep(55.,65.,c));
+  p.z-=held*(past-row);
+  return p;
+}
 void main() {
+  vec3 base=onCrest();
   // xy follows the riding line. xz includes the measured shoreline bend.
-  rest=vec3(position.xz,position.z-(halfWidth>0. ? contour(position.x) : 0.));
+  rest=vec3(base.xz,base.z-(halfWidth>0. ? contour(base.x) : 0.));
   // The point itself, one beside it and one behind it. As a loop the wave is
   // compiled once instead of five times, which is most of the wait on a first
   // visit. Both cross-shore samples use the same crest anchor.
@@ -1140,13 +1162,15 @@ void main() {
   float height;
   for(int i=0;i<2;i++){
     vec3 at;
-    vec4 jet=localJet(position+vec3(i==0 ? 0. : .05,0.,0.),at);
+    vec4 jet=localJet(base+vec3(i==0 ? 0. : .05,0.,0.),at);
+    // The wind sea comes on top at the end. Left in here, it would put a step into the crest.
+    at.y-=lifted;
     if(i==0){ j=jet; C=at; } else { adjacent=jet; right=at; }
   }
   for(int i=0;i<3;i++){
     vec4 bent;
     float tall, age, landed;
-    vec3 p=unfolded(position+vec3(i==1 ? .05 : 0.,0.,i==2 ? .05 : 0.),clock,spacing,bent,tall,age);
+    vec3 p=unfolded(base+vec3(i==1 ? .05 : 0.,0.,i==2 ? .05 : 0.),clock,spacing,bent,tall,age);
     p.y-=lifted;
     if(i==0){ section=seam; open=vec3(spill,lifted); }
     p=receiverAt(p,i==1 ? right : C,i==1 ? adjacent : j,bent,landed);
@@ -1158,8 +1182,8 @@ void main() {
   world.y+=open.z;
   float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
   float ragged=.04*height*smoothstep(.72,.97,cos(crest.x))*smoothstep(.6,1.4,height)
-    *(1.-smoothstep(55.,80.,abs(position.x)));
-  vec2 rag=ragged*crestRag(position.x,peakAt);
+    *(1.-smoothstep(55.,80.,abs(base.x)));
+  vec2 rag=ragged*crestRag(base.x,peakAt);
   world.y+=rag.x;
   swellNormal=normalize(swellNormal-vec3(rag.y*swellNormal.y,0.,0.));
   // Water cannot fall below its own bed. Over ledges beside the surveyed break
@@ -1174,8 +1198,8 @@ void main() {
   // Horizontal compression drives whitecaps. X stays fixed, so the
   // determinant of the horizontal displacement map is just dz/dz0.
   // Old bubbles can spread into a gap between breaking sections.
-  float beach=halfWidth>0. ? 1.-smoothstep(400.,465.,abs(position.x)) : 1.;
-  float db=(-position.z-bankAt(position.x))/max(1.,.21*excursion);
+  float beach=halfWidth>0. ? 1.-smoothstep(400.,465.,abs(base.x)) : 1.;
+  float db=(-base.z-bankAt(base.x))/max(1.,.21*excursion);
   spilled=vec3(open.xy,.4*smoothstep(1.4,3.2,face)*beach*(1.-smoothstep(-16.,0.,db)));
   sourceFoam=max(smoothstep(.04,.55,max(crest.y,crest.z)),spilled.z);
   crest.y *= .18+.82*compression(dz.z);
@@ -7613,7 +7637,7 @@ const landFilter=typeof matchMedia==='function' && matchMedia('(pointer:coarse)'
 // quarter of that it loses its face, and with ten metres, as on slow phones on 30 December 2026, it
 // is gone and people ride on flat water. So a cheaper grid saves columns and outer rows, never these.
 function seaRows(shore,surf,sea) {
-  const near=6, wide=40.32, pitch=wide/surf;
+  const {near,wide}=surfRows, pitch=wide/surf;
   // The growth with which n rows span this far and start as wide as those in the break.
   const growth=(n,span)=>{
     let low=1e-4, high=.4;
@@ -7626,7 +7650,7 @@ function seaRows(shore,surf,sea) {
     rows.push(j<shore ? near-504*Math.expm1((shore-j)*back)/Math.expm1(shore*back)-900*(1-u*u*(3-2*u))
       : j<=shore+surf ? near+(j-shore)*pitch : near+wide+1139.68*Math.expm1((j-shore-surf)*out)/Math.expm1(sea*out));
   }
-  return rows;
+  return Object.assign(rows,{pitch,growth:out});
 }
 // Columns, rows as above, and how many metres to each side the columns stand close.
 const seaGrids={fine:[[760,[52,192,108],74],[420,[44,96,84],74]],phone:[[360,[52,96,108],66],[232,[44,72,66],66]],slow:[170,[40,60,46],66]};
@@ -7764,7 +7788,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
     pos.setXYZ(i,u*(middle+(580+Math.abs(d)*4)*u*u+320*T.MathUtils.smoothstep(Math.abs(u),.86,1)+reach),0,
                -d+(j<rows/2 ? skirt : -skirt));
   }
-  const spacing=new Float32Array(pos.count*2);
+  const spacing=new Float32Array(pos.count*2), even=new Float32Array(pos.count*2);
   for (let i=0;i<pos.count;i++) {
     const col=i%(columns+1), row=Math.floor(i/(columns+1));
     const left=col ? i-1 : i, right=col<columns ? i+1 : i;
@@ -7772,12 +7796,15 @@ function oceanScene(T, canvas, opened, createRenderer) {
     spacing[i*2]=Math.max(pos.getX(i)-pos.getX(left),pos.getX(right)-pos.getX(i))+
       Math.max(Math.abs(pos.getX(above)-pos.getX(i)),Math.abs(pos.getX(below)-pos.getX(i)));
     spacing[i*2+1]=Math.max(pos.getZ(i)-pos.getZ(above),pos.getZ(below)-pos.getZ(i));
+    even.set([lines.pitch,lines.growth],i*2);
   }
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
+  grid.setAttribute('evenRows',new T.BufferAttribute(even,2));
   meshInCells(T,grid,14,9);
-  // The bay bends the rows, waves move the water to and fro, up and down.
+  // The bay bends the rows, waves move the water to and fro, up and down. For the mirror see onCrest().
   grid.shifted=box=>{
-    const {bay,halfWidth,excursion,face}=uniforms, {min,max}=box, high=1.6*face.value+2, wide=excursion.value+8;
+    const {bay,halfWidth,excursion,face,incidence}=uniforms, {min,max}=box, high=1.6*face.value+2, wide=excursion.value+8;
+    if (incidence.value.x>0) [min.x,max.x]=[-max.x,-min.x];
     let near=Infinity, far=-Infinity;
     for (let i=0;i<=4;i++) { const bend=bendAt(bay.value,halfWidth.value,min.x+(max.x-min.x)*i/4); near=Math.min(near,bend); far=Math.max(far,bend); }
     min.set(min.x-1,-high,min.z-far-wide);
