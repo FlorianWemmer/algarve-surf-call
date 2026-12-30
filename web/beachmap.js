@@ -677,6 +677,7 @@ function beachMap(host, opts) {
     const far = Math.max(m.box[3], ...m.peaks.flatMap(q => light.map(i => outer(q, i)[1] + 70))), tall = far - near;      // the same frame all day
     const u = m.peaks.map(q => q.p[0]);
     if (w < 520) {                                                // small screens: closer in, what lies further off is cut by the edge
+      const back = Math.min(...[m.in[1], m.stand?.[1], ...m.peaks.map(q => q.p?.[1]), ...m.no.map(q => q.p?.[1] - (q.r || 0))].filter(Number.isFinite)) - 70; if (Number.isFinite(back)) near = Math.max(near, back);      // the land from just behind the way back
       const v = S.level === "beginner" && m.stand ? [m.stand[0] - 60, m.stand[0] + 60, ...m.no.filter(q => q.k === "rip").map(q => q.p[0])] : [...u, m.in[0], ...(m.way ? [m.hint[0][0]] : []), ...m.no.filter(q => q.k === "rip").map(q => q.p[0])], a = Math.min(...v), b = Math.max(...v), pad = Math.max(60, arms * (b - a) / (w - 2 * arms));
       [l, r] = [a - pad, b + pad];
       for (const q of [...m.no, ...m.no]) if (q.r) {                            // but the edge of every rock zone stays in sight where that is possible
@@ -692,7 +693,9 @@ function beachMap(host, opts) {
     for (const x of S.level === "beginner" ? m.stand ? [m.stand[0]] : [] : u) { const pad = arms * (r - l) / w; l = Math.min(l, x - pad); r = Math.max(r, x + pad); }
     const wide = r - l;
     const ratio = S.ratio || clamp(tall / wide * 1.12, w < 520 ? .82 : .58, w < 520 ? 1.08 : .7);
-    const h = Math.max(Math.round(w * ratio), S.tall || 0), d = Math.min(3, (doc.defaultView || window).devicePixelRatio || 1);
+    let h = Math.max(Math.round(w * ratio), S.tall || 0);
+    if (w < 520 && !S.ratio && !S.tall) h = Math.max(Math.round(w * .8), Math.min(h, Math.round(tall * (w - 16) / wide + 64)));      // a phone: the water and a strip of sand, not the cliffs behind
+    const d = Math.min(3, (doc.defaultView || window).devicePixelRatio || 1);
     k = Math.min((w - 16) / wide, (h - 16) / tall);
     cu = (l + r) / 2;
     const spare = h / k - tall;                                    // room left over: down to the car park when that is near, otherwise shared
