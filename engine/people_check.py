@@ -48,14 +48,14 @@ def page():
             v[zero + 9:zero + 14] = [None] * 5              # shorter gaps are filled from the hours beside them
     warn = {"until": "2027-01-03T00:00", "list": [{"area": "FAR", "kind": "waves", "level": c, "from": f"{MADE_UP}T{a}:00", "to": f"{MADE_UP}T{b}:00"} for c, a, b in (("orange", "10", "12"), ("red", "14", "15"))]
             + [{"area": "FAR", "kind": "waves", "level": "orange", "from": f"{ORANGE}T00:00", "to": f"{ORANGE}T23:59"}]}
-    keep = build.learn.corrections, build.last_call, trip.settings, session.warnings, build.crowd.learned
+    keep = build.learn.corrections, trip.settings, session.warnings, build.crowd.learned
     build.learn.corrections = lambda raw, today: {"height": {}, "daily": {}, "quality": {}, "closes": {}, "log": [], "score": None}
-    build.last_call, trip.settings, session.warnings = (lambda day: {}), (lambda: {"first": "2026-12-27", "last": "2027-01-10"}), (lambda now=None: warn)
+    trip.settings, session.warnings = (lambda: {"first": "2026-12-27", "last": "2027-01-10"}), (lambda now=None: warn)
     build.crowd.learned = lambda: {}
     try:
         return json.loads(json.dumps(build.main(NOW, raw=raw, write=False)))
     finally:
-        build.learn.corrections, build.last_call, trip.settings, session.warnings, build.crowd.learned = keep
+        build.learn.corrections, trip.settings, session.warnings, build.crowd.learned = keep
 
 
 def small(D):
@@ -182,7 +182,7 @@ def rules(D):
 def replay(n=30):
     """The same rules on stored winter days. No crowds and no diary there."""
     spots, H = model.load_spots(), list(range(7, 19))
-    P = recommend.constants(spots, {}, {s["id"]: 0 for s in spots}, build.DRIVE_COST, build.MIN_SCORE)
+    P = recommend.constants(spots, {}, {s["id"]: 0 for s in spots}, build.MIN_SCORE)
     days = [d for d in sorted(backtest.stored()) if d[5:7] in ("11", "12", "01", "02", "03") and d >= "2021-10"]
     days = days[::max(1, len(days) // n)][:n]
     tally, rows = {k: collections.Counter() for k in ALL}, []

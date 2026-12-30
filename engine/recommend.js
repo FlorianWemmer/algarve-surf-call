@@ -12,8 +12,8 @@ function recommend(D) {
   const P = D.people, H = D.hours, ROW = {beginner: 6, advanced: 7, expert: 8, intermediate: 10}, LEARNING = ["beginner", "intermediate"];
   const NAME = {fish: "a fish", shortboard: "a shortboard", hybrid: "a hybrid", longboard: "a longboard", foam: "a foam board"};
   const SHUT = "Stay out: official warning or thunder.";
-  const drive = {}, name = {}, place = {}, ids = D.spots.map(s => s.id);
-  D.spots.forEach((s, k) => { drive[s.id] = s.drive; name[s.id] = s.name; place[s.id] = k; });
+  const name = {}, place = {}, ids = D.spots.map(s => s.id);
+  D.spots.forEach((s, k) => { name[s.id] = s.name; place[s.id] = k; });
 
   const lerp = (x, pts) => {
     if (x <= pts[0][0]) return pts[0][1];
@@ -123,17 +123,18 @@ function recommend(D) {
 
   // Every beach worth it for this person: [value, spot, first place, last place + 1, score], best first.
   function all(q, day) {
-    const at = light(day), out = [];
+    const at = light(day), out = [], risky = {};
     for (const id of ids) {
       const fit = at.map(n => { const x = barred(q, day, id, n) ? null : hour(q, day, id, n); return x && x[0]; });
       const w = stretch(fit, at);
       if (!w) continue;
       const score = one(total(fit.slice(...w)) / (w[1] - w[0]));
       if (score < P.levels[q.level].least) continue;
-      const cost = lerp(drive[id], P.drive_cost) + P.spots[id].unseen + wait(q, day, id, at[w[0] + Math.floor((w[1] - w[0]) / 2)]);
+      const cost = P.spots[id].unseen + wait(q, day, id, at[w[0] + Math.floor((w[1] - w[0]) / 2)]);
+      risky[id] = at.slice(...w).some(n => day.current?.[id]?.[n]?.[2] === 3);
       out.push([score - cost, id, at[w[0]], at[w[1] - 1] + 1, score]);
     }
-    return out.sort((x, y) => y[0] - x[0]);
+    return out.sort((x, y) => risky[x[1]] - risky[y[1]] || y[4] - x[4] || y[0] - x[0]);      // a dangerous current last, then the score; a full line-up or an unseen beach only breaks ties. No drive time (Florian, 30 Dec 2026)
   }
 
   function best(who, day) {
@@ -176,7 +177,7 @@ function recommend(D) {
           const v = who.map((id, k) => mean(k, id));
           if (v.some((x, k) => x < Math.max(least, P.levels[Q[go[k]].level].least))) continue;
           if (now != null && who.some(id => H[at[a]] + size - arrival(id, now) < 1)) continue;
-          const low = Math.min(...v), cost = Math.max(...who.map(id => lerp(drive[id], P.drive_cost) + P.spots[id].unseen));
+          const low = Math.min(...v), cost = Math.max(...who.map(id => P.spots[id].unseen));
           const value = low + G.mean * total(v) / v.length - G.short * Math.max(0, G.want - low) - cost + (new Set(who).size === 1 ? G.same_beach : 0);
           if (!top || value > top.value + 1e-9) top = {value, area, a, size, who, v};
         }
@@ -224,7 +225,7 @@ function recommend(D) {
       }
       const good = scores.map((x, i) => x >= least[i]), liked = scores.filter((_, i) => good[i]);
       const score = solo ? scores[0] : liked.length ? one(total(liked) / liked.length) : Math.max(...scores);
-      const cost = lerp(drive[id], P.drive_cost) + P.spots[id].unseen + Math.max(...suits.map(i => wait(Q[i], day, id, a + Math.floor((b - a) / 2))));
+      const cost = P.spots[id].unseen + Math.max(...suits.map(i => wait(Q[i], day, id, a + Math.floor((b - a) / 2))));
       const first = own && id === lead[0] ? 50 : 0;              // our call stays on top as long as it can be reached. Then every beach starts equal
       return {spot: id, ok: liked.length > 0, score, from: H[a], to: H[b - 1] + 1, until: until(day, H[b - 1] + 1), scores, good, reasons: Q.map(q => reason(q, day, id, a, b)), value: score - cost + first};
     };
