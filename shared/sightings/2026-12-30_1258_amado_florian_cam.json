@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-30",
+ "from": "12:58",
+ "to": "13:03",
+ "spot": "amado",
+ "face_m": 2.0,
+ "small_m": 1.0,
+ "shape": "open",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "wave_s": 15.5,
+ "crowd": 17,
+ "waves_seen": 9,
+ "waves_closed": 0,
+ "waves_open": 3,
+ "lip": "throwing",
+ "short": "Live 13:00, low tide: open lefts, 2 m at the north peak, 17 out.",
+ "notes": "Blind reader. 2.0 +-0.7 m at the north peak, 1.5 mid-beach; 6 of 9 unclear because the camera pans. Curling lips on both bars; one set wave closed its left side over 50 m but kept a right shoulder. Contradicts my single still at 12:48 that looked like walls closing across the bay.",
+ "by": "Florian",
+ "predicted_m": 1.79,
+ "model_m": 1.99
+}

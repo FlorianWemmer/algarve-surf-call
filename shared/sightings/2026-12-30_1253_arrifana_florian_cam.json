@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-30",
+ "from": "12:53",
+ "to": "12:58",
+ "spot": "arrifana",
+ "face_m": 1.5,
+ "small_m": 0.8,
+ "shape": "closing",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "wave_s": 15,
+ "crowd": 22,
+ "waves_seen": 7,
+ "waves_closed": 3,
+ "waves_open": 1,
+ "lip": "soft",
+ "short": "Live 12:55, low tide: 1.5 m sets closing on the outer bar, 22 out.",
+ "notes": "Blind reader. Size +-0.5 m, no standing rider to measure; 3 unclear. All three closers were main sets, none dumped on the sand; the one open wave was a left. Sample small (4 clear waves). Reader may have glimpsed a period of about 13 s on the provider page, no wave height.",
+ "by": "Florian",
+ "predicted_m": 1.25,
+ "model_m": 1.37
+}
