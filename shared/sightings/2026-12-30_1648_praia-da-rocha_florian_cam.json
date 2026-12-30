@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-30",
+ "from": "16:48",
+ "to": "16:50",
+ "spot": "praia-da-rocha",
+ "face_m": 0.5,
+ "small_m": 0.4,
+ "shape": "closing",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "waves_seen": 6,
+ "waves_closed": 6,
+ "waves_open": 0,
+ "lip": "throwing",
+ "short": "Live 16:49: 0.5 m shore dump, nothing rideable, nobody out.",
+ "notes": "Blind reader, short look. Size +-0.2 m against people walking at the waterline, not by camera height. All six waves dumped straight onto the sand along long lines. About 70% of the beach in view, one dark dot offshore not identified.",
+ "by": "Florian",
+ "predicted_m": 0.76,
+ "model_m": 0.74
+}

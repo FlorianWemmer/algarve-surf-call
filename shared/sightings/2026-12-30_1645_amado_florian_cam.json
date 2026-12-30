@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-30",
+ "from": "16:45",
+ "to": "16:48",
+ "spot": "amado",
+ "face_m": 2.0,
+ "small_m": 1.3,
+ "shape": "mixed",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 5,
+ "waves_seen": 7,
+ "waves_closed": 3,
+ "waves_open": 1,
+ "lip": "throwing",
+ "short": "Live 16:46, mid tide: 2.0 m, inner bar closing, sets partly open, 5 out.",
+ "notes": "Blind reader. Size +-0.6 m, only one close-up with riders as scale; the camera pans through four views. Closed: 1 main set, 2 waves in between on the inner bar, none on the sand. 3 unclear, among them an outer set breaking along about 100 m with a rider escaping at the edge of the picture. Logged mixed, not closing: an open wave and a rider escaping were seen. Light going grey by 16:47.",
+ "by": "Florian",
+ "predicted_m": 1.96,
+ "model_m": 1.96
+}

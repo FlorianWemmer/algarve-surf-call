@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-30",
+ "from": "16:40",
+ "to": "16:44",
+ "spot": "arrifana",
+ "face_m": 1.7,
+ "small_m": 1.1,
+ "shape": "open",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "wave_s": 14,
+ "crowd": 45,
+ "waves_seen": 8,
+ "waves_closed": 0,
+ "waves_open": 6,
+ "lip": "throwing",
+ "short": "Live 16:42, mid tide rising: 1.7 m lefts peeling, none closing, about 45 out.",
+ "notes": "Blind reader. Size +-0.5 m: against a standing rider 2.0-2.4 m, against surfers sitting and paddleboarders 1.2-1.6 m; middle given. 2 unclear. Lefts from the south peak with 4-6 s shoulders, a few A-frames; only inside waves closed. Lip between soft and throwing. Timer 14 s on two lines (236 s). About 90% of the bay in view. Overcast, no glare.",
+ "by": "Florian",
+ "predicted_m": 1.46,
+ "model_m": 1.33
+}
