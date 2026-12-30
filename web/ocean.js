@@ -1633,13 +1633,15 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step;uniform float grade,vivid,lift,keep;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step;uniform vec3 balance;uniform float grade,vivid,lift,keep,seed;varying vec2 at;'+fragmentShader});
+  // RGB: what exceeds white, for the glare. A: the light of the picture, squared display
+  // colours as linear light, whose last mip is the mean for the flare of the lens in develop.
   const bright=pass(`
-    vec3 over(vec2 p){vec3 c=min(texture2D(frame,p).rgb,vec3(3.));return max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b)));}
-    void main(){gl_FragColor=vec4(.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.))),1.);}`);
+    vec4 over(vec2 p){vec3 c=min(texture2D(frame,p).rgb,vec3(3.));return vec4(max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b))),dot(c*c,vec3(.2126,.7152,.0722)));}
+    void main(){gl_FragColor=.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.)));}`);
   // Scalable ambient obscurance (McGuire et al. 2012): eight taps on a spiral,
   // each asking how far that point rises above the plane of this one. A 4 x 4
   // turn of the spiral is averaged out by the next pass.
@@ -1674,15 +1676,28 @@ function finish(T,renderer,fine) {
       gl_FragColor=vec4(vec3(sum/all),1.);
     }`);
   const develop=pass(`
+    // Interleaved gradient noise (Jimenez 2014), a new pattern every frame.
     float hash(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
     void main(){
       vec3 c=min(texture2D(frame,at).rgb,vec3(3.));
       // What is shut in loses skylight first and keeps a little of its colour.
       if(occlusion>0.) c*=mix(vec3(1.),mix(vec3(.12,.19,.25),vec3(1.),texture2D(shut,at).r),occlusion);
       c+=.55*textureLod(glare,at,1.5).rgb+.5*textureLod(glare,at,3.2).rgb+.4*textureLod(glare,at,4.8).rgb;
-      // A shoulder above .7 and a slight toe, close to a camera curve.
-      vec3 high=max(c-.70,0.);
-      c=min(c,.70)+.30*(1.-exp(-high/.30));
+      // Veiling glare: a small lens scatters about 2% of the picture's mean light over all of
+      // it, so nothing in daylight is quite black.
+      c=sqrt(c*c+.02*textureLod(glare,vec2(.5),14.).a);
+      // The white balance of a camera, set in end().
+      c*=balance;
+      // A shoulder above .7 and a slight toe, close to a camera curve. The shoulder works on the
+      // brightest channel and keeps the hue; what it compresses fades towards white, as in
+      // Khronos PBR Neutral (2024), which like these colours leaves everything below it as it
+      // is. A shoulder on each channel apart turned a pale blue sky cyan, hue 263 to 242, where
+      // 105 clear-sky photos of these beaches show 266. Greys and foam come out as before.
+      float peak=max(c.r,max(c.g,c.b));
+      if(peak>.70){
+        float rolled=.70+.30*(1.-exp((.70-peak)/.30)), excess=peak-rolled;
+        c=mix(c*(rolled/peak),vec3(rolled),1.-exp(-excess*sqrt(excess)));
+      }
       c=mix(c,c*c*(3.-2.*c),.22);
       // Colour and brightness after photos of these beaches, paler under cloud.
       // The coast map keeps its own.
@@ -1694,21 +1709,55 @@ function finish(T,renderer,fine) {
       // A shutter that stays open a little longer than one frame. Crisp foam
       // that jumps several pixels between frames otherwise reads as judder.
       if(keep>0.) c=mix(c,texture2D(past,at).rgb,keep);
-      gl_FragColor=vec4(c+(hash(gl_FragCoord.xy)-.5)/255.,1.);
+      // A triangular dither of up to one step either way, moving with every frame: no bands in
+      // the pale sky and no pattern that stays. Its spread, .41 of a step, is the fine noise in
+      // the skies of the surf-guide photos (.14 to .39 of 255 at their size).
+      vec2 p=gl_FragCoord.xy+5.588238*seed;
+      gl_FragColor=vec4(c+(hash(p)+hash(p.yx+vec2(47.,13.))-1.)/255.,1.);
     }`);
   const show=pass('void main(){gl_FragColor=vec4(texture2D(past,at).rgb,1.);}');
+  // Temporal anti-aliasing while the camera rests, on computers. Each picture is taken a part of
+  // a pixel aside (Halton 2, 3) and folded into the ones before, which are first drawn into the
+  // spread of the new picture round each pixel (variance clipping, Salvi 2016), so that breaking
+  // water and riders leave no trail. It steadies the glitter on the ripples and the thin edges
+  // of foam, which at rest flicker from pixel to pixel: the plainest sign of a computer picture.
+  const resolve=pass(`
+    vec3 ycocg(vec3 c){return vec3(.25*c.r+.5*c.g+.25*c.b,.5*c.r-.5*c.b,-.25*c.r+.5*c.g-.25*c.b);}
+    vec3 near(vec2 p){return ycocg(min(texture2D(frame,p).rgb,vec3(3.)));}
+    void main(){
+      vec3 c=near(at), a=near(at+vec2(texel.x,0.)), b=near(at-vec2(texel.x,0.)), d=near(at+vec2(0.,texel.y)), e=near(at-vec2(0.,texel.y));
+      vec3 mean=(c+a+b+d+e)/5., spread=sqrt(max((c*c+a*a+b*b+d*d+e*e)/5.-mean*mean,0.))+.002;
+      vec3 h=ycocg(texture2D(past,at).rgb)-mean, r=abs(h)/spread;
+      h=mix(mean+h/max(1.,max(r.x,max(r.y,r.z))),c,keep);
+      gl_FragColor=vec4(h.x+h.y-h.z,h.x+h.z,h.x-h.y-h.z,1.);
+    }`);
+  const history=fine ? [0,1].map(()=>new T.WebGLRenderTarget(1,1,{type,depthBuffer:false})) : [];
+  let rested=0;
   // The last picture and the one being made, swapped every frame.
   let films=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{depthBuffer:false})), exposed=false, age=0, hollowed=false;
   const size=new T.Vector2();
   return {
-    passes:[bright,occlude,smoothen,develop,show].map(m=>new T.Mesh(quad.geometry,m)),
+    passes:[bright,occlude,smoothen,develop,show,...fine ? [resolve] : []].map(m=>new T.Mesh(quad.geometry,m)),
     // still: the camera has not moved, so the corners of the last pictures are where they were.
-    begin(still) {
+    // camera: the camera of this picture, moved aside by a part of a pixel while it rests.
+    begin(still,camera) {
       renderer.getDrawingBufferSize(size);
+      rested=fine && still && camera ? rested+1 : 0;
+      if (rested) {
+        // Halton points in (-.5,.5) of a pixel, eight before they repeat.
+        const k=rested%8+1, halton=b=>{ let f=1, r=0; for (let i=k;i>0;i=Math.floor(i/b)) { f/=b; r+=f*(i%b); } return r-.5; };
+        const P=camera.projectionMatrix.elements;
+        P[8]+=2*halton(2)/size.x;
+        P[9]+=2*halton(3)/size.y;
+        camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+      }
       if (frame.width!==size.x || frame.height!==size.y) {
         frame.setSize(size.x,size.y);
         glare.setSize(Math.max(1,size.x>>2),Math.max(1,size.y>>2));
         for (const f of films) f.setSize(size.x,size.y);
+        for (const f of history) f.setSize(size.x,size.y);
+        resolve.uniforms.texel.value.set(1/size.x,1/size.y);
+        rested=Math.min(rested,1);
         for (const f of hollow) f.setSize(Math.max(1,size.x>>1),Math.max(1,size.y>>1));
         occlude.uniforms.texel.value.set(1/size.x,1/size.y);
         smoothen.uniforms.step.value.set(1/hollow[0].width,1/hollow[0].height);
@@ -1721,8 +1770,20 @@ function finish(T,renderer,fine) {
     },
     // keep is the share of the last picture, 0 for a sharp single one.
     // view is the camera for the occlusion, or null without it.
-    end(grade,low,keep,cloud,view) {
+    // tint and direct: the light of the hour (hourLight()) and the share of the sun that gets through.
+    end(grade,low,keep,cloud,view,tint,direct=0) {
       develop.uniforms.grade.value=grade;
+      // A camera balances the light it sees, sun and sky as they fall on something white. Surf-guide
+      // photos keep their whites neutral from red to green at any hour (a* 0) and a little warm
+      // with a low sun (b* +6 under 8 degrees, +3 to 15, 0 above): so nine tenths of the red cast
+      // go and a fifth of the yellow. Without it white water at sunset came out pink, a* +10 to +16.
+      const balance=develop.uniforms.balance.value.set(1,1,1);
+      if (tint) {
+        const light=[0,1,2].map(i=>.45*tint[6].getComponent(i)+.6*direct*tint[5].getComponent(i));
+        const white=.2126*light[0]+.7152*light[1]+.0722*light[2], gain=light.map((x,i)=>1+(white/x-1)*[.9,0,.2][i]);
+        balance.set(...gain.map(x=>1+(x/gain[1]-1)*grade));
+      }
+      develop.uniforms.seed.value=(develop.uniforms.seed.value+1)%64;
       develop.uniforms.vivid.value=1.02-.04*low-.10*cloud;
       develop.uniforms.lift.value=.05;
       const draw=(material,target)=>{ quad.material=material; renderer.setRenderTarget(target); renderer.render(quad,eye); };
@@ -1736,6 +1797,15 @@ function finish(T,renderer,fine) {
         smoothen.uniforms.shut.value=hollow[0].texture;
         draw(smoothen,hollow[1]);
         develop.uniforms.shut.value=hollow[1].texture;
+      }
+      develop.uniforms.frame.value=frame.texture;
+      if (rested) {
+        // The first picture at rest starts the series alone.
+        resolve.uniforms.past.value=history[0].texture;
+        resolve.uniforms.keep.value=rested>1 ? .15 : 1;
+        draw(resolve,history[1]);
+        develop.uniforms.frame.value=history[1].texture;
+        history.reverse();
       }
       develop.uniforms.past.value=films[0].texture;
       develop.uniforms.keep.value=exposed ? keep : 0;
@@ -1918,13 +1988,27 @@ function seaTiles(T,fine) {
 // The light of the hour, the same for sky, water, land and people (hourLight() below):
 // 0 brightness of the whole scene at dusk, 1 and 2 the horizon away from and towards the sun,
 // 3 the sky a hand above the horizon, 4 the sky high up, 5 sunlight, 6 light from the sky,
-// 7 the way to the sun over the ground, and how low it stands, 8 a closed cover, 0 to 1.
+// 7 the way to the sun over the ground, and how low it stands, 8 a closed cover, 0 to 1,
+// the sine of the sun's height, and how bright the haze round the sun is (aureole() below).
 const atmosphere = `
 uniform vec3 sceneTint[9];
 vec3 horizonLight(vec3 way){
   float side=.5+.5*dot(normalize(way.xz+1e-5),sceneTint[7].xz);
   return mix(sceneTint[1],sceneTint[2],side*side*mix(1.,side*side,sceneTint[7].y));
 }
+// The salt haze scatters sunlight forward: a bright aureole round the sun, in the sky and in
+// the air in front of anything that lies towards the sun. Cornette-Shanks phase with g=.75 for
+// maritime aerosol (Hillaire 2020). In a reference sky with optical depth .20 the excess over the
+// sky opposite the sun follows it within 2% for angles under 40 degrees: .10 of a white surface
+// times the phase at a sun 27 degrees high, .20 at 8. Linear light, added to squared display colours.
+// Webcams of Arrifana and Praia da Rocha show the sky 17 to 28 L* brighter towards the sun than
+// away from it, its chroma down to 2 to 5; through the develop pass this gives 18 to 25 and 4 to 5.
+vec3 aureole(vec3 way){
+  float e=sceneTint[8].y, c=dot(way,vec3(sceneTint[7].x*sqrt(max(0.,1.-e*e)),e,sceneTint[7].z))*inversesqrt(max(dot(way,way),1e-12));
+  float q=1.5625-1.5*c;
+  return sceneTint[5]*vec3(1.,.88,.64)*sceneTint[8].z*max(0.,(1.+c*c)/(q*sqrt(q))-1.);
+}
+vec3 farLight(vec3 way){ vec3 c=horizonLight(way); return sqrt(c*c+aureole(way)); }
 // Fade the air column out equally over the survey and distant sea
 // as the camera climbs into the overhead map.
 float regionalAir() { return 1.-smoothstep(1450.,6000.,cameraPosition.y); }
@@ -1945,7 +2029,7 @@ vec3 air(vec3 colour, vec3 point, float weight) {
   float haze=1.-exp(-range*dot(density,vec3(mix(.20,.34,sceneTint[8].x)/1200.,.00001356,1./2800.)));
   // A mirrored shore is exposed once, when the water is shaded.
   vec3 tint=cameraPosition.y<0. ? vec3(1.) : sceneTint[0];
-  return mix(colour,horizonLight(-path),weight*haze)*tint;
+  return mix(colour,farLight(-path),weight*haze)*tint;
 }`;
 
 // The same sky illuminates both the horizon and the Fresnel reflection.
@@ -1971,6 +2055,8 @@ vec3 sky(vec3 v,float pixel){
   float low=sceneTint[7].y;
   // Horizon, the band above it, the deep sky: the same horizon that the haze takes.
   vec3 c=mix(mix(horizonLight(v),sceneTint[3],1.-exp(-mix(8.5,13.,low)*h)),sceneTint[4],1.-exp(-mix(16.,24.,low)*h*h));
+  // The same aureole as in the haze, so that a far headland melts into the sky behind it.
+  c=sqrt(c*c+aureole(v));
   vec2 drift=windVelocity*clock/1200.;
   vec2 ray=v.xz/max(.055,h);
   float haze=smoothstep(.05,.23,h);
@@ -2027,7 +2113,8 @@ vec3 sky(vec3 v,float pixel){
   float wide=sun*sun; wide*=wide; wide*=wide;
   c+=sceneTint[5]*vec3(.34,.20,.10)*low*(1.-overcast)*wide*exp(-6.*h);
   float light=skySun*mix(1.,transmission,haze);
-  c+=light*sceneTint[5]*vec3(.95,.72,.48)*(.24*pow(sun,40.)+.34*pow(sun,1800.));
+  // The aureole above holds the wide glow, this is its core of a few degrees.
+  c+=light*sceneTint[5]*vec3(1.,.92,.80)*.34*pow(sun,1800.);
   if(pixel>0.) {
     // 1919 arcseconds across at 1 AU. The water shades its own direct glint.
     float radius=.004652;
@@ -6816,14 +6903,21 @@ function diffuseSky(code) {
   return code===3 || code>=45;
 }
 // The light of the hour as eight colours, in the order the shaders read them (atmosphere above).
-// By day deep blue and clear, in the morning fresh blue and peach, in the evening
-// night blue, rose and amber. All values are display colours.
+// By day a pale blue in salt haze, in the morning fresh blue and peach, in the evening
+// blue grey, rose and amber. All values are display colours.
+// Above the horizon the sky follows 105 clear-sky photos of these beaches: L* 63 (56 to 71),
+// chroma 17 to 21 (16 to 27), hue 266, and webcams of Arrifana, Luz and Praia da Rocha, whose
+// sky darkens by 4 to 19 L* from the horizon to the top. A reference sky with aerosol optical
+// depth .20 agrees: chroma 15 to 25, hue 264 to 276. Through the develop pass in finish() the
+// band and the high sky now give L* 77, 70, 65 and 63 at 8, 15, 25 and 90 degrees, chroma 16
+// to 23, hue 261 to 267. The deep blue they had, L* 40 to 28, chroma 56 to 63 and hue 285 to
+// 294 from 15 degrees up, is in neither.
 function hourLight(T,altitude,morning,clear) {
   const {smoothstep,lerp}=T.MathUtils;
-  const day=[[1,1,1],[.66,.80,.91],[.82,.89,.93],[.27,.56,.82],[.035,.24,.56],[1,1,1],[1,1,1]];
+  const day=[[1,1,1],[.66,.80,.91],[.82,.89,.93],[.667,.726,.808],[.474,.569,.697],[1,1,1],[1,1,1]];
   const low=morning
-    ? [[1,1,1],[.78,.76,.84],[1.0,.84,.70],[.63,.70,.84],[.13,.33,.62],[1.18,.90,.70],[.88,.92,1.02]]
-    : [[1,1,1],[.68,.57,.69],[1.0,.72,.50],[.57,.45,.62],[.105,.155,.38],[1.24,.83,.56],[.80,.76,.91]];
+    ? [[1,1,1],[.78,.76,.84],[1.0,.84,.70],[.63,.70,.84],[.41,.535,.70],[1.18,.90,.70],[.88,.92,1.02]]
+    : [[1,1,1],[.68,.57,.69],[1.0,.72,.50],[.57,.45,.62],[.30,.41,.59],[1.24,.83,.56],[.80,.76,.91]];
   // Warm from 16 degrees, full at 4. A little less under high cloud, only a trace of it in rain and fog.
   const w=(1-smoothstep(altitude,4,16))*clear;
   // Solar elevation in local time. Keep a readable blue floor by the end of nautical twilight.
@@ -8675,6 +8769,8 @@ function oceanScene(T, canvas, opened, createRenderer) {
         // Fade into regional lighting before the camera reaches cloud base.
         const shadow=(1-smoothstep(camera.position.y,600,1200))*(1-cloudTransmission());
         uniforms.directSun.value=uniforms.skySun.value*(1-.88*shadow);
+        // A cloud before the sun leaves the haze round it in shade too.
+        uniforms.sceneTint.value[8].z*=1-.88*shadow;
         ashore(coast,photo===beach ? texture : null,camera.position,Math.abs(Math.round(beach.x)),S.mode==='still' && S.stage ? behindCard : null);
         life.move(lineup,uniforms.clock.value,camera.position,camera.getWorldDirection(ahead));
         paddle(lineup);
@@ -8691,7 +8787,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       // Crossfade the two scales without interleaving their depth buffers.
       const swung=shot.eye.distanceTo(camera.position), turned=shot.turn.angleTo(camera.quaternion);
       shot.turn.copy(camera.quaternion);
-      film.begin(swung<1.e-3 && turned<1.e-4 && near===1 && moving);
+      film.begin(swung<1.e-3 && turned<1.e-4 && near===1 && moving,camera);
       if (near>0 && near<1) {
         overview.detail.value=1;
         renderer.continues=true;
@@ -8711,7 +8807,9 @@ function oceanScene(T, canvas, opened, createRenderer) {
       const keep=moving && !flight && ticked>0 && ticked<.06 ? .45*Math.exp(-ticked/.036)*Math.exp(-swung*9) : 0;
       shot.time=uniforms.clock.value;
       shot.eye.copy(camera.position);
-      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null);
+      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value);
+      // Take back the part of a pixel that begin() moved the camera, for all that is not drawn.
+      camera.updateProjectionMatrix();
       if (veil.left>0) {
         veil.mesh.material.uniforms.strength.value=smoothstep(veil.left/veil.length,0,1);
         renderer.autoClear=false;
@@ -9125,7 +9223,9 @@ function oceanScene(T, canvas, opened, createRenderer) {
     assign({value:localTint},hourLight(T,altitude,D.hours[S.hour]<13,code>=45 ? .3 : diffuse ? .85 : 1));
     // A closed cover takes more light away than a camera makes up for.
     if (diffuse) localTint[6].multiplyScalar(1.03);
-    localTint[8].setScalar(diffuse ? 1 : 0);
+    // The aureole of the reference sky (atmosphere above): .10 at 27 degrees, .20 at 8. A closed
+    // cover has none, its grey replaces the sky.
+    localTint[8].set(diffuse ? 1 : 0,Math.sin(elevation),diffuse ? 0 : uniforms.skySun.value*.063/(Math.max(0,Math.sin(elevation))+.176));
     localTint[7].set(Math.sin(sun),localTint[7].y,-Math.cos(sun));
     // The model gives meteorological direction from and wind speed in km/h.
     const from=(h[3]??0)*Math.PI/180-sceneBearing;
