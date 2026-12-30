@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-30",
+ "from": "07:58",
+ "to": "08:26",
+ "spot": "mareta",
+ "face_m": 0.5,
+ "approx": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "shape": "closing",
+ "dumps": true,
+ "crowd": 0,
+ "short": "seen live 08:00: about 0.5 m shorebreak dumping on the sand, glassy, nobody in.",
+ "notes": "Blind reader, live stream, about 18 looks, plus the 08:16 still. 0.3 to 0.7 m by camera height, hazy stream, nobody for scale. A wave every 10-20 s, all about the same size; waves break straight onto the sand, white water along 150 m or more at once in 3 looks, short open bits in about 4.",
+ "by": "Florian",
+ "predicted_m": 0.24,
+ "model_m": 0.31
+}

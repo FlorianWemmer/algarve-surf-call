@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-30",
+ "from": "08:10",
+ "to": "08:10",
+ "spot": "luz-beach",
+ "face_m": 0.3,
+ "approx": true,
+ "source": "cam",
+ "reader": "blind",
+ "dumps": true,
+ "crowd": 0,
+ "notes": "Blind reader, one still. 0.2 to 0.5 m by camera height; only a strip of the shore in the picture (about 10%), breaks right on the sand, glassy.",
+ "by": "Florian",
+ "predicted_m": 0.62,
+ "model_m": 0.53
+}

@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-30",
+ "from": "08:10",
+ "to": "08:10",
+ "spot": "meia-praia",
+ "face_m": 0.45,
+ "approx": true,
+ "source": "cam",
+ "reader": "blind",
+ "shape": "open",
+ "crowd": 0,
+ "notes": "Blind reader, one still. 0.3 to 0.6 m by camera height (11 m); tiny inside break with short shoulders, clean to glassy, nobody in the water.",
+ "by": "Florian",
+ "predicted_m": 0.5,
+ "model_m": 0.41
+}

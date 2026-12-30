@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-30",
+ "from": "08:16",
+ "to": "08:16",
+ "spot": "praia-da-rocha",
+ "face_m": 0.5,
+ "approx": true,
+ "source": "cam",
+ "reader": "blind",
+ "dumps": true,
+ "crowd": 0,
+ "notes": "Blind reader, one still. 0.35 to 0.6 m by a person at the waterline; white water along almost the whole beach, probably a shore dump; clean to glassy.",
+ "by": "Florian",
+ "predicted_m": 0.72,
+ "model_m": 0.53
+}
