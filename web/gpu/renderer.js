@@ -421,7 +421,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     let used=0, last=null;
     const draw=({object,m},side)=>{
       const g=object.geometry, p=program(m), {wires,found}=pipeline(p,object,m,side,s);
-      const count=object.isInstancedMesh ? object.count : 1;
+      const count=object.isInstancedMesh ? object.count : g.isInstancedBufferGeometry ? g.instanceCount : 1;
       if (!count) return;
       watch(g);
       if (found.gpu!==last) pass.setPipeline(last=found.gpu);

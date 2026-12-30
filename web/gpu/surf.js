@@ -169,11 +169,13 @@ fn stream(p:vec2f)->f32{
   // White water is pushed ahead by the bore, old foam rides to and fro with the swell.
   let speed=vec2f(sea.time.w,.22)+vec2f(0.,w.z)*mix(.72,.94,w.y)+turn*(.75+2.6*here.x+1.2*w.y);
   let was=textureSampleLevel(before,soft,uv-speed*dt/sea.frame.zw,0.);
-  let ripe=1.-exp(-dt/1.7);
+  let ripe=1.-exp(-dt/1.25);
   var fresh=was.x*(1.-ripe);
-  var lace=was.y+was.x*ripe*.92;
+  // Where eddies pull the foam apart dark water opens, where they meet it gathers.
+  let gathers=.62+.62*lattice(p*.31+vec2f(.03*sea.time.x,-.22*sea.time.x));
+  var lace=was.y+was.x*ripe*min(1.,gathers);
   // Foam thins out faster where there is little of it. Patches outlive specks.
-  let life=sea.lip.w*mix(1.,3.4,smoothstep(.05,.55,lace));
+  let life=sea.lip.w*mix(1.,2.5,smoothstep(.05,.5,lace));
   lace*=exp(-dt/life);
   let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
   // It breaks in clumps along the crest. The gaps close as the foam spreads.

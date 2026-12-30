@@ -2693,8 +2693,8 @@ void main(){
   float simulated=smoothstep(0.,.05,min(min(place.x,place.y),min(1.-place.x,1.-place.y)));
   if(simulated>0.){
     vec4 left_=textureLod(foamField,place,0.);
-    float fresh=smoothstep(.02,.85,left_.r*(.72+.42*eddy)), lace=left_.g*(.52+.72*eddy)*mix(1.,.80,smoothstep(2.,14.,left_.b));
-    amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(.94,lace))),simulated);
+    float fresh=smoothstep(.02,.85,left_.r*(.72+.42*eddy)), lace=left_.g*(.36+.66*eddy)*mix(1.,.66,smoothstep(1.5,11.,left_.b));
+    amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(.86,lace))),simulated);
   }
   // What the lip throws up lands in clots with water between them.
   amount=max(amount,.94*smoothstep(.10,.80,impactFoam*(.40+.62*eddy+.55*(curls-.35))));
@@ -3142,6 +3142,78 @@ function* indexHeights(geometry,step) {
     }
     return y;
   };
+}
+
+// The scrub of the slopes, one body for each bush. Places are tried at random. In the shader the
+// aerial photo decides what grows there: it shows a bush as a dark spot, and gives its colour.
+function* scrub(T,coast,fine) {
+  const height=coast.geometry.userData.height, most=fine ? 64000 : 13000, reach=fine ? 560 : 380, at=new Float32Array(4*most);
+  let seed=41, n=0;
+  const random=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
+  for (let tries=0;n<most && tries<4*most;tries++) {
+    if (tries%900===0) yield;
+    // Denser toward the beach, where the camera is.
+    const r=reach*random()**.62, turn=2*Math.PI*random(), x=r*Math.cos(turn), z=r*Math.sin(turn)-29, own=random(), y=height(x,z);
+    if (!(y>3.4)) continue;
+    const dx=height(x+1.6,z)-y, dz=height(x,z+1.6)-y;
+    if (!(dx*dx+dz*dz<1.9)) continue;
+    at.set([x,y,z,own],4*n++);
+  }
+  const body=new T.IcosahedronGeometry(1,fine ? 1 : 0), geometry=new T.InstancedBufferGeometry();
+  geometry.setAttribute('position',body.attributes.position);
+  geometry.setAttribute('bush',new T.InstancedBufferAttribute(at,4));
+  geometry.instanceCount=n;
+  const bushes=new T.Mesh(geometry,new T.ShaderMaterial({uniforms:coast.material.uniforms,alphaToCoverage:true,vertexShader:`
+      attribute vec4 bush;
+      uniform sampler2D ortho;
+      uniform vec4 bedFrame;
+      uniform float mapped, tide;
+      varying vec3 point, axis, tint, leaf;
+      varying float high;
+      void main(){
+        vec2 uv=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bush.xz+vec2(0.,29.))/1600.;
+        vec3 seen=textureLod(ortho,uv,1.).rgb, around=textureLod(ortho,uv,5.).rgb;
+        float light=dot(seen,vec3(.3,.59,.11)), wide=dot(around,vec3(.3,.59,.11));
+        // Dark and no greyer than its surroundings: a plant. The shadow of a wall is blue.
+        float grows=mapped*(1.-smoothstep(.33,.47,light))*smoothstep(-.035,.015,seen.g-seen.b)*(1.-smoothstep(.02,.09,light-wide));
+        vec4 eye=viewMatrix*modelMatrix*vec4(bush.xyz,1.);
+        float size=(.45+1.35*bush.w*bush.w)*smoothstep(.15,.55,grows)*(1.-smoothstep(560.,720.,-eye.z));
+        gl_Position=vec4(2.,2.,2.,1.);
+        point=vec3(0.); axis=vec3(0.,1.,0.); tint=vec3(0.); leaf=vec3(0.); high=0.;
+        if(size<.08) return;
+        float turn=bush.w*47., c=cos(turn), s=sin(turn);
+        // No two alike: each leans and bulges its own way.
+        vec3 lump=position*(1.+.22*sin(position.yzx*4.7+bush.w*31.)+.16*sin(position.zxy*7.9-bush.w*57.));
+        lump.xz=mat2(c,s,-s,c)*lump.xz;
+        vec3 wide_=vec3(1.25+.5*fract(bush.w*13.7),.62+.5*fract(bush.w*7.3),1.15);
+        point=(modelMatrix*vec4(bush.xyz+size*(lump*wide_+vec3(0.,.22,0.)),1.)).xyz-vec3(0.,tide,0.);
+        axis=normalize(lump/wide_);
+        high=clamp(.5+.5*lump.y,0.,1.);
+        leaf=bush.xyz+size*lump;
+        vec3 photo=clamp((seen-.12)*vec3(1.13,1.12,1.06),0.,1.);
+        tint=mix(photo,vec3(.235,.255,.145),.42)*(.80+.55*fract(bush.w*23.1));
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,fragmentShader:atmosphere+light+landLight+`
+      uniform sampler2D foamTile;
+      varying vec3 point, axis, tint, leaf;
+      varying float high;
+      void main(){
+        float away=length(cameraPosition-point);
+        vec3 a=texture2D(foamTile,leaf.xz*.9+leaf.y*.37).rgb, b=texture2D(foamTile,leaf.zy*1.7+leaf.x*.5).rgb;
+        float near=1.-smoothstep(30.,160.,away);
+        vec3 n=normalize(axis+near*1.1*vec3(a.r-.5,b.g-.5,a.b-.5)+vec3(0.,.25,0.));
+        vec3 v=normalize(cameraPosition-point);
+        // Leaves let the rim thin out.
+        float edge=dot(normalize(axis),v), alpha=smoothstep(.02,.30,edge+.55*(a.b-.45)+.35*(b.r-.5));
+        if(alpha<.1) discard;
+        float open=visibilityAt(point,normalize(axis),sunDir), direct=directSun*max(0.,.22+.78*dot(n,sunDir))*open;
+        vec3 colour=tint*mix(.42,1.12,high*high)*(1.+near*.7*(a.g-.5));
+        colour*=(vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]*mix(1.,.70+.14*n.y,sceneTint[8].x)+sceneTint[5]*vec3(.80,.72,.50)*direct;
+        gl_FragColor=vec4(air(colour,point,1.),alpha);
+      }`}));
+  bushes.frustumCulled=false;
+  bushes.layers.set(1);
+  return bushes;
 }
 
 // North-up village imagery uses the shared OSM origin in local metres.
@@ -7623,6 +7695,8 @@ function oceanScene(T, canvas, opened, createRenderer) {
   reflected.add(riders);
   const {paddle,simplified,board,shoulderOf} = makeRider(T,riders,uniforms,camera,volume);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
+  // Bushes are too small to be made out in the water's mirror.
+  camera.layers.enable(1);
   const targetView = new T.WebGLRenderTarget(1,1,{
     generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter
   });
@@ -8015,6 +8089,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
     const reef=new T.Vector3(), rockBed=rockMap();
     const land=yield* headlands(T,spot,grain,reef,{...uniforms,rockBed:{value:rockBed}},volume);
     yield* village(T,spot,land,uniforms,load,arrive);
+    land.add(yield* scrub(T,land,volume));
     return {land,reef,rockBed};
   }
   function prepare(spot) {
