@@ -1249,14 +1249,18 @@ function drawKeys() {
   const texts = k => k.kind === 'avoid' ? [...new Set(legend.filter(x => x.kind === k.kind && x.title === k.title).map(x => x.text))].filter(Boolean).join(' ') : k.text;
   const all = legend.filter(k => !['park', 'current', ...(fullPage.matches ? [] : ['stop']), ...(profile.level === 'beginner' ? [] : ['later'])].includes(k.kind) && !(k.kind === 'avoid' && legend.find(x => x.title === k.title) !== k));
   // What has something to say gets a line. A peak that is not for you is only its name and why, unless its text warns of something. What has no name on the map is named in one row.
-  const line = k => texts(k) && !(k.kind === 'peak' && k.quiet && !/rock|reef|rip|current|shallow|cliff/i.test(k.text)), lines = all.filter(line), rest = all.filter(k => !line(k) && (k.fit || !k.named || !lines.length));
+  // One order on every beach, as a surfer reads it: where to stand or surf, the way out, the way back, what to stay off, then the peaks that are not for you now.
+  const rank = k => k.kind === 'peak' ? (k.quiet ? 6 : 1) : ({stand: 0, stop: 0, out: 2, in: 3, avoid: 4, current: 5, park: 7}[k.kind] ?? 2), order = (a, b) => rank(a) - rank(b) || (+a.n || 0) - (+b.n || 0);
+  const line = k => texts(k) && !(k.kind === 'peak' && k.quiet && !/rock|reef|rip|current|shallow|cliff/i.test(k.text)), lines = all.filter(line).sort(order), rest = all.filter(k => !line(k) && (k.fit || !k.named || !lines.length)).sort(order);
+  // The way out is called that, its place goes into its words: "North end" can also be the name of a peak.
+  const name = k => k.place && k.title === 'Paddle out' ? k.title : k.place || k.title, lead = k => k.place && k.title === 'Paddle out' ? k.place + '. ' : '';
   const look = k => [k.key === S.mark && 'on', k.quiet && 'dim'].filter(Boolean).join(' '), why = k => k.fit ? ', ' + k.fit.toLowerCase() : '';
-  $('keys').innerHTML = lines.map(k => `<li class="${look(k)}"><button data-key="${esc(k.key)}" aria-pressed="${k.key === S.mark}"><b>${k.mark}<span>${esc(k.place || k.title)}${k.fit ? `<em>${esc(why(k))}</em>` : ''}</span></b><small>${say(texts(k))}</small></button></li>`).join('');
+  $('keys').innerHTML = lines.map(k => `<li class="${look(k)}"><button data-key="${esc(k.key)}" aria-pressed="${k.key === S.mark}"><b>${k.mark}<span>${esc(name(k))}${k.fit ? `<em>${esc(why(k))}</em>` : ''}</span></b><small>${say(lead(k) + texts(k))}</small></button></li>`).join('');
   $('rest').innerHTML = rest.map(k => `<button class="${look(k)}" data-key="${esc(k.key)}" aria-pressed="${k.key === S.mark}">${k.mark}<span>${esc(k.title + why(k))}</span></button>`).join('');
   // On a phone the words of a mark that was tapped stand on the map, away from it.
   $('beachmap').querySelector('.bm-say')?.remove();
-  const k = !fullPage.matches && all.find(k => k.key === S.mark), words = k && [k.fit && k.fit + '.', texts(k)].filter(Boolean).join(' ');
-  if (k) $('beachmap').insertAdjacentHTML('beforeend', `<div class="bm-say${chart.low(k.key) ? ' top' : ''}"><b>${esc(k.place || k.title)}</b>${words ? `<p>${say(words)}</p>` : ''}</div>`);
+  const k = !fullPage.matches && all.find(k => k.key === S.mark), words = k && [k.fit && k.fit + '.', lead(k) + texts(k)].filter(Boolean).join(' ');
+  if (k) $('beachmap').insertAdjacentHTML('beforeend', `<div class="bm-say${chart.low(k.key) ? ' top' : ''}"><b>${esc(name(k))}</b>${words ? `<p>${say(words)}</p>` : ''}</div>`);
 }
 // A mark on the map and its line belong together: a tap on one lights up both. From the list the map comes into view, a tap on the map moves nothing. A second tap ends it.
 function pinMark(key, seek) {
