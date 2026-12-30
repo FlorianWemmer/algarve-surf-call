@@ -26,4 +26,4 @@
 - Vau: +8%
 - Luz: +7%
 - Tonel: +5%
-- Arrifana: +5%
+- Arrifana: +4%
