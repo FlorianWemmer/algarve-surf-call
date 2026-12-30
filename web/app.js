@@ -1242,20 +1242,22 @@ function drawMap() {
 function drawKeys() {
   if (!chart) return;
   const legend = typeof chart.legend === 'function' ? chart.legend() : chart.legend;
-  $('mapTitle').textContent = legend.some(k => k.kind === 'stand') ? `Where to stand at ${p2(D.hours[S.hour])}:00` : legend.some(k => k.title === 'Paddle out') ? `Where to paddle out at ${p2(D.hours[S.hour])}:00` : 'Beach map';
+  $('mapTitle').textContent = (legend.some(k => k.kind === 'stand') ? 'Where to stand' : legend.some(k => k.title === 'Paddle out') ? 'Where to paddle out' : 'The beach') + ` at ${p2(D.hours[S.hour])}:00`;
   if (!legend.some(k => k.key === S.mark)) S.mark = null;
   chart.highlight?.(S.mark);
-  // Only what the map itself does not say. The car park and the current stand elsewhere on the page, why to stay out too: on a phone the map says it right above. Two zones with one name share a line.
+  // Every mark on the map has its line, the current too. The car park stands elsewhere on the page. Two zones with one name share a line.
   const texts = k => k.kind === 'avoid' ? [...new Set(legend.filter(x => x.kind === k.kind && x.title === k.title).map(x => x.text))].filter(Boolean).join(' ') : k.text;
-  const all = legend.filter(k => !['park', 'current', ...(fullPage.matches ? [] : ['stop']), ...(profile.level === 'beginner' ? [] : ['later'])].includes(k.kind) && !(k.kind === 'avoid' && legend.find(x => x.title === k.title) !== k));
+  const all = legend.filter(k => !['park', ...(fullPage.matches ? [] : ['stop']), ...(profile.level === 'beginner' ? [] : ['later'])].includes(k.kind) && !(k.kind === 'avoid' && legend.find(x => x.title === k.title) !== k));
   // What has something to say gets a line. A peak that is not for you is only its name and why, unless its text warns of something. What has no name on the map is named in one row.
-  // One order on every beach, as a surfer reads it: where to stand or surf, the way out, the way back, what to stay off, then the peaks that are not for you now.
-  const rank = k => k.kind === 'peak' ? (k.quiet ? 6 : 1) : ({stand: 0, stop: 0, out: 2, in: 3, avoid: 4, current: 5, park: 7}[k.kind] ?? 2), order = (a, b) => rank(a) - rank(b) || (+a.n || 0) - (+b.n || 0);
-  const line = k => texts(k) && !(k.kind === 'peak' && k.quiet && !/rock|reef|rip|current|shallow|cliff/i.test(k.text)), lines = all.filter(line).sort(order), rest = all.filter(k => !line(k) && (k.fit || !k.named || !lines.length)).sort(order);
+  // One order on every beach, as a surfer reads it: where to stand, the peaks by their numbers (those not for you now dimmed, in place), the way out,
+  // the way back, the current, what to stay off. A peak that is not for you is its name and why, its words only when they warn of something.
+  const rank = k => k.kind === 'peak' ? 1 : ({stand: 0, stop: 0, out: 2, in: 3, current: 4, avoid: 5}[k.kind] ?? 2), order = (a, b) => rank(a) - rank(b) || (+a.n || 0) - (+b.n || 0);
+  const brief = k => k.kind === 'peak' && k.quiet && !/rock|reef|rip|current|shallow|cliff/i.test(k.text), line = k => texts(k) || k.kind === 'peak';
+  const lines = all.filter(line).sort(order), rest = all.filter(k => !line(k) && (k.fit || !k.named || !lines.length)).sort(order);
   // The way out is called that, its place goes into its words: "North end" can also be the name of a peak.
   const name = k => k.place && k.title === 'Paddle out' ? k.title : k.place || k.title, lead = k => k.place && k.title === 'Paddle out' ? k.place + '. ' : '';
   const look = k => [k.key === S.mark && 'on', k.quiet && 'dim'].filter(Boolean).join(' '), why = k => k.fit ? ', ' + k.fit.toLowerCase() : '';
-  $('keys').innerHTML = lines.map(k => `<li class="${look(k)}"><button data-key="${esc(k.key)}" aria-pressed="${k.key === S.mark}"><b>${k.mark}<span>${esc(name(k))}${k.fit ? `<em>${esc(why(k))}</em>` : ''}</span></b><small>${say(lead(k) + texts(k))}</small></button></li>`).join('');
+  $('keys').innerHTML = lines.map(k => `<li class="${look(k)}"><button data-key="${esc(k.key)}" aria-pressed="${k.key === S.mark}"><b>${k.mark}<span>${esc(name(k))}${k.fit ? `<em>${esc(why(k))}</em>` : ''}</span></b>${brief(k) || !texts(k) ? '' : `<small>${say(lead(k) + texts(k))}</small>`}</button></li>`).join('');
   $('rest').innerHTML = rest.map(k => `<button class="${look(k)}" data-key="${esc(k.key)}" aria-pressed="${k.key === S.mark}">${k.mark}<span>${esc(k.title + why(k))}</span></button>`).join('');
   // On a phone the words of a mark that was tapped stand on the map, away from it.
   $('beachmap').querySelector('.bm-say')?.remove();
