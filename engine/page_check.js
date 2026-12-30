@@ -34,9 +34,37 @@ function chrome() {
   return null;
 }
 
+// The look cases, in the page (Arrifana on 30 Dec 2026: "Closing out ... No plan B within reach" at low tide 12:53 under a session at mid tide 16:00-17:35).
+// Three loads in one tab: 1. the start page at the case's clock, 2. at ten past the start of the first row's session, without a look, 3. the same with a closing
+// webcam look at that beach: at its session's own tide (look=same: it must give up the first row to plan B), or at a tide a third of the range away or more (look=other: no warning).
+function lookInject(q) {      // before the page's scripts: the look of load 3
+  const st = q.get('look') && JSON.parse(sessionStorage.getItem('page-check-look') || 'null');
+  if (!st || st.phase !== 3) return;
+  const parse = JSON.parse; let done = false;
+  JSON.parse = (t, r) => { const x = parse(t, r); if (!done && x && x.days && x.diary) { done = true; x.diary.push({date: x.built.slice(0, 10), from: st.L, to: st.L, spot: st.spot, shape: "closing", source: "cam", live: true, face_m: 1.5, said: 1.5, waves_seen: 8, waves_closed: 8}); } return x; };
+}
+function lookCase(q, out, screen, send) {
+  const key = "page-check-look", st = JSON.parse(sessionStorage.getItem(key) || "null") || {phase: 1, at0: q.get("at"), shift: 0}, mode = q.get("look");
+  const D0 = JSON.parse(document.getElementById("data").textContent), day = D0.days.find(d => d.d === D0.built.slice(0, 10)), H = D0.hours;
+  const sea = x => { const n = H.indexOf(Math.floor(x)); if (!day || n < 0 || day.sea[n] == null) return null; const b = day.sea[n + 1] == null ? day.sea[n] : day.sea[n + 1]; return day.sea[n] + (b - day.sea[n]) * (x - Math.floor(x)); };
+  const third = day && day.tide_range ? day.tide_range[0] / .95 / 3 : null, two = x => String(x).padStart(2, "0"), hm = x => two(Math.floor(x + 1e-6)) + ":" + two(Math.round((x - Math.floor(x + 1e-6)) * 60));
+  const clock = +q.get("hm").slice(0, 2) + q.get("hm").slice(3) / 60 + st.shift, s = screen(), r = s && s.rows.find(x => !x.own && x.from != null);
+  const finish = x => { sessionStorage.removeItem(key); out.lookcase = {mode, ...x}; send("final"); };
+  const go = next => { sessionStorage.setItem(key, JSON.stringify(next)); const u = new URL(location.href); u.searchParams.set("at", new Date(Date.parse(st.at0) + next.shift * 36e5).toISOString()); u.searchParams.set("phase", next.phase); location.replace(u.href); };      // a new address, or the same one with #/ would not load again
+  if (st.phase === 3) return finish({spot: st.spot, name: st.name, L: st.L, clock: hm(clock), base: st.base, now: s});
+  if (!r || !third) return finish({skip: !r ? "no beach with hours" : "no tide range"});
+  if (st.phase === 1) return go({...st, phase: 2, shift: Math.max(0, +r.from + 1 / 6 - clock)});
+  const mid = (Math.max(+r.from, Math.floor(clock)) + +r.to) / 2, m = sea(mid);
+  let L = null;
+  if (mode === "same") { const x = clock - 1 / 12; if (sea(x) != null && Math.abs(sea(x) - m) < .9 * third) L = x; }
+  else for (let x = clock - 4 + .1; x <= clock - 1 / 12; x += 1 / 12) if (sea(x) != null && Math.abs(sea(x) - m) > 1.1 * third && (L == null || Math.abs(sea(x) - m) > Math.abs(sea(L) - m))) L = x;
+  if (L == null) return finish({skip: `no look time at ${mode === "same" ? "the same" : "another"} tide before ${hm(clock)} for ${r.name}`});
+  go({...st, phase: 3, spot: r.spot, name: r.name, L: hm(L), base: s});
+}
 // Runs inside the page, before any of its own scripts.
 const HARNESS = `<script>(() => {
   const q = new URLSearchParams(location.search), level = q.get('level'), out = {level: q.get('pagecheck'), errors: [], console: []}; let loaded = null;
+  (${lookInject.toString()})(q);
   if (q.get('at')) { const Real = Date, off = Date.parse(q.get('at')) - Real.now(); window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + off); } static now() { return Real.now() + off; } }; }
   try { localStorage.clear(); if (level) localStorage.setItem('surf-level', level); if (q.get('friend')) localStorage.setItem('surf-group', JSON.stringify([{level}, {level: q.get('friend'), name: 'Lena'}])); } catch (e) { out.errors.push('localStorage: ' + e.message); }
   const fail = text => { out.errors.push(text); send('error'); };      // at once: the 3D scene may keep the page busy for a long time afterwards
@@ -63,7 +91,7 @@ const HARNESS = `<script>(() => {
   const screen = () => {      // what the start page says about where and when: picture, tile of the day, rows, note
     const $ = id => document.getElementById(id), A = $('answer'), tile = $('days') && $('days').querySelector('[aria-current]');
     if (!A || !$('ranking')) return null;
-    const rows = [...$('ranking').querySelectorAll('a.row')].map(a => ({name: txt(a.querySelector('.nm b')), score: num(a.querySelector('.score')), from: a.dataset.from, to: a.dataset.to, mine: !!a.dataset.mine, own: !!a.closest('ul.own'), href: a.getAttribute('href')}));
+    const rows = [...$('ranking').querySelectorAll('a.row')].map(a => ({spot: a.dataset.spot, seen: txt(a.querySelector('.crowd')), name: txt(a.querySelector('.nm b')), score: num(a.querySelector('.score')), from: a.dataset.from, to: a.dataset.to, mine: !!a.dataset.mine, own: !!a.closest('ul.own'), href: a.getAttribute('href')}));
     return {lede: txt(A.querySelector('.lede')), title: txt(A.querySelector('h1')), score: num(A.querySelector('.call .score')), when: txt(A.querySelector('.call .when')), lines: [...A.querySelectorAll('.line')].map(txt),
       tile: num(tile && tile.querySelector('.score')), rows, mates: txt($('plan').querySelector('#mates')), note: txt($('daynote')), hash: location.hash};
   };
@@ -71,7 +99,8 @@ const HARNESS = `<script>(() => {
   // The page draws the call before DOMContentLoaded and starts the 3D scene on it; this listener comes first, so it reports the start page before the scene.
   addEventListener('DOMContentLoaded', () => send('start'), {once: true});
   addEventListener('load', () => { loaded = Math.round(performance.now()); setTimeout(() => send('early'), 1500); setTimeout(() => send('final'), ${WAIT_MS}); });
-  if (q.get('at')) addEventListener('load', () => setTimeout(() => {      // the clarity cases: the start page, then the last good beach of the list tapped
+  if (q.get('look')) addEventListener('load', () => setTimeout(() => (${lookCase.toString()})(q, out, screen, send), 800));
+  if (q.get('at') && !q.get('look')) addEventListener('load', () => setTimeout(() => {      // the clarity cases: the start page, then the last good beach of the list tapped
     out.first = screen(); const rows = out.first ? out.first.rows.filter(r => !r.own) : [];
     if (rows.length > 1 && /^#\\/\\?b=/.test(rows.at(-1).href)) location.hash = rows.at(-1).href;
     setTimeout(() => { out.picked = screen(); send('final'); }, 700);
@@ -112,14 +141,14 @@ function run(bin, port, c, reports) {
     const args = ["--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--no-first-run", "--no-default-browser-check", "--disable-extensions",
       "--disable-background-networking", "--disable-component-update", "--disable-sync", "--mute-audio", "--hide-scrollbars",
       "--window-size=390,844", `--user-data-dir=${profile}`, ...c.flags, ...(process.env.PAGE_CHECK_FLAGS || "").split(" ").filter(Boolean),
-      `http://127.0.0.1:${port}/index.html?pagecheck=${encodeURIComponent(c.name)}&level=${c.level}${c.at ? "&at=" + c.at : ""}${c.friend ? "&friend=" + c.friend : ""}#/`];
+      `http://127.0.0.1:${port}/index.html?pagecheck=${encodeURIComponent(c.name)}&level=${c.level}${c.at ? "&at=" + c.at : ""}${c.friend ? "&friend=" + c.friend : ""}${c.look ? "&look=" + c.look + "&hm=" + c.hm : ""}#/`];
     const started = Date.now(), child = spawn(bin, args, {stdio: ["ignore", "ignore", "pipe"], detached: process.platform !== "win32"});
     let log = "", over = false; child.stderr.on("data", x => { log = (log + x).slice(-4000); });
     const done = why => {
       if (over) return; over = true; clearInterval(poll);
       try { process.kill(-child.pid, "SIGKILL"); } catch { try { child.kill("SIGKILL"); } catch {} }
       setTimeout(() => { try { fs.rmSync(profile, {recursive: true, force: true}); } catch {} }, 300);
-      const got = mine(), last = got.filter(r => r.state).sort((x, y) => x.at - y.at).at(-1);
+      const got = mine(), last = got.filter(r => r.state && r.tag === "final").at(-1) || got.filter(r => r.state).sort((x, y) => x.at - y.at).at(-1);      // the look cases load three times: the clock of each load starts at 0
       resolve({...c, why, ms: Date.now() - started, report: last, errors: got.reduce((m, r) => r.errors.length > m.length ? r.errors : m, []), log});
     };
     // Done when the page has been loaded for a while; a 3D scene still building in software after LIMIT_MS is watched no longer, errors until then count.
@@ -143,7 +172,31 @@ function judge(r) {
     if (!s.days || !s.day || !s.daySeen) bad.push("no day on the start page");
     if (s.scene) bad.push("the 3D view does not start" + (r.report.console.length ? ": " + r.report.console[0] : ""));
   }
-  if (r.at) bad.push(...clear(r, r.report && r.report.first, r.report && r.report.picked));
+  if (r.look) bad.push(...seen(r, r.report && r.report.lookcase));
+  else if (r.at) bad.push(...clear(r, r.report && r.report.first, r.report && r.report.picked));
+  return bad;
+}
+
+// A look at another tide leaves the first row and the picture alone and says it plainly; a closing look at the session's own tide hands the first row to plan B.
+function seen(c, x) {
+  if (!x) return ["no report of the look case"];
+  if (x.skip) return [];
+  const bad = [], now = x.now, base = x.base, first = now && now.rows.find(r => !r.own), mine = now && now.rows.find(r => r.spot === x.spot), at = `(${x.name}, look at ${x.L}, clock ${x.clock})`;
+  if (!now) return ["no start page after the look " + at];
+  if (x.mode === "other") {
+    if (now.title !== x.name || (first && first.spot) !== x.spot) bad.push(`a look at another tide moved the best: ${now.title}, first row ${first && first.name} ${at}`);
+    if (now.lines.some(l => /^Closing out|No plan B/.test(l))) bad.push(`a look at another tide warns on the picture: ${now.lines.join(" / ")} ${at}`);
+    if (!now.lines.some(l => /^Closed out at/.test(l))) bad.push(`the picture does not say plainly what was seen: ${now.lines.join(" / ") || "no line"} ${at}`);
+    if (mine && /Closing out/.test(mine.seen)) bad.push(`the row says Closing out for a look at another tide ${at}`);
+  } else if (base.rows.filter(r => !r.own && r.score).length > 1) {
+    if (!first || first.spot === x.spot) bad.push(`a closing look at the session's tide kept ${x.name} first ${at}`);
+    else {
+      if (now.title !== first.name) bad.push(`the picture says ${now.title}, the first row ${first.name} ${at}`);
+      if (now.lede !== "Plan B") bad.push(`the new first beach is not called plan B: "${now.lede}" ${at}`);
+      if (!now.lines.some(l => l.startsWith(x.name + ": closing out"))) bad.push(`the picture does not say why: ${now.lines.join(" / ")} ${at}`);
+    }
+    if (!mine || !/Closing out/.test(mine.seen)) bad.push(`the row of ${x.name} does not say Closing out ${at}`);
+  }
   return bad;
 }
 
@@ -187,6 +240,7 @@ async function main() {
     for (const level of levels) cases.push({name: `${level} at ${hm}`, level, hm, at: lisbon(day, hm), flags: ["--disable-3d-apis"]});
     cases.push({name: `advanced with a beginner at ${hm}`, level: "advanced", friend: "beginner", hm, at: lisbon(day, hm), flags: ["--disable-3d-apis"]});
   }
+  if (day && !process.env.PAGE_CHECK_NO_CLARITY) for (const look of ["other", "same"]) for (const level of levels) cases.push({name: `${level}, closing look at ${look === "same" ? "the session's" : "another"} tide`, level, look, hm: "12:45", at: lisbon(day, "12:45"), flags: ["--disable-3d-apis"]});
   const many = Math.max(1, +(process.env.PAGE_CHECK_PARALLEL || 1)), results = [], queue = [...cases];
   await Promise.all(Array.from({length: Math.min(many, cases.length)}, async () => {      // several Chromes at once on a runner with cores to spare
     while (queue.length) { const c = queue.shift(); results.push(await run(bin, port, c, reports)); }
@@ -194,7 +248,7 @@ async function main() {
   for (const c of cases) {
     const r = results.find(x => x.name === c.name), bad = judge(r), s = r.report && r.report.state, t = (r.ms / 1000).toFixed(1);
     if (bad.length) { failed.push([c.name, bad]); for (const b of bad) console.log(`FAIL ${c.name}: ${b}`); }
-    else console.log(`ok   ${c.name}: "${s.lede}" ${s.title}, ${s.beach} ${s.score}, day ${s.day.slice(0, 12)}, ${s.scores} scores, ${t} s${r.why === "watched" ? ", 3D scene still building, watched for errors until then" : ""}`);
+    else console.log(`ok   ${c.name}: "${s.lede}" ${s.title}, ${s.beach} ${s.score}, day ${s.day.slice(0, 12)}, ${s.scores} scores, ${t} s${r.why === "watched" ? ", 3D scene still building, watched for errors until then" : ""}${r.report && r.report.lookcase ? r.report.lookcase.skip ? ", not tested: " + r.report.lookcase.skip : `, ${r.report.lookcase.name} with a look at ${r.report.lookcase.L} at ${r.report.lookcase.clock}` : ""}`);
     if (r.why === "watched") notes.push(`${c.name}: the 3D scene was still building after ${LIMIT_MS / 1000} s in software rendering; no error until then`);
     if (process.env.PAGE_CHECK_VERBOSE) console.log(JSON.stringify(r.report, null, 1).slice(0, 3000));
     if (r.report && r.report.console.length && c.flags === GL) console.log(`     ${c.name}, console errors (not counted): ${r.report.console.slice(0, 2).join(" | ").slice(0, 300)}`);

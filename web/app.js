@@ -193,7 +193,18 @@ const openHour = id => {
 // The tile of a beach on a day: its score, nothing where it could get too big for a beginner, a red-brown dash where the wind blows out to sea or the current is dangerous.
 const tileOf = (i, r, who) => { const ok = r?.ok && !over(D.days[i], r.until), red = r && !r.ok && (r.blown || r.pull || r.from != null && wild(i, r.spot, who)), v = !r || red || r.swell && !r.ok ? null : r.score; return red ? `<span class="score tiny look">${icon('warning', 16, 'Dangerous')}</span>` : score(v, 'tiny' + ((ok ? lookFirst(i, r, who) : red) ? ' look' : D.days[i].conf === 'low' ? ' early' : '')); };
 const past = (d, until) => until != null && d.d + 'T' + until <= localNow(), over = (d, until) => past(d, until) && !finished(D.days.indexOf(d));
-const good = (i = S.day) => ranking(i).filter(r => r.ok && !over(D.days[i], r.until));
+// A beach whose check from the sand failed at the tide of its session (closing out, or outside the sizes of the gate) is not the best of the day any more:
+// it goes to the end of the good ones and the next one leads, the gate's plan B first where it is on the list. So plan B and the first row are the same beach (coordinator, 30 Dec 2026).
+const failed = (i, r) => { const x = !group() && looked(r.spot, i); return !!x && !x.on && !x.other && (x.word === 'Closing out' || x.check); };
+const good = (i = S.day) => once('good' + i + '|' + crew.indexOf(profile), () => {
+  const all = ranking(i).filter(r => r.ok && !over(D.days[i], r.until)), out = all.filter(r => failed(i, r));
+  if (!out.length) return all;
+  const rest = all.filter(r => !out.includes(r)), b = out.map(r => looked(r.spot, i)?.b?.spot).find(Boolean), k = rest.findIndex(r => r.spot === b && !r.risk);
+  if (k > 0) rest.unshift(...rest.splice(k, 1));
+  return [...rest, ...out];
+});
+// The beach that led the day before its check failed, and why: {spot, x}, or null.
+const dropped = (i = S.day) => { const r = ranking(i).find(r => r.ok && !over(D.days[i], r.until)); return r && failed(i, r) && good(i)[0]?.spot !== r.spot ? {spot: r.spot, x: looked(r.spot, i)} : null; };
 const dayScore = i => good(i)[0]?.score ?? null;
 function fit(id, h) {
   // On the coast map a beach has one number, the same as in the list.
@@ -752,8 +763,15 @@ const either = () => { const x = otherWay(); return x ? `<p class="line"><button
 // The newest look of today at a beach, at most FRESH hours old: webcam, video or somebody at the beach, with a size or a total close-out.
 // Judged against what we had said for that moment (o.said, saved before the look). For the first pick of this person's level the check from the sand decides
 // (engine/gate.py: the size of the session's hours at which its score fails, scaled by seen / said); elsewhere the project's own hit rule: within 30 % (engine/backtest.py).
-// {o, word: 'Still on', 'Smaller', 'Bigger' or 'Closing out', on: the call stands, check: the check decided, b: plan B where the check fails}
+// {o, word: 'Still on', 'Smaller', 'Bigger' or 'Closing out', on: the call stands, check: the check decided, b: plan B where the check fails,
+//  other: a look against the call at another tide than the session's, which then says nothing about the session}
+// A look speaks for a session only at a similar tide: less than a third of the day's tide range from the middle of its hours. Arrifana on 30 Dec 2026 closed out
+// at low tide (12:53, low 13:25), the session was 16:00-17:35 on a rising mid tide, and the model already let that close-out fade (held, engine/model.py today()).
 const FRESH = 4;
+const seaAt = (d, x) => { const n = D.hours.indexOf(Math.floor(x)); if (n < 0 || d.sea?.[n] == null) return null; const b = d.sea[n + 1] ?? d.sea[n]; return d.sea[n] + (b - d.sea[n]) * (x - Math.floor(x)); };
+const clockOf = t => +t.slice(0, 2) + t.slice(3, 5) / 60;
+const sameTide = (d, t, r) => { const range = d.tide_range?.[0], a = seaAt(d, clockOf(t)), b = r?.from != null && seaAt(d, (r.from + r.to) / 2); return !range || a == null || b == null || b === false || Math.abs(a - b) < range / .95 / 3; };
+const tideWord = (d, t) => { const z = (d.tides || []).map(x => (x[1] - 2.38) / .95), lo = Math.min(...z), hi = Math.max(...z), a = seaAt(d, clockOf(t)); if (a == null || !(hi > lo)) return ''; const part = (a - lo) / (hi - lo); return part < .25 ? 'low' : part > .75 ? 'high' : 'mid'; };
 function looked(id, i = S.day) {
   const d = D.days[i], now = localNow(), t = now.slice(11, 16);
   if (!d || d.d !== now.slice(0, 10) || finished(i) || !spots[id]) return null;
@@ -771,6 +789,7 @@ function looked(id, i = S.day) {
     }
     if (!word) return null;
     const on = word === 'Still on';
+    if (!on && !sameTide(d, o.from, rowFor(profile, i, id))) return {o, word, on, other: true, check: false, b: null};
     return {o, word, on, check, b: !on && check ? pick.plan_b : null};
   });
 }
@@ -778,9 +797,12 @@ function looked(id, i = S.day) {
 function lookLine(id) {
   const x = looked(id);
   if (!x) return '';
+  const tide = x.other && tideWord(day(), x.o.from);
+  if (x.other) return `<p class="line glance">${icon('eye', 20)}<span>${x.word === 'Closing out' ? 'Closed out' : 'Seen ' + (x.o.face_m == null ? '' : units(metres(x.o.face_m)))} at ${tide ? tide + ' tide, ' : ''}${esc(x.o.from)}.</span></p>`;      // a fact of another tide: in plain ink, no plan B
+  const alt = !group() && (x.word === 'Closing out' || x.check) && !x.on ? answerSpot() : null, b = alt && alt !== id ? {spot: alt, from: rowFor(profile, S.day, alt)?.from} : null;      // plan B is the first row, never another beach
   const {o} = x, by = o.source === 'cam' ? (o.live ? 'on the live webcam' : 'on the webcam') : o.source === 'video' ? 'on video' : o.by ? 'seen by ' + esc(o.by) : 'seen';
   const size = o.face_m == null ? '' : (o.face_m < .25 ? 'flat' : units(metres(o.face_m))) + ' ', said = x.on ? ', as we said' : o.said != null && x.word !== 'Closing out' ? `, we said ${units(metres(o.said))}` : '';
-  const go = S.view === 'home' && !besideBoard.matches ? address('', {b: x.b?.spot}) : address(x.b?.spot ?? id), next = x.b ? ` Plan B: <a href="${go}">${esc(spots[x.b.spot].name)}</a> from ${p2(x.b.from)}:00.` : x.check && !x.on ? ' No plan B within reach.' : '';
+  const go = S.view === 'home' && !besideBoard.matches ? address('', {b: b?.spot}) : address(b?.spot ?? id), next = b ? ` Plan B: <a href="${go}">${esc(spots[b.spot].name)}</a>${b.from != null && b.from > (clockNow(S.day) ?? -1) ? ` from ${p2(b.from)}:00` : ''}.` : x.check && !x.on ? ' No plan B within reach.' : '';
   return `<p class="line glance${x.on ? '' : ' changed'}">${icon('eye', 20)}<span><b>${x.word}</b>: ${size}${by} at ${esc(o.from)}${said}.${next}</span></p>`;
 }
 const listed = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
@@ -800,11 +822,9 @@ const answerSpot = (i = S.day) => { if (group()) { const p = plan(i); return p.k
 // A beach tapped on the map or in the list that is not that answer: the picture says it is yours, and how the answer compares.
 const ownPick = () => S.pick && S.pick !== answerSpot() ? S.pick : null;
 // The pick is the plan B of a look that failed at the answer of the day (Amado closing out, Plan B: Zavial): then it is plan B, and the line says why, not "Best now: Amado".
-const planB = () => { const id = answerSpot(), x = id && ownPick() && looked(id); return x && !x.on && x.b?.spot === S.pick ? {...x, id} : null; };
-const pickWord = () => planB() ? 'Plan B' : 'Your pick';
+const pickWord = () => 'Your pick';
 function bestLine() {
-  const d = day(), many = group(), p = many && plan(), r = !many && good()[0], b2 = planB();
-  if (b2) return `<p class="line best"><a href="${address('')}">${esc(spots[b2.id].name)}: ${esc(b2.word.toLowerCase())} at ${esc(b2.o.from)}${icon('chevron-right', 18)}</a></p>`;
+  const d = day(), many = group(), p = many && plan(), r = !many && good()[0];
   const b = many ? together(p) && {name: p.kind === 'one' ? spots[heart(p.people).spot].name : 'Around ' + p.area, score: p.score, from: p.from, until: p.until} : r?.score >= FAIR && {name: spots[r.spot].name, score: r.score, from: r.from, until: r.until};
   if (!b) return '';
   const today = d.d === todayIso() && !finished(S.day), when = (clockNow(S.day) ?? -1) > b.from ? 'until ' + b.until : span(b.from, b.until);
@@ -815,7 +835,9 @@ function drawHome() {
   const lead = mine ?? (top || one || (many ? together(p) ? heart(p.people) : p.people.find(x => x.spot) : best))?.spot, beach = mine || top || one;
   if (lead) { S.spot = lead; if (!S.timed) S.hour = openHour(lead); }
   let words;
-  if (beach) words = beachWords(lead, mine ? pickWord() : many ? `${was() ? 'Best together' : 'Together'} ${onDay(d)}${was()}` : `Best ${onDay(d)}${was()}`, mine ? bestLine() : null) + (mine ? '' : either());
+  const out = !mine && !many && top && dropped();      // the beach that led failed its check at the tide of its session: this one is plan B, and the picture says why
+  if (beach) words = beachWords(lead, mine ? pickWord() : out ? 'Plan B' : many ? `${was() ? 'Best together' : 'Together'} ${onDay(d)}${was()}` : `Best ${onDay(d)}${was()}`, mine ? bestLine() : null) + (mine ? '' : either())
+    + (out ? `<p class="line glance changed">${icon('eye', 20)}<span><a href="${address('', {b: out.spot})}">${esc(spots[out.spot].name)}</a>: ${esc(out.x.word.toLowerCase())} at ${esc(out.x.o.from)}.</span></p>` : '');
   else if (many && together(p)) { const name = 'Around ' + p.area; words = `<p class="lede">${was() ? 'Best together' : 'Together'} ${onDay(d)}${was()}</p><h1${head(name)}>${esc(name)}</h1><div class="call">${bigScore(p.score, d.conf === 'low', p.people.some(x => lookFirst(S.day, x, x.who)))}${whenLine(p.from, p.until)}</div>${either()}`; }
   else { const title = many && S.split === S.day ? 'Separate beaches' : many && p.kind === 'apart' ? 'No beach for all' : ended() && !best ? 'No sessions left' : 'No good beach'; words = `<p class="lede">${aDay(d)}</p><h1${head(title)}>${title}</h1>${many ? either() : ''}`; }
   $('answer').innerHTML = words;
@@ -958,7 +980,7 @@ function drawNow() {
     row.classList.toggle('peril', !!bad);
     put('size', units(range || metres(x[0])));
     put('wind', bad ? `${icon('warning', 16)}<span>${bad.startsWith('Wind') ? 'Wind' : 'Current'}</span>` : `<span class="sr">${say(f.wind?.value ?? '')} </span>${x[1]}${gusty(x) ? `<span class="gust">–${x[2]}</span>` : ''}${row.hasAttribute('aria-current') ? '<span class="unit">km/h</span>' : ''}${arrowFor(id, x)}`, bad ? 'danger' : gusty(x) && f.wind?.tone === 'good' ? 'ok' : f.wind?.tone);
-    const seen = looked(id);
+    const seen = looked(id)?.other ? null : looked(id);      // a look of another tide stays off the row
     put('crowd', row.dataset.mine ? `<span class="mine">${pickWord()}</span>` : bad ? '' : seen ? `<span class="seen${seen.on ? ' on' : ''}">${icon('eye', 16)}${seen.word}</span>` : f.crowd ? say(f.crowd.value ?? f.crowd.text) : '');
   }
   warnHour();
