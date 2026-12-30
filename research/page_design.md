@@ -25,7 +25,7 @@ A friend of Florian who designs for a living said there is a change that makes t
 - **The beach on the picture stands first,** separated by a hairline, when it is not one of the good ones. Chosen in the open list of the others on a computer, it is marked there and nothing moves.
 - **Wind in the row:** the chosen row says km/h; a gusty wind shows its gusts ("11–20") and is never green there. No times as numbers in the rows: the thick piece of the line under the hours says it (Florian: "I can see it myself").
 - **Phone:** once the name scrolls away, a chip with score and name stands beside "Map" and leads back up. **Computer:** the page scrolls as one; the other beaches open four to a line.
-- **A tap is a step Back can return to;** arrow keys and swipes only leaf through. Arrow keys work from anywhere on the board.
+- **A tap is a step Back can return to;** arrow keys only leaf through and work from anywhere on the board. A swipe across the picture does nothing: it changed the beach by accident (Lorenz, 30 Dec 2026).
 - **Light:** dusk lies on the picture and on what floats on it (name, buttons, glass), the board and the details keep the light of the day: comparing beaches at 17:00 must not flip the board to black. Day and dusk change when the finger rests.
 - **The details of a beach are one sheet** in the colour of the board, sections parted by a hairline, not six white cards (art director, fifth round). On a computer the picture ends straight at the sheet, without a milky fade. "Chosen" is ink everywhere.
 

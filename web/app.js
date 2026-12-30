@@ -1041,17 +1041,6 @@ $('ranking').addEventListener('keydown', e => {
   e.preventDefault();
   if (next) { const id = next.dataset.spot; next.focus(); choose(id, null, true); $('ranking').querySelector(`[data-spot="${id}"]`)?.focus({preventScroll: true}); }
 });
-// A swipe across the picture: the next beach of the board.
-let swipe = null;
-$('hero').addEventListener('pointerdown', e => { swipe = e.isPrimary && e.pointerType !== 'mouse' && !e.target.closest('#card,#tools,#eyes') ? {x: e.clientX, y: e.clientY} : null; });
-$('hero').addEventListener('pointerup', e => {
-  const x = swipe && e.clientX - swipe.x;
-  if (!x || Math.abs(x) < 48 || Math.abs(x) < 2 * Math.abs(e.clientY - swipe.y)) return void (swipe = null);
-  swipe.on = true;
-  const all = board().list.map(r => r.spot), k = all.indexOf(S.spot), next = all[k < 0 ? 0 : k + (x < 0 ? 1 : -1)], clock = S.timed ? D.hours[S.hour] : null;
-  if (next) go(S.view === 'beach' ? address(next, {h: clock}) : address('', {b: next, h: clock}), S.view === 'beach' || !!S.pick);
-});
-$('hero').addEventListener('click', e => { if (swipe?.on) { swipe = null; e.preventDefault(); e.stopPropagation(); } }, true);
 
 // ---------- 3. one beach ----------
 let chart, camTimer = 0;

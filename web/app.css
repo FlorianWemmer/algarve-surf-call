@@ -104,6 +104,7 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 /* On a computer the sea dissolves into the light of the page. */
 
 .over{width:100%;min-width:0;max-width:var(--max);margin-inline:auto;padding:calc(72px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) calc(var(--s3) + var(--lap)) max(var(--gut),env(safe-area-inset-left));display:flex;flex-direction:column}
+/* Up and down scrolls. Sideways nothing happens: Android would take it for a step back and leave the page. */
 [data-view=beach] .over{cursor:pointer}.over>:not(#answer){cursor:auto}.over{touch-action:pan-y}
 /* Only the name stands on the open sky. Score, time and the one sentence lie on glass: no cliff and no cloud can swallow them. */
 #answer{margin-bottom:auto}#answer :is(h1,.lede){color:var(--word)}[data-sky=deep] #answer .lede{text-shadow:0 0 12px rgb(var(--air)/.9),0 1px 2px rgb(var(--air)/.6)}
