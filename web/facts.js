@@ -466,7 +466,8 @@ function surfFacts(D) {
     const until = win && win.until || (clock(60 * to) < day.surf_light[1] ? clock(60 * to) : day.surf_light[1]), then = beginner || until === day.surf_light[1] && 60 * to >= minutes(until) ? null : after(q, day, spot, N);      // a learner needs one rule for the tide: the hours
     // The hours are fine, the one after them is not
     const next = N[N.length - 1] + 1, turns = force < 3 && day.light.includes(H[next]) && (flow(day, spot, next) || {}).force === 3 ? ` Dangerous current from ${clock(60 * to)}.` : "";
-    return {word, why: `${first}${tail}.${heavy}`, caution: ((s.side === "right" ? serious && `${cap(serious.replace(/^an? /, ""))}.` : `${short}${serious ? `, with ${serious}` : ""}.`) + turns + heavy).trim(),
+    return {word, why: (w => w.length + heavy.length > 150 ? w : w + heavy)(`${first}${tail}.`), caution:      // the board advice stays in the caution when the sentence would get too long
+      ((s.side === "right" ? serious && `${cap(serious.replace(/^an? /, ""))}.` : `${short}${serious ? `, with ${serious}` : ""}.`) + turns + heavy).trim(),
       limits: turns ? turns.trim() : then ? `After ${until} ${then}.` : null, confidence: sure};
   }
 
