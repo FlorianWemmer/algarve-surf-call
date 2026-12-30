@@ -103,12 +103,16 @@ function groupHeight(time,omega,interval,plan,heights,lull,beat,smooth) {
 // the whole crest. `uneven` comes from the spread of the swell and the close-outs.
 const crestBands=[[.40,.071,-.19,0],[.46,.19,0,.071*29-Math.PI/2],[.20,.038,0,.13*29-Math.PI/2]], crestCentre=20;
 function crestRise(x,phase,uneven) {
-  const bands=(x,phase)=>crestBands.reduce((sum,[a,along,wave,start])=>sum+a*Math.cos(along*x+wave*phase+start),0);
-  const rise=n=>bands(x,2*Math.PI*n)-bands(0,2*Math.PI*n)*Math.exp(-((x/crestCentre)**2));
+  // Called for every surfer in every picture: the same sums as crestBands in the shader, without a closure.
+  const [[a0,l0,w0,s0],[a1,l1,w1,s1],[a2,l2,w2,s2]]=crestBands, fade=Math.exp(-((x/crestCentre)**2));
+  const bands=(x,phase)=>a0*Math.cos(l0*x+w0*phase+s0)+a1*Math.cos(l1*x+w1*phase+s1)+a2*Math.cos(l2*x+w2*phase+s2);
+  const rise=n=>bands(x,2*Math.PI*n)-bands(0,2*Math.PI*n)*fade;
   // One height for a wave from its foot to its back. It changes over in the
   // trough. Changing on the way, its back would sag.
   const waves=phase/(2*Math.PI), n=Math.floor(waves), t=Math.max(0,Math.min(1,(waves-n-.25)/.5));
-  return 1+uneven*(rise(n)+(rise(n+1)-rise(n))*t*t*(3-2*t));
+  if (!uneven) return 1;
+  const here=rise(n);
+  return 1+uneven*(here+(t ? rise(n+1)-here : 0)*t*t*(3-2*t));
 }
 const setShader=`
 uniform vec2 setPlan[11];
@@ -512,16 +516,14 @@ function* traceProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,
 }
 // Match the filtered texture read when a surfer meets the same crest.
 function profileAt(data,x,distance,group,page=0) {
-  const limit=v=>Math.min(profileSize-1,Math.max(0,v));
-  const u=limit((profileSize-1)/2+x/lateralStep), v=limit(distance/shoreStep);
+  const u=Math.min(profileSize-1,Math.max(0,(profileSize-1)/2+x/lateralStep)), v=Math.min(profileSize-1,Math.max(0,distance/shoreStep));
   const i=Math.min(profileSize-2,Math.floor(u)), j=Math.min(profileSize-2,Math.floor(v));
-  const band=Math.max(0,Math.min(3,4*group-1)), b=Math.min(2,Math.floor(band));
-  const sample=(x,y)=>{
-    const k=page*profileBytes+(y*profileSize+x)*4+b;
-    return data[k]+(band-b)*(data[k+1]-data[k]);
-  };
-  const row=y=>(1-u+i)*sample(i,y)+(u-i)*sample(i+1,y);
-  return ((1-v+j)*row(j)+(v-j)*row(j+1))/255;
+  const band=Math.max(0,Math.min(3,4*group-1)), b=Math.min(2,Math.floor(band)), f=band-b;
+  // The four texels round the point, each between two bands. Written out: every surfer reads this every picture.
+  const k=page*profileBytes+(j*profileSize+i)*4+b, m=k+profileSize*4;
+  const a00=data[k]+f*(data[k+1]-data[k]), a10=data[k+4]+f*(data[k+5]-data[k+4]);
+  const a01=data[m]+f*(data[m+1]-data[m]), a11=data[m+4]+f*(data[m+5]-data[m+4]);
+  return ((1-v+j)*((1-u+i)*a00+(u-i)*a10)+(v-j)*((1-u+i)*a01+(u-i)*a11))/255;
 }
 
 function offshoreShift(data,x,group) {
@@ -5914,6 +5916,16 @@ function makeRider(T,scene,sea,camera,volume) {
     return sea.face.value*groupHeight(elapsed,sea.omega.value,sea.interval.value,
                                       sea.setPlan.value,sea.setHeights.value,lull,beat,smooth);
   }
+  // Sections that do not move with the clock are kept while the sea stays the same: the crest a waiting surfer
+  // meets next, the shoulders of a set wave at takeoff. Another hour, beach or profile starts afresh.
+  let seaState=0;
+  const lastSea=[];
+  function noteSea() {
+    const {face,k,omega,closing,uneven,pitching,halfWidth,between,interval,excursion,peelGain,groupSpeed,profileHeight,profileRoller,setPlan,setHeights}=sea;
+    const now=[face.value,k.value,omega.value,closing.value,uneven.value,pitching.value,halfWidth.value,between.value,interval.value,excursion.value,
+      peelGain.value,groupSpeed.value,direction.x,direction.y,direction.z,profileHeight.value.version,profileRoller.value.version,...setPlan.value,...setHeights.value];
+    if (now.length!==lastSea.length || now.some((v,i)=>!Object.is(v,lastSea[i]))) { seaState++; lastSea.length=0; lastSea.push(...now); }
+  }
   // Foam and resin leave the workshop white and yellow in the sun. Few are tinted.
   const boards=[[.90,.90,.87],[.88,.86,.78],[.91,.91,.90],[.58,.70,.74],[.89,.87,.80],[.86,.86,.85],[.86,.66,.48],[.90,.89,.84]].map(c=>new T.Color(...c));
   function sectionAt(x,d,time,peak) {
@@ -6054,7 +6066,11 @@ function makeRider(T,scene,sea,camera,volume) {
     const phase=sea.k.value*along+omega*(clock-2)+offset(x,d)+(shelf?.phase??0);
     const peak=tau*Math.round(phase/tau);
     const elapsed=(phase-peak)/omega;
-    const {height,breaking,dives,lip}=sectionAt(x,d,clock-elapsed+(shelf?.delay??0),peak);
+    // The same crest at the same seat: the section does not change while it comes.
+    const kept=base.sectionKept;
+    const section=kept && kept.peak===peak && kept.state===seaState && kept.x===x && kept.d===d ? kept.section
+      : (base.sectionKept={peak,state:seaState,x,d,section:sectionAt(x,d,clock-elapsed+(shelf?.delay??0),peak)}).section;
+    const {height,breaking,dives,lip}=section;
     const unit=Math.min(1,tau/omega/6), dt=elapsed/unit;
     // Give each paddler a different cadence and preference for larger
     // waves. Base the choice on the arriving crest, never frame time.
@@ -6120,7 +6136,14 @@ function makeRider(T,scene,sea,camera,volume) {
     rack.setFromEuler(tilt.set(-pitch,turn,Math.PI,'YXZ'));
     return point(c*dx-s*dz,y+carKinds[car.kind].rack-floor,s*dx+c*dz);
   }
-  function waitForSet(base,i,turn=0) {
+  // Whether a place lies well outside the picture: past the mirror's wider view (1.45) and the reach of a
+  // shadow, or behind the eye. Who waits there is counted, but not posed.
+  const seen=new T.Vector3();
+  const unseen=(x,z)=>{
+    seen.set(x,.4,riderZ(sea,x,z)).project(camera);
+    return !(Math.abs(seen.z)<=1) || Math.max(Math.abs(seen.x),Math.abs(seen.y))>1.6;
+  };
+  function waitForSet(base,i,turn=0,cull=false) {
     const clock=sea.clock.value, seed=i*2.4, boardLength=1.05+.12*Math.sin(2*seed);
     const trip=base.trip && tripAt(base.trip,clock);
     if (trip && !trip.person) {
@@ -6143,6 +6166,7 @@ function makeRider(T,scene,sea,camera,volume) {
     anchor.set((motion.x??base.x)-distance*Math.sin(travelYaw),0,(motion.z??base.z)-distance*Math.cos(travelYaw));
     correctDrift(track,height,breaking);
     figure(i,anchor.x,anchor.z);
+    if (cull && unseen(anchor.x,anchor.z)) return 1-smooth(prone,0,.34);
     angles.set(yaw,0);
     // Half back in his seat a surfer dives half as deep.
     const {rise=0,dip=1}=motion, pose=divePose(diveTime,motion,.5+.5*Math.sin(seed),boardLength);
@@ -6171,7 +6195,12 @@ function makeRider(T,scene,sea,camera,volume) {
                        .06+.31*prone+.09*press+sit*(lean-.16));
     // Lower body and board together. On flat water the 35 L hull
     // displaces ~31 L prone and ~34 L seated, up from ~2 L unloaded.
-    anchor.y=-(.05+.012*sit)*(1-duck);
+    // Seated, the hull alone can not carry a 75 kg surfer: hips and legs
+    // take the rest. In photos of the line-up the water is at the belly and
+    // the top of the head 0.45 to 0.6 m above it (0.87 m here before, 0.67 now).
+    // The weight on the tail lifts the nose out of the water.
+    const perch=sit*(1-grip)*(1-rise);
+    anchor.y=-(.05+.012*sit+.20*perch)*(1-duck);
     const swing=stride*Math.sin(2*Math.PI*step);
     if(stand){
       anchor.y=lerp(anchor.y,floor,stand);
@@ -6189,6 +6218,13 @@ function makeRider(T,scene,sea,camera,volume) {
       held.lerp(up,1-carry);
       held.y+=.55*Math.sin(Math.PI*carry);
       bone.quaternion.copy(rack).slerp(carried,smooth(carry,.35,1));
+    }
+    // Nose up about 17 degrees, turned about the seat 20 cm behind the middle.
+    const nose=.30*perch*(1-stand);
+    if (nose>0) {
+      bone.rotation.x-=nose;
+      held.y+=.2*Math.sin(nose);
+      held.z-=.2*(1-Math.cos(nose));
     }
     part(held,1+.05*build,1,boardLength,boards[i%boards.length],board);
     const strokePhase=clock*(4.3+.21*Math.sin(seed))+seed-Math.PI/2;
@@ -6286,10 +6322,16 @@ function makeRider(T,scene,sea,camera,volume) {
   // each board. The closest eligible paddler has priority on each side.
   // Keep the inside takeoff at the actual board position. A larger set
   // can break too far out for anyone here to catch the open face.
+  const ranked=new Map();
   function priority(omega,k,period,third,n) {
+    const key=(third ? 't' : 'f')+n, kept=ranked.get(key);
+    if (kept && kept.state===seaState && kept.period===period) return kept.owners && {...kept.owners};
     const phase=tau*n;
     const sample=x=>sectionAt(x,29,2+n*period-(k*direction.x*x+offset(x,29))/omega,phase);
-    return shoulders(sample,third);
+    const owners=shoulders(sample,third);
+    if (ranked.size>7) ranked.clear();
+    ranked.set(key,{state:seaState,period,owners});
+    return owners && {...owners};
   }
   // A point breaks one way only. Whoever is deepest takes it that way.
   function allowed(owners,way) {
@@ -6543,7 +6585,8 @@ function makeRider(T,scene,sea,camera,volume) {
     // by two complete stroke cycles. Seeking cannot reset an arm mid-pull.
     const commit=caught ? 2*smooth(t,-2-Math.max(early,1.8),-.2) : 0;
     const checkWave=early ? smooth(t,-2-early,-1.5-early)*(1-smooth(t,-1.5-early,-1.2)) : 0;
-    const stroke = tau*commit+(visitor ? 2.4*visitor.i : lane===9 ? 5.1 : lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.69*sea.clock.value+.17*Math.sin(omega*t));
+    // About 60 strokes a minute on the way back, faster in the sprint for the wave.
+    const stroke = tau*commit+(visitor ? 2.4*visitor.i : lane===9 ? 5.1 : lane>0 ? 2.12 : lane===-10 ? 4.2 : 0)+tau*(.52*sea.clock.value+.17*Math.sin(omega*t));
     const carve = visitor && t<-2 ? visitor.yaw*(1-smooth(t,-4,-2)) : lineYaw(t);
     const aim=early && t<0 ? Math.atan2(-acrossRun,Math.max(1,-approach))*smooth(t,-2-early,-1.2-early)*(1-smooth(t,-.8,0)) : 0;
     // Who can, points the board down the line before the wave stands up.
@@ -6560,8 +6603,10 @@ function makeRider(T,scene,sea,camera,volume) {
     const rate=turning*(lineYaw(t+.12)-lineYaw(t-.12))/.24;
     const foresee=turning*clamp(lineYaw(t+.3)-lineYaw(t),-.6,.6);
     const noise=(a,b)=>.6*Math.sin(a*t+seed)+.4*Math.sin(b*t+2.1*seed);
+    // A turn at speed v and yaw rate w banks the board by atan(v w/g), most of it on the rail.
+    const bank=Math.atan(.8*Math.hypot(speed,pace)*rate/9.81);
     angles.set(heading+.045*paddleSwing,
-               .075*paddleSwing+.13*edge-.38*Math.tanh(.7*rate)+turning*.022*noise(2.3,4.1)
+               .075*paddleSwing+.13*edge-clamp(bank,-.9,.9)+turning*.022*noise(2.3,4.1)
                -(caught && !wipe ? .75*wall*turn*(1-turn) : 0));
     // Relative speed matters as the board paddles into an approaching crest.
     const phase = boardPhase(anchor.x,anchor.z)-slot.start*tau;
@@ -6903,6 +6948,7 @@ function makeRider(T,scene,sea,camera,volume) {
   }
   let wakeCount, ground=()=>0;
   function paddle(route) {
+    noteSea();
     ground=route.level ?? ground;
     const {bases:lineup,limit}=route;
     route.riders=[];
@@ -6925,7 +6971,7 @@ function makeRider(T,scene,sea,camera,volume) {
       }
     }
     for (let i=extra ? 3 : third ? 2 : paired ? 1 : 0;i<lineup.length;i++)
-      if (!busy.has(i)) waitForSet(lineup[i],i);
+      if (!busy.has(i)) waitForSet(lineup[i],i,0,true);
     if(sea.hasWaiting.value){
       for(let i=0;i<current.length;i++) if(current[i]!==previous[i]){
         saved.set(cells);
