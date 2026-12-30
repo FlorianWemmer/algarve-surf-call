@@ -626,7 +626,7 @@ button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-col
  /* The map to the edge of its half, what it shows in two columns beside it. */
  #mapPanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap)}
  #beachmap{align-self:start}#mapPanel .side{padding:var(--s4) var(--in) var(--s3)}.side h2{font-size:var(--h);line-height:32px}.side>#checksPanel>h2{margin-bottom:12px}
- .side>.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1) var(--cg);align-content:start;margin:12px 0 0}#rest{margin-top:var(--s1)}
+ .side>.keys{display:grid;grid-template-columns:minmax(0,1fr);max-width:64ch;gap:0;align-content:start;margin:12px 0 0}#rest{margin-top:var(--s1)}
  /* Nothing to say about the map: its half shows only the checks. */
  .side:not(:has(>:is(#keys,#rest)>*))>:is(#mapTitle,#keys){display:none}.side:not(:has(>:is(#keys,#rest)>*))>#checksPanel{margin:0;padding:0;border:0}
  .side>#checksPanel{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)}.side .checks{grid-template-columns:repeat(2,minmax(0,1fr))}

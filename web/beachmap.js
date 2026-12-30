@@ -454,7 +454,7 @@ function beachMap(host, opts) {
         const A = [X(a), Y(a)], B = [X(b), Y(b)], n = [Math.cos(q.a * RAD), Math.sin(q.a * RAD)], w1 = w0 * 1.9, mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
         const side = (p, w) => [`${f1(p[0] + n[0] * w)} ${f1(p[1] + n[1] * w)}`, `${f1(p[0] - n[0] * w)} ${f1(p[1] - n[1] * w)}`], [a1, a2] = side(A, w1), [m1, m2] = side([mx, my], w0 * .82), [b1, b2] = side(B, w1 * .95);
         const tip = [mix(A[0], B[0], .86), mix(A[1], B[1], .86)], from = [mix(A[0], B[0], .2), mix(A[1], B[1], .2)];
-        back.push(group(key, `<linearGradient id="bm-${key}" gradientUnits="userSpaceOnUse" x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B[0])}" y2="${f1(B[1])}"><stop stop-color="${tint}" stop-opacity="${word > 1 ? .62 : .46}"/><stop offset="1" stop-color="${tint}" stop-opacity=".08"/></linearGradient><path class="bm-no" style="fill:url(#bm-${key})" d="M${a1}Q${m1} ${b1}Q${f1(B[0] + Math.sin(q.a * RAD) * w1 * .9)} ${f1(B[1] - Math.cos(q.a * RAD) * w1 * .9)} ${b2}Q${m2} ${a2}Z"/><path class="bm-ripline" d="${path([from, tip])}"/>${head(tip[0], tip[1], q.a, small ? 9 : 11, "bm-riphead")}`, "", c && c[3] === "middle channels" ? "current" : ""));
+        back.push(group(key, `<linearGradient id="bm-${key}" gradientUnits="userSpaceOnUse" x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B[0])}" y2="${f1(B[1])}"><stop stop-color="${tint}" stop-opacity="${word > 1 ? .5 : .34}"/><stop offset="1" stop-color="${tint}" stop-opacity="${word > 1 ? .26 : .16}"/></linearGradient><path class="bm-no" style="fill:url(#bm-${key})" d="M${a1}Q${m1} ${b1}Q${f1(B[0] + Math.sin(q.a * RAD) * w1 * .9)} ${f1(B[1] - Math.cos(q.a * RAD) * w1 * .9)} ${b2}Q${m2} ${a2}Z"/><path class="bm-ripline" d="${path([from, tip])}"/>${head(tip[0], tip[1], q.a, small ? 9 : 11, "bm-riphead")}`, "", c && c[3] === "middle channels" ? "current" : ""));
         if (inFrame(mx, my, 4) || inFrame(A[0], A[1], 4)) { shown.add(key); if (c && c[3] === "middle channels") shown.add("current"); }
         for (const t of [.12, .3, .5, .7, .88]) thing(mix(A[0], B[0], t), mix(A[1], B[1], t), w0 * (t < .2 ? 3.6 : 2.2), l * k / 5, key);
         names.push({text: title, kind: "avoid", sign: pull, key, rank: .5, spots: [.5, .6, .4, .7, .3, .8, .2, .95, .05].map(t => [mix(A[0], B[0], t), mix(A[1], B[1], t)])});
@@ -499,7 +499,8 @@ function beachMap(host, opts) {
         if (arrows.some(q => !q[3]) && !draw.some(q => !q[3])) { const ways = arrows.filter(q => !q[3]), out = [0, 30, -30, 46, -46, 62, -62].flatMap(dx => [0, 16, 32, -14].flatMap(n => ways.map(([x, y, a, s]) => [x + dx, y - n, a, s]))), more = free(out); draw = draw.concat((more.length ? more : free(out, true)).slice(0, 1)); }      // and so does "goes out at the right end"
         shown.add("current");
         const wing = small ? 5 : 6, count = [2, 2, 3, 4][word], one = i => { const y = i * (len - wing) / (count - 1) - len / 2; return `M${-wing} ${f1(y + wing * .8)}L0 ${f1(y)}L${wing} ${f1(y + wing * .8)}`; }, d = [...Array(count)].map((_, i) => one(i)).join("");
-        return group("current", draw.map(([x, y, a]) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" class="bm-flow${word === 3 ? " bm-bad" : word === 2 ? " bm-care" : ""}"><path class="bm-flowback" d="${d}"/><path class="bm-flowline" d="${d}"/></g>`).join(""));
+        const shaft = `M0 ${f1(len / 2 + wing)}V${f1(-len / 2 - wing * 1.6)}`;
+        return group("current", draw.map(([x, y, a]) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" class="bm-flow${word === 3 ? " bm-bad" : word === 2 ? " bm-care" : ""}"><path class="bm-flowshaft" d="${shaft}"/><path class="bm-flowback" d="${d}"/><path class="bm-flowline" d="${d}"/></g>`).join(""));
       };
       const w = ["Weak", "Medium", "Strong", "Dangerous"][word];
       const push = Math.abs(along) < .2 ? "Little push along the beach" : `Pushes ${along > 0 ? "right" : "left"} along the beach`;
@@ -761,9 +762,9 @@ beachMap.css = `
 .bm-quiet .bm-dot{fill:#0b2433;fill-opacity:.38;stroke:#fff;stroke-opacity:.75;stroke-width:1.5}.bm-quiet .bm-n{fill:#fff}.bm-quiet .bm-run{stroke:#fff;stroke-opacity:.6;stroke-width:1.5}.bm-quiet .bm-runback{display:none}
 .bm-mark.bm-quiet .bm-dot{fill:light-dark(#dfe8eb,#2a4652);fill-opacity:1;stroke:none}.bm-mark.bm-quiet .bm-n{fill:light-dark(#35515d,#c4d3d8)}
 .bm-wayback{stroke:#fff;stroke-width:9}.bm-way{stroke:var(--bm-way);stroke-width:5}
-.bm-no{stroke:none}.bm-hard{fill:var(--bm-ink);fill-opacity:.34;stroke:#fff;stroke-width:2;stroke-dasharray:.1 6;stroke-opacity:.9}
+.bm-no{stroke:#fff;stroke-opacity:.6;stroke-width:1.25}.bm-hard{fill:var(--bm-ink);fill-opacity:.34;stroke:#fff;stroke-width:2;stroke-dasharray:.1 6;stroke-opacity:.9}
 .bm-ripline,.bm-riphead{stroke:#fff;stroke-width:2.75}
-.bm-flow .bm-flowback{stroke:#fff;stroke-width:6;opacity:.62}.bm-flow .bm-flowline{stroke:var(--bm-ink);stroke-width:2.75}.bm-bad .bm-flowline{stroke:var(--bm-warn);stroke-width:3}.bm-care .bm-flowback{stroke:var(--bm-ink);opacity:.8}.bm-care .bm-flowline{stroke:var(--bm-care)}
+.bm-flow .bm-flowshaft{stroke:#fff;stroke-width:1.25;stroke-dasharray:3 4;opacity:.8}.bm-flow .bm-flowback{stroke:#fff;stroke-width:5;opacity:.55}.bm-flow .bm-flowline{stroke:var(--bm-ink);stroke-width:2.25}.bm-bad .bm-flowline{stroke:var(--bm-warn);stroke-width:3}.bm-care .bm-flowback{stroke:var(--bm-ink);opacity:.8}.bm-care .bm-flowline{stroke:var(--bm-care)}
 .bm-stand,.bm-standback{stroke-linejoin:round}.bm-standback{fill:none;stroke:#fff;stroke-width:6}.bm-stand{fill:#bfe9d2;fill-opacity:.7;stroke:var(--bm-good);stroke-width:2.6}
 /* One kind of label: a pill on a soft shadow, no white rim. */
 .bm-tag{fill:#fff;filter:drop-shadow(0 1px 1px #06181f33) drop-shadow(0 3px 8px #06181f2e)}.bm-tag-dim{fill-opacity:0;filter:none}.bm-tag-way{fill:var(--bm-way)}.bm-tag-good{fill:var(--bm-good)}
