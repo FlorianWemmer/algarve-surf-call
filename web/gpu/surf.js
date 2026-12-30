@@ -69,7 +69,7 @@ fn launch(id:u32)->Drop{
         // Where it lands. What comes down hard and thick throws up the most.
         if(n.state!=2. || n.since>.26){return d;}
         let burst=lattice(vec2f(n.at.x*.8,n.wave*1.7+floor(sea.time.x*.6)));
-        if(rnd()>dt*110.*mix(.25,1.5,burst*burst*1.6)*smoothstep(0.,.004*H*sqrt(H),n.water)*(1.-n.since/.26)){return d;}
+        if(rnd()>dt*190.*mix(.25,1.5,burst*burst*1.6)*smoothstep(0.,.004*H*sqrt(H),n.water)*(1.-n.since/.26)){return d;}
         let r=rnd(); let depth=.62*H; let blow=length(n.speed-vec3f(0.,0.,pace));
         d.at=n.at+vec3f((rnd()-.5)*max(.7,DX),0.,(rnd()-.4)*.45*depth);
         d.at.y=textureSampleLevel(waves,soft,uvOf(d.at.xz),0.).x+.04+.1*rnd();
@@ -78,7 +78,7 @@ fn launch(id:u32)->Drop{
         d.speed=vec3f((rnd()-.5)*(1.2+.35*blow)+.4*n.speed.x,up,pace*(.55+.5*rnd())+(rnd()-.38)*blow*.55);
         d.size=.004+.036*pow(rnd(),4.);
         d.left=3.;
-        if(rnd()<.05){d.size=-(.18+.40*rnd()); d.left=.9+1.2*rnd(); d.speed*=.55;}
+        if(rnd()<.018){d.size=-(.18+.40*rnd()); d.left=.9+1.2*rnd(); d.speed*=.55;}
       }
     }else{
       // Offshore wind tears the crest and carries it out to sea.
@@ -95,14 +95,14 @@ fn launch(id:u32)->Drop{
     let p=vec2f(rnd()-.5,rnd()-.5);
     let w=textureSampleLevel(waves,soft,p+.5,0.);
     let boil=lattice(p*sea.frame.zw*.55+vec2f(0.,-sea.time.x*1.3));
-    if(rnd()>w.y*w.y*dt*20.*mix(.2,1.7,boil*boil)){return d;}
+    if(rnd()>w.y*w.y*dt*34.*mix(.2,1.7,boil*boil)){return d;}
     let head=min(4.6,sqrt(9.81*face));
     let r=rnd();
     d.at=vec3f(sea.frame.x+p.x*sea.frame.z,w.x+.12,sea.frame.y+p.y*sea.frame.w);
     d.speed=vec3f((rnd()-.5)*1.6,head*(.22+.55*r*r)*mix(.6,1.3,boil),max(w.z,pace*.55)*(.8+.4*rnd()));
     d.size=.008+.05*pow(rnd(),3.2);
     d.left=2.2;
-    if(rnd()<.03){d.size=-(.20+.35*rnd()); d.left=.7+1.*rnd();}
+    if(rnd()<.016){d.size=-(.20+.35*rnd()); d.left=.7+1.*rnd();}
   }
   return d;
 }
@@ -181,7 +181,12 @@ fn stream(p:vec2f)->f32{
   let gathers=.62+.62*lattice(p*.31+vec2f(.03*sea.time.x,-.22*sea.time.x));
   var lace=was.y+was.x*ripe*min(1.,gathers);
   // Foam thins out faster where there is little of it. Patches outlive specks.
-  let life=sea.lip.w*mix(1.,2.5,smoothstep(.05,.5,lace));
+  // Water that wells up clears whole patches, and between them threads stay along the way the bore ran.
+  let q=p-vec2f(0.,.22*sea.time.x);
+  let bend=4.*lattice(q*.11+3.);
+  let thread=lattice(vec2f(q.x*.50+bend,q.y*.14))*.55+lattice(vec2f(q.x*1.5+bend,q.y*.40)+13.)*.45;
+  let open=smoothstep(.22,.72,.55*thread+.45*lattice(q*.075+23.));
+  let life=sea.lip.w*mix(1.,2.5,smoothstep(.05,.5,lace))*mix(.42,2.1,open);
   lace*=exp(-dt/life);
   let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
   // It breaks in clumps along the crest. The gaps close as the foam spreads.
@@ -235,7 +240,7 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   let away=length(eye);
   let q=shadeVP*vec4f(d.at,1.); let s=q.xyz*.5+.5;
   let inside=all(s.xy>vec2f(0.)) && all(s.xy<vec2f(1.));
-  let sun=sea.sun.w*select(1.,mix(select(.5,.72,mist),1.,textureSampleCompareLevel(shade,compare,s.xy,s.z-.0002)),inside);
+  let sun=sea.sun.w*select(1.,mix(select(.5,.85,mist),1.,textureSampleCompareLevel(shade,compare,s.xy,s.z-.0002)),inside);
   let near=smoothstep(1.2,5.,-eye.z);
   let cover=select(thin*thin*min(1.,2.*radius/(2.*radius+long)+.25),.045*smoothstep(0.,.5,d.left),mist)*near;
   v.look=vec4f(cover,select(0.,1.,mist),f32(hash(i)&1023u)/1023.,1.-exp(-away*sea.haze.w));
@@ -244,7 +249,7 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   // Deep in the cloud little light arrives. Its top and its rim are bright.
   let ground=textureSampleLevel(waves,soft,uvOf(d.at.xz),0.).x;
   let open=mix(select(.72,.94,mist),1.,smoothstep(-.1,.5*max(.6,sea.wind.z),d.at.y-ground))*(.86+.28*f32(hash(i+77u)&255u)/255.);
-  v.light=vec4f((sea.sky.rgb*vec3f(.66,.72,.76)+sea.sunlight.rgb*vec3f(.42,.40,.355)*sun*(.70+1.2*pow(ahead,6.)))*open*select(1.,1.3,mist),smoothstep(1.5,5.,wide));
+  v.light=vec4f((sea.sky.rgb*vec3f(.66,.72,.76)+sea.sunlight.rgb*vec3f(.42,.40,.355)*sun*(.70+1.2*pow(ahead,6.)))*open*select(1.12,1.75,mist),smoothstep(1.5,5.,wide));
   return v;
 }
 @fragment fn fragment(v:V)->@location(0) vec4f{

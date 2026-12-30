@@ -1257,11 +1257,6 @@ vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
   strength=max(smoothstep(.10,.55,c.z),.9*impact)*pocket(vec2(x,-line.y+down));
   return p;
 }
-// Seconds since this column threw its lip, timed as in jetAnchor.
-float sinceThrow(float x,vec3 line){
-  float bank=crestBank(x,line.x), past=throwRun(x,line.x);
-  return (phaseAt(x,bank-past,clock)-line.x)/omega;
-}
 float rollerLength(){ return 1.7*clamp(face,.6,3.4); }
 ${lumpShader}`;
 const frothLight=`
@@ -1502,78 +1497,6 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         vec3 n=normalize(vec3(p.x+1.3*(a.b-.5),-p.y+1.3*(b.b-.5),.8));
         vec3 c=frothColour(n*mat3(viewMatrix),place,open)*(.88+.2*a.g);
         gl_FragColor=vec4(air(c,place,1.),alpha);
-      }`
-  })));
-  // Billows of spray and foam. Soft and overlapping, so the heap has no
-  // outline of its own. They heap up where the lip has just landed and roll
-  // lower as the bore ages. What flies higher is simulated in gpu/surf.js.
-  const cloud=[];
-  const puffs=Math.round(clumps*2.2);
-  for (let i=0;i<puffs;i++) {
-    const u=2*(i+.5)/puffs-1;
-    cloud.push(u*(26+44*u*u),random(),random());
-  }
-  const billows=new T.BufferGeometry();
-  billows.setAttribute('position',new T.Float32BufferAttribute(cloud,3));
-  group.add(new T.Points(billows,new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,
-    vertexShader:waves+rollerShader+`
-      uniform float pixelHeight;
-      varying vec2 cut;
-      varying vec3 place;
-      varying float opacity, open, spin, thin;
-      void main(){
-        gl_Position=vec4(2.,2.,2.,1.);
-        gl_PointSize=1.; opacity=0.;
-        if(incidence.y<.38 || face<=.35) return;
-        float span=.9+.9*fract(position.y*37.), turn=clock/span+position.y, u=fract(turn);
-        vec3 h=fract(sin(vec3(127.1,269.5,419.2)*(floor(mod(turn,512.))*.137+position.z))*43758.5453);
-        float x=position.x+1.4*(h.x-.5);
-        vec3 line=crestLine(x,step(.5,fract(position.z*53.)));
-        // Tumble from behind the crest to the toe.
-        float down=(mix(-.22,.62,h.y)+.22*u)*rollerLength(), strength, H;
-        vec3 p=onRoller(x,line,down,strength,H);
-        if(strength<.1) return;
-        float tall=min(2.8,H), fresh=exp(-max(0.,sinceThrow(x,line)-.35)/1.5);
-        float heap=h.z*h.z*(.07+.36*fresh)*(1.-.75*smoothstep(.15,.7,h.y));
-        p.y+=tall*(.08+heap*(.55+1.8*u*(1.-u)));
-        p.x+=.5*(h.x-.5)*u;
-        p.xz+=.10*windVelocity*u*heap;
-        vec4 eye=viewMatrix*vec4(p,1.);
-        float size=tall*(.07+.17*h.x*h.x*h.x+.07*u+.11*heap+.05*fresh);
-        float across=pixelHeight*projectionMatrix[1][1]*size/max(.2,-eye.z);
-        if(eye.z>-1.2 || across<1.) return;
-        opacity=strength*smoothstep(0.,.18,u)*(1.-smoothstep(.62,1.,u))*mix(.42,.72,smoothstep(.02,.26,heap))*(1.-.72*smoothstep(.20,.62,heap))*(1.-.5*smoothstep(.45,1.1,heap))*mix(1.,.35+.65*fresh,smoothstep(.05,.3,heap))*(1.+.15*fresh);
-        thin=smoothstep(.10,.62,heap);
-        open=.38+.62*fract(h.x*7.3+h.z);
-        cut=h.xy*7.+vec2(0.,.06*turn);
-        spin=6.28*h.z+1.2*u;
-        place=p;
-        gl_PointSize=min(across,230.);
-        gl_Position=projectionMatrix*eye;
-      }`,
-    fragmentShader:atmosphere+staticShadow+swellLight+frothLight+`
-      uniform sampler2D foamTile;
-      varying vec2 cut;
-      varying vec3 place;
-      varying float opacity, open, spin, thin;
-      void main(){
-        vec2 p=2.*gl_PointCoord-1.;
-        float r=length(p);
-        if(r>1.) discard;
-        vec2 q=mat2(cos(spin),sin(spin),-sin(spin),cos(spin))*p;
-        vec3 a=texture2D(foamTile,cut+q*.05).rgb, b=texture2D(foamTile,cut*1.7+q*.15).rgb;
-        // Bend the round sprite into a wisp of its own shape.
-        vec2 bent=vec2(q.x*1.05,q.y*(1.35+.9*thin)+.55*(a.b-.55)+.5*q.x*q.x-.2);
-        r=max(r*r,length(bent));
-        // Dense in the middle, torn into drops toward the edge.
-        float body=1.-smoothstep(.05,.92,r+1.15*(.62-a.b)+.35*(.5-b.r));
-        float drops=smoothstep(.42,.80,.55*b.g+.5*b.r)*(1.-r*r);
-        float knots=smoothstep(.42,.62,.5*a.b+.5*b.b);
-        float alpha=opacity*mix(body*(.25+1.15*knots),drops*1.35,clamp(thin*.8+.4*r,0.,1.));
-        if(alpha<.01) discard;
-        vec3 n=normalize(vec3(p.x+.9*(a.b-.55),-p.y+.9*(b.b-.55),.9));
-        vec3 c=frothColour(n*mat3(viewMatrix),place,open)*(.78+.34*b.g);
-        gl_FragColor=vec4(air(c,place,1.),min(1.,alpha));
       }`
   })));
   const airborne=(seeds,main)=>{
@@ -2653,18 +2576,19 @@ void main(){
   float inshore=smoothstep(1.,8.,rest.y+29.);
 #endif
   driftFoam-=vec2(alongshore,1.12)*clock;
-  vec2 pulled=driftFoam*vec2(.40,1.);
+  // A bore leaves its foam in threads along the way it ran.
+  vec2 pulled=driftFoam*vec2(1.,.42);
   // A horizontal projection smears foam down a steep face. Measure
   // height along the front too, including the overturning sheet.
-  // Bigger waves stir up bigger cells. The passing water draws them out along the shore.
-  float boils=mix(2.6,2.1,smoothstep(.5,3.,face));
+  // Bigger waves stir up bigger cells.
+  float boils=mix(4.0,3.2,smoothstep(.5,3.,face));
 #ifdef JET
   vec2 film=boils*jetWater.xy*vec2(1.,.55);
 #else
-  vec2 film=boils*(pulled*vec2(1.3,1.)-vec2(0.,world.y*.78));
+  vec2 film=boils*(pulled*vec2(1.,1.25)-vec2(0.,world.y*.78));
 #endif
   // What a pixel spans of it, from the same smooth footprint as the ripples.
-  float pixel=boils*max(length(pixelX.xz*vec2(.52,1.)-vec2(0.,.78*pixelX.y)),length(pixelY.xz*vec2(.52,1.)-vec2(0.,.78*pixelY.y)));
+  float pixel=boils*max(length(pixelX.xz*vec2(1.,.52)-vec2(0.,.78*pixelX.y)),length(pixelY.xz*vec2(1.,.52)-vec2(0.,.78*pixelY.y)));
   vec2 filmX=dFdx(film), filmY=dFdy(film);
   float cap=texture2D(rockBed,uv).r*5.1-3.1;
   float gate=smoothstep(.1,.65,face), size=smoothstep(.35,2.4,H), shoal=0.;
@@ -2687,12 +2611,14 @@ void main(){
   }
 #endif
   if(!bare){
-    // Patches of three sizes, drawn out along the shore, each turned a little,
+    // Patches of three sizes, drawn out along the way of the waves, each turned a little,
     // or old foam gathers on the square lattice of the noise.
     curls=noiseAt(mat2(.88,.47,-.47,.88)*pulled*.59);
-    eddy = .85*noiseAt(mat2(.96,.28,-.28,.96)*pulled*.23)+.53*noiseAt(mat2(.94,-.34,.34,.94)*pulled*.087)
+    // The threads lean and join, or from above they stand like the teeth of a comb.
+    vec2 threads_=(pulled+vec2(3.4*(noiseAt(driftFoam*.071)-.5)+1.5*(curls-.5),0.))*vec2(1.,1.55);
+    eddy = .85*noiseAt(mat2(.96,.28,-.28,.96)*threads_*.23)+.53*noiseAt(mat2(.94,-.34,.34,.94)*threads_*.087)
       +.3*curls-.14
-      +.42*(noiseAt(mat2(.61,.79,-.79,.61)*pulled*.031+9.)-.5);
+      +.42*(noiseAt(mat2(.61,.79,-.79,.61)*driftFoam*.031+9.)-.5);
     shoal=(1.-smoothstep(.486,.499,edge))*smoothstep(-3.1,-2.45,cap)*smoothstep(-.44-.55*min(2.,face),.34,cap-tide-world.y+.5*(eddy-.65));
     c *= 1.-.36*shoal;
     float wash=0., froth=0.;
@@ -2711,7 +2637,7 @@ void main(){
       froth = crest.w*roller*max(crest.y,.84*crest.z);
       // White water persists on the inside after the crest passes.
       // Old bubbles collect where the water runs together: lines along the shore.
-      float strand=1.-abs(2.*noiseAt(pulled*vec2(.05,.16)+.09*eddy)-1.);
+      float strand=1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.);
       float gathered=mix(1.,.34+1.15*smoothstep(.45,.98,strand),smoothstep(.95,.35,residual)*(1.-smoothstep(.12,.45,pixel)));
       // A section breaks up to one place along the beach. The current carries what it
       // leaves to and fro, so older foam and its haze must not end on that straight line.
@@ -2728,7 +2654,7 @@ void main(){
     float amount=.93*smoothstep(.17,.80,froth+runup)*gate;
     amount=max(amount,min(.96,wash)*gate);
     if(simulated>0.){
-      float fresh=smoothstep(.02,.85,left_.r*(.72+.42*eddy)), lace=left_.g*(.36+.66*eddy)*mix(1.,.66,smoothstep(1.5,11.,left_.b));
+      float fresh=smoothstep(.02,.85,left_.r*(.72+.42*eddy)), lace=left_.g*max(0.,mix(.36+.66*eddy,1.30*eddy-.06,smoothstep(.8,4.,left_.b)))*mix(1.,.66,smoothstep(1.5,11.,left_.b));
       amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(.86,lace))),simulated);
     }
     // What the lip throws up lands in clots with water between them.
@@ -2742,6 +2668,10 @@ void main(){
       amount=max(amount,edgeWash.amount*edgeWash.weight);
     }
     amount=clamp(amount,0.,1.);
+    // Fine bubbles hang in the water for many seconds and make it milky, over a wider and
+    // softer area than the foam that floats on it.
+    float milk=.62*smoothstep(.02,.75,mix(amount,max(amount,max(left_.r,min(1.,1.5*left_.g))),simulated))*gate;
+    c=mix(c,vec3(.255,.425,.415)*(.72*fillLight+.38*sunLight*directSun*(1.-shade)),milk);
     if(amount>.003){
     vec4 lace=foamAt(film,filmX,filmY,amount,pixel), plain=lace;
     const mat2 drawnOut=mat2(1.35,0.,.35,.55);
@@ -2756,9 +2686,6 @@ void main(){
     float closed=smoothstep(-.10,.10,mesh-.62+1.9*lace.y);
     cover=lace.x*mix(1.,mix(.30,1.,closed)*mix(.72,1.,smoothstep(.0,.30,lace.y)),close);
     foam=.25+.5*lace.w;
-    // Submerged bubbles brighten the water between the strands.
-    c=mix(c,vec3(.215,.375,.365)*(.72*fillLight+.38*sunLight*directSun*(1.-shade))
-      ,(.16*smoothstep(.06,.30,amount)+.46*smoothstep(.12,.85,amount))*(1.-cover));
     // Dense froth stands proud of the surface. Light its relief, letting
     // the detail go once a pixel spans several bubbles.
     // Difference the tile, as screen derivatives leave 2 x 2 pixel blocks.
@@ -2788,7 +2715,7 @@ void main(){
     // Light hardly reaches the bottom of its hollows.
     white=(.80+.13*lace.z+.13*lace.w)*mix(.66,1.04,smoothstep(.16,.62,lace.w+.35*lace.y));
     // Fresh foam is packed and white, old foam a thin veil the water shows through.
-    cover*=mix(.90,1.,smoothstep(.20,.70,amount));
+    cover*=mix(.90,1.,smoothstep(.20,.70,amount))*mix(1.,mix(.52,1.,smoothstep(.05,.6,left_.r)),simulated*smoothstep(1.5,9.,left_.b));
     c=mix(c,mix(vec3(.72,.84,.84),vec3(1.),smoothstep(.0,.42,lace.y))*bubblesRGB*white,cover);
     }
   }
