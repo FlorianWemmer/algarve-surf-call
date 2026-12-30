@@ -1131,7 +1131,7 @@ varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam,impactFoam,frontAge,section;
 varying vec3 spilled;
-varying float hood;
+varying float lipHood;
 // A crest runs through the rows of the grid at a slant. Between two rows it would be cut off, and
 // the notches would run along the wave as it comes in. So all rows around a crest move by up to half
 // a row, until one of the rows of seaRows() lies on it. Where the crest goes over to the next
@@ -1182,10 +1182,10 @@ void main() {
   swellNormal = normalize(cross(dz,dx));
   // The face under a flying lip, from the crest to where the tip has got to: the lip hides
   // the sky above it and keeps off the wind.
-  hood=0.;
+  lipHood=0.;
   if(j.x>0. && j.w>0.){
     float under=(world.z-C.z)/max(.01,j.x*j.w);
-    hood=smoothstep(0.,.25,j.w)*smoothstep(.12,.40,j.z)*(1.-smoothstep(1.,1.35,j.z))
+    lipHood=smoothstep(0.,.25,j.w)*smoothstep(.12,.40,j.z)*(1.-smoothstep(1.,1.35,j.z))
       *smoothstep(-.10,.15,under)*(1.-smoothstep(j.z-.10,j.z+.20,under))*smoothstep(.04,.30,(C.y-world.y)/max(.3,j.x));
   }
   world.y+=open.z;
@@ -2251,10 +2251,10 @@ ${swashLayer}
 uniform mat4 projectionMatrix;
 #ifndef JET
 varying vec3 rest, swellNormal;
-varying float hood;
+varying float lipHood;
 #else
 varying vec3 jetNormal;
-float hood=0.;
+float lipHood=0.;
 #endif
 varying vec3 world;
 varying vec4 crest;
@@ -2426,7 +2426,7 @@ void main(){
   }
 #endif
   // Under the lip the face is drawn smooth.
-  perturb*=1.-.6*hood;
+  perturb*=1.-.6*lipHood;
   // The far side of a ripple hides behind its crest. Press slopes that lean
   // away from the eye together below the angle at which they would vanish or
   // mirror the water in front, so that each keeps its own shade.
@@ -2527,7 +2527,7 @@ void main(){
   // Tint the transmitted lobe before Fresnel, leaving reflections intact.
   float H=face*crest.w;
   float wall=wallSlope*(1.-unresolved)*smoothstep(.12,.55,H);
-  float clearSun=directSun*(1.-shade), backlight=clearSun*smoothstep(.03,.9,-dot(v,sunDir));
+  float lipSun=directSun*(1.-shade), backlight=lipSun*smoothstep(.03,.9,-dot(v,sunDir));
   // Light passes through a crest, so only what lies on the surface or
   // mirrors the sun takes the shadow of a wave.
   if (directSun>0. && r<260.) shade=max(shade,swellShade(world+vec3(0.,.34,0.)+.22*n));
@@ -2559,7 +2559,7 @@ void main(){
   lifted=normalize(lifted);
   vec3 bounce=mix(body,sky(lifted,0.),above);
   // A ray from under the lip meets the green underside of the sheet, not the sky.
-  bounce=mix(bounce,body*sceneTint[6]*(1.+.4*backlight),.55*hood);
+  bounce=mix(bounce,body*sceneTint[6]*(1.+.4*backlight),.55*lipHood);
   float shored=0.;
   if (shoreWeight>0.) {
     // Start from a far shore, probing a mapped stack first when
@@ -2630,7 +2630,7 @@ void main(){
   // A wave hides part of the sky from the water in front of it and from its own
   // foot. Under cloud that is the only shade there is, and gives it its depth.
   float ahead=mod(-crest.x,6.2831853)/k, hidden=wallHides(max(0.,.62*H-world.y),ahead);
-  body*=(1.-hidden)*(1.-.22*hood);
+  body*=(1.-hidden)*(1.-.22*lipHood);
   // Reflected and scattered light add up as energy. Mixing the display
   // colours instead leaves the sky far too weak and the sea a flat paint.
   // Averaged over the sky that a rough facet mirrors, blue is less deep.
@@ -2656,11 +2656,11 @@ void main(){
   // (Henyey-Greenstein, g = .6, 1 straight at the sun). Its bubbles scatter, the water
   // takes the red: near the crest the light has come through the whole top of the wave and
   // glows green-turquoise, the thin tip glows nearly white.
-  float toward=-dot(v,sunDir), lobe=.064/pow(max(.16,1.36-1.2*toward),1.5);
-  float sunPath=jetWater.z/max(.25,abs(dot(n,sunDir)));
-  c+=clearSun*sunLight*(.12+.88*lobe)*(1.-exp(-7.*sunPath))*exp(-vec3(.45,.09,.12)*(sunPath+mix(1.4,.15,jetU)))*.85;
+  float sunward=-dot(v,sunDir), forwardLobe=.064/pow(max(.16,1.36-1.2*sunward),1.5);
+  float sheetPath=jetWater.z/max(.25,abs(dot(n,sunDir)));
+  c+=lipSun*sunLight*(.12+.88*forwardLobe)*(1.-exp(-7.*sheetPath))*exp(-vec3(.45,.09,.12)*(sheetPath+mix(1.4,.15,jetU)))*.85;
   // A thin glassy sheet lets through what lies behind it, unless it mirrors.
-  float glass=.55*thin*thin*(1.-fresnel);
+  float sheetGlass=.55*thin*thin*(1.-fresnel);
 #endif
   // The normal reflecting the sun into the eye bisects the two directions.
   // Evaluate unresolved Cox-Munk slopes there. The glitter path narrows
@@ -2770,8 +2770,8 @@ void main(){
       // Lace that has lain a while is drawn together where the water converges: strands and
       // patches along the shore with dark water opening between them. Close by only, from
       // afar the mean stays.
-      float strand=1.-abs(2.*noiseAt(pulled*vec2(.05,.16)+.09*eddy)-1.);
-      lace*=mix(1.,.22+1.3*smoothstep(.42,.96,strand),smoothstep(2.5,14.,left_.b)*(1.-smoothstep(.12,.45,pixel)));
+      float laceStrand=1.-abs(2.*noiseAt(pulled*vec2(.05,.16)+.09*eddy)-1.);
+      lace*=mix(1.,.22+1.3*smoothstep(.42,.96,laceStrand),smoothstep(2.5,14.,left_.b)*(1.-smoothstep(.12,.45,pixel)));
       amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(.86,lace))),simulated);
     }
     // What the lip throws up lands in clots with water between them.
@@ -2880,7 +2880,7 @@ void main(){
   float hold=jetWater.w*(1.-.55*smoothstep(.84,1.,jetU));
   alpha=smoothstep(-.10,.10,hold-.95*strands);
   if(alpha<.03 || jetHere<.999) discard;
-  alpha*=1.-glass*(1.-cover);
+  alpha*=1.-sheetGlass*(1.-cover);
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
 }`;
