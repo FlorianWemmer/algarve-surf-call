@@ -721,6 +721,41 @@ const sizeOf = (d, f) => d.conf === 'low' && f?.size?.range ? {...f.size, text: 
 const nextDay = (i, title, text, x, cls = '') => `<button class="next" data-day="${i}">${score(x, 'tiny ' + cls)}<span><small>${title}</small><b>${esc(text)}</b></span>${icon('chevron-right', 16)}</button>`;
 const either = () => { const x = otherWay(); return x ? `<p class="line"><button data-split>${x.text}: ${x.score.toFixed(1)}${x.more}${icon('chevron-right', 18)}</button></p>` : ''; };
 // The words on the picture: the beach, its score, its hours, and at most one line that changes the decision. The same on the board and on the page of a beach.
+// ---------- still on? (the surfer's question at first light; Florian, 30 Dec 2026) ----------
+// The newest look of today at a beach, at most FRESH hours old: webcam, video or somebody at the beach, with a size or a total close-out.
+// Judged against what we had said for that moment (o.said, saved before the look). For the first pick of this person's level the check from the sand decides
+// (engine/gate.py: the size of the session's hours at which its score fails, scaled by seen / said); elsewhere the project's own hit rule: within 30 % (engine/backtest.py).
+// {o, word: 'Still on', 'Smaller', 'Bigger' or 'Closing out', on: the call stands, check: the check decided, b: plan B where the check fails}
+const FRESH = 4;
+function looked(id, i = S.day) {
+  const d = D.days[i], now = localNow(), t = now.slice(11, 16);
+  if (!d || d.d !== now.slice(0, 10) || finished(i) || !spots[id]) return null;
+  return once(`looked${i}|${id}|${crew.indexOf(profile)}|${group()}|${t.slice(0, 2)}`, () => {
+    const hrs = x => +x.slice(0, 2) + x.slice(3, 5) / 60, sized = o => o.face_m != null && o.said != null;
+    const o = D.diary.filter(o => o.date === d.d && o.spot === id && o.from <= t && hrs(t) - hrs(o.from) <= FRESH && (sized(o) || o.shape === 'closing')).sort((a, b) => a.from < b.from ? -1 : 1).at(-1);
+    if (!o) return null;
+    const pick = !group() && d.picks?.[profile.level], gate = pick?.spots?.[0] === id && pick.gate || null;
+    let word = o.shape === 'closing' || gate?.closing != null && o.waves_seen >= 5 && o.waves_closed / o.waves_seen >= gate.closing ? 'Closing out' : null, check = !!word && !!gate;
+    if (!word && sized(o)) {
+      const ratio = Math.max(.15, o.face_m) / Math.max(.15, o.said), r = rowFor(profile, i, id);
+      const faces = gate && r?.from != null ? d.light.filter(h => h >= r.from && h < r.to).map(h => d.h[id][D.hours.indexOf(h)]?.[0]).filter(x => x != null) : [];
+      if (faces.length && (gate.small != null || gate.big != null)) { const face = mean(faces) * ratio; check = true; word = gate.small != null && face < gate.small ? 'Smaller' : gate.big != null && face > gate.big ? 'Bigger' : 'Still on'; }
+      else word = Math.abs(Math.log(ratio)) < .3 ? 'Still on' : ratio < 1 ? 'Smaller' : 'Bigger';
+    }
+    if (!word) return null;
+    const on = word === 'Still on';
+    return {o, word, on, check, b: !on && check ? pick.plan_b : null};
+  });
+}
+// The look in one line under the name: what, who or which camera, when, against what we said; where the check fails, plan B.
+function lookLine(id) {
+  const x = looked(id);
+  if (!x) return '';
+  const {o} = x, by = o.source === 'cam' ? (o.live ? 'on the live webcam' : 'on the webcam') : o.source === 'video' ? 'on video' : o.by ? 'seen by ' + esc(o.by) : 'seen';
+  const size = o.face_m == null ? '' : (o.face_m < .25 ? 'flat' : units(metres(o.face_m))) + ' ', said = x.on ? ', as we said' : o.said != null && x.word !== 'Closing out' ? `, we said ${units(metres(o.said))}` : '';
+  const go = S.view === 'home' && !wideScreen.matches ? address('', {b: x.b?.spot}) : address(x.b?.spot ?? id), next = x.b ? ` Plan B: <a href="${go}">${esc(spots[x.b.spot].name)}</a> from ${p2(x.b.from)}:00.` : x.check && !x.on ? ' No plan B within reach.' : '';
+  return `<p class="line glance${x.on ? '' : ' changed'}">${icon('eye', 20)}<span><b>${x.word}</b>: ${size}${by} at ${esc(o.from)}${said}.${next}</span></p>`;
+}
 const listed = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
 function beachWords(id, lede) {
   const s = spots[id], d = day(), p = profile, r = rowFor(p, S.day, id), g = common(id), x = g ?? r, own = !g && r, open = S.view === 'home' && !wideScreen.matches;
@@ -729,7 +764,7 @@ function beachWords(id, lede) {
   const reason = group() && !g ? 'Not for all of you' : whyNot(r).replace(/, [\d.]+ m$| at \d\d:\d\d$/, ''), only = g && g.who.length < crowd().length && !gone ? 'Only for ' + listed(g.who.map(x => called(x) === 'You' ? 'you' : called(x))) : '';
   return `${lede ? `<p class="lede">${lede}</p>` : ''}<h1${head(s.name)}>${open ? `<a class="forecast" href="${address(id, {h: S.timed ? D.hours[S.hour] : null})}">${esc(s.name)}${icon('chevron-right', 28)}</a>` : esc(s.name)}</h1>
     <div class="call">${x.ok ? bigScore(x.score, d.conf === 'low', look, lede ? '' : 'Over') : ''}${x.ok && !gone ? whenLine(x.from, x.until, !lede) : `<p class="when${/^Dangerous/.test(reason) ? ' danger' : ''}">${/^Dangerous/.test(reason) ? icon('warning', 20) : ''}<span>${esc(reason)}</span></p>`}</div>${group() && !open ? eyes() : ''}
-    ${only ? `<p class="line">${esc(only)}</p>` : better ? `<p class="line"><a href="${open ? address('', {b: better.spot}) : address(better.spot)}">Better: ${esc(spots[better.spot].name)}${icon('chevron-right', 18)}</a></p>` : why && !(look && /^Official/.test(why)) ? `<p class="line">${say(why)}</p>` : ''}`;
+    ${lookLine(id)}${only ? `<p class="line">${esc(only)}</p>` : lookLine(id) ? '' : better ? `<p class="line"><a href="${open ? address('', {b: better.spot}) : address(better.spot)}">Better: ${esc(spots[better.spot].name)}${icon('chevron-right', 18)}</a></p>` : why && !(look && /^Official/.test(why)) ? `<p class="line">${say(why)}</p>` : ''}`;
 }
 function drawHome() {
   const d = day(), many = group(), p = many && plan(), best = !many && good()[0], top = best?.score >= FAIR && best, one = many && p.kind === 'one' && heart(p.people);
@@ -879,7 +914,8 @@ function drawNow() {
     row.classList.toggle('peril', !!bad);
     put('size', units(range || metres(x[0])));
     put('wind', bad ? `${icon('warning', 16)}<span>${bad.startsWith('Wind') ? 'Wind' : 'Current'}</span>` : `<span class="sr">${say(f.wind?.value ?? '')} </span>${x[1]}${gusty(x) ? `<span class="gust">–${x[2]}</span>` : ''}${row.hasAttribute('aria-current') ? '<span class="unit">km/h</span>' : ''}${arrowFor(id, x)}`, bad ? 'danger' : gusty(x) && f.wind?.tone === 'good' ? 'ok' : f.wind?.tone);
-    put('crowd', bad ? '' : f.crowd ? say(f.crowd.value ?? f.crowd.text) : '');
+    const seen = looked(id);
+    put('crowd', bad ? '' : seen ? `<span class="seen${seen.on ? ' on' : ''}">${icon('eye', 16)}${seen.word}</span>` : f.crowd ? say(f.crowd.value ?? f.crowd.text) : '');
   }
   warnHour();
 }
