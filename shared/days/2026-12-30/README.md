@@ -35,3 +35,5 @@ Nothing logged yet.
 - **Luz** 08:10–08:10: 0.3 m seen, 0.6 m forecast (estimated); 0 surfers. Blind reader, one still. 0.2 to 0.5 m by camera height; only a strip of the shore in the picture (about 10%), breaks right on the sand, glassy.
 - **Meia Praia** 08:10–08:10: 0.5 m seen, 0.5 m forecast (estimated); open faces; 0 surfers. Blind reader, one still. 0.3 to 0.6 m by camera height (11 m); tiny inside break with short shoulders, clean to glassy, nobody in the water.
 - **Praia da Rocha** 08:16–08:16: 0.5 m seen, 0.7 m forecast (estimated); 0 surfers. Blind reader, one still. 0.35 to 0.6 m by a person at the waterline; white water along almost the whole beach, probably a shore dump; clean to glassy.
+- **Amado** 12:48–12:48: size not noted; total close-out; 2 surfers. One Windy still, not blind. Size not judged.
+- **Arrifana** 12:48–12:48: size not noted; some close-outs; 30 surfers. One Windy still, not blind. Size not judged; many in the shallows.
