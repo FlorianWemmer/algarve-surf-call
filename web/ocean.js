@@ -8343,7 +8343,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   }
   // The light of the hour glides to the next one. Whatever show() sets for the light belongs in this list.
   const lights=[uniforms.sunDir,uniforms.skySun,uniforms.cloudBias,{value:localTint}];
-  let easing=null, lastShow=-Infinity, afterwards=0;
+  let easing=null, lastShow=-Infinity, afterwards=0, shownHour='';
   function glideLight(from,length) {
     const to=lights.map(x=>copied(x.value));
     lights.forEach((x,i)=>assign(x,from[i]));
@@ -8677,6 +8677,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       };
       paint();
       if (moving && open) clockCard();
+      if (!S.overview && (ms-told>400 || Math.abs(uniforms.clock.value-toldAt)>2)) { told=ms; toldAt=uniforms.clock.value; tellSet(); }
       if (!open && (!awaiting.size || ms-born>6000)) { reveal(); return; }
       if (coming || chores.length) work(4);
     }
@@ -8896,7 +8897,15 @@ function oceanScene(T, canvas, opened, createRenderer) {
     $('play').setAttribute('aria-label',moving ? 'Pause waves' : 'Play waves');
   }
   playLabel();
+  // How long until the next main set, on the buttons that skip to it.
+  let told=-Infinity, toldAt=0;
+  function tellSet() {
+    const {clock,omega,interval,setPlan}=uniforms, wait=nextSetTime(clock.value,2*Math.PI/omega.value,interval.value,setPlan.value)+setApproach-clock.value;
+    const text=!Number.isFinite(wait) ? '' : wait<95 ? `${Math.max(10,10*Math.round(wait/10))} s` : `${Math.round(wait/60)} min`;
+    for (const b of document.querySelectorAll('.onward')) if (b.dataset.wait!==text) b.dataset.wait=text;
+  }
   $('nextSet').onclick = () => {
+    clearTimeout(afterwards);
     const {clock,omega,interval}=uniforms;
     // The water of the next set fades in over this one.
     if (!regional) hold(400);
@@ -9051,6 +9060,8 @@ function oceanScene(T, canvas, opened, createRenderer) {
     if (seen && !flight) hold(length);
     lastShow=performance.now();
     clearTimeout(afterwards);
+    const hour=S.day+','+S.hour, anew=hour!==shownHour;
+    shownHour=hour;
     const before=length && !other ? lights.map(x=>copied(x.value)) : null;
     easing=null;
     regional=S.overview;
@@ -9186,17 +9197,20 @@ function oceanScene(T, canvas, opened, createRenderer) {
       yield* profiles;
       edgeProfile.needsUpdate=true;
       profileHeight.needsUpdate=profileRoller.needsUpdate=true;
-      if (S.mode==='still' && !manual) {
+      // In full screen the camera may be anywhere, but another hour starts on its set there too. Between the sets
+      // stand the smaller waves, and whoever has just picked 1.3 m would look for it for minutes.
+      const still=S.mode==='still', wide=S.mode==='full' && !S.overview && !flying && !flight && anew && !fresh && !changed;
+      if ((still || wide) && !manual) {
         // A chosen beach, day or hour opens on its best ride. Who is on a wave already rides on in the new hour.
         // While a finger runs along the hours the water only changes. The ride follows when it rests.
         if (length===220 && !fresh && !changed && !flight) afterwards=setTimeout(()=>{
-          if (S.mode!=='still' || S.overview || flight || beach?.spot!==spot || ridden()) return;
+          if (S.overview || flight || beach?.spot!==spot || still && ridden()) return;
           hold(400);
           opens=uniforms.clock.value=bestWave();
           invalidate();
         },450);
         else {
-          const start=fresh || changed || flight || !ridden() ? bestWave() : uniforms.clock.value;
+          const start=wide || fresh || changed || flight || !ridden() ? bestWave() : uniforms.clock.value;
           uniforms.clock.value=start;
           if (flight) flight.landing=start;
         }

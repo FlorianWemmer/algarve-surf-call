@@ -575,7 +575,8 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 /* The waves always run. Who asked the system for less motion starts them here, for everybody else the space bar is enough. */
 @media not (prefers-reduced-motion:reduce){#play{display:none!important}}
 :is(#tools,#controls) .onward{display:flex;align-items:center;gap:var(--s2)}
-.onward::after{content:"";width:13px;height:12px;background:linear-gradient(currentColor 0 0) right/3px 100% no-repeat,linear-gradient(currentColor 0 0) left/9px 100% no-repeat;clip-path:polygon(0 0,9px 50%,10px 0,100% 0,100% 100%,10px 100%,9px 50%,0 100%)}
+.onward::before{content:attr(data-wait);order:1;font-weight:400;color:var(--soft)}.onward:not([data-wait])::before,.onward[data-wait=""]::before{display:none}@media(max-width:359px){.onward::before{display:none}}
+.onward::after{content:"";order:2;width:13px;height:12px;background:linear-gradient(currentColor 0 0) right/3px 100% no-repeat,linear-gradient(currentColor 0 0) left/9px 100% no-repeat;clip-path:polygon(0 0,9px 50%,10px 0,100% 0,100% 100%,10px 100%,9px 50%,0 100%)}
 @media(max-width:599px){#controls{align-items:center}#controls button{min-height:44px;border-radius:22px}#mapCredit{align-self:center;font-size:12px;white-space:nowrap}}
 #status{position:absolute;top:44%;width:100%;text-align:center;text-shadow:0 2px 6px #001620;padding-inline:20px}
 #scene.still{position:absolute;inset:0;pointer-events:none;background:none}#ocean{transition:opacity .8s cubic-bezier(.4,0,.3,1)}#scene.wait #ocean{opacity:0}
