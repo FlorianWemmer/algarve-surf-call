@@ -2366,6 +2366,12 @@ float wallHides(float below,float away){
   away+=.5;
   return .45*below*below/(below*below+away*away)*smoothstep(.15,.8,below);
 }
+// Smith's Lambda for Gaussian slopes of variance s2 on each axis, seen at cos theta
+// (Walter et al. 2007, eq. 27, as Bruneton et al. 2010 use it).
+float smithLambda(float cosine,float s2){
+  float a=cosine*inversesqrt(max(1.e-6,2.*s2*(1.-cosine*cosine)));
+  return a<1.6 ? (1.-1.259*a+.396*a*a)/(3.535*a+2.181*a*a) : 0.;
+}
 void main(){
   vec3 v = normalize(cameraPosition-world);
   float r = length(cameraPosition-world);
@@ -2505,13 +2511,11 @@ void main(){
   float dip=ray.y;
   // Its new direction stays low, so it brings back light from near the horizon.
   if(dip<0.) ray.y=.11*(1.-exp(5.*dip));
-  // Use Cox-Munk mean square slope as a roughness proxy in a Smith
-  // visibility term. Fade in as unresolved facets replace short waves.
+  // Cox and Munk's mean square slope (clean sea, both axes). The share of it that this pixel
+  // cannot resolve becomes roughness. Fade in as unresolved facets replace short waves.
   float slopeVariance=.003+.00512*max(breeze,2.7);
   float lost=clamp(sea.z,0.,1.);
   float variance=slopeVariance*max(unresolved,lost);
-  float facing=max(.001,v.y+.3*max(0.,dot(n,v)-v.y));
-  float masking=2.*facing/(facing+sqrt(facing*facing+variance*(1.-facing*facing)));
   // Mean Fresnel over visible facets for the sky and reflected coast
   // (Bruneton et al. 2010, eq. 26). Smith masking belongs on direct
   // glints only; applying it again would black out the grazing sky.
@@ -2539,8 +2543,8 @@ void main(){
   float skyLeg=mix(1.204,inversesqrt(.4375+.5625*sunDir.y*sunDir.y),directSun);
   float viewLeg=inversesqrt(.4375+.5625*v.y*v.y);
   float path=.5*column*(viewLeg+skyLeg);
-  // Sand shows its own colour until enough water lies over it.
-  vec3 bottomLight=mix(vec3(.55,.53,.44),vec3(.33,.51,.46),smoothstep(.0,.95,column));
+  // Wet sand. The water over it takes its colour away below.
+  vec3 bottomLight=vec3(.55,.53,.44);
 #ifndef JET
   if(column>.05 && column<4. && v.y>.08 && n.y>.45 && r<150. && edge<.43){
     vec3 into=refract(-v,n,.75);
@@ -2569,7 +2573,12 @@ void main(){
     }
   }
 #endif
-  float transmission=exp(-.44*path);
+  // Beer and Lambert colour by colour, down to the sand and back up (Maritorena, Morel and
+  // Gentili 1994): red is lost first, so sand turns green with depth and then sinks into the
+  // water's own colour. Turbid coastal water with sand stirred up by the surf, about Jerlov's
+  // coastal type 7 over a camera's red, green and blue: .55, .33 and .44 per metre. The mean
+  // stays the .44 that the colours of the scene were matched with.
+  vec3 transmission=exp(-vec3(.55,.33,.44)*path);
   body=mix(body,bottomLight,transmission*.76);
   // A gentle response without limits. Clipped, the ripples fall into two tones.
   float leaning=mix(1.5,.6,wallSlope)*tiltAway;
@@ -2599,6 +2608,15 @@ void main(){
   // Foam streaks and the water drawn up the wall break its colour.
   float height0=smoothstep(-.1,.75,world.y/max(.4,H)), streaks=.5+.5*drawnFace;
   body=mix(body,body*mix(vec3(.50,.60,.62),vec3(.80,.90,.88),height0)*mix(.98,1.02,streaks)+rimLight*through,wall);
+#ifndef JET
+  // Against a low sun the upper part of every swell glows: light enters its back and leaves
+  // through the thin crest toward the eye (Mihelich and Tcheblokov 2019, Atlas: height above
+  // the mean, the sun behind the water, a face turned away from it). The steep faces close by
+  // have their own light above.
+  float behind=max(0.,-dot(v,sunDir)), behind2=behind*behind, turned=.5-.5*dot(sunDir,plane);
+  float glowing=directSun*(1.-shade)*(1.-wall)*resolved*through*smoothstep(.1,.6,H)*behind2*behind2*turned*turned*turned;
+  body+=mix(vec3(1.),sceneTint[5],.5)*vec3(.062,.158,.112)*1.6*glowing;
+#endif
   // Downward reflections meet water again, not the bright sky.
   // The two fine normal bands have texels about 6 and 15 cm wide.
   // Approximate isotropic slopes. Each axis has half the variance,
@@ -2712,16 +2730,25 @@ void main(){
   vec3 sheet=mix(vec3(.050,.170,.160),vec3(.150,.345,.300),thin)*passes*(1.+.35*backlight);
   c=mix(c,sheet,mix(.45*thin,.86,underside));
 #endif
-  // The normal reflecting the sun into the eye bisects the two directions.
-  // Evaluate unresolved Cox-Munk slopes there. The glitter path narrows
-  // toward the horizon at low sun. Retain the old normal-incidence floor.
-  vec3 bisector=sunDir+v;
-  float up=max(.0001,dot(n,bisector));
-  vec3 tilt=bisector/up-n;
-  float rough=.001+slopeVariance*(missing+.5*unresolved);
-  float glint=exp(-dot(tilt,tilt)/rough);
-  float spread = 1.+wind*2.+3.*smoothstep(50.,260.,r);
-  c += vec3(1.,.89,.7)*sunLight*glint*(1.65/spread)*masking*visibility*directSun*smoothstep(.15,.6,directSun)*(1.-shade)*(1.-.75*wallSlope);
+  // Sun glitter: the facets that mirror the sun into the eye, with Cox and Munk's Gaussian
+  // slopes as a microfacet BRDF, normalised and with Smith masking and shadowing (Bruneton,
+  // Neyret and Holzschuch 2010, eq. 14 to 17). Its width is the slope variance this pixel cannot
+  // resolve: Cox and Munk times the share the mips have lost (LEAN mapping), plus the capillaries
+  // below the finest patch and the sun's own disc. A narrow lobe close by is a bright sparkle;
+  // far off the wide lobe fills a broad path, as bright toward a low sun as a camera can show.
+  vec3 bisector=normalize(sunDir+v);
+  float zH=max(.2,dot(n,bisector)), zV=max(.03,dot(n,v)), zL=max(.03,dot(n,sunDir));
+  vec3 tilt=bisector/zH-n;
+  float s2=.0005+.5*slopeVariance*(missing+.5*unresolved);
+  float lobe=exp(-.5*dot(tilt,tilt)/s2)/(6.2831853*s2);
+  float toward=1.-clamp(dot(v,bisector),0.,1.), toward2=toward*toward;
+  float mirrored=.0204+.9796*toward2*toward2*toward;
+  float seenLit=1./(1.+smithLambda(zV,s2)+smithLambda(zL,s2));
+  // As a share of what white sand in full sun sends back, then to the display's energy.
+  float glitter=3.14159265*mirrored*lobe*seenLit/(4.*zV*zH*zH*zH*zH)*step(0.,sunDir.y);
+  glitter*=.3*visibility*directSun*smoothstep(.15,.6,directSun)*(1.-shade)*(1.-.75*wallSlope);
+  vec3 sunGlint=vec3(1.,.95,.86)*sunLight;
+  c=sqrt(c*c+min(9.,glitter)*sunGlint*sunGlint);
   float elapsed=mod(crest.x,6.2831853)/omega;
   float cycle=6.2831853/omega;
   float duration=${rollerDuration};
