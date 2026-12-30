@@ -1,4 +1,5 @@
-"""Plan B with a gate: what to check from the sand before paddling out at the first pick, and where to go when it fails. On trial, off by default: SURF_GATE=1.
+"""Plan B with a gate: what to check from the sand before paddling out at the first pick, and where to go when it fails. On since 30 Dec 2026
+(Florian); SURF_GATE=0 turns it off. Text only: no score changes.
 
 Why: on 76 days with webcam pictures of the beaches, our first pick was a wasted session (under 3 on the picture) 37% of the time, against the
 2 in 10 the page states. Judging the pick from the sand and driving on to the best other beach when it fails brought that to 32% (advanced
@@ -19,7 +20,7 @@ import math, os
 
 import model
 
-ON = os.environ.get("SURF_GATE") == "1"
+ON = os.environ.get("SURF_GATE", "1") != "0"
 MARGINAL = 5.0                      # wasted on webcam pictures, all levels: 0.49 at scores 3 to 4 (135 level-days), 0.46 at 4 to 5 (121), 0.28 at 5 to 6 (116)
 STEP, STEPS = .04, 35               # the grid of model.works: 4% steps, a quarter to four times the forecast
 DAYS = 3                            # today, tomorrow and the day after: a check on the day, and the page carries 0.4 KB a level and day

@@ -537,7 +537,7 @@ def trial():
 
 
 def gates():
-    """Plan B with a gate (engine/gate.py, on trial with SURF_GATE=1): the limits sit where the score crosses 3, plan B is another beach, and off it changes nothing."""
+    """Plan B with a gate (engine/gate.py, on unless SURF_GATE=0): the limits sit where the score crosses 3, plan B is another beach, and off it changes nothing."""
     S = {s["id"]: s for s in SPOTS}
     s, lv = S["arrifana"], "advanced"
     hour = lambda h: {"face": 1.5, "period": 12, "wind": 4, "gust": 7, "wdir": 90, "tide": .5, "trend": 1, "current": None, "ws": model.wind_score(4, 7, 90, s)[0], "h": h}
@@ -561,7 +561,9 @@ def gates():
     other = build.plan_b([S[id] for id in rows], rows, lv, s, first, dict.fromkeys(rows, 0))
     check("plan B is another beach, after the drive", other and other["spot"] != "arrifana" and other["from"] >= first["from"] + 1, other)
     got = subprocess.run([sys.executable, "-c", "import gate; print(gate.ON)"], capture_output=True, text=True, cwd=model.ROOT / "engine", env={k: v for k, v in os.environ.items() if k != "SURF_GATE"})
-    check("the gate is off by default", got.stdout.strip() == "False", got.stdout + got.stderr)
+    check("the gate is on by default", got.stdout.strip() == "True", got.stdout + got.stderr)
+    off = subprocess.run([sys.executable, "-c", "import gate; print(gate.ON)"], capture_output=True, text=True, cwd=model.ROOT / "engine", env={**os.environ, "SURF_GATE": "0"})
+    check("SURF_GATE=0 turns the gate off", off.stdout.strip() == "False", off.stdout + off.stderr)
     if not (model.ROOT / "data/raw/latest.json").exists():
         return
     import contextlib, io
