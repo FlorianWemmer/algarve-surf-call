@@ -1463,7 +1463,7 @@ const sources = () => `<summary>Sources${icon('chevron-down', 20)}</summary><div
 let updateOcean, sea, sceneOpen = false;
 // The scene is drawn with WebGPU: Safari 26, Chrome and Edge, Firefox 141 or newer. gpu/ holds the renderer, the simulations and the shaders.
 const graphics = async () => {
-  const [{prepare, createRenderer}, {createSurf}, {createSea}] = await Promise.all([import('./gpu/renderer.js'), import('./gpu/surf.js'), import('./gpu/sea.js')]), kit = await prepare('gpu/');
+  const [{prepare, createRenderer}, {createSurf}, {createSea}] = await Promise.all([import('./gpu/renderer.js'), import('./gpu/surf.js'), import('./gpu/sea.js'), import('./gpu/lip.js')]), kit = await prepare('gpu/');
   if (!kit) throw new Error('This browser has no WebGPU');
   // A phone may take the graphics card away in the background. The page opens again where it was.
   kit.device.lost.then(e => { if (e.reason !== 'destroyed') document.hidden ? addEventListener('visibilitychange', () => location.reload(), {once: true}) : location.reload(); });

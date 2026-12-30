@@ -2,9 +2,10 @@
 // is, where and when it breaks. The scene draws what the simulation has to know into two small
 // pictures (waveMaps() in ocean.js):
 //   waves  from above: height, how much it breaks, speed toward the beach, speed upward
-//   lip    along the crest: free edge of the lip, its speed, where it lands, the crest itself
-// From these a compute pass throws drops and lets them fly, and another carries the foam that
-// they and the breaking wave leave behind.
+//   lip    along the crest: where it is, its speed, how high it is and how much it throws
+// From these lip.js lets the crest throw its sheet of water. Another compute pass lets drops fly
+// where the sheet tears and lands, and a third carries the foam that all this leaves behind.
+import {createLip, NODE} from './lip.js';
 
 const COMMON=`
 struct Sea{
@@ -32,13 +33,14 @@ fn lattice(p:vec2f)->f32{
 }`;
 
 // Every drop: place and seconds left, speed and size. The sign of the size tells mist from water.
-const DROPS=COMMON+`
+const DROPS=NODE+`
 struct Drop{at:vec3f,left:f32,speed:vec3f,size:f32};
 @group(0) @binding(1) var<storage,read_write> drops:array<Drop>;
 @group(0) @binding(2) var<storage,read_write> landed:array<atomic<u32>>;
 @group(0) @binding(3) var waves:texture_2d<f32>;
 @group(0) @binding(4) var lip:texture_2d<f32>;
 @group(0) @binding(5) var soft:sampler;
+@group(0) @binding(6) var<storage,read> nodes:array<Node>;
 var<private> seed:u32;
 fn rnd()->f32{seed=hash(seed); return f32(seed)/4294967296.;}
 fn along(row:i32,column:f32)->vec4f{
@@ -50,39 +52,43 @@ fn launch(id:u32)->Drop{
   let dt=sea.time.y; let face=sea.wind.z; let pace=sea.wind.w;
   let kind=rnd();
   if(kind<.62){
-    // The lip. Most columns carry none at any time, so most tries end here.
-    let column=rnd()*(sea.lip.y-1.);
-    let edge=along(0,column); let fall=along(1,column); let land=along(2,column); let crest=along(3,column); let form=along(4,column);
-    let H=form.x; let depth=max(.2,form.y);
-    if(kind<.16){
-      // The free edge frays while it flies.
-      if(edge.w<.05 || rnd()>edge.w*dt*7.*smoothstep(.25,.9,fall.w)) {return d;}
-      d.at=edge.xyz+vec3f(rnd()-.5,rnd()-.6,rnd()-.4)*.16*depth;
-      d.speed=fall.xyz*(.92+.16*rnd())+vec3f(rnd()-.5,.9*rnd()-.2,rnd()-.5)*1.1;
-      d.size=.008+.030*pow(rnd(),3.);
-      d.left=2.5;
-    }else if(kind<.54){
-      // Where it lands. The sheet comes down in pieces and each throws up a burst.
-      if(land.w<.03){return d;}
-      let burst=lattice(vec2f(column*.19,form.w*1.7+floor(sea.time.x*.6)));
-      let force=land.w*mix(.25,1.5,burst*burst*1.6);
-      if(rnd()>force*dt*26.){return d;}
-      let r=rnd();
-      let head=sqrt(19.62*depth);
-      d.at=land.xyz+vec3f((rnd()-.5)*.7,.05+.1*rnd(),(rnd()-.35)*.9*depth);
-      let up=head*(.18+.75*r*r+.42*step(.93,r)*rnd())*mix(.75,1.25,burst);
-      d.speed=vec3f((rnd()-.5)*(1.2+.35*head),up,pace*(.55+.5*rnd())+(rnd()-.42)*head*.55);
-      d.size=.007+.055*pow(rnd(),3.6);
-      d.left=3.;
-      if(rnd()<.05){d.size=-(.18+.40*rnd()); d.left=.9+1.2*rnd(); d.speed*=.55;}
+    if(kind<.54){
+      let i=min(i32(rnd()*f32(COLUMNS*ROWS)),COLUMNS*ROWS-1); let n=nodes[i];
+      let H=textureLoad(lip,vec2i(i%COLUMNS,2),0).x;
+      if(kind<.20){
+        // Where the sheet tears, its water flies on as drops.
+        if(n.state!=1.){return d;}
+        let torn=1.-n.whole; let tip=select(0.,1.,i/COLUMNS==ROWS-1);
+        if(rnd()>dt*(30.*torn*smoothstep(0.,.06,n.whole)+5.*torn+7.*tip)){return d;}
+        let mix_=vec3f(rnd()-.5,rnd()-.5,rnd()-.5);
+        d.at=n.at+mix_*vec3f(1.2*DX,.10,.14);
+        d.speed=n.speed*(.94+.10*rnd())+mix_*1.3;
+        d.size=.003+.020*pow(rnd(),4.);
+        d.left=2.5;
+      }else{
+        // Where it lands. What comes down hard and thick throws up the most.
+        if(n.state!=2. || n.since>.26){return d;}
+        let burst=lattice(vec2f(n.at.x*.8,n.wave*1.7+floor(sea.time.x*.6)));
+        if(rnd()>dt*110.*mix(.25,1.5,burst*burst*1.6)*smoothstep(0.,.004*H*sqrt(H),n.water)*(1.-n.since/.26)){return d;}
+        let r=rnd(); let depth=.62*H; let blow=length(n.speed-vec3f(0.,0.,pace));
+        d.at=n.at+vec3f((rnd()-.5)*max(.7,DX),0.,(rnd()-.4)*.45*depth);
+        d.at.y=textureSampleLevel(waves,soft,uvOf(d.at.xz),0.).x+.04+.1*rnd();
+        // It bounces ahead, away from the face it fell on.
+        let up=blow*(.16+.70*r*r+.34*step(.93,r)*rnd())*mix(.75,1.3,burst);
+        d.speed=vec3f((rnd()-.5)*(1.2+.35*blow)+.4*n.speed.x,up,pace*(.55+.5*rnd())+(rnd()-.38)*blow*.55);
+        d.size=.004+.036*pow(rnd(),4.);
+        d.left=3.;
+        if(rnd()<.05){d.size=-(.18+.40*rnd()); d.left=.9+1.2*rnd(); d.speed*=.55;}
+      }
     }else{
       // Offshore wind tears the crest and carries it out to sea.
       let against=smoothstep(1.5,9.,-sea.wind.y);
+      let column=rnd()*(sea.lip.y-1.); let crest=along(3,column); let H=along(2,column).x;
       if(crest.w<.05 || rnd()>crest.w*dt*(1.2+16.*against)){return d;}
       d.at=crest.xyz+vec3f(rnd()-.5,.04+.12*rnd(),(rnd()-.5)*.3*H);
       d.speed=vec3f((rnd()-.5)*.8,.7+1.5*rnd()*(1.+against),pace*(.75+.2*rnd()));
       if(rnd()<.10){d.size=-(.14+.30*rnd()); d.left=.9+1.4*rnd();}
-      else{d.size=.005+.016*rnd(); d.left=2.4;}
+      else{d.size=.002+.009*pow(rnd(),3.); d.left=2.4;}
     }
   }else{
     // Anywhere the water tumbles.
@@ -229,16 +235,16 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   let away=length(eye);
   let q=shadeVP*vec4f(d.at,1.); let s=q.xyz*.5+.5;
   let inside=all(s.xy>vec2f(0.)) && all(s.xy<vec2f(1.));
-  let sun=sea.sun.w*select(1.,mix(.5,1.,textureSampleCompareLevel(shade,compare,s.xy,s.z-.0002)),inside);
-  let near=smoothstep(.8,2.4,-eye.z);
+  let sun=sea.sun.w*select(1.,mix(select(.5,.72,mist),1.,textureSampleCompareLevel(shade,compare,s.xy,s.z-.0002)),inside);
+  let near=smoothstep(1.2,5.,-eye.z);
   let cover=select(thin*thin*min(1.,2.*radius/(2.*radius+long)+.25),.045*smoothstep(0.,.5,d.left),mist)*near;
   v.look=vec4f(cover,select(0.,1.,mist),f32(hash(i)&1023u)/1023.,1.-exp(-away*sea.haze.w));
   // Drops pass light on forward, so they glow against the sun.
   let ahead=max(0.,dot(normalize((transpose(mat3x3f(sea.view[0].xyz,sea.view[1].xyz,sea.view[2].xyz))*eye)),sea.sun.xyz));
   // Deep in the cloud little light arrives. Its top and its rim are bright.
   let ground=textureSampleLevel(waves,soft,uvOf(d.at.xz),0.).x;
-  let open=mix(.72,1.,smoothstep(-.1,.5*max(.6,sea.wind.z),d.at.y-ground))*(.86+.28*f32(hash(i+77u)&255u)/255.);
-  v.light=vec4f((sea.sky.rgb*vec3f(.66,.72,.76)+sea.sunlight.rgb*vec3f(.42,.40,.355)*sun*(.70+1.2*pow(ahead,6.)))*open,smoothstep(1.5,5.,wide));
+  let open=mix(select(.72,.94,mist),1.,smoothstep(-.1,.5*max(.6,sea.wind.z),d.at.y-ground))*(.86+.28*f32(hash(i+77u)&255u)/255.);
+  v.light=vec4f((sea.sky.rgb*vec3f(.66,.72,.76)+sea.sunlight.rgb*vec3f(.42,.40,.355)*sun*(.70+1.2*pow(ahead,6.)))*open*select(1.,1.3,mist),smoothstep(1.5,5.,wide));
   return v;
 }
 @fragment fn fragment(v:V)->@location(0) vec4f{
@@ -246,9 +252,9 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   if(r>1.){discard;}
   // A clot of water is ragged and full of holes, only the smallest drops are round.
   let q=v.p*2.3+v.look.z*vec2f(61.,37.);
-  let torn=lattice(q)*.62+lattice(q*2.7+9.)*.38;
-  let drop=smoothstep(1.,.35,r+1.1*v.light.a*(torn-.42));
-  let soft=select(drop,(1.-r)*(1.-r)*smoothstep(.15,.75,torn),v.look.y>.5);
+  let torn=mix(lattice(q)*.62+lattice(q*2.7+9.)*.38,lattice(q*.6),.75*v.look.y);
+  let drop=1.-smoothstep(.35,1.,r+1.1*v.light.a*(torn-.42));
+  let soft=select(drop,(1.-r)*(1.-r)*smoothstep(.05,.85,torn),v.look.y>.5);
   let a=min(1.,v.look.x*soft);
   let c=mix(v.light.rgb,sea.haze.rgb,v.look.w);
   return vec4f(c*a,a);
@@ -270,8 +276,8 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
   const group=(l,...resources)=>device.createBindGroup({layout:l,entries:resources.map((r,binding)=>({binding,resource:r instanceof GPUBuffer ? {buffer:r} : r}))});
   const compute=(code,entryPoint,l)=>device.createComputePipeline({layout:device.createPipelineLayout({bindGroupLayouts:[l]}),compute:{module:device.createShaderModule({code}),entryPoint}});
   const foamLayout=layout(S.COMPUTE,'utstwp'), drawLayout=layout(S.VERTEX|S.FRAGMENT,'urdcutp');
-  const flight=layout(S.COMPUTE,'usstlp');
-  const fly=compute(DROPS,'fly',flight), drift=compute(FOAM,'drift',foamLayout);
+  const flight=layout(S.COMPUTE,'usstlpr'), sheet=createLip(T,renderer,{common:COMMON,sea,maps,landed,soft});
+  const fly=compute(sheet.head+DROPS,'fly',flight), drift=compute(FOAM,'drift',foamLayout);
   const module=device.createShaderModule({code:DRAW}), pipelines=new Map();
   const pipeline=s=>{
     const key=s.format+s.samples+s.depthFormat;
@@ -301,8 +307,10 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
     const waves=renderer.picture(maps.waves.texture), lip=renderer.picture(maps.lip.texture);
     const encoder=device.createCommandEncoder(), pass=encoder.beginComputePass();
     if (throwing) {
+      sheet.advance(pass,dt);
+      const nodes=sheet.nodes();
       pass.setPipeline(fly);
-      pass.setBindGroup(0,once('f'+waves.id+lip.id,()=>group(flight,sea,drops,landed,waves.view,lip.view,soft)));
+      pass.setBindGroup(0,once('f'+waves.id+lip.id+nodes.label,()=>group(flight,sea,drops,landed,waves.view,lip.view,soft,nodes)));
       pass.dispatchWorkgroups(Math.ceil(count/64));
     }
     pass.setPipeline(drift);
@@ -316,6 +324,7 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
     const encoder=device.createCommandEncoder();
     encoder.clearBuffer(drops);
     encoder.clearBuffer(landed);
+    sheet.clear(encoder);
     const zero=new Uint8Array(8*cells[0]*cells[1]);
     queue.writeTexture({texture:fields[turn]},zero,{bytesPerRow:8*cells[0]},cells);
     queue.submit([encoder.finish()]);
@@ -328,7 +337,7 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
       clear();
       const warm=60, coarse=.4;
       for (let t=warm;t>1.6;t-=coarse) { uniforms.clock.value=now-t; advance(coarse,false); }
-      for (let t=1.6;t>0;t-=.04) { uniforms.clock.value=now-t; advance(.04,true); }
+      for (let i=39;i>=0;i--) { uniforms.clock.value=now-.04*i; advance(.04,true); }
       uniforms.clock.value=now;
     } else if (passed>0) advance(passed,true);
     last={time:now,key};
@@ -346,5 +355,5 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
     pass.setBindGroup(0,once('p'+depth.id+'w'+waves.id,()=>group(drawLayout,sea,drops,depth.view,compare,shadeVP,waves.view,soft)));
     pass.draw(4,count);
   };
-  return {update,spray};
+  return {update,spray,sheet:sheet.textures};
 }
