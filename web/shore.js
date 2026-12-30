@@ -54,17 +54,20 @@ function metresAfter(t,metres,speed,ramp) {
 // Measured in metres at full speed (speed times the seconds), so that cars in a row keep their gaps in time
 // and slow down where the car ahead did.
 function paceWay(way,speed,{back=false,rest=false,up=1.2,down=2}={}) {
-  const n=Math.max(1,Math.ceil(way.length)), step=way.length/n, v=new Float32Array(n+1), u=new Float32Array(n+1);
-  const at=i=>way.point(back ? way.length-i*step : i*step);
+  // Every 2 m; the bend from the circle through the points 4 m before and after.
+  const n=Math.max(1,Math.ceil(way.length/2)), step=way.length/n, v=new Float32Array(n+1), u=new Float32Array(n+1);
+  const xs=new Float32Array(n+1), zs=new Float32Array(n+1), reach=Math.max(1,Math.round(4/step));
+  for (let i=0;i<=n;i++) { const p=way.point(back ? way.length-i*step : i*step); xs[i]=p.x; zs[i]=p.z; }
   for (let i=0;i<=n;i++) {
-    const a=at(i-4/step), b=at(i), c=at(i+4/step), ab=Math.hypot(a.x-b.x,a.z-b.z), bc=Math.hypot(c.x-b.x,c.z-b.z), ca=Math.hypot(a.x-c.x,a.z-c.z);
-    const area=Math.abs((b.x-a.x)*(c.z-a.z)-(c.x-a.x)*(b.z-a.z))/2, radius=area>1e-6 ? ab*bc*ca/(4*area) : Infinity;
+    const a=Math.max(0,i-reach), c=Math.min(n,i+reach);
+    const ab=Math.hypot(xs[a]-xs[i],zs[a]-zs[i]), bc=Math.hypot(xs[c]-xs[i],zs[c]-zs[i]), ca=Math.hypot(xs[a]-xs[c],zs[a]-zs[c]);
+    const area=Math.abs((xs[i]-xs[a])*(zs[c]-zs[a])-(xs[c]-xs[a])*(zs[i]-zs[a]))/2, radius=area>1e-6 ? ab*bc*ca/(4*area) : Infinity;
     v[i]=Math.min(speed,Math.sqrt(2*radius));
   }
   if (rest) v[0]=v[n]=0;
   for (let i=1;i<=n;i++) v[i]=Math.min(v[i],Math.sqrt(v[i-1]**2+2*up*step));
   for (let i=n;i--;) v[i]=Math.min(v[i],Math.sqrt(v[i+1]**2+2*down*step));
-  // A way shorter than a metre, from rest to rest: half of it speeding up, half braking.
+  // A way shorter than a step, from rest to rest: half of it speeding up, half braking.
   for (let i=1;i<=n;i++) u[i]=u[i-1]+speed*(v[i-1]+v[i]>1e-4 ? 2*step/(v[i-1]+v[i]) : Math.sqrt(2*step/up)+Math.sqrt(2*step/down));
   return {total:u[n],
     // Whether the car brakes there: the stop lamps light up.
@@ -722,7 +725,8 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     const place=([x,q])=>({x:x-lateral,z:-29-q+offset});
     // The more people in the water, the fuller the car park behind it.
     const full=Math.min(.86,.26+.016*(crowd ?? 0));
-    roads=access.through.map((way,n)=>({way:trackWay(way.map(place),9),n,pace:[]})).filter(r=>r.way.length>200);
+    roads=access.through.map((way,n)=>({way:trackWay(way.map(place),9),n})).filter(r=>r.way.length>200);
+    for (const road of roads) road.pace=[0,1].map(back=>paceWay(road.way,roadSpeed(road.n,back),{back:!!back}));
     // Nobody parks where others drive or walk: the lanes of the traffic, the ways of the surfers and their cars.
     const lanes=new Map();
     const keep=p=>{
@@ -779,11 +783,12 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     }
     for (const mesh of [pines,palms,lamps]) flush(mesh);
   }
+  const roadSpeed=(id,back)=>9.5+2.5*hashed(2*id+back+.1);
   // Every road has its cars both ways, with long gaps, forever. All in one direction drive at the same speed,
   // and slow down for the same bends.
   function passing(n,j,clock) {
-    const road=roads[n], {way,n:id}=road, back=j%2, k=8*id+j, speed=9.5+2.5*hashed(2*id+back+.1);
-    const pace=road.pace[back]??=paceWay(way,speed,{back:!!back}), loop=pace.total+1300;
+    const road=roads[n], {way,n:id}=road, back=j%2, k=8*id+j, speed=roadSpeed(id,back);
+    const pace=road.pace[back], loop=pace.total+1300;
     const t=clock*speed+loop*(j/8+.09*hashed(k+.3)), round=Math.floor(t/loop), run=t-loop*round;
     if (run>=pace.total || hashed(k+17*round+.8)<.35) return null;
     const s=pace.metres(run);
