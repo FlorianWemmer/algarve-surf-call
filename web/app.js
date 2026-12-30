@@ -1521,13 +1521,22 @@ const sources = () => `<summary>Sources${icon('chevron-down', 20)}</summary><div
   <section><h3>Map</h3><p>Map data © ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors')}. Regional terrain via ${link('https://github.com/tilezen/joerd/blob/master/docs/attribution.md', 'Mapzen')}, produced using Copernicus data and information funded by the European Union (EU-DEM).</p></section></div>`;
 
 // ---------- 4. the 3D scene: behind the call on the start page and on every beach, or full screen ----------
-let updateOcean, sea, sceneOpen = false;
+let updateOcean, sea, sceneOpen = false, sceneGone = '', unloading = false;
+addEventListener('pagehide', () => unloading = true); addEventListener('pageshow', () => unloading = false);
 // The scene is drawn with WebGPU: Safari 26, Chrome and Edge, Firefox 141 or newer. gpu/ holds the renderer, the simulations and the shaders.
 const graphics = async () => {
   const [{prepare, createRenderer}, {createSurf}, {createSea}] = await Promise.all([import('./gpu/renderer.js'), import('./gpu/surf.js'), import('./gpu/sea.js'), import('./gpu/lip.js')]), kit = await prepare('gpu/');
   if (!kit) throw new Error('This browser has no WebGPU');
-  // A phone may take the graphics card away in the background. The page opens again where it was.
-  kit.device.lost.then(e => { if (e.reason !== 'destroyed') document.hidden ? addEventListener('visibilitychange', () => location.reload(), {once: true}) : location.reload(); });
+  // A phone may take the graphics card away in the background: the page opens again where it was. A crash of the graphics (Chrome calls it
+  // 'destroyed', nothing here destroys the card) or a second loss within two minutes would only come back: the page goes on without the 3D view.
+  kit.device.lost.then(e => {
+    if (unloading) return;
+    let last = 0; try { last = +sessionStorage.getItem('gpu-lost') || 0; sessionStorage.setItem('gpu-lost', Date.now()); } catch {}
+    if (e.reason !== 'destroyed' && Date.now() - last > 120000) return void (document.hidden ? addEventListener('visibilitychange', () => location.reload(), {once: true}) : location.reload());
+    console.warn('3D view lost:', e.reason, e.message);
+    updateOcean = null; sceneOpen = false; sceneGone = 'The 3D view stopped. Everything else works.';
+    $('ocean').hidden = true; $('scene').classList.remove('wait'); $('status').hidden = false; $('status').textContent = sceneGone;
+  });
   return (T, canvas) => Object.assign(createRenderer(T, canvas, kit), {simulate: createSurf, windSea: createSea});
 };
 function loadSea() {
@@ -1547,8 +1556,8 @@ function placeScene(mode) {
   $('ocean').tabIndex = mode === 'still' ? -1 : 0;
   if (mode === 'still' && THRIFTY && !updateOcean) mode = S.mode = null, box.hidden = true;      // saves data: the 3D view comes with a tap on fullscreen
   if (!mode) { if (box.parentNode !== document.body) document.body.append(box); return; }
-  box.className = mode + (sceneOpen ? '' : ' wait');
-  if (!sceneOpen) $('status').textContent = S.overview ? 'Loading the coast…' : 'Loading the beach…';
+  box.className = mode + (sceneOpen || sceneGone ? '' : ' wait');
+  if (!sceneOpen) $('status').textContent = sceneGone || (S.overview ? 'Loading the coast…' : 'Loading the beach…');
   const home = mode === 'still' ? $('wave') : document.body;
   if (box.parentNode !== home) home.prepend(box);
   if (mode === 'still') S.overview = false;
