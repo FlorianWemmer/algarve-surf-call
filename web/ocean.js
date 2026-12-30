@@ -8054,6 +8054,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
     target=to.r;
     goal=to;
     slides.length=0;
+    letGo();
     if (reduce.matches) { view={...to}; flight=null; }
     else flight={at,length,time:0,rate:flight ? rate : still,extra:{...still}};
     invalidate();
@@ -8097,7 +8098,23 @@ function oceanScene(T, canvas, opened=()=>{}) {
     goal=to;
     slides.push({by,length,time:0,share:0});
   }
+  // What a hand has asked for and the camera has not done yet. It follows within
+  // a few hundredths of a second, and runs out softly once the hand lets go.
+  const pull={x:0,z:0,yaw:0,pitch:0};
+  let loose=false, haste=15;
+  const pulled=()=>Math.abs(pull.yaw)+Math.abs(pull.pitch)>1e-4 || Math.abs(pull.x)+Math.abs(pull.z)>1e-4*view.r;
+  function letGo() { pull.x=pull.z=pull.yaw=pull.pitch=0; }
+  function settle(dt) {
+    if (!pulled()) return letGo();
+    const share=reduce.matches ? 1 : 1-Math.exp(-(loose ? 5.5 : 24)*dt);
+    for (const k in pull) { view[k]+=pull[k]*share; pull[k]-=pull[k]*share; }
+    if (regional) follow();
+  }
+  // The lowest angle at which the eye is still above the waves. Lower than that
+  // a hand would pull and nothing would move.
+  const lowest=()=>Math.asin(Math.min(.9,(1.7+uniforms.face.value*.65)/Math.max(8,view.r)));
   function rest(pose) {
+    letGo();
     view=goal=pose;
     target=pose.r;
     flight=null;
@@ -8140,7 +8157,8 @@ function oceanScene(T, canvas, opened=()=>{}) {
     }
     veil.left=Math.max(0,veil.left-tick);
     if (!flight) {
-      view.r += (target-view.r)*(reduce.matches ? 1 : 1-Math.exp(-15*dt));
+      settle(dt);
+      view.r += (target-view.r)*(reduce.matches ? 1 : 1-Math.exp(-haste*dt));
       if (Math.abs(target-view.r)<.02) view.r=target;
       return;
     }
@@ -8284,6 +8302,9 @@ function oceanScene(T, canvas, opened=()=>{}) {
   }
   function steer() {
     slides.length=0;
+    // A new hand on the camera ends the glide of the last one.
+    if (loose) letGo();
+    loose=false;
     if (waiting) {
       // A hand on the camera ends the flight. Enter the beach that was chosen, from where the camera is.
       const {h,spot}=waiting;
@@ -8595,7 +8616,7 @@ function oceanScene(T, canvas, opened=()=>{}) {
       if (!open && (!awaiting.size || ms-born>6000)) { reveal(); return; }
       if (coming || chores.length) work(4);
     }
-    if (!frame && ((moving && (waterGroup.visible || preview)) || blending || flight || easing || veil.left>0 || slides.length || view.r!==target || !open)) frame=requestAnimationFrame(render);
+    if (!frame && ((moving && (waterGroup.visible || preview)) || blending || flight || pulled() || easing || veil.left>0 || slides.length || view.r!==target || !open)) frame=requestAnimationFrame(render);
   }
   function invalidate() {
     dirty = true;
@@ -8645,8 +8666,8 @@ function oceanScene(T, canvas, opened=()=>{}) {
   document.addEventListener('visibilitychange',()=>{ previous = 0; invalidate(); });
   function orbit(dx,dy) {
     steer();
-    view.yaw+=dx;
-    view.pitch=clamp(view.pitch+dy,.025,Math.PI/2-.001);
+    pull.yaw+=dx;
+    if (dy) pull.pitch=clamp(view.pitch+pull.pitch+dy,Math.min(view.pitch,lowest()),Math.PI/2-.001)-view.pitch;
     invalidate();
   }
   function closest() {
@@ -8675,9 +8696,17 @@ function oceanScene(T, canvas, opened=()=>{}) {
   }
   function zoom(factor,clientX,clientY) {
     steer();
+    haste=15;
     const before=target;
     target=clamp(target*factor,S.overview ? Math.min(target,overview.minRange(view)) : 8,maxRange);
-    if (clientX!=null && view.pitch>.35) {
+    if (clientX!=null && !regional) {
+      // Close in on what the pointer shows, also when looking flat over the water.
+      const rect=canvas.getBoundingClientRect(), eye=camera.position, ground=overview.project(view);
+      const ray=new T.Vector3(2*(clientX-rect.left)/rect.width-1,1-2*(clientY-rect.top)/rect.height,.5).unproject(camera).sub(eye).normalize();
+      const reach=Math.min(ray.y<-.004 ? eye.y/-ray.y : Infinity,2.5*view.r), c=Math.cos(bearing), s=Math.sin(bearing);
+      const east=eye.x+reach*ray.x-ground.x, south=eye.z+reach*ray.z-ground.z, share=1-target/before;
+      haul(share*(c*east-s*south),share*(s*east+c*south));
+    } else if (clientX!=null && view.pitch>.35) {
       // Intersect the pointer ray with the plane through the focus. Move
       // the target in proportion to the zoom, keeping that point under it.
       const rect=canvas.getBoundingClientRect();
@@ -8700,19 +8729,37 @@ function oceanScene(T, canvas, opened=()=>{}) {
     steer();
     const scale=2*Math.tan(camera.fov*Math.PI/360)*view.r/canvas.clientHeight;
     const c=Math.cos(view.yaw), s=Math.sin(view.yaw);
-    view.x=clamp(view.x-scale*(c*dx+s*dy),-23000,26000);
-    view.z=clamp(view.z-scale*(c*dy-s*dx),-21000,18000);
+    // Looking flat, a finger's breadth up the screen is a long way over the water.
+    dy/=Math.max(.3,Math.sin(view.pitch));
+    haul(-scale*(c*dx+s*dy),-scale*(c*dy-s*dx));
     follow();
     invalidate();
   }
+  // Move what the camera looks at. At a beach it stays within reach of the
+  // survey. Only zooming out leads to the map.
+  function haul(x,z) {
+    let east=view.x+pull.x+x, south=view.z+pull.z+z;
+    if (!regional) {
+      const dx=east-beach.x, dz=south-beach.z, far=Math.hypot(dx,dz), most=Math.max(600,Math.hypot(view.x-beach.x,view.z-beach.z));
+      if (far>most) { east=beach.x+dx*most/far; south=beach.z+dz*most/far; }
+    }
+    pull.x=clamp(east,-23000,26000)-view.x;
+    pull.z=clamp(south,-21000,18000)-view.z;
+  }
   const pointers = new Map();
-  let tap, touchStart, dragOverview;
+  let tap, touchStart, dragOverview, spun=0;
+  // How fast the finger moves, pixels per millisecond.
+  const pace={dx:0,dy:0,at:0,pan:false};
+  // A swipe across a phone turns the view by a third, across a wide screen by half.
+  const perPixel=()=>2.4/clamp(canvas.clientWidth,440,900);
   const gap = (a,b) => Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
   canvas.onpointerdown = e => {
     // Crossing the detail boundary must not change the active gesture.
     if (!pointers.size) dragOverview=S.overview;
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,e);
+    letGo();
+    pace.dx=pace.dy=0;
     touchStart = e.pointerType==='touch' && e.isPrimary && pointers.size===1 ? e : null;
     if (!touchStart) tap=null;
   };
@@ -8731,15 +8778,34 @@ function oceanScene(T, canvas, opened=()=>{}) {
         orbit(Math.atan2(Math.sin(turn),Math.cos(turn)),0);
       }
       pan(dx/2,dy/2);
-    } else if (dragOverview !== (e.shiftKey || e.buttons===2)) pan(dx,dy);
-    else orbit(-dx*.005,dy*.005);
+      spun=e.timeStamp;
+    } else {
+      const panning=dragOverview !== (e.shiftKey || e.buttons===2), span=Math.max(1,e.timeStamp-last.timeStamp), share=1-Math.exp(-span/30);
+      pace.pan=panning;
+      pace.at=e.timeStamp;
+      pace.dx+=(dx/span-pace.dx)*share;
+      pace.dy+=(dy/span-pace.dy)*share;
+      if (panning) pan(dx,dy);
+      else orbit(-dx*perPixel(),dy*.7*perPixel());
+    }
   };
-  canvas.onpointerup = canvas.onlostpointercapture = e => pointers.delete(e.pointerId);
+  canvas.onpointerup = canvas.onlostpointercapture = e => {
+    if (!pointers.delete(e.pointerId) || pointers.size) return;
+    // Run on at the speed of the hand and slow down. Not after a pinch, whose
+    // fingers never leave at the same moment, nor after a hand that had stopped.
+    if (!reduce.matches && e.timeStamp-pace.at<60 && e.timeStamp-spun>250 && Math.hypot(pace.dx,pace.dy)>.08) {
+      const carry=1000/5.5;
+      if (pace.pan) pan(pace.dx*carry,pace.dy*carry);
+      else orbit(-pace.dx*carry*perPixel(),pace.dy*carry*.7*perPixel());
+      loose=true;
+    }
+    pace.dx=pace.dy=0;
+  };
   canvas.oncontextmenu = e => e.preventDefault();
   function wheel(e) {
     e.preventDefault();
     const delta = e.deltaY*(e.deltaMode === 1 ? 16 : 1);
-    zoom(Math.exp(clamp(delta*(e.ctrlKey ? .012 : .003),-.6,.6)),e.clientX,e.clientY);
+    zoom(Math.exp(clamp(delta*(e.ctrlKey ? .012 : .0022),-.5,.5)),e.clientX,e.clientY);
     if (!e.ctrlKey && e.deltaX) orbit(-e.deltaX*.003,0);
   }
   for (const el of [canvas,$('markers')]) el.addEventListener('wheel',wheel,{passive:false});
@@ -8801,7 +8867,16 @@ function oceanScene(T, canvas, opened=()=>{}) {
     if (regional) { fitted=true; travel(aerial()); }
     else home();
   }
-  canvas.ondblclick = e => { if (e.pointerType!=='touch') resetCamera(); };
+  // Twice on a place goes there. From close up the way leads back to the start.
+  function approach(e) {
+    if (target<=(regional ? 0 : 26)) return resetCamera();
+    zoom(.45,e.clientX,e.clientY);
+    // One tap is a journey, not a tug.
+    loose=true;
+    haste=5.5;
+  }
+  let touched=-Infinity;
+  canvas.ondblclick = e => { if (e.timeStamp-touched>700) approach(e); };
   canvas.onpointercancel = e => {
     pointers.delete(e.pointerId);
     touchStart=tap=null;
@@ -8812,8 +8887,9 @@ function oceanScene(T, canvas, opened=()=>{}) {
       return;
     }
     touchStart=null;
+    touched=e.timeStamp;
     if (tap && e.timeStamp-tap.timeStamp<320 && gap(e,tap)<22) {
-      resetCamera();
+      approach(e);
       tap = null;
     } else tap=e;
   });

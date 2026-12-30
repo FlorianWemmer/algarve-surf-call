@@ -569,7 +569,7 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #scene.still :is(#sceneTop,#sceneNav,#readout,#markers,#status){display:none}
 #scene.full{position:fixed;inset:0;z-index:20;height:100dvh}
 #scene.full::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(rgb(from var(--word) calc(255 - r) calc(255 - g) calc(255 - b)/.4),transparent 144px)}#scene:not([data-map]) #placeLabel{color:var(--word)}#scene.full[data-map]::after{background:#04202b73}#scene.full[data-map]{--warm:0}      /* the map has no time of day, its glass neither */
-body:has(#scene.full){overflow:hidden}
+:root:has(#scene.full),body:has(#scene.full){overflow:hidden;scrollbar-width:none}:root:has(#scene.full)::-webkit-scrollbar{display:none}
 
 /* moving through the page: what answers a tap, and what stays in sight */
 button,a,summary,.opts label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
