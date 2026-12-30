@@ -1,6 +1,6 @@
 # Wednesday 30 December 2026
 
-Call forecast, last updated 2026-12-30 12:52. Confidence high.
+Call forecast, last updated 2026-12-30 13:01. Confidence high.
 
 ## Conditions
 
@@ -13,13 +13,13 @@ Tide: low 00:40 (1.1 m), high 07:00 (3.1 m), low 13:25 (1.1 m), high 19:40 (2.7 
 
 ## Our call
 
-- **Beginner:** Meia Praia 12–17h, 7.5/10, 0.4 m. Ankle to knee, clean, light W offshore. Low tide around 13:00. Or Luz 16:00–17:35 (6.2), Praia da Rocha 13:00–17:35 (6.5).
-  - Check from the sand: switch to Praia da Rocha if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 19 km/h or more).
-  - Plan B: Praia da Rocha 13:00 to 17:35, 6.5/10, 24 min from Meia Praia.
-- **Advanced:** Amado 16:00–17:35, 6.5/10, 1.8 m. Head high plus, mostly clean, light NW onshore. Punchy, lip may throw, short shoulders. Mid tide, rising. Too low before 16:00. Or Tonel 12–14h (5.8), Zavial 13:00–17:35 (5.7).
-  - Check from the sand: leave it if sets are under 1.0 m or over 2.1 m, the surface is messy or worse (onshore wind 19 km/h or more), or 7 in 10 sets or more close out.
+- **Beginner:** Meia Praia 13–17h, 8.5/10, 0.5 m. Ankle to knee, clean, light NW offshore. Low tide, rising. Or Mareta 14:00–17:35 (6.5), Luz 16:00–17:35 (6.2).
+  - Check from the sand: switch to Praia da Rocha if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 22 km/h or more).
+  - Plan B: Praia da Rocha 14:00 to 17:35, 6.6/10, 24 min from Meia Praia.
+- **Advanced:** Arrifana 16:00–17:35, 7.3/10, 1.4 m. Shoulder to head high, clean, light NW cross-wind. Solid, lip may throw, long walls. Mid tide, rising. Too low before 16:00. Or Zavial 13:00–17:35 (5.7), Amado 16:00–17:35 (4.8).
+  - Check from the sand: leave it if sets are under 1.0 m or over 2.1 m, the surface is messy or worse (onshore wind 17 km/h or more), or 8 in 10 sets or more close out.
   - No plan B within reach: rest and look again after the next update.
-- **Expert:** Cordoama 16:00–17:35, 5.2/10, 2.3 m. Overhead, bumpy, light NW onshore. Heavy, lip likely throws, short shoulders. Mid tide, rising. Too low before 16:00. Or Carrapateira left 12–17h (5.6), Tonel 12–14h (5.3).
+- **Expert:** Cordoama 16:00–17:35, 5.2/10, 2.3 m. Overhead, bumpy, light NW onshore. Heavy, lip likely throws, short shoulders. Mid tide, rising. Too low before 16:00. Or Amado 16:00–17:35 (5.8), Carrapateira left 13–17h (5.5).
   - Check from the sand: leave it if sets are under 1.6 m or over 3.6 m, the surface is messy or worse (onshore wind 19 km/h or more), or 6 in 10 sets or more close out.
   - No plan B within reach: rest and look again after the next update.
 
