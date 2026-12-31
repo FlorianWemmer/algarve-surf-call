@@ -203,8 +203,13 @@ const good = (i = S.day) => once('good' + i + '|' + crew.indexOf(profile), () =>
   if (k > 0) rest.unshift(...rest.splice(k, 1));
   return [...rest, ...out];
 });
-// The beach that led the day before its check failed, and why: {spot, x}, or null.
-const dropped = (i = S.day) => { const r = ranking(i).find(r => r.ok && !over(D.days[i], r.until)); return r && failed(i, r) && good(i)[0]?.spot !== r.spot ? {spot: r.spot, x: looked(r.spot, i)} : null; };
+// The beach that led the day before its check failed, and why: {spot, x}, or null. Of several that failed the one
+// seen last, for that look made the first beach plan B (Meia Praia and Praia da Rocha on 31 Dec 2026).
+const dropped = (i = S.day) => {
+  const all = ranking(i).filter(r => r.ok && !over(D.days[i], r.until)), lead = all.findIndex(r => r.spot === good(i)[0]?.spot);
+  if (lead < 1 || !failed(i, all[0])) return null;
+  return all.slice(0, lead).filter(r => failed(i, r)).map(r => ({spot: r.spot, x: looked(r.spot, i)})).reduce((a, b) => b.x.o.from > a.x.o.from ? b : a);
+};
 const dayScore = i => good(i)[0]?.score ?? null;
 function fit(id, h) {
   // On the coast map a beach has one number, the same as in the list.
