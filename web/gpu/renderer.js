@@ -412,7 +412,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
   function write(base,[name,offset,kind,count],value) {
     const o=(base+offset)>>2;
     if (value==null) return;
-    if (kind===16) return F.set(value.elements,o);
+    if (kind===16) { if (count===1) F.set(value.elements,o); else value.forEach((m,i)=>F.set(m.elements,o+16*i)); return; }
     if (kind===9) { const e=value.elements; for (let c=0;c<3;c++) for (let r=0;r<3;r++) F[o+4*c+r]=e[3*c+r]; return; }
     if (kind===0) { I[o]=+value; return; }
     if (count===1) return kind===1 ? void (F[o]=value) : vector(o,kind,value);
@@ -482,6 +482,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
       colorAttachments:s.format ? [{view:s.many ?? s.view,...s.many ? {resolveTarget:s.view} : {},clearValue:{r:back.r,g:back.g,b:back.b,a:root.background?.isColor ? 1 : clearColour.a},
         loadOp:clears ? 'clear' : 'load',storeOp:s.many && !api.continues ? 'discard' : 'store'}] : [],
       ...s.depth ? {depthStencilAttachment:{view:s.depth,depthClearValue:1,depthLoadOp:clears || clearsDepth ? 'clear' : 'load',depthStoreOp:s.single && api.keepsDepth || s.samples===1 && s.depthTexture || api.continues ? 'store' : 'discard'}} : {}});
+    if (api.region) { pass.setViewport(...api.region,0,1); pass.setScissorRect(...api.region); }
     clearsDepth=false;
     s.drawn=true;
     if (!target) screen.drawn=true;
@@ -578,6 +579,8 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
 
   const api={
     device,autoClear:true,main:null,
+    // The part of the target to draw into, as x, y, width and height. Clearing always takes all of it.
+    region:null,
     // Set while a second pass will go on drawing into the same picture.
     continues:false,
     // Whether a pass after this one reads the depth of a multisampled picture.

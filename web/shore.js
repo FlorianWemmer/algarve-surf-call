@@ -571,7 +571,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
           paint=mix(paint,vec3(.03,.032,.035),boot);
           gloss*=1.-boot;
         }
-        float sun=visibilityAt(point,vec3(0.,1.,0.),sunDir)*directSun, up=.5+.5*n.y;
+        float sun=visibilityAt(point,n)*directSun, up=.5+.5*n.y;
         vec3 c=paint*daylight(mix(vec3(.30,.29,.27),vec3(.62,.68,.76),up)*sceneTint[6],vec3(.76,.67,.54),sun*max(0.,dot(n,sunDir)),n.y,.20,dot(n,sunDir));
         vec3 bounce=reflect(-eye,n);
         float rim=mix(.06,.15,step(.95,gloss))+.85*pow(1.-clamp(dot(n,eye),0.,1.),5.);
@@ -605,7 +605,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
       void main(){
         ${dusk}
         vec3 n=normalize(axis)*(gl_FrontFacing ? 1. : -1.);
-        float shaded=visibilityAt(point,vec3(0.,1.,0.),sunDir)*directSun, inside=1., glow=0.;
+        float shaded=visibilityAt(point,n)*directSun, inside=1., glow=0.;
         // A crown is no ball: tufts of needles and fronds catch the light, the gaps between them open into
         // its dark inside, and with the sun behind it the leaves shine through. Fades to its mean far off.
         if(lamp<.5 && tint.g>1.08*tint.r){
@@ -662,14 +662,24 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
       varying vec2 at,sunward;
       varying vec4 size;                 // half width, half length, bottom and top
       float outside(vec2 q){ vec2 d=abs(q)-size.xy; return length(max(d,0.))+min(max(d.x,d.y),0.); }
+      float over(float a,float b){ return a/(abs(b)<1.e-4 ? 1.e-4 : b); }
       void main(){
-        float under=1.-smoothstep(-.12,.38,outside(at)), dark=0.;
-        for (int i=0;i<7;i++) {
-          float h=mix(size.z,size.w,float(i)/6.), blur=.04+.05*h;
-          dark=max(dark,1.-smoothstep(-blur,blur,outside(at+h*sunward)));
+        float under=1.-smoothstep(-.12,.38,outside(at)), nearest=1.e3, high=size.z;
+        // The outline of the box moves with its height. It comes nearest at an end, where a middle line
+        // passes or where one side takes over from another. A few fixed heights left steps in a long shadow.
+        float w=size.x-size.y, passing[8];
+        passing[0]=size.z; passing[1]=size.w;
+        passing[2]=over(-at.x,sunward.x); passing[3]=over(-at.y,sunward.y);
+        passing[4]=over(w-at.x+at.y,sunward.x-sunward.y); passing[5]=over(w+at.x-at.y,sunward.y-sunward.x);
+        passing[6]=over(w-at.x-at.y,sunward.x+sunward.y); passing[7]=over(w+at.x+at.y,-sunward.x-sunward.y);
+        for (int i=0;i<8;i++) {
+          float h=clamp(passing[i],size.z,size.w), d=outside(at+h*sunward);
+          if (d<nearest) { nearest=d; high=h; }
         }
-        // Dark cloth and lacquer let nothing through, the crown of a tree a little.
-        float sun=directSun*visibilityAt(point,vec3(0.,1.,0.),sunDir);
+        float blur=.04+.05*high, dark=1.-smoothstep(-blur,blur,nearest);
+        // Dark cloth and lacquer let nothing through, the crown of a tree a little. What stands still casts
+        // into the map of the ground before the camera, so there this adds nothing.
+        float sun=directSun*visibilityAt(point+vec3(0.,.06,0.),vec3(0.,1.,0.));
         float veil=1.-(1.-.52*under*(1.-step(1.,size.z)))*(1.-.60*dark*sun);
         float haze=exp(-length(cameraPosition-point)/2600.);
         gl_FragColor=vec4(vec3(.05,.06,.075)*sceneTint[0],veil*haze);
@@ -682,7 +692,26 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     mesh.count=0;
     group.add(mesh);
   }
+  // Everything that stands still, once more for the shadow map.
+  const still=new T.Group(), caster=new T.ShaderMaterial({side:T.DoubleSide,colorWrite:false,
+    vertexShader:'void main(){gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(position,1.);}',
+    fragmentShader:'void main(){gl_FragColor=vec4(1.);}'});
+  const casting=[...shells,pines,palms,lamps].map((mesh,i)=>{
+    const cast=new T.InstancedMesh(mesh.geometry,caster,i<shells.length ? mostParked : 1);
+    if (i>=shells.length) cast.instanceMatrix=mesh.instanceMatrix;
+    cast.frustumCulled=false;
+    cast.count=0;
+    still.add(cast);
+    return cast;
+  });
   const bone=new T.Object3D(), tint=new T.Color();
+  function standCar(mesh,{x,z,yaw},{y,pitch,lean}) {
+    bone.position.set(x,y,z);
+    bone.rotation.set(-pitch,yaw,lean,'YXZ');
+    bone.scale.setScalar(1);
+    bone.updateMatrix();
+    mesh.setMatrixAt(mesh.count,bone.matrix);
+  }
   let parked=[], roads=[], trees=[], trips=[], level=()=>0;
   const rounds=new Map();
   // What stands still keeps the shape of the ground around it in `kept` until the sun moves on.
@@ -712,11 +741,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     const stands=kept?.stands ?? carStands({x,z,yaw,kind},level), {y,pitch,lean}=stands, {length,width}=carKinds[kind];
     if (kept) kept.stands=stands;
     if (!Number.isFinite(y+pitch+lean) || Math.abs(pitch)>.5) return;
-    bone.position.set(x,y,z);
-    bone.rotation.set(-pitch,yaw,lean,'YXZ');
-    bone.scale.setScalar(1);
-    bone.updateMatrix();
-    mesh.setMatrixAt(mesh.count,bone.matrix);
+    standCar(mesh,{x,z,yaw},stands);
     mesh.setColorAt(mesh.count,tint.setRGB(...paint));
     mesh.geometry.attributes.state.setXYZW(mesh.count++,roll,lights,brake,gate);
     if (gate>.02 && gates.count<maxCrew) {
@@ -739,7 +764,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
   function settle(access,{offset,lateral,level:height,crowd,paved,crew}) {
     level=height;
     parked=[];roads=[];trees=[];rounds.clear();trips=(crew ?? []).map(b=>b.trip);
-    for (const mesh of all) { mesh.count=0; mesh.visible=false; }
+    for (const mesh of [...all,...casting]) { mesh.count=0; mesh.visible=false; }
     if (!access) return;
     const place=([x,q])=>({x:x-lateral,z:-29-q+offset});
     // The more people in the water, the fuller the car park behind it.
@@ -768,11 +793,12 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
       if (hashed(n)>(n<60 ? full : .5*full+.1)) continue;
       const pick=hashed(n+.5), kind=pick<.44 ? 0 : pick<.68 ? 1 : 2;
       const spot={...place(stall),yaw:stall[2]+(hashed(n+.2)<.3 ? Math.PI : 0)+.05*(hashed(n+.7)-.5),kind,paint:paints[Math.floor(hashed(n+.9)*paints.length)]};
-      const {pitch,lean}=carStands(spot,level), {length,width}=carKinds[kind], s=Math.sin(spot.yaw), c=Math.cos(spot.yaw);
+      const stands=carStands(spot,level), {pitch,lean}=stands, {length,width}=carKinds[kind], s=Math.sin(spot.yaw), c=Math.cos(spot.yaw);
       // Nobody parks on a slope, on the road or in the door of the next car.
       const onRoad=[-.5,0,.5].some(a=>[-.5,.5].some(b=>paved(spot.x+a*length*s+b*width*c,spot.z+a*length*c-b*width*s)));
       if (Math.max(Math.abs(pitch),Math.abs(lean))>.2 || onRoad || blocked(spot) || parked.some(p=>boxesTouch(p,spot))) continue;
-      parked.push({...spot,kept:{}});
+      parked.push({...spot,kept:{stands}});
+      if (Number.isFinite(stands.y)) { standCar(casting[kind],spot,stands); casting[kind].count++; }
     }
     const stand=(mesh,p,yaw,scale,shadeOf)=>{
       if (mesh.count>=mesh.instanceMatrix.count) return;
@@ -800,7 +826,8 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
       }
       stand(lamps,at,yaw,1,[.05,.05,.2,6.4]);
     }
-    for (const mesh of [pines,palms,lamps]) flush(mesh);
+    for (const [i,mesh] of [pines,palms,lamps].entries()) { flush(mesh); casting[shells.length+i].count=mesh.count; }
+    for (const mesh of casting) { mesh.visible=mesh.count>0; mesh.instanceMatrix.needsUpdate=true; }
   }
   const roadSpeed=(id,back)=>9.5+2.5*hashed(2*id+back+.1);
   // Every road has its cars both ways, with long gaps, forever. All in one direction drive at the same speed,
@@ -852,7 +879,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     }
     for (const mesh of [...shells,gates,shades]) flush(mesh);
   }
-  return {settle,move};
+  return {settle,move,still};
 }
 
 // Where the paved roads run: rows of points 2.5 m apart with the height of the road. On nearly level ground it
@@ -1065,7 +1092,7 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
         paint=mix(paint,side,smoothstep(-soft,soft,off)*step(${town ? '4.5' : '0.'},lane.w));
         paint=mix(paint,dust*.9,smoothstep(-soft,soft,off-rim));
         paint=mix(paint,vec3(.68,.665,.63),(1.-smoothstep(.07,.07+soft,abs(off-.07)))*slabs);
-        float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n,sunDir);
+        float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n);
         paint*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6],vec3(.76,.65,.52),sun,n.y,.20,dot(n,sunDir));
         if (cameraPosition.y<0.) discard;
         gl_FragColor=vec4(air(paint,point,1.),1.);
@@ -1117,7 +1144,7 @@ function guardRails(T,{roads,size,open},height,uniforms) {
       void main(){
         vec3 n=normalize(cross(dFdx(point),dFdy(point)));
         if (dot(n,cameraPosition-point)<0.) n=-n;
-        float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,vec3(0.,1.,0.),sunDir);
+        float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n);
         vec3 steel=vec3(.60,.61,.61)*daylight((vec3(.49,.53,.59)+.26*n.y)*sceneTint[6],vec3(.76,.65,.52),sun,n.y,.20,dot(n,sunDir));
         gl_FragColor=vec4(air(steel,point,1.),1.);
       }`}));

@@ -1387,7 +1387,7 @@ float frothSun=0.;
 vec3 frothColour(vec3 n,vec3 place,float open){
   float lit=directSun, dark=0.;
   if(directSun>0.) dark=.75*swellShade(place+vec3(0.,.35,0.));
-  if(directSun>0.) lit*=(1.-shadowAt(groundDepth,groundVP,place,.08/2600.,false))*(1.-dark);
+  if(directSun>0.) lit*=(1.-landShadow(place,vec3(0.,1.,0.)))*(1.-dark);
   frothSun=lit;
   // Deep between the lumps light has passed through more water than air.
   vec3 c=mix(1.14,1.,directSun)*mix(vec3(.45,.505,.535),vec3(.71,.75,.77),smoothstep(-.35,1.,dot(n,normalize(sunDir+vec3(0.,1.3,0.)))))*mix(vec3(.40,.50,.52),vec3(1.),open)*sceneTint[6];
@@ -1682,10 +1682,10 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},sunView:{value:new T.Vector3()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},sunView:{value:new T.Vector3()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step;uniform vec3 balance,sunView;uniform float grade,vivid,lift,keep,seed,facing;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform float share,grade,vivid,lift,keep,seed,facing;varying vec2 at;'+fragmentShader});
   const bright=pass(`
     vec3 over(vec2 p){vec3 c=clamp(texture2D(frame,p).rgb,0.,3.);return max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b)));}
     void main(){gl_FragColor=vec4(.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.))),1.);}`);
@@ -1790,45 +1790,73 @@ function finish(T,renderer,fine) {
   // spread of the new picture round each pixel (variance clipping, Salvi 2016), so that breaking
   // water and riders leave no trail. It steadies the glitter on the ripples and the thin edges
   // of foam, which at rest flicker from pixel to pixel: the plainest sign of a computer picture.
+  // The same pass brings a scene drawn with fewer pixels to the size of the screen. A pixel of the
+  // screen counts what falls close to its middle, and the parts of a pixel fill in the rest from
+  // picture to picture (Yang, Liu and Salvi 2020). While the camera moves it is a sharp
+  // enlargement (Catmull-Rom) instead of the soft one of the browser.
   const resolve=pass(`
     vec3 ycocg(vec3 c){return vec3(.25*c.r+.5*c.g+.25*c.b,.5*c.r-.5*c.b,-.25*c.r+.5*c.g-.25*c.b);}
     vec3 near(vec2 p){return ycocg(min(texture2D(frame,p).rgb,vec3(3.)));}
+    vec3 enlarged(vec2 p){
+      vec2 s=p/texel, c=floor(s-.5)+.5, f=s-c, w0=f*(-.5+f*(1.-.5*f)), w3=f*f*(.5*f-.5), w2=f*(.5+f*(2.-1.5*f)), w=1.-w0-w3;
+      vec2 low=(c-1.)*texel, mid=(c+w2/w)*texel, high=(c+2.)*texel;
+      float all=w.x*w.y+w0.x*w.y+w3.x*w.y+w.x*w0.y+w.x*w3.y;
+      return (w.x*w.y*near(mid)+w0.x*w.y*near(vec2(low.x,mid.y))+w3.x*w.y*near(vec2(high.x,mid.y))
+        +w.x*w0.y*near(vec2(mid.x,low.y))+w.x*w3.y*near(vec2(mid.x,high.y)))/all;
+    }
     void main(){
-      vec3 c=near(at), a=near(at+vec2(texel.x,0.)), b=near(at-vec2(texel.x,0.)), d=near(at+vec2(0.,texel.y)), e=near(at-vec2(0.,texel.y));
-      vec3 mean=(c+a+b+d+e)/5., spread=sqrt(max((c*c+a*a+b*b+d*d+e*e)/5.-mean*mean,0.))+.002;
-      vec3 h=ycocg(texture2D(past,at).rgb)-mean, r=abs(h)/spread;
-      h=mix(mean+h/max(1.,max(r.x,max(r.y,r.z))),c,keep);
+      vec2 p=at-nudge, own=(floor(p/texel)+.5)*texel, off=(p-own)/(texel*share);
+      // An enlarged picture reads its surroundings between the pixels of the scene, or foam and riders,
+      // which are held to them, come out in squares.
+      vec2 middle=share>.99 ? own : p;
+      vec3 c=near(middle), a=near(middle+vec2(texel.x,0.)), b=near(middle-vec2(texel.x,0.)), d=near(middle+vec2(0.,texel.y)), e=near(middle-vec2(0.,texel.y));
+      vec3 h, big=share>.99 ? c : clamp(enlarged(p),min(c,min(min(a,b),min(d,e))),max(c,max(max(a,b),max(d,e))));
+      if(keep>=1.) h=big;
+      else {
+        vec3 mean=(c+a+b+d+e)/5., spread=sqrt(max((c*c+a*a+b*b+d*d+e*e)/5.-mean*mean,0.))+.002;
+        h=ycocg(texture2D(past,at).rgb)-mean;
+        vec3 r=abs(h)/spread;
+        float cut=max(1.,max(r.x,max(r.y,r.z))), part=min(1.,keep*exp(-2.*dot(off,off))/min(.73,1.57*share*share));
+        h=mix(mean+h/cut,near(own),part);
+        // Where something moved the last pictures say nothing: there it is the smooth enlargement of this one.
+        h=mix(h,big,smoothstep(1.,1.7,cut)*(1.-smoothstep(.85,.99,share)));
+      }
       gl_FragColor=vec4(h.x+h.y-h.z,h.x+h.z,h.x-h.y-h.z,1.);
     }`);
   const history=fine ? [0,1].map(()=>new T.WebGLRenderTarget(1,1,{type,depthBuffer:false})) : [];
   let rested=0;
   // The last picture and the one being made, swapped every frame.
   let films=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{depthBuffer:false})), exposed=false, age=0, hollowed=false;
-  const size=new T.Vector2(), ahead=new T.Vector3();
+  const size=new T.Vector2(), drawn=new T.Vector2(), ahead=new T.Vector3();
   return {
     passes:[bright,occlude,smoothen,develop,...fine ? [resolve] : []].map(m=>new T.Mesh(quad.geometry,m)),
     // still: the camera has not moved, so the corners of the last pictures are where they were.
     // camera: the camera of this picture, moved aside by a part of a pixel while it rests.
-    begin(still,camera) {
+    // share: how many of the rows and columns of the screen the scene is drawn with.
+    begin(still,camera,share=1) {
       renderer.getDrawingBufferSize(size);
+      drawn.set(Math.max(1,Math.round(size.x*share)),Math.max(1,Math.round(size.y*share)));
       rested=fine && still && camera ? rested+1 : 0;
+      resolve.uniforms.nudge.value.set(0,0);
       if (rested) {
-        // Halton points in (-.5,.5) of a pixel, eight before they repeat.
-        const k=rested%8+1, halton=b=>{ let f=1, r=0; for (let i=k;i>0;i=Math.floor(i/b)) { f/=b; r+=f*(i%b); } return r-.5; };
+        // Halton points in (-.5,.5) of a pixel, eight for each pixel of the screen before they repeat.
+        const k=rested%Math.ceil(8/(share*share))+1, halton=b=>{ let f=1, r=0; for (let i=k;i>0;i=Math.floor(i/b)) { f/=b; r+=f*(i%b); } return r-.5; };
         const P=camera.projectionMatrix.elements;
-        P[8]+=2*halton(2)/size.x;
-        P[9]+=2*halton(3)/size.y;
+        resolve.uniforms.nudge.value.set(halton(2),halton(3)).divide(drawn);
+        P[8]+=2*resolve.uniforms.nudge.value.x;
+        P[9]+=2*resolve.uniforms.nudge.value.y;
         camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
       }
-      if (frame.width!==size.x || frame.height!==size.y) {
-        frame.setSize(size.x,size.y);
+      if (frame.width!==drawn.x || frame.height!==drawn.y || films[0].width!==size.x || films[0].height!==size.y) {
+        frame.setSize(drawn.x,drawn.y);
         glare.setSize(Math.max(1,size.x>>2),Math.max(1,size.y>>2));
         for (const f of films) f.setSize(size.x,size.y);
         for (const f of history) f.setSize(size.x,size.y);
-        resolve.uniforms.texel.value.set(1/size.x,1/size.y);
+        resolve.uniforms.texel.value.set(1/drawn.x,1/drawn.y);
+        resolve.uniforms.share.value=drawn.y/size.y;
         rested=Math.min(rested,1);
-        for (const f of hollow) f.setSize(Math.max(1,size.x>>1),Math.max(1,size.y>>1));
-        occlude.uniforms.texel.value.set(1/size.x,1/size.y);
+        for (const f of hollow) f.setSize(Math.max(1,drawn.x>>1),Math.max(1,drawn.y>>1));
+        occlude.uniforms.texel.value.set(1/drawn.x,1/drawn.y);
         smoothen.uniforms.step.value.set(1/hollow[0].width,1/hollow[0].height);
         exposed=false;
         bright.uniforms.texel.value.set(1/size.x,1/size.y);
@@ -1871,10 +1899,10 @@ function finish(T,renderer,fine) {
       const draw=(material,target)=>{ quad.material=material; renderer.setRenderTarget(target); renderer.render(quad,eye); };
       // The glare too comes from the steadied picture, else glints that come and go would pulse.
       bright.uniforms.frame.value=develop.uniforms.frame.value=frame.texture;
-      if (rested) {
-        // The first picture at rest starts the series alone.
+      if (rested || fine && frame.height<size.y) {
+        // The first picture at rest starts the series alone, the next ones count in full.
         resolve.uniforms.past.value=history[0].texture;
-        resolve.uniforms.keep.value=rested>1 ? .15 : 1;
+        resolve.uniforms.keep.value=rested ? Math.max(.15,1/rested) : 1;
         draw(resolve,history[1]);
         bright.uniforms.frame.value=develop.uniforms.frame.value=history[1].texture;
         history.reverse();
@@ -2285,28 +2313,46 @@ vec3 sky(vec3 v,float pixel){
 }`;
 
 const staticShadow = `
-uniform highp sampler2DShadow groundDepth;
-uniform mat4 groundVP;
-float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias, bool soften) {
+float shadowAt(highp sampler2DShadow depthMap, mat4 vp, vec3 p, float bias) {
   vec3 q=(vp*vec4(p,1.)).xyz*.5+.5;
   q.z-=bias;
   float edge=max(abs(q.x-.5),abs(q.y-.5));
-  if (edge>=.5) return 0.;
-  float lit;
-  if (soften) {
-    // At low sun the vertical texel footprint stretches across the water.
-    // Two bilinear comparisons give a 1:2:1 tent along that axis.
-    float h=float(textureSize(depthMap,0).y), f=fract(q.y*h-.5);
-    float a=3.-2.*f, b=1.+2.*f;
-    float lo=q.y-((1.-f)/a+f)/h, hi=q.y+(1.+f/b-f)/h;
-    // The tent samples land at two different distances along the water.
-    // Follow the horizontal receiver in light space so submerged sand
-    // cannot shadow the next row of foam at grazing sun angles.
-    vec2 y=vec2(vp[0].y,vp[2].y), z=vec2(vp[0].z,vp[2].z);
-    float slope=dot(y,z)/max(1.e-8,dot(y,y));
-    lit=.25*(a*texture(depthMap,vec3(q.x,lo,q.z+(lo-q.y)*slope))+b*texture(depthMap,vec3(q.x,hi,q.z+(hi-q.y)*slope)));
-  } else lit=texture(depthMap,q);
-  return (1.-lit)*(1.-smoothstep(.43,.5,edge));
+  return edge>=.5 ? 0. : (1.-texture(depthMap,q))*(1.-smoothstep(.43,.5,edge));
+}
+// The land casts into two maps side by side in one picture: the whole beach, half a metre to a metre
+// a texel, and the ground before the camera, a few centimetres. One texture, because the water
+// already reads as many as a phone allows.
+uniform highp sampler2DShadow groundDepth;
+uniform mat4 groundVP[2];
+// How dark, and how far inside the map (0 at its rim).
+vec2 landMap(int part, vec3 p, vec3 n) {
+  mat4 vp=groundVP[part];
+  vec3 across=vec3(vp[0].x,vp[1].x,vp[2].x), up=vec3(vp[0].y,vp[1].y,vp[2].y), away=vec3(vp[0].z,vp[1].z,vp[2].z);
+  float size=float(textureSize(groundDepth,0).y), flat2=dot(across,across), deep=dot(away,away), facing=dot(n,away);
+  // A leaf seen against the sun: the same plane, from its lit side.
+  if (facing>0.) { n=-n; facing=-facing; }
+  // Step off the surface by most of a texel where the sun grazes it, or it shades itself.
+  float cosine=clamp(-facing*inversesqrt(deep),0.,1.);
+  vec3 q=(vp*vec4(p+n*(1.45*inversesqrt(flat2)/size*sqrt(1.-cosine*cosine)+.02),1.)).xyz*.5+.5;
+  float inside=1.-smoothstep(.43,.49,max(abs(q.x-.5),abs(q.y-.5)));
+  if (inside<=0.) return vec2(0.);
+  // Four bilinear comparisons weigh 3 x 3 texels as a tent, so an edge is no staircase. Each is made
+  // on the plane of the surface: at a low sun it lies metres nearer or further one texel on.
+  vec2 slope=-vec2(dot(n,across),dot(n,up))/flat2*deep/min(facing,-.06*sqrt(deep));
+  vec2 f=fract(q.xy*size-.5), a=3.-2.*f, b=1.+2.*f, lo=-((1.-f)/a+f)/size, hi=(1.+f/b-f)/size;
+  float lit=0.;
+  for(int i=0;i<4;i++){
+    bool right=i==1 || i==3, top=i>1;
+    vec2 d=vec2(right ? hi.x : lo.x,top ? hi.y : lo.y);
+    lit+=(right ? b.x : a.x)*(top ? b.y : a.y)*texture(groundDepth,vec3((q.x+d.x+float(part))*.5,q.y+d.y,q.z-.00005+dot(d,slope)));
+  }
+  return vec2(1.-lit/16.,inside);
+}
+float landShadow(vec3 p, vec3 n) {
+  vec2 near=landMap(1,p,n);
+  if (near.y>=1.) return near.x;
+  vec2 all=landMap(0,p,n);
+  return mix(all.x*all.y,near.x,near.y);
 }
 `;
 // Shadows of the waves themselves, from a coarse copy of the breaking zone.
@@ -2320,18 +2366,16 @@ float swellShade(vec3 p){
   float dark=0.;
   for(int i=0;i<4;i++){
     vec2 at=vec2(float(i)-1.5,mod(float(i)*2.,4.)-1.5+step(2.,float(i)));
-    dark+=shadowAt(swellDepth,swellVP,p+.42*vec3(at.x,0.,at.y),.06/2600.,false);
+    dark+=shadowAt(swellDepth,swellVP,p+.42*vec3(at.x,0.,at.y),.06/2600.);
   }
   // One of the four can dip under a sloping surface. That is no shadow.
   return swellCast*smoothstep(.25,1.,.25*dark);
 }
 `;
 const landLight = staticShadow + `
-float visibilityAt(vec3 point,vec3 plane,vec3 sun) {
-  // Bias along the triangle normal, never along the procedural rock bumps.
-  float cosine=clamp(dot(plane,sun),0.,1.);
-  float bias=.68*(1.-cosine*cosine);
-  return 1.-shadowAt(groundDepth,groundVP,point+bias*plane,.13/2600.,false);
+float visibilityAt(vec3 point,vec3 plane) {
+  // The plane of the triangle, never the procedural rock bumps.
+  return 1.-landShadow(point,plane);
 }`;
 // Shared veneer on either side of the surveyed waterline.
 const swashLayer=`
@@ -2739,8 +2783,7 @@ void main(){
   vec3 body = mix(vec3(.123,.190,.232),vec3(.239,.334,.353),.10+.32*glow+.21*crest.z);
   float shade=0.;
   if (directSun>0.) {
-    shade=max(shadowAt(groundDepth,groundVP,world,.08/2600.,sunDir.y<.5),
-              shadowAt(riderDepth,riderVP,world,.025/2600.,false));
+    shade=max(landShadow(world,vec3(0.,1.,0.)),shadowAt(riderDepth,riderVP,world,.025/2600.));
   }
   // Split the original vertical optical depth equally between incoming
   // light and the return from the bed. Use Snell's law for both legs.
@@ -2766,9 +2809,9 @@ void main(){
       vec3 lightRay=refract(-sunDir,vec3(0.,1.,0.),.75);
       vec2 src=hit+lightRay.xz*(drop/lightRay.y);
       vec3 entry=vec3(src.x,world.y,src.y);
-      vec2 shadowUV=(groundVP*vec4(entry,1.)).xy;
+      vec2 shadowUV=(groundVP[0]*vec4(entry,1.)).xy;
       float known=1.-smoothstep(.84,.97,max(abs(shadowUV.x),abs(shadowUV.y)));
-      float open=1.-max(shade,shadowAt(groundDepth,groundVP,entry,.08/2600.,false));
+      float open=1.-max(shade,landShadow(entry,vec3(0.,1.,0.)));
       known*=1.-smoothstep(.06,.46,textureLod(rockBed,uv2,0.).r);
       float lit=directSun*smoothstep(.13,.43,sunDir.y)*(1.-smoothstep(.35,.82,wind));
       float detail=(1.-smoothstep(18.,60.,r))*lit;
@@ -3653,7 +3696,7 @@ function* scrub(T,coast,fine) {
         float edge=dot(normalize(axis),v), alpha=smoothstep(.02,.30,edge+.55*(a.b-.45)+.35*(b.r-.5));
         if(alpha<.1) discard;
         // Leaves pass on a tenth of the sun to their shaded side.
-        float open=visibilityAt(point,normalize(axis),sunDir), direct=directSun*max(0.,.10+.90*dot(n,sunDir))*open;
+        float open=visibilityAt(point,normalize(axis)), direct=directSun*max(0.,.10+.90*dot(n,sunDir))*open;
         vec3 colour=tint*mix(.42,1.12,high*high)*(1.+near*.7*(a.g-.5));
         colour*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]*mix(1.,.70+.14*n.y,sceneTint[8].x),vec3(.80,.72,.50),direct,n.y,.12,dot(n,sunDir));
         gl_FragColor=vec4(air(colour,point,1.),alpha);
@@ -3867,7 +3910,8 @@ function* village(T,spot,coast,light,load,redraw) {
       varying float whose;
       void main(){
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
-        paint=pigment;wall=uv;whose=house;
+        // A whole number, or its last digits differ from pixel to pixel and with them the colour drawn by lot.
+        paint=pigment;wall=uv;whose=floor(house*4096.);
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
     fragmentShader:atmosphere+landLight+villageMap+`
@@ -3879,10 +3923,10 @@ function* village(T,spot,coast,light,load,redraw) {
       varying vec2 wall;
       varying float whose;
       vec3 woodwork(float x){ return x<.3 ? vec3(.20,.36,.55) : x<.6 ? vec3(.40,.24,.15) : x<.8 ? vec3(.18,.36,.28) : vec3(.62,.63,.62); }
-      float pick(float x){ return fract(sin(x*78.233+whose*311.7)*43758.5453); }
+      float pick(float x){ return fract(sin(x*78.233+floor(whose+.5)*.0761)*43758.5453); }
       void main(){
         vec3 n=normalize(cross(dFdx(point),dFdy(point)));
-        float visible=visibilityAt(point,n,sunDir);
+        float visible=visibilityAt(point,n);
         bool roof=abs(n.y)>.5;
         vec3 base=roof ? vec3(.71,.60,.50) : mix(vec3(.50,.48,.44),vec3(.96,.93,.86),paint.x);
         if(!roof) {
@@ -4243,7 +4287,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
       varying vec3 point,shade,axis;
       void main(){
         vec3 n=normalize(axis);
-        float sun=visibilityAt(point,vec3(0.,1.,0.),sunDir)*directSun*max(0.,dot(n,sunDir));
+        float sun=visibilityAt(point,n)*directSun*max(0.,dot(n,sunDir));
         gl_FragColor=vec4(air(shade*daylight((vec3(.58,.61,.66)+.14*n.y)*sceneTint[6],vec3(.72,.63,.50),sun,n.y,.40,dot(n,sunDir)),point,1.),1.);
       }`
   });
@@ -4874,6 +4918,21 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float scrub=(1.-stone)*(1.-sand)*smoothstep(2.5,6.,bed.y)*smoothstep(.60,.86,up);
         if(scrub>.004){ bush=texture2D(foamTile,bed.xz*.034+.1).rgb; twig=texture2D(foamTile,bed.zx*.16).rgb; }
         float canopyRelief=1.5*smoothstep(.35,.75,bush.b)+.45*twig.b;
+        // On level ground the photo tells where they stand. Bare earth, a car park or a path, has no bushes to
+        // throw shade: with them a low sun broke it up into blots of light and dark.
+        float lightness=dot(cover,vec3(.30,.59,.11)), leafy=1.-smoothstep(.26,.44,lightness);
+        float growing=mix(1.,.10+.90*leafy,landPhoto*smoothstep(.86,.96,up)), earth=(1.-growing)*(1.-sand)*(1.-stone);
+        // Up close sand is a speckle of grains: pale shell, dark minerals, clumps of each. Two scales of the white
+        // grain, 1.5 cm and 4 mm. Their mipmaps fade them to the mean further out, so they never shimmer. On bare
+        // earth the same two are gravel, and stand up a little.
+        float speckle=1., pebbles=0.;
+        if(eyeRange<50. && max(sand,earth)>.01){
+          mat2 turn=mat2(.8,.6,-.6,.8);
+          float clump=textureGrad(grain,bed.xz/3.84,dx.xz/3.84,dy.xz/3.84).r, speck=textureGrad(grain,turn*bed.zx/1.024+.37,turn*dx.zx/1.024,turn*dy.zx/1.024).g;
+          float nearby=1.-smoothstep(20.,50.,eyeRange);
+          speckle=1.+nearby*(.16*(clump-.5)+.30*(speck-.5)+.35*smoothstep(.86,.98,speck)*(1.-smoothstep(.006,.02,covers)));
+          pebbles=nearby*earth*(.004*clump+.001*speck);
+        }
         vec3 n=normalize(mix(base,flatN,.08+.19*stone));
         rough=mix(rough,.68*canopy+.33*chips.b,plants);
         rough=mix(rough*(1.-.6*scrub),.8*bed3.x,barren)+.55*canopyRelief*scrub*(1.-.7*barren);
@@ -4882,33 +4941,37 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         // where steps across those squares were 1.46 times those within them: their gaps keep it in colour.
         grad*=1.+barren*(.7-1.56*smoothstep(.04,.20,covers));
         grad*=1.-.65*(1.-barren)*smoothstep(.30,1.20,covers);
+        grad*=growing;
         // The photo brings its own ledges and bushes. Invented ones would blur them. Within some tens of
         // metres one of its pixels is a hand wide and flat: there the stones and clods come back.
         grad*=1.-.80*pictured*smoothstep(20.,70.,eyeRange);
         // Eased in, as there is no relief at all just below the limit above.
         vec3 cragGrad=walled*smoothstep(.01,.07,walled)*(dFdx(crag.x)*cross(dy,flatN)+dFdy(crag.x)*cross(flatN,dx));
         vec3 sandGrad=dFdx(sandRelief)*cross(dy,flatN)+dFdy(sandRelief)*cross(flatN,dx);
+        vec3 gravelGrad=dFdx(pebbles)*cross(dy,flatN)+dFdy(pebbles)*cross(flatN,dx);
         #ifdef LOCAL_ROADS
           // In these dry patches the survey resolves pavements and lawns.
           // Avoid relighting them with large procedural shrub normals.
           vec4 lot=street(en);
           grad*=1.-.83*lot.a*smoothstep(.78,.96,up)*smoothstep(3.,10.,bed.y);
         #endif
-        vec3 tipped=(cragGrad+mix(1.,.015,max(sand,flatLand*flatLand))*grad+max(sand,.8*flatLand)*sandGrad)/max(1.e-7,length(cross(dx,dy)));
+        vec3 tipped=(cragGrad+mix(1.,.015,max(sand,flatLand*flatLand))*grad+max(sand,.8*flatLand)*sandGrad+gravelGrad)/max(1.e-7,length(cross(dx,dy)));
         // Neighbouring pixels can lie on either side of a joint. Rock breaks no steeper than
         // this, and without the limit every joint is a row of black dots.
         float steepest=length(tipped);
         float knee=mix(.55,1.05,max(schist,redbed));
         tipped*=min(1.,(knee+.22*(steepest-knee))/max(steepest,1.e-4));
         n=normalize(n-tipped);
-        float open=visibilityAt(point,flatN,sunDir), direct=directSun*max(0.,dot(n,sunDir))*open;
+        // Clods and stones too small to draw still turn some of their sides to a low sun: the mean over
+        // slopes of about .2 keeps bare earth warm when level ground alone would hardly be lit.
+        float square=dot(n,sunDir), open=visibilityAt(point,flatN);
+        float direct=directSun*open*mix(max(0.,square),.5*(square+sqrt(square*square+.0256)),earth);
         vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
         rock=mix(rock,vec3(.54,.41,.325),redbed);
         // The ortho resolves the broad colour of exposed rock, not the
         // vertical face. Borrow its tint without re-lighting cast shadows.
         float exposed=landPhoto*(1.-sand)*smoothstep(1.8,4.,bed.y)*(1.-smoothstep(.68,.93,up));
-        float lightness=dot(cover,vec3(.30,.59,.11));
         vec3 tint=clamp(cover/max(lightness,.12),vec3(.97,.90,.72),vec3(1.24,1.05,1.03));
         float dryStone=mix(.68,.418,schist)+.44*clamp(lightness-.53,-.28,.31);
         rock=mix(rock,tint*dryStone,.44*exposed*smoothstep(.08,.30,lightness));
@@ -4947,14 +5010,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         beach*=.93+.14*texture2D(grain,bed.xz*.00043+.7).b;
         float trace=1.-smoothstep(.014,.072,abs(mark+.029*(grit.r-.5)));
         beach*=.82+.10*macro.b+.105*grit.r+.052*chips.r+.056*ledge.g+.041*pale;
-        // Up close sand is a speckle of grains: pale shell, dark minerals, clumps of each. Two scales of the white
-        // grain, 1.5 cm and 4 mm. Their mipmaps fade them to the mean further out, so they never shimmer.
-        if(eyeRange<50. && sand>.01){
-          mat2 turn=mat2(.8,.6,-.6,.8);
-          float clump=textureGrad(grain,bed.xz/3.84,dx.xz/3.84,dy.xz/3.84).r, speck=textureGrad(grain,turn*bed.zx/1.024+.37,turn*dx.zx/1.024,turn*dy.zx/1.024).g;
-          float nearby=1.-smoothstep(20.,50.,eyeRange);
-          beach*=1.+nearby*(.16*(clump-.5)+.30*(speck-.5)+.35*smoothstep(.86,.98,speck)*(1.-smoothstep(.006,.02,covers)));
-        }
+        beach*=speckle;
         beach*=1.-.25*firm*trace*smoothstep(.25,.7,grit.b+.28*(chips.b-.5));
         vec3 shrub=mix(vec3(.39,.35,.23),vec3(.20,.23,.11),smoothstep(.29,.63,canopy));
         shrub*=.57+.43*ledge.g+.26*chips.b+.20*grit.r;
@@ -4964,14 +5020,14 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float fineCover=mix(.40+.30*ledge.g+.46*chips.b+.29*grit.g,.86+.08*grit.r+.07*chips.r,flatLand);
         colour=mix(colour,cover*fineCover,.85*blend);
         // Dark gaps between the shrubs, dry grass on their crowns.
-        colour*=mix(1.,.58+.62*smoothstep(.30,.72,.65*bush.b+.35*twig.b),scrub*(1.-.7*barren));
+        colour*=mix(1.,.58+.62*smoothstep(.30,.72,.65*bush.b+.35*twig.b),scrub*growing*(1.-.7*barren));
         // Grain finer than the photo, for a close look only.
         // The photo was taken at noon in summer. Darken it to the light of the rest
         // and add what one of its pixels cannot hold: stones, joints and twigs.
         vec3 shown=pow(cover,vec3(1.22))*.90;
-        float close=1.-smoothstep(180.,620.,eyeRange), leafy=1.-smoothstep(.26,.44,lightness);
+        float close=1.-smoothstep(180.,620.,eyeRange);
         shown*=1.+close*(.20*(grit.g-.5)+.30*(chips.b-.5)+1.1*leafy*(texture2D(foamTile,bed.xz*.31).g-.5)+(1.-leafy)*(1.-smoothstep(.66,.95,up))*(.85*(bed3.y-.45)+.22*(bed3.x-1.6)));
-        colour=mix(colour,shown,.96*pictured);
+        colour=mix(colour,shown,.96*pictured)*mix(1.,speckle,earth);
         // The photo has one pixel in 1.5 m and lies almost edge on from the
         // water. Give what is dark in it, so not sand, standing scrub: follow the
         // line of sight down through the crowns until it meets one.
@@ -5996,7 +6052,7 @@ function makeRider(T,scene,sea,camera,volume) {
         float wrap=.25*skin;
         float lit=max(0.,(cosine+wrap)/(1.+wrap))*directSun;
         // The cliff can shade the lineup. Keep the skylight and wet rim.
-        if(directSun>0.) lit*=(1.-shadowAt(groundDepth,groundVP,cameraPosition-toEye,.08/2600.,sunDir.y<.5))*(1.-swellShade(cameraPosition-toEye+vec3(0.,.3,0.)));
+        if(directSun>0.) lit*=(1.-landShadow(cameraPosition-toEye,vec3(0.,1.,0.)))*(1.-swellShade(cameraPosition-toEye+vec3(0.,.3,0.)));
         // The light of a walker on the sand (beachgoers()), less of the sky in the hollow between the body
         // and the water, and from below what the water or the sand throws back.
         float hollow=mix(.62,1.,smoothstep(-.05,.45,height+.35*n.y));
@@ -8357,45 +8413,52 @@ function oceanScene(T, canvas, opened, createRenderer) {
     polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:2}));
   const roofCaster=new T.Mesh(undefined,caster.material);
   caster.add(roofCaster);
-  function shadowPass(name,half,size) {
+  const casters=new T.Group();
+  casters.add(caster);
+  function shadowPass(name,half,size,parts=1) {
     const cam=new T.OrthographicCamera(-half,half,half,-half,1,2601);
     const depth=new T.DepthTexture(size,size);
     depth.compareFunction=T.LessEqualCompare;
     depth.magFilter=depth.minFilter=T.LinearFilter;
-    const target=new T.WebGLRenderTarget(size,size,{depthTexture:depth,format:T.RedFormat});
+    const target=new T.WebGLRenderTarget(parts*size,size,{depthTexture:depth,format:T.RedFormat});
     // A comparison sampler needs its attachment even if the first
     // selected hour is dark and no shadow pass will run.
     renderer.setRenderTarget(target);
     renderer.setRenderTarget(null);
-    const matrix=new T.Matrix4();
+    const matrices=Array.from({length:parts},()=>new T.Matrix4());
     uniforms[name+'Depth']={value:depth};
-    uniforms[name+'VP']={value:matrix};
-    return (object,x=0,z=-29,span=half)=>{
+    uniforms[name+'VP']={value:parts>1 ? matrices : matrices[0]};
+    // Several maps lie side by side in one picture. The first clears it for all.
+    return (object,x=0,z=-29,span=half,part=0)=>{
       cam.position.copy(uniforms.sunDir.value).multiplyScalar(1300);
       cam.position.x+=x;
       cam.position.z+=z;
       cam.lookAt(x,0,z);
       cam.updateMatrixWorld();
-      if (name==='rider') {
+      if(cam.right!==span){
+        cam.left=cam.bottom=-span;
+        cam.right=cam.top=span;
+        cam.updateProjectionMatrix();
+      }
+      if (name==='rider' || part) {
         // Follow the focus in whole shadow texels to keep shadows
         // steady as the camera pans. Keep the original break as the fixed reference.
-        if(cam.right!==span){
-          cam.left=cam.bottom=-span;
-          cam.right=cam.top=span;
-          cam.updateProjectionMatrix();
-        }
         const e=cam.matrixWorldInverse.elements, step=2*span/size;
         const u=e[12]-29*e[8], v=e[13]-29*e[9];
         cam.translateX(u-Math.round(u/step)*step);
         cam.translateY(v-Math.round(v/step)*step);
         cam.updateMatrixWorld();
       }
-      matrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
+      matrices[part].multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
       renderer.setRenderTarget(target);
+      if (parts>1) renderer.region=[part*size,0,size,size];
+      renderer.autoClear=!part;
       renderer.render(object,cam);
+      renderer.autoClear=true;
+      renderer.region=null;
     };
   }
-  const groundShadow=shadowPass('ground',530,1024), riderShadow=shadowPass('rider',42,512);
+  const groundShadow=shadowPass('ground',530,volume ? 2048 : 1024,2), riderShadow=shadowPass('rider',42,512);
   // The breaking zone as the sun sees it: the swell, its lip and the bulk of
   // the white water, at about 70 cm. An upright picture looks far along the
   // beach, so it reaches as far as shadows can be made out there.
@@ -8437,6 +8500,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   waterGroup.add(surf.spray);
   const riderAt=new T.Vector3(), extent=new T.Box3();
   const ashore=beachgoers(T,waterGroup,uniforms), life=streetLife(T,waterGroup,uniforms), ahead=new T.Vector3(), feet=new T.Vector3();
+  casters.add(life.still);
   function castGround() {
     if (!uniforms.directSun.value || !groundDirty) return;
       caster.geometry=coast.geometry;
@@ -8454,9 +8518,23 @@ function oceanScene(T, canvas, opened, createRenderer) {
           center.set(center.x*.5,0,(center.z-29)*.5).clampLength(0,245);
         }
       }
-      groundShadow(caster,center.x,center.z);
+      // Cars, lamps and trees are finer than a texel of the whole beach.
+      life.still.visible=false;
+      groundShadow(casters,center.x,center.z);
+      life.still.visible=true;
+      groundShadow(casters,before.x,before.z,before.span,1);
       groundDirty=false;
       renderer.setRenderTarget(null);
+  }
+  // The ground before the camera, drawn again only when the camera has gone some way.
+  const before={x:0,z:0,span:36};
+  function followGround(focus,floor) {
+    const eye=camera.position, dx=focus.x-eye.x, dz=focus.z-eye.z, level=Math.max(.01,Math.hypot(dx,dz));
+    const span=clamp(1.2*Math.hypot(level,eye.y-floor),36,265), reach=Math.max(level,.7*span)/level;
+    const x=eye.x+dx*reach, z=eye.z+dz*reach;
+    if (Math.hypot(x-before.x,z-before.z)<.16*before.span && span<1.25*before.span && span>.7*before.span) return;
+    Object.assign(before,{x,z,span});
+    groundDirty=true;
   }
   let castAt=-1, casts=0;
   function castShadows() {
@@ -8740,7 +8818,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
         fresh.push(kept.get(key));
       }
     });
-    if (kept.size && !waterGroup.userData.linked) { waterGroup.userData.linked=true; fresh.push(waterGroup,caster,swellCaster); }
+    if (kept.size && !waterGroup.userData.linked) { waterGroup.userData.linked=true; fresh.push(waterGroup,casters,swellCaster); }
     if (!fresh.length) return;
     linking++;
     linked(fresh,()=>{ linking--; for (const o of kept.values()) o.geometry=undefined; });
@@ -8821,7 +8899,8 @@ function oceanScene(T, canvas, opened, createRenderer) {
   // refreshes that takes, and grow toward native resolution. Even motion
   // comes first: a machine that misses refreshes gives up pixels, then mesh
   // density, and only then every other frame.
-  const most=volume ? 5200000 : 2600000, least=560000, fair=950000;
+  // A computer goes up to every pixel of a 4K screen.
+  const most=volume ? 8300000 : 2600000, least=560000, fair=950000;
   let pixelBudget=volume ? 2800000 : 1250000, ceiling=most, beat=10.5;
   const shot={time:0,eye:new T.Vector3(),turn:new T.Quaternion()};
   // How long the graphics card needs for a picture, looked at now and then.
@@ -8849,6 +8928,9 @@ function oceanScene(T, canvas, opened, createRenderer) {
       // Saving power, a phone shows only every other picture, however quickly it is done. Then
       // fewer pixels would only blur it.
       if (beat<20 && dt>30 && timed>2 && work_<10) { beat=32; return; }
+      // Where the graphics card is done early, a computer was late for another reason, and fewer
+      // pixels would blur the picture for nothing.
+      if (volume && timed>2 && work_<8) return;
       // A larger size failed. Wait twice as long before the next attempt.
       if (probing) { patience*=2; probing=false; }
       if (pixelBudget>fair) {
@@ -9005,7 +9087,12 @@ function oceanScene(T, canvas, opened, createRenderer) {
       else while (chores.length) complete(chores.shift());
       blending=overview.blendUplands(ms,reduce.matches) || near!==(wantsDetail ? 1 : 0);
       const budget=moving && (near>0 || flight) ? pixelBudget : most;
-      const scale = Math.min(devicePixelRatio,2.1,Math.sqrt(budget/(w*h)));
+      // Computers draw the scene with what they manage and put the picture together at the size of
+      // the screen, up to twice as large each way (finish()). Phones have the pixels to spare.
+      const native=Math.min(devicePixelRatio,2.1), sharpness=Math.min(native,Math.sqrt(budget/(w*h)));
+      const scale=volume ? Math.min(native,2*sharpness,Math.sqrt(most/(w*h))) : sharpness;
+      // So close to the screen's own size drawing all of it beats enlarging.
+      const share=sharpness>.97*scale ? 1 : sharpness/scale;
       if (canvas.width !== Math.floor(w*scale) || canvas.height !== Math.floor(h*scale))
         renderer.setSize(w*scale,h*scale,false);
       // Keep the sky and water exposed together across the detail handoff.
@@ -9016,7 +9103,8 @@ function oceanScene(T, canvas, opened, createRenderer) {
       scene.background.setRGB(.025*tint.x,.16*tint.y,.218*tint.z);
       overview.detail.value=near;
       waterGroup.visible=near>0;
-      const active=near<1 && overview.preview(view,uniforms.clock.value,canvas.height);
+      const rows=Math.round(canvas.height*share);
+      const active=near<1 && overview.preview(view,uniforms.clock.value,rows);
       if (preview!==active) $('scene').classList.toggle('waves',active);
       preview=active;
       sky.visible=view.pitch<.75;
@@ -9071,7 +9159,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       puffs.visible=uniforms.face.value>.35 && camera.position.lengthSq()<260*260;
       surf.spray.visible=uniforms.face.value>.25;
       uniforms.cloudSteps.value=budget<800000 ? 3 : 5;
-      uniforms.pixelHeight.value=canvas.height;
+      uniforms.pixelHeight.value=rows;
       if (near>0) {
         // Fade into regional lighting before the camera reaches cloud base.
         const shadow=(1-smoothstep(camera.position.y,600,1200))*(1-cloudTransmission());
@@ -9085,17 +9173,18 @@ function oceanScene(T, canvas, opened, createRenderer) {
         windSea.update();
         surf.update(beach.spot.id);
         stand(renderer);
+        followGround(focus,floor);
         castShadows();
       }
       if (near>0) { seaGrid.suit(camera.position.distanceTo(riderAt.set(focus.x,floor,focus.z))); plumb(); }
       reflectCoast(focus,floor,near);
       // From above, a 20 cm limb at this distance spans at most 2.5 px.
-      if (near>0) simplified(camera.position.y>10+.04*canvas.height*camera.projectionMatrix.elements[5]);
+      if (near>0) simplified(camera.position.y>10+.04*rows*camera.projectionMatrix.elements[5]);
       paint=()=>{
       // Crossfade the two scales without interleaving their depth buffers.
       const swung=shot.eye.distanceTo(camera.position), turned=shot.turn.angleTo(camera.quaternion);
       shot.turn.copy(camera.quaternion);
-      film.begin(swung<1.e-3 && turned<1.e-4 && near===1 && moving,camera);
+      film.begin(swung<1.e-3 && turned<1.e-4 && near===1 && moving,camera,share);
       if (near>0 && near<1) {
         overview.detail.value=1;
         renderer.continues=true;
