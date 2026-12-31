@@ -26,6 +26,8 @@ from model import G, SPREAD, angdiff, lerp
 ROOT = Path(__file__).resolve().parent.parent
 FILE = ROOT / "data/geo/bays.json"
 BAYS = json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else {}
+PATHS = ROOT / "data/geo/swellpaths.json"
+_paths = None
 
 SETS = 1.016            # face of the set waves / significant breaker height: 0.8 x 1.27, as sizes are defined in model.py
 KOMAR = 1.17            # current half way through the surf = this x sqrt(g x rms height) x sin x cos of the angle at breaking
@@ -98,8 +100,44 @@ def incidence(spot, row, *, scene=False):
     return angles
 
 
+def paths():
+    """The points between the sea and the beaches, traced over the sea floor (data/geo/swellpaths.json). Map only, never the forecast."""
+    global _paths
+    if _paths is None:
+        _paths = json.loads(PATHS.read_text(encoding="utf-8")) if PATHS.exists() else {"dirs": [], "periods": [], "points": []}
+    return _paths
+
+
+def between(swell):
+    """[height, from] of one swell ([height, period, from] at sea) at each traced point: the share of its height that gets there and the
+    direction it then comes from, read between the traced directions and periods. None where nothing arrives."""
+    p = paths()
+    if not p["points"]:
+        return []
+    h, t, d = swell
+    i = int(d // 10) % 36, int(d // 10 + 1) % 36
+    fd = d / 10 - int(d // 10)
+    T = p["periods"]
+    t = min(T[-1], max(T[0], t))
+    j = min(len(T) - 2, sum(1 for x in T[1:-1] if x <= t))
+    ft = (t - T[j]) / (T[j + 1] - T[j])
+    out = []
+    for q in p["points"]:
+        k = x = y = 0.0
+        for a, wa in ((i[0], 1 - fd), (i[1], fd)):
+            for b, wb in ((j, 1 - ft), (j + 1, ft)):
+                s, f = q["share"][a][b], q["from"][a][b]
+                k += wa * wb * s
+                if f is not None:
+                    x += wa * wb * s * s * math.cos(math.radians(f))
+                    y += wa * wb * s * s * math.sin(math.radians(f))
+        out.append(None if k < .03 or not (x or y) else [round(10 * h * k), round(math.degrees(math.atan2(y, x))) % 360])
+    return out
+
+
 def swells(spots, rows, points):
-    """Scene only. The one or two swells of an hour for the coast map: [[height, period, from] at the main point, [height, from] per point, [height, from] per beach].
+    """Scene only. The one or two swells of an hour for the coast map: [[height, period, from] at the main point, [height, from] per point, [height, from] per beach,
+    [height, from] per point traced between them (between())].
 
     points: {name: trains} as model.arriving() uses them: open Atlantic at W1 to W4 and SW, what else runs in the bays at S1 to S6. rows: {id: hour}.
     Trains within 25 degrees and a quarter of the period count as one swell and add their energy. The second one is there from half a metre and
@@ -143,7 +181,7 @@ def swells(spots, rows, points):
             depth = max(.1, r["face"] / SETS) / math.sqrt(2) / BREAK
             turn = math.degrees(math.asin(_incident_sine(spot, depth, t, d)))
             beach.append([round(10 * h * min(2, max(.4, r["face"] / full)) ** 1.25), round(spot["facing"] + turn) % 360])
-        out.append([[round(s[0], 1), round(s[1], 1), round(s[2]) % 360], at, beach])
+        out.append([[round(s[0], 1), round(s[1], 1), round(s[2]) % 360], at, beach, between(s)])
     return out
 
 

@@ -537,7 +537,7 @@ def main(now=None, keep=False, raw=None, write=True):
                 s["id"]: [None if r["gone"] else [round(character.throws(r["face"]), 2), r["current"]["along"]]
                           for r in (out["hours"][s["id"]][i] for i in at)] for s in spots}
         scene_days.append(scene)
-    page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(dict(data, days=scene_days, cells=[[k, *(round(v, 3) for v in raw["waves"][k]["at"])] for k in cells], maps=beachmap.load()), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
+    page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(dict(data, days=scene_days, cells=[[k, *(round(v, 3) for v in raw["waves"][k]["at"])] for k in cells], between=[[q["lat"], q["lon"]] for q in currents.paths()["points"]], maps=beachmap.load()), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     (ROOT / "web/index.html").write_text(page, encoding="utf-8")
     return data
 

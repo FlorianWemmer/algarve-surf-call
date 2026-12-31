@@ -369,6 +369,10 @@ def sessions():
     check("the coast map says nothing about Atlantic swell at the points in the bays, and a swell that is missing at a point is 0 there",
           drawn[0][1] == [[25, 316], [24, 322], None] and drawn[1][1][1:] == [[0, 350], None], drawn)
     check("no swell on the coast map without wave data", currents.swells([S["arrifana"]], {"arrifana": dict(swell, gone=["wave"])}, {"W3": []}) == [])
+    traced = currents.paths()["points"]
+    off_mareta = currents.between((2.0, 14, 310))[[q["spot"] for q in traced].index("mareta")]
+    check("the coast map's traced points: 700 m off Mareta a 2 m north-westerly comes round the cape from the south-west, at under half its height",
+          len(drawn[0][3]) == len(traced) > 50 and 215 <= off_mareta[1] <= 235 and off_mareta[0] < 10, off_mareta)
     check("no inferred heading without wave data", currents.incidence(S["arrifana"], dict(swell, gone=["wave"])) is None)
     open_hour = {"fit": dict.fromkeys(model.LEVELS, 9), "gone": [], "storm": 0, "face": 1}
     rows = [(h, open_hour) for h in (8, 9, 10)]
