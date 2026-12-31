@@ -90,3 +90,20 @@ The counter had read our 15% in the table of rules before counting. The next cou
 | Luz, Meia Praia, Praia da Rocha, Mareta | 22 of 37, 59% | 10% |
 
 The west fits. On the south coast three of five waves closed and we had said one in ten. Small waves close to the sand (0.8 to 1.4 m), so mostly the second kind, dumping. Meia Praia was the open one (3 of 9). One day in an easterly: nothing is changed, but this is the miss to watch first tomorrow.
+
+**31 December, Arrifana through the day** (all blind, live):
+
+| Time | Tide | Closed of clear | Said |
+|---|---|---|---|
+| 07:45 | 2.9 m, high | 1 of 8 | 18% |
+| 12:50 | 1.4 m, falling | 8 of 9 | 35% |
+| 14:58 | 1.3 m, low | 10 of 10 | 47% |
+| 16:40 | 1.7 m, rising | 8 of 9 | about 45% |
+
+Open at high tide, closed from mid tide falling through low and back up to mid. On 29 and 30 December the same bay closed on 17 of 88 clear waves over all tides. What differs is the swell: 13 to 14 s on watch.js and a new long pulse arriving. The beach's limit says the opposite of today about high tide (0.86 of mid at high, 0.69 at low): high was the open hour. The morning call put the advanced session at 11:00 to 13:00, into the closing hours; the check from the sand would have caught it; the only open look of the day was at high tide before 08:00. Nothing is changed (12 looks on 3 days, the rule above wants 15 on 5); the looks on 1 January at 09:00, 12:00 and 15:00 are the ones for the tide.
+
+## Same day: a test written down on 31 December 2026, evening, before the data
+After three looks that saw Arrifana closing (26 of 28 clear waves), the page still said 47% for 17:00. Two choices hold it back: `DAY_SD` 0.15 in `engine/learn.py` (how far one day may move the limit) and `DAY_HALF` 3 h in `engine/model.py` (how fast it fades).
+- **Candidate:** `DAY_SD` 0.35, nothing else changed.
+- **Judged on:** every counted live look from 1 January 2027 on that has, the same day and at the same beach, an earlier counted look that closed out (`learn.closed_out`). Each is predicted from the earlier looks of that day only, with 0.15 and with 0.35. Score: the binomial log-likelihood of its clear waves (closed of closed plus open), with the same `ALIKE` discount as the learning.
+- **Decided** after at least 8 such looks on at least 3 days: 0.35 goes in if its total is better and it is better on at least two of three days, otherwise 0.15 stays. 29 to 31 December found the idea and do not count.
