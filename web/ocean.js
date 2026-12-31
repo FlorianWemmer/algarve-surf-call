@@ -7662,10 +7662,13 @@ function hourLight(T,altitude,morning,clear,blue=0) {
 // the beach the shade then stands at L* 6, where it fell to 3 or 4 (9 before the light was added in
 // squares), 8 to 12 times below the sunlit slope. More would lift the shaded gullies of the cliffs
 // across the bay in the default view of 16:00 by more than 1 L*.
-// Under cloud and once the sun is down the light goes back to the sky alone.
+// As the sun sinks its part of the light on the ground falls and the sky's grows: open shade keeps
+// SHADE of the sky only as far as the sun still has its part of 25 degrees (sunShare()), .80 of the
+// sky's light at 7 degrees and .59 at 13. Under cloud and once the sun is down the light goes back
+// to the sky alone.
 function landBalance(T,altitude,clear) {
   const SHADE=.62, SUN=4, BOUNCE=1, LEVEL=.593, TURNED=.6;      // LEVEL: the sky's light on level ground in daylight(), .77 squared
-  const sunny=T.MathUtils.smoothstep(altitude,0,5)*(clear<1 ? .12 : 1), sky=1+(SHADE*SHADE-1)*sunny;
+  const sunny=T.MathUtils.smoothstep(altitude,0,5)*(clear<1 ? .12 : 1), sky=1+(SHADE*SHADE-1)*sunny*sunShare(altitude);
   return {balance:new T.Vector3(sky,1+(SUN-1)*sunny,BOUNCE*SUN*sunny*Math.max(0,Math.sin(altitude*Math.PI/180))),sky:BOUNCE*LEVEL*sky*sunny,turned:TURNED};
 }
 // The direct sun on land, water and people, in display colour against the sun of 11:00 in winter
@@ -7681,10 +7684,18 @@ function landBalance(T,altitude,clear) {
 // The light from the sky (6) keeps its ramp. From 25 degrees up the sun stays as the day was set.
 function sunBeam(altitude) {
   const depth=[.219,.255,.354], rad=Math.PI/180;
-  const mass=a=>1/(Math.sin(a*rad)+.50572*(a+6.07995)**-1.6364);
-  const ground=a=>{ const t=Math.exp(-depth[1]*mass(a)); return Math.sin(a*rad)*(t+.6*(1-t)); };
+  const ground=a=>{ const t=Math.exp(-depth[1]*airMass(a)); return Math.sin(a*rad)*(t+.6*(1-t)); };
   const a=Math.min(25,Math.max(.5,altitude)), open=ground(25)/ground(a);
-  return depth.map(t=>Math.sqrt(Math.exp(-t*(mass(a)-mass(25)))*open));
+  return depth.map(t=>Math.sqrt(Math.exp(-t*(airMass(a)-airMass(25)))*open));
+}
+// The air the sun's light crosses at this height, in atmospheres (Kasten and Young, 1989).
+function airMass(a) { return 1/(Math.sin(a*Math.PI/180)+.50572*(a+6.07995)**-1.6364); }
+// The sun's part of the light on level ground, its beam against the beam and the sky's light (.6 of
+// what the air scatters out of it, as in sunBeam()), at 549 nm, relative to 25 degrees: .32 at 7
+// degrees, .67 at 13, 1 from 25 up.
+function sunShare(altitude) {
+  const part=a=>{ const t=Math.exp(-.255*airMass(a)); return t/(t+.6*(1-t)); };
+  return part(Math.min(25,Math.max(.5,altitude)))/part(25);
 }
 function directLight(T,altitude,diffuse) {
   return T.MathUtils.smoothstep(altitude,0,5)*(diffuse ? .12 : 1);
