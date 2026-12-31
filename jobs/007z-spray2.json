@@ -93,6 +93,19 @@
    "raw": true
   },
   {
+   "name": "spray2-amado16-close-at-3.65-nospray",
+   "at": -3.65,
+   "hide": "spray",
+   "out": "close/amado16-at-3.65-nospray.png",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "zoom": "645,300,2,0",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
    "name": "spray2-arrifana11-close-at-3.00",
    "route": "arrifana?h=11",
    "clock": "2026-12-31T11:00",
