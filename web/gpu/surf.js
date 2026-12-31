@@ -88,7 +88,9 @@ fn launch(id:u32)->Drop{
       if(crest.w<.05 || rnd()>crest.w*dt*(1.2+16.*against)){return d;}
       d.at=crest.xyz+vec3f(rnd()-.5,.04+.12*rnd(),(rnd()-.5)*.3*H);
       d.speed=vec3f((rnd()-.5)*.8,.7+1.5*rnd()*(1.+against),pace*(.75+.2*rnd()));
-      if(rnd()<.10){d.size=-(.14+.30*rnd()); d.left=.9+1.4*rnd();}
+      // A strong offshore wind feathers the crest: much of what it tears off is fine mist that
+      // hangs as a veil behind the lip. Phones draw less of it.
+      if(rnd()<.10+FEATHER*against){d.size=-(.14+.30*rnd()); d.left=.9+1.4*rnd();}
       else{d.size=.002+.009*pow(rnd(),3.); d.left=2.4;}
     }
   }else{
@@ -251,7 +253,7 @@ struct Drop{at:vec3f,left:f32,speed:vec3f,size:f32};
 @group(0) @binding(5) var waves:texture_2d<f32>;
 @group(0) @binding(6) var soft:sampler;
 @group(0) @binding(7) var<storage,read> list:array<u32>;
-struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpolate(flat) look:vec4f,@location(2) @interpolate(flat) light:vec4f};
+struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpolate(flat) look:vec4f,@location(2) @interpolate(flat) light:vec4f,@location(3) above:f32};
 @vertex fn vertex(@builtin(vertex_index) corner:u32,@builtin(instance_index) order:u32)->V{
   var v:V;
   let i=list[order]; let d=drops[i];
@@ -278,6 +280,10 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   v.at=sea.projection*vec4f(eye+vec3f(offset,0.),1.);
   v.at=vec4f(v.at.x,-v.at.y,.5*(v.at.z+v.at.w),v.at.w);
   v.p=c;
+  // How high this corner stands above the water under the drop, in radii. A cloud of mist that
+  // reaches into the sea fades out there instead of ending in a cut (soft particles).
+  let ground=textureSampleLevel(waves,soft,uvOf(d.at.xz),0.).x;
+  v.above=(d.at.y-ground+dot(sea.view[1].xyz,vec3f(offset,0.)))/max(radius,.02);
   let away=length(eye);
   let q=shadeVP*vec4f(d.at,1.); let s=q.xyz*.5+.5;
   let inside=all(s.xy>vec2f(0.)) && all(s.xy<vec2f(1.));
@@ -285,12 +291,14 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   let near=smoothstep(1.2,5.,-eye.z);
   let cover=select(thin*thin*min(1.,2.*radius/(2.*radius+long)+.25),.045*smoothstep(0.,.5,d.left),mist)*near;
   v.look=vec4f(cover,select(0.,1.,mist),f32(hash(i)&1023u)/1023.,1.-exp(-away*sea.haze.w));
-  // Drops pass light on forward, so they glow against the sun.
-  let ahead=max(0.,dot(normalize((transpose(mat3x3f(sea.view[0].xyz,sea.view[1].xyz,sea.view[2].xyz))*eye)),sea.sun.xyz));
+  // Drops pass light on forward, so they glow against the sun: half of it scattered evenly among
+  // the drops, half in one Henyey-Greenstein lobe of g = .7, whose mean over the sphere is 1. The
+  // lobe is cut at 4, about 28 degrees off the sun: closer in, a camera exposed for the beach clips.
+  let ahead=dot(normalize((transpose(mat3x3f(sea.view[0].xyz,sea.view[1].xyz,sea.view[2].xyz))*eye)),sea.sun.xyz);
+  let lobe=min(4.,.51/pow(1.49-1.4*ahead,1.5));
   // Deep in the cloud little light arrives. Its top and its rim are bright.
-  let ground=textureSampleLevel(waves,soft,uvOf(d.at.xz),0.).x;
   let open=mix(select(.72,.94,mist),1.,smoothstep(-.1,.5*max(.6,sea.wind.z),d.at.y-ground))*(.86+.28*f32(hash(i+77u)&255u)/255.);
-  v.light=vec4f((sea.sky.rgb*vec3f(.66,.72,.76)+sea.sunlight.rgb*vec3f(.42,.40,.355)*sun*(.70+1.2*pow(ahead,6.)))*open*select(1.12,1.75,mist),smoothstep(1.5,5.,wide));
+  v.light=vec4f((sea.sky.rgb*vec3f(.66,.72,.76)+sea.sunlight.rgb*vec3f(.42,.40,.355)*sun*(.45+.55*lobe))*open*select(1.12,1.75,mist),smoothstep(1.5,5.,wide));
   return v;
 }
 @fragment fn fragment(v:V)->@location(0) vec4f{
@@ -301,7 +309,7 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   let torn=mix(lattice(q)*.62+lattice(q*2.7+9.)*.38,lattice(q*.6),.75*v.look.y);
   let drop=1.-smoothstep(.35,1.,r+1.1*v.light.a*(torn-.42));
   let soft=select(drop,(1.-r)*(1.-r)*smoothstep(.05,.85,torn),v.look.y>.5);
-  let a=min(1.,v.look.x*soft);
+  let a=min(1.,v.look.x*soft)*smoothstep(-.15,.55,v.above);
   let c=mix(v.light.rgb,sea.haze.rgb,v.look.w);
   return vec4f(c*a,a);
 }`;
@@ -324,7 +332,7 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
   const compute=(code,entryPoint,l)=>device.createComputePipeline({layout:device.createPipelineLayout({bindGroupLayouts:[l]}),compute:{module:device.createShaderModule({code}),entryPoint}});
   const foamLayout=layout(S.COMPUTE,'utstwp'), drawLayout=layout(S.VERTEX|S.FRAGMENT,'urdcutpr');
   const flight=layout(S.COMPUTE,'usstlprs'), listing=layout(S.COMPUTE,'rsss'), sheet=createLip(T,renderer,{common:COMMON,sea,maps,landed,soft});
-  const fly=compute(sheet.head+DROPS,'fly',flight), drift=compute(FOAM,'drift',foamLayout);
+  const fly=compute(sheet.head+`\nconst FEATHER=${fine ? '.22' : '.08'};`+DROPS,'fly',flight), drift=compute(FOAM,'drift',foamLayout);
   const [sum,gather]=['sum','gather'].map(entry=>compute(LIST,entry,listing)), listed=group(listing,drops,tallies,list,order);
   const module=device.createShaderModule({code:DRAW}), pipelines=new Map();
   const pipeline=s=>{

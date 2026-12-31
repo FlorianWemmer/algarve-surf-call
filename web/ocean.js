@@ -1217,6 +1217,7 @@ varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam,impactFoam,frontAge,section;
 varying vec3 spilled;
+varying float lipHood;
 // A crest runs through the rows of the grid at a slant. Between two rows it would be cut off, and
 // the notches would run along the wave as it comes in. So all rows around a crest move by up to half
 // a row, until one of the rows of seaRows() lies on it. Where the crest goes over to the next
@@ -1278,6 +1279,14 @@ void main() {
     else dz=p-world;
   }
   swellNormal = normalize(cross(dz,dx));
+  // The face under a flying lip, from the crest to where its tip has got to: the lip hides the
+  // sky above it and keeps the wind off.
+  lipHood=0.;
+  if(j.x>0. && j.w>0.){
+    float under=(world.z-C.z)/max(.01,j.x*j.w);
+    lipHood=smoothstep(0.,.25,j.w)*smoothstep(.12,.40,j.z)*(1.-smoothstep(1.,1.35,j.z))
+      *smoothstep(-.10,.15,under)*(1.-smoothstep(j.z-.10,j.z+.20,under))*smoothstep(.04,.30,(C.y-world.y)/max(.3,j.x));
+  }
   world.y+=open.z;
   float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
   float ragged=.04*height*smoothstep(.72,.97,cos(crest.x))*smoothstep(.6,1.4,height)
@@ -1381,16 +1390,28 @@ float swollen(vec2 flow,float x,float order){
 const frothLight=`
 uniform vec3 sunDir;
 uniform float directSun;
+// The sunlight that reached the last point frothColour() lit.
+float frothSun=0.;
 // Measured foam reflects about half the light. Shadows fill from the sky.
 vec3 frothColour(vec3 n,vec3 place,float open){
   float lit=directSun, dark=0.;
   if(directSun>0.) dark=.75*swellShade(place+vec3(0.,.35,0.));
   if(directSun>0.) lit*=(1.-shadowAt(groundDepth,groundVP,place,.08/2600.,false))*(1.-dark);
+  frothSun=lit;
   // Deep between the lumps light has passed through more water than air.
   vec3 c=mix(1.14,1.,directSun)*mix(vec3(.45,.505,.535),vec3(.71,.75,.77),smoothstep(-.35,1.,dot(n,normalize(sunDir+vec3(0.,1.3,0.)))))*mix(vec3(.40,.50,.52),vec3(1.),open)*sceneTint[6];
   // In shade only the blue of the sky is left, scattered on by the foam around.
   c*=mix(vec3(1.),vec3(1.02,1.08,1.13),dark);
   return c*(1.-.10*lit)+lit*sceneTint[5]*vec3(.31,.29,.265)*max(0.,(dot(n,sunDir)+.10)/1.10)*mix(.35,1.,open);
+}
+// Thin foam seen against the sun lets light through, scattered forward: torn margins and drops
+// shine while the thick of the heap stays in its own shade. Henyey-Greenstein, g = .5,
+// 1 straight at the sun. Call after frothColour().
+vec3 frothThrough(vec3 place,float thin){
+  vec3 eye=cameraPosition-place;
+  float toward=-dot(eye,sunDir)*inversesqrt(max(dot(eye,eye),1.e-6));
+  float lobe=.125/pow(max(.25,1.25-toward),1.5);
+  return frothSun*thin*lobe*sceneTint[5]*vec3(.40,.39,.36);
 }`;
 // Water off a board as short streaks along its projected flight.
 const airborneVertex=`
@@ -1538,6 +1559,8 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         // Where the heap is thin the water it falls over shows through, grey green.
         float gap=(1.-smoothstep(.20,.60,.38*jet.r+.22*b.r+.40*high))*(1.-smoothstep(60.,200.,r));
         c=mix(c,vec3(.17,.31,.31)*(.65*sceneTint[6]+.45*sceneTint[5]*directSun),.8*gap*(1.-.4*smoothstep(.35,.95,body)));
+        // Against the sun the torn margins of the billows glow, their thick crowns stay in shade.
+        c+=frothThrough(place,(1.-smoothstep(.22,.70,body))*(1.-.6*gap));
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
   })));
@@ -1607,6 +1630,7 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         if(alpha<.12) discard;
         vec3 n=normalize(vec3(.6*p.x+(a.b-.5),.5-.6*p.y+(b.b-.5),.8));
         vec3 c=frothColour(n*mat3(viewMatrix),place,open)*(.88+.2*a.g);
+        c+=frothThrough(place,.35+.4*tear);
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
   })));
@@ -2490,8 +2514,10 @@ ${swashLayer}
 uniform mat4 projectionMatrix;
 #ifndef JET
 varying vec3 rest, swellNormal;
+varying float lipHood;
 #else
 varying vec3 jetNormal;
+const float lipHood=0.;
 #endif
 varying vec3 world;
 varying vec4 crest;
@@ -2672,6 +2698,8 @@ void main(){
     }
   }
 #endif
+  // Under the lip the wind cannot reach the face: it is drawn smooth.
+  perturb*=1.-.6*lipHood;
   // The far side of a ripple hides behind its crest. Press slopes that lean
   // away from the eye together below the angle at which they would vanish or
   // mirror the water in front, so that each keeps its own shade.
@@ -2780,7 +2808,7 @@ void main(){
   // Tint the transmitted lobe before Fresnel, leaving reflections intact.
   float H=face*crest.w;
   float wall=wallSlope*(1.-unresolved)*smoothstep(.12,.55,H);
-  float backlight=directSun*(1.-shade)*smoothstep(.03,.9,-dot(v,sunDir));
+  float lipSun=directSun*(1.-shade), backlight=lipSun*smoothstep(.03,.9,-dot(v,sunDir));
   // Light passes through a crest, so only what lies on the surface or
   // mirrors the sun takes the shadow of a wave.
   if (directSun>0. && r<260.) shade=max(shade,swellShade(world+vec3(0.,.34,0.)+.22*n));
@@ -2881,6 +2909,8 @@ void main(){
       bounce=bounce*(1.-presence*figure.a)+presence*figure.rgg;
     }
   }
+  // A ray from under the lip meets the underside of the sheet, not the sky or the shore.
+  bounce=mix(bounce,body*sceneTint[6]*(1.+.4*backlight),.55*lipHood);
   // Grazing sunlight contributes little diffuse irradiance on water.
   // Keep specular glints occluded independently of this contrast.
   float diffuseShade=directSun*shade*clamp(sunDir.y/.20,0.,1.);
@@ -2891,7 +2921,7 @@ void main(){
   // A wave hides part of the sky from the water in front of it and from its own
   // foot. Under cloud that is the only shade there is, and gives it its depth.
   float ahead=mod(-crest.x,6.2831853)/k, hidden=wallHides(max(0.,.62*H-world.y),ahead);
-  body*=1.-hidden;
+  body*=(1.-hidden)*(1.-.22*lipHood);
   // Reflected and scattered light add up as energy. Mixing the display
   // colours instead leaves the sky far too weak and the sea a flat paint.
   // Averaged over the sky that a rough facet mirrors, blue is less deep.
@@ -2914,6 +2944,14 @@ void main(){
   vec3 passes=mix(fillLight,sunLight,.35+.5*backlight)*(1.-.45*shade);
   vec3 sheet=mix(vec3(.050,.170,.160),vec3(.150,.345,.300),thin)*passes*(1.+.35*backlight);
   c=mix(c,sheet,mix(.45*thin,.86,underside));
+  // Against the sun the sheet lights up with what it scatters forward on the way through
+  // (Henyey-Greenstein, g = .6, 1 straight at the sun). The water takes the red on the way:
+  // light that crossed the thick root comes out green, the thin tip passes it nearly white.
+  float sunward=-dot(v,sunDir), forwardLobe=.064/pow(max(.16,1.36-1.2*sunward),1.5);
+  float sheetPath=jetWater.z/max(.25,abs(dot(n,sunDir)));
+  c+=lipSun*sunLight*(.12+.88*forwardLobe)*(1.-exp(-7.*sheetPath))*exp(-vec3(.45,.09,.12)*(sheetPath+mix(1.4,.15,jetU)))*.85;
+  // A thin glassy sheet lets through what lies behind it, unless it mirrors.
+  float sheetGlass=.55*thin*thin*(1.-fresnel);
 #endif
   // Sun glitter: the facets that mirror the sun into the eye, with Cox and Munk's Gaussian
   // slopes as a microfacet BRDF, normalised and with Smith masking and shadowing (Bruneton,
@@ -3041,6 +3079,14 @@ void main(){
     amount=max(amount,min(.96,wash)*gate);
     if(simulated>0.){
       float fresh=smoothstep(.02,.85,left_.r*(.72+.42*eddy)), lace=left_.g*max(0.,mix(.36+.66*eddy,1.30*eddy-.06,smoothstep(.8,4.,left_.b)))*mix(1.,.66,smoothstep(1.5,11.,left_.b));
+      // Lace that has lain a while is drawn together where the water converges: lines along the
+      // shore with dark water between them, as the estimate further out has them (gathered). Close
+      // by only, from afar the mean stays.
+      float laceAged=smoothstep(2.5,14.,left_.b)*(1.-smoothstep(.035,.13,pixel));
+      if(laceAged>0.){
+        float laceStrand=1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.);
+        lace*=mix(1.,.34+1.15*smoothstep(.45,.98,laceStrand),laceAged);
+      }
       amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(.86,lace))),simulated);
     }
     amount=max(amount,.34*drawnUp*smoothstep(.55,1.05,eddy)*gate);
@@ -3153,6 +3199,7 @@ void main(){
   float hold=jetWater.w*(1.-.55*smoothstep(.84,1.,jetU));
   alpha=smoothstep(-.10,.10,hold-.95*strands);
   if(alpha<.03 || jetHere<.999) discard;
+  alpha*=1.-sheetGlass*(1.-cover);
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
 }`;
