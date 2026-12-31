@@ -1,0 +1,7 @@
+{
+ "defaults": {"build": ["origin/main~1", "origin/main"], "size": "1280x720", "frames": 6, "step": 400, "raw": true},
+ "jobs": [
+  {"name": "amado16-lip-in-air",    "route": "amado?h=16",    "clock": "2026-12-31T16:30", "at": -4.15, "zoom": "645,300,2,0"},
+  {"name": "arrifana11-lip-in-air", "route": "arrifana?h=11", "clock": "2026-12-31T11:00", "at": -3.63, "zoom": "540,312,1,0"}
+ ]
+}

@@ -1,0 +1,4 @@
+[
+ {"type": "translate", "build": "origin/main", "keep": true},
+ {"name": "after-translate-amado16-phone", "build": "origin/main", "route": "amado?h=16", "size": "390x844", "clock": "2026-12-31T16:30"}
+]

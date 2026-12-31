@@ -1,0 +1,7 @@
+{
+ "defaults": {"build": "origin/main", "size": "390x844"},
+ "jobs": [
+  {"name": "phone-arrifana11", "route": "arrifana?h=11", "clock": "2026-12-31T11:00"},
+  {"name": "phone-amado16",    "route": "amado?h=16",    "clock": "2026-12-31T16:30"}
+ ]
+}

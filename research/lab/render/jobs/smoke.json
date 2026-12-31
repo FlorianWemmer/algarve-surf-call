@@ -1,0 +1,3 @@
+[
+ {"name": "smoke-arrifana11-phone", "build": "origin/main", "route": "arrifana?h=11", "size": "390x844", "clock": "2026-12-31T11:00", "raw": true}
+]

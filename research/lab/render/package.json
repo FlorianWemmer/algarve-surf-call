@@ -1,0 +1,11 @@
+{
+  "name": "surf-render-kit",
+  "private": true,
+  "description": "Pictures of the 3D scene of any commit, on SwiftShader or a real graphics card: see README.md",
+  "scripts": {
+    "probe": "node run.js --probe"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}
