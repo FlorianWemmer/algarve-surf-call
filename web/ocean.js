@@ -1682,10 +1682,10 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},sunView:{value:new T.Vector3()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform float share,grade,vivid,lift,keep,seed,facing;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform float share,grade,vivid,lift,keep,seed,facing,flare;varying vec2 at;'+fragmentShader});
   const bright=pass(`
     vec3 over(vec2 p){vec3 c=clamp(texture2D(frame,p).rgb,0.,3.);return max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b)));}
     void main(){gl_FragColor=vec4(.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.))),1.);}`);
@@ -1775,6 +1775,15 @@ function finish(T,renderer,fine) {
       // keeping the hue: foam keeps its gradation instead of one flat white.
       float top=max(rich.r,max(rich.g,rich.b));
       if(top>.80) rich*=(.80+.15*(1.-exp((.80-top)/.15)))/top;
+      // Facing the sun, light scattered inside the lens lays a faint veil over the whole picture. It
+      // lifts only what lies deepest: in a surf-guide photo against a sun 10 degrees high a backlit
+      // surfer's wetsuit stands at L* 6.6 and his head at 9 to 17, where the toe above left ours at 1
+      // and 7. Added as linear light: the sea gains half an L*, the sky less.
+      if(flare>0.){
+        // (step is the name of a uniform here, so the sRGB curve picks its piece with clamp.)
+        vec3 l=mix(rich/12.92,pow((rich+.055)/1.055,vec3(2.4)),clamp((rich-.04045)*1e6,0.,1.))+flare;
+        rich=mix(12.92*l,1.055*pow(l,vec3(1./2.4))-.055,clamp((l-.0031308)*1e6,0.,1.));
+      }
       c=mix(c,rich,grade);
       // A shutter that stays open a little longer than one frame. Crisp foam
       // that jumps several pixels between frames otherwise reads as judder.
@@ -1883,14 +1892,17 @@ function finish(T,renderer,fine) {
       // How squarely the camera faces a low sun in a clear sky (the toe in develop). From 70 degrees
       // off it to 25, with the sun 6 to 40 degrees high: under 6 the light round it is weak and
       // red, and there is no photo to say more.
-      let facing=0;
+      // The glare in the lens (flare in develop) needs only a sun that is up, down to the last hour.
+      let facing=0, flare=0;
       if (view && tint) {
         const {smoothstep}=T.MathUtils, e=tint[8].y, flat=Math.sqrt(Math.max(0,1-e*e)), altitude=Math.asin(e)*180/Math.PI;
         view.getWorldDirection(ahead);
         const cos=ahead.x*tint[7].x*flat+ahead.y*e+ahead.z*tint[7].z*flat;
         facing=smoothstep(cos,.342,.906)*smoothstep(altitude,6,12)*(1-smoothstep(altitude,25,40))*(1-tint[8].x);
+        flare=smoothstep(cos,.342,.906)*smoothstep(altitude,0,3)*(1-smoothstep(altitude,25,40))*(1-tint[8].x);
       }
       develop.uniforms.facing.value=facing*grade;
+      develop.uniforms.flare.value=.006*flare*grade;
       develop.uniforms.seed.value=(develop.uniforms.seed.value+1)%64;
       // Glare from a sun in front also greys the colours: photos towards it hold C* 3.7 over the
       // whole frame.
