@@ -188,7 +188,7 @@ function seen(c, x) {
     if (now.lines.some(l => /^Closing out|No plan B/.test(l))) bad.push(`a look at another tide warns on the picture: ${now.lines.join(" / ")} ${at}`);
     if (!now.lines.some(l => /^Closed out at/.test(l))) bad.push(`the picture does not say plainly what was seen: ${now.lines.join(" / ") || "no line"} ${at}`);
     if (mine && /Closing out/.test(mine.seen)) bad.push(`the row says Closing out for a look at another tide ${at}`);
-  } else if (base.rows.filter(r => !r.own && r.score).length > 1) {
+  } else if (base.rows.filter(r => !r.own && r.score && !/Closing out/.test(r.seen)).length > 1) {      // a beach already seen closing cannot take over (intermediate, 31 Dec 2026: Praia da Rocha at 12:59, then Porto de Mós)
     if (!first || first.spot === x.spot) bad.push(`a closing look at the session's tide kept ${x.name} first ${at}`);
     else {
       if (now.title !== first.name) bad.push(`the picture says ${now.title}, the first row ${first.name} ${at}`);
