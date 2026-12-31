@@ -461,7 +461,7 @@ def main(now=None, keep=False, raw=None, write=True):
     (ROOT / "data/today.json").write_text(json.dumps({k: v for k, v in data.items() if k != "base"}, separators=(",", ":")), encoding="utf-8")
     template = (ROOT / "web/template.html").read_text(encoding="utf-8")
     names = {}
-    for mark, file in (("CSS", "web/app.css"), ("ICONS", "web/icons.js"), ("FACTS", "web/facts.js"), ("BEACHMAP", "web/beachmap.js"), ("RECOMMEND", "engine/recommend.js"), ("APP", "web/app.js"), ("SWELL", "web/swell.js"), ("SHORE", "web/shore.js"), ("OCEAN", "web/ocean.js")):
+    for mark, file in (("CSS", "web/app.css"), ("ICONS", "web/icons.js"), ("FACTS", "web/facts.js"), ("BEACHMAP", "web/beachmap.js"), ("RECOMMEND", "engine/recommend.js"), ("APP", "web/app.js"), ("SWELL", "web/swell.js"), ("SHORE", "web/shore.js"), ("SURFER", "web/surfer.js"), ("OCEAN", "web/ocean.js")):
         source = (ROOT / file).read_text(encoding="utf-8")
         # All scripts share one page: a name two of them define breaks it (29 Dec 2026: track() in app.js and shore.js, the start page stayed empty).
         for name in re.findall(r"^(?:async )?(?:function\*? *|const +|let +|var +|class +)([A-Za-z_$][\w$]*)", source, re.M) if file.endswith(".js") else ():

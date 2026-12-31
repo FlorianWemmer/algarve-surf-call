@@ -3,10 +3,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const source = ['shore','ocean'].map(name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8')).join('\n');
-const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids} =
+const source = ['shore','surfer','ocean'].map(name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8')).join('\n');
+const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,rideLine,lineAt,body,bodyOf,strokeAt,paddlePose,sitPose,ridePose,popUp,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids})');
+  '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,rideLine,lineAt,body,bodyOf,strokeAt,paddlePose,sitPose,ridePose,popUp,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids})');
 
 // The crests over the coast map (web/swell.js) stand across the swell at the points the forecast has at sea, in every direction it can come from.
 {
@@ -26,6 +26,8 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   }
 }
 
+// Whether the wave of this moment is the first of a set.
+const opens=(clock,period,interval,plan)=>{ const wave=Math.floor(clock/period); return setWindow(wave,interval/period,plan)[0]===wave; };
 // Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
   for (const interval of [4*period,6.5*period,97,468]) {
@@ -34,7 +36,7 @@ for (const period of [6.1,12,15.7]) {
       const next=nextSetTime(clock,period,interval);
       assert.ok(next>clock);
       near(Math.round((next+setApproach)/period)*period+2-next,9,1e-5);
-      assert.equal(opportunity(next+setApproach,period,interval).main,true);
+      assert.equal(opens(next+setApproach,period,interval),true);
       assert.ok(Math.abs(next+setApproach-i*interval)<=period/2+1e-5);
       clock=next;
     }
@@ -45,7 +47,7 @@ for (const period of [6.1,12,15.7]) {
 for (const period of [6.1,12,15.7]) for (const interval of [97,468]) {
   const crest=breakTime(0,period,interval)-peelTime;
   near(Math.round((crest-2)/period)*period+2,crest,1e-5);
-  assert.equal(opportunity(crest-2,period,interval).main,true);
+  assert.equal(opens(crest-2,period,interval),true);
 }
 // Every movement starts and ends at rest, also in its acceleration, and never turns back.
 near(cruise(0),0,1e-12);
@@ -112,20 +114,62 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
     if (p===q) near(next,clock,1e-6);
   }
   const crest=breakTime(0,p,interval);
-  assert.equal(opportunity(sameWave(crest-peelTime-2,before,after),q,interval).main,true);
+  assert.equal(opens(sameWave(crest-peelTime-2,before,after),q,interval),true);
 }
 
-// The paddler at -3 m can be on either side of an off-centre peak.
-function takeoff(peak,third=true,blocked=null,miss=null) {
-  return shoulders(x=>({height:x===miss ? .3 : 1,lip:x===peak ? 1 : x===blocked ? .8 : .2}),third);
+// Surfers: who they are, where they ride and how they move.
+{
+  const crowd=face=>Array.from({length:400},(_,n)=>surferOf(n,face)), share=(list,f)=>list.filter(f).length/list.length;
+  near(share(crowd(1),w=>w.female),.42,.06);
+  assert.ok(share(crowd(.6),w=>w.kind==='soft')>.12 && share(crowd(2.5),w=>w.kind==='soft')===0);
+  assert.ok(crowd(1).every(w=>w.skill>=0 && w.skill<=1 && boardKinds[w.kind]));
+  // The wave breaks first at 0 and peels to both sides, to the left three times as fast. The ride goes away from the
+  // foam, stays ahead of it and never jumps.
+  const front=foamFront((x,t)=>t>=(x>0 ? x/4 : -x/12) ? 1 : 0), spots=takeoffs(front,{reach:45,ways:[1,-1],fast:6});
+  assert.ok(spots[0].way===1 && spots[0].x>0 && spots[0].open>5);
+  // Where the foam runs faster than anybody can ride, it is over at once.
+  assert.ok(takeoffs(front,{reach:45,ways:[-1],fast:6}).every(s=>s.open<1.5));
+  let long=0;
+  for (const who of crowd(1.4).slice(0,60)) {
+    const line=rideLine(front,()=>({d:29,height:1.4}),spots[0],who,{speed:5}), xs=line.points.map(p=>p.x);
+    if (line.end!=='fall') long=Math.max(long,line.time);
+    assert.ok(xs.every((x,i)=>!i || Math.abs(x-xs[i-1])<.5));
+    assert.ok(line.points.every(p=>p.lift>-.1 && p.lift<=1 && p.lead>0));
+    for (let t=line.pop+1;t<line.time-1;t+=.5) assert.ok(front.time(lineAt(line,t).x)>line.start+t-1.2,'behind the foam');
+  }
+  assert.ok(long>6);
+  // Bones keep their length, hands and feet reach what they are meant to, and nobody jumps from one moment to the next.
+  const span=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+  const check=(name,poseAt,to,{loose=.03,step=.02,fast=9}={})=>{
+    let last=null;
+    for (let t=0;t<=to;t+=step) {
+      const p=poseAt(t), joints=bodyOf(p);
+      for (const i of [0,1]) {
+        near(span(joints.sockets[i],joints.knees[i]),body.thigh,1e-6);
+        near(span(joints.knees[i],joints.feet[i]),body.shin,1e-6);
+        near(span(joints.shoulders[i],joints.elbows[i]),body.upper,1e-6);
+        near(span(joints.elbows[i],joints.hands[i]),body.fore,1e-6);
+        assert.ok(span(joints.feet[i],p.feet[i])<loose,`${name}: foot out of reach at ${t}`);
+        if (last) for (const k of ['hands','feet','knees','elbows']) assert.ok(span(joints[k][i],last[k][i])<fast*step+.02,`${name}: ${k} jump at ${t}`);
+      }
+      last=joints;
+    }
+  };
+  for (const skill of [.1,.5,1]) {
+    check('paddle',t=>paddlePose({phase:.65*t,skill}),6,{loose:.12});
+    check('sit',t=>sitPose({clock:t,seed:1,skill}),20);
+    for (const kind of Object.values(boardKinds)) {
+      check('ride',t=>ridePose({...kind,crouch:.5+.4*Math.sin(t),toe:Math.sin(.7*t),coil:.6*Math.sin(t+1),skill,clock:t}),8);
+      check('pop-up',t=>popUp(paddlePose({effort:0,skill}),ridePose({...kind,skill}),t-.3,{skill,...kind}),1.4,{loose:.12,step:.01,fast:16});
+    }
+  }
+  // The hands work beside the board: outside the rail in the water, never further than half a metre from the middle.
+  for (let phase=0;phase<1;phase+=.02) {
+    const [hand]=bodyOf(paddlePose({phase})).hands;
+    assert.ok(hand.x<-.2 && hand.x>-.5,`hand at ${hand.x}`);
+    if (phase>.1 && phase<.45) assert.ok(hand.x<-.24 && hand.y<0);
+  }
 }
-assert.deepEqual({...takeoff(-5)},{left:-10,right:-3});
-assert.deepEqual({...takeoff(-5,true,0)},{right:-3});
-assert.deepEqual({...takeoff(-10,true,0)},{left:-10});
-assert.deepEqual({...takeoff(0)},{left:-3,right:3});
-assert.deepEqual({...takeoff(0,true,null,-3)},{left:-10,right:3});
-assert.deepEqual({...takeoff(-3,false)},{left:-3,right:3});
-assert.equal(shoulders(()=>({height:.25,lip:.6}),true),null);
 
 function shelf(depths,incident) {
   const heights=new Uint8Array(depths.length), rollers=heights.slice();
@@ -246,7 +290,7 @@ survey.access={test:{own:8}};
 survey.lineups={...survey.lineups,test:{home:0,max:[1.1,1.3,2.5,3],enter:70,leave:-70,peaks:[
   {x:0,dir:'LR',lv:1,share:.6,spread:20},{x:170,dir:'L',lv:1,share:.3,spread:14},{x:-200,dir:'R',lv:1,share:.1,spread:14}]}};
 const busy=()=>placeLineup(spot,10,0,[],0,face,10,full,.2,1);
-const day=busy(), crew=day.bases.filter(b=>b.visitor), wanted=24-1;
+const day=busy(), crew=day.bases.filter(b=>b.visitor), wanted=24;
 assert.deepEqual([...day.others.map(p=>p.centre)],[170,-200]);
 assert.deepEqual([...day.others].map(p=>({...p.way})),[{plus:true,minus:false},{plus:false,minus:true}]);
 const regular=p=>p.bases.filter(b=>!b.extra).length;
@@ -263,11 +307,11 @@ assert.equal(day.bases.length,wanted+crew.length/2);
 assert.ok(crew.every(b=>!b.attempt && !b.follow));
 assert.ok(day.bases.every((b,i)=>day.bases.every((o,j)=>i===j || Math.hypot(b.x-o.x,b.z-o.z)>=5)));
 // As many as estimated, whoever rides included, and always one for scale: alone on a wave, or waiting where nobody can ride.
-const inWater=(crowd,dark)=>{ const l=placeLineup(spot,2,0,[],0,face,10,crowd,.2,1,dark); return l.bases.filter(b=>!b.extra).length+Number(l.limit>=1.7 && !dark); };
+const inWater=(crowd,dark)=>{ const l=placeLineup(spot,2,0,[],0,face,10,crowd,.2,1,dark); return l.bases.filter(b=>!b.extra).length; };
 for (const n of [1,2,3,8,20]) assert.equal(inWater([n,0,40]),n);
 for (const none of [null,[0,0,0]]) { assert.equal(inWater(none),1); assert.equal(inWater(none,true),1); }
 // Without an estimate there is one figure for scale, and nobody drives to the beach.
-assert.equal(lineup(2).bases.some(b=>b.follow || b.visitor),false);
+assert.equal(lineup(2).bases.some(b=>b.visitor),false);
 assert.equal(lineup(2).lanes.length,0);
 // The ways in and out cross the waterline beside the peaks, wade no deeper than the hips, and stay free.
 assert.equal(day.lanes.length,2);
@@ -446,23 +490,9 @@ for(const side of [-1,1]) {
 }
 // Every set gets the nearest crest even when the interval drifts past
 // the old three-wave cycle. Exact half waves round forward.
-for(const period of [4,5.5,6,7,10,13.5,16]) for(const gap of [4,4.5,5,7.5,17,101/7,35.5]) {
-  const interval=period*gap;
-  let next=0;
-  for(let wave=0;wave<300;wave++){
-    const slot=opportunity((wave+.1)*period,period,interval);
-    if(wave===next){
-      assert.equal(slot.start,wave);
-      assert.ok(slot.length>=3 && slot.length<=5);
-      next+=slot.length;
-    }
-    assert.equal(slot.start+slot.length,next);
-    const main=Math.round(Math.round(wave/gap)*gap);
-    if(wave===main) assert.equal(slot.start,wave);
-    assert.equal(slot.main,slot.start===Math.round(Math.round(slot.start/gap)*gap));
-  }
-}
-// Set starts, paddling attempts and the shader envelope share the same
+for(const period of [4,5.5,6,7,10,13.5,16]) for(const gap of [4,4.5,5,7.5,17,101/7,35.5])
+  for(let wave=0;wave<300;wave++) assert.equal(opens((wave+.1)*period,period,period*gap),wave===Math.round(Math.round(wave/gap)*gap));
+// Set starts and the shader envelope share the same
 // ten-set cycle. A missing forecast or lab replay keeps its fixed cadence.
 for (const rhythm of [undefined,[7.9,0,0,0,.8]]) assert.equal(setPlan(13.2,rhythm)[20],0);
 const smooth=(x,a,b)=>{const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u)};
@@ -502,10 +532,7 @@ for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]
     clock=nextSetTime(clock,period,interval,plan);
     const paddle=clock+setApproach;
     near(next*period+2-clock,9);
-    assert.equal(opportunity(paddle,period,interval,plan).start,next);
-    assert.ok(opportunity(paddle,period,interval,plan).main);
-    assert.equal(opportunity(paddle-period,period,interval,plan).start+
-      opportunity(paddle-period,period,interval,plan).length,next);
+    assert.ok(opens(paddle,period,interval,plan));
     for(let n=start;n<next;n++){
       const height=group(n);
       if(n<=end) peaks.push(height);
@@ -521,8 +548,7 @@ for (const [period,rhythm] of [[13.2,[7.9,1.6,17,2.8,.9]],[8.2,[5.1,1,11,2.4,.8]
   assert.equal(total,10*rhythm[3]);
   assert.ok(waits.size>=8 && inRange===8);
   assert.ok(Math.abs(clock+setApproach-10*interval)<=period*.5+1e-5);
-  const last=opportunity(-period,period,interval,plan);
-  assert.equal(last.start+last.length,0);
+  assert.equal(setWindow(-1,interval/period,plan)[1],0);
 }
 // The view of a beach: everybody inside what the words, the glass and the buttons leave free, the
 // horizon on its row, the camera above the ground and nothing in the way. Checked with a camera of our own.
