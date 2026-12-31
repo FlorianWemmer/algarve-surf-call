@@ -7753,8 +7753,12 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
             float thick=smoothstep(-.16,.12,.62*clump.r+.45*bush.g-.75*fold+.35*(texture2D(grain,hill*.09).g-.5)+.15-.30*smoothstep(.35,.8,steep));
             vec3 broad=max(vec3(.10),mix(c,vec3(dot(c,vec3(.33))),.25));
             float tone=clamp(dot(broad,vec3(.3,.59,.11)),.20,.42);
-            vec3 ground=mix(vec3(.47,.405,.31),vec3(.37,.355,.345),smoothstep(.30,.75,steep))*(.72+.75*tone);
-            vec3 scrubby=mix(vec3(.165,.185,.105),vec3(.255,.245,.150),smoothstep(-.10,.22,bush.b));
+            // Scrub and bare ground in the colour of the aerial photos of the 26 beaches (their darkest third, an
+            // almost neutral grey of C* 1 at hue 73, and their brightest third, C* 11 at hue 73), at the light of
+            // the invented ones: their olive (C* 14 to 16, hue 102 to 117) turned Cabo de Sao Vicente green from
+            // Beliche, hue 148 under the haze where photos show 260 to 300.
+            vec3 ground=mix(vec3(.452,.405,.357),vec3(.37,.355,.345),smoothstep(.30,.75,steep))*(.72+.75*tone);
+            vec3 scrubby=mix(vec3(.173,.170,.166),vec3(.242,.237,.232),smoothstep(-.10,.22,bush.b));
             vec3 land=mix(ground,scrubby,thick)*(1.+.55*bush.r+.34*clump.g);
             // Bushes catch the light on one side and shade the other.
             vec2 sun=stackSun.xz/max(.05,length(stackSun.xz));
