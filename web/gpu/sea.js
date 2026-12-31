@@ -4,8 +4,10 @@
 // here: the breaking wave comes from the forecast directly (unfolded() in web/ocean.js).
 //
 // The spectrum is Phillips' equilibrium range with the peak of a sea that has grown for a while
-// (Hasselmann et al. 1973). Its slopes add up to what Cox and Munk (1954) measured from the
-// glitter of the sun. A little sea from outside the bay is left on a calm day.
+// (Hasselmann et al. 1973), and the short waves of Elfouhaily et al. (1997) on top. Together
+// their slopes reach 80 to 90% of what Cox and Munk (1954) measured from the glitter of the sun
+// from 3 to 12 m/s of wind; without the short waves it was 70% at 5 m/s and 37% at 12. The shader
+// adds the rest to the roughness. A little sea from outside the bay is left on a calm day.
 
 export const PATCHES=[187,43,9.7,2.3];
 
@@ -42,8 +44,19 @@ fn energy(k:vec2f)->f32{
   let swell=normalize(vec2f(.35,1.)); let onward=dot(way,swell);
   // Even glassy water is never a mirror. Its last ripples run every way.
   let left=(.0030*exp(-1.25*pow(.55/s,2.))*exp(-pow(s/9.,1.5))*(.25+.75*max(0.,onward))*1.6+.0021*smoothstep(3.,20.,s)*exp(-pow(s/150.,2.)))/TAU;
+  // Short gravity and capillary waves, under half a metre. The wind raises them at once, more
+  // than in proportion, and they carry most of the slopes that Cox and Munk measured: the
+  // saturation range of Elfouhaily et al. (1997, eq. 41 to 44 and 57), with the friction
+  // velocity of Wu's (1982) drag. Nearly the same every way. Heights do not change.
+  let friction=max(.001,wind.speed*sqrt((.8+.065*u)*1e-3));
+  let ruled=.01*select(1.+3.*log(friction/.23),1.+log(friction/.23),friction<=.23);
+  let speed=sqrt(9.81/s+7.4e-5*s);
+  let even=tanh(.1733+.13*friction/.23*pow(.23/speed,2.5));
+  // Multiplied out: WGSL leaves pow() of a negative number open.
+  let off=s/370.-1.;
+  let ripples=max(0.,ruled)*(.23/speed)*exp(-.25*off*off)*smoothstep(3.,12.,s)*(1.+even*(2.*along*along-1.))/TAU;
   // The skin of the water stops waves of a few millimetres.
-  return .5*(blown+left)/(s*s*s*s)*exp(-pow(s/420.,2.));
+  return .5*(blown+left+ripples)/(s*s*s*s)*exp(-pow(s/420.,2.));
 }
 fn start(q:vec2i,patch_:u32)->vec2f{
   let size=LENGTH[patch_]; let k=TAU*vec2f(q)/size; let s=length(k);
