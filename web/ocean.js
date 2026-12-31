@@ -1558,10 +1558,10 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step;uniform vec3 balance;uniform float grade,vivid,lift,keep,seed;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step;uniform vec3 balance;uniform float grade,vivid,lift,keep,seed,facing;varying vec2 at;'+fragmentShader});
   const bright=pass(`
     vec3 over(vec2 p){vec3 c=clamp(texture2D(frame,p).rgb,0.,3.);return max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b)));}
     void main(){gl_FragColor=vec4(.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.))),1.);}`);
@@ -1630,8 +1630,11 @@ function finish(T,renderer,fine) {
       // beaches L* 15 to 18 at the darkest half percent, where wetsuits and troughs here stood at 22
       // to 25. A toe on the brightness alone takes L* 25 to 18, 31 to 27 and 36 to 34, keeps the
       // hue, and leaves L* 50 and up as they are.
+      // Facing a low sun a camera stops down for the glare round it, which the picture does not
+      // hold: in photos towards a sun 10 to 20 degrees high the darkest half percent is L* 11, where
+      // ours stood at 24. There the toe reaches further and goes deeper: 27 to 10, 38 to 26.
       float y=dot(rich,vec3(.2126,.7152,.0722));
-      rich*=1.-.55*exp(-pow(max(y,0.)/.25,2.83));
+      rich*=1.-(.55+.27*facing)*exp(-pow(max(y,0.)/(.25+.11*facing),2.83));
       // And its white point under the brightest: photos of these beaches put the brightest half
       // percent at L* 82 to 96 (median 90) and sunlit foam at L* 71 to 83, L95 82 to 92, where
       // ours stood at 97 and 93 to 95. The shoulder above rolls slower and this one ends at L* 92,
@@ -1668,7 +1671,7 @@ function finish(T,renderer,fine) {
   let rested=0;
   // The last picture and the one being made, swapped every frame.
   let films=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{depthBuffer:false})), exposed=false, age=0, hollowed=false;
-  const size=new T.Vector2();
+  const size=new T.Vector2(), ahead=new T.Vector3();
   return {
     passes:[bright,occlude,smoothen,develop,show,...fine ? [resolve] : []].map(m=>new T.Mesh(quad.geometry,m)),
     // still: the camera has not moved, so the corners of the last pictures are where they were.
@@ -1716,8 +1719,21 @@ function finish(T,renderer,fine) {
         const white=.2126*light[0]+.7152*light[1]+.0722*light[2], gain=light.map((x,i)=>1+(white/x-1)*[.45,0,0][i]);
         balance.set(...gain.map(x=>1+(x/gain[1]-1)*grade));
       }
+      // How squarely the camera faces a low sun in a clear sky (the toe in develop). From 70 degrees
+      // off it to 25, with the sun 6 to 40 degrees high: under 6 the light round it is weak and
+      // red, and there is no photo to say more.
+      let facing=0;
+      if (view && tint) {
+        const {smoothstep}=T.MathUtils, e=tint[8].y, flat=Math.sqrt(Math.max(0,1-e*e)), altitude=Math.asin(e)*180/Math.PI;
+        view.getWorldDirection(ahead);
+        const cos=ahead.x*tint[7].x*flat+ahead.y*e+ahead.z*tint[7].z*flat;
+        facing=smoothstep(cos,.342,.906)*smoothstep(altitude,6,12)*(1-smoothstep(altitude,25,40))*(1-tint[8].x);
+      }
+      develop.uniforms.facing.value=facing*grade;
       develop.uniforms.seed.value=(develop.uniforms.seed.value+1)%64;
-      develop.uniforms.vivid.value=.97-.04*low-.10*cloud;
+      // Glare from a sun in front also greys the colours: photos towards it hold C* 3.7 over the
+      // whole frame.
+      develop.uniforms.vivid.value=.97-.04*low-.10*cloud-.35*facing;
       develop.uniforms.lift.value=.05;
       const draw=(material,target)=>{ quad.material=material; renderer.setRenderTarget(target); renderer.render(quad,eye); };
       // The glare too comes from the steadied picture, else glints that come and go would pulse.
@@ -1922,14 +1938,15 @@ function seaTiles(T,fine) {
 // The light of the hour, the same for sky, water, land and people (hourLight() below):
 // 0 brightness of the whole scene at dusk, 1 and 2 the horizon away from and towards the sun,
 // 3 the sky a hand above the horizon, 4 the sky high up, 5 sunlight, 6 light from the sky,
-// 7 the way to the sun over the ground, and how low it stands, 8 a closed cover, 0 to 1,
-// the sine of the sun's height, and how bright the haze round the sun is (aureole() below).
+// 7 the way to the sun over the ground, and how low it stands for the light, 8 a closed cover,
+// 0 to 1, the sine of the sun's height, and how bright the haze round the sun is (aureole()
+// below), 9 how low the sun stands for the colours of the sky, which turn earlier.
 const atmosphere = `
-uniform vec3 sceneTint[9];
+uniform vec3 sceneTint[10];
 // How much a way looks towards the sun's side of the sky, 0 away from it, 1 under it.
 float sunSide(vec3 way){
   float side=.5+.5*dot(way.xz,sceneTint[7].xz)*inversesqrt(max(dot(way.xz,way.xz),1e-12));
-  return side*side*mix(1.,side*side,sceneTint[7].y);
+  return side*side*mix(1.,side*side,sceneTint[9].x);
 }
 vec3 horizonLight(vec3 way){ return mix(sceneTint[1],sceneTint[2],sunSide(way)); }
 // The salt haze scatters sunlight forward: a bright aureole round the sun, in the sky and in
@@ -1953,12 +1970,13 @@ vec3 aureole(vec3 way){
 // Forward scattering by the haze also whitens the sky in a wide ring round the sun, most at the
 // horizon, where the path through it is longest. arrifana_1557 (code 0, sun 15 degrees high): 15
 // to 30 degrees off the sun the sky is L* 79 to 82, C* 1 to 3 and warm up to 7 degrees, C* about 7
-// at 9. Views 55 degrees and more off the sun (all of 11:00) keep their blue.
+// at 9. Views 55 degrees and more off the sun (all of 11:00) keep their blue. At .68 and a quarter
+// of the sun's colour Beliche at 16:30 stood at L* 84, C* 6 to 8 low down.
 vec3 sunHaze(vec3 way,vec3 c){
   float e=sceneTint[8].y, r=inversesqrt(max(dot(way,way),1e-12)), h=max(0.,way.y*r);
   float near=smoothstep(.55,.95,dot(way,vec3(sceneTint[7].x*sqrt(max(0.,1.-e*e)),e,sceneTint[7].z))*r);
   vec3 sun=sceneTint[5]/max(dot(sceneTint[5],vec3(.2126,.7152,.0722)),.001);
-  return mix(c,.68*mix(vec3(1.),sun,.25),near*exp(-26.*h*h)*smoothstep(-.02,.09,e)*(1.-sceneTint[8].x));
+  return mix(c,.64*mix(vec3(1.),sun,.12),near*exp(-26.*h*h)*smoothstep(-.02,.09,e)*(1.-sceneTint[8].x));
 }
 vec3 farLight(vec3 way){ vec3 c=sunHaze(way,horizonLight(way)); return sqrt(c*c+.25*aureole(way)); }
 // Fade the air column out equally over the survey and distant sea
@@ -2005,7 +2023,8 @@ uniform int cloudSteps;
 #endif
 vec3 sky(vec3 v,float pixel){
   float h=max(0.,v.y), sun=max(dot(v,sunDir),0.);
-  float low=sceneTint[7].y;
+  // How low the sun is for the sky's colours, and for the light on the clouds (atmosphere above).
+  float low=sceneTint[9].x, shine=sceneTint[7].y;
   // Horizon, the band above it, the deep sky: the same horizon that the haze takes.
   // With a low sun the rose and lavender of the band lie on the far side; towards the sun the
   // band is a pale grey of the same light (photos: hue 305 to 315 away, C* 1 to 7 towards).
@@ -2033,7 +2052,7 @@ vec3 sky(vec3 v,float pixel){
     // A low maritime cloud layer with 1200 m base and 180 m depth.
     // Trace from below. Height interpolates independent noise channels.
     vec3 scatter=vec3(0.);
-    vec3 illumination=mix(vec3(.97,.99,1.),mix(sceneTint[3],sceneTint[2],.62),low);
+    vec3 illumination=mix(vec3(.97,.99,1.),mix(sceneTint[3],sceneTint[2],.62),shine);
     vec2 mid=(ray*1.075-drift)*2.35;
     float erosion=.095*cloudGrain((mid*9.)/256.,pixel).r+.046*cloudGrain((mid*23.)/256.,pixel).r+.019*cloudGrain((mid*45.)/256.,pixel).r;
     for(int i=0;i<cloudSteps;i++){
@@ -2047,7 +2066,7 @@ vec3 sky(vec3 v,float pixel){
       vec2 sunSample=cloudGrain((p+.32*sunDir.xz)/256.,pixel).rg;
       float lightCloud=mix(sunSample.x,sunSample.y,(y+.2)*.66);
       float lightness=clamp(.8+2.4*(macro-lightCloud)+.53*y-2.4*density-.47*macro,0.,1.);
-      vec3 lit=mix(mix(vec3(.38,.50,.68),mix(sceneTint[3],sceneTint[4],.25+.5*clamp(2.5*h,0.,1.)),low),illumination*mix(vec3(1.),vec3(.84,.88,.925),under),.12+.88*max(skySun,deck)*lightness+.22*overcast*low);
+      vec3 lit=mix(mix(vec3(.38,.50,.68),mix(sceneTint[3],sceneTint[4],.25+.5*clamp(2.5*h,0.,1.)),shine),illumination*mix(vec3(1.),vec3(.84,.88,.925),under),.12+.88*max(skySun,deck)*lightness+.22*overcast*shine);
       float opacity=1.-exp(-density*15.75/float(cloudSteps)/max(.24,h));
       scatter+=transmission*opacity*lit;
       transmission*=1.-opacity;
@@ -2058,7 +2077,7 @@ vec3 sky(vec3 v,float pixel){
   vec2 p=(ray*1.075-drift)*2.35;
   float cloud=.63*cloudGrain((p)/256.,pixel).r+.25*cloudGrain((3.5*p)/256.,pixel).r+.12*cloudGrain((11.*p)/256.,pixel).r;
   transmission=1.-smoothstep(.46,.76,cloud+cloudBias);
-  c=mix(c,mix(vec3(.95,.96,.95),mix(sceneTint[3],sceneTint[2],.7),low)-overcast*vec3(.32,.26,.17)*(1.+.9*under),(1.-transmission)*haze);
+  c=mix(c,mix(vec3(.95,.96,.95),mix(sceneTint[3],sceneTint[2],.7),shine)-overcast*vec3(.32,.26,.17)*(1.+.9*under),(1.-transmission)*haze);
 #endif
   // A closed cover is not a blank wall. Rolls and thin places show from below,
   // drawn together toward the horizon.
@@ -7127,22 +7146,27 @@ function hourLight(T,altitude,morning,clear,blue=0) {
   const low=morning
     ? [[1,1,1],[.78,.76,.84],[.90,.84,.76],[.63,.70,.84],[.41,.535,.70],[1.18,.90,.70],[.88,.92,1.02]]
     : [[1,1,1],[.68,.57,.69],[.86,.76,.66],[.57,.45,.62],[.30,.41,.59],[1.24,.83,.56],[.80,.76,.91]];
-  // Warm from 20 degrees, full at 6: at 16:30 in winter (7 to 11 degrees) the light is low and
-  // warm, and the sky away from the sun deepens (photos: C* 23 to 30 at the top). The rose and
-  // lavender of the horizon and the band only come at sunset, from 12 degrees down. A little less
-  // under high cloud, only a trace of it in rain and fog.
+  // The sky warms from 20 degrees, full at 6: at 16:30 in winter (7 to 11 degrees) the sky away
+  // from the sun deepens (photos: C* 23 to 30 at the top). The rose and lavender of the horizon
+  // and the band only come at sunset, from 12 degrees down. A little less under high cloud, only
+  // a trace of it in rain and fog.
+  // The light on land, water and clouds (5, 6 and the share in 7) turns low later, from 16
+  // degrees, full at 4: a camera keeps it as bright as at noon for longer. On the sky's ramp, at
+  // 16:30 sunlight lost 4% and skylight 8%, the water body 8% and cloud tops 11%: the near sea at
+  // Tonel stood at L* 21 (photos 26 to 52, now 27) and the brightest cloud at 74 (now 77).
   const w=(1-smoothstep(altitude,6,20))*clear, rose=(1-smoothstep(altitude,1,12))*clear;
+  const lit=(1-smoothstep(altitude,4,16))*clear;
   // Solar elevation in local time. Keep a readable blue floor by the end of nautical twilight.
   // A camera opens up as the light goes: 405 surf-guide photos keep their median L* at 55 to 60
   // with the sun 0 to 5 degrees high as at noon. So the picture darkens only once the sun is
   // down (it took a fifth off at sunset, about 10 L*).
   const daylight=smoothstep(altitude,-14,2);
-  const all=day.map((c,i)=>new T.Vector3(...c.map((x,k)=>lerp(x,low[i][k],i===1 || i===3 ? rose : w))));
+  const all=day.map((c,i)=>new T.Vector3(...c.map((x,k)=>lerp(x,low[i][k],i===1 || i===3 ? rose : i>=5 ? lit : w))));
   all[0].set(.22+.78*daylight,.29+.71*daylight,.43+.57*daylight);
   // Under a closed cover the horizon turns pale grey, for the sky and the haze alike: C* under
   // 1.5 in overcast photos.
   if (clear<1) for (const c of [all[1],all[2]]) c.lerp(new T.Vector3(.835,.85,.865),.75*(1-w));
-  all.push(new T.Vector3(0,w,-1),new T.Vector3());
+  all.push(new T.Vector3(0,lit,-1),new T.Vector3(),new T.Vector3(w,0,0));
   return all;
 }
 function directLight(T,altitude,diffuse) {
