@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-31",
+ "from": "12:56",
+ "to": "12:58",
+ "spot": "meia-praia",
+ "face_m": 0.3,
+ "approx": true,
+ "shape": "closing",
+ "dumps": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "waves_seen": 3,
+ "waves_closed": 3,
+ "waves_open": 0,
+ "short": "Live 12:57: shin to knee shore dump at the west end, nobody out.",
+ "notes": "Blind reader. 0.3 +-0.15 m against a person standing in the shallows by the river-mouth wall. The camera turns to the harbour and Lagos: only the west end near the jetty in view (about 15% of the beach), so it says little about the middle and east. Glassy to clean.",
+ "by": "Florian",
+ "predicted_m": 0.4,
+ "model_m": 0.45
+}

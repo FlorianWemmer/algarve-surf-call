@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-31",
+ "from": "12:50",
+ "to": "12:56",
+ "spot": "arrifana",
+ "shape": "closing",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 40,
+ "waves_seen": 13,
+ "waves_closed": 8,
+ "waves_open": 1,
+ "lip": "throwing",
+ "short": "Live 12:53, falling tide: 8 of 9 sets closing along the whole bay, about 40 out.",
+ "notes": "Blind reader. Size not judged: low sun to the south, heavy glare, no standing rider; loose upper limit about 3 m. All 8 closing waves were main-set waves, white along the whole line-up at once, the crowd duck-diving behind. The one open wave was a small inside left of about 3 s. watch.js 179 s: gaps 14.5 to 16.5 s, all weak (sure 0.08 to 0.31). Main sets roughly every 1-2 min. A little spray off one lip, otherwise clean.",
+ "by": "Florian",
+ "predicted_m": 1.59,
+ "model_m": 1.71
+}

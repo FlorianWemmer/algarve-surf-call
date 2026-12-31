@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-31",
+ "from": "12:59",
+ "to": "13:01",
+ "spot": "praia-da-rocha",
+ "face_m": 0.4,
+ "approx": true,
+ "shape": "closing",
+ "dumps": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "waves_seen": 6,
+ "waves_closed": 4,
+ "waves_open": 1,
+ "short": "Live 13:00: shin to knee shore break closing along the sand, nobody out.",
+ "notes": "Blind reader. 0.4 +-0.2 m against a person walking at the waterline. One small wave peeled slowly east along the waterline, too small to ride. About 11-15 s between waves, rough. Clean to glassy, glare on the right half. About 70% of the beach in view.",
+ "by": "Florian",
+ "predicted_m": 0.55,
+ "model_m": 0.67
+}
