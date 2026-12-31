@@ -1,13 +1,13 @@
 # Friday 1 January 2027
 
-Call forecast, last updated 2026-12-31 12:11. Confidence high.
+Call forecast, last updated 2026-12-31 12:48. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
 | Swell offshore | 3.7 m, 15 s, NW (327°) | 3.5 m, 15 s, NW (326°) | 3.3 m, 14 s, NW (325°) |
-| Wind at Sagres | 13 km/h N, gusts 23 | 16 km/h N, gusts 29 | 17 km/h NW, gusts 30 |
+| Wind at Sagres | 12 km/h N, gusts 22 | 15 km/h N, gusts 28 | 16 km/h NW, gusts 30 |
 
 Tide: low 02:50 (1.4 m), high 09:10 (2.7 m), low 15:35 (1.3 m), high 21:50 (2.6 m). Light 07:49–17:28. Water 16 °C.
 

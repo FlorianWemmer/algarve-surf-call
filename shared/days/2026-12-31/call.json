@@ -1,6 +1,6 @@
 {
- "made": "2026-12-31T12:11",
- "data": "2026-12-31T12:11",
+ "made": "2026-12-31T12:48",
+ "data": "2026-12-31T12:48",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -23,18 +23,18 @@
  "wind": [
   [
    22,
-   42,
-   8
+   40,
+   6
   ],
   [
-   23,
-   42,
-   351
-  ],
-  [
-   29,
-   51,
+   22,
+   41,
    350
+  ],
+  [
+   28,
+   51,
+   349
   ]
  ],
  "tides": [
@@ -89,7 +89,7 @@
     18,
     6.3,
     0.46,
-    "Ankle to knee, clean, strong N offshore. Low tide, rising. Too low before 16:00."
+    "Ankle to knee, clean, strong N offshore. Low tide, rising."
    ]
   ],
   "intermediate": [
@@ -139,7 +139,7 @@
     "zavial-beach",
     12,
     14,
-    5.2,
+    5.3,
     1.59,
     "Shoulder to head high, clean, moderate N offshore. Punchy, lip may throw, may close out at low tide. Low tide, dropping. Close-outs likelier after 14:00."
    ]
