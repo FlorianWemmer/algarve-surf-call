@@ -99,6 +99,7 @@ def case(D, spot, day, hour, eng=None):
                      "lowest_wave_over_face": r(min(s["heights"])),
                      "zero_crossings_per_cycle": [s["cycle"], (s.get("crossings") or {}).get("waves")],
                      "share_below_half_face": [r(1 - share(.5)), r(sum(h < .5 for h in s["heights"]) / len(s["heights"]))],
+                     "half_face_interval_s": [r(x["wave_every"] / share(.5)) if x.get("wave_every") else None, r(s["period_mean"] * len(s["heights"]) / max(1, sum(h >= .5 for h in s["heights"])))],
                      "sets_per_cycle": s["sets"], "cycle_waves": s["cycle"]}
     # ---- 3/4/6 from the track of the highest wave at x=0: [t, z from the bank, crest y, face, steepest front deg, breaking] ----
     tr, bed, bank = w["topTracks"][0], info["bed"], x0["bank"]
