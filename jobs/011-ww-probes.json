@@ -1,0 +1,33 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/ship-r4",
+   "origin/gpu/ww-probe-a",
+   "origin/gpu/ww-probe-b"
+  ]
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/ww-probe-a",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/ww-probe-b",
+   "keep": true
+  },
+  {
+   "name": "ww-amado16-close-at-3.65",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -3.65,
+   "zoom": "645,300,2,0",
+   "out": "close/amado16-at-3.65.png",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  }
+ ]
+}
