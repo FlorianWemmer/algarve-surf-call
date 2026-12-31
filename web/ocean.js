@@ -1963,12 +1963,18 @@ uniform vec3 sceneTint[12];
 // land as it was at noon, and the colour of the hour comes from the sun (sceneTint[5]).
 // A face sees (1-up)/2 of ground, and the ground before it throws that share of its own light back,
 // times its albedo (ground: dry sand .40, street .20, scrub .12): the sun at the sine of its height
-// and the sky. sceneTint[11] (landBalance()): x the share of the sky's light that open shade keeps,
-// y the sun's gain, z the sun on level ground; sceneTint[9].y the sky's light on level ground.
-vec3 daylight(vec3 sky,vec3 tone,float lit,float up,float ground){
+// and the sky. Level ground keeps x of the sky's light, in the sun and in a cast shadow alike. A face
+// turned from the sun (facing, its N.L, at or below 0) has nothing between it and its half of the sky
+// and takes back z of the rest, a cast shadow on a face that is not level half as much: whatever
+// throws it hides some sky too. Faces within 8 degrees of level stay as level ground.
+// sceneTint[11] (landBalance()): x the share of the sky's light that open shade keeps, y the sun's
+// gain, z the sun on level ground; sceneTint[9].y the sky's light on level ground, z what a face turned
+// from the sun takes back of the sky.
+vec3 daylight(vec3 sky,vec3 tone,float lit,float up,float ground,float facing){
   vec3 p=sceneTint[11], t=tone*tone, sun=sceneTint[5]*sceneTint[5]*mix(vec3(dot(t,vec3(.2126,.7152,.0722))),t,.24);
   float back=ground*(.5-.5*clamp(up,-1.,1.));
-  return sqrt(max(p.x*sky*sky+(p.y*max(lit,0.)+back*p.z)*sun+back*sceneTint[9].y*sceneTint[6]*sceneTint[6],0.));
+  float open=(1.-smoothstep(.94,.99,up))*sceneTint[9].z*max(smoothstep(.05,-.10,facing),.5-.5*smoothstep(0.,.15,lit));
+  return sqrt(max((p.x+(1.-p.x)*open)*sky*sky+(p.y*max(lit,0.)+back*p.z)*sun+back*sceneTint[9].y*sceneTint[6]*sceneTint[6],0.));
 }
 // How much a way looks towards the sun's side of the sky, 0 away from it, 1 under it.
 float sunSide(vec3 way){
@@ -3438,7 +3444,7 @@ function* scrub(T,coast,fine) {
         // Leaves pass on a tenth of the sun to their shaded side.
         float open=visibilityAt(point,normalize(axis),sunDir), direct=directSun*max(0.,.10+.90*dot(n,sunDir))*open;
         vec3 colour=tint*mix(.42,1.12,high*high)*(1.+near*.7*(a.g-.5));
-        colour*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]*mix(1.,.70+.14*n.y,sceneTint[8].x),vec3(.80,.72,.50),direct,n.y,.12);
+        colour*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]*mix(1.,.70+.14*n.y,sceneTint[8].x),vec3(.80,.72,.50),direct,n.y,.12,dot(n,sunDir));
         gl_FragColor=vec4(air(colour,point,1.),alpha);
       }`}));
   bushes.frustumCulled=false;
@@ -3707,7 +3713,8 @@ function* village(T,spot,coast,light,load,redraw) {
         }
         // A wall in the shade takes back light from the street before it and a sixth of the sun from the
         // whitewash around it: in photos of these villages a white wall in shade stands at L* 55 to 65.
-        vec3 lit=base*daylight((vec3(.49,.53,.59)+.24*abs(n.y))*sceneTint[6],vec3(.76,.65,.52),directSun*(visible*max(0.,dot(n,sunDir))+(roof ? 0. : .17)),n.y,.20);
+        // That is all of its open shade: the town takes no more of the sky (facing 1).
+        vec3 lit=base*daylight((vec3(.49,.53,.59)+.24*abs(n.y))*sceneTint[6],vec3(.76,.65,.52),directSun*(visible*max(0.,dot(n,sunDir))+(roof ? 0. : .17)),n.y,.20,1.);
         // Fade the wall into contact with the sloping bed, not a flat floor.
         lit*=mix(.54,1.,smoothstep(-.15,1.8,paint.a));
         if(!roof) {
@@ -4026,7 +4033,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
       void main(){
         vec3 n=normalize(axis);
         float sun=visibilityAt(point,vec3(0.,1.,0.),sunDir)*directSun*max(0.,dot(n,sunDir));
-        gl_FragColor=vec4(air(shade*daylight((vec3(.58,.61,.66)+.14*n.y)*sceneTint[6],vec3(.72,.63,.50),sun,n.y,.40),point,1.),1.);
+        gl_FragColor=vec4(air(shade*daylight((vec3(.58,.61,.66)+.14*n.y)*sceneTint[6],vec3(.72,.63,.50),sun,n.y,.40,dot(n,sunDir)),point,1.),1.);
       }`
   });
   const mesh=new T.InstancedMesh(new T.SphereGeometry(1,8,6),material,beachCapacity*21);
@@ -4815,7 +4822,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         colour*=1.-.16*schist*(1.-sand)*levelness;
         colour*=mix(mix(mix(.86,1.,slate),.80,levelness),.92,sand);
         // Rocks on the beach stand in its sand, cliffs over sand, ledges and sea, scrub on scrub.
-        colour*=daylight((vec3(.49,.53,.59)+.24*up)*sceneTint[6]*mix(1.,.70+.14*up,sceneTint[8].x),vec3(.76,.65,.52),direct,n.y,mix(mix(.40,.25,cliff),.12,plants));
+        colour*=daylight((vec3(.49,.53,.59)+.24*up)*sceneTint[6]*mix(1.,.70+.14*up,sceneTint[8].x),vec3(.76,.65,.52),direct,n.y,mix(mix(.40,.25,cliff),.12,plants),dot(n,sunDir));
         // Wet stone at the foot of the walls and on the reefs shines: the sky in its facets, the sun on their edges.
         float glossy=wet*max(cliff,stone)*(1.-sand);
         if(glossy>.02 && cameraPosition.y>0.){
@@ -4870,7 +4877,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
               }
             }
             vec3 side=-vec3(way.x,0.,way.y);
-            vec3 figure=vec3(.24,.22,.20)*daylight((vec3(.49,.53,.59)+.1)*sceneTint[6],vec3(.76,.65,.52),directSun*max(0.,dot(side,sunDir)),0.,.40);
+            vec3 figure=vec3(.24,.22,.20)*daylight((vec3(.49,.53,.59)+.1)*sceneTint[6],vec3(.76,.65,.52),directSun*max(0.,dot(side,sunDir)),0.,.40,dot(side,sunDir));
             image=mix(image,figure,body);
           }
           // Light adds up linearly: mix the squares of these display colours.
@@ -7239,7 +7246,7 @@ function hourLight(T,altitude,morning,clear,blue=0) {
   // 1.5 in overcast photos.
   if (clear<1) for (const c of [all[1],all[2]]) c.lerp(new T.Vector3(.835,.85,.865),.75*(1-w));
   const land=landBalance(T,altitude,clear);
-  all.push(new T.Vector3(0,lit,-1),new T.Vector3(),new T.Vector3(w,land.sky,0),shown,land.balance);
+  all.push(new T.Vector3(0,lit,-1),new T.Vector3(),new T.Vector3(w,land.sky,land.turned),shown,land.balance);
   return all;
 }
 // How land takes the light of the hour (daylight() in atmosphere). In photos of these beaches the
@@ -7253,12 +7260,17 @@ function hourLight(T,altitude,morning,clear,blue=0) {
 // which throws back its albedo times the light on it: the sun at the sine of its height and the
 // sky (BOUNCE, the share of that light, is 1; daylight()). In open shade
 // beside dry sand a wall facing the sun then stands 6 times its shaded side in light at 25 degrees
-// and 10 at 13, where .28 of the sun from any ground and no sky made 9 and 14.
+// and 10 at 13, where .28 of the sun from any ground and no sky made 9 and 14. A face turned from
+// the sun takes back TURNED of the sky that open shade loses, a cast shadow on a slope or wall half
+// of that: the half of a clear sky away from the sun is its darker half. On Arrifana's slopes near
+// the beach the shade then stands at L* 6, where it fell to 3 or 4 (9 before the light was added in
+// squares), 8 to 12 times below the sunlit slope. More would lift the shaded gullies of the cliffs
+// across the bay in the default view of 16:00 by more than 1 L*.
 // Under cloud and once the sun is down the light goes back to the sky alone.
 function landBalance(T,altitude,clear) {
-  const SHADE=.62, SUN=4, BOUNCE=1, LEVEL=.593;      // LEVEL: the sky's light on level ground in daylight(), .77 squared
+  const SHADE=.62, SUN=4, BOUNCE=1, LEVEL=.593, TURNED=.6;      // LEVEL: the sky's light on level ground in daylight(), .77 squared
   const sunny=T.MathUtils.smoothstep(altitude,0,5)*(clear<1 ? .12 : 1), sky=1+(SHADE*SHADE-1)*sunny;
-  return {balance:new T.Vector3(sky,1+(SUN-1)*sunny,BOUNCE*SUN*sunny*Math.max(0,Math.sin(altitude*Math.PI/180))),sky:BOUNCE*LEVEL*sky*sunny};
+  return {balance:new T.Vector3(sky,1+(SUN-1)*sunny,BOUNCE*SUN*sunny*Math.max(0,Math.sin(altitude*Math.PI/180))),sky:BOUNCE*LEVEL*sky*sunny,turned:TURNED};
 }
 // The direct sun on land, water and people, in display colour against the sun of 11:00 in winter
 // (25 degrees), on which the day was set. Its beam through the air per channel, at the sRGB
@@ -7801,7 +7813,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
             float weight=b.y*close;
             vec3 n=normalize(wall);
             weight*=smoothstep(2.,9.,world.y)*(1.-smoothstep(.78,.96,n.y));
-            vec3 light=daylight(vec3(.49,.53,.59)+.24*n.y,vec3(.76,.65,.52),max(0.,dot(n,stackSun)),n.y,.12);
+            vec3 light=daylight(vec3(.49,.53,.59)+.24*n.y,vec3(.76,.65,.52),max(0.,dot(n,stackSun)),n.y,.12,dot(n,stackSun));
             vec3 stone=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
             // Match the darker western rock in both local Zavial views.
             float grey=0.;
@@ -7845,7 +7857,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
             float folds=texture2D(grain,(hill+.013*sun)*.19).b-texture2D(grain,(hill-.013*sun)*.19).b;
             vec3 hillN=normalize(vec3(-rise.x,1.,-rise.y));
             float lit=max(0.,dot(hillN,stackSun)-(.62*relief+.28*folds)*length(stackSun));
-            land*=daylight((vec3(.60,.65,.72)+.22*hillN.y)*sceneTint[6],vec3(1.05,.93,.76),lit,hillN.y,.12);
+            land*=daylight((vec3(.60,.65,.72)+.22*hillN.y)*sceneTint[6],vec3(1.05,.93,.76),lit,hillN.y,.12,dot(hillN,stackSun));
             c=mix(c,land,.90*detail*landMask);
           }
         }
