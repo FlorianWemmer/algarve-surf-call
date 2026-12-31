@@ -4626,8 +4626,10 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         rough=mix(rough,.68*canopy+.33*chips.b,plants);
         rough=mix(rough*(1.-.6*scrub),.8*bed3.x,barren)+.55*canopyRelief*scrub*(1.-.7*barren);
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
-        // Relief finer than a pixel would break up into 2 x 2 blocks.
+        // Relief finer than a pixel would break up into 2 x 2 blocks. So would the shrubs on a slope from afar,
+        // where steps across those squares were 1.46 times those within them: their gaps keep it in colour.
         grad*=1.+barren*(.7-1.56*smoothstep(.04,.20,covers));
+        grad*=1.-.65*(1.-barren)*smoothstep(.30,1.20,covers);
         // The photo brings its own ledges and bushes. Invented ones would blur them. Within some tens of
         // metres one of its pixels is a hand wide and flat: there the stones and clods come back.
         grad*=1.-.80*pictured*smoothstep(20.,70.,eyeRange);
