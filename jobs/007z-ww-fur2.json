@@ -1,0 +1,21 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/ship-r6",
+   "origin/gpu/ww-fur2",
+   "origin/gpu/ww-body-before",
+   "origin/gpu/ww-body-after"
+  ],
+  "size": "1280x720",
+  "frames": 6,
+  "step": 400,
+  "raw": true
+ },
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ww-fur2", "keep": true},
+  {"type": "translate", "build": "origin/gpu/ww-body-before", "keep": true},
+  {"type": "translate", "build": "origin/gpu/ww-body-after", "keep": true},
+  {"name": "ww-amado16-close-at-3.65", "route": "amado?h=16", "clock": "2026-12-31T16:30", "at": -3.65, "zoom": "645,300,2,0", "out": "close/amado16-at-3.65.png"},
+  {"name": "ww-amado16-close-at-3.15", "route": "amado?h=16", "clock": "2026-12-31T16:30", "at": -3.15, "zoom": "645,300,2,0", "out": "close/amado16-at-3.15.png"}
+ ]
+}
