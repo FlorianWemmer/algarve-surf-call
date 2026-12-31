@@ -15,7 +15,7 @@
 - Zavial: +34%
 - Zavial point: +28%
 - Mareta: -27%
-- Martinhal: -23%
+- Martinhal: -22%
 - Beliche: +22%
 - Praia da Rocha: +8%
 - Meia Praia: +7%

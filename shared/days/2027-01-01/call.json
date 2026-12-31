@@ -1,6 +1,6 @@
 {
- "made": "2026-12-31T18:02",
- "data": "2026-12-31T18:02",
+ "made": "2026-12-31T19:20",
+ "data": "2026-12-31T19:20",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -16,25 +16,25 @@
   ],
   [
    3.3,
-   14.5,
+   14.4,
    325
   ]
  ],
  "wind": [
   [
    11,
-   20,
-   16
+   21,
+   10
   ],
   [
    15,
-   28,
-   340
+   27,
+   341
   ],
   [
-   16,
-   29,
-   324
+   15,
+   30,
+   326
   ]
  ],
  "tides": [
@@ -80,7 +80,7 @@
     12,
     14,
     8.7,
-    0.52,
+    0.53,
     "Knee to waist, clean, moderate NW offshore. Mid tide, dropping. Too low after 14:00."
    ],
    [
@@ -89,7 +89,7 @@
     14,
     6.4,
     0.76,
-    "Waist to chest, clean, light N offshore. Mid tide, dropping. Too low after 14:00."
+    "Waist to chest, clean, moderate NW offshore. Mid tide, dropping. Too low after 14:00."
    ]
   ],
   "intermediate": [
@@ -98,24 +98,24 @@
     11,
     14,
     6.1,
-    0.87,
-    "Waist to chest, clean, light N offshore. Gentle, lip mostly soft, long walls. Mid tide, dropping. Too low after 14:00."
+    0.88,
+    "Waist to chest, clean, moderate NW offshore. Gentle, lip mostly soft, long walls. Mid tide, dropping. Too low after 14:00."
    ],
    [
     "burgau",
     9,
     14,
     5.9,
-    0.77,
+    0.78,
     "Waist to chest, clean, light N offshore. Gentle, lip mostly soft, long walls. Mid tide, dropping. Too low after 14:00."
    ],
    [
-    "porto-de-mos",
+    "meia-praia",
     12,
-    14,
+    17,
     5.8,
-    1.0,
-    "Waist to chest, clean, moderate NW offshore. Gentle, lip mostly soft, short shoulders. Mid tide, dropping. Too low after 14:00."
+    0.64,
+    "Knee to waist, clean, moderate NW offshore. Gentle, lip mostly soft, long walls. Low tide around 16:00. Too full before 12:00."
    ]
   ],
   "advanced": [
@@ -133,7 +133,7 @@
     14,
     7.3,
     1.57,
-    "Shoulder to head high, clean, some close-outs, moderate NW offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too low after 14:00."
+    "Shoulder to head high, clean, some close-outs, moderate N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too low after 14:00."
    ],
    [
     "beliche",
@@ -141,7 +141,7 @@
     14,
     6.5,
     1.56,
-    "Shoulder to head high, clean, moderate N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
+    "Shoulder to head high, clean, light N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
    ]
   ],
   "expert": [
@@ -150,23 +150,23 @@
     13,
     18,
     8.7,
-    2.81,
+    2.82,
     "Well overhead, clean, moderate NW offshore. Heavy, lip likely throws. Low tide around 16:00."
    ],
    [
     "beliche",
     11,
     14,
-    4.9,
+    5.0,
     1.56,
-    "Shoulder to head high, clean, moderate N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
+    "Shoulder to head high, clean, light N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
    ],
    [
     "cabanas-velhas",
     12,
     17,
-    4.8,
-    1.52,
+    4.9,
+    1.53,
     "Shoulder to head high, clean, moderate NW offshore. Punchy, lip may throw. Low tide around 16:00. Too full before 12:00."
    ]
   ]
@@ -184,7 +184,7 @@
  },
  "gate": {
   "beginner": [
-   "Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 22 km/h or more).",
+   "Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.2 m, or the surface is messy or worse (onshore wind 22 km/h or more).",
    "Plan B: Mareta 14:00 to 17:35, 7/10."
   ],
   "intermediate": [
@@ -192,7 +192,7 @@
    "Plan B: Burgau 12:00 to 14:00, 6.2/10."
   ],
   "advanced": [
-   "Check from the sand: switch to Barranco if sets are under 0.9 m or over 2.1 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.",
+   "Check from the sand: switch to Barranco if sets are under 0.9 m or over 2.2 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.",
    "Plan B: Barranco 14:00 to 17:35, 5.7/10."
   ],
   "expert": [
