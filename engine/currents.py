@@ -98,6 +98,55 @@ def incidence(spot, row, *, scene=False):
     return angles
 
 
+def swells(spots, rows, points):
+    """Scene only. The one or two swells of an hour for the coast map: [[height, period, from] at the main point, [height, from] per point, [height, from] per beach].
+
+    points: {name: trains} as model.arriving() uses them: open Atlantic at W1 to W4 and SW, what else runs in the bays at S1 to S6. rows: {id: hour}.
+    Trains within 25 degrees and a quarter of the period count as one swell and add their energy. The second one is there from half a metre and
+    four tenths of the first. Heights in decimetres, whole degrees, None where the forecast has nothing."""
+    near = lambda a, b: abs((a[2] - b[2] + 180) % 360 - 180) <= 25 and max(a[1], b[1]) <= 1.25 * min(a[1], b[1])
+
+    def one(parts):
+        e = sum(h * h for h, _, _ in parts)
+        x, y = (sum(h * h * f(math.radians(d)) for h, _, d in parts) for f in (math.cos, math.sin))
+        return math.sqrt(e), sum(h * h * t for h, t, _ in parts) / e, math.degrees(math.atan2(y, x)) % 360
+
+    def told(trains):
+        """The trains of one point as swells, the strongest first."""
+        left, out = sorted(trains, key=lambda p: -p[0] ** 2 * p[1]), []
+        while left:
+            first = left[0]
+            out.append(one([p for p in left if near(p, first)]))
+            left = [p for p in left if not near(p, first)]
+        return out
+
+    east = lambda d: 60 <= d < 215                                                             # these the points in the bays see first, all others the open sea off the west coast
+    found = [s for s in told(points.get("W3") or []) if not east(s[2])] + [s for s in told(points.get("SW") or []) if east(s[2])]
+    found.sort(key=lambda s: -s[0] ** 2 * s[1])
+    out = []
+    for s in found[:1] + [s for s in found[1:] if s[0] >= max(.5, .4 * found[0][0])][:1]:
+        # The same swell elsewhere: turned by up to 45 degrees, with the period a third longer or shorter. Of the two swells it belongs to the nearer one.
+        same = lambda p: abs((p[2] - s[2] + 180) % 360 - 180) <= 45 and max(p[1], s[1]) <= 1.33 * min(p[1], s[1])
+        off = lambda p: abs((p[2] - s[2] + 180) % 360 - 180) / 45 + abs(math.log(p[1] / s[1])) / .3
+        at, beach = [], []
+        for name, trains in points.items():
+            mine = min((p for p in told(trains) if same(p)), key=off, default=None) if name[0] != "S" or name == "SW" or east(s[2]) else None
+            at.append(None if not trains or name[0] == "S" and name != "SW" and not east(s[2]) else [round(10 * mine[0]), round(mine[2]) % 360] if mine else [0, round(s[2]) % 360])
+        for spot in spots:
+            r = rows[spot["id"]]
+            parts = [p for p in r["parts"] if p[0] > 0 and same(p)]
+            if r["gone"] or not parts:
+                beach.append(None)
+                continue
+            full = .39 * G ** .2 * sum(h * h * t for h, t, _ in r["parts"]) ** .4            # face height without the cut for short sea; what we learned about the beach counts for its swell too
+            h, t, d = one(parts)
+            depth = max(.1, r["face"] / SETS) / math.sqrt(2) / BREAK
+            turn = math.degrees(math.asin(_incident_sine(spot, depth, t, d)))
+            beach.append([round(10 * h * min(2, max(.4, r["face"] / full)) ** 1.25), round(spot["facing"] + turn) % 360])
+        out.append([[round(s[0], 1), round(s[1], 1), round(s[2]) % 360], at, beach])
+    return out
+
+
 def _channel(hb, level, region, gap):
     """Outward flow through a gap this much deeper than the bank."""
     lost = lambda depth: max(0.0, hb - RANDOM * max(.1, depth)) ** 2 / hb

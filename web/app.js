@@ -359,6 +359,7 @@ function drawMarks(view) {
     if (at) used.push(at);
     return at ? `<i style="left:${at.l.toFixed(1)}px;top:${at.t.toFixed(1)}px">${c.name}</i>` : '';
   }).join('');
+  swellMap.clear([...used, ...points.map(spot)]);
   $('pick').hidden = !dock;
   if (dock) { $('pick').style.cssText = `top:${dock.t}px;height:${dock.H}px`; $('pick').dataset.spot = S.pin; $('pick').innerHTML = `<span class="tag">${tagged(aside(S.pin, what[S.pin]), true)}</span>`; $('pick').setAttribute('aria-label', 'Open ' + what[S.pin].name); }
   for (const [id, x] of marks) if (!points.some(p => p.id === id)) x.el.hidden = true;

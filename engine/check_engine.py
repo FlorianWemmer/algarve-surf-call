@@ -363,6 +363,12 @@ def sessions():
     scene = currents.incidence(S["arrifana"], mixed, scene=True)
     check("a second train keeps its period and share without rotating the local swell",
           scene[:2] == arriving and scene[2][0] == 10 and scene[2][2] == round(10/23, 4))
+    sea = {"W3": [(2, 13, 320), (1.5, 12, 310), (1.4, 6, 350), (.4, 5, 130)], "SW": [(2.4, 13, 322)], "S3": [(1, 13, 318)]}
+    drawn = currents.swells([S["arrifana"]], {"arrifana": swell}, sea)
+    check("the coast map joins what is one swell, keeps a second one and leaves out the rest", [x[0] for x in drawn] == [[2.5, 12.6, 316], [1.4, 6, 350]], drawn)
+    check("the coast map says nothing about Atlantic swell at the points in the bays, and a swell that is missing at a point is 0 there",
+          drawn[0][1] == [[25, 316], [24, 322], None] and drawn[1][1][1:] == [[0, 350], None], drawn)
+    check("no swell on the coast map without wave data", currents.swells([S["arrifana"]], {"arrifana": dict(swell, gone=["wave"])}, {"W3": []}) == [])
     check("no inferred heading without wave data", currents.incidence(S["arrifana"], dict(swell, gone=["wave"])) is None)
     open_hour = {"fit": dict.fromkeys(model.LEVELS, 9), "gone": [], "storm": 0, "face": 1}
     rows = [(h, open_hour) for h in (8, 9, 10)]

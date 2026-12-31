@@ -8,6 +8,24 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
   '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,shoulders,setPlan,setWindow,setHeights,groupHeight,crestRise,opportunity,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids})');
 
+// The crests over the coast map (web/swell.js) stand across the swell at the points the forecast has at sea, in every direction it can come from.
+{
+  const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+  const D={base:{land:JSON.parse(read('data/geo/basemap.json')).land},cells:[['W1',37.333,-9],['W2',37.25,-9],['W3',37.167,-9.083],['W4',37.083,-9.083],['SW',36.917,-9.083]],
+    spots:[{x:380,y:110,facing:252},{x:240,y:600,facing:200}]};
+  const {build,grid}=vm.runInNewContext(read('web/swell.js').replace(/return \{\s+\/\/ From the 3D view/,'return {build,grid:{X0,Z0,CELL,NX},//')+'\n;swellMap',{D});
+  for (const from of [225,270,320,350]) {
+    const {data}=build([[2,13,from],D.cells.map(()=>[20,from]),[[15,(from+252)/2],[5,200]]],true), {X0,Z0,CELL,NX}=grid;
+    assert.ok(data.every(Number.isFinite));
+    for (const [name,lat,lon] of D.cells) {
+      const n=Math.floor((111.32*Math.cos(37.1*Math.PI/180)*(lon+8.76)-X0)/CELL)+NX*Math.floor((110.96*(37.15-lat)-Z0)/CELL), f=i=>data[4*i];
+      const drawn=Math.atan2(f(n)-f(n+1),f(n+NX)-f(n))*180/Math.PI, off=Math.abs((drawn-from+900)%360-180);
+      // One surface follows all points at once: over the 16 days of 31 December 2026 it stayed within 12 degrees at every point.
+      assert.ok(off<15,`${name}: a swell from ${from} is drawn ${off.toFixed(0)} degrees off`);
+    }
+  }
+}
+
 // Repeated seeks include the approach and advance by a whole set.
 for (const period of [6.1,12,15.7]) {
   for (const interval of [4*period,6.5*period,97,468]) {

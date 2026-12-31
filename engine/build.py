@@ -461,7 +461,7 @@ def main(now=None, keep=False, raw=None, write=True):
     (ROOT / "data/today.json").write_text(json.dumps({k: v for k, v in data.items() if k != "base"}, separators=(",", ":")), encoding="utf-8")
     template = (ROOT / "web/template.html").read_text(encoding="utf-8")
     names = {}
-    for mark, file in (("CSS", "web/app.css"), ("ICONS", "web/icons.js"), ("FACTS", "web/facts.js"), ("BEACHMAP", "web/beachmap.js"), ("RECOMMEND", "engine/recommend.js"), ("APP", "web/app.js"), ("SHORE", "web/shore.js"), ("OCEAN", "web/ocean.js")):
+    for mark, file in (("CSS", "web/app.css"), ("ICONS", "web/icons.js"), ("FACTS", "web/facts.js"), ("BEACHMAP", "web/beachmap.js"), ("RECOMMEND", "engine/recommend.js"), ("APP", "web/app.js"), ("SWELL", "web/swell.js"), ("SHORE", "web/shore.js"), ("OCEAN", "web/ocean.js")):
         source = (ROOT / file).read_text(encoding="utf-8")
         # All scripts share one page: a name two of them define breaks it (29 Dec 2026: track() in app.js and shore.js, the start page stayed empty).
         for name in re.findall(r"^(?:async )?(?:function\*? *|const +|let +|var +|class +)([A-Za-z_$][\w$]*)", source, re.M) if file.endswith(".js") else ():
@@ -508,6 +508,7 @@ def main(now=None, keep=False, raw=None, write=True):
     template = template.replace("/*SURVEY*/null", json.dumps(detail, separators=(",", ":")).replace("</", "<\\/"))
     # Keep wave headings and local sun angles out of the forecast and journals.
     scene_days = []
+    cells = sorted((k for k in raw["waves"] if raw["waves"][k].get("at")), key=lambda k: (k[0] != "W", k != "SW", k))
     for day in days:
         at = [idx[f"{day['d']}T{h:02d}:00"] for h in HOURS]
         angles = {s["id"]: [currents.incidence(s, out["hours"][s["id"]][i], scene=True) for i in at] for s in spots}
@@ -519,7 +520,13 @@ def main(now=None, keep=False, raw=None, write=True):
             sky[spot["id"]] = [codes[i] if codes else None for i in at]
         # The last half-cycle of hourly tide samples sets an illustrative damp-sand limit.
         recent_high = [round(max(z[max(0,i-6):i+1]), 2) for i in at]
-        scene = dict({k: v for k, v in day.items() if k != "paddle"}, incidence=angles, solar=solar, sky=sky, recentHigh=recent_high)
+        # The swells for the coast map, at the points where the forecast has them, read as model.arriving() does.
+        swells = []
+        for i in at:
+            w3 = out["offshore"]["W3"][i]
+            points = {k: model.trains(raw["waves"][k], i, out["offshore"]["SW"][i] if k == "SW" else w3 if k[0] == "W" else {"k": 1.0, "peak": w3["peak"]}, whole=k[0] == "W" or k == "SW")[0] for k in cells}
+            swells.append(currents.swells(spots, {s["id"]: out["hours"][s["id"]][i] for s in spots}, points))
+        scene = dict({k: v for k, v in day.items() if k != "paddle"}, incidence=angles, solar=solar, sky=sky, recentHigh=recent_high, swells=swells)
         # The detailed wait forecast covers seven days. Other scenes still
         # need the wait range, group size and smaller waves for playback.
         if day["rhythm"] is None:
@@ -530,7 +537,7 @@ def main(now=None, keep=False, raw=None, write=True):
                 s["id"]: [None if r["gone"] else [round(character.throws(r["face"]), 2), r["current"]["along"]]
                           for r in (out["hours"][s["id"]][i] for i in at)] for s in spots}
         scene_days.append(scene)
-    page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(dict(data, days=scene_days, maps=beachmap.load()), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
+    page = template.replace("Sagres surf call", data["title"]).replace("/*DATA*/null", json.dumps(dict(data, days=scene_days, cells=[[k, *(round(v, 3) for v in raw["waves"][k]["at"])] for k in cells], maps=beachmap.load()), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     (ROOT / "web/index.html").write_text(page, encoding="utf-8")
     return data
 

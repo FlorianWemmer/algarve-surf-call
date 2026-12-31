@@ -54,12 +54,14 @@
 
 <section id="scene" aria-label="Coast and waves in 3D" hidden>
  <canvas id="ocean" tabindex="0" aria-label="Drag to move, pinch or scroll to zoom. WASD to move, arrows to turn. Double-tap or Home to reset. Space pauses the waves."></canvas>
+ <canvas id="swell" aria-hidden="true" hidden></canvas>
  <div id="markers" aria-label="Beaches"><div id="towns" aria-hidden="true"></div><button type="button" id="pick" hidden></button></div>
  <p id="status" role="status">Loading the coast…</p>
  <div id="sceneTop"><div id="placeLabel"></div></div>
  <div id="sceneNav"><button id="toCoast" hidden></button><button id="findMap" aria-label="Find a beach" aria-haspopup="dialog"></button><button id="closeScene" aria-label="Close the 3D view"></button></div>
  <div id="readout">
   <div id="controls">
+   <p id="swellNow" hidden></p>
    <a id="mapCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
    <button id="nextSet" class="onward">Skip to next set</button>
    <button id="play" aria-label="Pause waves"></button>
@@ -75,6 +77,7 @@
 /*BEACHMAP*/
 /*RECOMMEND*/
 /*APP*/
+/*SWELL*/
 /*SHORE*/
 /*OCEAN*/
 start();

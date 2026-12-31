@@ -8148,6 +8148,16 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
     project(view) {
       return position(focus,view.x,view.z);
     },
+    // The plane of the sea in kilometres to pixels, for the crests over the map (swell.js).
+    swell(w,h,view,shown,moving) {
+      const [o,x,z]=[[0,0],[1000,0],[0,1000]].map(([x,z])=>{
+        position(point,x,z);
+        const v=new T.Vector4(point.x,point.y,point.z,1).applyMatrix4(camera.matrixWorldInverse).applyMatrix4(camera.projectionMatrix);
+        return [(v.w+v.x)*w/2,(v.w-v.y)*h/2,v.w];
+      });
+      const m=[0,1,2].flatMap(i=>[x[i]-o[i],z[i]-o[i],o[i]]);
+      swellMap.show({w,h,m,x:view.x/1000,z:view.z/1000,r:view.r,yaw:view.yaw,pitch:view.pitch,shown,moving});
+    },
     draw(w,h,range) {
       // Where every beach is on the screen. What stands there and where the names go: drawMarks in app.js.
       const points=markers.map(m=>{
@@ -9202,6 +9212,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       camera.lookAt(focus.x,floor,focus.z);
       camera.updateMatrixWorld();
       if (S.overview && !idle) { $('toCoast').hidden=fitted; overview.draw(w,h,view.r); }
+      if (S.overview ? !idle : swellMap.on) overview.swell(w,h,view,S.overview,moving);
       lipCaster.visible=lipMesh.visible=uniforms.face.value>1 && uniforms.pitching.value>0 && uniforms.incidence.value.y>=.3;
       puffs.visible=uniforms.face.value>.35 && camera.position.lengthSq()<260*260;
       surf.spray.visible=uniforms.face.value>.25;
@@ -9507,7 +9518,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   };
   canvas.onkeydown = e => {
     if (e.key==='Home') { e.preventDefault(); resetCamera(); }
-    if (e.key===' ' && (!S.overview || preview)) {
+    if (e.key===' ' && (!S.overview || preview || swellMap.on)) {
       e.preventDefault();
       if (!e.repeat) $('play').click();
     }
