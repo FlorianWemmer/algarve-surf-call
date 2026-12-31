@@ -1282,10 +1282,11 @@ void main() {
 // grid, and lifts into lumps that roll from the crest to the toe. Loose
 // clumps break up its outline. Both are functions of the clock alone, like
 // the spray, so paused waves stay whole.
-// Billows carried over the crest. They outrun the wave down the front.
+// Billows a metre or two wide with creases between them, and smaller ones riding on them, carried
+// over the crest. They outrun the wave down the front.
 const lumpShader=`
 float lumps(vec2 q){
-  return .52*texture2D(foamTile,q*.083).b+.33*texture2D(foamTile,q.yx*.19+.3).b+.15*texture2D(foamTile,q*.47).b;
+  return .50*texture2D(foamTile,q*vec2(.075,.060)).b+.34*texture2D(foamTile,mat2(.8,.6,-.6,.8)*q*.071+.2).a+.16*texture2D(foamTile,q.yx*.19+.3).a;
 }
 `;
 const rollerShader=`
@@ -1329,7 +1330,12 @@ vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
   return p;
 }
 float rollerLength(){ return 1.7*clamp(face,.6,3.4); }
-${lumpShader}`;
+${lumpShader}
+// How high the heap swells there, as a share of the wave. No two stretches of it stand equally high.
+float swollen(vec2 flow,float x,float order){
+  float bulk=.62+.80*smoothstep(.25,.80,texture2D(foamTile,vec2(x*.037+order+.4,.06*clock)).b);
+  return bulk*(.02+.46*smoothstep(.22,.78,lumps(flow)));
+}`;
 const frothLight=`
 uniform vec3 sunDir;
 uniform float directSun;
@@ -1338,10 +1344,11 @@ vec3 frothColour(vec3 n,vec3 place,float open){
   float lit=directSun, dark=0.;
   if(directSun>0.) dark=.75*swellShade(place+vec3(0.,.35,0.));
   if(directSun>0.) lit*=(1.-shadowAt(groundDepth,groundVP,place,.08/2600.,false))*(1.-dark);
-  vec3 c=mix(vec3(.41,.47,.51),vec3(.665,.715,.75),.5+.5*n.y)*mix(.66,1.,open)*sceneTint[6];
+  // Deep between the lumps light has passed through more water than air.
+  vec3 c=mix(1.14,1.,directSun)*mix(vec3(.45,.505,.535),vec3(.71,.75,.77),smoothstep(-.35,1.,dot(n,normalize(sunDir+vec3(0.,1.3,0.)))))*mix(vec3(.40,.50,.52),vec3(1.),open)*sceneTint[6];
   // In shade only the blue of the sky is left, scattered on by the foam around.
   c*=mix(vec3(1.),vec3(1.02,1.08,1.13),dark);
-  return c+lit*sceneTint[5]*vec3(.44,.41,.365)*max(0.,(dot(n,sunDir)+.42)/1.42)*mix(.5,1.,open);
+  return c*(1.-.10*lit)+lit*sceneTint[5]*vec3(.31,.29,.265)*max(0.,(dot(n,sunDir)+.10)/1.10)*mix(.35,1.,open);
 }`;
 // Water off a board as short streaks along its projected flight.
 const airborneVertex=`
@@ -1398,7 +1405,7 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
     vertexShader:waves+rollerShader+`
       varying vec3 place, normalAt;
       varying vec2 flow;
-      varying float body, heave, tall, fore;
+      varying float body, tall, fore;
       void main(){
         gl_Position=vec4(2.,2.,2.,1.);
         body=0.;
@@ -1424,7 +1431,6 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         normalAt=vec3(0.,along.z,-along.y);
         // Each crest carries its own pattern.
         flow=vec2(x+31.*line.x,down-.55*clock*omega/k);
-        heave=lumps(flow);
         // Swell up behind the crest and end in a blunt toe that wanders.
         // Long surges run ahead of the rest and short tongues break their edge.
         float wander=.55*texture2D(foamTile,vec2(x*.021+line.x,.045*clock)).b+.30*texture2D(foamTile,vec2(x*.063+line.x,.13*clock)).b
@@ -1444,10 +1450,8 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         fore=front;
         // Low mounds, uneven surges at the crest, ribs along the fall line.
         float rib=texture2D(foamTile,mat2(.90,-.44,.44,.90)*flow*vec2(.36,.19)).b;
-        // No two stretches of the heap stand equally high.
-        float bulk=.62+.80*smoothstep(.25,.80,texture2D(foamTile,vec2(x*.037+line.x+.4,.06*clock)).b);
-        float lift=tall*body*bulk*(.05+.20*smoothstep(.15,.85,heave)+.07*smoothstep(.30,.85,rib)
-          +.16*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)));
+        float lift=tall*body*(swollen(flow,x,line.x)+.06*smoothstep(.30,.85,rib)
+          +.14*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)));
         p+=lift*normalize(normalAt+vec3(0.,.5,.25));
         // The mesh of the sea is coarser and rises above the true surface between
         // its columns. Move toward the eye, or it cuts the heap into teeth.
@@ -1461,52 +1465,39 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
       ${lumpShader}
       varying vec3 place, normalAt;
       varying vec2 flow;
-      varying float body, heave, tall, fore;
+      varying float body, tall, fore;
       void main(){
         float r=length(cameraPosition-place);
-        vec3 a=texture2D(foamTile,flow*.47).rgb, b=texture2D(foamTile,flow*1.31+.4).rgb, d=texture2D(foamTile,flow.yx*3.7).rgb;
-        float near=1.-smoothstep(12.,60.,r), afar=smoothstep(7.,46.,r);
-        // Let the thin margins tear into the lace beneath.
+        vec4 b=texture2D(foamTile,flow.yx*.23+.3), d=texture2D(foamTile,flow*.83+.6), g=texture2D(foamTile,flow.yx*2.9);
         vec3 jet=texture2D(foamTile,mat2(.94,.34,-.34,.94)*flow*vec2(.52,.31)+.2).rgb;
-        float tattered=mix(1.25,.70,smoothstep(.12,.45,fore));
-        float alpha=smoothstep(.16,.40,body+min(1.,3.*body)*(tattered*(.5*a.r+.5*jet.r-.5)+.30*near*(b.b-.55)));
-        if(alpha<.1) discard;
-        // Shade the drawn lumps, then finer billows down to single bubbles.
-        // Screen derivatives are constant over 2 x 2 pixels and would show as
-        // a mosaic. Difference the tile along the strip's own axes instead.
-        const vec2 e=vec2(.09,0.), f=vec2(.035,0.);
-        vec2 slope=.62*body*smoothstep(.12,.35,heave)*2.*
-          vec2(lumps(flow+e.xy)-lumps(flow-e.xy),lumps(flow+e.yx)-lumps(flow-e.yx))/(2.*e.x);
-        vec2 finer=.19*vec2(texture2D(foamTile,(flow+f.xy)*.47).b-a.b,texture2D(foamTile,(flow+f.yx)*.47).b-a.b)
-          +.05*near*vec2(texture2D(foamTile,(flow+f.xy)*1.31+.4).b-b.b,texture2D(foamTile,(flow+f.yx)*1.31+.4).b-b.b);
-        // Single bubbles, close up only.
-        float close=1.-smoothstep(5.,26.,r);
-        const vec2 g=vec2(.013,0.);
-        vec2 grit=.012*close*vec2(texture2D(foamTile,(flow+g.xy).yx*3.7).g-d.g,texture2D(foamTile,(flow+g.yx).yx*3.7).g-d.g);
-        slope+=clamp(finer/f.x,-1.5,1.5)+clamp(grit/g.x,-.8,.8);
-        slope*=.45*tall*(1.-smoothstep(90.,260.,r))*(1.-.58*afar);
+        // Let the thin margins tear into the lace beneath.
+        float near=1.-smoothstep(14.,80.,r), tattered=mix(1.25,.70,smoothstep(.12,.45,fore));
+        float alpha=smoothstep(.16,.36,body+min(1.,3.*body)*(tattered*(.35*b.r+.35*jet.r+.30*d.r-.5)+.25*near*(d.a-.5)));
+        // Shade the lumps as they stand. Screen derivatives are constant over 2 x 2 pixels and
+        // would show as a mosaic. Difference the tile along the strip's own axes instead.
+        float high=lumps(flow), e=clamp(.0011*r,.03,.16), solid=smoothstep(.05,.5,body);
+        vec2 slope=1.10*(vec2(lumps(flow+vec2(e,0.)),lumps(flow+vec2(0.,e)))-high)
+          +.018*near*(vec2(texture2D(foamTile,(flow+vec2(e,0.))*.83+.6).a,texture2D(foamTile,(flow+vec2(0.,e))*.83+.6).a)-d.a);
+        slope*=tall*solid/e;
+        slope/=1.+.35*length(slope);
         vec3 across=normalize(normalAt), along=vec3(0.,-across.z,across.y);
         vec3 n=normalize(across-slope.x*vec3(1.,0.,0.)-slope.y*along);
-        // From afar light scattered between the clumps fills their gaps, and
-        // the heap is as white as the foam it leaves behind.
-        float open=mix(smoothstep(.20,.76,.62*heave+.26*a.b+.12*b.b),1.,.72*afar);
-        // Dark water between the falls, not blue paint on them.
-        float gap=(1.-smoothstep(.10,.42,.45*jet.r+.35*a.r+.20*b.r))*(1.-.86*afar)*(1.-.3*open);
-        vec3 c=frothColour(n,place,open)*(.92+.14*mix(.5,d.g,near));
-        // Packed drops: bright clots against the shade between them.
-        float clot=smoothstep(.34,.76,.45*b.b+.55*texture2D(foamTile,mat2(.77,.64,-.64,.77)*flow*vec2(2.3,1.9)+.6).b);
-        c*=mix(vec3(.78,.86,.90),vec3(1.07),mix(.86,clot,1.-.85*afar));
-        // What remains is soft blue shade in the troughs and under the front.
-        float trough=(1.-smoothstep(.16,.72,.6*heave+.4*a.b))*.8+.45*smoothstep(.42,.85,fore);
-        c*=mix(vec3(1.),vec3(.76,.85,.91),min(1.,trough)*afar);
-        c=mix(c,vec3(.08,.23,.24)*(.65*sceneTint[6]+.45*sceneTint[5]*directSun),.85*gap*(1.-.7*smoothstep(.35,.85,body)));
+        // Little light reaches the folds between the billows. From afar what they scatter fills them.
+        float open=mix(smoothstep(.25,.53,high+.08*(d.a-.5)),.97,.80*smoothstep(50.,220.,r));
+        // The heap leans over its own foot.
+        open*=1.-.40*smoothstep(.45,.85,fore);
+        // Drops and bubbles, packed and never smooth.
+        vec3 c=frothColour(n,place,open)*(.84+.30*mix(.5,.4*d.g+.6*g.g,near));
+        // Where the heap is thin the water it falls over shows through, grey green.
+        float gap=(1.-smoothstep(.20,.60,.38*jet.r+.22*b.r+.40*high))*(1.-smoothstep(60.,200.,r));
+        c=mix(c,vec3(.17,.31,.31)*(.65*sceneTint[6]+.45*sceneTint[5]*directSun),.8*gap*(1.-.4*smoothstep(.35,.95,body)));
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
   })));
   let state=5;
   const random=()=>(state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296;
   // Heavier drops that hide what is behind them.
-  const drops=clumps>>1, seeds=new Float32Array(3*drops);
+  const drops=clumps>4000 ? clumps : clumps>>1, seeds=new Float32Array(3*drops);
   for (let i=0;i<drops;i++) {
     const x=2*(i+.5)/drops-1;
     seeds.set([x*(34+42*x*x),random(),random()],3*i);
@@ -1531,18 +1522,20 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         vec3 line=crestLine(x,step(.5,fract(position.z*53.)));
         // Most are thrown off the top of the heap, the rest ahead of the toe.
         bool ahead=h.y>.72;
-        float from=ahead ? .62 : -.12+.5*h.y, down=(from+(ahead ? .34 : .30)*u)*reach;
+        float from=ahead ? .62 : -.20+.42*h.y, down=(from+(ahead ? .34 : .30)*u)*reach;
         float strength,H;
         vec3 p=onRoller(x,line,down,strength,H);
         if(strength<.1) return;
-        float size=min(1.5,H)*(.03+.075*h.z*h.z)*strength*smoothstep(0.,.1,u);
-        float rise=ahead ? .16 : .16+.62*h.x*h.x*h.x;
-        p.y+=min(1.6,H)*strength*(rise*(4.*u*(1.-u))+.10);
+        float size=min(1.5,H)*(.022+.085*h.z*h.z*h.z)*strength*smoothstep(0.,.1,u);
+        float rise=ahead ? .16 : .10+.66*h.x*h.x*h.x*h.x;
+        // They leave from the top of the billow that throws them.
+        float lift=ahead ? .10 : swollen(vec2(x+31.*line.x,from*reach-.55*(clock-u*span)*omega/k),x,line.x)*smoothstep(0.,.42,(from+.55)/1.63);
+        p.y+=min(1.6,H)*strength*(rise*(4.*u*(1.-u))+lift);
         p.x+=.5*(h.x-.5)*u;
         vec4 eye=viewMatrix*vec4(p,1.);
         float across=pixelHeight*projectionMatrix[1][1]*size/max(.2,-eye.z);
         if(eye.z>-1.2 || across<1.) return;
-        open=mix(.55,1.,h.x);
+        open=mix(.80,1.,h.x);
         // The drops drift apart as they fall.
         tear=u;
         patchUV=vec2(h.x,h.y)*7.;
@@ -1565,7 +1558,7 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         float limit=.56+.32*r+.20*tear;
         float alpha=smoothstep(limit,limit+.16,.62*fleck.g+.5*b.r)*(1.-r*r);
         if(alpha<.12) discard;
-        vec3 n=normalize(vec3(p.x+1.3*(a.b-.5),-p.y+1.3*(b.b-.5),.8));
+        vec3 n=normalize(vec3(.6*p.x+(a.b-.5),.5-.6*p.y+(b.b-.5),.8));
         vec3 c=frothColour(n*mat3(viewMatrix),place,open)*(.88+.2*a.g);
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
@@ -1852,7 +1845,8 @@ function finish(T,renderer,fine) {
 // cone round +y. RG hold the slope and B its squared length, so the mips
 // return the variance that a distant pixel can no longer resolve.
 // foam: R is a lace of bubble walls, ranked so that thresholding it at c
-// covers exactly the fraction c. G has fine bubbles, B soft billows.
+// covers exactly the fraction c. G has fine bubbles, B soft billows, A the height of
+// froth heaped up in round lumps of three sizes with sharp creases between them.
 // rock: R is the relief of split blocks, G the joints between them, B stains.
 const slopeRange=4;
 function seaTiles(T,fine) {
@@ -1984,7 +1978,9 @@ function seaTiles(T,fine) {
       +.3*(high[j]-.5)+.22*(.5-fizz.near[j])+.16*(grit[j]-.5);
     foam[4*j+1]=byte(255*(1.02-.95*fizz.near[j]-.3*small.near[j]+.16*(grit[j]-.5)));
     foam[4*j+2]=byte(255*(.3*low[j]+.34*mid[j]+.22*high[j]+.17*Math.max(0,1-small.near[j])));
-    foam[4*j+3]=255;
+    // Taken half a tile aside, or every lump would sit in a hole of the lace.
+    const o=(j+m*(m>>1)+(m>>1))%(m*m), dome=(b,size)=>Math.sqrt(Math.max(0,1-(b.near[o]/size)**2));
+    foam[4*j+3]=byte(255*(.50*dome(large,.95)+.31*dome(small,.95)+.19*dome(fizz,.95)));
   }
   // A histogram is enough to rank the lace to one part in 256.
   const bins=new Uint32Array(65536), bin=v=>Math.max(0,Math.min(65535,Math.floor((v+2)*13000)));
@@ -2319,21 +2315,28 @@ Wash washAt(vec2 p,float strength,float height,float grade) {
 // fields has a trapezoidal density. Undo it so the drawn fraction stays c.
 const foamShader=`
 uniform sampler2D foamTile;
-// Height in metres of the froth that foamAt draws. Leave out the single bubbles
-// in lace.z: there is one in every cell of a grid, and lit they show as rows.
-float frothRelief(vec4 lace){ return .085*lace.w*smoothstep(.02,.55,lace.y); }
+// What froth sends back of the sky. Also under cloud the sky is brightest overhead and on the
+// side of the sun, so lumps keep a light and a dark side. open: 0 deep in a crease.
+vec3 frothFill(vec3 n,vec3 sun,float open){
+  float up=dot(n,normalize(sun+vec3(0.,1.1,0.)));
+  return mix(vec3(.33,.385,.42),vec3(.655,.695,.715),smoothstep(-.25,1.,up))*mix(vec3(.46,.55,.58),vec3(1.),open);
+}
 // One tile, laid down at another place about once per repeat and blended in
 // between. Seen from above, even three repeats in a row show as a grid. at is the
 // place in the tile. Each layer changes over along lines of its own.
-vec4 scattered(vec2 at,vec2 dx,vec2 dy,float layer){
-  float k=7.*noiseAt(at*.61+31.*layer+17.), i=floor(k), t=smoothstep(.2,.8,k-i);
+float patchOf(vec2 at,float layer){return 7.*noiseAt(at*.61+31.*layer+17.);}
+vec4 laid(vec2 at,vec2 dx,vec2 dy,float k,float layer){
+  float i=floor(k), t=smoothstep(.2,.8,k-i);
   i+=11.*layer;
   vec2 first=fract(vec2(i*.6180,i*.7549)), second=fract(vec2((i+1.)*.6180,(i+1.)*.7549));
   // Every other place shows the tile mirrored across its diagonal.
   bool odd=mod(i,2.)>.5;
-  return mix(odd ? textureGrad(foamTile,at.yx+first,dx.yx,dy.yx) : textureGrad(foamTile,at+first,dx,dy),
-             odd ? textureGrad(foamTile,at+second,dx,dy) : textureGrad(foamTile,at.yx+second,dx.yx,dy.yx),t);
+  vec4 a=vec4(0.), b=vec4(0.);
+  if(t<1.) a=odd ? textureGrad(foamTile,at.yx+first,dx.yx,dy.yx) : textureGrad(foamTile,at+first,dx,dy);
+  if(t>0.) b=odd ? textureGrad(foamTile,at+second,dx,dy) : textureGrad(foamTile,at.yx+second,dx.yx,dy.yx);
+  return mix(a,b,t);
 }
+vec4 scattered(vec2 at,vec2 dx,vec2 dy,float layer){return laid(at,dx,dy,patchOf(at,layer),layer);}
 // px and py are what p changes by from pixel to pixel. Taken outside, foam can be left out where
 // there is none.
 vec4 foamAt(vec2 p,vec2 px,vec2 py,float c,float pixel){
@@ -2350,6 +2353,28 @@ vec4 foamAt(vec2 p,vec2 px,vec2 py,float c,float pixel){
   float lace=smoothstep(-width,width,c*(1.+2.*width)-width-(1.-z));
   return vec4(mix(lace,c,smoothstep(.18,.9,pixel)),max(0.,c-1.+z),
               mix(a.g,b.g,.55),.6*a.b+.4*b.b);
+}
+// Froth on the sea has no single size of cell. Sheets metres wide tear open into holes, their
+// rims into lace, the lace into bubbles. p in metres, seen how much of each size a pixel can hold.
+// over: how far the froth reaches past its own edge, below 0 in the holes. thick: 0 at the
+// edge, 1 where it hides the water. height in metres, lump: 0 in the creases, 1 on top.
+// sheet=patchOf(p*.061,0.), the same for all points round one pixel.
+struct Froth{float over,thick,height,lump,grain;};
+Froth frothAt(vec2 p,float sheet,vec2 px,vec2 py,float c,float fresh,vec3 seen,float edge){
+  const mat2 turn=mat2(.82,.57,-.57,.82), other=mat2(.47,-.88,.88,.47);
+  vec4 a=laid(p*.061,px*.061,py*.061,sheet,0.), b=textureGrad(foamTile,turn*p*.227+.37,turn*px*.227,turn*py*.227),
+       d=textureGrad(foamTile,other*p*.93+.71,other*px*.93,other*py*.93);
+  // Three independent ranks. The sum is close to the parabola whose integral is smoothstep,
+  // which makes it a rank again, so that the share c of the water is covered.
+  vec3 share=seen*vec3(.56,.31,.13);
+  float z=smoothstep(.085,.915,.5+.653*dot(vec3(a.r,b.r,d.r)-.5,share)/max(.06,length(share)));
+  Froth f;
+  f.over=c*(1.+2.*edge)-edge-1.+z;
+  f.thick=1.-exp(-7.*max(0.,f.over));
+  f.lump=(.50*a.a+.33*b.a+.17*d.a);
+  f.height=f.thick*(.04+(.06+.34*fresh)*a.a+(.06+.12*fresh)*b.a+.030*d.a);
+  f.grain=mix(a.g,d.g,.7);
+  return f;
 }`;
 
 const water = atmosphere + light + staticShadow + swellLight + foamShader + `
@@ -2875,18 +2900,12 @@ void main(){
   driftFoam-=vec2(alongshore,1.12)*clock;
   // A bore leaves its foam in threads along the way it ran.
   vec2 pulled=driftFoam*vec2(1.,.42);
-  // A horizontal projection smears foam down a steep face. Measure
-  // height along the front too, including the overturning sheet.
-  // Bigger waves stir up bigger cells.
-  float boils=mix(4.0,3.2,smoothstep(.5,3.,face));
+  // What a pixel spans of the foam in metres, from the same smooth footprint as the ripples.
+  vec2 filmX=pixelX.xz*vec2(1.,.62)-vec2(0.,.78*pixelX.y), filmY=pixelY.xz*vec2(1.,.62)-vec2(0.,.78*pixelY.y);
 #ifdef JET
-  vec2 film=boils*jetWater.xy*vec2(1.,.55);
-#else
-  vec2 film=boils*(pulled*vec2(1.,1.25)-vec2(0.,world.y*.78));
+  filmX=dFdx(jetWater.xy)*vec2(1.,.55); filmY=dFdy(jetWater.xy)*vec2(1.,.55);
 #endif
-  // What a pixel spans of it, from the same smooth footprint as the ripples.
-  float pixel=boils*max(length(pixelX.xz*vec2(1.,.52)-vec2(0.,.78*pixelX.y)),length(pixelY.xz*vec2(1.,.52)-vec2(0.,.78*pixelY.y)));
-  vec2 filmX=dFdx(film), filmY=dFdy(film);
+  float pixel=max(length(filmX),length(filmY));
   float cap=texture2D(rockBed,uv).r*5.1-3.1;
   float gate=smoothstep(.1,.65,face), size=smoothstep(.35,2.4,H), shoal=0.;
   // Inside the simulated part of the sea the foam lies where breaking waves, falling drops
@@ -2921,6 +2940,14 @@ void main(){
     eddy = .85*noiseAt(mat2(.96,.28,-.28,.96)*threads_*.23)+.53*noiseAt(mat2(.94,-.34,.34,.94)*threads_*.087)
       +.3*curls-.14
       +.42*(noiseAt(mat2(.61,.79,-.79,.61)*driftFoam*.031+9.)-.5);
+    // Eddies shear the sheets. A horizontal projection smears foam down a steep face, so
+    // measure height along the front too, including the overturning sheet.
+#ifdef JET
+    vec2 film=jetWater.xy*vec2(1.,.55);
+#else
+    vec2 film=driftFoam*vec2(1.,.62)-vec2(0.,world.y*.78)
+      +vec2(1.1,1.5)*(vec2(curls,noiseAt(mat2(.94,.34,-.34,.94)*driftFoam*.33+40.))-.5);
+#endif
     shoal=(1.-smoothstep(.486,.499,edge))*smoothstep(-3.1,-2.45,cap)*smoothstep(-.44-.55*min(2.,face),.34,cap-tide-world.y+.5*(eddy-.65));
     c *= 1.-.36*shoal;
     float wash=0., froth=0.;
@@ -2940,7 +2967,7 @@ void main(){
       // White water persists on the inside after the crest passes.
       // Old bubbles collect where the water runs together: lines along the shore.
       float strand=1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.);
-      float gathered=mix(1.,.34+1.15*smoothstep(.45,.98,strand),smoothstep(.95,.35,residual)*(1.-smoothstep(.12,.45,pixel)));
+      float gathered=mix(1.,.34+1.15*smoothstep(.45,.98,strand),(1.-smoothstep(.35,.95,residual))*(1.-smoothstep(.035,.13,pixel)));
       // A section breaks up to one place along the beach. The current carries what it
       // leaves to and fro, so older foam and its haze must not end on that straight line.
       float wander=8.*(noiseAt(mat2(.91,.41,-.41,.91)*driftFoam*.034+5.)-.5)+2.2*(curls-.5)+2.4*(noiseAt(mat2(.74,.67,-.67,.74)*driftFoam*.24+2.)-.5)+4.*(noiseAt(mat2(.80,-.60,.60,.80)*driftFoam*.105)-.5);
@@ -2976,50 +3003,52 @@ void main(){
     float milk=.42*smoothstep(.02,.75,mix(amount,max(amount,max(left_.r,min(1.,1.5*left_.g))),simulated))*gate;
     c=mix(c,vec3(.33,.42,.43)*(.72*fillLight+.38*sunLight*directSun*(1.-shade)),milk);
     if(amount>.003){
-    vec4 lace=foamAt(film,filmX,filmY,amount,pixel), plain=lace;
-    const mat2 drawnOut=mat2(1.35,0.,.35,.55);
-    // A passing crest draws old bubbles out into torn strands up its face.
-    float torn_=wallSlope*(1.-roller);
-    if(torn_>.02) lace=mix(lace,foamAt(drawnOut*film,drawnOut*filmX,drawnOut*filmY,amount,pixel),torn_);
-    // Thin froth is a net of bubbles with water in its meshes. It closes only
-    // where it lies thick. From afar the mean remains.
-    float close=1.-smoothstep(.03,.20,pixel);
-    const mat2 aslant=mat2(.91,-.41,.41,.91);
-    float mesh=textureGrad(foamTile,aslant*film*.83+.19,aslant*filmX*.83,aslant*filmY*.83).r;
-    float closed=smoothstep(-.10,.10,mesh-.62+1.9*lace.y);
-    cover=lace.x*mix(1.,mix(.30,1.,closed)*mix(.72,1.,smoothstep(.0,.30,lace.y)),close);
-    foam=.25+.5*lace.w;
-    // Dense froth stands proud of the surface. Light its relief, letting
-    // the detail go once a pixel spans several bubbles.
-    // Difference the tile, as screen derivatives leave 2 x 2 pixel blocks.
+    // How much of this is young: heaped up, boiling and closed.
+    float young=simulated>0. ? mix(froth,smoothstep(.10,.75,left_.r),simulated) : smoothstep(.1,.8,froth);
+    young=max(young,smoothstep(.2,.8,impactFoam));
+    vec3 sizes=1.-smoothstep(vec3(.50,.13,.035),vec3(1.8,.45,.12),vec3(pixel));
+    float rim=.035+.13*smoothstep(.01,.5,pixel), resolves=1.-smoothstep(.45,1.6,pixel);
+    float sheet=patchOf(film*.061,0.);
+    Froth f=frothAt(film,sheet,filmX,filmY,amount,young,sizes,rim);
+    cover=smoothstep(-rim,rim,f.over)*mix(.78,1.,f.thick);
+    foam=.25+.5*f.lump;
     vec2 rise=vec2(0.);
-    if(pixel<.28 && lace.x>.01){
-      float apart=max(.03,pixel), relief=frothRelief(plain);
-      rise=vec2(frothRelief(foamAt(film+vec2(apart,0.),filmX,filmY,amount,pixel)),frothRelief(foamAt(film+vec2(0.,apart),filmX,filmY,amount,pixel)))-relief;
-      rise*=(1.-smoothstep(.04,.30,pixel))/apart;
+    float near_=1.-smoothstep(.10,.42,pixel);
+    if(near_>0. && f.over>-.25){
+      // Difference the tile, as screen derivatives leave 2 x 2 pixel blocks.
+      float apart=max(.035,pixel);
+      rise=vec2(frothAt(film+vec2(apart,0.),sheet,filmX,filmY,amount,young,sizes,rim).height,
+                frothAt(film+vec2(0.,apart),sheet,filmX,filmY,amount,young,sizes,rim).height)-f.height;
+      rise*=near_/apart;
     }
-    // Froth heaps up, it has no walls. Steeper than this it would turn to grey noise.
-    rise/=1.+1.6*length(rise);
+    // Froth heaps up, it has no walls.
+    rise/=1.+1.3*length(rise);
     vec3 foamN=normalize(n-rise.x*vec3(1.,0.,0.)-rise.y*vec3(0.,-n.z,n.y));
-    // Split sky fill from diffuse sunlight on the aerated face.
     float litFoam=directSun*(1.-shade);
-    float slopeLight=(dot(foamN,sunDir)+.25)/1.25;
+    float slopeLight=(dot(foamN,sunDir)+.08)/1.08;
 #ifdef JET
     // Loose water is lit through and from both sides.
     litFoam*=.55;
     foamN.y=abs(foamN.y);
 #endif
-    // Many bubble walls scatter the light. Shadows fill with blue skylight,
-    // and a thin film lets the water through.
-    vec3 fill=mix(vec3(.456,.520,.558),vec3(.700,.736,.758),.5+.5*foamN.y);
-    bubblesRGB=fill*fillLight*(1.-1.2*hidden)+litFoam*sunLight*vec3(.50,.45,.38)*max(0.,slopeLight);
+    // The creases between the lumps see little of the sky, the more the higher they are heaped.
+    float open=mix(1.,smoothstep(.10,.62,f.lump),(.55+.40*young)*near_);
+    bubblesRGB=mix(1.17,.97,directSun)*frothFill(foamN,sunDir,open)*fillLight*(1.-1.2*hidden)+litFoam*sunLight*vec3(.38,.35,.31)*max(0.,slopeLight)*mix(.38,1.,open);
     // In shade the blue of the sky is left, scattered on by the foam around.
     bubblesRGB*=mix(vec3(1.),vec3(1.03,1.09,1.14),diffuseShade);
-    // Light hardly reaches the bottom of its hollows.
-    white=(.80+.13*lace.z+.13*lace.w)*mix(.66,1.04,smoothstep(.16,.62,lace.w+.35*lace.y));
-    // Fresh foam is packed and white, old foam a thin veil the water shows through.
-    cover*=mix(.90,1.,smoothstep(.20,.70,amount))*mix(1.,mix(.80,1.,smoothstep(.05,.6,left_.r)),simulated*smoothstep(1.5,9.,left_.b));
-    c=mix(c,mix(vec3(.864,.904,.904),vec3(1.),smoothstep(.0,.42,lace.y))*bubblesRGB*white,cover);
+    white=.90+.12*f.grain;
+    // Thin froth passes on the colour of the water under it.
+    bubblesRGB*=mix(vec3(.76,.84,.87),vec3(1.),mix(.65,f.thick,resolves));
+    // Bubbles are wet. Seen flat the film on them mirrors the sky.
+    bubblesRGB=mix(bubblesRGB,bounce,fresnel*mix(.42,.16,young));
+    float gloss=max(0.,dot(foamN,bisector));
+    bubblesRGB+=litFoam*sunLight*vec3(.30,.28,.25)*exp(-(1.-gloss*gloss)/max(.02,gloss*gloss)/.06);
+    // Round every sheet hang bubbles that have not come up, a grey veil without an edge.
+    c=mix(c,mix(c,bubblesRGB*vec3(.62,.70,.72),.55),smoothstep(-.42,.02,f.over)*smoothstep(0.,.3,amount)*resolves);
+    // The sheet stands in the way of the sky and the sun for the water beside it.
+    c*=1.-.24*clamp(dot(rise,sunDir.xz)*1.6,0.,1.)*litFoam*(1.-cover);
+    cover=mix(amount*mix(.82,.98,amount),cover,resolves);
+    c=mix(c,bubblesRGB*white,cover);
     }
   }
 #ifndef JET
@@ -3051,7 +3080,7 @@ void main(){
       float churn=.46*smoothstep(.62,1.15,aft)*(1.-smoothstep(0.,.28+max(0.,aft)*.11,side));
       // The track is torn bubbles, drawn out along the way the board went.
       vec2 track=vec2(dot(delta,vec2(axis.y,-axis.x)),aft-.8*clock);
-      vec4 torn=foamAt(track*vec2(3.1,1.2),vec2(3.1*dot(restX,vec2(axis.y,-axis.x)),-1.2*dot(restX,axis)),vec2(3.1*dot(restY,vec2(axis.y,-axis.x)),-1.2*dot(restY,axis)),clamp(.80*wet*trail*max(rail,1.2*churn),0.,.86),1.6*pixel);
+      vec4 torn=foamAt(track*vec2(3.1,1.2),vec2(3.1*dot(restX,vec2(axis.y,-axis.x)),-1.2*dot(restX,axis)),vec2(3.1*dot(restY,vec2(axis.y,-axis.x)),-1.2*dot(restY,axis)),clamp(.80*wet*trail*max(rail,1.2*churn),0.,.86),5.4*pixel);
       c=mix(c,bubblesRGB*(.80+.2*torn.z),torn.x);
     }
   }
@@ -4554,21 +4583,25 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec3 seep=sqrt(mix(sand*sand,still*still,shine));
         vec3 c=mix(seep,water,w.film);
         // The same lace as on the sea, in smaller bubbles.
-        vec2 lay=q*vec2(1.15,1.75);
-        float span=1.45*pixel;
+        vec2 lay=q*vec2(1.7,2.5);
+        float span=2.1*pixel;
         vec2 layX=dFdx(lay), layY=dFdy(lay);
-        vec4 lace=foamAt(lay,layX,layY,w.amount,span);
-        float mesh=texture2D(foamTile,mat2(.91,-.41,.41,.91)*lay*.9+.19).r;
-        float close=1.-smoothstep(.03,.20,span);
-        float cover=lace.x*mix(1.,mix(.42,1.,smoothstep(-.10,.10,mesh-.62+1.9*lace.y)),close);
-        float apart=max(.03,span), relief=frothRelief(lace);
-        vec2 rise=vec2(frothRelief(foamAt(lay+vec2(apart,0.),layX,layY,w.amount,span)),frothRelief(foamAt(lay+vec2(0.,apart),layX,layY,w.amount,span)))-relief;
-        rise*=(1.-smoothstep(.04,.30,span))/apart;
-        rise/=1.+1.2*length(rise);
+        vec3 sizes=1.-smoothstep(vec3(.50,.13,.035),vec3(1.8,.45,.12),vec3(span));
+        float rim=.035+.13*smoothstep(.01,.5,span), resolves=1.-smoothstep(.45,1.6,span), apart=max(.035,span);
+        float sheet=patchOf(lay*.061,0.);
+        Froth f=frothAt(lay,sheet,layX,layY,w.amount,.12,sizes,rim);
+        float cover=mix(w.amount*mix(.72,.96,w.amount),smoothstep(-rim,rim,f.over)*mix(.62,1.,f.thick),resolves);
+        vec2 rise=vec2(0.);
+        if(f.over>-.25 && span<.6) rise=vec2(frothAt(lay+vec2(apart,0.),sheet,layX,layY,w.amount,.12,sizes,rim).height,
+          frothAt(lay+vec2(0.,apart),sheet,layX,layY,w.amount,.12,sizes,rim).height)-f.height;
+        rise*=(1.-smoothstep(.10,.60,span))/apart;
+        rise/=1.+1.3*length(rise);
         vec3 foamN=normalize(vec3(-rise.x,1.,-rise.y));
-        vec3 froth=mix(vec3(.40,.52,.59),vec3(.66,.74,.79),.5+.5*foamN.y)*fill
-          +sunlight*vec3(.50,.45,.38)*max(0.,(dot(foamN,sunDir)+.25)/1.25);
-        froth*=(.82+.12*lace.z+.13*lace.w)*mix(vec3(.80,.87,.87),vec3(1.),smoothstep(0.,.42,lace.y));
+        float open=mix(1.,smoothstep(.10,.62,f.lump),.6*(1.-smoothstep(.10,.60,span)));
+        vec3 froth=mix(1.17,.97,directSun)*frothFill(foamN,sunDir,open)*fill+sunlight*vec3(.38,.35,.31)*max(0.,(dot(foamN,sunDir)+.08)/1.08)*mix(.38,1.,open);
+        froth*=(.90+.12*f.grain)*mix(vec3(.76,.84,.87),vec3(1.),mix(.65,f.thick,resolves));
+        // The rim of the sheet keeps the sun off the wet sand beside it.
+        c*=1.-.24*clamp(dot(rise,sunDir.xz)*1.6,0.,1.)*directSun*(1.-cover);
         c=mix(c,froth,cover);
         return mix(sand,c,w.weight);
       }
