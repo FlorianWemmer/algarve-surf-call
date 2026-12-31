@@ -65,6 +65,7 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | **31 Dec, 12:50-12:56** | **Arrifana (blind), all eight closed ones were main sets, white along the whole line-up; the open one a small inside left; size not judged (glare)** | 1.4 m, falling | - | 13 | 8 | 1 | 4 | 35% |
 | 31 Dec, 12:56 | Meia Praia (blind), only the west end in view, dumps on the sand: the second kind | 1.4 m, falling | 0.3 | 3 | 3 | 0 | 0 | 3% |
 | 31 Dec, 12:59 | Praia da Rocha (blind), shore break along the sand: the second kind | 1.4 m, falling | 0.4 | 6 | 4 | 1 | 1 | 16% |
+| **31 Dec, 14:58-15:06** | **Arrifana (blind), planned look: long period (watch.js 14 s) at low tide; every clear wave broke along 200-400 m of the outer and middle bar within 2-8 s, about 6 main sets and 4 in between, soft lips; north end under glare** | 1.3 m, just after low | 1.3 | 15 | 10 | 0 | 5 | 47% (54% after the 12:50 count) |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
 
