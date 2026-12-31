@@ -1,0 +1,25 @@
+{
+ "defaults": {
+  "build": "origin/gpu/ship-r4",
+  "route": "amado?h=16",
+  "clock": "2026-12-31T16:30",
+  "at": -3.65,
+  "zoom": "645,300,2,0",
+  "size": "1280x720",
+  "frames": 6,
+  "step": 400,
+  "raw": true
+ },
+ "jobs": [
+  {
+   "name": "ww-amado16-close-at-3.65-nospray",
+   "hide": "spray",
+   "out": "close/amado16-at-3.65-nospray.png"
+  },
+  {
+   "name": "ww-amado16-close-at-3.65-noheap",
+   "hide": "heap",
+   "out": "close/amado16-at-3.65-noheap.png"
+  }
+ ]
+}
