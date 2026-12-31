@@ -1667,28 +1667,29 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{coarse:{value:0},frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},sunView:{value:new T.Vector3()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},sunView:{value:new T.Vector3()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform float coarse;uniform vec2 texel,step;uniform vec3 balance,sunView;uniform float grade,vivid,lift,keep,seed,facing;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step;uniform vec3 balance,sunView;uniform float grade,vivid,lift,keep,seed,facing;varying vec2 at;'+fragmentShader});
   const bright=pass(`
     vec3 over(vec2 p){vec3 c=clamp(texture2D(frame,p).rgb,0.,3.);return max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b)));}
     void main(){gl_FragColor=vec4(.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.))),1.);}`);
   // Scalable ambient obscurance (McGuire et al. 2012): eight taps on a spiral,
   // each asking how far that point rises above the plane of this one. A 4 x 4
   // turn of the spiral is averaged out by the next pass.
-  const occlude=pass(`
-    vec3 place(vec2 p){vec4 q=unproject*vec4(2.*vec3(p,texture2D(depths,p).r)-1.,1.);return q.xyz/q.w;}
+  // At half size every point lies on the border between two pixels of the depth, and which of them
+  // a lookup takes is down to rounding. Over the middle of the picture an iPhone took now one and now
+  // the other: flat water shut itself in, in level bands across the upper half. So name the pixel,
+  // a quarter past the border, and take the place of its own centre.
+  const sounding=`
+    ivec2 pixelAt(vec2 p){ivec2 size=textureSize(depths,0);return clamp(ivec2(floor(p*vec2(size)+.25)),ivec2(0),size-1);}`;
+  const occlude=pass(sounding+`
+    vec3 place(vec2 p){ivec2 i=pixelAt(p);vec4 q=unproject*vec4(2.*vec3((vec2(i)+.5)/vec2(textureSize(depths,0)),texelFetch(depths,i,0).r)-1.,1.);return q.xyz/q.w;}
     void main(){
       vec3 c=place(at);
       if(-c.z>900.){gl_FragColor=vec4(1.);return;}
-      // How far off the depth of a point can be here, in metres. Between two pixels side by side that
-      // would tilt the plane, and flat water shut itself in, in level bands across the picture.
-      // So take points far enough apart.
-      float off=coarse*c.z*c.z, span=clamp(ceil(off*project[1][1]/(-.1*c.z*texel.y)),1.,12.);
       // Take the smaller step on either side, so that edges keep their normal.
-      vec2 next=span*texel;
-      vec3 l=c-place(at-vec2(next.x,0.)), o=place(at+vec2(next.x,0.))-c, d=c-place(at-vec2(0.,next.y)), u=place(at+vec2(0.,next.y))-c;
+      vec3 l=c-place(at-vec2(texel.x,0.)), o=place(at+vec2(texel.x,0.))-c, d=c-place(at-vec2(0.,texel.y)), u=place(at+vec2(0.,texel.y))-c;
       vec3 n=cross(abs(l.z)<abs(o.z)?l:o,abs(d.z)<abs(u.z)?d:u);
       n*=inversesqrt(max(dot(n,n),1e-20));
       float reach=max(.75,-.016*c.z), radius=min(.12,.5*reach*project[1][1]/-c.z), sum=0.;
@@ -1697,7 +1698,7 @@ function finish(T,renderer,fine) {
       for(int i=0;i<8;i++){
         float k=(float(i)+.5)/8., a=turn+float(i)*2.3999632;
         vec3 v=place(at+radius*k*vec2(cos(a)*aspect,sin(a)))-c;
-        float far=dot(v,v), up=dot(v,n)-.008*reach-.0007*-c.z-2.*off;
+        float far=dot(v,v), up=dot(v,n)-.008*reach-.0007*-c.z;
         sum+=max(0.,1.-far/(reach*reach))*max(0.,up)/sqrt(far+.0004);
       }
       // What rises round a point shuts out sky, not the sun: the part of its light that comes straight
@@ -1706,8 +1707,8 @@ function finish(T,renderer,fine) {
       float direct=.74*max(0.,dot(n,sunView));
       gl_FragColor=vec4(vec3(mix(max(0.,1.-.62*sum),1.,direct/(.6+direct))),1.);
     }`);
-  const smoothen=pass(`
-    float deep(vec2 p){vec4 q=unproject*vec4(0.,0.,2.*texture2D(depths,p).r-1.,1.);return -q.z/q.w;}
+  const smoothen=pass(sounding+`
+    float deep(vec2 p){vec4 q=unproject*vec4(0.,0.,2.*texelFetch(depths,pixelAt(p),0).r-1.,1.);return -q.z/q.w;}
     void main(){
       float z=deep(at), sum=0., all=0.;
       for(int i=-2;i<2;i++) for(int j=-2;j<2;j++){
@@ -1869,7 +1870,6 @@ function finish(T,renderer,fine) {
       if (view && !age) {
         for (const m of [occlude,smoothen]) m.uniforms.unproject.value.copy(view.projectionMatrixInverse);
         occlude.uniforms.project.value.copy(view.projectionMatrix);
-        occlude.uniforms.coarse.value=1/((fine ? 8388608 : 524288)*view.near);
         const sun=occlude.uniforms.sunView.value.set(0,0,0);
         if (tint) {
           const e=tint[8].y, flat=Math.sqrt(Math.max(0,1-e*e));
@@ -9317,22 +9317,6 @@ function oceanScene(T, canvas, opened, createRenderer) {
       } else pixelBudget=Math.min(ceiling,pixelBudget*1.2);
     }
   }
-  // Depth is finest just before the near plane. High over the sea nothing stands there, so move it
-  // out to a third of the free room, and an iPhone, which keeps depth in about 500,000 steps, can
-  // still tell flat water from a hollow. Trees and houses on land reach up to 9 m, waves and
-  // surfers on the sea a little over the face. x and z on the map, not in the scene.
-  function reserve(x,z) {
-    const over=(x,z)=>{ const ground=floorAt(x,z); return camera.position.y-(ground>.5 ? ground+9 : 2+1.2*uniforms.face.value); };
-    let free=over(x,z);
-    for (const reach of [6,14,30]) for (let i=0;i<8 && free>1;i++) {
-      const turn=i*Math.PI/4, up=over(x+reach*Math.sin(turn),z+reach*Math.cos(turn));
-      free=Math.min(free,up>0 ? Math.hypot(reach,up) : reach-5);
-    }
-    const near=Math.max(camera.near,Math.min(12,.33*free));
-    if (near===camera.near) return;
-    camera.near=near;
-    camera.updateProjectionMatrix();
-  }
   function floorAt(x,z) {
     if (beach && overview.detail.value>0) {
       const east=x-beach.x, north=beach.z-z;
@@ -9531,7 +9515,6 @@ function oceanScene(T, canvas, opened, createRenderer) {
       if(near>0) coast.userData.approach?.(camera.position);
       camera.lookAt(focus.x,floor,focus.z);
       camera.updateMatrixWorld();
-      reserve(view.x+reach*Math.sin(view.yaw),view.z+reach*Math.cos(view.yaw));
       if (S.overview && !idle) { $('toCoast').hidden=fitted; overview.draw(w,h,view.r); }
       if (S.overview ? !idle : swellMap.on) overview.swell(w,h,view,S.overview,moving);
       lipCaster.visible=lipMesh.visible=uniforms.face.value>1 && uniforms.pitching.value>0 && uniforms.incidence.value.y>=.3;
