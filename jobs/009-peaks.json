@@ -1,0 +1,41 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/ship-r4",
+   "origin/gpu/peaks"
+  ],
+  "size": "390x844",
+  "raw": true
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/peaks",
+   "keep": true
+  },
+  {
+   "name": "peaks-arrifana-1100",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "arrifana-1100.png"
+  },
+  {
+   "name": "peaks-amado-1630",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "amado-1630.png"
+  },
+  {
+   "name": "peaks-tonel-1630",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "tonel-1630.png"
+  },
+  {
+   "name": "peaks-beliche-default",
+   "route": "beliche",
+   "clock": "2026-12-31T11:00",
+   "out": "beliche-default.png"
+  }
+ ]
+}
