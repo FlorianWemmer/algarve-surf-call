@@ -1,0 +1,11 @@
+{
+ "defaults": {
+  "type": "lab",
+  "build": ["origin/gpu/lip-lab", "origin/main"],
+  "env": {"NOB": "1", "TRACE": "1"}
+ },
+ "jobs": [
+  {"name": "lab-amado16", "route": "amado?h=16", "clock": "2026-12-31T16:30", "out": "lab/amado16"},
+  {"name": "lab-arrifana11", "route": "arrifana?h=11", "clock": "2026-12-31T11:00", "out": "lab/arrifana11"}
+ ]
+}
