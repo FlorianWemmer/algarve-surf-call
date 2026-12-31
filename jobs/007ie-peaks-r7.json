@@ -2,12 +2,17 @@
  "defaults": {
   "build": [
    "origin/gpu/lip-tube2",
-   "origin/gpu/peaks-r7"
+   "origin/gpu/peaks-r7-lip-tube2"
   ],
   "size": "390x844",
   "raw": true
  },
  "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/peaks-r7-lip-tube2",
+   "keep": true
+  },
   {
    "type": "translate",
    "build": "origin/gpu/peaks-r7",
