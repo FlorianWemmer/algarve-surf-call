@@ -1558,10 +1558,10 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},sunView:{value:new T.Vector3()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step;uniform vec3 balance;uniform float grade,vivid,lift,keep,seed,facing;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step;uniform vec3 balance,sunView;uniform float grade,vivid,lift,keep,seed,facing;varying vec2 at;'+fragmentShader});
   const bright=pass(`
     vec3 over(vec2 p){vec3 c=clamp(texture2D(frame,p).rgb,0.,3.);return max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b)));}
     void main(){gl_FragColor=vec4(.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.))),1.);}`);
@@ -1586,7 +1586,11 @@ function finish(T,renderer,fine) {
         float far=dot(v,v), up=dot(v,n)-.008*reach-.0007*-c.z;
         sum+=max(0.,1.-far/(reach*reach))*max(0.,up)/sqrt(far+.0004);
       }
-      gl_FragColor=vec4(vec3(max(0.,1.-.62*sum)),1.);
+      // What rises round a point shuts out sky, not the sun: the part of its light that comes straight
+      // from the sun keeps (land: sky .6, sun .74 of the cosine, as in its shaders). sunView is the sun
+      // in the camera's frame, as long as the share of it that gets through.
+      float direct=.74*max(0.,dot(n,sunView));
+      gl_FragColor=vec4(vec3(mix(max(0.,1.-.62*sum),1.,direct/(.6+direct))),1.);
     }`);
   const smoothen=pass(`
     float deep(vec2 p){vec4 q=unproject*vec4(0.,0.,2.*texture2D(depths,p).r-1.,1.);return -q.z/q.w;}
@@ -1752,6 +1756,11 @@ function finish(T,renderer,fine) {
       if (view && !age) {
         for (const m of [occlude,smoothen]) m.uniforms.unproject.value.copy(view.projectionMatrixInverse);
         occlude.uniforms.project.value.copy(view.projectionMatrix);
+        const sun=occlude.uniforms.sunView.value.set(0,0,0);
+        if (tint) {
+          const e=tint[8].y, flat=Math.sqrt(Math.max(0,1-e*e));
+          sun.set(tint[7].x*flat,e,tint[7].z*flat).transformDirection(view.matrixWorldInverse).multiplyScalar(direct);
+        }
         draw(occlude,hollow[0]);
         smoothen.uniforms.shut.value=hollow[0].texture;
         draw(smoothen,hollow[1]);
@@ -1979,6 +1988,19 @@ vec3 sunHaze(vec3 way,vec3 c){
   return mix(c,.64*mix(vec3(1.),sun,.12),near*exp(-26.*h*h)*smoothstep(-.02,.09,e)*(1.-sceneTint[8].x));
 }
 vec3 farLight(vec3 way){ vec3 c=sunHaze(way,horizonLight(way)); return sqrt(c*c+.25*aureole(way)); }
+// Away from the sun the air before something near is darker than the horizon sky. The salt and
+// aerosol in it scatter forward (the phase in aureole()): once, 155 degrees off the sun, they send
+// .38 of what they send at 90. The horizon sky, at the end of a path a hundred times longer, also
+// holds what the air itself and many scatterings add; those grow with the haze, so the veil takes
+// the horizon's brightness as the path closes. At 11:00 the phone views look 156 to 161 degrees
+// off the sun: Tonel's land at 0.7 to 1.3 km and Amado's cliff at 0.6 to 1 km took .21 to .24 of
+// a veil as bright as the sky, contrast .36 and .47 where photos of sunlit cliffs at 1 km show
+// .56 to .8. Grey, so the hue of what lies behind stays.
+float veil(vec3 way,float haze){
+  float e=sceneTint[8].y, across=sqrt(max(0.,1.-e*e)), c=dot(way,vec3(sceneTint[7].x*across,e,sceneTint[7].z*across))*inversesqrt(max(dot(way,way),1e-12));
+  float once=min(1.,pow(1.5625/max(1.5625-1.5*c,.0625),1.5));
+  return mix(1.,mix(once,1.,.4),(1.-haze)*(1.-sceneTint[8].x)*smoothstep(-.02,.09,e));
+}
 // Fade the air column out equally over the survey and distant sea
 // as the camera climbs into the overhead map.
 float regionalAir() { return 1.-smoothstep(1450.,6000.,cameraPosition.y); }
@@ -2000,7 +2022,7 @@ vec3 air(vec3 colour, vec3 point, float weight) {
   float haze=1.-exp(-range*dot(density,vec3(mix(.20,.34,sceneTint[8].x)/1200.,.00001356,1./2800.)));
   // A mirrored shore is exposed once, when the water is shaded.
   vec3 tint=cameraPosition.y<0. ? vec3(1.) : sceneTint[0];
-  return mix(colour,farLight(-path),weight*haze)*tint;
+  return mix(colour,farLight(-path)*veil(-path,haze),weight*haze)*tint;
 }`;
 
 // The same sky illuminates both the horizon and the Fresnel reflection.
@@ -7162,6 +7184,14 @@ function hourLight(T,altitude,morning,clear,blue=0) {
   // down (it took a fifth off at sunset, about 10 L*).
   const daylight=smoothstep(altitude,-14,2);
   const all=day.map((c,i)=>new T.Vector3(...c.map((x,k)=>lerp(x,low[i][k],i===1 || i===3 ? rose : i>=5 ? lit : w))));
+  // The sun keeps its strength on that ramp, but not its colour: the air takes blue out of it
+  // first (optical depth .46 at 450 nm, .30 at 550, .22 at 650 with maritime aerosol), so green
+  // and blue go on the sky's ramp and red on the light's. At 13 degrees (air mass 4.4 against
+  // 2.4 at 11:00) that is 1.12 : 1 : .86 in display colour, transmission gives 1.09 : 1 : .85;
+  // on the light's ramp alone it stood at 1.06 : 1 : .96, nearly white.
+  const sun=[0,1,2].map(k=>lerp(day[5][k],low[5][k],k ? w : lit)), Y=c=>.2126*c[0]+.7152*c[1]+.0722*c[2];
+  const strength=Y(all[5].toArray());
+  all[5].set(...sun).multiplyScalar(strength/Y(sun));
   all[0].set(.22+.78*daylight,.29+.71*daylight,.43+.57*daylight);
   // Under a closed cover the horizon turns pale grey, for the sky and the haze alike: C* under
   // 1.5 in overcast photos.
