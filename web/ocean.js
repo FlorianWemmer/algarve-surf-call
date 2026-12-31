@@ -1966,7 +1966,7 @@ vec3 horizonLight(vec3 way){ return mix(sceneTint[1],sceneTint[2],sunSide(way));
 // Webcams of Arrifana and Praia da Rocha show the sky 17 to 28 L* brighter towards the sun than
 // away from it, its chroma down to 2 to 5; through the develop pass this gives 18 to 25 and 4 to 5.
 vec3 aureole(vec3 way){
-  float e=sceneTint[8].y, c=dot(way,vec3(sceneTint[7].x*sqrt(max(0.,1.-e*e)),e,sceneTint[7].z))*inversesqrt(max(dot(way,way),1e-12));
+  float e=sceneTint[8].y, across=sqrt(max(0.,1.-e*e)), c=dot(way,vec3(sceneTint[7].x*across,e,sceneTint[7].z*across))*inversesqrt(max(dot(way,way),1e-12));
   float q=max(1.5625-1.5*c,.0625);
   // Nearly white even round a low sun: the sky towards it is L* 80, C* 1 to 7 on the Arrifana
   // webcam at 15:57; its colour is in the horizon under it.
@@ -1983,7 +1983,7 @@ vec3 aureole(vec3 way){
 // of the sun's colour Beliche at 16:30 stood at L* 84, C* 6 to 8 low down.
 vec3 sunHaze(vec3 way,vec3 c){
   float e=sceneTint[8].y, r=inversesqrt(max(dot(way,way),1e-12)), h=max(0.,way.y*r);
-  float near=smoothstep(.55,.95,dot(way,vec3(sceneTint[7].x*sqrt(max(0.,1.-e*e)),e,sceneTint[7].z))*r);
+  float across=sqrt(max(0.,1.-e*e)), near=smoothstep(.55,.95,dot(way,vec3(sceneTint[7].x*across,e,sceneTint[7].z*across))*r);
   vec3 sun=sceneTint[5]/max(dot(sceneTint[5],vec3(.2126,.7152,.0722)),.001);
   return mix(c,.64*mix(vec3(1.),sun,.12),near*exp(-26.*h*h)*smoothstep(-.02,.09,e)*(1.-sceneTint[8].x));
 }
