@@ -5870,7 +5870,7 @@ function makeRider(T,scene,sea,camera,volume) {
       varying vec4 materialNormal;
       varying vec3 toEye, onBody, local;
       varying vec3 tint, baked;
-      varying float level, height;
+      varying float level, height, ground;
       void main(){
         // The water under the bow, the tail and the middle, found once for each board: see footings.
         int column=int(foot.x+.5);
@@ -5902,6 +5902,8 @@ function makeRider(T,scene,sea,camera,volume) {
         // dive and board trim. The crest and trough move through sea level.
         level=dot(p-surface,cross(bow-tail,right));
         height=p.y-surface.y;
+        // What lies under the figure throws light back: water .06 of it, the dry sand of a walker ashore .40.
+        ground=mix(.06,.40,clamp(duck.w,0.,1.));
         // Metres on the board's own axes, for folds, seams and stringer.
         onBody=(instanceMatrix*vec4(position,1.)).xyz;
         local=1000.*position;
@@ -5915,9 +5917,9 @@ function makeRider(T,scene,sea,camera,volume) {
         toEye=cameraPosition-p;
         gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
       }`,
-    fragmentShader:staticShadow+swellLight+`uniform vec3 sceneTint[9];varying vec3 tint, baked, toEye, onBody, local;
+    fragmentShader:atmosphere+staticShadow+swellLight+`varying vec3 tint, baked, toEye, onBody, local;
       uniform sampler2D foamTile;
-      varying float height;
+      varying float height, ground;
       varying vec4 materialNormal;
       uniform vec3 sunDir;
       uniform float directSun;
@@ -5942,8 +5944,8 @@ function makeRider(T,scene,sea,camera,volume) {
         float turnTo=abs(cut.z)/max(.001,length(cut.xz)), side=turnTo-.62-.22*(cut.y-.5)*(cut.y-.5);
         float ends=min(cut.y-.24,.83-.10*turnTo-cut.y), inPanel=min(side*.16,ends*.55);
         float blur=max(.0008,fwidth(inPanel));
-        paint=mix(vec3(.050,.062,.076)*(paint.r+paint.g+paint.b)/max(.001,tint.r+tint.g+tint.b),paint*.80,smoothstep(-blur,blur,inPanel));
-        paint=mix(paint,vec3(.13,.15,.17),.55*(1.-smoothstep(.0015,.0015+2.*blur,abs(inPanel))));
+        paint=mix(vec3(.13,.14,.15)*(paint.r+paint.g+paint.b)/max(.001,tint.r+tint.g+tint.b),paint*.80,smoothstep(-blur,blur,inPanel));
+        paint=mix(paint,vec3(.22,.24,.26),.55*(1.-smoothstep(.0015,.0015+2.*blur,abs(inPanel))));
         // Skin or a shirt until the suit is on.
         paint=mix(tint,paint,step(.5,gloss));
 #endif
@@ -6026,17 +6028,15 @@ function makeRider(T,scene,sea,camera,volume) {
         }
         float sky=.5+.5*n.y;
         float cosine=dot(n,sunDir);
-        float wrap=mix(.36,.06,gloss);
+        // Light passes round the terminator in skin, hardly in neoprene or the hull.
+        float wrap=.25*skin;
         float lit=max(0.,(cosine+wrap)/(1.+wrap))*directSun;
         // The cliff can shade the lineup. Keep the skylight and wet rim.
         if(directSun>0.) lit*=(1.-shadowAt(groundDepth,groundVP,cameraPosition-toEye,.08/2600.,sunDir.y<.5))*(1.-swellShade(cameraPosition-toEye+vec3(0.,.3,0.)));
-        // Sky from above, sea light from below, and less of both in the
-        // hollow between the body and the water.
+        // The light of a walker on the sand (beachgoers()), less of the sky in the hollow between the body
+        // and the water, and from below what the water or the sand throws back.
         float hollow=mix(.62,1.,smoothstep(-.05,.45,height+.35*n.y));
-        // Skin scatters light under its surface, so it follows the sky less closely than cloth does. With the dark
-        // underside of the others a face in shade or under cloud came out nearly black.
-        vec3 around=mix(mix(vec3(.17,.27,.29),vec3(.68,.74,.83),sky),mix(vec3(.47,.45,.44),vec3(.72,.76,.82),sky),skin);
-        vec3 c=paint*(around*hollow*sceneTint[6]+sceneTint[5]*vec3(.72,.64,.53)*lit);
+        vec3 c=paint*daylight((vec3(.58,.61,.66)+.14*n.y)*hollow*sceneTint[6],vec3(.72,.63,.50),lit,n.y,ground,cosine);
         // Light enters skin and reddens where it turns away from the sun.
         c+=skin*paint*vec3(.10,.025,.01)*directSun*smoothstep(-.35,.1,cosine)*(1.-smoothstep(.1,.5,cosine));
         float edge=pow(1.-clamp(dot(n,v),0.,1.),4.);
@@ -6320,7 +6320,8 @@ function makeRider(T,scene,sea,camera,volume) {
   shape.computeVertexNormals();
   const board = batch(shape,maxPeople+1);
   const bone = new T.Object3D(), vertical = new T.Vector3(0,1,0);
-  const suit = new T.Color(.045,.065,.085);
+  // Black neoprene, wet: about 2 % of the light comes back, as from a black wetsuit in a photo (L* 10 to 20 in the sun).
+  const suit = new T.Color(.13,.14,.15);
   // Skin that sees the sun all year, from a light tan to deep brown. As CIELAB under D65: L* 55, 51, 59, 46, 57 and 38
   // with a chroma of 17 to 22, individual typology angles from 28 degrees (where tan begins) down to -41. In 14,532
   // measured spectra the eight groups average L* 40 to 64 with a chroma of 18 to 22 (doi:10.1111/srt.70343, table 2).
