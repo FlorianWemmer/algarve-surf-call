@@ -592,4 +592,35 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   assert.equal(JSON.parse(readFileSync(web+'gpu/shaders.json','utf8')).source,createHash('sha256').update(parts.join('\n')).digest('hex').slice(0,16),
     'A shader changed: run research/lab/gpu/wgsl.py');
 }
+// What a graphics card without a shader cache has to compile. SwiftShader, and so the page gate and our renders,
+// inlines every call; a loop whose body holds the wave twice took the heap of white water past 11 GB, and the
+// GPU process was killed (31 Dec 2026, measured by drawing each program once in Chrome on SwiftShader).
+// Each loop body holds unfolded() at most once and stays within its budget, in characters of WGSL with every
+// call written out. On 31 Dec the largest loop was 77 K on main, where the heap took 112 s and 1.7 GB, and 103 K
+// when it was killed. Without a loop even 170 K compiled in two seconds.
+{
+  const {readFileSync}=require('node:fs'), programs=JSON.parse(readFileSync(require('node:path').join(__dirname,'../web/gpu/shaders.json'),'utf8'));
+  const inlined=code=>{
+    const body={}, block=(t,i)=>{ let depth=1, j=i; while (depth && j<t.length) { const c=t[j++]; if (c==='{') depth++; else if (c==='}') depth--; } return t.slice(i,j-1); };
+    for (const m of code.matchAll(/\nfn (\w+)\([^{]*\{/g)) body[m[1]]=block(code,m.index+m[0].length);
+    const names=Object.keys(body), calls=t=>names.map(g=>[g,(t.match(new RegExp('(?<![\\w.])'+g+'\\(','g'))||[]).length]).filter(x=>x[1]);
+    const size={}, copies={};
+    const visit=f=>{ if (f in size) return; size[f]=body[f].length; copies[f]=/^unfolded_\d+$/.test(f) && !calls(body[f]).some(([g])=>/^unfolded_/.test(g)) ? 1 : 0;
+      for (const [g,n] of calls(body[f])) if (g!==f) { visit(g); size[f]+=n*size[g]; copies[f]+=n*copies[g]; } };
+    names.forEach(visit);
+    let loop=0, twice=0;
+    for (const f of names) for (const m of body[f].matchAll(/\bloop\s*\{/g)) {
+      const t=block(body[f],m.index+m[0].length); let s=t.length, u=0;
+      for (const [g,n] of calls(t)) { s+=n*size[g]; u+=n*copies[g]; }
+      loop=Math.max(loop,s); twice=Math.max(twice,u);
+    }
+    return {total:size.main||0,loop,twice};
+  };
+  for (const [key,program] of Object.entries(programs)) for (const stage of ['vertex','fragment']) {
+    if (!program?.[stage]?.code) continue;
+    const {loop,twice}=inlined(program[stage].code);
+    assert.ok(twice<=1,`${key} ${stage}: the wave ${twice} times in one loop`);
+    assert.ok(loop<=72000,`${key} ${stage}: ${Math.round(loop/1000)} K in one loop`);
+  }
+}
 console.log('Ocean checks passed');

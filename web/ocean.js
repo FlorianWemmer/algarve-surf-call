@@ -923,11 +923,12 @@ vec3 unfolded(vec3 base,float time,vec2 cell,out vec4 crest,out float H){
 // receiving face share one clock and the same displaced point C.
 // Erinin et al. (2023) table 2, moderate plunger. Similarity sketch
 // using local H as the formation height, not a measured barrel forecast.
-vec4 jetAnchor(float x,float m,float time,out vec3 C){
+// jetSection() solves the section and the throw; d is where the crest stands, below -1000 with no sheet to place.
+vec4 jetSection(float x,float m,float time,out float d){
+  d=-1.e4;
   float group=crestGroup(x,m);
   float shift=outerShift(x,group), bank=bankAt(x)+shift;
   float over=(phaseAt(x,bank,time)-m)/omega;
-  C=vec3(x,0.,-29.);
   if(over<-3. || over>14. || incidence.y<.3 || face<=1. || pitching<=0.) return vec4(0.);
   // A section throws once peeling() passes its midpoint. Solve that for the
   // distance run past the bank, then time the lip from the crest's passage
@@ -949,22 +950,36 @@ vec4 jetAnchor(float x,float m,float time,out vec3 C){
   // Fade at the carrier handoff and as the crest comes into range.
   float edge=phaseAt(x,bankAt(x),time)-m;
   w*=smoothstep(-2.,-1.5,edge)*(1.-smoothstep(3.7,4.28,edge))*smoothstep(-3.,-2.4,over);
-  float d=29.+(m-omega*(time-2.)-k*incidence.x*x)/(k*incidence.y);
+  d=29.+(m-omega*(time-2.)-k*incidence.x*x)/(k*incidence.y);
   for(int j=0;j<4;j++) d-=(phaseAt(x,d,time)-m)/(k*incidence.y);
-  vec4 c; float passing;
-  C=unfolded(vec3(x,0.,-d),time,vec2(0.),c,passing);
   float t=a/(${jetTimeScale}*sqrt(max(.1,H)/9.81))+.5;
   // Outside the throw there is no sheet. A negative weight carries only its
   // white water: held back before, alive after until the bore takes over.
   if(t<-1.5 || t>2.75) return vec4(.704023*H,0.,t<0. ? -9. : 9.,-w*(1.-smoothstep(3.2,5.,a)));
   return vec4(.704023*H,${jetDepthScale}*H,t,w);
 }
-vec4 localJet(vec3 base,out vec3 C){
-  C=base;
+// The same with the crest C the sheet leaves from, sampled on the surface itself.
+vec4 jetAnchor(float x,float m,float time,out vec3 C){
+  float d;
+  vec4 j=jetSection(x,m,time,d);
+  C=vec3(x,0.,-29.);
+  if(d>-1.e3){ vec4 c; float passing; C=unfolded(vec3(x,0.,-d),time,vec2(0.),c,passing); }
+  return j;
+}
+// The throw over a point of the sea, and where its crest stands (jetSection()).
+vec4 localSection(vec3 base,out float d){
+  d=-1.e4;
   if(abs(base.x)>=${lipHalf.toFixed(1)} || abs(base.z+29.)>=${lipReach.toFixed(1)} || pitching<=0. || face<=1.) return vec4(0.);
   float m=carrier(phaseAt(base.x,bankAt(base.x),clock));
-  vec4 j=jetAnchor(base.x,m,clock,C);
+  vec4 j=jetSection(base.x,m,clock,d);
   j.w*=1.-smoothstep(${(lipReach-3).toFixed(1)},${lipReach.toFixed(1)},abs(base.z+29.));
+  return j;
+}
+vec4 localJet(vec3 base,out vec3 C){
+  float d;
+  vec4 j=localSection(base,d);
+  C=abs(base.x)>=${lipHalf.toFixed(1)} || abs(base.z+29.)>=${lipReach.toFixed(1)} || pitching<=0. || face<=1. ? base : vec3(base.x,0.,-29.);
+  if(d>-1.e3){ vec4 c; float passing; C=unfolded(vec3(base.x,0.,-d),clock,vec2(0.),c,passing); }
   return j;
 }
 float cavity(float s){
@@ -1021,16 +1036,19 @@ vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
   }
   return p;
 }
-vec3 jetFace(vec3 base,vec2 cell,vec3 C,vec4 j,out vec4 crest,out float impact){
-  float H;
-  vec3 p=unfolded(base,clock,cell,crest,H);
-  return receiverAt(p,C,j,crest,impact);
-}
 vec3 surfaceAt(vec3 base, out vec4 crest) {
-  float impact;
-  vec3 C;
-  vec4 j=localJet(base,C);
-  return jetFace(base,vec2(0.),C,j,crest,impact);
+  float impact, d, H;
+  vec4 j=localSection(base,d);
+  // The crest the lip leaves from, then the point itself. As a loop the wave is in the shader once, as in
+  // onRoller(): the riders sample three points in a loop of their own.
+  vec3 C=vec3(base.x,0.,-29.), p=base;
+  for(int i=0;i<2;i++){
+    if(i==0 && d<-1.e3) continue;
+    vec4 seen;
+    vec3 q=unfolded(i==0 ? vec3(base.x,0.,-d) : base,clock,vec2(0.),seen,H);
+    if(i==0) C=q; else { p=q; crest=seen; }
+  }
+  return receiverAt(p,C,j,crest,impact);
 }`;
 
 // What the simulation of the white water in gpu/surf.js has to know of the wave, drawn into
@@ -1330,10 +1348,20 @@ vec4 columnJet=vec4(0.);
 // white water there and the local wave height.
 vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
   vec4 c;
-  float impact=0., landed=1.;
-  vec3 p=unfolded(vec3(x,0.,-line.y+down),clock,vec2(0.),c,H);
-  if(line.z<4.28 && abs(x)<${lipHalf.toFixed(1)} && pitching>0. && face>1.){
-    if(!sameColumn) columnJet=jetAnchor(x,line.x,clock,columnC);
+  float impact=0., landed=1., d=-1.e4;
+  bool lip=line.z<4.28 && abs(x)<${lipHalf.toFixed(1)} && pitching>0. && face>1.;
+  if(lip && !sameColumn){ columnJet=jetSection(x,line.x,clock,d); columnC=vec3(x,0.,-29.); }
+  // The point on the roller, then the crest its lip leaves from (jetAnchor()). As a loop the wave is in the
+  // shader once: SwiftShader inlines every call, and with two copies in the loop of the heap a cold start
+  // took 112 s and 1.7 GB to compile it, and a little more code took it past 11 GB.
+  vec3 p;
+  for(int i=0;i<2;i++){
+    if(i==1 && d<-1.e3) break;
+    vec4 seen; float tall;
+    vec3 q=unfolded(vec3(x,0.,i==0 ? -line.y+down : -d),clock,vec2(0.),seen,tall);
+    if(i==0){ p=q; c=seen; H=tall; } else columnC=q;
+  }
+  if(lip){
     vec4 j=columnJet;
     p=receiverAt(p,columnC,j,c,impact);
     // Under a lip it rises once the sheet has come down, or it would stick out through it.
