@@ -4522,6 +4522,13 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         pictured*=mix(smoothstep(.20,.46,dot(around,vec3(.30,.59,.11))),1.,smoothstep(.74,.92,up));
         // What is left of those shadows is lifted toward its surroundings.
         cover=mix(cover,max(cover,.72*clamp((around-.12)*vec3(1.13,1.12,1.06),0.,1.)),(1.-smoothstep(.74,.92,up))*landPhoto);
+        // Steeper than 50 to 60 degrees a pixel of the photo, taken from above, covers metres of wall and shows
+        // as blocks and streaks down the face. There the photo gives only its broad colour, from the blurred
+        // read above (no read more), and the face shows its own rock: the beds and joints that crags() and
+        // beds() project onto the wall, striations steeply dipping in the slate, level beds round Sagres.
+        float steepFace=landPhoto*(1.-smoothstep(.50,.64,up));
+        cover=mix(cover,clamp((around-.12)*vec3(1.13,1.12,1.06),0.,1.),steepFace);
+        pictured*=1.-steepFace;
         float canopy=.44*macro.r+.35*ledge.b+.21*chips.b;
         float plants=(1.-stone)*smoothstep(3.,8.,bed.y)*
                      smoothstep(.72,.94,up+.23*(macro.g-.5)+.09*west)*
@@ -4567,14 +4574,13 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         // Slate weathers from blue grey to rust, limestone from cream to ochre.
         float rust=bed3.z+.22*(macro.r-.5);
         vec3 rockAlbedo=mix(mix(vec3(.80,.715,.56),vec3(.68,.51,.33),smoothstep(.50,.74,rust)),
-                            mix(vec3(.385,.375,.36),vec3(.43,.365,.29),smoothstep(.46,.70,rust)),schist);
+                            mix(vec3(.385,.375,.36),mix(vec3(.43,.365,.29),vec3(.455,.348,.315),slate),smoothstep(.46,.70,rust)),schist);
         rockAlbedo=mix(rockAlbedo,vec3(.76,.725,.65),(1.-schist)*(1.-smoothstep(.34,.52,rust)));
         rockAlbedo=mix(rockAlbedo,vec3(.50,.42,.35),west);
         rockAlbedo=mix(rockAlbedo,mix(vec3(.50,.355,.275),vec3(.63,.50,.385),smoothstep(.36,.64,rust)),redbed);
-        // The slate in the colour of the photo's own walls at Arrifana and its point (93 cells of 20 m, de-lit),
-        // with the winter red the scrub gets for the green of a spring photo: hue 45 where this gave 79.
-        vec3 slateTint=mix(vec3(1.),vec3(1.02,.983,1.035),slate);
-        rockAlbedo*=slateTint;
+        // The slate towards the colour of the photo's own walls at Arrifana and its point (93 cells of 20 m,
+        // de-lit, with the winter red the scrub gets): its rust is iron brown (hue 42), its grey stays as it
+        // was. Tinting the grey as well turned the steepest faces lilac. Mean hue 56 where the old gave 79.
         // Wind and feet pock the dry sand. The last tide leaves it smooth.
         float dry=smoothstep(.1,.9,bed.y-recentHigh);
         // Only sand and flat ground need these. Laid without their repeat: a tile of 5 m shows as a weave
@@ -4639,7 +4645,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         tipped*=min(1.,(knee+.22*(steepest-knee))/max(steepest,1.e-4));
         n=normalize(n-tipped);
         float open=visibilityAt(point,flatN,sunDir), direct=directSun*max(0.,dot(n,sunDir))*open;
-        vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist)*slateTint;
+        vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
         rock=mix(rock,vec3(.53,.45,.38),west);
         rock=mix(rock,vec3(.54,.41,.325),redbed);
         // The ortho resolves the broad colour of exposed rock, not the
@@ -4757,6 +4763,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float hueFromPhoto=landPhoto*(1.-sand)*(1.-stone)*max(smoothstep(.55,.75,up),slate*cliff)*smoothstep(120.,500.,eyeRange)*mix(1.-cliff,1.,schist);
         if(hueFromPhoto>0.){
           vec3 chroma=clamp((around-.12)*vec3(1.13,1.12,1.06),.02,1.);
+          // A wall the aircraft saw in shade is blue with the sky: that is light, not rock.
+          chroma.b=mix(chroma.b,min(chroma.b,chroma.g),slate*cliff);
           chroma*=mix(vec3(1.),vec3(1.10,.965,1.),smoothstep(-.03,.01,chroma.g-chroma.r));
           chroma/=dot(chroma,vec3(.30,.59,.11));
           colour=mix(colour,dot(colour,vec3(.30,.59,.11))*clamp(chroma,vec3(.7),vec3(1.4)),.75*hueFromPhoto);
