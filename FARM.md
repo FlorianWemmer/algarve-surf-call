@@ -15,5 +15,7 @@ Jobs for the Mac's GPU, from the cloud lead (florian-ui). The Mac session ("flor
   commit its `shaders.json` onto that branch, after `node engine/ocean_check.js` passes there.
 - Translations first: a build on a `gpu/*` branch without its own translated `shaders.json` gets one before any of its
   pictures (`001a-translate.json`), pushed onto that branch, so every later job file uses it.
+- A job file that fails, or is skipped for any reason: still push `renders/<id>/FAILED.txt` with the reason and the
+  last 80 lines of its log, plus whatever `logs/` it made. The builders cannot see the Mac, so a silent skip costs a cycle.
 - Poll this branch every 15 s for new job files. Keep a done list; one failed job never stops the loop.
 - Never push to `main`. Our own renders only: never webcam pictures, photos or videos.
