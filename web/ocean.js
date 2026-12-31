@@ -4571,6 +4571,10 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         rockAlbedo=mix(rockAlbedo,vec3(.76,.725,.65),(1.-schist)*(1.-smoothstep(.34,.52,rust)));
         rockAlbedo=mix(rockAlbedo,vec3(.50,.42,.35),west);
         rockAlbedo=mix(rockAlbedo,mix(vec3(.50,.355,.275),vec3(.63,.50,.385),smoothstep(.36,.64,rust)),redbed);
+        // The slate in the colour of the photo's own walls at Arrifana and its point (93 cells of 20 m, de-lit),
+        // with the winter red the scrub gets for the green of a spring photo: hue 45 where this gave 79.
+        vec3 slateTint=mix(vec3(1.),vec3(1.02,.983,1.035),slate);
+        rockAlbedo*=slateTint;
         // Wind and feet pock the dry sand. The last tide leaves it smooth.
         float dry=smoothstep(.1,.9,bed.y-recentHigh);
         // Only sand and flat ground need these. Laid without their repeat: a tile of 5 m shows as a weave
@@ -4635,7 +4639,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         tipped*=min(1.,(knee+.22*(steepest-knee))/max(steepest,1.e-4));
         n=normalize(n-tipped);
         float open=visibilityAt(point,flatN,sunDir), direct=directSun*max(0.,dot(n,sunDir))*open;
-        vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist);
+        vec3 rock=mix(vec3(.83,.62,.396),vec3(.355,.319,.286),schist)*slateTint;
         rock=mix(rock,vec3(.53,.45,.38),west);
         rock=mix(rock,vec3(.54,.41,.325),redbed);
         // The ortho resolves the broad colour of exposed rock, not the
@@ -4749,7 +4753,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         // Sagres' limestone turned pink grey under it.
         // Round Sagres the photo shows the limestone plateau, a pale pink grey; its sunlit walls are ochre
         // (b* 8 to 17) and keep their own colour. On the slate of the west coast the scrub covers the slopes.
-        float hueFromPhoto=landPhoto*(1.-sand)*(1.-stone)*smoothstep(.55,.75,up)*smoothstep(120.,500.,eyeRange)*mix(1.-cliff,1.,schist);
+        // On slate the walls take it too, so that photographed and drawn walls are one colour.
+        float hueFromPhoto=landPhoto*(1.-sand)*(1.-stone)*max(smoothstep(.55,.75,up),slate*cliff)*smoothstep(120.,500.,eyeRange)*mix(1.-cliff,1.,schist);
         if(hueFromPhoto>0.){
           vec3 chroma=clamp((around-.12)*vec3(1.13,1.12,1.06),.02,1.);
           chroma*=mix(vec3(1.),vec3(1.10,.965,1.),smoothstep(-.03,.01,chroma.g-chroma.r));
@@ -4766,10 +4771,14 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         }
         // Hollows see less sky, beds differ in tone and joints stay dark.
         colour*=mix(1.,mix(mix(.62,.50,schist),1.14,crag.y)*mix(mix(.84,.74,schist),mix(1.13,1.24,schist),smoothstep(.30,.66,crag.z))*mix(mix(.88,.52,schist),1.05,smoothstep(.10,.60,crag.w)),walled*(1.-.35*plants));
-        colour*=1.-.16*schist*(1.-sand);
-        // The photo and the rock were matched to a noon in summer. Stone and scrub
-        // are darker than that beside white water, a steep wall more so.
-        colour*=mix(mix(.70,.80,smoothstep(.45,.9,up)),.92,sand);
+        // The photo was matched to a noon in summer: scrub and level ground stay darker than that, on slate
+        // country more so. Walls are rock at its own reflectance. Their de-lit photo stands at .58 of its sand
+        // at Arrifana, real greywacke 10 to 15 %: so slate walls keep the light of the photo (.376 before the
+        // light, about 11 %), where .70 and .84 made 4 % and a cliff in sun read as shade. Limestone, 30 to 40 %,
+        // and the beds of Amado keep .86 (limestone .66, about 35 %).
+        float levelness=smoothstep(.45,.9,up);
+        colour*=1.-.16*schist*(1.-sand)*levelness;
+        colour*=mix(mix(mix(.86,1.,slate),.80,levelness),.92,sand);
         colour*=(vec3(.49,.53,.59)+.24*up)*sceneTint[6]*mix(1.,.70+.14*up,sceneTint[8].x)+sceneTint[5]*vec3(.76,.65,.52)*direct;
         // Wet stone at the foot of the walls and on the reefs shines: the sky in its facets, the sun on their edges.
         float glossy=wet*max(cliff,stone)*(1.-sand);
