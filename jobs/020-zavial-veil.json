@@ -1,0 +1,151 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/ship-r6",
+   "origin/gpu/spray-r6"
+  ]
+ },
+ "jobs": [
+  {
+   "name": "veil-zavial16-wide-at-3.00",
+   "at": -3.0,
+   "out": "wide/zavial16-at-3.00.png",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "veil-zavial16-330-310-at-3.00",
+   "at": -3.0,
+   "zoom": "330,310,2,0",
+   "out": "close/zavial16-330-310-at-3.00.png",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "veil-zavial16-600-320-at-3.00",
+   "at": -3.0,
+   "zoom": "600,320,2,0",
+   "out": "close/zavial16-600-320-at-3.00.png",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "veil-zavial16-880-335-at-3.00",
+   "at": -3.0,
+   "zoom": "880,335,2,0",
+   "out": "close/zavial16-880-335-at-3.00.png",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "veil-zavial16-wide-at-1.50",
+   "at": -1.5,
+   "out": "wide/zavial16-at-1.50.png",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "veil-zavial16-330-310-at-1.50",
+   "at": -1.5,
+   "zoom": "330,310,2,0",
+   "out": "close/zavial16-330-310-at-1.50.png",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "veil-zavial16-600-320-at-1.50",
+   "at": -1.5,
+   "zoom": "600,320,2,0",
+   "out": "close/zavial16-600-320-at-1.50.png",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "veil-zavial16-880-335-at-1.50",
+   "at": -1.5,
+   "zoom": "880,335,2,0",
+   "out": "close/zavial16-880-335-at-1.50.png",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "veil-zavial16-wide-at-0.50",
+   "at": -0.5,
+   "out": "wide/zavial16-at-0.50.png",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "veil-zavial16-330-310-at-0.50",
+   "at": -0.5,
+   "zoom": "330,310,2,0",
+   "out": "close/zavial16-330-310-at-0.50.png",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "veil-zavial16-600-320-at-0.50",
+   "at": -0.5,
+   "zoom": "600,320,2,0",
+   "out": "close/zavial16-600-320-at-0.50.png",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "veil-zavial16-880-335-at-0.50",
+   "at": -0.5,
+   "zoom": "880,335,2,0",
+   "out": "close/zavial16-880-335-at-0.50.png",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  }
+ ]
+}
