@@ -1,6 +1,6 @@
 {
- "made": "2026-12-31T13:20",
- "data": "2026-12-31T13:19",
+ "made": "2026-12-31T13:32",
+ "data": "2026-12-31T13:32",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -192,7 +192,7 @@
    "No plan B within reach: rest and look again after the next update."
   ],
   "advanced": [
-   "Check from the sand: leave it if sets are under 0.9 m or over 2.2 m, the surface is bumpy or worse (onshore wind 14 km/h or more), or 6 in 10 sets or more close out.",
+   "Check from the sand: leave it if sets are under 0.9 m or over 2.2 m, the surface is bumpy or worse (onshore wind 15 km/h or more), or 6 in 10 sets or more close out.",
    "No plan B within reach: rest and look again after the next update."
   ],
   "expert": [
