@@ -1,0 +1,2119 @@
+[
+ {
+  "case": "arrifana-0105-9",
+  "forecast": {
+   "face": 1.13,
+   "period": 9.4,
+   "closeouts": 0.19,
+   "throws": 0.22,
+   "walls": 1,
+   "rhythm": [
+    6.5,
+    1.3,
+    14.1,
+    2.6,
+    0.8,
+    18,
+    1.4,
+    0
+   ],
+   "incidence": [
+    8.54,
+    2.26
+   ]
+  },
+  "scene": {
+   "face": 1.13,
+   "period": 9.4,
+   "pitching": 0,
+   "between": 0.708,
+   "interval_s": 390,
+   "closing": 0.19,
+   "uneven": 0.257
+  },
+  "face": {
+   "top_wave": {
+    "group": 1.221,
+    "intended": 1.38,
+    "rendered_max": 1.571,
+    "ratio_to_forecast": 1.39,
+    "ratio_to_intended": 1.14
+   },
+   "set_waves_tracked": [
+    [
+     109,
+     0.863,
+     0.975,
+     1.114
+    ],
+    [
+     110,
+     0.938,
+     1.06,
+     1.124
+    ],
+    [
+     111,
+     0.921,
+     1.041,
+     1.196
+    ],
+    [
+     112,
+     1.221,
+     1.38,
+     1.571
+    ]
+   ],
+   "set_waves_mean_ratio_to_intended": 1.12,
+   "biggest_of_each_set_over_face": 1.02,
+   "d0_set_face_mean_over_face": 0.97,
+   "d0_set_face_max_over_face": 1.22,
+   "along_crest_top_wave": {
+    "p10": 1.21,
+    "median": 1.4,
+    "p90": 1.54,
+    "over_intended_x0": 1.02
+   }
+  },
+  "rhythm": {
+   "period": [
+    9.4,
+    9.4
+   ],
+   "mean_wave_interval_s": [
+    8.1,
+    9.4
+   ],
+   "set_every_min": [
+    6.5,
+    8.127
+   ],
+   "set_every_p10": [
+    1.3,
+    2.9
+   ],
+   "set_every_p90": [
+    14.1,
+    14.88
+   ],
+   "waves_per_set": [
+    2.6,
+    2.875
+   ],
+   "small_face": [
+    0.8,
+    0.777
+   ],
+   "small_every_s": [
+    18,
+    9.977
+   ],
+   "biggest_hour": [
+    1.4,
+    1.375
+   ],
+   "share_below_worth": [
+    0.5,
+    0.0
+   ],
+   "share_in_sets": [
+    null,
+    0.06
+   ],
+   "lowest_wave_over_face": 0.57,
+   "sets_per_cycle": 8,
+   "cycle_waves": 415
+  },
+  "break": {
+   "max_face": 1.565,
+   "at_from_bank_m": -7.35,
+   "t_s": 1.5,
+   "depth": 1.777,
+   "H_over_h": 0.88,
+   "white_onset_from_bank_m": 1.65,
+   "white_lag_m": 9.0,
+   "white_lag_s": 2.5,
+   "face_at_white_onset_over_max": 0.75,
+   "beach_slope": 0.023,
+   "xi0": 0.32,
+   "xib": 0.25,
+   "battjes": "spilling",
+   "scene": "spilling",
+   "local_slope": 0.037,
+   "xi0_local": 0.52
+  },
+  "build": {
+   "designed_shoal": [
+    [
+     0,
+     1,
+     1.769
+    ],
+    [
+     25,
+     0.729,
+     2.634
+    ],
+    [
+     50,
+     0.673,
+     3.225
+    ],
+    [
+     100,
+     0.635,
+     3.704
+    ],
+    [
+     150,
+     0.606,
+     4.41
+    ],
+    [
+     200,
+     0.572,
+     5.772
+    ]
+   ],
+   "rows": [
+    [
+     25,
+     0.73,
+     0.9,
+     24.3,
+     2.67
+    ],
+    [
+     50,
+     0.61,
+     0.86,
+     15.1,
+     3.21
+    ],
+    [
+     100,
+     0.48,
+     0.83,
+     8.7,
+     3.74
+    ],
+    [
+     150,
+     0.52,
+     0.8,
+     6.9,
+     4.42
+    ],
+    [
+     200,
+     0.56,
+     0.74,
+     10.7,
+     5.78
+    ]
+   ],
+   "steep_at_max_face": 40.24,
+   "steepest_2s_before": 40.24,
+   "steepest_1s_after": 40.24
+  },
+  "bore": {
+   "half_at_m": 13.1,
+   "L_break": 39.2,
+   "half_in_L": 0.33,
+   "rows_H_over_Hmax_and_H_over_h": [
+    [
+     10,
+     0.68,
+     0.79
+    ],
+    [
+     20,
+     0.36,
+     0.7
+    ],
+    [
+     40,
+     0.21,
+     0.55
+    ],
+    [
+     60,
+     null,
+     null
+    ]
+   ]
+  },
+  "foam": {
+   "life_s": 6.24,
+   "points": [
+    [
+     5,
+     1.2,
+     2.3,
+     0.045
+    ],
+    [
+     15,
+     1.6,
+     6.2,
+     0.933
+    ]
+   ]
+  },
+  "peel": {
+   "onset_spread_s": 5.1,
+   "share_within_1s": 0.07,
+   "share_within_2s": 0.16,
+   "median_speed_ms": 7.6,
+   "p25_speed": 4.5,
+   "p75_speed": 23.5,
+   "crest_speed": 4.2,
+   "peel_angle_deg": 29.0,
+   "separate_starts": 6,
+   "starts_at_x": [
+    -59.813,
+    -41.063,
+    -2.063,
+    27.188,
+    47.438,
+    57.188
+   ],
+   "columns": 160
+  },
+  "lip": {
+   "pitching": 0,
+   "forecast_throws": 0.22,
+   "columns_throwing": "0/218",
+   "weight_at_leave_median": 0,
+   "sheet_root_thick_over_H": null,
+   "sheet_median_thick_over_H": null
+  }
+ },
+ {
+  "case": "arrifana-0101-11",
+  "forecast": {
+   "face": 2.37,
+   "period": 14.6,
+   "closeouts": 0.52,
+   "throws": 0.7,
+   "walls": 1,
+   "rhythm": [
+    8.5,
+    1.7,
+    18.2,
+    2.8,
+    1.6,
+    22,
+    2.9,
+    1
+   ],
+   "incidence": [
+    7.92,
+    0.59
+   ]
+  },
+  "scene": {
+   "face": 2.37,
+   "period": 14.6,
+   "pitching": 1,
+   "between": 0.675,
+   "interval_s": 510,
+   "closing": 0.52,
+   "uneven": 0.203
+  },
+  "face": {
+   "top_wave": {
+    "group": 1.226,
+    "intended": 2.906,
+    "rendered_max": 2.98,
+    "ratio_to_forecast": 1.26,
+    "ratio_to_intended": 1.03
+   },
+   "set_waves_tracked": [
+    [
+     91,
+     0.862,
+     2.043,
+     2.124
+    ],
+    [
+     92,
+     0.938,
+     2.223,
+     2.338
+    ],
+    [
+     93,
+     0.915,
+     2.169,
+     2.274
+    ],
+    [
+     94,
+     1.226,
+     2.906,
+     2.98
+    ]
+   ],
+   "set_waves_mean_ratio_to_intended": 1.04,
+   "biggest_of_each_set_over_face": 1.03,
+   "d0_set_face_mean_over_face": 1.0,
+   "d0_set_face_max_over_face": 1.36,
+   "along_crest_top_wave": {
+    "p10": 2.43,
+    "median": 2.75,
+    "p90": 3.09,
+    "over_intended_x0": 0.94
+   }
+  },
+  "rhythm": {
+   "period": [
+    14.6,
+    14.6
+   ],
+   "mean_wave_interval_s": [
+    10.9,
+    14.6
+   ],
+   "set_every_min": [
+    8.5,
+    8.492
+   ],
+   "set_every_p10": [
+    1.7,
+    2.12
+   ],
+   "set_every_p90": [
+    18.2,
+    15.89
+   ],
+   "waves_per_set": [
+    2.8,
+    2.7
+   ],
+   "small_face": [
+    1.6,
+    1.616
+   ],
+   "small_every_s": [
+    22,
+    15.874
+   ],
+   "biggest_hour": [
+    2.9,
+    3.233
+   ],
+   "share_below_worth": [
+    0.45,
+    0.0
+   ],
+   "share_in_sets": [
+    null,
+    0.078
+   ],
+   "lowest_wave_over_face": 0.57,
+   "sets_per_cycle": 10,
+   "cycle_waves": 349
+  },
+  "break": {
+   "max_face": 2.993,
+   "at_from_bank_m": -18.95,
+   "t_s": 1,
+   "depth": 3.636,
+   "H_over_h": 0.82,
+   "white_onset_from_bank_m": -21.65,
+   "white_lag_m": -2.7,
+   "white_lag_s": -0.5,
+   "face_at_white_onset_over_max": 1.0,
+   "beach_slope": 0.024,
+   "xi0": 0.37,
+   "xib": 0.28,
+   "battjes": "spilling",
+   "scene": "plunging",
+   "local_slope": 0.027,
+   "xi0_local": 0.41
+  },
+  "build": {
+   "designed_shoal": [
+    [
+     0,
+     1,
+     3.664
+    ],
+    [
+     25,
+     0.815,
+     4.176
+    ],
+    [
+     50,
+     0.79,
+     4.453
+    ],
+    [
+     100,
+     0.734,
+     4.976
+    ],
+    [
+     150,
+     0.685,
+     6.132
+    ],
+    [
+     200,
+     0.645,
+     7.4
+    ]
+   ],
+   "rows": [
+    [
+     25,
+     0.91,
+     0.96,
+     21.6,
+     4.2
+    ],
+    [
+     50,
+     0.72,
+     0.95,
+     19.5,
+     4.46
+    ],
+    [
+     100,
+     0.71,
+     0.92,
+     18.7,
+     4.99
+    ],
+    [
+     150,
+     0.64,
+     0.88,
+     14.0,
+     6.11
+    ],
+    [
+     200,
+     0.62,
+     0.84,
+     11.8,
+     7.32
+    ]
+   ],
+   "steep_at_max_face": 68.67,
+   "steepest_2s_before": 68.67,
+   "steepest_1s_after": 68.67
+  },
+  "bore": {
+   "half_at_m": 40.2,
+   "L_break": 87.2,
+   "half_in_L": 0.46,
+   "rows_H_over_Hmax_and_H_over_h": [
+    [
+     10,
+     0.84,
+     0.76
+    ],
+    [
+     20,
+     0.68,
+     0.72
+    ],
+    [
+     40,
+     0.48,
+     0.67
+    ],
+    [
+     60,
+     0.27,
+     0.51
+    ]
+   ]
+  },
+  "foam": {
+   "life_s": 11,
+   "points": [
+    [
+     5,
+     0.6,
+     0.9,
+     0.177
+    ],
+    [
+     15,
+     1.1,
+     5.6,
+     0.188
+    ],
+    [
+     30,
+     1.8,
+     5.7,
+     0.272
+    ],
+    [
+     50,
+     1.5,
+     5.2,
+     1
+    ]
+   ]
+  },
+  "peel": {
+   "onset_spread_s": 8.4,
+   "share_within_1s": 0.1,
+   "share_within_2s": 0.24,
+   "median_speed_ms": 7.1,
+   "p25_speed": 4.2,
+   "p75_speed": 23.1,
+   "crest_speed": 6.0,
+   "peel_angle_deg": 40.0,
+   "separate_starts": 4,
+   "starts_at_x": [
+    -39.563,
+    -0.563,
+    21.188,
+    57.938
+   ],
+   "columns": 160
+  },
+  "lip": {
+   "pitching": 1,
+   "forecast_throws": 0.7,
+   "columns_throwing": "141/218",
+   "weight_at_leave_median": 0.87,
+   "sheet_root_thick_over_H": 0.106,
+   "sheet_median_thick_over_H": 0.032,
+   "lab_column_x": 14.73,
+   "lab_H": 2.202,
+   "face_deg_max_t0_1.3": 50.6,
+   "tip_landing_ahead_H": 0.773,
+   "tip_landing_y_H": -0.022,
+   "tip_thick_H": 0.0052,
+   "tube_box_w_h_H": [
+    0.375,
+    0.315
+   ],
+   "tube_box_ratio": 1.19,
+   "tube_ellipse_ratio": 3.56,
+   "tube_area_H2": 0.0441,
+   "white_over_crest_H": 0.285,
+   "front_length_H": [
+    4.05,
+    4.23,
+    4.21
+   ],
+   "face_height_lab_H": 1.035
+  }
+ },
+ {
+  "case": "amado-0101-10",
+  "forecast": {
+   "face": 3.3,
+   "period": 14.8,
+   "closeouts": 0.66,
+   "throws": 0.85,
+   "walls": 2,
+   "rhythm": [
+    8.5,
+    1.7,
+    18.4,
+    2.8,
+    2.2,
+    22,
+    4.0,
+    2
+   ],
+   "incidence": [
+    8.82,
+    2.11
+   ]
+  },
+  "scene": {
+   "face": 3.3,
+   "period": 14.8,
+   "pitching": 1,
+   "between": 0.667,
+   "interval_s": 510,
+   "closing": 0.66,
+   "uneven": 0.197
+  },
+  "face": {
+   "top_wave": {
+    "group": 1.226,
+    "intended": 4.046,
+    "rendered_max": 4.028,
+    "ratio_to_forecast": 1.22,
+    "ratio_to_intended": 1.0
+   },
+   "set_waves_tracked": [
+    [
+     91,
+     0.862,
+     2.845,
+     2.976
+    ],
+    [
+     92,
+     0.938,
+     3.095,
+     3.211
+    ],
+    [
+     93,
+     0.915,
+     3.02,
+     3.246
+    ],
+    [
+     94,
+     1.226,
+     4.046,
+     4.028
+    ]
+   ],
+   "set_waves_mean_ratio_to_intended": 1.04,
+   "biggest_of_each_set_over_face": 1.03,
+   "d0_set_face_mean_over_face": 1.01,
+   "d0_set_face_max_over_face": 1.33,
+   "along_crest_top_wave": {
+    "p10": 3.4,
+    "median": 3.85,
+    "p90": 4.33,
+    "over_intended_x0": 0.95
+   }
+  },
+  "rhythm": {
+   "period": [
+    14.8,
+    14.8
+   ],
+   "mean_wave_interval_s": [
+    11.0,
+    14.8
+   ],
+   "set_every_min": [
+    8.5,
+    8.51
+   ],
+   "set_every_p10": [
+    1.7,
+    2.12
+   ],
+   "set_every_p90": [
+    18.4,
+    16.13
+   ],
+   "waves_per_set": [
+    2.8,
+    2.8
+   ],
+   "small_face": [
+    2.2,
+    2.228
+   ],
+   "small_every_s": [
+    22,
+    16.158
+   ],
+   "biggest_hour": [
+    4.0,
+    4.374
+   ],
+   "share_below_worth": [
+    0.45,
+    0.0
+   ],
+   "share_in_sets": [
+    null,
+    0.081
+   ],
+   "lowest_wave_over_face": 0.56,
+   "sets_per_cycle": 10,
+   "cycle_waves": 345
+  },
+  "break": {
+   "max_face": 4.075,
+   "at_from_bank_m": -18.65,
+   "t_s": 1.5,
+   "depth": 4.859,
+   "H_over_h": 0.84,
+   "white_onset_from_bank_m": -24.65,
+   "white_lag_m": -6.0,
+   "white_lag_s": -1.0,
+   "face_at_white_onset_over_max": 0.98,
+   "beach_slope": 0.024,
+   "xi0": 0.31,
+   "xib": 0.25,
+   "battjes": "spilling",
+   "scene": "plunging",
+   "local_slope": 0.024,
+   "xi0_local": 0.3
+  },
+  "build": {
+   "designed_shoal": [
+    [
+     0,
+     1,
+     4.871
+    ],
+    [
+     25,
+     0.866,
+     5.208
+    ],
+    [
+     50,
+     0.823,
+     5.807
+    ],
+    [
+     100,
+     0.785,
+     6.259
+    ],
+    [
+     150,
+     0.753,
+     6.762
+    ],
+    [
+     200,
+     0.725,
+     7.345
+    ]
+   ],
+   "rows": [
+    [
+     25,
+     0.92,
+     0.98,
+     23.5,
+     5.18
+    ],
+    [
+     50,
+     0.8,
+     0.96,
+     23.0,
+     5.72
+    ],
+    [
+     100,
+     0.8,
+     0.94,
+     26.8,
+     6.26
+    ],
+    [
+     150,
+     0.79,
+     0.92,
+     22.0,
+     6.71
+    ],
+    [
+     200,
+     0.76,
+     0.9,
+     18.7,
+     7.32
+    ]
+   ],
+   "steep_at_max_face": 70.56,
+   "steepest_2s_before": 71.984,
+   "steepest_1s_after": 70.56
+  },
+  "bore": {
+   "half_at_m": 51.9,
+   "L_break": 102.2,
+   "half_in_L": 0.51,
+   "rows_H_over_Hmax_and_H_over_h": [
+    [
+     10,
+     0.91,
+     0.83
+    ],
+    [
+     20,
+     0.81,
+     0.81
+    ],
+    [
+     40,
+     0.57,
+     0.71
+    ],
+    [
+     60,
+     0.41,
+     0.65
+    ]
+   ]
+  },
+  "foam": {
+   "life_s": 11,
+   "points": [
+    [
+     15,
+     2.3,
+     7.3,
+     0.494
+    ],
+    [
+     30,
+     2.2,
+     6.7,
+     0.675
+    ],
+    [
+     50,
+     1.7,
+     5.6,
+     1
+    ]
+   ]
+  },
+  "peel": {
+   "onset_spread_s": 6.2,
+   "share_within_1s": 0.39,
+   "share_within_2s": 0.64,
+   "median_speed_ms": 9.5,
+   "p25_speed": 5.0,
+   "p75_speed": 26.2,
+   "crest_speed": 6.9,
+   "peel_angle_deg": 36.0,
+   "separate_starts": 5,
+   "starts_at_x": [
+    -59.813,
+    -41.813,
+    -16.313,
+    23.438,
+    53.438
+   ],
+   "columns": 160
+  },
+  "lip": {
+   "pitching": 1,
+   "forecast_throws": 0.85,
+   "columns_throwing": "203/218",
+   "weight_at_leave_median": 0.86,
+   "sheet_root_thick_over_H": 0.137,
+   "sheet_median_thick_over_H": 0.043,
+   "lab_column_x": 14.73,
+   "lab_H": 3.175,
+   "face_deg_max_t0_1.3": 48.9,
+   "tip_landing_ahead_H": 0.766,
+   "tip_landing_y_H": 0.054,
+   "tip_thick_H": 0.0064,
+   "tube_box_w_h_H": [
+    0.3,
+    0.345
+   ],
+   "tube_box_ratio": 0.87,
+   "tube_ellipse_ratio": 11.56,
+   "tube_area_H2": 0.0142,
+   "white_over_crest_H": 0.3,
+   "front_length_H": [
+    2.38,
+    2.13,
+    1.93
+   ],
+   "face_height_lab_H": 1.035
+  }
+ },
+ {
+  "case": "amado-0104-15",
+  "forecast": {
+   "face": 1.7,
+   "period": 9.9,
+   "closeouts": 0.21,
+   "throws": 0.47,
+   "walls": 1,
+   "rhythm": [
+    6.7,
+    1.3,
+    14.5,
+    2.6,
+    1.1,
+    17,
+    2.1,
+    0
+   ],
+   "incidence": [
+    8.46,
+    2.39
+   ]
+  },
+  "scene": {
+   "face": 1.7,
+   "period": 9.9,
+   "pitching": 0.714,
+   "between": 0.647,
+   "interval_s": 402,
+   "closing": 0.21,
+   "uneven": 0.256
+  },
+  "face": {
+   "top_wave": {
+    "group": 1.221,
+    "intended": 2.075,
+    "rendered_max": 2.014,
+    "ratio_to_forecast": 1.18,
+    "ratio_to_intended": 0.97
+   },
+   "set_waves_tracked": [
+    [
+     106,
+     0.863,
+     1.467,
+     1.589
+    ],
+    [
+     107,
+     0.938,
+     1.595,
+     1.675
+    ],
+    [
+     108,
+     0.921,
+     1.566,
+     1.593
+    ],
+    [
+     109,
+     1.221,
+     2.075,
+     2.014
+    ]
+   ],
+   "set_waves_mean_ratio_to_intended": 1.03,
+   "biggest_of_each_set_over_face": 1.02,
+   "d0_set_face_mean_over_face": 0.96,
+   "d0_set_face_max_over_face": 1.15,
+   "along_crest_top_wave": {
+    "p10": 1.72,
+    "median": 2.02,
+    "p90": 2.41,
+    "over_intended_x0": 0.97
+   }
+  },
+  "rhythm": {
+   "period": [
+    9.9,
+    9.899
+   ],
+   "mean_wave_interval_s": [
+    8.4,
+    9.899
+   ],
+   "set_every_min": [
+    6.7,
+    13.398
+   ],
+   "set_every_p10": [
+    1.3,
+    2.97
+   ],
+   "set_every_p90": [
+    14.5,
+    24.32
+   ],
+   "waves_per_set": [
+    2.6,
+    2.6
+   ],
+   "small_face": [
+    1.1,
+    1.044
+   ],
+   "small_every_s": [
+    17,
+    10.254
+   ],
+   "biggest_hour": [
+    2.1,
+    1.952
+   ],
+   "share_below_worth": [
+    0.45,
+    0.0
+   ],
+   "share_in_sets": [
+    null,
+    0.042
+   ],
+   "lowest_wave_over_face": 0.52,
+   "sets_per_cycle": 5,
+   "cycle_waves": 406
+  },
+  "break": {
+   "max_face": 2.008,
+   "at_from_bank_m": -17.15,
+   "t_s": 0.5,
+   "depth": 2.862,
+   "H_over_h": 0.7,
+   "white_onset_from_bank_m": 0.45,
+   "white_lag_m": 17.6,
+   "white_lag_s": 4.5,
+   "face_at_white_onset_over_max": 0.75,
+   "beach_slope": 0.02,
+   "xi0": 0.23,
+   "xib": 0.19,
+   "battjes": "spilling",
+   "scene": "plunging",
+   "local_slope": 0.039,
+   "xi0_local": 0.45
+  },
+  "build": {
+   "designed_shoal": [
+    [
+     0,
+     1,
+     2.625
+    ],
+    [
+     25,
+     0.749,
+     3.713
+    ],
+    [
+     50,
+     0.711,
+     4.305
+    ],
+    [
+     100,
+     0.665,
+     5.354
+    ],
+    [
+     150,
+     0.639,
+     5.715
+    ],
+    [
+     200,
+     0.625,
+     6.263
+    ]
+   ],
+   "rows": [
+    [
+     25,
+     0.77,
+     0.93,
+     24.1,
+     3.79
+    ],
+    [
+     50,
+     0.76,
+     0.9,
+     15.3,
+     4.33
+    ],
+    [
+     100,
+     0.72,
+     0.85,
+     13.6,
+     5.38
+    ],
+    [
+     150,
+     0.65,
+     0.84,
+     12.7,
+     5.74
+    ],
+    [
+     200,
+     0.7,
+     0.82,
+     13.3,
+     6.3
+    ]
+   ],
+   "steep_at_max_face": 39.952,
+   "steepest_2s_before": 39.952,
+   "steepest_1s_after": 52.624
+  },
+  "bore": {
+   "half_at_m": 35.6,
+   "L_break": 52.5,
+   "half_in_L": 0.68,
+   "rows_H_over_Hmax_and_H_over_h": [
+    [
+     10,
+     0.83,
+     0.71
+    ],
+    [
+     20,
+     0.6,
+     0.59
+    ],
+    [
+     40,
+     0.45,
+     0.54
+    ],
+    [
+     60,
+     0.31,
+     0.51
+    ]
+   ]
+  },
+  "foam": {
+   "life_s": 9.358,
+   "points": [
+    [
+     5,
+     0.1,
+     0.5,
+     0.028
+    ],
+    [
+     15,
+     1.7,
+     5.3,
+     0.084
+    ],
+    [
+     30,
+     1.7,
+     5.4,
+     0.793
+    ],
+    [
+     50,
+     1.7,
+     4.4,
+     0.917
+    ]
+   ]
+  },
+  "peel": {
+   "onset_spread_s": 12.8,
+   "share_within_1s": 0.08,
+   "share_within_2s": 0.09,
+   "median_speed_ms": 3.6,
+   "p25_speed": 2.6,
+   "p75_speed": 8.0,
+   "crest_speed": 5.3,
+   "peel_angle_deg": 56.0,
+   "separate_starts": 4,
+   "starts_at_x": [
+    -38.813,
+    -9.563,
+    29.438,
+    59.438
+   ],
+   "columns": 160
+  },
+  "lip": {
+   "pitching": 0.714,
+   "forecast_throws": 0.47,
+   "columns_throwing": "96/218",
+   "weight_at_leave_median": 0.52,
+   "sheet_root_thick_over_H": 0.075,
+   "sheet_median_thick_over_H": 0.023,
+   "lab_column_x": -5.37,
+   "lab_H": 1.9,
+   "face_deg_max_t0_1.3": 41.4,
+   "tip_landing_ahead_H": 0.495,
+   "tip_landing_y_H": 0.217,
+   "tip_thick_H": 0.0032,
+   "tube_box_w_h_H": null,
+   "tube_box_ratio": null,
+   "tube_ellipse_ratio": null,
+   "tube_area_H2": null,
+   "white_over_crest_H": 0.39,
+   "front_length_H": [
+    3.95,
+    3.99,
+    3.75
+   ],
+   "face_height_lab_H": 1.11
+  }
+ },
+ {
+  "case": "zavial-point-0102-12",
+  "forecast": {
+   "face": 2.15,
+   "period": 12.0,
+   "closeouts": 0.0,
+   "throws": 0.64,
+   "walls": null,
+   "rhythm": [
+    6.6,
+    1.3,
+    14.3,
+    2.7,
+    1.4,
+    17,
+    2.7,
+    0
+   ],
+   "incidence": [
+    11.29,
+    2.79
+   ]
+  },
+  "scene": {
+   "face": 2.15,
+   "period": 12,
+   "pitching": 1,
+   "between": 0.651,
+   "interval_s": 396,
+   "closing": 0,
+   "uneven": 0.286
+  },
+  "face": {
+   "top_wave": {
+    "group": 1.224,
+    "intended": 2.631,
+    "rendered_max": 2.61,
+    "ratio_to_forecast": 1.21,
+    "ratio_to_intended": 0.99
+   },
+   "set_waves_tracked": [
+    [
+     86,
+     0.863,
+     1.855,
+     2.125
+    ],
+    [
+     87,
+     0.934,
+     2.008,
+     2.081
+    ],
+    [
+     88,
+     0.918,
+     1.974,
+     2.089
+    ],
+    [
+     89,
+     1.224,
+     2.631,
+     2.61
+    ]
+   ],
+   "set_waves_mean_ratio_to_intended": 1.06,
+   "biggest_of_each_set_over_face": 1.03,
+   "d0_set_face_mean_over_face": 0.99,
+   "d0_set_face_max_over_face": 1.34,
+   "along_crest_top_wave": {
+    "p10": 1.86,
+    "median": 2.35,
+    "p90": 2.9,
+    "over_intended_x0": 0.89
+   }
+  },
+  "rhythm": {
+   "period": [
+    12.0,
+    12.002
+   ],
+   "mean_wave_interval_s": [
+    8.4,
+    12.002
+   ],
+   "set_every_min": [
+    6.6,
+    7.333
+   ],
+   "set_every_p10": [
+    1.3,
+    2.12
+   ],
+   "set_every_p90": [
+    14.3,
+    14.4
+   ],
+   "waves_per_set": [
+    2.7,
+    2.667
+   ],
+   "small_face": [
+    1.4,
+    1.371
+   ],
+   "small_every_s": [
+    17,
+    12.984
+   ],
+   "biggest_hour": [
+    2.7,
+    2.882
+   ],
+   "share_below_worth": [
+    0.45,
+    0.0
+   ],
+   "share_in_sets": [
+    null,
+    0.076
+   ],
+   "lowest_wave_over_face": 0.52,
+   "sets_per_cycle": 9,
+   "cycle_waves": 330
+  },
+  "break": {
+   "max_face": 2.607,
+   "at_from_bank_m": -38.65,
+   "t_s": -3,
+   "depth": 4.494,
+   "H_over_h": 0.58,
+   "white_onset_from_bank_m": -9.85,
+   "white_lag_m": 28.8,
+   "white_lag_s": 5.5,
+   "face_at_white_onset_over_max": 0.86,
+   "beach_slope": 0.059,
+   "xi0": 0.75,
+   "xib": 0.6,
+   "battjes": "plunging",
+   "scene": "plunging",
+   "local_slope": 0.046,
+   "xi0_local": 0.59
+  },
+  "build": {
+   "designed_shoal": [
+    [
+     0,
+     1,
+     3.349
+    ],
+    [
+     25,
+     0.85,
+     4.71
+    ],
+    [
+     50,
+     0.835,
+     5.656
+    ],
+    [
+     100,
+     0.758,
+     8.185
+    ],
+    [
+     150,
+     0.703,
+     9.705
+    ],
+    [
+     200,
+     0.681,
+     10.87
+    ]
+   ],
+   "rows": [
+    [
+     25,
+     0.76,
+     0.96,
+     13.2,
+     5.3
+    ],
+    [
+     50,
+     0.84,
+     0.91,
+     14.7,
+     6.6
+    ],
+    [
+     100,
+     0.84,
+     0.84,
+     15.2,
+     8.99
+    ],
+    [
+     150,
+     0.85,
+     0.82,
+     15.3,
+     10.15
+    ],
+    [
+     200,
+     0.8,
+     0.79,
+     9.7,
+     11.35
+    ]
+   ],
+   "steep_at_max_face": 23.199,
+   "steepest_2s_before": 26.409,
+   "steepest_1s_after": 23.199
+  },
+  "bore": {
+   "half_at_m": 55.9,
+   "L_break": 79.7,
+   "half_in_L": 0.7,
+   "rows_H_over_Hmax_and_H_over_h": [
+    [
+     10,
+     0.92,
+     0.57
+    ],
+    [
+     20,
+     0.92,
+     0.77
+    ],
+    [
+     40,
+     0.76,
+     0.88
+    ],
+    [
+     60,
+     0.42,
+     0.99
+    ]
+   ]
+  },
+  "foam": {
+   "life_s": 10.878,
+   "points": [
+    [
+     5,
+     1.6,
+     6,
+     0.131
+    ],
+    [
+     15,
+     1.9,
+     5.8,
+     0.097
+    ],
+    [
+     30,
+     1.8,
+     3.7,
+     0.065
+    ]
+   ]
+  },
+  "peel": {
+   "onset_spread_s": 11.4,
+   "share_within_1s": 0.07,
+   "share_within_2s": 0.21,
+   "median_speed_ms": 8.3,
+   "p25_speed": 2.9,
+   "p75_speed": 25.8,
+   "crest_speed": 6.6,
+   "peel_angle_deg": 39.0,
+   "separate_starts": 3,
+   "starts_at_x": [
+    -52.313,
+    -25.313,
+    9.938
+   ],
+   "columns": 82
+  },
+  "lip": {
+   "pitching": 1,
+   "forecast_throws": 0.64,
+   "columns_throwing": "84/218",
+   "weight_at_leave_median": 0.4,
+   "sheet_root_thick_over_H": 0.104,
+   "sheet_median_thick_over_H": 0.033,
+   "lab_column_x": 10.05,
+   "lab_H": 1.876,
+   "face_deg_max_t0_1.3": 50.5,
+   "tip_landing_ahead_H": 0.752,
+   "tip_landing_y_H": 0.113,
+   "tip_thick_H": 0.005,
+   "tube_box_w_h_H": [
+    0.39,
+    0.33
+   ],
+   "tube_box_ratio": 1.18,
+   "tube_ellipse_ratio": 9.85,
+   "tube_area_H2": 0.0166,
+   "white_over_crest_H": -0.465,
+   "front_length_H": [
+    1.74,
+    1.56,
+    1.92
+   ],
+   "face_height_lab_H": 1.11
+  }
+ },
+ {
+  "case": "zavial-point-0105-15",
+  "forecast": {
+   "face": 1.17,
+   "period": 9.8,
+   "closeouts": 0.0,
+   "throws": 0.24,
+   "walls": null,
+   "rhythm": [
+    6.7,
+    1.3,
+    14.3,
+    2.6,
+    0.8,
+    18,
+    1.4,
+    0
+   ],
+   "incidence": [
+    9.15,
+    4.91
+   ]
+  },
+  "scene": {
+   "face": 1.17,
+   "period": 9.8,
+   "pitching": 0,
+   "between": 0.684,
+   "interval_s": 402,
+   "closing": 0,
+   "uneven": 0.306
+  },
+  "face": {
+   "top_wave": {
+    "group": 1.221,
+    "intended": 1.428,
+    "rendered_max": 1.681,
+    "ratio_to_forecast": 1.44,
+    "ratio_to_intended": 1.18
+   },
+   "set_waves_tracked": [
+    [
+     106,
+     0.863,
+     1.01,
+     1.302
+    ],
+    [
+     107,
+     0.938,
+     1.098,
+     1.376
+    ],
+    [
+     108,
+     0.921,
+     1.078,
+     1.502
+    ],
+    [
+     109,
+     1.221,
+     1.428,
+     1.681
+    ]
+   ],
+   "set_waves_mean_ratio_to_intended": 1.28,
+   "biggest_of_each_set_over_face": 1.02,
+   "d0_set_face_mean_over_face": 1.0,
+   "d0_set_face_max_over_face": 1.3,
+   "along_crest_top_wave": {
+    "p10": 1.15,
+    "median": 1.57,
+    "p90": 1.89,
+    "over_intended_x0": 1.1
+   }
+  },
+  "rhythm": {
+   "period": [
+    9.8,
+    9.8
+   ],
+   "mean_wave_interval_s": [
+    8.3,
+    9.8
+   ],
+   "set_every_min": [
+    6.7,
+    6.697
+   ],
+   "set_every_p10": [
+    1.3,
+    1.57
+   ],
+   "set_every_p90": [
+    14.3,
+    12.58
+   ],
+   "waves_per_set": [
+    2.6,
+    2.7
+   ],
+   "small_face": [
+    0.8,
+    0.797
+   ],
+   "small_every_s": [
+    18,
+    10.518
+   ],
+   "biggest_hour": [
+    1.4,
+    1.521
+   ],
+   "share_below_worth": [
+    0.47,
+    0.0
+   ],
+   "share_in_sets": [
+    null,
+    0.066
+   ],
+   "lowest_wave_over_face": 0.56,
+   "sets_per_cycle": 10,
+   "cycle_waves": 410
+  },
+  "break": {
+   "max_face": 1.669,
+   "at_from_bank_m": -13.55,
+   "t_s": -0.5,
+   "depth": 2.142,
+   "H_over_h": 0.78,
+   "white_onset_from_bank_m": 1.15,
+   "white_lag_m": 14.7,
+   "white_lag_s": 4.0,
+   "face_at_white_onset_over_max": 0.63,
+   "beach_slope": 0.062,
+   "xi0": 0.89,
+   "xib": 0.7,
+   "battjes": "plunging",
+   "scene": "spilling",
+   "local_slope": 0.067,
+   "xi0_local": 0.97
+  },
+  "build": {
+   "designed_shoal": [
+    [
+     0,
+     1,
+     1.83
+    ],
+    [
+     25,
+     0.928,
+     3.004
+    ],
+    [
+     50,
+     0.902,
+     4.592
+    ],
+    [
+     100,
+     0.841,
+     6.709
+    ],
+    [
+     150,
+     0.768,
+     8.94
+    ],
+    [
+     200,
+     0.745,
+     10.191
+    ]
+   ],
+   "rows": [
+    [
+     25,
+     0.77,
+     0.85,
+     31.5,
+     4.02
+    ],
+    [
+     50,
+     0.74,
+     0.82,
+     12.6,
+     4.67
+    ],
+    [
+     100,
+     0.74,
+     0.74,
+     10.4,
+     7.03
+    ],
+    [
+     150,
+     0.67,
+     0.7,
+     10.7,
+     9.06
+    ],
+    [
+     200,
+     0.52,
+     0.68,
+     7.2,
+     10.31
+    ]
+   ],
+   "steep_at_max_face": 14.603,
+   "steepest_2s_before": 21.619,
+   "steepest_1s_after": 20.05
+  },
+  "bore": {
+   "half_at_m": 22.3,
+   "L_break": 44.9,
+   "half_in_L": 0.5,
+   "rows_H_over_Hmax_and_H_over_h": [
+    [
+     10,
+     0.78,
+     0.77
+    ],
+    [
+     20,
+     0.56,
+     1.05
+    ],
+    [
+     40,
+     null,
+     null
+    ],
+    [
+     60,
+     null,
+     null
+    ]
+   ]
+  },
+  "foam": {
+   "life_s": 6.463,
+   "points": [
+    [
+     15,
+     1.5,
+     5.1,
+     0.082
+    ]
+   ]
+  },
+  "peel": {
+   "onset_spread_s": 6.9,
+   "share_within_1s": 0.13,
+   "share_within_2s": 0.22,
+   "median_speed_ms": 3.6,
+   "p25_speed": 1.2,
+   "p75_speed": 10.1,
+   "crest_speed": 4.6,
+   "peel_angle_deg": 52.0,
+   "separate_starts": 2,
+   "starts_at_x": [
+    -14.813,
+    0.188
+   ],
+   "columns": 23
+  },
+  "lip": {
+   "pitching": 0,
+   "forecast_throws": 0.24,
+   "columns_throwing": "0/218",
+   "weight_at_leave_median": 0,
+   "sheet_root_thick_over_H": null,
+   "sheet_median_thick_over_H": null
+  }
+ },
+ {
+  "case": "praia-da-rocha-0103-12",
+  "forecast": {
+   "face": 0.78,
+   "period": 12.1,
+   "closeouts": 0.22,
+   "throws": 0.09,
+   "walls": 1,
+   "rhythm": [
+    7.6,
+    1.5,
+    16.3,
+    2.7,
+    0.7,
+    99,
+    1.0,
+    1
+   ],
+   "incidence": [
+    10.01,
+    2.9
+   ]
+  },
+  "scene": {
+   "face": 0.78,
+   "period": 12.1,
+   "pitching": 0,
+   "between": 0.84,
+   "interval_s": 456,
+   "closing": 0.22,
+   "uneven": 0.259
+  },
+  "face": {
+   "top_wave": {
+    "group": 1.224,
+    "intended": 0.954,
+    "rendered_max": 1.112,
+    "ratio_to_forecast": 1.43,
+    "ratio_to_intended": 1.17
+   },
+   "set_waves_tracked": [
+    [
+     98,
+     0.863,
+     0.673,
+     0.757
+    ],
+    [
+     99,
+     0.934,
+     0.728,
+     0.885
+    ],
+    [
+     100,
+     0.918,
+     0.716,
+     0.825
+    ],
+    [
+     101,
+     1.224,
+     0.954,
+     1.112
+    ],
+    [
+     103,
+     0.872,
+     0.68,
+     0.838
+    ]
+   ],
+   "set_waves_mean_ratio_to_intended": 1.18,
+   "biggest_of_each_set_over_face": 1.03,
+   "d0_set_face_mean_over_face": 0.92,
+   "d0_set_face_max_over_face": 1.24,
+   "along_crest_top_wave": {
+    "p10": 0.88,
+    "median": 1.03,
+    "p90": 1.13,
+    "over_intended_x0": 1.08
+   }
+  },
+  "rhythm": {
+   "period": [
+    12.1,
+    11.973
+   ],
+   "mean_wave_interval_s": [
+    9.6,
+    11.973
+   ],
+   "set_every_min": [
+    7.6,
+    8.448
+   ],
+   "set_every_p10": [
+    1.5,
+    2.02
+   ],
+   "set_every_p90": [
+    16.3,
+    15.0
+   ],
+   "waves_per_set": [
+    2.7,
+    19.444
+   ],
+   "small_face": [
+    0.7,
+    0.635
+   ],
+   "small_every_s": [
+    99,
+    152.057
+   ],
+   "biggest_hour": [
+    1.0,
+    0.967
+   ],
+   "share_below_worth": [
+    0.85,
+    0.2
+   ],
+   "share_in_sets": [
+    null,
+    0.461
+   ],
+   "lowest_wave_over_face": 0.1,
+   "sets_per_cycle": 9,
+   "cycle_waves": 377
+  },
+  "break": {
+   "max_face": 1.099,
+   "at_from_bank_m": -24.35,
+   "t_s": -6,
+   "depth": 2.485,
+   "H_over_h": 0.44,
+   "white_onset_from_bank_m": 1.35,
+   "white_lag_m": 25.7,
+   "white_lag_s": 8.5,
+   "face_at_white_onset_over_max": 0.78,
+   "beach_slope": 0.085,
+   "xi0": 2.06,
+   "xib": 1.45,
+   "battjes": "plunging",
+   "scene": "spilling",
+   "local_slope": 0.013,
+   "xi0_local": 0.32
+  },
+  "build": {
+   "designed_shoal": [
+    [
+     0,
+     1,
+     1.228
+    ],
+    [
+     25,
+     0.943,
+     2.432
+    ],
+    [
+     50,
+     0.92,
+     1.606
+    ],
+    [
+     100,
+     0.926,
+     1.24
+    ],
+    [
+     150,
+     0.874,
+     2.593
+    ],
+    [
+     200,
+     0.712,
+     3.546
+    ]
+   ],
+   "rows": [
+    [
+     25,
+     0.72,
+     1.1,
+     16.1,
+     1.71
+    ],
+    [
+     50,
+     0.92,
+     1.24,
+     13.5,
+     1.04
+    ],
+    [
+     100,
+     0.82,
+     1.08,
+     16.6,
+     1.83
+    ],
+    [
+     150,
+     null
+    ],
+    [
+     200,
+     null
+    ]
+   ],
+   "steep_at_max_face": 22.822,
+   "steepest_2s_before": 23.886,
+   "steepest_1s_after": 22.822
+  },
+  "bore": {
+   "half_at_m": 28.2,
+   "L_break": 59.7,
+   "half_in_L": 0.47,
+   "rows_H_over_Hmax_and_H_over_h": [
+    [
+     10,
+     0.83,
+     0.33
+    ],
+    [
+     20,
+     0.76,
+     0.46
+    ],
+    [
+     40,
+     null,
+     null
+    ],
+    [
+     60,
+     null,
+     null
+    ]
+   ]
+  },
+  "foam": {
+   "life_s": 4.503,
+   "points": []
+  },
+  "peel": {
+   "onset_spread_s": 3.7,
+   "share_within_1s": 0.32,
+   "share_within_2s": 0.53,
+   "median_speed_ms": 9.1,
+   "p25_speed": 5.8,
+   "p75_speed": 23.5,
+   "crest_speed": 4.9,
+   "peel_angle_deg": 28.0,
+   "separate_starts": 4,
+   "starts_at_x": [
+    -53.063,
+    6.188,
+    30.188,
+    59.438
+   ],
+   "columns": 106
+  },
+  "lip": {
+   "pitching": 0,
+   "forecast_throws": 0.09,
+   "columns_throwing": "0/218",
+   "weight_at_leave_median": 0,
+   "sheet_root_thick_over_H": null,
+   "sheet_median_thick_over_H": null
+  }
+ }
+]
