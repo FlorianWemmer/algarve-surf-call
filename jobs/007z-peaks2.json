@@ -1,13 +1,16 @@
 {
  "defaults": {
-  "build": "origin/gpu/peaks",
+  "build": [
+   "origin/gpu/ship-r6",
+   "origin/gpu/peaks-r6"
+  ],
   "size": "390x844",
   "raw": true
  },
  "jobs": [
   {
    "type": "translate",
-   "build": "origin/gpu/peaks",
+   "build": "origin/gpu/peaks-r6",
    "keep": true
   },
   {
