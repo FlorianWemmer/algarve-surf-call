@@ -120,7 +120,7 @@ function LAB() {
 
   // ---- a section measured. Pixels (x, y from the top); metres z (shoreward) and y (up); the results in H from the crest
   // root (z) and still water (y). The sea is a surface seen edge on, so the water is what lies below its top in a column.
-  function measure(view,m,root,H,tip) {
+  function measure(view,m,root,H,tip,flies) {
     const {w,h}=view, zOf=px=>view.zmin+(px+.5)/w*view.zs, yOf=py=>view.ztop-(py+.5)/h*view.ys;
     const pz=z=>(z-view.zmin)/view.zs*w-.5;
     const {sea,lip,heap,spray}=m, any=new Uint8Array(w*h), water=new Uint8Array(w*h), top=new Int32Array(w).fill(-1);
@@ -156,11 +156,12 @@ function LAB() {
       }
     }
     // Tube: air under the lip with water or white below it in the same column, from 0.3 H behind the root to past the
-    // tip, and no lower than the tip while the tip flies (the mouth's chord, level at the tip); its largest piece.
+    // tip, and no lower than the tip while the tip flies (state 1: the mouth's chord, level at the tip). A landed or
+    // splashing tip (state 2, 3) cuts nothing, or the air of the splash-up is lost from the tube. Its largest piece.
     // Bounding box, area, and the ellipse of the same second moments (axes, degrees). closed: the share of it that the
     // border cannot reach without crossing water, lip or white. tip_gap: from the tip down to the water below it.
     const pocket=new Uint8Array(w*h), x1=clampX(pz((tip ? Math.max(tip[2],root[2]) : root[2]+H)+.2*H));
-    const floorY=tip ? Math.min(h,Math.round((view.ztop-tip[1])/view.ys*h)) : h;
+    const floorY=tip && flies ? Math.min(h,Math.round((view.ztop-tip[1])/view.ys*h)) : h;
     for (let x=clampX(pz(root[2]-.3*H));x<=x1;x++) {
       let y=0; while (y<h && !at(lip,x,y)) y++;
       if (y>=h) continue;
@@ -302,7 +303,7 @@ function LAB() {
       for (const part of ['sea','lip','heap','spray']) masks[part]=await sideShot(L,view,part);
       const sheet=await sheetState(L,col), last=sheet[sheet.length-1], flying=last.state>.5;
       const tip=flying ? last.at : null;
-      const meas=measure(view,masks,root,H,tip);
+      const meas=measure(view,masks,root,H,tip,Math.abs(last.state-1)<.5);
       sideS+=(performance.now()-a)/1000;
       const tn=(clock-zero)/T;
       const row={i,t:+tn.toFixed(3),s:+(clock-zero).toFixed(3),at:+(clock-base).toFixed(3),steps:st,valid:k.valid,t_read:+k.t.toFixed(3),throws:+k.throws.toFixed(3),
