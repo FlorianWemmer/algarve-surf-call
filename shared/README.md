@@ -13,17 +13,17 @@
 
 - Cabanas Velhas: +35%
 - Zavial: +34%
+- Zavial point: +28%
 - Mareta: -27%
-- Zavial point: +27%
 - Martinhal: -23%
 - Beliche: +22%
-- Meia Praia: +6%
+- Praia da Rocha: +8%
+- Meia Praia: +7%
 - Barranco: +6%
 - Ingrina: +6%
 - Salema: +6%
 - Burgau: +6%
 - Porto de Mós: +6%
 - Vau: +6%
-- Praia da Rocha: +6%
-- Arrifana: +5%
-- Tonel: +4%
+- Arrifana: +6%
+- Tonel: +5%
