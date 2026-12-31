@@ -1,6 +1,9 @@
 """Forecast against the rendered wave, per case, from the outputs of wavecheck.js and the wave lab (lab.js).
 
-    python3 research/lab/wavecheck/analyse.py [WORK=~/surf-gpu-work/wavecheck]
+    python3 research/lab/wavecheck/analyse.py [WORK=~/surf-gpu-work/wavecheck] [CHECKOUT=the checkout this file is in]
+
+CHECKOUT is the checkout whose page was measured: its web/index.html gives the page data and its engine/ the forecast's
+mean wave interval (sets.py), so the scripts can run from one checkout against the build of another.
 
 Reads <WORK>/pagedata.json (the page's data; taken from web/index.html of this checkout if missing), <WORK>/<case>/wavecheck.json and <WORK>/lab/<case>-fine/lab.json.
 Writes <WORK>/summary.json and prints one block per case.
@@ -8,6 +11,7 @@ Writes <WORK>/summary.json and prints one block per case.
 import json, math, os, statistics as st, sys
 
 WORK = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/surf-gpu-work/wavecheck")
+CHECKOUT = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
 CASES = [("arrifana", "2027-01-05", 9), ("arrifana", "2027-01-01", 11), ("amado", "2027-01-01", 10), ("amado", "2027-01-04", 15),
          ("zavial-point", "2027-01-02", 12), ("zavial-point", "2027-01-05", 15), ("praia-da-rocha", "2027-01-03", 12)]
 G = 9.81
@@ -39,8 +43,7 @@ def depth_at(bed, z):
 def engine_rhythm(cases):
     """The forecast's mean time between waves (sets.rhythm wave_every), from the engine on the same forecast pull."""
     try:
-        here = os.path.dirname(os.path.abspath(__file__))
-        sys.path.insert(0, os.path.join(here, "../../../engine"))
+        sys.path.insert(0, os.path.join(CHECKOUT, "engine"))
         from datetime import date
         import model, learn, sets
         raw = model.load()
@@ -70,6 +73,10 @@ def case(D, spot, day, hour, eng=None):
                                 "ratio_to_forecast": r(top["max_face_before_break"] / face), "ratio_to_intended": r(top["max_face_before_break"] / top["intended"])},
                    "set_waves_tracked": [[v["n"], v["group"], v["intended"], v["max_face_before_break"]] for v in sets],
                    "set_waves_mean_ratio_to_intended": r(st.mean(v["max_face_before_break"] / v["intended"] for v in sets)) if sets else None,
+                   # before any lip leaves (1 s before the white): the face as it stands up, against the set plan (face x group)
+                   "top_pre_over_plan": r(top["max_face_pre"] / (face * top["group"])) if top.get("max_face_pre") else None,
+                   "top_pre_over_forecast": r(top["max_face_pre"] / face) if top.get("max_face_pre") else None,
+                   "set_waves_pre_over_plan": r(st.mean(v["max_face_pre"] / (face * v["group"]) for v in sets)) if sets and all(v.get("max_face_pre") for v in sets) else None,
                    "biggest_of_each_set_over_face": r(st.mean(max(info["heights"][4 * k:4 * k + 4]) for k in range(10) if info["plan"][20])),
                    "d0_set_face_mean_over_face": r(w["sets"]["set_face_mean"] / face), "d0_set_face_max_over_face": r(w["sets"]["set_face_max"] / face)}
     cols = [c for c in w["peel"]["columns"] if abs(c[0]) <= 60 and c[2]]
@@ -90,6 +97,8 @@ def case(D, spot, day, hour, eng=None):
                      "small_every_s": [rh[5] if len(rh) > 5 else None, s["small_every_s"]], "biggest_hour": [rh[6] if len(rh) > 6 else None, s["biggest_per_hour"]],
                      "share_below_worth": [r(1 - worth), r(sum(h < low for h in s["heights"]) / len(s["heights"]))], "share_in_sets": [None, s["share_big"]],
                      "lowest_wave_over_face": r(min(s["heights"])),
+                     "zero_crossings_per_cycle": [s["cycle"], (s.get("crossings") or {}).get("waves")],
+                     "share_below_half_face": [r(1 - share(.5)), r(sum(h < .5 for h in s["heights"]) / len(s["heights"]))],
                      "sets_per_cycle": s["sets"], "cycle_waves": s["cycle"]}
     # ---- 3/4/6 from the track of the highest wave at x=0: [t, z from the bank, crest y, face, steepest front deg, breaking] ----
     tr, bed, bank = w["topTracks"][0], info["bed"], x0["bank"]
@@ -180,6 +189,9 @@ def case(D, spot, day, hour, eng=None):
     lab = f"{WORK}/lab/{name}-fine/lab.json"
     if os.path.exists(lab):
         L = json.load(open(lab))
+    if os.path.exists(lab) and "moments" not in L:              # a wave that does not throw: the lab finds no column
+        out["lip"]["lab"] = (L.get("error") or "no result")[:120]
+    elif os.path.exists(lab):
         ms = [q for q in L["moments"] if q["t"] <= 1.3]
         landed = next((q for q in L["moments"] if q.get("tip") and q["tip"]["state"] == 2), None)
         tubes = [q["tube"] for q in L["moments"] if q.get("tube")]
@@ -200,11 +212,17 @@ def case(D, spot, day, hour, eng=None):
 def main():
     if not os.path.exists(f"{WORK}/pagedata.json"):              # the page's data, from the page the cases were measured on
         import re
-        page = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../web/index.html"), encoding="utf-8").read()
+        page = open(os.path.join(CHECKOUT, "web/index.html"), encoding="utf-8").read()
         open(f"{WORK}/pagedata.json", "w").write(re.search(r'<script id="data" type="application/json">(.*?)</script>', page, re.S).group(1))
     D = json.load(open(f"{WORK}/pagedata.json"))
-    eng = engine_rhythm(CASES)
-    res = [case(D, *c, eng=eng) for c in CASES]
+    # only the cases that were measured (and did not fail)
+    path = lambda c: f"{WORK}/{c[0]}-{c[1][5:7]}{c[1][8:10]}-{c[2]}/wavecheck.json"
+    done = [c for c in CASES if os.path.exists(path(c)) and "error" not in json.load(open(path(c)))]
+    for c in CASES:
+        if c not in done:
+            print("not measured:", *c)
+    eng = engine_rhythm(done)
+    res = [case(D, *c, eng=eng) for c in done]
     json.dump(res, open(f"{WORK}/summary.json", "w"), indent=1)
     for c in res:
         print("=" * 100)

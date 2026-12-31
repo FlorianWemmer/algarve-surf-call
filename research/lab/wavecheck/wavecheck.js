@@ -41,7 +41,8 @@ if (!out || !spot || !day || !hour) { console.error('usage: wavecheck.js <outdir
 fs.mkdirSync(out,{recursive:true});
 const BASE=env.BASE||'http://127.0.0.1:8931', PHONE=!!env.PHONE;
 const opt={xs:(env.XS||'0,-15,15').split(',').map(Number),dt:+(env.DT||.1),before:+(env.BEFORE||40),after:+(env.AFTER||25),dz:+(env.DZ||.1),
-  spot,day,hour:+hour,setsPerWave:24,calm:!!env.CALM};
+  spot,day,hour:+hour,setsPerWave:24,calm:!!env.CALM,wait:+(env.WAIT||90),gpuWait:+(env.GPU_WAIT||30)};
+const TOTAL=1000*+(env.TIMEOUT||420);   // the whole case; every wait inside the page has its own, shorter limit (WAIT, GPU_WAIT)
 const T0=Date.now(), el=()=>+((Date.now()-T0)/1000).toFixed(1);
 const THREE_FILE=K.threePath(), THREE=THREE_FILE && fs.readFileSync(THREE_FILE,'utf8');
 const golden=env.WARM||path.join(HOME,'surf-gpu-work/wavecheck/warm/wc-'+(PHONE ? 'phone' : 'fine')+'-'+K.MODE);
@@ -58,8 +59,15 @@ function handles(body){
   const ctx=await chromium.launchPersistentContext(work,{...K.launchOptions(),viewport:PHONE ? {width:390,height:844} : {width:1280,height:720},
     deviceScaleFactor:1,isMobile:PHONE,hasTouch:PHONE,timezoneId:'Europe/Lisbon',locale:'en-GB'});
   const p=ctx.pages()[0]||await ctx.newPage(), log=[];
-  p.on('console',m=>{ const t=m.text(); if (/^WC /.test(t)) console.log(el()+'s',t.slice(0,300)); else if (['error','warning'].includes(m.type())) log.push(m.type()+': '+t.slice(0,300)); });
-  p.on('pageerror',e=>log.push('PAGEERROR '+e.message));
+  // A shader the page has no WGSL for means the branch changed its GLSL after the last translation
+  // (research/lab/gpu/wgsl.py): the scene never opens, so the case stops at once instead of waiting.
+  let fatal=null;
+  const stop=new Promise(res=>{ fatal=res; });
+  p.on('console',m=>{ const t=m.text(); if (/^WC /.test(t)) console.log(el()+'s',t.slice(0,300)); else if (['error','warning'].includes(m.type())) log.push(m.type()+': '+t.slice(0,300));
+    const miss=t.match(/No WGSL for (\w+)/);
+    if (miss) fatal({error:`web/gpu/shaders.json has no translation for program ${miss[1]}: the GLSL of this build changed after its last translation; translate it (research/lab/gpu/wgsl.py) and run again`});
+    else if (/^3D view: /.test(t)) fatal({error:'the page gave up on the 3D view: '+t.slice(0,300)}); });
+  p.on('pageerror',e=>{ log.push('PAGEERROR '+e.message); console.log(el()+'s PAGEERROR',e.message.slice(0,300)); });
   if (THREE) await p.route('**/three.module.min.js',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:THREE}));
   await p.route(/windy\.com|youtube|beachcam/,r=>r.fulfill({contentType:'text/html',body:'<body></body>'}));
   await p.addInitScript(()=>{ window.__lipAt=0; window.__lipAtHalf=-1.6; });
@@ -73,8 +81,10 @@ function handles(body){
   await p.addInitScript(PAGE);
   await p.goto(`${BASE}/index.html#/${spot}?d=${day}&h=${hour}`,{waitUntil:'domcontentloaded'});
   let res;
-  try { await p.waitForFunction('window.__wcResult!==undefined',null,{timeout:600000,polling:500}); res=await p.evaluate(()=>window.__wcResult); }
-  catch(e) { res={error:'timeout: '+e.message.slice(0,200)}; }
+  try { res=await Promise.race([stop,p.waitForFunction('window.__wcResult!==undefined',null,{timeout:TOTAL,polling:500}).then(()=>p.evaluate(()=>window.__wcResult))]); }
+  catch(e) { const state=await p.evaluate(()=>window.__wcState?.()).catch(x=>'page did not answer: '+x.message.slice(0,80));
+    res={error:`no result within ${TOTAL/1000} s: ${JSON.stringify(state)}`}; }
+  if (res?.error) console.log(el()+'s ERROR',res.error.slice(0,600));
   const summary={spot,day,hour:+hour,build:PHONE ? 'phone' : 'fine',adapter:await p.evaluate(()=>window.__adapter??null).catch(()=>null),total_s:el(),...res,errors:log.slice(0,12)};
   fs.writeFileSync(path.join(out,'wavecheck.json'),JSON.stringify(summary));
   console.log(JSON.stringify({out,spot,day,hour,total_s:summary.total_s,error:res?.error,errors:log.slice(0,3)}));
@@ -117,6 +127,7 @@ function SHIM() {
   window.requestAnimationFrame=cb=>{ list.push([++id,cb]); arm(); return id; };
   window.cancelAnimationFrame=i=>{ dead.add(i); };
   window.__wcHold=async()=>{ hold=true; await gate; await device()?.queue.onSubmittedWorkDone(); };
+  window.__wcCanvas=()=>({configured:!!ctx,texture:!!ctx?.__tex,frames:id});
   addEventListener('DOMContentLoaded',()=>{
     const scene=document.getElementById('scene'); if (!scene) return;
     const watch=new MutationObserver(()=>{ if (scene.classList.contains('wait') || !ctx?.__tex) return; watch.disconnect(); window.__wcOpen=performance.now(); });
@@ -131,6 +142,12 @@ function PAGE() {
   const HALF=new Float32Array(65536);
   for (let i=0;i<65536;i++) { const e=(i>>10)&31, m=i&1023, v=e===0 ? m*2**-24 : e===31 ? (m ? NaN : Infinity) : (1+m/1024)*2**(e-15); HALF[i]=i>>15 ? -v : v; }
   const r3=x=>x==null || !Number.isFinite(x) ? null : +x.toFixed(3);
+  // Every wait has a limit: a page that no longer matches the rewrites fails fast and says where.
+  let stage='loading';
+  window.__wcState=()=>({stage,lab:!!window.__lab,open:!!window.__wcOpen,scene:document.getElementById('scene')?.className??null,
+    canvas:window.__wcCanvas?.(),lipat:window.__lipAtUsed??null,hash:location.hash,t:now()});
+  const timed=(promise,what,s=o.gpuWait)=>Promise.race([promise,new Promise((_,no)=>setTimeout(()=>no(new Error(`${what}: nothing within ${s} s`)),1000*s))]);
+  async function until(test,what,s=o.wait) { const end=performance.now()+1000*s; while (!test()) { if (performance.now()>end) throw new Error(`${what}: not within ${s} s`); await sleep(200); } }
   const sstep=(a,b,x)=>{ const t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); };
 
   // Copy a rectangle of a texture out: Float32 values (rgba32float, 4 per texel) or half floats decoded.
@@ -138,7 +155,7 @@ function PAGE() {
     const half=tex.format==='rgba16float', bpp=half ? 8 : 16, bpr=Math.ceil(w*bpp/256)*256;
     const buf=dev.createBuffer({size:bpr*h,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
     const e=dev.createCommandEncoder(); e.copyTextureToBuffer({texture:tex,origin:{x,y}},{buffer:buf,bytesPerRow:bpr},[w,h]); dev.queue.submit([e.finish()]);
-    await buf.mapAsync(GPUMapMode.READ);
+    await timed(buf.mapAsync(GPUMapMode.READ),'reading a texture back (mapAsync)');
     const out=new Float32Array(4*w*h), map=buf.getMappedRange();
     for (let r=0;r<h;r++) {
       if (half) { const s=new Uint16Array(map,r*bpr,4*w); for (let i=0;i<4*w;i++) out[4*w*r+i]=HALF[s[i]]; }
@@ -149,8 +166,11 @@ function PAGE() {
   }
 
   async function main() {
-    while (!(window.__lab && window.__wcOpen)) await sleep(200);
-    await window.__wcHold();
+    stage='waiting for the scene (window.__lab from the handles rewrite, then the first drawn frame)';
+    await until(()=>window.__lab && window.__wcOpen,'the scene to open');
+    stage='holding the render loop';
+    await timed(window.__wcHold(),'holding the render loop',o.wait);
+    stage='measuring';
     const L=window.__lab, U=L.uniforms, T=L.T, R=L.renderer, dev=R.device, key=L.beach.spot.id;
     const lipat=window.__lipAtUsed||{}, P=2*Math.PI/U.omega.value, k=U.k.value, w=U.omega.value, inc=U.incidence.value;
     const face=U.face.value, g=9.81;
@@ -213,7 +233,7 @@ function PAGE() {
     for (let i=0, t=tStart;t<=tEnd+1e-6;i++, t=tStart+i*o.dt) {
       let a0=performance.now();
       U.clock.value=t; L.windSea.update(); L.surf.update(key);
-      await dev.queue.onSubmittedWorkDone();
+      await timed(dev.queue.onSubmittedWorkDone(),'the white-water step (surf.update)');
       tm.step+=performance.now()-a0; a0=performance.now();
       const fr_={t:r3(t-tBreak),s:[]};
       for (const s of strips) fr_.s.push(await s.draw());
@@ -316,6 +336,10 @@ function PAGE() {
       const before=on>0 ? tr.slice(0,on+1) : tr;
       const peak=before.reduce((b,r)=>r.face>b.face ? r : b,before[0]);
       sum.max_face_before_break=r3(peak.face); sum.max_face_at_dz=r3(peak.z-bankZ(x0));
+      // The same up to 1 s before it goes white: before a lip leaves. Once it flies, receiverAt() digs the face under it,
+      // and the water seen from above drops into that cavity, which would count as a deeper trough.
+      const pre=tr.filter(r=>on<0 || r.t<=tr[on].t-1);
+      sum.max_face_pre=pre.length ? r3(Math.max(...pre.map(r=>r.face))) : null;
       if (on>=0) {
         const b=tr[on], h=depth(x0,b.z), shore=shoreAt(x0);
         sum.break={t:r3(b.t),z_rel_bank:r3(b.z-bankZ(x0)),face:r3(b.face),crest:r3(b.y),trough:r3(b.ytr),steep_deg:r3(b.steep),mean_front_deg:r3(b.mean),depth:r3(h),H_over_h:r3(b.face/h),
@@ -394,7 +418,18 @@ function PAGE() {
       const f=await probe.draw(); ts.push(f.y[10]);
     }
     say('sets pass',((performance.now()-a1)/1000).toFixed(1),'s',cycle,'waves');
-    // zero down-crossing waves: a trough, then the crest behind it (the trough in front of the crest at the bank)
+    // One wave per period, as the scene makes them: the samples are P/per apart, so crest k lies in the same column
+    // of every period. Its window is one period round that column; its height is the crest minus the lowest water in
+    // the three quarters of a period before it (the trough in front of it). Zero crossings alone are fooled by a long
+    // flat trough near the mean level with ripples on it: they split it into waves of a few centimetres.
+    const col=new Float64Array(per); ts.forEach((v,i)=>{ col[i%per]+=v; });
+    const ph=col.indexOf(Math.max(...col)), byPeriod=[];
+    for (let c=ph;c+per/2<ts.length;c+=per) {
+      let top=c; for (let i=Math.max(0,c-per/2);i<Math.min(ts.length,c+per/2);i++) if (ts[i]>ts[top]) top=i;
+      let low=Infinity; for (let i=Math.max(0,top-Math.round(.75*per));i<top;i++) low=Math.min(low,ts[i]);
+      if (top-Math.round(.75*per)>=0) byPeriod.push({t:top*P/per,dur:P,H:(ts[top]-low)/shoal});
+    }
+    // zero down-crossing waves, for comparison: a trough, then the crest behind it
     const mean=ts.reduce((s,v)=>s+v,0)/ts.length, wavesT=[];
     let last=null, lo=Infinity, hi=-Infinity, prevTrough=null;
     for (let i=1;i<ts.length;i++) {
@@ -403,9 +438,11 @@ function PAGE() {
       hi=Math.max(hi,ts[i]); lo=Math.min(lo,ts[i]);
     }
     // a wave's height: its crest minus the trough before it (the trough ahead of the crest when it reaches the bank)
-    const hs=wavesT.map(q=>({t:q.t*P/per,dur:q.dur,H:(q.hi-q.lo)/shoal}));
-    const sets={d0,shoal:r3(shoal),samples:ts.length,cycle,waves:hs.length,period_mean:r3(hs.reduce((s,q)=>s+q.dur,0)/hs.length),
-      heights:hs.map(q=>r3(q.H/face))};
+    const crossings=wavesT.map(q=>({t:q.t*P/per,dur:q.dur,H:(q.hi-q.lo)/shoal}));
+    const hs=byPeriod;
+    const sets={d0,shoal:r3(shoal),samples:ts.length,cycle,waves:hs.length,period_mean:r3(P),
+      heights:hs.map(q=>r3(q.H/face)),
+      crossings:{waves:crossings.length,period_mean:r3(crossings.reduce((s,q)=>s+q.dur,0)/crossings.length),below_tenth:crossings.filter(q=>q.H<.1*face).length}};
     // engine/sets.py: main set wave >= .85 face; a set is two or more with at most two smaller waves between neighbours
     const big=hs.map(q=>q.H>=.85*face);
     const found=[]; let run=[];
@@ -430,5 +467,5 @@ function PAGE() {
     const topTracks=strips.map((s_,j)=>(tracks[j].get(nTop)||[]).filter(r=>Math.abs(r.t*2-Math.round(r.t*2))<1e-6).map(r=>[r3(r.t),r3(r.z-bankZ(s_.x0)),r3(r.y),r3(r.face),r3(r.steep),r3(r.br)]));
     return {topTracks,timing:{total_s:now(),step_s:r3(tm.step/1000),draw_s:r3(tm.draw/1000),read_s:r3(tm.read/1000)},info,waves,profiles,peel,foam,sets};
   }
-  addEventListener('DOMContentLoaded',()=>{ main().then(r=>{ window.__wcResult=r; },e=>{ window.__wcResult={error:e.message+' '+(e.stack||'').split('\n').slice(1,5).join(' | ')}; }); });
+  addEventListener('DOMContentLoaded',()=>{ main().then(r=>{ window.__wcResult=r; },e=>{ window.__wcResult={error:e.message+' :: '+JSON.stringify(window.__wcState())+' :: '+(e.stack||'').split('\n').slice(1,4).join(' | ')}; }); });
 }
