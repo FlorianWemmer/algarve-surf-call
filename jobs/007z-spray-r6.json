@@ -1,0 +1,73 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/ship-r6",
+   "origin/gpu/spray-r6"
+  ]
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/spray-r6",
+   "keep": true
+  },
+  {
+   "name": "spray-r6-amado16-close-at-3.15",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -3.15,
+   "zoom": "645,300,2,0",
+   "out": "close/amado16-at-3.15.png",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "spray-r6-amado16-close-at-2.40",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.4,
+   "zoom": "645,300,2,0",
+   "out": "close/amado16-at-2.40.png",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "spray-r6-amado0102-12-close-at-2.40",
+   "route": "amado?h=12",
+   "clock": "2027-01-02T12:00",
+   "at": -2.4,
+   "zoom": "645,300,2,0",
+   "out": "close/amado0102-12-at-2.40.png",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "spray-r6-arrifana11-close-at-3.00",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -3.0,
+   "zoom": "540,312,1,0",
+   "out": "close/arrifana11-at-3.00.png",
+   "size": "1280x720",
+   "frames": 6,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "spray-r6-amado16-phone",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "out": "phone/amado16.png"
+  }
+ ]
+}
