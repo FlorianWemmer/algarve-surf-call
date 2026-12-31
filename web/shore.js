@@ -572,7 +572,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
           gloss*=1.-boot;
         }
         float sun=visibilityAt(point,vec3(0.,1.,0.),sunDir)*directSun, up=.5+.5*n.y;
-        vec3 c=paint*((mix(vec3(.30,.29,.27),vec3(.62,.68,.76),up))*sceneTint[6]+sceneTint[5]*vec3(.76,.67,.54)*sun*max(0.,dot(n,sunDir)));
+        vec3 c=paint*daylight(mix(vec3(.30,.29,.27),vec3(.62,.68,.76),up)*sceneTint[6],sceneTint[5]*vec3(.76,.67,.54),sun*max(0.,dot(n,sunDir)),n.y);
         vec3 bounce=reflect(-eye,n);
         float rim=mix(.06,.15,step(.95,gloss))+.85*pow(1.-clamp(dot(n,eye),0.,1.),5.);
         c+=gloss*mix(.35,1.,step(.95,gloss))*rim*mix(vec3(.22,.21,.19),horizonLight(bounce)*sceneTint[6]*1.1,smoothstep(-.12,.10,bounce.y));
@@ -622,8 +622,8 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
           float behind=max(0.,dot(normalize(point-cameraPosition),sunDir));
           glow=.30*behind*behind*behind;
         }
-        float sun=shaded*(.25+.75*max(0.,dot(n,sunDir)));
-        vec3 c=tint*(mix(vec3(.36,.37,.38),vec3(.62,.67,.74),.5+.5*n.y)*sceneTint[6]*inside+sceneTint[5]*vec3(.76,.66,.52)*(sun*inside+shaded*glow));
+        float sun=shaded*(.10+.90*max(0.,dot(n,sunDir)));
+        vec3 c=tint*daylight(mix(vec3(.36,.37,.38),vec3(.62,.67,.74),.5+.5*n.y)*sceneTint[6]*inside,sceneTint[5]*vec3(.76,.66,.52),sun*inside+shaded*glow,n.y);
         gl_FragColor=vec4(air(c,point,1.)+lamp*dusk*vec3(1.2,.85,.5),1.);
       }`});
   const pines=new T.InstancedMesh(pineShape(T),prop,140), palms=new T.InstancedMesh(palmShape(T),prop,90), lamps=new T.InstancedMesh(lampShape(T),prop,80);
@@ -1064,7 +1064,7 @@ function* pavedRoads(T,{roads,town,size,open=[]},height,{tide,sunDir,directSun,g
         paint=mix(paint,dust*.9,smoothstep(-soft,soft,off-rim));
         paint=mix(paint,vec3(.68,.665,.63),(1.-smoothstep(.07,.07+soft,abs(off-.07)))*slabs);
         float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n,sunDir);
-        paint*=(vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]+sceneTint[5]*vec3(.76,.65,.52)*sun;
+        paint*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6],sceneTint[5]*vec3(.76,.65,.52),sun,n.y);
         if (cameraPosition.y<0.) discard;
         gl_FragColor=vec4(air(paint,point,1.),1.);
       }`}));
@@ -1116,7 +1116,7 @@ function guardRails(T,{roads,size,open},height,uniforms) {
         vec3 n=normalize(cross(dFdx(point),dFdy(point)));
         if (dot(n,cameraPosition-point)<0.) n=-n;
         float sun=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,vec3(0.,1.,0.),sunDir);
-        vec3 steel=vec3(.60,.61,.61)*((vec3(.49,.53,.59)+.26*n.y)*sceneTint[6]+sceneTint[5]*vec3(.76,.65,.52)*sun);
+        vec3 steel=vec3(.60,.61,.61)*daylight((vec3(.49,.53,.59)+.26*n.y)*sceneTint[6],sceneTint[5]*vec3(.76,.65,.52),sun,n.y);
         gl_FragColor=vec4(air(steel,point,1.),1.);
       }`}));
 }
