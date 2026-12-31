@@ -1,0 +1,46 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/ship-r5",
+   "origin/gpu/sky-flare"
+  ],
+  "frames": 2,
+  "step": 400,
+  "raw": true
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/ship-r5",
+   "keep": true,
+   "name": "translate-ship-r5"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/sky-flare",
+   "keep": true,
+   "name": "translate-sky-flare"
+  },
+  {
+   "name": "sky-flare-beliche16-phone",
+   "route": "beliche?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "out": "beliche16-phone.png"
+  },
+  {
+   "name": "sky-flare-beliche16-desk",
+   "route": "beliche?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "out": "beliche16-desk.png"
+  },
+  {
+   "name": "sky-flare-arrifana11-phone",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "out": "arrifana11-phone.png"
+  }
+ ]
+}
