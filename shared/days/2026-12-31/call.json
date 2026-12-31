@@ -1,6 +1,6 @@
 {
- "made": "2026-12-31T00:28",
- "data": "2026-12-31T00:28",
+ "made": "2026-12-31T01:39",
+ "data": "2026-12-31T01:39",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -22,19 +22,19 @@
  ],
  "wind": [
   [
-   22,
-   42,
-   7
+   23,
+   43,
+   6
   ],
   [
    24,
-   45,
-   357
+   43,
+   355
   ],
   [
-   30,
-   53,
-   350
+   29,
+   51,
+   349
   ]
  ],
  "tides": [
@@ -149,7 +149,7 @@
     "zavial-point",
     13,
     18,
-    7.9,
+    8.0,
     2.22,
     "Overhead, clean, strong N offshore. Heavy, lip likely throws. Low tide around 14:00."
    ],
@@ -157,9 +157,9 @@
     "tonel",
     11,
     13,
-    6.7,
+    6.6,
     2.27,
-    "Overhead, mostly clean, sheltered from the N wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too windy after 13:00."
+    "Overhead, mostly clean, moderate N cross-wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too windy after 13:00."
    ],
    [
     "zavial-beach",

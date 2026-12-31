@@ -1,6 +1,6 @@
 {
- "made": "2026-12-31T00:28",
- "data": "2026-12-31T00:28",
+ "made": "2026-12-31T01:39",
+ "data": "2026-12-31T01:39",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -22,8 +22,8 @@
  ],
  "wind": [
   [
-   13,
-   24,
+   12,
+   22,
    8
   ],
   [
@@ -32,9 +32,9 @@
    348
   ],
   [
-   16,
+   15,
    29,
-   332
+   330
   ]
  ],
  "tides": [
@@ -99,7 +99,7 @@
     17,
     6.7,
     0.7,
-    "Knee to waist, clean, moderate N offshore. Gentle, lip mostly soft, long walls. Low tide around 16:00. Too full before 12:00."
+    "Knee to waist, clean, moderate NW offshore. Gentle, lip mostly soft, long walls. Low tide around 16:00. Too full before 12:00."
    ],
    [
     "burgau",
