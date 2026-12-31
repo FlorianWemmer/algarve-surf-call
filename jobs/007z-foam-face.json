@@ -13,10 +13,10 @@
    "frames": 2,
    "step": 400,
    "raw": true,
-   "name": "face-sweep2-at-2.40",
-   "build": "origin/gpu/foam-soft-sweep2",
+   "name": "face-ship-r6-at-2.40",
+   "build": "origin/gpu/ship-r6",
    "at": -2.4,
-   "out": "sweep2/amado16-at-2.40.png"
+   "out": "ship-r6/amado16-at-2.40.png"
   },
   {
    "route": "amado?h=16",
@@ -39,10 +39,10 @@
    "frames": 2,
    "step": 400,
    "raw": true,
-   "name": "face-sweep2-at-4.85",
-   "build": "origin/gpu/foam-soft-sweep2",
+   "name": "face-ship-r6-at-4.85",
+   "build": "origin/gpu/ship-r6",
    "at": -4.85,
-   "out": "sweep2/amado16-at-4.85.png"
+   "out": "ship-r6/amado16-at-4.85.png"
   },
   {
    "route": "amado?h=16",
@@ -65,10 +65,10 @@
    "frames": 2,
    "step": 400,
    "raw": true,
-   "name": "face-sweep2-at-3.15",
-   "build": "origin/gpu/foam-soft-sweep2",
+   "name": "face-ship-r6-at-3.15",
+   "build": "origin/gpu/ship-r6",
    "at": -3.15,
-   "out": "sweep2/amado16-at-3.15.png"
+   "out": "ship-r6/amado16-at-3.15.png"
   },
   {
    "route": "amado?h=16",
@@ -92,9 +92,9 @@
    "step": 400,
    "raw": true,
    "at": -3.63,
-   "name": "face-sweep2-arrifana-at-3.63",
-   "build": "origin/gpu/foam-soft-sweep2",
-   "out": "sweep2/arrifana11-at-3.63.png"
+   "name": "face-ship-r6-arrifana-at-3.63",
+   "build": "origin/gpu/ship-r6",
+   "out": "ship-r6/arrifana11-at-3.63.png"
   },
   {
    "route": "arrifana?h=11",
@@ -118,9 +118,9 @@
    "step": 400,
    "raw": true,
    "at": -2.4,
-   "name": "face-sweep2-arrifana-at-2.40",
-   "build": "origin/gpu/foam-soft-sweep2",
-   "out": "sweep2/arrifana11-at-2.40.png"
+   "name": "face-ship-r6-arrifana-at-2.40",
+   "build": "origin/gpu/ship-r6",
+   "out": "ship-r6/arrifana11-at-2.40.png"
   },
   {
    "route": "arrifana?h=11",
