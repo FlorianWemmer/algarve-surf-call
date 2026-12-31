@@ -2,7 +2,7 @@
 //
 //   node research/lab/render/lab/lab.js <outdir> [spot=amado?h=16] [lisbon time=2026-12-31T16:30]   (or a job of type "lab" in run.js)
 //
-// Copied into the render kit as it stood on 31 Dec 2026 about 19:20 UTC while it was still being built; it may change. Only the
+// Copied into the render kit as it stood on 31 Dec 2026 about 20:10 UTC while it was still being built; it may change. Only the
 // paths, the browser launch (GPU=1, CHROME: ../chrome.js) and the warm cache (WARM, ../cache/warm) are the kit's.
 //
 // The page opens once (frozen scene clock, lipat-patch.js), with only the sea, the lip, the white heap and the spray
@@ -25,6 +25,8 @@
 //      XCUT      metres along the crest of the cut (default 0, the centre of the line-up); within XR m (default 15) of it the
 //                column that throws hardest is taken, once one throws at least .3 (lip.js "throws")
 //      SIDE      side view size (default 480x270), PHONE phone size (default 390x844), NOB=1 no phone view (fastest)
+//      PHONES    moments with a phone picture: all, or a comma list of t (default 0,0.75,1.3,2.3: face, lip in the air,
+//                tube, bore; the moment nearest each). A phone picture costs 10-13 s on SwiftShader, a side view 3.5 s.
 //      FRAME     side view window in H: zmin,zmax,ymin (default -2.6,4.6,-1.25; height follows the aspect)
 //      SLAB      slab thickness in m (default 1.2)
 //      CROP      rows of the phone picture drawn round the cut (default 300; 0: the whole picture). The page's own camera,
@@ -50,7 +52,8 @@ const list=s=>s.split(',').filter(x=>x!=='').map(Number);
 const opt={tn:list(env.TN||'-0.6,-0.3,0,0.25,0.5,0.75,1,1.3,1.7,2.3'),ats:env.ATS?list(env.ATS):null,at0:env.AT0!=null&&env.AT0!=='' ? +env.AT0 : null,
   open:+(env.OPEN??-1.6),xcut:+(env.XCUT||0),xr:+(env.XR||15),full:!!env.FULL,
   side:[sw,sh],frame:list(env.FRAME||'-2.6,4.6,-1.25'),slab:+(env.SLAB||1.2),keep:(env.KEEP||'').split(','),nob:!!env.NOB,sub:+(env.SUB||(env.FULL ? .06 : .12)),
-  tiles:!!env.TILES,trace:!!env.TRACE,step:1000,crop:+(env.CROP??300)};
+  tiles:!!env.TILES,trace:!!env.TRACE,step:1000,crop:+(env.CROP??300),
+  phones:env.PHONES==='all' ? 'all' : list(env.PHONES||'0,0.75,1.3,2.3')};
 if (opt.keep.includes('all')) opt.keep=['sky','land','riders','people'];
 const TIMEOUT=1000*(+env.TIMEOUT||(K.GPU ? 300 : 840));
 const golden=env.WARM||path.join(K.KIT,'cache/warm/lab-'+BUILD+'-'+K.MODE);
@@ -64,19 +67,29 @@ const {LAB}=require('./lab-page.js');   // the lab inside the page: stepping, si
 function surfPatch(body){
   if (opt.full) return body;
   const rep=(a,b)=>{ if (body.split(a).length!==2) throw new Error('lab: surf.js changed: '+a.slice(0,50)); body=body.replace(a,b); };
-  rep('const WARM=12, HISTORY=300;','const WARM=1.5, HISTORY=300;');
+  // Older builds (main until 31 Dec 2026) warm 30 s without a memory; a build with neither is left as it is.
+  const warm=['const WARM=12, HISTORY=300;','const warm=30, coarse=.6;'].find(a=>body.split(a).length===2);
+  if (!warm) { console.warn('lab: surf.js warm-up not found, kept as the page has it'); return body; }
+  rep(warm,warm.replace(/12|30/,'1.5'));
   rep('for (let i=23;i>=0;i--) { uniforms.clock.value=now-.06*i; advance(.06,true); }','for (let i=5;i>=0;i--) { uniforms.clock.value=now-.24*i; advance(.24,true); }');
   return body;
 }
 function labPatch(body){
   const rep=(a,b)=>{ if (body.split(a).length!==2) throw new Error('lab: anchor not unique, ocean.js changed: '+a.trim().slice(0,50)); body=body.replace(a,b); };
   // Handles on the scene's own objects, for the lab only.
-  rep('  function render(ms) {','  window.__lab={T,scene,camera,renderer,uniforms,maps,surf,sea,deepSea,puffs,sky,lipMesh,lipCaster,waterGroup,reflected,riders,film,seaGrid,overview,'+
+  rep('  function render(ms) {','  window.__lab={T,scene,camera,renderer,uniforms,maps,surf,sea,deepSea,puffs,sky,lipMesh,lipCaster,waterGroup,reflected,riders,film,seaGrid,overview,windSea,'+
     'get coast(){return coast},get beach(){return beach},get view(){return view},invalidate:()=>invalidate()};\n  function render(ms) {');
   // Every frame, after the page has set what is visible and where the camera is, before it draws.
   rep('      paint=()=>{','      window.__labBefore?.();\n      paint=()=>{');
   // The mirror of land and riders, when neither is drawn.
   rep('reflectCoast(focus,floor,near);','if(!window.__labSkip?.reflect) reflectCoast(focus,floor,near);');
+  // Build (link) only the programs the lab draws: the page links all of the scene, the sky and the film before it opens,
+  // hidden or not, and every program costs seconds on SwiftShader even with a warm cache.
+  rep('      const all=[coast ? scene : overview.region,sky,veil.mesh,...film.passes];',
+    '      const all=window.__labLink ? window.__labLink({scene,waterGroup,sky,veil,film}) : [coast ? scene : overview.region,sky,veil.mesh,...film.passes];');
+  // NOB: the page's own picture is never looked at; neither it nor the shadows are drawn.
+  rep('      paint=()=>{','      paint=()=>{ if (window.__labSkip?.paint) return;');
+  rep('castShadows();','if(!window.__labSkip?.shadows) castShadows();');
   return body;
 }
 
@@ -107,7 +120,7 @@ function labPatch(body){
  const save=(name,url)=>{ if (!url) return; const f=path.join(out,name); fs.writeFileSync(f,Buffer.from(url.split(',')[1],'base64')); files.push(f); };
  if (res && !res.error) {
    save('side.png',res.strips.side); save('phone.png',res.strips.phone);
-   if (opt.tiles) res.tiles.forEach((t,i)=>{ save(`side-${String(i).padStart(2,'0')}.png`,t.side); save(`phone-${String(i).padStart(2,'0')}.png`,t.phone); });
+   if (opt.tiles) res.tiles.forEach((t,i)=>{ save(`side-${String(i).padStart(2,'0')}.png`,t.side); if (t.phone) save(`phone-${String(i).padStart(2,'0')}.png`,t.phone); });
    delete res.strips; delete res.tiles;
  }
  const summary={out,spot,when,build:BUILD,warm,total_s:el(),...res,errors:log.slice(0,8)};
@@ -175,7 +188,7 @@ function SHIM() {
   addEventListener('DOMContentLoaded',()=>{
     const scene=document.getElementById('scene'); if (!scene) return;
     const watch=new MutationObserver(()=>{
-      if (scene.classList.contains('wait') || !ctx?.__tex) return;
+      if (scene.classList.contains('wait') || (!ctx?.__tex && !opt.nob)) return;
       watch.disconnect();
       window.__labOpen=performance.now();
     });

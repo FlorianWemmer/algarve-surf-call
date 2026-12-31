@@ -12,7 +12,8 @@ function LAB() {
     for (const c of L.scene.children) if (c!==L.waterGroup) { if (c===L.sky ? !keep.has('sky') : !keep.has('land')) c.visible=false; }
     for (const c of L.waterGroup.children) if (!water.has(c)) { if (c===L.reflected ? !keep.has('riders') : !keep.has('people')) c.visible=false; }
   }
-  window.__labSkip={reflect:!keep.has('land') && !keep.has('riders')};
+  window.__labSkip={reflect:!keep.has('land') && !keep.has('riders'),paint:o.nob,shadows:o.nob};
+  window.__labLink=({scene,waterGroup,sky,veil,film})=>[keep.has('land') ? scene : waterGroup,...(keep.has('sky') ? [sky] : []),...(o.nob ? [] : [veil.mesh,...film.passes])];
   let side=null, cut=null;
   // The page's picture, as little of it as is wanted: a strip of 16 rows until the cut is known (and always with NOB),
   // then CROP rows round the cut, or all of it. The same camera and pixel scale (camera.setViewOffset), the page's grade.
@@ -31,6 +32,7 @@ function LAB() {
     camera.setViewOffset(w,h,0,shift+top,w,band); camera.updateProjectionMatrix();
     renderer.setSize(w,band); U.pixelHeight.value=band;
     window.__labCrop={top,band,full:[w,h]};
+    if (cut) { const p=new L.T.Vector3(...cut).project(camera); window.__labCutPx=[(p.x+1)/2*w,(1-p.y)/2*band]; }
   };
 
   async function read(dev,tex,w,h,bpp) {
@@ -62,15 +64,16 @@ function LAB() {
     return rows;
   }
   const lipTime=(P,th)=>(th.up+Math.sqrt(th.up**2+2*th.fall*(th.drop[0]+th.drop[1]*P)))/th.fall;
-  const xOf=(L,c,n)=>L.maps.lipHalf*(2*c/(n-1)-1);
+  // Column c along the crest: lip.js lipX() (denser in the middle where maps.lipWarp is set, even spacing before it).
+  const xOf=(L,c,n)=>{ const v=2*c/(n-1)-1, w=L.maps.lipWarp ?? 1; return L.maps.lipHalf*v*(w+(1-w)*v*v); };
 
   // Bring every simulation to the clock: steps of at most SUB forward, or a fresh start from the bay's memory
   // (surf.update(), as after a jump on the page) when going back or more than 1.5 s ahead.
-  async function seek(L,clock) {
+  async function seek(L,clock,sub=o.sub) {
     const U=L.uniforms, dev=L.renderer.device, key=L.beach.spot.id;
     let c=U.clock.value, steps=0;
     if (clock<c-1e-6 || clock-c>1.5) { U.clock.value=clock; L.surf.update(key); steps=-1; }
-    else { const n=Math.ceil((clock-c)/o.sub-1e-6), d=(clock-c)/Math.max(1,n); for (let i=1;i<=n;i++) { U.clock.value=c+d*i; L.surf.update(key); steps++; } }
+    else { const n=Math.ceil((clock-c)/sub-1e-6), d=(clock-c)/Math.max(1,n); for (let i=1;i<=n;i++) { U.clock.value=c+d*i; L.surf.update(key); steps++; } }
     U.clock.value=clock;
     await dev.queue.onSubmittedWorkDone();
     return steps;
@@ -122,6 +125,10 @@ function LAB() {
     const pz=z=>(z-view.zmin)/view.zs*w-.5;
     const {sea,lip,heap,spray}=m, any=new Uint8Array(w*h), water=new Uint8Array(w*h), top=new Int32Array(w).fill(-1);
     for (let x=0;x<w;x++) for (let y=0;y<h;y++) if (sea[y*w+x]) { if (top[x]<0) top[x]=y; }
+    // Seen edge on, the surface is a line one pixel thick: a column it slips through takes the top of its neighbours
+    // (gaps up to 12 pixels).
+    for (let x=0;x<w;x++) if (top[x]<0) { let a=x-1, b=x; while (b<w && top[b]<0) b++;
+      if (a>=0 && b<w && b-a<=13) for (let k=a+1;k<b;k++) top[k]=Math.round(top[a]+(top[b]-top[a])*(k-a)/(b-a)); x=b; }
     for (let x=0;x<w;x++) if (top[x]>=0) for (let y=top[x];y<h;y++) water[y*w+x]=1;
     for (let i=0;i<w*h;i++) any[i]=water[i]|lip[i]|heap[i];
     const at=(a,x,y)=>a[y*w+x], clampX=x=>Math.max(0,Math.min(w-1,Math.round(x)));
@@ -168,7 +175,8 @@ function LAB() {
         for (const k of [x+1<w?j+1:-1,x>0?j-1:-1,y+1<h?j+w:-1,y>0?j-w:-1]) if (k>=0 && ok(k) && mark[k]!==id) { mark[k]=id; st.push(k); } }
       return n; };
     for (let i=0;i<w*h;i++) if (pocket[i] && comp[i]<0) sizes.push(flood(i,k=>pocket[k]&&comp[k]<0,comp,sizes.length));
-    if (sizes.length) {
+    const dz0=view.zs/w, dy0=view.ys/h;
+    if (sizes.length && Math.max(...sizes)*dz0*dy0>=.005*H*H) {
       const id=sizes.indexOf(Math.max(...sizes)), free=new Int8Array(w*h);
       for (let x=0;x<w;x++) for (const y of [0,h-1]) { const k=y*w+x; if (!any[k] && !free[k]) flood(k,j=>!any[j],free,1); }
       for (let y=0;y<h;y++) for (const x of [0,w-1]) { const k=y*w+x; if (!any[k] && !free[k]) flood(k,j=>!any[j],free,1); }
@@ -231,9 +239,11 @@ function LAB() {
     let x=0; for (const t of tiles) { g.drawImage(t,x,0); x+=t.width+gap; }
     return cv.toDataURL('image/png');
   }
-  function phoneTile(img,label) {
+  // The page's picture; a red mark over the column of the side view.
+  function phoneTile(img,label,at) {
     const head=18, cv=document.createElement('canvas'); cv.width=img.width; cv.height=img.height+head;
     const g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,cv.width,head); g.putImageData(img,0,head);
+    if (at) { const [x,y]=at; g.fillStyle='#d10f2f'; g.beginPath(); g.moveTo(x-5,head+y-26); g.lineTo(x+5,head+y-26); g.lineTo(x,head+y-16); g.fill(); }
     g.fillStyle='#000'; g.font='11px sans-serif'; g.fillText(label,4,13); return cv;
   }
 
@@ -246,28 +256,32 @@ function LAB() {
     const g=9.81, th=L.maps.lipThrow;
     // The column of the cut: within XR m of XCUT, the one that throws hardest once one throws at least .3, the clock
     // going on in steps of SUB until then (at most 7 s). Failing that, the hardest throw seen anywhere near.
-    let cs, col=-1, info=null, steps=0, seen=[], best=null;
-    const want=c=>Math.abs(xOf(L,c,cs.n)-o.xcut)<=o.xr;
+    let cs, col=-1, info=null, steps=0, seen=[], best=null; const start=U.clock.value;
+    const want=c=>{ const k=cs.col(c); return Math.abs((k.valid ? k.crest[0] : xOf(L,c,cs.n))-o.xcut)<=o.xr; };
     for (;;) {
       cs=await crestState(L);
       let b=-1; for (let c=0;c<cs.n;c++) { const k=cs.col(c); if (want(c) && k.valid && Math.abs(k.t)<3 && k.throws>.05 && (b<0 || k.throws>cs.col(b).throws)) b=c; }
       if (b>=0) { const k=cs.col(b); seen.push([+(U.clock.value-base).toFixed(2),+xOf(L,b,cs.n).toFixed(1),+k.throws.toFixed(2),+k.t.toFixed(2)]); if (!best || k.throws>best.k.throws) best={c:b,k,clock:U.clock.value}; }
       if (b>=0 && cs.col(b).throws>=.3) { col=b; break; }
-      if (steps*o.sub>7) break;
-      await seek(L,U.clock.value+o.sub); steps++;
+      if (U.clock.value-start>7) break;
+      // Three steps at once while no crest near the cut throws yet (each step costs the same, whatever its length).
+      { const d=b>=0 ? o.sub : Math.max(o.sub,.36); await seek(L,U.clock.value+d,d); } steps++;
     }
     if (col<0 && best) col=best.c;
     if (col<0) return {error:`no throwing column within ${o.xr} m of x=${o.xcut} in 7 s from AT ${(lipat.at??0).toFixed(2)} (OPEN, AT0, XCUT, XR)`,seen};
     info=cs.col(col);
     if (!info.valid) { await seek(L,best.clock); cs=await crestState(L); info=cs.col(col); }
-    const T=lipTime(info.P,th)*Math.sqrt(Math.max(.1,info.H)/g), H=info.H, x0=info.crest[0];
+    // The time scale of t: lipTime(P) of maps.lipThrow, or before it (main until 31 Dec 2026) jetSection()'s fixed 1.616889.
+    const T=(th ? lipTime(info.P,th) : 1.616889)*Math.sqrt(Math.max(.1,info.H)/g), H=info.H, x0=info.crest[0];
     // t of this column runs with the clock: t=0 at zero, in units of T.
     const zero=U.clock.value-info.t*T, ref={clock:U.clock.value,z:info.crest[2],y:info.crest[1],speed:info.speed[2]};
     const moments=(o.ats ? o.ats.map(a=>base+a) : o.tn.map(t=>zero+t*T)).sort((a,b)=>a-b);
     cut=[x0,info.crest[1],info.crest[2]];
     say('column',col,'x',x0.toFixed(2),'H',H.toFixed(3),'P',info.P.toFixed(3),'throws',info.throws.toFixed(2),'T',T.toFixed(3),'t',info.t.toFixed(3),'wave',info.wave.toFixed(2),'search steps',steps);
     timing.find_s=now();
-    const tiles=[], rows=[];
+    const tiles=[], rows=[], tOf=c=>(c-zero)/T;
+    // The moments that get a phone picture: the one nearest each of PHONES.
+    const phoned=new Set(o.nob ? [] : o.phones==='all' ? moments.map((_,i)=>i) : o.phones.map(p=>moments.reduce((b,c,i)=>Math.abs(tOf(c)-p)<Math.abs(tOf(moments[b])-p) ? i : b,0)));
     let seekS=0, phoneS=0, sideS=0;
     for (let i=0;i<moments.length;i++) {
       const clock=moments[i]; let a=performance.now();
@@ -278,8 +292,10 @@ function LAB() {
       const root=k.valid ? k.crest : [x0,ref.y,ref.z+ref.speed*(clock-ref.clock)];
       // (b) the page's own picture at this clock.
       let phone=null; cut=[x0,root[1],root[2]];
-      if (!o.nob) { a=performance.now(); await window.__labStep(); phone=await phoneShot(L); phoneS+=(performance.now()-a)/1000; }
+      if (phoned.has(i)) { a=performance.now(); await window.__labStep(); phone=await phoneShot(L); phoneS+=(performance.now()-a)/1000; }
       a=performance.now();
+      // Without a phone picture the page's frame did not run: the wind sea is brought to the clock here.
+      if (!phone) { L.windSea.update(); await L.renderer.device.queue.onSubmittedWorkDone(); }
       const view=sideCamera(L,x0,root[2],H), masks={};
       for (const part of ['sea','lip','heap','spray']) masks[part]=await sideShot(L,view,part);
       const sheet=await sheetState(L,col), last=sheet[sheet.length-1], flying=last.state>.5;
@@ -294,7 +310,7 @@ function LAB() {
         sheet:sheet.some(r=>r.state>.5) ? sheet.map(r=>[+((r.at[2]-root[2])/H).toFixed(3),+(r.at[1]/H).toFixed(3),r.state]) : null};
       rows.push(row);
       const label=`${i}  t=${tn.toFixed(2)}  ${(clock-zero)>=0?'+':''}${(clock-zero).toFixed(2)} s  AT ${(clock-base).toFixed(2)}${k.valid?'':'  (crest extrapolated)'}`;
-      tiles.push({side:sideTile(view,masks,meas,root,H,label,tip,sheet.some(r=>r.state>.5)?sheet:null),phone:phone && phoneTile(phone,label)});
+      tiles.push({side:sideTile(view,masks,meas,root,H,label,tip,sheet.some(r=>r.state>.5)?sheet:null),phone:phone && phoneTile(phone,label,window.__labCutPx)});
       say('moment',i,'t',tn.toFixed(2),'tip',JSON.stringify(row.tip&&[row.tip.z,row.tip.y,row.tip.state]),'tube',JSON.stringify(row.tube&&[row.tube.width,row.tube.height,row.tube.closed]),'face',row.face_deg,'white',row.white_over_crest,'at',now());
     }
     timing.seek_s=+seekS.toFixed(1); timing.phone_s=+phoneS.toFixed(1); timing.side_s=+sideS.toFixed(1); timing.lab_s=now();
@@ -302,7 +318,7 @@ function LAB() {
       cut:{column:col,x:+x0.toFixed(2),H:+H.toFixed(3),P:+info.P.toFixed(3),throws:+info.throws.toFixed(3),T:+T.toFixed(3),wave:info.wave,base_clock:+base.toFixed(3),zero_clock:+zero.toFixed(3),
         zero_at:+(zero-base).toFixed(3),crest_speed:+info.speed[2].toFixed(2),columns:cs.n,rows:L.maps.rows,slab:o.slab,frame:o.frame,side:o.side,crop:window.__labCrop??null},
       moments:rows,
-      strips:{side:strip(tiles.map(t=>t.side)),phone:o.nob ? null : strip(tiles.map(t=>t.phone))},
+      strips:{side:strip(tiles.map(t=>t.side)),phone:phoned.size ? strip(tiles.filter(t=>t.phone).map(t=>t.phone)) : null},
       tiles:o.tiles ? tiles.map(t=>({side:t.side.toDataURL('image/png'),phone:t.phone?.toDataURL('image/png')})) : []};
   }
   addEventListener('DOMContentLoaded',()=>{ main().then(r=>{ window.__labResult=r; },e=>{ window.__labResult={error:e.message+' '+(e.stack||'').split('\n').slice(1,4).join(' | ')}; }); });
