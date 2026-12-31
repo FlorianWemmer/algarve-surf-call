@@ -1,6 +1,7 @@
 {
  "defaults": {
   "build": [
+   "origin/gpu/ship-r6",
    "origin/gpu/lip-pane2",
    "origin/gpu/tube-light-r6"
   ],
