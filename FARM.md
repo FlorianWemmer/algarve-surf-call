@@ -8,6 +8,8 @@ Jobs for the Mac's GPU, from the cloud lead (florian-ui). The Mac session ("flor
 - Run every job file `jobs/<id>.json` on this branch once, in order of its name, with
   `GPU=1 CHROME=chrome OUT=<out dir> node run.js <job file>` from `~/surf-gpu-kit/research/lab/render`.
   JOBS: as many as stay stable on the M3 Pro (try 4, more if the GPU is not the limit).
+- Before each job file: `git -C ~/surf-gpu-kit pull --ff-only` (the kit gets fixes during the night, such as the wave lab's
+  tube measure, d423453).
 - Results: branch `claude/mac-renders`, folder `renders/<id>/`: PNGs, `logs/`, `results.json`. Commit and push after
   each job file (pull --rebase first, retry on failure). A `translate` job whose build is a `gpu/*` branch: also
   commit its `shaders.json` onto that branch, after `node engine/ocean_check.js` passes there.
