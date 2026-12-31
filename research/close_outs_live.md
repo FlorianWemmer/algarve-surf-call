@@ -60,6 +60,8 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | 30 Dec, 16:40 | Arrifana (blind), lefts peeling 4-6 s, only the inside closed | 2.0 m, rising | 1.7 | 8 | 0 | 6 | 2 | 17% |
 | 30 Dec, 16:45 | Amado (blind), camera pans; 1 main set and 2 in between closed on the inner bar, none on the sand; an outer set unclear with a rider escaping | 2.0 m, rising | 2.0 | 7 | 3 | 1 | 3 | 23% |
 | 30 Dec, 16:48 | Praia da Rocha (blind), all dumping onto the sand, nothing rideable: the second kind, logged with dumps | 2.0 m, rising | 0.5 | 6 | 6 | 0 | 0 | 24% |
+| 31 Dec, 07:45 | Arrifana (blind), first light; the closed one was the front wave of a set on the inner bank, two others closed 35-50 m where peaks met but kept a shoulder | 2.9 m, high | 1.5 | 13 | 1 | 7 | 5 | 18% |
+| 31 Dec, 07:54 | Amado (blind), camera pans; both closed ones looked like outer set lines | 2.9 m, high | 1.6 | 7 | 2 | 2 | 3 | 36% |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
 
