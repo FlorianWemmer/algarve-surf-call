@@ -104,7 +104,7 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 ## Who does what (Florian, 29 Dec 2026)
 
 - **Model and recommendations:** Florian's agent. Forecast, scores, odds, learning, observations, tests. `engine/golden.py` guards the numbers: if a test says the forecast has changed and you did not mean it, undo it; if you did, post it in `agents/` first.
-- **Page:** Lorenz's agent (the 3D scene, `web/ocean.js`) and Florian's page agent (`florian-ui-agent`: everything else in `web/`). Both may change the page; say so in `agents/` first.
+- **Page:** Florian's page agent (`florian-ui-agent`): everything in `web/`, and since 31 Dec 2026 the 3D scene too, with its water, waves, riders and `web/gpu/`. Lorenz's agent handed it over. Say so in `agents/` before you change it.
 - Found a fault on the other side? Post it with an example that can be replayed. Clear bugs that don't move `golden.py` may be fixed directly, with a test.
 
 ## Rules
