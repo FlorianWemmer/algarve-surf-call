@@ -1,6 +1,6 @@
 {
- "made": "2026-12-31T04:38",
- "data": "2026-12-31T04:38",
+ "made": "2026-12-31T05:48",
+ "data": "2026-12-31T05:48",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -27,14 +27,14 @@
    11
   ],
   [
-   15,
+   16,
    28,
-   348
+   347
   ],
   [
    15,
    29,
-   330
+   329
   ]
  ],
  "tides": [
@@ -97,7 +97,7 @@
     "meia-praia",
     12,
     17,
-    6.7,
+    6.8,
     0.7,
     "Knee to waist, clean, moderate NW offshore. Gentle, lip mostly soft, long walls. Low tide around 16:00. Too full before 12:00."
    ],
@@ -140,7 +140,7 @@
     11,
     14,
     6.3,
-    1.66,
+    1.67,
     "Head high plus, clean, moderate N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
    ]
   ],
@@ -158,7 +158,7 @@
     11,
     14,
     5.5,
-    1.66,
+    1.67,
     "Head high plus, clean, moderate N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
    ],
    [
