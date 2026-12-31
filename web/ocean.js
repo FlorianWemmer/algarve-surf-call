@@ -2078,7 +2078,12 @@ vec3 aureole(vec3 way){
   // Nearly white even round a low sun: the sky towards it is L* 80, C* 1 to 7 on the Arrifana
   // webcam at 15:57; its colour is in the horizon under it.
   vec3 sun=mix(vec3(dot(sceneTint[10],vec3(.2126,.7152,.0722))),sceneTint[10],.35);
-  return sun*vec3(1.,.94,.84)*sceneTint[8].z*max(0.,(1.+c*c)/(q*sqrt(q))-1.);
+  float glow=sceneTint[8].z*max(0.,(1.+c*c)/(q*sqrt(q))-1.);
+  // A camera stops down for it, and film answers to ratios. Unbounded, a sun over 20 degrees made
+  // everything within 40 degrees of it one white sheet, sky and sea.
+  float held=mix(.60,.13,smoothstep(.22,.36,e));
+  glow=held*log(1.+glow/held);
+  return sun*vec3(1.,.94,.84)*glow;
 }
 // In the air before land and sea only a quarter of it: backlit, a cliff at 1 km stays a near-black
 // silhouette, contrast .92, and the far sea a glare sheet of L* 62 (photos), where the whole
@@ -5024,7 +5029,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           float lobe=a2/(3.1416*(nh*nh*(a2-1.)+1.)*(nh*nh*(a2-1.)+1.));
           float seen=.5/max(1.e-4,nl*sqrt(facing*facing*(1.-a2)+a2)+facing*sqrt(nl*nl*(1.-a2)+a2));
           float edge=clamp(1.-dot(gaze,h),0.,1.), turned=.02+.98*edge*edge*edge*edge*edge;
-          colour+=min(6.,lobe*seen*turned*nl)*3.14*sceneTint[5]*vec3(.76,.65,.52)*directSun*open*soaked*mix(.2,1.,glaze);
+          // Added as light and held back as in the glitter of the sea, or it burns a hole into the beach.
+          float streak=min(6.,lobe*seen*turned*nl)*3.14*directSun*open*soaked*mix(.2,1.,glaze);
+          colour=sqrt(colour*colour+.55*(1.-exp(-streak/.55))*sceneTint[5]*sceneTint[5]*vec3(1.,.90,.76));
         }
         // Soft contact under nearby walkers and seated figures.
         if(cameraPosition.y>0. && cameraPosition.y<320. && point.y>.2 && bed.y<4.6 && up>.93){
