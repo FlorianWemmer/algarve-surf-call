@@ -12,6 +12,8 @@ Give this to a helper that has not seen our forecast. Whoever knows the forecast
 - **For counting close-outs** the helper gets the text of "What counts" and "How" from research/close_outs_live.md in its brief, not the file: the file shows what we said.
 - **Few pictures:** the browser tool keeps every screenshot on this computer. Take as few as the job needs.
 - **Praia da Rocha:** size by people at the waterline, not by camera height. Measured with the stored height of the camera, people come out 1.5 to 2 times too tall (29 December 2026), so waves do too.
+- **One free stretch per camera and look.** Do not reload the page to get another one: the five free minutes are the owner's offer, not a gap to get around (a reader did on 31 December 2026, 16:51). Plan the look to fit in five minutes.
+- **Turning cameras:** Amado and Luz often point into the sun or at the sky late in the day. Look there before 16:00 in winter, or skip them.
 - **Before the group reports:** a helper gets the user's last message by itself. One started after a report is not blind (29 December 2026, evening), so log its size without `"reader":"blind"` or not at all. Do the reading first, then ask how it was.
 - **Rows and camera height alone come out too big** when the camera looks down on the wave: part of the rows is the depth of the face, not its height. At Arrifana the same recipe gave 2.2 to 3.8 m on a day of 2 m sets, while a standing paddler came out right at 1.8 m. Always check against a rider beside the wave.
 - **The 24-hour player** holds one picture about every 50 minutes, 11 or 12 per day of light. Good for people, surface and tide, poor for sets. The camera on the Sagres headland shows the cape, Beliche and Mareta, never Tonel.
