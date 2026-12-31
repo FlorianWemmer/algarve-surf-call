@@ -1,0 +1,164 @@
+{
+ "defaults": {
+  "build": "origin/gpu/shape",
+  "size": "390x844",
+  "raw": true
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/shape",
+   "keep": true
+  },
+  {
+   "name": "shape1-arrifana-at-4.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -4.0,
+   "frames": 2,
+   "step": 400,
+   "out": "seq/arrifana-at-4.0.png"
+  },
+  {
+   "name": "shape1-arrifana-at-3.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -3.0,
+   "frames": 2,
+   "step": 400,
+   "out": "seq/arrifana-at-3.0.png"
+  },
+  {
+   "name": "shape1-arrifana-at-2.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -2.0,
+   "frames": 2,
+   "step": 400,
+   "out": "seq/arrifana-at-2.0.png"
+  },
+  {
+   "name": "shape1-arrifana-at-1.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1.0,
+   "frames": 2,
+   "step": 400,
+   "out": "seq/arrifana-at-1.0.png"
+  },
+  {
+   "name": "shape1-arrifana-1100",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "phone/arrifana-1100.png"
+  },
+  {
+   "name": "shape1-amado-1630",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "phone/amado-1630.png"
+  },
+  {
+   "name": "shape1-tonel-1630",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "phone/tonel-1630.png"
+  },
+  {
+   "name": "shape1-beliche-default",
+   "route": "beliche",
+   "clock": "2026-12-31T11:00",
+   "out": "phone/beliche-default.png"
+  },
+  {
+   "name": "shape1-desk-amado-1630",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "desk/amado-1630.png"
+  },
+  {
+   "name": "shape1-amado-at-4.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -4.0,
+   "frames": 2,
+   "step": 400,
+   "out": "seq/amado-at-4.0.png"
+  },
+  {
+   "name": "shape1-amado-at-2.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "frames": 2,
+   "step": 400,
+   "out": "seq/amado-at-2.0.png"
+  },
+  {
+   "name": "shape1-amado-at+0.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "frames": 2,
+   "step": 400,
+   "out": "seq/amado-at+0.0.png"
+  },
+  {
+   "type": "lab",
+   "name": "shape1-wide-amado16",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/wide-amado16",
+   "env": {
+    "NOB": "1",
+    "TILES": "1",
+    "FRAME": "-45,6,-1.25",
+    "SIDE": "2400x300",
+    "TN": "-1.5,-0.6,0,1"
+   }
+  },
+  {
+   "type": "lab",
+   "name": "shape1-near-amado16",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/near-amado16",
+   "env": {
+    "NOB": "1",
+    "TILES": "1",
+    "FRAME": "-8,4,-1.25",
+    "SIDE": "1200x300",
+    "TN": "-1.5,-0.6,0,0.5,1"
+   }
+  },
+  {
+   "type": "lab",
+   "name": "shape1-wide-arrifana11",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/wide-arrifana11",
+   "env": {
+    "NOB": "1",
+    "TILES": "1",
+    "FRAME": "-45,6,-1.25",
+    "SIDE": "2400x300",
+    "TN": "-1.5,-0.6,0,1"
+   }
+  },
+  {
+   "type": "lab",
+   "name": "shape1-near-arrifana11",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/near-arrifana11",
+   "env": {
+    "NOB": "1",
+    "TILES": "1",
+    "FRAME": "-8,4,-1.25",
+    "SIDE": "1200x300",
+    "TN": "-1.5,-0.6,0,0.5,1"
+   }
+  }
+ ]
+}
