@@ -1,0 +1,9 @@
+{
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/shape-bend",
+   "keep": true
+  }
+ ]
+}
