@@ -1,0 +1,4 @@
+[
+ {"type": "translate", "build": "origin/gpu/ship-r4", "keep": true, "name": "translate-ship-r4"},
+ {"type": "translate", "build": "origin/gpu/lip-lab", "keep": true, "name": "translate-lip-lab"}
+]
