@@ -1946,12 +1946,13 @@ function seaTiles(T,fine) {
 // A shorter path through the near-surface layer when looking down.
 // The light of the hour, the same for sky, water, land and people (hourLight() below):
 // 0 brightness of the whole scene at dusk, 1 and 2 the horizon away from and towards the sun,
-// 3 the sky a hand above the horizon, 4 the sky high up, 5 sunlight, 6 light from the sky,
-// 7 the way to the sun over the ground, and how low it stands for the light, 8 a closed cover,
-// 0 to 1, the sine of the sun's height, and how bright the haze round the sun is (aureole()
-// below), 9 how low the sun stands for the colours of the sky, which turn earlier.
+// 3 the sky a hand above the horizon, 4 the sky high up, 5 sunlight on land, water and people
+// (sunBeam()), 6 light from the sky, 7 the way to the sun over the ground, and how low it stands
+// for the light, 8 a closed cover, 0 to 1, the sine of the sun's height, and how bright the haze
+// round the sun is (aureole() below), 9 how low the sun stands for the colours of the sky, which
+// turn earlier, 10 the sun as the sky shows it: its disc, glow and aureole.
 const atmosphere = `
-uniform vec3 sceneTint[10];
+uniform vec3 sceneTint[11];
 // How much a way looks towards the sun's side of the sky, 0 away from it, 1 under it.
 float sunSide(vec3 way){
   float side=.5+.5*dot(way.xz,sceneTint[7].xz)*inversesqrt(max(dot(way.xz,way.xz),1e-12));
@@ -1970,7 +1971,7 @@ vec3 aureole(vec3 way){
   float q=max(1.5625-1.5*c,.0625);
   // Nearly white even round a low sun: the sky towards it is L* 80, C* 1 to 7 on the Arrifana
   // webcam at 15:57; its colour is in the horizon under it.
-  vec3 sun=mix(vec3(dot(sceneTint[5],vec3(.2126,.7152,.0722))),sceneTint[5],.35);
+  vec3 sun=mix(vec3(dot(sceneTint[10],vec3(.2126,.7152,.0722))),sceneTint[10],.35);
   return sun*vec3(1.,.94,.84)*sceneTint[8].z*max(0.,(1.+c*c)/(q*sqrt(q))-1.);
 }
 // In the air before land and sea only a quarter of it: backlit, a cliff at 1 km stays a near-black
@@ -1984,7 +1985,7 @@ vec3 aureole(vec3 way){
 vec3 sunHaze(vec3 way,vec3 c){
   float e=sceneTint[8].y, r=inversesqrt(max(dot(way,way),1e-12)), h=max(0.,way.y*r);
   float across=sqrt(max(0.,1.-e*e)), near=smoothstep(.55,.95,dot(way,vec3(sceneTint[7].x*across,e,sceneTint[7].z*across))*r);
-  vec3 sun=sceneTint[5]/max(dot(sceneTint[5],vec3(.2126,.7152,.0722)),.001);
+  vec3 sun=sceneTint[10]/max(dot(sceneTint[10],vec3(.2126,.7152,.0722)),.001);
   return mix(c,.64*mix(vec3(1.),sun,.12),near*exp(-26.*h*h)*smoothstep(-.02,.09,e)*(1.-sceneTint[8].x));
 }
 vec3 farLight(vec3 way){ vec3 c=sunHaze(way,horizonLight(way)); return sqrt(c*c+.25*aureole(way)); }
@@ -2110,10 +2111,10 @@ vec3 sky(vec3 v,float pixel){
   }
   // Retain a narrow twilight band toward the azimuth of the hidden sun.
   float wide=sun*sun; wide*=wide; wide*=wide;
-  c+=sceneTint[5]*vec3(.24,.17,.10)*low*(1.-overcast)*wide*exp(-6.*h);
+  c+=sceneTint[10]*vec3(.24,.17,.10)*low*(1.-overcast)*wide*exp(-6.*h);
   float light=skySun*mix(1.,transmission,haze);
   // The aureole above holds the wide glow, this is its core of a few degrees.
-  c+=light*sceneTint[5]*vec3(1.,.92,.80)*.34*pow(sun,1800.);
+  c+=light*sceneTint[10]*vec3(1.,.92,.80)*.34*pow(sun,1800.);
   if(pixel>0.) {
     // 1919 arcseconds across at 1 AU. The water shades its own direct glint.
     float radius=.004652;
@@ -7206,20 +7207,34 @@ function hourLight(T,altitude,morning,clear,blue=0) {
   // down (it took a fifth off at sunset, about 10 L*).
   const daylight=smoothstep(altitude,-14,2);
   const all=day.map((c,i)=>new T.Vector3(...c.map((x,k)=>lerp(x,low[i][k],i===1 || i===3 ? rose : i>=5 ? lit : w))));
-  // The sun keeps its strength on that ramp, but not its colour: the air takes blue out of it
-  // first (optical depth .46 at 450 nm, .30 at 550, .22 at 650 with maritime aerosol), so green
-  // and blue go on the sky's ramp and red on the light's. At 13 degrees (air mass 4.4 against
-  // 2.4 at 11:00) that is 1.12 : 1 : .86 in display colour, transmission gives 1.09 : 1 : .85;
-  // on the light's ramp alone it stood at 1.06 : 1 : .96, nearly white.
-  const sun=[0,1,2].map(k=>lerp(day[5][k],low[5][k],k ? w : lit)), Y=c=>.2126*c[0]+.7152*c[1]+.0722*c[2];
-  const strength=Y(all[5].toArray());
-  all[5].set(...sun).multiplyScalar(strength/Y(sun));
+  // The sun as the sky shows it, its disc, glow and aureole: strength on that ramp, colour with
+  // blue and green on the sky's ramp and red on the light's.
+  const glow=[0,1,2].map(k=>lerp(day[5][k],low[5][k],k ? w : lit)), Y=c=>.2126*c[0]+.7152*c[1]+.0722*c[2];
+  const shown=new T.Vector3(...glow).multiplyScalar(Y(all[5].toArray())/Y(glow));
+  all[5].set(...sunBeam(altitude).map(x=>lerp(1,x,clear)));
   all[0].set(.22+.78*daylight,.29+.71*daylight,.43+.57*daylight);
   // Under a closed cover the horizon turns pale grey, for the sky and the haze alike: C* under
   // 1.5 in overcast photos.
   if (clear<1) for (const c of [all[1],all[2]]) c.lerp(new T.Vector3(.835,.85,.865),.75*(1-w));
-  all.push(new T.Vector3(0,lit,-1),new T.Vector3(),new T.Vector3(w,0,0));
+  all.push(new T.Vector3(0,lit,-1),new T.Vector3(),new T.Vector3(w,0,0),shown);
   return all;
+}
+// The direct sun on land, water and people, in display colour against the sun of 11:00 in winter
+// (25 degrees), on which the day was set. Its beam through the air per channel, at the sRGB
+// primaries (612, 549 and 464 nm): Rayleigh, aerosol .13 at 550 nm with Angstrom exponent 1 (a
+// clear winter day; ACE-2 measured .15 at Sagres) and 300 DU of ozone, along the air mass of
+// Kasten and Young (1989). A camera opens up as the light goes (hourLight()), and the photos keep
+// the sky as bright at 16:30 as at 11:00: so the sun counts against the light of a clear sky on
+// level ground, single scattering of the same beam, sin(h) (1 - transmission). At 13 degrees the
+// beam is .61 of 11:00's and that sky .80, at 4 degrees .08 and .35: .91 : .87 : .79 and
+// .57 : .48 : .29, where the old ramp gave 1.09 : .97 : .84 and 1.24 : .83 : .56 (and directLight()
+// fades both below 5 degrees). Above 25 degrees it stays as the day was set.
+function sunBeam(altitude) {
+  const depth=[.219,.255,.354], rad=Math.PI/180;
+  const mass=a=>1/(Math.sin(a*rad)+.50572*(a+6.07995)**-1.6364);
+  const sky=a=>Math.sin(a*rad)*(1-Math.exp(-depth[1]*mass(a)));
+  const a=Math.min(25,Math.max(.5,altitude)), open=sky(25)/sky(a);
+  return depth.map(t=>Math.sqrt(Math.exp(-t*(mass(a)-mass(25)))*open));
 }
 function directLight(T,altitude,diffuse) {
   return T.MathUtils.smoothstep(altitude,0,5)*(diffuse ? .12 : 1);
