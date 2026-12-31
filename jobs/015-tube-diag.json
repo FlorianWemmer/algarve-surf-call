@@ -1,0 +1,89 @@
+{
+ "defaults": {
+  "build": "origin/gpu/ship-r4",
+  "size": "390x844",
+  "frames": 2,
+  "step": 400,
+  "raw": true
+ },
+ "jobs": [
+  {
+   "name": "tube-diag-amado-at-2.0-hide-none",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "out": "diag/amado-at-2.0-hide-none.png"
+  },
+  {
+   "name": "tube-diag-amado-at-2.0-hide-heap",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "out": "diag/amado-at-2.0-hide-heap.png",
+   "hide": "heap"
+  },
+  {
+   "name": "tube-diag-amado-at-2.0-hide-lip",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "out": "diag/amado-at-2.0-hide-lip.png",
+   "hide": "lip"
+  },
+  {
+   "name": "tube-diag-amado-at-2.0-hide-heap-spray",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "out": "diag/amado-at-2.0-hide-heap-spray.png",
+   "hide": "heap,spray"
+  },
+  {
+   "name": "tube-diag-amado-at-2.0-hide-lip-heap-spray",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "out": "diag/amado-at-2.0-hide-lip-heap-spray.png",
+   "hide": "lip,heap,spray"
+  },
+  {
+   "name": "tube-diag-amado-at-1.5-hide-none",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "out": "diag/amado-at-1.5-hide-none.png"
+  },
+  {
+   "name": "tube-diag-amado-at-1.5-hide-heap",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "out": "diag/amado-at-1.5-hide-heap.png",
+   "hide": "heap"
+  },
+  {
+   "name": "tube-diag-amado-at-1.5-hide-lip",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "out": "diag/amado-at-1.5-hide-lip.png",
+   "hide": "lip"
+  },
+  {
+   "name": "tube-diag-amado-at-1.5-hide-heap-spray",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "out": "diag/amado-at-1.5-hide-heap-spray.png",
+   "hide": "heap,spray"
+  },
+  {
+   "name": "tube-diag-amado-at-1.5-hide-lip-heap-spray",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "out": "diag/amado-at-1.5-hide-lip-heap-spray.png",
+   "hide": "lip,heap,spray"
+  }
+ ]
+}
