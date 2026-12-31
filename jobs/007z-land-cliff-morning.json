@@ -1,0 +1,65 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/ship-r6",
+   "origin/gpu/land-cliff"
+  ],
+  "raw": true
+ },
+ "jobs": [
+  {
+   "name": "morning-tonel09-phone",
+   "route": "tonel?h=9",
+   "clock": "2026-12-31T09:00",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "out": "phone/tonel09.png"
+  },
+  {
+   "name": "morning-tonel09-desk",
+   "route": "tonel?h=9",
+   "clock": "2026-12-31T09:00",
+   "size": "1280x720",
+   "frames": 2,
+   "step": 400,
+   "out": "desk/tonel09.png"
+  },
+  {
+   "name": "morning-tonel10-phone",
+   "route": "tonel?h=10",
+   "clock": "2026-12-31T10:00",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "out": "phone/tonel10.png"
+  },
+  {
+   "name": "morning-tonel10-desk",
+   "route": "tonel?h=10",
+   "clock": "2026-12-31T10:00",
+   "size": "1280x720",
+   "frames": 2,
+   "step": 400,
+   "out": "desk/tonel10.png"
+  },
+  {
+   "name": "morning-beliche10-phone",
+   "route": "beliche?h=10",
+   "clock": "2026-12-31T10:00",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "out": "phone/beliche10.png"
+  },
+  {
+   "name": "morning-beliche10-desk",
+   "route": "beliche?h=10",
+   "clock": "2026-12-31T10:00",
+   "size": "1280x720",
+   "frames": 2,
+   "step": 400,
+   "out": "desk/beliche10.png"
+  }
+ ]
+}
