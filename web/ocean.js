@@ -7223,17 +7223,18 @@ function hourLight(T,altitude,morning,clear,blue=0) {
 // (25 degrees), on which the day was set. Its beam through the air per channel, at the sRGB
 // primaries (612, 549 and 464 nm): Rayleigh, aerosol .13 at 550 nm with Angstrom exponent 1 (a
 // clear winter day; ACE-2 measured .15 at Sagres) and 300 DU of ozone, along the air mass of
-// Kasten and Young (1989). A camera opens up as the light goes (hourLight()), and the photos keep
-// the sky as bright at 16:30 as at 11:00: so the sun counts against the light of a clear sky on
-// level ground, single scattering of the same beam, sin(h) (1 - transmission). At 13 degrees the
-// beam is .61 of 11:00's and that sky .80, at 4 degrees .08 and .35: .91 : .87 : .79 and
-// .57 : .48 : .29, where the old ramp gave 1.09 : .97 : .84 and 1.24 : .83 : .56 (and directLight()
-// fades both below 5 degrees). Above 25 degrees it stays as the day was set.
+// Kasten and Young (1989). A camera opens up as the light on the ground goes (the exposure rule in
+// hourLight()): the beam on level ground and the sky's light, about .6 of what the air scatters out
+// of the beam. So a wall facing a low sun stands brighter than at 11:00 while the beam weakens:
+// 1.16 : 1.12 : 1.02 at 13 degrees, .95 : .80 : .49 at 4, where the old ramp gave 1.09 : .97 : .83
+// and 1.24 : .83 : .56; it reddens from 10 degrees down. Metered on the sky's light alone the camera
+// opens less (.91 : .87 : .79 and .57 : .48 : .29) and the gold path at Beliche at 17:00 went out.
+// The light from the sky (6) keeps its ramp. From 25 degrees up the sun stays as the day was set.
 function sunBeam(altitude) {
   const depth=[.219,.255,.354], rad=Math.PI/180;
   const mass=a=>1/(Math.sin(a*rad)+.50572*(a+6.07995)**-1.6364);
-  const sky=a=>Math.sin(a*rad)*(1-Math.exp(-depth[1]*mass(a)));
-  const a=Math.min(25,Math.max(.5,altitude)), open=sky(25)/sky(a);
+  const ground=a=>{ const t=Math.exp(-depth[1]*mass(a)); return Math.sin(a*rad)*(t+.6*(1-t)); };
+  const a=Math.min(25,Math.max(.5,altitude)), open=ground(25)/ground(a);
   return depth.map(t=>Math.sqrt(Math.exp(-t*(mass(a)-mass(25)))*open));
 }
 function directLight(T,altitude,diffuse) {
