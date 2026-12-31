@@ -1,6 +1,6 @@
 {
- "made": "2026-12-31T10:22",
- "data": "2026-12-31T10:22",
+ "made": "2026-12-31T11:00",
+ "data": "2026-12-31T11:00",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -23,13 +23,13 @@
  "wind": [
   [
    13,
-   24,
-   14
+   23,
+   12
   ],
   [
    15,
    28,
-   344
+   343
   ],
   [
    16,
@@ -162,12 +162,12 @@
     "Shoulder to head high, clean, moderate N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
    ],
    [
-    "arrifana",
+    "cabanas-velhas",
     12,
-    14,
+    17,
     4.9,
-    2.58,
-    "Well overhead, clean, some close-outs, sheltered from the N wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Close-outs likelier after 14:00."
+    1.53,
+    "Shoulder to head high, clean, moderate NW offshore. Punchy, lip may throw. Low tide around 16:00. Too full before 12:00."
    ]
   ]
  },
