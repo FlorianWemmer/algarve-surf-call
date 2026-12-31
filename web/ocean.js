@@ -4351,12 +4351,15 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
       // cross them at their dip and break along joints. The survey has one height
       // in 20 m and the photo sees a wall edge on, so neither can show this.
       // Relief in metres, how open the spot is to the sky, tone of the bed, joints.
-      vec4 crags(vec2 q,float dip,float slaty,float fine){
+      // The relief tilts the light by its slope, worked out once for every 2 x 2 pixels. What its reads keep
+      // near the pixel's own size then shows as square blocks, worst in a low sun. From afar they are read
+      // one or two mipmaps softer, 'soft', which costs no read more.
+      vec4 crags(vec2 q,float dip,float slaty,float fine,float soft){
         q.x+=7.*(texture2D(grain,q*.00017).r-.5)*smoothstep(0.,1.,slaty+.4)+.18*slaty*q.y;
-        vec3 gully=texture2D(rockTile,q*vec2(.0125,.0036)+.21).rgb, rib=texture2D(rockTile,q*vec2(.047,.0135)+.57).rgb;
+        vec3 gully=texture2D(rockTile,q*vec2(.0125,.0036)+.21,soft).rgb, rib=texture2D(rockTile,q*vec2(.047,.0135)+.57,soft).rgb;
         vec2 bedding=vec2(q.x*cos(dip)+q.y*sin(dip),q.y*cos(dip)-q.x*sin(dip));
-        vec3 thick=texture2D(rockTile,bedding*vec2(.013,.082)+.33).rgb, thin=texture2D(rockTile,bedding*vec2(.052,.41)+.77).rgb;
-        vec3 chip=texture2D(rockTile,q*vec2(.30,.22)+.11).rgb;
+        vec3 thick=texture2D(rockTile,bedding*vec2(.013,.082)+.33,soft).rgb, thin=texture2D(rockTile,bedding*vec2(.052,.41)+.77,soft).rgb;
+        vec3 chip=texture2D(rockTile,q*vec2(.30,.22)+.11,soft).rgb;
         float cut=.62*gully.b+.38*gully.r, face=.55*rib.r+.45*rib.b;
         return vec4(7.5*cut+2.4*face+.95*thick.r+fine*(.24*thin.r+.10*chip.r),
                     smoothstep(.24,.56,cut)*.55+smoothstep(.22,.58,face)*.45,
@@ -4566,10 +4569,10 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float walled=max(cliff,.55*stone)*(1.-sand)*smoothstep(1.2,5.,bed.y);
         vec4 crag=vec4(0.,.6,.5,.7);
         if(walled>.005){
-          float fine=1.-smoothstep(.04,.30,covers);
+          float fine=1.-smoothstep(.04,.30,covers), soft=1.5*smoothstep(.25,1.,covers);
           crag=vec4(0.);
-          if(sides.x>0.) crag+=crags(vec2(bed.z+.35*bed.x,bed.y),dip,schist,fine)*sides.x;
-          if(sides.y>0.) crag+=crags(vec2(bed.x-.35*bed.z,bed.y),-dip*.8,schist,fine)*sides.y;
+          if(sides.x>0.) crag+=crags(vec2(bed.z+.35*bed.x,bed.y),dip,schist,fine,soft)*sides.x;
+          if(sides.y>0.) crag+=crags(vec2(bed.x-.35*bed.z,bed.y),-dip*.8,schist,fine,soft)*sides.y;
         }
         // Slate weathers from blue grey to rust, limestone from cream to ochre.
         float rust=bed3.z+.22*(macro.r-.5);
