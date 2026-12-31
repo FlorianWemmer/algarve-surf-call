@@ -241,7 +241,7 @@ def wear(water, air, wind):
     k = 0 if water >= 21 else 1 if water >= 18 else 2 if water >= 14.5 else 3 if water >= 12 else 4
     feels = air if air is None or air > 10 or wind < 5 else 13.12 + .6215 * air - 11.37 * wind ** .16 + .3965 * air * wind ** .16      # wind chill, only defined for cold air
     if feels is not None and feels < 8 and k in (1, 2):
-        return ("3/2", "4/3")[k - 1] + " with boots, and a hood if you feel the cold"
+        return ("3/2", "4/3")[k - 1] + " with boots, and a hood if you feel cold"
     return ("shorts or a shorty", "3/2", "4/3", "5/4 with boots", "5/4 with boots, gloves and hood")[k]
 
 
