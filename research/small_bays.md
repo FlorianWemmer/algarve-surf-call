@@ -81,6 +81,11 @@ Own days: three beaches, two days. I checked the frames of both videos (Zavial 2
 
 **Result, 30 December** (evening forecast of 29 Dec, 22:38; one to two blind camera readings per beach): Luz x0.47, Meia Praia x0.82, Mareta x2.08, Praia da Rocha x0.56, together **x0.98**, inside x0.75 to x1.35: it fits the easterly as the cause of 29 December. One day only, and the beaches scatter both ways around the mean. Mareta is the odd one: x2.5 and x2.1 on the cameras on 29 and 30 Dec, while Florian by eye on 27 and 28 Dec called it about half the model. Two rulers disagree there; nothing changed until Florian names the size at Mareta while a reader looks.
 
+**Written down on 31 December at 14:00, before any look at 1 January.** On 30 and 31 December, both a north-westerly swell without easterly, Luz and Praia da Rocha came in at about x0.5 to x0.7 of what we said (blind readers, sizes by people at the waterline). 1 January has a north-westerly swell again and no easterly (wind under 10 km/h, north-west in the afternoon). Judged against the last forecast saved before midnight (`shared/forecasts`), average of the readings per beach, then of the two beaches, readings within an hour of high tide counted apart:
+- x0.75 or less: the third day of the same miss. Look for the cause, in this order: how small the shore break stands at high tide on a steep beach, the share of long-period swell east of Lagos, the camera ruler. Test a fix on days left out before it goes in.
+- x0.75 to x1.33: no change.
+- above x1.33: the two days were the ruler or the tide, not the model.
+
 ## Easterly sea was cut too much, 29 December 2026
 Short waves break smaller than the formula says, so `SHORT` cuts them (at 4 to 6 s to .6 of the height). On easterly days that is too much on the south coast. **Now only half of the cut is used there** (`EASTERLY` in `engine/model.py`: 1.23 from 12 s, 1.69 at 6 s). Typical error (log) x 100, weeks left out for the usual level, intervals by week; `python3 research/lab/judge/easterly_cut.py`:
 
