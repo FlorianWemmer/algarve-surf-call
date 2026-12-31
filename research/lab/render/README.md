@@ -17,7 +17,7 @@ warm, and a close frame of the breaking wave (1280x720, six drawn frames) takes 
 | `patches.js` | rewrites of the served page in flight, never of tracked files: `AT` (frozen wave clock) and `HIDE` |
 | `build_page.py` | builds `web/index.html` of a checkout with a fixed forecast and build clock |
 | `draws.js` | `DRAWS=1`: GPU time of each draw inside the big passes |
-| `lab/` | the wave lab (one break of one wave, side view and numbers), copied as it stood on 31 Dec 2026, about 20:10 UTC. It was still being built and may change |
+| `lab/` | the wave lab (one break of one wave, side view and numbers), copied as it stood on 31 Dec 2026, about 20:15 UTC. It was still being built and may change. `lab/targets.py <lab.json>...` compares its numbers with the physics targets of 31 Dec 2026 |
 | `jobs/*.json` | example job lists |
 | `cache/`, `out/`, `node_modules/` | made by the kit, not in git (`.gitignore`; PNGs never go into git) |
 

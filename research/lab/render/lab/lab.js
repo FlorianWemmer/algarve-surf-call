@@ -2,7 +2,7 @@
 //
 //   node research/lab/render/lab/lab.js <outdir> [spot=amado?h=16] [lisbon time=2026-12-31T16:30]   (or a job of type "lab" in run.js)
 //
-// Copied into the render kit as it stood on 31 Dec 2026 about 20:10 UTC while it was still being built; it may change. Only the
+// Copied into the render kit as it stood on 31 Dec 2026 about 20:15 UTC while it was still being built; it may change. Only the
 // paths, the browser launch (GPU=1, CHROME: ../chrome.js) and the warm cache (WARM, ../cache/warm) are the kit's.
 //
 // The page opens once (frozen scene clock, lipat-patch.js), with only the sea, the lip, the white heap and the spray

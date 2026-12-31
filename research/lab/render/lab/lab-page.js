@@ -191,8 +191,10 @@ function LAB() {
       px.tube=[zmin-dz/2,zmax+dz/2,ymin-dy/2,ymax+dy/2,mz,my,ang,l1,l2];
     }
     // White: the top of the heap from 1.5 H behind the root to 3 H ahead, over the crest; the spray's 98th percentile.
-    let ht=null;
-    for (let y=0;y<h && ht===null;y++) for (let x=clampX(pz(root[2]-1.5*H));x<=clampX(pz(root[2]+3*H));x++) if (at(heap,x,y)) { ht=y; break; }
+    // The top of the heap leaves out its highest 1% of pixels (single stray fragments of the soft roller).
+    let ht=null; const rowsOf=[];
+    for (let y=0;y<h;y++) for (let x=clampX(pz(root[2]-1.5*H));x<=clampX(pz(root[2]+3*H));x++) if (at(heap,x,y)) rowsOf.push(y);
+    if (rowsOf.length) ht=rowsOf[Math.floor(.01*rowsOf.length)];
     if (ht!==null) { out.heap_top=+(yOf(ht)/H).toFixed(3); px.heap=ht; }
     if (ht!==null && crest) out.white_over_crest=+((yOf(ht)-yOf(crest[1]))/H).toFixed(3);
     const ys=[]; for (let i=0;i<w*h;i++) if (spray[i]) ys.push(yOf((i-i%w)/w));
@@ -208,11 +210,11 @@ function LAB() {
     const g=cv.getContext('2d'), img=g.createImageData(w,h), d=img.data, {water}=meas;
     const paint=(i,c)=>{ d[4*i]=c[0]; d[4*i+1]=c[1]; d[4*i+2]=c[2]; d[4*i+3]=255; };
     for (let i=0;i<w*h;i++) {
-      paint(i,[228,232,236]);
+      paint(i,[204,210,216]);
       if (water[i]) paint(i,masks.sea[i] ? [38,78,98] : [86,128,150]);
       if (masks.lip[i]) paint(i,[40,170,200]);
       if (masks.heap[i]) paint(i,[250,250,250]);
-      else if (masks.spray[i]) paint(i,[150,160,168]);
+      else if (masks.spray[i]) paint(i,[120,128,136]);
     }
     g.fillStyle='#fff'; g.fillRect(0,0,w,head); g.putImageData(img,0,head);
     const X=z=>(z-view.zmin)/view.zs*w, Y=y=>head+(view.ztop-y)/view.ys*h;
