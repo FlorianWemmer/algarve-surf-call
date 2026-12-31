@@ -103,8 +103,8 @@ function labPatch(body){
  if (THREE) await p.route('**/three.module.min.js',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:THREE}));
  await p.route(/windy\.com|youtube|beachcam/,r=>r.fulfill({contentType:'text/html',body:'<body style="background:#33566b"></body>'}));
  await p.addInitScript(([at,half])=>{window.__lipAt=at??0; if (at==null) window.__lipAtHalf=half;},[opt.at0,opt.open]);
- await p.route('**/index.html*',async r=>{const res=await r.fetch(); r.fulfill({response:res,body:labPatch(lipAt(await res.text()))});});
- await p.route('**/gpu/surf.js*',async r=>{const res=await r.fetch(); r.fulfill({response:res,body:surfPatch(await res.text())});});
+ await p.route('**/index.html*',async r=>{let res; try { res=await r.fetch(); } catch(e) { log.push('PAGEERROR server: '+e.message.slice(0,80)); return r.abort(); } r.fulfill({response:res,body:labPatch(lipAt(await res.text()))});});
+ await p.route('**/gpu/surf.js*',async r=>{let res; try { res=await r.fetch(); } catch(e) { log.push('PAGEERROR server: '+e.message.slice(0,80)); return r.abort(); } r.fulfill({response:res,body:surfPatch(await res.text())});});
  await p.addInitScript(()=>localStorage.setItem('surf-profile',JSON.stringify({level:'advanced'})));
  const target=new Date(when+':00'+(when.slice(5,7)>'03'&&when.slice(5,7)<'11'?'+01:00':'+00:00')).getTime();
  await p.addInitScript(target=>{const shift=target-Date.now(),D=Date;class F extends D{constructor(...a){super(...(a.length?a:[D.now()+shift]))}static now(){return D.now()+shift}};window.Date=F},target);
