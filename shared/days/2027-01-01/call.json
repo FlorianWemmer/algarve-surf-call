@@ -1,6 +1,6 @@
 {
- "made": "2026-12-31T20:47",
- "data": "2026-12-31T20:47",
+ "made": "2026-12-31T22:19",
+ "data": "2026-12-31T22:19",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -29,12 +29,12 @@
   [
    15,
    28,
-   341
+   340
   ],
   [
-   15,
-   30,
-   326
+   16,
+   31,
+   325
   ]
  ],
  "tides": [
@@ -141,7 +141,7 @@
     14,
     6.5,
     1.56,
-    "Shoulder to head high, clean, light N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
+    "Shoulder to head high, clean, moderate N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
    ]
   ],
   "expert": [
@@ -159,7 +159,7 @@
     14,
     5.0,
     1.56,
-    "Shoulder to head high, clean, light N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
+    "Shoulder to head high, clean, moderate N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
    ],
    [
     "cabanas-velhas",
