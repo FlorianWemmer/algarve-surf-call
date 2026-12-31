@@ -1,6 +1,6 @@
 # Thursday 31 December 2026
 
-Call forecast, last updated 2026-12-31 12:59. Confidence high.
+Call forecast, last updated 2026-12-31 13:03. Confidence high.
 
 ## Conditions
 
@@ -13,14 +13,14 @@ Tide: low 01:40 (1.3 m), high 08:00 (2.9 m), low 14:25 (1.2 m), high 20:45 (2.7 
 
 ## Our call
 
-- **Beginner:** Meia Praia 14:00–17:35, 8.4/10, 0.5 m. Knee to waist, clean, moderate N offshore. Low tide, rising. Too low before 14:00. Or Praia da Rocha 12–17h (6.5), Mareta 16:00–17:35 (6.3).
-  - Check from the sand: switch to Praia da Rocha if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 22 km/h or more).
+- **Beginner:** Meia Praia 14:00–17:35, 7.7/10, 0.5 m. Ankle to knee, clean, moderate N offshore. Low tide, rising. Too low before 14:00. Or Praia da Rocha 13:00–17:35 (6.3), Mareta 16:00–17:35 (5.8).
+  - Check from the sand: switch to Praia da Rocha if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 21 km/h or more).
   - Plan B: Praia da Rocha 15:00 to 17:35, 6.3/10.
-- **Advanced:** Arrifana 12–14h, 5.9/10, 1.8 m. Head high plus, clean, sheltered from the N wind. Punchy, lip may throw, may close out at low tide. Low tide, dropping. Close-outs likelier after 14:00. Or Cabanas Velhas 16:00–17:35 (5.8), Zavial 12–14h (5.3).
-  - Check from the sand: switch to Cabanas Velhas if sets are under 1.0 m or over 2.2 m, the surface is bumpy or worse (onshore wind 15 km/h or more), or 7 in 10 sets or more close out.
-  - Plan B: Cabanas Velhas 16:00 to 17:35, 5.8/10.
-- **Expert:** Zavial point 14:00–17:35, 7.8/10, 2.1 m. Overhead, clean, strong N offshore. Heavy, lip likely throws. Low tide, rising. Too low before 14:00. Or Zavial 16:00–17:35 (5.0), Arrifana 16:00–17:35 (4.8).
-  - Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.6 m, the surface is messy or worse (onshore wind 20 km/h or more), or 8 in 10 sets or more close out.
+- **Advanced:** Cabanas Velhas 16:00–17:35, 5.3/10, 1.1 m. Chest high, clean, moderate N offshore. Solid, lip mostly soft. Low tide, rising. Too low before 16:00. Or Barranco 16:00–17:35 (4.5), Beliche 16:00–17:35 (4.2).
+  - Check from the sand: leave it if sets are under 0.9 m or over 2.2 m, the surface is bumpy or worse (onshore wind 14 km/h or more), or 6 in 10 sets or more close out.
+  - No plan B within reach: rest and look again after the next update.
+- **Expert:** Zavial point 15:00–17:35, 7.7/10, 2.1 m. Overhead, clean, strong N offshore. Heavy, lip likely throws. Low tide, rising. Or Zavial 16:00–17:35 (5.0), Tonel 16:00–17:35 (4.8).
+  - Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.5 m, the surface is messy or worse (onshore wind 20 km/h or more), or 8 in 10 sets or more close out.
   - Plan B: Zavial 16:00 to 17:35, 5/10.
 
 ## What we saw
