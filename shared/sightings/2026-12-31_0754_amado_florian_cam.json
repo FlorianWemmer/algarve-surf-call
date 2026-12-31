@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-31",
+ "from": "07:54",
+ "to": "07:56",
+ "spot": "amado",
+ "face_m": 1.6,
+ "approx": true,
+ "shape": "mixed",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "waves_seen": 7,
+ "waves_closed": 2,
+ "waves_open": 2,
+ "lip": "throwing",
+ "short": "Live 07:55, high tide: about 1.6 m, peaks join and close half the time, nobody out.",
+ "notes": "Blind reader, camera pans. Size by camera height only, no person in view: +-0.5 m, and this geometry may read about 0.82x too big (research/lineup.md). Lines break at several peaks at once, gaps fill in 3-4 s. Both closing ones looked like outer set lines. Clean, no whitecaps.",
+ "by": "Florian",
+ "predicted_m": 1.95,
+ "model_m": 1.96
+}

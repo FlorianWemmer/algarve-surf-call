@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-31",
+ "from": "07:45",
+ "to": "07:52",
+ "spot": "arrifana",
+ "face_m": 1.5,
+ "approx": true,
+ "small_m": 0.8,
+ "shape": "open",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 7,
+ "waves_seen": 13,
+ "waves_closed": 1,
+ "waves_open": 7,
+ "lip": "throwing",
+ "short": "Live 07:48, high tide: 1.5 m sets, peaky, 1 of 8 closing, about 7 out.",
+ "notes": "Blind reader, first light. Size +-0.5 m against sitting surfers (no standing rider caught). Sets every 60-70 s, 2-3 waves, mostly rights off the middle bank plus some lefts. Two waves had 35-50 m closing where two peaks met but kept a 3 s shoulder: counted open. The one close-out was the front wave of a set on the inner bank. Clean, no spray, fine ripples. About 60% of the bay in view.",
+ "by": "Florian",
+ "predicted_m": 1.46,
+ "model_m": 1.38
+}

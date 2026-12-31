@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-31",
+ "from": "07:56",
+ "to": "07:56",
+ "spot": "luz-beach",
+ "face_m": 0.25,
+ "approx": true,
+ "source": "cam",
+ "reader": "blind",
+ "crowd": 0,
+ "short": "Cam 07:56, high tide: glassy, flat to ankle, nobody out.",
+ "notes": "Blind reader, one still from the Windy player at full high tide (2.9 m at 08:00): one moment, poor for sets. Size against people at the waterline. Thin white line at the shore only.",
+ "by": "Florian",
+ "predicted_m": 0.5,
+ "model_m": 0.49
+}

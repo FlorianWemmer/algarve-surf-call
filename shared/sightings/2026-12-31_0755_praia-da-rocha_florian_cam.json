@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-31",
+ "from": "07:55",
+ "to": "07:55",
+ "spot": "praia-da-rocha",
+ "face_m": 0.25,
+ "approx": true,
+ "source": "cam",
+ "reader": "blind",
+ "crowd": 0,
+ "short": "Cam 07:55, high tide: glassy, flat to ankle, nobody out.",
+ "notes": "Blind reader, one still at full high tide (2.9 m at 08:00): one moment, poor for sets. Size against two people walking at the waterline, not camera height. Faint low lines on the water.",
+ "by": "Florian",
+ "predicted_m": 0.53,
+ "model_m": 0.52
+}
