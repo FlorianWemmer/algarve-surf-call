@@ -3085,12 +3085,14 @@ void main(){
     if(simulated>0.){
       float fresh=smoothstep(.02,.85,left_.r*(.72+.42*eddy)), lace=left_.g*max(0.,mix(.36+.66*eddy,1.30*eddy-.06,smoothstep(.8,4.,left_.b)))*mix(1.,.66,smoothstep(1.5,11.,left_.b));
       // Lace that has lain a while is drawn together where the water converges: lines along the
-      // shore with dark water between them, as the estimate further out has them (gathered). Close
-      // by only, from afar the mean stays.
+      // shore, thinner water between them. Close by only. It gathers, it does not erase: lace lasts
+      // minutes, and its thick patches already stand at the .86 that min() below allows, so a factor
+      // under 1 thins them while one over 1 adds nothing there. Between the lines .9, along them up
+      // to 1.4, 1.14 on average (it was .34 to 1.49, which took the far patches below the threshold).
       float laceAged=smoothstep(2.5,14.,left_.b)*(1.-smoothstep(.035,.13,pixel));
       if(laceAged>0.){
         float laceStrand=1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.);
-        lace*=mix(1.,.34+1.15*smoothstep(.45,.98,laceStrand),laceAged);
+        lace*=mix(1.,.9+.5*smoothstep(.45,.98,laceStrand),laceAged);
       }
       amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(.86,lace))),simulated);
     }
@@ -3151,10 +3153,12 @@ void main(){
     bubblesRGB=mix(bubblesRGB,bounce,fresnel*mix(.42,.16,young));
     float gloss=max(0.,dot(foamN,bisector));
     bubblesRGB+=litFoam*sunLight*vec3(.30,.28,.25)*exp(-(1.-gloss*gloss)/max(.02,gloss*gloss)/.06);
-    // Round every sheet hang bubbles that have not come up, a grey veil without an edge. It follows
-    // the sheets, not the over of every size: along the walls of the finer lace that drew thin grey
-    // outlines round each patch, close up on a steep face.
-    c=mix(c,mix(c,bubblesRGB*vec3(.62,.70,.72),.55),smoothstep(-.42,.02,f.sheets)*smoothstep(0.,.3,amount)*resolves);
+    // Round every sheet hang bubbles that have not come up, a grey veil without an edge. Close by it
+    // follows the sheets alone: along the walls of the finer lace it drew thin grey outlines round each
+    // patch on a steep face. Where those walls are under a pixel it follows the over of every size,
+    // as a glow through aged lace.
+    float veiled=mix(f.sheets,f.over,smoothstep(.035,.13,pixel));
+    c=mix(c,mix(c,bubblesRGB*vec3(.62,.70,.72),.55),smoothstep(-.42,.02,veiled)*smoothstep(0.,.3,amount)*resolves);
     // The sheet stands in the way of the sky and the sun for the water beside it.
     c*=1.-.24*clamp(dot(rise,sunDir.xz)*1.6,0.,1.)*litFoam*(1.-cover);
     cover=mix(amount*mix(.82,.98,amount),cover,resolves);
