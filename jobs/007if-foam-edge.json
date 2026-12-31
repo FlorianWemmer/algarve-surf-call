@@ -8,12 +8,12 @@
  "jobs": [
   {
    "type": "translate",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "keep": true
   },
   {
    "name": "s14e0-amado-at-6.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=0",
    "clock": "2026-12-31T16:30",
    "at": -6.0,
@@ -21,7 +21,7 @@
   },
   {
    "name": "s14e0-amado-at-4.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=0",
    "clock": "2026-12-31T16:30",
    "at": -4.0,
@@ -29,7 +29,7 @@
   },
   {
    "name": "s14e0-amado-at-2.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=0",
    "clock": "2026-12-31T16:30",
    "at": -2.0,
@@ -37,7 +37,7 @@
   },
   {
    "name": "s14e0-amado-at+0.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=0",
    "clock": "2026-12-31T16:30",
    "at": 0.0,
@@ -45,7 +45,7 @@
   },
   {
    "name": "s14e0-arrifana-at-4.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=14&edge=0",
    "clock": "2026-12-31T11:00",
    "at": -4.0,
@@ -53,7 +53,7 @@
   },
   {
    "name": "s14e0-arrifana-at-2.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=14&edge=0",
    "clock": "2026-12-31T11:00",
    "at": -2.0,
@@ -61,7 +61,7 @@
   },
   {
    "name": "s14e0-arrifana-at+0.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=14&edge=0",
    "clock": "2026-12-31T11:00",
    "at": 0.0,
@@ -69,7 +69,7 @@
   },
   {
    "name": "s14e1-amado-at-6.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=1",
    "clock": "2026-12-31T16:30",
    "at": -6.0,
@@ -77,7 +77,7 @@
   },
   {
    "name": "s14e1-amado-at-4.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=1",
    "clock": "2026-12-31T16:30",
    "at": -4.0,
@@ -85,7 +85,7 @@
   },
   {
    "name": "s14e1-amado-at-2.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=1",
    "clock": "2026-12-31T16:30",
    "at": -2.0,
@@ -93,7 +93,7 @@
   },
   {
    "name": "s14e1-amado-at+0.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=1",
    "clock": "2026-12-31T16:30",
    "at": 0.0,
@@ -101,7 +101,7 @@
   },
   {
    "name": "s14e1-arrifana-at-4.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=14&edge=1",
    "clock": "2026-12-31T11:00",
    "at": -4.0,
@@ -109,7 +109,7 @@
   },
   {
    "name": "s14e1-arrifana-at-2.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=14&edge=1",
    "clock": "2026-12-31T11:00",
    "at": -2.0,
@@ -117,7 +117,7 @@
   },
   {
    "name": "s14e1-arrifana-at+0.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=14&edge=1",
    "clock": "2026-12-31T11:00",
    "at": 0.0,
@@ -125,7 +125,7 @@
   },
   {
    "name": "s14e2-amado-at-6.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=2",
    "clock": "2026-12-31T16:30",
    "at": -6.0,
@@ -133,7 +133,7 @@
   },
   {
    "name": "s14e2-amado-at-4.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=2",
    "clock": "2026-12-31T16:30",
    "at": -4.0,
@@ -141,7 +141,7 @@
   },
   {
    "name": "s14e2-amado-at-2.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=2",
    "clock": "2026-12-31T16:30",
    "at": -2.0,
@@ -149,7 +149,7 @@
   },
   {
    "name": "s14e2-amado-at+0.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=2",
    "clock": "2026-12-31T16:30",
    "at": 0.0,
@@ -157,7 +157,7 @@
   },
   {
    "name": "s14e2-arrifana-at-4.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=14&edge=2",
    "clock": "2026-12-31T11:00",
    "at": -4.0,
@@ -165,7 +165,7 @@
   },
   {
    "name": "s14e2-arrifana-at-2.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=14&edge=2",
    "clock": "2026-12-31T11:00",
    "at": -2.0,
@@ -173,7 +173,7 @@
   },
   {
    "name": "s14e2-arrifana-at+0.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=14&edge=2",
    "clock": "2026-12-31T11:00",
    "at": 0.0,
@@ -181,7 +181,7 @@
   },
   {
    "name": "s14e4-amado-at-6.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=4",
    "clock": "2026-12-31T16:30",
    "at": -6.0,
@@ -189,7 +189,7 @@
   },
   {
    "name": "s14e4-amado-at-4.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=4",
    "clock": "2026-12-31T16:30",
    "at": -4.0,
@@ -197,7 +197,7 @@
   },
   {
    "name": "s14e4-amado-at-2.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=4",
    "clock": "2026-12-31T16:30",
    "at": -2.0,
@@ -205,7 +205,7 @@
   },
   {
    "name": "s14e4-amado-at+0.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=14&edge=4",
    "clock": "2026-12-31T16:30",
    "at": 0.0,
@@ -213,7 +213,7 @@
   },
   {
    "name": "s14e4-arrifana-at-4.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=14&edge=4",
    "clock": "2026-12-31T11:00",
    "at": -4.0,
@@ -221,7 +221,7 @@
   },
   {
    "name": "s14e4-arrifana-at-2.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=14&edge=4",
    "clock": "2026-12-31T11:00",
    "at": -2.0,
@@ -229,7 +229,7 @@
   },
   {
    "name": "s14e4-arrifana-at+0.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=14&edge=4",
    "clock": "2026-12-31T11:00",
    "at": 0.0,
@@ -237,7 +237,7 @@
   },
   {
    "name": "s10e2-amado-at-6.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=10&edge=2",
    "clock": "2026-12-31T16:30",
    "at": -6.0,
@@ -245,7 +245,7 @@
   },
   {
    "name": "s10e2-amado-at-4.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=10&edge=2",
    "clock": "2026-12-31T16:30",
    "at": -4.0,
@@ -253,7 +253,7 @@
   },
   {
    "name": "s10e2-amado-at-2.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=10&edge=2",
    "clock": "2026-12-31T16:30",
    "at": -2.0,
@@ -261,7 +261,7 @@
   },
   {
    "name": "s10e2-amado-at+0.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "amado?h=16&soft=10&edge=2",
    "clock": "2026-12-31T16:30",
    "at": 0.0,
@@ -269,7 +269,7 @@
   },
   {
    "name": "s10e2-arrifana-at-4.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=10&edge=2",
    "clock": "2026-12-31T11:00",
    "at": -4.0,
@@ -277,7 +277,7 @@
   },
   {
    "name": "s10e2-arrifana-at-2.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=10&edge=2",
    "clock": "2026-12-31T11:00",
    "at": -2.0,
@@ -285,11 +285,67 @@
   },
   {
    "name": "s10e2-arrifana-at+0.0",
-   "build": "origin/gpu/foam-edge-trial",
+   "build": "origin/gpu/foam-r7-trial",
    "route": "arrifana?h=11&soft=10&edge=2",
    "clock": "2026-12-31T11:00",
    "at": 0.0,
    "out": "s10e2/arrifana-phone-at+0.0.png"
+  },
+  {
+   "name": "peaks-r7-amado-at-6.0",
+   "build": "origin/gpu/peaks-r7",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -6.0,
+   "out": "peaks-r7/amado-phone-at-6.0.png"
+  },
+  {
+   "name": "peaks-r7-amado-at-4.0",
+   "build": "origin/gpu/peaks-r7",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -4.0,
+   "out": "peaks-r7/amado-phone-at-4.0.png"
+  },
+  {
+   "name": "peaks-r7-amado-at-2.0",
+   "build": "origin/gpu/peaks-r7",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "out": "peaks-r7/amado-phone-at-2.0.png"
+  },
+  {
+   "name": "peaks-r7-amado-at+0.0",
+   "build": "origin/gpu/peaks-r7",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "peaks-r7/amado-phone-at+0.0.png"
+  },
+  {
+   "name": "peaks-r7-arrifana-at-4.0",
+   "build": "origin/gpu/peaks-r7",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -4.0,
+   "out": "peaks-r7/arrifana-phone-at-4.0.png"
+  },
+  {
+   "name": "peaks-r7-arrifana-at-2.0",
+   "build": "origin/gpu/peaks-r7",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -2.0,
+   "out": "peaks-r7/arrifana-phone-at-2.0.png"
+  },
+  {
+   "name": "peaks-r7-arrifana-at+0.0",
+   "build": "origin/gpu/peaks-r7",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "out": "peaks-r7/arrifana-phone-at+0.0.png"
   }
  ]
 }

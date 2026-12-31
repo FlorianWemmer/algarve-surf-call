@@ -1,11 +1,6 @@
 {
  "jobs": [
   {
-   "type": "translate",
-   "build": "origin/gpu/foam-face",
-   "keep": true
-  },
-  {
    "route": "amado?h=16",
    "clock": "2026-12-31T16:30",
    "size": "1280x720",
@@ -13,10 +8,10 @@
    "frames": 2,
    "step": 400,
    "raw": true,
-   "name": "face-ship-r6-at-2.40",
-   "build": "origin/gpu/ship-r6",
+   "name": "face-peaks-r7-at-2.40",
+   "build": "origin/gpu/peaks-r7",
    "at": -2.4,
-   "out": "ship-r6/amado16-at-2.40.png"
+   "out": "peaks-r7/amado16-at-2.40.png"
   },
   {
    "route": "amado?h=16",
@@ -27,7 +22,7 @@
    "step": 400,
    "raw": true,
    "name": "face-fix-at-2.40",
-   "build": "origin/gpu/foam-face",
+   "build": "origin/gpu/foam-r7-trial",
    "at": -2.4,
    "out": "face/amado16-at-2.40.png"
   },
@@ -39,10 +34,10 @@
    "frames": 2,
    "step": 400,
    "raw": true,
-   "name": "face-ship-r6-at-4.85",
-   "build": "origin/gpu/ship-r6",
+   "name": "face-peaks-r7-at-4.85",
+   "build": "origin/gpu/peaks-r7",
    "at": -4.85,
-   "out": "ship-r6/amado16-at-4.85.png"
+   "out": "peaks-r7/amado16-at-4.85.png"
   },
   {
    "route": "amado?h=16",
@@ -53,7 +48,7 @@
    "step": 400,
    "raw": true,
    "name": "face-fix-at-4.85",
-   "build": "origin/gpu/foam-face",
+   "build": "origin/gpu/foam-r7-trial",
    "at": -4.85,
    "out": "face/amado16-at-4.85.png"
   },
@@ -65,10 +60,10 @@
    "frames": 2,
    "step": 400,
    "raw": true,
-   "name": "face-ship-r6-at-3.15",
-   "build": "origin/gpu/ship-r6",
+   "name": "face-peaks-r7-at-3.15",
+   "build": "origin/gpu/peaks-r7",
    "at": -3.15,
-   "out": "ship-r6/amado16-at-3.15.png"
+   "out": "peaks-r7/amado16-at-3.15.png"
   },
   {
    "route": "amado?h=16",
@@ -79,7 +74,7 @@
    "step": 400,
    "raw": true,
    "name": "face-fix-at-3.15",
-   "build": "origin/gpu/foam-face",
+   "build": "origin/gpu/foam-r7-trial",
    "at": -3.15,
    "out": "face/amado16-at-3.15.png"
   },
@@ -92,9 +87,9 @@
    "step": 400,
    "raw": true,
    "at": -3.63,
-   "name": "face-ship-r6-arrifana-at-3.63",
-   "build": "origin/gpu/ship-r6",
-   "out": "ship-r6/arrifana11-at-3.63.png"
+   "name": "face-peaks-r7-arrifana-at-3.63",
+   "build": "origin/gpu/peaks-r7",
+   "out": "peaks-r7/arrifana11-at-3.63.png"
   },
   {
    "route": "arrifana?h=11",
@@ -106,7 +101,7 @@
    "raw": true,
    "at": -3.63,
    "name": "face-fix-arrifana-at-3.63",
-   "build": "origin/gpu/foam-face",
+   "build": "origin/gpu/foam-r7-trial",
    "out": "face/arrifana11-at-3.63.png"
   },
   {
@@ -118,9 +113,9 @@
    "step": 400,
    "raw": true,
    "at": -2.4,
-   "name": "face-ship-r6-arrifana-at-2.40",
-   "build": "origin/gpu/ship-r6",
-   "out": "ship-r6/arrifana11-at-2.40.png"
+   "name": "face-peaks-r7-arrifana-at-2.40",
+   "build": "origin/gpu/peaks-r7",
+   "out": "peaks-r7/arrifana11-at-2.40.png"
   },
   {
    "route": "arrifana?h=11",
@@ -132,7 +127,7 @@
    "raw": true,
    "at": -2.4,
    "name": "face-fix-arrifana-at-2.40",
-   "build": "origin/gpu/foam-face",
+   "build": "origin/gpu/foam-r7-trial",
    "out": "face/arrifana11-at-2.40.png"
   }
  ]
