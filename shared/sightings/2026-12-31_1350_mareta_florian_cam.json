@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-31",
+ "from": "13:50",
+ "to": "13:56",
+ "spot": "mareta",
+ "face_m": 0.3,
+ "approx": true,
+ "dumps": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "waves_seen": 7,
+ "waves_closed": 0,
+ "waves_open": 0,
+ "short": "Live 13:52, near low tide: 0.3 m shore break, nobody surfing.",
+ "notes": "Blind reader on the turning Sagres camera, Mareta in view about 15 s at a time. 0.3 +-0.2 m against people walking at the waterline (about 4 px per m): mostly the foam band seen from above. All 7 waves unclear, too short a view to follow them. One wing-foiler or windsurfer out, so there was some wind; clean, no whitecaps inside. Read before the reader glimpsed the provider panel at 13:53:30.",
+ "by": "Florian",
+ "predicted_m": 0.32,
+ "model_m": 0.56
+}

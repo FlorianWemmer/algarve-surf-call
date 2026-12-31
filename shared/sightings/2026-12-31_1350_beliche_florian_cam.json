@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-31",
+ "from": "13:50",
+ "to": "13:56",
+ "spot": "beliche",
+ "source": "cam",
+ "live": true,
+ "short": "Live 13:53: small lines breaking at the sand, too far to count surfers.",
+ "notes": "Turning Sagres camera, about 2.9 km away, a person is 5-6 px. Size left out: the reader put it at 0.5 to 1.0 m before glimpsing the provider panel with its wave numbers at 13:53:30, so the reading is no longer blind and too coarse to judge. 8 waves all unclear; one white band of about 100 m along most of the beach at 13:55. Clean to slightly bumpy, open sea beyond the cape bumpy with many whitecaps.",
+ "by": "Florian",
+ "predicted_m": 0.92,
+ "model_m": 0.98
+}
