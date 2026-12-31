@@ -1153,6 +1153,15 @@ function lipSheet(T,{columns,rows}) {
   shape.setIndex(new T.BufferAttribute(new Uint32Array(index),1));
   return shape;
 }
+// The mean square slope of the whole wind sea, from the last level of its mips. It is the same
+// everywhere in the picture, so the corners read it, not every pixel.
+const roughShader=`
+uniform sampler2DArray seaSlope;
+varying float rough;
+void findRough(){
+  rough=1.e-6;
+  for(int i=0;i<4;i++) rough+=textureLod(seaSlope,vec3(.5,.5,float(i)),12.).z;
+}`;
 const lipVertex=`
 uniform highp sampler2D lipPlaces, lipNormals, lipWaters;
 vec3 lipPoint(out vec3 normal,out vec4 water,out float whole){
@@ -1174,7 +1183,7 @@ vec2 crestRag(float x,float m){
   float a=1.7*x+2.3*m, b=3.9*x-1.1*m+.8*clock, c=.83*x+3.7*m;
   return vec2(.55*sin(a)+.30*sin(b)+.25*sin(c),.935*cos(a)+1.17*cos(b)+.21*cos(c));
 }`;
-const surface = waves + ragShader + `
+const surface = waves + ragShader + roughShader + `
 attribute vec2 spacing, evenRows;
 uniform sampler2D bathymetry;
 uniform vec4 bedFrame;
@@ -1222,6 +1231,7 @@ vec3 onCrest(){
   return p;
 }
 void main() {
+  findRough();
   vec3 base=onCrest();
   // xy follows the riding line. xz includes the measured shoreline bend.
   rest=vec3(base.xz,base.z-(halfWidth>0. ? contour(base.x) : 0.));
@@ -1312,6 +1322,10 @@ float pocket(vec2 p){
 // How far the heap has risen at the last point, from the first bubbles to full height.
 uniform float fray;
 float risen=1.;
+// The sheet over the last column, kept for a second point in the same one.
+bool sameColumn=false;
+vec3 columnC=vec3(0.);
+vec4 columnJet=vec4(0.);
 // A point down metres in front of that crest, with the strength of the
 // white water there and the local wave height.
 vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
@@ -1319,9 +1333,9 @@ vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
   float impact=0., landed=1.;
   vec3 p=unfolded(vec3(x,0.,-line.y+down),clock,vec2(0.),c,H);
   if(line.z<4.28 && abs(x)<${lipHalf.toFixed(1)} && pitching>0. && face>1.){
-    vec3 C;
-    vec4 j=jetAnchor(x,line.x,clock,C);
-    p=receiverAt(p,C,j,c,impact);
+    if(!sameColumn) columnJet=jetAnchor(x,line.x,clock,columnC);
+    vec4 j=columnJet;
+    p=receiverAt(p,columnC,j,c,impact);
     // Under a lip it rises once the sheet has come down, or it would stick out through it.
     landed=mix(1.,smoothstep(.22,.95,j.z-1.+.09*sin(1.9*x+2.1*down+line.x)+.05*sin(4.3*x-1.7*down)),smoothstep(.02,.07,abs(j.w)));
   }
@@ -1417,7 +1431,10 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         // in a straight cut. Its ends taper toward the toe, by a different length
         // at every height. As a loop the wave is compiled only once.
         for(int i=0;i<4;i++){
+          // Where nothing breaks there is no end to look for: that is most of the strip.
+          if(i>1 && heap*strength<=0.) break;
           float aside=i==2 ? -taper : i==3 ? taper : 0., here, tallness;
+          sameColumn=i==1;
           vec3 mark=crestLine(x+aside,position.z);
           vec3 found=onRoller(x+aside,mark,down+(i==1 ? .12 : 0.),here,tallness);
           if(i==0){
@@ -1467,6 +1484,8 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
       varying vec2 flow;
       varying float body, tall, fore;
       void main(){
+        // Too thin to pass the test below, whatever the tile says.
+        if(body<.06) discard;
         float r=length(cameraPosition-place);
         vec4 b=texture2D(foamTile,flow.yx*.23+.3), d=texture2D(foamTile,flow*.83+.6), g=texture2D(foamTile,flow.yx*2.9);
         vec3 jet=texture2D(foamTile,mat2(.94,.34,-.34,.94)*flow*vec2(.52,.31)+.2).rgb;
@@ -1717,7 +1736,6 @@ function finish(T,renderer,fine) {
       vec2 p=gl_FragCoord.xy+5.588238*seed;
       gl_FragColor=vec4(c+(hash(p)+hash(p.yx+vec2(47.,13.))-1.)/255.,1.);
     }`);
-  const show=pass('void main(){gl_FragColor=vec4(texture2D(past,at).rgb,1.);}');
   // Temporal anti-aliasing while the camera rests, on computers. Each picture is taken a part of
   // a pixel aside (Halton 2, 3) and folded into the ones before, which are first drawn into the
   // spread of the new picture round each pixel (variance clipping, Salvi 2016), so that breaking
@@ -1739,7 +1757,7 @@ function finish(T,renderer,fine) {
   let films=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{depthBuffer:false})), exposed=false, age=0, hollowed=false;
   const size=new T.Vector2(), ahead=new T.Vector3();
   return {
-    passes:[bright,occlude,smoothen,develop,show,...fine ? [resolve] : []].map(m=>new T.Mesh(quad.geometry,m)),
+    passes:[bright,occlude,smoothen,develop,...fine ? [resolve] : []].map(m=>new T.Mesh(quad.geometry,m)),
     // still: the camera has not moved, so the corners of the last pictures are where they were.
     // camera: the camera of this picture, moved aside by a part of a pixel while it rests.
     begin(still,camera) {
@@ -1831,8 +1849,8 @@ function finish(T,renderer,fine) {
       develop.uniforms.past.value=films[0].texture;
       develop.uniforms.keep.value=exposed ? keep : 0;
       draw(develop,films[1]);
-      show.uniforms.past.value=films[1].texture;
-      draw(show,null);
+      renderer.show(films[1].texture);
+      renderer.setRenderTarget(null);
       films.reverse();
       exposed=true;
     }
@@ -2380,6 +2398,7 @@ Froth frothAt(vec2 p,float sheet,vec2 px,vec2 py,float c,float fresh,vec3 seen,f
 const water = atmosphere + light + staticShadow + swellLight + foamShader + `
 uniform sampler2D slopeTile, foamField;
 uniform sampler2DArray seaSlope;
+varying float rough;
 uniform vec4 foamFrame;
 const vec4 seaPatch=vec4(187.,43.,9.7,2.3);          // PATCHES in gpu/sea.js
 uniform float fray;
@@ -2541,13 +2560,12 @@ void main(){
   // Gusts leave smoother and rougher patches.
   float gust=.55+.9*smoothstep(.25,.75,noiseAt(p*.021-clock*.03)*.6+noiseAt(p*.083-clock*.05)*.4);
   vec2 tilt_=vec2(0.);
-  float unseen=0., whole=1.e-6;
+  float unseen=0., whole=rough;
   for(int i=0;i<4;i++){
     float across=seaPatch[i], stir=i>1 ? gust : .85+.3*gust;
     vec4 s=textureGrad(seaSlope,vec3(lies/across,float(i)),pixelX.xz/across,pixelY.xz/across);
     tilt_+=s.xy*stir;
     unseen+=max(0.,s.z-dot(s.xy,s.xy))*stir*stir;
-    whole+=textureLod(seaSlope,vec3(.5,.5,float(i)),12.).z;
   }
   vec3 sea=vec3(dot(tilt_,vec2(along.y,-along.x)),dot(tilt_,along),unseen/whole);
   sea.xy*=inversesqrt(2.*whole);
@@ -3427,22 +3445,23 @@ function* shadeNormals(T,geometry) {
 const coastHeight=(geometry,step)=>complete(indexHeights(geometry,step));
 function* indexHeights(geometry,step) {
   const p=geometry.attributes.position.array, t=geometry.index.array;
-  const cell=v=>Math.floor(v/step), bins=new Map();
+  // One whole number for each cell. Text for a key took longer than the search itself.
+  const cell=v=>Math.floor(v/step), named=(x,z)=>(x+4096)*8192+z+4096, bins=new Map();
   for (let i=0;i<t.length;i+=3) {
     if (i%7500===0) yield;
     const a=3*t[i], b=3*t[i+1], c=3*t[i+2];
     const right=cell(Math.max(p[a],p[b],p[c])), high=cell(Math.max(p[a+2],p[b+2],p[c+2]));
     for (let x=cell(Math.min(p[a],p[b],p[c]));x<=right;x++) {
       for (let z=cell(Math.min(p[a+2],p[b+2],p[c+2]));z<=high;z++) {
-        const key=x+','+z;
-        if (!bins.has(key)) bins.set(key,[]);
-        bins.get(key).push(i);
+        const key=named(x,z), bin=bins.get(key);
+        if (bin) bin.push(i); else bins.set(key,[i]);
       }
     }
   }
   return (x,z)=>{
     let y=-Infinity;
-    for (const i of bins.get(cell(x)+','+cell(z))??[]) {
+    const bin=bins.get(named(cell(x),cell(z)));
+    if (bin) for (const i of bin) {
       const a=3*t[i], b=3*t[i+1], c=3*t[i+2];
       const u=p[b]-p[a], v=p[b+2]-p[a+2], w=p[c]-p[a], q=p[c+2]-p[a+2];
       const d=u*q-v*w;
@@ -4167,7 +4186,10 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
     version=edgeProfile.value.version;
   };
   // `covered` says whether a place lies behind the card of the page. Nobody stands or walks there.
-  const place=(coast,photo,eye,seed,covered=null)=>{
+  // Whoever stands beside the picture is not drawn either, but his shadow can reach into it.
+  const frustum=new T.Frustum(), clip=new T.Matrix4(), body=new T.Sphere(new T.Vector3(),1.8);
+  const place=(coast,photo,camera,seed,covered=null)=>{
+    const eye=camera.position;
     mesh.visible=false;
     const contacts=coast.material.uniforms.figures.value;
     for(const p of contacts) p.w=0;
@@ -4176,6 +4198,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
     mesh.position.copy(coast.position);
     mesh.position.y-=tide.value;
     mesh.count=0;
+    frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     const ground=coast.geometry.userData.height, time=clock.value;
     for(const [group,path] of paths.entries()) {
       if(Math.hypot(path.x+mesh.position.x-eye.x,path.z+mesh.position.z-eye.z)>350) continue;
@@ -4203,6 +4226,8 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
         const step=2*Math.PI*cycle, stride=resting ? 0 : Math.abs(speed);
         const hip=seated ? .135 : .87-.03*(i%3)+.018*Math.cos(2*step)*stride;
         contacts[group*partySize+i].set(x,y,z,hip+.84);
+        body.center.set(x,y+.9,z).add(mesh.position);
+        if(!frustum.intersectsSphere(body)) continue;
         const id=seed+group*partySize+i, chest=hip+.35, skin=complexions[id%complexions.length];
         const shirt=coat[id%coat.length], trousers=pants[id%pants.length], hair=id%3===1 ? 0x795335 : 0x352620;
         bone.rotation.set(0,yaw,0);
@@ -4429,7 +4454,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   meshInCells(T,geometry,10,10);
   yield;
   geometry.userData.streets=streets;
-  geometry.userData.ground=geometry.userData.height=yield* indexHeights(geometry,step);
+  // Cars, bushes and people ask for heights by the thousand. In cells a third as wide each looks
+  // through a few triangles only.
+  geometry.userData.ground=geometry.userData.height=yield* indexHeights(geometry,step/3);
   const scrubSteps=fine ? 12 : 7;
   // The sun of the hour when the aircraft took the photo, in the frame of this land, and the sky's share.
   const [flownAzimuth,flownAltitude,flownSky]=photoSun[spot.id] ?? [0,90,0], turn=flownAzimuth*Math.PI/180-bearing, rise=flownAltitude*Math.PI/180;
@@ -5737,31 +5764,30 @@ function makeRider(T,scene,sea,camera,volume) {
   const material = new T.ShaderMaterial({
     vertexColors:true,
     uniforms:sea,extensions:{derivatives:true},
-    vertexShader: waves + `
-      attribute vec4 stance;
+    vertexShader: `
+      uniform highp sampler2D footing;
+      attribute vec2 foot;                 // column of the footing, lean
       attribute vec4 duck;
       varying vec4 materialNormal;
       varying vec3 toEye, onBody, local;
       varying vec3 tint, baked;
       varying float level, height;
       void main(){
-        vec4 unused;
-        vec3 origin=vec3(stance.x,0.,stance.y);
-        vec2 pose=stance.zw;
+        // The water under the bow, the tail and the middle, found once for each board: see footings.
+        int column=int(foot.x+.5);
+        vec3 set=texelFetch(footing,ivec2(column,3),0).xyz, origin=vec3(set.x,0.,set.y);
+        vec2 pose=vec2(set.z,foot.y);
         vec3 dir = vec3(sin(pose.x),0.,cos(pose.x));
-        vec3 bow, tail, surface;
-        for(int i=0;i<3;i++){
-          vec3 found=surfaceAt(origin+(i==0 ? .75 : i==1 ? -.75 : 0.)*dir,unused);
-          if(i==0) bow=found; else if(i==1) tail=found; else surface=found;
-        }
+        vec3 bow=texelFetch(footing,ivec2(column,0),0).xyz, tail=texelFetch(footing,ivec2(column,1),0).xyz;
+        vec4 middle=texelFetch(footing,ivec2(column,2),0);
+        vec3 surface=middle.xyz;
         vec3 centre = surface;
         centre.y = mix(centre.y,-.55,duck.x);
         vec3 forward = normalize(mix(normalize(bow-tail),dir,min(1.,duck.x))+vec3(0.,duck.y,0.));
         // A planted foot follows the fixed, curved coastline. Remove
         // both orbital displacement and board pitch during the transfer.
         if(duck.w>0.){
-          float bend=halfWidth>0. ? contour(origin.x) : 0.;
-          centre=mix(centre,origin-vec3(0.,0.,bend),duck.w);
+          centre=mix(centre,origin-vec3(0.,0.,middle.w),duck.w);
           forward=normalize(mix(forward,dir,duck.w));
         }
         vec3 right = normalize(cross(vec3(0.,1.,0.),forward));
@@ -5930,6 +5956,46 @@ function makeRider(T,scene,sea,camera,volume) {
   });
   const model = new T.Group();
   scene.add(model);
+  // Every corner of a surfer needs the wave under the board, at three points. They are the same for
+  // all of his parts, so work them out once for each place and heading, into a small picture. .w of
+  // the middle is the bend of the bay there. The fourth row keeps the place and heading themselves.
+  const mostFootings=512, footingRows=4, footings=new T.BufferGeometry(), under=new Float32Array(3*footingRows*mostFootings);
+  let footed=0, footedAt=[];
+  footings.setAttribute('position',new T.BufferAttribute(under,3));
+  footings.setAttribute('slot',new T.BufferAttribute(Float32Array.from({length:2*footingRows*mostFootings},(_,i)=>{ const n=i>>1; return i%2 ? n%footingRows : Math.floor(n/footingRows); }),2));
+  const footingView=new T.WebGLRenderTarget(mostFootings,footingRows,{type:T.FloatType,depthBuffer:false}), overhead=new T.Camera();
+  const footingPoints=new T.Points(footings,new T.ShaderMaterial({uniforms:sea,depthTest:false,depthWrite:false,
+    vertexShader:waves+`
+      attribute vec2 slot;
+      varying vec4 found;
+      void main(){
+        vec4 unused;
+        vec3 dir=vec3(sin(position.z),0.,cos(position.z));
+        found.xyz=surfaceAt(vec3(position.x,0.,position.y)+(slot.y<.5 ? .75 : slot.y<1.5 ? -.75 : 0.)*dir,unused);
+        found.w=halfWidth>0. ? contour(position.x) : 0.;
+        if(slot.y>2.5) found.xyz=position;
+        gl_PointSize=1.;
+        gl_Position=vec4(2.*(slot+.5)/vec2(${mostFootings.toFixed(1)},${footingRows.toFixed(1)})-1.,0.,1.);
+      }`,
+    fragmentShader:'varying vec4 found;void main(){gl_FragColor=found;}'}));
+  footingPoints.frustumCulled=false;
+  // The column of this place, a new one unless the last part was put there too.
+  function footingOf(x,z,yaw) {
+    if (footed && footedAt[0]===x && footedAt[1]===z && footedAt[2]===yaw) return footed-1;
+    if (footed<mostFootings) footed++;
+    footedAt=[x,z,yaw];
+    for (let i=0;i<footingRows;i++) under.set(footedAt,3*(footingRows*(footed-1)+i));
+    return footed-1;
+  }
+  // Once the sea of this picture is set, before the first pass that shows a surfer.
+  function stand(renderer) {
+    if (!footed) return;
+    footings.setDrawRange(0,footingRows*footed);
+    footings.attributes.position.needsUpdate=true;
+    renderer.setRenderTarget(footingView);
+    renderer.render(footingPoints,overhead);
+    renderer.setRenderTarget(null);
+  }
   // Eyes, brows and beard are drawn on the skin of the near meshes.
   const face=material.clone();
   face.uniforms=sea;
@@ -5938,9 +6004,11 @@ function makeRider(T,scene,sea,camera,volume) {
   const jacket=material.clone();
   jacket.uniforms=sea;
   jacket.defines={JACKET:1};
+  sea.footing={value:footingView.texture};      // after the copies: three.js cannot copy it
   function batch(geometry,capacity,surface=material) {
     geometry.setAttribute('stance',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
     geometry.setAttribute('duck',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
+    geometry.setAttribute('foot',new T.InstancedBufferAttribute(new Float32Array(capacity*2),2));
     const mesh = new T.InstancedMesh(geometry,surface,capacity);
     // Compile with the instanceColor attribute before the first pose.
     mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3);
@@ -6065,8 +6133,12 @@ function makeRider(T,scene,sea,camera,volume) {
   const limbs=[rounded,...Object.values(bones),torsos,collars,...skinned], full=limbs.map(mesh=>mesh.geometry);
   const coarse=[new T.SphereGeometry(1,6,4),
     ...Object.keys(bones).map(name=>limbShape(name,true)),torsoShape(true),collarShape(true),...skinned.map(mesh=>mesh.least)];
-  for (let i=0;i<limbs.length;i++) for (const name of ['stance','duck'])
+  const posed=['stance','duck','foot'];
+  for (let i=0;i<limbs.length;i++) for (const name of posed)
     coarse[i].setAttribute(name,full[i].attributes[name]);
+  // Far off the same light shapes will do: see figure().
+  for (const [i,mesh] of limbs.entries()) if (!skinned.includes(mesh) || mesh.near)
+    mesh.far=batch(coarse[i].clone(),mesh.instanceMatrix.count,mesh.material);
   // The fine meshes take longest. Make them one by one while the page is
   // idle. Until then nobody counts as close.
   let sculpted=false;
@@ -6076,7 +6148,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const mesh=waitingFor.shift();
     if (!mesh) { sculpted=true; return; }
     const g=mesh.sculpt(), at=limbs.indexOf(mesh.near), old=full[at];
-    for (const name of ['stance','duck']) g.setAttribute(name,old.attributes[name]);
+    for (const name of posed) g.setAttribute(name,old.attributes[name]);
     if (mesh.near.geometry===old) mesh.near.geometry=g;
     full[at]=g;
     idle(next);
@@ -6159,7 +6231,7 @@ function makeRider(T,scene,sea,camera,volume) {
   // Each tone has its own hair, and a head a little wider, taller or deeper than the others.
   [[1,1,1,1],[0,1.03,.985,1],[2,.975,1.01,.99],[0,1.01,1.015,1.02],[1,.985,.99,1.015],[0,1.02,1.01,.985]]
     .forEach(([hair,...build],i)=>Object.assign(skins[i],{hair,build}));
-  let skin=skins[0], close=false;
+  let skin=skins[0], close=false, distant=false;
   // The fine meshes go to the nearest, as the picture before found them. Those who wait are posed first and
   // used to take them all, which left a rider in front of the camera with the coarse head.
   let nearest=1, reaches=[];
@@ -6172,10 +6244,13 @@ function makeRider(T,scene,sea,camera,volume) {
     people.push({x,z});
     // A long lens or a dense screen brings a surfer closer.
     const lens=sea.pixelHeight.value*camera.projectionMatrix.elements[5]/2100;
-    const reach=Math.hypot(camera.position.x-x,camera.position.y,camera.position.z-riderZ(sea,x,z))/(within*Math.max(1,lens));
+    const metres=Math.hypot(camera.position.x-x,camera.position.y,camera.position.z-riderZ(sea,x,z));
+    const reach=metres/(within*Math.max(1,lens));
     const near=reach<1 && camera.position.y<40 && (shown || !unseen(x,z));
     close=sculpted && near && heads.near.count<closeUp && reach<=nearest;
     if (near) reaches.push(reach);
+    // Where a limb of 20 cm spans less than four pixels nobody can tell the light shapes.
+    distant=metres>.025*sea.pixelHeight.value*camera.projectionMatrix.elements[5];
   }
   const bare=color=>skins.includes(color);
   // What people wear on the way from the car. Dry cloth hardly shines.
@@ -6190,7 +6265,7 @@ function makeRider(T,scene,sea,camera,volume) {
   let falling, rightHand=false, joining=0, grounded=0, people=[];
   const seated=new T.Object3D();
   function part(p,r,h,w,color=suit,mesh=rounded) {
-    if (close && mesh.near) mesh=mesh.near;
+    if (close && mesh.near) mesh=mesh.near; else if (distant && mesh.far) mesh=mesh.far;
     bone.position.copy(p);
     bone.scale.set(r,h,w);
     bone.updateMatrix();
@@ -6198,6 +6273,7 @@ function makeRider(T,scene,sea,camera,volume) {
     // Mirror weight, gaze and stance while preserving triangle winding.
     if (rightHand) bone.matrix.premultiply(mirrorPose).multiply(mirrorPose);
     mesh.geometry.attributes.stance.setXYZW(mesh.count,anchor.x,anchor.z,angles.x,angles.y);
+    mesh.geometry.attributes.foot.setXY(mesh.count,footingOf(anchor.x,anchor.z,angles.x),angles.y);
     // Pack the surface gloss with dive depth and pitch in the same instance buffer.
     mesh.geometry.attributes.duck.setXYZW(mesh.count,dive.x,dive.y,mesh===board ? 1 : bare(color) ? .14+.02*color.hair : woven.has(color) ? .3 : .62,grounded);
     bone.matrix.elements[13]+=anchor.y;
@@ -7355,6 +7431,7 @@ function makeRider(T,scene,sea,camera,volume) {
     sea.hasWaiting.value=false;
     for (const wake of sea.wakes.value) wake.w=0;
     const omega=sea.omega.value, period=tau/omega;
+    footed=0;
     for (const mesh of model.children) mesh.count=0;
     const paired=limit>0 && lineup[0]?.attempt, third=paired && lineup[1]?.attempt;
     const extra=third && lineup[2]?.follow;
@@ -7406,13 +7483,12 @@ function makeRider(T,scene,sea,camera,volume) {
     for (const mesh of model.children) {
       mesh.visible=mesh.count>0;
       if (!mesh.visible) continue;
-      mesh.geometry.attributes.stance.needsUpdate=true;
-      mesh.geometry.attributes.duck.needsUpdate=true;
+      for (const name of posed) mesh.geometry.attributes[name].needsUpdate=true;
       mesh.instanceMatrix.needsUpdate=true;
       mesh.instanceColor.needsUpdate=true;
     }
   }
-  return {paddle,simplified,board,shoulderOf};
+  return {paddle,stand,simplified,board,shoulderOf};
 }
 
 function diffuseSky(code) {
@@ -7575,6 +7651,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
   };
   ground.onerror=()=>awaiting.delete(relief);
   ground.src='terrain.png';
+  meshInCells(T,map,12,12);
   const region = new T.Group(), centre = new T.Vector2();
   // Resample nearby 20 m surveys into a moving 5.12 km terrain window.
   // The survey fade is tied to the view, independent of the kilometre snap.
@@ -7583,6 +7660,12 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
   tile.magFilter=tile.minFilter=T.LinearFilter;
   tile.needsUpdate=true;
   const middle=new T.Vector2(), tileMid=new T.Vector2(1e6,1e6), morph={value:0};
+  // Where the vertex shader draws the grid together round the focus, for each axis on its own.
+  map.shifted=({min,max})=>{
+    const moved=(v,half,mid)=>{ const a=v/half; return v+(mid+a*(2.8+Math.max(0,half-Math.sign(a)*mid-2.8)*a*a)-v)*morph.value; };
+    min.set(moved(min.x,width/2,middle.x)-.01,-.1,moved(min.z,height/2,middle.y)-.01);
+    max.set(moved(max.x,width/2,middle.x)+.01,3.2,moved(max.z,height/2,middle.y)+.01);
+  };
   const origin=new T.Vector2(((-9.002-8.162)/2+8.76)*kx,(37.15-(36.94+37.61)/2)*ky);
   const stackFrame={value:new T.Vector4()}, stackWind={value:new T.Vector4()}, stackWave={value:new T.Vector2()};
   const stackSun={value:new T.Vector3()}, stackBed={value:null}, stackSpan={value:128}, stackWash={value:0};
@@ -8490,6 +8573,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
   grid.setAttribute('evenRows',new T.BufferAttribute(even,2));
   meshInCells(T,grid,14,9);
+  grid.nearFirst=true;
   // The bay bends the rows, waves move the water to and fro, up and down. For the mirror see onCrest().
   grid.shifted=box=>{
     const {bay,halfWidth,excursion,face,incidence}=uniforms, {min,max}=box, high=1.6*face.value+2, wide=excursion.value+8;
@@ -8511,12 +8595,12 @@ function oceanScene(T, canvas, opened, createRenderer) {
   sea.frustumCulled = false;
   const seaGrid={dense:true,
     // Back and forth at different distances, or it could change with every wave of the hand.
-    suit(r) { sea.geometry=grids[seaGrid.dense && r<(sea.geometry===grids[0] ? 46 : 38) ? 0 : 1]; },
+    suit(r) { deepSea.geometry=sea.geometry=grids[seaGrid.dense && r<(sea.geometry===grids[0] ? 46 : 38) ? 0 : 1]; },
     lighten() {
       seaGrid.dense=false;
       for (const g of grids) g.dispose();
       grids[0]=null;
-      grids[1]=sea.geometry=seaMesh(...seaGrids.slow);
+      grids[1]=deepSea.geometry=sea.geometry=seaMesh(...seaGrids.slow);
     }};
   // Blend thin water over the existing wet sand. Keep depth writes and
   // draw before the expensive sky, after opaque land and riders.
@@ -8524,18 +8608,54 @@ function oceanScene(T, canvas, opened, createRenderer) {
   sea.material.blendSrc=T.SrcAlphaFactor;
   sea.material.blendDst=T.OneMinusSrcAlphaFactor;
   sea.renderOrder=.5;
+  // Where the bed lies too deep to be seen the water hides it anyway. Those cells are drawn first,
+  // or the ground below, the dearest thing in the picture for each pixel, is shaded in vain.
+  const deepSea=new T.Mesh(sea.geometry,sea.material);
+  deepSea.frustumCulled=false;
+  deepSea.renderOrder=-1;
+  deepSea.deep=true;
+  sea.deep=false;
+  const plumbed=[], sounding=new T.Box3();
+  function plumb() {
+    const {bedFrame:{value:{x:c,y:s,z:out,w:scale}},lateral,tide,face,excursion,incidence,halfWidth,bay}=uniforms, {cells,shifted}=sea.geometry;
+    const now=[sea.geometry.id,bottom.version,c,s,out,scale,lateral.value,tide.value,face.value,excursion.value,Math.sign(incidence.value.x),halfWidth.value];
+    if (now.every((v,i)=>v===plumbed[i]) && bay.value.every((v,i)=>v===plumbed[now.length+i])) return;
+    plumbed.length=0;
+    plumbed.push(...now,...bay.value);
+    // The water shader is opaque over .34 m, and the surface never sinks by more than .7 of the depth
+    // (surface, above): 1.5 m are enough. That limit ends at the rim of the survey, where
+    // the wave itself is the measure.
+    const n=survey.n, {data}=bottom.image, half=.49/scale*1.5, post=level=>Math.floor(10*level)+180;
+    const highest=post(tide.value-1.5), outer=post(tide.value-Math.max(1.5,face.value+1.05)), at=(i,j)=>data[2*(Math.min(n-1,Math.max(0,i))+n*Math.min(n-1,Math.max(0,j)))];
+    for (const cell of cells) {
+      sounding.copy(cell.box);
+      shifted(sounding);
+      const x0=Math.max(-half,sounding.min.x+lateral.value), x1=Math.min(half,sounding.max.x+lateral.value), z0=Math.max(-half,sounding.min.z+out), z1=Math.min(half,sounding.max.z+out);
+      const across=Math.max(5,(x1-x0)/32), along=Math.max(5,(z1-z0)/32);
+      cell.deep=true;
+      for (let z=z0;cell.deep && z<z1+along;z+=along) for (let x=x0;x<x1+across;x+=across) {
+        const X=Math.min(x,x1), Z=Math.min(z,z1), u=(c*X-s*Z)*scale, v=(-s*X-c*Z)*scale;
+        const edge=Math.max(Math.abs(u),Math.abs(v));
+        if (edge>.49) continue;
+        // The four posts round this place: at least as high as the bed between them.
+        const i=Math.floor((u+.5)*n-.5), j=Math.floor((v+.5)*n-.5);
+        if (Math.max(at(i,j),at(i+1,j),at(i,j+1),at(i+1,j+1))>(edge<.43 ? highest : outer)) { cell.deep=false; break; }
+      }
+    }
+  }
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
   Object.assign(uniforms,{lipPlaces:{value:null},lipNormals:{value:null},lipWaters:{value:null},throws:{value:null}});
   const lipShape=lipSheet(T,maps);
   const lipMesh=new T.Mesh(lipShape,new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,extensions:{derivatives:true},
-    transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:lipVertex+`
+    transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:lipVertex+roughShader+`
     varying vec4 jetWater, crest;
     varying float jetU, jetHere, sourceFoam, impactFoam, frontAge, section;
     varying vec3 world, jetNormal, spilled;
     void main(){
       vec4 water;
       float whole;
+      findRough();
       world=lipPoint(jetNormal,water,whole);
       // Over the stream it left in, not over the sheet it was drawn out to.
       jetU=water.y/${(maps.rows-1).toFixed(1)};
@@ -8552,7 +8672,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   waterGroup.add(lipMesh);
   const film=finish(T,renderer,volume);
   const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
-  waterGroup.add(sea,puffs);
+  waterGroup.add(sea,deepSea,puffs);
   // White water and spray as a simulation on the graphics card.
   uniforms.foamField={value:null};
   Object.assign(uniforms,{seaSlope:{value:null},seaHeight:{value:null},seaCells:{value:volume ? 256 : 128}});
@@ -8564,7 +8684,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   let lineup={bases:[],limit:0};
   const riders=new T.Group();
   reflected.add(riders);
-  const {paddle,simplified,board,shoulderOf} = makeRider(T,riders,uniforms,camera,volume);
+  const {paddle,stand,simplified,board,shoulderOf} = makeRider(T,riders,uniforms,camera,volume);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   // Bushes are too small to be made out in the water's mirror.
   camera.layers.enable(1);
@@ -9367,15 +9487,16 @@ function oceanScene(T, canvas, opened, createRenderer) {
         uniforms.directSun.value=uniforms.skySun.value*(1-.88*shadow);
         // A cloud before the sun leaves the haze round it in shade too.
         uniforms.sceneTint.value[8].z*=1-.88*shadow;
-        ashore(coast,photo===beach ? texture : null,camera.position,Math.abs(Math.round(beach.x)),S.mode==='still' && S.stage ? behindCard : null);
+        ashore(coast,photo===beach ? texture : null,camera,Math.abs(Math.round(beach.x)),S.mode==='still' && S.stage ? behindCard : null);
         life.move(lineup,uniforms.clock.value,camera.position,camera.getWorldDirection(ahead));
         paddle(lineup);
         simplified(true);
         windSea.update();
         surf.update(beach.spot.id);
+        stand(renderer);
         castShadows();
       }
-      if (near>0) seaGrid.suit(camera.position.distanceTo(riderAt.set(focus.x,floor,focus.z)));
+      if (near>0) { seaGrid.suit(camera.position.distanceTo(riderAt.set(focus.x,floor,focus.z))); plumb(); }
       reflectCoast(focus,floor,near);
       // From above, a 20 cm limb at this distance spans at most 2.5 px.
       if (near>0) simplified(camera.position.y>10+.04*canvas.height*camera.projectionMatrix.elements[5]);

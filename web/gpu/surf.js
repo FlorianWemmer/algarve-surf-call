@@ -41,6 +41,7 @@ struct Drop{at:vec3f,left:f32,speed:vec3f,size:f32};
 @group(0) @binding(4) var lip:texture_2d<f32>;
 @group(0) @binding(5) var soft:sampler;
 @group(0) @binding(6) var<storage,read> nodes:array<Node>;
+@group(0) @binding(7) var<storage,read_write> tallies:array<u32>;
 var<private> seed:u32;
 fn rnd()->f32{seed=hash(seed); return f32(seed)/4294967296.;}
 fn along(row:i32,column:f32)->vec4f{
@@ -106,9 +107,9 @@ fn launch(id:u32)->Drop{
   }
   return d;
 }
-@compute @workgroup_size(64) fn fly(@builtin(global_invocation_id) id:vec3u){
-  let i=id.x;
-  if(i>=u32(sea.size.z)){return;}
+// One drop, one step further. Returns the seconds it has left.
+fn carry(i:u32)->f32{
+  if(i>=u32(sea.size.z)){return 0.;}
   seed=hash(i*7919u+u32(sea.time.z)*104729u);
   var d=drops[i];
   let dt=sea.time.y;
@@ -117,7 +118,7 @@ fn launch(id:u32)->Drop{
     // Spread the births over the step, or they come in sheets.
     if(d.left>0.){d.at+=d.speed*dt*rnd();}
     drops[i]=d;
-    return;
+    return d.left;
   }
   let mist=d.size<0.;
   let wind=vec3f(sea.wind.x,0.,sea.wind.y)*.8;
@@ -131,7 +132,7 @@ fn launch(id:u32)->Drop{
   d.at+=d.speed*dt;
   d.left-=dt;
   let uv=uvOf(d.at.xz);
-  if(any(uv<vec2f(0.)) || any(uv>vec2f(1.))){d.left=0.; drops[i]=d; return;}
+  if(any(uv<vec2f(0.)) || any(uv>vec2f(1.))){d.left=0.; drops[i]=d; return 0.;}
   let w=textureSampleLevel(waves,soft,uv,0.);
   if(d.at.y<w.x && d.speed.y<w.w+.6){
     // It falls back in and leaves its bubbles, or skips once more.
@@ -148,6 +149,45 @@ fn launch(id:u32)->Drop{
     }
   }
   drops[i]=d;
+  return d.left;
+}
+var<workgroup> flying:atomic<u32>;
+@compute @workgroup_size(64) fn fly(@builtin(global_invocation_id) id:vec3u,@builtin(workgroup_id) block:vec3u,@builtin(local_invocation_index) place:u32){
+  if(carry(id.x)>0.){atomicAdd(&flying,1u);}
+  workgroupBarrier();
+  if(place==0u){tallies[block.x]=atomicLoad(&flying);}
+}`;
+
+// Needs a multiple of 4096 drops. Only a few drops in a hundred are in the air. List them, in their own order, so that the rest
+// need not be drawn: add up how many fly before each block of 64, then give each its place.
+const LIST=`
+struct Drop{at:vec3f,left:f32,speed:vec3f,size:f32};
+@group(0) @binding(0) var<storage,read> drops:array<Drop>;
+@group(0) @binding(1) var<storage,read_write> tallies:array<u32>;
+@group(0) @binding(2) var<storage,read_write> list:array<u32>;
+@group(0) @binding(3) var<storage,read_write> order:array<u32,4>;
+// 64 at work side by side, each on its own stretch of the blocks: first its sum, then what flies before it.
+var<workgroup> sums:array<u32,64>;
+@compute @workgroup_size(64) fn sum(@builtin(local_invocation_index) me:u32){
+  let stretch=arrayLength(&tallies)/64u; let first=me*stretch;
+  var own=0u;
+  for(var i=0u;i<stretch;i++){own+=tallies[first+i];}
+  sums[me]=own;
+  workgroupBarrier();
+  var n=0u;
+  for(var i=0u;i<me;i++){n+=sums[i];}
+  if(me==63u){order[0]=4u; order[1]=n+own; order[2]=0u; order[3]=0u;}
+  for(var i=first;i<first+stretch;i++){let one=tallies[i]; tallies[i]=n; n+=one;}
+}
+var<workgroup> flying:array<atomic<u32>,2>;
+@compute @workgroup_size(64) fn gather(@builtin(global_invocation_id) id:vec3u,@builtin(workgroup_id) block:vec3u,@builtin(local_invocation_index) place:u32){
+  let flies=drops[id.x].left>0.; let word=place>>5u; let bit=1u<<(place&31u);
+  if(flies){atomicOr(&flying[word],bit);}
+  workgroupBarrier();
+  if(!flies){return;}
+  var before=countOneBits(atomicLoad(&flying[word])&(bit-1u));
+  if(word==1u){before+=countOneBits(atomicLoad(&flying[0]));}
+  list[tallies[block.x]+before]=id.x;
 }`;
 
 // The foam on the water: r fresh and thick, g the lace it turns into, b how long it has lain there.
@@ -210,10 +250,11 @@ struct Drop{at:vec3f,left:f32,speed:vec3f,size:f32};
 @group(0) @binding(4) var<uniform> shadeVP:mat4x4f;
 @group(0) @binding(5) var waves:texture_2d<f32>;
 @group(0) @binding(6) var soft:sampler;
+@group(0) @binding(7) var<storage,read> list:array<u32>;
 struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpolate(flat) look:vec4f,@location(2) @interpolate(flat) light:vec4f};
-@vertex fn vertex(@builtin(vertex_index) corner:u32,@builtin(instance_index) i:u32)->V{
+@vertex fn vertex(@builtin(vertex_index) corner:u32,@builtin(instance_index) order:u32)->V{
   var v:V;
-  let d=drops[i];
+  let i=list[order]; let d=drops[i];
   v.at=vec4f(2.,2.,2.,1.);
   if(d.left<=0.){return v;}
   let c=vec2f(f32(corner&1u),f32(corner>>1u))*2.-1.;
@@ -272,6 +313,7 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
   const U=GPUBufferUsage, S=GPUShaderStage;
   const sea=device.createBuffer({size:SIZE,usage:U.UNIFORM|U.COPY_DST}), shadeVP=device.createBuffer({size:64,usage:U.UNIFORM|U.COPY_DST});
   const drops=device.createBuffer({size:32*count,usage:U.STORAGE|U.COPY_DST}), landed=device.createBuffer({size:4*cells[0]*cells[1],usage:U.STORAGE|U.COPY_DST});
+  const tallies=device.createBuffer({size:count/16,usage:U.STORAGE}), list=device.createBuffer({size:4*count,usage:U.STORAGE}), order=device.createBuffer({size:16,usage:U.STORAGE|U.INDIRECT|U.COPY_DST});
   const soft=device.createSampler({magFilter:'linear',minFilter:'linear'}), compare=device.createSampler({compare:'less-equal',magFilter:'linear',minFilter:'linear'});
   // Two fields, one read and one written, swapped with every step.
   const fields=[0,1].map(()=>device.createTexture({size:cells,format:'rgba16float',usage:GPUTextureUsage.STORAGE_BINDING|GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST}));
@@ -280,9 +322,10 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
   const layout=(visibility,types)=>device.createBindGroupLayout({entries:[...types].map((k,binding)=>({binding,visibility,...kinds[k]}))});
   const group=(l,...resources)=>device.createBindGroup({layout:l,entries:resources.map((r,binding)=>({binding,resource:r instanceof GPUBuffer ? {buffer:r} : r}))});
   const compute=(code,entryPoint,l)=>device.createComputePipeline({layout:device.createPipelineLayout({bindGroupLayouts:[l]}),compute:{module:device.createShaderModule({code}),entryPoint}});
-  const foamLayout=layout(S.COMPUTE,'utstwp'), drawLayout=layout(S.VERTEX|S.FRAGMENT,'urdcutp');
-  const flight=layout(S.COMPUTE,'usstlpr'), sheet=createLip(T,renderer,{common:COMMON,sea,maps,landed,soft});
+  const foamLayout=layout(S.COMPUTE,'utstwp'), drawLayout=layout(S.VERTEX|S.FRAGMENT,'urdcutpr');
+  const flight=layout(S.COMPUTE,'usstlprs'), listing=layout(S.COMPUTE,'rsss'), sheet=createLip(T,renderer,{common:COMMON,sea,maps,landed,soft});
   const fly=compute(sheet.head+DROPS,'fly',flight), drift=compute(FOAM,'drift',foamLayout);
+  const [sum,gather]=['sum','gather'].map(entry=>compute(LIST,entry,listing)), listed=group(listing,drops,tallies,list,order);
   const module=device.createShaderModule({code:DRAW}), pipelines=new Map();
   const pipeline=s=>{
     const key=s.format+s.samples+s.depthFormat;
@@ -315,8 +358,13 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
       sheet.advance(pass,dt);
       const nodes=sheet.nodes();
       pass.setPipeline(fly);
-      pass.setBindGroup(0,once('f'+waves.id+lip.id+nodes.label,()=>group(flight,sea,drops,landed,waves.view,lip.view,soft,nodes)));
-      pass.dispatchWorkgroups(Math.ceil(count/64));
+      pass.setBindGroup(0,once('f'+waves.id+lip.id+nodes.label,()=>group(flight,sea,drops,landed,waves.view,lip.view,soft,nodes,tallies)));
+      pass.dispatchWorkgroups(count/64);
+      pass.setBindGroup(0,listed);
+      pass.setPipeline(sum);
+      pass.dispatchWorkgroups(1);
+      pass.setPipeline(gather);
+      pass.dispatchWorkgroups(count/64);
     }
     pass.setPipeline(drift);
     pass.setBindGroup(0,once('d'+turn+waves.id,()=>group(foamLayout,sea,fields[turn].createView(),landed,waves.view,fields[1-turn].createView(),soft)));
@@ -329,6 +377,7 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
     const encoder=device.createCommandEncoder();
     encoder.clearBuffer(drops);
     encoder.clearBuffer(landed);
+    encoder.clearBuffer(order);
     sheet.clear(encoder);
     const zero=new Uint8Array(8*cells[0]*cells[1]);
     queue.writeTexture({texture:fields[turn]},zero,{bytesPerRow:8*cells[0]},cells);
@@ -358,8 +407,8 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
     queue.writeBuffer(shadeVP,0,new Float32Array(shade.vp().elements));
     const depth=renderer.picture(shade.depth()), waves=renderer.picture(maps.waves.texture);
     pass.setPipeline(pipeline(surface));
-    pass.setBindGroup(0,once('p'+depth.id+'w'+waves.id,()=>group(drawLayout,sea,drops,depth.view,compare,shadeVP,waves.view,soft)));
-    pass.draw(4,count);
+    pass.setBindGroup(0,once('p'+depth.id+'w'+waves.id,()=>group(drawLayout,sea,drops,depth.view,compare,shadeVP,waves.view,soft,list)));
+    pass.drawIndirect(order,0);
   };
   return {update,spray,sheet:sheet.textures};
 }

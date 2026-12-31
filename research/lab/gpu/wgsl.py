@@ -17,7 +17,7 @@ from replay import ROOT, archived_page
 
 HERE = Path(__file__).resolve().parent
 # Textures read cell by cell, depth and full floats. WebGPU cannot filter them.
-DEPTHS = {"shoreDepth", "depths", "lipPlaces", "lipNormals", "lipWaters"}
+DEPTHS = {"shoreDepth", "depths", "lipPlaces", "lipNormals", "lipWaters", "footing"}
 # What three.js declares for every material, here only if the shader uses it.
 BUILTIN = {"modelMatrix": "mat4", "modelViewMatrix": "mat4", "projectionMatrix": "mat4", "viewMatrix": "mat4", "normalMatrix": "mat3", "cameraPosition": "vec3"}
 ATTRIBUTES = {"position": "vec3", "normal": "vec3", "uv": "vec2", "color": "vec3", "instanceMatrix": "mat4", "instanceColor": "vec3"}
@@ -178,7 +178,7 @@ def translate(job, slangc, folder):
 
 BLIND = """
 const none=()=>{}, __blind={capabilities:{maxTextureSize:8192},autoClear:true,
-  render:none,setRenderTarget:none,setClearColor:none,clearDepth:none,initTexture:none,copyFramebufferToTexture:none,present:none,done:()=>Promise.resolve(),pour:(map,late,then)=>then(),
+  render:none,setRenderTarget:none,setClearColor:none,clearDepth:none,initTexture:none,copyFramebufferToTexture:none,present:none,show:none,done:()=>Promise.resolve(),pour:(map,late,then)=>then(),
   compile(o){const s=new Set();o.traverse(x=>x.material&&s.add(x.material));return s;},setSize(w,h){this.w=w;this.h=h;},getDrawingBufferSize(v){return v.set(this.w||1,this.h||1);},
   isReady:()=>true,windSea:()=>({update:none}),simulate:()=>({update:none,sheet:[],spray:{isObject3D:true,parent:null,removeFromParent:none,dispatchEvent:none,traverse:none,updateMatrixWorld:none}})};
 """

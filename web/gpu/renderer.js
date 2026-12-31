@@ -98,19 +98,24 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
       vertex:{module:blitModule,entryPoint:'v'},fragment:{module:blitModule,entryPoint:entry,targets:[{format}]}}));
     return blits.get(key);
   }
+  // What a view needs to be copied from, kept with it.
+  const sources=new WeakMap();
   function blit(encoder,entry,from,to,format) {
+    let group=sources.get(from);
+    if (!group) sources.set(from,group=device.createBindGroup({layout:blitLayout,entries:[{binding:0,resource:from},{binding:1,resource:soft}]}));
     const pass=encoder.beginRenderPass({colorAttachments:[{view:to,loadOp:'clear',storeOp:'store'}]});
     pass.setPipeline(blitPipeline(entry,format));
-    pass.setBindGroup(0,device.createBindGroup({layout:blitLayout,entries:[{binding:0,resource:from},{binding:1,resource:soft}]}));
+    pass.setBindGroup(0,group);
     pass.draw(3);
     pass.end();
   }
-  const levels=(w,h)=>1+Math.floor(Math.log2(Math.max(w,h)));
+  const levels=(w,h)=>1+Math.floor(Math.log2(Math.max(w,h))), chains=new WeakMap();
   function mipmaps(gpu,encoder) {
     const own=!encoder;
     encoder??=device.createCommandEncoder();
-    for (let i=1;i<gpu.mipLevelCount;i++)
-      blit(encoder,'half',gpu.createView({baseMipLevel:i-1,mipLevelCount:1}),gpu.createView({baseMipLevel:i,mipLevelCount:1}),gpu.format);
+    let chain=chains.get(gpu);
+    if (!chain) chains.set(gpu,chain=Array.from({length:gpu.mipLevelCount},(_,i)=>gpu.createView({baseMipLevel:i,mipLevelCount:1})));
+    for (let i=1;i<chain.length;i++) blit(encoder,'half',chain[i-1],chain[i],gpu.format);
     if (own) queue.submit([encoder.finish()]);
   }
   function forget(event) {
@@ -170,20 +175,26 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
   // ---- targets ----
   const surfaces=new WeakMap();
   const screen={width:1,height:1,gpu:null};
+  // The finished picture, until something is drawn over it. It goes to the canvas without a copy.
+  let finished=null;
+  // Its texture goes with the target it belongs to, as when a phone is turned.
+  const drop=owned=>{ for (const x of owned ?? []) { if (finished?.gpu===x) finished=null; x.destroy(); } };
   function resize(width,height) {
     screen.gpu?.destroy();
     screen.width=canvas.width=Math.floor(width);
     screen.height=canvas.height=Math.floor(height);
     screen.gpu=device.createTexture({size:[screen.width,screen.height],format:'rgba8unorm',usage:everything});
     screen.view=screen.gpu.createView();
+    screen.drawn=false;
+    finished=null;
   }
   resize(canvas.width,canvas.height);
   // What a render pass draws into: views and formats of a render target, or of the screen.
   function surface(t) {
-    if (!t) return {width:screen.width,height:screen.height,view:screen.view,format:'rgba8unorm',samples:1,depthFormat:undefined};
+    if (!t) return {width:screen.width,height:screen.height,view:screen.view,format:'rgba8unorm',samples:1,depthFormat:undefined,drawn:screen.drawn};
     const kept=surfaces.get(t), wantsDepth=!!t.depthBuffer || !!t.depthTexture;
     if (kept && kept.width===t.width && kept.height===t.height && kept.depthTexture===(t.depthTexture ?? null)) return kept;
-    for (const x of kept?.owned ?? []) x.destroy();
+    drop(kept?.owned);
     const {width,height}=t, size=[width,height], samples=t.samples>1 ? 4 : 1, owned=[];
     const make=(format,sampleCount,usage,mipLevelCount=1)=>device.createTexture({size,format,sampleCount,usage,mipLevelCount});
     const s={width,height,samples,owned,depthTexture:t.depthTexture ?? null,format:null,depthFormat:wantsDepth ? 'depth32float' : undefined};
@@ -208,7 +219,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
         pictures.set(t.depthTexture,wrapPicture(single,{version:0}));
       }
     }
-    if (!kept) t.addEventListener('dispose',function gone() { t.removeEventListener('dispose',gone); for (const x of surfaces.get(t)?.owned ?? []) x.destroy(); surfaces.delete(t); pictures.delete(t.texture); if (t.depthTexture) pictures.delete(t.depthTexture); });
+    if (!kept) t.addEventListener('dispose',function gone() { t.removeEventListener('dispose',gone); drop(surfaces.get(t)?.owned); surfaces.delete(t); pictures.delete(t.texture); if (t.depthTexture) pictures.delete(t.depthTexture); });
     surfaces.set(t,s);
     return s;
   }
@@ -235,9 +246,17 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     for (let i=0;i<a.count;i++) for (let k=0;k<a.itemSize;k++) out[i*a.itemSize+k]=a[get[k]](i);
     return out;
   }
-  function upload(a,index) {
+  // used: how many of its entries this draw reads. An array for the most people there can be is
+  // rarely half full.
+  function upload(a,index,used=a.count) {
     let b=buffers.get(a);
-    if (b && b.version===a.version) return b;
+    if (b && b.version===a.version && b.used>=used) return b;
+    if (b && used<a.count && !a.isInterleavedBufferAttribute && a.array instanceof Float32Array && b.gpu.size>=a.array.byteLength) {
+      queue.writeBuffer(b.gpu,0,a.array,0,used*a.itemSize);
+      b.version=a.version;
+      b.used=used;
+      return b;
+    }
     let data=index ? a.array : floats(a);
     if (data.byteLength%4) { const more=new data.constructor(data.length+1); more.set(data); data=more; }
     if (!b || b.gpu.size<data.byteLength) {
@@ -247,6 +266,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     }
     queue.writeBuffer(b.gpu,0,data);
     b.version=a.version;
+    b.used=a.count;
     return b;
   }
   function watch(geometry) {
@@ -339,6 +359,21 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
       return {location,size:Math.min(n,4),attribute,offset:0,stride:attribute ? 4*n : 0,instanced:p.points===1 || name==='instanceColor' || !!attribute?.isInstancedBufferAttribute};
     });
   }
+  // The last answers for each object: naming the pipeline of a draw takes longer than the draw.
+  const answers=new WeakMap();
+  const fed=(object,name)=>name==='instanceColor' ? object.instanceColor : object.geometry.attributes[name];
+  function pipelineOf(p,object,m,side,s) {
+    const flipped=object.matrixWorld.determinant()<0, names=p.stages[0].inputs;
+    let list=answers.get(object);
+    if (!list) answers.set(object,list=[]);
+    for (const a of list) if (a.p===p && a.m===m && a.version===m.version && a.geometry===object.geometry && a.side===side && a.flipped===flipped && a.format===s.format && a.samples===s.samples && a.depthFormat===s.depthFormat
+      && a.transparent===m.transparent && a.blending===m.blending && a.depthTest===m.depthTest && a.depthWrite===m.depthWrite && a.matrix===object.instanceMatrix && names.every(([name],i)=>a.attributes[i]===fed(object,name))) return a.answer;
+    const answer=pipeline(p,object,m,side,s);
+    if (list.length>7) list.shift();
+    list.push({p,m,version:m.version,geometry:object.geometry,side,flipped,format:s.format,samples:s.samples,depthFormat:s.depthFormat,
+      transparent:m.transparent,blending:m.blending,depthTest:m.depthTest,depthWrite:m.depthWrite,matrix:object.instanceMatrix,attributes:names.map(([name])=>fed(object,name)),answer});
+    return answer;
+  }
   function pipeline(p,object,m,side,s,later) {
     const wires=wiring(inputs(p,object),object), flipped=(side===1)!==(object.matrixWorld.determinant()<0), depth=!!s.depthFormat;
     const mix=blend(m), key=[p.id,s.format,s.samples,s.depthFormat,side,flipped,m.depthTest,m.depthWrite,m.depthFunc,m.colorWrite,m.alphaToCoverage,m.polygonOffset && [m.polygonOffsetFactor,m.polygonOffsetUnits],
@@ -403,24 +438,39 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
   // corners or in instances. Only what the camera can see is drawn. g.shifted moves a box to where
   // the shader puts its corners.
   const box=new T.Box3(), cells=[];
+  // With g.nearFirst they come in that order: less is shaded and then painted over.
+  const spot=new T.Vector3();
   function seen(g,object) {
     cells.length=0;
     for (const cell of g.cells) {
+      // Two objects can share a mesh and each take the cells that are marked as its own.
+      if (object.deep!==undefined && object.deep!==!!cell.deep) continue;
       box.copy(cell.box);
       g.shifted?.(box);
       if (!frustum.intersectsBox(box.applyMatrix4(object.matrixWorld))) continue;
       const last=cells[cells.length-1];
-      if (last && last.start+last.count===cell.start) last.count+=cell.count;
+      if (g.nearFirst) cells.push({start:cell.start,count:cell.count,away:box.distanceToPoint(spot)});
+      else if (last && last.start+last.count===cell.start) last.count+=cell.count;
       else cells.push({start:cell.start,count:cell.count});
     }
-    return cells;
+    return g.nearFirst ? cells.sort((a,b)=>a.away-b.away) : cells;
+  }
+  function lay() {
+    if (!finished) return;
+    const encoder=device.createCommandEncoder();
+    encoder.copyTextureToTexture({texture:finished.gpu},{texture:screen.gpu},[screen.width,screen.height]);
+    queue.submit([encoder.finish()]);
+    finished=null;
+    screen.drawn=true;
   }
   const view=new T.Vector2();
   function render(root,camera) {
+    if (!target) lay();
     if (root.matrixWorldAutoUpdate) root.updateMatrixWorld();
     if (!camera.parent && camera.matrixWorldAutoUpdate) camera.updateMatrixWorld();
     viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
     frustum.setFromProjectionMatrix(viewProjection);
+    spot.setFromMatrixPosition(camera.matrixWorld);
     const items=[[],[]];
     collect(root,camera,items);
     items[0].sort((a,b)=>a.order-b.order || a.m.id-b.m.id || a.z-b.z || a.object.id-b.object.id);
@@ -431,12 +481,13 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     const pass=encoder.beginRenderPass({
       colorAttachments:s.format ? [{view:s.many ?? s.view,...s.many ? {resolveTarget:s.view} : {},clearValue:{r:back.r,g:back.g,b:back.b,a:root.background?.isColor ? 1 : clearColour.a},
         loadOp:clears ? 'clear' : 'load',storeOp:s.many && !api.continues ? 'discard' : 'store'}] : [],
-      ...s.depth ? {depthStencilAttachment:{view:s.depth,depthClearValue:1,depthLoadOp:clears || clearsDepth ? 'clear' : 'load',depthStoreOp:s.single && api.keepsDepth || s.samples===1 || api.continues ? 'store' : 'discard'}} : {}});
+      ...s.depth ? {depthStencilAttachment:{view:s.depth,depthClearValue:1,depthLoadOp:clears || clearsDepth ? 'clear' : 'load',depthStoreOp:s.single && api.keepsDepth || s.samples===1 && s.depthTexture || api.continues ? 'store' : 'discard'}} : {}});
     clearsDepth=false;
     s.drawn=true;
+    if (!target) screen.drawn=true;
     let used=0, last=null;
     const draw=({object,m},side)=>{
-      const g=object.geometry, p=program(m), {wires,found}=pipeline(p,object,m,side,s);
+      const g=object.geometry, p=program(m), {wires,found}=pipelineOf(p,object,m,side,s);
       const count=object.isInstancedMesh ? object.count : g.isInstancedBufferGeometry ? g.instanceCount : 1;
       if (!count) return;
       const parts=g.cells && seen(g,object);
@@ -473,8 +524,11 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
         }
         pass.setBindGroup(i,group,stage.at<0 ? [] : [offset]);
       });
-      wires.forEach((w,i)=>pass.setVertexBuffer(i,w.pack ? pack(w) : w.attribute ? upload(w.attribute).gpu : nothing));
       const range=g.drawRange, position=g.attributes.position;
+      wires.forEach((w,i)=>{
+        const a=w.attribute;
+        pass.setVertexBuffer(i,w.pack ? pack(w) : a ? upload(a,false,w.instanced ? Math.min(a.count,p.points ? range.start+range.count : count) : a.count).gpu : nothing);
+      });
       if (p.points) pass.draw(4,Math.min(position.count-range.start,range.count),0,range.start);
       else if (g.index) {
         const b=upload(g.index,true);
@@ -495,12 +549,15 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     if (s.colour?.mipLevelCount>1) mipmaps(s.colour,encoder);
     if (used) queue.writeBuffer(ring,0,staging,0,used);
     queue.submit([encoder.finish()]);
-    if (!target && !scheduled) { scheduled=true; queueMicrotask(present); }
+    if (!target) schedule();
+  }
+  function schedule() {
+    if (!scheduled) { scheduled=true; queueMicrotask(present); }
   }
   function present() {
     scheduled=false;
     const encoder=device.createCommandEncoder();
-    blit(encoder,'turn',screen.view,context.getCurrentTexture().createView(),shown);
+    blit(encoder,'turn',(finished ?? screen).view,context.getCurrentTexture().createView(),shown);
     queue.submit([encoder.finish()]);
   }
   // Build what the main picture needs without waiting for it.
@@ -527,6 +584,8 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     keepsDepth:true,
     capabilities:{maxTextureSize:device.limits.maxTextureDimension2D},
     render,compile,pour,present,picture,surface,
+    // Show the picture of a render target that is as large as the canvas.
+    show(t) { finished=picture(t); schedule(); },
     // A texture that a compute pass fills, for shaders that read it as any other.
     adopt(t,gpu,dimension) { pictures.set(t,wrapPicture(gpu,{version:0,dimension})); },
     setSize:resize,
@@ -536,6 +595,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     clearDepth() { clearsDepth=true; },
     initTexture:picture,
     copyFramebufferToTexture(_,t) {
+      lay();
       const {width,height}=screen, entry=store(t,width,height,'rgba8unorm',1), encoder=device.createCommandEncoder();
       encoder.copyTextureToTexture({texture:screen.gpu},{texture:entry.gpu},[width,height]);
       queue.submit([encoder.finish()]);

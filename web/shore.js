@@ -688,7 +688,7 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
   // What stands still keeps the shape of the ground around it in `kept` until the sun moves on.
   function shade(x,z,yaw,[wide,long,bottom,top],kept={}) {
     if (shades.count>=mostShades) return;
-    const y=level(x,z), s=Math.sin(yaw), c=Math.cos(yaw), reach=top/Math.max(.16,sunDir.value.y)*Math.hypot(sunDir.value.x,sunDir.value.z), span=Math.min(14,reach)+.6;
+    const y=kept.y??=level(x,z), s=Math.sin(yaw), c=Math.cos(yaw), reach=top/Math.max(.16,sunDir.value.y)*Math.hypot(sunDir.value.x,sunDir.value.z), span=Math.min(14,reach)+.6;
     if (!Number.isFinite(y)) return;
     if (kept.span!==span) {
       kept.span=span;
@@ -708,7 +708,9 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
   function car({x,z,yaw,kind,roll=0,lights=0,brake=0,gate=0,paint,kept}) {
     const mesh=shells[kind];
     if (mesh.count>=mostCars) return;
-    const {y,pitch,lean}=carStands({x,z,yaw,kind},level), {length,width}=carKinds[kind];
+    // A parked car stands as it stood in the last picture.
+    const stands=kept?.stands ?? carStands({x,z,yaw,kind},level), {y,pitch,lean}=stands, {length,width}=carKinds[kind];
+    if (kept) kept.stands=stands;
     if (!Number.isFinite(y+pitch+lean) || Math.abs(pitch)>.5) return;
     bone.position.set(x,y,z);
     bone.rotation.set(-pitch,yaw,lean,'YXZ');
