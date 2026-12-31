@@ -55,7 +55,14 @@ All numbers per case are in `summary_20261231.json`.
 
 ## Rerun
 
-From a checkout:
+All seven cases of any checkout in one go (page build, server, measurement, wave lab, comparison; about 4 min):
+
+```
+research/lab/wavecheck/run_all.sh <checkout> <workdir>
+```
+
+On the GPU farm: a job file `{"type":"wavecheck","build":"origin/gpu/<branch>"}` on `claude/gpu-jobs` runs it and pushes
+`renders/<id>/wc/summary.json` and `summary.txt`. By hand, per case:
 
 ```
 python3 ~/surf-gpu-kit/research/lab/render/build_page.py .
