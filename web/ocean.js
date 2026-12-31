@@ -2114,7 +2114,7 @@ uniform vec3 sceneTint[12];
 vec3 daylight(vec3 sky,vec3 tone,float lit,float up,float ground,float facing){
   vec3 p=sceneTint[11], t=tone*tone, sun=sceneTint[5]*sceneTint[5]*mix(vec3(dot(t,vec3(.2126,.7152,.0722))),t,.24);
   float back=ground*(.5-.5*clamp(up,-1.,1.));
-  float open=(1.-smoothstep(.94,.99,up))*sceneTint[9].z*max(smoothstep(.05,-.10,facing),.5-.5*smoothstep(0.,.15,lit));
+  float open=(1.-smoothstep(.94,.99,up))*sceneTint[9].z*max(1.-smoothstep(-.10,.05,facing),.5-.5*smoothstep(0.,.15,lit));
   return sqrt(max((p.x+(1.-p.x)*open)*sky*sky+(p.y*max(lit,0.)+back*p.z)*sun+back*sceneTint[9].y*sceneTint[6]*sceneTint[6],0.));
 }
 // How much a way looks towards the sun's side of the sky, 0 away from it, 1 under it.

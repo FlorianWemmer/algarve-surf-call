@@ -88,9 +88,11 @@ fn launch(id:u32)->Drop{
       if(crest.w<.05 || rnd()>crest.w*dt*(1.2+16.*against)){return d;}
       d.at=crest.xyz+vec3f(rnd()-.5,.04+.12*rnd(),(rnd()-.5)*.3*H);
       d.speed=vec3f((rnd()-.5)*.8,.7+1.5*rnd()*(1.+against),pace*(.75+.2*rnd()));
-      // A strong offshore wind feathers the crest: much of what it tears off is fine mist that
-      // hangs as a veil behind the lip. Phones draw less of it.
-      if(rnd()<.10+FEATHER*against){d.size=-(.14+.30*rnd()); d.left=.9+1.4*rnd();}
+      // A strong offshore wind feathers a crest that has torn, a lip in the air or a crest well
+      // into breaking: much of what it tears off is fine mist that hangs as a veil behind the lip.
+      // Not before. Phones draw less of it.
+      let rent=max(smoothstep(.5,.95,crest.w),smoothstep(.05,.30,along(0,column).w)*smoothstep(.12,.40,along(1,column).w));
+      if(rnd()<.10+FEATHER*against*rent){d.size=-(.14+.30*rnd()); d.left=.9+1.4*rnd();}
       else{d.size=.002+.009*pow(rnd(),3.); d.left=2.4;}
     }
   }else{
@@ -294,11 +296,13 @@ struct V{@builtin(position) at:vec4f,@location(0) p:vec2f,@location(1) @interpol
   // Drops pass light on forward, so they glow against the sun: half of it scattered evenly among
   // the drops, half in one Henyey-Greenstein lobe of g = .7, whose mean over the sphere is 1. The
   // lobe is cut at 4, about 28 degrees off the sun: closer in, a camera exposed for the beach clips.
+  // A cloud of drops scatters light many times, so with the sun aside or behind they stay as
+  // bright as before (.70) and never turn grey like smoke.
   let ahead=dot(normalize((transpose(mat3x3f(sea.view[0].xyz,sea.view[1].xyz,sea.view[2].xyz))*eye)),sea.sun.xyz);
   let lobe=min(4.,.51/pow(1.49-1.4*ahead,1.5));
   // Deep in the cloud little light arrives. Its top and its rim are bright.
   let open=mix(select(.72,.94,mist),1.,smoothstep(-.1,.5*max(.6,sea.wind.z),d.at.y-ground))*(.86+.28*f32(hash(i+77u)&255u)/255.);
-  v.light=vec4f((sea.sky.rgb*vec3f(.66,.72,.76)+sea.sunlight.rgb*vec3f(.42,.40,.355)*sun*(.45+.55*lobe))*open*select(1.12,1.75,mist),smoothstep(1.5,5.,wide));
+  v.light=vec4f((sea.sky.rgb*vec3f(.66,.72,.76)+sea.sunlight.rgb*vec3f(.42,.40,.355)*sun*max(.70,.45+.55*lobe))*open*select(1.12,1.75,mist),smoothstep(1.5,5.,wide));
   return v;
 }
 @fragment fn fragment(v:V)->@location(0) vec4f{
