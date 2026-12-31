@@ -1,0 +1,138 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/lip-tube3",
+   "origin/gpu/tube-light-r8b"
+  ],
+  "size": "390x844",
+  "frames": 2,
+  "step": 400,
+  "raw": true
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/tube-light-r8b",
+   "keep": true
+  },
+  {
+   "name": "amado16-at-5.00",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -5.0,
+   "out": "amado16-at-5.00.png"
+  },
+  {
+   "name": "amado16-at-4.50",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -4.5,
+   "out": "amado16-at-4.50.png"
+  },
+  {
+   "name": "amado16-at-4.00",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -4.0,
+   "out": "amado16-at-4.00.png"
+  },
+  {
+   "name": "amado16-at-3.50",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -3.5,
+   "out": "amado16-at-3.50.png"
+  },
+  {
+   "name": "amado16-at-3.00",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -3.0,
+   "out": "amado16-at-3.00.png"
+  },
+  {
+   "name": "amado16-at-2.50",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.5,
+   "out": "amado16-at-2.50.png"
+  },
+  {
+   "name": "amado16-at-2.00",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "out": "amado16-at-2.00.png"
+  },
+  {
+   "name": "amado16-at-1.50",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "out": "amado16-at-1.50.png"
+  },
+  {
+   "name": "amado16-at-1.00",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "out": "amado16-at-1.00.png"
+  },
+  {
+   "name": "amado16-at-0.50",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -0.5,
+   "out": "amado16-at-0.50.png"
+  },
+  {
+   "name": "amado16-at+0.00",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "amado16-at+0.00.png"
+  },
+  {
+   "name": "bordeira16-at-3.50",
+   "route": "bordeira?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -3.5,
+   "out": "bordeira16-at-3.50.png"
+  },
+  {
+   "name": "bordeira16-at-3.00",
+   "route": "bordeira?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -3.0,
+   "out": "bordeira16-at-3.00.png"
+  },
+  {
+   "name": "bordeira16-at-2.50",
+   "route": "bordeira?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.5,
+   "out": "bordeira16-at-2.50.png"
+  },
+  {
+   "name": "bordeira16-at-2.00",
+   "route": "bordeira?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "out": "bordeira16-at-2.00.png"
+  },
+  {
+   "name": "bordeira16-at-1.50",
+   "route": "bordeira?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "out": "bordeira16-at-1.50.png"
+  },
+  {
+   "name": "bordeira16-at-1.00",
+   "route": "bordeira?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "out": "bordeira16-at-1.00.png"
+  }
+ ]
+}
