@@ -1,0 +1,158 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/foam-r7-lace",
+   "keep": true
+  },
+  {
+   "name": "main-phone-amado-1630",
+   "build": "origin/main",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "main/phone/amado-1630.png"
+  },
+  {
+   "name": "ship-r6-phone-amado-1630",
+   "build": "origin/gpu/ship-r6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "ship-r6/phone/amado-1630.png"
+  },
+  {
+   "name": "ship-r7a-phone-amado-1630",
+   "build": "origin/gpu/ship-r7a",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "ship-r7a/phone/amado-1630.png"
+  },
+  {
+   "name": "peaks-r7-phone-amado-1630",
+   "build": "origin/gpu/peaks-r7",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "peaks-r7/phone/amado-1630.png"
+  },
+  {
+   "name": "lace1-gain1-phone-amado-1630",
+   "build": "origin/gpu/foam-r7-lace",
+   "route": "amado?h=16&lace=1&gain=1",
+   "clock": "2026-12-31T16:30",
+   "out": "lace1-gain1/phone/amado-1630.png"
+  },
+  {
+   "name": "nomemory-phone-amado-1630",
+   "build": "origin/gpu/foam-r7-lace",
+   "route": "amado?h=16&lace=1&gain=1&dbg=0111",
+   "clock": "2026-12-31T16:30",
+   "out": "nomemory/phone/amado-1630.png"
+  },
+  {
+   "name": "nowash-phone-amado-1630",
+   "build": "origin/gpu/foam-r7-lace",
+   "route": "amado?h=16&lace=1&gain=1&dbg=1011",
+   "clock": "2026-12-31T16:30",
+   "out": "nowash/phone/amado-1630.png"
+  },
+  {
+   "name": "nofield-phone-amado-1630",
+   "build": "origin/gpu/foam-r7-lace",
+   "route": "amado?h=16&lace=1&gain=1&dbg=1101",
+   "clock": "2026-12-31T16:30",
+   "out": "nofield/phone/amado-1630.png"
+  },
+  {
+   "name": "lace.6-gain.5-phone-amado-1630",
+   "build": "origin/gpu/foam-r7-lace",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lace.6-gain.5/phone/amado-1630.png"
+  },
+  {
+   "name": "lace.5-gain.5-phone-amado-1630",
+   "build": "origin/gpu/foam-r7-lace",
+   "route": "amado?h=16&lace=.5",
+   "clock": "2026-12-31T16:30",
+   "out": "lace.5-gain.5/phone/amado-1630.png"
+  },
+  {
+   "name": "lace.7-gain.5-phone-amado-1630",
+   "build": "origin/gpu/foam-r7-lace",
+   "route": "amado?h=16&lace=.7",
+   "clock": "2026-12-31T16:30",
+   "out": "lace.7-gain.5/phone/amado-1630.png"
+  },
+  {
+   "name": "lace.6-gain.35-phone-amado-1630",
+   "build": "origin/gpu/foam-r7-lace",
+   "route": "amado?h=16&gain=.35",
+   "clock": "2026-12-31T16:30",
+   "out": "lace.6-gain.35/phone/amado-1630.png"
+  },
+  {
+   "name": "lace.6-gain1-phone-amado-1630",
+   "build": "origin/gpu/foam-r7-lace",
+   "route": "amado?h=16&gain=1",
+   "clock": "2026-12-31T16:30",
+   "out": "lace.6-gain1/phone/amado-1630.png"
+  },
+  {
+   "name": "main-desk-amado-1630",
+   "build": "origin/main",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "main/desk/amado-1630.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "ship-r7a-desk-amado-1630",
+   "build": "origin/gpu/ship-r7a",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "ship-r7a/desk/amado-1630.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "lace.6-gain.5-desk-amado-1630",
+   "build": "origin/gpu/foam-r7-lace",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lace.6-gain.5/desk/amado-1630.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "main-phone-arrifana-1100",
+   "build": "origin/main",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "main/phone/arrifana-1100.png"
+  },
+  {
+   "name": "peaks-r7-phone-arrifana-1100",
+   "build": "origin/gpu/peaks-r7",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "peaks-r7/phone/arrifana-1100.png"
+  },
+  {
+   "name": "lace.6-gain.5-phone-arrifana-1100",
+   "build": "origin/gpu/foam-r7-lace",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lace.6-gain.5/phone/arrifana-1100.png"
+  },
+  {
+   "name": "lace1-gain1-phone-arrifana-1100",
+   "build": "origin/gpu/foam-r7-lace",
+   "route": "arrifana?h=11&lace=1&gain=1",
+   "clock": "2026-12-31T11:00",
+   "out": "lace1-gain1/phone/arrifana-1100.png"
+  }
+ ]
+}

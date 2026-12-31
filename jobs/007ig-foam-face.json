@@ -22,7 +22,7 @@
    "step": 400,
    "raw": true,
    "name": "face-fix-at-2.40",
-   "build": "origin/gpu/foam-r7-trial",
+   "build": "origin/gpu/foam-r7-lace",
    "at": -2.4,
    "out": "face/amado16-at-2.40.png"
   },
@@ -48,7 +48,7 @@
    "step": 400,
    "raw": true,
    "name": "face-fix-at-4.85",
-   "build": "origin/gpu/foam-r7-trial",
+   "build": "origin/gpu/foam-r7-lace",
    "at": -4.85,
    "out": "face/amado16-at-4.85.png"
   },
@@ -74,7 +74,7 @@
    "step": 400,
    "raw": true,
    "name": "face-fix-at-3.15",
-   "build": "origin/gpu/foam-r7-trial",
+   "build": "origin/gpu/foam-r7-lace",
    "at": -3.15,
    "out": "face/amado16-at-3.15.png"
   },
@@ -101,7 +101,7 @@
    "raw": true,
    "at": -3.63,
    "name": "face-fix-arrifana-at-3.63",
-   "build": "origin/gpu/foam-r7-trial",
+   "build": "origin/gpu/foam-r7-lace",
    "out": "face/arrifana11-at-3.63.png"
   },
   {
@@ -127,7 +127,7 @@
    "raw": true,
    "at": -2.4,
    "name": "face-fix-arrifana-at-2.40",
-   "build": "origin/gpu/foam-r7-trial",
+   "build": "origin/gpu/foam-r7-lace",
    "out": "face/arrifana11-at-2.40.png"
   }
  ]
