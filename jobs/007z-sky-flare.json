@@ -1,7 +1,7 @@
 {
  "defaults": {
   "build": [
-   "origin/gpu/ship-r5",
+   "origin/gpu/ship-r6",
    "origin/gpu/sky-flare"
   ],
   "frames": 2,
@@ -11,9 +11,9 @@
  "jobs": [
   {
    "type": "translate",
-   "build": "origin/gpu/ship-r5",
+   "build": "origin/gpu/ship-r6",
    "keep": true,
-   "name": "translate-ship-r5"
+   "name": "translate-ship-r6"
   },
   {
    "type": "translate",
