@@ -23,7 +23,7 @@
  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;
  --xs:14px;--m:16px;--l:20px;--h:24px;--xl:48px;
  --r:16px;--r-m:12px;--r-s:8px;--gut:16px;--pad:16px;--gap:16px;--max:1440px;--shadow:0 1px 2px #0b242d14,0 6px 20px #0b242d14}
-:root[data-light=dusk] :is(#answer,#tools,#top,#scene,#hero .over>.glass){color-scheme:dark;--dye:color-mix(in oklab,#1f2530,var(--night) 14%);
+:root[data-light=dusk][data-sky=deep] :is(#answer,#tools,#top,#scene,#hero .over>.glass){color-scheme:dark;--dye:color-mix(in oklab,#1f2530,var(--night) 14%);
  --bg:color-mix(in oklab,var(--dye),#000 26%);--card:color-mix(in oklab,var(--dye),#fff 5%);--raise:color-mix(in oklab,var(--dye),#fff 10%);--sheet:color-mix(in oklab,var(--dye),#000 12%);--milk:rgb(from color-mix(in oklab,var(--dye),#000 12%) r g b/.7);
  --ink:#f5f4f7;--soft:#c5c8d2;--low:#ffffff2b;--low-ink:#ecedf1;--sea:#ffd0a6;--sea-ink:#2a1420;--sea-tint:#ffffff1a;--pick:#ffffff1f}
 *{box-sizing:border-box;min-width:0}
@@ -93,11 +93,11 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 #hero{position:relative;isolation:isolate;display:grid;--lap:0px;background:#0d3a47}#hero[hidden]{display:none}
 #wave,#hero::before,#hero::after{position:absolute;inset:0;z-index:-1}#wave{z-index:-2}
 /* Until the 3D view is here: the colours of sky and sea at this hour, without a horizon. Nothing in it can jump when the picture fades in. */
-#wave{isolation:isolate;background:linear-gradient(color-mix(in oklab,#3f86c4,var(--night) calc(var(--warm)*90%)),color-mix(in oklab,#6fa3bd,var(--dusk) calc(var(--warm)*70%)) 34%,color-mix(in oklab,#1f6f80,var(--water) calc(var(--warm)*70%)) 62%,#0a3441)}
+#wave{isolation:isolate;background:linear-gradient(color-mix(in oklab,#88a3be,var(--night) calc(var(--warm)*60%)),color-mix(in oklab,#b2c0cd,var(--dusk) calc(var(--warm)*45%)) 34%,color-mix(in oklab,#455668,var(--water) calc(var(--warm)*50%)) 40%,#344a53 70%,#2a3a40)}
 /* The light of the hour is in the 3D view itself (hourLight() in ocean.js): sky, sun, haze and water take it from there. No colour lies over the picture.
    Only where the graphics card can't develop the picture, the browser adds the contrast. */
 /* No shade on the picture. The bright sky gets a breath of haze behind the name, a blue one is a little deeper at the top, as through a polarising filter. Both end right under the words. */
-#hero{--word:#07222c;--air:240 247 250;--a:.42}[data-sky=deep] #hero{--word:#fff;--air:6 58 128;--a:.42}[data-light=dusk] #hero{--air:30 24 62;--a:.4}
+#hero{--word:#07222c;--air:240 247 250;--a:.42}[data-sky=deep] #hero{--word:#fff;--air:6 58 128;--a:.42}[data-light=dusk] #hero{--air:252 238 228;--a:.4}[data-light=dusk][data-sky=deep] #hero{--air:30 24 62}
 :root{--word:#07222c}[data-sky=deep]{--word:#fff}
 #hero::before{content:"";pointer-events:none;background:linear-gradient(rgb(var(--air)/var(--a)),rgb(var(--air)/calc(var(--a)*.86)) calc(var(--wh,190px)*.72),transparent calc(var(--wh,190px)*1.15))}
 @media(min-width:1024px){#hero::before{background:radial-gradient(ellipse calc(var(--ww,300px)*1.9) calc(var(--wh,220px)*1.6) at var(--wx,0px) 0,rgb(var(--air)/calc(var(--a)*1.2)),rgb(var(--air)/calc(var(--a)*1.1)) 45%,rgb(var(--air)/calc(var(--a)*.5)) 70%,transparent)}}

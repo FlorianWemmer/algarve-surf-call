@@ -1675,8 +1675,9 @@ function daylight() {
   const wave = !$('hero').hidden, d = wave ? day() : D.days[homeDay()], h = wave ? S.hour : Math.max(0, D.hours.indexOf(+localNow().slice(11, 13))), id = spots[S.spot] ? S.spot : D.spots[0].id;
   const [side, high] = d.solar?.[id]?.[h] ?? [], early = D.hours[h] < 13, grey = (d.sky?.[id]?.[h] ?? 0) > 2, warm = high == null ? 0 : Math.min(1, Math.max(0, (14 - high) / 12)) * (grey ? .8 : 1);
   const root = document.documentElement.style, seen = document.documentElement.dataset;
-  // The whole page takes the light of the picture. Under clouds and haze the sky is pale, else it is blue enough for white words.
-  const lit = () => { seen.light = wave && warm >= .4 ? 'dusk' : 'day'; seen.sky = seen.light === 'dusk' || !grey && (d.sky?.[id]?.[h] ?? 0) < 2 ? 'deep' : 'pale'; };
+  // The whole page takes the light of the picture. A sky with the sun up is pale behind the name, as in the photos (L* 63-100, clear or cloudy):
+  // ink words. Only once the sun is down is it dark enough for white words.
+  const lit = () => { seen.light = wave && warm >= .4 ? 'dusk' : 'day'; seen.sky = high != null && high < -1 ? 'deep' : 'pale'; };
   clearTimeout(lighting); if (pull?.on || sliding) lighting = setTimeout(lit, 400); else lit();
   root.setProperty('--warm', warm.toFixed(2));
   root.setProperty('--sun', early ? '#ffbe85' : '#ff8636');
