@@ -2439,8 +2439,9 @@ vec4 foamAt(vec2 p,vec2 px,vec2 py,float c,float pixel){
 // rims into lace, the lace into bubbles. p in metres, seen how much of each size a pixel can hold.
 // over: how far the froth reaches past its own edge, below 0 in the holes. thick: 0 at the
 // edge, 1 where it hides the water. height in metres, lump: 0 in the creases, 1 on top.
+// sheets: over for the sheets metres wide alone, without the holes and lace of the finer sizes.
 // sheet=patchOf(p*.061,0.), the same for all points round one pixel.
-struct Froth{float over,thick,height,lump,grain;};
+struct Froth{float over,thick,height,lump,grain,sheets;};
 Froth frothAt(vec2 p,float sheet,vec2 px,vec2 py,float c,float fresh,vec3 seen,float edge){
   const mat2 turn=mat2(.82,.57,-.57,.82), other=mat2(.47,-.88,.88,.47);
   vec4 a=laid(p*.061,px*.061,py*.061,sheet,0.), b=textureGrad(foamTile,turn*p*.227+.37,turn*px*.227,turn*py*.227),
@@ -2455,6 +2456,7 @@ Froth frothAt(vec2 p,float sheet,vec2 px,vec2 py,float c,float fresh,vec3 seen,f
   f.lump=(.50*a.a+.33*b.a+.17*d.a);
   f.height=f.thick*(.04+(.06+.34*fresh)*a.a+(.06+.12*fresh)*b.a+.030*d.a);
   f.grain=mix(a.g,d.g,.7);
+  f.sheets=c*(1.+2.*edge)-edge-1.+smoothstep(.085,.915,.5+.653*(a.r-.5));
   return f;
 }`;
 
@@ -3149,8 +3151,10 @@ void main(){
     bubblesRGB=mix(bubblesRGB,bounce,fresnel*mix(.42,.16,young));
     float gloss=max(0.,dot(foamN,bisector));
     bubblesRGB+=litFoam*sunLight*vec3(.30,.28,.25)*exp(-(1.-gloss*gloss)/max(.02,gloss*gloss)/.06);
-    // Round every sheet hang bubbles that have not come up, a grey veil without an edge.
-    c=mix(c,mix(c,bubblesRGB*vec3(.62,.70,.72),.55),smoothstep(-.42,.02,f.over)*smoothstep(0.,.3,amount)*resolves);
+    // Round every sheet hang bubbles that have not come up, a grey veil without an edge. It follows
+    // the sheets, not the over of every size: along the walls of the finer lace that drew thin grey
+    // outlines round each patch, close up on a steep face.
+    c=mix(c,mix(c,bubblesRGB*vec3(.62,.70,.72),.55),smoothstep(-.42,.02,f.sheets)*smoothstep(0.,.3,amount)*resolves);
     // The sheet stands in the way of the sky and the sun for the water beside it.
     c*=1.-.24*clamp(dot(rise,sunDir.xz)*1.6,0.,1.)*litFoam*(1.-cover);
     cover=mix(amount*mix(.82,.98,amount),cover,resolves);
