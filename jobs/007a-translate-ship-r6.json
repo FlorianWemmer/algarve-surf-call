@@ -1,0 +1,2 @@
+{"defaults": {"size": "390x844", "raw": true},
+ "jobs": [{"type": "translate", "build": "origin/gpu/ship-r6", "keep": true}]}
