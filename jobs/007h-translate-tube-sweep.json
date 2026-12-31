@@ -1,0 +1,7 @@
+[
+ {
+  "type": "translate",
+  "build": "origin/gpu/tube-sweep",
+  "keep": true
+ }
+]
