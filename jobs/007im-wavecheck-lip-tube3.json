@@ -1,0 +1,5 @@
+{
+ "jobs": [
+  {"type":"wavecheck","build":"origin/gpu/lip-tube3"}
+ ]
+}
