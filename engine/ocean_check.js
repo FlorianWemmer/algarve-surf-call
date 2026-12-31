@@ -348,7 +348,7 @@ function vector() {
 }
 const period=12, omega=2*Math.PI/period, k=waveNumber(period,1.56);
 const shelfGrid=Array.from({length:17},vector);
-const sea={tide:{value:0},face:{value:1.56},omega:{value:omega},crossing:{value:vector()},
+const sea={rising:{value:0},tide:{value:0},face:{value:1.56},omega:{value:omega},crossing:{value:vector()},
            shelf:{value:shelfGrid},groupSpeed:{value:.5*omega/k*(1+4*k/Math.sinh(4*k))}};
 shelfProfile(spot,0,0,[],sea,period,[17,0,.25]);
 near(sea.crossing.value.z,.25);

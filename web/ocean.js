@@ -114,6 +114,14 @@ function crestRise(x,phase,uneven) {
   const here=rise(n);
   return 1+uneven*(here+(t ? rise(n+1)-here : 0)*t*t*(3-2*t));
 }
+// A crest does not stand up everywhere at once. Its high parts rise first and widen to both sides,
+// the low ones follow, and at the bank they have all caught up. out: metres outside the bank.
+function crestLag(x,phase,uneven,out) {
+  if (!uneven || out<=8) return 1;
+  const low=1-smooth01(((crestRise(x,phase,uneven)-1)/uneven+1.1)/1.1);
+  return 1-.6*smooth01((out-8)/62)*smooth01(uneven/.1)*low;
+}
+const smooth01=t=>{ t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
 const setShader=`
 uniform vec2 setPlan[11];
 uniform vec4 setHeights[10];
@@ -125,9 +133,13 @@ float crestBands(float x,float phase){
 float crestPeak(float x,float phase){
   return crestBands(x,phase)-crestBands(0.,phase)*exp(-x*x/${(crestCentre**2).toFixed(1)});
 }
-float crestRise(float x,float phase){
+// How far the last crest lagged behind its height at the bank. As crestLag() above.
+float lag=1.;
+float crestRise(float x,float phase,float out_){
   float waves=phase/6.2831853, n=floor(waves);
-  return 1.+uneven*mix(crestPeak(x,6.2831853*n),crestPeak(x,6.2831853*(n+1.)),smoothstep(.25,.75,waves-n));
+  float rise=mix(crestPeak(x,6.2831853*n),crestPeak(x,6.2831853*(n+1.)),smoothstep(.25,.75,waves-n));
+  lag=1.-.6*smoothstep(8.,70.,out_)*smoothstep(0.,.1,uneven)*(1.-smoothstep(-1.1,0.,rise));
+  return 1.+uneven*rise;
 }
 float groupHeight(float time,float rate,float gap,float lull,float beat) {
   float cycle=setPlan[10].x;
@@ -261,25 +273,41 @@ function straightenSpan(arc,width) {
 // depth outside the survey and use the median across five transects.
 function traceShelf(spot,offset,width,arc,tide,period,h0,count,visit) {
   const a=spot.facing*Math.PI/180, s=Math.sin(a), c=Math.cos(a);
-  let h=h0;
-  for(let j=1;j<count;j++) {
-    const r=36+(j-.5)*50, depths=[];
+  function depthAt(r,last) {
+    const depths=[];
     for(const x of [-100,-50,0,50,100]) {
       const d=offset+bendAt(arc,width,x)+r;
       const depth=tide-groundAt(spot,c*x+s*d,-s*x+c*d);
       if(Number.isFinite(depth) && depth>0) depths.push(depth);
     }
-    if(depths.length>=3) h=Math.max(h0,depths.sort((u,v)=>u-v)[depths.length>>1]);
-    const k=waveNumber(period,.78*h);
-    visit(j,h,k);
+    return depths.length>=3 ? Math.max(h0,depths.sort((u,v)=>u-v)[depths.length>>1]) : last;
   }
+  let h=h0, knot=depthAt(36,h0);
+  visit(0,h0,0,depthAt(0,h0),knot);
+  for(let j=1;j<count;j++) {
+    h=depthAt(36+(j-.5)*50,h);
+    knot=depthAt(36+j*50,knot);
+    visit(j,h,waveNumber(period,.78*h),0,knot);
+  }
+}
+// Height of an unbroken wave in depth h as a share of its height at the bank, depth hb.
+// Linear energy flux, times the extra growth of cnoidal waves: Shuto's (1974) law
+// H h^2.5 (sqrt(gHT^2)/h - 2 sqrt 3) = const gives its rate at the bank. Tank and field data
+// (Komar and Gaughan 1972) level off at 15% beyond linear theory, the law itself near twice that.
+// Between the two, so that the build-up is seen from the beach.
+const cnoidalGain=.28;
+function buildUp(period,face,hb) {
+  const speed=h=>{ const k=waveNumber(period,.78*h), x=2*k*h; return (1+x/Math.sinh(x))/k; };
+  const u=Math.sqrt(9.81*face)*period/hb, s=u>3.4642 ? u/(u-3.4641) : 9;
+  const power=Math.max(0,(2.5-s)/(1+.5*s)-.25)/cnoidalGain, atBank=speed(hb);
+  return h=>h<=hb ? 1 : Math.sqrt(atBank/speed(h))*Math.exp(cnoidalGain*((hb/h)**power-1));
 }
 function waveUniforms(T) {
   return {face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
           closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},peelGain:{value:.065},
           setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
           groupSpeed:{value:0},interval:{value:0},between:{value:0},
-          crossing:{value:new T.Vector4()},shelf:{value:Array.from({length:17},()=>new T.Vector4())}};
+          crossing:{value:new T.Vector4()},shelf:{value:Array.from({length:17},()=>new T.Vector4())},rising:{value:0}};
 }
 // Metres from the line of the break to the sand, the middle one of seven places round the peak.
 function surfZone(spot,offset,width,arc,tide) {
@@ -320,20 +348,29 @@ function setTrains(sea,spot,offset,width,arc,h,period,tide,smooth) {
   shelfProfile(spot,offset,width,arc,sea,period,day().incidence[spot.id][S.hour]?.[2]);
 }
 function shelfProfile(spot,offset,width,arc,sea,period,second) {
-  const h0=Math.max(.2,sea.face.value/.78), vg=sea.groupSpeed.value;
+  const h0=Math.max(.2,sea.face.value/.78);
   const [p2,angle,share]=second || [period,0,0];
   const k2=waveNumber(p2,h0*.78);
   const theta=angle*Math.PI/180, cos=Math.cos(theta);
   const tangent=bankTangent(arc,width);
   sea.crossing.value.set(k2*(Math.sin(theta)+cos*tangent),2*Math.PI/p2,share,cos);
   const shelf=sea.shelf.value;
-  shelf[0].set(0,0,1,36*k2);
-  traceShelf(spot,offset,width,arc,sea.tide.value,period,h0,shelf.length,(j,h,k)=>{
+  // Behind an outer bar the height stays, so a swell only ever grows on its way in.
+  let rise, size=1;
+  traceShelf(spot,offset,width,arc,sea.tide.value,period,h0,shelf.length,(j,h,k,bank,knot)=>{
+    if(!j) {
+      rise=buildUp(period,sea.face.value,bank);
+      shelf[0].set(0,0,size=Math.min(1,rise(knot)),36*k2);
+      return;
+    }
     const kh=k*h;
     const speed=.5*sea.omega.value/k*(1+2*kh/Math.sinh(2*kh));
     const prev=shelf[j-1], q=share ? waveNumber(p2,.78*h) : k;
-    shelf[j].set(prev.x+50*k,prev.y+50/speed,Math.sqrt(vg/speed),prev.w+50*q);
+    shelf[j].set(prev.x+50*k,prev.y+50/speed,size=Math.min(size,rise(knot)),prev.w+50*q);
   });
+  // One slope for both sides of d = 65, never so steep that the height would swing back.
+  const near=(shelf[0].z-1)/29, far=(shelf[1].z-shelf[0].z)/50;
+  sea.rising.value=near*far>0 ? 2*near*far/(near+far) : 0;
 }
 
 // The offshore wave travels on the shelf profile in unfolded(). Cache
@@ -358,7 +395,14 @@ function shelfAt(sea,x,d) {
     return sea.incidence.value.y*(value-rate*(r+tilt*fade(value,rate*span)));
   };
   return {phase:shift('x',sea.k.value), delay:shift('y',1/sea.groupSpeed.value),
-          shoal:path('z',0)};
+          shoal:path('z',50*sea.rising.value)};
+}
+// Share of its height at the bank that a wave has d metres out. Exactly 1 up to 7 m outside
+// the bank, where the first sections throw. As `shoal` in unfolded().
+function riseAt(sea,x,d,bank) {
+  if(d>65) return shelfAt(sea,x,d).shoal;
+  const room=65-bank, lead=Math.min(7,.2*room), u=Math.min(1,Math.max(0,(d-bank-lead)/(room-lead)));
+  return 1+(sea.shelf.value[0].z-1)*u*u*(3-2*u)+u*u*(u-1)*(room-lead)*sea.rising.value;
 }
 
 // Dally, Dean & Dalrymple (1985), shallow-water energy flux H² sqrt(h).
@@ -594,6 +638,7 @@ uniform float excursion, groupSpeed, interval, between;
 ${setShader}
 uniform vec3 incidence;
 uniform vec4 shelf[17], crossing;
+uniform float rising;
 uniform float bay[${baySize}];
 uniform sampler2D profileHeight,profileRoller;
 uniform float straighten, bankSlope;
@@ -698,7 +743,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
     vec4 a0=shelf[j], b0=shelf[j+1];
     vec4 delta=b0-a0;
     // A continuous phase gradient keeps the normals from forming seams.
-    vec4 m=j==0 ? vec4(50.*k,50./groupSpeed,0.,delta.w) : .5*(b0-shelf[j-1]);
+    vec4 m=j==0 ? vec4(50.*k,50./groupSpeed,50.*rising,delta.w) : .5*(b0-shelf[j-1]);
     vec4 n=j==15 ? delta : .5*(shelf[j+2]-a0);
     float t=min(1.,u-float(j));
     vec4 path=mix(a0,b0,t*t*(3.-2.*t))+t*(1.-t)*((1.-t)*m-t*n);
@@ -734,6 +779,11 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float group = groupHeight(localTime,omega,interval,lull,.94+.06*cos(.72*phase+x*.037));
   float offshore=outerShift(x,group);
   bank+=offshore;
+  // The wave grows until just outside its own bank, and there has exactly the forecast height.
+  if(d<=65.){
+    float room=65.-bank, lead=min(7.,.2*room), u=clamp((d-bank-lead)/(room-lead),0.,1.);
+    shoal=1.+(shelf[0].z-1.)*u*u*(3.-2.*u)+u*u*(u-1.)*(room-lead)*rising;
+  }
   // Spread the overturning crest across a wider zone for long orbital excursions.
   float db = (d-bank)/max(1.,.21*excursion);
   vec4 profile=sampleProfile(x,bank-d,group,offshore);
@@ -742,13 +792,20 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float breaking=activeRoller*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float loss=group*mix(1.,attenuation,beach*(1.-smoothstep(0.,6.,db)));
   // Only the height follows the peaks. The forecast and the bed alone decide where it breaks.
-  float a = .5*face*loss*shoal*crestRise(x,phase);
+  float a = .5*face*loss*shoal*crestRise(x,phase,d-bank);
+  a*=lag;
   float peak = cos(phase), slope = sin(phase);
-  float travel = min(.72/k,excursion*loss*(1.+.39*breaking));
+  float travel = min(.72/k,excursion*loss*shoal*lag*(1.+.39*breaking));
   float p2 = peak*peak;
   // Remove harmonics before their phase spans half a cycle per grid cell.
   vec3 pass = 1.-smoothstep(vec3(1.2),vec3(3.14),stepAngle*vec3(1.,2.,3.));
-  float y = a*(pass.x*peak + pass.y*.18*(2.*p2-1.) + pass.z*.05*peak*(4.*p2-3.))/1.05;
+  float form = (pass.x*peak + pass.y*.18*(2.*p2-1.) + pass.z*.05*peak*(4.*p2-3.))/1.05;
+  // Swell that feels the bottom gathers into narrow crests with long flat troughs between them
+  // (cnoidal waves), and leans toward the beach. From the shore those are the dark lines on the sea.
+  float gathered=smoothstep(4.,28.,d-bank)*(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle));
+  float narrow=(exp(3.5*(cos(phase+.55*slope)-1.))-.000912)/.999088;
+  form=mix(form,2.*narrow-.5,gathered);
+  float y=a*form;
   if(sideAmp>0.) y=y*sqrt(1.-sideAmp*sideAmp)+a*sideAmp*sidePass*cos(sidePhase);
   float cap = max(0.,peak);
   float z = -d + pass.x*travel*slope*incidence.y + breaking*a*(.26*peak+.19*cap*cap*cap*cap);
@@ -810,8 +867,8 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
     // crest. As quick as the lip, the step would run down to the flat water.
     float developed=mix(smoothstep(-1.2,2.1,seam),1.,settled)*smoothstep(1.5,2.55,age);
     // sin(phase) also vanishes at the trough. Keep its depth unchanged.
-    float approach=smoothstep(-4.,-.75,age)*(1.-developed)*smoothstep(-.85,-.12,peak)
-       *smoothstep(.04,.55,activeRoller)*(1.-smoothstep(10.,20.,abs(db)));
+    float approach=smoothstep(-10.,-.75,age)*(1.-developed)*smoothstep(-.85,-.12,peak)
+       *smoothstep(.04,.55,activeRoller)*(1.-smoothstep(12.,34.,abs(db)));
     // Retain the shoaling profile on the open shoulder until the
     // peeling section reaches it. Foam can spread ahead of the lip.
     float shape=approach+inside*developed;
@@ -844,14 +901,14 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       // curve out to the flat. Spilling fronts stay straighter.
       if(u<1.) u=pow(max(u,1.e-5),1.-.42*gather*mix(.35,1.,pitching)*(1.-.6*developed));
       float energy=pass.z*shape*smoothstep(.25,.8,H);
-      y+=a*energy*(harmonicProfile(cos(3.14159265*u))-harmonicProfile(peak));
+      y+=a*energy*(harmonicProfile(cos(3.14159265*u))-form);
     }
   }
   // In shallow water a crest stands high over a long flat trough. Near the
   // bank about 73% of the height lies above the still level, so a trough
   // cannot dig into the bed. The height itself does not change.
   y+=.46*a*beach*(1.-smoothstep(8.,45.,db))*smoothstep(.2,.9,H);
-  crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),bore,mix(group,localGroup,inside));
+  crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),bore,mix(group*shoal*lag,localGroup,inside));
   // The grid, board and spray all use the same shore-relative coordinates.
   // Keep the denser grid rows centred on the surveyed depth contour.
   z-=bow;
@@ -883,7 +940,7 @@ vec4 jetAnchor(float x,float m,float time,out vec3 C){
   // formation dimensions. Resampling every bed cell during flight
   // would reopen and collapse the same cavity several times.
   vec4 formed=sampleProfile(x,max(0.,past),group,shift);
-  float H=face*group*formed.x*crestRise(x,m);
+  float H=face*group*formed.x*crestRise(x,m,0.);
   // Late shoulders spill: further in, the bore has reached them before they
   // could throw. The roller vanishes where the wave reforms.
   float strength=formed.y*(1.-smoothstep(6.,${lipRun.toFixed(1)},run));
@@ -1137,18 +1194,30 @@ varying vec3 spilled;
 // the notches would run along the wave as it comes in. So all rows around a crest move by up to half
 // a row, until one of the rows of seaRows() lies on it. Where the crest goes over to the next
 // row, the quads are split from corner to corner. That has to be the way it runs, hence the mirror.
+// What the shelf adds to the phase beyond 65 m. The same path as in unfolded().
+float shelfPhase(float x,float d,float bow){
+  if(d<=65.) return 0.;
+  float r=d-65., f=min(1.,r/straighten), u=(r+bow*f*f*(3.-2.*f))/50.;
+  int j=int(min(15.,u));
+  float a0=shelf[j].x, b0=shelf[j+1].x, delta=b0-a0, t=min(1.,u-float(j));
+  float m=j==0 ? 50.*k : .5*(b0-shelf[j-1].x), n=j==15 ? delta : .5*(shelf[j+2].x-a0);
+  float path=mix(a0,b0,t*t*(3.-2.*t))+t*(1.-t)*((1.-t)*m-t*n)+max(0.,u-16.)*delta;
+  float tilt=bankSlope*x, q=clamp((path-shelf[0].x)/(k*length(vec2(48.,3.*tilt))),0.,1.);
+  return incidence.y*(path-k*tilt*q*q*(3.-2.*q)-r*k);
+}
 vec3 onCrest(){
   vec3 p=vec3(incidence.x>0. ? -position.x : position.x,position.yz);
   float rate=k*incidence.y, d=-p.z, c=d;
-  if(incidence.y<.3) return p;
-  float m=6.2831853*floor(phaseAt(p.x,d,clock)/6.2831853+.5);
-  for(int i=0;i<3;i++) c-=(phaseAt(p.x,c,clock)-m)/rate;
+  if(incidence.y<.3 || d<-20. || d>240.) return p;
+  float bow=halfWidth>0. ? contour(p.x) : 0.;
+  float m=6.2831853*floor((phaseAt(p.x,d,clock)+shelfPhase(p.x,d,bow))/6.2831853+.5);
+  for(int i=0;i<4;i++) c-=(phaseAt(p.x,c,clock)+shelfPhase(p.x,c,bow)-m)/rate;
   float off=c-d, reach=min(20.,3.14159265/rate);
   // Even rows through the break, then each one wider than the last by the same factor.
   float pitch=evenRows.x, growth=evenRows.y, past=c-${(surfRows.near+surfRows.wide).toFixed(2)};
   float row=past<0. ? floor(past/pitch+.5)*pitch
     : pitch*(exp(growth*floor(log(1.+past*(exp(growth)-1.)/pitch)/growth+.5))-1.)/(exp(growth)-1.);
-  float held=(1.-smoothstep(.4*reach,.85*reach,abs(off)))*smoothstep(${surfRows.near.toFixed(1)},${(surfRows.near+2).toFixed(1)},c)*(1.-smoothstep(55.,65.,c));
+  float held=(1.-smoothstep(.4*reach,.85*reach,abs(off)))*smoothstep(${surfRows.near.toFixed(1)},${(surfRows.near+2).toFixed(1)},c)*(1.-smoothstep(170.,210.,c));
   p.z-=held*(past-row);
   return p;
 }
@@ -2553,6 +2622,12 @@ void main(){
   float fresnel=.021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.*exp(-2.69*sigma))
     /(1.+22.7*sigma*sqrt(sigma));
   fresnel=mix(fresnel,max(fresnel,mix(.26,.42,sceneTint[7].y)),smoothstep(35.,260.,r)*(1.-smoothstep(.04,.24,v.y)));
+#ifndef JET
+  // The flat water between the waves lies at a grazing angle and mirrors the bright sky low over
+  // the sea. A face that stands up turns toward the eye and shows the dark water behind it. That
+  // contrast is what makes a wave stand out.
+  fresnel=max(fresnel,.85*(.021+.979*pow(1.-clamp(dot(normalize(mix(plane,n,.7)),v),0.,1.),3.6)));
+#endif
   float glow = smoothstep(-.14,.62,world.y/max(.1,face))*smoothstep(.05,.5,face);
   glow = mix(.24,glow,resolved*(1.-.46*offshore));
   // Blue-grey Atlantic water, brighter where the light crosses a thin crest or a cloud of
@@ -2634,7 +2709,7 @@ void main(){
   rimLight*=mix(vec3(.62,.46,.52),vec3(.92),directSun)*(.35+1.25*noiseAt(vec2(world.x*.11,crest.x)));
   // Foam streaks and the water drawn up the wall break its colour.
   float height0=smoothstep(-.1,.75,world.y/max(.4,H)), streaks=.5+.5*drawnFace;
-  body=mix(body,body*mix(vec3(.50,.60,.62),vec3(.80,.90,.88),height0)*mix(.82,1.17,streaks)+rimLight*through*mix(.86,1.13,streaks),wall);
+  body=mix(body,body*mix(vec3(.60,.70,.72),vec3(.80,.90,.88),height0)*mix(.82,1.17,streaks)+rimLight*through*mix(.86,1.13,streaks),wall);
 #ifndef JET
   // Against a low sun the upper part of every swell glows: light enters its back and leaves
   // through the thin crest toward the eye (Mihelich and Tcheblokov 2019, Atlas: height above
@@ -2776,9 +2851,9 @@ void main(){
   // As a share of what white sand in full sun sends back, then to the display's energy.
   float glitter=3.14159265*mirrored*lobe*seenLit/(4.*zV*zH*zH*zH*zH)*step(0.,sunDir.y);
   // A camera exposed for the land holds the path back. Dark water stays visible between the sparkles.
-  glitter*=.075*visibility*directSun*smoothstep(.15,.6,directSun)*(1.-shade)*(1.-.75*wallSlope);
+  glitter*=.03*visibility*directSun*smoothstep(.15,.6,directSun)*(1.-shade)*(1.-.75*wallSlope);
   vec3 sunGlint=vec3(1.,.95,.86)*sunLight;
-  c=sqrt(c*c+3.*(1.-exp(-glitter/3.))*sunGlint*sunGlint);
+  c=sqrt(c*c+1.2*(1.-exp(-glitter/1.2))*sunGlint*sunGlint);
   float elapsed=mod(crest.x,6.2831853)/omega;
   float cycle=6.2831853/omega;
   float duration=${rollerDuration};
@@ -6098,9 +6173,9 @@ function makeRider(T,scene,sea,camera,volume) {
   let seaState=0;
   const lastSea=[];
   function noteSea() {
-    const {face,k,omega,closing,uneven,pitching,halfWidth,between,interval,excursion,peelGain,groupSpeed,profileHeight,profileRoller,setPlan,setHeights}=sea;
+    const {face,k,omega,closing,uneven,pitching,halfWidth,between,interval,excursion,peelGain,groupSpeed,rising,shelf,profileHeight,profileRoller,setPlan,setHeights}=sea;
     const now=[face.value,k.value,omega.value,closing.value,uneven.value,pitching.value,halfWidth.value,between.value,interval.value,excursion.value,
-      peelGain.value,groupSpeed.value,direction.x,direction.y,direction.z,profileHeight.value.version,profileRoller.value.version,...setPlan.value,...setHeights.value];
+      peelGain.value,groupSpeed.value,rising.value,shelf.value[0].z,direction.x,direction.y,direction.z,profileHeight.value.version,profileRoller.value.version,...setPlan.value,...setHeights.value];
     if (now.length!==lastSea.length || now.some((v,i)=>!Object.is(v,lastSea[i]))) { seaState++; lastSea.length=0; lastSea.push(...now); }
   }
   // Foam and resin leave the workshop white and yellow in the sun. Few are tinted.
@@ -6119,8 +6194,9 @@ function makeRider(T,scene,sea,camera,volume) {
       time=2+(peak-sea.k.value*(direction.x*x+direction.y*(bank-29))-offset(x,bank))/sea.omega.value;
     }
     const db=(d-bank)/Math.max(1,.21*sea.excursion.value);
+    const grown=riseAt(sea,x,d,bank)*crestLag(x,peak,sea.uneven.value,d-bank);
     const gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,bank-d,group);
-    const height=incoming*lerp(gain,1,smooth(db,0,6))*crestRise(x,peak,sea.uneven.value);
+    const height=incoming*lerp(gain,1,smooth(db,0,6))*crestRise(x,peak,sea.uneven.value)*grown;
     const active=waveProfile(sea.profileRoller.value.image.data,x,bank-d,group);
     // Evaluate the section once at crest arrival. A surfer outside the
     // breaking zone rides over the swell instead of diving through it.
@@ -6134,7 +6210,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const run=Math.max(0,bank-d+slope/(k*Math.max(.38,direction.y)));
     const spread=.375+.25*Math.max(0,sea.face.value-1.5)*sea.pitching.value;
     const peel=smooth(origin+.68*sea.closing.value*(1-openWall)+sea.peelGain.value*run,.375-spread,.375+spread), lip=breaking*peel;
-    return {height,breaking,lip,bank,roller:active,dives:height>=1.05 && lip>.22,group,run,peel};
+    return {height,grown,breaking,lip,bank,roller:active,dives:height>=1.05 && lip>.22,group,run,peel};
   }
   // How much of the next 23 m on the way of a rider is still a green face, 0 to 1, whether the water behind is
   // white already, and how much of the face under the rider is gone, to foam or because the wave runs out. The same white water as in the shaders (`bore`).
@@ -6247,11 +6323,12 @@ function makeRider(T,scene,sea,camera,volume) {
     const kept=base.sectionKept;
     const section=kept && kept.peak===peak && kept.state===seaState && kept.x===x && kept.d===d ? kept.section
       : (base.sectionKept={peak,state:seaState,x,d,section:sectionAt(x,d,clock-elapsed+(shelf?.delay??0),peak)}).section;
-    const {height,breaking,dives,lip}=section;
+    const {height,grown,breaking,dives,lip}=section;
     const unit=Math.min(1,tau/omega/6), dt=elapsed/unit;
     // Give each paddler a different cadence and preference for larger
     // waves. Base the choice on the arriving crest, never frame time.
-    const H=height*(shelf?.shoal??1);
+    // He reads the wave by the size it will have when it breaks.
+    const H=height/grown;
     const effort=.5+.5*Math.sin(seed);
     const chance=.10+.18*effort+.16*smooth(H,.62*sea.face.value,.9*sea.face.value);
     const chase=base.chase && !dives && H>=.45 && Math.cos(.618034*peak+seed)>Math.cos(Math.PI*chance);
@@ -7631,7 +7708,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
           float phase=dot(train.xy,vec2(x,path.x))+train.z*trainStart.w;
           float time=trainStart.w+dot(train.xy,vec2(x,path.y))/(k*groupSpeed);
           float lull=between*(1.+.14*cos(.39*phase+x*.021));
-          float group=groupHeight(time,train.z,interval,lull,.94+.06*cos(.72*phase+x*.037))*crestRise(x,phase);
+          float group=groupHeight(time,train.z,interval,lull,.94+.06*cos(.72*phase+x*.037))*crestRise(x,phase,0.);
           waveCoord=vec4(phase,side,amplitude,group);
         }
         vec3 bath=sampleBed(p.xz,detail);
