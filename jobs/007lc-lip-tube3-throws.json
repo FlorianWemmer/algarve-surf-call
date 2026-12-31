@@ -1,0 +1,128 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/lip-tube3"
+  ]
+ },
+ "jobs": [
+  {
+   "name": "amado16-at-4.50",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -4.5,
+   "out": "throw/amado16-at-4.50.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "amado16-at-4.00",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -4.0,
+   "out": "throw/amado16-at-4.00.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "amado16-at-3.50",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -3.5,
+   "out": "throw/amado16-at-3.50.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "amado16-at-3.00",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -3.0,
+   "out": "throw/amado16-at-3.00.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "amado16-at-2.25",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.25,
+   "out": "throw/amado16-at-2.25.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "amado16-at-1.75",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.75,
+   "out": "throw/amado16-at-1.75.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "arrifana11-at-4.00",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -4.0,
+   "out": "throw/arrifana11-at-4.00.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "arrifana11-at-3.00",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -3.0,
+   "out": "throw/arrifana11-at-3.00.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "arrifana11-at-1.50",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1.5,
+   "out": "throw/arrifana11-at-1.50.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "amado16-opening",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "opening/amado16.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "arrifana11-opening",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "opening/arrifana11.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  }
+ ]
+}
