@@ -1,0 +1,33 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/ship-r6"
+  ],
+  "frames": 2,
+  "step": 400,
+  "raw": true
+ },
+ "jobs": [
+  {
+   "name": "sky-flare-b-beliche16-phone",
+   "route": "beliche?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "out": "beliche16-phone.png"
+  },
+  {
+   "name": "sky-flare-b-beliche16-desk",
+   "route": "beliche?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "out": "beliche16-desk.png"
+  },
+  {
+   "name": "sky-flare-b-arrifana11-phone",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "out": "arrifana11-phone.png"
+  }
+ ]
+}
