@@ -1271,7 +1271,7 @@ vec3 frothColour(vec3 n,vec3 place,float open){
   if(directSun>0.) lit*=(1.-shadowAt(groundDepth,groundVP,place,.08/2600.,false))*(1.-dark);
   vec3 c=mix(vec3(.41,.47,.51),vec3(.665,.715,.75),.5+.5*n.y)*mix(.66,1.,open)*sceneTint[6];
   // In shade only the blue of the sky is left, scattered on by the foam around.
-  c*=mix(vec3(1.),vec3(1.02,1.14,1.26),dark);
+  c*=mix(vec3(1.),vec3(1.02,1.08,1.13),dark);
   return c+lit*sceneTint[5]*vec3(.44,.41,.365)*max(0.,(dot(n,sunDir)+.42)/1.42)*mix(.5,1.,open);
 }`;
 // Water off a board as short streaks along its projected flight.
@@ -2529,13 +2529,13 @@ void main(){
   float tiltAway=dot(perturb,v.xz/max(1.e-3,length(v.xz)))*(1.-unresolved);
   float fresnel=.021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.*exp(-2.69*sigma))
     /(1.+22.7*sigma*sqrt(sigma));
-  fresnel=mix(fresnel,max(fresnel,mix(.54,.70,sceneTint[7].y)),smoothstep(35.,260.,r)*(1.-smoothstep(.04,.24,v.y)));
+  fresnel=mix(fresnel,max(fresnel,mix(.26,.42,sceneTint[7].y)),smoothstep(35.,260.,r)*(1.-smoothstep(.04,.24,v.y)));
   float glow = smoothstep(-.14,.62,world.y/max(.1,face))*smoothstep(.05,.5,face);
   glow = mix(.24,glow,resolved*(1.-.46*offshore));
-  // Clear green Atlantic water: dark from above, brighter where the light
-  // crosses a thin crest or a cloud of bubbles.
-  vec3 body = mix(vec3(.098,.178,.205),vec3(.190,.312,.312),.10+.46*glow+.30*crest.z);
-  // Keep occlusion independent of solar intensity, including partial sunlight.
+  // Blue-grey Atlantic water, brighter where the light crosses a thin crest or a cloud of
+  // bubbles. In photos from the sand and the cliffs of these beaches its hue is 237 to 276
+  // degrees in CIELAB. Greener than that it turns teal under this sky.
+  vec3 body = mix(vec3(.123,.190,.232),vec3(.239,.334,.353),.10+.32*glow+.21*crest.z);
   float shade=0.;
   if (directSun>0.) {
     shade=max(shadowAt(groundDepth,groundVP,world,.08/2600.,sunDir.y<.5),
@@ -2579,10 +2579,9 @@ void main(){
 #endif
   // Beer and Lambert colour by colour, down to the sand and back up (Maritorena, Morel and
   // Gentili 1994): red is lost first, so sand turns green with depth and then sinks into the
-  // water's own colour. Turbid coastal water with sand stirred up by the surf, about Jerlov's
-  // coastal type 7 over a camera's red, green and blue: .55, .33 and .44 per metre. The mean
-  // stays the .44 that the colours of the scene were matched with.
-  vec3 transmission=exp(-vec3(.55,.33,.44)*path);
+  // water's own colour. Turbid coastal water with sand stirred up by the surf. Less loss of green
+  // than this made the whole surf zone teal.
+  vec3 transmission=exp(-vec3(.55,.44,.40)*path);
   body=mix(body,bottomLight,transmission*.76);
   // A gentle response without limits. Clipped, the ripples fall into two tones.
   float leaning=mix(1.5,1.3,wallSlope)*tiltAway;
@@ -2605,10 +2604,11 @@ void main(){
   // Light passes through a crest, so only what lies on the surface or
   // mirrors the sun takes the shadow of a wave.
   if (directSun>0. && r<260.) shade=max(shade,swellShade(world+vec3(0.,.34,0.)+.22*n));
-  float through=exp(-3.4*max(0.,.586*H-world.y)/max(.6,H));
+  // Only the thin top lets it through, here more and there less.
+  float through=exp(-4.6*max(0.,.586*H-world.y)/max(.6,H));
   through*=.55+.45*through;
-  vec3 rimLight=vec3(.050,.112,.102)+mix(vec3(1.),sceneTint[5],.5)*vec3(.062,.158,.112)*backlight*(1.+.46*fine.g);
-  rimLight*=mix(vec3(.62,.46,.52),vec3(.92),directSun);
+  vec3 rimLight=vec3(.050,.106,.100)+mix(vec3(1.),sceneTint[5],.5)*vec3(.062,.150,.110)*backlight*(1.+.46*fine.g);
+  rimLight*=mix(vec3(.62,.46,.52),vec3(.92),directSun)*(.35+1.25*noiseAt(vec2(world.x*.11,crest.x)));
   // Foam streaks and the water drawn up the wall break its colour.
   float height0=smoothstep(-.1,.75,world.y/max(.4,H)), streaks=.5+.5*drawnFace;
   body=mix(body,body*mix(vec3(.50,.60,.62),vec3(.80,.90,.88),height0)*mix(.82,1.17,streaks)+rimLight*through*mix(.86,1.13,streaks),wall);
@@ -2716,7 +2716,8 @@ void main(){
   // colours instead leaves the sky far too weak and the sea a flat paint.
   // Averaged over the sky that a rough facet mirrors, blue is less deep.
   bounce=mix(bounce,vec3(dot(bounce,vec3(.2126,.7152,.0722))),.14);
-  vec3 inner=body*fillLight*(1.-.51*diffuseShade*sunFacing);
+  // The sky still lights water in the shade of a wave. Darker than this it turns black.
+  vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
   vec3 c=sqrt(mix(inner*inner,bounce*bounce,fresnel));
 #ifndef JET
   // The slopes pressed together above are seen edge on, where water is a full
@@ -2874,8 +2875,8 @@ void main(){
     amount=clamp(amount,0.,1.);
     // Fine bubbles hang in the water for many seconds and make it milky, over a wider and
     // softer area than the foam that floats on it.
-    float milk=.62*smoothstep(.02,.75,mix(amount,max(amount,max(left_.r,min(1.,1.5*left_.g))),simulated))*gate;
-    c=mix(c,vec3(.255,.425,.415)*(.72*fillLight+.38*sunLight*directSun*(1.-shade)),milk);
+    float milk=.42*smoothstep(.02,.75,mix(amount,max(amount,max(left_.r,min(1.,1.5*left_.g))),simulated))*gate;
+    c=mix(c,vec3(.33,.42,.43)*(.72*fillLight+.38*sunLight*directSun*(1.-shade)),milk);
     if(amount>.003){
     vec4 lace=foamAt(film,filmX,filmY,amount,pixel), plain=lace;
     const mat2 drawnOut=mat2(1.35,0.,.35,.55);
@@ -2912,15 +2913,15 @@ void main(){
 #endif
     // Many bubble walls scatter the light. Shadows fill with blue skylight,
     // and a thin film lets the water through.
-    vec3 fill=mix(vec3(.40,.52,.59),vec3(.66,.74,.79),.5+.5*foamN.y);
+    vec3 fill=mix(vec3(.456,.520,.558),vec3(.700,.736,.758),.5+.5*foamN.y);
     bubblesRGB=fill*fillLight*(1.-1.2*hidden)+litFoam*sunLight*vec3(.50,.45,.38)*max(0.,slopeLight);
     // In shade the blue of the sky is left, scattered on by the foam around.
-    bubblesRGB*=mix(vec3(1.),vec3(1.04,1.16,1.30),diffuseShade);
+    bubblesRGB*=mix(vec3(1.),vec3(1.03,1.09,1.14),diffuseShade);
     // Light hardly reaches the bottom of its hollows.
     white=(.80+.13*lace.z+.13*lace.w)*mix(.66,1.04,smoothstep(.16,.62,lace.w+.35*lace.y));
     // Fresh foam is packed and white, old foam a thin veil the water shows through.
-    cover*=mix(.90,1.,smoothstep(.20,.70,amount))*mix(1.,mix(.52,1.,smoothstep(.05,.6,left_.r)),simulated*smoothstep(1.5,9.,left_.b));
-    c=mix(c,mix(vec3(.72,.84,.84),vec3(1.),smoothstep(.0,.42,lace.y))*bubblesRGB*white,cover);
+    cover*=mix(.90,1.,smoothstep(.20,.70,amount))*mix(1.,mix(.80,1.,smoothstep(.05,.6,left_.r)),simulated*smoothstep(1.5,9.,left_.b));
+    c=mix(c,mix(vec3(.864,.904,.904),vec3(1.),smoothstep(.0,.42,lace.y))*bubblesRGB*white,cover);
     }
   }
 #ifndef JET
@@ -2957,7 +2958,7 @@ void main(){
     }
   }
 #endif
-  c*=1.-diffuseShade*(.12+.12*cover);
+  c*=1.-diffuseShade*(.03+.15*cover);
   c*=1.-contactShade*(1.-.55*cover);
   // The land draws the last film itself, as water over sand.
   float alpha=mix(smoothstep(.03,.34,column),1.,shoal);

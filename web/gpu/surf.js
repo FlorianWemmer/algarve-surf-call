@@ -175,7 +175,7 @@ fn stream(p:vec2f)->f32{
   // White water is pushed ahead by the bore, old foam rides to and fro with the swell.
   let speed=vec2f(sea.time.w,.22)+vec2f(0.,w.z)*mix(.72,.94,w.y)+turn*(.75+2.6*here.x+1.2*w.y);
   let was=textureSampleLevel(before,soft,uv-speed*dt/sea.frame.zw,0.);
-  let ripe=1.-exp(-dt/1.25);
+  let ripe=1.-exp(-dt/2.6);
   var fresh=was.x*(1.-ripe);
   // Where eddies pull the foam apart dark water opens, where they meet it gathers.
   let gathers=.62+.62*lattice(p*.31+vec2f(.03*sea.time.x,-.22*sea.time.x));
@@ -186,7 +186,7 @@ fn stream(p:vec2f)->f32{
   let bend=4.*lattice(q*.11+3.);
   let thread=lattice(vec2f(q.x*.50+bend,q.y*.14))*.55+lattice(vec2f(q.x*1.5+bend,q.y*.40)+13.)*.45;
   let open=smoothstep(.22,.72,.55*thread+.45*lattice(q*.075+23.));
-  let life=sea.lip.w*mix(1.,2.5,smoothstep(.05,.5,lace))*mix(.42,2.1,open);
+  let life=sea.lip.w*mix(1.,2.5,smoothstep(.05,.5,lace))*mix(.62,2.9,open);
   lace*=exp(-dt/life);
   let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
   // It breaks in clumps along the crest. The gaps close as the foam spreads.
