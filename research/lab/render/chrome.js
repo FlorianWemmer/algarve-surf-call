@@ -7,6 +7,8 @@
 //      GPU_ARGS    replaces the graphics flags of GPU mode (space separated), if the defaults below do not find the card.
 //      CHROME_ARGS more flags, added in both modes.
 const fs=require('fs'), os=require('os'), path=require('path'), {execFileSync}=require('child_process');
+// Playwright, or playwright-core (the same API without browsers of its own: then CHROME=chrome or a path).
+function playwright() { try { return require('playwright'); } catch(e) { if (e.code!=='MODULE_NOT_FOUND') throw e; return require('playwright-core'); } }
 const env=process.env;
 const KIT=__dirname;
 const GPU=!!env.GPU && env.GPU!=='0';
@@ -109,7 +111,7 @@ const software=a=>!a || a.fallback || /swiftshader/i.test(`${a.architecture} ${a
 
 // A quick look at what WebGPU finds in this mode: node run.js --probe
 async function probe() {
-  const {chromium}=require('playwright');
+  const {chromium}=playwright();
   const t0=Date.now(), b=await chromium.launch(launchOptions());
   try {
     const p=await b.newPage();
@@ -131,4 +133,4 @@ async function probe() {
   } finally { await b.close(); }
 }
 
-module.exports={GPU,MODE,KIT,args,launchOptions,DEFAULTS,defaultJobs,gpuCount,threePath,profile,keep,has,ADAPTER,software,probe};
+module.exports={playwright,GPU,MODE,KIT,args,launchOptions,DEFAULTS,defaultJobs,gpuCount,threePath,profile,keep,has,ADAPTER,software,probe};

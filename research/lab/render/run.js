@@ -9,7 +9,8 @@
 //   {"build": "<commit, branch or tag>" or a list of them (one job per build, out under <build>/),
 //    "route": "amado?h=16", "size": "1280x720", "clock": "2026-12-31T16:30",
 //    "at": -4.15, "zoom": "645,300,2,0", "frames": 6, "step": 400, "hide": "sky,land", "raw": true, "out": "r2/x.png",
-//    "full", "dpr", "timeout", "cold", "trace", "draws", "name", "base" (a page already served: no build), "env": {...}}
+//    "full", "dpr", "timeout", "cold", "trace", "draws", "name", "env": {...},
+//    "dir": "/path/to/a/checkout" instead of build (used as it is, page rebuilt), "base": "http://..." (a served page: no build)}
 //   {"type": "translate", "build": "...", "keep": false}   web/gpu/shaders.json from the GLSL of that commit, and its hash
 //   {"type": "lab", "build": "...", "route": "amado?h=16", "clock": "...", "out": "lab/a16", "env": {"NOB": "1"}}   the wave lab
 //   {"type": "probe"}                                          as --probe
@@ -43,7 +44,7 @@ const sha256=b=>crypto.createHash('sha256').update(b).digest('hex');
 
 // ---------- git ----------
 const git=(args,opts={})=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','pipe'],...opts}).trim();
-const revParse=x=>{ try { return git(['-C',ROOT,'rev-parse','--verify','--quiet',x+'^{commit}']); } catch(_) { return null; } };
+const revParse=(x,repo=ROOT)=>{ try { return git(['-C',repo,'rev-parse','--verify','--quiet',x+'^{commit}']); } catch(_) { return null; } };
 let fetched=false;
 function fetchAll() {
   if (fetched || env.FETCH==='0') return; fetched=true;
@@ -61,10 +62,13 @@ function resolve(b) {
 
 // ---------- a build: checkout, page, server ----------
 const builds=new Map();       // sha -> state
-function buildState(sha,name) {
-  if (!builds.has(sha)) builds.set(sha,{sha,names:new Set(),dir:path.join(CACHE,'wt',sha.slice(0,12)),translating:false,translatesLeft:0,gate:null,gateDone:false,
-    warm:env.WARM||path.join(CACHE,'warm',sha.slice(0,12)+'-'+C.MODE)});
-  const s=builds.get(sha); s.names.add(name); return s;
+// A build is a commit (checked out in cache/wt/<sha>) or a folder that is already a checkout ("dir": used as it is,
+// uncommitted changes included, page rebuilt every run).
+function buildState(sha,name,local) {
+  const key=local ? 'dir:'+local : sha, tag=local ? 'dir-'+sha256(local).slice(0,8) : sha.slice(0,12);
+  if (!builds.has(key)) builds.set(key,{key,sha,local,tag,names:new Set(),dir:local||path.join(CACHE,'wt',tag),translating:false,translatesLeft:0,gate:null,gateDone:false,
+    warm:env.WARM||path.join(CACHE,'warm',tag+'-'+C.MODE)});
+  const s=builds.get(key); s.names.add(name); return s;
 }
 function run(cmd,args,opts,logFile,killAfter,wrap=false) {
   // A child in its own process group, so that a timeout also ends its browser. Resolves {code, out, seconds}.
@@ -82,7 +86,8 @@ function run(cmd,args,opts,logFile,killAfter,wrap=false) {
 }
 const memo=new Map(), once=(k,f)=>{ if (!memo.has(k)) memo.set(k,f()); return memo.get(k); };
 function checkout(s) {
-  return once('co:'+s.sha,async()=>{
+  return once('co:'+s.key,async()=>{
+    if (s.local) return s.dir;
     if (fs.existsSync(path.join(s.dir,'.git'))) {
       git(['-C',s.dir,'checkout','-q','--detach',s.sha]); git(['-C',s.dir,'reset','-q','--hard',s.sha]);
     } else {
@@ -94,17 +99,18 @@ function checkout(s) {
   });
 }
 function page(s) {
-  return once('page:'+s.sha,async()=>{
+  return once('page:'+s.key,async()=>{
     await checkout(s);
     // Built once per commit, forecast pull, build clock and build script; again only when one of them changes.
+    // A folder is built every run: its files may have changed.
     const key=JSON.stringify({sha:s.sha,now:NOW,run:RUN,script:sha256(fs.readFileSync(path.join(KIT,'build_page.py')))});
-    const mark=path.join(CACHE,'built',s.sha.slice(0,12)+'.json');
-    if (!(fs.existsSync(mark) && fs.readFileSync(mark,'utf8')===key && fs.existsSync(path.join(s.dir,'web/index.html')))) {
+    const mark=path.join(CACHE,'built',s.tag+'.json');
+    if (s.local || !(fs.existsSync(mark) && fs.readFileSync(mark,'utf8')===key && fs.existsSync(path.join(s.dir,'web/index.html')))) {
       fs.mkdirSync(path.dirname(mark),{recursive:true}); fs.rmSync(mark,{force:true});
-      say(`build ${s.sha.slice(0,12)} (${[...s.names].join(', ')}): page`);
-      const r=await run(PYTHON,[path.join(KIT,'build_page.py'),s.dir],{cwd:s.dir,env:{...env,NOW,RUN}},path.join(OUT,'logs','build-'+s.sha.slice(0,12)+'.log'),900);
-      if (r.code!==0) throw new Error(`page build of ${s.sha.slice(0,12)} failed (exit ${r.code}), see logs/build-${s.sha.slice(0,12)}.log`);
-      s.build_s=r.seconds; fs.writeFileSync(mark,key);
+      say(`build ${s.tag} (${[...s.names].join(', ')}): page`);
+      const r=await run(PYTHON,[path.join(KIT,'build_page.py'),s.dir],{cwd:s.dir,env:{...env,NOW,RUN}},path.join(OUT,'logs','build-'+s.tag+'.log'),900);
+      if (r.code!==0) throw new Error(`page build of ${s.tag} failed (exit ${r.code}), see logs/build-${s.tag}.log`);
+      s.build_s=r.seconds; if (!s.local) fs.writeFileSync(mark,key);
     }
     s.server=await serve(path.join(s.dir,'web'));
     s.base='http://127.0.0.1:'+s.server.address().port;
@@ -159,10 +165,10 @@ function load(file) {
   jobs.forEach((j,i)=>{
     j.i=i;
     if (j.type==='probe') { j.name=j.name||'probe'; return; }
-    if (!j.build && !j.base && !env.BASE) j.build='HEAD';
+    if (!j.build && !j.dir && !j.base && !env.BASE) j.build='HEAD';
     if (j.type!=='translate') { j.route=j.route||'arrifana'; j.size=j.size||'390x844'; j.clock=j.clock||'2026-12-31T11:00'; }
     const auto=`${String(i).padStart(2,'0')}-${String(j.route).replace(/[^\w]+/g,'-')}-${j.size}`;
-    if (j.type==='translate') j.out=j.out||`${j.name||'shaders-'+String(j.build).replace(/[^\w.-]+/g,'-')}.json`;
+    if (j.type==='translate') j.out=j.out||`${j.name||'shaders-'+String(j.build||path.basename(j.dir||'base')).replace(/[^\w.-]+/g,'-')}.json`;
     else if (j.type==='lab') j.out=j.out||`lab-${auto}`;
     else j.out=j.out||`${j.name||auto}.png`;
     if (j.prefix) j.out=path.join(j.prefix,j.out);
@@ -202,15 +208,16 @@ async function translate(j,s) {
   const three=C.threePath();
   if (!three) throw new Error('translate needs three.module.min.js r160: env THREE or cache/three.module.min.js (README)');
   if (!exists(SLANGC)) throw new Error('translate needs slangc 2026.24.2: env SLANGC or cache/slang/bin/slangc (README)');
-  const dir=await checkout(s), file=path.join(dir,'web/gpu/shaders.json');
+  const dir=await checkout(s), file=path.join(dir,'web/gpu/shaders.json'), before=exists(file) ? fs.readFileSync(file) : null;
+  const restore=()=>{ if (!j.keep && before) fs.writeFileSync(file,before); };
   const r=await run(PYTHON,['research/lab/gpu/wgsl.py',three,SLANGC],{cwd:dir,env},path.join(OUT,'logs',j.name.replace(/\//g,'_')+'.log'),+(j.timeout||3600),true);
-  let committed=null; try { committed=execFileSync('git',['-C',dir,'show',s.sha+':web/gpu/shaders.json'],{maxBuffer:1<<30}); } catch(_) {}
-  if (r.code!==0) { if (!j.keep) try { git(['-C',dir,'checkout','-q','--','web/gpu/shaders.json']); } catch(_) {}
+  let committed=null; try { committed=execFileSync('git',['-C',dir,'show',(s.sha||'HEAD')+':web/gpu/shaders.json'],{maxBuffer:1<<30}); } catch(_) {}
+  if (r.code!==0) { restore();
     return {ok:false,seconds:r.seconds,exit:r.code,warnings:['wgsl.py failed, see the log'],tail:r.out.trim().split('\n').slice(-5)}; }
   const made=fs.readFileSync(file), json=JSON.parse(made), old=committed ? JSON.parse(committed) : {};
   const keys=Object.keys(json).filter(k=>k!=='source'), had=Object.keys(old).filter(k=>k!=='source');
   const dest=path.join(OUT,j.out); fs.mkdirSync(path.dirname(dest),{recursive:true}); fs.copyFileSync(file,dest);
-  if (!j.keep) git(['-C',dir,'checkout','-q','--','web/gpu/shaders.json']);
+  restore();
   const same=committed ? sha256(made)===sha256(committed) : false;
   return {ok:true,seconds:r.seconds,exit:r.code,files:[j.out],sha256:sha256(made),committed_sha256:committed ? sha256(committed) : null,same_as_commit:same,
     source:json.source,committed_source:old.source||null,programs:keys.length,added:keys.filter(k=>!(k in old)).length,removed:had.filter(k=>!(k in json)).length,
@@ -247,7 +254,7 @@ const results={kit:'research/lab/render',started:new Date(t0).toISOString(),fini
   settings:{mode:C.MODE,jobs:JOBS,now:NOW,run:RUN,timeout:+env.TIMEOUT||C.DEFAULTS.timeout,chrome:env.CHROME||'playwright chromium',args:C.args(),three:C.threePath() ? 'local' : 'cdn',kit_commit:revParse('HEAD')},
   builds:{},jobs:[]};
 function save() {
-  results.builds=Object.fromEntries([...builds.values()].map(s=>[s.sha,{names:[...s.names],dir:path.relative(ROOT,s.dir),base:s.base||null,build_s:s.build_s??null,warm:s.warmState||null}]));
+  results.builds=Object.fromEntries([...builds.values()].map(s=>[s.key,{sha:s.sha,names:[...s.names],dir:s.local||path.relative(ROOT,s.dir),base:s.base||null,build_s:s.build_s??null,warm:s.warmState||null}]));
   results.jobs.sort((a,b)=>a.i-b.i);
   fs.writeFileSync(path.join(OUT,'results.json'),JSON.stringify(results,null,1));
 }
@@ -267,9 +274,12 @@ async function main() {
   fs.mkdirSync(path.join(OUT,'logs'),{recursive:true});
   fs.copyFileSync(arg,path.join(OUT,'jobs.json'));
   if (!C.threePath()) say('no local three.module.min.js (env THREE or cache/three.module.min.js): the pages load it from jsdelivr');
-  for (const j of jobs) if (j.type!=='probe' && j.build && !j.base) {
-    j.sha=resolve(String(j.build));
-    const s=buildState(j.sha,String(j.build));
+  for (const j of jobs) if (j.type!=='probe' && (j.build || j.dir) && !j.base) {
+    let s;
+    if (j.dir) { const d=path.resolve(j.dir); if (!exists(path.join(d,'surf.py'))) throw new Error('dir is not a checkout of the repository: '+d);
+      j.sha=revParse('HEAD',d); s=buildState(j.sha,d,d); }
+    else { j.sha=resolve(String(j.build)); s=buildState(j.sha,String(j.build)); }
+    j.key=s.key;
     if (j.type==='translate') s.translatesLeft++;
   }
   for (const s of builds.values()) s.warmState=seedWarm(s);
@@ -284,7 +294,7 @@ async function main() {
   const queue=jobs.slice(), running=new Set();
   let done=0;
   const eligible=j=>{
-    const s=j.sha && builds.get(j.sha); if (!s) return true;
+    const s=j.key && builds.get(j.key); if (!s) return true;
     if (j.type==='translate') return !s.translating;
     if (s.translatesLeft>0) return false;                         // a translation changes shaders.json under the server
     if (j.type==='render' && !C.GPU && s.warmState==='cold' && !s.gateDone) return !s.gate;   // a cold build: first picture alone
@@ -295,19 +305,19 @@ async function main() {
       while (running.size<JOBS && queue.length) {
         let k=queue.findIndex(eligible);
         if (k<0) { if (running.size) break; k=0; }
-        const j=queue.splice(k,1)[0], s=j.sha && builds.get(j.sha);
+        const j=queue.splice(k,1)[0], s=j.key && builds.get(j.key);
         if (s && j.type==='translate') s.translating=true;
         if (s && j.type==='render' && !C.GPU && s.warmState==='cold' && !s.gateDone && !s.gate) s.gate=j;
         const start=Date.now();
-        say(`start ${j.name} (${j.type}${j.sha ? ' '+j.sha.slice(0,12) : ''})`);
+        say(`start ${j.name} (${j.type}${j.key ? ' '+builds.get(j.key).tag : ''})`);
         const p=(async()=>{
           try {
             const r=DRY ? await dry(j,s) : j.type==='translate' ? await translate(j,s) : j.type==='lab' ? await lab(j,s) : j.type==='probe' ? {ok:true,probe:await C.probe()} : await render(j,s);
             return r;
           } catch(e) { return {ok:false,error:e.message.slice(0,500)}; }
         })().then(r=>{
-          const {i,name,type,build,sha,route,size,clock,at,zoom,frames,step,hide,raw,out}=j;
-          results.jobs.push({i,name,type,build,sha,route,size,clock,at,zoom,frames,step,hide,raw,out,...r,wall_s:+((Date.now()-start)/1000).toFixed(1),waited_s:+((start-t0)/1000).toFixed(1)});
+          const {i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,out}=j;
+          results.jobs.push({i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,out,...r,wall_s:+((Date.now()-start)/1000).toFixed(1),waited_s:+((start-t0)/1000).toFixed(1)});
           done++;
           say(`${r.ok ? 'done' : 'FAILED'} ${j.name} ${r.seconds ?? ''}s (${done}/${jobs.length})${r.error ? ': '+r.error : ''}${r.warnings?.length ? ' ['+r.warnings.join('; ')+']' : ''}`);
           if (s && j.type==='translate') { s.translating=false; s.translatesLeft--; }

@@ -40,6 +40,7 @@ curl -L https://registry.npmjs.org/three/-/three-0.160.0.tgz | tar xz -C cache -
   `npx @puppeteer/browsers install chrome@159.0.8154.112 --path cache/browsers`, then `CHROME=<the path it prints>`.
   `CHROME=chrome` takes an installed Google Chrome. Unset: Playwright's Chromium (153 with Playwright 1.63), in the new
   headless mode.
+- `playwright-core` instead of `playwright` works too (the same API without browsers of its own): then set `CHROME`.
 - **Only for translations** (`type: "translate"`; `research/lab/gpu/wgsl.py`):
   - slangc 2026.24.2, from https://github.com/shader-slang/slang/releases/tag/v2026.24.2:
     ```sh
@@ -90,6 +91,7 @@ GPU=1 node run.js jobs/round2.json
 | `raw` | also `<out>.raw.png`, the canvas alone without the page's overlays | false |
 | `out` | file under OUT | `<name>.png` |
 | `name`, `full`, `dpr`, `timeout`, `cold`, `trace`, `draws` | label; whole page; pixel ratio; seconds; no warm cache; GPU time per pass; per draw | |
+| `dir` | instead of `build`: a folder that is already a checkout, used as it is (uncommitted changes too); its page is rebuilt every run | |
 | `base` | a page that is already served: no checkout, no build | |
 | `env` | more environment for `scene.js` / `lab.js` | |
 
@@ -112,13 +114,14 @@ Examples in `jobs/`:
 
 1. Resolves the build (`git fetch origin` once when a job names a branch, or a commit that is not here; `FETCH=0` never).
 2. Checks it out in a cached worktree, `cache/wt/<sha>`, detached.
-3. Builds the page with `build_page.py`: `python3 surf.py rebuild` with two things held still, so that every machine
+3. Builds the page with `build_page.py`: `python3 surf.py rebuild` with three things held still, so that every machine
    builds the same page. Afterwards `shared/` is put back as the commit has it.
    - **The forecast.** `data/raw/latest.json` is not in git: a fresh clone would fetch a new forecast, with other
      waves. It is seeded from `data/runs/2026-12-29T1250.json.gz`, which is in git and is byte for byte the
      `latest.json` that the renders of 30 and 31 Dec 2026 were built from. Another pull: `RUN=<stamp>`.
    - **The build clock.** The page keeps wave character, rhythm and crowds only for the week after the build, and the
      learned corrections depend on its date. `NOW` is 2026-12-31T12:00 unless set; `NOW=real` takes the computer's clock.
+   - **The official sea warnings** (`data/raw/warnings.json`, not in git) are left out; `WARNINGS=keep` uses them.
    - A build is redone only when the commit, `NOW`, `RUN` or `build_page.py` changes (`cache/built/`).
 4. Serves `web/` on a free port of 127.0.0.1.
 5. Keeps a warm shader cache per build and mode, `cache/warm/<sha>-<mode>`. A new build starts from the newest cache of

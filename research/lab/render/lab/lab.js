@@ -38,8 +38,8 @@
 //      WARM      shader cache profile (default ../cache/warm/lab-<build>-<mode>); COLD=1 without it
 //      TIMEOUT   s for the whole run (default 840), TRACE=1 per-pass GPU times, TILES=1 also every tile as its own PNG
 // Writes <outdir>/side.png, phone.png, lab.json (numbers, moments, timings); prints one JSON summary line.
-const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const {execFileSync}=require('child_process');
-const K=require('../chrome.js');
+const fs=require('fs');const path=require('path');
+const K=require('../chrome.js'), {chromium}=K.playwright();
 const env=process.env, T0=Date.now(), el=()=>+((Date.now()-T0)/1000).toFixed(1);
 const THREE_FILE=K.threePath(), THREE=THREE_FILE && fs.readFileSync(THREE_FILE,'utf8');
 const BASE=env.BASE||'http://127.0.0.1:8891';

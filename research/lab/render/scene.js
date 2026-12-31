@@ -26,8 +26,8 @@
 //    way on SwiftShader and on a fast card: only how long it takes differs.
 // 3. Dawn's shader and pipeline caches are copied from WARM into a fresh profile, and written back after a run.
 // 4. The picture is the frame with which the scene opens (or FRAMES later); then animation stops.
-const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
-const C=require('./chrome.js'), P=require('./patches.js');
+const fs=require('fs');const path=require('path');
+const C=require('./chrome.js'), P=require('./patches.js'), {chromium}=C.playwright();
 const env=process.env, BASE=env.BASE||'http://127.0.0.1:8766';
 const [out,spot='arrifana',size='1440x900',when='2026-12-31T11:00']=process.argv.slice(2);const [w,h]=size.split('x').map(Number);
 if (!out || !w || !h) { console.error('usage: node scene.js <out.png> [route] [WxH] [YYYY-MM-DDTHH:MM]'); process.exit(2); }

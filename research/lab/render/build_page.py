@@ -2,13 +2,14 @@
 
     python3 research/lab/render/build_page.py [CHECKOUT]       (default: the checkout this file is in)
 
-It is `python3 surf.py rebuild`, with two things held still so that two machines build the same page:
+It is `python3 surf.py rebuild`, with three things held still so that two machines build the same page:
 - the forecast: data/raw/latest.json is seeded from a forecast pull that is in git (data/runs/<RUN>.json.gz,
   env RUN, default 2026-12-29T1250, which is the latest.json the renders of 31 Dec 2026 were made from).
   RUN=keep leaves an existing data/raw/latest.json alone (a fresh clone has none: it would fetch a new one).
 - the build clock: trip.now() returns NOW (Portuguese time, env NOW, default 2026-12-31T12:00). The page holds the
   wave character, set rhythm and crowd only for the week after NOW, and the learned corrections depend on its date.
   NOW=real uses the computer's clock, as surf.py does.
+- the official sea warnings: data/raw/warnings.json is left out (WARNINGS=keep uses it).
 Afterwards the files the build writes into shared/ (README.md, the day logs) are put back, as after
 `git checkout -q shared/README.md`. Nothing is fetched and nothing is pushed.
 """
@@ -41,7 +42,11 @@ def main(checkout):
             shutil.copyfileobj(f, g)
     sys.path.insert(0, str(checkout / "engine"))
     os.chdir(checkout)
-    import trip
+    import session, trip
+    if os.environ.get("WARNINGS") != "keep":
+        # Official sea warnings (data/raw/warnings.json, fetched by `surf.py update`) are not in git either: without them
+        # every machine builds the same page. WARNINGS=keep uses the file.
+        session.WARN = checkout / "data/raw/no-warnings-for-renders.json"
     if now != "real":
         fixed = datetime.fromisoformat(now)
         trip.now = lambda: fixed
