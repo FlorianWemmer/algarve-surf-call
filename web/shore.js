@@ -589,24 +589,41 @@ function streetLife(T,group,{sunDir,directSun,groundDepth,groundVP,sceneTint}) {
     vertexShader:`
       attribute vec3 pigment;
       attribute float glow;
-      varying vec3 point,axis,tint;
+      varying vec3 point,axis,tint,local;
       varying float lamp;
       void main(){
         mat3 m=mat3(instanceMatrix);
-        axis=m*normal;tint=pigment*instanceColor;lamp=glow;
+        axis=m*normal;tint=pigment*instanceColor;lamp=glow;local=position;
         point=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
     fragmentShader:atmosphere+landLight+`
       uniform vec3 sunDir;
       uniform float directSun;
-      varying vec3 point,axis,tint;
+      varying vec3 point,axis,tint,local;
       varying float lamp;
       void main(){
         ${dusk}
         vec3 n=normalize(axis)*(gl_FrontFacing ? 1. : -1.);
-        float sun=visibilityAt(point,vec3(0.,1.,0.),sunDir)*directSun*(.25+.75*max(0.,dot(n,sunDir)));
-        vec3 c=tint*(mix(vec3(.36,.37,.38),vec3(.62,.67,.74),.5+.5*n.y)*sceneTint[6]+sceneTint[5]*vec3(.76,.66,.52)*sun);
+        float shaded=visibilityAt(point,vec3(0.,1.,0.),sunDir)*directSun, inside=1., glow=0.;
+        // A crown is no ball: tufts of needles and fronds catch the light, the gaps between them open into
+        // its dark inside, and with the sun behind it the leaves shine through. Fades to its mean far off.
+        if(lamp<.5 && tint.g>1.08*tint.r){
+          float near=1.-smoothstep(50.,420.,length(cameraPosition-point));
+          inside=.80;
+          if(near>0.){
+            vec3 q=local*2.3;
+            float tuft=sin(q.x*1.7+2.*sin(q.y*1.3))*sin(q.y*2.1+2.*sin(q.z*1.6))*sin(q.z*1.9+2.*sin(q.x*1.1));
+            // The tufts can tip the normal over to nothing: never normalize() a zero length (NaN on an iPhone).
+            n+=.6*near*vec3(sin(q.y*3.1+q.z*1.7),sin(q.z*2.7+q.x*2.3),sin(q.x*2.9+q.y*1.9));
+            n*=inversesqrt(max(1.e-6,dot(n,n)));
+            inside=mix(.80,.42+.80*smoothstep(-.55,.55,tuft),near);
+          }
+          float behind=max(0.,dot(normalize(point-cameraPosition),sunDir));
+          glow=.30*behind*behind*behind;
+        }
+        float sun=shaded*(.25+.75*max(0.,dot(n,sunDir)));
+        vec3 c=tint*(mix(vec3(.36,.37,.38),vec3(.62,.67,.74),.5+.5*n.y)*sceneTint[6]*inside+sceneTint[5]*vec3(.76,.66,.52)*(sun*inside+shaded*glow));
         gl_FragColor=vec4(air(c,point,1.)+lamp*dusk*vec3(1.2,.85,.5),1.);
       }`});
   const pines=new T.InstancedMesh(pineShape(T),prop,140), palms=new T.InstancedMesh(palmShape(T),prop,90), lamps=new T.InstancedMesh(lampShape(T),prop,80);

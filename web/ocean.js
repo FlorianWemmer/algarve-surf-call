@@ -3438,7 +3438,7 @@ function* village(T,spot,coast,light,load,redraw) {
 
   const vertex=(x,y,z,tint,u=0,v=0,clearance=2)=>{uv.push(u,v);col.push(...tint,clearance);houses.push(house);return pos.push(x,y,z)/3-1};
   const local=(e,n)=>new T.Vector2(c*e-s*n,-29-s*e-c*n);
-  const walls=new Map();
+  const walls=new Map(), yards=[];
   let count=0, house=0;
   for (const [size,...v] of area.ways) {
     if (count++%40===0) yield;
@@ -3521,6 +3521,7 @@ function* village(T,spot,coast,light,load,redraw) {
       ctx.strokeStyle='#00ff00';
       ctx.lineWidth=3;
       ctx.stroke();
+      yards.push(ring);
     }else{
       ctx.strokeStyle='#ff0000';
       ctx.lineWidth=-size;
@@ -3529,6 +3530,20 @@ function* village(T,spot,coast,light,load,redraw) {
       ctx.stroke();
     }
   }
+  // Round each house the ground is cleared: a yard, a terrace, a path. Blue rises from 8 m out to the wall,
+  // in four strokes added up, as a blur filter is missing on older phones.
+  ctx.globalCompositeOperation='lighter';
+  for (const [width,blue] of [[16,48],[11,56],[6,64],[2,72]]) {
+    ctx.strokeStyle=`rgb(0,0,${blue})`;
+    ctx.lineWidth=width;
+    for (const ring of yards) {
+      ctx.beginPath();
+      for(const p of ring)ctx.lineTo(p.x,p.y);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+  ctx.globalCompositeOperation='source-over';
   const mask=new T.CanvasTexture(canvas);
   mask.flipY=false;
   coast.material.defines={LOCAL_ROADS:1};
@@ -3540,7 +3555,7 @@ function* village(T,spot,coast,light,load,redraw) {
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   g.setAttribute('pigment',new T.Float32BufferAttribute(col,4));
   g.setAttribute('house',new T.Float32BufferAttribute(houses,1));
-  const {ortho,mapped}=coast.material.uniforms;
+  const {ortho,mapped,photoSun}=coast.material.uniforms;
   const centre=area.crop;
   const [east,north]=centre??[0,0];
   const frame=new T.Vector3(east-.1*ox,north-.1*oy,0);
@@ -3564,7 +3579,7 @@ function* village(T,spot,coast,light,load,redraw) {
     });
     coast.material.addEventListener('dispose',()=>{disposed=true;tile?.dispose()});
   };
-  const material=new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms:{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,ortho,mapped,town,townFrame},
+  const material=new T.ShaderMaterial({extensions:{derivatives:true},side:T.DoubleSide,uniforms:{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,ortho,mapped,town,townFrame,photoSun},
     vertexShader:`
       uniform float tide;
       attribute vec4 pigment;
@@ -3581,6 +3596,7 @@ function* village(T,spot,coast,light,load,redraw) {
       uniform vec3 sunDir;
       uniform float directSun, mapped;
       uniform sampler2D ortho;
+      uniform vec4 photoSun;
       varying vec3 point; varying vec4 paint;
       varying vec2 wall;
       varying float whose;
@@ -3610,6 +3626,11 @@ function* village(T,spot,coast,light,load,redraw) {
             base=mix(vec3(.82,.80,.76),vec3(.75,.395,.245),clay)*clamp(rgb.r+.10,.60,1.);
             vec4 tile=street((wall-.5)*1600.);
             base=mix(base,tile.rgb,tile.a*.72);
+            // Read pixel by pixel, the photo holds the sun of its own hour on each face of the roof (photoSun,
+            // as on the land). The town roofs above take one colour per house and so none of it.
+            vec3 skyLit=photoSun.w*vec3(.754,1.048,1.414);
+            vec3 flown=photoSun.w>0. ? clamp((skyLit+max(0.,dot(n*sign(n.y),photoSun.xyz)))/(skyLit+photoSun.y),.62,1.6) : vec3(1.);
+            base/=mix(vec3(1.),flown,.8);
           }
           // Fade the ridges before they alias into broad bands.
           // Follow each hip's fall line. Keep the wall axis on flat estimates.
@@ -4064,6 +4085,10 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
   return Object.assign(place,{plan});
 }
 
+// The sun in each aerial photo: azimuth and elevation in degrees, and the share of sky light beside it.
+// The west coast was flown in the morning, the south in the afternoon. With these the slope explains
+// 11 to 49 % less of the photo's brightness, where it is left out less than 8 % (research/lab/photo_sun.py).
+const photoSun={"arrifana":[220,35,1.3],"arrifana-point":[210,35,2.0],"vale-figueira":[230,35,1.3],"carrapateira-left":[150,35,2.0],"amado":[120,50,1.3],"cordoama":[100,70,1.3],"ponta-ruiva":[100,55,2.0],"telheiro":[170,60,0.6],"beliche":[230,40,0.6],"tonel":[220,55,0.15],"mareta":[220,55,0.15],"martinhal":[190,40,0.15],"barranco":[200,35,2.0],"ingrina":[200,35,0.9],"zavial-point":[190,35,0.9],"zavial-beach":[190,35,0.9],"salema":[210,45,0.25],"cabanas-velhas":[210,35,0.25],"burgau":[210,35,0.9],"luz-beach":[200,40,0.15],"porto-de-mos":[200,35,0.25],"vau":[230,35,0.25],"praia-da-rocha":[240,50,0.15]};
 function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,clock,omega,k,face,incidence,rockTile,foamTile,
                                           slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror},fine=false) {
   reef.set(0,0,0);
@@ -4232,9 +4257,12 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   geometry.userData.streets=streets;
   geometry.userData.ground=geometry.userData.height=yield* indexHeights(geometry,step);
   const scrubSteps=fine ? 12 : 7;
+  // The sun of the hour when the aircraft took the photo, in the frame of this land, and the sky's share.
+  const [flownAzimuth,flownAltitude,flownSky]=photoSun[spot.id] ?? [0,90,0], turn=flownAzimuth*Math.PI/180-bearing, rise=flownAltitude*Math.PI/180;
+  const flown=new T.Vector4(Math.sin(turn)*Math.cos(rise),Math.sin(rise),-Math.cos(turn)*Math.cos(rise),flownSky);
   return new T.Mesh(geometry,new T.ShaderMaterial({
     extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},rockTile,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
-      foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},
+      foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},photoSun:{value:flown},
       figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
       // Carboniferous slate and greywacke line the west coast down to Ponta Ruiva,
       // where red sandstone begins to cover them.
@@ -4256,6 +4284,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
       }`,
     fragmentShader:atmosphere+light+landLight+foamShader+`
       uniform float slate, amado, beliche, zavial, mapped, finely, foreshore, recentHigh;
+      uniform vec4 photoSun;
       uniform vec4 figures[${beachCapacity}];
       uniform vec4 bedFrame;
       uniform sampler2D ortho, rockTile, slopeTile, shoreMirror;
@@ -4332,6 +4361,14 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         return (1.-smoothstep(.01,.18+.05*h.y,d))*(.45+.55*h.y)-.28*smoothstep(.14,.21,d)*(1.-smoothstep(.21,.28,d));
       }
       vec2 rippled(vec2 q){ return (texture2D(slopeTile,q).rg*255.-128.)/127.; }
+      // The foam tile laid without its repeat (Quilez, "Texture Repetition", technique 3): a slow index from
+      // the grain picks one of eight offsets and fades to the next, both read with the same footprint.
+      // The footprint comes from outside, as it is read where there is sand only.
+      vec4 untiled(vec2 uv,vec2 dx,vec2 dy){
+        float index=8.*textureGrad(grain,uv*.0045,dx*.0045,dy*.0045).r, f=fract(index), i=floor(index);
+        vec4 a=textureGrad(foamTile,uv+sin(vec2(3.,7.)*i),dx,dy), b=textureGrad(foamTile,uv+sin(vec2(3.,7.)*(i+1.)),dx,dy);
+        return mix(a,b,smoothstep(.2,.8,f-.1*dot(a-b,vec4(1.))));
+      }
       // The last film of water over the sand, and the sand it has just left.
       vec3 shallows(vec3 sand,vec3 at,vec3 v,float tilt,float strength,float open){
         // Along the line of sight a pixel spans many bubbles. Judge the lace by
@@ -4414,7 +4451,16 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         // The sharp photo shows single bushes and ledges. Bring out what is finer
         // than a few metres, which the haze under the aircraft has washed out.
         if(finely>0.) cover+=.55*finely*(cover-texture2D(ortho,.5+en/1600.,3.5).rgb);
-        cover=clamp((cover-.12)*vec3(1.13,1.12,1.06),.0,1.);
+        // The photo keeps the light of the hour it was flown: a slope that faced that sun is brighter than the
+        // same scrub turned away, and bluer where only the sky lit it. Divide it out over the survey's slope,
+        // so that only this hour's sun lights it. The sky's colour beside the sun's is the mildest of the fits.
+        vec3 skyLit=photoSun.w*vec3(.754,1.048,1.414);
+        vec3 flown=photoSun.w>0. ? clamp((skyLit+max(0.,dot(base,photoSun.xyz)))/(skyLit+photoSun.y),.62,1.6) : vec3(1.);
+        // The beach keeps the photo as it was: its sand is told by the photo's own brightness. Its back
+        // turned to rock and scrub at Arrifana when the slope of the sand changed that brightness.
+        // So do walls: seen from above the photo holds the ground at their top and foot, not their face.
+        flown=mix(vec3(1.),flown,smoothstep(4.,9.,bed.y)*smoothstep(.25,.5,abs(base.y)));
+        cover=clamp((cover/flown-.12)*vec3(1.13,1.12,1.06),.0,1.);
         float extentEN=max(abs(en.x),abs(en.y));
         // Retain bright dry sand where adjacent cliffs tilt the vertex normals.
         // Do not bake the tide in the aerial photo into water movement.
@@ -4431,7 +4477,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         // On a steep wall dark means the shadow of that summer noon, or the sea
         // beneath it. Fall back to drawn rock there. Judge that over some ten
         // metres: pixel by pixel every dark spot would get an outline.
-        vec3 around=texture2D(ortho,.5+en/1600.,4.6).rgb;
+        vec3 around=texture2D(ortho,.5+en/1600.,4.6).rgb/flown;
         pictured*=mix(smoothstep(.20,.46,dot(around,vec3(.30,.59,.11))),1.,smoothstep(.74,.92,up));
         // What is left of those shadows is lifted toward its surroundings.
         cover=mix(cover,max(cover,.72*clamp((around-.12)*vec3(1.13,1.12,1.06),0.,1.)),(1.-smoothstep(.74,.92,up))*landPhoto);
@@ -4486,9 +4532,15 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         rockAlbedo=mix(rockAlbedo,mix(vec3(.50,.355,.275),vec3(.63,.50,.385),smoothstep(.36,.64,rust)),redbed);
         // Wind and feet pock the dry sand. The last tide leaves it smooth.
         float dry=smoothstep(.1,.9,bed.y-recentHigh);
-        vec3 pocks=texture2D(foamTile,bed.xz*.21).rgb, dimples=texture2D(foamTile,bed.zx*.063+.2).rgb;
-        // Feet have churned the dry sand and left single tracks on the damp one.
-        vec3 steps=texture2D(foamTile,bed.xz*.47).rgb;
+        // Only sand and flat ground need these. Laid without their repeat: a tile of 5 m shows as a weave
+        // across a beach. A phone does so for the widest only, whose repeat shows from furthest.
+        vec3 pocks=vec3(.5), dimples=vec3(.5), steps=vec3(.5);
+        if(max(sand,flatLand)>.005){
+          dimples=untiled(bed.zx*.063+.2,dx.zx*.063,dy.zx*.063).rgb;
+          ${fine ? 'pocks=untiled(bed.xz*.21,dx.xz*.21,dy.xz*.21).rgb;' : 'pocks=textureGrad(foamTile,bed.xz*.21,dx.xz*.21,dy.xz*.21).rgb;'}
+          // Feet have churned the dry sand and left single tracks on the damp one.
+          ${fine ? 'steps=untiled(bed.xz*.47,dx.xz*.47,dy.xz*.47).rgb;' : 'steps=textureGrad(foamTile,bed.xz*.47,dx.xz*.47,dy.xz*.47).rgb;'}
+        }
         float trodden=dry*mix(.45,1.,smoothstep(.40,.62,texture2D(grain,bed.xz*.00021+.3).g));
         // Hollow beside hollow. Beyond some thirty metres only their tone is left.
         float pressed=0.;
@@ -4496,7 +4548,21 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           vec2 q=bed.xz+.35*(dimples.rg-.5);
           pressed=max(hollow(q*1.45),max(hollow(mat2(.8,.6,-.6,.8)*q*1.8+7.3),max(hollow(mat2(.35,-.94,.94,.35)*q*1.6+5.7),.7*hollow(mat2(.6,-.8,.8,.6)*q*2.6+3.1))))*(1.-smoothstep(28.,70.,eyeRange));
         }
-        float sandRelief=(1.-smoothstep(45.,190.,eyeRange))*(trodden*(.075*pocks.b+.09*dimples.b)+.006*pocks.g)-.055*trodden*pressed;
+        // Where few walk, the wind lays ripples a hand apart across its way, their crests wandering and
+        // forking. A few millimetres high, they show only up close and in a low sun; not on a phone.
+        float drifted=0.;
+        if(${fine} && eyeRange<36. && dry*sand>.02){
+          // Never normalize() what can be zero long: WGSL leaves it undefined, and an iPhone draws NaN.
+          vec2 wind=windVelocity+vec2(.3,.1); wind*=inversesqrt(max(1.e-6,dot(wind,wind)));
+          vec2 warp=textureGrad(grain,bed.xz*.0105,dx.xz*.0105,dy.xz*.0105).rg-.5;
+          float phase=dot(bed.xz,wind)/.085+9.*warp.x+3.*(textureGrad(grain,bed.xz*.041+.5,dx.xz*.041,dy.xz*.041).b-.5);
+          float crest=fract(phase/6.2832);
+          // A gentle windward face and a steep lee.
+          float shape=crest<.72 ? crest/.72 : (1.-crest)/.28;
+          drifted=.0045*shape*shape*(3.-2.*shape)*(1.-.75*trodden)*smoothstep(.2,.45,.5+warp.y)
+                  *(1.-smoothstep(.012,.032,covers))*(1.-smoothstep(22.,36.,eyeRange));
+        }
+        float sandRelief=(1.-smoothstep(45.,190.,eyeRange))*(trodden*(.075*pocks.b+.09*dimples.b)+.006*pocks.g)-.055*trodden*pressed+drifted;
         // Shrubs stand up from the slopes in clumps a few metres across.
         vec3 bush=vec3(.5), twig=vec3(.5);
         float scrub=(1.-stone)*(1.-sand)*smoothstep(2.5,6.,bed.y)*smoothstep(.60,.86,up);
@@ -4508,8 +4574,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec3 grad=dFdx(rough)*cross(dy,flatN)+dFdy(rough)*cross(flatN,dx);
         // Relief finer than a pixel would break up into 2 x 2 blocks.
         grad*=1.+barren*(.7-1.56*smoothstep(.04,.20,covers));
-        // The photo brings its own ledges and bushes. Invented ones would blur them.
-        grad*=1.-.80*pictured;
+        // The photo brings its own ledges and bushes. Invented ones would blur them. Within some tens of
+        // metres one of its pixels is a hand wide and flat: there the stones and clods come back.
+        grad*=1.-.80*pictured*smoothstep(20.,70.,eyeRange);
         // Eased in, as there is no relief at all just below the limit above.
         vec3 cragGrad=walled*smoothstep(.01,.07,walled)*(dFdx(crag.x)*cross(dy,flatN)+dFdy(crag.x)*cross(flatN,dx));
         vec3 sandGrad=dFdx(sandRelief)*cross(dy,flatN)+dFdy(sandRelief)*cross(flatN,dx);
@@ -4561,7 +4628,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float damp=mix(wet,1.-smoothstep(-.11,.11,mark),.46);
         // Exposed sands stay darker through the ebb. This affects only the diffuse colour.
         float residual=.56*(1.-smoothstep(-.37,.16,bed.y-recentHigh+mix(.05,.18,firm)*(ledge.g-.5)));
-        vec3 beach=mix(vec3(.86,.735,.565),vec3(.50,.425,.355),max(damp,residual));
+        // Dry sand a touch redder than before (photos: hue 64 to 72, ours read 86). Water darkens it to 0.6 and
+        // halves its colour: wet sand from above is C* 4 to 8 against 11 to 15 dry.
+        vec3 beach=mix(vec3(.884,.726,.574),vec3(.473,.431,.397),max(damp,residual));
         beach*=1.-trodden*(.34*pressed+.10*(1.-smoothstep(.25,.6,pocks.b)));
         // The last high tide leaves a ragged line of weed, shells and cork, older ones fainter above it.
         float drift_=bed.y-recentHigh+.16*(macro.r-.5)+.10*(ledge.b-.5), line=1.-smoothstep(.0,.055,abs(drift_-.03)), older=1.-smoothstep(.0,.05,abs(drift_-.34));
@@ -4570,6 +4639,14 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         beach*=.93+.14*texture2D(grain,bed.xz*.00043+.7).b;
         float trace=1.-smoothstep(.014,.072,abs(mark+.029*(grit.r-.5)));
         beach*=.82+.10*macro.b+.105*grit.r+.052*chips.r+.056*ledge.g+.041*pale;
+        // Up close sand is a speckle of grains: pale shell, dark minerals, clumps of each. Two scales of the white
+        // grain, 1.5 cm and 4 mm. Their mipmaps fade them to the mean further out, so they never shimmer.
+        if(eyeRange<50. && sand>.01){
+          mat2 turn=mat2(.8,.6,-.6,.8);
+          float clump=textureGrad(grain,bed.xz/3.84,dx.xz/3.84,dy.xz/3.84).r, speck=textureGrad(grain,turn*bed.zx/1.024+.37,turn*dx.zx/1.024,turn*dy.zx/1.024).g;
+          float nearby=1.-smoothstep(20.,50.,eyeRange);
+          beach*=1.+nearby*(.16*(clump-.5)+.30*(speck-.5)+.35*smoothstep(.86,.98,speck)*(1.-smoothstep(.006,.02,covers)));
+        }
         beach*=1.-.25*firm*trace*smoothstep(.25,.7,grit.b+.28*(chips.b-.5));
         vec3 shrub=mix(vec3(.39,.35,.23),vec3(.20,.23,.11),smoothstep(.29,.63,canopy));
         shrub*=.57+.43*ledge.g+.26*chips.b+.20*grit.r;
@@ -4616,12 +4693,27 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           // the ground, not the jump between them.
           mat2 north=mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x);
           vec2 there=north*(found+vec2(0.,29.));
-          vec3 seen=clamp((textureGrad(ortho,.5+there/1600.,north*dx.xz/1600.,north*dy.xz/1600.).rgb-.12)*vec3(1.13,1.12,1.06),0.,1.);
+          vec3 seen=clamp((textureGrad(ortho,.5+there/1600.,north*dx.xz/1600.,north*dy.xz/1600.).rgb/flown-.12)*vec3(1.13,1.12,1.06),0.,1.);
           float leaf=textureLod(foamTile,found*.41,level+2.98).g-.5, dryness=textureLod(foamTile,found*.023,0.).b;
           vec3 green=mix(vec3(.18,.205,.125),vec3(.355,.335,.235),smoothstep(.42,.62,dryness+.25*leaf));
           vec3 plant=mix(green,seen*vec3(.95,1.,.82),mix(.42,.80,finely))*(mix(.70,.86,finely)+.42*crown)*(1.+.45*leaf)*(1.-.42*side*directSun);
           vec3 soil=mix(seen,vec3(.60,.52,.40),.35*(1.-finely))*(mix(.80,1.,finely)+.25*leaf*(1.-.6*finely));
           colour=mix(colour,mix(soil,plant,smoothstep(.0,.34,crown)),.85*growth);
+        }
+        // From some hundred metres on the photo sets the hue of the scrub and soil, and the invented greens
+        // keep little more than their light and dark. Seen from the side the scrub of a slope is grey brown,
+        // not the green of its single bushes up close: Arrifana's cam has hue 49 to 56 at C* 1 to 5, where
+        // the photo, flown in spring, is grey with a trace of green. Its winter brown is the red added where
+        // the photo is green. Walls and bare stone keep their own colour: the photo sees them edge on, and
+        // Sagres' limestone turned pink grey under it.
+        // Round Sagres the photo shows the limestone plateau, a pale pink grey; its sunlit walls are ochre
+        // (b* 8 to 17) and keep their own colour. On the slate of the west coast the scrub covers the slopes.
+        float hueFromPhoto=landPhoto*(1.-sand)*(1.-stone)*smoothstep(.55,.75,up)*smoothstep(120.,500.,eyeRange)*mix(1.-cliff,1.,schist);
+        if(hueFromPhoto>0.){
+          vec3 chroma=clamp((around-.12)*vec3(1.13,1.12,1.06),.02,1.);
+          chroma*=mix(vec3(1.),vec3(1.10,.965,1.),smoothstep(-.03,.01,chroma.g-chroma.r));
+          chroma/=dot(chroma,vec3(.30,.59,.11));
+          colour=mix(colour,dot(colour,vec3(.30,.59,.11))*clamp(chroma,vec3(.7),vec3(1.4)),.75*hueFromPhoto);
         }
         #ifdef LOCAL_ROADS
           vec3 textureColour=lot.rgb*(1.+.21*(chips.g-.5)+.14*(grit.r-.5));
@@ -4638,16 +4730,73 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         // are darker than that beside white water, a steep wall more so.
         colour*=mix(mix(.70,.80,smoothstep(.45,.9,up)),.92,sand);
         colour*=(vec3(.49,.53,.59)+.24*up)*sceneTint[6]*mix(1.,.70+.14*up,sceneTint[8].x)+sceneTint[5]*vec3(.76,.65,.52)*direct;
-        // Sand that the tide has left holds water and mirrors the sky at a low angle, in broad
-        // patches. The film that still runs over it is drawn by shallows() below.
+        // Wet stone at the foot of the walls and on the reefs shines: the sky in its facets, the sun on their edges.
+        float glossy=wet*max(cliff,stone)*(1.-sand);
+        if(glossy>.02 && cameraPosition.y>0.){
+          vec3 gaze=normalize(cameraPosition-point), ray=reflect(-gaze,n);
+          // Schlick multiplied out: pow() of a base below zero is undefined in WGSL, and dot() can pass 1.
+          float facing=max(.02,dot(n,gaze)), rim=clamp(1.-facing,0.,1.), fresnel=.02+.98*rim*rim*rim*rim*rim, h=max(0.,ray.y);
+          vec3 glance=mix(mix(horizonLight(ray),sceneTint[3],1.-exp(-8.5*h)),sceneTint[4],1.-exp(-16.*h*h));
+          glance=mix(glance,mix(horizonLight(ray),vec3(.74,.785,.825),1.-exp(-7.*h)),smoothstep(.05,.25,cloudBias));
+          colour=sqrt(mix(colour*colour,glance*glance,min(.7,fresnel*glossy)));
+          // Sun and eye opposite (backlit): the half vector is zero long.
+          vec3 halfway=sunDir+gaze; halfway*=inversesqrt(max(1.e-8,dot(halfway,halfway)));
+          float a2=.05, nh=max(0.,dot(n,halfway)), nl=max(0.,dot(n,sunDir)), d=nh*nh*(a2-1.)+1.;
+          colour+=min(4.,a2/(3.1416*d*d)*.5/max(1.e-4,nl*sqrt(facing*facing*(1.-a2)+a2)+facing*sqrt(nl*nl*(1.-a2)+a2))*.04*nl)
+                  *3.14*sceneTint[5]*vec3(.76,.65,.52)*directSun*open*glossy;
+        }
+        // Sand that the tide has left holds water. Just above the last wash a film stands in it: a mirror for
+        // the sky, the cliffs and the sun (Zhang and Voss 2006 measured a strong specular peak on wet sand, most
+        // at a low sun). Higher up the grains break through and it is only darker and dull. The film that
+        // still runs over it is drawn by shallows() below.
         float soaked=sand*max(damp,residual/.56)*smoothstep(-.5,.1,point.y);
         if(soaked>.01 && cameraPosition.y>0.){
           vec3 gaze=(cameraPosition-point)/eyeRange;
-          float low=1.-max(0.,gaze.y), ebb=1.-smoothstep(.05,.55,point.y+.22*(texture2D(grain,bed.xz*vec2(.0011,.0046)+.15).r-.5));
-          float sheen=(.03+.55*low*low*low*low*low)*soaked*ebb;
-          vec3 over=sky(normalize(vec3(-gaze.x,gaze.y+.04,-gaze.z)),0.);
-          over=mix(over,vec3(dot(over,vec3(.2126,.7152,.0722))),.45);
-          colour=sqrt(mix(colour*colour,over*over,sheen));
+          vec2 slow=vec2(.0011,.0046), patchy=vec2(.013,.031);
+          // Measured from the top of the wash: a big swell wets the sand higher up.
+          float glaze=1.-smoothstep(-.05,.32,mark+.22*(textureGrad(grain,bed.xz*slow+.15,dx.xz*slow,dy.xz*slow).r-.5));
+          glaze*=.75+.25*smoothstep(.3,.7,textureGrad(grain,bed.xz*patchy+.6,dx.xz*patchy,dy.xz*patchy).g);
+          // The film fills the hollows of the tracks. Where it has drained they still tilt the mirror.
+          vec3 wetN=mix(n,base,.75*glaze); wetN*=inversesqrt(max(1.e-8,dot(wetN,wetN)));
+          float facing=max(.02,dot(wetN,gaze)), rim=clamp(1.-facing,0.,1.), fresnel=.02+.98*rim*rim*rim*rim*rim;
+          vec3 image=mirrored(point,reflect(-gaze,wetN),mix(4.,1.4,glaze));
+          image=mix(image,vec3(dot(image,vec3(.2126,.7152,.0722))),.25);
+          float sheen=min(.9,fresnel*soaked*mix(.15,1.,glaze));
+          // People who walk along the water stand upside down in the film (the contact shadows below use
+          // the same places). The mirror shows the side of them the camera sees, darker than the sky. Not on a phone.
+          if(${fine} && glaze>.15 && eyeRange<90. && cameraPosition.y<60.){
+            vec3 ray=reflect(-gaze,wetN);
+            float run=max(1.e-3,length(ray.xz)), rise=ray.y/run, blur=.003*eyeRange+.06*(1.-glaze), body=0.;
+            vec2 way=ray.xz/run;
+            for(int first=0;first<${beachCapacity};first+=${partySize}){
+              vec2 q=figures[first].xz-bed.xz;
+              float ahead=dot(q,way);
+              if(figures[first].w<=0. || ahead<-4. || ahead>40. || abs(q.x*way.y-q.y*way.x)>7.) continue;
+              for(int i=0;i<${partySize};i++){
+                vec4 f=figures[first+i];
+                vec2 to=f.xz-bed.xz;
+                float along=dot(to,way);
+                if(f.w<=0. || along<.05) continue;
+                // Legs, trunk, neck and head at the height where the ray passes the figure.
+                float h=(bed.y+along*rise-f.y)/f.w, aside=abs(to.x*way.y-to.y*way.x);
+                float width=mix(mix(mix(.13,.20,smoothstep(.46,.54,h)),.06,smoothstep(.80,.84,h)),.095,smoothstep(.85,.89,h));
+                body=max(body,(1.-smoothstep(width-blur,width+blur,aside))*smoothstep(-.02,.01,h)*(1.-smoothstep(.98,1.02,h)));
+              }
+            }
+            vec3 side=-vec3(way.x,0.,way.y);
+            vec3 figure=vec3(.24,.22,.20)*((vec3(.49,.53,.59)+.1)*sceneTint[6]+sceneTint[5]*vec3(.76,.65,.52)*directSun*max(0.,dot(side,sunDir)));
+            image=mix(image,figure,body);
+          }
+          // Light adds up linearly: mix the squares of these display colours.
+          colour=sqrt(mix(colour*colour,image*image,sheen));
+          // The sun in it, as a streak that widens where the film breaks up (GGX, Smith visibility).
+          float alpha=mix(.24,.07,glaze), a2=alpha*alpha;
+          vec3 h=sunDir+gaze; h*=inversesqrt(max(1.e-8,dot(h,h)));
+          float nh=max(0.,dot(wetN,h)), nl=max(0.,dot(wetN,sunDir));
+          float lobe=a2/(3.1416*(nh*nh*(a2-1.)+1.)*(nh*nh*(a2-1.)+1.));
+          float seen=.5/max(1.e-4,nl*sqrt(facing*facing*(1.-a2)+a2)+facing*sqrt(nl*nl*(1.-a2)+a2));
+          float edge=clamp(1.-dot(gaze,h),0.,1.), turned=.02+.98*edge*edge*edge*edge*edge;
+          colour+=min(6.,lobe*seen*turned*nl)*3.14*sceneTint[5]*vec3(.76,.65,.52)*directSun*open*soaked*mix(.2,1.,glaze);
         }
         // Soft contact under nearby walkers and seated figures.
         if(cameraPosition.y>0. && cameraPosition.y<320. && point.y>.2 && bed.y<4.6 && up>.93){
@@ -4672,8 +4821,15 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec3 hot=max(colour-.79,vec3(0.));
         colour-=exposed*(hot-hot/(1.+4.76*hot));
         #ifdef LOCAL_ROADS
-          vec2 mask=texture2D(roadMask,clamp(.5+bed.xz/1600.,.0,1.)).rg;
+          vec3 mask=texture2D(roadMask,clamp(.5+bed.xz/1600.,.0,1.)).rgb;
           float extent=max(abs(bed.x),abs(bed.z));
+          // Cleared ground round the houses: trodden earth, gravel and paving, a few planted beds, darker
+          // in the last metres where walls and eaves keep the sky off.
+          float yard=mask.b*(1.-stone)*(1.-sand)*smoothstep(2.,4.,bed.y);
+          vec3 cleared=mix(vec3(.55,.50,.43),vec3(.66,.64,.60),smoothstep(.45,.75,chips.g))*(.86+.28*grit.r);
+          cleared=mix(cleared,vec3(.24,.27,.16)*(.8+.4*grit.g),smoothstep(.62,.80,chips.r)*(1.-smoothstep(.55,.8,mask.b)));
+          colour=mix(colour,cleared,.80*smoothstep(.08,.40,yard));
+          colour*=1.-.30*smoothstep(.50,.95,yard);
           colour=mix(colour,vec3(.43,.41,.39)*(.74+.37*direct+.13*grit.g),
                      mask.r*(1.-.62*blend)*(1.-stone)*smoothstep(1.,3.,bed.y)*(1.-smoothstep(725.,790.,extent)));
           colour*=1.-.44*mask.g;
