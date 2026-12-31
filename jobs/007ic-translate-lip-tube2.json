@@ -1,7 +1,7 @@
 [
  {
   "type": "translate",
-  "build": "origin/gpu/lip-tube",
+  "build": "origin/gpu/lip-tube2",
   "keep": true
  }
 ]
