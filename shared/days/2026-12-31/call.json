@@ -1,6 +1,6 @@
 {
- "made": "2026-12-31T08:02",
- "data": "2026-12-31T08:02",
+ "made": "2026-12-31T09:31",
+ "data": "2026-12-31T09:31",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -128,20 +128,20 @@
     "Head high plus, clean, sheltered from the N wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier after 13:00."
    ],
    [
+    "zavial-beach",
+    9,
+    12,
+    5.5,
+    1.55,
+    "Shoulder to head high, clean, moderate N offshore. Punchy, lip may throw, short shoulders, backwash. Mid tide, dropping. Close-outs likelier after 12:00."
+   ],
+   [
     "cabanas-velhas",
     16,
     18,
     5.4,
     1.15,
     "Chest high, clean, moderate N offshore. Solid, lip mostly soft. Low tide, rising."
-   ],
-   [
-    "zavial-beach",
-    8,
-    12,
-    5.3,
-    1.52,
-    "Shoulder to head high, clean, moderate N offshore. Punchy, lip may throw, short shoulders, backwash. High tide, dropping. Close-outs likelier after 12:00."
    ]
   ],
   "expert": [
