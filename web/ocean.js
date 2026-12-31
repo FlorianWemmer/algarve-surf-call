@@ -4147,7 +4147,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
   group.add(mesh);
   const bone=new T.Object3D(), up=new T.Vector3(0,1,0);
   const coat=[0x8f5a43,0x47606f,0xb9a98a,0x55685e,0x6b4549,0x4a4e52,0x72878c,0xc6c0b4,0x927549,0x3f3d47];
-  const pants=[0x273643,0x574838,0x394860], complexions=[0xd4956b,0xad6d48,0x865135,0xd59d76];
+  const pants=[0x273643,0x574838,0x394860], complexions=[0xa27d67,0x8d6951,0x7f5d48,0x9c795f,0x674b3d];
   const tint=new T.Color();
   function part(p,a,b,c,colour) {
     bone.position.copy(p);
@@ -5454,18 +5454,25 @@ function shoulders(sample,third) {
 }
 
 // Mesh a distance field given in millimetres. One vertex per crossed cell,
-// moved onto the surface, with its normal from the field itself. The red,
-// green and blue of paint(x,y,z,open) multiply the colour of each surfer.
-// open is 1 on exposed skin and falls to 0 in a fold.
-function carve(T,field,box,cell,paint) {
-  const n=[0,1,2].map(a=>Math.ceil((box[a+3]-box[a])/cell)+1), row=n[0], page=n[0]*n[1];
+// moved onto the surface, with its normal from the field itself. The three
+// numbers of paint(x,y,z,open) become the vertex colour. open is 1 on exposed
+// skin and falls to 0 in a fold. `axes` holds the grid lines along x, y and z,
+// so cells can be small where the shape needs them. With `spread` the lines of
+// x and y fan out along z, each plane that many times as wide.
+function carve(T,field,axes,paint,spread=null) {
+  const [X,Y,Z]=axes, S=spread ?? Z.map(()=>1), n=axes.map(a=>a.length), row=n[0], page=n[0]*n[1];
   const values=new Float32Array(page*n[2]), ids=new Int32Array(values.length).fill(-1);
   // Test blocks of 4 x 4 x 4 samples first. Most lie wholly in or out.
-  const block=4, margin=1.5*Math.sqrt(3)*1.5*cell;
+  const block=4, spans=axes.map(a=>Array.from({length:Math.ceil(a.length/block)},(_,i)=>{
+    const from=a[Math.max(0,i*block-1)], to=a[Math.min(a.length-1,i*block+block)];
+    return [.5*(from+to),.6*(to-from)];
+  }));
   for (let k=0;k<n[2];k+=block) for (let j=0;j<n[1];j+=block) for (let h=0;h<n[0];h+=block) {
-    const middle=field(box[0]+(h+1.5)*cell,box[1]+(j+1.5)*cell,box[2]+(k+1.5)*cell), clear=Math.abs(middle)>margin;
+    const [u,wide]=spans[0][h/block], [v,tall]=spans[1][j/block], [w,deep]=spans[2][k/block];
+    const s0=S[Math.max(0,k-1)], s1=S[Math.min(n[2]-1,k+block)], s=.5*(s0+s1), tilt=.5*Math.abs(s0-s1);
+    const middle=field(u*s,v*s,w), clear=Math.abs(middle)>Math.hypot(wide*s+tilt*Math.abs(u),tall*s+tilt*Math.abs(v),deep);
     for (let c=k;c<Math.min(k+block,n[2]);c++) for (let b=j;b<Math.min(j+block,n[1]);b++) for (let a=h;a<Math.min(h+block,n[0]);a++)
-      values[a+b*row+c*page]=clear ? middle : field(box[0]+a*cell,box[1]+b*cell,box[2]+c*cell);
+      values[a+b*row+c*page]=clear ? middle : field(X[a]*S[c],Y[b]*S[c],Z[c]);
   }
   const corners=[0,1,row,row+1,page,page+1,page+row,page+row+1];
   const xyz=[], normals=[], rgb=[], faces=[];
@@ -5484,17 +5491,21 @@ function carve(T,field,box,cell,paint) {
       for (let b=0;b<3;b++) q[b]+=(c>>b&1)+(a===b ? u/(u-v) : 0);
       crossed++;
     }
-    let [x,y,z]=[h,j,k].map((g,a)=>box[a]+(g+q[a]/crossed)*cell);
-    let nx,ny,nz;
+    const wide=X[h+1]-X[h], tall=Y[j+1]-Y[j], deep=Z[k+1]-Z[k], fan=S[k]+(S[k+1]-S[k])*q[2]/crossed, cell=Math.max(wide*fan,tall*fan,deep);
+    let x=(X[h]+wide*q[0]/crossed)*fan, y=(Y[j]+tall*q[1]/crossed)*fan, z=Z[k]+deep*q[2]/crossed;
+    let nx,ny,nz,steep;
     for (let pass=0;pass<2;pass++) {
       const d=field(x,y,z), e=1.2;
       nx=field(x+e,y,z)-field(x-e,y,z); ny=field(x,y+e,z)-field(x,y-e,z); nz=field(x,y,z+e)-field(x,y,z-e);
       const length=Math.hypot(nx,ny,nz) || 1;
       nx/=length; ny/=length; nz/=length;
-      if (!pass) { const step=Math.max(-cell,Math.min(cell,d)); x-=step*nx; y-=step*ny; z-=step*nz; }
+      steep=Math.max(.3,length/(2*e));
+      if (!pass) { const step=Math.max(-cell,Math.min(cell,d/steep)); x-=step*nx; y-=step*ny; z-=step*nz; }
     }
     ids[at]=xyz.length/3;
-    const open=Math.max(0,Math.min(1,.5*field(x+6*nx,y+6*ny,z+6*nz)/6+.5*field(x+15*nx,y+15*ny,z+15*nz)/15));
+    // Blended shapes stretch the distance, so measure it against the slope at the surface.
+    // Without that a gentle hollow of the cheek came out as dark as a fold.
+    const open=Math.max(0,Math.min(1,(.5*field(x+7*nx,y+7*ny,z+7*nz)/7+.5*field(x+18*nx,y+18*ny,z+18*nz)/18)/steep));
     xyz.push(.001*x,.001*y,.001*z);
     normals.push(nx,ny,nz);
     rgb.push(...paint(x,y,z,open));
@@ -5508,8 +5519,11 @@ function carve(T,field,box,cell,paint) {
       if (from===values[at+steps[a]]<0) continue;
       const u=steps[(a+1)%3], v=steps[(a+2)%3];
       const [p,q,r,s]=[ids[at-u-v],ids[at-v],ids[at],ids[at-u]];
-      if (from) faces.push(p,q,r,p,r,s);
-      else faces.push(p,r,q,p,s,r);
+      // Fold the quad where its corners agree most, or ridges turn into saw teeth.
+      const same=(i,j)=>normals[3*i]*normals[3*j]+normals[3*i+1]*normals[3*j+1]+normals[3*i+2]*normals[3*j+2];
+      const [f,g,m,o]=same(p,r)>=same(q,s) ? [p,q,r,s] : [q,r,s,p];
+      if (from) faces.push(f,g,m,f,m,o);
+      else faces.push(f,m,g,f,o,m);
     }
   }
   const g=new T.BufferGeometry();
@@ -5519,6 +5533,13 @@ function carve(T,field,box,cell,paint) {
   g.setIndex(faces);
   return g;
 }
+// Grid lines from one end to the other: `fine` apart between a and b, and from there each step a third
+// wider than the last up to `coarse`.
+const gridLines=(from,to,fine,coarse=fine,a=from,b=to)=>{
+  const up=(x,end)=>{ const list=[]; for (let step=fine;x<end;) { step=Math.min(coarse,step*1.33); list.push(x+=step); } return list; };
+  const inner=Math.max(1,Math.round((b-a)/fine));
+  return [...up(-a,-from).reverse().map(v=>-v),...Array.from({length:inner+1},(_,i)=>a+(b-a)*i/inner),...up(b,to)];
+};
 const softMin=(a,b,k)=>{ const h=Math.max(0,k-Math.abs(a-b)); return Math.min(a,b)-.25*h*h/k; };
 const ellipsoid=(x,y,z,a,b,c)=>{
   const u=Math.hypot(x/a,y/b,z/c), v=Math.hypot(x/(a*a),y/(b*b),z/(c*c));
@@ -5530,62 +5551,95 @@ const digit=(x,y,z,ax,ay,az,bx,by,bz,ra,rb)=>{
   const t=Math.max(0,Math.min(1,(px*ux+py*uy+pz*uz)/(ux*ux+uy*uy+uz*uz)));
   return Math.hypot(px-t*ux,py-t*uy,pz-t*uz)-ra-t*(rb-ra);
 };
+// Skin in a fold is lit by the skin beside it, so it turns redder, not grey. `red` is the blood under it.
+const folded=(open,depth,red,r=1,g=1,b=1)=>{
+  const shut=depth*(1-open);
+  return [r*(1-.8*shut),g*(1-shut)*(1-.10*red),b*(1-1.04*shut)*(1-.10*red)];
+};
 // Adult proportions after the NIOSH head and face survey: 238 mm from chin
-// to crown, pupils 64 mm apart, 70 mm from chin to nose. The origin sits
-// between the ears. +z looks ahead.
-function headField(x,y,z) {
+// to crown, pupils 64 mm apart, 140 mm across the cheekbones, 108 mm across the
+// corners of the jaw, 70 mm from chin to nose. The origin sits between the ears.
+// +z looks ahead.
+// How far a place lies above the hairline, in millimetres: across the forehead, back at the
+// temples, down before the ear, round it and to the nape. Pairs of angle from the front and height.
+const hairline=[[0,68],[.22,71],[.45,77],[.68,72],[.84,52],[.98,38],[1.10,16],[1.18,-6],[1.30,-10],[1.42,20],[1.62,24],[1.80,0],[2.0,-30],[2.4,-50],[3.2,-58]];
+function aboveHairline(ax,y,z) {
+  const turn=Math.atan2(ax,z+8);
+  let i=1;
+  while (i<hairline.length-1 && hairline[i][0]<turn) i++;
+  const [a,low]=hairline[i-1], [b,high]=hairline[i], t=Math.min(1,(turn-a)/(b-a)), rise=(high-low)/(b-a)/80;
+  return (y-low-(high-low)*t*t*(3-2*t))/Math.hypot(1,rise);
+}
+// `rough` is the cell of a coarse mesh in millimetres. It leaves out what would fall between its lines.
+function headField(x,y,z,rough=0) {
   const ax=Math.abs(x);
-  let d=ellipsoid(x,y-42,z+14,73,80,96);
-  d=softMin(d,ellipsoid(x,y+22,z-18,61,80,61),26);
-  // Jaw, chin and the corner below the ear.
-  d=softMin(d,digit(ax,y,z,56,-46,4,19,-96,54,14,14),26);
-  d=softMin(d,ellipsoid(x,y+96,z-59,23,15,17),18);
-  // Cheekbones and brow.
-  d=softMin(d,ellipsoid(ax-43,y+18,z-53,23,16,19),26);
-  d=softMin(d,digit(ax,y,z,6,19,79,47,20,60,8,8),17);
-  // Eye sockets, then the lidded eyes.
-  d=-softMin(-d,ellipsoid(ax-32,y-3,z-91,17,10,16),13);
-  d=softMin(d,ellipsoid(ax-32,y-2,z-67,15.5,12,13),4);
-  // Nose: bridge, tip, wings.
-  d=softMin(d,digit(x,y,z,0,12,79,0,-26,94,6.5,8),13);
-  d=softMin(d,ellipsoid(x,y+30,z-95,9,8,8),8);
-  d=softMin(d,ellipsoid(ax-10,y+34,z-84,7,6.5,9),8);
-  d=-softMin(-d,ellipsoid(ax-6,y+40.5,z-88,3.2,3.4,5),3);
-  // Lips either side of a crease, and the hollow above the chin.
-  d=softMin(d,digit(ax,y,z,0,-59.5,74,23,-63,61,6,3.4),9);
-  d=softMin(d,digit(ax,y,z,0,-69.5,72,20,-67,62,7,4),9);
-  d=-softMin(-d,digit(ax,y,z,0,-64.6,83,26,-64.6,68,2.2,1.2),3);
-  d=-softMin(-d,ellipsoid(x,y+81,z-84,20,5,8),9);
-  // Ears lean back and away from the skull.
-  const ex=ax-74-.25*(-z-8), ey=y+6, ez=z+10+.2*(y+6);
-  let ear=ellipsoid(ex,ey,ez,7,31,18);
-  ear=-softMin(-ear,ellipsoid(ex-7,ey-3,ez-2,6,19,10),4);
-  d=softMin(d,ear,5);
-  // Neck, down into the collar.
-  return softMin(d,digit(x,y,z,0,-60,-18,0,-150,-34,52,56),20);
+  // Every condition below lies where the shape behind it no longer reaches, or it would leave a step.
+  // Skull and forehead, with the hair lying wet on them in uneven locks.
+  let d=ellipsoid(x,y-42,z+14,73,78,97);
+  d=softMin(d,ellipsoid(x,y-34,z-25,59,52,59),24);
+  d=softMin(d,ellipsoid(x,y-10,z+46,56,48,52),24);
+  if (y<32) d=softMin(d,digit(x,y,z,0,-46,-24,0,-122,-50,50,47),22);
+  if (y>-75 && d<30 && z<100) {
+    const above=aboveHairline(ax,y,z);
+    if (above>-4) {
+      const turn=Math.atan2(x,z+20), lift=y*.02;
+      const locks=Math.sin(turn*11+2.1*Math.sin(lift*2.6+turn*2))+.7*Math.sin(turn*19-lift*4)+.8*Math.sin(.07*y+.05*z+turn*4);
+      const grown=Math.min(1,(above+4)/30), top=Math.max(0,Math.min(1,(y-10)/70));
+      d-=grown*(2-grown)*(5.5+5*top+(1.4+1.0*top)*locks*Math.min(1,.02*Math.hypot(x,z+20)));
+    }
+  }
+  // Middle of the face, the jaw from the ear to the chin, and the cheek that fills it.
+  if (z>-72 && y<72) {
+    d=softMin(d,ellipsoid(x,y+20,z-20,61,58,57),26);
+    d=softMin(d,ellipsoid(x,y+58,z-42,38,42,41),26);
+    d=softMin(d,digit(ax,y,z,54,-18,-2,42,-64,6,12,11),24);
+    d=softMin(d,digit(ax,y,z,42,-64,6,12,-97,63,11,13),22);
+    d=softMin(d,ellipsoid(ax-32,y+42,z-38,24,30,28),24);
+    // Cheekbone back to the ear.
+    d=softMin(d,digit(ax,y,z,42,-19,57,62,-9,18,12,8),22);
+  }
+  // Cords of the neck from behind the ear to the collarbones. It ends round, inside the collar at any turn.
+  if (y<0) d=softMin(d,digit(ax,y,z,48,-34,-22,12,-120,-14,10,7),16);
+  if (z>16) {
+    d=softMin(d,ellipsoid(x,y+98,z-68,19,13,16),14);
+    d=softMin(d,digit(ax,y,z,7,17,76,46,18,56,8,8),18);
+    // Eye sockets, then the lidded eyes.
+    d=-softMin(-d,ellipsoid(ax-31,y-2,z-90,17,10,15),15);
+    d=softMin(d,ellipsoid(ax-32,y-2,z-63,16,13,13.5),4);
+    // Nose: bridge, tip, wings, nostrils.
+    d=softMin(d,digit(x,y,z,0,13,77,0,-28,95,6,6.5),13);
+    d=softMin(d,ellipsoid(x,y+33,z-96,8.5,7.5,9),8);
+    d=softMin(d,ellipsoid(ax-10.5,y+35,z-84,6,6.5,9.5),8);
+    if (rough<6) d=-softMin(-d,ellipsoid(ax-6,y+43.5,z-89,3.2,2.8,5),4);
+    // Lips either side of a crease, and the hollow above the chin.
+    d=softMin(d,digit(ax,y,z,0,-59.5,79,21,-63.5,66,6,3.4),10);
+    d=softMin(d,digit(ax,y,z,0,-70.5,77.5,19,-67,66,7,4),10);
+    if (rough<6) d=-softMin(-d,digit(ax,y,z,0,-65,88.5,21,-65.4,75,1.6,.8),5);
+    d=-softMin(-d,ellipsoid(x,y+82,z-90,17,5,8),12);
+  }
+  // Ears lean back and away from the skull. The rim stands round the bowl.
+  if (ax>50 && z<30) {
+    const ex=ax-73-.30*(-z-6), ey=y+4, ez=z+12+.22*(y+4), slim=1+.009*Math.max(0,-ey);
+    let ear=ellipsoid(ex,ey,ez*slim,6.5+.35*rough,30.5,18);
+    if (!rough) ear=-softMin(-ear,ellipsoid(ex-7.5,ey-3,ez-1,6.5,19,10.5),4);
+    d=softMin(d,ear,8+rough);
+  }
+  return Math.max(d,-152-y);
 }
-// Wet hair over the skull, from a line across the forehead, behind the
-// temples and down to the nape. Locks follow the head and part unevenly.
-function hairField(x,y,z) {
-  const turn=Math.atan2(x,z+20), lift=y*.02;
-  const locks=3.1*Math.sin(turn*15+2.3*Math.sin(lift*3.1+turn*2))+2.2*Math.sin(turn*27-lift*5)+1.7*Math.sin(.13*y+.09*x+turn*6);
-  const shell=ellipsoid(x,y-45,z+15,78,86,104)-3-locks*Math.min(1,Math.max(.35,(y+70)/110));
-  const front=.707*(z-y+4+8*Math.sin(.09*x+.8)+5*Math.sin(.23*x)+3*Math.sin(.51*x+1)), nape=-y-58+3*Math.sin(.2*x);
-  return Math.max(shell,front,nape);
-}
+// Its vertices carry the light that reaches a place, the blood under the skin and the distance from the
+// hairline (20 mm to 1), because hair, lids and brows end between them. The shader draws the colours.
+// Half of the triangles lie between the brows and the chin: the grid fans out behind the face.
 function headShape(T,cell) {
-  // Hollows of a coarse head are a few cells wide and would look like bruises.
-  const depth=cell>8 ? .30 : .58;
-  const field=(x,y,z)=>Math.min(headField(x,y,z),hairField(x,y,z));
-  return carve(T,field,[-106,-138,-146,106,160,126],cell,(x,y,z,open)=>{
-    const shade=1-depth+depth*open;
-    if (hairField(x,y,z)<headField(x,y,z)) return [.13*shade,.115*shade,.10*shade];
+  const coarse=Math.min(2.4*cell,20), z=gridLines(-142,122,cell,coarse,58,102);
+  const spread=z.map(v=>{ const t=Math.max(0,Math.min(1,(62-v)/150)); return 1+1.25*t*t*(3-2*t); });
+  const rough=cell>4 ? Math.min(cell,16) : 0;
+  return carve(T,(x,y,z)=>headField(x,y,z,rough),[gridLines(-88,88,cell,coarse,-42,42),gridLines(-148,150,cell,coarse,-86,26),z],(x,y,z,open)=>{
+    const ax=Math.abs(x), near=(a,b,c,r)=>Math.max(0,1-Math.hypot(ax-a,y-b,z-c)/r);
     // Blood shows in the lips, ears, nose and cheeks.
-    const lip=Math.max(0,1-Math.hypot(x/23,(y+65)/9))*(z>56 ? 1 : 0);
-    const flush=.5*Math.max(0,1-Math.hypot((Math.abs(x)-40)/26,(y+24)/22))+(Math.abs(x)>72 ? .7 : 0)+.6*Math.max(0,1-Math.hypot(x/15,(y+32)/13));
-    const red=Math.min(1,1.3*lip+.45*flush);
-    return [shade,shade*(1-.27*red),shade*(1-.24*red)];
-  });
+    const lip=z>56 ? Math.max(0,1-Math.hypot(x/25,(y+65)/8.5)) : 0;
+    const blood=1.1*Math.min(.75,1.6*lip)+.55*near(44,-26,62,36)+.55*near(0,-30,98,26)+(ax>74 && y<35 && z<14 ? .5 : 0);
+    return [open,Math.min(1,blood),Math.max(-1,Math.min(1,aboveHairline(ax,y,z)/20))];
+  },spread);
 }
 // A relaxed open hand. Fingers along +y, palm toward +z, thumb on +x.
 const fingerBones=(()=>{
@@ -5616,11 +5670,10 @@ function handField(x,y,z) {
   return softMin(d,thumb,9);
 }
 function handShape(T,cell) {
-  return carve(T,handField,[-52,-84,-34,82,170,92],cell,(x,y,z,open)=>{
-    const shade=.45+.55*open, palm=z>6 ? .4 : 0;
-    // Redder knuckles and fingertips, paler palms.
-    const red=.5*Math.max(0,1-Math.abs(y-52)/14)+(y>112 ? .5 : 0);
-    return [shade*(1+.05*palm),shade*(1-.10*red+.06*palm),shade*(1-.09*red+.08*palm)];
+  return carve(T,handField,[gridLines(-52,82,cell),gridLines(-84,170,cell),gridLines(-34,92,cell)],(x,y,z,open)=>{
+    // Redder knuckles and fingertips. The sun does not tan a palm.
+    const palm=Math.max(0,Math.min(1,(z-2-.14*Math.max(0,y-50))/9)), red=.5*Math.max(0,1-Math.abs(y-52)/14)+(y>112 ? .5 : 0);
+    return folded(open,.40,.9*red,1+.10*palm,1+.17*palm,1+.20*palm);
   });
 }
 // A bare left or right foot flat on the deck: ankle over the origin, toes
@@ -5644,11 +5697,11 @@ function footField(x,y,z) {
   return -softMin(-d,y+41,3);
 }
 function footShape(T,cell) {
-  return carve(T,footField,[-56,-48,-74,56,62,184],cell,(x,y,z,open)=>{
-    const shade=.45+.55*open, red=(z>126 ? .5 : 0)+(z<-44 ? .4 : 0);
+  return carve(T,footField,[gridLines(-56,56,cell),gridLines(-48,62,cell),gridLines(-74,184,cell)],(x,y,z,open)=>{
+    const red=(z>126 ? .5 : 0)+(z<-44 ? .4 : 0);
     // Nails catch the light on top of each toe.
     const nail=z>146-.42*Math.abs(x-27) && y>-24 && open>.7 ? 1.12 : 1;
-    return [shade*nail,shade*nail*(1-.12*red),shade*nail*(1-.10*red)];
+    return folded(open,.42,red,nail,nail,nail);
   });
 }
 
@@ -5689,7 +5742,7 @@ function makeRider(T,scene,sea,camera,volume) {
       attribute vec4 duck;
       varying vec4 materialNormal;
       varying vec3 toEye, onBody, local;
-      varying vec3 tint;
+      varying vec3 tint, baked;
       varying float level, height;
       void main(){
         vec4 unused;
@@ -5727,12 +5780,17 @@ function makeRider(T,scene,sea,camera,volume) {
         // Metres on the board's own axes, for folds, seams and stringer.
         onBody=(instanceMatrix*vec4(position,1.)).xyz;
         local=1000.*position;
-        tint=instanceColor*color;
+#ifdef FACE
+        // A head carries other things than a colour in its vertices (headShape).
+        tint=instanceColor; baked=color;
+#else
+        tint=instanceColor*color; baked=vec3(1.);
+#endif
         materialNormal=vec4(n,duck.z);
         toEye=cameraPosition-p;
         gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
       }`,
-    fragmentShader:staticShadow+swellLight+`uniform vec3 sceneTint[9];varying vec3 tint, toEye, onBody, local;
+    fragmentShader:staticShadow+swellLight+`uniform vec3 sceneTint[9];varying vec3 tint, baked, toEye, onBody, local;
       uniform sampler2D foamTile;
       varying float height;
       varying vec4 materialNormal;
@@ -5751,7 +5809,7 @@ function makeRider(T,scene,sea,camera,volume) {
         vec3 n=normalize(materialNormal.xyz), v=normalize(toEye);
         float gloss=materialNormal.w, range=length(toEye);
         vec3 paint=tint;
-        float moist=0.;
+        float moist=0., relief=0.;
 #ifdef JACKET
         // A coloured panel on the chest and back, black neoprene round it,
         // glued and stitched seams between. y runs from the seat to the neck.
@@ -5766,46 +5824,60 @@ function makeRider(T,scene,sea,camera,volume) {
 #endif
 #ifdef FACE
         // Millimetres from the middle of the head, eyes 64 mm apart. Drawn
-        // here because lids and lashes are finer than the mesh.
+        // here because hairs, lids and lashes are finer than the mesh.
         // They fade once a pixel spans several millimetres. Sampled thinner
         // than that they turn into smudges.
         float grain=.5*(length(dFdx(local))+length(dFdy(local)));
         float across=abs(local.x), drawn=1.-smoothstep(2.2,7.5,grain);
+        // Hair runs from the crown forward and down.
+        vec2 comb=vec2(atan(across,abs(local.z+20.)<.01 ? .01 : local.z+20.)*1.9,local.y*.0035+local.z*.0016);
+        float lock=texture2D(foamTile,comb).b, strand=texture2D(foamTile,comb*vec2(3.1,1.3)+.37).g;
+        // Some dark, some brown, some bleached by sun and salt. Always damp.
+        float fair=clamp((materialNormal.w-.14)*25.,0.,1.);
+        vec3 mane=fair<.5 ? mix(vec3(.135,.108,.090),vec3(.225,.165,.120),2.*fair) : mix(vec3(.225,.165,.120),vec3(.365,.280,.195),2.*fair-1.);
+        mane*=(.72+.42*smoothstep(.25,.75,lock))*(.84+.32*strand)*(.45+.55*baked.x);
+        float hair=smoothstep(-.12,.26,baked.z+drawn*(.7*lock+.35*strand-.52));
+        // Skin: blotches a few centimetres wide, paler under the chin where the sun does not reach.
+        float shut=1.-baked.x;
+        paint*=vec3(1.-.40*shut,1.-.52*shut,1.-.54*shut);
+        paint*=1.+.10*(texture2D(foamTile,local.xy*.0061+local.z*.0043).b-.5);
+        paint*=mix(vec3(1.),vec3(1.,.86,.86),baked.y);
+        paint*=1.+.05*(1.-smoothstep(-118.,-92.,local.y));
         vec3 plain=paint;
-        if(tint.r<.2){
-          // Wet locks: dark partings between glossy strands.
-          float lock=texture2D(foamTile,vec2(atan(local.x,abs(local.z+20.)<.01 ? .01 : local.z+20.)*1.9,local.y*.0035+local.z*.0016)).b;
-          paint*=.55+.95*smoothstep(.30,.72,lock);
-          moist=smoothstep(.45,.75,lock);
-        }else if(local.z>20.){
+        if(local.z>20.){
           vec2 eye=vec2(across-32.,local.y-2.);
-          float open=3.3*(1.-eye.x*eye.x/182.), rim=eye.y-.5, inside=step(abs(eye.x),13.4);
+          // Half closed against the glare, the outer corner a little higher.
+          float open=2.7*(1.-eye.x*eye.x/182.), rim=eye.y-.4-.04*eye.x, inside=step(abs(eye.x),13.4);
           float ball=(1.-smoothstep(-.7,.7,abs(rim)-open))*inside;
-          float iris=length(vec2(across-31.,local.y-3.));
-          vec3 white=vec3(.70,.67,.64)*(1.-.45*smoothstep(-1.,4.,rim));
-          vec3 pupil=mix(vec3(.015),vec3(.16,.105,.06),smoothstep(2.3,3.,iris));
-          paint=mix(paint,mix(pupil,white,smoothstep(5.2,6.2,iris)),ball);
-          moist=ball;
+          float iris=length(vec2(across-31.4,local.y-2.8));
+          vec3 white=vec3(.56,.52,.49)*(1.-.5*smoothstep(-1.,3.,rim));
+          vec3 pupil=mix(vec3(.015),mix(vec3(.13,.085,.055),vec3(.20,.21,.19),fair*fair),smoothstep(2.1,2.9,iris));
+          paint=mix(paint,mix(pupil,white,smoothstep(5.0,6.3,iris)),ball);
+          moist=.8*ball;
           // Upper lashes, the fold of the lid and the shadow under the eye.
-          paint*=1.-.72*(1.-smoothstep(.2,1.3,abs(rim-open)))*inside*step(0.,rim+1.);
-          paint*=1.-.22*(1.-smoothstep(.3,1.6,abs(rim-open-3.4)))*inside;
-          paint*=1.-.13*(1.-smoothstep(0.,4.,abs(eye.y+8.5)))*(1.-smoothstep(8.,15.,abs(eye.x)));
-          float arch=18.5+3.6*sin(clamp((across-13.)/37.,0.,1.)*2.6), hairs=texture2D(foamTile,vec2(local.x*.05,local.y*.02)).b;
-          float thick=3.6*smoothstep(11.,17.,across)*(1.-.75*smoothstep(28.,52.,across));
-          paint*=1.-.74*(1.-smoothstep(-.8,1.6,abs(local.y-arch)-thick))*(.55+.75*hairs)*step(across,52.)*smoothstep(12.,16.,across);
+          paint*=1.-.56*(1.-smoothstep(.1,1.5,abs(rim-open)))*inside*step(0.,rim+1.);
+          paint*=1.-.20*(1.-smoothstep(.3,2.0,abs(rim-open-3.6)))*inside;
+          paint*=1.-.09*(1.-smoothstep(0.,5.,abs(eye.y+8.5)))*(1.-smoothstep(6.,15.,abs(eye.x)));
+          float arch=17.5+3.2*sin(clamp((across-13.)/37.,0.,1.)*2.6), hairs=texture2D(foamTile,vec2(local.x*.05,local.y*.02)).b;
+          float thick=3.0*smoothstep(10.,20.,across)*(1.-.75*smoothstep(28.,52.,across));
+          float brow=(1.-smoothstep(-1.6,2.4,abs(local.y-arch)-thick))*(.45+.7*hairs)*(1.-smoothstep(44.,54.,across))*smoothstep(9.,17.,across);
+          paint=mix(paint,mane+.10*paint,clamp(.85*brow,0.,1.));
           // A day or two of beard, and the line where the lips meet.
-          float beard=(1.-smoothstep(-52.,-32.,local.y))*smoothstep(-124.,-108.,local.y)
-            +.8*(1.-smoothstep(-40.,-32.,local.y))*(1.-smoothstep(14.,26.,across));
-          beard*=smoothstep(.95,1.35,length(vec2(across/24.,(local.y+65.)/10.)));
-          paint*=1.-min(1.,beard)*(.07+.20*smoothstep(.4,.75,texture2D(foamTile,local.xy*.11+local.z*.03).g));
-          paint*=1.-.62*(1.-smoothstep(.2,1.5,abs(local.y+64.6)))*(1.-smoothstep(19.,25.,across));
+          float beard=(1.-smoothstep(-58.,-34.,local.y))*smoothstep(-126.,-104.,local.y)
+            +.8*(1.-smoothstep(-44.,-36.,local.y))*(1.-smoothstep(14.,28.,across));
+          beard*=smoothstep(.95,1.5,length(vec2(across/25.,(local.y+65.)/9.)))*smoothstep(20.,44.,local.z);
+          paint*=1.-min(1.,beard)*vec3(.11,.09,.07)*(.55+.9*texture2D(foamTile,local.xy*.05+local.z*.02).g);
+          paint*=1.-.50*(1.-smoothstep(.2,1.7,abs(local.y+64.9+.0016*across*across)))*(1.-smoothstep(18.,26.,across));
           // From further off only the brows and the shade of the eyes remain.
-          vec4 from=vec4(across-32.,local.y-vec3(19.,3.,-65.))/vec4(11.,6.,6.5,5.);
+          vec4 from=vec4(across-32.,local.y-vec3(18.,3.,-65.))/vec4(11.,6.,6.5,5.);
           vec4 spot=exp(-.5*from*from);
           float hint=spot.x*(.24*spot.y+.20*spot.z)+.10*spot.w*exp(-.5*across*across/289.);
           paint=mix(plain*(1.-hint),paint,drawn);
           moist*=drawn;
         }
+        paint=mix(paint,mane,hair);
+        moist=mix(moist,.42*smoothstep(.45,.75,strand),hair);
+        relief=.0021*clamp(1.4*baked.z,0.,1.)*drawn*(lock+.4*strand);
 #endif
         float board=step(.95,gloss), skin=1.-step(.2,gloss), near=1.-smoothstep(14.,42.,range);
         // Neoprene creases across each limb and beads with water. The hull
@@ -5815,7 +5887,7 @@ function makeRider(T,scene,sea,camera,volume) {
         vec3 px=dFdx(toEye), py=dFdy(toEye), g=cross(px,py);
         float area=max(1.e-9,length(g));
         g/=area;
-        float crease=(.0055*cloth+.002*skin)*near*folds.b;
+        float crease=(.0055*cloth+.002*skin)*near*folds.b+relief;
         vec3 slope=(dFdx(crease)*cross(py,g)+dFdy(crease)*cross(g,px))/area;
         // toEye runs against the surface position, which turns the sign.
         n=normalize(n+clamp(slope,-.9,.9)*sign(dot(g,n)));
@@ -5836,15 +5908,18 @@ function makeRider(T,scene,sea,camera,volume) {
         // Sky from above, sea light from below, and less of both in the
         // hollow between the body and the water.
         float hollow=mix(.62,1.,smoothstep(-.05,.45,height+.35*n.y));
-        vec3 c=paint*(mix(vec3(.17,.27,.29),vec3(.68,.74,.83),sky)*hollow*sceneTint[6]+sceneTint[5]*vec3(.72,.64,.53)*lit);
+        // Skin scatters light under its surface, so it follows the sky less closely than cloth does. With the dark
+        // underside of the others a face in shade or under cloud came out nearly black.
+        vec3 around=mix(mix(vec3(.17,.27,.29),vec3(.68,.74,.83),sky),mix(vec3(.47,.45,.44),vec3(.72,.76,.82),sky),skin);
+        vec3 c=paint*(around*hollow*sceneTint[6]+sceneTint[5]*vec3(.72,.64,.53)*lit);
         // Light enters skin and reddens where it turns away from the sun.
-        c+=skin*paint*vec3(.16,.045,.02)*directSun*smoothstep(-.35,.1,cosine)*(1.-smoothstep(.1,.5,cosine));
+        c+=skin*paint*vec3(.10,.025,.01)*directSun*smoothstep(-.35,.1,cosine)*(1.-smoothstep(.1,.5,cosine));
         float edge=pow(1.-clamp(dot(n,v),0.,1.),4.);
         float glint=pow(max(0.,dot(reflect(-v,n),sunDir)),mix(10.,86.,gloss*gloss));
         c+=sceneTint[6]*vec3(.65,.83,1.)*gloss*(.055*sky*sky+.30*edge)*hollow;
         // Wet neoprene mirrors the sky along its edges and on the crests of its folds.
         c+=sceneTint[6]*vec3(.62,.78,.94)*cloth*(.17*edge+.035*sky*sky*(.4+1.2*folds.b))*hollow;
-        float wetness=max(.22*cloth*near*smoothstep(.40,.90,folds.b),max(.9*moist,.35*skin*near*smoothstep(.5,.8,folds.g)));
+        float wetness=max(.22*cloth*near*smoothstep(.40,.90,folds.b),max(.9*moist,skin*near*(.05+.07*folds.g)));
         c+=sceneTint[5]*vec3(1.,.94,.81)*lit*((.08+.64*gloss*mix(1.,.34,cloth))*glint+.55*wetness*pow(max(0.,dot(reflect(-v,n),sunDir)),12.));
         if(cameraPosition.y<0.) {
           // Keep red and the luminance-weighted green/blue average. Store
@@ -5920,14 +5995,14 @@ function makeRider(T,scene,sea,camera,volume) {
   // outline when somebody drifts across the limit.
   const closeUp=volume ? 8 : 5;
   function flesh(shape,each,near,far,least) {
-    const mesh=batch(shape(T,far),each*(maxPeople+1));
+    const mesh=batch(shape(T,far),each*(maxPeople+1),shape===headShape ? face : material);
     mesh.least=shape(T,least);
     mesh.near=batch(mesh.least.clone(),each*closeUp,shape===headShape ? face : material);
     mesh.near.least=mesh.least.clone();
     mesh.sculpt=()=>shape(T,near);
     return mesh;
   }
-  const heads=flesh(headShape,1,volume ? 5 : 7,volume ? 9 : 11,26);
+  const heads=flesh(headShape,1,volume ? 3 : 4.3,volume ? 6.5 : 8,28);
   const hands=flesh(handShape,2,volume ? 4 : 5.5,10,17);
   const feet=flesh(footShape,2,volume ? 5 : 6.5,11,18);
   // One suit from seat to collar. Height follows the spine, half-width
@@ -5964,12 +6039,32 @@ function makeRider(T,scene,sea,camera,volume) {
     return g;
   }
   const torsos=batch(torsoShape(),maxPeople+1,jacket);
+  // The collar of the suit: a sleeve that stands round the neck and folds in at the top. A ball cut the neck
+  // in a ragged line. In units of its radius and height.
+  function collarShape(low=false) {
+    const rings=low ? [[.97,-1],[.93,.62],[.76,.1]] : [[.97,-1],[1,-.35],[.97,.2],[.92,.60],[.885,.68],[.85,.62],[.76,-.1]];
+    const n=low ? 8 : 28, xyz=[], faces=[];
+    rings.forEach(([r,y],i)=>{
+      for (let j=0;j<n;j++) {
+        const a=2*Math.PI*j/n, k=i*n+j, next=i*n+(j+1)%n;
+        xyz.push(r*Math.sin(a),y,r*Math.cos(a));
+        if (i) faces.push(k-n,next-n,k,k,next-n,next);
+      }
+    });
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+    g.setAttribute('color',new T.Float32BufferAttribute(new Array(xyz.length).fill(1),3));
+    g.setIndex(faces);
+    g.computeVertexNormals();
+    return g;
+  }
+  const collars=batch(collarShape(),maxPeople+1);
   const skinned=[heads,hands,feet].flatMap(mesh=>[mesh,mesh.near]);
   // Reflections and shadows resolve only a few pixels across each limb.
   // Share the animated pose, switching only the tessellation.
-  const limbs=[rounded,...Object.values(bones),torsos,...skinned], full=limbs.map(mesh=>mesh.geometry);
+  const limbs=[rounded,...Object.values(bones),torsos,collars,...skinned], full=limbs.map(mesh=>mesh.geometry);
   const coarse=[new T.SphereGeometry(1,6,4),
-    ...Object.keys(bones).map(name=>limbShape(name,true)),torsoShape(true),...skinned.map(mesh=>mesh.least)];
+    ...Object.keys(bones).map(name=>limbShape(name,true)),torsoShape(true),collarShape(true),...skinned.map(mesh=>mesh.least)];
   for (let i=0;i<limbs.length;i++) for (const name of ['stance','duck'])
     coarse[i].setAttribute(name,full[i].attributes[name]);
   // The fine meshes take longest. Make them one by one while the page is
@@ -6055,19 +6150,32 @@ function makeRider(T,scene,sea,camera,volume) {
   const board = batch(shape,maxPeople+1);
   const bone = new T.Object3D(), vertical = new T.Vector3(0,1,0);
   const suit = new T.Color(.045,.065,.085);
-  const skins=[[.80,.58,.44],[.72,.49,.35],[.86,.66,.54],[.60,.39,.27]].map(c=>new T.Color(...c));
+  // Skin that sees the sun all year, from a light tan to deep brown. As CIELAB under D65: L* 55, 51, 59, 46, 57 and 38
+  // with a chroma of 17 to 22, individual typology angles from 28 degrees (where tan begins) down to -41. In 14,532
+  // measured spectra the eight groups average L* 40 to 64 with a chroma of 18 to 22 (doi:10.1111/srt.70343, table 2).
+  // Before, L* 51 to 75 and a chroma of 25 to 33 made pale, orange people. The squares of these numbers are the
+  // reflectance, because the scene adds light in roots. `hair`: 0 dark, 1 brown, 2 bleached by the sun.
+  const skins=[[.594,.450,.358],[.554,.410,.319],[.636,.491,.405],[.498,.363,.281],[.611,.473,.373],[.402,.295,.238]].map(c=>new T.Color(...c));
+  // Each tone has its own hair, and a head a little wider, taller or deeper than the others.
+  [[1,1,1,1],[0,1.03,.985,1],[2,.975,1.01,.99],[0,1.01,1.015,1.02],[1,.985,.99,1.015],[0,1.02,1.01,.985]]
+    .forEach(([hair,...build],i)=>Object.assign(skins[i],{hair,build}));
   let skin=skins[0], close=false;
+  // The fine meshes go to the nearest, as the picture before found them. Those who wait are posed first and
+  // used to take them all, which left a rider in front of the camera with the coarse head.
+  let nearest=1, reaches=[];
   // Whose turn it is to be posed. A pose that blends into another must keep
   // the same meshes, so only a new figure may change them.
   // Riders are the subject of the long lens and count as close further out.
-  function figure(who,x,z,within=20) {
+  function figure(who,x,z,within=20,shown=true) {
     skin=skins[Math.abs(who)%skins.length];
     if (joining>0) return;
     people.push({x,z});
     // A long lens or a dense screen brings a surfer closer.
     const lens=sea.pixelHeight.value*camera.projectionMatrix.elements[5]/2100;
-    close=sculpted && heads.near.count<closeUp && camera.position.y<40 &&
-      Math.hypot(camera.position.x-x,camera.position.y,camera.position.z-riderZ(sea,x,z))<within*Math.max(1,lens);
+    const reach=Math.hypot(camera.position.x-x,camera.position.y,camera.position.z-riderZ(sea,x,z))/(within*Math.max(1,lens));
+    const near=reach<1 && camera.position.y<40 && (shown || !unseen(x,z));
+    close=sculpted && near && heads.near.count<closeUp && reach<=nearest;
+    if (near) reaches.push(reach);
   }
   const bare=color=>skins.includes(color);
   // What people wear on the way from the car. Dry cloth hardly shines.
@@ -6091,7 +6199,7 @@ function makeRider(T,scene,sea,camera,volume) {
     if (rightHand) bone.matrix.premultiply(mirrorPose).multiply(mirrorPose);
     mesh.geometry.attributes.stance.setXYZW(mesh.count,anchor.x,anchor.z,angles.x,angles.y);
     // Pack the surface gloss with dive depth and pitch in the same instance buffer.
-    mesh.geometry.attributes.duck.setXYZW(mesh.count,dive.x,dive.y,mesh===board ? 1 : bare(color) ? .16 : woven.has(color) ? .3 : .62,grounded);
+    mesh.geometry.attributes.duck.setXYZW(mesh.count,dive.x,dive.y,mesh===board ? 1 : bare(color) ? .14+.02*color.hair : woven.has(color) ? .3 : .62,grounded);
     bone.matrix.elements[13]+=anchor.y;
     if (joining>0) {
       mesh.getMatrixAt(mesh.count,pivot);
@@ -6111,7 +6219,7 @@ function makeRider(T,scene,sea,camera,volume) {
     part(hip,width,hip.distanceTo(neck),1,color,torsos);
     // Neoprene collar round the neck of the head mesh.
     bone.quaternion.setFromUnitVectors(vertical,head.clone().sub(neck).normalize());
-    part(neck.clone().lerp(head,.02),.066,.046,.066,collar);
+    part(neck.clone().lerp(head,.02),.066,.046,.066,collar,collars);
   }
   const forwards=new T.Vector3(), sideways=new T.Vector3();
   // front points the way the knee or the biceps bulges.
@@ -6452,7 +6560,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const prone=turn ? lerp(1,stance,turn) : stance;
     anchor.set((motion.x??base.x)-distance*Math.sin(travelYaw),0,(motion.z??base.z)-distance*Math.cos(travelYaw));
     correctDrift(track,height,breaking);
-    figure(i,anchor.x,anchor.z);
+    figure(i,anchor.x,anchor.z,20,!!motion.stand);
     // Whoever walks ashore may stand far above the water.
     if (cull && !motion.stand && unseen(anchor.x,anchor.z)) return 1-smooth(prone,0,.34);
     angles.set(yaw,0);
@@ -6526,7 +6634,7 @@ function makeRider(T,scene,sea,camera,volume) {
     torso(hip,collar,head,spine,across,width,wear([.08,shirt],[.70,skin]),wear([.08,shirt],[.78,skin]));
     across.applyAxisAngle(spine,roll);
     bone.rotation.set(.07+.55*press+.8*stooped*stand,scan*(1-.7*stooped*stand),0,'YXZ');
-    part(head,1,1,1,skin,heads);
+    part(head,...skin.build,skin,heads);
     for (const side of (turn && base.x>=0 ? [1,-1] : [-1,1])) {
       const socket=hip.clone().add(point(.095*side,0,0));
       const pedal=.6*side*sit*Math.sin((.8+.15*build)*clock+seed);
@@ -7025,7 +7133,7 @@ function makeRider(T,scene,sea,camera,volume) {
     torso(hip,neck,head,spine,across,visitor ? 1+.072*Math.sin(2.4*visitor.i) : 1,jersey);
     const shoulders=across.clone().applyAxisAngle(spine,roll);
     bone.rotation.set(.07+.55*press+.04*stand,Math.atan2(gaze.x,gaze.z),0,'YXZ');
-    part(head,1,1,1,skin,heads);
+    part(head,...skin.build,skin,heads);
     for (const side of [-1,1]) {
       const socket = hip.clone().addScaledVector(pelvis,.088*side);
       // Tuck the knees out while pushing, then land the rear foot just after hand release.
@@ -7241,6 +7349,8 @@ function makeRider(T,scene,sea,camera,volume) {
     const {bases:lineup,limit}=route;
     route.riders=[];
     route.people=people=[];
+    nearest=Math.min(1,reaches.sort((a,b)=>a-b)[closeUp-1]*1.0001 || 1);
+    reaches=[];
     wakeCount=0;
     sea.hasWaiting.value=false;
     for (const wake of sea.wakes.value) wake.w=0;
