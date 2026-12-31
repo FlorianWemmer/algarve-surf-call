@@ -2947,11 +2947,14 @@ void main(){
   // Against the sun the sheet lights up with what it scatters forward on the way through
   // (Henyey-Greenstein, g = .6, 1 straight at the sun). The water takes the red on the way:
   // light that crossed the thick root comes out green, the thin tip passes it nearly white.
+  // Only the sheet's own thickness, its way along the sun and how far it is from the crest
+  // count, so it holds for any shape of lip. Backlit lips in photos of these beaches are a
+  // light grey-green (HSL lightness 136, saturation .10): weaker than this they stay dark teal.
   float sunward=-dot(v,sunDir), forwardLobe=.064/pow(max(.16,1.36-1.2*sunward),1.5);
   float sheetPath=jetWater.z/max(.25,abs(dot(n,sunDir)));
-  c+=lipSun*sunLight*(.12+.88*forwardLobe)*(1.-exp(-7.*sheetPath))*exp(-vec3(.45,.09,.12)*(sheetPath+mix(1.4,.15,jetU)))*.85;
+  c+=lipSun*sunLight*(.12+.88*forwardLobe)*(1.-exp(-7.*sheetPath))*exp(-vec3(.45,.09,.12)*(sheetPath+mix(1.4,.15,jetU)))*1.2;
   // A thin glassy sheet lets through what lies behind it, unless it mirrors.
-  float sheetGlass=.55*thin*thin*(1.-fresnel);
+  float sheetGlass=.65*thin*thin*(1.-fresnel);
 #endif
   // Sun glitter: the facets that mirror the sun into the eye, with Cox and Munk's Gaussian
   // slopes as a microfacet BRDF, normalised and with Smith masking and shadowing (Bruneton,
