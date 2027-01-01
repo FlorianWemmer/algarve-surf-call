@@ -1,39 +1,86 @@
 {
- "updated": "2027-01-01T15:49:14Z",
- "disk_free_gb": 213,
+ "updated": "2027-01-01T15:49:50Z",
+ "disk_free_gb": 212,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T15:49:10Z",
-   "beat": "2027-01-01T15:49:14Z",
-   "free_gb": 213,
-   "gpu_now": null,
-   "gpu_10min": null,
+   "beat": "2027-01-01T15:49:50Z",
+   "free_gb": 212,
+   "gpu_now": 72,
+   "gpu_10min": 35,
    "hold": null
   }
  ],
- "running": [],
- "waiting": [],
+ "running": [
+  {
+   "id": "007aam9-tube-r9x",
+   "since": "2027-01-01T15:49:14Z",
+   "stage": "pictures",
+   "done": 9,
+   "total": 10,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007bm-sea-r9f-sweep-b",
+   "since": "2027-01-01T15:49:14Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 56,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007ld-ww-r7b",
+   "since": "2027-01-01T15:49:14Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 35,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
+  {
+   "id": "007le-lip-tube3-midlab",
+   "kind": "other",
+   "total": 4,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007lf-lip-span",
+   "kind": "pictures",
+   "total": 16,
+   "pictures": 16,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "021-shape-bend",
+   "kind": "pictures",
+   "total": 11,
+   "pictures": 10,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
-  {
-   "id": "0-old-0000",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0-old-0001",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0-old-0002",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0-old-0003",
    "up": 0,
