@@ -17,8 +17,7 @@ Nothing.
 
 ## Pictures going up
 
-- 007bv-lowsun: 1 of 4 parts
-- 007bw-face-wall-gate: 0 of 4 parts
+- 007bw-face-wall-gate: 1 of 4 parts
 - 007abk-foam-r9j2: 0 of 7 parts
 - 007aav3-spray-untorn-b: 0 of 2 parts
 - 007cd-lip-one-r9f: 0 of 6 parts
@@ -31,7 +30,7 @@ Nothing.
 | 007aav3-spray-untorn-b | 01-01 17:21 | 45 s | 19/19 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s | not yet |
 | 007abk-foam-r9j2 | 01-01 17:19 | 2 min | 41/41 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s | not yet |
 | 007bw-face-wall-gate | 01-01 17:19 | 63 s | 37/37 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s | not yet |
-| 007bv-lowsun | 01-01 17:18 | 63 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | not yet |
+| 007bv-lowsun | 01-01 17:18 | 63 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | yes |
 | 007abp-ww-e3b-gate | 01-01 17:17 | 4 min | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s | yes |
 | 007abj-ww-e3b-gate | 01-01 17:17 | 3 min | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s | yes |
 | 007aav2-spray-untorn-off | 01-01 17:17 | 11 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 2.8 s | yes |
