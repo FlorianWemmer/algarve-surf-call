@@ -5,23 +5,20 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 15:49 | 15:52 | 212 GB | 52 %, 52 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 15:49 | 15:52 | 211 GB | 79 %, 54 % | working |
 
 ## Running (3)
 
-- **007bm-sea-r9f-sweep-b** 55 of 56, pictures, since 15:49, mac-metal-ae13
-- **007ld-ww-r7b** 15 of 35, pictures, since 15:49, mac-metal-ae13
-- **007le-lip-tube3-midlab** 1 of 4, pictures, since 15:50, mac-metal-ae13
+- **007bm-sea-r9f-sweep-b** 56 of 56, shaders, since 15:49, mac-metal-ae13
+- **007ld-ww-r7b** 28 of 35, pictures, since 15:49, mac-metal-ae13
+- **007lf-lip-span** 0 of 16, pictures, since 15:52, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (1), in order
 
-1. 007lf-lip-span: 16 pictures
-2. 021-shape-bend: 10 pictures
+1. 021-shape-bend: 10 pictures
 
 ## Pictures going up
 
-- 0-old-0012: 0 of 1 parts
-- 0-old-0013: 0 of 1 parts
 - 0-old-0014: 0 of 1 parts
 - 0-old-0015: 0 of 1 parts
 - 0-old-0016: 0 of 1 parts
@@ -56,9 +53,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0-old-0045: 0 of 1 parts
 - 0-old-0046: 0 of 1 parts
 - 007aam9-tube-r9x: 0 of 4 parts
+- 007le-lip-tube3-midlab: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007le-lip-tube3-midlab | 01-01 15:52 | 2 min | 4/4 ok, JOBS 6, adapter apple/metal-3 | not yet |
 | 007aam9-tube-r9x | 01-01 15:50 | 69 s | 10/10 ok, JOBS 6, adapter apple/metal-3, render mean 7.8 s | not yet |
