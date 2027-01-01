@@ -1800,50 +1800,46 @@ function finish(T,renderer,fine) {
   // spread of the new picture round each pixel (variance clipping, Salvi 2016), so that breaking
   // water and riders leave no trail. It steadies the glitter on the ripples and the thin edges
   // of foam, which at rest flicker from pixel to pixel: the plainest sign of a computer picture.
-  // The same pass brings a scene drawn with fewer pixels to the size of the screen. A pixel of the
-  // screen counts what falls close to its middle, and the parts of a pixel fill in the rest from
-  // picture to picture (Yang, Liu and Salvi 2020). While the camera moves it is a sharp
-  // enlargement (Catmull-Rom) instead of the soft one of the browser.
-  // What stands higher than any wave and its rider keeps still, and only there do the pictures add
-  // up to all the detail of the screen. Water moves on before they can.
+  // The same pass brings a scene drawn with fewer pixels to the size of the screen. Each pixel of the
+  // screen weighs the nine pixels of the scene round it twice: narrowly, by what falls close to its own
+  // middle, which adds up from picture to picture to the detail of the screen (Yang, Liu and Salvi 2020),
+  // and broadly, as a smooth enlargement of this picture alone. Both change without a step from pixel to
+  // pixel, or foam and riders come out in squares. Water drifts by less than a pixel between two pictures,
+  // so it adds up too, but follows faster than what stands higher than any wave and its rider.
   const resolve=pass(sounding+`
     vec3 ycocg(vec3 c){return vec3(.25*c.r+.5*c.g+.25*c.b,.5*c.r-.5*c.b,-.25*c.r+.5*c.g-.25*c.b);}
     vec3 near(vec2 p){return ycocg(min(texture2D(frame,p).rgb,vec3(3.)));}
-    vec3 enlarged(vec2 p){
-      vec2 s=p/texel, c=floor(s-.5)+.5, f=s-c, w0=f*(-.5+f*(1.-.5*f)), w3=f*f*(.5*f-.5), w2=f*(.5+f*(2.-1.5*f)), w=1.-w0-w3;
-      vec2 low=(c-1.)*texel, mid=(c+w2/w)*texel, high=(c+2.)*texel;
-      float all=w.x*w.y+w0.x*w.y+w3.x*w.y+w.x*w0.y+w.x*w3.y;
-      return (w.x*w.y*near(mid)+w0.x*w.y*near(vec2(low.x,mid.y))+w3.x*w.y*near(vec2(high.x,mid.y))
-        +w.x*w0.y*near(vec2(mid.x,low.y))+w.x*w3.y*near(vec2(mid.x,high.y)))/all;
-    }
     void main(){
-      vec2 p=at-nudge, own=(floor(p/texel)+.5)*texel, off=(p-own)/(texel*share);
-      // An enlarged picture reads its surroundings between the pixels of the scene, or foam and riders,
-      // which are held to them, come out in squares.
-      vec2 middle=share>.99 ? own : p;
-      vec3 c=near(middle), a=near(middle+vec2(texel.x,0.)), b=near(middle-vec2(texel.x,0.)), d=near(middle+vec2(0.,texel.y)), e=near(middle-vec2(0.,texel.y));
-      vec3 mean=(c+a+b+d+e)/5., h, big=c;
-      if(share<=.99){
-        // Sharpened by what it differs from its surroundings, and never beyond them.
-        big=enlarged(p);
-        big=clamp(big+.7*(big-mean),min(c,min(min(a,b),min(d,e))),max(c,max(max(a,b),max(d,e))));
-      }
-      if(keep>=1.) h=big;
-      else {
-        float still=0.;
-        if(share<=.99){
-          vec4 q=unproject*vec4(2.*vec3(p,texelFetch(depths,pixelAt(p),0).r)-1.,1.);
-          still=smoothstep(0.,1.,dot(upward,vec4(q.xyz/q.w,1.)));
-        }
-        vec3 spread=(sqrt(max((c*c+a*a+b*b+d*d+e*e)/5.-mean*mean,0.))+.002+.008*still)*(1.+1.5*still);
+      vec2 p=at-nudge, own=(floor(p/texel)+.5)*texel;
+      vec3 h;
+      if(share>.99){
+        vec2 off=(p-own)/texel;
+        vec3 c=near(own), a=near(own+vec2(texel.x,0.)), b=near(own-vec2(texel.x,0.)), d=near(own+vec2(0.,texel.y)), e=near(own-vec2(0.,texel.y));
+        vec3 mean=(c+a+b+d+e)/5., spread=sqrt(max((c*c+a*a+b*b+d*d+e*e)/5.-mean*mean,0.))+.002;
         h=ycocg(texture2D(past,at).rgb)-mean;
         vec3 r=abs(h)/spread;
-        float cut=max(1.,max(r.x,max(r.y,r.z))), part=min(1.,keep*exp(-2.*dot(off,off))/min(.73,1.57*share*share));
-        // A single pixel of the scene where it can count for its place, the smooth enlargement where that would
-        // leave a pattern of dots. Where something moved the last pictures say nothing at all.
-        float single=share>.99 ? 1. : still;
-        h=mix(mean+h/cut,mix(big,near(own),single),mix(min(1.,1.6*keep),part,single));
-        h=mix(h,big,smoothstep(1.,1.7,cut)*(1.-single));
+        h=mix(mean+h/max(1.,max(r.x,max(r.y,r.z))),c,keep<1. ? min(1.,keep*exp(-2.*dot(off,off))/.73) : 1.);
+      } else {
+        vec3 narrow=vec3(0.), broad=vec3(0.), mean=vec3(0.), square=vec3(0.);
+        float wn=0., wb=0., wm=0.;
+        for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){
+          vec2 q=own+vec2(float(x),float(y))*texel, d=(q-p)/texel;
+          float far=dot(d,d), n=exp(-1.3*far/(share*share)), b=exp(-2.9*far), m=exp(-.9*far);
+          vec3 c=near(q);
+          narrow+=n*c; wn+=n; broad+=b*c; wb+=b; mean+=m*c; square+=m*c*c; wm+=m;
+        }
+        broad/=wb; mean/=wm; h=broad;
+        if(keep<1.){
+          vec4 q=unproject*vec4(2.*vec3(p,texelFetch(depths,pixelAt(p),0).r)-1.,1.);
+          float still=smoothstep(0.,1.,dot(upward,vec4(q.xyz/q.w,1.)));
+          vec3 spread=(sqrt(max(square/wm-mean*mean,0.))+.002+.008*still)*(1.15+1.35*still);
+          h=ycocg(texture2D(past,at).rgb)-mean;
+          vec3 r=abs(h)/spread;
+          float cut=max(1.,max(r.x,max(r.y,r.z)));
+          // wn is 2.4 share^2 on average, less where no pixel of the scene fell close this time.
+          h=mix(mean+h/cut,narrow/max(wn,1.e-5),min(1.,keep*mix(1.3,1.,still)*wn/(2.4*share*share)));
+          h=mix(h,broad,.8*smoothstep(1.5,4.,cut)*(1.-still));
+        }
       }
       gl_FragColor=vec4(h.x+h.y-h.z,h.x+h.z,h.x-h.y-h.z,1.);
     }`);
@@ -9364,6 +9360,8 @@ function oceanScene(T, canvas, opened, createRenderer) {
         stalled||=performance.now();
         if (performance.now()-stalled<3200) return;
       }
+      // The finer mesh of the sea costs a weak card up to a fifth of a picture, and shows less than the pixels.
+      if (volume && seaGrid.dense && pixelBudget<3200000) { seaGrid.lighten(); settling=30; return; }
       // A larger size failed. Wait twice as long before the next attempt.
       if (probing) { patience*=2; probing=false; }
       if (pixelBudget>fair) {
