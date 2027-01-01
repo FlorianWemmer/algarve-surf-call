@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:53:37Z",
+ "beat": "2027-01-01T23:54:14Z",
  "free_gb": 152,
- "gpu_now": 82,
- "gpu_10min": 53,
+ "gpu_now": 21,
+ "gpu_10min": 51,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "000-0-1-2346-reform-zavial",
    "since": "2027-01-01T23:51:24Z",
    "stage": "pictures",
-   "done": 31,
+   "done": 37,
    "total": 37,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "000-0-1-2350-lip-curtain",
    "since": "2027-01-01T23:52:06Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 34,
    "total": 34,
    "large": false,
    "exclusive": false
@@ -65,13 +65,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-2348-lip-only",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "000-0-1-2336-reform-lull",
-   "up": 62,
+   "up": 76,
    "parts": 149
   },
   {
