@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-01 16:59 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 17:00 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:59 | 202 GB | 28 %, 25 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 16:12 | 17:00 | 202 GB | 0 %, 27 % | working |
 
 ## Running (1)
 
-- **007bt-shore-diag2** 4 of 19, pictures, since 16:59, mac-metal-ae13
+- **007bt-shore-diag2** 19 of 19, shaders, since 16:59, mac-metal-ae13
 
 ## Waiting (1), in order
 
@@ -17,12 +17,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 007aan5-tube-s1-s2: 1 of 7 parts
+- 0007a-seam-audit-e3a: 0 of 5 parts
+- 007aan5-tube-s1-s2: 5 of 7 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0007a-seam-audit-e3a | 01-01 17:00 | 33 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s | not yet |
 | 007aan5-tube-s1-s2 | 01-01 16:59 | 45 s | 24/24 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | not yet |
 | 007abh-ww-seams | 01-01 16:58 | 86 s | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | yes |
 | 007bt-face-rows | 01-01 16:57 | 2 min | 40/40 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s | yes |
@@ -32,4 +34,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 007abg-ww-edge2 | 01-01 16:50 | 2 min | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | yes |
 | 007aan4-tube-s1-dbg | 01-01 16:49 | 23 s | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s | yes |
 | 007bs-face-rate | 01-01 16:49 | 42 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
-| 007abf-foam-r9i | 01-01 16:48 | 4 min | 53/53 ok, JOBS 6, adapter apple/metal-3, render mean 8.8 s | yes |
