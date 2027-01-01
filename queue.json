@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T18:58:40Z",
+ "updated": "2027-01-01T18:59:12Z",
  "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T18:58:40Z",
+   "beat": "2027-01-01T18:59:12Z",
    "free_gb": 189,
    "gpu_now": 0,
-   "gpu_10min": 21,
+   "gpu_10min": 19,
    "hold": null
   }
  ],
@@ -17,20 +17,8 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "007cd-parts-hidden",
-   "up": 3,
-   "parts": 4,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007abx-foam-memory",
-   "up": 0,
-   "parts": 5,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007ce-face-ribs",
-   "up": 0,
+   "up": 1,
    "parts": 3,
    "worker": "mac-metal-ae13"
   },
@@ -111,7 +99,8 @@
    "result": "15/15 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
    "failed": null,
    "parts": 5,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "db87aefa038aa4b9119ecd7e517a818c98b0c639",
    "id": "007abx-foam-memory"
   },
   {
@@ -149,7 +138,8 @@
    "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s",
    "failed": null,
    "parts": 4,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "53243e4ff2f19ca224199331f48d3504905a0aa9",
    "id": "007cd-parts-hidden"
   },
   {
