@@ -184,5 +184,24 @@
    },
    "out": "F13strict7nofloor/full/phone/ponta-ruiva.png"
   }
- ]
+ ],
+ "refs": [
+  "wave-pictures/2-breaking-and-peel",
+  "wave-pictures/4-light-and-transparency",
+  "wave-pictures/5-sand-in-the-wave"
+ ],
+ "refs_crop": {
+  "peeling-lines-from-above-under-cliffs-madeira.jpg": [
+   0,
+   1300,
+   1280,
+   1900
+  ],
+  "teal-to-sandy-brown-shallows-from-above-porto-covo.jpg": [
+   0,
+   0,
+   1280,
+   754
+  ]
+ }
 }
