@@ -8,7 +8,10 @@
 // (Was lip/probe/lipat-patch.js + lipat-freeze.js of the critique rounds.)
 function lipAt(body) {
   const hook='function bestWave() {', reveal='uniforms.clock.value=opens-(moving ? .5 : 0);';
-  const tick='if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += Math.min(.12,(ms-previous)/1000);';
+  // The clock's tick, with or without the film's pace (main since 1 Jan 2027 multiplies by cinema.pace).
+  const ticks=['if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += Math.min(.12,(ms-previous)/1000);',
+    'if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += cinema.pace*Math.min(.12,(ms-previous)/1000);'];
+  const tick=ticks.find(k=>body.split(k).length===2) ?? ticks[0];
   for (const k of [hook,reveal,tick]) if (body.split(k).length!==2) throw new Error('AT: hook not unique or missing, ocean.js changed: '+k.slice(0,50));
   return body.replace(hook,hook+`
     if (window.__lipAt!=null) {
