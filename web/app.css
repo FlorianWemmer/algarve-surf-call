@@ -129,8 +129,8 @@ main>:is(#who,#home,#beach,#log){max-width:var(--max);margin-inline:auto;padding
 :root{--glass:var(--milk);--blur:blur(24px) saturate(1.5)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--sheet)}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--glass:var(--sheet);--blur:none}}
-.glass,#answer :is(.call,.line),#controls button,#tools button,#closeScene,#toCoast,#findMap,:is([data-view=home],[data-view=beach]) #top>:is(#back,#share,#profile,#mate,#find){color:var(--ink);background:var(--glass);box-shadow:var(--rim);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
-:is(#controls,#tools) button:hover,:is(#closeScene,#toCoast,#findMap):hover,:is([data-view=home],[data-view=beach]) #top>:is(#back,#share,#profile,#mate,#find):hover{background:var(--raise)}
+.glass,#answer :is(.call,.line),#controls button,#tools button,#closeScene,#toCoast,#findMap,#film,:is([data-view=home],[data-view=beach]) #top>:is(#back,#share,#profile,#mate,#find){color:var(--ink);background:var(--glass);box-shadow:var(--rim);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+:is(#controls,#tools) button:hover,:is(#closeScene,#toCoast,#findMap,#film):hover,:is([data-view=home],[data-view=beach]) #top>:is(#back,#share,#profile,#mate,#find):hover{background:var(--raise)}
 /* Seven days, seven equal columns. A phone shows the whole week without scrolling. */
 #days ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 #days button{width:100%;display:grid;justify-items:center;gap:4px;padding:8px 0;border-radius:var(--r-m);font-size:var(--xs);line-height:16px;white-space:nowrap}
@@ -568,7 +568,7 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #sceneNav{position:absolute;right:var(--edge);top:max(16px,env(safe-area-inset-top));display:flex;gap:var(--s2)}
 #placeLabel{display:flex;align-items:center;gap:12px;font-size:var(--h);font-weight:600;line-height:32px;min-height:48px;letter-spacing:-.012em}#placeLabel:empty{display:none}
 
-#toCoast,#closeScene,#findMap{height:48px;border-radius:24px!important;display:flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:600;white-space:nowrap}#toCoast{padding:0 var(--s3)}#closeScene,#findMap{width:48px}#scene:not([data-map]) #findMap{display:none}
+#toCoast,#closeScene,#findMap,#film{height:48px;border-radius:24px!important;display:flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:600;white-space:nowrap}#toCoast{padding:0 var(--s3)}#closeScene,#findMap,#film{width:48px}#scene:not([data-map]) #findMap{display:none}
 #mapCredit{margin-right:auto;align-self:end;font-size:14px;line-height:20px;color:#fff;opacity:.75;text-decoration:none;pointer-events:auto}[data-map] #mapCredit{margin:0 0 0 auto}
 #readout{bottom:max(16px,env(safe-area-inset-bottom));max-width:calc(var(--max) - 2*var(--gut));margin-inline:auto}
 #readout :is(button,#board){pointer-events:auto}
@@ -590,6 +590,13 @@ td.sel,th.sel{background:var(--sea-tint);font-weight:600}
 #scene.still{position:absolute;inset:0;pointer-events:none;background:none}#ocean{transition:opacity .8s cubic-bezier(.4,0,.3,1)}#scene.wait #ocean{opacity:0}
 #scene.still :is(#sceneTop,#sceneNav,#readout,#markers,#status){display:none}
 #scene.full{position:fixed;inset:0;z-index:20;height:100dvh}
+/* The film: bars above and below, as wide a picture as the screen allows, and a curtain between two beaches. */
+#scene[data-film]{background:#000;cursor:none}#scene[data-film] :is(#sceneTop,#sceneNav,#readout,#markers,#swell){display:none}#scene[data-film].full::after{content:none}
+#cinema{position:absolute;inset:0;z-index:3;width:100%;padding:0;border:0;border-radius:0;background:none;cursor:none;--bar:clamp(0px,(100dvh - 100vw/2.2)/2,11dvh)}#cinema:focus-visible{outline:none}
+#cinema::before,#cinema::after{content:"";position:absolute;inset:0;pointer-events:none}#cinema::before{border:solid #000;border-width:var(--bar) 0;background:radial-gradient(farthest-corner,transparent 70%,#0003)}
+#cinema::after{background:#000;opacity:0;transition:opacity .9s ease}#cinema.shut::after{opacity:1;transition-duration:.65s}
+#filmed{position:absolute;z-index:1;left:var(--edge);bottom:calc(var(--bar) + var(--s4,24px));font-size:clamp(22px,3.2vmin,34px);font-weight:600;color:#fff;text-shadow:0 1px 14px #0009;opacity:0;animation:filmed 5.5s 1.2s both}
+@keyframes filmed{0%,100%{opacity:0}16%,78%{opacity:1}}
 #scene.full::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(rgb(from var(--word) calc(255 - r) calc(255 - g) calc(255 - b)/.4),transparent 144px)}#scene:not([data-map]) #placeLabel{color:var(--word)}#scene.full[data-map]::after{background:#04202b73}#scene.full[data-map]{--warm:0}      /* the map has no time of day, its glass neither */
 :root:has(#scene.full),body:has(#scene.full){overflow:hidden;scrollbar-width:none}
 body:has(#scene.full) :is(#top,#main,#foot){visibility:hidden}      /* under the full view the page is inert and covered: hidden too, so a phone stops blurring its glass behind the waves every frame */:root:has(#scene.full)::-webkit-scrollbar{display:none}

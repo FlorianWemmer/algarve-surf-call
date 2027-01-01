@@ -17,6 +17,25 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   assert.ok(head.includes("['preload','gpu/shaders.json','fetch']") && read('web/gpu/renderer.js').includes("fetch(folder+'shaders.json')"));
 }
 
+// The film of the coast (web/cinema.js): every beach of the reel is on the page, and every shot of every beach has a place for the camera at every moment.
+{
+  const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'), ids=Object.keys(JSON.parse(read('data/geo/bays.json')));
+  const {reelPlaces,reelAt,reelHour,reelLights}=vm.runInNewContext(read('web/cinema.js')+'\n;({reelPlaces,reelAt,reelHour,reelLights})',{});
+  for (const [id] of reelPlaces) assert.ok(ids.includes(id),`the film goes to ${id}, which is no beach of the page`);
+  const ride=(time,end)=>({time,end,pops:60,way:1,who:{},passing:{x:4,z:-12}}), surfer={x:3,y:.5,z:-20,way:1,yaw:.4,bank:.1,stands:1,fore:[.4,-.1,.9],calm:{x:3,y:.5,z:-20},on:(a,b,c)=>[3+a,.5+b,-20+c]};
+  const place=()=>({x:90,y:30,z:40}), set={middle:{x:0,z:-29},pack:{x:4,z:-40},lookout:place,sand:place,rides:[ride(4,'kick'),ride(9,'fall')]};
+  for (let turn=0;turn<20;turn++) for (const alone of [false,true]) {
+    const shots=reelAt(alone ? {...set,lookout:()=>null,sand:()=>null,rides:[]} : set,turn);
+    assert.ok(shots.length>(alone ? 0 : 3) && shots.every(s=>s.length>2 && s.length<15),`turn ${turn}: ${shots.map(s=>s.name+' '+s.length.toFixed(1))}`);
+    for (const shot of shots) for (const u of [0,.5,1]) {
+      const {eye,look,lens}=shot.ride ? shot.shot(surfer,u,shot.ride) : shot.at(u,u*shot.length);
+      assert.ok([...eye,...look,lens].every(Number.isFinite) && lens>5 && lens<100 && Math.hypot(...eye.map((v,i)=>v-look[i]))>.5,`${shot.name} at ${u}: ${eye} to ${look}`);
+    }
+  }
+  const sun=[[120,12],[180,30],[240,12],[250,3]], day={solar:{a:sun},sky:{a:[1,1,1,1]},incidence:{a:sun.map(()=>[5])},sea:[0,0,0,0]};
+  assert.deepStrictEqual(['morning','day','gold','low'].map(light=>reelHour([day],[9,13,16,17],{id:'a',facing:250},light).hour),[0,1,2,3]);
+  assert.ok(reelLights.every(light=>reelHour([day],[9,13,16,17],{id:'a',facing:170},light)));
+}
 // The crests over the coast map (web/swell.js) stand across the swell at the points the forecast has at sea, in every direction it can come from.
 {
   const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
@@ -389,7 +408,7 @@ for (const p of day.others) assert.ok(p.bases.every(b=>Math.abs(b.x-p.centre)<60
 assert.equal(crew.length,16);
 assert.equal(day.bases.length,wanted+crew.length/2);
 assert.ok(crew.every(b=>!b.attempt && !b.follow));
-assert.ok(day.bases.every((b,i)=>day.bases.every((o,j)=>i===j || Math.hypot(b.x-o.x,b.z-o.z)>=5)));
+assert.ok(day.bases.every((b,i)=>day.bases.every((o,j)=>i===j || Math.hypot(b.x-o.x,b.z-o.z)>=3.8)));
 // As many as estimated, whoever rides included, and always one for scale: alone on a wave, or waiting where nobody can ride.
 const inWater=(crowd,dark)=>{ const l=placeLineup(spot,2,0,[],0,face,10,crowd,.2,1,dark); return l.bases.filter(b=>!b.extra).length; };
 for (const n of [1,2,3,8,20]) assert.equal(inWater([n,0,40]),n);

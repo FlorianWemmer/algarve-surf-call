@@ -5362,7 +5362,7 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,da
       const depth=tide-groundAt(spot,e+s*delta,n+c*delta);
       if (depth<(delta===0 ? depthNeeded : .65)) return;
     }
-    if (bases.some(b=>Math.hypot(b.x-x,b.z+d)<5 ||
+    if (bases.some(b=>Math.hypot(b.x-x,b.z+d)<3.8 ||
         (Math.abs(b.x-x)<3 && Math.abs(b.z+d)<diveRoom))) return;
     const place={x,z:-d};
     bases.push(place);
@@ -5416,7 +5416,15 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,da
   }
   // On webcam stills of 21 days people waited 116 m from the waterline at Arrifana and at
   // Amado (research/lineup.md). With seats up to 24 m outside the break ours were 121 and 124.
-  const nearer=d=>29+.68*(d-29);
+  // None sits right on the lip, where the next crest would throw him.
+  const nearer=d=>34+.5*(d-35);
+  // They sit in packs where the wave breaks first, further out than beside it, and leave gaps in between. Along an
+  // even bank the peaks shift, and the packs stand some 35 m apart.
+  const drawn=(x,middle)=>{
+    let best=x, most=-Infinity;
+    for (let to=x-16;to<=x+16;to+=4) { const worth=rim(to)+3*Math.cos(2*Math.PI*(to-middle)/35)-.12*Math.abs(to-x); if (worth>most) { most=worth; best=to; } }
+    return x+.72*(best-x);
+  };
   for (const [x,d] of near) if (bases.length<count) add(x,nearer(d)+rim(x));
   // Golden steps fill a band evenly, from its middle outwards. Where webcams
   // counted a peak its band is as long as they saw it.
@@ -5424,10 +5432,10 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,da
     const seats=[];
     for (let j=first;j<150 && seats.length<want;j++) {
       const u=(.5+.618034*j)%1, v=(.5+.7548777*j)%1, wide=Math.min(1,.4+.6*(j+1)/Math.max(3,want));
-      const x=peak.x+(2*u-1)*1.75*peak.spread*wide;
+      const x=drawn(peak.x+(2*u-1)*1.75*peak.spread*wide,peak.x);
       // A bump in the bed can still make it too shallow. Then sit a little further out.
       for (let out=0;out<=16;out+=8) {
-        const seat=add(x,32+13*v*v+rim(x)+out,Math.max(1,face/.78));
+        const seat=add(x,34.5+10*v*v+rim(x)+out,Math.max(1,face/.78));
         if (seat && !fits(seat)) bases.pop();
         else if (seat) { seats.push(seat); break; }
         if (!peak.x) break;
@@ -6007,7 +6015,7 @@ function makeRider(T,scene,sea,camera,volume) {
     uniforms:sea,extensions:{derivatives:true},
     vertexShader: `
       uniform highp sampler2D footing;
-      attribute vec2 foot;                 // column of the footing, lean
+      attribute vec2 foot;                 // column of the footing and how calm, 0 to .45, then lean
       attribute vec4 duck;
 #ifdef JACKET
       attribute vec4 flex;                 // bend of the back, twist, female
@@ -6018,7 +6026,7 @@ function makeRider(T,scene,sea,camera,volume) {
       varying float level, height, ground;
       void main(){
         // The water under the bow, the tail and the middle, found once for each board: see footings.
-        int column=int(foot.x+.5);
+        int column=int(foot.x+.01);
         vec3 set=texelFetch(footing,ivec2(column,3),0).xyz, origin=vec3(set.x,0.,set.y);
         vec2 pose=vec2(set.z,foot.y);
         vec3 dir = vec3(sin(pose.x),0.,cos(pose.x));
@@ -6027,7 +6035,11 @@ function makeRider(T,scene,sea,camera,volume) {
         vec3 surface=middle.xyz;
         vec3 centre = surface;
         centre.y = mix(centre.y,-.55,duck.x);
-        vec3 forward = normalize(mix(normalize(bow-tail),dir,min(1.,duck.x))+vec3(0.,duck.y,0.));
+        // Only whoever rides points straight down a steep face. A board at rest lies flatter and lets the crest run under it.
+        vec3 lie=normalize(bow-tail);
+        float most=mix(.85,.27,fract(foot.x+.01)/.46);
+        lie.y=clamp(lie.y,-most,most);
+        vec3 forward = normalize(mix(normalize(lie),dir,min(1.,duck.x))+vec3(0.,duck.y,0.));
         // A planted foot follows the fixed, curved coastline. Remove
         // both orbital displacement and board pitch during the transfer.
         if(duck.w>0.){
@@ -6171,10 +6183,13 @@ function makeRider(T,scene,sea,camera,volume) {
         relief=.0021*clamp(1.4*baked.z,0.,1.)*drawn*(lock+.4*strand);
 #endif
         float board=step(.95,gloss), skin=1.-step(.2,gloss), near=1.-smoothstep(14.,42.,range);
+        // Drops of white water let the light through and have no dark side.
+        float drop=step(.91,gloss)-board;
+        n=normalize(n+drop*(1.5*sunDir+vec3(0.,1.5,0.)));
         // Neoprene creases across each limb and beads with water. The hull
         // stays smooth apart from its stringer and a worn coat of wax.
         vec3 folds=texture2D(foamTile,onBody.xy*vec2(.9,1.5)+onBody.zz*vec2(1.2,.5)).rgb;
-        float cloth=(1.-board)*(1.-skin);
+        float cloth=(1.-board)*(1.-skin)*(1.-drop);
         vec3 px=dFdx(toEye), py=dFdy(toEye), g=cross(px,py);
         float area=max(1.e-9,length(g));
         g/=area;
@@ -6258,7 +6273,17 @@ function makeRider(T,scene,sea,camera,volume) {
     renderer.setRenderTarget(footingView);
     renderer.render(footingPoints,overhead);
     renderer.setRenderTarget(null);
+    const asked=probes.length;
+    if (asked) renderer.read(footingView,asked,(data,row)=>{
+      if (!probes.length) return;
+      const at=(k,i)=>[0,1,2].map(j=>data[row*k+4*i+j]);
+      felt=Array.from({length:asked},(_,i)=>({bow:at(0,i),tail:at(1,i),middle:at(2,i),asked:at(3,i)}));
+    });
   }
+  // What the camera of web/cinema.js wants to know of the water: places that stand before all surfers in the same picture, and
+  // what came back from the graphics card for them.
+  let probes=[], felt=[];
+  const probe=list=>{ if (!list.length) felt=[]; probes=list; };
   // Eyes, brows and beard are drawn on the skin of the near meshes.
   const face=material.clone();
   face.uniforms=sea;
@@ -6269,6 +6294,8 @@ function makeRider(T,scene,sea,camera,volume) {
   jacket.defines={JACKET:1};
   sea.footing={value:footingView.texture};      // after the copies: three.js cannot copy it
   function batch(geometry,capacity,surface=material) {
+    // Without colours of its own a mesh would be black.
+    if (!geometry.attributes.color) geometry.setAttribute('color',new T.Float32BufferAttribute(new Array(3*geometry.attributes.position.count).fill(1),3));
     if (surface===jacket) geometry.setAttribute('flex',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
     geometry.setAttribute('duck',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
     geometry.setAttribute('foot',new T.InstancedBufferAttribute(new Float32Array(capacity*2),2));
@@ -6281,7 +6308,7 @@ function makeRider(T,scene,sea,camera,volume) {
     return mesh;
   }
   const cordBits=12;
-  const rounded = batch(new T.SphereGeometry(1,16,11),(4+20+cordBits)*maxPeople+26*8);
+  const rounded = batch(new T.SphereGeometry(1,16,11),(4+20+cordBits+12)*maxPeople+26*8);
   // Limbs as stations from the upper joint to the lower one: position,
   // radius and how far the muscle leans to the front, in metres for a limb
   // of the given length. Neighbours share the radius of their joint, so a
@@ -6546,8 +6573,9 @@ function makeRider(T,scene,sea,camera,volume) {
   const foamies=[[.12,.50,.74],[.20,.62,.60],[.93,.78,.24],[.88,.36,.20],[.55,.74,.84],[.16,.34,.62],[.90,.55,.62],[.50,.72,.36]].map(c=>new T.Color(...c)), slick=new T.Color(.90,.91,.91);
   // A bodyboard: the foam of the deck, and the slick hull in a colour that stands out from it.
   const bodies=[[[.16,.17,.19],[.92,.72,.16]],[[.13,.30,.52],[.90,.91,.91]],[[.80,.24,.18],[.20,.21,.23]],[[.90,.90,.87],[.16,.46,.66]],[[.16,.17,.19],[.42,.70,.30]],[[.18,.52,.52],[.90,.88,.80]],[[.93,.76,.22],[.16,.17,.19]],[[.17,.20,.33],[.86,.36,.20]]].map(pair=>pair.map(c=>new T.Color(...c)));
-  // `person`: who is drawn, `goofy` mirrors the whole pose, `adrift` a body that has left its board.
-  let person=null, goofy=false, adrift=false, grounded=0, people=[], size=1;
+  // `person`: who is drawn, `goofy` mirrors the whole pose, `adrift` a body that has left its board, `calm` a board that
+  // waits or is paddled, 1, and not on a wave.
+  let person=null, goofy=false, adrift=false, grounded=0, calm=0, people=[], size=1;
   function part(p,r,h,w,color=suit,mesh=rounded,shine) {
     const hull=mesh===board || mesh===roundBoard || mesh===bodyBoard, fit=boardParts.has(mesh) ? 1 : size;
     if (close && mesh.near) mesh=mesh.near; else if (distant && mesh.far) mesh=mesh.far;
@@ -6558,7 +6586,7 @@ function makeRider(T,scene,sea,camera,volume) {
     // Mirror weight, gaze and stance while preserving triangle winding.
     if (goofy) bone.matrix.premultiply(mirrorPose).multiply(mirrorPose);
     const {foot,duck}=mesh.geometry.attributes;
-    foot.setXY(mesh.count,footingOf(anchor.x,anchor.z,angles.x),angles.y);
+    foot.setXY(mesh.count,footingOf(anchor.x,anchor.z,angles.x)+.45*calm,angles.y);
     // Pack the surface gloss with dive depth and pitch in the same instance buffer. Skin carries the hair and the sex.
     duck.setXYZW(mesh.count,dive.x,dive.y,shine ?? (hull ? 1 : bare(color) ? (person?.female ? .08 : .14)+.02*color.hair : woven.has(color) ? .3 : .62),grounded);
     bone.matrix.elements[13]+=anchor.y;
@@ -6657,11 +6685,14 @@ function makeRider(T,scene,sea,camera,volume) {
     trunk.geometry.attributes.flex.setXYZW(trunk.count,arch,twist,female ? 1 : 0,0);
     part(hip,(female ? .915 : 1)*(1+.06*build),body.spine,(female ? .94 : 1)*(1+.05*build),wear('chest'),torsos);
     bone.quaternion.setFromUnitVectors(vertical,at3(head).sub(neck).normalize());
-    part(neck.clone().lerp(at3(head),.02),.066*(female ? .87 : 1),.046,.066*(female ? .87 : 1),wear('neck'),collars);
-    const [turned,tilt]=joints.gaze, small=female ? .955 : 1;
-    bone.rotation.set(tilt,turned,0,'YXZ');
-    part(head,...skin.build.map(v=>v*small),skin,heads);
-    if (person.hair && !distant) drawHair(joints,swing,person.hair);
+    // Who looks through the camera does not see his own head.
+    if (person!==eyes) {
+      part(neck.clone().lerp(at3(head),.02),.066*(female ? .87 : 1),.046,.066*(female ? .87 : 1),wear('neck'),collars);
+      const [turned,tilt]=joints.gaze, small=female ? .955 : 1;
+      bone.rotation.set(tilt,turned,0,'YXZ');
+      part(head,...skin.build.map(v=>v*small),skin,heads);
+      if (person.hair && !distant) drawHair(joints,swing,person.hair);
+    }
     for (const i of [0,1]) {
       const side=2*i-1, socket=at3(joints.sockets[i]), knee=at3(joints.knees[i]), foot=at3(joints.feet[i]), shin=knee.clone().sub(socket.clone().lerp(foot,.5));
       const calf=wear('calf',side), thigh=wear('thigh',side), sleeve=wear('sleeve',side);
@@ -7030,10 +7061,12 @@ function makeRider(T,scene,sea,camera,volume) {
   }
   // Whether two who are under way at the same time come within a board's width of each other.
   const whereAt=(turn,clock)=>turn.line && clock>=turn.pops && clock<turn.back ? afterRide(turn,clock-turn.pops) : paddling(turn,clock);
+  const onIt=(turn,t)=>turn.line && t>turn.pops && t<turn.pops+turn.line.time+1;
+  // Nobody paddles where somebody comes down the line: a board and a leash is the least to keep away.
   function meet(a,b) {
     for (let t=Math.max(a.from,b.from);t<Math.min(a.to,b.to);t+=.4) {
       const p=whereAt(a,t), q=whereAt(b,t);
-      if (Math.hypot(p.x-q.x,p.z-q.z)<1.8) return true;
+      if (Math.hypot(p.x-q.x,p.z-q.z)<(onIt(a,t) || onIt(b,t) ? 3.2 : 1.8)) return true;
     }
     return false;
   }
@@ -7107,6 +7140,32 @@ function makeRider(T,scene,sea,camera,volume) {
     const h=.06, u=clamp(t,h,turn.line.time-h), a=onWave(turn,u-h), b=onWave(turn,u+h), yaw=Math.atan2(b.x-a.x,Math.max(.4,b.z-a.z));
     return mixed(Math.atan2(turn.line.way*turn.slant,1),yaw,softly(t,0,.6));
   }
+  // How far the board leans into its turn, before the slope of the face is added.
+  const leanAt=rate=>-clamp(Math.atan(1.05*Math.hypot(sea.omega.value/sea.k.value,3)*rate/9.81),-.85,.85);
+  // For the cinema: everybody who stands up on a wave between two times and stays on it for a while, best first.
+  function ridesOf(route,from,to) {
+    noteSea();
+    const found=[];
+    if (route.limit>0) for (let c=from;c<to;c+=4) for (const base of route.bases) {
+      if (base.pupil || base.who.kind==='body') continue;
+      const turn=turnAt(base.route ?? route,base,c), line=turn?.line;
+      if (!line || line.time<line.pop+2.6 || turn.pops<from || found.some(r=>r.turn.base===base && Math.abs(r.pops-turn.pops)<1)) continue;
+      const trip=base.trip && roundAt(base,turn.pops);
+      if (trip && trip.person?.sit!==1) continue;
+      const room=found.length, points=[0,.25,.5,.75,1].map(u=>onWave(turn,u*line.time)), halfway=points[2];
+      const green=points.reduce((sum,p,i)=>{ const {white}=crestAt(p.x+line.way*5,turn.pops+.25*i*line.time,turn.wave); return sum+(1-white)/5; },0);
+      found.push({turn,who:base.who,way:line.way,pops:turn.pops,time:line.time,end:line.end,order:room,passing:{x:halfway.x+1.5*line.way,z:riderZ(sea,halfway.x,points[4].z)+5.5},
+        score:1.3*Math.min(11,line.time)+3.2*Math.min(2,line.height)+5*green+1.5*base.who.skill-(line.end==='fall' ? 1 : 0)});
+    }
+    return found.sort((a,b)=>b.score-a.score);
+  }
+  // Where the board of a ride is `t` seconds after the surfer went down, how it points, and the same place without its quick moves.
+  function aboard({turn,pops},t) {
+    const {line}=turn, {pop}=line, whereIs=t=>t<0 ? paddling(turn,pops+t) : afterRide(turn,t), p=whereIs(t), inside=clamp(t,0,line.time);
+    const yaw=p.yaw ?? headingAt(turn,t), rate=(headingAt(turn,inside+.24)-headingAt(turn,inside-.24))/.48, e=t-line.time;
+    const near=[-.9,-.45,0,.45,.9].map(s=>whereIs(t+s)), mean=k=>near.reduce((sum,q)=>sum+q[k],0)/5, x=mean('x');
+    return {way:line.way,x:p.x,z:p.z,yaw,calm:{x,z:riderZ(sea,x,mean('z'))},stands:smooth(t,.25*pop,1.1*pop)*(1-smooth(e,0,.8)),bank:leanAt(rate)*softly(t,.5*pop,pop+.3)*(1-smooth(e,0,.8))};
+  }
   function turnAt(route,base,clock) {
     const period=tau/sea.omega.value, block=Math.floor(((clock+blockLead)/period)/blockWaves), plan=plansOf(route,block), end=(block+1)*blockWaves*period-blockLead;
     // Whoever takes a wave leaves his seat half a minute before it.
@@ -7124,7 +7183,7 @@ function makeRider(T,scene,sea,camera,volume) {
   const sprinted=t=>eased(-sprintTime,-sprintTime+1.2,Math.min(0,t))/(sprintTime-.6);
   // How a bodyboarder lies: his weight on so little foam pushes the tail down.
   const lies=()=>person.kind==='body', lyingPose=how=>(lies() ? kickPose : paddlePose)(how);
-  const draught=()=>lies() ? .075 : .055*(boardKinds[person.kind].hull==='round' ? .55 : 1), sternDown=.07;
+  const draught=()=>lies() ? .075 : .055*boardKinds[person.kind].low, sternDown=.07;
   function wetPose(m,i,clock) {
     const {skill,seed}=person, {stance,drive=1,sit=0,free=0,sprint=0}=m;
     const phase=strokes(clock)+(m.sprinting ? sprinted(m.sprinting) : 0), prone=clamp((stance-.02)/.6,0,1), effort=drive*smooth(stance,.4,.9);
@@ -7162,9 +7221,9 @@ function makeRider(T,scene,sea,camera,volume) {
     goofy=right;
     // Mirrored for a goofy foot, which makes the left arm the right one: half a stroke on.
     const lying=()=>lyingPose({phase:strokes(clock)+sprinted(t)+.5*right,effort:1-smooth(t,0,.2),sprint:1-smooth(e,0,1),skill,seed});
-    const ridden=wavePose(turn,Math.min(t,line.time),clock), lean=Math.atan(1.05*Math.hypot(sea.omega.value/sea.k.value,3)*ridden.rate/9.81);
+    const ridden=wavePose(turn,Math.min(t,line.time),clock), lean=leanAt(ridden.rate);
     const kind=boardKinds[person.kind], getUp=(to,u)=>lies() ? slideUp(lying(),to,u) : popUp(lying(),to,u,{skill,...kind});
-    let yaw=ridden.yaw, stood=getUp(ridden.pose,mixed(-.3,1.05,Math.min(t,line.time)/pop)), bank=-clamp(lean,-.85,.85)*softly(t,.5*pop,pop+.3), pose;
+    let yaw=ridden.yaw, stood=getUp(ridden.pose,mixed(-.3,1.05,Math.min(t,line.time)/pop)), bank=lean*softly(t,.5*pop,pop+.3), pose;
     const bend=clamp(-.25*ridden.rate,-.4,.4)+.06*Math.sin(3*t+seed);
     // Before the feet are down the board carries only a body, and rides deeper.
     const planing=smooth(t,0,pop)*(1-smooth(e,1,line.end==='straight' ? 3.4 : 3));
@@ -7196,8 +7255,12 @@ function makeRider(T,scene,sea,camera,volume) {
         return;
       }
     }
-    angles.set(yaw,bank);
+    // Across the face the board lies against the slope, and the ankles give way.
+    const face=.34*Math.min(1,line.height/1.3)*Math.sin(Math.PI*clamp(lineAt(line,Math.min(t,line.time)).lift,.08,.92))*Math.sin(yaw)*smooth(t,.6*pop,pop+.6)*(1-smooth(e,0,.8));
+    calm=smooth(e,1.5,turn.rest);
+    angles.set(yaw,bank+face);
     drawBoard(point(0,.031,0));
+    angles.y=bank+.25*face;
     const {feet}=drawBody(pose,{swing:clamp(-.10*ridden.rate,-.5,.5)}), tail=tailOf(kind);
     // The leash trails behind the tail and snakes with the turns.
     if (pixel<.02 && !lies()) drawCord(trailOf(scaled(feet[0],size),vec(0,.075,-.92*tail),leashOf[person.kind],cordBits,bend,mixed(1.6,.2,smooth(t,.8*pop,pop+1.2))),smooth(t,.3*pop,pop)*(1-smooth(e,turn.rest-.6,turn.rest)));
@@ -7254,7 +7317,23 @@ function makeRider(T,scene,sea,camera,volume) {
       const a=2.4*j+turned, r=.12+(.3+1.2*u)*age, drop=(.007+.012*(1-v))*smooth(age,0,.045)*smooth(y,0,.09);
       if (drop<.001) continue;
       bone.quaternion.setFromUnitVectors(vertical,point(Math.sin(a),fast-9.81*age,Math.cos(a)).normalize());
-      part(point(x+r*Math.sin(a),y,z+r*Math.cos(a)),drop,drop*(1+Math.abs(fast-9.81*age)),drop,foam);
+      part(point(x+r*Math.sin(a),y,z+r*Math.cos(a)),drop,drop*(1+Math.abs(fast-9.81*age)),drop,foam,rounded,.93);
+    }
+  }
+  // What a hand throws up when it goes in, and the fins of a bodyboarder all the time. `phase` counts strokes, `hard` how
+  // much is put into them.
+  function dabble({shoulders,feet},phase,hard) {
+    if (pixel>.02 || hard<.2 || rounded.count+24>rounded.instanceMatrix.count) return;
+    const jump=(place,age,j,most)=>{
+      const v=(.5+.75487766*j)%1, a=2.4*j, fast=(.5+.9*v)*most, y=age*(fast-4.905*age), drop=(.005+.006*(1-v))*smooth(y,0,.03);
+      if (drop<.001) return;
+      bone.quaternion.identity();
+      part(plus(at3(place),point((.05+.5*v*age)*Math.sin(a),y,(.05+.5*v*age)*Math.cos(a)-1.2*age)),drop,1.5*drop,drop,foam,rounded,.93);
+    };
+    for (const i of [0,1]) {
+      const beat=phase+.5*i, age=(beat-Math.floor(beat))/(.65+.33*hard), n=Math.floor(beat);
+      if (age<.6) for (let j=0;j<7;j++) jump(vec(shoulders[i].x+.18*(2*i-1),-anchor.y,shoulders[i].z+.42),age-.02*j,j+5*n,.7+.9*hard);
+      if (lies()) for (let j=0;j<5;j++) { const k=1.7*sea.clock.value+.2*j+.5*i, n=Math.floor(k); jump(vec(feet[i].x,-anchor.y,feet[i].z),(k-n)/1.7,j+7*n,1.2+.8*hard); }
     }
   }
   // Somebody who learns, in the white water. The board is the frame, whoever stands beside it is drawn around it.
@@ -7267,7 +7346,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const key=`${seaState} ${wave}`;
     if (base.lesson?.key!==key) {
       const {height,white}=crestAt(x,hit+.5,wave), push=height*white;
-      base.lesson={key,...lessonOf(i,wave,{run:run-creep,pace,skill}),goes:push>.16 && push<1.15};
+      base.lesson={key,...lessonOf(i,wave,{run:run-creep,pace,skill}),goes:push>.3 && push<1.15};
     }
     const {goes,up,pop,end,time,off,side,crouch}=base.lesson, e=t-time;
     const waveZ=s=>ahead-crestLine(x,hit+s,wave), glide=pace*.55;
@@ -7426,6 +7505,7 @@ function makeRider(T,scene,sea,camera,volume) {
     size=person.size;
     skin=skins[person.tone];
     goofy=false;
+    calm=0;
     if (base.pupil) return lesson(base,i,clock,cull);
     const trip=base.trip && roundAt(base,clock), kind=boardKinds[person.kind];
     if (trip && !trip.person) {
@@ -7461,12 +7541,12 @@ function makeRider(T,scene,sea,camera,volume) {
     dive.multiplyScalar(heavy ? 0 : dip);
     const sit=1-smooth(m.stance,0,.5), perch=sit*(1-grip)*(1-rise);
     if (!stand) scull(yaw,sit);
+    calm=1-(m.sprint ?? 0)*smooth(m.sprinting ?? 0,-1.5,-.3);
     let p=(flat ? kneeDive : diving)(wetPose(m,i,clock),{grip,press:Math.max(press,.6*rise),kick,duck,knee:heavy ? 0 : dip*held.grip},kind);
     // Lower body and board together. A shortboard under a surfer who lies on it is awash, the foam boards float high.
     // Seated, hips and legs take the rest of the weight: in photos of the line-up the water is at the belly.
-    const afloat=heavy ? .55 : 1;
     // Whoever hangs on a bodyboard only leans on it: the tail goes under, the nose comes up.
-    anchor.y=-(flat ? draught() : (.055+.012*sit+.20*perch)*afloat)*(1-duck)-.10*over;
+    anchor.y=-(flat ? draught() : (.055+.012*sit+.20*perch)*kind.low)*(1-duck)-.10*over;
     if (flat) dive.y+=(sternDown+.08*perch)*(1-grip)*(1-stand);
     angles.y=.07*m.stance*(1-grip)*Math.sin(2*Math.PI*(strokes(clock)+(m.sprinting ? sprinted(m.sprinting) : 0))+.5)+Math.PI*over;
     const {lost}=m, since=lost ? clock-lost.time : 0;
@@ -7502,12 +7582,13 @@ function makeRider(T,scene,sea,camera,volume) {
     drawBoard(at,bone.quaternion.clone());
     if (stand) p=between2(p,landPose(m,i,at),stand);
     const shirt=shirts[i%shirts.length], jeans=trousers[i%trousers.length], worn=(...list)=>{ for (const [until,colour] of list) if (dress<until) return colour; return suit; };
-    drawBody(p,{bareFeet:dress<.15 ? leather : skin,wear:dress>=1 ? inSuit : (place,side)=>
+    const joints=drawBody(p,{bareFeet:dress<.15 ? leather : skin,wear:dress>=1 ? inSuit : (place,side)=>
       place==='chest' ? worn([.08,shirt],[.70,skin],[2,panels[person.suit]]) : place==='neck' ? worn([.08,shirt],[.78,skin]) : place==='sleeve' ? worn([.08,shirt],[side>0 ? .66 : .76,skin]) :
       place==='thigh' ? worn([.16,jeans],[.46,shirts[(i+3)%shirts.length]]) : worn([.16,jeans],[side<0 ? .28 : .38,skin])});
+    if (!stand) dabble(joints,strokes(clock)+(m.sprinting ? sprinted(m.sprinting) : 0),(m.drive ?? 1)*smooth(m.stance,.4,.9)*(1-grip)*(.55+.45*(m.sprint ?? 0)));
     grounded=0;
   }
-  let wakesOf=[], ground=()=>0;
+  let wakesOf=[], ground=()=>0, eyes=null;
   function paddle(route) {
     noteSea();
     ground=route.level ?? ground;
@@ -7519,6 +7600,7 @@ function makeRider(T,scene,sea,camera,volume) {
     wakesOf=[];
     sea.hasWaiting.value=false;
     footed=0;
+    for (const place of probes) footingOf(...place);
     for (const mesh of model.children) mesh.count=0;
     for (const [i,base] of route.bases.entries()) surfer(route,base,i,true);
     // The sea shows the trail of two boards: the nearest.
@@ -7540,7 +7622,7 @@ function makeRider(T,scene,sea,camera,volume) {
       mesh.instanceColor.needsUpdate=true;
     }
   }
-  return {paddle,stand,simplified,shoulderOf,crestAt};
+  return {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt:()=>felt,through(who) { eyes=who; }};
 }
 
 function diffuseSky(code) {
@@ -8747,7 +8829,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   let lineup={bases:[],limit:0};
   const riders=new T.Group();
   reflected.add(riders);
-  const {paddle,stand,simplified,shoulderOf,crestAt} = makeRider(T,riders,uniforms,camera,volume);
+  const {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through} = makeRider(T,riders,uniforms,camera,volume);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   // Bushes are too small to be made out in the water's mirror.
   camera.layers.enable(1);
@@ -9501,10 +9583,12 @@ function oceanScene(T, canvas, opened, createRenderer) {
     const idle=preview && !dirty && !flight && !blending && view.r===target;
     // Over the map every picture the screen can show, also on a slow machine.
     if (dirty || ms-previous >= (idle ? 64 : flight ? 10.5 : beat)) {
-      if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += Math.min(.12,(ms-previous)/1000);
+      if (moving && previous && (waterGroup.visible || preview)) uniforms.clock.value += cinema.pace*Math.min(.12,(ms-previous)/1000);
       const dt = previous ? Math.min(.1,(ms-previous)/1000) : .033;
       tuneResolution(ms-previous);
       animate(dt);
+      const take=cinema.on ? cinema.step(dt) : null;
+      if (take) view=seenBy(take);
       previous = ms;
       dirty = false;
       const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -9591,6 +9675,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       camera.position.set(eyeX,height,eyeZ);
       if(near>0) coast.userData.approach?.(camera.position);
       camera.lookAt(focus.x,floor,focus.z);
+      if (take) aimAt(take);
       camera.updateMatrixWorld();
       if (S.overview && !idle) { $('toCoast').hidden=fitted; overview.draw(w,h,view.r); }
       if (S.overview ? !idle : swellMap.on) overview.swell(w,h,view,S.overview,moving);
@@ -9959,6 +10044,122 @@ function oceanScene(T, canvas, opened, createRenderer) {
       tap = null;
     } else tap=e;
   });
+  // ---------- cinema ----------
+  // web/cinema.js directs, this is its camera. Whatever the page asks for meanwhile it gets afterwards.
+  const radian=Math.PI/180, axis=new T.Vector3(), turnBy=new T.Quaternion();
+  let asks=[], onStage={since:0,pictures:0}, intermission=null, cast=null;
+  // The view whose ground, shadows and mirror suit a shot: where it looks at, no nearer than 8 and no further than 90 m.
+  function seenBy({eye,look}) {
+    probe(asks);
+    asks=[];
+    const d=look.map((v,i)=>v-eye[i]), flat=Math.hypot(d[0],d[2]), far=Math.hypot(flat,d[1]), reach=clamp(d[1]<0 ? far*eye[1]/-d[1] : Infinity,8,90)/far;
+    const c=Math.cos(bearing), s=Math.sin(bearing), x=eye[0]+d[0]*reach-coast.position.x, z=eye[2]+d[2]*reach+29-coast.position.z;
+    const at={x:beach.x+c*x-s*z,z:beach.z+s*x+c*z}, run=Math.max(.5,flat*reach), up=eye[1]-Math.max(0,floorAt(at.x,at.z));
+    return {...at,r:Math.max(2,Math.hypot(run,up)),yaw:Math.atan2(-d[0],-d[2])-bearing,pitch:clamp(Math.atan2(up,run),0,Math.PI/2-.001),shift:.5};
+  }
+  function aimAt({eye,look,up,lens,roll,pan,tilt,close,blind}) {
+    through(blind);
+    camera.position.set(...eye);
+    camera.up.set(...up);
+    camera.lookAt(...look);
+    camera.up.set(0,1,0);
+    for (const [x,y,z,angle] of [[0,1,0,pan],[1,0,0,tilt],[0,0,1,roll]]) camera.quaternion.multiply(turnBy.setFromAxisAngle(axis.set(x,y,z),angle));
+    // Lenses are given for a wide picture. An upright one sees more above and below, to keep enough to the sides.
+    camera.fov=Math.min(98,2/radian*Math.atan(Math.tan(.5*radian*lens)*clamp(1.6/camera.aspect,1,1.75)));
+    if (close) camera.near=.09;
+    sky.visible=true;
+    camera.updateProjectionMatrix();
+  }
+  // What the graphics card found at the place asked for a picture or two ago.
+  function answer([x,z,yaw]) {
+    asks.push([x,z,yaw]);
+    return felt().find(f=>(f.asked[2]===0)===(yaw===0) && Math.hypot(f.asked[0]-x,f.asked[1]-z)<4);
+  }
+  const landAt=(x,z)=>{ const y=coast.geometry.userData.height(x-coast.position.x,z-coast.position.z)-uniforms.tide.value; return Number.isFinite(y) ? y : -9; };
+  // Where the camera can stand: the middle of the break, the densest pack of those who wait, a clifftop and the sand.
+  function places() {
+    const sit=lineup.bases.filter(b=>!b.pupil).map(b=>[b.x,riderZ(uniforms,b.x,b.z)]), near=([x,z])=>sit.filter(([u,v])=>Math.hypot(u-x,v-z)<11);
+    const pack=sit.map(near).sort((a,b)=>b.length-a.length)[0] ?? [[0,-38]], mean=k=>pack.reduce((sum,p)=>sum+p[k],0)/pack.length;
+    const middle={x:clamp(mean(0),-60,60),z:-29};
+    return {middle,pack:{x:mean(0),z:mean(1)},
+      // High up, not too far, and nothing in the way to the water.
+      lookout(side) {
+        let best=null;
+        for (let x=-260;x<=260;x+=10) for (let z=-120;z<=260;z+=10) {
+          const y=landAt(x,z), far=Math.hypot(x-middle.x,z-middle.z);
+          if (y<9 || far<70 || far>330) continue;
+          let free=true;
+          for (let u=.05;free && u<.9;u+=.05) free=landAt(x+u*(middle.x-x),z+u*(middle.z-z))<(1-u)*(y+2)+u*1.5-.6;
+          const score=Math.min(38,y)/38-Math.abs(far-170)/170+.9*Math.abs(x-middle.x)/far+.25*Math.sign(x-middle.x)*side;
+          if (free && (!best || score>best.score)) best={x,y,z,score};
+        }
+        return best;
+      },
+      sand(aside) {
+        const x=middle.x+aside;
+        for (let z=-20;z<220;z+=2) if (landAt(x,z)>.35 && landAt(x,z+5)>.35) return landAt(x,z+4)<4 ? {x,y:landAt(x,z+4),z:z+4} : null;
+        return null;
+      }};
+  }
+  const cinema=direct({
+    uniforms,hold,ground:landAt,
+    prepare:id=>prepare(overview.locations.find(m=>m.spot.id===id).spot),
+    curtain:shut=>$('cinema').classList.toggle('shut',shut),
+    announce(name) { const title=$('filmed'); title.textContent=name; title.getAnimations().forEach(a=>{ a.cancel(); a.play(); }); },
+    nextWave() { const {clock,omega,interval,setPlan}=uniforms; return nextSetTime(clock.value,2*Math.PI/omega.value,interval.value,setPlan.value)+setApproach; },
+    water:(x,z)=>answer([x,z+bendAt(uniforms.bay.value,uniforms.halfWidth.value,x),0])?.middle[1] ?? null,
+    // The best ride of some minutes, and another one by somebody else.
+    rides() {
+      const [first,...rest]=ridesOf(lineup,20,900), second=rest.find(r=>r.who!==first.who && Math.abs(r.pops-first.pops)>20);
+      return [first,second].filter(Boolean);
+    },
+    surfer(ride,t) {
+      const s=aboard(ride,t), f=answer([s.x,s.z,s.yaw]), lie=f ? f.bow.map((v,i)=>v-f.tail[i]) : [Math.sin(s.yaw),0,Math.cos(s.yaw)];
+      const fore=new T.Vector3(...lie).normalize(), side=new T.Vector3(0,1,0).cross(fore).normalize(), up=fore.clone().cross(side);
+      const at=new T.Vector3(s.x,0,riderZ(uniforms,s.x,s.z));
+      if (f) at.set(s.x+f.middle[0]-f.asked[0],f.middle[1],s.z+f.middle[2]-f.asked[1]);
+      return {...s,x:at.x,y:f ? at.y : null,z:at.z,fore:fore.toArray(),on:(a,b,c)=>at.clone().addScaledVector(side,a).addScaledVector(up,b).addScaledVector(fore,c).toArray()};
+    },
+    // Its own day and hour, and a swell that suits the beach. The page keeps the hour it shows.
+    go(id,height,period,light) {
+      const {spot}=overview.locations.find(m=>m.spot.id===id), pick=reelHour(D.days,D.hours,spot,light), {day,hour}=S;
+      Object.assign(S,{day:pick.day,hour:pick.hour});
+      const h=[...at(id)];
+      h[0]=height; h[1]=9; h[3]=(spot.facing+180)%360; h[5]=period; h[9]=.08;
+      cast=[26];
+      show(h,spot);
+      cast=null;
+      Object.assign(S,{day,hour});
+      rest({...view});
+      handover=1;
+      onStage={since:performance.now(),pictures:0};
+      return {name:spot.name,...places()};
+    },
+    // The curtain opens on complete pictures: land, photo and programs are there. After four seconds on what there is.
+    settled:()=>onStage.pictures++>8 && !linking && photo===beach || performance.now()-onStage.since>4000
+  });
+  // Starts and ends it. `intermission` is what the page had on.
+  function screening(on) {
+    if (on===cinema.on || on && !open) return;
+    if (on) {
+      intermission={overview:S.overview,moving};
+      S.overview=false;
+      moving=true;
+      steer();
+      cinema.start(latest.spot.id,reduce.matches);
+    } else {
+      cinema.stop();
+      probe([]);
+      through(null);
+      S.overview=intermission.overview;
+      moving=intermission.moving;
+      asked=null;
+      show(latest.h,latest.spot);
+      if (!S.overview) rest(homePose());
+    }
+    playLabel();
+    invalidate();
+  }
   // Whether somebody is on an open face now and stays on the wave for three more seconds.
   function ridden() {
     paddle(lineup);
@@ -10138,7 +10339,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
     uniforms.reef.value.y += offset-coast.position.z;
     coast.position.z = offset;
     uniforms.bedFrame.value.set(Math.cos(bearing),Math.sin(bearing),29-offset,1/(survey.n*survey.cell_m));
-    const crowd=day().light.includes(D.hours[S.hour]) ? day().crowd?.[spot.id]?.[S.hour] : null;
+    const crowd=cast ?? (day().light.includes(D.hours[S.hour]) ? day().crowd?.[spot.id]?.[S.hour] : null);
     overview.anchor(spot,offset,lateral);
     if ((fresh || changed) && !manual) {
       // Start a chosen break on its example set. Keep free flight continuous.
@@ -10226,8 +10427,10 @@ function oceanScene(T, canvas, opened, createRenderer) {
     else complete(finishing());
     invalidate();
   }
-  let asked, row, staged;
+  let asked, row, staged, latest;
   const scenery=(h, spot) => {
+    latest={h,spot};
+    if (cinema.on) return;
     // Fly to another beach when the camera sees one or the map. Another hour of the same beach stays there.
     const flying=open && visible && !S.overview && !manual && !reduce.matches && (S.mode==='still' ? !!beach : regional);
     if (flying && beach?.spot!==spot) return depart(h,spot);
@@ -10245,6 +10448,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
     row=h;
   };
   // The page puts off its own slow work while the camera is on its way.
+  scenery.cinema=screening;
   scenery.flying=()=>!!flight && visible && !document.hidden;
   // Everything but the land is known already. Let the graphics driver compile it
   // while the land is built, which takes about as long.

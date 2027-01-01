@@ -1080,7 +1080,7 @@ function showMine() {
 }
 document.fonts?.addEventListener('loadingdone', showMine);      // the names are wider in our own font
 const pin = () => { const id = onPicture(); if (!id || wideScreen.matches || S.view !== 'home') return ''; const r = common(id) ?? rowFor(profile, S.day, id); return `<button id="pin" data-top aria-label="Up to ${esc(spots[id].name)}">${r?.ok ? score(r.score) : ''}<span>${esc(spots[id].name)}</span>${icon('chevron-up', 18)}</button>`; };
-const drawTools = () => { $('tools').innerHTML = pin() + `${S.view === 'home' && !besideBoard.matches ? '' : '<button data-set class="onward">Skip to next set</button>'}${S.view === 'home' || besideBoard.matches ? `<button data-coast>${icon('map', 20)}Map</button>` : ''}<button data-full aria-label="3D view in fullscreen" title="Fullscreen">${icon('expand', 20)}</button>`; };
+const drawTools = () => { $('tools').innerHTML = pin() + `${S.view === 'home' && !besideBoard.matches ? '' : '<button data-set class="onward">Skip to next set</button>'}${S.view === 'home' || besideBoard.matches ? `<button data-coast>${icon('map', 20)}Map</button>` : ''}<button data-film aria-label="Film of the coast" title="Film of the coast">${icon('film', 20)}</button><button data-full aria-label="3D view in fullscreen" title="Fullscreen">${icon('expand', 20)}</button>`; };
 function drawBeach() {
   $('answer').innerHTML = beachWords(S.spot, '');
   warnHour(); showMine();
@@ -1357,6 +1357,7 @@ $('hero').onclick = e => {
   if (b && 'top' in b.dataset) scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
   else if (b && 'set' in b.dataset) $('nextSet').click();
   else if (b && 'coast' in b.dataset) openScene(true);
+  else if (b && 'film' in b.dataset) { openScene(false); film(true); }
   else if (b ? 'full' in b.dataset : (S.view === 'beach' || besideBoard.matches) && e.target.matches('.over,#answer')) openScene(false);
 };
 $('share').onclick = () => share($('share'));
@@ -1557,13 +1558,25 @@ const graphics = async () => {
 };
 function loadSea() {
   return sea ??= Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js'), graphics()])
-    .then(([three, draw]) => { updateOcean = oceanScene(three, $('ocean'), () => { sceneOpen = true; $('scene').classList.remove('wait'); drawScene(); }, draw); $('ocean').hidden = false; drawScene(); })      // it fades in once its first picture is complete
-    .catch(e => { console.warn('3D view:', e); sea = null; $('ocean').hidden = true; $('status').hidden = false; $('status').textContent = navigator.gpu ? `The 3D view can’t load right now. Everything else works. (${String(e?.message ?? e).slice(0, 160)})` : 'The 3D view needs a newer browser, on an iPhone iOS 26. Everything else works.'; });      // the next beach tries again
+    .then(([three, draw]) => { updateOcean = oceanScene(three, $('ocean'), () => { sceneOpen = true; $('scene').classList.remove('wait'); drawScene(); if (S.film) film(true); }, draw); $('ocean').hidden = false; drawScene(); })      // it fades in once its first picture is complete
+    .catch(e => { console.warn('3D view:', e); sea = null; S.film = false; $('ocean').hidden = true; $('status').hidden = false; $('status').textContent = navigator.gpu ? `The 3D view can’t load right now. Everything else works. (${String(e?.message ?? e).slice(0, 160)})` : 'The 3D view needs a newer browser, on an iPhone iOS 26. Everything else works.'; });      // the next beach tries again
 }
 // Slow work waits while the camera is on its way.
 const whenCalm = run => updateOcean?.flying?.() ? setTimeout(whenCalm, 150, run) : run();
+// The film of the coast: no words, no buttons, one beach after another. A tap ends it.
+function film(on) {
+  S.film = on && S.mode === 'full';
+  if (S.film && !sceneOpen) return;      // it begins with the first picture
+  $('scene').toggleAttribute('data-film', S.film); $('cinema').hidden = !S.film;
+  updateOcean?.cinema(S.film);
+  if (S.film) $('cinema').focus({preventScroll: true}); else if (S.mode === 'full') { drawScene(); $('film').focus({preventScroll: true}); }
+}
+$('film').innerHTML = icon('film', 22);
+$('film').onclick = () => film(true);
+$('cinema').onclick = () => film(false);
 function placeScene(mode) {
   const box = $('scene');
+  if (S.film) film(false);
   S.mode = mode;
   for (const id of ['top', 'main', 'foot']) $(id).inert = mode === 'full';
   const card = $(mode === 'full' ? 'board' : 'card');              // the days stand in the card of the page and in the one of the full screen
@@ -1605,7 +1618,7 @@ function closeScene(restore = true) {
 $('closeScene').innerHTML = icon('close', 22);
 $('closeScene').onclick = () => history.back();
 addEventListener('popstate', () => { if (S.mode === 'full') { closeScene(); (S.opener?.isConnected ? S.opener : $('main')).focus({preventScroll: true}); } });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.defaultPrevented) return; if (S.mode === 'full') history.back(); else if (S.view === 'beach' || S.view === 'log') go($('back').getAttribute('href')); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.defaultPrevented) return; if (S.film) film(false); else if (S.mode === 'full') history.back(); else if (S.view === 'beach' || S.view === 'log') go($('back').getAttribute('href')); });
 // Arrow keys on the coast map: the hours, as on a beach. Before the first hour stands the whole day.
 document.addEventListener('keydown', e => {
   const by = {ArrowLeft: -1, ArrowRight: 1}[e.key];

@@ -579,6 +579,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     return found;
   }
 
+  let copied=null, reading=false;
   const api={
     device,autoClear:true,main:null,
     // The part of the target to draw into, as x, y, width and height. Clearing always takes all of it.
@@ -607,6 +608,17 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
       const {width,height}=screen, entry=store(t,width,height,'rgba8unorm',1), encoder=device.createCommandEncoder();
       encoder.copyTextureToTexture({texture:screen.gpu},{texture:entry.gpu},[width,height]);
       queue.submit([encoder.finish()]);
+    },
+    // The first columns of a small picture of numbers, a picture or two later. While they are on their way nobody asks again.
+    read(t,columns,then) {
+      if (reading) return;
+      const {colour,height}=surface(t), row=256*Math.ceil(columns*16/256), size=row*height;
+      if (!(copied?.size>=size)) { copied?.destroy(); copied=device.createBuffer({size,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ}); }
+      const encoder=device.createCommandEncoder(), from=copied;
+      encoder.copyTextureToBuffer({texture:colour},{buffer:from,bytesPerRow:row},[columns,height]);
+      queue.submit([encoder.finish()]);
+      reading=true;
+      from.mapAsync(GPUMapMode.READ,0,size).then(()=>{ then(new Float32Array(from.getMappedRange(0,size).slice(0)),row/4); from.unmap(); reading=false; },()=>{ reading=false; });
     },
     isReady:m=>(waiting.get(m) ?? []).every(x=>x.gpu || x.error),
     // Resolves once the graphics card has finished everything so far.

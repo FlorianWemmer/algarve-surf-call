@@ -2,13 +2,14 @@
 // clock gives the same picture, forwards, backwards or after a jump. ocean.js reads the sea and draws the result.
 
 // ---------- people ----------
-// Boards in metres: length and width against the drawn hull, where the ankles stand from the middle, and the hull.
+// Boards in metres: length and width against the drawn hull, where the ankles stand from the middle, and the hull. `low`:
+// how deep it lies in the water under a surfer, against a shortboard.
 // Nobody stands on a bodyboard, `body`: it is ridden on the belly, with fins on the feet.
 const boardKinds={
-  short:{hull:'short',long:.97,wide:1,back:-.60,front:.05,deck:.045},
-  mid:{hull:'short',long:1.17,wide:1.08,back:-.56,front:.12,deck:.046},
-  long:{hull:'round',long:1.15,wide:.98,back:-.50,front:.20,deck:.044},
-  soft:{hull:'round',long:1,wide:1,back:-.46,front:.20,deck:.050},
+  short:{hull:'short',low:1,long:.97,wide:1,back:-.60,front:.05,deck:.045},
+  mid:{hull:'short',low:.7,long:1.17,wide:1.08,back:-.56,front:.12,deck:.046},
+  long:{hull:'round',low:.5,long:1.15,wide:.98,back:-.50,front:.20,deck:.044},
+  soft:{hull:'round',low:.5,long:1,wide:1,back:-.46,front:.20,deck:.050},
   body:{hull:'body',long:1,wide:1,deck:.0585}};
 // Skill runs from 0, the first week, to 1. A small day brings more people who learn, a big one keeps them ashore.
 // About four in ten are women, one in three stands with the right foot in front and one in ten lies on a bodyboard.
@@ -117,14 +118,14 @@ function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,st
     for (let j=0;j<=14;j++) { goal=x+way*(j-3); if (front.time(goal)>now+later) break; }
     const ahead=Math.max(-3,Math.min(9,way*(goal-x)));
     // Turns: down the face, a long arc at the foot, up to the lip and round again. x swings along with them.
-    const phase=2*Math.PI*(t-pop-.75)/beat, settled=softly(t,pop+.1,pop+1.1), riding=settled*(1-.45*(1-swing));
+    const phase=2*Math.PI*(t-pop-.75)/beat, settled=softly(t,pop+.1,pop+1.1), riding=settled*(1-.45*(1-swing)*(1-.8*softly(t,pop+.8,pop+2.6)));
     const wave=Math.cos(phase)+.18*Math.sin(2*phase+seed);
     const want=way*Math.max(-.32*top*swing,Math.min(top,1.25*ahead+(.36+.30*skill)*top))*(1+.22*swing*settled*Math.cos(phase-.5));
     const fresh=softly(t,.35*pop,pop+.5), grip=(3.2+3.4*skill)*rideStep*fresh;
     vx+=Math.max(-grip,Math.min(grip,want-vx));
     x+=vx*rideStep;
     // The drop, and then around the middle of the face.
-    const drop=high-(high-.12)*softly(t,.25*pop,pop+.75)*(1-.25*(1-skill)), line=.42+.05*skill-.40*swing*wave-.10*(1-swing)*Math.sin(.8*t+seed);
+    const drop=high-(high-.12)*softly(t,.25*pop,pop+.75)*(1-.25*(1-skill)), line=.50+.05*skill-.38*swing*wave-.10*(1-swing)*Math.sin(.8*t+seed);
     lift=drop+(line-drop)*riding;
     push();
     const foam=front.time(x);
@@ -205,8 +206,8 @@ const pair=(x,y,z)=>[vec(-x,y,z),vec(x,y,z)];
 // close along the rail, leaves the water at the hip and swings forward low with a loose, bent arm.
 const strokePath=[
   [0,.180,-.235,.440, .80,.45,.05],[.09,.190,-.350,.365, .92,.34,.02],[.20,.205,-.440,.175, .95,.20,-.20],[.31,.200,-.450,-.050, .88,.15,-.45],
-  [.42,.175,-.380,-.280, .65,.25,-.75],[.51,.165,-.225,-.420, .60,.42,-.65],[.60,.225,-.120,-.330, .88,.36,-.25],[.72,.285,-.090,-.060, .95,.28,-.05],
-  [.84,.265,-.105,.200, .94,.30,.05],[.93,.205,-.170,.385, .85,.42,.05]];
+  [.42,.175,-.380,-.280, .70,.20,-.70],[.51,.175,-.225,-.420, .78,.26,-.58],[.60,.265,-.175,-.335, .95,.10,-.25],[.72,.325,-.160,-.060, .98,.10,-.15],
+  [.84,.290,-.135,.215, .96,.22,.02],[.93,.205,-.170,.385, .85,.42,.05]];
 function strokeAt(phase) {
   const n=strokePath.length, f=phase-Math.floor(phase), i=strokePath.findLastIndex(k=>k[0]<=f), at=j=>strokePath[(j+n)%n][0]+Math.floor(j/n);
   const [a,b,c,d]=[i-1,i,i+1,i+2], span=at(c)-at(b), u=(f-at(b))/span;
