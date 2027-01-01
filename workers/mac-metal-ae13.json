@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:48:45Z",
- "free_gb": 153,
- "gpu_now": 0,
+ "beat": "2027-01-01T23:49:21Z",
+ "free_gb": 156,
+ "gpu_now": 32,
  "gpu_10min": 54,
  "hold": null,
  "running": [
@@ -29,18 +29,9 @@
   {
    "id": "000-0-1-2336-reform-lull",
    "since": "2027-01-01T23:39:58Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 25,
    "total": 25,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-1-2325-tube-flap",
-   "since": "2027-01-01T23:42:54Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 8,
    "large": false,
    "exclusive": false
   },
@@ -61,12 +52,21 @@
    "total": 1,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-0-234753-xl-lip-cav2",
+   "since": "2027-01-01T23:48:55Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
    "id": "000-0-1-2318-peel-c-gate",
-   "up": 47,
+   "up": 66,
    "parts": 78
   },
   {
