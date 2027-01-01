@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/age-main): f55cafcd",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-age-main", "keep": true}
+ ]
+}
