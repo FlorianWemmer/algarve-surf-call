@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T20:54:47Z",
+ "updated": "2027-01-01T20:55:20Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T20:54:47Z",
+   "beat": "2027-01-01T20:55:20Z",
    "free_gb": 183,
    "gpu_now": 0,
    "gpu_10min": 9,
@@ -16,12 +16,6 @@
  "running": [],
  "waiting": [],
  "uploading": [
-  {
-   "id": "000-1946-light-v4-morning",
-   "up": 2,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "000-1951-light-v4b-morning",
    "up": 0,
@@ -255,7 +249,8 @@
    "result": "24/24 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s",
    "failed": null,
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "4822108da71af48ce8d123741a56a0ff711e042e",
    "id": "000-1946-light-v4-morning"
   },
   {
