@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:36 | 151 GB | 81 %, 69 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:36 | 151 GB | 72 %, 70 % | working |
 
 ## Running (6)
 
@@ -13,30 +13,30 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-1-2250-cinema-frame2** 28 of 28, pictures, since 23:28, mac-metal-ae13
 - **000-0-1-2318-peel-c-gate** 66 of 66 LARGE, pictures, since 23:30, mac-metal-ae13
 - **000-0-1-2325-lip-arc** 37 of 37, pictures, since 23:30, mac-metal-ae13
-- **000-0-1-2330-lcol-main** 94 of 146 LARGE, pictures, since 23:32, mac-metal-ae13
+- **000-0-1-2330-lcol-main** 146 of 146 LARGE, pictures, since 23:32, mac-metal-ae13
 - **000-0-1-2331-reform-split** 0 of 35, pictures, since 23:34, mac-metal-ae13
 
 ## Waiting (23), in order
 
-1. 000-0-1-2335-tube-open: 32 pictures
-2. 000-0-1-2336-reform-lull: 16 pictures
-3. 000-0-1-2342-lip-arc-cav: 33 pictures
-4. 000-0-1-2350-shoulder-rise: 31 pictures
-5. 000-0-2300-shoulder-cuts2: other
-6. 000-0-2320-translate-film-ride4: other
-7. 000-0-2325-tube-flap: 5 pictures
-8. 000-2221-lcol-g: 90 pictures LARGE
-9. 000-2226-grey-meas: 30 pictures
-10. 000-2227-foamlook-8: 132 pictures LARGE
-11. 000-2236-cinema-barrels-m2235: 12 pictures
-12. 000-2237-cinema-film-m2235: 21 pictures
-13. 000-2310-barrel-ref-fine: other
-14. 000-2325-aerial-v2-film: 12 pictures
-15. 000-2327-lcol-shoulder: 54 pictures
-16. 000-2331-aerial-refs: 16 pictures
-17. 000-2331-foamlook-grazing: 94 pictures LARGE
-18. 000-2335-peel-sections-gate: 64 pictures LARGE
-19. 000-2336-sand2: 19 pictures
+1. 000-0-1-2331-foamlook-grazing: 94 pictures LARGE
+2. 000-0-1-2335-tube-open: 32 pictures
+3. 000-0-1-2336-reform-lull: 16 pictures
+4. 000-0-1-2336-sand2: 19 pictures
+5. 000-0-1-2342-lip-arc-cav: 33 pictures
+6. 000-0-1-2350-shoulder-rise: 31 pictures
+7. 000-0-2300-shoulder-cuts2: other
+8. 000-0-2320-translate-film-ride4: other
+9. 000-0-2325-tube-flap: 5 pictures
+10. 000-2221-lcol-g: 90 pictures LARGE
+11. 000-2226-grey-meas: 30 pictures
+12. 000-2227-foamlook-8: 132 pictures LARGE
+13. 000-2236-cinema-barrels-m2235: 12 pictures
+14. 000-2237-cinema-film-m2235: 21 pictures
+15. 000-2310-barrel-ref-fine: other
+16. 000-2325-aerial-v2-film: 12 pictures
+17. 000-2327-lcol-shoulder: 54 pictures
+18. 000-2331-aerial-refs: 16 pictures
+19. 000-2335-peel-sections-gate: 64 pictures LARGE
 20. 000-2338-aerial-v2-gate: 90 pictures LARGE
 21. 000-2338-shoulder-rx-film: 1 pictures
 22. 007dn-holes-proof: 42 pictures
@@ -44,7 +44,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-2259-shoulder-ease: 26 of 48 parts
+- 000-0-2259-shoulder-ease: 38 of 48 parts
 - 000-0-1-2302-cinema-shore3: 0 of 6 parts
 
 ## Last 10 finished

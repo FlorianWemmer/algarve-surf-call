@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:36:13Z",
+ "beat": "2027-01-01T23:36:49Z",
  "free_gb": 151,
- "gpu_now": 81,
- "gpu_10min": 69,
+ "gpu_now": 72,
+ "gpu_10min": 70,
  "hold": null,
  "running": [
   {
@@ -48,7 +48,7 @@
    "id": "000-0-1-2330-lcol-main",
    "since": "2027-01-01T23:32:12Z",
    "stage": "pictures",
-   "done": 94,
+   "done": 146,
    "total": 146,
    "large": true,
    "exclusive": false
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "000-0-2259-shoulder-ease",
-   "up": 26,
+   "up": 38,
    "parts": 48
   },
   {
