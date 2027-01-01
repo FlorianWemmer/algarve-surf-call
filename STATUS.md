@@ -5,11 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:45 | 205 GB | 73 %, 29 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:45 | 205 GB | 30 %, 30 % | working |
 
 ## Running (2)
 
-- **007abd-foam-r9i** 7 of 53, pictures, since 16:44, mac-metal-ae13
+- **007abd-foam-r9i** 41 of 53, pictures, since 16:44, mac-metal-ae13
 - **007abf-foam-r9i** 0 of 53, pictures, since 16:44, mac-metal-ae13
 
 ## Waiting (0), in order
@@ -18,8 +18,6 @@ Nothing.
 
 ## Pictures going up
 
-- 007bq-sea-r9g: 2 of 4 parts
-- 007br-sea-r9g-wash: 0 of 1 parts
 - 007be-far6-fade-s1: 0 of 4 parts
 
 ## Last 10 finished
@@ -27,8 +25,8 @@ Nothing.
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 007be-far6-fade-s1 | 01-01 16:44 | 71 s | run.js rc=1 (results.json written; see logs/) | not yet |
-| 007br-sea-r9g-wash | 01-01 16:43 | 118 s | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 3.6 s | not yet |
-| 007bq-sea-r9g | 01-01 16:43 | 2 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s | not yet |
+| 007br-sea-r9g-wash | 01-01 16:43 | 118 s | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 3.6 s | yes |
+| 007bq-sea-r9g | 01-01 16:43 | 2 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s | yes |
 | 007abe-ww-edge | 01-01 16:42 | 3 min | 33/33 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
 | 007bq-face-normal | 01-01 16:41 | 84 s | 36/36 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
 | 007ca-seam-audit | 01-01 16:40 | 91 s | 15/15 ok, JOBS 6, adapter apple/metal-3, render mean 7.9 s | yes |
