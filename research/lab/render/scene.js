@@ -12,7 +12,10 @@
 //        AT      seconds from the break of the set's biggest wave (patches.js): opens there with the scene clock frozen
 //        ZOOM    x,y,dblclicks,wheels: close in on that point of the canvas as a person would, as the scene opens
 //        HIDE    parts not drawn: sky,land,sea,lip,heap,spray,riders,people (patches.js)
-//        RAW=1   also <out>.raw.png (the canvas pixels alone), FULL=1 the whole page, DPR (default 1)
+//        RAW=1   also <out>.raw.png (the canvas pixels alone); RAW=only nothing but that one, no picture of the page
+//        FULL=1  the whole page, DPR (default 1)
+//        FONT=net  the web font from the network, as until 1 Jan 2027 (font.js)
+//        STEADY=0  the clock of the computer, as until 1 Jan 2027 (see 5 below)
 //        TIMEOUT seconds for the picture (default 870 on SwiftShader, 180 on a card), TRACE=1 per-pass GPU times,
 //        DRAWS=1 per-draw GPU times inside the big passes (draws.js), DEBUG=1 more errors in the JSON
 // Prints one JSON line: out, route, size, when, mode, built, warm, build_s (until the picture), frame_ms (GPU ms of the main
@@ -26,24 +29,34 @@
 //    way on SwiftShader and on a fast card: only how long it takes differs.
 // 3. Dawn's shader and pipeline caches are copied from WARM into a fresh profile, and written back after a run.
 // 4. The picture is the frame with which the scene opens (or FRAMES later); then animation stops.
+// 5. STEADY (on unless STEADY=0, TRACE or DRAWS): the picture does not depend on how busy the computer is. Until 1 Jan 2027
+//    performance.now() and Date were real: the page judged the card's speed by them, opened after six seconds with what was
+//    there, and drew textures and shaders from whichever frame they had arrived by. Now the page's clocks stand on the
+//    time of its drawn frames, and no frame is drawn while a file, a picture, a pipeline or a read-back is on its way.
+//    (The two cameras one view came out with had another cause: the web font, font.js.)
+//    What is left: about one picture in ten differs in 4 to 54 pixels, most by one or two levels (one surfer's outline).
+//
+// node scene.js --serve keeps the browser open for several pictures: one JSON job per line on stdin ({id, out, route, size,
+// when, base, at, zoom, frames, ...}), one JSON line per picture on stdout. Every picture gets a fresh page with empty
+// storage. run.js uses it, and takes a picture again in a browser of its own when anything goes wrong in one that is shared.
 const fs=require('fs');const path=require('path');
-const C=require('./chrome.js'), P=require('./patches.js'), {chromium}=C.playwright();
-const env=process.env, BASE=env.BASE||'http://127.0.0.1:8766';
-const [out,spot='arrifana',size='1440x900',when='2026-12-31T11:00']=process.argv.slice(2);const [w,h]=size.split('x').map(Number);
-if (!out || !w || !h) { console.error('usage: node scene.js <out.png> [route] [WxH] [YYYY-MM-DDTHH:MM]'); process.exit(2); }
-const FRAMES=+(env.FRAMES||0), TIMEOUT=1000*(+env.TIMEOUT||C.DEFAULTS.timeout), DPR=+(env.DPR||1);
+const C=require('./chrome.js'), P=require('./patches.js'), F=require('./font.js'), {chromium}=C.playwright();
+const env=process.env, SERVE=process.argv[2]==='--serve', on=x=>!!x && x!=='0';
 const THREE_FILE=C.threePath(), THREE=THREE_FILE && fs.readFileSync(THREE_FILE,'utf8');
-const golden=env.WARM||path.join(C.KIT,'cache/warm/default-'+C.MODE);
-const {work,warm,root}=C.profile(golden,!!env.COLD);
-const at=env.AT!=null && env.AT!=='' ? +env.AT : null, hide=env.HIDE||'';
-const bad=hide.split(',').filter(x=>x && !P.PARTS.includes(x)); if (bad.length) { console.error('HIDE: unknown part '+bad.join(',')+'; parts: '+P.PARTS.join(',')); process.exit(2); }
-let ctx;
-const finish=(code)=>{ try{fs.rmSync(work,{recursive:true,force:true})}catch(_){} process.exit(code); };
-(async()=>{const t0=Date.now();const T=()=>((Date.now()-t0)/1000).toFixed(0)+'s';
+// What one picture needs. Undefined means the default.
+function job(o) {
+  const [w,h]=String(o.size||'1440x900').split('x').map(Number), at=o.at!=null && o.at!=='' ? +o.at : null, hide=o.hide||'';
+  const bad=hide.split(',').filter(x=>x && !P.PARTS.includes(x)); if (bad.length) throw new Error('HIDE: unknown part '+bad.join(',')+'; parts: '+P.PARTS.join(','));
+  if (!o.out || !w || !h) throw new Error('needs out and size WxH');
+  return {...o,w,h,at,hide,route:o.route||'arrifana',when:o.when||'2026-12-31T11:00',base:o.base||'http://127.0.0.1:8766',frames:+(o.frames||0),step:+o.step||1000/60,
+    dpr:+(o.dpr||1),timeout:1000*(+o.timeout||C.DEFAULTS.timeout),zoom:o.zoom ? String(o.zoom).split(',').map(Number) : null,steady:!on(o.trace) && !on(o.draws) && o.steady!==false && o.steady!=='0'};
+}
+
+async function picture(ctx,o,warm) {
+ const t0=Date.now(), T=()=>((Date.now()-t0)/1000).toFixed(0)+'s', {out,w,h,at,hide}=o;
  fs.mkdirSync(path.dirname(path.resolve(out)),{recursive:true});
- ctx=await chromium.launchPersistentContext(work,{...C.launchOptions(),
-   viewport:{width:w,height:h},deviceScaleFactor:DPR,isMobile:w<800,hasTouch:w<800,timezoneId:'Europe/Lisbon',locale:'en-GB'});
- const p=ctx.pages()[0]||await ctx.newPage();const log=[], nowgsl=[];let lipat=null, patchError=null;
+ const p=await ctx.newPage(); await p.setViewportSize({width:w,height:h});
+ const log=[], nowgsl=[];let lipat=null, patchError=null;
  // A page that gave up on its 3D view (a build that does not parse, a shader that fails) never takes a picture:
  // stop at once instead of waiting the whole timeout.
  let gaveUp=null, onGiveUp; const givenUp=new Promise(r=>onGiveUp=r);
@@ -51,11 +64,13 @@ const finish=(code)=>{ try{fs.rmSync(work,{recursive:true,force:true})}catch(_){
    if(/^3D view:/.test(t)&&!gaveUp){gaveUp=t.slice(0,300);onGiveUp();}
    if(/^LIPAT/.test(t)){console.log(T(),t);try{lipat=JSON.parse(t.slice(6))}catch(_){} return;}
    if(/No WGSL/.test(t))nowgsl.push(t.slice(0,300));
-   if((env.TRACE&&/^TRACE/.test(t))||(env.DRAWS&&/^TRACE DRAW/.test(t)))console.log(T(),t.slice(0,600));
+   if((on(o.trace)&&/^TRACE/.test(t))||(on(o.draws)&&/^TRACE DRAW/.test(t)))console.log(T(),t.slice(0,600));
    if(['error','warning'].includes(m.type())||/LOST|STEP/.test(t))log.push(m.type()+'@'+T()+': '+t.slice(0,200))});
  p.on('pageerror',e=>{log.push('PAGEERROR@'+T()+' '+e.message); if(/No WGSL/.test(e.message))nowgsl.push(e.message.slice(0,300));});
+ let crashed=false; p.on('crash',()=>{crashed=true;gaveUp='the page crashed';onGiveUp();});
  if (THREE) await p.route('**/three.module.min.js',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:THREE}));
  await p.route(/windy\.com|youtube|beachcam/,r=>r.fulfill({contentType:'text/html',body:'<body style="background:#33566b"></body>'}));
+ const font=await F.use(p,o.base);
  if (at!=null || hide) {
    if (at!=null) await p.addInitScript(v=>{window.__lipAt=v},at);
    await p.route('**/index.html*',async r=>{const res=await r.fetch(); let body=await res.text();
@@ -64,46 +79,121 @@ const finish=(code)=>{ try{fs.rmSync(work,{recursive:true,force:true})}catch(_){
      r.fulfill({response:res,body});});
    if (hide) await p.addInitScript(P.HIDE_IN_PAGE,hide);
  }
- await p.addInitScript(()=>localStorage.setItem('surf-profile',JSON.stringify({level:'advanced'})));
+ // Every picture starts with empty storage, also in a browser that took others before.
+ await p.addInitScript(()=>{ try { localStorage.clear(); sessionStorage.clear(); localStorage.setItem('surf-profile',JSON.stringify({level:'advanced'})); } catch(_) {} });
  // The page's clock: Lisbon time (WET in winter, WEST from April to October).
- const target=new Date(when+':00'+(when.slice(5,7)>'03'&&when.slice(5,7)<'11'?'+01:00':'+00:00')).getTime();
- await p.addInitScript(target=>{const shift=target-Date.now(),D=Date;class F extends D{constructor(...a){super(...(a.length?a:[D.now()+shift]))}static now(){return D.now()+shift}};window.Date=F},target);
- await p.addInitScript(o=>{window.__opt=o},{frames:FRAMES,step:+env.STEP||1000/60,trace:!!env.TRACE,zoom:env.ZOOM?env.ZOOM.split(',').map(Number):null});
+ const {when}=o, target=new Date(when+':00'+(when.slice(5,7)>'03'&&when.slice(5,7)<'11'?'+01:00':'+00:00')).getTime();
+ await p.addInitScript(o=>{window.__opt=o},{frames:o.frames,step:o.step,trace:on(o.trace),zoom:o.zoom,steady:o.steady,target,patience:C.GPU ? 60000 : 600000});
+ await p.addInitScript(CLOCK);
  await p.addInitScript(C.ADAPTER);
  await p.addInitScript(PASSES);
- if (env.DRAWS) await p.addInitScript(require('./draws.js'));
+ if (on(o.draws)) await p.addInitScript(require('./draws.js'));
  await p.addInitScript(OFFSCREEN);
- await p.goto(BASE+'/index.html#/'+spot,{waitUntil:'domcontentloaded'});
- let built=true;try{await Promise.race([p.waitForFunction('window.__taken!==undefined',null,{timeout:TIMEOUT,polling:GPU_POLL()}),
-   givenUp.then(()=>{throw new Error('3D view gave up')})])}catch(e){built=false}
+ let built=true;
+ try { await p.goto(o.base+'/index.html#/'+o.route,{waitUntil:'domcontentloaded',timeout:Math.min(o.timeout,120000)});
+   await Promise.race([p.waitForFunction('window.__taken!==undefined',null,{timeout:o.timeout,polling:GPU_POLL()}),
+   givenUp.then(()=>{throw new Error('3D view gave up')})]); } catch(e) { built=false; if (!gaveUp) log.unshift('WAIT '+e.message.slice(0,200)); }
  if (gaveUp) { built=false; log.unshift('GAVE UP '+gaveUp); }
  if (patchError) { built=false; log.unshift('PATCH '+patchError); }
- const first=(Date.now()-t0)/1000;
- let ms=-1, adapter=null, chrome=null;
- try { [adapter,chrome]=await p.evaluate(()=>[window.__adapter||null,navigator.userAgent.match(/Chrome\/([\d.]+)/)?.[1]||null]); } catch(_) {}
+ const first=(Date.now()-t0)/1000, only=o.raw==='only';
+ let ms=-1, adapter=null, chrome=null, held=null;
+ try { [adapter,chrome,held]=await p.evaluate(()=>[window.__adapter||null,navigator.userAgent.match(/Chrome\/([\d.]+)/)?.[1]||null,window.__held||null]); } catch(_) {}
+ // A frame that did not wait for everything is a picture that may not come out the same again.
+ if (held?.late) log.unshift('NOT STEADY a frame was drawn while still waiting for '+held.late);
  if (built) {
    const shot=await p.evaluate(()=>window.__taken);
-   ms=shot.ms;
-   if (env.RAW) fs.writeFileSync(out.replace(/\.png$/,'')+'.raw.png',Buffer.from(shot.png.split(',')[1],'base64'));
-   await p.evaluate(url=>{const c=document.getElementById('ocean');c.style.background=`url(${url}) 0 0/100% 100%`;},shot.png);
-   await p.waitForTimeout(C.GPU ? 500 : 1500);
+   if (!shot) built=false; else {
+     ms=shot.ms;
+     if (on(o.raw)) fs.writeFileSync(out.replace(/\.png$/,'')+'.raw.png',Buffer.from(shot.png.split(',')[1],'base64'));
+     if (!only) { await p.evaluate(async url=>{const i=new (window.__Image||Image)();i.src=url;await i.decode();const c=document.getElementById('ocean');c.style.background=`url(${url}) 0 0/100% 100%`;},shot.png);
+       await p.waitForTimeout(C.GPU ? 500 : 1500); }
+   }
  }
- const opts={path:out,timeout:1000*C.DEFAULTS.shot,animations:'disabled'};
- try { if (env.FULL) await p.screenshot({...opts,fullPage:true}); else { const el=await p.$('#ocean'); await (el&&built?el.screenshot(opts):p.screenshot(opts)); } }
- catch(e) { log.push('SCREENSHOT '+e.message.slice(0,200)); }
+ if (!only || !built) {
+   const opts={path:out,timeout:1000*C.DEFAULTS.shot,animations:'disabled'};
+   try { if (on(o.full)) await p.screenshot({...opts,fullPage:true}); else { const el=await p.$('#ocean'); await (el&&built?el.screenshot(opts):p.screenshot(opts)); } }
+   catch(e) { log.push('SCREENSHOT '+e.message.slice(0,200)); }
+ }
  const errors=log.filter(l=>!/favicon|windy|webcam/.test(l));
- console.log(JSON.stringify({out,route:spot,size,when,mode:C.MODE,built,warm,build_s:+first.toFixed(1),frame_ms:+(+ms).toFixed(C.GPU?2:0),
-   total_s:+((Date.now()-t0)/1000).toFixed(1),adapter,software:adapter ? C.software(adapter) : null,chrome,three:THREE_FILE?'local':'cdn',at,zoom:env.ZOOM||null,hide:hide||null,
-   frames:FRAMES,nowgsl,lipat,errors:errors.slice(0,env.DEBUG?12:6)}));
- await Promise.race([ctx.close(),new Promise(r=>setTimeout(r,1000*C.DEFAULTS.close))]);
- // A run that opened leaves its graphics caches behind for the next one; with a WARM of its own also a run that did not
- // (Dawn's entries are per shader, so a partial cache still helps the next cold start).
- if (built || env.WARM) C.keep(work,golden,root);
- finish(built ? 0 : 3)})().catch(e=>{console.log(JSON.stringify({out,route:spot,size,when,mode:C.MODE,built:false,error:'ERR '+e.message.slice(0,300)}));finish(1)});
+ const r={id:o.id,out,route:o.route,size:`${w}x${h}`,when,mode:C.MODE,built,warm,build_s:+first.toFixed(1),frame_ms:+(+ms).toFixed(C.GPU?2:0),
+   total_s:+((Date.now()-t0)/1000).toFixed(1),adapter,software:adapter ? C.software(adapter) : null,chrome,three:THREE_FILE?'local':'cdn',at,zoom:o.zoom ? o.zoom.join(',') : null,hide:hide||null,
+   frames:o.frames,font,steady:o.steady && !held?.late,nowgsl,lipat,errors:errors.slice(0,on(o.debug)?12:6)};
+ await Promise.race([p.close().catch(()=>{}),new Promise(r=>setTimeout(r,1000*C.DEFAULTS.close))]);
+ return {r,crashed};
+}
+
+const golden=env.WARM||path.join(C.KIT,'cache/warm/default-'+C.MODE);
+async function open(o,cold) {          // a browser with a profile of its own, the warm shader cache copied in
+  const {work,warm,root}=C.profile(golden,cold);
+  const ctx=await chromium.launchPersistentContext(work,{...C.launchOptions(),viewport:{width:o.w,height:o.h},deviceScaleFactor:o.dpr,isMobile:o.w<800,hasTouch:o.w<800,timezoneId:'Europe/Lisbon',locale:'en-GB'});
+  return {ctx,warm,kind:[o.w<800,o.dpr].join(),
+    async close(keep) { await Promise.race([ctx.close().catch(()=>{}),new Promise(r=>setTimeout(r,1000*C.DEFAULTS.close))]); if (keep) C.keep(work,golden,root); try { fs.rmSync(work,{recursive:true,force:true}); } catch(_) {} }};
+}
+
+async function single() {
+  const [out,route='arrifana',size='1440x900',when='2026-12-31T11:00']=process.argv.slice(2); let o;
+  try { o=job({out,route,size,when,base:env.BASE,frames:env.FRAMES,step:env.STEP,at:env.AT,zoom:env.ZOOM,hide:env.HIDE,raw:env.RAW,full:env.FULL,dpr:env.DPR,timeout:env.TIMEOUT,trace:env.TRACE,draws:env.DRAWS,debug:env.DEBUG,steady:env.STEADY}); }
+  catch(e) { console.error(e.message+'\nusage: node scene.js <out.png> [route] [WxH] [YYYY-MM-DDTHH:MM]'); process.exit(2); }
+  let b;
+  try { const t0=Date.now(); b=await open(o,on(env.COLD)); const {r}=await picture(b.ctx,o,b.warm); r.total_s=+((Date.now()-t0)/1000).toFixed(1); console.log(JSON.stringify(r));
+    // A run that opened leaves its graphics caches behind for the next one; with a WARM of its own also a run that did not
+    // (Dawn's entries are per shader, so a partial cache still helps the next cold start).
+    await b.close(r.built || !!env.WARM); process.exit(r.built ? 0 : 3);
+  } catch(e) { console.log(JSON.stringify({out,route,size,when,mode:C.MODE,built:false,error:'ERR '+e.message.slice(0,300)})); await b?.close(false); process.exit(1); }
+}
+
+// The shared browser: jobs one after another. It starts again for another kind of device, after MANY pictures, and after
+// anything that went wrong.
+async function serveJobs() {
+  const MANY=+(env.MANY||24); let b=null, n=0;
+  const lines=require('readline').createInterface({input:process.stdin});
+  for await (const line of lines) {
+    if (!line.trim()) continue;
+    let o, answer;
+    try { o=job(JSON.parse(line));
+      if (b && (b.kind!==[o.w<800,o.dpr].join() || n>=MANY)) { await b.close(true); b=null; }
+      if (!b) { b=await open(o,false); n=0; }
+      const {r,crashed}=await picture(b.ctx,o,n ? 'shared' : b.warm); n++; answer={...r,shared:n};
+      if (!r.built || crashed) { await b.close(false); b=null; }
+    } catch(e) { let id=null; try { id=JSON.parse(line).id; } catch(_) {} answer={id,built:false,error:'ERR '+e.message.slice(0,300)}; await b?.close(false); b=null; }
+    console.log(JSON.stringify(answer));
+  }
+  await b?.close(true); process.exit(0);
+}
+SERVE ? serveJobs() : single();
 
 function GPU_POLL(){ return C.GPU ? 200 : 1000; }
 
 // ---- in the page ----
+// The page's clocks and what it still waits for. Real timers go on: what they start is awaited here too.
+function CLOCK() {
+  const opt=window.__opt, real=performance.now.bind(performance), D=Date, shift=opt.target-D.now();
+  window.__realNow=real;
+  if (!opt.steady) { class F extends D{constructor(...a){super(...(a.length?a:[D.now()+shift]))}static now(){return D.now()+shift}}; window.Date=F; return; }
+  const clock=window.__clock={now:1000};           // ms, moved on by OFFSCREEN with every frame
+  performance.now=()=>clock.now;
+  class F extends D{constructor(...a){super(...(a.length?a:[F.now()]))}static now(){return Math.round(opt.target+clock.now-1000)}}; window.Date=F;
+  // On its way: files and what is made of them, pictures, pipelines, read-backs. An entry leaves two tasks after it is
+  // done, so that what follows from it (blob, then bitmap, then texture) is on the list before the list is empty.
+  const open=window.__open=new Map(); let id=0;
+  const until=(what,promise)=>{ const k=++id, go=()=>setTimeout(()=>setTimeout(()=>open.delete(k))); open.set(k,what); promise.then(go,go); return promise; };
+  const wrap=(o,name,what)=>{ const f=o?.[name]; if (f) o[name]=function(...a){ const r=f.apply(this,a); return r?.then ? until(typeof what==='function' ? what(a) : what,r) : r; }; };
+  wrap(window,'fetch',a=>'file '+String(a[0]?.url||a[0]).slice(-60));
+  for (const n of ['blob','json','arrayBuffer','text']) wrap(Response.prototype,n,n);
+  wrap(window,'createImageBitmap','bitmap');
+  wrap(window.GPUDevice?.prototype,'createRenderPipelineAsync','pipeline'); wrap(window.GPUDevice?.prototype,'createComputePipelineAsync','pipeline');
+  wrap(window.GPUBuffer?.prototype,'mapAsync','read-back');
+  const I=window.__Image=window.Image, src=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+  window.Image=function(w,h){ const i=new I(w,h);
+    Object.defineProperty(i,'src',{configurable:true,get(){return src.get.call(i)},set(v){ until('picture '+String(v).slice(-60),new Promise(r=>{ i.addEventListener('load',r,{once:true}); i.addEventListener('error',r,{once:true}); })); src.set.call(i,v); }}); return i; };
+  window.Image.prototype=I.prototype;
+  // Resolves when nothing is on its way, in a task of its own. After a minute (SwiftShader: ten) the frame goes ahead
+  // and the picture says so.
+  window.__settled=()=>new Promise(res=>{ const from=real(); (function look(){
+    if (!open.size) return res();
+    if (real()-from>opt.patience) { (window.__held??={}).late=[...new Set(open.values())].slice(0,5).join(', '); open.clear(); return res(); }
+    setTimeout(look,2); })(); });
+}
 function OFFSCREEN() {
   const C=window.GPUCanvasContext?.prototype; if (!C) return;
   const opt=window.__opt, cfg=new WeakMap(); let presented=0, ctx=null, frozen=false;
@@ -123,21 +213,25 @@ function OFFSCREEN() {
   const device=()=>ctx && cfg.get(ctx)?.device;
   // Back-pressure, as a swap chain gives it: the next animation frame waits until the graphics card has finished the last.
   const raf=window.requestAnimationFrame.bind(window);
-  let gate=Promise.resolve(), list=[], armed=false, id=0, realLast=0, virt=0, drew=false;
+  let gate=Promise.resolve(), list=[], armed=false, id=0, realLast=0, virt=0, drew=false, opened=false;
   const dead=new Set();
   const run=ts=>{
     armed=false;
     if (frozen) return;
-    const before=presented;
-    virt=realLast ? virt+(drew ? opt.step : Math.min(ts-realLast,opt.step)) : ts; realLast=ts;
-    const f=window.__frameStart=performance.now();
+    const before=presented, clock=window.__clock;
+    // Before the scene opens, a frame that drew nothing is only the page looking whether it can: how many of those there
+    // are depends on the computer, so the steady clock hardly moves for them.
+    if (clock) virt=clock.now+=drew || opened ? opt.step : .001;
+    else virt=realLast ? virt+(drew ? opt.step : Math.min(ts-realLast,opt.step)) : ts;
+    realLast=ts;
+    const f=window.__frameStart=window.__realNow();
     const now=list; list=[];
     for (const [i,cb] of now) if (!dead.has(i)) cb(virt);
     dead.clear();
     // After the microtasks of the frame (present() is one), so that its last submit counts.
     gate=new Promise(res=>queueMicrotask(()=>{ drew=presented!==before; if (drew) { window.__drawnFrame=f; window.__frameDrawn?.(); } const d=device(); (d ? d.queue.onSubmittedWorkDone() : Promise.resolve()).then(res); }));
   };
-  window.requestAnimationFrame=cb=>{ list.push([++id,cb]); if (!armed && !frozen) { armed=true; gate.then(()=>raf(run)); } return id; };
+  window.requestAnimationFrame=cb=>{ list.push([++id,cb]); if (!armed && !frozen) { armed=true; gate.then(()=>window.__settled?.()).then(()=>raf(run)); } return id; };
   window.cancelAnimationFrame=i=>{ dead.add(i); };
   // Copy the canvas now: commands already submitted are in it, later ones are not.
   async function grab() {
@@ -158,7 +252,7 @@ function OFFSCREEN() {
     const scene=document.getElementById('scene'); if (!scene) return;
     const watch=new MutationObserver(()=>{
       if (scene.classList.contains('wait') || !ctx?.__tex) return;
-      watch.disconnect();
+      watch.disconnect(); opened=true;
       let left=opt.frames;
       // ZOOM: close in on a point with double clicks and wheel turns, as a person would.
       if (opt.zoom) { const c=document.getElementById('ocean'); for (let k=0;k<opt.zoom[2];k++) c.dispatchEvent(new MouseEvent('dblclick',{clientX:opt.zoom[0],clientY:opt.zoom[1],bubbles:true}));

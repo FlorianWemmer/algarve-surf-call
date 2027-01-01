@@ -13,6 +13,10 @@ warm, and a close frame of the breaking wave (1280x720, six drawn frames) takes 
 |---|---|
 | `run.js` | the job runner: `node research/lab/render/run.js jobs.json` |
 | `scene.js` | one picture of a served page (the harness); `run.js` calls it, it also runs alone |
+| `slots.js` | slots shared by all runs on a machine: browsers, one translation, one process per build checkout |
+| `font.js` | the page's web font, the same in every picture |
+| `translate.py`, `../gpu/collect.py` | the branch's own `wgsl.py` without its fixed waits |
+| `forecast_cache.py` | the forecast of a page build, calculated once for all commits with the same engine, data and taste |
 | `chrome.js` | which Chrome, its flags for SwiftShader or the card, the warm shader cache, `--probe` |
 | `patches.js` | rewrites of the served page in flight, never of tracked files: `AT` (frozen wave clock) and `HIDE` |
 | `build_page.py` | builds `web/index.html` of a checkout with a fixed forecast and build clock |
@@ -88,7 +92,8 @@ GPU=1 node run.js jobs/round2.json
 | `frames` | drawn frames after the opening before the picture | 0 |
 | `step` | ms the page sees between drawn frames | 16.7 |
 | `hide` | parts not drawn: `sky,land,sea,lip,heap,spray,riders,people` | none |
-| `raw` | also `<out>.raw.png`, the canvas alone without the page's overlays | false |
+| `raw` | `true`: also `<out>.raw.png`, the canvas alone without the page's overlays. `"only"`: nothing but that one, the quickest | false |
+| `exclusive` | taken after all others and alone, as `trace` and `draws` are, for times nothing else disturbs | false |
 | `out` | file under OUT | `<name>.png` |
 | `name`, `full`, `dpr`, `timeout`, `cold`, `trace`, `draws` | label; whole page; pixel ratio; seconds; no warm cache; GPU time per pass; per draw | |
 | `dir` | instead of `build`: a folder that is already a checkout, used as it is (uncommitted changes too); its page is rebuilt every run | |
@@ -117,8 +122,10 @@ Examples in `jobs/`:
 
 ## What run.js does per build
 
-1. Resolves the build (`git fetch origin` once when a job names a branch, or a commit that is not here; `FETCH=0` never).
-2. Checks it out in a cached worktree, `cache/wt/<sha>`, detached.
+1. Resolves the build (fetches `main` and `gpu/*` once when a job names a branch, or a commit that is not here; `FETCH=0`
+   never). Never a plain `git fetch origin`: `claude/mac-renders` holds gigabytes of pictures.
+2. Checks it out in a cached worktree, `cache/wt/<sha>`, detached. Several runs may share it: one at a time builds or
+   translates there, and a kept translation is given out from memory by the run that made it, never left in the checkout.
 3. Builds the page with `build_page.py`: `python3 surf.py rebuild` with three things held still, so that every machine
    builds the same page. Afterwards `shared/` is put back as the commit has it.
    - **The forecast.** `data/raw/latest.json` is not in git: a fresh clone would fetch a new forecast, with other
@@ -127,14 +134,34 @@ Examples in `jobs/`:
    - **The build clock.** The page keeps wave character, rhythm and crowds only for the week after the build, and the
      learned corrections depend on its date. `NOW` is 2026-12-31T12:00 unless set; `NOW=real` takes the computer's clock.
    - **The official sea warnings** (`data/raw/warnings.json`, not in git) are left out; `WARNINGS=keep` uses them.
+   - The forecast itself comes from `forecast_cache.py` when the engine, its data and the group's taste are the same
+     (the page is byte for byte the one built without; `FORECAST_CACHE=0` calculates it every time).
    - A build is redone only when the commit, `NOW`, `RUN` or `build_page.py` changes (`cache/built/`).
 4. Serves `web/` on a free port of 127.0.0.1.
-5. Keeps a warm shader cache per build and mode, `cache/warm/<sha>-<mode>`. A new build starts from the newest cache of
+5. Keeps a warm shader cache: with `GPU=1` one for all builds, `cache/warm/shared-gpu`, on SwiftShader one per build,
+   `cache/warm/<sha>-<mode>`. There a new build starts from the newest cache of
    the same mode (Dawn keeps one entry per shader, so a neighbouring commit's cache already holds most programs). On
    SwiftShader the first picture of a build with no cache at all runs alone; the others then start warm. Cold, a phone
    view took 393 s on the reference machine, warm 125 s.
-6. Runs `JOBS` jobs at once: by default one per graphics card with `GPU=1`, half the cores without. Every browser runs in
-   its own process group and is killed after its timeout plus a margin.
+6. Runs `JOBS` pictures at once: by default one per graphics card with `GPU=1`, half the cores without. Every browser
+   runs in its own process group and is killed after its timeout plus a margin. Translations go beside the pictures.
+7. With `GPU=1` a browser takes up to 24 pictures, one after another, each in a page of its own with empty storage
+   (`SHARED=0`: a browser for every picture, as before). A picture that goes wrong there is taken again in a browser of
+   its own, and a warning says so. Jobs with `cold`, `trace`, `draws`, `env` or `WRAP` always have their own.
+
+## The same picture every time
+
+Until 1 Jan 2027 one view of one build came out as different pictures. Two causes, both gone:
+- **The web font** (85 to 100% of the pixels). It came from Google before or after the page measured its words, and the
+  camera is framed by what the words leave free. Now it is there before the page's first script (`font.js`). Most
+  pictures before had been framed without the font, so **compare a picture only with one taken by the same kit**:
+  render the base again once.
+- **The computer's clock** (few pixels): see 5 in the header of `scene.js`.
+
+On the M3 Pro, ten views taken five times each while the computer was overloaded (load 33 to 40 on 11 cores): 48 of 50
+pictures byte for byte the same, and the same as those of a browser of their own. The other two differed in a few dozen
+pixels round one surfer; that happens in about one picture in ten or twenty and comes from the card. Read a change in
+fewer than 100 pixels as none, or take the picture again.
 
 ## Results
 
@@ -192,7 +219,8 @@ What differs on a card:
 
 ## On a machine shared with other agents
 
-`JOBS` limits the browsers of one run. To share a queue with other runs, put a lock in front of every browser:
+`JOBS` limits the pictures at once of one run. Runs with the same `SLOTS` folder (default: one in the system's temporary
+folder) share `GPU_SLOTS` between them, lower `PRIO` first. To share with something else, put a lock in front of every browser:
 `WRAP="flock /path/to/lockfile" node run.js jobs.json` (`flock` is part of Linux; on macOS `brew install flock`).
 
 ## Notes

@@ -75,8 +75,9 @@ def main(checkout, three, slangc, check=False):
     exec(compile(ast.Module(tree.body[:-1], []), str(script), "exec"), wgsl.__dict__)
     slow, tools, walked = wgsl.collect, slang_cache(slangc), []
     wgsl.subprocess = tools
-    sys.path.insert(0, str(KIT.parent / "gpu"))
-    import collect
+    sys.path[:0] = [str(KIT.parent / "gpu"), str(KIT)]
+    import collect, forecast_cache
+    forecast_cache.install(sys.modules["model"])            # replay.py, which wgsl.py imports, has loaded the engine
 
     def fast(module):
         found = collect.collect(wgsl, module)

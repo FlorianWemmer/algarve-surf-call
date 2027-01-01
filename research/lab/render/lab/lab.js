@@ -113,6 +113,7 @@ function labPatch(body){
  await p.addInitScript(target=>{const shift=target-Date.now(),D=Date;class F extends D{constructor(...a){super(...(a.length?a:[D.now()+shift]))}static now(){return D.now()+shift}};window.Date=F},target);
  await p.addInitScript(o=>{window.__opt=o},opt);
  if (opt.trace) await p.addInitScript(PASSES);
+ await require('../font.js').use(p,BASE);
  await p.addInitScript(SHIM);
  await p.addInitScript(LAB);
  await p.goto(BASE+'/index.html#/'+spot,{waitUntil:'domcontentloaded'});

@@ -42,7 +42,10 @@ def main(checkout):
             shutil.copyfileobj(f, g)
     sys.path.insert(0, str(checkout / "engine"))
     os.chdir(checkout)
-    import session, trip
+    import model, session, trip
+    sys.path.insert(1, str(Path(__file__).resolve().parent))
+    import forecast_cache
+    forecast_cache.install(model)
     if os.environ.get("WARNINGS") != "keep":
         # Official sea warnings (data/raw/warnings.json, fetched by `surf.py update`) are not in git either: without them
         # every machine builds the same page. WARNINGS=keep uses the file.

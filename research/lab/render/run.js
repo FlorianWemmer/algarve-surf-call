@@ -9,7 +9,7 @@
 //   {"build": "<commit, branch or tag>" or a list of them (one job per build, out under <build>/),
 //    "route": "amado?h=16", "size": "1280x720", "clock": "2026-12-31T16:30",
 //    "at": -4.15, "zoom": "645,300,2,0", "frames": 6, "step": 400, "hide": "sky,land", "raw": true, "out": "r2/x.png",
-//    "full", "dpr", "timeout", "cold", "trace", "draws", "name", "env": {...},
+//    "full", "dpr", "timeout", "cold", "trace", "draws", "name", "env": {...},   ("raw": "only": no picture of the page, the quickest)
 //    "dir": "/path/to/a/checkout" instead of build (used as it is, page rebuilt), "base": "http://..." (a served page: no build)}
 //   {"type": "translate", "build": "...", "keep": false}   web/gpu/shaders.json from the GLSL of that commit, and its hash
 //                                                          (translate.py, about 20 s; "walk": "old" for the branch's wgsl.py alone)
@@ -23,20 +23,25 @@
 //      GPU=1   the real graphics card; CHROME, GPU_ARGS, CHROME_ARGS: see chrome.js
 //      THREE   three.module.min.js r160 (default cache/three.module.min.js)   SLANGC  slangc (default cache/slang/bin/slangc)
 //      NOW, RUN  build clock and forecast pull of the page (build_page.py)    TIMEOUT seconds per picture (overrides the mode's)
-//      FETCH=0 never git fetch (default: fetch once when a job names a branch, or a commit that is not here)
+//      FETCH=0 never git fetch (default: fetch once when a job names a branch, or a commit that is not here; the code
+//              branches only, never claude/mac-renders with its gigabytes of pictures)
+//      SLOTS   a folder shared by all runs on this machine (slots.js): GPU_SLOTS pictures at once among them (default JOBS),
+//              one translation at a time, PRIO says whose turn is first (lower first, default 5)
+//      SHARED=0  a browser for every picture (default with GPU=1: a browser takes up to 24 of them, one after another)
 //      TRANSLATE=old  every translation with the branch's own wgsl.py alone, waits and all (4 minutes more)
 //      WRAP    a command put before every browser run, e.g. "flock /path/to/lock" on a machine shared with others
 //      PYTHON  python with playwright for translations (default python3)
 //      DRY=1   check out, build and serve every page and check what translations need, without a browser
 //      ALLOW_SOFTWARE=1  with GPU=1, go on even if Chrome finds no hardware adapter (it stops otherwise)
 const fs=require('fs'), path=require('path'), os=require('os'), http=require('http'), crypto=require('crypto'), {spawn,execFileSync}=require('child_process');
-const C=require('./chrome.js');
+const C=require('./chrome.js'), S=require('./slots.js');
 const KIT=__dirname, ROOT=path.resolve(KIT,'../../..'), env=process.env;
 const CACHE=path.resolve(env.CACHE||path.join(KIT,'cache'));
 const STAMP=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
 const OUT=path.resolve(env.OUT||path.join(KIT,'out',STAMP));
 const JOBS=Math.max(1,+(env.JOBS||C.defaultJobs()));
 const NOW=env.NOW||'2026-12-31T12:00', RUN=env.RUN||'2026-12-29T1250';
+const GPU_SLOTS=Math.max(1,+(env.GPU_SLOTS||JOBS)), PRIO=env.PRIO||'5', SHARED=C.GPU && env.SHARED!=='0';
 const WRAP=(env.WRAP||'').split(/\s+/).filter(Boolean);
 const PYTHON=env.PYTHON||'python3';
 const DRY=!!env.DRY && env.DRY!=='0';
@@ -47,16 +52,20 @@ const sha256=b=>crypto.createHash('sha256').update(b).digest('hex');
 // ---------- git ----------
 const git=(args,opts={})=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','pipe'],...opts}).trim();
 const revParse=(x,repo=ROOT)=>{ try { return git(['-C',repo,'rev-parse','--verify','--quiet',x+'^{commit}']); } catch(_) { return null; } };
-let fetched=false;
-function fetchAll() {
-  if (fetched || env.FETCH==='0') return; fetched=true;
-  try { git(['-C',ROOT,'fetch','-q','origin'],{timeout:600000}); say('git fetch origin'); } catch(e) { say('git fetch failed, using the commits that are here:',(e.stderr||e.message).toString().trim().slice(0,200)); }
+const CODE=['+refs/heads/main:refs/remotes/origin/main','+refs/heads/gpu/*:refs/remotes/origin/gpu/*'];
+let fetched=false; const named=new Set();
+function fetchAll(b='') {
+  if (env.FETCH==='0') return;
+  const fetch=(what,refs)=>{ try { git(['-C',ROOT,'fetch','-q','--no-tags','origin',...refs],{timeout:600000}); say('git fetch origin '+what); } catch(e) { say(`git fetch of ${what} failed, using the commits that are here:`,(e.stderr||e.message).toString().trim().slice(0,200)); } };
+  if (!fetched) { fetched=true; fetch('main gpu/*',CODE); }
+  const name=b.replace(/^origin\//,''), other=/^[\w./-]+$/.test(name) && !/^(main$|gpu\/)/.test(name) && !/^[0-9a-f]{7,40}$/i.test(name);
+  if (other && !named.has(name)) { named.add(name); fetch(name,[`+refs/heads/${name}:refs/remotes/origin/${name}`]); }
 }
 function resolve(b) {
   const sha=/^[0-9a-f]{7,40}$/i.test(b), local=/^HEAD([~^]\d*)*$/.test(b);
-  if (!sha && !local) fetchAll();            // a branch moves: take where it is now
+  if (!sha && !local) fetchAll(b);           // a branch moves: take where it is now
   let r=revParse(b);
-  if (!r && !local) { fetchAll(); r=revParse(b)||revParse('origin/'+b); }
+  if (!r && !local) { fetchAll(b); r=revParse(b)||revParse('origin/'+b); }
   if (!r && /^[0-9a-f]{40}$/i.test(b) && env.FETCH!=='0') { try { git(['-C',ROOT,'fetch','-q','origin',b],{timeout:600000}); r=revParse(b); } catch(_) {} }
   if (!r) throw new Error('unknown build: '+b);
   return r;
@@ -72,11 +81,12 @@ function buildState(sha,name,local) {
     warm:env.WARM||path.join(CACHE,'warm',tag+'-'+C.MODE)});
   const s=builds.get(key); s.names.add(name); return s;
 }
+const children=new Set();
 function run(cmd,args,opts,logFile,killAfter,wrap=false) {
   // A child in its own process group, so that a timeout also ends its browser. Resolves {code, out, seconds}.
   return new Promise(res=>{
     const start=Date.now(), full=[...(wrap ? WRAP : []),cmd,...args];
-    const ch=spawn(full[0],full.slice(1),{...opts,detached:true,stdio:['ignore','pipe','pipe']});
+    const ch=spawn(full[0],full.slice(1),{...opts,detached:true,stdio:['ignore','pipe','pipe']}); children.add(ch); ch.on('close',()=>children.delete(ch));
     let out='', timer=null, killed=false;
     const log=logFile ? fs.createWriteStream(logFile) : null;
     ch.stdout.on('data',d=>{ out+=d; log?.write(d); });
@@ -87,22 +97,36 @@ function run(cmd,args,opts,logFile,killAfter,wrap=false) {
   });
 }
 const memo=new Map(), once=(k,f)=>{ if (!memo.has(k)) memo.set(k,f()); return memo.get(k); };
+// Several runs on one machine may want the same build: one at a time makes its checkout, its page, its translation.
+async function alone(s,work) { const release=await S.take('build-'+s.tag,1,PRIO); try { return await work(); } finally { release(); } }
 function checkout(s) {
-  return once('co:'+s.key,async()=>{
-    if (s.local) return s.dir;
+  return once('co:'+s.key,async()=>s.local ? s.dir : alone(s,()=>{
+    // Left alone when it is as the commit has it: another run may be serving it.
+    const clean=()=>{ try { return git(['-C',s.dir,'rev-parse','HEAD'])===s.sha && !git(['-C',s.dir,'status','--porcelain','-uno']); } catch(_) { return false; } };
     if (fs.existsSync(path.join(s.dir,'.git'))) {
-      git(['-C',s.dir,'checkout','-q','--detach',s.sha]); git(['-C',s.dir,'reset','-q','--hard',s.sha]);
+      if (!clean()) { git(['-C',s.dir,'checkout','-q','--detach','-f',s.sha]); git(['-C',s.dir,'reset','-q','--hard',s.sha]); }
     } else {
       try { git(['-C',ROOT,'worktree','prune']); } catch(_) {}
       fs.rmSync(s.dir,{recursive:true,force:true}); fs.mkdirSync(path.dirname(s.dir),{recursive:true});
       git(['-C',ROOT,'worktree','add','-q','--detach',s.dir,s.sha]);
     }
     return s.dir;
-  });
+  }));
 }
 function page(s) {
   return once('page:'+s.key,async()=>{
     await checkout(s);
+    await alone(s,()=>built(s));
+    // The translation as this commit has it, or as this run has made it (translate with keep), from memory: in the
+    // checkout another run may be translating.
+    const own=s.local ? null : ['/gpu/shaders.json',()=>s.shaders ??= committed(s)];
+    s.server=await serve(path.join(s.dir,'web'),own);
+    s.base='http://127.0.0.1:'+s.server.address().port;
+    return s.base;
+  });
+}
+const committed=s=>{ try { return execFileSync('git',['-C',s.dir,'show',(s.sha||'HEAD')+':web/gpu/shaders.json'],{maxBuffer:1<<30,stdio:['ignore','pipe','ignore']}); } catch(_) { return null; } };
+async function built(s) {
     // Built once per commit, forecast pull, build clock and build script; again only when one of them changes.
     // A folder is built every run: its files may have changed.
     const key=JSON.stringify({sha:s.sha,now:NOW,run:RUN,script:sha256(fs.readFileSync(path.join(KIT,'build_page.py')))});
@@ -114,20 +138,18 @@ function page(s) {
       if (r.code!==0) throw new Error(`page build of ${s.tag} failed (exit ${r.code}), see logs/build-${s.tag}.log`);
       s.build_s=r.seconds; if (!s.local) fs.writeFileSync(mark,key);
     }
-    s.server=await serve(path.join(s.dir,'web'));
-    s.base='http://127.0.0.1:'+s.server.address().port;
-    return s.base;
-  });
 }
 const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json',
   '.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.wasm':'application/wasm','.bin':'application/octet-stream'};
-function serve(root) {
+function serve(root,own) {
   return new Promise((res,rej)=>{
     const s=http.createServer((q,r)=>{
       let p; try { p=decodeURIComponent(new URL(q.url,'http://x').pathname); } catch(_) { r.writeHead(400); return r.end(); }
       if (p.endsWith('/')) p+='index.html';
       const f=path.join(root,path.normalize(p));
       if (!f.startsWith(root)) { r.writeHead(403); return r.end(); }
+      const body=own && p===own[0] ? own[1]() : null;
+      if (body) { r.writeHead(200,{'content-type':'application/json','content-length':body.length,'cache-control':'no-store','access-control-allow-origin':'*'}); return r.end(q.method==='HEAD' ? undefined : body); }
       fs.stat(f,(e,st)=>{
         if (e || !st.isFile()) { r.writeHead(404); return r.end('not found'); }
         r.writeHead(200,{'content-type':TYPES[path.extname(f).toLowerCase()]||'application/octet-stream','content-length':st.size,'cache-control':'no-store','access-control-allow-origin':'*'});
@@ -140,7 +162,9 @@ function serve(root) {
 }
 // A build that has no warm cache yet starts from the newest one of the same mode: Dawn keeps its entries per shader,
 // so most of the programs of a neighbouring commit are already compiled.
+// With shared browsers there is one warm cache for all builds: what two of them have in common is there once.
 function seedWarm(s) {
+  if (SHARED && !env.WARM) s.warm=path.join(CACHE,'warm','shared-'+C.MODE);
   if (C.has(s.warm)) return 'warm';
   const dir=path.join(CACHE,'warm');
   const seeds=fs.existsSync(dir) ? fs.readdirSync(dir).filter(d=>d.endsWith('-'+C.MODE) && C.has(path.join(dir,d)))
@@ -193,18 +217,62 @@ function childEnv(j,base,warm) {
 const lastJson=out=>{ const l=out.split('\n').filter(x=>x.startsWith('{')).pop(); try { return l ? JSON.parse(l) : null; } catch(_) { return null; } };
 const exists=f=>fs.existsSync(f);
 
-async function render(j,s) {
-  const base=j.base||env.BASE||await page(s), warm=s ? s.warm : env.WARM||path.join(CACHE,'warm','base-'+C.MODE);
-  const png=path.join(OUT,j.out); fs.mkdirSync(path.dirname(png),{recursive:true});
-  const e=childEnv(j,base,warm), limit=(+e.TIMEOUT||C.DEFAULTS.timeout)+(C.GPU ? 90 : 180);
-  const r=await run('node',[path.join(KIT,'scene.js'),png,j.route,j.size,j.clock],{cwd:ROOT,env:e},path.join(OUT,'logs',j.name.replace(/\//g,'_')+'.log'),limit,true);
-  const scene=lastJson(r.out)||{};
-  const files=[png,png.replace(/\.png$/,'')+'.raw.png'].filter(exists).map(f=>path.relative(OUT,f));
-  const warnings=[];
+// A browser that takes several pictures (scene.js --serve), in a slot of the machine. Every picture has a page of its own
+// with empty storage; on 1 Jan 2027 the pictures were byte for byte those of a browser of their own.
+const SHOT=['at','zoom','frames','step','hide','raw','full','dpr','timeout','debug'];
+const fits=j=>SHARED && j.type==='render' && !WRAP.length && !j.trace && !j.draws && !j.cold && !Object.keys(j.env||{}).length;
+const kind=j=>[+String(j.size).split('x')[0]<800,j.dpr||1].join();
+class Browser {
+  constructor(release) {
+    this.release=release; this.kind=null; this.taken=0; this.buf=''; this.answer=null; this.tail='';
+    const e={...env,WARM:env.WARM||path.join(CACHE,'warm','shared-'+C.MODE)}; for (const k of [...Object.values(KNOBS),'BASE']) delete e[k];
+    this.child=spawn('node',[path.join(KIT,'scene.js'),'--serve'],{cwd:ROOT,env:e,detached:true,stdio:['pipe','pipe','pipe']});
+    this.child.stdin.on('error',()=>{});
+    this.child.stdout.on('data',d=>{ this.buf+=d; for (let n; (n=this.buf.indexOf('\n'))>=0;) { const l=this.buf.slice(0,n); this.buf=this.buf.slice(n+1);
+      if (l.startsWith('{')) { try { const a=JSON.parse(l); this.answer?.(a); } catch(_) {} } else this.tail=(this.tail+l+'\n').slice(-4000); } });
+    this.child.stderr.on('data',d=>{ this.tail=(this.tail+d).slice(-4000); });
+    this.gone=new Promise(r=>{ this.child.on('close',r); this.child.on('error',r); }).then(()=>{ this.ended=true; this.answer?.({built:false,error:'the shared browser ended'}); this.release(); });
+  }
+  async take(job,limit) {
+    let timer; this.taken++;
+    const a=await new Promise(res=>{ if (this.ended) return res({built:false,error:'the shared browser ended'}); this.answer=res; timer=setTimeout(()=>res({built:false,killed:true,error:`no picture after ${limit} s`}),limit*1000); this.child.stdin.write(JSON.stringify(job)+'\n'); });
+    clearTimeout(timer); this.answer=null;
+    if (a.killed) this.kill();
+    return a;
+  }
+  kill() { try { process.kill(-this.child.pid,'SIGKILL'); } catch(_) {} }
+  close() { this.child.stdin.end(); setTimeout(()=>{ if (!this.ended) this.kill(); },20000).unref(); return this.gone; }
+}
+const browsers=new Set();
+// Stopped from outside (the farm's time limit, Ctrl-C): no browser and no slot stays behind.
+process.on('exit',()=>{ for (const b of browsers) if (!b.ended) b.kill(); for (const c of children) try { process.kill(-c.pid,'SIGKILL'); } catch(_) {} });
+for (const x of ['SIGTERM','SIGINT','SIGHUP']) process.on(x,()=>{ say('stopped by '+x); process.exit(143); });
+async function render(j,s,b) {
+  const base=j.base||env.BASE||await page(s);
+  const png=path.join(OUT,j.out), raw=png.replace(/\.png$/,'')+'.raw.png', only=j.raw==='only', log=path.join(OUT,'logs',j.name.replace(/\//g,'_')+'.log'); fs.mkdirSync(path.dirname(png),{recursive:true});
+  const limit=(+(j.timeout||env.TIMEOUT)||C.DEFAULTS.timeout)+(C.GPU ? 90 : 180), warnings=[];
+  let scene=null, r=null;
+  if (b) {
+    const start=Date.now(), shot=Object.fromEntries(SHOT.filter(k=>j[k]!=null && j[k]!==false && j[k]!=='').map(k=>[k,j[k]===true ? 1 : j[k]]));
+    if (env.TIMEOUT && !j.timeout) shot.timeout=+env.TIMEOUT;
+    scene=await b.take({id:j.i,out:png,route:j.route,size:j.size,when:j.clock,base,...shot},limit);
+    fs.writeFileSync(log,JSON.stringify(scene)+'\n'+b.tail);
+    r={seconds:+((Date.now()-start)/1000).toFixed(1),code:scene.built ? 0 : 3,killed:!!scene.killed};
+    // Anything wrong in a shared browser: once more in one of its own, which has the last word. A page that gave up on its 3D view would do so again.
+    if (!scene.built && !/^GAVE UP (?!the page crashed)|^PATCH/.test(scene.errors?.[0]||'') || scene.built && scene.steady===false) {
+      warnings.push(`taken again in a browser of its own: ${(scene.error||scene.errors?.[0]||'not steady').slice(0,160)}`); scene=null; }
+  }
+  if (!scene) {
+    const warm=env.WARM||path.join(CACHE,'warm',SHARED ? 'shared-'+C.MODE : s ? s.tag+'-'+C.MODE : 'base-'+C.MODE);
+    r=await run('node',[path.join(KIT,'scene.js'),png,j.route,j.size,j.clock],{cwd:ROOT,env:childEnv(j,base,warm)},log,limit,true);
+    scene=lastJson(r.out)||{};
+  }
+  const files=[png,raw].filter(exists).map(f=>path.relative(OUT,f));
   if (scene.nowgsl?.length) warnings.push(`No WGSL: ${scene.nowgsl.length} message(s); translate this build (type "translate")`);
   if (C.GPU && scene.software===true) warnings.push('GPU=1 but the page got a software adapter: check GPU_ARGS / --probe');
+  if (/^the fallback/.test(scene.font||'')) warnings.push('without the web font: '+scene.font);
   if (r.killed) warnings.push(`killed after ${limit} s`);
-  return {ok:!!scene.built && files.includes(j.out),seconds:r.seconds,exit:r.code,files,warnings,scene};
+  return {ok:!!scene.built && files.includes(path.relative(OUT,only ? raw : png)),seconds:r.seconds,exit:r.code,files,warnings,scene};
 }
 // translate.py first: the same wgsl.py, without its fixed waits. If it can not collect the shaders, the branch's own
 // wgsl.py runs as before 1 Jan 2027, and the result says so. One quick translation at a time: it keeps all cores busy.
@@ -213,7 +281,8 @@ const walksQuick=j=>j.walk!=='old' && env.TRANSLATE!=='old';
 async function wgsl(j,dir,three,restore) {
   const logs=path.join(OUT,'logs',j.name.replace(/\//g,'_')), own=()=>run(PYTHON,['research/lab/gpu/wgsl.py',three,SLANGC],{cwd:dir,env},logs+(walksQuick(j) ? '-old' : '')+'.log',+(j.timeout||3600),true);
   if (!walksQuick(j)) return {...await own(),walk:'old'};
-  const r=await run(PYTHON,[path.join(KIT,'translate.py'),dir,three,SLANGC],{cwd:dir,env},logs+'.log',300,true);
+  const turn=await S.take('translate',1,PRIO);
+  const r=await run(PYTHON,[path.join(KIT,'translate.py'),dir,three,SLANGC],{cwd:dir,env},logs+'.log',300,true).finally(turn);
   if (quick===j) quick=null;
   if (r.code===0 || r.code===4) return {...r,walk:'quick'};
   const why=r.code===5 ? 'this branch has a walk of its own in wgsl.py' : `translate.py ${r.killed ? 'took over 300 s' : 'failed (exit '+r.code+')'}, see its log`;
@@ -224,18 +293,24 @@ async function translate(j,s) {
   const three=C.threePath();
   if (!three) throw new Error('translate needs three.module.min.js r160: env THREE or cache/three.module.min.js (README)');
   if (!exists(SLANGC)) throw new Error('translate needs slangc 2026.24.2: env SLANGC or cache/slang/bin/slangc (README)');
-  const dir=await checkout(s), file=path.join(dir,'web/gpu/shaders.json'), before=exists(file) ? fs.readFileSync(file) : null;
-  const restore=always=>{ if ((always || !j.keep) && before) fs.writeFileSync(file,before); };
+  const dir=await checkout(s);
+  return s.local ? translateIn(j,s,dir,three) : alone(s,()=>translateIn(j,s,dir,three));
+}
+async function translateIn(j,s,dir,three) {
+  const file=path.join(dir,'web/gpu/shaders.json'), before=s.local ? exists(file) ? fs.readFileSync(file) : null : committed(s);
+  if (!s.local && before) fs.writeFileSync(file,before);           // whatever a run that was stopped left there
+  // keep: in a folder of somebody's the file stays; of a cached checkout only this run's server gives out the new one.
+  const restore=always=>{ if (always || !j.keep || !s.local) before ? fs.writeFileSync(file,before) : fs.rmSync(file,{force:true}); };
   const r=await wgsl(j,dir,three,restore);
-  let committed=null; try { committed=execFileSync('git',['-C',dir,'show',(s.sha||'HEAD')+':web/gpu/shaders.json'],{maxBuffer:1<<30}); } catch(_) {}
+  const was=committed(s);
   if (r.code!==0) { restore();
     return {ok:false,seconds:r.seconds,exit:r.code,walk:r.walk,warnings:['wgsl.py failed, see the log',r.why].filter(Boolean),tail:r.out.trim().split('\n').slice(-5)}; }
-  const made=fs.readFileSync(file), json=JSON.parse(made), old=committed ? JSON.parse(committed) : {};
+  const made=fs.readFileSync(file), json=JSON.parse(made), old=was ? JSON.parse(was) : {};
   const keys=Object.keys(json).filter(k=>k!=='source'), had=Object.keys(old).filter(k=>k!=='source');
   const dest=path.join(OUT,j.out); fs.mkdirSync(path.dirname(dest),{recursive:true}); fs.copyFileSync(file,dest);
-  restore();
-  const same=committed ? sha256(made)===sha256(committed) : false;
-  return {ok:true,seconds:r.seconds,exit:r.code,walk:r.walk,files:[j.out],sha256:sha256(made),committed_sha256:committed ? sha256(committed) : null,same_as_commit:same,
+  restore(); if (j.keep) s.shaders=made;
+  const same=was ? sha256(made)===sha256(was) : false;
+  return {ok:true,seconds:r.seconds,exit:r.code,walk:r.walk,files:[j.out],sha256:sha256(made),committed_sha256:was ? sha256(was) : null,same_as_commit:same,
     source:json.source,committed_source:old.source||null,programs:keys.length,added:keys.filter(k=>!(k in old)).length,removed:had.filter(k=>!(k in json)).length,
     kept:!!j.keep,warnings:same ? [r.why].filter(Boolean) : [r.why,'shaders.json of this commit is not what its GLSL translates to'+(j.keep ? ' (kept: the pictures of this build in this run use the new one)' : '')].filter(Boolean),
     tail:r.out.trim().split('\n').slice(-2)};
@@ -267,7 +342,7 @@ async function dry(j,s) {
 // ---------- results ----------
 const results={kit:'research/lab/render',started:new Date(t0).toISOString(),finished:null,
   machine:{platform:process.platform,arch:process.arch,os:os.release(),cpus:os.cpus().length,cpu:os.cpus()[0]?.model,memory_gb:Math.round(os.totalmem()/2**30),node:process.version,gpus:C.gpuCount()},
-  settings:{mode:C.MODE,jobs:JOBS,now:NOW,run:RUN,timeout:+env.TIMEOUT||C.DEFAULTS.timeout,chrome:env.CHROME||'playwright chromium',args:C.args(),three:C.threePath() ? 'local' : 'cdn',kit_commit:revParse('HEAD')},
+  settings:{mode:C.MODE,jobs:JOBS,gpu_slots:GPU_SLOTS,shared_browsers:SHARED,now:NOW,run:RUN,timeout:+env.TIMEOUT||C.DEFAULTS.timeout,chrome:env.CHROME||'playwright chromium',args:C.args(),three:C.threePath() ? 'local' : 'cdn',kit_commit:revParse('HEAD')},
   builds:{},jobs:[]};
 function save() {
   results.builds=Object.fromEntries([...builds.values()].map(s=>[s.key,{sha:s.sha,names:[...s.names],dir:s.local||path.relative(ROOT,s.dir),base:s.base||null,build_s:s.build_s??null,warm:s.warmState||null}]));
@@ -307,46 +382,67 @@ async function main() {
     if (pr.software!==false && !env.ALLOW_SOFTWARE) { save(); say('GPU=1, but WebGPU has no hardware adapter here (see --probe; GPU_ARGS, CHROME). ALLOW_SOFTWARE=1 runs anyway.'); process.exit(2); }
   }
   save();
-  const queue=jobs.slice(), running=new Set();
-  let done=0;
+  // Translations go beside the pictures and take no slot of theirs. Pictures run in JOBS lanes; a lane keeps its browser
+  // from one picture to the next, prefers the kind of page it has open, and gives its slot away when a more urgent run
+  // on this machine waits for one. Pictures whose times are wanted (trace, draws, exclusive) come last, each alone.
+  const queue=jobs.slice(), alone=j=>!!(j.trace || j.draws || j.exclusive), renders=j=>j.type!=='translate';
+  let done=0, active=0, still=0, wake=()=>{}, change=new Promise(r=>wake=r);
+  const changed=()=>{ const w=wake; change=new Promise(r=>wake=r); w(); };
   const eligible=j=>{
-    const s=j.key && builds.get(j.key); if (!s) return true;
+    const s=j.key && builds.get(j.key);
     if (j.type==='translate') return !s.translating && !(quick && walksQuick(j));
-    if (s.translatesLeft>0) return false;                         // a translation changes shaders.json under the server
+    if (still || alone(j) && active) return false;
+    if (!s) return true;
+    if (s.translatesLeft>0) return false;                         // its pictures are of the translated build
     if (j.type==='render' && !C.GPU && s.warmState==='cold' && !s.gateDone) return !s.gate;   // a cold build: first picture alone
     return true;
   };
-  await new Promise(finished=>{
-    pump=()=>{
-      while (running.size<JOBS && queue.length) {
-        let k=queue.findIndex(eligible);
-        if (k<0) { if (running.size) break; k=0; }
-        const j=queue.splice(k,1)[0], s=j.key && builds.get(j.key);
-        if (s && j.type==='translate') { s.translating=true; if (walksQuick(j)) quick=j; }
-        if (s && j.type==='render' && !C.GPU && s.warmState==='cold' && !s.gateDone && !s.gate) s.gate=j;
-        const start=Date.now();
-        say(`start ${j.name} (${j.type}${j.key ? ' '+builds.get(j.key).tag : ''})`);
-        const p=(async()=>{
-          try {
-            const r=DRY ? await dry(j,s) : j.type==='translate' ? await translate(j,s) : j.type==='lab' ? await lab(j,s) : j.type==='probe' ? {ok:true,probe:await C.probe()} : await render(j,s);
-            return r;
-          } catch(e) { return {ok:false,error:e.message.slice(0,500)}; }
-        })().then(r=>{
-          const {i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,out}=j;
-          results.jobs.push({i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,out,...r,wall_s:+((Date.now()-start)/1000).toFixed(1),waited_s:+((start-t0)/1000).toFixed(1)});
-          done++;
-          say(`${r.ok ? 'done' : 'FAILED'} ${j.name} ${r.seconds ?? ''}s (${done}/${jobs.length})${r.error ? ': '+r.error : ''}${r.warnings?.length ? ' ['+r.warnings.join('; ')+']' : ''}`);
-          if (quick===j) quick=null;
-          if (s && j.type==='translate') { s.translating=false; s.translatesLeft--; }
-          if (s && s.gate===j) { s.gate=null; s.gateDone=true; }
-          save();
-        }).finally(()=>{ running.delete(p); pump(); if (!queue.length && !running.size) finished(); });
-        running.add(p);
-      }
-    };
-    pump();
-    if (!queue.length && !running.size) finished();
-  });
+  const exec=async(j,b)=>{
+    const s=j.key && builds.get(j.key), start=Date.now(); let r;
+    say(`start ${j.name} (${j.type}${s ? ' '+s.tag : ''})`);
+    try { r=DRY ? await dry(j,s) : j.type==='translate' ? await translate(j,s) : j.type==='lab' ? await lab(j,s) : j.type==='probe' ? {ok:true,probe:await C.probe()} : await render(j,s,b); }
+    catch(e) { r={ok:false,error:e.message.slice(0,500)}; }
+    const {i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,out}=j;
+    results.jobs.push({i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,out,...r,wall_s:+((Date.now()-start)/1000).toFixed(1),waited_s:+((start-t0)/1000).toFixed(1)});
+    done++;
+    say(`${r.ok ? 'done' : 'FAILED'} ${j.name} ${r.seconds ?? ''}s (${done}/${jobs.length})${r.error ? ': '+r.error : ''}${r.warnings?.length ? ' ['+r.warnings.join('; ')+']' : ''}`);
+    save();
+  };
+  const take=(test,prefer)=>{
+    const can=queue.filter(j=>test(j) && eligible(j)), j=can.find(j=>!alone(j) && prefer?.(j)) || can.find(j=>!alone(j)) || can[0];
+    if (j) queue.splice(queue.indexOf(j),1); return j;
+  };
+  const lane=async()=>{
+    let b=null; const close=()=>{ if (b) b.close(); b=null; };
+    for (;;) {
+      const j=take(renders,b && (j=>fits(j) && kind(j)===b.kind));
+      if (!j) { if (!queue.some(renders)) break; close(); await change; continue; }
+      const s=j.key && builds.get(j.key); active++; if (alone(j)) still++;
+      if (j.type==='render' && !C.GPU && s?.warmState==='cold' && !s.gateDone && !s.gate) s.gate=j;
+      try {
+        if (DRY || j.type==='probe') await exec(j);
+        else if (fits(j)) {
+          if (b && (b.ended || S.wanted('gpu',PRIO))) close();
+          if (!b) { b=new Browser(await S.take('gpu',GPU_SLOTS,PRIO)); browsers.add(b); }
+          b.kind=kind(j); await exec(j,b);
+        } else { close(); const release=await S.take('gpu',GPU_SLOTS,PRIO); try { await exec(j); } finally { release(); } }
+      } finally { active--; if (alone(j)) still--; if (s && s.gate===j) { s.gate=null; s.gateDone=true; } changed(); }
+    }
+    close();
+  };
+  const translations=async()=>{
+    const open=new Set();
+    for (;;) {
+      const j=take(j=>j.type==='translate');
+      if (!j) { if (!queue.some(j=>j.type==='translate')) break; await change; continue; }
+      const s=builds.get(j.key); s.translating=true; if (walksQuick(j)) quick=j;
+      const p=exec(j).finally(()=>{ if (quick===j) quick=null; s.translating=false; s.translatesLeft--; open.delete(p); changed(); }); open.add(p);
+    }
+    await Promise.all(open);
+  };
+  pump=changed;
+  await Promise.all([translations(),...Array.from({length:Math.min(JOBS,Math.max(1,jobs.filter(renders).length))},lane)]);
+  await Promise.all([...browsers].map(b=>b.gone));                 // their warm cache goes back first
   results.finished=new Date().toISOString(); save();
   for (const s of builds.values()) s.server?.close();
   const bad=results.jobs.filter(r=>!r.ok);
