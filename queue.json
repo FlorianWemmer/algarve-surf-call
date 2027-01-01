@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:38:49Z",
+ "updated": "2027-01-01T17:39:37Z",
  "disk_free_gb": 196,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:38:49Z",
+   "beat": "2027-01-01T17:39:37Z",
    "free_gb": 196,
-   "gpu_now": 35,
-   "gpu_10min": 55,
+   "gpu_now": 32,
+   "gpu_10min": 53,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "007bv-sea-r9h",
    "since": "2027-01-01T17:37:07Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 23,
    "total": 23,
    "large": false,
@@ -28,7 +28,7 @@
    "id": "007by-face-energy",
    "since": "2027-01-01T17:38:19Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -39,7 +39,7 @@
  "uploading": [
   {
    "id": "0009-bohr-peaks-vs-r7n",
-   "up": 1,
+   "up": 3,
    "parts": 14,
    "worker": "mac-metal-ae13"
   },
