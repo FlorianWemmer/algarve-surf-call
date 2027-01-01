@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-01 22:17 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:18 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:17 | 179 GB | 18 %, 54 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:18 | 179 GB | 6 %, 51 % | working |
 
 ## Running (3)
 
@@ -13,7 +13,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-2210-cinema-barrels-base** 0 of 10, pictures, since 22:13, mac-metal-ae13
 - **000-2212-cinema-frame** 0 of 28, pictures, since 22:13, mac-metal-ae13
 
-## Waiting (10), in order
+## Waiting (11), in order
 
 1. 000-0-221720-xl-sky-v1: other
 2. 000-2216-barrel-ref: 22 pictures
@@ -24,7 +24,8 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 7. 007acg-foam-as-debug: 12 pictures
 8. 007cy-translate-peel: other
 9. 007dm-lip-shoulder: 135 pictures LARGE
-10. 007lcol-g: 90 pictures LARGE
+10. 007fh-foamlook-8: 132 pictures LARGE
+11. 007lcol-g: 90 pictures LARGE
 
 ## Pictures going up
 
