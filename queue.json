@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:12:03Z",
+ "updated": "2027-01-01T22:12:37Z",
  "disk_free_gb": 185,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:12:03Z",
+   "beat": "2027-01-01T22:12:37Z",
    "free_gb": 185,
-   "gpu_now": 10,
-   "gpu_10min": 66,
+   "gpu_now": 38,
+   "gpu_10min": 61,
    "hold": null
   }
  ],
@@ -35,12 +35,12 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007dl-lip-wide",
-   "since": "2027-01-01T22:07:12Z",
+   "id": "000-0-220908-xl-foamlook-c",
+   "since": "2027-01-01T22:12:21Z",
    "stage": "pictures",
-   "done": 191,
-   "total": 191,
-   "large": true,
+   "done": 0,
+   "total": 1,
+   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
@@ -55,17 +55,6 @@
    "exclusive": false,
    "needs": [
     "metal"
-   ]
-  },
-  {
-   "id": "000-220908-xl-foamlook-c",
-   "kind": "other",
-   "total": 1,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
    ]
   },
   {
@@ -157,8 +146,27 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "007dl-lip-wide",
+   "up": 8,
+   "parts": 33,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-01T22:12:18Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 306,
+   "ok": 191,
+   "total": 191,
+   "result": "191/191 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
+   "failed": null,
+   "parts": 33,
+   "uploaded": false,
+   "id": "007dl-lip-wide"
+  },
   {
    "at": "2027-01-01T22:07:05Z",
    "worker": "mac-metal-ae13",
@@ -665,19 +673,6 @@
    "uploaded": true,
    "commit": "f310c52e9c83d92f042077f72b9d4b6f7f107f3e",
    "id": "007cw-back-gate"
-  },
-  {
-   "at": "2027-01-01T20:49:13Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 63,
-   "ok": 0,
-   "total": 0,
-   "result": "FAILED, see FAILED.txt",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "088779070d02955886d9935cad9d747b11a4ecf5",
-   "id": "007cv-wavecheck-back"
   }
  ]
 }
