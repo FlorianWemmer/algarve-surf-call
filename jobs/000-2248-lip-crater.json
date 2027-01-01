@@ -1,5 +1,5 @@
 {
- "note": "Lip builder, the shoulder crater at the cinema critic's exact frames (cinema-critic-2.md 1a: 000-2206 full/phone/arrifana.film, the Zavial chase from the cut at frame 270, the crater at 280 and 290). The critic's film build gpu/cinema-film f5bb6532 (base) and with the lip's shoulder variants: a (fly from a share of .25, 15b73195), b (the nose by the face's overturn, 3efafac1), w (the sea's turned face holds till the lip's landed rows go, near 1.6 to 2.6 H; gpu/lip-cf-w, translated here); part IDs of base and w. 310 frames at 100 ms; base, w and w's part IDs keep every frame, a, b and base's part IDs every tenth. Then w on main 69a43d31 (gpu/lip-shoulder-w, translated here): the 30 gate views (main's are in 000-2219-lip-shoulder-gate). Raw only.",
+ "note": "Lip builder, the shoulder crater at the cinema critic's exact frames (cinema-critic-2.md 1a: 000-2206 full/phone/arrifana.film, the Zavial chase from the cut at frame 270, the crater at 280 and 290). The critic's film build gpu/cinema-film f5bb6532 (base) and with the lip's shoulder variants: a (fly from a share of .25, 15b73195), b (the nose by the face's overturn, 3efafac1), w (the sea's turned face holds till the lip's landed rows go, near 1.6 to 2.6 H; gpu/lip-cf-w, translated here); part IDs of base and w. 340 frames at 100 ms (the slabs of 1b are at 300 to 330); base, w and w's part IDs keep every frame, a, b and base's part IDs every tenth. Then w on main 69a43d31 (gpu/lip-shoulder-w, translated here): the 30 gate views (main's are in 000-2219-lip-shoulder-gate). Raw only.",
  "defaults": {
   "size": "390x844",
   "raw": "only",
@@ -41,7 +41,7 @@
    "size": "390x844",
    "dpr": 2,
    "film": {
-    "frames": 310,
+    "frames": 340,
     "step": 100,
     "keep": true
    },
@@ -57,7 +57,7 @@
    "size": "390x844",
    "dpr": 2,
    "film": {
-    "frames": 310,
+    "frames": 340,
     "step": 100,
     "keep": true
    },
@@ -73,7 +73,7 @@
    "size": "390x844",
    "dpr": 2,
    "film": {
-    "frames": 310,
+    "frames": 340,
     "step": 100,
     "keep": true
    },
@@ -90,7 +90,7 @@
    "size": "390x844",
    "dpr": 2,
    "film": {
-    "frames": 310,
+    "frames": 340,
     "step": 100
    },
    "out": "a/full/phone/arrifana.png"
@@ -105,7 +105,7 @@
    "size": "390x844",
    "dpr": 2,
    "film": {
-    "frames": 310,
+    "frames": 340,
     "step": 100
    },
    "out": "b/full/phone/arrifana.png"
@@ -120,7 +120,7 @@
    "size": "390x844",
    "dpr": 2,
    "film": {
-    "frames": 310,
+    "frames": 340,
     "step": 100
    },
    "out": "base-ids/full/phone/arrifana.png",
