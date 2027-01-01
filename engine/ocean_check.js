@@ -8,6 +8,15 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
   '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec})');
 
+// The page's head starts loading the 3D view's files early: the same three.js and the same gpu/ modules app.js then imports.
+{
+  const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'), head=read('web/template.html'), app=read('web/app.js');
+  const early=[...head.matchAll(/\['modulepreload','([^']+)'\]/g)].map(m=>m[1]).sort();
+  const imported=[...app.matchAll(/import\('(https:[^']+|\.\/gpu\/[^']+)'\)/g)].map(m=>m[1].replace(/^\.\//,'')).sort();
+  assert.deepStrictEqual(early,imported,'the early loads in web/template.html differ from what web/app.js imports');
+  assert.ok(head.includes("['preload','gpu/shaders.json','fetch']") && read('web/gpu/renderer.js').includes("fetch(folder+'shaders.json')"));
+}
+
 // The crests over the coast map (web/swell.js) stand across the swell at the points the forecast has at sea, in every direction it can come from.
 {
   const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
