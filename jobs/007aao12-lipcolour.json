@@ -1,0 +1,61 @@
+{
+ "defaults": {
+  "build": [
+   "864d3888805b5bf9230ff4747e8ce2dc444271e8",
+   "ab629b1866171b370676f8607916d9f718af3724",
+   "da9a484f187aa0a56ed078be7db922914eb8e5c8",
+   "f186a93090764c33d32d55682f9ec728a9988869",
+   "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "zavclose-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "out": "close/zavial-at-1.5.png"
+  },
+  {
+   "name": "zavclose-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "out": "close/zavial-at-0.5.png"
+  },
+  {
+   "name": "phone3-zavial",
+   "route": "zavial-point?h=15",
+   "out": "phone3/zavial.png"
+  },
+  {
+   "name": "phone3-amado",
+   "route": "amado?h=16",
+   "out": "phone3/amado.png"
+  },
+  {
+   "name": "phone3-tonel",
+   "route": "tonel?h=16",
+   "out": "phone3/tonel.png"
+  },
+  {
+   "name": "desk-amado",
+   "route": "amado?h=16",
+   "size": "1440x900",
+   "out": "desk/amado.png"
+  },
+  {
+   "name": "phone3-arrifana",
+   "route": "arrifana?h=11",
+   "out": "phone3/arrifana.png"
+  }
+ ]
+}
