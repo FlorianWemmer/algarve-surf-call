@@ -1,0 +1,907 @@
+{
+ "note": "Aerial lines at Beliche (the critic's 17-20 L* band, cinema-critic-2 #5): gpu/aerial-diag knobs (see 007cy) at Beliche 11:00 and 12:00, four poses from above, plus false colour. Raw only.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "V00-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=0,0&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V00/mid/bel11.png"
+  },
+  {
+   "name": "V00-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=0,0&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V00/midnear/bel11.png"
+  },
+  {
+   "name": "V00-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=0,0&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V00/top/bel11.png"
+  },
+  {
+   "name": "V00-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=0,0&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V00/low/bel11.png"
+  },
+  {
+   "name": "V00-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=0,0&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V00/mid/bel12.png"
+  },
+  {
+   "name": "V00-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=0,0&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V00/midnear/bel12.png"
+  },
+  {
+   "name": "V00-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=0,0&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V00/top/bel12.png"
+  },
+  {
+   "name": "V00-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=0,0&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V00/low/bel12.png"
+  },
+  {
+   "name": "V01dir-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=1,0&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V01dir/mid/bel11.png"
+  },
+  {
+   "name": "V01dir-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=1,0&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V01dir/midnear/bel11.png"
+  },
+  {
+   "name": "V01dir-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=1,0&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V01dir/top/bel11.png"
+  },
+  {
+   "name": "V01dir-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=1,0&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V01dir/low/bel11.png"
+  },
+  {
+   "name": "V01dir-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=1,0&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V01dir/mid/bel12.png"
+  },
+  {
+   "name": "V01dir-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=1,0&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V01dir/midnear/bel12.png"
+  },
+  {
+   "name": "V01dir-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=1,0&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V01dir/top/bel12.png"
+  },
+  {
+   "name": "V01dir-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=1,0&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V01dir/low/bel12.png"
+  },
+  {
+   "name": "V04facehide-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=2,0&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V04facehide/mid/bel11.png"
+  },
+  {
+   "name": "V04facehide-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=2,0&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V04facehide/midnear/bel11.png"
+  },
+  {
+   "name": "V04facehide-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=2,0&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V04facehide/top/bel11.png"
+  },
+  {
+   "name": "V04facehide-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=2,0&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V04facehide/low/bel11.png"
+  },
+  {
+   "name": "V04facehide-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=2,0&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V04facehide/mid/bel12.png"
+  },
+  {
+   "name": "V04facehide-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=2,0&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V04facehide/midnear/bel12.png"
+  },
+  {
+   "name": "V04facehide-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=2,0&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V04facehide/top/bel12.png"
+  },
+  {
+   "name": "V04facehide-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=2,0&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V04facehide/low/bel12.png"
+  },
+  {
+   "name": "V05foot-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=4,0&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V05foot/mid/bel11.png"
+  },
+  {
+   "name": "V05foot-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=4,0&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V05foot/midnear/bel11.png"
+  },
+  {
+   "name": "V05foot-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=4,0&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V05foot/top/bel11.png"
+  },
+  {
+   "name": "V05foot-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=4,0&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V05foot/low/bel11.png"
+  },
+  {
+   "name": "V05foot-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=4,0&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V05foot/mid/bel12.png"
+  },
+  {
+   "name": "V05foot-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=4,0&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V05foot/midnear/bel12.png"
+  },
+  {
+   "name": "V05foot-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=4,0&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V05foot/top/bel12.png"
+  },
+  {
+   "name": "V05foot-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=4,0&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V05foot/low/bel12.png"
+  },
+  {
+   "name": "V06wallhides-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=8,0&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V06wallhides/mid/bel11.png"
+  },
+  {
+   "name": "V06wallhides-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=8,0&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V06wallhides/midnear/bel11.png"
+  },
+  {
+   "name": "V06wallhides-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=8,0&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V06wallhides/top/bel11.png"
+  },
+  {
+   "name": "V06wallhides-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=8,0&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V06wallhides/low/bel11.png"
+  },
+  {
+   "name": "V06wallhides-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=8,0&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V06wallhides/mid/bel12.png"
+  },
+  {
+   "name": "V06wallhides-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=8,0&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V06wallhides/midnear/bel12.png"
+  },
+  {
+   "name": "V06wallhides-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=8,0&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V06wallhides/top/bel12.png"
+  },
+  {
+   "name": "V06wallhides-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=8,0&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V06wallhides/low/bel12.png"
+  },
+  {
+   "name": "V07swellshade-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=16,0&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V07swellshade/mid/bel11.png"
+  },
+  {
+   "name": "V07swellshade-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=16,0&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V07swellshade/midnear/bel11.png"
+  },
+  {
+   "name": "V07swellshade-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=16,0&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V07swellshade/top/bel11.png"
+  },
+  {
+   "name": "V07swellshade-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=16,0&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V07swellshade/low/bel11.png"
+  },
+  {
+   "name": "V07swellshade-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=16,0&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V07swellshade/mid/bel12.png"
+  },
+  {
+   "name": "V07swellshade-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=16,0&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V07swellshade/midnear/bel12.png"
+  },
+  {
+   "name": "V07swellshade-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=16,0&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V07swellshade/top/bel12.png"
+  },
+  {
+   "name": "V07swellshade-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=16,0&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V07swellshade/low/bel12.png"
+  },
+  {
+   "name": "V08bedcut-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=32,0&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V08bedcut/mid/bel11.png"
+  },
+  {
+   "name": "V08bedcut-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=32,0&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V08bedcut/midnear/bel11.png"
+  },
+  {
+   "name": "V08bedcut-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=32,0&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V08bedcut/top/bel11.png"
+  },
+  {
+   "name": "V08bedcut-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=32,0&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V08bedcut/low/bel11.png"
+  },
+  {
+   "name": "V08bedcut-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=32,0&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V08bedcut/mid/bel12.png"
+  },
+  {
+   "name": "V08bedcut-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=32,0&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V08bedcut/midnear/bel12.png"
+  },
+  {
+   "name": "V08bedcut-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=32,0&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V08bedcut/top/bel12.png"
+  },
+  {
+   "name": "V08bedcut-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=32,0&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V08bedcut/low/bel12.png"
+  },
+  {
+   "name": "V09floor-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=64,0&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V09floor/mid/bel11.png"
+  },
+  {
+   "name": "V09floor-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=64,0&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V09floor/midnear/bel11.png"
+  },
+  {
+   "name": "V09floor-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=64,0&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V09floor/top/bel11.png"
+  },
+  {
+   "name": "V09floor-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=64,0&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V09floor/low/bel11.png"
+  },
+  {
+   "name": "V09floor-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=64,0&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V09floor/mid/bel12.png"
+  },
+  {
+   "name": "V09floor-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=64,0&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V09floor/midnear/bel12.png"
+  },
+  {
+   "name": "V09floor-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=64,0&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V09floor/top/bel12.png"
+  },
+  {
+   "name": "V09floor-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=64,0&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V09floor/low/bel12.png"
+  },
+  {
+   "name": "V13walled-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=1024,0&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V13walled/mid/bel11.png"
+  },
+  {
+   "name": "V13walled-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=1024,0&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V13walled/midnear/bel11.png"
+  },
+  {
+   "name": "V13walled-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=1024,0&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V13walled/top/bel11.png"
+  },
+  {
+   "name": "V13walled-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=1024,0&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V13walled/low/bel11.png"
+  },
+  {
+   "name": "V13walled-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=1024,0&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V13walled/mid/bel12.png"
+  },
+  {
+   "name": "V13walled-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=1024,0&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V13walled/midnear/bel12.png"
+  },
+  {
+   "name": "V13walled-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=1024,0&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V13walled/top/bel12.png"
+  },
+  {
+   "name": "V13walled-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=1024,0&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V13walled/low/bel12.png"
+  },
+  {
+   "name": "V16dirhidefoot-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=7,0&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V16dirhidefoot/mid/bel11.png"
+  },
+  {
+   "name": "V16dirhidefoot-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=7,0&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V16dirhidefoot/midnear/bel11.png"
+  },
+  {
+   "name": "V16dirhidefoot-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=7,0&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V16dirhidefoot/top/bel11.png"
+  },
+  {
+   "name": "V16dirhidefoot-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=7,0&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V16dirhidefoot/low/bel11.png"
+  },
+  {
+   "name": "V16dirhidefoot-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=7,0&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V16dirhidefoot/mid/bel12.png"
+  },
+  {
+   "name": "V16dirhidefoot-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=7,0&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V16dirhidefoot/midnear/bel12.png"
+  },
+  {
+   "name": "V16dirhidefoot-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=7,0&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V16dirhidefoot/top/bel12.png"
+  },
+  {
+   "name": "V16dirhidefoot-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=7,0&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V16dirhidefoot/low/bel12.png"
+  },
+  {
+   "name": "V17dirhidefootbed-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=39,0&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V17dirhidefootbed/mid/bel11.png"
+  },
+  {
+   "name": "V17dirhidefootbed-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=39,0&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V17dirhidefootbed/midnear/bel11.png"
+  },
+  {
+   "name": "V17dirhidefootbed-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=39,0&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V17dirhidefootbed/top/bel11.png"
+  },
+  {
+   "name": "V17dirhidefootbed-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=39,0&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V17dirhidefootbed/low/bel11.png"
+  },
+  {
+   "name": "V17dirhidefootbed-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=39,0&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V17dirhidefootbed/mid/bel12.png"
+  },
+  {
+   "name": "V17dirhidefootbed-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=39,0&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V17dirhidefootbed/midnear/bel12.png"
+  },
+  {
+   "name": "V17dirhidefootbed-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=39,0&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V17dirhidefootbed/top/bel12.png"
+  },
+  {
+   "name": "V17dirhidefootbed-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=39,0&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V17dirhidefootbed/low/bel12.png"
+  },
+  {
+   "name": "V15all-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=8191,0&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V15all/mid/bel11.png"
+  },
+  {
+   "name": "V15all-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=8191,0&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V15all/midnear/bel11.png"
+  },
+  {
+   "name": "V15all-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=8191,0&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V15all/top/bel11.png"
+  },
+  {
+   "name": "V15all-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=8191,0&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V15all/low/bel11.png"
+  },
+  {
+   "name": "V15all-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=8191,0&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V15all/mid/bel12.png"
+  },
+  {
+   "name": "V15all-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=8191,0&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V15all/midnear/bel12.png"
+  },
+  {
+   "name": "V15all-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=8191,0&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V15all/top/bel12.png"
+  },
+  {
+   "name": "V15all-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=8191,0&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "V15all/low/bel12.png"
+  },
+  {
+   "name": "FC1-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=0,1&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "FC1/mid/bel11.png"
+  },
+  {
+   "name": "FC1-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=0,1&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "FC1/midnear/bel11.png"
+  },
+  {
+   "name": "FC1-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=0,1&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "FC1/top/bel11.png"
+  },
+  {
+   "name": "FC1-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=0,1&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "FC1/low/bel11.png"
+  },
+  {
+   "name": "FC1-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=0,1&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "FC1/mid/bel12.png"
+  },
+  {
+   "name": "FC1-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=0,1&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "FC1/midnear/bel12.png"
+  },
+  {
+   "name": "FC1-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=0,1&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "FC1/top/bel12.png"
+  },
+  {
+   "name": "FC1-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=0,1&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "FC1/low/bel12.png"
+  },
+  {
+   "name": "FC2-mid-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=0,2&pose=0.9,1.0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "FC2/mid/bel11.png"
+  },
+  {
+   "name": "FC2-midnear-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=0,2&pose=0.9,0.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "FC2/midnear/bel11.png"
+  },
+  {
+   "name": "FC2-top-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=0,2&pose=1.35,1.4",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "FC2/top/bel11.png"
+  },
+  {
+   "name": "FC2-low-bel11",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?lines=0,2&pose=0.35,1.8",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "FC2/low/bel11.png"
+  },
+  {
+   "name": "FC2-mid-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=0,2&pose=0.9,1.0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "FC2/mid/bel12.png"
+  },
+  {
+   "name": "FC2-midnear-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=0,2&pose=0.9,0.6",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "FC2/midnear/bel12.png"
+  },
+  {
+   "name": "FC2-top-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=0,2&pose=1.35,1.4",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "FC2/top/bel12.png"
+  },
+  {
+   "name": "FC2-low-bel12",
+   "build": "origin/gpu/aerial-diag",
+   "route": "beliche?h=12&lines=0,2&pose=0.35,1.8",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "FC2/low/bel12.png"
+  }
+ ]
+}
