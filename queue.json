@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-01T19:00:18Z",
+ "updated": "2027-01-01T19:00:56Z",
  "disk_free_gb": 188,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:00:18Z",
+   "beat": "2027-01-01T19:00:56Z",
    "free_gb": 188,
-   "gpu_now": 88,
+   "gpu_now": 0,
    "gpu_10min": 16,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-1903-light-v1n",
-   "since": "2027-01-01T18:59:23Z",
-   "stage": "shaders",
-   "done": 2,
-   "total": 2,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007aby-foam-wallshare",
    "since": "2027-01-01T18:59:29Z",
-   "stage": "pictures",
-   "done": 11,
+   "stage": "shaders",
+   "done": 35,
    "total": 35,
    "large": false,
    "exclusive": false,
@@ -38,6 +28,19 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T19:00:52Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 89,
+   "ok": 2,
+   "total": 2,
+   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 2.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "ad99bf08d827214f45f9dd68b2239593aaca4d5b",
+   "id": "000-1903-light-v1n"
+  },
   {
    "at": "2027-01-01T18:54:40Z",
    "worker": "mac-metal-ae13",
@@ -544,19 +547,6 @@
    "uploaded": true,
    "commit": "1aa5b2ec656e11e1ea5c3f04ecde5c436d6788f6",
    "id": "007bz-dusk-main"
-  },
-  {
-   "at": "2027-01-01T17:48:21Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 100,
-   "ok": 25,
-   "total": 25,
-   "result": "25/25 ok, JOBS 6, adapter apple/metal-3, render mean 5.2 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "9df7edcb89f770a4df574d304764c69002dca913",
-   "id": "007bw-kept-lines"
   }
  ]
 }

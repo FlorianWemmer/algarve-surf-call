@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:00:18Z",
+ "beat": "2027-01-01T19:00:56Z",
  "free_gb": 188,
- "gpu_now": 88,
+ "gpu_now": 0,
  "gpu_10min": 16,
  "hold": null,
  "running": [
   {
-   "id": "000-1903-light-v1n",
-   "since": "2027-01-01T18:59:23Z",
-   "stage": "shaders",
-   "done": 2,
-   "total": 2,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "007aby-foam-wallshare",
    "since": "2027-01-01T18:59:29Z",
-   "stage": "pictures",
-   "done": 11,
+   "stage": "shaders",
+   "done": 35,
    "total": 35,
    "large": false,
    "exclusive": false
