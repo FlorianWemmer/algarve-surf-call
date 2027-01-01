@@ -7645,8 +7645,13 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         // Sand that the tide has left holds water. Just above the last wash a film stands in it: a mirror for
         // the sky, the cliffs and the sun (Zhang and Voss 2006 measured a strong specular peak on wet sand, most
         // at a low sun). Higher up the grains break through and it is only darker and dull. The film that
-        // still runs over it is drawn by shallows() below.
-        float soaked=sand*max(damp,residual/.56)*smoothstep(-.5,.1,point.y);
+        // still runs over it is drawn by shallows() below. The film stands in sand that is out of the water: it
+        // ends at the still water's edge, where the sea's own surface takes over. Drawn on down to half a metre
+        // under the water, its mirror and sun streak shone up through the thin shallows as a second water under
+        // the sea's: the green lamp under the sun's path at Beliche (desk, noon: L* 62 at hue 137 against 48 at
+        // 258 round it; Mac 007bt W1: 47 at 243). The film of the wash is left to the blend, which already gives
+        // it 1 less the sea's alpha: weighted again here it went twice, and the water's edge darkened (007bs).
+        float soaked=sand*max(damp,residual/.56)*(1.-smoothstep(0.,.03,-point.y));
         if(soaked>.01 && cameraPosition.y>0.){
           vec3 gaze=(cameraPosition-point)/eyeRange;
           vec2 slow=vec2(.0011,.0046), patchy=vec2(.013,.031);
