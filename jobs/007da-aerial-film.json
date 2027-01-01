@@ -1,0 +1,128 @@
+{
+ "note": "Aerial lines in the film: the critic's F views (cinema-critic-2 #5: Beliche above at 120, arrive at 040), phone dpr 2, 200 frames at 100 ms. base = gpu/cinema-film d1cb5844 (main + film hooks); fix = the same + sea-backs + aerial-lines (gpu/aerial-lines-film). Raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "film-base-beliche",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "beliche?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "base/full/phone/beliche.png"
+  },
+  {
+   "name": "film-base-ponta-ruiva",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "ponta-ruiva?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "base/full/phone/ponta-ruiva.png"
+  },
+  {
+   "name": "film-base-arrifana",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "base/full/phone/arrifana.png"
+  },
+  {
+   "name": "film-base-zavial-beach",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "zavial-beach?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "base/full/phone/zavial-beach.png"
+  },
+  {
+   "name": "film-fix-beliche",
+   "build": [
+    "883b4a88c399dcef86093c422854d70523b4369b"
+   ],
+   "route": "beliche?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "fix/full/phone/beliche.png"
+  },
+  {
+   "name": "film-fix-ponta-ruiva",
+   "build": [
+    "883b4a88c399dcef86093c422854d70523b4369b"
+   ],
+   "route": "ponta-ruiva?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "fix/full/phone/ponta-ruiva.png"
+  },
+  {
+   "name": "film-fix-arrifana",
+   "build": [
+    "883b4a88c399dcef86093c422854d70523b4369b"
+   ],
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "fix/full/phone/arrifana.png"
+  },
+  {
+   "name": "film-fix-zavial-beach",
+   "build": [
+    "883b4a88c399dcef86093c422854d70523b4369b"
+   ],
+   "route": "zavial-beach?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "fix/full/phone/zavial-beach.png"
+  }
+ ]
+}
