@@ -1,53 +1,37 @@
 {
- "updated": "2027-01-01T21:34:43Z",
+ "updated": "2027-01-01T21:35:17Z",
  "disk_free_gb": 182,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:34:43Z",
+   "beat": "2027-01-01T21:35:17Z",
    "free_gb": 182,
-   "gpu_now": 31,
+   "gpu_now": 14,
    "gpu_10min": 27,
    "hold": null
   }
  ],
- "running": [
+ "running": [],
+ "waiting": [
   {
    "id": "007acc-foam-lean-small",
-   "since": "2027-01-01T21:28:39Z",
-   "stage": "shaders",
-   "done": 11,
+   "kind": "pictures",
    "total": 11,
+   "pictures": 10,
    "large": false,
    "exclusive": false,
-   "worker": "mac-metal-ae13"
+   "needs": [
+    "metal"
+   ],
+   "note": "try 2, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': SSL connection timeou"
   }
  ],
- "waiting": [],
  "uploading": [
   {
-   "id": "007cs-age-main",
-   "up": 3,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-2131-ride-grade-translate",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-2112-sky-chroma",
-   "up": 0,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007ck-swell-backs",
-   "up": 0,
+   "up": 4,
    "parts": 6,
    "worker": "mac-metal-ae13"
   },
@@ -104,7 +88,8 @@
    "result": "1/1 ok, JOBS 6, adapter ?/?",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "821e1301b1b8651c8ed4502e9a4fd4ce69f87d58",
    "id": "000-2131-ride-grade-translate"
   },
   {
@@ -128,7 +113,8 @@
    "result": "26/26 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s",
    "failed": null,
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "8a82e3dea7f4533d241470f9294a4c879d6ce2b0",
    "id": "000-2112-sky-chroma"
   },
   {
@@ -203,7 +189,8 @@
    "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 7.0 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "61e0ea3d7c5a12c3de17e1aad7f1c33924060759",
    "id": "007cs-age-main"
   },
   {
