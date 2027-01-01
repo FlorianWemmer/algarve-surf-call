@@ -1,6 +1,6 @@
 {
- "made": "2027-01-01T09:14",
- "data": "2027-01-01T09:14",
+ "made": "2027-01-01T10:46",
+ "data": "2027-01-01T10:46",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -22,19 +22,19 @@
  ],
  "wind": [
   [
-   9,
-   16,
-   8
+   7,
+   15,
+   10
   ],
   [
-   13,
-   25,
-   324
+   12,
+   24,
+   322
   ],
   [
-   18,
+   17,
    31,
-   323
+   322
   ]
  ],
  "tides": [
@@ -155,19 +155,19 @@
    ],
    [
     "zavial-beach",
-    9,
+    10,
     14,
-    6.0,
-    2.14,
-    "Overhead, clean, some close-outs, light N offshore. Heavy, lip likely throws, short shoulders, backwash. Mid tide, dropping. Close-outs likelier after 14:00."
+    6.1,
+    2.13,
+    "Overhead, clean, some close-outs, light NW offshore. Heavy, lip likely throws, short shoulders, backwash. Mid tide, dropping. Close-outs likelier after 14:00."
    ],
    [
     "amado",
-    9,
-    14,
-    5.6,
+    10,
+    13,
+    5.8,
     2.46,
-    "Overhead, clean, some close-outs, light N cross-wind. Heavy, lip likely throws, short shoulders. Mid tide, dropping. Too windy after 14:00."
+    "Overhead, clean, some close-outs, light N cross-wind. Heavy, lip likely throws, short shoulders. High tide, dropping."
    ]
   ]
  },
@@ -196,8 +196,8 @@
    "Plan B: Cabanas Velhas 13:00 to 17:00, 5/10."
   ],
   "expert": [
-   "Check from the sand: switch to Tonel if sets are under 1.3 m or over 3.5 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.",
-   "Plan B: Tonel 13:00 to 15:00, 5.1/10."
+   "Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.5 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.",
+   "Plan B: Zavial 13:00 to 17:35, 5/10."
   ]
  },
  "first": {
