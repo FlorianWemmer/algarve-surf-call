@@ -184,12 +184,25 @@ function PAGE() {
     const depth=(x,z)=>{ const q=offset-29-z; return U.tide.value-groundAt(section,cs*x+sn*q,-sn*x+cs*q); };
     const shoreAt=x=>{ for (let z=-29-bow(x)-40;z<400;z+=.25) if (!(depth(x,z)>0)) return z; return null; };
     const bankZ=x=>-29-bow(x);
-    // ---- strips across the shore through the page's own waves material ----
-    const material=L.maps.parts[1].material;
+    // ---- strips across the shore through the page's own waves-map program ----
+    // The renderer keys a program by the material's shader text and defines alone (shaderKey() and program() in
+    // gpu/renderer.js), never by the geometry, the object or the target. So the strips draw with the very material of
+    // the mesh that draws maps.waves in waveMaps(): whatever the page can draw, the strips can. maps.parts lists that
+    // mesh alone (main until January 2027) or as a [mesh, target] pair (from ship-r7h on); it is found by its target,
+    // else by its shader (the one that writes the water's motion after receiverAt()).
+    const parts=(L.maps.parts||[]).map(q=>Array.isArray(q) ? {mesh:q[0],target:q[1]} : {mesh:q,target:null});
+    const drawsWaves=m=>!!m?.material?.isShaderMaterial && /receiverAt\(/.test(m.material.vertexShader) && /\bmotion\s*=/.test(m.material.vertexShader);
+    const wavesPart=parts.find(q=>q.target===L.maps.waves && drawsWaves(q.mesh)) ?? parts.find(q=>drawsWaves(q.mesh));
+    if (!wavesPart) throw new Error('the mesh that draws the waves map was not found in maps.parts (waveMaps() changed: '+parts.length+' parts, '+
+      parts.map(q=>q.mesh?.material?.type ?? typeof q.mesh).join(',')+')');
+    const material=wavesPart.mesh.material;
+    // Where the mesh's vertices lie: base z = position.y + this (frame.z+10 in waveMaps()).
+    const lift=+(material.vertexShader.match(/vec3 base=vec3\(position\.x,0\.,position\.y\+?(-?[\d.]+)\)/)?.[1] ?? NaN);
+    if (!Number.isFinite(lift)) throw new Error('the waves map mesh no longer places its vertices as vec3(position.x,0.,position.y+z0): waveMaps() changed');
     function strip(x0,zFrom,zTo,dz) {
       const n=Math.round((zTo-zFrom)/dz), Lz=n*dz, b=bow(x0), margin=16;
       const b0=zFrom+b-margin, b1=zTo+b+margin, rows=Math.ceil((b1-b0)/(dz/2));
-      const geo=new T.PlaneGeometry(3,b1-b0,3,rows); geo.translate(x0,(b0+b1)/2+6,0);   // base z = position.y-6 (waveMaps())
+      const geo=new T.PlaneGeometry(3,b1-b0,3,rows); geo.translate(x0,(b0+b1)/2-lift,0);
       const mesh=new T.Mesh(geo,material); mesh.frustumCulled=false;
       const cam=new T.OrthographicCamera(1,-1,Lz/2,-Lz/2,1,81), zc=zFrom+Lz/2;
       cam.position.set(x0,40,zc); cam.up.set(0,0,1); cam.lookAt(x0,0,zc); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
@@ -203,14 +216,29 @@ function PAGE() {
       }};
     }
     // phaseAt() of the shader (valid inside d=65, where the offshore path does not apply), and the d where wave n stands.
-    const phaseAt=(x,d,t)=>k*(inc.x*x+inc.y*(d-29))+w*(t-2)+inc.z*sstep(0,400,x*x+(d-29)*(d-29))*(.28*Math.sin(x*.087+d*.04)+.12*Math.sin(x*.28));
+    // Read from the program the strips draw with: main's has a spread wiggle, from ship-r7h on the crest's plan comes
+    // from the bankLine table (crestPlan(), barsAt()). Another form falls back to the straight crest, and says so.
+    const phaseBody=material.vertexShader.match(/float phaseAt\(float x, *float d, *float time\) *\{([\s\S]*?)\n\}/)?.[1] ?? '';
+    const planned=phaseBody.match(/alongWave\(x,d\+\(([\d.]+)-170\.\*texture2D\(bankLine,vec2\(x\*\.0009765625\+\.5,\.5\)\)\.z\)\*\(1\.-smoothstep\(29\.,([\d.]+?)\.?,d\)\)\)/);
+    let phaseKind, phaseAt;
+    if (planned && typeof barsAt==='function' && U.bankLine) {
+      const range=+planned[1], fade=+planned[2];
+      phaseKind='crest plan (bankLine)';
+      phaseAt=(x,d,t)=>k*(inc.x*x+inc.y*(d+(range-170*barsAt(U,x,2))*(1-sstep(29,fade,d))-29))+w*(t-2);
+    } else if (/spread\*\(\.28\*sin\(x\*\.087\+d\*\.04\) \+ \.12\*sin\(x\*\.28\)\)/.test(phaseBody)) {
+      phaseKind='spread wiggle';
+      phaseAt=(x,d,t)=>k*(inc.x*x+inc.y*(d-29))+w*(t-2)+inc.z*sstep(0,400,x*x+(d-29)*(d-29))*(.28*Math.sin(x*.087+d*.04)+.12*Math.sin(x*.28));
+    } else {
+      phaseKind='straight crest (phaseAt() not recognised: crests are labelled less surely)';
+      phaseAt=(x,d,t)=>k*(inc.x*x+inc.y*(d-29))+w*(t-2);
+    }
     const crestD=(x,n,t)=>{ let d=29+(2*Math.PI*n-w*(t-2)-k*inc.x*x)/(k*inc.y); for (let j=0;j<6;j++) d-=(phaseAt(x,d,t)-2*Math.PI*n)/(k*inc.y); return d; };
     const waveOf=(x,z,t)=>Math.round(phaseAt(x,-(z+bow(x)),t)/(2*Math.PI));
     const L0=g*P*P/(2*Math.PI);
     const info={face,P,k,omega:w,L_bank:2*Math.PI/k,c_bank:w/k,incidence:[inc.x,inc.y,inc.z].map(r3),pitching:r3(U.pitching.value),uneven:r3(U.uneven.value),closing:r3(U.closing.value),
       between:r3(U.between.value),interval:r3(U.interval.value),peelGain:r3(U.peelGain.value),tide:r3(U.tide.value),excursion:r3(U.excursion.value),groupSpeed:r3(U.groupSpeed.value),
       halfWidth:r3(U.halfWidth.value),shelf0:r3(U.shelf.value[0].z),rising:r3(U.rising.value),plan:[...U.setPlan.value],heights:[...U.setHeights.value].map(r3),lipat,
-      offset:r3(offset),bow0:r3(bow(0)),L0:r3(L0)};
+      offset:r3(offset),bow0:r3(bow(0)),L0:r3(L0),phase:phaseKind,program:{part:parts.indexOf(wavesPart),paired:!!wavesPart.target,lift}};
     // Bed along the centre line: depth every 2 m from 300 m out to the sand.
     info.bed=[]; for (let z=bankZ(0)-300;z<bankZ(0)+250;z+=2) { const h=depth(0,z); info.bed.push([r3(z),r3(h)]); if (!(h>0)) break; }
     info.shore0=r3(shoreAt(0));
@@ -228,7 +256,8 @@ function PAGE() {
     // breaks (breaking channel > .5 within 4 m of it), and its largest face before that.
     const crestZ=(x,t)=>-crestD(x,nTop,t)-bow(x), fw=Math.max(4,Math.min(4.8*face,Lb/3));   // the front face: up to 4 set faces ahead
     const pcols=[]; for (let c=0;c<wcols;c+=2) if (Math.abs(wx(c))<=110) pcols.push({c,x:wx(c),onset:null,face:0,faceAt:null,zOn:null});
-    const lipCols=L.maps.columns, lipX=c=>L.maps.lipHalf*(2*c/(lipCols-1)-1), sheetMax={};
+    // Lip columns: evenly spread (main), or twice as dense in the middle with lipWarp (lipX() in gpu/lip.js, ship-r7h on).
+    const lipCols=L.maps.columns, warp=L.maps.lipWarp ?? 1, lipX=c=>{ const v=2*c/(lipCols-1)-1; return L.maps.lipHalf*v*(warp+(1-warp)*v*v); }, sheetMax={};
     let tm={draw:0,read:0,step:0};
     for (let i=0, t=tStart;t<=tEnd+1e-6;i++, t=tStart+i*o.dt) {
       let a0=performance.now();
@@ -332,7 +361,7 @@ function PAGE() {
         let G=1, d=29; for (let it=0;it<3;it++) { const tn=2+(ph-k*inc.y*(d-29))/w, local=tn-2+inc.y*(d-29)/U.groupSpeed.value;
           G=groupHeight(local,w,U.interval.value,U.setPlan.value,U.setHeights.value,lull,beat,T.MathUtils.smoothstep);
           d=29+offshoreShift(U.profileRoller.value.image.data,x0,G); }
-        sum.group=r3(G); sum.own_bank=r3(d-29); sum.intended=r3(face*G*crestRise(x0,ph,U.uneven.value)); }
+        sum.group=r3(G); sum.own_bank=r3(d-29); sum.intended=r3(face*G*crestRise(x0,ph,U.uneven.value,U)); }
       const before=on>0 ? tr.slice(0,on+1) : tr;
       const peak=before.reduce((b,r)=>r.face>b.face ? r : b,before[0]);
       sum.max_face_before_break=r3(peak.face); sum.max_face_at_dz=r3(peak.z-bankZ(x0));
