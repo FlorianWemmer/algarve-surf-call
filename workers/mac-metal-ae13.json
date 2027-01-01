@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:45:16Z",
- "free_gb": 163,
- "gpu_now": 70,
+ "beat": "2027-01-01T22:45:49Z",
+ "free_gb": 164,
+ "gpu_now": 64,
  "gpu_10min": 65,
  "hold": null,
  "running": [
@@ -30,18 +30,9 @@
    "id": "000-0-2234-peel-films",
    "since": "2027-01-01T22:38:49Z",
    "stage": "pictures",
-   "done": 93,
+   "done": 98,
    "total": 100,
    "large": true,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-2238-foam-as-debug",
-   "since": "2027-01-01T22:39:00Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
    "exclusive": false
   },
   {
@@ -57,8 +48,17 @@
    "id": "000-0-2239-shoulder-cuts",
    "since": "2027-01-01T22:44:43Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 10,
    "total": 37,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-2235-peel-beliche",
+   "since": "2027-01-01T22:45:20Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false
   }

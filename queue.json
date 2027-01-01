@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T22:45:16Z",
- "disk_free_gb": 163,
+ "updated": "2027-01-01T22:45:49Z",
+ "disk_free_gb": 164,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:45:16Z",
-   "free_gb": 163,
-   "gpu_now": 70,
+   "beat": "2027-01-01T22:45:49Z",
+   "free_gb": 164,
+   "gpu_now": 64,
    "gpu_10min": 65,
    "hold": null
   }
@@ -38,19 +38,9 @@
    "id": "000-0-2234-peel-films",
    "since": "2027-01-01T22:38:49Z",
    "stage": "pictures",
-   "done": 93,
+   "done": 98,
    "total": 100,
    "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-2238-foam-as-debug",
-   "since": "2027-01-01T22:39:00Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
@@ -68,25 +58,24 @@
    "id": "000-0-2239-shoulder-cuts",
    "since": "2027-01-01T22:44:43Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 10,
    "total": 37,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2235-peel-beliche",
+   "since": "2027-01-01T22:45:20Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-2235-peel-beliche",
-   "kind": "pictures",
-   "total": 5,
-   "pictures": 5,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-2217-shoulder-ids",
    "kind": "pictures",
@@ -148,6 +137,17 @@
    "total": 135,
    "pictures": 132,
    "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-2235-peel-beliche",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 5,
+   "large": false,
    "exclusive": false,
    "needs": [
     "metal"
@@ -222,6 +222,19 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T22:45:18Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 378,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": true,
+   "commit": "d8b8d181f13d2883dff5eb39ed2c1b1b07f27208",
+   "id": "000-0-2238-foam-as-debug"
+  },
   {
    "at": "2027-01-01T22:44:39Z",
    "worker": "mac-metal-ae13",
@@ -728,19 +741,6 @@
    "uploaded": true,
    "commit": "c01e954bde81dd11fc15173a35f77b56a7030f4e",
    "id": "000-2145-ride-grade-stills"
-  },
-  {
-   "at": "2027-01-01T21:41:11Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 55,
-   "ok": 12,
-   "total": 12,
-   "result": "12/12 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "3054ffaaefb2376aae1a2085cb7029521684ac5d",
-   "id": "007cm-face-gain"
   }
  ]
 }
