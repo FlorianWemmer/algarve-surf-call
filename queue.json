@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-01T18:10:15Z",
+ "updated": "2027-01-01T18:12:45Z",
  "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:10:15Z",
+   "beat": "2027-01-01T18:12:45Z",
    "free_gb": 192,
-   "gpu_now": 84,
-   "gpu_10min": 11,
+   "gpu_now": 10,
+   "gpu_10min": 13,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-1758-one-seafilm",
-   "since": "2027-01-01T18:09:47Z",
-   "stage": "pictures",
-   "done": 9,
-   "total": 30,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "007abo-foam-r9k2",
    "since": "2027-01-01T18:09:47Z",
@@ -33,31 +23,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
-  {
-   "id": "007cb-zavial-sheet-parts",
-   "kind": "pictures",
-   "total": 24,
-   "pictures": 24,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
   },
   {
    "id": "007cc-face-texture",
-   "kind": "pictures",
+   "since": "2027-01-01T18:10:38Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 25,
-   "pictures": 24,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
   {
    "id": "007cg-lip-two-films",
    "kind": "pictures",
@@ -67,10 +45,17 @@
    "exclusive": false,
    "needs": [
     "metal"
-   ]
+   ],
+   "note": "try 2, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to "
   }
  ],
  "uploading": [
+  {
+   "id": "000-1758-one-seafilm",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
+  },
   {
    "id": "007ca-light-meter",
    "up": 1,
@@ -100,9 +85,39 @@
    "up": 0,
    "parts": 2,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007cb-zavial-sheet-parts",
+   "up": 0,
+   "parts": 3,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T18:10:55Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 41,
+   "ok": 24,
+   "total": 24,
+   "result": "24/24 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "007cb-zavial-sheet-parts"
+  },
+  {
+   "at": "2027-01-01T18:10:37Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 50,
+   "ok": 30,
+   "total": 30,
+   "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.1 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "000-1758-one-seafilm"
+  },
   {
    "at": "2027-01-01T18:10:15Z",
    "worker": "mac-metal-ae13",
@@ -591,32 +606,6 @@
    "uploaded": true,
    "commit": "12804ae6a5b59bec071524a30aa8c60858386982",
    "id": "007aan7-tube-s2f"
-  },
-  {
-   "at": "2027-01-01T17:09:40Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 37,
-   "ok": 40,
-   "total": 40,
-   "result": "40/40 ok, JOBS 6, adapter apple/metal-3, render mean 3.4 s",
-   "failed": null,
-   "parts": 5,
-   "uploaded": true,
-   "commit": "8f05c7f897789b0919192f99280cc3739fdcfe34",
-   "id": "007aav-spray-untorn"
-  },
-  {
-   "at": "2027-01-01T17:08:43Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 49,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "3ebc8f1abf608e0d33f0ed5b3536124b638dbd08",
-   "id": "007bv-face-wall-anchor"
   }
  ]
 }
