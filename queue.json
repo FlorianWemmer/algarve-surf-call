@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T21:54:38Z",
+ "updated": "2027-01-01T21:55:18Z",
  "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T21:54:38Z",
+   "beat": "2027-01-01T21:55:18Z",
    "free_gb": 189,
-   "gpu_now": 17,
-   "gpu_10min": 62,
+   "gpu_now": 35,
+   "gpu_10min": 59,
    "hold": null
   }
  ],
@@ -25,21 +25,21 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007ff-foamlook-6",
-   "since": "2027-01-01T21:52:54Z",
-   "stage": "commit",
-   "done": 60,
-   "total": 60,
+   "id": "000-2201-ride-grade-m-translate",
+   "since": "2027-01-01T21:54:18Z",
+   "stage": "shaders",
+   "done": 1,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-2201-ride-grade-m-translate",
-   "since": "2027-01-01T21:54:18Z",
+   "id": "007ace-foam-along",
+   "since": "2027-01-01T21:54:43Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 36,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,6 +48,19 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T21:54:38Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 104,
+   "ok": 60,
+   "total": 60,
+   "result": "60/60 ok, JOBS 6, adapter apple/metal-3, render mean 4.8 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": true,
+   "commit": "7a1219af6df65c2c1a4ed38817de7261d9e85f04",
+   "id": "007ff-foamlook-6"
+  },
   {
    "at": "2027-01-01T21:54:12Z",
    "worker": "mac-metal-ae13",
@@ -554,19 +567,6 @@
    "uploaded": true,
    "commit": "4bf43180cea9027ddcc20b3087d4c05a8b4fedd7",
    "id": "007aao9-s5"
-  },
-  {
-   "at": "2027-01-01T19:29:00Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 137,
-   "ok": 33,
-   "total": 33,
-   "result": "33/33 ok, JOBS 6, adapter apple/metal-3, render mean 6.8 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "1250aad5e79bf69c934a2fa7f0145838d45cc10e",
-   "id": "007ci-face-chop"
   }
  ]
 }
