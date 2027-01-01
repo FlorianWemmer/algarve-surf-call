@@ -47,10 +47,12 @@ struct V{@builtin(position) at:vec4f,@location(0) uv:vec2f};
 // Level by level a picture keeps its rows, on the canvas the first row is the top.
 @fragment fn half(p:V)->@location(0) vec4f{return textureSampleLevel(source,soft,vec2f(p.uv.x,1.-p.uv.y),0.);}
 @fragment fn turn(p:V)->@location(0) vec4f{return textureLoad(source,vec2i(vec2f(textureDimensions(source))*p.uv),0);}`;
+// Every second pixel of every second row. What reads the depth is soft, and a graphics card that draws in
+// tiles, as in a phone or an Apple laptop, took almost as long to write all of it as to draw the scene.
 const NEAREST_DEPTH=`
 @group(0) @binding(0) var source:texture_depth_multisampled_2d;
 @vertex fn v(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{return vec4f(vec2f(f32((i<<1)&2),f32(i&2))*2.-1.,0.,1.);}
-@fragment fn f(@builtin(position) p:vec4f)->@builtin(frag_depth) f32{return textureLoad(source,vec2i(p.xy),0);}`;
+@fragment fn f(@builtin(position) p:vec4f)->@builtin(frag_depth) f32{return textureLoad(source,2*vec2i(p.xy),0);}`;
 // Depth alone, for the cached shadow of the land.
 const CASTER={points:0,vertex:{at:0,size:128,uniforms:[['modelViewMatrix',0,16,1],['projectionMatrix',64,16,1]],textures:[],inputs:[['position',0,3]],code:`
 struct U{view:mat4x4f,projection:mat4x4f};
@@ -196,7 +198,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     if (kept && kept.width===t.width && kept.height===t.height && kept.depthTexture===(t.depthTexture ?? null)) return kept;
     drop(kept?.owned);
     const {width,height}=t, size=[width,height], samples=t.samples>1 ? 4 : 1, owned=[];
-    const make=(format,sampleCount,usage,mipLevelCount=1)=>device.createTexture({size,format,sampleCount,usage,mipLevelCount});
+    const make=(format,sampleCount,usage,mipLevelCount=1,at=size)=>device.createTexture({size:at,format,sampleCount,usage,mipLevelCount});
     const s={width,height,samples,owned,depthTexture:t.depthTexture ?? null,format:null,depthFormat:wantsDepth ? 'depth32float' : undefined};
     // A shadow map is depth alone.
     const shadow=!!t.depthTexture?.compareFunction;
@@ -215,7 +217,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
       s.depth=gpu.createView();
       if (read) {
         let single=gpu;
-        if (samples>1) { single=make('depth32float',1,COPY.RENDER_ATTACHMENT|COPY.TEXTURE_BINDING); owned.push(single); s.single=single.createView(); }
+        if (samples>1) { single=make('depth32float',1,COPY.RENDER_ATTACHMENT|COPY.TEXTURE_BINDING,1,size.map(n=>Math.ceil(n/2))); owned.push(single); s.single=single.createView(); }
         pictures.set(t.depthTexture,wrapPicture(single,{version:0}));
       }
     }

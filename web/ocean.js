@@ -1692,19 +1692,20 @@ function finish(T,renderer,fine) {
   // Scalable ambient obscurance (McGuire et al. 2012): eight taps on a spiral,
   // each asking how far that point rises above the plane of this one. A 4 x 4
   // turn of the spiral is averaged out by the next pass.
-  // At half size every point lies on the border between two pixels of the depth, and which of them
-  // a lookup takes is down to rounding. Over the middle of the picture an iPhone took now one and now
-  // the other: flat water shut itself in, in level bands across the upper half. So name the pixel,
-  // a quarter past the border, and take the place of its own centre.
+  // The depth has one value for every second pixel of every second row (resolveDepth() in the
+  // renderer), as many as this pass has points, so each point meets one pixel in its middle. On the border between two
+  // an iPhone took now one and now the other, and flat water shut itself in, in level bands. Name the
+  // pixel and take the place where its depth was read.
   const sounding=`
-    ivec2 pixelAt(vec2 p){ivec2 size=textureSize(depths,0);return clamp(ivec2(floor(p*vec2(size)+.25)),ivec2(0),size-1);}`;
+    ivec2 pixelAt(vec2 p){ivec2 size=textureSize(depths,0);return clamp(ivec2(floor(p*vec2(size))),ivec2(0),size-1);}`;
   const occlude=pass(sounding+`
-    vec3 place(vec2 p){ivec2 i=pixelAt(p);vec4 q=unproject*vec4(2.*vec3((vec2(i)+.5)/vec2(textureSize(depths,0)),texelFetch(depths,i,0).r)-1.,1.);return q.xyz/q.w;}
+    vec3 place(vec2 p){ivec2 i=pixelAt(p);vec4 q=unproject*vec4(2.*vec3((2.*vec2(i)+.5)*texel,texelFetch(depths,i,0).r)-1.,1.);return q.xyz/q.w;}
     void main(){
       vec3 c=place(at);
       if(-c.z>900.){gl_FragColor=vec4(1.);return;}
       // Take the smaller step on either side, so that edges keep their normal.
-      vec3 l=c-place(at-vec2(texel.x,0.)), o=place(at+vec2(texel.x,0.))-c, d=c-place(at-vec2(0.,texel.y)), u=place(at+vec2(0.,texel.y))-c;
+      vec2 next=2.*texel;
+      vec3 l=c-place(at-vec2(next.x,0.)), o=place(at+vec2(next.x,0.))-c, d=c-place(at-vec2(0.,next.y)), u=place(at+vec2(0.,next.y))-c;
       vec3 n=cross(abs(l.z)<abs(o.z)?l:o,abs(d.z)<abs(u.z)?d:u);
       n*=inversesqrt(max(dot(n,n),1e-20));
       float reach=max(.75,-.016*c.z), radius=min(.12,.5*reach*project[1][1]/-c.z), sum=0.;
@@ -1880,7 +1881,7 @@ function finish(T,renderer,fine) {
         resolve.uniforms.texel.value.set(1/drawn.x,1/drawn.y);
         resolve.uniforms.share.value=drawn.y/size.y;
         rested=Math.min(rested,1);
-        for (const f of hollow) f.setSize(Math.max(1,drawn.x>>1),Math.max(1,drawn.y>>1));
+        for (const f of hollow) f.setSize(Math.ceil(drawn.x/2),Math.ceil(drawn.y/2));
         occlude.uniforms.texel.value.set(1/drawn.x,1/drawn.y);
         smoothen.uniforms.step.value.set(1/hollow[0].width,1/hollow[0].height);
         exposed=false;
@@ -9289,8 +9290,9 @@ function oceanScene(T, canvas, opened, createRenderer) {
       // fewer pixels would only blur it.
       if (beat<20 && dt>30 && timed>2 && work_<10) { beat=32; return; }
       // Where the graphics card is done early, a computer was late for another reason, and fewer
-      // pixels would blur the picture for nothing.
-      if (volume && timed>2 && work_<8) return;
+      // pixels would blur the picture for nothing. So it is while the beach still loads: a laptop that
+      // can show every pixel of its screen gave up half of them there and took half a minute to return.
+      if (volume && timed>2 && work_<(performance.now()<calm+6000 ? 20 : 8)) return;
       // A larger size failed. Wait twice as long before the next attempt.
       if (probing) { patience*=2; probing=false; }
       if (pixelBudget>fair) {
@@ -9302,7 +9304,9 @@ function oceanScene(T, canvas, opened, createRenderer) {
       else if (pixelBudget>least) pixelBudget=ceiling=Math.max(least,pixelBudget*.75);
     } else if (share<.02) {
       steady++;
-      if (steady%patience===0 && ceiling<most) { ceiling=Math.min(most,ceiling*1.35); probing=true; }
+      // With time to spare it may go fast, until a size has failed once: after that each attempt waits longer.
+      const spare=volume && beat<20 && timed>2 && work_<9 && patience===8;
+      if (steady%(spare ? 2 : patience)===0 && ceiling<most) { ceiling=Math.min(most,ceiling*1.35); probing=true; }
       if (beat>20 && retries) {
         // The machine may only have been busy. Try full motion again.
         if (steady>=8) { retries--; steady=0; beat=10.5; }
