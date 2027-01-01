@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-01T23:43:14Z",
- "disk_free_gb": 155,
+ "updated": "2027-01-01T23:43:56Z",
+ "disk_free_gb": 154,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:43:14Z",
-   "free_gb": 155,
-   "gpu_now": 61,
-   "gpu_10min": 54,
+   "beat": "2027-01-01T23:43:56Z",
+   "free_gb": 154,
+   "gpu_now": 83,
+   "gpu_10min": 55,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-0-1-2318-peel-c-gate",
-   "since": "2027-01-01T23:30:18Z",
-   "stage": "commit",
-   "done": 66,
-   "total": 66,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "000-0-0-233720-xl-ride-grade-m",
    "since": "2027-01-01T23:39:05Z",
@@ -38,7 +28,7 @@
    "id": "000-0-1-2331-foamlook-grazing",
    "since": "2027-01-01T23:39:42Z",
    "stage": "pictures",
-   "done": 93,
+   "done": 95,
    "total": 99,
    "large": true,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "000-0-1-2336-reform-lull",
    "since": "2027-01-01T23:39:58Z",
    "stage": "pictures",
-   "done": 22,
+   "done": 25,
    "total": 25,
    "large": false,
    "exclusive": false,
@@ -73,20 +63,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2336-sand2",
+   "since": "2027-01-01T23:43:56Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 20,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-2336-sand2",
-   "kind": "pictures",
-   "total": 20,
-   "pictures": 19,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-1-2339-translate-film-ride4",
    "kind": "other",
@@ -121,10 +110,43 @@
    ]
   },
   {
+   "id": "000-0-1-2346-reform-zavial",
+   "kind": "pictures",
+   "total": 37,
+   "pictures": 36,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-1-2348-lip-only",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "000-0-1-2350-lip-curtain",
    "kind": "pictures",
    "total": 34,
    "pictures": 34,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-1-2350-sand3",
+   "kind": "pictures",
+   "total": 20,
+   "pictures": 19,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -297,10 +319,10 @@
    ]
   },
   {
-   "id": "000-2350-sand3",
+   "id": "000-2344-cinema-shore4",
    "kind": "pictures",
-   "total": 20,
-   "pictures": 19,
+   "total": 6,
+   "pictures": 6,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -333,7 +355,7 @@
  "uploading": [
   {
    "id": "000-0-1-2331-reform-split",
-   "up": 0,
+   "up": 8,
    "parts": 36,
    "worker": "mac-metal-ae13"
   },
@@ -350,6 +372,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "000-0-1-2318-peel-c-gate",
+   "up": 0,
+   "parts": 78,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "000-0-1-2250-cinema-frame2",
    "up": 0,
    "parts": 62,
@@ -357,6 +385,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:43:41Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 802,
+   "ok": 66,
+   "total": 66,
+   "result": "66/66 ok, JOBS 6, adapter apple/metal-3, render mean 9.0 s",
+   "failed": null,
+   "parts": 78,
+   "uploaded": false,
+   "id": "000-0-1-2318-peel-c-gate"
+  },
   {
    "at": "2027-01-01T23:42:43Z",
    "worker": "mac-metal-ae13",
@@ -859,19 +899,6 @@
    "uploaded": true,
    "commit": "6f6198d2954e52f563880af83b51d6b7f3a6f4ca",
    "id": "000-0-2234-translate-aerial"
-  },
-  {
-   "at": "2027-01-01T22:35:24Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 185,
-   "ok": 27,
-   "total": 27,
-   "result": "27/27 ok, JOBS 6, adapter apple/metal-3, render mean 7.1 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "f295138a48301e18e0bcff023436ce338c38a229",
-   "id": "000-2214-lipcolour2"
   }
  ]
 }

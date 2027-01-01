@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:43:14Z",
- "free_gb": 155,
- "gpu_now": 61,
- "gpu_10min": 54,
+ "beat": "2027-01-01T23:43:56Z",
+ "free_gb": 154,
+ "gpu_now": 83,
+ "gpu_10min": 55,
  "hold": null,
  "running": [
-  {
-   "id": "000-0-1-2318-peel-c-gate",
-   "since": "2027-01-01T23:30:18Z",
-   "stage": "commit",
-   "done": 66,
-   "total": 66,
-   "large": true,
-   "exclusive": false
-  },
   {
    "id": "000-0-0-233720-xl-ride-grade-m",
    "since": "2027-01-01T23:39:05Z",
@@ -30,7 +21,7 @@
    "id": "000-0-1-2331-foamlook-grazing",
    "since": "2027-01-01T23:39:42Z",
    "stage": "pictures",
-   "done": 93,
+   "done": 95,
    "total": 99,
    "large": true,
    "exclusive": false
@@ -48,7 +39,7 @@
    "id": "000-0-1-2336-reform-lull",
    "since": "2027-01-01T23:39:58Z",
    "stage": "pictures",
-   "done": 22,
+   "done": 25,
    "total": 25,
    "large": false,
    "exclusive": false
@@ -61,12 +52,21 @@
    "total": 8,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-1-2336-sand2",
+   "since": "2027-01-01T23:43:56Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 20,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
    "id": "000-0-1-2331-reform-split",
-   "up": 0,
+   "up": 8,
    "parts": 36
   },
   {
@@ -78,6 +78,11 @@
    "id": "000-0-1-2330-lcol-main",
    "up": 0,
    "parts": 14
+  },
+  {
+   "id": "000-0-1-2318-peel-c-gate",
+   "up": 0,
+   "parts": 78
   },
   {
    "id": "000-0-1-2250-cinema-frame2",
