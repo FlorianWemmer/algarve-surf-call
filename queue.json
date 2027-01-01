@@ -1,45 +1,30 @@
 {
- "updated": "2027-01-01T16:11:24Z",
+ "updated": "2027-01-01T16:12:01Z",
  "disk_free_gb": 208,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T15:49:10Z",
-   "beat": "2027-01-01T16:11:24Z",
+   "beat": "2027-01-01T16:12:01Z",
    "free_gb": 208,
    "gpu_now": 6,
-   "gpu_10min": 58,
+   "gpu_10min": 55,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "007bn-sea-diag",
-   "since": "2027-01-01T16:09:56Z",
-   "stage": "shaders",
-   "done": 25,
-   "total": 25,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0006-ship-r7n-e2-on-main",
-   "since": "2027-01-01T16:11:12Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 30,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [
   {
-   "id": "007aaz-foam-e2-relief-shore",
+   "id": "0006-ship-r7n-e2-on-main",
    "up": 0,
+   "parts": 9,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007aaz-foam-e2-relief-shore",
+   "up": 2,
    "parts": 9,
    "worker": "mac-metal-ae13"
   },
@@ -56,6 +41,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "007bn-sea-diag",
+   "up": 0,
+   "parts": 4,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "021-shape-bend",
    "up": 0,
    "parts": 2,
@@ -63,6 +54,30 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T16:11:56Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 44,
+   "ok": 30,
+   "total": 30,
+   "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s",
+   "failed": null,
+   "parts": 9,
+   "uploaded": false,
+   "id": "0006-ship-r7n-e2-on-main"
+  },
+  {
+   "at": "2027-01-01T16:11:34Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 98,
+   "ok": 25,
+   "total": 25,
+   "result": "25/25 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": false,
+   "id": "007bn-sea-diag"
+  },
   {
    "at": "2027-01-01T16:09:40Z",
    "worker": "mac-metal-ae13",
