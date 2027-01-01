@@ -50,7 +50,10 @@ function timing() {            // in the page: every render and compute pass tim
 const hook=body=>{
   const a='  function render(ms) {';
   if (body.split(a).length!==2) throw new Error('render() not found once in the page');
-  return body.replace(a,'  window.__perf={get main(){try{const m=renderer.main;return m&&[m.width,m.height]}catch(_){return null}},get budget(){try{return pixelBudget}catch(_){return null}},get canvas(){return [canvas.width,canvas.height]}};\n'+a);
+  const b='      const budget=moving && (near>0 || flight) ? pixelBudget : most;';   // BUDGET=<pixels> holds the size there
+  if (body.split(b).length!==2) throw new Error('the budget line not found once in the page');
+  return body.replace(b,'      const budget=window.__perfBudget ?? (moving && (near>0 || flight) ? pixelBudget : most);')
+    .replace(a,'  window.__perf={get main(){try{const m=renderer.main;return m&&[m.width,m.height]}catch(_){return null}},get budget(){try{return pixelBudget}catch(_){return null}},get canvas(){return [canvas.width,canvas.height]},get work(){try{return work_}catch(_){return null}},get timed(){try{return timed}catch(_){return null}}};\n'+a);
 };
 const med=a=>{ const s=[...a].sort((x,y)=>x-y); return s.length ? s[Math.floor(s.length/2)] : null; };
 
@@ -61,6 +64,7 @@ const med=a=>{ const s=[...a].sort((x,y)=>x-y); return s.length ? s[Math.floor(s
   const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:+dpr,timezoneId:'Europe/Lisbon',locale:'en-GB'});
   const p=await ctx.newPage(); const errors=[];
   await p.addInitScript(()=>localStorage.setItem('surf-profile',JSON.stringify({level:'advanced'})));   // past the first-visit setup, as the kit does
+  if (env.BUDGET) await p.addInitScript(v=>{window.__perfBudget=v},+env.BUDGET);
   p.on('console',m=>{ if (/error/i.test(m.type())) errors.push(m.text().slice(0,200)); });
   await p.route(/windy\.com|youtube|beachcam/,r=>r.fulfill({contentType:'text/html',body:'<body></body>'}));
   await p.route('**/index.html*',async r=>{ const res=await r.fetch(); r.fulfill({response:res,body:hook(await res.text())}); });
@@ -71,8 +75,8 @@ const med=a=>{ const s=[...a].sort((x,y)=>x-y); return s.length ? s[Math.floor(s
   const per=[]; let last=await p.evaluate(()=>window.__pictures||0), t0=Date.now();
   for (let s=1; s<=+secs; s++) {
     await p.waitForTimeout(t0+1000*s-Date.now());
-    const v=await p.evaluate(()=>({main:window.__perf.main,canvas:window.__perf.canvas,budget:window.__perf.budget,pictures:window.__pictures||0}));
-    per.push({s,main:v.main,canvas:v.canvas,budget:v.budget,fps:v.pictures-last}); last=v.pictures;
+    const v=await p.evaluate(()=>({main:window.__perf.main,canvas:window.__perf.canvas,budget:window.__perf.budget,work:window.__perf.work,pictures:window.__pictures||0}));
+    per.push({s,main:v.main,canvas:v.canvas,budget:v.budget,work_ms:v.work==null?null:+v.work.toFixed(2),fps:v.pictures-last}); last=v.pictures;
   }
   const passes=await p.evaluate(()=>window.__passes);
   const from=passes.length ? passes[passes.length-1][0]-10000 : 0, tail=passes.filter(x=>x[0]>=from);
@@ -82,7 +86,7 @@ const med=a=>{ const s=[...a].sort((x,y)=>x-y); return s.length ? s[Math.floor(s
   const gpuPerPic=tail.reduce((a,x)=>a+x[3],0)/shown;
   const top=[...byPass].map(([k,m])=>[k,+(med([...m.values()])).toFixed(3),+([...m.values()].reduce((a,x)=>a+x,0)/pics).toFixed(3),m.size]).sort((a,b)=>b[2]-a[2]).slice(0,15);
   console.log(JSON.stringify({route,size,dpr:+dpr,secs:+secs,adapter,settled:per.at(-1),
-    last10:{fps_median:med(per.slice(-10).map(x=>x.fps)),gpu_ms_per_picture_mean:+gpuPerPic.toFixed(2),pictures_shown:shown,
+    last10:{fps_median:med(per.slice(-10).map(x=>x.fps)),work_ms_median:med(per.slice(-10).map(x=>x.work_ms).filter(x=>x!=null)),gpu_ms_per_picture_mean:+gpuPerPic.toFixed(2),pictures_shown:shown,
       passes_ms:top.map(([k,medMs,meanPerPic,n])=>({pass:k,median_ms:medMs,mean_ms_per_picture:meanPerPic,in_pictures:n}))},
     per_second:per,errors:errors.slice(0,5)},null,1));
   await b.close();
