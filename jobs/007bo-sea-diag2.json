@@ -1,0 +1,144 @@
+{
+ "note": "Sea diag 2 (gpu/sea-diag-sweep, off trial e2 bffdad4): Beliche's green lamp on desk (400,650,560,724) is none of sand, sun through, floor, thin sky, swell glow, wall tint or glitter (007bn). Now the mirror, the shore mirror, the foam, the air, the sun's aureole in the mirror, and spray or heap hidden. Plus Beliche at 11:00 and 13:00 with the gate keyed on the camera (cam), the midday check. Raw only, 12 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "boxes": {
+  "desk/beliche": {
+   "lamp": [
+    400,
+    650,
+    560,
+    724
+   ],
+   "core": [
+    440,
+    690,
+    520,
+    724
+   ],
+   "shoulder": [
+    1010,
+    368,
+    1200,
+    388
+   ]
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-diag-sweep",
+   "keep": true
+  },
+  {
+   "name": "B0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "B0/desk/beliche.png"
+  },
+  {
+   "name": "mir0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,0,1,0,1,1,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "mir0/desk/beliche.png"
+  },
+  {
+   "name": "shore0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "shore0/desk/beliche.png"
+  },
+  {
+   "name": "foam0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "foam0/desk/beliche.png"
+  },
+  {
+   "name": "air0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "air0/desk/beliche.png"
+  },
+  {
+   "name": "aur0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "aur0/desk/beliche.png"
+  },
+  {
+   "name": "hidespray-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "hide": "spray",
+   "out": "hidespray/desk/beliche.png"
+  },
+  {
+   "name": "hideheap-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "hide": "heap",
+   "out": "hideheap/desk/beliche.png"
+  },
+  {
+   "name": "B0-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?h=11&beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "B0/phone3/beliche-11.png"
+  },
+  {
+   "name": "cam-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?h=11&beads=0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "cam/phone3/beliche-11.png"
+  },
+  {
+   "name": "B0-phone3-beliche-13",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?h=13&beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1",
+   "clock": "2026-12-31T13:00",
+   "dpr": 3,
+   "out": "B0/phone3/beliche-13.png"
+  },
+  {
+   "name": "cam-phone3-beliche-13",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?h=13&beads=0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+   "clock": "2026-12-31T13:00",
+   "dpr": 3,
+   "out": "cam/phone3/beliche-13.png"
+  }
+ ]
+}
