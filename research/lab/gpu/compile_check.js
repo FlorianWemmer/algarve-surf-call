@@ -17,13 +17,25 @@
 //   node research/lab/gpu/compile_check.js                    the heavy programs of web/gpu/shaders.json
 //   node research/lab/gpu/compile_check.js other/shaders.json [key,key,...]
 //   COMPILE_MB=400 CHROME=/usr/bin/google-chrome NODE_PATH=... node research/lab/gpu/compile_check.js
+//   COMPILE_JOBS=4 node research/lab/gpu/compile_check.js     four programs at a time, each in a process and a Chrome of its own
+//
+// On a Mac (darwin): Chrome gives the SwiftShader adapter only without the three Vulkan flags, and ps and footprint
+// take the place of /proc. The larger of the two counts: ps misses what macOS has compressed on a busy machine, and
+// footprint misses part of what the compiler holds. Held against the container's numbers in compile_times.jsonl, the same
+// 28 programs of four builds (156 to 270 MB there) read 8 to 106 MB higher here (1 Jan 2027), never lower; the heap before
+// and after the cliff above read 389 and 883 MB, for 338 and 932 there. So the limit of 400 MB holds here too: a program
+// a little over it on a Mac may still pass in the container, and the container has the last word on that one. The loop
+// is counted from the text and is the same on both. Results from a Mac go to COMPILE_LOG if that is set, not into
+// compile_times.jsonl, which is the container's.
 "use strict";
-const fs=require('fs'), path=require('path'), {execFileSync}=require('child_process');
+const fs=require('fs'), path=require('path'), {execFileSync,spawn}=require('child_process');
+const mac=process.platform==='darwin', jobs=+(process.env.COMPILE_JOBS||1);
 const root=path.join(__dirname,'../../..');
 const file=path.resolve(process.argv[2]||path.join(root,'web/gpu/shaders.json'));
 const programs=JSON.parse(fs.readFileSync(file,'utf8'));
-const gate=+(process.env.COMPILE_MB||400), kill=2500, log=path.join(__dirname,'compile_times.jsonl');
-const chrome=process.env.CHROME||['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(p=>fs.existsSync(p));
+const gate=+(process.env.COMPILE_MB||400), kill=2500, log=process.env.COMPILE_LOG||(mac ? null : path.join(__dirname,'compile_times.jsonl'));
+const chrome=process.env.CHROME||['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p=>fs.existsSync(p));
 
 // The loop guard's measure (engine/ocean_check.js): the largest loop in characters of WGSL, every call written out.
 function loopSize(code) {
@@ -52,10 +64,24 @@ function tree(top) {
 }
 const gpuProcesses=()=>tree(process.pid).filter(p=>{ try { return fs.readFileSync(`/proc/${p}/cmdline`,'utf8').includes('--type=gpu-process'); } catch { return false; } });
 const rss=p=>{ try { return +fs.readFileSync(`/proc/${p}/status`,'utf8').match(/VmRSS:\s+(\d+)/)[1]/1024; } catch { return 0; } };
+// The same on a Mac, from one ps.
+function macMemory(top) {
+  const rows=execFileSync('ps',['-axo','pid=,ppid=,rss=,command='],{encoding:'utf8',maxBuffer:1e8}).split('\n').map(l=>l.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(.*)/)).filter(Boolean);
+  const mine=new Set([top]); let n;
+  do { n=mine.size; for (const [,p,parent] of rows) if (mine.has(+parent)) mine.add(+p); } while (mine.size>n);
+  return rows.filter(([,p,,,command])=>mine.has(+p) && command.includes('--type=gpu-process')).map(([,p,,kb])=>[+p,kb/1024]);
+}
+const gpuMemory=()=>mac ? macMemory(process.pid) : gpuProcesses().map(p=>[p,rss(p)]);
+// The most a process of the Mac ever held, in MB, compressed memory included.
+function footprint(p) {
+  const m=execFileSync('footprint',['-p',String(p)],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).match(/phys_footprint_peak: ([\d.]+) (KB|MB|GB)/);
+  return m[1]*{KB:1/1024,MB:1,GB:1024}[m[2]];
+}
 
 // In the page: build the bind groups the program declares, its pipeline, and draw one triangle.
-async function draw([vc,fc,inputs]) {
+async function draw([vc,fc,inputs,mac]) {
   const a=await navigator.gpu.requestAdapter(), L=a.limits;
+  if (mac && a.info.architecture!=='swiftshader') return {err:'not SwiftShader: '+a.info.vendor+' '+a.info.architecture};
   const dev=await a.requestDevice({requiredLimits:{maxInterStageShaderVariables:L.maxInterStageShaderVariables,maxVertexAttributes:L.maxVertexAttributes,
     maxVertexBuffers:L.maxVertexBuffers,maxSampledTexturesPerShaderStage:L.maxSampledTexturesPerShaderStage,maxSamplersPerShaderStage:L.maxSamplersPerShaderStage}});
   let lost=null; dev.lost.then(i=>lost=i.message||'lost');
@@ -102,30 +128,49 @@ async function draw([vc,fc,inputs]) {
   return {err:e ? e.message.slice(0,200) : null,lost};
 }
 
+// Several at a time: this file again for each program, the longest loops first.
+async function together() {
+  const size=Object.fromEntries(keys.map(k=>[k,programs[k]?.vertex ? loopSize(programs[k].vertex.code) : 0])), waiting=[...keys].sort((a,b)=>size[b]-size[a]);
+  let bad=0;
+  await Promise.all(Array.from({length:jobs},async()=>{
+    for (let key; (key=waiting.shift());) await new Promise(done=>{
+      let out='';
+      const child=spawn(process.execPath,[__filename,file,key],{env:{...process.env,COMPILE_JOBS:'1'},stdio:['ignore','pipe','pipe']});
+      for (const s of [child.stdout,child.stderr]) s.on('data',d=>{ out+=d; });
+      child.on('close',code=>{ if (code) bad++; console.log(out.trimEnd().replace(/\n[^\n]*heavy programs compile within[^\n]*$/,'')||`${key} exit ${code}`); done(); });
+    });
+  }));
+  console.log(bad ? `${bad} of ${keys.length} programs over ${gate} MB or failing` : `All ${keys.length} heavy programs compile within ${gate} MB`);
+  process.exit(bad ? 1 : 0);
+}
+
 (async()=>{
-  const {chromium}=require('playwright');
+  if (jobs>1 && keys.length>1) return together();
+  let chromium; try { ({chromium}=require('playwright')); } catch { ({chromium}=require('playwright-core')); }
   let commit='';
   try { commit=execFileSync('git',['-C',path.dirname(file),'rev-parse','--short=12','HEAD'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim(); } catch {}
   const source=programs.source||'', rows=[];
   for (const key of keys) {
-    const prog=programs[key]; if (!prog?.vertex) { console.log(key,'missing'); continue; }
+    const prog=programs[key]; if (!prog?.vertex) { console.log(key,'missing'); rows.push({ok:false}); continue; }
     const browser=await chromium.launch({executablePath:chrome,headless:true,args:['--headless=new','--enable-unsafe-webgpu','--use-webgpu-adapter=swiftshader',
-      '--enable-unsafe-swiftshader','--enable-features=Vulkan','--use-vulkan=swiftshader','--use-angle=vulkan','--no-sandbox','--disable-gpu-watchdog']});
+      '--enable-unsafe-swiftshader',...(mac ? [] : ['--enable-features=Vulkan','--use-vulkan=swiftshader','--use-angle=vulkan']),'--no-sandbox','--disable-gpu-watchdog']});
     let peak=0, killed=false;
     // Over 2.5 GB it is killed at once: the machine is shared.
-    const watch=setInterval(()=>{ for (const p of gpuProcesses()) { const r=rss(p); peak=Math.max(peak,r); if (r>kill && !killed) { killed=true; try { process.kill(p,'SIGKILL'); } catch {} } } },150);
+    const watch=setInterval(()=>{ for (const [p,r] of gpuMemory()) { peak=Math.max(peak,r); if (r>kill && !killed) { killed=true; try { process.kill(p,'SIGKILL'); } catch {} } } },150);
     const t0=Date.now(); let res;
     try {
       const page=await browser.newPage();
       await page.route('http://127.0.0.1:1/x',r=>r.fulfill({contentType:'text/html',body:'<p>x'})); await page.goto('http://127.0.0.1:1/x');
-      res=await page.evaluate(draw,[prog.vertex.code,prog.fragment?.code||null,prog.vertex.inputs||[]]);
+      res=await page.evaluate(draw,[prog.vertex.code,prog.fragment?.code||null,prog.vertex.inputs||[],mac]);
+      if (mac) for (const [p,r] of macMemory(process.pid)) peak=Math.max(peak,r,footprint(p));
     } catch (e) { res={err:'crash '+String(e.message).slice(0,120)}; }
     clearInterval(watch);
     try { await browser.close(); } catch {}
     const row={date:new Date().toISOString(),commit,source,key,vertexKB:+(prog.vertex.code.length/1024).toFixed(1),loopK:+(loopSize(prog.vertex.code)/1000).toFixed(1),
-      s:+((Date.now()-t0)/1000).toFixed(1),peakMB:Math.round(peak),killed,err:res?.err||res?.lost||null};
+      s:+((Date.now()-t0)/1000).toFixed(1),peakMB:Math.round(peak),killed,err:res?.err||res?.lost||(peak ? null : 'memory not measured')};
+    if (mac) row.platform='darwin';
     row.ok=!row.killed && !row.err && row.peakMB<=gate;
-    rows.push(row); fs.appendFileSync(log,JSON.stringify(row)+'\n');
+    rows.push(row); if (log) fs.appendFileSync(log,JSON.stringify(row)+'\n');
     console.log(`${key.padEnd(15)} loop ${String(row.loopK).padStart(5)} K  ${String(row.s).padStart(6)} s  ${String(row.peakMB).padStart(5)} MB  ${row.ok ? 'ok' : row.err || (row.killed ? 'killed' : 'over '+gate+' MB')}`);
   }
   const bad=rows.filter(r=>!r.ok);
