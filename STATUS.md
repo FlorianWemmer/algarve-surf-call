@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-01 18:39 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 18:40 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:39 | 190 GB | 63 %, 16 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:40 | 190 GB | 8 %, 17 % | working |
 
 ## Running (1)
 
@@ -17,7 +17,6 @@ Nothing.
 
 ## Pictures going up
 
-- 007abt-ww-heap-main-time: 4 of 7 parts
 - 007aao2-close-zavial: 0 of 2 parts
 - 007fa-foamlook-1: 0 of 7 parts
 - 007cj-facets-main: 0 of 4 parts
@@ -37,4 +36,4 @@ Nothing.
 | 000-1820-light-meter | 01-01 18:21 | 4 min | 50/50 ok, JOBS 6, adapter apple/metal-3, render mean 5.9 s | yes |
 | 000-1818-one-breakstart-2 | 01-01 18:21 | 73 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | yes |
 | 007aao2-close-zavial | 01-01 18:20 | 5 min | 13/13 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | not yet |
-| 007abt-ww-heap-main-time | 01-01 18:17 | 36 s | 24/24 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | not yet |
+| 007abt-ww-heap-main-time | 01-01 18:17 | 36 s | 24/24 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | yes |

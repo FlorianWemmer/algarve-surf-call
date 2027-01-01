@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T18:39:57Z",
+ "beat": "2027-01-01T18:40:30Z",
  "free_gb": 190,
- "gpu_now": 63,
- "gpu_10min": 16,
+ "gpu_now": 8,
+ "gpu_10min": 17,
  "hold": null,
  "running": [
   {
@@ -19,11 +19,6 @@
   }
  ],
  "uploading": [
-  {
-   "id": "007abt-ww-heap-main-time",
-   "up": 4,
-   "parts": 7
-  },
   {
    "id": "007aao2-close-zavial",
    "up": 0,
