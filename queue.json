@@ -1,63 +1,35 @@
 {
- "updated": "2027-01-01T16:18:38Z",
+ "updated": "2027-01-01T16:19:16Z",
  "disk_free_gb": 209,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:18:38Z",
+   "beat": "2027-01-01T16:19:16Z",
    "free_gb": 209,
-   "gpu_now": 76,
-   "gpu_10min": 26,
+   "gpu_now": 3,
+   "gpu_10min": 25,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "007aba-ww-lobes-e2",
-   "since": "2027-01-01T16:15:57Z",
-   "stage": "shaders",
-   "done": 62,
-   "total": 62,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007aan2-tube-r9x-variants",
-   "since": "2027-01-01T16:17:59Z",
-   "stage": "pictures",
-   "done": 19,
-   "total": 27,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
-  {
    "id": "007be-far3-fade-depth",
-   "kind": "pictures",
+   "since": "2027-01-01T16:19:16Z",
+   "stage": "claim",
+   "done": 0,
    "total": 22,
-   "pictures": 20,
    "large": false,
    "exclusive": true,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [
   {
-   "id": "007aay-ww-lobes-e2",
-   "up": 9,
-   "parts": 11,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007bn-sea-diag",
-   "up": 0,
+   "up": 1,
    "parts": 4,
    "worker": "mac-metal-ae13"
   },
@@ -68,6 +40,18 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "007aan2-tube-r9x-variants",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007aba-ww-lobes-e2",
+   "up": 0,
+   "parts": 11,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "021-shape-bend",
    "up": 0,
    "parts": 2,
@@ -75,6 +59,30 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T16:19:12Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 195,
+   "ok": 62,
+   "total": 62,
+   "result": "62/62 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s",
+   "failed": null,
+   "parts": 11,
+   "uploaded": false,
+   "id": "007aba-ww-lobes-e2"
+  },
+  {
+   "at": "2027-01-01T16:18:52Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 52,
+   "ok": 27,
+   "total": 27,
+   "result": "27/27 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "007aan2-tube-r9x-variants"
+  },
   {
    "at": "2027-01-01T16:13:25Z",
    "worker": "mac-metal-ae13",
@@ -134,7 +142,8 @@
    "result": "44/44 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s",
    "failed": null,
    "parts": 11,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "a8a8a3bb73aec41a80509be892c10a2ccce6aa67",
    "id": "007aay-ww-lobes-e2"
   },
   {
