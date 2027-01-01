@@ -1,0 +1,175 @@
+{
+ "note": "Face texture diag 4 (gpu/sea-diag-facetex off main): the chop on a face steepened by the converging flow, x3 and x4 on the wall, not smoothed, the shade by the change of view angle; J3 with the wall's shade 2.6. Raw only, 20 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "J0-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=0,0,0,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "J0/phone3/tonel.png"
+  },
+  {
+   "name": "J0-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=0,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "J0/phone3/zavial.png"
+  },
+  {
+   "name": "J0-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=0,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "J0/phone3/arrifana.png"
+  },
+  {
+   "name": "J0-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=0,0,0,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "J0/phone3/amado.png"
+  },
+  {
+   "name": "J0-seq3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=0,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "J0/seq3/zavial-at1.0.png"
+  },
+  {
+   "name": "J1-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=2,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "J1/phone3/tonel.png"
+  },
+  {
+   "name": "J1-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=2,1,0,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "J1/phone3/zavial.png"
+  },
+  {
+   "name": "J1-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=2,1,0,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "J1/phone3/arrifana.png"
+  },
+  {
+   "name": "J1-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=2,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "J1/phone3/amado.png"
+  },
+  {
+   "name": "J1-seq3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=2,1,0,1",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "J1/seq3/zavial-at1.0.png"
+  },
+  {
+   "name": "J2-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=3,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "J2/phone3/tonel.png"
+  },
+  {
+   "name": "J2-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=3,1,0,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "J2/phone3/zavial.png"
+  },
+  {
+   "name": "J2-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=3,1,0,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "J2/phone3/arrifana.png"
+  },
+  {
+   "name": "J2-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=3,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "J2/phone3/amado.png"
+  },
+  {
+   "name": "J2-seq3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=3,1,0,1",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "J2/seq3/zavial-at1.0.png"
+  },
+  {
+   "name": "J3-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=2,1,2.6,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "J3/phone3/tonel.png"
+  },
+  {
+   "name": "J3-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=2,1,2.6,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "J3/phone3/zavial.png"
+  },
+  {
+   "name": "J3-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=2,1,2.6,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "J3/phone3/arrifana.png"
+  },
+  {
+   "name": "J3-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=2,1,2.6,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "J3/phone3/amado.png"
+  },
+  {
+   "name": "J3-seq3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=2,1,2.6,1",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "J3/seq3/zavial-at1.0.png"
+  }
+ ]
+}
