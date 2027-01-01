@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:52:58Z",
+ "updated": "2027-01-01T23:53:37Z",
  "disk_free_gb": 152,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:52:58Z",
+   "beat": "2027-01-01T23:53:37Z",
    "free_gb": 152,
-   "gpu_now": 72,
-   "gpu_10min": 52,
+   "gpu_now": 82,
+   "gpu_10min": 53,
    "hold": null
   }
  ],
@@ -25,31 +25,11 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-1-2342-lip-rhythm",
-   "since": "2027-01-01T23:50:33Z",
-   "stage": "pictures",
-   "done": 87,
-   "total": 87,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2346-reform-zavial",
    "since": "2027-01-01T23:51:24Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 31,
    "total": 37,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-1-2348-lip-only",
-   "since": "2027-01-01T23:51:54Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -58,7 +38,7 @@
    "id": "000-0-1-2350-lip-curtain",
    "since": "2027-01-01T23:52:06Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 16,
    "total": 34,
    "large": false,
    "exclusive": false,
@@ -73,20 +53,29 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-0000-tube-under",
+   "since": "2027-01-01T23:53:10Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 37,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2350-shoulder-rise",
+   "since": "2027-01-01T23:53:30Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 42,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-2350-shoulder-rise",
-   "kind": "pictures",
-   "total": 42,
-   "pictures": 31,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-1-2351-ride-films-after",
    "kind": "pictures",
@@ -288,8 +277,14 @@
  ],
  "uploading": [
   {
+   "id": "000-0-1-2348-lip-only",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "000-0-1-2336-reform-lull",
-   "up": 50,
+   "up": 62,
    "parts": 149,
    "worker": "mac-metal-ae13"
   },
@@ -340,9 +335,39 @@
    "up": 0,
    "parts": 5,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2342-lip-rhythm",
+   "up": 0,
+   "parts": 5,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:53:29Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 176,
+   "ok": 87,
+   "total": 87,
+   "result": "87/87 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s",
+   "failed": null,
+   "parts": 5,
+   "uploaded": false,
+   "id": "000-0-1-2342-lip-rhythm"
+  },
+  {
+   "at": "2027-01-01T23:53:06Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 72,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 6, adapter apple/metal-3, render mean 11.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0-1-2348-lip-only"
+  },
   {
    "at": "2027-01-01T23:52:29Z",
    "worker": "mac-metal-ae13",
@@ -827,32 +852,6 @@
    "uploaded": true,
    "commit": "299ea1b3772c4dc53b673ae0538f818a3da64620",
    "id": "000-0-2230-aerial-lines"
-  },
-  {
-   "at": "2027-01-01T23:04:34Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 433,
-   "ok": 37,
-   "total": 37,
-   "result": "37/37 ok, JOBS 6, adapter apple/metal-3",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "e943a6c66a915e1087dc299d2992f2183ddde81e",
-   "id": "000-0-2239-shoulder-cuts"
-  },
-  {
-   "at": "2027-01-01T22:59:30Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 130,
-   "ok": 2,
-   "total": 2,
-   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 26.6 s",
-   "failed": null,
-   "parts": 46,
-   "uploaded": true,
-   "commit": "305068302bd7f430d7b1cf8aeab014e7f9bcf508",
-   "id": "000-0-2245-cinema-arrbarrel"
   }
  ]
 }
