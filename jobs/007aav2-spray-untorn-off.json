@@ -1,0 +1,45 @@
+{
+ "about": "What of seams S4 (Amado phone) and S9 (Zavial phone) is left without the spray veil: c471a1c (gpu/spray-r9f) with the veil not drawn (73ff267, probe) and with the spray hidden. Raw only, 4 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "off-phone3-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "build": "73ff2677bc922b5daf9a175ca3d47164ebe37636",
+   "dpr": 3,
+   "out": "off/phone3/zavial.png"
+  },
+  {
+   "name": "nospray-phone3-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "build": "c471a1ce15055ba08f8167a57ea9b4ecd07b0116",
+   "dpr": 3,
+   "hide": "spray",
+   "out": "nospray/phone3/zavial.png"
+  },
+  {
+   "name": "off-phone3-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "build": "73ff2677bc922b5daf9a175ca3d47164ebe37636",
+   "dpr": 3,
+   "out": "off/phone3/amado.png"
+  },
+  {
+   "name": "nospray-phone3-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "build": "c471a1ce15055ba08f8167a57ea9b4ecd07b0116",
+   "dpr": 3,
+   "hide": "spray",
+   "out": "nospray/phone3/amado.png"
+  }
+ ]
+}
