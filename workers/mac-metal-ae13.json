@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T17:36:22Z",
+ "beat": "2027-01-01T17:36:54Z",
  "free_gb": 196,
- "gpu_now": 71,
- "gpu_10min": 52,
+ "gpu_now": 72,
+ "gpu_10min": 56,
  "hold": null,
  "running": [
   {
@@ -37,11 +37,6 @@
   }
  ],
  "uploading": [
-  {
-   "id": "007abl-foam-r9j3",
-   "up": 4,
-   "parts": 6
-  },
   {
    "id": "007bw-dusk",
    "up": 0,

@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:36 | 196 GB | 71 %, 52 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:36 | 196 GB | 72 %, 56 % | working |
 
 ## Running (3)
 
@@ -13,13 +13,12 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **0009a-wavecheck-bohr** wavecheck, since 17:34, mac-metal-ae13
 - **0009b-wavecheck-r7n** wavecheck, since 17:35, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 007bv-sea-r9h: 22 pictures
 
 ## Pictures going up
 
-- 007abl-foam-r9j3: 4 of 6 parts
 - 007bw-dusk: 0 of 5 parts
 - 007abq-ww-e3c: 0 of 4 parts
 
@@ -29,7 +28,7 @@ Nothing.
 |---|---|---|---|---|
 | 007abq-ww-e3c | 01-01 17:35 | 3 min | 32/32 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s | not yet |
 | 007bw-dusk | 01-01 17:34 | 2 min | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 12.6 s | not yet |
-| 007abl-foam-r9j3 | 01-01 17:32 | 5 min | 45/45 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | not yet |
+| 007abl-foam-r9j3 | 01-01 17:32 | 5 min | 45/45 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | yes |
 | 0008-ship-r7p-preview | 01-01 17:32 | 3 min | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 3.0 s | yes |
 | 007bx-face-parts | 01-01 17:31 | 68 s | 6/6 ok, JOBS 6, adapter apple/metal-3, render mean 7.6 s | yes |
 | 007ce-lip-one-films | 01-01 17:30 | 27 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 2.8 s | yes |
