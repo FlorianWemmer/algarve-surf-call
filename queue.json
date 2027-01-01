@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:55:35Z",
+ "updated": "2027-01-01T23:56:09Z",
  "disk_free_gb": 151,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:55:35Z",
+   "beat": "2027-01-01T23:56:09Z",
    "free_gb": 151,
-   "gpu_now": 82,
+   "gpu_now": 39,
    "gpu_10min": 50,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "000-0-1-2331-foamlook-grazing",
    "since": "2027-01-01T23:39:42Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 99,
    "total": 99,
    "large": true,
@@ -35,19 +35,9 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-1-2350-lip-curtain",
-   "since": "2027-01-01T23:52:06Z",
-   "stage": "commit",
-   "done": 34,
-   "total": 34,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2350-sand3",
    "since": "2027-01-01T23:52:36Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 20,
    "total": 20,
    "large": false,
@@ -58,7 +48,7 @@
    "id": "000-0-1-0000-tube-under",
    "since": "2027-01-01T23:53:10Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 37,
    "large": false,
    "exclusive": false,
@@ -68,25 +58,24 @@
    "id": "000-0-1-2350-shoulder-rise",
    "since": "2027-01-01T23:53:30Z",
    "stage": "pictures",
-   "done": 21,
+   "done": 27,
    "total": 42,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2351-ride-films-after",
+   "since": "2027-01-01T23:55:43Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-2351-ride-films-after",
-   "kind": "pictures",
-   "total": 5,
-   "pictures": 5,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-1-2355-early-approach",
    "kind": "pictures",
@@ -289,7 +278,7 @@
  "uploading": [
   {
    "id": "000-0-1-2336-reform-lull",
-   "up": 98,
+   "up": 106,
    "parts": 149,
    "worker": "mac-metal-ae13"
   },
@@ -297,6 +286,12 @@
    "id": "000-0-1-2342-lip-arc-cav",
    "up": 0,
    "parts": 8,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2350-lip-curtain",
+   "up": 0,
+   "parts": 10,
    "worker": "mac-metal-ae13"
   },
   {
@@ -349,6 +344,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:55:40Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 214,
+   "ok": 34,
+   "total": 34,
+   "result": "34/34 ok, JOBS 6, adapter apple/metal-3, render mean 6.4 s",
+   "failed": null,
+   "parts": 10,
+   "uploaded": false,
+   "id": "000-0-1-2350-lip-curtain"
+  },
   {
    "at": "2027-01-01T23:53:29Z",
    "worker": "mac-metal-ae13",
@@ -845,19 +852,6 @@
    "uploaded": true,
    "commit": "7d769a871f249fc0e807932aeaf06c11734b26fe",
    "id": "000-0-2249-lcol-sea"
-  },
-  {
-   "at": "2027-01-01T23:04:34Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 304,
-   "ok": 210,
-   "total": 210,
-   "result": "210/210 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
-   "failed": null,
-   "parts": 23,
-   "uploaded": true,
-   "commit": "299ea1b3772c4dc53b673ae0538f818a3da64620",
-   "id": "000-0-2230-aerial-lines"
   }
  ]
 }
