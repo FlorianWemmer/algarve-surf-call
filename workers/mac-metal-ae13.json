@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T21:53:22Z",
+ "beat": "2027-01-01T21:53:59Z",
  "free_gb": 189,
- "gpu_now": 83,
- "gpu_10min": 60,
+ "gpu_now": 84,
+ "gpu_10min": 62,
  "hold": null,
  "running": [
   {
    "id": "007cq-rider-smear-gate",
    "since": "2027-01-01T21:52:42Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 20,
    "total": 20,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "000-2158-vivid-95",
    "since": "2027-01-01T21:52:51Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 10,
    "total": 10,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "007ff-foamlook-6",
    "since": "2027-01-01T21:52:54Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 19,
    "total": 60,
    "large": false,
    "exclusive": false
