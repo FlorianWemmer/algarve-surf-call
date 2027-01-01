@@ -1,0 +1,93 @@
+{
+ "note": "Mirror diag (gpu/sea-diag-backs): cinema critic #4 riders' mirror as pixel dust (M1: one smear by the slope spread, from a calmer normal), #2 boards seen through a face (M2: not past the crest), #2 the cliff through a swell top (M3: the sea's alpha keeps its mirror share, 1-(1-F)(1-a)). M0 main. 9 views, raw.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-diag-backs",
+   "keep": true
+  },
+  {
+   "name": "M0-arrifana-riders",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&mirror=0,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "M0/riders/arrifana.png",
+   "zoom": "114,357,2,0"
+  },
+  {
+   "name": "M1-arrifana-riders",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&mirror=1,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "M1/riders/arrifana.png",
+   "zoom": "114,357,2,0"
+  },
+  {
+   "name": "M2-arrifana-riders",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&mirror=0,1,0,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "M2/riders/arrifana.png",
+   "zoom": "114,357,2,0"
+  },
+  {
+   "name": "M0-tonel-riders",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "tonel?h=16&mirror=0,0,0,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "M0/riders/tonel.png",
+   "zoom": "95,357,2,0"
+  },
+  {
+   "name": "M1-tonel-riders",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "tonel?h=16&mirror=1,0,0,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "M1/riders/tonel.png",
+   "zoom": "95,357,2,0"
+  },
+  {
+   "name": "M0-arrifana-low",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&mirror=0,0,0,0&pose=.05,.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "M0/low/arrifana.png"
+  },
+  {
+   "name": "M0-phone3-amado",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "amado?h=16&mirror=0,0,0,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "M0/phone3/amado.png"
+  },
+  {
+   "name": "M3-arrifana-low",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&mirror=0,0,1,0&pose=.05,.6",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "M3/low/arrifana.png"
+  },
+  {
+   "name": "M3-phone3-amado",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "amado?h=16&mirror=0,0,1,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "M3/phone3/amado.png"
+  }
+ ]
+}
