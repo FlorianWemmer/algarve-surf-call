@@ -1,19 +1,30 @@
 {
- "updated": "2027-01-01T21:21:21Z",
+ "updated": "2027-01-01T21:23:53Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:21:21Z",
+   "beat": "2027-01-01T21:23:53Z",
    "free_gb": 183,
    "gpu_now": 0,
-   "gpu_10min": 0,
-   "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Could not resolve host: gi"
+   "gpu_10min": 1,
+   "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "000-2131-ride-grade-translate",
+   "since": "2027-01-01T21:22:23Z",
+   "stage": "shaders",
+   "done": 1,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [
   {

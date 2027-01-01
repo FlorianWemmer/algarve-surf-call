@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-01 21:21 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 21:23 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:00 | 21:21 | 183 GB | 0 %, 0 % | no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Could not resolve host: gi |
+| mac-metal-ae13 | metal | 2027-01-01 21:00 | 21:23 | 183 GB | 0 %, 1 % | working |
 
-## Running (0)
+## Running (1)
 
-Nothing.
+- **000-2131-ride-grade-translate** 1 of 1, shaders, since 21:22, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -30,7 +30,7 @@ Nothing.
 - 007fd-foamlook-4: 0 of 4 parts
 - 007acb-foam-lean: 0 of 6 parts
 - 007ck-swell-backs: 0 of 6 parts
-- mac-metal-ae13 cannot send: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Could not resolve host: github.com
+- mac-metal-ae13 cannot send: git push: error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408 send-pack: unexpected disconnect while reading sideband packet fatal: the remote end hung up unexpectedly
 
 ## Last 10 finished
 
