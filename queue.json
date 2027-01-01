@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T19:27:13Z",
+ "updated": "2027-01-01T19:27:58Z",
  "disk_free_gb": 186,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:27:13Z",
+   "beat": "2027-01-01T19:27:58Z",
    "free_gb": 186,
-   "gpu_now": 3,
-   "gpu_10min": 9,
+   "gpu_now": 19,
+   "gpu_10min": 12,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "007aca-foam-ripe-gate",
    "since": "2027-01-01T19:26:43Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 24,
    "total": 24,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "007cr-arrifana-dbg15",
    "since": "2027-01-01T19:26:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 11,
    "large": false,
    "exclusive": false,
