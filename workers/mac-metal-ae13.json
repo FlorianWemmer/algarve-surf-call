@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:51:25Z",
- "free_gb": 165,
- "gpu_now": 63,
- "gpu_10min": 69,
+ "beat": "2027-01-01T22:51:58Z",
+ "free_gb": 172,
+ "gpu_now": 61,
+ "gpu_10min": 68,
  "hold": null,
  "running": [
   {
@@ -54,12 +54,12 @@
    "exclusive": false
   },
   {
-   "id": "000-2219-lip-shoulder-gate",
-   "since": "2027-01-01T22:48:36Z",
+   "id": "000-0-2245-cinema-arrbarrel",
+   "since": "2027-01-01T22:51:32Z",
    "stage": "pictures",
-   "done": 90,
-   "total": 90,
-   "large": true,
+   "done": 0,
+   "total": 2,
+   "large": false,
    "exclusive": false
   }
  ],

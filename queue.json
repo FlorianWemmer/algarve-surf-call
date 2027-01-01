@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:51:25Z",
- "disk_free_gb": 165,
+ "updated": "2027-01-01T22:51:58Z",
+ "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:51:25Z",
-   "free_gb": 165,
-   "gpu_now": 63,
-   "gpu_10min": 69,
+   "beat": "2027-01-01T22:51:58Z",
+   "free_gb": 172,
+   "gpu_now": 61,
+   "gpu_10min": 68,
    "hold": null
   }
  ],
@@ -65,28 +65,17 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-2219-lip-shoulder-gate",
-   "since": "2027-01-01T22:48:36Z",
+   "id": "000-0-2245-cinema-arrbarrel",
+   "since": "2027-01-01T22:51:32Z",
    "stage": "pictures",
-   "done": 90,
-   "total": 90,
-   "large": true,
+   "done": 0,
+   "total": 2,
+   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-2245-cinema-arrbarrel",
-   "kind": "pictures",
-   "total": 2,
-   "pictures": 2,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-2249-lcol-sea",
    "kind": "pictures",
@@ -266,6 +255,19 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T22:51:28Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 173,
+   "ok": 90,
+   "total": 90,
+   "result": "90/90 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
+   "failed": null,
+   "parts": 9,
+   "uploaded": true,
+   "commit": "6fa5f6d4f0036d3fe0aaa1cf0c2a6f139efe12d3",
+   "id": "000-2219-lip-shoulder-gate"
+  },
   {
    "at": "2027-01-01T22:48:31Z",
    "worker": "mac-metal-ae13",
@@ -772,19 +774,6 @@
    "uploaded": true,
    "commit": "2e727c0712e483a3b6b3f56a6d6b0db7f2ac50d7",
    "id": "000-2146-sky-v1-gate"
-  },
-  {
-   "at": "2027-01-01T21:43:36Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 28,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 14.3 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "b770114db687a50d9ea1a6da824a2876319c32d7",
-   "id": "000-2150-film-pairs"
   }
  ]
 }
