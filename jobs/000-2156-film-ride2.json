@@ -1,0 +1,37 @@
+{
+ "note": "Film grade pairs, second try of gpu/ride-grade (ba9fb534: board cameras do not stop down) with the measure-only hooks. Main films are in 000-2150.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "film-ride2-zavial-beach",
+   "build": [
+    "origin/gpu/film-meas-ride2"
+   ],
+   "route": "zavial-beach?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "ride2/zavial-beach.png"
+  },
+  {
+   "name": "film-ride2-praia-da-rocha",
+   "build": [
+    "origin/gpu/film-meas-ride2"
+   ],
+   "route": "praia-da-rocha?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "ride2/praia-da-rocha.png"
+  }
+ ]
+}
