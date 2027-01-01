@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:17:37Z",
+ "updated": "2027-01-01T17:18:25Z",
  "disk_free_gb": 199,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:17:37Z",
+   "beat": "2027-01-01T17:18:25Z",
    "free_gb": 199,
-   "gpu_now": 84,
-   "gpu_10min": 25,
+   "gpu_now": 88,
+   "gpu_10min": 29,
    "hold": null
   }
  ],
@@ -18,18 +18,18 @@
    "id": "007abk-foam-r9j2",
    "since": "2027-01-01T17:17:07Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 41,
    "total": 41,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007bv-lowsun",
-   "since": "2027-01-01T17:17:07Z",
+   "id": "007bw-face-wall-gate",
+   "since": "2027-01-01T17:18:08Z",
    "stage": "pictures",
-   "done": 15,
-   "total": 16,
+   "done": 3,
+   "total": 37,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -39,7 +39,7 @@
  "uploading": [
   {
    "id": "007aan7-tube-s2f",
-   "up": 3,
+   "up": 6,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
@@ -60,9 +60,27 @@
    "up": 0,
    "parts": 7,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007bv-lowsun",
+   "up": 0,
+   "parts": 4,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T17:18:10Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 63,
+   "ok": 16,
+   "total": 16,
+   "result": "16/16 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": false,
+   "id": "007bv-lowsun"
+  },
   {
    "at": "2027-01-01T17:17:27Z",
    "worker": "mac-metal-ae13",
@@ -565,19 +583,6 @@
    "uploaded": true,
    "commit": "e77132887857d51edf34a4a425233f3a667a099a",
    "id": "007aan3-tube-r9y"
-  },
-  {
-   "at": "2027-01-01T16:29:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 43,
-   "ok": 11,
-   "total": 11,
-   "result": "11/11 ok, JOBS 6, adapter apple/metal-3, render mean 6.2 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "245244e298995ad09ede817eeb0f051b5f669732",
-   "id": "007be-far4-fade-log"
   }
  ]
 }
