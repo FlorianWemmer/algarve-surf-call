@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:02:10Z",
- "disk_free_gb": 162,
+ "updated": "2027-01-01T23:02:47Z",
+ "disk_free_gb": 164,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:02:10Z",
-   "free_gb": 162,
-   "gpu_now": 79,
-   "gpu_10min": 90,
+   "beat": "2027-01-01T23:02:47Z",
+   "free_gb": 164,
+   "gpu_now": 76,
+   "gpu_10min": 88,
    "hold": null
   }
  ],
@@ -68,7 +68,7 @@
    "id": "000-0-2230-aerial-lines",
    "since": "2027-01-01T22:59:31Z",
    "stage": "pictures",
-   "done": 104,
+   "done": 150,
    "total": 210,
    "large": true,
    "exclusive": false,
@@ -300,7 +300,7 @@
  "uploading": [
   {
    "id": "000-0-2245-cinema-arrbarrel",
-   "up": 18,
+   "up": 21,
    "parts": 46,
    "worker": "mac-metal-ae13"
   }
