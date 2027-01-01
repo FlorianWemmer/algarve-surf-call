@@ -1,33 +1,41 @@
 {
- "updated": "2027-01-01T19:02:18Z",
- "disk_free_gb": 183,
+ "updated": "2027-01-01T19:02:54Z",
+ "disk_free_gb": 179,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:02:18Z",
-   "free_gb": 183,
+   "beat": "2027-01-01T19:02:54Z",
+   "free_gb": 179,
    "gpu_now": 0,
-   "gpu_10min": 13,
+   "gpu_10min": 16,
    "hold": null
   }
  ],
- "running": [
+ "running": [],
+ "waiting": [],
+ "uploading": [
   {
    "id": "007aao5-zavzoom",
-   "since": "2027-01-01T19:02:18Z",
-   "stage": "claim",
-   "done": 0,
-   "total": 8,
-   "large": false,
-   "exclusive": false,
+   "up": 0,
+   "parts": 1,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T19:02:50Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 32,
+   "ok": 9,
+   "total": 9,
+   "result": "9/9 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "007aao5-zavzoom"
+  },
   {
    "at": "2027-01-01T19:01:05Z",
    "worker": "mac-metal-ae13",
@@ -534,19 +542,6 @@
    "uploaded": true,
    "commit": "595bcdbbc5147f5c59765d81adbf5eb7b5d144e2",
    "id": "007by-crest-terms"
-  },
-  {
-   "at": "2027-01-01T17:51:25Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 46,
-   "ok": 38,
-   "total": 38,
-   "result": "38/38 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "882475bdb7bb6f991e101241e1f73ba5b5ac3612",
-   "id": "007abm-foam-r9j-gate"
   }
  ]
 }

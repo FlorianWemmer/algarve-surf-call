@@ -5,11 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:02 | 183 GB | 0 %, 13 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:02 | 179 GB | 0 %, 16 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **007aao5-zavzoom** 0 of 8, claim, since 19:02, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -17,12 +17,13 @@ Nothing.
 
 ## Pictures going up
 
-All up.
+- 007aao5-zavzoom: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007aao5-zavzoom | 01-01 19:02 | 32 s | 9/9 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | not yet |
 | 007aby-foam-wallshare | 01-01 19:01 | 96 s | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s | yes |
 | 000-1903-light-v1n | 01-01 19:00 | 89 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 2.3 s | yes |
 | 007co-arrifana-dbg | 01-01 18:54 | 117 s | 12/12 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s | yes |
@@ -32,4 +33,3 @@ All up.
 | 007abx-foam-memory | 01-01 18:52 | 33 s | 15/15 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
 | 000-1850-light-v1m | 01-01 18:52 | 33 s | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 2.8 s | yes |
 | 000-1848-light-v1 | 01-01 18:50 | 3 min | 31/31 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | yes |
-| 007cd-parts-hidden | 01-01 18:49 | 55 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s | yes |

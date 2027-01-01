@@ -2,22 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:02:18Z",
- "free_gb": 183,
+ "beat": "2027-01-01T19:02:54Z",
+ "free_gb": 179,
  "gpu_now": 0,
- "gpu_10min": 13,
+ "gpu_10min": 16,
  "hold": null,
- "running": [
+ "running": [],
+ "uploading": [
   {
    "id": "007aao5-zavzoom",
-   "since": "2027-01-01T19:02:18Z",
-   "stage": "claim",
-   "done": 0,
-   "total": 8,
-   "large": false,
-   "exclusive": false
+   "up": 0,
+   "parts": 1
   }
  ],
- "uploading": [],
  "upload_trouble": null
 }
