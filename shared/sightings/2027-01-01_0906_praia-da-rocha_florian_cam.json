@@ -1,0 +1,17 @@
+{
+ "date": "2027-01-01",
+ "from": "09:06",
+ "to": "09:06",
+ "spot": "praia-da-rocha",
+ "face_m": 0.5,
+ "approx": true,
+ "dumps": true,
+ "source": "cam",
+ "reader": "blind",
+ "crowd": 0,
+ "short": "09:06, high tide: about 0.5 m shore break along the whole beach, glassy.",
+ "notes": "Blind reader, Windy still (no YouTube live stream). By two or three people at the waterline, face 0.4 to 0.65 m. One line of small breakers along the whole beach shutting at once, a fainter line further out near the jetty. Glassy, nobody in the water. High tide 09:10.",
+ "by": "Florian",
+ "predicted_m": 1.02,
+ "model_m": 1.03
+}

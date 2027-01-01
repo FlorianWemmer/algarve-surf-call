@@ -1,0 +1,15 @@
+{
+ "date": "2027-01-01",
+ "from": "09:05",
+ "to": "09:07",
+ "spot": "luz-beach",
+ "dumps": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "notes": "Blind reader, camera turning into the sun. Size not logged: nobody at the waterline in the views with surf, geometry only gave 0.5 +-0.2 m. Glassy, small waves breaking right on the sand in one line. 4-5 swimmers or paddleboarders far out by the rock stack, not surfing. Around high tide (09:10).",
+ "by": "Florian",
+ "predicted_m": 0.93,
+ "model_m": 0.98
+}

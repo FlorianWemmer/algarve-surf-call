@@ -1,0 +1,21 @@
+{
+ "date": "2027-01-01",
+ "from": "08:59",
+ "to": "09:04",
+ "spot": "arrifana",
+ "shape": "closing",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "waves_seen": 10,
+ "waves_closed": 4,
+ "waves_open": 1,
+ "wave_s": 16.5,
+ "lip": "soft",
+ "short": "Live 09:00, high tide: 4 of 5 clear waves closing, nobody out.",
+ "notes": "Planned look, high tide (09:10). Blind reader. Size not logged: nobody out, camera geometry only gave 2.2 +-0.8 m, the upper side. Long lines broke well out in the middle of the bay at two or three peaks that joined along 150-200 m within about 4 s; probably 3 sets and 1 in between closing. The open one at 09:01 ran north (a left) with an unbroken shoulder 4 s or more. 5 unclear (seen between snapshots 4-6 s apart). Inside one wide sheet of foam up to the cliff base. watch.js 258 s: 17, 16 and 16.5 s on three lines.",
+ "by": "Florian",
+ "predicted_m": 1.88,
+ "model_m": 2.63
+}
