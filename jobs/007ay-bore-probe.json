@@ -1,0 +1,298 @@
+{
+ "defaults": {
+  "size": "1440x900",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "main-zdesk-at-6.0",
+   "build": "origin/main",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -6.0,
+   "out": "main/zdesk/zavial-at-6.0.png"
+  },
+  {
+   "name": "main-zdesk-at-3.0",
+   "build": "origin/main",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -3.0,
+   "out": "main/zdesk/zavial-at-3.0.png"
+  },
+  {
+   "name": "main-zdesk-at+0.0",
+   "build": "origin/main",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "main/zdesk/zavial-at+0.0.png"
+  },
+  {
+   "name": "main-zdesk-at+3.0",
+   "build": "origin/main",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 3.0,
+   "out": "main/zdesk/zavial-at+3.0.png"
+  },
+  {
+   "name": "r9-zdesk-at-6.0",
+   "build": "origin/gpu/barrel-r9",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -6.0,
+   "out": "r9/zdesk/zavial-at-6.0.png"
+  },
+  {
+   "name": "r9-zdesk-at-3.0",
+   "build": "origin/gpu/barrel-r9",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -3.0,
+   "out": "r9/zdesk/zavial-at-3.0.png"
+  },
+  {
+   "name": "r9-zdesk-at+0.0",
+   "build": "origin/gpu/barrel-r9",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "r9/zdesk/zavial-at+0.0.png"
+  },
+  {
+   "name": "r9-zdesk-at+3.0",
+   "build": "origin/gpu/barrel-r9",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 3.0,
+   "out": "r9/zdesk/zavial-at+3.0.png"
+  },
+  {
+   "name": "base-zdesk-at-6.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=none",
+   "clock": "2027-01-01T15:00",
+   "at": -6.0,
+   "out": "base/zdesk/zavial-at-6.0.png"
+  },
+  {
+   "name": "base-zdesk-at-3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=none",
+   "clock": "2027-01-01T15:00",
+   "at": -3.0,
+   "out": "base/zdesk/zavial-at-3.0.png"
+  },
+  {
+   "name": "base-zdesk-at+0.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=none",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "base/zdesk/zavial-at+0.0.png"
+  },
+  {
+   "name": "base-zdesk-at+3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=none",
+   "clock": "2027-01-01T15:00",
+   "at": 3.0,
+   "out": "base/zdesk/zavial-at+3.0.png"
+  },
+  {
+   "name": "onset-zdesk-at-6.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=onset",
+   "clock": "2027-01-01T15:00",
+   "at": -6.0,
+   "out": "onset/zdesk/zavial-at-6.0.png"
+  },
+  {
+   "name": "onset-zdesk-at-3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=onset",
+   "clock": "2027-01-01T15:00",
+   "at": -3.0,
+   "out": "onset/zdesk/zavial-at-3.0.png"
+  },
+  {
+   "name": "onset-zdesk-at+0.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=onset",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "onset/zdesk/zavial-at+0.0.png"
+  },
+  {
+   "name": "onset-zdesk-at+3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=onset",
+   "clock": "2027-01-01T15:00",
+   "at": 3.0,
+   "out": "onset/zdesk/zavial-at+3.0.png"
+  },
+  {
+   "name": "lip-zdesk-at-6.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=lip",
+   "clock": "2027-01-01T15:00",
+   "at": -6.0,
+   "out": "lip/zdesk/zavial-at-6.0.png"
+  },
+  {
+   "name": "lip-zdesk-at-3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=lip",
+   "clock": "2027-01-01T15:00",
+   "at": -3.0,
+   "out": "lip/zdesk/zavial-at-3.0.png"
+  },
+  {
+   "name": "lip-zdesk-at+0.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=lip",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "lip/zdesk/zavial-at+0.0.png"
+  },
+  {
+   "name": "lip-zdesk-at+3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=lip",
+   "clock": "2027-01-01T15:00",
+   "at": 3.0,
+   "out": "lip/zdesk/zavial-at+3.0.png"
+  },
+  {
+   "name": "settled-zdesk-at-6.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=settled",
+   "clock": "2027-01-01T15:00",
+   "at": -6.0,
+   "out": "settled/zdesk/zavial-at-6.0.png"
+  },
+  {
+   "name": "settled-zdesk-at-3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=settled",
+   "clock": "2027-01-01T15:00",
+   "at": -3.0,
+   "out": "settled/zdesk/zavial-at-3.0.png"
+  },
+  {
+   "name": "settled-zdesk-at+0.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=settled",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "settled/zdesk/zavial-at+0.0.png"
+  },
+  {
+   "name": "settled-zdesk-at+3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=settled",
+   "clock": "2027-01-01T15:00",
+   "at": 3.0,
+   "out": "settled/zdesk/zavial-at+3.0.png"
+  },
+  {
+   "name": "nowait-zdesk-at-6.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=nowait",
+   "clock": "2027-01-01T15:00",
+   "at": -6.0,
+   "out": "nowait/zdesk/zavial-at-6.0.png"
+  },
+  {
+   "name": "nowait-zdesk-at-3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=nowait",
+   "clock": "2027-01-01T15:00",
+   "at": -3.0,
+   "out": "nowait/zdesk/zavial-at-3.0.png"
+  },
+  {
+   "name": "nowait-zdesk-at+0.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=nowait",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "nowait/zdesk/zavial-at+0.0.png"
+  },
+  {
+   "name": "nowait-zdesk-at+3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=nowait",
+   "clock": "2027-01-01T15:00",
+   "at": 3.0,
+   "out": "nowait/zdesk/zavial-at+3.0.png"
+  },
+  {
+   "name": "gate-zdesk-at-6.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=gate",
+   "clock": "2027-01-01T15:00",
+   "at": -6.0,
+   "out": "gate/zdesk/zavial-at-6.0.png"
+  },
+  {
+   "name": "gate-zdesk-at-3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=gate",
+   "clock": "2027-01-01T15:00",
+   "at": -3.0,
+   "out": "gate/zdesk/zavial-at-3.0.png"
+  },
+  {
+   "name": "gate-zdesk-at+0.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=gate",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "gate/zdesk/zavial-at+0.0.png"
+  },
+  {
+   "name": "gate-zdesk-at+3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=gate",
+   "clock": "2027-01-01T15:00",
+   "at": 3.0,
+   "out": "gate/zdesk/zavial-at+3.0.png"
+  },
+  {
+   "name": "all-zdesk-at-6.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=onset,lip,settled,nowait,gate",
+   "clock": "2027-01-01T15:00",
+   "at": -6.0,
+   "out": "all/zdesk/zavial-at-6.0.png"
+  },
+  {
+   "name": "all-zdesk-at-3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=onset,lip,settled,nowait,gate",
+   "clock": "2027-01-01T15:00",
+   "at": -3.0,
+   "out": "all/zdesk/zavial-at-3.0.png"
+  },
+  {
+   "name": "all-zdesk-at+0.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=onset,lip,settled,nowait,gate",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "all/zdesk/zavial-at+0.0.png"
+  },
+  {
+   "name": "all-zdesk-at+3.0",
+   "build": "origin/gpu/bore-probe-r9",
+   "route": "zavial-point?h=15&dbg=onset,lip,settled,nowait,gate",
+   "clock": "2027-01-01T15:00",
+   "at": 3.0,
+   "out": "all/zdesk/zavial-at+3.0.png"
+  }
+ ]
+}
