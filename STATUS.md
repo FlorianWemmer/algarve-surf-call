@@ -1,20 +1,20 @@
 # Render farm
 
-Written 2027-01-01 23:32 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 23:33 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:32 | 151 GB | 60 %, 67 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:33 | 151 GB | 68 %, 67 % | working |
 
 ## Running (6)
 
 - **000-0-1-2323-reform-gate2** 69 of 69 LARGE, shaders, since 23:25, mac-metal-ae13
 - **000-0-1-2250-cinema-frame2** 28 of 28, pictures, since 23:28, mac-metal-ae13
 - **000-0-1-2302-cinema-shore3** 6 of 6, pictures, since 23:30, mac-metal-ae13
-- **000-0-1-2318-peel-c-gate** 32 of 66 LARGE, pictures, since 23:30, mac-metal-ae13
-- **000-0-1-2325-lip-arc** 7 of 37, pictures, since 23:30, mac-metal-ae13
-- **000-0-1-2330-lcol-main** 0 of 146 LARGE, pictures, since 23:32, mac-metal-ae13
+- **000-0-1-2318-peel-c-gate** 54 of 66 LARGE, pictures, since 23:30, mac-metal-ae13
+- **000-0-1-2325-lip-arc** 11 of 37, pictures, since 23:30, mac-metal-ae13
+- **000-0-1-2330-lcol-main** 1 of 146 LARGE, pictures, since 23:32, mac-metal-ae13
 
 ## Waiting (21), in order
 
@@ -42,7 +42,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2321-reform-gate: 27 of 39 parts
+- 000-0-1-2321-reform-gate: 36 of 39 parts
 - 000-0-2259-shoulder-ease: 0 of 48 parts
 
 ## Last 10 finished
