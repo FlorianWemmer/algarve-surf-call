@@ -75,6 +75,8 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | 1 Jan, 12:56-13:01 | Meia Praia (blind), shore break on the sand only: the second kind | 1.9 m, falling | 0.4 | 4 | 1 | 1 | 2 | 7% |
 | 1 Jan, 13:02-13:04 | Luz (blind), 7-8 surfers sitting by the rocks; the closed one a set line dumping along the beach | 1.8 m, falling | 0.8 | 3 | 1 | 1 | 1 | 14% |
 | **1 Jan, 14:58-15:03** | **Arrifana (blind), planned look at low tide, snapshots 1 s apart; closing: two sets and one in between, mid-bay; open: lefts and rights off the peaks 4-5 s, one with a surfer; 3 out** | 1.3 m, low | 2.0 | 9 | 3 | 4 | 2 | 51% (52% by the rule) |
+| 1 Jan, 16:40-16:45 | Arrifana (blind), overcast; two sets joined along more than 50 m within 2-3 s, one in between crumbled along the whole line; both open ones borderline (about 3 s); 2-3 out the back, learners inside; a sample (frame gaps) | 1.6 m, rising | 2.0 | 7 | 3 | 2 | 2 | 59% |
+| 1 Jan, 16:46-16:48 | Meia Praia (blind), shore break onto the sand only: the second kind | 1.6 m, rising | 0.4 | 6 | 4 | 0 | 2 | 3% |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
 
