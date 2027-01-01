@@ -1,30 +1,30 @@
 # Render farm
 
-Written 2027-01-01 22:21 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:22 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:21 | 175 GB | 75 %, 44 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:22 | 174 GB | 64 %, 47 % | working |
 
 ## Running (3)
 
 - **000-2206-cinema-film-base** 17 of 21, pictures, since 22:12, mac-metal-ae13
 - **000-2210-cinema-barrels-base** 2 of 10, pictures, since 22:13, mac-metal-ae13
-- **000-2212-cinema-frame** 1 of 28, pictures, since 22:13, mac-metal-ae13
+- **000-2212-cinema-frame** 3 of 28, pictures, since 22:13, mac-metal-ae13
 
 ## Waiting (12), in order
 
-1. 000-0-221720-xl-sky-v1: other
+1. 000-2215-lip-shoulder: 45 pictures
 2. 000-2216-barrel-ref: 22 pictures
 3. 000-2217-shoulder-ids: 54 pictures
 4. 000-2218-shoulder-cuts: other
-5. 000-2221-lcol-g: 90 pictures LARGE
-6. 000-2222-lipcolour2: 24 pictures
-7. 000-2226-grey-meas: 30 pictures
-8. 007acg-foam-as-debug: 12 pictures
-9. 007cy-translate-peel: other
-10. 007dm-lip-shoulder: 135 pictures LARGE
+5. 000-2219-lip-shoulder-gate: 90 pictures LARGE
+6. 000-2221-lcol-g: 90 pictures LARGE
+7. 000-2222-lipcolour2: 24 pictures
+8. 000-2226-grey-meas: 30 pictures
+9. 007acg-foam-as-debug: 12 pictures
+10. 007cy-translate-peel: other
 11. 007dn-holes-proof: 42 pictures
 12. 007fh-foamlook-8: 132 pictures LARGE
 

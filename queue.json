@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:21:37Z",
- "disk_free_gb": 175,
+ "updated": "2027-01-01T22:22:10Z",
+ "disk_free_gb": 174,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:21:37Z",
-   "free_gb": 175,
-   "gpu_now": 75,
-   "gpu_10min": 44,
+   "beat": "2027-01-01T22:22:10Z",
+   "free_gb": 174,
+   "gpu_now": 64,
+   "gpu_10min": 47,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-2212-cinema-frame",
    "since": "2027-01-01T22:13:44Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 28,
    "large": false,
    "exclusive": false,
@@ -47,14 +47,14 @@
  ],
  "waiting": [
   {
-   "id": "000-0-221720-xl-sky-v1",
-   "kind": "other",
-   "total": 1,
-   "pictures": 0,
+   "id": "000-2215-lip-shoulder",
+   "kind": "pictures",
+   "total": 48,
+   "pictures": 45,
    "large": false,
    "exclusive": false,
    "needs": [
-    "cpu"
+    "metal"
    ]
   },
   {
@@ -85,6 +85,17 @@
    "total": 21,
    "pictures": 0,
    "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-2219-lip-shoulder-gate",
+   "kind": "pictures",
+   "total": 90,
+   "pictures": 90,
+   "large": true,
    "exclusive": false,
    "needs": [
     "metal"
@@ -143,17 +154,6 @@
    "exclusive": false,
    "needs": [
     "cpu"
-   ]
-  },
-  {
-   "id": "007dm-lip-shoulder",
-   "kind": "pictures",
-   "total": 138,
-   "pictures": 135,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
    ]
   },
   {

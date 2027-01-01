@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:21:37Z",
- "free_gb": 175,
- "gpu_now": 75,
- "gpu_10min": 44,
+ "beat": "2027-01-01T22:22:10Z",
+ "free_gb": 174,
+ "gpu_now": 64,
+ "gpu_10min": 47,
  "hold": null,
  "running": [
   {
@@ -30,7 +30,7 @@
    "id": "000-2212-cinema-frame",
    "since": "2027-01-01T22:13:44Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 28,
    "large": false,
    "exclusive": false
