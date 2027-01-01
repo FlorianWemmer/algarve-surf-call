@@ -1,42 +1,37 @@
 {
- "updated": "2027-01-01T16:28:59Z",
+ "updated": "2027-01-01T16:29:37Z",
  "disk_free_gb": 207,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:28:59Z",
+   "beat": "2027-01-01T16:29:37Z",
    "free_gb": 207,
-   "gpu_now": 22,
-   "gpu_10min": 22,
+   "gpu_now": 7,
+   "gpu_10min": 25,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "007be-far4-fade-log",
-   "since": "2027-01-01T16:28:25Z",
-   "stage": "pictures",
-   "done": 1,
-   "total": 11,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [
   {
-   "id": "007abb-ww-outline",
+   "id": "007bo-sea-diag2",
    "up": 1,
-   "parts": 5,
+   "parts": 2,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007bo-sea-diag2",
+   "id": "007be-far4-fade-log",
    "up": 0,
-   "parts": 2,
+   "parts": 4,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007aan3-tube-r9y",
+   "up": 0,
+   "parts": 3,
    "worker": "mac-metal-ae13"
   },
   {
@@ -47,6 +42,30 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T16:29:29Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 25,
+   "ok": 10,
+   "total": 10,
+   "result": "10/10 ok, JOBS 6, adapter apple/metal-3, render mean 6.4 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "007aan3-tube-r9y"
+  },
+  {
+   "at": "2027-01-01T16:29:09Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 43,
+   "ok": 11,
+   "total": 11,
+   "result": "11/11 ok, JOBS 6, adapter apple/metal-3, render mean 6.2 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": false,
+   "id": "007be-far4-fade-log"
+  },
   {
    "at": "2027-01-01T16:27:38Z",
    "worker": "mac-metal-ae13",
@@ -68,7 +87,8 @@
    "result": "28/28 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s",
    "failed": null,
    "parts": 5,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "fd1f30f3f166a23347e80eef9b7e96627e228f87",
    "id": "007abb-ww-outline"
   },
   {
