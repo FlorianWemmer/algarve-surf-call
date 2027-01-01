@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:37:22Z",
- "free_gb": 174,
- "gpu_now": 31,
- "gpu_10min": 31,
+ "beat": "2027-01-01T22:38:11Z",
+ "free_gb": 177,
+ "gpu_now": 47,
+ "gpu_10min": 34,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "000-2215-lip-shoulder",
    "since": "2027-01-01T22:35:20Z",
    "stage": "pictures",
-   "done": 41,
+   "done": 48,
    "total": 48,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "000-2216-barrel-ref",
    "since": "2027-01-01T22:35:31Z",
    "stage": "pictures",
-   "done": 18,
+   "done": 27,
    "total": 33,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
  "uploading": [
   {
    "id": "000-2206-cinema-film-base",
-   "up": 27,
+   "up": 43,
    "parts": 148
   },
   {
