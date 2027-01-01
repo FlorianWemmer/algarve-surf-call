@@ -1,0 +1,112 @@
+{
+ "defaults": {
+  "build": "origin/gpu/tube-r9i-dbg",
+  "size": "1280x720",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/tube-r9i-dbg",
+   "keep": true
+  },
+  {
+   "name": "dbg-zavial15-at-1.50-cand",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "dbg/zavial15-at-1.50-cand.png"
+  },
+  {
+   "name": "dbg-zavial15-at-1.50-geom",
+   "route": "zavial-point?h=15&tube=1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "dbg/zavial15-at-1.50-geom.png"
+  },
+  {
+   "name": "dbg-zavial15-at-1.50-mat",
+   "route": "zavial-point?h=15&tube=2,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "dbg/zavial15-at-1.50-mat.png"
+  },
+  {
+   "name": "dbg-zavial15-at-1.50-both",
+   "route": "zavial-point?h=15&tube=3,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "dbg/zavial15-at-1.50-both.png"
+  },
+  {
+   "name": "dbg-zavial15-at-1.50-notears",
+   "route": "zavial-point?h=15&tube=0,0,1,1",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "dbg/zavial15-at-1.50-notears.png"
+  },
+  {
+   "name": "dbg-zavial15-at-1.50-nolumps",
+   "route": "zavial-point?h=15&tube=0,1,0,1",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "dbg/zavial15-at-1.50-nolumps.png"
+  },
+  {
+   "name": "dbg-zavial15-at-1.50-noedge",
+   "route": "zavial-point?h=15&tube=0,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "dbg/zavial15-at-1.50-noedge.png"
+  },
+  {
+   "name": "dbg-zavial15-at-2.00-cand",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -2.0,
+   "size": "1280x720",
+   "out": "dbg/zavial15-at-2.00-cand.png"
+  },
+  {
+   "name": "dbg-zavial15-at-2.00-both",
+   "route": "zavial-point?h=15&tube=3,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "at": -2.0,
+   "size": "1280x720",
+   "out": "dbg/zavial15-at-2.00-both.png"
+  },
+  {
+   "name": "dbg-zavial15-at-2.00-geom",
+   "route": "zavial-point?h=15&tube=1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "at": -2.0,
+   "size": "1280x720",
+   "out": "dbg/zavial15-at-2.00-geom.png"
+  },
+  {
+   "name": "dbg-amado16-at-1.75-cand",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.75,
+   "size": "1280x720",
+   "out": "dbg/amado16-at-1.75-cand.png"
+  },
+  {
+   "name": "dbg-amado16-at-1.75-both",
+   "route": "amado?h=16&tube=3,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "at": -1.75,
+   "size": "1280x720",
+   "out": "dbg/amado16-at-1.75-both.png"
+  }
+ ]
+}
