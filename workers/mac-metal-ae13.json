@@ -2,12 +2,22 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:00:56Z",
- "beat": "2027-01-01T21:06:46Z",
+ "beat": "2027-01-01T21:07:21Z",
  "free_gb": 183,
  "gpu_now": 0,
  "gpu_10min": 0,
  "hold": null,
- "running": [],
+ "running": [
+  {
+   "id": "007ck-swell-backs",
+   "since": "2027-01-01T21:07:21Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 46,
+   "large": false,
+   "exclusive": false
+  }
+ ],
  "uploading": [
   {
    "id": "007cj2-lip-two-main2",
