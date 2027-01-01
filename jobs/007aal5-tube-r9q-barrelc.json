@@ -1,8 +1,8 @@
 {
  "defaults": {
   "build": [
-   "origin/gpu/tube-r9o-barrelc2",
-   "origin/gpu/tube-r9p-barrelc"
+   "origin/gpu/tube-r9o-barrelc3",
+   "origin/gpu/tube-r9q-barrelc"
   ],
   "size": "390x844",
   "raw": true,
@@ -12,12 +12,12 @@
  "jobs": [
   {
    "type": "translate",
-   "build": "origin/gpu/tube-r9o-barrelc2",
+   "build": "origin/gpu/tube-r9o-barrelc3",
    "keep": true
   },
   {
    "type": "translate",
-   "build": "origin/gpu/tube-r9p-barrelc",
+   "build": "origin/gpu/tube-r9q-barrelc",
    "keep": true
   },
   {
@@ -82,7 +82,7 @@
    "clock": "2026-12-31T16:30",
    "at": -2.8,
    "out": "nolip/phone3/amado-at-2.8.png",
-   "build": "origin/gpu/tube-r9o-barrelc2",
+   "build": "origin/gpu/tube-r9o-barrelc3",
    "hide": "lip",
    "dpr": 3
   },
@@ -92,7 +92,7 @@
    "clock": "2026-12-31T16:30",
    "at": -2.4,
    "out": "nolip/phone3/amado-at-2.4.png",
-   "build": "origin/gpu/tube-r9o-barrelc2",
+   "build": "origin/gpu/tube-r9o-barrelc3",
    "hide": "lip",
    "dpr": 3
   },
@@ -102,7 +102,7 @@
    "clock": "2026-12-31T16:30",
    "at": -2.0,
    "out": "nolip/phone3/amado-at-2.0.png",
-   "build": "origin/gpu/tube-r9o-barrelc2",
+   "build": "origin/gpu/tube-r9o-barrelc3",
    "hide": "lip",
    "dpr": 3
   },
@@ -112,7 +112,7 @@
    "clock": "2027-01-01T15:00",
    "at": -2.0,
    "out": "nolip/desk/zavial-at-2.0.png",
-   "build": "origin/gpu/tube-r9o-barrelc2",
+   "build": "origin/gpu/tube-r9o-barrelc3",
    "hide": "lip",
    "size": "1280x720"
   },
@@ -122,7 +122,7 @@
    "clock": "2027-01-01T15:00",
    "at": -1.5,
    "out": "nolip/desk/zavial-at-1.5.png",
-   "build": "origin/gpu/tube-r9o-barrelc2",
+   "build": "origin/gpu/tube-r9o-barrelc3",
    "hide": "lip",
    "size": "1280x720"
   },
@@ -132,7 +132,7 @@
    "clock": "2027-01-01T15:00",
    "at": -1.5,
    "out": "nolip/phone3/zavial-at-1.5.png",
-   "build": "origin/gpu/tube-r9o-barrelc2",
+   "build": "origin/gpu/tube-r9o-barrelc3",
    "hide": "lip",
    "dpr": 3
   },
@@ -142,7 +142,7 @@
    "clock": "2026-12-31T11:00",
    "at": -1.5,
    "out": "nolip/phone3/arrifana-at-1.5.png",
-   "build": "origin/gpu/tube-r9o-barrelc2",
+   "build": "origin/gpu/tube-r9o-barrelc3",
    "hide": "lip",
    "dpr": 3
   }
