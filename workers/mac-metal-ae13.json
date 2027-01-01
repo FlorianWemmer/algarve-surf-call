@@ -2,18 +2,13 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T20:59:41Z",
+ "beat": "2027-01-01T21:00:25Z",
  "free_gb": 183,
  "gpu_now": 0,
- "gpu_10min": 6,
+ "gpu_10min": 3,
  "hold": null,
  "running": [],
  "uploading": [
-  {
-   "id": "007cr-arrifana-dbg15",
-   "up": 1,
-   "parts": 2
-  },
   {
    "id": "007ci-face-chop",
    "up": 0,
