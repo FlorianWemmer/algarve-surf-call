@@ -5,11 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:24 | 171 GB | 6 %, 45 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:24 | 171 GB | 14 %, 44 % | working |
 
 ## Running (3)
 
-- **000-2206-cinema-film-base** 17 of 21, pictures, since 22:12, mac-metal-ae13
+- **000-2206-cinema-film-base** 18 of 21, pictures, since 22:12, mac-metal-ae13
 - **000-2210-cinema-barrels-base** 4 of 10, pictures, since 22:13, mac-metal-ae13
 - **000-2212-cinema-frame** 4 of 28, pictures, since 22:13, mac-metal-ae13
 

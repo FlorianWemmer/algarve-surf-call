@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:24:20Z",
+ "updated": "2027-01-01T22:24:58Z",
  "disk_free_gb": 171,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:24:20Z",
+   "beat": "2027-01-01T22:24:58Z",
    "free_gb": 171,
-   "gpu_now": 6,
-   "gpu_10min": 45,
+   "gpu_now": 14,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "000-2206-cinema-film-base",
    "since": "2027-01-01T22:12:45Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 18,
    "total": 21,
    "large": false,
    "exclusive": false,
