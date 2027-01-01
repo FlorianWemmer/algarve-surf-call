@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:49:56Z",
- "free_gb": 155,
- "gpu_now": 0,
+ "beat": "2027-01-01T23:50:33Z",
+ "free_gb": 153,
+ "gpu_now": 94,
  "gpu_10min": 53,
  "hold": null,
  "running": [
@@ -18,42 +18,6 @@
    "exclusive": false
   },
   {
-   "id": "000-0-1-2335-tube-open",
-   "since": "2027-01-01T23:39:49Z",
-   "stage": "shaders",
-   "done": 52,
-   "total": 52,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-1-2336-reform-lull",
-   "since": "2027-01-01T23:39:58Z",
-   "stage": "commit",
-   "done": 25,
-   "total": 25,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-1-2336-sand2",
-   "since": "2027-01-01T23:43:56Z",
-   "stage": "shaders",
-   "done": 20,
-   "total": 20,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-1-2339-translate-film-ride4",
-   "since": "2027-01-01T23:44:04Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-0-0-234753-xl-lip-cav2",
    "since": "2027-01-01T23:48:55Z",
    "stage": "shaders",
@@ -61,16 +25,67 @@
    "total": 1,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-1-2340-ride-films-before",
+   "since": "2027-01-01T23:49:59Z",
+   "stage": "pictures",
+   "done": 3,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-2342-lip-arc-cav",
+   "since": "2027-01-01T23:49:59Z",
+   "stage": "pictures",
+   "done": 2,
+   "total": 33,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-2342-lip-rhythm",
+   "since": "2027-01-01T23:50:33Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 87,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-2344-cinema-shore4",
+   "since": "2027-01-01T23:50:33Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
+   "id": "000-0-1-2336-reform-lull",
+   "up": 0,
+   "parts": 149
+  },
+  {
    "id": "000-0-1-2250-cinema-frame2",
-   "up": 16,
+   "up": 37,
    "parts": 62
   },
   {
+   "id": "000-0-1-2335-tube-open",
+   "up": 0,
+   "parts": 26
+  },
+  {
    "id": "000-0-0-233720-xl-ride-grade-m",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "000-0-1-2339-translate-film-ride4",
    "up": 0,
    "parts": 1
   }
