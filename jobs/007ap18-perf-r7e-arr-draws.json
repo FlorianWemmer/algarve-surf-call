@@ -1,8 +1,8 @@
 {
  "jobs": [
   {
-   "build": "6cbc12209ed457f43c86f242633245e91a4f52a6",
-   "name": "r9-arr-draws",
+   "build": "389bb1b883b27bb12b1b1e3f00b585c748697288",
+   "name": "r7e-arr-draws",
    "out": "arr-draws.png",
    "route": "arrifana?h=11",
    "clock": "2026-12-31T11:00",

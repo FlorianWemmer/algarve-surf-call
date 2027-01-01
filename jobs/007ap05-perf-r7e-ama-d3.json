@@ -1,13 +1,13 @@
 {
  "jobs": [
   {
-   "build": "6cbc12209ed457f43c86f242633245e91a4f52a6",
-   "name": "r9-ama-d17",
-   "out": "ama-d17.png",
+   "build": "389bb1b883b27bb12b1b1e3f00b585c748697288",
+   "name": "r7e-ama-d3",
+   "out": "ama-d3.png",
    "route": "amado?h=16",
    "clock": "2026-12-31T16:30",
    "size": "390x844",
-   "dpr": 1.7,
+   "dpr": 3,
    "frames": 600,
    "step": 16.67,
    "trace": true,

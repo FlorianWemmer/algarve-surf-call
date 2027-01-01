@@ -1,8 +1,8 @@
 {
  "jobs": [
   {
-   "build": "6cbc12209ed457f43c86f242633245e91a4f52a6",
-   "name": "r9-ama-draws",
+   "build": "389bb1b883b27bb12b1b1e3f00b585c748697288",
+   "name": "r7e-ama-draws",
    "out": "ama-draws.png",
    "route": "amado?h=16",
    "clock": "2026-12-31T16:30",
