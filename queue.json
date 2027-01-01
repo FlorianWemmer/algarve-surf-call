@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T21:04:25Z",
+ "updated": "2027-01-01T21:05:02Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:04:25Z",
+   "beat": "2027-01-01T21:05:02Z",
    "free_gb": 183,
    "gpu_now": 0,
    "gpu_10min": 0,
@@ -17,14 +17,8 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "007fc-foamlook-3",
-   "up": 6,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007cj2-lip-two-main2",
-   "up": 0,
+   "up": 1,
    "parts": 6,
    "worker": "mac-metal-ae13"
   },
@@ -208,7 +202,8 @@
    "result": "60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.2 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "36f1db122f7c680e5ee3311fce50e9eb1f5c901e",
    "id": "007fc-foamlook-3"
   },
   {
