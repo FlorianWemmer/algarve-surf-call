@@ -5,26 +5,27 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:13 | 187 GB | 82 %, 28 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:13 | 187 GB | 0 %, 30 % | working |
 
 ## Running (3)
 
 - **007cg-face-steep** 21 of 21, shaders, since 19:11, mac-metal-ae13
 - **007ch-zavial-shoulder** 21 of 21, shaders, since 19:11, mac-metal-ae13
-- **007ci-lip-two-main** 27 of 60, pictures, since 19:12, mac-metal-ae13
+- **007fb-foamlook-2** 0 of 60, pictures, since 19:13, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (0), in order
 
-1. 007fb-foamlook-2: 60 pictures
+Nothing.
 
 ## Pictures going up
 
-All up.
+- 007ci-lip-two-main: 2 of 7 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007ci-lip-two-main | 01-01 19:13 | 76 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.6 s | not yet |
 | 000-1920-light-v2 | 01-01 19:12 | 4 min | 31/31 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s | yes |
 | 007cq-land-attribution | 01-01 19:11 | 2 min | 9/9 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s | yes |
 | 007abz-foam-ripe | 01-01 19:11 | 66 s | 19/19 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | yes |
@@ -34,4 +35,3 @@ All up.
 | 007cf-face-angle | 01-01 19:06 | 2 min | 25/25 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s | yes |
 | 007aao5-zavzoom | 01-01 19:02 | 32 s | 9/9 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
 | 007aby-foam-wallshare | 01-01 19:01 | 96 s | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s | yes |
-| 000-1903-light-v1n | 01-01 19:00 | 89 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 2.3 s | yes |

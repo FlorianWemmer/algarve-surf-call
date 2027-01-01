@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:13:10Z",
+ "beat": "2027-01-01T19:13:45Z",
  "free_gb": 187,
- "gpu_now": 82,
- "gpu_10min": 28,
+ "gpu_now": 0,
+ "gpu_10min": 30,
  "hold": null,
  "running": [
   {
@@ -27,15 +27,21 @@
    "exclusive": false
   },
   {
-   "id": "007ci-lip-two-main",
-   "since": "2027-01-01T19:12:20Z",
+   "id": "007fb-foamlook-2",
+   "since": "2027-01-01T19:13:39Z",
    "stage": "pictures",
-   "done": 27,
+   "done": 0,
    "total": 60,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "007ci-lip-two-main",
+   "up": 2,
+   "parts": 7
+  }
+ ],
  "upload_trouble": null
 }
