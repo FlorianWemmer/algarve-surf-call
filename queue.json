@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T16:10:48Z",
- "disk_free_gb": 209,
+ "updated": "2027-01-01T16:11:24Z",
+ "disk_free_gb": 208,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T15:49:10Z",
-   "beat": "2027-01-01T16:10:48Z",
-   "free_gb": 209,
-   "gpu_now": 81,
-   "gpu_10min": 61,
+   "beat": "2027-01-01T16:11:24Z",
+   "free_gb": 208,
+   "gpu_now": 6,
+   "gpu_10min": 58,
    "hold": null
   }
  ],
@@ -17,9 +17,19 @@
   {
    "id": "007bn-sea-diag",
    "since": "2027-01-01T16:09:56Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 25,
    "total": 25,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0006-ship-r7n-e2-on-main",
+   "since": "2027-01-01T16:11:12Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 30,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -27,18 +37,6 @@
  ],
  "waiting": [],
  "uploading": [
-  {
-   "id": "0006-pipeline-roundtest",
-   "up": 3,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007be-far2-fade",
-   "up": 7,
-   "parts": 8,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "007aaz-foam-e2-relief-shore",
    "up": 0,
@@ -74,7 +72,8 @@
    "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s; check: gpu/pipeline-roundtest ok",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "c7eddfd153b6a9dd6f7e7eb77945a66a968f6310",
    "id": "0006-pipeline-roundtest"
   },
   {
@@ -122,7 +121,8 @@
    "result": "21/21 ok, JOBS 6, adapter apple/metal-3, render mean 6.0 s",
    "failed": null,
    "parts": 8,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "752495e9b1fad86fdbb6afd87dfdc539c9eae28c",
    "id": "007be-far2-fade"
   },
   {
