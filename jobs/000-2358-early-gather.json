@@ -1,0 +1,120 @@
+{
+ "note": "Early approach, gather variant (shape builder): gpu/early-gather 70750d50 = gpu/early-approach + the early face gathers fully (gather >= early). Lab cuts only, the same 8 as 000-0-1-2355 (c, e3, e5 there), against R2. Raw only.",
+ "defaults": {
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "translate-early-gather",
+   "build": "origin/gpu/early-gather",
+   "keep": true
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-gather",
+   "name": "lab-e3g-arr",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/e3g/arr",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.4,-0.3,-0.2,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-gather",
+   "name": "lab-e3g-arr-x-6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/e3g/arr-x-6",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.4,-0.3,-0.2,-0.145,-0.07,0,0.15,0.3",
+    "XCUT": "-6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-gather",
+   "name": "lab-e3g-arr-x6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/e3g/arr-x6",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.4,-0.3,-0.2,-0.145,-0.07,0,0.15,0.3",
+    "XCUT": "6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-gather",
+   "name": "lab-e3g-zav0105",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/e3g/zav0105",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.4,-0.3,-0.2,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-gather",
+   "name": "lab-e3g-zav0105-x5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/e3g/zav0105-x5",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.4,-0.3,-0.2,-0.145,-0.07,0,0.15,0.3",
+    "XCUT": "5",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-gather",
+   "name": "lab-e3g-ama1231",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/e3g/ama1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.4,-0.3,-0.2,-0.145,-0.07,0,0.15,0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-gather",
+   "name": "lab-e3g-ama1231-x8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/e3g/ama1231-x8",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.4,-0.3,-0.2,-0.145,-0.07,0,0.15,0.3",
+    "XCUT": "8",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/early-gather",
+   "name": "lab-e3g-bel",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/e3g/bel",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.2,-0.9,-0.74,-0.55,-0.4,-0.3,-0.2,-0.145,-0.07,0,0.15,0.3"
+   }
+  }
+ ]
+}
