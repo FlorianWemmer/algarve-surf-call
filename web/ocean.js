@@ -10512,6 +10512,13 @@ function diffuseSky(code) {
 // and 55/43 at 12 to 20 (one photo each), and a cirrus-veiled cam at C* 7 to 12. Aimed at the
 // middle: through the develop pass in finish() this sky gives L*/C* 70/13 at 1 degree, 69/20 at
 // 5, 64/27 at 10, 60/32 at 15 and 55/37 at 25, hue 255. Towards the sun sunHaze() whitens it.
+// Those single photos were the deep end: at the top of a phone the clear sky came out at C* 25 to
+// 28.5, hue 252 to 260, L* 55 to 59 (1 Jan 2027), where 61 photos of these beaches whose top is a
+// cloudless blue (the sun 6 to 40 degrees high) hold C* 15 (p75 18.5, at every height of the sun),
+// hue 266 and L* 64, and a film of the coast at 33 to 38. So band and zenith keep .55 of their
+// chroma in CIELAB and gain 4 L*, and the zenith turns from hue 255 to 267: at the top of a phone
+// L* 63 to 64, C* 14.7 to 15.4, hue 265 to 267, of a computer C* 13.5 to 13.7 (toward the sun at
+// Zavial 8.4). The water, which mirrors it, went from C* 12 to 15 to 8 to 10 (photos: median 10).
 // Thin cloud and haze (WMO 2, or no code): the paler one, L* 62 to 64, C* 6 to 12. A closed
 // cover: grey.
 // Before they were a dome: the horizon L* 79 to 87, the top C* 52 to 57, 17 to 42 L* darker.
@@ -10519,13 +10526,13 @@ function diffuseSky(code) {
 function hourLight(T,altitude,morning,clear,blue=0) {
   const {smoothstep,lerp}=T.MathUtils;
   const hazy=[[1,1,1],[.508,.543,.578],[.589,.608,.615],[.543,.579,.612],[.507,.575,.638],[1,1,1],[1,1,1]];
-  const sunny=[[1,1,1],[.547,.622,.687],[.632,.695,.736],[.561,.670,.804],[.176,.511,.702],[1,1,1],[1,1,1]];
+  const sunny=[[1,1,1],[.547,.622,.687],[.632,.695,.736],[.653,.708,.782],[.439,.531,.649],[1,1,1],[1,1,1]];
   const day=hazy.map((c,i)=>c.map((x,k)=>lerp(x,sunny[i][k],blue)));
   const low=morning
-    ? [[1,1,1],[.78,.76,.84],[.90,.84,.76],[.63,.70,.84],[.41,.535,.70],[1.18,.90,.70],[.88,.92,1.02]]
-    : [[1,1,1],[.68,.57,.69],[.86,.76,.66],[.57,.45,.62],[.30,.41,.59],[1.24,.83,.56],[.80,.76,.91]];
+    ? [[1,1,1],[.78,.76,.84],[.90,.84,.76],[.63,.70,.84],[.513,.572,.664],[1.18,.90,.70],[.88,.92,1.02]]
+    : [[1,1,1],[.68,.57,.69],[.86,.76,.66],[.57,.45,.62],[.400,.447,.548],[1.24,.83,.56],[.80,.76,.91]];
   // The sky warms from 20 degrees, full at 6: at 16:30 in winter (7 to 11 degrees) the sky away
-  // from the sun deepens (photos: C* 23 to 30 at the top). The rose and lavender of the horizon
+  // from the sun turns towards violet at the top (hue 270 to 276), at the chroma of the day. The rose and lavender of the horizon
   // and the band only come with the sun down (below). A little less under high cloud, only
   // a trace of it in rain and fog.
   // The light on land, water and clouds (5, 6 and the share in 7) turns low later, from 16
