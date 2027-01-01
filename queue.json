@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T21:45:56Z",
+ "updated": "2027-01-01T21:46:28Z",
  "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:38:07Z",
-   "beat": "2027-01-01T21:45:56Z",
+   "beat": "2027-01-01T21:46:28Z",
    "free_gb": 192,
-   "gpu_now": 44,
+   "gpu_now": 36,
    "gpu_10min": 51,
    "hold": "PAUSE: update of farm.py"
   }
@@ -26,6 +26,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "007acd-foam-ids",
+   "kind": "pictures",
+   "total": 16,
+   "pictures": 15,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "007cn-swell-backs-gate",
    "kind": "pictures",

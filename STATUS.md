@@ -1,20 +1,21 @@
 # Render farm
 
-Written 2027-01-01 21:45 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 21:46 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:38 | 21:45 | 192 GB | 44 %, 51 % | PAUSE: update of farm.py |
+| mac-metal-ae13 | metal | 2027-01-01 21:38 | 21:46 | 192 GB | 36 %, 51 % | PAUSE: update of farm.py |
 
 ## Running (1)
 
 - **007cv4-wavecheck-back** wavecheck, since 21:44, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (3), in order
 
-1. 007cn-swell-backs-gate: 32 pictures
-2. 007cx-lip-split: 134 pictures LARGE
+1. 007acd-foam-ids: 15 pictures
+2. 007cn-swell-backs-gate: 32 pictures
+3. 007cx-lip-split: 134 pictures LARGE
 
 ## Pictures going up
 
