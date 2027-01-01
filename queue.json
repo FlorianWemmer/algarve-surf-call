@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01T18:00:48Z",
+ "updated": "2027-01-01T18:03:06Z",
  "disk_free_gb": 193,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:00:48Z",
+   "beat": "2027-01-01T18:03:06Z",
    "free_gb": 193,
-   "gpu_now": 10,
-   "gpu_10min": 42,
-   "hold": null
+   "gpu_now": 5,
+   "gpu_10min": 33,
+   "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu"
   }
  ],
  "running": [

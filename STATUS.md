@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-01 18:00 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 18:03 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:00 | 193 GB | 10 %, 42 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:03 | 193 GB | 5 %, 33 % | no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu |
 
 ## Running (1)
 
@@ -21,6 +21,7 @@ Nothing.
 - 007ca-light-meter: 0 of 12 parts
 - 007bz-film-main: 0 of 2 parts
 - 007ca-crest-heap: 0 of 1 parts
+- mac-metal-ae13 cannot send: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Could not resolve host: github.com
 
 ## Last 10 finished
 
