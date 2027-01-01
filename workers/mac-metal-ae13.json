@@ -2,35 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:13:45Z",
+ "beat": "2027-01-01T19:14:19Z",
  "free_gb": 187,
- "gpu_now": 0,
- "gpu_10min": 30,
+ "gpu_now": 78,
+ "gpu_10min": 35,
  "hold": null,
  "running": [
-  {
-   "id": "007cg-face-steep",
-   "since": "2027-01-01T19:11:44Z",
-   "stage": "shaders",
-   "done": 21,
-   "total": 21,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007ch-zavial-shoulder",
-   "since": "2027-01-01T19:11:57Z",
-   "stage": "shaders",
-   "done": 21,
-   "total": 21,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "007fb-foamlook-2",
    "since": "2027-01-01T19:13:39Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 55,
    "total": 60,
    "large": false,
    "exclusive": false
@@ -39,8 +21,18 @@
  "uploading": [
   {
    "id": "007ci-lip-two-main",
-   "up": 2,
+   "up": 5,
    "parts": 7
+  },
+  {
+   "id": "007cg-face-steep",
+   "up": 0,
+   "parts": 3
+  },
+  {
+   "id": "007ch-zavial-shoulder",
+   "up": 0,
+   "parts": 3
   }
  ],
  "upload_trouble": null
