@@ -120,10 +120,11 @@ Open at high tide, closed from mid tide falling through low and back up to mid. 
 | 12:50 | mid, falling | none clear (6 unclear) | 34% | 35-40% |
 | 15:00 | low | 3 of 7 | 52% | 51% |
 
-Extra looks: 07:45, rising to high, 6 of 7; 10:40, falling, 2 of 6. High tide was the worst hour today, while on 31 December it was the only open one. The tide shape of the limit (low worst, mid best) fits neither day. Both days say more about size and swell than about the tide: today bigger and longer at high tide, yesterday a long pulse arriving from midday. The mid-tide look gave no count, so the question stays open. Arrifana now has 16 counted looks on 4 days; the rule above wants 5 days, so nothing changes before tomorrow evening.
+Extra looks: 07:45, rising to high, 6 of 7; 10:40, falling, 2 of 6; 16:40, rising, 3 of 5 (we said 59%). High tide was the worst hour today, while on 31 December it was the only open one. The tide shape of the limit (low worst, mid best) fits neither day. Both days say more about size and swell than about the tide: today bigger and longer at high tide, yesterday a long pulse arriving from midday. The mid-tide look gave no count, so the question stays open. Arrifana now has 17 counted looks on 4 days; the rule above wants 5 days, so nothing changes before tomorrow evening.
 
 ## Same day: a test written down on 31 December 2026, evening, before the data
 After three looks that saw Arrifana closing (26 of 28 clear waves), the page still said 47% for 17:00. Two choices hold it back: `DAY_SD` 0.15 in `engine/learn.py` (how far one day may move the limit) and `DAY_HALF` 3 h in `engine/model.py` (how fast it fades).
 - **Candidate:** `DAY_SD` 0.35, nothing else changed.
 - **Judged on:** every counted live look from 1 January 2027 on that has, the same day and at the same beach, an earlier counted look that closed out (`learn.closed_out`). Each is predicted from the earlier looks of that day only, with 0.15 and with 0.35. Score: the binomial log-likelihood of its clear waves (closed of closed plus open), with the same `ALIKE` discount as the learning.
 - **Decided** after at least 8 such looks on at least 3 days: 0.35 goes in if its total is better and it is better on at least two of three days, otherwise 0.15 stays. 29 to 31 December found the idea and do not count.
+- **Tally, 1 January:** 4 such looks on 1 day, all Arrifana after the closing one at 07:45: 09:00, 10:40, 15:00 and 16:40. Not scored until the sample is complete.

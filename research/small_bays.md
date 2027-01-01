@@ -86,6 +86,20 @@ Own days: three beaches, two days. I checked the frames of both videos (Zavial 2
 - x0.75 to x1.33: no change.
 - above x1.33: the two days were the ruler or the tide, not the model.
 
+**Result, 1 January** (last forecast before midnight: `2026-12-31T2349_forecast.json`; blind camera readings by people):
+
+| Reading | Beach | From high tide | Seen | Said | Ratio |
+|---|---|---|---|---|---|
+| 07:55, still | Praia da Rocha | 1 h 15 before | 0.3 | 1.08 | x0.28 |
+| 07:57, still | Luz | 1 h 13 before | 0.4 | 0.91 | x0.44 |
+| 09:06, still | Praia da Rocha | 4 min before | 0.5 | 1.07 | x0.47 |
+| 13:02, live | Luz | 3 h 52 after | 0.8 | 0.87 | x0.92 |
+
+- **Verdict:** Luz x0.68, Praia da Rocha x0.38, together **x0.53**. That is the third day of the same miss. The one reading within an hour of high tide is x0.47.
+- **Cause:** the search was already done on the dev weeks (see below): the shore break at high tide is partly supported, long period is not, and the ruler at Praia da Rocha is likely. The fix goes in only by its own check on new days.
+- **The day's pattern:** the three readings near high tide are x0.3 to x0.5, and the one at mid tide is x0.92. That fits the shore break at high tide. But the reading at mid tide is also the only one measured against surfers in the water (the others used walkers a few pixels tall), so the ruler fits too.
+- **What would split tide from ruler:** a reading near high tide measured against surfers, or one at mid or low tide measured against people at the waterline.
+
 **Written down on 31 December at 20:30, before any look at 1 January: the high-tide shore break.** A helper on Florian's Mac looked for the cause in the order above, on the dev weeks only (commit `34f6123`, local branch `keep/shorebreak-check` on Florian's Mac, not on main). In the archive the south coast shows no general bias in north-westerly swell (Luz x0.99, Praia da Rocha x0.97, Meia Praia x1.00, Mareta x1.00 on the webcams). Under swell like 30 and 31 December (1.4 to 3 m, 12.5 s or longer) the bays come out about x0.8 against the west.
 - **The shore break at high tide** is partly supported. 4 of the 6 readings at Luz and Praia da Rocha on 30 and 31 December came within about an hour of high tide, when the sand is steep (1:8 at Praia da Rocha, 1:10 at Luz). The candidate `SURF_SHOREBREAK=1` cuts the face there from the beach slope, without fitting. On the dev weeks: 0.332 to 0.330, +0.003 (-0.001 to +0.008); within 1.5 h of high tide +0.028 (-0.001 to +0.065); no good-session call changes. On 31 December at high tide it takes Luz from 0.49 to 0.39 m and Praia da Rocha from 0.52 to 0.38 m, against 0.25 seen: part of the miss, not all.
 - **Long period east of Lagos** is not supported: the traced shares give long periods more, not less. `SURF_SOUTHLONG` was worse on the guides and the backtest and is rejected. A version for Mareta and Martinhal only was not tested and is not judged here.
@@ -97,6 +111,7 @@ Own days: three beaches, two days. I checked the frames of both videos (Zavial 2
 - **Score:** the median of |log(seen / said)|.
 - **Away from high tide** (the same two beaches, plus Meia Praia and Mareta), the switch must not be worse by more than 0.02.
 - **Decided** after at least 6 readings near high tide on at least 3 days. It goes in only if its median there is smaller and it loses nothing elsewhere; then it is posted in `agents/` first, because `golden.py` moves. Otherwise it stays off.
+- **Tally, 1 January:** 3 readings near high tide on 1 day (Praia da Rocha 07:55 and 09:06, Luz 07:57). Not scored until the sample is complete.
 
 ## Easterly sea was cut too much, 29 December 2026
 Short waves break smaller than the formula says, so `SHORT` cuts them (at 4 to 6 s to .6 of the height). On easterly days that is too much on the south coast. **Now only half of the cut is used there** (`EASTERLY` in `engine/model.py`: 1.23 from 12 s, 1.69 at 6 s). Typical error (log) x 100, weeks left out for the usual level, intervals by week; `python3 research/lab/judge/easterly_cut.py`:
