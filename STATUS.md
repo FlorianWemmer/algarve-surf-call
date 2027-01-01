@@ -1,18 +1,18 @@
 # Render farm
 
-Written 2027-01-01 23:45 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 23:46 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:45 | 152 GB | 56 %, 55 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:46 | 151 GB | 72 %, 54 % | working |
 
 ## Running (6)
 
-- **000-0-1-2331-foamlook-grazing** 97 of 99 LARGE, pictures, since 23:39, mac-metal-ae13
-- **000-0-1-2335-tube-open** 44 of 52, pictures, since 23:39, mac-metal-ae13
+- **000-0-1-2331-foamlook-grazing** 98 of 99 LARGE, pictures, since 23:39, mac-metal-ae13
+- **000-0-1-2335-tube-open** 45 of 52, pictures, since 23:39, mac-metal-ae13
 - **000-0-1-2336-reform-lull** 25 of 25, pictures, since 23:39, mac-metal-ae13
-- **000-0-1-2325-tube-flap** 4 of 8, pictures, since 23:42, mac-metal-ae13
+- **000-0-1-2325-tube-flap** 6 of 8, pictures, since 23:42, mac-metal-ae13
 - **000-0-1-2336-sand2** 0 of 20, pictures, since 23:43, mac-metal-ae13
 - **000-0-1-2339-translate-film-ride4** 0 of 1, pictures, since 23:44, mac-metal-ae13
 
@@ -47,7 +47,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2323-reform-gate2: 52 of 72 parts
+- 000-0-1-2323-reform-gate2: 60 of 72 parts
 - 000-0-1-2330-lcol-main: 0 of 14 parts
 - 000-0-1-2318-peel-c-gate: 0 of 78 parts
 - 000-0-1-2250-cinema-frame2: 0 of 62 parts
