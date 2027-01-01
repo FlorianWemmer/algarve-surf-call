@@ -1,0 +1,155 @@
+{
+ "note": "Sweep diag (gpu/sea-diag-sweep, e2-era with r9f): which sea term draws the pale Amado crest line S4 and its step, and Zavial's S9 line. A0 all on; off in turn: thin top, sun through the wave, the face's floor, glow, wall tint, mirror, sand through the water, aureole. Raw only, 18 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "A0-phone3-amado",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "amado?h=16&beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "A0/phone3/amado.png"
+  },
+  {
+   "name": "A0-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "A0/phone3/zavial.png"
+  },
+  {
+   "name": "A1-phone3-amado",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "amado?h=16&beads=0,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "A1/phone3/amado.png"
+  },
+  {
+   "name": "A1-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "A1/phone3/zavial.png"
+  },
+  {
+   "name": "A2-phone3-amado",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "amado?h=16&beads=0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "A2/phone3/amado.png"
+  },
+  {
+   "name": "A2-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "A2/phone3/zavial.png"
+  },
+  {
+   "name": "A3-phone3-amado",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "amado?h=16&beads=0,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "A3/phone3/amado.png"
+  },
+  {
+   "name": "A3-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "A3/phone3/zavial.png"
+  },
+  {
+   "name": "A4-phone3-amado",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "amado?h=16&beads=0,1,1,1,1,1,1,1,0,1,0,1,1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "A4/phone3/amado.png"
+  },
+  {
+   "name": "A4-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,0,1,0,1,1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "A4/phone3/zavial.png"
+  },
+  {
+   "name": "A5-phone3-amado",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "amado?h=16&beads=0,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "A5/phone3/amado.png"
+  },
+  {
+   "name": "A5-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "A5/phone3/zavial.png"
+  },
+  {
+   "name": "A6-phone3-amado",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "amado?h=16&beads=0,1,1,1,1,1,1,1,1,1,0,1,0,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "A6/phone3/amado.png"
+  },
+  {
+   "name": "A6-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,1,1,0,1,0,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "A6/phone3/zavial.png"
+  },
+  {
+   "name": "A7-phone3-amado",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "amado?h=16&beads=0,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "A7/phone3/amado.png"
+  },
+  {
+   "name": "A7-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "A7/phone3/zavial.png"
+  },
+  {
+   "name": "A8-phone3-amado",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "amado?h=16&beads=0,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "A8/phone3/amado.png"
+  },
+  {
+   "name": "A8-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "A8/phone3/zavial.png"
+  }
+ ]
+}
