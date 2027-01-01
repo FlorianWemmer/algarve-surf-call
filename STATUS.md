@@ -1,20 +1,20 @@
 # Render farm
 
-Written 2027-01-01 23:36 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 23:37 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:36 | 151 GB | 72 %, 70 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:37 | 150 GB | 17 %, 69 % | working |
 
 ## Running (6)
 
 - **000-0-1-2323-reform-gate2** 69 of 69 LARGE, shaders, since 23:25, mac-metal-ae13
 - **000-0-1-2250-cinema-frame2** 28 of 28, pictures, since 23:28, mac-metal-ae13
 - **000-0-1-2318-peel-c-gate** 66 of 66 LARGE, pictures, since 23:30, mac-metal-ae13
-- **000-0-1-2325-lip-arc** 37 of 37, pictures, since 23:30, mac-metal-ae13
+- **000-0-1-2325-lip-arc** 37 of 37, shaders, since 23:30, mac-metal-ae13
 - **000-0-1-2330-lcol-main** 146 of 146 LARGE, pictures, since 23:32, mac-metal-ae13
-- **000-0-1-2331-reform-split** 0 of 35, pictures, since 23:34, mac-metal-ae13
+- **000-0-1-2331-reform-split** 3 of 35, pictures, since 23:34, mac-metal-ae13
 
 ## Waiting (23), in order
 
@@ -44,15 +44,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-2259-shoulder-ease: 38 of 48 parts
-- 000-0-1-2302-cinema-shore3: 0 of 6 parts
+- 000-0-1-2302-cinema-shore3: 1 of 6 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 000-0-1-2302-cinema-shore3 | 01-01 23:34 | 4 min | 6/6 ok, JOBS 6, adapter apple/metal-3, render mean 30.2 s | not yet |
-| 000-0-2259-shoulder-ease | 01-01 23:32 | 13 min | 80/80 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s | not yet |
+| 000-0-2259-shoulder-ease | 01-01 23:32 | 13 min | 80/80 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s | yes |
 | 000-0-1-2321-reform-gate | 01-01 23:30 | 12 min | 65/65 ok, JOBS 6, adapter apple/metal-3, render mean 8.3 s | yes |
 | 000-0-2259z-foamlook-rhythm | 01-01 23:30 | 11 min | 112/112 ok, JOBS 6, adapter apple/metal-3, render mean 8.0 s | yes |
 | 000-0-0-232224-xl-sea-rider-smear | 01-01 23:30 | 5 min | 1/1 ok, JOBS 6, adapter ?/? | yes |
