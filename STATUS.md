@@ -5,11 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:35 | 207 GB | 76 %, 24 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:35 | 207 GB | 8 %, 24 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **007be-far5-fade-near** 21 of 22, pictures, since 16:34, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -17,12 +17,13 @@ Nothing.
 
 ## Pictures going up
 
-All up.
+- 007be-far5-fade-near: 2 of 7 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007be-far5-fade-near | 01-01 16:35 | 65 s | 22/22 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | not yet |
 | 007abd-ww-lab | 01-01 16:33 | 10 s | 2/2 ok, JOBS 6, adapter apple/metal-3 | yes |
 | 007bp-sea-diag3 | 01-01 16:33 | 15 s | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s | yes |
 | 007abc-ww-partid | 01-01 16:32 | 20 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | yes |
@@ -32,4 +33,3 @@ All up.
 | 007bo-sea-diag2 | 01-01 16:27 | 76 s | 13/13 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s | yes |
 | 007abb-ww-outline | 01-01 16:27 | 2 min | 28/28 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | yes |
 | 007bi-face-wall | 01-01 16:25 | 75 s | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
-| 007aba-foam-alpha1 | 01-01 16:24 | 90 s | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s | yes |
