@@ -4203,6 +4203,30 @@ uniform highp sampler2D shoreDepth;
 uniform vec2 shoreRange;
 uniform mat4 shoreMatrix;
 uniform float shoreWeight, riderWeight;
+#ifndef JET
+uniform sampler2D sunkView;
+uniform float sunkWeight;
+// What lies at most a few metres under the surface at this place of the picture: in rgb the share of its light that
+// comes through, in a the share of what is there but not under water. Each of the four texels is judged by itself,
+// or the distances at an outline mix into a place where nothing is.
+vec4 sunkAt(vec2 place,float surface,float stretch,float lower,inout vec3 light){
+  ivec2 size=textureSize(sunkView,0);
+  vec2 texel=place*vec2(size)-.5, part=fract(texel);
+  vec4 sum=vec4(0.);
+  for(int i=0;i<4;i++){
+    ivec2 corner=ivec2(i%2,i/2);
+    vec4 found=texelFetch(sunkView,clamp(ivec2(floor(texel))+corner,ivec2(0),size-1),0);
+    if(found.a==0.) continue;
+    float weight=(i%2==1 ? part.x : 1.-part.x)*(i>1 ? part.y : 1.-part.y), way=stretch*(1./found.a-surface);
+    if(found.a<0. || way<0.) { sum.a+=weight; continue; }
+    // The water's own loss, as for the sand: down from the sky and back to the eye.
+    vec3 through=weight*exp(-vec3(.55,.44,.40)*.5*way*(1.+lower));
+    sum.rgb+=through;
+    light+=through*found.rgb*found.rgb;
+  }
+  return sum;
+}
+#endif
 uniform vec4 wakes[2];
 #ifdef BOARD_CONTACT
 uniform sampler2D waiting;
@@ -4831,6 +4855,26 @@ void main(){
   bounce=mix(bounce,vec3(dot(bounce,vec3(.2126,.7152,.0722))),.14);
   // The sky still lights water in the shade of a wave. Darker than this it turns black.
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
+#ifndef JET
+  // Boards and legs under the surface, from lookUnder(). Ripples shake the picture, the more the deeper it lies.
+  // The bend of the smooth surface is left out, so the outline goes on where it enters the water.
+  if (sunkWeight>0. && r<60.) {
+    vec4 at=projectionMatrix*viewMatrix*vec4(world,1.);
+    vec2 here=.5+.5*at.xy/at.w;
+    float stretch=length(cameraPosition-world)/at.w, lower=skyLeg*max(0.,-refract(-v,n,.75).y);
+    float straight=textureLod(sunkView,here,0.).a;
+    // A third of it: the whole slope of each pixel tears a board in choppy water into lace (Martinhal).
+    vec3 shaken=world+.3*(refract(-v,n,.75)-refract(-v,plane,.75))*(straight>0. ? clamp(stretch*(1./straight-at.w),0.,.7) : .15);
+    vec4 bent=projectionMatrix*viewMatrix*vec4(shaken,1.);
+    vec3 under=vec3(0.);
+    vec4 first=sunkAt(.5+.5*bent.xy/bent.w,at.w,stretch,lower,under);
+    // Where the shaken ray meets a part that is out of the water, the straight one counts.
+    vec3 under0=vec3(0.);
+    if (first.a>0.) { vec4 second=sunkAt(here,at.w,stretch,lower,under0); first.rgb+=first.a*second.rgb; under+=first.a*under0; }
+    float gain=.8*sunkWeight*(1.-smoothstep(45.,60.,r));
+    inner=sqrt(inner*inner*(1.-gain*first.rgb)+gain*under);
+  }
+#endif
 #ifndef JET
   // With the sun behind a wave its light enters the back and leaves through the thin upper face
   // toward an eye that looks into the sun: backlit faces in photos of these beaches are bright and
@@ -8463,6 +8507,7 @@ function makeRider(T,scene,sea,camera,volume) {
       uniform vec3 sunDir;
       uniform float directSun;
       varying float level;
+      uniform float sinking;
       uniform highp sampler2D shoreDepth;
       void main(){
         if (cameraPosition.y<0.) {
@@ -8592,6 +8637,10 @@ function makeRider(T,scene,sea,camera,volume) {
           // Keep red and the luminance-weighted green/blue average. Store
           // mirror depth d/(d+32 m) in blue so it filters with coverage.
           gl_FragColor=vec4(c.r,mix(c.g,c.b,.17),1./(1.+32.*gl_FragCoord.w),1.);
+        } else if(sinking>0.) {
+          // For the water: one over the distance, negative for what is out of the water, or a
+          // surfer in the air would show through the crest before him.
+          gl_FragColor=vec4(c,level<.1 ? gl_FragCoord.w : -gl_FragCoord.w);
         } else gl_FragColor=vec4(c*sceneTint[0],1.);
       }`
   });
@@ -11329,6 +11378,21 @@ function oceanScene(T, canvas, opened, createRenderer) {
   uniforms.shoreMatrix={value:new T.Matrix4()};
   uniforms.shoreWeight={value:0};
   uniforms.riderWeight={value:0};
+  // The surfers close by from the camera itself, for what the water lets through of them.
+  const sunkView=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType}), sunkSize=new T.Vector2();
+  Object.assign(uniforms,{sunkView:{value:sunkView.texture},sunkWeight:{value:0},sinking:{value:0}});
+  function lookUnder(share) {
+    const eye=camera.position, close=lineup.people?.some(p=>!p.ashore && Math.hypot(p.x-eye.x,riderZ(uniforms,p.x,p.z)-eye.z)<62);
+    uniforms.sunkWeight.value=close ? 1 : 0;
+    if (!close) return;
+    renderer.getDrawingBufferSize(sunkSize).multiplyScalar(volume ? share : .5*share);
+    sunkView.setSize(Math.max(1,Math.round(sunkSize.x)),Math.max(1,Math.round(sunkSize.y)));
+    uniforms.sinking.value=1;
+    renderer.setRenderTarget(sunkView);
+    renderer.render(riders,camera);
+    renderer.setRenderTarget(null);
+    uniforms.sinking.value=0;
+  }
   renderer.setClearColor(0,0);
   mirror.up.set(0,-1,0);
   let mirroredTime=-Infinity, mirroredSun=0;
@@ -12202,6 +12266,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       reflectCoast(focus,floor,near);
       // From above, a 20 cm limb at this distance spans at most 2.5 px.
       if (near>0) simplified(camera.position.y>10+.04*rows*camera.projectionMatrix.elements[5]);
+      if (near>0) lookUnder(share);
       paint=()=>{
       // Crossfade the two scales without interleaving their depth buffers.
       const swung=shot.eye.distanceTo(camera.position), turned=shot.turn.angleTo(camera.quaternion);
