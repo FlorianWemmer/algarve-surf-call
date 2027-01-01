@@ -1,0 +1,17 @@
+{
+ "jobs": [
+  {
+   "name": "boot7-b-phone-warm-worker",
+   "build": "f94449715cce355f5815fad1ecd75694a1aca7e7",
+   "size": "390x844",
+   "route": "arrifana",
+   "clock": "2026-12-31T11:00",
+   "trace": true,
+   "frames": 0,
+   "raw": true,
+   "timeout": 400,
+   "out": "boot7-b-phone-warm-worker.png",
+   "dpr": 3
+  }
+ ]
+}

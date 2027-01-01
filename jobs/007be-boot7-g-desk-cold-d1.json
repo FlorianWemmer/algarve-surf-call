@@ -1,0 +1,17 @@
+{
+ "jobs": [
+  {
+   "name": "boot7-g-desk-cold-d1",
+   "build": "1760adba5751d6cc0ef2fb5985142840d30f1710",
+   "size": "1440x900",
+   "route": "arrifana?nonce",
+   "clock": "2026-12-31T11:00",
+   "trace": true,
+   "frames": 0,
+   "raw": true,
+   "timeout": 400,
+   "out": "boot7-g-desk-cold-d1.png",
+   "cold": true
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "jobs": [
+  {
+   "name": "boot7-h-desk-cold-worker",
+   "build": "f94449715cce355f5815fad1ecd75694a1aca7e7",
+   "size": "1440x900",
+   "route": "arrifana?nonce",
+   "clock": "2026-12-31T11:00",
+   "trace": true,
+   "frames": 0,
+   "raw": true,
+   "timeout": 400,
+   "out": "boot7-h-desk-cold-worker.png",
+   "cold": true
+  }
+ ]
+}
