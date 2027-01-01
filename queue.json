@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:40:30Z",
- "disk_free_gb": 160,
+ "updated": "2027-01-01T23:41:07Z",
+ "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:40:30Z",
-   "free_gb": 160,
-   "gpu_now": 67,
+   "beat": "2027-01-01T23:41:07Z",
+   "free_gb": 159,
+   "gpu_now": 85,
    "gpu_10min": 53,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "000-0-1-2318-peel-c-gate",
    "since": "2027-01-01T23:30:18Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 66,
    "total": 66,
    "large": true,
@@ -27,7 +27,7 @@
   {
    "id": "000-0-1-2331-reform-split",
    "since": "2027-01-01T23:34:23Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 35,
    "total": 35,
    "large": false,
@@ -48,7 +48,7 @@
    "id": "000-0-1-2331-foamlook-grazing",
    "since": "2027-01-01T23:39:42Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 40,
    "total": 99,
    "large": true,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "000-0-1-2336-reform-lull",
    "since": "2027-01-01T23:39:58Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 25,
    "large": false,
    "exclusive": false,
@@ -137,6 +137,17 @@
    "total": 42,
    "pictures": 31,
    "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-1-2355-early-approach",
+   "kind": "pictures",
+   "total": 90,
+   "pictures": 62,
+   "large": true,
    "exclusive": false,
    "needs": [
     "metal"
@@ -321,14 +332,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-2325-lip-arc",
-   "up": 7,
-   "parts": 11,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2323-reform-gate2",
-   "up": 33,
+   "up": 37,
    "parts": 72,
    "worker": "mac-metal-ae13"
   },
@@ -367,7 +372,8 @@
    "result": "37/37 ok, JOBS 6, adapter apple/metal-3, render mean 12.3 s",
    "failed": null,
    "parts": 11,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "16dd9cf292860991fd64451852caefae8f270762",
    "id": "000-0-1-2325-lip-arc"
   },
   {
