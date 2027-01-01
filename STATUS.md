@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-01 15:55 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 15:56 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 15:49 | 15:55 | 211 GB | 2 %, 42 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 15:49 | 15:56 | 211 GB | 84 %, 40 % | working |
 
 ## Running (1)
 
-- **021-shape-bend** 11 of 11, shaders, since 15:54, mac-metal-ae13
+- **007be-far2-fade** 10 of 21, pictures, since 15:56, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -17,8 +17,6 @@ Nothing.
 
 ## Pictures going up
 
-- 0-old-0022: 0 of 1 parts
-- 0-old-0023: 0 of 1 parts
 - 0-old-0024: 0 of 1 parts
 - 0-old-0025: 0 of 1 parts
 - 0-old-0026: 0 of 1 parts
@@ -47,11 +45,13 @@ Nothing.
 - 007lf-lip-span: 0 of 2 parts
 - 007ld-ww-r7b: 0 of 9 parts
 - 007bm-sea-r9f-sweep-b: 0 of 14 parts
+- 021-shape-bend: 0 of 2 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 021-shape-bend | 01-01 15:56 | 78 s | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 6.4 s | not yet |
 | 007bm-sea-r9f-sweep-b | 01-01 15:54 | 5 min | 56/56 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s | not yet |
 | 007ld-ww-r7b | 01-01 15:54 | 5 min | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 15.2 s | not yet |
 | 007lf-lip-span | 01-01 15:53 | 75 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | not yet |
