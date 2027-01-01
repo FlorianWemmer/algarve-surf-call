@@ -1,53 +1,61 @@
 {
- "updated": "2027-01-01T21:41:44Z",
- "disk_free_gb": 181,
+ "updated": "2027-01-01T21:42:23Z",
+ "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:38:07Z",
-   "beat": "2027-01-01T21:41:44Z",
-   "free_gb": 181,
-   "gpu_now": 77,
-   "gpu_10min": 72,
+   "beat": "2027-01-01T21:42:23Z",
+   "free_gb": 192,
+   "gpu_now": 6,
+   "gpu_10min": 66,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "007aao10-s5m",
-   "since": "2027-01-01T21:40:11Z",
-   "stage": "pictures",
-   "done": 61,
-   "total": 61,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-2142-sky-v1",
-   "since": "2027-01-01T21:41:07Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 7,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-2145-ride-grade-stills",
-   "since": "2027-01-01T21:41:14Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 8,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T21:42:07Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 117,
+   "ok": 61,
+   "total": 61,
+   "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": true,
+   "commit": "1a9b0cc6c965f0d2a4e20330933d67498b8aa27b",
+   "id": "007aao10-s5m"
+  },
+  {
+   "at": "2027-01-01T21:42:05Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 58,
+   "ok": 7,
+   "total": 7,
+   "result": "7/7 ok, JOBS 6, adapter apple/metal-3, render mean 6.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "31be8391d8ca5a28da689bb4ac2733fed228f515",
+   "id": "000-2142-sky-v1"
+  },
+  {
+   "at": "2027-01-01T21:42:05Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 51,
+   "ok": 8,
+   "total": 8,
+   "result": "8/8 ok, JOBS 6, adapter apple/metal-3, render mean 6.9 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "c01e954bde81dd11fc15173a35f77b56a7030f4e",
+   "id": "000-2145-ride-grade-stills"
+  },
   {
    "at": "2027-01-01T21:41:11Z",
    "worker": "mac-metal-ae13",
@@ -528,45 +536,6 @@
    "uploaded": true,
    "commit": "b1cdd417ef7c1b9de907b63924e41e34de477d1d",
    "id": "007abz-foam-ripe"
-  },
-  {
-   "at": "2027-01-01T19:10:24Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 57,
-   "ok": 13,
-   "total": 13,
-   "result": "13/13 ok, JOBS 6, adapter apple/metal-3, render mean 8.5 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "4c756ab9bf0a09f7cc00e31d242900371c83e063",
-   "id": "007aao7-zc"
-  },
-  {
-   "at": "2027-01-01T19:08:08Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 84,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 6, adapter apple/metal-3, render mean 3.0 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "1b1cdef30e029f003d77540b57425a8f79f23cf6",
-   "id": "007cp-arrifana-dbg13"
-  },
-  {
-   "at": "2027-01-01T19:06:57Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 14,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "f85e4e0b2bd83a23a1eff2fd1943c17be6824255",
-   "id": "007aao6-zoom-probe3"
   }
  ]
 }
