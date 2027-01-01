@@ -5,29 +5,27 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:59 | 203 GB | 68 %, 26 % | idle |
+| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:59 | 202 GB | 28 %, 25 % | working |
 
-## Running (0)
+## Running (1)
 
-Nothing.
+- **007bt-shore-diag2** 4 of 19, pictures, since 16:59, mac-metal-ae13
 
 ## Waiting (1), in order
 
-1. 007bt-shore-diag2: 18 pictures
+1. 007be-boot4-e-r7f-arr-warm: 1 pictures, exclusive
 
 ## Pictures going up
 
-- 007bt-face-rows: 5 of 6 parts
-- 007abh-ww-seams: 0 of 1 parts
-- 007aan5-tube-s1-s2: 0 of 7 parts
+- 007aan5-tube-s1-s2: 1 of 7 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 007aan5-tube-s1-s2 | 01-01 16:59 | 45 s | 24/24 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | not yet |
-| 007abh-ww-seams | 01-01 16:58 | 86 s | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | not yet |
-| 007bt-face-rows | 01-01 16:57 | 2 min | 40/40 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s | not yet |
+| 007abh-ww-seams | 01-01 16:58 | 86 s | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | yes |
+| 007bt-face-rows | 01-01 16:57 | 2 min | 40/40 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s | yes |
 | 0007-ship-r7o-trial-e3a | 01-01 16:52 | 49 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s | yes |
 | 007bs-shore-diag | 01-01 16:51 | 98 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s | yes |
 | 007be-far6b-fade-s1 | 01-01 16:50 | 73 s | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 12.1 s | yes |
