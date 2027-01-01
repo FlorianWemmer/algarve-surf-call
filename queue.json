@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:35:29Z",
+ "updated": "2027-01-01T23:36:13Z",
  "disk_free_gb": 151,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:35:29Z",
+   "beat": "2027-01-01T23:36:13Z",
    "free_gb": 151,
-   "gpu_now": 68,
+   "gpu_now": 81,
    "gpu_10min": 69,
    "hold": null
   }
@@ -58,7 +58,7 @@
    "id": "000-0-1-2330-lcol-main",
    "since": "2027-01-01T23:32:12Z",
    "stage": "pictures",
-   "done": 72,
+   "done": 94,
    "total": 146,
    "large": true,
    "exclusive": false,
@@ -77,6 +77,17 @@
  ],
  "waiting": [
   {
+   "id": "000-0-1-2335-tube-open",
+   "kind": "pictures",
+   "total": 52,
+   "pictures": 32,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "000-0-1-2336-reform-lull",
    "kind": "pictures",
    "total": 16,
@@ -92,6 +103,17 @@
    "kind": "pictures",
    "total": 33,
    "pictures": 33,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-1-2350-shoulder-rise",
+   "kind": "pictures",
+   "total": 42,
+   "pictures": 31,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -253,10 +275,10 @@
    ]
   },
   {
-   "id": "000-2335-tube-open",
+   "id": "000-2336-sand2",
    "kind": "pictures",
-   "total": 52,
-   "pictures": 32,
+   "total": 20,
+   "pictures": 19,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -279,17 +301,6 @@
    "kind": "pictures",
    "total": 2,
    "pictures": 1,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-2350-shoulder-rise",
-   "kind": "pictures",
-   "total": 42,
-   "pictures": 31,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -322,7 +333,7 @@
  "uploading": [
   {
    "id": "000-0-2259-shoulder-ease",
-   "up": 17,
+   "up": 26,
    "parts": 48,
    "worker": "mac-metal-ae13"
   },
