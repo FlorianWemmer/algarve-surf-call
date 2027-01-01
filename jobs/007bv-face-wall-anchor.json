@@ -1,0 +1,51 @@
+{
+ "note": "Shape builder: debug 10 (5f104bf, S8: |n.z|, H/2, unresolved where the wall term is taken) and debug 11 (9655470, the fan: dC.y/dx, dC.z/dx, dspan/dx 5 cm on), grey ramp in the left 64 px. Raw only, 4 views.",
+ "defaults": {
+  "size": "1280x720",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "wall-zavclose-at-0.5",
+   "out": "close/zavial-at-0.5.png",
+   "at": -0.5,
+   "build": [
+    "5f104bf41c6f7684efad90b334f6f73cbea87296"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "wall-zavclose-at-1.5",
+   "out": "close/zavial-at-1.5.png",
+   "at": -1.5,
+   "build": [
+    "5f104bf41c6f7684efad90b334f6f73cbea87296"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "anchor-zavclose-at-1.5",
+   "out": "close/zavial-at-1.5.png",
+   "at": -1.5,
+   "build": [
+    "96554701e711b3d72ea295a321b778ea61eb46a4"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "anchor-zavclose-at-0.5",
+   "out": "close/zavial-at-0.5.png",
+   "at": -0.5,
+   "build": [
+    "96554701e711b3d72ea295a321b778ea61eb46a4"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00"
+  }
+ ]
+}
