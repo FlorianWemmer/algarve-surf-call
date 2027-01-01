@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-01T22:34:34Z",
+ "updated": "2027-01-01T22:35:17Z",
  "disk_free_gb": 179,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:34:34Z",
+   "beat": "2027-01-01T22:35:17Z",
    "free_gb": 179,
-   "gpu_now": 36,
+   "gpu_now": 5,
    "gpu_10min": 44,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-0-2230-translate-peel",
-   "since": "2027-01-01T22:30:56Z",
-   "stage": "shaders",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "000-2214-lipcolour2",
    "since": "2027-01-01T22:32:20Z",
@@ -37,8 +27,8 @@
   {
    "id": "000-0-2234-translate-aerial",
    "since": "2027-01-01T22:34:11Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 3,
    "total": 3,
    "large": false,
    "exclusive": false,
@@ -146,6 +136,28 @@
    ]
   },
   {
+   "id": "000-2236-cinema-barrels-m2235",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-2237-cinema-film-m2235",
+   "kind": "pictures",
+   "total": 21,
+   "pictures": 21,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "007acg-foam-as-debug",
    "kind": "pictures",
    "total": 12,
@@ -181,8 +193,14 @@
  ],
  "uploading": [
   {
+   "id": "000-0-2230-translate-peel",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "000-2210-cinema-barrels-base",
-   "up": 29,
+   "up": 44,
    "parts": 54,
    "worker": "mac-metal-ae13"
   },
@@ -200,6 +218,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T22:35:17Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 261,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0-2230-translate-peel"
+  },
   {
    "at": "2027-01-01T22:34:08Z",
    "worker": "mac-metal-ae13",
@@ -703,19 +733,6 @@
    "uploaded": true,
    "commit": "20e04025bedd4b94957faade9a7c1ca746126663",
    "id": "007cv2-wavecheck-back"
-  },
-  {
-   "at": "2027-01-01T21:35:25Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 3,
-   "ok": 11,
-   "total": 11,
-   "result": "11/11 ok, JOBS 6, adapter apple/metal-3, render mean 6.0 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "b1243594d44a110703ac3e87a809e25536c02860",
-   "id": "007acc-foam-lean-small"
   }
  ]
 }
