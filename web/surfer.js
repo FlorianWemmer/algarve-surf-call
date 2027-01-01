@@ -98,9 +98,14 @@ const lineSpeed=(height,skill)=>(.70+.95*skill)*Math.sqrt(9.81*Math.max(.3,heigh
 // moment on the clock of the wave. `x` runs along the beach, `lead` is how far the board is ahead of the crest and
 // `lift` where that is on the face: 0 at the foot, 1 at the lip. `crest(x,t)` gives the depth line and the height.
 // Who lies on a bodyboard only slides up onto it. He goes later, where it is steeper, and is a little slower on the way.
-// The smallest face that carries somebody along, in metres: a short board needs a real wave, a long or a soft one glides on
-// less. On a big day, `face`, nobody paddles for the small ones in between.
-const leastWave=({kind},face)=>Math.max({short:.80,mid:.68,body:.68}[kind] ?? .55,.5*face);
+// The smallest face that carries somebody along, in metres: a short board needs one to the chest, a long or a soft one
+// glides on less. On a big day, `face`, nobody paddles for the small ones in between.
+const leastWave=({kind},face)=>Math.max({short:1.05,mid:.90,body:.85}[kind] ?? .80,.65*face);
+// The speed it takes to go up to the lip and round there, for a face of this height: he has to climb it, and a hard turn
+// still needs some over at the top. Somebody good has it after a drop or a few pumps, an average surfer hardly ever.
+const turnSpeed=(height,hard)=>Math.max(3.5+1.2*hard,(1.16+.26*hard)*Math.sqrt(9.81*height));
+// The share of his speed below which a board no longer planes: it sinks under him and the wave goes on without him.
+const stalls=.58;
 const rideStep=.05, popTime=skill=>1.9-1.15*softly(skill,.05,.85), slideTime=.7;
 // The water on the face of a wave comes toward the rider and climbs: fast at the foot, hardly at all under the lip, where
 // it goes along with the crest. `speed` is the way of the crest. The nose points the way the board moves over this water,
@@ -122,16 +127,21 @@ function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,st
   // How much of the face he uses, from hardly any to all of it. A long board draws it out, and a bigger wave takes longer.
   const flair=softly(skill,.16,.76)*({long:.70,mid:.85,body:.60}[who.kind] ?? 1), slow=Math.min(1.5,Math.max(.9,(at0.height/1.3)**.4))*(1+.55*(1-flair));
   const foot=.07+.33*(1-flair), lip=.97-.33*(1-flair), deep=.35*most*flair;
-  let x=peak, v=.5+.9*skill, lift=high, t=0, end='kick', lost=0, top=lineSpeed(at0.height,skill)*(lies ? .88 : 1), zest=.94;
+  let x=peak, v=.5+.9*skill, lift=high, t=0, end, exit, lost=0, face=at0.height, top=lineSpeed(face,skill)*(lies ? .88 : 1);
+  // The share of it that he has just now. The drop and pumping close to the foam make speed, a turn costs it, and so do the
+  // flat shoulder and the foam itself.
+  let drive=.86+.10*skill;
   // Seconds until the foam is at a place, metres back to it, and how long he could stay ahead of it from there.
   const foamIn=(x,t)=>front.time(x)-start-t;
   const behind=(x,t)=>{ let d=0; while (d<14 && foamIn(x-way*d,t)>0) d++; return d; };
   const left=(x,t)=>Math.max(...[-.25,.15,.5,.9].map(u=>{ let s=0; while (s<3 && foamIn(x+way*u*top*s,t+s)>.12) s+=.25; return s; }));
   // What comes next. He tries every move that is possible from here in his mind and takes the best: it has to stay ahead of
   // the foam, or back to it, leave him somewhere to go and not be the one he has just done.
-  let last='', turns=0, was=.6;
+  let last='', turns=0, was=.6, stake=0;
   const plan=()=>{
-    const fast=top*zest, far=behind(x,t), u=j=>luck(2.3+1.7*turns+j), all=[], low=lift<.5*(foot+lip);
+    const fast=top*drive, far=behind(x,t), u=j=>luck(2.3+1.7*turns+j), all=[], low=lift<.5*(foot+lip);
+    // The way down to the foot gives a little more for the turn that comes after it.
+    const spare=hard=>top*(drive+(low ? 0 : .05))-turnSpeed(face,hard);
     // Down to the foot, a long arc there with the rail in, up as steep as he can and round at the lip. `hard` goes from a
     // wide round carve to a snap, which needs the longer arc before it.
     const depth=foot+.05*u(.2), up=(go,hard)=>['up',(.92-.26*hard)*slow,lip-(.04+.12*(1-hard))*flair*u(.1),Math.max(2.1,(.92-.08*hard)*fast*go),(.14+.20*hard)*flair*fast];
@@ -140,21 +150,22 @@ function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,st
     // Nobody likes the same turn twice in a row.
     for (const [go,bite] of [[.82,1],[1,1],[1.1,.5],[.95,.1]]) {
       const hard=bite*softly(flair,.3,.9);
+      if (spare(hard)<0) continue;
       add('turn',(.66+.25*hard)*flair-(last==='turn' ? .5 : .15)*flair*(1-Math.abs(hard-was)),...(low ? [] : down(go,hard)),up(go,hard)).hard=hard;
     }
     if (!low) {
       // No time for the way to the foot: half down in the pocket and up again.
-      if (flair>.7) add('pocket',.35*flair-(last==='pocket' ? .8 : 0),['down',.66*slow,.36,.85*fast,.10*fast],up(.9,.6));
+      if (flair>.7 && spare(.6)>0) add('pocket',.35*flair-(last==='pocket' ? .8 : 0),['down',.66*slow,.36,.85*fast,.10*fast],up(.9,.6));
       // Too far out on the shoulder: round, down and back to the foam, and off it again.
       const back=Math.min(.50*fast,Math.max(.25*fast,(far-1.5)/(1.05*slow))), to=.62-.14*flair;
-      if (skill>.7) add('cutback',flair*(1.7*softly(far,2.5,7)-.3)-(last==='cutback' ? 1.3 : 0),['cut',1.2*slow,to-.12,-back,0],['back',.6*slow,to-.06,-back,0],['off',.95*slow,foot+.06,.85*fast,0],['low',.25*slow,foot+.03,.95*fast,0]);
+      if (skill>.7 && spare(0)>0) add('cutback',flair*(1.7*softly(far,2.5,7)-.3)-(last==='cutback' ? 1.3 : 0),['cut',1.2*slow,to-.12,-back,0],['back',.6*slow,to-.06,-back,0],['off',.95*slow,foot+.06,.85*fast,0],['low',.25*slow,foot+.03,.95*fast,0]);
       // Up and down a little in the upper half, a beat each: that makes speed where the foam is close behind.
       const pulse=v=>[['press',.44*slow,.53,v*.97*fast,0],['rise',.44*slow,.66,v*fast,0]];
-      if (flair>.25) for (const more of [[],pulse(1.12)]) add('pump',.85*flair-(last==='pump' ? .7 : 0),...(lift>.72 ? [['down',.70*slow,.50,.95*fast,.06*fast],['rise',.5*slow,.64,fast,0]] : pulse(1.02)),...pulse(1.06),...more);
+      if (flair>.25) for (const more of [[],pulse(1.12)]) add('pump',(.85+.5*(spare(.5)<0))*flair-(last==='pump' ? .4 : 0),...(lift>.72 ? [['down',.70*slow,.50,.95*fast,.06*fast],['rise',.5*slow,.64,fast,0]] : pulse(1.02)),...pulse(1.06),...more);
       // Over the foam that has come down ahead, and down with it.
-      if (flair>.7 && !lies) add('floater',.2,['mount',.45*slow,.985,.95*fast,0],['float',.55*slow,.97,.9*fast,0],['down',.75*slow,foot+.05,.85*fast,0]);
-      if (flair<.75) add('trim',.7-.7*flair,['hold',(.9+.7*u(.4))*slow,.50+.12*u(.5)-.06*(1-flair),(.78+.2*u(.6))*fast,0]);
-    } else add('race',.5*(1-flair),['up',.75*slow,.58+.14*flair,1.02*fast,0]);
+      if (flair>.7 && !lies && spare(.3)>0) add('floater',.2,['mount',.45*slow,.985,.95*fast,0],['float',.55*slow,.97,.9*fast,0],['down',.75*slow,foot+.05,.85*fast,0]);
+      add('trim',.7-.45*flair-(last==='trim' ? .2 : 0),['hold',(.9+.7*u(.4))*slow,.50+.12*u(.5)-.06*(1-flair),(.78+.2*u(.6))*fast,0]);
+    } else add('race',.5-.35*flair,['up',.75*slow,.58+.14*flair,1.02*fast,0]);
     for (const c of all) {
       let from={lift,v}, at=x, when=t, near=9;
       for (const leg of c.legs) {
@@ -165,24 +176,34 @@ function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,st
       c.near=near;
       c.worth+=.9*Math.min(2,left(at,when))-5*Math.max(0,.3-Math.max(near,-.5))-.05*Math.max(0,behind(at,when)-6);
       if (c.kind==='floater' && near>.9) c.worth-=2;
+      // What it does to his speed. Out on the flat shoulder nothing pushes, and nobody good spends the last of it on a turn.
+      c.won=({pump:.03+.08*skill,trim:.03,race:.04,pocket:-.12,cutback:-.14,floater:-.12}[c.kind] ?? -.12-.16*c.hard)-(c.kind==='cutback' ? 0 : .018*Math.max(0,far-5));
+      c.worth-=6*skill*Math.max(0,stalls+.10-drive-c.won);
     }
     const best=all.reduce((a,b)=>b.worth>a.worth ? b : a);
-    zest=Math.min(1.1,Math.max(.84,zest+({pump:.08,cutback:-.05,turn:-.01}[best.kind] ?? .02)));
+    // A hard turn close to the speed it needs goes wrong most often.
+    stake=best.kind==='turn' ? .05+.13*best.hard+.25*Math.max(0,1-spare(best.hard)/.8)*(1-.5*skill) : 0;
+    // Whoever still learns it stands wrong now and then, and the rail or the tail drags.
+    drive=Math.min(1.06,drive+best.won-(u(.9)<.30*(1-skill) ? .14 : 0));
     was=best.hard ?? .6; last=best.kind; turns++;
     return best;
   };
   const legs=[], queue=[['wait',.25*pop,high,1.15*v,0],['down',.75*pop+.75,high-(high-foot-.03)*(1-.25*(1-skill)),(.72+.14*skill)*top,0],['low',(.18+.32*luck(.75))*flair,foot+.03,.9*top,0]];
-  let from={lift,v}, leg=null, leaves=false, shut=false;
+  let from={lift,v}, leg=null, leaves=false, shut=false, sunk=false;
   const next=()=>{
     const name=leg?.[0];
     if (!queue.length) {
-      const rising=name==='up', best=leaves ? null : plan();
+      if (shut || sunk) return false;
+      const rising=name==='up', slows=drive<stalls, best=leaves || slows ? null : plan();
       // Nowhere to go without the foam over him: over the back of the wave at the next lip. Somebody good may still hit
-      // the lip when the section comes down on him, and goes straight in from there.
+      // the lip when the section comes down on him, and goes straight in from there. Without speed, or when he lets it go,
+      // he stands on the tail until the board sinks and the crest passes under him.
       if (!best || best.near<.4*flair-.6) {
-        if (shut || rising && !(flair>.5 && foamIn(x,t)<1 && luck(.85)<.35)) return false;
+        const sinks=!lies && (slows || !rising && luck(.95)<.22);
+        if (rising && !sinks && !(flair>.5 && foamIn(x,t)<1 && luck(.85)<.35)) return false;
         leaves=true;
-        if (rising) { shut=true; queue.push(['down',.72*slow,foot,.55*top,0]); }
+        if (sinks) { sunk=true; queue.push(['sink',1.1*slow,Math.max(lift,.80),.30*top,0]); }
+        else if (rising) { shut=true; queue.push(['down',.72*slow,foot,.55*top,0]); }
         else queue.push(...best?.legs ?? [['up',.8*slow,lip,.6*top,0]]);
       } else queue.push(...best.legs);
     }
@@ -200,17 +221,28 @@ function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,st
     t+=rideStep;
     out.push({x,lift});
     const now=start+t, {height}=crest(x,now), foam=front.time(x), high=begun.name==='up' && u>=1;
-    top=lineSpeed(height,skill)*(lies ? .88 : 1);
+    face=height; top=lineSpeed(height,skill)*(lies ? .88 : 1);
     // Overtaken: a moment in the foam is part of it, longer is the end.
     lost=foam<now-.12 && begun.name!=='float' ? lost+rideStep : 0;
+    if (lost) drive-=.3*rideStep;
     // Whoever is good falls where he tries the most, in the turn at the lip.
-    if (t>=slip && (flair<.5 || t<pop+.9 || high || t>slip+2)) { end='fall'; break; }
-    if (lost>.25+.5*skill && t>.5*pop) { end=luck(.2)<.75-.65*skill ? 'fall' : skill>.62 && luck(.4)<.7 ? 'kick' : 'straight'; break; }
-    if (height<.60*leastWave(who,0) || !room(x,now)) { end=skill>.4 ? 'kick' : 'straight'; break; }
-    if (height<.72*leastWave(who,0) || t>7+9*skill+4*luck(.8)) leaves=true;
-    if (u>=1-1e-6 ? !next() : leaves && !shut && lift>.8 && begun.name!=='up') { end=skill>.4 && !shut ? 'kick' : 'straight'; break; }
+    if (t>=slip && (flair<.5 || t<pop+.9 || high || t>slip+2) || high && stake && luck(.45+1.3*turns)<stake) { end='fall'; break; }
+    if (lost>.25+.5*skill && t>.5*pop) { end=luck(.2)<.70-.50*skill ? 'fall' : 'caught'; break; }
+    if (height<.85*leastWave(who,0) || !room(x,now)) { end='off'; break; }
+    if (height<leastWave(who,0) || t>7+9*skill+4*luck(.8)) leaves=true;
+    if (u>=1-1e-6 ? !next() : leaves && !shut && !sunk && lift>.8 && begun.name!=='up') { end=shut ? 'caught' : 'over'; break; }
   }
-  if (t<pop+.3 && end==='kick') end='straight';
+  // Nearly every ride ends in the water. Somebody good who still has speed at the lip may turn out over the back of the wave
+  // and stay on his feet, which is rare, and a few lie down and let the foam carry them in. The rest get off: by sitting down as
+  // the board sinks, with a jump to the flat side, or over the crest head first. On a bodyboard all of it goes lying down.
+  if (end!=='fall') {
+    const early=t<pop+.3;
+    if (lies) end=end==='caught' || early ? 'straight' : 'kick';
+    else if (early && (t<pop || luck(.4)<.3)) end=luck(.45)<.35 ? 'straight' : 'fall';
+    else if (end==='over' && !sunk && skill>.6 && drive>.75 && luck(.4)<.12) end='kick';
+    else if (end==='caught' && luck(.4)<.2) end='straight';
+    else { exit=sunk ? 'sit' : end==='over' && skill>.35 ? 'dive' : 'hop'; end='off'; }
+  }
   // Where the nose points, yaw, and the speed over the water, pace.
   const n=out.length-1, size=Math.hypot(most,at0.height)/most;
   // A board and the body on it do not turn from one moment to the next: everything is a mean over a few tenths of a second.
@@ -226,7 +258,7 @@ function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,st
   const lifts=out.map(p=>p.lift), turned=out.map((p,i)=>Math.atan2(mean(along,i,2),mean(ashore,i,2)));
   // The lower on the face the longer the arc, and a learner is slow with all of it.
   out.forEach((p,i)=>{ p.yaw=way*mean(turned,i,3.6+4.4*(1-mean(lifts,i,2))+4*(1-flair)); p.pace=Math.hypot(mean(along,i,2),mean(ashore,i,2)); });
-  return {start,way,pop,end,time:t,most,points:out,height:at0.height,speed,moves:movesOf(legs,out,way,pop,t)};
+  return {start,way,pop,end,exit,time:t,most,points:out,height:at0.height,speed,moves:movesOf(legs,out,way,pop,t)};
 }
 // The moves in order. A turn reaches from the middle of one leg to the middle of the next. `peak` is the moment of the
 // hardest pressure, `power` the sideways push there, 1 from two g. `swing` is how far the nose comes round, in radians,
@@ -559,6 +591,18 @@ function tumblePose(t,seed) {
     elbows:pair(.8,-.3,-.5),palms:[[.1,0],[.1,0]],feet:[0,1].map(i=>{ const s=2*i-1; return vec((.15+.14*open)*s,-.05+.18*(1-open)+.10*flail(6)*s,-.18*open+.22*open*s*flail(4)); }),
     knees:pair(.35,.1,1),toes:[[0,.5],[0,.7]]});
 }
+// The same for whoever gets off himself. `sit`: back into the water with the seat first and the arms out. `hop`: knees up,
+// then the legs long and the arms wide, to stay near the surface. `dive`: hands together over the head.
+function leapPose(cause,t,seed) {
+  const sway=.03*Math.sin(5*t+seed), out=softly(t,.10,.45), hip=vec(0,{sit:.50,hop:.68,dive:.62}[cause],cause==='sit' ? -.12 : 0);
+  const lean={sit:-.30,hop:.16*(1-out),dive:.10}[cause], collar=plus(hip,unit3(vec(sway,1,lean)),body.spine), each=f=>[0,1].map(i=>f(2*i-1,i));
+  const limbs={
+    sit:{hands:each(s=>vec((.34+.12*out)*s,1.00+sway*s,.30)),feet:each((s,i)=>vec(.16*s,.02+.16*out,.38+.14*out-.10*i)),gaze:[0,.15]},
+    hop:{hands:each(s=>vec((.34+.14*out)*s,1.16+.22*out+sway*s,.16)),feet:each((s,i)=>vec((.11+.05*out)*s,.12-.24*out,.10-.10*out+.10*i)),gaze:[0,.35]},
+    dive:{hands:each(s=>vec(mixed(.30,.07,out)*s,mixed(1.25,1.60,out),mixed(.34,.16,out))),feet:each((s,i)=>vec(.09*s,mixed(.05,-.17,out),-.06+.06*i)),gaze:[0,.25]},
+  }[cause];
+  return pose(hip,collar,{arch:cause==='dive' ? .02 : -.02,elbows:pair(.8,-.2,-.4),palms:[[.2,0],[.2,0]],knees:pair(.30,.2,1),toes:cause==='dive' ? [[0,1.2],[0,1.2]] : [[0,.1],[0,.2]],...limbs});
+}
 // ---------- on a bodyboard ----------
 // The toes in line with the leg, a fin on each of them.
 const legLine=(hip,foot)=>Math.PI+Math.atan2(foot.y-hip.y,hip.z-foot.z);
@@ -733,8 +777,11 @@ function apartOf({kind},{cause,side,flips,up,room}) {
 }
 // How a ride ends in the water. At the takeoff the nose digs in, later the rail catches, and now and then the weight
 // is too far back and the board shoots away.
-function spillOf(who,{wave,way,early,height,room}) {
-  const luck=j=>hashed(3.1*who.n+2.7*wave+j), pick=luck(.1), cause=early ? (pick<.72 ? 'dig' : pick<.88 ? 'back' : 'rail') : pick<.45 ? 'rail' : pick<.68 ? 'back' : 'dig';
+function spillOf(who,{wave,way,early,exit,height,room}) {
+  const luck=j=>hashed(3.1*who.n+2.7*wave+j), pick=luck(.1);
+  // Who gets off himself goes to the side of the sea, falls flat and is soon up again.
+  if (exit) return apartOf(who,{cause:exit,side:(exit==='sit' && luck(.3)<.5 ? -way : way)*(who.goofy ? -1 : 1),flips:false,up:{sit:1.0,hop:1.25,dive:1.5}[exit]+.4*luck(.7)*softly(height,.8,2.4),room});
+  const cause=early ? (pick<.72 ? 'dig' : pick<.88 ? 'back' : 'rail') : pick<.45 ? 'rail' : pick<.68 ? 'back' : 'dig';
   // Most go down the face. A goofy foot is drawn mirrored.
   return apartOf(who,{cause,side:(luck(.3)<.7 ? -way : way)*(who.goofy ? -1 : 1),flips:luck(.5)<.5,up:1.8+(.5+.6*luck(.7))*softly(height,.8,2.4),room});
 }
@@ -742,14 +789,23 @@ function spillOf(who,{wave,way,early,height,room}) {
 // water the board stops and he goes on over it.
 function losing(p,{cause,side},u) {
   if (!(u>0)) return p;
-  const by={dig:vec(0,-.10,.30),back:vec(0,-.04,-.26),rail:vec(.26*side,-.06,.04)}[cause];
-  return {...p,hip:plus(p.hip,by,.35*u),collar:plus(p.collar,by,u),hands:p.hands.map((h,i)=>plus(plus(h,by,.8*u),vec(.12*(2*i-1),.26,.10),u)),gaze:[p.gaze[0]*(1-.5*u),mixed(p.gaze[1],.35,u),(p.gaze[2] ?? 0)*(1-u)]};
+  const by={dig:vec(0,-.10,.30),back:vec(0,-.04,-.26),rail:vec(.26*side,-.06,.04),sit:vec(0,-.20,-.16),hop:vec(.05*side,-.20,.05),dive:vec(.22*side,-.20,.06)}[cause], own=spills[cause].flip ? 0 : 1;
+  return {...p,hip:plus(p.hip,by,(.35+.45*own)*u),collar:plus(p.collar,by,u),hands:p.hands.map((h,i)=>plus(plus(h,by,.8*u),vec(.12*(2*i-1),.26-.18*own,.10),u)),gaze:[p.gaze[0]*(1-.5*u),mixed(p.gaze[1],.35,u),(p.gaze[2] ?? 0)*(1-u)]};
 }
-// How far the nose points down by then, and how soon the board comes to a stop.
-const noseDown={dig:.42,back:-.22,rail:.05}, runsOn={dig:.05,back:.35,rail:.35};
+// Every way off the board. How far the nose points down by then, `nose`, how long the board keeps its speed, `runs`, and how
+// soon it has lost it after that, `slow`. The body goes to x and z in `go` seconds, turned by pitch and roll in `spin`: it
+// leaves the deck at `rise` metres per second and goes `deep` below the surface. The board shoots away after `from` seconds
+// for `shot`, `far` of the leash long, hops and turns over during `flip`, which it only does when nobody meant to leave it.
+const spills={
+  dig:{nose:.42,runs:.05,slow:.35,x:.30,z:2.1,pitch:2.2,roll:-.35,go:.85,spin:1.15,rise:1.9,deep:.55,from:.5,shot:1.1,far:1,hop:.9,flip:[-.1,.85],big:1},
+  back:{nose:-.22,runs:.35,slow:.75,x:.3,z:-.7,pitch:-1.15,roll:-.4,go:.85,spin:.75,rise:.9,deep:.55,from:0,shot:.7,far:1,hop:.15,flip:[.35,1.3],big:1},
+  rail:{nose:.05,runs:.35,slow:.75,x:1.3,z:.5,pitch:.4,roll:-1.35,go:.6,spin:1.15,rise:.9,deep:.55,from:.2,shot:1,far:1,hop:.35,flip:[-.1,.85],big:1},
+  sit:{nose:-.12,runs:0,slow:.30,x:.25,z:-.60,pitch:-.50,roll:-.12,go:.85,spin:.9,rise:.35,deep:.15,from:.1,shot:1.3,far:.45,hop:0,big:.6},
+  hop:{nose:0,runs:.05,slow:.45,x:1.0,z:-.25,pitch:-.12,roll:-.20,go:.70,spin:.9,rise:1.9,deep:.35,from:0,shot:1,far:.8,hop:.05,big:.9},
+  dive:{nose:-.05,runs:0,slow:.35,x:1.7,z:.45,pitch:.45,roll:-1.45,go:.75,spin:.65,rise:1.6,deep:.45,from:.05,shot:1,far:1,hop:.10,big:.6},
+};
 // Where body and board are `e` seconds after the wave or the fall, in the frame of the board that he left and will
 // climb onto again. Turns are pitch, yaw and roll. In a fall the board runs ahead, a wave takes it back to the beach.
-const spillBody={dig:{x:.30,z:2.1,pitch:2.2,roll:-.35},back:{x:.3,z:-.7,pitch:-1.15,roll:-.4},rail:{x:1.3,z:.5,pitch:.4,roll:-1.35}};
 function apartAt(e,{cause,side,flips,up,length,tail,from,turn,pull,pulls,grab,climb}) {
   const caught=cause==='bail' || cause==='held', afloat=softly(e,up-.95,up), near=softly(e,...grab), on=softly(e,...climb), turned=softly(e,...turn), bump=(a,b)=>Math.sin(Math.PI*softly(e,a,b));
   // One hand after the other, and the board comes with each pull.
@@ -768,14 +824,14 @@ function apartAt(e,{cause,side,flips,up,length,tail,from,turn,pull,pulls,grab,cl
     end=vec(.5*side*taken,-.45*stands,mixed(mixed(-tail,-tail-length-1,taken),-slack,settled));
     tip=[(-1.2+.10*Math.sin(7*e))*stands,-Math.PI*side*softly(e,.05,1),(flips ? 2*Math.PI*side*softly(e,.05,.95) : .3*Math.sin(5*e)*stands)-.22*side*bump(from,from+quick)];
   } else {
-    const {x,z,pitch,roll}=spillBody[cause], go=softly(e,0,cause==='rail' ? .6 : .85), back=softly(e,up,grab[0]), spun=(1-afloat)*softly(e,.05,cause==='back' ? .75 : 1.15), rise=cause==='dig' ? 1.9 : .9, air=e<.72 ? rise*e-(rise+.9)*e*e/.72 : -.648;
+    const s=spills[cause], {x,z,pitch,roll,rise,flip}=s, go=softly(e,0,s.go), back=softly(e,up,grab[0]), spun=(1-afloat)*softly(e,.05,s.spin), air=e<.72 ? rise*e-(rise+.9)*e*e/.72 : -.648;
     out.swim=0;
-    body=vec(side*mixed(x*go,.5,back),mixed(air-.55*softly(e,.6,1.1),0,afloat),z*go*(1-back));
+    body=vec(side*mixed(x*go,.5,back),mixed(air-s.deep*softly(e,.6,1.1),0,afloat),z*go*(1-back));
     spin=[pitch*spun,0,side*roll*spun];
-    const dug=cause==='dig' ? softly(e,0,.22)*(1-softly(e,.3,.75)) : 0, start={dig:.5,back:0,rail:.2}[cause], shot=softly(e,start,start+{dig:1.1,back:.7,rail:1}[cause]), settled=softly(e,up-.6,up+.4);
-    const hop={dig:.9,back:.15,rail:.35}[cause]*bump(Math.max(0,start-.15),start+.75);
-    end=vec(mixed(0,body.x,shot)-side*(cause==='dig' ? .8 : .1)*Math.sin(Math.PI*shot),hop+.6*dug,mixed(-tail,body.z+mixed(slack+.7,slack,settled),shot));
-    tip=[.95*dug-(cause==='back' ? .5*softly(e,0,.18)*(1-softly(e,.4,.95)) : 0),.4*side*bump(.2,up),cause==='back' && !flips ? .4*side*bump(.1,.9) : 2*Math.PI*side*softly(e,start+(cause==='back' ? .35 : -.1),start+(cause==='back' ? 1.3 : .85))];
+    const dug=cause==='dig' ? softly(e,0,.22)*(1-softly(e,.3,.75)) : 0, start=s.from, shot=softly(e,start,start+s.shot), settled=softly(e,up-.6,up+.4);
+    const hop=s.hop*bump(Math.max(0,start-.15),start+.75);
+    end=vec(mixed(0,body.x,shot)-side*(cause==='dig' ? .8 : .1)*Math.sin(Math.PI*shot),hop+.6*dug,mixed(-tail,body.z+s.far*mixed(slack+.7,slack,settled),shot));
+    tip=[.95*dug-(cause==='back' ? .5*softly(e,0,.18)*(1-softly(e,.4,.95)) : 0),.4*side*bump(.2,up),!flip ? .12*side*bump(0,.9) : cause==='back' && !flips ? .4*side*bump(.1,.9) : 2*Math.PI*side*softly(e,start+flip[0],start+flip[1])];
   }
   // Pulled in, tail first, and then turned until it lies beside him with the nose out.
   end=mix3(end,vec(body.x,0,caught ? -.5 : .5),hauled);

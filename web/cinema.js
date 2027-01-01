@@ -112,10 +112,10 @@ function reelAt(set,turn) {
     if (!ride) return;
     const list=reelCuts[2*turn%reelCuts.length], cuts=ride.time<5.5 && list.length>2 ? [[list[0][0],.45],list[1+turn%2]].map(([name,until],i)=>[name,i ? 1 : until]) : list;
     // Nobody films a fall from the head of who falls, nor how he lies down again.
-    const close=cuts.at(-1)[0]==='eyes' || cuts.at(-1)[0]==='nose', from=-2.2, to=ride.time+(ride.end==='fall' ? 1.4 : close ? .15 : .9);
+    const close=cuts.at(-1)[0]==='eyes' || cuts.at(-1)[0]==='nose', falls=ride.end==='fall' || ride.end==='off', from=-2.2, to=ride.time+(falls ? 1.4 : close ? .15 : .9);
     let last=0;
     for (const [name,until] of cuts) {
-      const seen=ride.end==='fall' && until===1 && close ? 'lead' : name, start=reelMix(from,to,last), end=reelMix(from,to,until);
+      const seen=falls && until===1 && close ? 'lead' : name, start=reelMix(from,to,last), end=reelMix(from,to,until);
       shots.push({name:seen,ride,start,length:(end-start)/reelPace,pace:reelPace,fade:last ? 0 : 700,shot:reelRides[seen]});
       last=until;
     }

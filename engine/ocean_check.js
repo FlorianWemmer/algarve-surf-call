@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = ['shore','surfer','ocean'].map(name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8')).join('\n');
-const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,weightAt,leastWave,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestSeedOf,setShader,barField,barsAt,barFocus,peelDrive,peelWait,barRun,barPeaks,barsMade,bars,barSure,barTexels,barUneven,barUnevenDrawn,barOrigin,throwChance,throwOdds,surfSimilarity,plungeOf,softOf,plungeTable,plungeAt,throwsAt,waveDraws,lipSpan,lipDrop,lipTime,plungeWaves,spillLanding,spillWhite,shoreBreak,boreOnset,lipAge,lipSince,crestPlan,crestPlanAt,planRange,refractionLag,planStep,overturnFoot,overturnRows,throwFirst,peelSlope} =
+const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,weightAt,leastWave,turnSpeed,spills,leapPose,losing,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestSeedOf,setShader,barField,barsAt,barFocus,peelDrive,peelWait,barRun,barPeaks,barsMade,bars,barSure,barTexels,barUneven,barUnevenDrawn,barOrigin,throwChance,throwOdds,surfSimilarity,plungeOf,softOf,plungeTable,plungeAt,throwsAt,waveDraws,lipSpan,lipDrop,lipTime,plungeWaves,spillLanding,spillWhite,shoreBreak,boreOnset,lipAge,lipSince,crestPlan,crestPlanAt,planRange,refractionLag,planStep,overturnFoot,overturnRows,throwFirst,peelSlope} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,weightAt,leastWave,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestSeedOf,setShader,barField,barsAt,barFocus,peelDrive,peelWait,barRun,barPeaks,barsMade,bars,barSure,barTexels,barUneven,barUnevenDrawn,barOrigin,throwChance,throwOdds,surfSimilarity,plungeOf,softOf,plungeTable,plungeAt,throwsAt,waveDraws,lipSpan,lipDrop,lipTime,plungeWaves,spillLanding,spillWhite,shoreBreak,boreOnset,lipAge,lipSince,crestPlan,crestPlanAt,planRange,refractionLag,planStep,overturnFoot,overturnRows,throwFirst,peelSlope})');
+  '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,weightAt,leastWave,turnSpeed,spills,leapPose,losing,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestSeedOf,setShader,barField,barsAt,barFocus,peelDrive,peelWait,barRun,barPeaks,barsMade,bars,barSure,barTexels,barUneven,barUnevenDrawn,barOrigin,throwChance,throwOdds,surfSimilarity,plungeOf,softOf,plungeTable,plungeAt,throwsAt,waveDraws,lipSpan,lipDrop,lipTime,plungeWaves,spillLanding,spillWhite,shoreBreak,boreOnset,lipAge,lipSince,crestPlan,crestPlanAt,planRange,refractionLag,planStep,overturnFoot,overturnRows,throwFirst,peelSlope})');
 
 // The page's head starts loading the 3D view's files early: the same three.js and the same gpu/ modules app.js then imports.
 {
@@ -179,10 +179,27 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
     for (let t=line.pop+1;t<line.time-1;t+=.5) assert.ok(front.time(lineAt(line,t).x)>line.start+t-1.2,'behind the foam');
   }
   assert.ok(long>6);
-  // One in ten of the good ones slips, and about every third of those who still learn. Nobody rides a ripple, a short board least of all.
+  // One in five of the good ones falls without meaning to, and about half of those who still learn. Nobody rides a ripple, a short board least of all.
   const slips=(from,to)=>{ const all=Array.from({length:600},(_,n)=>surferOf(n,1.2)).filter(w=>w.skill>=from && w.skill<to && w.kind!=='body'); return all.filter(who=>{ const l=rideLine(front,()=>({d:29,height:1.4}),spots[0],who,{speed:5}); return l.end==='fall'; }).length/all.length; };
   assert.ok(slips(.85,1)>.06 && slips(.85,1)<.25 && slips(0,.5)>.25 && slips(0,.5)<.65,`${slips(.85,1)} ${slips(0,.5)}`);
-  assert.ok(leastWave({kind:'long'},1)<leastWave({kind:'short'},1) && leastWave({kind:'long'},2)===1);
+  assert.ok(leastWave({kind:'long'},1)<leastWave({kind:'short'},1) && leastWave({kind:'long'},2)===1.3 && leastWave({kind:'short'},1)>1);
+  // Nearly every ride ends in the water, most of them on purpose, and hardly anybody turns out on his feet. Nobody goes round
+  // at the lip who is too slow for it: an average surfer does it less than somebody good, and a learner never.
+  {
+    const ends={}, tops=[0,0,0], count=[0,0,0];
+    for (let n=0;n<600;n++) {
+      const who=surferOf(n,1.5), line=rideLine(front,()=>({d:29,height:1.5}),spots[0],who,{speed:5}), level=who.skill<.4 ? 0 : who.skill<.7 ? 1 : 2;
+      if (who.kind==='body') { assert.ok(!line.exit); continue; }
+      assert.equal(line.end==='off',!!line.exit);
+      ends[line.exit ?? line.end]=(ends[line.exit ?? line.end] ?? 0)+1;
+      count[level]++; tops[level]+=line.moves.filter(m=>m.kind==='top' && m.swing<-1).length/Math.max(1,line.time/10);
+    }
+    const all=count[0]+count[1]+count[2], own=(ends.sit ?? 0)+(ends.hop ?? 0)+(ends.dive ?? 0), each=tops.map((v,i)=>v/count[i]);
+    assert.ok(own/all>.45 && ends.fall/all>.15 && ends.fall<own && ends.kick>0 && ends.kick/all<.05 && ends.sit && ends.hop && ends.dive,JSON.stringify(ends));
+    assert.ok(each[0]<.05 && each[1]<each[2] && each[2]>.5 && each[2]<2.5,`turns at the lip in ten seconds ${each}`);
+    assert.ok(turnSpeed(2,1)>turnSpeed(1,1) && turnSpeed(1.5,1)>turnSpeed(1.5,0));
+  }
+
   // The better somebody surfs, the further the board comes round at the lip. The weight is on the back foot there and on the
   // front one between the turns, and neither the body nor the heading jumps, however short a turn is.
   {
@@ -199,7 +216,7 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
           if (last) for (const k in w) assert.ok(Math.abs(w[k]-last[k])<.25,`${k} jumps at ${t} of ${skill} ${n}: ${JSON.stringify(moves.filter(m=>m.to>t-1 && m.from<t+1))}`);
           last=w; fore=Math.max(fore,w.fore); aft=Math.min(aft,w.fore);
         }
-        if (skill>.8 && tops.some(m=>m.power>.5)) assert.ok(fore>.25 && aft<-.5,`weight ${aft} to ${fore}`);
+        if (skill>.8 && tops.some(m=>m.power>.5)) assert.ok(fore>.25 && aft<-.45,`weight ${aft} to ${fore}`);
       }
       return widest;
     });
@@ -282,8 +299,10 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
   // Off the board and on again: it starts and ends on the board, nothing jumps, and it is over before the next wave.
   const falls=crowd(1).slice(0,40).map((who,wave)=>spillOf(who,{wave,way:wave%2 ? 1 : -1,early:wave%3===0,height:1.6,room:13.6}));
   assert.equal(new Set(falls.map(f=>f.cause)).size,3);
+  const own=['sit','hop','dive'].flatMap(exit=>crowd(1).slice(0,24).map((who,wave)=>spillOf(who,{wave,way:wave%2 ? 1 : -1,exit,height:1.6,room:13.6})));
+  for (const exit of ['sit','hop','dive']) check(exit,t=>leapPose(exit,t,1),1.5,{loose:.06});
   const caught=['bail','held'].flatMap(cause=>[1,-1].flatMap(side=>[true,false].flatMap(flips=>Object.keys(boardKinds).map(kind=>apartOf({kind},{cause,side,flips,up:2,room:12})))));
-  for (const plan of [...falls,...caught]) {
+  for (const plan of [...falls,...own,...caught]) {
     let last=null;
     assert.ok(plan.end<13.6 && plan.up>=1 && plan.up<=3);
     for (let e=plan.from;e<=plan.end+.001;e+=.02) {

@@ -9689,7 +9689,7 @@ function makeRider(T,scene,sea,camera,volume) {
   const free=(route,own,x,d,gap)=>route.all.every(b=>b===own || (b.pupil ? Math.abs(b.x-x)>3.5 || d>4-b.z : Math.hypot(b.x-x,-b.z-d)>gap));
   function planWave(route,plan,wave,begin,end) {
     const zero=crestTime(wave), {way:ways,centre}=route, speed=sea.omega.value/sea.k.value, middle=crestAt(centre,zero,wave), luck=j=>hashed(13.7*wave+.61*centre+j);
-    if (middle.height<.45 || !route.bases.length) return;
+    if (middle.height<.70 || !route.bases.length) return;
     // Between the sets not every wave finds somebody who wants it.
     if (middle.height<.75*sea.face.value && luck(.1)<.3) return;
     const front=foamFront((x,t)=>crestAt(centre+x,zero+t,wave).white), sides=[ways.plus && 1,ways.minus && -1].filter(Boolean);
@@ -9746,8 +9746,8 @@ function makeRider(T,scene,sea,camera,volume) {
     const {who}=base, {centre}=route, crest=(x,t)=>crestAt(centre+x,zero+t,wave);
     const steep=clamp(.6/sea.k.value/4.8,.35,1);
     const line=rideLine(front,crest,spot,who,{speed,steep,room:(x,t)=>{ const d=crest(x,t).d; return route.clear(centre+x,d-1) && free(route,base,centre+x,d-2,2.4); }});
-    // Nobody goes for a wave that shuts down before he stands.
-    if (line.height<leastWave(who,sea.face.value) || line.time<(line.end==='fall' ? .55*line.pop : line.pop+(spot.shut ? .25 : 1.1))) return null;
+    // Nobody goes for a wave that shuts down before he stands, and who knows what he is doing sees that it will.
+    if (line.height<leastWave(who,sea.face.value) || line.time<(line.end==='fall' ? .55*line.pop : line.pop+(spot.shut && who.skill<.7 ? .25 : spot.shut ? .6 : 1.1))) return null;
     const pops=zero+line.start, x0=centre+line.points[0].x, d0=crestLine(x0,pops,wave)-line.points[0].lead;
     if (!route.clear(x0,d0)) return null;
     // The last strokes point a little down the line already.
@@ -9759,8 +9759,8 @@ function makeRider(T,scene,sea,camera,volume) {
     if (outTime>24) return null;
     // Where he is once he lies on the board again.
     const period=tau/sea.omega.value;
-    if (line.end==='fall') turn.spill=spillOf(who,{wave,way:line.way,early:line.time<line.pop+.3,height:line.height,room:period-1.2});
-    turn.rest=line.end==='fall' ? turn.spill.end+.2 : {kick:3.3,straight:4.4}[line.end];
+    if (line.end==='fall' || line.exit) turn.spill=spillOf(who,{wave,way:line.way,early:line.time<line.pop+.3,exit:line.exit,height:line.height,room:period-1.2});
+    turn.rest=turn.spill ? turn.spill.end+.2 : {kick:3.3,straight:4.4}[line.end];
     // The foam carries whoever straightens out a good way in. That has to be free as well.
     if (line.end==='straight') for (const e of [.8,1.6,2.4,turn.rest]) {
       const p=afterRide(turn,line.time+e);
@@ -9798,7 +9798,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const a=onWave(turn,Math.min(t,line.time)), b=onWave(turn,last), c=onWave(turn,last+.04);
     if (!e) return a;
     // Who straightens out is carried by the foam. Everybody else loses speed at once.
-    const carried=line.end==='straight' ? 2.3 : turn.spill ? runsOn[turn.spill.cause] : 0, slow=line.end==='kick' ? .55 : turn.spill ? (turn.spill.cause==='dig' ? .35 : .75) : .9;
+    const carried=line.end==='straight' ? 2.3 : turn.spill ? spills[turn.spill.cause].runs : 0, slow=line.end==='kick' ? .55 : turn.spill ? spills[turn.spill.cause].slow : .9;
     const vx=(c.x-b.x)/.04, vz=(c.z-b.z)/.04, glide=Math.min(e,carried)+slow*(1-Math.exp(-Math.max(0,e-carried)/slow));
     const yaw=headingAt(turn,line.time);
     return {x:a.x+vx*(line.end==='straight' ? .5*(1-Math.exp(-e/.5)) : glide),z:a.z+vz*glide*(line.end==='straight' ? .9 : 1),
@@ -9906,7 +9906,7 @@ function makeRider(T,scene,sea,camera,volume) {
     let yaw=ridden.yaw, stood=getUp(ridden.pose,mixed(-.3,1.05,Math.min(t,line.time)/pop)), bank=lean*softly(t,.5*pop,pop+.3), pose;
     const bend=clamp(-.25*ridden.rate,-.4,.4)+.06*Math.sin(3*t+seed);
     // Before the feet are down the board carries only a body, and rides deeper.
-    const planing=smooth(t,0,pop)*(1-smooth(e,1,line.end==='straight' ? 3.4 : 3));
+    const planing=smooth(t,0,pop)*(1-smooth(e,1,line.end==='straight' ? 3.4 : 3))*(turn.spill?.cause==='sit' ? 1-smooth(e,-.9,0) : 1);
     // At speed it skims on top, which also keeps it out of the facets of the sea: those lie a little above a hollow face.
     anchor.y=mixed(-draught(),.09,planing);
     // The nose comes up a little under weight on the tail, and goes down with it on the front foot.
@@ -9914,7 +9914,7 @@ function makeRider(T,scene,sea,camera,volume) {
     if (turn.spill) {
       const gone=smooth(e,-.5,0);
       stood=losing(stood,turn.spill,gone);
-      dive.y-=noseDown[turn.spill.cause]*gone*(1-smooth(e,.25,.9));
+      dive.y-=spills[turn.spill.cause].nose*gone*(1-smooth(e,.25,.9));
     }
     if (e<=0) pose=stood;
     else {
@@ -9957,10 +9957,11 @@ function makeRider(T,scene,sea,camera,volume) {
     const {line,spill}=turn, yaw=afterRide(turn,line.time+e).yaw, on=smooth(e,...spill.climb);
     angles.set(yaw,bank*(1-smooth(e,0,.6)));
     if (lies()) dive.y=mixed(dive.y*(1-smooth(e,0,.5)),sternDown,on);
-    anchor.y=-draught()*Math.max(on,(1-smooth(line.time,0,line.pop))*(1-smooth(e,0,.5)));
+    anchor.y=-draught()*Math.max(on,spill.cause==='sit' ? 1-smooth(e,.3,1.2) : (1-smooth(line.time,0,line.pop))*(1-smooth(e,0,.5)));
     const lying=lyingPose({phase:strokes(clock),effort:0,skill:person.skill,seed:person.seed});
     drawApart(spill,e,clock,from,goofy ? flipped(lying) : lying,.031,bend);
-    splash(e-.55,turn.wave,spill.side*1.1,spillBody[spill.cause].z*.8);
+    const {x,z,flip,big}=spills[spill.cause];
+    splash(e-.55,turn.wave,spill.side*(flip ? 1.1 : x),z*.8,big);
     // The nose throws up water where it goes under.
     if (spill.cause==='dig') splash(e+.18,turn.wave+1.7,0,.85*tailOf(boardKinds[person.kind]));
     goofy=false;
@@ -9969,7 +9970,7 @@ function makeRider(T,scene,sea,camera,volume) {
   const turned=new T.Euler(), hub=new T.Matrix4();
   function drawApart(plan,e,clock,from,back,deck,bend=0) {
     const {seed}=person, {side,length,tail,cause}=plan, q=apartAt(e,plan), {on}=q;
-    let p=q.caught ? between2(cause==='held' ? diving(from,{grip:smooth(e,-.35,-.05),press:0,kick:0,duck:.6*smooth(e,-.35,-.05),knee:0},boardKinds[person.kind]) : from,swimPose(e,seed),q.swim) : between2(from,(lies() ? slidePose : tumblePose)(e,seed),smooth(e,0,.30));
+    let p=q.caught ? between2(cause==='held' ? diving(from,{grip:smooth(e,-.35,-.05),press:0,kick:0,duck:.6*smooth(e,-.35,-.05),knee:0},boardKinds[person.kind]) : from,swimPose(e,seed),q.swim) : between2(from,lies() ? slidePose(e,seed) : spills[cause].flip ? tumblePose(e,seed) : leapPose(cause,e,seed),smooth(e,0,.30));
     p=between2(p,fetchPose(e,clock,seed,q,side,q.caught ? 0 : 1.3*side),q.afloat);
     if (on>0) {
       const [a,b]=plan.climb, part=(u,v)=>smooth(e,mixed(a,b,u),mixed(a,b,v)), heave=Math.sin(Math.PI*on);
@@ -10146,12 +10147,12 @@ function makeRider(T,scene,sea,camera,volume) {
     return [wx,fore.y-here.y,wz,s,c];
   }
   // Water thrown up where the body goes in: a crown that tears into drops and falls back in an arc.
-  function splash(after,turned,x,z) {
+  function splash(after,turned,x,z,big=1) {
     if (after<=0 || after>=1.1 || pixel>.08) return;
     inAir();
     const [px,py,pz]=besides(x,z);
     for (let j=0;j<150;j++) {
-      const u=(.5+.75487766*j)%1, v=(.25+.56984029*j)%1, finger=j%17, a=2.4*finger+turned+.22*(u-.5), tall=.55+.45*((finger*.618)%1);
+      const u=(.5+.75487766*j)%1, v=(.25+.56984029*j)%1, finger=j%17, a=2.4*finger+turned+.22*(u-.5), tall=big*(.55+.45*((finger*.618)%1));
       const puff=j%10===0, fast=(1.0+3.1*v)*tall, age=after-.22*u, out=(.25+1.1*(1-v)+.35*u)*tall, y=age*(fast-4.905*age);
       if (age<=0 || y<-.05) continue;
       const fade=smooth(age,0,.04)*smooth(y,-.05,.10)*(1-smooth(after,.6,1.1)), r=.16+out*age;
