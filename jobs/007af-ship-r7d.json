@@ -1,8 +1,8 @@
 {
  "defaults": {
   "build": [
-   "e317815144e060feec2f0eb36dda4b423c7309c2",
-   "origin/gpu/ship-r7c"
+   "442053d3238f54fc1fc256af0aafe4943ddd333b",
+   "origin/gpu/ship-r7d"
   ],
   "size": "390x844",
   "raw": true,
@@ -12,7 +12,7 @@
  "jobs": [
   {
    "type": "translate",
-   "build": "origin/gpu/ship-r7c",
+   "build": "origin/gpu/ship-r7d",
    "keep": true
   },
   {
