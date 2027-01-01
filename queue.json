@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T18:30:28Z",
+ "updated": "2027-01-01T18:31:37Z",
  "disk_free_gb": 191,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:30:28Z",
+   "beat": "2027-01-01T18:31:37Z",
    "free_gb": 191,
    "gpu_now": 8,
-   "gpu_10min": 29,
+   "gpu_10min": 22,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
  "uploading": [
   {
    "id": "000-1818-one-breakstart-2",
-   "up": 4,
+   "up": 6,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
