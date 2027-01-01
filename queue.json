@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T16:21:34Z",
+ "updated": "2027-01-01T16:22:08Z",
  "disk_free_gb": 209,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:21:34Z",
+   "beat": "2027-01-01T16:22:08Z",
    "free_gb": 209,
    "gpu_now": 3,
-   "gpu_10min": 24,
+   "gpu_10min": 23,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
  "uploading": [
   {
    "id": "007aan2-tube-r9x-variants",
-   "up": 3,
+   "up": 5,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
