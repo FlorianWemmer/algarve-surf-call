@@ -1,27 +1,21 @@
 {
- "updated": "2027-01-01T15:57:39Z",
+ "updated": "2027-01-01T15:58:20Z",
  "disk_free_gb": 211,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T15:49:10Z",
-   "beat": "2027-01-01T15:57:39Z",
+   "beat": "2027-01-01T15:58:20Z",
    "free_gb": 211,
-   "gpu_now": 2,
-   "gpu_10min": 37,
+   "gpu_now": 6,
+   "gpu_10min": 35,
    "hold": null
   }
  ],
  "running": [],
  "waiting": [],
  "uploading": [
-  {
-   "id": "0-old-0030",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0-old-0031",
    "up": 0,
