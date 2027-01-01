@@ -1,45 +1,45 @@
 {
- "updated": "2027-01-01T21:52:49Z",
+ "updated": "2027-01-01T21:53:22Z",
  "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T21:52:49Z",
+   "beat": "2027-01-01T21:53:22Z",
    "free_gb": 189,
-   "gpu_now": 7,
-   "gpu_10min": 62,
+   "gpu_now": 83,
+   "gpu_10min": 60,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "007co-seethrough-gate",
-   "since": "2027-01-01T21:50:43Z",
-   "stage": "commit",
-   "done": 19,
-   "total": 19,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007cp-face-chop5-gate",
-   "since": "2027-01-01T21:50:56Z",
-   "stage": "shaders",
-   "done": 17,
-   "total": 17,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007cq-rider-smear-gate",
    "since": "2027-01-01T21:52:42Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 20,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2158-vivid-95",
+   "since": "2027-01-01T21:52:51Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 10,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007ff-foamlook-6",
+   "since": "2027-01-01T21:52:54Z",
+   "stage": "pictures",
+   "done": 3,
+   "total": 60,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,19 +47,45 @@
  ],
  "waiting": [
   {
-   "id": "007ff-foamlook-6",
-   "kind": "pictures",
-   "total": 60,
-   "pictures": 60,
+   "id": "000-2201-ride-grade-m-translate",
+   "kind": "other",
+   "total": 1,
+   "pictures": 0,
    "large": false,
    "exclusive": false,
    "needs": [
-    "metal"
+    "cpu"
    ]
   }
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T21:52:51Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 116,
+   "ok": 17,
+   "total": 17,
+   "result": "17/17 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": true,
+   "commit": "c157d72d65dda835b304da902768da01125ad694",
+   "id": "007cp-face-chop5-gate"
+  },
+  {
+   "at": "2027-01-01T21:52:49Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 126,
+   "ok": 19,
+   "total": 19,
+   "result": "19/19 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": true,
+   "commit": "027866c1b68797ee25aa5bd29e91572b58f24795",
+   "id": "007co-seethrough-gate"
+  },
   {
    "at": "2027-01-01T21:52:41Z",
    "worker": "mac-metal-ae13",
@@ -553,32 +579,6 @@
    "uploaded": true,
    "commit": "fbcece0fd28914dca79fca842028f186796ba251",
    "id": "007cr-arrifana-dbg15"
-  },
-  {
-   "at": "2027-01-01T19:28:31Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 108,
-   "ok": 24,
-   "total": 24,
-   "result": "24/24 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "c6001ebffe44103e482d4dbf8bb9009943e09857",
-   "id": "007aca-foam-ripe-gate"
-  },
-  {
-   "at": "2027-01-01T19:21:30Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 106,
-   "ok": 11,
-   "total": 11,
-   "result": "11/11 ok, JOBS 6, adapter apple/metal-3, render mean 8.3 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "85970812b86f72bba9802296f795e6e13ec38924",
-   "id": "000-1928-light-v3-land"
   }
  ]
 }

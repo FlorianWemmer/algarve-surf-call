@@ -1,21 +1,21 @@
 # Render farm
 
-Written 2027-01-01 21:52 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 21:53 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 21:52 | 189 GB | 7 %, 62 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 21:53 | 189 GB | 83 %, 60 % | working |
 
 ## Running (3)
 
-- **007co-seethrough-gate** 19 of 19, commit, since 21:50, mac-metal-ae13
-- **007cp-face-chop5-gate** 17 of 17, shaders, since 21:50, mac-metal-ae13
-- **007cq-rider-smear-gate** 0 of 20, pictures, since 21:52, mac-metal-ae13
+- **007cq-rider-smear-gate** 9 of 20, pictures, since 21:52, mac-metal-ae13
+- **000-2158-vivid-95** 0 of 10, pictures, since 21:52, mac-metal-ae13
+- **007ff-foamlook-6** 3 of 60, pictures, since 21:52, mac-metal-ae13
 
 ## Waiting (1), in order
 
-1. 007ff-foamlook-6: 60 pictures
+1. 000-2201-ride-grade-m-translate: other
 
 ## Pictures going up
 
@@ -25,6 +25,8 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007cp-face-chop5-gate | 01-01 21:52 | 116 s | 17/17 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
+| 007co-seethrough-gate | 01-01 21:52 | 2 min | 19/19 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
 | 007aao11-beldbg | 01-01 21:52 | 30 s | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 3.3 s | yes |
 | 000-214825-xl-sea-face-chop | 01-01 21:52 | 115 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-2156-film-ride2 | 01-01 21:50 | 33 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 11.1 s | yes |
@@ -33,5 +35,3 @@ All up.
 | 007cx-lip-split | 01-01 21:50 | 3 min | 134/134 ok, JOBS 6, adapter apple/metal-3, render mean 5.1 s | yes |
 | 007cv4-wavecheck-back | 01-01 21:46 | 2 min | wavecheck, 7 cases | yes |
 | 000-2146-sky-v1-gate | 01-01 21:44 | 33 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s | yes |
-| 000-2150-film-pairs | 01-01 21:43 | 28 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 14.3 s | yes |
-| 007aao10-s5m | 01-01 21:42 | 117 s | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s | yes |
