@@ -1,0 +1,98 @@
+{
+ "note": "Camera builder: the shore shot of the film (web/cinema.js) now backs off toward the sand at 5 m/s from 34 m in front of the pack (in 000-2212 white water rolled over the camera after 4 s). After only (gpu/cinema-frame dbb825bc + measure hook); base is in 000-2212/000-2250. shots=shore, the three beaches whose first round has a shore shot, phone and desk, 110 frames at 100 ms, every picture's camera in results.json (film.cam). JS only, no translation. Raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "shore3-after-phone-zavial-beach",
+   "build": [
+    "4007527516d93842c2ec6caf20a7a3b9e4701ab7"
+   ],
+   "route": "zavial-beach?film=1&shots=shore",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 110,
+    "step": 100
+   },
+   "out": "after/phone/zavial-beach.png"
+  },
+  {
+   "name": "shore3-after-desk-zavial-beach",
+   "build": [
+    "4007527516d93842c2ec6caf20a7a3b9e4701ab7"
+   ],
+   "route": "zavial-beach?film=1&shots=shore",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 110,
+    "step": 100
+   },
+   "out": "after/desk/zavial-beach.png"
+  },
+  {
+   "name": "shore3-after-phone-arrifana-point",
+   "build": [
+    "4007527516d93842c2ec6caf20a7a3b9e4701ab7"
+   ],
+   "route": "arrifana-point?film=1&shots=shore",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 110,
+    "step": 100
+   },
+   "out": "after/phone/arrifana-point.png"
+  },
+  {
+   "name": "shore3-after-desk-arrifana-point",
+   "build": [
+    "4007527516d93842c2ec6caf20a7a3b9e4701ab7"
+   ],
+   "route": "arrifana-point?film=1&shots=shore",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 110,
+    "step": 100
+   },
+   "out": "after/desk/arrifana-point.png"
+  },
+  {
+   "name": "shore3-after-phone-castelejo",
+   "build": [
+    "4007527516d93842c2ec6caf20a7a3b9e4701ab7"
+   ],
+   "route": "castelejo?film=1&shots=shore",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 110,
+    "step": 100
+   },
+   "out": "after/phone/castelejo.png"
+  },
+  {
+   "name": "shore3-after-desk-castelejo",
+   "build": [
+    "4007527516d93842c2ec6caf20a7a3b9e4701ab7"
+   ],
+   "route": "castelejo?film=1&shots=shore",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 110,
+    "step": 100
+   },
+   "out": "after/desk/castelejo.png"
+  }
+ ]
+}
