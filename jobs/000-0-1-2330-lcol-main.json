@@ -1,9 +1,11 @@
 {
- "note": "Lip colour on main (lead's replay of d6b177f6 without sea-backs): gpu/lip-colour-m 4beaac12 on main 4f8523a7, the face's crest-through and sun-through tints grey at the same luminance (vec3(.88), vec3(.32)), constants only, face pass. Translation (keep); main against lip-colour-m on e3a's 30 gate views plus 6 close and zoom views (the 34 band views of 000-0-2249-lcol-sea), refs wave-pictures/1-lip-and-barrel and 4-light-and-transparency on the close and zoom views. Judged by the thin top against the face under it (dhue, dC, dL), face and sea C* not lower, allseams gate. Raw only.",
+ "note": "Lip colour on main, full grey and half way (lead's replay of d6b177f6 without sea-backs): gpu/lip-colour-m 4beaac12 on main 4f8523a7, the face's crest-through and sun-through tints grey at the same luminance (vec3(.88), vec3(.32)), constants only, face pass. Translation (keep); main against lip-colour-m on e3a's 30 gate views plus 6 close and zoom views (the 34 band views of 000-0-2249-lcol-sea), refs wave-pictures/1-lip-and-barrel and 4-light-and-transparency on the close and zoom views. Judged by the thin top against the face under it (dhue, dC, dL), face and sea C* not lower, allseams gate. Raw only. Added 23:27: gpu/lip-colour-h 430383f6 (the lead's half way, vec3(.74,.94,.715) and vec3(.27,.335,.31)) on main 925a4e71, with 925a4e71 as its own base.",
  "defaults": {
   "build": [
    "4f8523a75ae710e293d58ceda3ac1bec39104737",
-   "origin/gpu/lip-colour-m"
+   "origin/gpu/lip-colour-m",
+   "925a4e7168384d05159c2defe0e34854cb14e64a",
+   "origin/gpu/lip-colour-h"
   ],
   "size": "390x844",
   "raw": "only",
@@ -16,6 +18,12 @@
    "type": "translate",
    "name": "translate-lip-colour-m",
    "build": "origin/gpu/lip-colour-m",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "translate-lip-colour-h",
+   "build": "origin/gpu/lip-colour-h",
    "keep": true
   },
   {
