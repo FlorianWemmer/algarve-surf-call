@@ -1,30 +1,19 @@
 {
- "updated": "2027-01-01T21:46:28Z",
+ "updated": "2027-01-01T21:46:33Z",
  "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:38:07Z",
-   "beat": "2027-01-01T21:46:28Z",
+   "beat": "2027-01-01T21:46:33Z",
    "free_gb": 192,
-   "gpu_now": 36,
+   "gpu_now": 69,
    "gpu_10min": 51,
-   "hold": "PAUSE: update of farm.py"
+   "hold": "stopped"
   }
  ],
- "running": [
-  {
-   "id": "007cv4-wavecheck-back",
-   "since": "2027-01-01T21:44:13Z",
-   "stage": "wavecheck",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [
   {
    "id": "007acd-foam-ids",
@@ -60,8 +49,27 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "007cv4-wavecheck-back",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-01T21:46:29Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 135,
+   "ok": 0,
+   "total": 0,
+   "result": "wavecheck, 7 cases",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "007cv4-wavecheck-back"
+  },
   {
    "at": "2027-01-01T21:44:54Z",
    "worker": "mac-metal-ae13",
@@ -568,19 +576,6 @@
    "uploaded": true,
    "commit": "aa8f3cad4ebb36b0a1d37f01706ce4be70d8e701",
    "id": "007ci-lip-two-main"
-  },
-  {
-   "at": "2027-01-01T19:12:20Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 296,
-   "ok": 31,
-   "total": 31,
-   "result": "31/31 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "bd2fa11bbaf4b97df6380a11c16cd6171230d4c9",
-   "id": "000-1920-light-v2"
   }
  ]
 }
