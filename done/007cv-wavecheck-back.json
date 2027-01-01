@@ -7,5 +7,6 @@
  "result": "FAILED, see FAILED.txt",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "088779070d02955886d9935cad9d747b11a4ecf5"
 }
