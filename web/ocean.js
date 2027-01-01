@@ -4325,8 +4325,9 @@ uniform sampler2D sunkView;
 uniform float sunkWeight;
 // What lies at most a few metres under the surface at this place of the picture: in rgb the share of its light that
 // comes through, in a the share of what is there but not under water. Each of the four texels is judged by itself,
-// or the distances at an outline mix into a place where nothing is.
-vec4 sunkAt(vec2 place,float surface,float stretch,float lower,inout vec3 light){
+// or the distances at an outline mix into a place where nothing is. Only up to the crest the ray heads for: what lies
+// past it is behind the wave, not under this water.
+vec4 sunkAt(vec2 place,float surface,float stretch,float lower,float toCrest,inout vec3 light){
   ivec2 size=textureSize(sunkView,0);
   vec2 texel=place*vec2(size)-.5, part=fract(texel);
   vec4 sum=vec4(0.);
@@ -4338,6 +4339,9 @@ vec4 sunkAt(vec2 place,float surface,float stretch,float lower,inout vec3 light)
     if(found.a<0. || way<0.) { sum.a+=weight; continue; }
     // The water's own loss, as for the sand: down from the sky and back to the eye.
     vec3 through=weight*exp(-vec3(.55,.44,.40)*.5*way*(1.+lower));
+    // Seen through the middle of a face, the boards and legs of the riders waiting behind the wave stood in it as pale
+    // ghosts (cinema critic, 1 Jan 2027, desk-01; Mac 007cl at Arrifana). A wave is opaque: only its thin top lets light through.
+    through*=1.-smoothstep(.8,1.2,way/max(.01,toCrest));
     sum.rgb+=through;
     light+=through*found.rgb*found.rgb;
   }
@@ -5004,10 +5008,13 @@ void main(){
     vec3 shaken=world+.3*(refract(-v,n,.75)-refract(-v,plane,.75))*(straight>0. ? clamp(stretch*(1./straight-at.w),0.,.7) : .15);
     vec4 bent=projectionMatrix*viewMatrix*vec4(shaken,1.);
     vec3 under=vec3(0.);
-    vec4 first=sunkAt(.5+.5*bent.xy/bent.w,at.w,stretch,lower,under);
+    // How far along the eye's ray to the next crest, as for the mirror below.
+    float eyeRise=k*dot(incidence.xy,vec2(-v.x,v.z)), eyeTurn=mod(crest.x,6.2831853);
+    float eyeToCrest=(eyeRise>0. ? 6.2831853-eyeTurn : eyeTurn)/max(1.e-4,abs(eyeRise));
+    vec4 first=sunkAt(.5+.5*bent.xy/bent.w,at.w,stretch,lower,eyeToCrest,under);
     // Where the shaken ray meets a part that is out of the water, the straight one counts.
     vec3 under0=vec3(0.);
-    if (first.a>0.) { vec4 second=sunkAt(here,at.w,stretch,lower,under0); first.rgb+=first.a*second.rgb; under+=first.a*under0; }
+    if (first.a>0.) { vec4 second=sunkAt(here,at.w,stretch,lower,eyeToCrest,under0); first.rgb+=first.a*second.rgb; under+=first.a*under0; }
     float gain=.8*sunkWeight*(1.-smoothstep(45.,60.,r));
     inner=sqrt(inner*inner*(1.-gain*first.rgb)+gain*under);
   }
@@ -5793,6 +5800,12 @@ void main(){
   c*=1.-contactShade*(1.-.55*cover);
   // The land draws the last film itself, as water over sand.
   float alpha=mix(smoothstep(.03,.34,column),1.,shoal);
+#ifndef JET
+  // What the thin water lets through is the light it does not mirror: its mirror stays. Faded whole over shallow
+  // water, a swell's top seen aslant let the cliff's foot far behind it show through (cinema critic, 1 Jan 2027,
+  // phone-03), where at that angle water mirrors most of the sky.
+  alpha=1.-(1.-clamp(fresnel,0.,1.))*(1.-alpha);
+#endif
 #ifdef JET
   // Torn water hangs together in strands along the stream until they part as well. As finely along
   // the stream as when they were laid out by rows, about 12 cm apart.
