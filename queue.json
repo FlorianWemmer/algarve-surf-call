@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:04:05Z",
- "disk_free_gb": 165,
+ "updated": "2027-01-01T23:04:40Z",
+ "disk_free_gb": 175,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:04:05Z",
-   "free_gb": 165,
-   "gpu_now": 17,
-   "gpu_10min": 81,
+   "beat": "2027-01-01T23:04:40Z",
+   "free_gb": 175,
+   "gpu_now": 30,
+   "gpu_10min": 78,
    "hold": null
   }
  ],
@@ -35,19 +35,9 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-2239-shoulder-cuts",
-   "since": "2027-01-01T22:57:20Z",
-   "stage": "shaders",
-   "done": 37,
-   "total": 37,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-2249-lcol-sea",
    "since": "2027-01-01T22:57:20Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 184,
    "total": 184,
    "large": true,
@@ -65,39 +55,27 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-2230-aerial-lines",
-   "since": "2027-01-01T22:59:31Z",
-   "stage": "pictures",
-   "done": 210,
-   "total": 210,
-   "large": true,
+   "id": "000-0-2246-aerial-film",
+   "since": "2027-01-01T23:04:37Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2252-shoulder-gate",
+   "since": "2027-01-01T23:04:37Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 61,
+   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-2246-aerial-film",
-   "kind": "pictures",
-   "total": 8,
-   "pictures": 8,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-0-2252-shoulder-gate",
-   "kind": "pictures",
-   "total": 61,
-   "pictures": 60,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-225757-xl-sea-seethrough",
    "kind": "other",
@@ -299,13 +277,43 @@
  ],
  "uploading": [
   {
-   "id": "000-0-2245-cinema-arrbarrel",
-   "up": 41,
-   "parts": 46,
+   "id": "000-0-2230-aerial-lines",
+   "up": 0,
+   "parts": 23,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2239-shoulder-cuts",
+   "up": 0,
+   "parts": 1,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:04:34Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 304,
+   "ok": 210,
+   "total": 210,
+   "result": "210/210 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
+   "failed": null,
+   "parts": 23,
+   "uploaded": false,
+   "id": "000-0-2230-aerial-lines"
+  },
+  {
+   "at": "2027-01-01T23:04:34Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 433,
+   "ok": 37,
+   "total": 37,
+   "result": "37/37 ok, JOBS 6, adapter apple/metal-3",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0-2239-shoulder-cuts"
+  },
   {
    "at": "2027-01-01T22:59:30Z",
    "worker": "mac-metal-ae13",
@@ -315,7 +323,8 @@
    "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 26.6 s",
    "failed": null,
    "parts": 46,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "305068302bd7f430d7b1cf8aeab014e7f9bcf508",
    "id": "000-0-2245-cinema-arrbarrel"
   },
   {
@@ -798,32 +807,6 @@
    "uploaded": true,
    "commit": "b6260e0ba5bc6e5ca46525db92d611fd500f8bcc",
    "id": "007cn-swell-backs-gate"
-  },
-  {
-   "at": "2027-01-01T21:50:18Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 220,
-   "ok": 16,
-   "total": 16,
-   "result": "16/16 ok, JOBS 6, adapter apple/metal-3, render mean 14.8 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "edea3bb46088426643b34e8bac7a5d71d0bb1789",
-   "id": "007acd-foam-ids"
-  },
-  {
-   "at": "2027-01-01T21:50:11Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 214,
-   "ok": 134,
-   "total": 134,
-   "result": "134/134 ok, JOBS 6, adapter apple/metal-3, render mean 5.1 s",
-   "failed": null,
-   "parts": 21,
-   "uploaded": true,
-   "commit": "dfc4e741749c21281e515c6bdc8dcdfb1a95e275",
-   "id": "007cx-lip-split"
   }
  ]
 }

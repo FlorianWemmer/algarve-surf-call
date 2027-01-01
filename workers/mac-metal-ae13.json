@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:04:05Z",
- "free_gb": 165,
- "gpu_now": 17,
- "gpu_10min": 81,
+ "beat": "2027-01-01T23:04:40Z",
+ "free_gb": 175,
+ "gpu_now": 30,
+ "gpu_10min": 78,
  "hold": null,
  "running": [
   {
@@ -27,18 +27,9 @@
    "exclusive": false
   },
   {
-   "id": "000-0-2239-shoulder-cuts",
-   "since": "2027-01-01T22:57:20Z",
-   "stage": "shaders",
-   "done": 37,
-   "total": 37,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-0-2249-lcol-sea",
    "since": "2027-01-01T22:57:20Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 184,
    "total": 184,
    "large": true,
@@ -54,20 +45,34 @@
    "exclusive": false
   },
   {
-   "id": "000-0-2230-aerial-lines",
-   "since": "2027-01-01T22:59:31Z",
-   "stage": "pictures",
-   "done": 210,
-   "total": 210,
-   "large": true,
+   "id": "000-0-2246-aerial-film",
+   "since": "2027-01-01T23:04:37Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-2252-shoulder-gate",
+   "since": "2027-01-01T23:04:37Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 61,
+   "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0-2245-cinema-arrbarrel",
-   "up": 41,
-   "parts": 46
+   "id": "000-0-2230-aerial-lines",
+   "up": 0,
+   "parts": 23
+  },
+  {
+   "id": "000-0-2239-shoulder-cuts",
+   "up": 0,
+   "parts": 1
   }
  ],
  "upload_trouble": null
