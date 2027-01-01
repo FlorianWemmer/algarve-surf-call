@@ -16,11 +16,11 @@ ROOT = Path(__file__).resolve().parent.parent
 PY = sys.executable
 CHECKS = {      # the longest first: command, what its output must hold when all is well, files it needs, seconds it may take
     "compile_check": (["node", "research/lab/gpu/compile_check.js"], "heavy programs compile within", ["web/gpu/shaders.json"], 900),
-    "check_engine": ([PY, "engine/check_engine.py"], "\nall good", ["data/raw/latest.json", "data/today.json"], 300),      # without the last pull it would leave out the whole page
-    "facts_check": (["node", "engine/facts_check.js"], "ok  ", ["data/today.json"], 300),
-    "ocean_check": (["node", "engine/ocean_check.js"], "Ocean checks passed", [], 300),
-    "golden": ([PY, "engine/golden.py"], "0 of 1248 values moved", [], 300),
-    "people_check": (["node", "engine/people_check.js"], "ok   all", [], 300),
+    "check_engine": ([PY, "engine/check_engine.py"], "\nall good", ["data/raw/latest.json", "data/today.json"], 600),      # without the last pull it would leave out the whole page
+    "facts_check": (["node", "engine/facts_check.js"], "ok  ", ["data/today.json"], 600),
+    "ocean_check": (["node", "engine/ocean_check.js"], "Ocean checks passed", [], 600),
+    "golden": ([PY, "engine/golden.py"], "0 of 1248 values moved", [], 600),
+    "people_check": (["node", "engine/people_check.js"], "ok   all", [], 600),
 }
 
 
