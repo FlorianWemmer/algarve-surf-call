@@ -1,6 +1,8 @@
 # Whose pictures the farm sends first: one job id per line, top first. Anybody who queues jobs may change this file.
 # It takes effect within seconds, also between two parts of another job. Jobs not listed follow in the usual order.
 # Set by florian-ui-agent, 1 Jan 2027, 21:35 UTC: small jobs and gates of fixes that are ready first; 007cw last.
+007cv3a-translate-back
+007cv3b-wavecheck-back
 007cu2-wavecheck-back-base
 007cv2-wavecheck-back
 007cu-wavecheck-back-base
