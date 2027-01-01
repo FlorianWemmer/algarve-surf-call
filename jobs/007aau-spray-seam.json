@@ -1,0 +1,188 @@
+{
+ "about": "The dotted seam of trial d2a (42ae7fa): d2a, d2a with the veil fix 157dddc (gpu/spray-r9e-on-d2a), d2a with the veil off (2bad594). Raw only, 21 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "name": "d2a-amado-phone3",
+   "build": "42ae7fa78da5845ba0d539e76deadc6d9068ad81",
+   "out": "d2a/amado-phone3.png"
+  },
+  {
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "name": "d2a-tonel-phone3",
+   "build": "42ae7fa78da5845ba0d539e76deadc6d9068ad81",
+   "out": "d2a/tonel-phone3.png"
+  },
+  {
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "name": "d2a-arrifana-phone3",
+   "build": "42ae7fa78da5845ba0d539e76deadc6d9068ad81",
+   "out": "d2a/arrifana-phone3.png"
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -1.0,
+   "name": "d2a-amado-seq3-at-1.0",
+   "build": "42ae7fa78da5845ba0d539e76deadc6d9068ad81",
+   "out": "d2a/amado-seq3-at-1.0.png"
+  },
+  {
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "at": -1.0,
+   "name": "d2a-arrifana-seq3-at-1.0",
+   "build": "42ae7fa78da5845ba0d539e76deadc6d9068ad81",
+   "out": "d2a/arrifana-seq3-at-1.0.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "at": 0.0,
+   "name": "d2a-zavial-seq3-at0.0",
+   "build": "42ae7fa78da5845ba0d539e76deadc6d9068ad81",
+   "out": "d2a/zavial-seq3-at0.0.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "name": "d2a-zavial-phone3",
+   "build": "42ae7fa78da5845ba0d539e76deadc6d9068ad81",
+   "out": "d2a/zavial-phone3.png"
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "name": "fix-amado-phone3",
+   "build": "157dddca8b24e81c0813d1e6c4d9ef15dc29d6fd",
+   "out": "fix/amado-phone3.png"
+  },
+  {
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "name": "fix-tonel-phone3",
+   "build": "157dddca8b24e81c0813d1e6c4d9ef15dc29d6fd",
+   "out": "fix/tonel-phone3.png"
+  },
+  {
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "name": "fix-arrifana-phone3",
+   "build": "157dddca8b24e81c0813d1e6c4d9ef15dc29d6fd",
+   "out": "fix/arrifana-phone3.png"
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -1.0,
+   "name": "fix-amado-seq3-at-1.0",
+   "build": "157dddca8b24e81c0813d1e6c4d9ef15dc29d6fd",
+   "out": "fix/amado-seq3-at-1.0.png"
+  },
+  {
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "at": -1.0,
+   "name": "fix-arrifana-seq3-at-1.0",
+   "build": "157dddca8b24e81c0813d1e6c4d9ef15dc29d6fd",
+   "out": "fix/arrifana-seq3-at-1.0.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "at": 0.0,
+   "name": "fix-zavial-seq3-at0.0",
+   "build": "157dddca8b24e81c0813d1e6c4d9ef15dc29d6fd",
+   "out": "fix/zavial-seq3-at0.0.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "name": "fix-zavial-phone3",
+   "build": "157dddca8b24e81c0813d1e6c4d9ef15dc29d6fd",
+   "out": "fix/zavial-phone3.png"
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "name": "off-amado-phone3",
+   "build": "2bad59481b8798e6148b4ab47ee14ab972b40c19",
+   "out": "off/amado-phone3.png"
+  },
+  {
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "name": "off-tonel-phone3",
+   "build": "2bad59481b8798e6148b4ab47ee14ab972b40c19",
+   "out": "off/tonel-phone3.png"
+  },
+  {
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "name": "off-arrifana-phone3",
+   "build": "2bad59481b8798e6148b4ab47ee14ab972b40c19",
+   "out": "off/arrifana-phone3.png"
+  },
+  {
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -1.0,
+   "name": "off-amado-seq3-at-1.0",
+   "build": "2bad59481b8798e6148b4ab47ee14ab972b40c19",
+   "out": "off/amado-seq3-at-1.0.png"
+  },
+  {
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "at": -1.0,
+   "name": "off-arrifana-seq3-at-1.0",
+   "build": "2bad59481b8798e6148b4ab47ee14ab972b40c19",
+   "out": "off/arrifana-seq3-at-1.0.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "at": 0.0,
+   "name": "off-zavial-seq3-at0.0",
+   "build": "2bad59481b8798e6148b4ab47ee14ab972b40c19",
+   "out": "off/zavial-seq3-at0.0.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "name": "off-zavial-phone3",
+   "build": "2bad59481b8798e6148b4ab47ee14ab972b40c19",
+   "out": "off/zavial-phone3.png"
+  }
+ ]
+}
