@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:09:36Z",
+ "updated": "2027-01-01T23:10:23Z",
  "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:09:36Z",
+   "beat": "2027-01-01T23:10:23Z",
    "free_gb": 172,
-   "gpu_now": 75,
-   "gpu_10min": 67,
+   "gpu_now": 72,
+   "gpu_10min": 66,
    "hold": null
   }
  ],
@@ -35,30 +35,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-225757-xl-sea-seethrough",
-   "since": "2027-01-01T23:04:43Z",
-   "stage": "commit",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-0-225757-xl-sea-seethrough",
-   "since": "2027-01-01T23:07:39Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2248-lip-crater",
    "since": "2027-01-01T23:08:02Z",
    "stage": "pictures",
-   "done": 27,
+   "done": 37,
    "total": 40,
    "large": false,
    "exclusive": false,
@@ -68,6 +48,26 @@
    "id": "000-0-1-2249-lip-cavity",
    "since": "2027-01-01T23:08:10Z",
    "stage": "pictures",
+   "done": 1,
+   "total": 35,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2308-reform-track",
+   "since": "2027-01-01T23:09:43Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2312-lip-cav2",
+   "since": "2027-01-01T23:09:43Z",
+   "stage": "pictures",
    "done": 0,
    "total": 35,
    "large": false,
@@ -76,28 +76,6 @@
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-2308-reform-track",
-   "kind": "pictures",
-   "total": 4,
-   "pictures": 4,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-0-1-2312-lip-cav2",
-   "kind": "pictures",
-   "total": 35,
-   "pictures": 32,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-2258-aerial-v2",
    "kind": "pictures",
@@ -267,7 +245,7 @@
  "uploading": [
   {
    "id": "000-0-2233-peel-chase",
-   "up": 27,
+   "up": 34,
    "parts": 65,
    "worker": "mac-metal-ae13"
   },
@@ -282,9 +260,45 @@
    "up": 13,
    "parts": 15,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-225757-xl-sea-seethrough",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-0-225757-xl-sea-seethrough",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:09:40Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 121,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0-0-225757-xl-sea-seethrough"
+  },
+  {
+   "at": "2027-01-01T23:09:37Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 294,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0-225757-xl-sea-seethrough"
+  },
   {
    "at": "2027-01-01T23:08:07Z",
    "worker": "mac-metal-ae13",
@@ -775,32 +789,6 @@
    "uploaded": true,
    "commit": "b9fd391b8f6369dc9c8a53ccd33e9805c25ddb6c",
    "id": "000-2158-vivid-95"
-  },
-  {
-   "at": "2027-01-01T21:52:51Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 116,
-   "ok": 17,
-   "total": 17,
-   "result": "17/17 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "c157d72d65dda835b304da902768da01125ad694",
-   "id": "007cp-face-chop5-gate"
-  },
-  {
-   "at": "2027-01-01T21:52:49Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 126,
-   "ok": 19,
-   "total": 19,
-   "result": "19/19 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "027866c1b68797ee25aa5bd29e91572b58f24795",
-   "id": "007co-seethrough-gate"
   }
  ]
 }
