@@ -1,6 +1,6 @@
 {
- "made": "2027-01-01T12:48",
- "data": "2027-01-01T12:48",
+ "made": "2027-01-01T13:07",
+ "data": "2027-01-01T13:07",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -72,7 +72,7 @@
     13,
     18,
     8.7,
-    0.59,
+    0.58,
     "Knee to waist, clean, moderate NW offshore. Low tide around 17:00. Too full before 13:00."
    ],
    [
@@ -87,9 +87,9 @@
   "intermediate": [
    [
     "meia-praia",
-    15,
+    16,
     18,
-    4.6,
+    4.8,
     0.59,
     "Knee to waist, clean, moderate NW offshore. Gentle, lip mostly soft, long walls. Low tide around 17:00."
    ],
@@ -98,7 +98,7 @@
     13,
     15,
     4.1,
-    0.77,
+    0.76,
     "Waist to chest, mostly clean, strong W offshore. Gentle, lip mostly soft, long walls. Mid tide, dropping."
    ]
   ],
@@ -107,7 +107,7 @@
     "barranco",
     13,
     15,
-    3.6,
+    3.5,
     1.11,
     "Chest high, mostly clean, strong W offshore. Solid, lip mostly soft, short shoulders. Mid tide, dropping."
    ],
@@ -142,16 +142,16 @@
  "together": null,
  "gate": {
   "beginner": [
-   "Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.1 m, or the surface is blown out (onshore wind 23 km/h or more).",
+   "Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.2 m, or the surface is blown out (onshore wind 23 km/h or more).",
    "Plan B: Mareta 14:00 to 17:35, 4.9/10."
   ],
   "intermediate": [
-   "Marginal at 4.6/10: go only if the check from the sand passes.",
-   "Check from the sand: switch to Luz if sets are under 0.5 m or over 1.4 m, the surface is bumpy or worse (onshore wind 13 km/h or more), or 6 in 10 sets or more close out.",
-   "Plan B: Luz 16:00 to 17:35, 3.5/10."
+   "Marginal at 4.8/10: go only if the check from the sand passes.",
+   "Check from the sand: leave it if sets are under 0.5 m or over 1.4 m, the surface is bumpy or worse (onshore wind 13 km/h or more), or 6 in 10 sets or more close out.",
+   "No plan B within reach: rest and look again after the next update."
   ],
   "advanced": [
-   "Marginal at 3.6/10: go only if the check from the sand passes.",
+   "Marginal at 3.5/10: go only if the check from the sand passes.",
    "Check from the sand: switch to Cabanas Velhas if sets are under 1.0 m or over 2.1 m, the surface is bumpy or worse (onshore wind 13 km/h or more), or 4 in 10 sets or more close out.",
    "Plan B: Cabanas Velhas 15:00 to 17:35, 3.2/10."
   ],

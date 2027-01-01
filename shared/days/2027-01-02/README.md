@@ -1,6 +1,6 @@
 # Saturday 2 January 2027
 
-Call forecast, last updated 2027-01-01 12:48. Confidence high.
+Call forecast, last updated 2027-01-01 13:07. Confidence high.
 
 ## Conditions
 
@@ -14,10 +14,10 @@ Tide: low 04:05 (1.4 m), high 10:20 (2.6 m), low 16:40 (1.4 m), high 22:55 (2.7 
 ## Our call
 
 - **Beginner:** Meia Praia 13:00–17:35, 8.7/10, 0.6 m. Knee to waist, clean, moderate NW offshore. Low tide around 17:00. Too full before 13:00. Or Mareta 14:00–17:35 (4.9).
-  - Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.1 m, or the surface is blown out (onshore wind 23 km/h or more).
+  - Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.2 m, or the surface is blown out (onshore wind 23 km/h or more).
   - Plan B: Mareta 14:00 to 17:35, 4.9/10.
-- **Advanced:** Barranco 13–15h, 3.6/10, 1.1 m. Chest high, mostly clean, strong W offshore. Solid, lip mostly soft, short shoulders. Mid tide, dropping. Or Cabanas Velhas 15:00–17:35 (3.2).
-  - Marginal at 3.6/10: go only if the check from the sand passes.
+- **Advanced:** Barranco 13–15h, 3.5/10, 1.1 m. Chest high, mostly clean, strong W offshore. Solid, lip mostly soft, short shoulders. Mid tide, dropping. Or Cabanas Velhas 15:00–17:35 (3.2).
+  - Marginal at 3.5/10: go only if the check from the sand passes.
   - Check from the sand: switch to Cabanas Velhas if sets are under 1.0 m or over 2.1 m, the surface is bumpy or worse (onshore wind 13 km/h or more), or 4 in 10 sets or more close out.
   - Plan B: Cabanas Velhas 15:00 to 17:35, 3.2/10.
 - **Expert:** Zavial point 13:00–17:35, 6.8/10, 2.2 m. Overhead, mostly clean, sheltered from the NW wind. Heavy, lip likely throws. Low tide around 17:00. Too full before 13:00. Or Zavial 08–11h (4.8).
