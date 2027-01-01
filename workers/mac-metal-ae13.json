@@ -1,0 +1,249 @@
+{
+ "name": "mac-metal-ae13",
+ "kind": "metal",
+ "since": "2027-01-01T15:49:10Z",
+ "beat": "2027-01-01T15:49:14Z",
+ "free_gb": 213,
+ "gpu_now": null,
+ "gpu_10min": null,
+ "hold": null,
+ "running": [],
+ "uploading": [
+  {
+   "id": "0-old-0000",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0001",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0002",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0003",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0004",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0005",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0006",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0007",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0008",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0009",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0010",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0011",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0012",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0013",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0014",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0015",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0016",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0017",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0018",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0019",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0020",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0021",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0022",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0023",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0024",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0025",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0026",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0027",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0028",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0029",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0030",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0031",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0032",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0033",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0034",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0035",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0036",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0037",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0038",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0039",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0040",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0041",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0042",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0043",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0044",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0045",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0-old-0046",
+   "up": 0,
+   "parts": 1
+  }
+ ],
+ "upload_trouble": null
+}
