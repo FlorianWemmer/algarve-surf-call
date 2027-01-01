@@ -1,0 +1,91 @@
+{
+ "note": "Stills unchanged? gpu/ride-grade (f33dcdba, translated) against its parent main fd8693bf: 4 phone views each, raw only, 8 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "rg-main-phone3-zavial",
+   "build": [
+    "fd8693bfb7769f32e1d7059bd45ad2a65fe45280"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "main/phone3/zavial.png"
+  },
+  {
+   "name": "rg-main-phone3-amado",
+   "build": [
+    "fd8693bfb7769f32e1d7059bd45ad2a65fe45280"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "main/phone3/amado.png"
+  },
+  {
+   "name": "rg-main-phone3-arrifana",
+   "build": [
+    "fd8693bfb7769f32e1d7059bd45ad2a65fe45280"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "main/phone3/arrifana.png"
+  },
+  {
+   "name": "rg-main-phone3-tonel",
+   "build": [
+    "fd8693bfb7769f32e1d7059bd45ad2a65fe45280"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "main/phone3/tonel.png"
+  },
+  {
+   "name": "rg-ride-phone3-zavial",
+   "build": [
+    "origin/gpu/ride-grade"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "ride/phone3/zavial.png"
+  },
+  {
+   "name": "rg-ride-phone3-amado",
+   "build": [
+    "origin/gpu/ride-grade"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "ride/phone3/amado.png"
+  },
+  {
+   "name": "rg-ride-phone3-arrifana",
+   "build": [
+    "origin/gpu/ride-grade"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "ride/phone3/arrifana.png"
+  },
+  {
+   "name": "rg-ride-phone3-tonel",
+   "build": [
+    "origin/gpu/ride-grade"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "ride/phone3/tonel.png"
+  }
+ ]
+}
