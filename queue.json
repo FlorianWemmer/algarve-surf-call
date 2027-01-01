@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T16:00:37Z",
+ "updated": "2027-01-01T16:01:14Z",
  "disk_free_gb": 210,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T15:49:10Z",
-   "beat": "2027-01-01T16:00:37Z",
+   "beat": "2027-01-01T16:01:14Z",
    "free_gb": 210,
-   "gpu_now": 82,
+   "gpu_now": 94,
    "gpu_10min": 33,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "007aaz-foam-e2-relief-shore",
    "since": "2027-01-01T15:59:34Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 42,
    "total": 42,
    "large": false,
@@ -28,7 +28,7 @@
    "id": "007aay-ww-lobes-e2",
    "since": "2027-01-01T16:00:11Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 10,
    "total": 44,
    "large": false,
    "exclusive": false,
@@ -37,18 +37,6 @@
  ],
  "waiting": [],
  "uploading": [
-  {
-   "id": "0-old-0042",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0-old-0043",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0-old-0044",
    "up": 0,
