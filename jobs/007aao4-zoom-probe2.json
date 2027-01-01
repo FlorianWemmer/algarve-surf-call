@@ -1,0 +1,57 @@
+{
+ "defaults": {
+  "build": [
+   "cbf6d53b0cc678d89ed379b6dd3e348645a44632"
+  ],
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -0.5,
+   "name": "zavclose-at-0.5-zoom-452_314_2_2",
+   "zoom": "452,314,2,2",
+   "out": "probe/zavial-at-0.5-zoom-452_314_2_2.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -0.5,
+   "name": "zavclose-at-0.5-zoom-452_314_2_0",
+   "zoom": "452,314,2,0",
+   "out": "probe/zavial-at-0.5-zoom-452_314_2_0.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -0.5,
+   "name": "zavclose-at-0.5-zoom-452_314_3_2",
+   "zoom": "452,314,3,2",
+   "out": "probe/zavial-at-0.5-zoom-452_314_3_2.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -1.5,
+   "name": "zavclose-at-1.5-zoom-452_314_2_2",
+   "zoom": "452,314,2,2",
+   "out": "probe/zavial-at-1.5-zoom-452_314_2_2.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -1.5,
+   "name": "zavclose-at-1.5-zoom-452_314_2_0",
+   "zoom": "452,314,2,0",
+   "out": "probe/zavial-at-1.5-zoom-452_314_2_0.png"
+  }
+ ]
+}
