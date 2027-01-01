@@ -42,7 +42,9 @@ function lookInject(q) {      // before the page's scripts: the look of load 3
   const st = q.get('look') && JSON.parse(sessionStorage.getItem('page-check-look') || 'null');
   if (!st || st.phase !== 3) return;
   const parse = JSON.parse; let done = false;
-  JSON.parse = (t, r) => { const x = parse(t, r); if (!done && x && x.days && x.diary) { done = true; for (const k of st.looks || [st]) x.diary.push({date: x.built.slice(0, 10), from: k.L, to: k.L, spot: k.spot, shape: "closing", source: "cam", live: true, face_m: 1.5, said: 1.5, waves_seen: 8, waves_closed: 8}); } return x; };
+  JSON.parse = (t, r) => { const x = parse(t, r); if (!done && x && x.days && x.diary) { done = true; const d = x.built.slice(0, 10); for (const k of st.looks || [st]) {
+    x.diary = x.diary.filter(o => !(o.date === d && o.spot === k.spot && (o.from || "") > k.L));      // a real look later that day would be the newest and hide the case's look (Meia Praia, 1 Jan 2027: 12:56 over 09:16)
+    x.diary.push({date: d, from: k.L, to: k.L, spot: k.spot, shape: "closing", source: "cam", live: true, face_m: 1.5, said: 1.5, waves_seen: 8, waves_closed: 8}); } } return x; };
 }
 function lookCase(q, out, screen, send) {
   const key = "page-check-look", st = JSON.parse(sessionStorage.getItem(key) || "null") || {phase: 1, at0: q.get("at"), shift: 0}, mode = q.get("look");
