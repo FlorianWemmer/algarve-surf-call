@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:17:37Z",
+ "updated": "2027-01-01T23:18:11Z",
  "disk_free_gb": 171,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:17:37Z",
+   "beat": "2027-01-01T23:18:11Z",
    "free_gb": 171,
-   "gpu_now": 64,
+   "gpu_now": 65,
    "gpu_10min": 62,
    "hold": null
   }
@@ -45,16 +45,6 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-1-2312-lip-cav2",
-   "since": "2027-01-01T23:09:43Z",
-   "stage": "shaders",
-   "done": 35,
-   "total": 35,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-2258-aerial-v2",
    "since": "2027-01-01T23:11:06Z",
    "stage": "shaders",
@@ -73,20 +63,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2315-sand",
+   "since": "2027-01-01T23:18:07Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 30,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-2315-sand",
-   "kind": "pictures",
-   "total": 30,
-   "pictures": 29,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-1-2321-reform-gate",
    "kind": "pictures",
@@ -275,6 +264,17 @@
    ]
   },
   {
+   "id": "000-2327-lcol-shoulder",
+   "kind": "pictures",
+   "total": 58,
+   "pictures": 54,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "007dn-holes-proof",
    "kind": "pictures",
    "total": 43,
@@ -297,8 +297,27 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0-1-2312-lip-cav2",
+   "up": 0,
+   "parts": 6,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-01T23:18:04Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 501,
+   "ok": 35,
+   "total": 35,
+   "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 7.2 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "000-0-1-2312-lip-cav2"
+  },
   {
    "at": "2027-01-01T23:15:24Z",
    "worker": "mac-metal-ae13",
@@ -805,19 +824,6 @@
    "uploaded": true,
    "commit": "4105146e7a5a51b1b8986d1b0e7630ce09d5d265",
    "id": "000-2201-ride-grade-m-translate"
-  },
-  {
-   "at": "2027-01-01T21:56:06Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 204,
-   "ok": 20,
-   "total": 20,
-   "result": "20/20 ok, JOBS 6, adapter apple/metal-3, render mean 7.2 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "87eeab63a1c8e2f1f36ae420454598b808cd5714",
-   "id": "007cq-rider-smear-gate"
   }
  ]
 }

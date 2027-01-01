@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:17:37Z",
+ "beat": "2027-01-01T23:18:11Z",
  "free_gb": 171,
- "gpu_now": 64,
+ "gpu_now": 65,
  "gpu_10min": 62,
  "hold": null,
  "running": [
@@ -36,15 +36,6 @@
    "exclusive": false
   },
   {
-   "id": "000-0-1-2312-lip-cav2",
-   "since": "2027-01-01T23:09:43Z",
-   "stage": "shaders",
-   "done": 35,
-   "total": 35,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-0-2258-aerial-v2",
    "since": "2027-01-01T23:11:06Z",
    "stage": "shaders",
@@ -61,8 +52,23 @@
    "total": 1,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-1-2315-sand",
+   "since": "2027-01-01T23:18:07Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 30,
+   "large": false,
+   "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0-1-2312-lip-cav2",
+   "up": 0,
+   "parts": 6
+  }
+ ],
  "upload_trouble": null
 }
