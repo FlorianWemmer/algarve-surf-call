@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T16:27:51Z",
+ "updated": "2027-01-01T16:28:25Z",
  "disk_free_gb": 208,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:27:51Z",
+   "beat": "2027-01-01T16:28:25Z",
    "free_gb": 208,
    "gpu_now": 7,
-   "gpu_10min": 26,
+   "gpu_10min": 24,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
  "uploading": [
   {
    "id": "007bi-face-wall",
-   "up": 0,
+   "up": 3,
    "parts": 5,
    "worker": "mac-metal-ae13"
   },
