@@ -1,0 +1,167 @@
+{
+ "note": "Lip builder: is the pane's square end at the breaking point the lip's own end, or the lip going behind the sea's face ahead of it (barrel-reference #1 against #2)? Part IDs at F2 (Arrifana close, 1280x720, zoom 540,312, AT -1, -.5, 0) for main (gpu/barrel-ref-ids) and arc (gpu/lip-arc-ids, translated in 000-0-1-2325), with only the lip drawn (sea, heap, spray hidden) and with everything. 12 stills. Raw only.",
+ "defaults": {
+  "size": "1280x720",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "only-main-lip-at-1.0",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "main/lip/arrifana-at-1.0.png"
+  },
+  {
+   "name": "only-main-all-at-1.0",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "hide": "sky,land,riders,people",
+   "out": "main/all/arrifana-at-1.0.png"
+  },
+  {
+   "name": "only-main-lip-at-0.5",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "main/lip/arrifana-at-0.5.png"
+  },
+  {
+   "name": "only-main-all-at-0.5",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "hide": "sky,land,riders,people",
+   "out": "main/all/arrifana-at-0.5.png"
+  },
+  {
+   "name": "only-main-lip-at0.0",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "main/lip/arrifana-at0.0.png"
+  },
+  {
+   "name": "only-main-all-at0.0",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "hide": "sky,land,riders,people",
+   "out": "main/all/arrifana-at0.0.png"
+  },
+  {
+   "name": "only-arc-lip-at-1.0",
+   "build": [
+    "origin/gpu/lip-arc-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "arc/lip/arrifana-at-1.0.png"
+  },
+  {
+   "name": "only-arc-all-at-1.0",
+   "build": [
+    "origin/gpu/lip-arc-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "hide": "sky,land,riders,people",
+   "out": "arc/all/arrifana-at-1.0.png"
+  },
+  {
+   "name": "only-arc-lip-at-0.5",
+   "build": [
+    "origin/gpu/lip-arc-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "arc/lip/arrifana-at-0.5.png"
+  },
+  {
+   "name": "only-arc-all-at-0.5",
+   "build": [
+    "origin/gpu/lip-arc-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "hide": "sky,land,riders,people",
+   "out": "arc/all/arrifana-at-0.5.png"
+  },
+  {
+   "name": "only-arc-lip-at0.0",
+   "build": [
+    "origin/gpu/lip-arc-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "hide": "sky,land,riders,people,sea,heap,spray",
+   "out": "arc/lip/arrifana-at0.0.png"
+  },
+  {
+   "name": "only-arc-all-at0.0",
+   "build": [
+    "origin/gpu/lip-arc-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "hide": "sky,land,riders,people",
+   "out": "arc/all/arrifana-at0.0.png"
+  }
+ ]
+}
