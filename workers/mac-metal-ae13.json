@@ -2,40 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T20:38:08Z",
+ "beat": "2027-01-01T20:47:40Z",
  "free_gb": 184,
- "gpu_now": 74,
- "gpu_10min": 4,
+ "gpu_now": 0,
+ "gpu_10min": 17,
  "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Could not resolve host: gi",
- "running": [
-  {
-   "id": "007acb-foam-lean",
-   "since": "2027-01-01T20:37:17Z",
-   "stage": "pictures",
-   "done": 1,
-   "total": 47,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007cs-age-main",
-   "since": "2027-01-01T20:37:17Z",
-   "stage": "pictures",
-   "done": 27,
-   "total": 61,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007ct-close-facets-s8",
-   "since": "2027-01-01T20:37:17Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 19,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
    "id": "000-1946-light-v4-morning",
@@ -81,7 +53,17 @@
    "id": "007cj-face-rough",
    "up": 0,
    "parts": 2
+  },
+  {
+   "id": "007ct-close-facets-s8",
+   "up": 0,
+   "parts": 3
+  },
+  {
+   "id": "007cs-age-main",
+   "up": 0,
+   "parts": 7
   }
  ],
- "upload_trouble": "git push: error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408 send-pack: unexpected disconnect while reading sideband packet fatal: the remote end hung up unexpectedly"
+ "upload_trouble": "git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Could not resolve host: github.com"
 }

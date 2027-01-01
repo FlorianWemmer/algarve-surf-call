@@ -1,51 +1,32 @@
 {
- "updated": "2027-01-01T20:38:08Z",
+ "updated": "2027-01-01T20:47:40Z",
  "disk_free_gb": 184,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T20:38:08Z",
+   "beat": "2027-01-01T20:47:40Z",
    "free_gb": 184,
-   "gpu_now": 74,
-   "gpu_10min": 4,
+   "gpu_now": 0,
+   "gpu_10min": 17,
    "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Could not resolve host: gi"
   }
  ],
- "running": [
+ "running": [],
+ "waiting": [
   {
    "id": "007acb-foam-lean",
-   "since": "2027-01-01T20:37:17Z",
-   "stage": "pictures",
-   "done": 1,
+   "kind": "pictures",
    "total": 47,
+   "pictures": 46,
    "large": false,
    "exclusive": false,
-   "worker": "mac-metal-ae13"
+   "needs": [
+    "metal"
+   ],
+   "note": "try 1, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Could not resolve hos"
   },
-  {
-   "id": "007cs-age-main",
-   "since": "2027-01-01T20:37:17Z",
-   "stage": "pictures",
-   "done": 27,
-   "total": 61,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007ct-close-facets-s8",
-   "since": "2027-01-01T20:37:17Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 19,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
   {
    "id": "007fd-foamlook-4",
    "kind": "pictures",
@@ -112,9 +93,45 @@
    "up": 0,
    "parts": 2,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007ct-close-facets-s8",
+   "up": 0,
+   "parts": 3,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007cs-age-main",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T20:40:16Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 179,
+   "ok": 61,
+   "total": 61,
+   "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 7.0 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "007cs-age-main"
+  },
+  {
+   "at": "2027-01-01T20:40:13Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 177,
+   "ok": 19,
+   "total": 19,
+   "result": "19/19 ok, JOBS 6, adapter apple/metal-3, render mean 8.4 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "007ct-close-facets-s8"
+  },
   {
    "at": "2027-01-01T19:58:09Z",
    "worker": "mac-metal-ae13",
@@ -599,32 +616,6 @@
    "uploaded": true,
    "commit": "1cec0d739f573f3aa32c033f8773b87403f51ea4",
    "id": "000-1832-base-43f06bb521bd"
-  },
-  {
-   "at": "2027-01-01T18:27:41Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 354,
-   "ok": 11,
-   "total": 11,
-   "result": "11/11 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "e5808da0d65992f24fa4e36c124a50bf77a30416",
-   "id": "007ck-tonel-start"
-  },
-  {
-   "at": "2027-01-01T18:24:52Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 502,
-   "ok": 31,
-   "total": 31,
-   "result": "31/31 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "9a247e17721e7ffe45a0956d1ab95ea94837f7aa",
-   "id": "007cj-facets-main"
   }
  ]
 }
