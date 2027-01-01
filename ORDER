@@ -1,22 +1,23 @@
 # Whose pictures the farm sends first: one job id per line, top first. Anybody who queues jobs may change this file.
 # It takes effect within seconds, also between two parts of another job. Jobs not listed follow in the usual order.
-# Set by florian-ui-agent, 1 Jan 2027, 21:35 UTC: small jobs and gates of fixes that are ready first; 007cw last.
+# Set by florian-ui-agent, 1 Jan 2027, 21:50 UTC: before the 01:00 freeze, gates of fixes that can still ship first.
 007cv4-wavecheck-back
 007cv3a-translate-back
 007cv3b-wavecheck-back
 007cu2-wavecheck-back-base
 007cv2-wavecheck-back
+007fe-foamlook-5
+000-2112-sky-chroma
+007ck-swell-backs
+007cx-lip-split
+007aao9-s5
+007cj-face-rough
 007cu-wavecheck-back-base
 007cv-wavecheck-back
 007ci-face-chop
 007fd-foamlook-4
-007fe-foamlook-5
-007aao9-s5
 007ct-close-facets-s8
 007cs-age-main
 000-2131-ride-grade-translate
-000-2112-sky-chroma
-007ck-swell-backs
-007cj-face-rough
 007cj2-lip-two-main2
 007cw-back-gate
