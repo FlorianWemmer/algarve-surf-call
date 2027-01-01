@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T20:59:04Z",
+ "updated": "2027-01-01T20:59:41Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T20:59:04Z",
+   "beat": "2027-01-01T20:59:41Z",
    "free_gb": 183,
-   "gpu_now": 1,
-   "gpu_10min": 9,
+   "gpu_now": 0,
+   "gpu_10min": 6,
    "hold": null
   }
  ],
@@ -17,14 +17,8 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "007aca-foam-ripe-gate",
-   "up": 5,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007cr-arrifana-dbg15",
-   "up": 0,
+   "up": 1,
    "parts": 2,
    "worker": "mac-metal-ae13"
   },
@@ -293,7 +287,8 @@
    "result": "24/24 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "c6001ebffe44103e482d4dbf8bb9009943e09857",
    "id": "007aca-foam-ripe-gate"
   },
   {
