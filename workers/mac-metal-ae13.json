@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T17:46:41Z",
+ "beat": "2027-01-01T17:47:13Z",
  "free_gb": 195,
- "gpu_now": 10,
- "gpu_10min": 30,
+ "gpu_now": 51,
+ "gpu_10min": 28,
  "hold": null,
  "running": [
   {
@@ -20,8 +20,8 @@
   {
    "id": "007aan9-tube-s3",
    "since": "2027-01-01T17:46:41Z",
-   "stage": "claim",
-   "done": 0,
+   "stage": "pictures",
+   "done": 12,
    "total": 30,
    "large": false,
    "exclusive": false
@@ -29,7 +29,7 @@
   {
    "id": "007bw-kept-lines",
    "since": "2027-01-01T17:46:41Z",
-   "stage": "claim",
+   "stage": "pictures",
    "done": 0,
    "total": 25,
    "large": false,
@@ -38,18 +38,8 @@
  ],
  "uploading": [
   {
-   "id": "007bv-sea-r9h",
-   "up": 2,
-   "parts": 3
-  },
-  {
-   "id": "007by-face-energy",
-   "up": 0,
-   "parts": 2
-  },
-  {
    "id": "007by-dusk2",
-   "up": 0,
+   "up": 3,
    "parts": 4
   }
  ],
