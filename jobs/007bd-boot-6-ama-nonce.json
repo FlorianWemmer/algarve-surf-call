@@ -1,0 +1,17 @@
+{
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 3,
+   "trace": true,
+   "build": "origin/gpu/boot-trace",
+   "frames": 0,
+   "timeout": 300,
+   "name": "boot-6-ama-nonce",
+   "route": "amado?h=16&nonce",
+   "out": "boot-6-ama-nonce.png",
+   "clock": "2026-12-31T16:30",
+   "cold": true
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 3,
+   "trace": true,
+   "build": "origin/gpu/boot-trace",
+   "frames": 0,
+   "timeout": 300,
+   "name": "boot-2-arr-cold",
+   "route": "arrifana",
+   "out": "boot-2-arr-cold.png",
+   "cold": true
+  }
+ ]
+}

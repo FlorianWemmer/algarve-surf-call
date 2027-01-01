@@ -1,0 +1,15 @@
+{
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 3,
+   "trace": true,
+   "build": "origin/gpu/boot-trace",
+   "frames": 0,
+   "timeout": 300,
+   "name": "boot-7-home-warm",
+   "route": "",
+   "out": "boot-7-home-warm.png"
+  }
+ ]
+}
