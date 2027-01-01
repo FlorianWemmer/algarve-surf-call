@@ -1,55 +1,24 @@
 {
- "updated": "2027-01-01T21:35:17Z",
+ "updated": "2027-01-01T21:35:49Z",
  "disk_free_gb": 182,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:35:17Z",
+   "beat": "2027-01-01T21:35:49Z",
    "free_gb": 182,
-   "gpu_now": 14,
-   "gpu_10min": 27,
+   "gpu_now": 8,
+   "gpu_10min": 28,
    "hold": null
   }
  ],
  "running": [],
- "waiting": [
-  {
-   "id": "007acc-foam-lean-small",
-   "kind": "pictures",
-   "total": 11,
-   "pictures": 10,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ],
-   "note": "try 2, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': SSL connection timeou"
-  }
- ],
+ "waiting": [],
  "uploading": [
   {
-   "id": "007ck-swell-backs",
-   "up": 4,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007cj-face-rough",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007cj2-lip-two-main2",
-   "up": 4,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007cw-back-gate",
-   "up": 0,
+   "up": 5,
    "parts": 6,
    "worker": "mac-metal-ae13"
   },
@@ -64,9 +33,27 @@
    "up": 0,
    "parts": 2,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007acc-foam-lean-small",
+   "up": 0,
+   "parts": 2,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T21:35:25Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 3,
+   "ok": 11,
+   "total": 11,
+   "result": "11/11 ok, JOBS 6, adapter apple/metal-3, render mean 6.0 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "id": "007acc-foam-lean-small"
+  },
   {
    "at": "2027-01-01T21:34:12Z",
    "worker": "mac-metal-ae13",
@@ -101,7 +88,8 @@
    "result": "46/46 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "f2d6aeefa948e2958b7fc9540042c08cf791c52e",
    "id": "007ck-swell-backs"
   },
   {
@@ -215,7 +203,8 @@
    "result": "17/17 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "92f6fb94d81ca64d8295cc224915bc1059681e00",
    "id": "007cj-face-rough"
   },
   {
@@ -253,7 +242,8 @@
    "result": "32/32 ok, JOBS 6, adapter apple/metal-3, render mean 4.2 s",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "04d2391a6963f3d3c527e98c97b8e2c6d1f10ce0",
    "id": "007cj2-lip-two-main2"
   },
   {
@@ -567,19 +557,6 @@
    "uploaded": true,
    "commit": "521c126bfbf36fbefcd153a6c8974f300cfc33a1",
    "id": "007aao4-zoom-probe2"
-  },
-  {
-   "at": "2027-01-01T18:54:25Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 102,
-   "ok": 32,
-   "total": 32,
-   "result": "32/32 ok, JOBS 6, adapter apple/metal-3, render mean 9.8 s",
-   "failed": null,
-   "parts": 5,
-   "uploaded": true,
-   "commit": "cd650ab2a57dc5541c3c71dc7fc62df59e275868",
-   "id": "007ch-lip-two-b"
   }
  ]
 }
