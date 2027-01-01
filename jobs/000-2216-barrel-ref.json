@@ -59,7 +59,8 @@
     "step": 175,
     "keep": true
    },
-   "out": "col/cinema/beliche-t20.png"
+   "out": "col/cinema/beliche-t20.png",
+   "timeout": 420
   },
   {
    "name": "ids-cinema-beliche-t20",
@@ -76,7 +77,8 @@
     "step": 175,
     "keep": true
    },
-   "out": "ids/cinema/beliche-t20.png"
+   "out": "ids/cinema/beliche-t20.png",
+   "timeout": 420
   },
   {
    "name": "col-cinema-arrifana-t0",
@@ -92,7 +94,8 @@
     "step": 175,
     "keep": true
    },
-   "out": "col/cinema/arrifana-t0.png"
+   "out": "col/cinema/arrifana-t0.png",
+   "timeout": 420
   },
   {
    "name": "ids-cinema-arrifana-t0",
@@ -109,7 +112,8 @@
     "step": 175,
     "keep": true
    },
-   "out": "ids/cinema/arrifana-t0.png"
+   "out": "ids/cinema/arrifana-t0.png",
+   "timeout": 420
   },
   {
    "name": "col-bel3-at-1.0",
