@@ -1,0 +1,139 @@
+{
+ "note": "Low sun at Arrifana and Amado (16:45 and 17:15, 31 Dec): trial e3a (1dc2ae5) against e3a + far fade + far lift (718937b), meter on. 16 views, raw.",
+ "defaults": {
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "sun-e3a-phone3-arrifana-1645",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T16:45",
+   "dpr": 3,
+   "out": "e3a/phone3/arrifana-1645.png"
+  },
+  {
+   "name": "sun-e3a-desk-arrifana-1645",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T16:45",
+   "size": "1440x900",
+   "out": "e3a/desk/arrifana-1645.png"
+  },
+  {
+   "name": "sun-e3a-phone3-arrifana-1715",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T17:15",
+   "dpr": 3,
+   "out": "e3a/phone3/arrifana-1715.png"
+  },
+  {
+   "name": "sun-e3a-desk-arrifana-1715",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T17:15",
+   "size": "1440x900",
+   "out": "e3a/desk/arrifana-1715.png"
+  },
+  {
+   "name": "sun-e3a-phone3-amado-1645",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T16:45",
+   "dpr": 3,
+   "out": "e3a/phone3/amado-1645.png"
+  },
+  {
+   "name": "sun-e3a-desk-amado-1645",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T16:45",
+   "size": "1440x900",
+   "out": "e3a/desk/amado-1645.png"
+  },
+  {
+   "name": "sun-e3a-phone3-amado-1715",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T17:15",
+   "dpr": 3,
+   "out": "e3a/phone3/amado-1715.png"
+  },
+  {
+   "name": "sun-e3a-desk-amado-1715",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T17:15",
+   "size": "1440x900",
+   "out": "e3a/desk/amado-1715.png"
+  },
+  {
+   "name": "sun-v1-phone3-arrifana-1645",
+   "build": "718937bc6aa03b3c7c37df804249ba49e894b34c",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T16:45",
+   "dpr": 3,
+   "out": "v1/phone3/arrifana-1645.png"
+  },
+  {
+   "name": "sun-v1-desk-arrifana-1645",
+   "build": "718937bc6aa03b3c7c37df804249ba49e894b34c",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T16:45",
+   "size": "1440x900",
+   "out": "v1/desk/arrifana-1645.png"
+  },
+  {
+   "name": "sun-v1-phone3-arrifana-1715",
+   "build": "718937bc6aa03b3c7c37df804249ba49e894b34c",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T17:15",
+   "dpr": 3,
+   "out": "v1/phone3/arrifana-1715.png"
+  },
+  {
+   "name": "sun-v1-desk-arrifana-1715",
+   "build": "718937bc6aa03b3c7c37df804249ba49e894b34c",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T17:15",
+   "size": "1440x900",
+   "out": "v1/desk/arrifana-1715.png"
+  },
+  {
+   "name": "sun-v1-phone3-amado-1645",
+   "build": "718937bc6aa03b3c7c37df804249ba49e894b34c",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T16:45",
+   "dpr": 3,
+   "out": "v1/phone3/amado-1645.png"
+  },
+  {
+   "name": "sun-v1-desk-amado-1645",
+   "build": "718937bc6aa03b3c7c37df804249ba49e894b34c",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T16:45",
+   "size": "1440x900",
+   "out": "v1/desk/amado-1645.png"
+  },
+  {
+   "name": "sun-v1-phone3-amado-1715",
+   "build": "718937bc6aa03b3c7c37df804249ba49e894b34c",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T17:15",
+   "dpr": 3,
+   "out": "v1/phone3/amado-1715.png"
+  },
+  {
+   "name": "sun-v1-desk-amado-1715",
+   "build": "718937bc6aa03b3c7c37df804249ba49e894b34c",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T17:15",
+   "size": "1440x900",
+   "out": "v1/desk/amado-1715.png"
+  }
+ ]
+}
