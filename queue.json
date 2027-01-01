@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-01T23:43:56Z",
- "disk_free_gb": 154,
+ "updated": "2027-01-01T23:44:34Z",
+ "disk_free_gb": 153,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:43:56Z",
-   "free_gb": 154,
-   "gpu_now": 83,
-   "gpu_10min": 55,
+   "beat": "2027-01-01T23:44:34Z",
+   "free_gb": 153,
+   "gpu_now": 89,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-0-0-233720-xl-ride-grade-m",
-   "since": "2027-01-01T23:39:05Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2331-foamlook-grazing",
    "since": "2027-01-01T23:39:42Z",
    "stage": "pictures",
-   "done": 95,
+   "done": 97,
    "total": 99,
    "large": true,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "000-0-1-2335-tube-open",
    "since": "2027-01-01T23:39:49Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 20,
    "total": 52,
    "large": false,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "000-0-1-2325-tube-flap",
    "since": "2027-01-01T23:42:54Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -67,26 +57,25 @@
   {
    "id": "000-0-1-2336-sand2",
    "since": "2027-01-01T23:43:56Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 20,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2339-translate-film-ride4",
+   "since": "2027-01-01T23:44:04Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-2339-translate-film-ride4",
-   "kind": "other",
-   "total": 1,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
   {
    "id": "000-0-1-2340-ride-films-before",
    "kind": "pictures",
@@ -103,6 +92,28 @@
    "kind": "pictures",
    "total": 33,
    "pictures": 33,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-1-2342-lip-rhythm",
+   "kind": "pictures",
+   "total": 87,
+   "pictures": 87,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-1-2344-cinema-shore4",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -319,17 +330,6 @@
    ]
   },
   {
-   "id": "000-2344-cinema-shore4",
-   "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "007dn-holes-proof",
    "kind": "pictures",
    "total": 43,
@@ -355,7 +355,7 @@
  "uploading": [
   {
    "id": "000-0-1-2331-reform-split",
-   "up": 8,
+   "up": 15,
    "parts": 36,
    "worker": "mac-metal-ae13"
   },
@@ -382,9 +382,27 @@
    "up": 0,
    "parts": 62,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-0-233720-xl-ride-grade-m",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:43:59Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 294,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0-0-233720-xl-ride-grade-m"
+  },
   {
    "at": "2027-01-01T23:43:41Z",
    "worker": "mac-metal-ae13",
@@ -886,19 +904,6 @@
    "uploaded": true,
    "commit": "1f953a4c9d8ccc20abc9d07c112c12a5eefce5dc",
    "id": "000-2215-lip-shoulder"
-  },
-  {
-   "at": "2027-01-01T22:38:18Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 247,
-   "ok": 3,
-   "total": 3,
-   "result": "3/3 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "6f6198d2954e52f563880af83b51d6b7f3a6f4ca",
-   "id": "000-0-2234-translate-aerial"
   }
  ]
 }
