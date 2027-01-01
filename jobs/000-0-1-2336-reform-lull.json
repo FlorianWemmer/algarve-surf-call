@@ -1,5 +1,5 @@
 {
- "note": "Reform force: the smaller waves between sets (the lull), where most waves lie between two profile sizes and broke twice. Main 31f2421b against gpu/reform-split c33bf226 (translated in 000-0-1-2331), 60 frames every 0.5 s from 30 s and from 75 s after the set's biggest break, desk, Arrifana 11, Amado 16, Tonel 16, Beliche 12. Raw only.",
+ "note": "Reform force: the smaller waves between sets (the lull), where most waves lie between two profile sizes and broke twice. Main 31f2421b against gpu/reform-split c33bf226 (translated in 000-0-1-2331) and gpu/reform 3fb49b60 (v1, translated in 000-0-1-2323), 60 frames every 0.5 s from 30 s and from 75 s after the set's biggest break, desk, Arrifana 11, Amado 16, Tonel 16, Beliche 12. Raw only.",
  "defaults": {
   "raw": "only"
  },
@@ -275,6 +275,142 @@
     "keep": true
    },
    "out": "split/at75/beliche.png"
+  },
+  {
+   "name": "lull-v1-arrifana-30",
+   "build": [
+    "origin/gpu/reform"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": 30.0,
+   "film": {
+    "frames": 60,
+    "step": 500,
+    "keep": true
+   },
+   "out": "v1/at30/arrifana.png"
+  },
+  {
+   "name": "lull-v1-arrifana-75",
+   "build": [
+    "origin/gpu/reform"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": 75.0,
+   "film": {
+    "frames": 60,
+    "step": 500,
+    "keep": true
+   },
+   "out": "v1/at75/arrifana.png"
+  },
+  {
+   "name": "lull-v1-amado-30",
+   "build": [
+    "origin/gpu/reform"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": 30.0,
+   "film": {
+    "frames": 60,
+    "step": 500,
+    "keep": true
+   },
+   "out": "v1/at30/amado.png"
+  },
+  {
+   "name": "lull-v1-amado-75",
+   "build": [
+    "origin/gpu/reform"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": 75.0,
+   "film": {
+    "frames": 60,
+    "step": 500,
+    "keep": true
+   },
+   "out": "v1/at75/amado.png"
+  },
+  {
+   "name": "lull-v1-tonel-30",
+   "build": [
+    "origin/gpu/reform"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": 30.0,
+   "film": {
+    "frames": 60,
+    "step": 500,
+    "keep": true
+   },
+   "out": "v1/at30/tonel.png"
+  },
+  {
+   "name": "lull-v1-tonel-75",
+   "build": [
+    "origin/gpu/reform"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": 75.0,
+   "film": {
+    "frames": 60,
+    "step": 500,
+    "keep": true
+   },
+   "out": "v1/at75/tonel.png"
+  },
+  {
+   "name": "lull-v1-beliche-30",
+   "build": [
+    "origin/gpu/reform"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": 30.0,
+   "film": {
+    "frames": 60,
+    "step": 500,
+    "keep": true
+   },
+   "out": "v1/at30/beliche.png"
+  },
+  {
+   "name": "lull-v1-beliche-75",
+   "build": [
+    "origin/gpu/reform"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": 75.0,
+   "film": {
+    "frames": 60,
+    "step": 500,
+    "keep": true
+   },
+   "out": "v1/at75/beliche.png"
   }
  ]
 }
