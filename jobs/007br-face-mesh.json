@@ -1,0 +1,38 @@
+{
+ "note": "Shape builder: debug 5 (gpu/face-dbg5-r7m 38f37e7): R the slope, G and B each vertex's column and row parity, to see which mesh lines the fans on Zavial's wall follow. Raw only, 3 views.",
+ "defaults": {
+  "build": [
+   "38f37e771aac9892b40263cdeb64c1b94d3b0899"
+  ],
+  "size": "1280x720",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "mesh-zavclose-at-1.5",
+   "out": "close/zavial-at-1.5.png",
+   "at": -1.5,
+   "size": "1280x720",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "mesh-zavclose-at-1.5-hi",
+   "out": "close/zavial-at-1.5-hi.png",
+   "at": -1.5,
+   "size": "2560x1440",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "mesh-zavclose-at-0.5",
+   "out": "close/zavial-at-0.5.png",
+   "at": -0.5,
+   "size": "1280x720",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00"
+  }
+ ]
+}
