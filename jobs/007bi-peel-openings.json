@@ -1,0 +1,232 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "open-arrifana",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/arrifana.png"
+  },
+  {
+   "name": "open-beliche",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/beliche.png"
+  },
+  {
+   "name": "open-amado",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/amado.png"
+  },
+  {
+   "name": "open-zavial",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/zavial.png"
+  },
+  {
+   "name": "open-arrifana-point",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "arrifana-point",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/arrifana-point.png"
+  },
+  {
+   "name": "open-bordeira",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "bordeira",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/bordeira.png"
+  },
+  {
+   "name": "open-cordoama",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "cordoama",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/cordoama.png"
+  },
+  {
+   "name": "open-castelejo",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "castelejo",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/castelejo.png"
+  },
+  {
+   "name": "open-tonel",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "tonel",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/tonel.png"
+  },
+  {
+   "name": "open-mareta",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "mareta",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/mareta.png"
+  },
+  {
+   "name": "open-zavial-beach",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "zavial-beach",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/zavial-beach.png"
+  },
+  {
+   "name": "open-luz-beach",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "luz-beach",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/luz-beach.png"
+  },
+  {
+   "name": "open-meia-praia",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "meia-praia",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/meia-praia.png"
+  },
+  {
+   "name": "open-praia-da-rocha",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "praia-da-rocha",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "frames": 1,
+   "out": "open/praia-da-rocha.png"
+  },
+  {
+   "name": "desk-zavial",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "frames": 1,
+   "out": "desk/zavial.png"
+  },
+  {
+   "name": "desk-amado",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "frames": 1,
+   "out": "desk/amado.png"
+  },
+  {
+   "name": "desk-arrifana",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "frames": 1,
+   "out": "desk/arrifana.png"
+  },
+  {
+   "name": "desk-tonel",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "frames": 1,
+   "out": "desk/tonel.png"
+  },
+  {
+   "name": "seq-zavial-c",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "frames": 6,
+   "step": 1000,
+   "out": "seq-c/zavial.png"
+  },
+  {
+   "name": "seq-arrifana-c",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "frames": 6,
+   "step": 1000,
+   "out": "seq-c/arrifana.png"
+  },
+  {
+   "name": "seqdesk-zavial-c",
+   "build": "origin/gpu/barrel-r9c",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "frames": 4,
+   "step": 1000,
+   "out": "seqdesk-c/zavial.png"
+  },
+  {
+   "name": "seq-zavial-b",
+   "build": "origin/gpu/ship-r7g",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "frames": 6,
+   "step": 1000,
+   "out": "seq-b/zavial.png"
+  },
+  {
+   "name": "seq-arrifana-b",
+   "build": "origin/gpu/ship-r7g",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "frames": 6,
+   "step": 1000,
+   "out": "seq-b/arrifana.png"
+  },
+  {
+   "name": "seqdesk-zavial-b",
+   "build": "origin/gpu/ship-r7g",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "frames": 4,
+   "step": 1000,
+   "out": "seqdesk-b/zavial.png"
+  }
+ ]
+}
