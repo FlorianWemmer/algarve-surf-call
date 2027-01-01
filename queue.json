@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:22:37Z",
+ "updated": "2027-01-01T23:23:17Z",
  "disk_free_gb": 165,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:22:37Z",
+   "beat": "2027-01-01T23:23:17Z",
    "free_gb": 165,
-   "gpu_now": 76,
-   "gpu_10min": 68,
+   "gpu_now": 72,
+   "gpu_10min": 69,
    "hold": null
   }
  ],
@@ -58,7 +58,7 @@
    "id": "000-0-2259-shoulder-ease",
    "since": "2027-01-01T23:18:35Z",
    "stage": "pictures",
-   "done": 43,
+   "done": 74,
    "total": 80,
    "large": true,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "000-0-2259z-foamlook-rhythm",
    "since": "2027-01-01T23:18:40Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 13,
    "total": 112,
    "large": true,
    "exclusive": false,
@@ -253,6 +253,17 @@
    ]
   },
   {
+   "id": "000-2325-aerial-v2-film",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "000-2327-lcol-shoulder",
    "kind": "pictures",
    "total": 58,
@@ -268,6 +279,17 @@
    "kind": "pictures",
    "total": 52,
    "pictures": 32,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-2338-shoulder-rx-film",
+   "kind": "pictures",
+   "total": 2,
+   "pictures": 1,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -300,7 +322,7 @@
  "uploading": [
   {
    "id": "000-0-1-2248-lip-crater",
-   "up": 26,
+   "up": 30,
    "parts": 54,
    "worker": "mac-metal-ae13"
   },
