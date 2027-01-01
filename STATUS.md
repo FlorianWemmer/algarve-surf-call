@@ -1,22 +1,23 @@
 # Render farm
 
-Written 2027-01-01 22:05 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:06 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:05 | 186 GB | 79 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:06 | 186 GB | 80 %, 40 % | working |
 
 ## Running (3)
 
-- **000-2205-ride-grade-m-films** 10 of 12, pictures, since 21:59, mac-metal-ae13
-- **007acf-foam-sections** 61 of 61, pictures, since 22:04, mac-metal-ae13
-- **007cy-aerial-diag** 0 of 257 LARGE, pictures, since 22:04, mac-metal-ae13
+- **000-2205-ride-grade-m-films** 12 of 12, pictures, since 21:59, mac-metal-ae13
+- **007acf-foam-sections** 61 of 61, shaders, since 22:04, mac-metal-ae13
+- **007cy-aerial-diag** 49 of 257 LARGE, pictures, since 22:04, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (3), in order
 
-1. 007dl-lip-wide: 191 pictures LARGE
-2. 007lcol-wide: 90 pictures LARGE
+1. 007cr-face-chop4-gate: 32 pictures
+2. 007dl-lip-wide: 191 pictures LARGE
+3. 007lcol-wide: 90 pictures LARGE
 
 ## Pictures going up
 

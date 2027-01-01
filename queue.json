@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:05:50Z",
+ "updated": "2027-01-01T22:06:33Z",
  "disk_free_gb": 186,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:05:50Z",
+   "beat": "2027-01-01T22:06:33Z",
    "free_gb": 186,
-   "gpu_now": 79,
-   "gpu_10min": 38,
+   "gpu_now": 80,
+   "gpu_10min": 40,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "000-2205-ride-grade-m-films",
    "since": "2027-01-01T21:59:43Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -27,7 +27,7 @@
   {
    "id": "007acf-foam-sections",
    "since": "2027-01-01T22:04:36Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 61,
    "total": 61,
    "large": false,
@@ -38,7 +38,7 @@
    "id": "007cy-aerial-diag",
    "since": "2027-01-01T22:04:41Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 49,
    "total": 257,
    "large": true,
    "exclusive": false,
@@ -46,6 +46,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "007cr-face-chop4-gate",
+   "kind": "pictures",
+   "total": 33,
+   "pictures": 32,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "007dl-lip-wide",
    "kind": "pictures",
