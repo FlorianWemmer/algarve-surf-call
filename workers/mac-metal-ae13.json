@@ -2,11 +2,11 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:00:56Z",
- "beat": "2027-01-01T21:10:17Z",
+ "beat": "2027-01-01T21:16:49Z",
  "free_gb": 183,
  "gpu_now": 0,
  "gpu_10min": 8,
- "hold": null,
+ "hold": "no network: git fetch: stopped after 120 s",
  "running": [],
  "uploading": [
   {
