@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:14 | 210 GB | 4 %, 19 % | idle |
+| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:14 | 210 GB | 3 %, 16 % | idle |
 
 ## Running (0)
 
@@ -17,8 +17,7 @@ Nothing.
 
 ## Pictures going up
 
-- 0006-ship-r7n-e2-on-main: 7 of 9 parts
-- 007aaz-foam-e2-relief-shore: 2 of 9 parts
+- 007aaz-foam-e2-relief-shore: 3 of 9 parts
 - 007aay-ww-lobes-e2: 0 of 11 parts
 - 007bn-sea-diag: 0 of 4 parts
 - 007bh-face-sea-dbg: 0 of 2 parts
@@ -29,7 +28,7 @@ Nothing.
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 007bh-face-sea-dbg | 01-01 16:13 | 62 s | 12/12 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | not yet |
-| 0006-ship-r7n-e2-on-main | 01-01 16:11 | 44 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | not yet |
+| 0006-ship-r7n-e2-on-main | 01-01 16:11 | 44 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | yes |
 | 007bn-sea-diag | 01-01 16:11 | 98 s | 25/25 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s | not yet |
 | 0006-pipeline-roundtest | 01-01 16:09 | 101 s | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s; check: gpu/pipeline-roundtest ok | yes |
 | 007aay-ww-lobes-e2 | 01-01 16:04 | 4 min | 44/44 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s | not yet |

@@ -2,21 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T16:12:09Z",
- "beat": "2027-01-01T16:14:18Z",
+ "beat": "2027-01-01T16:14:50Z",
  "free_gb": 210,
- "gpu_now": 4,
- "gpu_10min": 19,
+ "gpu_now": 3,
+ "gpu_10min": 16,
  "hold": null,
  "running": [],
  "uploading": [
   {
-   "id": "0006-ship-r7n-e2-on-main",
-   "up": 7,
-   "parts": 9
-  },
-  {
    "id": "007aaz-foam-e2-relief-shore",
-   "up": 2,
+   "up": 3,
    "parts": 9
   },
   {
