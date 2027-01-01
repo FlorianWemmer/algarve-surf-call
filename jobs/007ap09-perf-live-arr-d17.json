@@ -1,0 +1,17 @@
+{
+ "jobs": [
+  {
+   "build": "442053d3238f54fc1fc256af0aafe4943ddd333b",
+   "name": "live-arr-d17",
+   "out": "arr-d17.png",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1.7,
+   "frames": 600,
+   "step": 16.67,
+   "trace": true,
+   "raw": true
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "jobs": [
+  {
+   "build": "7fc7ccced5eeef4dcd6772ac0633931769c7c190",
+   "name": "r9-zav-draws",
+   "out": "zav-draws.png",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 240,
+   "step": 16.67,
+   "trace": true,
+   "raw": true,
+   "draws": true
+  }
+ ]
+}
