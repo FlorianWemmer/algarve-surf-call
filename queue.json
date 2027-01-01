@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T16:19:16Z",
+ "updated": "2027-01-01T16:19:50Z",
  "disk_free_gb": 209,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:19:16Z",
+   "beat": "2027-01-01T16:19:50Z",
    "free_gb": 209,
-   "gpu_now": 3,
+   "gpu_now": 34,
    "gpu_10min": 25,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "007be-far3-fade-depth",
    "since": "2027-01-01T16:19:16Z",
-   "stage": "claim",
+   "stage": "pictures",
    "done": 0,
    "total": 22,
    "large": false,
@@ -29,7 +29,7 @@
  "uploading": [
   {
    "id": "007bn-sea-diag",
-   "up": 1,
+   "up": 2,
    "parts": 4,
    "worker": "mac-metal-ae13"
   },
