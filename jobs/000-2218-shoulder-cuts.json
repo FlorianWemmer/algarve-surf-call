@@ -8,7 +8,7 @@
   },
   {
    "type": "lab",
-   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
    "name": "lab-main-zav0105",
    "route": "zavial-point?h=15",
    "clock": "2027-01-05T15:00",
@@ -20,7 +20,7 @@
   },
   {
    "type": "lab",
-   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
    "name": "lab-main-zav0102",
    "route": "zavial-point?h=12",
    "clock": "2027-01-02T12:00",
@@ -32,7 +32,7 @@
   },
   {
    "type": "lab",
-   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
    "name": "lab-main-zav0101",
    "route": "zavial-point?h=15",
    "clock": "2027-01-01T15:00",
@@ -44,7 +44,7 @@
   },
   {
    "type": "lab",
-   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
    "name": "lab-main-ama1231",
    "route": "amado?h=16",
    "clock": "2026-12-31T16:30",
@@ -56,7 +56,7 @@
   },
   {
    "type": "lab",
-   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
    "name": "lab-main-arr1231",
    "route": "arrifana?h=11",
    "clock": "2026-12-31T11:00",
@@ -68,7 +68,7 @@
   },
   {
    "type": "lab",
-   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
    "name": "lab-main-zav0101-x5",
    "route": "zavial-point?h=15",
    "clock": "2027-01-01T15:00",
@@ -82,7 +82,7 @@
   },
   {
    "type": "lab",
-   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
    "name": "lab-main-zav0101-x-5",
    "route": "zavial-point?h=15",
    "clock": "2027-01-01T15:00",
@@ -96,7 +96,7 @@
   },
   {
    "type": "lab",
-   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
    "name": "lab-main-ama1231-x8",
    "route": "amado?h=16",
    "clock": "2026-12-31T16:30",
@@ -110,7 +110,7 @@
   },
   {
    "type": "lab",
-   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
    "name": "lab-main-ama1231-x-8",
    "route": "amado?h=16",
    "clock": "2026-12-31T16:30",
