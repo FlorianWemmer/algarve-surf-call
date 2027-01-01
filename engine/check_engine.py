@@ -1,8 +1,12 @@
 """Self-test of the engine, no network, a few seconds:  python3 engine/check_engine.py
 
+The parts run side by side in processes of their own: as many as CHECK_JOBS says, else one per core. They are printed in the order of PARTS.
+python3 engine/check_engine.py physics gates runs only these; without:unchanged all but that one (engine/checks.py runs golden.py on its own).
+
 Each check guards against a fault that once sent, or could have sent, people to the wrong beach. Run it after every change to engine/.
 """
-import copy, gzip, itertools, json, math, os, subprocess, sys, tempfile
+import contextlib, copy, gzip, io, itertools, json, math, os, subprocess, sys, tempfile, traceback
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
@@ -262,7 +266,6 @@ def diary():
     check("a webcam reading moves its spot by about a sixth", all(abs(learn.posterior([(s, 1, 0, learn.cam_noise(known[s]), 1)], SPOTS, "quality")[s]) < 1 for s in ("arrifana", "mareta")))
     f = model.ROOT / "data/today.json"
     if f.exists():
-        import contextlib, io
         data = json.loads(f.read_text(encoding="utf-8"))
         data["built"] = data["days"][-1]["d"] + "T22:10"
         try:
@@ -592,19 +595,27 @@ def gates():
     check("the gate is on by default", got.stdout.strip() == "True", got.stdout + got.stderr)
     off = subprocess.run([sys.executable, "-c", "import gate; print(gate.ON)"], capture_output=True, text=True, cwd=model.ROOT / "engine", env={**os.environ, "SURF_GATE": "0"})
     check("SURF_GATE=0 turns the gate off", off.stdout.strip() == "False", off.stdout + off.stderr)
+
+
+def whole(on):
+    """The data of the whole page and the lines of the call from the last pull, with the gate on or off."""
+    now = datetime.fromisoformat(json.loads((model.ROOT / "data/raw/latest.json").read_text(encoding="utf-8"))["fetched"][:13] + ":00")
+    with patch.object(gate, "ON", on):
+        data = build.main(now=now, write=False)
+        data.pop("base", None)
+        text = io.StringIO()
+        with contextlib.redirect_stdout(text):
+            build.show(data)
+    return data, text.getvalue().splitlines()
+
+
+def gated():
+    """The whole page with and without the gate: on, it only adds."""
     if not (model.ROOT / "data/raw/latest.json").exists():
         return
-    import contextlib, io
-    now = datetime.fromisoformat(json.loads((model.ROOT / "data/raw/latest.json").read_text(encoding="utf-8"))["fetched"][:13] + ":00")
-    run = {}
-    for on in (False, True):
-        with patch.object(gate, "ON", on):
-            data = build.main(now=now, write=False)
-            data.pop("base", None)
-            text = io.StringIO()
-            with contextlib.redirect_stdout(text):
-                build.show(data)
-            run[on] = data, text.getvalue().splitlines()
+    with ProcessPoolExecutor(1) as other:                       # one of the two in another process, at the same time
+        off = other.submit(whole, False)
+        run = {True: whole(True), False: off.result()}
     strip = lambda x: {k: strip(v) for k, v in x.items() if k != "gate"} if isinstance(x, dict) else [strip(v) for v in x] if isinstance(x, list) else x
     picks = [D["picks"][lv_] for D in run[True][0]["days"] for lv_ in model.LEVELS]
     check("off, nothing of the gate is in the data or the call; on, it only adds", "gate" not in json.dumps(run[False][0]) and strip(run[True][0]) == run[False][0]
@@ -613,8 +624,34 @@ def gates():
         (p["plan_b"]["spot"] != p["spots"][0] and p["gate"]["lines"][-1].startswith("Plan B: ")) if p["plan_b"] else p["gate"]["lines"][-1].startswith("No plan B") for p in picks if p.get("gate")))
 
 
+PARTS = (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, beach_maps, small_groups, live, close_outs, ranges, gates, gated, unchanged)
+
+
+def alone(name):
+    """One part in a process of the pool: what it printed and what failed. A part that stops has failed."""
+    bad.clear()
+    said = io.StringIO()
+    with contextlib.redirect_stdout(said):
+        try:
+            globals()[name]()
+        except (Exception, SystemExit) as e:
+            traceback.print_exc(file=said)
+            check(f"{name} runs to its end", False, repr(e))
+    return said.getvalue(), list(bad)
+
+
 if __name__ == "__main__":
-    for part in (physics, feeds, one_cell, daylight, clocks, facts, diary, scene_depths, sessions, rocks, fitted, trial, beach_maps, small_groups, live, close_outs, ranges, gates, unchanged):
-        part()
+    asked, names = sys.argv[1:], [part.__name__ for part in PARTS]
+    unknown = {a.replace("without:", "") for a in asked} - set(names)
+    if unknown:
+        sys.exit(f"no such part: {', '.join(sorted(unknown))}. There are {', '.join(names)}")
+    only = [a for a in asked if not a.startswith("without:")]
+    names = [n for n in names if (not only or n in only) and f"without:{n}" not in asked]
+    with ProcessPoolExecutor(int(os.environ.get("CHECK_JOBS") or 0) or os.cpu_count()) as pool:
+        runs = {n: pool.submit(alone, n) for n in sorted(names, key=lambda n: n not in ("gated", "one_cell", "unchanged"))}      # the long ones first
+        for n in names:
+            said, wrong = runs[n].result()
+            print(said, end="", flush=True)
+            bad += wrong
     print(f"\n{len(bad)} failed: {'; '.join(bad)}" if bad else "\nall good")
     sys.exit(bool(bad))

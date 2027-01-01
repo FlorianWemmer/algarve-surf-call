@@ -17,7 +17,9 @@
 //   node research/lab/gpu/compile_check.js                    the heavy programs of web/gpu/shaders.json
 //   node research/lab/gpu/compile_check.js other/shaders.json [key,key,...]
 //   COMPILE_MB=400 CHROME=/usr/bin/google-chrome NODE_PATH=... node research/lab/gpu/compile_check.js
-//   COMPILE_JOBS=4 node research/lab/gpu/compile_check.js     four programs at a time, each in a process and a Chrome of its own
+//   COMPILE_JOBS=4 node research/lab/gpu/compile_check.js     four programs at a time, each in a process and a Chrome of its own.
+//                                                             On a busy machine a look every 150 ms can come late, so the kernel's own
+//                                                             high-water mark (VmHWM) counts too
 //
 // On a Mac (darwin): Chrome gives the SwiftShader adapter only without the three Vulkan flags, and ps and footprint
 // take the place of /proc. The larger of the two counts: ps misses what macOS has compressed on a busy machine, and
@@ -29,7 +31,7 @@
 // compile_times.jsonl, which is the container's.
 "use strict";
 const fs=require('fs'), path=require('path'), {execFileSync,spawn}=require('child_process');
-const mac=process.platform==='darwin', jobs=+(process.env.COMPILE_JOBS||1);
+const mac=process.platform==='darwin', jobs=+(process.env.COMPILE_JOBS||1), beside=process.env.COMPILE_BESIDE==='1';      // beside: one of several at a time
 const root=path.join(__dirname,'../../..');
 const file=path.resolve(process.argv[2]||path.join(root,'web/gpu/shaders.json'));
 const programs=JSON.parse(fs.readFileSync(file,'utf8'));
@@ -64,6 +66,7 @@ function tree(top) {
 }
 const gpuProcesses=()=>tree(process.pid).filter(p=>{ try { return fs.readFileSync(`/proc/${p}/cmdline`,'utf8').includes('--type=gpu-process'); } catch { return false; } });
 const rss=p=>{ try { return +fs.readFileSync(`/proc/${p}/status`,'utf8').match(/VmRSS:\s+(\d+)/)[1]/1024; } catch { return 0; } };
+const highest=p=>{ try { return +fs.readFileSync(`/proc/${p}/status`,'utf8').match(/VmHWM:\s+(\d+)/)[1]/1024; } catch { return 0; } };
 // The same on a Mac, from one ps.
 function macMemory(top) {
   const rows=execFileSync('ps',['-axo','pid=,ppid=,rss=,command='],{encoding:'utf8',maxBuffer:1e8}).split('\n').map(l=>l.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(.*)/)).filter(Boolean);
@@ -135,7 +138,7 @@ async function together() {
   await Promise.all(Array.from({length:jobs},async()=>{
     for (let key; (key=waiting.shift());) await new Promise(done=>{
       let out='';
-      const child=spawn(process.execPath,[__filename,file,key],{env:{...process.env,COMPILE_JOBS:'1'},stdio:['ignore','pipe','pipe']});
+      const child=spawn(process.execPath,[__filename,file,key],{env:{...process.env,COMPILE_JOBS:'1',COMPILE_BESIDE:'1'},stdio:['ignore','pipe','pipe']});
       for (const s of [child.stdout,child.stderr]) s.on('data',d=>{ out+=d; });
       child.on('close',code=>{ if (code) bad++; console.log(out.trimEnd().replace(/\n[^\n]*heavy programs compile within[^\n]*$/,'')||`${key} exit ${code}`); done(); });
     });
@@ -145,8 +148,10 @@ async function together() {
 }
 
 (async()=>{
+  let chromium;
+  for (const name of ['playwright','playwright-core']) try { chromium??=require(name).chromium; } catch {}
+  if (!chromium || !chrome) { console.log(chromium ? 'No Chrome found: set CHROME' : 'No Playwright for node: set NODE_PATH to a node_modules that has it'); process.exit(1); }
   if (jobs>1 && keys.length>1) return together();
-  let chromium; try { ({chromium}=require('playwright')); } catch { ({chromium}=require('playwright-core')); }
   let commit='';
   try { commit=execFileSync('git',['-C',path.dirname(file),'rev-parse','--short=12','HEAD'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim(); } catch {}
   const source=programs.source||'', rows=[];
@@ -163,6 +168,7 @@ async function together() {
       await page.route('http://127.0.0.1:1/x',r=>r.fulfill({contentType:'text/html',body:'<p>x'})); await page.goto('http://127.0.0.1:1/x');
       res=await page.evaluate(draw,[prog.vertex.code,prog.fragment?.code||null,prog.vertex.inputs||[],mac]);
       if (mac) for (const [p,r] of macMemory(process.pid)) peak=Math.max(peak,r,footprint(p));
+      else if (beside) for (const p of gpuProcesses()) peak=Math.max(peak,highest(p));
     } catch (e) { res={err:'crash '+String(e.message).slice(0,120)}; }
     clearInterval(watch);
     try { await browser.close(); } catch {}
