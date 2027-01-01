@@ -1,35 +1,24 @@
 {
- "updated": "2027-01-01T16:12:54Z",
- "disk_free_gb": 208,
+ "updated": "2027-01-01T16:13:38Z",
+ "disk_free_gb": 210,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:12:54Z",
-   "free_gb": 208,
-   "gpu_now": 18,
-   "gpu_10min": 9,
+   "beat": "2027-01-01T16:13:38Z",
+   "free_gb": 210,
+   "gpu_now": 10,
+   "gpu_10min": 25,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "007bh-face-sea-dbg",
-   "since": "2027-01-01T16:12:24Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [
   {
    "id": "0006-ship-r7n-e2-on-main",
-   "up": 2,
+   "up": 5,
    "parts": 9,
    "worker": "mac-metal-ae13"
   },
@@ -46,15 +35,15 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007bh-face-sea-dbg",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007bn-sea-diag",
    "up": 0,
    "parts": 4,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007bh-face-sea-dbg",
+   "up": 0,
+   "parts": 2,
    "worker": "mac-metal-ae13"
   },
   {
@@ -65,6 +54,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T16:13:25Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 62,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "id": "007bh-face-sea-dbg"
+  },
   {
    "at": "2027-01-01T16:11:56Z",
    "worker": "mac-metal-ae13",
