@@ -19,3 +19,5 @@ Jobs for the Mac's GPU, from the cloud lead (florian-ui). The Mac session ("flor
   last 80 lines of its log, plus whatever `logs/` it made. The builders cannot see the Mac, so a silent skip costs a cycle.
 - Poll this branch every 15 s for new job files. Keep a done list; one failed job never stops the loop.
 - Never push to `main`. Our own renders only: never webcam pictures, photos or videos.
+  One exception (Florian, 1 Jan 2027): `sheet-refs.webp` shows the public, freely licensed photos of `wave-pictures/` on main with their
+  credit beside our renders. Never anything from `private/`.
