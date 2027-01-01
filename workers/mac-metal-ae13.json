@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T21:47:12Z",
- "free_gb": 191,
- "gpu_now": 90,
- "gpu_10min": 96,
+ "beat": "2027-01-01T21:47:51Z",
+ "free_gb": 190,
+ "gpu_now": 92,
+ "gpu_10min": 90,
  "hold": null,
  "running": [
   {
    "id": "007acd-foam-ids",
    "since": "2027-01-01T21:46:37Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 16,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "007cn-swell-backs-gate",
    "since": "2027-01-01T21:46:37Z",
    "stage": "pictures",
-   "done": 13,
+   "done": 16,
    "total": 33,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "007cx-lip-split",
    "since": "2027-01-01T21:46:37Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 13,
    "total": 134,
    "large": true,
    "exclusive": false
