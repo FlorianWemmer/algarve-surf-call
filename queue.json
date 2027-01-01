@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:34:27Z",
+ "updated": "2027-01-01T17:35:09Z",
  "disk_free_gb": 196,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:34:27Z",
+   "beat": "2027-01-01T17:35:09Z",
    "free_gb": 196,
-   "gpu_now": 50,
-   "gpu_10min": 40,
+   "gpu_now": 72,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
@@ -17,19 +17,9 @@
   {
    "id": "007abq-ww-e3c",
    "since": "2027-01-01T17:32:23Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 32,
    "total": 32,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007bw-dusk",
-   "since": "2027-01-01T17:32:30Z",
-   "stage": "commit",
-   "done": 18,
-   "total": 18,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -38,25 +28,24 @@
    "id": "0009-bohr-peaks-vs-r7n",
    "since": "2027-01-01T17:33:12Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 42,
    "total": 60,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0009a-wavecheck-bohr",
+   "since": "2027-01-01T17:34:40Z",
+   "stage": "wavecheck",
+   "done": 0,
+   "total": 0,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0009a-wavecheck-bohr",
-   "kind": "wavecheck",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0009b-wavecheck-r7n",
    "kind": "wavecheck",
@@ -71,14 +60,8 @@
  ],
  "uploading": [
   {
-   "id": "0008-ship-r7p-preview",
-   "up": 6,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007ce-lip-one-films",
-   "up": 1,
+   "up": 2,
    "parts": 4,
    "worker": "mac-metal-ae13"
   },
@@ -93,9 +76,27 @@
    "up": 0,
    "parts": 6,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007bw-dusk",
+   "up": 0,
+   "parts": 5,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T17:34:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 120,
+   "ok": 18,
+   "total": 18,
+   "result": "18/18 ok, JOBS 6, adapter apple/metal-3, render mean 12.6 s",
+   "failed": null,
+   "parts": 5,
+   "uploaded": false,
+   "id": "007bw-dusk"
+  },
   {
    "at": "2027-01-01T17:32:29Z",
    "worker": "mac-metal-ae13",
@@ -117,7 +118,8 @@
    "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 3.0 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "987669a2930e2e8c044e0aa8a33288d1065c259c",
    "id": "0008-ship-r7p-preview"
   },
   {
@@ -598,19 +600,6 @@
    "uploaded": true,
    "commit": "c9847bee5548f0ee1fa7f9cc8a385d2fc13b69e8",
    "id": "007be-far6-fade-s1"
-  },
-  {
-   "at": "2027-01-01T16:43:56Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 118,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 6, adapter apple/metal-3, render mean 3.6 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "638ee4bddbda9b4eaaf66b5e03797a4287d88001",
-   "id": "007br-sea-r9g-wash"
   }
  ]
 }
