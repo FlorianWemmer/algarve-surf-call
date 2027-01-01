@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T22:49:38Z",
+ "updated": "2027-01-01T22:50:14Z",
  "disk_free_gb": 163,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:49:38Z",
+   "beat": "2027-01-01T22:50:14Z",
    "free_gb": 163,
-   "gpu_now": 55,
+   "gpu_now": 75,
    "gpu_10min": 70,
    "hold": null
   }
@@ -58,7 +58,7 @@
    "id": "000-2217-shoulder-ids",
    "since": "2027-01-01T22:47:57Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 58,
    "total": 85,
    "large": true,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "000-2219-lip-shoulder-gate",
    "since": "2027-01-01T22:48:36Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 34,
    "total": 90,
    "large": true,
    "exclusive": false,
@@ -103,6 +103,17 @@
    "kind": "pictures",
    "total": 6,
    "pictures": 3,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-2252-shoulder-gate",
+   "kind": "pictures",
+   "total": 61,
+   "pictures": 60,
    "large": false,
    "exclusive": false,
    "needs": [
