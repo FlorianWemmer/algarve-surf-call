@@ -1,38 +1,19 @@
 {
  "name": "mac-metal-ae13",
  "kind": "metal",
- "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T18:43:53Z",
+ "since": "2027-01-01T18:46:11Z",
+ "beat": "2027-01-01T18:47:13Z",
  "free_gb": 190,
- "gpu_now": 14,
- "gpu_10min": 13,
- "hold": "PAUSE: update of farm.py",
- "running": [
-  {
-   "id": "007cn-s8-at",
-   "since": "2027-01-01T18:39:37Z",
-   "stage": "pictures",
-   "done": 20,
-   "total": 41,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-1848-light-v1",
-   "since": "2027-01-01T18:40:50Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 31,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "gpu_now": null,
+ "gpu_10min": null,
+ "hold": null,
+ "running": [],
  "uploading": [
   {
-   "id": "007cm-taper-main",
-   "up": 5,
-   "parts": 7
+   "id": "007cn-s8-at",
+   "up": 0,
+   "parts": 5
   }
  ],
- "upload_trouble": "git push: error: RPC failed; curl 28 Operation too slow. Less than 1000 bytes/sec transferred the last 90 seconds send-pack: unexpected disconnect while reading sideband packet fatal: the remote end h"
+ "upload_trouble": null
 }
