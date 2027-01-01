@@ -1,0 +1,58 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/lip-tube3",
+   "origin/gpu/ship-r6"
+  ]
+ },
+ "jobs": [
+  {
+   "type": "lab",
+   "build": "origin/gpu/lip-tube3",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/amado16-mid-lip-tube3",
+   "env": {
+    "NOB": "1",
+    "XR": "30",
+    "AT0": "-3.6"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/lip-tube3",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arrifana11-mid-lip-tube3",
+   "env": {
+    "NOB": "1",
+    "XR": "30",
+    "AT0": "-2.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/ship-r6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/amado16-mid-ship-r6",
+   "env": {
+    "NOB": "1",
+    "XR": "30",
+    "AT0": "-3.6"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/ship-r6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arrifana11-mid-ship-r6",
+   "env": {
+    "NOB": "1",
+    "XR": "30",
+    "AT0": "-2.5"
+   }
+  }
+ ]
+}
