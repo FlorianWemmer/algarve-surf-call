@@ -1522,7 +1522,9 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   // Then it sinks over .6 s, its height over the face from 0 to -1, and nothing ends it before it is down but another
   // wave (one body of water: cut in one step, Amado's landed white went from L* 74 to 46 in .12 s).
   assert.ok(lip.includes('aboves[i]=select(0.,-under,sinking);') && lip.includes('const HOLD=1.45; const SINK=.6;')
-    && lip.includes('&& (!down || n.since>HOLD*T+n.least);') && lip.includes('n.least=select(SINK,.2,n.state==3.);'));
+    && lip.includes('&& (!down || n.since>HOLD*T+n.least);') && lip.includes('n.least=select(SINK,.2,n.state==3.);')
+    // The jet's landing seeds white water on nine cells, 2.5 times its mass alone (the foam field had gaps under it).
+    && lip.includes('*select(1.,2.5,n.state==1.);') && lip.includes('for(var k=0;k<9;k++){'));
   // Its end at the crest is not torn on its own: white reaches it from the landing line (T4, one step at Amado).
   assert.ok(lip.includes('let whole=n.whole*(1.-aerated);') && !/let gone=/.test(lip));
   { // After the tube has closed the heap and the white on the back wall are where they were without the wait.

@@ -239,11 +239,18 @@ fn streaks(x:f32,w:f32,H:f32,column:f32)->f32{return 1.+.12*clamp(wander(x,w*.37
   let ground=select(root.y-dropOf(P)*H*cavity(below,P,t),textureSampleLevel(waves,soft,place,0.).x,below>.5);
   if(below>.12){aboves[i]=(n.at.y-ground)/max(.3,H);}
   if(n.at.y<ground && n.speed.y<0. && below>.12){
-    // White water begins where the sheet comes down.
+    // White water begins where the sheet comes down: on the cell it lands in and, at half, the eight around it. The
+    // jet's own landing gives 2.5 times what its mass alone would, for it drives air into the water it lands on (what
+    // splashed up and comes down again gives its mass alone). Over two cells at its mass alone, most of the field
+    // under Amado's landed lobes got none: fresh white .51 to .78 and a p90 of .86, the gaps between the columns'
+    // landings (the foam builder, 1 Jan 2027).
     let cells=vec2i(sea.size.xy); let cell=vec2i(place*sea.size.xy);
     if(all(cell>=vec2i(1)) && all(cell<cells-1)){
-      let blow=min(1.,.09*n.water*dx*length(n.speed-pace)*sea.size.x*sea.size.y/(sea.frame.z*sea.frame.w));
-      for(var k=0;k<4;k++){atomicAdd(&landed[(cell.y+(k>>1u))*cells.x+cell.x+(k&1)],u32(1024.*blow));}
+      let blow=min(1.,.09*n.water*dx*length(n.speed-pace)*sea.size.x*sea.size.y/(sea.frame.z*sea.frame.w))*select(1.,2.5,n.state==1.);
+      for(var k=0;k<9;k++){
+        let o=vec2i(k%3-1,k/3-1);
+        atomicAdd(&landed[(cell.y+o.y)*cells.x+cell.x+o.x],u32(1024.*blow*select(.5,1.,k==4)));
+      }
     }
     // The jet drives the water it lands on up again, as a sheet from the landing line, nearly upright, for the jet
     // came down nearly upright (Brucker et al. 2010). Torn water and air from the start, it rises to about .6 H over
