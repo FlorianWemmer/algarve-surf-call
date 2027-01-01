@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T18:41:35Z",
+ "beat": "2027-01-01T18:43:21Z",
  "free_gb": 190,
- "gpu_now": 13,
- "gpu_10min": 17,
+ "gpu_now": 9,
+ "gpu_10min": 13,
  "hold": null,
  "running": [
   {
@@ -30,7 +30,7 @@
  "uploading": [
   {
    "id": "007cm-taper-main",
-   "up": 0,
+   "up": 5,
    "parts": 7
   }
  ],
