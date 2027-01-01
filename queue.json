@@ -1,29 +1,117 @@
 {
- "updated": "2027-01-01T18:47:13Z",
+ "updated": "2027-01-01T18:48:52Z",
  "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T18:47:13Z",
+   "beat": "2027-01-01T18:48:52Z",
    "free_gb": 190,
-   "gpu_now": null,
-   "gpu_10min": null,
+   "gpu_now": 0,
+   "gpu_10min": 0,
    "hold": null
   }
  ],
- "running": [],
- "waiting": [],
+ "running": [
+  {
+   "id": "000-1848-light-v1",
+   "since": "2027-01-01T18:47:16Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 31,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-1850-light-v1m",
+   "since": "2027-01-01T18:47:16Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 3,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007aao3-zoom-probe",
+   "since": "2027-01-01T18:47:16Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
+  {
+   "id": "007abx-foam-memory",
+   "kind": "pictures",
+   "total": 15,
+   "pictures": 14,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007cd-parts-hidden",
+   "kind": "pictures",
+   "total": 30,
+   "pictures": 30,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007ce-face-ribs",
+   "kind": "pictures",
+   "total": 25,
+   "pictures": 24,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007ch-lip-two-b",
+   "kind": "pictures",
+   "total": 32,
+   "pictures": 32,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
    "id": "007cn-s8-at",
-   "up": 0,
+   "up": 1,
    "parts": 5,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T18:45:08Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 331,
+   "ok": 41,
+   "total": 41,
+   "result": "41/41 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s",
+   "failed": null,
+   "parts": 5,
+   "uploaded": false,
+   "id": "007cn-s8-at"
+  },
   {
    "at": "2027-01-01T18:36:51Z",
    "worker": "mac-metal-ae13",
@@ -33,7 +121,8 @@
    "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "02a4abcc60a9f4dcf79e8dec6eec1f7f1dee7825",
    "id": "007cm-taper-main"
   },
   {
@@ -529,19 +618,6 @@
    "uploaded": true,
    "commit": "7fa9de6e387a85d8b64cd03a39d4c677cda99961",
    "id": "007bw-dusk"
-  },
-  {
-   "at": "2027-01-01T17:32:29Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 304,
-   "ok": 45,
-   "total": 45,
-   "result": "45/45 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "c909e0a79cf1b465efed11f1a7e0c2f6282976f6",
-   "id": "007abl-foam-r9j3"
   }
  ]
 }
