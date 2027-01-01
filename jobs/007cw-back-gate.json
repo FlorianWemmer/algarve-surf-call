@@ -1,5 +1,5 @@
 {
- "note": "Shape builder: critic #8, the Arrifana crease: gpu/age-main 528d42d (a face develops over at least 4 m of water) against its parent main a30cc8e, on e3a's 30 views for the seam gate. Base first. Raw only.",
+ "note": "Seam gate for the long back (gpu/back-main 2b88e38) against its parent main c8d30ef7: e3a's 30 views, raw.",
  "defaults": {
   "build": [
    "c8d30ef7de75a9289c915d8c9d18d75d4ff31bc1",
