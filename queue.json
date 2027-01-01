@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T21:47:51Z",
+ "updated": "2027-01-01T21:48:45Z",
  "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T21:47:51Z",
+   "beat": "2027-01-01T21:48:45Z",
    "free_gb": 190,
-   "gpu_now": 92,
-   "gpu_10min": 90,
+   "gpu_now": 86,
+   "gpu_10min": 89,
    "hold": null
   }
  ],
@@ -17,8 +17,8 @@
   {
    "id": "007acd-foam-ids",
    "since": "2027-01-01T21:46:37Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "shaders",
+   "done": 16,
    "total": 16,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "007cn-swell-backs-gate",
    "since": "2027-01-01T21:46:37Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 26,
    "total": 33,
    "large": false,
    "exclusive": false,
@@ -38,14 +38,48 @@
    "id": "007cx-lip-split",
    "since": "2027-01-01T21:46:37Z",
    "stage": "pictures",
-   "done": 13,
+   "done": 30,
    "total": 134,
    "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "000-214825-xl-sea-face-chop",
+   "kind": "other",
+   "total": 1,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
+  {
+   "id": "000-2156-film-ride2",
+   "kind": "pictures",
+   "total": 2,
+   "pictures": 2,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007co-seethrough-gate",
+   "kind": "pictures",
+   "total": 19,
+   "pictures": 18,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
   {
