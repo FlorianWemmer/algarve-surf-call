@@ -8,21 +8,6 @@
  },
  "jobs": [
   {
-   "type": "translate",
-   "build": "origin/gpu/aerial-lines",
-   "keep": true
-  },
-  {
-   "type": "translate",
-   "build": "origin/gpu/aerial-base-pose",
-   "keep": true
-  },
-  {
-   "type": "translate",
-   "build": "origin/gpu/aerial-lines-pose",
-   "keep": true
-  },
-  {
    "name": "base-top-zavial15",
    "build": "origin/gpu/aerial-base-pose",
    "route": "zavial-point?h=15&pose=1.45,1.6",

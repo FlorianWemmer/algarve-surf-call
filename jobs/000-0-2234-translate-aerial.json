@@ -1,0 +1,9 @@
+{
+ "note": "Translations for the aerial-lines force: the fix (gpu/aerial-lines, for the lead to ship) and its two pose-diag builds (before/after from above). Pictures follow in 007cz-aerial-lines.",
+ "defaults": {"size": "390x844", "raw": "only"},
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/aerial-lines", "keep": true},
+  {"type": "translate", "build": "origin/gpu/aerial-base-pose", "keep": true},
+  {"type": "translate", "build": "origin/gpu/aerial-lines-pose", "keep": true}
+ ]
+}
