@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:10:08Z",
+ "updated": "2027-01-01T22:10:45Z",
  "disk_free_gb": 185,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:10:08Z",
+   "beat": "2027-01-01T22:10:45Z",
    "free_gb": 185,
-   "gpu_now": 80,
-   "gpu_10min": 62,
+   "gpu_now": 83,
+   "gpu_10min": 65,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "007cr-face-chop4-gate",
    "since": "2027-01-01T22:06:47Z",
    "stage": "pictures",
-   "done": 23,
+   "done": 33,
    "total": 33,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "007dl-lip-wide",
    "since": "2027-01-01T22:07:12Z",
    "stage": "pictures",
-   "done": 60,
+   "done": 99,
    "total": 191,
    "large": true,
    "exclusive": false,
