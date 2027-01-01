@@ -29,7 +29,7 @@ function lipAt(body) {
 // the camera is, just before it draws (the same two places the wave lab uses). The parts are hidden in IN_PAGE below.
 function hide(body) {
   const rep=(a,b)=>{ if (body.split(a).length!==2) throw new Error('HIDE: anchor not unique or missing, ocean.js changed: '+a.trim().slice(0,50)); body=body.replace(a,b); };
-  const names=['scene','sky','sea','deepSea','puffs','lipMesh','surf','waterGroup','reflected','riders','coast','veil'];
+  const names=['scene','sky','sea','deepSea','puffs','lipMesh','lipBody','surf','waterGroup','reflected','riders','coast','veil'];
   // Getters: a name that an older ocean.js does not have reads as undefined instead of breaking the frame.
   rep('  function render(ms) {','  window.__kit={'+names.map(n=>`get ${n}(){try{return ${n}}catch(_){return undefined}}`).join(',')+'};\n  function render(ms) {');
   rep('      paint=()=>{','      window.__kitBefore?.();\n      paint=()=>{');
@@ -44,11 +44,11 @@ function HIDE_IN_PAGE(list) {
   window.__kitBefore=()=>{
     const K=window.__kit; if (!K || !K.scene) return;
     const off=o=>{ if (o) o.visible=false; };
-    const water=new Set([K.sea,K.deepSea,K.puffs,K.lipMesh,K.surf&&K.surf.spray,K.reflected].filter(Boolean));
+    const water=new Set([K.sea,K.deepSea,K.puffs,K.lipMesh,K.lipBody,K.surf&&K.surf.spray,K.reflected].filter(Boolean));
     if (want.has('sky')) off(K.sky);
     if (want.has('land')) { for (const c of K.scene.children) if (c!==K.waterGroup && c!==K.sky) off(c); if (K.coast && K.coast.parent===K.reflected) off(K.coast); }
     if (want.has('sea')) { off(K.sea); off(K.deepSea); }
-    if (want.has('lip')) off(K.lipMesh);
+    if (want.has('lip')) { off(K.lipMesh); off(K.lipBody); }      // lipBody: the sheet's depth-only body (tube s2e, 1 Jan)
     if (want.has('heap')) off(K.puffs);
     if (want.has('spray')) off(K.surf&&K.surf.spray);
     if (want.has('riders')) off(K.riders);
