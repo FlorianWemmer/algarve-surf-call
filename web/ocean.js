@@ -3677,7 +3677,36 @@ function meshInCells(T,geometry,nx,nz) {
   geometry.setIndex(new T.BufferAttribute(sorted,1));
 }
 
-// The scrub of the slopes, one body for each bush. Places are tried at random. In the shader the
+// A twig full of small leaves, seen from the front: how light each leaf is, how far out it sits, and where it covers.
+function twig(T) {
+  const n=256, data=new Uint8Array(4*n*n);
+  let seed=7;
+  const random=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
+  for (let j=0;j<4*n*n;j+=4) { data[j]=150; data[j+1]=110; }
+  for (let k=0;k<420;k++) {
+    // From the middle outwards, so that the outer leaves lie on top.
+    const out=.44*Math.sqrt((k+1)/420), turn=2.39996*k+.5*random(), lean=turn+1.5*(random()-.5), x=.5+out*Math.cos(turn), y=.5+out*Math.sin(turn);
+    const long=(.020+.022*random())*n, wide=long*(.34+.2*random()), light=255*(.45+.55*random()), c=Math.cos(lean), s=Math.sin(lean), r=Math.ceil(long+1);
+    for (let b=-r;b<=r;b++) for (let a=-r;a<=r;a++) {
+      const e=(1-Math.hypot((a*c+b*s)/long,(b*c-a*s)/wide))*wide+.5, px=Math.round(x*n)+a, py=Math.round(y*n)+b;
+      if (e<=0 || px<0 || py<0 || px>=n || py>=n) continue;
+      // A pale rib along the middle.
+      const at=4*(py*n+px), over=Math.min(1,e), rib=Math.abs(b*c-a*s)<.6 ? 22 : 0;
+      data[at]+=(Math.min(255,light+rib)-data[at])*over;
+      data[at+1]+=(255*Math.min(1,out/.44)-data[at+1])*over;
+      data[at+3]=Math.max(data[at+3],255*over);
+    }
+  }
+  const map=new T.DataTexture(data,n,n,T.RGBAFormat);
+  map.magFilter=T.LinearFilter;
+  map.minFilter=T.LinearMipmapLinearFilter;
+  map.generateMipmaps=true;
+  map.anisotropy=2;
+  map.needsUpdate=true;
+  return map;
+}
+
+// The scrub of the slopes, one crown for each bush. Places are tried at random. In the shader the
 // aerial photo decides what grows there: it shows a bush as a dark spot, and gives its colour.
 function* scrub(T,coast,fine) {
   const height=coast.geometry.userData.height, most=fine ? 64000 : 13000, reach=fine ? 560 : 380, at=new Float32Array(4*most);
@@ -3692,58 +3721,81 @@ function* scrub(T,coast,fine) {
     if (!(dx*dx+dz*dz<1.9)) continue;
     at.set([x,y,z,own],4*n++);
   }
-  const body=new T.IcosahedronGeometry(1,fine ? 1 : 0), geometry=new T.InstancedBufferGeometry(), v=new T.Vector3(), laid=new Float32Array(4*n);
-  inCells(T,geometry,n,8,8,i=>[at[4*i],at[4*i+2]],(i,box)=>{ for (const s of [-3,3]) box.expandByPoint(v.set(at[4*i]+s,at[4*i+1]+s,at[4*i+2]+s)); })
+  // A round crown of twigs: cards set all over a ball, most of them on its upper side, each turned its own way.
+  const cards=fine ? 14 : 8, corners=[], marks=[], faces=[], c=new T.Vector3(), u=new T.Vector3(), w=new T.Vector3();
+  for (let k=0;k<cards;k++) {
+    const y=1-1.25*(k+.5)/cards, a=2.39996*k, r=Math.sqrt(Math.max(0,1-y*y));
+    c.set(r*Math.cos(a),y,r*Math.sin(a));
+    u.set(random()-.5,random()-.5,random()-.5).cross(c).normalize();
+    w.crossVectors(c,u).addScaledVector(c,.9*(random()-.5)).normalize();
+    for (const [p,q] of [[-1,-1],[1,-1],[1,1],[-1,1]]) {
+      corners.push(...[0,1,2].map(d=>.56*c.getComponent(d)+.60*(p*u.getComponent(d)+q*w.getComponent(d))));
+      marks.push(.5+.5*p,.5+.5*q);
+    }
+    faces.push(4*k,4*k+1,4*k+2,4*k,4*k+2,4*k+3);
+  }
+  const geometry=new T.InstancedBufferGeometry(), v=new T.Vector3(), laid=new Float32Array(4*n);
+  inCells(T,geometry,n,8,8,i=>[at[4*i],at[4*i+2]],(i,box)=>{ for (const s of [-6,6]) box.expandByPoint(v.set(at[4*i]+s,at[4*i+1]+s,at[4*i+2]+s)); })
     .forEach((from,to)=>laid.set(at.subarray(4*from,4*from+4),4*to));
-  geometry.setAttribute('position',body.attributes.position);
+  geometry.setAttribute('position',new T.Float32BufferAttribute(corners,3));
+  geometry.setAttribute('uv',new T.Float32BufferAttribute(marks,2));
+  geometry.setIndex(faces);
   geometry.setAttribute('bush',new T.InstancedBufferAttribute(laid,4));
   geometry.instanceCount=n;
-  const bushes=new T.Mesh(geometry,new T.ShaderMaterial({uniforms:coast.material.uniforms,alphaToCoverage:true,vertexShader:`
+  const bushes=new T.Mesh(geometry,new T.ShaderMaterial({uniforms:{...coast.material.uniforms,sprig:{value:scrub.twig??=twig(T)}},side:T.DoubleSide,alphaToCoverage:true,vertexShader:`
       attribute vec4 bush;
       uniform sampler2D ortho;
       uniform vec4 bedFrame;
       uniform float mapped, tide;
-      varying vec3 point, axis, tint, leaf;
+      varying vec3 point, axis, tint, within;
+      varying vec2 mark;
       varying float high;
       void main(){
-        vec2 uv=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bush.xz+vec2(0.,29.))/1600.;
-        vec3 seen=textureLod(ortho,uv,1.).rgb, around=textureLod(ortho,uv,5.).rgb;
+        vec2 place=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bush.xz+vec2(0.,29.))/1600.;
+        vec3 seen=textureLod(ortho,place,1.).rgb, around=textureLod(ortho,place,5.).rgb;
         float light=dot(seen,vec3(.3,.59,.11)), wide=dot(around,vec3(.3,.59,.11));
         // Dark and no greyer than its surroundings: a plant. The shadow of a wall is blue.
         float grows=mapped*(1.-smoothstep(.33,.47,light))*smoothstep(-.035,.015,seen.g-seen.b)*(1.-smoothstep(.02,.09,light-wide));
         vec4 eye=viewMatrix*modelMatrix*vec4(bush.xyz,1.);
-        float size=(.32+.78*bush.w*bush.w*bush.w)*smoothstep(.15,.55,grows)*(1.-smoothstep(560.,720.,-eye.z));
+        // The darker the photo, the closer they stand, until their crowns meet.
+        float size=(.36+.84*bush.w*bush.w*bush.w)*(1.+.75*(1.-smoothstep(.12,.34,light)))*smoothstep(.15,.55,grows)*(1.-smoothstep(560.,720.,-eye.z));
         gl_Position=vec4(2.,2.,2.,1.);
-        point=vec3(0.); axis=vec3(0.,1.,0.); tint=vec3(0.); leaf=vec3(0.); high=0.;
+        point=vec3(0.); axis=vec3(0.,1.,0.); tint=vec3(0.); mark=vec2(0.); within=vec3(0.); high=0.;
         if(size<.08) return;
         float turn=bush.w*47., c=cos(turn), s=sin(turn);
         // No two alike: each leans and bulges its own way.
-        vec3 lump=position*(1.+.22*sin(position.yzx*4.7+bush.w*31.)+.16*sin(position.zxy*7.9-bush.w*57.));
+        vec3 lump=position*(1.+.20*sin(position.yzx*2.7+bush.w*31.)+.14*sin(position.zxy*3.9-bush.w*57.));
         lump.xz=mat2(c,s,-s,c)*lump.xz;
         vec3 wide_=vec3(1.25+.5*fract(bush.w*13.7),.62+.5*fract(bush.w*7.3),1.15);
         point=(modelMatrix*vec4(bush.xyz+size*(lump*wide_+vec3(0.,.22,0.)),1.)).xyz-vec3(0.,tide,0.);
         axis=normalize(lump/wide_);
         high=clamp(.5+.5*lump.y,0.,1.);
-        leaf=bush.xyz+size*lump;
+        within=position;
+        mark=uv;
+        // Grey-green rockrose, dark lentisk, yellowish broom, and here and there a dry one.
+        float kind=fract(bush.w*23.1);
         vec3 photo=clamp((seen-.12)*vec3(1.13,1.12,1.06),0.,1.);
-        tint=mix(photo,vec3(.235,.255,.145),.42)*(.80+.55*fract(bush.w*23.1));
+        vec3 green=mix(mix(vec3(.175,.200,.120),vec3(.235,.245,.175),smoothstep(.2,.5,kind)),vec3(.275,.265,.165),smoothstep(.66,.86,kind));
+        green=mix(green,vec3(.31,.26,.19),smoothstep(.94,.97,kind));
+        tint=mix(photo,green,.66)*(.82+.42*fract(bush.w*71.3));
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,fragmentShader:atmosphere+light+landLight+`
-      uniform sampler2D foamTile;
-      varying vec3 point, axis, tint, leaf;
+      uniform sampler2D sprig;
+      varying vec3 point, axis, tint, within;
+      varying vec2 mark;
       varying float high;
       void main(){
-        float away=length(cameraPosition-point);
-        vec3 a=texture2D(foamTile,leaf.xz*.9+leaf.y*.37).rgb, b=texture2D(foamTile,leaf.zy*1.7+leaf.x*.5).rgb;
-        float near=1.-smoothstep(30.,160.,away);
-        vec3 n=normalize(axis+near*1.1*vec3(a.r-.5,b.g-.5,a.b-.5)+vec3(0.,.25,0.));
-        vec3 v=normalize(cameraPosition-point);
-        // Leaves let the rim thin out.
-        float edge=dot(normalize(axis),v), alpha=smoothstep(.02,.30,edge+.55*(a.b-.45)+.35*(b.r-.5));
+        vec4 twigs=texture2D(sprig,mark);
+        // Smaller levels of the picture mix leaves and gaps. Cut them where half is leaf, so a bush keeps its
+        // body far off, over about a pixel.
+        float alpha=clamp((twigs.a-.38)/max(.02,fwidth(twigs.a))+.5,0.,1.);
         if(alpha<.1) discard;
+        // Lit as the round crown it is part of, each leaf a little its own way.
+        vec3 n=normalize(normalize(axis)+.55*vec3(twigs.r-.72,.35,.72-twigs.r));
         // Leaves pass on a tenth of the sun to their shaded side.
         float open=visibilityAt(point,normalize(axis)), direct=directSun*max(0.,.10+.90*dot(n,sunDir))*open;
-        vec3 colour=tint*mix(.42,1.12,high*high)*(1.+near*.7*(a.g-.5));
+        // The inside of the crown lies in the shade of the rest.
+        vec3 colour=tint*mix(.34,1.10,high)*mix(.86,1.62,smoothstep(.50,.95,length(within)))*(.62+.60*twigs.r)*mix(.72,1.,twigs.g);
         colour*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]*mix(1.,.70+.14*n.y,sceneTint[8].x),vec3(.80,.72,.50),direct,n.y,.12,dot(n,sunDir));
         gl_FragColor=vec4(air(colour,point,1.),alpha);
       }`}));
@@ -5089,6 +5141,10 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         // and add what one of its pixels cannot hold: stones, joints and twigs.
         vec3 shown=pow(cover,vec3(1.22))*.90;
         float close=1.-smoothstep(180.,620.,eyeRange);
+        // Between the pixels of the photo, a hand wide, lie litter, stones and tufts: the white grain at six
+        // and at twenty centimetres. Its mipmaps fade it where a pixel holds more.
+        float litter=textureGrad(grain,bed.xz/15.+.3,dx.xz/15.,dy.xz/15.).g-.5, tufts=textureGrad(grain,bed.zx/51.+.7,dx.zx/51.,dy.zx/51.).r-.5;
+        shown*=1.+smoothstep(.55,.85,up)*(.34*litter+(.20+.30*leafy)*tufts);
         shown*=1.+close*(.20*(grit.g-.5)+.30*(chips.b-.5)+1.1*leafy*(texture2D(foamTile,bed.xz*.31).g-.5)+(1.-leafy)*(1.-smoothstep(.66,.95,up))*(.85*(bed3.y-.45)+.22*(bed3.x-1.6)));
         colour=mix(colour,shown,.96*pictured)*mix(1.,speckle,earth);
         // The photo has one pixel in 1.5 m and lies almost edge on from the
@@ -9271,12 +9327,16 @@ function oceanScene(T, canvas, opened, createRenderer) {
     const from=performance.now();
     renderer.done().then(()=>{ const ms=performance.now()-from; work_=work_ ? work_+(ms-work_)*.35 : ms; timed++; });
   }
-  let seen=0, late=0, calm=0, steady=0, retries=2, patience=8, probing=false;
+  let judged=0, settling=0, seen=0, late=0, calm=0, steady=0, retries=2, patience=8, probing=false;
   function tuneResolution(dt) {
     // Exclude the short two-pass handoff from the single-scene budget, and
     // the moments after a beach has loaded while its shaders compile.
     // Camera gestures also draw continuously. Visibility changes reset previous.
     if (!moving || flight || overview.detail.value<1 || !previous || dt>500 || previous<calm) { seen=late=0; return; }
+    // A new size takes some frames to set up, and those come late. Counted, they led to the next
+    // smaller size at once, and so on down to the smallest.
+    if (pixelBudget!==judged) { judged=pixelBudget; settling=30; }
+    if (settling>0) { settling--; seen=late=0; return; }
     // Count missed refreshes. Alternating long and short frames judder just
     // as much as a run of long ones.
     seen++;
@@ -9298,7 +9358,8 @@ function oceanScene(T, canvas, opened, createRenderer) {
       if (pixelBudget>fair) {
         // Remember what was too much, so the size does not swing back.
         ceiling=Math.max(fair,pixelBudget*.86);
-        pixelBudget=Math.max(fair,pixelBudget*.74);
+        // A computer has pictures to put together from fewer pixels, and one step is often enough.
+        pixelBudget=volume ? ceiling : Math.max(fair,pixelBudget*.74);
       } else if (seaGrid.dense) seaGrid.lighten();
       else if (beat<20) beat=32;
       else if (pixelBudget>least) pixelBudget=ceiling=Math.max(least,pixelBudget*.75);
@@ -9306,7 +9367,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       steady++;
       // With time to spare it may go fast, until a size has failed once: after that each attempt waits longer.
       const spare=volume && beat<20 && timed>2 && work_<9 && patience===8;
-      if (steady%(spare ? 2 : patience)===0 && ceiling<most) { ceiling=Math.min(most,ceiling*1.35); probing=true; }
+      if (steady%(spare ? 2 : patience)===0 && ceiling<most) { ceiling=Math.min(most,ceiling*(volume && patience>8 ? 1.1 : 1.35)); probing=true; }
       if (beat>20 && retries) {
         // The machine may only have been busy. Try full motion again.
         if (steady>=8) { retries--; steady=0; beat=10.5; }

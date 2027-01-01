@@ -47,8 +47,7 @@ struct V{@builtin(position) at:vec4f,@location(0) uv:vec2f};
 // Level by level a picture keeps its rows, on the canvas the first row is the top.
 @fragment fn half(p:V)->@location(0) vec4f{return textureSampleLevel(source,soft,vec2f(p.uv.x,1.-p.uv.y),0.);}
 @fragment fn turn(p:V)->@location(0) vec4f{return textureLoad(source,vec2i(vec2f(textureDimensions(source))*p.uv),0);}`;
-// Every second pixel of every second row. What reads the depth is soft, and a graphics card that draws in
-// tiles, as in a phone or an Apple laptop, took almost as long to write all of it as to draw the scene.
+// Every second pixel of every second row. What reads the depth is soft and needs no more.
 const NEAREST_DEPTH=`
 @group(0) @binding(0) var source:texture_depth_multisampled_2d;
 @vertex fn v(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{return vec4f(vec2f(f32((i<<1)&2),f32(i&2))*2.-1.,0.,1.);}
@@ -537,7 +536,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
       else if (g.index) {
         const b=upload(g.index,true);
         pass.setIndexBuffer(b.gpu,b.format);
-        if (parts) for (const part of parts) pass.drawIndexed(part.count,count,part.start);
+        if (parts) for (const part of parts) g.isInstancedBufferGeometry ? pass.drawIndexed(g.index.count,part.count,0,0,part.start) : pass.drawIndexed(part.count,count,part.start);
         else pass.drawIndexed(Math.min(g.index.count-range.start,range.count),count,range.start);
       } else if (parts) for (const part of parts) pass.draw(position.count,part.count,0,part.start);
       else pass.draw(Math.min(position.count-range.start,range.count),count,range.start);
