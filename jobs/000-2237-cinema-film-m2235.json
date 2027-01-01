@@ -1,0 +1,344 @@
+{
+ "note": "Cinema critic film (m2235): main 073c64a1 + the measure-only film hook (333cfc8d: 'film=1' starts the film, 'ride=1' films the rides alone), JS only, no translation. Rides of 7 beaches on phone (dpr 2) and desk, 440 frames at 50 ms (every tenth kept: 0.5 s of film, 0.29 s of wave); the whole film (views and ride) on phone, 400 frames at 100 ms. Raw only. For cinema-critic-2 (peel vs close-out, lip, foam, lines from above, grade, framing).",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "cine-m2235-ride-phone-arrifana",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "arrifana?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/phone/arrifana.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-desk-arrifana",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "arrifana?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/desk/arrifana.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-phone-zavial-beach",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "zavial-beach?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/phone/zavial-beach.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-desk-zavial-beach",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "zavial-beach?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/desk/zavial-beach.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-phone-ponta-ruiva",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "ponta-ruiva?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/phone/ponta-ruiva.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-desk-ponta-ruiva",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "ponta-ruiva?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/desk/ponta-ruiva.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-phone-praia-da-rocha",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "praia-da-rocha?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/phone/praia-da-rocha.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-desk-praia-da-rocha",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "praia-da-rocha?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/desk/praia-da-rocha.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-phone-amado",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "amado?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/phone/amado.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-desk-amado",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "amado?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/desk/amado.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-phone-tonel",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "tonel?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/phone/tonel.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-desk-tonel",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "tonel?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/desk/tonel.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-phone-beliche",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "beliche?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/phone/beliche.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-ride-desk-beliche",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "beliche?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 440,
+    "step": 50
+   },
+   "out": "m2235/ride/desk/beliche.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-full-phone-arrifana",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 400,
+    "step": 100
+   },
+   "out": "m2235/full/phone/arrifana.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-full-phone-zavial-beach",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "zavial-beach?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 400,
+    "step": 100
+   },
+   "out": "m2235/full/phone/zavial-beach.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-full-phone-ponta-ruiva",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "ponta-ruiva?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 400,
+    "step": 100
+   },
+   "out": "m2235/full/phone/ponta-ruiva.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-full-phone-praia-da-rocha",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "praia-da-rocha?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 400,
+    "step": 100
+   },
+   "out": "m2235/full/phone/praia-da-rocha.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-full-phone-amado",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "amado?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 400,
+    "step": 100
+   },
+   "out": "m2235/full/phone/amado.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-full-phone-tonel",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "tonel?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 400,
+    "step": 100
+   },
+   "out": "m2235/full/phone/tonel.png",
+   "timeout": 420
+  },
+  {
+   "name": "cine-m2235-full-phone-beliche",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "beliche?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 400,
+    "step": 100
+   },
+   "out": "m2235/full/phone/beliche.png",
+   "timeout": 420
+  }
+ ]
+}
