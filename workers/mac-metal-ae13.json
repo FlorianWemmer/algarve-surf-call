@@ -2,7 +2,7 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T18:57:55Z",
+ "beat": "2027-01-01T18:58:40Z",
  "free_gb": 189,
  "gpu_now": 0,
  "gpu_10min": 21,
@@ -11,7 +11,7 @@
  "uploading": [
   {
    "id": "007cd-parts-hidden",
-   "up": 2,
+   "up": 3,
    "parts": 4
   },
   {
