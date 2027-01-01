@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:27:58Z",
+ "beat": "2027-01-01T19:28:46Z",
  "free_gb": 186,
- "gpu_now": 19,
- "gpu_10min": 12,
+ "gpu_now": 73,
+ "gpu_10min": 16,
  "hold": null,
  "running": [
-  {
-   "id": "007aca-foam-ripe-gate",
-   "since": "2027-01-01T19:26:43Z",
-   "stage": "pictures",
-   "done": 24,
-   "total": 24,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "007ci-face-chop",
    "since": "2027-01-01T19:26:43Z",
@@ -29,13 +20,28 @@
   {
    "id": "007cr-arrifana-dbg15",
    "since": "2027-01-01T19:26:43Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "commit",
+   "done": 11,
    "total": 11,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "007aao9-s5",
+   "since": "2027-01-01T19:28:31Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 62,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "007aca-foam-ripe-gate",
+   "up": 1,
+   "parts": 6
+  }
+ ],
  "upload_trouble": null
 }

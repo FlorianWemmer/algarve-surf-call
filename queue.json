@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-01T19:27:58Z",
+ "updated": "2027-01-01T19:28:46Z",
  "disk_free_gb": 186,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:27:58Z",
+   "beat": "2027-01-01T19:28:46Z",
    "free_gb": 186,
-   "gpu_now": 19,
-   "gpu_10min": 12,
+   "gpu_now": 73,
+   "gpu_10min": 16,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "007aca-foam-ripe-gate",
-   "since": "2027-01-01T19:26:43Z",
-   "stage": "pictures",
-   "done": 24,
-   "total": 24,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "007ci-face-chop",
    "since": "2027-01-01T19:26:43Z",
@@ -37,30 +27,46 @@
   {
    "id": "007cr-arrifana-dbg15",
    "since": "2027-01-01T19:26:43Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "commit",
+   "done": 11,
    "total": 11,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007aao9-s5",
+   "since": "2027-01-01T19:28:31Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 62,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
+ "waiting": [],
+ "uploading": [
   {
-   "id": "007aao9-s5",
-   "kind": "pictures",
-   "total": 60,
-   "pictures": 60,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ],
-   "note": "try 1, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': SSL connection timeou"
+   "id": "007aca-foam-ripe-gate",
+   "up": 1,
+   "parts": 6,
+   "worker": "mac-metal-ae13"
   }
  ],
- "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T19:28:31Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 108,
+   "ok": 24,
+   "total": 24,
+   "result": "24/24 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "007aca-foam-ripe-gate"
+  },
   {
    "at": "2027-01-01T19:21:30Z",
    "worker": "mac-metal-ae13",
@@ -567,19 +573,6 @@
    "uploaded": true,
    "commit": "9f75eefd6792eb45cd9c0b3fb808de38b0f02c9c",
    "id": "007cc-face-texture"
-  },
-  {
-   "at": "2027-01-01T18:13:49Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 18,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "e7d354f35ea45f00f0d83f37edc9445aa673771e",
-   "id": "007cg-lip-two-films"
   }
  ]
 }
