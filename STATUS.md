@@ -5,21 +5,21 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:26 | 166 GB | 78 %, 65 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:26 | 166 GB | 44 %, 67 % | working |
 
 ## Running (6)
 
 - **000-0-1-2315-sand** 30 of 30, shaders, since 23:18, mac-metal-ae13
 - **000-0-1-2321-reform-gate** 65 of 65 LARGE, shaders, since 23:18, mac-metal-ae13
-- **000-0-2259-shoulder-ease** 80 of 80 LARGE, pictures, since 23:18, mac-metal-ae13
+- **000-0-2259-shoulder-ease** 80 of 80 LARGE, shaders, since 23:18, mac-metal-ae13
 - **000-0-2259z-foamlook-rhythm** 112 of 112 LARGE, shaders, since 23:18, mac-metal-ae13
 - **000-0-0-232224-xl-sea-rider-smear** 1 of 1, shaders, since 23:24, mac-metal-ae13
-- **000-0-1-2323-reform-gate2** 3 of 69 LARGE, pictures, since 23:25, mac-metal-ae13
+- **000-0-1-2323-reform-gate2** 34 of 69 LARGE, pictures, since 23:25, mac-metal-ae13
 
 ## Waiting (21), in order
 
 1. 000-0-1-2325-lip-arc: 35 pictures
-2. 000-0-1-2330-lcol-main: 72 pictures LARGE
+2. 000-0-1-2330-lcol-main: 144 pictures LARGE
 3. 000-0-2300-shoulder-cuts2: other
 4. 000-0-2320-translate-film-ride4: other
 5. 000-0-2325-tube-flap: 5 pictures
@@ -42,19 +42,17 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-2231-peel-wavecheck: 2 of 5 parts
-- 000-0-2258-aerial-v2: 7 of 17 parts
-- 000-0-2258-t37-holes: 0 of 15 parts
+- 000-0-2258-t37-holes: 6 of 15 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 000-0-2258-t37-holes | 01-01 23:25 | 7 min | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 66.5 s | not yet |
-| 000-0-2231-peel-wavecheck | 01-01 23:24 | 27 min | wavecheck, 7 cases | not yet |
+| 000-0-2231-peel-wavecheck | 01-01 23:24 | 27 min | wavecheck, 7 cases | yes |
 | 000-0-1-2248-lip-crater | 01-01 23:18 | 10 min | 40/40 ok, JOBS 6, adapter apple/metal-3, render mean 11.8 s | yes |
 | 000-0-1-2249-lip-cavity | 01-01 23:18 | 10 min | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 9.1 s | yes |
-| 000-0-2258-aerial-v2 | 01-01 23:18 | 7 min | 133/133 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s | not yet |
+| 000-0-2258-aerial-v2 | 01-01 23:18 | 7 min | 133/133 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s | yes |
 | 000-0-0-231500-xl-foamlook-c3m | 01-01 23:18 | 2 min | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0-1-2312-lip-cav2 | 01-01 23:18 | 8 min | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 7.2 s | yes |
 | 000-0-1-2308-reform-track | 01-01 23:15 | 5 min | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 55.0 s | yes |

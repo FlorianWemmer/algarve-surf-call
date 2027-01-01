@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:26:24Z",
+ "beat": "2027-01-01T23:26:59Z",
  "free_gb": 166,
- "gpu_now": 78,
- "gpu_10min": 65,
+ "gpu_now": 44,
+ "gpu_10min": 67,
  "hold": null,
  "running": [
   {
@@ -29,7 +29,7 @@
   {
    "id": "000-0-2259-shoulder-ease",
    "since": "2027-01-01T23:18:35Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 80,
    "total": 80,
    "large": true,
@@ -57,7 +57,7 @@
    "id": "000-0-1-2323-reform-gate2",
    "since": "2027-01-01T23:25:45Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 34,
    "total": 69,
    "large": true,
    "exclusive": false
@@ -65,18 +65,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-2231-peel-wavecheck",
-   "up": 2,
-   "parts": 5
-  },
-  {
-   "id": "000-0-2258-aerial-v2",
-   "up": 7,
-   "parts": 17
-  },
-  {
    "id": "000-0-2258-t37-holes",
-   "up": 0,
+   "up": 6,
    "parts": 15
   }
  ],
