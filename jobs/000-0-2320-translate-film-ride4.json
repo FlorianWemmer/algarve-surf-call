@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (sky builder): gpu/film-meas-ride4, the ride grade (cf8aa58e) on main 3e6384c7a with the film measurement hook, for before/after films at the same forecast. Measurement only, never for main.",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/film-meas-ride4", "keep": true}
+ ]
+}
