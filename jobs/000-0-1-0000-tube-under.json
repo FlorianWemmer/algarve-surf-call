@@ -1,0 +1,118 @@
+{
+ "note": "Tube builder: the sheet's own light dimmed where the eye sees its underside (floor .7/.5/.3), for the lip flap inside the Arrifana barrel (cinema critic 1a: 24 L* over the tube wall, photos +4..+20). Film on d1cb5844 + trials (every tenth frame; 290 frames the flap), and 7 colour views on main f4b1a44 against the trials on it. Raw only.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 295,
+    "step": 100
+   },
+   "name": "under-film",
+   "build": [
+    "03d12e62456e5ca8221e4f61972d045de3c05ad5",
+    "e43c5686f678b4a74aa3bc5ef22cc0479d7b2046",
+    "4259c6921307946735394cad4637406d970031a8"
+   ],
+   "out": "flap/phone/arrifana.png"
+  },
+  {
+   "name": "amaclose-at-1.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/amado-at-1.5.png",
+   "build": [
+    "f4b1a443412fefdc0ffaacfdb50f6d2efcc222c0",
+    "b7a4d09f251ba4e0258c4d9cbc9c2ca2b0b1c183",
+    "50e26c047288e323a133554db743dfecf7873062",
+    "aa6f54add8428c73d233a365f7307ca6a10eef12"
+   ]
+  },
+  {
+   "name": "zavclose-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "out": "close/zavial-at-0.5.png",
+   "build": [
+    "f4b1a443412fefdc0ffaacfdb50f6d2efcc222c0",
+    "b7a4d09f251ba4e0258c4d9cbc9c2ca2b0b1c183",
+    "50e26c047288e323a133554db743dfecf7873062",
+    "aa6f54add8428c73d233a365f7307ca6a10eef12"
+   ]
+  },
+  {
+   "name": "zavclose-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "out": "close/zavial-at-1.5.png",
+   "build": [
+    "f4b1a443412fefdc0ffaacfdb50f6d2efcc222c0",
+    "b7a4d09f251ba4e0258c4d9cbc9c2ca2b0b1c183",
+    "50e26c047288e323a133554db743dfecf7873062",
+    "aa6f54add8428c73d233a365f7307ca6a10eef12"
+   ]
+  },
+  {
+   "name": "phone3-amado",
+   "route": "amado?h=16",
+   "out": "phone3/amado.png",
+   "build": [
+    "f4b1a443412fefdc0ffaacfdb50f6d2efcc222c0",
+    "b7a4d09f251ba4e0258c4d9cbc9c2ca2b0b1c183",
+    "50e26c047288e323a133554db743dfecf7873062",
+    "aa6f54add8428c73d233a365f7307ca6a10eef12"
+   ]
+  },
+  {
+   "name": "phone3-tonel",
+   "route": "tonel?h=16",
+   "out": "phone3/tonel.png",
+   "build": [
+    "f4b1a443412fefdc0ffaacfdb50f6d2efcc222c0",
+    "b7a4d09f251ba4e0258c4d9cbc9c2ca2b0b1c183",
+    "50e26c047288e323a133554db743dfecf7873062",
+    "aa6f54add8428c73d233a365f7307ca6a10eef12"
+   ]
+  },
+  {
+   "name": "phone3-arrifana",
+   "route": "arrifana?h=11",
+   "out": "phone3/arrifana.png",
+   "build": [
+    "f4b1a443412fefdc0ffaacfdb50f6d2efcc222c0",
+    "b7a4d09f251ba4e0258c4d9cbc9c2ca2b0b1c183",
+    "50e26c047288e323a133554db743dfecf7873062",
+    "aa6f54add8428c73d233a365f7307ca6a10eef12"
+   ]
+  },
+  {
+   "name": "desk-amado",
+   "route": "amado?h=16",
+   "size": "1440x900",
+   "out": "desk/amado.png",
+   "build": [
+    "f4b1a443412fefdc0ffaacfdb50f6d2efcc222c0",
+    "b7a4d09f251ba4e0258c4d9cbc9c2ca2b0b1c183",
+    "50e26c047288e323a133554db743dfecf7873062",
+    "aa6f54add8428c73d233a365f7307ca6a10eef12"
+   ]
+  }
+ ]
+}
