@@ -1,0 +1,155 @@
+{
+ "note": "Evening sky before sunset on main: origin/main against gpu/dusk-main (main + the warm grey horizon and pale blue-violet band until the sun is down). Hour 17, 9 views each. JS only; at 12 degrees and up the light is identical to the last digit. 18 views, raw.",
+ "defaults": {
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "dmain-main-phone3-amado",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "main/phone3/amado.png",
+   "dpr": 3
+  },
+  {
+   "name": "dmain-main-desk-amado",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "main/desk/amado.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dmain-main-phone3-arrifana",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "main/phone3/arrifana.png",
+   "dpr": 3
+  },
+  {
+   "name": "dmain-main-desk-arrifana",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "main/desk/arrifana.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dmain-main-phone3-zavial-point",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "zavial-point?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "main/phone3/zavial-point.png",
+   "dpr": 3
+  },
+  {
+   "name": "dmain-main-phone3-tonel",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "tonel?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "main/phone3/tonel.png",
+   "dpr": 3
+  },
+  {
+   "name": "dmain-main-desk-tonel",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "tonel?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "main/desk/tonel.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dmain-main-phone3-beliche",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "main/phone3/beliche.png",
+   "dpr": 3
+  },
+  {
+   "name": "dmain-main-desk-beliche",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "main/desk/beliche.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dmain-dmain-phone3-amado",
+   "build": "478583cff484e90dbfc7c778886ae1dce1d45e4e",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dmain/phone3/amado.png",
+   "dpr": 3
+  },
+  {
+   "name": "dmain-dmain-desk-amado",
+   "build": "478583cff484e90dbfc7c778886ae1dce1d45e4e",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dmain/desk/amado.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dmain-dmain-phone3-arrifana",
+   "build": "478583cff484e90dbfc7c778886ae1dce1d45e4e",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dmain/phone3/arrifana.png",
+   "dpr": 3
+  },
+  {
+   "name": "dmain-dmain-desk-arrifana",
+   "build": "478583cff484e90dbfc7c778886ae1dce1d45e4e",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dmain/desk/arrifana.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dmain-dmain-phone3-zavial-point",
+   "build": "478583cff484e90dbfc7c778886ae1dce1d45e4e",
+   "route": "zavial-point?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dmain/phone3/zavial-point.png",
+   "dpr": 3
+  },
+  {
+   "name": "dmain-dmain-phone3-tonel",
+   "build": "478583cff484e90dbfc7c778886ae1dce1d45e4e",
+   "route": "tonel?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dmain/phone3/tonel.png",
+   "dpr": 3
+  },
+  {
+   "name": "dmain-dmain-desk-tonel",
+   "build": "478583cff484e90dbfc7c778886ae1dce1d45e4e",
+   "route": "tonel?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dmain/desk/tonel.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dmain-dmain-phone3-beliche",
+   "build": "478583cff484e90dbfc7c778886ae1dce1d45e4e",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dmain/phone3/beliche.png",
+   "dpr": 3
+  },
+  {
+   "name": "dmain-dmain-desk-beliche",
+   "build": "478583cff484e90dbfc7c778886ae1dce1d45e4e",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dmain/desk/beliche.png",
+   "size": "1440x900"
+  }
+ ]
+}
