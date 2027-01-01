@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:02:41Z",
- "free_gb": 187,
- "gpu_now": 63,
- "gpu_10min": 38,
+ "beat": "2027-01-01T22:03:30Z",
+ "free_gb": 186,
+ "gpu_now": 76,
+ "gpu_10min": 41,
  "hold": null,
  "running": [
   {
@@ -18,21 +18,21 @@
    "exclusive": false
   },
   {
-   "id": "007aao12-lipcolour",
-   "since": "2027-01-01T21:59:49Z",
-   "stage": "pictures",
-   "done": 39,
-   "total": 39,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "007fg-foamlook-7",
    "since": "2027-01-01T22:00:09Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 67,
    "total": 92,
    "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-220233-xl-age-main",
+   "since": "2027-01-01T22:03:15Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
    "exclusive": false
   }
  ],
