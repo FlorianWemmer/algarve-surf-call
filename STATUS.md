@@ -5,15 +5,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:38 | 21:45 | 192 GB | 32 %, 52 % | PAUSE: update of farm.py |
+| mac-metal-ae13 | metal | 2027-01-01 21:38 | 21:45 | 192 GB | 44 %, 51 % | PAUSE: update of farm.py |
 
 ## Running (1)
 
 - **007cv4-wavecheck-back** wavecheck, since 21:44, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (2), in order
 
-1. 007cx-lip-split: 134 pictures LARGE
+1. 007cn-swell-backs-gate: 32 pictures
+2. 007cx-lip-split: 134 pictures LARGE
 
 ## Pictures going up
 
