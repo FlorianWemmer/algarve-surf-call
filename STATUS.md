@@ -5,12 +5,12 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 15:49 | 16:03 | 209 GB | 83 %, 37 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 15:49 | 16:03 | 209 GB | 90 %, 40 % | working |
 
 ## Running (2)
 
 - **007aaz-foam-e2-relief-shore** 42 of 42, shaders, since 15:59, mac-metal-ae13
-- **007aay-ww-lobes-e2** 28 of 44, pictures, since 16:00, mac-metal-ae13
+- **007aay-ww-lobes-e2** 44 of 44, shaders, since 16:00, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -18,10 +18,7 @@ Nothing.
 
 ## Pictures going up
 
-- 007aam9-tube-r9x: 3 of 4 parts
-- 007le-lip-tube3-midlab: 0 of 1 parts
-- 007lf-lip-span: 0 of 2 parts
-- 007ld-ww-r7b: 0 of 9 parts
+- 007ld-ww-r7b: 1 of 9 parts
 - 007bm-sea-r9f-sweep-b: 0 of 14 parts
 - 007be-far2-fade: 0 of 8 parts
 - 021-shape-bend: 0 of 2 parts
@@ -34,6 +31,6 @@ Nothing.
 | 021-shape-bend | 01-01 15:56 | 78 s | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 6.4 s | not yet |
 | 007bm-sea-r9f-sweep-b | 01-01 15:54 | 5 min | 56/56 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s | not yet |
 | 007ld-ww-r7b | 01-01 15:54 | 5 min | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 15.2 s | not yet |
-| 007lf-lip-span | 01-01 15:53 | 75 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | not yet |
-| 007le-lip-tube3-midlab | 01-01 15:52 | 2 min | 4/4 ok, JOBS 6, adapter apple/metal-3 | not yet |
-| 007aam9-tube-r9x | 01-01 15:50 | 69 s | 10/10 ok, JOBS 6, adapter apple/metal-3, render mean 7.8 s | not yet |
+| 007lf-lip-span | 01-01 15:53 | 75 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | yes |
+| 007le-lip-tube3-midlab | 01-01 15:52 | 2 min | 4/4 ok, JOBS 6, adapter apple/metal-3 | yes |
+| 007aam9-tube-r9x | 01-01 15:50 | 69 s | 10/10 ok, JOBS 6, adapter apple/metal-3, render mean 7.8 s | yes |
