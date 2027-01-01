@@ -1,39 +1,32 @@
 {
- "updated": "2027-01-01T15:59:27Z",
- "disk_free_gb": 211,
+ "updated": "2027-01-01T16:00:02Z",
+ "disk_free_gb": 210,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T15:49:10Z",
-   "beat": "2027-01-01T15:59:27Z",
-   "free_gb": 211,
-   "gpu_now": 9,
-   "gpu_10min": 33,
+   "beat": "2027-01-01T16:00:02Z",
+   "free_gb": 210,
+   "gpu_now": 24,
+   "gpu_10min": 32,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "007aaz-foam-e2-relief-shore",
+   "since": "2027-01-01T15:59:34Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 42,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [
-  {
-   "id": "0-old-0037",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0-old-0038",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0-old-0039",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0-old-0040",
    "up": 0,
