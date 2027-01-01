@@ -1,0 +1,111 @@
+{
+ "note": "vivid .95 on top of the sky chroma (gpu/vivid-95 on gpu/sky-v1 6f2afa40), JS only. 10 default views; base: sky-v1 frames of 000-2146.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "vivid95-phone3-zavial",
+   "build": [
+    "origin/gpu/vivid-95"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "v95/phone3/zavial.png"
+  },
+  {
+   "name": "vivid95-phone3-amado",
+   "build": [
+    "origin/gpu/vivid-95"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "v95/phone3/amado.png"
+  },
+  {
+   "name": "vivid95-phone3-arrifana",
+   "build": [
+    "origin/gpu/vivid-95"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "v95/phone3/arrifana.png"
+  },
+  {
+   "name": "vivid95-phone3-tonel",
+   "build": [
+    "origin/gpu/vivid-95"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "v95/phone3/tonel.png"
+  },
+  {
+   "name": "vivid95-phone3-beliche",
+   "build": [
+    "origin/gpu/vivid-95"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "v95/phone3/beliche.png"
+  },
+  {
+   "name": "vivid95-desk-zavial",
+   "build": [
+    "origin/gpu/vivid-95"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "v95/desk/zavial.png"
+  },
+  {
+   "name": "vivid95-desk-amado",
+   "build": [
+    "origin/gpu/vivid-95"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "v95/desk/amado.png"
+  },
+  {
+   "name": "vivid95-desk-arrifana",
+   "build": [
+    "origin/gpu/vivid-95"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "v95/desk/arrifana.png"
+  },
+  {
+   "name": "vivid95-desk-tonel",
+   "build": [
+    "origin/gpu/vivid-95"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "v95/desk/tonel.png"
+  },
+  {
+   "name": "vivid95-desk-beliche",
+   "build": [
+    "origin/gpu/vivid-95"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "v95/desk/beliche.png"
+  }
+ ]
+}
