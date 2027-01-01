@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:21 | 209 GB | 3 %, 25 % | idle |
+| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:21 | 209 GB | 3 %, 24 % | idle |
 
 ## Running (0)
 
@@ -17,7 +17,7 @@ Nothing.
 
 ## Pictures going up
 
-- 007aan2-tube-r9x-variants: 1 of 7 parts
+- 007aan2-tube-r9x-variants: 3 of 7 parts
 - 007aba-ww-lobes-e2: 0 of 11 parts
 - 007be-far3-fade-depth: 0 of 7 parts
 - 021-shape-bend: 0 of 2 parts
