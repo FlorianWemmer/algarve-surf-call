@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T21:49:21Z",
+ "beat": "2027-01-01T21:49:56Z",
  "free_gb": 190,
- "gpu_now": 83,
- "gpu_10min": 87,
+ "gpu_now": 69,
+ "gpu_10min": 85,
  "hold": null,
  "running": [
   {
@@ -20,7 +20,7 @@
   {
    "id": "007cn-swell-backs-gate",
    "since": "2027-01-01T21:46:37Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 33,
    "total": 33,
    "large": false,
@@ -30,7 +30,7 @@
    "id": "007cx-lip-split",
    "since": "2027-01-01T21:46:37Z",
    "stage": "pictures",
-   "done": 79,
+   "done": 134,
    "total": 134,
    "large": true,
    "exclusive": false
