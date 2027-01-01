@@ -10,6 +10,12 @@
  },
  "jobs": [
   {
+   "name": "translate-103652d",
+   "type": "translate",
+   "build": "103652d086af739f927379084deda0986e41e0c0",
+   "keep": true
+  },
+  {
    "name": "zavial0101-at-2.5",
    "route": "zavial-point?h=15",
    "clock": "2027-01-01T15:00",
