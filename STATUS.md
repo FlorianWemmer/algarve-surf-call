@@ -5,15 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:39 | 176 GB | 77 %, 37 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:39 | 176 GB | 77 %, 40 % | working |
 
 ## Running (6)
 
 - **000-2215-lip-shoulder** 48 of 48, shaders, since 22:35, mac-metal-ae13
 - **000-2216-barrel-ref** 29 of 33, pictures, since 22:35, mac-metal-ae13
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:38, mac-metal-ae13
-- **000-0-2232-peel-gate** 12 of 150 LARGE, pictures, since 22:38, mac-metal-ae13
-- **000-0-2234-peel-films** 14 of 100 LARGE, pictures, since 22:38, mac-metal-ae13
+- **000-0-2232-peel-gate** 46 of 150 LARGE, pictures, since 22:38, mac-metal-ae13
+- **000-0-2234-peel-films** 17 of 100 LARGE, pictures, since 22:38, mac-metal-ae13
 - **000-0-2238-foam-as-debug** 0 of 12, pictures, since 22:39, mac-metal-ae13
 
 ## Waiting (12), in order
@@ -33,8 +33,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-2233-peel-chase: 0 of 1 parts
-- 000-2206-cinema-film-base: 86 of 148 parts
+- 000-2206-cinema-film-base: 97 of 148 parts
 - 000-0-222403-xl-tube-s5m: 0 of 1 parts
 - 000-0-2234-translate-aerial: 0 of 1 parts
 
@@ -42,7 +41,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0-2233-peel-chase | 01-01 22:38 | 5 s | run.js rc=2, no results.json: run.js: unknown build: origin/gpu/peel-a-film | not yet |
+| 000-0-2233-peel-chase | 01-01 22:38 | 5 s | run.js rc=2, no results.json: run.js: unknown build: origin/gpu/peel-a-film | yes |
 | 000-0-2234-translate-aerial | 01-01 22:38 | 4 min | 3/3 ok, JOBS 6, adapter ?/? | not yet |
 | 000-2214-lipcolour2 | 01-01 22:35 | 3 min | 27/27 ok, JOBS 6, adapter apple/metal-3, render mean 7.1 s | yes |
 | 000-0-2230-translate-peel | 01-01 22:35 | 4 min | 4/4 ok, JOBS 6, adapter ?/? | yes |

@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:39:18Z",
+ "updated": "2027-01-01T22:39:59Z",
  "disk_free_gb": 176,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:39:18Z",
+   "beat": "2027-01-01T22:39:59Z",
    "free_gb": 176,
    "gpu_now": 77,
-   "gpu_10min": 37,
+   "gpu_10min": 40,
    "hold": null
   }
  ],
@@ -48,7 +48,7 @@
    "id": "000-0-2232-peel-gate",
    "since": "2027-01-01T22:38:49Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 46,
    "total": 150,
    "large": true,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-2234-peel-films",
    "since": "2027-01-01T22:38:49Z",
    "stage": "pictures",
-   "done": 14,
+   "done": 17,
    "total": 100,
    "large": true,
    "exclusive": false,
@@ -211,14 +211,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-2233-peel-chase",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-2206-cinema-film-base",
-   "up": 86,
+   "up": 97,
    "parts": 148,
    "worker": "mac-metal-ae13"
   },
@@ -245,7 +239,8 @@
    "result": "FAILED, see FAILED.txt",
    "failed": "run.js rc=2, no results.json: run.js: unknown build: origin/gpu/peel-a-film",
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "baf2f85b82a64e643da12e0729a1eb16733e88bc",
    "id": "000-0-2233-peel-chase"
   },
   {
