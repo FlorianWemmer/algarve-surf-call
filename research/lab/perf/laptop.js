@@ -6,6 +6,7 @@
 //
 // Serve a built web/ first (research/lab/render/build_page.py, then any static server) and pass it as BASE.
 // env  BASE  page server (default http://127.0.0.1:8931)   KIT  the render kit (default ~/surf-gpu-kit/research/lab/render)
+//      GLASS_OFF=1 turns the glass panels' backdrop blur off. Per second also beat (ms per picture the page aims at) and seaGrid.dense.
 //      GPU=1 CHROME=chrome as for the kit. HEADED=1 opens a real window (a real swap chain and the display's refresh, as on a
 //      laptop); headless has neither, so its pictures per second and the size the page settles on are not a laptop's.
 // Prints one JSON object: per second the scene's size (renderer.main), canvas, pixel budget and pictures; then the last
@@ -53,7 +54,7 @@ const hook=body=>{
   const b='      const budget=moving && (near>0 || flight) ? pixelBudget : most;';   // BUDGET=<pixels> holds the size there
   if (body.split(b).length!==2) throw new Error('the budget line not found once in the page');
   return body.replace(b,'      const budget=window.__perfBudget ?? (moving && (near>0 || flight) ? pixelBudget : most);')
-    .replace(a,'  window.__perf={get main(){try{const m=renderer.main;return m&&[m.width,m.height]}catch(_){return null}},get budget(){try{return pixelBudget}catch(_){return null}},get canvas(){return [canvas.width,canvas.height]},get work(){try{return work_}catch(_){return null}},get timed(){try{return timed}catch(_){return null}}};\n'+a);
+    .replace(a,'  window.__perf={get main(){try{const m=renderer.main;return m&&[m.width,m.height]}catch(_){return null}},get budget(){try{return pixelBudget}catch(_){return null}},get canvas(){return [canvas.width,canvas.height]},get work(){try{return work_}catch(_){return null}},get timed(){try{return timed}catch(_){return null}},get beat(){try{return beat}catch(_){return null}},get dense(){try{return seaGrid.dense}catch(_){return null}}};\n'+a);
 };
 const med=a=>{ const s=[...a].sort((x,y)=>x-y); return s.length ? s[Math.floor(s.length/2)] : null; };
 
@@ -65,12 +66,14 @@ const med=a=>{ const s=[...a].sort((x,y)=>x-y); return s.length ? s[Math.floor(s
   const p=await ctx.newPage(); const errors=[];
   await p.addInitScript(()=>localStorage.setItem('surf-profile',JSON.stringify({level:'advanced'})));   // past the first-visit setup, as the kit does
   if (env.BUDGET) await p.addInitScript(v=>{window.__perfBudget=v},+env.BUDGET);
-  p.on('console',m=>{ if (/error/i.test(m.type())) errors.push(m.text().slice(0,200)); });
+  let broken=null;   // a build without its shaders or with a script error: stop at once, as the kit does
+  p.on('console',m=>{ const t=m.text(); if (/error/i.test(m.type())) errors.push(t.slice(0,200)); if (/No WGSL|^3D view:/.test(t)) broken=broken||t.slice(0,200); });
   await p.route(/windy\.com|youtube|beachcam/,r=>r.fulfill({contentType:'text/html',body:'<body></body>'}));
   await p.route('**/index.html*',async r=>{ const res=await r.fetch(); r.fulfill({response:res,body:hook(await res.text())}); });
   await p.addInitScript(timing);
   await p.goto(BASE+'/index.html#/'+route,{waitUntil:'domcontentloaded'});
-  await p.waitForFunction(()=>window.__perf && window.__perf.main,null,{timeout:120000,polling:500});
+  for (let w=0; !(await p.evaluate(()=>!!(window.__perf && window.__perf.main))); w++) { if (broken) throw new Error('page: '+broken); if (w>240) throw new Error('no scene after 120 s'); await p.waitForTimeout(500); }
+  if (env.GLASS_OFF) await p.addStyleTag({content:'*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}'});   // the glass panels' blur, which the kit cannot time
   const adapter=await p.evaluate(async()=>{ const a=await navigator.gpu?.requestAdapter(); const i=a?.info||{}; return {vendor:i.vendor,architecture:i.architecture,description:i.description,fallback:a?.isFallbackAdapter}; });
   const per=[]; let last=await p.evaluate(()=>window.__pictures||0), t0=Date.now();
   // TRACE_FROM/TRACE_TO (s) and TRACE_OUT: a Chrome trace over that stretch (main thread, GPU process, compositor).
@@ -80,8 +83,8 @@ const med=a=>{ const s=[...a].sort((x,y)=>x-y); return s.length ? s[Math.floor(s
     if (env.TRACE_FROM && s===+env.TRACE_FROM) await b.startTracing(p,{path:env.TRACE_OUT,categories:traceCats});
     if (env.TRACE_TO && s===+env.TRACE_TO) await b.stopTracing();
     await p.waitForTimeout(t0+1000*s-Date.now());
-    const v=await p.evaluate(()=>({main:window.__perf.main,canvas:window.__perf.canvas,budget:window.__perf.budget,work:window.__perf.work,pictures:window.__pictures||0}));
-    per.push({s,main:v.main,canvas:v.canvas,budget:v.budget,work_ms:v.work==null?null:+v.work.toFixed(2),fps:v.pictures-last}); last=v.pictures;
+    const v=await p.evaluate(()=>({main:window.__perf.main,canvas:window.__perf.canvas,budget:window.__perf.budget,work:window.__perf.work,beat:window.__perf.beat,dense:window.__perf.dense,pictures:window.__pictures||0}));
+    per.push({s,main:v.main,canvas:v.canvas,budget:v.budget==null?null:Math.round(v.budget),beat:v.beat,dense:v.dense,work_ms:v.work==null?null:+v.work.toFixed(2),fps:v.pictures-last}); last=v.pictures;
   }
   const passes=await p.evaluate(()=>window.__passes);
   const from=passes.length ? passes[passes.length-1][0]-10000 : 0, tail=passes.filter(x=>x[0]>=from);
