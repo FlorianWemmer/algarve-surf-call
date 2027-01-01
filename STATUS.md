@@ -1,36 +1,37 @@
 # Render farm
 
-Written 2027-01-01 22:45 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:46 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:45 | 164 GB | 64 %, 65 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:46 | 162 GB | 80 %, 67 % | working |
 
 ## Running (6)
 
 - **000-2216-barrel-ref** 29 of 33, pictures, since 22:35, mac-metal-ae13
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:38, mac-metal-ae13
-- **000-0-2234-peel-films** 98 of 100 LARGE, pictures, since 22:38, mac-metal-ae13
+- **000-0-2234-peel-films** 99 of 100 LARGE, pictures, since 22:38, mac-metal-ae13
 - **000-0-2233-peel-chase** 8 of 10, pictures, since 22:40, mac-metal-ae13
-- **000-0-2239-shoulder-cuts** 10 of 37, pictures, since 22:44, mac-metal-ae13
-- **000-0-2235-peel-beliche** 0 of 5, pictures, since 22:45, mac-metal-ae13
+- **000-0-2239-shoulder-cuts** 12 of 37, pictures, since 22:44, mac-metal-ae13
+- **000-0-2235-peel-beliche** 2 of 5, pictures, since 22:45, mac-metal-ae13
 
-## Waiting (13), in order
+## Waiting (14), in order
 
 1. 000-2217-shoulder-ids: 83 pictures LARGE
 2. 000-2219-lip-shoulder-gate: 90 pictures LARGE
 3. 000-2221-lcol-g: 90 pictures LARGE
 4. 000-2223-lcol-sea: 180 pictures LARGE
 5. 000-2226-grey-meas: 30 pictures
-6. 000-2227-foamlook-8: 132 pictures LARGE
+6. 000-2227-foamlook-8: 137 pictures LARGE
 7. 000-2235-peel-beliche: 5 pictures
 8. 000-2236-cinema-barrels-m2235: 12 pictures
 9. 000-2237-cinema-film-m2235: 21 pictures
 10. 000-2245-cinema-arrbarrel: 2 pictures
 11. 000-2250-cinema-frame2: 28 pictures
 12. 007cz-aerial-lines: 210 pictures LARGE
-13. 007dn-holes-proof: 42 pictures
+13. 007da-aerial-film: 8 pictures
+14. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
