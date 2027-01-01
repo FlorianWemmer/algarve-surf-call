@@ -1,28 +1,21 @@
 {
- "updated": "2027-01-01T16:33:08Z",
+ "updated": "2027-01-01T16:33:41Z",
  "disk_free_gb": 207,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:33:08Z",
+   "beat": "2027-01-01T16:33:41Z",
    "free_gb": 207,
-   "gpu_now": 8,
-   "gpu_10min": 27,
+   "gpu_now": 7,
+   "gpu_10min": 25,
    "hold": null
   }
  ],
  "running": [],
  "waiting": [],
- "uploading": [
-  {
-   "id": "007abc-ww-partid",
-   "up": 1,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T16:32:42Z",
@@ -33,7 +26,8 @@
    "result": "16/16 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s",
    "failed": null,
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "878d55e8d307e1cdd63cae2ee5c33c022e6fd443",
    "id": "007abc-ww-partid"
   },
   {
