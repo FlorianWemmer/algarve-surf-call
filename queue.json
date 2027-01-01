@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:37:31Z",
+ "updated": "2027-01-01T17:38:08Z",
  "disk_free_gb": 196,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:37:31Z",
+   "beat": "2027-01-01T17:38:08Z",
    "free_gb": 196,
-   "gpu_now": 42,
-   "gpu_10min": 57,
+   "gpu_now": 83,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0009-bohr-peaks-vs-r7n",
    "since": "2027-01-01T17:33:12Z",
    "stage": "pictures",
-   "done": 56,
+   "done": 60,
    "total": 60,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "007bv-sea-r9h",
    "since": "2027-01-01T17:37:07Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 23,
    "total": 23,
    "large": false,
    "exclusive": false,
@@ -60,14 +60,8 @@
  ],
  "uploading": [
   {
-   "id": "007bw-dusk",
-   "up": 3,
-   "parts": 5,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007abq-ww-e3c",
-   "up": 0,
+   "up": 1,
    "parts": 4,
    "worker": "mac-metal-ae13"
   }
@@ -107,7 +101,8 @@
    "result": "18/18 ok, JOBS 6, adapter apple/metal-3, render mean 12.6 s",
    "failed": null,
    "parts": 5,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "7fa9de6e387a85d8b64cd03a39d4c677cda99961",
    "id": "007bw-dusk"
   },
   {

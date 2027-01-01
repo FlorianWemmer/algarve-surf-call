@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-01 17:37 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 17:38 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:37 | 196 GB | 42 %, 57 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:38 | 196 GB | 83 %, 56 % | working |
 
 ## Running (3)
 
-- **0009-bohr-peaks-vs-r7n** 56 of 60, pictures, since 17:33, mac-metal-ae13
+- **0009-bohr-peaks-vs-r7n** 60 of 60, pictures, since 17:33, mac-metal-ae13
 - **0009b-wavecheck-r7n** wavecheck, since 17:35, mac-metal-ae13
-- **007bv-sea-r9h** 6 of 23, pictures, since 17:37, mac-metal-ae13
+- **007bv-sea-r9h** 23 of 23, pictures, since 17:37, mac-metal-ae13
 
 ## Waiting (1), in order
 
@@ -19,8 +19,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 007bw-dusk: 3 of 5 parts
-- 007abq-ww-e3c: 0 of 4 parts
+- 007abq-ww-e3c: 1 of 4 parts
 
 ## Last 10 finished
 
@@ -28,7 +27,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 |---|---|---|---|---|
 | 0009a-wavecheck-bohr | 01-01 17:37 | 2 min | wavecheck, 7 cases | yes |
 | 007abq-ww-e3c | 01-01 17:35 | 3 min | 32/32 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s | not yet |
-| 007bw-dusk | 01-01 17:34 | 2 min | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 12.6 s | not yet |
+| 007bw-dusk | 01-01 17:34 | 2 min | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 12.6 s | yes |
 | 007abl-foam-r9j3 | 01-01 17:32 | 5 min | 45/45 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | yes |
 | 0008-ship-r7p-preview | 01-01 17:32 | 3 min | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 3.0 s | yes |
 | 007bx-face-parts | 01-01 17:31 | 68 s | 6/6 ok, JOBS 6, adapter apple/metal-3, render mean 7.6 s | yes |
