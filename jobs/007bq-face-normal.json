@@ -1,0 +1,164 @@
+{
+ "note": "Shape builder: the sea's normal along the crest over the grid's columns, centred (no fans of stripes on the wall under a lip). Builds: e2 bffdad4 (before), gpu/face-normal-r7m 5235c8b (after); slope debug 93a4dba (gpu/face-dbg4-r7m) on 4 views. The t2-t4 views repeat a view for frame_ms. Raw only, 34 views.",
+ "defaults": {
+  "build": [
+   "bffdad4d6cefed35efaa8acb0b7daee8244bc48e",
+   "5235c8b1de1726d4c0b29c3dcb5d01df59326a1b"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "zavclose-at-1.5",
+   "out": "close/zavial-at-1.5.png",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720"
+  },
+  {
+   "name": "zavclose-at-0.5",
+   "out": "close/zavial-at-0.5.png",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720"
+  },
+  {
+   "name": "phone3-zavial",
+   "out": "phone3/zavial.png",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3
+  },
+  {
+   "name": "desk-zavial",
+   "out": "desk/zavial.png",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900"
+  },
+  {
+   "name": "phone3-amado",
+   "out": "phone3/amado.png",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3
+  },
+  {
+   "name": "desk-amado",
+   "out": "desk/amado.png",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900"
+  },
+  {
+   "name": "phone3-beliche",
+   "out": "phone3/beliche.png",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3
+  },
+  {
+   "name": "desk-beliche",
+   "out": "desk/beliche.png",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900"
+  },
+  {
+   "name": "desk-tonel",
+   "out": "desk/tonel.png",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900"
+  },
+  {
+   "name": "desk-arrifana",
+   "out": "desk/arrifana.png",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900"
+  },
+  {
+   "name": "phone3-amado-t2",
+   "out": "time/phone3-amado-2.png",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3
+  },
+  {
+   "name": "phone3-amado-t3",
+   "out": "time/phone3-amado-3.png",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3
+  },
+  {
+   "name": "phone3-amado-t4",
+   "out": "time/phone3-amado-4.png",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3
+  },
+  {
+   "name": "desk-amado-t2",
+   "out": "time/desk-amado-2.png",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900"
+  },
+  {
+   "name": "desk-amado-t3",
+   "out": "time/desk-amado-3.png",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900"
+  },
+  {
+   "name": "dbg-zavclose-at-1.5",
+   "out": "close/zavial-at-1.5.png",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "build": [
+    "93a4dba0e74eaee01ce574488ebf613d1f63d213"
+   ]
+  },
+  {
+   "name": "dbg-zavclose-at-0.5",
+   "out": "close/zavial-at-0.5.png",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "build": [
+    "93a4dba0e74eaee01ce574488ebf613d1f63d213"
+   ]
+  },
+  {
+   "name": "dbg-phone3-amado",
+   "out": "phone3/amado.png",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "build": [
+    "93a4dba0e74eaee01ce574488ebf613d1f63d213"
+   ]
+  },
+  {
+   "name": "dbg-desk-amado",
+   "out": "desk/amado.png",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "build": [
+    "93a4dba0e74eaee01ce574488ebf613d1f63d213"
+   ]
+  }
+ ]
+}
