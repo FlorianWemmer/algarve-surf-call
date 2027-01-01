@@ -1,35 +1,25 @@
 {
- "updated": "2027-01-01T20:48:59Z",
- "disk_free_gb": 184,
+ "updated": "2027-01-01T20:50:47Z",
+ "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T20:48:59Z",
-   "free_gb": 184,
+   "beat": "2027-01-01T20:50:47Z",
+   "free_gb": 183,
    "gpu_now": 0,
-   "gpu_10min": 8,
+   "gpu_10min": 7,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "007acb-foam-lean",
-   "since": "2027-01-01T20:48:10Z",
-   "stage": "shaders",
-   "done": 47,
-   "total": 47,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007cv-wavecheck-back",
-   "since": "2027-01-01T20:48:10Z",
-   "stage": "wavecheck",
+   "id": "007fd-foamlook-4",
+   "since": "2027-01-01T20:49:20Z",
+   "stage": "pictures",
    "done": 0,
-   "total": 0,
+   "total": 32,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -37,26 +27,16 @@
  ],
  "waiting": [
   {
-   "id": "007cw-back-gate",
+   "id": "007acb-foam-lean",
    "kind": "pictures",
-   "total": 60,
-   "pictures": 60,
+   "total": 47,
+   "pictures": 46,
    "large": false,
    "exclusive": false,
    "needs": [
     "metal"
-   ]
-  },
-  {
-   "id": "007fd-foamlook-4",
-   "kind": "pictures",
-   "total": 32,
-   "pictures": 32,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   ],
+   "note": "try 1, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Operation too slow. L"
   }
  ],
  "uploading": [
@@ -131,9 +111,45 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007cv-wavecheck-back",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007cw-back-gate",
+   "up": 0,
+   "parts": 6,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T20:50:25Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 86,
+   "ok": 61,
+   "total": 61,
+   "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "007cw-back-gate"
+  },
+  {
+   "at": "2027-01-01T20:49:13Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 63,
+   "ok": 0,
+   "total": 0,
+   "result": "FAILED, see FAILED.txt",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "007cv-wavecheck-back"
+  },
   {
    "at": "2027-01-01T20:48:50Z",
    "worker": "mac-metal-ae13",
@@ -615,32 +631,6 @@
    "uploaded": true,
    "commit": "a67eba56eb071788d2c5045568ecf7b23ae53e2d",
    "id": "007aao3-zoom-probe"
-  },
-  {
-   "at": "2027-01-01T18:45:08Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 331,
-   "ok": 41,
-   "total": 41,
-   "result": "41/41 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s",
-   "failed": null,
-   "parts": 5,
-   "uploaded": true,
-   "commit": "ad93776dbe0f6bc6a69a13ad77df11f0a6a64526",
-   "id": "007cn-s8-at"
-  },
-  {
-   "at": "2027-01-01T18:36:51Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 315,
-   "ok": 61,
-   "total": 61,
-   "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "02a4abcc60a9f4dcf79e8dec6eec1f7f1dee7825",
-   "id": "007cm-taper-main"
   }
  ]
 }
