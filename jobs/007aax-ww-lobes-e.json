@@ -1,0 +1,635 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/ww-l7l-e1",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/ww-l7l-e2",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/ww-l7l-e3",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/ww-l7l-e4",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/ww-l7l-e5",
+   "keep": true
+  },
+  {
+   "name": "e0-phone3-arrifana",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "e0/phone3/arrifana.png",
+   "dpr": 3
+  },
+  {
+   "name": "e0-desk-arrifana",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "e0/desk/arrifana.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e0-phone3-tonel",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e0/phone3/tonel.png",
+   "dpr": 3
+  },
+  {
+   "name": "e0-desk-tonel",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e0/desk/tonel.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e0-desk-amado",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e0/desk/amado.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e0-phone3-amado",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e0/phone3/amado.png",
+   "dpr": 3
+  },
+  {
+   "name": "e0-desk-zavial",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "e0/desk/zavial.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e0-phone3-zavial",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "e0/phone3/zavial.png",
+   "dpr": 3
+  },
+  {
+   "name": "e1-phone3-arrifana",
+   "build": [
+    "origin/gpu/ww-l7l-e1"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "e1/phone3/arrifana.png",
+   "dpr": 3
+  },
+  {
+   "name": "e1-desk-arrifana",
+   "build": [
+    "origin/gpu/ww-l7l-e1"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "e1/desk/arrifana.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e1-phone3-tonel",
+   "build": [
+    "origin/gpu/ww-l7l-e1"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e1/phone3/tonel.png",
+   "dpr": 3
+  },
+  {
+   "name": "e1-desk-tonel",
+   "build": [
+    "origin/gpu/ww-l7l-e1"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e1/desk/tonel.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e1-desk-amado",
+   "build": [
+    "origin/gpu/ww-l7l-e1"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e1/desk/amado.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e1-phone3-amado",
+   "build": [
+    "origin/gpu/ww-l7l-e1"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e1/phone3/amado.png",
+   "dpr": 3
+  },
+  {
+   "name": "e1-desk-zavial",
+   "build": [
+    "origin/gpu/ww-l7l-e1"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "e1/desk/zavial.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e1-phone3-zavial",
+   "build": [
+    "origin/gpu/ww-l7l-e1"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "e1/phone3/zavial.png",
+   "dpr": 3
+  },
+  {
+   "name": "e2-phone3-arrifana",
+   "build": [
+    "origin/gpu/ww-l7l-e2"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "e2/phone3/arrifana.png",
+   "dpr": 3
+  },
+  {
+   "name": "e2-desk-arrifana",
+   "build": [
+    "origin/gpu/ww-l7l-e2"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "e2/desk/arrifana.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e2-phone3-tonel",
+   "build": [
+    "origin/gpu/ww-l7l-e2"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e2/phone3/tonel.png",
+   "dpr": 3
+  },
+  {
+   "name": "e2-desk-tonel",
+   "build": [
+    "origin/gpu/ww-l7l-e2"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e2/desk/tonel.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e2-desk-amado",
+   "build": [
+    "origin/gpu/ww-l7l-e2"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e2/desk/amado.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e2-phone3-amado",
+   "build": [
+    "origin/gpu/ww-l7l-e2"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e2/phone3/amado.png",
+   "dpr": 3
+  },
+  {
+   "name": "e2-desk-zavial",
+   "build": [
+    "origin/gpu/ww-l7l-e2"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "e2/desk/zavial.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e2-phone3-zavial",
+   "build": [
+    "origin/gpu/ww-l7l-e2"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "e2/phone3/zavial.png",
+   "dpr": 3
+  },
+  {
+   "name": "e3-phone3-arrifana",
+   "build": [
+    "origin/gpu/ww-l7l-e3"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "e3/phone3/arrifana.png",
+   "dpr": 3
+  },
+  {
+   "name": "e3-desk-arrifana",
+   "build": [
+    "origin/gpu/ww-l7l-e3"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "e3/desk/arrifana.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e3-phone3-tonel",
+   "build": [
+    "origin/gpu/ww-l7l-e3"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e3/phone3/tonel.png",
+   "dpr": 3
+  },
+  {
+   "name": "e3-desk-tonel",
+   "build": [
+    "origin/gpu/ww-l7l-e3"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e3/desk/tonel.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e3-desk-amado",
+   "build": [
+    "origin/gpu/ww-l7l-e3"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e3/desk/amado.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e3-phone3-amado",
+   "build": [
+    "origin/gpu/ww-l7l-e3"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e3/phone3/amado.png",
+   "dpr": 3
+  },
+  {
+   "name": "e3-desk-zavial",
+   "build": [
+    "origin/gpu/ww-l7l-e3"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "e3/desk/zavial.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e3-phone3-zavial",
+   "build": [
+    "origin/gpu/ww-l7l-e3"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "e3/phone3/zavial.png",
+   "dpr": 3
+  },
+  {
+   "name": "e4-phone3-arrifana",
+   "build": [
+    "origin/gpu/ww-l7l-e4"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "e4/phone3/arrifana.png",
+   "dpr": 3
+  },
+  {
+   "name": "e4-desk-arrifana",
+   "build": [
+    "origin/gpu/ww-l7l-e4"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "e4/desk/arrifana.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e4-phone3-tonel",
+   "build": [
+    "origin/gpu/ww-l7l-e4"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e4/phone3/tonel.png",
+   "dpr": 3
+  },
+  {
+   "name": "e4-desk-tonel",
+   "build": [
+    "origin/gpu/ww-l7l-e4"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e4/desk/tonel.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e4-desk-amado",
+   "build": [
+    "origin/gpu/ww-l7l-e4"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e4/desk/amado.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e4-phone3-amado",
+   "build": [
+    "origin/gpu/ww-l7l-e4"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e4/phone3/amado.png",
+   "dpr": 3
+  },
+  {
+   "name": "e4-desk-zavial",
+   "build": [
+    "origin/gpu/ww-l7l-e4"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "e4/desk/zavial.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e4-phone3-zavial",
+   "build": [
+    "origin/gpu/ww-l7l-e4"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "e4/phone3/zavial.png",
+   "dpr": 3
+  },
+  {
+   "name": "e5-phone3-arrifana",
+   "build": [
+    "origin/gpu/ww-l7l-e5"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "e5/phone3/arrifana.png",
+   "dpr": 3
+  },
+  {
+   "name": "e5-desk-arrifana",
+   "build": [
+    "origin/gpu/ww-l7l-e5"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "e5/desk/arrifana.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e5-phone3-tonel",
+   "build": [
+    "origin/gpu/ww-l7l-e5"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e5/phone3/tonel.png",
+   "dpr": 3
+  },
+  {
+   "name": "e5-desk-tonel",
+   "build": [
+    "origin/gpu/ww-l7l-e5"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e5/desk/tonel.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e5-desk-amado",
+   "build": [
+    "origin/gpu/ww-l7l-e5"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e5/desk/amado.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e5-phone3-amado",
+   "build": [
+    "origin/gpu/ww-l7l-e5"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "e5/phone3/amado.png",
+   "dpr": 3
+  },
+  {
+   "name": "e5-desk-zavial",
+   "build": [
+    "origin/gpu/ww-l7l-e5"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "e5/desk/zavial.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "e5-phone3-zavial",
+   "build": [
+    "origin/gpu/ww-l7l-e5"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "e5/phone3/zavial.png",
+   "dpr": 3
+  },
+  {
+   "name": "noheap-phone3-arrifana",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "noheap/phone3/arrifana.png",
+   "dpr": 3,
+   "hide": "heap"
+  },
+  {
+   "name": "noheap-desk-arrifana",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "noheap/desk/arrifana.png",
+   "size": "1440x900",
+   "hide": "heap"
+  },
+  {
+   "name": "noheap-phone3-tonel",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "noheap/phone3/tonel.png",
+   "dpr": 3,
+   "hide": "heap"
+  },
+  {
+   "name": "noheap-desk-tonel",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "noheap/desk/tonel.png",
+   "size": "1440x900",
+   "hide": "heap"
+  },
+  {
+   "name": "noheap-desk-amado",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "noheap/desk/amado.png",
+   "size": "1440x900",
+   "hide": "heap"
+  },
+  {
+   "name": "noheap-phone3-amado",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "noheap/phone3/amado.png",
+   "dpr": 3,
+   "hide": "heap"
+  },
+  {
+   "name": "noheap-desk-zavial",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "noheap/desk/zavial.png",
+   "size": "1440x900",
+   "hide": "heap"
+  },
+  {
+   "name": "noheap-phone3-zavial",
+   "build": [
+    "a0d279c720f0a57a3e21c8b238023dcafd62452d"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "noheap/phone3/zavial.png",
+   "dpr": 3,
+   "hide": "heap"
+  },
+  {
+   "name": "d2b-noheap-phone3-beliche",
+   "build": [
+    "bc1f8ec03e9deb032a5f90eb16f22394d70ec822"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "d2b-noheap/phone3/beliche.png",
+   "dpr": 3,
+   "hide": "heap"
+  },
+  {
+   "name": "d2b-noheap-desk-beliche",
+   "build": [
+    "bc1f8ec03e9deb032a5f90eb16f22394d70ec822"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "d2b-noheap/desk/beliche.png",
+   "size": "1440x900",
+   "hide": "heap"
+  },
+  {
+   "name": "e3-desk-beliche",
+   "build": [
+    "origin/gpu/ww-l7l-e3"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "e3/desk/beliche.png",
+   "size": "1440x900"
+  }
+ ]
+}
