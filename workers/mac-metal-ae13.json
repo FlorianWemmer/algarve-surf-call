@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:12:34Z",
- "free_gb": 188,
- "gpu_now": 37,
- "gpu_10min": 25,
+ "beat": "2027-01-01T19:13:10Z",
+ "free_gb": 187,
+ "gpu_now": 82,
+ "gpu_10min": 28,
  "hold": null,
  "running": [
   {
@@ -20,8 +20,8 @@
   {
    "id": "007ch-zavial-shoulder",
    "since": "2027-01-01T19:11:57Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 21,
    "total": 21,
    "large": false,
    "exclusive": false
@@ -30,23 +30,12 @@
    "id": "007ci-lip-two-main",
    "since": "2027-01-01T19:12:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 27,
    "total": 60,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-1920-light-v2",
-   "up": 1,
-   "parts": 4
-  },
-  {
-   "id": "007cq-land-attribution",
-   "up": 1,
-   "parts": 2
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
