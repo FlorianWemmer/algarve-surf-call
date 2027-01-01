@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-01 17:33 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 17:34 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:33 | 197 GB | 82 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:34 | 196 GB | 50 %, 40 % | working |
 
 ## Running (3)
 
-- **007abq-ww-e3c** 19 of 32, pictures, since 17:32, mac-metal-ae13
-- **007bw-dusk** 9 of 18, pictures, since 17:32, mac-metal-ae13
-- **0009-bohr-peaks-vs-r7n** 0 of 60, prepare, since 17:33, mac-metal-ae13
+- **007abq-ww-e3c** 32 of 32, pictures, since 17:32, mac-metal-ae13
+- **007bw-dusk** 18 of 18, commit, since 17:32, mac-metal-ae13
+- **0009-bohr-peaks-vs-r7n** 7 of 60, pictures, since 17:33, mac-metal-ae13
 
 ## Waiting (2), in order
 
@@ -20,7 +20,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0008-ship-r7p-preview: 5 of 7 parts
+- 0008-ship-r7p-preview: 6 of 7 parts
 - 007ce-lip-one-films: 1 of 4 parts
 - 007bx-face-parts: 0 of 1 parts
 - 007abl-foam-r9j3: 0 of 6 parts
