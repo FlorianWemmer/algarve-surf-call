@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:40:40Z",
- "disk_free_gb": 176,
+ "updated": "2027-01-01T22:41:16Z",
+ "disk_free_gb": 175,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:40:40Z",
-   "free_gb": 176,
-   "gpu_now": 80,
-   "gpu_10min": 43,
+   "beat": "2027-01-01T22:41:16Z",
+   "free_gb": 175,
+   "gpu_now": 79,
+   "gpu_10min": 46,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-0-2232-peel-gate",
    "since": "2027-01-01T22:38:49Z",
    "stage": "pictures",
-   "done": 103,
+   "done": 143,
    "total": 150,
    "large": true,
    "exclusive": false,
@@ -63,20 +63,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2233-peel-chase",
+   "since": "2027-01-01T22:40:40Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 10,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-2233-peel-chase",
-   "kind": "pictures",
-   "total": 10,
-   "pictures": 10,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-223850-xl-back-main2",
    "kind": "other",
@@ -224,7 +223,7 @@
  "uploading": [
   {
    "id": "000-2215-lip-shoulder",
-   "up": 0,
+   "up": 4,
    "parts": 23,
    "worker": "mac-metal-ae13"
   },
