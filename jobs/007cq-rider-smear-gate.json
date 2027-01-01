@@ -1,0 +1,177 @@
+{
+ "note": "Rider smear candidate (gpu/sea-rider-smear off main 4f2201a): the critic's 16 views (main's in 007cn), riders zoomed at Arrifana (main's in 007co) and Tonel. Raw only, 19 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-rider-smear",
+   "keep": true
+  },
+  {
+   "name": "smear-phone3-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "smear/phone3/zavial.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-desk-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "smear/desk/zavial.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-phone3-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "smear/phone3/amado.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-desk-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "smear/desk/amado.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-phone3-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "smear/phone3/arrifana.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-desk-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "smear/desk/arrifana.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-phone3-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "smear/phone3/tonel.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-desk-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "smear/desk/tonel.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-phone3-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "smear/phone3/beliche.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-desk-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "smear/desk/beliche.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-zavclose-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "smear/close/zavial-at-1.5.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-amaclose-at-1.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "smear/close/amado-at-1.5.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-zavclose-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "smear/close/zavial-at-0.5.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-amaclose-at-0.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "smear/close/amado-at-0.5.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-zavclose-at0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.5,
+   "size": "1280x720",
+   "out": "smear/close/zavial-at0.5.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-amaclose-at0.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.5,
+   "size": "1280x720",
+   "out": "smear/close/amado-at0.5.png",
+   "build": "origin/gpu/sea-rider-smear"
+  },
+  {
+   "name": "smear-riders-arrifana",
+   "build": "origin/gpu/sea-rider-smear",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "zoom": "114,357,2,0",
+   "out": "smear/riders/arrifana.png"
+  },
+  {
+   "name": "main-riders-tonel",
+   "build": "795cac3ea5247cc903560fec53c9784b43bbb429",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "zoom": "95,357,2,0",
+   "out": "main/riders/tonel.png"
+  },
+  {
+   "name": "smear-riders-tonel",
+   "build": "origin/gpu/sea-rider-smear",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "zoom": "95,357,2,0",
+   "out": "smear/riders/tonel.png"
+  }
+ ]
+}
