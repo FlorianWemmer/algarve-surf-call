@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T21:52:15Z",
- "disk_free_gb": 190,
+ "updated": "2027-01-01T21:52:49Z",
+ "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T21:52:15Z",
-   "free_gb": 190,
-   "gpu_now": 8,
-   "gpu_10min": 66,
+   "beat": "2027-01-01T21:52:49Z",
+   "free_gb": 189,
+   "gpu_now": 7,
+   "gpu_10min": 62,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "007co-seethrough-gate",
    "since": "2027-01-01T21:50:43Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 19,
    "total": 19,
    "large": false,
@@ -35,28 +35,17 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007aao11-beldbg",
-   "since": "2027-01-01T21:52:11Z",
+   "id": "007cq-rider-smear-gate",
+   "since": "2027-01-01T21:52:42Z",
    "stage": "pictures",
    "done": 0,
-   "total": 3,
+   "total": 20,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "007cq-rider-smear-gate",
-   "kind": "pictures",
-   "total": 20,
-   "pictures": 19,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "007ff-foamlook-6",
    "kind": "pictures",
@@ -71,6 +60,19 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T21:52:41Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 30,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 6, adapter apple/metal-3, render mean 3.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "1f741b2bfc236a31d5c4224dc407768f5ab5304f",
+   "id": "007aao11-beldbg"
+  },
   {
    "at": "2027-01-01T21:52:09Z",
    "worker": "mac-metal-ae13",
@@ -577,19 +579,6 @@
    "uploaded": true,
    "commit": "85970812b86f72bba9802296f795e6e13ec38924",
    "id": "000-1928-light-v3-land"
-  },
-  {
-   "at": "2027-01-01T19:16:30Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 28,
-   "ok": 2,
-   "total": 2,
-   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 2.6 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "799acf9c0597870e3d9cc054c1bd95f5c2f0d13e",
-   "id": "007cq-arrifana-dbg14"
   }
  ]
 }

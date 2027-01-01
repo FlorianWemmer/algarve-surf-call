@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T21:52:15Z",
- "free_gb": 190,
- "gpu_now": 8,
- "gpu_10min": 66,
+ "beat": "2027-01-01T21:52:49Z",
+ "free_gb": 189,
+ "gpu_now": 7,
+ "gpu_10min": 62,
  "hold": null,
  "running": [
   {
    "id": "007co-seethrough-gate",
    "since": "2027-01-01T21:50:43Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 19,
    "total": 19,
    "large": false,
@@ -27,11 +27,11 @@
    "exclusive": false
   },
   {
-   "id": "007aao11-beldbg",
-   "since": "2027-01-01T21:52:11Z",
+   "id": "007cq-rider-smear-gate",
+   "since": "2027-01-01T21:52:42Z",
    "stage": "pictures",
    "done": 0,
-   "total": 3,
+   "total": 20,
    "large": false,
    "exclusive": false
   }
