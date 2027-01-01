@@ -1,19 +1,30 @@
 {
- "updated": "2027-01-01T19:01:30Z",
- "disk_free_gb": 188,
+ "updated": "2027-01-01T19:02:18Z",
+ "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:01:30Z",
-   "free_gb": 188,
+   "beat": "2027-01-01T19:02:18Z",
+   "free_gb": 183,
    "gpu_now": 0,
    "gpu_10min": 13,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "007aao5-zavzoom",
+   "since": "2027-01-01T19:02:18Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [],
  "done": [
