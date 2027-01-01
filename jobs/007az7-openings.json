@@ -1,0 +1,130 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "open-arrifana",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "open/arrifana.png"
+  },
+  {
+   "name": "open-beliche",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open/beliche.png"
+  },
+  {
+   "name": "open-amado",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "open/amado.png"
+  },
+  {
+   "name": "open-zavial",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "open/zavial.png"
+  },
+  {
+   "name": "open-arrifana-point",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "arrifana-point",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open/arrifana-point.png"
+  },
+  {
+   "name": "open-bordeira",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "bordeira",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open/bordeira.png"
+  },
+  {
+   "name": "open-cordoama",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "cordoama",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open/cordoama.png"
+  },
+  {
+   "name": "open-castelejo",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "castelejo",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open/castelejo.png"
+  },
+  {
+   "name": "open-tonel",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "tonel",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open/tonel.png"
+  },
+  {
+   "name": "open-mareta",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "mareta",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open/mareta.png"
+  },
+  {
+   "name": "open-zavial-beach",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "zavial-beach",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open/zavial-beach.png"
+  },
+  {
+   "name": "open-luz-beach",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "luz-beach",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open/luz-beach.png"
+  },
+  {
+   "name": "open-meia-praia",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "meia-praia",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open/meia-praia.png"
+  },
+  {
+   "name": "open-praia-da-rocha",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "praia-da-rocha",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open/praia-da-rocha.png"
+  },
+  {
+   "name": "open-arrifana-desk",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "open/arrifana-desk.png"
+  }
+ ]
+}
