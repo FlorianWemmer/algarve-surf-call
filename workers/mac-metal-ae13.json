@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:33:27Z",
+ "beat": "2027-01-01T22:34:00Z",
  "free_gb": 179,
- "gpu_now": 77,
- "gpu_10min": 41,
+ "gpu_now": 80,
+ "gpu_10min": 44,
  "hold": null,
  "running": [
   {
@@ -29,8 +29,8 @@
   {
    "id": "000-2214-lipcolour2",
    "since": "2027-01-01T22:32:20Z",
-   "stage": "pictures",
-   "done": 16,
+   "stage": "shaders",
+   "done": 27,
    "total": 27,
    "large": false,
    "exclusive": false
@@ -38,13 +38,8 @@
  ],
  "uploading": [
   {
-   "id": "000-2212-cinema-frame",
-   "up": 47,
-   "parts": 48
-  },
-  {
    "id": "000-2210-cinema-barrels-base",
-   "up": 0,
+   "up": 7,
    "parts": 54
   },
   {

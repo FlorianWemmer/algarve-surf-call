@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:33:27Z",
+ "updated": "2027-01-01T22:34:00Z",
  "disk_free_gb": 179,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:33:27Z",
+   "beat": "2027-01-01T22:34:00Z",
    "free_gb": 179,
-   "gpu_now": 77,
-   "gpu_10min": 41,
+   "gpu_now": 80,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
@@ -37,8 +37,8 @@
   {
    "id": "000-2214-lipcolour2",
    "since": "2027-01-01T22:32:20Z",
-   "stage": "pictures",
-   "done": 16,
+   "stage": "shaders",
+   "done": 27,
    "total": 27,
    "large": false,
    "exclusive": false,
@@ -46,6 +46,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0-2234-translate-aerial",
+   "kind": "other",
+   "total": 3,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
   {
    "id": "000-2215-lip-shoulder",
    "kind": "pictures",
@@ -159,7 +170,7 @@
   {
    "id": "007cz-aerial-lines",
    "kind": "pictures",
-   "total": 213,
+   "total": 210,
    "pictures": 210,
    "large": true,
    "exclusive": false,
@@ -181,14 +192,8 @@
  ],
  "uploading": [
   {
-   "id": "000-2212-cinema-frame",
-   "up": 47,
-   "parts": 48,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-2210-cinema-barrels-base",
-   "up": 0,
+   "up": 7,
    "parts": 54,
    "worker": "mac-metal-ae13"
   },
@@ -233,7 +238,8 @@
    "result": "28/28 ok, JOBS 6, adapter apple/metal-3, render mean 23.3 s",
    "failed": null,
    "parts": 48,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "a94220a9cfac6d2d24216c7f3470c912a5c192e8",
    "id": "000-2212-cinema-frame"
   },
   {
