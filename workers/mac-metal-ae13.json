@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:10:23Z",
- "free_gb": 172,
- "gpu_now": 72,
- "gpu_10min": 66,
+ "beat": "2027-01-01T23:11:06Z",
+ "free_gb": 171,
+ "gpu_now": 61,
+ "gpu_10min": 65,
  "hold": null,
  "running": [
   {
@@ -18,19 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "000-0-2252-shoulder-gate",
-   "since": "2027-01-01T23:04:37Z",
-   "stage": "shaders",
-   "done": 61,
-   "total": 61,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-0-1-2248-lip-crater",
    "since": "2027-01-01T23:08:02Z",
    "stage": "pictures",
-   "done": 37,
+   "done": 38,
    "total": 40,
    "large": false,
    "exclusive": false
@@ -61,18 +52,32 @@
    "total": 35,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-2258-aerial-v2",
+   "since": "2027-01-01T23:11:06Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 133,
+   "large": true,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
    "id": "000-0-2233-peel-chase",
-   "up": 34,
+   "up": 38,
    "parts": 65
   },
   {
    "id": "000-0-2250-shoulder-film",
    "up": 0,
    "parts": 24
+  },
+  {
+   "id": "000-0-2252-shoulder-gate",
+   "up": 0,
+   "parts": 6
   },
   {
    "id": "000-0-2246-aerial-film",

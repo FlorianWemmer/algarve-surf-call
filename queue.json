@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:10:23Z",
- "disk_free_gb": 172,
+ "updated": "2027-01-01T23:11:06Z",
+ "disk_free_gb": 171,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:10:23Z",
-   "free_gb": 172,
-   "gpu_now": 72,
-   "gpu_10min": 66,
+   "beat": "2027-01-01T23:11:06Z",
+   "free_gb": 171,
+   "gpu_now": 61,
+   "gpu_10min": 65,
    "hold": null
   }
  ],
@@ -25,20 +25,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-2252-shoulder-gate",
-   "since": "2027-01-01T23:04:37Z",
-   "stage": "shaders",
-   "done": 61,
-   "total": 61,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2248-lip-crater",
    "since": "2027-01-01T23:08:02Z",
    "stage": "pictures",
-   "done": 37,
+   "done": 38,
    "total": 40,
    "large": false,
    "exclusive": false,
@@ -73,20 +63,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2258-aerial-v2",
+   "since": "2027-01-01T23:11:06Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 133,
+   "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-2258-aerial-v2",
-   "kind": "pictures",
-   "total": 133,
-   "pictures": 132,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-2258-t37-holes",
    "kind": "pictures",
@@ -245,7 +234,7 @@
  "uploading": [
   {
    "id": "000-0-2233-peel-chase",
-   "up": 34,
+   "up": 38,
    "parts": 65,
    "worker": "mac-metal-ae13"
   },
@@ -253,6 +242,12 @@
    "id": "000-0-2250-shoulder-film",
    "up": 0,
    "parts": 24,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2252-shoulder-gate",
+   "up": 0,
+   "parts": 6,
    "worker": "mac-metal-ae13"
   },
   {
@@ -275,6 +270,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:11:06Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 390,
+   "ok": 61,
+   "total": 61,
+   "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 6.7 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "000-0-2252-shoulder-gate"
+  },
   {
    "at": "2027-01-01T23:09:40Z",
    "worker": "mac-metal-ae13",
@@ -776,19 +783,6 @@
    "uploaded": true,
    "commit": "7a1219af6df65c2c1a4ed38817de7261d9e85f04",
    "id": "007ff-foamlook-6"
-  },
-  {
-   "at": "2027-01-01T21:54:12Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 81,
-   "ok": 10,
-   "total": 10,
-   "result": "10/10 ok, JOBS 6, adapter apple/metal-3, render mean 7.4 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "b9fd391b8f6369dc9c8a53ccd33e9805c25ddb6c",
-   "id": "000-2158-vivid-95"
   }
  ]
 }
