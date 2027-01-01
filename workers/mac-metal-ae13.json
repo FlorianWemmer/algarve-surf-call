@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:56:17Z",
+ "beat": "2027-01-01T19:56:51Z",
  "free_gb": 185,
- "gpu_now": 0,
- "gpu_10min": 0,
+ "gpu_now": 83,
+ "gpu_10min": 3,
  "hold": null,
  "running": [
   {
    "id": "007cj-face-rough",
    "since": "2027-01-01T19:56:05Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 17,
    "total": 17,
    "large": false,
    "exclusive": false
@@ -60,5 +60,5 @@
    "parts": 7
   }
  ],
- "upload_trouble": "git push: error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408 send-pack: unexpected disconnect while reading sideband packet fatal: the remote end hung up unexpectedly"
+ "upload_trouble": null
 }
