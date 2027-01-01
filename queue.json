@@ -1,19 +1,50 @@
 {
- "updated": "2027-01-01T19:26:40Z",
- "disk_free_gb": 187,
+ "updated": "2027-01-01T19:27:13Z",
+ "disk_free_gb": 186,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:26:40Z",
-   "free_gb": 187,
-   "gpu_now": 0,
-   "gpu_10min": 7,
+   "beat": "2027-01-01T19:27:13Z",
+   "free_gb": 186,
+   "gpu_now": 3,
+   "gpu_10min": 9,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "007aca-foam-ripe-gate",
+   "since": "2027-01-01T19:26:43Z",
+   "stage": "pictures",
+   "done": 10,
+   "total": 24,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007ci-face-chop",
+   "since": "2027-01-01T19:26:43Z",
+   "stage": "shaders",
+   "done": 33,
+   "total": 33,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007cr-arrifana-dbg15",
+   "since": "2027-01-01T19:26:43Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 11,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [
   {
    "id": "007aao9-s5",
@@ -26,18 +57,6 @@
     "metal"
    ],
    "note": "try 1, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': SSL connection timeou"
-  },
-  {
-   "id": "007ci-face-chop",
-   "kind": "pictures",
-   "total": 33,
-   "pictures": 32,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ],
-   "note": "try 2, after: Net: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Operation too slow. Le"
   }
  ],
  "uploading": [],
