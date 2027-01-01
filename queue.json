@@ -1,65 +1,69 @@
 {
- "updated": "2027-01-01T21:55:56Z",
+ "updated": "2027-01-01T21:56:31Z",
  "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T21:55:56Z",
+   "beat": "2027-01-01T21:56:31Z",
    "free_gb": 189,
-   "gpu_now": 81,
-   "gpu_10min": 59,
+   "gpu_now": 36,
+   "gpu_10min": 57,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "007cq-rider-smear-gate",
-   "since": "2027-01-01T21:52:42Z",
+   "id": "007ace-foam-along",
+   "since": "2027-01-01T21:54:43Z",
    "stage": "shaders",
-   "done": 20,
-   "total": 20,
+   "done": 36,
+   "total": 36,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-2201-ride-grade-m-translate",
-   "since": "2027-01-01T21:54:18Z",
+   "id": "000-215516-xl-foamlook-b4",
+   "since": "2027-01-01T21:56:07Z",
    "stage": "shaders",
    "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007ace-foam-along",
-   "since": "2027-01-01T21:54:43Z",
-   "stage": "pictures",
-   "done": 36,
-   "total": 36,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
-  {
-   "id": "000-215516-xl-foamlook-b4",
-   "kind": "other",
-   "total": 1,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  }
- ],
+ "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T21:56:22Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 123,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "4105146e7a5a51b1b8986d1b0e7630ce09d5d265",
+   "id": "000-2201-ride-grade-m-translate"
+  },
+  {
+   "at": "2027-01-01T21:56:06Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 204,
+   "ok": 20,
+   "total": 20,
+   "result": "20/20 ok, JOBS 6, adapter apple/metal-3, render mean 7.2 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": true,
+   "commit": "87eeab63a1c8e2f1f36ae420454598b808cd5714",
+   "id": "007cq-rider-smear-gate"
+  },
   {
    "at": "2027-01-01T21:54:38Z",
    "worker": "mac-metal-ae13",
@@ -553,32 +557,6 @@
    "uploaded": true,
    "commit": "04d2391a6963f3d3c527e98c97b8e2c6d1f10ce0",
    "id": "007cj2-lip-two-main2"
-  },
-  {
-   "at": "2027-01-01T19:31:34Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 46,
-   "ok": 24,
-   "total": 24,
-   "result": "24/24 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "4822108da71af48ce8d123741a56a0ff711e042e",
-   "id": "000-1946-light-v4-morning"
-  },
-  {
-   "at": "2027-01-01T19:30:01Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 90,
-   "ok": 62,
-   "total": 62,
-   "result": "62/62 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "4bf43180cea9027ddcc20b3087d4c05a8b4fedd7",
-   "id": "007aao9-s5"
   }
  ]
 }
