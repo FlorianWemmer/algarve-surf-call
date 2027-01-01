@@ -2,12 +2,22 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:36:41Z",
+ "beat": "2027-01-01T19:37:32Z",
  "free_gb": 185,
- "gpu_now": 0,
- "gpu_10min": 20,
- "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu",
- "running": [],
+ "gpu_now": 83,
+ "gpu_10min": 23,
+ "hold": "no claims: claude/farm-state cannot be written",
+ "running": [
+  {
+   "id": "007fc-foamlook-3",
+   "since": "2027-01-01T19:36:46Z",
+   "stage": "pictures",
+   "done": 60,
+   "total": 60,
+   "large": false,
+   "exclusive": false
+  }
+ ],
  "uploading": [
   {
    "id": "000-1946-light-v4-morning",
@@ -40,5 +50,5 @@
    "parts": 6
   }
  ],
- "upload_trouble": "git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to github.com port 443 after 7454 ms: Couldn't connect to server"
+ "upload_trouble": "git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 90 seconds"
 }

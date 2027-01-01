@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-01 19:36 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 19:37 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:36 | 185 GB | 0 %, 20 % | no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:37 | 185 GB | 83 %, 23 % | no claims: claude/farm-state cannot be written |
 
-## Running (0)
+## Running (1)
 
-Nothing.
+- **007fc-foamlook-3** 60 of 60, pictures, since 19:36, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -23,7 +23,7 @@ Nothing.
 - 007ci-face-chop: 0 of 4 parts
 - 007aao9-s5: 0 of 7 parts
 - 007cj2-lip-two-main2: 0 of 6 parts
-- mac-metal-ae13 cannot send: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to github.com port 443 after 7454 ms: Couldn't connect to server
+- mac-metal-ae13 cannot send: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 90 seconds
 
 ## Last 10 finished
 
