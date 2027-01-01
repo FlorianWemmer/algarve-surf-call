@@ -41,12 +41,12 @@ int clamp_(int a,int b,int c){return a<b?b:a>c?c:a;}
 V(N) clamp_<let N:int>(V(N) a,float b,float c){return min(max(a,V(N)(b)),V(N)(c));}
 V(N) clamp_<let N:int>(V(N) a,V(N) b,V(N) c){return min(max(a,b),c);}
 #define clamp clamp_
-float max_(float a,float b){return a>b?a:b;}
-int max_(int a,int b){return a>b?a:b;}
+float max_(float a,float b){return max(a,b);}
+int max_(int a,int b){return max(a,b);}
 V(N) max_<let N:int>(V(N) a,float b){return max(a,V(N)(b));}
 V(N) max_<let N:int>(V(N) a,V(N) b){return max(a,b);}
-float min_(float a,float b){return a<b?a:b;}
-int min_(int a,int b){return a<b?a:b;}
+float min_(float a,float b){return min(a,b);}
+int min_(int a,int b){return min(a,b);}
 V(N) min_<let N:int>(V(N) a,float b){return min(a,V(N)(b));}
 V(N) min_<let N:int>(V(N) a,V(N) b){return min(a,b);}
 #define max max_

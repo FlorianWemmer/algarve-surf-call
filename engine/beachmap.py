@@ -164,6 +164,39 @@ STAND = {"arrifana": "Middle of the beach, 250 m or more from the harbour corner
          "porto-de-mos": "Left half of the beach, over sand.", "salema": "Middle of the beach, away from the rocks at both ends.", "burgau": "Middle of the beach, between the two reefs.",
          "luz-beach": "Middle of the beach.", "vau": "Middle of the beach, away from the ledge on the left.", "praia-da-rocha": "Middle of the beach, 500 m or more from the breakwater."}
 
+# Gaps between the banks, where waves break late or not at all: the satellite pictures of 24 and 26 Dec 2026 in
+# data/geo/sandbanks.json. s (metres along the beach, as the peaks) or ll (latitude, longitude). w: width in metres.
+# sure as there: seen = on the pictures, inferred = from white water or depth alone. big: face in metres from which it
+# was seen, where smaller days showed one even band. The 3D scene raises the crest at the peaks and breaks the waves
+# from them and late in the gaps only at BANKS. The rest keeps its even line: Meia Praia, Salema, Martinhal, Vau, Mareta
+# and Praia da Rocha show one even line from above, and the points and reefs are not sand.
+RIPS = {
+    "arrifana": [dict(s=570, w=25, sure="seen", on="26 Dec, low tide: narrow notch 190 m from the north corner"),
+                 dict(s=410, w=25, sure="seen", on="26 Dec, low tide: narrow notch 350 m from the north corner"),
+                 dict(s=200, w=25, sure="seen", on="26 Dec, low tide: narrow notch 560 m from the north corner"),
+                 dict(s=740, w=40, sure="inferred", on="24 Dec: foam drifting out of the north corner, where a storm rip is published")],
+    "amado": [dict(s=425, w=90, sure="seen", big=1.6, on="24 Dec and 29 Nov at about 3 m: deep water in the centre. 26 Dec at low tide: one even band")],
+    "tonel": [dict(s=215, w=50, sure="seen", on="24 and 26 Dec: gap 110 to 160 m south of the stack")],
+    "beliche": [dict(s=165, w=70, sure="seen", on="24 Dec, mid tide: 60 to 80 m of open water between the two peaks")],
+    "bordeira": [dict(ll=(37.2014, -8.90065), w=70, sure="seen", on="26 Dec: channel from 37.2008,-8.9012 to 37.2020,-8.9001"),
+                 dict(ll=(37.2047, -8.8976), w=60, sure="seen", on="26 Dec: channel, give or take 50 m"),
+                 dict(ll=(37.2071, -8.8954), w=60, sure="seen", on="26 Dec: channel, give or take 50 m")],
+    "cordoama": [dict(s=700, w=50, sure="seen", on="26 Dec: deeper 100 m south of the access; 24 Dec: foam streaming out there"),
+                 dict(s=1200, w=50, sure="inferred", on="26 Dec: deeper 370 m north of the access, since September: a hole or rock")],
+    "castelejo": [dict(s=230, w=50, sure="seen", on="26 Dec: gap 40 to 60 m wide two thirds of the way south, beside bare rock"),
+                  dict(s=40, w=40, sure="seen", on="9 Dec: foam curling out along the south headland")],
+    "vale-figueira": [dict(s=690, w=80, sure="seen", on="26 Dec: channel about 80 m wide at the north end of the sand"),
+                      dict(s=1190, w=60, sure="seen", on="every picture: channel at the rock corner 500 m north")],
+    "telheiro": [dict(s=620, w=70, sure="seen", on="26 Dec: the one bar is open at its north end")],
+    "porto-de-mos": [dict(s=880, w=80, sure="seen", on="all eight pictures: gap of about 80 m beside the rock shelf")],
+}
+# Beaches that peel one way as one long wall, section after section, from the end the swell comes from: L or R as a
+# surfer calls it. There the scene makes no A-frames, also where the guides name peaks.
+WALLS = {
+    "zavial-beach": dict(dir="R", sure="seen", on="26 Dec, low tide: one straight wall. Our own films: long walls peeling right from the point, no A-frames"),
+}
+BANKS = set(RIPS) | set(WALLS)
+
 # Where the current runs on the map, for the points: their own frame differs from the beach they start from.
 FLOW = {"arrifana-point": dict(l=(-330, 60, 60, 1), r=(170, 40, 20, 1), m=[(-235, 40, 0, 1), (-110, 0, 0, 1)]),
         "carrapateira-left": dict(l=(-70, 40, 0, 1), r=(250, 60, -20, 1), m=[(205, 25, 10, 1), (-20, 25, 0, 1)])}
@@ -237,6 +270,13 @@ def build():
         crowd = [[*turn(g["east_m"], g["north_m"]), *g["spread_m"], *g["tide_m"], *g["face_m"], round(5 + 12 * (g["share"] or .4))] for g in lineup["groups"] if g["beach"] == id]
         if crowd:
             out[id]["crowd"] = crowd
+        if id in RIPS:
+            out[id]["rips"] = [{"p": seen(q["ll"]) if "ll" in q else at(q["s"], MID, 25), "w": q["w"], "sure": q["sure"], "t": q["on"]} | ({"big": q["big"]} if "big" in q else {})
+                               for q in RIPS[id]]
+        if id in WALLS:
+            out[id]["wall"] = {"dir": WALLS[id]["dir"], "sure": WALLS[id]["sure"], "t": WALLS[id]["on"]}
+        if id in BANKS:
+            out[id]["banks"] = 1
     out["praia-da-rocha"]["raise"] = wider("praia-da-rocha", spots["praia-da-rocha"])
     return out
 
@@ -248,14 +288,18 @@ TRUST = {"seen": 1, "said": .7, "guess": .4}
 
 def lineups(maps=None):
     """The peaks for the 3D scene (web/ocean.js), metres to the right of the marker. home: the peak it opens on, 0 when the marker
-    is as good. share: part of the people. enter, leave: where they go in and come out. spread: how far they sit apart along the beach."""
+    is as good. share: part of the people. enter, leave: where they go in and come out. spread: how far they sit apart along the beach.
+    sure: how sure the peak is (beachmaps). banks: 1 where the scene bends and breaks the waves round the peaks and the gaps
+    between the banks, rips: those gaps, x, width w, sure, and big, the face from which they show. wall: L or R where the
+    whole beach peels that way as one long wall (WALLS)."""
     out = {}
     for id, b in (maps or load()).items():
         peaks = []
         for p in b["peaks"]:
             seen = [c for c in b.get("crowd", []) if c[4] > -1.3 and abs(c[0] - p["p"][0]) < 60]
             x = round(sum(c[0] * c[8] for c in seen) / sum(c[8] for c in seen)) if seen else p["p"][0]
-            peaks.append({"x": x, "dir": p["d"], "lv": p["lv"], "share": p.get("share", TRUST[p["sure"]]), "spread": max((c[3] for c in seen), default=14), "r": p["r"]})
+            peaks.append({"x": x, "dir": p["d"], "lv": p["lv"], "share": p.get("share", TRUST[p["sure"]]), "spread": max((c[3] for c in seen), default=14), "r": p["r"],
+                          "sure": p["sure"]})
         home = OPENS.get(id)
         if home is None and peaks:
             best = max(peaks, key=lambda p: p["share"] * math.exp(-abs(p["x"]) / 300) * (.5 if p["lv"] == EXP and len(peaks) > 1 else 1))
@@ -263,6 +307,10 @@ def lineups(maps=None):
         way = [h[0] for h in b["hint"]] + [s[0] for s in b["steps"]]
         out[id] = {"home": home or 0, "max": b["max"], "enter": way[0] if way else b["in"][0], "leave": b["in"][0],
                    "peaks": [{k: v for k, v in p.items() if k != "r"} for p in peaks]}
+        if b.get("banks"):
+            out[id] |= {"banks": 1, "rips": [{"x": r["p"][0], "w": r["w"], "sure": r["sure"]} | ({"big": r["big"]} if "big" in r else {}) for r in b.get("rips", [])]}
+            if b.get("wall"):
+                out[id]["wall"] = b["wall"]["dir"]
     return out
 
 

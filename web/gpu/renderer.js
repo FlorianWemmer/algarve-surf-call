@@ -27,12 +27,16 @@ export function shaderKey(vertex,fragment,defines) {
 
 // Everything that has to be awaited, before the scene is built. Null where WebGPU is missing.
 export async function prepare(folder,version) {
-  const adapter=await navigator.gpu?.requestAdapter({powerPreference:'high-performance'});
+  if (!navigator.gpu) return null;
+  // The programs come over the network while the graphics card is asked for.
+  const coming=fetch(folder+'shaders.json?v='+version).then(r=>{ if(!r.ok) throw r; return r.json(); });
+  coming.catch(()=>{});
+  const adapter=await navigator.gpu.requestAdapter({powerPreference:'high-performance'});
   if (!adapter) return null;
   const want=['timestamp-query','float32-filterable'].filter(f=>adapter.features.has(f));
   const [device,programs]=await Promise.all([
     adapter.requestDevice({requiredFeatures:want,requiredLimits:{maxStorageBufferBindingSize:adapter.limits.maxStorageBufferBindingSize,maxBufferSize:adapter.limits.maxBufferSize}}),
-    fetch(folder+'shaders.json?v='+version).then(r=>{ if(!r.ok) throw r; return r.json(); })]);
+    coming]);
   return {adapter,device,programs};
 }
 
@@ -92,12 +96,18 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
   };
   const blitModule=device.createShaderModule({code:BLIT}), blitLayout=device.createBindGroupLayout({entries:[
     {binding:0,visibility:GPUShaderStage.FRAGMENT,texture:{}},{binding:1,visibility:GPUShaderStage.FRAGMENT,sampler:{}}]});
-  const blits=new Map(), soft=device.createSampler({magFilter:'linear',minFilter:'linear'});
+  const blits=new Map(), soft=device.createSampler({magFilter:'linear',minFilter:'linear'}), blitLayouts=device.createPipelineLayout({bindGroupLayouts:[blitLayout]});
+  const blitDescriptor=(entry,format)=>({layout:blitLayouts,vertex:{module:blitModule,entryPoint:'v'},fragment:{module:blitModule,entryPoint:entry,targets:[{format}]}});
   function blitPipeline(entry,format) {
     const key=entry+format;
-    if (!blits.has(key)) blits.set(key,device.createRenderPipeline({layout:device.createPipelineLayout({bindGroupLayouts:[blitLayout]}),
-      vertex:{module:blitModule,entryPoint:'v'},fragment:{module:blitModule,entryPoint:entry,targets:[{format}]}}));
-    return blits.get(key);
+    let found=blits.get(key);
+    if (!found) blits.set(key,found={});
+    return found.gpu??=device.createRenderPipeline(blitDescriptor(entry,format));
+  }
+  // A pipeline made in the background. Whoever needs it first before it is there makes it at once.
+  function ahead(found,descriptor) {
+    device.createRenderPipelineAsync(descriptor).then(gpu=>{ found.gpu??=gpu; },error=>{ found.error=error; console.error('WebGPU pipeline',error.message); });
+    return found;
   }
   // What a view needs to be copied from, kept with it.
   const sources=new WeakMap();
@@ -190,6 +200,13 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     finished=null;
   }
   resize(canvas.width,canvas.height);
+  // The formats a render pass into this target draws with, as surface() gives them, without making any texture.
+  function shape(t) {
+    if (!t) return {format:'rgba8unorm',samples:1,depthFormat:undefined};
+    const shadow=!!t.depthTexture?.compareFunction;
+    return {format:shadow ? null : t.texture.type===HALF ? 'rgba16float' : t.texture.type===FLOAT ? 'rgba32float' : FORMAT[t.texture.format][0],
+      samples:t.samples>1 ? 4 : 1,depthFormat:t.depthBuffer || t.depthTexture ? 'depth32float' : undefined};
+  }
   // What a render pass draws into: views and formats of a render target, or of the screen.
   function surface(t) {
     if (!t) return {width:screen.width,height:screen.height,view:screen.view,format:'rgba8unorm',samples:1,depthFormat:undefined,drawn:screen.drawn};
@@ -224,12 +241,10 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     surfaces.set(t,s);
     return s;
   }
-  let depthPipeline;
+  const nearest=device.createShaderModule({code:NEAREST_DEPTH}), depthFound={};
+  const depthDescriptor={layout:'auto',vertex:{module:nearest,entryPoint:'v'},fragment:{module:nearest,entryPoint:'f',targets:[]},depthStencil:{format:'depth32float',depthCompare:'always',depthWriteEnabled:true}};
   function resolveDepth(encoder,s) {
-    if (!depthPipeline) {
-      const module=device.createShaderModule({code:NEAREST_DEPTH});
-      depthPipeline=device.createRenderPipeline({layout:'auto',vertex:{module,entryPoint:'v'},fragment:{module,entryPoint:'f',targets:[]},depthStencil:{format:'depth32float',depthCompare:'always',depthWriteEnabled:true}});
-    }
+    const depthPipeline=depthFound.gpu??=device.createRenderPipeline(depthDescriptor);
     s.resolver??=device.createBindGroup({layout:depthPipeline.getBindGroupLayout(0),entries:[{binding:0,resource:s.depth}]});
     const pass=encoder.beginRenderPass({colorAttachments:[],depthStencilAttachment:{view:s.single,depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'store'}});
     pass.setPipeline(depthPipeline);
@@ -563,18 +578,34 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     blit(encoder,'turn',(finished ?? screen).view,context.getCurrentTexture().createView(),shown);
     queue.submit([encoder.finish()]);
   }
-  // Build what the main picture needs without waiting for it.
-  const waiting=new WeakMap();
-  function compile(root) {
-    const found=new Set(), s=api.main ? surface(api.main) : surface(null);
+  // Build what the main picture needs without waiting for it, or a pass that draws into a picture of its own:
+  // into is a render target, or null for the screen.
+  // The renderer's own pipelines and those of the simulations are waited for with every call.
+  const waiting=new WeakMap(), copies={}, ours=[];
+  waiting.set(copies,ours);
+  function compile(root,_camera,_scene,...into) {
+    const found=new Set(), s=into.length ? shape(into[0]) : api.main ? surface(api.main) : surface(null);
+    if (!copies.asked) {
+      copies.asked=true;
+      // The copies the first picture makes: mipmaps of both kinds of picture, the nearest depth, the canvas.
+      ours.push(...[['half','rgba8unorm'],['half','rgba16float'],['turn',shown]].map(([entry,format])=>{
+        const key=entry+format;
+        if (!blits.has(key)) blits.set(key,ahead({},blitDescriptor(entry,format)));
+        return blits.get(key);
+      }),depthFound.gpu ? depthFound : ahead(depthFound,depthDescriptor));
+    }
+    found.add(copies);
     root.traverse(object=>{
+      // A simulation that draws from its own buffers can make its pipelines for this picture ahead.
+      const ready=object.native?.prepare?.(s);
+      if (ready) { waiting.set(object,[ready].flat()); found.add(object); }
       const m=object.material;
       if (!m || !object.geometry) return;
       found.add(m);
       const p=program(m), list=waiting.get(m) ?? [];
       waiting.set(m,list);
       const sides=m.transparent && m.side===2 && !m.forceSinglePass ? [1,0] : [m.side];
-      for (const side of sides) list.push(pipeline(p,object,m,side,object.frustumCulled===false && !object.parent && !m.depthTest ? {...s,samples:1,depthFormat:undefined,format:s.format} : s,true).found);
+      for (const side of sides) list.push(pipeline(p,object,m,side,!into.length && object.frustumCulled===false && !object.parent && !m.depthTest ? {...s,samples:1,depthFormat:undefined,format:s.format} : s,true).found);
     });
     return found;
   }
@@ -620,7 +651,15 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
       reading=true;
       from.mapAsync(GPUMapMode.READ,0,size).then(()=>{ then(new Float32Array(from.getMappedRange(0,size).slice(0)),row/4); from.unmap(); reading=false; },()=>{ reading=false; });
     },
-    isReady:m=>(waiting.get(m) ?? []).every(x=>x.gpu || x.error),
+    isReady:m=>(waiting.get(m) ?? []).every(x=>('made' in x ? x.made : x.gpu) || x.error),
+    // A compute pipeline made in the background, for a simulation to set as .gpu. The first picture waits
+    // for it; whoever asks for it before it is there gets it made at once.
+    compute(descriptor) {
+      const found={made:null,get gpu() { return this.made??=device.createComputePipeline(descriptor); }};
+      device.createComputePipelineAsync(descriptor).then(p=>{ found.made??=p; },error=>{ found.error=error; console.error('WebGPU pipeline',error.message); });
+      ours.push(found);
+      return found;
+    },
     // Resolves once the graphics card has finished everything so far.
     done:()=>queue.onSubmittedWorkDone(),
     dispose() { device.destroy(); }

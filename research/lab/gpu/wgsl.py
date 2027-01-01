@@ -17,7 +17,7 @@ from replay import ROOT, archived_page
 
 HERE = Path(__file__).resolve().parent
 # Textures read cell by cell, depth and full floats. WebGPU cannot filter them.
-DEPTHS = {"shoreDepth", "depths", "lipPlaces", "lipNormals", "lipWaters", "footing"}
+DEPTHS = {"shoreDepth", "depths", "lipPlaces", "lipNormals", "lipWaters", "lipAbove", "footing"}
 # What three.js declares for every material, here only if the shader uses it.
 BUILTIN = {"modelMatrix": "mat4", "modelViewMatrix": "mat4", "projectionMatrix": "mat4", "viewMatrix": "mat4", "normalMatrix": "mat3", "cameraPosition": "vec3"}
 ATTRIBUTES = {"position": "vec3", "normal": "vec3", "uv": "vec2", "color": "vec3", "instanceMatrix": "mat4", "instanceColor": "vec3"}
@@ -28,9 +28,11 @@ QUAD = """
 
 
 def digest():
-    """A fingerprint of all GLSL and the constants that go into it. engine/ocean_check.js compares it."""
+    """A fingerprint of all GLSL and the constants that go into it. engine/ocean_check.js compares it.
+    Every top-level const counts whole: its first line and the lines that go on from it (indented, or
+    closing a bracket), also a table over several lines whose numbers a shader reads."""
     text = "".join((ROOT / "web" / f).read_text(encoding="utf-8").replace("\r\n", "\n") for f in ("ocean.js", "shore.js"))
-    parts = [t for t in re.findall(r"`(?:[^`\\]|\\.)*`", text) if re.search(r"\b(?:uniform|varying|vec[234]|float)\b", t)] + re.findall(r"^const [^\n]*;$", text, re.M)
+    parts = [t for t in re.findall(r"`(?:[^`\\]|\\.)*`", text) if re.search(r"\b(?:uniform|varying|vec[234]|float)\b", t)] + re.findall(r"^const [^\n]*(?:\n[ \t}\])][^\n]*)*", text, re.M)
     return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()[:16]
 
 

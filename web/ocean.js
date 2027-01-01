@@ -73,7 +73,35 @@ function setHeights(plan) {
     const share=tail*(rank+.5)/order.length;
     heights[i]=((-Math.log(share)/2.263)**(1/2.126)/1.27)**.8;
   });
+  // A set builds and fades: of two the bigger comes first, of three or four the second is the biggest. So when the
+  // biggest breaks, the next one already stands up behind it, nearly as high, a wavelength out. Only the order within
+  // each set changes, never its waves, its start or its count.
+  for (let i=0;i<10;i++) {
+    const count=plan[2*i+1]-plan[2*i]+1, set=Array.from(heights.subarray(4*i,4*i+count)).sort((a,b)=>b-a);
+    (count===2 ? [0,1] : count===3 ? [1,0,2] : [2,0,1,3]).forEach((r,j)=>heights[4*i+j]=set[r]);
+  }
   return heights;
+}
+// The waves between the sets, one by one, as sets.py counts them: Forristall's heights below the set line (.85 of the
+// face), so about half stay under half the face and a sixth under .3. They were all .52 to .84 of the face, as if the
+// lull were one long set (wavecheck, 31 Dec 2026). Those above half the face are stretched from .5 so that their mean,
+// .649 in Forristall's draw, becomes the forecast's smaller waves (lull), but none goes past .78: next to a set it
+// would count as one more set wave and join two sets. Wave j of the cycle of sets and the one after it, from a hash of
+// whole numbers, in 255ths of .85 as the shaders read them from row 1 of the plunges texture (lullTable()).
+const lullShare=.08696, lullMean=.649, lullCap=.78;
+const lullFace=(q,lull,beat)=>beat*Math.min(lullCap,q+Math.max(0,q-.5)*(lull-lullMean)/(lullMean-.5));
+function lullDraw(m) {
+  let h=(Math.imul(m,747796405)+2891336453)>>>0;
+  h=Math.imul((h>>>((h>>>28)+4))^h,277803737)>>>0;
+  h=((h>>>22)^h)>>>0;
+  return Math.round(((Math.max(0,-Math.log(lullShare+(1-lullShare)*h*2.3283064e-10))/2.263)**(1/2.126)/1.27)**.8/.85*255)/255*.85;
+}
+function lullWaves(j,cycle) {
+  const i=((j%cycle)+cycle)%cycle&2047;
+  return [lullDraw(i),lullDraw((i+1)%cycle&2047)];
+}
+function lullTable(data,cycle) {
+  if (cycle>0) for (let i=0;i<2048;i++) lullWaves(i,cycle).forEach((q,c)=>data[4*(2048+i)+c]=Math.round(q/.85*255));
 }
 // Interpolate the envelope at group speed. Keep the beat between sets
 // without applying a second height distribution to the set crests.
@@ -84,7 +112,9 @@ function groupHeight(time,omega,interval,plan,heights,lull,beat,smooth) {
     return beat*(1+(lull-1)*smooth(edge,4.7,11));
   }
   const waves=time*omega/(2*Math.PI);
-  const t=waves-cycle*Math.floor((waves+1)/cycle);
+  // Each wave of the lull has its own height at its crest, and the mean of two in the trough between them; next to
+  // a set, the one beside it.
+  const t=waves-cycle*Math.floor((waves+1)/cycle), j=Math.floor(t), [here,next]=lullWaves(j,cycle).map(q=>lullFace(q,lull,beat));
   for (let i=0;i<10;i++) {
     const start=plan[2*i], end=plan[2*i+1];
     const edge=Math.max(start-t,t-end);
@@ -92,59 +122,596 @@ function groupHeight(time,omega,interval,plan,heights,lull,beat,smooth) {
     const u=Math.max(0,Math.min(end,t)-start), j=Math.min(2,Math.floor(u));
     const a=4*i+j;
     const set=heights[a]+(heights[a+1]-heights[a])*smooth(u-j,0,1);
-    return set+(beat*lull-set)*smooth(edge,0,1);
+    return set+((t>end ? next : here)-set)*smooth(edge,0,1);
   }
-  return beat*lull;
+  return here+(next-here)*smooth(t-j,0,1);
 }
 // A crest is not equally high all along. It stands up where it is about to
 // break, with the same bands that place the sections in peelDrive(), and drops
 // off toward the shoulders. In the middle of the line-up, where the forecast
 // holds, every wave keeps exactly the forecast height, and so does the mean of
 // the whole crest. `uneven` comes from the spread of the swell and the close-outs.
-const crestBands=[[.40,.071,-.19,0],[.46,.19,0,.071*29-Math.PI/2],[.20,.038,0,.13*29-Math.PI/2]], crestCentre=20;
-function crestRise(x,phase,uneven) {
-  // Called for every surfer in every picture: the same sums as crestBands in the shader, without a closure.
+// Even a narrow swell is short-crested: along a crest the heights vary by a fifth
+// or more, with shoulders where the face is barely there. crestCap bends the
+// highest peaks down, to about a third above the forecast, and crestLift gives
+// back what that takes from the mean outside the middle, so the mean stays.
+const crestBands=[[.40,.071,-.19,0],[.46,.19,0,.071*29-Math.PI/2],[.20,.038,0,.13*29-Math.PI/2]], crestCentre=20, crestCap=.3, crestLift=.03;
+const crestBend=(r,fade)=>r*(1-crestCap*Math.max(0,r))+crestLift*(1-fade);
+// Over the mapped bars of a beach (barField()) the bars set the pattern, the peaks higher and the shoulders lower:
+// `sea` multiplies that in.
+function crestRise(x,phase,uneven,sea) {
+  const focus=sea ? barFocus(sea,x) : 1;
+  return uneven ? (1+uneven*crestBend(crestShape(x,phase),Math.exp(-((x/crestCentre)**2))))*focus : focus;
+}
+// Where the crest at x stands among its bands, from about -1.1 (the lowest shoulder) to 1, 0 in the middle.
+function crestShape(x,phase) {
+  // Called for every surfer in every picture: the same sums as crestLead() in the shader, without a closure.
   const [[a0,l0,w0,s0],[a1,l1,w1,s1],[a2,l2,w2,s2]]=crestBands, fade=Math.exp(-((x/crestCentre)**2));
   const bands=(x,phase)=>a0*Math.cos(l0*x+w0*phase+s0)+a1*Math.cos(l1*x+w1*phase+s1)+a2*Math.cos(l2*x+w2*phase+s2);
   const rise=n=>bands(x,2*Math.PI*n)-bands(0,2*Math.PI*n)*fade;
   // One height for a wave from its foot to its back. It changes over in the
   // trough. Changing on the way, its back would sag.
   const waves=phase/(2*Math.PI), n=Math.floor(waves), t=Math.max(0,Math.min(1,(waves-n-.25)/.5));
-  if (!uneven) return 1;
   const here=rise(n);
-  return 1+uneven*(here+(t ? rise(n+1)-here : 0)*t*t*(3-2*t));
+  return here+(t ? rise(n+1)-here : 0)*t*t*(3-2*t);
+}
+// The crest as it is drawn (crestRise() in the shader). The bands above stood every 33 to 36 m, at the same places on
+// every wave of every beach (Lead, 1 Jan 2027, trial b): the riders and the plans of their rides still go by them, so
+// that no ride and no opening moves (the openings of 007az7), and so does where the white leads along a breaking crest
+// (crestLead() in the shader). Four bands make the drawn heights (crestWave()). The two slow ones are those that place
+// the sections in peelDrive() on a beach without mapped bars, so its peaks stand where it breaks first: one moves on a
+// little with every wave, one stays. The two short ones, 45 to 80 m and 25 to 40 m long, take their lengths and
+// places from the beach (crestSeed) and from the wave, a step of the golden ratios from one wave to the next, so the
+// highs stand 25 to 65 m apart and not in the same places twice. Over a mapped peak a low turns into a high
+// (crestDrawnShape()): peaks form over the bars. The highest peaks bend down to about a third above the forecast
+// (cap), and a low section sinks further than a high one rises, to about half of it, never to nothing (deep, floor):
+// high peaks over long low shoulders. lift gives back what that takes from the mean outside the middle, so the mean
+// stays. The numbers are halves, quarters and so on, which print short in the shader.
+// No crease along the crest where it passes its mean (trial c2, Zavial 15:00: a dark line across the open swell): the
+// lows sink further only from `knee` below it on, so the height turns smoothly there, and over a mapped peak a low
+// turns into a high from `flip` below it on, rounding off through 0 in between.
+const crestSlow=[[.40625,.0703125,0,-.19],[.203125,.0390625,.13*29-Math.PI/2,0]], crestShort=[[.40625,.078125,.0625],[.21875,.15625,.078125]],
+  crestSteps=[.618034,.7548777], crestDrawnTop={cap:.1875,deep:.546875,floor:1.375,lift:.08203125,knee:.25,flip:.125};
+function crestDrawnBend(r,fade) {
+  const {cap,deep,floor,lift,knee}=crestDrawnTop, low=Math.max(0,-r);
+  return (r>0 ? r*(1-cap*r) : -floor*Math.tanh(low*(1+deep*smooth01(low/knee))/floor))+lift*(1-fade);
+}
+// A beach's own two numbers for the short bands, 0 to 1, from its name.
+function crestSeedOf(id) {
+  let h=2166136261;
+  for (const c of id ?? '') h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+  return [(h&1023)/1024,(h>>>10&1023)/1024];
+}
+// The drawn crest, as crestRise() in the shader, with sea.crestSeed.
+function crestDrawn(x,phase,uneven,sea) {
+  const focus=sea?.bankLine ? barFocus(sea,x) : 1;
+  return uneven ? (1+uneven*crestDrawnBend(crestDrawnShape(x,phase,sea),Math.exp(-((x/crestCentre)**2))))*focus : focus;
+}
+// The four bands of wave n at x, for the beach's seed sx, sy. As crestWaves() in the shader.
+function crestWave(x,n,sx,sy) {
+  const [[a0,l0,s0,w0],[a1,l1,s1,w1]]=crestSlow, [[b0,m0,r0],[b1,m1,r1]]=crestShort, turn=2*Math.PI;
+  const u=frac(crestSteps[0]*n+sx), v=frac(crestSteps[1]*n+sy);
+  return a0*Math.cos(l0*x+s0+turn*w0*n)+a1*Math.cos(l1*x+s1+turn*w1*n)+b0*Math.cos((m0+r0*u)*x+turn*v)+b1*Math.cos((m1+r1*v)*x+turn*u+2);
+}
+const crestNone={x:0,y:0,z:0};
+// Where the drawn crest at x stands among its bands, from about -1.4 (the lowest shoulder) to 1.2, 0 in the middle.
+function crestDrawnShape(x,phase,sea) {
+  const seed=sea?.crestSeed?.value ?? crestNone, fade=Math.exp(-((x/crestCentre)**2));
+  const rise=n=>crestWave(x,n,seed.x,seed.y)-crestWave(0,n,seed.x,seed.y)*fade;
+  // As in crestShape(): it changes over in the trough.
+  const waves=phase/(2*Math.PI), n=Math.floor(waves), t=Math.max(0,Math.min(1,(waves-n-.25)/.5));
+  const here=rise(n), r=here+(t ? rise(n+1)-here : 0)*t*t*(3-2*t);
+  // Over a mapped peak no low: 1/seed.z is how far the bars lower the crest between their peaks (g of bankLine), so
+  // this is how much of a peak stands at x, times how much the bars count (a).
+  const {flip}=crestDrawnTop, a=r<flip && sea?.bankLine ? barsAt(sea,x,3) : 0;
+  return a ? r-2*a*Math.max(0,Math.min(1,1-(1-barsAt(sea,x,1))*seed.z))*r*(1-smooth01((r+flip)/(2*flip))) : r;
+}
+// The open shoulder ahead of the peel (unfolded()). Well ahead it is a swell still, 30 to 35 degrees at half height,
+// and it stands up to the steepness it breaks with as the peel comes near: over the last `far` to `near` metres the
+// column runs on before it begins to break, about 30 to 10 m along the crest at the scene's peel (tan .7:
+// peelSlope, barField()) (photos of open shoulders: steep only near the peak; Lead, 1 Jan 2027). Where it has begun,
+// nothing changes: the throwing face and its tube stay as they were. A section between the peaks that breaks on its
+// own, 12 m past the bank (bars.minor), stands up for its own break. lean: how much of the forward lean and push of
+// the breaking crest it has while the break is far, gather: how much of the gathering of its front.
+const shoulderEase={near:0,far:14,lean:.7,gather:.7};
+// The bars under a beach break, where it has them (engine/beachmap.py, BANKS: the satellite pictures of 24 and 26 Dec
+// 2026). Over a bar the rays of the swell bend together, so the crest stands higher over the peak than on its
+// shoulders: rays over our own depth grid give 10 to 25% within 25 to 50 m, less in a real spread sea, and the crest
+// line stays straight within a metre or two (research by the lip team, 31 Dec 2026). Refraction moves the energy along
+// the crest and makes none: the forecast face is the one at the home peak, the one people surf, and nothing else
+// stands higher. Another peak reaches that height only when seen, less when guides name it, less again when only its
+// kind is known. Over a gap the wave stays as high as on the shoulders and breaks late or not at all: next to the
+// white water it is the taller green wall (Haller, Dalrymple and Svendsen 2002).
+// The peak breaks first, at the bank. From there the break runs along the crest at a peel angle a (Hutt, Black and
+// Mead 2001: 30 to 70 degrees; rays over our depth grid: medians of 37 to 52 at Arrifana, Amado and Beliche): as the
+// crest runs on r metres, the break moves r/tan(a) along it, so a place s metres from the peak breaks r = s tan(a) past
+// the bank, and the shoulder ahead stays green until then. A steady peel is as fast as the crest over tan(a); a is set
+// so that this is 1.1 sqrt(g H), as on our own films. It does not sweep evenly: now and then a section one to three
+// faces long throws at once (barRun()), where the bar says, so on average it peels about half as fast again. Further along it ends where
+// the scene's own limit makes every wave break, 35 m or less past the bank (setTrains()), or it backs off in a gap,
+// where the wave breaks later still or not at all. Far from a peak the shoulders go in smaller sections 12 m past the
+// bank, all at once, so they break 5 to 25 m further in than the peak, as the rays give, and no new start rises
+// between the peaks. A beach that peels as one long wall (lineup.wall) has no A-frames: it peels one way from its
+// one start. Beaches with one even line are not mapped: the slow sines of peelDrive() place a few peaks on them.
+// Baked for the shader into one row of a picture, a texel a metre from -512 to 512 m (bankLine), 8 bits a number,
+// read with linear filtering: r how soon the crest breaks there, with its sections, the gaps and the smaller sections,
+// and with what the hour's close-outs add on every beach (barOrigin() decodes it, as peelDrive() adds it up); g the
+// crest against the forecast face (crestRise()); b is left to the bend of the crest in plan (128 is none); a how much
+// the bars count today. A table, not sums: the wave's own
+// shader is near the most a phone compiles.
+const barTexels=1024;
+// r as the shader reads it, 0 to 1, to metres of drive: steps of .02 from -2.56, byte 128 is 0.
+const barOrigin=r=>5.1*r-2.56, barByte=origin=>Math.round(50*(Math.max(-2.56,Math.min(2.54,origin))+2.56));
+const bars={
+  pace:1.1,        // a steady peel runs along the crest at 1.1 sqrt(g H) (our own films of long walls and sections)
+  cell:6.4,        // faces from the start of one section that throws at once to the start of the next
+  section:[1,3],   // faces such a section is long. The rest of the cell peels steadily, so on average a peel runs
+                   // about 1.45 times its steady pace, as filmed
+  angle:[30,60],   // degrees: the mean peel angle that gives with the scene's crest speed stays within these
+  lead:6,          // a seen peak, and the home peak, are half white this many metres before the bank: where the
+                   // scene's face is highest (setTrains(): it stands up 7 m outside its bank)
+  late:12,         // and a peak nobody saw breaks up to this much later
+  gap:30,          // metres a seen gap adds to the run before the break
+  minor:12,        // metres past the bank where the smaller sections between the peaks break: all at once, no
+                   // new start of their own (the Mac's wave check, 31 Dec 2026: 2 to 6 starts per 120 m)
+  width:30,        // half width of the rise of the crest over a peak, metres
+  excess:.15,      // how much lower the crest is on the shoulders than at a seen peak
+  wall:.06,        // and on a beach that peels as one long wall, away from the people
+  seen:150};       // metres to either side of the middle over which the crest's heights are weighed (barUneven())
+const barSure={
+  seen:1, said:.6, inferred:.6, guess:.3, guessed:.3};
+function barField(sea,spot,face,counts) {
+  const map=sea.bankLine.value, data=map.image.data;
+  barsMade.delete(sea);
+  map.needsUpdate=true;
+  // What every beach's break takes from the hour's close-outs, bars or not: the sections go sooner as the wall opens
+  // less, and a wall of close-outs breaks all at once a little further in.
+  const closing=sea.closing.value, openWall=1-smooth01((closing-.15)/.45), wallIn=.68*closing*(1-openWall);
+  const lineup=survey.lineups?.[spot.id];
+  // Where the crest leads in plan (crestPlan(), b) it reaches the bank sooner. It still goes white no sooner than the
+  // table says: peelDrive() holds its break back as many metres as it leads, so the break starts where the table
+  // starts it and peels along the bent crest. A lagging part breaks later of itself. The table holds the break
+  // without that wait, so the bore's white inshore follows the crest's own arrival (crestSeam in the shader).
+  const gain=Math.max(sea.peelGain.value,1e-3);
+  if (!lineup?.banks) {
+    for (let i=0;i<barTexels;i++) { data[4*i]=barByte(wallIn-.5*openWall); data[4*i+1]=255; data[4*i+3]=0; }
+    return false;
+  }
+  const lateral=spot.lateral??0, ease=(a,b)=>smooth01((face-a)/(b-a)), rad=Math.PI/180;
+  // The mean peel angle at which the scene's crest, omega/k, peels at the pace of real ones, sections included.
+  const thrown=(bars.section[0]+bars.section[1])/2, pace=bars.pace*bars.cell/(bars.cell-thrown)*Math.sqrt(9.81*Math.max(.3,face));
+  const crest=sea.omega.value/Math.max(sea.k.value,1e-3);
+  const slope=Math.min(Math.tan(bars.angle[1]*rad),Math.max(Math.tan(bars.angle[0]*rad),crest/pace));
+  const wall=lineup.wall==="L" ? 1 : lineup.wall==="R" ? -1 : 0;
+  // The peaks near the middle are one: peaksOf() seats their people there too. The forecast holds there, so it is a
+  // peak, as sure as the surest of them and never less than a guess.
+  const home={x:0,sure:.3,focus:1,plus:false,minus:false,short:2.5,first:true}, peaks=[home], gaps=[];
+  for (const {x:at,dir:named,lv,sure} of lineup.peaks) {
+    const dir=lineup.wall ?? named, x=at-lateral, w=(barSure[sure]??.3)*(lv===3 && lineup.peaks.length>1 ? .04+.96*ease(1.1,1.9) : 1);
+    const plus=/^[LB]/.test(dir), minus=/^[RB]/.test(dir);
+    if (Math.abs(x)<48) Object.assign(home,{sure:Math.max(home.sure,w),plus:home.plus || plus,minus:home.minus || minus});
+    else if (Math.abs(x)<500) peaks.push({x,sure:w,focus:w,plus,minus,short:dir.length>1 ? 1.5 : 2.5});
+  }
+  if (!home.plus && !home.minus) home.plus=home.minus=true;
+  // A wall peels one way from its one start, where its people sit: at a point a wave breaks from one start and peels.
+  // No peak of it breaks the other way.
+  if (wall) for (const p of peaks) p.short=1e3;
+  for (const {x:at,w,sure,big} of lineup.rips ?? []) {
+    const x=at-lateral;
+    if (Math.abs(x)<560) gaps.push({x,half:w/2,sure:(barSure[sure]??.3)*(big ? ease(big-.6,big) : 1)});
+  }
+  // At x: the run past the bank to the break from the nearest peak, how much a peak raises the crest there (0 to 1),
+  // and what a gap adds to the run.
+  const at=x=>{
+    let run=1e4, top=0, gap=0;
+    for (const p of peaks) {
+      const s=x-p.x, side=(s>0 ? p.plus : p.minus) ? 1 : p.short;
+      run=Math.min(run,(p.first ? 0 : (1-p.sure)*bars.late)-bars.lead+Math.abs(s)*slope*side);
+      top=Math.max(top,p.focus*Math.exp(-((s/bars.width)**2)));
+    }
+    for (const g of gaps) gap+=g.sure*Math.exp(-(((x-g.x)/g.half)**2));
+    return {run,top,gap:bars.gap*Math.min(1,gap)};
+  };
+  const excess=wall ? bars.wall : bars.excess;
+  const made={peaks,wall:lineup.wall,at,slope,cell:bars.cell*Math.max(.5,face),on:counts,excess,gain};
+  for (let i=0;i<barTexels;i++) {
+    const x=i-511.5, {top,gap}=at(x), drive=Math.max(-2,Math.min(2.875,gain*Math.min(barRun(made,x),barMinor(made,gap))));
+    data[4*i]=barByte(counts*(.375-drive)-(1-counts)*.5*openWall+wallIn);
+    data[4*i+1]=Math.round(255*(1-counts*excess*(1-top)));
+    data[4*i+3]=Math.round(255*counts);
+  }
+  barsMade.set(sea,made);
+  return made;
+}
+// How uneven the random bands of crestRise() are over mapped bars. The bars set the pattern, where the peaks, shoulders
+// and gaps are, and it counts toward how uneven the crest is; the bands give the rest (Lead, 31 Dec 2026: the
+// amplitude along the crest is the wave shape's). So they are turned down only by as much as the bars already add,
+// over what is seen: the spread of the heights, as a share of their mean, stays what the bands alone would give. Where
+// the bars' lower shoulders take some of it, the bands are turned up a little instead, by half at most.
+function barUneven(sea,uneven) {
+  const share=v=>{ const mean=v.reduce((a,b)=>a+b,0)/v.length; return Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/v.length)/mean; };
+  const xs=[]; for (let x=-bars.seen;x<=bars.seen;x+=5) xs.push(x);
+  // Over four waves: the bands' own share for an uneven of 1, and the bars' heights.
+  const bands=[0,1,2,3].flatMap(n=>xs.map(x=>crestRise(x,2*Math.PI*n,1)-1)), focus=xs.map(x=>barFocus(sea,x));
+  const crest=u=>share(bands.map((b,i)=>focus[i%xs.length]*(1+u*b))), wanted=share(bands.map(b=>1+uneven*b));
+  let low=0, high=1.5*uneven;
+  if (crest(high)<=wanted) return high;
+  for (let n=0;n<20;n++) { const u=(low+high)/2; if (crest(u)<wanted) low=u; else high=u; }
+  return high;
+}
+// The same for the crest as it is drawn (crestDrawn()), over eight waves: the bands' own share alone and with the
+// highs over the bars' peaks.
+function barUnevenDrawn(sea,uneven) {
+  const share=v=>{ const mean=v.reduce((a,b)=>a+b,0)/v.length; return Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/v.length)/mean; };
+  const xs=[]; for (let x=-bars.seen;x<=bars.seen;x+=5) xs.push(x);
+  const seed=sea.crestSeed?.value ?? crestNone, alone={crestSeed:{value:{x:seed.x,y:seed.y,z:0}}}, focus=xs.map(x=>barFocus(sea,x));
+  const bands=on=>[0,1,2,3,4,5,6,7].flatMap(n=>xs.map(x=>crestDrawnBend(crestDrawnShape(x,2*Math.PI*n,on),Math.exp(-((x/crestCentre)**2))))), own=bands(alone), barred=bands(sea);
+  const crest=u=>share(barred.map((b,i)=>focus[i%xs.length]*(1+u*b))), wanted=share(own.map(b=>1+uneven*b));
+  let low=0, high=1.5*uneven;
+  if (crest(high)<=wanted) return high;
+  for (let n=0;n<20;n++) { const u=(low+high)/2; if (crest(u)<wanted) low=u; else high=u; }
+  return high;
+}
+// Where the smaller sections between the peaks break, metres past the bank: the same all along, so that the white
+// water only ever spreads away from a peak; later over a gap, never on a wall.
+const barMinor=(made,gap)=>(made.wall ? 1e3 : bars.minor)+gap;
+const barsMade=new WeakMap();
+// Where the waves of this sea peak, for whoever seats the riders (makeRider(), web/surfer.js): the peaks barField()
+// laid out, in metres across the scene, the home peak first. Each with the ways it peels (plus: towards +x, a surfer's
+// left), how sure the map is of it, its crest against the forecast face (1 at most), how many metres further out
+// than its shoulders 25 m to either side it breaks on average, and how much the bars count today (`weight`: on a day of
+// close-outs nothing, one wall). On a beach that peels as one wall they are where its sections start, all one way, and
+// `wall` says which. Without mapped bars none: then peaksOf() alone.
+function barPeaks(sea) {
+  const made=barsMade.get(sea), on=made?.on;
+  if (!made || !on) return [];
+  const breaks=x=>{ const {run,gap}=made.at(x); return Math.min(run+gap,barMinor(made,gap),2.875/made.gain); };
+  return made.peaks.filter(p=>Math.abs(p.x)<=400).map(p=>({x:p.x,plus:p.plus,minus:p.minus,sure:p.sure,height:barFocus(sea,p.x),
+    ahead:on*Math.max(0,(breaks(p.x-25)+breaks(p.x+25))/2-breaks(p.x)),weight:on,wall:made.wall ?? null}));
+}
+const barHash=p=>{ p*=.1031; p-=Math.floor(p); p*=p+33.33; p*=p+p; return p-Math.floor(p); };
+// The run to the break from the peaks at x, with the gaps. A peel does not sweep evenly: along the beach, in cells of
+// 6.4 faces laid out from the end the peel comes from, the first 1 to 3 faces it reaches throw at once, and it peels
+// the rest faster, so that it is at the end of the cell when the run says. A peak itself starts as one point: the
+// sections fade in as the crest falls off it. fade: 1 for the sections at full strength.
+function barRun(made,x,fade) {
+  const {run,top,gap}=made.at(x), y=Math.max(-made.slope,Math.min(made.slope,(made.at(x+1).run-made.at(x-1).run)/2));
+  const cell=made.cell, v=Math.sign(y)*x/cell, from=frac(v)*cell, L=cell*(.15625+.3125*barHash(Math.floor(v)));
+  return run+gap+Math.abs(y)*(cell*Math.max(0,Math.min(1,(from-L)/(cell-L)))-from)*(fade ?? 1-top);
+}
+const frac=v=>v-Math.floor(v);
+// One of the four numbers of bankLine at x, 0 to 1, as the shader reads it.
+function barsAt(sea,x,c) {
+  const data=sea.bankLine.value.image.data, u=Math.max(0,Math.min(barTexels-1,x+511.5)), i=Math.min(barTexels-2,Math.floor(u));
+  return (data[4*i+c]+(data[4*i+4+c]-data[4*i+c])*(u-i))/255;
+}
+// The crest's plan at x in metres seaward of the crest the scene would draw without it, into b of bankLine, 1.5 a metre
+// from -85 to 85 m (128 none): phaseAt() and offset() read it, full from the bank in, none from planFade m out.
+// The scene's crest already follows the bank in plan (contour()). On top, a crest slows where the water is shallow,
+// so the part that crosses wide shallows lags behind the part that comes over deep water (refraction): each part
+// runs in on the surveyed bed from 300 m outside its bank; where is it when the crest breaks at the home peak?
+// Where it meets land first it stays there, so along a cliff it wraps out to the cliff's foot. The heading at the
+// home peak stays the forecast's: the plan is measured from the line that touches the crest there. A crest bends
+// no more steeply than one in one: behind a rock it spreads sideways. On top, the slow wiggle a spread sea gives it.
+const planRange=128/1.5, planStep=4, planReach=300, planFade=250;
+function refractionLag(spot,offset,width,arc,tide,face,period,reach=planReach) {
+  const a=spot.facing*Math.PI/180, sin=Math.sin(a), cos=Math.cos(a), k0=(2*Math.PI/period)**2/9.81, omega=2*Math.PI/period;
+  const breaking=Math.max(.65,face/.78), step=2, cols=Math.round(1024/planStep)+1, home=Math.round(512/planStep);
+  const depth=(x,q)=>{ const h=tide-groundAt(spot,cos*x+sin*q,-sin*x+cos*q); return Number.isFinite(h) ? h : 60; };
+  // Time per metre on depth h, white water as on the depth where it breaks (Eckart's dispersion).
+  const slow=h=>k0/omega/Math.sqrt(Math.tanh(k0*Math.min(60,Math.max(breaking,h))));
+  const bank=x=>offset+(width ? bendAt(arc,width,x) : 0);
+  let due=0;
+  for (let q=bank(0)+reach;q>bank(0);q-=step) due+=step*slow(depth(0,q-.5*step));
+  const plan=new Float64Array(cols);
+  for (let j=0;j<cols;j++) {
+    const x=planStep*j-512, edge=bank(x);
+    let t=0, q=edge+reach;
+    while (q>edge-200) {
+      const h=depth(x,q-.5*step), dt=step*slow(h);
+      if (h<=0) break;
+      if (t+dt>=due) { q-=step*(due-t)/dt; break; }
+      t+=dt; q-=step;
+    }
+    plan[j]=q-edge;
+  }
+  // Smooth over the 20 m grid's corners, measure from the line that touches the crest at the home peak, and bend
+  // no more steeply than one in one.
+  const even=new Float64Array(cols);
+  for (let j=0;j<cols;j++) {
+    let sum=0, weight=0;
+    for (let i=-5;i<=5;i++) { const n=j+i; if (n<0 || n>=cols) continue; const w=Math.exp(-.5*(i*planStep/8)**2); sum+=w*plan[n]; weight+=w; }
+    even[j]=sum/weight;
+  }
+  let sx=0, sy=0, sxx=0, sxy=0, n=0;
+  for (let i=-6;i<=6;i++) { const x=i*planStep, y=even[home+i]; sx+=x; sy+=y; sxx+=x*x; sxy+=x*y; n++; }
+  const slope=(n*sxy-sx*sy)/(n*sxx-sx*sx), level=sy/n;
+  for (let j=0;j<cols;j++) even[j]-=level+slope*planStep*(j-home);
+  for (let j=home+1;j<cols;j++) even[j]=Math.max(even[j-1]-planStep,Math.min(even[j-1]+planStep,even[j]));
+  for (let j=home-1;j>=0;j--) even[j]=Math.max(even[j+1]-planStep,Math.min(even[j+1]+planStep,even[j]));
+  return even;
+}
+function crestPlan(sea,spot,offset,width,arc,tide,face,period) {
+  // The regional preview draws no crests of its own (no incidence): its b stays at none.
+  if (!sea.incidence) return;
+  const data=sea.bankLine.value.image.data, {y,z}=sea.incidence.value, rate=sea.k.value*Math.max(.3,y);
+  const lag=spot && survey.beaches?.[spot.id] ? refractionLag(spot,offset,width,arc,tide,face,period) : null;
+  for (let i=0;i<barTexels;i++) {
+    const x=i-511.5, wiggle=z*smooth01(x*x/400)*(.28*Math.sin(.087*x+1.16)+.12*Math.sin(.28*x));
+    const u=Math.min(lag ? lag.length-1.001 : 0,Math.max(0,(x+512)/planStep)), j=Math.floor(u);
+    const bend=lag ? lag[j]+(lag[j+1]-lag[j])*(u-j) : 0;
+    data[4*i+2]=Math.round(Math.max(0,Math.min(255,128+1.5*(bend-wiggle/rate))));
+  }
+  sea.bankLine.value.needsUpdate=true;
+}
+const crestPlanAt=(sea,x)=>barsAt(sea,x,2)*170-planRange;
+function barFocus(sea,x) {
+  return barsAt(sea,x,1);
+}
+// How soon the crest at x breaks once it is past the bank, as peelDrive() in the shader: from .375 on half of
+// a section is white, and every metre past the bank adds peelGain. Without mapped bars four slow sines
+// along the beach decide it, and the close-outs make it one wall.
+function peelDrive(sea,x,bank,crossed,crestPhase) {
+  const bands=.68*Math.sin(.052*x+.071*bank)+.7*Math.cos(.071*x-.19*crestPhase)+.39*Math.sin(.038*x+.13*bank), bars=barsAt(sea,x,3);
+  return (1-bars)*(1-(1-(sea.sectionBands?.value ?? 1))*(1-bars))*bands+.046875*Math.sin(.65*x+crossed*.45)+peelWait(sea,x)[0];
+}
+// How much the section bands count at a point or reef, from where the crest meets the bank (incidence: along and
+// across the bank): in full up to 25 degrees, none from 35. There the crest comes round at 45 to 50 degrees, and the
+// bands, made for the peaks and gaps of a beach, cut its line into sections of a breaking run 15 m apart: the middle of
+// Zavial point never threw on the highest wave of a set (1 Jan 2027, 15:00). A beach keeps them at any angle: its
+// sections come from its bars even when the swell runs in oblique (Bordeira, Meia Praia; lead, 1 Jan 2027).
+const pointBreaks=new Set(['arrifana-point','carrapateira-left','ponta-ruiva','ingrina','zavial-point']);   // point or reef in data/geo/sandbanks.json
+function sectionBandsFor(spot,along,across) {
+  return pointBreaks.has(spot.id) ? 1-smooth01((Math.abs(along)/Math.max(.3,across)-.47)/(.70-.47)) : 1;
+}
+// The table's start of the break at x, held back where the crest leads in plan: [start, how much it waited (0 or
+// less)]. At most down to the table's end, -2.56, as the 8 bits held it before (barByte()). As the shader's.
+// Only as much as the bars count (a of bankLine): the wait keeps the break starting where their table starts it.
+// Without mapped bars there is no such start, and a leading crest breaks as it arrives: held back, the part of
+// Zavial point's crest that leads by 19 to 74 m round the point broke 17 m late, and a 2.7 m set left half the
+// white of a straight crest (farm 007ay, 1 Jan 2027: 10.6% of the sea on the desktop, 14.1% without the wait,
+// main 21.7%).
+function peelWait(sea,x) {
+  const origin=barOrigin(barsAt(sea,x,0)), late=Math.max(-2.56,origin+barsAt(sea,x,3)*sea.peelGain.value*Math.min(0,crestPlanAt(sea,x)));
+  return [late,late-origin];
 }
 // A crest does not stand up everywhere at once. Its high parts rise first and widen to both sides,
 // the low ones follow, and at the bank they have all caught up. out: metres outside the bank.
 function crestLag(x,phase,uneven,out) {
   if (!uneven || out<=8) return 1;
-  const low=1-smooth01(((crestRise(x,phase,uneven)-1)/uneven+1.1)/1.1);
+  const low=1-smooth01((crestShape(x,phase)+1.1)/1.1);
   return 1-.6*smooth01((out-8)/62)*smooth01(uneven/.1)*low;
 }
 const smooth01=t=>{ t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
+// Whether the lip of a wave throws, and how hard: 0 spills, 1 barrels. Whether it throws is the forecast's own
+// chance (engine/character.py, throws(), fitted on 91 beach-days judged from photos), applied to each wave of the
+// set with its own face, so the bigger waves of a set throw more often. How hard follows research/lip.md: an
+// intensity I of .4 to .8 from 1.2 to 2.8 m, give or take .15 for every wave. From I = .7 a wave barrels: then
+// from 1.2 to 2 m few do, over 2 m about two thirds of those that throw (photos: a third, and a half). Offshore wind holds the face up
+// and hollows it, onshore wind flattens it (Feddersen 2023): it changes the shape, never whether a wave throws.
+// A wave that does not throw still breaks, as a spilling crest (I near 0) or a crumbling one that folds a little
+// (I up to .24), more often the bigger it is: the range runs on without a step from spill to crumble to plunge
+// to barrel. P = I/.8. engine/ocean_check.js holds the chance to character.py's numbers.
+const lipChance={start:-1.60,steep:2.82};
+function throwChance(face) {
+  return 1/(1+Math.exp(-lipChance.start-lipChance.steep*Math.log(Math.max(.2,face))));
+}
+// The bed decides as well (Battjes 1974): by the surf similarity xi0 = tan(beta)/sqrt(H0/L0) a wave spills under
+// about .5 and plunges from .5 to 3.3. H0 is the face's deep-water height (Komar and Gaughan 1972, as the wave check
+// of 31 Dec 2026 did), so of two waves on one bed the bigger has the lower xi0. The size side stays the
+// forecast's chance: in the scene only, odds of the size times (xi0/.5)^1.5 above .5, and never fewer than the
+// chance below it. Not more: on 91 judged beach-days slope did not improve the chance (engine/character.py), the
+// survey has no sandbars, and the west beaches have xi0 .23 to .45 from it but throw in our photos and films from
+// 2 m (11 of 12): their bars are in the chance already. A 1.17 m wave on Zavial's 1:15 (.9) throws two in five
+// times instead of one in four; at Amado's 2.2 m most set waves throw, as the chance says (lead, 1 Jan 2027).
+function surfSimilarity(face,period,slope) {
+  if (!(slope>0) || !(period>0) || !(face>0)) return .5;
+  const H0=(face/(.39*9.81**.2*period**.4))**1.25;
+  return slope/Math.sqrt(H0/(9.81*period*period/(2*Math.PI)));
+}
+function throwOdds(face,xi=.5) {
+  return 1/(1+Math.exp(-lipChance.start-lipChance.steep*Math.log(Math.max(.2,face))-1.5*Math.log(Math.min(3.3,Math.max(.5,xi))/.5)));
+}
+// onshore: wind toward the beach in m/s, negative offshore. xi: the surf similarity of this wave, surfSimilarity().
+function plungeOf(face,draw,twist,onshore=0,xi=.5) {
+  if (face<1 || draw>=throwOdds(face,xi)) return 0;
+  const I=.4+.4*smooth01((face-1.2)/1.6)+.3*(twist-.5)-.12*Math.min(.7,Math.max(-1.2,onshore/(1.52*Math.sqrt(9.81*face))));
+  return Math.min(.8,Math.max(.15,I))/.8;
+}
+// How hard a wave breaks that does not throw. Judged photos under 1.2 m: the white mostly rolls down the face,
+// a small curl that folds .15 to .2 H shows on one wave in ten or so.
+function softOf(face,twist,onshore=0) {
+  const I=.22*smooth01((face-.6)/1.1)+.12*(twist-.5)-.06*Math.min(.7,Math.max(-1.2,onshore/(1.52*Math.sqrt(9.81*Math.max(.1,face)))));
+  return Math.min(.24,Math.max(0,I))/.8;
+}
+// Two numbers in [0,1) for wave n, the same on every machine (MurmurHash3's finaliser).
+function waveDraws(n) {
+  const mix=h=>{ h=Math.imul(h^h>>>16,0x85ebca6b); h=Math.imul(h^h>>>13,0xc2b2ae35); return (h^h>>>16)>>>0; };
+  return [mix(Math.imul(n,2)+0x2545f491|0)/4294967296,mix(Math.imul(n,2)+0x2545f492|0)/4294967296];
+}
+// The numbers of a wave's own that the shaders draw its white with, as bytes: salts 1 to 4 in row 2 of plunges,
+// salt 8 in the blue of row 1 (the lulls take its red and green). Worked out here once for each wave, not hashed
+// again for every vertex: that took 1.5 K of the heap's loop (spray builder, 31 Dec 2026).
+function waveSeed(n,salt) {
+  const permute=x=>((34*x+1)*x)%289;
+  return permute(permute(((n%289)+289)%289)+17*salt)/289;
+}
+// How each wave breaks by its number n, -256 to 1791, in a row of bytes that the shaders read at n modulo 2048:
+// how hard (P, also for those that spill), its face, its chance to throw, and whether it throws. Its face is the
+// forecast face times the set's height of that wave in the middle of the line-up, as groupHeight() draws it there.
+// Returns whether any wave throws.
+const plungeWaves=2048;
+function plungeTable(data,face,period,interval,plan,heights,between,onshore,slope) {
+  const omega=2*Math.PI/period, step=(x,a,b)=>smooth01((x-a)/(b-a)), cycle=plan[20];
+  // The highest wave of each set (of its first four, as bestWave() and the render kit weigh them) throws whenever
+  // it more likely does than not: the lip throws hard when the height and energy are there (Florian). Left to its
+  // draw, the set's top wave at Amado on 31 Dec 2026 (2.2 m, 77 in 100) and at Zavial on 2 Jan (2.15 m) did not.
+  const tops=new Set();
+  if (cycle) for (let s=0;s<10;s++) {
+    let top=-1, at=0;
+    for (let j=0;j<=plan[2*s+1]-plan[2*s] && j<4;j++) if (heights[4*s+j]>top) { top=heights[4*s+j]; at=plan[2*s]+j; }
+    tops.add(Math.round(at));
+  }
+  let any=0;
+  for (let i=0;i<plungeWaves;i++) {
+    const n=i<plungeWaves-256 ? i : i-plungeWaves, m=2*Math.PI*n;
+    const own=face*groupHeight(n*period,omega,interval,plan,heights,between*(1+.14*Math.cos(.39*m)),.94+.06*Math.cos(.72*m),step);
+    const [luck,twist]=waveDraws(n), draw=cycle && tops.has(Math.round(n-cycle*Math.floor((n+1)/cycle))) ? Math.min(luck,.5) : luck;
+    const xi=surfSimilarity(own,period,slope), P=plungeOf(own,draw,twist,onshore,xi);
+    data[4*i]=Math.round(255*(P || softOf(own,twist,onshore)));
+    data[4*i+1]=Math.round(255*Math.min(1,own/4));
+    data[4*i+2]=Math.round(255*throwOdds(own,xi));
+    data[4*i+3]=P ? 255 : 0;
+    for (let k=0;k<4;k++) data[4*(2*plungeWaves+i)+k]=Math.round(255*waveSeed(n,k+1));
+    data[4*(plungeWaves+i)+2]=Math.round(255*waveSeed(n,8));
+    any||=P;
+  }
+  return !!any;
+}
+function plungeAt(sea,n) {
+  return sea.plunges.value.image.data[4*(((Math.round(n)%plungeWaves)+plungeWaves)%plungeWaves)]/255;
+}
+function throwsAt(sea,n) {
+  return sea.plunges.value.image.data[4*(((Math.round(n)%plungeWaves)+plungeWaves)%plungeWaves)+3]>127;
+}
+// Where the white of a crest that spills or crumbles lies on its face, as depths below the crest in H: from top
+// to toe. I = .8 P from 0 to .8; since is the time from the crest standing vertical in sqrt(H/g), along the way
+// along the crest from where its section broke, in H. Even a spill begins with a small lip (Duncan 2001): it lands
+// .05 H below the crest at I = 0, .4 H at .24, steeper than a throw (75 degrees at I = 0). A spilling or crumbling
+// top is white as it tumbles: after the face stood vertical the white begins at the crest as a seam and runs down
+// with the fold, at .5 H per sqrt(H/g), to where it lands, never as a patch on a smooth face. A crest that throws harder
+// (I .24 to .4 and over) keeps its fold clear until it lands, then fills back up to the crest within 1 to 1.5
+// sqrt(H/g). The toe runs on down the face towards .9 H in about 2.5 - 1.5 I sqrt(H/g) (research/sea_preview.md).
+// Along the crest it reaches .55 H one wave height from where the section broke and .9 H about two behind, as in
+// our judged photos. spillWhite() in the shaders is the same.
+function spillLanding(I) {
+  const D=I<.15 ? 1.15*I*Math.tan((62+13*(1-I/.15))*Math.PI/180) : .2+.85*I-.2*I*I;
+  return [Math.max(D,.05),(.08+Math.sqrt(.0064+1.2*D))/.6];
+}
+function spillWhite(I,since,along) {
+  const [D,landing]=spillLanding(I), t=since-landing, step=(x,a,b)=>smooth01((x-a)/(b-a)), clear=step(I,.24,.4);
+  const byPlace=.08+.47*step(along,0,1)+.35*step(along,1,2.2);
+  if (t<0) {
+    if (since<landing-2*D || clear>=1) return [1,0,t];
+    const fold=D*(since-landing+2*D)/(2*D);
+    return [clear*fold,Math.min(fold,byPlace),t];
+  }
+  const byTime=D+(.9-D)*(1-Math.exp(-t/(2.5-1.5*I)));
+  return [clear*D*Math.max(0,1-t/(1+.5*step(I,.35,.6))),Math.min(byTime,byPlace),t];
+}
+// How white the bore of a crest may be, from the time since its face stood vertical (sqrt(H/g)): none before its
+// small lip lands (spillLanding()), all .3 later. A thrown sheet holds it back until it lands besides
+// (receiverAt()). boreOnset() in the shaders is the same.
+function boreOnset(I,since) {
+  return smooth01((since-spillLanding(I)[1]+.1)/.4);
+}
+// How hard a wave breaks again on the sand: Battjes (1974), with the surf similarity tan(beta)/sqrt(H/L0) of
+// the beach face at high tide, only where it is steep (from about .06). As in unfolded().
+function shoreBreak(grade,H,period) {
+  const xi=grade/Math.sqrt(Math.max(.05,H)*2*Math.PI/(9.81*period*period));
+  return smooth01((grade-.05)/.015)*Math.min(.8,Math.max(0,.15+.75*(xi-.4)));
+}
+// The throw of a wave that plunges with P, as shares of its height H, from research/lip.md (section 7.2, in I = .8 P):
+// how far ahead of the crest the tip lands, how far below it, and the time from the crest turning vertical to the
+// landing in sqrt(H/g), for a jet that falls at .8 g. A fully nonlinear overturn on a 1:20 slope (potential flow, run
+// for the scene, 31 Dec 2026; as Grilli et al. 1997) lands the tip .6 to .9 H ahead of the crest (Erinin et al. 2023:
+// .70) and .83 to .95 H below it, near the foot of the face, 1.55 to 1.7 sqrt(H/g) after the face stands vertical
+// (Erinin: 1.62), with the tip falling at .80 to .86 g. Here .52 to .78 H ahead, .78 to .91 H down, 1.53 to 1.64
+// sqrt(H/g). The judged photos of these beaches agree: the tube opens .79 H high (.60 to .92), .8 to 1 as wide as high.
+// jetAnchor() and lip.js use the same.
+// The tube stays open for .45 of that time after the lip lands (shut): the landed sheet holds as its front wall,
+// and only then does the white fill it (receiverAt(), onRoller(), lip.js).
+// lead: where the tip leaves the nose of the overturned face, in H ahead of and below the crest (the BEM run: .21 to
+// .26 ahead and .07 to .08 below from .31 to .46 sqrt(H/g) after vertical). The sea's face and gpu/lip.js both read it.
+const lipThrow={span:[.52,.26],drop:[.78,.13],up:.1,fall:.8,shut:.45,grow:[.40,.03],lead:[.21,.08]};
+const lipSpan=P=>lipThrow.span[0]+lipThrow.span[1]*P, lipDrop=P=>lipThrow.drop[0]+lipThrow.drop[1]*P;
+const lipTime=P=>(lipThrow.up+Math.sqrt(lipThrow.up**2+2*lipThrow.fall*lipDrop(P)))/lipThrow.fall;
+// From the face standing vertical its top leans on for about .4 sqrt(H/g) before the tip leaves (the same run: the
+// lip is out .3 to .46 sqrt(H/g) after vertical), then it flies its .74 of lipTime(). The longer 2.1 to 2.6 sqrt(H/g)
+// that a field study (Weishar and Byrne 1978) and our physicist read count from a face at 30 to 45 degrees: from 45
+// degrees the same run takes 2.7 to 2.9. The age of a throw keeps its units, 0 when the face stands vertical, .26
+// when the tip leaves and 1 when it lands: lipAge() from the seconds since the crest passed the point where it
+// throws (as jetSection()), lipSince() back to sqrt(H/g) since vertical.
+const lipGrow=P=>lipThrow.grow[0]+lipThrow.grow[1]*P;
+// The face of a crest that throws, in H from the crest. The wall below its own top (.25 H under the crest) stands
+// upright to r of the face's height above the trough, then runs into the trough on a quarter circle of that radius,
+// level where it meets it: concave all the way down, no corner at either end. With r .55: 35 degrees at a tenth of
+// the height, 57 at a quarter, 85 at half (the tank's plunger on 1:20, lip/targets.md §1a: 82, 43 and 23 between
+// .25, .5, .75 and .9 H down; our judged photos' barrels, upright past half height: 88, 74 and 31). Each section of
+// the crest its own: soft more of the face for a section that throws less (its share w, from the peaks and the
+// peel as the lip's), and vary more or less from section to section, anew for every wave, never past the wall's top.
+// taper: the throw share over which the overturn comes in, none below the first (a crest that barely throws keeps the
+// sea's own face: at Tonel 16:30 shares of .2 to .44 over 33 m of the crest stood upright in r7f), all from the
+// second. run: the rows of the wall follow the curve at that share of their spacing at rest. The nose, the top .1 H,
+// stands .17 H ahead at vertical; where the tip leaves it is lipThrow.lead ahead and below.
+// Only the section about to throw stands upright (the lead's iPhone frames of r7f, 1 Jan 2027: one upright band the
+// whole length of the unbroken crest, a curb, where photos show a sloped shoulder). In time: the face stands vertical
+// at the throw's age 0, so it turns from the sea's own face over the last rise of it before. Along the crest: from
+// the peel on to near[0] H ahead of it, gone by near[1] H; beyond, the shoulder keeps the sea's own steepening face.
+// Ahead of the peel is the age still to come over the rate at which it runs along the crest (the age .05 m on);
+// quick is the least of that rate, in throw times per H. At Amado 16:30 the throw's age is within .3 of 0 over 60 m
+// (a close-out): there the wall stands up over the last .1 to .25 of it, section by section as their ages differ.
+// Once the lip's rows have left the crest, the wall goes back under it and the foot tightens by tight, both as the
+// rows leave (late): a wall left standing where the lip leaves, .13 H ahead, filled a third of the tube at the
+// landing (the lip builder's lab, 1 Jan 2027: .23 against r9's .28 H² at Amado). The foot tightens only as far as
+// a plunging face stays concave all the way down, at a tenth, a quarter and half its height 30 to 45, 50 to 65 and
+// 75 to 90 degrees (the lead): with the wall back under the crest its trough lies .4 to .55 H ahead, short of the
+// landing (.71 to .77).
+const overturnFoot={r:.55,soft:.12,vary:.06,taper:[.25,.75],run:.9,rise:.4,near:[.8,1.8],quick:.15,tight:.1};
+const faceNose=[.17,.10];
+function lipAge(P,sec,H) {
+  const T=lipTime(P), grow=lipGrow(P), s=sec/Math.sqrt(Math.max(.1,H)/9.81)+.5*T;
+  return s<0 ? s/T : s<grow ? .26*s/grow : .26+(s-grow)/T;
+}
+function lipSince(P,t) {
+  const T=lipTime(P), grow=lipGrow(P);
+  return t<0 ? t*T : t<.26 ? t/.26*grow : grow+(t-.26)*T;
+}
+// The bars of the beach, as barField() and barsAt() above: a texel a metre from -512 to 512 m.
+const bankShader=`
+uniform sampler2D bankLine;
+`;
 const setShader=`
 uniform vec2 setPlan[11];
 uniform vec4 setHeights[10];
 uniform float uneven;
-float crestBands(float x,float phase){
-  return ${crestBands.map(([a,along,wave,start])=>`${a.toFixed(2)}*cos(${along.toFixed(3)}*x+(${wave.toFixed(2)})*phase+(${start.toFixed(5)}))`).join('+')};
+// The drawn crest (crestDrawn() in JS): x, y the beach's own numbers for its short bands, z how far its bars lower the
+// crest, w how uneven it is.
+uniform vec4 crestSeed;
+// Where the white of a breaking crest leads along it, above 0, and where it lags (unfolded(): ahead), 0 in the middle:
+// crestShape() in JS, the bands the riders go by, so that no break moves.
+float crestLead(float x,float phase){
+  vec2 X=vec2(x,0.), b=${crestBands.map(([a,along,wave,start])=>`${a.toFixed(2)}*cos(${along.toFixed(3)}*X${wave ? `+(${wave.toFixed(2)})*phase` : ''}${start ? `+(${start.toFixed(5)})` : ''})`).join('+')};
+  return b.x-b.y*exp(-x*x/${(crestCentre**2).toFixed(1)});
 }
-// Below 0 on a low shoulder, above at a peak, 0 in the middle. As crestRise() above.
-float crestPeak(float x,float phase){
-  return crestBands(x,phase)-crestBands(0.,phase)*exp(-x*x/${(crestCentre**2).toFixed(1)});
+// The four bands of waves n and n+1 at x (x, y) and in the middle of the line-up (z, w). As crestWave() above.
+vec4 crestWaves(float x,float n){
+  vec4 w=vec4(n,n+1.,n,n+1.), u=fract(${crestSteps[0]}*w+crestSeed.x), v=fract(${crestSteps[1]}*w+crestSeed.y), X=vec4(x,x,0.,0.);
+  return ${crestSlow.map(([a,along,start,turns])=>`${a}*cos(${along}*X${turns ? `+(${(2*Math.PI*turns).toFixed(7)})*w` : ''}${start ? `+(${start.toFixed(7)})` : ''})`).join('+')}
+    +${crestShort.map(([a,along,range],i)=>`${a}*cos((${along}+${range}*${i ? 'v' : 'u'})*X+6.2831853*${i ? 'u+2.' : 'v'})`).join('+')};
 }
 // How far the last crest lagged behind its height at the bank. As crestLag() above.
 float lag=1.;
 float crestRise(float x,float phase,float out_){
-  float waves=phase/6.2831853, n=floor(waves);
-  float rise=mix(crestPeak(x,6.2831853*n),crestPeak(x,6.2831853*(n+1.)),smoothstep(.25,.75,waves-n));
+  float waves=phase/6.2831853, n=floor(waves), fade=exp(-x*x/${(crestCentre**2).toFixed(1)});
+  vec4 b=crestWaves(x,n), bar=texture2D(bankLine,vec2(x*.0009765625+.5,.5));
+  float rise=mix(b.x-b.z*fade,b.y-b.w*fade,smoothstep(.25,.75,waves-n));
+  // Over a mapped peak no low (crestDrawnShape() above).
+  rise-=2.*bar.w*clamp(1.-(1.-bar.y)*crestSeed.z,0.,1.)*rise*(1.-smoothstep(-${crestDrawnTop.flip},${crestDrawnTop.flip},rise));
   lag=1.-.6*smoothstep(8.,70.,out_)*smoothstep(0.,.1,uneven)*(1.-smoothstep(-1.1,0.,rise));
-  return 1.+uneven*rise;
+  // max(rise,0.) and max(-rise,0.) to the bit, without a call to max() (the heap's loop inlines this twice).
+  float high=.5*(rise+abs(rise)), low=high-rise;
+  return (1.+crestSeed.w*(high*(1.-${crestDrawnTop.cap}*high)-${crestDrawnTop.floor}*tanh(low*(1.+${crestDrawnTop.deep}*smoothstep(0.,${crestDrawnTop.knee},low))/${crestDrawnTop.floor})+${crestDrawnTop.lift}*(1.-fade)))*bar.y;
 }
+// Per wave, worked out once in plungeTable() and lullTable(): row 0 how hard wave m breaks, row 1 the waves
+// between the sets (lullWaves()) and in its blue a number of the wave's own, row 2 four more (waveSeed()).
+uniform sampler2D plunges;
 float groupHeight(float time,float rate,float gap,float lull,float beat) {
   float cycle=setPlan[10].x;
   if(cycle<=0.) return beat*mix(1.,lull,smoothstep(4.7,11.,abs(mod(time+.5*gap,gap)-.5*gap)*rate));
-  float t=mod(time*rate/6.2831853+1.,cycle)-1.;
+  float t=mod(time*rate/6.2831853+1.,cycle)-1., j=floor(t);
+  vec2 q=texelFetch(plunges,ivec2(int(mod(j,cycle))&2047,1),0).rg*.85;
+  q=beat*min(vec2(${lullCap}),q+max(q-.5,0.)*(lull-${lullMean})*${(1/(lullMean-.5)).toFixed(4)});
   for(int i=0;i<10;i++){
     vec2 span=setPlan[i];
     float edge=max(span.x-t,t-span.y);
@@ -154,9 +721,9 @@ float groupHeight(float time,float rate,float gap,float lull,float beat) {
     float height=mix(h.x,h.y,smoothstep(0.,1.,u));
     height=mix(height,h.z,smoothstep(1.,2.,u));
     height=mix(height,h.w,smoothstep(2.,3.,u));
-    return mix(height,beat*lull,smoothstep(0.,1.,edge));
+    return mix(height,t>span.y ? q.y : q.x,smoothstep(0.,1.,edge));
   }
-  return beat*lull;
+  return mix(q.x,q.y,smoothstep(0.,1.,t-j));
 }`;
 
 // Make one attempt at each set start. Spread the other attempts
@@ -293,10 +860,19 @@ function buildUp(period,face,hb) {
   const power=Math.max(0,(2.5-s)/(1+.5*s)-.25)/cnoidalGain, atBank=speed(hb);
   return h=>h<=hb ? 1 : Math.sqrt(atBank/speed(h))*Math.exp(cnoidalGain*((hb/h)**power-1));
 }
+function barTexture(T) {
+  const map=new T.DataTexture(new Uint8Array(4*barTexels).map((_,i)=>[128,255,128,0][i%4]),barTexels,1,T.RGBAFormat);
+  map.minFilter=map.magFilter=T.LinearFilter;
+  map.needsUpdate=true;
+  return map;
+}
 function waveUniforms(T) {
   return {face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
-          closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},peelGain:{value:.065},
+          closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},crestSeed:{value:new T.Vector4()},peelGain:{value:.065},sectionBands:{value:1},
+          shoulderEase:{value:new T.Vector4(shoulderEase.near,shoulderEase.far,shoulderEase.lean,shoulderEase.gather)},
           setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
+          bankLine:{value:barTexture(T)},
+          plunges:{value:new T.DataTexture(new Uint8Array(12*plungeWaves),plungeWaves,3,T.RGBAFormat)},lipAny:{value:0},shoreGrade:{value:.05},
           groupSpeed:{value:0},interval:{value:0},between:{value:0},
           crossing:{value:new T.Vector4()},shelf:{value:Array.from({length:17},()=>new T.Vector4())},rising:{value:0}};
 }
@@ -316,12 +892,18 @@ function setTrains(sea,spot,offset,width,arc,h,period,tide,smooth) {
   sea.closing.value=h[9];
   // The last section goes white 35 m past the bank, but no later than after 30 % of the way to the sand.
   // There the wave is as high as 1.1 times the depth, about as far as any wave gets without breaking.
-  sea.peelGain.value=.065*Math.min(5,Math.max(1,35/(.3*surfZone(spot,offset,width,arc,tide))));
+  const zone=surfZone(spot,offset,width,arc,tide);
+  sea.peelGain.value=.065*Math.min(5,Math.max(1,35/(.3*zone)));
+  // The bed from the break to the sand, as the wave check measured it: the depth where the wave breaks (face/.78,
+  // as below) over the way to the sand. It decides with the size which waves throw (throwOdds()).
+  const slope=face/.78/Math.max(8,zone);
   // Waves from several directions make short, peaky crests. A wall that closes
   // out stands up nearly even.
   const spread=day().incidence?.[spot.id]?.[S.hour]?.[1] ?? 0;
-  sea.uneven.value=(.26+.14*Math.min(1,spread/15))*(1-.45*h[9]);
-  sea.pitching.value=chance==null ? 0 : smooth(chance,.25,.59);
+  sea.uneven.value=(.5+.12*Math.min(1,spread/15))*(1-.4*h[9]);
+  // Between the waves the face takes the hour's chance, on this bed (throwOdds()).
+  const bed=1.5*Math.log(Math.min(3.3,Math.max(.5,surfSimilarity(face,period,slope)))/.5);
+  sea.pitching.value=chance==null ? 0 : smooth(1/(1+(1/Math.min(.999,Math.max(.001,chance))-1)*Math.exp(-bed)),.25,.59);
   const rhythm=day().rhythm?.[spot.id]?.[S.hour] ?? day().setTiming?.[spot.id]?.[S.hour];
   const minutes=rhythm?.[0], small=rhythm?.[4];
   const k=waveNumber(period,face),kh=k*Math.max(.2,face/.78);
@@ -329,6 +911,14 @@ function setTrains(sea,spot,offset,width,arc,h,period,tide,smooth) {
   sea.tide.value=tide;
   sea.k.value=k;
   sea.omega.value=2*Math.PI/period;
+  // Over mapped bars the crest takes their shape, and the bands are only a texture. On a day of close-outs the
+  // bars hardly count: the waves break as one wall over them.
+  crestPlan(sea,spot,offset,width,arc,tide,face,period);
+  const counts=1-smooth(h[9],.15,.6), barred=barField(sea,spot,face,counts);
+  // The drawn crest: the beach's own short bands, how far its bars lower the crest between their peaks, how uneven.
+  const dip=barred ? barred.on*barred.excess : 0;
+  sea.crestSeed.value.set(...crestSeedOf(spot.id),dip>1e-3 ? 1/dip : 0,sea.uneven.value);
+  if (barred) { sea.crestSeed.value.w=barUnevenDrawn(sea,sea.uneven.value); sea.uneven.value=barUneven(sea,sea.uneven.value); }
   sea.groupSpeed.value=.5*sea.omega.value/k*(1+2*kh/Math.sinh(2*kh));
   sea.setPlan.value=setPlan(period,rhythm);
   sea.setHeights.value=setHeights(sea.setPlan.value);
@@ -336,6 +926,15 @@ function setTrains(sea,spot,offset,width,arc,h,period,tide,smooth) {
   // Keep rounded small-face values below sets.py's 85% threshold.
   const cap=sea.setPlan.value[20] ? .84 : 1;
   sea.between.value=small!=null && face>0 ? Math.min(cap,small/face) : .78;
+  // Which waves throw. Only the lip's shape and timing follow from it, never a wave's height, place or peel.
+  const plunges=sea.plunges.value;
+  // The forecast wind toward the beach, m/s, as windVelocity in show().
+  const onshore=h[3]==null || !(spot.facing>=0) ? 0 : (h[1]??0)/3.6*Math.cos((h[3]-spot.facing)*Math.PI/180);
+  sea.lipAny.value=plungeTable(plunges.image.data,face,period,sea.interval.value,sea.setPlan.value,sea.setHeights.value,sea.between.value,onshore,slope) ? 1 : 0;
+  lullTable(plunges.image.data,sea.setPlan.value[20]);
+  plunges.needsUpdate=true;
+  // The slope of the sand at high tide (engine/terrain.py), where waves break again on the shore.
+  sea.shoreGrade.value=survey.foreshore?.[spot.id] ?? .05;
   shelfProfile(spot,offset,width,arc,sea,period,day().incidence[spot.id][S.hour]?.[2]);
 }
 function shelfProfile(spot,offset,width,arc,sea,period,second) {
@@ -420,8 +1019,15 @@ function propagate(depths,incident,heights,rollers,start,stride) {
     if (!j) flux=incident*incident*root;
     const stable=(.4*h)**2*root;
     // Relax only the excess flux. Integrating this term exactly at the
-    // local depth avoids negative energy at the waterline.
-    if (j && breaking) flux+=Math.max(0,flux-stable)*Math.expm1(-.15*shoreStep/h);
+    // local depth avoids negative energy at the waterline. Dally, Dean and Dalrymple (1985) fit .15 to waves
+    // of one height in a flume; with it a bore halved within .33 to .70 wavelengths, against one to two in
+    // the field (wavecheck, 31 Dec 2026). With .08 it holds about half as long again on a gentle bed; on a
+    // steep one the depth stops it (.78 h) as before.
+    if (j && breaking) flux+=Math.max(0,flux-stable)*Math.expm1(-.08*shoreStep/h);
+    // A broken wave is never taller than a crest can stand in that depth (.78 h, as where it breaks): what it carries
+    // beyond that it loses at once. With the decay of .08 alone it stood 1.0 to 1.3 h at Amado, up to 2.5 h on a 1:15
+    // bed (the foam builder, 1 Jan 2027).
+    if (j && breaking) flux=Math.min(flux,(.78*h)**2*root);
     const height=Math.sqrt(flux/root);
     if (flux<=stable) breaking=false;
     else if (height>=.78*(h-.01)) breaking=true;
@@ -580,28 +1186,54 @@ function waveProfile(data,x,distance,group) {
 // Time for a roller two face heights long to pass at crest speed.
 const rollerDuration = 'clamp(2.*face*k/omega,.18,.19*cycle)';
 
-// Moderate plunger timing used by the simulated lip and by paddlers.
-const jetTimeScale=1.616889, jetDepthScale=.622605;
 // Follow the lip this far along the beach, across it and past the bank, metres.
-const lipHalf=110, lipReach=44, lipRun=15;
+const lipHalf=110, lipReach=44, lipRun=15, lipWarp=.5;
+// The throw runs along the crest as a peel: a metre further along, the crest throws once it has run peelSlope m
+// further in, so the break runs along at c/peelSlope, at a peel angle of atan(peelSlope) between the crest and the
+// trail of the break: 49 degrees, 4.5 m/s at 2.2 m. Surfable waves peel at 30 to 70 degrees (Walker 1974; Hutt,
+// Black and Mead 2001), beach breaks at 40 to 55, points at 45 to 60 (lead, 1 Jan 2027). At .7 (35 degrees, 7 to 9
+// m/s) a tube was in the picture for about a second. With 1.6 the front of a section was a cut from crest to trough
+// at phone distance, while the fade of the lip went by the run of the column itself (lipCarry).
+const peelSlope=1.15;
+// A column that throws because the one beside it did breaks where the crest has run as far in as the peel holds it
+// back, up to 12 m along the crest times peelSlope further in than where that one broke. The bar under it holds the
+// same depth (it follows the contour), so it throws as hard as that one: its fade and the profile it throws from go
+// by the run of the column the peel comes from. Before, the carried run itself faded the lip past 6 m, and every peel
+// ended some 25 m from its peak (Amado, Tonel and Arrifana 31 Dec: tubes of 1 to 3 s).
+const lipCarry=lipRun+12*peelSlope;
+// The coarse memory of foam on the whole bay (waveMaps()): cells along and across, and from x, to x, from and to the distance
+// offshore of the bent bank line, in metres. Wide enough for the beach and its flanks, deep enough for every profile.
+const memoryCells=[256,128], memoryRange=[-464,464,-291,65];
 // The line along the crest where it throws: this far to each side, in this many cells.
 const throwHalf=128, throwCells=512;
 const chopAmplitude = '(.012+.085*wind)*min(1.,face*2.)';
 const sectionShader=`
 uniform float face, closing, pitching, halfWidth;
+// How much the section bands count where no bars are mapped: less at a point, where the crest meets the bank at more
+// than 30 degrees and the break runs along it as its contour says (sectionBandsFor()).
+uniform float sectionBands;
+${bankShader}
 float bankAt(float x) { return halfWidth>0. ? 29. : 29. + (1. - closing) * (6.*sin(.093*x) + 3.*sin(.21*x)); }
 // How soon a section breaks as it runs on past the bank, per metre: see setTrains().
 uniform float peelGain;
+float waited=0.;
 float peelDrive(float x,float bank,float crossed,float crestPhase){
-  float openWall=1.-smoothstep(.15,.6,closing);
-  // Carry the section pattern from the bank along the moving crest.
-  // sin(phase) tracks its centre near each peak without a cycle seam.
-  float origin=-.5*openWall+.68*sin(.19*x+.071*bank)+.22*sin(.65*x+crossed*.45)
-              +.7*cos(.071*x-.19*crestPhase)+.39*sin(.038*x+.13*bank);
-  return origin+.68*closing*(1.-openWall);
+  // Over mapped bars the peaks break first and peel along the crest in sections, smaller sections between them, the
+  // gaps break late or not at all; on every beach the close-outs add theirs (barField()). Without bars the section
+  // pattern is carried from the bank along the moving crest: sin(phase) tracks its centre near each peak without a
+  // cycle seam.
+  // Where the crest leads in plan (b, crestPlan()) the break of mapped bars waits as many metres as it leads
+  // (peelWait() in JS).
+  vec4 bar=texture2D(bankLine,vec2(x*.0009765625+.5,.5));
+  float origin=5.1*bar.x-2.56, late=max(origin+bar.w*peelGain*min(0.,170.*bar.z-${planRange.toFixed(4)}),-2.56);
+  waited=late-origin;
+  return (1.-bar.w)*(1.-(1.-sectionBands)*(1.-bar.w))*(.68*sin(.052*x+.071*bank)+.7*cos(.071*x-.19*crestPhase)+.39*sin(.038*x+.13*bank))+.046875*sin(.65*x+crossed*.45)+late;
 }
 // How far inside a breaking section the last point lay, about .3 per metre of beach.
 float seam=0.;
+// The same without the wait of a leading crest over mapped bars: the bore's white inshore follows the crest's own
+// arrival, as on a straight crest.
+float crestSeam=0.;
 // White water that would lie here if this part of the crest had broken, and the
 // share of it that lies here in any case.
 vec2 spill=vec2(0.);
@@ -613,6 +1245,7 @@ float peeling(float x,float bank,float crossed,float crestPhase,float run){
   // at least one face height wide, centred on the same threshold.
   float spread=.375+.25*max(0.,face-1.5)*pitching;
   seam=peelDrive(x,bank,crossed,crestPhase)+peelGain*run;
+  crestSeam=seam-waited;
   return smoothstep(.375-spread,.375+spread,seam);
 }
 `;
@@ -627,6 +1260,70 @@ ${sectionShader}
 uniform vec2 windVelocity;
 uniform float excursion, groupSpeed, interval, between;
 ${setShader}
+// How hard wave m breaks, 0 spills, 1 barrels, and whether its lip leaves as a sheet: worked out once for
+// each wave in plungeTable(), row 0 of plunges (in setShader).
+uniform float lipAny, shoreGrade;
+// The open shoulder ahead of the peel: shoulderEase in JS.
+uniform vec4 shoulderEase;
+vec4 waveRow(float m,int row){
+  return texelFetch(plunges,ivec2(int(mod(floor(m/6.2831853+.5),${plungeWaves.toFixed(1)})),row),0);
+}
+vec4 breakerOf(float m){ return waveRow(m,0); }
+float plungeOf(float m){ return breakerOf(m).r; }
+float throwsOf(float m){ return lipAny>0. ? step(.5,breakerOf(m).a) : 0.; }
+// White water that the shape of a spilling or crumbling crest makes at the last point, 0 to 1.
+float rollerFoam=0.;
+// From where to where the white lies on the face, as spillWhite() above: top and toe below the crest in H, from
+// the time t since the small lip landed (spillLands(), in √(H/g)).
+// These three run in the loop of the heap's shell: without branches, which SwiftShader compiles there over and over.
+// With them the shell took 100 s and 930 MB to compile on lip-tube3, without them 9 s and 240 MB (ship-r6: 20 s).
+float spillDepth(float I){ return mix(.2+.85*I-.2*I*I,1.15*I*tan(radians(62.+13.*(1.-I/.15))),1.-step(.15,I)); }
+float spillLands(float I){ return (.08+sqrt(.0064+1.2*spillDepth(I)))/.6; }
+vec3 spillWhite(float I,float t,float along){
+  float D=max(spillDepth(I),.05), clear=smoothstep(.24,.4,I);
+  float byPlace=.08+.47*smoothstep(0.,1.,along)+.35*smoothstep(1.,2.2,along);
+  // Before it lands: nothing yet, or the fold running down. After: the toe running on toward .9 H.
+  float fold=.5*t+D, early=max(1.-step(-2.*D,t),step(1.,clear));
+  vec3 before=mix(vec3(clear*fold,min(fold,byPlace),t),vec3(1.,0.,t),early);
+  float byTime=D+(.9-D)*(1.-exp(-max(t,0.)/(2.5-1.5*I)));
+  return mix(vec3(clear*D*max(0.,1.-t/(1.+.5*smoothstep(.35,.6,I))),min(byTime,byPlace),t),before,1.-step(0.,t));
+}
+// The roller on the face, from the crest to its toe: white from top to toe, and a low bulge thickest in its
+// upper third that grows to .12 to .2 H over 2 sqrt(H/g) after the lip lands (research/sea_preview.md).
+vec2 rollerOn(float depth,vec3 white,float I){
+  if(white.y<=0.) return vec2(0.);
+  float s=clamp(depth/white.y,0.,1.);
+  float lift=(.12+.1*I)*smoothstep(0.,2.,white.z)*6.25*pow(max(s,1.e-5),.9)*pow(max(1.-s,1.e-5),2.1);
+  return vec2(smoothstep(white.x-.04,white.x,depth)*(1.-smoothstep(white.y-.04,white.y+.02,depth)),lift);
+}
+// The throw as shares of the height, as lipSpan(), lipDrop() and lipTime() in JS.
+float lipSpanOf(float P){ return ${lipThrow.span[0].toFixed(3)}+${lipThrow.span[1].toFixed(3)}*P; }
+float lipDropOf(float P){ return ${lipThrow.drop[0].toFixed(3)}+${lipThrow.drop[1].toFixed(3)}*P; }
+float lipTimeOf(float P){ return (${lipThrow.up.toFixed(3)}+sqrt(${(lipThrow.up**2).toFixed(4)}+${(2*lipThrow.fall).toFixed(2)}*lipDropOf(P)))/${lipThrow.fall.toFixed(2)}; }
+// The age of a throw from the seconds since its crest passed the point where it throws, as lipAge() in JS.
+float lipAgeOf(float P,float sec,float H){
+  float T=lipTimeOf(P), grow=${lipThrow.grow[0].toFixed(3)}+${lipThrow.grow[1].toFixed(3)}*P, s=sec/sqrt(max(.1,H)/9.81)+.5*T;
+  // Without branches: SwiftShader compiles every branch of the heap's loop over again (below).
+  return mix(mix(.26+(s-grow)/T,.26*s/grow,step(s,grow)),s/T,step(s,0.));
+}
+// The receiving face under the lip, 0 at the crest to 1 where the tip lands, at the throw's age t. A soft throw curls
+// over a face that steepens toward the middle. A hard one falls from a wall that drops at once below the lip and
+// flattens out toward the landing, concave, as the backs of tubes look in photographs. While the lip flies (t .2 to
+// .6) that wall stands up: a quarter of a squared ellipse, upright under the lip for half the drop and level where
+// the tip lands, the back of a tube (Feddersen et al. 2023: a blunt back, the tube .26 to .5 as wide as long). Under
+// the arched sheet of gpu/lip.js the air at impact is .30 H^2 for the hardest throw in a section drawn for it, .22
+// at P .56 (the field: .2 to .42, the lab .23 to .37); the face at half height 76 to 79 degrees. Before the lip
+// flies, and under throws weaker than P .3, the same quarter is rounder (exponent 1.6).
+float cavity(float s,float P,float t){
+  float u=clamp(s/.85,0.,1.), m=1.6+(.4+1.2*P)*smoothstep(.2,.6,t)*smoothstep(.3,.6,P);
+  float wall=pow(max(1.-pow(max(1.-clamp(s/.9,0.,1.),0.),m),0.),1./m);
+  return mix(u*(.5+u*(2.-1.5*u)),wall,min(1.,2.*P));
+}
+// The hardness of a throw from the shares of its span and drop (jetAnchor()), so they need not travel apart.
+float plungeFrom(vec4 j){
+  float r=j.y/max(.01,j.x);
+  return clamp((${lipThrow.span[0].toFixed(3)}*r-${lipThrow.drop[0].toFixed(3)})/(${lipThrow.drop[1].toFixed(3)}-${lipThrow.span[1].toFixed(3)}*r),0.,1.);
+}
 uniform vec3 incidence;
 uniform vec4 shelf[17], crossing;
 uniform float rising;
@@ -653,6 +1350,13 @@ float outerShift(float x,float group){
   vec2 uv=vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},1.-.5/${profileRows.toFixed(1)});
   return ${outerLimit.toFixed(1)}*dot(texture2D(profileRoller,uv),bandWeights(min(4.,16.*(group-1.))));
 }
+// The bank a column's lip follows its wave from: as far out as the biggest set waves throw there (outerShift() at
+// its largest). A set wave that throws 20 m outside the ordinary bank was still the wave behind when it left the lip
+// (lead, 1 Jan 2027: Amado's set waves threw a weak lip, the sheet fading in over its first second in the air).
+float lipBank(float x){
+  vec4 s=texture2D(profileRoller,vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},1.-.5/${profileRows.toFixed(1)}));
+  return bankAt(x)+${outerLimit.toFixed(1)}*max(max(s.r,s.g),max(s.b,s.a));
+}
 float crestGroup(float x,float m){
   float lull=between*(1.+.14*cos(.39*m+x*.021));
   return groupHeight(m/omega,omega,interval,lull,.94+.06*cos(.72*m+x*.037));
@@ -666,8 +1370,8 @@ float alongWave(float x, float d) {
 float phaseAt(float x, float d, float time) {
   // Preserve the model heading at the takeoff point. A sinusoid alone
   // adds a systematic sideways slope there, even for head-on waves.
-  float spread = incidence.z*smoothstep(0.,400.,x*x+(d-29.)*(d-29.));
-  return k*alongWave(x,d) + omega*(time-2.) + spread*(.28*sin(x*.087+d*.04) + .12*sin(x*.28));
+  // The crest's plan at x (crestPlan(), b of bankLine): metres seaward of the straight crest of the forecast heading.
+  return k*alongWave(x,d+(${planRange.toFixed(4)}-170.*texture2D(bankLine,vec2(x*.0009765625+.5,.5)).z)*(1.-smoothstep(29.,${29+planFade}.,d))) + omega*(time-2.);
 }
 // The crest to follow in this column. Hold on to it well past the bank, so
 // that late shoulders still throw, and take up the next one 2 radians out.
@@ -675,19 +1379,27 @@ float phaseAt(float x, float d, float time) {
 // it along, at 4 to 5 m/s at the least, so the break runs on and never ends in a cut.
 // Worked out once for each wave, as the crest passes: see waveMaps().
 uniform sampler2D throws;
+// From the bank of its crest there and the time that crest crossed it (jetSection() has both at hand).
+float throwFrom(float x,float m,float bank,float crossed){ return (.375-peelDrive(x,bank,crossed,m))/peelGain; }
 float throwAlone(float x,float m){
-  float bank=crestBank(x,m), over=(phaseAt(x,bank,clock)-m)/omega;
-  return (.375-peelDrive(x,bank,clock-over,m))/peelGain;
+  float bank=crestBank(x,m);
+  return throwFrom(x,m,bank,clock-(phaseAt(x,bank,clock)-m)/omega);
 }
-float throwRun(float x,float m){
-  if(abs(x)>${(throwHalf-1).toFixed(1)}) return max(-7.,throwAlone(x,m));
-  return textureLod(throws,vec2(.5+x*${(.5*(throwCells-1)/throwCells/throwHalf).toFixed(8)},.25+.5*mod(floor(m/6.2831853+.5),2.)),0.).r;
+// With it, the run of the column the peel comes from (lipCarry).
+vec2 throwRun(float x,float m,float bank,float crossed){
+  if(abs(x)>${(throwHalf-1).toFixed(1)}) return vec2(max(-7.,throwFrom(x,m,bank,crossed)));
+  return textureLod(throws,vec2(.5+x*${(.5*(throwCells-1)/throwCells/throwHalf).toFixed(8)},.25+.5*mod(floor(m/6.2831853+.5),2.)),0.).rg;
 }
 float carrier(float phase){ return 6.2831853*floor((phase+2.)/6.2831853); }
+// A number from 0 to 1 of its own for each wave, from the phase m of its crest (carrier()), and another for each
+// salt. Patterns in the white water and the crest take their phase from it, so no two waves break alike; the
+// phase itself repeated them every wave or every ten. Exact in single precision: the permutation of simplex noise,
+// mod 289, so the same 289 waves come round about every hour.
+float permute289(float x){ return mod((34.*x+1.)*x,289.); }
+float waveSeed(float m,float salt){ return permute289(permute289(mod(floor(m/6.2831853+.5),289.))+17.*salt)/289.; }
+// The wave of the last throw solved (jetSection()), for its patterns in receiverAt().
+float jetWave=0.;
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
-float harmonicProfile(float p){
-  return (p+.18*(2.*p*p-1.)+.05*p*(4.*p*p-3.))/1.05;
-}
 vec4 sampleProfile(float x,float distance,float group,float offshore){
   // Clamp within each texture page so offshore samples never read
   // the final, dry row of the preceding page.
@@ -713,8 +1425,16 @@ vec4 sampleProfile(float x,float distance,float group,float offshore){
   }
   return vec4(attenuation,activeRoller,1.5*heightBands.w,dot(rollers,vec4(weights.yzw,0.)));
 }
+// One of the two shares of sampleProfile() alone, .y from profileRoller, .x/1.5 from profileHeight: half its
+// look-ups, and a third of its code in the heap's loop on a phone (72 K).
+float profileBand(sampler2D map,float x,float distance,float group){
+  vec2 uv=vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},(.5+clamp(distance/${shoreStep.toFixed(1)},0.,${(profileSize-1).toFixed(1)}))/${profileRows.toFixed(1)});
+  float high=clamp(16.*(group-1.),0.,4.);
+  return max(0.,1.-high)*dot(texture2D(map,uv),bandWeights(clamp(4.*group,1.,4.)))
+        +dot(texture2D(map,uv+vec2(0.,${profileSize.toFixed(1)}/${profileRows.toFixed(1)})),bandWeights(high));
+}
 vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out float frontAge) {
-  frontAge=0.;
+  frontAge=0.; rollerFoam=0.;
   float stepAngle=k*dot(abs(incidence.xy),cell);
   float x = base.x, d = -base.z;
   float bank = bankAt(x);
@@ -750,7 +1470,8 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
     path.xyw-=initial*tilt*ease;
     vec3 gradient=vec3(1.)-tilt*slope/span;
     vec3 lateral=bankSlope*(ease-slope*q*(9.*tilt*tilt/(span*span)));
-    float bendSlope=halfWidth>0. ? contour(x+.5)-contour(x-.5) : 0.;
+    // One more look-up of the bend, not two: each costs 1.4 K of the 72 K a phone compiles in the heap's loop.
+    float bendSlope=halfWidth>0. ? 4.*(contour(x+.25)-bow) : 0.;
     vec3 across=gradient*rate.xyw*(bendSlope*f*f*(3.-2.*f)/50.)-initial*lateral;
     rate.xyw*=rateOff*gradient;
     phase+=incidence.y*(path.x-r*k);
@@ -779,27 +1500,55 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float db = (d-bank)/max(1.,.21*excursion);
   vec4 profile=sampleProfile(x,bank-d,group,offshore);
   float attenuation=profile.x, activeRoller=beach*profile.y;
+  // This wave's own plunge on its front and crest. Toward the trough before the next crest it eases to the
+  // hour's, where one wave hands over to the next, or the sea would step there.
+  float plunge=pitching, jetted=0.;
+  if(activeRoller>0.){
+    float m=carrier(phase), held=phase-m, own=smoothstep(-2.,-1.4,held)*(1.-smoothstep(3.6,4.2,held));
+    plunge=mix(pitching,plungeOf(m),own);
+    // Where its lip leaves as a sheet, lip.js draws the throw. Elsewhere the face itself folds.
+    jetted=own*throwsOf(m);
+  }
   float inside=activeRoller*(1.-smoothstep(-10.,0.,db));
+  // Where the white water has died down and the wave breaks again further in, on an inner bar or on the
+  // sand, it breaks as the slope there makes it, whatever it did on the bank (below).
+  float fresh=0.;
+  if(inside>0. && db<-8.) fresh=smoothstep(.05,.35,activeRoller-beach*profileBand(profileRoller,x,bank-d-3.,group));
   float breaking=activeRoller*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
-  float loss=group*mix(1.,attenuation,beach*(1.-smoothstep(0.,6.,db)));
+  float peak = cos(phase), slope = sin(phase);
+  float toBank=bank-d+slope/(k*max(.38,incidence.y)), run=max(0.,toBank);
+  float lip=peeling(x,bank,time-(bank-d)*k*incidence.y/omega,phase-slope,run);
+  // How near the peel is, 0 to 1, from the metres this column still runs on before it begins to break (where the
+  // lip of peeling() leaves 0, peelGain a metre): the open shoulder well ahead of it is a swell still, and stands up
+  // as the peel comes near (shoulderEase). From there on, all of it as before. .125*(f+abs(f)) is .25*max(0.,f) of the
+  // spread in peeling() to the bit, and peelGain is .065 or more (setTrains()). The run turns in over a metre at the
+  // bank instead of at a corner, or the shoulder creases along it (trial c2); it is never less, so where the lip has
+  // begun nearPeel stays 1.
+  float nearPeel=1.-smoothstep(shoulderEase.x,shoulderEase.y,run-.5*(toBank+sqrt(toBank*toBank+1.))-(seam+.125*(face-1.5+abs(face-1.5))*pitching)/peelGain);
+  // A shoulder keeps its height inside the bank until the peel reaches it; only then does the bore lose it
+  // as the profile says. It shrank from the bank on, before it broke (wavecheck, 31 Dec 2026).
+  float loss=group*mix(1.,mix(max(attenuation,1.),attenuation,lip),beach*(1.-smoothstep(0.,6.,db)));
   // Only the height follows the peaks. The forecast and the bed alone decide where it breaks.
   float a = .5*face*loss*shoal*crestRise(x,phase,d-bank);
   a*=lag;
-  float peak = cos(phase), slope = sin(phase);
-  float travel = min(.72/k,excursion*loss*shoal*lag*(1.+.39*breaking));
+  float leans=breaking*mix(shoulderEase.z,1.,nearPeel);
+  float travel = min(.72/k,excursion*loss*shoal*lag*(1.+.39*leans));
   float p2 = peak*peak;
   // Remove harmonics before their phase spans half a cycle per grid cell.
   vec3 pass = 1.-smoothstep(vec3(1.2),vec3(3.14),stepAngle*vec3(1.,2.,3.));
   float form = (pass.x*peak + pass.y*.18*(2.*p2-1.) + pass.z*.05*peak*(4.*p2-3.))/1.05;
   // Swell that feels the bottom gathers into narrow crests with long flat troughs between them
   // (cnoidal waves), and leans toward the beach. From the shore those are the dark lines on the sea.
-  float gathered=smoothstep(4.,28.,d-bank)*(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle));
-  float narrow=(exp(3.5*(cos(phase+.55*slope)-1.))-.000912)/.999088;
+  // They stay narrow up to the bank and ease back 15 to 40 m inside, where the bores take over. Near the
+  // bank as narrow as a solitary wave in depth H/.78, 3.5 far out; a cell must hold the narrower crest.
+  float narrowness=mix(clamp(.27/max(.01,k*k*face*face),3.5,8.),3.5,smoothstep(28.,200.,d-bank));
+  float gathered=smoothstep(-40.,-15.,d-bank)*(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle*sqrt(narrowness/3.5)));
+  float narrow=exp(narrowness*(cos(phase+.55*slope)-1.));
   form=mix(form,2.*narrow-.5,gathered);
   float y=a*form;
   if(sideAmp>0.) y=y*sqrt(1.-sideAmp*sideAmp)+a*sideAmp*sidePass*cos(sidePhase);
   float cap = max(0.,peak);
-  float z = -d + pass.x*travel*slope*incidence.y + breaking*a*(.26*peak+.19*cap*cap*cap*cap);
+  float z = -d + pass.x*travel*slope*incidence.y + leans*a*(.26*peak+.19*cap*cap*cap*cap);
   // Orient gravity waves in the local downwind frame, including the
   // cross-shore offset of a curved bank. Positive z points shoreward.
   float breeze=length(windVelocity);
@@ -811,7 +1560,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   // that footprint from accelerating the entire sheet up and down.
   // Approximate a low-pass filter over the diameter of the roll.
   float radius=.70*a;
-  float sheet=pitching*smoothstep(.9,1.5,2.*a)*(1.-smoothstep(5.,14.,abs(db)));
+  float sheet=plunge*smoothstep(.9,1.5,2.*a)*(1.-smoothstep(5.,14.,abs(db)));
   // Continue the same footprint through the aerated bore after landing.
   // Even an unbroken steep face compresses short wind waves.
   // Filter geometry over the local crest footprint as it shoals,
@@ -822,17 +1571,30 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   lifted=textureLod(seaHeight,vec3(lies/seaPatch.x,0.),max(0.,log2(stepLength*seaCells/seaPatch.x*1.6))).x/(1.+sheet*radius*radius*1.6)
         +textureLod(seaHeight,vec3(lies/seaPatch.y,1.),max(0.,log2(stepLength*seaCells/seaPatch.y*1.6))).x/(1.+sheet*radius*radius*7.);
   y+=lifted;
-  // Cross two smaller wave trains at different angles and periods.
+  // Cross two smaller wave trains at different angles and periods. On the slopes of the swell only: on its
+  // crest and in its trough they made small waves 12 to 28% higher than the forecast (wavecheck, 31 Dec 2026).
   float crossSea = 1.-smoothstep(22.,95.,abs(x)+abs(d-29.));
-  y += a*crossSea*(.08*sin(x*.37+d*.43+time*1.8)+.055*sin(d*.62-x*.24+time*2.48));
-  float run=max(0.,bank-d+slope/(k*max(.38,incidence.y)));
-  float lip=peeling(x,bank,time-(bank-d)*k*incidence.y/omega,phase-slope,run);
+  y += a*crossSea*(1.-p2)*(.08*sin(x*.37+d*.43+time*1.8)+.055*sin(d*.62-x*.24+time*2.48));
   // Turn the front of a steep crest over before it collapses. Limit
   // the fold to well sampled parts of the mesh and the larger set waves.
   H=2.*a;
   float outer=incidence.y<.3 ? 1. : smoothstep(${(lipHalf-5).toFixed(1)},${lipHalf.toFixed(1)},abs(x));
-  float curl=outer*breaking*pitching*smoothstep(.85,2.,face*group)*(.23+.77*lip)
+  // Breaking again inside, or for the first time where a smaller wave gets to its own bar: as hard as that
+  // wave breaks, and within a few metres of the waterline as the sand makes it. Battjes (1974): spilling under
+  // an Iribarren number tan(beta)/sqrt(H/L0) of about .4, plunging above, dumping on steep sand under a long
+  // swell even when small (shoreBreak(), where the profile is dry six metres further in).
+  float again=0.;
+  if(fresh>0.){
+    float surfSimilarity=shoreGrade/sqrt(max(.05,H)*omega*omega/61.62);
+    again=smoothstep(.05,.065,shoreGrade)*clamp(.15+.75*(surfSimilarity-.4),0.,.8)
+         *(1.-smoothstep(.05,.2,1.5*profileBand(profileHeight,x,bank-d+6.,group)));
+    again=max(again,.8*plunge*(1.-jetted));
+  }
+  // A crest that does not throw a sheet folds its own front over: a crumbling top .1 to .2 H, an
+  // outer section that throws the whole fold.
+  float curl=max(outer,1.-jetted)*breaking*plunge*smoothstep(.5,1.6,face*group)*(.23+.77*lip)
              *smoothstep(.3,.83,peak)*(1.-smoothstep(.12,.32,stepAngle));
+  curl=max(curl,fresh*again/.8*smoothstep(.2,.6,H)*smoothstep(.3,.83,peak)*(1.-smoothstep(.12,.32,stepAngle)));
   float nose=smoothstep(-.22,.04,slope)*(1.-smoothstep(.04,.43,slope));
   float drop=smoothstep(-.13,.04,slope)*(1.-smoothstep(.04,.23,slope));
   float wall=smoothstep(.05,.28,-slope)*(1.-smoothstep(.29,.85,-slope));
@@ -849,8 +1611,12 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float settled=fill*smoothstep(0.,16.,run);
   float bore=inside*mix(lip,1.,settled);
   spill=vec2(max(inside,breaking),settled);
+  // The bore is white only once its crest has broken: from where a small lip lands after the face stands
+  // vertical (spillLands()), or where a thrown sheet lands (receiverAt() holds it back there). Not as soon
+  // as the crest crosses the bank, which laid slabs of white on faces that had not broken yet.
+  float onset=1.;
   // Steepen the incoming face gradually, then retain the developed bore.
-  if(activeRoller>0. && incidence.y>.38 && H>.25){
+  if(activeRoller>0. && incidence.y>.38 && H>.1){
     float angle=mod(-phase,6.2831853);
     float rate=k*incidence.y;
     float age=(slope+(bank-d)*rate)*sqrt(9.81/face)/omega;
@@ -873,10 +1639,18 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       // it throws, three when it spills. Its foot drops to the trough right
       // there, so the whole forecast face stands in front of the surfer.
       // Along the crest the peaks lead and the shoulders lag behind.
-      float ahead=uneven*(3.2*crestPeak(x,phase-slope)+1.6*sin(.113*x+.31*(phase-slope)+1.7));
+      float ahead=uneven*(3.2*crestLead(x,phase-slope)+1.6*sin(.113*x+.31*(phase-slope)+1.7));
       ahead/=1.+.6*abs(ahead);
-      float gather=smoothstep(-3.4,-.35,age+ahead);
-      float width=mix(mix(5.6,mix(3.3,2.05,pitching),gather)*(1.-.42*ahead),2.7+.4*crossSea*boil,developed);
+      // Toward the edges of this block (incidence .38, H .1) the onset fades to the "at once" outside it, or the
+      // white steps on and off along the crest where refraction carries a crest across them (critics, round 2).
+      float gated=smoothstep(.38,.48,incidence.y)*smoothstep(.1,.18,H);
+      // How white the bore may be, from the time since the crest stood vertical (√(H/g)): none before the small lip
+      // lands, all a .3 later (boreOnset() in JS). Its landing once, for the roller below as well.
+      float since=(age+ahead+.35)*sqrt(face/max(.1,H)), lands=spillLands(.8*plunge);
+      onset=mix(1.,max(developed,smoothstep(-.1,.3,since-lands)),gated);
+      float gather=smoothstep(-3.4,-.35,age+ahead)*mix(shoulderEase.w,1.,nearPeel);
+      // A barrel stands up steepest of all.
+      float width=mix(mix(5.6,mix(3.3,2.05-.3*smoothstep(.6,1.,plunge),smoothstep(0.,.3,plunge)),gather)*(1.-.42*ahead),2.7+.4*crossSea*boil,developed);
       // Use the sinusoidal displacement already applied to z. The
       // tangent at the crest overestimates compression down the face.
       angle+=travel*rate*incidence.y*slope;
@@ -886,20 +1660,47 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       // duration in the foam shader, capped at half a cycle.
       // Approximate gradual growth over two roller lengths.
       float toe=min(.5*run,2.91*H);
-      frontAge=developed*min(3.14159265,toe*rate/orbital)/omega;
-      float u=angle<front ? angle/front : 1.+(angle-front)/(6.2831853-front);
-      // A plunging face is hollow: near vertical under the lip, then a
-      // curve out to the flat. Spilling fronts stay straighter.
-      if(u<1.) u=pow(max(u,1.e-5),1.-.42*gather*mix(.35,1.,pitching)*(1.-.6*developed));
+      frontAge=developed*min(3.14159265,toe*rate/orbital)/omega*smoothstep(.2,.3,H);
+      // The face, t from the crest (0) to its foot (1), as a share P of the height: (1-t)^n (1+nt). It is level at
+      // both ends, so the crest is round and the foot runs into the trough without a crease, and it is steepest
+      // a 1/n of the way down. A plunging face is hollow, steepest high up: n from 2.5 to 4. Spilling fronts stay
+      // straighter. Behind the crest the narrow back of a crest in shallow water (narrow, above) over a flat
+      // trough, so the back reaches still water some 2.5 H behind the crest (Derakhti et al. 2020: 1.8 to 2.9 H).
+      // A developed bore keeps the long saw-tooth back. Crest .82 H above still water, trough .18 H below.
+      // Over the top, from .1 of the face behind the crest to .4 in front, the back bends into the face mirrored
+      // about the crest, with a weight whose own bend ends at zero: the face bends 4 to 10 times as tightly as the
+      // back, and the change drew a line along the crest; blending into the unmirrored face left a groove behind
+      // it (VFX critic, 31 Dec 2026). The crest stays at the angle 0 and 3 to 7 degrees steeper below it.
+      float s=angle>3.14159265 ? angle-6.2831853 : angle, t=s/front, n=2.5+3.*gather*mix(.15,.42+.08*plunge,smoothstep(0.,.3,plunge))*(1.-.6*developed);
+      float back=cos(3.14159265*(t<1. ? abs(s) : 6.2831853-s)/(6.2831853-front)), span=2.-front/3.14159265, q=clamp(2.*t+.2,0.,1.);
+      float P=mix(mix(exp(2.4*narrowness*span*span*(back-1.)),.5+.5*back,developed),pow(max(1.-abs(t),0.),n)*(1.+n*abs(t)),q*q*q*(q*(q*6.-15.)+10.)*step(t,1.));
       float energy=pass.z*shape*smoothstep(.25,.8,H);
-      y+=a*energy*(harmonicProfile(cos(3.14159265*u))-form);
+      y+=a*energy*(2.*P-.83+.33*gathered-form);
+      // A crest that spills or crumbles turns white where its small lip lands, from the moment the crest
+      // stands vertical (the face has gathered), and the white runs down the face and along the crest
+      // (spillWhite()). It rides on the face as a low bulge that ends in a toe, until the bore takes over.
+      // Where a lip throws, its landing makes the white instead (receiverAt()).
+      float spilling=max(outer,1.-jetted)*breaking*smoothstep(.3,.45,seam);
+      if(max(spilling,fresh)>0. && abs(t-.5)<.5){
+        // Its clock runs from the crest standing vertical, and no faster than its share of breaking grows
+        // where a smaller wave breaks inside the bank.
+        float depth=1.-P, I=.8*plunge;
+        float along=max(0.,seam-.3)/(.3*max(.4,H));
+        // Where it breaks again further in, it begins as the crest gets there: the time since its lip landed.
+        float inner=smoothstep(.3,.7,fresh/(fresh+spilling+1.e-4));
+        float late=mix(min(since-lands,6.*activeRoller),3.*fresh,inner); along=mix(along,9.,inner); I=mix(I,again,inner);
+        vec2 roll=max(spilling,fresh)*rollerOn(depth,spillWhite(I,late,along),I);
+        roll.y*=1.-developed*(1.-inner);
+        y+=pass.z*H*roll.y;
+        rollerFoam=roll.x*gated;
+      }
     }
   }
   // In shallow water a crest stands high over a long flat trough. Near the
   // bank about 73% of the height lies above the still level, so a trough
-  // cannot dig into the bed. The height itself does not change.
-  y+=.46*a*beach*(1.-smoothstep(8.,45.,db))*smoothstep(.2,.9,H);
-  crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),bore,mix(group*shoal*lag,localGroup,inside));
+  // cannot dig into the bed. The height itself does not change. The narrow crests stand that high already.
+  y+=(.46-.33*gathered)*a*beach*(1.-smoothstep(8.,45.,db))*smoothstep(.2,.9,H);
+  crest=vec4(phase,lip*breaking*(1.-.69*curl*(1.-.72*drop)),bore*onset,mix(group*shoal*lag,localGroup,inside));
   // The grid, board and spray all use the same shore-relative coordinates.
   // Keep the denser grid rows centred on the surveyed depth contour.
   z-=bow;
@@ -912,42 +1713,49 @@ vec3 unfolded(vec3 base,float time,vec2 cell,out vec4 crest,out float H){
 // At a fixed cross-shore section solve phase = m, then sample the
 // original Dally-attenuated surface at that crest. The jet and its
 // receiving face share one clock and the same displaced point C.
-// Erinin et al. (2023) table 2, moderate plunger. Similarity sketch
-// using local H as the formation height, not a measured barrel forecast.
+// How far and deep it throws follows the wave's own plunge (lipSpanOf() and lipDropOf()), from
+// the moderate tank plunger of Erinin et al. (2023), table 2, to the barrels of our judged photos.
+// Similarity sketch using local H as the formation height, not a measured barrel forecast.
 // jetSection() solves the section and the throw; d is where the crest stands, below -1000 with no sheet to place.
 vec4 jetSection(float x,float m,float time,out float d){
-  d=-1.e4;
+  d=-1.e4; jetWave=m;
+  float P=plungeOf(m);
+  if(throwsOf(m)<=0. || incidence.y<.3 || face<=1.) return vec4(0.);
   float group=crestGroup(x,m);
   float shift=outerShift(x,group), bank=bankAt(x)+shift;
   float over=(phaseAt(x,bank,time)-m)/omega;
-  if(over<-3. || over>14. || incidence.y<.3 || face<=1. || pitching<=0.) return vec4(0.);
+  if(over<-3. || over>14.) return vec4(0.);
   // A section throws once peeling() passes its midpoint. Solve that for the
   // distance run past the bank, then time the lip from the crest's passage
   // there. Neighbouring columns let go one after the other at full size.
-  float run=throwRun(x,m);
-  float past=clamp(run,-7.,${lipRun.toFixed(1)});
+  vec2 line=throwRun(x,m,bank,time-over);
+  float run=line.x, own=min(line.y,line.x), past=clamp(run,-7.,${lipCarry.toFixed(1)});
   float a=(phaseAt(x,bank-past,time)-m)/omega;
   if(a>5.) return vec4(0.);
   // Once launched, the sheet follows the crest but retains its
   // formation dimensions. Resampling every bed cell during flight
   // would reopen and collapse the same cavity several times.
-  vec4 formed=sampleProfile(x,max(0.,past),group,shift);
-  float H=face*group*formed.x*crestRise(x,m,0.);
+  // Two metres in, where the profile has the wave breaking in full. At the bank itself it holds only the
+  // share of a cell that breaks, which took most of the throw from the peaks that go first.
+  vec4 formed=sampleProfile(x,max(2.,clamp(own,-7.,${lipRun.toFixed(1)})),group,shift);
+  // As high as the face it leaves: a shoulder holds its height until it breaks (unfolded()). Whether it throws
+  // follows its own face, never the height it holds (w below).
+  float H=face*group*max(formed.x,1.)*crestRise(x,m,0.);
   // Late shoulders spill: further in, the bore has reached them before they
   // could throw. The roller vanishes where the wave reforms.
-  float strength=formed.y*(1.-smoothstep(6.,${lipRun.toFixed(1)},run));
-  float w=pitching*smoothstep(1.,1.7,H)*strength*(1.-smoothstep(${(lipHalf-5).toFixed(1)},${lipHalf.toFixed(1)},abs(x)));
+  float strength=smoothstep(0.,.35,formed.y)*(1.-smoothstep(6.,${lipRun.toFixed(1)},own));
+  float w=smoothstep(.8,1.5,H*min(formed.x,1.))*strength*(1.-smoothstep(${(lipHalf-5).toFixed(1)},${lipHalf.toFixed(1)},abs(x)));
   // A short crest can reach its shifted bank just after selection.
   // Fade at the carrier handoff and as the crest comes into range.
-  float edge=phaseAt(x,bankAt(x),time)-m;
+  float edge=phaseAt(x,lipBank(x),time)-m;
   w*=smoothstep(-2.,-1.5,edge)*(1.-smoothstep(3.7,4.28,edge))*smoothstep(-3.,-2.4,over);
   d=29.+(m-omega*(time-2.)-k*incidence.x*x)/(k*incidence.y);
   for(int j=0;j<4;j++) d-=(phaseAt(x,d,time)-m)/(k*incidence.y);
-  float t=a/(${jetTimeScale}*sqrt(max(.1,H)/9.81))+.5;
+  float t=lipAgeOf(P,a,H);
   // Outside the throw there is no sheet. A negative weight carries only its
   // white water: held back before, alive after until the bore takes over.
-  if(t<-1.5 || t>2.75) return vec4(.704023*H,0.,t<0. ? -9. : 9.,-w*(1.-smoothstep(3.2,5.,a)));
-  return vec4(.704023*H,${jetDepthScale}*H,t,w);
+  if(t<-1.5 || t>2.75) return vec4(lipSpanOf(P)*H,0.,t<0. ? -9. : 9.,-w*(1.-smoothstep(3.2,5.,a)));
+  return vec4(lipSpanOf(P)*H,lipDropOf(P)*H,t,w);
 }
 // The same with the crest C the sheet leaves from, sampled on the surface itself.
 vec4 jetAnchor(float x,float m,float time,out vec3 C){
@@ -960,8 +1768,8 @@ vec4 jetAnchor(float x,float m,float time,out vec3 C){
 // The throw over a point of the sea, and where its crest stands (jetSection()).
 vec4 localSection(vec3 base,out float d){
   d=-1.e4;
-  if(abs(base.x)>=${lipHalf.toFixed(1)} || abs(base.z+29.)>=${lipReach.toFixed(1)} || pitching<=0. || face<=1.) return vec4(0.);
-  float m=carrier(phaseAt(base.x,bankAt(base.x),clock));
+  if(abs(base.x)>=${lipHalf.toFixed(1)} || abs(base.z+29.)>=${lipReach.toFixed(1)} || lipAny<=0. || face<=1.) return vec4(0.);
+  float m=carrier(phaseAt(base.x,lipBank(base.x),clock));
   vec4 j=jetSection(base.x,m,clock,d);
   j.w*=1.-smoothstep(${(lipReach-3).toFixed(1)},${lipReach.toFixed(1)},abs(base.z+29.));
   return j;
@@ -969,13 +1777,9 @@ vec4 localSection(vec3 base,out float d){
 vec4 localJet(vec3 base,out vec3 C){
   float d;
   vec4 j=localSection(base,d);
-  C=abs(base.x)>=${lipHalf.toFixed(1)} || abs(base.z+29.)>=${lipReach.toFixed(1)} || pitching<=0. || face<=1. ? base : vec3(base.x,0.,-29.);
+  C=abs(base.x)>=${lipHalf.toFixed(1)} || abs(base.z+29.)>=${lipReach.toFixed(1)} || lipAny<=0. || face<=1. ? base : vec3(base.x,0.,-29.);
   if(d>-1.e3){ vec4 c; float passing; C=unfolded(vec3(base.x,0.,-d),clock,vec2(0.),c,passing); }
   return j;
-}
-float cavity(float s){
-  float u=clamp(s/.85,0.,1.);
-  return u*(.5+u*(2.-1.5*u));
 }
 // Height of the aerated receiver under the collapsing sheet.
 float jetSplash(float s,float age,float crash){
@@ -984,14 +1788,21 @@ float jetSplash(float s,float age,float crash){
 }
 vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
   impact=0.;
+  // This wave's own numbers, from plungeTable(), and how unevenly its sheet lands along the crest.
+  vec4 seeds=6.2831853*waveRow(jetWave,2);
+  float tongue=.24*sin(2.3*p.x+seeds.x)+.17*sin(5.3*p.x+seeds.y)+.10*sin(11.7*p.x+seeds.z);
   if(j.x>0.){
     float weight=abs(j.w), off=(p.z-C.z)/max(.01,j.x), s=off/max(weight,.35);
     // White water is born where the sheet lands, at s = 1 and j.z = 1. From
     // there it climbs back up the face and runs out ahead in uneven tongues.
     // Until it arrives the wall stays green, however long ago it began to
     // break elsewhere.
-    float tongue=.24*sin(2.3*p.x+.7*C.z)+.17*sin(5.3*p.x+1.3)+.10*sin(11.7*p.x-.4), born=j.z-1.-.10-.20*tongue;
-    float above=1.05-1.9*born+tongue*(.5+born), ahead=1.10+2.2*max(0.,born)+1.4*tongue;
+    float born=j.z-1.-.10-.20*tongue;
+    // In a tube the white stays at the landing until the tube closes, .45 of the throw's time later (lipThrow.shut).
+    // Till then its back wall stays green and open (judged photos: the mouth .8 H high); from then on the white is
+    // where it would be had it climbed from the landing on, so no older section is darker for the wait.
+    float shutting=smoothstep(${(lipThrow.shut-.25).toFixed(2)},${(lipThrow.shut-.1).toFixed(2)},born);
+    float above=1.05-1.9*born*shutting+tongue*(.5+born), ahead=1.10+2.2*max(0.,born)+1.4*tongue;
     float reached=smoothstep(-.03,.12,born)*smoothstep(above-.32,above+.22,s)*(1.-smoothstep(ahead-.35,ahead+.45,s));
     // Only its own wave waits. The bore of the one before runs on.
     float held=smoothstep(.12,.55,weight)*(1.-smoothstep(1.15,1.75,born))*smoothstep(-5.,-3.,off)*(1.-smoothstep(2.8,4.4,off));
@@ -1004,28 +1815,91 @@ vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
     float w=smoothstep(.0,.25,j.w)*smoothstep(-1.05,.55,j.z)*(1.-smoothstep(1.05,2.6,j.z));
     float s=(p.z-C.z)/max(.01,j.x*j.w);
     // As the sheet settles, round the join to the incoming swell.
-    // Quadratic blend of max(s,0) with matching slopes at both ends.
-    float settle=smoothstep(1.,1.28,j.z);
+    // Quadratic blend of max(s,0) with matching slopes at both ends. Only as the sea's face lets go of its overturn
+    // (overturned(), 1.3 to 2.2): till then the face joins the sheet itself, and the rounding would sink the crest
+    // .5 H behind its own top.
+    float settle=smoothstep(1.3,2.2,j.z);
     float edge=max(0.,.425-abs(s));
     float arc=max(s,0.)+settle*edge*edge/1.7;
     float top=s>0. ? mix(C.y,p.y,settle*(1.-smoothstep(0.,.85,s))) : p.y;
-    float wall=top-j.y*j.w*cavity(arc);
+    float wall=top-j.y*j.w*cavity(arc,plungeFrom(j),j.z);
     // Beyond the impact point the cavity has reached its full depth.
-    // Carry the remaining drop down the original face to the trough.
-    wall-=(1.-${jetDepthScale}*j.w)*max(0.,C.y-p.y)*smoothstep(.45,1.9,s);
+    // Where the face drops lower still, follow it down to the trough.
+    wall-=max(0.,C.y-p.y-j.y*j.w)*smoothstep(.45,1.9,s);
     // Let go before the flat water, or each end of a throwing section draws a
     // ridge from the crest far toward the beach.
     p.y=mix(p.y,wall,w*(1.-smoothstep(1.2,3.4,s)));
     // Roll the near-impact jet into a spreading band of aerated water.
-    float crash=w*smoothstep(.95,1.5,j.z+.05*sin(1.1*p.x+.7*C.z))*(1.-smoothstep(1.45,1.95,j.z));
+    float crash=w*smoothstep(.95,1.5,j.z+.05*sin(1.1*p.x+seeds.w))*(1.-smoothstep(1.45,1.95,j.z));
     float splash=jetSplash(s,j.z,crash);
-    p.y+=j.y*j.w*.25*splash*smoothstep(1.,1.13,j.z);
-    // Keep aeration on the face as the upper sheet disappears.
-    float spent=crash*smoothstep(1.,1.21,j.z)*smoothstep(-.08,.85,s)*(1.-smoothstep(1.,1.45,s));
+    // The surface itself only swells a little where the sheet lands, unevenly. A higher bump of the height
+    // field read as a smooth, shiny dome (critics, 31 Dec 2026): what splashes up is foam, the heap of
+    // whitewater(), which rises from here, highest where the white runs out furthest.
+    p.y+=j.y*j.w*(.08+.10*plungeFrom(j))*(1.+tongue)*splash*smoothstep(1.,1.13,j.z);
+    // Keep aeration on the face as the upper sheet disappears: where it landed while the tube is open, then all of it.
+    float closed=smoothstep(${(lipThrow.shut-.15).toFixed(2)},${lipThrow.shut.toFixed(2)},j.z-1.);
+    float spent=crash*smoothstep(1.,1.21,j.z)*smoothstep(mix(.6,-.08,closed),mix(.9,.85,closed),s)*(1.-smoothstep(1.,1.45,s));
     impact=max(splash,spent);
     crest.y*=1.-.92*w*(1.-smoothstep(1.25,3.5,abs(s)))*(1.-smoothstep(.96,1.64,j.z));
   }
   return p;
+}
+vec2 hermite(vec2 a,vec2 ta,vec2 b,vec2 tb,float v){
+  float v2=v*v, v3=v2*v;
+  return (2.*v3-3.*v2+1.)*a+(v3-2.*v2+v)*ta+(3.*v2-2.*v3)*b+(v3-v2)*tb;
+}
+// The face of a crest that throws turns over with it (overturnFoot above). The sea's own face never stands past 80
+// degrees: it is a height over the rows. Here the rows from the crest to .5 H ahead of it (at rest) draw the round
+// top, the nose and its underside, those to 1.9 H the wall and the trough, and from 1.9 to 2.7 H it eases back into
+// the sea. The nose grows from vertical (the throw's age 0) until the tip leaves (lip.js), then goes back to the
+// crest just as the lip's rows leave it, so the lip always goes on from the face's own edge. Then the wall holds till
+// the tube shuts and eases back into the bore. u: metres ahead of the crest at rest, along the wave. a: the jet .05 m
+// along the crest, for how fast the throw runs along it (overturnFoot.near). turned: how far the rows from ahead of the
+// crest were moved onto the wall, for what the sea's loop took from where they lay (white, bore, age), and for the
+// riders (surfaceAt() below), who keep off the upright part.
+float turned=0.;
+vec3 overturned(vec3 p,vec3 C,vec4 j,vec4 a,float u){
+  float t=j.z, w=min(j.w,1.), on=smoothstep(${overturnFoot.taper[0].toFixed(2)},${overturnFoot.taper[1].toFixed(2)},w)*smoothstep(-${overturnFoot.rise.toFixed(2)},0.,t)*(1.-smoothstep(1.3,2.2,t));
+  turned=0.;
+  if(on<=0. || j.x<=0. || u<0.) return p;
+  float P=plungeFrom(j), H=j.x/lipSpanOf(P);
+  u/=H;
+  if(u>2.7) return p;
+  on*=1.-smoothstep(${overturnFoot.near[0].toFixed(2)},${overturnFoot.near[1].toFixed(2)},max(-t,0.)/max(20.*abs(a.z-t)*H,${overturnFoot.quick.toFixed(2)}));
+  float leave=1.-.74*sqrt(w), e=smoothstep(0.,leave,t), late=clamp((t-leave)/(.75*sqrt(w)),0.,1.);
+  // The nose: at vertical the round top of a standing face; where the tip leaves, the root of the lip, its top along
+  // the way the lip leaves (lipThrow.lead) and its underside .10 H below (the lip's own thickness there, lip.js).
+  vec2 along=normalize(vec2(${lipThrow.lead[0].toFixed(2)},-${lipThrow.lead[1].toFixed(2)})), rise=vec2(-along.y,along.x);
+  vec2 N=w*mix(vec2(${faceNose[0].toFixed(2)},-${faceNose[1].toFixed(2)}),${(Math.hypot(...lipThrow.lead)).toFixed(4)}*along*(1.-late),e);
+  vec2 under=N-mix(vec2(0.,.06),.10*w*rise,e)*(1.-late), down=vec2(0.,-1.);
+  // The wall's top stands under the nose at vertical. Where the tip leaves, the face from .25 H down to the nose
+  // leans out 20 to 25 degrees (the critic's photos, 6 of 6; Erinin: the tip .10 to .16 H under the crest): every
+  // crest that throws, wherever its tip leaves (w), a little more the harder it plunges. Below it the wall stands
+  // upright. Once the lip's rows have left, the top runs round from the crest to the wall, which stands under it again.
+  float top=mix(mix(${faceNose[0].toFixed(2)}*w+.01,max(.01,w*${lipThrow.lead[0].toFixed(2)}-(.25-w*${lipThrow.lead[1].toFixed(2)})*mix(.36,.47,P)),e),.01,late);
+  vec2 W=vec2(top,-.25);
+  vec2 T1=normalize(mix(down,along,e)), T2=normalize(mix(T1,-rise,e)), T3=normalize(mix(down,-rise,e)), T4=normalize(mix(mix(down,normalize(W-under+1.e-4),e),vec2(1.,0.),late));
+  // The rows go to the three pieces by their length and by how far each turns (the nose turns most on least length).
+  float L1=length(N)+.02*(1.-late), L2=length(under-N)+.01*(1.-late), L3=length(W-under)+.02;
+  float K1=L1+.1*(1.-T1.x), K2=L2+.1*(1.-dot(T2,T3)), K3=L3+.1*(1.+T4.y), u1=.5*K1/(K1+K2+K3), u2=.5*(K1+K2)/(K1+K2+K3);
+  vec2 s;
+  if(u<u1) s=hermite(vec2(0.),vec2(L1,0.),N,T1*L1,u/u1);
+  else if(u<u2) s=hermite(N,T2*L2,under,T3*L2,(u-u1)/(u2-u1));
+  else if(u<.5) s=hermite(under,T4*L3,W,down*L3,(u-u2)/(.5-u2));
+  else{
+    // Down the wall to the trough, which lies about .2 H under the sea at rest (the lab's sections at Amado and
+    // Arrifana: .18 and .22; the table's H is crest to trough): upright, then the quarter circle (overturnFoot), then
+    // level on to where it eases back into the sea. Its radius by the section's throw and, at 4 and 10 m along the
+    // crest, by the wave.
+    float n=floor(jetWave/6.2831853+.5), F=clamp(C.y/H+.2,.7,1.1);
+    float r=min(F-.25,F*(${overturnFoot.r.toFixed(2)}+${overturnFoot.soft.toFixed(2)}*(1.-w)+${overturnFoot.vary.toFixed(2)}*(.6*sin(.6*p.x+2.4*n)+.4*sin(1.4*p.x+4.1*n))))*(1.-${overturnFoot.tight.toFixed(2)}*late);
+    float hv=F-.25-r, l=(u-.5)*${overturnFoot.run.toFixed(2)}-hv, f=clamp(l/r,0.,1.5708);
+    s=vec2(top+r*(1.-cos(f))+max(l-1.5708*r,0.),-.25-hv-r*sin(f)-min(l,0.));
+  }
+  s*=H;
+  on*=1.-smoothstep(1.9,2.7,u);
+  turned=on*smoothstep(.35,.6,u);
+  return mix(p,vec3(p.x,C.y+s.y,C.z+s.x/max(.38,incidence.y)),on);
 }
 vec3 surfaceAt(vec3 base, out vec4 crest) {
   float impact, d, H;
@@ -1039,7 +1913,16 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
     vec3 q=unfolded(i==0 ? vec3(base.x,0.,-d) : base,clock,vec2(0.),seen,H);
     if(i==0) C=q; else { p=q; crest=seen; }
   }
-  return receiverAt(p,C,j,crest,impact);
+  p=receiverAt(p,C,j,crest,impact);
+  // The face as it is drawn, turned over where its section is about to throw (overturned(), as the sea's loop): the
+  // boards, the drops of their wakes and the shadow of the swell lie on it, and turned is left for the footings. The
+  // jet beside it, for how fast the throw runs along the crest, only where that counts: in the last moments before
+  // the section throws.
+  vec4 a=j;
+  if(j.x>0. && j.z<0. && j.z>-${overturnFoot.rise.toFixed(2)} && j.w>${overturnFoot.taper[0].toFixed(2)}){ float e; a=localSection(base+vec3(.05,0.,0.),e); }
+  p=overturned(p,C,j,a,(jetWave-crest.x)/k);
+  crest.yz*=1.-turned;
+  return p;
 }`;
 
 // What the simulation of the white water in gpu/surf.js has to know of the wave, drawn into
@@ -1060,7 +1943,7 @@ function waveMaps(T,renderer,uniforms,fine) {
   const surface=new T.Mesh(new T.PlaneGeometry(wide,deep,columns,rows),new T.ShaderMaterial({uniforms,side:T.DoubleSide,
     vertexShader:waves+`
     varying vec4 crest, motion;
-    varying float impact, front;
+    varying float impact, front, rolled;
     void main(){
       vec3 base=vec3(position.x,0.,position.y+${(frame.z+10).toFixed(1)}), C, now=vec3(0.);
       vec4 j=localJet(base,C);
@@ -1070,6 +1953,7 @@ function waveMaps(T,renderer,uniforms,fine) {
         float H, age, hit=0.;
         vec3 p=unfolded(base,clock-(i==1 ? dt : 0.),vec2(${(wide/columns).toFixed(3)},${(deep/rows).toFixed(3)}),c,H,age);
         if(i==0){
+          rolled=rollerFoam;
           p=receiverAt(p,C,j,c,hit);
           now=p; crest=c; impact=hit; front=age;
         }
@@ -1080,24 +1964,32 @@ function waveMaps(T,renderer,uniforms,fine) {
     }`,
     fragmentShader:`
     uniform float omega, k, face;
+    uniform vec3 incidence;
     varying vec4 crest, motion;
-    varying float impact, front;
+    varying float impact, front, rolled;
     void main(){
-      // The same rolling front as in the water shader.
+      // The same rolling front as in the water shader, for the bore. Before the bore white water is born only
+      // where the wave makes it: on the roller of a crest that spills or crumbles, from where its lip lands
+      // down to its toe (rollerFoam in unfolded()), and where a thrown lip lands. Not on the whole band at once
+      // as the crest reaches the bank, except where the waves come in so far along the beach that unfolded()
+      // draws no roller.
       float elapsed=mod(crest.x,6.2831853)/omega, cycle=6.2831853/omega, duration=${rollerDuration};
       float reach=.5*.704023*duration*(1.+smoothstep(.55,1.,crest.z)), ahead=max(reach,front);
       float roller=1.-min(smoothstep(.12*duration,duration,elapsed),smoothstep(.12*reach+.53*(ahead-reach),ahead,cycle-elapsed));
-      float breaks=smoothstep(.17,.80,crest.w*roller*max(crest.y,.84*crest.z));
-      gl_FragColor=vec4(motion.x,max(breaks,smoothstep(.06,.62,impact))*smoothstep(.1,.65,face),clamp(motion.y,-9.,9.),clamp(motion.z,-9.,9.));
+      float breaks=smoothstep(.17,.80,crest.w*roller*max((1.-step(.38,incidence.y))*crest.y,.84*crest.z));
+      gl_FragColor=vec4(motion.x,max(max(breaks,smoothstep(.06,.62,impact)),smoothstep(.05,.6,rolled))*smoothstep(.1,.65,face),clamp(motion.y,-9.,9.),clamp(motion.z,-9.,9.));
     }`}));
   surface.frustumCulled=false;
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,
     vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader:waves+ragShader+`
     void main(){
-      float x=${lipHalf.toFixed(1)}*(2.*floor(gl_FragCoord.x)/${(lipColumns-1).toFixed(1)}-1.);
+      // Twice as many columns in the middle as on average, where the picture looks, half as many at the ends
+      // (lipX() in lip.js).
+      float v=2.*floor(gl_FragCoord.x)/${(lipColumns-1).toFixed(1)}-1.;
+      float x=${lipHalf.toFixed(1)}*v*(${lipWarp.toFixed(2)}+${(1-lipWarp).toFixed(2)}*v*v);
       int row=int(gl_FragCoord.y);
-      float m=carrier(phaseAt(x,bankAt(x),clock));
+      float m=carrier(phaseAt(x,lipBank(x),clock));
       vec3 C, before;
       const float dt=.04;
       vec4 j=jetAnchor(x,m,clock,C);
@@ -1105,12 +1997,12 @@ function waveMaps(T,renderer,uniforms,fine) {
       vec4 c;
       float H;
       vec3 crest=unfolded(vec3(x,0.,C.z+(halfWidth>0. ? contour(x) : 0.)),clock,vec2(0.),c,H);
-      float high=j.x/.704023;
+      float P=plungeOf(m), high=j.x/lipSpanOf(P);
       // The sheet leaves from the crest as it is drawn, with its uneven height.
       vec3 drawn=C+vec3(0.,.04*high*smoothstep(.6,1.4,high)*(1.-smoothstep(55.,80.,abs(x)))*crestRag(x,m).x,0.);
       gl_FragColor=row==0 ? vec4(drawn,j.w)
         : row==1 ? vec4((C-before)/dt,j.z)
-        : row==2 ? vec4(high,m/6.2831853,0.,0.)
+        : row==2 ? vec4(high,m/6.2831853,P,0.)
         : vec4(crest+vec3(0.,.05,0.),smoothstep(.1,.6,c.y)*smoothstep(.6,1.5,H));
     }`}));
   quad.frustumCulled=false;
@@ -1121,18 +2013,86 @@ function waveMaps(T,renderer,uniforms,fine) {
     fragmentShader:waves+`
     void main(){
       float x=${throwHalf.toFixed(1)}*(2.*floor(gl_FragCoord.x)/${(throwCells-1).toFixed(1)}-1.), order=floor(gl_FragCoord.y);
-      float phase=phaseAt(x,bankAt(x),clock), m=phase+2.-mod(phase+2.-6.2831853*order,12.5663706);
-      float run=1.e4;
+      float phase=phaseAt(x,lipBank(x),clock), m=phase+2.-mod(phase+2.-6.2831853*order,12.5663706);
+      float run=1.e4, own=1.e4;
       for(int i=-30;i<=30;i++){
         float there=x+.4*float(i);
-        // Even where a whole stretch goes at once, some of it goes first.
-        float first=-7.+1.7*(1.+.62*sin(.31*there+1.9*m)+.38*sin(.83*there-1.1*m));
-        run=min(run,max(first,throwAlone(there,m))+1.6*abs(there-x));
+        // Even where a whole stretch could go at once, it peels from peaks some 5 faces apart, a new place for each
+        // wave: no stretch throws as a block (the barrel critic, 1 Jan 2027: a 2.5 H pane at Amado).
+        float apart=clamp(5.*face,8.,20.);
+        float first=-7.+${peelSlope.toFixed(2)}*apart*abs(fract(there/apart+fract(.618034*m/6.2831853))-.5);
+        float from=max(first,throwAlone(there,m)), r=from+${peelSlope.toFixed(2)}*abs(there-x);
+        // The run where the peel comes from: the fade of the lip and its profile go by it (lipCarry).
+        if(r<run){ run=r; own=from; }
       }
-      gl_FragColor=vec4(run,0.,0.,1.);
+      gl_FragColor=vec4(run,own,0.,1.);
     }`}));
   spread.frustumCulled=false;
-  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,waves:waves_,lip,parts:[spread,surface,quad],draw(throwing) {
+  // The foam that earlier waves left on the whole bay, coarse: fresh, lace that lasts as long as it
+  // does where boils clear it and where it lies in threads, and how long ago the water last broke.
+  // A crest that passes a cell leaves what it left in the field of gpu/surf.js, then the same life
+  // and drift work on it. That field starts from it, and beyond the field the water shows it.
+  const remembered=[0,1].map(()=>new T.WebGLRenderTarget(memoryCells[0],memoryCells[1],{type:T.HalfFloatType,depthBuffer:false}));
+  remembered.forEach(t=>t.texture.magFilter=t.texture.minFilter=T.LinearFilter);
+  Object.assign(uniforms,{foamMemory:{value:null},memoryBefore:{value:null},memoryStep:{value:new T.Vector4()},memoryRule:{value:new T.Vector4()}});
+  const recall=new T.Mesh(quad.geometry,new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,vertexShader:quad.material.vertexShader,
+    fragmentShader:waves+`
+    uniform sampler2D memoryBefore;
+    uniform vec4 memoryStep, memoryRule;
+    uniform float alongshore;
+    // Lace from one part of fresh foam after some seconds, while the fresh foam turns into it and it fades.
+    float ripened(float life,float age){
+      return memoryRule.w*life/max(.1,life-memoryRule.z)*(exp(-age/life)-exp(-age/memoryRule.z));
+    }
+    void main(){
+      vec2 uv=gl_FragCoord.xy/vec2(${memoryCells[0].toFixed(1)},${memoryCells[1].toFixed(1)});
+      float x=${memoryRange[0].toFixed(1)}+uv.x*${(memoryRange[1]-memoryRange[0]).toFixed(1)}, d=${memoryRange[3].toFixed(1)}-uv.y*${(memoryRange[3]-memoryRange[2]).toFixed(1)};
+      float dt=memoryStep.x;
+      // What lies here lay upstream a moment ago, as in the field.
+      vec4 was=texture2D(memoryBefore,uv-vec2(alongshore/${(memoryRange[1]-memoryRange[0]).toFixed(1)},memoryStep.z/${(memoryRange[3]-memoryRange[2]).toFixed(1)})*dt);
+      float lo=memoryStep.y*memoryRule.x*mix(1.,2.5,smoothstep(.05,.5,was.g)), hi=memoryStep.y*memoryRule.y*mix(1.,2.5,smoothstep(.05,.5,was.b));
+      vec4 now=vec4(was.r*exp(-dt/memoryRule.z),min(1.,was.g*exp(-dt/lo)+was.r*ripened(lo,dt)),min(1.,was.b*exp(-dt/hi)+was.r*ripened(hi,dt)),min(60.,was.a+dt));
+      // A crest that passed here during the step leaves its white water, as much as the field gets.
+      float phase=phaseAt(x,d,clock), n=floor(phase/6.2831853);
+      if(dt>0. && n>floor((phase-omega*dt)/6.2831853)){
+        float age=(phase-6.2831853*n)/omega, H;
+        vec4 c;
+        unfolded(vec3(x,0.,-d),clock-age,vec2(0.),c,H);
+        float broke=smoothstep(.17,.80,c.w*max(c.y,.84*c.z))*smoothstep(.1,.65,face), fresh=min(1.,memoryStep.w*broke);
+        now.r=max(now.r,fresh*exp(-age/memoryRule.z));
+        now.g=min(1.,now.g+fresh*ripened(lo,age));
+        now.b=min(1.,now.b+fresh*ripened(hi,age));
+        if(broke>.35) now.a=age;
+      }
+      gl_FragColor=now;
+    }`}));
+  recall.frustumCulled=false;
+  let held=0, kept=null;
+  const memory={cells:memoryCells,range:memoryRange,texture:()=>remembered[held].texture,
+    bend:x=>bendAt(uniforms.bay.value,uniforms.halfWidth.value,x),
+    // One step to the clock. rule: life of the lace in s, the shares of it where boils clear it and in
+    // threads, the time in which fresh foam turns to lace, and how much of it does.
+    step(dt,{life,drift,gain,rule}) {
+      uniforms.memoryBefore.value=kept===null ? null : remembered[held].texture;
+      uniforms.memoryStep.value.set(dt,life,drift,gain);
+      uniforms.memoryRule.value.set(...rule);
+      const next=kept===null ? held : 1-held;
+      renderer.setRenderTarget(remembered[next]);
+      renderer.render(recall,flat);
+      renderer.setRenderTarget(null);
+      held=next;
+      kept=uniforms.clock.value;
+      uniforms.foamMemory.value=remembered[held].texture;
+    },
+    // What the waves of the last minutes left, a crest at a time: one period per step.
+    start(span,how) {
+      const now=uniforms.clock.value, period=2*Math.PI/uniforms.omega.value, steps=Math.min(40,Math.ceil(span/period));
+      kept=null;
+      for (let i=steps-1;i>=0;i--) { uniforms.clock.value=now-i*period; memory.step(period,how); }
+      uniforms.clock.value=now;
+    },
+    since:()=>kept===null ? null : uniforms.clock.value-kept};
+  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,parts:[[spread,line],[surface,waves_],[quad,lip],[recall,remembered[0]]],draw(throwing) {
     renderer.setRenderTarget(line);
     renderer.render(spread,flat);
     renderer.setRenderTarget(waves_);
@@ -1172,24 +2132,29 @@ void findRough(){
   for(int i=0;i<4;i++) rough+=textureLod(seaSlope,vec3(.5,.5,float(i)),12.).z;
 }`;
 const lipVertex=`
-uniform highp sampler2D lipPlaces, lipNormals, lipWaters;
+uniform highp sampler2D lipPlaces, lipNormals, lipWaters, lipAbove;
 vec3 lipPoint(out vec3 normal,out vec4 water,out float whole){
   ivec2 cell=ivec2(position.xy);
   vec4 place=texelFetch(lipPlaces,cell,0), faces=texelFetch(lipNormals,cell,0);
   water=texelFetch(lipWaters,cell,0);
   whole=faces.w;
   normal=position.z>.5 ? -faces.xyz : faces.xyz;
-  // Tuck the root under the crest.
-  float root=1.-smoothstep(0.,1.5,position.y);
-  return place.xyz-position.z*place.w*faces.xyz-root*vec3(0.,.05,.07);
+  // It begins at the nose of the overturned face (gpu/lip.js), so no root is tucked under the crest.
+  return place.xyz-position.z*place.w*faces.xyz;
 }`;
 
 // The even rows of the sea's grid: from how many metres out to sea, and over how many. See seaRows().
 const surfRows={near:6,wide:40.32};
+// On an hour whose crests throw, the rows crowd ahead of each crest where the face turns over (overturned()): most,
+// gain, at the nose, at faces ahead of the crest at rest (the nose and its underside take the rows from .2 to .3 H
+// ahead), over spread faces, 1/(1-gain) times as many there. The rows stay in order and the one on the crest stays
+// on it; a band behind the crest and the upright wall get a quarter fewer. Before (r7f), twice as many at the crest
+// itself and fewer at the nose: the tube builder's close crops at Zavial and Amado showed its facets.
+const overturnRows={at:.25,spread:.5,gain:.75};
 // Uneven crest, drawn only. Boards keep following the smooth surface.
 const ragShader=`
 vec2 crestRag(float x,float m){
-  float a=1.7*x+2.3*m, b=3.9*x-1.1*m+.8*clock, c=.83*x+3.7*m;
+  float a=1.7*x+6.2831853*waveSeed(m,5.), b=3.9*x+6.2831853*waveSeed(m,6.)+.8*clock, c=.83*x+6.2831853*waveSeed(m,7.);
   return vec2(.55*sin(a)+.30*sin(b)+.25*sin(c),.935*cos(a)+1.17*cos(b)+.21*cos(c));
 }`;
 const surface = waves + ragShader + roughShader + `
@@ -1208,7 +2173,13 @@ varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam,impactFoam,frontAge,section;
 varying vec3 spilled;
-varying float lipHood;
+// The face under a flying lip, see main(): the hood itself, the share of the sky and of the sun the lip
+// holds off, and how much of what the face mirrors is the inside of the lip.
+varying vec4 tube, lipCurve;
+uniform vec3 sunDir;
+// The light of the directions from angle lo to hi across the crest, by the cosine, on a face whose normal
+// lies at angle f (0 toward the beach, pi/2 up).
+float seenOf(float lo,float hi,float f){ return max(0.,sin(hi-f)-sin(lo-f)); }
 // A crest runs through the rows of the grid at a slant. Between two rows it would be cut off, and
 // the notches would run along the wave as it comes in. So all rows around a crest move by up to half
 // a row, until one of the rows of seaRows() lies on it. Where the crest goes over to the next
@@ -1238,6 +2209,9 @@ vec3 onCrest(){
     : pitch*(exp(growth*floor(log(1.+past*(exp(growth)-1.)/pitch)/growth+.5))-1.)/(exp(growth)-1.);
   float held=(1.-smoothstep(.4*reach,.85*reach,abs(off)))*smoothstep(${surfRows.near.toFixed(1)},${(surfRows.near+2).toFixed(1)},c)*(1.-smoothstep(170.,210.,c));
   p.z-=held*(past-row);
+  // More rows at the nose on an hour whose crests throw (overturnRows).
+  float f=max(1.,face), o0=${overturnRows.at.toFixed(2)}*f, s=${overturnRows.spread.toFixed(2)}*f, q=c+p.z-o0;
+  if(lipAny>0.) p.z-=${overturnRows.gain.toFixed(2)}*held*smoothstep(.25,.45,pitching)*(q*exp(-q*q/(s*s))+o0*exp(-o0*o0/(s*s)));
   return p;
 }
 void main() {
@@ -1245,39 +2219,87 @@ void main() {
   vec3 base=onCrest();
   // xy follows the riding line. xz includes the measured shoreline bend.
   rest=vec3(base.xz,base.z-(halfWidth>0. ? contour(base.x) : 0.));
-  // The point itself, one beside it and one behind it. As a loop the wave is
-  // compiled once instead of five times, which is most of the wait on a first
-  // visit. Both cross-shore samples use the same crest anchor.
-  vec3 C, right, dx, dz, open;
-  vec4 j, adjacent;
-  float height;
-  for(int i=0;i<2;i++){
+  // The point itself, the points a column away on either side along the crest and one behind it. As a loop the wave
+  // is compiled once instead of six times, which is most of the wait on a first visit. Both cross-shore samples use
+  // the same crest anchor. Along the crest the normal is the slope over the columns beside the point, centred: the
+  // slope the grid can draw. The face holds detail finer than its columns (the tongues of the landing sheet, the
+  // lean of the wall, the lip's own unevenness), and a normal taken 5 cm apart sampled it column by column, every
+  // few columns alike and the next ones different: fans of light and dark stripes on the wall under a throwing lip
+  // that run with the columns, not with the water. The ripples of the fragment bring back the fine detail.
+  vec3 C, left, right, dx, dz, open;
+  vec4 j, before, after;
+  float height, stride=clamp(spacing.x,.05,4.);
+  for(int i=0;i<3;i++){
     vec3 at;
-    vec4 jet=localJet(base+vec3(i==0 ? 0. : .05,0.,0.),at);
+    vec4 jet=localJet(base+vec3(i==0 ? -stride : i==1 ? stride : 0.,0.,0.),at);
     // The wind sea comes on top at the end. Left in here, it would put a step into the crest.
     at.y-=lifted;
-    if(i==0){ j=jet; C=at; } else { adjacent=jet; right=at; }
+    if(i==0){ before=jet; left=at; } else if(i==1){ after=jet; right=at; } else { j=jet; C=at; }
   }
-  for(int i=0;i<3;i++){
+  // How fast the throw runs along the crest, over the same columns, handed to overturned() as the jet 5 cm on.
+  vec4 pace=(after-before)*(.025/stride);
+  float rolled=0.;
+  for(int i=0;i<4;i++){
     vec4 bent;
     float tall, age, landed;
-    vec3 p=unfolded(base+vec3(i==1 ? .05 : 0.,0.,i==2 ? .05 : 0.),clock,spacing,bent,tall,age);
+    vec3 p=unfolded(base+vec3(i==1 ? -stride : i==2 ? stride : 0.,0.,i==3 ? .05 : 0.),clock,spacing,bent,tall,age);
     p.y-=lifted;
-    if(i==0){ section=seam; open=vec3(spill,lifted); }
-    p=receiverAt(p,i==1 ? right : C,i==1 ? adjacent : j,bent,landed);
-    if(i==0){ world=p; crest=bent; height=tall; frontAge=age; impactFoam=landed; }
-    else if(i==1) dx=p-world;
+    if(i==0){ section=crestSeam; open=vec3(spill,lifted); rolled=rollerFoam; }
+    vec3 anchor=i==1 ? left : i==2 ? right : C;
+    vec4 jet=i==1 ? before : i==2 ? after : j;
+    p=receiverAt(p,anchor,jet,bent,landed);
+    p=overturned(p,anchor,jet,jet+pace,(jetWave-bent.x)/k);
+    // The rows turned onto the wall leave behind the white, the bore and the age of where they lay ahead of the crest.
+    if(i==0){ world=p; crest=vec4(bent.x,bent.yzw*vec3(1.-turned,1.-turned,1.)); height=tall; frontAge=age*(1.-turned); impactFoam=landed; rolled*=1.-turned; }
+    else if(i==1) dx=-p;
+    else if(i==2) dx+=p;
     else dz=p-world;
   }
   swellNormal = normalize(cross(dz,dx));
   // The face under a flying lip, from the crest to where its tip has got to: the lip hides the
   // sky above it and keeps the wind off.
-  lipHood=0.;
+  float lipHood=0.;
+  tube=vec4(0.);
+  lipCurve=vec4(0.,1.,0.,0.);
   if(j.x>0. && j.w>0.){
     float under=(world.z-C.z)/max(.01,j.x*j.w);
     lipHood=smoothstep(0.,.25,j.w)*smoothstep(.12,.40,j.z)*(1.-smoothstep(1.,1.35,j.z))
       *smoothstep(-.10,.15,under)*(1.-smoothstep(j.z-.10,j.z+.20,under))*smoothstep(.04,.30,(C.y-world.y)/max(.3,j.x));
+    // The lip's light on the face under it, from the lip's own throw, so that it stays on the lip at any
+    // size of picture: no shadow map holds a sheet 10 cm thick that moves 6 m/s. As in lip.js the tip of a throw
+    // of hardness P leaves at 1 - .74 sqrt(w) and flies .74 of lipTimeOf(P), launched so that it lands span and
+    // drop ahead of the crest and below it at 1: across the crest y = rise z - bend z^2, rise .21 for a soft
+    // throw to .11 for a hard one. The landed sheet holds the tube open for shut of that time.
+    float P=plungeFrom(j), flight=.74*lipTimeOf(P), rise=(.5*flight*flight-lipDropOf(P))/lipSpanOf(P);
+    float w=min(j.w,1.), L=max(.3,j.x*w), bend=(j.y*w+rise*L)/(L*L), reach=L*clamp((j.z-1.)/(.74*sqrt(w))+1.,0.,1.);
+    vec2 q=vec2(world.z-C.z,world.y-C.y);
+    float fade=smoothstep(0.,.25,j.w)*(1.-smoothstep(${(1+.75*lipThrow.shut).toFixed(3)},${(1+1.1*lipThrow.shut).toFixed(3)},j.z))*smoothstep(.02,.08,reach/L);
+    // The shadow's edge is found per pixel (water): the curve there in units of its reach.
+    float unit=max(reach,.02*L);
+    lipCurve=vec4(q/unit,rise,bend*unit);
+    if(fade>0. && q.y<0. && q.x>-L && q.x<2.5*L){
+      // Faded, never cut: behind the crest (on the back of the wave first), at the crest's own height, far out in the trough.
+      fade*=smoothstep(-L,-.4*L,q.x)*mix(smoothstep(-.3,0.,swellNormal.z),1.,smoothstep(-.4*L,0.,q.x))
+        *smoothstep(0.,.1*L,-q.y)*(1.-smoothstep(1.5*L,2.5*L,q.x));
+      // The sky between the crest and the tip, as far as the face looks that way (Lambert across the crest).
+      float f=atan(swellNormal.y,swellNormal.z), lo=max(0.,f-1.5707963), hi=max(lo,min(3.1415927,f+1.5707963));
+      float root=atan(-q.y,-q.x), tip=atan(rise*reach-bend*reach*reach-q.y,reach-q.x);
+      float first=clamp(min(root,tip),lo,hi), last=clamp(max(root,tip),lo,hi);
+      tube.y=fade*seenOf(first,last,f)/max(.05,seenOf(lo,hi,f));
+      // How much of the lip's shadow there may be here. Where the sun's ray meets the lip: per pixel (water).
+      tube.z=fade;
+      // The lip's underside in the mirror: the mirrored ray between the directions to the crest and to the tip,
+      // soft over 26 degrees each way, gone a tube (.7 H) away from the lip and past its tip. A hit test drew
+      // a thin line here on the lower face that swept with the wave.
+      vec3 mirrored=reflect(normalize(world-cameraPosition),swellNormal);
+      float seenAngle=atan(mirrored.y,mirrored.z), xc=clamp(q.x,0.,reach), gap=length(q-vec2(xc,rise*xc-bend*xc*xc));
+      seenAngle+=seenAngle<-1.5707963 ? 6.2831853 : 0.;
+      float nearLip=(1.-smoothstep(.1*L,L,gap))*(1.-smoothstep(reach,reach+.5*L,q.x));
+      float lipFrom=min(root,tip), lipTo=max(root,tip);
+      tube.w=.8*fade*nearLip*smoothstep(lipFrom-.45,lipFrom+.45,seenAngle)*(1.-smoothstep(lipTo-.45,lipTo+.45,seenAngle));
+    }
   }
+  tube.x=lipHood;
   world.y+=open.z;
   float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
   float ragged=.04*height*smoothstep(.72,.97,cos(crest.x))*smoothstep(.6,1.4,height)
@@ -1300,8 +2322,12 @@ void main() {
   float beach=halfWidth>0. ? 1.-smoothstep(400.,465.,abs(base.x)) : 1.;
   float db=(-base.z-bankAt(base.x))/max(1.,.21*excursion);
   spilled=vec3(open.xy,.4*smoothstep(1.4,3.2,face)*beach*(1.-smoothstep(-16.,0.,db)));
-  sourceFoam=max(smoothstep(.04,.55,max(crest.y,crest.z)),spilled.z);
-  crest.y *= .18+.82*compression(dz.z);
+  // Outside the simulated part the white of a breaking crest comes from the same roller as inside, from
+  // where its lip lands down to its toe (unfolded()), not the whole band at once as the crest reaches the
+  // bank. Where the waves come in so far along the beach that there is no roller, the band stays. Handed on
+  // as a negative crest.y; the jet's sheets hand on a positive one.
+  crest.y=incidence.y>.38 ? -rolled : crest.y*(.18+.82*compression(dz.z));
+  sourceFoam=max(smoothstep(.04,.55,max(abs(crest.y),crest.z)),spilled.z);
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
 }`;
 
@@ -1311,10 +2337,38 @@ void main() {
 // clumps break up its outline. Both are functions of the clock alone, like
 // the spray, so paused waves stay whole.
 // Billows a metre or two wide with creases between them, and smaller ones riding on them, carried
-// over the crest. They outrun the wave down the front.
+// over the crest. They outrun the wave down the front. Baked in seaTiles(), heapRepeat metres a tile.
+const heapRepeat=22, heapSteep=2;
+// How far its billows stand out of the heap, as a share of its height for each spread of the bake (.066): in the
+// mesh (lobeLift) and in the light of its fragments (heapRelief, for one unit of the bake). Real white water seen
+// from 100 to 200 m shows billows half a metre to a metre and a half across, standing up to a third of their width,
+// with shaded undersides; at .12 and .6 they stood under a pixel from the beach (lead, 1 Jan 2027, trial d2b). Of the
+// sweep on trial e1 (job 007aax), a 22 m tile (billows .8 to 2.4 m) lit as standing 3 of the heap's height a unit read
+// as lobes with shaded hollows and a torn top from the phone; .45 and 5 stood as crumpled peaks, a 14 m tile as grain.
+const lobeLift=.30, heapRelief=3;
 const lumpShader=`
-float lumps(vec2 q){
-  return .50*texture2D(foamTile,q*vec2(.075,.060)).b+.34*texture2D(foamTile,mat2(.8,.6,-.6,.8)*q*.071+.2).a+.16*texture2D(foamTile,q.yx*.19+.3).a;
+uniform sampler2D heapTile;
+// The froth of the heap at q, in metres: r the billows, g the small round lobes on them, ba the slope
+// of both along x and y, per metre, from -heapSteep to heapSteep. heapMean: what the phases scatter round.
+vec4 heapFroth(vec2 q){ return texture2D(heapTile,q*${(1/heapRepeat).toFixed(6)}); }
+// The same where the mesh reads it at its vertices, blurred to the mip level lod.
+vec4 heapFrothAt(vec2 q,float lod){ return textureLod(heapTile,q*${(1/heapRepeat).toFixed(6)},lod); }
+const vec4 heapMean=vec4(.702,.856,.5,.5);
+// The two phases of the froth (heapFlows()) blended, w the first one's share, without losing the
+// contrast of one: two patterns half and half are flatter than either. mean: what both scatter round,
+// for the foam tile tileMean.
+const vec4 tileMean=vec4(.500,.484,.549,.856);
+vec4 twoPhase(vec4 a,vec4 b,float w,vec4 mean){ return mean+(w*a+(1.-w)*b-mean)*inversesqrt(w*w+(1.-w)*(1.-w)); }
+// The froth runs down the front with the water. Scrolled on for ever it moved like a belt, whatever
+// the heap did. Here it is laid anew every heapCycle seconds, in two phases half a cycle apart, each
+// where the other is at its full (Neyret 2003): it rides with the water, never stretches, and the
+// billows come and go. shift: this stretch's own moment in the cycle (heapShift()). run: how far the
+// water carries it in a cycle. w: the share of the first.
+const float heapCycle=1.3;
+vec4 heapFlows(vec2 at,float t,float shift,float run,out float w){
+  vec2 cycle=t/heapCycle+shift+vec2(0.,.5), u=fract(cycle), n=mod(floor(cycle),89.);
+  w=1.-abs(2.*u.x-1.);
+  return vec4(at.x,at.y-run*u.x,at.x,at.y-run*u.y)+fract(n.xxyy*vec4(.6180,.7549,.6180,.7549)+vec4(0.,0.,.5,.5))*vec4(37.,29.,37.,29.);
 }
 `;
 const rollerShader=`
@@ -1337,9 +2391,10 @@ float pocket(vec2 p){
   for(int i=0;i<2;i++) open*=1.-max(0.,wakes[i].w)*(1.-smoothstep(.75,2.1,length((p-wakes[i].xy)*vec2(.8,1.))));
   return open;
 }
-// How far the heap has risen at the last point, from the first bubbles to full height.
+// How far the heap has risen at the last point, from the first bubbles to full height, and sqrt(H/g) since the lip
+// landed there (-1 where none throws): whitewater() stands a young heap just behind the landing.
 uniform float fray;
-float risen=1.;
+float risen=1., landedAgo=-1.;
 // The sheet over the last column, kept for a second point in the same one.
 bool sameColumn=false;
 vec3 columnC=vec3(0.);
@@ -1348,8 +2403,9 @@ vec4 columnJet=vec4(0.);
 // white water there and the local wave height.
 vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
   vec4 c;
-  float impact=0., landed=1., d=-1.e4;
-  bool lip=line.z<4.28 && abs(x)<${lipHalf.toFixed(1)} && pitching>0. && face>1.;
+  float impact=0., landed=1., d=-1.e4, rolled=0.;
+  landedAgo=-1.;
+  bool lip=line.z<4.28 && abs(x)<${lipHalf.toFixed(1)} && lipAny>0. && face>1.;
   if(lip && !sameColumn){ columnJet=jetSection(x,line.x,clock,d); columnC=vec3(x,0.,-29.); }
   // The point on the roller, then the crest its lip leaves from (jetAnchor()). As a loop the wave is in the
   // shader once: SwiftShader inlines every call, and with two copies in the loop of the heap a cold start
@@ -1359,42 +2415,128 @@ vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
     if(i==1 && d<-1.e3) break;
     vec4 seen; float tall;
     vec3 q=unfolded(vec3(x,0.,i==0 ? -line.y+down : -d),clock,vec2(0.),seen,tall);
-    if(i==0){ p=q; c=seen; H=tall; } else columnC=q;
+    if(i==0){ p=q; c=seen; H=tall; rolled=rollerFoam; } else columnC=q;
   }
   if(lip){
     vec4 j=columnJet;
     p=receiverAt(p,columnC,j,c,impact);
-    // Under a lip it rises once the sheet has come down, or it would stick out through it.
-    landed=mix(1.,smoothstep(.22,.95,j.z-1.+.09*sin(1.9*x+2.1*down+line.x)+.05*sin(4.3*x-1.7*down)),smoothstep(.02,.07,abs(j.w)));
+    // Under a lip it rises once the sheet has come down, or it would stick out through it. Inside the tube, behind
+    // where the lip lands, not before the tube closes (receiverAt()); then as high as if it had risen all along.
+    float tube=1.-smoothstep(.7,.95,(p.z-columnC.z)/max(.01,j.x*max(abs(j.w),.35)));
+    float seed=6.2831853*waveRow(line.x,1).b;
+    float since=j.z-1.+.09*sin(1.9*x+2.1*down+seed)+.05*sin(4.3*x-1.7*down+2.*seed);
+    // Full 1.7 sqrt(H/g) after the impact, when the splash-up stands highest (Erinin et al. 2023), about 1.05 of the
+    // throw's time.
+    landed=mix(1.,smoothstep(.15,1.05,since)*mix(1.,smoothstep(${(lipThrow.shut-.15).toFixed(2)},${lipThrow.shut.toFixed(2)},since),tube),smoothstep(.02,.07,abs(j.w)));
+    // In sqrt(H/g): the throw's time is 1.59 to 1.64 of it (lipTime()). No branch here: in the heap's loop one cost
+    // SwiftShader minutes to compile (the cliff of 1 Jan 2027).
+    landedAgo=mix(-1.,1.6*since,step(.02,abs(j.w)));
   }
   risen=mix(1.,smoothstep(.20,1.25,c.z),fray)*landed;
-  strength=max(smoothstep(.10,.55,c.z),.9*impact)*pocket(vec2(x,-line.y+down));
+  // The roller of a spilling crest shows from its first white on, as far down the face as its toe.
+  strength=max(max(smoothstep(.10,.55,c.z),.9*impact),.8*rolled)*pocket(vec2(x,-line.y+down));
   return p;
 }
 float rollerLength(){ return 1.7*clamp(face,.6,3.4); }
 ${lumpShader}
+// The froth of the heap in metres along the beach and down the front. Each crest carries its own
+// pattern, and each stretch of the beach shifts it its own way, or its 13 m repeat lines up along the
+// crest. The shift turns the pattern by 12 degrees at most.
+vec2 heapAt(float x,float peak,float down){
+  return vec2(x+31.*peak,down+3.*sin(.030*x)+3.*sin(.041*x+2.1));
+}
+// Each stretch of the heap is laid anew at its own moment: all at once, the whole heap swelled and
+// faded in step 1.5 times a second (VFX critique, 31 Dec). From one 14 m stretch to the next the
+// moment moves by a fifth to a third of the cycle, smoothly, by at most .035 of it a metre, so the
+// froth, which runs 6 to 8 m in a cycle, is sheared by a quarter at most.
+float heapShift(float x,float order){
+  float c=x/14.+3.7*order, i=floor(c), f=c-i;
+  vec2 h=fract(vec2(i,i+1.)*.6180340+.31);
+  return .5*mix(h.x,h.y,f*f*(3.-2.*f));
+}
+float heapRun(){ return .55*omega/k*heapCycle; }
 // How high the heap swells there, as a share of the wave. No two stretches of it stand equally high.
-float swollen(vec2 flow,float x,float order){
+float swollen(vec4 flows,float w,float x,float order,float lod){
   float bulk=.62+.80*smoothstep(.25,.80,texture2D(foamTile,vec2(x*.037+order+.4,.06*clock)).b);
-  return bulk*(.02+.46*smoothstep(.22,.78,lumps(flow)));
+  return bulk*(.02+.46*smoothstep(.22,.78,twoPhase(heapFrothAt(flows.xy,lod),heapFrothAt(flows.zw,lod),w,heapMean).r));
 }`;
-const frothLight=`
+// Froth takes the sun and the sky as the land does (daylight()), as a white surface beside the
+// cliffs. In photos of these beaches foam in the sun is the brightest thing in the frame, L* 83 to
+// 92, and a little warm even against the light (b* +5 on the Arrifana cam at 16:00); blue-grey only
+// on the shaded side of each billow, its crevices down to L* 30. Lit as froth on its own, sky and sun
+// added as display colours, it stood at L* 61 to 64 and blue (b* -7 to -13) below a warm sunlit
+// cliff (b* +15). foamTone is how it answers the sun, as the tone of land: .64 is about that of
+// sunlit sand, for no texture darkens it. Light runs on through a mass of bubbles, so a lump turned
+// partly from the sun still takes some of it (foamWrap). After the sea builder's handover, 31 Dec.
+// Measured on four sunny photos of a throwing lip (the judge, 31 Dec): the brightest quarter of the
+// white L* 72 to 90 (median 84), b* -4 to +4, 36 over the sunlit cliff; the darkest quarter L* 53
+// to 62, b* -5 to -9. At .56 and with the sky as neutral as the sun, Amado at 16:30 had 81, +2.7,
+// +31, and 53, -4.2: the sky lights the shade of froth blue (foamSky), as it does a white card.
+// Blue alone, red and green cut alike, it read lilac (a* +1, b* -12 in the creases): green stays.
+const foamTone='.64', foamWrap='.45', foamSky='vec3(.965,.99,1.015)';
+// A mass of froth (the heap, a landed curtain, froth just landed on the face) keeps this share of the sun in the
+// shadow of the wave or of the lip: light that went into it where the sun reaches runs on through its bubbles. One
+// number for all three, or they drift apart (lead, 1 Jan 2027: the heap kept .25, the curtain 0). .8: the face's young
+// froth in the wave's shade came to .84 to .93 of the lit white beside it (phone and close Zavial, foam only; kept .25:
+// .51 to .57, .6: .79 to .89, 1: .89 to .95; photos .85 to .95), L* 84 to 88, b* -1 (007aav on trial c2).
+const frothKept='.8';
+const frothDay=`
+// sky: what the froth sends back of the sky, as a colour in open shade. open: 0 deep in a crease,
+// where the sun reaches a third. lit: the share of the sun that gets there, shadows included.
+vec3 frothLit(vec3 sky,float open,float lit,float up,float facing){
+  return daylit(sceneTint[11],sky*${foamSky},vec3(${foamTone})*mix(.35,1.,open),lit*max(0.,(facing+${foamWrap})/(1.+${foamWrap})),up,.06,facing);
+}
+// How a mass of froth is lit where the wave or the lip shades it, for frothLit(). sun: the share of the sun at the
+// place in the open, land shadows included; shadow: the wave's or the lip's own, 0 to 1; massed: 0 for thin froth,
+// which takes the shadow in full, 1 for a mass. Returns the share of the sun that gets there. sky, the fill, turns
+// grey in the shadow: what fills it is light the mass has scattered, of all of the sky and the sun, not the blue of
+// the open sky as on a white card (lead, 1 Jan 2027: shade .85 to .92 of the lit side, no sky hue).
+float massedLight(inout vec3 sky,float sun,float shadow,float massed){
+  sky=mix(sky,vec3(dot(sky,vec3(.2126,.7152,.0722))),shadow*massed);
+  return sun*(1.-shadow*(1.-${frothKept}*massed));
+}
+// Value noise, 0 to 1, lumps a unit wide, with no texture: for the edges of white on every part.
+float frothHash(vec2 p){ vec3 h=fract(vec3(p.xyx)*.1031); h+=dot(h,h.yzx+33.33); return fract((h.x+h.y)*h.z); }
+float frothNoise(vec2 p){
+  vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(frothHash(i),frothHash(i+vec2(1.,0.)),f.x),mix(frothHash(i+vec2(0.,1.)),frothHash(i+vec2(1.,1.)),f.x),f.y);
+}
+// The edge of a mass of white where it thins into the water round it, one for every white in the scene (the heap's,
+// the landed tongue's, the sea's): the share of a pixel that is white, the aeration read as cover. d: metres inside
+// the mass's outline (0 on it, negative outside); w: the width of the band in which it breaks up, in metres; q: the
+// place on the water in metres, drawn out the way streaks run if they should; px: a pixel's width in metres there.
+// Within the band the white breaks into lace, streaks and clear water as the air in it thins toward the outline: a
+// pixel is white where its depth in the band beats the foam's noise there, lumps of .6 w with lace of a fifth of that
+// on them. 0 on the outline, whole from w inside; from afar (px toward w) the same share, averaged, never a hard cut.
+// Live's white edges: gradient .72 to 1.17 of the water's own, ragged 3.7 to 10.8 px; e2's heap and tongue: 1.5 to 3.5,
+// under a pixel (seam auditor, 1 Jan 2027). White spreads from white: the band is what is left as the air thins.
+float frothEdge(float d,float w,vec2 q,float px){
+  float band=max(w,1.e-3), depth=clamp(d/band,0.,1.), s=max(px/band,.03);
+  float n=.62*frothNoise(q/max(.6*band,.05))+.38*frothNoise(q/max(.12*band,.02)+vec2(19.7,7.3));
+  float beats=clamp((n-.5)*1.7+.5,0.,1.)*.84+.08;
+  float near=smoothstep(beats-s,beats+s,depth);
+  return mix(near,depth,smoothstep(.25,1.,px/band))*smoothstep(0.,.05,depth);
+}`;
+const frothLight=frothDay+`
 uniform vec3 sunDir;
 uniform float directSun;
 // The sunlight that reached the last point frothColour() lit.
 float frothSun=0.;
-// Measured foam reflects about half the light. Shadows fill from the sky.
-vec3 frothColour(vec3 n,vec3 place,float open){
+// Shadows fill from the sky. relief: what the lobes round it leave of the sun, 1 for none.
+// shadeAt: where the shadow of the swell is looked up, for froth lifted off the water it lies on.
+vec3 frothColourAt(vec3 n,vec3 place,vec3 shadeAt,float open,float relief){
   float lit=directSun, dark=0.;
-  if(directSun>0.) dark=.75*swellShade(place+vec3(0.,.35,0.));
-  if(directSun>0.) lit*=(1.-landShadow(place,vec3(0.,1.,0.)))*(1.-dark);
+  if(directSun>0.) dark=swellShade(shadeAt+vec3(0.,.35,0.));
+  if(directSun>0.) lit*=1.-landShadow(place,vec3(0.,1.,0.));
+  // Deep between the lumps light has passed through more water than air. In photos of these
+  // beaches foam stays close to neutral (a* -1.5 to +2.9): greener, it read cyan.
+  vec3 c=mix(1.14,1.,directSun)*mix(vec3(.465,.49,.53),vec3(.725,.735,.765),smoothstep(-.35,1.,dot(n,normalize(sunDir+vec3(0.,1.3,0.)))))*mix(vec3(.45,.48,.525),vec3(1.),open)*sceneTint[6];
+  // In the swell's shadow: a mass, as the landed froth on the face and under a lip (massedLight()).
+  lit=massedLight(c,lit,dark,1.);
   frothSun=lit;
-  // Deep between the lumps light has passed through more water than air.
-  vec3 c=mix(1.14,1.,directSun)*mix(vec3(.45,.505,.535),vec3(.71,.75,.77),smoothstep(-.35,1.,dot(n,normalize(sunDir+vec3(0.,1.3,0.)))))*mix(vec3(.40,.50,.52),vec3(1.),open)*sceneTint[6];
-  // In shade only the blue of the sky is left, scattered on by the foam around.
-  c*=mix(vec3(1.),vec3(1.02,1.08,1.13),dark);
-  return c*(1.-.10*lit)+lit*sceneTint[5]*vec3(.31,.29,.265)*max(0.,(dot(n,sunDir)+.10)/1.10)*mix(.35,1.,open);
+  return frothLit(c,open,lit*relief,n.y,dot(n,sunDir));
 }
+vec3 frothColour(vec3 n,vec3 place,float open,float relief){ return frothColourAt(n,place,place,open,relief); }
 // Thin foam seen against the sun lets light through, scattered forward: torn margins and drops
 // shine while the thick of the heap stays in its own shade. Henyey-Greenstein, g = .5,
 // 1 straight at the sun. Call after frothColour().
@@ -1445,31 +2587,58 @@ void main(){
 }`;
 function whitewater(T,uniforms,{columns,rows,clumps}) {
   const group=new T.Group();
-  const strips=[], indices=[];
+  // The heap is a strip of columns, 15 cm apart before the eye and 80 cm at the ends. What each column
+  // reads of a tile on its own, down to its finest grain, it keeps all the way down the front: noise finer
+  // than two columns stood as a fence of thin strokes down the fall line, the fur of the close frames
+  // (31 Dec: 3 px wide at Amado 16 close, one column). Read blurred to twice their spacing.
+  // apart: the spacing of the columns there, in metres, handed to each vertex (as an attribute, so that the
+  // shaders of 620 and of 320 columns are one).
+  const liftLod=`
+attribute float apart;
+// The froth that lifts the heap: half a metre at least.
+float liftLod(){
+  return log2(max(.5,2.*apart)*float(textureSize(heapTile,0).x)/${heapRepeat.toFixed(1)});
+}
+// The foam tile at a column, read at rate tiles a metre along the crest.
+vec4 alongCrest(vec2 at,float rate){
+  return textureLod(foamTile,at,log2(max(1.,2.*apart*rate*float(textureSize(foamTile,0).x))));
+}`;
+  // The strip lies at x=u*(46+66u^2) for u from -1 to 1; its columns at x are this far apart.
+  const apartAt=x=>{
+    const a=Math.min(Math.abs(x),112);
+    let u=a/112;
+    for (let k=0;k<6;k++) u-=(u*(46+66*u*u)-a)/(46+198*u*u);
+    return (46+198*u*u)*2/columns;
+  };
+  const strips=[], aparts=[], indices=[];
   for (let order=0;order<2;order++) for (let j=0;j<=rows;j++) for (let i=0;i<=columns;i++) {
     const at=strips.length/3, u=2*i/columns-1;
     strips.push(u*(46+66*u*u),j/rows,order);
+    aparts.push((46+198*u*u)*2/columns);
     if (i<columns && j<rows) indices.push(at,at+columns+1,at+1,at+1,at+columns+1,at+columns+2);
   }
   const shell=new T.BufferGeometry();
   shell.setAttribute('position',new T.Float32BufferAttribute(strips,3));
+  shell.setAttribute('apart',new T.Float32BufferAttribute(aparts,1));
   shell.setIndex(indices);
   group.add(new T.Mesh(shell,new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,extensions:{derivatives:true},alphaToCoverage:true,
-    vertexShader:waves+rollerShader+`
-      varying vec3 place, normalAt;
-      varying vec2 flow;
-      varying float body, tall, fore;
+    vertexShader:waves+rollerShader+liftLod+`
+      varying vec3 place, normalAt, heapPlace, heapBase;
+      varying float body, tall, fore, heapRunning, foot;
       void main(){
         gl_Position=vec4(2.,2.,2.,1.);
         body=0.;
+        foot=0.;
         if(incidence.y<.38 || face<=.35) return;
         float x=position.x, reach=rollerLength(), down=mix(-.55,1.08,position.y)*reach;
-        vec3 line, p, q;
+        vec3 line, p, q, left=vec3(-1.,0.,0.), right=vec3(1.,0.,0.);
         float strength=0., H=0., heap=1., taper=0., ends=1.;
         // Here, a little further down, and to either side. A section does not end
         // in a straight cut. Its ends taper toward the toe, by a different length
-        // at every height. As a loop the wave is compiled only once.
+        // at every height. As a loop the wave is compiled only once. Nothing more goes into it:
+        // a fifth pass for the crest, reusing the lip of its column, took SwiftShader from 21 s and
+        // 334 MB to 118 s and 924 MB to compile the heap, and 36 s and 531 MB without the reuse.
         for(int i=0;i<4;i++){
           // Where nothing breaks there is no end to look for: that is most of the strip.
           if(i>1 && heap*strength<=0.) break;
@@ -1481,35 +2650,129 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
             line=mark; p=found; strength=here; H=tallness; heap=risen;
             taper=(.7+5.2*position.y)*mix(.30,1.7,texture2D(foamTile,vec2(down*.16+line.x,x*.013+.05*clock)).b);
           } else if(i==1) q=found;
-          else ends*=smoothstep(.0,.6,here);
+          else { ends*=smoothstep(.0,.6,here); if(i==2) left=found; else right=found; }
         }
         strength*=ends;
         vec3 along=normalize(vec3(0.,q.y-p.y,max(.02,q.z-p.z)));
         normalAt=vec3(0.,along.z,-along.y);
-        // Each crest carries its own pattern.
-        flow=vec2(x+31.*line.x,down-.55*clock*omega/k);
+        // Where on the froth, with its own moment in the cycle. The fragments lay it anew themselves:
+        // across a triangle where one corner has started a new cycle the coordinates would smear.
+        // Down the front in metres as it stands, from the crest: down is in the water at rest, and
+        // the steep face stands three to five of those metres up in one, which drew every lobe out
+        // into a streak down the fall line (lead, 31 Dec: lilac fur). The straight line from the
+        // crest is within a tenth or two of the way along the face. The crest of the wave itself, after
+        // the loop: there it compiles in a few seconds (19 s and 341 MB for the whole heap). Where
+        // nothing breaks it is not looked up: there the slope here stands for the whole way.
+        float metres=down*length(q-p)/.12;
+        vec3 crest=p;
+        if(heap*strength>0.){
+          vec4 crested;
+          float crestH;
+          crest=unfolded(vec3(x,0.,-line.y),clock,vec2(0.),crested,crestH);
+          metres=sign(down)*length(p-crest);
+        }
+        heapPlace=vec3(heapAt(x,line.x,metres),heapShift(x,line.x));
+        heapRunning=heapRun();
+        float phase;
+        vec4 flows=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,phase);
         // Swell up behind the crest and end in a blunt toe that wanders.
         // Long surges run ahead of the rest and short tongues break their edge.
-        float wander=.55*texture2D(foamTile,vec2(x*.021+line.x,.045*clock)).b+.30*texture2D(foamTile,vec2(x*.063+line.x,.13*clock)).b
-          +.15*texture2D(foamTile,vec2(x*.23+line.x,.31*clock)).b;
+        float wander=.55*alongCrest(vec2(x*.021+line.x,.045*clock),.021).b+.30*alongCrest(vec2(x*.063+line.x,.13*clock),.063).b
+          +.15*alongCrest(vec2(x*.23+line.x,.31*clock),.23).b;
         float toe=clamp(.68+1.9*(wander-.5),.34,.87);
         float front=(down/reach+.55)/1.63;
         // A dying bore breaks up into pieces, a new one does not begin with them.
-        float surge=texture2D(foamTile,vec2(x*.11+line.x,.21*clock)).b;
+        float surge=alongCrest(vec2(x*.11+line.x,.21*clock),.11).b;
         strength*=mix(1.,mix(smoothstep(.40,.62,surge),1.,smoothstep(.25,.80,strength)),max(1.-fray,smoothstep(1.2,2.6,line.z)));
         // Where the strip lets go of one crest and takes up another, two columns
         // side by side lie two wavelengths apart. Nothing may show between them.
         strength*=smoothstep(-2.,-1.7,line.z)*(1.-smoothstep(10.,10.4,line.z));
         // The heap sinks into the flat foam before the strip ends. It starts as
         // torn lace and closes as it rises, so no white blob pops up on a green face.
-        body=heap*strength*smoothstep(0.,.42,front)*(1.-smoothstep(toe-.05,toe+.13,front))*(1.-smoothstep(84.,109.,abs(x)));
+        // A bore across: a roller riding the front face. Its back tapers into the foam behind it; it stands highest
+        // some .3 to .6 H behind its toe, round on top, and is steepest at the toe (t(2-t) over the last .18 of the
+        // way, about a metre). Full from just behind the crest to the toe and cut off by the ceiling below, it stood
+        // as a flat white table (VFX critic, Tonel and Amado at the break, 31 Dec); falling over .14 of it, as a wall
+        // (barrel critic, 1 Jan 2027).
+        float fall=clamp((toe+.10-front)/.18,0.,1.);
+        float profile=smoothstep(0.,toe,front)*fall*(2.-fall), beyond=heap*strength*(1.-smoothstep(84.,109.,abs(x)));
+        body=beyond*profile;
         tall=min(1.7,H)*smoothstep(.18,.5,H);
         fore=front;
-        // Low mounds, uneven surges at the crest, ribs along the fall line.
-        float rib=texture2D(foamTile,mat2(.90,-.44,.44,.90)*flow*vec2(.36,.19)).b;
-        float lift=tall*body*(swollen(flow,x,line.x)+.06*smoothstep(.30,.85,rib)
-          +.14*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)));
-        p+=lift*normalize(normalAt+vec3(0.,.5,.25));
+        // Low mounds and uneven surges at the crest. Ribs down the fall line combed the heap; they
+        // are gone, their mean height kept.
+        // A spilling crest wears a low roller, barely above its top (judged photos: .06 H). The ball of
+        // a lip that has landed stands up to the height of the crest.
+        float bulk=tall*beyond*(swollen(flows,phase,x,line.x,liftLod())+.03
+          +.14*smoothstep(.30,.85,surge)*(1.-smoothstep(.20,.75,front)))*mix(.45,1.,smoothstep(.1,.5,plungeOf(line.x)));
+        heapBase=p;
+        // Its top is no ruler: round lumps a metre or few across stand higher and lower along the crest, each
+        // wave's own, and rare clumps higher still. All of them change as they roll: a lump fixed to the crest
+        // rode along with it as a block of ice (critics, round 2).
+        // Read blurred to the columns, as the toe (alongCrest()): a blurred tile is flatter, so the clumps start
+        // lower to stay as many (.0045 of the tile on average, as before, blurred as at the middle of the strip).
+        float clump=smoothstep(.725,.915,alongCrest(vec2(x*.17+line.x,down*.21+.4+.05*clock),.21).b);
+        float lumpy=.6*alongCrest(vec2(x*.061+line.x,.025*clock+.71),.061).b+.4*alongCrest(vec2(x*.19+.37*line.x,.06*clock+.29),.19).b;
+        // A roller riding the front face, in metres across: from the water at its toe it rises steepest there (about
+        // 65 degrees), rounds over and stands highest (at its top, below) .30 to .60 H behind the toe, and sinks
+        // .20 H behind that into the foam on the back. What lifts it fills it up to there at most. Filled up to the
+        // top all the way back and falling to the toe over a few tenths of a metre, it stood as a slab at the height
+        // of the crest with a wall in front; risen from a level far under the water and pushed forward by the lift
+        // as it rose, its lower half still stood at 75 to 90 degrees (wave lab side cuts, Tonel 16:30, 1 Jan 2027).
+        // Where its end lies the water is looked for down the face's own slope here.
+        float ceilY=(.72+.24*lumpy+.20*clump)*H, run=max(.02,q.z-p.z)/.12, width=mix(.35,.60,lumpy)*H;
+        float behind=max(0.,(toe+.10-front)*1.63*reach*run)/width, ahead=1.-min(behind,1.);
+        float floorY=clamp(p.y-(p.y-q.y)/(.12*run)*behind*width,crest.y-1.1*H,p.y);
+        float rounded=floorY+(ceilY-floorY)*sin(1.5708*(1.-ahead))-.20*H*smoothstep(1.,2.2,behind);
+        // Thick from its toe up, torn only at the toe itself: thin over the last .18 of the way, the lower half of
+        // its front let the dark face through in spots (barrel critic, 1 Jan: a dalmatian rock). Our photos of Tonel
+        // have the front white almost to the water.
+        body=beyond*smoothstep(0.,toe,front)*smoothstep(0.,.20,behind);
+        // Lifted up: along the face's own normal the points of a steep front were pushed off the face, and stood as
+        // a wall a metre ahead of the water under them (same side cuts); a little of it keeps it off a steep face.
+        vec3 rising=normalize(.20*normalAt+vec3(0.,1.,0.));
+        float lift=min(bulk*smoothstep(0.,toe,front),max(0.,rounded-p.y)/rising.y);
+        vec3 heaped=p+lift*rising;
+        // Under its top the heap bends over softly, never cut flat (knee: e/(1+e/k) reaches the top only far above it).
+        float topAt=(.72+.24*lumpy+.20*clump)*H-p.y, raised=heaped.y-p.y, rounding=max(.01,.12*H);
+        float overKnee=max(0.,raised-topAt+rounding);
+        heaped.y=p.y+max(0.,min(raised,topAt-rounding)+overKnee/(1.+overKnee/rounding));
+        // Where a section ends, or where the heap has yet to rise behind a landing, it sinks before it thins: capped
+        // by the roller's top, it stood as tall as it could until the fragments cut it off, and ended in a square
+        // wall (harsh critic on trial c2: desk Amado 89 to 34 L* in 5 px, desk Zavial 63 to 40 in 1; the square of
+        // what breaks there taken before the cap still stood at the cap, trial d2b). Under the cap, as what breaks.
+        heaped=p+(heaped-p)*smoothstep(0.,1.,beyond);
+        p=heaped;
+        // Its lowest fifth, at the front, in its own shade: in our photos of Tonel only the bottom 15 to 20 % of
+        // the front is grey, softly, above the water it runs onto.
+        foot=(1.-smoothstep(.12,.30,(p.y-floorY)/max(.05*H,ceilY-floorY)))*step(behind,1.)*smoothstep(.10,.60,bulk/max(.1,H));
+        // The froth is laid on the heap as it now stands. Its places were set on the water below it, and
+        // the lift spreads rows that lie close together there over the height of the heap: every lobe was
+        // drawn out along the lift into fur (VFX critic, round 3). The way down the heap counts what it
+        // climbs and what it falls as well: the straight line from the crest (as before) barely grew down
+        // its steep front, and there each lobe ran down the whole front in a comb (barrel critic, 1 Jan).
+        // Down its front by what it has fallen from its top, where it stands that tall.
+        heapPlace.y+=smoothstep(.10,.60,bulk/max(.1,H))*max(0.,ceilY-max(rounded,heapBase.y));
+        // Lit along the crest too: the way the row runs between the two ends looked up above. Lit by
+        // its slope down the front alone, each column took its own and the heap was banded down the fall
+        // line (lip builder, 31 Dec). Where two columns lie on different crests the slope is held to 45
+        // degrees.
+        vec3 span=right-left, row=vec3(1.,clamp(span.y/max(.1,span.x),-1.,1.),clamp(span.z/max(.1,span.x),-1.,1.));
+        // Down the front by its own slope where the roller shapes it, not the face's under it: what its top falls
+        // over the same step (.12 of down), level at its top.
+        float shaping=smoothstep(-.03,.03,(bulk*smoothstep(0.,toe,front)*rising.y-(rounded-heapBase.y))/max(.1,H))
+          *smoothstep(0.,.05*H,rounded-heapBase.y);
+        float dropping=-(ceilY-floorY)*1.5708*cos(1.5708*(1.-ahead))*step(behind,1.)/width*max(.02,q.z-heapBase.z);
+        along=normalize(vec3(0.,mix(q.y-heapBase.y,dropping,shaping),max(.02,q.z-heapBase.z)));
+        normalAt=normalize(cross(along,row));
+        // Its lobes stand out of it: the billows of the bake, half a metre to a metre and a half across, lift its surface
+        // by up to a third of its height, each with its own outline against the sea and its own underside. The roller's
+        // top caps what lifts it (swollen()), and with the fragments' relief alone the heap stood as one smooth dome from
+        // a phone (lead, 1 Jan 2027, trial b). Read where the fragments read the froth, in the billows' own spread.
+        float turnOf;
+        vec4 laid=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,turnOf);
+        float lobe=(twoPhase(heapFrothAt(laid.xy,liftLod()),heapFrothAt(laid.zw,liftLod()),turnOf,heapMean).r-heapMean.r)/.055;
+        p+=normalAt*clamp(lobe,-2.,2.)*${lobeLift.toFixed(2)}*tall*smoothstep(.10,.60,bulk/max(.1,H))*smoothstep(.05,.30,body);
         // The mesh of the sea is coarser and rises above the true surface between
         // its columns. Move toward the eye, or it cuts the heap into teeth.
         vec3 toward=cameraPosition-p;
@@ -1519,37 +2782,118 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
       }`,
     fragmentShader:atmosphere+staticShadow+swellLight+frothLight+`
       uniform sampler2D foamTile;
+      uniform float clock;
       ${lumpShader}
-      varying vec3 place, normalAt;
-      varying vec2 flow;
-      varying float body, tall, fore;
+      varying vec3 place, normalAt, heapPlace, heapBase;
+      varying float body, tall, fore, heapRunning, foot;
       void main(){
         // Too thin to pass the test below, whatever the tile says.
         if(body<.06) discard;
         float r=length(cameraPosition-place);
-        vec4 b=texture2D(foamTile,flow.yx*.23+.3), d=texture2D(foamTile,flow*.83+.6), g=texture2D(foamTile,flow.yx*2.9);
-        vec3 jet=texture2D(foamTile,mat2(.94,.34,-.34,.94)*flow*vec2(.52,.31)+.2).rgb;
-        // Let the thin margins tear into the lace beneath.
+        float phase;
+        vec4 flows=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,phase);
+        const mat2 turn=mat2(.94,.34,-.34,.94);
+        vec4 b=twoPhase(texture2D(foamTile,flows.yx*.23+.3),texture2D(foamTile,flows.wz*.23+.3),phase,tileMean),
+             d=twoPhase(texture2D(foamTile,flows.xy*.83+.6),texture2D(foamTile,flows.zw*.83+.6),phase,tileMean),
+             g=twoPhase(texture2D(foamTile,flows.yx*2.9),texture2D(foamTile,flows.wz*2.9),phase,tileMean),
+             jet=twoPhase(texture2D(foamTile,turn*flows.xy*.40+.2),texture2D(foamTile,turn*flows.zw*.40+.2),phase,tileMean);
+        // Let the thin margins tear into the lace beneath. Only the margins: torn through the thick of the
+        // heap it showed the dark face and the black cavity behind it in spots, a dalmatian rock (barrel
+        // critic, 1 Jan: 28 % of a landing blob below L* 35).
         float near=1.-smoothstep(14.,80.,r), tattered=mix(1.25,.70,smoothstep(.12,.45,fore));
-        float alpha=smoothstep(.16,.36,body+min(1.,3.*body)*(tattered*(.35*b.r+.35*jet.r+.30*d.r-.5)+.25*near*(d.a-.5)));
-        // Shade the lumps as they stand. Screen derivatives are constant over 2 x 2 pixels and
-        // would show as a mosaic. Difference the tile along the strip's own axes instead.
-        float high=lumps(flow), e=clamp(.0011*r,.03,.16), solid=smoothstep(.05,.5,body);
-        vec2 slope=1.10*(vec2(lumps(flow+vec2(e,0.)),lumps(flow+vec2(0.,e)))-high)
-          +.018*near*(vec2(texture2D(foamTile,(flow+vec2(e,0.))*.83+.6).a,texture2D(foamTile,(flow+vec2(0.,e))*.83+.6).a)-d.a);
-        slope*=tall*solid/e;
-        slope/=1.+.35*length(slope);
-        vec3 across=normalize(normalAt), along=vec3(0.,-across.z,across.y);
-        vec3 n=normalize(across-slope.x*vec3(1.,0.,0.)-slope.y*along);
-        // Little light reaches the folds between the billows. From afar what they scatter fills them.
-        float open=mix(smoothstep(.25,.53,high+.08*(d.a-.5)),.97,.80*smoothstep(50.,220.,r));
+        float torn=body+min(1.,3.*body)*(1.-smoothstep(.25,.55,body))*(tattered*(.35*b.r+.35*jet.r+.30*d.r-.5)+.25*near*(d.a-.5));
+        // Every edge over a pixel and a half at least, as far as what draws it changes from one pixel to the next:
+        // where the heap thins fast across a pixel, at the foam ball and its toe from a phone or the desk, it ended
+        // in steps of 50 to 65 L* between one pixel and the next (lip builder, 1 Jan 2027); over .75 of its change
+        // they stood where they were (r9n). Seen edge on it thins out over its last pixels. By its smooth normal as
+        // well, the top of the heap seen from the cliff let the water through in stripes (r9p).
+        vec3 drawnUp=normalize(cross(dFdx(place),dFdy(place))+vec3(0.,1.e-6,0.));
+        float spread=max(.10,1.5*fwidth(torn));
+        float alpha=smoothstep(.22-spread,.22+spread,torn)*smoothstep(0.,.04,abs(dot(drawnUp,normalize(cameraPosition-place))));
+        // How much of the froth's own relief a pixel can hold: its width in metres. Foam is light scattered
+        // many times; from the sand or a phone it reads smooth, its billows soft and its creases at .85 to .95
+        // of the lit side (barrel critic, 1 Jan: tex5 0.5 to 1.4 L* in photos, 6.5 to 14 in ours).
+        // Its billows and lobes, a cauliflower of .2 to 2 m, stand out as far as a pixel can hold them (the mip levels
+        // average them away beyond): from a phone on the sand
+        // (about .1 m a pixel) the heap read as one smooth dome of white plastic, with no lobes and no shaded pockets,
+        // where in photos the pockets stand at L* 55 to 70 between lobes at 85 to 95 (lead, 1 Jan 2027, trial b).
+        float px=length(fwidth(place)), detail=1.-smoothstep(.03,.12,px), lobes=1.-smoothstep(.25,1.,px);
+        // The sun in the strip's own frame: along the crest, down the front, and out of it.
+        vec3 across=normalize(normalAt), sideways=normalize(vec3(1.,0.,0.)-across.x*across), along=cross(sideways,across);
+        vec2 toSun=vec2(dot(sunDir,sideways),dot(sunDir,along));
+        float level=length(toSun), rise=max(0.,dot(sunDir,across))/max(.05,level);
+        vec2 u=level>1.e-4 ? toSun/max(level,1.e-4) : vec2(1.,0.), w=vec2(-u.y,u.x);
+        // The froth as it stands, one read of the baked heap a phase (seaTiles()): the billows the
+        // mesh is lifted by, and on them the small round lobes, 60 cm down to a few, a cauliflower;
+        // its slope from the bake, which the mip levels smooth as the pixel grows (screen derivatives
+        // are constant over 2 x 2 pixels and showed as a mosaic); and the billows 40 cm toward the sun.
+        float height=${heapRelief.toFixed(2)}*tall*smoothstep(.05,.5,body);
+        vec4 here=twoPhase(heapFroth(flows.xy),heapFroth(flows.zw),phase,heapMean);
+        float ahead=twoPhase(heapFroth(flows.xy+.40*u),heapFroth(flows.zw+.40*u),phase,heapMean).r;
+        vec2 grad=${heapSteep.toFixed(1)}*(2.*here.ba-1.), slope=height*grad;
+        slope*=mix(.35,1.15,max(detail,lobes))/(1.+.60*length(slope));
+        // Its front is a cascade sliding down, smoother than the boils on its top: with the relief of the top it
+        // stood in streaks down its fall line, lit from the side (Tonel close, 16:30, 1 Jan 2027; gone without it).
+        // How steep it stands as drawn: the normal it is lit by leans with the face under it, and there the front
+        // read as no steeper than the face, so the relief stayed (same view).
+        slope*=mix(1.,.65,smoothstep(.25,.75,1.-abs(drawnUp.y)));
+        vec3 n=normalize(across-slope.x*sideways-slope.y*along);
+        // Under a low sun each lobe throws its shadow on the next behind it (horizon mapping, Max
+        // 1988): what rises toward the sun above the sun's own height there. From afar what the
+        // sunlit tops scatter fills the shade. Soft, a billow wide: cut hard it left pixel-sharp dark
+        // gaps and combed streaks between the lobes (photographer and spray builder, 31 Dec).
+        float block=height*max(.5*dot(grad,u),(ahead-here.r)/.40)-rise;
+        float relit=1.-smoothstep(0.,.80,block)*mix(.15,.55,max(detail,lobes));
+        // Less light reaches the folds between the billows, and a little less the gaps between the small
+        // lobes on them. From afar what they scatter fills them. Never darker than froth in open shade:
+        // in photos the darkest of a sunny heap is L* 53 to 62, not the black of a gap.
+        float open=.90+.10*mix(.5,smoothstep(.25,.60,here.r),detail);
         // The heap leans over its own foot.
-        open*=1.-.40*smoothstep(.45,.85,fore);
-        // Drops and bubbles, packed and never smooth.
-        vec3 c=frothColour(n,place,open)*(.84+.30*mix(.5,.4*d.g+.6*g.g,near));
-        // Where the heap is thin the water it falls over shows through, grey green.
-        float gap=(1.-smoothstep(.20,.60,.38*jet.r+.22*b.r+.40*high))*(1.-smoothstep(60.,200.,r));
-        c=mix(c,vec3(.17,.31,.31)*(.65*sceneTint[6]+.45*sceneTint[5]*directSun),.8*gap*(1.-.4*smoothstep(.35,.95,body)));
+        open*=1.-.10*smoothstep(.45,.85,fore);
+        open*=1.-.16*foot;
+        // Drops and bubbles, packed and never smooth, close by only. Further off they lie far below a
+        // pixel, and their grain read as gravel.
+        // The shadow of the swell on the water the heap lies on: looked up where each column was lifted to,
+        // the coarse copy of the wave cast it on some columns and not the next, in stripes down the fall line.
+        // A mass of bubbles scatters light many times over: the side of the heap turned from the sun is lit by what its
+        // sunlit side takes in and stays near-white and near-neutral, .85 to .95 of the lit side (harsh critic on trial b,
+        // 1 Jan 2027: lit as an opaque surface, its shaded front stood at L* 50, blue-violet, under a top of 84). So it
+        // is lit as if the heap as a whole turned .65 of the way to the light; its lobes keep their own slope and shadows.
+        vec3 lightN=normalize(n+.65*(normalize(sunDir+vec3(0.,1.3,0.))-across)+vec3(0.,1.e-4,0.));
+        vec3 c=frothColourAt(lightN,place,heapBase,open,relit)*(.84+.30*mix(.5,.4*d.g+.6*g.g,1.-smoothstep(12.,30.,r)));
+        // With the sun behind it the heap hides the bright sky round the sun from its own front, which
+        // sees only the deep blue half away from it: at Zavial, 28 Dec 15:00, the ball in its own shadow
+        // stood at L* 43, b* -17, as dark as the face (lead, our own film). Lit from the side (Amado,
+        // 16:30, N.L -.47 on the front) it keeps L* 53, b* -7, as in the sunny photos.
+        // By the heap's own way, not each lobe's: by the lobes it fell in dark specks.
+        // Under a low sun the light of the sky is rose and lavender already (sceneTint[6]), and times the blue of the
+        // half away from the sun the backlit front came out violet: at Beliche, 31 Dec, L* 44, a* +6, b* -23 below a
+        // horizon of b* +5 (lip builder and lead, 1 Jan 2027). Foam is a near-white scatterer and takes the colour of
+        // the light on it, and the sun behind it comes through: its front keeps .92 of the light and none of the sky's
+        // hue. At .70, .82, .96 (the film at Zavial, 28 Dec 15:00) it stood blue-violet at L* 50 under a top of 84
+        // (harsh critic on trial b).
+        vec3 skyHue=sceneTint[6]/max(.001,dot(sceneTint[6],vec3(.2126,.7152,.0722)));
+        c*=mix(vec3(1.),vec3(.93,.92,.91)/skyHue,directSun*(1.-smoothstep(-.90,-.45,dot(across,sunDir))));
+        // Little of the sun or the sky reaches down between its billows and lobes, of .2 to .5 of its height (3 to 10
+        // pixels from a phone): grey pockets, L* 50 to 65, beside bright lobes on any foam, backlit or not (lead, 1 Jan
+        // 2027: from the phone the roller read as one smooth slab). As occlusion after its light as a whole, so that it
+        // does not fade near full light as the lobes' own slope does. From the billows of the bake, no read of its own:
+        // they lie within .62 to .79 (p10 to p90), half a metre across, and keep most of that spread to 44 cm a texel,
+        // so the pockets are their lowest tenth or so, measured in their own spread (.066), not on 0 to 1: narrow and
+        // darkest at their cores, between lobes at full light. Over their lower third the pockets stood as broad grey
+        // stains, L* 42 at the heap's p10 (Tonel and Amado from the phone, r9w).
+        float deep=1.-smoothstep(-1.9,-.3,(here.r-heapMean.r)/.066);
+        // What reaches into them is light the froth round them has scattered, of the colour of all of it: grey, not the
+        // sky's blue (the critic on trial c2: pockets b* -3 to -10, hue 246 to 267).
+        c=mix(c,vec3(dot(c,vec3(.2126,.7152,.0722))),.8*deep);
+        c*=1.-.50*deep*(1.-smoothstep(.60,2.,px));
+        // Where the heap is thin it is darker, the water it falls over in it. Not through its thick body: there it
+        // made dark holes in the white. Grey, as dense froth in shade: tinted as the water (grey green) in the light
+        // of a low sun, the thin front of a young heap stood as a pistachio band with blotches over the face
+        // (Beliche desk 12:00, L* 68, a* -3.4, b* +9.2 against a cream top; Beliche critic on trial d2a, 1 Jan 2027).
+        // Where it is torn through, the real water shows.
+        float gap=(1.-smoothstep(.15,.65,.38*jet.r+.22*b.r+.40*here.r))*(1.-smoothstep(60.,200.,r));
+        c=mix(c,vec3(dot(vec3(.17,.31,.31)*(.65*sceneTint[6]+.45*sceneTint[5]*directSun),vec3(.2126,.7152,.0722))),.6*gap*(1.-smoothstep(.10,.30,body)));
         // Against the sun the torn margins of the billows glow, their thick crowns stay in shade.
         c+=frothThrough(place,(1.-smoothstep(.22,.70,body))*(1.-.6*gap));
         gl_FragColor=vec4(air(c,place,1.),alpha);
@@ -1565,9 +2909,10 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
   }
   const loose=new T.BufferGeometry();
   loose.setAttribute('position',new T.BufferAttribute(seeds,3));
+  loose.setAttribute('apart',new T.BufferAttribute(Float32Array.from({length:drops},(_,i)=>apartAt(seeds[3*i])),1));
   group.add(new T.Points(loose,new T.ShaderMaterial({
     uniforms,alphaToCoverage:true,
-    vertexShader:waves+rollerShader+`
+    vertexShader:waves+rollerShader+liftLod+`
       uniform float pixelHeight;
       varying vec2 patchUV;
       varying vec3 place;
@@ -1587,21 +2932,24 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         float strength,H;
         vec3 p=onRoller(x,line,down,strength,H);
         if(strength<.1) return;
-        float size=min(1.5,H)*(.022+.085*h.z*h.z*h.z)*strength*smoothstep(0.,.1,u);
+        // Clots of water, a few centimetres, not puffs.
+        float size=min(.09,min(1.5,H)*(.022+.085*h.z*h.z*h.z))*strength*smoothstep(0.,.1,u);
         float rise=ahead ? .16 : .10+.66*h.x*h.x*h.x*h.x;
         // They leave from the top of the billow that throws them.
-        float lift=ahead ? .10 : swollen(vec2(x+31.*line.x,from*reach-.55*(clock-u*span)*omega/k),x,line.x)*smoothstep(0.,.42,(from+.55)/1.63);
+        float was;
+        vec4 left=heapFlows(heapAt(x,line.x,from*reach),clock-u*span,heapShift(x,line.x),heapRun(),was);
+        float lift=ahead ? .10 : swollen(left,was,x,line.x,liftLod())*smoothstep(0.,.42,(from+.55)/1.63);
         p.y+=min(1.6,H)*strength*(rise*(4.*u*(1.-u))+lift);
         p.x+=.5*(h.x-.5)*u;
         vec4 eye=viewMatrix*vec4(p,1.);
         float across=pixelHeight*projectionMatrix[1][1]*size/max(.2,-eye.z);
         if(eye.z>-1.2 || across<1.) return;
         open=mix(.80,1.,h.x);
-        // The drops drift apart as they fall.
+        // The drops drift apart a little as they fall.
         tear=u;
         patchUV=vec2(h.x,h.y)*7.;
         place=p;
-        gl_PointSize=min(across*(1.+1.1*u),200.);
+        gl_PointSize=min(across*(1.+.35*u),64.);
         gl_Position=projectionMatrix*eye;
       }`,
     fragmentShader:atmosphere+staticShadow+swellLight+frothLight+`
@@ -1617,10 +2965,11 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
         vec3 a=texture2D(foamTile,patchUV+p*.06).rgb, b=texture2D(foamTile,patchUV*1.7+p*.17).rgb;
         vec3 fleck=texture2D(foamTile,patchUV*2.3+p*.11).rgb;
         float limit=.56+.32*r+.20*tear;
-        float alpha=smoothstep(limit,limit+.16,.62*fleck.g+.5*b.r)*(1.-r*r);
+        // Dense water with a defined edge.
+        float alpha=smoothstep(limit,limit+.07,.62*fleck.g+.5*b.r)*(1.-r*r*r*r);
         if(alpha<.12) discard;
         vec3 n=normalize(vec3(.6*p.x+(a.b-.5),.5-.6*p.y+(b.b-.5),.8));
-        vec3 c=frothColour(n*mat3(viewMatrix),place,open)*(.88+.2*a.g);
+        vec3 c=frothColour(n*mat3(viewMatrix),place,open,1.)*(.88+.2*a.g);
         c+=frothThrough(place,.35+.4*tear);
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
@@ -1664,8 +3013,9 @@ function whitewater(T,uniforms,{columns,rows,clumps}) {
       v.y=up-9.81*age;
       emit(p,v,.014+.065*g.x*g.x*g.x,.80*w.w*smoothstep(0.,.04,age)*(1.-smoothstep(.55,1.,age/span)));
     }`);
+  // Drops that write no depth come after the clear lip (renderOrder 3.5), so that it never covers those in front of it.
   for (const part of group.children) {
-    part.renderOrder=part.material.transparent ? 1 : .6;
+    part.renderOrder=part.material.transparent ? 4 : .6;
     part.frustumCulled=false;
   }
   return group;
@@ -1682,13 +3032,14 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},light:{value:null},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},aim:{value:new T.Vector4(.52,1,1.8,1)},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward;uniform float share,grade,vivid,lift,keep,seed,facing,flare;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut,light;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward,aim;uniform float share,grade,vivid,lift,keep,seed,facing,flare;varying vec2 at;'+fragmentShader});
+  // In its alpha the glare carries the logarithm of the brightness, for the meter below.
   const bright=pass(`
-    vec3 over(vec2 p){vec3 c=clamp(texture2D(frame,p).rgb,0.,3.);return max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b)));}
-    void main(){gl_FragColor=vec4(.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.))),1.);}`);
+    vec4 tap(vec2 p){vec3 c=clamp(texture2D(frame,p).rgb,0.,3.);return vec4(max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b))),log(max(dot(c,vec3(.2126,.7152,.0722)),.001)));}
+    void main(){gl_FragColor=.25*(tap(at+texel)+tap(at-texel)+tap(at+texel*vec2(1.,-1.))+tap(at+texel*vec2(-1.,1.)));}`);
   // Scalable ambient obscurance (McGuire et al. 2012): eight taps on a spiral,
   // each asking how far that point rises above the plane of this one. A 4 x 4
   // turn of the spiral is averaged out by the next pass.
@@ -1734,16 +3085,65 @@ function finish(T,renderer,fine) {
       }
       gl_FragColor=vec4(vec3(sum/all),1.);
     }`);
+  // The light a camera meters: the mean of that logarithm over the water, the subject of these pictures,
+  // from the level of the glare about sixteen texels across. A photographer exposes for the sea; a
+  // meter over the whole picture was led by sky, cliffs and foam and left the water dark (the five
+  // default views on a phone: sea L* 37 to 46, photos of these beaches 48 to 63). The water is what the
+  // depth puts less than 1.5 m above the still sea, fading out by 4 m: sky and cliffs drop out, crests
+  // and a low beach count in part. With little of it in view (the map, a view over land) the whole
+  // picture is metered, as before; occlusion here says whether the depth and the camera are known.
+  // While the sea runs, a camera's automatic exposure eases towards it over about a second and a half,
+  // at any frame rate, also after a new beach or hour. A still picture (paused, or with reduced motion)
+  // is drawn only when something changes, too seldom to ease: it is metered at once, as a photo.
+  const meter=pass(sounding+`
+    void main(){
+      vec2 size=vec2(textureSize(glare,0));
+      float level=max(0.,log2(max(size.x,size.y)/16.)), all=0., wet=0., weight=0.;
+      for(int i=0;i<16;i++) for(int j=0;j<16;j++){
+        vec2 p=(vec2(float(i),float(j))+.5)/16.;
+        float l=textureLod(glare,p,level).a, w=0.;
+        float d=texelFetch(depths,pixelAt(p),0).r;
+        if(occlusion>0. && d<1.){
+          vec4 q=unproject*vec4(2.*vec3(p,d)-1.,1.);
+          w=1.-smoothstep(1.5,4.,dot(upward.xyz,q.xyz/q.w)+upward.w);
+        }
+        all+=l; wet+=w*l; weight+=w;
+      }
+      float whole=all/256., water=weight>0. ? wet/weight : whole;
+      gl_FragColor=vec4(mix(mix(whole,water,smoothstep(.03,.12,weight/256.)),texture2D(past,vec2(.5)).r,keep),weight/256.,0.,1.);
+    }`), meters=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type,depthBuffer:false}));
+  let metered=0;      // when the last picture was metered, 0 before the first
   const develop=pass(`
     // Interleaved gradient noise (Jimenez 2014), a new pattern every frame.
     float hash(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+    // A scene drawn with fewer pixels than the screen (share) is enlarged here: Catmull-Rom in five lookups,
+    // held within the four pixels round the point, so that it neither blurs like the browser's enlargement
+    // nor rings round foam and riders.
+    vec3 scene(){
+      if(share>.99) return texture2D(frame,at).rgb;
+      vec2 s=at/texel, c=floor(s-.5)+.5, f=s-c, w0=f*(-.5+f*(1.-.5*f)), w3=f*f*(.5*f-.5), w2=f*(.5+f*(2.-1.5*f)), w=1.-w0-w3;
+      vec2 low=(c-1.)*texel, mid=(c+w2/w)*texel, high=(c+2.)*texel;
+      float all=w.x*w.y+w0.x*w.y+w3.x*w.y+w.x*w0.y+w.x*w3.y;
+      vec3 big=(w.x*w.y*texture2D(frame,mid).rgb+w0.x*w.y*texture2D(frame,vec2(low.x,mid.y)).rgb+w3.x*w.y*texture2D(frame,vec2(high.x,mid.y)).rgb
+        +w.x*w0.y*texture2D(frame,vec2(mid.x,low.y)).rgb+w.x*w3.y*texture2D(frame,vec2(mid.x,high.y)).rgb)/all;
+      vec3 a=texture2D(frame,c*texel).rgb, b=texture2D(frame,(c+vec2(1.,0.))*texel).rgb, d=texture2D(frame,(c+vec2(0.,1.))*texel).rgb, e=texture2D(frame,(c+1.)*texel).rgb;
+      return clamp(big,min(min(a,b),min(d,e)),max(max(a,b),max(d,e)));
+    }
     void main(){
-      vec3 c=min(texture2D(frame,at).rgb,vec3(3.));
+      vec3 raw=scene(), c=min(raw,vec3(3.));
       // What is shut in loses skylight first and keeps a little of its colour.
       if(occlusion>0.) c*=mix(vec3(1.),mix(vec3(.12,.19,.25),vec3(1.),texture2D(shut,at).r),occlusion);
       c+=.55*textureLod(glare,at,1.5).rgb+.5*textureLod(glare,at,3.2).rgb+.4*textureLod(glare,at,4.8).rgb;
       // The white balance of a camera, set in end().
       c*=balance;
+      // A photographer exposes for the subject, here the water: the meter reads the sea (meter above)
+      // and opens up until it sits as in photos of these beaches, whose sea has a median of L* 48 to 63.
+      // aim: the sea's brightness to reach, how much of the way, the most it opens, and how far the lift
+      // eases off towards the highlights. It never stops down. With the lift eased off, what is already
+      // bright (sky, foam, lit sand; from a quarter of white) gains less, none from 1.5: a soft
+      // shoulder instead of a linear lift, so a brighter sea does not push sky and white water to white.
+      float opened=mix(1.,clamp(pow(aim.x/exp(texture2D(light,vec2(.5)).r),aim.y),1.,aim.z),grade);
+      c*=pow(opened,1.-aim.w*smoothstep(-1.4,.4,log(max(dot(c,vec3(.2126,.7152,.0722)),1e-4))));
       // A shoulder above .7 and a slight toe, close to a camera curve. The shoulder works on the
       // brightest channel and keeps the hue; what it compresses fades towards white, as in
       // Khronos PBR Neutral (2024), which like these colours leaves everything below it as it
@@ -1788,7 +3188,19 @@ function finish(T,renderer,fine) {
       c=mix(c,rich,grade);
       // A shutter that stays open a little longer than one frame. Crisp foam
       // that jumps several pixels between frames otherwise reads as judder.
-      if(keep>0.) c=mix(c,texture2D(past,at).rgb,keep);
+      // The last picture counts only where it lies within what surrounds this point now. Without it a
+      // face, whose streaks run with the wave at 7 m/s, trailed behind itself on a phone at 60 frames a
+      // second, a long exposure beside crisp foam that drifts at 1.
+      if(keep>0.){
+        vec3 last=texture2D(past,at).rgb, W=vec3(.2126,.7152,.0722);
+        float r=dot(raw,W), lo=r, hi=r;
+        for(int i=0;i<4;i++){
+          float n=dot(texture2D(frame,at+texel*vec2(i==0 ? 1. : i==1 ? -1. : 0.,i==2 ? 1. : i==3 ? -1. : 0.)).rgb,W);
+          lo=min(lo,n); hi=max(hi,n);
+        }
+        float y=dot(c,W), spread=y*max(hi-r,r-lo)/max(r,.02)+.012;
+        c=mix(c,last,keep*(1.-smoothstep(spread,2.*spread,abs(dot(last,W)-y))));
+      }
       // A triangular dither of up to one step either way, moving with every frame: no bands in
       // the pale sky and no pattern that stays. Its spread, .41 of a step, is the fine noise in
       // the skies of the surf-guide photos (.14 to .39 of 255 at their size).
@@ -1849,7 +3261,8 @@ function finish(T,renderer,fine) {
   let films=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{depthBuffer:false})), exposed=false, age=0, hollowed=false;
   const size=new T.Vector2(), drawn=new T.Vector2(), ahead=new T.Vector3();
   return {
-    passes:[bright,occlude,smoothen,develop,...fine ? [resolve] : []].map(m=>new T.Mesh(quad.geometry,m)),
+    // Each pass with the picture it draws into, for linking its program before the first picture.
+    passes:[[bright,glare],[meter,meters[0]],[occlude,hollow[0]],[smoothen,hollow[1]],[develop,films[0]],...fine ? [[resolve,history[0]]] : []].map(([m,t])=>[new T.Mesh(quad.geometry,m),t]),
     // still: the camera has not moved, so the corners of the last pictures are where they were.
     // camera: the camera of this picture, moved aside by a part of a pixel while it rests.
     // share: how many of the rows and columns of the screen the scene is drawn with.
@@ -1891,7 +3304,8 @@ function finish(T,renderer,fine) {
     // view is the camera for the occlusion, or null without it.
     // tint and direct: the light of the hour (hourLight()) and the share of the sun that gets through.
     // calm: the height above which nothing moves.
-    end(grade,low,keep,cloud,view,tint,direct=0,calm=0) {
+    // adapt: the time the exposure takes to follow the light, in seconds; 0 meters each picture alone.
+    end(grade,low,keep,cloud,view,tint,direct=0,calm=0,adapt=0) {
       renderer.finer=[1,1];
       develop.uniforms.grade.value=grade;
       // A camera balances the light it sees, sun and sky as they fall on something white, but only
@@ -1904,17 +3318,22 @@ function finish(T,renderer,fine) {
         const white=.2126*light[0]+.7152*light[1]+.0722*light[2], gain=light.map((x,i)=>1+(white/x-1)*[.45,0,0][i]);
         balance.set(...gain.map(x=>1+(x/gain[1]-1)*grade));
       }
-      // How squarely the camera faces a low sun in a clear sky (the toe in develop). From 70 degrees
-      // off it to 25, with the sun 6 to 40 degrees high: under 6 the light round it is weak and
-      // red, and there is no photo to say more.
+      // How squarely the camera faces a low sun in a clear sky (the toe in develop): full with the sun
+      // in the frame, up to its corner (28 degrees from the middle on a phone, 36 on a computer),
+      // none from 15 degrees beyond, with the sun 6 to 40 degrees high: under 6 the light round it
+      // is weak and red, and there is no photo to say more. The photos it was set on have the sun in
+      // the frame or at its edge. From 70 degrees off it stopped down for a sun 20 to 35 degrees
+      // outside the picture: Zavial at 15:00 (49 degrees off) lost 3 to 6 L* on its sea and turned grey.
       // The glare in the lens (flare in develop) needs only a sun that is up, down to the last hour.
       let facing=0, flare=0;
       if (view && tint) {
         const {smoothstep}=T.MathUtils, e=tint[8].y, flat=Math.sqrt(Math.max(0,1-e*e)), altitude=Math.asin(e)*180/Math.PI;
         view.getWorldDirection(ahead);
         const cos=ahead.x*tint[7].x*flat+ahead.y*e+ahead.z*tint[7].z*flat;
-        facing=smoothstep(cos,.342,.906)*smoothstep(altitude,6,12)*(1-smoothstep(altitude,25,40))*(1-tint[8].x);
-        flare=smoothstep(cos,.342,.906)*smoothstep(altitude,0,3)*(1-smoothstep(altitude,25,40))*(1-tint[8].x);
+        const corner=Math.atan(Math.tan(view.fov*Math.PI/360)*Math.hypot(1,view.aspect))*180/Math.PI;
+        const toward=1-smoothstep(Math.acos(Math.min(1,Math.max(-1,cos)))*180/Math.PI,corner,corner+15);
+        facing=toward*smoothstep(altitude,6,12)*(1-smoothstep(altitude,25,40))*(1-tint[8].x);
+        flare=toward*smoothstep(altitude,0,3)*(1-smoothstep(altitude,25,40))*(1-tint[8].x);
       }
       develop.uniforms.facing.value=facing*grade;
       develop.uniforms.flare.value=.006*flare*grade;
@@ -1940,6 +3359,19 @@ function finish(T,renderer,fine) {
         history.reverse();
       }
       draw(bright,glare);
+      const now=performance.now();
+      meter.uniforms.past.value=meters[0].texture;
+      meter.uniforms.occlusion.value=view ? 1 : 0;
+      if (view) {
+        const m=view.matrixWorld.elements;
+        meter.uniforms.unproject.value.copy(view.projectionMatrixInverse);
+        meter.uniforms.upward.value.set(m[1],m[5],m[9],m[13]);
+      }
+      meter.uniforms.keep.value=metered && adapt ? Math.exp(-Math.min(.1,(now-metered)/1000)/adapt) : 0;
+      metered=now;
+      draw(meter,meters[1]);
+      develop.uniforms.light.value=meters[1].texture;
+      meters.reverse();
       develop.uniforms.occlusion.value=view ? .70 : 0;
       hollowed=!!view;
       if (view && !age) {
@@ -1955,6 +3387,10 @@ function finish(T,renderer,fine) {
         draw(smoothen,hollow[1]);
         develop.uniforms.shut.value=hollow[1].texture;
       }
+      // Where no pass before it brought the scene to the size of the screen (phones), develop does.
+      const input=develop.uniforms.frame.value===frame.texture ? frame : history[0];
+      develop.uniforms.share.value=input===frame && frame.height<size.y ? frame.height/size.y : 1;
+      develop.uniforms.texel.value.set(1/input.width,1/input.height);
       develop.uniforms.past.value=films[0].texture;
       develop.uniforms.keep.value=exposed ? keep : 0;
       draw(develop,films[1]);
@@ -1979,13 +3415,15 @@ const slopeRange=4;
 function seaTiles(T,fine) {
   let seed=77;
   const random=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
-  function tile(size,data) {
+  // Foam and ripples lie at grazing angles, a pixel 10 to 15 times longer than wide at 4 to 7
+  // degrees: a phone filters them over 4 texels, rock 2.
+  function tile(size,data,grazing) {
     const map=new T.DataTexture(data,size,size,T.RGBAFormat,data instanceof Uint16Array ? T.HalfFloatType : T.UnsignedByteType);
     map.wrapS=map.wrapT=T.RepeatWrapping;
     map.magFilter=T.LinearFilter;
     map.minFilter=T.LinearMipmapLinearFilter;
     map.generateMipmaps=true;
-    map.anisotropy=fine ? 8 : 2;
+    map.anisotropy=fine ? 8 : grazing ? 4 : 2;
     map.needsUpdate=true;
     return map;
   }
@@ -2114,6 +3552,42 @@ function seaTiles(T,fine) {
   for (const v of lace) bins[bin(v)]++;
   for (let i=1;i<bins.length;i++) bins[i]+=bins[i-1];
   for (let j=0;j<m*m;j++) foam[4*j]=byte(255*bins[bin(lace[j])]/(m*m));
+  // The froth of the white-water heap (whitewater()), 14 m a tile, baked from the foam above so that
+  // the heap reads one texel a phase where it read 22 (VFX critique, 31 Dec: 2 to 4 ms on a phone).
+  // r: the billows the heap is lifted by; g: the small round lobes on them, 2 m and 4.7 m a tile; b and
+  // a: the slope of both together along and down the tile, per metre, heapSteep at the ends of a byte.
+  // Only whole multiples of the tile and quarter turns, so that it repeats. Each one is boxed as wide as
+  // its step, or the lobes, taken every seventh texel, would alias.
+  const wrap=m-1, look=(f,x,y)=>f[(y&wrap)*m+(x&wrap)];
+  // A running sum along the rows, then down the columns.
+  const boxed=(f,k)=>{
+    const across=new Float32Array(m*m), out=new Float32Array(m*m), r=k>>1;
+    for (let y=0;y<m;y++) {
+      let t=0;
+      for (let i=-r;i<=r;i++) t+=look(f,i,y);
+      for (let x=0;x<m;x++) { across[y*m+x]=t/k; t+=look(f,x+r+1,y)-look(f,x-r,y); }
+    }
+    for (let x=0;x<m;x++) {
+      let t=0;
+      for (let i=-r;i<=r;i++) t+=look(across,x,i);
+      for (let y=0;y<m;y++) { out[y*m+x]=t/k; t+=look(across,x,y+r+1)-look(across,x,y-r); }
+    }
+    return out;
+  };
+  const domes=Float32Array.from({length:m*m},(_,j)=>foam[4*j+3]/255), soft=Float32Array.from({length:m*m},(_,j)=>foam[4*j+2]/255);
+  const domes3=boxed(domes,3), domes7=boxed(domes,7), relief=new Float32Array(m*m), heap=new Uint8Array(4*m*m);
+  for (let y=0,j=0;y<m;y++) for (let x=0;x<m;x++,j++) {
+    const small=look(domes3,3*y+(m>>4),3*x+(m*3>>4)), smaller=look(domes7,7*y+(m>>1),(m>>1)-7*x);
+    const billows=.50*soft[j]+.34*look(domes,y+(m/5|0),(m*3>>3)-x)+.16*small;
+    relief[j]=billows+.05*(small+smaller);
+    heap[4*j]=byte(255*billows);
+    heap[4*j+1]=byte(255*.5*(small+smaller));
+  }
+  const apart=2*heapRepeat/m;
+  for (let y=0,j=0;y<m;y++) for (let x=0;x<m;x++,j++) {
+    heap[4*j+2]=byte(127.5+127.5*(look(relief,x+1,y)-look(relief,x-1,y))/apart/heapSteep);
+    heap[4*j+3]=byte(127.5+127.5*(look(relief,x,y+1)-look(relief,x,y-1))/apart/heapSteep);
+  }
   // Each block has its own height and tilt, so its faces break sharply.
   const slab=bubbles(7,warp,1.1), block=bubbles(19,warp,.9), chip=bubbles(53,warp,.8), rock=new Uint16Array(4*m*m);
   const facet=(b,j,cells)=>{
@@ -2141,7 +3615,98 @@ function seaTiles(T,fine) {
     rises[4*j+2*c]=T.DataUtils.toHalfFloat(.5*m*(h[y*m+(x+1)%m]-h[y*m+(x+m-1)%m]));
     rises[4*j+2*c+1]=T.DataUtils.toHalfFloat(.5*m*(h[(y+1)%m*m+x]-h[(y+m-1)%m*m+x]));
   });
-  return {slopes:tile(n,slopes),foam:tile(m,foam),rock:tile(m,rock),rockSlope:tile(m,rises)};
+  return {slopes:tile(n,slopes,true),foam:tile(m,foam,true),rock:tile(m,rock,false),rockSlope:tile(m,rises,false),heap:tile(m,heap,true)};
+}
+
+// Baking the tiles above held the page for a noticeable part of a second before its first picture (in a
+// slow container .3 to .5 s for a phone's, 1 s for a computer's). They depend on nothing but fine, so on a
+// phone a worker bakes them from seaTiles' own source while the page builds the beach and links its programs:
+// whatever seaTiles becomes goes along. Until they come the textures are 1 x 1 stand-ins, and the first
+// picture waits for them (baked() in ready()). One message each way, nothing per frame. Without
+// workers, or when the worker fails, they are baked here as before; and here too (hurry()) the moment
+// they are all the first picture still waits for: a busy computer can starve a worker for seconds.
+// A name as the page's scripts see it. They share one block, so only an eval here sees their constants.
+function seaTilesOutside(__name) {
+  return eval(`typeof ${__name}==='undefined' ? undefined : ${__name}`);
+}
+function bakeSeaTiles(T,fine) {
+  const made={}, tiles=new Proxy(made,{get:(o,k)=>typeof k==='string' ? o[k]??=new T.DataTexture(new Uint8Array(4),1,1) : o[k]});
+  let done=false, worker=null;
+  const fill=baked=>{
+    if (done) return;
+    done=true;
+    worker?.terminate();
+    for (const [k,t] of Object.entries(baked)) {
+      const into=tiles[k];
+      Object.assign(into,t.fields);
+      into.image={data:t.data,width:t.width,height:t.height};
+      into.needsUpdate=true;
+    }
+  };
+  // What a texture from seaTiles() carries besides its pixels: the fields it was given.
+  const fields=t=>Object.fromEntries(Object.entries(t).filter(([k,v])=>!['image','needsUpdate','id','uuid','name','version'].includes(k) && ['number','string','boolean'].includes(typeof v)));
+  const here=()=>{ if (!done) fill(Object.fromEntries(Object.entries(seaTiles(T,fine)).map(([k,t])=>[k,{data:t.image.data,width:t.image.width,height:t.image.height,fields:fields(t)}]))); };
+  // A computer's tiles are baked here, as before: on the Mac the worker answered 1.9 to 4.6 s after the call
+  // for tiles the main thread bakes in a quarter of a second, and its first picture came no sooner (boot7).
+  if (fine) { here(); return {tiles,baked:()=>done,hurry:here}; }
+  try {
+    const source=String(seaTiles);
+    // The names seaTiles takes from the page's own scripts (slopeRange, heapRepeat...) go along as they are:
+    // plain values and functions written here. Anything else makes the worker fail, and the tiles are baked here.
+    const outside=[...new Set(source.replace(/\/\/[^\n]*/g,'').match(/(?<![.\w$])[A-Za-z_$][\w$]*/g))].flatMap(name=>{
+      let v;
+      try { new Function(`let ${name};`); v=seaTilesOutside(name); } catch { return []; }
+      if (typeof v==='number') return name in globalThis ? [] : [`const ${name}=${Object.is(v,-0) ? '-0' : String(v)};`];
+      if (typeof v==='string' || typeof v==='boolean') return name in globalThis ? [] : [`const ${name}=${JSON.stringify(v)};`];
+      if (typeof v==='function' && name!=='seaTiles' && !/\{\s*\[native code\]\s*\}$/.test(String(v))) return [name in globalThis ? String(v) : `const ${name}=${String(v)};`];
+      return [];
+    });
+    // Only the constants it names: a stand-in for three.js with all of its several hundred was a slow object in the hot loops.
+    const named=new Set([...source.matchAll(/\bT\.(\w+)/g)].map(m=>m[1]));
+    const numbers=Object.fromEntries(Object.entries(T).filter(([k,v])=>typeof v==='number' && named.has(k)));
+    const code=`${outside.join('\n')}
+      ${source}
+      // three.js's half floats (r160, MIT): the same tables, so the same bits.
+      const half=(()=>{
+        const b=new ArrayBuffer(4), f=new Float32Array(b), u=new Uint32Array(b), base=new Uint32Array(512), shift=new Uint32Array(512);
+        for (let i=0;i<256;++i) {
+          const e=i-127;
+          if (e<-27) { base[i]=0; base[i|256]=32768; shift[i]=24; shift[i|256]=24; }
+          else if (e<-14) { base[i]=1024>>(-e-14); base[i|256]=(1024>>(-e-14))|32768; shift[i]=-e-1; shift[i|256]=-e-1; }
+          else if (e<=15) { base[i]=(e+15)<<10; base[i|256]=((e+15)<<10)|32768; shift[i]=13; shift[i|256]=13; }
+          else if (e<128) { base[i]=31744; base[i|256]=64512; shift[i]=24; shift[i|256]=24; }
+          else { base[i]=31744; base[i|256]=64512; shift[i]=13; shift[i|256]=13; }
+        }
+        const mantissa=new Uint32Array(2048), exponent=new Uint32Array(64), offset=new Uint32Array(64);
+        for (let i=1;i<1024;++i) { let m=i<<13, e=0; while ((m&8388608)===0) { m<<=1; e-=8388608; } m&=~8388608; e+=947912704; mantissa[i]=m|e; }
+        for (let i=1024;i<2048;++i) mantissa[i]=939524096+((i-1024)<<13);
+        for (let i=1;i<31;++i) exponent[i]=i<<23;
+        exponent[31]=1199570944; exponent[32]=2147483648;
+        for (let i=33;i<63;++i) exponent[i]=2147483648+((i-32)<<23);
+        exponent[63]=3347054592;
+        for (let i=1;i<64;++i) if (i!==32) offset[i]=1024;
+        return {
+          toHalfFloat(v) { f[0]=Math.max(-65504,Math.min(65504,v)); const x=u[0], e=(x>>23)&511; return base[e]+((x&8388607)>>shift[e]); },
+          fromHalfFloat(h) { const e=h>>10; u[0]=mantissa[offset[e]+(h&1023)]+exponent[e]; return f[0]; },
+        };
+      })();
+      onmessage=({data:{fine,numbers}})=>{
+        class DataTexture { constructor(data,width,height,format,type) { this.image={data,width,height}; if (format!==undefined) this.format=format; if (type!==undefined) this.type=type; } }
+        try {
+          const baked=seaTiles({...numbers,DataTexture,DataUtils:half},fine), out={};
+          for (const [k,t] of Object.entries(baked)) out[k]={data:t.image.data,width:t.image.width,height:t.image.height,
+            fields:Object.fromEntries(Object.entries(t).filter(([k,v])=>k!=='image' && k!=='needsUpdate' && ['number','string','boolean'].includes(typeof v)))};
+          postMessage({out},Object.values(out).map(t=>t.data.buffer));
+        } catch (e) { postMessage({error:String(e)}); }
+      };`;
+    const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+    worker=new Worker(url);
+    URL.revokeObjectURL(url);
+    worker.onmessage=({data})=>{ if (data.error) { console.warn('Sea tiles baked here, the worker failed:',data.error); here(); } else fill(data.out); };
+    worker.onerror=e=>{ e.preventDefault?.(); console.warn('Sea tiles baked here, the worker failed:',e.message); here(); };
+    worker.postMessage({fine,numbers});
+  } catch (e) { here(); }
+  return {tiles,baked:()=>done,hurry:here};
 }
 
 // Use one atmospheric falloff for local water, rock and regional relief.
@@ -2155,7 +3720,7 @@ function seaTiles(T,fine) {
 // turn earlier, 10 the sun as the sky shows it: its disc, glow and aureole, 11 how land takes the
 // light (daylight() below).
 const atmosphere = `
-uniform vec3 sceneTint[12];
+uniform vec3 sceneTint[13];
 // The light on land, coast, rocks, sand, houses, roads and people on them, in display colour. sky
 // is the light of the sky on a surface in open shade, tone how the surface answers the sun (the
 // constants that once multiplied it), lit the share of the sun that the surface gets (its cosine,
@@ -2169,15 +3734,17 @@ uniform vec3 sceneTint[12];
 // turned from the sun (facing, its N.L, at or below 0) has nothing between it and its half of the sky
 // and takes back z of the rest, a cast shadow on a face that is not level half as much: whatever
 // throws it hides some sky too. Faces within 8 degrees of level stay as level ground.
-// sceneTint[11] (landBalance()): x the share of the sky's light that open shade keeps, y the sun's
+// p, sceneTint[11] (landBalance()): x the share of the sky's light that open shade keeps, y the sun's
 // gain, z the sun on level ground; sceneTint[9].y the sky's light on level ground, z what a face turned
-// from the sun takes back of the sky.
-vec3 daylight(vec3 sky,vec3 tone,float lit,float up,float ground,float facing){
-  vec3 p=sceneTint[11], t=tone*tone, sun=sceneTint[5]*sceneTint[5]*mix(vec3(dot(t,vec3(.2126,.7152,.0722))),t,.24);
+// from the sun takes back of the sky. The land and all on it take sceneTint[12], the same with the
+// sun held as at 25 degrees (hourLight()); white water keeps sceneTint[11].
+vec3 daylit(vec3 p,vec3 sky,vec3 tone,float lit,float up,float ground,float facing){
+  vec3 t=tone*tone, sun=sceneTint[5]*sceneTint[5]*mix(vec3(dot(t,vec3(.2126,.7152,.0722))),t,.24);
   float back=ground*(.5-.5*clamp(up,-1.,1.));
   float open=(1.-smoothstep(.94,.99,up))*sceneTint[9].z*max(1.-smoothstep(-.10,.05,facing),.5-.5*smoothstep(0.,.15,lit));
   return sqrt(max((p.x+(1.-p.x)*open)*sky*sky+(p.y*max(lit,0.)+back*p.z)*sun+back*sceneTint[9].y*sceneTint[6]*sceneTint[6],0.));
 }
+vec3 daylight(vec3 sky,vec3 tone,float lit,float up,float ground,float facing){ return daylit(sceneTint[12],sky,tone,lit,up,ground,facing); }
 // How much a way looks towards the sun's side of the sky, 0 away from it, 1 under it.
 float sunSide(vec3 way){
   float side=.5+.5*dot(way.xz,sceneTint[7].xz)*inversesqrt(max(dot(way.xz,way.xz),1e-12));
@@ -2263,6 +3830,17 @@ uniform float directSun, skySun;
 uniform sampler2D grain;
 uniform float clock;
 float noiseAt(vec2 p){return texture2D(grain,p/256.).r;}
+// The same noise filtered by the pixel's footprint dx, dy (texels) the way an anisotropic filter does: the mip of its
+// narrow side, at most three to one, three taps along its long one. Seen along the crest a pixel spans metres of the
+// sheet one way and centimetres the other: the plain mip blurred its clumps and tears down the stream as well, and
+// the sheet's froth stood as a smooth grey shell there (007az).
+float noiseAcross(vec2 p,vec2 dx,vec2 dy){
+  vec2 major=dot(dx,dx)>dot(dy,dy) ? dx : dy;
+  float big=length(major), small=abs(dx.x*dy.y-dx.y*dy.x)/max(big,1.e-6);
+  float lod=log2(max(max(small,big/3.),1.e-3));
+  vec2 q=p/256., d=major/768.;
+  return (textureLod(grain,q-d,lod).r+textureLod(grain,q,lod).r+textureLod(grain,q+d,lod).r)/3.;
+}
 // Reflected rays scatter from pixel to pixel. Choosing a mip from their
 // spread would leave 2 x 2 blocks on the water, so mirrored clouds use one.
 vec3 cloudGrain(vec2 at,float pixel){
@@ -2471,13 +4049,15 @@ Wash washAt(vec2 p,float strength,float height,float grade) {
 
 // Bubble cover from the ranked lace. The sum of two independent uniform
 // fields has a trapezoidal density. Undo it so the drawn fraction stays c.
-const foamShader=`
+const foamShader=frothDay+`
 uniform sampler2D foamTile;
 // What froth sends back of the sky. Also under cloud the sky is brightest overhead and on the
-// side of the sun, so lumps keep a light and a dark side. open: 0 deep in a crease.
+// side of the sun, so lumps keep a light and a dark side. open: 0 deep in a crease. In photos of
+// these beaches foam is close to neutral (a* -1.5 to +2.9, C* under 5.5); greener, it stood at
+// a* -4 and C* 6, and the creases read cyan.
 vec3 frothFill(vec3 n,vec3 sun,float open){
   float up=dot(n,normalize(sun+vec3(0.,1.1,0.)));
-  return mix(vec3(.33,.385,.42),vec3(.655,.695,.715),smoothstep(-.25,1.,up))*mix(vec3(.46,.55,.58),vec3(1.),open);
+  return mix(vec3(.36,.375,.405),vec3(.685,.69,.705),smoothstep(-.25,1.,up))*mix(vec3(.51,.53,.58),vec3(1.),open);
 }
 // One tile, laid down at another place about once per repeat and blended in
 // between. Seen from above, even three repeats in a row show as a grid. at is the
@@ -2538,7 +4118,7 @@ Froth frothAt(vec2 p,float sheet,vec2 px,vec2 py,float c,float fresh,vec3 seen,f
 }`;
 
 const water = atmosphere + light + staticShadow + swellLight + foamShader + `
-uniform sampler2D slopeTile, foamField;
+uniform sampler2D slopeTile, foamField, foamMemory;
 uniform sampler2DArray seaSlope;
 varying float rough;
 uniform vec4 foamFrame;
@@ -2584,19 +4164,32 @@ vec3 slopeFrom(vec3 s,float energy){
   return vec3(m*sqrt(energy),energy*max(0.,s.b*${(slopeRange**2).toFixed(1)}-dot(m,m)));
 }
 #ifdef JET
-varying vec4 jetWater;     // along the crest and along the stream in metres, thickness, how whole
+varying vec4 jetWater;     // along the crest and from the tip along the stream in metres, thickness, how whole
 varying float jetU;        // 0 at the crest, 1 at the tip
-varying float jetHere;     // 1 where both columns of a triangle carry a sheet of the same wave
+varying float jetHere;     // metres along the crest to where the sheet ends (gpu/lip.js), two at most
+varying vec2 jetAbove;     // height over the face it lands on, in heights of its wave (9 near the crest), and seconds
+                           // since it turned white or landed, below 0 before (gpu/lip.js)
 #endif
 uniform float face, wind, alongshore, k, omega, pixelHeight;
 ${swashLayer}
 uniform mat4 projectionMatrix;
 #ifndef JET
 varying vec3 rest, swellNormal;
-varying float lipHood;
+varying vec4 tube, lipCurve;
 #else
 varying vec3 jetNormal;
-const float lipHood=0.;
+const vec4 tube=vec4(0.);
+#endif
+#ifndef JET
+// The lip across the crest, in units of how far its tip has got: y = rise z - bend z^2 from the crest (surface).
+// Where a ray from q along d meets it, 0 at the crest and 1 at the tip, -1000 where it does not. Under the lip
+// c < 0, and one root is positive.
+float lipMet(vec2 q,vec2 d,float rise,float bend){
+  float a=bend*d.x*d.x, b=d.y-rise*d.x+2.*bend*q.x*d.x, c=q.y-rise*q.x+bend*q.x*q.x;
+  if(c>=0.) return -1.e3;
+  float t=a>1.e-5 ? (-b+sqrt(max(0.,b*b-4.*a*c)))/(2.*a) : b>0. ? -c/b : -1.e3;
+  return t>0. ? q.x+t*d.x : -1.e3;
+}
 #endif
 varying vec3 world;
 varying vec4 crest;
@@ -2651,10 +4244,80 @@ float smithLambda(float cosine,float s2){
   float a=cosine*inversesqrt(max(1.e-6,2.*s2*(1.-cosine*cosine)));
   return a<1.6 ? (1.-1.259*a+.396*a*a)/(3.535*a+2.181*a*a) : 0.;
 }
+// ---- The ONE water (Florian, 1 Jan 2027: "as if it were all the same water"; one-body.md). Every part of a wave that
+// is water, the sea, its face, the lip sheet, the curtain and the landed sheet, is lit by these and by no law of its
+// own: one mirror, one colour through thickness, one way light scatters in it, one sky, one glitter of the sun. A part
+// only says what it has: its normal, how thick it is to the eye and to the sun, how rough below a pixel.
+// What a metre of the surf zone's water takes from light, red, green, blue: clear coastal water (pure water alone
+// .35, .06, .01; the rest is algae and what is dissolved in it).
+const vec3 waterAbsorb=vec3(.45,.09,.12);
+// What fine sand and bubbles in it scatter out of a beam, per metre and grey. Torn water holds more air: the lip's
+// sheet where it turns white some 8.
+const float waterScatter=.5;
+// Light left after a straight path of so many metres through it. Light that was scattered on its way zigzags: its path is
+// some 1/.6 of the straight one, .6 the mean cosine of one scattering (waterPhase).
+vec3 waterPassed(float metres,float scatter){ return exp(-(waterAbsorb+scatter)*max(metres,0.)); }
+// The share of what it scatters that goes on at a cosine to its old way, per steradian: Henyey-Greenstein, g .6.
+float waterPhase(float cosine){ return .0509/pow(max(.16,1.36-1.2*cosine),1.5); }
+// Its mirror at a cosine to the eye: Schlick, lowered and flattened by slopes of rms sigma that a pixel cannot
+// resolve (the mean over the visible facets; Bruneton et al. 2010, eq. 26). Level and smooth at sigma 0.
+float waterFresnel(float cosine,float sigma){
+  return .021+.979*pow(1.-clamp(cosine,0.,1.),5.*exp(-2.69*sigma))/(1.+22.7*sigma*sqrt(sigma));
+}
+// The sky it mirrors along a way: the horizon's light low down, the sky's colour higher up, the zenith's overhead.
+vec3 waterSky(vec3 way){
+  float up=max(0.,way.y);
+  return mix(mix(horizonLight(way),sceneTint[3],1.-exp(-8.5*up)),sceneTint[4],1.-exp(-16.*up*up));
+}
+// The light deep water sends back up under a fill of 1, warmer where the sun is out: the level sea's own shade.
+vec3 waterDeep(float sun){ return vec3(.144,.216,.255)*mix(vec3(1.14,.95,.99),vec3(1.21,1.14,1.16),sun)*mix(1.,.76,sceneTint[7].y); }
+// Level water seen at a cosine to its normal, mirroring the sky along skyward with the haze round the sun: linear.
+// Smooth (sigma 0) in the surf zone, where the water between the faces lies smooth and aslant; past it a wind sea,
+// with the roughness of its slopes (waterCalm).
+vec3 waterLevel(vec3 skyward,float cosine,float sun,vec3 fill,float sigma){
+  vec3 deep=waterDeep(sun)*fill, sky=waterSky(skyward);
+  return mix(deep*deep,sky*sky+.5*aureole(skyward),waterFresnel(cosine,sigma));
+}
+// How much of the surf zone's smooth water lies here, 1 to 0. Past the last breaking wave it is a wind sea, rough at a
+// grazing view, and mirrors what the mean over its slopes does: seaward of the break line (none breaks beyond 65 m
+// out, where the shelf begins), and in any direction where the water is too deep for the day's waves to break (across
+// the beach alone missed the views along the coast). Both in the logarithm of distance and depth, 65 to 1500 m and 1.5
+// to 4 times the depth where the face breaks: seen from the beach the far sea lies in a few rows under the horizon,
+// and a ramp even in metres, 65 to 200 m, shrank into them and drew a dark band there (007be-far2). The two multiply:
+// no crease where one takes over, and the survey's rim (18 m) lies past the end of the depth ramp for faces up to
+// 3.5 m. With the surf zone's smooth water everywhere the far sea stood at .41 to .53 of the horizon sky's light at
+// Amado, Arrifana, Tonel and Zavial, where photos of these beaches in sun show .12 to .37 (007be-far1).
+float waterCalm(float seaward,float depth){
+  float breaking=1.5*max(.65,face/.78);
+  return (1.-smoothstep(0.,1.,log(max(seaward,65.)/65.)/log(1500./65.)))
+    *(1.-smoothstep(0.,1.,log(max(depth,breaking)/breaking)/log(4./1.5)));
+}
+// What the eye gets of it: the light from inside and the light it mirrors, added in linear by the mirror's share.
+vec3 waterSeen(vec3 inside,vec3 mirrored,float fresnel){ return sqrt(mix(inside*inside,mirrored*mirrored,fresnel)); }
+// The sun's glitter: the facets, of slope variance s2, that mirror the sun to the eye, as a microfacet BRDF with
+// Smith masking and shadowing (Bruneton, Neyret and Holzschuch 2010, eq. 14 to 17), as a share of what white sand
+// in full sun sends back.
+float waterGlitter(vec3 n,vec3 v,float s2){
+  vec3 bisector=sunDir+v;
+  bisector*=inversesqrt(max(1.e-6,dot(bisector,bisector)));
+  float zH=max(.2,dot(n,bisector)), zV=max(.03,dot(n,v)), zL=max(.03,dot(n,sunDir));
+  vec3 tilt=bisector/zH-n;
+  float lobe=exp(-.5*dot(tilt,tilt)/s2)/(6.2831853*s2);
+  float toward=1.-clamp(dot(v,bisector),0.,1.), toward2=toward*toward;
+  float mirrored=.0204+.9796*toward2*toward2*toward;
+  float seenLit=1./(1.+smithLambda(zV,s2)+smithLambda(zL,s2));
+  return 3.14159265*mirrored*lobe*seenLit/(4.*zV*zH*zH*zH*zH)*step(0.,sunDir.y);
+}
+// That glitter on colour c, in the sun's colour, easing into white as a camera does.
+vec3 waterGlint(vec3 c,float glitter){
+  vec3 glint=vec3(1.,.95,.86)*sceneTint[5];
+  return sqrt(c*c+1.2*(1.-exp(-glitter/1.2))*glint*glint);
+}
 void main(){
   vec3 v = normalize(cameraPosition-world);
   float r = length(cameraPosition-world);
   vec2 p = world.xz;
+  float lipHood=tube.x;
   // Undo the beach rotation and tide-dependent origin shift. Sample the
   // survey south to north, on the same grid as the local ground mesh.
   vec2 local = p+vec2(lateral,bedFrame.z);
@@ -2695,9 +4358,21 @@ void main(){
   // fixed to the water, so they ride up and down with the swell. What a distant pixel can no
   // longer resolve comes back as roughness.
 #ifdef JET
-  vec2 lies=p;
+  // The sheet carries the sea's chop on with it, in its own metres along the crest and down the throw, drawn out half
+  // as long again the way it was thrown (lead, 31 Dec 2026: the face's ripples carried over). By the world's x and z
+  // it hung down the curtain as one streak per ripple.
+  vec2 lies=jetWater.xy*vec2(1.,.65), liesX=dFdx(jetWater.xy)*vec2(1.,.65), liesY=dFdy(jetWater.xy)*vec2(1.,.65);
 #else
-  vec2 lies=rest.xz;
+  // On a steep face metres of height lie over centimetres of rest.z, which drew every ripple out
+  // down the wall in streaks like a combed curtain. Unfold the water by its height, as the foam
+  // does, so the chop runs along the wave as on the faces in photos of these beaches. By one
+  // factor over the whole profile of a wave: one that followed the slope moved the chop by up to
+  // a metre where the slope changed, at the crest and at the foot, and its mip was wrong on those
+  // lines. Only on waves that stand up, or the chop on the open sea slid with every swell.
+  float unfold=.8*smoothstep(.3,1.2,face*crest.w);
+  vec2 lies=rest.xz-vec2(0.,unfold*world.y);
+  vec2 liesX=pixelX.xz-vec2(0.,unfold*pixelX.y), liesY=pixelY.xz-vec2(0.,unfold*pixelY.y);
+  vec2 unfoldedRest=lies, unfoldedX=liesX, unfoldedY=liesY;
 #endif
   lies+=vec2(3.7*sin(.021*p.y+1.3*sin(.013*p.x))+1.6*sin(.047*p.y-.031*p.x),
                          3.3*sin(.019*p.x+1.1*sin(.017*p.y+2.))+1.5*sin(.053*p.x+.029*p.y));
@@ -2707,7 +4382,7 @@ void main(){
   float unseen=0., whole=rough;
   for(int i=0;i<4;i++){
     float across=seaPatch[i], stir=i>1 ? gust : .85+.3*gust;
-    vec4 s=textureGrad(seaSlope,vec3(lies/across,float(i)),pixelX.xz/across,pixelY.xz/across);
+    vec4 s=textureGrad(seaSlope,vec3(lies/across,float(i)),liesX/across,liesY/across);
     tilt_+=s.xy*stir;
     unseen+=max(0.,s.z-dot(s.xy,s.xy))*stir*stir;
   }
@@ -2727,14 +4402,24 @@ void main(){
   float resolved=(1.-smoothstep(.75,2.5,footprint))*exp(-footprint*footprint/24.);
 #ifdef JET
   // Round the rim, where the upper side turns into the lower one.
-  vec3 n=normalize(jetNormal+vec3(0.,.002,.01));
-  // Water that is drawn out shows ribs along the stream.
-  vec3 rib=windLayer(jetWater.xy*vec2(.42,.055),dFdx(jetWater.xy)*vec2(.42,.055),dFdy(jetWater.xy)*vec2(.42,.055),1.);
-  n=normalize(n+vec3(.075*rib.x,.03*rib.y,0.)*smoothstep(.02,.3,jetU));
-  float underside=1.-smoothstep(-.2,.2,n.y);
+  vec3 sheetNormal=normalize(jetNormal+vec3(0.,.002,.01)), n=sheetNormal;
+  // Both sides of the sheet are drawn. The one the eye looks into carries all of its light below; the
+  // other lies behind it, where the ray leaves the water, and adds nothing.
+  float sheetFacing=dot(sheetNormal,v);
+  // Where it has torn into froth it is froth on both sides: where the sheet turns edge-on along a fold near its tip,
+  // its far side left a crack, a thin dark seam along the fold (007az: at facing 0, a line parallel to the tip). The
+  // far side of clear water adds nothing: below it shows nothing but its froth.
+  bool backSide=sheetFacing<-.02;
+  // Whole, over a metre from the tip and not landing it cannot be froth (below): no need to light it.
+  if(backSide && jetWater.w>.99 && jetWater.y>1. && impactFoam<.01) discard;
+  if(backSide){ sheetNormal=-sheetNormal; n=sheetNormal; sheetFacing=-sheetFacing; }
 #else
   vec3 n = normalize(mix(vec3(0.,1.,0.),swellNormal,resolved));
-  if(n.y<0.) n=-n;
+  // A face that turns over leans past upright (overturned()), and its normal there points a little down. Turned round
+  // whole, it faced the crest and mirrored the sky behind it: a pale grey block on the lower face wherever the wall
+  // leaned out, with the edges of that lean (farm 007az4: Amado 31 Dec 16:30, with no foam and no chop as well). Seen
+  // from in front it stays as the upright wall's, level.
+  if(n.y<0.) n=dot(n,v)>0. ? normalize(vec3(n.x,1.e-3,n.z)) : -n;
 #endif
   float wallSlope=smoothstep(.08,.72,abs(n.z));
   float sunFacing=smoothstep(0.,max(.12,sunDir.y),dot(n,sunDir));
@@ -2748,13 +4433,25 @@ void main(){
   float drawn=smoothstep(.20,.55,abs(swellNormal.z))*(1.-smoothstep(12.,45.,r))
     *smoothstep(.3,1.2,face*crest.w);
   // They lean this way and that and fade in and out, or the wall looks combed.
-  float sway=2.6*(noiseAt(vec2(rest.x*.13,rest.z*.10))-.5), patchy=.35+1.1*noiseAt(vec2(rest.x*.21+7.,rest.z*.16));
-  vec3 ribs=windLayer(vec2(rest.z*.11,rest.x*.31+.04*rest.z+.8*sway),
-    vec2(pixelX.z*.11,pixelX.x*.31+.04*pixelX.z),vec2(pixelY.z*.11,pixelY.x*.31+.04*pixelY.z),1.);
+  // In the unfolded water, so that they run up the face and not down it in a comb.
+  vec2 u=unfoldedRest, ux=unfoldedX, uy=unfoldedY;
+  // Where the unfolding falls short, on a steep face of a wave too small for it to work in full, the
+  // water's coordinates still stretch up the face and ribs drawn in them comb it (hp 2 to 5 L*, against
+  // .5 to 1.5 on real faces): faded out as the surface grows from 1.6 to 2.4 times their area.
+  vec3 spanned=cross(pixelX,pixelY);
+  drawn*=1.-smoothstep(1.6,2.4,sqrt(dot(spanned,spanned))/max(1.e-8,abs(ux.x*uy.y-ux.y*uy.x)));
+  float sway=2.6*(noiseAt(vec2(u.x*.13,u.y*.10))-.5), patchy=.35+1.1*noiseAt(vec2(u.x*.21+7.,u.y*.16));
+  vec3 ribs=windLayer(vec2(u.y*.11,u.x*.31+.04*u.y+.8*sway),
+    vec2(ux.y*.11,ux.x*.31+.04*ux.y),vec2(uy.y*.11,uy.x*.31+.04*uy.y),1.);
   // A second, finer set of them, or the wall looks like one smooth tube.
-  vec3 fineRibs=windLayer(vec2(.55*rest.x-.05*rest.z-sway,.27*rest.z),
-    vec2(.55*pixelX.x-.05*pixelX.z,.27*pixelX.z),vec2(.55*pixelY.x-.05*pixelY.z,.27*pixelY.z),1.);
-  perturb+=drawn*patchy*vec2(.06*ribs.y+.05*fineRibs.x,.045*ribs.x+.06*fineRibs.y);
+  vec3 fineRibs=windLayer(vec2(.55*u.x-.05*u.y-sway,.27*u.y),
+    vec2(.55*ux.x-.05*ux.y,.27*ux.y),vec2(.55*uy.x-.05*uy.y,.27*uy.y),1.);
+  // The face is the same water as the sea before it, drawn out by the wave: its chop is stretched
+  // and smoother, glassier than the flat sea, with fine lines up the face. Rougher than the sea, as
+  // the ribs on top of the full chop made it, it read as another material.
+  float drawnOut=smoothstep(.20,.55,abs(swellNormal.z))*smoothstep(.3,1.2,face*crest.w);
+  perturb*=1.-.25*drawnOut;
+  perturb+=.7*drawn*patchy*vec2(.06*ribs.y+.05*fineRibs.x,.045*ribs.x+.06*fineRibs.y);
   drawnFace=clamp(.6*ribs.y+.5*fineRibs.x+.3*fineRibs.y,-1.,1.)*drawn*patchy;
 #endif
   float contactShade=0.;
@@ -2786,7 +4483,41 @@ void main(){
   float lean=max(0.,-dot(perturb,toEye)), room=.34*max(.04,dot(n,v))/max(.05,length(v.xz));
   float folded=lean-room*log(1.+lean/room);
   perturb+=toEye*folded;
-  n = normalize(n+vec3(perturb.x,0.,perturb.y));
+#ifdef JET
+  // On the sheet the chop tilts it along its own crest and throw.
+  vec3 crestWay=normalize(cross(vec3(0.,1.,0.),n)+vec3(1.e-4,0.,0.)), alongThrow=cross(n,crestWay);
+  // Fine lines down the throw: the face's water drawn on over the top, some 5 to 50 cm apart and unbroken from the
+  // crest to where the sheet tears, as in photos of thrown lips. They are the surface's, seen by what it mirrors, not
+  // strips of thickness: those stood as a comb of clear and dark bars (Florian at Zavial, 1 Jan 2027: "weird things
+  // going on with lines in the lip"). Wavering, patchy and faint (critic, 1 Jan 2027: real faces hold .5 to 1.5 L* of
+  // fine texture), and gone where a pixel spans them (the tile's mips), as the chop is.
+  vec2 sw=jetWater.xy, swX=dFdx(sw), swY=dFdy(sw);
+  float waver=2.4*(noiseAt(vec2(sw.x*.19,sw.y*.31)+5.)-.5), patches=.3+1.2*noiseAt(vec2(sw.x*.27+7.,sw.y*.21));
+  vec3 lines=windLayer(vec2(sw.y*.3,sw.x*.85+.5*waver),vec2(swX.y*.3,swX.x*.85),vec2(swY.y*.3,swY.x*.85),1.);
+  vec3 fineLines=windLayer(vec2(sw.y*.7,2.1*sw.x-.9*waver)+11.,vec2(swX.y*.7,2.1*swX.x),vec2(swY.y*.7,2.1*swY.x),1.);
+  perturb+=patches*smoothstep(.05,.3,jetU)*vec2(.03*lines.y+.02*fineLines.y,.01*lines.x+.007*fineLines.x);
+  // And a few soft streaks along the throw, where it drew out a ripple of the face: broad bands some 60 cm across
+  // and metres long, on about a fourth of the sheet, slopes of .04 at most. Not the ripples themselves drawn out
+  // tenfold: at .8 of the slope tile those combed the whole curtain with hair a few pixels apart, stripes 8 px apart
+  // up close (lead, 1 Jan 2027, trial c2 at Zavial -0.5 s: Florian's "weird lines in the lip"). A thrown lip in
+  // photos is a smooth, glassy sheet.
+  float drawnU=smoothstep(.05,.3,jetU);
+  float band=noiseAt(vec2(sw.x*1.6,sw.y*.12)+23.), few=smoothstep(.55,.8,noiseAt(vec2(sw.x*.3,sw.y*.15)+31.));
+  perturb.x+=.16*drawnU*few*(band-.5);
+  // Its roughness stays as the streaks gave it on average, for the masking at its outline (below).
+  float sheetRough=.004+.03*drawnU;
+  // At half the sea's: drawn out by the throw its slopes are gentler (critic, 1 Jan 2027: real faces hold .5 to 1.5 L*
+  // of fine texture, the sheet held 2.7 to 2.9).
+  // All of the face's slopes where it leaves the crest, half of them out on the sheet, drawn out by the throw: one
+  // strength at the root (sea builder's audit, trial e2).
+  n=normalize(n+mix(1.,.5,smoothstep(0.,.18,jetU))*(perturb.x*crestWay+perturb.y*alongThrow));
+#else
+  // The slopes lie in the plane of the water. Added in world xz on a steep face, those up the face
+  // went into the normal's own length and the ripples changed only along the crest: streaks again.
+  vec3 acrossFace=vec3(1.,0.,0.)-n.x*n;
+  acrossFace*=inversesqrt(max(dot(acrossFace,acrossFace),1.e-4));
+  n = normalize(n+perturb.x*acrossFace+perturb.y*cross(acrossFace,n));
+#endif
   // Ripples hide their far sides. Ease a facet that turns away back toward
   // the eye, without a kink, or whole patches end up at one flat Fresnel value.
   float seen=dot(n,v), kept=.5*(seen+.09+sqrt((seen-.09)*(seen-.09)+.02));
@@ -2808,14 +4539,42 @@ void main(){
   // A facet turned to the eye shows deeper, darker water, one turned away
   // lets more scattered light out.
   float tiltAway=dot(perturb,v.xz/max(1.e-3,length(v.xz)))*(1.-unresolved);
-  float fresnel=.021+.979*pow(1.-clamp(dot(n,v),0.,1.),5.*exp(-2.69*sigma))
-    /(1.+22.7*sigma*sqrt(sigma));
-  fresnel=mix(fresnel,max(fresnel,mix(.26,.42,sceneTint[7].y)),smoothstep(35.,260.,r)*(1.-smoothstep(.04,.24,v.y)));
+  float fresnel=waterFresnel(dot(n,v),sigma);
+  // The surf zone's smooth water and, past it, the wind sea's roughness for the level water a part mirrors or stands on.
+  // A lip knows no break line, only the depth under it: it breaks where the water is as shallow as its face.
+#ifndef JET
+  float calm=waterCalm(-rest.y,depth);
+#else
+  float calm=waterCalm(0.,depth);
+#endif
+  float levelSigma=(1.-calm)*sqrt(.5*slopeVariance);
+#ifndef JET
+  // The level water's floor below and its Fresnel further down are the surf zone's (waterCalm).
+  fresnel=mix(fresnel,max(fresnel,mix(.26,.42,sceneTint[7].y)),calm*smoothstep(35.,260.,r)*(1.-smoothstep(.04,.24,v.y)));
+#else
+  // Not the far sea's floor of .26 to .42, which is level water seen aslant: the curtain stands up to the eye and
+  // mirrors what its own slope does. Edge on, where a smooth sheet would mirror all of the low sky in a bright
+  // line round its outline, its streaks hide from the eye the facets that would (Smith's masking): no contour
+  // where the lip meets the air (lead, 1 Jan 2027).
+  float grazeCos=max(dot(n,v),1.e-3), grazeTan2=(1.-grazeCos*grazeCos)/(grazeCos*grazeCos);
+  // From the root, where it is still the face and mirrors as the face does.
+  fresnel/=1.+.5*(sqrt(1.+sheetRough*grazeTan2)-1.)*smoothstep(0.,.18,jetU);
+#endif
 #ifndef JET
   // The flat water between the waves lies at a grazing angle and mirrors the bright sky low over
   // the sea. A face that stands up turns toward the eye and shows the dark water behind it. That
   // contrast is what makes a wave stand out.
-  fresnel=max(fresnel,.85*(.021+.979*pow(1.-clamp(dot(normalize(mix(plane,n,.7)),v),0.,1.),3.6)));
+  float levelFresnel=.85*(.021+.979*pow(1.-clamp(dot(normalize(mix(plane,n,.7)),v),0.,1.),3.6));
+  // That curve is for open water, seen 80 to 88 degrees off its normal. A face is seen 45 to 80 degrees
+  // off, and there the curve mirrors 1.5 to 1.7 times what rough water does. Where the start of a peel
+  // (peeling(), 3.7 m along the crest at Amado at 16:30) twists the face 17 degrees away from the eye,
+  // its light rose threefold and drew a band down the face, L* 3.4 over its sides. On a face, then,
+  // the mean over the ripples it shows with the wind's whole slope variance, as above (Bruneton et
+  // al. 2010, eq. 26): there a twist of the face matters less the rougher the water.
+  float faceShare=smoothstep(.12,.55,face*crest.w)*max(wallSlope*(1.-unresolved),smoothstep(.02,.25,abs(swellNormal.z)));
+  float faceSigma=sqrt(.5*slopeVariance);
+  fresnel=max(fresnel,mix(mix(fresnel,levelFresnel,calm),.021+.979*pow(1.-clamp(dot(plane,v),0.,1.),5.*exp(-2.69*faceSigma))
+    /(1.+22.7*faceSigma*sqrt(faceSigma)),faceShare));
 #endif
   float glow = smoothstep(-.14,.62,world.y/max(.1,face))*smoothstep(.05,.5,face);
   glow = mix(.24,glow,resolved*(1.-.46*offshore));
@@ -2868,6 +4627,13 @@ void main(){
   // water's own colour. Turbid coastal water with sand stirred up by the surf. Less loss of green
   // than this made the whole surf zone teal.
   vec3 transmission=exp(-vec3(.55,.44,.40)*path);
+#ifndef JET
+  // Not through the face of a wave: the eye looks into its body, thick with the sand the break stirs
+  // up, not down to the bed. Over the shallow bank at Arrifana the sand stood in the face as under flat
+  // water and gave it half its light (Amado, deeper: a seventh); half of it kept low on the face drew
+  // brown patches there, blue less red falling from 80 to 30.
+  transmission*=1.-smoothstep(-.1,.5,swellNormal.z)*smoothstep(.12,.55,face*crest.w);
+#endif
   body=mix(body,bottomLight,transmission*.76);
   // A gentle response without limits. Clipped, the ripples fall into two tones.
   float leaning=mix(1.5,1.3,wallSlope)*tiltAway;
@@ -2886,26 +4652,58 @@ void main(){
   // Tint the transmitted lobe before Fresnel, leaving reflections intact.
   float H=face*crest.w;
   float wall=wallSlope*(1.-unresolved)*smoothstep(.12,.55,H);
+  // The lip stands in front of the sun for the face under it. About a third of the light gets through its
+  // water, the rest is its shadow; more through the thin tip. Found per pixel, its edge is as sharp as the
+  // pixel allows and does not follow the triangles of the sea.
+#ifndef JET
+  float sunAt=lipMet(lipCurve.xy,sunDir.zy,lipCurve.z,lipCurve.w), sunEdge=clamp(fwidth(sunAt),.03,.25);
+  shade=max(shade,.65*tube.z*smoothstep(-sunEdge,sunEdge,sunAt)*(1.-smoothstep(1.-sunEdge,1.+sunEdge,sunAt))
+    *(1.-.45*smoothstep(.6,1.,sunAt)));
+#endif
   float lipSun=directSun*(1.-shade), backlight=lipSun*smoothstep(.03,.9,-dot(v,sunDir));
   // Light passes through a crest, so only what lies on the surface or
   // mirrors the sun takes the shadow of a wave.
   if (directSun>0. && r<260.) shade=max(shade,swellShade(world+vec3(0.,.34,0.)+.22*n));
-  // Only the thin top lets it through, here more and there less.
+  // Only the thin top lets it through, here more and there less. Without the sun behind it, it
+  // stays blue-grey: greener, it drew a teal band along every crest.
   float through=exp(-4.6*max(0.,.586*H-world.y)/max(.6,H));
   through*=.55+.45*through;
-  vec3 rimLight=vec3(.050,.106,.100)+mix(vec3(1.),sceneTint[5],.5)*vec3(.062,.150,.110)*backlight*(1.+.46*fine.g);
-  rimLight*=mix(vec3(.62,.46,.52),vec3(.92),directSun)*(.35+1.25*noiseAt(vec2(world.x*.11,crest.x)));
+#ifdef JET
+  float alongCrest=.35+1.25*noiseAt(vec2(world.x*.11,crest.x));
+  vec3 rimLight=vec3(.050,.096,.109)+mix(vec3(1.),sceneTint[5],.5)*vec3(.062,.150,.110)*backlight*(1.+.46*fine.g);
+#else
+  // Here more and there less, but by .35 to 1.6 over some 9 m it painted bright and dark blocks along
+  // the crest. The sun's light through the crest is the glow below. Grey-green as the wave's water
+  // (below): cyan, it made a teal pane of the thin water beside a barrel at Zavial.
+  float alongCrest=.7+.6*noiseAt(vec2(world.x*.11,crest.x));
+  vec3 rimLight=vec3(.056,.096,.088);
+#endif
+  rimLight*=mix(vec3(.62,.46,.52),vec3(.92),directSun)*alongCrest;
   // Foam streaks and the water drawn up the wall break its colour.
   float height0=smoothstep(-.1,.75,world.y/max(.4,H)), streaks=.5+.5*drawnFace;
+#ifdef JET
   body=mix(body,body*mix(vec3(.60,.70,.72),vec3(.80,.90,.88),height0)*mix(.82,1.17,streaks)+rimLight*through*mix(.86,1.13,streaks),wall);
+#else
+  // Its colour only, a little less red low down: how much sky the foot misses is counted once,
+  // below, and the ripples break its colour no more than they do the sea's (by .82 to 1.17 that
+  // was a grain of its own on every face). The water of a wave is grey-green in afternoon photos of
+  // these beaches, backlit and overcast: hue 145 to 204 in CIELAB, mostly 155 to 170, at a chroma of
+  // 5 to 16, where the flat sea beside it mirrors the sky. Here it was blue, hue 240. As light as
+  // the blue it replaces: less blue only made it lighter. With a fourth of the blue taken, Amado's
+  // face under the low sun of 16:30 went a muddy olive.
+  body=mix(body,body*mix(vec3(1.07,.965,.80),vec3(1.11,.955,.75),height0)*mix(.96,1.04,streaks)+rimLight*through*mix(.96,1.04,streaks),wall);
+  // The thin top of every wave lets the sky through, also where it is not steep yet: without it
+  // the crest of a face lit from the front stood as a dark knife against the bright sea behind.
+  body+=rimLight*through*(1.-wall)*smoothstep(.6,.95,height0)*smoothstep(.3,.9,H);
+#endif
 #ifndef JET
   // Against a low sun the upper part of every swell glows: light enters its back and leaves
   // through the thin crest toward the eye (Mihelich and Tcheblokov 2019, Atlas: height above
-  // the mean, the sun behind the water, a face turned away from it). The steep faces close by
-  // have their own light above.
+  // the mean, the sun behind the water, a face turned away from it). A steep face has its own,
+  // brighter light below, counted once: this one stays off it.
   float behind=max(0.,-dot(v,sunDir)), behind2=behind*behind, turned=.5-.5*dot(sunDir,plane);
   float glowing=directSun*(1.-shade)*(1.-wall)*resolved*through*smoothstep(.1,.6,H)*behind2*behind2*turned*turned*turned;
-  body+=mix(vec3(1.),sceneTint[5],.5)*vec3(.062,.158,.112)*1.6*glowing;
+  body+=mix(vec3(1.),sceneTint[5],.5)*vec3(.080,.150,.125)*1.6*glowing;
 #endif
   // Downward reflections meet water again, not the bright sky.
   // The two fine normal bands have texels about 6 and 15 cm wide.
@@ -2921,10 +4719,17 @@ void main(){
   // pixel averages many facets and nothing changes.
   fresnel*=mix(mix(.80,1.,smoothstep(22.,95.,r)),1.,above);
   above=mix(mix(.70,.90,smoothstep(15.,140.,r)),1.,above);
-  // Rough water shows its nearer slopes, which mirror a higher sky.
-  // With a low sun they mirror the bright band above the horizon.
-  vec3 lifted=normalize(ray+vec3(0.,mix(1.25,.45,max(sceneTint[7].y,smoothstep(40.,160.,r)))*sqrt(variance)*(1.-abs(v.y)),0.));
-  lifted.y*=mix(1.,.5,max(sceneTint[7].y,smoothstep(40.,200.,r)));
+  // Rough water shows its nearer slopes, which mirror a higher sky. Seen aslant, the facets turned to the eye are the
+  // ones it sees: their mean tilt toward it is about 1.25 sigma (the mean of a Gaussian slope weighted by its own
+  // height), and a mirror turns the ray by twice its tilt. So the way up stays as far off: it was cut to a third
+  // past 40 to 200 m (29 Dec 2026, to mirror the low sky in the sea), below even a flat mirror's, and the far sea
+  // mirrored the bright band at the horizon from the horizon down to the break. In photos of these beaches in sun
+  // the sea falls 15 to 30 L* within 2 to 3 % of the frame under the horizon (arr_cam_1232 49.7 to 34.9, bel_4047
+  // 60 to 27), and from a height it is at most twice as bright far out as close in (near/far in Y .4 to .7 from
+  // the cliff and the webcams); Zavial's was four times (.26), and its meter, opening to the near water, lifted the
+  // far sea to .70 of the horizon sky's light. Under a grey sky the sky is even, and less lift changes little.
+  vec3 lifted=normalize(ray+vec3(0.,mix(1.25,.45,sceneTint[7].y)*sqrt(variance)*(1.-abs(v.y)),0.));
+  lifted.y*=mix(1.,.5,sceneTint[7].y);
   lifted=normalize(lifted);
   vec3 bounce=mix(body,sky(lifted,0.),above);
   float shored=0.;
@@ -2957,7 +4762,11 @@ void main(){
     // Rough water spreads the mirror image. Its exact place no longer matters.
     trust*=1.-smoothstep(.10,.45,lost);
     ndc=mix(ndc,corrected,trust);
-    float gain=shoreWeight*smoothstep(1.,30.,projected.w)*(1.-smoothstep(.86,.995,max(abs(ndc.x),abs(ndc.y))));
+    // The mirror is a plane at sea level: it cannot serve water a metre up a face, where a ray meets the shore's image
+    // at the wrong place. High on Zavial's face the dark headland lay in lace-shaped stains, 5 to 10 L* under the
+    // water (close -0.5 s; off from .15 to .45 of the wave's height: the stains go, the wash's mirror at Amado stays;
+    // 007aaz on trial e2).
+    float gain=(1.-smoothstep(.15,.45,world.y/max(.5,H)))*shoreWeight*smoothstep(1.,30.,projected.w)*(1.-smoothstep(.86,.995,max(abs(ndc.x),abs(ndc.y))));
     // Filter the colour and coverage together, including the sky boundary.
     vec4 shore=textureLod(shoreView,ndc*.5+.5,2.2+wind+2.6*lost);
     // A ray that would dip shows water, not the far shore.
@@ -2987,8 +4796,10 @@ void main(){
       bounce=bounce*(1.-presence*figure.a)+presence*figure.rgg;
     }
   }
-  // A ray from under the lip meets the underside of the sheet, not the sky or the shore.
-  bounce=mix(bounce,body*sceneTint[6]*(1.+.4*backlight),.55*lipHood);
+  // A ray from under the lip meets the inside of the sheet, not the sky or the shore: the sky through its
+  // water, the red lost on the way, and against the sun what it scatters forward, green as on the sheet.
+  float lipBack=directSun*smoothstep(-.1,.8,-sunDir.z);
+  bounce=mix(bounce,sceneTint[6]*vec3(.30,.47,.46)+lipBack*sceneTint[5]*vec3(.10,.30,.25),tube.w);
   // Grazing sunlight contributes little diffuse irradiance on water.
   // Keep specular glints occluded independently of this contrast.
   float diffuseShade=directSun*shade*clamp(sunDir.y/.20,0.,1.);
@@ -2999,62 +4810,294 @@ void main(){
   // A wave hides part of the sky from the water in front of it and from its own
   // foot. Under cloud that is the only shade there is, and gives it its depth.
   float ahead=mod(-crest.x,6.2831853)/k, hidden=wallHides(max(0.,.62*H-world.y),ahead);
-  body*=(1.-hidden)*(1.-.22*lipHood);
+  // Under the lip the sky it hides comes through its water: about .45 passes, the red lost on the way.
+#ifdef JET
+  body*=(1.-hidden)*mix(vec3(1.),vec3(.34,.50,.49),tube.y);
+#else
+  // One count of the sky that is hidden: the next crest's, the lip's, the wave's own over its foot, and
+  // the body of the wave a face looks into (photos: a face some 15 L* under the sea in front; as bright
+  // as that sea, it read as a lit panel). By the smooth normal: by the rippled one each ripple flipped it
+  // and the crest drew a hard edge. Multiplied with each other, the face at Amado against the sun went
+  // black (L* 9 on a frozen frame, face to sky .13 where photos give about .28).
+  body*=min(min(1.-hidden,1.-.5*tube.y),min(1.-.28*wall*(1.-height0),1.-.35*smoothstep(.05,.6,swellNormal.z)*smoothstep(.12,.55,H)))
+    *mix(vec3(1.),vec3(.68,1.,.98),tube.y);
+#endif
   // Reflected and scattered light add up as energy. Mixing the display
   // colours instead leaves the sky far too weak and the sea a flat paint.
   // Averaged over the sky that a rough facet mirrors, blue is less deep.
   bounce=mix(bounce,vec3(dot(bounce,vec3(.2126,.7152,.0722))),.14);
   // The sky still lights water in the shade of a wave. Darker than this it turns black.
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
-  vec3 c=sqrt(mix(inner*inner,bounce*bounce,fresnel));
 #ifndef JET
+  // With the sun behind a wave its light enters the back and leaves through the thin upper face
+  // toward an eye that looks into the sun: backlit faces in photos of these beaches are bright and
+  // green to olive, L* 40 to 52, a* -10 to -18, b* +4 to +8 (at Beliche, blue and L* 28 without it).
+  // Water takes the red first. The path under the crest grows with the depth and with a lower sun
+  // over the gentle back (slope about .3), and it is never shorter than the crest is thick (below),
+  // about a tenth of the face as at the root of a lip: from the edge itself it came out gold. It leaves forward, as
+  // in the lip (Henyey-Greenstein, g .6, .7 of toSun^2 at 40 degrees from the sun), so a face lit
+  // from the front has none: at the full toSun^2 the top of Beliche's face came out a* -22, b* +12,
+  // and Zavial's at 15:00, 49 degrees off the sun, teal. Sunlight, so after the sky's light; the glow
+  // of lower swells above covers what is not steep, and the two are counted once.
+  // Through the real thickness of the wave: where it is thin, near the crest, the light comes through
+  // bright and little coloured; lower down, behind metres of water whose sand and bubbles send it
+  // aside (some 1 per metre, the same for every colour), little is left, and that little has lost its
+  // red. So the glow sits in the upper face and falls toward the trough, and along the crest it
+  // follows the wave's height (a taller section holds more water under its top) and the crest's own
+  // thickness, a tenth of the face, a third more or less over some 4 and 9 m. A crest .05 to .18 of
+  // the face by noise, in water that took only red and blue, ran as one lime band along Beliche's
+  // crest (a* -17, b* +9.5) where photos show the thin top of a backlit wave at hue 170, C* 16 at most.
+  vec2 onward=plane.xz*inversesqrt(max(dot(plane.xz,plane.xz),1.e-4));
+  float fromBehind=max(0.,-dot(sunDir.xz,onward)), toSun=max(0.,-dot(v,sunDir));
+  float crestThick=.1*H*(.7+.36*noiseAt(vec2(world.x*.11+53.,crest.x+.61))+.24*noiseAt(vec2(world.x*.27+31.,crest.x+.37)));
+  float sunPath=(max(0.,.586*H-world.y)+crestThick)*(1.+.3*plane.y/max(.15,length(plane.xz)))/max(.06,sunDir.y+.3*fromBehind);
+  // The narrow core of that forward peak, within some 40 degrees of the sun, is light the water scattered once: it
+  // survives a path of about one scattering length in the sand and bubbles of the surf, some .3 m, and keeps the
+  // sun's own colour. Over longer paths it is scattered again and spreads into the broad part of the lobe. So with
+  // the sun right behind the wave only the thin crest glows, gold, and the face under it stays dark, lit by the sky
+  // in front of it: the core over the whole face drew Beliche at 12:00 (the sun 11 degrees off the view) as a mint
+  // strip, L* 51 at hue 178 (0003 d2a; critic and live: a dark backlit ribbon, L* 23, with a lit rim). Zavial at
+  // 15:00, 49 degrees off the sun, is outside the core and keeps its glow. By the one water's phase and loss.
+  float forwardAll=2.36*waterPhase(toSun), forwardSpread=min(forwardAll,.385);
+  float sunCore=(forwardAll-forwardSpread)*exp(-sunPath/.3);
+  vec3 sunThrough=sunLight*waterPassed(sunPath/.6,waterScatter)*lipSun*wall*smoothstep(.05,.4,fromBehind)*smoothstep(0.,.3,toSun);
+  inner+=sunThrough*(vec3(.22,.35,.30)*forwardSpread+vec3(.34,.32,.22)*sunCore);
+  // Where that core carries the light, its colour may be warm (below).
+  float sunRim=min(1.,2.*sunCore*lipSun*wall*smoothstep(.05,.4,fromBehind));
+  // Right into the sun the eye is held by the glare on the water: a face turned to it is seen against that glare.
+  // The glare holds the whole picture, not the pixels near the sun alone: so also where the camera itself looks
+  // into the sun, and a backlit wave is dark from end to end. Keyed on the pixel alone, the shoulder of Beliche's
+  // wave on the desk view, some 35 degrees off the sun, kept a cyan strip (L* 50 at hue 228 where live shows 39 at
+  // 271; trial e2, critic 1 Jan 2027). Zavial at 15:00 looks 49 degrees off the sun (.66).
+  vec3 looking=-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]);
+  float intoSun=lipSun*smoothstep(.8,.95,max(toSun,dot(looking,sunDir)));
+#endif
+  // Against the sun the lip lights the face under it, green, with what it scatters on (Henyey-Greenstein
+  // at some 70 degrees: a fifth of what it sends straight on).
+  inner+=.10*tube.y*lipBack*sunLight*vec3(.55,.75,.70);
+#ifndef JET
+  // Daylight through the thin top of a face, in every light. The sky behind a wave shines into its
+  // back, the light runs forward and down, and the water sends some of it on to the eye: from a steep
+  // face through some 30 degrees, from flat water through 75, ten times less (the water's own phase, less
+  // what it sends on at 64 degrees and more: the flat sea's share, in its colour already). On the way it
+  // crosses the wave, some 2.3 times the depth under the crest and a fifth of the face at the crest, by
+  // the one water's loss (waterPassed), zigzagging. So the upper face is
+  // lighter and greener and the foot stays deep water that mirrors the sky: photos give L* about 43
+  // under the crest and 22 at the foot, C* 15 to 17 at hue 180 to 185, where the face changed 2 to 9
+  // L* from crest to foot at C* 5 to 6 (Amado and Tonel at 16:30). Not where the eye sees a face from
+  // behind, over its crest: there it drew bright dashes. Not under the lip either, whose tube.y runs
+  // past 1 (unclamped, the sum went negative and its root drew black pixels in Zavial's barrel). The
+  // sky is the one some 11 degrees up behind the wave, without the haze round the sun: that comes in
+  // with the sun's own light, above.
+  vec3 thinInto=refract(-v,plane,.75);
+  vec2 shoreward=v.xz*inversesqrt(max(dot(v.xz,v.xz),1.e-6));
+  float forward=dot(vec3(.91*shoreward.x,-.41,.91*shoreward.y),-thinInto);
+  vec3 skyBehind=normalize(vec3(-.98*shoreward.x,.2,-.98*shoreward.y));
+  vec3 behindLight=waterSky(skyBehind);
+  float waterCrossed=2.3*max(0.,.586*H-world.y)+.18*H;
+  // Right into the sun that sky is the sun's own glare, which a face turned to the eye does not pass on (the
+  // sun's light through the crest is above): none of it there.
+  inner=sqrt(inner*inner+behindLight*behindLight*vec3(.6,1.,.55)*waterPassed(waterCrossed/.6,waterScatter)
+    *max(0.,8.7*waterPhase(forward)-.59)*faceShare*max(0.,1.-tube.y)*smoothstep(.05,.3,dot(v,swellNormal))*(1.-intoSun));
+  // Water before a face mirrors the face, not the low sky behind it: a reflected ray that passes under
+  // the crest it heads for meets the wall. Rough water spreads the rays by about spreadY. The same
+  // distance to the crest as the riders' reflections; kept off the crest itself, where one pixel went
+  // from L* 39 to 14. At Beliche against a 4 degree sun the trough under the foot mirrored the sky
+  // beside the sun at full strength, a step of 50 L* against the dark foot (photos: 9 to 23).
+  float climbs=k*dot(incidence.xy,vec2(ray.x,-ray.z)), crestTurn=mod(crest.x,6.2831853);
+  float toWall=(climbs>0. ? 6.2831853-crestTurn : crestTurn)/max(1.e-4,abs(climbs)), belowCrest=max(0.,.62*H-world.y);
+  float walled=(1.-smoothstep(-.02-spreadY,.02+spreadY,(ray.y*toWall-belowCrest)/max(.5,toWall)))
+    *smoothstep(.12,.55,H)*smoothstep(.15,.8,belowCrest);
+  bounce=mix(bounce,inner,walled);
+#endif
+  vec3 c=waterSeen(inner,bounce,fresnel);
+#ifndef JET
+  // However much sky it misses, a face is not darker than about half the water in front of it: in
+  // photos of these beaches it is 8 to 15 L* under that water, and at a low sun the terms above (the
+  // light of its foot, the hidden sky, the low sun's loss, a face turned to the eye that mirrors
+  // little) took it to L* 8 at Tonel, Amado and Beliche. That water is seen from here at the foot of
+  // the wave, a face's height nearer, not where this pixel would lie if it were flat: seen that close
+  // to the horizon the water is as bright as the sea behind the wave, and against the sun at Beliche
+  // it lifted the face over the water in front (L* 53 there, 70 behind). Its light: the sea's own
+  // colour by the sky's light, and the sky it mirrors at the Fresnel of a level surface, as the
+  // ripples turn it up with the wind's whole slope variance (lifted, above). A level mirror of the low
+  // sky missed that: at Amado at 16:30, bright low down and deep blue higher up, it was 1.3 times the
+  // sea's own reflection beside the face, and the floor lifted Amado's face 3 L* over the water in
+  // front. The clear sky and half the sun's aureole: towards the sun the water glitters, bright points
+  // on a darker sea, and photos give the face against that sea. With all the sky's light round the sun
+  // Beliche's face at 11:00 stood on this floor 1 L* under the water in front, pale and cyan; with none
+  // of it Zavial's at 15:00, 49 degrees off the sun, sank to 16 under.
+  // Of it .50 here: the camera's toe and contrast darken a dark face more than bright water. At .4 of
+  // the level mirror the set wave at Zavial at 15:00 (the sun 21 degrees up behind it, 49 off the view)
+  // held its face right on this floor, a near-black band 22 to 27 L* under the water in front. Soft,
+  // the cube root of the sum of cubes: a face well over it keeps its light, one under it is raised to
+  // it and keeps some of its own shading, where a hard floor laid one even colour over Amado's face.
+  // The light it lacks has the colour of the water's own body: in the sky's, the face took the flat
+  // sea's blue. To the foot, where wall falls to 0: gated by it, the darkest line lay right against
+  // the trough. The same weight as the face's Fresnel above: max(wall, the face's height by its slope).
+  float floorWeight=faceShare;
+  if (floorWeight>0.) {
+    vec2 ashore=(cameraPosition-world).xz;
+    vec3 fromFront=normalize(vec3(ashore,0.).xzy*max(.2,1.-H/max(length(ashore),1.e-3))+vec3(0.,max(.01,cameraPosition.y+.2*H),0.));
+    vec3 skyward=normalize(vec3(-fromFront.x,max(.001,fromFront.y+mix(1.25,.45,max(sceneTint[7].y,smoothstep(40.,160.,r)))*sqrt(slopeVariance)*(1.-abs(fromFront.y))),-fromFront.z));
+    skyward.y*=mix(1.,.5,max(sceneTint[7].y,smoothstep(40.,200.,r)));
+    skyward=normalize(skyward);
+    vec3 flatSea=waterLevel(skyward,fromFront.y,directSun,fillLight,levelSigma);
+    vec3 toned=body*body, lumW=vec3(.2126,.7152,.0722);
+    // Not right into the sun. There the water in front glitters with the sun and the bright sky round it, which a
+    // face turned to the eye never sees: it faces the darker sky behind the camera, and its light comes through its
+    // thin top alone. Live shows a dark backlit ribbon (Beliche at 12:00, the sun 11 degrees off the view: L* 23
+    // under water at 62 to 70). Held up to half that glitter it came out a flat mint strip, L* 41 to 51 with no
+    // texture (tex5 .8 to 1.4; trials c2 and d2a, critic 1 Jan 2027). Zavial at 15:00 (toSun .53 to .75 on its
+    // wall) and the walls at Amado and Tonel at 16:30 (under .6, the sun beside or behind the eye) keep all of it.
+    float seenLum=dot(c*c,lumW), floorLum=.50*(1.-intoSun)*dot(flatSea,lumW);
+    float raised=pow(seenLum*seenLum*seenLum+floorLum*floorLum*floorLum,1./3.);
+    c=sqrt(c*c+toned*(max(0.,raised-seenLum)*floorWeight/max(dot(toned,lumW),1.e-6)));
+    // The colour of a wave's water in photos of these beaches, afternoon and backlit: hue 145 to 204,
+    // mostly 155 to 170, C* 5 to 16, and the thin top of a backlit wave no more than 16 at hue 170.
+    // Its lights and the fill above, added up, came to C* 19 at hue 150 along Beliche's crest, lime,
+    // and lime at the end of Zavial's face. So in CIELAB from the light as the eye gets it: C* at most
+    // 14.5 (the camera's curve adds about 1: at 15 the top of Zavial's face against the sun came out
+    // 16.4), no yellower than hue 160, never warm, and in the dark foot at most .55 of L*+16, no deep
+    // saturated blue. Lightness stays. Walls in photos reach C* 15 to 17 under the crest, at hue 180 to
+    // 185; .21 of L*+16 (.29 in the upper face against the sun) clipped the foot a little (C* 7 for 8),
+    // while the crest, grey-blue without the light through its top, stayed at 5 under any cap.
+    vec3 fxyz=pow(max(mat3(.4124,.2126,.0193,.3576,.7152,.1192,.1805,.0722,.9505)*(c*c)/vec3(.9505,1.,1.089),vec3(1.e-7)),vec3(1./3.));
+    // Only the sun's own light through a thin crest (sunRim, above) may be warm: the gold rim of a wave right
+    // against a low sun.
+    float litL=116.*fxyz.y, aStar=500.*(fxyz.x-fxyz.y), bStar=min(200.*(fxyz.y-fxyz.z),max(.364*max(0.,-aStar),30.*sunRim));
+    float capC=min(14.5+4.*sunRim,.55*litL);
+    vec2 abC=vec2(aStar,bStar)*min(1.,capC/max(length(vec2(aStar,bStar)),1.e-4));
+    vec3 fBack=vec3(fxyz.y+abC.x/500.,fxyz.y,fxyz.y-abC.y/200.);
+    vec3 linBack=mat3(3.2406,-.9689,.0557,-1.5372,1.8758,-.2040,-.4986,.0415,1.0570)*(fBack*fBack*fBack*vec3(.9505,1.,1.089));
+    c=mix(c,sqrt(max(linBack,vec3(0.))),floorWeight);
+  }
   // The slopes pressed together above are seen edge on, where water is a full
   // mirror. They draw thin bright lines of low sky along the ripples.
   float line=1.-exp(-folded/.055);
   c+=mix(.30,.17,sceneTint[8].x)*line*line*line*(1.-smoothstep(45.,170.,r))*(1.-wallSlope)*(1.-.55*shored)*max(vec3(0.),mix(horizonLight(ray),sceneTint[3],.35)*fillLight-c);
 #endif
 #ifndef JET
-  c=mix(c,vec3(.035,.145,.135)*fillLight,.15*(1.-smoothstep(-.1,.45,swellNormal.y)));
+  c=mix(c,vec3(.035,.110,.140)*fillLight,.15*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #else
-  // The thinner the sheet, the more of the sky and the sun comes through.
-  float thin=exp(-5.5*jetWater.z);
-  // Below it hangs in the light that the face throws back, and in what comes from above.
-  vec3 passes=mix(fillLight,sunLight,.35+.5*backlight)*(1.-.45*shade);
-  vec3 sheet=mix(vec3(.050,.170,.160),vec3(.150,.345,.300),thin)*passes*(1.+.35*backlight);
-  c=mix(c,sheet,mix(.45*thin,.86,underside));
-  // Against the sun the sheet lights up with what it scatters forward on the way through
-  // (Henyey-Greenstein, g = .6, 1 straight at the sun). The water takes the red on the way:
-  // light that crossed the thick root comes out green, the thin tip passes it nearly white.
-  // Only the sheet's own thickness, its way along the sun and how far it is from the crest
-  // count, so it holds for any shape of lip. Backlit lips in photos of these beaches are a
-  // light grey-green (HSL lightness 136, saturation .10): weaker than this they stay dark teal.
-  float sunward=-dot(v,sunDir), forwardLobe=.064/pow(max(.16,1.36-1.2*sunward),1.5);
-  float sheetPath=jetWater.z/max(.25,abs(dot(n,sunDir)));
-  c+=lipSun*sunLight*(.12+.88*forwardLobe)*(1.-exp(-7.*sheetPath))*exp(-vec3(.45,.09,.12)*(sheetPath+mix(1.4,.15,jetU)))*1.2;
-  // A thin glassy sheet lets through what lies behind it, unless it mirrors.
-  float sheetGlass=.65*thin*thin*(1.-fresnel);
+  // Thrown water is clear until it lands (Kiger and Duncan 2012), no paint. The eye looks through the
+  // sheet along its thickness over the cosine, and what lies behind shows through by what is left of each
+  // colour (Beer and Lambert; turbid surf water: the sea's own .45, .09, .12 per metre absorbed, about 4
+  // scattered by sand and fine bubbles): about half through a tip of .05 H, little through the root seen
+  // aslant. It shows in its place: a sheet with parallel sides shifts it by under half its thickness,
+  // 4 cm for 10 cm seen at 60 degrees, a pixel or two at the closest views. sheetOpacity is how much of
+  // what lies behind it hides, as the display mixes; c from here on is the sheet's own light.
+  // Its thickness varies along the crest over metres: lip.js's streaks, no finer than its columns carry, and these.
+  // Finer ones, under a metre and up to four to one, drew clear and dark bars down the curtain; its fine lines are
+  // the surface's (above).
+  float through_=jetWater.z*(1.+.4*(noiseAt(jetWater.xy*vec2(.4,.06)+3.)-.5));
+  float viewPath=through_/max(.22,abs(sheetFacing));
+  // Edge on, the sheet thins to nothing over a pixel and a half at least: no rim line, no step (critic, 1 Jan 2027:
+  // a 1 px rim 25 to 30 L* over the pane, and 30 to 45 L* steps to what lies behind).
+  float entry=clamp((sheetFacing+.02)/max(.04,3.*fwidth(sheetFacing)),0.,1.);
+  // Sharp, the way glass shows it, only what no grain has touched: surf water over a sandy bank carries some 8 per
+  // metre of sand and fine bubbles (a Secchi depth of about a metre), not the 4 of clearer water. With 4 the face
+  // behind a thin curtain stood in it sharp and whole, edges and all: a tinted pane (lead, 1 Jan 2027).
+  vec3 passed=waterPassed(viewPath,8.);
+  float hiding=1.-dot(passed,vec3(.2126,.7152,.0722)), passing=(1.-hiding)*(1.-fresnel);
+  float sheetOpacity=1.-sqrt(passing);
+  // The water of the face, lit as the face, with the sheet's own arched normal: where the root runs on from the crest
+  // it is the face, and no seam shows (lead, 31 Dec 2026).
+  vec3 faceC=c;
+  // Its own light, in energy, from the real thickness and from what lights it on each side, with no colour of its
+  // own (critic, 1 Jan 2027: a fixed glow stood 27 L* over the sea under an overcast sky). Some 4 per metre are
+  // scattered by sand and bubbles, the same for every colour; the water itself takes the sea's .45, .09, .12.
+  // - From the eye's side it sends back what the face does, as much more as it is thicker (Kubelka and Munk).
+  // - From behind, the light that reaches its far side comes through, spread by the scattering and short of red by
+  //   the way it went: what lies behind along the ray (the face in the tube below, the sky above), and where the
+  //   sun stands behind the wave the sun itself, sent on mostly forward (Henyey and Greenstein, g .6). It comes
+  //   through the sheet and through the wave behind it: at the root the crest's top, some .1 H, lower down the
+  //   body of the wave behind the tube, thicker the lower, about H at the landing. So the curtain is lightest and
+  //   greenest at the top and dark over the tube (critic, 1 Jan 2027: photos 43 L* at the lip to 22 at the base).
+  //   Thin it is bright and hardly coloured, thick it is dark and green; under a cover it is never lighter than
+  //   what lies behind it.
+  float scattered=4.*through_, held=scattered/(1.+scattered);
+  // What lies behind along the ray: the face in the tube below, the sky above. What the sand and bubbles scatter
+  // goes on mostly forward (g about .85): it is not lost, only no longer sharp, so all that comes through is
+  // exp(-(absorbed + 1.2) path) with 8 per metre scattered, some .75 of it through 20 cm, and the tube behind a thin curtain is hardly darker
+  // than the face (critic, 1 Jan 2027: a real tube is lit through its curtain, never black).
+  // The face behind as the sea draws it: never darker than .4 of the flat water in front of it (the same floor as
+  // the face's). Without it, once the curtain hid more of it, the lower curtain at Amado stood 17 L* under the
+  // face it hangs before (007ax).
+  float flatSeen=dot(waterLevel(vec3(-v.x,v.y,-v.z),max(0.,v.y),directSun,fillLight,levelSigma),vec3(.2126,.7152,.0722));
+  vec3 faceBehind=inner*sqrt(max(1.,.4*flatSeen/max(dot(inner*inner,vec3(.2126,.7152,.0722)),1.e-6)));
+  vec3 backdrop=mix(faceBehind,fillLight,smoothstep(-.1,.3,-v.y));
+  // By the sheet's own slope, not its ripples': those are the surface's, seen by what it mirrors.
+  float sunward=-dot(v,sunDir), behindSun=lipSun*smoothstep(-.05,.25,-dot(sheetNormal,sunDir));
+  float phase=12.566371*waterPhase(sunward);
+  float bodyWay=max(.5,H)*(.1+.9*smoothstep(0.,1.,jetU)), sunPath=through_/max(.25,abs(dot(sheetNormal,sunDir)))+bodyWay;
+  // In the body of the wave sand and bubbles scatter some 1.2 per metre, nearly all forward (g about .9): the light
+  // goes on, spread, and only the water's own absorption takes it. As a loss, exp(-1.2 bodyWay), the lower
+  // curtain against the sun had .04 of it over 2.7 m, some twenty times darker than its top, where photos against
+  // the sun show the lip's top 2.3 times the face below it (6014): diffusion leaves 1/(1+.75(1-g) 1.2 bodyWay).
+  vec3 spread=waterPassed(1.5*(viewPath+sunPath),0.)/((1.+.5*scattered)*(1.+.09*bodyWay));
+  // The sun's light through it keeps half of the sun's own colour, torn water nine tenths: what the water takes out
+  // of it is spread by the bubbles and sand over the whole path, not one clean filter, and froth is more air than
+  // water. Taken out in full, the ends of the tube at Beliche stood as yellow-green shards, hue 141, C* 19 (d2a); taken
+  // towards grey, a low sun short of blue through water short of red still made them chartreuse (critic, trial e2).
+  vec3 sunThrough=sunLight*sunLight*mix(spread,vec3(dot(spread,vec3(.2126,.7152,.0722))),.5+.4*(1.-jetWater.w));
+  vec3 fromBehind=backdrop*backdrop*max(vec3(0.),waterPassed(viewPath,1.2)-passed)
+    +behindSun*.25*phase*(1.-exp(-scattered))*sunThrough;
+  // What it sends back from the eye's side went only some 2.5 thicknesses into the water, not the metres the face's
+  // light went: as bright as the face's scattering, but of the colour of the light that falls on it, short of only
+  // that much of each colour. Of the face's colour, the thin curtain stood a saturated teal over a grey face.
+  vec3 thinTint=waterPassed(2.5*through_,0.), fill2=fillLight*fillLight;
+  vec3 own=fill2*thinTint*(dot(inner*inner,vec3(.2126,.7152,.0722))/max(1.e-6,dot(fill2*thinTint,vec3(.2126,.7152,.0722))))*held+fromBehind;
+  // The eye gets its own light and what shows through, each colour as much as passes, added as energy; the display
+  // adds what lies behind by 1 - sheetOpacity, so c is the rest (added as display values, a sheet half as opaque
+  // as the face stood 25 per cent lighter than both).
+  vec3 eyeGets=mix(own,bounce*bounce,fresnel)+passed*(1.-fresnel)*backdrop*backdrop;
+  c=max(vec3(0.),sqrt(eyeGets)-(1.-sheetOpacity)*backdrop);
+  // Where it leaves the crest it is the face.
+  float joined=1.-smoothstep(0.,.18,jetU);
+  c=mix(c,faceC,joined); sheetOpacity=mix(sheetOpacity,1.,joined);
+  c*=entry;
+  sheetOpacity*=entry;
+  // Torn water hangs in clumps of froth drawn out along the stream, some .2 to 1 m, with tears between them. Softly:
+  // in photos at the same scale froth has 6 to 8 thin lines per 1000 pixels, its lumps are broad shading.
+  vec2 clumpAt=jetWater.xy*vec2(1.,.45), clumpX=dFdx(clumpAt), clumpY=dFdy(clumpAt);
+  float jetClumps=.65*noiseAcross(clumpAt*2.2+41.5,clumpX*2.2,clumpY*2.2)+.35*noiseAcross(clumpAt*5.5+43.5,clumpX*5.5,clumpY*5.5);
+  vec2 tearAt=jetWater.xy*vec2(1.3,.45);
+  float jetTears=.6*noiseAcross(tearAt+51.5,dFdx(tearAt),dFdy(tearAt))+.4*jetClumps;
+  // Once landed and white, the curtain is a mass of bubbles that breaks up with age into billows, about a metre across,
+  // from .15 s after it turned white to a second (gpu/lip.js: its age).
+  float billows=.6*noiseAcross(clumpAt*1.2+61.5,clumpX*1.2,clumpY*1.2)+.4*jetClumps;
+  float massed=smoothstep(.3,.8,impactFoam), aged=massed*smoothstep(.15,1.,jetAbove.y);
+  // Come down on the face, dense froth is the landing's white water: a mass of bubbles, opaque, no longer a sheet over
+  // the face. Faded into the face as the clear sheet is, it stood as a grey-violet see-through sheet, L* 38 to 41, hue
+  // 250 to 266, a fifth of the lit white's light, where the landed white of photos is L* 65 to 94, neutral, its shade
+  // at .85 to .95 of its lit side (critic, trial c2: Zavial phone, desk and close -1.5 s).
+  // All of it that has come down or whitened, dense or not: the clear sheet lying on the face stood as grey
+  // translucent panes at Zavial close -0.5 s (critic: L* 43, hard edges).
+  float landedMass=max(massed,smoothstep(0.,.25,jetAbove.y))*(1.-smoothstep(.08,.35,jetAbove.x));
 #endif
-  // Sun glitter: the facets that mirror the sun into the eye, with Cox and Munk's Gaussian
-  // slopes as a microfacet BRDF, normalised and with Smith masking and shadowing (Bruneton,
-  // Neyret and Holzschuch 2010, eq. 14 to 17). Its width is the slope variance this pixel cannot
-  // resolve: Cox and Munk times the share the mips have lost (LEAN mapping), plus the capillaries
-  // below the finest patch and the sun's own disc. A narrow lobe close by is a bright sparkle;
-  // far off the wide lobe fills a broad path, as bright toward a low sun as a camera can show.
+  // Sun glitter (waterGlitter). Its width is the slope variance this pixel cannot resolve: Cox and Munk
+  // times the share the mips have lost (LEAN mapping), plus the capillaries below the finest patch and the
+  // sun's own disc. A narrow lobe close by is a bright sparkle; far off the wide lobe fills a broad path, as
+  // bright toward a low sun as a camera can show. The froth's sheen below uses the same half-way vector.
   vec3 bisector=sunDir+v;
   bisector*=inversesqrt(max(1.e-6,dot(bisector,bisector)));
-  float zH=max(.2,dot(n,bisector)), zV=max(.03,dot(n,v)), zL=max(.03,dot(n,sunDir));
-  vec3 tilt=bisector/zH-n;
   float s2=.0005+.5*slopeVariance*(missing+.5*unresolved);
-  float lobe=exp(-.5*dot(tilt,tilt)/s2)/(6.2831853*s2);
-  float toward=1.-clamp(dot(v,bisector),0.,1.), toward2=toward*toward;
-  float mirrored=.0204+.9796*toward2*toward2*toward;
-  float seenLit=1./(1.+smithLambda(zV,s2)+smithLambda(zL,s2));
-  // As a share of what white sand in full sun sends back, then to the display's energy.
-  float glitter=3.14159265*mirrored*lobe*seenLit/(4.*zV*zH*zH*zH*zH)*step(0.,sunDir.y);
+#ifdef JET
+  // A lip turns faster than a pixel can hold: its glint spreads over what the normal sweeps there (Toksvig),
+  // and so stays a string of sparkles along the curl instead of jumping from row to row of the sheet.
+  vec3 turnX=dFdx(sheetNormal), turnY=dFdy(sheetNormal);
+  s2+=.125*(dot(turnX,turnX)+dot(turnY,turnY));
+#endif
+  float glitter=waterGlitter(n,v,s2);
   // A camera exposed for the land holds the path back. Dark water stays visible between the sparkles.
-  glitter*=.03*visibility*directSun*smoothstep(.15,.6,directSun)*(1.-shade)*(1.-.75*wallSlope);
-  vec3 sunGlint=vec3(1.,.95,.86)*sunLight;
-  c=sqrt(c*c+1.2*(1.-exp(-glitter/1.2))*sunGlint*sunGlint);
+  glitter*=.03*visibility*directSun*smoothstep(.15,.6,directSun)*(1.-shade);
+  glitter*=1.-.75*wallSlope;
+#ifdef JET
+  // As the face's under it: at full strength the lip's root glittered up to four times the face (sea builder's audit).
+  glitter*=entry;
+#endif
+  c=waterGlint(c,glitter);
   float elapsed=mod(crest.x,6.2831853)/omega;
   float cycle=6.2831853/omega;
   float duration=${rollerDuration};
@@ -3074,14 +5117,23 @@ void main(){
   float inshore=smoothstep(1.,8.,rest.y+29.);
 #endif
   driftFoam-=vec2(alongshore,1.12)*clock;
-  // A bore leaves its foam in threads along the way it ran.
+  // A bore leaves its foam in threads along the way it ran. The thrown sheet has no such way: its
+  // froth lies in metres from the tip, and drawn out 2.4 to 1 down the curtain it read as brushed.
+#ifdef JET
+  vec2 pulled=driftFoam;
+  const float threadsLong=1.;
+#else
   vec2 pulled=driftFoam*vec2(1.,.42);
+  const float threadsLong=1.55;
+#endif
   // What a pixel spans of the foam in metres, from the same smooth footprint as the ripples.
   vec2 filmX=pixelX.xz*vec2(1.,.62)-vec2(0.,.78*pixelX.y), filmY=pixelY.xz*vec2(1.,.62)-vec2(0.,.78*pixelY.y);
 #ifdef JET
-  filmX=dFdx(jetWater.xy)*vec2(1.,.55); filmY=dFdy(jetWater.xy)*vec2(1.,.55);
+  filmX=dFdx(jetWater.xy); filmY=dFdy(jetWater.xy);
 #endif
-  float pixel=max(length(filmX),length(filmY));
+  // Its narrow side counts as well: at a grazing angle the longest side alone blurred foam
+  // the picture still resolves across. Not more than eight to one, as the filter goes.
+  float pixel=max(sqrt(length(filmX)*length(filmY)),.125*max(length(filmX),length(filmY)));
   float cap=texture2D(rockBed,uv).r*5.1-3.1;
   float gate=smoothstep(.1,.65,face), size=smoothstep(.35,2.4,H), shoal=0.;
   // Inside the simulated part of the sea the foam lies where breaking waves, falling drops
@@ -3093,7 +5145,7 @@ void main(){
 #endif
   vec4 left_=simulated>0. ? textureLod(foamField,place,0.) : vec4(0.);
   float eddy=.7, curls=.5, foam=.5, cover=0., white=.9;
-  vec3 bubblesRGB=vec3(.60,.68,.73)*fillLight*(1.-1.2*hidden)+directSun*(1.-shade)*sunLight*vec3(.42,.38,.32);
+  vec3 bubblesRGB=frothLit(vec3(.66,.67,.715)*fillLight*max(0.,1.-1.2*hidden),1.,directSun*(1.-shade),n.y,dot(n,sunDir));
   // Most of the sea is bare. Nothing of what follows is worked out there.
   // A wave that stands up inside the bank draws what is left of old foam up its wall.
   float drawnUp=0.;
@@ -3107,26 +5159,40 @@ void main(){
     if(dot(delta,delta)<12.3) bare=false;
   }
 #endif
+  // Earlier waves leave lace that lasts for minutes (gpu/surf.js). Beyond the simulated field it comes from the
+  // coarse memory of the same waves (waveMaps()), with the life of a middling patch. Where the field or the memory
+  // changes much from one pixel to the next, it is resolved coarsely there (coarse, below). Worked out before the bare
+  // water is left out, so that every pixel of a block has it.
+  float older=0.;
+  vec4 kept_=vec4(0.);
+#ifndef JET
+  if(simulated<1.){
+    vec2 memoryAt=vec2((rest.x-(${memoryRange[0].toFixed(1)}))/${(memoryRange[1]-memoryRange[0]).toFixed(1)},(${memoryRange[3].toFixed(1)}+rest.y)/${(memoryRange[3]-memoryRange[2]).toFixed(1)});
+    kept_=textureLod(foamMemory,memoryAt,0.);
+    older=pow(max(kept_.g,1.e-5),.2)*pow(max(kept_.b,1.e-5),.8)*smoothstep(0.,.03,min(min(memoryAt.x,memoryAt.y),min(1.-memoryAt.x,1.-memoryAt.y)));
+  }
+#endif
+  float coarse=fwidth(older)+2.*fwidth(left_.r)+fwidth(left_.g);
   if(!bare){
     // Patches of three sizes, drawn out along the way of the waves, each turned a little,
     // or old foam gathers on the square lattice of the noise.
     curls=noiseAt(mat2(.88,.47,-.47,.88)*pulled*.59);
     // The threads lean and join, or from above they stand like the teeth of a comb.
-    vec2 threads_=(pulled+vec2(3.4*(noiseAt(driftFoam*.071)-.5)+1.5*(curls-.5),0.))*vec2(1.,1.55);
+    vec2 threads_=(pulled+vec2(3.4*(noiseAt(driftFoam*.071)-.5)+1.5*(curls-.5),0.))*vec2(1.,threadsLong);
     eddy = .85*noiseAt(mat2(.96,.28,-.28,.96)*threads_*.23)+.53*noiseAt(mat2(.94,-.34,.34,.94)*threads_*.087)
       +.3*curls-.14
       +.42*(noiseAt(mat2(.61,.79,-.79,.61)*driftFoam*.031+9.)-.5);
     // Eddies shear the sheets. A horizontal projection smears foam down a steep face, so
     // measure height along the front too, including the overturning sheet.
 #ifdef JET
-    vec2 film=jetWater.xy*vec2(1.,.55);
+    vec2 film=jetWater.xy;
 #else
     vec2 film=driftFoam*vec2(1.,.62)-vec2(0.,world.y*.78)
       +vec2(1.1,1.5)*(vec2(curls,noiseAt(mat2(.94,.34,-.34,.94)*driftFoam*.33+40.))-.5);
 #endif
     shoal=(1.-smoothstep(.486,.499,edge))*smoothstep(-3.1,-2.45,cap)*smoothstep(-.44-.55*min(2.,face),.34,cap-tide-world.y+.5*(eddy-.65));
     c *= 1.-.36*shoal;
-    float wash=0., froth=0.;
+    float wash=0., froth=0., washYoung=0.;
     if(simulated<1.){
       // Seed the next pass with the remaining bubbles from the previous one.
       // How much a wave leaves behind follows its height: hardly a trace at half a
@@ -3138,8 +5204,8 @@ void main(){
       // only the cycle mean of the same exponential decay, so a passing
       // unbroken crest cannot light up a line of old foam all at once.
       float meanFoam=life*(1.-exp(-cycle/life))/cycle;
-      residual=mix(meanFoam,residual,smoothstep(.04,.7,max(crest.y,crest.z)));
-      froth = crest.w*roller*max(crest.y,.84*crest.z);
+      residual=mix(meanFoam,residual,smoothstep(.04,.7,max(abs(crest.y),crest.z)));
+      froth = max(crest.w*roller*max(crest.y,.84*crest.z),-crest.y);
       // White water persists on the inside after the crest passes.
       // Old bubbles collect where the water runs together: lines along the shore.
       float strand=1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.);
@@ -3153,13 +5219,34 @@ void main(){
       float left=max(smoothstep(.0,.95,spilled.x*mix(smoothstep(-1.4,2.2,section+wander),1.,spilled.y)+.05*wander),spilled.z);
       float source=mix(sourceFoam,left,smoothstep(.03,.14,elapsed/cycle)*(1.-smoothstep(.82,.98,elapsed/cycle)));
       wash = mix(.10,1.,sqrt(size*(2.-size)))*source*smoothstep(-1.1,1.7,ends)*residual*(.42+1.12*eddy)*gathered;
+      // Seconds after the bore it is still the bore's own white; then it turns to lace.
+      washYoung=wash*smoothstep(.45,.9,residual);
     }
     float swash = 1.-smoothstep(.04,.28+.19*face,column+.18*(eddy-.6));
     float runup = max(mix(.5,.71,size)*swash,.55*shoal)*(.26+.73*eddy);
-    float amount=.93*smoothstep(.17,.80,froth+runup)*gate;
+    // The front of a bore is under a pixel wide far off: its white is spread over as many pixels as froth changes in
+    // one, two of them, as a camera blurs it.
+    float fronted=froth+runup, spread=2.*fwidth(fronted);
+    float amount=.93*smoothstep(.17-spread,.80+spread,fronted)*gate;
     amount=max(amount,min(.96,wash)*gate);
+    // As the field draws its lace, on the age the memory gives. Lace lies on the flat water before and behind a wave:
+    // on a steep face it is stretched thin and mostly gone, and the memory, read where the water rests, holds there the
+    // lace of the water behind the crest. Off from a slope of 9 degrees to 27 (the shoulder's pale streaks at Zavial,
+    // +1 s: tex5 3.61 to 3.39; the field off entirely 2.76; 007aay).
+    float steepOff=0.;
+#ifndef JET
+    steepOff=smoothstep(.15,.45,length(swellNormal.xz))*smoothstep(.12,.55,H);
+    amount=max(amount,min(.86,(1.-steepOff)*older*max(0.,mix(.36+.66*eddy,1.30*eddy-.06,smoothstep(.8,4.,kept_.a)))*mix(1.,.66,smoothstep(1.5,11.,kept_.a))));
+#endif
     if(simulated>0.){
-      float fresh=smoothstep(.02,.85,left_.r*(.72+.42*eddy)), lace=left_.g*max(0.,mix(.36+.66*eddy,1.30*eddy-.06,smoothstep(.8,4.,left_.b)))*mix(1.,.66,smoothstep(1.5,11.,left_.b));
+      // Eddies gather foam into streaks and cells over tens of seconds, not in the first one or two: lace under two
+      // seconds old is drawn at .3 of what the field holds, everywhere alike (spread thin, not yet gathered), and the
+      // eddies' share comes in by ten. Its cover stays under .4 until two seconds and reaches the .86 of old lace by ten.
+      // Gathered at once, young lace stood as a white slab behind the bore (Amado from the desk at -3 s: 35 % of the sea
+      // white, 22 % so; foam builder, 1 Jan 2027, 007aan); at .8 it lay as a carpet of broad white bands over half the
+      // close foreground (Amado hp 8.3 to 8.9, live 5.7 to 5.8; .3: 5.2 to 6.1, desk 6.0, live 6.6; 007aaw).
+      float gathering=smoothstep(2.,10.,left_.b);
+      float fresh=smoothstep(.02,.85,left_.r*(.72+.42*eddy)), lace=left_.g*max(0.,mix(.3,mix(.36+.66*eddy,1.30*eddy-.06,smoothstep(.8,4.,left_.b)),gathering))*mix(1.,.66,smoothstep(1.5,11.,left_.b));
       // Lace that has lain a while is drawn together where the water converges: lines along the
       // shore, thinner water between them. Close by only. It gathers, it does not erase: lace lasts
       // minutes, and its thick patches already stand at the .86 that min() below allows, so a factor
@@ -3170,11 +5257,16 @@ void main(){
         float laceStrand=1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.);
         lace*=mix(1.,.9+.5*smoothstep(.45,.98,laceStrand),laceAged);
       }
-      amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(.86,lace))),simulated);
+      lace*=1.-steepOff;
+      amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(mix(.4,.86,gathering),lace))),simulated);
     }
     amount=max(amount,.34*drawnUp*smoothstep(.55,1.05,eddy)*gate);
-    // What the lip throws up lands in clots with water between them.
-    amount=max(amount,.94*smoothstep(.10,.80,impactFoam*(.40+.62*eddy+.55*(curls-.35))));
+    // What the lip throws up lands as one dense, aerated white with round edges, torn into clots only at its fringe.
+    // Torn into clots all through, the water between them stood in black holes under a landing lip: a dalmatian
+    // rock (barrel critic, 1 Jan 2027: 28 % of a landing blob below L* 35). It opens into lace as the field takes
+    // it over, once the landing is a second or so old (impactFoam falls off from j.z 1.45 to 1.95).
+    float landing=smoothstep(.25,.70,impactFoam);
+    amount=max(amount,.97*smoothstep(.10,.80,impactFoam*mix(.40+.62*eddy+.55*(curls-.35),1.15,landing)));
     if(column<1.6){
       // Slope of the bed over one cell of the survey, in metres per metre.
       float cell=20.*bedFrame.w;
@@ -3184,22 +5276,95 @@ void main(){
       amount=max(amount,edgeWash.amount*edgeWash.weight);
     }
     amount=clamp(amount,0.,1.);
+    // A face that rises draws what is left of old foam up it into thin streaks, sparse, and lit as froth. Drawn as if
+    // it lay flat it stood on the face in grey blotches of one to three metres. Not the white water of the roller.
+    float drawn=wall*(1.-smoothstep(.1,.8,max(froth,impactFoam)));
+    // Where the lip has landed on the face, and wherever the froth is young and thick: a mass of bubbles standing proud
+    // of the water (below). The lip's own landed froth is lit in its own way (massed, JET).
+    float proud=0., heaps=0.;
+#ifndef JET
+    proud=landing; heaps=1.;
+    amount*=1.-.45*drawn;
+    film.y+=.55*drawn*world.y; filmX.y+=.55*drawn*pixelX.y; filmY.y+=.55*drawn*pixelY.y;
+    // The footprint above is the smooth swell's. A broken crest stands far steeper than that: sampled as finely as the
+    // swell allowed, its froth came out in diagonal strokes a pixel wide down the face (Zavial point, 1 Jan 2027 15:00,
+    // the spray builder's hatching). At least the true change from one pixel to the next, then, also for the sizes below.
+    vec2 trueX=dFdx(film), trueY=dFdy(film);
+    if(length(trueX)>length(filmX)) filmX=trueX;
+    if(length(trueY)>length(filmY)) filmY=trueY;
+    pixel=max(pixel,max(sqrt(length(filmX)*length(filmY)),.125*max(length(filmX),length(filmY))));
+#endif
+    // How much the foam changes from one pixel to the next: the field or the memory resolved coarsely, or, far out
+    // across the beach, a pixel spanning metres of eddies. The threshold that draws the froth spreads over a pixel and
+    // a half of it, or far patches end in edges like cut paper. Beyond the simulated field no pixel of a block is left
+    // out as bare, so the derivative holds there; inside it only the field's own counts.
+    float steep=max(coarse,fwidth(amount)*(1.-smoothstep(.8,.99,simulated)));
+    // A block of 2 x 2 pixels draws the froth all together where any of them has some, so that the derivative of its
+    // edge below holds.
+    float someOf=fwidth(step(.003,amount));
     // Fine bubbles hang in the water for many seconds and make it milky, over a wider and
-    // softer area than the foam that floats on it.
-    float milk=.42*smoothstep(.02,.75,mix(amount,max(amount,max(left_.r,min(1.,1.5*left_.g))),simulated))*gate;
-    c=mix(c,vec3(.33,.42,.43)*(.72*fillLight+.38*sunLight*directSun*(1.-shade)),milk);
-    if(amount>.003){
+    // softer area than the foam that floats on it. Blue-grey like the water: greener, it laid a
+    // teal sheet over the sea behind the break.
+    float milk=.42*smoothstep(.02,.75,mix(max(amount,min(1.,1.5*older)),max(amount,max(left_.r,min(1.,1.5*left_.g))),simulated))*gate*(1.-.6*drawn);
+    // They scatter back what enters the water; what its surface mirrors stays. Mixed over all of it, in a face's shade
+    // against a bright sky the milk stood under the water it lies in: the field's lace drew dark oily stains on Zavial's
+    // face (trial c2, close -0.5 s: lace 4.6 L* under the water beside it, where main's is 26 over; foam builder,
+    // 1 Jan 2027, 007aar: no term of the froth's own moved them).
+    vec3 milkC=vec3(.345,.40,.44)*(.72*fillLight+.38*sunLight*directSun*(1.-shade));
+    c=mix(c,max(c,milkC),milk);
+#ifdef JET
+    // Bubbles in it and froth on it hide what lies behind the sheet.
+    sheetOpacity=mix(sheetOpacity,1.,milk);
+#endif
+    if(amount>.003 || someOf>0.){
     // How much of this is young: heaped up, boiling and closed.
     float young=simulated>0. ? mix(froth,smoothstep(.10,.75,left_.r),simulated) : smoothstep(.1,.8,froth);
     young=max(young,smoothstep(.2,.8,impactFoam));
+    // A fresh bore's white is as much a mass as the lip's landing, whatever fed it. Trial c2's grey-violet sheet on
+    // Zavial's face was young froth (over .5) fed by the landing's drops, where the landing itself stayed under .5. In
+    // the wave's shade only: in the sun young froth keeps its creases (shut, they took a tenth off its fine texture).
+    proud=max(proud,heaps*smoothstep(.35,.75,young)*smoothstep(.10,.50,shade));
+    // Fresh foam is whiter than the lace it turns into, as on the webcams: the bubbles of old lace are fewer and
+    // larger, and the water shows between them. Lace is .8 as bright (Amado and Arrifana through a set: the inside foam's
+    // median L* 69 to 76 against 72 to 78 live, where 1 gave 78 to 82).
+    float fresher=max(max(young,smoothstep(.1,.6,washYoung)),smoothstep(.17,.8,runup));
     vec3 sizes=1.-smoothstep(vec3(.50,.13,.035),vec3(1.8,.45,.12),vec3(pixel));
     float rim=.035+.13*smoothstep(.01,.5,pixel), resolves=1.-smoothstep(.45,1.6,pixel);
     float sheet=patchOf(film*.061,0.);
     Froth f=frothAt(film,sheet,filmX,filmY,amount,young,sizes,rim);
-    cover=smoothstep(-rim,rim,f.over)*mix(.78,1.,f.thick);
+    // Its edge spreads over two pixels, as far as it changes from one pixel to the next: enough not to alias, and the
+    // cells stay crisp patches, thick in their centres and thin at their edges, with dark water between. Over seven
+    // pixels, lace at .5 stood as a uniform grey veil over the inside, its brightest twentieth at L* 63 to 66 against
+    // 77 to 79 on main (foam builder, Amado phone at 0 and -2 s, 1 Jan 2027). On a wall still over seven: froth drawn
+    // up a face is streaks, and crisp there it doubled the hatching on Zavial's broken crest. Where a pixel of the block
+    // was left out above the derivative is nothing to go by: there the field's own.
+    float across=fwidth(f.over);
+    across=across<3. ? across : 0.;
+    float feather=clamp(max(mix(1.,3.5,wall)*across,.75*(1.+2.*rim)*steep),rim,1.5);
+    // The same share of the water stays covered: none where there is no foam, all of it where it is whole.
+    // Young froth, heaped and boiling, is thick all through: no water through its thin patches.
+    cover=smoothstep(-feather,feather,f.over+(2.*amount-1.)*(feather-rim))*mix(.78,1.,max(f.thick,young));
+    // Lace cells under about two pixels across cannot be drawn: thresholded per pixel they alias into single-pixel specks
+    // and steps. Seen from that far, lace is the grey of the share it covers. Where the pattern changes by more than about
+    // half its range from one pixel to the next, blend to that share, except where a pixel of the block was left out and
+    // the derivative means nothing (foam builder, 1 Jan 2027).
+    float tiny=smoothstep(.5,1.5,fwidth(f.over))*(1.-step(.001,someOf));
+    cover=mix(cover,amount*mix(.78,1.,max(f.thick,young)),tiny);
+    // Where a lip has just landed the froth is whole: no lace between, its edge that of the amount, round.
+    cover=mix(cover,max(cover,smoothstep(.45-steep,.85+steep,amount)),landing);
+    // Young froth with little of it on the face, where the roller over it is weak or gone, is thinner white, not
+    // lace on the dark water: holes down to the face under it stood in sharp dark specks beside the roller (Tonel
+    // close, 16:30, 1 Jan 2027: young .8 to .9, amount .42 to .55, cover .07 in the holes and .83 between). On the
+    // face only: on the flat behind the bore the same young froth at .3 to .6 is the carpet the photos do not show
+    // (foam builder, Amado from the desk: 49 to 62 % white against 20 to 34 %). At .60 of it, the lace still stood
+    // on grey beside the roller (same view, r9j).
+    cover=max(cover,.80*young*smoothstep(.20,.50,amount)*smoothstep(.10,.45,wall));
     foam=.25+.5*f.lump;
     vec2 rise=vec2(0.);
-    float near_=1.-smoothstep(.10,.42,pixel);
+    // No lumps lit on a wall: froth drawn up a face is stretched across it, and its lumps' light and shade stood as the
+    // hatching on Zavial's broken crest (the edge steps in its box at 1.5 s 182, 40 without them; 217 and 158 at 1 s,
+    // 166 and 123 at 2 s; foam builder, 1 Jan 2027, 007aao). Elsewhere it changes nothing seen.
+    float near_=(1.-smoothstep(.10,.42,pixel))*(1.-wall);
     if(near_>0. && f.over>-.25){
       // Difference the tile, as screen derivatives leave 2 x 2 pixel blocks.
       float apart=max(.035,pixel);
@@ -3211,34 +5376,111 @@ void main(){
     rise/=1.+1.3*length(rise);
     vec3 foamN=normalize(n-rise.x*vec3(1.,0.,0.)-rise.y*vec3(0.,-n.z,n.y));
     float litFoam=directSun*(1.-shade);
-    float slopeLight=(dot(foamN,sunDir)+.08)/1.08;
+    // The face's landed and young mass is lit as the heap it is, not as a film on the face: in shade turned .65 of the
+    // way to the light as the lip's landed froth, its creases shut, all its sky (it stands proud of the wall that hides
+    // the sky from the face's foot), and in the face's own shade as every mass of froth (massedLight() below). Lit as
+    // the face, in the wave's shade on a backlit face, it stood at L* 38, b* -9, h 266, .19 of the lit white (trial c2:
+    // close Zavial -1.5 s, phone and desk; barrel critic, 1 Jan 2027; real: L* 65 to 94, neutral, .85 to .95 of the lit
+    // side). In the sun nothing moves (lit froth within .1 L*: the normal turns in shade only).
+    vec3 toLight=foamN+.65*proud*shade*(normalize(sunDir+vec3(0.,1.3,0.))-n);
+    foamN=dot(toLight,toLight)>1.e-8 ? normalize(toLight) : foamN;
 #ifdef JET
-    // Loose water is lit through and from both sides.
-    litFoam*=.55;
     foamN.y=abs(foamN.y);
+    // Landed and white, it is lit as the heap beside it: a mass of bubbles lit by what its sunlit side takes in, as if
+    // turned .65 of the way to the light, its lumps keeping their own slope (white water r9u). Lit as an opaque shell it
+    // stood as a smooth grey dome, L* 55 beside the heap's 85 (lead, 1 Jan 2027: Zavial close, -1.5 s).
+    foamN=normalize(foamN+.65*massed*(normalize(sunDir+vec3(0.,1.3,0.))-n));
 #endif
     // The creases between the lumps see little of the sky, the more the higher they are heaped.
     float open=mix(1.,smoothstep(.10,.62,f.lump),(.55+.40*young)*near_);
-    bubblesRGB=mix(1.17,.97,directSun)*frothFill(foamN,sunDir,open)*fillLight*(1.-1.2*hidden)+litFoam*sunLight*vec3(.38,.35,.31)*max(0.,slopeLight)*mix(.38,1.,open);
+    // Where a lip has landed, and where the thrown sheet has whitened, it is the heap's froth: its folds no
+    // darker than the heap's (.80 and up), or it stood in dark specks beside it.
+    open=mix(open,.80+.20*open,smoothstep(.30,.80,impactFoam));
+    // Just landed it is light scattered many times: its creases at .9 of the lit side and more.
+    open=mix(open,.90+.10*open,landing);
+    open=mix(open,1.,proud);
+    vec3 fill=mix(1.17,.97,directSun)*frothFill(foamN,sunDir,open)*fillLight*max(0.,1.-1.2*hidden*(1.-proud));
+#ifdef JET
+    // In the shadow of the wave or of the lip, a mass of froth keeps some of the sun, as the heap and the landed froth
+    // on the face do (massedLight(), white water, 1 Jan 2027): at 0, only the fill lit the landed curtain, its shade
+    // side .53 of its lit side against the heap's .64. Glassy water is lit through and from both sides; where the sheet
+    // has torn into froth it is froth, lit as the heap beside it: held at half the sun it stood greyer than the roller.
+    // Torn froth in flight is froth as well, a mass by as much air as it holds (one aeration, one light): taking the
+    // shadow in full, the fraying curtain in the wave's shade stood as grey panes beside the bright heap (close Zavial
+    // -0.5 s: half the box grey, gone with the flying froth taken out, 007aan2).
+    float aerated=1.-smoothstep(.35,.98,jetWater.w);
+    litFoam=massedLight(fill,directSun,shade,max(max(massed,proud),aerated))*mix(.55,1.,1.-smoothstep(.35,.70,jetWater.w));
+#else
+    litFoam=mix(litFoam,massedLight(fill,directSun,shade,proud),proud);
+#endif
+    bubblesRGB=frothLit(fill,open,litFoam,foamN.y,dot(foamN,sunDir));
+#ifdef JET
+    // Torn water a few centimetres thick is a thin slab of froth, and the sun behind it comes through: some
+    // 1/(1+d/2l*) of what falls on its far side, with l* about a centimetre (diffusion through a slab), spread to
+    // all sides. Lit from the eye's side alone, the lip's froth against the sun stood grey, L* 50 over the sea's
+    // foam at 58 (Zavial 15:00, 1 Jan 2027), where in photos against the sun it glows (6014, 10339). Its lumps are
+    // thicker than the strands between them and let less through: against the sun froth shows its build, where the
+    // same light everywhere made a smooth white shell of it (007ar).
+    // Froth is matte and lumpy: its clumps shade the hollows between them, and against the sun the thick ones let
+    // less through than the thin strands. Lit by the smooth sheet's normal alone, it stood as a glossy white shell
+    // (lead, 1 Jan 2027); lumps face every way, so the sun behind reaches about half of their far sides.
+    // Landed, its lumps are the billows it breaks into, not speckle.
+    bubblesRGB*=.7+.4*smoothstep(.2,.8,mix(jetClumps,billows,massed));
+    float frothThrough=1./(1.+jetWater.z*(.3+1.4*f.lump)*(.6+.8*jetClumps)/.02);
+    float backLit=smoothstep(-.15,.25,-dot(n,sunDir))*mix(.5,max(0.,-dot(n,sunDir)),.4);
+    bubblesRGB=sqrt(bubblesRGB*bubblesRGB+sceneTint[11].y*lipSun*backLit*frothThrough*sunLight*sunLight);
+#endif
     // In shade the blue of the sky is left, scattered on by the foam around.
-    bubblesRGB*=mix(vec3(1.),vec3(1.03,1.09,1.14),diffuseShade);
-    white=.90+.12*f.grain;
-    // Thin froth passes on the colour of the water under it.
-    bubblesRGB*=mix(vec3(.76,.84,.87),vec3(1.),mix(.65,f.thick,resolves));
-    // Bubbles are wet. Seen flat the film on them mirrors the sky.
-    bubblesRGB=mix(bubblesRGB,bounce,fresnel*mix(.42,.16,young));
-    float gloss=max(0.,dot(foamN,bisector));
-    bubblesRGB+=litFoam*sunLight*vec3(.30,.28,.25)*exp(-(1.-gloss*gloss)/max(.02,gloss*gloss)/.06);
+#ifdef JET
+    // Not where it is a mass of bubbles: its shade keeps the light's own hue, as the heap's (white water r9u).
+    bubblesRGB*=mix(vec3(1.),vec3(1.02,1.05,1.11),diffuseShade*(1.-massed));
+#else
+    bubblesRGB*=mix(vec3(1.),vec3(1.02,1.05,1.11),diffuseShade*(1.-proud));
+#endif
+    white=mix(.90+.12*f.grain,.97+.03*f.grain,max(landing,young));
+    // Thin froth passes on the colour of the water under it. Just landed, or young, it is thick all through: the
+    // white of a fresh bore from the sand is even, L* 65 to 94 and tex5 0.5 to 1.4 (barrel critic, 1 Jan 2027).
+    bubblesRGB*=mix(vec3(.79,.825,.87),vec3(1.),max(mix(.65,f.thick,resolves),max(landing,young)));
+    // Bubbles are wet, but froth is no mirror: seen flat a little of the sky, never more than .08.
+    // Up to .42 of it, with a broad lobe of the sun on top, made a satin of the foam.
+    bubblesRGB=mix(bubblesRGB,bounce,min(.08,fresnel*mix(.42,.16,young)));
+    // The sun glints only off single bubbles: a few points, where they are resolved. Each is a
+    // little sphere with a point toward the sun whichever way the froth faces, so the lobe is wide.
+    float glint=max(0.,dot(foamN,bisector));
+    glint*=glint;
+    bubblesRGB+=litFoam*sunLight*vec3(.34,.32,.29)*smoothstep(.80,.95,f.grain)*near_*glint*glint;
     // Round every sheet hang bubbles that have not come up, a grey veil without an edge. Close by it
     // follows the sheets alone: along the walls of the finer lace it drew thin grey outlines round each
     // patch on a steep face. Where those walls are under a pixel it follows the over of every size,
     // as a glow through aged lace.
     float veiled=mix(f.sheets,f.over,smoothstep(.035,.13,pixel));
-    c=mix(c,mix(c,bubblesRGB*vec3(.62,.70,.72),.55),smoothstep(-.42,.02,veiled)*smoothstep(0.,.3,amount)*resolves);
+    float veil=.55*smoothstep(-.42,.02,veiled)*smoothstep(0.,.3,amount)*resolves*(1.-drawn);
+    c=mix(c,bubblesRGB*vec3(.645,.69,.73),veil);
     // The sheet stands in the way of the sky and the sun for the water beside it.
     c*=1.-.24*clamp(dot(rise,sunDir.xz)*1.6,0.,1.)*litFoam*(1.-cover);
     cover=mix(amount*mix(.82,.98,amount),cover,resolves);
-    c=mix(c,bubblesRGB*white,cover);
+    // Landed on the face it is a dense mass of bubbles, whole, near or far: at the amount of about .5 that most of a
+    // landing has, it was drawn as lace at half cover, the water through its holes (trial c2, close Zavial -1.5 s: a
+    // third of the landing at L* 20 to 30, a see-through grey-violet sheet; barrel critic and foam builder, 1 Jan 2027).
+    cover=mix(cover,1.,proud);
+    // On a face, never darker than the water it lies on. Old lace is .8 as bright as fresh foam only at its thin
+    // edges, where the water shows between its bubbles: in its cells' thick centres it is as white as the heap's froth.
+    // At .8 all through, with the thin froth's tint, the lace of the phone's foreground stood as a grey veil, its
+    // brightest twentieth at L* 50 to 66 against 77 to 79 on main (foam builder, 1 Jan 2027, Amado 16:30).
+    vec3 lit=bubblesRGB*white*mix(.8,1.,max(fresher,f.thick));
+    // Seen against the sun, foam takes the colour of the light that comes through it and goes round in it, not the
+    // sky's: at Zavial close, 15:00 on 1 Jan 2027, the backlit foam on the face stood blue-violet, L* 50, b* -7 to -10,
+    // hue 266, where in photos foam is near-neutral, b* -6 to +5 (harsh critic on trial b; lead, 1 Jan 2027). So too
+    // where it lies in the wave's shade or turned from the sun, lit by the sunlit foam round it as much as by the sky:
+    // seen against the sun alone it moved b* -7.0 to -5.5 there (r9x). .70 of its hue goes; the rest, for the water
+    // under thin froth and the sky, stays.
+    float against=directSun*max(smoothstep(.05,.55,-dot(v,sunDir)),max(shade,1.-smoothstep(-.30,.10,dot(foamN,sunDir))));
+    vec3 sunHue=sceneTint[5]/max(.001,dot(sceneTint[5],vec3(.2126,.7152,.0722)));
+    lit=mix(lit,dot(lit,vec3(.2126,.7152,.0722))*mix(vec3(1.),sunHue,.35),.70*against);
+    c=mix(c,mix(lit,max(lit,c),drawn),cover);
+#ifdef JET
+    sheetOpacity=1.-(1.-sheetOpacity)*(1.-veil)*(1.-cover);
+#endif
     }
   }
 #ifndef JET
@@ -3275,18 +5517,131 @@ void main(){
     }
   }
 #endif
-  c*=1.-diffuseShade*(.03+.15*cover);
+  // Froth in the shade has the light of the sky alone already (frothLit()).
+  c*=1.-.03*diffuseShade;
   c*=1.-contactShade*(1.-.55*cover);
   // The land draws the last film itself, as water over sand.
   float alpha=mix(smoothstep(.03,.34,column),1.,shoal);
 #ifdef JET
-  // Torn water hangs together in strands along the stream until they part as well.
-  vec2 rim=jetWater.xy;
-  float strands=.50*noiseAt(rim*vec2(3.1,.9))+.32*noiseAt(rim*vec2(9.,2.6)+4.)+.18*noiseAt(rim*vec2(27.,11.));
-  float hold=jetWater.w*(1.-.55*smoothstep(.84,1.,jetU));
-  alpha=smoothstep(-.10,.10,hold-.95*strands);
-  if(alpha<.03 || jetHere<.999) discard;
-  alpha*=1.-sheetGlass*(1.-cover);
+  // Torn water hangs together in strands along the stream until they part as well. As finely along
+  // the stream as when they were laid out by rows, about 12 cm apart.
+  vec2 rim=jetWater.xy*vec2(1.,2.5);
+  // Each octave of the strands gives way to its mean as it nears a pixel: thresholded below, a strand finer than a
+  // pixel was drawn as 1 px white specks along the lip's lower edge, steps of 20 to 50 L* (lip builder, Amado phone
+  // at DPR 3, 1 Jan 2027: 69 px on the face, 163 at the foam ball).
+  vec2 rimX=dFdx(rim), rimY=dFdy(rim);
+  vec3 strandPx=vec3(max(length(rimX*vec2(3.1,.9)),length(rimY*vec2(3.1,.9))),max(length(rimX*vec2(9.,2.6)),length(rimY*vec2(9.,2.6))),
+                     max(length(rimX*vec2(27.,11.)),length(rimY*vec2(27.,11.))));
+  vec3 strandKept=1.-smoothstep(vec3(.25),vec3(.6),strandPx);
+  float strands=.50*mix(.5,noiseAt(rim*vec2(3.1,.9)),strandKept.x)+.32*mix(.5,noiseAt(rim*vec2(9.,2.6)+4.),strandKept.y)
+               +.18*mix(.5,noiseAt(rim*vec2(27.,11.)),strandKept.z);
+  // The leading rim frays into fingers some .4 m apart (Longuet-Higgins 1995), each of its own length, with clear
+  // sheet between them; at the sheet's ends along the crest, where it has only just left the crest, it is clean
+  // still. A white rim the same all along drew a contour round the sheet (lead, 1 Jan 2027: at Amado 27% of the
+  // columns at the rim 5 to 16 L* over both sides).
+  float crestPx=fwidth(jetWater.x), streamPx=max(fwidth(jetWater.y),1.e-4);
+  float fingerLine=.7*noiseAt(vec2(jetWater.x*2.5,17.5))+.3*mix(.5,noiseAt(vec2(jetWater.x*6.1,23.5)),1.-smoothstep(.25,.6,6.1*crestPx));
+  // Every edge between white and the dark behind spreads over three pixels at least: at a contrast of 40 L*, no step
+  // over 20 L* a pixel (lip builder, 1 Jan 2027; smoothstep rises 1.5 times its mean slope).
+  float fingerEdge=max(.08,1.5*fwidth(fingerLine));
+  float fingers=smoothstep(.54-fingerEdge,.54+fingerEdge,fingerLine);
+  float young=smoothstep(.4,1.9,jetHere), rimWhite=mix(1.,fingers,smoothstep(.78,.9,jetU))*young;
+  float hold=jetWater.w*(1.-.55*fingers*smoothstep(.84,1.,jetU));
+  // Where it is tearing, it tears clump by clump: the froth's edge is ragged, no smooth dome.
+  hold=clamp(hold+.35*(jetClumps-.5)*(1.-abs(2.*jetWater.w-1.)),0.,1.);
+  float holding=hold-.95*strands, holdingPx=fwidth(holding);
+  float strung=smoothstep(-max(.10,1.5*holdingPx),max(.10,1.5*holdingPx),holding);
+  // Torn water is aerated, white, never a window onto the dark behind (photographer, round 2: black cracks across
+  // the lip). Where the sheet has come apart, at its rim and round each tear, what still hangs together is froth,
+  // and in the gaps its drops hang as a white mist that thins out only deep inside a wide one.
+  float frayWidth=max(.25,1.5*fwidth(hold));
+  float frayed=1.-smoothstep(.7-frayWidth,.7+frayWidth,hold);
+  // Each strand has a white rim some .1 m wide. Where the white has climbed the curtain from the landing line, or
+  // the sheet has landed or splashes up (impactFoam), the torn water is a dense froth (critics, 31 Dec 2026:
+  // black holes torn into the landing lip).
+  float rimmed=.92*(1.-smoothstep(0.,.35,.95*strands-hold)), dense=smoothstep(.3,.8,impactFoam);
+  // Its white rim is a pixel and a half wide at least, where the strands change faster than that.
+  rimmed=.92*(1.-smoothstep(0.,max(.35,3.*holdingPx),-holding));
+  float tornWhite=frayed*max(strung,mix(rimmed,.86+.14*strands,dense));
+  // At the rim only the fingers are white, between them the sheet thins out clear; the froth of a landing stays.
+  tornWhite=max(tornWhite*rimWhite,frayed*dense*(.86+.14*strands));
+  // Landed, the dense froth is white all through, whole or torn.
+  tornWhite=max(tornWhite,landedMass*(.9+.1*strands));
+  // The flying tip tears into a white fringe (lead and the critic at Tonel, 31 Dec 2026): in photos its last .05 H
+  // (.02 to .08) down the throw is white, L* 70 to 75 (critic, 1 Jan 2027), ragged along the crest, froth over
+  // strands of drops that end in nothing.
+  float fringe=max(.05,max(.5,H)*(.025+.05*noiseAt(vec2(jetWater.x*1.7,5.))+.015*(strands-.5)));
+  // Where its clumps thin out the tip has torn back by up to half a metre, and the white fringe runs along the torn
+  // edge: seen along the crest, fingers a few centimetres long made no rough edge at all (007az).
+  float tornBack=.45*(1.-smoothstep(.35,.6,jetClumps))*young;
+  // Narrower than three pixels down the stream, the fringe is spread over three at the white it has: a soft, fainter
+  // line, not a row of specks (lip builder, 1 Jan 2027: no step over 20 L* a pixel from the lip at DPR 3).
+  float tipWidth=max(.05,fringe*(.5+1.5*fingers)), tipSpread=max(tipWidth,3.*streamPx);
+  float tipFrom=jetWater.y-tornBack;
+  tipSpread=max(tipWidth,3.*fwidth(tipFrom));
+  float tipTorn=(1.-smoothstep(0.,tipSpread,tipFrom))*(tipWidth/tipSpread)*max(fingers,1.-smoothstep(.3,.6,jetClumps))*young;
+  tornWhite=max(tornWhite,tipTorn*(.55+.45*strands));
+  // Over it the clear sheet where it holds. c is the light of the sheet itself: blended by alpha, what lies
+  // behind keeps 1 - sheetOpacity of its own.
+  // Torn, it is clumps of froth with tears between them, where the clear water of the sheet shows, darker, never the
+  // dark behind: no smooth white shell with seams along it (lead, 1 Jan 2027). Landed froth is whole.
+  float rimBand=smoothstep(.78,.9,jetU);
+  // Thrown froth that has begun to land tears as well, if seldom: where it lands it is a dense froth (critics, 31 Dec
+  // 2026: black holes torn into the landing lip; 007bd: dark specks along the landing line, steps of 30 to 50 L*).
+  float tearUnder=.45-.2*dense;
+  // Seen edge on, froth thins to half over three pixels: the outline of a white sheet against the dark sea was a raster
+  // edge of 40 to 58 L* (007aal2). Not to nothing: where the sheet folds toward the eye that left a seam (007az).
+  tornWhite*=mix(.5,1.,clamp(sheetFacing/max(.04,3.*fwidth(sheetFacing)),0.,1.));
+  float tearEdge=max(.1,3.*fwidth(jetTears));
+  float holes=frayed*(1.-rimBand)*(1.-smoothstep(tearUnder-tearEdge,tearUnder,jetTears))*(1.-landedMass);
+  tornWhite*=1.-holes;
+  // And where its clumps thin out it lets the darker sheet through.
+  tornWhite*=mix(.75+.25*smoothstep(.2,.6,jetClumps),1.,max(aged,landedMass));
+  // Between the fingers of the rim the sheet is gone: what lies behind shows, not a band of clear dark water (the
+  // seam along the froth's tip in 007ax).
+  float glassy=sheetOpacity*max(strung*(1.-frayed),.85*holes)*(1.-rimBand*(1.-fingers)*young);
+  // Its far side shows its froth alone: the torn white, and the foam that lies on it (cover, above; where the white of
+  // a landing lip was that foam, a faint seam stayed along the fold, 007ba).
+  if(backSide) glassy=min(glassy,cover);
+  alpha=tornWhite+glassy*(1.-tornWhite);
+  if(alpha<.03 || jetHere<.02) discard;
+  // Landed, it is lit as the heap: froth facing up, light scattered many times through the whole mass, its creases at
+  // .92 of its lit side, its billows shading it by a tenth at most. Worked out here: where the foam above had not run
+  // it kept the sheet's own light and stood in dark grey shards (007aam1).
+  vec3 massFill=mix(1.17,.97,directSun)*frothFill(vec3(0.,1.,0.),sunDir,.92)*fillLight;
+  float massSun=massedLight(massFill,directSun,shade,1.);
+  vec3 massRGB=frothLit(massFill,.92,massSun,1.,sunDir.y);
+  bubblesRGB=mix(bubblesRGB,massRGB*(.92+.1*smoothstep(.2,.8,billows)),landedMass);
+  c=(bubblesRGB*white*tornWhite+c/max(.01,sheetOpacity)*glassy*(1.-tornWhite))/alpha;
+  // Its last half metre along the crest fades out: no section ends in a cut.
+  alpha*=smoothstep(.02,.5,jetHere);
+  // Nor along the crest: its end frays back by up to a metre, clump by clump.
+  // Over .7 m at least, as the white of a heap's end thins out into the sea: over a quarter metre it stood as a cut
+  // against the face, the curtain 14 to 34 per cent of the inside of the Tonel ends (seam auditor, e3a: TP2 3.44, TD2 3.55).
+  float ends=.15+.9*jetClumps, endsEdge=max(.35,3.*fwidth(jetHere-ends));
+  alpha*=smoothstep(ends-endsEdge,ends+endsEdge,jetHere);
+  // And its torn tip in strands of drops, over three pixels at least (a white rim over the dark face in 1.5 stood in
+  // steps of 20 to 50 L*).
+  // In the gaps between its fingers the sheet has already ended: a ragged tip, not a line (lead, 1 Jan 2027).
+  float ragged=(1.-fingers)*fringe*(.6+1.6*jetClumps)+tornBack;
+  // Over three pixels of the cut itself, not of the stream alone: where the clumps tear it back the cut runs across the
+  // stream and was as sharp as a pixel (Arrifana at DPR 3, 007aal2: its froth's outline in steps of 40 to 58 L*).
+  float tipCut=jetWater.y-.08*(strands-.5)-ragged;
+  alpha*=smoothstep(0.,max(.35*fringe,3.*fwidth(tipCut)),tipCut);
+  // Where it comes down it fades out over .04 H above the face, and the landing's own white covers the join, as in
+  // photos where a landing lip goes into its splash. Cut by the face's depth it ended in a straight raster edge, most of
+  // the lip's steps over 20 L* a pixel at DPR 3 (Arrifana, Amado; the lead, 1 Jan 2027: per node from the lip, not by depth).
+  // Dense froth does not: it lies on the face as the landing's white until it sinks (-1).
+  // Over a third of the way down at least: over three pixels its edge on the face stood at 20 L* a pixel (Tonel, d2a).
+  float downTo=-.9*massed;
+  alpha*=smoothstep(downTo,downTo+max(mix(.04,.3,massed),4.5*fwidth(jetAbove.x)),jetAbove.x);
+  // And once white it breaks up with age, as a landing lip goes into its splash: its billows part from the thinnest
+  // places out, over a second, their edges soft as spray. About half holds as the tube's wall till it sinks.
+  float parts=mix(-.1,.47,aged), partEdge=max(.05+.08*aged,3.*fwidth(billows));
+  // Landed, the mass stays whole, and parts billow by billow as it sinks into the water and after a few seconds:
+  // a ragged soft edge, not the rows of the mesh.
+  parts=mix(parts,-.1+1.2*max(clamp(-jetAbove.x,0.,1.),.5*smoothstep(1.5,4.,jetAbove.y)),landedMass);
+  alpha*=smoothstep(parts-partEdge,parts+partEdge,billows);
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
 }`;
@@ -4863,8 +7218,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         rise/=1.+1.3*length(rise);
         vec3 foamN=normalize(vec3(-rise.x,1.,-rise.y));
         float open=mix(1.,smoothstep(.10,.62,f.lump),.6*(1.-smoothstep(.10,.60,span)));
-        vec3 froth=mix(1.17,.97,directSun)*frothFill(foamN,sunDir,open)*fill+sunlight*vec3(.38,.35,.31)*max(0.,(dot(foamN,sunDir)+.08)/1.08)*mix(.38,1.,open);
-        froth*=(.90+.12*f.grain)*mix(vec3(.76,.84,.87),vec3(1.),mix(.65,f.thick,resolves));
+        vec3 froth=frothLit(mix(1.17,.97,directSun)*frothFill(foamN,sunDir,open)*fill,open,lit,foamN.y,dot(foamN,sunDir));
+        froth*=(.90+.12*f.grain)*mix(vec3(.79,.825,.87),vec3(1.),mix(.65,f.thick,resolves));
         // The rim of the sheet keeps the sun off the wet sand beside it.
         c*=1.-.24*clamp(dot(rise,sunDir.xz)*1.6,0.,1.)*directSun*(1.-cover);
         c=mix(c,froth,cover);
@@ -5135,10 +7490,15 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         colour=mix(colour,cover*fineCover,.85*blend);
         // Dark gaps between the shrubs, dry grass on their crowns.
         colour*=mix(1.,.58+.62*smoothstep(.30,.72,.65*bush.b+.35*twig.b),scrub*growing*(1.-.7*barren));
-        // Grain finer than the photo, for a close look only.
-        // The photo was taken at noon in summer. Darken it to the light of the rest
-        // and add what one of its pixels cannot hold: stones, joints and twigs.
-        vec3 shown=pow(cover,vec3(1.22))*.90;
+        // Grain finer than the photo, for a close look only: stones, joints and twigs, what one of its pixels
+        // cannot hold. The photo is de-lit above, so it is the ground's own colour: only scaled to our sand,
+        // which its de-lit sand outshines by 4 % (Y .79 on four beaches against .757). Darkened further for a
+        // summer noon (a power of 1.22 and .90) it showed scrub at .68 of its photo and sunlit near land as shade.
+        vec3 shown=.96*cover;
+        // On limestone no ground is paler than its rock: bare limestone and the soil weathered from it reflect 35 to
+        // 40 %, as its walls (.86 of the pale rock, .63). The de-lit photo puts bare ground round Tonel at 1.04 of its
+        // sand, 17 to 24 % of the plateau: at .96 of that, sunlit it stood at L* 85 to 89, white as foam.
+        shown*=mix(1.,min(1.,.63/max(.01,dot(shown,vec3(.30,.59,.11)))),1.-schist);
         float close=1.-smoothstep(180.,620.,eyeRange);
         // Between the pixels of the photo, a hand wide, lie litter, stones and tufts: the white grain at six
         // and at twenty centimetres. Its mipmaps fade it where a pixel holds more.
@@ -5210,14 +7570,14 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         }
         // Hollows see less sky, beds differ in tone and joints stay dark.
         colour*=mix(1.,mix(mix(.62,.50,schist),1.14,crag.y)*mix(mix(.84,.74,schist),mix(1.13,1.24,schist),smoothstep(.30,.66,crag.z))*mix(mix(.88,.52,schist),1.05,smoothstep(.10,.60,crag.w)),walled*(1.-.35*plants));
-        // The photo was matched to a noon in summer: scrub and level ground stay darker than that, on slate
-        // country more so. Walls are rock at its own reflectance. Their de-lit photo stands at .58 of its sand
-        // at Arrifana, real greywacke 10 to 15 %: so slate walls keep the light of the photo (.376 before the
-        // light, about 11 %), where .70 and .84 made 4 % and a cliff in sun read as shade. Limestone, 30 to 40 %,
-        // and the beds of Amado keep .86 (limestone .66, about 35 %).
+        // Walls are rock at its own reflectance. Their de-lit photo stands at .58 of its sand at Arrifana, real
+        // greywacke 10 to 15 %: so slate walls keep the light of the photo (.376 before the light, about 11 %),
+        // where .70 and .84 made 4 % and a cliff in sun read as shade. Limestone, 30 to 40 %, and the beds of
+        // Amado keep .86 (limestone .66, about 35 %). Scrub and level ground keep the colour of their de-lit
+        // photo: the .80, and .67 on slate, that matched them to the old light left our scrub at .53 of its
+        // photo, near and far alike, where the photo puts it at .39 of the sand (Arrifana, Amado, Cordoama).
         float levelness=smoothstep(.45,.9,up);
-        colour*=1.-.16*schist*(1.-sand)*levelness;
-        colour*=mix(mix(mix(.86,1.,slate),.80,levelness),.92,sand);
+        colour*=mix(mix(mix(.86,1.,slate),1.,levelness),.92,sand);
         // Rocks on the beach stand in its sand, cliffs over sand, ledges and sea, scrub on scrub.
         colour*=daylight((vec3(.49,.53,.59)+.24*up)*sceneTint[6]*mix(1.,.70+.14*up,sceneTint[8].x),vec3(.76,.65,.52),direct,n.y,mix(mix(.40,.25,cliff),.12,plants),dot(n,sunDir));
         // Wet stone at the foot of the walls and on the reefs shines: the sky in its facets, the sun on their edges.
@@ -6237,6 +8597,8 @@ function makeRider(T,scene,sea,camera,volume) {
   // Every corner of a surfer needs the wave under the board, at three points. They are the same for
   // all of his parts, so work them out once for each place and heading, into a small picture. .w of
   // the middle is the bend of the bay there. The fourth row keeps the place and heading themselves.
+  // .w of the bow, the tail and the fourth row (at the middle) is how far the face there is turned onto
+  // its upright wall (turned, overturned()): a board belongs where it is at most .5.
   const mostFootings=512, footingRows=4, footings=new T.BufferGeometry(), under=new Float32Array(3*footingRows*mostFootings);
   let footed=0, footedAt=[];
   footings.setAttribute('position',new T.BufferAttribute(under,3));
@@ -6250,7 +8612,7 @@ function makeRider(T,scene,sea,camera,volume) {
         vec4 unused;
         vec3 dir=vec3(sin(position.z),0.,cos(position.z));
         found.xyz=surfaceAt(vec3(position.x,0.,position.y)+(slot.y<.5 ? .75 : slot.y<1.5 ? -.75 : 0.)*dir,unused);
-        found.w=halfWidth>0. ? contour(position.x) : 0.;
+        found.w=slot.y>1.5 && slot.y<2.5 ? (halfWidth>0. ? contour(position.x) : 0.) : turned;
         if(slot.y>2.5) found.xyz=position;
         gl_PointSize=1.;
         gl_Position=vec4(2.*(slot+.5)/vec2(${mostFootings.toFixed(1)},${footingRows.toFixed(1)})-1.,0.,1.);
@@ -6719,7 +9081,7 @@ function makeRider(T,scene,sea,camera,volume) {
   const {smoothstep:smooth,lerp,clamp} = T.MathUtils;
   const tau = 2*Math.PI;
   const direction = sea.incidence.value;
-  const offset = (x,d) => direction.z*smooth(x*x+(d-29)**2,0,400)*(.28*Math.sin(.087*x+.04*d)+.12*Math.sin(.28*x));
+  const offset = (x,d) => -sea.k.value*direction.y*crestPlanAt(sea,x)*(1-smooth(d,29,29+planFade));
   // Match the wave shader at the approaching peak, including the set lull.
   function waveHeight(x,elapsed,phase) {
     const lull = sea.between.value*(1+.14*Math.cos(.39*phase+x*.021));
@@ -6734,7 +9096,8 @@ function makeRider(T,scene,sea,camera,volume) {
   function noteSea() {
     const {face,k,omega,closing,uneven,pitching,halfWidth,between,interval,excursion,peelGain,groupSpeed,rising,shelf,profileHeight,profileRoller,setPlan,setHeights}=sea;
     const now=[face.value,k.value,omega.value,closing.value,uneven.value,pitching.value,halfWidth.value,between.value,interval.value,excursion.value,
-      peelGain.value,groupSpeed.value,rising.value,shelf.value[0].z,direction.x,direction.y,direction.z,profileHeight.value.version,profileRoller.value.version,...setPlan.value,...setHeights.value];
+      peelGain.value,groupSpeed.value,rising.value,shelf.value[0].z,direction.x,direction.y,direction.z,profileHeight.value.version,profileRoller.value.version,sea.plunges.value.version,...setPlan.value,...setHeights.value,
+      sea.bankLine.value.version];
     if (now.length!==lastSea.length || now.some((v,i)=>!Object.is(v,lastSea[i]))) { seaState++; lastSea.length=0; lastSea.push(...now); }
   }
   // Foam and resin leave the workshop white and yellow in the sun. Few are tinted.
@@ -6754,22 +9117,60 @@ function makeRider(T,scene,sea,camera,volume) {
     }
     const db=(d-bank)/Math.max(1,.21*sea.excursion.value);
     const grown=riseAt(sea,x,d,bank)*crestLag(x,peak,sea.uneven.value,d-bank);
-    const gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,bank-d,group);
-    const height=incoming*lerp(gain,1,smooth(db,0,6))*crestRise(x,peak,sea.uneven.value)*grown;
     const active=waveProfile(sea.profileRoller.value.image.data,x,bank-d,group);
     // Evaluate the section once at crest arrival. A surfer outside the
     // breaking zone rides over the swell instead of diving through it.
     const breaking=active*smooth(db,-12,0)*(1-smooth(db,0,7));
-    const openWall=1-smooth(sea.closing.value,.15,.6);
     // Match unfolded at the same point on this moving crest.
     const k=sea.k.value,slope=Math.sin(peak);
     const crossed=time-(bank-d)*k*direction.y/sea.omega.value;
-    const origin=-.5*openWall+.68*Math.sin(.19*x+.071*bank)+.22*Math.sin(.65*x+crossed*.45)
-      +.7*Math.cos(.071*x-.19*(peak-slope))+.39*Math.sin(.038*x+.13*bank);
     const run=Math.max(0,bank-d+slope/(k*Math.max(.38,direction.y)));
     const spread=.375+.25*Math.max(0,sea.face.value-1.5)*sea.pitching.value;
-    const peel=smooth(origin+.68*sea.closing.value*(1-openWall)+sea.peelGain.value*run,.375-spread,.375+spread), lip=breaking*peel;
-    return {height,grown,breaking,lip,bank,roller:active,group,run,peel};
+    const peel=smooth(peelDrive(sea,x,bank,crossed,peak-slope)+sea.peelGain.value*run,.375-spread,.375+spread), lip=breaking*peel;
+    // A shoulder holds its height until the peel reaches it, as in unfolded().
+    const gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,bank-d,group);
+    const shaped=crestRise(x,peak,sea.uneven.value,sea)*grown, toward=smooth(db,0,6);
+    const height=incoming*lerp(lerp(Math.max(gain,1),gain,peel),1,toward)*shaped;
+    // Whether it dives follows the wave's own face, never the height a shoulder holds.
+    const own=incoming*lerp(gain,1,toward)*shaped;
+    // How hard this wave breaks and whether its lip leaves as a sheet, the same for all of it (plungeTable()).
+    const plunge=plungeAt(sea,peak/tau), throws=throwsAt(sea,peak/tau);
+    return {height,grown,breaking,lip,bank,roller:active,dives:own>=1.05 && lip>.22,group,run,peel,plunge,throws};
+  }
+  // The throw of wave n at x, as jetAnchor() and the spread pass of waveMaps() work it out: how hard (P), how
+  // high (H), how present (w), and its age at the clock in units of its time: the tip leaves at .26 and lands at 1.
+  function bankOf(x,group) {
+    const ordinary=sea.halfWidth.value ? 29 : 29+(1-sea.closing.value)*(6*Math.sin(.093*x)+3*Math.sin(.21*x));
+    return ordinary+offshoreShift(sea.profileRoller.value.image.data,x,group);
+  }
+  function throwAlone(x,m) {
+    const omega=sea.omega.value, group=waveHeight(x,m/omega,m)/sea.face.value, bank=bankOf(x,group);
+    const crossed=2+(m-sea.k.value*(direction.x*x+direction.y*(bank-29))-offset(x,bank))/omega;
+    return (.375-peelDrive(sea,x,bank,crossed,m))/sea.peelGain.value;
+  }
+  function throwAt(x,n,clock) {
+    const P=plungeAt(sea,n);
+    if (!throwsAt(sea,n) || sea.face.value<=1 || direction.y<.3 || Math.abs(x)>=lipHalf) return null;
+    const m=tau*n, omega=sea.omega.value, group=waveHeight(x,m/omega,m)/sea.face.value, bank=bankOf(x,group);
+    let run=1e4, own=1e4;
+    // The peaks it peels from, as the throw line in the shaders, and the run where its peel comes from (lipCarry).
+    const apart=Math.min(20,Math.max(8,5*sea.face.value)), peak=.618034*m/tau-Math.floor(.618034*m/tau);
+    for (let i=-30;i<=30;i++) {
+      const there=x+.4*i, u=there/apart+peak, first=-7+peelSlope*apart*Math.abs(u-Math.floor(u)-.5);
+      const from=Math.max(first,throwAlone(there,m)), r=from+peelSlope*Math.abs(there-x);
+      if (r<run) { run=r; own=from; }
+    }
+    const past=clamp(run,-7,lipCarry), d=bank-past, formed=Math.max(2,clamp(own,-7,lipRun));
+    const a=(sea.k.value*(direction.x*x+direction.y*(d-29))+omega*(clock-2)+offset(x,d)-m)/omega;
+    // As high as the face it leaves (a shoulder holds its height), but whether it throws follows its own face.
+    const gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,formed,group), H=sea.face.value*group*Math.max(1,gain)*crestRise(x,m,sea.uneven.value,sea);
+    const strength=smooth(waveProfile(sea.profileRoller.value.image.data,x,formed,group),0,.35)*(1-smooth(own,6,lipRun));
+    // The fades at the hand-over to the next crest, as in jetAnchor().
+    const ordinary=bankOf(x,0)+Math.max(...[1,2,3,4].map(j=>offshoreShift(sea.profileRoller.value.image.data,x,1+j/16)));
+    const phase=d=>sea.k.value*(direction.x*x+direction.y*(d-29))+omega*(clock-2)+offset(x,d)-m;
+    const edge=phase(ordinary), over=phase(bank)/omega;
+    const w=smooth(H*Math.min(1,gain),.8,1.5)*strength*(1-smooth(Math.abs(x),lipHalf-5,lipHalf))*smooth(edge,-2,-1.5)*(1-smooth(edge,3.7,4.28))*smooth(over,-3,-2.4);
+    return {P,H,w,run,t:lipAge(P,a,H)};
   }
   // How much of the next 23 m on the way of a rider is still a green face, 0 to 1, whether the water behind is
   // white already, and how much of the face under the rider is gone, to foam or because the wave runs out. The same white water as in the shaders (`bore`).
@@ -6801,11 +9202,12 @@ function makeRider(T,scene,sea,camera,volume) {
     if (Math.abs(dt)<1.82 && sea.face.value>1 && direction.y>=.3) {
       // Estimate clearance as the nose meets the breaking front. Use
       // the local breaking section, including rollers away from the jet.
-      const {height,lip}=section;
-      const sheet=sea.pitching.value*smooth(height,1.1,2.1)*lip;
+      const {height,lip,plunge,throws}=section;
+      // As the jet weight in jetAnchor(): a wave that throws, from about a metre.
+      const sheet=(throws ? 1 : 0)*smooth(height,.8,1.5)*lip;
       if (sheet>0) {
         const span=Math.min(1,tau/sea.omega.value/6);
-        const reach=.704023*height*sheet;
+        const reach=lipSpan(plunge)*height*sheet;
         const lead=Math.min(1.82,(.97*length+reach)*sea.k.value/(sea.omega.value*span));
         // A late press loses part of the 1.34 s between grip and tuck.
         // Keep the original recovery boundary even on a short period.
@@ -6814,7 +9216,7 @@ function makeRider(T,scene,sea,camera,volume) {
         const cover=lerp(.055,.55+.5*height*1.23/1.05,depth);
         // The tucked crown is ~.51 m above the board. A glancing
         // contact catches less than a whole head (roughly .24 m).
-        const overlap=.51+jetDepthScale*height*sheet-cover;
+        const overlap=.51+lipDrop(plunge)*height*sheet-cover;
         stop=smooth(overlap,0,.24)*smooth(dt,-lead,.28);
         hit=stop*(1-smooth(dt,.36,1.28));
         dt-=lag*(1-smooth(dt,0,1.28));
@@ -7629,7 +10031,7 @@ function makeRider(T,scene,sea,camera,volume) {
       mesh.instanceColor.needsUpdate=true;
     }
   }
-  return {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt:()=>felt,through(who) { eyes=who; }};
+  return {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt:()=>felt,through(who) { eyes=who; },throwAt,parts:[[footingPoints,footingView]]};
 }
 
 function diffuseSky(code) {
@@ -7683,7 +10085,17 @@ function hourLight(T,altitude,morning,clear,blue=0) {
   // 1.5 in overcast photos.
   if (clear<1) for (const c of [all[1],all[2]]) c.lerp(new T.Vector3(.835,.85,.865),.75*(1-w));
   const land=landBalance(T,altitude,clear);
-  all.push(new T.Vector3(0,lit,-1),new T.Vector3(),new T.Vector3(w,land.sky,land.turned),shown,land.balance);
+  // A camera opens up as the light on level ground goes (sunBeam()), and a wall facing a low sun
+  // then rose above its noon brightness: 1.35 times at 13 degrees, where the Amado cliff at 16:00
+  // stood at L* 57 to 58, over sunlit cliffs in photos (40 to 56). The camera on the Sagres
+  // headland shows the same sunlit cliff at 17:00 (5 degrees) as at 14:00 (24): its brightest
+  // tenth at L* 71 and 68, its sky at 68 and 64. So on land the sun is held: a wall facing it stands
+  // at most as bright as one facing the sun of 25 degrees. The sea and its white water keep the
+  // light they were matched to in photos of a low sun.
+  const facingSun=Math.cos(Math.max(0,altitude)*Math.PI/180)*Y(all[5].toArray().map(x=>x*x));
+  const held=Math.min(1,Math.cos(25*Math.PI/180)/Math.max(facingSun,1e-3));
+  all.push(new T.Vector3(0,lit,-1),new T.Vector3(),new T.Vector3(w,land.sky,land.turned),shown,land.balance,
+    new T.Vector3(land.balance.x,land.balance.y*held,land.balance.z*held));
   return all;
 }
 // How land takes the light of the hour (daylight() in atmosphere). In photos of these beaches the
@@ -8044,6 +10456,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, rockFormat, load,
       uniform vec2 trainArc[17];
       uniform vec4 shelf[17],crossing;
       uniform float k,groupSpeed,interval,between;
+      ${bankShader}
       ${setShader}
       varying vec4 waveCoord;
       varying vec2 section;
@@ -8611,12 +11024,12 @@ function oceanScene(T, canvas, opened, createRenderer) {
     return map;
   }
   const volume=!matchMedia('(pointer:coarse)').matches;
-  const tiles=seaTiles(T,volume);
+  const {tiles,baked,hurry}=bakeSeaTiles(T,volume);
   const profileHeight=profileTexture(profileRows), profileRoller=profileTexture(profileRows);
   const localTint=hourLight(T,40,true,1);
   const mapTint=hourLight(T,40,true,1);
   const edgeProfile=profileTexture(1);
-  const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},heapTile:{value:tiles.heap},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
                     excursion:{value:0},alongshore:{value:0}};
   uniforms.lateral={value:0};
@@ -8796,13 +11209,13 @@ function oceanScene(T, canvas, opened, createRenderer) {
     }
   }
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
-  Object.assign(uniforms,{lipPlaces:{value:null},lipNormals:{value:null},lipWaters:{value:null},throws:{value:null}});
+  Object.assign(uniforms,{lipPlaces:{value:null},lipNormals:{value:null},lipWaters:{value:null},lipAbove:{value:null},throws:{value:null}});
   const lipShape=lipSheet(T,maps);
-  const lipMesh=new T.Mesh(lipShape,new T.ShaderMaterial({
-    uniforms,side:T.DoubleSide,extensions:{derivatives:true},
-    transparent:true,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:lipVertex+roughShader+`
+  const lipMain=lipVertex+roughShader+`
+    uniform float pixelHeight;
     varying vec4 jetWater, crest;
     varying float jetU, jetHere, sourceFoam, impactFoam, frontAge, section;
+    varying vec2 jetAbove;
     varying vec3 world, jetNormal, spilled;
     void main(){
       vec4 water;
@@ -8810,18 +11223,61 @@ function oceanScene(T, canvas, opened, createRenderer) {
       findRough();
       world=lipPoint(jetNormal,water,whole);
       // Over the stream it left in, not over the sheet it was drawn out to.
-      jetU=water.y/${(maps.rows-1).toFixed(1)};
+      jetU=position.y/${(maps.rows-1).toFixed(1)};
       float thick=texelFetch(lipPlaces,ivec2(position.xy),0).w;
-      jetWater=vec4(water.x,.30*water.y,thick,whole);
-      // Air is drawn in where the sheet is thin and tears.
-      crest=vec4(0.,.08+.50*smoothstep(.72,1.,jetU)+.55*(1.-smoothstep(.35,.98,whole))+.22*(1.-smoothstep(.008,.05,thick))*smoothstep(.2,.8,jetU),0.,1.);
+      // The tip stays at least 1.5 pixels thick, or further off it thins to a dark line that comes and goes.
+      vec4 eye=viewMatrix*vec4(world,1.);
+      float pixel=2.*max(.1,-eye.z)/(max(1.,pixelHeight)*projectionMatrix[1][1]);
+      world+=position.z*max(0.,1.5*pixel-thick)*smoothstep(.8,1.,jetU)*smoothstep(0.,.02,thick)*jetNormal;
+      // Metres along the crest and from the tip (gpu/lip.js), the same both ways: froth keeps its size.
+      jetWater=vec4(water.x,water.y,thick,whole);
+      // Air is drawn in where the sheet tears: its leading tenth, where it frays (lip.js), and water under a few
+      // millimetres. Sheets centimetres thick stay clear in flight (critics, 31 Dec 2026).
+      crest=vec4(0.,.08+.50*smoothstep(.90,1.,jetU)+.55*(1.-smoothstep(.35,.98,whole))+.22*(1.-smoothstep(.003,.008,thick))*smoothstep(.2,.8,jetU),0.,1.);
       sourceFoam=0.; frontAge=0.; section=0.; spilled=vec3(0.);
       impactFoam=.8*smoothstep(1.5,2.,water.w);
       jetHere=water.z;
+      // Its height over the face it lands on, in heights of its wave, for the fade into it, and its age as froth (gpu/lip.js).
+      jetAbove=texelFetch(lipAbove,ivec2(position.xy),0).xy;
+      // Once its tip has struck the water, the sheet just above it is struck as well, the lower the sooner: the landing's
+      // splash aerates it, white within .3 to .4 s of the impact, as the landing's white (one aeration). Clear until its
+      // own node landed, the curtain over the landed white stood as a clear pane inside the tongue (Tonel, trial e2:
+      // L* 73 inside 89; 007aan4: .04 to .25 H over the face, the white not yet climbed to it, its age -.5 s).
+      float struck=texelFetch(lipAbove,ivec2(int(position.x),${maps.rows-1}),0).y;
+      jetAbove.y=max(jetAbove.y,struck-.6*max(jetAbove.x,0.));
       gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
-    }`}));
+    }`;
+  const lipMesh=new T.Mesh(lipShape,new T.ShaderMaterial({
+    uniforms,side:T.DoubleSide,extensions:{derivatives:true},
+    transparent:true,depthWrite:false,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:lipMain}));
   lipMesh.frustumCulled=false;
+  // Clear water hides nothing behind it: drawn without depth after the far coast (renderOrder 2 and 3), so
+  // what lies behind keeps 1 - sheetOpacity of its light and is never cut out in the sheet's shape. Drops and
+  // spray, which write no depth either, come after it (4): drawn before, the sheet would cover those in front.
+  lipMesh.renderOrder=3.5;
   waterGroup.add(lipMesh);
+  // The body of the sheet, where it is thick and whole, is water seen from its near side: its depth is laid down first,
+  // without colour, so the clear sheet after it draws only its nearest layer there, lit through by its own thickness.
+  // Blended layer over layer in the order the columns are drawn, a curl seen end on stood in stripes a column apart at
+  // the tube's ends (Beliche, trial e2: stripe 4.4 to 5.7, gone with the sun through taken out, 007aan2; no change with
+  // its light smoothed over three columns, 007aan3). Its thin, torn, landing and edge-on parts stay blended, every layer.
+  // Pushed back by a step of depth, so that the nearest layer itself, drawn again, is never cut.
+  const lipBody=new T.Mesh(lipShape,new T.ShaderMaterial({
+    uniforms,side:T.DoubleSide,transparent:true,colorWrite:false,depthWrite:true,forceSinglePass:true,vertexShader:lipMain,
+    polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:2,
+    fragmentShader:`
+    varying vec4 jetWater;
+    varying float jetU, jetHere, impactFoam;
+    varying vec2 jetAbove;
+    varying vec3 world, jetNormal;
+    void main(){
+      float facing=abs(dot(normalize(jetNormal+vec3(0.,1.e-6,0.)),normalize(cameraPosition-world+vec3(0.,1.e-6,0.))));
+      if(jetWater.w<.97 || jetU<.15 || jetU>.8 || jetHere<.8 || jetAbove.x<.35 || impactFoam>.05 || jetWater.z<.04 || facing<.2) discard;
+      gl_FragColor=vec4(0.);
+    }`}));
+  lipBody.frustumCulled=false;
+  lipBody.renderOrder=3.45;
+  waterGroup.add(lipBody);
   const film=finish(T,renderer,volume);
   const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
   waterGroup.add(sea,deepSea,puffs);
@@ -8836,7 +11292,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   let lineup={bases:[],limit:0};
   const riders=new T.Group();
   reflected.add(riders);
-  const {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through} = makeRider(T,riders,uniforms,camera,volume);
+  const {paddle,stand,simplified,shoulderOf,crestAt,ridesOf,aboard,probe,felt,through,throwAt,parts:riderParts} = makeRider(T,riders,uniforms,camera,volume);
   const mirror = new T.PerspectiveCamera(), vp = new T.Matrix4();
   // Bushes are too small to be made out in the water's mirror.
   camera.layers.enable(1);
@@ -8933,7 +11389,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
     uniforms[name+'Depth']={value:depth};
     uniforms[name+'VP']={value:parts>1 ? matrices : matrices[0]};
     // Several maps lie side by side in one picture. The first clears it for all.
-    return (object,x=0,z=-29,span=half,part=0)=>{
+    return Object.assign((object,x=0,z=-29,span=half,part=0)=>{
       cam.position.copy(uniforms.sunDir.value).multiplyScalar(1300);
       cam.position.x+=x;
       cam.position.z+=z;
@@ -8960,7 +11416,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       renderer.render(object,cam);
       renderer.autoClear=true;
       renderer.region=null;
-    };
+    },{target});
   }
   const groundShadow=shadowPass('ground',530,volume ? 2048 : 1024,2), riderShadow=shadowPass('rider',42,512);
   // The breaking zone as the sun sees it: the swell, its lip and the bulk of
@@ -9000,7 +11456,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   const surf=renderer.simulate(T,renderer,{uniforms,maps,fine:volume,shade:{vp:()=>uniforms.swellVP.value,depth:()=>uniforms.swellDepth.value}});
   uniforms.foamFrame.value.set(field.x,field.z,field.width,field.depth);
   uniforms.throws.value=maps.throws;
-  ['lipPlaces','lipNormals','lipWaters'].forEach((name,i)=>uniforms[name].value=surf.sheet[i]);
+  ['lipPlaces','lipNormals','lipWaters','lipAbove'].forEach((name,i)=>uniforms[name].value=surf.sheet[i]);
   waterGroup.add(surf.spray);
   const riderAt=new T.Vector3(), extent=new T.Box3();
   const ashore=beachgoers(T,waterGroup,uniforms), life=streetLife(T,waterGroup,uniforms), ahead=new T.Vector3(), feet=new T.Vector3();
@@ -9322,15 +11778,19 @@ function oceanScene(T, canvas, opened, createRenderer) {
         fresh.push(kept.get(key));
       }
     });
+    const copies=fresh.slice();
     if (kept.size && !waterGroup.userData.linked) { waterGroup.userData.linked=true; fresh.push(waterGroup,casters,swellCaster); }
     if (!fresh.length) return;
+    // The same land mirrored in the water, and as the sun sees it.
+    fresh.push(...copies.map(o=>[o,targetView]));
+    if (land.geometry && !caster.userData.linked) { caster.userData.linked=true; fresh.push([new T.Mesh(land.geometry,caster.material),groundShadow.target]); }
     linking++;
     linked(fresh,()=>{ linking--; for (const o of kept.values()) o.geometry=undefined; });
   }
   // Compile without waiting for the graphics driver. A material that is gone meanwhile counts as done.
   function linked(objects,then) {
     const open=new Set();
-    for (const o of objects) for (const m of renderer.compile(o,camera,scene)) open.add(m);
+    for (const o of objects) for (const m of Array.isArray(o) ? renderer.compile(o[0],camera,scene,o[1]) : renderer.compile(o,camera,scene)) open.add(m);
     (function look() {
       for (const m of open) if (renderer.isReady(m)) open.delete(m);
       if (open.size) return setTimeout(look,16);
@@ -9564,10 +12024,12 @@ function oceanScene(T, canvas, opened, createRenderer) {
       compiled={done:false};
       updateImagery();
       // A visit that only looks at the map does not wait for the water.
-      const all=[coast ? scene : overview.region,sky,veil.mesh,...film.passes];
+      const all=[coast ? scene : overview.region,sky,...offscreen,...coast ? [[coast,targetView]] : []];
       linked(all,()=>{ compiled.done=true; });
     }
-    return compiled.done && !linking && (!awaiting.size || ms-born>6000);
+    const rest=compiled.done && !linking && (!awaiting.size || ms-born>6000);
+    if (rest && !baked()) hurry();
+    return rest && baked();
   }
   function reveal() {
     // Wait until the graphics card has finished this picture.
@@ -9614,7 +12076,17 @@ function oceanScene(T, canvas, opened, createRenderer) {
       blending=overview.blendUplands(ms,reduce.matches) || near!==(wantsDetail ? 1 : 0);
       const budget=moving && (near>0 || flight) ? pixelBudget : most;
       // Computers draw the scene with what they manage and put the picture together at the size of
-      // the screen, up to twice as large each way (finish()). Phones have the pixels to spare.
+      // the screen, up to twice as large each way (finish()). A phone draws it with what it manages too
+      // and enlarges it to every pixel of its screen in the develop pass, sharply: left to the browser
+      // the enlargement was soft, and at 2 of an iPhone's 3 pixels a side (less when it falls behind)
+      // ripples, shoulder and the far sea came out smeared.
+      // A phone draws up to all 3 of its pixels a side; only its budget holds it back. At 2.1 an iPhone
+      // drew 70% of its pixels a side even at the full budget. On the Mac's card all of a 390 x 644 view
+      // costs a phone a fifth to a quarter more per picture (Zavial, Amado and Arrifana: 8.9 to 10.7 ms,
+      // 9.5 to 12.3, 10.6 to 12.6 in the render kit, whose times run about 6 times a real window's), and
+      // the fine ripples come back: 1.6 to 1.75 times the detail (Laplacian) over the frame.
+      // Phones draw at most 2.1 pixels a side, and the canvas is the size drawn, as on the live page: a canvas at all 3
+      // pixels would run develop and the films at 2.26 M pixels outside the budget (not yet timed on a real phone).
       const native=Math.min(devicePixelRatio,2.1), sharpness=Math.min(native,Math.sqrt(budget/(w*h)));
       const scale=volume ? Math.min(native,2*sharpness,Math.sqrt(most/(w*h))) : sharpness;
       // So close to the screen's own size drawing all of it beats enlarging.
@@ -9633,7 +12105,8 @@ function oceanScene(T, canvas, opened, createRenderer) {
       // Only pictures of a beach at rest add up. Else the full detail would flicker.
       const settled=near===1 && moving && shot.eye.distanceTo(camera.position)<1.e-3 && shot.turn.angleTo(camera.quaternion)<1.e-4;
       crisp+=((settled ? 1 : .4)-crisp)*Math.min(1,6*dt);
-      const finer=[share**-crisp,share**(-.5*crisp)];
+      // Finer textures only where the pictures add up (computers at rest). A phone takes each as it is.
+      const finer=volume ? [share**-crisp,share**(-.5*crisp)] : [1,1];
       const active=near<1 && overview.preview(view,uniforms.clock.value,rows);
       if (preview!==active) $('scene').classList.toggle('waves',active);
       preview=active;
@@ -9686,7 +12159,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       camera.updateMatrixWorld();
       if (S.overview && !idle) { $('toCoast').hidden=fitted; overview.draw(w,h,view.r); }
       if (S.overview ? !idle : swellMap.on) overview.swell(w,h,view,S.overview,moving);
-      lipCaster.visible=lipMesh.visible=uniforms.face.value>1 && uniforms.pitching.value>0 && uniforms.incidence.value.y>=.3;
+      lipCaster.visible=lipMesh.visible=uniforms.face.value>1 && uniforms.lipAny.value>0 && uniforms.incidence.value.y>=.3;
       puffs.visible=uniforms.face.value>.35 && camera.position.lengthSq()<260*260;
       surf.spray.visible=uniforms.face.value>.25;
       uniforms.cloudSteps.value=budget<800000 ? 3 : 5;
@@ -9735,7 +12208,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       const keep=moving && !flight && ticked>0 && ticked<.06 ? .45*Math.exp(-ticked/.036)*Math.exp(-swung*9) : 0;
       shot.time=uniforms.clock.value;
       shot.eye.copy(camera.position);
-      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value,2+1.6*uniforms.face.value);
+      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value,2+1.6*uniforms.face.value,moving && (waterGroup.visible || preview) ? 1.5 : 0);
       // Take back the part of a pixel that begin() moved the camera, for all that is not drawn.
       camera.updateProjectionMatrix();
       if (veil.left>0) {
@@ -10177,22 +12650,29 @@ function oceanScene(T, canvas, opened, createRenderer) {
   // the picture, early in the set, when the water in front is still clean. Without a ride the highest wave.
   function bestWave() {
     const {clock,omega,interval,setPlan,setHeights,face}=uniforms, period=2*Math.PI/omega.value, plan=setPlan.value, kept=clock.value;
-    const shot=shots.get(heading().key), box=S.stage;
+    // On a desk there is no stage (homePose() solves none): the picture less its margins and the card.
+    const shot=shots.get(heading().key), box=stageBox();
     // A small wave shows once it breaks, a big one already as it stands up.
     const rises=clamp(1.2-.5*face.value,-1.2,1);
-    let best={score:-Infinity,time:0};
-    const offer=(score,time)=>{ if (score>best.score+1e-6) best={score,time}; };
+    const offers=[];
+    const offer=(score,time,wave,rider)=>{ offers.push({score,time,wave,rider}); };
+    // A far camera (a 2 m face under 6 % of the picture high at its middle distance) does not prefer the first wave
+    // of a set: the clean water in front of it leaves the picture empty, and a later one has the white of the waves
+    // before it breaking in front (Zavial on a desk, 1 Jan 15:00; lead, r7g trial 007bb1).
+    const far=!!shot?.near && 2*shot.head/stageBox().h<.06;
     for (let set=0;set<(plan[20] ? 10 : 1);set++) for (let i=0;i<(plan[20] ? plan[2*set+1]-plan[2*set]+1 : 3) && i<4;i++) {
       const wave=(plan[20] ? plan[2*set] : 0)+i, time=wave*period+2;
       const height=groupHeight(wave*period,omega.value,interval.value,plan,setHeights.value,1,1,smoothstep);
       clock.value=time+1;
       paddle(lineup);
       const riders=lineup.riders.filter(r=>r.t>-1 && r.t<r.ride).map(r=>({...r,zero:clock.value-r.t}));
-      // Without a ride worth showing, a wave that everybody lets pass.
-      offer(3*height-.6*i-20-(riders.length ? 5 : 0),time+(moving ? rises : peelTime));
+      // Without a ride worth showing, a wave that everybody lets pass. One that throws: the highest of them, late in
+      // its set as well, when the white of the ones before lies in front (Arrifana 31 Dec 11:00: the first and smaller
+      // wave of a set opened on clean water, its lip a speck far out; lead, r7f trial 007ba).
+      offer(3*height-(far ? 0 : .6*i)-20-(riders.length ? 5 : 0)+(throwsAt(uniforms,wave) ? 6*height+(far ? 0 : .6*i) : 0),time+(moving ? rises : peelTime),wave);
       for (const r of riders) {
         if (r.wipe) continue;
-        let score=3*height-.8*i-(riders.some(o=>o.wipe) ? 1.5 : 0), from=0, last=0, green=0;
+        let score=3*height-(far ? 0 : .8*i)-(riders.some(o=>o.wipe) ? 1.5 : 0), from=0, last=0, green=0;
         for (const at of rideTimes) if (at<r.ride-.2) {
           clock.value=r.zero+at;
           paddle(lineup);
@@ -10220,11 +12700,168 @@ function oceanScene(T, canvas, opened, createRenderer) {
         if (last>from) score+=2.5;
         // A small wave that closes at once shows nothing but foam on flat water.
         if (r.height<.9 && green<.7) continue;
-        offer(score,r.zero+(moving ? .3 : Math.min(1.4,.45*r.ride)));
+        offer(score,r.zero+(moving ? .3 : Math.min(1.4,.45*r.ride)),wave,r);
       }
     }
+    // A wave that throws comes first: on a day whose set waves throw, the page opens on one of them, with its lip in
+    // the air (throwMoment()), as much as its lip shows in the picture (throwSeen()). A lip that throws only far off,
+    // a speck at the point, counts little (Zavial 1 Jan 15:00: a rider's take-off 150 m out won over a wave that
+    // broke in front of the camera; lead, r7g trial 007bb1). The best few of each kind are looked at.
+    // Each is timed twice: with its lip just behind the rider, and where its lip shows biggest in the picture.
+    let best={score:-Infinity,time:0};
+    offers.sort((a,b)=>b.score-a.score);
+    let ridden=0, alone=0;
+    const free=new Map();
+    for (const o of offers) {
+      let {score,time}=o;
+      if (throwsAt(uniforms,o.wave) && (o.rider ? ridden++<3 : alone++<3)) {
+        if (!free.has(o.wave)) { const t=throwMoment({wave:o.wave}); free.set(o.wave,t==null ? null : {time:t,seen:throwSeen(o.wave,t)}); }
+        let seen=0;
+        const own=o.rider ? throwMoment(o) : undefined, loose=free.get(o.wave);
+        if (own!=null) { time=own; seen=throwSeen(o.wave,own); }
+        if (loose && loose.seen>seen) ({time,seen}=loose);
+        score+=40*seen;
+      }
+      if (score>best.score+1e-6) best={...o,score,time};
+    }
+    if (best.wave!=null) best.time=breakingMoment(best);
     clock.value=kept;
     return best.time;
+  }
+  // The moment the first picture shows, once the wave is chosen: its break under way. Of the next 3.5 s from the
+  // moment found in bestWave(), the one with the most of the crest in the picture white, up to a third of it (the lip
+  // has come down, or the crest spills), not all of it, with the lip still in the air where the wave throws, and a
+  // surfer in the picture: the rider still on the face ahead of the white where there is one. Opened on the lip
+  // leaving alone, the first picture of Tonel (31 Dec 16:30, 2 m faces) was a smooth green hump with no white at all,
+  // Arrifana's (11:00, 1.3 m) a speck of splash, and Beliche's (1.1 m) a green strip, though all of them broke in the
+  // second that followed (critic, trial c2). A moving scene opens half a second before the time it is given.
+  function breakingMoment({wave,time,rider}) {
+    const {clock}=uniforms, early=moving ? .5 : 0, throws=throwsAt(uniforms,wave), shot=shots.get(heading().key), box=stageBox();
+    const seen=(x,z)=>{
+      if (!shot?.near) return true;
+      const [u,v]=inShot(shot,box,x,.9,riderZ(uniforms,x,z));
+      return u>=box.left && u<=box.right && v>=0 && v<=box.bottom;
+    };
+    // A small wave (a face under 1.2 m, whose lip is soft: engine/character.py) breaks as a white seam along its crest
+    // that thickens as it runs down the face, so without a rider to read it by it shows once most of the crest in the
+    // picture is white, not a third. Beliche on a phone (31 Dec 17:00, 1.1 m) opened with 44 % of its crest white by
+    // crestAt(), and the picture showed a green strip with a seam: 1.8 to 7.3 % white in the wave (trial d2a).
+    const small=!rider && uniforms.face.value<1.2, most=small ? .85 : .3, over=small ? .95 : .7;
+    let pick=null;
+    for (let at=0;at<=3.5;at+=.25) {
+      const d=time-early+at, white=whiteSeen(wave,d);
+      let score=2*smooth01((white-.04)/(most-.04))-2*smooth01((white-over)/.25)-.1*at+(throws ? 1.5*throwSeen(wave,d) : 0);
+      clock.value=d;
+      paddle(lineup);
+      if (rider) {
+        const now=lineup.riders.find(o=>o.wave===rider.wave && o.right===rider.right);
+        score+=now && !now.wipe && now.t<now.ride && shoulderOf(now).ahead>.5 && seen(now.x,now.z) ? 1 : -1;
+      } else score+=lineup.people.some(p=>!p.ashore && seen(p.x,p.z)) ? .5 : 0;
+      if (!pick || score>pick.score+1e-6) pick={score,time:d+early};
+    }
+    return pick.time;
+  }
+  // How much of the crest of wave n in the picture is white at `time`, 0 to 1: each column of it by how big it shows.
+  function whiteSeen(wave,time) {
+    let white=0, all=0;
+    for (let x=-96;x<=96;x+=4) {
+      const crest=crestAt(x,time,wave);
+      if (crest.height<.3*uniforms.face.value) continue;
+      const {size,inside}=lipInShot(x,time,wave,crest.height);
+      if (inside) { white+=size*crest.white; all+=size; }
+    }
+    return all ? white/all : 0;
+  }
+  // The free part of the picture, as the camera was solved for it (homePose()).
+  function stageBox() {
+    return S.stage ?? {w:canvas.clientWidth,h:canvas.clientHeight,left:16,right:canvas.clientWidth-16,roof:0,bottom:.8*canvas.clientHeight};
+  }
+  // How big a lip at x shows, against a lip a face high where the picture is focused (1 there, .4 at 2.5 times the
+  // distance), and where it stands in the picture: in its free part, in the middle two thirds of it, and how far off
+  // its middle.
+  function lipInShot(x,time,wave,H) {
+    const shot=shots.get(heading().key), box=stageBox();
+    if (!shot?.near) return {size:H/uniforms.face.value,inside:true,middle:true,off:Math.abs(x)/24};
+    const [u,v,nearer]=inShot(shot,box,x,.9,riderZ(uniforms,x,-crestAt(x,time,wave).d)), inside=u>=box.left && u<=box.right && v>=0 && v<=box.bottom;
+    return {size:H/uniforms.face.value*nearer,inside,middle:inside && Math.abs(u-box.w/2)<=box.w/3,off:Math.abs(u-box.w/2)/(box.w/2)+(inside ? 0 : 1)};
+  }
+  // Whether the lip at x peels: 1 where a column 6 m to one side threw a good while before it or has yet to throw,
+  // 0 where both sides threw with it, a wall that closes out (Amado 31 Dec 16:30, with the forecast's .36 of close-outs:
+  // the page opened on one, 24 m letting go in half a second).
+  function peels(x,wave,time,lip) {
+    let apart=0;
+    for (const q of [-6,6]) {
+      const o=throwAt(x+q,wave,time);
+      apart=Math.max(apart,!o || o.w<.5 ? 1 : Math.abs(o.t-lip.t));
+    }
+    return smoothstep(apart,.25,.6);
+  }
+  // How well the lip of wave n shows at `time`: 1 where a column in the air (its tip out, not yet landed) peels in the
+  // free part of the picture, 1.6 times as big as a face-high lip where the picture is focused (nearer the camera),
+  // half of it at that size, a third of that at the edge, outside the middle two thirds, and little for a speck at the
+  // point (Zavial 1 Jan 15:00 on a desk: the lip of a take-off at the far point, 4 % of the picture high, won over a
+  // wave that threw in front of the camera).
+  function throwSeen(wave,time) {
+    let seen=0;
+    for (let x=-96;x<=96;x+=6) {
+      const lip=throwAt(x,wave,time);
+      if (!lip || lip.w<.5 || lip.t<.3 || lip.t>1.1) continue;
+      const {size,inside,middle}=lipInShot(x,time,wave,lip.H);
+      if (inside) seen=Math.max(seen,lip.w*smoothstep(size,.3,1.6)*(middle ? 1 : 1/3)*peels(x,wave,time,lip));
+    }
+    return seen;
+  }
+  // The moment a throwing wave shows best: its lip halfway down from the crest (the tip leaves at .26 and lands
+  // at 1), just behind the rider, who is still on the open face ahead of it. Without a rider, at the column nearest
+  // the middle of the picture. Undefined when there is no such moment: then the wave opens as any other.
+  function throwMoment({wave,rider}) {
+    const {clock}=uniforms, half=.63;
+    if (rider) {
+      let pick=null;
+      for (let at=.15;at<Math.min(rider.ride-.3,4.5);at+=.1) {
+        clock.value=rider.zero+at;
+        paddle(lineup);
+        const now=lineup.riders.find(o=>o.wave===rider.wave && o.right===rider.right);
+        if (!now || now.wipe) continue;
+        const way=now.right ? 1 : -1, here=throwAt(now.x,wave,clock.value);
+        if (shoulderOf(now).ahead<.5 || here && here.w>.2 && here.t>.15) continue;
+        for (const gap of [1.5,3,4.5]) {
+          const lip=throwAt(now.x-way*gap,wave,clock.value);
+          if (!lip || lip.w<.5) continue;
+          const miss=Math.abs(lip.t-half)+.03*gap;
+          if (!pick || miss<pick.miss) pick={miss,time:clock.value};
+        }
+      }
+      return pick && pick.miss<.3 ? pick.time : undefined;
+    }
+    // Without a rider: the moment a column's lip is half down while that column throws in full (w), as near the
+    // middle of the picture as may be, with as much of the crest beside it in the air or landed. Timed from the lip's
+    // age at the crest's own moment alone, the first column from the middle that threw opened 2.1 s early at Arrifana
+    // (31 Dec 11:00), before the wave had reached its bank there: a thin dark line with a speck of white.
+    // Along all of the crest: on a far camera the middle of the line-up can lie at the edge of the picture (Zavial on a
+    // desk, 1 Jan 15:00), and the biggest lip in it counts most. The moment each column is half down, found by halving.
+    const crest=wave*2*Math.PI/uniforms.omega.value+2;
+    let pick=null;
+    for (let x=-96;x<=96;x+=6) {
+      let b=null;
+      for (let dt=-16;dt<=8;dt++) { const l=throwAt(x,wave,crest+dt); if (!l) break; if (l.t>=half) { b=dt; break; } }
+      if (b==null || b===-16) continue;
+      let a=b-1;
+      for (let k=0;k<5;k++) { const m=(a+b)/2, l=throwAt(x,wave,crest+m); if (l && l.t>=half) b=m; else a=m; }
+      const time=crest+b, lip=throwAt(x,wave,time);
+      if (!lip || lip.w<.5) continue;
+      const {size,off}=lipInShot(x,time,wave,lip.H);
+      let beside=0;
+      for (const q of [-6,-3,3,6]) { const o=throwAt(x+q,wave,time); if (o && o.w>.5 && o.t>.26) beside++; }
+      // And with the peel still to come: metres of crest within 30 m that will throw but have not yet, so the page
+      // opens as the tube sets off along the crest, not as it ends (Arrifana 31 Dec 11:00, with the peel that follows
+      // the bar: its tube ran 3 to 4 s each way, and the page opened on its last half second).
+      let ahead=0;
+      for (let q=-30;q<=30;q+=3) if (q) { const o=throwAt(x+q,wave,time); if (o && o.w>.5 && o.t<.26 && o.t>-8) ahead+=3; }
+      const miss=.5*off-.05*beside-.6*smoothstep(size,.3,1.6)-.4*peels(x,wave,time,lip)-.3*smoothstep(ahead,0,18);
+      if (!pick || miss<pick.miss) pick={miss,time};
+    }
+    return pick?.time;
   }
   // Whether the feet of somebody at this place of the scene stand behind the card or below it.
   function behindCard(x,y,z) {
@@ -10333,6 +12970,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
     const tangent = bankTangent(arc,width);
     uniforms.bankSlope.value=tangent;
     uniforms.incidence.value.set(Math.sin(theta)+normal*tangent,normal,.2+.8*clamp(spread/15,0,1));
+    uniforms.sectionBands.value=sectionBandsFor(spot,Math.sin(theta)+normal*tangent,normal);
     const offset = crossing?.offset ?? offshoreDistance(section,uniforms.tide.value,h[0]);
     if (!fresh && !changed) {
       // The camera keeps its place in front of the break, which moves with the tide.
@@ -10459,6 +13097,8 @@ function oceanScene(T, canvas, opened, createRenderer) {
   scenery.flying=()=>!!flight && visible && !document.hidden;
   // Everything but the land is known already. Let the graphics driver compile it
   // while the land is built, which takes about as long.
-  linked([scene,sky,veil.mesh,...film.passes],()=>{});
+  // Passes into pictures of their own go with their picture: the first picture would make them while the page waits.
+  const offscreen=[[veil.mesh,null],...film.passes,...maps.parts,...riderParts,[casters,groundShadow.target],[swellCaster,swellShadow.target],[riders,riderShadow.target],[riders,riderView]];
+  linked([scene,sky,...offscreen],()=>{});
   return scenery;
 }
