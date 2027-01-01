@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-01 21:26 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 21:27 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:00 | 21:26 | 183 GB | 0 %, 1 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:00 | 21:27 | 183 GB | 0 %, 1 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **000-2131-ride-grade-translate** 1 of 1, shaders, since 21:26, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -23,6 +23,7 @@ Nothing.
 - 007ct-close-facets-s8: 0 of 3 parts
 - 007cs-age-main: 0 of 7 parts
 - 000-2112-sky-chroma: 0 of 3 parts
+- 000-2131-ride-grade-translate: 0 of 1 parts
 - 007cj-face-rough: 0 of 2 parts
 - 007cu-wavecheck-back-base: 0 of 1 parts
 - 007cv-wavecheck-back: 0 of 1 parts
@@ -36,6 +37,7 @@ Nothing.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-2131-ride-grade-translate | 01-01 21:27 | 95 s | 1/1 ok, JOBS 6, adapter ?/? | not yet |
 | 007ck-swell-backs | 01-01 21:09 | 2 min | 46/46 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s | not yet |
 | 000-2112-sky-chroma | 01-01 21:08 | 61 s | 26/26 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | not yet |
 | 007acb-foam-lean | 01-01 20:51 | 10 s | 47/47 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | not yet |
@@ -45,4 +47,3 @@ Nothing.
 | 007cu-wavecheck-back-base | 01-01 20:48 | 39 s | FAILED, see FAILED.txt | not yet |
 | 007cs-age-main | 01-01 20:40 | 2 min | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 7.0 s | not yet |
 | 007ct-close-facets-s8 | 01-01 20:40 | 2 min | 19/19 ok, JOBS 6, adapter apple/metal-3, render mean 8.4 s | not yet |
-| 007cj-face-rough | 01-01 19:58 | 2 min | 17/17 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | not yet |
