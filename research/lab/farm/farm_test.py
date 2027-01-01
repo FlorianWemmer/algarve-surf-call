@@ -121,7 +121,7 @@ class Bed:
     def complete(self, *ids):
         """Each of these is on the branch exactly once: one first commit, one last."""
         for i in ids:
-            mine = [m for m in self.log() if re.match(rf"Renders: {re.escape(i)} on ", m)]
+            mine = [m for m in self.log() if re.match(rf"Renders: {re.escape(i)} on ", m) and not re.search(r", files \d+ to \d+ of ", m)]      # pieces of a part on a weak line
             single = [m for m in mine if "part" not in m.split("(")[0]]; first = [m for m in mine if ", part 1 (" in m]; last = [m for m in mine if ", last part (" in m]
             assert len(single) + len(first) == 1 and len(single) + len(last) == 1, f"{i}: {mine}"
             assert f"renders/{i}/results.json" in self.files(), i
@@ -303,6 +303,14 @@ def case_network():
     b.jobs(**{"007a": 3, "007b": 1}); w.start(); until("pushes refused", lambda: w.log().count("push failed") >= 1); b.jobs(**{"0002-ship": 1}); until("a done while its pictures wait", lambda: "007a" in b.done())
     until("all up", lambda: b.up("007a", "007b", "0002-ship")); b.complete("007a", "007b", "0002-ship"); o = [re.search(r"Renders: (\S+)", m)[1] for m in b.log() if "Renders" in m]
     assert o[0] == "0002-ship" and o[-1] == "007b", f"the ship candidate goes up first, then in order: {o}"; assert len(n.read_text().split()) == 4 and [b.starts().count(i) for i in ("007a", "007b")] == [1, 1]
+
+def case_weak():
+    """A line too weak for a whole part: it goes up in pieces, complete, and "last part" is said only at the end."""
+    b = Bed("weak", CHUNK=10**7); w = b.worker(); hook = b.remote / "hooks/pre-receive"
+    hook.write_text(f'#!/bin/bash\nread a b ref; if [ "$ref" = refs/heads/{farm.RENDERS} ] && [ $(git diff-tree -r --root --name-only --no-commit-id $b | wc -l) -gt 3 ]; then echo "The requested URL returned error: 408"; exit 1; fi\n'); hook.chmod(0o755)
+    b.jobs(**{"007a": 6}); w.start(); until("first pieces", lambda: any("files 1 to" in m for m in b.log())); w.kill(); w.start(); until("up", lambda: b.up("007a")); b.complete("007a")
+    m = [x for x in b.log() if "Renders: 007a" in x]; assert len(m) >= 3 and ", files " not in m[-1] and all(re.search(r"GPU, files \d+ to \d+ of \d+ \(", x) for x in m[:-1]), m
+    here = {"renders/007a/" + rel for _, rel, _ in farm.our_files(w.work / "out/007a")}; there = {f for f in b.files() if f.startswith("renders/007a/")}; assert here == there and len(here) > 6, here ^ there
 
 def case_refused():
     """The state branch cannot be written for a while: no file starts without its claim, and no try is counted."""
