@@ -1,0 +1,106 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "build": "origin/gpu/foam-along-trial",
+   "name": "d21s15-phone3-beliche",
+   "route": "beliche?dq=21&as=15",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "d21s15/phone3/beliche.png"
+  },
+  {
+   "build": "origin/gpu/foam-along-trial",
+   "name": "d21s15-desk-arrifana",
+   "route": "arrifana?h=11&dq=21&as=15",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "d21s15/desk/arrifana.png"
+  },
+  {
+   "build": "origin/gpu/foam-along-trial",
+   "name": "d21s35-phone3-beliche",
+   "route": "beliche?dq=21&as=35",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "d21s35/phone3/beliche.png"
+  },
+  {
+   "build": "origin/gpu/foam-along-trial",
+   "name": "d21s35-desk-arrifana",
+   "route": "arrifana?h=11&dq=21&as=35",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "d21s35/desk/arrifana.png"
+  },
+  {
+   "build": "origin/gpu/foam-along-trial",
+   "name": "d22-phone3-beliche",
+   "route": "beliche?dq=22",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "d22/phone3/beliche.png"
+  },
+  {
+   "build": "origin/gpu/foam-along-trial",
+   "name": "d22-desk-arrifana",
+   "route": "arrifana?h=11&dq=22",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "d22/desk/arrifana.png"
+  },
+  {
+   "build": "origin/gpu/foam-along-trial",
+   "name": "d23-phone3-beliche",
+   "route": "beliche?dq=23",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "d23/phone3/beliche.png"
+  },
+  {
+   "build": "origin/gpu/foam-along-trial",
+   "name": "d23-desk-arrifana",
+   "route": "arrifana?h=11&dq=23",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "d23/desk/arrifana.png"
+  },
+  {
+   "build": "origin/gpu/foam-along-trial",
+   "name": "d24s15-phone3-beliche",
+   "route": "beliche?dq=24&as=15",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "d24s15/phone3/beliche.png"
+  },
+  {
+   "build": "origin/gpu/foam-along-trial",
+   "name": "d24s15-desk-arrifana",
+   "route": "arrifana?h=11&dq=24&as=15",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "d24s15/desk/arrifana.png"
+  },
+  {
+   "build": "origin/gpu/foam-along-trial",
+   "name": "d24s35-phone3-beliche",
+   "route": "beliche?dq=24&as=35",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "d24s35/phone3/beliche.png"
+  },
+  {
+   "build": "origin/gpu/foam-along-trial",
+   "name": "d24s35-desk-arrifana",
+   "route": "arrifana?h=11&dq=24&as=35",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "d24s35/desk/arrifana.png"
+  }
+ ]
+}
