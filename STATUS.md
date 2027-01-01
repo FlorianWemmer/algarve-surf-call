@@ -1,51 +1,53 @@
 # Render farm
 
-Written 2027-01-01 23:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 23:17 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:16 | 170 GB | 43 %, 63 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:17 | 171 GB | 63 %, 62 % | working |
 
 ## Running (6)
 
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:57, mac-metal-ae13
-- **000-0-1-2248-lip-crater** 40 of 40, pictures, since 23:08, mac-metal-ae13
-- **000-0-1-2249-lip-cavity** 35 of 35, pictures, since 23:08, mac-metal-ae13
+- **000-0-1-2248-lip-crater** 40 of 40, shaders, since 23:08, mac-metal-ae13
+- **000-0-1-2249-lip-cavity** 35 of 35, shaders, since 23:08, mac-metal-ae13
 - **000-0-1-2312-lip-cav2** 35 of 35, shaders, since 23:09, mac-metal-ae13
-- **000-0-2258-aerial-v2** 133 of 133 LARGE, pictures, since 23:11, mac-metal-ae13
-- **000-0-0-231500-xl-foamlook-c3m** 0 of 1, pictures, since 23:15, mac-metal-ae13
+- **000-0-2258-aerial-v2** 133 of 133 LARGE, shaders, since 23:11, mac-metal-ae13
+- **000-0-0-231500-xl-foamlook-c3m** 1 of 1, shaders, since 23:15, mac-metal-ae13
 
-## Waiting (18), in order
+## Waiting (20), in order
 
 1. 000-0-1-2315-sand: 29 pictures
-2. 000-0-2258-t37-holes: 5 pictures
-3. 000-0-2259-shoulder-ease: 78 pictures LARGE
-4. 000-0-2300-shoulder-cuts2: other
-5. 000-0-2320-translate-film-ride4: other
-6. 000-2217-shoulder-ids: 83 pictures LARGE
-7. 000-2221-lcol-g: 90 pictures LARGE
-8. 000-2226-grey-meas: 30 pictures
-9. 000-2227-foamlook-8: 132 pictures LARGE
-10. 000-2236-cinema-barrels-m2235: 12 pictures
-11. 000-2237-cinema-film-m2235: 21 pictures
-12. 000-2247-aerial-beliche: 112 pictures LARGE
-13. 000-2250-cinema-frame2: 28 pictures
-14. 000-2302-cinema-shore3: 6 pictures
-15. 000-2310-barrel-ref-fine: other
-16. 000-2318-peel-c-gate: 64 pictures LARGE
-17. 000-2321-reform-gate: 64 pictures LARGE
-18. 007dn-holes-proof: 42 pictures
+2. 000-0-1-2321-reform-gate: 64 pictures LARGE
+3. 000-0-2258-t37-holes: 5 pictures
+4. 000-0-2259-shoulder-ease: 78 pictures LARGE
+5. 000-0-2300-shoulder-cuts2: other
+6. 000-0-2320-translate-film-ride4: other
+7. 000-0-2325-tube-flap: 5 pictures
+8. 000-2217-shoulder-ids: 83 pictures LARGE
+9. 000-2221-lcol-g: 90 pictures LARGE
+10. 000-2226-grey-meas: 30 pictures
+11. 000-2227-foamlook-8: 132 pictures LARGE
+12. 000-2236-cinema-barrels-m2235: 12 pictures
+13. 000-2237-cinema-film-m2235: 21 pictures
+14. 000-2247-aerial-beliche: 112 pictures LARGE
+15. 000-2250-cinema-frame2: 28 pictures
+16. 000-2302-cinema-shore3: 6 pictures
+17. 000-2310-barrel-ref-fine: other
+18. 000-2316-foamlook-rhythm: 108 pictures LARGE
+19. 000-2318-peel-c-gate: 64 pictures LARGE
+20. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
-- 000-0-1-2308-reform-track: 12 of 33 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0-1-2308-reform-track | 01-01 23:15 | 5 min | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 55.0 s | not yet |
+| 000-0-1-2308-reform-track | 01-01 23:15 | 5 min | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 55.0 s | yes |
 | 000-0-2252-shoulder-gate | 01-01 23:11 | 6 min | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 6.7 s | yes |
 | 000-0-0-225757-xl-sea-seethrough | 01-01 23:09 | 2 min | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0-225757-xl-sea-seethrough | 01-01 23:09 | 4 min | 1/1 ok, JOBS 6, adapter ?/? | yes |

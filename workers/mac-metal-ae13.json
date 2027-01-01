@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:16:31Z",
- "free_gb": 170,
- "gpu_now": 43,
- "gpu_10min": 63,
+ "beat": "2027-01-01T23:17:05Z",
+ "free_gb": 171,
+ "gpu_now": 63,
+ "gpu_10min": 62,
  "hold": null,
  "running": [
   {
@@ -20,7 +20,7 @@
   {
    "id": "000-0-1-2248-lip-crater",
    "since": "2027-01-01T23:08:02Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 40,
    "total": 40,
    "large": false,
@@ -29,7 +29,7 @@
   {
    "id": "000-0-1-2249-lip-cavity",
    "since": "2027-01-01T23:08:10Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 35,
    "total": 35,
    "large": false,
@@ -47,7 +47,7 @@
   {
    "id": "000-0-2258-aerial-v2",
    "since": "2027-01-01T23:11:06Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 133,
    "total": 133,
    "large": true,
@@ -56,19 +56,13 @@
   {
    "id": "000-0-0-231500-xl-foamlook-c3m",
    "since": "2027-01-01T23:15:24Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-0-1-2308-reform-track",
-   "up": 12,
-   "parts": 33
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }

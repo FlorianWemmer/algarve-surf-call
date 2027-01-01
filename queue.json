@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:16:31Z",
- "disk_free_gb": 170,
+ "updated": "2027-01-01T23:17:05Z",
+ "disk_free_gb": 171,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:16:31Z",
-   "free_gb": 170,
-   "gpu_now": 43,
-   "gpu_10min": 63,
+   "beat": "2027-01-01T23:17:05Z",
+   "free_gb": 171,
+   "gpu_now": 63,
+   "gpu_10min": 62,
    "hold": null
   }
  ],
@@ -27,7 +27,7 @@
   {
    "id": "000-0-1-2248-lip-crater",
    "since": "2027-01-01T23:08:02Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 40,
    "total": 40,
    "large": false,
@@ -37,7 +37,7 @@
   {
    "id": "000-0-1-2249-lip-cavity",
    "since": "2027-01-01T23:08:10Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 35,
    "total": 35,
    "large": false,
@@ -57,7 +57,7 @@
   {
    "id": "000-0-2258-aerial-v2",
    "since": "2027-01-01T23:11:06Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 133,
    "total": 133,
    "large": true,
@@ -67,8 +67,8 @@
   {
    "id": "000-0-0-231500-xl-foamlook-c3m",
    "since": "2027-01-01T23:15:24Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -82,6 +82,17 @@
    "total": 30,
    "pictures": 29,
    "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-1-2321-reform-gate",
+   "kind": "pictures",
+   "total": 65,
+   "pictures": 64,
+   "large": true,
    "exclusive": false,
    "needs": [
     "metal"
@@ -129,6 +140,17 @@
    "exclusive": false,
    "needs": [
     "cpu"
+   ]
+  },
+  {
+   "id": "000-0-2325-tube-flap",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 5,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
    ]
   },
   {
@@ -242,10 +264,10 @@
    ]
   },
   {
-   "id": "000-2318-peel-c-gate",
+   "id": "000-2316-foamlook-rhythm",
    "kind": "pictures",
-   "total": 66,
-   "pictures": 64,
+   "total": 112,
+   "pictures": 108,
    "large": true,
    "exclusive": false,
    "needs": [
@@ -253,9 +275,9 @@
    ]
   },
   {
-   "id": "000-2321-reform-gate",
+   "id": "000-2318-peel-c-gate",
    "kind": "pictures",
-   "total": 65,
+   "total": 66,
    "pictures": 64,
    "large": true,
    "exclusive": false,
@@ -275,14 +297,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-0-1-2308-reform-track",
-   "up": 12,
-   "parts": 33,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T23:15:24Z",
@@ -293,7 +308,8 @@
    "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 55.0 s",
    "failed": null,
    "parts": 33,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "8bb5f9fa81932e6b00aec68942efef2c0fa2c2f1",
    "id": "000-0-1-2308-reform-track"
   },
   {
