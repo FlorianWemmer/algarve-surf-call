@@ -1,23 +1,24 @@
 # Render farm
 
-Written 2027-01-01 21:48 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 21:49 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 21:48 | 190 GB | 86 %, 89 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 21:49 | 190 GB | 83 %, 87 % | working |
 
 ## Running (3)
 
 - **007acd-foam-ids** 16 of 16, shaders, since 21:46, mac-metal-ae13
-- **007cn-swell-backs-gate** 26 of 33, pictures, since 21:46, mac-metal-ae13
-- **007cx-lip-split** 30 of 134 LARGE, pictures, since 21:46, mac-metal-ae13
+- **007cn-swell-backs-gate** 33 of 33, pictures, since 21:46, mac-metal-ae13
+- **007cx-lip-split** 79 of 134 LARGE, pictures, since 21:46, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (4), in order
 
 1. 000-214825-xl-sea-face-chop: other
 2. 000-2156-film-ride2: 2 pictures
 3. 007co-seethrough-gate: 18 pictures
+4. 007cp-face-chop5-gate: 16 pictures
 
 ## Pictures going up
 

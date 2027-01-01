@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T21:48:45Z",
+ "updated": "2027-01-01T21:49:21Z",
  "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T21:48:45Z",
+   "beat": "2027-01-01T21:49:21Z",
    "free_gb": 190,
-   "gpu_now": 86,
-   "gpu_10min": 89,
+   "gpu_now": 83,
+   "gpu_10min": 87,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "007cn-swell-backs-gate",
    "since": "2027-01-01T21:46:37Z",
    "stage": "pictures",
-   "done": 26,
+   "done": 33,
    "total": 33,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "007cx-lip-split",
    "since": "2027-01-01T21:46:37Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 79,
    "total": 134,
    "large": true,
    "exclusive": false,
@@ -73,6 +73,17 @@
    "kind": "pictures",
    "total": 19,
    "pictures": 18,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007cp-face-chop5-gate",
+   "kind": "pictures",
+   "total": 17,
+   "pictures": 16,
    "large": false,
    "exclusive": false,
    "needs": [
