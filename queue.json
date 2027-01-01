@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:38:44Z",
- "disk_free_gb": 177,
+ "updated": "2027-01-01T22:39:18Z",
+ "disk_free_gb": 176,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:38:44Z",
-   "free_gb": 177,
-   "gpu_now": 39,
-   "gpu_10min": 35,
+   "beat": "2027-01-01T22:39:18Z",
+   "free_gb": 176,
+   "gpu_now": 77,
+   "gpu_10min": 37,
    "hold": null
   }
  ],
@@ -43,47 +43,55 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2232-peel-gate",
+   "since": "2027-01-01T22:38:49Z",
+   "stage": "pictures",
+   "done": 12,
+   "total": 150,
+   "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2234-peel-films",
+   "since": "2027-01-01T22:38:49Z",
+   "stage": "pictures",
+   "done": 14,
+   "total": 100,
+   "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2238-foam-as-debug",
+   "since": "2027-01-01T22:39:00Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
   {
-   "id": "000-0-2232-peel-gate",
-   "kind": "pictures",
-   "total": 150,
-   "pictures": 150,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-0-2233-peel-chase",
-   "kind": "pictures",
-   "total": 10,
-   "pictures": 10,
+   "id": "000-0-223850-xl-back-main2",
+   "kind": "other",
+   "total": 1,
+   "pictures": 0,
    "large": false,
    "exclusive": false,
    "needs": [
-    "metal"
+    "cpu"
    ]
   },
   {
-   "id": "000-0-2234-peel-films",
-   "kind": "pictures",
-   "total": 100,
-   "pictures": 100,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-0-2238-foam-as-debug",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
+   "id": "000-0-2239-shoulder-cuts",
+   "kind": "other",
+   "total": 37,
+   "pictures": 0,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -96,17 +104,6 @@
    "total": 85,
    "pictures": 83,
    "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-2218-shoulder-cuts",
-   "kind": "other",
-   "total": 37,
-   "pictures": 0,
-   "large": false,
    "exclusive": false,
    "needs": [
     "metal"
@@ -214,8 +211,14 @@
  ],
  "uploading": [
   {
+   "id": "000-0-2233-peel-chase",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "000-2206-cinema-film-base",
-   "up": 71,
+   "up": 86,
    "parts": 148,
    "worker": "mac-metal-ae13"
   },
@@ -233,6 +236,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T22:38:54Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 5,
+   "ok": 0,
+   "total": 10,
+   "result": "FAILED, see FAILED.txt",
+   "failed": "run.js rc=2, no results.json: run.js: unknown build: origin/gpu/peel-a-film",
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0-2233-peel-chase"
+  },
   {
    "at": "2027-01-01T22:38:18Z",
    "worker": "mac-metal-ae13",
@@ -736,19 +751,6 @@
    "uploaded": true,
    "commit": "8abe2e0770a0dec5ccff897b7be9bdb23e6a7181",
    "id": "007cv3b-wavecheck-back"
-  },
-  {
-   "at": "2027-01-01T21:39:00Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 51,
-   "ok": 60,
-   "total": 60,
-   "result": "60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "d8ecd0c0dad86a5a6b4de329a42050a8bc730e48",
-   "id": "007fe-foamlook-5"
   }
  ]
 }

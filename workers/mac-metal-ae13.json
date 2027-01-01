@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:38:44Z",
- "free_gb": 177,
- "gpu_now": 39,
- "gpu_10min": 35,
+ "beat": "2027-01-01T22:39:18Z",
+ "free_gb": 176,
+ "gpu_now": 77,
+ "gpu_10min": 37,
  "hold": null,
  "running": [
   {
@@ -34,12 +34,44 @@
    "total": 0,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-2232-peel-gate",
+   "since": "2027-01-01T22:38:49Z",
+   "stage": "pictures",
+   "done": 12,
+   "total": 150,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-2234-peel-films",
+   "since": "2027-01-01T22:38:49Z",
+   "stage": "pictures",
+   "done": 14,
+   "total": 100,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-2238-foam-as-debug",
+   "since": "2027-01-01T22:39:00Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
+   "id": "000-0-2233-peel-chase",
+   "up": 0,
+   "parts": 1
+  },
+  {
    "id": "000-2206-cinema-film-base",
-   "up": 71,
+   "up": 86,
    "parts": 148
   },
   {
