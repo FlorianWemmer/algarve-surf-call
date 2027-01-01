@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:16:23Z",
+ "updated": "2027-01-01T17:16:57Z",
  "disk_free_gb": 199,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:16:23Z",
+   "beat": "2027-01-01T17:16:57Z",
    "free_gb": 199,
-   "gpu_now": 78,
-   "gpu_10min": 22,
+   "gpu_now": 79,
+   "gpu_10min": 25,
    "hold": null
   }
  ],
@@ -27,7 +27,7 @@
   {
    "id": "007abp-ww-e3b-gate",
    "since": "2027-01-01T17:13:21Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 30,
    "total": 30,
    "large": false,
@@ -35,28 +35,17 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007aan7-tube-s2f",
-   "since": "2027-01-01T17:15:37Z",
+   "id": "007aav2-spray-untorn-off",
+   "since": "2027-01-01T17:16:50Z",
    "stage": "pictures",
-   "done": 9,
-   "total": 30,
+   "done": 2,
+   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "007aav2-spray-untorn-off",
-   "kind": "pictures",
-   "total": 4,
-   "pictures": 4,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "007abk-foam-r9j2",
    "kind": "pictures",
@@ -80,8 +69,27 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "007aan7-tube-s2f",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-01T17:16:44Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 67,
+   "ok": 30,
+   "total": 30,
+   "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "007aan7-tube-s2f"
+  },
   {
    "at": "2027-01-01T17:09:40Z",
    "worker": "mac-metal-ae13",
@@ -588,19 +596,6 @@
    "uploaded": true,
    "commit": "16e60cddc029c032ecffef19bb51b45460825ab6",
    "id": "007bi-face-wall"
-  },
-  {
-   "at": "2027-01-01T16:24:05Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 90,
-   "ok": 35,
-   "total": 35,
-   "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s",
-   "failed": null,
-   "parts": 5,
-   "uploaded": true,
-   "commit": "eb18f5b23f3503fbc5f878ac75e2a455431d2fc4",
-   "id": "007aba-foam-alpha1"
   }
  ]
 }
