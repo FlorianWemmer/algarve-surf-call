@@ -1,0 +1,188 @@
+{
+ "note": "Aerial lines v2 in the critic's films (Beliche 'above' at 54 deg, face toward the eye): gpu/aerial-v2-film = cinema-film + sea-backs + fix + v2 knobs. F0 the fix, F7 the eye's-ray gate .6-1.4, F6 no face .35, masks as in 000-0-2258-aerial-v2. Raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "film-F0-beliche",
+   "build": [
+    "22f57ef10a92ba7fdf9efb19dbd21e804042bae3"
+   ],
+   "route": "beliche?film=1&v2=.35,1,0,0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "F0/full/phone/beliche.png"
+  },
+  {
+   "name": "film-F0-ponta-ruiva",
+   "build": [
+    "22f57ef10a92ba7fdf9efb19dbd21e804042bae3"
+   ],
+   "route": "ponta-ruiva?film=1&v2=.35,1,0,0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "F0/full/phone/ponta-ruiva.png"
+  },
+  {
+   "name": "film-F7strict-beliche",
+   "build": [
+    "22f57ef10a92ba7fdf9efb19dbd21e804042bae3"
+   ],
+   "route": "beliche?film=1&v2=.6,1.4,0,0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "F7strict/full/phone/beliche.png"
+  },
+  {
+   "name": "film-F7strict-ponta-ruiva",
+   "build": [
+    "22f57ef10a92ba7fdf9efb19dbd21e804042bae3"
+   ],
+   "route": "ponta-ruiva?film=1&v2=.6,1.4,0,0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "F7strict/full/phone/ponta-ruiva.png"
+  },
+  {
+   "name": "film-F6noface-beliche",
+   "build": [
+    "22f57ef10a92ba7fdf9efb19dbd21e804042bae3"
+   ],
+   "route": "beliche?film=1&v2=.35,1,32,0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "F6noface/full/phone/beliche.png"
+  },
+  {
+   "name": "film-F6noface-ponta-ruiva",
+   "build": [
+    "22f57ef10a92ba7fdf9efb19dbd21e804042bae3"
+   ],
+   "route": "ponta-ruiva?film=1&v2=.35,1,32,0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "F6noface/full/phone/ponta-ruiva.png"
+  },
+  {
+   "name": "film-F11strictbedfoothides-beliche",
+   "build": [
+    "22f57ef10a92ba7fdf9efb19dbd21e804042bae3"
+   ],
+   "route": "beliche?film=1&v2=.6,1.4,7,0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "F11strictbedfoothides/full/phone/beliche.png"
+  },
+  {
+   "name": "film-F11strictbedfoothides-ponta-ruiva",
+   "build": [
+    "22f57ef10a92ba7fdf9efb19dbd21e804042bae3"
+   ],
+   "route": "ponta-ruiva?film=1&v2=.6,1.4,7,0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "F11strictbedfoothides/full/phone/ponta-ruiva.png"
+  },
+  {
+   "name": "film-F12strict7noshadow-beliche",
+   "build": [
+    "22f57ef10a92ba7fdf9efb19dbd21e804042bae3"
+   ],
+   "route": "beliche?film=1&v2=.6,1.4,15,0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "F12strict7noshadow/full/phone/beliche.png"
+  },
+  {
+   "name": "film-F12strict7noshadow-ponta-ruiva",
+   "build": [
+    "22f57ef10a92ba7fdf9efb19dbd21e804042bae3"
+   ],
+   "route": "ponta-ruiva?film=1&v2=.6,1.4,15,0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "F12strict7noshadow/full/phone/ponta-ruiva.png"
+  },
+  {
+   "name": "film-F13strict7nofloor-beliche",
+   "build": [
+    "22f57ef10a92ba7fdf9efb19dbd21e804042bae3"
+   ],
+   "route": "beliche?film=1&v2=.6,1.4,23,0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "F13strict7nofloor/full/phone/beliche.png"
+  },
+  {
+   "name": "film-F13strict7nofloor-ponta-ruiva",
+   "build": [
+    "22f57ef10a92ba7fdf9efb19dbd21e804042bae3"
+   ],
+   "route": "ponta-ruiva?film=1&v2=.6,1.4,23,0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "F13strict7nofloor/full/phone/ponta-ruiva.png"
+  }
+ ]
+}
