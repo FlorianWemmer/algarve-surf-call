@@ -1,0 +1,251 @@
+{
+ "note": "Sea diag (gpu/sea-diag-sweep, off trial e2 bffdad4): what draws Beliche's green lamp (desk 400,650,560,724) and the cyan shoulder (desk 1010,368,1200,388). One part off at a time: the sand under the water, the sun through the wave, the face floor, the thin top's sky, the swell's glow toward the sun, the wall tint, the glitter. And the into-the-sun gate keyed on the camera's look too (cam; camw with its lower edge at .6), which must leave Zavial alone. Raw only, 24 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "boxes": {
+  "desk/beliche": {
+   "lamp": [
+    400,
+    650,
+    560,
+    724
+   ],
+   "core": [
+    440,
+    690,
+    520,
+    724
+   ],
+   "shoulder": [
+    1010,
+    368,
+    1200,
+    388
+   ]
+  },
+  "desk/zavial": {
+   "farleft": [
+    0,
+    338,
+    114,
+    376
+   ]
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-diag-sweep",
+   "keep": true
+  },
+  {
+   "name": "B0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,0,0",
+   "out": "B0/desk/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "sand0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,0,1,1,1,1,1,0,0",
+   "out": "sand0/desk/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "sun0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,0,1,1,1,1,0,0",
+   "out": "sun0/desk/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "floor0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,0,1,1,1,0,0",
+   "out": "floor0/desk/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "thin0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,0,1,1,0,0",
+   "out": "thin0/desk/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "glow0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,0,1,0,0",
+   "out": "glow0/desk/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "tint0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,0,0,0",
+   "out": "tint0/desk/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "glit0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,0,1,1,1,1,1,1,1,0,0",
+   "out": "glit0/desk/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "cam-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,1,0",
+   "out": "cam/desk/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "camw-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,1,1",
+   "out": "camw/desk/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "B0-phone3-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,0,0",
+   "out": "B0/phone3/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3
+  },
+  {
+   "name": "glow0-phone3-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,0,1,0,0",
+   "out": "glow0/phone3/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3
+  },
+  {
+   "name": "sand0-phone3-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,0,1,1,1,1,1,0,0",
+   "out": "sand0/phone3/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3
+  },
+  {
+   "name": "cam-phone3-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,1,0",
+   "out": "cam/phone3/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3
+  },
+  {
+   "name": "camw-phone3-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,1,1",
+   "out": "camw/phone3/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3
+  },
+  {
+   "name": "B0-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,0,0",
+   "out": "B0/phone3/beliche-11.png",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3
+  },
+  {
+   "name": "cam-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,1,0",
+   "out": "cam/phone3/beliche-11.png",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3
+  },
+  {
+   "name": "camw-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche?beads=0,1,1,1,1,1,1,1,1,1,1,1",
+   "out": "camw/phone3/beliche-11.png",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3
+  },
+  {
+   "name": "B0-desk-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,1,1,0,0",
+   "out": "B0/desk/zavial.png",
+   "clock": "2027-01-01T15:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "cam-desk-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,1,1,1,0",
+   "out": "cam/desk/zavial.png",
+   "clock": "2027-01-01T15:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "camw-desk-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,1,1,1,1",
+   "out": "camw/desk/zavial.png",
+   "clock": "2027-01-01T15:00",
+   "dpr": 1,
+   "size": "1440x900"
+  },
+  {
+   "name": "B0-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,1,1,0,0",
+   "out": "B0/phone3/zavial.png",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3
+  },
+  {
+   "name": "cam-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,1,1,1,0",
+   "out": "cam/phone3/zavial.png",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3
+  },
+  {
+   "name": "camw-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,1,1,1,1",
+   "out": "camw/phone3/zavial.png",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3
+  }
+ ]
+}
