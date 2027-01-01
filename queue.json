@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:45:13Z",
- "disk_free_gb": 153,
+ "updated": "2027-01-01T23:45:48Z",
+ "disk_free_gb": 152,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:45:13Z",
-   "free_gb": 153,
-   "gpu_now": 35,
+   "beat": "2027-01-01T23:45:48Z",
+   "free_gb": 152,
+   "gpu_now": 56,
    "gpu_10min": 55,
    "hold": null
   }
@@ -28,7 +28,7 @@
    "id": "000-0-1-2335-tube-open",
    "since": "2027-01-01T23:39:49Z",
    "stage": "pictures",
-   "done": 43,
+   "done": 44,
    "total": 52,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "000-0-1-2325-tube-flap",
    "since": "2027-01-01T23:42:54Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 4,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -330,6 +330,17 @@
    ]
   },
   {
+   "id": "000-2345-rise-f2",
+   "kind": "pictures",
+   "total": 21,
+   "pictures": 18,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "007dn-holes-proof",
    "kind": "pictures",
    "total": 43,
@@ -354,14 +365,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-2331-reform-split",
-   "up": 22,
-   "parts": 36,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2323-reform-gate2",
-   "up": 51,
+   "up": 52,
    "parts": 72,
    "worker": "mac-metal-ae13"
   },
@@ -424,7 +429,8 @@
    "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 6.8 s",
    "failed": null,
    "parts": 36,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "f1dab736734c1ca988aaa30d75ba989485201ced",
    "id": "000-0-1-2331-reform-split"
   },
   {

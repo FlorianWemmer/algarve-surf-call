@@ -5,18 +5,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:45 | 153 GB | 35 %, 55 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:45 | 152 GB | 56 %, 55 % | working |
 
 ## Running (6)
 
 - **000-0-1-2331-foamlook-grazing** 97 of 99 LARGE, pictures, since 23:39, mac-metal-ae13
-- **000-0-1-2335-tube-open** 43 of 52, pictures, since 23:39, mac-metal-ae13
+- **000-0-1-2335-tube-open** 44 of 52, pictures, since 23:39, mac-metal-ae13
 - **000-0-1-2336-reform-lull** 25 of 25, pictures, since 23:39, mac-metal-ae13
-- **000-0-1-2325-tube-flap** 2 of 8, pictures, since 23:42, mac-metal-ae13
+- **000-0-1-2325-tube-flap** 4 of 8, pictures, since 23:42, mac-metal-ae13
 - **000-0-1-2336-sand2** 0 of 20, pictures, since 23:43, mac-metal-ae13
 - **000-0-1-2339-translate-film-ride4** 0 of 1, pictures, since 23:44, mac-metal-ae13
 
-## Waiting (25), in order
+## Waiting (26), in order
 
 1. 000-0-1-2340-ride-films-before: 5 pictures
 2. 000-0-1-2342-lip-arc-cav: 33 pictures
@@ -41,13 +41,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 21. 000-2335-peel-sections-gate: 64 pictures LARGE
 22. 000-2338-aerial-v2-gate: 90 pictures LARGE
 23. 000-2338-shoulder-rx-film: 1 pictures
-24. 007dn-holes-proof: 42 pictures
-25. 009-2217-shoulder-ids: 83 pictures LARGE
+24. 000-2345-rise-f2: 18 pictures
+25. 007dn-holes-proof: 42 pictures
+26. 009-2217-shoulder-ids: 83 pictures LARGE
 
 ## Pictures going up
 
-- 000-0-1-2331-reform-split: 22 of 36 parts
-- 000-0-1-2323-reform-gate2: 51 of 72 parts
+- 000-0-1-2323-reform-gate2: 52 of 72 parts
 - 000-0-1-2330-lcol-main: 0 of 14 parts
 - 000-0-1-2318-peel-c-gate: 0 of 78 parts
 - 000-0-1-2250-cinema-frame2: 0 of 62 parts
@@ -59,7 +59,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 |---|---|---|---|---|
 | 000-0-0-233720-xl-ride-grade-m | 01-01 23:43 | 4 min | 1/1 ok, JOBS 6, adapter ?/? | not yet |
 | 000-0-1-2318-peel-c-gate | 01-01 23:43 | 13 min | 66/66 ok, JOBS 6, adapter apple/metal-3, render mean 9.0 s | not yet |
-| 000-0-1-2331-reform-split | 01-01 23:42 | 8 min | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 6.8 s | not yet |
+| 000-0-1-2331-reform-split | 01-01 23:42 | 8 min | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 6.8 s | yes |
 | 000-0-1-2330-lcol-main | 01-01 23:39 | 7 min | 146/146 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s | not yet |
 | 000-0-1-2325-lip-arc | 01-01 23:39 | 9 min | 37/37 ok, JOBS 6, adapter apple/metal-3, render mean 12.3 s | yes |
 | 000-0-1-2250-cinema-frame2 | 01-01 23:39 | 11 min | 28/28 ok, JOBS 6, adapter apple/metal-3, render mean 37.6 s | not yet |
