@@ -1,0 +1,181 @@
+{
+ "note": "Far sea fade starting nearer the break: 20 to 1500 m (gpu/far-fade-a) and 10 to 800 m (gpu/far-fade-c), log, measurement only; before = 007be-far2 (e2 bffdad4). 2 translations, 20 views, raw.",
+ "defaults": {
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "3c9874806845fc1125d001e4056e9c001affc85c",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "4a3690075ae6c32296f9c1b77d02880559c8f4ec",
+   "keep": true
+  },
+  {
+   "name": "fade-a-phone3-zavial",
+   "build": "3c9874806845fc1125d001e4056e9c001affc85c",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "a/phone3/zavial.png"
+  },
+  {
+   "name": "fade-a-desk-zavial",
+   "build": "3c9874806845fc1125d001e4056e9c001affc85c",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "a/desk/zavial.png"
+  },
+  {
+   "name": "fade-a-phone3-amado",
+   "build": "3c9874806845fc1125d001e4056e9c001affc85c",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "a/phone3/amado.png"
+  },
+  {
+   "name": "fade-a-desk-amado",
+   "build": "3c9874806845fc1125d001e4056e9c001affc85c",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "a/desk/amado.png"
+  },
+  {
+   "name": "fade-a-phone3-arrifana",
+   "build": "3c9874806845fc1125d001e4056e9c001affc85c",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "a/phone3/arrifana.png"
+  },
+  {
+   "name": "fade-a-desk-arrifana",
+   "build": "3c9874806845fc1125d001e4056e9c001affc85c",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "a/desk/arrifana.png"
+  },
+  {
+   "name": "fade-a-phone3-tonel",
+   "build": "3c9874806845fc1125d001e4056e9c001affc85c",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "a/phone3/tonel.png"
+  },
+  {
+   "name": "fade-a-desk-tonel",
+   "build": "3c9874806845fc1125d001e4056e9c001affc85c",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "a/desk/tonel.png"
+  },
+  {
+   "name": "fade-a-phone3-beliche",
+   "build": "3c9874806845fc1125d001e4056e9c001affc85c",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "a/phone3/beliche.png"
+  },
+  {
+   "name": "fade-a-desk-beliche",
+   "build": "3c9874806845fc1125d001e4056e9c001affc85c",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "a/desk/beliche.png"
+  },
+  {
+   "name": "fade-c-phone3-zavial",
+   "build": "4a3690075ae6c32296f9c1b77d02880559c8f4ec",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "c/phone3/zavial.png"
+  },
+  {
+   "name": "fade-c-desk-zavial",
+   "build": "4a3690075ae6c32296f9c1b77d02880559c8f4ec",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "c/desk/zavial.png"
+  },
+  {
+   "name": "fade-c-phone3-amado",
+   "build": "4a3690075ae6c32296f9c1b77d02880559c8f4ec",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "c/phone3/amado.png"
+  },
+  {
+   "name": "fade-c-desk-amado",
+   "build": "4a3690075ae6c32296f9c1b77d02880559c8f4ec",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "c/desk/amado.png"
+  },
+  {
+   "name": "fade-c-phone3-arrifana",
+   "build": "4a3690075ae6c32296f9c1b77d02880559c8f4ec",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "c/phone3/arrifana.png"
+  },
+  {
+   "name": "fade-c-desk-arrifana",
+   "build": "4a3690075ae6c32296f9c1b77d02880559c8f4ec",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "c/desk/arrifana.png"
+  },
+  {
+   "name": "fade-c-phone3-tonel",
+   "build": "4a3690075ae6c32296f9c1b77d02880559c8f4ec",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "c/phone3/tonel.png"
+  },
+  {
+   "name": "fade-c-desk-tonel",
+   "build": "4a3690075ae6c32296f9c1b77d02880559c8f4ec",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "c/desk/tonel.png"
+  },
+  {
+   "name": "fade-c-phone3-beliche",
+   "build": "4a3690075ae6c32296f9c1b77d02880559c8f4ec",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "c/phone3/beliche.png"
+  },
+  {
+   "name": "fade-c-desk-beliche",
+   "build": "4a3690075ae6c32296f9c1b77d02880559c8f4ec",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "c/desk/beliche.png"
+  }
+ ]
+}
