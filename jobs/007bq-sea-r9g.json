@@ -1,0 +1,202 @@
+{
+ "note": "Sea r9g (gpu/sea-r9g 1b598f4, off trial e2 bffdad4): the ONE water functions with sea and face ported; the into-the-sun gate keyed on the camera's look (Beliche's cyan shoulder); the land's film of water over the sand weighted by what the sea's layer leaves (Beliche's green lamp). e2 and r9g on phone and desk at the five beaches. Raw only, 20 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "boxes": {
+  "desk/beliche": {
+   "lamp": [
+    400,
+    650,
+    560,
+    724
+   ],
+   "shoulder": [
+    1010,
+    368,
+    1200,
+    388
+   ]
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-r9g",
+   "keep": true
+  },
+  {
+   "name": "e2-phone3-beliche",
+   "build": "bffdad4",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "e2/phone3/beliche.png"
+  },
+  {
+   "name": "e2-desk-beliche",
+   "build": "bffdad4",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "e2/desk/beliche.png"
+  },
+  {
+   "name": "e2-phone3-amado",
+   "build": "bffdad4",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "e2/phone3/amado.png"
+  },
+  {
+   "name": "e2-desk-amado",
+   "build": "bffdad4",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "e2/desk/amado.png"
+  },
+  {
+   "name": "e2-phone3-arrifana",
+   "build": "bffdad4",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "e2/phone3/arrifana.png"
+  },
+  {
+   "name": "e2-desk-arrifana",
+   "build": "bffdad4",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "e2/desk/arrifana.png"
+  },
+  {
+   "name": "e2-phone3-tonel",
+   "build": "bffdad4",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "e2/phone3/tonel.png"
+  },
+  {
+   "name": "e2-desk-tonel",
+   "build": "bffdad4",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "e2/desk/tonel.png"
+  },
+  {
+   "name": "e2-phone3-zavial",
+   "build": "bffdad4",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "e2/phone3/zavial.png"
+  },
+  {
+   "name": "e2-desk-zavial",
+   "build": "bffdad4",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "e2/desk/zavial.png"
+  },
+  {
+   "name": "r9g-phone3-beliche",
+   "build": "origin/gpu/sea-r9g",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "r9g/phone3/beliche.png"
+  },
+  {
+   "name": "r9g-desk-beliche",
+   "build": "origin/gpu/sea-r9g",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "r9g/desk/beliche.png"
+  },
+  {
+   "name": "r9g-phone3-amado",
+   "build": "origin/gpu/sea-r9g",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "r9g/phone3/amado.png"
+  },
+  {
+   "name": "r9g-desk-amado",
+   "build": "origin/gpu/sea-r9g",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "r9g/desk/amado.png"
+  },
+  {
+   "name": "r9g-phone3-arrifana",
+   "build": "origin/gpu/sea-r9g",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "r9g/phone3/arrifana.png"
+  },
+  {
+   "name": "r9g-desk-arrifana",
+   "build": "origin/gpu/sea-r9g",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "r9g/desk/arrifana.png"
+  },
+  {
+   "name": "r9g-phone3-tonel",
+   "build": "origin/gpu/sea-r9g",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "r9g/phone3/tonel.png"
+  },
+  {
+   "name": "r9g-desk-tonel",
+   "build": "origin/gpu/sea-r9g",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "r9g/desk/tonel.png"
+  },
+  {
+   "name": "r9g-phone3-zavial",
+   "build": "origin/gpu/sea-r9g",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "r9g/phone3/zavial.png"
+  },
+  {
+   "name": "r9g-desk-zavial",
+   "build": "origin/gpu/sea-r9g",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "r9g/desk/zavial.png"
+  }
+ ]
+}
