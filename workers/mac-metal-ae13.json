@@ -2,18 +2,27 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T17:32:16Z",
+ "beat": "2027-01-01T17:32:52Z",
  "free_gb": 197,
- "gpu_now": 7,
- "gpu_10min": 28,
+ "gpu_now": 35,
+ "gpu_10min": 30,
  "hold": null,
  "running": [
   {
-   "id": "007abl-foam-r9j3",
-   "since": "2027-01-01T17:27:25Z",
-   "stage": "shaders",
-   "done": 45,
-   "total": 45,
+   "id": "007abq-ww-e3c",
+   "since": "2027-01-01T17:32:23Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 32,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "007bw-dusk",
+   "since": "2027-01-01T17:32:30Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 18,
    "large": false,
    "exclusive": false
   }
@@ -21,7 +30,7 @@
  "uploading": [
   {
    "id": "0008-ship-r7p-preview",
-   "up": 1,
+   "up": 4,
    "parts": 7
   },
   {
@@ -33,6 +42,11 @@
    "id": "007bx-face-parts",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "007abl-foam-r9j3",
+   "up": 0,
+   "parts": 6
   }
  ],
  "upload_trouble": null
