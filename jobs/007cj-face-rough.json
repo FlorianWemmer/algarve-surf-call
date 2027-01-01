@@ -1,0 +1,144 @@
+{
+ "note": "Face texture diag 5 (gpu/sea-diag-facetex off main): why one chop gain fits Tonel, Zavial and Amado but overshoots Arrifana (the sun glitters on Arrifana's face at 11:00). M1 the candidate (x3, angle law); M2 with the unresolved roughness and the glitter's width steepened alike; M3 x4 and M4 x5 with it. Raw only, 16 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-diag-facetex",
+   "keep": true
+  },
+  {
+   "name": "M1-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=2,1,0,1&facetex2=1,1,1,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "M1/phone3/tonel.png"
+  },
+  {
+   "name": "M1-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=2,1,0,1&facetex2=1,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "M1/phone3/zavial.png"
+  },
+  {
+   "name": "M1-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=2,1,0,1&facetex2=1,1,1,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "M1/phone3/arrifana.png"
+  },
+  {
+   "name": "M1-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=2,1,0,1&facetex2=1,1,1,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "M1/phone3/amado.png"
+  },
+  {
+   "name": "M2-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=2,1,0,1&facetex2=1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "M2/phone3/tonel.png"
+  },
+  {
+   "name": "M2-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=2,1,0,1&facetex2=1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "M2/phone3/zavial.png"
+  },
+  {
+   "name": "M2-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=2,1,0,1&facetex2=1,1,1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "M2/phone3/arrifana.png"
+  },
+  {
+   "name": "M2-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=2,1,0,1&facetex2=1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "M2/phone3/amado.png"
+  },
+  {
+   "name": "M3-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=3,1,0,1&facetex2=1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "M3/phone3/tonel.png"
+  },
+  {
+   "name": "M3-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=3,1,0,1&facetex2=1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "M3/phone3/zavial.png"
+  },
+  {
+   "name": "M3-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=3,1,0,1&facetex2=1,1,1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "M3/phone3/arrifana.png"
+  },
+  {
+   "name": "M3-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=3,1,0,1&facetex2=1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "M3/phone3/amado.png"
+  },
+  {
+   "name": "M4-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=4,1,0,1&facetex2=1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "M4/phone3/tonel.png"
+  },
+  {
+   "name": "M4-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=4,1,0,1&facetex2=1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "M4/phone3/zavial.png"
+  },
+  {
+   "name": "M4-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=4,1,0,1&facetex2=1,1,1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "M4/phone3/arrifana.png"
+  },
+  {
+   "name": "M4-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=4,1,0,1&facetex2=1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "M4/phone3/amado.png"
+  }
+ ]
+}
