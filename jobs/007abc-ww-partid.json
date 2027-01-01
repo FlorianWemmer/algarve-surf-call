@@ -181,6 +181,30 @@
    "hide": "heap",
    "out": "h/phone3/tonel.png",
    "dpr": 3
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/ww-outline7m",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/tonel16-o1",
+   "env": {
+    "XR": "30",
+    "TN": "1.7,2.3,3,4,5",
+    "PHONES": "2.3,3,4"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/ww-outline7m",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/amado16-o1",
+   "env": {
+    "XR": "30",
+    "TN": "1.7,2.3,3,4,5",
+    "PHONES": "2.3,3,4"
+   }
   }
  ]
 }
