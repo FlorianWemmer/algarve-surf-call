@@ -80,8 +80,7 @@
    "clock": "2027-01-01T15:00",
    "at": -1.5,
    "size": "1280x720",
-   "zoom": "190,370,2,0",
-   "out": "r7g/zclose/zavial15-at-1.50.png"
+   "out": "r7g/close/zavial15-at-1.50.png"
   },
   {
    "name": "r9t7g-phone3-arrifana",
@@ -152,8 +151,7 @@
    "clock": "2027-01-01T15:00",
    "at": -1.5,
    "size": "1280x720",
-   "zoom": "190,370,2,0",
-   "out": "r9t7g/zclose/zavial15-at-1.50.png"
+   "out": "r9t7g/close/zavial15-at-1.50.png"
   }
  ]
 }
