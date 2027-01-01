@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:51:44Z",
- "disk_free_gb": 152,
+ "updated": "2027-01-01T23:52:24Z",
+ "disk_free_gb": 153,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:51:44Z",
-   "free_gb": 152,
-   "gpu_now": 58,
-   "gpu_10min": 52,
+   "beat": "2027-01-01T23:52:24Z",
+   "free_gb": 153,
+   "gpu_now": 85,
+   "gpu_10min": 53,
    "hold": null
   }
  ],
@@ -25,30 +25,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-0-234753-xl-lip-cav2",
-   "since": "2027-01-01T23:48:55Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-1-2342-lip-arc-cav",
-   "since": "2027-01-01T23:49:59Z",
-   "stage": "pictures",
-   "done": 33,
-   "total": 33,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2342-lip-rhythm",
    "since": "2027-01-01T23:50:33Z",
    "stage": "pictures",
-   "done": 31,
+   "done": 82,
    "total": 87,
    "large": true,
    "exclusive": false,
@@ -68,36 +48,34 @@
    "id": "000-0-1-2346-reform-zavial",
    "since": "2027-01-01T23:51:24Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 37,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2348-lip-only",
+   "since": "2027-01-01T23:51:54Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2350-lip-curtain",
+   "since": "2027-01-01T23:52:06Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 34,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-2348-lip-only",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-0-1-2350-lip-curtain",
-   "kind": "pictures",
-   "total": 34,
-   "pictures": 34,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-1-2350-sand3",
    "kind": "pictures",
@@ -322,8 +300,14 @@
  "uploading": [
   {
    "id": "000-0-1-2336-reform-lull",
-   "up": 26,
+   "up": 41,
    "parts": 149,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2342-lip-arc-cav",
+   "up": 0,
+   "parts": 8,
    "worker": "mac-metal-ae13"
   },
   {
@@ -355,9 +339,39 @@
    "up": 0,
    "parts": 6,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-0-234753-xl-lip-cav2",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:52:00Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 121,
+   "ok": 33,
+   "total": 33,
+   "result": "33/33 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s",
+   "failed": null,
+   "parts": 8,
+   "uploaded": false,
+   "id": "000-0-1-2342-lip-arc-cav"
+  },
+  {
+   "at": "2027-01-01T23:51:47Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 172,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0-0-234753-xl-lip-cav2"
+  },
   {
    "at": "2027-01-01T23:51:19Z",
    "worker": "mac-metal-ae13",
@@ -845,32 +859,6 @@
    "uploaded": true,
    "commit": "671254ca2bc0c2800dca4192b4e7f19c17ab32ff",
    "id": "000-2216-barrel-ref"
-  },
-  {
-   "at": "2027-01-01T22:51:28Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 173,
-   "ok": 90,
-   "total": 90,
-   "result": "90/90 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
-   "failed": null,
-   "parts": 9,
-   "uploaded": true,
-   "commit": "6fa5f6d4f0036d3fe0aaa1cf0c2a6f139efe12d3",
-   "id": "000-2219-lip-shoulder-gate"
-  },
-  {
-   "at": "2027-01-01T22:48:31Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 53,
-   "ok": 42,
-   "total": 42,
-   "result": "42/42 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
-   "failed": null,
-   "parts": 5,
-   "uploaded": true,
-   "commit": "8e081de65c1ca9d544b230e4271a77d3134c503b",
-   "id": "000-0-2300-foam-front"
   }
  ]
 }
