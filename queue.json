@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:19:35Z",
- "disk_free_gb": 168,
+ "updated": "2027-01-01T23:20:14Z",
+ "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:19:35Z",
-   "free_gb": 168,
-   "gpu_now": 96,
+   "beat": "2027-01-01T23:20:14Z",
+   "free_gb": 167,
+   "gpu_now": 91,
    "gpu_10min": 66,
    "hold": null
   }
@@ -27,7 +27,7 @@
   {
    "id": "000-0-1-2315-sand",
    "since": "2027-01-01T23:18:07Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 30,
    "total": 30,
    "large": false,
@@ -38,7 +38,7 @@
    "id": "000-0-1-2321-reform-gate",
    "since": "2027-01-01T23:18:14Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 27,
    "total": 65,
    "large": true,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "000-0-2258-t37-holes",
    "since": "2027-01-01T23:18:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-2259-shoulder-ease",
    "since": "2027-01-01T23:18:35Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 80,
    "large": true,
    "exclusive": false,
@@ -267,7 +267,7 @@
  "uploading": [
   {
    "id": "000-0-1-2248-lip-crater",
-   "up": 7,
+   "up": 12,
    "parts": 54,
    "worker": "mac-metal-ae13"
   },
