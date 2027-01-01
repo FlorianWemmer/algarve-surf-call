@@ -292,12 +292,14 @@ var<workgroup> flying:array<atomic<u32>,2>;
 // hold together then lasts far longer (Callaghan, Deane and Stokes 2013): LACE seconds in a thin patch,
 // CLEARS times that where boils clear it, THREADS times that in the threads, and up to 2.5 times more
 // where it lies thick. GATHERS is the mean share of the fresh foam that eddies gather into lace.
-// RIPE is 1 s behind a bore in the surf zone: its white roller is a band some 1 to 3 H behind its own front, darker water
-// and lace behind that (research/realism_targets.md). At 2.6 s the young white reached some 25 m behind each bore.
+// RIPE is 2.5 s behind a bore in the surf zone: the water a bore's white covered stays white for 2 to 5 s, some 10 to 25 m,
+// then opens into lace (the realism critic's #4). At 1 s it went from .91 to .09 of close Amado (900,420,1280,600) within
+// 1.1 s of the bore passing; at 2.5 s it held .73 at 1.9 s, the sea's white from the desk .16 at Amado and .14 at Arrifana
+// (photos 20 to 34 %); at 4 s it lay .57 over the whole sea close up 2 s on, one sheet (foam builder, 1 Jan 2027, 007abz).
 // LACE_MAX is as thick as lace grows where bore after bore feeds it: old foam opens into cells with the water between.
 // Saturated, lace drawn at 16 s lay as one white sheet from the break to the beach: 72 % of the sea close up at Amado
 // against 22 % live; at .5, 30 % (foam builder, 1 Jan 2027, 007aab).
-const LACE=16, RIPE=1, CLEARS=.62, THREADS=2.9, GATHERS=.88, LACE_MAX=.5;
+const LACE=16, RIPE=2.5, CLEARS=.62, THREADS=2.9, GATHERS=.88, LACE_MAX=.5;
 // Seconds of foam the field lives through when a view opens. All before comes from the memory.
 const WARM=12, HISTORY=300;
 // How much fresh foam a crest leaves in the memory where it breaks, for as much as the field makes. Half: at 1 the lace
