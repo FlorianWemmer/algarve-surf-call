@@ -1,19 +1,30 @@
 {
- "updated": "2027-01-01T19:38:09Z",
- "disk_free_gb": 185,
+ "updated": "2027-01-01T19:39:27Z",
+ "disk_free_gb": 184,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:38:09Z",
-   "free_gb": 185,
-   "gpu_now": 0,
-   "gpu_10min": 19,
+   "beat": "2027-01-01T19:39:27Z",
+   "free_gb": 184,
+   "gpu_now": 1,
+   "gpu_10min": 15,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "000-1951-light-v4b-morning",
+   "since": "2027-01-01T19:38:09Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [
   {
