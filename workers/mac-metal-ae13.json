@@ -2,22 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:00:56Z",
- "beat": "2027-01-01T21:09:23Z",
+ "beat": "2027-01-01T21:10:17Z",
  "free_gb": 183,
  "gpu_now": 0,
- "gpu_10min": 9,
+ "gpu_10min": 8,
  "hold": null,
- "running": [
-  {
-   "id": "007ck-swell-backs",
-   "since": "2027-01-01T21:07:21Z",
-   "stage": "shaders",
-   "done": 46,
-   "total": 46,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
    "id": "007cj2-lip-two-main2",
@@ -76,6 +66,11 @@
   },
   {
    "id": "007acb-foam-lean",
+   "up": 0,
+   "parts": 6
+  },
+  {
+   "id": "007ck-swell-backs",
    "up": 0,
    "parts": 6
   }

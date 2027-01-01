@@ -1,30 +1,19 @@
 {
- "updated": "2027-01-01T21:09:23Z",
+ "updated": "2027-01-01T21:10:17Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:09:23Z",
+   "beat": "2027-01-01T21:10:17Z",
    "free_gb": 183,
    "gpu_now": 0,
-   "gpu_10min": 9,
+   "gpu_10min": 8,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "007ck-swell-backs",
-   "since": "2027-01-01T21:07:21Z",
-   "stage": "shaders",
-   "done": 46,
-   "total": 46,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [
   {
@@ -98,9 +87,27 @@
    "up": 0,
    "parts": 6,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007ck-swell-backs",
+   "up": 0,
+   "parts": 6,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T21:09:41Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 140,
+   "ok": 46,
+   "total": 46,
+   "result": "46/46 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "007ck-swell-backs"
+  },
   {
    "at": "2027-01-01T21:08:43Z",
    "worker": "mac-metal-ae13",
@@ -595,19 +602,6 @@
    "uploaded": true,
    "commit": "db87aefa038aa4b9119ecd7e517a818c98b0c639",
    "id": "007abx-foam-memory"
-  },
-  {
-   "at": "2027-01-01T18:52:40Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 33,
-   "ok": 3,
-   "total": 3,
-   "result": "3/3 ok, JOBS 6, adapter apple/metal-3, render mean 2.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "516a4e801b936a80942f5117d378b2cc765d0cc2",
-   "id": "000-1850-light-v1m"
   }
  ]
 }
