@@ -182,7 +182,9 @@ function judge(r) {
     if (!s.start) bad.push(`the start page is not shown (address ${s.hash || "none"})`);
     if (!s.title || !s.titleSeen) bad.push("no headline on the start page");
     if (!s.beach) bad.push(`no beach named on the start page (of ${s.spots})`);
-    if (!s.score) bad.push("no score on the start page");
+    // In the evening the page shows tomorrow, and tomorrow may have no beach for a level (intermediate, 1 Jan 2027: 2 Jan "No good beach"). It says so, and no row may say otherwise.
+    const none = /^(No good beach|No sessions left)/.test(s.title) && s.screen && !s.screen.rows.some(r => !r.own);
+    if (!s.score && !none) bad.push("no score on the start page");
     if (!s.days || !s.day || !s.daySeen) bad.push("no day on the start page");
     if (s.scene) bad.push("the 3D view does not start" + (r.report.console.length ? ": " + r.report.console[0] : ""));
   }
