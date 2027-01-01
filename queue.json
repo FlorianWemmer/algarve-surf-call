@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-01T18:23:43Z",
+ "updated": "2027-01-01T18:26:25Z",
  "disk_free_gb": 191,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:23:43Z",
+   "beat": "2027-01-01T18:26:25Z",
    "free_gb": 191,
-   "gpu_now": 16,
+   "gpu_now": 28,
    "gpu_10min": 34,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "007cj-facets-main",
-   "since": "2027-01-01T18:16:30Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 31,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "007ck-tonel-start",
    "since": "2027-01-01T18:21:47Z",
@@ -35,19 +25,7 @@
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
-  {
-   "id": "000-1822-base-c8df9f0a093b",
-   "kind": "pictures",
-   "total": 30,
-   "pictures": 30,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  }
- ],
+ "waiting": [],
  "uploading": [
   {
    "id": "000-1804-one-heap",
@@ -65,6 +43,12 @@
    "id": "000-1820-light-meter",
    "up": 0,
    "parts": 12,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-1822-base-c8df9f0a093b",
+   "up": 0,
+   "parts": 7,
    "worker": "mac-metal-ae13"
   },
   {
@@ -138,9 +122,39 @@
    "up": 0,
    "parts": 7,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007cj-facets-main",
+   "up": 0,
+   "parts": 4,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T18:24:52Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 502,
+   "ok": 31,
+   "total": 31,
+   "result": "31/31 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": false,
+   "id": "007cj-facets-main"
+  },
+  {
+   "at": "2027-01-01T18:24:45Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 62,
+   "ok": 30,
+   "total": 30,
+   "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "000-1822-base-c8df9f0a093b"
+  },
   {
    "at": "2027-01-01T18:23:26Z",
    "worker": "mac-metal-ae13",
@@ -619,32 +633,6 @@
    "uploaded": true,
    "commit": "fbbc2ebbdc364df792bf6081c3cc309643a6bda8",
    "id": "007ce-lip-one-films"
-  },
-  {
-   "at": "2027-01-01T17:28:35Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 100,
-   "ok": 60,
-   "total": 60,
-   "result": "60/60 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
-   "failed": null,
-   "parts": 14,
-   "uploaded": true,
-   "commit": "4ab98c96f0bc071f816822e9c58b31f416509366",
-   "id": "007aan8-tube-cuts"
-  },
-  {
-   "at": "2027-01-01T17:28:10Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 58,
-   "ok": 19,
-   "total": 19,
-   "result": "19/19 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "36b4efeb4f3abb1638bbf8b9fe3f75fc21e9ed1d",
-   "id": "007aav4-spray-untorn-c"
   }
  ]
 }
