@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:41 | 190 GB | 10 %, 17 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:41 | 190 GB | 13 %, 17 % | working |
 
 ## Running (2)
 
@@ -18,9 +18,6 @@ Nothing.
 
 ## Pictures going up
 
-- 007fa-foamlook-1: 5 of 7 parts
-- 007cj-facets-main: 0 of 4 parts
-- 007ck-tonel-start: 0 of 2 parts
 - 007cm-taper-main: 0 of 7 parts
 
 ## Last 10 finished
@@ -29,10 +26,10 @@ Nothing.
 |---|---|---|---|---|
 | 007cm-taper-main | 01-01 18:36 | 5 min | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s | not yet |
 | 000-1832-base-43f06bb521bd | 01-01 18:32 | 34 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s | yes |
-| 007ck-tonel-start | 01-01 18:27 | 5 min | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | not yet |
-| 007cj-facets-main | 01-01 18:24 | 8 min | 31/31 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | not yet |
+| 007ck-tonel-start | 01-01 18:27 | 5 min | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | yes |
+| 007cj-facets-main | 01-01 18:24 | 8 min | 31/31 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
 | 000-1822-base-c8df9f0a093b | 01-01 18:24 | 62 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
-| 007fa-foamlook-1 | 01-01 18:23 | 99 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.4 s | not yet |
+| 007fa-foamlook-1 | 01-01 18:23 | 99 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.4 s | yes |
 | 000-1820-light-meter | 01-01 18:21 | 4 min | 50/50 ok, JOBS 6, adapter apple/metal-3, render mean 5.9 s | yes |
 | 000-1818-one-breakstart-2 | 01-01 18:21 | 73 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | yes |
 | 007aao2-close-zavial | 01-01 18:20 | 5 min | 13/13 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |

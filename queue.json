@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T18:41:01Z",
+ "updated": "2027-01-01T18:41:35Z",
  "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:41:01Z",
+   "beat": "2027-01-01T18:41:35Z",
    "free_gb": 190,
-   "gpu_now": 10,
+   "gpu_now": 13,
    "gpu_10min": 17,
    "hold": null
   }
@@ -37,24 +37,6 @@
  ],
  "waiting": [],
  "uploading": [
-  {
-   "id": "007fa-foamlook-1",
-   "up": 5,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007cj-facets-main",
-   "up": 0,
-   "parts": 4,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007ck-tonel-start",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "007cm-taper-main",
    "up": 0,
@@ -97,7 +79,8 @@
    "result": "11/11 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "e5808da0d65992f24fa4e36c124a50bf77a30416",
    "id": "007ck-tonel-start"
   },
   {
@@ -109,7 +92,8 @@
    "result": "31/31 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
    "failed": null,
    "parts": 4,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "9a247e17721e7ffe45a0956d1ab95ea94837f7aa",
    "id": "007cj-facets-main"
   },
   {
@@ -134,7 +118,8 @@
    "result": "60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.4 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "aeb09341bb8a2a8995e86e6eada0bc5e3346edfa",
    "id": "007fa-foamlook-1"
   },
   {
