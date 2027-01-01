@@ -1,0 +1,96 @@
+{
+ "note": "Land attribution (measurement only): light-v1n against the same with cbbb54d2 undone (gpu/land-meas), Amado and Arrifana, phone and desk, raw only.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/land-meas",
+   "keep": true
+  },
+  {
+   "name": "land-v1n-phone3-amado",
+   "build": [
+    "origin/gpu/light-v1n"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "v1n/phone3/amado.png",
+   "dpr": 3
+  },
+  {
+   "name": "land-v1n-desk-amado",
+   "build": [
+    "origin/gpu/light-v1n"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "v1n/desk/amado.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "land-v1n-phone3-arrifana",
+   "build": [
+    "origin/gpu/light-v1n"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "v1n/phone3/arrifana.png",
+   "dpr": 3
+  },
+  {
+   "name": "land-v1n-desk-arrifana",
+   "build": [
+    "origin/gpu/light-v1n"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "v1n/desk/arrifana.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "land-undo-phone3-amado",
+   "build": [
+    "origin/gpu/land-meas"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "undo/phone3/amado.png",
+   "dpr": 3
+  },
+  {
+   "name": "land-undo-desk-amado",
+   "build": [
+    "origin/gpu/land-meas"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "undo/desk/amado.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "land-undo-phone3-arrifana",
+   "build": [
+    "origin/gpu/land-meas"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "undo/phone3/arrifana.png",
+   "dpr": 3
+  },
+  {
+   "name": "land-undo-desk-arrifana",
+   "build": [
+    "origin/gpu/land-meas"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "undo/desk/arrifana.png",
+   "size": "1440x900"
+  }
+ ]
+}
