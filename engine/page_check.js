@@ -102,7 +102,7 @@ const HARNESS = `<script>(() => {
   const screen = () => {      // what the start page says about where and when: picture, tile of the day, rows, note
     const $ = id => document.getElementById(id), A = $('answer'), tile = $('days') && $('days').querySelector('[aria-current]');
     if (!A || !$('ranking')) return null;
-    const rows = [...$('ranking').querySelectorAll('a.row')].map(a => ({spot: a.dataset.spot, seen: txt(a.querySelector('.crowd')), name: txt(a.querySelector('.nm b')), score: num(a.querySelector('.score')), from: a.dataset.from, to: a.dataset.to, mine: !!a.dataset.mine, own: !!a.closest('ul.own'), href: a.getAttribute('href')}));
+    const rows = [...$('ranking').querySelectorAll('a.row')].map(a => ({spot: a.dataset.spot, seen: txt(a.querySelector('.crowd')), name: txt(a.querySelector('.nm b')), score: num(a.querySelector('.score')), from: a.dataset.from, to: a.dataset.to, mine: !!a.dataset.mine, risk: a.classList.contains('risk'), own: !!a.closest('ul.own'), href: a.getAttribute('href')}));
     return {lede: txt(A.querySelector('.lede')), title: txt(A.querySelector('h1')), score: num(A.querySelector('.call .score')), when: txt(A.querySelector('.call .when')), lines: [...A.querySelectorAll('.line')].map(txt),
       tile: num(tile && tile.querySelector('.score')), rows, mates: txt($('plan').querySelector('#mates')), note: txt($('daynote')), hash: location.hash};
   };
@@ -195,7 +195,8 @@ function seen(c, x) {
   const bad = [], now = x.now, base = x.base, first = now && now.rows.find(r => !r.own), mine = now && now.rows.find(r => r.spot === x.spot), at = `(${x.name}, look at ${x.L}, clock ${x.clock})`;
   if (!now) return ["no start page after the look " + at];
   if (x.mode === "all") {
-    for (const k of x.looks) if (!now.rows.some(r => r.spot === k.spot && /Closing out/.test(r.seen))) bad.push(`the row of ${k.name} does not say Closing out ${at}`);
+    // A row with a dangerous current or wind names the danger and no look (expert, 1 Jan 2027: Arrifana point, Carrapateira left).
+    for (const k of x.looks) if (!now.rows.some(r => r.spot === k.spot && (r.risk || /Closing out/.test(r.seen)))) bad.push(`the row of ${k.name} does not say Closing out ${at}`);
     bad.push(...shut(c, now, at));
   } else if (x.mode === "other") {
     if (now.title !== x.name || (first && first.spot) !== x.spot) bad.push(`a look at another tide moved the best: ${now.title}, first row ${first && first.name} ${at}`);
