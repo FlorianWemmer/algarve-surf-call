@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-01 18:20 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 18:21 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:20 | 191 GB | 63 %, 28 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:21 | 191 GB | 65 %, 30 % | working |
 
 ## Running (3)
 
 - **007cj-facets-main** 0 of 31, pictures, since 18:16, mac-metal-ae13
-- **000-1820-light-meter** 24 of 50, pictures, since 18:17, mac-metal-ae13
-- **000-1818-one-breakstart-2** 10 of 30, pictures, since 18:20, mac-metal-ae13
+- **000-1820-light-meter** 34 of 50, pictures, since 18:17, mac-metal-ae13
+- **000-1818-one-breakstart-2** 27 of 30, pictures, since 18:20, mac-metal-ae13
 
 ## Waiting (2), in order
 
@@ -20,7 +20,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-1804-one-heap: 4 of 7 parts
+- 000-1804-one-heap: 5 of 7 parts
 - 007ca-light-meter: 1 of 12 parts
 - 007bz-film-main: 0 of 2 parts
 - 007ca-crest-heap: 0 of 1 parts
