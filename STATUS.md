@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:05 | 173 GB | 57 %, 77 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:05 | 171 GB | 67 %, 77 % | working |
 
 ## Running (6)
 
@@ -13,7 +13,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-2233-peel-chase** 10 of 10, pictures, since 22:57, mac-metal-ae13
 - **000-0-2250-shoulder-film** 6 of 6, shaders, since 22:57, mac-metal-ae13
 - **000-0-2246-aerial-film** 4 of 8, pictures, since 23:04, mac-metal-ae13
-- **000-0-2252-shoulder-gate** 0 of 61, pictures, since 23:04, mac-metal-ae13
+- **000-0-2252-shoulder-gate** 17 of 61, pictures, since 23:04, mac-metal-ae13
 - **000-0-225757-xl-sea-seethrough** 0 of 1, pictures, since 23:04, mac-metal-ae13
 
 ## Waiting (18), in order
@@ -39,15 +39,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-2249-lcol-sea: 15 of 18 parts
-- 000-0-2230-aerial-lines: 7 of 23 parts
+- 000-0-2230-aerial-lines: 12 of 23 parts
 - 000-0-2239-shoulder-cuts: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0-2249-lcol-sea | 01-01 23:04 | 7 min | 184/184 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s | not yet |
+| 000-0-2249-lcol-sea | 01-01 23:04 | 7 min | 184/184 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s | yes |
 | 000-0-2230-aerial-lines | 01-01 23:04 | 5 min | 210/210 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s | not yet |
 | 000-0-2239-shoulder-cuts | 01-01 23:04 | 7 min | 37/37 ok, JOBS 6, adapter apple/metal-3 | not yet |
 | 000-0-2245-cinema-arrbarrel | 01-01 22:59 | 2 min | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 26.6 s | yes |
