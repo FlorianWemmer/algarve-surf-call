@@ -26,7 +26,7 @@ function lipAt(body) {
 // the camera is, just before it draws (the same two places the wave lab uses). The parts are hidden in IN_PAGE below.
 function hide(body) {
   const rep=(a,b)=>{ if (body.split(a).length!==2) throw new Error('HIDE: anchor not unique or missing, ocean.js changed: '+a.trim().slice(0,50)); body=body.replace(a,b); };
-  const names=['scene','sky','sea','deepSea','puffs','lipMesh','surf','waterGroup','reflected','riders','coast'];
+  const names=['scene','sky','sea','deepSea','puffs','lipMesh','surf','waterGroup','reflected','riders','coast','veil'];
   // Getters: a name that an older ocean.js does not have reads as undefined instead of breaking the frame.
   rep('  function render(ms) {','  window.__kit={'+names.map(n=>`get ${n}(){try{return ${n}}catch(_){return undefined}}`).join(',')+'};\n  function render(ms) {');
   rep('      paint=()=>{','      window.__kitBefore?.();\n      paint=()=>{');

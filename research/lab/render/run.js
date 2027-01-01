@@ -9,8 +9,10 @@
 //   {"build": "<commit, branch or tag>" or a list of them (one job per build, out under <build>/),
 //    "route": "amado?h=16", "size": "1280x720", "clock": "2026-12-31T16:30",
 //    "at": -4.15, "zoom": "645,300,2,0", "frames": 6, "step": 400, "hide": "sky,land", "raw": true, "out": "r2/x.png",
-//    "full", "dpr", "timeout", "cold", "trace", "draws", "name", "env": {...},   ("raw": "only": no picture of the page, the quickest)
+//    "full", "dpr", "timeout", "cold", "trace", "draws", "name", "env": {...},
 //    "dir": "/path/to/a/checkout" instead of build (used as it is, page rebuilt), "base": "http://..." (a served page: no build)}
+//    "raw": "only" writes <out>.raw.png and no picture of the page; "film": {"frames": 60, "step": 33} a run of frames after the
+//    picture (scene.js), of which every tenth stays ("keep": true: all); "boxes", "ratios", "against": for metrics.js
 //   {"type": "translate", "build": "...", "keep": false}   web/gpu/shaders.json from the GLSL of that commit, and its hash
 //                                                          (translate.py, about 20 s; "walk": "old" for the branch's wgsl.py alone)
 //   {"type": "lab", "build": "...", "route": "amado?h=16", "clock": "...", "out": "lab/a16", "env": {"NOB": "1"}}   the wave lab
@@ -31,6 +33,9 @@
 //      TRANSLATE=old  every translation with the branch's own wgsl.py alone, waits and all (4 minutes more)
 //      WRAP    a command put before every browser run, e.g. "flock /path/to/lock" on a machine shared with others
 //      PYTHON  python with playwright for translations (default python3)
+//      METRICS=0  without metrics.json and the contact sheets (metrics.js, sheet.js), made when all pictures are there
+//      WEBP=1  the raw pictures as lossless WebP instead of PNG, WEBP=delta variants as the difference to their base (lossless.js);
+//              the same for one job file: "webp": true or "delta" in its defaults
 //      DRY=1   check out, build and serve every page and check what translations need, without a browser
 //      ALLOW_SOFTWARE=1  with GPU=1, go on even if Chrome finds no hardware adapter (it stops otherwise)
 const fs=require('fs'), path=require('path'), os=require('os'), http=require('http'), crypto=require('crypto'), {spawn,execFileSync}=require('child_process');
@@ -205,12 +210,12 @@ function load(file) {
   if (dup.length) throw new Error('two jobs write the same out: '+[...new Set(dup)].join(', '));
   return jobs;
 }
-const KNOBS={at:'AT',zoom:'ZOOM',frames:'FRAMES',step:'STEP',hide:'HIDE',raw:'RAW',full:'FULL',dpr:'DPR',cold:'COLD',trace:'TRACE',draws:'DRAWS',timeout:'TIMEOUT',debug:'DEBUG'};
+const KNOBS={at:'AT',zoom:'ZOOM',frames:'FRAMES',step:'STEP',hide:'HIDE',raw:'RAW',full:'FULL',dpr:'DPR',cold:'COLD',trace:'TRACE',draws:'DRAWS',timeout:'TIMEOUT',debug:'DEBUG',film:'FILM'};
 function childEnv(j,base,warm) {
   const e={...env,BASE:base,WARM:warm};
   for (const k of Object.values(KNOBS)) delete e[k];
   if (env.TIMEOUT) e.TIMEOUT=env.TIMEOUT;
-  for (const [k,v] of Object.entries(KNOBS)) if (j[k]!=null && j[k]!==false && j[k]!=='') e[v]=j[k]===true ? '1' : String(j[k]);
+  for (const [k,v] of Object.entries(KNOBS)) if (j[k]!=null && j[k]!==false && j[k]!=='') e[v]=j[k]===true ? '1' : k==='film' ? JSON.stringify(j[k]) : String(j[k]);
   for (const [k,v] of Object.entries(j.env||{})) e[k]=String(v);
   return e;
 }
@@ -219,7 +224,7 @@ const exists=f=>fs.existsSync(f);
 
 // A browser that takes several pictures (scene.js --serve), in a slot of the machine. Every picture has a page of its own
 // with empty storage; on 1 Jan 2027 the pictures were byte for byte those of a browser of their own.
-const SHOT=['at','zoom','frames','step','hide','raw','full','dpr','timeout','debug'];
+const SHOT=['at','zoom','frames','step','hide','raw','full','dpr','timeout','debug','film'];
 const fits=j=>SHARED && j.type==='render' && !WRAP.length && !j.trace && !j.draws && !j.cold && !Object.keys(j.env||{}).length;
 const kind=j=>[+String(j.size).split('x')[0]<800,j.dpr||1].join();
 class Browser {
@@ -249,7 +254,7 @@ process.on('exit',()=>{ for (const b of browsers) if (!b.ended) b.kill(); for (c
 for (const x of ['SIGTERM','SIGINT','SIGHUP']) process.on(x,()=>{ say('stopped by '+x); process.exit(143); });
 async function render(j,s,b) {
   const base=j.base||env.BASE||await page(s);
-  const png=path.join(OUT,j.out), raw=png.replace(/\.png$/,'')+'.raw.png', only=j.raw==='only', log=path.join(OUT,'logs',j.name.replace(/\//g,'_')+'.log'); fs.mkdirSync(path.dirname(png),{recursive:true});
+  const png=path.join(OUT,j.out), stem=png.replace(/\.png$/,''), raw=stem+'.raw.png', only=j.raw==='only' || !!j.film && !j.raw, log=path.join(OUT,'logs',j.name.replace(/\//g,'_')+'.log'); fs.mkdirSync(path.dirname(png),{recursive:true});
   const limit=(+(j.timeout||env.TIMEOUT)||C.DEFAULTS.timeout)+(C.GPU ? 90 : 180), warnings=[];
   let scene=null, r=null;
   if (b) {
@@ -267,7 +272,8 @@ async function render(j,s,b) {
     r=await run('node',[path.join(KIT,'scene.js'),png,j.route,j.size,j.clock],{cwd:ROOT,env:childEnv(j,base,warm)},log,limit,true);
     scene=lastJson(r.out)||{};
   }
-  const files=[png,raw].filter(exists).map(f=>path.relative(OUT,f));
+  const film=j.film && exists(stem+'.film') ? fs.readdirSync(stem+'.film').sort().map(f=>path.join(stem+'.film',f)) : [];
+  const files=[png,raw,...film].filter(exists).map(f=>path.relative(OUT,f));
   if (scene.nowgsl?.length) warnings.push(`No WGSL: ${scene.nowgsl.length} message(s); translate this build (type "translate")`);
   if (C.GPU && scene.software===true) warnings.push('GPU=1 but the page got a software adapter: check GPU_ARGS / --probe');
   if (/^the fallback/.test(scene.font||'')) warnings.push('without the web font: '+scene.font);
@@ -340,6 +346,20 @@ async function dry(j,s) {
   return {ok:status===200,dry:true,base,index:status};
 }
 
+// What is made of the pictures once they are all there. A failure here is said, and never fails the run.
+async function after() {
+  const made=results.jobs.filter(r=>r.type==='render' && r.ok); if (!made.length || DRY || env.METRICS==='0') return;
+  const step=async(name,...args)=>{ const r=await run('node',[path.join(KIT,name),...args],{cwd:ROOT,env},path.join(OUT,'logs',name.replace('.js','.log')),300);
+    say(`${name}: ${r.code===0 ? r.out.trim().split('\n').pop() : 'FAILED, see logs/'+name.replace('.js','.log')}`); results.after[name]={ok:r.code===0,seconds:r.seconds}; return r.code===0; };
+  results.after={};
+  const measured=await step('metrics.js',OUT,'--quiet'); await step('sheet.js',OUT);
+  // Of a film every tenth frame stays; its numbers are of all of them.
+  if (measured) for (const r of made) if (r.film && !r.film.keep) {
+    const drop=new Set(r.files.filter(f=>/\.film\/(\d+|no-\w+)\.png$/.test(f) && !/0\.png$/.test(f)));
+    for (const f of drop) fs.rmSync(path.join(OUT,f),{force:true}); r.files=r.files.filter(f=>!drop.has(f));
+  }
+}
+
 // ---------- results ----------
 const results={kit:'research/lab/render',started:new Date(t0).toISOString(),finished:null,
   machine:{platform:process.platform,arch:process.arch,os:os.release(),cpus:os.cpus().length,cpu:os.cpus()[0]?.model,memory_gb:Math.round(os.totalmem()/2**30),node:process.version,gpus:C.gpuCount()},
@@ -362,7 +382,9 @@ async function main() {
     fs.rmSync(path.join(CACHE,'built'),{recursive:true,force:true});
     console.log('removed the cached checkouts in',wt); return;
   }
-  const jobs=load(arg);
+  const jobs=load(arg), asked=JSON.parse(fs.readFileSync(arg,'utf8')), pack=asked.webp??asked.defaults?.webp??env.WEBP;
+  const PACK=pack===true || pack==='1' ? 'whole' : pack && pack!=='0' ? String(pack) : null;
+  if (PACK && !['whole','delta'].includes(PACK)) throw new Error('webp: true or "delta"');
   fs.mkdirSync(path.join(OUT,'logs'),{recursive:true});
   fs.copyFileSync(arg,path.join(OUT,'jobs.json'));
   if (!C.threePath()) say('no local three.module.min.js (env THREE or cache/three.module.min.js): the pages load it from jsdelivr');
@@ -403,8 +425,8 @@ async function main() {
     say(`start ${j.name} (${j.type}${s ? ' '+s.tag : ''})`);
     try { r=DRY ? await dry(j,s) : j.type==='translate' ? await translate(j,s) : j.type==='lab' ? await lab(j,s) : j.type==='probe' ? {ok:true,probe:await C.probe()} : await render(j,s,b); }
     catch(e) { r={ok:false,error:e.message.slice(0,500)}; }
-    const {i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,out}=j;
-    results.jobs.push({i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,out,...r,wall_s:+((Date.now()-start)/1000).toFixed(1),waited_s:+((start-t0)/1000).toFixed(1)});
+    const {i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,film,out}=j;
+    results.jobs.push({i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,film,out,...r,wall_s:+((Date.now()-start)/1000).toFixed(1),waited_s:+((start-t0)/1000).toFixed(1)});
     done++;
     say(`${r.ok ? 'done' : 'FAILED'} ${j.name} ${r.seconds ?? ''}s (${done}/${jobs.length})${r.error ? ': '+r.error : ''}${r.warnings?.length ? ' ['+r.warnings.join('; ')+']' : ''}`);
     save();
@@ -444,7 +466,11 @@ async function main() {
   pump=changed;
   await Promise.all([translations(),...Array.from({length:Math.min(JOBS,Math.max(1,jobs.filter(renders).length))},lane)]);
   await Promise.all([...browsers].map(b=>b.gone));                 // their warm cache goes back first
+  save(); await after();
   results.finished=new Date().toISOString(); save();
+  if (PACK && !DRY) {                                            // renames the files in results.json
+    const r=await run('node',[path.join(KIT,'lossless.js'),'pack',OUT,...PACK==='delta' ? ['--delta'] : []],{cwd:ROOT,env},path.join(OUT,'logs','lossless.log'),600);
+    say(`lossless.js: ${r.code===0 ? r.out.trim().split('\n')[0] : 'FAILED, see logs/lossless.log'}`); }
   for (const s of builds.values()) s.server?.close();
   const bad=results.jobs.filter(r=>!r.ok);
   say(`${results.jobs.length-bad.length} of ${results.jobs.length} ok in ${((Date.now()-t0)/1000).toFixed(0)} s: ${path.join(OUT,'results.json')}`);

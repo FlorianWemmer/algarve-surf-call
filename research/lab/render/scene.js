@@ -13,6 +13,7 @@
 //        ZOOM    x,y,dblclicks,wheels: close in on that point of the canvas as a person would, as the scene opens
 //        HIDE    parts not drawn: sky,land,sea,lip,heap,spray,riders,people (patches.js)
 //        RAW=1   also <out>.raw.png (the canvas pixels alone); RAW=only nothing but that one, no picture of the page
+//        FILM    {"frames":60,"step":33}: also <out>.film/000.png ... , a run of frames after the picture (see 6 below)
 //        FULL=1  the whole page, DPR (default 1)
 //        FONT=net  the web font from the network, as until 1 Jan 2027 (font.js)
 //        STEADY=0  the clock of the computer, as until 1 Jan 2027 (see 5 below)
@@ -35,6 +36,15 @@
 //    time of its drawn frames, and no frame is drawn while a file, a picture, a pipeline or a read-back is on its way.
 //    (The two cameras one view came out with had another cause: the web font, font.js.)
 //    What is left: about one picture in ten differs in 4 to 54 pixels, most by one or two levels (one surfer's outline).
+// 6. FILM: the picture is taken as always and is frame 0, and from there the page sees film.step ms between drawn frames and
+//    every one is kept. With AT the wave clock stands still until frame 0 and then runs. At the end the clock stops and two more
+//    frames are drawn, no-surf.png without lip, white water and spray, no-water.png also without the sea: metrics.js finds the
+//    wave pixels with them. Something that arrives late (the sharp photo of the land, about 1.6 s after the opening) comes with
+//    a cut: the page would hold the last picture over the scene and fade it for half a second. "cuts" in the JSON are those frames.
+//    All frames come from one open page, so frame k carries what a page carries along: the foam, the
+//    picture before it (TAA on a computer), the exposure, k steps of them. It is not the picture that FRAMES=k or a later AT
+//    would give. Compare film with film of the same view, AT, FRAMES, STEP and film; only frame 0 is comparable with pictures.
+//    Without RAW a film writes <out>.raw.png alone, as RAW=only.
 //
 // node scene.js --serve keeps the browser open for several pictures: one JSON job per line on stdin ({id, out, route, size,
 // when, base, at, zoom, frames, ...}), one JSON line per picture on stdout. Every picture gets a fresh page with empty
@@ -48,7 +58,9 @@ function job(o) {
   const [w,h]=String(o.size||'1440x900').split('x').map(Number), at=o.at!=null && o.at!=='' ? +o.at : null, hide=o.hide||'';
   const bad=hide.split(',').filter(x=>x && !P.PARTS.includes(x)); if (bad.length) throw new Error('HIDE: unknown part '+bad.join(',')+'; parts: '+P.PARTS.join(','));
   if (!o.out || !w || !h) throw new Error('needs out and size WxH');
-  return {...o,w,h,at,hide,route:o.route||'arrifana',when:o.when||'2026-12-31T11:00',base:o.base||'http://127.0.0.1:8766',frames:+(o.frames||0),step:+o.step||1000/60,
+  const film=typeof o.film==='string' && o.film ? JSON.parse(o.film) : o.film||null;
+  if (film && !(Number.isInteger(film.frames) && film.frames>=3 && film.frames<=600 && film.step>0)) throw new Error('film: {"frames": 3 to 600, "step": ms}');
+  return {...o,w,h,at,hide,film,raw:o.raw||(film ? 'only' : o.raw),route:o.route||'arrifana',when:o.when||'2026-12-31T11:00',base:o.base||'http://127.0.0.1:8766',frames:+(o.frames||0),step:+o.step||1000/60,
     dpr:+(o.dpr||1),timeout:1000*(+o.timeout||C.DEFAULTS.timeout),zoom:o.zoom ? String(o.zoom).split(',').map(Number) : null,steady:!on(o.trace) && !on(o.draws) && o.steady!==false && o.steady!=='0'};
 }
 
@@ -71,11 +83,18 @@ async function picture(ctx,o,warm) {
  if (THREE) await p.route('**/three.module.min.js',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:THREE}));
  await p.route(/windy\.com|youtube|beachcam/,r=>r.fulfill({contentType:'text/html',body:'<body style="background:#33566b"></body>'}));
  const font=await F.use(p,o.base);
- if (at!=null || hide) {
+ // A film needs the same two hooks for its last two frames. A build without them gives a film without those.
+ let masks=!!o.film;
+ if (o.film) { await p.addInitScript('window.__hideParts='+P.HIDE_IN_PAGE);
+   const dir=out.replace(/\.png$/,'')+'.film'; fs.rmSync(dir,{recursive:true,force:true}); fs.mkdirSync(dir,{recursive:true});
+   await p.exposeFunction('__frame',(name,png)=>fs.writeFileSync(path.join(dir,name+'.png'),Buffer.from(png.slice(png.indexOf(',')+1),'base64'))); }
+ if (at!=null || hide || o.film) {
    if (at!=null) await p.addInitScript(v=>{window.__lipAt=v},at);
    await p.route('**/index.html*',async r=>{const res=await r.fetch(); let body=await res.text();
      // A hook that is gone would give a picture of another moment: stop at once instead.
-     try { if (at!=null) body=P.lipAt(body); if (hide) body=P.hide(body); } catch(e) { patchError=e.message; body='<!doctype html><title>patch failed</title><script>window.__taken=null</script>'; }
+     try { if (at!=null) body=P.lipAt(body); if (hide) body=P.hide(body);
+       if (o.film) try { let b=body; if (at==null) b=P.lipAt(b); if (!hide) b=P.hide(b); body=b; } catch(e) { masks=false; log.push('FILM without wave pixels: '+e.message); }
+       if (o.film) body=body.replace(/<head[^>]*>/,m=>m+`<script>window.__masks=${masks}</script>`); } catch(e) { patchError=e.message; body='<!doctype html><title>patch failed</title><script>window.__taken=null</script>'; }
      r.fulfill({response:res,body});});
    if (hide) await p.addInitScript(P.HIDE_IN_PAGE,hide);
  }
@@ -83,7 +102,7 @@ async function picture(ctx,o,warm) {
  await p.addInitScript(()=>{ try { localStorage.clear(); sessionStorage.clear(); localStorage.setItem('surf-profile',JSON.stringify({level:'advanced'})); } catch(_) {} });
  // The page's clock: Lisbon time (WET in winter, WEST from April to October).
  const {when}=o, target=new Date(when+':00'+(when.slice(5,7)>'03'&&when.slice(5,7)<'11'?'+01:00':'+00:00')).getTime();
- await p.addInitScript(o=>{window.__opt=o},{frames:o.frames,step:o.step,trace:on(o.trace),zoom:o.zoom,steady:o.steady,target,patience:C.GPU ? 60000 : 600000});
+ await p.addInitScript(o=>{window.__opt=o},{film:o.film,hide,frames:o.frames,step:o.step,trace:on(o.trace),zoom:o.zoom,steady:o.steady,target,patience:C.GPU ? 60000 : 600000});
  await p.addInitScript(CLOCK);
  await p.addInitScript(C.ADAPTER);
  await p.addInitScript(PASSES);
@@ -117,7 +136,7 @@ async function picture(ctx,o,warm) {
  const errors=log.filter(l=>!/favicon|windy|webcam/.test(l));
  const r={id:o.id,out,route:o.route,size:`${w}x${h}`,when,mode:C.MODE,built,warm,build_s:+first.toFixed(1),frame_ms:+(+ms).toFixed(C.GPU?2:0),
    total_s:+((Date.now()-t0)/1000).toFixed(1),adapter,software:adapter ? C.software(adapter) : null,chrome,three:THREE_FILE?'local':'cdn',at,zoom:o.zoom ? o.zoom.join(',') : null,hide:hide||null,
-   frames:o.frames,font,steady:o.steady && !held?.late,nowgsl,lipat,errors:errors.slice(0,on(o.debug)?12:6)};
+   film:o.film ? {...o.film,masks,...await p.evaluate(()=>window.__filmed||null).catch(()=>null)} : undefined,frames:o.frames,font,steady:o.steady && !held?.late,nowgsl,lipat,errors:errors.slice(0,on(o.debug)?12:6)};
  await Promise.race([p.close().catch(()=>{}),new Promise(r=>setTimeout(r,1000*C.DEFAULTS.close))]);
  return {r,crashed};
 }
@@ -132,7 +151,7 @@ async function open(o,cold) {          // a browser with a profile of its own, t
 
 async function single() {
   const [out,route='arrifana',size='1440x900',when='2026-12-31T11:00']=process.argv.slice(2); let o;
-  try { o=job({out,route,size,when,base:env.BASE,frames:env.FRAMES,step:env.STEP,at:env.AT,zoom:env.ZOOM,hide:env.HIDE,raw:env.RAW,full:env.FULL,dpr:env.DPR,timeout:env.TIMEOUT,trace:env.TRACE,draws:env.DRAWS,debug:env.DEBUG,steady:env.STEADY}); }
+  try { o=job({out,route,size,when,base:env.BASE,frames:env.FRAMES,step:env.STEP,at:env.AT,zoom:env.ZOOM,hide:env.HIDE,raw:env.RAW,full:env.FULL,dpr:env.DPR,timeout:env.TIMEOUT,trace:env.TRACE,draws:env.DRAWS,debug:env.DEBUG,steady:env.STEADY,film:env.FILM}); }
   catch(e) { console.error(e.message+'\nusage: node scene.js <out.png> [route] [WxH] [YYYY-MM-DDTHH:MM]'); process.exit(2); }
   let b;
   try { const t0=Date.now(); b=await open(o,on(env.COLD)); const {r}=await picture(b.ctx,o,b.warm); r.total_s=+((Date.now()-t0)/1000).toFixed(1); console.log(JSON.stringify(r));
@@ -213,7 +232,7 @@ function OFFSCREEN() {
   const device=()=>ctx && cfg.get(ctx)?.device;
   // Back-pressure, as a swap chain gives it: the next animation frame waits until the graphics card has finished the last.
   const raf=window.requestAnimationFrame.bind(window);
-  let gate=Promise.resolve(), list=[], armed=false, id=0, realLast=0, virt=0, drew=false, opened=false;
+  let busy=null, gate=Promise.resolve(), list=[], armed=false, id=0, realLast=0, virt=0, drew=false, opened=false;
   const dead=new Set();
   const run=ts=>{
     armed=false;
@@ -231,21 +250,36 @@ function OFFSCREEN() {
     // After the microtasks of the frame (present() is one), so that its last submit counts.
     gate=new Promise(res=>queueMicrotask(()=>{ drew=presented!==before; if (drew) { window.__drawnFrame=f; window.__frameDrawn?.(); } const d=device(); (d ? d.queue.onSubmittedWorkDone() : Promise.resolve()).then(res); }));
   };
-  window.requestAnimationFrame=cb=>{ list.push([++id,cb]); if (!armed && !frozen) { armed=true; gate.then(()=>window.__settled?.()).then(()=>raf(run)); } return id; };
+  window.requestAnimationFrame=cb=>{ list.push([++id,cb]); if (!armed && !frozen) { armed=true; (opt.film ? gate.then(()=>busy) : gate).then(()=>window.__settled?.()).then(()=>raf(run)); } return id; };
   window.cancelAnimationFrame=i=>{ dead.add(i); };
   // Copy the canvas now: commands already submitted are in it, later ones are not.
-  async function grab() {
+  async function grab(more) {
     const o=cfg.get(ctx), t=ctx.__tex, d=o.device, w=t.width, h=t.height, bpr=Math.ceil(w*4/256)*256;
     const buf=d.createBuffer({size:bpr*h,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
     const e=d.createCommandEncoder(); e.copyTextureToBuffer({texture:t},{buffer:buf,bytesPerRow:bpr},[w,h]); d.queue.submit([e.finish()]);
     const ms=window.__lastFrameGpu?.()??-1;
-    frozen=true;
+    frozen=!more;
     await buf.mapAsync(GPUMapMode.READ);
     const src=new Uint8Array(buf.getMappedRange()), px=new Uint8ClampedArray(w*h*4), bgra=o.format.startsWith('bgra');
     for (let y=0;y<h;y++) for (let x=0;x<w;x++) { const s=y*bpr+x*4, q=(y*w+x)*4; px[q]=src[s+(bgra?2:0)]; px[q+1]=src[s+1]; px[q+2]=src[s+(bgra?0:2)]; px[q+3]=255; }
     buf.unmap(); buf.destroy();
     const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').putImageData(new ImageData(px,w,h),0,0);
-    window.__taken={png:c.toDataURL('image/png'),ms:await ms,width:w,height:h};
+    const shot={png:c.toDataURL('image/png'),ms:await ms,width:w,height:h}; if (!opt.film) window.__taken=shot; return shot;
+  }
+  // The picture, then the film: one frame after every frame that drew. The next waits until this one is on disk.
+  function film() {
+    const {frames,step}=opt.film, last=frames+(window.__masks ? 2 : 0), at=[], cuts=[]; let k=0, first=null;
+    const sharp=()=>{ const before=window.__kitBefore; window.__kitBefore=()=>{ const v=window.__kit?.veil; if (v?.left>0) { v.left=0; cuts.push(k); } before?.(); }; };
+    const next=()=>{
+      const i=k++, name=i<frames ? String(i).padStart(3,'0') : i===frames ? 'no-surf' : 'no-water', end=k===last;
+      if (i<frames) at.push(window.__clock ? window.__clock.now : performance.now());
+      busy=grab(!end).then(s=>{ if (!i) first=s; return window.__frame(name,s.png); });
+      // For the frames from here on: what this one drew is already on its way to the graphics card.
+      if (!i) { opt.step=step; window.__lipAt=null; sharp(); }
+      if (k>=frames && !end) { window.__lipAt=0; window.__hideParts((opt.hide ? opt.hide+',' : '')+(k===frames ? 'lip,heap,spray' : 'lip,heap,spray,sea')); sharp(); }
+      if (end) { window.__frameDrawn=null; busy.then(()=>{ const d=at.slice(1).map((t,i)=>t-at[i]); window.__filmed={step_min:+Math.min(...d).toFixed(2),step_max:+Math.max(...d).toFixed(2),cuts}; window.__taken=first; }); }
+    };
+    window.__frameDrawn=()=>queueMicrotask(next); next();
   }
   // The scene opens when #scene loses class 'wait' (app.js). Take that picture, or the one FRAMES frames later.
   addEventListener('DOMContentLoaded',()=>{
@@ -257,8 +291,8 @@ function OFFSCREEN() {
       // ZOOM: close in on a point with double clicks and wheel turns, as a person would.
       if (opt.zoom) { const c=document.getElementById('ocean'); for (let k=0;k<opt.zoom[2];k++) c.dispatchEvent(new MouseEvent('dblclick',{clientX:opt.zoom[0],clientY:opt.zoom[1],bubbles:true}));
         for (let k=0;k<(opt.zoom[3]||0);k++) c.dispatchEvent(new WheelEvent('wheel',{clientX:opt.zoom[0],clientY:opt.zoom[1],deltaY:-300,bubbles:true,cancelable:true})); }
-      if (!left) return grab();
-      window.__frameDrawn=()=>{ if (--left===0) { window.__frameDrawn=null; queueMicrotask(grab); } };
+      if (!left) return opt.film ? film() : grab();
+      window.__frameDrawn=()=>{ if (--left===0) { window.__frameDrawn=null; queueMicrotask(opt.film ? film : grab); } };
     });
     watch.observe(scene,{attributes:true,attributeFilter:['class']});
   });

@@ -20,6 +20,10 @@ warm, and a close frame of the breaking wave (1280x720, six drawn frames) takes 
 | `chrome.js` | which Chrome, its flags for SwiftShader or the card, the warm shader cache, `--probe` |
 | `patches.js` | rewrites of the served page in flight, never of tracked files: `AT` (frozen wave clock) and `HIDE` |
 | `build_page.py` | builds `web/index.html` of a checkout with a fixed forecast and build clock |
+| `metrics.js` | numbers per picture and box of a finished run: `metrics.json`. Every number is defined at its top |
+| `sheet.js` | all pictures of a run on one small sheet, and its boxes at full size: `sheet.webp`, `sheet-boxes.webp` |
+| `lossless.js` | the raw pictures as lossless WebP (42 % of the PNG) or as the difference to their base (5 to 10 %), and back |
+| `png.js`, `metrics_check.js` | PNG in and out with node alone; the check of the three above: `node metrics_check.js`, 1 second |
 | `draws.js` | `DRAWS=1`: GPU time of each draw inside the big passes |
 | `lab/` | the wave lab (one break of one wave, side view and numbers), copied as it stood on 31 Dec 2026, about 20:15 UTC. It was still being built and may change. `lab/targets.py <lab.json>...` compares its numbers with the physics targets of 31 Dec 2026 |
 | `jobs/*.json` | example job lists |
@@ -159,9 +163,9 @@ Until 1 Jan 2027 one view of one build came out as different pictures. Two cause
 - **The computer's clock** (few pixels): see 5 in the header of `scene.js`.
 
 On the M3 Pro, ten views taken five times each while the computer was overloaded (load 33 to 40 on 11 cores): 48 of 50
-pictures byte for byte the same, and the same as those of a browser of their own. The other two differed in a few dozen
-pixels round one surfer; that happens in about one picture in ten or twenty and comes from the card. Read a change in
-fewer than 100 pixels as none, or take the picture again.
+pictures byte for byte the same, and the same as those of a browser of their own. The others differ in few pixels: of 72
+more repeats 16 did, in 1 to 624 of 1.1 million, most by one or two levels, and that comes from the card. Read a change
+in fewer than about 0.1% of the pixels as none, or take the picture again.
 
 ## Results
 
@@ -184,6 +188,26 @@ Everything goes to `OUT` (default `research/lab/render/out/<UTC time>/`, not in 
 
 The run's exit code is 0 when every job is ok. How the folder comes back to the team is decided later. Any copy will
 do: it is self-contained, and `results.json` names files relative to it.
+
+## Judging without the big files
+
+```sh
+node metrics.js out/<run>                     # metrics.json and a table; about 1 second for 60 pictures
+node metrics.js out/<run> --against out/<older run>   # what changed since that run, view by view
+node sheet.js out/<run>                       # sheet.webp, and sheet-boxes.webp if there are boxes
+node lossless.js pack out/<run> --delta       # before an upload; the PNGs go only after every pixel was checked
+node lossless.js unpack out/<run>             # after a download: the PNGs back, checked against their hash
+```
+
+- **Boxes** go into the job file, in pixels of the raw picture (phone with `dpr` 3: 819x1352, desk 1440x724, close 1280x600 in the
+  jobs of 1 Jan 2027): `"boxes": {"lip": [600,300,1000,520]}` in a job, or in `defaults` for all pictures whose `out` contains a text:
+  `"boxes": {"close/": {"lip": [600,300,1000,520]}}`. `"ratios": {"tube": ["shade","lit"]}` divides the luminance of two boxes.
+- **What changed** is measured against the first picture of the same view in the job file, so put the base first. `changed` 0 (or
+  `same`) means every pixel is the same. 10 to 70 % changed with `dE95` below 1 is the exposure that moved by one step of 255.
+- `"webp": true` in the defaults of a job file packs the results as lossless WebP, `"webp": "delta"` each variant as the difference
+  to its base: 115 MB became 13 in a sweep of spray variants. Files `*.raw.webp`; of deltas `unpack` makes the pictures again.
+- Packing and unpacking need `cwebp` and `dwebp` (`brew install webp`, `apt install webp`); unpacking also works with a python3
+  that has Pillow. Run `metrics.js` and `sheet.js` before packing.
 
 ## SwiftShader and the card
 
