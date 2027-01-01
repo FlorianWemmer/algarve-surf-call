@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T22:59:21Z",
- "free_gb": 164,
- "gpu_now": 91,
- "gpu_10min": 85,
+ "beat": "2027-01-01T23:00:00Z",
+ "free_gb": 161,
+ "gpu_now": 99,
+ "gpu_10min": 89,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "000-0-2233-peel-chase",
    "since": "2027-01-01T22:57:20Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 6,
    "total": 10,
    "large": false,
    "exclusive": false
@@ -32,15 +32,6 @@
    "stage": "shaders",
    "done": 37,
    "total": 37,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-2245-cinema-arrbarrel",
-   "since": "2027-01-01T22:57:20Z",
-   "stage": "commit",
-   "done": 2,
-   "total": 2,
    "large": false,
    "exclusive": false
   },
@@ -57,12 +48,27 @@
    "id": "000-0-2250-shoulder-film",
    "since": "2027-01-01T22:57:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 6,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-2230-aerial-lines",
+   "since": "2027-01-01T22:59:31Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 210,
+   "large": true,
+   "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0-2245-cinema-arrbarrel",
+   "up": 3,
+   "parts": 46
+  }
+ ],
  "upload_trouble": null
 }

@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:59:21Z",
- "disk_free_gb": 164,
+ "updated": "2027-01-01T23:00:00Z",
+ "disk_free_gb": 161,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T22:59:21Z",
-   "free_gb": 164,
-   "gpu_now": 91,
-   "gpu_10min": 85,
+   "beat": "2027-01-01T23:00:00Z",
+   "free_gb": 161,
+   "gpu_now": 99,
+   "gpu_10min": 89,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "000-0-2233-peel-chase",
    "since": "2027-01-01T22:57:20Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 6,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -40,16 +40,6 @@
    "stage": "shaders",
    "done": 37,
    "total": 37,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-2245-cinema-arrbarrel",
-   "since": "2027-01-01T22:57:20Z",
-   "stage": "commit",
-   "done": 2,
-   "total": 2,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -68,14 +58,35 @@
    "id": "000-0-2250-shoulder-film",
    "since": "2027-01-01T22:57:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 6,
    "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2230-aerial-lines",
+   "since": "2027-01-01T22:59:31Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 210,
+   "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
+  {
+   "id": "000-0-2246-aerial-film",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "000-0-2252-shoulder-gate",
    "kind": "pictures",
@@ -96,6 +107,17 @@
    "exclusive": false,
    "needs": [
     "cpu"
+   ]
+  },
+  {
+   "id": "000-0-2258-aerial-v2",
+   "kind": "pictures",
+   "total": 133,
+   "pictures": 132,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
    ]
   },
   {
@@ -165,17 +187,6 @@
    ]
   },
   {
-   "id": "000-2230-aerial-lines",
-   "kind": "pictures",
-   "total": 210,
-   "pictures": 210,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "000-2236-cinema-barrels-m2235",
    "kind": "pictures",
    "total": 12,
@@ -191,17 +202,6 @@
    "kind": "pictures",
    "total": 21,
    "pictures": 21,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-2246-aerial-film",
-   "kind": "pictures",
-   "total": 8,
-   "pictures": 8,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -253,10 +253,10 @@
    ]
   },
   {
-   "id": "000-2258-aerial-v2",
+   "id": "000-2301-shoulder-ease",
    "kind": "pictures",
-   "total": 133,
-   "pictures": 132,
+   "total": 80,
+   "pictures": 78,
    "large": true,
    "exclusive": false,
    "needs": [
@@ -286,8 +286,27 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0-2245-cinema-arrbarrel",
+   "up": 3,
+   "parts": 46,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-01T22:59:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 130,
+   "ok": 2,
+   "total": 2,
+   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 26.6 s",
+   "failed": null,
+   "parts": 46,
+   "uploaded": false,
+   "id": "000-0-2245-cinema-arrbarrel"
+  },
   {
    "at": "2027-01-01T22:52:13Z",
    "worker": "mac-metal-ae13",
@@ -794,19 +813,6 @@
    "uploaded": true,
    "commit": "dfc4e741749c21281e515c6bdc8dcdfb1a95e275",
    "id": "007cx-lip-split"
-  },
-  {
-   "at": "2027-01-01T21:46:29Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 135,
-   "ok": 0,
-   "total": 0,
-   "result": "wavecheck, 7 cases",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "b01cf178792f5d3a87ffca0bfd4e48bc03c73b11",
-   "id": "007cv4-wavecheck-back"
   }
  ]
 }
