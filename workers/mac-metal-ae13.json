@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T16:12:09Z",
- "beat": "2027-01-01T16:34:46Z",
+ "beat": "2027-01-01T16:35:26Z",
  "free_gb": 207,
- "gpu_now": 15,
+ "gpu_now": 76,
  "gpu_10min": 24,
  "hold": null,
  "running": [
@@ -12,7 +12,7 @@
    "id": "007be-far5-fade-near",
    "since": "2027-01-01T16:34:28Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 21,
    "total": 22,
    "large": false,
    "exclusive": false
