@@ -1,0 +1,43 @@
+{
+ "defaults": {
+  "build": [
+   "f61a0324d7beab2ad8b5d649cdf822a3ed25555d",
+   "5377cc5c760fa351d5b3f6152ac7f66c8a0c019c",
+   "43d3da0f64f4fca8f37d98443a11aab0936bc50f"
+  ]
+ },
+ "jobs": [
+  {
+   "name": "px-arr",
+   "route": "arrifana",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 3,
+   "at": -3.0,
+   "frames": 1,
+   "raw": true,
+   "out": "arr.png"
+  },
+  {
+   "name": "px-ama",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "390x844",
+   "dpr": 3,
+   "at": -3.0,
+   "frames": 1,
+   "raw": true,
+   "out": "ama.png"
+  },
+  {
+   "name": "px-zav-wide",
+   "route": "zavial-point?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1280x720",
+   "at": -3.0,
+   "frames": 1,
+   "raw": true,
+   "out": "zav.png"
+  }
+ ]
+}
