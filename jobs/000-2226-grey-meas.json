@@ -1,0 +1,311 @@
+{
+ "note": "Measurement only (sky builder, for the hand-over): where the frame's grey comes from. gpu/grey-meas on vivid-95 ea704f09: full colour (vivid 1), no toe, neither. Base: 000-2158.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "grey-vivid-phone3-zavial",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "zavial-point?h=15&grey=vivid",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "vivid/phone3/zavial.png"
+  },
+  {
+   "name": "grey-vivid-desk-zavial",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "zavial-point?h=15&grey=vivid",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "vivid/desk/zavial.png"
+  },
+  {
+   "name": "grey-vivid-phone3-amado",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "amado?h=16&grey=vivid",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "vivid/phone3/amado.png"
+  },
+  {
+   "name": "grey-vivid-desk-amado",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "amado?h=16&grey=vivid",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "vivid/desk/amado.png"
+  },
+  {
+   "name": "grey-vivid-phone3-arrifana",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "arrifana?h=11&grey=vivid",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "vivid/phone3/arrifana.png"
+  },
+  {
+   "name": "grey-vivid-desk-arrifana",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "arrifana?h=11&grey=vivid",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "vivid/desk/arrifana.png"
+  },
+  {
+   "name": "grey-vivid-phone3-tonel",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "tonel?h=16&grey=vivid",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "vivid/phone3/tonel.png"
+  },
+  {
+   "name": "grey-vivid-desk-tonel",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "tonel?h=16&grey=vivid",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "vivid/desk/tonel.png"
+  },
+  {
+   "name": "grey-vivid-phone3-beliche",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "beliche?grey=vivid",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "vivid/phone3/beliche.png"
+  },
+  {
+   "name": "grey-vivid-desk-beliche",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "beliche?grey=vivid",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "vivid/desk/beliche.png"
+  },
+  {
+   "name": "grey-toe-phone3-zavial",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "zavial-point?h=15&grey=toe",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "toe/phone3/zavial.png"
+  },
+  {
+   "name": "grey-toe-desk-zavial",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "zavial-point?h=15&grey=toe",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "toe/desk/zavial.png"
+  },
+  {
+   "name": "grey-toe-phone3-amado",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "amado?h=16&grey=toe",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "toe/phone3/amado.png"
+  },
+  {
+   "name": "grey-toe-desk-amado",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "amado?h=16&grey=toe",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "toe/desk/amado.png"
+  },
+  {
+   "name": "grey-toe-phone3-arrifana",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "arrifana?h=11&grey=toe",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "toe/phone3/arrifana.png"
+  },
+  {
+   "name": "grey-toe-desk-arrifana",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "arrifana?h=11&grey=toe",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "toe/desk/arrifana.png"
+  },
+  {
+   "name": "grey-toe-phone3-tonel",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "tonel?h=16&grey=toe",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "toe/phone3/tonel.png"
+  },
+  {
+   "name": "grey-toe-desk-tonel",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "tonel?h=16&grey=toe",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "toe/desk/tonel.png"
+  },
+  {
+   "name": "grey-toe-phone3-beliche",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "beliche?grey=toe",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "toe/phone3/beliche.png"
+  },
+  {
+   "name": "grey-toe-desk-beliche",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "beliche?grey=toe",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "toe/desk/beliche.png"
+  },
+  {
+   "name": "grey-both-phone3-zavial",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "zavial-point?h=15&grey=both",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "both/phone3/zavial.png"
+  },
+  {
+   "name": "grey-both-desk-zavial",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "zavial-point?h=15&grey=both",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "both/desk/zavial.png"
+  },
+  {
+   "name": "grey-both-phone3-amado",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "amado?h=16&grey=both",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "both/phone3/amado.png"
+  },
+  {
+   "name": "grey-both-desk-amado",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "amado?h=16&grey=both",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "both/desk/amado.png"
+  },
+  {
+   "name": "grey-both-phone3-arrifana",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "arrifana?h=11&grey=both",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "both/phone3/arrifana.png"
+  },
+  {
+   "name": "grey-both-desk-arrifana",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "arrifana?h=11&grey=both",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "both/desk/arrifana.png"
+  },
+  {
+   "name": "grey-both-phone3-tonel",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "tonel?h=16&grey=both",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "both/phone3/tonel.png"
+  },
+  {
+   "name": "grey-both-desk-tonel",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "tonel?h=16&grey=both",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "both/desk/tonel.png"
+  },
+  {
+   "name": "grey-both-phone3-beliche",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "beliche?grey=both",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "both/phone3/beliche.png"
+  },
+  {
+   "name": "grey-both-desk-beliche",
+   "build": [
+    "origin/gpu/grey-meas"
+   ],
+   "route": "beliche?grey=both",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "both/desk/beliche.png"
+  }
+ ]
+}
