@@ -1,0 +1,75 @@
+{
+ "note": "Crest line S4 (phone Amado) and S9 (phone Zavial), part 2: the sea's foam and air switched off (sweep branch, e2-era), and e3a with the heap hidden, alone and with the lip and spray. Raw only, 8 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "A9-phone3-amado",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "amado?h=16&beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "A9/phone3/amado.png"
+  },
+  {
+   "name": "A9-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "A9/phone3/zavial.png"
+  },
+  {
+   "name": "A10-phone3-amado",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "amado?h=16&beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "A10/phone3/amado.png"
+  },
+  {
+   "name": "A10-phone3-zavial",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "A10/phone3/zavial.png"
+  },
+  {
+   "name": "hide-heap-phone3-amado",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "amado?h=16&hide=heap",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "hide-heap/phone3/amado.png"
+  },
+  {
+   "name": "hide-heap-phone3-zavial",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "zavial-point?h=15&hide=heap",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "hide-heap/phone3/zavial.png"
+  },
+  {
+   "name": "hide-heap-lip-spray-phone3-amado",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "amado?h=16&hide=heap,lip,spray",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "hide-heap-lip-spray/phone3/amado.png"
+  },
+  {
+   "name": "hide-heap-lip-spray-phone3-zavial",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "zavial-point?h=15&hide=heap,lip,spray",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "hide-heap-lip-spray/phone3/zavial.png"
+  }
+ ]
+}
