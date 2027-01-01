@@ -2948,13 +2948,17 @@ vec4 alongCrest(vec2 at,float rate){
         // rolls, each lit on its top and shaded in its crease. From the bake alone, laid along the heap's rows, the heap
         // stood as a smooth snowdrift with brushed smears: L* 85 and streaks .34 to .65 of its texture, where photos show
         // L* 68 to 81 and .05 to .28 (realism critic on the live build, 1 Jan 2027). Round in metres where the heap
-        // stands: along the crest and up its front (down its top), falling down the front at .6 m/s. As far as a pixel
-        // holds them.
+        // stands: along the crest and up its front (down its top), falling down the front at .6 m/s. Up to a pixel of
+        // half their size: faded from a fifth of it, a phone's view from the sand (.15 to .3 m a pixel) lost them.
         vec2 fronts=vec2(heapPlace.x,place.y+.6*clock), tops=heapPlace.xy;
-        float topness=smoothstep(.45,.85,abs(normalAt.y)), w1=1.-smoothstep(.10,.30,px), w2=1.-smoothstep(.04,.12,px);
+        float topness=smoothstep(.45,.85,abs(normalAt.y)), w1=1.-smoothstep(.20,.45,px), w2=1.-smoothstep(.07,.16,px);
         float clumps=.6*w1*(mix(frothNoise(fronts/.45),frothNoise(tops/.45+7.3),topness)-.5)
           +.4*w2*(mix(frothNoise(fronts/.16+3.1),frothNoise(tops/.16+5.9),topness)-.5);
-        c*=.93+.42*clumps;
+        // Each clump lit on its top and dark in its crease: blobs, .66 to 1.14, where a gentle swing of the noise itself
+        // (about a tenth) left the heap seen close by as flat paint (close Amado -1.5: L* 87, its box 62 % heap, 007fd),
+        // and at .80 to 1.06 it moved its pixels by 1 to 3 L* (007ff).
+        float lumped=smoothstep(-.12,.12,clumps);
+        c*=.66+.48*lumped;
         // Little of the sun or the sky reaches down between its billows and lobes, of .2 to .5 of its height (3 to 10
         // pixels from a phone): grey pockets, L* 50 to 65, beside bright lobes on any foam, backlit or not (lead, 1 Jan
         // 2027: from the phone the roller read as one smooth slab). As occlusion after its light as a whole, so that it
@@ -2975,6 +2979,9 @@ vec4 alongCrest(vec2 at,float rate){
         // 2027) and as brushed grey smears (realism critic on the live build).
         float gap=(1.-smoothstep(.15,.65,.38*jet.r+.22*b.r+.40*here.r))*(1.-smoothstep(60.,200.,r));
         alpha*=1.-(1.-smoothstep(.12,.50,body))*(.40+.35*gap);
+        // And where it is thin, between its clumps: lace with the sea in its holes, not a film (cinema critic, 1 Jan 2027:
+        // "a bubbly, lumpy mass that thins into see-through lace").
+        alpha*=mix(1.,.5+.5*lumped,1.-smoothstep(.15,.60,body));
         // Against the sun the torn margins of the billows glow, their thick crowns stay in shade.
         c+=frothThrough(place,(1.-smoothstep(.22,.70,body))*(1.-.6*gap));
         // Its outline is no clean cut: its top and ends stood 1.3 to 3.5 times as sharp as the water's own edges and
