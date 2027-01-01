@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:00 | 161 GB | 99 %, 89 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:00 | 160 GB | 99 %, 90 % | working |
 
 ## Running (6)
 
@@ -13,8 +13,8 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-2233-peel-chase** 6 of 10, pictures, since 22:57, mac-metal-ae13
 - **000-0-2239-shoulder-cuts** 37 of 37, shaders, since 22:57, mac-metal-ae13
 - **000-0-2249-lcol-sea** 184 of 184 LARGE, shaders, since 22:57, mac-metal-ae13
-- **000-0-2250-shoulder-film** 2 of 6, pictures, since 22:57, mac-metal-ae13
-- **000-0-2230-aerial-lines** 0 of 210 LARGE, pictures, since 22:59, mac-metal-ae13
+- **000-0-2250-shoulder-film** 5 of 6, pictures, since 22:57, mac-metal-ae13
+- **000-0-2230-aerial-lines** 1 of 210 LARGE, pictures, since 22:59, mac-metal-ae13
 
 ## Waiting (19), in order
 
@@ -40,7 +40,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-2245-cinema-arrbarrel: 3 of 46 parts
+- 000-0-2245-cinema-arrbarrel: 11 of 46 parts
 
 ## Last 10 finished
 

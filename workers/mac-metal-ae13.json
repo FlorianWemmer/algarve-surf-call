@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:00:00Z",
- "free_gb": 161,
+ "beat": "2027-01-01T23:00:50Z",
+ "free_gb": 160,
  "gpu_now": 99,
- "gpu_10min": 89,
+ "gpu_10min": 90,
  "hold": null,
  "running": [
   {
@@ -48,7 +48,7 @@
    "id": "000-0-2250-shoulder-film",
    "since": "2027-01-01T22:57:20Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 5,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -57,7 +57,7 @@
    "id": "000-0-2230-aerial-lines",
    "since": "2027-01-01T22:59:31Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 210,
    "large": true,
    "exclusive": false
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "000-0-2245-cinema-arrbarrel",
-   "up": 3,
+   "up": 11,
    "parts": 46
   }
  ],
