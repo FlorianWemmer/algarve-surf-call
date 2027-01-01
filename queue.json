@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T15:52:59Z",
+ "updated": "2027-01-01T15:53:39Z",
  "disk_free_gb": 211,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T15:49:10Z",
-   "beat": "2027-01-01T15:52:59Z",
+   "beat": "2027-01-01T15:53:39Z",
    "free_gb": 211,
-   "gpu_now": 79,
-   "gpu_10min": 54,
+   "gpu_now": 30,
+   "gpu_10min": 53,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "007ld-ww-r7b",
    "since": "2027-01-01T15:49:14Z",
    "stage": "pictures",
-   "done": 28,
+   "done": 31,
    "total": 35,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "007lf-lip-span",
    "since": "2027-01-01T15:52:37Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 16,
    "total": 16,
    "large": false,
    "exclusive": false,
@@ -59,24 +59,6 @@
   }
  ],
  "uploading": [
-  {
-   "id": "0-old-0014",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0-old-0015",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0-old-0016",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0-old-0017",
    "up": 0,

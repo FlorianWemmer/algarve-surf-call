@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-01 15:52 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 15:53 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 15:49 | 15:52 | 211 GB | 79 %, 54 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 15:49 | 15:53 | 211 GB | 30 %, 53 % | working |
 
 ## Running (3)
 
 - **007bm-sea-r9f-sweep-b** 56 of 56, shaders, since 15:49, mac-metal-ae13
-- **007ld-ww-r7b** 28 of 35, pictures, since 15:49, mac-metal-ae13
-- **007lf-lip-span** 0 of 16, pictures, since 15:52, mac-metal-ae13
+- **007ld-ww-r7b** 31 of 35, pictures, since 15:49, mac-metal-ae13
+- **007lf-lip-span** 16 of 16, pictures, since 15:52, mac-metal-ae13
 
 ## Waiting (1), in order
 
@@ -19,9 +19,6 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0-old-0014: 0 of 1 parts
-- 0-old-0015: 0 of 1 parts
-- 0-old-0016: 0 of 1 parts
 - 0-old-0017: 0 of 1 parts
 - 0-old-0018: 0 of 1 parts
 - 0-old-0019: 0 of 1 parts
