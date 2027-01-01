@@ -1,0 +1,44 @@
+{
+ "note": "Tube builder: the lip inside the Arrifana barrel (cinema critic 1a, frame 288: lip flap dC +4..+6, dhue -17 against the tube wall). The film build d1cb5844 (main 073c64a1 + film hooks) against the lip-colour force's g1, g3, g4 on it, and the same film with the lip hidden to tell the sheet from the sea. Every tenth frame (280 and 290 frame the barrel). Raw only, measurement only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 295,
+    "step": 100
+   },
+   "name": "flap-film",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd",
+    "d00aeb83a111131f9160f1ab2b07e0a3a53756b5",
+    "32de129339afdd90940608dda10ef5cf33c05124",
+    "bf904f3c7c77b710dae035e35c1c5a737c3af380"
+   ],
+   "out": "flap/phone/arrifana.png"
+  },
+  {
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 295,
+    "step": 100
+   },
+   "name": "flap-film-nolip",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "hide": "lip",
+   "out": "flap-nolip/phone/arrifana.png"
+  }
+ ]
+}
