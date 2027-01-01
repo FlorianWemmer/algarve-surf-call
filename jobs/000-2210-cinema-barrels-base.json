@@ -1,0 +1,158 @@
+{
+ "note": "Cinema critic barrels (base): main 864d3888 + measure-only film hooks ('film=1', 'ride=1', 'turn=N': the film's turn, so its light, ride and cuts). Chase, lead and eyes through the barrel at Arrifana, Zavial and Beliche, phone (dpr 2) and desk, 600 frames at 35 ms (every tenth kept: 0.35 s of film, 0.2 s of wave). For the shoulder-hole and real-barrels forces and cinema-critic-2. Raw only, JS only (no translation).",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "cine-base-barrel-phone-arrifana-t0",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "arrifana?film=1&ride=1&turn=0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "base/barrel/phone/arrifana-t0.png"
+  },
+  {
+   "name": "cine-base-barrel-desk-arrifana-t0",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "arrifana?film=1&ride=1&turn=0",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "base/barrel/desk/arrifana-t0.png"
+  },
+  {
+   "name": "cine-base-barrel-phone-zavial-beach-t1",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "base/barrel/phone/zavial-beach-t1.png"
+  },
+  {
+   "name": "cine-base-barrel-desk-zavial-beach-t1",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "base/barrel/desk/zavial-beach-t1.png"
+  },
+  {
+   "name": "cine-base-barrel-phone-zavial-beach-t37",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "base/barrel/phone/zavial-beach-t37.png"
+  },
+  {
+   "name": "cine-base-barrel-desk-zavial-beach-t37",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "base/barrel/desk/zavial-beach-t37.png"
+  },
+  {
+   "name": "cine-base-barrel-phone-beliche-t20",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "beliche?film=1&ride=1&turn=20",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "base/barrel/phone/beliche-t20.png"
+  },
+  {
+   "name": "cine-base-barrel-desk-beliche-t20",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "beliche?film=1&ride=1&turn=20",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "base/barrel/desk/beliche-t20.png"
+  },
+  {
+   "name": "cine-base-barrel-phone-beliche-t56",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "beliche?film=1&ride=1&turn=56",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "base/barrel/phone/beliche-t56.png"
+  },
+  {
+   "name": "cine-base-barrel-desk-beliche-t56",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "beliche?film=1&ride=1&turn=56",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "base/barrel/desk/beliche-t56.png"
+  }
+ ]
+}
