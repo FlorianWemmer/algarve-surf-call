@@ -2,45 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:39:35Z",
- "free_gb": 161,
- "gpu_now": 28,
- "gpu_10min": 59,
+ "beat": "2027-01-01T23:40:30Z",
+ "free_gb": 160,
+ "gpu_now": 67,
+ "gpu_10min": 53,
  "hold": null,
  "running": [
-  {
-   "id": "000-0-1-2250-cinema-frame2",
-   "since": "2027-01-01T23:28:02Z",
-   "stage": "commit",
-   "done": 28,
-   "total": 28,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "000-0-1-2318-peel-c-gate",
    "since": "2027-01-01T23:30:18Z",
    "stage": "shaders",
    "done": 66,
    "total": 66,
-   "large": true,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-1-2325-lip-arc",
-   "since": "2027-01-01T23:30:34Z",
-   "stage": "shaders",
-   "done": 37,
-   "total": 37,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-1-2330-lcol-main",
-   "since": "2027-01-01T23:32:12Z",
-   "stage": "shaders",
-   "done": 146,
-   "total": 146,
    "large": true,
    "exclusive": false
   },
@@ -61,13 +34,55 @@
    "total": 1,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-1-2331-foamlook-grazing",
+   "since": "2027-01-01T23:39:42Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 99,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-2335-tube-open",
+   "since": "2027-01-01T23:39:49Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 52,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-2336-reform-lull",
+   "since": "2027-01-01T23:39:58Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 25,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
+   "id": "000-0-1-2325-lip-arc",
+   "up": 7,
+   "parts": 11
+  },
+  {
    "id": "000-0-1-2323-reform-gate2",
-   "up": 10,
+   "up": 33,
    "parts": 72
+  },
+  {
+   "id": "000-0-1-2330-lcol-main",
+   "up": 0,
+   "parts": 14
+  },
+  {
+   "id": "000-0-1-2250-cinema-frame2",
+   "up": 0,
+   "parts": 62
   }
  ],
  "upload_trouble": null
