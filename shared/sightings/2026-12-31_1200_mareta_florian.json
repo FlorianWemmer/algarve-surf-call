@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-31",
+ "from": "12:00",
+ "to": "14:00",
+ "spot": "mareta",
+ "face_m": 0.6,
+ "approx": true,
+ "ratings": {
+  "beginner": 4
+ },
+ "surfed": true,
+ "notes": "Florian: good for beginners, quite crowded. Time, size and stars estimated by the agent from his words; no size given.",
+ "by": "Florian",
+ "predicted_m": 0.33,
+ "model_m": 0.46
+}

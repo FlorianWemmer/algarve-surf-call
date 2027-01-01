@@ -1,0 +1,16 @@
+{
+ "date": "2027-01-01",
+ "from": "13:00",
+ "to": "14:30",
+ "spot": "beliche",
+ "face_m": 1.0,
+ "approx": true,
+ "ratings": {
+  "advanced": 3
+ },
+ "surfed": true,
+ "notes": "Florian: a bit too small today if anything. End time, size and stars estimated by the agent; then drove on to Cabanas Velhas.",
+ "by": "Florian",
+ "predicted_m": 1.14,
+ "model_m": 1.36
+}

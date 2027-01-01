@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-31",
+ "from": "16:30",
+ "to": "17:30",
+ "spot": "beliche",
+ "face_m": 0.7,
+ "approx": true,
+ "ratings": {
+  "beginner": 4
+ },
+ "surfed": true,
+ "notes": "Florian: sunset session, crowded, small beginner-friendly waves as expected. Time, size and stars estimated by the agent from his words.",
+ "by": "Florian",
+ "predicted_m": 1.14,
+ "model_m": 1.05
+}

@@ -26,7 +26,8 @@ Tide: low 01:40 (1.3 m), high 08:00 (2.9 m), low 14:25 (1.2 m), high 20:45 (2.7 
 
 ## What we saw
 
-Nothing logged yet.
+- **Mareta** 12:00–14:00, surfed: 0.6 m seen, 0.3 m forecast (estimated); 4/5 beginner. Florian: good for beginners, quite crowded. Time, size and stars estimated by the agent from his words; no size given.
+- **Beliche** 16:30–17:30, surfed: 0.7 m seen, 1.1 m forecast (estimated); 4/5 beginner. Florian: sunset session, crowded, small beginner-friendly waves as expected. Time, size and stars estimated by the agent from his words.
 
 ## What the webcams showed
 

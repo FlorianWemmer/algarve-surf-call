@@ -6,18 +6,17 @@
 | [Mon 28 Dec](days/2026-12-28/README.md) | 2.7 m 14 s NW | 4 km/h NE | Zavial 08–10h | Mareta 0.6 m, Beliche 1.5 m 3/5, Tonel 2.3 m 1.5/5, Cabanas Velhas 1.5 m 4/5, Zavial 2.9 m, Telheiro size?, Beliche 1.5 m |
 | [Tue 29 Dec](days/2026-12-29/README.md) | 2.1 m 13 s NW | 9 km/h E | Beliche 16:00–17:35 | Arrifana 1.9 m, Tonel 2.5 m |
 | [Wed 30 Dec](days/2026-12-30/README.md) | 1.7 m 13 s NW | 3 km/h NW | Arrifana 16:00–17:35 | – |
-| [Thu 31 Dec](days/2026-12-31/README.md) | 2.3 m 13 s NW | 23 km/h N | Cabanas Velhas 16:00–17:35 | – |
-| [Fri 1 Jan](days/2027-01-01/README.md) | 3.5 m 15 s NW | 11 km/h NW | Cabanas Velhas 16:00–17:35 | – |
+| [Thu 31 Dec](days/2026-12-31/README.md) | 2.3 m 13 s NW | 23 km/h N | Cabanas Velhas 16:00–17:35 | Mareta 0.6 m, Beliche 0.7 m |
+| [Fri 1 Jan](days/2027-01-01/README.md) | 3.5 m 15 s NW | 11 km/h NW | Cabanas Velhas 16:00–17:35 | Beliche 1.0 m 3/5, Cabanas Velhas 1.5 m 5/5 |
 | [Sat 2 Jan](days/2027-01-02/README.md) | 3.2 m 13 s NW | 23 km/h W | Barranco 13–15h | – |
 
 ## Size corrections learned so far
 
-- Cabanas Velhas: +34%
-- Zavial: +33%
-- Mareta: -27%
+- Cabanas Velhas: +33%
+- Zavial: +32%
 - Zavial point: +26%
-- Martinhal: -23%
-- Beliche: +21%
+- Mareta: -21%
+- Martinhal: -17%
 - Barranco: +4%
 - Ingrina: +4%
 - Salema: +4%
@@ -26,4 +25,3 @@
 - Vau: +4%
 - Tonel: +4%
 - Luz: -3%
-- Meia Praia: +3%

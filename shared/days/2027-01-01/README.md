@@ -26,7 +26,8 @@ Tide: low 02:50 (1.4 m), high 09:10 (2.7 m), low 15:35 (1.3 m), high 21:50 (2.6 
 
 ## What we saw
 
-Nothing logged yet.
+- **Beliche** 13:00–14:30, surfed: 1.0 m seen, 1.1 m forecast (estimated); 3/5 advanced. Florian: a bit too small today if anything. End time, size and stars estimated by the agent; then drove on to Cabanas Velhas.
+- **Cabanas Velhas** 15:00–17:00, surfed: 1.5 m seen, 1.1 m forecast (estimated); open faces, 5/5 advanced. Florian: excellent, shoulder high, sometimes a tad higher, good speed, very long open faces. Size between shoulder and head for the sets; end time and stars (excellent) set by the agent.
 
 ## What the webcams showed
 

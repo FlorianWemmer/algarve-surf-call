@@ -1,0 +1,17 @@
+{
+ "date": "2027-01-01",
+ "from": "15:00",
+ "to": "17:00",
+ "spot": "cabanas-velhas",
+ "face_m": 1.5,
+ "approx": true,
+ "shape": "open",
+ "ratings": {
+  "advanced": 5
+ },
+ "surfed": true,
+ "notes": "Florian: excellent, shoulder high, sometimes a tad higher, good speed, very long open faces. Size between shoulder and head for the sets; end time and stars (excellent) set by the agent.",
+ "by": "Florian",
+ "predicted_m": 1.08,
+ "model_m": 1.17
+}
