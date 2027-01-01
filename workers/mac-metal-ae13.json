@@ -2,25 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:38:11Z",
+ "beat": "2027-01-01T22:38:44Z",
  "free_gb": 177,
- "gpu_now": 47,
- "gpu_10min": 34,
+ "gpu_now": 39,
+ "gpu_10min": 35,
  "hold": null,
  "running": [
   {
-   "id": "000-0-2234-translate-aerial",
-   "since": "2027-01-01T22:34:11Z",
-   "stage": "shaders",
-   "done": 3,
-   "total": 3,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-2215-lip-shoulder",
    "since": "2027-01-01T22:35:20Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 48,
    "total": 48,
    "large": false,
@@ -30,8 +21,17 @@
    "id": "000-2216-barrel-ref",
    "since": "2027-01-01T22:35:31Z",
    "stage": "pictures",
-   "done": 27,
+   "done": 29,
    "total": 33,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-2231-peel-wavecheck",
+   "since": "2027-01-01T22:38:20Z",
+   "stage": "wavecheck",
+   "done": 0,
+   "total": 0,
    "large": false,
    "exclusive": false
   }
@@ -39,11 +39,16 @@
  "uploading": [
   {
    "id": "000-2206-cinema-film-base",
-   "up": 43,
+   "up": 71,
    "parts": 148
   },
   {
    "id": "000-0-222403-xl-tube-s5m",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "000-0-2234-translate-aerial",
    "up": 0,
    "parts": 1
   }

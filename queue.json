@@ -1,33 +1,23 @@
 {
- "updated": "2027-01-01T22:38:11Z",
+ "updated": "2027-01-01T22:38:44Z",
  "disk_free_gb": 177,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:38:11Z",
+   "beat": "2027-01-01T22:38:44Z",
    "free_gb": 177,
-   "gpu_now": 47,
-   "gpu_10min": 34,
+   "gpu_now": 39,
+   "gpu_10min": 35,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-0-2234-translate-aerial",
-   "since": "2027-01-01T22:34:11Z",
-   "stage": "shaders",
-   "done": 3,
-   "total": 3,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-2215-lip-shoulder",
    "since": "2027-01-01T22:35:20Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 48,
    "total": 48,
    "large": false,
@@ -38,25 +28,24 @@
    "id": "000-2216-barrel-ref",
    "since": "2027-01-01T22:35:31Z",
    "stage": "pictures",
-   "done": 27,
+   "done": 29,
    "total": 33,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2231-peel-wavecheck",
+   "since": "2027-01-01T22:38:20Z",
+   "stage": "wavecheck",
+   "done": 0,
+   "total": 0,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-2231-peel-wavecheck",
-   "kind": "wavecheck",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-2232-peel-gate",
    "kind": "pictures",
@@ -226,7 +215,7 @@
  "uploading": [
   {
    "id": "000-2206-cinema-film-base",
-   "up": 43,
+   "up": 71,
    "parts": 148,
    "worker": "mac-metal-ae13"
   },
@@ -235,9 +224,27 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2234-translate-aerial",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T22:38:18Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 247,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0-2234-translate-aerial"
+  },
   {
    "at": "2027-01-01T22:35:24Z",
    "worker": "mac-metal-ae13",
@@ -742,19 +749,6 @@
    "uploaded": true,
    "commit": "d8ecd0c0dad86a5a6b4de329a42050a8bc730e48",
    "id": "007fe-foamlook-5"
-  },
-  {
-   "at": "2027-01-01T21:38:01Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 123,
-   "ok": 0,
-   "total": 0,
-   "result": "wavecheck, 7 cases",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "c539d47d3f98420f0e9d9100e0c3c7bcaaaf858c",
-   "id": "007cu2-wavecheck-back-base"
   }
  ]
 }
