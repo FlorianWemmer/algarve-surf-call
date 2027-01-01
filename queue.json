@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-01T22:32:05Z",
- "disk_free_gb": 180,
+ "updated": "2027-01-01T22:32:41Z",
+ "disk_free_gb": 179,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:32:05Z",
-   "free_gb": 180,
-   "gpu_now": 34,
-   "gpu_10min": 48,
+   "beat": "2027-01-01T22:32:41Z",
+   "free_gb": 179,
+   "gpu_now": 9,
+   "gpu_10min": 45,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-2206-cinema-film-base",
-   "since": "2027-01-01T22:12:45Z",
-   "stage": "commit",
-   "done": 21,
-   "total": 21,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "000-0-222403-xl-tube-s5m",
    "since": "2027-01-01T22:30:56Z",
@@ -37,26 +27,25 @@
   {
    "id": "000-0-2230-translate-peel",
    "since": "2027-01-01T22:30:56Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "shaders",
+   "done": 4,
    "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2214-lipcolour2",
+   "since": "2027-01-01T22:32:20Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 27,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-2214-lipcolour2",
-   "kind": "pictures",
-   "total": 25,
-   "pictures": 24,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-2215-lip-shoulder",
    "kind": "pictures",
@@ -193,7 +182,7 @@
  "uploading": [
   {
    "id": "000-2212-cinema-frame",
-   "up": 22,
+   "up": 39,
    "parts": 48,
    "worker": "mac-metal-ae13"
   },
@@ -202,9 +191,27 @@
    "up": 0,
    "parts": 54,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2206-cinema-film-base",
+   "up": 0,
+   "parts": 148,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T22:32:11Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 1166,
+   "ok": 11,
+   "total": 21,
+   "result": "11/21 ok, JOBS 6, adapter apple/metal-3, render mean 104.8 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 148,
+   "uploaded": false,
+   "id": "000-2206-cinema-film-base"
+  },
   {
    "at": "2027-01-01T22:30:56Z",
    "worker": "mac-metal-ae13",
@@ -709,19 +716,6 @@
    "uploaded": true,
    "commit": "16432d6e700c3c2f525c03835fdee1ad187ca037",
    "id": "007cl-mirror-diag"
-  },
-  {
-   "at": "2027-01-01T21:27:45Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 95,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "821e1301b1b8651c8ed4502e9a4fd4ce69f87d58",
-   "id": "000-2131-ride-grade-translate"
   }
  ]
 }
