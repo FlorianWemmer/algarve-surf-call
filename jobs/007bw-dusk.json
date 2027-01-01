@@ -1,0 +1,155 @@
+{
+ "note": "Evening sky before sunset (hour 17, sun 3 to 4 degrees): e3b preview r7p (e2c3b51) against the same with a warm grey horizon and neutral band until the sun is down (gpu/dusk-v1). JS only, no translation. 18 views, raw.",
+ "defaults": {
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "dusk-r7p-phone3-amado",
+   "build": "e2c3b51794ef0583ba49915bc6f5d789bc594871",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "r7p/phone3/amado.png",
+   "dpr": 3
+  },
+  {
+   "name": "dusk-r7p-desk-amado",
+   "build": "e2c3b51794ef0583ba49915bc6f5d789bc594871",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "r7p/desk/amado.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dusk-r7p-phone3-arrifana",
+   "build": "e2c3b51794ef0583ba49915bc6f5d789bc594871",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "r7p/phone3/arrifana.png",
+   "dpr": 3
+  },
+  {
+   "name": "dusk-r7p-desk-arrifana",
+   "build": "e2c3b51794ef0583ba49915bc6f5d789bc594871",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "r7p/desk/arrifana.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dusk-r7p-phone3-zavial-point",
+   "build": "e2c3b51794ef0583ba49915bc6f5d789bc594871",
+   "route": "zavial-point?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "r7p/phone3/zavial-point.png",
+   "dpr": 3
+  },
+  {
+   "name": "dusk-r7p-phone3-tonel",
+   "build": "e2c3b51794ef0583ba49915bc6f5d789bc594871",
+   "route": "tonel?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "r7p/phone3/tonel.png",
+   "dpr": 3
+  },
+  {
+   "name": "dusk-r7p-desk-tonel",
+   "build": "e2c3b51794ef0583ba49915bc6f5d789bc594871",
+   "route": "tonel?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "r7p/desk/tonel.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dusk-r7p-phone3-beliche",
+   "build": "e2c3b51794ef0583ba49915bc6f5d789bc594871",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "r7p/phone3/beliche.png",
+   "dpr": 3
+  },
+  {
+   "name": "dusk-r7p-desk-beliche",
+   "build": "e2c3b51794ef0583ba49915bc6f5d789bc594871",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "r7p/desk/beliche.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dusk-dusk-phone3-amado",
+   "build": "0dcda3ff37df451a4491ca3d412b0f5102e995e9",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dusk/phone3/amado.png",
+   "dpr": 3
+  },
+  {
+   "name": "dusk-dusk-desk-amado",
+   "build": "0dcda3ff37df451a4491ca3d412b0f5102e995e9",
+   "route": "amado?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dusk/desk/amado.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dusk-dusk-phone3-arrifana",
+   "build": "0dcda3ff37df451a4491ca3d412b0f5102e995e9",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dusk/phone3/arrifana.png",
+   "dpr": 3
+  },
+  {
+   "name": "dusk-dusk-desk-arrifana",
+   "build": "0dcda3ff37df451a4491ca3d412b0f5102e995e9",
+   "route": "arrifana?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dusk/desk/arrifana.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dusk-dusk-phone3-zavial-point",
+   "build": "0dcda3ff37df451a4491ca3d412b0f5102e995e9",
+   "route": "zavial-point?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dusk/phone3/zavial-point.png",
+   "dpr": 3
+  },
+  {
+   "name": "dusk-dusk-phone3-tonel",
+   "build": "0dcda3ff37df451a4491ca3d412b0f5102e995e9",
+   "route": "tonel?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dusk/phone3/tonel.png",
+   "dpr": 3
+  },
+  {
+   "name": "dusk-dusk-desk-tonel",
+   "build": "0dcda3ff37df451a4491ca3d412b0f5102e995e9",
+   "route": "tonel?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dusk/desk/tonel.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "dusk-dusk-phone3-beliche",
+   "build": "0dcda3ff37df451a4491ca3d412b0f5102e995e9",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dusk/phone3/beliche.png",
+   "dpr": 3
+  },
+  {
+   "name": "dusk-dusk-desk-beliche",
+   "build": "0dcda3ff37df451a4491ca3d412b0f5102e995e9",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "dusk/desk/beliche.png",
+   "size": "1440x900"
+  }
+ ]
+}
