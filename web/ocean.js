@@ -4370,6 +4370,12 @@ const float waterScatter=.5;
 // Light left after a straight path of so many metres through it. Light that was scattered on its way zigzags: its path is
 // some 1/.6 of the straight one, .6 the mean cosine of one scattering (waterPhase).
 vec3 waterPassed(float metres,float scatter){ return exp(-(waterAbsorb+scatter)*max(metres,0.)); }
+#ifndef JET
+// The colour that froth and the bubbles under it take from the water, as a tint of unit light (linear): what a
+// path of so many metres of it leaves (Kokhanovsky's R = R0 exp(-sqrt(a h)), Dierssen 2019; h about a centimetre
+// in dry fresh foam, tenths of a metre in wet old lace and in bubbles some way down). White at 0, turquoise by 1 m.
+vec3 bubbleTint(float metres){ vec3 t=exp(-sqrt(waterAbsorb*max(metres,0.))); return t/dot(t,vec3(.2126,.7152,.0722)); }
+#endif
 // The share of what it scatters that goes on at a cosine to its old way, per steradian: Henyey-Greenstein, g .6.
 float waterPhase(float cosine){ return .0509/pow(max(.16,1.36-1.2*cosine),1.5); }
 // Its mirror at a cosine to the eye: Schlick, lowered and flattened by slopes of rms sigma that a pixel cannot
@@ -5474,7 +5480,15 @@ void main(){
     // face (trial c2, close -0.5 s: lace 4.6 L* under the water beside it, where main's is 26 over; foam builder,
     // 1 Jan 2027, 007aar: no term of the froth's own moved them).
     vec3 milkC=vec3(.345,.40,.44)*(.72*fillLight+.38*sunLight*directSun*(1.-shade));
+#ifdef JET
     c=mix(c,max(c,milkC),milk);
+#else
+    // Added to the light from inside the water, in linear, under what its surface mirrors: mixed over all of it, or
+    // raised to milkC, the milk laid one flat paint over the ripples (Florian, 1 Jan 2027: "transparency"; in photos the
+    // ripples and their mirror of the sky go on through the milky water of the inside). Tinted by the water over the
+    // bubbles. .45 of it keeps the inside as light as before on average.
+    c=sqrt(c*c+.45*milk*(1.-fresnel)*milkC*milkC*bubbleTint(.08));
+#endif
 #ifdef JET
     // Bubbles in it and froth on it hide what lies behind the sheet.
     sheetOpacity=mix(sheetOpacity,1.,milk);
@@ -5621,9 +5635,21 @@ void main(){
     bubblesRGB*=mix(vec3(1.),vec3(1.02,1.05,1.11),diffuseShade*(1.-proud));
 #endif
     white=mix(.90+.12*f.grain,.97+.03*f.grain,max(landing,young));
+#ifdef JET
     // Thin froth passes on the colour of the water under it. Just landed, or young, it is thick all through: the
     // white of a fresh bore from the sand is even, L* 65 to 94 and tex5 0.5 to 1.4 (barrel critic, 1 Jan 2027).
     bubblesRGB*=mix(vec3(.79,.825,.87),vec3(1.),max(mix(.65,f.thick,resolves),max(landing,young)));
+#else
+    // Foam is water with air in it (one-body.md). dense: 1 where it is fresh and thick and hides the water, toward 0
+    // in old lace and at the thin margins of its cells, where the water shows through it (Lorenz and Florian, 1 Jan
+    // 2027: "foam lets some water show through: thin and old most, fresh thick least"). Seen from afar a pixel holds
+    // thick and thin alike.
+    float fresh=max(max(landing,proud),smoothstep(.2,.8,max(young,fresher))), dense=mix(mix(.75,f.thick,resolves),1.,fresh);
+    // The colour of wet froth is the water's own, lifted by the air in it: white for dry fresh froth, turquoise-grey
+    // for wet old lace, whose light has gone further through water between its bubbles (bubbleTint). The fixed
+    // blue-grey it had took the same hue in every light, cream and lime under a low sun (Beliche lace b* +9.5).
+    bubblesRGB*=sqrt(bubbleTint(mix(.15,.01,dense)))*mix(.90,1.,dense);
+#endif
     // Bubbles are wet, but froth is no mirror: seen flat a little of the sky, never more than .08.
     // Up to .42 of it, with a broad lobe of the sun on top, made a satin of the foam.
     bubblesRGB=mix(bubblesRGB,bounce,min(.08,fresnel*mix(.42,.16,young)));
@@ -5638,7 +5664,14 @@ void main(){
     // as a glow through aged lace.
     float veiled=mix(f.sheets,f.over,smoothstep(.035,.13,pixel));
     float veil=.55*smoothstep(-.42,.02,veiled)*smoothstep(0.,.3,amount)*resolves*(1.-drawn);
+#ifdef JET
     c=mix(c,bubblesRGB*vec3(.645,.69,.73),veil);
+#else
+    // Light those bubbles send back up, added under the surface's own mirror as the milk above: mixed over it, the veil
+    // stood round every patch as a flat grey halo with no ripples in it. .65 of it keeps its light as before on average.
+    vec3 veilC=bubblesRGB*.69;
+    c=sqrt(c*c+.65*veil*(1.-fresnel)*veilC*veilC*bubbleTint(.1));
+#endif
     // The sheet stands in the way of the sky and the sun for the water beside it.
     c*=1.-.24*clamp(dot(rise,sunDir.xz)*1.6,0.,1.)*litFoam*(1.-cover);
     cover=mix(amount*mix(.82,.98,amount),cover,resolves);
@@ -5662,6 +5695,17 @@ void main(){
     float against=directSun*max(smoothstep(.05,.55,-dot(v,sunDir)),max(shade,1.-smoothstep(-.30,.10,dot(foamN,sunDir))));
     vec3 sunHue=sceneTint[5]/max(.001,dot(sceneTint[5],vec3(.2126,.7152,.0722)));
     lit=mix(lit,dot(lit,vec3(.2126,.7152,.0722))*mix(vec3(1.),sunHue,.15),.70*against);
+#ifndef JET
+    // How much of the water a patch hides: all of it where the froth is fresh and thick; old lace some .88 in the cores
+    // of its cells and .35 at their thin margins, and between its bubbles less still, so that the water's ripples and
+    // colour go on under it (Lorenz, 1 Jan 2027). Reflectance falls from about .5 in fresh foam to .2 in thin (Dierssen
+    // 2019; Koepke 1984: it fades faster than the area). Close by, where a pixel holds a cell's rim, under .04 m, to
+    // none from .12 m: further off a pixel sees the lace's cores, and hiding less there took the lace's contrast from
+    // the sea round the heap (seam gate: the heap's underside at Arrifana, RD2 1.3 to 4.0 against the water's own, at
+    // .8 up to .25 m on 007fa and at .06 to .25 m on 007fb).
+    float hides=mix(mix(.35,.88,f.thick)*mix(1.,.55+.9*f.grain,(1.-f.thick)*near_),1.,fresh);
+    cover*=mix(1.,hides,1.-smoothstep(.04,.12,pixel));
+#endif
     c=mix(c,mix(lit,max(lit,c),drawn),cover);
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-veil)*(1.-cover);
