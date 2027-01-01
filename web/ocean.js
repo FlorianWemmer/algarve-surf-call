@@ -9327,7 +9327,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
     const from=performance.now();
     renderer.done().then(()=>{ const ms=performance.now()-from; work_=work_ ? work_+(ms-work_)*.35 : ms; timed++; });
   }
-  let judged=0, settling=0, seen=0, late=0, calm=0, steady=0, retries=2, patience=8, probing=false;
+  let judged=0, settling=0, held=0, stalled=0, seen=0, late=0, calm=0, steady=0, retries=2, patience=8, probing=false;
   function tuneResolution(dt) {
     // Exclude the short two-pass handoff from the single-scene budget, and
     // the moments after a beach has loaded while its shaders compile.
@@ -9335,7 +9335,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
     if (!moving || flight || overview.detail.value<1 || !previous || dt>500 || previous<calm) { seen=late=0; return; }
     // A new size takes some frames to set up, and those come late. Counted, they led to the next
     // smaller size at once, and so on down to the smallest.
-    if (pixelBudget!==judged) { judged=pixelBudget; settling=30; }
+    if (pixelBudget!==judged) { judged=pixelBudget; settling=30; held=0; }
     if (settling>0) { settling--; seen=late=0; return; }
     // Count missed refreshes. Alternating long and short frames judder just
     // as much as a run of long ones.
@@ -9344,15 +9344,23 @@ function oceanScene(T, canvas, opened, createRenderer) {
     if (late<8 && seen<60) return;
     const share=late/seen;
     seen=late=0;
+    if (share<=.05) stalled=0;
     if (share>.05) {
       steady=0;
       // Saving power, a phone shows only every other picture, however quickly it is done. Then
-      // fewer pixels would only blur it.
-      if (beat<20 && dt>30 && timed>2 && work_<10) { beat=32; return; }
+      // fewer pixels would only blur it. Not a computer: there one short stall of the graphics card
+      // left the next quarter of a minute at half the pictures.
+      if (!volume && beat<20 && dt>30 && timed>2 && work_<10) { beat=32; return; }
       // Where the graphics card is done early, a computer was late for another reason, and fewer
       // pixels would blur the picture for nothing. So it is while the beach still loads: a laptop that
       // can show every pixel of its screen gave up half of them there and took half a minute to return.
       if (volume && timed>2 && work_<(performance.now()<calm+6000 ? 20 : 8)) return;
+      // A size that has run well for five seconds is not too large all at once. Apple laptops stall for two
+      // or three seconds now and then, and each time cost pixels that never came back.
+      if (volume && held>=5) {
+        stalled||=performance.now();
+        if (performance.now()-stalled<3200) return;
+      }
       // A larger size failed. Wait twice as long before the next attempt.
       if (probing) { patience*=2; probing=false; }
       if (pixelBudget>fair) {
@@ -9365,6 +9373,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       else if (pixelBudget>least) pixelBudget=ceiling=Math.max(least,pixelBudget*.75);
     } else if (share<.02) {
       steady++;
+      held++;
       // With time to spare it may go fast, until a size has failed once: after that each attempt waits longer.
       const spare=volume && beat<20 && timed>2 && work_<9 && patience===8;
       if (steady%(spare ? 2 : patience)===0 && ceiling<most) { ceiling=Math.min(most,ceiling*(volume && patience>8 ? 1.1 : 1.35)); probing=true; }
