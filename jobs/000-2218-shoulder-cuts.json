@@ -1,292 +1,473 @@
 {
- "note": "Shoulder task force: crest cuts (wave lab, side view along the crest, sea and lip masks and the sheet's nodes) on main 7a6fb6a through the breaking point, at the centre column and at columns 5 to 16 m either side with XR 1.5 (the shoulder's small throw shares). Moments t -0.4 to 1.2.",
+ "note": "Shoulder task force: crest cuts (wave lab: side view along the crest, sea and lip masks apart, the sheet's nodes) through the breaking point, on main, lip-shoulder-a 01d04095, lip-shoulder-b b10f210d and the face-side candidate gpu/shoulder 4bc54d35: the sea's top over the lip's root (dy), the face at mid-height, the tip. Zavial 01-05 15:00 has a column of throw share .49 (the face stood at 40 deg on main).",
  "jobs": [
   {
+   "type": "translate",
+   "build": "origin/gpu/shoulder",
+   "keep": true
+  },
+  {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-zav-x0",
+   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "name": "lab-main-zav0105",
    "route": "zavial-point?h=15",
-   "clock": "2027-01-01T15:00",
-   "out": "lab/zav-x0",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/main/zav0105",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2"
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-zav-x-16",
-   "route": "zavial-point?h=15",
-   "clock": "2027-01-01T15:00",
-   "out": "lab/zav-x-16",
+   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "name": "lab-main-zav0102",
+   "route": "zavial-point?h=12",
+   "clock": "2027-01-02T12:00",
+   "out": "lab/main/zav0102",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "-16",
-    "XR": "1.5"
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-zav-x-10",
+   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "name": "lab-main-zav0101",
    "route": "zavial-point?h=15",
    "clock": "2027-01-01T15:00",
-   "out": "lab/zav-x-10",
+   "out": "lab/main/zav0101",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "-10",
-    "XR": "1.5"
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-zav-x-5",
-   "route": "zavial-point?h=15",
-   "clock": "2027-01-01T15:00",
-   "out": "lab/zav-x-5",
+   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "name": "lab-main-ama1231",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama1231",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "-5",
-    "XR": "1.5"
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-zav-x5",
-   "route": "zavial-point?h=15",
-   "clock": "2027-01-01T15:00",
-   "out": "lab/zav-x5",
+   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "name": "lab-main-arr1231",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr1231",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "name": "lab-main-zav0101-x5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/main/zav0101-x5",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
     "XCUT": "5",
-    "XR": "1.5"
+    "XR": "2"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-zav-x10",
+   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "name": "lab-main-zav0101-x-5",
    "route": "zavial-point?h=15",
    "clock": "2027-01-01T15:00",
-   "out": "lab/zav-x10",
+   "out": "lab/main/zav0101-x-5",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "10",
-    "XR": "1.5"
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "-5",
+    "XR": "2"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-zav-x16",
+   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "name": "lab-main-ama1231-x8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama1231-x8",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "8",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "8ee1cf11fb334458be84ecdffee13387ba763dc0",
+   "name": "lab-main-ama1231-x-8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama1231-x-8",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "-8",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "01d0409504054d32bf70166ba01a3879642dcb72",
+   "name": "lab-a-zav0105",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/a/zav0105",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "01d0409504054d32bf70166ba01a3879642dcb72",
+   "name": "lab-a-zav0102",
+   "route": "zavial-point?h=12",
+   "clock": "2027-01-02T12:00",
+   "out": "lab/a/zav0102",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "01d0409504054d32bf70166ba01a3879642dcb72",
+   "name": "lab-a-zav0101",
    "route": "zavial-point?h=15",
    "clock": "2027-01-01T15:00",
-   "out": "lab/zav-x16",
+   "out": "lab/a/zav0101",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "16",
-    "XR": "1.5"
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-ama-x0",
+   "build": "01d0409504054d32bf70166ba01a3879642dcb72",
+   "name": "lab-a-ama1231",
    "route": "amado?h=16",
    "clock": "2026-12-31T16:30",
-   "out": "lab/ama-x0",
+   "out": "lab/a/ama1231",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2"
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-ama-x-16",
-   "route": "amado?h=16",
-   "clock": "2026-12-31T16:30",
-   "out": "lab/ama-x-16",
+   "build": "01d0409504054d32bf70166ba01a3879642dcb72",
+   "name": "lab-a-arr1231",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/a/arr1231",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "-16",
-    "XR": "1.5"
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-ama-x-10",
-   "route": "amado?h=16",
-   "clock": "2026-12-31T16:30",
-   "out": "lab/ama-x-10",
+   "build": "01d0409504054d32bf70166ba01a3879642dcb72",
+   "name": "lab-a-zav0101-x5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/a/zav0101-x5",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "-10",
-    "XR": "1.5"
-   }
-  },
-  {
-   "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-ama-x-5",
-   "route": "amado?h=16",
-   "clock": "2026-12-31T16:30",
-   "out": "lab/ama-x-5",
-   "env": {
-    "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "-5",
-    "XR": "1.5"
-   }
-  },
-  {
-   "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-ama-x5",
-   "route": "amado?h=16",
-   "clock": "2026-12-31T16:30",
-   "out": "lab/ama-x5",
-   "env": {
-    "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
     "XCUT": "5",
-    "XR": "1.5"
+    "XR": "2"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-ama-x10",
-   "route": "amado?h=16",
-   "clock": "2026-12-31T16:30",
-   "out": "lab/ama-x10",
+   "build": "01d0409504054d32bf70166ba01a3879642dcb72",
+   "name": "lab-a-zav0101-x-5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/a/zav0101-x-5",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "10",
-    "XR": "1.5"
-   }
-  },
-  {
-   "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-ama-x16",
-   "route": "amado?h=16",
-   "clock": "2026-12-31T16:30",
-   "out": "lab/ama-x16",
-   "env": {
-    "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "16",
-    "XR": "1.5"
-   }
-  },
-  {
-   "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-arr-x0",
-   "route": "arrifana?h=11",
-   "clock": "2026-12-31T11:00",
-   "out": "lab/arr-x0",
-   "env": {
-    "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2"
-   }
-  },
-  {
-   "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-arr-x-16",
-   "route": "arrifana?h=11",
-   "clock": "2026-12-31T11:00",
-   "out": "lab/arr-x-16",
-   "env": {
-    "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "-16",
-    "XR": "1.5"
-   }
-  },
-  {
-   "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-arr-x-10",
-   "route": "arrifana?h=11",
-   "clock": "2026-12-31T11:00",
-   "out": "lab/arr-x-10",
-   "env": {
-    "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "-10",
-    "XR": "1.5"
-   }
-  },
-  {
-   "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-arr-x-5",
-   "route": "arrifana?h=11",
-   "clock": "2026-12-31T11:00",
-   "out": "lab/arr-x-5",
-   "env": {
-    "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
     "XCUT": "-5",
-    "XR": "1.5"
+    "XR": "2"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-arr-x5",
-   "route": "arrifana?h=11",
-   "clock": "2026-12-31T11:00",
-   "out": "lab/arr-x5",
+   "build": "01d0409504054d32bf70166ba01a3879642dcb72",
+   "name": "lab-a-ama1231-x8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/a/ama1231-x8",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "8",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "01d0409504054d32bf70166ba01a3879642dcb72",
+   "name": "lab-a-ama1231-x-8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/a/ama1231-x-8",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "-8",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "b10f210d91359001b1e9e763840c767f9906de52",
+   "name": "lab-b-zav0105",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/b/zav0105",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "b10f210d91359001b1e9e763840c767f9906de52",
+   "name": "lab-b-zav0102",
+   "route": "zavial-point?h=12",
+   "clock": "2027-01-02T12:00",
+   "out": "lab/b/zav0102",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "b10f210d91359001b1e9e763840c767f9906de52",
+   "name": "lab-b-zav0101",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/b/zav0101",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "b10f210d91359001b1e9e763840c767f9906de52",
+   "name": "lab-b-ama1231",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/b/ama1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "b10f210d91359001b1e9e763840c767f9906de52",
+   "name": "lab-b-arr1231",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/b/arr1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "b10f210d91359001b1e9e763840c767f9906de52",
+   "name": "lab-b-zav0101-x5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/b/zav0101-x5",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
     "XCUT": "5",
-    "XR": "1.5"
+    "XR": "2"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-arr-x10",
-   "route": "arrifana?h=11",
-   "clock": "2026-12-31T11:00",
-   "out": "lab/arr-x10",
+   "build": "b10f210d91359001b1e9e763840c767f9906de52",
+   "name": "lab-b-zav0101-x-5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/b/zav0101-x-5",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "10",
-    "XR": "1.5"
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "-5",
+    "XR": "2"
    }
   },
   {
    "type": "lab",
-   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
-   "name": "lab-arr-x16",
-   "route": "arrifana?h=11",
-   "clock": "2026-12-31T11:00",
-   "out": "lab/arr-x16",
+   "build": "b10f210d91359001b1e9e763840c767f9906de52",
+   "name": "lab-b-ama1231-x8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/b/ama1231-x8",
    "env": {
     "NOB": "1",
-    "TN": "-0.4,-0.2,0,0.1,0.2,0.3,0.4,0.55,0.7,0.85,1.0,1.2",
-    "XCUT": "16",
-    "XR": "1.5"
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "8",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "b10f210d91359001b1e9e763840c767f9906de52",
+   "name": "lab-b-ama1231-x-8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/b/ama1231-x-8",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "-8",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder",
+   "name": "lab-fix-zav0105",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/fix/zav0105",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder",
+   "name": "lab-fix-zav0102",
+   "route": "zavial-point?h=12",
+   "clock": "2027-01-02T12:00",
+   "out": "lab/fix/zav0102",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder",
+   "name": "lab-fix-zav0101",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/fix/zav0101",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder",
+   "name": "lab-fix-ama1231",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/fix/ama1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder",
+   "name": "lab-fix-arr1231",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/fix/arr1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder",
+   "name": "lab-fix-zav0101-x5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/fix/zav0101-x5",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "5",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder",
+   "name": "lab-fix-zav0101-x-5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/fix/zav0101-x-5",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "-5",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder",
+   "name": "lab-fix-ama1231-x8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/fix/ama1231-x8",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "8",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder",
+   "name": "lab-fix-ama1231-x-8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/fix/ama1231-x-8",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "-8",
+    "XR": "2"
    }
   }
  ]
