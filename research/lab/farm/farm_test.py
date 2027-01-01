@@ -316,6 +316,18 @@ def case_quick():
         farm.address = lambda: "10.0.0.2"; assert "changed" in u.cancel()
     finally: farm.address = real
 
+def case_room():
+    """Cleaning: with room on the disk nothing younger than two days goes; without, the longest unused first, none of the last 6 hours."""
+    b = Bed("room", CLEAN=1, CLEAN_EVERY=0, ROOM_GB=0); w = b.worker(); b.jobs(**{"007a": 1}); w.start(); until("up", lambda: b.up("007a")); w.term(); note, hours = {}, {"new": 1, "day": 24, "seven": 7}
+    for n, h in hours.items():
+        d = w.work / "wt" / n; git(w.clone, "worktree", "add", "-q", "--detach", str(d), "origin/main"); t = time.time() - h * 3600; os.utime(git(d, "rev-parse", "--path-format=absolute", "--git-path", "index"), (t, t)); note[str(d)] = farm.stamp(t)
+    (w.tools / "farm/worktrees.json").write_text(json.dumps(note)); here = lambda: {n for n in hours if (w.work / "wt" / n).exists()}
+    w.start(); time.sleep(2); assert here() == set(hours), here(); (w.tools / "ROOM_GB").write_text("1000000"); until("the old ones go", lambda: here() == {"new"}); time.sleep(.6)
+    # too full to start a file: the cleaning goes on all the same
+    d = w.work / "wt/late"; hours["late"] = 9; git(w.clone, "worktree", "add", "-q", "--detach", str(d), "origin/main"); t = time.time() - 9 * 3600; os.utime(git(d, "rev-parse", "--path-format=absolute", "--git-path", "index"), (t, t))
+    (w.tools / "MIN_GB").write_text("1000000"); until("on hold", lambda: "on hold, disk" in w.log()); f = w.tools / "farm/worktrees.json"; f.write_text(json.dumps({**json.loads(f.read_text()), str(d): farm.stamp(t)})); until("late goes", lambda: here() == {"new"})
+    assert here() == {"new"} and [re.search(r"wt/(\w+): ", l)[1] for l in w.log().splitlines() if "cleaned " in l] == ["day", "seven", "late"], w.log()[-600:]
+
 def case_uporder():
     """ORDER on the jobs branch says whose pictures go up first, also between two parts of another file."""
     b = Bed("uporder", CHUNK=900, FILES=1); w = b.worker(); hook = b.remote / "hooks/pre-receive"; stop = b.dir / "stop"; stop.write_text("")

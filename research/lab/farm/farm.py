@@ -45,6 +45,7 @@ Settings: a file of that name in ~/surf-gpu-tools (read again every time), else 
   GPU_SLOTS    browsers on the card, all files together (JOBS)     CPU_SLOTS  the same for work without it (cores)
   MIN_GB 20    free disk below which nothing starts   STOP_GB 8    below this, running files stop and run again later
   CLEAN 0      1: remove the farm's own checkouts unused for 2 days, and out/<id> a day after it is on the remote
+  ROOM_GB 100  with CLEAN: when less is free, checkouts go sooner, the longest unused first, none used in the last 6 hours
   MAINT 1      merge git's packs when idle, once a day at most (0: never)
   WEBP 1       raw pictures go up as lossless WebP, 42 % of the PNG (0: PNG). A job file decides for itself with "webp": false,
                true or "delta" (differences to the base) in its defaults
@@ -66,7 +67,7 @@ W = Path(ENV.get("FARM_WORK", Path.home() / "surf-gpu-work"))
 R, OUTS, WT, S = K / "research/lab/render", W / "out", W / "wt", T / "farm"   # S: the farm's own notes
 DONE, LOG = T / "done.txt", T / "farm.log"
 QUEUE, STATE, RENDERS, KITS = "claude/gpu-jobs", "claude/farm-state", "claude/mac-renders", "claude/loving-allen-ogemzt"
-DEFAULTS = {"FILES": 4, "JOBS": 6, "GPU_SLOTS": 0, "CPU_SLOTS": 0, "MIN_GB": 20, "STOP_GB": 8, "CLEAN": 0, "MAINT": 1, "WEBP": 1}
+DEFAULTS = {"FILES": 4, "JOBS": 6, "GPU_SLOTS": 0, "CPU_SLOTS": 0, "MIN_GB": 20, "STOP_GB": 8, "CLEAN": 0, "MAINT": 1, "WEBP": 1, "ROOM_GB": 100}
 POLL = float(ENV.get("POLL", 5))                       # s between two looks at the queue
 STATUS_EVERY = float(ENV.get("STATUS_EVERY", 30))      # s between two STATUS.md, at least
 BEAT = float(ENV.get("BEAT", 120))                     # s between two signs of life while files run (idle: 2.5 times that)
@@ -1119,7 +1120,9 @@ class Farm:
         if why != self.holding:
             if (why or "").split(":")[0] != (self.holding or "").split(":")[0]: log(f"on hold, {why if why[:5] != 'PAUSE' else 'PAUSE'}" if why else "no longer on hold")      # never the word that watch and watchdog.sh look for
             self.holding = why
-        if why or self.stop.is_set(): return
+        if why or self.stop.is_set():
+            if (why or "").startswith("disk:") and not self.runs() and not self.stop.is_set(): self.idle()       # too full to start anything: then above all tidy up
+            return
         running = self.runs(); stale = self.tips.get(KITS) != self.kit_at
         if stale and running: return                   # let them finish, then everybody gets the new kit
         if not running and (stale or self.waiting()):
@@ -1137,7 +1140,7 @@ class Farm:
 
     def idle(self):
         """Nothing runs: tidy up. Git's own maintenance is off in this clone, it wrote a full copy of 9 GB per commit."""
-        if setting("CLEAN") and time.monotonic() - self.last_clean > float(ENV.get("CLEAN_EVERY", 3600)): self.last_clean = time.monotonic(); self.clean()
+        if setting("CLEAN") and time.monotonic() - self.last_clean > float(ENV.get("CLEAN_EVERY", 300)): self.last_clean = time.monotonic(); self.clean()
         last = read_json(S / "maintenance.json", {})
         if not setting("MAINT") or self.repacking or self.waiting() or self.uploads.waiting() or time.time() - when(last.get("at")) < 86400 or time.monotonic() - self.last_look < 300: return
         self.last_look = time.monotonic()
@@ -1156,8 +1159,10 @@ class Farm:
 
     def clean(self):
         """Only what the farm made and can make again, each one logged."""
-        old, u = time.time() - 2 * 86400, read_json(S / "worktrees.json", {})
-        for p in [p for p, at in u.items() if when(at) < old][:10]:
+        u = read_json(S / "worktrees.json", {}); tight = lambda: free_gb() < setting("ROOM_GB")       # on 1 Jan 2027: 45 new checkouts an hour, 86 MB each
+        for p in sorted((p for p, at in u.items() if when(at) < time.time() - 6 * 3600), key=lambda p: when(u[p]))[:40]:
+            old = time.time() - (6 * 3600 if tight() else 2 * 86400)
+            if when(u[p]) >= old: break                # the others were used later still
             d = Path(p); ours = WT in d.parents or R / "cache/wt" in d.parents; seen = None
             if ours and d.exists():                    # every checkout rewrites the index, also one by a run.js that is not ours
                 index = git("rev-parse", "--git-path", "index", cwd=d, check=False); i = Path(d, index.decode().strip()) if index else d; seen = i.stat().st_mtime if i.exists() else 0
