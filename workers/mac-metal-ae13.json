@@ -2,27 +2,22 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:14:54Z",
+ "beat": "2027-01-01T19:15:57Z",
  "free_gb": 187,
  "gpu_now": 0,
- "gpu_10min": 35,
- "hold": null,
- "running": [
-  {
-   "id": "007aao8-dbg",
-   "since": "2027-01-01T19:14:46Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "gpu_10min": 36,
+ "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu",
+ "running": [],
  "uploading": [
   {
    "id": "007fb-foamlook-2",
-   "up": 0,
+   "up": 6,
    "parts": 7
+  },
+  {
+   "id": "007aao8-dbg",
+   "up": 0,
+   "parts": 1
   }
  ],
  "upload_trouble": null

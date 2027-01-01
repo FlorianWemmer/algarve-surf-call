@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-01 19:14 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 19:15 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:14 | 187 GB | 0 %, 35 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:15 | 187 GB | 0 %, 36 % | no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu |
 
-## Running (1)
+## Running (0)
 
-- **007aao8-dbg** 0 of 4, pictures, since 19:14, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -17,12 +17,14 @@ Nothing.
 
 ## Pictures going up
 
-- 007fb-foamlook-2: 0 of 7 parts
+- 007fb-foamlook-2: 6 of 7 parts
+- 007aao8-dbg: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007aao8-dbg | 01-01 19:15 | 31 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | not yet |
 | 007fb-foamlook-2 | 01-01 19:14 | 49 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.4 s | not yet |
 | 007ch-zavial-shoulder | 01-01 19:14 | 2 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 3.5 s | yes |
 | 007cg-face-steep | 01-01 19:13 | 2 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | yes |
@@ -32,4 +34,3 @@ Nothing.
 | 007abz-foam-ripe | 01-01 19:11 | 66 s | 19/19 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | yes |
 | 007aao7-zc | 01-01 19:10 | 57 s | 13/13 ok, JOBS 6, adapter apple/metal-3, render mean 8.5 s | yes |
 | 007cp-arrifana-dbg13 | 01-01 19:08 | 84 s | 8/8 ok, JOBS 6, adapter apple/metal-3, render mean 3.0 s | yes |
-| 007aao6-zoom-probe3 | 01-01 19:06 | 14 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s | yes |
