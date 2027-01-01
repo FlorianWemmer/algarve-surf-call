@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T21:39:50Z",
- "disk_free_gb": 182,
+ "updated": "2027-01-01T21:40:27Z",
+ "disk_free_gb": 181,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:38:07Z",
-   "beat": "2027-01-01T21:39:50Z",
-   "free_gb": 182,
-   "gpu_now": 79,
-   "gpu_10min": 73,
+   "beat": "2027-01-01T21:40:27Z",
+   "free_gb": 181,
+   "gpu_now": 75,
+   "gpu_10min": 74,
    "hold": null
   }
  ],
@@ -17,23 +17,48 @@
   {
    "id": "007cv3a-translate-back",
    "since": "2027-01-01T21:39:26Z",
+   "stage": "shaders",
+   "done": 1,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007aao10-s5m",
+   "since": "2027-01-01T21:40:11Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 61,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007cm-face-gain",
+   "since": "2027-01-01T21:40:17Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [
+ "waiting": [
   {
-   "id": "007cv3b-wavecheck-back",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
+   "id": "000-2142-sky-v1",
+   "kind": "pictures",
+   "total": 7,
+   "pictures": 7,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T21:39:50Z",
@@ -44,7 +69,8 @@
    "result": "FAILED, see FAILED.txt",
    "failed": "wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first",
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "8abe2e0770a0dec5ccff897b7be9bdb23e6a7181",
    "id": "007cv3b-wavecheck-back"
   },
   {

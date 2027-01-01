@@ -1,29 +1,31 @@
 # Render farm
 
-Written 2027-01-01 21:39 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 21:40 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:38 | 21:39 | 182 GB | 79 %, 73 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:38 | 21:40 | 181 GB | 75 %, 74 % | working |
 
-## Running (1)
+## Running (3)
 
-- **007cv3a-translate-back** 0 of 1, pictures, since 21:39, mac-metal-ae13
+- **007cv3a-translate-back** 1 of 1, shaders, since 21:39, mac-metal-ae13
+- **007aao10-s5m** 0 of 61, pictures, since 21:40, mac-metal-ae13
+- **007cm-face-gain** 0 of 12, pictures, since 21:40, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 000-2142-sky-v1: 7 pictures
 
 ## Pictures going up
 
-- 007cv3b-wavecheck-back: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 007cv3b-wavecheck-back | 01-01 21:39 | 24 s | wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first | not yet |
+| 007cv3b-wavecheck-back | 01-01 21:39 | 24 s | wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first | yes |
 | 007fe-foamlook-5 | 01-01 21:39 | 51 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s | yes |
 | 007cu2-wavecheck-back-base | 01-01 21:38 | 2 min | wavecheck, 7 cases | yes |
 | 007cv2-wavecheck-back | 01-01 21:36 | 11 s | wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first | yes |
