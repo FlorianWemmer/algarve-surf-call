@@ -1,0 +1,109 @@
+{
+ "note": "Boot trace, sea tiles in a worker (gpu/tiles-worker ec28ddd) against trial d1 (bdff92a), both with the measurement-only TRACE BOOT marks (gpu/boot-d1-trace, gpu/boot-d1w-trace). Each pair is listed together so both builds start under the same load. 8 views, raw, frames 0.",
+ "jobs": [
+  {
+   "name": "tw-phone-cold-d1",
+   "build": "1760adba5751d6cc0ef2fb5985142840d30f1710",
+   "size": "390x844",
+   "route": "arrifana?nonce",
+   "clock": "2026-12-31T11:00",
+   "trace": true,
+   "frames": 0,
+   "raw": true,
+   "timeout": 400,
+   "out": "tw-phone-cold-d1.png",
+   "dpr": 3,
+   "cold": true
+  },
+  {
+   "name": "tw-phone-cold-worker",
+   "build": "7bd545f2d9db1bddd134d7fc064c1980ed18c6bd",
+   "size": "390x844",
+   "route": "arrifana?nonce",
+   "clock": "2026-12-31T11:00",
+   "trace": true,
+   "frames": 0,
+   "raw": true,
+   "timeout": 400,
+   "out": "tw-phone-cold-worker.png",
+   "dpr": 3,
+   "cold": true
+  },
+  {
+   "name": "tw-phone-warm-d1",
+   "build": "1760adba5751d6cc0ef2fb5985142840d30f1710",
+   "size": "390x844",
+   "route": "arrifana",
+   "clock": "2026-12-31T11:00",
+   "trace": true,
+   "frames": 0,
+   "raw": true,
+   "timeout": 400,
+   "out": "tw-phone-warm-d1.png",
+   "dpr": 3
+  },
+  {
+   "name": "tw-phone-warm-worker",
+   "build": "7bd545f2d9db1bddd134d7fc064c1980ed18c6bd",
+   "size": "390x844",
+   "route": "arrifana",
+   "clock": "2026-12-31T11:00",
+   "trace": true,
+   "frames": 0,
+   "raw": true,
+   "timeout": 400,
+   "out": "tw-phone-warm-worker.png",
+   "dpr": 3
+  },
+  {
+   "name": "tw-desk-cold-d1",
+   "build": "1760adba5751d6cc0ef2fb5985142840d30f1710",
+   "size": "1440x900",
+   "route": "arrifana?nonce",
+   "clock": "2026-12-31T11:00",
+   "trace": true,
+   "frames": 0,
+   "raw": true,
+   "timeout": 400,
+   "out": "tw-desk-cold-d1.png",
+   "cold": true
+  },
+  {
+   "name": "tw-desk-cold-worker",
+   "build": "7bd545f2d9db1bddd134d7fc064c1980ed18c6bd",
+   "size": "1440x900",
+   "route": "arrifana?nonce",
+   "clock": "2026-12-31T11:00",
+   "trace": true,
+   "frames": 0,
+   "raw": true,
+   "timeout": 400,
+   "out": "tw-desk-cold-worker.png",
+   "cold": true
+  },
+  {
+   "name": "tw-desk-warm-d1",
+   "build": "1760adba5751d6cc0ef2fb5985142840d30f1710",
+   "size": "1440x900",
+   "route": "arrifana",
+   "clock": "2026-12-31T11:00",
+   "trace": true,
+   "frames": 0,
+   "raw": true,
+   "timeout": 400,
+   "out": "tw-desk-warm-d1.png"
+  },
+  {
+   "name": "tw-desk-warm-worker",
+   "build": "7bd545f2d9db1bddd134d7fc064c1980ed18c6bd",
+   "size": "1440x900",
+   "route": "arrifana",
+   "clock": "2026-12-31T11:00",
+   "trace": true,
+   "frames": 0,
+   "raw": true,
+   "timeout": 400,
+   "out": "tw-desk-warm-worker.png"
+  }
+ ]
+}
