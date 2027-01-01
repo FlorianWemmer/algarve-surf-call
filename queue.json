@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:30:45Z",
- "disk_free_gb": 182,
+ "updated": "2027-01-01T22:31:21Z",
+ "disk_free_gb": 180,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:30:45Z",
-   "free_gb": 182,
-   "gpu_now": 9,
-   "gpu_10min": 57,
+   "beat": "2027-01-01T22:31:21Z",
+   "free_gb": 180,
+   "gpu_now": 31,
+   "gpu_10min": 52,
    "hold": null
   }
  ],
@@ -25,21 +25,21 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-2210-cinema-barrels-base",
-   "since": "2027-01-01T22:13:01Z",
-   "stage": "commit",
-   "done": 10,
-   "total": 10,
+   "id": "000-0-222403-xl-tube-s5m",
+   "since": "2027-01-01T22:30:56Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-2212-cinema-frame",
-   "since": "2027-01-01T22:13:44Z",
-   "stage": "commit",
-   "done": 28,
-   "total": 28,
+   "id": "000-0-2230-translate-peel",
+   "since": "2027-01-01T22:30:56Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,25 +47,14 @@
  ],
  "waiting": [
   {
-   "id": "000-0-222403-xl-tube-s5m",
-   "kind": "other",
-   "total": 1,
-   "pictures": 0,
+   "id": "000-2214-lipcolour2",
+   "kind": "pictures",
+   "total": 25,
+   "pictures": 24,
    "large": false,
    "exclusive": false,
    "needs": [
-    "cpu"
-   ]
-  },
-  {
-   "id": "000-0-2230-translate-peel",
-   "kind": "other",
-   "total": 4,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
+    "metal"
    ]
   },
   {
@@ -146,17 +135,6 @@
    ]
   },
   {
-   "id": "000-2222-lipcolour2",
-   "kind": "pictures",
-   "total": 25,
-   "pictures": 24,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "000-2226-grey-meas",
    "kind": "pictures",
    "total": 30,
@@ -190,6 +168,17 @@
    ]
   },
   {
+   "id": "007cz-aerial-lines",
+   "kind": "pictures",
+   "total": 213,
+   "pictures": 210,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "007dn-holes-proof",
    "kind": "pictures",
    "total": 43,
@@ -201,8 +190,45 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-2212-cinema-frame",
+   "up": 14,
+   "parts": 48,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2210-cinema-barrels-base",
+   "up": 0,
+   "parts": 54,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-01T22:30:56Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 1075,
+   "ok": 4,
+   "total": 10,
+   "result": "4/10 ok, JOBS 6, adapter apple/metal-3, render mean 136.6 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 54,
+   "uploaded": false,
+   "id": "000-2210-cinema-barrels-base"
+  },
+  {
+   "at": "2027-01-01T22:30:53Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 1030,
+   "ok": 28,
+   "total": 28,
+   "result": "28/28 ok, JOBS 6, adapter apple/metal-3, render mean 23.3 s",
+   "failed": null,
+   "parts": 48,
+   "uploaded": false,
+   "id": "000-2212-cinema-frame"
+  },
   {
    "at": "2027-01-01T22:13:44Z",
    "worker": "mac-metal-ae13",
@@ -696,32 +722,6 @@
    "uploaded": true,
    "commit": "821e1301b1b8651c8ed4502e9a4fd4ce69f87d58",
    "id": "000-2131-ride-grade-translate"
-  },
-  {
-   "at": "2027-01-01T21:09:41Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 140,
-   "ok": 46,
-   "total": 46,
-   "result": "46/46 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "f2d6aeefa948e2958b7fc9540042c08cf791c52e",
-   "id": "007ck-swell-backs"
-  },
-  {
-   "at": "2027-01-01T21:08:43Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 61,
-   "ok": 26,
-   "total": 26,
-   "result": "26/26 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "8a82e3dea7f4533d241470f9294a4c879d6ce2b0",
-   "id": "000-2112-sky-chroma"
   }
  ]
 }

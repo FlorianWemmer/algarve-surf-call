@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:30:45Z",
- "free_gb": 182,
- "gpu_now": 9,
- "gpu_10min": 57,
+ "beat": "2027-01-01T22:31:21Z",
+ "free_gb": 180,
+ "gpu_now": 31,
+ "gpu_10min": 52,
  "hold": null,
  "running": [
   {
@@ -18,24 +18,35 @@
    "exclusive": false
   },
   {
-   "id": "000-2210-cinema-barrels-base",
-   "since": "2027-01-01T22:13:01Z",
-   "stage": "commit",
-   "done": 10,
-   "total": 10,
+   "id": "000-0-222403-xl-tube-s5m",
+   "since": "2027-01-01T22:30:56Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "000-2212-cinema-frame",
-   "since": "2027-01-01T22:13:44Z",
-   "stage": "commit",
-   "done": 28,
-   "total": 28,
+   "id": "000-0-2230-translate-peel",
+   "since": "2027-01-01T22:30:56Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-2212-cinema-frame",
+   "up": 14,
+   "parts": 48
+  },
+  {
+   "id": "000-2210-cinema-barrels-base",
+   "up": 0,
+   "parts": 54
+  }
+ ],
  "upload_trouble": null
 }

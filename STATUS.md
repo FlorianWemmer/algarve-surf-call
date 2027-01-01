@@ -1,43 +1,45 @@
 # Render farm
 
-Written 2027-01-01 22:30 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:31 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:30 | 182 GB | 9 %, 57 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:31 | 180 GB | 31 %, 52 % | working |
 
 ## Running (3)
 
 - **000-2206-cinema-film-base** 21 of 21, commit, since 22:12, mac-metal-ae13
-- **000-2210-cinema-barrels-base** 10 of 10, commit, since 22:13, mac-metal-ae13
-- **000-2212-cinema-frame** 28 of 28, commit, since 22:13, mac-metal-ae13
+- **000-0-222403-xl-tube-s5m** 0 of 1, pictures, since 22:30, mac-metal-ae13
+- **000-0-2230-translate-peel** 0 of 4, pictures, since 22:30, mac-metal-ae13
 
-## Waiting (14), in order
+## Waiting (13), in order
 
-1. 000-0-222403-xl-tube-s5m: other
-2. 000-0-2230-translate-peel: other
-3. 000-2215-lip-shoulder: 45 pictures
-4. 000-2216-barrel-ref: 22 pictures
-5. 000-2217-shoulder-ids: 83 pictures LARGE
-6. 000-2218-shoulder-cuts: other
-7. 000-2219-lip-shoulder-gate: 90 pictures LARGE
-8. 000-2221-lcol-g: 90 pictures LARGE
-9. 000-2222-lcol-gate: 150 pictures LARGE
-10. 000-2222-lipcolour2: 24 pictures
-11. 000-2226-grey-meas: 30 pictures
-12. 000-2227-foamlook-8: 132 pictures LARGE
-13. 007acg-foam-as-debug: 12 pictures
-14. 007dn-holes-proof: 42 pictures
+1. 000-2214-lipcolour2: 24 pictures
+2. 000-2215-lip-shoulder: 45 pictures
+3. 000-2216-barrel-ref: 22 pictures
+4. 000-2217-shoulder-ids: 83 pictures LARGE
+5. 000-2218-shoulder-cuts: other
+6. 000-2219-lip-shoulder-gate: 90 pictures LARGE
+7. 000-2221-lcol-g: 90 pictures LARGE
+8. 000-2222-lcol-gate: 150 pictures LARGE
+9. 000-2226-grey-meas: 30 pictures
+10. 000-2227-foamlook-8: 132 pictures LARGE
+11. 007acg-foam-as-debug: 12 pictures
+12. 007cz-aerial-lines: 210 pictures LARGE
+13. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
-All up.
+- 000-2212-cinema-frame: 14 of 48 parts
+- 000-2210-cinema-barrels-base: 0 of 54 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-2210-cinema-barrels-base | 01-01 22:30 | 17 min | run.js rc=1 (results.json written; see logs/) | not yet |
+| 000-2212-cinema-frame | 01-01 22:30 | 17 min | 28/28 ok, JOBS 6, adapter apple/metal-3, render mean 23.3 s | not yet |
 | 000-0-220908-xl-foamlook-c | 01-01 22:13 | 83 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 007cy-aerial-diag | 01-01 22:12 | 8 min | 257/257 ok, JOBS 6, adapter apple/metal-3, render mean 4.2 s | yes |
 | 007cr-face-chop4-gate | 01-01 22:12 | 5 min | 33/33 ok, JOBS 6, adapter apple/metal-3, render mean 7.1 s | yes |
@@ -46,5 +48,3 @@ All up.
 | 007acf-foam-sections | 01-01 22:06 | 2 min | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | yes |
 | 000-220233-xl-age-main | 01-01 22:04 | 84 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 007fg-foamlook-7 | 01-01 22:04 | 4 min | 92/92 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s | yes |
-| 007aao12-lipcolour | 01-01 22:03 | 3 min | 39/39 ok, JOBS 6, adapter apple/metal-3, render mean 6.7 s | yes |
-| 000-215516-xl-foamlook-b4 | 01-01 21:57 | 64 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
