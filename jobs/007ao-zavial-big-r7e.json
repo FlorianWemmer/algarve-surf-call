@@ -1,0 +1,108 @@
+{
+ "defaults": {
+  "build": [
+   "442053d3238f54fc1fc256af0aafe4943ddd333b",
+   "origin/gpu/ship-r7e"
+  ],
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "phone3-zavial-big",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "phone3/zavial-big.png"
+  },
+  {
+   "name": "desk-zavial-big",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "desk/zavial-big.png"
+  },
+  {
+   "name": "close-zavial-big-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -1.5,
+   "out": "close/zavial-big-at-1.5.png"
+  },
+  {
+   "name": "close-zavial-big-at0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": 0.0,
+   "out": "close/zavial-big-at0.png"
+  },
+  {
+   "name": "zavial-big3-at-3.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -3.0,
+   "dpr": 3,
+   "out": "seq3/zavial-big-at-3.0.png"
+  },
+  {
+   "name": "zavial-big3-at-2.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -2.0,
+   "dpr": 3,
+   "out": "seq3/zavial-big-at-2.0.png"
+  },
+  {
+   "name": "zavial-big3-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "dpr": 3,
+   "out": "seq3/zavial-big-at-1.5.png"
+  },
+  {
+   "name": "zavial-big3-at-1.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "seq3/zavial-big-at-1.0.png"
+  },
+  {
+   "name": "zavial-big3-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "seq3/zavial-big-at-0.5.png"
+  },
+  {
+   "name": "zavial-big3-at0.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/zavial-big-at0.0.png"
+  },
+  {
+   "name": "zavial-big3-at1.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "seq3/zavial-big-at1.0.png"
+  },
+  {
+   "name": "zavial-big3-at2.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "seq3/zavial-big-at2.0.png"
+  }
+ ]
+}
