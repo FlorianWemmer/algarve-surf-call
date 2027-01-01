@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-01 17:48 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 17:50 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:48 | 195 GB | 5 %, 25 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:50 | 195 GB | 8 %, 22 % | idle |
 
-## Running (1)
-
-- **007abm-foam-r9j-gate** 38 of 38, shaders, since 17:42, mac-metal-ae13
-
-## Waiting (0), in order
+## Running (0)
 
 Nothing.
+
+## Waiting (1), in order
+
+1. 007abm-foam-r9j-gate: 36 pictures, try 2, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': SSL connection timeou
 
 ## Pictures going up
 

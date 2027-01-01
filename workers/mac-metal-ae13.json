@@ -2,22 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T17:48:53Z",
+ "beat": "2027-01-01T17:50:08Z",
  "free_gb": 195,
- "gpu_now": 5,
- "gpu_10min": 25,
+ "gpu_now": 8,
+ "gpu_10min": 22,
  "hold": null,
- "running": [
-  {
-   "id": "007abm-foam-r9j-gate",
-   "since": "2027-01-01T17:42:43Z",
-   "stage": "shaders",
-   "done": 38,
-   "total": 38,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [],
  "upload_trouble": null
 }
