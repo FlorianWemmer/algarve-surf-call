@@ -1,0 +1,126 @@
+{
+ "defaults": {
+  "build": "18c306157067b9265618de2fcf30d8662e94e5c0",
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "phone3-zavial-final",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "phone3/zavial-final.png",
+   "dpr": 3
+  },
+  {
+   "name": "phone3-zavial-final-run",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "phone3/zavial-final-run.png",
+   "dpr": 3
+  },
+  {
+   "name": "phone3-amado-final",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "phone3/amado-final.png",
+   "dpr": 3
+  },
+  {
+   "name": "phone3-amado-final-run",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "phone3/amado-final-run.png",
+   "dpr": 3
+  },
+  {
+   "name": "phone3-arrifana-final",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "out": "phone3/arrifana-final.png",
+   "dpr": 3
+  },
+  {
+   "name": "phone3-arrifana-final-run",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "phone3/arrifana-final-run.png",
+   "dpr": 3
+  },
+  {
+   "name": "phone3-tonel-final",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "phone3/tonel-final.png",
+   "dpr": 3
+  },
+  {
+   "name": "phone3-tonel-final-run",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "phone3/tonel-final-run.png",
+   "dpr": 3
+  },
+  {
+   "name": "phone3-beliche-final",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "at": 0.0,
+   "out": "phone3/beliche-final.png",
+   "dpr": 3
+  },
+  {
+   "name": "phone3-beliche-final-run",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "phone3/beliche-final-run.png",
+   "dpr": 3
+  },
+  {
+   "name": "desk-zavial-final",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "desk/zavial-final.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "desk-amado-final",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "desk/amado-final.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "desk-arrifana-final",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "out": "desk/arrifana-final.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "desk-tonel-final",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "desk/tonel-final.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "desk-beliche-final",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "at": 0.0,
+   "out": "desk/beliche-final.png",
+   "size": "1440x900"
+  }
+ ]
+}
