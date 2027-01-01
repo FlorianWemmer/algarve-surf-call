@@ -85,8 +85,11 @@ function labPatch(body){
   rep('reflectCoast(focus,floor,near);','if(!window.__labSkip?.reflect) reflectCoast(focus,floor,near);');
   // Build (link) only the programs the lab draws: the page links all of the scene, the sky and the film before it opens,
   // hidden or not, and every program costs seconds on SwiftShader even with a warm cache.
-  rep('      const all=[coast ? scene : overview.region,sky,veil.mesh,...film.passes];',
-    '      const all=window.__labLink ? window.__labLink({scene,waterGroup,sky,veil,film}) : [coast ? scene : overview.region,sky,veil.mesh,...film.passes];');
+  // Two forms: the page before and after its pipelines were made in the background (gpu/boot-r2, trial c).
+  const linkOld='      const all=[coast ? scene : overview.region,sky,veil.mesh,...film.passes];';
+  const linkNew='      const all=[coast ? scene : overview.region,sky,...offscreen,...coast ? [[coast,targetView]] : []];';
+  if (body.includes(linkOld)) rep(linkOld,'      const all=window.__labLink ? window.__labLink({scene,waterGroup,sky,veil,film}) : [coast ? scene : overview.region,sky,veil.mesh,...film.passes];');
+  else rep(linkNew,'      const all=window.__labLink ? window.__labLink({scene,waterGroup,sky,veil,film}) : [coast ? scene : overview.region,sky,...offscreen,...coast ? [[coast,targetView]] : []];');
   // NOB: the page's own picture is never looked at; neither it nor the shadows are drawn.
   rep('      paint=()=>{','      paint=()=>{ if (window.__labSkip?.paint) return;');
   rep('castShadows();','if(!window.__labSkip?.shadows) castShadows();');
