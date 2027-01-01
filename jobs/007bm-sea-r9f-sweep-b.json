@@ -1,5 +1,5 @@
 {
- "note": "Sea r9f (gpu/sea-face-r9f 8d5f8a5, off trial d2a 42ae7fa): Beliche's face right into the sun, a dark ribbon with a gold crest. d2a and r9f on nine views; d2a with lip or heap hidden at Zavial (the see-through faces). Replaces the r9f sweep on c2, which has not run.",
+ "note": "Sea r9f (gpu/sea-face-r9f 8d5f8a5, off trial d2a 42ae7fa): Beliche's face right into the sun, a dark ribbon with a gold crest. d2a and r9f on nine views; d2a with lip or heap hidden at Zavial (the see-through faces). Replaces the r9f sweep on c2, which has not run. Plus the r9g beads sweep (gpu/sea-beads-sweep 8818e13 off trial e2): beads=glitter spread by footprint, folded line scale, glitter gain, line gain; E0 is e2 as it is, Goff and Loff tell which draws the beads.",
  "defaults": {
   "size": "390x844",
   "raw": "only",
@@ -44,12 +44,25 @@
     720,
     430
    ]
+  },
+  "beads/phone3/zavial": {
+   "beads": [
+    400,
+    700,
+    470,
+    735
+   ]
   }
  },
  "jobs": [
   {
    "type": "translate",
    "build": "origin/gpu/sea-face-r9f",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-beads-sweep",
    "keep": true
   },
   {
@@ -241,6 +254,262 @@
    "hide": "heap",
    "out": "d2a-hideheap/desk/zavial.png",
    "size": "1440x900"
+  },
+  {
+   "name": "beads-E0-phone3-zavial",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "beads/E0/phone3/zavial.png"
+  },
+  {
+   "name": "beads-E0-phone3-beliche",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "beliche?beads=0,1,1,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "beads/E0/phone3/beliche.png"
+  },
+  {
+   "name": "beads-E0-phone3-arrifana",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "arrifana?h=11&beads=0,1,1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "beads/E0/phone3/arrifana.png"
+  },
+  {
+   "name": "beads-E0-phone3-amado",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "amado?h=16&beads=0,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "beads/E0/phone3/amado.png"
+  },
+  {
+   "name": "beads-Goff-phone3-zavial",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "zavial-point?h=15&beads=0,1,0,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "beads/Goff/phone3/zavial.png"
+  },
+  {
+   "name": "beads-Goff-phone3-beliche",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "beliche?beads=0,1,0,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "beads/Goff/phone3/beliche.png"
+  },
+  {
+   "name": "beads-Goff-phone3-arrifana",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "arrifana?h=11&beads=0,1,0,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "beads/Goff/phone3/arrifana.png"
+  },
+  {
+   "name": "beads-Goff-phone3-amado",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "amado?h=16&beads=0,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "beads/Goff/phone3/amado.png"
+  },
+  {
+   "name": "beads-Loff-phone3-zavial",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "zavial-point?h=15&beads=0,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "beads/Loff/phone3/zavial.png"
+  },
+  {
+   "name": "beads-Loff-phone3-beliche",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "beliche?beads=0,1,1,0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "beads/Loff/phone3/beliche.png"
+  },
+  {
+   "name": "beads-Loff-phone3-arrifana",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "arrifana?h=11&beads=0,1,1,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "beads/Loff/phone3/arrifana.png"
+  },
+  {
+   "name": "beads-Loff-phone3-amado",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "amado?h=16&beads=0,1,1,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "beads/Loff/phone3/amado.png"
+  },
+  {
+   "name": "beads-G.125-phone3-zavial",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "zavial-point?h=15&beads=.125,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "beads/G.125/phone3/zavial.png"
+  },
+  {
+   "name": "beads-G.125-phone3-beliche",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "beliche?beads=.125,1,1,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "beads/G.125/phone3/beliche.png"
+  },
+  {
+   "name": "beads-G.125-phone3-arrifana",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "arrifana?h=11&beads=.125,1,1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "beads/G.125/phone3/arrifana.png"
+  },
+  {
+   "name": "beads-G.125-phone3-amado",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "amado?h=16&beads=.125,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "beads/G.125/phone3/amado.png"
+  },
+  {
+   "name": "beads-G.5-phone3-zavial",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "zavial-point?h=15&beads=.5,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "beads/G.5/phone3/zavial.png"
+  },
+  {
+   "name": "beads-G.5-phone3-beliche",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "beliche?beads=.5,1,1,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "beads/G.5/phone3/beliche.png"
+  },
+  {
+   "name": "beads-G.5-phone3-arrifana",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "arrifana?h=11&beads=.5,1,1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "beads/G.5/phone3/arrifana.png"
+  },
+  {
+   "name": "beads-G.5-phone3-amado",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "amado?h=16&beads=.5,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "beads/G.5/phone3/amado.png"
+  },
+  {
+   "name": "beads-G2-phone3-zavial",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "zavial-point?h=15&beads=2,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "beads/G2/phone3/zavial.png"
+  },
+  {
+   "name": "beads-G2-phone3-beliche",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "beliche?beads=2,1,1,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "beads/G2/phone3/beliche.png"
+  },
+  {
+   "name": "beads-G2-phone3-arrifana",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "arrifana?h=11&beads=2,1,1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "beads/G2/phone3/arrifana.png"
+  },
+  {
+   "name": "beads-G2-phone3-amado",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "amado?h=16&beads=2,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "beads/G2/phone3/amado.png"
+  },
+  {
+   "name": "beads-L2-phone3-zavial",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "zavial-point?h=15&beads=0,2,1,1.5",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "beads/L2/phone3/zavial.png"
+  },
+  {
+   "name": "beads-L2-phone3-beliche",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "beliche?beads=0,2,1,1.5",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "beads/L2/phone3/beliche.png"
+  },
+  {
+   "name": "beads-L2-phone3-arrifana",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "arrifana?h=11&beads=0,2,1,1.5",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "beads/L2/phone3/arrifana.png"
+  },
+  {
+   "name": "beads-L2-phone3-amado",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "amado?h=16&beads=0,2,1,1.5",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "beads/L2/phone3/amado.png"
+  },
+  {
+   "name": "beads-L2G.5-phone3-zavial",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "zavial-point?h=15&beads=.5,2,1,1.5",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "beads/L2G.5/phone3/zavial.png"
+  },
+  {
+   "name": "beads-L2G.5-phone3-beliche",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "beliche?beads=.5,2,1,1.5",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "beads/L2G.5/phone3/beliche.png"
+  },
+  {
+   "name": "beads-L2G.5-phone3-arrifana",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "arrifana?h=11&beads=.5,2,1,1.5",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "beads/L2G.5/phone3/arrifana.png"
+  },
+  {
+   "name": "beads-L2G.5-phone3-amado",
+   "build": "origin/gpu/sea-beads-sweep",
+   "route": "amado?h=16&beads=.5,2,1,1.5",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "beads/L2G.5/phone3/amado.png"
   }
  ]
 }
