@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:08:01Z",
- "disk_free_gb": 186,
+ "updated": "2027-01-01T22:08:39Z",
+ "disk_free_gb": 185,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:08:01Z",
-   "free_gb": 186,
-   "gpu_now": 84,
-   "gpu_10min": 49,
+   "beat": "2027-01-01T22:08:39Z",
+   "free_gb": 185,
+   "gpu_now": 72,
+   "gpu_10min": 53,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "007cy-aerial-diag",
    "since": "2027-01-01T22:04:41Z",
    "stage": "pictures",
-   "done": 199,
+   "done": 231,
    "total": 257,
    "large": true,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "007cr-face-chop4-gate",
    "since": "2027-01-01T22:06:47Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 16,
    "total": 33,
    "large": false,
    "exclusive": false,
@@ -47,6 +47,39 @@
  ],
  "waiting": [
   {
+   "id": "000-2206-cinema-film-base",
+   "kind": "pictures",
+   "total": 21,
+   "pictures": 21,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-2210-cinema-barrels-base",
+   "kind": "pictures",
+   "total": 10,
+   "pictures": 10,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007cy-translate-peel",
+   "kind": "other",
+   "total": 4,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
+  {
    "id": "007lcol-wide",
    "kind": "pictures",
    "total": 94,
@@ -58,14 +91,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-2205-ride-grade-m-films",
-   "up": 0,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T22:07:05Z",
@@ -76,7 +102,8 @@
    "result": "10/12 ok, JOBS 6, adapter apple/metal-3, render mean 36.5 s",
    "failed": "run.js rc=1 (results.json written; see logs/)",
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "8e119d776c7d53482bd3d57c40190e8308c845fd",
    "id": "000-2205-ride-grade-m-films"
   },
   {

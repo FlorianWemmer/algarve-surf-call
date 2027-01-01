@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:08:01Z",
- "free_gb": 186,
- "gpu_now": 84,
- "gpu_10min": 49,
+ "beat": "2027-01-01T22:08:39Z",
+ "free_gb": 185,
+ "gpu_now": 72,
+ "gpu_10min": 53,
  "hold": null,
  "running": [
   {
    "id": "007cy-aerial-diag",
    "since": "2027-01-01T22:04:41Z",
    "stage": "pictures",
-   "done": 199,
+   "done": 231,
    "total": 257,
    "large": true,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "007cr-face-chop4-gate",
    "since": "2027-01-01T22:06:47Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 16,
    "total": 33,
    "large": false,
    "exclusive": false
@@ -36,12 +36,6 @@
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-2205-ride-grade-m-films",
-   "up": 0,
-   "parts": 3
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }

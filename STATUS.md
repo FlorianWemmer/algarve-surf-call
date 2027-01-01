@@ -5,27 +5,30 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:08 | 186 GB | 84 %, 49 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:08 | 185 GB | 72 %, 53 % | working |
 
 ## Running (3)
 
-- **007cy-aerial-diag** 199 of 257 LARGE, pictures, since 22:04, mac-metal-ae13
-- **007cr-face-chop4-gate** 0 of 33, pictures, since 22:06, mac-metal-ae13
+- **007cy-aerial-diag** 231 of 257 LARGE, pictures, since 22:04, mac-metal-ae13
+- **007cr-face-chop4-gate** 16 of 33, pictures, since 22:06, mac-metal-ae13
 - **007dl-lip-wide** 0 of 191 LARGE, pictures, since 22:07, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (4), in order
 
-1. 007lcol-wide: 90 pictures LARGE
+1. 000-2206-cinema-film-base: 21 pictures
+2. 000-2210-cinema-barrels-base: 10 pictures
+3. 007cy-translate-peel: other
+4. 007lcol-wide: 90 pictures LARGE
 
 ## Pictures going up
 
-- 000-2205-ride-grade-m-films: 0 of 3 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-2205-ride-grade-m-films | 01-01 22:07 | 7 min | run.js rc=1 (results.json written; see logs/) | not yet |
+| 000-2205-ride-grade-m-films | 01-01 22:07 | 7 min | run.js rc=1 (results.json written; see logs/) | yes |
 | 007acf-foam-sections | 01-01 22:06 | 2 min | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | yes |
 | 000-220233-xl-age-main | 01-01 22:04 | 84 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 007fg-foamlook-7 | 01-01 22:04 | 4 min | 92/92 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s | yes |
