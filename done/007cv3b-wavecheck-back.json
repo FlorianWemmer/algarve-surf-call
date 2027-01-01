@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-01T21:39:50Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 24,
+ "ok": 0,
+ "total": 0,
+ "result": "FAILED, see FAILED.txt",
+ "failed": "wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first",
+ "parts": 1,
+ "uploaded": false
+}

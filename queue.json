@@ -1,22 +1,52 @@
 {
- "updated": "2027-01-01T21:39:16Z",
+ "updated": "2027-01-01T21:39:50Z",
  "disk_free_gb": 182,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:38:07Z",
-   "beat": "2027-01-01T21:39:16Z",
+   "beat": "2027-01-01T21:39:50Z",
    "free_gb": 182,
-   "gpu_now": 97,
-   "gpu_10min": 63,
+   "gpu_now": 79,
+   "gpu_10min": 73,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "007cv3a-translate-back",
+   "since": "2027-01-01T21:39:26Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "007cv3b-wavecheck-back",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-01T21:39:50Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 24,
+   "ok": 0,
+   "total": 0,
+   "result": "FAILED, see FAILED.txt",
+   "failed": "wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first",
+   "parts": 1,
+   "uploaded": false,
+   "id": "007cv3b-wavecheck-back"
+  },
   {
    "at": "2027-01-01T21:39:00Z",
    "worker": "mac-metal-ae13",
@@ -523,19 +553,6 @@
    "uploaded": true,
    "commit": "ab84ede004f143d5e909da784e11efa3e0540d58",
    "id": "007aao5-zavzoom"
-  },
-  {
-   "at": "2027-01-01T19:01:05Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 96,
-   "ok": 35,
-   "total": 35,
-   "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "1089b115f9a82f7a08c7a822a8788dbee9985b08",
-   "id": "007aby-foam-wallshare"
   }
  ]
 }

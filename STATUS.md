@@ -5,11 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:38 | 21:39 | 182 GB | 97 %, 63 % | idle |
+| mac-metal-ae13 | metal | 2027-01-01 21:38 | 21:39 | 182 GB | 79 %, 73 % | working |
 
-## Running (0)
+## Running (1)
 
-Nothing.
+- **007cv3a-translate-back** 0 of 1, pictures, since 21:39, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -17,12 +17,13 @@ Nothing.
 
 ## Pictures going up
 
-All up.
+- 007cv3b-wavecheck-back: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007cv3b-wavecheck-back | 01-01 21:39 | 24 s | wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first | not yet |
 | 007fe-foamlook-5 | 01-01 21:39 | 51 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s | yes |
 | 007cu2-wavecheck-back-base | 01-01 21:38 | 2 min | wavecheck, 7 cases | yes |
 | 007cv2-wavecheck-back | 01-01 21:36 | 11 s | wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first | yes |
@@ -32,4 +33,3 @@ All up.
 | 007ck-swell-backs | 01-01 21:09 | 2 min | 46/46 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s | yes |
 | 000-2112-sky-chroma | 01-01 21:08 | 61 s | 26/26 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | yes |
 | 007acb-foam-lean | 01-01 20:51 | 10 s | 47/47 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | yes |
-| 007fd-foamlook-4 | 01-01 20:51 | 114 s | 32/32 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s | yes |
