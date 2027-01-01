@@ -1,22 +1,22 @@
 # Render farm
 
-Written 2027-01-01 23:00 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 23:01 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:00 | 160 GB | 99 %, 90 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:01 | 161 GB | 95 %, 90 % | working |
 
 ## Running (6)
 
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:57, mac-metal-ae13
-- **000-0-2233-peel-chase** 6 of 10, pictures, since 22:57, mac-metal-ae13
+- **000-0-2233-peel-chase** 10 of 10, pictures, since 22:57, mac-metal-ae13
 - **000-0-2239-shoulder-cuts** 37 of 37, shaders, since 22:57, mac-metal-ae13
 - **000-0-2249-lcol-sea** 184 of 184 LARGE, shaders, since 22:57, mac-metal-ae13
-- **000-0-2250-shoulder-film** 5 of 6, pictures, since 22:57, mac-metal-ae13
-- **000-0-2230-aerial-lines** 1 of 210 LARGE, pictures, since 22:59, mac-metal-ae13
+- **000-0-2250-shoulder-film** 6 of 6, pictures, since 22:57, mac-metal-ae13
+- **000-0-2230-aerial-lines** 40 of 210 LARGE, pictures, since 22:59, mac-metal-ae13
 
-## Waiting (19), in order
+## Waiting (20), in order
 
 1. 000-0-2246-aerial-film: 8 pictures
 2. 000-0-2252-shoulder-gate: 60 pictures
@@ -36,11 +36,12 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 16. 000-2250-cinema-frame2: 28 pictures
 17. 000-2301-shoulder-ease: 78 pictures LARGE
 18. 000-2302-cinema-shore3: 6 pictures
-19. 007dn-holes-proof: 42 pictures
+19. 000-2308-reform-track: 4 pictures
+20. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
-- 000-0-2245-cinema-arrbarrel: 11 of 46 parts
+- 000-0-2245-cinema-arrbarrel: 16 of 46 parts
 
 ## Last 10 finished
 
