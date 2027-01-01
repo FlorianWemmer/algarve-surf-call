@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:56:56Z",
- "disk_free_gb": 150,
+ "updated": "2027-01-01T23:57:44Z",
+ "disk_free_gb": 149,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:56:56Z",
-   "free_gb": 150,
-   "gpu_now": 65,
-   "gpu_10min": 49,
+   "beat": "2027-01-01T23:57:44Z",
+   "free_gb": 149,
+   "gpu_now": 70,
+   "gpu_10min": 51,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-0-1-0000-tube-under",
    "since": "2027-01-01T23:53:10Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 11,
    "total": 37,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "000-0-1-2350-shoulder-rise",
    "since": "2027-01-01T23:53:30Z",
    "stage": "pictures",
-   "done": 36,
+   "done": 38,
    "total": 42,
    "large": false,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-1-2351-ride-films-after",
    "since": "2027-01-01T23:55:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -278,7 +278,7 @@
  "uploading": [
   {
    "id": "000-0-1-2336-reform-lull",
-   "up": 121,
+   "up": 134,
    "parts": 149,
    "worker": "mac-metal-ae13"
   },
