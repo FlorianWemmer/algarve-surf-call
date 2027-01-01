@@ -1,0 +1,147 @@
+{
+ "note": "Ride grade rebased (gpu/ride-grade-m b58b41ea on main 86dd6753): films of one ride at Zavial and Praia da Rocha (measure-only hooks film=1, ride=1) for main and the candidate, and 4 stills each (must be identical). Raw only.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "film3-main-zavial-beach",
+   "build": [
+    "origin/gpu/film-meas-main3"
+   ],
+   "route": "zavial-beach?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "film/main/zavial-beach.png"
+  },
+  {
+   "name": "film3-main-praia-da-rocha",
+   "build": [
+    "origin/gpu/film-meas-main3"
+   ],
+   "route": "praia-da-rocha?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "film/main/praia-da-rocha.png"
+  },
+  {
+   "name": "film3-ride-zavial-beach",
+   "build": [
+    "origin/gpu/film-meas-ride3"
+   ],
+   "route": "zavial-beach?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "film/ride/zavial-beach.png"
+  },
+  {
+   "name": "film3-ride-praia-da-rocha",
+   "build": [
+    "origin/gpu/film-meas-ride3"
+   ],
+   "route": "praia-da-rocha?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "film/ride/praia-da-rocha.png"
+  },
+  {
+   "name": "still3-main-zavial",
+   "build": [
+    "86dd67532a834e10872a53e540b150b0237ef605"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "still/main/phone3/zavial.png"
+  },
+  {
+   "name": "still3-main-amado",
+   "build": [
+    "86dd67532a834e10872a53e540b150b0237ef605"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "still/main/phone3/amado.png"
+  },
+  {
+   "name": "still3-main-arrifana",
+   "build": [
+    "86dd67532a834e10872a53e540b150b0237ef605"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "still/main/phone3/arrifana.png"
+  },
+  {
+   "name": "still3-main-tonel",
+   "build": [
+    "86dd67532a834e10872a53e540b150b0237ef605"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "still/main/phone3/tonel.png"
+  },
+  {
+   "name": "still3-ride-zavial",
+   "build": [
+    "origin/gpu/ride-grade-m"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "still/ride/phone3/zavial.png"
+  },
+  {
+   "name": "still3-ride-amado",
+   "build": [
+    "origin/gpu/ride-grade-m"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "still/ride/phone3/amado.png"
+  },
+  {
+   "name": "still3-ride-arrifana",
+   "build": [
+    "origin/gpu/ride-grade-m"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "still/ride/phone3/arrifana.png"
+  },
+  {
+   "name": "still3-ride-tonel",
+   "build": [
+    "origin/gpu/ride-grade-m"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "still/ride/phone3/tonel.png"
+  }
+ ]
+}
