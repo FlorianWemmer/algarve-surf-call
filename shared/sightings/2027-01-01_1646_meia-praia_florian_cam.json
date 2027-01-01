@@ -1,0 +1,17 @@
+{
+ "date": "2027-01-01",
+ "from": "16:46",
+ "to": "16:48",
+ "spot": "meia-praia",
+ "face_m": 0.4,
+ "approx": true,
+ "dumps": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "notes": "Blind reader, camera turning and zooming. By people standing at the waterline, 0.3-0.5 m, in between 0.2-0.3. Only a small shore break closing onto the sand in long lines, no shoulders. Nearly glassy, nobody in the water, about 10 walkers.",
+ "by": "Florian",
+ "predicted_m": 0.43,
+ "model_m": 0.63
+}
