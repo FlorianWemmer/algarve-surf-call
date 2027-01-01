@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T16:12:09Z",
- "beat": "2027-01-01T16:23:59Z",
- "free_gb": 209,
- "gpu_now": 3,
- "gpu_10min": 23,
+ "beat": "2027-01-01T16:24:36Z",
+ "free_gb": 208,
+ "gpu_now": 30,
+ "gpu_10min": 25,
  "hold": null,
  "running": [
   {
-   "id": "007aba-foam-alpha1",
-   "since": "2027-01-01T16:22:35Z",
-   "stage": "shaders",
-   "done": 35,
+   "id": "007bi-face-wall",
+   "since": "2027-01-01T16:23:59Z",
+   "stage": "pictures",
+   "done": 11,
    "total": 35,
    "large": false,
    "exclusive": false
@@ -21,13 +21,18 @@
  "uploading": [
   {
    "id": "007aba-ww-lobes-e2",
-   "up": 7,
+   "up": 9,
    "parts": 11
   },
   {
    "id": "007be-far3-fade-depth",
    "up": 0,
    "parts": 7
+  },
+  {
+   "id": "007aba-foam-alpha1",
+   "up": 0,
+   "parts": 5
   },
   {
    "id": "021-shape-bend",
