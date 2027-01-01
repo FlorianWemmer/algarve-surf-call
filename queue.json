@@ -1,39 +1,21 @@
 {
- "updated": "2027-01-01T18:38:09Z",
+ "updated": "2027-01-01T18:38:41Z",
  "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:38:09Z",
+   "beat": "2027-01-01T18:38:41Z",
    "free_gb": 190,
    "gpu_now": 7,
-   "gpu_10min": 15,
+   "gpu_10min": 16,
    "hold": null
   }
  ],
  "running": [],
  "waiting": [],
  "uploading": [
-  {
-   "id": "007abs-ww-base-main",
-   "up": 1,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007cb-zavial-sheet-parts",
-   "up": 0,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007cg-lip-two-films",
-   "up": 0,
-   "parts": 4,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "007cc-face-texture",
    "up": 0,
@@ -241,7 +223,8 @@
    "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s",
    "failed": null,
    "parts": 4,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "e7d354f35ea45f00f0d83f37edc9445aa673771e",
    "id": "007cg-lip-two-films"
   },
   {
@@ -266,7 +249,8 @@
    "result": "24/24 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s",
    "failed": null,
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "d7505b9661b2c593964bda2dcc5287b3273cc228",
    "id": "007cb-zavial-sheet-parts"
   },
   {
@@ -291,7 +275,8 @@
    "result": "10/10 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "9ddcbe9161c66afed0f7cf678c2235d94099958d",
    "id": "007abs-ww-base-main"
   },
   {
