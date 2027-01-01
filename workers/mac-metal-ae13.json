@@ -2,40 +2,42 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T16:12:09Z",
- "beat": "2027-01-01T16:48:30Z",
- "free_gb": 205,
- "gpu_now": 13,
- "gpu_10min": 40,
+ "beat": "2027-01-01T16:49:21Z",
+ "free_gb": 204,
+ "gpu_now": 14,
+ "gpu_10min": 42,
  "hold": null,
  "running": [
   {
-   "id": "007abd-foam-r9i",
-   "since": "2027-01-01T16:44:15Z",
-   "stage": "commit",
-   "done": 53,
-   "total": 53,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007abf-foam-r9i",
-   "since": "2027-01-01T16:44:43Z",
-   "stage": "commit",
-   "done": 53,
-   "total": 53,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "007abg-ww-edge2",
    "since": "2027-01-01T16:48:07Z",
+   "stage": "shaders",
+   "done": 18,
+   "total": 18,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "007bs-face-rate",
+   "since": "2027-01-01T16:48:55Z",
    "stage": "pictures",
    "done": 0,
-   "total": 18,
+   "total": 4,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "007abd-foam-r9i",
+   "up": 2,
+   "parts": 6
+  },
+  {
+   "id": "007abf-foam-r9i",
+   "up": 0,
+   "parts": 6
+  }
+ ],
  "upload_trouble": null
 }
