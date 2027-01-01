@@ -46,8 +46,8 @@ function surfFacts(D) {
   const lerp = (x, pts) => {
     if (x <= pts[0][0]) return pts[0][1];
     for (let i = 1; i < pts.length; i++) {
-      const [x1, y1] = pts[i - 1], [x2, y2] = pts[i];
-      if (x <= x2) return y1 + (y2 - y1) * (x - x1) / (x2 - x1);
+      const a = pts[i - 1], b = pts[i];
+      if (x <= b[0]) return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
     }
     return pts[pts.length - 1][1];
   };
@@ -330,6 +330,7 @@ function surfFacts(D) {
   // {value, unit, sub, at, good: [from, to]}: at and good are places on a line from 0 to 1. Good is what the model itself counts as good for this person at this beach, never a guess
   const REACH = {beginner: 1.5, intermediate: 2.5, advanced: 3, expert: 4.5};      // the end of the line for sizes, m
   const stretch = (n, ok) => { const list = Array.from({length: n + 1}, (_, k) => k / n).filter(ok); return list.length ? [list[0], list[list.length - 1]] : null; };
+  const tides = {}, goodTide = id => id in tides ? tides[id] : tides[id] = spots[id].tide ? stretch(200, x => tideFit(id, x) >= .85) : null;      // the same for every hour and person
   const arms = q => q.level === "expert" || q.level !== "beginner" && q.paddle === "strong";      // a strong current is work for them, not a problem
   const LEAD = {
     size(q, day, id, n, all) {
@@ -346,7 +347,7 @@ function surfFacts(D) {
       return {value: String(r[1]), unit: "km/h", sub: out ? "Blows out to sea" : q.level === "beginner" && r[4] === "x" && r[2] >= 30 ? `Out to sea, gusts of ${r[2]}` : words + (gusts ? `, gusts of ${r[2]}` : s > .7 ? "" : `, ${texture(s)} waves`), at: now / end, good: calm > 0 ? [0, Math.min(1, calm / end)] : null, turn: (r[3] + 180 - spots[id].facing + 720) % 360};      // turn: where it blows to, with the sea at the top as on the map
     },
     tide(q, day, id, n) {
-      const t = tideAt(day, n), when = x => clock((x[0] + 1440) % 1440), good = spots[id].tide ? stretch(200, x => tideFit(id, x) >= .85) : null;      // fine enough that the green ends where the tone stops being good (in steps of 1/40 the dot fell outside at Barranco, 7 Jan 2027)
+      const t = tideAt(day, n), when = x => clock((x[0] + 1440) % 1440), good = goodTide(id);      // fine enough that the green ends where the tone stops being good (in steps of 1/40 the dot fell outside at Barranco, 7 Jan 2027)
       const off = good && t.part < good[0] - .02 ? "low" : good && t.part > good[1] + .02 ? "high" : "", still = !t.at && off === (t.up ? "low" : "high"), next = t.next && `${t.up ? "high" : "low"} at ${when(t.next)}`;
       if (t.at) return {value: t.at[2] === "low" ? "Low" : "High", sub: `${off ? `Too ${off} here, turns` : "Turns"} at ${when(t.at)}`, at: t.part, good};
       return {value: t.up ? "Rising" : "Falling", sub: off && !still && t.next ? `Too ${off} until after ${when(t.next)}` : cap([off && `${still ? "still " : ""}too ${off}`, next].filter(Boolean).join(", ")) || "Nearly at the turn", at: t.part, good};
