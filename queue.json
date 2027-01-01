@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:56:49Z",
- "disk_free_gb": 194,
+ "updated": "2027-01-01T17:57:22Z",
+ "disk_free_gb": 193,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:56:49Z",
-   "free_gb": 194,
-   "gpu_now": 74,
-   "gpu_10min": 29,
+   "beat": "2027-01-01T17:57:22Z",
+   "free_gb": 193,
+   "gpu_now": 79,
+   "gpu_10min": 28,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "007abn-foam-r9k",
    "since": "2027-01-01T17:52:09Z",
    "stage": "pictures",
-   "done": 14,
+   "done": 31,
    "total": 52,
    "large": false,
    "exclusive": false,
@@ -38,14 +38,26 @@
    "id": "007aao1-tube-s4",
    "since": "2027-01-01T17:56:24Z",
    "stage": "pictures",
-   "done": 26,
+   "done": 60,
    "total": 60,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "007ca-s8-main",
+   "kind": "pictures",
+   "total": 60,
+   "pictures": 60,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
   {
