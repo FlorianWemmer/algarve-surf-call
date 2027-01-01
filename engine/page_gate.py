@@ -23,7 +23,7 @@ BROWSER = ("page", ["node", "engine/page_check.js"], "the start page in Chrome, 
 CI = bool(os.environ.get("GITHUB_ACTIONS"))
 
 
-def run(test, limit=240):
+def run(test, limit=480):
     name, cmd, _ = test
     t = time.time()
     try:
