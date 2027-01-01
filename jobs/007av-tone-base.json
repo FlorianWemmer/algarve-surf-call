@@ -1,0 +1,56 @@
+{
+ "defaults": {
+  "build": "31e47a84450ecc45685f968a2ebd785e61be15b6",
+  "size": "390x844",
+  "dpr": 3,
+  "raw": true
+ },
+ "jobs": [
+  {
+   "name": "zav-still",
+   "route": "zavial-point?h=15",
+   "out": "zav-still.png",
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "zav-full",
+   "route": "zavial-point?h=15&full",
+   "out": "zav-full.png",
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "ama-still",
+   "route": "amado?h=16",
+   "out": "ama-still.png",
+   "clock": "2027-01-01T16:30"
+  },
+  {
+   "name": "ama-full",
+   "route": "amado?h=16&full",
+   "out": "ama-full.png",
+   "clock": "2027-01-01T16:30"
+  },
+  {
+   "name": "arr-still",
+   "route": "arrifana?h=11",
+   "out": "arr-still.png",
+   "clock": "2027-01-01T11:00"
+  },
+  {
+   "name": "arr-full",
+   "route": "arrifana?h=11&full",
+   "out": "arr-full.png",
+   "clock": "2027-01-01T11:00"
+  },
+  {
+   "name": "bel-still",
+   "route": "beliche",
+   "out": "bel-still.png"
+  },
+  {
+   "name": "bel-full",
+   "route": "beliche?full",
+   "out": "bel-full.png"
+  }
+ ]
+}
