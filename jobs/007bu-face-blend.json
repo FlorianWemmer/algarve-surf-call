@@ -1,0 +1,36 @@
+{
+ "note": "Shape builder: debug 9 (gpu/face-dbg9-r7o 24c223c): R the overturn's weight on, G its u / 3, B .5 + rest offset / 4 faces; grey ramp in the left 64 device px. Raw only, 3 views.",
+ "defaults": {
+  "build": [
+   "24c223c0108c6a0c4ef7a449e62b3bc1bc90731c"
+  ],
+  "size": "1280x720",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "blend-zavclose-at-1.5",
+   "out": "close/zavial-at-1.5.png",
+   "at": -1.5,
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "blend-zavclose-at-0.5",
+   "out": "close/zavial-at-0.5.png",
+   "at": -0.5,
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "blend-phone3-amado",
+   "out": "phone3/amado.png",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "size": "390x844"
+  }
+ ]
+}
