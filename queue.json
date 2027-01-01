@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:46:26Z",
- "disk_free_gb": 151,
+ "updated": "2027-01-01T23:47:00Z",
+ "disk_free_gb": 150,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:46:26Z",
-   "free_gb": 151,
-   "gpu_now": 72,
+   "beat": "2027-01-01T23:47:00Z",
+   "free_gb": 150,
+   "gpu_now": 20,
    "gpu_10min": 54,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "000-0-1-2331-foamlook-grazing",
    "since": "2027-01-01T23:39:42Z",
    "stage": "pictures",
-   "done": 98,
+   "done": 99,
    "total": 99,
    "large": true,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "000-0-1-2335-tube-open",
    "since": "2027-01-01T23:39:49Z",
    "stage": "pictures",
-   "done": 45,
+   "done": 52,
    "total": 52,
    "large": false,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-1-2336-sand2",
    "since": "2027-01-01T23:43:56Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 20,
    "large": false,
    "exclusive": false,
@@ -365,14 +365,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-2323-reform-gate2",
-   "up": 60,
-   "parts": 72,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2330-lcol-main",
-   "up": 0,
+   "up": 1,
    "parts": 14,
    "worker": "mac-metal-ae13"
   },
@@ -479,7 +473,8 @@
    "result": "69/69 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
    "failed": null,
    "parts": 72,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "fc020d2ea69a2c303eae7b2f8e869dc3f339f470",
    "id": "000-0-1-2323-reform-gate2"
   },
   {
