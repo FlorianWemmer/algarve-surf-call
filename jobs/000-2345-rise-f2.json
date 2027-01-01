@@ -1,0 +1,266 @@
+{
+ "note": "Shoulder task force: the rise at F2 (barrel-reference #1/#2, Arrifana close 1280x720 zoom 540,312, AT -1, -.5, 0). Does the curtain's square shoulder end go away when the sea's overturned face ahead of it turns over a whole throw time (overturnFoot.rise .4 -> 1) instead of .4? On cav2 (it ships): gpu/shoulder-rise2 86d0f63b = gpu/lip-cav2 + rise; -cf and -cf-ids the same on the hooks and the part-ID switch. Colour, part IDs with everything, and lip only, for cav2 and rise. Matches 000-0-1-2348-lip-only. Raw only.",
+ "refs": [
+  "wave-pictures/1-lip-and-barrel"
+ ],
+ "refs_crop": [
+  150,
+  700,
+  650,
+  1150
+ ],
+ "defaults": {
+  "size": "1280x720",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-shoulder-rise2",
+   "build": "origin/gpu/shoulder-rise2",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-shoulder-rise2-cf",
+   "build": "origin/gpu/shoulder-rise2-cf",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-shoulder-rise2-cf-ids",
+   "build": "origin/gpu/shoulder-rise2-cf-ids",
+   "keep": true
+  },
+  {
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "cav2-col-at-1.0",
+   "build": [
+    "origin/gpu/lip-cf-cav2"
+   ],
+   "at": -1.0,
+   "out": "cav2/col/arrifana-at-1.0.png"
+  },
+  {
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "rise-col-at-1.0",
+   "build": [
+    "origin/gpu/shoulder-rise2-cf"
+   ],
+   "at": -1.0,
+   "out": "rise/col/arrifana-at-1.0.png"
+  },
+  {
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "cav2-all-at-1.0",
+   "build": [
+    "origin/gpu/lip-cf-cav2-ids"
+   ],
+   "at": -1.0,
+   "out": "cav2/all/arrifana-at-1.0.png",
+   "hide": "sky,land,riders,people"
+  },
+  {
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "rise-all-at-1.0",
+   "build": [
+    "origin/gpu/shoulder-rise2-cf-ids"
+   ],
+   "at": -1.0,
+   "out": "rise/all/arrifana-at-1.0.png",
+   "hide": "sky,land,riders,people"
+  },
+  {
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "cav2-lip-at-1.0",
+   "build": [
+    "origin/gpu/lip-cf-cav2-ids"
+   ],
+   "at": -1.0,
+   "out": "cav2/lip/arrifana-at-1.0.png",
+   "hide": "sky,land,riders,people,sea,heap,spray"
+  },
+  {
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "rise-lip-at-1.0",
+   "build": [
+    "origin/gpu/shoulder-rise2-cf-ids"
+   ],
+   "at": -1.0,
+   "out": "rise/lip/arrifana-at-1.0.png",
+   "hide": "sky,land,riders,people,sea,heap,spray"
+  },
+  {
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "cav2-col-at-0.5",
+   "build": [
+    "origin/gpu/lip-cf-cav2"
+   ],
+   "at": -0.5,
+   "out": "cav2/col/arrifana-at-0.5.png"
+  },
+  {
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "rise-col-at-0.5",
+   "build": [
+    "origin/gpu/shoulder-rise2-cf"
+   ],
+   "at": -0.5,
+   "out": "rise/col/arrifana-at-0.5.png"
+  },
+  {
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "cav2-all-at-0.5",
+   "build": [
+    "origin/gpu/lip-cf-cav2-ids"
+   ],
+   "at": -0.5,
+   "out": "cav2/all/arrifana-at-0.5.png",
+   "hide": "sky,land,riders,people"
+  },
+  {
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "rise-all-at-0.5",
+   "build": [
+    "origin/gpu/shoulder-rise2-cf-ids"
+   ],
+   "at": -0.5,
+   "out": "rise/all/arrifana-at-0.5.png",
+   "hide": "sky,land,riders,people"
+  },
+  {
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "cav2-lip-at-0.5",
+   "build": [
+    "origin/gpu/lip-cf-cav2-ids"
+   ],
+   "at": -0.5,
+   "out": "cav2/lip/arrifana-at-0.5.png",
+   "hide": "sky,land,riders,people,sea,heap,spray"
+  },
+  {
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "rise-lip-at-0.5",
+   "build": [
+    "origin/gpu/shoulder-rise2-cf-ids"
+   ],
+   "at": -0.5,
+   "out": "rise/lip/arrifana-at-0.5.png",
+   "hide": "sky,land,riders,people,sea,heap,spray"
+  },
+  {
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "cav2-col-at0.0",
+   "build": [
+    "origin/gpu/lip-cf-cav2"
+   ],
+   "at": 0.0,
+   "out": "cav2/col/arrifana-at0.0.png"
+  },
+  {
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "rise-col-at0.0",
+   "build": [
+    "origin/gpu/shoulder-rise2-cf"
+   ],
+   "at": 0.0,
+   "out": "rise/col/arrifana-at0.0.png"
+  },
+  {
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "cav2-all-at0.0",
+   "build": [
+    "origin/gpu/lip-cf-cav2-ids"
+   ],
+   "at": 0.0,
+   "out": "cav2/all/arrifana-at0.0.png",
+   "hide": "sky,land,riders,people"
+  },
+  {
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "rise-all-at0.0",
+   "build": [
+    "origin/gpu/shoulder-rise2-cf-ids"
+   ],
+   "at": 0.0,
+   "out": "rise/all/arrifana-at0.0.png",
+   "hide": "sky,land,riders,people"
+  },
+  {
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "cav2-lip-at0.0",
+   "build": [
+    "origin/gpu/lip-cf-cav2-ids"
+   ],
+   "at": 0.0,
+   "out": "cav2/lip/arrifana-at0.0.png",
+   "hide": "sky,land,riders,people,sea,heap,spray"
+  },
+  {
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "name": "rise-lip-at0.0",
+   "build": [
+    "origin/gpu/shoulder-rise2-cf-ids"
+   ],
+   "at": 0.0,
+   "out": "rise/lip/arrifana-at0.0.png",
+   "hide": "sky,land,riders,people,sea,heap,spray"
+  }
+ ]
+}
