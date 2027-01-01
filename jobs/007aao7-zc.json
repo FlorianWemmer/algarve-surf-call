@@ -1,0 +1,71 @@
+{
+ "defaults": {
+  "build": [
+   "cbf6d53b0cc678d89ed379b6dd3e348645a44632",
+   "f068e1b720a85b71f65e68af44d5b8d60d50ddf0"
+  ],
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "at": -1.5,
+   "name": "zc-at-1.5",
+   "out": "zc/zavial-at-1.5.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "at": -1.5,
+   "name": "zc-at-1.5-nolip",
+   "out": "zc/zavial-at-1.5-nolip.png",
+   "hide": "lip"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "at": -1.5,
+   "name": "zc-at-1.5-noheap",
+   "out": "zc/zavial-at-1.5-noheap.png",
+   "hide": "heap"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "at": -0.5,
+   "name": "zc-at-0.5",
+   "out": "zc/zavial-at-0.5.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "at": -0.5,
+   "name": "zc-at-0.5-nolip",
+   "out": "zc/zavial-at-0.5-nolip.png",
+   "hide": "lip"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "at": -0.5,
+   "name": "zc-at-0.5-noheap",
+   "out": "zc/zavial-at-0.5-noheap.png",
+   "hide": "heap"
+  }
+ ]
+}
