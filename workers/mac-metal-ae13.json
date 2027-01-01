@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:08:51Z",
- "free_gb": 173,
- "gpu_now": 53,
- "gpu_10min": 69,
+ "beat": "2027-01-01T23:09:36Z",
+ "free_gb": 172,
+ "gpu_now": 75,
+ "gpu_10min": 67,
  "hold": null,
  "running": [
   {
@@ -29,7 +29,7 @@
   {
    "id": "000-0-225757-xl-sea-seethrough",
    "since": "2027-01-01T23:04:43Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 1,
    "total": 1,
    "large": false,
@@ -48,7 +48,7 @@
    "id": "000-0-1-2248-lip-crater",
    "since": "2027-01-01T23:08:02Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 27,
    "total": 40,
    "large": false,
    "exclusive": false
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "000-0-2233-peel-chase",
-   "up": 19,
+   "up": 27,
    "parts": 65
   },
   {
