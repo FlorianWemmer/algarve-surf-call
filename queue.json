@@ -1,27 +1,21 @@
 {
- "updated": "2027-01-01T17:23:00Z",
+ "updated": "2027-01-01T17:23:34Z",
  "disk_free_gb": 199,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:23:00Z",
+   "beat": "2027-01-01T17:23:34Z",
    "free_gb": 199,
    "gpu_now": 0,
-   "gpu_10min": 33,
+   "gpu_10min": 32,
    "hold": null
   }
  ],
  "running": [],
  "waiting": [],
  "uploading": [
-  {
-   "id": "007abk-foam-r9j2",
-   "up": 3,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "007aav3-spray-untorn-b",
    "up": 0,
@@ -69,7 +63,8 @@
    "result": "41/41 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "bc5248be33e9d9a3275a63d5a430ab1c5e5acc58",
    "id": "007abk-foam-r9j2"
   },
   {
