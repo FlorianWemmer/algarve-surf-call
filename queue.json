@@ -1,60 +1,83 @@
 {
- "updated": "2027-01-01T16:43:21Z",
- "disk_free_gb": 206,
+ "updated": "2027-01-01T16:44:15Z",
+ "disk_free_gb": 205,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:43:21Z",
-   "free_gb": 206,
-   "gpu_now": 18,
-   "gpu_10min": 27,
+   "beat": "2027-01-01T16:44:15Z",
+   "free_gb": 205,
+   "gpu_now": 7,
+   "gpu_10min": 29,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "007bq-sea-r9g",
-   "since": "2027-01-01T16:41:32Z",
-   "stage": "shaders",
-   "done": 21,
-   "total": 21,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007br-sea-r9g-wash",
-   "since": "2027-01-01T16:41:57Z",
-   "stage": "shaders",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007be-far6-fade-s1",
-   "since": "2027-01-01T16:42:57Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 22,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [
   {
    "id": "007abe-ww-edge",
-   "up": 1,
+   "up": 4,
    "parts": 6,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007bq-sea-r9g",
+   "up": 0,
+   "parts": 4,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007br-sea-r9g-wash",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007be-far6-fade-s1",
+   "up": 0,
+   "parts": 4,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T16:44:08Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 71,
+   "ok": 11,
+   "total": 22,
+   "result": "11/22 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 4,
+   "uploaded": false,
+   "id": "007be-far6-fade-s1"
+  },
+  {
+   "at": "2027-01-01T16:43:56Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 118,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 6, adapter apple/metal-3, render mean 3.6 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "007br-sea-r9g-wash"
+  },
+  {
+   "at": "2027-01-01T16:43:55Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 143,
+   "ok": 21,
+   "total": 21,
+   "result": "21/21 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": false,
+   "id": "007bq-sea-r9g"
+  },
   {
    "at": "2027-01-01T16:42:11Z",
    "worker": "mac-metal-ae13",

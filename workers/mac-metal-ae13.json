@@ -2,45 +2,32 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T16:12:09Z",
- "beat": "2027-01-01T16:43:21Z",
- "free_gb": 206,
- "gpu_now": 18,
- "gpu_10min": 27,
+ "beat": "2027-01-01T16:44:15Z",
+ "free_gb": 205,
+ "gpu_now": 7,
+ "gpu_10min": 29,
  "hold": null,
- "running": [
-  {
-   "id": "007bq-sea-r9g",
-   "since": "2027-01-01T16:41:32Z",
-   "stage": "shaders",
-   "done": 21,
-   "total": 21,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007br-sea-r9g-wash",
-   "since": "2027-01-01T16:41:57Z",
-   "stage": "shaders",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007be-far6-fade-s1",
-   "since": "2027-01-01T16:42:57Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 22,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
    "id": "007abe-ww-edge",
-   "up": 1,
+   "up": 4,
    "parts": 6
+  },
+  {
+   "id": "007bq-sea-r9g",
+   "up": 0,
+   "parts": 4
+  },
+  {
+   "id": "007br-sea-r9g-wash",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "007be-far6-fade-s1",
+   "up": 0,
+   "parts": 4
   }
  ],
  "upload_trouble": null
