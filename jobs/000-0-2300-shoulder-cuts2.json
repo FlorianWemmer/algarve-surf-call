@@ -1,0 +1,375 @@
+{
+ "note": "Shoulder task force: crest cuts before and after the lip leaves (ages -1 to 1.5) on main 69a43d31, the lip builder's cav (gpu/lip-cavity), the shoulder fix on the same main (gpu/shoulder-69: overturn from .05 + the cavity from age 0 and share .05) and its cavity part alone (gpu/shoulder-69rx). Is the crater the receiver's cut, and which gate keeps the landing?",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-fix",
+   "build": "origin/gpu/shoulder-69",
+   "keep": false
+  },
+  {
+   "type": "translate",
+   "name": "tr-rx",
+   "build": "origin/gpu/shoulder-69rx",
+   "keep": false
+  },
+  {
+   "type": "translate",
+   "name": "tr-cav",
+   "build": "origin/gpu/lip-cavity",
+   "keep": false
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69",
+   "name": "lab-fix-zav0105",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/fix/zav0105",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69",
+   "name": "lab-fix-zav0102",
+   "route": "zavial-point?h=12",
+   "clock": "2027-01-02T12:00",
+   "out": "lab/fix/zav0102",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69",
+   "name": "lab-fix-zav0101",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/fix/zav0101",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69",
+   "name": "lab-fix-ama1231",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/fix/ama1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69",
+   "name": "lab-fix-arr1231",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/fix/arr1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69",
+   "name": "lab-fix-zav0101-x5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/fix/zav0101-x5",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "5",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69",
+   "name": "lab-fix-ama1231-x8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/fix/ama1231-x8",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "8",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69rx",
+   "name": "lab-rx-zav0105",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/rx/zav0105",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69rx",
+   "name": "lab-rx-zav0102",
+   "route": "zavial-point?h=12",
+   "clock": "2027-01-02T12:00",
+   "out": "lab/rx/zav0102",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69rx",
+   "name": "lab-rx-zav0101",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/rx/zav0101",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69rx",
+   "name": "lab-rx-ama1231",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/rx/ama1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69rx",
+   "name": "lab-rx-arr1231",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/rx/arr1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69rx",
+   "name": "lab-rx-zav0101-x5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/rx/zav0101-x5",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "5",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/shoulder-69rx",
+   "name": "lab-rx-ama1231-x8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/rx/ama1231-x8",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "8",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/lip-cavity",
+   "name": "lab-cav-zav0105",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/cav/zav0105",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/lip-cavity",
+   "name": "lab-cav-zav0102",
+   "route": "zavial-point?h=12",
+   "clock": "2027-01-02T12:00",
+   "out": "lab/cav/zav0102",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/lip-cavity",
+   "name": "lab-cav-zav0101",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/cav/zav0101",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/lip-cavity",
+   "name": "lab-cav-ama1231",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/cav/ama1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/lip-cavity",
+   "name": "lab-cav-arr1231",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/cav/arr1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/lip-cavity",
+   "name": "lab-cav-zav0101-x5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/cav/zav0101-x5",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "5",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/lip-cavity",
+   "name": "lab-cav-ama1231-x8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/cav/ama1231-x8",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "8",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-main-zav0105",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-05T15:00",
+   "out": "lab/main/zav0105",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-main-zav0102",
+   "route": "zavial-point?h=12",
+   "clock": "2027-01-02T12:00",
+   "out": "lab/main/zav0102",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-main-zav0101",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/main/zav0101",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-main-ama1231",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-main-arr1231",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr1231",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-main-zav0101-x5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/main/zav0101-x5",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "5",
+    "XR": "2"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-main-ama1231-x8",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama1231-x8",
+   "env": {
+    "NOB": "1",
+    "TN": "-1.0,-0.6,-0.3,0,0.15,0.3,0.45,0.6,0.75,0.9,1.05,1.2,1.5",
+    "XCUT": "8",
+    "XR": "2"
+   }
+  }
+ ]
+}
