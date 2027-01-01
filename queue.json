@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01T18:03:06Z",
+ "updated": "2027-01-01T18:03:38Z",
  "disk_free_gb": 193,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:03:06Z",
+   "beat": "2027-01-01T18:03:38Z",
    "free_gb": 193,
-   "gpu_now": 5,
-   "gpu_10min": 33,
-   "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu"
+   "gpu_now": 1,
+   "gpu_10min": 31,
+   "hold": null
   }
  ],
  "running": [
@@ -25,14 +25,42 @@
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [
+ "waiting": [
   {
-   "id": "000-1752-one-breakstart",
-   "up": 1,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
+   "id": "000-1803-light-meter",
+   "kind": "pictures",
+   "total": 50,
+   "pictures": 50,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   },
+  {
+   "id": "007abo-foam-r9k2",
+   "kind": "pictures",
+   "total": 32,
+   "pictures": 30,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007abs-ww-base-main",
+   "kind": "pictures",
+   "total": 10,
+   "pictures": 10,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
+ "uploading": [
   {
    "id": "007ca-light-meter",
    "up": 0,
@@ -62,7 +90,8 @@
    "result": "10/30 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s",
    "failed": "run.js rc=1 (results.json written; see logs/)",
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "7bb47faf719d12398993a38a06b10c983dd390c9",
    "id": "000-1752-one-breakstart"
   },
   {
