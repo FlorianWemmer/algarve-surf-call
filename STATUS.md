@@ -1,22 +1,22 @@
 # Render farm
 
-Written 2027-01-01 23:41 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 23:42 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:41 | 158 GB | 59 %, 52 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:42 | 156 GB | 96 %, 53 % | working |
 
 ## Running (6)
 
 - **000-0-1-2318-peel-c-gate** 66 of 66 LARGE, commit, since 23:30, mac-metal-ae13
 - **000-0-1-2331-reform-split** 35 of 35, commit, since 23:34, mac-metal-ae13
 - **000-0-0-233720-xl-ride-grade-m** 1 of 1, shaders, since 23:39, mac-metal-ae13
-- **000-0-1-2331-foamlook-grazing** 91 of 99 LARGE, pictures, since 23:39, mac-metal-ae13
-- **000-0-1-2335-tube-open** 0 of 52, pictures, since 23:39, mac-metal-ae13
-- **000-0-1-2336-reform-lull** 3 of 25, pictures, since 23:39, mac-metal-ae13
+- **000-0-1-2331-foamlook-grazing** 93 of 99 LARGE, pictures, since 23:39, mac-metal-ae13
+- **000-0-1-2335-tube-open** 1 of 52, pictures, since 23:39, mac-metal-ae13
+- **000-0-1-2336-reform-lull** 15 of 25, pictures, since 23:39, mac-metal-ae13
 
-## Waiting (23), in order
+## Waiting (24), in order
 
 1. 000-0-1-2325-tube-flap: 5 pictures
 2. 000-0-1-2336-sand2: 19 pictures
@@ -39,12 +39,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 19. 000-2335-peel-sections-gate: 64 pictures LARGE
 20. 000-2338-aerial-v2-gate: 90 pictures LARGE
 21. 000-2338-shoulder-rx-film: 1 pictures
-22. 007dn-holes-proof: 42 pictures
-23. 009-2217-shoulder-ids: 83 pictures LARGE
+22. 000-2350-sand3: 19 pictures
+23. 007dn-holes-proof: 42 pictures
+24. 009-2217-shoulder-ids: 83 pictures LARGE
 
 ## Pictures going up
 
-- 000-0-1-2323-reform-gate2: 42 of 72 parts
+- 000-0-1-2323-reform-gate2: 47 of 72 parts
 - 000-0-1-2330-lcol-main: 0 of 14 parts
 - 000-0-1-2250-cinema-frame2: 0 of 62 parts
 
