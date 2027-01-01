@@ -1,0 +1,190 @@
+{
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/render-r11-meter",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/tone-full-r11",
+   "keep": true
+  },
+  {
+   "name": "zav-still",
+   "route": "zavial-point?h=15",
+   "out": "zav-still.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "zav-still-at0",
+   "route": "zavial-point?h=15",
+   "out": "zav-still-at0.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "at": 0.0,
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "zav-full",
+   "route": "zavial-point?h=15&full",
+   "out": "zav-full.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "zav-full-at0",
+   "route": "zavial-point?h=15&full",
+   "out": "zav-full-at0.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "at": 0.0,
+   "clock": "2027-01-01T15:00"
+  },
+  {
+   "name": "ama-still",
+   "route": "amado?h=16",
+   "out": "ama-still.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "clock": "2027-01-01T16:30"
+  },
+  {
+   "name": "ama-still-at0",
+   "route": "amado?h=16",
+   "out": "ama-still-at0.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "at": 0.0,
+   "clock": "2027-01-01T16:30"
+  },
+  {
+   "name": "ama-full",
+   "route": "amado?h=16&full",
+   "out": "ama-full.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "clock": "2027-01-01T16:30"
+  },
+  {
+   "name": "ama-full-at0",
+   "route": "amado?h=16&full",
+   "out": "ama-full-at0.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "at": 0.0,
+   "clock": "2027-01-01T16:30"
+  },
+  {
+   "name": "arr-still",
+   "route": "arrifana?h=11",
+   "out": "arr-still.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "clock": "2027-01-01T11:00"
+  },
+  {
+   "name": "arr-still-at0",
+   "route": "arrifana?h=11",
+   "out": "arr-still-at0.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "at": 0.0,
+   "clock": "2027-01-01T11:00"
+  },
+  {
+   "name": "arr-full",
+   "route": "arrifana?h=11&full",
+   "out": "arr-full.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "clock": "2027-01-01T11:00"
+  },
+  {
+   "name": "arr-full-at0",
+   "route": "arrifana?h=11&full",
+   "out": "arr-full-at0.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "at": 0.0,
+   "clock": "2027-01-01T11:00"
+  },
+  {
+   "name": "bel-still",
+   "route": "beliche",
+   "out": "bel-still.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true
+  },
+  {
+   "name": "bel-still-at0",
+   "route": "beliche",
+   "out": "bel-still-at0.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "at": 0.0
+  },
+  {
+   "name": "bel-full",
+   "route": "beliche?full",
+   "out": "bel-full.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true
+  },
+  {
+   "name": "bel-full-at0",
+   "route": "beliche?full",
+   "out": "bel-full-at0.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "at": 0.0
+  },
+  {
+   "name": "arr-still-run",
+   "route": "arrifana?h=11",
+   "clock": "2027-01-01T11:00",
+   "out": "arr-still-run.png",
+   "build": "dca2f6d2b85b6472b7f78fd7e085d9246fc3b5c0",
+   "size": "390x844",
+   "dpr": 3,
+   "raw": true,
+   "frames": 6,
+   "step": 400
+  }
+ ]
+}
