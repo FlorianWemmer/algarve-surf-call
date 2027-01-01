@@ -1,0 +1,24 @@
+{
+ "defaults": {
+  "build": [
+   "9639df45ddca6c91744f67d48e318ba3af8f5685"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "phone3-beliche",
+   "route": "beliche",
+   "out": "phone3/beliche.png"
+  },
+  {
+   "name": "desk-beliche",
+   "route": "beliche",
+   "size": "1440x900",
+   "out": "desk/beliche.png"
+  }
+ ]
+}
