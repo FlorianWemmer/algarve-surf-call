@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:51:09Z",
- "free_gb": 153,
- "gpu_now": 67,
- "gpu_10min": 53,
+ "beat": "2027-01-01T23:51:44Z",
+ "free_gb": 152,
+ "gpu_now": 58,
+ "gpu_10min": 52,
  "hold": null,
  "running": [
   {
@@ -27,15 +27,6 @@
    "exclusive": false
   },
   {
-   "id": "000-0-1-2340-ride-films-before",
-   "since": "2027-01-01T23:49:59Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-0-1-2342-lip-arc-cav",
    "since": "2027-01-01T23:49:59Z",
    "stage": "pictures",
@@ -48,7 +39,7 @@
    "id": "000-0-1-2342-lip-rhythm",
    "since": "2027-01-01T23:50:33Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 31,
    "total": 87,
    "large": true,
    "exclusive": false
@@ -57,8 +48,17 @@
    "id": "000-0-1-2344-cinema-shore4",
    "since": "2027-01-01T23:50:33Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-2346-reform-zavial",
+   "since": "2027-01-01T23:51:24Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 37,
    "large": false,
    "exclusive": false
   }
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "000-0-1-2336-reform-lull",
-   "up": 12,
+   "up": 26,
    "parts": 149
   },
   {
@@ -88,6 +88,11 @@
    "id": "000-0-1-2339-translate-film-ride4",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "000-0-1-2340-ride-films-before",
+   "up": 0,
+   "parts": 6
   }
  ],
  "upload_trouble": null
