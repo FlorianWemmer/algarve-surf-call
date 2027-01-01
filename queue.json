@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T20:58:15Z",
+ "updated": "2027-01-01T20:59:04Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T20:58:15Z",
+   "beat": "2027-01-01T20:59:04Z",
    "free_gb": 183,
-   "gpu_now": 0,
+   "gpu_now": 1,
    "gpu_10min": 9,
    "hold": null
   }
@@ -18,7 +18,7 @@
  "uploading": [
   {
    "id": "007aca-foam-ripe-gate",
-   "up": 4,
+   "up": 5,
    "parts": 6,
    "worker": "mac-metal-ae13"
   },
