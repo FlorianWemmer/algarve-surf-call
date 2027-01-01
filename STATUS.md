@@ -1,26 +1,27 @@
 # Render farm
 
-Written 2027-01-01 18:50 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 18:51 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 18:50 | 189 GB | 40 %, 27 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 18:51 | 189 GB | 0 %, 30 % | no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu |
 
-## Running (3)
+## Running (0)
 
-- **007abx-foam-memory** 15 of 15, shaders, since 18:48, mac-metal-ae13
-- **000-1850-light-v1m** 3 of 3, shaders, since 18:49, mac-metal-ae13
-- **007ce-face-ribs** 0 of 25, pictures, since 18:50, mac-metal-ae13
+Nothing.
 
-## Waiting (2), in order
+## Waiting (5), in order
 
-1. 007ch-lip-two-b: 32 pictures
-2. 007co-arrifana-dbg: 8 pictures
+1. 000-1850-light-v1m: 2 pictures, try 2, after: Net: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to g
+2. 007abx-foam-memory: 14 pictures, try 1, after: Net: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to g
+3. 007ce-face-ribs: 24 pictures, try 1, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to 
+4. 007ch-lip-two-b: 32 pictures
+5. 007co-arrifana-dbg: 8 pictures
 
 ## Pictures going up
 
-- 000-1848-light-v1: 3 of 8 parts
+- 000-1848-light-v1: 4 of 8 parts
 - 007cd-parts-hidden: 2 of 4 parts
 
 ## Last 10 finished
