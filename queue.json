@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:04:41Z",
- "disk_free_gb": 187,
+ "updated": "2027-01-01T22:05:14Z",
+ "disk_free_gb": 186,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:04:41Z",
-   "free_gb": 187,
-   "gpu_now": 4,
-   "gpu_10min": 35,
+   "beat": "2027-01-01T22:05:14Z",
+   "free_gb": 186,
+   "gpu_now": 82,
+   "gpu_10min": 37,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "007acf-foam-sections",
    "since": "2027-01-01T22:04:36Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 16,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -37,7 +37,7 @@
   {
    "id": "007cy-aerial-diag",
    "since": "2027-01-01T22:04:41Z",
-   "stage": "claim",
+   "stage": "pictures",
    "done": 0,
    "total": 257,
    "large": true,
@@ -46,6 +46,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "007cy-lip-wide",
+   "kind": "pictures",
+   "total": 191,
+   "pictures": 191,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "007lcol-wide",
    "kind": "pictures",
@@ -58,14 +69,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-220233-xl-age-main",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T22:04:38Z",
@@ -76,7 +80,8 @@
    "result": "1/1 ok, JOBS 6, adapter ?/?",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "40ae52e25c5d54e6ef340b9e400b804c92f843eb",
    "id": "000-220233-xl-age-main"
   },
   {

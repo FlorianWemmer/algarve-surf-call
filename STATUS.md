@@ -1,31 +1,32 @@
 # Render farm
 
-Written 2027-01-01 22:04 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:05 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:04 | 187 GB | 4 %, 35 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:05 | 186 GB | 82 %, 37 % | working |
 
 ## Running (3)
 
 - **000-2205-ride-grade-m-films** 10 of 12, pictures, since 21:59, mac-metal-ae13
-- **007acf-foam-sections** 0 of 61, pictures, since 22:04, mac-metal-ae13
-- **007cy-aerial-diag** 0 of 257 LARGE, claim, since 22:04, mac-metal-ae13
+- **007acf-foam-sections** 16 of 61, pictures, since 22:04, mac-metal-ae13
+- **007cy-aerial-diag** 0 of 257 LARGE, pictures, since 22:04, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (2), in order
 
-1. 007lcol-wide: 90 pictures LARGE
+1. 007cy-lip-wide: 191 pictures LARGE
+2. 007lcol-wide: 90 pictures LARGE
 
 ## Pictures going up
 
-- 000-220233-xl-age-main: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-220233-xl-age-main | 01-01 22:04 | 84 s | 1/1 ok, JOBS 6, adapter ?/? | not yet |
+| 000-220233-xl-age-main | 01-01 22:04 | 84 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 007fg-foamlook-7 | 01-01 22:04 | 4 min | 92/92 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s | yes |
 | 007aao12-lipcolour | 01-01 22:03 | 3 min | 39/39 ok, JOBS 6, adapter apple/metal-3, render mean 6.7 s | yes |
 | 000-215516-xl-foamlook-b4 | 01-01 21:57 | 64 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
