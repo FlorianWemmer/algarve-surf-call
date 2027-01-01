@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T18:15:04Z",
- "disk_free_gb": 192,
+ "updated": "2027-01-01T18:15:38Z",
+ "disk_free_gb": 191,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:15:04Z",
-   "free_gb": 192,
-   "gpu_now": 86,
-   "gpu_10min": 19,
+   "beat": "2027-01-01T18:15:38Z",
+   "free_gb": 191,
+   "gpu_now": 77,
+   "gpu_10min": 20,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "007abo-foam-r9k2",
    "since": "2027-01-01T18:09:47Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 32,
    "total": 32,
    "large": false,
@@ -28,14 +28,36 @@
    "id": "007cc-face-texture",
    "since": "2027-01-01T18:10:38Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 25,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007aao2-close-zavial",
+   "since": "2027-01-01T18:15:14Z",
+   "stage": "pictures",
+   "done": 6,
+   "total": 13,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "007abt-ww-heap-main-time",
+   "kind": "pictures",
+   "total": 24,
+   "pictures": 24,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
    "id": "000-1758-one-seafilm",
