@@ -1,33 +1,23 @@
 {
- "updated": "2027-01-01T23:56:09Z",
- "disk_free_gb": 151,
+ "updated": "2027-01-01T23:56:56Z",
+ "disk_free_gb": 150,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:56:09Z",
-   "free_gb": 151,
-   "gpu_now": 39,
-   "gpu_10min": 50,
+   "beat": "2027-01-01T23:56:56Z",
+   "free_gb": 150,
+   "gpu_now": 65,
+   "gpu_10min": 49,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-0-1-2331-foamlook-grazing",
-   "since": "2027-01-01T23:39:42Z",
-   "stage": "commit",
-   "done": 99,
-   "total": 99,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2346-reform-zavial",
    "since": "2027-01-01T23:51:24Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 37,
    "total": 37,
    "large": false,
@@ -48,7 +38,7 @@
    "id": "000-0-1-0000-tube-under",
    "since": "2027-01-01T23:53:10Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 9,
    "total": 37,
    "large": false,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "000-0-1-2350-shoulder-rise",
    "since": "2027-01-01T23:53:30Z",
    "stage": "pictures",
-   "done": 27,
+   "done": 36,
    "total": 42,
    "large": false,
    "exclusive": false,
@@ -70,6 +60,16 @@
    "stage": "pictures",
    "done": 0,
    "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-0-235600-xl-lip-colour-m",
+   "since": "2027-01-01T23:56:39Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -278,7 +278,7 @@
  "uploading": [
   {
    "id": "000-0-1-2336-reform-lull",
-   "up": 106,
+   "up": 121,
    "parts": 149,
    "worker": "mac-metal-ae13"
   },
@@ -341,9 +341,27 @@
    "up": 0,
    "parts": 5,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2331-foamlook-grazing",
+   "up": 0,
+   "parts": 18,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:56:35Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 1012,
+   "ok": 99,
+   "total": 99,
+   "result": "99/99 ok, JOBS 6, adapter apple/metal-3, render mean 6.2 s",
+   "failed": null,
+   "parts": 18,
+   "uploaded": false,
+   "id": "000-0-1-2331-foamlook-grazing"
+  },
   {
    "at": "2027-01-01T23:55:40Z",
    "worker": "mac-metal-ae13",
@@ -839,19 +857,6 @@
    "uploaded": true,
    "commit": "4c6ee2a7ff81b4ae9eeb1e927bf4daede469c7b9",
    "id": "000-0-2246-aerial-film"
-  },
-  {
-   "at": "2027-01-01T23:04:40Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 440,
-   "ok": 184,
-   "total": 184,
-   "result": "184/184 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s",
-   "failed": null,
-   "parts": 18,
-   "uploaded": true,
-   "commit": "7d769a871f249fc0e807932aeaf06c11734b26fe",
-   "id": "000-0-2249-lcol-sea"
   }
  ]
 }

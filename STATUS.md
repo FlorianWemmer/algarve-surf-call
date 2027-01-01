@@ -5,16 +5,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:56 | 151 GB | 39 %, 50 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:56 | 150 GB | 65 %, 49 % | working |
 
 ## Running (6)
 
-- **000-0-1-2331-foamlook-grazing** 99 of 99 LARGE, commit, since 23:39, mac-metal-ae13
-- **000-0-1-2346-reform-zavial** 37 of 37, pictures, since 23:51, mac-metal-ae13
+- **000-0-1-2346-reform-zavial** 37 of 37, shaders, since 23:51, mac-metal-ae13
 - **000-0-1-2350-sand3** 20 of 20, shaders, since 23:52, mac-metal-ae13
-- **000-0-1-0000-tube-under** 2 of 37, pictures, since 23:53, mac-metal-ae13
-- **000-0-1-2350-shoulder-rise** 27 of 42, pictures, since 23:53, mac-metal-ae13
+- **000-0-1-0000-tube-under** 9 of 37, pictures, since 23:53, mac-metal-ae13
+- **000-0-1-2350-shoulder-rise** 36 of 42, pictures, since 23:53, mac-metal-ae13
 - **000-0-1-2351-ride-films-after** 0 of 5, pictures, since 23:55, mac-metal-ae13
+- **000-0-0-235600-xl-lip-colour-m** 0 of 1, pictures, since 23:56, mac-metal-ae13
 
 ## Waiting (18), in order
 
@@ -39,7 +39,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2336-reform-lull: 106 of 149 parts
+- 000-0-1-2336-reform-lull: 121 of 149 parts
 - 000-0-1-2342-lip-arc-cav: 0 of 8 parts
 - 000-0-1-2350-lip-curtain: 0 of 10 parts
 - 000-0-1-2250-cinema-frame2: 37 of 62 parts
@@ -50,11 +50,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 000-0-0-234753-xl-lip-cav2: 0 of 1 parts
 - 000-0-1-2344-cinema-shore4: 0 of 5 parts
 - 000-0-1-2342-lip-rhythm: 0 of 5 parts
+- 000-0-1-2331-foamlook-grazing: 0 of 18 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0-1-2331-foamlook-grazing | 01-01 23:56 | 16 min | 99/99 ok, JOBS 6, adapter apple/metal-3, render mean 6.2 s | not yet |
 | 000-0-1-2350-lip-curtain | 01-01 23:55 | 3 min | 34/34 ok, JOBS 6, adapter apple/metal-3, render mean 6.4 s | not yet |
 | 000-0-1-2342-lip-rhythm | 01-01 23:53 | 2 min | 87/87 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s | not yet |
 | 000-0-1-2348-lip-only | 01-01 23:53 | 72 s | 12/12 ok, JOBS 6, adapter apple/metal-3, render mean 11.8 s | yes |
@@ -64,4 +66,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 000-0-1-2340-ride-films-before | 01-01 23:51 | 80 s | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 23.9 s | not yet |
 | 000-0-1-2335-tube-open | 01-01 23:50 | 10 min | 52/52 ok, JOBS 6, adapter apple/metal-3, render mean 7.1 s | not yet |
 | 000-0-1-2336-reform-lull | 01-01 23:50 | 10 min | 25/25 ok, JOBS 6, adapter apple/metal-3, render mean 23.2 s | not yet |
-| 000-0-1-2336-sand2 | 01-01 23:49 | 6 min | 20/20 ok, JOBS 6, adapter apple/metal-3, render mean 5.9 s | yes |
