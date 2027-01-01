@@ -1,0 +1,58 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "open2-arrifana",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "open2/arrifana.png"
+  },
+  {
+   "name": "open2-arrifana-point",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "arrifana-point",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open2/arrifana-point.png"
+  },
+  {
+   "name": "open2-bordeira",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "bordeira",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "open2/bordeira.png"
+  },
+  {
+   "name": "open2-arrifana-10",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "arrifana?h=10",
+   "clock": "2026-12-31T10:00",
+   "dpr": 3,
+   "out": "open2/arrifana-10.png"
+  },
+  {
+   "name": "open2-arrifana-13",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "arrifana?h=13",
+   "clock": "2026-12-31T13:00",
+   "dpr": 3,
+   "out": "open2/arrifana-13.png"
+  },
+  {
+   "name": "open2-arrifana-desk",
+   "build": "origin/gpu/block-probe-r9c",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "open2/arrifana-desk.png"
+  }
+ ]
+}
