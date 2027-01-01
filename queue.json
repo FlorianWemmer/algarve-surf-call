@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-01T15:49:50Z",
+ "updated": "2027-01-01T15:50:30Z",
  "disk_free_gb": 212,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T15:49:10Z",
-   "beat": "2027-01-01T15:49:50Z",
+   "beat": "2027-01-01T15:50:30Z",
    "free_gb": 212,
-   "gpu_now": 72,
-   "gpu_10min": 35,
+   "gpu_now": 68,
+   "gpu_10min": 37,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "007aam9-tube-r9x",
-   "since": "2027-01-01T15:49:14Z",
-   "stage": "pictures",
-   "done": 9,
-   "total": 10,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007bm-sea-r9f-sweep-b",
    "since": "2027-01-01T15:49:14Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 56,
    "large": false,
    "exclusive": false,
@@ -38,25 +28,24 @@
    "id": "007ld-ww-r7b",
    "since": "2027-01-01T15:49:14Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 35,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007le-lip-tube3-midlab",
+   "since": "2027-01-01T15:50:25Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "007le-lip-tube3-midlab",
-   "kind": "other",
-   "total": 4,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "007lf-lip-span",
    "kind": "pictures",
@@ -81,24 +70,6 @@
   }
  ],
  "uploading": [
-  {
-   "id": "0-old-0003",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0-old-0004",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0-old-0005",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0-old-0006",
    "up": 0,
@@ -344,7 +315,26 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007aam9-tube-r9x",
+   "up": 0,
+   "parts": 4,
+   "worker": "mac-metal-ae13"
   }
  ],
- "done": []
+ "done": [
+  {
+   "at": "2027-01-01T15:50:23Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 69,
+   "ok": 10,
+   "total": 10,
+   "result": "10/10 ok, JOBS 6, adapter apple/metal-3, render mean 7.8 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": false,
+   "id": "007aam9-tube-r9x"
+  }
+ ]
 }

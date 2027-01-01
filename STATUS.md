@@ -1,29 +1,25 @@
 # Render farm
 
-Written 2027-01-01 15:49 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 15:50 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 15:49 | 15:49 | 212 GB | 72 %, 35 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 15:49 | 15:50 | 212 GB | 68 %, 37 % | working |
 
 ## Running (3)
 
-- **007aam9-tube-r9x** 9 of 10, pictures, since 15:49, mac-metal-ae13
-- **007bm-sea-r9f-sweep-b** 0 of 56, pictures, since 15:49, mac-metal-ae13
-- **007ld-ww-r7b** 0 of 35, pictures, since 15:49, mac-metal-ae13
+- **007bm-sea-r9f-sweep-b** 6 of 56, pictures, since 15:49, mac-metal-ae13
+- **007ld-ww-r7b** 2 of 35, pictures, since 15:49, mac-metal-ae13
+- **007le-lip-tube3-midlab** 0 of 4, prepare, since 15:50, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (2), in order
 
-1. 007le-lip-tube3-midlab: other
-2. 007lf-lip-span: 16 pictures
-3. 021-shape-bend: 10 pictures
+1. 007lf-lip-span: 16 pictures
+2. 021-shape-bend: 10 pictures
 
 ## Pictures going up
 
-- 0-old-0003: 0 of 1 parts
-- 0-old-0004: 0 of 1 parts
-- 0-old-0005: 0 of 1 parts
 - 0-old-0006: 0 of 1 parts
 - 0-old-0007: 0 of 1 parts
 - 0-old-0008: 0 of 1 parts
@@ -65,8 +61,10 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0-old-0044: 0 of 1 parts
 - 0-old-0045: 0 of 1 parts
 - 0-old-0046: 0 of 1 parts
+- 007aam9-tube-r9x: 0 of 4 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007aam9-tube-r9x | 01-01 15:50 | 69 s | 10/10 ok, JOBS 6, adapter apple/metal-3, render mean 7.8 s | not yet |
