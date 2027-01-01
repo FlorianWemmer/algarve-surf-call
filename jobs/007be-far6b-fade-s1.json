@@ -1,0 +1,96 @@
+{
+ "note": "Far sea fade in the shared water functions (gpu/far-fade-s1), the jet fixed; before = 007be-far6 (tube s1 cd2de9a). 1 translation, 10 views, raw.",
+ "defaults": {
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "9627c659b060076eaab374f55de60d9b9ddc7ff0",
+   "keep": true
+  },
+  {
+   "name": "fade-s1-after-phone3-zavial",
+   "build": "9627c659b060076eaab374f55de60d9b9ddc7ff0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "after/phone3/zavial.png"
+  },
+  {
+   "name": "fade-s1-after-desk-zavial",
+   "build": "9627c659b060076eaab374f55de60d9b9ddc7ff0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "after/desk/zavial.png"
+  },
+  {
+   "name": "fade-s1-after-phone3-amado",
+   "build": "9627c659b060076eaab374f55de60d9b9ddc7ff0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "after/phone3/amado.png"
+  },
+  {
+   "name": "fade-s1-after-desk-amado",
+   "build": "9627c659b060076eaab374f55de60d9b9ddc7ff0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "after/desk/amado.png"
+  },
+  {
+   "name": "fade-s1-after-phone3-arrifana",
+   "build": "9627c659b060076eaab374f55de60d9b9ddc7ff0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "after/phone3/arrifana.png"
+  },
+  {
+   "name": "fade-s1-after-desk-arrifana",
+   "build": "9627c659b060076eaab374f55de60d9b9ddc7ff0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "after/desk/arrifana.png"
+  },
+  {
+   "name": "fade-s1-after-phone3-tonel",
+   "build": "9627c659b060076eaab374f55de60d9b9ddc7ff0",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "after/phone3/tonel.png"
+  },
+  {
+   "name": "fade-s1-after-desk-tonel",
+   "build": "9627c659b060076eaab374f55de60d9b9ddc7ff0",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "after/desk/tonel.png"
+  },
+  {
+   "name": "fade-s1-after-phone3-beliche",
+   "build": "9627c659b060076eaab374f55de60d9b9ddc7ff0",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "after/phone3/beliche.png"
+  },
+  {
+   "name": "fade-s1-after-desk-beliche",
+   "build": "9627c659b060076eaab374f55de60d9b9ddc7ff0",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "after/desk/beliche.png"
+  }
+ ]
+}
