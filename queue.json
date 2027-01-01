@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T21:46:37Z",
- "disk_free_gb": 192,
+ "updated": "2027-01-01T21:47:12Z",
+ "disk_free_gb": 191,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T21:46:37Z",
-   "free_gb": 192,
-   "gpu_now": null,
-   "gpu_10min": null,
+   "beat": "2027-01-01T21:47:12Z",
+   "free_gb": 191,
+   "gpu_now": 90,
+   "gpu_10min": 96,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "007acd-foam-ids",
    "since": "2027-01-01T21:46:37Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 16,
    "large": false,
@@ -27,8 +27,8 @@
   {
    "id": "007cn-swell-backs-gate",
    "since": "2027-01-01T21:46:37Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 13,
    "total": 33,
    "large": false,
    "exclusive": false,
@@ -37,7 +37,7 @@
   {
    "id": "007cx-lip-split",
    "since": "2027-01-01T21:46:37Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 134,
    "large": true,
