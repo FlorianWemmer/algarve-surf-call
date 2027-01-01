@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-01T16:42:07Z",
+ "updated": "2027-01-01T16:42:43Z",
  "disk_free_gb": 206,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:42:07Z",
+   "beat": "2027-01-01T16:42:43Z",
    "free_gb": 206,
    "gpu_now": 31,
-   "gpu_10min": 25,
+   "gpu_10min": 26,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "007abe-ww-edge",
-   "since": "2027-01-01T16:38:42Z",
-   "stage": "commit",
-   "done": 33,
-   "total": 33,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007bq-sea-r9g",
    "since": "2027-01-01T16:41:32Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 21,
    "total": 21,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "007br-sea-r9g-wash",
    "since": "2027-01-01T16:41:57Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -49,12 +39,30 @@
  "uploading": [
   {
    "id": "007bq-face-normal",
+   "up": 3,
+   "parts": 6,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007abe-ww-edge",
    "up": 0,
    "parts": 6,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T16:42:11Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 209,
+   "ok": 33,
+   "total": 33,
+   "result": "33/33 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": false,
+   "id": "007abe-ww-edge"
+  },
   {
    "at": "2027-01-01T16:41:32Z",
    "worker": "mac-metal-ae13",
