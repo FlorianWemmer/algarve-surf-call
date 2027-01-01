@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T18:35:05Z",
+ "updated": "2027-01-01T18:35:42Z",
  "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:35:05Z",
+   "beat": "2027-01-01T18:35:42Z",
    "free_gb": 190,
-   "gpu_now": 9,
+   "gpu_now": 8,
    "gpu_10min": 16,
    "hold": null
   }
@@ -29,7 +29,7 @@
  "uploading": [
   {
    "id": "000-1832-base-43f06bb521bd",
-   "up": 2,
+   "up": 4,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
