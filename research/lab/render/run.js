@@ -475,9 +475,10 @@ async function main() {
   await Promise.all([...browsers].map(b=>b.gone));                 // their warm cache goes back first
   save(); await after();
   results.finished=new Date().toISOString(); save();
-  if (!DRY && results.jobs.some(r=>r.type==='render' && r.ok) && (PACK || env.SHRINK!=='0')) {      // pack renames the files in results.json, png keeps the names
-    const r=await run('node',[path.join(KIT,'lossless.js'),PACK ? 'pack' : 'png',OUT,...PACK==='delta' ? ['--delta'] : []],{cwd:ROOT,env},path.join(OUT,'logs','lossless.log'),600);
-    say(`lossless.js: ${r.code===0 ? r.out.trim().split('\n')[0] : 'FAILED, see logs/lossless.log'}`); }
+  // pack renames the raw pictures in results.json; png writes what stays PNG again, smaller, under the same name.
+  if (!DRY && results.jobs.some(r=>r.type==='render' && r.ok)) for (const [what,...more] of [PACK && ['pack',...PACK==='delta' ? ['--delta'] : []],env.SHRINK!=='0' && ['png']].filter(Boolean)) {
+    const r=await run('node',[path.join(KIT,'lossless.js'),what,OUT,...more],{cwd:ROOT,env},path.join(OUT,'logs',`lossless-${what}.log`),600), said=r.out.trim().split('\n')[0];
+    if (r.code!==0 || !/^0 pictures/.test(said)) say(`lossless.js: ${r.code===0 ? said : 'FAILED, the PNGs stay, see logs/lossless-'+what+'.log'}`); }
   for (const s of builds.values()) s.server?.close();
   const bad=results.jobs.filter(r=>!r.ok);
   say(`${results.jobs.length-bad.length} of ${results.jobs.length} ok in ${((Date.now()-t0)/1000).toFixed(0)} s: ${path.join(OUT,'results.json')}`);

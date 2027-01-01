@@ -204,7 +204,8 @@ node lossless.js unpack out/<run>             # after a download: the PNGs back,
   `"boxes": {"close/": {"lip": [600,300,1000,520]}}`. `"ratios": {"tube": ["shade","lit"]}` divides the luminance of two boxes.
 - **What changed** is measured against the first picture of the same view in the job file, so put the base first. `changed` 0 (or
   `same`) means every pixel is the same. 10 to 70 % changed with `dE95` below 1 is the exposure that moved by one step of 255.
-- `"webp": true` in the defaults of a job file packs the results as lossless WebP, `"webp": "delta"` each variant as the difference
+- On the farm raw pictures come as lossless WebP (`.raw.webp`) since 1 Jan 2027, 17:00 UTC; `"webp": false` in the defaults of a job
+  file keeps PNG. Elsewhere `"webp": true` packs the results as lossless WebP, `"webp": "delta"` each variant as the difference
   to its base: 115 MB became 13 in a sweep of spray variants. Files `*.raw.webp`; of deltas `unpack` makes the pictures again.
 - Packing and unpacking need `cwebp` and `dwebp` (`brew install webp`, `apt install webp`); unpacking also works with a python3
   that has Pillow. Run `metrics.js` and `sheet.js` before packing.

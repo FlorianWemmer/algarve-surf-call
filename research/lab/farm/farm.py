@@ -45,6 +45,8 @@ Settings: a file of that name in ~/surf-gpu-tools (read again every time), else 
   MIN_GB 20    free disk below which nothing starts   STOP_GB 8    below this, running files stop and run again later
   CLEAN 0      1: remove the farm's own checkouts unused for 2 days, and out/<id> a day after it is on the remote
   MAINT 1      merge git's packs when idle, once a day at most (0: never)
+  WEBP 1       raw pictures go up as lossless WebP, 42 % of the PNG (0: PNG). A job file decides for itself with "webp": false,
+               true or "delta" (differences to the base) in its defaults
 Environment only: FARM_TOOLS, FARM_CLONE, FARM_KIT, FARM_WORK (folders), KIND (metal, vulkan, cpu), WORKER (name), and the
 times below. A second machine: clone with --filter=blob:none, so that it does not get the other machines' pictures.
 Never main, never a force push, never a branch deleted. Tests: farm_test.py.
@@ -63,7 +65,7 @@ W = Path(ENV.get("FARM_WORK", Path.home() / "surf-gpu-work"))
 R, OUTS, WT, S = K / "research/lab/render", W / "out", W / "wt", T / "farm"   # S: the farm's own notes
 DONE, LOG = T / "done.txt", T / "farm.log"
 QUEUE, STATE, RENDERS, KITS = "claude/gpu-jobs", "claude/farm-state", "claude/mac-renders", "claude/loving-allen-ogemzt"
-DEFAULTS = {"FILES": 4, "JOBS": 6, "GPU_SLOTS": 0, "CPU_SLOTS": 0, "MIN_GB": 20, "STOP_GB": 8, "CLEAN": 0, "MAINT": 1}
+DEFAULTS = {"FILES": 4, "JOBS": 6, "GPU_SLOTS": 0, "CPU_SLOTS": 0, "MIN_GB": 20, "STOP_GB": 8, "CLEAN": 0, "MAINT": 1, "WEBP": 1}
 POLL = float(ENV.get("POLL", 5))                       # s between two looks at the queue
 STATUS_EVERY = float(ENV.get("STATUS_EVERY", 30))      # s between two STATUS.md, at least
 BEAT = float(ENV.get("BEAT", 120))                     # s between two signs of life while files run (idle: 2.5 times that)
@@ -844,7 +846,7 @@ class Farm:
     def pictures(self, r, n):
         out = r.out; to = out / "logs/farm-run.log"; py = T / "venv/bin/python"; r.gpu = []; self.at(r, "pictures"); t = time.monotonic()
         env = dict(ENV, OUT=str(out), JOBS=str(n), PYTHON=str(py if py.exists() else "python3"), FETCH="0", SLOTS=ENV.get("SLOTS") or str(S / "slots"), PRIO=r.id,
-                   GPU_SLOTS=str(setting("GPU_SLOTS") or n), CPU_SLOTS=str(setting("CPU_SLOTS") or os.cpu_count() or 4))
+                   GPU_SLOTS=str(setting("GPU_SLOTS") or n), CPU_SLOTS=str(setting("CPU_SLOTS") or os.cpu_count() or 4), WEBP=str(setting("WEBP")))
         if self.kind != "cpu": env.update(GPU="1", CHROME=ENV.get("CHROME", "chrome"))
         rc = self.spawn(r, ["node", "run.js", OUTS / f"{r.id}.jobs.json"], to, R, env); point("ran"); g, r.gpu = r.gpu, None
         log(f"run {r.id} rc={rc} in {time.monotonic() - t:.0f} s, GPU busy " + (f"{sum(g) / len(g):.0f}% mean, {max(g)}% max" if g else "not measured"))
