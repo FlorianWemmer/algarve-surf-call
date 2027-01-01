@@ -1,0 +1,251 @@
+{
+ "note": "Morning horizon (lead): light-v3 against light-v4 (the same warm grey and pale band as the evening with the sun up) at 08:00 and 09:00, phone, and 08:00 desk. JS only, no translation. 24 views raw only.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "morn-v3-phone3-amado-h8",
+   "build": [
+    "origin/gpu/light-v3"
+   ],
+   "route": "amado?h=8",
+   "clock": "2026-12-31T08:30",
+   "dpr": 3,
+   "out": "v3/phone3/amado-h8.png"
+  },
+  {
+   "name": "morn-v3-phone3-amado-h9",
+   "build": [
+    "origin/gpu/light-v3"
+   ],
+   "route": "amado?h=9",
+   "clock": "2026-12-31T09:30",
+   "dpr": 3,
+   "out": "v3/phone3/amado-h9.png"
+  },
+  {
+   "name": "morn-v3-desk-amado-h8",
+   "build": [
+    "origin/gpu/light-v3"
+   ],
+   "route": "amado?h=8",
+   "clock": "2026-12-31T08:30",
+   "size": "1440x900",
+   "out": "v3/desk/amado-h8.png"
+  },
+  {
+   "name": "morn-v3-phone3-arrifana-h8",
+   "build": [
+    "origin/gpu/light-v3"
+   ],
+   "route": "arrifana?h=8",
+   "clock": "2026-12-31T08:30",
+   "dpr": 3,
+   "out": "v3/phone3/arrifana-h8.png"
+  },
+  {
+   "name": "morn-v3-phone3-arrifana-h9",
+   "build": [
+    "origin/gpu/light-v3"
+   ],
+   "route": "arrifana?h=9",
+   "clock": "2026-12-31T09:30",
+   "dpr": 3,
+   "out": "v3/phone3/arrifana-h9.png"
+  },
+  {
+   "name": "morn-v3-desk-arrifana-h8",
+   "build": [
+    "origin/gpu/light-v3"
+   ],
+   "route": "arrifana?h=8",
+   "clock": "2026-12-31T08:30",
+   "size": "1440x900",
+   "out": "v3/desk/arrifana-h8.png"
+  },
+  {
+   "name": "morn-v3-phone3-tonel-h8",
+   "build": [
+    "origin/gpu/light-v3"
+   ],
+   "route": "tonel?h=8",
+   "clock": "2026-12-31T08:30",
+   "dpr": 3,
+   "out": "v3/phone3/tonel-h8.png"
+  },
+  {
+   "name": "morn-v3-phone3-tonel-h9",
+   "build": [
+    "origin/gpu/light-v3"
+   ],
+   "route": "tonel?h=9",
+   "clock": "2026-12-31T09:30",
+   "dpr": 3,
+   "out": "v3/phone3/tonel-h9.png"
+  },
+  {
+   "name": "morn-v3-desk-tonel-h8",
+   "build": [
+    "origin/gpu/light-v3"
+   ],
+   "route": "tonel?h=8",
+   "clock": "2026-12-31T08:30",
+   "size": "1440x900",
+   "out": "v3/desk/tonel-h8.png"
+  },
+  {
+   "name": "morn-v3-phone3-zavial-h8",
+   "build": [
+    "origin/gpu/light-v3"
+   ],
+   "route": "zavial-point?h=8",
+   "clock": "2026-12-31T08:30",
+   "dpr": 3,
+   "out": "v3/phone3/zavial-h8.png"
+  },
+  {
+   "name": "morn-v3-phone3-zavial-h9",
+   "build": [
+    "origin/gpu/light-v3"
+   ],
+   "route": "zavial-point?h=9",
+   "clock": "2026-12-31T09:30",
+   "dpr": 3,
+   "out": "v3/phone3/zavial-h9.png"
+  },
+  {
+   "name": "morn-v3-desk-zavial-h8",
+   "build": [
+    "origin/gpu/light-v3"
+   ],
+   "route": "zavial-point?h=8",
+   "clock": "2026-12-31T08:30",
+   "size": "1440x900",
+   "out": "v3/desk/zavial-h8.png"
+  },
+  {
+   "name": "morn-v4-phone3-amado-h8",
+   "build": [
+    "origin/gpu/light-v4"
+   ],
+   "route": "amado?h=8",
+   "clock": "2026-12-31T08:30",
+   "dpr": 3,
+   "out": "v4/phone3/amado-h8.png"
+  },
+  {
+   "name": "morn-v4-phone3-amado-h9",
+   "build": [
+    "origin/gpu/light-v4"
+   ],
+   "route": "amado?h=9",
+   "clock": "2026-12-31T09:30",
+   "dpr": 3,
+   "out": "v4/phone3/amado-h9.png"
+  },
+  {
+   "name": "morn-v4-desk-amado-h8",
+   "build": [
+    "origin/gpu/light-v4"
+   ],
+   "route": "amado?h=8",
+   "clock": "2026-12-31T08:30",
+   "size": "1440x900",
+   "out": "v4/desk/amado-h8.png"
+  },
+  {
+   "name": "morn-v4-phone3-arrifana-h8",
+   "build": [
+    "origin/gpu/light-v4"
+   ],
+   "route": "arrifana?h=8",
+   "clock": "2026-12-31T08:30",
+   "dpr": 3,
+   "out": "v4/phone3/arrifana-h8.png"
+  },
+  {
+   "name": "morn-v4-phone3-arrifana-h9",
+   "build": [
+    "origin/gpu/light-v4"
+   ],
+   "route": "arrifana?h=9",
+   "clock": "2026-12-31T09:30",
+   "dpr": 3,
+   "out": "v4/phone3/arrifana-h9.png"
+  },
+  {
+   "name": "morn-v4-desk-arrifana-h8",
+   "build": [
+    "origin/gpu/light-v4"
+   ],
+   "route": "arrifana?h=8",
+   "clock": "2026-12-31T08:30",
+   "size": "1440x900",
+   "out": "v4/desk/arrifana-h8.png"
+  },
+  {
+   "name": "morn-v4-phone3-tonel-h8",
+   "build": [
+    "origin/gpu/light-v4"
+   ],
+   "route": "tonel?h=8",
+   "clock": "2026-12-31T08:30",
+   "dpr": 3,
+   "out": "v4/phone3/tonel-h8.png"
+  },
+  {
+   "name": "morn-v4-phone3-tonel-h9",
+   "build": [
+    "origin/gpu/light-v4"
+   ],
+   "route": "tonel?h=9",
+   "clock": "2026-12-31T09:30",
+   "dpr": 3,
+   "out": "v4/phone3/tonel-h9.png"
+  },
+  {
+   "name": "morn-v4-desk-tonel-h8",
+   "build": [
+    "origin/gpu/light-v4"
+   ],
+   "route": "tonel?h=8",
+   "clock": "2026-12-31T08:30",
+   "size": "1440x900",
+   "out": "v4/desk/tonel-h8.png"
+  },
+  {
+   "name": "morn-v4-phone3-zavial-h8",
+   "build": [
+    "origin/gpu/light-v4"
+   ],
+   "route": "zavial-point?h=8",
+   "clock": "2026-12-31T08:30",
+   "dpr": 3,
+   "out": "v4/phone3/zavial-h8.png"
+  },
+  {
+   "name": "morn-v4-phone3-zavial-h9",
+   "build": [
+    "origin/gpu/light-v4"
+   ],
+   "route": "zavial-point?h=9",
+   "clock": "2026-12-31T09:30",
+   "dpr": 3,
+   "out": "v4/phone3/zavial-h9.png"
+  },
+  {
+   "name": "morn-v4-desk-zavial-h8",
+   "build": [
+    "origin/gpu/light-v4"
+   ],
+   "route": "zavial-point?h=8",
+   "clock": "2026-12-31T08:30",
+   "size": "1440x900",
+   "out": "v4/desk/zavial-h8.png"
+  }
+ ]
+}
