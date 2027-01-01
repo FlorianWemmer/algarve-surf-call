@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-01T22:34:00Z",
+ "updated": "2027-01-01T22:34:34Z",
  "disk_free_gb": 179,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:34:00Z",
+   "beat": "2027-01-01T22:34:34Z",
    "free_gb": 179,
-   "gpu_now": 80,
+   "gpu_now": 36,
    "gpu_10min": 44,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-0-222403-xl-tube-s5m",
-   "since": "2027-01-01T22:30:56Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "000-0-2230-translate-peel",
    "since": "2027-01-01T22:30:56Z",
@@ -43,20 +33,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2234-translate-aerial",
+   "since": "2027-01-01T22:34:11Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-2234-translate-aerial",
-   "kind": "other",
-   "total": 3,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
   {
    "id": "000-2215-lip-shoulder",
    "kind": "pictures",
@@ -193,7 +182,7 @@
  "uploading": [
   {
    "id": "000-2210-cinema-barrels-base",
-   "up": 7,
+   "up": 29,
    "parts": 54,
    "worker": "mac-metal-ae13"
   },
@@ -202,9 +191,27 @@
    "up": 0,
    "parts": 148,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-222403-xl-tube-s5m",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T22:34:08Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 192,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0-222403-xl-tube-s5m"
+  },
   {
    "at": "2027-01-01T22:32:11Z",
    "worker": "mac-metal-ae13",
@@ -709,19 +716,6 @@
    "uploaded": true,
    "commit": "b1243594d44a110703ac3e87a809e25536c02860",
    "id": "007acc-foam-lean-small"
-  },
-  {
-   "at": "2027-01-01T21:34:12Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 67,
-   "ok": 10,
-   "total": 10,
-   "result": "10/10 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "16432d6e700c3c2f525c03835fdee1ad187ca037",
-   "id": "007cl-mirror-diag"
   }
  ]
 }
