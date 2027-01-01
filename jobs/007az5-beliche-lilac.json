@@ -1,0 +1,53 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "beliche-r7f-hide-lip",
+   "build": "origin/gpu/ship-r7f",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "hide": "lip",
+   "out": "beliche/r7f-hide-lip.png"
+  },
+  {
+   "name": "beliche-r7f-hide-heap",
+   "build": "origin/gpu/ship-r7f",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "hide": "heap",
+   "out": "beliche/r7f-hide-heap.png"
+  },
+  {
+   "name": "beliche-r7f-hide-spray",
+   "build": "origin/gpu/ship-r7f",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "hide": "spray",
+   "out": "beliche/r7f-hide-spray.png"
+  },
+  {
+   "name": "beliche-r7f",
+   "build": "origin/gpu/ship-r7f",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "beliche/r7f.png"
+  },
+  {
+   "name": "beliche-tube-r9",
+   "build": "origin/gpu/tube-r9",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "beliche/tube-r9.png"
+  }
+ ]
+}
