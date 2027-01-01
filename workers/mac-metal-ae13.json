@@ -2,40 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T18:54:24Z",
+ "beat": "2027-01-01T18:54:58Z",
  "free_gb": 189,
- "gpu_now": 36,
- "gpu_10min": 27,
+ "gpu_now": 0,
+ "gpu_10min": 28,
  "hold": null,
- "running": [
-  {
-   "id": "007ch-lip-two-b",
-   "since": "2027-01-01T18:52:43Z",
-   "stage": "commit",
-   "done": 32,
-   "total": 32,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007co-arrifana-dbg",
-   "since": "2027-01-01T18:52:43Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007aao4-zoom-probe2",
-   "since": "2027-01-01T18:54:09Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
    "id": "000-1848-light-v1",
@@ -61,6 +33,21 @@
    "id": "007ce-face-ribs",
    "up": 0,
    "parts": 3
+  },
+  {
+   "id": "007ch-lip-two-b",
+   "up": 0,
+   "parts": 5
+  },
+  {
+   "id": "007aao4-zoom-probe2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "007co-arrifana-dbg",
+   "up": 0,
+   "parts": 2
   }
  ],
  "upload_trouble": null
