@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T19:04:15Z",
- "disk_free_gb": 189,
+ "updated": "2027-01-01T19:05:57Z",
+ "disk_free_gb": 188,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:04:15Z",
-   "free_gb": 189,
-   "gpu_now": 0,
-   "gpu_10min": 9,
+   "beat": "2027-01-01T19:05:57Z",
+   "free_gb": 188,
+   "gpu_now": 23,
+   "gpu_10min": 8,
    "hold": null
   }
  ],
@@ -17,15 +17,38 @@
   {
    "id": "007cf-face-angle",
    "since": "2027-01-01T19:04:15Z",
-   "stage": "claim",
-   "done": 0,
+   "stage": "pictures",
+   "done": 9,
    "total": 25,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "007aao6-zoom-probe3",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007cp-arrifana-dbg13",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
   {
