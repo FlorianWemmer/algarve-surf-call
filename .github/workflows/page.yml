@@ -21,7 +21,7 @@ concurrency:
 jobs:
   page:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -29,6 +29,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # History without old file contents (they are fetched only if a step needs them): the full clone took
+          # 3 to 8 minutes on 1 Jan 2027 and ran into the time limit, so the page stayed on an older build.
+          filter: blob:none
       - name: Last forecast, in case the weather service is busy
         uses: actions/cache@v4
         with:
