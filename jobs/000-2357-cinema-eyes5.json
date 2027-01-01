@@ -1,0 +1,158 @@
+{
+ "note": "Camera builder: the surfer's own view (eyes) of gpu/cinema-frame f865f7e2 + measure hook: now kept to .3 s before a fall (before, main swapped it for lead on every ride ending in the water, so the film had none). shots=eyes, the five beaches whose first round ends on eyes, phone and desk, 120 frames at 100 ms; the camera of every picture is in the log's first line (film.cam). JS only, no translation. Raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "eyes5-after-phone-arrifana",
+   "build": [
+    "49db3d6810fdc0ee82e14b4bade589659b00554e"
+   ],
+   "route": "arrifana?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "after/phone/arrifana.png"
+  },
+  {
+   "name": "eyes5-after-desk-arrifana",
+   "build": [
+    "49db3d6810fdc0ee82e14b4bade589659b00554e"
+   ],
+   "route": "arrifana?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "after/desk/arrifana.png"
+  },
+  {
+   "name": "eyes5-after-phone-ponta-ruiva",
+   "build": [
+    "49db3d6810fdc0ee82e14b4bade589659b00554e"
+   ],
+   "route": "ponta-ruiva?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "after/phone/ponta-ruiva.png"
+  },
+  {
+   "name": "eyes5-after-desk-ponta-ruiva",
+   "build": [
+    "49db3d6810fdc0ee82e14b4bade589659b00554e"
+   ],
+   "route": "ponta-ruiva?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "after/desk/ponta-ruiva.png"
+  },
+  {
+   "name": "eyes5-after-phone-amado",
+   "build": [
+    "49db3d6810fdc0ee82e14b4bade589659b00554e"
+   ],
+   "route": "amado?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "after/phone/amado.png"
+  },
+  {
+   "name": "eyes5-after-desk-amado",
+   "build": [
+    "49db3d6810fdc0ee82e14b4bade589659b00554e"
+   ],
+   "route": "amado?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "after/desk/amado.png"
+  },
+  {
+   "name": "eyes5-after-phone-bordeira",
+   "build": [
+    "49db3d6810fdc0ee82e14b4bade589659b00554e"
+   ],
+   "route": "bordeira?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "after/phone/bordeira.png"
+  },
+  {
+   "name": "eyes5-after-desk-bordeira",
+   "build": [
+    "49db3d6810fdc0ee82e14b4bade589659b00554e"
+   ],
+   "route": "bordeira?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "after/desk/bordeira.png"
+  },
+  {
+   "name": "eyes5-after-phone-vale-figueira",
+   "build": [
+    "49db3d6810fdc0ee82e14b4bade589659b00554e"
+   ],
+   "route": "vale-figueira?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "after/phone/vale-figueira.png"
+  },
+  {
+   "name": "eyes5-after-desk-vale-figueira",
+   "build": [
+    "49db3d6810fdc0ee82e14b4bade589659b00554e"
+   ],
+   "route": "vale-figueira?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "after/desk/vale-figueira.png"
+  }
+ ]
+}
