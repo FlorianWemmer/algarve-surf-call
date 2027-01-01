@@ -1,0 +1,187 @@
+{
+ "note": "Far sea at e1 (a0d279c): water haze and sky reflection switched off one at a time, exposure fixed (nometer, gain 1). Measurement builds gpu/far-*, never for main. 3 translations, 20 views, raw.",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 3,
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "321aeee783f5592279641f8ea10ce4aa7c7919f6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "5505825a6467f49d210a5f268bcfc2de582732eb",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "69e24504df9eba3784de30674eb849f3f9a49fdf",
+   "keep": true
+  },
+  {
+   "name": "far-m0-zavial",
+   "build": "c864309f54ee90e7c7c166590510e4879690cea0",
+   "route": "zavial-point?h=15&nometer&aim=.459,1,1.8,0",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "m0/zavial.png"
+  },
+  {
+   "name": "far-m0-amado",
+   "build": "c864309f54ee90e7c7c166590510e4879690cea0",
+   "route": "amado?h=16&nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "m0/amado.png"
+  },
+  {
+   "name": "far-m0-arrifana",
+   "build": "c864309f54ee90e7c7c166590510e4879690cea0",
+   "route": "arrifana?h=11&nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "out": "m0/arrifana.png"
+  },
+  {
+   "name": "far-m0-tonel",
+   "build": "c864309f54ee90e7c7c166590510e4879690cea0",
+   "route": "tonel?h=16&nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "m0/tonel.png"
+  },
+  {
+   "name": "far-m0-beliche",
+   "build": "c864309f54ee90e7c7c166590510e4879690cea0",
+   "route": "beliche?nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T12:00",
+   "at": 0.0,
+   "out": "m0/beliche.png"
+  },
+  {
+   "name": "far-nohaze-zavial",
+   "build": "321aeee783f5592279641f8ea10ce4aa7c7919f6",
+   "route": "zavial-point?h=15&nometer&aim=.459,1,1.8,0",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "nohaze/zavial.png"
+  },
+  {
+   "name": "far-nohaze-amado",
+   "build": "321aeee783f5592279641f8ea10ce4aa7c7919f6",
+   "route": "amado?h=16&nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "nohaze/amado.png"
+  },
+  {
+   "name": "far-nohaze-arrifana",
+   "build": "321aeee783f5592279641f8ea10ce4aa7c7919f6",
+   "route": "arrifana?h=11&nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "out": "nohaze/arrifana.png"
+  },
+  {
+   "name": "far-nohaze-tonel",
+   "build": "321aeee783f5592279641f8ea10ce4aa7c7919f6",
+   "route": "tonel?h=16&nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "nohaze/tonel.png"
+  },
+  {
+   "name": "far-nohaze-beliche",
+   "build": "321aeee783f5592279641f8ea10ce4aa7c7919f6",
+   "route": "beliche?nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T12:00",
+   "at": 0.0,
+   "out": "nohaze/beliche.png"
+  },
+  {
+   "name": "far-norefl-zavial",
+   "build": "5505825a6467f49d210a5f268bcfc2de582732eb",
+   "route": "zavial-point?h=15&nometer&aim=.459,1,1.8,0",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "norefl/zavial.png"
+  },
+  {
+   "name": "far-norefl-amado",
+   "build": "5505825a6467f49d210a5f268bcfc2de582732eb",
+   "route": "amado?h=16&nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "norefl/amado.png"
+  },
+  {
+   "name": "far-norefl-arrifana",
+   "build": "5505825a6467f49d210a5f268bcfc2de582732eb",
+   "route": "arrifana?h=11&nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "out": "norefl/arrifana.png"
+  },
+  {
+   "name": "far-norefl-tonel",
+   "build": "5505825a6467f49d210a5f268bcfc2de582732eb",
+   "route": "tonel?h=16&nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "norefl/tonel.png"
+  },
+  {
+   "name": "far-norefl-beliche",
+   "build": "5505825a6467f49d210a5f268bcfc2de582732eb",
+   "route": "beliche?nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T12:00",
+   "at": 0.0,
+   "out": "norefl/beliche.png"
+  },
+  {
+   "name": "far-neither-zavial",
+   "build": "69e24504df9eba3784de30674eb849f3f9a49fdf",
+   "route": "zavial-point?h=15&nometer&aim=.459,1,1.8,0",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "out": "neither/zavial.png"
+  },
+  {
+   "name": "far-neither-amado",
+   "build": "69e24504df9eba3784de30674eb849f3f9a49fdf",
+   "route": "amado?h=16&nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "neither/amado.png"
+  },
+  {
+   "name": "far-neither-arrifana",
+   "build": "69e24504df9eba3784de30674eb849f3f9a49fdf",
+   "route": "arrifana?h=11&nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "out": "neither/arrifana.png"
+  },
+  {
+   "name": "far-neither-tonel",
+   "build": "69e24504df9eba3784de30674eb849f3f9a49fdf",
+   "route": "tonel?h=16&nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "neither/tonel.png"
+  },
+  {
+   "name": "far-neither-beliche",
+   "build": "69e24504df9eba3784de30674eb849f3f9a49fdf",
+   "route": "beliche?nometer&aim=.459,1,1.8,0",
+   "clock": "2026-12-31T12:00",
+   "at": 0.0,
+   "out": "neither/beliche.png"
+  }
+ ]
+}
