@@ -2,27 +2,27 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T18:52:40Z",
- "free_gb": 189,
- "gpu_now": 0,
- "gpu_10min": 23,
- "hold": null,
+ "beat": "2027-01-01T18:53:38Z",
+ "free_gb": 188,
+ "gpu_now": 63,
+ "gpu_10min": 26,
+ "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu",
  "running": [
   {
-   "id": "007abx-foam-memory",
-   "since": "2027-01-01T18:52:08Z",
-   "stage": "commit",
-   "done": 15,
-   "total": 15,
+   "id": "007ch-lip-two-b",
+   "since": "2027-01-01T18:52:43Z",
+   "stage": "pictures",
+   "done": 25,
+   "total": 32,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "007ce-face-ribs",
-   "since": "2027-01-01T18:52:08Z",
-   "stage": "shaders",
-   "done": 25,
-   "total": 25,
+   "id": "007co-arrifana-dbg",
+   "since": "2027-01-01T18:52:43Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
    "large": false,
    "exclusive": false
   }
@@ -42,6 +42,16 @@
    "id": "007cd-parts-hidden",
    "up": 2,
    "parts": 4
+  },
+  {
+   "id": "007abx-foam-memory",
+   "up": 0,
+   "parts": 5
+  },
+  {
+   "id": "007ce-face-ribs",
+   "up": 0,
+   "parts": 3
   }
  ],
  "upload_trouble": null
