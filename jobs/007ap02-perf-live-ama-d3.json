@@ -1,7 +1,7 @@
 {
  "jobs": [
   {
-   "build": "442053d3238f54fc1fc256af0aafe4943ddd333b",
+   "build": "2772b24a61cce73b22fc6bce738565cc62d45a5a",
    "name": "live-ama-d3",
    "out": "ama-d3.png",
    "route": "amado?h=16",
