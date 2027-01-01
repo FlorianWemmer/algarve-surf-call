@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:48:59Z",
+ "beat": "2027-01-01T22:49:38Z",
  "free_gb": 163,
- "gpu_now": 40,
- "gpu_10min": 71,
+ "gpu_now": 55,
+ "gpu_10min": 70,
  "hold": null,
  "running": [
   {
@@ -48,7 +48,7 @@
    "id": "000-2217-shoulder-ids",
    "since": "2027-01-01T22:47:57Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 85,
    "large": true,
    "exclusive": false
@@ -57,23 +57,12 @@
    "id": "000-2219-lip-shoulder-gate",
    "since": "2027-01-01T22:48:36Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 15,
    "total": 90,
    "large": true,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-0-2235-peel-beliche",
-   "up": 12,
-   "parts": 16
-  },
-  {
-   "id": "000-0-2300-foam-front",
-   "up": 0,
-   "parts": 5
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
