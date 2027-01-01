@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:46:57Z",
- "free_gb": 161,
- "gpu_now": 71,
- "gpu_10min": 68,
+ "beat": "2027-01-01T22:47:38Z",
+ "free_gb": 163,
+ "gpu_now": 57,
+ "gpu_10min": 69,
  "hold": null,
  "running": [
   {
    "id": "000-2216-barrel-ref",
    "since": "2027-01-01T22:35:31Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 33,
    "total": 33,
    "large": false,
@@ -27,19 +27,10 @@
    "exclusive": false
   },
   {
-   "id": "000-0-2234-peel-films",
-   "since": "2027-01-01T22:38:49Z",
-   "stage": "pictures",
-   "done": 100,
-   "total": 100,
-   "large": true,
-   "exclusive": false
-  },
-  {
    "id": "000-0-2233-peel-chase",
    "since": "2027-01-01T22:40:40Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 9,
    "total": 10,
    "large": false,
    "exclusive": false
@@ -47,8 +38,8 @@
   {
    "id": "000-0-2239-shoulder-cuts",
    "since": "2027-01-01T22:44:43Z",
-   "stage": "pictures",
-   "done": 25,
+   "stage": "shaders",
+   "done": 37,
    "total": 37,
    "large": false,
    "exclusive": false
@@ -57,12 +48,27 @@
    "id": "000-0-2235-peel-beliche",
    "since": "2027-01-01T22:45:20Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 5,
    "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-2300-foam-front",
+   "since": "2027-01-01T22:47:38Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 42,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0-2234-peel-films",
+   "up": 0,
+   "parts": 11
+  }
+ ],
  "upload_trouble": null
 }
