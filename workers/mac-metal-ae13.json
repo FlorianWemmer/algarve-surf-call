@@ -2,27 +2,36 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:38:07Z",
- "beat": "2027-01-01T21:41:06Z",
+ "beat": "2027-01-01T21:41:44Z",
  "free_gb": 181,
- "gpu_now": 22,
- "gpu_10min": 74,
+ "gpu_now": 77,
+ "gpu_10min": 72,
  "hold": null,
  "running": [
   {
    "id": "007aao10-s5m",
    "since": "2027-01-01T21:40:11Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "007cm-face-gain",
-   "since": "2027-01-01T21:40:17Z",
-   "stage": "commit",
-   "done": 12,
-   "total": 12,
+   "id": "000-2142-sky-v1",
+   "since": "2027-01-01T21:41:07Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 7,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-2145-ride-grade-stills",
+   "since": "2027-01-01T21:41:14Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false
   }

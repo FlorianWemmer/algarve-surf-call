@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T21:41:06Z",
+ "updated": "2027-01-01T21:41:44Z",
  "disk_free_gb": 181,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:38:07Z",
-   "beat": "2027-01-01T21:41:06Z",
+   "beat": "2027-01-01T21:41:44Z",
    "free_gb": 181,
-   "gpu_now": 22,
-   "gpu_10min": 74,
+   "gpu_now": 77,
+   "gpu_10min": 72,
    "hold": null
   }
  ],
@@ -18,38 +18,49 @@
    "id": "007aao10-s5m",
    "since": "2027-01-01T21:40:11Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007cm-face-gain",
-   "since": "2027-01-01T21:40:17Z",
-   "stage": "commit",
-   "done": 12,
-   "total": 12,
+   "id": "000-2142-sky-v1",
+   "since": "2027-01-01T21:41:07Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 7,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2145-ride-grade-stills",
+   "since": "2027-01-01T21:41:14Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
-  {
-   "id": "000-2142-sky-v1",
-   "kind": "pictures",
-   "total": 7,
-   "pictures": 7,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  }
- ],
+ "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T21:41:11Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 55,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": true,
+   "commit": "3054ffaaefb2376aae1a2085cb7029521684ac5d",
+   "id": "007cm-face-gain"
+  },
   {
    "at": "2027-01-01T21:40:56Z",
    "worker": "mac-metal-ae13",
@@ -556,19 +567,6 @@
    "uploaded": true,
    "commit": "f85e4e0b2bd83a23a1eff2fd1943c17be6824255",
    "id": "007aao6-zoom-probe3"
-  },
-  {
-   "at": "2027-01-01T19:06:40Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 145,
-   "ok": 25,
-   "total": 25,
-   "result": "25/25 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "d936d12c261ffe52b876d3a61d44216cd55042ea",
-   "id": "007cf-face-angle"
   }
  ]
 }
