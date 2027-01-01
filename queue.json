@@ -1,72 +1,32 @@
 {
- "updated": "2027-01-01T15:54:16Z",
+ "updated": "2027-01-01T15:54:59Z",
  "disk_free_gb": 211,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T15:49:10Z",
-   "beat": "2027-01-01T15:54:16Z",
+   "beat": "2027-01-01T15:54:59Z",
    "free_gb": 211,
-   "gpu_now": 14,
-   "gpu_10min": 50,
+   "gpu_now": 3,
+   "gpu_10min": 43,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "007bm-sea-r9f-sweep-b",
-   "since": "2027-01-01T15:49:14Z",
-   "stage": "shaders",
-   "done": 56,
-   "total": 56,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007ld-ww-r7b",
-   "since": "2027-01-01T15:49:14Z",
-   "stage": "shaders",
-   "done": 35,
-   "total": 35,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
-  {
    "id": "021-shape-bend",
-   "kind": "pictures",
+   "since": "2027-01-01T15:54:46Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 11,
-   "pictures": 10,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [
-  {
-   "id": "0-old-0018",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0-old-0019",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0-old-0020",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0-old-0021",
    "up": 0,
@@ -240,9 +200,45 @@
    "up": 0,
    "parts": 2,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007ld-ww-r7b",
+   "up": 0,
+   "parts": 9,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007bm-sea-r9f-sweep-b",
+   "up": 0,
+   "parts": 14,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T15:54:45Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 331,
+   "ok": 56,
+   "total": 56,
+   "result": "56/56 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s",
+   "failed": null,
+   "parts": 14,
+   "uploaded": false,
+   "id": "007bm-sea-r9f-sweep-b"
+  },
+  {
+   "at": "2027-01-01T15:54:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 315,
+   "ok": 35,
+   "total": 35,
+   "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 15.2 s",
+   "failed": null,
+   "parts": 9,
+   "uploaded": false,
+   "id": "007ld-ww-r7b"
+  },
   {
    "at": "2027-01-01T15:53:52Z",
    "worker": "mac-metal-ae13",

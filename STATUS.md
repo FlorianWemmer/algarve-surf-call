@@ -5,22 +5,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 15:49 | 15:54 | 211 GB | 14 %, 50 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 15:49 | 15:54 | 211 GB | 3 %, 43 % | working |
 
-## Running (2)
+## Running (1)
 
-- **007bm-sea-r9f-sweep-b** 56 of 56, shaders, since 15:49, mac-metal-ae13
-- **007ld-ww-r7b** 35 of 35, shaders, since 15:49, mac-metal-ae13
+- **021-shape-bend** 0 of 11, pictures, since 15:54, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (0), in order
 
-1. 021-shape-bend: 10 pictures
+Nothing.
 
 ## Pictures going up
 
-- 0-old-0018: 0 of 1 parts
-- 0-old-0019: 0 of 1 parts
-- 0-old-0020: 0 of 1 parts
 - 0-old-0021: 0 of 1 parts
 - 0-old-0022: 0 of 1 parts
 - 0-old-0023: 0 of 1 parts
@@ -50,11 +46,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 007aam9-tube-r9x: 0 of 4 parts
 - 007le-lip-tube3-midlab: 0 of 1 parts
 - 007lf-lip-span: 0 of 2 parts
+- 007ld-ww-r7b: 0 of 9 parts
+- 007bm-sea-r9f-sweep-b: 0 of 14 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007bm-sea-r9f-sweep-b | 01-01 15:54 | 5 min | 56/56 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s | not yet |
+| 007ld-ww-r7b | 01-01 15:54 | 5 min | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 15.2 s | not yet |
 | 007lf-lip-span | 01-01 15:53 | 75 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | not yet |
 | 007le-lip-tube3-midlab | 01-01 15:52 | 2 min | 4/4 ok, JOBS 6, adapter apple/metal-3 | not yet |
 | 007aam9-tube-r9x | 01-01 15:50 | 69 s | 10/10 ok, JOBS 6, adapter apple/metal-3, render mean 7.8 s | not yet |
