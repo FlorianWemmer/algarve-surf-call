@@ -1,0 +1,156 @@
+{
+ "note": "Shore diag (gpu/sea-diag-shore, off gpu/sea-r9g 1b598f4): the land's film of water under the sea (V0 as e2, V1 as r9g 1b598f4 by the sea's alpha ramp, V3 by the sea's first 3 cm) and thin water that mirrors in full (V2-V4). Beliche's lamp at 12:00 desk and the water's edge at 11:00. Raw only, 15 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "boxes": {
+  "desk/beliche": {
+   "lamp": [
+    400,
+    650,
+    560,
+    724
+   ]
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-diag-shore",
+   "keep": true
+  },
+  {
+   "name": "V0-desk-beliche",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?shore=0,0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "V0/desk/beliche.png"
+  },
+  {
+   "name": "V0-desk-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=0,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "V0/desk/beliche-11.png"
+  },
+  {
+   "name": "V0-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=0,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V0/phone3/beliche-11.png"
+  },
+  {
+   "name": "V1-desk-beliche",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?shore=1,0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "V1/desk/beliche.png"
+  },
+  {
+   "name": "V1-desk-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=1,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "V1/desk/beliche-11.png"
+  },
+  {
+   "name": "V1-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=1,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V1/phone3/beliche-11.png"
+  },
+  {
+   "name": "V2-desk-beliche",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?shore=1,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "V2/desk/beliche.png"
+  },
+  {
+   "name": "V2-desk-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "V2/desk/beliche-11.png"
+  },
+  {
+   "name": "V2-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V2/phone3/beliche-11.png"
+  },
+  {
+   "name": "V3-desk-beliche",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?shore=2,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "V3/desk/beliche.png"
+  },
+  {
+   "name": "V3-desk-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=2,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "V3/desk/beliche-11.png"
+  },
+  {
+   "name": "V3-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=2,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V3/phone3/beliche-11.png"
+  },
+  {
+   "name": "V4-desk-beliche",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?shore=0,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "V4/desk/beliche.png"
+  },
+  {
+   "name": "V4-desk-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=0,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "V4/desk/beliche-11.png"
+  },
+  {
+   "name": "V4-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=0,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "V4/phone3/beliche-11.png"
+  }
+ ]
+}
