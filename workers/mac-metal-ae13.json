@@ -2,18 +2,36 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T17:01:46Z",
+ "beat": "2027-01-01T17:02:24Z",
  "free_gb": 202,
- "gpu_now": null,
- "gpu_10min": null,
+ "gpu_now": 26,
+ "gpu_10min": 15,
  "hold": null,
  "running": [
   {
    "id": "007abi-ww-e3b",
    "since": "2027-01-01T17:01:46Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 33,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "007bu-face-blend",
+   "since": "2027-01-01T17:01:55Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "007bu-kept-diag",
+   "since": "2027-01-01T17:01:55Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 20,
    "large": false,
    "exclusive": false
   }
@@ -21,7 +39,7 @@
  "uploading": [
   {
    "id": "007bt-shore-diag2",
-   "up": 0,
+   "up": 2,
    "parts": 3
   },
   {
