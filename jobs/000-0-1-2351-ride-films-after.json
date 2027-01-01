@@ -1,0 +1,79 @@
+{
+ "note": "Grade jumps within a ride, AFTER (sky builder, for the lead): main 3e6384c7a + film hook + ride grade (gpu/film-meas-ride4, translated 5d5456ee). Before: 000-0-1-2340.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "rides-after-zavial-beach",
+   "build": [
+    "origin/gpu/film-meas-ride4"
+   ],
+   "route": "zavial-beach?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "after/zavial-beach.png"
+  },
+  {
+   "name": "rides-after-arrifana",
+   "build": [
+    "origin/gpu/film-meas-ride4"
+   ],
+   "route": "arrifana?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "after/arrifana.png"
+  },
+  {
+   "name": "rides-after-amado",
+   "build": [
+    "origin/gpu/film-meas-ride4"
+   ],
+   "route": "amado?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "after/amado.png"
+  },
+  {
+   "name": "rides-after-ponta-ruiva",
+   "build": [
+    "origin/gpu/film-meas-ride4"
+   ],
+   "route": "ponta-ruiva?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "after/ponta-ruiva.png"
+  },
+  {
+   "name": "rides-after-praia-da-rocha",
+   "build": [
+    "origin/gpu/film-meas-ride4"
+   ],
+   "route": "praia-da-rocha?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "after/praia-da-rocha.png"
+  }
+ ]
+}
