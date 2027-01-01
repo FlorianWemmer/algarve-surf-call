@@ -1,0 +1,17 @@
+{
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 3,
+   "trace": true,
+   "build": "origin/gpu/boot-trace",
+   "frames": 0,
+   "timeout": 400,
+   "name": "boot2-c-ama-bench",
+   "route": "amado?h=16&nonce&bench",
+   "out": "boot2-c-ama-bench.png",
+   "clock": "2026-12-31T16:30",
+   "cold": true
+  }
+ ]
+}

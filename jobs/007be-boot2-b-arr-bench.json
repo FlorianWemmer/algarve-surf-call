@@ -1,0 +1,16 @@
+{
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 3,
+   "trace": true,
+   "build": "origin/gpu/boot-trace",
+   "frames": 0,
+   "timeout": 400,
+   "name": "boot2-b-arr-bench",
+   "route": "arrifana?nonce&bench",
+   "out": "boot2-b-arr-bench.png",
+   "cold": true
+  }
+ ]
+}
