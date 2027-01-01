@@ -1,7 +1,8 @@
 {
  "defaults": {
   "build": [
-   "9639df45ddca6c91744f67d48e318ba3af8f5685"
+   "9639df45ddca6c91744f67d48e318ba3af8f5685",
+   "ac06c1de7e3bcbaf3fde23b4dfe6e73f3ea665f8"
   ],
   "size": "390x844",
   "raw": "only",
@@ -22,15 +23,6 @@
    "size": "1440x900",
    "out": "desk/beliche.png",
    "clock": "2026-12-31T12:00"
-  },
-  {
-   "name": "zavclose-at-1.5",
-   "route": "zavial-point?h=15",
-   "clock": "2027-01-01T15:00",
-   "at": -1.5,
-   "size": "1280x720",
-   "zoom": "300,320,2,2",
-   "out": "close/zavial-at-1.5.png"
   }
  ]
 }
