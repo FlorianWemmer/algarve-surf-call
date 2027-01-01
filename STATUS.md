@@ -1,15 +1,16 @@
 # Render farm
 
-Written 2027-01-01 21:31 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 21:33 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:00 | 21:31 | 182 GB | 98 %, 11 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:00 | 21:33 | 182 GB | 23 %, 23 % | working |
 
-## Running (1)
+## Running (2)
 
 - **007acc-foam-lean-small** 11 of 11, shaders, since 21:28, mac-metal-ae13
+- **007cl-mirror-diag** 0 of 10, claim, since 21:33, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -31,7 +32,7 @@ Nothing.
 - 007cj2-lip-two-main2: 4 of 6 parts
 - 007cw-back-gate: 0 of 6 parts
 - 007acb-foam-lean: 0 of 6 parts
-- mac-metal-ae13 cannot send: git push: error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408 send-pack: unexpected disconnect while reading sideband packet fatal: the remote end hung up unexpectedly
+- mac-metal-ae13 cannot send: git push: exit -15
 
 ## Last 10 finished
 
