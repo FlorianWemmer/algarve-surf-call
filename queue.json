@@ -1,47 +1,53 @@
 {
- "updated": "2027-01-01T21:35:49Z",
+ "updated": "2027-01-01T21:36:23Z",
  "disk_free_gb": 182,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:35:49Z",
+   "beat": "2027-01-01T21:36:23Z",
    "free_gb": 182,
-   "gpu_now": 8,
-   "gpu_10min": 28,
+   "gpu_now": 39,
+   "gpu_10min": 30,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "007cu2-wavecheck-back-base",
+   "since": "2027-01-01T21:35:58Z",
+   "stage": "wavecheck",
+   "done": 0,
+   "total": 0,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [
   {
-   "id": "007cw-back-gate",
-   "up": 5,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007acb-foam-lean",
-   "up": 0,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007cl-mirror-diag",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007acc-foam-lean-small",
-   "up": 0,
+   "up": 1,
    "parts": 2,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T21:36:09Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 11,
+   "ok": 0,
+   "total": 0,
+   "result": "FAILED, see FAILED.txt",
+   "failed": "wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first",
+   "parts": 1,
+   "uploaded": true,
+   "commit": "20e04025bedd4b94957faade9a7c1ca746126663",
+   "id": "007cv2-wavecheck-back"
+  },
   {
    "at": "2027-01-01T21:35:25Z",
    "worker": "mac-metal-ae13",
@@ -63,7 +69,8 @@
    "result": "10/10 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "16432d6e700c3c2f525c03835fdee1ad187ca037",
    "id": "007cl-mirror-diag"
   },
   {
@@ -114,7 +121,8 @@
    "result": "47/47 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "66b159aa27ed7e4986b1ad9bcd05cb915599aa33",
    "id": "007acb-foam-lean"
   },
   {
@@ -139,7 +147,8 @@
    "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "f310c52e9c83d92f042077f72b9d4b6f7f107f3e",
    "id": "007cw-back-gate"
   },
   {
@@ -544,19 +553,6 @@
    "uploaded": true,
    "commit": "f9ab13aa3211178986c59b4c045ddff37ffac5b5",
    "id": "007co-arrifana-dbg"
-  },
-  {
-   "at": "2027-01-01T18:54:37Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 29,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "521c126bfbf36fbefcd153a6c8974f300cfc33a1",
-   "id": "007aao4-zoom-probe2"
   }
  ]
 }
