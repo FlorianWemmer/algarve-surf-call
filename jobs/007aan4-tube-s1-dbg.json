@@ -1,0 +1,32 @@
+{
+ "defaults": {
+  "build": "3d59d2e1142c14ab53d16f479471e2f9bc6ec07a",
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "phone3-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "phone3/tonel.png"
+  },
+  {
+   "name": "desk-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "desk/tonel.png"
+  },
+  {
+   "name": "phone3-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "phone3/beliche.png"
+  }
+ ]
+}
