@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:25:49Z",
+ "updated": "2027-01-01T23:26:24Z",
  "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:25:49Z",
+   "beat": "2027-01-01T23:26:24Z",
    "free_gb": 166,
-   "gpu_now": 69,
-   "gpu_10min": 68,
+   "gpu_now": 78,
+   "gpu_10min": 65,
    "hold": null
   }
  ],
@@ -27,7 +27,7 @@
   {
    "id": "000-0-1-2321-reform-gate",
    "since": "2027-01-01T23:18:14Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 65,
    "total": 65,
    "large": true,
@@ -47,7 +47,7 @@
   {
    "id": "000-0-2259z-foamlook-rhythm",
    "since": "2027-01-01T23:18:40Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 112,
    "total": 112,
    "large": true,
@@ -57,8 +57,8 @@
   {
    "id": "000-0-0-232224-xl-sea-rider-smear",
    "since": "2027-01-01T23:24:49Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "000-0-1-2323-reform-gate2",
    "since": "2027-01-01T23:25:45Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 69,
    "large": true,
    "exclusive": false,
@@ -310,14 +310,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-2249-lip-cavity",
-   "up": 16,
-   "parts": 27,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-2231-peel-wavecheck",
-   "up": 0,
+   "up": 2,
    "parts": 5,
    "worker": "mac-metal-ae13"
   },
@@ -381,7 +375,8 @@
    "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 9.1 s",
    "failed": null,
    "parts": 27,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "7d87a66f2dc5dab713176479c5cdeb943a464bfc",
    "id": "000-0-1-2249-lip-cavity"
   },
   {
