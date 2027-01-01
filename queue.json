@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T21:44:51Z",
+ "updated": "2027-01-01T21:45:24Z",
  "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:38:07Z",
-   "beat": "2027-01-01T21:44:51Z",
+   "beat": "2027-01-01T21:45:24Z",
    "free_gb": 192,
-   "gpu_now": 71,
+   "gpu_now": 32,
    "gpu_10min": 52,
    "hold": "PAUSE: update of farm.py"
   }
@@ -20,16 +20,6 @@
    "stage": "wavecheck",
    "done": 0,
    "total": 0,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-2146-sky-v1-gate",
-   "since": "2027-01-01T21:44:21Z",
-   "stage": "pictures",
-   "done": 30,
-   "total": 30,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -50,6 +40,19 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T21:44:54Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 33,
+   "ok": 30,
+   "total": 30,
+   "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": true,
+   "commit": "2e727c0712e483a3b6b3f56a6d6b0db7f2ac50d7",
+   "id": "000-2146-sky-v1-gate"
+  },
   {
    "at": "2027-01-01T21:43:36Z",
    "worker": "mac-metal-ae13",
@@ -556,19 +559,6 @@
    "uploaded": true,
    "commit": "bd2fa11bbaf4b97df6380a11c16cd6171230d4c9",
    "id": "000-1920-light-v2"
-  },
-  {
-   "at": "2027-01-01T19:11:50Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 144,
-   "ok": 9,
-   "total": 9,
-   "result": "9/9 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "b21c9e9a6b0e7f7316be217c84535aeb80ef4d4f",
-   "id": "007cq-land-attribution"
   }
  ]
 }
