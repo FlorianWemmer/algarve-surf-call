@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/sea-rider-smear): 429bca41",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-sea-rider-smear", "keep": true}
+ ]
+}
