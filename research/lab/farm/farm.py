@@ -30,14 +30,14 @@ A job file is a list for run.js (research/lab/render/README.md), or {"defaults":
 How it works. One loop reads the queue every POLL s, naming the branches it fetches (a plain fetch pulls all pictures, 9.8 GB).
 Each file runs in a thread of its own: claim (pushed while it prepares, so it costs no time), fetch its builds, add missing
 translations, run.js, shaders onto their branches, commit, done. run.js takes browser slots from a folder that all runs share
-(SLOTS), lowest PRIO first. A kit without that (no GPU_SLOTS in run.js) gets one file at a time.
+(SLOTS, here ~/surf-gpu-tools/farm/slots: give a run.js that you start by hand the same one), lowest PRIO first. A kit without that (no GPU_SLOTS in run.js) gets one file at a time.
   - Done is written only after the result is committed. A kill at any point loses nothing and runs nothing twice: what ran is
     published at the next start, what did not finish runs again.
   - The machine's faults (disk, network, git, Chrome does not start, a killed process) are not the job's: RETRIES more tries, each
     after a longer wait, then FAILED.txt. While the machine itself is unwell (disk under MIN_GB, no network, Chrome does not
     start in a test) nothing starts and no try counts.
-  - Results are committed without a checkout of the pictures (git fast-import) and go up in parts of about 8 MB, results.json and
-    metrics.json in the first, ship candidates before the others. The last part's commit says "last part".
+  - Results are committed without a checkout of the pictures (git fast-import) and go up in parts of about 8 MB, results.json,
+    metrics.json and the contact sheet in the first, ship candidates before the others. The last part's commit says "last part".
 
 Settings: a file of that name in ~/surf-gpu-tools (read again every time), else the environment, else the default:
   FILES 4      job files at once                      JOBS 6       pictures at once per file (run.js)
@@ -528,7 +528,7 @@ def caps(kind): return {"metal": {"gpu", "metal", "cpu"}, "vulkan": {"gpu", "vul
 
 # ---------- results onto claude/mac-renders ----------
 def our_files(out):
-    """Our own renders only: pictures, JSON, logs. Nothing over 95 MB (GitHub stops at 100). The numbers first."""
+    """Our own renders only: pictures, JSON, logs. Nothing over 95 MB (GitHub stops at 100). The numbers and contact sheets first."""
     found = []
     for folder, dirs, names in os.walk(out):
         dirs[:] = [d for d in dirs if d not in ("warm", "profiles")]
@@ -537,7 +537,7 @@ def our_files(out):
             if p.is_symlink() or p.suffix not in (".png", ".webp", ".json", ".log", ".txt"): continue
             size = p.stat().st_size
             if size > 95_000_000: log(f"{out.name}: {rel} is {size // 10**6} MB, left out"); continue
-            rank = 0 if rel in ("results.json", "metrics.json", "checks.json", "FAILED.txt") else 1 if p.suffix not in (".png", ".webp") else 2
+            rank = 0 if rel in ("results.json", "metrics.json", "checks.json", "FAILED.txt") or re.fullmatch(r"sheet[\w-]*\.webp", rel) else 1 if p.suffix not in (".png", ".webp") else 2
             found.append((rank, rel, size))
     return sorted(found)
 
@@ -1001,11 +1001,11 @@ class Farm:
         if not tip: raise Machine("other", f"{KITS} is not on the remote")
         if tip != (git("rev-parse", "HEAD", cwd=K, check=False) or b"").decode().strip():
             unlock_index(K); git("checkout", "-q", "--detach", "-f", tip, cwd=K); log(f"kit at {tip[:8]}")
-        h = hashlib.sha1(b"".join((R / f).read_bytes() for f in ("package.json", "package-lock.json") if (R / f).exists())).hexdigest()[:12]
-        if (read(T / ".kit-npm") or "").strip() != h and time.monotonic() > self.npm_after:
-            rc, _, e = call(["npm", "install", "--silent"], cwd=R, timeout=600)
+        h = lambda: hashlib.sha1(b"".join((R / f).read_bytes() for f in ("package.json", "package-lock.json") if (R / f).exists())).hexdigest()[:12]
+        if (read(T / ".kit-npm") or "").strip() != h() and time.monotonic() > self.npm_after:
+            log("npm install in the kit"); rc, _, e = call(["npm", "install", "--silent"], cwd=R, timeout=600)
             if rc: log(f"npm install in the kit failed, going on with what is there: {e.decode(errors='replace')[-200:]}"); self.npm_after = time.monotonic() + 600
-            else: write(T / ".kit-npm", h + "\n")
+            else: write(T / ".kit-npm", h() + "\n")                # after it: npm writes package-lock.json, which is not in git
         self.kit_at = tip
 
     # ----- the loop

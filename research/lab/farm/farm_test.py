@@ -40,7 +40,7 @@ jobs.forEach((j,i)=>{
   else fs.writeFileSync(f,require('crypto').randomBytes(j.bytes||1500));
   results.jobs.push({i,name:j.name,type:j.type||'render',build:j.build,out,ok:!j.bad,seconds:1}); save();
 });
-results.finished=new Date().toISOString(); save(); say('end'); process.exit(jobs.some(j=>j.bad) ? 1 : 0);
+fs.writeFileSync(path.join(OUT,'sheet.webp'),'sheet'); results.finished=new Date().toISOString(); save(); say('end'); process.exit(jobs.some(j=>j.bad) ? 1 : 0);
 """
 CHECK_JS = "const fs=require('fs'); const s=JSON.parse(fs.readFileSync('web/gpu/shaders.json','utf8')).source; if (fs.existsSync('web/BAD')) { console.log('AssertionError: too large'); process.exit(1); } console.log('source '+s); console.log('Ocean checks passed');\n"
 COMPILE_JS = "// runs on darwin too\nconsole.log('All 2 heavy programs compile within 400 MB');\n"
@@ -194,7 +194,7 @@ def case_order():
     until("all up", lambda: b.up(*ids)); b.complete(*ids); assert set(b.starts()[:2]) == {"0001-ship-a", "007a"} and sorted(b.starts()) == ids and all(abs(ids.index(s) - k) < 2 for k, s in enumerate(b.starts())), b.starts()      # two at once may change places
     most = max(sum(s <= t < e for _, s, e in b.spans()) for _, t, _ in b.spans()); assert most == 2, most
     first = [c for c in git(b.remote, "log", "--reverse", "--format=%H", farm.RENDERS).splitlines() if "0001-ship-a on the Mac's GPU, part 1 (4/4 ok" in git(b.remote, "log", "-1", "--format=%s", c)]
-    names = git(b.remote, "show", "--name-only", "--format=", first[0]).split(); assert "renders/0001-ship-a/results.json" in names, names
+    names = git(b.remote, "show", "--name-only", "--format=", first[0]).split(); assert {"renders/0001-ship-a/results.json", "renders/0001-ship-a/sheet.webp"} <= set(names), names
     assert "last part" in [m for m in b.log() if "0001-ship-a" in m][-1]
     assert all(r["prio"] == r["id"] and r["slots"] and r["fetch"] == "0" for r in b.seen())
     until("nothing claimed", lambda: not [f for f in b.files(farm.STATE) if f.startswith("claims/")]); q = until("status is final", lambda: (s := b.state()) and not s["running"] and not s["waiting"] and s)
