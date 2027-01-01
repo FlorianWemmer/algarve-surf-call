@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:32:52Z",
+ "updated": "2027-01-01T17:33:37Z",
  "disk_free_gb": 197,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:32:52Z",
+   "beat": "2027-01-01T17:33:37Z",
    "free_gb": 197,
-   "gpu_now": 35,
-   "gpu_10min": 30,
+   "gpu_now": 82,
+   "gpu_10min": 34,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "007abq-ww-e3c",
    "since": "2027-01-01T17:32:23Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 19,
    "total": 32,
    "large": false,
    "exclusive": false,
@@ -28,18 +28,51 @@
    "id": "007bw-dusk",
    "since": "2027-01-01T17:32:30Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 18,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0009-bohr-peaks-vs-r7n",
+   "since": "2027-01-01T17:33:12Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 60,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0009a-wavecheck-bohr",
+   "kind": "wavecheck",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0009b-wavecheck-r7n",
+   "kind": "wavecheck",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
    "id": "0008-ship-r7p-preview",
-   "up": 4,
+   "up": 5,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
