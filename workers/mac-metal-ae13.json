@@ -2,18 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T17:24:41Z",
+ "beat": "2027-01-01T17:25:13Z",
  "free_gb": 199,
  "gpu_now": 0,
- "gpu_10min": 27,
+ "gpu_10min": 25,
  "hold": null,
  "running": [],
- "uploading": [
-  {
-   "id": "007cd-lip-one-r9f",
-   "up": 3,
-   "parts": 6
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
