@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T21:55:18Z",
+ "updated": "2027-01-01T21:55:56Z",
  "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T21:55:18Z",
+   "beat": "2027-01-01T21:55:56Z",
    "free_gb": 189,
-   "gpu_now": 35,
+   "gpu_now": 81,
    "gpu_10min": 59,
    "hold": null
   }
@@ -38,14 +38,26 @@
    "id": "007ace-foam-along",
    "since": "2027-01-01T21:54:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 36,
    "total": 36,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "000-215516-xl-foamlook-b4",
+   "kind": "other",
+   "total": 1,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
   {
