@@ -1,30 +1,35 @@
 {
- "updated": "2027-01-01T16:07:53Z",
+ "updated": "2027-01-01T16:08:28Z",
  "disk_free_gb": 209,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T15:49:10Z",
-   "beat": "2027-01-01T16:07:53Z",
+   "beat": "2027-01-01T16:08:28Z",
    "free_gb": 209,
-   "gpu_now": 6,
-   "gpu_10min": 59,
+   "gpu_now": 76,
+   "gpu_10min": 62,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "0006-pipeline-roundtest",
+   "since": "2027-01-01T16:07:59Z",
+   "stage": "pictures",
+   "done": 30,
+   "total": 61,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [
   {
-   "id": "007bm-sea-r9f-sweep-b",
-   "up": 12,
-   "parts": 14,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007be-far2-fade",
-   "up": 0,
+   "up": 1,
    "parts": 8,
    "worker": "mac-metal-ae13"
   },
@@ -123,7 +128,8 @@
    "result": "56/56 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s",
    "failed": null,
    "parts": 14,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "7162e7c083184b28609241c4cb178babf59705c5",
    "id": "007bm-sea-r9f-sweep-b"
   },
   {
