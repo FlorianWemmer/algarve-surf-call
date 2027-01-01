@@ -1,7 +1,7 @@
 {
  "defaults": {
   "build": [
-   "origin/gpu/lip-tube3",
+   "origin/gpu/tube-base-8485c06",
    "origin/gpu/tube-light-r8c"
   ],
   "size": "390x844",
@@ -12,7 +12,7 @@
  "jobs": [
   {
    "type": "translate",
-   "build": "origin/gpu/lip-tube3",
+   "build": "origin/gpu/tube-base-8485c06",
    "keep": true
   },
   {
@@ -33,7 +33,7 @@
    "clock": "2026-12-31T16:30",
    "at": -3.5,
    "hide": "lip",
-   "build": "origin/gpu/lip-tube3",
+   "build": "origin/gpu/tube-base-8485c06",
    "out": "amado16-nolip-at-3.50.png"
   },
   {
@@ -49,7 +49,7 @@
    "clock": "2026-12-31T16:30",
    "at": -3.0,
    "hide": "lip",
-   "build": "origin/gpu/lip-tube3",
+   "build": "origin/gpu/tube-base-8485c06",
    "out": "amado16-nolip-at-3.00.png"
   },
   {
@@ -65,7 +65,7 @@
    "clock": "2026-12-31T16:30",
    "at": -2.5,
    "hide": "lip",
-   "build": "origin/gpu/lip-tube3",
+   "build": "origin/gpu/tube-base-8485c06",
    "out": "amado16-nolip-at-2.50.png"
   },
   {
@@ -81,7 +81,7 @@
    "clock": "2026-12-31T16:30",
    "at": -2.0,
    "hide": "lip",
-   "build": "origin/gpu/lip-tube3",
+   "build": "origin/gpu/tube-base-8485c06",
    "out": "amado16-nolip-at-2.00.png"
   },
   {
@@ -97,7 +97,7 @@
    "clock": "2026-12-31T16:30",
    "at": -1.5,
    "hide": "lip",
-   "build": "origin/gpu/lip-tube3",
+   "build": "origin/gpu/tube-base-8485c06",
    "out": "amado16-nolip-at-1.50.png"
   },
   {
@@ -113,7 +113,7 @@
    "clock": "2026-12-31T16:30",
    "at": -1.0,
    "hide": "lip",
-   "build": "origin/gpu/lip-tube3",
+   "build": "origin/gpu/tube-base-8485c06",
    "out": "amado16-nolip-at-1.00.png"
   },
   {
@@ -129,7 +129,7 @@
    "clock": "2026-12-31T16:30",
    "at": -0.5,
    "hide": "lip",
-   "build": "origin/gpu/lip-tube3",
+   "build": "origin/gpu/tube-base-8485c06",
    "out": "amado16-nolip-at-0.50.png"
   },
   {
@@ -161,7 +161,7 @@
    "clock": "2026-12-31T11:00",
    "at": -2.0,
    "hide": "lip",
-   "build": "origin/gpu/lip-tube3",
+   "build": "origin/gpu/tube-base-8485c06",
    "out": "arrifana11-nolip-at-2.00.png"
   },
   {
@@ -177,7 +177,7 @@
    "clock": "2026-12-31T11:00",
    "at": -1.5,
    "hide": "lip",
-   "build": "origin/gpu/lip-tube3",
+   "build": "origin/gpu/tube-base-8485c06",
    "out": "arrifana11-nolip-at-1.50.png"
   }
  ]
