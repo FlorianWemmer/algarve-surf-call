@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:31:21Z",
+ "updated": "2027-01-01T22:32:05Z",
  "disk_free_gb": 180,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:31:21Z",
+   "beat": "2027-01-01T22:32:05Z",
    "free_gb": 180,
-   "gpu_now": 31,
-   "gpu_10min": 52,
+   "gpu_now": 34,
+   "gpu_10min": 48,
    "hold": null
   }
  ],
@@ -27,8 +27,8 @@
   {
    "id": "000-0-222403-xl-tube-s5m",
    "since": "2027-01-01T22:30:56Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "000-0-2230-translate-peel",
    "since": "2027-01-01T22:30:56Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -193,7 +193,7 @@
  "uploading": [
   {
    "id": "000-2212-cinema-frame",
-   "up": 14,
+   "up": 22,
    "parts": 48,
    "worker": "mac-metal-ae13"
   },

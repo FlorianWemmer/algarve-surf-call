@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-01 22:31 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:32 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:31 | 180 GB | 31 %, 52 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:32 | 180 GB | 34 %, 48 % | working |
 
 ## Running (3)
 
 - **000-2206-cinema-film-base** 21 of 21, commit, since 22:12, mac-metal-ae13
-- **000-0-222403-xl-tube-s5m** 0 of 1, pictures, since 22:30, mac-metal-ae13
-- **000-0-2230-translate-peel** 0 of 4, pictures, since 22:30, mac-metal-ae13
+- **000-0-222403-xl-tube-s5m** 1 of 1, shaders, since 22:30, mac-metal-ae13
+- **000-0-2230-translate-peel** 1 of 4, pictures, since 22:30, mac-metal-ae13
 
 ## Waiting (13), in order
 
@@ -31,7 +31,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-2212-cinema-frame: 14 of 48 parts
+- 000-2212-cinema-frame: 22 of 48 parts
 - 000-2210-cinema-barrels-base: 0 of 54 parts
 
 ## Last 10 finished
