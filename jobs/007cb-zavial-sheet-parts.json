@@ -1,0 +1,221 @@
+{
+ "note": "Part-ID of the live critic's fault 3 (S9): the see-through teal sheet behind Zavial's curl. Main as it is, then with the lip, the spray, the heap, the rest of the water group (people: the veil if it lives there) and all four hidden, at seq3 -0.5, +1.0, +2.0 s and the default phone view. Raw only, 24 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "none-seq3-zavial-at-0.5",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "none/seq3/zavial-at-0.5.png"
+  },
+  {
+   "name": "none-seq3-zavial-at+1.0",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "none/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "none-seq3-zavial-at+2.0",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "none/seq3/zavial-at+2.0.png"
+  },
+  {
+   "name": "none-phone3-zavial",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "none/phone3/zavial.png"
+  },
+  {
+   "name": "lip-seq3-zavial-at-0.5",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=lip",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "lip/seq3/zavial-at-0.5.png"
+  },
+  {
+   "name": "lip-seq3-zavial-at+1.0",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=lip",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "lip/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "lip-seq3-zavial-at+2.0",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=lip",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "lip/seq3/zavial-at+2.0.png"
+  },
+  {
+   "name": "lip-phone3-zavial",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=lip",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "lip/phone3/zavial.png"
+  },
+  {
+   "name": "spray-seq3-zavial-at-0.5",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=spray",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "spray/seq3/zavial-at-0.5.png"
+  },
+  {
+   "name": "spray-seq3-zavial-at+1.0",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=spray",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "spray/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "spray-seq3-zavial-at+2.0",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=spray",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "spray/seq3/zavial-at+2.0.png"
+  },
+  {
+   "name": "spray-phone3-zavial",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=spray",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "spray/phone3/zavial.png"
+  },
+  {
+   "name": "heap-seq3-zavial-at-0.5",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=heap",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "heap/seq3/zavial-at-0.5.png"
+  },
+  {
+   "name": "heap-seq3-zavial-at+1.0",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=heap",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "heap/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "heap-seq3-zavial-at+2.0",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=heap",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "heap/seq3/zavial-at+2.0.png"
+  },
+  {
+   "name": "heap-phone3-zavial",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=heap",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "heap/phone3/zavial.png"
+  },
+  {
+   "name": "people-seq3-zavial-at-0.5",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=people",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "people/seq3/zavial-at-0.5.png"
+  },
+  {
+   "name": "people-seq3-zavial-at+1.0",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=people",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "people/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "people-seq3-zavial-at+2.0",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=people",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "people/seq3/zavial-at+2.0.png"
+  },
+  {
+   "name": "people-phone3-zavial",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=people",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "people/phone3/zavial.png"
+  },
+  {
+   "name": "all-seq3-zavial-at-0.5",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=lip,spray,heap,people",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "all/seq3/zavial-at-0.5.png"
+  },
+  {
+   "name": "all-seq3-zavial-at+1.0",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=lip,spray,heap,people",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "all/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "all-seq3-zavial-at+2.0",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=lip,spray,heap,people",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "all/seq3/zavial-at+2.0.png"
+  },
+  {
+   "name": "all-phone3-zavial",
+   "build": "236083be4354e3da7f9b9b7205c7c8542de5ef96",
+   "route": "zavial-point?h=15&hide=lip,spray,heap,people",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "all/phone3/zavial.png"
+  }
+ ]
+}
