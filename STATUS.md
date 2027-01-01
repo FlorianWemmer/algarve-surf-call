@@ -5,16 +5,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:33 | 151 GB | 68 %, 67 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:33 | 151 GB | 50 %, 67 % | working |
 
 ## Running (6)
 
 - **000-0-1-2323-reform-gate2** 69 of 69 LARGE, shaders, since 23:25, mac-metal-ae13
 - **000-0-1-2250-cinema-frame2** 28 of 28, pictures, since 23:28, mac-metal-ae13
-- **000-0-1-2302-cinema-shore3** 6 of 6, pictures, since 23:30, mac-metal-ae13
-- **000-0-1-2318-peel-c-gate** 54 of 66 LARGE, pictures, since 23:30, mac-metal-ae13
-- **000-0-1-2325-lip-arc** 11 of 37, pictures, since 23:30, mac-metal-ae13
-- **000-0-1-2330-lcol-main** 1 of 146 LARGE, pictures, since 23:32, mac-metal-ae13
+- **000-0-1-2302-cinema-shore3** 6 of 6, commit, since 23:30, mac-metal-ae13
+- **000-0-1-2318-peel-c-gate** 65 of 66 LARGE, pictures, since 23:30, mac-metal-ae13
+- **000-0-1-2325-lip-arc** 15 of 37, pictures, since 23:30, mac-metal-ae13
+- **000-0-1-2330-lcol-main** 4 of 146 LARGE, pictures, since 23:32, mac-metal-ae13
 
 ## Waiting (21), in order
 
@@ -42,7 +42,6 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2321-reform-gate: 36 of 39 parts
 - 000-0-2259-shoulder-ease: 0 of 48 parts
 
 ## Last 10 finished
@@ -50,7 +49,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 000-0-2259-shoulder-ease | 01-01 23:32 | 13 min | 80/80 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s | not yet |
-| 000-0-1-2321-reform-gate | 01-01 23:30 | 12 min | 65/65 ok, JOBS 6, adapter apple/metal-3, render mean 8.3 s | not yet |
+| 000-0-1-2321-reform-gate | 01-01 23:30 | 12 min | 65/65 ok, JOBS 6, adapter apple/metal-3, render mean 8.3 s | yes |
 | 000-0-2259z-foamlook-rhythm | 01-01 23:30 | 11 min | 112/112 ok, JOBS 6, adapter apple/metal-3, render mean 8.0 s | yes |
 | 000-0-0-232224-xl-sea-rider-smear | 01-01 23:30 | 5 min | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-0-1-2315-sand | 01-01 23:28 | 9 min | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 6.8 s | yes |

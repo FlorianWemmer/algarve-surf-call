@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:33:18Z",
+ "beat": "2027-01-01T23:33:58Z",
  "free_gb": 151,
- "gpu_now": 68,
+ "gpu_now": 50,
  "gpu_10min": 67,
  "hold": null,
  "running": [
@@ -29,7 +29,7 @@
   {
    "id": "000-0-1-2302-cinema-shore3",
    "since": "2027-01-01T23:30:15Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 6,
    "total": 6,
    "large": false,
@@ -39,7 +39,7 @@
    "id": "000-0-1-2318-peel-c-gate",
    "since": "2027-01-01T23:30:18Z",
    "stage": "pictures",
-   "done": 54,
+   "done": 65,
    "total": 66,
    "large": true,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "000-0-1-2325-lip-arc",
    "since": "2027-01-01T23:30:34Z",
    "stage": "pictures",
-   "done": 11,
+   "done": 15,
    "total": 37,
    "large": false,
    "exclusive": false
@@ -57,18 +57,13 @@
    "id": "000-0-1-2330-lcol-main",
    "since": "2027-01-01T23:32:12Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 4,
    "total": 146,
    "large": true,
    "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "000-0-1-2321-reform-gate",
-   "up": 36,
-   "parts": 39
-  },
   {
    "id": "000-0-2259-shoulder-ease",
    "up": 0,
