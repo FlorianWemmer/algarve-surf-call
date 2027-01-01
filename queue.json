@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T16:16:01Z",
+ "updated": "2027-01-01T16:16:39Z",
  "disk_free_gb": 210,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:16:01Z",
+   "beat": "2027-01-01T16:16:39Z",
    "free_gb": 210,
-   "gpu_now": 3,
-   "gpu_10min": 12,
+   "gpu_now": 29,
+   "gpu_10min": 15,
    "hold": null
   }
  ],
@@ -18,18 +18,30 @@
    "id": "007aba-ww-lobes-e2",
    "since": "2027-01-01T16:15:57Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 10,
    "total": 62,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "007be-far3-fade-depth",
+   "kind": "pictures",
+   "total": 22,
+   "pictures": 20,
+   "large": false,
+   "exclusive": true,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
    "id": "007aay-ww-lobes-e2",
-   "up": 1,
+   "up": 3,
    "parts": 11,
    "worker": "mac-metal-ae13"
   },
