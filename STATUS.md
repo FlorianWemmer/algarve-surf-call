@@ -5,13 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:03 | 202 GB | 31 %, 37 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:03 | 201 GB | 81 %, 44 % | working |
 
 ## Running (3)
 
-- **007abi-ww-e3b** 33 of 33, pictures, since 17:01, mac-metal-ae13
-- **007bu-face-blend** 4 of 4, pictures, since 17:01, mac-metal-ae13
-- **007bu-kept-diag** 0 of 20, pictures, since 17:01, mac-metal-ae13
+- **007abi-ww-e3b** 33 of 33, shaders, since 17:01, mac-metal-ae13
+- **007bu-kept-diag** 20 of 20, shaders, since 17:01, mac-metal-ae13
+- **007bt-nearfar-lift** 0 of 53, pictures, since 17:03, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -25,6 +25,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007bu-face-blend | 01-01 17:03 | 74 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 10.3 s | yes |
 | 007be-boot4-e-r7f-arr-warm | 01-01 17:01 | 12 s | 1/1 ok, JOBS 6, adapter apple/metal-3, render mean 5.1 s | yes |
 | 007bt-shore-diag2 | 01-01 17:00 | 97 s | 19/19 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s | yes |
 | 0007a-seam-audit-e3a | 01-01 17:00 | 33 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s | yes |
@@ -34,4 +35,3 @@ All up.
 | 0007-ship-r7o-trial-e3a | 01-01 16:52 | 49 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s | yes |
 | 007bs-shore-diag | 01-01 16:51 | 98 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s | yes |
 | 007be-far6b-fade-s1 | 01-01 16:50 | 73 s | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 12.1 s | yes |
-| 007abg-ww-edge2 | 01-01 16:50 | 2 min | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | yes |

@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:03:00Z",
- "disk_free_gb": 202,
+ "updated": "2027-01-01T17:03:35Z",
+ "disk_free_gb": 201,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:03:00Z",
-   "free_gb": 202,
-   "gpu_now": 31,
-   "gpu_10min": 37,
+   "beat": "2027-01-01T17:03:35Z",
+   "free_gb": 201,
+   "gpu_now": 81,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "007abi-ww-e3b",
    "since": "2027-01-01T17:01:46Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 33,
    "total": 33,
    "large": false,
@@ -25,21 +25,21 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007bu-face-blend",
+   "id": "007bu-kept-diag",
    "since": "2027-01-01T17:01:55Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 4,
+   "stage": "shaders",
+   "done": 20,
+   "total": 20,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007bu-kept-diag",
-   "since": "2027-01-01T17:01:55Z",
+   "id": "007bt-nearfar-lift",
+   "since": "2027-01-01T17:03:12Z",
    "stage": "pictures",
    "done": 0,
-   "total": 20,
+   "total": 53,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,6 +48,19 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T17:03:08Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 74,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 10.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "acde49aa3eb9d514b30fc0271201deb1b7a079ac",
+   "id": "007bu-face-blend"
+  },
   {
    "at": "2027-01-01T17:01:06Z",
    "worker": "mac-metal-ae13",
@@ -554,19 +567,6 @@
    "uploaded": true,
    "commit": "c7eddfd153b6a9dd6f7e7eb77945a66a968f6310",
    "id": "0006-pipeline-roundtest"
-  },
-  {
-   "at": "2027-01-01T16:04:47Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 276,
-   "ok": 44,
-   "total": 44,
-   "result": "44/44 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s",
-   "failed": null,
-   "parts": 11,
-   "uploaded": true,
-   "commit": "a8a8a3bb73aec41a80509be892c10a2ccce6aa67",
-   "id": "007aay-ww-lobes-e2"
   }
  ]
 }
