@@ -2,41 +2,27 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T16:12:09Z",
- "beat": "2027-01-01T16:27:18Z",
+ "beat": "2027-01-01T16:27:51Z",
  "free_gb": 208,
  "gpu_now": 7,
- "gpu_10min": 28,
+ "gpu_10min": 26,
  "hold": null,
- "running": [
-  {
-   "id": "007abb-ww-outline",
-   "since": "2027-01-01T16:25:15Z",
-   "stage": "shaders",
-   "done": 28,
-   "total": 28,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007bo-sea-diag2",
-   "since": "2027-01-01T16:26:22Z",
-   "stage": "shaders",
-   "done": 13,
-   "total": 13,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
-  {
-   "id": "007aba-foam-alpha1",
-   "up": 2,
-   "parts": 5
-  },
   {
    "id": "007bi-face-wall",
    "up": 0,
    "parts": 5
+  },
+  {
+   "id": "007abb-ww-outline",
+   "up": 0,
+   "parts": 5
+  },
+  {
+   "id": "007bo-sea-diag2",
+   "up": 0,
+   "parts": 2
   },
   {
    "id": "021-shape-bend",

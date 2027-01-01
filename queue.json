@@ -1,52 +1,37 @@
 {
- "updated": "2027-01-01T16:27:18Z",
+ "updated": "2027-01-01T16:27:51Z",
  "disk_free_gb": 208,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:27:18Z",
+   "beat": "2027-01-01T16:27:51Z",
    "free_gb": 208,
    "gpu_now": 7,
-   "gpu_10min": 28,
+   "gpu_10min": 26,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "007abb-ww-outline",
-   "since": "2027-01-01T16:25:15Z",
-   "stage": "shaders",
-   "done": 28,
-   "total": 28,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007bo-sea-diag2",
-   "since": "2027-01-01T16:26:22Z",
-   "stage": "shaders",
-   "done": 13,
-   "total": 13,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [
-  {
-   "id": "007aba-foam-alpha1",
-   "up": 2,
-   "parts": 5,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "007bi-face-wall",
    "up": 0,
    "parts": 5,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007abb-ww-outline",
+   "up": 0,
+   "parts": 5,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007bo-sea-diag2",
+   "up": 0,
+   "parts": 2,
    "worker": "mac-metal-ae13"
   },
   {
@@ -57,6 +42,30 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T16:27:38Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 76,
+   "ok": 13,
+   "total": 13,
+   "result": "13/13 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "id": "007bo-sea-diag2"
+  },
+  {
+   "at": "2027-01-01T16:27:26Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 131,
+   "ok": 28,
+   "total": 28,
+   "result": "28/28 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s",
+   "failed": null,
+   "parts": 5,
+   "uploaded": false,
+   "id": "007abb-ww-outline"
+  },
   {
    "at": "2027-01-01T16:25:14Z",
    "worker": "mac-metal-ae13",
@@ -78,7 +87,8 @@
    "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s",
    "failed": null,
    "parts": 5,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "eb18f5b23f3503fbc5f878ac75e2a455431d2fc4",
    "id": "007aba-foam-alpha1"
   },
   {
