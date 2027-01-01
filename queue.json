@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:14:17Z",
+ "updated": "2027-01-01T22:15:26Z",
  "disk_free_gb": 179,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:14:17Z",
+   "beat": "2027-01-01T22:15:26Z",
    "free_gb": 179,
-   "gpu_now": 79,
-   "gpu_10min": 64,
+   "gpu_now": 4,
+   "gpu_10min": 61,
    "hold": null
   }
  ],
@@ -46,6 +46,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-2216-barrel-ref",
+   "kind": "pictures",
+   "total": 33,
+   "pictures": 22,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "000-2226-grey-meas",
    "kind": "pictures",
