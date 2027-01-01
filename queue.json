@@ -1,25 +1,25 @@
 {
- "updated": "2027-01-01T17:07:19Z",
- "disk_free_gb": 200,
+ "updated": "2027-01-01T17:08:01Z",
+ "disk_free_gb": 201,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:07:19Z",
-   "free_gb": 200,
-   "gpu_now": 75,
-   "gpu_10min": 39,
+   "beat": "2027-01-01T17:08:01Z",
+   "free_gb": 201,
+   "gpu_now": 1,
+   "gpu_10min": 37,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "007aan6-tube-s2e",
-   "since": "2027-01-01T17:06:55Z",
+   "id": "007bv-face-wall-anchor",
+   "since": "2027-01-01T17:07:54Z",
    "stage": "pictures",
-   "done": 16,
-   "total": 30,
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -29,7 +29,7 @@
  "uploading": [
   {
    "id": "007bt-nearfar-lift",
-   "up": 8,
+   "up": 11,
    "parts": 13,
    "worker": "mac-metal-ae13"
   },
@@ -50,9 +50,27 @@
    "up": 0,
    "parts": 6,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007aan6-tube-s2e",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T17:07:35Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 40,
+   "ok": 30,
+   "total": 30,
+   "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "007aan6-tube-s2e"
+  },
   {
    "at": "2027-01-01T17:06:43Z",
    "worker": "mac-metal-ae13",
@@ -555,19 +573,6 @@
    "uploaded": true,
    "commit": "3a5bde42277a18e50371f1a7e5a181002bf48588",
    "id": "007aba-ww-lobes-e2"
-  },
-  {
-   "at": "2027-01-01T16:18:52Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 52,
-   "ok": 27,
-   "total": 27,
-   "result": "27/27 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "9b0250c98ad96fd9de468ca0edff8aace886d1b3",
-   "id": "007aan2-tube-r9x-variants"
   }
  ]
 }
