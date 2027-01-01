@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:36:54Z",
+ "updated": "2027-01-01T17:37:31Z",
  "disk_free_gb": 196,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:36:54Z",
+   "beat": "2027-01-01T17:37:31Z",
    "free_gb": 196,
-   "gpu_now": 72,
-   "gpu_10min": 56,
+   "gpu_now": 42,
+   "gpu_10min": 57,
    "hold": null
   }
  ],
@@ -25,16 +25,6 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0009a-wavecheck-bohr",
-   "since": "2027-01-01T17:34:40Z",
-   "stage": "wavecheck",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0009b-wavecheck-r7n",
    "since": "2027-01-01T17:35:41Z",
    "stage": "wavecheck",
@@ -43,14 +33,24 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007bv-sea-r9h",
+   "since": "2027-01-01T17:37:07Z",
+   "stage": "pictures",
+   "done": 6,
+   "total": 23,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
   {
-   "id": "007bv-sea-r9h",
+   "id": "007by-face-energy",
    "kind": "pictures",
-   "total": 23,
-   "pictures": 22,
+   "total": 8,
+   "pictures": 8,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -61,7 +61,7 @@
  "uploading": [
   {
    "id": "007bw-dusk",
-   "up": 0,
+   "up": 3,
    "parts": 5,
    "worker": "mac-metal-ae13"
   },
@@ -73,6 +73,19 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T17:37:01Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 141,
+   "ok": 0,
+   "total": 0,
+   "result": "wavecheck, 7 cases",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "3d24dc3279426182cc1d02e7e0dba66a0dfcb9c8",
+   "id": "0009a-wavecheck-bohr"
+  },
   {
    "at": "2027-01-01T17:35:31Z",
    "worker": "mac-metal-ae13",
@@ -577,19 +590,6 @@
    "uploaded": true,
    "commit": "dfad2ac3c8ee9b4dbffb06a3846a8d478e2945d7",
    "id": "007abd-foam-r9i"
-  },
-  {
-   "at": "2027-01-01T16:48:02Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 107,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "4b6e1bf5775cac78abf7b6b730912c8b96a06b92",
-   "id": "007br-face-mesh"
   }
  ]
 }
