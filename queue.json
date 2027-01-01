@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:37:57Z",
- "disk_free_gb": 150,
+ "updated": "2027-01-01T23:38:29Z",
+ "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:37:57Z",
-   "free_gb": 150,
-   "gpu_now": 51,
-   "gpu_10min": 70,
+   "beat": "2027-01-01T23:38:29Z",
+   "free_gb": 159,
+   "gpu_now": 5,
+   "gpu_10min": 69,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "000-0-1-2323-reform-gate2",
    "since": "2027-01-01T23:25:45Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 69,
    "total": 69,
    "large": true,
@@ -57,7 +57,7 @@
   {
    "id": "000-0-1-2330-lcol-main",
    "since": "2027-01-01T23:32:12Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 146,
    "total": 146,
    "large": true,
@@ -132,10 +132,43 @@
    ]
   },
   {
+   "id": "000-0-1-2339-translate-film-ride4",
+   "kind": "other",
+   "total": 1,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
+  {
+   "id": "000-0-1-2340-ride-films-before",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 5,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "000-0-1-2342-lip-arc-cav",
    "kind": "pictures",
    "total": 33,
    "pictures": 33,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-1-2350-lip-curtain",
+   "kind": "pictures",
+   "total": 34,
+   "pictures": 34,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -162,17 +195,6 @@
    "exclusive": false,
    "needs": [
     "metal"
-   ]
-  },
-  {
-   "id": "000-0-2320-translate-film-ride4",
-   "kind": "other",
-   "total": 1,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
    ]
   },
   {
