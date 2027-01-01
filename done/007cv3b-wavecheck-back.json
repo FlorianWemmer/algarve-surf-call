@@ -7,5 +7,6 @@
  "result": "FAILED, see FAILED.txt",
  "failed": "wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first",
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "8abe2e0770a0dec5ccff897b7be9bdb23e6a7181"
 }
