@@ -1,0 +1,96 @@
+{
+ "note": "Far sea fade in log distance and depth (gpu/far-fade-log d4a83f1), meter on, the trial views; before = 007be-far2 (e2 bffdad4). 1 translation, 10 views, raw.",
+ "defaults": {
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "d4a83f1d2e6ec31704a2f0c22a6c98c88255149a",
+   "keep": true
+  },
+  {
+   "name": "fade-log-phone3-zavial",
+   "build": "d4a83f1d2e6ec31704a2f0c22a6c98c88255149a",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "log/phone3/zavial.png"
+  },
+  {
+   "name": "fade-log-desk-zavial",
+   "build": "d4a83f1d2e6ec31704a2f0c22a6c98c88255149a",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "log/desk/zavial.png"
+  },
+  {
+   "name": "fade-log-phone3-amado",
+   "build": "d4a83f1d2e6ec31704a2f0c22a6c98c88255149a",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "log/phone3/amado.png"
+  },
+  {
+   "name": "fade-log-desk-amado",
+   "build": "d4a83f1d2e6ec31704a2f0c22a6c98c88255149a",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "log/desk/amado.png"
+  },
+  {
+   "name": "fade-log-phone3-arrifana",
+   "build": "d4a83f1d2e6ec31704a2f0c22a6c98c88255149a",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "log/phone3/arrifana.png"
+  },
+  {
+   "name": "fade-log-desk-arrifana",
+   "build": "d4a83f1d2e6ec31704a2f0c22a6c98c88255149a",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "log/desk/arrifana.png"
+  },
+  {
+   "name": "fade-log-phone3-tonel",
+   "build": "d4a83f1d2e6ec31704a2f0c22a6c98c88255149a",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "log/phone3/tonel.png"
+  },
+  {
+   "name": "fade-log-desk-tonel",
+   "build": "d4a83f1d2e6ec31704a2f0c22a6c98c88255149a",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "log/desk/tonel.png"
+  },
+  {
+   "name": "fade-log-phone3-beliche",
+   "build": "d4a83f1d2e6ec31704a2f0c22a6c98c88255149a",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "log/phone3/beliche.png"
+  },
+  {
+   "name": "fade-log-desk-beliche",
+   "build": "d4a83f1d2e6ec31704a2f0c22a6c98c88255149a",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "log/desk/beliche.png"
+  }
+ ]
+}
