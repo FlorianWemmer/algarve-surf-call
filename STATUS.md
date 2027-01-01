@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-01 21:51 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 21:52 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 21:51 | 190 GB | 32 %, 67 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 21:52 | 190 GB | 8 %, 66 % | working |
 
 ## Running (3)
 
-- **000-214825-xl-sea-face-chop** 1 of 1, shaders, since 21:50, mac-metal-ae13
-- **007co-seethrough-gate** 19 of 19, pictures, since 21:50, mac-metal-ae13
-- **007cp-face-chop5-gate** 0 of 17, pictures, since 21:50, mac-metal-ae13
+- **007co-seethrough-gate** 19 of 19, shaders, since 21:50, mac-metal-ae13
+- **007cp-face-chop5-gate** 17 of 17, shaders, since 21:50, mac-metal-ae13
+- **007aao11-beldbg** 0 of 3, pictures, since 21:52, mac-metal-ae13
 
 ## Waiting (2), in order
 
@@ -26,6 +26,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-214825-xl-sea-face-chop | 01-01 21:52 | 115 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 000-2156-film-ride2 | 01-01 21:50 | 33 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 11.1 s | yes |
 | 007cn-swell-backs-gate | 01-01 21:50 | 4 min | 33/33 ok, JOBS 6, adapter apple/metal-3, render mean 8.0 s | yes |
 | 007acd-foam-ids | 01-01 21:50 | 3 min | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 14.8 s | yes |
@@ -35,4 +36,3 @@ All up.
 | 000-2150-film-pairs | 01-01 21:43 | 28 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 14.3 s | yes |
 | 007aao10-s5m | 01-01 21:42 | 117 s | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s | yes |
 | 000-2142-sky-v1 | 01-01 21:42 | 58 s | 7/7 ok, JOBS 6, adapter apple/metal-3, render mean 6.8 s | yes |
-| 000-2145-ride-grade-stills | 01-01 21:42 | 51 s | 8/8 ok, JOBS 6, adapter apple/metal-3, render mean 6.9 s | yes |

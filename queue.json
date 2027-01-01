@@ -1,33 +1,23 @@
 {
- "updated": "2027-01-01T21:51:41Z",
+ "updated": "2027-01-01T21:52:15Z",
  "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T21:51:41Z",
+   "beat": "2027-01-01T21:52:15Z",
    "free_gb": 190,
-   "gpu_now": 32,
-   "gpu_10min": 67,
+   "gpu_now": 8,
+   "gpu_10min": 66,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-214825-xl-sea-face-chop",
-   "since": "2027-01-01T21:50:14Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007co-seethrough-gate",
    "since": "2027-01-01T21:50:43Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 19,
    "total": 19,
    "large": false,
@@ -37,9 +27,19 @@
   {
    "id": "007cp-face-chop5-gate",
    "since": "2027-01-01T21:50:56Z",
+   "stage": "shaders",
+   "done": 17,
+   "total": 17,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007aao11-beldbg",
+   "since": "2027-01-01T21:52:11Z",
    "stage": "pictures",
    "done": 0,
-   "total": 17,
+   "total": 3,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -71,6 +71,19 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T21:52:09Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 115,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "d42fb51004e123567f0ebd9cb1c319c3dfd66416",
+   "id": "000-214825-xl-sea-face-chop"
+  },
   {
    "at": "2027-01-01T21:50:53Z",
    "worker": "mac-metal-ae13",
@@ -577,19 +590,6 @@
    "uploaded": true,
    "commit": "799acf9c0597870e3d9cc054c1bd95f5c2f0d13e",
    "id": "007cq-arrifana-dbg14"
-  },
-  {
-   "at": "2027-01-01T19:15:17Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 31,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "1ee0be76d6d82527ae4ccc1fbb6386b00f3d52f4",
-   "id": "007aao8-dbg"
   }
  ]
 }
