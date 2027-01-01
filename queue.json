@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T16:05:35Z",
+ "updated": "2027-01-01T16:06:11Z",
  "disk_free_gb": 209,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T15:49:10Z",
-   "beat": "2027-01-01T16:05:35Z",
+   "beat": "2027-01-01T16:06:11Z",
    "free_gb": 209,
-   "gpu_now": 63,
-   "gpu_10min": 50,
+   "gpu_now": 85,
+   "gpu_10min": 55,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
  "uploading": [
   {
    "id": "007bm-sea-r9f-sweep-b",
-   "up": 2,
+   "up": 4,
    "parts": 14,
    "worker": "mac-metal-ae13"
   },
