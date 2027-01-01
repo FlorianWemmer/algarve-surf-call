@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:53 | 171 GB | 77 %, 65 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:53 | 172 GB | 58 %, 63 % | working |
 
 ## Running (6)
 
@@ -14,26 +14,27 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-2239-shoulder-cuts** 37 of 37, shaders, since 22:44, mac-metal-ae13
 - **000-2217-shoulder-ids** 85 of 85 LARGE, shaders, since 22:47, mac-metal-ae13
 - **000-0-2245-cinema-arrbarrel** 2 of 2, pictures, since 22:51, mac-metal-ae13
-- **000-0-2249-lcol-sea** 7 of 184 LARGE, pictures, since 22:52, mac-metal-ae13
+- **000-0-2249-lcol-sea** 36 of 184 LARGE, pictures, since 22:52, mac-metal-ae13
 
-## Waiting (16), in order
+## Waiting (17), in order
 
 1. 000-0-2250-shoulder-film: 3 pictures
 2. 000-0-2252-shoulder-gate: 60 pictures
-3. 000-2221-lcol-g: 90 pictures LARGE
-4. 000-2226-grey-meas: 30 pictures
-5. 000-2227-foamlook-8: 137 pictures LARGE
-6. 000-2230-aerial-lines: 210 pictures LARGE
-7. 000-2236-cinema-barrels-m2235: 12 pictures
-8. 000-2237-cinema-film-m2235: 21 pictures
-9. 000-2246-aerial-film: 8 pictures
-10. 000-2247-aerial-beliche: 112 pictures LARGE
-11. 000-2248-lip-crater: 36 pictures
-12. 000-2249-lip-cavity: 32 pictures
-13. 000-2250-cinema-frame2: 28 pictures
-14. 000-2300-foam-front: 42 pictures
-15. 000-2302-cinema-shore3: 6 pictures
-16. 007dn-holes-proof: 42 pictures
+3. 000-0-2258-t37-holes: 5 pictures
+4. 000-2221-lcol-g: 90 pictures LARGE
+5. 000-2226-grey-meas: 30 pictures
+6. 000-2227-foamlook-8: 132 pictures LARGE
+7. 000-2230-aerial-lines: 210 pictures LARGE
+8. 000-2236-cinema-barrels-m2235: 12 pictures
+9. 000-2237-cinema-film-m2235: 21 pictures
+10. 000-2246-aerial-film: 8 pictures
+11. 000-2247-aerial-beliche: 112 pictures LARGE
+12. 000-2248-lip-crater: 36 pictures
+13. 000-2249-lip-cavity: 32 pictures
+14. 000-2250-cinema-frame2: 28 pictures
+15. 000-2300-foam-front: 42 pictures
+16. 000-2302-cinema-shore3: 6 pictures
+17. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 

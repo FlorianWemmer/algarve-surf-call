@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:53:07Z",
- "disk_free_gb": 171,
+ "updated": "2027-01-01T22:53:55Z",
+ "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:53:07Z",
-   "free_gb": 171,
-   "gpu_now": 77,
-   "gpu_10min": 65,
+   "beat": "2027-01-01T22:53:55Z",
+   "free_gb": 172,
+   "gpu_now": 58,
+   "gpu_10min": 63,
    "hold": null
   }
  ],
@@ -68,7 +68,7 @@
    "id": "000-0-2249-lcol-sea",
    "since": "2027-01-01T22:52:17Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 36,
    "total": 184,
    "large": true,
    "exclusive": false,
@@ -92,6 +92,17 @@
    "kind": "pictures",
    "total": 61,
    "pictures": 60,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-2258-t37-holes",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 5,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -123,8 +134,8 @@
   {
    "id": "000-2227-foamlook-8",
    "kind": "pictures",
-   "total": 140,
-   "pictures": 137,
+   "total": 135,
+   "pictures": 132,
    "large": true,
    "exclusive": false,
    "needs": [
