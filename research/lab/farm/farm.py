@@ -324,7 +324,8 @@ def digests(sha):
     return [hashlib.sha256("\n".join(glsl + re.findall(c, text, re.M)).encode()).hexdigest()[:16] for c in CONSTS]
 
 def translations_needed(raw, checks, notes):
-    """gpu/* builds whose shaders.json does not match their GLSL and that the file does not translate itself."""
+    """Builds whose shaders.json does not match their GLSL and that the file does not translate itself: gpu/* branches, and commits
+    given by their number. Those used to fail with "No WGSL" in every picture (007bh-face-sea-dbg, 1 Jan 2027)."""
     jobs = expand(raw); drawn = {str(j["build"]) for j in jobs}; own = {m[1] for j in jobs if j.get("type") == "translate" and (m := GPU_BRANCH.fullmatch(str(j["build"])))}
     add = []
     for b in dict.fromkeys([*checks, *(str(j["build"]) for j in jobs)]):
@@ -336,7 +337,16 @@ def translations_needed(raw, checks, notes):
         except (ValueError, AttributeError): source = None
         d = digests(sha); notes.append(f"gpu/{m[1]} {sha[:7]}: shaders {source} glsl {' or '.join(d)}")
         if source not in d: add.append(m[1])
-    return [{"type": "translate", "build": f"origin/gpu/{n}", "keep": bool(drawn & {f"gpu/{n}", f"origin/gpu/{n}"}), "name": f"auto-translate-{n}"} for n in add]
+    found = [{"type": "translate", "build": f"origin/gpu/{n}", "keep": bool(drawn & {f"gpu/{n}", f"origin/gpu/{n}"}), "name": f"auto-translate-{n}"} for n in add]
+    seen = {rev(f"origin/gpu/{n}") for n in add} | {rev(str(j["build"]) if not GPU_BRANCH.fullmatch(str(j["build"])) else f"origin/gpu/{GPU_BRANCH.fullmatch(str(j['build']))[1]}") for j in jobs if j.get("type") == "translate"}
+    for b in sorted(b for b in drawn if re.fullmatch(r"[0-9a-fA-F]{7,40}", b)):
+        sha = rev(b); made = sha and show(f"{sha}:web/gpu/shaders.json")
+        if not made or sha in seen: continue                       # not here, from before the WebGPU scene, or translated already
+        try: source = json.loads(made).get("source")
+        except (ValueError, AttributeError): source = None
+        seen.add(sha); d = digests(sha); notes.append(f"{sha[:7]}: shaders {source} glsl {' or '.join(d)}")
+        if source not in d: found.append({"type": "translate", "build": sha, "keep": True, "name": f"auto-translate-{sha[:12]}"})
+    return found
 
 
 # ---------- what starts next ----------

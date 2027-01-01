@@ -323,6 +323,9 @@ def case_shaders():
     b.jobs(**{"007a": {"jobs": [{"name": "x", "build": "gpu/ok"}, {"name": "y", "build": "origin/gpu/bad"}, {"name": "z", "build": "origin/gpu/fresh"}]}, "0003-check": {"type": "check", "build": "origin/gpu/cand"}, "0004-check": {"type": "check", "build": "origin/gpu/sink"},
                "0005-check": {"type": "check", "build": "origin/gpu/odd"}, "007w": {"jobs": [{"type": "wavecheck", "build": "origin/gpu/ok"}, {"name": "x", "build": "origin/main"}]}, "007m": {"type": "wavecheck", "build": "main"}, "007n": {"type": "check", "build": "main"}})
     before = {n: git(b.remote, "rev-parse", f"gpu/{n}") for n in ("ok", "bad", "cand", "sink", "fresh")}; w.start(); ids = ["007a", "0003-check", "0004-check", "0005-check", "007w", "007m", "007n"]; until("all up", lambda: b.up(*ids), 40)
+    # commits given by their number: translated when they need it, once, and nothing is pushed for them
+    b.jobs(**{"007s": {"jobs": [{"name": "s", "build": before["sink"]}, {"name": "f", "build": before["fresh"]}]}}); until("s up", lambda: b.up("007s")); js = json.loads(b.text("renders/007s/jobs.json"))["jobs"]
+    assert [j["name"] for j in js] == [f"auto-translate-{before['sink'][:12]}", "s", "f"] and js[0]["build"] == before["sink"] and js[0]["keep"], js
     js = json.loads(b.text("renders/007a/jobs.json"))["jobs"]; assert [j["name"] for j in js] == ["auto-translate-ok", "auto-translate-bad", "x", "y", "z"] and js[0]["keep"], js
     for n in ("ok", "cand"): assert git(b.remote, "rev-parse", f"gpu/{n}~1") == before[n] and git(b.remote, "show", "--name-only", "--format=", f"gpu/{n}") == "web/gpu/shaders.json" and json.loads(b.text("web/gpu/shaders.json", f"gpu/{n}"))["source"] == b.sources[f"gpu/{n}"], n
     for n in ("bad", "sink", "fresh"): assert git(b.remote, "rev-parse", f"gpu/{n}") == before[n], n
