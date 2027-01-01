@@ -5,12 +5,12 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 21:51 | 190 GB | 37 %, 69 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 21:51 | 190 GB | 32 %, 67 % | working |
 
 ## Running (3)
 
 - **000-214825-xl-sea-face-chop** 1 of 1, shaders, since 21:50, mac-metal-ae13
-- **007co-seethrough-gate** 1 of 19, pictures, since 21:50, mac-metal-ae13
+- **007co-seethrough-gate** 19 of 19, pictures, since 21:50, mac-metal-ae13
 - **007cp-face-chop5-gate** 0 of 17, pictures, since 21:50, mac-metal-ae13
 
 ## Waiting (2), in order
@@ -20,13 +20,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-2156-film-ride2: 0 of 2 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-2156-film-ride2 | 01-01 21:50 | 33 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 11.1 s | not yet |
+| 000-2156-film-ride2 | 01-01 21:50 | 33 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 11.1 s | yes |
 | 007cn-swell-backs-gate | 01-01 21:50 | 4 min | 33/33 ok, JOBS 6, adapter apple/metal-3, render mean 8.0 s | yes |
 | 007acd-foam-ids | 01-01 21:50 | 3 min | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 14.8 s | yes |
 | 007cx-lip-split | 01-01 21:50 | 3 min | 134/134 ok, JOBS 6, adapter apple/metal-3, render mean 5.1 s | yes |

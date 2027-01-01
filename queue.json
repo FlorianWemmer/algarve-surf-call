@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T21:51:07Z",
+ "updated": "2027-01-01T21:51:41Z",
  "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T21:51:07Z",
+   "beat": "2027-01-01T21:51:41Z",
    "free_gb": 190,
-   "gpu_now": 37,
-   "gpu_10min": 69,
+   "gpu_now": 32,
+   "gpu_10min": 67,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "007co-seethrough-gate",
    "since": "2027-01-01T21:50:43Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 19,
    "total": 19,
    "large": false,
    "exclusive": false,
@@ -69,14 +69,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-2156-film-ride2",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T21:50:53Z",
@@ -87,7 +80,8 @@
    "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 11.1 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "7662e38764494dc91354e1f090e35fd376bd6fd1",
    "id": "000-2156-film-ride2"
   },
   {

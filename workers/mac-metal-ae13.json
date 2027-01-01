@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T21:51:07Z",
+ "beat": "2027-01-01T21:51:41Z",
  "free_gb": 190,
- "gpu_now": 37,
- "gpu_10min": 69,
+ "gpu_now": 32,
+ "gpu_10min": 67,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "007co-seethrough-gate",
    "since": "2027-01-01T21:50:43Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 19,
    "total": 19,
    "large": false,
    "exclusive": false
@@ -36,12 +36,6 @@
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-2156-film-ride2",
-   "up": 0,
-   "parts": 2
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
