@@ -1,43 +1,44 @@
 # Render farm
 
-Written 2027-01-01 23:18 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 23:19 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:18 | 169 GB | 98 %, 64 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:19 | 168 GB | 96 %, 66 % | working |
 
 ## Running (6)
 
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:57, mac-metal-ae13
-- **000-0-1-2315-sand** 7 of 30, pictures, since 23:18, mac-metal-ae13
-- **000-0-1-2321-reform-gate** 0 of 65 LARGE, pictures, since 23:18, mac-metal-ae13
+- **000-0-1-2315-sand** 30 of 30, pictures, since 23:18, mac-metal-ae13
+- **000-0-1-2321-reform-gate** 8 of 65 LARGE, pictures, since 23:18, mac-metal-ae13
 - **000-0-2258-t37-holes** 0 of 5, pictures, since 23:18, mac-metal-ae13
 - **000-0-2259-shoulder-ease** 0 of 80 LARGE, pictures, since 23:18, mac-metal-ae13
-- **000-0-2259z-foamlook-rhythm** 0 of 112 LARGE, prepare, since 23:18, mac-metal-ae13
+- **000-0-2259z-foamlook-rhythm** 0 of 112 LARGE, pictures, since 23:18, mac-metal-ae13
 
-## Waiting (16), in order
+## Waiting (17), in order
 
-1. 000-0-2300-shoulder-cuts2: other
-2. 000-0-2320-translate-film-ride4: other
-3. 000-0-2325-tube-flap: 5 pictures
-4. 000-2221-lcol-g: 90 pictures LARGE
-5. 000-2226-grey-meas: 30 pictures
-6. 000-2227-foamlook-8: 132 pictures LARGE
-7. 000-2236-cinema-barrels-m2235: 12 pictures
-8. 000-2237-cinema-film-m2235: 21 pictures
-9. 000-2247-aerial-beliche: 112 pictures LARGE
-10. 000-2250-cinema-frame2: 28 pictures
-11. 000-2302-cinema-shore3: 6 pictures
-12. 000-2310-barrel-ref-fine: other
-13. 000-2318-peel-c-gate: 64 pictures LARGE
-14. 000-2327-lcol-shoulder: 54 pictures
-15. 007dn-holes-proof: 42 pictures
-16. 009-2217-shoulder-ids: 83 pictures LARGE
+1. 000-0-1-2330-lcol-main: 72 pictures LARGE
+2. 000-0-2300-shoulder-cuts2: other
+3. 000-0-2320-translate-film-ride4: other
+4. 000-0-2325-tube-flap: 5 pictures
+5. 000-2221-lcol-g: 90 pictures LARGE
+6. 000-2226-grey-meas: 30 pictures
+7. 000-2227-foamlook-8: 132 pictures LARGE
+8. 000-2236-cinema-barrels-m2235: 12 pictures
+9. 000-2237-cinema-film-m2235: 21 pictures
+10. 000-2247-aerial-beliche: 112 pictures LARGE
+11. 000-2250-cinema-frame2: 28 pictures
+12. 000-2302-cinema-shore3: 6 pictures
+13. 000-2310-barrel-ref-fine: other
+14. 000-2318-peel-c-gate: 64 pictures LARGE
+15. 000-2327-lcol-shoulder: 54 pictures
+16. 007dn-holes-proof: 42 pictures
+17. 009-2217-shoulder-ids: 83 pictures LARGE
 
 ## Pictures going up
 
-- 000-0-1-2248-lip-crater: 0 of 54 parts
+- 000-0-1-2248-lip-crater: 7 of 54 parts
 - 000-0-1-2249-lip-cavity: 0 of 27 parts
 - 000-0-2258-aerial-v2: 7 of 17 parts
 
