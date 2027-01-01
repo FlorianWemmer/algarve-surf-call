@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:04:40Z",
- "free_gb": 175,
- "gpu_now": 30,
- "gpu_10min": 78,
+ "beat": "2027-01-01T23:05:13Z",
+ "free_gb": 173,
+ "gpu_now": 57,
+ "gpu_10min": 77,
  "hold": null,
  "running": [
   {
@@ -27,15 +27,6 @@
    "exclusive": false
   },
   {
-   "id": "000-0-2249-lcol-sea",
-   "since": "2027-01-01T22:57:20Z",
-   "stage": "commit",
-   "done": 184,
-   "total": 184,
-   "large": true,
-   "exclusive": false
-  },
-  {
    "id": "000-0-2250-shoulder-film",
    "since": "2027-01-01T22:57:20Z",
    "stage": "shaders",
@@ -47,8 +38,8 @@
   {
    "id": "000-0-2246-aerial-film",
    "since": "2027-01-01T23:04:37Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 4,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -56,17 +47,31 @@
   {
    "id": "000-0-2252-shoulder-gate",
    "since": "2027-01-01T23:04:37Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 61,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-225757-xl-sea-seethrough",
+   "since": "2027-01-01T23:04:43Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
+   "id": "000-0-2249-lcol-sea",
+   "up": 15,
+   "parts": 18
+  },
+  {
    "id": "000-0-2230-aerial-lines",
-   "up": 0,
+   "up": 7,
    "parts": 23
   },
   {
