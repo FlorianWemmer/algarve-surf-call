@@ -2,11 +2,11 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T18:43:21Z",
+ "beat": "2027-01-01T18:43:53Z",
  "free_gb": 190,
- "gpu_now": 9,
+ "gpu_now": 14,
  "gpu_10min": 13,
- "hold": null,
+ "hold": "PAUSE: update of farm.py",
  "running": [
   {
    "id": "007cn-s8-at",
@@ -34,5 +34,5 @@
    "parts": 7
   }
  ],
- "upload_trouble": null
+ "upload_trouble": "git push: error: RPC failed; curl 28 Operation too slow. Less than 1000 bytes/sec transferred the last 90 seconds send-pack: unexpected disconnect while reading sideband packet fatal: the remote end h"
 }

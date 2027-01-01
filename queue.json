@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01T18:43:21Z",
+ "updated": "2027-01-01T18:43:53Z",
  "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:43:21Z",
+   "beat": "2027-01-01T18:43:53Z",
    "free_gb": 190,
-   "gpu_now": 9,
+   "gpu_now": 14,
    "gpu_10min": 13,
-   "hold": null
+   "hold": "PAUSE: update of farm.py"
   }
  ],
  "running": [
@@ -35,7 +35,41 @@
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "007aao3-zoom-probe",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007abx-foam-memory",
+   "kind": "pictures",
+   "total": 15,
+   "pictures": 14,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007cd-parts-hidden",
+   "kind": "pictures",
+   "total": 30,
+   "pictures": 30,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
    "id": "007cm-taper-main",
