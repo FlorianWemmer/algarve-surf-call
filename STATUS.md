@@ -1,16 +1,15 @@
 # Render farm
 
-Written 2027-01-01 18:32 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 18:33 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:32 | 190 GB | 67 %, 25 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:33 | 190 GB | 9 %, 22 % | working |
 
-## Running (2)
+## Running (1)
 
 - **007cm-taper-main** 30 of 61, pictures, since 18:31, mac-metal-ae13
-- **000-1832-base-43f06bb521bd** 30 of 30, pictures, since 18:32, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -18,8 +17,9 @@ Nothing.
 
 ## Pictures going up
 
-- 000-1820-light-meter: 7 of 12 parts
+- 000-1820-light-meter: 11 of 12 parts
 - 000-1822-base-c8df9f0a093b: 0 of 7 parts
+- 000-1832-base-43f06bb521bd: 0 of 7 parts
 - 007ca-light-meter: 1 of 12 parts
 - 007bz-film-main: 0 of 2 parts
 - 007ca-crest-heap: 0 of 1 parts
@@ -39,6 +39,7 @@ Nothing.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-1832-base-43f06bb521bd | 01-01 18:32 | 34 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s | not yet |
 | 007ck-tonel-start | 01-01 18:27 | 5 min | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | not yet |
 | 007cj-facets-main | 01-01 18:24 | 8 min | 31/31 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | not yet |
 | 000-1822-base-c8df9f0a093b | 01-01 18:24 | 62 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | not yet |
@@ -48,4 +49,3 @@ Nothing.
 | 007aao2-close-zavial | 01-01 18:20 | 5 min | 13/13 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | not yet |
 | 007abt-ww-heap-main-time | 01-01 18:17 | 36 s | 24/24 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | not yet |
 | 007abo-foam-r9k2 | 01-01 18:16 | 6 min | 32/32 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | not yet |
-| 007cc-face-texture | 01-01 18:16 | 5 min | 25/25 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | not yet |
