@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:00:56Z",
- "beat": "2027-01-01T21:33:05Z",
+ "beat": "2027-01-01T21:33:37Z",
  "free_gb": 182,
- "gpu_now": 23,
- "gpu_10min": 23,
+ "gpu_now": 74,
+ "gpu_10min": 25,
  "hold": null,
  "running": [
   {
@@ -20,19 +20,14 @@
   {
    "id": "007cl-mirror-diag",
    "since": "2027-01-01T21:33:05Z",
-   "stage": "claim",
-   "done": 0,
+   "stage": "pictures",
+   "done": 7,
    "total": 10,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "007cu-wavecheck-back-base",
-   "up": 0,
-   "parts": 1
-  },
   {
    "id": "007cv-wavecheck-back",
    "up": 0,
@@ -99,5 +94,5 @@
    "parts": 6
   }
  ],
- "upload_trouble": "git push: exit -15"
+ "upload_trouble": null
 }
