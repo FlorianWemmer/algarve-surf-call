@@ -1,20 +1,21 @@
 # Render farm
 
-Written 2027-01-01 18:53 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 18:54 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 18:53 | 188 GB | 63 %, 26 % | no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 18:54 | 189 GB | 36 %, 27 % | working |
 
-## Running (2)
+## Running (3)
 
-- **007ch-lip-two-b** 25 of 32, pictures, since 18:52, mac-metal-ae13
-- **007co-arrifana-dbg** 0 of 12, pictures, since 18:52, mac-metal-ae13
+- **007ch-lip-two-b** 32 of 32, commit, since 18:52, mac-metal-ae13
+- **007co-arrifana-dbg** 6 of 12, pictures, since 18:52, mac-metal-ae13
+- **007aao4-zoom-probe2** 0 of 5, pictures, since 18:54, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (0), in order
 
-1. 007aao4-zoom-probe2: 5 pictures, try 1, after: the claim could not be pushed
+Nothing.
 
 ## Pictures going up
 
