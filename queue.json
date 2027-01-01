@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T16:33:41Z",
+ "updated": "2027-01-01T16:34:13Z",
  "disk_free_gb": 207,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:33:41Z",
+   "beat": "2027-01-01T16:34:13Z",
    "free_gb": 207,
    "gpu_now": 7,
-   "gpu_10min": 25,
+   "gpu_10min": 26,
    "hold": null
   }
  ],
@@ -17,6 +17,32 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T16:33:57Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 10,
+   "ok": 2,
+   "total": 2,
+   "result": "2/2 ok, JOBS 6, adapter apple/metal-3",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "d59d69447b9135c9a73a29dc8be63bf3424f2a95",
+   "id": "007abd-ww-lab"
+  },
+  {
+   "at": "2027-01-01T16:33:55Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 15,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "0a6cb20590debf3ab87d8d907f7bc138a98c3aff",
+   "id": "007bp-sea-diag3"
+  },
   {
    "at": "2027-01-01T16:32:42Z",
    "worker": "mac-metal-ae13",

@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-01 16:33 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 16:34 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:33 | 207 GB | 7 %, 25 % | idle |
+| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:34 | 207 GB | 7 %, 26 % | idle |
 
 ## Running (0)
 
@@ -23,6 +23,8 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007abd-ww-lab | 01-01 16:33 | 10 s | 2/2 ok, JOBS 6, adapter apple/metal-3 | yes |
+| 007bp-sea-diag3 | 01-01 16:33 | 15 s | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s | yes |
 | 007abc-ww-partid | 01-01 16:32 | 20 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | yes |
 | 007abb-foam-alpha2 | 01-01 16:31 | 88 s | 51/51 ok, JOBS 6, adapter apple/metal-3, render mean 3.6 s | yes |
 | 007aan3-tube-r9y | 01-01 16:29 | 25 s | 10/10 ok, JOBS 6, adapter apple/metal-3, render mean 6.4 s | yes |
@@ -31,5 +33,3 @@ All up.
 | 007abb-ww-outline | 01-01 16:27 | 2 min | 28/28 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | yes |
 | 007bi-face-wall | 01-01 16:25 | 75 s | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
 | 007aba-foam-alpha1 | 01-01 16:24 | 90 s | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s | yes |
-| 007be-far3-fade-depth | 01-01 16:20 | 65 s | 22/22 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
-| 007aba-ww-lobes-e2 | 01-01 16:19 | 3 min | 62/62 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s | yes |
