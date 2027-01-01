@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:24:36Z",
- "free_gb": 166,
- "gpu_now": 74,
- "gpu_10min": 71,
+ "beat": "2027-01-01T23:25:11Z",
+ "free_gb": 167,
+ "gpu_now": 26,
+ "gpu_10min": 70,
  "hold": null,
  "running": [
-  {
-   "id": "000-0-2231-peel-wavecheck",
-   "since": "2027-01-01T22:57:20Z",
-   "stage": "commit",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "000-0-1-2315-sand",
    "since": "2027-01-01T23:18:07Z",
@@ -38,7 +29,7 @@
   {
    "id": "000-0-2258-t37-holes",
    "since": "2027-01-01T23:18:20Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 5,
    "total": 5,
    "large": false,
@@ -57,22 +48,36 @@
    "id": "000-0-2259z-foamlook-rhythm",
    "since": "2027-01-01T23:18:40Z",
    "stage": "pictures",
-   "done": 78,
+   "done": 98,
    "total": 112,
    "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-0-232224-xl-sea-rider-smear",
+   "since": "2027-01-01T23:24:49Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
    "id": "000-0-1-2248-lip-crater",
-   "up": 41,
+   "up": 51,
    "parts": 54
   },
   {
    "id": "000-0-1-2249-lip-cavity",
    "up": 0,
    "parts": 27
+  },
+  {
+   "id": "000-0-2231-peel-wavecheck",
+   "up": 0,
+   "parts": 5
   },
   {
    "id": "000-0-2258-aerial-v2",

@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-01T23:24:36Z",
- "disk_free_gb": 166,
+ "updated": "2027-01-01T23:25:11Z",
+ "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:24:36Z",
-   "free_gb": 166,
-   "gpu_now": 74,
-   "gpu_10min": 71,
+   "beat": "2027-01-01T23:25:11Z",
+   "free_gb": 167,
+   "gpu_now": 26,
+   "gpu_10min": 70,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-0-2231-peel-wavecheck",
-   "since": "2027-01-01T22:57:20Z",
-   "stage": "commit",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "000-0-1-2315-sand",
    "since": "2027-01-01T23:18:07Z",
@@ -47,7 +37,7 @@
   {
    "id": "000-0-2258-t37-holes",
    "since": "2027-01-01T23:18:20Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 5,
    "total": 5,
    "large": false,
@@ -68,31 +58,41 @@
    "id": "000-0-2259z-foamlook-rhythm",
    "since": "2027-01-01T23:18:40Z",
    "stage": "pictures",
-   "done": 78,
+   "done": 98,
    "total": 112,
    "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-0-232224-xl-sea-rider-smear",
+   "since": "2027-01-01T23:24:49Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
   {
-   "id": "000-0-0-232224-xl-sea-rider-smear",
-   "kind": "other",
-   "total": 1,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
-  {
    "id": "000-0-1-2323-reform-gate2",
    "kind": "pictures",
    "total": 69,
    "pictures": 68,
    "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-1-2325-lip-arc",
+   "kind": "pictures",
+   "total": 37,
+   "pictures": 35,
+   "large": false,
    "exclusive": false,
    "needs": [
     "metal"
@@ -322,7 +322,7 @@
  "uploading": [
   {
    "id": "000-0-1-2248-lip-crater",
-   "up": 41,
+   "up": 51,
    "parts": 54,
    "worker": "mac-metal-ae13"
   },
@@ -333,6 +333,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "000-0-2231-peel-wavecheck",
+   "up": 0,
+   "parts": 5,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "000-0-2258-aerial-v2",
    "up": 7,
    "parts": 17,
@@ -340,6 +346,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:24:44Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 1643,
+   "ok": 0,
+   "total": 0,
+   "result": "wavecheck, 7 cases",
+   "failed": null,
+   "parts": 5,
+   "uploaded": false,
+   "id": "000-0-2231-peel-wavecheck"
+  },
   {
    "at": "2027-01-01T23:18:40Z",
    "worker": "mac-metal-ae13",
@@ -843,19 +861,6 @@
    "uploaded": true,
    "commit": "40ae52e25c5d54e6ef340b9e400b804c92f843eb",
    "id": "000-220233-xl-age-main"
-  },
-  {
-   "at": "2027-01-01T22:04:33Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 264,
-   "ok": 92,
-   "total": 92,
-   "result": "92/92 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "8cee465ee3ed6aa73288e42dcf320d08e68c1cc8",
-   "id": "007fg-foamlook-7"
   }
  ]
 }
