@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:37:23Z",
+ "updated": "2027-01-01T23:37:57Z",
  "disk_free_gb": 150,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:37:23Z",
+   "beat": "2027-01-01T23:37:57Z",
    "free_gb": 150,
-   "gpu_now": 17,
-   "gpu_10min": 69,
+   "gpu_now": 51,
+   "gpu_10min": 70,
    "hold": null
   }
  ],
@@ -68,7 +68,7 @@
    "id": "000-0-1-2331-reform-split",
    "since": "2027-01-01T23:34:23Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 35,
    "total": 35,
    "large": false,
    "exclusive": false,
@@ -76,6 +76,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0-0-233720-xl-ride-grade-m",
+   "kind": "other",
+   "total": 1,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
   {
    "id": "000-0-1-2331-foamlook-grazing",
    "kind": "pictures",
@@ -330,14 +341,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-0-1-2302-cinema-shore3",
-   "up": 1,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T23:34:21Z",
@@ -348,7 +352,8 @@
    "result": "6/6 ok, JOBS 6, adapter apple/metal-3, render mean 30.2 s",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "a8c64163fcddc1c4811f7dcbfd666e9dc37b7194",
    "id": "000-0-1-2302-cinema-shore3"
   },
   {

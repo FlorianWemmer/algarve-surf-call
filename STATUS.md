@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:37 | 150 GB | 17 %, 69 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:37 | 150 GB | 51 %, 70 % | working |
 
 ## Running (6)
 
@@ -14,43 +14,44 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-1-2318-peel-c-gate** 66 of 66 LARGE, pictures, since 23:30, mac-metal-ae13
 - **000-0-1-2325-lip-arc** 37 of 37, shaders, since 23:30, mac-metal-ae13
 - **000-0-1-2330-lcol-main** 146 of 146 LARGE, pictures, since 23:32, mac-metal-ae13
-- **000-0-1-2331-reform-split** 3 of 35, pictures, since 23:34, mac-metal-ae13
+- **000-0-1-2331-reform-split** 35 of 35, pictures, since 23:34, mac-metal-ae13
 
-## Waiting (23), in order
+## Waiting (24), in order
 
-1. 000-0-1-2331-foamlook-grazing: 94 pictures LARGE
-2. 000-0-1-2335-tube-open: 32 pictures
-3. 000-0-1-2336-reform-lull: 16 pictures
-4. 000-0-1-2336-sand2: 19 pictures
-5. 000-0-1-2342-lip-arc-cav: 33 pictures
-6. 000-0-1-2350-shoulder-rise: 31 pictures
-7. 000-0-2300-shoulder-cuts2: other
-8. 000-0-2320-translate-film-ride4: other
-9. 000-0-2325-tube-flap: 5 pictures
-10. 000-2221-lcol-g: 90 pictures LARGE
-11. 000-2226-grey-meas: 30 pictures
-12. 000-2227-foamlook-8: 132 pictures LARGE
-13. 000-2236-cinema-barrels-m2235: 12 pictures
-14. 000-2237-cinema-film-m2235: 21 pictures
-15. 000-2310-barrel-ref-fine: other
-16. 000-2325-aerial-v2-film: 12 pictures
-17. 000-2327-lcol-shoulder: 54 pictures
-18. 000-2331-aerial-refs: 16 pictures
-19. 000-2335-peel-sections-gate: 64 pictures LARGE
-20. 000-2338-aerial-v2-gate: 90 pictures LARGE
-21. 000-2338-shoulder-rx-film: 1 pictures
-22. 007dn-holes-proof: 42 pictures
-23. 009-2217-shoulder-ids: 83 pictures LARGE
+1. 000-0-0-233720-xl-ride-grade-m: other
+2. 000-0-1-2331-foamlook-grazing: 94 pictures LARGE
+3. 000-0-1-2335-tube-open: 32 pictures
+4. 000-0-1-2336-reform-lull: 16 pictures
+5. 000-0-1-2336-sand2: 19 pictures
+6. 000-0-1-2342-lip-arc-cav: 33 pictures
+7. 000-0-1-2350-shoulder-rise: 31 pictures
+8. 000-0-2300-shoulder-cuts2: other
+9. 000-0-2320-translate-film-ride4: other
+10. 000-0-2325-tube-flap: 5 pictures
+11. 000-2221-lcol-g: 90 pictures LARGE
+12. 000-2226-grey-meas: 30 pictures
+13. 000-2227-foamlook-8: 132 pictures LARGE
+14. 000-2236-cinema-barrels-m2235: 12 pictures
+15. 000-2237-cinema-film-m2235: 21 pictures
+16. 000-2310-barrel-ref-fine: other
+17. 000-2325-aerial-v2-film: 12 pictures
+18. 000-2327-lcol-shoulder: 54 pictures
+19. 000-2331-aerial-refs: 16 pictures
+20. 000-2335-peel-sections-gate: 64 pictures LARGE
+21. 000-2338-aerial-v2-gate: 90 pictures LARGE
+22. 000-2338-shoulder-rx-film: 1 pictures
+23. 007dn-holes-proof: 42 pictures
+24. 009-2217-shoulder-ids: 83 pictures LARGE
 
 ## Pictures going up
 
-- 000-0-1-2302-cinema-shore3: 1 of 6 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0-1-2302-cinema-shore3 | 01-01 23:34 | 4 min | 6/6 ok, JOBS 6, adapter apple/metal-3, render mean 30.2 s | not yet |
+| 000-0-1-2302-cinema-shore3 | 01-01 23:34 | 4 min | 6/6 ok, JOBS 6, adapter apple/metal-3, render mean 30.2 s | yes |
 | 000-0-2259-shoulder-ease | 01-01 23:32 | 13 min | 80/80 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s | yes |
 | 000-0-1-2321-reform-gate | 01-01 23:30 | 12 min | 65/65 ok, JOBS 6, adapter apple/metal-3, render mean 8.3 s | yes |
 | 000-0-2259z-foamlook-rhythm | 01-01 23:30 | 11 min | 112/112 ok, JOBS 6, adapter apple/metal-3, render mean 8.0 s | yes |
