@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T21:53:59Z",
+ "updated": "2027-01-01T21:54:38Z",
  "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T21:53:59Z",
+   "beat": "2027-01-01T21:54:38Z",
    "free_gb": 189,
-   "gpu_now": 84,
+   "gpu_now": 17,
    "gpu_10min": 62,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "007cq-rider-smear-gate",
    "since": "2027-01-01T21:52:42Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 20,
    "total": 20,
    "large": false,
@@ -25,41 +25,42 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-2158-vivid-95",
-   "since": "2027-01-01T21:52:51Z",
-   "stage": "pictures",
-   "done": 10,
-   "total": 10,
+   "id": "007ff-foamlook-6",
+   "since": "2027-01-01T21:52:54Z",
+   "stage": "commit",
+   "done": 60,
+   "total": 60,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007ff-foamlook-6",
-   "since": "2027-01-01T21:52:54Z",
+   "id": "000-2201-ride-grade-m-translate",
+   "since": "2027-01-01T21:54:18Z",
    "stage": "pictures",
-   "done": 19,
-   "total": 60,
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
-  {
-   "id": "000-2201-ride-grade-m-translate",
-   "kind": "other",
-   "total": 1,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  }
- ],
+ "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T21:54:12Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 81,
+   "ok": 10,
+   "total": 10,
+   "result": "10/10 ok, JOBS 6, adapter apple/metal-3, render mean 7.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "b9fd391b8f6369dc9c8a53ccd33e9805c25ddb6c",
+   "id": "000-2158-vivid-95"
+  },
   {
    "at": "2027-01-01T21:52:51Z",
    "worker": "mac-metal-ae13",
@@ -566,19 +567,6 @@
    "uploaded": true,
    "commit": "1250aad5e79bf69c934a2fa7f0145838d45cc10e",
    "id": "007ci-face-chop"
-  },
-  {
-   "at": "2027-01-01T19:28:46Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 124,
-   "ok": 11,
-   "total": 11,
-   "result": "11/11 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "fbcece0fd28914dca79fca842028f186796ba251",
-   "id": "007cr-arrifana-dbg15"
   }
  ]
 }
