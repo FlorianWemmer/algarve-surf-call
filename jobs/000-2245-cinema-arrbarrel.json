@@ -1,0 +1,42 @@
+{
+ "note": "Cinema critic: the Zavial barrel of the film that starts at Arrifana (frames 280-330 of 000-2206 full/phone/arrifana: hole in the face at the shoulder, opaque white curtain slabs), every frame kept (0.1 s of film, 0.058 s of wave), main 864d3888 and main 073c64a1, each + film hooks. Phone dpr 2, raw only, JS only. For shoulder-hole, real-barrels and cinema-critic-2.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "cine-base-arrbarrel-phone",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 360,
+    "step": 100,
+    "keep": true
+   },
+   "out": "base/arrbarrel/phone/arrifana.png"
+  },
+  {
+   "name": "cine-m2235-arrbarrel-phone",
+   "build": [
+    "d1cb5844708b79674c0eb30baf26f899c742c8bd"
+   ],
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 360,
+    "step": 100,
+    "keep": true
+   },
+   "out": "m2235/arrbarrel/phone/arrifana.png"
+  }
+ ]
+}
