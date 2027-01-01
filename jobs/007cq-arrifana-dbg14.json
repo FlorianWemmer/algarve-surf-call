@@ -1,0 +1,23 @@
+{
+ "note": "Shape builder: the Arrifana crease (critic #8), step 3: debug 14 (group, outer bank shift, db) on Arrifana at 0 s. Debug build. Raw only, 1 render.",
+ "defaults": {
+  "build": [
+   "04ff7acabf9db4893b184f678c3eb6bee489fb05"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400,
+  "webp": true
+ },
+ "jobs": [
+  {
+   "name": "arr3-at0.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/arrifana-at0.0.png"
+  }
+ ]
+}
