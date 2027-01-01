@@ -1,0 +1,43 @@
+{
+ "note": "Shape builder: debug 12 A/B/C (78f4ba4 053dabb d1a900f): the change of each height term of unfolded() and of receiverAt over 5 cm across the crest, across S8 on the close Zavial face. Raw only, 3 views.",
+ "defaults": {
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "partsA-zavclose-at-0.5",
+   "build": [
+    "78f4ba46e9a574c6e613c95ce2fa945ae82cea91"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -0.5,
+   "out": "close/zavial-at-0.5.png"
+  },
+  {
+   "name": "partsB-zavclose-at-0.5",
+   "build": [
+    "053dabb6ef78e207d3aa6e59013a919ec5a507ad"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -0.5,
+   "out": "close/zavial-at-0.5.png"
+  },
+  {
+   "name": "partsC-zavclose-at-0.5",
+   "build": [
+    "d1a900f3cffa842e8171fbcdebb9d3fe039cc9e0"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -0.5,
+   "out": "close/zavial-at-0.5.png"
+  }
+ ]
+}
