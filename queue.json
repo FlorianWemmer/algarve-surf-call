@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:18:57Z",
+ "updated": "2027-01-01T22:19:29Z",
  "disk_free_gb": 179,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:18:57Z",
+   "beat": "2027-01-01T22:19:29Z",
    "free_gb": 179,
-   "gpu_now": 11,
-   "gpu_10min": 46,
+   "gpu_now": 16,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "000-2210-cinema-barrels-base",
    "since": "2027-01-01T22:13:01Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 10,
    "large": false,
    "exclusive": false,
