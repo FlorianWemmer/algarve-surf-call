@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:15:54Z",
+ "updated": "2027-01-01T23:16:31Z",
  "disk_free_gb": 170,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:15:54Z",
+   "beat": "2027-01-01T23:16:31Z",
    "free_gb": 170,
-   "gpu_now": 80,
-   "gpu_10min": 62,
+   "gpu_now": 43,
+   "gpu_10min": 63,
    "hold": null
   }
  ],
@@ -58,7 +58,7 @@
    "id": "000-0-2258-aerial-v2",
    "since": "2027-01-01T23:11:06Z",
    "stage": "pictures",
-   "done": 105,
+   "done": 133,
    "total": 133,
    "large": true,
    "exclusive": false,
@@ -118,6 +118,17 @@
    "exclusive": false,
    "needs": [
     "metal"
+   ]
+  },
+  {
+   "id": "000-0-2320-translate-film-ride4",
+   "kind": "other",
+   "total": 1,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
    ]
   },
   {
@@ -242,6 +253,17 @@
    ]
   },
   {
+   "id": "000-2321-reform-gate",
+   "kind": "pictures",
+   "total": 65,
+   "pictures": 64,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "007dn-holes-proof",
    "kind": "pictures",
    "total": 43,
@@ -256,7 +278,7 @@
  "uploading": [
   {
    "id": "000-0-1-2308-reform-track",
-   "up": 0,
+   "up": 12,
    "parts": 33,
    "worker": "mac-metal-ae13"
   }
