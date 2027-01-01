@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:15:16Z",
+ "updated": "2027-01-01T23:15:54Z",
  "disk_free_gb": 170,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:15:16Z",
+   "beat": "2027-01-01T23:15:54Z",
    "free_gb": 170,
-   "gpu_now": 74,
+   "gpu_now": 80,
    "gpu_10min": 62,
    "hold": null
   }
@@ -45,19 +45,9 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-1-2308-reform-track",
-   "since": "2027-01-01T23:09:43Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2312-lip-cav2",
    "since": "2027-01-01T23:09:43Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 35,
    "total": 35,
    "large": false,
@@ -68,25 +58,24 @@
    "id": "000-0-2258-aerial-v2",
    "since": "2027-01-01T23:11:06Z",
    "stage": "pictures",
-   "done": 41,
+   "done": 105,
    "total": 133,
    "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-0-231500-xl-foamlook-c3m",
+   "since": "2027-01-01T23:15:24Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-0-231500-xl-foamlook-c3m",
-   "kind": "other",
-   "total": 1,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
   {
    "id": "000-0-1-2315-sand",
    "kind": "pictures",
@@ -266,31 +255,25 @@
  ],
  "uploading": [
   {
-   "id": "000-0-2252-shoulder-gate",
-   "up": 4,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-2246-aerial-film",
-   "up": 13,
-   "parts": 15,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-225757-xl-sea-seethrough",
+   "id": "000-0-1-2308-reform-track",
    "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-0-225757-xl-sea-seethrough",
-   "up": 0,
-   "parts": 1,
+   "parts": 33,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:15:24Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 341,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 55.0 s",
+   "failed": null,
+   "parts": 33,
+   "uploaded": false,
+   "id": "000-0-1-2308-reform-track"
+  },
   {
    "at": "2027-01-01T23:11:06Z",
    "worker": "mac-metal-ae13",
@@ -300,7 +283,8 @@
    "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 6.7 s",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "0e77f80210da780ccb0019d243e2c086a9b9082c",
    "id": "000-0-2252-shoulder-gate"
   },
   {
@@ -312,7 +296,8 @@
    "result": "1/1 ok, JOBS 6, adapter ?/?",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "516c4dffb4a25f045a98b3cedf893975c585e77c",
    "id": "000-0-0-225757-xl-sea-seethrough"
   },
   {
@@ -324,7 +309,8 @@
    "result": "1/1 ok, JOBS 6, adapter ?/?",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "a328178cd9a1865e26c4596645565450cebea099",
    "id": "000-0-225757-xl-sea-seethrough"
   },
   {
@@ -362,7 +348,8 @@
    "result": "8/8 ok, JOBS 6, adapter apple/metal-3, render mean 34.6 s",
    "failed": null,
    "parts": 15,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "4c6ee2a7ff81b4ae9eeb1e927bf4daede469c7b9",
    "id": "000-0-2246-aerial-film"
   },
   {
@@ -793,19 +780,6 @@
    "uploaded": true,
    "commit": "87eeab63a1c8e2f1f36ae420454598b808cd5714",
    "id": "007cq-rider-smear-gate"
-  },
-  {
-   "at": "2027-01-01T21:54:38Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 104,
-   "ok": 60,
-   "total": 60,
-   "result": "60/60 ok, JOBS 6, adapter apple/metal-3, render mean 4.8 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "7a1219af6df65c2c1a4ed38817de7261d9e85f04",
-   "id": "007ff-foamlook-6"
   }
  ]
 }
