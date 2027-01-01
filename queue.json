@@ -1,33 +1,31 @@
 {
- "updated": "2027-01-01T21:25:37Z",
+ "updated": "2027-01-01T21:26:28Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:25:37Z",
+   "beat": "2027-01-01T21:26:28Z",
    "free_gb": 183,
    "gpu_now": 0,
    "gpu_10min": 1,
    "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "000-2131-ride-grade-translate",
-   "kind": "other",
+   "since": "2027-01-01T21:26:09Z",
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
-   "pictures": 0,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "cpu"
-   ],
-   "note": "try 1, after: Net: git push: error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408 send-pack: unexpected disconnec"
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [
   {
    "id": "007cj2-lip-two-main2",
