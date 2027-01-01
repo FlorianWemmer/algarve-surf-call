@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:05:49Z",
- "disk_free_gb": 171,
+ "updated": "2027-01-01T23:06:29Z",
+ "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:05:49Z",
-   "free_gb": 171,
-   "gpu_now": 67,
-   "gpu_10min": 77,
+   "beat": "2027-01-01T23:06:29Z",
+   "free_gb": 172,
+   "gpu_now": 26,
+   "gpu_10min": 76,
    "hold": null
   }
  ],
@@ -48,7 +48,7 @@
    "id": "000-0-2246-aerial-film",
    "since": "2027-01-01T23:04:37Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 8,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-2252-shoulder-gate",
    "since": "2027-01-01T23:04:37Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 30,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -67,8 +67,8 @@
   {
    "id": "000-0-225757-xl-sea-seethrough",
    "since": "2027-01-01T23:04:43Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -275,20 +275,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-0-2230-aerial-lines",
-   "up": 12,
-   "parts": 23,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-2239-shoulder-cuts",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T23:04:40Z",
@@ -312,7 +299,8 @@
    "result": "210/210 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
    "failed": null,
    "parts": 23,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "299ea1b3772c4dc53b673ae0538f818a3da64620",
    "id": "000-0-2230-aerial-lines"
   },
   {
@@ -324,7 +312,8 @@
    "result": "37/37 ok, JOBS 6, adapter apple/metal-3",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "e943a6c66a915e1087dc299d2992f2183ddde81e",
    "id": "000-0-2239-shoulder-cuts"
   },
   {
