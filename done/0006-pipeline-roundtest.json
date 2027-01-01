@@ -7,5 +7,6 @@
  "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s; check: gpu/pipeline-roundtest ok",
  "failed": null,
  "parts": 6,
- "uploaded": false
+ "uploaded": true,
+ "commit": "c7eddfd153b6a9dd6f7e7eb77945a66a968f6310"
 }
