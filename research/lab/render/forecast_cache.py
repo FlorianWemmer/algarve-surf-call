@@ -13,6 +13,17 @@ from pathlib import Path
 KEEP = 40                                                       # newest results kept, a few MB each
 
 
+def plain(x):
+    """The same text for the same content: learn.corrections() fills one table in the order of a set, another every run."""
+    if isinstance(x, dict):
+        return "{" + ",".join(sorted(f"{plain(k)}:{plain(v)}" for k, v in x.items())) + "}"
+    if isinstance(x, (set, frozenset)):
+        return "s(" + ",".join(sorted(map(plain, x))) + ")"
+    if isinstance(x, (list, tuple)):
+        return type(x).__name__ + "[" + ",".join(map(plain, x)) + "]"
+    return f"{type(x).__name__} {x!r}"
+
+
 def install(model):
     where = os.environ.get("FORECAST_CACHE", "")
     if where == "0":
@@ -26,7 +37,7 @@ def install(model):
     def kept(raw=None, corr=None, **options):
         if raw is None or options:
             return run(raw, corr, **options)
-        given = pickle.dumps((raw, corr), 5)
+        given = pickle.dumps(raw, 5) + plain(corr).encode("utf-8")
         file = folder / f"{hashlib.sha256(made_of.digest() + given).hexdigest()}.pickle"
         try:
             out = pickle.loads(file.read_bytes())
@@ -35,7 +46,7 @@ def install(model):
         except (OSError, EOFError, pickle.UnpicklingError):
             pass
         out = run(raw, corr)
-        if pickle.dumps((raw, corr), 5) == given:
+        if pickle.dumps(raw, 5) + plain(corr).encode("utf-8") == given:
             try:
                 folder.mkdir(parents=True, exist_ok=True)
                 with tempfile.NamedTemporaryFile(dir=folder, suffix=".part", delete=False) as f:

@@ -11,7 +11,7 @@ device does fly, and opens the map of the coast, as the walk before did.
 A beach that never reports, a page that gives up on its 3D view, or a beach that was not visited is an error, never a
 shorter list. `check` compares with the old walk: python research/lab/gpu/collect.py THREE_MODULE (about 5 minutes).
 """
-import asyncio, os, sys, threading, time
+import asyncio, json, os, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mimetypes import guess_type
 from pathlib import Path
@@ -151,4 +151,6 @@ def collect(wgsl, three, html=None, pages=None):
     beaches = sorted(p.stem for p in (web / "land").glob("*.webp"))
     pages = pages or int(os.environ.get("COLLECT_PAGES") or max(1, min(6, (os.cpu_count() or 4) // 2)))
     found = asyncio.run(gather(html.encode("utf-8"), web, three, beaches, pages))
-    return {wgsl.key(v, f, d): (v, f, d) for v, f, d in found}
+    # key() goes through the source letter by letter, 11 s for what all pages have seen: once per shader is enough.
+    once = {(v, f, json.dumps(d)): (v, f, d) for v, f, d in found}
+    return {wgsl.key(v, f, d): (v, f, d) for v, f, d in once.values()}
