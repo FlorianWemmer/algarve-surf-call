@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T16:12:09Z",
- "beat": "2027-01-01T16:16:39Z",
+ "beat": "2027-01-01T16:17:17Z",
  "free_gb": 210,
- "gpu_now": 29,
- "gpu_10min": 15,
+ "gpu_now": 26,
+ "gpu_10min": 20,
  "hold": null,
  "running": [
   {
    "id": "007aba-ww-lobes-e2",
    "since": "2027-01-01T16:15:57Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 34,
    "total": 62,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
  "uploading": [
   {
    "id": "007aay-ww-lobes-e2",
-   "up": 3,
+   "up": 5,
    "parts": 11
   },
   {
