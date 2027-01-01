@@ -5,25 +5,25 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:00 | 21:38 | 182 GB | 24 %, 37 % | stopped |
+| mac-metal-ae13 | metal | 2027-01-01 21:38 | 21:38 | 182 GB | None %, None % | working |
 
-## Running (0)
+## Running (1)
+
+- **007fe-foamlook-5** 0 of 60, prepare, since 21:38, mac-metal-ae13
+
+## Waiting (0), in order
 
 Nothing.
 
-## Waiting (1), in order
-
-1. 007fe-foamlook-5: 60 pictures
-
 ## Pictures going up
 
-- 007cu2-wavecheck-back-base: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 007cu2-wavecheck-back-base | 01-01 21:38 | 2 min | wavecheck, 7 cases | not yet |
+| 007cu2-wavecheck-back-base | 01-01 21:38 | 2 min | wavecheck, 7 cases | yes |
 | 007cv2-wavecheck-back | 01-01 21:36 | 11 s | wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first | yes |
 | 007acc-foam-lean-small | 01-01 21:35 | 3 s | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 6.0 s | yes |
 | 007cl-mirror-diag | 01-01 21:34 | 67 s | 10/10 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | yes |

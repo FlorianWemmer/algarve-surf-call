@@ -1,40 +1,32 @@
 {
- "updated": "2027-01-01T21:38:05Z",
+ "updated": "2027-01-01T21:38:09Z",
  "disk_free_gb": 182,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
-   "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:38:05Z",
+   "since": "2027-01-01T21:38:07Z",
+   "beat": "2027-01-01T21:38:09Z",
    "free_gb": 182,
-   "gpu_now": 24,
-   "gpu_10min": 37,
-   "hold": "stopped"
+   "gpu_now": null,
+   "gpu_10min": null,
+   "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "007fe-foamlook-5",
-   "kind": "pictures",
+   "since": "2027-01-01T21:38:09Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 60,
-   "pictures": 60,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  }
- ],
- "uploading": [
-  {
-   "id": "007cu2-wavecheck-back-base",
-   "up": 0,
-   "parts": 1,
    "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T21:38:01Z",
@@ -45,7 +37,8 @@
    "result": "wavecheck, 7 cases",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "c539d47d3f98420f0e9d9100e0c3c7bcaaaf858c",
    "id": "007cu2-wavecheck-back-base"
   },
   {
