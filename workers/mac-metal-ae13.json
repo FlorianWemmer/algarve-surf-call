@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T17:11:10Z",
+ "beat": "2027-01-01T17:11:45Z",
  "free_gb": 200,
  "gpu_now": 0,
- "gpu_10min": 30,
+ "gpu_10min": 28,
  "hold": null,
  "running": [],
  "uploading": [
   {
    "id": "007aan6-tube-s2e",
-   "up": 1,
+   "up": 4,
    "parts": 7
   },
   {
