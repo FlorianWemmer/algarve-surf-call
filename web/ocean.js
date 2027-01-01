@@ -1658,7 +1658,13 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
     float age=(slope+(bank-d)*rate)*sqrt(9.81/face)/omega;
     // The front of the bore turns into the open face over some ten metres of
     // crest. As quick as the lip, the step would run down to the flat water.
-    float developed=mix(smoothstep(-1.2,2.1,seam),1.,settled)*smoothstep(1.5,2.55,age);
+    // It develops as the age passes 1.5 to 2.55, over at least 4 m of water: near the crest the age moves by up to
+    // (1+|cos phase|) rate sqrt(g/face)/omega a metre, .57 at Arrifana, and its 1.05 then fell within 1.8 m, a row of
+    // the far sea. The approach dropped from .99 to .3 and the profile jumped with it from one row to the next, a dark
+    // crease along the shoulder where the surfers sit (the realism critic's #8, phone Arrifana, -5.9 L*; farm debugs
+    // 007co-cr: the energy term alone, at db 5).
+    float ageWindow=max(1.05,4.*(1.+abs(peak))*rate*sqrt(9.81/face)/omega);
+    float developed=mix(smoothstep(-1.2,2.1,seam),1.,settled)*smoothstep(2.025-.5*ageWindow,2.025+.5*ageWindow,age);
     // sin(phase) also vanishes at the trough. Keep its depth unchanged.
     float approach=smoothstep(-10.,-.75,age)*(1.-developed)*smoothstep(-.85,-.12,peak)
        *smoothstep(.04,.55,activeRoller)*(1.-smoothstep(12.,34.,abs(db)));

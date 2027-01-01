@@ -1680,6 +1680,28 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
     assert.ok(R>=.3);
   }
 }
+// The face develops as its age passes 1.5 to 2.55 (unfolded()), over at least 4 m of water wherever the age moves fast:
+// with the window fixed in age it fell within 1.8 m at Arrifana, a row of the far sea, and drew a crease along the
+// shoulder (critic #8). Along a crest passing a bank, for swells of 8 to 16 s and faces of .8 to 4 m, the share
+// developed never rises by more than .38 over a metre (it rose by all of it before), and where the age moves slowly
+// the window is the old one.
+{
+  const ocean=fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
+  assert.ok(ocean.includes('float ageWindow=max(1.05,4.*(1.+abs(peak))*rate*sqrt(9.81/face)/omega);')
+    && ocean.includes('smoothstep(2.025-.5*ageWindow,2.025+.5*ageWindow,age);'),'the age window of developed');
+  const ss=(a,b,x)=>{ const v=Math.min(Math.max((x-a)/(b-a),0),1); return v*v*(3-2*v); };
+  for (const T of [8,12,16]) for (const face of [.8,1.5,2.5,4]) for (const depth of [3,6,10]) {
+    const omega=2*Math.PI/T; let k=omega*omega/9.81; for (let i=0;i<40;i++) k=omega*omega/(9.81*Math.tanh(k*depth));
+    for (const inc of [.4,.7,1]) for (const phase0 of [-1.5,-.5,0,.5,1.5]) {
+      const rate=k*inc, C=Math.sqrt(9.81/face)/omega;
+      const dev=d=>{ const phase=phase0-rate*d, peak=Math.cos(phase), age=(Math.sin(phase)-d*rate)*C,
+        w=Math.max(1.05,4*(1+Math.abs(peak))*rate*C); return ss(2.025-.5*w,2.025+.5*w,age); };
+      for (let d=-30;d<30;d+=.05) assert.ok(Math.abs(dev(d+1)-dev(d))<=.38,`developed jumps at T ${T}, face ${face}, d ${d}`);
+    }
+  }
+  const w=(rate,face,omega)=>Math.max(1.05,4*2*rate*Math.sqrt(9.81/face)/omega);
+  assert.ok(w(.005,3,2*Math.PI/12)===1.05);
+}
 // The rows ahead of a throwing crest (onCrest(), overturnRows): in order everywhere, the one on the crest stays on it,
 // at least three times as many where the nose turns (.17 to .33 faces ahead at rest), never under .7 as many.
 {
