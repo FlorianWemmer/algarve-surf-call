@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-01 19:55 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 19:56 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:55 | 185 GB | 0 %, 0 % | idle |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:56 | 185 GB | 0 %, 0 % | working |
 
-## Running (0)
+## Running (1)
+
+- **007cj-face-rough** 0 of 17, pictures, since 19:56, mac-metal-ae13
+
+## Waiting (0), in order
 
 Nothing.
-
-## Waiting (1), in order
-
-1. 007cj-face-rough: 16 pictures, try 1, after: the claim could not be pushed
 
 ## Pictures going up
 

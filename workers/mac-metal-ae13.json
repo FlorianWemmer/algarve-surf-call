@@ -2,12 +2,22 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:55:35Z",
+ "beat": "2027-01-01T19:56:17Z",
  "free_gb": 185,
  "gpu_now": 0,
  "gpu_10min": 0,
  "hold": null,
- "running": [],
+ "running": [
+  {
+   "id": "007cj-face-rough",
+   "since": "2027-01-01T19:56:05Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 17,
+   "large": false,
+   "exclusive": false
+  }
+ ],
  "uploading": [
   {
    "id": "000-1946-light-v4-morning",
