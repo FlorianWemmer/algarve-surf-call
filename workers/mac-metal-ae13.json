@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:54:55Z",
- "free_gb": 152,
- "gpu_now": 58,
+ "beat": "2027-01-01T23:55:35Z",
+ "free_gb": 151,
+ "gpu_now": 82,
  "gpu_10min": 50,
  "hold": null,
  "running": [
@@ -29,7 +29,7 @@
   {
    "id": "000-0-1-2350-lip-curtain",
    "since": "2027-01-01T23:52:06Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 34,
    "total": 34,
    "large": false,
@@ -57,7 +57,7 @@
    "id": "000-0-1-2350-shoulder-rise",
    "since": "2027-01-01T23:53:30Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 21,
    "total": 42,
    "large": false,
    "exclusive": false
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "000-0-1-2336-reform-lull",
-   "up": 89,
+   "up": 98,
    "parts": 149
   },
   {
