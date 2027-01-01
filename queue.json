@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:48:16Z",
+ "updated": "2027-01-01T22:48:59Z",
  "disk_free_gb": 163,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:48:16Z",
+   "beat": "2027-01-01T22:48:59Z",
    "free_gb": 163,
-   "gpu_now": 76,
-   "gpu_10min": 70,
+   "gpu_now": 40,
+   "gpu_10min": 71,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-0-2233-peel-chase",
    "since": "2027-01-01T22:40:40Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 10,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -55,16 +55,6 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-2300-foam-front",
-   "since": "2027-01-01T22:47:38Z",
-   "stage": "pictures",
-   "done": 32,
-   "total": 42,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-2217-shoulder-ids",
    "since": "2027-01-01T22:47:57Z",
    "stage": "pictures",
@@ -73,20 +63,19 @@
    "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2219-lip-shoulder-gate",
+   "since": "2027-01-01T22:48:36Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 90,
+   "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-2219-lip-shoulder-gate",
-   "kind": "pictures",
-   "total": 90,
-   "pictures": 90,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-2221-lcol-g",
    "kind": "pictures",
@@ -256,12 +245,30 @@
  "uploading": [
   {
    "id": "000-0-2235-peel-beliche",
-   "up": 0,
+   "up": 12,
    "parts": 16,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2300-foam-front",
+   "up": 0,
+   "parts": 5,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T22:48:31Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 53,
+   "ok": 42,
+   "total": 42,
+   "result": "42/42 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
+   "failed": null,
+   "parts": 5,
+   "uploaded": false,
+   "id": "000-0-2300-foam-front"
+  },
   {
    "at": "2027-01-01T22:47:46Z",
    "worker": "mac-metal-ae13",
@@ -767,19 +774,6 @@
    "uploaded": true,
    "commit": "b770114db687a50d9ea1a6da824a2876319c32d7",
    "id": "000-2150-film-pairs"
-  },
-  {
-   "at": "2027-01-01T21:42:07Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 117,
-   "ok": 61,
-   "total": 61,
-   "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "1a9b0cc6c965f0d2a4e20330933d67498b8aa27b",
-   "id": "007aao10-s5m"
   }
  ]
 }
