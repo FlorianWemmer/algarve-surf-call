@@ -7,16 +7,17 @@
 | [Tue 29 Dec](days/2026-12-29/README.md) | 2.1 m 13 s NW | 9 km/h E | Beliche 16:00–17:35 | Arrifana 1.9 m, Tonel 2.5 m |
 | [Wed 30 Dec](days/2026-12-30/README.md) | 1.7 m 13 s NW | 3 km/h NW | Arrifana 16:00–17:35 | – |
 | [Thu 31 Dec](days/2026-12-31/README.md) | 2.3 m 13 s NW | 23 km/h N | Cabanas Velhas 16:00–17:35 | – |
-| [Fri 1 Jan](days/2027-01-01/README.md) | 3.5 m 15 s NW | 14 km/h NW | Cabanas Velhas 13:00–17:35 | – |
+| [Fri 1 Jan](days/2027-01-01/README.md) | 3.5 m 15 s NW | 13 km/h NW | Cabanas Velhas 13:00–17:35 | – |
+| [Sat 2 Jan](days/2027-01-02/README.md) | 3.1 m 13 s NW | 24 km/h W | Barranco 13–15h | – |
 
 ## Size corrections learned so far
 
 - Cabanas Velhas: +35%
-- Zavial: +34%
-- Zavial point: +28%
+- Zavial: +33%
+- Zavial point: +27%
 - Mareta: -27%
 - Martinhal: -22%
-- Beliche: +22%
+- Beliche: +21%
 - Praia da Rocha: +8%
 - Meia Praia: +7%
 - Barranco: +6%
@@ -25,5 +26,5 @@
 - Burgau: +6%
 - Porto de Mós: +6%
 - Vau: +6%
-- Tonel: +5%
+- Tonel: +4%
 - Arrifana: +4%
