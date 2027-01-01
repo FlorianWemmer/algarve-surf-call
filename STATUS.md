@@ -1,16 +1,16 @@
 # Render farm
 
-Written 2027-01-01 16:02 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 16:03 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 15:49 | 16:02 | 210 GB | 58 %, 36 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 15:49 | 16:03 | 209 GB | 83 %, 37 % | working |
 
 ## Running (2)
 
 - **007aaz-foam-e2-relief-shore** 42 of 42, shaders, since 15:59, mac-metal-ae13
-- **007aay-ww-lobes-e2** 26 of 44, pictures, since 16:00, mac-metal-ae13
+- **007aay-ww-lobes-e2** 28 of 44, pictures, since 16:00, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -18,7 +18,7 @@ Nothing.
 
 ## Pictures going up
 
-- 007aam9-tube-r9x: 1 of 4 parts
+- 007aam9-tube-r9x: 3 of 4 parts
 - 007le-lip-tube3-midlab: 0 of 1 parts
 - 007lf-lip-span: 0 of 2 parts
 - 007ld-ww-r7b: 0 of 9 parts
