@@ -205,7 +205,7 @@ const good = (i = S.day) => once('good' + i + '|' + crew.indexOf(profile), () =>
 });
 // Every good beach of the day failed its check (intermediate on 31 Dec 2026: Praia da Rocha closing out at 12:59, Porto de Mós at 16:05): no best of the day,
 // not on the picture, the tile of the day, the setup or a beach page. The picture says so, a line for each look, and the next good day (florian-ui-agent, 31 Dec 2026).
-const shut = (i = S.day) => { const b = good(i)[0]; return !!b && failed(i, b); };
+const shut = (i = S.day) => { const g = good(i), b = g[0]; return !!b && (failed(i, b) || b.score < FAIR && g.some(r => failed(i, r))); };      // also when what is left is under FAIR (advanced, 1 Jan 2027: Cabanas Velhas closing, Barranco at 3.0)
 // The beach that led the day before its check failed, and why: {spot, x}, or null. Of several that failed the one
 // seen last, for that look made the first beach plan B (Meia Praia and Praia da Rocha on 31 Dec 2026).
 const dropped = (i = S.day) => {

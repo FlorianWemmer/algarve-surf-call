@@ -23,6 +23,7 @@ const page = path.resolve(process.argv[2] || path.join(__dirname, "../web/index.
 const WAIT_MS = +(process.env.PAGE_CHECK_WAIT_MS || 6000);   // after load: the call is drawn at once, the 3D scene follows
 const LIMIT_MS = +(process.env.PAGE_CHECK_LIMIT_MS || 60000); // one case, from the start of Chrome: how long we watch at most
 const inCI = !!process.env.GITHUB_ACTIONS;
+const FAIR = +((fs.readFileSync(path.join(__dirname, "../web/app.js"), "utf8").match(/const FAIR = ([\d.]+)/) || [])[1] || 3.5);      // the page calls no beach under this the best, nor plan B
 
 function chrome() {
   const named = [process.env.CHROME, "google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome",
@@ -205,7 +206,7 @@ function seen(c, x) {
     if (now.lines.some(l => /^Closing out|No plan B/.test(l))) bad.push(`a look at another tide warns on the picture: ${now.lines.join(" / ")} ${at}`);
     if (!now.lines.some(l => /^Closed out at/.test(l))) bad.push(`the picture does not say plainly what was seen: ${now.lines.join(" / ") || "no line"} ${at}`);
     if (mine && /Closing out/.test(mine.seen)) bad.push(`the row says Closing out for a look at another tide ${at}`);
-  } else if (base.rows.filter(r => !r.own && r.score && !/Closing out/.test(r.seen)).length > 1) {      // a beach already seen closing cannot take over (intermediate, 31 Dec 2026: Praia da Rocha at 12:59, then Porto de Mós)
+  } else if (base.rows.filter(r => !r.own && +r.score >= FAIR && !/Closing out/.test(r.seen)).length > 1) {      // a beach seen closing, or one under FAIR, cannot take over (intermediate, 31 Dec 2026: Praia da Rocha, then Porto de Mós; advanced, 1 Jan 2027: Barranco 3.0)
     if (!first || first.spot === x.spot) bad.push(`a closing look at the session's tide kept ${x.name} first ${at}`);
     else {
       if (now.title !== first.name) bad.push(`the picture says ${now.title}, the first row ${first.name} ${at}`);
