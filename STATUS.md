@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-01 22:26 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:27 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:26 | 165 GB | 95 %, 54 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:27 | 168 GB | 95 %, 56 % | working |
 
 ## Running (3)
 
 - **000-2206-cinema-film-base** 21 of 21, pictures, since 22:12, mac-metal-ae13
-- **000-2210-cinema-barrels-base** 6 of 10, pictures, since 22:13, mac-metal-ae13
-- **000-2212-cinema-frame** 19 of 28, pictures, since 22:13, mac-metal-ae13
+- **000-2210-cinema-barrels-base** 8 of 10, pictures, since 22:13, mac-metal-ae13
+- **000-2212-cinema-frame** 23 of 28, pictures, since 22:13, mac-metal-ae13
 
 ## Waiting (14), in order
 
@@ -25,10 +25,10 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 8. 000-2222-lcol-gate: 150 pictures LARGE
 9. 000-2222-lipcolour2: 24 pictures
 10. 000-2226-grey-meas: 30 pictures
-11. 007acg-foam-as-debug: 12 pictures
-12. 007cy-translate-peel: other
-13. 007dn-holes-proof: 42 pictures
-14. 007fh-foamlook-8: 132 pictures LARGE
+11. 000-2227-foamlook-8: 132 pictures LARGE
+12. 007acg-foam-as-debug: 12 pictures
+13. 007cy-translate-peel: other
+14. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
