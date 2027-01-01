@@ -47,6 +47,7 @@ Settings: a file of that name in ~/surf-gpu-tools (read again every time), else 
   CLEAN 0      1: remove the farm's own checkouts unused for 2 days, and out/<id> a day after it is on the remote
   ROOM_GB 100  with CLEAN: when less is free, checkouts go sooner, the longest unused first, none used in the last 6 hours
   MAINT 1      merge git's packs when idle, once a day at most (0: never)
+  MAX_UP 2000  MB one job may send; above that only every tenth frame of its films goes up, and LEFT_OUT.txt says so
   WEBP 1       raw pictures go up as lossless WebP, 42 % of the PNG (0: PNG). A job file decides for itself with "webp": false,
                true or "delta" (differences to the base) in its defaults
 Environment only: FARM_TOOLS, FARM_CLONE, FARM_KIT, FARM_WORK (folders), KIND (metal, vulkan, cpu), WORKER (name), and the
@@ -67,7 +68,7 @@ W = Path(ENV.get("FARM_WORK", Path.home() / "surf-gpu-work"))
 R, OUTS, WT, S = K / "research/lab/render", W / "out", W / "wt", T / "farm"   # S: the farm's own notes
 DONE, LOG = T / "done.txt", T / "farm.log"
 QUEUE, STATE, RENDERS, KITS = "claude/gpu-jobs", "claude/farm-state", "claude/mac-renders", "claude/loving-allen-ogemzt"
-DEFAULTS = {"FILES": 4, "JOBS": 6, "GPU_SLOTS": 0, "CPU_SLOTS": 0, "MIN_GB": 20, "STOP_GB": 8, "CLEAN": 0, "MAINT": 1, "WEBP": 1, "ROOM_GB": 100}
+DEFAULTS = {"FILES": 4, "JOBS": 6, "GPU_SLOTS": 0, "CPU_SLOTS": 0, "MIN_GB": 20, "STOP_GB": 8, "CLEAN": 0, "MAINT": 1, "WEBP": 1, "ROOM_GB": 100, "MAX_UP": 2000}
 POLL = float(ENV.get("POLL", 5))                       # s between two looks at the queue
 STATUS_EVERY = float(ENV.get("STATUS_EVERY", 30))      # s between two STATUS.md, at least
 BEAT = float(ENV.get("BEAT", 120))                     # s between two signs of life while files run (idle: 2.5 times that)
@@ -566,7 +567,14 @@ def our_files(out):
             if size > 95_000_000: log(f"{out.name}: {rel} is {size // 10**6} MB, left out"); continue
             rank = 0 if rel in ("results.json", "metrics.json", "checks.json", "FAILED.txt") or re.fullmatch(r"sheet[\w-]*\.webp", rel) else 1 if p.suffix not in (".png", ".webp") else 2
             found.append((rank, rel, size))
-    return sorted(found)
+    # What goes up stays on the branch for good, and everybody who fetches it gets it. 12 GB of film frames nearly did on 1 Jan 2027.
+    total = sum(s for *_, s in found); frame = lambda rel: re.search(r"\.film/(\d+)\.(?:png|webp|delta\.webp)$", rel)
+    if total > setting("MAX_UP") * 1e6:
+        kept = [x for x in found if not frame(x[1]) or frame(x[1])[1].endswith("0")]; kept_size = sum(s for *_, s in kept)
+        (out / "LEFT_OUT.txt").write_text(f"This job has {total / 1e9:.1f} GB. The farm sends {setting('MAX_UP') / 1000:g} GB at most per job, so of its films only every tenth frame went up ({len(found) - len(kept)} frames left out, {kept_size / 1e9:.1f} GB sent).\n"
+                                          "Smaller: fewer frames, a smaller size, or without \"keep\". The numbers in metrics.json are of all frames.\n")
+        log(f"{out.name}: {total / 1e9:.1f} GB, only every tenth film frame goes up"); found = [*kept, (0, "LEFT_OUT.txt", (out / "LEFT_OUT.txt").stat().st_size)]
+    return sorted(set(found))
 
 def summary(out):
     r = read_json(out / "results.json"); c = read_json(out / "checks.json")

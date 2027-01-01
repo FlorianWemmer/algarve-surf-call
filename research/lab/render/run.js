@@ -258,6 +258,7 @@ for (const x of ['SIGTERM','SIGINT','SIGHUP']) process.on(x,()=>{ say('stopped b
 async function render(j,s,b) {
   const base=j.base||env.BASE||await page(s);
   const png=path.join(OUT,j.out), stem=png.replace(/\.png$/,''), raw=stem+'.raw.png', only=j.raw==='only' || !!j.film && !j.raw, log=path.join(OUT,'logs',j.name.replace(/\//g,'_')+'.log'); fs.mkdirSync(path.dirname(png),{recursive:true});
+  if (j.film?.frames && !j.timeout && !env.TIMEOUT && C.GPU) j.timeout=C.DEFAULTS.timeout+j.film.frames;      // a film of 600 frames took 50 s, and over 180 s beside eight others
   const limit=(+(j.timeout||env.TIMEOUT)||C.DEFAULTS.timeout)+(C.GPU ? 90 : 180), warnings=[];
   let scene=null, r=null;
   if (b) {
@@ -351,16 +352,25 @@ async function dry(j,s) {
 
 // What is made of the pictures once they are all there. A failure here is said, and never fails the run.
 async function after() {
-  const made=results.jobs.filter(r=>r.type==='render' && r.ok); if (!made.length || DRY || env.METRICS==='0') return;
-  const step=async(name,...args)=>{ const r=await run('node',[path.join(KIT,name),...args],{cwd:ROOT,env},path.join(OUT,'logs',name.replace('.js','.log')),300);
-    say(`${name}: ${r.code===0 ? r.out.trim().split('\n').pop() : 'FAILED, see logs/'+name.replace('.js','.log')}`); results.after[name]={ok:r.code===0,seconds:r.seconds}; return r.code===0; };
-  results.after={};
-  const measured=await step('metrics.js',OUT,'--quiet'); await step('sheet.js',OUT);
-  // Of a film every tenth frame stays; its numbers are of all of them.
-  if (measured) for (const r of made) if (r.film && !r.film.keep) {
-    const drop=new Set(r.files.filter(f=>/\.film\/(\d+|no-\w+)\.png$/.test(f) && !/0\.png$/.test(f)));
-    for (const f of drop) fs.rmSync(path.join(OUT,f),{force:true}); r.files=r.files.filter(f=>!drop.has(f));
+  try { await numbers(); } finally { thin(); }
+}
+// Of a film every tenth frame stays ("keep": true: all), also of one that failed or was not measured: 600 frames are 1.2 GB,
+// and what goes up stays on the branch of pictures for good.
+function thin() {
+  let n=0; for (const r of results.jobs) if (r.type==='render' && r.film && !r.film.keep) {
+    const dir=path.join(OUT,r.out.replace(/\.png$/,'')+'.film'), drop=exists(dir) ? fs.readdirSync(dir).filter(f=>f.endsWith('.png') && !/^\d*0\.png$/.test(f)) : [];
+    for (const f of drop) { fs.rmSync(path.join(dir,f),{force:true}); n++; }
+    r.files=(r.files||[]).filter(f=>exists(path.join(OUT,f)));
   }
+  if (n) say(`films: every tenth frame kept, ${n} removed`);
+}
+async function numbers() {
+  const made=results.jobs.filter(r=>r.type==='render' && r.ok); if (!made.length || DRY || env.METRICS==='0') return;
+  const step=async(name,...args)=>{ const r=await run('node',[path.join(KIT,name),...args],{cwd:ROOT,env},path.join(OUT,'logs',name.replace('.js','.log')),limit);
+    say(`${name}: ${r.code===0 ? r.out.trim().split('\n').pop() : 'FAILED, see logs/'+name.replace('.js','.log')}`); results.after[name]={ok:r.code===0,seconds:r.seconds}; return r.code===0; };
+  // 4800 frames of 780x1288 took 163 s on the busy Mac (1 Jan 2027); until then every run had 300.
+  const limit=300+Math.ceil(made.reduce((a,r)=>a+(r.film?.frames||0),0)/4); results.after={};
+  await step('metrics.js',OUT,'--quiet'); await step('sheet.js',OUT);
 }
 
 // ---------- results ----------

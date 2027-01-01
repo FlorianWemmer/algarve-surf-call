@@ -316,6 +316,16 @@ def case_quick():
         farm.address = lambda: "10.0.0.2"; assert "changed" in u.cancel()
     finally: farm.address = real
 
+def case_large():
+    """A job with more than MAX_UP sends only every tenth frame of its films, and says so; without films everything goes up."""
+    d = BASE / "large"; (d / "x/a.film").mkdir(parents=True, exist_ok=True); (d / "results.json").write_text("{}"); old = farm.setting
+    for i in range(30): (d / f"x/a.film/{i:03d}.webp").write_bytes(b"1" * 1000)
+    (d / "x/a.raw.webp").write_bytes(b"1" * 1000); names = lambda: {r for _, r, _ in farm.our_files(d)}
+    try:
+        farm.setting = lambda n: {"MAX_UP": 1}.get(n, 0); assert len(names()) == 32 and not (d / "LEFT_OUT.txt").exists()
+        farm.setting = lambda n: {"MAX_UP": .01}.get(n, 0); got = names(); assert got == {"results.json", "LEFT_OUT.txt", "x/a.raw.webp", *(f"x/a.film/{i:03d}.webp" for i in (0, 10, 20))}, got; assert names() == got
+    finally: farm.setting = old; shutil.rmtree(d)
+
 def case_room():
     """Cleaning: with room on the disk nothing younger than two days goes; without, the longest unused first, none of the last 6 hours."""
     b = Bed("room", CLEAN=1, CLEAN_EVERY=0, ROOM_GB=0); w = b.worker(); b.jobs(**{"007a": 1}); w.start(); until("up", lambda: b.up("007a")); w.term(); note, hours = {}, {"new": 1, "day": 24, "seven": 7}
