@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (sky builder): gpu/ride-grade-m cf8aa58e, the ride grade (gpu/ride-grade ba9fb534) squashed onto main 86dd6753 for shipping. No pictures.",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ride-grade-m", "keep": true}
+ ]
+}
