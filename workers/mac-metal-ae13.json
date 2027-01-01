@@ -2,21 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T16:12:09Z",
- "beat": "2027-01-01T16:20:25Z",
+ "beat": "2027-01-01T16:21:00Z",
  "free_gb": 209,
  "gpu_now": 3,
- "gpu_10min": 27,
+ "gpu_10min": 25,
  "hold": null,
  "running": [],
  "uploading": [
   {
-   "id": "007bh-face-sea-dbg",
-   "up": 0,
-   "parts": 2
-  },
-  {
    "id": "007aan2-tube-r9x-variants",
-   "up": 0,
+   "up": 1,
    "parts": 7
   },
   {

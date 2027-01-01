@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T16:20:25Z",
+ "updated": "2027-01-01T16:21:00Z",
  "disk_free_gb": 209,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:20:25Z",
+   "beat": "2027-01-01T16:21:00Z",
    "free_gb": 209,
    "gpu_now": 3,
-   "gpu_10min": 27,
+   "gpu_10min": 25,
    "hold": null
   }
  ],
@@ -17,14 +17,8 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "007bh-face-sea-dbg",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007aan2-tube-r9x-variants",
-   "up": 0,
+   "up": 1,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
@@ -93,7 +87,8 @@
    "result": "12/12 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "77954e638d35fe2c2a86259cb5616dfb0d4bdf5a",
    "id": "007bh-face-sea-dbg"
   },
   {
