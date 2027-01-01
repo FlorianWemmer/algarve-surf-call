@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:53:00Z",
+ "updated": "2027-01-01T17:53:44Z",
  "disk_free_gb": 194,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:53:00Z",
+   "beat": "2027-01-01T17:53:44Z",
    "free_gb": 194,
-   "gpu_now": 16,
-   "gpu_10min": 26,
+   "gpu_now": 13,
+   "gpu_10min": 27,
    "hold": null
   }
  ],
@@ -33,16 +33,6 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007cf-lip-two-gate",
-   "since": "2027-01-01T17:52:16Z",
-   "stage": "pictures",
-   "done": 60,
-   "total": 60,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
@@ -58,8 +48,27 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "007cf-lip-two-gate",
+   "up": 0,
+   "parts": 3,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-01T17:53:44Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 88,
+   "ok": 20,
+   "total": 60,
+   "result": "20/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.2 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 3,
+   "uploaded": false,
+   "id": "007cf-lip-two-gate"
+  },
   {
    "at": "2027-01-01T17:52:06Z",
    "worker": "mac-metal-ae13",
@@ -566,19 +575,6 @@
    "uploaded": true,
    "commit": "471a2a618e69a4c9c20ffa9e562af9de479b5b51",
    "id": "0007a-seam-audit-e3a"
-  },
-  {
-   "at": "2027-01-01T16:59:13Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 45,
-   "ok": 24,
-   "total": 24,
-   "result": "24/24 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "00664326246dd078f67f4a55b2ca10cb95dddc07",
-   "id": "007aan5-tube-s1-s2"
   }
  ]
 }

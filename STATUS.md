@@ -5,13 +5,12 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:53 | 194 GB | 16 %, 26 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:53 | 194 GB | 13 %, 27 % | working |
 
-## Running (3)
+## Running (2)
 
 - **007abr-ww-heap-main** 0 of 13, pictures, since 17:51, mac-metal-ae13
 - **007abn-foam-r9k** 14 of 52, pictures, since 17:52, mac-metal-ae13
-- **007cf-lip-two-gate** 60 of 60, pictures, since 17:52, mac-metal-ae13
 
 ## Waiting (1), in order
 
@@ -19,12 +18,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-All up.
+- 007cf-lip-two-gate: 0 of 3 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007cf-lip-two-gate | 01-01 17:53 | 88 s | run.js rc=1 (results.json written; see logs/) | not yet |
 | 007by-crest-terms | 01-01 17:52 | 20 s | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 4.2 s | yes |
 | 007abm-foam-r9j-gate | 01-01 17:51 | 46 s | 38/38 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
 | 007bz-dusk-main | 01-01 17:51 | 32 s | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s | yes |
@@ -34,4 +34,3 @@ All up.
 | 007by-face-energy | 01-01 17:40 | 116 s | 13/13 ok, JOBS 6, adapter apple/metal-3, render mean 5.1 s | yes |
 | 007bv-sea-r9h | 01-01 17:39 | 2 min | 23/23 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | yes |
 | 0009-bohr-peaks-vs-r7n | 01-01 17:38 | 5 min | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 4.8 s | yes |
-| 0009b-wavecheck-r7n | 01-01 17:38 | 2 min | wavecheck, 7 cases | yes |
