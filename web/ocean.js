@@ -3101,7 +3101,7 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},light:{value:null},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},aim:{value:new T.Vector4(.52,1,1.8,1)},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},light:{value:null},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},aim:{value:new T.Vector4(.40,1,1.8,1)},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader:'uniform sampler2D frame,glare,past,shut,light;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward,aim;uniform float share,grade,vivid,lift,keep,seed,facing,flare;varying vec2 at;'+fragmentShader});
@@ -3156,8 +3156,8 @@ function finish(T,renderer,fine) {
     }`);
   // The light a camera meters: the mean of that logarithm over the water, the subject of these pictures,
   // from the level of the glare about sixteen texels across. A photographer exposes for the sea; a
-  // meter over the whole picture was led by sky, cliffs and foam and left the water dark (the five
-  // default views on a phone: sea L* 37 to 46, photos of these beaches 48 to 63). The water is what the
+  // meter over the whole picture was led by sky, cliffs and foam and left the water dark where it
+  // fills the picture from above (Tonel on a phone at 16:00: sea L* 34, near sea 30). The water is what the
   // depth puts less than 1.5 m above the still sea, fading out by 4 m: sky and cliffs drop out, crests
   // and a low beach count in part. With little of it in view (the map, a view over land) the whole
   // picture is metered, as before; occlusion here says whether the depth and the camera are known.
@@ -3206,7 +3206,11 @@ function finish(T,renderer,fine) {
       // The white balance of a camera, set in end().
       c*=balance;
       // A photographer exposes for the subject, here the water: the meter reads the sea (meter above)
-      // and opens up until it sits as in photos of these beaches, whose sea has a median of L* 48 to 63.
+      // and opens up where it is darker than in photos of these beaches from the sand in sun: their sea
+      // stands at L* 37 to 51 (median 44), its darkest half percent of the whole picture at 8 to 22.
+      // Aimed at 63 to 48 (pale, hazy and telephoto photos), all ten default views came out milky on 1 Jan
+      // 2027: sea L* 51 to 58, black point 23 to 35, C* of the far sea 4 to 9 up. At .40 the five on a
+      // phone stand at 42 to 50 and the meter opens only where the sea was darker than that.
       // aim: the sea's brightness to reach, how much of the way, the most it opens, and how far the lift
       // eases off towards the highlights. It never stops down. With the lift eased off, what is already
       // bright (sky, foam, lit sand; from a quarter of white) gains less, none from 1.5: a soft
@@ -3408,8 +3412,12 @@ function finish(T,renderer,fine) {
       develop.uniforms.flare.value=.006*flare*grade;
       develop.uniforms.seed.value=(develop.uniforms.seed.value+1)%64;
       // Glare from a sun in front also greys the colours: photos towards it hold C* 3.7 over the
-      // whole frame.
-      develop.uniforms.vivid.value=.97-.04*low-.10*cloud-.35*facing;
+      // whole frame. All of it .85 times: at .97 the clear sky stood at C* 22 to 30 and at 30 to 34
+      // along the top of a phone, where 147 surf-guide photos with the sun 10 to 35 degrees high hold
+      // 12.7 (nine in ten under 20.6); the far sea at Amado and Tonel at 19 to 23 (photos from the sand
+      // 8 to 19, one 36) and the whole picture at 16 to 19 (photos 14). (Lead, from Florian, 1 Jan 2027:
+      // "REALISTIC, not oversaturated".)
+      develop.uniforms.vivid.value=.85*(.97-.04*low-.10*cloud-.35*facing);
       develop.uniforms.lift.value=.05;
       const draw=(material,target)=>{ quad.material=material; renderer.setRenderTarget(target); renderer.render(quad,eye); };
       // The glare too comes from the steadied picture, else glints that come and go would pulse.
