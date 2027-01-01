@@ -12,6 +12,7 @@
 //    "full", "dpr", "timeout", "cold", "trace", "draws", "name", "env": {...},
 //    "dir": "/path/to/a/checkout" instead of build (used as it is, page rebuilt), "base": "http://..." (a served page: no build)}
 //   {"type": "translate", "build": "...", "keep": false}   web/gpu/shaders.json from the GLSL of that commit, and its hash
+//                                                          (translate.py, about 20 s; "walk": "old" for the branch's wgsl.py alone)
 //   {"type": "lab", "build": "...", "route": "amado?h=16", "clock": "...", "out": "lab/a16", "env": {"NOB": "1"}}   the wave lab
 //   {"type": "probe"}                                          as --probe
 // Per build: a cached checkout (cache/wt/<sha>), the page built by build_page.py (fixed forecast and build clock), served
@@ -23,6 +24,7 @@
 //      THREE   three.module.min.js r160 (default cache/three.module.min.js)   SLANGC  slangc (default cache/slang/bin/slangc)
 //      NOW, RUN  build clock and forecast pull of the page (build_page.py)    TIMEOUT seconds per picture (overrides the mode's)
 //      FETCH=0 never git fetch (default: fetch once when a job names a branch, or a commit that is not here)
+//      TRANSLATE=old  every translation with the branch's own wgsl.py alone, waits and all (4 minutes more)
 //      WRAP    a command put before every browser run, e.g. "flock /path/to/lock" on a machine shared with others
 //      PYTHON  python with playwright for translations (default python3)
 //      DRY=1   check out, build and serve every page and check what translations need, without a browser
@@ -204,24 +206,38 @@ async function render(j,s) {
   if (r.killed) warnings.push(`killed after ${limit} s`);
   return {ok:!!scene.built && files.includes(j.out),seconds:r.seconds,exit:r.code,files,warnings,scene};
 }
+// translate.py first: the same wgsl.py, without its fixed waits. If it can not collect the shaders, the branch's own
+// wgsl.py runs as before 1 Jan 2027, and the result says so. One quick translation at a time: it keeps all cores busy.
+let quick=null, pump=()=>{};
+const walksQuick=j=>j.walk!=='old' && env.TRANSLATE!=='old';
+async function wgsl(j,dir,three,restore) {
+  const logs=path.join(OUT,'logs',j.name.replace(/\//g,'_')), own=()=>run(PYTHON,['research/lab/gpu/wgsl.py',three,SLANGC],{cwd:dir,env},logs+(walksQuick(j) ? '-old' : '')+'.log',+(j.timeout||3600),true);
+  if (!walksQuick(j)) return {...await own(),walk:'old'};
+  const r=await run(PYTHON,[path.join(KIT,'translate.py'),dir,three,SLANGC],{cwd:dir,env},logs+'.log',300,true);
+  if (quick===j) quick=null;
+  if (r.code===0 || r.code===4) return {...r,walk:'quick'};
+  const why=r.code===5 ? 'this branch has a walk of its own in wgsl.py' : `translate.py ${r.killed ? 'took over 300 s' : 'failed (exit '+r.code+')'}, see its log`;
+  say(`${j.name}: ${why}; now the branch's own wgsl.py`); restore(true); pump();
+  const o=await own(); return {...o,seconds:+(r.seconds+o.seconds).toFixed(1),walk:'old',why};
+}
 async function translate(j,s) {
   const three=C.threePath();
   if (!three) throw new Error('translate needs three.module.min.js r160: env THREE or cache/three.module.min.js (README)');
   if (!exists(SLANGC)) throw new Error('translate needs slangc 2026.24.2: env SLANGC or cache/slang/bin/slangc (README)');
   const dir=await checkout(s), file=path.join(dir,'web/gpu/shaders.json'), before=exists(file) ? fs.readFileSync(file) : null;
-  const restore=()=>{ if (!j.keep && before) fs.writeFileSync(file,before); };
-  const r=await run(PYTHON,['research/lab/gpu/wgsl.py',three,SLANGC],{cwd:dir,env},path.join(OUT,'logs',j.name.replace(/\//g,'_')+'.log'),+(j.timeout||3600),true);
+  const restore=always=>{ if ((always || !j.keep) && before) fs.writeFileSync(file,before); };
+  const r=await wgsl(j,dir,three,restore);
   let committed=null; try { committed=execFileSync('git',['-C',dir,'show',(s.sha||'HEAD')+':web/gpu/shaders.json'],{maxBuffer:1<<30}); } catch(_) {}
   if (r.code!==0) { restore();
-    return {ok:false,seconds:r.seconds,exit:r.code,warnings:['wgsl.py failed, see the log'],tail:r.out.trim().split('\n').slice(-5)}; }
+    return {ok:false,seconds:r.seconds,exit:r.code,walk:r.walk,warnings:['wgsl.py failed, see the log',r.why].filter(Boolean),tail:r.out.trim().split('\n').slice(-5)}; }
   const made=fs.readFileSync(file), json=JSON.parse(made), old=committed ? JSON.parse(committed) : {};
   const keys=Object.keys(json).filter(k=>k!=='source'), had=Object.keys(old).filter(k=>k!=='source');
   const dest=path.join(OUT,j.out); fs.mkdirSync(path.dirname(dest),{recursive:true}); fs.copyFileSync(file,dest);
   restore();
   const same=committed ? sha256(made)===sha256(committed) : false;
-  return {ok:true,seconds:r.seconds,exit:r.code,files:[j.out],sha256:sha256(made),committed_sha256:committed ? sha256(committed) : null,same_as_commit:same,
+  return {ok:true,seconds:r.seconds,exit:r.code,walk:r.walk,files:[j.out],sha256:sha256(made),committed_sha256:committed ? sha256(committed) : null,same_as_commit:same,
     source:json.source,committed_source:old.source||null,programs:keys.length,added:keys.filter(k=>!(k in old)).length,removed:had.filter(k=>!(k in json)).length,
-    kept:!!j.keep,warnings:same ? [] : ['shaders.json of this commit is not what its GLSL translates to'+(j.keep ? ' (kept: the pictures of this build in this run use the new one)' : '')],
+    kept:!!j.keep,warnings:same ? [r.why].filter(Boolean) : [r.why,'shaders.json of this commit is not what its GLSL translates to'+(j.keep ? ' (kept: the pictures of this build in this run use the new one)' : '')].filter(Boolean),
     tail:r.out.trim().split('\n').slice(-2)};
 }
 async function lab(j,s) {
@@ -295,18 +311,18 @@ async function main() {
   let done=0;
   const eligible=j=>{
     const s=j.key && builds.get(j.key); if (!s) return true;
-    if (j.type==='translate') return !s.translating;
+    if (j.type==='translate') return !s.translating && !(quick && walksQuick(j));
     if (s.translatesLeft>0) return false;                         // a translation changes shaders.json under the server
     if (j.type==='render' && !C.GPU && s.warmState==='cold' && !s.gateDone) return !s.gate;   // a cold build: first picture alone
     return true;
   };
   await new Promise(finished=>{
-    const pump=()=>{
+    pump=()=>{
       while (running.size<JOBS && queue.length) {
         let k=queue.findIndex(eligible);
         if (k<0) { if (running.size) break; k=0; }
         const j=queue.splice(k,1)[0], s=j.key && builds.get(j.key);
-        if (s && j.type==='translate') s.translating=true;
+        if (s && j.type==='translate') { s.translating=true; if (walksQuick(j)) quick=j; }
         if (s && j.type==='render' && !C.GPU && s.warmState==='cold' && !s.gateDone && !s.gate) s.gate=j;
         const start=Date.now();
         say(`start ${j.name} (${j.type}${j.key ? ' '+builds.get(j.key).tag : ''})`);
@@ -320,6 +336,7 @@ async function main() {
           results.jobs.push({i,name,type,build,dir,sha,route,size,clock,at,zoom,frames,step,hide,raw,out,...r,wall_s:+((Date.now()-start)/1000).toFixed(1),waited_s:+((start-t0)/1000).toFixed(1)});
           done++;
           say(`${r.ok ? 'done' : 'FAILED'} ${j.name} ${r.seconds ?? ''}s (${done}/${jobs.length})${r.error ? ': '+r.error : ''}${r.warnings?.length ? ' ['+r.warnings.join('; ')+']' : ''}`);
+          if (quick===j) quick=null;
           if (s && j.type==='translate') { s.translating=false; s.translatesLeft--; }
           if (s && s.gate===j) { s.gate=null; s.gateDone=true; }
           save();

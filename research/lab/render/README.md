@@ -96,9 +96,14 @@ GPU=1 node run.js jobs/round2.json
 | `env` | more environment for `scene.js` / `lab.js` | |
 
 Other types: `{"type": "translate", "build": "...", "keep": false}` translates the GLSL of that commit to
-`web/gpu/shaders.json` with `wgsl.py`, copies it to OUT and reports its sha256 against the committed one
+`web/gpu/shaders.json` with `translate.py`, copies it to OUT and reports its sha256 against the committed one
 (`same_as_commit`), the program count, and how many programs were added or removed. With `keep: true` the pictures of
 that build in the same run use the new file. Translations of a build always run before its pictures.
+`translate.py` runs the branch's own `wgsl.py` (its DEPTHS, its digest), but collects the shaders with
+`research/lab/gpu/collect.py`, which waits for the page's signals and not 4.5 s per beach and device: about 20 to 45 s
+in all, not 257. Compared byte for byte with the committed `shaders.json` of 25 branches on 1 Jan 2027, which cover
+all five versions of `wgsl.py` in use. When it can not collect the shaders, run.js runs the branch's `wgsl.py` as before;
+`walk` in results.json says `quick` or `old`, and a warning says why. `TRANSLATE=old`, or `"walk": "old"` in a job, skips it.
 `{"type": "lab", ...}` runs the wave lab (`lab/lab.js`, settings in `env`, see its header). `{"type": "probe"}` as `--probe`.
 
 Examples in `jobs/`:
