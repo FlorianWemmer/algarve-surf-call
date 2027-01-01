@@ -71,6 +71,9 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | 1 Jan, 07:49-07:51 | Amado (blind), camera turning, spray haze on the outer break; size not logged | 2.6 m, rising | - | 4 | 1 | 1 | 2 | 66-71% |
 | **1 Jan, 08:59-09:04** | **Arrifana (blind), planned look at high tide; peaks joined along 150-200 m within about 4 s, probably 3 sets and 1 in between closing; the open one a left at 09:01; nobody out, size not logged (geometry only, 2.2 ± 0.8)** | 2.7 m, high | - | 10 | 4 | 1 | 5 | 44% (41% by the rule, without tide about 31%) |
 | 1 Jan, 10:38-10:43 | Arrifana (blind), extra look before leaving time; three set peaks mid-bay peeled south (rights) 4-7 s, the two closed were sets; nobody out, size not logged; frame gaps left 5 unclear | 2.4 m, falling | - | 11 | 2 | 4 | 5 | 48% |
+| **1 Jan, 12:50-12:53** | **Arrifana (blind), planned look at mid tide, falling; every wave unclear (no shoulder followed for 3 s), lean mixed: lines broke in two or three places along about 150 m within 3 s, short lefts at the north end; nobody out; not logged as a count** | 1.9 m, falling | - | 6 | 0 | 0 | 6 | 35-40% (34% by the rule) |
+| 1 Jan, 12:56-13:01 | Meia Praia (blind), shore break on the sand only: the second kind | 1.9 m, falling | 0.4 | 4 | 1 | 1 | 2 | 7% |
+| 1 Jan, 13:02-13:04 | Luz (blind), 7-8 surfers sitting by the rocks; the closed one a set line dumping along the beach | 1.8 m, falling | 0.8 | 3 | 1 | 1 | 1 | 14% |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
 
