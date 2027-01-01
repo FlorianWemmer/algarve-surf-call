@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:41:07Z",
- "free_gb": 159,
- "gpu_now": 85,
- "gpu_10min": 53,
+ "beat": "2027-01-01T23:41:47Z",
+ "free_gb": 158,
+ "gpu_now": 59,
+ "gpu_10min": 52,
  "hold": null,
  "running": [
   {
@@ -39,7 +39,7 @@
    "id": "000-0-1-2331-foamlook-grazing",
    "since": "2027-01-01T23:39:42Z",
    "stage": "pictures",
-   "done": 40,
+   "done": 91,
    "total": 99,
    "large": true,
    "exclusive": false
@@ -57,7 +57,7 @@
    "id": "000-0-1-2336-reform-lull",
    "since": "2027-01-01T23:39:58Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 25,
    "large": false,
    "exclusive": false
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "000-0-1-2323-reform-gate2",
-   "up": 37,
+   "up": 42,
    "parts": 72
   },
   {

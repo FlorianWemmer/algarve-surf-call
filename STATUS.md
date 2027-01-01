@@ -5,28 +5,28 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:41 | 159 GB | 85 %, 53 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:41 | 158 GB | 59 %, 52 % | working |
 
 ## Running (6)
 
 - **000-0-1-2318-peel-c-gate** 66 of 66 LARGE, commit, since 23:30, mac-metal-ae13
 - **000-0-1-2331-reform-split** 35 of 35, commit, since 23:34, mac-metal-ae13
 - **000-0-0-233720-xl-ride-grade-m** 1 of 1, shaders, since 23:39, mac-metal-ae13
-- **000-0-1-2331-foamlook-grazing** 40 of 99 LARGE, pictures, since 23:39, mac-metal-ae13
+- **000-0-1-2331-foamlook-grazing** 91 of 99 LARGE, pictures, since 23:39, mac-metal-ae13
 - **000-0-1-2335-tube-open** 0 of 52, pictures, since 23:39, mac-metal-ae13
-- **000-0-1-2336-reform-lull** 1 of 25, pictures, since 23:39, mac-metal-ae13
+- **000-0-1-2336-reform-lull** 3 of 25, pictures, since 23:39, mac-metal-ae13
 
 ## Waiting (23), in order
 
-1. 000-0-1-2336-sand2: 19 pictures
-2. 000-0-1-2339-translate-film-ride4: other
-3. 000-0-1-2340-ride-films-before: 5 pictures
-4. 000-0-1-2342-lip-arc-cav: 33 pictures
-5. 000-0-1-2350-lip-curtain: 34 pictures
-6. 000-0-1-2350-shoulder-rise: 31 pictures
-7. 000-0-1-2355-early-approach: 62 pictures LARGE
-8. 000-0-2300-shoulder-cuts2: other
-9. 000-0-2325-tube-flap: 5 pictures
+1. 000-0-1-2325-tube-flap: 5 pictures
+2. 000-0-1-2336-sand2: 19 pictures
+3. 000-0-1-2339-translate-film-ride4: other
+4. 000-0-1-2340-ride-films-before: 5 pictures
+5. 000-0-1-2342-lip-arc-cav: 33 pictures
+6. 000-0-1-2350-lip-curtain: 34 pictures
+7. 000-0-1-2350-shoulder-rise: 31 pictures
+8. 000-0-1-2355-early-approach: 62 pictures LARGE
+9. 000-0-2300-shoulder-cuts2: other
 10. 000-2221-lcol-g: 90 pictures LARGE
 11. 000-2226-grey-meas: 30 pictures
 12. 000-2227-foamlook-8: 132 pictures LARGE
@@ -44,7 +44,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2323-reform-gate2: 37 of 72 parts
+- 000-0-1-2323-reform-gate2: 42 of 72 parts
 - 000-0-1-2330-lcol-main: 0 of 14 parts
 - 000-0-1-2250-cinema-frame2: 0 of 62 parts
 
