@@ -1,0 +1,418 @@
+{
+ "note": "Lip builder, cinema critic 2 1b (flat white slabs in the barrel): gpu/lip-curtain b815508e on main 69a43d31, lip.js only (no translation). The curtain whitens only near the landing (the lower .4 of the sheet in .3 s) while the tube stands, then on to the crest a second after the landing. Close Arrifana film from AT -0.3 (24 frames at 100 ms) for main and the trial with the refs; the critic's film (f5bb6532 + the change, every tenth frame to 320; base in 000-0-1-2248) with part IDs; the 30 gate views. Raw only.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "curtain-close-main",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.3,
+   "frames": 0,
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "main/close/arrifana.png",
+   "refs": [
+    "wave-pictures/1-lip-and-barrel",
+    "wave-pictures/3-whitewater-and-foam"
+   ],
+   "refs_crop": [
+    380,
+    240,
+    760,
+    380
+   ]
+  },
+  {
+   "name": "curtain-close-curtain",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.3,
+   "frames": 0,
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "curtain/close/arrifana.png",
+   "refs": [
+    "wave-pictures/1-lip-and-barrel",
+    "wave-pictures/3-whitewater-and-foam"
+   ],
+   "refs_crop": [
+    380,
+    240,
+    760,
+    380
+   ]
+  },
+  {
+   "name": "film-curtain",
+   "build": [
+    "origin/gpu/lip-cf-curtain"
+   ],
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 330,
+    "step": 100
+   },
+   "out": "curtain/full/phone/arrifana.png"
+  },
+  {
+   "name": "film-curtain-ids",
+   "build": [
+    "origin/gpu/lip-cf-curtain-ids"
+   ],
+   "route": "arrifana?film=1&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 330,
+    "step": 100
+   },
+   "out": "curtain-ids/full/phone/arrifana.png",
+   "hide": "sky,land,riders,people"
+  },
+  {
+   "name": "curtain-phone3-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "phone3/zavial.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-desk-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "desk/zavial.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-phone3-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "phone3/amado.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-desk-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "desk/amado.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-phone3-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "phone3/arrifana.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-desk-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "desk/arrifana.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-phone3-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "phone3/tonel.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-desk-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "desk/tonel.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-phone3-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "phone3/beliche.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-desk-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "desk/beliche.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-zav3-at-2.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -2.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at-2.0.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-zav3-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "dpr": 3,
+   "out": "seq3/zavial-at-1.5.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-zav3-at-1.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at-1.0.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-zav3-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "seq3/zavial-at-0.5.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-zav3-at0.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at0.0.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-zav3-at0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.5,
+   "dpr": 3,
+   "out": "seq3/zavial-at0.5.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-zav3-at1.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at1.0.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-zav3-at2.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at2.0.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-ama3-at-2.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "dpr": 3,
+   "out": "seq3/amado-at-2.0.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-ama3-at-1.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "seq3/amado-at-1.0.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-ama3-at0.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/amado-at0.0.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-ama3-at1.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "seq3/amado-at1.0.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-zavclose-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-1.5.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-amaclose-at-1.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/amado-at-1.5.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-zavclose-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-0.5.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-amaclose-at-0.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "close/amado-at-0.5.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-zavclose-at0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.5,
+   "size": "1280x720",
+   "out": "close/zavial-at0.5.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-amaclose-at0.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.5,
+   "size": "1280x720",
+   "out": "close/amado-at0.5.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-arr3-at-1.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "seq3/arrifana-at-1.0.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  },
+  {
+   "name": "curtain-arr3-at0.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/arrifana-at0.0.png",
+   "build": [
+    "origin/gpu/lip-curtain"
+   ]
+  }
+ ]
+}
