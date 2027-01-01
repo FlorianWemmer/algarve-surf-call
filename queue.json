@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T21:05:02Z",
+ "updated": "2027-01-01T21:05:38Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:05:02Z",
+   "beat": "2027-01-01T21:05:38Z",
    "free_gb": 183,
    "gpu_now": 0,
    "gpu_10min": 0,
@@ -18,7 +18,7 @@
  "uploading": [
   {
    "id": "007cj2-lip-two-main2",
-   "up": 1,
+   "up": 3,
    "parts": 6,
    "worker": "mac-metal-ae13"
   },

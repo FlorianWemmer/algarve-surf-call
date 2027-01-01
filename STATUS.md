@@ -17,7 +17,7 @@ Nothing.
 
 ## Pictures going up
 
-- 007cj2-lip-two-main2: 1 of 6 parts
+- 007cj2-lip-two-main2: 3 of 6 parts
 - 007ci-face-chop: 0 of 4 parts
 - 007aao9-s5: 0 of 7 parts
 - 007ct-close-facets-s8: 0 of 3 parts
