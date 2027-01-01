@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:58:57Z",
+ "updated": "2027-01-01T23:59:30Z",
  "disk_free_gb": 150,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:58:57Z",
+   "beat": "2027-01-01T23:59:30Z",
    "free_gb": 150,
-   "gpu_now": 25,
-   "gpu_10min": 54,
+   "gpu_now": 86,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-0-1-0000-tube-under",
    "since": "2027-01-01T23:53:10Z",
    "stage": "pictures",
-   "done": 27,
+   "done": 36,
    "total": 37,
    "large": false,
    "exclusive": false,
@@ -47,7 +47,7 @@
   {
    "id": "000-0-1-2350-shoulder-rise",
    "since": "2027-01-01T23:53:30Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 42,
    "total": 42,
    "large": false,
@@ -277,14 +277,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-2350-lip-curtain",
-   "up": 3,
-   "parts": 10,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2250-cinema-frame2",
-   "up": 37,
+   "up": 46,
    "parts": 62,
    "worker": "mac-metal-ae13"
   },
@@ -377,7 +371,8 @@
    "result": "34/34 ok, JOBS 6, adapter apple/metal-3, render mean 6.4 s",
    "failed": null,
    "parts": 10,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "a78974f5e099be59c03bbfd6baf4f7fb650a5e72",
    "id": "000-0-1-2350-lip-curtain"
   },
   {
