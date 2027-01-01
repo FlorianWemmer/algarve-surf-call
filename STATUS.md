@@ -1,20 +1,20 @@
 # Render farm
 
-Written 2027-01-01 23:20 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 23:21 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:20 | 167 GB | 91 %, 66 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:21 | 166 GB | 61 %, 66 % | working |
 
 ## Running (6)
 
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:57, mac-metal-ae13
 - **000-0-1-2315-sand** 30 of 30, shaders, since 23:18, mac-metal-ae13
-- **000-0-1-2321-reform-gate** 27 of 65 LARGE, pictures, since 23:18, mac-metal-ae13
-- **000-0-2258-t37-holes** 1 of 5, pictures, since 23:18, mac-metal-ae13
-- **000-0-2259-shoulder-ease** 1 of 80 LARGE, pictures, since 23:18, mac-metal-ae13
-- **000-0-2259z-foamlook-rhythm** 0 of 112 LARGE, pictures, since 23:18, mac-metal-ae13
+- **000-0-1-2321-reform-gate** 44 of 65 LARGE, pictures, since 23:18, mac-metal-ae13
+- **000-0-2258-t37-holes** 4 of 5, pictures, since 23:18, mac-metal-ae13
+- **000-0-2259-shoulder-ease** 7 of 80 LARGE, pictures, since 23:18, mac-metal-ae13
+- **000-0-2259z-foamlook-rhythm** 1 of 112 LARGE, pictures, since 23:18, mac-metal-ae13
 
 ## Waiting (17), in order
 
@@ -38,7 +38,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2248-lip-crater: 12 of 54 parts
+- 000-0-1-2248-lip-crater: 21 of 54 parts
 - 000-0-1-2249-lip-cavity: 0 of 27 parts
 - 000-0-2258-aerial-v2: 7 of 17 parts
 
