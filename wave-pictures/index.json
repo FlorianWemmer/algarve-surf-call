@@ -1,0 +1,555 @@
+{
+ "about": "Wave reference pictures, one entry each. set=public: in this folder. set=private: in the private data repository (algarve-surf-call-data), never publish those.",
+ "pictures": [
+  {
+   "set": "public",
+   "file": "1-lip-and-barrel/plunging-green-lip-bodysurfer-under-it-the-wedge.jpg",
+   "folder": "1-lip-and-barrel",
+   "shows": "Big plunging wave, thick green lip thrown forward, bodysurfer just under it, whitewater field in front.",
+   "copy_this": "Lip thickness against wave height; translucent green where the lip is thin; spray fringe on the crest; the face goes near vertical under the lip.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "under the lip, bodysurfing",
+   "credit": {
+    "author": "Don Ramey Logan",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Body_Surfing_The_Wedge_Newport_Beach_CA_photo_Don_Ramey_Logan.jpg"
+   }
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/1-lip-and-barrel/barrel-thick-lip-rider-inside-deep-blue.png",
+   "folder": "1-lip-and-barrel",
+   "shows": "Clean barrel in deep blue water, rider standing inside, lip throwing with spray off its top.",
+   "copy_this": "Dark cavity under the lip; lip thick at its base, thin at the tip; spray streaming back off the crest; the open face beyond stays smooth.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "inside the barrel, standing",
+   "original_name": "Pasted 2027-01-01 at 10.10.46 PM.png"
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/1-lip-and-barrel/hollow-pitching-lip-overcast-grey-blue.png",
+   "folder": "1-lip-and-barrel",
+   "shows": "Hollow wall under an overcast sky, lip just pitching, rider on the face.",
+   "copy_this": "The shape just before the lip leaves: concave face, crest overhanging; no sun, so the shading alone carries the shape.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "high on the face ahead of the curl",
+   "original_name": "Pasted 2027-01-01 at 10.11.20 PM.png"
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/1-lip-and-barrel/heavy-barrel-spray-mist-sun-glints.png",
+   "folder": "1-lip-and-barrel",
+   "shows": "Heavy barrel, lip throwing a wide curtain with spray mist above, sun glints on the face.",
+   "copy_this": "Where the whitewater starts (at the lip's landing, not on the face); glints as many small points; mist above the curl.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "in the pocket, about to pull in",
+   "original_name": "Pasted 2027-01-01 at 10.11.25 PM.png"
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/1-lip-and-barrel/rider-in-pocket-under-pitching-lip-green.png",
+   "folder": "1-lip-and-barrel",
+   "shows": "Rider in the pocket as the lip pitches over him, green face, whitewater exploding behind.",
+   "copy_this": "The pocket: the steepest part right next to the curl; whitewater erupting where the lip lands; spray in the air above.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "in the pocket, crouched",
+   "original_name": "Pasted 2027-01-01 at 10.17.18 PM.png"
+  },
+  {
+   "set": "public",
+   "file": "2-breaking-and-peel/peeling-lines-from-above-under-cliffs-madeira.jpg",
+   "folder": "2-breaking-and-peel",
+   "shows": "Swell lines peeling along a bay from above, cliffs behind.",
+   "copy_this": "Lines arrive parallel; each breaks progressively along its crest; a thin white line marks the breaking section.",
+   "colour_valid_for": "elsewhere",
+   "surfer": null,
+   "credit": {
+    "author": "Stefanie Kurtz",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Onda_junto_%C3%A0s_arribas_do_Jardim_do_Mar_em_2013_(20821582741).jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "2-breaking-and-peel/small-peeling-waves-rider-and-paddler-algarve-south.jpg",
+   "folder": "2-breaking-and-peel",
+   "shows": "Small peeling waves on the south coast, one rider on the face, one paddling into the next section.",
+   "copy_this": "A crumbling section next to an open green shoulder; how small our south-coast waves look on a normal day.",
+   "colour_valid_for": "algarve-south",
+   "surfer": "rider on the face; paddler on the shoulder",
+   "credit": {
+    "author": "Kolforn (Kolforn)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017-12-30_Surfing_on_Praia_do_Barranco_das_Belharucas_(1).JPG"
+   }
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/2-breaking-and-peel/beach-break-green-face-whitewater-bore-rider-at-break.png",
+   "folder": "2-breaking-and-peel",
+   "shows": "Beach break: green face on the left, whitewater bore on the right, rider right at the break.",
+   "copy_this": "The boundary between open face and whitewater; foam in the foreground on the inside.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "at the break, where white meets green",
+   "original_name": "Pasted 2027-01-01 at 10.11.01 PM.png"
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/2-breaking-and-peel/long-peeling-teal-wall-pitching-lip-offshore.png",
+   "folder": "2-breaking-and-peel",
+   "shows": "Long teal wall peeling, the lip just starting to pitch, offshore spray behind the crest, more lines behind.",
+   "copy_this": "A long wall that breaks section by section; the lip starts thin; the colour of a clean Atlantic face in sun.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "small rider far down the line",
+   "original_name": "Pasted 2027-01-01 at 10.11.16 PM.png"
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/2-breaking-and-peel/plunging-peak-from-above-olive-green-overcast.png",
+   "folder": "2-breaking-and-peel",
+   "shows": "A peak seen from above (pier), breaking from its highest point with a plunging lip, olive green water.",
+   "copy_this": "The break starts at the peak of the crest and spreads both ways; the shoulders stay unbroken.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "one surfer waiting on the shoulder",
+   "original_name": "Pasted 2027-01-01 at 10.11.33 PM.png"
+  },
+  {
+   "set": "public",
+   "file": "3-whitewater-and-foam/heavy-shorebreak-whitewater-person-for-scale-porto-covo.jpg",
+   "folder": "3-whitewater-and-foam",
+   "shows": "Heavy shorebreak whitewater on the Alentejo coast, a person on the sand for scale.",
+   "copy_this": "Lumpy white with grey, shaded sides; torn top edge; spray above; a smooth, foam-streaked sheet running up the sand.",
+   "colour_valid_for": "portugal-west",
+   "surfer": null,
+   "credit": {
+    "author": "Alvesgaspar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Porto_Covo_Outubro_2014-3.jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "3-whitewater-and-foam/shorebreak-whitewater-dark-sand-wet-beach-porto-santo.jpg",
+   "folder": "3-whitewater-and-foam",
+   "shows": "Whitewater line with dark sand in it, the wet beach reflecting the sky.",
+   "copy_this": "Whitewater in shallow water is not pure white: sand darkens its base; the wet sand acts as a mirror.",
+   "colour_valid_for": "elsewhere",
+   "surfer": null,
+   "credit": {
+    "author": "Adam Raoof",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rebenta%C3%A7%C3%A3o_e_reflexos_na_praia_do_Porto_Santo_(6305720162).jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "3-whitewater-and-foam/swash-foam-texture-close-up.jpg",
+   "folder": "3-whitewater-and-foam",
+   "shows": "Foam of the swash close up on a dark beach.",
+   "copy_this": "Foam is bubbly and lumpy, with scalloped edges and holes; not a flat white sheet.",
+   "colour_valid_for": "elsewhere",
+   "surfer": null,
+   "credit": {
+    "author": "Amandakrupa",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shorebreak_sea_foam.jpg"
+   }
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/3-whitewater-and-foam/crumbling-lip-foam-tumbling-down-teal-face.png",
+   "folder": "3-whitewater-and-foam",
+   "shows": "A crumbling lip, foam tumbling down a teal face, rider in it.",
+   "copy_this": "White that falls down the face in clumps; thin, torn margins where the sea shows through.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "on the face in the foam",
+   "original_name": "Pasted 2027-01-01 at 10.17.03 PM.png"
+  },
+  {
+   "set": "public",
+   "file": "4-light-and-transparency/transparent-green-wall-over-sand.jpg",
+   "folder": "4-light-and-transparency",
+   "shows": "A small wall over clean sand, so clear that the bottom shows through it, deep blue behind.",
+   "copy_this": "Transparency over shallow sand: the whole thin wall glows green; outside, the deep water is blue.",
+   "colour_valid_for": "elsewhere",
+   "surfer": null,
+   "credit": {
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plunging_breaker_(Sand_Beach,_Mt._Desert_Island,_Maine,_USA)_5.jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "4-light-and-transparency/backlit-translucent-green-lip-two-riders-algarve.jpg",
+   "folder": "4-light-and-transparency",
+   "shows": "Low sun behind the wave, translucent green lip, two riders, whitewater to the right.",
+   "copy_this": "The glow sits where the wave is thin (upper face and lip); the base of the face stays dark.",
+   "colour_valid_for": "algarve-south",
+   "surfer": "one rider on the face, one off the top",
+   "credit": {
+    "author": "Tiago J. G. Fernandes from Portimão, Portugal",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Surf_Algarve_(11499884225).jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "4-light-and-transparency/translucent-green-face-rider-bottom-turn-algarve.jpg",
+   "folder": "4-light-and-transparency",
+   "shows": "Translucent green face, rider in a bottom turn, another up the line.",
+   "copy_this": "Green glow high on the face; a rider low on the face turning up; the lip behind him breaking.",
+   "colour_valid_for": "algarve-south",
+   "surfer": "bottom turn, low on the face",
+   "credit": {
+    "author": "Tiago J. G. Fernandes from Portimão, Portugal",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Surf_Algarve_(11499982004).jpg"
+   }
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/4-light-and-transparency/turquoise-backlit-lip-offshore-spray-cliff.png",
+   "folder": "4-light-and-transparency",
+   "shows": "Turquoise wave with a backlit lip, offshore spray, a cliff behind, whitewater in front.",
+   "copy_this": "How bright a backlit lip and spray get against a dark cliff; the turquoise only in the thin, lit part.",
+   "colour_valid_for": "unknown",
+   "surfer": "on the face, under the lip",
+   "original_name": "Pasted 2027-01-01 at 10.16.41 PM.png"
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/4-light-and-transparency/dusk-longboarder-small-wave-grey-violet-light.png",
+   "folder": "4-light-and-transparency",
+   "shows": "Dusk: longboarder on a small wave, grey-violet water, others waiting.",
+   "copy_this": "Low sun: contrast drops, the water goes grey-violet, the white is dim.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "standing on a small wave, others sitting behind",
+   "original_name": "Pasted 2027-01-01 at 10.16.59 PM.png"
+  },
+  {
+   "set": "public",
+   "file": "5-sand-in-the-wave/brown-sand-laden-shorebreak-barrel.jpg",
+   "folder": "5-sand-in-the-wave",
+   "shows": "A small shorebreak barrel loaded with sand: the whole wave is brown and translucent.",
+   "copy_this": "THE sand effect: brown water in the curl and lip; the thin lip still lets light through, tinted tan.",
+   "colour_valid_for": "elsewhere",
+   "surfer": null,
+   "credit": {
+    "author": "Wing-Chi Poon",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Veils_of_Water_as_Two_Breaking_Wavefronts_Meet.jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "5-sand-in-the-wave/sand-dark-plunging-lip-clear-water-behind.jpg",
+   "folder": "5-sand-in-the-wave",
+   "shows": "A plunging lip on a sandy beach, the curl dark with sand, clear blue water behind.",
+   "copy_this": "Sand only in the breaking water: the curl is dark, the water behind the wave stays clear.",
+   "colour_valid_for": "elsewhere",
+   "surfer": null,
+   "credit": {
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plunging_breaker_(Sand_Beach,_Mt._Desert_Island,_Maine,_USA)_1.jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "5-sand-in-the-wave/sand-filled-lip-exploding-on-the-beach.jpg",
+   "folder": "5-sand-in-the-wave",
+   "shows": "The lip explodes on the sand, full of dark sand and spray.",
+   "copy_this": "At the landing the sand colour is strongest; the spray above is lighter.",
+   "colour_valid_for": "elsewhere",
+   "surfer": null,
+   "credit": {
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plunging_breaker_(Sand_Beach,_Mt._Desert_Island,_Maine,_USA)_3.jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "5-sand-in-the-wave/sandy-shorebreak-spray-brown-backwash.jpg",
+   "folder": "5-sand-in-the-wave",
+   "shows": "Shorebreak throwing spray, brown backwash in front of it.",
+   "copy_this": "The backwash and the water in front of the break are brown with sand.",
+   "colour_valid_for": "elsewhere",
+   "surfer": null,
+   "credit": {
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plunging_breaker_(Sand_Beach,_Mt._Desert_Island,_Maine,_USA)_9.jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "5-sand-in-the-wave/teal-to-sandy-brown-shallows-from-above-porto-covo.jpg",
+   "folder": "5-sand-in-the-wave",
+   "shows": "From above: teal water outside, sandy brown over the shallows, breaking lines between them.",
+   "copy_this": "The colour gradient from deep to shallow on an Atlantic Portuguese beach; the sand shows through near the shore.",
+   "colour_valid_for": "portugal-west",
+   "surfer": "one person standing in the shallows",
+   "credit": {
+    "author": "Alvesgaspar",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Porto_Covo_July_2011-6.jpg"
+   }
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/5-sand-in-the-wave/sandy-green-brown-face-whitewater-sun-glints.png",
+   "folder": "5-sand-in-the-wave",
+   "shows": "A beach-break face in green-brown water, whitewater breaking, sun glints.",
+   "copy_this": "A powerful small wave in shallow water is brownish green, not clean teal.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "on the face next to the whitewater",
+   "original_name": "Pasted 2027-01-01 at 10.11.29 PM.png"
+  },
+  {
+   "set": "public",
+   "file": "6-spray/off-the-lip-spray-fan-algarve.jpg",
+   "folder": "6-spray",
+   "shows": "Rider off the lip, spray fan thrown up behind the board.",
+   "copy_this": "A turn at the lip throws a fan of spray from the tail, thick near the board, breaking into droplets.",
+   "colour_valid_for": "algarve-south",
+   "surfer": "at the lip, turning",
+   "credit": {
+    "author": "Tiago J. G. Fernandes from Portimão, Portugal",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Surf_Algarve_(11499992336).jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "6-spray/rider-airborne-over-lip-spray-algarve.jpg",
+   "folder": "6-spray",
+   "shows": "Rider in the air above the lip, spray and whitewater below.",
+   "copy_this": "Spray and white together when the lip is hit; droplets catch the low sun.",
+   "colour_valid_for": "algarve-south",
+   "surfer": "in the air above the lip",
+   "credit": {
+    "author": "Tiago J. G. Fernandes from Portimão, Portugal",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Surf_Algarve_(11500077853).jpg"
+   }
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/6-spray/carve-spray-arc-from-above-paddlers-behind.png",
+   "folder": "6-spray",
+   "shows": "From above: a carve throwing a long arc of spray, two paddlers behind.",
+   "copy_this": "The spray arc follows the board's path; the wake line on the face behind the board.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "carving on the face; two others paddling out",
+   "original_name": "Pasted 2027-01-01 at 10.11.10 PM.png"
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/6-spray/carve-spray-fan-teal-blue.png",
+   "folder": "6-spray",
+   "shows": "A carve throwing a wide spray fan on a teal-blue wave.",
+   "copy_this": "The fan's shape and density; the board on its rail.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "carving at the top of the face",
+   "original_name": "Pasted 2027-01-01 at 10.17.08 PM.png"
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/6-spray/turn-spray-curtain-backlit-green-teal.png",
+   "folder": "6-spray",
+   "shows": "A turn throwing a backlit spray curtain, whitewater to the right.",
+   "copy_this": "Backlit spray is bright and fine; it hangs in the air behind the rider.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "turning on the face",
+   "original_name": "Pasted 2027-01-01 at 10.17.13 PM.png"
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/6-spray/offshore-spray-veil-backlit-dark-cliff-rider.png",
+   "folder": "6-spray",
+   "shows": "Strong offshore wind blows a huge backlit spray veil off the crest, a dark cliff behind.",
+   "copy_this": "The offshore veil: fine mist streaming back off the whole breaking crest, glowing against a dark background.",
+   "colour_valid_for": "unknown",
+   "surfer": "standing on the face, long board",
+   "original_name": "Pasted 2027-01-01 at 10.17.30 PM.png"
+  },
+  {
+   "set": "public",
+   "file": "7-surfers/surf-school-lineup-arrifana-needle-rock.jpg",
+   "folder": "7-surfers",
+   "shows": "A surf school waiting in the line-up at Arrifana, the needle rock behind.",
+   "copy_this": "How a group sits and waits: in a loose line, boards pointing out to sea, chests up. Arrifana's water colour.",
+   "colour_valid_for": "algarve-west",
+   "surfer": "sitting and lying in the line-up",
+   "credit": {
+    "author": "Kyle Taylor from London, 84 Countries",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Surfing_on_Praia_da_Arrifana.jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "7-surfers/stance-silhouette-riding-whitewater-arrifana.jpg",
+   "folder": "7-surfers",
+   "shows": "Silhouette of a rider standing in the whitewater at Arrifana, glittering sea.",
+   "copy_this": "A beginner's stance: upright, knees bent, arms out; riding the white, not the face.",
+   "colour_valid_for": "algarve-west",
+   "surfer": "riding whitewater near the beach",
+   "credit": {
+    "author": "Kyle Taylor from London, 84 Countries",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Surfing_on_Praia_da_Arrifana_(12).jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "7-surfers/surfers-walking-out-at-low-tide-arrifana.jpg",
+   "folder": "7-surfers",
+   "shows": "Two surfers walking to the water at low tide at Arrifana, boards under the arm.",
+   "copy_this": "How surfers carry boards and walk to the water; a wide, wet, flat beach at low tide.",
+   "colour_valid_for": "algarve-west",
+   "surfer": "walking to the water",
+   "credit": {
+    "author": "Kyle Taylor from London, 84 Countries",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Surfing_on_Praia_da_Arrifana_(3).jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "7-surfers/big-wave-rider-at-base-of-face-lip-exploding.jpg",
+   "folder": "7-surfers",
+   "shows": "A big-wave rider small at the base of a huge face, the lip exploding behind.",
+   "copy_this": "Scale: a person is tiny on a big face; the rider runs ahead of the curl at the bottom.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "at the base of the face, ahead of the curl",
+   "credit": {
+    "author": "Jeff Rowley",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeff_Rowley_Big_Wave_Surfer_2012_Finalist_Billabong_XXL_Big_Wave_Awards_Ride_of_Year_Xvolution_Media_-_Flickr_-_Jeff_Rowley_Big_Wave_Surfer_(4).jpg"
+   }
+  },
+  {
+   "set": "public",
+   "file": "7-surfers/rider-on-green-face-sitter-in-lineup-algarve-south.jpg",
+   "folder": "7-surfers",
+   "shows": "A rider on a green face, another surfer sitting further out.",
+   "copy_this": "Rider high on the face near the breaking part; the one waiting sits outside and beyond the break.",
+   "colour_valid_for": "algarve-south",
+   "surfer": "riding the face; another sitting outside",
+   "credit": {
+    "author": "Kolforn (Kolforn)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017-12-30_Surfing_on_Praia_do_Barranco_das_Belharucas_(4).JPG"
+   }
+  },
+  {
+   "set": "public",
+   "file": "7-surfers/paddler-punching-through-breaking-lip-algarve-south.jpg",
+   "folder": "7-surfers",
+   "shows": "A surfer paddling out, punching through the top of a breaking wave.",
+   "copy_this": "Paddling posture: lying on the board, chest up, pushing through the lip.",
+   "colour_valid_for": "algarve-south",
+   "surfer": "paddling out through a breaking wave",
+   "credit": {
+    "author": "Kolforn (Kolforn)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017-12-30_Surfing_on_Praia_do_Barranco_das_Belharucas_(2).JPG"
+   }
+  },
+  {
+   "set": "public",
+   "file": "7-surfers/duck-dive-legs-up-under-small-wave-algarve-south.jpg",
+   "folder": "7-surfers",
+   "shows": "Duck dive: the board pushed under, the legs up in the air.",
+   "copy_this": "The only moment legs go up: a duck dive under a wave. Paddling itself is flat, legs together.",
+   "colour_valid_for": "algarve-south",
+   "surfer": "duck diving under a wave",
+   "credit": {
+    "author": "Kolforn (Kolforn)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017-12-30_Surfing_on_Praia_do_Barranco_das_Belharucas_(3).JPG"
+   }
+  },
+  {
+   "set": "public",
+   "file": "7-surfers/rider-in-whitewater-sitter-outside-algarve-south.jpg",
+   "folder": "7-surfers",
+   "shows": "A rider in the whitewater close in, another surfer sitting outside.",
+   "copy_this": "Low crouched stance in the white; where the next surfer waits.",
+   "colour_valid_for": "algarve-south",
+   "surfer": "riding in the whitewater; another sitting outside",
+   "credit": {
+    "author": "Kolforn (Kolforn)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017-12-30_Surfing_on_Praia_do_Barranco_das_Belharucas_(5).JPG"
+   }
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/7-surfers/longboarder-trimming-small-crumbling-wave-low-angle.png",
+   "folder": "7-surfers",
+   "shows": "Longboarder trimming on a small crumbling wave, seen low from the water.",
+   "copy_this": "An upright trim stance on a long board; the crumbling white next to the rider.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "trimming across the face",
+   "original_name": "Pasted 2027-01-01 at 10.10.54 PM.png"
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/7-surfers/beginner-standing-in-whitewater-headland-haze.png",
+   "folder": "7-surfers",
+   "shows": "A beginner standing up in the whitewater, a coach in the water behind, a headland in the haze.",
+   "copy_this": "Beginner stance: knees bent, arms forward; whitewater only.",
+   "colour_valid_for": "unknown",
+   "surfer": "riding whitewater; coach in the water",
+   "original_name": "Pasted 2027-01-01 at 10.16.46 PM.png"
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/7-surfers/two-riders-small-crumbling-waves-sandy-shallows.png",
+   "folder": "7-surfers",
+   "shows": "Two riders on small crumbling waves, sandy green-brown shallows in front, turquoise outside.",
+   "copy_this": "Two surfers on one wave train; the colour going from turquoise to sandy near the shore.",
+   "colour_valid_for": "unknown",
+   "surfer": "both riding small faces",
+   "original_name": "Pasted 2027-01-01 at 10.16.51 PM.png"
+  },
+  {
+   "set": "private",
+   "file": "private/pictures/waves/7-surfers/rider-crouched-at-curl-foam-behind-overcast.png",
+   "folder": "7-surfers",
+   "shows": "Rider crouched low at the curl, foam exploding behind, overcast.",
+   "copy_this": "Low compressed stance at the curl; hands near the rails.",
+   "colour_valid_for": "elsewhere",
+   "surfer": "at the curl, crouched",
+   "original_name": "Pasted 2027-01-01 at 10.17.42 PM.png"
+  }
+ ]
+}
