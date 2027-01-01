@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-01 19:39 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 19:42 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:39 | 184 GB | 1 %, 15 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:42 | 185 GB | 0 %, 7 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **000-1951-light-v4b-morning** 0 of 12, pictures, since 19:38, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -18,18 +18,20 @@ Nothing.
 ## Pictures going up
 
 - 000-1946-light-v4-morning: 0 of 3 parts
+- 000-1951-light-v4b-morning: 0 of 2 parts
 - 007aca-foam-ripe-gate: 2 of 6 parts
 - 007cr-arrifana-dbg15: 0 of 2 parts
 - 007ci-face-chop: 0 of 4 parts
 - 007aao9-s5: 0 of 7 parts
 - 007cj2-lip-two-main2: 0 of 6 parts
 - 007fc-foamlook-3: 0 of 7 parts
-- mac-metal-ae13 cannot send: git push: error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408 send-pack: unexpected disconnect while reading sideband packet fatal: the remote end hung up unexpectedly
+- mac-metal-ae13 cannot send: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to github.com port 443 after 126 ms: Couldn't connect to server
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-1951-light-v4b-morning | 01-01 19:39 | 88 s | 12/12 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s | not yet |
 | 007fc-foamlook-3 | 01-01 19:37 | 47 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.2 s | not yet |
 | 007cj2-lip-two-main2 | 01-01 19:31 | 52 s | 32/32 ok, JOBS 6, adapter apple/metal-3, render mean 4.2 s | not yet |
 | 000-1946-light-v4-morning | 01-01 19:31 | 46 s | 24/24 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s | not yet |
@@ -39,4 +41,3 @@ Nothing.
 | 007aca-foam-ripe-gate | 01-01 19:28 | 108 s | 24/24 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s | not yet |
 | 000-1928-light-v3-land | 01-01 19:21 | 106 s | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 8.3 s | yes |
 | 007cq-arrifana-dbg14 | 01-01 19:16 | 28 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 2.6 s | yes |
-| 007aao8-dbg | 01-01 19:15 | 31 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | yes |
