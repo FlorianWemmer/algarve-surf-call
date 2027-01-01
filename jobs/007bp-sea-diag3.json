@@ -1,0 +1,50 @@
+{
+ "note": "Sea diag 3 (gpu/sea-diag-sweep fd20c7c, translated): Beliche's green lamp on desk (400,650,560,724) is in the water's inner light but none of its terms; the shallows are drawn by the land through the water (alpha by column). Land or sea hidden. Raw only, 3 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "boxes": {
+  "desk/beliche": {
+   "lamp": [
+    400,
+    650,
+    560,
+    724
+   ]
+  }
+ },
+ "jobs": [
+  {
+   "name": "hideland-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "hide": "land",
+   "out": "hideland/desk/beliche.png"
+  },
+  {
+   "name": "hidesea-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "hide": "sea",
+   "out": "hidesea/desk/beliche.png"
+  },
+  {
+   "name": "B0-desk-beliche",
+   "build": "origin/gpu/sea-diag-sweep",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "B0/desk/beliche.png"
+  }
+ ]
+}
