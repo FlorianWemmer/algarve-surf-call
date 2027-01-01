@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:29:18Z",
- "disk_free_gb": 161,
+ "updated": "2027-01-01T23:29:52Z",
+ "disk_free_gb": 160,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:29:18Z",
-   "free_gb": 161,
-   "gpu_now": 95,
-   "gpu_10min": 65,
+   "beat": "2027-01-01T23:29:52Z",
+   "free_gb": 160,
+   "gpu_now": 90,
+   "gpu_10min": 66,
    "hold": null
   }
  ],
@@ -57,7 +57,7 @@
   {
    "id": "000-0-1-2323-reform-gate2",
    "since": "2027-01-01T23:25:45Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 69,
    "total": 69,
    "large": true,
@@ -68,7 +68,7 @@
    "id": "000-0-1-2250-cinema-frame2",
    "since": "2027-01-01T23:28:02Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 17,
    "total": 28,
    "large": false,
    "exclusive": false,
