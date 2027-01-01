@@ -1,0 +1,81 @@
+{
+ "note": "Sky chroma final candidate gpu/sky-v1 (JS only, on main 2ccdf8e0): band and zenith .55 chroma, +4 L*, zenith hue +12. Base frames are in 000-2112 (base). Raw only, 7 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "sky-v1-phone3-zavial",
+   "build": [
+    "origin/gpu/sky-v1"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "v1/phone3/zavial.png"
+  },
+  {
+   "name": "sky-v1-phone3-amado",
+   "build": [
+    "origin/gpu/sky-v1"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "v1/phone3/amado.png"
+  },
+  {
+   "name": "sky-v1-phone3-arrifana",
+   "build": [
+    "origin/gpu/sky-v1"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "v1/phone3/arrifana.png"
+  },
+  {
+   "name": "sky-v1-phone3-tonel",
+   "build": [
+    "origin/gpu/sky-v1"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "v1/phone3/tonel.png"
+  },
+  {
+   "name": "sky-v1-desk-zavial",
+   "build": [
+    "origin/gpu/sky-v1"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "v1/desk/zavial.png"
+  },
+  {
+   "name": "sky-v1-desk-amado",
+   "build": [
+    "origin/gpu/sky-v1"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "v1/desk/amado.png"
+  },
+  {
+   "name": "sky-v1-desk-arrifana",
+   "build": [
+    "origin/gpu/sky-v1"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "v1/desk/arrifana.png"
+  }
+ ]
+}
