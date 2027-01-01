@@ -1,0 +1,198 @@
+{
+ "note": "Sea r9h (gpu/sea-r9h c550727, off trial e3a): the wet sand's film ends at the still water's edge (Beliche's green lamp). The e3a critic views without the films, for the seam gate; and e3a's phone Amado and Zavial with the lip, the spray, or both hidden, to place S4 and S9. Raw only, 22 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-r9h",
+   "keep": true
+  },
+  {
+   "name": "r9h-phone3-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "r9h/phone3/zavial.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-desk-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "r9h/desk/zavial.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-phone3-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "r9h/phone3/amado.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-desk-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "r9h/desk/amado.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-phone3-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "r9h/phone3/arrifana.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-desk-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "r9h/desk/arrifana.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-phone3-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "r9h/phone3/tonel.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-desk-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "r9h/desk/tonel.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-phone3-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "r9h/phone3/beliche.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-desk-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "r9h/desk/beliche.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-zavclose-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "r9h/close/zavial-at-1.5.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-amaclose-at-1.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "r9h/close/amado-at-1.5.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-zavclose-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "r9h/close/zavial-at-0.5.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-amaclose-at-0.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "r9h/close/amado-at-0.5.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-zavclose-at0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.5,
+   "size": "1280x720",
+   "out": "r9h/close/zavial-at0.5.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "r9h-amaclose-at0.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.5,
+   "size": "1280x720",
+   "out": "r9h/close/amado-at0.5.png",
+   "build": "origin/gpu/sea-r9h"
+  },
+  {
+   "name": "e3a-amado-hide-lip",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "amado?h=16&hide=lip",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "hide-lip/phone3/amado.png"
+  },
+  {
+   "name": "e3a-zavial-hide-lip",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "zavial-point?h=15&hide=lip",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "hide-lip/phone3/zavial.png"
+  },
+  {
+   "name": "e3a-amado-hide-spray",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "amado?h=16&hide=spray",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "hide-spray/phone3/amado.png"
+  },
+  {
+   "name": "e3a-zavial-hide-spray",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "zavial-point?h=15&hide=spray",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "hide-spray/phone3/zavial.png"
+  },
+  {
+   "name": "e3a-amado-hide-lip-spray",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "amado?h=16&hide=lip,spray",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "hide-lip-spray/phone3/amado.png"
+  },
+  {
+   "name": "e3a-zavial-hide-lip-spray",
+   "build": "1dc2ae53990fc45c5b212f68cfa9a4001f9a6342",
+   "route": "zavial-point?h=15&hide=lip,spray",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "hide-lip-spray/phone3/zavial.png"
+  }
+ ]
+}
