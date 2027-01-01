@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T21:02:37Z",
+ "updated": "2027-01-01T21:03:19Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:02:37Z",
+   "beat": "2027-01-01T21:03:19Z",
    "free_gb": 183,
    "gpu_now": 0,
    "gpu_10min": 0,
@@ -18,7 +18,7 @@
  "uploading": [
   {
    "id": "007fc-foamlook-3",
-   "up": 1,
+   "up": 3,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
