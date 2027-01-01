@@ -1,0 +1,47 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/peaks-r8",
+   "origin/gpu/shape-bend"
+  ],
+  "size": "390x844",
+  "raw": true
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/shape-bend",
+   "keep": true
+  },
+  {
+   "name": "bend-arrifana-default",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "phone/arrifana-default.png"
+  },
+  {
+   "name": "bend-amado-default",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "phone/amado-default.png"
+  },
+  {
+   "name": "bend-tonel-default",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "phone/tonel-default.png"
+  },
+  {
+   "name": "bend-beliche-default",
+   "route": "beliche",
+   "clock": "2026-12-31T11:00",
+   "out": "phone/beliche-default.png"
+  },
+  {
+   "name": "bend-beliche17-default",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:00",
+   "out": "phone/beliche17-default.png"
+  }
+ ]
+}
