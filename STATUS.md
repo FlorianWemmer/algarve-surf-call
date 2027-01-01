@@ -1,30 +1,31 @@
 # Render farm
 
-Written 2027-01-01 17:53 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 17:54 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:53 | 194 GB | 13 %, 27 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:54 | 194 GB | 19 %, 28 % | working |
 
-## Running (2)
+## Running (3)
 
 - **007abr-ww-heap-main** 0 of 13, pictures, since 17:51, mac-metal-ae13
 - **007abn-foam-r9k** 14 of 52, pictures, since 17:52, mac-metal-ae13
+- **007bz-film-main** 6 of 13, pictures, since 17:53, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (0), in order
 
-1. 007bz-film-main: 12 pictures
+Nothing.
 
 ## Pictures going up
 
-- 007cf-lip-two-gate: 0 of 3 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 007cf-lip-two-gate | 01-01 17:53 | 88 s | run.js rc=1 (results.json written; see logs/) | not yet |
+| 007cf-lip-two-gate | 01-01 17:53 | 88 s | run.js rc=1 (results.json written; see logs/) | yes |
 | 007by-crest-terms | 01-01 17:52 | 20 s | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 4.2 s | yes |
 | 007abm-foam-r9j-gate | 01-01 17:51 | 46 s | 38/38 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
 | 007bz-dusk-main | 01-01 17:51 | 32 s | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s | yes |
