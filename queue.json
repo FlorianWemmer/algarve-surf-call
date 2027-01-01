@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:35:52Z",
- "disk_free_gb": 178,
+ "updated": "2027-01-01T22:36:36Z",
+ "disk_free_gb": 177,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:35:52Z",
-   "free_gb": 178,
-   "gpu_now": 67,
-   "gpu_10min": 40,
+   "beat": "2027-01-01T22:36:36Z",
+   "free_gb": 177,
+   "gpu_now": 56,
+   "gpu_10min": 36,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "000-2215-lip-shoulder",
    "since": "2027-01-01T22:35:20Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 21,
    "total": 48,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "000-2216-barrel-ref",
    "since": "2027-01-01T22:35:31Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 8,
    "total": 33,
    "large": false,
    "exclusive": false,
@@ -85,6 +85,17 @@
    "total": 100,
    "pictures": 100,
    "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-2238-foam-as-debug",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
    "exclusive": false,
    "needs": [
     "metal"
@@ -183,17 +194,6 @@
    "kind": "pictures",
    "total": 21,
    "pictures": 21,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "007acg-foam-as-debug",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 12,
    "large": false,
    "exclusive": false,
    "needs": [

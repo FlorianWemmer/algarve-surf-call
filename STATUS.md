@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-01 22:35 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:36 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:35 | 178 GB | 67 %, 40 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:36 | 177 GB | 56 %, 36 % | working |
 
 ## Running (3)
 
 - **000-0-2234-translate-aerial** 3 of 3, shaders, since 22:34, mac-metal-ae13
-- **000-2215-lip-shoulder** 9 of 48, pictures, since 22:35, mac-metal-ae13
-- **000-2216-barrel-ref** 7 of 33, pictures, since 22:35, mac-metal-ae13
+- **000-2215-lip-shoulder** 21 of 48, pictures, since 22:35, mac-metal-ae13
+- **000-2216-barrel-ref** 8 of 33, pictures, since 22:35, mac-metal-ae13
 
 ## Waiting (16), in order
 
@@ -19,16 +19,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 2. 000-0-2232-peel-gate: 150 pictures LARGE
 3. 000-0-2233-peel-chase: 10 pictures
 4. 000-0-2234-peel-films: 100 pictures LARGE
-5. 000-2217-shoulder-ids: 83 pictures LARGE
-6. 000-2218-shoulder-cuts: other
-7. 000-2219-lip-shoulder-gate: 90 pictures LARGE
-8. 000-2221-lcol-g: 90 pictures LARGE
-9. 000-2222-lcol-gate: 150 pictures LARGE
-10. 000-2226-grey-meas: 30 pictures
-11. 000-2227-foamlook-8: 132 pictures LARGE
-12. 000-2236-cinema-barrels-m2235: 12 pictures
-13. 000-2237-cinema-film-m2235: 21 pictures
-14. 007acg-foam-as-debug: 12 pictures
+5. 000-0-2238-foam-as-debug: 12 pictures
+6. 000-2217-shoulder-ids: 83 pictures LARGE
+7. 000-2218-shoulder-cuts: other
+8. 000-2219-lip-shoulder-gate: 90 pictures LARGE
+9. 000-2221-lcol-g: 90 pictures LARGE
+10. 000-2222-lcol-gate: 150 pictures LARGE
+11. 000-2226-grey-meas: 30 pictures
+12. 000-2227-foamlook-8: 132 pictures LARGE
+13. 000-2236-cinema-barrels-m2235: 12 pictures
+14. 000-2237-cinema-film-m2235: 21 pictures
 15. 007cz-aerial-lines: 210 pictures LARGE
 16. 007dn-holes-proof: 42 pictures
 
