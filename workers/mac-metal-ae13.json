@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T18:13:19Z",
+ "beat": "2027-01-01T18:13:54Z",
  "free_gb": 192,
- "gpu_now": 70,
- "gpu_10min": 16,
+ "gpu_now": 10,
+ "gpu_10min": 17,
  "hold": null,
  "running": [
   {
@@ -25,20 +25,16 @@
    "total": 25,
    "large": false,
    "exclusive": false
-  },
-  {
-   "id": "000-1804-one-heap",
-   "since": "2027-01-01T18:12:45Z",
-   "stage": "pictures",
-   "done": 27,
-   "total": 30,
-   "large": false,
-   "exclusive": false
   }
  ],
  "uploading": [
   {
    "id": "000-1758-one-seafilm",
+   "up": 0,
+   "parts": 7
+  },
+  {
+   "id": "000-1804-one-heap",
    "up": 0,
    "parts": 7
   },
@@ -71,6 +67,11 @@
    "id": "007cb-zavial-sheet-parts",
    "up": 0,
    "parts": 3
+  },
+  {
+   "id": "007cg-lip-two-films",
+   "up": 0,
+   "parts": 4
   }
  ],
  "upload_trouble": "git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to github.com port 443 after 19 ms: Couldn't connect to server"

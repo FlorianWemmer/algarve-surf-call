@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T18:13:19Z",
+ "updated": "2027-01-01T18:13:54Z",
  "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:13:19Z",
+   "beat": "2027-01-01T18:13:54Z",
    "free_gb": 192,
-   "gpu_now": 70,
-   "gpu_10min": 16,
+   "gpu_now": 10,
+   "gpu_10min": 17,
    "hold": null
   }
  ],
@@ -33,35 +33,18 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-1804-one-heap",
-   "since": "2027-01-01T18:12:45Z",
-   "stage": "pictures",
-   "done": 27,
-   "total": 30,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
-  {
-   "id": "007cg-lip-two-films",
-   "kind": "pictures",
-   "total": 4,
-   "pictures": 4,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ],
-   "note": "try 2, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to "
-  }
- ],
+ "waiting": [],
  "uploading": [
   {
    "id": "000-1758-one-seafilm",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-1804-one-heap",
    "up": 0,
    "parts": 7,
    "worker": "mac-metal-ae13"
@@ -101,9 +84,39 @@
    "up": 0,
    "parts": 3,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007cg-lip-two-films",
+   "up": 0,
+   "parts": 4,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T18:13:49Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 18,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": false,
+   "id": "007cg-lip-two-films"
+  },
+  {
+   "at": "2027-01-01T18:13:27Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 43,
+   "ok": 30,
+   "total": 30,
+   "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.8 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "000-1804-one-heap"
+  },
   {
    "at": "2027-01-01T18:10:55Z",
    "worker": "mac-metal-ae13",
@@ -590,32 +603,6 @@
    "uploaded": true,
    "commit": "674a8370e08050261c52e4242e23314f46844ca3",
    "id": "007abj-ww-e3b-gate"
-  },
-  {
-   "at": "2027-01-01T17:17:01Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 11,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 2.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "70a44854d7b8f8b716cc4efb85bb174728e6b93f",
-   "id": "007aav2-spray-untorn-off"
-  },
-  {
-   "at": "2027-01-01T17:16:44Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 67,
-   "ok": 30,
-   "total": 30,
-   "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "12804ae6a5b59bec071524a30aa8c60858386982",
-   "id": "007aan7-tube-s2f"
   }
  ]
 }
