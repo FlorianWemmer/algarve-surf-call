@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = ['shore','surfer','ocean'].map(name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8')).join('\n');
-const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec} =
+const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,leastWave,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec})');
+  '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,leastWave,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec})');
 
 // The page's head starts loading the 3D view's files early: the same three.js and the same gpu/ modules app.js then imports.
 {
@@ -179,6 +179,10 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
     for (let t=line.pop+1;t<line.time-1;t+=.5) assert.ok(front.time(lineAt(line,t).x)>line.start+t-1.2,'behind the foam');
   }
   assert.ok(long>6);
+  // One in ten of the good ones slips, and about every third of those who still learn. Nobody rides a ripple, a short board least of all.
+  const slips=(from,to)=>{ const all=Array.from({length:600},(_,n)=>surferOf(n,1.2)).filter(w=>w.skill>=from && w.skill<to && w.kind!=='body'); return all.filter(who=>{ const l=rideLine(front,()=>({d:29,height:1.4}),spots[0],who,{speed:5}); return l.end==='fall'; }).length/all.length; };
+  assert.ok(slips(.85,1)>.06 && slips(.85,1)<.25 && slips(0,.5)>.25 && slips(0,.5)<.65,`${slips(.85,1)} ${slips(0,.5)}`);
+  assert.ok(leastWave({kind:'long'},1)<leastWave({kind:'short'},1) && leastWave({kind:'long'},2)===1);
   // On a bodyboard the same surfer goes later, from higher up, and is soon in place. Down the line he is a little slower.
   {
     const who={...crowd(1.4).find(w=>w.skill>.8),n:3}, [up,lying]=['short','body'].map(kind=>rideLine(front,()=>({d:29,height:1.4}),spots[0],{...who,kind},{speed:5}));
@@ -273,6 +277,11 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
   }
   // In a hurry it goes quicker.
   assert.ok(apartOf({kind:'soft'},{cause:'bail',side:1,flips:true,up:1.5,room:7}).end<=7.001);
+  // The foot of the neck, .122 m below and .050 m behind the middle of the head, never leaves the collar.
+  for (const at of [ridePose({crouch:1,skill:.2,look:-1.3}),ridePose({crouch:0,look:.8}),ridePose({crouch:1.1,toe:1}),paddlePose({}),sitPose({clock:3,seed:1})]) {
+    const {head,collar,gaze:[turn,tilt]}=bodyOf(at), up=-.122*Math.cos(tilt)+.050*Math.sin(tilt), back=-.122*Math.sin(tilt)-.050*Math.cos(tilt);
+    near(span(vec(head.x+back*Math.sin(turn),head.y+up,head.z+back*Math.cos(turn)),collar),0,.03);
+  }
   const mirrored=bodyOf(flipped(ridePose({skill:.8}))), stance=bodyOf(ridePose({skill:.8}));
   near(mirrored.feet[1].x,-stance.feet[0].x,1e-6);
   near(mirrored.head.x,-stance.head.x,1e-6);

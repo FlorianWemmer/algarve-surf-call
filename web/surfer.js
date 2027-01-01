@@ -98,14 +98,19 @@ const lineSpeed=(height,skill)=>(.70+.95*skill)*Math.sqrt(9.81*Math.max(.3,heigh
 // moment on the clock of the wave. `x` runs along the beach, `lead` is how far the board is ahead of the crest and
 // `lift` where that is on the face: 0 at the foot, 1 at the lip. `crest(x,t)` gives the depth line and the height.
 // Who lies on a bodyboard only slides up onto it. He goes later, where it is steeper, and is a little slower on the way.
+// The smallest face that carries somebody along, in metres: a short board needs a real wave, a long or a soft one glides on
+// less. On a big day, `face`, nobody paddles for the small ones in between.
+const leastWave=({kind},face)=>Math.max({short:.80,mid:.68,body:.68}[kind] ?? .55,.5*face);
 const rideStep=.05, popTime=skill=>1.9-1.15*softly(skill,.05,.85), slideTime=.7;
 function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,steep=1}) {
   const {skill,seed}=who, lies=who.kind==='body', pop=lies ? slideTime : popTime(skill), high=lies ? .94 : .86, out=[];
   // On the feet, or nearly, when the foam reaches the place of the takeoff.
   const start=time-(lies ? .15+.25*skill : .35+.45*skill)*Math.min(1,.4+open/3), at0=crest(peak,start), most=Math.min(4.8,Math.max(1.5,1.75*at0.height))*steep;
   const luck=j=>hashed(3.7*who.n+1.31*Math.round(peak)+.17*Math.round(10*time)+j);
-  // Everybody falls now and then: at the takeoff, or at a turn.
-  const slip=luck(.3)<.30*(1-skill)**1.5+.03 ? (luck(.5)<.45 ? pop*(.75+.5*luck(.6)) : pop+1+4*luck(.7)) : Infinity;
+  // Falling is part of it: somebody good slips on every tenth wave, an average surfer on every fourth and whoever has just
+  // left the white water on every third, more often when it is big. Most of it happens on the way down.
+  const risk=(.44*(1-skill)**1.2+.09)*(.8+.4*softly(at0.height,.8,2.2))*(lies ? .7 : 1);
+  const slip=luck(.3)<risk ? (luck(.5)<.55 ? pop*(.62+.75*luck(.6)) : pop+1+4*luck(.7)) : Infinity;
   const beat=(2.7+.55*Math.min(2,at0.height)+.5*luck(.9))*(1.25-.25*skill), swing=softly(skill,.2,.85);
   let x=peak, vx=way*(.5+.9*skill), end='kick', t=0, lift=high, lost=0;
   const push=(more={})=>out.push({x,lift,lead:most*(1-lift)+.25,...more});
@@ -132,8 +137,8 @@ function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,st
     // Overtaken: a moment in the foam is part of it, longer is the end.
     lost=foam<now-.12 ? lost+rideStep : 0;
     if (t>=slip) { end='fall'; break; }
-    if (lost>.25+.5*skill && t>.5*pop) { end=luck(.2)<.75-.75*skill ? 'fall' : skill>.62 && luck(.4)<.7 ? 'kick' : 'straight'; break; }
-    if (height<.34+.12*skill || !room(x,now) || t>7+9*skill+4*luck(.8)) { end=skill>.4 ? 'kick' : 'straight'; break; }
+    if (lost>.25+.5*skill && t>.5*pop) { end=luck(.2)<.75-.65*skill ? 'fall' : skill>.62 && luck(.4)<.7 ? 'kick' : 'straight'; break; }
+    if (height<.72*leastWave(who,0) || !room(x,now) || t>7+9*skill+4*luck(.8)) { end=skill>.4 ? 'kick' : 'straight'; break; }
   }
   if (t<pop+.3 && end==='kick') end='straight';
   return {start,way,pop,end,time:t,most,points:out,height:at0.height,speed};
@@ -181,6 +186,12 @@ function bent(a,b,first,second,way) {
   const along=(first*first-second*second+reach*reach)/(2*reach);
   return {joint:plus(plus(a,axis,along),side,Math.sqrt(Math.max(0,first*first-along*along))),end:plus(a,axis,reach)};
 }
+// The head turns on the foot of its neck, which stays in the collar however far the back leans. headField() in ocean.js ends
+// the neck there, .122 m below the middle of the head and .050 m behind it.
+function neckTo([turn,tilt]) {
+  const up=.122*Math.cos(tilt)-.050*Math.sin(tilt), ahead=.122*Math.sin(tilt)+.050*Math.cos(tilt);
+  return vec(ahead*Math.sin(turn),up,ahead*Math.cos(turn));
+}
 function bodyOf(p) {
   const spine=unit3(plus(p.collar,p.hip,-1)), collar=plus(p.hip,spine,body.spine);
   const facing=(a,turn)=>{ const v=vec(Math.cos(a),0,Math.sin(a)); return around3(unit3(plus(v,spine,-inner3(v,spine))),spine,turn); };
@@ -189,7 +200,7 @@ function bodyOf(p) {
   const lean=Math.max(-.6,Math.min(.6,-2.2*p.arch)), upper=unit3(plus(spine,front,lean));
   const twist=Math.atan2(inner3(cross3(pelvis,across),spine),inner3(pelvis,across));
   const [turnTo,tilt]=p.gaze, look=vec(Math.sin(turnTo)*Math.cos(tilt),-Math.sin(tilt),Math.cos(turnTo)*Math.cos(tilt));
-  const out={hip:p.hip,collar,spine,across,pelvis,front,twist,arch:p.arch,look,gaze:p.gaze,head:plus(plus(plus(collar,upper,.075),vec(0,1,0),.055),look,.035),
+  const out={hip:p.hip,collar,spine,across,pelvis,front,twist,arch:p.arch,look,gaze:p.gaze,head:plus(plus(collar,upper,.018),neckTo(p.gaze)),
     shoulders:[],elbows:[],hands:[],sockets:[],knees:[],feet:[],toes:p.toes,palms:p.palms};
   for (const i of [0,1]) {
     const side=2*i-1, shoulder=plus(plus(collar,across,side*(p.shoulder ?? body.shoulder)),upper,-.075), arm=bent(shoulder,p.hands[i],body.upper,body.fore,p.elbows[i]);
@@ -289,19 +300,19 @@ function diving(p,{grip,press,kick,duck,knee},{long,wide}) {
 //   coil   shoulders     ahead of the hips in a turn: + opens the chest to the nose, - winds it back
 //   wind   what the arms still trail behind       up  + rises over the legs at the lip
 function ridePose({crouch=.5,toe=0,coil=0,trail=0,look=0,skill=1,seed=0,clock=0,back=-.60,front=.05,deck=.045,wobble=0,backside=0,sweep=0}) {
-  const stiff=1-softly(skill,.15,.75), n=(a,b)=>.6*Math.sin(a*clock+seed)+.4*Math.sin(b*clock+2.1*seed), shake=wobble*(.4+.6*stiff);
-  const wide=.5*(front-back), mid=.5*(front+back), low=Math.min(1.1,Math.max(0,crouch+.10*backside+.05*n(1.7,3.1)*(1+shake)));
+  const stiff=1-softly(skill,.15,.75), n=(a,b)=>.6*Math.sin(a*clock+seed)+.4*Math.sin(b*clock+2.1*seed), shake=.45*wobble*stiff;
+  const wide=.5*(front-back), mid=.5*(front+back), low=Math.min(1.1,Math.max(0,crouch+.10*backside+.02*n(.9,1.7)*(1+2*shake)));
   // Learners bend at the waist and stand on straight legs, the others sink into the knees and keep the back up.
   const drop=(.36-.13*stiff)*low, fold=.33+(.46+.20*stiff)*low+.28*skill*Math.max(0,toe)+.08*backside, aside=.40+.30*coil-.15*toe+.38*backside;
-  const hip=vec(.045+.150*low-.10*toe+.03*shake*n(2.7,4.4),deck+.835-drop,mid+.16*wide-.04*low+.05*Math.abs(toe)+.03*shake*n(2.1,3.7));
-  const collar=plus(hip,unit3(vec(-Math.sin(fold)*Math.cos(aside)-.10*toe+.10*shake*n(2.3,3.9),Math.cos(fold),Math.sin(fold)*Math.sin(aside)+.06*shake*n(1.9,3.3))),body.spine);
-  const p=pose(hip,collar,{arch:-.018-.055*low+.02*stiff,pelvis:1.10-.22*coil-.10*stiff,chest:.98-.62*coil-.42*backside+.10*n(.9,1.6)*(.4+shake),gaze:[look,.10+.10*stiff]});
+  const hip=vec(.045+.150*low-.10*toe+.03*shake*n(1.6,2.7),deck+.835-drop,mid+.16*wide-.04*low+.05*Math.abs(toe)+.03*shake*n(1.3,2.3));
+  const collar=plus(hip,unit3(vec(-Math.sin(fold)*Math.cos(aside)-.10*toe+.10*shake*n(1.4,2.5),Math.cos(fold),Math.sin(fold)*Math.sin(aside)+.06*shake*n(1.2,2.1))),body.spine);
+  const p=pose(hip,collar,{arch:-.018-.055*low+.02*stiff,pelvis:1.10-.22*coil-.10*stiff,chest:.98-.62*coil-.42*backside+.05*n(.6,1.1)*(.4+shake),gaze:[look,.10+.10*stiff]});
   const turned=p.chest, left=vec(Math.cos(turned),0,Math.sin(turned)), ahead=vec(-Math.sin(turned),0,Math.cos(turned));
   const {shoulders}=bodyOf({...p,hands:pair(.2,.1,.4),elbows:pair(1,0,0),feet:pair(.06,.1,-1),knees:pair(0,-1,0)});
   // The front hand leads low over the nose, the back hand follows bent beside the hip. In a turn both trail the
   // shoulders. Learners hold two stiff arms out like a tightrope walker.
-  const loose=.09*n(1.2,2.6), reach=[[-.235-.05*trail+.17*backside,-.185+.07*Math.max(0,-toe)+loose+.08*sweep,.205-.12*trail+.10*backside],[.255+.05*coil-.10*backside,-.215+.08*n(1.5,2.2)-.09*sweep+.05*backside,.255-.10*trail+.05*toe+.05*n(.8,1.9)]];
-  const spread=[[-.47,-.04+.13*shake*n(3.1,4.7),.10],[.47,-.01+.13*shake*n(2.8,5.1),.13]];
+  const loose=.04*n(.8,1.5), reach=[[-.235-.05*trail+.17*backside,-.185+.07*Math.max(0,-toe)+loose+.08*sweep,.205-.12*trail+.10*backside],[.255+.05*coil-.10*backside,-.215+.04*n(.7,1.3)-.09*sweep+.05*backside,.255-.10*trail+.05*toe+.03*n(.6,1.2)]];
+  const spread=[[-.47,-.04+.16*shake*n(1.9,3.1),.10],[.47,-.01+.16*shake*n(1.7,2.9),.13]];
   p.hands=[0,1].map(i=>{ const [o,h,f]=reach[i].map((v,k)=>v+(spread[i][k]-v)*.85*stiff); return plus(plus(plus(shoulders[i],left,o),ahead,f),vec(0,h,0)); });
   // A hard turn takes the inside hand down to the water: over the toes the back hand in front of the feet, over the
   // heels the front hand behind them.
@@ -524,13 +535,22 @@ function apartOf({kind},{cause,side,flips,up,room}) {
 // How a ride ends in the water. At the takeoff the nose digs in, later the rail catches, and now and then the weight
 // is too far back and the board shoots away.
 function spillOf(who,{wave,way,early,height,room}) {
-  const luck=j=>hashed(3.1*who.n+2.7*wave+j), pick=luck(.1), cause=early ? (pick<.55 ? 'dig' : pick<.85 ? 'back' : 'rail') : pick<.5 ? 'rail' : pick<.8 ? 'back' : 'dig';
+  const luck=j=>hashed(3.1*who.n+2.7*wave+j), pick=luck(.1), cause=early ? (pick<.72 ? 'dig' : pick<.88 ? 'back' : 'rail') : pick<.45 ? 'rail' : pick<.68 ? 'back' : 'dig';
   // Most go down the face. A goofy foot is drawn mirrored.
   return apartOf(who,{cause,side:(luck(.3)<.7 ? -way : way)*(who.goofy ? -1 : 1),flips:luck(.5)<.5,up:1.8+(.5+.6*luck(.7))*softly(height,.8,2.4),room});
 }
+// The half second before it, `u` from 0 to 1: the weight is where it should not be and the arms fly up. With the nose under
+// water the board stops and he goes on over it.
+function losing(p,{cause,side},u) {
+  if (!(u>0)) return p;
+  const by={dig:vec(0,-.10,.30),back:vec(0,-.04,-.26),rail:vec(.26*side,-.06,.04)}[cause];
+  return {...p,hip:plus(p.hip,by,.35*u),collar:plus(p.collar,by,u),hands:p.hands.map((h,i)=>plus(plus(h,by,.8*u),vec(.12*(2*i-1),.26,.10),u)),gaze:[p.gaze[0]*(1-.5*u),mixed(p.gaze[1],.35,u)]};
+}
+// How far the nose points down by then, and how soon the board comes to a stop.
+const noseDown={dig:.42,back:-.22,rail:.05}, runsOn={dig:.05,back:.35,rail:.35};
 // Where body and board are `e` seconds after the wave or the fall, in the frame of the board that he left and will
 // climb onto again. Turns are pitch, yaw and roll. In a fall the board runs ahead, a wave takes it back to the beach.
-const spillBody={dig:{x:.35,z:1.4,pitch:1.5,roll:-.4},back:{x:.3,z:-.7,pitch:-1.15,roll:-.4},rail:{x:1.3,z:.5,pitch:.4,roll:-1.35}};
+const spillBody={dig:{x:.30,z:2.1,pitch:2.2,roll:-.35},back:{x:.3,z:-.7,pitch:-1.15,roll:-.4},rail:{x:1.3,z:.5,pitch:.4,roll:-1.35}};
 function apartAt(e,{cause,side,flips,up,length,tail,from,turn,pull,pulls,grab,climb}) {
   const caught=cause==='bail' || cause==='held', afloat=softly(e,up-.95,up), near=softly(e,...grab), on=softly(e,...climb), turned=softly(e,...turn), bump=(a,b)=>Math.sin(Math.PI*softly(e,a,b));
   // One hand after the other, and the board comes with each pull.
@@ -549,7 +569,7 @@ function apartAt(e,{cause,side,flips,up,length,tail,from,turn,pull,pulls,grab,cl
     end=vec(.5*side*taken,-.45*stands,mixed(mixed(-tail,-tail-length-1,taken),-slack,settled));
     tip=[(-1.2+.10*Math.sin(7*e))*stands,-Math.PI*side*softly(e,.05,1),(flips ? 2*Math.PI*side*softly(e,.05,.95) : .3*Math.sin(5*e)*stands)-.22*side*bump(from,from+quick)];
   } else {
-    const {x,z,pitch,roll}=spillBody[cause], go=softly(e,0,cause==='rail' ? .6 : .85), back=softly(e,up,grab[0]), spun=(1-afloat)*softly(e,.05,cause==='back' ? .75 : 1.15), air=e<.72 ? .9*e-2.5*e*e : -.65;
+    const {x,z,pitch,roll}=spillBody[cause], go=softly(e,0,cause==='rail' ? .6 : .85), back=softly(e,up,grab[0]), spun=(1-afloat)*softly(e,.05,cause==='back' ? .75 : 1.15), rise=cause==='dig' ? 1.9 : .9, air=e<.72 ? rise*e-(rise+.9)*e*e/.72 : -.648;
     out.swim=0;
     body=vec(side*mixed(x*go,.5,back),mixed(air-.55*softly(e,.6,1.1),0,afloat),z*go*(1-back));
     spin=[pitch*spun,0,side*roll*spun];

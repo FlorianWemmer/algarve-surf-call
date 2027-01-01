@@ -7020,7 +7020,7 @@ function makeRider(T,scene,sea,camera,volume) {
   const free=(route,own,x,d,gap)=>route.all.every(b=>b===own || (b.pupil ? Math.abs(b.x-x)>3.5 || d>4-b.z : Math.hypot(b.x-x,-b.z-d)>gap));
   function planWave(route,plan,wave,begin,end) {
     const zero=crestTime(wave), {way:ways,centre}=route, speed=sea.omega.value/sea.k.value, middle=crestAt(centre,zero,wave), luck=j=>hashed(13.7*wave+.61*centre+j);
-    if (middle.height<.36 || !route.bases.length) return;
+    if (middle.height<.45 || !route.bases.length) return;
     // Between the sets not every wave finds somebody who wants it.
     if (middle.height<.75*sea.face.value && luck(.1)<.3) return;
     const front=foamFront((x,t)=>crestAt(centre+x,zero+t,wave).white), sides=[ways.plus && 1,ways.minus && -1].filter(Boolean);
@@ -7078,7 +7078,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const steep=clamp(.6/sea.k.value/4.8,.35,1);
     const line=rideLine(front,crest,spot,who,{speed,steep,room:(x,t)=>{ const d=crest(x,t).d; return route.clear(centre+x,d-1) && free(route,base,centre+x,d-2,2.4); }});
     // Nobody goes for a wave that shuts down before he stands.
-    if (line.time<line.pop+(line.end==='fall' ? -.2 : spot.shut ? .25 : 1.1)) return null;
+    if (line.height<leastWave(who,sea.face.value) || line.time<(line.end==='fall' ? .55*line.pop : line.pop+(spot.shut ? .25 : 1.1))) return null;
     const pops=zero+line.start, x0=centre+line.points[0].x, d0=crestLine(x0,pops,wave)-line.points[0].lead;
     if (!route.clear(x0,d0)) return null;
     // The last strokes point a little down the line already.
@@ -7129,7 +7129,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const a=onWave(turn,Math.min(t,line.time)), b=onWave(turn,last), c=onWave(turn,last+.04);
     if (!e) return a;
     // Who straightens out is carried by the foam. Everybody else loses speed at once.
-    const carried=line.end==='straight' ? 2.3 : line.end==='fall' ? .35 : 0, slow=line.end==='kick' ? .55 : line.end==='fall' ? .75 : .9;
+    const carried=line.end==='straight' ? 2.3 : turn.spill ? runsOn[turn.spill.cause] : 0, slow=line.end==='kick' ? .55 : turn.spill ? (turn.spill.cause==='dig' ? .35 : .75) : .9;
     const vx=(c.x-b.x)/.04, vz=(c.z-b.z)/.04, glide=Math.min(e,carried)+slow*(1-Math.exp(-Math.max(0,e-carried)/slow));
     const yaw=headingAt(turn,line.time);
     return {x:a.x+vx*(line.end==='straight' ? .5*(1-Math.exp(-e/.5)) : glide),z:a.z+vz*glide*(line.end==='straight' ? .9 : 1),
@@ -7207,10 +7207,10 @@ function makeRider(T,scene,sea,camera,volume) {
     const land=softly(t,.4*line.pop,.75*line.pop)*(1-softly(t,line.pop+.10,line.pop+1.1));
     // Low through the foot of the turn, tall on the way up, loose at the lip.
     // Between the turns the legs keep pumping for speed, the shoulders a beat ahead of them. No two of them have the same rhythm.
-    const pumping=steady*(1-Math.abs(toe))*smooth(skill,.3,.75), round=tau*t/(1.35+.22*Math.sin(seed))+seed+.6*Math.sin(.9*t), squat=.12*pumping*Math.sin(round), open=.24*pumping*Math.sin(round+1.1);
+    const pumping=steady*(1-Math.abs(toe))*smooth(skill,.45,.85), round=tau*t/(2.1+.3*Math.sin(seed))+seed+.4*Math.sin(.7*t), squat=.06*pumping*Math.sin(round), open=.09*pumping*Math.sin(round+1.1);
     const crouch=.55+.03*(1-skill)+squat+.36*Math.tanh(.8*Math.abs(rate))*(.5+.5*skill)+.30*land-.16*clamp(dlift,-1,1)-.10*softly(lift,.6,.9);
     const look=clamp(-toes*(line.way*1.2-yaw),-1.3,.85);
-    return {yaw,rate,pose:ridePose({...kind,crouch,toe,coil:clamp(-1.15*soon,-.8,1)+open,trail:toes*Math.tanh(.4*rateAt(t-.18)),look:look+.12*steady*Math.sin(.9*t+seed),backside:line.way*toes<0 ? steady : 0,sweep:pumping*Math.sin(round+.6),skill,seed,clock,wobble:1-skill+.6*land})};
+    return {yaw,rate,pose:ridePose({...kind,crouch,toe,coil:clamp(-1.15*soon,-.8,1)+open,trail:toes*Math.tanh(.4*rateAt(t-.18)),look:look+.08*steady*Math.sin(.6*t+seed),backside:line.way*toes<0 ? steady : 0,sweep:.5*pumping*Math.sin(round+.6),skill,seed,clock,wobble:1-skill+.4*land})};
   }
   function drawTurn(turn,i,clock) {
     const t=clock-turn.pops, {line}=turn, {pop}=line, e=t-line.time, {skill,seed}=person, right=person.goofy;
@@ -7229,6 +7229,11 @@ function makeRider(T,scene,sea,camera,volume) {
     const planing=smooth(t,0,pop)*(1-smooth(e,1,line.end==='straight' ? 3.4 : 3));
     anchor.y=-draught()*(1-planing);
     dive.set(0,lies() ? mixed(sternDown,.03-.07*ridden.trim,planing) : 0);
+    if (turn.spill) {
+      const gone=smooth(e,-.5,0);
+      stood=losing(stood,turn.spill,gone);
+      dive.y-=noseDown[turn.spill.cause]*gone*(1-smooth(e,.25,.9));
+    }
     if (e<=0) pose=stood;
     else {
       yaw=at.yaw;
@@ -7240,7 +7245,7 @@ function makeRider(T,scene,sea,camera,volume) {
         let back;
         if (lies()) back=pronePose({way:line.way,lean:.8*line.way*over,trim:-over,skill,seed,clock});
         else {
-          back=ridePose({...kind,crouch:.62,coil:-.3*line.way*(right ? 1 : -1),toe:0,look:0,skill,seed,clock,wobble:.4});
+          back=ridePose({...kind,crouch:.62,coil:-.3*line.way*(right ? 1 : -1),toe:0,look:0,skill,seed,clock,wobble:.3});
           back.hip=plus(back.hip,vec(0,0,-.16),over); back.collar=plus(back.collar,vec(0,.03,-.12),over);
           back.hands=back.hands.map(h=>plus(h,vec(0,.16,0),over));
         }
@@ -7275,6 +7280,8 @@ function makeRider(T,scene,sea,camera,volume) {
     const lying=lyingPose({phase:strokes(clock),effort:0,skill:person.skill,seed:person.seed});
     drawApart(spill,e,clock,from,goofy ? flipped(lying) : lying,.031,bend);
     splash(e-.55,turn.wave,spill.side*1.1,spillBody[spill.cause].z*.8);
+    // The nose throws up water where it goes under.
+    if (spill.cause==='dig') splash(e+.18,turn.wave+1.7,0,.85*tailOf(boardKinds[person.kind]));
     goofy=false;
   }
   // Body and board apart, with the leash between them. `from` is the last pose on the board and `back` the first one again.
