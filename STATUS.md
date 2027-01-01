@@ -17,7 +17,7 @@ Nothing.
 
 ## Pictures going up
 
-- 007fc-foamlook-3: 3 of 7 parts
+- 007fc-foamlook-3: 4 of 7 parts
 - 007cj2-lip-two-main2: 0 of 6 parts
 - 007ci-face-chop: 0 of 4 parts
 - 007aao9-s5: 0 of 7 parts
