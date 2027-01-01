@@ -1,6 +1,6 @@
 # Friday 1 January 2027
 
-Call forecast, last updated 2027-01-01 08:34. Confidence high.
+Call forecast, last updated 2027-01-01 09:10. Confidence high.
 
 ## Conditions
 
@@ -16,11 +16,11 @@ Tide: low 02:50 (1.4 m), high 09:10 (2.7 m), low 15:35 (1.3 m), high 21:50 (2.6 
 - **Beginner:** Meia Praia 13:00–17:35, 8.7/10, 0.6 m. Knee to waist, clean, moderate NW offshore. Low tide around 16:00. Or Burgau 11–14h (6.4), Mareta 12–14h (6.2).
   - Check from the sand: switch to Salema if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 22 km/h or more).
   - Plan B: Salema 14:00 to 17:35, 6/10.
-- **Advanced:** Arrifana 12–14h, 6.5/10, 1.8 m. Head high plus, clean, some close-outs, light NW cross-wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier after 14:00. Or Barranco 12–14h (5.2), Cabanas Velhas 12–17h (5.1).
+- **Advanced:** Arrifana 12–14h, 6.3/10, 1.8 m. Head high plus, clean, some close-outs, light NW cross-wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier after 14:00. Or Cabanas Velhas 12–17h (5.1), Barranco 12–14h (5.0).
   - Check from the sand: switch to Cabanas Velhas if sets are under 0.9 m or over 2.1 m, the surface is messy or worse (onshore wind 16 km/h or more), or 8 in 10 sets or more close out.
-  - Plan B: Cabanas Velhas 13:00 to 17:00, 5.1/10.
-- **Expert:** Zavial point 12–17h, 8.7/10, 2.1 m. Overhead, clean, moderate NW offshore. Heavy, lip likely throws. Low tide around 16:00. Too full before 12:00. Or Zavial 09–14h (6.0), Amado 08–13h (5.7).
-  - Check from the sand: switch to Tonel if sets are under 1.2 m or over 3.5 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.
+  - Plan B: Cabanas Velhas 13:00 to 17:00, 5/10.
+- **Expert:** Zavial point 12–17h, 8.6/10, 2.1 m. Overhead, clean, moderate NW offshore. Heavy, lip likely throws. Low tide around 16:00. Too full before 12:00. Or Zavial 09–14h (6.0), Amado 09–14h (5.6).
+  - Check from the sand: switch to Tonel if sets are under 1.3 m or over 3.5 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.
   - Plan B: Tonel 13:00 to 15:00, 5.1/10.
 
 ## What we saw

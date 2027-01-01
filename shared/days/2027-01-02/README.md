@@ -1,6 +1,6 @@
 # Saturday 2 January 2027
 
-Call forecast, last updated 2027-01-01 08:34. Confidence high.
+Call forecast, last updated 2027-01-01 09:10. Confidence high.
 
 ## Conditions
 
@@ -18,7 +18,7 @@ Tide: low 04:05 (1.4 m), high 10:20 (2.6 m), low 16:40 (1.4 m), high 22:55 (2.7 
   - Plan B: Mareta 14:00 to 17:35, 4.5/10.
 - **Advanced:** Barranco 13–15h, 3.4/10, 1.1 m. Chest high, mostly clean, strong W offshore. Gentle, lip mostly soft, short shoulders. Mid tide, dropping. Or Cabanas Velhas 15:00–17:35 (3.0).
   - Marginal at 3.4/10: go only if the check from the sand passes.
-  - Check from the sand: switch to Cabanas Velhas if sets are under 1.0 m or over 2.0 m, the surface is bumpy or worse (onshore wind 12 km/h or more), or 4 in 10 sets or more close out.
+  - Check from the sand: switch to Cabanas Velhas if sets are under 1.0 m or over 2.1 m, the surface is bumpy or worse (onshore wind 12 km/h or more), or 4 in 10 sets or more close out.
   - Plan B: Cabanas Velhas 15:00 to 17:35, 3/10.
 - **Expert:** Zavial point 13:00–17:35, 6.6/10, 2.2 m. Overhead, mostly clean, sheltered from the W wind. Heavy, lip likely throws. Low tide around 17:00. Too full before 13:00. Or Zavial 08–11h (4.8).
   - Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.5 m, the surface is messy or worse (onshore wind 19 km/h or more), or 7 in 10 sets or more close out.
