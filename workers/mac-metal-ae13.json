@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:07:43Z",
- "free_gb": 175,
- "gpu_now": 58,
- "gpu_10min": 74,
+ "beat": "2027-01-01T23:08:16Z",
+ "free_gb": 174,
+ "gpu_now": 64,
+ "gpu_10min": 70,
  "hold": null,
  "running": [
   {
@@ -14,24 +14,6 @@
    "stage": "wavecheck",
    "done": 0,
    "total": 0,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-2233-peel-chase",
-   "since": "2027-01-01T22:57:20Z",
-   "stage": "commit",
-   "done": 10,
-   "total": 10,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-2250-shoulder-film",
-   "since": "2027-01-01T22:57:20Z",
-   "stage": "shaders",
-   "done": 6,
-   "total": 6,
    "large": false,
    "exclusive": false
   },
@@ -56,17 +38,45 @@
   {
    "id": "000-0-0-225757-xl-sea-seethrough",
    "since": "2027-01-01T23:07:39Z",
+   "stage": "shaders",
+   "done": 1,
+   "total": 1,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-2248-lip-crater",
+   "since": "2027-01-01T23:08:02Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 40,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-2249-lip-cavity",
+   "since": "2027-01-01T23:08:10Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 35,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0-2246-aerial-film",
+   "id": "000-0-2233-peel-chase",
+   "up": 4,
+   "parts": 65
+  },
+  {
+   "id": "000-0-2250-shoulder-film",
    "up": 0,
+   "parts": 24
+  },
+  {
+   "id": "000-0-2246-aerial-film",
+   "up": 13,
    "parts": 15
   }
  ],

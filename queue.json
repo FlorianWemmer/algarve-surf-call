@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:07:43Z",
- "disk_free_gb": 175,
+ "updated": "2027-01-01T23:08:16Z",
+ "disk_free_gb": 174,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:07:43Z",
-   "free_gb": 175,
-   "gpu_now": 58,
-   "gpu_10min": 74,
+   "beat": "2027-01-01T23:08:16Z",
+   "free_gb": 174,
+   "gpu_now": 64,
+   "gpu_10min": 70,
    "hold": null
   }
  ],
@@ -20,26 +20,6 @@
    "stage": "wavecheck",
    "done": 0,
    "total": 0,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-2233-peel-chase",
-   "since": "2027-01-01T22:57:20Z",
-   "stage": "commit",
-   "done": 10,
-   "total": 10,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-2250-shoulder-film",
-   "since": "2027-01-01T22:57:20Z",
-   "stage": "shaders",
-   "done": 6,
-   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -67,37 +47,35 @@
   {
    "id": "000-0-0-225757-xl-sea-seethrough",
    "since": "2027-01-01T23:07:39Z",
+   "stage": "shaders",
+   "done": 1,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2248-lip-crater",
+   "since": "2027-01-01T23:08:02Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 40,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2249-lip-cavity",
+   "since": "2027-01-01T23:08:10Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 35,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-2248-lip-crater",
-   "kind": "pictures",
-   "total": 40,
-   "pictures": 36,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-0-1-2249-lip-cavity",
-   "kind": "pictures",
-   "total": 35,
-   "pictures": 32,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-1-2308-reform-track",
    "kind": "pictures",
@@ -288,13 +266,49 @@
  ],
  "uploading": [
   {
-   "id": "000-0-2246-aerial-film",
+   "id": "000-0-2233-peel-chase",
+   "up": 4,
+   "parts": 65,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2250-shoulder-film",
    "up": 0,
+   "parts": 24,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2246-aerial-film",
+   "up": 13,
    "parts": 15,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:08:07Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 646,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 6, adapter apple/metal-3, render mean 40.3 s",
+   "failed": null,
+   "parts": 24,
+   "uploaded": false,
+   "id": "000-0-2250-shoulder-film"
+  },
+  {
+   "at": "2027-01-01T23:08:01Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 641,
+   "ok": 8,
+   "total": 10,
+   "result": "8/10 ok, JOBS 6, adapter apple/metal-3, render mean 106.9 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 65,
+   "uploaded": false,
+   "id": "000-0-2233-peel-chase"
+  },
   {
    "at": "2027-01-01T23:07:36Z",
    "worker": "mac-metal-ae13",
@@ -787,32 +801,6 @@
    "uploaded": true,
    "commit": "027866c1b68797ee25aa5bd29e91572b58f24795",
    "id": "007co-seethrough-gate"
-  },
-  {
-   "at": "2027-01-01T21:52:41Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 30,
-   "ok": 3,
-   "total": 3,
-   "result": "3/3 ok, JOBS 6, adapter apple/metal-3, render mean 3.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "1f741b2bfc236a31d5c4224dc407768f5ab5304f",
-   "id": "007aao11-beldbg"
-  },
-  {
-   "at": "2027-01-01T21:52:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 115,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "d42fb51004e123567f0ebd9cb1c319c3dfd66416",
-   "id": "000-214825-xl-sea-face-chop"
   }
  ]
 }
