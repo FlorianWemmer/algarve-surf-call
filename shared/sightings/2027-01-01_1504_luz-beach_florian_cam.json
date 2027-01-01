@@ -1,0 +1,15 @@
+{
+ "date": "2027-01-01",
+ "from": "15:04",
+ "to": "15:06",
+ "spot": "luz-beach",
+ "dumps": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 12,
+ "notes": "Blind reader, camera turning. Size not logged: no line-up wave broke while in view; about 11 sitting, one low swell line passing; set size only guessed at 0.5 +-0.3. Shore waves 0.3-0.5 m dumping on the sand (by a person at the waterline). Almost glassy. Around low tide (15:35).",
+ "by": "Florian",
+ "predicted_m": 0.82,
+ "model_m": 0.9
+}

@@ -16,14 +16,13 @@
 - Zavial: +33%
 - Mareta: -27%
 - Zavial point: +26%
-- Martinhal: -22%
+- Martinhal: -23%
 - Beliche: +21%
-- Barranco: +5%
-- Ingrina: +5%
-- Salema: +5%
-- Burgau: +5%
-- Porto de Mós: +5%
-- Vau: +5%
+- Barranco: +4%
+- Ingrina: +4%
+- Salema: +4%
+- Burgau: +4%
+- Porto de Mós: +4%
+- Vau: +4%
 - Tonel: +4%
-- Arrifana: +4%
 - Luz: -3%
