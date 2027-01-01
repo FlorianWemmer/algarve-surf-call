@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:31:05Z",
- "disk_free_gb": 153,
+ "updated": "2027-01-01T23:31:59Z",
+ "disk_free_gb": 152,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:31:05Z",
-   "free_gb": 153,
-   "gpu_now": 94,
+   "beat": "2027-01-01T23:31:59Z",
+   "free_gb": 152,
+   "gpu_now": 70,
    "gpu_10min": 68,
    "hold": null
   }
@@ -38,7 +38,7 @@
    "id": "000-0-1-2250-cinema-frame2",
    "since": "2027-01-01T23:28:02Z",
    "stage": "pictures",
-   "done": 26,
+   "done": 27,
    "total": 28,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "000-0-1-2302-cinema-shore3",
    "since": "2027-01-01T23:30:15Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 6,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-1-2318-peel-c-gate",
    "since": "2027-01-01T23:30:18Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 12,
    "total": 66,
    "large": true,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "000-0-1-2325-lip-arc",
    "since": "2027-01-01T23:30:34Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 37,
    "large": false,
    "exclusive": false,
@@ -264,6 +264,17 @@
    ]
   },
   {
+   "id": "000-2350-shoulder-rise",
+   "kind": "pictures",
+   "total": 42,
+   "pictures": 31,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "007dn-holes-proof",
    "kind": "pictures",
    "total": 43,
@@ -289,7 +300,7 @@
  "uploading": [
   {
    "id": "000-0-1-2321-reform-gate",
-   "up": 7,
+   "up": 20,
    "parts": 39,
    "worker": "mac-metal-ae13"
   }

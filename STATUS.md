@@ -5,18 +5,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:31 | 153 GB | 94 %, 68 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:31 | 152 GB | 70 %, 68 % | working |
 
 ## Running (6)
 
 - **000-0-2259-shoulder-ease** 80 of 80 LARGE, commit, since 23:18, mac-metal-ae13
 - **000-0-1-2323-reform-gate2** 69 of 69 LARGE, shaders, since 23:25, mac-metal-ae13
-- **000-0-1-2250-cinema-frame2** 26 of 28, pictures, since 23:28, mac-metal-ae13
-- **000-0-1-2302-cinema-shore3** 2 of 6, pictures, since 23:30, mac-metal-ae13
-- **000-0-1-2318-peel-c-gate** 0 of 66 LARGE, pictures, since 23:30, mac-metal-ae13
-- **000-0-1-2325-lip-arc** 0 of 37, pictures, since 23:30, mac-metal-ae13
+- **000-0-1-2250-cinema-frame2** 27 of 28, pictures, since 23:28, mac-metal-ae13
+- **000-0-1-2302-cinema-shore3** 6 of 6, pictures, since 23:30, mac-metal-ae13
+- **000-0-1-2318-peel-c-gate** 12 of 66 LARGE, pictures, since 23:30, mac-metal-ae13
+- **000-0-1-2325-lip-arc** 1 of 37, pictures, since 23:30, mac-metal-ae13
 
-## Waiting (19), in order
+## Waiting (20), in order
 
 1. 000-0-1-2330-lcol-main: 144 pictures LARGE
 2. 000-0-1-2331-reform-split: 34 pictures
@@ -35,12 +35,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 15. 000-2335-peel-sections-gate: 64 pictures LARGE
 16. 000-2335-tube-open: 32 pictures
 17. 000-2338-shoulder-rx-film: 1 pictures
-18. 007dn-holes-proof: 42 pictures
-19. 009-2217-shoulder-ids: 83 pictures LARGE
+18. 000-2350-shoulder-rise: 31 pictures
+19. 007dn-holes-proof: 42 pictures
+20. 009-2217-shoulder-ids: 83 pictures LARGE
 
 ## Pictures going up
 
-- 000-0-1-2321-reform-gate: 7 of 39 parts
+- 000-0-1-2321-reform-gate: 20 of 39 parts
 
 ## Last 10 finished
 
