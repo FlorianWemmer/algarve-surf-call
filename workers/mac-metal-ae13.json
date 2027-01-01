@@ -2,22 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:00:56Z",
- "beat": "2027-01-01T21:37:45Z",
+ "beat": "2027-01-01T21:38:05Z",
  "free_gb": 182,
- "gpu_now": 26,
- "gpu_10min": 36,
- "hold": "PAUSE: update of farm.py",
- "running": [
+ "gpu_now": 24,
+ "gpu_10min": 37,
+ "hold": "stopped",
+ "running": [],
+ "uploading": [
   {
    "id": "007cu2-wavecheck-back-base",
-   "since": "2027-01-01T21:35:58Z",
-   "stage": "wavecheck",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": false
+   "up": 0,
+   "parts": 1
   }
  ],
- "uploading": [],
  "upload_trouble": null
 }
