@@ -10,14 +10,15 @@ things are exchanged:
   (default: ~/.cache/surf-wgsl). Only good runs are kept.
 Exit codes, for run.js, which runs the branch's own wgsl.py after every failure but 4:
 4  the shaders were collected, and the branch's wgsl.py then failed on them (GLSL that Slang refuses): so would the old way
-5  the branch changed collect() or its walk itself (KNOWN lists the walks replaced here): nothing was done
+5  the branch changed collect() or its walk itself (KNOWN lists the walks replaced here): nothing was done. After such a change
+   run this with --check on that branch; if both walks agree, add the new number to KNOWN, or every translation takes 4 minutes again
 On 1 Jan 2027 the result was byte for byte the committed shaders.json of every branch tried (research/lab/render/README.md).
 """
 import ast, hashlib, os, subprocess, sys, tempfile, time, types
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent
-KNOWN = {"c7674c2f83"}        # sha1 of wgsl.py from "BLIND = " to its end
+KNOWN = {"c7674c2f83", "4d4da9e79a"}        # sha1 of wgsl.py from "BLIND = " to its end
 
 
 def slang_cache(slangc):

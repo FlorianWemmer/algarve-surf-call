@@ -187,6 +187,7 @@ def call(cmd, cwd=None, env=None, input=None, timeout=120, cancel=None, to=None,
 GIT = ["git", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "-c", "core.ignorecase=false", "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=90"]
 GIT_ENV = dict(ENV, GIT_TERMINAL_PROMPT="0", LC_ALL="C")
 BUSY = re.compile(r"cannot lock ref|Unable to create '[^']*\.lock'|another git process", re.I)
+WEAK = re.compile(r"\b408\b|too slow|unexpected disconnect|RPC failed|hung up|stopped after", re.I)
 MOVED = re.compile(r"\[rejected\]|non-fast-forward|fetch first|stale info|cannot lock ref|failed to update ref|incorrect old value|reference already exists", re.I)
 locks, locks_mu = {}, threading.Lock()
 
@@ -563,8 +564,10 @@ def summary(out):
 
 class Uploads:
     """Each finished file waits as commits of its own under refs/farm/out/<id>/<part>, listed in farm/spool/<id>.json. This
-    thread puts them on top of claude/mac-renders, one push per part. Nothing is ever rebased."""
-    def __init__(self, farm): self.farm, self.mu, self.fails, self.down = farm, threading.RLock(), 0, None
+    thread puts them on top of claude/mac-renders, one push per part. Nothing is ever rebased. On a weak line a push of 8 MB
+    takes so long that GitHub ends it (HTTP 408, 1 Jan 2027, 18:04 to 18:36): after a failure a part goes up in pieces, each
+    half as large as the one that failed, down to single files, and in larger ones again once they go through quickly."""
+    def __init__(self, farm): self.farm, self.mu, self.fails, self.down, self.share = farm, threading.RLock(), 0, None, 1.0
 
     def refs(self, id): return f"refs/farm/out/{id.replace('.', '_')}/"       # a dot at some places is no valid ref
 
@@ -615,11 +618,15 @@ class Uploads:
             log(f"{m['id']}: its commit is gone, made again from {OUTS / m['id']}"); p.unlink()
             if (OUTS / m["id"]).is_dir(): self.add(m["id"], OUTS / m["id"], m.get("run"))
             return True
-        files = m.get("files") or listing(part)
-        if i == 0 and "files" not in m: files = {f"renders/{m['id']}": None, **files}     # a file that ran before leaves nothing behind
+        files = m.get("files") or listing(part); text = m["text"][i]; begun = m.get("sent", 0)        # files of this part that are up already
+        total = len(files); files = dict(list(files.items())[begun:begun + max(1, int(total * self.share))]); upto = begun + len(files); more = upto < total
+        if more:                                       # the last piece has the part's own title: "last part" is said only when everything is up
+            note, tail = f", files {begun + 1} to {begun + len(files)} of {total}", f" ({m['what']})"; head = title[:-len(tail)] if m["what"] and title.endswith(tail) else title
+            title = head.replace(", last part", f", part {i + 1}") + note + title[len(head):]; text = f"{title}\n\n{CO}\n"
+        if i == 0 and not begun and "files" not in m: files = {f"renders/{m['id']}": None, **files}     # a file that ran before leaves nothing behind
         if not rev(f"origin/{RENDERS}"): fetch(RENDERS, timeout=1800, cancel=self.farm.stopping)      # else only when a push says that it moved
         for _ in range(8):
-            tip = rev(f"origin/{RENDERS}"); new = commits([("refs/farm/upload", tip, m["text"][i], files)])[0]
+            tip = rev(f"origin/{RENDERS}"); new = commits([("refs/farm/upload", tip, text, files)])[0]
             same = tip and git("rev-parse", f"{new}^{{tree}}") == git("rev-parse", f"{tip}^{{tree}}")     # sent already, before a kill
             if same or push(new, RENDERS, timeout=1200, cancel=self.farm.stopping): break
             fetch(RENDERS, timeout=1800, cancel=self.farm.stopping)
@@ -629,7 +636,9 @@ class Uploads:
         with self.mu:
             now = read_json(p)
             if not now or now.get("parts") != m["parts"]: return True                     # published again meanwhile
-            now["up"] = i + 1
+            if time.monotonic() - start < 20: self.share = min(1.0, self.share * 2)
+            if more: now["sent"] = upto; write(p, json.dumps(now)); return True
+            now["up"] = i + 1; now.pop("sent", None)
             if now["up"] < len(now["parts"]): write(p, json.dumps(now)); return True
             head = new if not same else tip
             if "files" not in m:
@@ -648,7 +657,9 @@ class Uploads:
                 if not more: self.farm.stop.wait(min(POLL, 2))
             except Cancelled: return
             except (Net, Machine) as e:
-                self.fails += 1; self.down = str(e)[:200]; log(f"pusher: push failed, try {self.fails}: {self.down}")
+                self.fails += 1; self.down = str(e)[:200]
+                if WEAK.search(str(e)): self.share = max(1 / 64, self.share / 2)        # got through, but not in time: no connection at all says nothing about the size
+                log(f"pusher: push failed, try {self.fails}: {self.down}")
                 self.farm.stop.wait(min(120, POLL * 3 * self.fails))
             except Exception: log("pusher: " + traceback.format_exc().replace("\n", " | ")); self.farm.stop.wait(10)
 
@@ -676,7 +687,7 @@ class Farm:
         self.tips, self.read_at, self.finished_then, self.kit_at = {}, None, set(), None
         self.tries = read_json(S / "tries.json", {}); self.holding = None; self.others_first = False
         self.chrome_sick = None; self.gpu = []; self.page = ""; self.offline = None; self.last_probe = self.npm_after = -1e9; self.repacking = False
-        self.state, self.uploads = State(self), Uploads(self); self.last_clean = time.monotonic()
+        self.state, self.uploads = State(self), Uploads(self); self.last_clean = time.monotonic(); self.last_look = -1e9
 
     def runs(self):
         with self.mu: return list(self.running.values())
@@ -1072,13 +1083,14 @@ class Farm:
         """Nothing runs: tidy up. Git's own maintenance is off in this clone, it wrote a full copy of 9 GB per commit."""
         if setting("CLEAN") and time.monotonic() - self.last_clean > float(ENV.get("CLEAN_EVERY", 3600)): self.last_clean = time.monotonic(); self.clean()
         last = read_json(S / "maintenance.json", {})
-        if not setting("MAINT") or self.repacking or self.waiting() or self.uploads.waiting() or time.time() - when(last.get("at")) < 86400: return
+        if not setting("MAINT") or self.repacking or self.waiting() or self.uploads.waiting() or time.time() - when(last.get("at")) < 86400 or time.monotonic() - self.last_look < 300: return
+        self.last_look = time.monotonic()
         n = dict(l.split(": ", 1) for l in git("count-objects", "-v").decode().splitlines() if ": " in l)
-        write(S / "maintenance.json", json.dumps({"at": stamp(), **n}))
         if int(n["count"]) < 5000 and int(n["packs"]) < 50: return
         need = int(n["size-pack"]) / 2**20 + setting("MIN_GB")                 # it writes a full copy before it removes the old packs
         if free_gb() < need: log(f"git: packs not merged, that needs {need:.0f} GB free"); return
-        if any(re.search(r"git.*(repack|pack-objects|gc)\b", c) for _, c in processes().values()): return
+        if any(re.search(r"\bgit\b.*\s(repack|gc)(\s|$)", c) for _, c in processes().values()): return      # not our own "-c gc.auto=0"
+        write(S / "maintenance.json", json.dumps({"at": stamp(), **n}))
         def repack():
             t = time.monotonic()
             try: git("repack", "-a", "-d", "-k", "-l", "-q", timeout=3600, cancel=self.stopping); log(f"git: {n['packs']} packs and {n['count']} loose objects merged in {time.monotonic() - t:.0f} s")
