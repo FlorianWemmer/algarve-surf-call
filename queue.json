@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T18:16:58Z",
+ "updated": "2027-01-01T18:17:47Z",
  "disk_free_gb": 191,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:16:58Z",
+   "beat": "2027-01-01T18:17:47Z",
    "free_gb": 191,
-   "gpu_now": 85,
-   "gpu_10min": 24,
+   "gpu_now": 81,
+   "gpu_10min": 26,
    "hold": null
   }
  ],
@@ -25,16 +25,6 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007abt-ww-heap-main-time",
-   "since": "2027-01-01T18:16:28Z",
-   "stage": "pictures",
-   "done": 24,
-   "total": 24,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007cj-facets-main",
    "since": "2027-01-01T18:16:30Z",
    "stage": "pictures",
@@ -43,9 +33,30 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-1820-light-meter",
+   "since": "2027-01-01T18:17:18Z",
+   "stage": "pictures",
+   "done": 12,
+   "total": 50,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
+  {
+   "id": "007ck-tonel-start",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 9,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "007fa-foamlook-1",
    "kind": "pictures",
@@ -61,7 +72,7 @@
  "uploading": [
   {
    "id": "000-1758-one-seafilm",
-   "up": 3,
+   "up": 5,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
@@ -124,9 +135,27 @@
    "up": 0,
    "parts": 4,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007abt-ww-heap-main-time",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T18:17:04Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 36,
+   "ok": 24,
+   "total": 24,
+   "result": "24/24 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "007abt-ww-heap-main-time"
+  },
   {
    "at": "2027-01-01T18:16:29Z",
    "worker": "mac-metal-ae13",
@@ -622,19 +651,6 @@
    "uploaded": true,
    "commit": "d80efd554ebfd7c8c7a86ce35c2f644762c92352",
    "id": "007bw-face-wall-gate"
-  },
-  {
-   "at": "2027-01-01T17:18:10Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 63,
-   "ok": 16,
-   "total": 16,
-   "result": "16/16 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "30cbfd7733759e9e57f235840e8214e67069fdfa",
-   "id": "007bv-lowsun"
   }
  ]
 }

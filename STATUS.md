@@ -1,25 +1,26 @@
 # Render farm
 
-Written 2027-01-01 18:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 18:17 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:16 | 191 GB | 85 %, 24 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:17 | 191 GB | 81 %, 26 % | working |
 
 ## Running (3)
 
 - **007aao2-close-zavial** 6 of 13, pictures, since 18:15, mac-metal-ae13
-- **007abt-ww-heap-main-time** 24 of 24, pictures, since 18:16, mac-metal-ae13
 - **007cj-facets-main** 0 of 31, pictures, since 18:16, mac-metal-ae13
+- **000-1820-light-meter** 12 of 50, pictures, since 18:17, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (2), in order
 
-1. 007fa-foamlook-1: 60 pictures
+1. 007ck-tonel-start: 9 pictures
+2. 007fa-foamlook-1: 60 pictures
 
 ## Pictures going up
 
-- 000-1758-one-seafilm: 3 of 7 parts
+- 000-1758-one-seafilm: 5 of 7 parts
 - 000-1804-one-heap: 0 of 7 parts
 - 007ca-light-meter: 1 of 12 parts
 - 007bz-film-main: 0 of 2 parts
@@ -30,11 +31,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 007cg-lip-two-films: 0 of 4 parts
 - 007cc-face-texture: 0 of 3 parts
 - 007abo-foam-r9k2: 0 of 4 parts
+- 007abt-ww-heap-main-time: 0 of 7 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007abt-ww-heap-main-time | 01-01 18:17 | 36 s | 24/24 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | not yet |
 | 007abo-foam-r9k2 | 01-01 18:16 | 6 min | 32/32 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | not yet |
 | 007cc-face-texture | 01-01 18:16 | 5 min | 25/25 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | not yet |
 | 007cg-lip-two-films | 01-01 18:13 | 18 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s | not yet |
@@ -44,4 +47,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 007abs-ww-base-main | 01-01 18:10 | 27 s | 10/10 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | not yet |
 | 007ca-s8-main | 01-01 18:05 | 6 min | run.js rc=1 (results.json written; see logs/) | not yet |
 | 000-1752-one-breakstart | 01-01 18:00 | 68 s | run.js rc=1 (results.json written; see logs/) | yes |
-| 007ca-crest-heap | 01-01 17:59 | 28 s | 8/8 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | not yet |
