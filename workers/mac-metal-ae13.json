@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:25:11Z",
- "free_gb": 167,
- "gpu_now": 26,
- "gpu_10min": 70,
+ "beat": "2027-01-01T23:25:49Z",
+ "free_gb": 166,
+ "gpu_now": 69,
+ "gpu_10min": 68,
  "hold": null,
  "running": [
   {
@@ -27,15 +27,6 @@
    "exclusive": false
   },
   {
-   "id": "000-0-2258-t37-holes",
-   "since": "2027-01-01T23:18:20Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-0-2259-shoulder-ease",
    "since": "2027-01-01T23:18:35Z",
    "stage": "pictures",
@@ -48,7 +39,7 @@
    "id": "000-0-2259z-foamlook-rhythm",
    "since": "2027-01-01T23:18:40Z",
    "stage": "pictures",
-   "done": 98,
+   "done": 112,
    "total": 112,
    "large": true,
    "exclusive": false
@@ -61,17 +52,21 @@
    "total": 1,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-1-2323-reform-gate2",
+   "since": "2027-01-01T23:25:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 69,
+   "large": true,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0-1-2248-lip-crater",
-   "up": 51,
-   "parts": 54
-  },
-  {
    "id": "000-0-1-2249-lip-cavity",
-   "up": 0,
+   "up": 16,
    "parts": 27
   },
   {
@@ -83,6 +78,11 @@
    "id": "000-0-2258-aerial-v2",
    "up": 7,
    "parts": 17
+  },
+  {
+   "id": "000-0-2258-t37-holes",
+   "up": 0,
+   "parts": 15
   }
  ],
  "upload_trouble": null
