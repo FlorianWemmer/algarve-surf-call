@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:11:06Z",
- "disk_free_gb": 171,
+ "updated": "2027-01-01T23:11:55Z",
+ "disk_free_gb": 170,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:11:06Z",
-   "free_gb": 171,
-   "gpu_now": 61,
-   "gpu_10min": 65,
+   "beat": "2027-01-01T23:11:55Z",
+   "free_gb": 170,
+   "gpu_now": 70,
+   "gpu_10min": 64,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "000-0-1-2248-lip-crater",
    "since": "2027-01-01T23:08:02Z",
    "stage": "pictures",
-   "done": 38,
+   "done": 40,
    "total": 40,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "000-0-1-2249-lip-cavity",
    "since": "2027-01-01T23:08:10Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 22,
    "total": 35,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "000-0-1-2308-reform-track",
    "since": "2027-01-01T23:09:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -67,7 +67,7 @@
   {
    "id": "000-0-2258-aerial-v2",
    "since": "2027-01-01T23:11:06Z",
-   "stage": "claim",
+   "stage": "pictures",
    "done": 0,
    "total": 133,
    "large": true,
@@ -234,7 +234,7 @@
  "uploading": [
   {
    "id": "000-0-2233-peel-chase",
-   "up": 38,
+   "up": 43,
    "parts": 65,
    "worker": "mac-metal-ae13"
   },

@@ -5,16 +5,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:11 | 171 GB | 61 %, 65 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:11 | 170 GB | 70 %, 64 % | working |
 
 ## Running (6)
 
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:57, mac-metal-ae13
-- **000-0-1-2248-lip-crater** 38 of 40, pictures, since 23:08, mac-metal-ae13
-- **000-0-1-2249-lip-cavity** 1 of 35, pictures, since 23:08, mac-metal-ae13
-- **000-0-1-2308-reform-track** 0 of 4, pictures, since 23:09, mac-metal-ae13
+- **000-0-1-2248-lip-crater** 40 of 40, pictures, since 23:08, mac-metal-ae13
+- **000-0-1-2249-lip-cavity** 22 of 35, pictures, since 23:08, mac-metal-ae13
+- **000-0-1-2308-reform-track** 4 of 4, pictures, since 23:09, mac-metal-ae13
 - **000-0-1-2312-lip-cav2** 0 of 35, pictures, since 23:09, mac-metal-ae13
-- **000-0-2258-aerial-v2** 0 of 133 LARGE, claim, since 23:11, mac-metal-ae13
+- **000-0-2258-aerial-v2** 0 of 133 LARGE, pictures, since 23:11, mac-metal-ae13
 
 ## Waiting (14), in order
 
@@ -35,7 +35,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-2233-peel-chase: 38 of 65 parts
+- 000-0-2233-peel-chase: 43 of 65 parts
 - 000-0-2250-shoulder-film: 0 of 24 parts
 - 000-0-2252-shoulder-gate: 0 of 6 parts
 - 000-0-2246-aerial-film: 13 of 15 parts
