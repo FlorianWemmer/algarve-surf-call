@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/lip-colour-m): bc9e21b0",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-lip-colour-m", "keep": true}
+ ]
+}
