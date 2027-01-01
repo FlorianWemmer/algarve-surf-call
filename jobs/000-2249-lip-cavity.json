@@ -1,0 +1,382 @@
+{
+ "note": "Lip builder, the shoulder crater, variant cav: the face's cavity under the throw opens as the lip flies over it (.2 to 1 of the throw's age, not from -1.05) and only under a throw the face turns over for (share .25 to .75). At the critic's exact frames (as 000-2248: gpu/cinema-film f5bb6532 + the change, arrifana?film=1, 340 frames at 100 ms, every frame kept) with part IDs, and on main 69a43d31 (gpu/lip-cavity) the 30 gate views (main's in 000-2219-lip-shoulder-gate). Translations here. Raw only.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "translate-lip-cf-cav",
+   "build": "origin/gpu/lip-cf-cav",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "translate-lip-cf-cav-ids",
+   "build": "origin/gpu/lip-cf-cav-ids",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "translate-lip-cavity",
+   "build": "origin/gpu/lip-cavity",
+   "keep": true
+  },
+  {
+   "name": "crater-cav",
+   "build": [
+    "origin/gpu/lip-cf-cav"
+   ],
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 340,
+    "step": 100,
+    "keep": true
+   },
+   "out": "cav/full/phone/arrifana.png"
+  },
+  {
+   "name": "crater-cav-ids",
+   "build": [
+    "origin/gpu/lip-cf-cav-ids"
+   ],
+   "route": "arrifana?film=1&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 340,
+    "step": 100,
+    "keep": true
+   },
+   "out": "cav-ids/full/phone/arrifana.png",
+   "hide": "sky,land,riders,people"
+  },
+  {
+   "name": "cav-phone3-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "phone3/zavial.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-desk-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "desk/zavial.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-phone3-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "phone3/amado.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-desk-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "desk/amado.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-phone3-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "phone3/arrifana.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-desk-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "desk/arrifana.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-phone3-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "phone3/tonel.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-desk-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "desk/tonel.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-phone3-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "phone3/beliche.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-desk-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "desk/beliche.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-zav3-at-2.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -2.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at-2.0.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-zav3-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "dpr": 3,
+   "out": "seq3/zavial-at-1.5.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-zav3-at-1.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at-1.0.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-zav3-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "seq3/zavial-at-0.5.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-zav3-at0.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at0.0.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-zav3-at0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.5,
+   "dpr": 3,
+   "out": "seq3/zavial-at0.5.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-zav3-at1.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at1.0.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-zav3-at2.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at2.0.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-ama3-at-2.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "dpr": 3,
+   "out": "seq3/amado-at-2.0.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-ama3-at-1.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "seq3/amado-at-1.0.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-ama3-at0.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/amado-at0.0.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-ama3-at1.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "seq3/amado-at1.0.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-zavclose-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-1.5.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-amaclose-at-1.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/amado-at-1.5.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-zavclose-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-0.5.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-amaclose-at-0.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "close/amado-at-0.5.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-zavclose-at0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.5,
+   "size": "1280x720",
+   "out": "close/zavial-at0.5.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-amaclose-at0.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.5,
+   "size": "1280x720",
+   "out": "close/amado-at0.5.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-arr3-at-1.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "seq3/arrifana-at-1.0.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  },
+  {
+   "name": "cav-arr3-at0.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/arrifana-at0.0.png",
+   "build": [
+    "origin/gpu/lip-cavity"
+   ]
+  }
+ ]
+}
