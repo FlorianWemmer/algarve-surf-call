@@ -14,74 +14,6 @@
  },
  "jobs": [
   {
-   "name": "film-864d",
-   "build": "f5bb65323a471e3ec66d56b6b503006e54c1655a",
-   "route": "zavial-beach?film=1&ride=1&turn=37",
-   "clock": "2026-12-31T11:00",
-   "size": "1440x900",
-   "dpr": 1,
-   "film": {
-    "frames": 241,
-    "step": 35
-   },
-   "out": "t37/film-864d/desk/zavial-beach-t37.png"
-  },
-  {
-   "name": "film-864d-hide-heap",
-   "build": "f5bb65323a471e3ec66d56b6b503006e54c1655a",
-   "route": "zavial-beach?film=1&ride=1&turn=37",
-   "clock": "2026-12-31T11:00",
-   "size": "1440x900",
-   "dpr": 1,
-   "film": {
-    "frames": 241,
-    "step": 35
-   },
-   "out": "t37/film-864d-hide-heap/desk/zavial-beach-t37.png",
-   "hide": "heap"
-  },
-  {
-   "name": "film-864d-hide-lip",
-   "build": "f5bb65323a471e3ec66d56b6b503006e54c1655a",
-   "route": "zavial-beach?film=1&ride=1&turn=37",
-   "clock": "2026-12-31T11:00",
-   "size": "1440x900",
-   "dpr": 1,
-   "film": {
-    "frames": 241,
-    "step": 35
-   },
-   "out": "t37/film-864d-hide-lip/desk/zavial-beach-t37.png",
-   "hide": "lip"
-  },
-  {
-   "name": "film-864d-hide-sea",
-   "build": "f5bb65323a471e3ec66d56b6b503006e54c1655a",
-   "route": "zavial-beach?film=1&ride=1&turn=37",
-   "clock": "2026-12-31T11:00",
-   "size": "1440x900",
-   "dpr": 1,
-   "film": {
-    "frames": 241,
-    "step": 35
-   },
-   "out": "t37/film-864d-hide-sea/desk/zavial-beach-t37.png",
-   "hide": "sea"
-  },
-  {
-   "name": "film-main-b4",
-   "build": "99f5cda5d3bb2e60e64b42e20781be28439bab96",
-   "route": "zavial-beach?film=1&ride=1&turn=37",
-   "clock": "2026-12-31T11:00",
-   "size": "1440x900",
-   "dpr": 1,
-   "film": {
-    "frames": 241,
-    "step": 35
-   },
-   "out": "t37/film-main-b4/desk/zavial-beach-t37.png"
-  },
-  {
    "type": "translate",
    "build": "origin/gpu/foamlook-d1",
    "keep": true,
@@ -448,5 +380,5 @@
    "build": "fd82f3d3cdec63219a1b10336a29b9a75c633666"
   }
  ],
- "note": "Foam look, close Amado 'flat paint' sheet: part-ID of c3 (fd82f3d3, hide heap / lip) and three variants against it, base first: d1 sea's fresh white without billows (diagnosis only), f1 billows drawn out the way the view squeezes them, f2 f1 + the heap's top clumps alike. Translated here and kept. Full gate, raw only, delta WebP. Plus, first: turn 37 desk films (frames to 240 at 35 ms) of the critic's build f5bb6532 (main 864d3888 + film hooks, before b4), with heap, lip and sea hidden, and of main 350118bf + the same hooks (99f5cda5, with b4): are the dark holes at the torn white b4's?"
+ "note": "Foam look, close Amado 'flat paint' sheet: part-ID of c3 (fd82f3d3, hide heap / lip) and three variants against it, base first: d1 sea's fresh white without billows (diagnosis only), f1 billows drawn out the way the view squeezes them, f2 f1 + the heap's top clumps alike. Translated here and kept. Full gate, raw only, delta WebP."
 }
