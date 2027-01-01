@@ -1,0 +1,67 @@
+{
+ "defaults": {
+  "build": [
+   "1d5233cf3da358c98f897413226896cdcb12fcb6",
+   "b017501c688f1c49991bddb75f91e5bfec1a3a76",
+   "f40f186a0e6aa0ad3a2c21bfb4d3c8ab672ccfb5",
+   "ccae8740242f8a9cbf3cf0f123ad5d10bbdde9f6",
+   "100aa355210512aba7df3073be115840b49aa3ec",
+   "442053d3238f54fc1fc256af0aafe4943ddd333b",
+   "83582efdf92be5ceb7859da604f43a0dcb344da5"
+  ]
+ },
+ "jobs": [
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "dpr": 3,
+   "size": "390x844",
+   "raw": true,
+   "frames": 2,
+   "step": 400,
+   "name": "hill",
+   "out": "hill.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "dpr": 3,
+   "size": "390x844",
+   "raw": true,
+   "frames": 2,
+   "step": 400,
+   "build": "1d5233cf3da358c98f897413226896cdcb12fcb6",
+   "name": "hill-noland",
+   "out": "hill-noland.png",
+   "hide": "land"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "dpr": 2,
+   "size": "390x844",
+   "raw": true,
+   "frames": 2,
+   "step": 400,
+   "build": "1d5233cf3da358c98f897413226896cdcb12fcb6",
+   "name": "hill-dpr2",
+   "out": "hill-dpr2.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "dpr": 2,
+   "size": "390x844",
+   "raw": true,
+   "frames": 2,
+   "step": 400,
+   "build": "442053d3238f54fc1fc256af0aafe4943ddd333b",
+   "name": "hill-live-dpr2",
+   "out": "hill-live-dpr2.png"
+  }
+ ]
+}
