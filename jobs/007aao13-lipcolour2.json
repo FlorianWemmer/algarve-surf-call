@@ -1,0 +1,90 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/lip-colour-tube-e2",
+   "keep": true,
+   "name": "translate-lip-colour-tube-e2"
+  },
+  {
+   "name": "amaclose-at-1.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/amado-at-1.5.png",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+    "83739f0955710bd04d1fdc72b6bf75683af25ed5",
+    "13cfdbb003b98008c2af34a08b055d23d5c87e96",
+    "ab511006c1f1d0f0127ef417c860546acc29b6d1"
+   ]
+  },
+  {
+   "name": "zavclose-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "out": "close/zavial-at-0.5.png",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+    "83739f0955710bd04d1fdc72b6bf75683af25ed5",
+    "13cfdbb003b98008c2af34a08b055d23d5c87e96",
+    "ab511006c1f1d0f0127ef417c860546acc29b6d1"
+   ]
+  },
+  {
+   "name": "phone3-amado",
+   "route": "amado?h=16",
+   "out": "phone3/amado.png",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+    "83739f0955710bd04d1fdc72b6bf75683af25ed5",
+    "13cfdbb003b98008c2af34a08b055d23d5c87e96",
+    "ab511006c1f1d0f0127ef417c860546acc29b6d1"
+   ]
+  },
+  {
+   "name": "phone3-tonel",
+   "route": "tonel?h=16",
+   "out": "phone3/tonel.png",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+    "83739f0955710bd04d1fdc72b6bf75683af25ed5",
+    "13cfdbb003b98008c2af34a08b055d23d5c87e96",
+    "ab511006c1f1d0f0127ef417c860546acc29b6d1"
+   ]
+  },
+  {
+   "name": "phone3-arrifana",
+   "route": "arrifana?h=11",
+   "out": "phone3/arrifana.png",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+    "83739f0955710bd04d1fdc72b6bf75683af25ed5",
+    "13cfdbb003b98008c2af34a08b055d23d5c87e96",
+    "ab511006c1f1d0f0127ef417c860546acc29b6d1"
+   ]
+  },
+  {
+   "name": "desk-amado",
+   "route": "amado?h=16",
+   "size": "1440x900",
+   "out": "desk/amado.png",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+    "83739f0955710bd04d1fdc72b6bf75683af25ed5",
+    "13cfdbb003b98008c2af34a08b055d23d5c87e96",
+    "ab511006c1f1d0f0127ef417c860546acc29b6d1"
+   ]
+  }
+ ]
+}
