@@ -1,25 +1,25 @@
 {
- "updated": "2027-01-01T16:24:36Z",
+ "updated": "2027-01-01T16:25:25Z",
  "disk_free_gb": 208,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:24:36Z",
+   "beat": "2027-01-01T16:25:25Z",
    "free_gb": 208,
-   "gpu_now": 30,
-   "gpu_10min": 25,
+   "gpu_now": 3,
+   "gpu_10min": 28,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "007bi-face-wall",
-   "since": "2027-01-01T16:23:59Z",
-   "stage": "pictures",
-   "done": 11,
-   "total": 35,
+   "id": "007abb-ww-outline",
+   "since": "2027-01-01T16:25:15Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 28,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -28,19 +28,19 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "007aba-ww-lobes-e2",
-   "up": 9,
-   "parts": 11,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007be-far3-fade-depth",
-   "up": 0,
+   "up": 1,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
   {
    "id": "007aba-foam-alpha1",
+   "up": 0,
+   "parts": 5,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007bi-face-wall",
    "up": 0,
    "parts": 5,
    "worker": "mac-metal-ae13"
@@ -53,6 +53,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T16:25:14Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 75,
+   "ok": 35,
+   "total": 35,
+   "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
+   "failed": null,
+   "parts": 5,
+   "uploaded": false,
+   "id": "007bi-face-wall"
+  },
   {
    "at": "2027-01-01T16:24:05Z",
    "worker": "mac-metal-ae13",
@@ -86,7 +98,8 @@
    "result": "62/62 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s",
    "failed": null,
    "parts": 11,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "3a5bde42277a18e50371f1a7e5a181002bf48588",
    "id": "007aba-ww-lobes-e2"
   },
   {
