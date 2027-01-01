@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-01 22:07 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:08 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:07 | 186 GB | 80 %, 45 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:08 | 186 GB | 84 %, 49 % | working |
 
 ## Running (3)
 
-- **007cy-aerial-diag** 141 of 257 LARGE, pictures, since 22:04, mac-metal-ae13
+- **007cy-aerial-diag** 199 of 257 LARGE, pictures, since 22:04, mac-metal-ae13
 - **007cr-face-chop4-gate** 0 of 33, pictures, since 22:06, mac-metal-ae13
-- **007dl-lip-wide** 0 of 191 LARGE, prepare, since 22:07, mac-metal-ae13
+- **007dl-lip-wide** 0 of 191 LARGE, pictures, since 22:07, mac-metal-ae13
 
 ## Waiting (1), in order
 
@@ -19,7 +19,6 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 007acf-foam-sections: 0 of 7 parts
 - 000-2205-ride-grade-m-films: 0 of 3 parts
 
 ## Last 10 finished
@@ -27,7 +26,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 000-2205-ride-grade-m-films | 01-01 22:07 | 7 min | run.js rc=1 (results.json written; see logs/) | not yet |
-| 007acf-foam-sections | 01-01 22:06 | 2 min | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | not yet |
+| 007acf-foam-sections | 01-01 22:06 | 2 min | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | yes |
 | 000-220233-xl-age-main | 01-01 22:04 | 84 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 007fg-foamlook-7 | 01-01 22:04 | 4 min | 92/92 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s | yes |
 | 007aao12-lipcolour | 01-01 22:03 | 3 min | 39/39 ok, JOBS 6, adapter apple/metal-3, render mean 6.7 s | yes |
