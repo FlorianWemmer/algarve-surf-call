@@ -1,4 +1,4 @@
-// Slots shared by everything that runs on this machine: how many browsers at once, one translation at a time, one
+// Slots shared by everything that runs on this machine: how many browsers and translations at once, one
 // process at a time on a build's checkout. Several run.js take them from one folder (env SLOTS).
 //
 //   const release=await take('gpu',8,'0002-ship'); ... release();

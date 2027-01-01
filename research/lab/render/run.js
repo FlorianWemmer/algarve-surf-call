@@ -26,7 +26,7 @@
 //      FETCH=0 never git fetch (default: fetch once when a job names a branch, or a commit that is not here; the code
 //              branches only, never claude/mac-renders with its gigabytes of pictures)
 //      SLOTS   a folder shared by all runs on this machine (slots.js): GPU_SLOTS pictures at once among them (default JOBS),
-//              one translation at a time, PRIO says whose turn is first (lower first, default 5)
+//              TRANSLATIONS quick ones (default 2), PRIO says whose turn is first (lower first, default 5)
 //      SHARED=0  a browser for every picture (default with GPU=1: a browser takes up to 24 of them, one after another)
 //      TRANSLATE=old  every translation with the branch's own wgsl.py alone, waits and all (4 minutes more)
 //      WRAP    a command put before every browser run, e.g. "flock /path/to/lock" on a machine shared with others
@@ -275,15 +275,16 @@ async function render(j,s,b) {
   return {ok:!!scene.built && files.includes(path.relative(OUT,only ? raw : png)),seconds:r.seconds,exit:r.code,files,warnings,scene};
 }
 // translate.py first: the same wgsl.py, without its fixed waits. If it can not collect the shaders, the branch's own
-// wgsl.py runs as before 1 Jan 2027, and the result says so. One quick translation at a time: it keeps all cores busy.
-let quick=null, pump=()=>{};
+// wgsl.py runs as before 1 Jan 2027, and the result says so. TRANSLATIONS quick ones at once on the machine (default 2):
+// the first third of each is a page build on one core, then it keeps all cores busy.
+const QUICK=Math.max(1,+(env.TRANSLATIONS||2)), quick=new Set(); let pump=()=>{};
 const walksQuick=j=>j.walk!=='old' && env.TRANSLATE!=='old';
 async function wgsl(j,dir,three,restore) {
   const logs=path.join(OUT,'logs',j.name.replace(/\//g,'_')), own=()=>run(PYTHON,['research/lab/gpu/wgsl.py',three,SLANGC],{cwd:dir,env},logs+(walksQuick(j) ? '-old' : '')+'.log',+(j.timeout||3600),true);
   if (!walksQuick(j)) return {...await own(),walk:'old'};
-  const turn=await S.take('translate',1,PRIO);
+  const turn=await S.take('translate',QUICK,PRIO);
   const r=await run(PYTHON,[path.join(KIT,'translate.py'),dir,three,SLANGC],{cwd:dir,env},logs+'.log',300,true).finally(turn);
-  if (quick===j) quick=null;
+  quick.delete(j);
   if (r.code===0 || r.code===4) return {...r,walk:'quick'};
   const why=r.code===5 ? 'this branch has a walk of its own in wgsl.py' : `translate.py ${r.killed ? 'took over 300 s' : 'failed (exit '+r.code+')'}, see its log`;
   say(`${j.name}: ${why}; now the branch's own wgsl.py`); restore(true); pump();
@@ -390,7 +391,7 @@ async function main() {
   const changed=()=>{ const w=wake; change=new Promise(r=>wake=r); w(); };
   const eligible=j=>{
     const s=j.key && builds.get(j.key);
-    if (j.type==='translate') return !s.translating && !(quick && walksQuick(j));
+    if (j.type==='translate') return !s.translating && !(quick.size>=QUICK && walksQuick(j));
     if (still || alone(j) && active) return false;
     if (!s) return true;
     if (s.translatesLeft>0) return false;                         // its pictures are of the translated build
@@ -435,8 +436,8 @@ async function main() {
     for (;;) {
       const j=take(j=>j.type==='translate');
       if (!j) { if (!queue.some(j=>j.type==='translate')) break; await change; continue; }
-      const s=builds.get(j.key); s.translating=true; if (walksQuick(j)) quick=j;
-      const p=exec(j).finally(()=>{ if (quick===j) quick=null; s.translating=false; s.translatesLeft--; open.delete(p); changed(); }); open.add(p);
+      const s=builds.get(j.key); s.translating=true; if (walksQuick(j)) quick.add(j);
+      const p=exec(j).finally(()=>{ quick.delete(j); s.translating=false; s.translatesLeft--; open.delete(p); changed(); }); open.add(p);
     }
     await Promise.all(open);
   };

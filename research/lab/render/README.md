@@ -13,7 +13,7 @@ warm, and a close frame of the breaking wave (1280x720, six drawn frames) takes 
 |---|---|
 | `run.js` | the job runner: `node research/lab/render/run.js jobs.json` |
 | `scene.js` | one picture of a served page (the harness); `run.js` calls it, it also runs alone |
-| `slots.js` | slots shared by all runs on a machine: browsers, one translation, one process per build checkout |
+| `slots.js` | slots shared by all runs on a machine: browsers, translations, one process per build checkout |
 | `font.js` | the page's web font, the same in every picture |
 | `translate.py`, `../gpu/collect.py` | the branch's own `wgsl.py` without its fixed waits |
 | `forecast_cache.py` | the forecast of a page build, calculated once for all commits with the same engine, data and taste |
