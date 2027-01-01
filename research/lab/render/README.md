@@ -208,7 +208,8 @@ node lossless.js unpack out/<run>             # after a download: the PNGs back,
   views, so give the part with the wave: `"refs_crop": [200,250,900,520]` in pixels of the raw picture. A wrong name costs only this sheet (`sheet-refs.txt` says why). Only public
   photos with a credit in `index.json` are taken; the private set never goes onto a branch of pictures.
 - `refs-numbers.json` has the same photos in numbers. **Take the ratios between boxes as targets** (the glowing face against its base, white water in shade against white in light), not
-  L* or b* themselves. The boxes in `refs-boxes.json` were placed by eye in four photos on 1 Jan 2027; add better ones and run `node refs.js numbers refs-numbers.json --boxes refs-boxes.json`.
+  L* or b* themselves. `differences` are [L*, a*, b*] of one box minus another: sandy against clear water is about +13 to +18 in a* and
+  +20 to +25 in b* in two photos. The boxes in `refs-boxes.json` were placed by eye in eight photos on 1 Jan 2027; look at them on the photo before you add better ones and run `node refs.js numbers refs-numbers.json --boxes refs-boxes.json`.
 - **What changed** is measured against the first picture of the same view in the job file, so put the base first. `changed` 0 (or
   `same`) means every pixel is the same. 10 to 70 % changed with `dE95` below 1 is the exposure that moved by one step of 255.
 - On the farm raw pictures come as lossless WebP (`.raw.webp`) since 1 Jan 2027, 17:00 UTC; `"webp": false` in the defaults of a job

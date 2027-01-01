@@ -11,7 +11,7 @@
 // scale and crop differ, so it measures nothing.
 // Only photos that wave-pictures/index.json on origin/main lists as public and with a credit are taken, and the credit is
 // printed under each. Anything else is refused: the private set (private/pictures/) never goes near a branch of pictures.
-// numbers: whole photos, and the boxes of {"<folder>/<file>": {"boxes": {"lip": [x0,y0,x1,y1]}, "ratios": {"lip": ["lip","face"]}}}
+// numbers: whole photos, and the boxes of {"<folder>/<file>": {"boxes": {"lip": [x0,y0,x1,y1]}, "ratios": {"lip": ["lip","face"]}, "differences": {...}}}
 // in pixels of the photo. Use relations between boxes as targets, not L* or b* themselves: place, sky and camera change those.
 // Edges, stripes and fine detail depend on the size of the photo and its sharpness, so they are left out.
 const fs=require('fs'), os=require('os'), path=require('path'), {execFileSync}=require('child_process'), {pathToFileURL}=require('url');
@@ -46,6 +46,8 @@ function jpegSize(b) { for (let i=2;i<b.length-9;) { if (b[i]!==0xff) { i++; con
 function put(entries,dir) { fs.mkdirSync(dir,{recursive:true}); return entries.map(entry=>{ const b=blob(entry), file=path.join(dir,entry.file.replace(/\//g,'_')); fs.writeFileSync(file,b); const [w,h]=jpegSize(b); return {file,w,h,entry}; }); }
 const credit=c=>`Photo: ${c.author}, ${c.license}${c.license_url ? ` (${c.license_url.replace(/^https?:\/\//,'')})` : ''}, ${c.source.replace(/^https?:\/\//,'')}`;
 
+// How far one box lies from another in colour: [L*, a*, b*] of the first minus the second. For a render: the same from "lab" of its boxes.
+const differences=(d,b)=>d ? {differences:Object.fromEntries(Object.entries(d).map(([k,[x,y]])=>[k,b?.[x]?.lab && b?.[y]?.lab ? b[x].lab.map((v,i)=>+(v-b[y].lab[i]).toFixed(1)) : null]))} : {};
 async function numbers(file,boxes={}) {
   const C=require('./chrome.js'), M=require('./metrics.js'), dir=fs.mkdtempSync(path.join(os.tmpdir(),'refs-')), b=await C.playwright().chromium.launch({...C.launchOptions(),args:['--disable-gpu','--force-color-profile=srgb','--no-sandbox','--allow-file-access-from-files']});
   try {
@@ -53,7 +55,7 @@ async function numbers(file,boxes={}) {
     for (const x of list) { x.png=x.file.replace(/\.\w+$/,'.png'); fs.writeFileSync(x.png,Buffer.from((await p.evaluate(async u=>{ const i=new Image(); i.src=u; await i.decode(); const c=document.createElement('canvas'); c.width=i.naturalWidth; c.height=i.naturalHeight; c.getContext('2d').drawImage(i,0,0); return c.toDataURL('image/png'); },`data:image/jpeg;base64,${fs.readFileSync(x.file,'base64')}`)).split(',')[1],'base64')); }
     const P=M.pool(M.WORKERS), res=await Promise.all(list.map(x=>P.run('picture',{file:x.png,...boxes[x.entry.file]}))); P.close();
     const keep=r=>Object.fromEntries(['L5','L50','L95','lab','C','Y','white80','white70'].filter(k=>k in r).map(k=>[k,r[k]])), out={};
-    list.forEach((x,i)=>{ if (res[i].error) throw new Error(x.entry.file+': '+res[i].error); const r=res[i].out; out[x.entry.file]={w:x.w,h:x.h,colour_valid_for:x.entry.colour_valid_for,...keep(r),...r.boxes ? {boxes:Object.fromEntries(Object.entries(r.boxes).map(([k,v])=>[k,v.error ? v : {at:v.at,...keep(v)}]))} : {},...r.ratios ? {ratios:r.ratios} : {}}; });
+    list.forEach((x,i)=>{ if (res[i].error) throw new Error(x.entry.file+': '+res[i].error); const r=res[i].out; out[x.entry.file]={w:x.w,h:x.h,colour_valid_for:x.entry.colour_valid_for,...keep(r),...r.boxes ? {boxes:Object.fromEntries(Object.entries(r.boxes).map(([k,v])=>[k,v.error ? v : {at:v.at,...keep(v)}]))} : {},...r.ratios ? {ratios:r.ratios} : {},...differences(boxes[x.entry.file]?.differences,r.boxes)}; });
     fs.writeFileSync(file,JSON.stringify({about:'Numbers of the public photos in wave-pictures/, made by research/lab/render/refs.js with the definitions at the top of metrics.js. Whole photos include sky, sand and people. Take relations (ratios between boxes) as targets, never L* or b* themselves.',pictures:out},null,1)+'\n'); return list.length;
   } finally { await b.close(); fs.rmSync(dir,{recursive:true,force:true}); }
 }
