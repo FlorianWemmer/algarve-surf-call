@@ -1682,10 +1682,10 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform float share,grade,vivid,lift,keep,seed,facing,flare;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward;uniform float share,grade,vivid,lift,keep,seed,facing,flare;varying vec2 at;'+fragmentShader});
   const bright=pass(`
     vec3 over(vec2 p){vec3 c=clamp(texture2D(frame,p).rgb,0.,3.);return max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b)));}
     void main(){gl_FragColor=vec4(.25*(over(at+texel)+over(at-texel)+over(at+texel*vec2(1.,-1.))+over(at+texel*vec2(-1.,1.))),1.);}`);
@@ -1803,7 +1803,9 @@ function finish(T,renderer,fine) {
   // screen counts what falls close to its middle, and the parts of a pixel fill in the rest from
   // picture to picture (Yang, Liu and Salvi 2020). While the camera moves it is a sharp
   // enlargement (Catmull-Rom) instead of the soft one of the browser.
-  const resolve=pass(`
+  // What stands higher than any wave and its rider keeps still, and only there do the pictures add
+  // up to all the detail of the screen. Water moves on before they can.
+  const resolve=pass(sounding+`
     vec3 ycocg(vec3 c){return vec3(.25*c.r+.5*c.g+.25*c.b,.5*c.r-.5*c.b,-.25*c.r+.5*c.g-.25*c.b);}
     vec3 near(vec2 p){return ycocg(min(texture2D(frame,p).rgb,vec3(3.)));}
     vec3 enlarged(vec2 p){
@@ -1819,16 +1821,28 @@ function finish(T,renderer,fine) {
       // which are held to them, come out in squares.
       vec2 middle=share>.99 ? own : p;
       vec3 c=near(middle), a=near(middle+vec2(texel.x,0.)), b=near(middle-vec2(texel.x,0.)), d=near(middle+vec2(0.,texel.y)), e=near(middle-vec2(0.,texel.y));
-      vec3 h, big=share>.99 ? c : clamp(enlarged(p),min(c,min(min(a,b),min(d,e))),max(c,max(max(a,b),max(d,e))));
+      vec3 mean=(c+a+b+d+e)/5., h, big=c;
+      if(share<=.99){
+        // Sharpened by what it differs from its surroundings, and never beyond them.
+        big=enlarged(p);
+        big=clamp(big+.7*(big-mean),min(c,min(min(a,b),min(d,e))),max(c,max(max(a,b),max(d,e))));
+      }
       if(keep>=1.) h=big;
       else {
-        vec3 mean=(c+a+b+d+e)/5., spread=sqrt(max((c*c+a*a+b*b+d*d+e*e)/5.-mean*mean,0.))+.002;
+        float still=0.;
+        if(share<=.99){
+          vec4 q=unproject*vec4(2.*vec3(p,texelFetch(depths,pixelAt(p),0).r)-1.,1.);
+          still=smoothstep(0.,1.,dot(upward,vec4(q.xyz/q.w,1.)));
+        }
+        vec3 spread=(sqrt(max((c*c+a*a+b*b+d*d+e*e)/5.-mean*mean,0.))+.002+.008*still)*(1.+1.5*still);
         h=ycocg(texture2D(past,at).rgb)-mean;
         vec3 r=abs(h)/spread;
         float cut=max(1.,max(r.x,max(r.y,r.z))), part=min(1.,keep*exp(-2.*dot(off,off))/min(.73,1.57*share*share));
-        h=mix(mean+h/cut,near(own),part);
-        // Where something moved the last pictures say nothing: there it is the smooth enlargement of this one.
-        h=mix(h,big,smoothstep(1.,1.7,cut)*(1.-smoothstep(.85,.99,share)));
+        // A single pixel of the scene where it can count for its place, the smooth enlargement where that would
+        // leave a pattern of dots. Where something moved the last pictures say nothing at all.
+        float single=share>.99 ? 1. : still;
+        h=mix(mean+h/cut,mix(big,near(own),single),mix(min(1.,1.6*keep),part,single));
+        h=mix(h,big,smoothstep(1.,1.7,cut)*(1.-single));
       }
       gl_FragColor=vec4(h.x+h.y-h.z,h.x+h.z,h.x-h.y-h.z,1.);
     }`);
@@ -1842,7 +1856,9 @@ function finish(T,renderer,fine) {
     // still: the camera has not moved, so the corners of the last pictures are where they were.
     // camera: the camera of this picture, moved aside by a part of a pixel while it rests.
     // share: how many of the rows and columns of the screen the scene is drawn with.
-    begin(still,camera,share=1) {
+    // finer: how much of what is missing its textures make up for (renderer.finer).
+    begin(still,camera,share=1,finer) {
+      renderer.finer=finer ?? [1,1];
       renderer.getDrawingBufferSize(size);
       drawn.set(Math.max(1,Math.round(size.x*share)),Math.max(1,Math.round(size.y*share)));
       rested=fine && still && camera ? rested+1 : 0;
@@ -1877,7 +1893,9 @@ function finish(T,renderer,fine) {
     // keep is the share of the last picture, 0 for a sharp single one.
     // view is the camera for the occlusion, or null without it.
     // tint and direct: the light of the hour (hourLight()) and the share of the sun that gets through.
-    end(grade,low,keep,cloud,view,tint,direct=0) {
+    // calm: the height above which nothing moves.
+    end(grade,low,keep,cloud,view,tint,direct=0,calm=0) {
+      renderer.finer=[1,1];
       develop.uniforms.grade.value=grade;
       // A camera balances the light it sees, sun and sky as they fall on something white, but only
       // in part: surf-guide photos keep white water nearly neutral from red to green at a low sun
@@ -1914,6 +1932,11 @@ function finish(T,renderer,fine) {
       if (rested || fine && frame.height<size.y) {
         // The first picture at rest starts the series alone, the next ones count in full.
         resolve.uniforms.past.value=history[0].texture;
+        if (view) {
+          const m=view.matrixWorld.elements;
+          resolve.uniforms.unproject.value.copy(view.projectionMatrixInverse);
+          resolve.uniforms.upward.value.set(m[1],m[5],m[9],m[13]-calm);
+        }
         resolve.uniforms.keep.value=rested ? Math.max(.15,1/rested) : 1;
         draw(resolve,history[1]);
         bright.uniforms.frame.value=develop.uniforms.frame.value=history[1].texture;
@@ -1960,7 +1983,7 @@ function seaTiles(T,fine) {
   let seed=77;
   const random=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
   function tile(size,data) {
-    const map=new T.DataTexture(data,size,size,T.RGBAFormat);
+    const map=new T.DataTexture(data,size,size,T.RGBAFormat,data instanceof Uint16Array ? T.HalfFloatType : T.UnsignedByteType);
     map.wrapS=map.wrapT=T.RepeatWrapping;
     map.magFilter=T.LinearFilter;
     map.minFilter=T.LinearMipmapLinearFilter;
@@ -2095,7 +2118,7 @@ function seaTiles(T,fine) {
   for (let i=1;i<bins.length;i++) bins[i]+=bins[i-1];
   for (let j=0;j<m*m;j++) foam[4*j]=byte(255*bins[bin(lace[j])]/(m*m));
   // Each block has its own height and tilt, so its faces break sharply.
-  const slab=bubbles(7,warp,1.1), block=bubbles(19,warp,.9), chip=bubbles(53,warp,.8), rock=new Uint8Array(4*m*m);
+  const slab=bubbles(7,warp,1.1), block=bubbles(19,warp,.9), chip=bubbles(53,warp,.8), rock=new Uint16Array(4*m*m);
   const facet=(b,j,cells)=>{
     const c=b.cell[j], turn=6.2832*b.px[c]*7, x=(j%m)*cells/m, y=Math.floor(j/m)*cells/m;
     // Offset from the block's own seed, across the edge of the tile if nearer.
@@ -2104,14 +2127,24 @@ function seaTiles(T,fine) {
     dy-=Math.round(dy/cells)*cells;
     return b.py[c]*.75+.42*(dx*Math.cos(turn)+dy*Math.sin(turn));
   };
+  // In half floats. The folds of a cliff are this times seven metres: in 256 steps each was two centimetres
+  // high, and between two pixels either flat or a stair. Rock came out as a chequerboard of light and shade.
+  const half=v=>T.DataUtils.toHalfFloat(Math.min(1,Math.max(0,v)));
   for (let j=0;j<m*m;j++) {
     const ridge=1-Math.abs(2*mid[j]-1), joint=Math.min(1,3.4*slab.wall[j])*Math.min(1,.45+3*block.wall[j])*Math.min(1,.7+2*chip.wall[j]);
-    rock[4*j]=byte(255*(.08+.34*facet(slab,j,7)+.25*facet(block,j,19)+.12*facet(chip,j,53)+.16*ridge+.12*low[j]+.05*grit[j]));
-    rock[4*j+1]=byte(255*joint);
-    rock[4*j+2]=byte(255*(.45*low[j]+.35*mid[j]+.2*high[j]));
-    rock[4*j+3]=255;
+    rock[4*j]=half(.08+.34*facet(slab,j,7)+.25*facet(block,j,19)+.12*facet(chip,j,53)+.16*ridge+.12*low[j]+.05*grit[j]);
+    rock[4*j+1]=half(joint);
+    rock[4*j+2]=half(.45*low[j]+.35*mid[j]+.2*high[j]);
+    rock[4*j+3]=half(1);
   }
-  return {slopes:tile(n,slopes),foam:tile(m,foam),rock:tile(m,rock)};
+  // How steeply its first and third channel rise, across and up the tile.
+  const rises=new Uint16Array(4*m*m), heights=[0,2].map(c=>Float32Array.from({length:m*m},(_,j)=>T.DataUtils.fromHalfFloat(rock[4*j+c])));
+  for (let y=0;y<m;y++) for (let x=0;x<m;x++) heights.forEach((h,c)=>{
+    const j=y*m+x;
+    rises[4*j+2*c]=T.DataUtils.toHalfFloat(.5*m*(h[y*m+(x+1)%m]-h[y*m+(x+m-1)%m]));
+    rises[4*j+2*c+1]=T.DataUtils.toHalfFloat(.5*m*(h[(y+1)%m*m+x]-h[(y+m-1)%m*m+x]));
+  });
+  return {slopes:tile(n,slopes),foam:tile(m,foam),rock:tile(m,rock),rockSlope:tile(m,rises)};
 }
 
 // Use one atmospheric falloff for local water, rock and regional relief.
@@ -4432,7 +4465,7 @@ function beachgoers(T,group,{tide,sunDir,directSun,groundDepth,groundVP,sceneTin
 // The west coast was flown in the morning, the south in the afternoon. With these the slope explains
 // 11 to 49 % less of the photo's brightness, where it is left out less than 8 % (research/lab/photo_sun.py).
 const photoSun={"arrifana":[220,35,1.3],"arrifana-point":[210,35,2.0],"vale-figueira":[230,35,1.3],"carrapateira-left":[150,35,2.0],"amado":[120,50,1.3],"cordoama":[100,70,1.3],"ponta-ruiva":[100,55,2.0],"telheiro":[170,60,0.6],"beliche":[230,40,0.6],"tonel":[220,55,0.15],"mareta":[220,55,0.15],"martinhal":[190,40,0.15],"barranco":[200,35,2.0],"ingrina":[200,35,0.9],"zavial-point":[190,35,0.9],"zavial-beach":[190,35,0.9],"salema":[210,45,0.25],"cabanas-velhas":[210,35,0.25],"burgau":[210,35,0.9],"luz-beach":[200,40,0.15],"porto-de-mos":[200,35,0.25],"vau":[230,35,0.25],"praia-da-rocha":[240,50,0.15]};
-function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,clock,omega,k,face,incidence,rockTile,foamTile,
+function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,sceneTint,clock,omega,k,face,incidence,rockTile,rockSlope,foamTile,
                                           slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror},fine=false) {
   reef.set(0,0,0);
   const vertices = [], indices = [];
@@ -4606,7 +4639,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   const [flownAzimuth,flownAltitude,flownSky]=photoSun[spot.id] ?? [0,90,0], turn=flownAzimuth*Math.PI/180-bearing, rise=flownAltitude*Math.PI/180;
   const flown=new T.Vector4(Math.sin(turn)*Math.cos(rise),Math.sin(rise),-Math.cos(turn)*Math.cos(rise),flownSky);
   return new T.Mesh(geometry,new T.ShaderMaterial({
-    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},rockTile,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
+    extensions:{derivatives:true},side:T.DoubleSide, uniforms:{grain:{value:grain},rockTile,rockSlope,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},photoSun:{value:flown},
       figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
       // Carboniferous slate and greywacke line the west coast down to Ponta Ruiva,
@@ -4632,7 +4665,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
       uniform vec4 photoSun;
       uniform vec4 figures[${beachCapacity}];
       uniform vec4 bedFrame;
-      uniform sampler2D ortho, rockTile, slopeTile, shoreMirror;
+      uniform sampler2D ortho, rockTile, rockSlope, slopeTile, shoreMirror;
       uniform mat4 shoreMatrix;
       uniform float omega,k,face,shoreWeight;
       // Relief in metres, joints and stain of a bedded wall, seen square on.
@@ -4658,14 +4691,26 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
       // The relief tilts the light by its slope, worked out once for every 2 x 2 pixels. What its reads keep
       // near the pixel's own size then shows as square blocks, worst in a low sun. From afar they are read
       // one or two mipmaps softer, 'soft', which costs no read more.
-      vec4 crags(vec2 q,float dip,float slaty,float fine,float soft){
-        q.x+=7.*(texture2D(grain,q*.00017).r-.5)*smoothstep(0.,1.,slaty+.4)+.18*slaty*q.y;
-        vec3 gully=texture2D(rockTile,q*vec2(.0125,.0036)+.21,soft).rgb, rib=texture2D(rockTile,q*vec2(.047,.0135)+.57,soft).rgb;
-        vec2 bedding=vec2(q.x*cos(dip)+q.y*sin(dip),q.y*cos(dip)-q.x*sin(dip));
-        vec3 thick=texture2D(rockTile,bedding*vec2(.013,.082)+.33,soft).rgb, thin=texture2D(rockTile,bedding*vec2(.052,.41)+.77,soft).rgb;
+      // The relief of a wall, as height and as slope along q. The slopes are baked (rockSlope): taken between
+      // neighbouring pixels they came out in squares of two, and as a chequerboard where a wall is seen
+      // along its face and one pixel is metres deep.
+      vec4 crags(vec2 q,float dip,float slaty,float fine,float soft,inout vec2 tilt,float share){
+        // Pushed aside by sines: a texture stretched this far moves in jumps, each an edge in the rock.
+        float bend=smoothstep(0.,1.,slaty+.4), a=.11*q.x+1.3*sin(.07*q.y), b=.047*q.x-.06*q.y;
+        vec2 aside=vec2(1.+bend*(.187*cos(a)+.080*cos(b)),bend*(.155*cos(a)*cos(.07*q.y)-.102*cos(b))+.18*slaty);
+        q.x+=1.7*bend*(sin(a)+sin(b))+.18*slaty*q.y;
+        float c=cos(dip), s=sin(dip);
+        vec2 bedding=vec2(q.x*c+q.y*s,q.y*c-q.x*s), wide=vec2(.0125,.0036), narrow=vec2(.047,.0135), layer=vec2(.013,.082), sheet=vec2(.052,.41);
+        vec3 gully=texture2D(rockTile,q*wide+.21,soft).rgb, rib=texture2D(rockTile,q*narrow+.57,soft).rgb;
+        vec3 thick=texture2D(rockTile,bedding*layer+.33,soft).rgb, thin=texture2D(rockTile,bedding*sheet+.77,soft).rgb;
         vec3 chip=texture2D(rockTile,q*vec2(.30,.22)+.11,soft).rgb;
+        vec4 gullies=texture2D(rockSlope,q*wide+.21,soft), ribs=texture2D(rockSlope,q*narrow+.57,soft);
+        vec2 down=7.5*wide*(.38*gullies.xy+.62*gullies.zw)+2.4*narrow*(.55*ribs.xy+.45*ribs.zw)+fine*.10*vec2(.30,.22)*texture2D(rockSlope,q*vec2(.30,.22)+.11,soft).xy;
+        vec2 along=.95*layer*texture2D(rockSlope,bedding*layer+.33,soft).xy+fine*.24*sheet*texture2D(rockSlope,bedding*sheet+.77,soft).xy;
+        down+=vec2(along.x*c-along.y*s,along.x*s+along.y*c);
+        tilt+=share*vec2(down.x*aside.x,down.y+down.x*aside.y);
         float cut=.62*gully.b+.38*gully.r, face=.55*rib.r+.45*rib.b;
-        return vec4(7.5*cut+2.4*face+.95*thick.r+fine*(.24*thin.r+.10*chip.r),
+        return share*vec4(7.5*cut+2.4*face+.95*thick.r+fine*(.24*thin.r+.10*chip.r),
                     smoothstep(.24,.56,cut)*.55+smoothstep(.22,.58,face)*.45,
                     .5*thick.b+.3*thin.b+.2*thick.r,
                     mix(mix(.72,1.,smoothstep(.1,.7,.5*thick.g+.3*thin.g+.2*gully.g)),min(1.,.42*thick.g+.34*thin.g+.34*chip.g),.3+.7*slaty));
@@ -4876,11 +4921,18 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float barren=max((1.-stone)*(1.-smoothstep(.66,.90,up)),stone);
         float walled=max(cliff,.55*stone)*(1.-sand)*smoothstep(1.2,5.,bed.y);
         vec4 crag=vec4(0.,.6,.5,.7);
+        vec3 cragGrad=vec3(0.);
         if(walled>.005){
           float fine=1.-smoothstep(.04,.30,covers), soft=1.5*smoothstep(.25,1.,covers);
           crag=vec4(0.);
-          if(sides.x>0.) crag+=crags(vec2(bed.z+.35*bed.x,bed.y),dip,schist,fine,soft)*sides.x;
-          if(sides.y>0.) crag+=crags(vec2(bed.x-.35*bed.z,bed.y),-dip*.8,schist,fine,soft)*sides.y;
+          vec2 tilt=vec2(0.);
+          if(sides.x>0.) crag+=crags(vec2(bed.z+.35*bed.x,bed.y),dip,schist,fine,soft,tilt,sides.x);
+          cragGrad=vec3(.35*tilt.x,tilt.y,tilt.x);
+          tilt=vec2(0.);
+          if(sides.y>0.) crag+=crags(vec2(bed.x-.35*bed.z,bed.y),-dip*.8,schist,fine,soft,tilt,sides.y);
+          cragGrad+=vec3(tilt.x,tilt.y,-.35*tilt.x);
+          // Only what runs along the face tips it. Eased in, as there is no relief at all just below the limit above.
+          cragGrad=walled*smoothstep(.01,.07,walled)*(cragGrad-dot(cragGrad,flatN)*flatN);
         }
         // Slate weathers from blue grey to rust, limestone from cream to ochre.
         float rust=bed3.z+.22*(macro.r-.5);
@@ -4957,8 +5009,6 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         // The photo brings its own ledges and bushes. Invented ones would blur them. Within some tens of
         // metres one of its pixels is a hand wide and flat: there the stones and clods come back.
         grad*=1.-.80*pictured*smoothstep(20.,70.,eyeRange);
-        // Eased in, as there is no relief at all just below the limit above.
-        vec3 cragGrad=walled*smoothstep(.01,.07,walled)*(dFdx(crag.x)*cross(dy,flatN)+dFdy(crag.x)*cross(flatN,dx));
         vec3 sandGrad=dFdx(sandRelief)*cross(dy,flatN)+dFdy(sandRelief)*cross(flatN,dx);
         vec3 gravelGrad=dFdx(pebbles)*cross(dy,flatN)+dFdy(pebbles)*cross(flatN,dx);
         #ifdef LOCAL_ROADS
@@ -4967,7 +5017,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           vec4 lot=street(en);
           grad*=1.-.83*lot.a*smoothstep(.78,.96,up)*smoothstep(3.,10.,bed.y);
         #endif
-        vec3 tipped=(cragGrad+mix(1.,.015,max(sand,flatLand*flatLand))*grad+max(sand,.8*flatLand)*sandGrad+gravelGrad)/max(1.e-7,length(cross(dx,dy)));
+        vec3 tipped=cragGrad+(mix(1.,.015,max(sand,flatLand*flatLand))*grad+max(sand,.8*flatLand)*sandGrad+gravelGrad)/max(1.e-7,length(cross(dx,dy)));
         // Neighbouring pixels can lie on either side of a joint. Rock breaks no steeper than
         // this, and without the limit every joint is a row of black dots.
         float steepest=length(tipped);
@@ -8421,7 +8471,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   const localTint=hourLight(T,40,true,1);
   const mapTint=hourLight(T,40,true,1);
   const edgeProfile=profileTexture(1);
-  const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},rockTile:{value:tiles.rock},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
+  const uniforms = {...waveUniforms(T),slopeTile:{value:tiles.slopes},foamTile:{value:tiles.foam},rockTile:{value:tiles.rock},rockSlope:{value:tiles.rockSlope},edgeProfile:{value:edgeProfile},sceneTint:{value:hourLight(T,40,true,1)},wakes:{value:[new T.Vector4(),new T.Vector4()]},profileHeight:{value:profileHeight},profileRoller:{value:profileRoller},sunDir:{value:new T.Vector3(0,1,0)},directSun:{value:0},incidence:{value:new T.Vector3()},rockBed:{value:rocks},bathymetry:{value:bottom},bedFrame:{value:new T.Vector4()},
                     straighten:{value:220},bankSlope:{value:0},bay:{value:new Float32Array(baySize)},pixelHeight:{value:0},reef:{value:new T.Vector3()},grain:{value:grain},clock:{value:0},wind:{value:0},
                     excursion:{value:0},alongshore:{value:0}};
   uniforms.lateral={value:0};
@@ -9211,6 +9261,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
   // A computer goes up to every pixel of a 4K screen.
   const most=volume ? 8300000 : 2600000, least=560000, fair=950000;
   let pixelBudget=volume ? 2800000 : 1250000, ceiling=most, beat=10.5;
+  let crisp=1;
   const shot={time:0,eye:new T.Vector3(),turn:new T.Quaternion()};
   // How long the graphics card needs for a picture, looked at now and then.
   let work_=0, looked=0, timed=0;
@@ -9413,6 +9464,10 @@ function oceanScene(T, canvas, opened, createRenderer) {
       overview.detail.value=near;
       waterGroup.visible=near>0;
       const rows=Math.round(canvas.height*share);
+      // Only pictures of a beach at rest add up. Else the full detail would flicker.
+      const settled=near===1 && moving && shot.eye.distanceTo(camera.position)<1.e-3 && shot.turn.angleTo(camera.quaternion)<1.e-4;
+      crisp+=((settled ? 1 : .4)-crisp)*Math.min(1,6*dt);
+      const finer=[share**-crisp,share**(-.5*crisp)];
       const active=near<1 && overview.preview(view,uniforms.clock.value,rows);
       if (preview!==active) $('scene').classList.toggle('waves',active);
       preview=active;
@@ -9468,7 +9523,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       puffs.visible=uniforms.face.value>.35 && camera.position.lengthSq()<260*260;
       surf.spray.visible=uniforms.face.value>.25;
       uniforms.cloudSteps.value=budget<800000 ? 3 : 5;
-      uniforms.pixelHeight.value=rows;
+      uniforms.pixelHeight.value=rows*finer[1];
       if (near>0) {
         // Fade into regional lighting before the camera reaches cloud base.
         const shadow=(1-smoothstep(camera.position.y,600,1200))*(1-cloudTransmission());
@@ -9493,7 +9548,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       // Crossfade the two scales without interleaving their depth buffers.
       const swung=shot.eye.distanceTo(camera.position), turned=shot.turn.angleTo(camera.quaternion);
       shot.turn.copy(camera.quaternion);
-      film.begin(swung<1.e-3 && turned<1.e-4 && near===1 && moving,camera,share);
+      film.begin(swung<1.e-3 && turned<1.e-4 && near===1 && moving,camera,share,finer);
       if (near>0 && near<1) {
         overview.detail.value=1;
         renderer.continues=true;
@@ -9513,7 +9568,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       const keep=moving && !flight && ticked>0 && ticked<.06 ? .45*Math.exp(-ticked/.036)*Math.exp(-swung*9) : 0;
       shot.time=uniforms.clock.value;
       shot.eye.copy(camera.position);
-      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value);
+      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value,2+1.6*uniforms.face.value);
       // Take back the part of a pixel that begin() moved the camera, for all that is not drawn.
       camera.updateProjectionMatrix();
       if (veil.left>0) {

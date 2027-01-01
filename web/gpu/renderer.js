@@ -141,7 +141,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     const mips=t.generateMipmaps && MIPPED.has(t.minFilter) ? levels(image.width,image.height) : 1;
     let entry;
     if (t.isDataTexture) {
-      const [format,bytes]=FORMAT[t.format];
+      const [format,bytes]=t.type===HALF ? ['rgba16float',8] : FORMAT[t.format];
       entry=store(t,image.width,image.height,format,mips);
       queue.writeTexture({texture:entry.gpu},image.data,{bytesPerRow:image.width*bytes},[image.width,image.height]);
     } else {
@@ -463,7 +463,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     finished=null;
     screen.drawn=true;
   }
-  const view=new T.Vector2();
+  const view=new T.Vector2(), finer=[new T.Vector2(),new T.Vector2()];
   function render(root,camera) {
     if (!target) lay();
     if (root.matrixWorldAutoUpdate) root.updateMatrixWorld();
@@ -477,7 +477,8 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     items[1].sort((a,b)=>a.order-b.order || b.z-a.z || a.object.id-b.object.id);
     const s=surface(target), encoder=device.createCommandEncoder(), clears=api.autoClear || !s.drawn;
     const back=root.background?.isColor ? root.background : clearColour;
-    view.set(s.width,s.height);
+    view.set(s.width,s.height).multiplyScalar(api.finer[1]);
+    api.finer.forEach((f,i)=>finer[i].set(-Math.log2(f),1/f));
     const pass=encoder.beginRenderPass({
       colorAttachments:s.format ? [{view:s.many ?? s.view,...s.many ? {resolveTarget:s.view} : {},clearValue:{r:back.r,g:back.g,b:back.b,a:root.background?.isColor ? 1 : clearColour.a},
         loadOp:clears ? 'clear' : 'load',storeOp:s.many && !api.continues ? 'discard' : 'store'}] : [],
@@ -505,7 +506,7 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
             const name=u[0];
             write(offset,u,name==='modelMatrix' ? object.matrixWorld : name==='viewMatrix' ? camera.matrixWorldInverse : name==='projectionMatrix' ? camera.projectionMatrix
               : name==='modelViewMatrix' ? modelView : name==='normalMatrix' ? normal.getNormalMatrix(modelView) : name==='cameraPosition' ? at.setFromMatrixPosition(camera.matrixWorld)
-              : name==='pointView_' ? view : m.uniforms?.[name.replace(/_b$/,'')]?.value ?? m.uniforms?.[name]?.value);
+              : name==='pointView_' ? view : name==='finer_' ? finer[0] : name==='finerMoving_' ? finer[1] : m.uniforms?.[name.replace(/_b$/,'')]?.value ?? m.uniforms?.[name]?.value);
           }
           used+=Math.ceil(stage.size/256)*256;
         }
@@ -581,6 +582,9 @@ export function createRenderer(T,canvas,{adapter,device,programs}) {
     device,autoClear:true,main:null,
     // The part of the target to draw into, as x, y, width and height. Clearing always takes all of it.
     region:null,
+    // How many pixels of the screen one of the picture stands for, each way, for what stands still and for
+    // what moves. Textures and points take their detail from it.
+    finer:[1,1],
     // Set while a second pass will go on drawing into the same picture.
     continues:false,
     // Whether a pass after this one reads the depth of a multisampled picture.

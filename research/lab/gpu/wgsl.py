@@ -106,8 +106,12 @@ def prepare(vertex, fragment, defines):
     f = "layout(location=0) out vec4 colour_;\n" + f.replace("gl_FragColor", "colour_")
     # A depth texture allows no smooth sampler, so its calls need a function of their own.
     f = re.sub(r"\btexture(?:2D|Lod)\((" + "|".join(DEPTHS) + r"),", r"depthAt_(\1,", f)
+    # A scene drawn smaller than the screen picks its detail for the pixels of the screen: what is added to
+    # the level of a texture, and what the width of a pixel is multiplied by. What moves takes less of it.
+    finer = "finerMoving_" if "swellDepth" in f else "finer_"
     prelude = (HERE / "prelude.slang").read_text(encoding="utf-8")
-    return [prelude.replace("//STAGE//", f"#define STAGE_{n} 1") + head + s for n, s in (("VERTEX", v), ("FRAGMENT", f))], points, names + ["spriteAt"]
+    stage = {"VERTEX": "", "FRAGMENT": f"\nuniform vec2 {finer};\n#define FINER {finer}"}
+    return [prelude.replace("//STAGE//", f"#define STAGE_{n} 1" + stage[n]) + head + s for n, s in (("VERTEX", v), ("FRAGMENT", f))], points, names + ["spriteAt"]
 
 
 def layout(reflection, code):

@@ -6,13 +6,13 @@ vector<float,N> mix_<let N:int>(vector<float,N> a,vector<float,N> b,vector<float
 #define mix mix_
 vec4 tex_(sampler2D s,vec2 p){
 #ifdef STAGE_FRAGMENT
-  return s.Sample(p);
+  return s.SampleBias(p,FINER.x);
 #else
   return s.SampleLevel(p,0.);
 #endif
 }
 #ifdef STAGE_FRAGMENT
-vec4 tex_(sampler2D s,vec2 p,float bias){return s.SampleBias(p,bias);}
+vec4 tex_(sampler2D s,vec2 p,float bias){return s.SampleBias(p,bias+FINER.x);}
 #endif
 float tex_(sampler2DShadow s,vec3 p){return s.SampleCmpLevelZero(p.xy,p.z);}
 #define texture2D tex_
@@ -24,8 +24,8 @@ vec4 texLod_(sampler2DArray s,vec3 p,float l){return s.SampleLevel(p,l);}
 vec4 depthAt_(sampler2D s,vec2 p){return s.SampleLevel(p,0.);}
 vec4 depthAt_(sampler2D s,vec2 p,float l){return s.SampleLevel(p,l);}
 #ifdef STAGE_FRAGMENT
-vec4 texGrad_(sampler2D s,vec2 p,vec2 x,vec2 y){return s.SampleGrad(p,x,y);}
-vec4 texGrad_(sampler2DArray s,vec3 p,vec2 x,vec2 y){return s.SampleGrad(p,x,y);}
+vec4 texGrad_(sampler2D s,vec2 p,vec2 x,vec2 y){return s.SampleGrad(p,x*FINER.y,y*FINER.y);}
+vec4 texGrad_(sampler2DArray s,vec3 p,vec2 x,vec2 y){return s.SampleGrad(p,x*FINER.y,y*FINER.y);}
 #define textureGrad texGrad_
 #endif
 #define V(N) vector<float,N>
@@ -59,12 +59,13 @@ mat2 outer_(vec2 a,vec2 b){return mat2(a*b.x,a*b.y);}
 float det_(mat2 m){return m[0][0]*m[1][1]-m[1][0]*m[0][1];}
 #define determinant det_
 #ifdef STAGE_FRAGMENT
-float dx_(float a){return ddx(a);}
-V(N) dx_<let N:int>(V(N) a){return ddx(a);}
-float dy_(float a){return ddy(a);}
-V(N) dy_<let N:int>(V(N) a){return ddy(a);}
-float fw_(float a){return abs(ddx(a))+abs(ddy(a));}
-V(N) fw_<let N:int>(V(N) a){return abs(ddx(a))+abs(ddy(a));}
+// Differences within each pair of pixels. One for all four of a square shows as squares on rough rock.
+float dx_(float a){return ddx_fine(a);}
+V(N) dx_<let N:int>(V(N) a){return ddx_fine(a);}
+float dy_(float a){return ddy_fine(a);}
+V(N) dy_<let N:int>(V(N) a){return ddy_fine(a);}
+float fw_(float a){return FINER.y*(abs(ddx(a))+abs(ddy(a)));}
+V(N) fw_<let N:int>(V(N) a){return FINER.y*(abs(ddx(a))+abs(ddy(a)));}
 #define dFdx dx_
 #define dFdy dy_
 #define fwidth fw_
