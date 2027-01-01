@@ -2,18 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T20:50:47Z",
+ "beat": "2027-01-01T20:51:30Z",
  "free_gb": 183,
  "gpu_now": 0,
- "gpu_10min": 7,
+ "gpu_10min": 9,
  "hold": null,
  "running": [
   {
-   "id": "007fd-foamlook-4",
-   "since": "2027-01-01T20:49:20Z",
-   "stage": "pictures",
+   "id": "007acb-foam-lean",
+   "since": "2027-01-01T20:51:26Z",
+   "stage": "claim",
    "done": 0,
-   "total": 32,
+   "total": 47,
    "large": false,
    "exclusive": false
   }
@@ -88,6 +88,11 @@
    "id": "007cw-back-gate",
    "up": 0,
    "parts": 6
+  },
+  {
+   "id": "007fd-foamlook-4",
+   "up": 0,
+   "parts": 4
   }
  ],
  "upload_trouble": null

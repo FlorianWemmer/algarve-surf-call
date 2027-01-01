@@ -1,44 +1,31 @@
 {
- "updated": "2027-01-01T20:50:47Z",
+ "updated": "2027-01-01T20:51:30Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T20:50:47Z",
+   "beat": "2027-01-01T20:51:30Z",
    "free_gb": 183,
    "gpu_now": 0,
-   "gpu_10min": 7,
+   "gpu_10min": 9,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "007fd-foamlook-4",
-   "since": "2027-01-01T20:49:20Z",
-   "stage": "pictures",
+   "id": "007acb-foam-lean",
+   "since": "2027-01-01T20:51:26Z",
+   "stage": "claim",
    "done": 0,
-   "total": 32,
+   "total": 47,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
-  {
-   "id": "007acb-foam-lean",
-   "kind": "pictures",
-   "total": 47,
-   "pictures": 46,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ],
-   "note": "try 1, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Operation too slow. L"
-  }
- ],
+ "waiting": [],
  "uploading": [
   {
    "id": "000-1946-light-v4-morning",
@@ -123,9 +110,27 @@
    "up": 0,
    "parts": 6,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007fd-foamlook-4",
+   "up": 0,
+   "parts": 4,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T20:51:14Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 114,
+   "ok": 32,
+   "total": 32,
+   "result": "32/32 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": false,
+   "id": "007fd-foamlook-4"
+  },
   {
    "at": "2027-01-01T20:50:25Z",
    "worker": "mac-metal-ae13",
@@ -618,19 +623,6 @@
    "uploaded": true,
    "commit": "53243e4ff2f19ca224199331f48d3504905a0aa9",
    "id": "007cd-parts-hidden"
-  },
-  {
-   "at": "2027-01-01T18:49:01Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 106,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "a67eba56eb071788d2c5045568ecf7b23ae53e2d",
-   "id": "007aao3-zoom-probe"
   }
  ]
 }
