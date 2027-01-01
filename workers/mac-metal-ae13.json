@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T15:49:10Z",
- "beat": "2027-01-01T16:10:13Z",
+ "beat": "2027-01-01T16:10:48Z",
  "free_gb": 209,
- "gpu_now": 18,
- "gpu_10min": 63,
+ "gpu_now": 81,
+ "gpu_10min": 61,
  "hold": null,
  "running": [
   {
    "id": "007bn-sea-diag",
    "since": "2027-01-01T16:09:56Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 25,
    "total": 25,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
  "uploading": [
   {
    "id": "0006-pipeline-roundtest",
-   "up": 1,
+   "up": 3,
    "parts": 6
   },
   {
