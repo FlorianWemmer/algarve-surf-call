@@ -1,0 +1,372 @@
+{
+ "note": "Camera builder: framing of the film (web/cinema.js) on the card, before (main 12e4e344 + measure hook 8c72c01b) and after (gpu/cinema-frame 0b484cd4 + measure hook e7f17586). film=1 starts the film at the beach, shots=a,b films only the shots of round 0 that the framing fix touches (eyes, chase, water, waiting, shore), every picture logs its camera and rider as LIPAT:cam in the job log. 7 beaches, phone and desk, 100 ms steps. JS only, no translation. Raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "frame-base-phone-arrifana",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "arrifana?film=1&shots=eyes,chase,waiting",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "base/phone/arrifana.png"
+  },
+  {
+   "name": "frame-base-desk-arrifana",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "arrifana?film=1&shots=eyes,chase,waiting",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "base/desk/arrifana.png"
+  },
+  {
+   "name": "frame-base-phone-zavial-beach",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "zavial-beach?film=1&shots=chase,shore",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 220,
+    "step": 100
+   },
+   "out": "base/phone/zavial-beach.png"
+  },
+  {
+   "name": "frame-base-desk-zavial-beach",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "zavial-beach?film=1&shots=chase,shore",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 220,
+    "step": 100
+   },
+   "out": "base/desk/zavial-beach.png"
+  },
+  {
+   "name": "frame-base-phone-ponta-ruiva",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "ponta-ruiva?film=1&shots=water,eyes,waiting",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 330,
+    "step": 100
+   },
+   "out": "base/phone/ponta-ruiva.png"
+  },
+  {
+   "name": "frame-base-desk-ponta-ruiva",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "ponta-ruiva?film=1&shots=water,eyes,waiting",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 330,
+    "step": 100
+   },
+   "out": "base/desk/ponta-ruiva.png"
+  },
+  {
+   "name": "frame-base-phone-praia-da-rocha",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "praia-da-rocha?film=1&shots=water",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 160,
+    "step": 100
+   },
+   "out": "base/phone/praia-da-rocha.png"
+  },
+  {
+   "name": "frame-base-desk-praia-da-rocha",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "praia-da-rocha?film=1&shots=water",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 160,
+    "step": 100
+   },
+   "out": "base/desk/praia-da-rocha.png"
+  },
+  {
+   "name": "frame-base-phone-amado",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "amado?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 160,
+    "step": 100
+   },
+   "out": "base/phone/amado.png"
+  },
+  {
+   "name": "frame-base-desk-amado",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "amado?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 160,
+    "step": 100
+   },
+   "out": "base/desk/amado.png"
+  },
+  {
+   "name": "frame-base-phone-beliche",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "beliche?film=1&shots=water",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 160,
+    "step": 100
+   },
+   "out": "base/phone/beliche.png"
+  },
+  {
+   "name": "frame-base-desk-beliche",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "beliche?film=1&shots=water",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 160,
+    "step": 100
+   },
+   "out": "base/desk/beliche.png"
+  },
+  {
+   "name": "frame-base-phone-tonel",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "tonel?film=1&shots=waiting",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "base/phone/tonel.png"
+  },
+  {
+   "name": "frame-base-desk-tonel",
+   "build": "origin/gpu/cinema-frame-meas-base",
+   "route": "tonel?film=1&shots=waiting",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "base/desk/tonel.png"
+  },
+  {
+   "name": "frame-after-phone-arrifana",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "arrifana?film=1&shots=eyes,chase,waiting",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "after/phone/arrifana.png"
+  },
+  {
+   "name": "frame-after-desk-arrifana",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "arrifana?film=1&shots=eyes,chase,waiting",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 300,
+    "step": 100
+   },
+   "out": "after/desk/arrifana.png"
+  },
+  {
+   "name": "frame-after-phone-zavial-beach",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "zavial-beach?film=1&shots=chase,shore",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 220,
+    "step": 100
+   },
+   "out": "after/phone/zavial-beach.png"
+  },
+  {
+   "name": "frame-after-desk-zavial-beach",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "zavial-beach?film=1&shots=chase,shore",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 220,
+    "step": 100
+   },
+   "out": "after/desk/zavial-beach.png"
+  },
+  {
+   "name": "frame-after-phone-ponta-ruiva",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "ponta-ruiva?film=1&shots=water,eyes,waiting",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 330,
+    "step": 100
+   },
+   "out": "after/phone/ponta-ruiva.png"
+  },
+  {
+   "name": "frame-after-desk-ponta-ruiva",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "ponta-ruiva?film=1&shots=water,eyes,waiting",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 330,
+    "step": 100
+   },
+   "out": "after/desk/ponta-ruiva.png"
+  },
+  {
+   "name": "frame-after-phone-praia-da-rocha",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "praia-da-rocha?film=1&shots=water",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 160,
+    "step": 100
+   },
+   "out": "after/phone/praia-da-rocha.png"
+  },
+  {
+   "name": "frame-after-desk-praia-da-rocha",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "praia-da-rocha?film=1&shots=water",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 160,
+    "step": 100
+   },
+   "out": "after/desk/praia-da-rocha.png"
+  },
+  {
+   "name": "frame-after-phone-amado",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "amado?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 160,
+    "step": 100
+   },
+   "out": "after/phone/amado.png"
+  },
+  {
+   "name": "frame-after-desk-amado",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "amado?film=1&shots=eyes",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 160,
+    "step": 100
+   },
+   "out": "after/desk/amado.png"
+  },
+  {
+   "name": "frame-after-phone-beliche",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "beliche?film=1&shots=water",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 160,
+    "step": 100
+   },
+   "out": "after/phone/beliche.png"
+  },
+  {
+   "name": "frame-after-desk-beliche",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "beliche?film=1&shots=water",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 160,
+    "step": 100
+   },
+   "out": "after/desk/beliche.png"
+  },
+  {
+   "name": "frame-after-phone-tonel",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "tonel?film=1&shots=waiting",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "after/phone/tonel.png"
+  },
+  {
+   "name": "frame-after-desk-tonel",
+   "build": "origin/gpu/cinema-frame-meas",
+   "route": "tonel?film=1&shots=waiting",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 120,
+    "step": 100
+   },
+   "out": "after/desk/tonel.png"
+  }
+ ]
+}
