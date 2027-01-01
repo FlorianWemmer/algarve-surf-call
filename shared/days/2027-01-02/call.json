@@ -1,6 +1,6 @@
 {
- "made": "2027-01-01T21:36",
- "data": "2027-01-01T21:36",
+ "made": "2027-01-01T21:43",
+ "data": "2027-01-01T21:43",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -71,36 +71,53 @@
     "meia-praia",
     13,
     18,
-    8.8,
+    9.2,
     0.52,
     "Knee to waist, clean, moderate W offshore. Low tide around 17:00. Too full before 13:00."
    ],
    [
     "mareta",
-    16,
+    13,
     18,
-    5.1,
+    6.1,
     0.44,
-    "Ankle to knee, mostly clean, moderate W cross-wind. Low tide around 17:00."
+    "Ankle to knee, mostly clean, moderate W cross-wind. Low tide around 17:00. Too full before 13:00."
+   ],
+   [
+    "martinhal",
+    10,
+    15,
+    4.3,
+    0.35,
+    "Ankle to knee, clean, moderate W offshore. Mid tide, dropping."
    ]
   ],
-  "intermediate": "Wave size, wind and tide never fit together.",
-  "advanced": [
+  "intermediate": [
    [
-    "barranco",
-    13,
-    15,
-    3.5,
-    1.1,
-    "Chest high, mostly clean, strong W offshore. Solid, lip mostly soft, short shoulders. Mid tide, dropping."
-   ],
+    "salema",
+    16,
+    18,
+    3.6,
+    0.72,
+    "Knee to waist, mostly clean, moderate NW offshore. Gentle, lip mostly soft, long walls. Low tide around 17:00."
+   ]
+  ],
+  "advanced": [
    [
     "cabanas-velhas",
     16,
     18,
-    3.4,
-    1.23,
-    "Chest high, bumpy, moderate NW cross-wind. Solid, lip may throw. Low tide around 17:00."
+    4.5,
+    1.38,
+    "Shoulder to head high, bumpy, moderate NW cross-wind. Solid, lip may throw. Low tide around 17:00."
+   ],
+   [
+    "barranco",
+    13,
+    15,
+    3.8,
+    1.11,
+    "Chest high, mostly clean, strong W offshore. Solid, lip mostly soft, short shoulders. Mid tide, dropping."
    ]
   ],
   "expert": [
@@ -109,7 +126,7 @@
     13,
     18,
     6.8,
-    2.24,
+    2.26,
     "Overhead, mostly clean, sheltered from the W wind. Heavy, lip likely throws. Low tide around 17:00. Too full before 13:00."
    ],
    [
@@ -117,7 +134,7 @@
     8,
     11,
     4.8,
-    2.17,
+    2.19,
     "Overhead, mostly clean, some close-outs, sheltered from the NW wind. Heavy, lip likely throws, short shoulders, backwash. High tide around 10:00."
    ]
   ]
@@ -125,16 +142,21 @@
  "together": null,
  "gate": {
   "beginner": [
-   "Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.2 m, or the surface is blown out (onshore wind 23 km/h or more).",
-   "Plan B: Mareta 16:00 to 17:35, 5.1/10."
+   "Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.2 m, or the surface is blown out (onshore wind 24 km/h or more).",
+   "Plan B: Mareta 14:00 to 17:35, 6.2/10."
+  ],
+  "intermediate": [
+   "Marginal at 3.6/10: go only if the check from the sand passes.",
+   "Check from the sand: leave it if sets are under 0.7 m or over 1.3 m, the surface is bumpy or worse (onshore wind 11 km/h or more), or 4 in 10 sets or more close out.",
+   "No plan B within reach: rest and look again after the next update."
   ],
   "advanced": [
-   "Marginal at 3.5/10: go only if the check from the sand passes.",
-   "Check from the sand: switch to Cabanas Velhas if sets are under 1.1 m or over 2.1 m, the surface is bumpy or worse (onshore wind 13 km/h or more), or 4 in 10 sets or more close out.",
-   "Plan B: Cabanas Velhas 16:00 to 17:35, 3.4/10."
+   "Marginal at 4.5/10: go only if the check from the sand passes.",
+   "Check from the sand: leave it if sets are under 1.1 m or over 2.2 m, the surface is messy or worse (onshore wind 19 km/h or more), or 6 in 10 sets or more close out.",
+   "No plan B within reach: rest and look again after the next update."
   ],
   "expert": [
-   "Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.5 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.",
+   "Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.4 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.",
    "Plan B: Zavial 14:00 to 17:35, 3.7/10."
   ]
  },
