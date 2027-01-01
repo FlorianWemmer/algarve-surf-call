@@ -1,6 +1,6 @@
 {
- "made": "2027-01-01T23:19",
- "data": "2027-01-01T23:18",
+ "made": "2027-01-01T23:28",
+ "data": "2027-01-01T23:28",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -24,17 +24,17 @@
   [
    22,
    39,
-   286
+   285
   ],
   [
    23,
    41,
-   278
+   279
   ],
   [
    25,
    44,
-   283
+   284
   ]
  ],
  "tides": [
@@ -81,7 +81,7 @@
     18,
     6.1,
     0.44,
-    "Ankle to knee, bumpy, moderate W cross-wind. Low tide around 17:00. Too full before 13:00."
+    "Ankle to knee, mostly clean, moderate W cross-wind. Low tide around 17:00. Too full before 13:00."
    ],
    [
     "martinhal",
