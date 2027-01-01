@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:52:31Z",
+ "updated": "2027-01-01T22:53:07Z",
  "disk_free_gb": 171,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:52:31Z",
+   "beat": "2027-01-01T22:53:07Z",
    "free_gb": 171,
-   "gpu_now": 60,
-   "gpu_10min": 67,
+   "gpu_now": 77,
+   "gpu_10min": 65,
    "hold": null
   }
  ],
@@ -68,7 +68,7 @@
    "id": "000-0-2249-lcol-sea",
    "since": "2027-01-01T22:52:17Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 184,
    "large": true,
    "exclusive": false,
@@ -198,6 +198,17 @@
    ]
   },
   {
+   "id": "000-2249-lip-cavity",
+   "kind": "pictures",
+   "total": 35,
+   "pictures": 32,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "000-2250-cinema-frame2",
    "kind": "pictures",
    "total": 28,
@@ -242,14 +253,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-2216-barrel-ref",
-   "up": 7,
-   "parts": 19,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T22:52:13Z",
@@ -260,7 +264,8 @@
    "result": "24/33 ok, JOBS 6, adapter apple/metal-3, render mean 25.0 s",
    "failed": "run.js rc=1 (results.json written; see logs/)",
    "parts": 19,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "671254ca2bc0c2800dca4192b4e7f19c17ab32ff",
    "id": "000-2216-barrel-ref"
   },
   {

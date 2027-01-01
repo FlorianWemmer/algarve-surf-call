@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:52:31Z",
+ "beat": "2027-01-01T22:53:07Z",
  "free_gb": 171,
- "gpu_now": 60,
- "gpu_10min": 67,
+ "gpu_now": 77,
+ "gpu_10min": 65,
  "hold": null,
  "running": [
   {
@@ -57,18 +57,12 @@
    "id": "000-0-2249-lcol-sea",
    "since": "2027-01-01T22:52:17Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 184,
    "large": true,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-2216-barrel-ref",
-   "up": 7,
-   "parts": 19
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
