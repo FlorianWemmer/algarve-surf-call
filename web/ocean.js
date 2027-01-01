@@ -11723,16 +11723,31 @@ function oceanScene(T, canvas, opened, createRenderer) {
       // millimetres. Sheets centimetres thick stay clear in flight (critics, 31 Dec 2026).
       crest=vec4(0.,.08+.50*smoothstep(.90,1.,jetU)+.55*(1.-smoothstep(.35,.98,whole))+.22*(1.-smoothstep(.003,.008,thick))*smoothstep(.2,.8,jetU),0.,1.);
       sourceFoam=0.; frontAge=0.; section=0.; spilled=vec3(0.);
-      impactFoam=.8*smoothstep(1.5,2.,water.w);
       jetHere=water.z;
-      // Its height over the face it lands on, in heights of its wave, for the fade into it, and its age as froth (gpu/lip.js).
-      jetAbove=texelFetch(lipAbove,ivec2(position.xy),0).xy;
-      // Once its tip has struck the water, the sheet just above it is struck as well, the lower the sooner: the landing's
-      // splash aerates it, white within .3 to .4 s of the impact, as the landing's white (one aeration). Clear until its
-      // own node landed, the curtain over the landed white stood as a clear pane inside the tongue (Tonel, trial e2:
-      // L* 73 inside 89; 007aan4: .04 to .25 H over the face, the white not yet climbed to it, its age -.5 s).
-      float struck=texelFetch(lipAbove,ivec2(int(position.x),${maps.rows-1}),0).y;
-      jetAbove.y=max(jetAbove.y,struck-.6*max(jetAbove.x,0.));
+      // Its height over the face it lands on, in heights of its wave, for the fade into it, its age as froth (gpu/lip.js),
+      // and whether it has landed. Once its tip has struck the water, the sheet just above it is struck as well, the lower
+      // the sooner: the landing's splash aerates it, white within .3 to .4 s of the impact, as the landing's white (one
+      // aeration). Clear until its own node landed, the curtain over the landed white stood as a clear pane inside the
+      // tongue (Tonel, trial e2: L* 73 inside 89; 007aan4: .04 to .25 H over the face, the white not yet climbed to it).
+      // All three over the columns two either side along the crest: column by column the nodes land hundredths of a
+      // second apart, or the one beside not yet, and the landed white climbed the curtain in teeth a column wide, cut
+      // straight along the mesh (close Zavial, -0.5 s: the critic's saw-tooth, in the false colour of 007aao8). The
+      // splash of a landing whitens the curtain beside it as well: as if landed .25 H lower, .6 more and a third of a
+      // second older for every metre away. So the white only spreads: as a mean, the white of a landing beside sections
+      // still in flight stood back, and the curtain's edge against it turned sharp (RP4, 007aao9).
+      float own=texelFetch(lipAbove,ivec2(position.xy),0).x, aboveNear=9., ageNear=-9., landNear=0.;
+      for(int k=-2;k<=2;k++){
+        ivec2 c=ivec2(clamp(int(position.x)+k,0,${maps.columns-1}),int(position.y));
+        vec2 a=texelFetch(lipAbove,c,0).xy;
+        vec2 w=texelFetch(lipWaters,c,0).xw;
+        float d=abs(w.x-water.x);
+        a.y=max(a.y,texelFetch(lipAbove,ivec2(c.x,${maps.rows-1}),0).y-.6*max(a.x,0.));
+        // What sinks beside it is no deeper than landed here: the sheet still in flight does not sink with it.
+        aboveNear=min(aboveNear,clamp(a.x,min(own,0.),1.5)+.25*d);
+        ageNear=max(ageNear,a.y-d/3.);
+        landNear=max(landNear,.8*smoothstep(1.5,2.,w.y)-.6*d);
+      }
+      jetAbove=vec2(aboveNear,ageNear); impactFoam=landNear;
       gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
     }`;
   const lipMesh=new T.Mesh(lipShape,new T.ShaderMaterial({
