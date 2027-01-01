@@ -17,7 +17,6 @@ Nothing.
 
 ## Pictures going up
 
-- 000-1951-light-v4b-morning: 1 of 2 parts
 - 007aca-foam-ripe-gate: 2 of 6 parts
 - 007cr-arrifana-dbg15: 0 of 2 parts
 - 007ci-face-chop: 0 of 4 parts
@@ -45,5 +44,5 @@ Nothing.
 | 007cs-age-main | 01-01 20:40 | 2 min | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 7.0 s | not yet |
 | 007ct-close-facets-s8 | 01-01 20:40 | 2 min | 19/19 ok, JOBS 6, adapter apple/metal-3, render mean 8.4 s | not yet |
 | 007cj-face-rough | 01-01 19:58 | 2 min | 17/17 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | not yet |
-| 000-1951-light-v4b-morning | 01-01 19:39 | 88 s | 12/12 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s | not yet |
+| 000-1951-light-v4b-morning | 01-01 19:39 | 88 s | 12/12 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s | yes |
 | 007fc-foamlook-3 | 01-01 19:37 | 47 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.2 s | not yet |
