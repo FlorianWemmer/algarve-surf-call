@@ -44,7 +44,11 @@ const finish=(code)=>{ try{fs.rmSync(work,{recursive:true,force:true})}catch(_){
  ctx=await chromium.launchPersistentContext(work,{...C.launchOptions(),
    viewport:{width:w,height:h},deviceScaleFactor:DPR,isMobile:w<800,hasTouch:w<800,timezoneId:'Europe/Lisbon',locale:'en-GB'});
  const p=ctx.pages()[0]||await ctx.newPage();const log=[], nowgsl=[];let lipat=null, patchError=null;
+ // A page that gave up on its 3D view (a build that does not parse, a shader that fails) never takes a picture:
+ // stop at once instead of waiting the whole timeout.
+ let gaveUp=null, onGiveUp; const givenUp=new Promise(r=>onGiveUp=r);
  p.on('console',m=>{const t=m.text();
+   if(/^3D view:/.test(t)&&!gaveUp){gaveUp=t.slice(0,300);onGiveUp();}
    if(/^LIPAT/.test(t)){console.log(T(),t);try{lipat=JSON.parse(t.slice(6))}catch(_){} return;}
    if(/No WGSL/.test(t))nowgsl.push(t.slice(0,300));
    if((env.TRACE&&/^TRACE/.test(t))||(env.DRAWS&&/^TRACE DRAW/.test(t)))console.log(T(),t.slice(0,600));
@@ -70,7 +74,9 @@ const finish=(code)=>{ try{fs.rmSync(work,{recursive:true,force:true})}catch(_){
  if (env.DRAWS) await p.addInitScript(require('./draws.js'));
  await p.addInitScript(OFFSCREEN);
  await p.goto(BASE+'/index.html#/'+spot,{waitUntil:'domcontentloaded'});
- let built=true;try{await p.waitForFunction('window.__taken!==undefined',null,{timeout:TIMEOUT,polling:GPU_POLL()})}catch(e){built=false}
+ let built=true;try{await Promise.race([p.waitForFunction('window.__taken!==undefined',null,{timeout:TIMEOUT,polling:GPU_POLL()}),
+   givenUp.then(()=>{throw new Error('3D view gave up')})])}catch(e){built=false}
+ if (gaveUp) { built=false; log.unshift('GAVE UP '+gaveUp); }
  if (patchError) { built=false; log.unshift('PATCH '+patchError); }
  const first=(Date.now()-t0)/1000;
  let ms=-1, adapter=null, chrome=null;
