@@ -2,22 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:38:07Z",
- "beat": "2027-01-01T21:43:08Z",
+ "beat": "2027-01-01T21:43:42Z",
  "free_gb": 192,
- "gpu_now": 6,
- "gpu_10min": 57,
+ "gpu_now": 10,
+ "gpu_10min": 55,
  "hold": null,
- "running": [
-  {
-   "id": "000-2150-film-pairs",
-   "since": "2027-01-01T21:43:08Z",
-   "stage": "claim",
-   "done": 0,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [],
  "upload_trouble": null
 }
