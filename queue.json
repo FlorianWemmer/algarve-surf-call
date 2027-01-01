@@ -1,19 +1,40 @@
 {
- "updated": "2027-01-01T19:19:37Z",
- "disk_free_gb": 187,
+ "updated": "2027-01-01T19:20:11Z",
+ "disk_free_gb": 186,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:19:37Z",
-   "free_gb": 187,
-   "gpu_now": 0,
-   "gpu_10min": 29,
-   "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu"
+   "beat": "2027-01-01T19:20:11Z",
+   "free_gb": 186,
+   "gpu_now": 55,
+   "gpu_10min": 28,
+   "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "000-1928-light-v3-land",
+   "since": "2027-01-01T19:19:44Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 11,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007ci-face-chop",
+   "since": "2027-01-01T19:19:44Z",
+   "stage": "pictures",
+   "done": 12,
+   "total": 33,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [],
  "done": [
