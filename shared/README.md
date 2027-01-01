@@ -16,7 +16,7 @@
 - Zavial: +33%
 - Mareta: -27%
 - Zavial point: +26%
-- Martinhal: -22%
+- Martinhal: -23%
 - Beliche: +21%
 - Barranco: +4%
 - Ingrina: +4%

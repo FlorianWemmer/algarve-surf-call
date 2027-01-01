@@ -1,6 +1,6 @@
 # Friday 1 January 2027
 
-Call forecast, last updated 2027-01-01 16:09. Confidence high.
+Call forecast, last updated 2027-01-01 16:51. Confidence high.
 
 ## Conditions
 
@@ -13,14 +13,14 @@ Tide: low 02:50 (1.4 m), high 09:10 (2.7 m), low 15:35 (1.3 m), high 21:50 (2.6 
 
 ## Our call
 
-- **Beginner:** Meia Praia 16:00–17:35, 7.2/10, 0.4 m. Ankle to knee, clean, moderate NW offshore. Low tide, rising. Or Praia da Rocha 16:00–17:35 (6.4), Salema 16:00–17:35 (6.0).
+- **Beginner:** Meia Praia 16:00–17:35, 6.8/10, 0.4 m. Ankle to knee, clean, moderate NW offshore. Low tide, rising. Or Praia da Rocha 16:00–17:35 (6.4), Salema 16:00–17:35 (6.0).
   - Check from the sand: leave it if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 19 km/h or more).
   - No plan B within reach: rest and look again after the next update.
-- **Advanced:** Cabanas Velhas 16:00–17:35, 4.5/10, 1.1 m. Chest high, clean, moderate NW offshore. Solid, lip mostly soft. Low tide, rising.
+- **Advanced:** Cabanas Velhas 16:00–17:35, 4.5/10, 1.0 m. Chest high, clean, moderate NW offshore. Solid, lip mostly soft. Low tide, rising.
   - Marginal at 4.5/10: go only if the check from the sand passes.
   - Check from the sand: leave it if sets are under 0.9 m or over 2.2 m, the surface is bumpy or worse (onshore wind 12 km/h or more), or 6 in 10 sets or more close out.
   - No plan B within reach: rest and look again after the next update.
-- **Expert:** Zavial point 16:00–17:35, 8.1/10, 2.0 m. Head high plus, clean, moderate NW offshore. Heavy, lip may throw. Low tide, rising. Or Zavial 16:00–17:35 (4.8), Tonel 16:00–17:35 (3.7).
+- **Expert:** Zavial point 16:00–17:35, 8.1/10, 2.0 m. Head high plus, clean, moderate NW offshore. Punchy, lip may throw. Low tide, rising. Or Zavial 16:00–17:35 (4.8), Tonel 16:00–17:35 (3.7).
   - Check from the sand: leave it if sets are under 1.3 m or over 3.6 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.
   - No plan B within reach: rest and look again after the next update.
 
