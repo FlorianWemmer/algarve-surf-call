@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:58:26Z",
- "disk_free_gb": 165,
+ "updated": "2027-01-01T22:59:21Z",
+ "disk_free_gb": 164,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T22:58:26Z",
-   "free_gb": 165,
-   "gpu_now": 87,
-   "gpu_10min": 82,
+   "beat": "2027-01-01T22:59:21Z",
+   "free_gb": 164,
+   "gpu_now": 91,
+   "gpu_10min": 85,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "000-0-2233-peel-chase",
    "since": "2027-01-01T22:57:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 10,
    "large": false,
    "exclusive": false,
