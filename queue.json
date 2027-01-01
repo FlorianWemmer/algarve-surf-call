@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T18:37:37Z",
+ "updated": "2027-01-01T18:38:09Z",
  "disk_free_gb": 190,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:37:37Z",
+   "beat": "2027-01-01T18:38:09Z",
    "free_gb": 190,
    "gpu_now": 7,
-   "gpu_10min": 16,
+   "gpu_10min": 15,
    "hold": null
   }
  ],
@@ -17,26 +17,8 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "007bz-film-main",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007ca-crest-heap",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007ca-s8-main",
-   "up": 0,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007abs-ww-base-main",
-   "up": 0,
+   "up": 1,
    "parts": 2,
    "worker": "mac-metal-ae13"
   },
@@ -321,7 +303,8 @@
    "result": "21/61 ok, JOBS 6, adapter apple/metal-3, render mean 3.3 s",
    "failed": "run.js rc=1 (results.json written; see logs/)",
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "91d6f8a53c7c3c2e7ff924132f7988e867ae697e",
    "id": "007ca-s8-main"
   },
   {
@@ -346,7 +329,8 @@
    "result": "8/8 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "541245efe4d406888d31a1b198e8acdfc9446ea7",
    "id": "007ca-crest-heap"
   },
   {
@@ -358,7 +342,8 @@
    "result": "13/13 ok, JOBS 6, adapter apple/metal-3, render mean 6.5 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "7905a758bdd1003530fe967935179be4046be661",
    "id": "007bz-film-main"
   },
   {
