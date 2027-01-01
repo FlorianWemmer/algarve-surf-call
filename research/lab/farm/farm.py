@@ -49,7 +49,7 @@ Environment only: FARM_TOOLS, FARM_CLONE, FARM_KIT, FARM_WORK (folders), KIND (m
 times below. A second machine: clone with --filter=blob:none, so that it does not get the other machines' pictures.
 Never main, never a force push, never a branch deleted. Tests: farm_test.py.
 """
-import fcntl, hashlib, json, os, random, re, shutil, signal, subprocess, sys, threading, time, traceback, uuid
+import faulthandler, fcntl, hashlib, json, os, random, re, shutil, signal, subprocess, sys, threading, time, traceback, uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -129,6 +129,7 @@ def when(text):
     except (TypeError, ValueError): return 0.0
 def free_gb(): return shutil.disk_usage(W).free / 2**30
 def aslist(x): return x if isinstance(x, list) else [x]
+def brief(text, n=300): return " ".join(str(text).replace(str(Path.home()), "~").split())[:n]      # one line, and no home folder: the repository is public
 def secs(s): s = int(s); return f"{s} s" if s < 120 else f"{s // 60} min" if s < 7200 else f"{s / 3600:.1f} h"
 
 
@@ -192,7 +193,7 @@ def git(*a, cwd=None, input=None, timeout=300, check=True, cancel=None):
         err = e.decode(errors="replace").strip()
         if code == 0 or not BUSY.search(err) or a[0] == "push": break
         time.sleep(.2 * 2**i)
-    if code and check: raise Machine("disk" if "No space left" in err else "other", f"git {a[0]}: {err[-400:] or f'exit {code}'}")
+    if code and check: raise Machine("disk" if "No space left" in err else "other", f"git {a[0]}: {brief(err) or f'exit {code}'}")
     return o if code == 0 else None
 
 def rev(name):
@@ -220,7 +221,7 @@ def fetch(*branches, timeout=600, cancel=None):
         err = e.decode(errors="replace").strip(); gone = re.search(r"couldn't find remote ref (?:refs/heads/)?(\S+)", err)
         if gone and gone[1] in left: left.remove(gone[1]); missing.append(gone[1])
         elif BUSY.search(err) and tries < 5: tries += 1; time.sleep(.3 * 2**tries)
-        else: raise Net(f"git fetch: {err[-300:] or f'exit {code}'}")
+        else: raise Net(f"git fetch: {brief(err) or f'exit {code}'}")
     return missing
 
 def push(commit, branch, timeout=120, cancel=None):
@@ -230,7 +231,7 @@ def push(commit, branch, timeout=120, cancel=None):
     err = e.decode(errors="replace").strip()
     if code == 0: return True
     if MOVED.search(err): return False
-    raise Net(f"git push: {err[-300:] or f'exit {code}'}")
+    raise Net(f"git push: {brief(err) or f'exit {code}'}")
 
 def quoted(path):
     b = path.encode()
@@ -261,7 +262,7 @@ def commits(todo):
         try: p.stdin.close()                           # without "done" before it, git drops the whole stream
         except OSError: pass
         err = p.stderr.read().decode(errors="replace").strip(); code = p.wait(); guard.cancel()
-    if code: raise Machine("disk" if "No space left" in err else "other", f"git fast-import: {err[-300:] or f'exit {code}'}")
+    if code: raise Machine("disk" if "No space left" in err else "other", f"git fast-import: {brief(err) or f'exit {code}'}")
     return [git("rev-parse", "--verify", ref).decode().strip() for ref, *_ in todo]
 
 def listing(commit, *paths):
@@ -428,31 +429,34 @@ class State:
 
     def sync(self, page):
         with self.mu: ops = list(self.ops)
-        for i in range(12):
-            with self.mu: tip, v = self.tip, self.view()
-            results = [self.apply(o, v) for o in ops]; busy = {r.id for r in self.farm.runs()}
-            for id, c in v.all("claims").items():
-                if c.get("worker") == self.farm.worker and id in busy and time.time() - when(c.get("beat")) > BEAT / 2: v.put(f"claims/{id}.json", {**c, "beat": stamp()})
-            body = None
-            if page: body = self.pages(v)
-            v.changes = {p: b for p, b in v.changes.items() if b is not None or p in v.files}
-            moved = False
-            if v.changes:
-                what = ", ".join(f"{o.kind} {o.id}" for o in ops[:4]) or "status"
-                new = commits([("refs/farm/state", tip, f"Farm: {what}{f' and {len(ops) - 4} more' if len(ops) > 4 else ''}", v.changes)])[0]
-                with self.net:
-                    moved = not push(new, STATE)
-                    if moved: fetch(STATE, timeout=60)
-                    self.load()
-                if not moved: self.last_push = time.monotonic()
-            if not moved:
-                if page: self.last_page, self.body = time.monotonic(), body
-                with self.mu:
-                    for o, r in zip(ops, results): o.result = r; o.event.set()
-                    self.ops = [o for o in self.ops if o not in ops]
-                return
-            time.sleep(random.random() * .3 * (i + 1))
+        for i in range(20):
+            with self.net: sent, ops = self.attempt(ops, page)      # nobody fetches between our look at the state and the push
+            if sent: return
+            time.sleep(random.random() * .1 * (i + 1))
         raise Net(f"{STATE} moves too fast")
+
+    def attempt(self, ops, page):
+        """One commit with everything that waits, on the newest state we know. (False, what is left) when somebody was quicker."""
+        with self.mu: tip, v = self.tip, self.view()
+        results = [self.apply(o, v) for o in ops]
+        # A refused claim needs no push: the file's thread can go on with another one at once.
+        self.settle([(o, r) for o, r in zip(ops, results) if r != "ok"]); ops = [o for o, r in zip(ops, results) if r == "ok"]
+        busy = {r.id for r in self.farm.runs()}
+        for id, c in v.all("claims").items():
+            if c.get("worker") == self.farm.worker and id in busy and time.time() - when(c.get("beat")) > BEAT / 2: v.put(f"claims/{id}.json", {**c, "beat": stamp()})
+        body = self.pages(v) if page else None
+        v.changes = {p: b for p, b in v.changes.items() if b is not None or p in v.files}
+        if v.changes:
+            what = ", ".join(f"{o.kind} {o.id}" for o in ops[:4]) or "status"
+            new = commits([("refs/farm/state", tip, f"Farm: {what}{f' and {len(ops) - 4} more' if len(ops) > 4 else ''}", v.changes)])[0]
+            if not push(new, STATE): fetch(STATE, timeout=60); self.load(); return False, ops
+            self.load(); self.last_push = time.monotonic()
+        if page: self.last_page, self.body = time.monotonic(), body
+        self.settle([(o, "ok") for o in ops]); return True, []
+
+    def settle(self, pairs):
+        with self.mu:
+            for o, r in list(pairs): o.result = r; o.event.set(); self.ops = [x for x in self.ops if x is not o]
 
     def loop(self):
         wait = 0
@@ -559,7 +563,10 @@ class Uploads:
         text = [f"Renders: {id} on {where}{name(i) if len(parts) > 1 else f' ({what})'}\n\n{CO}\n" for i in range(1, len(parts) + 1)]
         at = stamp()
         made = commits([(f"{self.refs(id)}{at.replace(':', '')}-{i}", None, t, {f"renders/{id}/{rel}": out / rel for rel in p}) for i, (p, t) in enumerate(zip(parts, text), 1)])
-        with self.mu: write(S / "spool" / f"{id}.json", json.dumps({"id": id, "run": run, "at": at, "up": 0, "parts": made, "text": text, "what": what}))
+        with self.mu:
+            ups = read_json(S / "uploaded.json", {})
+            if ups.pop(id, None): write(S / "uploaded.json", json.dumps(ups, indent=0))      # an earlier run of this file
+            write(S / "spool" / f"{id}.json", json.dumps({"id": id, "run": run, "at": at, "up": 0, "parts": made, "text": text, "what": what}))
         return len(parts)
 
     def adopt(self):
@@ -621,7 +628,7 @@ class Uploads:
 
 # ---------- the farm ----------
 class Run:
-    def __init__(self, q): self.q, self.id, self.stage, self.since, self.t0, self.cancel, self.gpu, self.total, self.why, self.sure = q, q["id"], "claim", stamp(), time.monotonic(), None, None, q["total"], [], False; self.key, self.most = uuid.uuid4().hex[:12], 0
+    def __init__(self, q): self.q, self.id, self.stage, self.since, self.t0, self.cancel, self.gpu, self.total, self.why, self.sure = q, q["id"], "claim", stamp(), time.monotonic(), None, None, q["total"], [], False; self.key, self.most, self.more = uuid.uuid4().hex[:12], 0, False
     out = property(lambda r: OUTS / r.id)
 
 FAULTS = [("disk", r"ENOSPC|No space left on device"),
@@ -672,7 +679,7 @@ class Farm:
     def merge_done(self):
         """Bring done.txt and done/ on the branch together. done.seen: what the branch had the last time."""
         with self.mu:                                  # no file may finish between the reading and the result
-            here, there = set(self.done_lines()), set(self.state.view().all("done")); seen = set(self.done_lines(S / "done.seen")) if self.state.tip else set()
+            docs = self.state.view().all("done"); here, there = set(self.done_lines()), set(docs); seen = set(self.done_lines(S / "done.seen")) if self.state.tip else set()
             asked = {(o.kind, o.id) for o in self.state.ops}; many = max(20, len(seen) // 2)
             if len(seen - here) > many: log(f"done.txt lost {len(seen - here)} of {len(seen)} files at once: taken for damage, put back"); self.add_done(sorted(seen)); here |= seen
             gone = {i for i in seen & here if i not in there and ("done", i) not in asked}
@@ -683,6 +690,9 @@ class Farm:
                 if ("undone", i) not in asked: log(f"{i}: run again"); self.state.op("undone", i); self.forget(i)
             new = [i for i in here - there if ("done", i) not in asked]; ended = read_json(S / "ended.json", {}) if new else {}
             for i in new: self.state.op("done", i, **(ended.get(i) or {"worker": self.worker, "result": "before this farm, or by hand"}))
+            ups = read_json(S / "uploaded.json", {})       # all its pictures are up, but a kill came before that was noted
+            for i in there - again:
+                if i in ups and not (v := docs[i]).get("uploaded") and v.get("worker") == self.worker and ("note", i) not in asked: self.state.op("note", i, uploaded=True, commit=ups[i]["commit"])
             self.add_done(sorted(there - here - again))
             if there != seen: write(S / "done.seen", "".join(i + "\n" for i in sorted(there)))
             self.finished = (here | there) - again
@@ -741,7 +751,9 @@ class Farm:
 
     def file(self, r):
         claim = self.state.op("claim", r.id); old = read_json(S / "running" / f"{r.id}.json", {})
-        ran = old.get("stage") in ("shaders", "commit") and r.out.exists()     # it ran before a stop: only publish
+        res = read_json(r.out / "results.json", {})                            # it ran before a stop: only publish
+        ran = r.out.exists() and (old.get("stage") in ("shaders", "commit") or old.get("stage") == "pictures" and bool(res.get("finished"))
+                                  and r.q["kind"] == "pictures" and not old.get("more") and all(j.get("ok") for j in res["jobs"]))
         if ran: r.why, r.key = old.get("why", []), old.get("run"); log(f"{r.id}: ran already, publishing")
         else:
             try: self.render(r, claim)
@@ -760,7 +772,7 @@ class Farm:
         r.sure = True
 
     def at(self, r, stage, p=None):
-        r.stage = stage; write(S / "running" / f"{r.id}.json", json.dumps({"stage": stage, "run": r.key, "why": r.why, "pid": p.pid if p else None, "cmd": " ".join(map(str, p.args)) if p else None}))
+        r.stage = stage; write(S / "running" / f"{r.id}.json", json.dumps({"stage": stage, "run": r.key, "why": r.why, "more": r.more, "pid": p.pid if p else None, "cmd": " ".join(map(str, p.args)) if p else None}))
     def unmark(self, r): (S / "running" / f"{r.id}.json").unlink(missing_ok=True)
 
     def spawn(self, r, cmd, to, cwd, env=None, limit=FILE_LIMIT, note=True):
@@ -780,7 +792,7 @@ class Farm:
         (OUTS / f"{r.id}.json").write_bytes(r.q["text"])                          # the job file as it was when it ran
         try: raw = json.loads(r.q["text"])
         except ValueError as e: raise JobFault(f"jobs/{r.id}.json is not JSON: {e}")
-        wc, ck, rest = split(raw)
+        wc, ck, rest = split(raw); r.more = bool(ck)                              # something comes after the pictures
         self.fetch_builds([*wc, *ck, *(str(j["build"]) for j in expand(rest) if j.get("build"))])
         notes = []; add = translations_needed(rest, ck, notes); write(logs / "prepare.log", "".join(x + "\n" for x in notes))
         if add: log(f"{r.id}: shaders out of date, translating first: {' '.join(a['build'] for a in add)}")
@@ -940,7 +952,7 @@ class Farm:
         if not done: return
         js = read_json(out / "results.json", {}).get("jobs", [])
         end = {"at": stamp(), "worker": self.worker, "seconds": round(time.monotonic() - r.t0), "ok": sum(bool(j.get("ok")) for j in js), "total": len(js) or r.total, "result": what,
-               "failed": "; ".join(r.why)[:400] or None, "parts": parts, "uploaded": False}
+               "failed": brief("; ".join(r.why), 400) or None, "parts": parts, "uploaded": False}
         with self.mu:
             e = read_json(S / "ended.json", {}); e[r.id] = end; write(S / "ended.json", json.dumps(dict(list(e.items())[-400:]), indent=0))
             self.add_done([r.id]); self.finished.add(r.id); self.state.op("done", r.id, **end); self.unmark(r); log(f"done {r.id}")
@@ -952,7 +964,7 @@ class Farm:
         if free_gb() < setting("MIN_GB"): ill = "disk"
         elif e.kind == "net" and not self.reachable(): ill = "no network"
         elif e.kind == "chrome" and not self.chrome_starts(): ill = self.chrome_sick = "Chrome does not start"
-        t = dict(self.tries.get(r.id) or {"n": 0}); t["n"] += not ill; t["why"] = str(e)[:300]
+        t = dict(self.tries.get(r.id) or {"n": 0}); t["n"] += not ill; t["why"] = brief(e)
         if t["n"] > RETRIES:
             self.fail(r, f"{e} ({t['n']} tries; the machine's fault, not the job's: queue it again when that is fixed)"); return self.publish(r)
         wait = BACKOFF * (4 ** (t["n"] - 1) if t["n"] and not ill else 1); t["after"] = time.time() + wait; self.tried(r.id, t)
@@ -1000,7 +1012,7 @@ class Farm:
             self.merge_done(); self.read_queue()
         except Net as e:
             if not self.offline: log(f"fetch failed: {str(e)[:200]}")
-            self.offline = str(e)[:120]
+            self.offline = brief(e, 120)
         v = self.state.view()
         for r in self.runs():
             if r.sure and self.state.held(v.get(f"claims/{r.id}.json")) and not r.cancel: log(f"{r.id}: {v.get(f'claims/{r.id}.json')['worker']} has taken it over"); r.cancel = "claim lost"
@@ -1099,6 +1111,7 @@ class Farm:
 
     def main(self):
         for s in (signal.SIGTERM, signal.SIGINT): signal.signal(s, lambda *_: (self.stop.set(), self.wake.set()))
+        faulthandler.register(signal.SIGUSR1)           # kill -USR1 <pid>: what every thread does now, into farm.out
         write(T / "farm.pid", f"{os.getpid()}\n"); self.leftovers()
         if not self.setup(): return self.end([])
         self.uploads.adopt()
