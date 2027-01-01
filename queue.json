@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:07:06Z",
- "disk_free_gb": 171,
+ "updated": "2027-01-01T23:07:43Z",
+ "disk_free_gb": 175,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:07:06Z",
-   "free_gb": 171,
-   "gpu_now": 76,
+   "beat": "2027-01-01T23:07:43Z",
+   "free_gb": 175,
+   "gpu_now": 58,
    "gpu_10min": 74,
    "hold": null
   }
@@ -27,7 +27,7 @@
   {
    "id": "000-0-2233-peel-chase",
    "since": "2027-01-01T22:57:20Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 10,
    "total": 10,
    "large": false,
@@ -45,20 +45,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-2246-aerial-film",
-   "since": "2027-01-01T23:04:37Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-2252-shoulder-gate",
    "since": "2027-01-01T23:04:37Z",
-   "stage": "pictures",
-   "done": 49,
+   "stage": "shaders",
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -73,20 +63,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-0-225757-xl-sea-seethrough",
+   "since": "2027-01-01T23:07:39Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-0-225757-xl-sea-seethrough",
-   "kind": "other",
-   "total": 1,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
   {
    "id": "000-0-1-2248-lip-crater",
    "kind": "pictures",
@@ -275,6 +264,17 @@
    ]
   },
   {
+   "id": "000-2310-barrel-ref-fine",
+   "kind": "other",
+   "total": 11,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "007dn-holes-proof",
    "kind": "pictures",
    "total": 43,
@@ -286,8 +286,27 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0-2246-aerial-film",
+   "up": 0,
+   "parts": 15,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-01T23:07:36Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 179,
+   "ok": 8,
+   "total": 8,
+   "result": "8/8 ok, JOBS 6, adapter apple/metal-3, render mean 34.6 s",
+   "failed": null,
+   "parts": 15,
+   "uploaded": false,
+   "id": "000-0-2246-aerial-film"
+  },
   {
    "at": "2027-01-01T23:04:40Z",
    "worker": "mac-metal-ae13",
@@ -794,19 +813,6 @@
    "uploaded": true,
    "commit": "d42fb51004e123567f0ebd9cb1c319c3dfd66416",
    "id": "000-214825-xl-sea-face-chop"
-  },
-  {
-   "at": "2027-01-01T21:50:53Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 33,
-   "ok": 2,
-   "total": 2,
-   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 11.1 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "7662e38764494dc91354e1f090e35fd376bd6fd1",
-   "id": "000-2156-film-ride2"
   }
  ]
 }
