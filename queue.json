@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-01T17:51:18Z",
- "disk_free_gb": 195,
+ "updated": "2027-01-01T17:51:54Z",
+ "disk_free_gb": 194,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:51:18Z",
-   "free_gb": 195,
-   "gpu_now": 4,
-   "gpu_10min": 21,
+   "beat": "2027-01-01T17:51:54Z",
+   "free_gb": 194,
+   "gpu_now": 34,
+   "gpu_10min": 22,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "007abm-foam-r9j-gate",
-   "since": "2027-01-01T17:50:39Z",
-   "stage": "shaders",
-   "done": 38,
-   "total": 38,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "007abr-ww-heap-main",
    "since": "2027-01-01T17:51:14Z",
@@ -33,18 +23,34 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [],
- "uploading": [
+  },
   {
-   "id": "007bz-dusk-main",
-   "up": 3,
-   "parts": 5,
+   "id": "007by-crest-terms",
+   "since": "2027-01-01T17:51:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 18,
+   "large": false,
+   "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T17:51:25Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 46,
+   "ok": 38,
+   "total": 38,
+   "result": "38/38 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": true,
+   "commit": "882475bdb7bb6f991e101241e1f73ba5b5ac3612",
+   "id": "007abm-foam-r9j-gate"
+  },
   {
    "at": "2027-01-01T17:51:06Z",
    "worker": "mac-metal-ae13",
@@ -54,7 +60,8 @@
    "result": "18/18 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s",
    "failed": null,
    "parts": 5,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "1aa5b2ec656e11e1ea5c3f04ecde5c436d6788f6",
    "id": "007bz-dusk-main"
   },
   {
@@ -550,19 +557,6 @@
    "uploaded": true,
    "commit": "cb047669f46b96c0b980723087bcd77776d665d8",
    "id": "007abh-ww-seams"
-  },
-  {
-   "at": "2027-01-01T16:57:54Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 142,
-   "ok": 40,
-   "total": 40,
-   "result": "40/40 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "9fdbf6ede83b10ca1a04519d60eec85e9b7dcca8",
-   "id": "007bt-face-rows"
   }
  ]
 }
