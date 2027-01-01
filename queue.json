@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:38:29Z",
- "disk_free_gb": 159,
+ "updated": "2027-01-01T23:39:02Z",
+ "disk_free_gb": 160,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:38:29Z",
-   "free_gb": 159,
+   "beat": "2027-01-01T23:39:02Z",
+   "free_gb": 160,
    "gpu_now": 5,
-   "gpu_10min": 69,
+   "gpu_10min": 63,
    "hold": null
   }
  ],
@@ -37,7 +37,7 @@
   {
    "id": "000-0-1-2318-peel-c-gate",
    "since": "2027-01-01T23:30:18Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 66,
    "total": 66,
    "large": true,
@@ -67,7 +67,7 @@
   {
    "id": "000-0-1-2331-reform-split",
    "since": "2027-01-01T23:34:23Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 35,
    "total": 35,
    "large": false,
