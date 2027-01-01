@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:18:25Z",
+ "updated": "2027-01-01T17:19:00Z",
  "disk_free_gb": 199,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:18:25Z",
+   "beat": "2027-01-01T17:19:00Z",
    "free_gb": 199,
-   "gpu_now": 88,
-   "gpu_10min": 29,
+   "gpu_now": 83,
+   "gpu_10min": 30,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "007abk-foam-r9j2",
    "since": "2027-01-01T17:17:07Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 41,
    "total": 41,
    "large": false,
@@ -28,7 +28,7 @@
    "id": "007bw-face-wall-gate",
    "since": "2027-01-01T17:18:08Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 26,
    "total": 37,
    "large": false,
    "exclusive": false,
@@ -38,20 +38,8 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "007aan7-tube-s2f",
-   "up": 6,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007aav2-spray-untorn-off",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007abj-ww-e3b-gate",
-   "up": 0,
+   "up": 1,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },
@@ -114,7 +102,8 @@
    "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 2.8 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "70a44854d7b8f8b716cc4efb85bb174728e6b93f",
    "id": "007aav2-spray-untorn-off"
   },
   {
@@ -126,7 +115,8 @@
    "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "12804ae6a5b59bec071524a30aa8c60858386982",
    "id": "007aan7-tube-s2f"
   },
   {
