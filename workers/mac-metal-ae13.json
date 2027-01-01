@@ -2,44 +2,49 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:12:37Z",
- "free_gb": 185,
- "gpu_now": 38,
- "gpu_10min": 61,
+ "beat": "2027-01-01T22:13:12Z",
+ "free_gb": 183,
+ "gpu_now": 91,
+ "gpu_10min": 60,
  "hold": null,
  "running": [
   {
-   "id": "007cy-aerial-diag",
-   "since": "2027-01-01T22:04:41Z",
+   "id": "000-0-220908-xl-foamlook-c",
+   "since": "2027-01-01T22:12:21Z",
    "stage": "shaders",
-   "done": 257,
-   "total": 257,
-   "large": true,
-   "exclusive": false
-  },
-  {
-   "id": "007cr-face-chop4-gate",
-   "since": "2027-01-01T22:06:47Z",
-   "stage": "shaders",
-   "done": 33,
-   "total": 33,
+   "done": 1,
+   "total": 1,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "000-0-220908-xl-foamlook-c",
-   "since": "2027-01-01T22:12:21Z",
+   "id": "000-2206-cinema-film-base",
+   "since": "2027-01-01T22:12:45Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 21,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-2210-cinema-barrels-base",
+   "since": "2027-01-01T22:13:01Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 10,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
+   "id": "007cy-aerial-diag",
+   "up": 7,
+   "parts": 32
+  },
+  {
    "id": "007dl-lip-wide",
-   "up": 8,
+   "up": 20,
    "parts": 33
   }
  ],
