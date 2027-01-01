@@ -23,12 +23,12 @@ const fs=require('fs'), path=require('path'), env=process.env, T=env.FARM_TOOLS;
 if (process.argv[2]==='--probe') { const sick=fs.existsSync(path.join(T,'no-chrome')); console.log('probing'); console.log(JSON.stringify({software:sick ? null : false})); process.exit(sick ? 1 : 0); }
 const raw=JSON.parse(fs.readFileSync(process.argv[2],'utf8')), jobs=Array.isArray(raw) ? raw : raw.jobs, stub=raw.stub||{}, OUT=env.OUT, id=path.basename(OUT);
 const say=what=>fs.appendFileSync(env.EVENTS,JSON.stringify({t:Date.now(),what,id,pid:process.pid,prio:env.PRIO,slots:env.SLOTS,jobs:env.JOBS,fetch:env.FETCH})+'\n');
-const count=path.join(T,'runs-'+id), n=(fs.existsSync(count) ? +fs.readFileSync(count,'utf8') : 0)+1; fs.writeFileSync(count,String(n)); say('start');
-const wait=ms=>Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,ms);
+const wait=ms=>Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,ms), count=path.join(T,'runs-'+id), n=(fs.existsSync(count) ? +fs.readFileSync(count,'utf8') : 0)+1; fs.writeFileSync(count,String(n)); say('start');
 fs.mkdirSync(path.join(OUT,'logs'),{recursive:true}); fs.copyFileSync(process.argv[2],path.join(OUT,'jobs.json'));
 if (n<=(stub.enospc||0)) { console.log("run.js: ENOSPC: no space left on device, write"); process.exit(2); }
 if (n<=(stub.chrome||0)) { console.log('GPU=1, but WebGPU has no hardware adapter here (see --probe; GPU_ARGS, CHROME).'); process.exit(2); }
 if (n<=(stub.killed||0)) process.kill(process.pid,'SIGKILL');
+if (n<=(stub.hang||0)) wait(600000);
 if (stub.crash) { console.log('run.js: '+stub.crash); process.exit(2); }
 const results={settings:{jobs:+env.JOBS,probe:{adapter:{vendor:'apple',architecture:'stub'}}},builds:{},jobs:[]};
 const save=()=>fs.writeFileSync(path.join(OUT,'results.json'),JSON.stringify(results,null,1));
@@ -191,7 +191,7 @@ def case_order():
     w.start(); ids = ["0001-ship-a", "007a", "007b", "007c", "007d"]
     until("the status shows what waits", lambda: any(q["id"] == "007c" for q in b.state().get("waiting", []))); q = b.state()
     assert [x for x in q["waiting"] if x["id"] == "007d"][0]["large"] and "007d: 61 pictures LARGE" in b.text("STATUS.md", farm.STATE), q["waiting"]
-    until("all up", lambda: b.up(*ids)); b.complete(*ids); assert set(b.starts()[:2]) == {"0001-ship-a", "007a"} and sorted(b.starts()) == ids and [s for s in b.starts() if s in ("007b", "007c", "007d")] == ["007b", "007c", "007d"], b.starts()
+    until("all up", lambda: b.up(*ids)); b.complete(*ids); assert set(b.starts()[:2]) == {"0001-ship-a", "007a"} and sorted(b.starts()) == ids and all(abs(ids.index(s) - k) < 2 for k, s in enumerate(b.starts())), b.starts()      # two at once may change places
     most = max(sum(s <= t < e for _, s, e in b.spans()) for _, t, _ in b.spans()); assert most == 2, most
     first = [c for c in git(b.remote, "log", "--reverse", "--format=%H", farm.RENDERS).splitlines() if "0001-ship-a on the Mac's GPU, part 1 (4/4 ok" in git(b.remote, "log", "-1", "--format=%s", c)]
     names = git(b.remote, "show", "--name-only", "--format=", first[0]).split(); assert "renders/0001-ship-a/results.json" in names, names
@@ -205,7 +205,7 @@ def case_order():
 def case_exclusive():
     """Timing files run alone, and neither kind starves the other."""
     b = Bed("exclusive", FILES=3); w = b.worker()
-    b.jobs(**{"007a": 3, "007b": 3, "007c-perf": 2, "007d-perf": 2, "007e": {"jobs": [{"name": "t", "trace": True, "sleep": 250}]}, "007f": 2, "007g": 2, "007h": {"exclusive": True, "jobs": [{"name": "x", "sleep": 200}]}})
+    long = {"jobs": [{"name": "p", "sleep": 1200}]}; b.jobs(**{"007a": long, "007b": long, "007c-perf": 2, "007d-perf": 2, "007e": {"jobs": [{"name": "t", "trace": True, "sleep": 250}]}, "007f": 2, "007g": 2, "007h": {"exclusive": True, "jobs": [{"name": "x", "sleep": 200}]}})
     w.start(); ids = ["007a", "007b", "007c-perf", "007d-perf", "007e", "007f", "007g", "007h"]
     until("all done", lambda: len(b.done()) == 8, 40); spans = {i: (s, e) for i, s, e in b.spans()}; alone = ["007c-perf", "007d-perf", "007e", "007h"]
     for x in alone:
@@ -241,8 +241,8 @@ def case_faults():
 def case_crash():
     """Killed without warning, again and again: nothing is lost, nothing is published twice."""
     b = Bed("crash", FILES=2, CHUNK=2500); w = b.worker(); ids = ["0001-ship", "007a", "007b", "007c", "007d"]
-    b.jobs(**{i: {"jobs": [{"name": f"p{k}", "sleep": 150} for k in range(4)]} for i in ids}); w.start()
-    until("first runs", lambda: len(b.seen()) == 2); time.sleep(.2); old = [r["pid"] for r in b.seen()]; w.kill()
+    b.jobs(**{i: {"stub": {"hang": i == "0001-ship"}, "jobs": [{"name": f"p{k}", "sleep": 150} for k in range(4)]} for i in ids}); w.start()
+    until("first runs", lambda: len(b.seen()) == 2); time.sleep(.2); old = [r["pid"] for r in b.seen() if r["id"] == "0001-ship"]; w.kill()
     assert any(p in farm.processes() for p in old), "run.js outlives a killed farm"; w.start(); until("the old ones are ended", lambda: not set(old) & set(farm.processes()))
     for _ in range(3): time.sleep(random.uniform(.5, 2.2)); w.kill(); w.start()
     until("all up", lambda: b.up(*ids), 40); b.complete(*ids); assert sorted(w.done()) == ids and len(w.done()) == 5, w.done()
@@ -300,8 +300,9 @@ def case_network():
     """The remote refuses or is gone for a while: results wait and go up later, nothing runs twice."""
     b = Bed("network", CHUNK=2500, FILES=2); w = b.worker(); hook = b.remote / "hooks/pre-receive"; n = b.dir / "refused"
     hook.write_text(f'#!/bin/bash\nread a b ref; if [ "$ref" = refs/heads/{farm.RENDERS} ] && [ $(wc -l < "{n}" 2>/dev/null || echo 0) -lt 4 ]; then echo x >> "{n}"; echo "The requested URL returned error: 408"; exit 1; fi\n'); hook.chmod(0o755)
-    b.jobs(**{"007a": 3, "007b": 1}); w.start(); until("pushes refused", lambda: w.log().count("push failed") >= 2); until("a done while its pictures wait", lambda: "007a" in b.done())
-    until("both up", lambda: b.up("007a", "007b")); b.complete("007a", "007b"); assert len(n.read_text().split()) == 4 and [b.starts().count(i) for i in ("007a", "007b")] == [1, 1]
+    b.jobs(**{"007a": 3, "007b": 1}); w.start(); until("pushes refused", lambda: w.log().count("push failed") >= 1); b.jobs(**{"0002-ship": 1}); until("a done while its pictures wait", lambda: "007a" in b.done())
+    until("all up", lambda: b.up("007a", "007b", "0002-ship")); b.complete("007a", "007b", "0002-ship"); o = [re.search(r"Renders: (\S+)", m)[1] for m in b.log() if "Renders" in m]
+    assert o[0] == "0002-ship" and o[-1] == "007b", f"the ship candidate goes up first, then in order: {o}"; assert len(n.read_text().split()) == 4 and [b.starts().count(i) for i in ("007a", "007b")] == [1, 1]
 
 def case_refused():
     """The state branch cannot be written for a while: no file starts without its claim, and no try is counted."""
@@ -340,7 +341,8 @@ def case_stop():
     # by hand: skip one, run one again
     with open(w.tools / "done.txt", "a") as f: f.write("007b\n")
     until("b is skipped", lambda: "007b" in b.done()); b.jobs(**{"007b": 1}); time.sleep(.8); assert "007b" not in b.starts()
-    assert w.cmd("requeue", "007b").returncode == 0; until("b runs", lambda: b.up("007b")); b.complete("007b")
+    b.put(farm.RENDERS, {"renders/007b/old.png": "from an earlier run"})
+    assert w.cmd("requeue", "007b").returncode == 0; until("b runs", lambda: b.up("007b")); b.complete("007b"); assert "renders/007b/old.png" not in b.files()
     shutil.copytree(w.work / "out/007b", w.work / "out/007p"); assert "running farm does it" in w.cmd("post", "007p").stdout; until("posted", lambda: "renders/007p/results.json" in b.files()); assert "007p" not in w.done()
     b.jobs(**{"007c": 1}); until("c up", lambda: b.up("007c")); assert b.starts() == ["007a", "007a", "007b", "007c"], b.starts(); w.term()
 

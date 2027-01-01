@@ -920,9 +920,10 @@ class Farm:
         if not fits: return {"ok": None, "seconds": 0, "log": None, "said": f"not run: no compile_check.js for {sys.platform}, neither in the build nor in the kit"}
         mac = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; env = dict(ENV, NODE_PATH=str(R / "node_modules"))
         if os.path.exists(mac): env.setdefault("CHROME", mac)
+        env.setdefault("COMPILE_JOBS", "3")            # programs at a time, where the script knows that
         # Another copy than the build's own reads the build's shaders.json by its path.
         tool = fits[0] if fits[0].is_relative_to(wt) else Path(shutil.copy2(fits[0], wt / "research/lab/gpu/compile_check.farm.js"))
-        return self.node_check(r, wt, tool, to, env=env)
+        return self.node_check(r, wt, tool, to, "heavy programs compile within", env)
 
     def checks(self, r, builds):
         """{"type": "check"}: is this candidate fit to ship, without a picture."""
@@ -1201,7 +1202,7 @@ def old_farm():
 def watch():
     me = single("watch.lock")
     if not me: print("already watched"); return 0
-    every = float(ENV.get("WATCH_EVERY", 120)); log(f"watchdog: up (pid {os.getpid()})"); quit, silent = threading.Event(), 0
+    write(S / "watch.pid", f"{os.getpid()}\n"); every = float(ENV.get("WATCH_EVERY", 120)); log(f"watchdog: up (pid {os.getpid()})"); quit, silent = threading.Event(), 0
     for s in (signal.SIGTERM, signal.SIGINT): signal.signal(s, lambda *_: quit.set())
     while not quit.is_set():
         try:
@@ -1211,7 +1212,7 @@ def watch():
                 l.close(); said = [x for x in (read(LOG) or "")[-200000:].splitlines() if re.search(r"paused|farm up|restarted", x)]
                 if pause is None and not old_farm() and not (said and "paused" in said[-1]):
                     log("watchdog: farm not running: starting it")
-                    with open(T / "farm.out", "a") as o: subprocess.Popen([sys.executable, __file__, "run", MARK], stdout=o, stderr=o, stdin=subprocess.DEVNULL, start_new_session=True, cwd=T)
+                    with open(T / "farm.out", "a") as o: subprocess.Popen([sys.executable, os.path.abspath(__file__), "run", MARK], stdout=o, stderr=o, stdin=subprocess.DEVNULL, start_new_session=True, cwd=T)
             else:                                      # twice in a row: after the computer has slept, the first look finds an old sign
                 silent = silent + 1 if time.time() - (S / "alive").stat().st_mtime > max(900, every * 5) else 0
                 if silent > 1 and (p := (read(T / "farm.pid") or "").strip()).isdigit():
