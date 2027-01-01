@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-01 21:38 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 21:39 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:38 | 21:38 | 181 GB | 82 %, 61 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:38 | 21:39 | 182 GB | 97 %, 63 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **007fe-foamlook-5** 41 of 60, pictures, since 21:38, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -23,6 +23,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007fe-foamlook-5 | 01-01 21:39 | 51 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s | yes |
 | 007cu2-wavecheck-back-base | 01-01 21:38 | 2 min | wavecheck, 7 cases | yes |
 | 007cv2-wavecheck-back | 01-01 21:36 | 11 s | wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first | yes |
 | 007acc-foam-lean-small | 01-01 21:35 | 3 s | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 6.0 s | yes |
@@ -32,4 +33,3 @@ All up.
 | 000-2112-sky-chroma | 01-01 21:08 | 61 s | 26/26 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | yes |
 | 007acb-foam-lean | 01-01 20:51 | 10 s | 47/47 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | yes |
 | 007fd-foamlook-4 | 01-01 20:51 | 114 s | 32/32 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s | yes |
-| 007cw-back-gate | 01-01 20:50 | 86 s | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | yes |

@@ -2,22 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:38:07Z",
- "beat": "2027-01-01T21:38:42Z",
- "free_gb": 181,
- "gpu_now": 82,
- "gpu_10min": 61,
+ "beat": "2027-01-01T21:39:16Z",
+ "free_gb": 182,
+ "gpu_now": 97,
+ "gpu_10min": 63,
  "hold": null,
- "running": [
-  {
-   "id": "007fe-foamlook-5",
-   "since": "2027-01-01T21:38:09Z",
-   "stage": "pictures",
-   "done": 41,
-   "total": 60,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [],
  "upload_trouble": null
 }
