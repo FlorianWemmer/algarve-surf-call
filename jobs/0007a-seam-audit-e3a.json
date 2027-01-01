@@ -1,0 +1,165 @@
+{
+ "defaults": {
+  "build": [
+   "eaf3f1682f19f9f3fb9197693025608215068943"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "ids-phone3-zavial",
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "hide": "sky,land,riders,people",
+   "out": "ids/phone3/zavial.png"
+  },
+  {
+   "name": "ids-desk-zavial",
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "hide": "sky,land,riders,people",
+   "out": "ids/desk/zavial.png"
+  },
+  {
+   "name": "ids-phone3-amado",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "hide": "sky,land,riders,people",
+   "out": "ids/phone3/amado.png"
+  },
+  {
+   "name": "ids-desk-amado",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "hide": "sky,land,riders,people",
+   "out": "ids/desk/amado.png"
+  },
+  {
+   "name": "ids-phone3-arrifana",
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "hide": "sky,land,riders,people",
+   "out": "ids/phone3/arrifana.png"
+  },
+  {
+   "name": "ids-desk-arrifana",
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "hide": "sky,land,riders,people",
+   "out": "ids/desk/arrifana.png"
+  },
+  {
+   "name": "ids-phone3-tonel",
+   "route": "tonel?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "hide": "sky,land,riders,people",
+   "out": "ids/phone3/tonel.png"
+  },
+  {
+   "name": "ids-desk-tonel",
+   "route": "tonel?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "hide": "sky,land,riders,people",
+   "out": "ids/desk/tonel.png"
+  },
+  {
+   "name": "ids-phone3-beliche",
+   "route": "beliche?parts=1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "hide": "sky,land,riders,people",
+   "out": "ids/phone3/beliche.png"
+  },
+  {
+   "name": "ids-desk-beliche",
+   "route": "beliche?parts=1",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "hide": "sky,land,riders,people",
+   "out": "ids/desk/beliche.png"
+  },
+  {
+   "name": "ids-close-zavial-at-0.5",
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "hide": "sky,land,riders,people",
+   "out": "ids/close/zavial-at-0.5.png"
+  },
+  {
+   "name": "ids-close-amado-at-0.5",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "at": -0.5,
+   "size": "1280x720",
+   "hide": "sky,land,riders,people",
+   "out": "ids/close/amado-at-0.5.png"
+  },
+  {
+   "name": "film-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "at": -2.6,
+   "film": {
+    "frames": 9,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/zavial.png"
+  },
+  {
+   "name": "film-ids-zavial",
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "at": -2.6,
+   "film": {
+    "frames": 9,
+    "step": 120,
+    "keep": true
+   },
+   "hide": "sky,land,riders,people",
+   "out": "film-ids/zavial.png"
+  },
+  {
+   "name": "film-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -2.6,
+   "film": {
+    "frames": 9,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/amado.png"
+  },
+  {
+   "name": "film-ids-amado",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -2.6,
+   "film": {
+    "frames": 9,
+    "step": 120,
+    "keep": true
+   },
+   "hide": "sky,land,riders,people",
+   "out": "film-ids/amado.png"
+  }
+ ]
+}
