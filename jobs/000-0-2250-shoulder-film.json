@@ -1,0 +1,75 @@
+{
+ "note": "Shoulder task force: the critic's Zavial barrel (000-2206/000-2245 frames 260-330 of arrifana?film=1) on the face-side fix gpu/shoulder-film 44dbf87c (= d1cb5844, main 073c64a1 + film hooks, + overturn from .05 + the cavity opens at age 0 from share .05), every frame kept, against 000-2245 m2235 (d1cb5844). Part-ID films of d1cb5844 and of the fix, every tenth frame (sea blue with R=.8*share, G=turned; lip red, B=.4*metres to the sheet end).",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-fix",
+   "build": "origin/gpu/shoulder-film",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-fix-ids",
+   "build": "origin/gpu/shoulder-film-ids",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-base-ids",
+   "build": "origin/gpu/cinema-film-ids",
+   "keep": true
+  },
+  {
+   "name": "fix-arrbarrel-phone",
+   "build": [
+    "44dbf87c73b4d0d4f00ec474e4892715c84bea2d"
+   ],
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 335,
+    "step": 100,
+    "keep": true
+   },
+   "out": "fix/arrbarrel/phone/arrifana.png"
+  },
+  {
+   "name": "base-ids-arrbarrel-phone",
+   "build": [
+    "origin/gpu/cinema-film-ids"
+   ],
+   "route": "arrifana?film=1&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 335,
+    "step": 100
+   },
+   "out": "base-ids/arrbarrel/phone/arrifana.png"
+  },
+  {
+   "name": "fix-ids-arrbarrel-phone",
+   "build": [
+    "origin/gpu/shoulder-film-ids"
+   ],
+   "route": "arrifana?film=1&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 335,
+    "step": 100
+   },
+   "out": "fix-ids/arrbarrel/phone/arrifana.png"
+  }
+ ]
+}
