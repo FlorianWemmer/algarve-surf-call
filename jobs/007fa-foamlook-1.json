@@ -1,7 +1,6 @@
 {
  "defaults": {
   "build": [
-   "ffec4d5662f64e65926a3014b0cd03c5db95141e",
    "af7850871fc973cd89ddb947fea4b0bc58e750e1"
   ],
   "size": "390x844",
