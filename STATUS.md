@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:54 | 194 GB | 19 %, 28 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:54 | 194 GB | 23 %, 27 % | working |
 
 ## Running (3)
 
@@ -13,9 +13,9 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **007abn-foam-r9k** 14 of 52, pictures, since 17:52, mac-metal-ae13
 - **007bz-film-main** 6 of 13, pictures, since 17:53, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 007aao1-tube-s4: 60 pictures
 
 ## Pictures going up
 
