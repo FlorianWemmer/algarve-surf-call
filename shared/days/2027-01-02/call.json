@@ -1,6 +1,6 @@
 {
- "made": "2027-01-01T22:26",
- "data": "2027-01-01T22:26",
+ "made": "2027-01-01T22:39",
+ "data": "2027-01-01T22:39",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -32,7 +32,7 @@
    278
   ],
   [
-   24,
+   25,
    44,
    283
   ]
@@ -71,7 +71,7 @@
     "meia-praia",
     13,
     18,
-    9.2,
+    9.1,
     0.52,
     "Knee to waist, clean, moderate W offshore. Low tide around 17:00. Too full before 13:00."
    ],
@@ -81,7 +81,7 @@
     18,
     6.1,
     0.44,
-    "Ankle to knee, mostly clean, moderate W cross-wind. Low tide around 17:00. Too full before 13:00."
+    "Ankle to knee, bumpy, moderate W cross-wind. Low tide around 17:00. Too full before 13:00."
    ],
    [
     "martinhal",
@@ -115,7 +115,7 @@
     "barranco",
     13,
     15,
-    3.8,
+    3.7,
     1.11,
     "Chest high, mostly clean, strong W offshore. Solid, lip mostly soft, short shoulders. Mid tide, dropping."
    ]
@@ -125,7 +125,7 @@
     "zavial-point",
     13,
     18,
-    6.8,
+    6.7,
     2.26,
     "Overhead, mostly clean, sheltered from the W wind. Heavy, lip likely throws. Low tide around 17:00. Too full before 13:00."
    ],
@@ -157,7 +157,7 @@
   ],
   "expert": [
    "Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.4 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.",
-   "Plan B: Zavial 14:00 to 17:35, 3.7/10."
+   "Plan B: Zavial 14:00 to 17:35, 3.6/10."
   ]
  },
  "first": {
