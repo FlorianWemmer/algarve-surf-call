@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:16:12Z",
- "disk_free_gb": 179,
+ "updated": "2027-01-01T22:17:04Z",
+ "disk_free_gb": 180,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:16:12Z",
-   "free_gb": 179,
-   "gpu_now": 30,
-   "gpu_10min": 58,
+   "beat": "2027-01-01T22:17:04Z",
+   "free_gb": 180,
+   "gpu_now": 58,
+   "gpu_10min": 55,
    "hold": null
   }
  ],
@@ -51,6 +51,28 @@
    "kind": "pictures",
    "total": 33,
    "pictures": 22,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-2217-shoulder-ids",
+   "kind": "pictures",
+   "total": 37,
+   "pictures": 36,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-2218-shoulder-cuts",
+   "kind": "other",
+   "total": 21,
+   "pictures": 0,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -118,28 +140,6 @@
    "total": 94,
    "pictures": 90,
    "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "007sh1-shoulder-ids",
-   "kind": "pictures",
-   "total": 37,
-   "pictures": 36,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "007sh2-shoulder-cuts",
-   "kind": "other",
-   "total": 21,
-   "pictures": 0,
-   "large": false,
    "exclusive": false,
    "needs": [
     "metal"
