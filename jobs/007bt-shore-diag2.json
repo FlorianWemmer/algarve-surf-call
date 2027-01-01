@@ -1,0 +1,170 @@
+{
+ "note": "Shore diag 2 (gpu/sea-diag-shore): which part of the land's film makes Beliche's green lamp: the wet-sand sheen under the water (z) or the wash film (x); the blend already gives the land 1 - the sea's alpha. Raw only, 18 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-diag-shore",
+   "keep": true
+  },
+  {
+   "name": "W0-desk-beliche",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?shore=0,0,0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "W0/desk/beliche.png"
+  },
+  {
+   "name": "W0-desk-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=0,0,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "W0/desk/beliche-11.png"
+  },
+  {
+   "name": "W0-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=0,0,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "W0/phone3/beliche-11.png"
+  },
+  {
+   "name": "W1-desk-beliche",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?shore=0,0,2",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "W1/desk/beliche.png"
+  },
+  {
+   "name": "W1-desk-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=0,0,2",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "W1/desk/beliche-11.png"
+  },
+  {
+   "name": "W1-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=0,0,2",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "W1/phone3/beliche-11.png"
+  },
+  {
+   "name": "W2-desk-beliche",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?shore=0,0,1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "W2/desk/beliche.png"
+  },
+  {
+   "name": "W2-desk-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=0,0,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "W2/desk/beliche-11.png"
+  },
+  {
+   "name": "W2-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=0,0,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "W2/phone3/beliche-11.png"
+  },
+  {
+   "name": "W3-desk-beliche",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?shore=2,0,2",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "W3/desk/beliche.png"
+  },
+  {
+   "name": "W3-desk-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=2,0,2",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "W3/desk/beliche-11.png"
+  },
+  {
+   "name": "W3-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=2,0,2",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "W3/phone3/beliche-11.png"
+  },
+  {
+   "name": "W4-desk-beliche",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?shore=1,0,0",
+   "clock": "2026-12-31T12:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "W4/desk/beliche.png"
+  },
+  {
+   "name": "W4-desk-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=1,0,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "W4/desk/beliche-11.png"
+  },
+  {
+   "name": "W4-phone3-beliche-11",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "beliche?h=11&shore=1,0,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "W4/phone3/beliche-11.png"
+  },
+  {
+   "name": "W0-phone3-amado",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "amado?h=16&shore=0,0,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "W0/phone3/amado.png"
+  },
+  {
+   "name": "W1-phone3-amado",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "amado?h=16&shore=0,0,2",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "W1/phone3/amado.png"
+  },
+  {
+   "name": "W3-phone3-amado",
+   "build": "origin/gpu/sea-diag-shore",
+   "route": "amado?h=16&shore=2,0,2",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "W3/phone3/amado.png"
+  }
+ ]
+}
