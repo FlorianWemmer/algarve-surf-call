@@ -1,4 +1,6 @@
 // The words of web/facts.js over every beach, day, hour and kind of surfer:  node engine/facts_check.js [data file, default data/today.json]
+// The days are shared out between threads: as many as CHECK_JOBS says, else one per core. What they find is put back in the order of the days.
+const {Worker, isMainThread, parentPort, workerData} = require("worker_threads"), os = require("os");
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), read = f => fs.readFileSync(path.join(root, f), "utf8").replace(/\r\n/g, "\n");
 const surfFacts = require("../web/facts.js"), recommend = require("./recommend.js");
 const D = JSON.parse(fs.readFileSync(process.argv[2] || path.join(root, "data/today.json"), "utf8"));
@@ -8,11 +10,12 @@ const PEOPLE = [null, {level: "beginner"}, {level: "beginner", stance: "goofy", 
   {level: "advanced", stance: "regular", board: "longboard", paddle: "strong"}, {level: "advanced", stance: "regular", board: "foam", paddle: "normal"}, {level: "expert"}, {level: "expert", stance: "goofy", board: "shortboard", paddle: "building"},
   {level: "intermediate"}, {level: "intermediate", stance: "goofy", board: "longboard", paddle: "strong"}];
 const KEYS = ["size", "sets", "direction", "shape", "power", "wind", "tide", "current", "crowd", "paddle", "waves"], TONES = ["good", "ok", "care", "danger", null], ROW = {beginner: 6, advanced: 7, expert: 8, intermediate: 10};
-const wrong = {}, long = {};
+const wrong = {}, long = {}, found = [];                        // found: [nth, what is wrong] and [nth, which word stands for which number]
+let nth = 0;                                                    // the day at work in run(), counted over all its calls
 const JARGON = /\b(rips?|off ?shore|on ?shore|cross-?shore|lefts|rights|line-?up|take-?off|shore dump|backwash|overhead|punchy|lulls?|outlook|sets of|closes? out|closing out|blown out)\b/i;      // words a beginner has never heard: research/wording.md
 
 let texts = 0;
-const fail = (what, where, text) => { (wrong[what] ||= []).push(`${where}: ${text}`); };
+const fail = (what, where, text) => { found.push([nth, what, `${where}: ${text}`]); };
 const say = (text, max, where) => {                             // one string that people will read
   texts++;
   if (typeof text !== "string" || !text.trim()) return fail("empty text", where, text);
@@ -53,7 +56,7 @@ function agree1(D, F, day, id, who, level, win, row, v, tag) {
   if (f.crowd) differ("crowd", has(/busy|crowded/) && !/^(Busy|Crowded)/.test(f.crowd.value) || has(/quiet/) && !/^Quiet/.test(f.crowd.value), f.crowd.value);
   if (at) { const card = (F.at(day, at[2] ? D.hours.indexOf(+at[2]) : n, id, who).current || {}).value || ""; differ("current", !card.toLowerCase().startsWith(at[1].toLowerCase()) && !has(/current is too strong/), card); }
   if (f.shape) differ("close-outs", has(/some waves (that )?break all/) && f.shape.value !== "Some waves" || has(/(most|lot of) waves (that )?break all/) && f.shape.value !== "Most waves", f.shape.value);
-  const same = (key, word) => { if ((words[key] ||= word) !== word) fail("two words for one number", tag, `${key}: ${words[key]} / ${word}`); };
+  const same = (key, word) => { found.push([nth, null, tag, key, word]); };
   if (f.crowd && /\d/.test(f.crowd.value + f.crowd.note.replace(/\d\d:\d\d/, ""))) fail("crowd: words only, no numbers", tag, `${f.crowd.value}: ${f.crowd.note}`);
   const board = JSON.stringify([level, (who || {}).board]), word = size.match(/(small|big) for (you|a beginner)|good size|tiny|Could be|biggest/i);
   if (!f.stop && word && !/this beach/.test(size)) same(`${board} ${f.size.value}`, word[0].replace(/Could be|biggest/, "good size").toLowerCase());
@@ -61,7 +64,7 @@ function agree1(D, F, day, id, who, level, win, row, v, tag) {
 
 function run(D, name, tidy = true) {
   const F = surfFacts(D), R = recommend(D);
-  for (const day of D.days) for (const who of PEOPLE) {
+  for (const day of D.days) if (++nth % workerData.of === workerData.n) for (const who of PEOPLE) {
     const level = (who || {}).level || (D.levels.includes("advanced") ? "advanced" : D.levels[D.levels.length - 1]), beginner = level === "beginner", wins = {};
     if (tidy) for (const x of R.rank([who], day)) wins[x.spot] = x;
     for (const s of D.spots) {
@@ -77,7 +80,7 @@ function run(D, name, tidy = true) {
           if (!x) continue;
           say(x.label, 14, where); say(x.value, 22, `${where} ${key}`); say(x.note, 69, `${where} ${key}`); cell(x, where);
           if (x.key !== key) fail("wrong key", where, key);
-          if (!long[key] || x.note.length > long[key].length) long[key] = x.note;
+          if (!long[key] || x.note.length > long[key][1].length) long[key] = [nth, x.note];
         }
         // What must never happen together
         if (F.danger(day, n, id, who) !== (f.current?.tone === "danger" || f.wind?.tone === "danger")) fail("danger() and the words disagree", where, `${f.current?.tone} ${f.wind?.tone}`);
@@ -130,16 +133,25 @@ function run(D, name, tidy = true) {
   }
 }
 
-const start = Date.now();
-run(D, "data");
+function days() {
+  run(D, "data");
 
-// Days that are not in the file: gaps, closed hours, warnings, no detailed week, no data on tides
-const copy = change => { const x = JSON.parse(untouched); x.days = x.days.slice(1, 5); x.days.forEach(change); return x; };
-run(copy(day => { for (const id in day.h) { day.h[id][3][0] = null; day.h[id][5] = day.h[id][5].map((v, i) => i > 0 && i < 4 ? null : v); day.h[id][8][0] = day.h[id][8][1] = null; } }), "gaps", false);
-run(copy(day => { for (const s of D.spots) day.personal.closed[s.id] = "000111222000"; for (const v of day.personal.clean) v.fill(0, 6, 9); for (const id in day.h) day.h[id].forEach((r, n) => { if (n > 5 && n < 9) r[6] = r[7] = r[8] = r[10] = 0; else if (n > 2 && n < 6) r[6] = r[10] = 0; });
-  day.warnings = [{area: "FAR", kind: "waves", level: "orange", from: `${day.d}T10:00`, to: `${day.d}T13:00`}, {area: "BJA", kind: "wind", level: "yellow", from: `${day.d}T06:00`, to: `${day.d}T23:00`}]; }), "warnings", false);
-run(copy(day => { for (const k of ["rhythm", "crowd", "session", "current", "feel", "paddle", "warnings"]) day[k] = null; day.tides = []; day.wear = null; day.water = null; day.air = day.air.map(() => null); }), "far", false);
-if (JSON.stringify(D) !== untouched) fail("the data were changed", "", "");
+  // Days that are not in the file: gaps, closed hours, warnings, no detailed week, no data on tides
+  const copy = change => { const x = JSON.parse(untouched); x.days = x.days.slice(1, 5); x.days.forEach(change); return x; };
+  run(copy(day => { for (const id in day.h) { day.h[id][3][0] = null; day.h[id][5] = day.h[id][5].map((v, i) => i > 0 && i < 4 ? null : v); day.h[id][8][0] = day.h[id][8][1] = null; } }), "gaps", false);
+  run(copy(day => { for (const s of D.spots) day.personal.closed[s.id] = "000111222000"; for (const v of day.personal.clean) v.fill(0, 6, 9); for (const id in day.h) day.h[id].forEach((r, n) => { if (n > 5 && n < 9) r[6] = r[7] = r[8] = r[10] = 0; else if (n > 2 && n < 6) r[6] = r[10] = 0; });
+    day.warnings = [{area: "FAR", kind: "waves", level: "orange", from: `${day.d}T10:00`, to: `${day.d}T13:00`}, {area: "BJA", kind: "wind", level: "yellow", from: `${day.d}T06:00`, to: `${day.d}T23:00`}]; }), "warnings", false);
+  run(copy(day => { for (const k of ["rhythm", "crowd", "session", "current", "feel", "paddle", "warnings"]) day[k] = null; day.tides = []; day.wear = null; day.water = null; day.air = day.air.map(() => null); }), "far", false);
+  parentPort.postMessage({texts, found, long, changed: JSON.stringify(D) !== untouched});
+}
+if (!isMainThread) return days();
+
+const start = Date.now(), of = Math.min(16, +process.env.CHECK_JOBS || os.cpus().length);
+const threads = Array.from({length: of}, (_, n) => new Promise((done, lost) => {
+  let got = null;
+  new Worker(__filename, {workerData: {n, of}, argv: process.argv.slice(2)}).on("message", x => got = x).on("error", lost).on("exit", code => got && !code ? done(got) : lost(new Error(`thread ${n} ended with ${code} and no result`)));
+}));
+nth = 1e9;                                                      // what follows comes after all days
 
 // Numbers written down twice: the same in the engine?
 const nums = text => (text.match(/\d*\.?\d+/g) || []).map(Number).join(), part = (file, from, to) => { const t = read(file), a = t.indexOf(from); return a < 0 ? `no ${from}` : t.slice(a + from.length, t.indexOf(to, a + from.length)); };
@@ -177,7 +189,15 @@ for (const id of ["beginner", "intermediate", "advanced", "expert"]) { const x =
 for (const [f, ids] of [["board", ["foam", "longboard", "fish", "hybrid", "shortboard"]], ["stance", [null, "regular", "goofy"]], ["paddleFitness", ["building", "normal", "strong"]]]) for (const id of ids) { const x = F[f](id); say(x.title, 30, f + id); say(x.line, 80, f + id); }
 for (const id of ["level", "stance", "board", "paddle"]) say(F.ask(id), 90, id);
 
+Promise.all(threads).then(all => {
+if (all.some(x => x.changed)) found.unshift([1e9, "the data were changed", ": "]);
+for (const x of all) { texts += x.texts; for (const k in x.long) if (!long[k] || x.long[k][1].length > long[k][1].length || x.long[k][1].length === long[k][1].length && x.long[k][0] < long[k][0]) long[k] = x.long[k]; }
+for (const [, what, text, key, word] of [...all.flatMap(x => x.found), ...found].sort((a, b) => a[0] - b[0])) {
+  if (what) (wrong[what] ||= []).push(text);
+  else if ((words[key] ||= word) !== word) (wrong["two words for one number"] ||= []).push(`${text}: ${key}: ${words[key]} / ${word}`);
+}
 for (const [what, list] of Object.entries(wrong)) { console.log(`FAIL ${what}: ${list.length} times`); for (const x of list.slice(0, 3)) console.log("     " + x); }
-if (process.argv.includes("--long")) for (const k in long) console.log(k.padEnd(10), long[k].length, long[k]);
+if (process.argv.includes("--long")) for (const k in long) console.log(k.padEnd(10), long[k][1].length, long[k][1]);
 console.log(`${Object.keys(wrong).length ? "    " : "ok  "} ${texts} texts in ${((Date.now() - start) / 1000).toFixed(1)} s. As the engine says: ${Object.entries(agree).map(([k, [a, b]]) => `${k} ${a} of ${b}`).join(", ")}`);
 process.exit(Object.keys(wrong).length ? 1 : 0);
+});
