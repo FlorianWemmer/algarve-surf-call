@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/sea-face-chop): 7ac8d054",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-sea-face-chop", "keep": true}
+ ]
+}
