@@ -1,19 +1,30 @@
 {
- "updated": "2027-01-01T19:03:26Z",
- "disk_free_gb": 176,
+ "updated": "2027-01-01T19:04:15Z",
+ "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:03:26Z",
-   "free_gb": 176,
+   "beat": "2027-01-01T19:04:15Z",
+   "free_gb": 189,
    "gpu_now": 0,
-   "gpu_10min": 13,
+   "gpu_10min": 9,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "007cf-face-angle",
+   "since": "2027-01-01T19:04:15Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 25,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [],
  "done": [
