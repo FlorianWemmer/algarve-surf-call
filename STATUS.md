@@ -1,16 +1,16 @@
 # Render farm
 
-Written 2027-01-01 23:44 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 23:45 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:44 | 153 GB | 89 %, 56 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:45 | 153 GB | 35 %, 55 % | working |
 
 ## Running (6)
 
 - **000-0-1-2331-foamlook-grazing** 97 of 99 LARGE, pictures, since 23:39, mac-metal-ae13
-- **000-0-1-2335-tube-open** 20 of 52, pictures, since 23:39, mac-metal-ae13
+- **000-0-1-2335-tube-open** 43 of 52, pictures, since 23:39, mac-metal-ae13
 - **000-0-1-2336-reform-lull** 25 of 25, pictures, since 23:39, mac-metal-ae13
 - **000-0-1-2325-tube-flap** 2 of 8, pictures, since 23:42, mac-metal-ae13
 - **000-0-1-2336-sand2** 0 of 20, pictures, since 23:43, mac-metal-ae13
@@ -46,7 +46,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2331-reform-split: 15 of 36 parts
+- 000-0-1-2331-reform-split: 22 of 36 parts
 - 000-0-1-2323-reform-gate2: 51 of 72 parts
 - 000-0-1-2330-lcol-main: 0 of 14 parts
 - 000-0-1-2318-peel-c-gate: 0 of 78 parts
