@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:41:16Z",
- "disk_free_gb": 175,
+ "updated": "2027-01-01T22:41:50Z",
+ "disk_free_gb": 174,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:41:16Z",
-   "free_gb": 175,
-   "gpu_now": 79,
-   "gpu_10min": 46,
+   "beat": "2027-01-01T22:41:50Z",
+   "free_gb": 174,
+   "gpu_now": 68,
+   "gpu_10min": 48,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-0-2232-peel-gate",
    "since": "2027-01-01T22:38:49Z",
    "stage": "pictures",
-   "done": 143,
+   "done": 150,
    "total": 150,
    "large": true,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "000-0-2234-peel-films",
    "since": "2027-01-01T22:38:49Z",
    "stage": "pictures",
-   "done": 20,
+   "done": 27,
    "total": 100,
    "large": true,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-2238-foam-as-debug",
    "since": "2027-01-01T22:39:00Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 2,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -223,7 +223,7 @@
  "uploading": [
   {
    "id": "000-2215-lip-shoulder",
-   "up": 4,
+   "up": 20,
    "parts": 23,
    "worker": "mac-metal-ae13"
   },

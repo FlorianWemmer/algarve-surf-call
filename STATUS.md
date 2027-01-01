@@ -5,15 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:41 | 175 GB | 79 %, 46 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:41 | 174 GB | 68 %, 48 % | working |
 
 ## Running (6)
 
 - **000-2216-barrel-ref** 29 of 33, pictures, since 22:35, mac-metal-ae13
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:38, mac-metal-ae13
-- **000-0-2232-peel-gate** 143 of 150 LARGE, pictures, since 22:38, mac-metal-ae13
-- **000-0-2234-peel-films** 20 of 100 LARGE, pictures, since 22:38, mac-metal-ae13
-- **000-0-2238-foam-as-debug** 1 of 12, pictures, since 22:39, mac-metal-ae13
+- **000-0-2232-peel-gate** 150 of 150 LARGE, pictures, since 22:38, mac-metal-ae13
+- **000-0-2234-peel-films** 27 of 100 LARGE, pictures, since 22:38, mac-metal-ae13
+- **000-0-2238-foam-as-debug** 2 of 12, pictures, since 22:39, mac-metal-ae13
 - **000-0-2233-peel-chase** 0 of 10, pictures, since 22:40, mac-metal-ae13
 
 ## Waiting (13), in order
@@ -34,7 +34,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-2215-lip-shoulder: 4 of 23 parts
+- 000-2215-lip-shoulder: 20 of 23 parts
 - 000-2206-cinema-film-base: 106 of 148 parts
 - 000-0-222403-xl-tube-s5m: 0 of 1 parts
 - 000-0-2234-translate-aerial: 0 of 1 parts
