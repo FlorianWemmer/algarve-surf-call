@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T16:29:37Z",
+ "updated": "2027-01-01T16:30:09Z",
  "disk_free_gb": 207,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:29:37Z",
+   "beat": "2027-01-01T16:30:09Z",
    "free_gb": 207,
    "gpu_now": 7,
-   "gpu_10min": 25,
+   "gpu_10min": 23,
    "hold": null
   }
  ],
@@ -17,14 +17,8 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "007bo-sea-diag2",
-   "up": 1,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007be-far4-fade-log",
-   "up": 0,
+   "up": 1,
    "parts": 4,
    "worker": "mac-metal-ae13"
   },
@@ -75,7 +69,8 @@
    "result": "13/13 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "2e5358919e07c55e166cbeed9f1af67e99442451",
    "id": "007bo-sea-diag2"
   },
   {
