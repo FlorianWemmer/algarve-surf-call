@@ -1,0 +1,28 @@
+{
+ "defaults": {
+  "raw": true,
+  "frames": 6,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/ww-r9h-tex",
+   "keep": true
+  },
+  {
+   "name": "tonel16-close-tex",
+   "build": [
+    "origin/gpu/ww-r9c-tex",
+    "origin/gpu/ww-r9h-tex"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0,
+   "size": "1280x720",
+   "zoom": "400,330,1,0",
+   "hide": "spray,riders,people",
+   "out": "tex/tonel16-close-at0.00.png"
+  }
+ ]
+}
