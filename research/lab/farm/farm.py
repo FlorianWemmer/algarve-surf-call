@@ -136,6 +136,11 @@ def when(text):
 def free_gb(): return shutil.disk_usage(W).free / 2**30
 def aslist(x): return x if isinstance(x, list) else [x]
 def brief(text, n=300): return " ".join(str(text).replace(str(Path.home()), "~").split())[:n]      # one line, and no home folder: the repository is public
+def line_with(pattern, text, flags=0):
+    """The first line that matches, 240 characters of it round the match, or "". Never as one pattern "[^\\n]*...[^\\n]*": on a line of
+    80,000 characters (the file names of a failed film) that took the square of it and stopped the whole farm, 1 Jan 2027, 22:54."""
+    m = re.search(pattern, text, flags)
+    return text[max(m.start() - 120, text.rfind("\n", 0, m.start()) + 1):m.end() + 120].split("\n")[0].strip() if m else ""
 def secs(s): s = int(s); return f"{s} s" if s < 120 else f"{s // 60} min" if s < 7200 else f"{s / 3600:.1f} h"
 
 
@@ -932,10 +937,10 @@ class Farm:
         text = read(to) or ""; res = read_json(out / "results.json", {}); bad = [j for j in res.get("jobs", []) if not j.get("ok")]
         if rc < 0 or rc in (137, 143): raise Machine("killed", f"run.js was killed (signal {-rc if rc < 0 else rc - 128})")
         if rc == 124: return self.fail(r, f"stopped after {FILE_LIMIT:.0f} s")
-        says = text + "\n".join([json.dumps(bad), *((read(out / "logs" / (str(j.get("name")).replace("/", "_") + ".log")) or "")[-4000:] for j in bad)])
+        says = text + "\n".join([json.dumps([{k: v for k, v in j.items() if k != "files"} for j in bad]), *((read(out / "logs" / (str(j.get("name")).replace("/", "_") + ".log")) or "")[-4000:] for j in bad)])
         for kind, pattern in FAULTS:
-            if m := re.search(f"[^\n]*(?:{pattern})[^\n]*", says): raise Machine(kind, f"run.js rc={rc}: {m[0].strip()[:240]}")
-        if not res: m = re.search(r"[^\n]*(?:error|two jobs|usage|cannot|not found|unknown build)[^\n]*", text, re.I); self.fail(r, f"run.js rc={rc}, no results.json: {m[0].strip()[:240] if m else ''}")
+            if found := line_with(pattern, says): raise Machine(kind, f"run.js rc={rc}: {found}")
+        if not res: self.fail(r, f"run.js rc={rc}, no results.json: {line_with('error|two jobs|usage|cannot|not found|unknown build', text, re.I)}")
         else: self.fail(r, f"run.js rc={rc} (results.json written; see logs/)")
 
     # ----- checkouts of our own, ~/surf-gpu-work/wt/<name>, one user at a time
@@ -996,8 +1001,12 @@ class Farm:
             raise Net(f"gpu/{n} moves too fast")
 
     def node_check(self, r, cwd, script, to, passed=None, env=None):
-        to = r.out / "logs" / to; to.unlink(missing_ok=True); t = time.monotonic(); rc = self.spawn(r, ["node", script], to, cwd, env, limit=1800, note=False)
-        said = [l for l in (read(to) or "").splitlines() if l.strip()]; ok = rc == 0 and (passed is None or any(passed in l for l in said))
+        to = r.out / "logs" / to; t = time.monotonic(); quick = R.parent / "farm/quick_ocean.js"
+        # The same assertions four times as fast, for branches that have the slow way of running the scene's code. Only the branch's own file, untouched, can say no.
+        for cmd in ([["node", quick, script]] if Path(script).name == "ocean_check.js" and quick.exists() else []) + [["node", script]]:
+            to.unlink(missing_ok=True); rc = self.spawn(r, cmd, to, cwd, env, limit=1800, note=False)
+            said = [l for l in (read(to) or "").splitlines() if l.strip()]; ok = rc == 0 and (passed is None or any(passed in l for l in said))
+            if ok or rc < 0: break
         if rc < 0: raise Machine("killed", f"{Path(script).name} was killed (signal {-rc})")
         why = next((l for l in said if re.search(r"Error", l)), None) if not ok else None
         return {"ok": ok, "seconds": round(time.monotonic() - t, 1), "log": f"logs/{to.name}", "said": (why or (said[-1] if said else f"exit {rc}"))[:300]}

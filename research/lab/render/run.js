@@ -89,11 +89,13 @@ function buildState(sha,name,local) {
   const s=builds.get(key); s.names.add(name); return s;
 }
 const children=new Set();
+// Browsers leave the processor to checks, page builds and translations: pictures come by the hundred, and others wait for a check.
+const behind=ch=>{ try { if (ch.pid) os.setPriority(ch.pid,10); } catch(_) {} return ch; };
 function run(cmd,args,opts,logFile,killAfter,wrap=false) {
   // A child in its own process group, so that a timeout also ends its browser. Resolves {code, out, seconds}.
   return new Promise(res=>{
     const start=Date.now(), full=[...(wrap ? WRAP : []),cmd,...args];
-    const ch=spawn(full[0],full.slice(1),{...opts,detached:true,stdio:['ignore','pipe','pipe']}); children.add(ch); ch.on('close',()=>children.delete(ch));
+    const ch=spawn(full[0],full.slice(1),{...opts,detached:true,stdio:['ignore','pipe','pipe']}); children.add(ch); ch.on('close',()=>children.delete(ch)); if (args.some(a=>/scene\.js$/.test(a)) && !opts.env?.TRACE && !opts.env?.DRAWS) behind(ch);
     let out='', timer=null, killed=false;
     const log=logFile ? fs.createWriteStream(logFile) : null;
     ch.stdout.on('data',d=>{ out+=d; log?.write(d); });
@@ -234,7 +236,7 @@ class Browser {
   constructor(release) {
     this.release=release; this.kind=null; this.taken=0; this.buf=''; this.answer=null; this.tail='';
     const e={...env,WARM:env.WARM||path.join(CACHE,'warm','shared-'+C.MODE)}; for (const k of [...Object.values(KNOBS),'BASE']) delete e[k];
-    this.child=spawn('node',[path.join(KIT,'scene.js'),'--serve'],{cwd:ROOT,env:e,detached:true,stdio:['pipe','pipe','pipe']});
+    this.child=behind(spawn('node',[path.join(KIT,'scene.js'),'--serve'],{cwd:ROOT,env:e,detached:true,stdio:['pipe','pipe','pipe']}));
     this.child.stdin.on('error',()=>{});
     this.child.stdout.on('data',d=>{ this.buf+=d; for (let n; (n=this.buf.indexOf('\n'))>=0;) { const l=this.buf.slice(0,n); this.buf=this.buf.slice(n+1);
       if (l.startsWith('{')) { try { const a=JSON.parse(l); this.answer?.(a); } catch(_) {} } else this.tail=(this.tail+l+'\n').slice(-4000); } });

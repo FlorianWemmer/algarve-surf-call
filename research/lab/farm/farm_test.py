@@ -316,9 +316,15 @@ def case_quick():
         farm.address = lambda: "10.0.0.2"; assert "changed" in u.cancel()
     finally: farm.address = real
 
+def case_longline():
+    """A failed job whose results name thousands of files in one line: the farm finds the reason at once and goes on."""
+    t = time.monotonic(); text = "a\n" + "x" * 400_000 + " ENOSPC " + "y" * 400_000 + "\nlast"
+    assert "ENOSPC" in farm.line_with("No space left|ENOSPC", text) and farm.line_with("nothing", text) == "" and farm.line_with("last", text) == "last"; assert time.monotonic() - t < 2 * slow()
+    b = Bed("longline", FILES=2); w = b.worker(); w.start(); b.jobs(**{"007a": {"jobs": [{"name": "p", "fail": "x" * 150_000}]}}); b.jobs(**{"007b": 1}); t = time.monotonic(); until("both", lambda: b.up("007a", "007b")); assert time.monotonic() - t < 15 * slow(); b.complete("007a", "007b")
+
 def case_large():
     """A job with more than MAX_UP sends only every tenth frame of its films, and says so; without films everything goes up."""
-    d = BASE / "large"; (d / "x/a.film").mkdir(parents=True, exist_ok=True); (d / "results.json").write_text("{}"); old = farm.setting
+    farm.LOG = BASE / "large.log"; d = BASE / "large"; (d / "x/a.film").mkdir(parents=True, exist_ok=True); (d / "results.json").write_text("{}"); old = farm.setting
     for i in range(30): (d / f"x/a.film/{i:03d}.webp").write_bytes(b"1" * 1000)
     (d / "x/a.raw.webp").write_bytes(b"1" * 1000); names = lambda: {r for _, r, _ in farm.our_files(d)}
     try:
