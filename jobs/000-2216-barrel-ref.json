@@ -1,0 +1,444 @@
+{
+ "note": "Real-barrels task force (reference vs renders): part-ID twins of the cinema rides at Zavial, Arrifana and Beliche (same frames as 007dm's main films), Beliche phone stills and Arrifana/Zavial close-ups through the throw in colour and IDs, and wave-lab cuts at Arrifana and Beliche through the break and 6/12 m along the crest either side. Main 69a43d31 (web identical to 7a6fb6a1); IDs on gpu/barrel-ref-ids = gpu/lip-main-ids3 2a63df57 (main 69a43d31 + seam auditor's part-ID switch), translated here. Measurement only. Raw only.",
+ "defaults": {
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "translate-barrel-ref-ids",
+   "build": "origin/gpu/barrel-ref-ids",
+   "keep": true
+  },
+  {
+   "name": "ids-cinema-zavial-point",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "zavial-point?film=1&ride=1&parts=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "390x844",
+   "hide": "sky,land,riders,people",
+   "film": {
+    "frames": 60,
+    "step": 200,
+    "keep": true
+   },
+   "out": "ids/cinema/zavial-point.png"
+  },
+  {
+   "name": "col-cinema-zavial-point",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+   ],
+   "route": "zavial-point?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "390x844",
+   "film": {
+    "frames": 60,
+    "step": 200,
+    "keep": true
+   },
+   "out": "col/cinema/zavial-point.png"
+  },
+  {
+   "name": "ids-cinema-arrifana",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "arrifana?film=1&ride=1&parts=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "390x844",
+   "hide": "sky,land,riders,people",
+   "film": {
+    "frames": 60,
+    "step": 200,
+    "keep": true
+   },
+   "out": "ids/cinema/arrifana.png"
+  },
+  {
+   "name": "col-cinema-arrifana",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+   ],
+   "route": "arrifana?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "390x844",
+   "film": {
+    "frames": 60,
+    "step": 200,
+    "keep": true
+   },
+   "out": "col/cinema/arrifana.png"
+  },
+  {
+   "name": "ids-cinema-beliche",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "beliche?film=1&ride=1&parts=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "390x844",
+   "hide": "sky,land,riders,people",
+   "film": {
+    "frames": 60,
+    "step": 200,
+    "keep": true
+   },
+   "out": "ids/cinema/beliche.png"
+  },
+  {
+   "name": "col-cinema-beliche",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+   ],
+   "route": "beliche?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "390x844",
+   "film": {
+    "frames": 60,
+    "step": 200,
+    "keep": true
+   },
+   "out": "col/cinema/beliche.png"
+  },
+  {
+   "name": "col-bel3-at-1.0",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "at": -1.0,
+   "out": "col/seq3/beliche-at-1.0.png"
+  },
+  {
+   "name": "ids-bel3-at-1.0",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "beliche?parts=1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "at": -1.0,
+   "hide": "sky,land,riders,people",
+   "out": "ids/seq3/beliche-at-1.0.png"
+  },
+  {
+   "name": "col-bel3-at-0.5",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "col/seq3/beliche-at-0.5.png"
+  },
+  {
+   "name": "ids-bel3-at-0.5",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "beliche?parts=1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "at": -0.5,
+   "hide": "sky,land,riders,people",
+   "out": "ids/seq3/beliche-at-0.5.png"
+  },
+  {
+   "name": "col-bel3-at0.0",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "col/seq3/beliche-at0.0.png"
+  },
+  {
+   "name": "ids-bel3-at0.0",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "beliche?parts=1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "at": 0.0,
+   "hide": "sky,land,riders,people",
+   "out": "ids/seq3/beliche-at0.0.png"
+  },
+  {
+   "name": "col-bel3-at+0.5",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "col/seq3/beliche-at+0.5.png"
+  },
+  {
+   "name": "ids-bel3-at+0.5",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "beliche?parts=1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "at": 0.5,
+   "hide": "sky,land,riders,people",
+   "out": "ids/seq3/beliche-at+0.5.png"
+  },
+  {
+   "name": "col-arrc-at-1.0",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "out": "col/close/arrifana-at-1.0.png"
+  },
+  {
+   "name": "ids-arrc-at-1.0",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "hide": "sky,land,riders,people",
+   "out": "ids/close/arrifana-at-1.0.png"
+  },
+  {
+   "name": "col-arrc-at-0.5",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "out": "col/close/arrifana-at-0.5.png"
+  },
+  {
+   "name": "ids-arrc-at-0.5",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "hide": "sky,land,riders,people",
+   "out": "ids/close/arrifana-at-0.5.png"
+  },
+  {
+   "name": "col-arrc-at0.0",
+   "build": [
+    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "out": "col/close/arrifana-at0.0.png"
+  },
+  {
+   "name": "ids-arrc-at0.0",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "hide": "sky,land,riders,people",
+   "out": "ids/close/arrifana-at0.0.png"
+  },
+  {
+   "name": "ids-zc-at-1.0",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "at": -1.0,
+   "hide": "sky,land,riders,people",
+   "out": "ids/close/zavial-at-1.0.png"
+  },
+  {
+   "name": "ids-zc-at0.0",
+   "build": [
+    "origin/gpu/barrel-ref-ids"
+   ],
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "at": 0.0,
+   "hide": "sky,land,riders,people",
+   "out": "ids/close/zavial-at0.0.png"
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-arrifana-x0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arrifana-x0",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-arrifana-x-12",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arrifana-x-12",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0",
+    "XCUT": "-12",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-arrifana-x-6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arrifana-x-6",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0",
+    "XCUT": "-6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-arrifana-x6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arrifana-x6",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0",
+    "XCUT": "6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-arrifana-x12",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arrifana-x12",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0",
+    "XCUT": "12",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-beliche-x0",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/beliche-x0",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-beliche-x-12",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/beliche-x-12",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0",
+    "XCUT": "-12",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-beliche-x-6",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/beliche-x-6",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0",
+    "XCUT": "-6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-beliche-x6",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/beliche-x6",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0",
+    "XCUT": "6",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "69a43d31a9508576ffbd5e829affb6ed269b0de5",
+   "name": "lab-beliche-x12",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "lab/beliche-x12",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0",
+    "XCUT": "12",
+    "XR": "1.5"
+   }
+  }
+ ]
+}
