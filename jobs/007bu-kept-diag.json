@@ -1,0 +1,175 @@
+{
+ "note": "Kept diag (gpu/sea-diag-kept off trial e3a): the easing of facets turned from the eye. K0 e3a, K1 none, K2 mirrored to the eye (soft |seen|), K3 a lower floor, K4 dipping rays flat. D0/D2 paint R = the easing, G = the mesh normal's cos to the eye, B = the ray's height. Seams S8 (close Zavial -0.5 s) and the Amado crest band. Raw only, 19 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-diag-kept",
+   "keep": true
+  },
+  {
+   "name": "K0-close-zavial",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "zavial-point?h=15&kept=0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "K0/close/zavial-at-0.5.png"
+  },
+  {
+   "name": "K0-phone3-amado",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "amado?h=16&kept=0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "K0/phone3/amado.png"
+  },
+  {
+   "name": "K0-phone3-zavial",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "zavial-point?h=15&kept=0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "K0/phone3/zavial.png"
+  },
+  {
+   "name": "K1-close-zavial",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "zavial-point?h=15&kept=1",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "K1/close/zavial-at-0.5.png"
+  },
+  {
+   "name": "K1-phone3-amado",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "amado?h=16&kept=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "K1/phone3/amado.png"
+  },
+  {
+   "name": "K1-phone3-zavial",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "zavial-point?h=15&kept=1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "K1/phone3/zavial.png"
+  },
+  {
+   "name": "K2-close-zavial",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "zavial-point?h=15&kept=2",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "K2/close/zavial-at-0.5.png"
+  },
+  {
+   "name": "K2-phone3-amado",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "amado?h=16&kept=2",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "K2/phone3/amado.png"
+  },
+  {
+   "name": "K2-phone3-zavial",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "zavial-point?h=15&kept=2",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "K2/phone3/zavial.png"
+  },
+  {
+   "name": "K3-close-zavial",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "zavial-point?h=15&kept=3",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "K3/close/zavial-at-0.5.png"
+  },
+  {
+   "name": "K3-phone3-amado",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "amado?h=16&kept=3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "K3/phone3/amado.png"
+  },
+  {
+   "name": "K3-phone3-zavial",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "zavial-point?h=15&kept=3",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "K3/phone3/zavial.png"
+  },
+  {
+   "name": "K4-close-zavial",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "zavial-point?h=15&kept=0,1",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "K4/close/zavial-at-0.5.png"
+  },
+  {
+   "name": "K4-phone3-amado",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "amado?h=16&kept=0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "K4/phone3/amado.png"
+  },
+  {
+   "name": "K4-phone3-zavial",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "zavial-point?h=15&kept=0,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "K4/phone3/zavial.png"
+  },
+  {
+   "name": "D0-close-zavial",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "zavial-point?h=15&kept=0,0,0,1",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "D0/close/zavial-at-0.5.png"
+  },
+  {
+   "name": "D0-phone3-amado",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "amado?h=16&kept=0,0,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "D0/phone3/amado.png"
+  },
+  {
+   "name": "D2-close-zavial",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "zavial-point?h=15&kept=2,0,0,1",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "D2/close/zavial-at-0.5.png"
+  },
+  {
+   "name": "D2-phone3-amado",
+   "build": "origin/gpu/sea-diag-kept",
+   "route": "amado?h=16&kept=2,0,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "D2/phone3/amado.png"
+  }
+ ]
+}
