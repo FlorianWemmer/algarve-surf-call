@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:50:49Z",
- "free_gb": 163,
- "gpu_now": 82,
- "gpu_10min": 70,
+ "beat": "2027-01-01T22:51:25Z",
+ "free_gb": 165,
+ "gpu_now": 63,
+ "gpu_10min": 69,
  "hold": null,
  "running": [
   {
@@ -47,7 +47,7 @@
   {
    "id": "000-2217-shoulder-ids",
    "since": "2027-01-01T22:47:57Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 85,
    "total": 85,
    "large": true,
@@ -57,7 +57,7 @@
    "id": "000-2219-lip-shoulder-gate",
    "since": "2027-01-01T22:48:36Z",
    "stage": "pictures",
-   "done": 59,
+   "done": 90,
    "total": 90,
    "large": true,
    "exclusive": false
