@@ -10069,12 +10069,27 @@ function hourLight(T,altitude,morning,clear,blue=0) {
   // Tonel stood at L* 21 (photos 26 to 52, now 27) and the brightest cloud at 74 (now 77).
   const w=(1-smoothstep(altitude,6,20))*clear, rose=(1-smoothstep(altitude,1,12))*clear;
   const lit=(1-smoothstep(altitude,4,16))*clear;
+  // In the evening the rose and lavender of horizon and band belong to the sun below the horizon,
+  // the belt of Venus (reports/5348.jpg, hue 305 to 315, at -3.2 degrees). While the sun is still
+  // up, the sky away from it keeps a warm grey horizon under a neutral band: Castelejo with the sun
+  // 2.5 degrees high (reports/5638.jpg, looking away) stands at C* 3 to 5, b* +4 to +5, hue 64 to
+  // 79 just above the horizon, C* 3 a few degrees up and hue 272 to 278 from there to the top.
+  // With the rose from 12 degrees our 17:00 (Amado 3.9 degrees) stood lavender-pink there, hue
+  // 308 to 311, C* 15 to 17, the sky half-way up at 291 to 299 and the sea beneath it at 290.
+  // So before sunset the evening's horizon goes warm grey and its band a pale blue-violet (same
+  // luminance as the rose ones), from 12 degrees, full at 2, and the rose follows once the sun is
+  // down. A grey band (hue 272, C* 6) took the sky half-way up to hue 255 to 264, C* 7 to 18.
+  const dusk=[,[.639,.595,.557],,[.476,.482,.583]];
+  const warm=(1-smoothstep(altitude,2,12))*clear, pink=(1-smoothstep(altitude,-4,1))*clear;
+  const evening=(x,i,k)=>lerp(lerp(x,dusk[i][k],warm),low[i][k],pink);
   // Solar elevation in local time. Keep a readable blue floor by the end of nautical twilight.
   // A camera opens up as the light goes: 405 surf-guide photos keep their median L* at 55 to 60
   // with the sun 0 to 5 degrees high as at noon. So the picture darkens only once the sun is
   // down (it took a fifth off at sunset, about 10 L*).
   const daylight=smoothstep(altitude,-14,2);
-  const all=day.map((c,i)=>new T.Vector3(...c.map((x,k)=>lerp(x,low[i][k],i===1 || i===3 ? rose : i>=5 ? lit : w))));
+  const all=day.map((c,i)=>new T.Vector3(...c.map((x,k)=>i===1 || i===3
+    ? morning ? lerp(x,low[i][k],rose) : evening(x,i,k)
+    : lerp(x,low[i][k],i>=5 ? lit : w))));
   // The sun as the sky shows it, its disc, glow and aureole: strength on that ramp, colour with
   // blue and green on the sky's ramp and red on the light's.
   const glow=[0,1,2].map(k=>lerp(day[5][k],low[5][k],k ? w : lit)), Y=c=>.2126*c[0]+.7152*c[1]+.0722*c[2];
