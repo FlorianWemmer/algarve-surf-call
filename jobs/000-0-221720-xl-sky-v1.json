@@ -1,6 +1,0 @@
-{
- "note": "Translate only (lead, push to main of gpu/sky-v1): ec6e97b8",
- "jobs": [
-  {"type": "translate", "build": "origin/gpu/ship3-sky-v1", "keep": true}
- ]
-}
