@@ -22,7 +22,7 @@ warm, and a close frame of the breaking wave (1280x720, six drawn frames) takes 
 | `build_page.py` | builds `web/index.html` of a checkout with a fixed forecast and build clock |
 | `metrics.js` | numbers per picture and box of a finished run: `metrics.json`. Every number is defined at its top |
 | `sheet.js` | all pictures of a run on one small sheet, and its boxes at full size: `sheet.webp`, `sheet-boxes.webp` |
-| `lossless.js` | the raw pictures as lossless WebP (42 % of the PNG) or as the difference to their base (5 to 10 %), and back |
+| `lossless.js` | smaller files, same pixels: PNGs written again (61 %, after every run), lossless WebP (42 %), or the difference to the base (5 to 10 %), and back |
 | `png.js`, `metrics_check.js` | PNG in and out with node alone; the check of the three above: `node metrics_check.js`, 1 second |
 | `draws.js` | `DRAWS=1`: GPU time of each draw inside the big passes |
 | `lab/` | the wave lab (one break of one wave, side view and numbers), copied as it stood on 31 Dec 2026, about 20:15 UTC. It was still being built and may change. `lab/targets.py <lab.json>...` compares its numbers with the physics targets of 31 Dec 2026 |

@@ -3,7 +3,10 @@
 //
 //   node research/lab/render/lossless.js pack OUT [--delta] [--keep] [--jobs N]
 //   node research/lab/render/lossless.js unpack OUT [--jobs N]
+//   node research/lab/render/lossless.js png OUT [--jobs N]
 //
+// png: every PNG of the run written again with better row filters: the same file name, the same pixels (each one compared
+// before the old file goes), 61 % of Chrome's bytes, 0.3 s per picture. run.js does it after every run that is not packed.
 // pack: every <out>.raw.png and every frame in <out>.film/ becomes .webp beside it. The PNG is deleted (not with --keep), but
 // only after the WebP was decoded again and every byte of red, green, blue and alpha was the same; otherwise the PNG stays and
 // the run ends with exit code 1. Needs cwebp and dwebp (libwebp). Run metrics.js and sheet.js first.
@@ -41,6 +44,12 @@ const TASKS={
       if (best) fs.rmSync((best.bytes<full.bytes ? full : best).file); if (!best || best.bytes>=full.bytes) best=full; }
     return {...best,before,pixels:M.pixelHash(img)};
   },
+  png({png}) {
+    const old=fs.readFileSync(png), img=PNG.decode(old), now=PNG.encode(img,6), back=PNG.decode(now), B=d=>Buffer.from(d.buffer,d.byteOffset,d.length);
+    if (back.w!==img.w || back.h!==img.h || back.ch!==img.ch || !B(back.data).equals(B(img.data))) throw new Error('not the same pixels after decoding: '+path.basename(png));
+    if (now.length>=old.length) return {bytes:old.length,before:old.length};
+    fs.writeFileSync(png+'.part',now); fs.renameSync(png+'.part',png); return {bytes:now.length,before:old.length};
+  },
   unpack({file,base,png,pixels}) {
     const img=M.read(file); if (base) img.data=new Uint8Array(shift(rgba(img),rgba(M.read(base)),1));
     if (M.pixelHash(img)!==pixels) throw new Error('not the pixels that were packed: '+path.basename(file));
@@ -75,14 +84,20 @@ async function unpack(out,{jobs=M.WORKERS}={}) {
   const all=await Promise.all(Object.keys(files).map(done)); P.close();
   return {unpacked:all.filter(r=>!r.error).length,errors:all.filter(r=>r.error).map(r=>r.png+': '+r.error),seconds:(performance.now()-t0)/1000};
 }
-module.exports={pack,unpack};
+async function png(out,{jobs=M.WORKERS}={}) {
+  const t0=performance.now(), todo=[], walk=d=>{ for (const e of fs.readdirSync(d,{withFileTypes:true})) e.isDirectory() ? walk(path.join(d,e.name)) : e.name.endsWith('.png') && todo.push(path.join(d,e.name)); }; walk(out);
+  const P=M.pool(Math.max(1,jobs),__filename), res=await Promise.all(todo.map(f=>P.run('png',{png:f}))); P.close();
+  const good=res.filter(r=>!r.error), sum=k=>good.reduce((a,r)=>a+r[k],0);
+  return {packed:good.length,deltas:0,bytes:sum('bytes'),before:sum('before'),errors:todo.flatMap((f,i)=>res[i].error ? [path.relative(out,f)+': '+res[i].error] : []),seconds:(performance.now()-t0)/1000};
+}
+module.exports={pack,unpack,png};
 
 if (require.main===module && isMainThread) {
   const a=process.argv.slice(2), flag=k=>{ const i=a.indexOf(k); return i>=0 && !!a.splice(i,1); }, opt=k=>{ const i=a.indexOf(k); return i<0 ? null : a.splice(i,2)[1]; };
   const o={delta:flag('--delta'),keep:flag('--keep')}, n=opt('--jobs'); if (n) o.jobs=+n;
-  const [what,out]=a; if (!['pack','unpack'].includes(what) || !out || a.length!==2) { console.error('usage: node lossless.js pack OUT [--delta] [--keep] [--jobs N] | unpack OUT [--jobs N]'); process.exit(2); }
-  (what==='pack' ? pack : unpack)(out,o).then(r=>{
-    console.log(what==='pack' ? `${r.packed} pictures (${r.deltas} as differences) ${(r.before/1e6).toFixed(1)} -> ${(r.bytes/1e6).toFixed(1)} MB (${(100*r.bytes/r.before).toFixed(1)} %), pixels checked, in ${r.seconds.toFixed(1)} s` : `${r.unpacked} PNGs back, pixels checked, in ${r.seconds.toFixed(1)} s`);
-    for (const e of r.errors) console.error('NOT '+(what==='pack' ? 'packed ' : 'unpacked ')+e); process.exit(r.errors.length ? 1 : 0);
+  const [what,out]=a; if (!['pack','unpack','png'].includes(what) || !out || a.length!==2) { console.error('usage: node lossless.js pack OUT [--delta] [--keep] [--jobs N] | unpack OUT [--jobs N] | png OUT [--jobs N]'); process.exit(2); }
+  ({pack,unpack,png})[what](out,o).then(r=>{
+    console.log(what!=='unpack' ? `${r.packed} pictures${what==='pack' ? ` (${r.deltas} as differences)` : ''} ${(r.before/1e6).toFixed(1)} -> ${(r.bytes/1e6).toFixed(1)} MB (${(100*r.bytes/r.before).toFixed(1)} %), pixels checked, in ${r.seconds.toFixed(1)} s` : `${r.unpacked} PNGs back, pixels checked, in ${r.seconds.toFixed(1)} s`);
+    for (const e of r.errors) console.error('NOT '+({pack:'packed ',unpack:'unpacked ',png:'made smaller '})[what]+e); process.exit(r.errors.length ? 1 : 0);
   }).catch(e=>{ console.error('lossless.js:',e.message); process.exit(1); });
 }

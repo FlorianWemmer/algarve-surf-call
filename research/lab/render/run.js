@@ -35,7 +35,8 @@
 //      PYTHON  python with playwright for translations (default python3)
 //      METRICS=0  without metrics.json and the contact sheets (metrics.js, sheet.js), made when all pictures are there
 //      WEBP=1  the raw pictures as lossless WebP instead of PNG, WEBP=delta variants as the difference to their base (lossless.js);
-//              the same for one job file: "webp": true or "delta" in its defaults
+//              the same for one job file: "webp": true or "delta" in its defaults. Without it the PNGs are only written
+//              again smaller, same names, same pixels (SHRINK=0: as Chrome made them)
 //      DRY=1   check out, build and serve every page and check what translations need, without a browser
 //      ALLOW_SOFTWARE=1  with GPU=1, go on even if Chrome finds no hardware adapter (it stops otherwise)
 const fs=require('fs'), path=require('path'), os=require('os'), http=require('http'), crypto=require('crypto'), {spawn,execFileSync}=require('child_process');
@@ -474,8 +475,8 @@ async function main() {
   await Promise.all([...browsers].map(b=>b.gone));                 // their warm cache goes back first
   save(); await after();
   results.finished=new Date().toISOString(); save();
-  if (PACK && !DRY) {                                            // renames the files in results.json
-    const r=await run('node',[path.join(KIT,'lossless.js'),'pack',OUT,...PACK==='delta' ? ['--delta'] : []],{cwd:ROOT,env},path.join(OUT,'logs','lossless.log'),600);
+  if (!DRY && results.jobs.some(r=>r.type==='render' && r.ok) && (PACK || env.SHRINK!=='0')) {      // pack renames the files in results.json, png keeps the names
+    const r=await run('node',[path.join(KIT,'lossless.js'),PACK ? 'pack' : 'png',OUT,...PACK==='delta' ? ['--delta'] : []],{cwd:ROOT,env},path.join(OUT,'logs','lossless.log'),600);
     say(`lossless.js: ${r.code===0 ? r.out.trim().split('\n')[0] : 'FAILED, see logs/lossless.log'}`); }
   for (const s of builds.values()) s.server?.close();
   const bad=results.jobs.filter(r=>!r.ok);
