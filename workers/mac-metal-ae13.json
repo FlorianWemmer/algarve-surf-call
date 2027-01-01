@@ -2,22 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T21:57:03Z",
+ "beat": "2027-01-01T21:57:36Z",
  "free_gb": 188,
- "gpu_now": 6,
- "gpu_10min": 53,
+ "gpu_now": 27,
+ "gpu_10min": 49,
  "hold": null,
- "running": [
-  {
-   "id": "000-215516-xl-foamlook-b4",
-   "since": "2027-01-01T21:56:07Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [],
  "upload_trouble": null
 }
