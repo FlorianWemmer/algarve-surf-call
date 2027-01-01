@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-01 23:06 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 23:07 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:06 | 172 GB | 26 %, 76 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:07 | 171 GB | 76 %, 74 % | working |
 
 ## Running (6)
 
@@ -13,29 +13,30 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-2233-peel-chase** 10 of 10, pictures, since 22:57, mac-metal-ae13
 - **000-0-2250-shoulder-film** 6 of 6, shaders, since 22:57, mac-metal-ae13
 - **000-0-2246-aerial-film** 8 of 8, pictures, since 23:04, mac-metal-ae13
-- **000-0-2252-shoulder-gate** 30 of 61, pictures, since 23:04, mac-metal-ae13
+- **000-0-2252-shoulder-gate** 49 of 61, pictures, since 23:04, mac-metal-ae13
 - **000-0-225757-xl-sea-seethrough** 1 of 1, shaders, since 23:04, mac-metal-ae13
 
-## Waiting (18), in order
+## Waiting (19), in order
 
 1. 000-0-0-225757-xl-sea-seethrough: other
 2. 000-0-1-2248-lip-crater: 36 pictures
 3. 000-0-1-2249-lip-cavity: 32 pictures
 4. 000-0-1-2308-reform-track: 4 pictures
-5. 000-0-2258-aerial-v2: 132 pictures LARGE
-6. 000-0-2258-t37-holes: 5 pictures
-7. 000-0-2259-shoulder-ease: 78 pictures LARGE
-8. 000-0-2300-shoulder-cuts2: other
-9. 000-2217-shoulder-ids: 83 pictures LARGE
-10. 000-2221-lcol-g: 90 pictures LARGE
-11. 000-2226-grey-meas: 30 pictures
-12. 000-2227-foamlook-8: 132 pictures LARGE
-13. 000-2236-cinema-barrels-m2235: 12 pictures
-14. 000-2237-cinema-film-m2235: 21 pictures
-15. 000-2247-aerial-beliche: 112 pictures LARGE
-16. 000-2250-cinema-frame2: 28 pictures
-17. 000-2302-cinema-shore3: 6 pictures
-18. 007dn-holes-proof: 42 pictures
+5. 000-0-1-2312-lip-cav2: 32 pictures
+6. 000-0-2258-aerial-v2: 132 pictures LARGE
+7. 000-0-2258-t37-holes: 5 pictures
+8. 000-0-2259-shoulder-ease: 78 pictures LARGE
+9. 000-0-2300-shoulder-cuts2: other
+10. 000-2217-shoulder-ids: 83 pictures LARGE
+11. 000-2221-lcol-g: 90 pictures LARGE
+12. 000-2226-grey-meas: 30 pictures
+13. 000-2227-foamlook-8: 132 pictures LARGE
+14. 000-2236-cinema-barrels-m2235: 12 pictures
+15. 000-2237-cinema-film-m2235: 21 pictures
+16. 000-2247-aerial-beliche: 112 pictures LARGE
+17. 000-2250-cinema-frame2: 28 pictures
+18. 000-2302-cinema-shore3: 6 pictures
+19. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 

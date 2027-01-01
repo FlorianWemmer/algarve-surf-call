@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:06:29Z",
- "free_gb": 172,
- "gpu_now": 26,
- "gpu_10min": 76,
+ "beat": "2027-01-01T23:07:06Z",
+ "free_gb": 171,
+ "gpu_now": 76,
+ "gpu_10min": 74,
  "hold": null,
  "running": [
   {
@@ -48,7 +48,7 @@
    "id": "000-0-2252-shoulder-gate",
    "since": "2027-01-01T23:04:37Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 49,
    "total": 61,
    "large": false,
    "exclusive": false
