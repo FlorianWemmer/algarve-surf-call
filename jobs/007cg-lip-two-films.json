@@ -1,0 +1,76 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "main-film-amado",
+   "build": [
+    "origin/gpu/main-ids-lip"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.9,
+   "film": {
+    "frames": 9,
+    "step": 120,
+    "keep": true
+   },
+   "out": "main/film/amado.png"
+  },
+  {
+   "name": "main-film-ids-amado",
+   "build": [
+    "origin/gpu/main-ids-lip"
+   ],
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.9,
+   "film": {
+    "frames": 9,
+    "step": 120,
+    "keep": true
+   },
+   "hide": "sky,land,riders,people",
+   "out": "main/film-ids/amado.png"
+  },
+  {
+   "name": "two-film-amado",
+   "build": [
+    "origin/gpu/lip-two-ids"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.9,
+   "film": {
+    "frames": 9,
+    "step": 120,
+    "keep": true
+   },
+   "out": "two/film/amado.png"
+  },
+  {
+   "name": "two-film-ids-amado",
+   "build": [
+    "origin/gpu/lip-two-ids"
+   ],
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.9,
+   "film": {
+    "frames": 9,
+    "step": 120,
+    "keep": true
+   },
+   "hide": "sky,land,riders,people",
+   "out": "two/film-ids/amado.png"
+  }
+ ]
+}
