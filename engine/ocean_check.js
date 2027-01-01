@@ -1104,7 +1104,7 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   assert.ok(/mix\(\.78,1\.,max\(f\.thick,young\)\)/.test(text) && /white=mix\(\.90\+\.12\*f\.grain,\.97\+\.03\*f\.grain,max\(landing,young\)\);/.test(text));
   assert.ok(/float landing=smoothstep\(\.25,\.70,impactFoam\);/.test(text) && /cover=mix\(cover,max\(cover,smoothstep\(\.45-steep,\.85\+steep,amount\)\),landing\);/.test(text));
   // The heap across is a bore: a back that tapers, highest just behind its toe, steep to the toe; no flat table.
-  assert.ok(/float profile=smoothstep\(0\.,toe,front\)\*fall\*\(2\.-fall\)/.test(text) && /heaped=p\+lift\*rising;/.test(text) && /float ceilY=\(\.72\+\.24\*lumpy\+\.20\*clump\)\*H, run=/.test(text) && /sin\(1\.5708\*\(1\.-ahead\)\)/.test(text) && /body=beyond\*smoothstep\(0\.,toe,front\)\*smoothstep\(0\.,\.20,behind\);/.test(text) && /open\*=1\.-\.16\*foot;/.test(text) && /slope\*=mix\(1\.,\.65,smoothstep\(\.25,\.75,1\.-abs\(drawnUp\.y\)\)\);/.test(text) && /cover=max\(cover,\.80\*young\*smoothstep\(\.20,\.50,amount\)\*smoothstep\(\.10,\.45,wall\)\);/.test(text));
+  assert.ok(/float profile=smoothstep\(0\.,toe,front\)\*fall\*\(2\.-fall\)/.test(text) && /heaped=p\+lift\*rising;/.test(text) && /float ceilY=\(\.72\+\.24\*lumpy\+\.20\*clump\)\*H, run=/.test(text) && /sin\(1\.5708\*\(1\.-ahead\)\)/.test(text) && /body=seen\*smoothstep\(0\.,toe,front\)\*smoothstep\(0\.,\.20,behind\);/.test(text) && /open\*=1\.-\.16\*foot;/.test(text) && /slope\*=mix\(1\.,\.65,smoothstep\(\.25,\.75,1\.-abs\(drawnUp\.y\)\)\);/.test(text) && /cover=max\(cover,\.80\*young\*smoothstep\(\.20,\.50,amount\)\*smoothstep\(\.10,\.45,wall\)\);/.test(text));
   // The spacing of the heap's columns handed to each vertex: one shader for 620 and for 320 columns.
   assert.ok(/shell\.setAttribute\('apart',/.test(text) && /loose\.setAttribute\('apart',/.test(text) && !/\$\{\(2\/columns\)/.test(text));
   // The toe and the surges read blurred to twice the spacing of the heap's columns, or each column kept its own
@@ -1115,8 +1115,13 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   assert.ok(/swollen\(flows,phase,x,line\.x,liftLod\(\)\)/.test(text) && /heapFrothAt\(flows\.xy,lod\)/.test(text) && /vertexShader:waves\+rollerShader\+liftLod\+`\n      varying vec3 place, normalAt, heapPlace(, heapBase)?;/.test(text));
   // Its lobes stand out of it as geometry, from the billows the fragments read, after its normal is set; where a section
   // ends it sinks as the square of what breaks there, not cut off at full height (trial c2: 89 to 34 L* in 5 px).
-  assert.ok(/normalAt=normalize\(cross\(along,row\)\);\n(\s*\/\/.*\n)*\s*float turnOf;\n\s*vec4 laid=heapFlows\(heapPlace\.xy,clock,heapPlace\.z,heapRunning,turnOf\);\n\s*float lobe=\(twoPhase\(heapFrothAt\(laid\.xy[^;]*\.r-heapMean\.r\)\/\.055;\n\s*p\+=normalAt\*clamp\(lobe,-2\.,2\.\)\*\$\{lobeLift\.toFixed\(2\)\}\*tall\*/.test(text));
+  assert.ok(/normalAt=normalize\(cross\(along,row\)\);\n(\s*\/\/.*\n)*\s*float turnOf;\n\s*vec4 laid=heapFlows\(heapPlace\.xy,clock,heapPlace\.z,heapRunning,turnOf\);\n\s*float lobe=\(twoPhase\(heapFrothAt\(laid\.xy[^;]*\.r-heapMean\.r\)\/\.055;\n[^]*?\n\s*p\+=normalAt\*(clamp\(lobe,-2\.,2\.\)|lobe)\*\$\{lobeLift\.toFixed\(2\)\}\*tall\*/.test(text));
   assert.ok(/heaped=p\+\(heaped-p\)\*smoothstep\([.\d]+,[.\d]+,beyond\);\n\s*p=heaped;/.test(text));
+  // Its outline breaks up as every white's does (frothEdge()), where it tears and at its outline by the normal it is lit
+  // by, lobes and all: cut, its top and ends stood 1.3 to 3.5 times as sharp as the water's edges (seam auditor, e2).
+  // Inside it tears only where it is thinner than a tenth of a metre, never for being seen edge on.
+  assert.ok(/float edgeOn=dot\(n,toEye\), rim=abs\(dot\(across,toEye\)\);\n\s*float inside=px\*min\(\(torn-\.22\)\/max\(fwidth\(torn\),1\.e-4\),abs\(edgeOn\)\/max\(fwidth\(edgeOn\),1\.e-4\)-1\.\+40\.\*smoothstep\([.\d]+,[.\d]+,rim\)\);/.test(text)
+    && /alpha=min\(alpha,frothEdge\(inside,band,aerated,px\)\*frothEdge\(thick,\.10,aerated/.test(text) && /float thick=place\.y-heapBase\.y;/.test(text));
   // The swell's shadow on the heap looked up on the water it lies on, not at each column's own height.
   assert.ok(/heapBase=p;\n[^]*?heaped=p\+lift\*rising;/.test(text) && /frothColourAt\(lightN,place,heapBase,open,relit\)/.test(text));
   assert.ok(/crest=unfolded\(vec3\(x,0\.,-line\.y\),clock/.test(text) && /metres=sign\(down\)\*length\(p-crest\);/.test(text));
@@ -1421,11 +1426,12 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
       && ocean.includes('float tornWhite=frayed*max(strung,mix(rimmed,.86+.14*strands,dense));')); }
   // Inside the tube the back wall stays green and open until the tube closes, .45 of the throw's time after the
   // landing: the white waits at the landing line, the heap behind it and the aeration of the landing wait, and the
-  // landed sheet holds as the tube's front wall. From then on all of it is as white as if it had never waited.
+  // landed sheet holds as the tube's front wall. From then on all of it is as white as if it had never waited; the heap
+  // grows from there over 1 sqrt(H/g), as behind any landing (one body of water: nothing stands up whole).
   assert.ok(ocean.includes('const lipThrow={span:[.52,.26],drop:[.78,.13],up:.1,fall:.8,shut:.45,grow:[.40,.03],lead:[.21,.08]};'));
   assert.ok(ocean.includes('float shutting=smoothstep(${(lipThrow.shut-.25).toFixed(2)},${(lipThrow.shut-.1).toFixed(2)},born);')
     && ocean.includes('float above=1.05-1.9*born*shutting+tongue*(.5+born)')
-    && ocean.includes('landed=mix(1.,smoothstep(.15,1.05,since)*mix(1.,smoothstep(${(lipThrow.shut-.15).toFixed(2)},${lipThrow.shut.toFixed(2)},since),tube)')
+    && ocean.includes('landed=mix(1.,smoothstep(.15,1.05,since)*mix(1.,smoothstep(${(lipThrow.shut-.15).toFixed(2)},${(lipThrow.shut+.85).toFixed(2)},since),tube)')
     && ocean.includes('landedAgo=mix(-1.,1.6*since,step(.02,abs(j.w)));')
     && ocean.includes('smoothstep(mix(.6,-.08,closed),mix(.9,.85,closed),s)'));
   // The landed curtain itself holds 1.45 of the throw's time, 2.4 sqrt(H/g) (the papers session, 31 Dec 2026).

@@ -2427,7 +2427,12 @@ vec3 onRoller(float x,vec3 line,float down,out float strength,out float H){
     float since=j.z-1.+.09*sin(1.9*x+2.1*down+seed)+.05*sin(4.3*x-1.7*down+2.*seed);
     // Full 1.7 sqrt(H/g) after the impact, when the splash-up stands highest (Erinin et al. 2023), about 1.05 of the
     // throw's time.
-    landed=mix(1.,smoothstep(.15,1.05,since)*mix(1.,smoothstep(${(lipThrow.shut-.15).toFixed(2)},${lipThrow.shut.toFixed(2)},since),tube),smoothstep(.02,.07,abs(j.w)));
+    // Inside the tube it grows from the landing once the tube has closed, over the same 1 sqrt(H/g) (.3 to .5 s): over
+    // the .15 of the close alone it stood up whole in a frame or two (one body of water, Florian, 1 Jan 2027).
+    // Wherever the section is timed it waits for its landing, however weakly it throws: where the throw had not yet
+    // grown (its first columns, the peel front) the heap stood whole on the bare face ahead of the lip, 223 px from
+    // water to white in one eighth of a second at Amado (seam auditor, T1, 1 Jan 2027). Untimed, it spills as before.
+    landed=mix(1.,smoothstep(.15,1.05,since)*mix(1.,smoothstep(${(lipThrow.shut-.15).toFixed(2)},${(lipThrow.shut+.85).toFixed(2)},since),tube),max(smoothstep(.02,.07,abs(j.w)),step(.001,abs(j.z))));
     // In sqrt(H/g): the throw's time is 1.59 to 1.64 of it (lipTime()). No branch here: in the heap's loop one cost
     // SwiftShader minutes to compile (the cliff of 1 Jan 2027).
     landedAgo=mix(-1.,1.6*since,step(.02,abs(j.w)));
@@ -2696,7 +2701,11 @@ vec4 alongCrest(vec2 at,float rate){
         // (barrel critic, 1 Jan 2027).
         float fall=clamp((toe+.10-front)/.18,0.,1.);
         float profile=smoothstep(0.,toe,front)*fall*(2.-fall), beyond=heap*strength*(1.-smoothstep(84.,109.,abs(x)));
-        body=beyond*profile;
+        // Behind a landing it grows out of the white already there: whole at once but flat on the landed froth, and
+        // thickening as it rises (heap), where faded in with its height it appeared as a ghost of itself (one body of
+        // water, Florian, 1 Jan 2027: nothing spawned whole, no foam out of nowhere).
+        float seen=smoothstep(0.,.30,heap)*strength*(1.-smoothstep(84.,109.,abs(x)));
+        body=seen*profile;
         tall=min(1.7,H)*smoothstep(.18,.5,H);
         fore=front;
         // Low mounds and uneven surges at the crest. Ribs down the fall line combed the heap; they
@@ -2727,7 +2736,7 @@ vec4 alongCrest(vec2 at,float rate){
         // Thick from its toe up, torn only at the toe itself: thin over the last .18 of the way, the lower half of
         // its front let the dark face through in spots (barrel critic, 1 Jan: a dalmatian rock). Our photos of Tonel
         // have the front white almost to the water.
-        body=beyond*smoothstep(0.,toe,front)*smoothstep(0.,.20,behind);
+        body=seen*smoothstep(0.,toe,front)*smoothstep(0.,.20,behind);
         // Lifted up: along the face's own normal the points of a steep front were pushed off the face, and stood as
         // a wall a metre ahead of the water under them (same side cuts); a little of it keeps it off a steep face.
         vec3 rising=normalize(.20*normalAt+vec3(0.,1.,0.));
@@ -2772,7 +2781,12 @@ vec4 alongCrest(vec2 at,float rate){
         float turnOf;
         vec4 laid=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,turnOf);
         float lobe=(twoPhase(heapFrothAt(laid.xy,liftLod()),heapFrothAt(laid.zw,liftLod()),turnOf,heapMean).r-heapMean.r)/.055;
-        p+=normalAt*clamp(lobe,-2.,2.)*${lobeLift.toFixed(2)}*tall*smoothstep(.10,.60,bulk/max(.1,H))*smoothstep(.05,.30,body);
+        // A finer billow on each, 1.7 times as many, breaks the outline of the tallest into two or three: alone, where
+        // the roller's lump and a billow stood in one place, it rose as one smooth cone, a snow peak (lead, trial e3).
+        float finer=(twoPhase(heapFrothAt(laid.xy*1.7+vec2(5.3,2.9),liftLod()+.77),heapFrothAt(laid.zw*1.7+vec2(5.3,2.9),liftLod()+.77),turnOf,heapMean).r-heapMean.r)/.055;
+        lobe=clamp(lobe,-2.,2.);
+        lobe=lobe*(1.-.15*abs(lobe))+.45*clamp(finer,-2.,2.);
+        p+=normalAt*lobe*${lobeLift.toFixed(2)}*tall*smoothstep(.10,.60,bulk/max(.1,H))*smoothstep(.05,.30,body);
         // The mesh of the sea is coarser and rises above the true surface between
         // its columns. Move toward the eye, or it cuts the heap into teeth.
         vec3 toward=cameraPosition-p;
@@ -2808,7 +2822,8 @@ vec4 alongCrest(vec2 at,float rate){
         // they stood where they were (r9n). Seen edge on it thins out over its last pixels. By its smooth normal as
         // well, the top of the heap seen from the cliff let the water through in stripes (r9p).
         vec3 drawnUp=normalize(cross(dFdx(place),dFdy(place))+vec3(0.,1.e-6,0.));
-        float spread=max(.10,1.5*fwidth(torn));
+        // At its ends and its toe over two and a half (seam auditor on trial e2, 1 Jan 2027: cut in 1.9 to 2.5 px).
+        float spread=max(.14,2.5*fwidth(torn));
         float alpha=smoothstep(.22-spread,.22+spread,torn)*smoothstep(0.,.04,abs(dot(drawnUp,normalize(cameraPosition-place))));
         // How much of the froth's own relief a pixel can hold: its width in metres. Foam is light scattered
         // many times; from the sand or a phone it reads smooth, its billows soft and its creases at .85 to .95
@@ -2896,6 +2911,24 @@ vec4 alongCrest(vec2 at,float rate){
         c=mix(c,vec3(dot(vec3(.17,.31,.31)*(.65*sceneTint[6]+.45*sceneTint[5]*directSun),vec3(.2126,.7152,.0722))),.6*gap*(1.-smoothstep(.10,.30,body)));
         // Against the sun the torn margins of the billows glow, their thick crowns stay in shade.
         c+=frothThrough(place,(1.-smoothstep(.22,.70,body))*(1.-.6*gap));
+        // Its outline is no clean cut: its top and ends stood 1.3 to 3.5 times as sharp as the water's own edges and
+        // ragged by about a pixel, where real white water is 3.7 to 10.8 (seam auditor on trial e2, 1 Jan 2027). Within
+        // a fifth of its height of where it tears (torn) or of its outline against what lies behind it, it breaks up as
+        // every white does (frothEdge(): Weta's aeration roughening, where water changes state), laid on the froth so it
+        // rolls with it. Its outline found by the normal it is lit by, lobes and all: by the roller's smooth one the lobes'
+        // own outlines against the sea stayed cut (007abe: S3 unchanged at 2.0 to 2.7).
+        // Inside, a roller is opaque aerated water: it tears only where it is thin, under about a tenth of a metre, as
+        // the lip and the landed sheet do, never for being seen edge on (lead, 1 Jan 2027; torn so, its inside showed
+        // lace at Amado and the sea through Beliche's top, 007abi).
+        // Only where the roller itself turns away from the eye, at its top, its ends and its back: by the lit normal alone
+        // each lobe's flank tore lace into the middle of the heap seen face on (Amado from the phone, 007abp).
+        vec3 toEye=normalize(cameraPosition-place);
+        float edgeOn=dot(n,toEye), rim=abs(dot(across,toEye));
+        float inside=px*min((torn-.22)/max(fwidth(torn),1.e-4),abs(edgeOn)/max(fwidth(edgeOn),1.e-4)-1.+40.*smoothstep(.12,.30,rim));
+        float band=max(.10,.20*tall);
+        vec2 aerated=heapPlace.xy*vec2(1.,1.6);
+        float thick=place.y-heapBase.y;
+        alpha=min(alpha,frothEdge(inside,band,aerated,px)*frothEdge(thick,.10,aerated+vec2(7.1,3.3),px));
         gl_FragColor=vec4(air(c,place,1.),alpha);
       }`
   })));
