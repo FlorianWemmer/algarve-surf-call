@@ -1,0 +1,5 @@
+{"defaults":{"size":"390x844","raw":true,"frames":2,"step":400},
+ "jobs":[
+  {"name":"c2-hidelip-phone3-zavial","build":"24b3ff554aa74f0a7406d07fab4ff2553a2e6ec4","route":"zavial-point?h=15","clock":"2027-01-01T15:00","dpr":3,"hide":"lip","out":"c2/hidelip/phone3-zavial.png"},
+  {"name":"d2a-hidelip-phone3-zavial","build":"42ae7fa78da5845ba0d539e76deadc6d9068ad81","route":"zavial-point?h=15","clock":"2027-01-01T15:00","dpr":3,"hide":"lip","out":"d2a/hidelip/phone3-zavial.png"}
+ ]}
