@@ -1,0 +1,26 @@
+{
+ "note": "Shape builder: the Arrifana crease (critic #8), step 2: debug 13E-H (the face shaping's energy split into approach, inside*developed, its profile factor, and their inputs) on Arrifana at 0 s, where 007co showed the energy term alone steps behind the shoulder's crest. Debug builds. Raw only, 4 renders.",
+ "defaults": {
+  "build": [
+   "0dda633a4457255add1f956991fe39641be1af19",
+   "8a76b7485639353937cc00b3e2a0a978f6dcbf08",
+   "c2b0704ac2b9e1e6db695bab8a27d955a33a7c5e",
+   "9834ad93dbe0932330f99d5ac2811bcee0f4158d"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400,
+  "webp": true
+ },
+ "jobs": [
+  {
+   "name": "arr3-at0.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/arrifana-at0.0.png"
+  }
+ ]
+}
