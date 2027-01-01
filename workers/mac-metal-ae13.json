@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:26:59Z",
- "free_gb": 166,
- "gpu_now": 44,
+ "beat": "2027-01-01T23:27:34Z",
+ "free_gb": 165,
+ "gpu_now": 87,
  "gpu_10min": 67,
  "hold": null,
  "running": [
@@ -57,18 +57,12 @@
    "id": "000-0-1-2323-reform-gate2",
    "since": "2027-01-01T23:25:45Z",
    "stage": "pictures",
-   "done": 34,
+   "done": 54,
    "total": 69,
    "large": true,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-0-2258-t37-holes",
-   "up": 6,
-   "parts": 15
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }

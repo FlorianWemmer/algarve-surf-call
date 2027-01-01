@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:26:59Z",
- "disk_free_gb": 166,
+ "updated": "2027-01-01T23:27:34Z",
+ "disk_free_gb": 165,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:26:59Z",
-   "free_gb": 166,
-   "gpu_now": 44,
+   "beat": "2027-01-01T23:27:34Z",
+   "free_gb": 165,
+   "gpu_now": 87,
    "gpu_10min": 67,
    "hold": null
   }
@@ -68,7 +68,7 @@
    "id": "000-0-1-2323-reform-gate2",
    "since": "2027-01-01T23:25:45Z",
    "stage": "pictures",
-   "done": 34,
+   "done": 54,
    "total": 69,
    "large": true,
    "exclusive": false,
@@ -76,6 +76,28 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0-1-2250-cinema-frame2",
+   "kind": "pictures",
+   "total": 28,
+   "pictures": 28,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-1-2302-cinema-shore3",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "000-0-1-2325-lip-arc",
    "kind": "pictures",
@@ -198,28 +220,6 @@
    ]
   },
   {
-   "id": "000-2250-cinema-frame2",
-   "kind": "pictures",
-   "total": 28,
-   "pictures": 28,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-2302-cinema-shore3",
-   "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "000-2310-barrel-ref-fine",
    "kind": "other",
    "total": 11,
@@ -308,14 +308,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-0-2258-t37-holes",
-   "up": 6,
-   "parts": 15,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T23:25:42Z",
@@ -326,7 +319,8 @@
    "result": "5/5 ok, JOBS 6, adapter apple/metal-3, render mean 66.5 s",
    "failed": null,
    "parts": 15,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "dffa19b4c0c6637cacb2d0b50d33759c357d15fd",
    "id": "000-0-2258-t37-holes"
   },
   {

@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-01 23:26 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 23:27 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:26 | 166 GB | 44 %, 67 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:27 | 165 GB | 87 %, 67 % | working |
 
 ## Running (6)
 
@@ -14,23 +14,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-2259-shoulder-ease** 80 of 80 LARGE, shaders, since 23:18, mac-metal-ae13
 - **000-0-2259z-foamlook-rhythm** 112 of 112 LARGE, shaders, since 23:18, mac-metal-ae13
 - **000-0-0-232224-xl-sea-rider-smear** 1 of 1, shaders, since 23:24, mac-metal-ae13
-- **000-0-1-2323-reform-gate2** 34 of 69 LARGE, pictures, since 23:25, mac-metal-ae13
+- **000-0-1-2323-reform-gate2** 54 of 69 LARGE, pictures, since 23:25, mac-metal-ae13
 
 ## Waiting (21), in order
 
-1. 000-0-1-2325-lip-arc: 35 pictures
-2. 000-0-1-2330-lcol-main: 144 pictures LARGE
-3. 000-0-2300-shoulder-cuts2: other
-4. 000-0-2320-translate-film-ride4: other
-5. 000-0-2325-tube-flap: 5 pictures
-6. 000-2221-lcol-g: 90 pictures LARGE
-7. 000-2226-grey-meas: 30 pictures
-8. 000-2227-foamlook-8: 132 pictures LARGE
-9. 000-2236-cinema-barrels-m2235: 12 pictures
-10. 000-2237-cinema-film-m2235: 21 pictures
-11. 000-2247-aerial-beliche: 112 pictures LARGE
-12. 000-2250-cinema-frame2: 28 pictures
-13. 000-2302-cinema-shore3: 6 pictures
+1. 000-0-1-2250-cinema-frame2: 28 pictures
+2. 000-0-1-2302-cinema-shore3: 6 pictures
+3. 000-0-1-2325-lip-arc: 35 pictures
+4. 000-0-1-2330-lcol-main: 144 pictures LARGE
+5. 000-0-2300-shoulder-cuts2: other
+6. 000-0-2320-translate-film-ride4: other
+7. 000-0-2325-tube-flap: 5 pictures
+8. 000-2221-lcol-g: 90 pictures LARGE
+9. 000-2226-grey-meas: 30 pictures
+10. 000-2227-foamlook-8: 132 pictures LARGE
+11. 000-2236-cinema-barrels-m2235: 12 pictures
+12. 000-2237-cinema-film-m2235: 21 pictures
+13. 000-2247-aerial-beliche: 112 pictures LARGE
 14. 000-2310-barrel-ref-fine: other
 15. 000-2318-peel-c-gate: 64 pictures LARGE
 16. 000-2325-aerial-v2-film: 12 pictures
@@ -42,13 +42,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-2258-t37-holes: 6 of 15 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0-2258-t37-holes | 01-01 23:25 | 7 min | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 66.5 s | not yet |
+| 000-0-2258-t37-holes | 01-01 23:25 | 7 min | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 66.5 s | yes |
 | 000-0-2231-peel-wavecheck | 01-01 23:24 | 27 min | wavecheck, 7 cases | yes |
 | 000-0-1-2248-lip-crater | 01-01 23:18 | 10 min | 40/40 ok, JOBS 6, adapter apple/metal-3, render mean 11.8 s | yes |
 | 000-0-1-2249-lip-cavity | 01-01 23:18 | 10 min | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 9.1 s | yes |
