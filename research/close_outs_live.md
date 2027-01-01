@@ -74,6 +74,7 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | **1 Jan, 12:50-12:53** | **Arrifana (blind), planned look at mid tide, falling; every wave unclear (no shoulder followed for 3 s), lean mixed: lines broke in two or three places along about 150 m within 3 s, short lefts at the north end; nobody out; not logged as a count** | 1.9 m, falling | - | 6 | 0 | 0 | 6 | 35-40% (34% by the rule) |
 | 1 Jan, 12:56-13:01 | Meia Praia (blind), shore break on the sand only: the second kind | 1.9 m, falling | 0.4 | 4 | 1 | 1 | 2 | 7% |
 | 1 Jan, 13:02-13:04 | Luz (blind), 7-8 surfers sitting by the rocks; the closed one a set line dumping along the beach | 1.8 m, falling | 0.8 | 3 | 1 | 1 | 1 | 14% |
+| **1 Jan, 14:58-15:03** | **Arrifana (blind), planned look at low tide, snapshots 1 s apart; closing: two sets and one in between, mid-bay; open: lefts and rights off the peaks 4-5 s, one with a surfer; 3 out** | 1.3 m, low | 2.0 | 9 | 3 | 4 | 2 | 51% (52% by the rule) |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
 
@@ -108,6 +109,16 @@ The west fits. On the south coast three of five waves closed and we had said one
 | 16:40 | 1.7 m, rising | 8 of 9 | about 45% |
 
 Open at high tide, closed from mid tide falling through low and back up to mid. On 29 and 30 December the same bay closed on 17 of 88 clear waves over all tides. What differs is the swell: 13 to 14 s on watch.js and a new long pulse arriving. The beach's limit says the opposite of today about high tide (0.86 of mid at high, 0.69 at low): high was the open hour. The morning call put the advanced session at 11:00 to 13:00, into the closing hours; the check from the sand would have caught it; the only open look of the day was at high tide before 08:00. Nothing is changed (12 looks on 3 days, the rule above wants 15 on 5); the looks on 1 January at 09:00, 12:00 and 15:00 are the ones for the tide.
+
+**1 January, the three planned tide looks** (swell 2.5 to 3.7 m at 15 to 16.5 s, blind, live):
+
+| Look | Tide | Closed of clear | Rule | Page at the time |
+|---|---|---|---|---|
+| 09:00 | high | 4 of 5 | 41% | 44% |
+| 12:50 | mid, falling | none clear (6 unclear) | 34% | 35-40% |
+| 15:00 | low | 3 of 7 | 52% | 51% |
+
+Extra looks: 07:45, rising to high, 6 of 7; 10:40, falling, 2 of 6. High tide was the worst hour today, while on 31 December it was the only open one. The tide shape of the limit (low worst, mid best) fits neither day. Both days say more about size and swell than about the tide: today bigger and longer at high tide, yesterday a long pulse arriving from midday. The mid-tide look gave no count, so the question stays open. Arrifana now has 16 counted looks on 4 days; the rule above wants 5 days, so nothing changes before tomorrow evening.
 
 ## Same day: a test written down on 31 December 2026, evening, before the data
 After three looks that saw Arrifana closing (26 of 28 clear waves), the page still said 47% for 17:00. Two choices hold it back: `DAY_SD` 0.15 in `engine/learn.py` (how far one day may move the limit) and `DAY_HALF` 3 h in `engine/model.py` (how fast it fades).
