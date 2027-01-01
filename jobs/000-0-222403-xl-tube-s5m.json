@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/tube-s5m): d70e6b04",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-tube-s5m", "keep": true}
+ ]
+}
