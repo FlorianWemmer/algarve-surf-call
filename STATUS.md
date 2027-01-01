@@ -5,13 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:10 | 188 GB | 22 %, 16 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:10 | 188 GB | 30 %, 16 % | working |
 
 ## Running (3)
 
-- **000-1920-light-v2** 0 of 31, pictures, since 19:07, mac-metal-ae13
-- **007aao7-zc** 6 of 13, pictures, since 19:09, mac-metal-ae13
-- **007cq-land-attribution** 4 of 9, pictures, since 19:09, mac-metal-ae13
+- **000-1920-light-v2** 1 of 31, pictures, since 19:07, mac-metal-ae13
+- **007cq-land-attribution** 9 of 9, shaders, since 19:09, mac-metal-ae13
+- **007abz-foam-ripe** 0 of 19, pictures, since 19:10, mac-metal-ae13
 
 ## Waiting (2), in order
 
@@ -26,6 +26,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007aao7-zc | 01-01 19:10 | 57 s | 13/13 ok, JOBS 6, adapter apple/metal-3, render mean 8.5 s | yes |
 | 007cp-arrifana-dbg13 | 01-01 19:08 | 84 s | 8/8 ok, JOBS 6, adapter apple/metal-3, render mean 3.0 s | yes |
 | 007aao6-zoom-probe3 | 01-01 19:06 | 14 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s | yes |
 | 007cf-face-angle | 01-01 19:06 | 2 min | 25/25 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s | yes |
@@ -35,4 +36,3 @@ All up.
 | 007co-arrifana-dbg | 01-01 18:54 | 117 s | 12/12 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s | yes |
 | 007aao4-zoom-probe2 | 01-01 18:54 | 29 s | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s | yes |
 | 007ch-lip-two-b | 01-01 18:54 | 102 s | 32/32 ok, JOBS 6, adapter apple/metal-3, render mean 9.8 s | yes |
-| 007ce-face-ribs | 01-01 18:52 | 34 s | 25/25 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | yes |
