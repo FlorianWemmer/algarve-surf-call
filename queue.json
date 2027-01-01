@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:05:14Z",
+ "updated": "2027-01-01T22:05:50Z",
  "disk_free_gb": 186,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:05:14Z",
+   "beat": "2027-01-01T22:05:50Z",
    "free_gb": 186,
-   "gpu_now": 82,
-   "gpu_10min": 37,
+   "gpu_now": 79,
+   "gpu_10min": 38,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "007acf-foam-sections",
    "since": "2027-01-01T22:04:36Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -47,7 +47,7 @@
  ],
  "waiting": [
   {
-   "id": "007cy-lip-wide",
+   "id": "007dl-lip-wide",
    "kind": "pictures",
    "total": 191,
    "pictures": 191,
