@@ -1,20 +1,21 @@
 # Render farm
 
-Written 2027-01-01 17:51 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 17:52 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:51 | 194 GB | 34 %, 22 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:52 | 194 GB | 89 %, 24 % | working |
 
-## Running (2)
+## Running (3)
 
 - **007abr-ww-heap-main** 0 of 13, pictures, since 17:51, mac-metal-ae13
-- **007by-crest-terms** 0 of 18, pictures, since 17:51, mac-metal-ae13
+- **007abn-foam-r9k** 14 of 52, pictures, since 17:52, mac-metal-ae13
+- **007cf-lip-two-gate** 0 of 60, pictures, since 17:52, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 007bz-film-main: 12 pictures
 
 ## Pictures going up
 
@@ -24,6 +25,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007by-crest-terms | 01-01 17:52 | 20 s | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 4.2 s | yes |
 | 007abm-foam-r9j-gate | 01-01 17:51 | 46 s | 38/38 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
 | 007bz-dusk-main | 01-01 17:51 | 32 s | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s | yes |
 | 007bw-kept-lines | 01-01 17:48 | 100 s | 25/25 ok, JOBS 6, adapter apple/metal-3, render mean 5.2 s | yes |
@@ -33,4 +35,3 @@ All up.
 | 007bv-sea-r9h | 01-01 17:39 | 2 min | 23/23 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | yes |
 | 0009-bohr-peaks-vs-r7n | 01-01 17:38 | 5 min | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 4.8 s | yes |
 | 0009b-wavecheck-r7n | 01-01 17:38 | 2 min | wavecheck, 7 cases | yes |
-| 0009a-wavecheck-bohr | 01-01 17:37 | 2 min | wavecheck, 7 cases | yes |

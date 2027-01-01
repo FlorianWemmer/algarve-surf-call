@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T17:51:54Z",
+ "beat": "2027-01-01T17:52:28Z",
  "free_gb": 194,
- "gpu_now": 34,
- "gpu_10min": 22,
+ "gpu_now": 89,
+ "gpu_10min": 24,
  "hold": null,
  "running": [
   {
@@ -18,11 +18,20 @@
    "exclusive": false
   },
   {
-   "id": "007by-crest-terms",
-   "since": "2027-01-01T17:51:45Z",
+   "id": "007abn-foam-r9k",
+   "since": "2027-01-01T17:52:09Z",
+   "stage": "pictures",
+   "done": 14,
+   "total": 52,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "007cf-lip-two-gate",
+   "since": "2027-01-01T17:52:16Z",
    "stage": "pictures",
    "done": 0,
-   "total": 18,
+   "total": 60,
    "large": false,
    "exclusive": false
   }

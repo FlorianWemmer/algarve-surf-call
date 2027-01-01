@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:51:54Z",
+ "updated": "2027-01-01T17:52:28Z",
  "disk_free_gb": 194,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:51:54Z",
+   "beat": "2027-01-01T17:52:28Z",
    "free_gb": 194,
-   "gpu_now": 34,
-   "gpu_10min": 22,
+   "gpu_now": 89,
+   "gpu_10min": 24,
    "hold": null
   }
  ],
@@ -25,19 +25,54 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007by-crest-terms",
-   "since": "2027-01-01T17:51:45Z",
+   "id": "007abn-foam-r9k",
+   "since": "2027-01-01T17:52:09Z",
+   "stage": "pictures",
+   "done": 14,
+   "total": 52,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007cf-lip-two-gate",
+   "since": "2027-01-01T17:52:16Z",
    "stage": "pictures",
    "done": 0,
-   "total": 18,
+   "total": 60,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "007bz-film-main",
+   "kind": "pictures",
+   "total": 13,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T17:52:06Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 20,
+   "ok": 18,
+   "total": 18,
+   "result": "18/18 ok, JOBS 6, adapter apple/metal-3, render mean 4.2 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": true,
+   "commit": "595bcdbbc5147f5c59765d81adbf5eb7b5d144e2",
+   "id": "007by-crest-terms"
+  },
   {
    "at": "2027-01-01T17:51:25Z",
    "worker": "mac-metal-ae13",
@@ -544,19 +579,6 @@
    "uploaded": true,
    "commit": "00664326246dd078f67f4a55b2ca10cb95dddc07",
    "id": "007aan5-tube-s1-s2"
-  },
-  {
-   "at": "2027-01-01T16:58:24Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 86,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "cb047669f46b96c0b980723087bcd77776d665d8",
-   "id": "007abh-ww-seams"
   }
  ]
 }
