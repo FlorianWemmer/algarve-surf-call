@@ -1,6 +1,6 @@
 {
- "made": "2027-01-01T00:12",
- "data": "2027-01-01T00:12",
+ "made": "2027-01-01T00:24",
+ "data": "2027-01-01T00:24",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -24,17 +24,17 @@
   [
    10,
    19,
-   15
-  ],
-  [
-   13,
-   26,
-   336
+   16
   ],
   [
    14,
-   28,
-   321
+   27,
+   331
+  ],
+  [
+   14,
+   26,
+   328
   ]
  ],
  "tides": [
@@ -81,7 +81,7 @@
     14,
     8.7,
     0.52,
-    "Knee to waist, clean, moderate NW offshore. Mid tide, dropping. Too low after 14:00."
+    "Knee to waist, clean, light NW offshore. Mid tide, dropping. Too low after 14:00."
    ],
    [
     "burgau",
@@ -139,9 +139,9 @@
     "beliche",
     11,
     14,
-    6.5,
+    6.4,
     1.57,
-    "Shoulder to head high, clean, light N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
+    "Shoulder to head high, clean, light NW offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
    ]
   ],
   "expert": [
@@ -159,7 +159,7 @@
     14,
     5.0,
     1.57,
-    "Shoulder to head high, clean, light N offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
+    "Shoulder to head high, clean, light NW offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
    ],
    [
     "cabanas-velhas",
