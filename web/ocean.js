@@ -3795,7 +3795,7 @@ function* scrub(T,coast,fine) {
         // Leaves pass on a tenth of the sun to their shaded side.
         float open=visibilityAt(point,normalize(axis)), direct=directSun*max(0.,.10+.90*dot(n,sunDir))*open;
         // The inside of the crown lies in the shade of the rest.
-        vec3 colour=tint*mix(.34,1.10,high)*mix(.86,1.62,smoothstep(.50,.95,length(within)))*(.62+.60*twigs.r)*mix(.72,1.,twigs.g);
+        vec3 colour=tint*mix(.34,1.10,high)*mix(1.15,1.95,smoothstep(.50,.95,length(within)))*(.62+.60*twigs.r)*mix(.72,1.,twigs.g);
         colour*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]*mix(1.,.70+.14*n.y,sceneTint[8].x),vec3(.80,.72,.50),direct,n.y,.12,dot(n,sunDir));
         gl_FragColor=vec4(air(colour,point,1.),alpha);
       }`}));
@@ -4972,7 +4972,11 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           if(sides.y>0.) bed3+=beds(vec2(bed.x-.35*bed.z,bed.y),-dip*.8,sharp)*sides.y;
         }
         float barren=max((1.-stone)*(1.-smoothstep(.66,.90,up)),stone);
-        float walled=max(cliff,.55*stone)*(1.-sand)*smoothstep(1.2,5.,bed.y);
+        // Where the photo is dark and the slope not too steep to hold soil, scrub covers it. Folds and beds of bare
+        // rock drew streaks down such a hillside.
+        float lightness=dot(cover,vec3(.30,.59,.11)), leafy=1.-smoothstep(.26,.44,lightness);
+        float covered=leafy*landPhoto*(1.-stone)*smoothstep(.72,.87,up);
+        float walled=max(cliff,.55*stone)*(1.-sand)*smoothstep(1.2,5.,bed.y)*(1.-.92*covered);
         vec4 crag=vec4(0.,.6,.5,.7);
         vec3 cragGrad=vec3(0.);
         if(walled>.005){
@@ -5037,7 +5041,6 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float canopyRelief=1.5*smoothstep(.35,.75,bush.b)+.45*twig.b;
         // On level ground the photo tells where they stand. Bare earth, a car park or a path, has no bushes to
         // throw shade: with them a low sun broke it up into blots of light and dark.
-        float lightness=dot(cover,vec3(.30,.59,.11)), leafy=1.-smoothstep(.26,.44,lightness);
         float growing=mix(1.,.10+.90*leafy,landPhoto*smoothstep(.86,.96,up)), earth=(1.-growing)*(1.-sand)*(1.-stone);
         // Up close sand is a speckle of grains: pale shell, dark minerals, clumps of each. Two scales of the white
         // grain, 1.5 cm and 4 mm. Their mipmaps fade them to the mean further out, so they never shimmer. On bare
