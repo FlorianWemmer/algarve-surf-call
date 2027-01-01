@@ -5,14 +5,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:48 | 152 GB | 41 %, 54 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:48 | 153 GB | 0 %, 54 % | working |
 
 ## Running (6)
 
-- **000-0-1-2331-foamlook-grazing** 99 of 99 LARGE, pictures, since 23:39, mac-metal-ae13
-- **000-0-1-2335-tube-open** 52 of 52, pictures, since 23:39, mac-metal-ae13
+- **000-0-1-2331-foamlook-grazing** 99 of 99 LARGE, shaders, since 23:39, mac-metal-ae13
+- **000-0-1-2335-tube-open** 52 of 52, shaders, since 23:39, mac-metal-ae13
 - **000-0-1-2336-reform-lull** 25 of 25, pictures, since 23:39, mac-metal-ae13
-- **000-0-1-2325-tube-flap** 7 of 8, pictures, since 23:42, mac-metal-ae13
+- **000-0-1-2325-tube-flap** 8 of 8, pictures, since 23:42, mac-metal-ae13
 - **000-0-1-2336-sand2** 20 of 20, shaders, since 23:43, mac-metal-ae13
 - **000-0-1-2339-translate-film-ride4** 1 of 1, shaders, since 23:44, mac-metal-ae13
 
@@ -48,7 +48,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2318-peel-c-gate: 23 of 78 parts
+- 000-0-1-2318-peel-c-gate: 47 of 78 parts
 - 000-0-1-2250-cinema-frame2: 0 of 62 parts
 - 000-0-0-233720-xl-ride-grade-m: 0 of 1 parts
 
