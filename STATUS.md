@@ -5,14 +5,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:54 | 152 GB | 21 %, 51 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:54 | 152 GB | 58 %, 50 % | working |
 
 ## Running (6)
 
 - **000-0-1-2331-foamlook-grazing** 99 of 99 LARGE, shaders, since 23:39, mac-metal-ae13
 - **000-0-1-2346-reform-zavial** 37 of 37, pictures, since 23:51, mac-metal-ae13
 - **000-0-1-2350-lip-curtain** 34 of 34, pictures, since 23:52, mac-metal-ae13
-- **000-0-1-2350-sand3** 0 of 20, pictures, since 23:52, mac-metal-ae13
+- **000-0-1-2350-sand3** 20 of 20, pictures, since 23:52, mac-metal-ae13
 - **000-0-1-0000-tube-under** 0 of 37, pictures, since 23:53, mac-metal-ae13
 - **000-0-1-2350-shoulder-rise** 0 of 42, pictures, since 23:53, mac-metal-ae13
 
@@ -39,7 +39,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2336-reform-lull: 76 of 149 parts
+- 000-0-1-2336-reform-lull: 89 of 149 parts
 - 000-0-1-2342-lip-arc-cav: 0 of 8 parts
 - 000-0-1-2250-cinema-frame2: 37 of 62 parts
 - 000-0-1-2335-tube-open: 0 of 26 parts
