@@ -1,0 +1,158 @@
+{
+ "note": "Peel sweep, cinema chase (shape builder): film hooks dbd90523+f5bb6532 on main (f5bb6532) and on the four peel variants' -film branches. Amado (turn 4) and Zavial beach (turn 1), phone dpr 2, 600 frames at 35 ms, as 000-2210-cinema-barrels-base. Peel against close-out.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "chase-main-amado-t4",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "amado?film=1&ride=1&turn=4",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "chase/main/amado-t4.png"
+  },
+  {
+   "name": "chase-main-zavial-beach-t1",
+   "build": [
+    "f5bb65323a471e3ec66d56b6b503006e54c1655a"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "chase/main/zavial-beach-t1.png"
+  },
+  {
+   "name": "chase-a-amado-t4",
+   "build": [
+    "origin/gpu/peel-a-film"
+   ],
+   "route": "amado?film=1&ride=1&turn=4",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "chase/a/amado-t4.png"
+  },
+  {
+   "name": "chase-a-zavial-beach-t1",
+   "build": [
+    "origin/gpu/peel-a-film"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "chase/a/zavial-beach-t1.png"
+  },
+  {
+   "name": "chase-b-amado-t4",
+   "build": [
+    "origin/gpu/peel-b-film"
+   ],
+   "route": "amado?film=1&ride=1&turn=4",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "chase/b/amado-t4.png"
+  },
+  {
+   "name": "chase-b-zavial-beach-t1",
+   "build": [
+    "origin/gpu/peel-b-film"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "chase/b/zavial-beach-t1.png"
+  },
+  {
+   "name": "chase-c-amado-t4",
+   "build": [
+    "origin/gpu/peel-c-film"
+   ],
+   "route": "amado?film=1&ride=1&turn=4",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "chase/c/amado-t4.png"
+  },
+  {
+   "name": "chase-c-zavial-beach-t1",
+   "build": [
+    "origin/gpu/peel-c-film"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "chase/c/zavial-beach-t1.png"
+  },
+  {
+   "name": "chase-d-amado-t4",
+   "build": [
+    "origin/gpu/peel-d-film"
+   ],
+   "route": "amado?film=1&ride=1&turn=4",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "chase/d/amado-t4.png"
+  },
+  {
+   "name": "chase-d-zavial-beach-t1",
+   "build": [
+    "origin/gpu/peel-d-film"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 600,
+    "step": 35
+   },
+   "out": "chase/d/zavial-beach-t1.png"
+  }
+ ]
+}

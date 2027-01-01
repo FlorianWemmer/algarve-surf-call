@@ -1,0 +1,1 @@
+{"type": "wavecheck", "build": ["origin/gpu/peel-base", "origin/gpu/peel-a", "origin/gpu/peel-b", "origin/gpu/peel-c", "origin/gpu/peel-d"]}
