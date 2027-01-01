@@ -1,0 +1,381 @@
+{
+ "note": "Swell backs (cinema critic #1, teal lamp ribbons on unbroken swell backs; gpu/sea-diag-backs off main ac8fb5d). B0 main; B1 the body's height glow flat (deep water is deep at crest and trough); B2 the thin top's light only where the refracted view ray runs flat enough to leave through the far side; B3 the face's tint and its daylight on the face side only (n.z>0); B4 all three. Standard phone views, three from above (pose= pitch, range), desk Arrifana, Zavial +1.0. Raw only, 45 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-diag-backs",
+   "keep": true
+  },
+  {
+   "name": "B0-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=0,0,1,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "B0/phone3/arrifana.png"
+  },
+  {
+   "name": "B0-phone3-amado",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "amado?h=16&backs=0,0,1,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B0/phone3/amado.png"
+  },
+  {
+   "name": "B0-phone3-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=0,0,1,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "B0/phone3/zavial.png"
+  },
+  {
+   "name": "B0-phone3-tonel",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "tonel?h=16&backs=0,0,1,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B0/phone3/tonel.png"
+  },
+  {
+   "name": "B0-above-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "B0/above/arrifana.png"
+  },
+  {
+   "name": "B0-above-amado",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B0/above/amado.png"
+  },
+  {
+   "name": "B0-above-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "B0/above/zavial.png"
+  },
+  {
+   "name": "B0-desk-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=0,0,1,0",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "B0/desk/arrifana.png"
+  },
+  {
+   "name": "B0-seq3-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=0,0,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "B0/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "B1-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=1,0,1,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "B1/phone3/arrifana.png"
+  },
+  {
+   "name": "B1-phone3-amado",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "amado?h=16&backs=1,0,1,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B1/phone3/amado.png"
+  },
+  {
+   "name": "B1-phone3-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=1,0,1,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "B1/phone3/zavial.png"
+  },
+  {
+   "name": "B1-phone3-tonel",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "tonel?h=16&backs=1,0,1,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B1/phone3/tonel.png"
+  },
+  {
+   "name": "B1-above-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=1,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "B1/above/arrifana.png"
+  },
+  {
+   "name": "B1-above-amado",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "amado?h=16&backs=1,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B1/above/amado.png"
+  },
+  {
+   "name": "B1-above-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=1,0,1,0&pose=1.45,1.6",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "B1/above/zavial.png"
+  },
+  {
+   "name": "B1-desk-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=1,0,1,0",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "B1/desk/arrifana.png"
+  },
+  {
+   "name": "B1-seq3-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=1,0,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "B1/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "B2-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=0,1,1,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "B2/phone3/arrifana.png"
+  },
+  {
+   "name": "B2-phone3-amado",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "amado?h=16&backs=0,1,1,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B2/phone3/amado.png"
+  },
+  {
+   "name": "B2-phone3-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=0,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "B2/phone3/zavial.png"
+  },
+  {
+   "name": "B2-phone3-tonel",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "tonel?h=16&backs=0,1,1,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B2/phone3/tonel.png"
+  },
+  {
+   "name": "B2-above-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=0,1,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "B2/above/arrifana.png"
+  },
+  {
+   "name": "B2-above-amado",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "amado?h=16&backs=0,1,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B2/above/amado.png"
+  },
+  {
+   "name": "B2-above-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=0,1,1,0&pose=1.45,1.6",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "B2/above/zavial.png"
+  },
+  {
+   "name": "B2-desk-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=0,1,1,0",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "B2/desk/arrifana.png"
+  },
+  {
+   "name": "B2-seq3-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=0,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "B2/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "B3-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=0,0,1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "B3/phone3/arrifana.png"
+  },
+  {
+   "name": "B3-phone3-amado",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "amado?h=16&backs=0,0,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B3/phone3/amado.png"
+  },
+  {
+   "name": "B3-phone3-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=0,0,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "B3/phone3/zavial.png"
+  },
+  {
+   "name": "B3-phone3-tonel",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "tonel?h=16&backs=0,0,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B3/phone3/tonel.png"
+  },
+  {
+   "name": "B3-above-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=0,0,1,1&pose=1.25,1.3",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "B3/above/arrifana.png"
+  },
+  {
+   "name": "B3-above-amado",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "amado?h=16&backs=0,0,1,1&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B3/above/amado.png"
+  },
+  {
+   "name": "B3-above-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=0,0,1,1&pose=1.45,1.6",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "B3/above/zavial.png"
+  },
+  {
+   "name": "B3-desk-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=0,0,1,1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "B3/desk/arrifana.png"
+  },
+  {
+   "name": "B3-seq3-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=0,0,1,1",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "B3/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "B4-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=1,1,1,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "B4/phone3/arrifana.png"
+  },
+  {
+   "name": "B4-phone3-amado",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "amado?h=16&backs=1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B4/phone3/amado.png"
+  },
+  {
+   "name": "B4-phone3-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "B4/phone3/zavial.png"
+  },
+  {
+   "name": "B4-phone3-tonel",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "tonel?h=16&backs=1,1,1,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B4/phone3/tonel.png"
+  },
+  {
+   "name": "B4-above-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=1,1,1,1&pose=1.25,1.3",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "B4/above/arrifana.png"
+  },
+  {
+   "name": "B4-above-amado",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "amado?h=16&backs=1,1,1,1&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "B4/above/amado.png"
+  },
+  {
+   "name": "B4-above-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=1,1,1,1&pose=1.45,1.6",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "B4/above/zavial.png"
+  },
+  {
+   "name": "B4-desk-arrifana",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "arrifana?h=11&backs=1,1,1,1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "B4/desk/arrifana.png"
+  },
+  {
+   "name": "B4-seq3-zavial",
+   "build": "origin/gpu/sea-diag-backs",
+   "route": "zavial-point?h=15&backs=1,1,1,1",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "B4/seq3/zavial-at+1.0.png"
+  }
+ ]
+}
