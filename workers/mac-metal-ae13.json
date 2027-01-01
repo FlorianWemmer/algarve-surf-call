@@ -2,26 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T15:49:10Z",
- "beat": "2027-01-01T16:04:29Z",
+ "beat": "2027-01-01T16:05:03Z",
  "free_gb": 209,
- "gpu_now": 68,
- "gpu_10min": 44,
+ "gpu_now": 89,
+ "gpu_10min": 48,
  "hold": null,
- "running": [
-  {
-   "id": "007aay-ww-lobes-e2",
-   "since": "2027-01-01T16:00:11Z",
-   "stage": "shaders",
-   "done": 44,
-   "total": 44,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
    "id": "007ld-ww-r7b",
-   "up": 4,
+   "up": 7,
    "parts": 9
   },
   {
@@ -38,6 +28,11 @@
    "id": "007aaz-foam-e2-relief-shore",
    "up": 0,
    "parts": 9
+  },
+  {
+   "id": "007aay-ww-lobes-e2",
+   "up": 0,
+   "parts": 11
   },
   {
    "id": "021-shape-bend",
