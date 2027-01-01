@@ -2,26 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T16:12:09Z",
- "beat": "2027-01-01T16:53:44Z",
+ "beat": "2027-01-01T16:54:20Z",
  "free_gb": 204,
- "gpu_now": 7,
- "gpu_10min": 33,
+ "gpu_now": 8,
+ "gpu_10min": 32,
  "hold": null,
  "running": [],
  "uploading": [
   {
-   "id": "0007-ship-r7o-trial-e3a",
-   "up": 8,
-   "parts": 9
-  },
-  {
-   "id": "007be-far6b-fade-s1",
-   "up": 2,
-   "parts": 4
-  },
-  {
    "id": "007bs-shore-diag",
-   "up": 0,
+   "up": 1,
    "parts": 3
   }
  ],
