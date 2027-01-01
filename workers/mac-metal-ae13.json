@@ -2,32 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:31:19Z",
+ "beat": "2027-01-01T19:36:41Z",
  "free_gb": 185,
- "gpu_now": 84,
- "gpu_10min": 18,
- "hold": null,
- "running": [
+ "gpu_now": 0,
+ "gpu_10min": 20,
+ "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu",
+ "running": [],
+ "uploading": [
   {
    "id": "000-1946-light-v4-morning",
-   "since": "2027-01-01T19:30:48Z",
-   "stage": "pictures",
-   "done": 24,
-   "total": 24,
-   "large": false,
-   "exclusive": false
+   "up": 0,
+   "parts": 3
   },
-  {
-   "id": "007cj2-lip-two-main2",
-   "since": "2027-01-01T19:30:48Z",
-   "stage": "pictures",
-   "done": 8,
-   "total": 32,
-   "large": false,
-   "exclusive": false
-  }
- ],
- "uploading": [
   {
    "id": "007aca-foam-ripe-gate",
    "up": 2,
@@ -47,7 +33,12 @@
    "id": "007aao9-s5",
    "up": 0,
    "parts": 7
+  },
+  {
+   "id": "007cj2-lip-two-main2",
+   "up": 0,
+   "parts": 6
   }
  ],
- "upload_trouble": "git push: error: RPC failed; curl 28 Operation too slow. Less than 1000 bytes/sec transferred the last 90 seconds send-pack: unexpected disconnect while reading sideband packet fatal: the remote end h"
+ "upload_trouble": "git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to github.com port 443 after 7454 ms: Couldn't connect to server"
 }
