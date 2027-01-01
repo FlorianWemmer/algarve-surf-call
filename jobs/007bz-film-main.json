@@ -1,0 +1,112 @@
+{
+ "note": "Wet-sand film on main (gpu/sea-film 3a1119a off main): the soaked film ends at the still water's edge. Main against it at Beliche noon and 11:00 and Amado, phone and desk. Raw only, 12 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-film",
+   "keep": true
+  },
+  {
+   "name": "main-desk-beliche",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "main/desk/beliche.png"
+  },
+  {
+   "name": "main-phone3-beliche",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "main/phone3/beliche.png"
+  },
+  {
+   "name": "main-desk-beliche-11",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "beliche?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "main/desk/beliche-11.png"
+  },
+  {
+   "name": "main-phone3-beliche-11",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "beliche?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "main/phone3/beliche-11.png"
+  },
+  {
+   "name": "main-desk-amado",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "main/desk/amado.png"
+  },
+  {
+   "name": "main-phone3-amado",
+   "build": "43f06bb521bd58b2b87051871eac7d49117147a0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "main/phone3/amado.png"
+  },
+  {
+   "name": "film-desk-beliche",
+   "build": "origin/gpu/sea-film",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "film/desk/beliche.png"
+  },
+  {
+   "name": "film-phone3-beliche",
+   "build": "origin/gpu/sea-film",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "film/phone3/beliche.png"
+  },
+  {
+   "name": "film-desk-beliche-11",
+   "build": "origin/gpu/sea-film",
+   "route": "beliche?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "film/desk/beliche-11.png"
+  },
+  {
+   "name": "film-phone3-beliche-11",
+   "build": "origin/gpu/sea-film",
+   "route": "beliche?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "film/phone3/beliche-11.png"
+  },
+  {
+   "name": "film-desk-amado",
+   "build": "origin/gpu/sea-film",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "film/desk/amado.png"
+  },
+  {
+   "name": "film-phone3-amado",
+   "build": "origin/gpu/sea-film",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "film/phone3/amado.png"
+  }
+ ]
+}
