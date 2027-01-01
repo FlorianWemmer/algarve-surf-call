@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-01T18:50:13Z",
+ "updated": "2027-01-01T18:50:51Z",
  "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T18:50:13Z",
+   "beat": "2027-01-01T18:50:51Z",
    "free_gb": 189,
-   "gpu_now": 20,
-   "gpu_10min": 24,
+   "gpu_now": 40,
+   "gpu_10min": 27,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-1848-light-v1",
-   "since": "2027-01-01T18:47:16Z",
-   "stage": "commit",
-   "done": 31,
-   "total": 31,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "007abx-foam-memory",
    "since": "2027-01-01T18:48:59Z",
@@ -37,26 +27,25 @@
   {
    "id": "000-1850-light-v1m",
    "since": "2027-01-01T18:49:57Z",
+   "stage": "shaders",
+   "done": 3,
+   "total": 3,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007ce-face-ribs",
+   "since": "2027-01-01T18:50:22Z",
    "stage": "pictures",
    "done": 0,
-   "total": 3,
+   "total": 25,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "007ce-face-ribs",
-   "kind": "pictures",
-   "total": 25,
-   "pictures": 24,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "007ch-lip-two-b",
    "kind": "pictures",
@@ -82,13 +71,31 @@
  ],
  "uploading": [
   {
+   "id": "000-1848-light-v1",
+   "up": 3,
+   "parts": 8,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "007cd-parts-hidden",
-   "up": 1,
+   "up": 2,
    "parts": 4,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T18:50:21Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 185,
+   "ok": 31,
+   "total": 31,
+   "result": "31/31 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s",
+   "failed": null,
+   "parts": 8,
+   "uploaded": false,
+   "id": "000-1848-light-v1"
+  },
   {
    "at": "2027-01-01T18:49:56Z",
    "worker": "mac-metal-ae13",
@@ -594,19 +601,6 @@
    "uploaded": true,
    "commit": "79be4bdf65c5115fa97319ece76b59d140c43251",
    "id": "0009b-wavecheck-r7n"
-  },
-  {
-   "at": "2027-01-01T17:37:01Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 141,
-   "ok": 0,
-   "total": 0,
-   "result": "wavecheck, 7 cases",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "3d24dc3279426182cc1d02e7e0dba66a0dfcb9c8",
-   "id": "0009a-wavecheck-bohr"
   }
  ]
 }
