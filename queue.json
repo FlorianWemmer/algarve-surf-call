@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T18:15:38Z",
- "disk_free_gb": 191,
+ "updated": "2027-01-01T18:16:25Z",
+ "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:15:38Z",
-   "free_gb": 191,
-   "gpu_now": 77,
-   "gpu_10min": 20,
+   "beat": "2027-01-01T18:16:25Z",
+   "free_gb": 192,
+   "gpu_now": 1,
+   "gpu_10min": 22,
    "hold": null
   }
  ],
@@ -27,8 +27,8 @@
   {
    "id": "007cc-face-texture",
    "since": "2027-01-01T18:10:38Z",
-   "stage": "pictures",
-   "done": 6,
+   "stage": "shaders",
+   "done": 25,
    "total": 25,
    "large": false,
    "exclusive": false,
@@ -61,7 +61,7 @@
  "uploading": [
   {
    "id": "000-1758-one-seafilm",
-   "up": 1,
+   "up": 2,
    "parts": 7,
    "worker": "mac-metal-ae13"
   },

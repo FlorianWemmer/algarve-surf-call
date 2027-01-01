@@ -1,16 +1,16 @@
 # Render farm
 
-Written 2027-01-01 18:15 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 18:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:15 | 191 GB | 77 %, 20 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:16 | 192 GB | 1 %, 22 % | working |
 
 ## Running (3)
 
 - **007abo-foam-r9k2** 32 of 32, shaders, since 18:09, mac-metal-ae13
-- **007cc-face-texture** 6 of 25, pictures, since 18:10, mac-metal-ae13
+- **007cc-face-texture** 25 of 25, shaders, since 18:10, mac-metal-ae13
 - **007aao2-close-zavial** 6 of 13, pictures, since 18:15, mac-metal-ae13
 
 ## Waiting (1), in order
@@ -19,7 +19,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-1758-one-seafilm: 1 of 7 parts
+- 000-1758-one-seafilm: 2 of 7 parts
 - 000-1804-one-heap: 0 of 7 parts
 - 007ca-light-meter: 1 of 12 parts
 - 007bz-film-main: 0 of 2 parts
@@ -28,6 +28,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 007abs-ww-base-main: 0 of 2 parts
 - 007cb-zavial-sheet-parts: 0 of 3 parts
 - 007cg-lip-two-films: 0 of 4 parts
+- mac-metal-ae13 cannot send: git push: error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408 send-pack: unexpected disconnect while reading sideband packet fatal: the remote end hung up unexpectedly
 
 ## Last 10 finished
 
