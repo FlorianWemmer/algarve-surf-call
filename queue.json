@@ -1,46 +1,41 @@
 {
- "updated": "2027-01-01T19:16:29Z",
+ "updated": "2027-01-01T19:17:31Z",
  "disk_free_gb": 187,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:16:29Z",
+   "beat": "2027-01-01T19:17:31Z",
    "free_gb": 187,
-   "gpu_now": 30,
-   "gpu_10min": 35,
-   "hold": null
+   "gpu_now": 0,
+   "gpu_10min": 32,
+   "hold": "no claims: claude/farm-state cannot be written"
   }
  ],
- "running": [
-  {
-   "id": "007cq-arrifana-dbg14",
-   "since": "2027-01-01T19:16:03Z",
-   "stage": "pictures",
-   "done": 2,
-   "total": 2,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [
   {
-   "id": "007fb-foamlook-2",
-   "up": 6,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007aao8-dbg",
+   "id": "007cq-arrifana-dbg14",
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T19:16:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 28,
+   "ok": 2,
+   "total": 2,
+   "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 2.6 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "007cq-arrifana-dbg14"
+  },
   {
    "at": "2027-01-01T19:15:17Z",
    "worker": "mac-metal-ae13",
@@ -50,7 +45,8 @@
    "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "1ee0be76d6d82527ae4ccc1fbb6386b00f3d52f4",
    "id": "007aao8-dbg"
   },
   {
@@ -62,7 +58,8 @@
    "result": "60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.4 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "9b32ebdfb1edf4d6ef842ae45c88a01f79b653dd",
    "id": "007fb-foamlook-2"
   },
   {
@@ -545,19 +542,6 @@
    "uploaded": true,
    "commit": "4a96411d2b4ba1cb4e7a06ccc8f84cc73c28b5f8",
    "id": "000-1804-one-heap"
-  },
-  {
-   "at": "2027-01-01T18:10:55Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 41,
-   "ok": 24,
-   "total": 24,
-   "result": "24/24 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "d7505b9661b2c593964bda2dcc5287b3273cc228",
-   "id": "007cb-zavial-sheet-parts"
   }
  ]
 }

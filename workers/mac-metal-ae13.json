@@ -2,33 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:16:29Z",
+ "beat": "2027-01-01T19:17:31Z",
  "free_gb": 187,
- "gpu_now": 30,
- "gpu_10min": 35,
- "hold": null,
- "running": [
-  {
-   "id": "007cq-arrifana-dbg14",
-   "since": "2027-01-01T19:16:03Z",
-   "stage": "pictures",
-   "done": 2,
-   "total": 2,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "gpu_now": 0,
+ "gpu_10min": 32,
+ "hold": "no claims: claude/farm-state cannot be written",
+ "running": [],
  "uploading": [
   {
-   "id": "007fb-foamlook-2",
-   "up": 6,
-   "parts": 7
-  },
-  {
-   "id": "007aao8-dbg",
+   "id": "007cq-arrifana-dbg14",
    "up": 0,
    "parts": 1
   }
  ],
- "upload_trouble": "git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Recv failure: Can't assign requested address"
+ "upload_trouble": null
 }
