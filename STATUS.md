@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:00 | 21:36 | 182 GB | 39 %, 30 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:00 | 21:36 | 182 GB | 37 %, 32 % | PAUSE: update of farm.py |
 
 ## Running (1)
 
@@ -17,14 +17,14 @@ Nothing.
 
 ## Pictures going up
 
-- 007acc-foam-lean-small: 1 of 2 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 007cv2-wavecheck-back | 01-01 21:36 | 11 s | wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first | yes |
-| 007acc-foam-lean-small | 01-01 21:35 | 3 s | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 6.0 s | not yet |
+| 007acc-foam-lean-small | 01-01 21:35 | 3 s | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 6.0 s | yes |
 | 007cl-mirror-diag | 01-01 21:34 | 67 s | 10/10 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | yes |
 | 000-2131-ride-grade-translate | 01-01 21:27 | 95 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
 | 007ck-swell-backs | 01-01 21:09 | 2 min | 46/46 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s | yes |

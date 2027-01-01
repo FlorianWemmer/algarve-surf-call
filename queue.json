@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01T21:36:23Z",
+ "updated": "2027-01-01T21:36:55Z",
  "disk_free_gb": 182,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:36:23Z",
+   "beat": "2027-01-01T21:36:55Z",
    "free_gb": 182,
-   "gpu_now": 39,
-   "gpu_10min": 30,
-   "hold": null
+   "gpu_now": 37,
+   "gpu_10min": 32,
+   "hold": "PAUSE: update of farm.py"
   }
  ],
  "running": [
@@ -26,14 +26,7 @@
   }
  ],
  "waiting": [],
- "uploading": [
-  {
-   "id": "007acc-foam-lean-small",
-   "up": 1,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T21:36:09Z",
@@ -57,7 +50,8 @@
    "result": "11/11 ok, JOBS 6, adapter apple/metal-3, render mean 6.0 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "b1243594d44a110703ac3e87a809e25536c02860",
    "id": "007acc-foam-lean-small"
   },
   {
