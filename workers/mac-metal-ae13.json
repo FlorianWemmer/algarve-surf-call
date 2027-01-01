@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:58:20Z",
+ "beat": "2027-01-01T23:58:57Z",
  "free_gb": 150,
- "gpu_now": 31,
- "gpu_10min": 51,
+ "gpu_now": 25,
+ "gpu_10min": 54,
  "hold": null,
  "running": [
   {
@@ -30,7 +30,7 @@
    "id": "000-0-1-0000-tube-under",
    "since": "2027-01-01T23:53:10Z",
    "stage": "pictures",
-   "done": 19,
+   "done": 27,
    "total": 37,
    "large": false,
    "exclusive": false
@@ -45,15 +45,6 @@
    "exclusive": false
   },
   {
-   "id": "000-0-1-2351-ride-films-after",
-   "since": "2027-01-01T23:55:43Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-0-0-235600-xl-lip-colour-m",
    "since": "2027-01-01T23:56:39Z",
    "stage": "shaders",
@@ -61,22 +52,21 @@
    "total": 1,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-1-2355-early-approach",
+   "since": "2027-01-01T23:58:43Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 90,
+   "large": true,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0-1-2336-reform-lull",
-   "up": 145,
-   "parts": 149
-  },
-  {
-   "id": "000-0-1-2342-lip-arc-cav",
-   "up": 0,
-   "parts": 8
-  },
-  {
    "id": "000-0-1-2350-lip-curtain",
-   "up": 0,
+   "up": 3,
    "parts": 10
   },
   {
@@ -123,6 +113,11 @@
    "id": "000-0-1-2331-foamlook-grazing",
    "up": 0,
    "parts": 18
+  },
+  {
+   "id": "000-0-1-2351-ride-films-after",
+   "up": 0,
+   "parts": 5
   }
  ],
  "upload_trouble": null
