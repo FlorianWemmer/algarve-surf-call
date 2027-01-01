@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/sea-seethrough): f635dd60",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-sea-seethrough", "keep": true}
+ ]
+}
