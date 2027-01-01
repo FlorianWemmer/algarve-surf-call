@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:29:52Z",
- "disk_free_gb": 160,
+ "updated": "2027-01-01T23:30:28Z",
+ "disk_free_gb": 157,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:29:52Z",
-   "free_gb": 160,
-   "gpu_now": 90,
-   "gpu_10min": 66,
+   "beat": "2027-01-01T23:30:28Z",
+   "free_gb": 157,
+   "gpu_now": 98,
+   "gpu_10min": 67,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "000-0-1-2321-reform-gate",
    "since": "2027-01-01T23:18:14Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 65,
    "total": 65,
    "large": true,
@@ -27,30 +27,10 @@
   {
    "id": "000-0-2259-shoulder-ease",
    "since": "2027-01-01T23:18:35Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 80,
    "total": 80,
    "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-2259z-foamlook-rhythm",
-   "since": "2027-01-01T23:18:40Z",
-   "stage": "shaders",
-   "done": 112,
-   "total": 112,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-0-232224-xl-sea-rider-smear",
-   "since": "2027-01-01T23:24:49Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
@@ -68,36 +48,34 @@
    "id": "000-0-1-2250-cinema-frame2",
    "since": "2027-01-01T23:28:02Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 20,
    "total": 28,
    "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2302-cinema-shore3",
+   "since": "2027-01-01T23:30:15Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2318-peel-c-gate",
+   "since": "2027-01-01T23:30:18Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 66,
+   "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-2302-cinema-shore3",
-   "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-0-1-2318-peel-c-gate",
-   "kind": "pictures",
-   "total": 66,
-   "pictures": 64,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-1-2325-lip-arc",
    "kind": "pictures",
@@ -209,17 +187,6 @@
    ]
   },
   {
-   "id": "000-2247-aerial-beliche",
-   "kind": "pictures",
-   "total": 112,
-   "pictures": 112,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "000-2310-barrel-ref-fine",
    "kind": "other",
    "total": 11,
@@ -299,6 +266,32 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T23:30:15Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 695,
+   "ok": 112,
+   "total": 112,
+   "result": "112/112 ok, JOBS 6, adapter apple/metal-3, render mean 8.0 s",
+   "failed": null,
+   "parts": 6,
+   "uploaded": true,
+   "commit": "bfd24a253a576805008d7e0e51bf27a3b3ff1473",
+   "id": "000-0-2259z-foamlook-rhythm"
+  },
+  {
+   "at": "2027-01-01T23:30:10Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 321,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "8394197c97558bb697f4e4211db9c5d080109c94",
+   "id": "000-0-0-232224-xl-sea-rider-smear"
+  },
   {
    "at": "2027-01-01T23:28:01Z",
    "worker": "mac-metal-ae13",
@@ -792,32 +785,6 @@
    "uploaded": true,
    "commit": "01c30b2bf854a8dca2b215b9cbf523a771078b8a",
    "id": "007cr-face-chop4-gate"
-  },
-  {
-   "at": "2027-01-01T22:12:18Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 306,
-   "ok": 191,
-   "total": 191,
-   "result": "191/191 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
-   "failed": null,
-   "parts": 33,
-   "uploaded": true,
-   "commit": "8d55402fe673b6d347a62e75074c20b3d6c9d162",
-   "id": "007dl-lip-wide"
-  },
-  {
-   "at": "2027-01-01T22:07:05Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 442,
-   "ok": 10,
-   "total": 12,
-   "result": "10/12 ok, JOBS 6, adapter apple/metal-3, render mean 36.5 s",
-   "failed": "run.js rc=1 (results.json written; see logs/)",
-   "parts": 3,
-   "uploaded": true,
-   "commit": "8e119d776c7d53482bd3d57c40190e8308c845fd",
-   "id": "000-2205-ride-grade-m-films"
   }
  ]
 }
