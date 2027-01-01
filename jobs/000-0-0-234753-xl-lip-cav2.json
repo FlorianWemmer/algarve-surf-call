@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/lip-cav2): d64bf896",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-lip-cav2", "keep": true}
+ ]
+}
