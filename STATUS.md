@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-01 23:12 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 23:13 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:12 | 170 GB | 36 %, 63 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:13 | 170 GB | 56 %, 62 % | working |
 
 ## Running (6)
 
@@ -13,7 +13,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-1-2248-lip-crater** 40 of 40, pictures, since 23:08, mac-metal-ae13
 - **000-0-1-2249-lip-cavity** 33 of 35, pictures, since 23:08, mac-metal-ae13
 - **000-0-1-2308-reform-track** 4 of 4, pictures, since 23:09, mac-metal-ae13
-- **000-0-1-2312-lip-cav2** 0 of 35, pictures, since 23:09, mac-metal-ae13
+- **000-0-1-2312-lip-cav2** 3 of 35, pictures, since 23:09, mac-metal-ae13
 - **000-0-2258-aerial-v2** 0 of 133 LARGE, pictures, since 23:11, mac-metal-ae13
 
 ## Waiting (14), in order
@@ -35,7 +35,6 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-2233-peel-chase: 50 of 65 parts
 - 000-0-2250-shoulder-film: 0 of 24 parts
 - 000-0-2252-shoulder-gate: 0 of 6 parts
 - 000-0-2246-aerial-film: 13 of 15 parts
@@ -50,7 +49,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 000-0-0-225757-xl-sea-seethrough | 01-01 23:09 | 2 min | 1/1 ok, JOBS 6, adapter ?/? | not yet |
 | 000-0-225757-xl-sea-seethrough | 01-01 23:09 | 4 min | 1/1 ok, JOBS 6, adapter ?/? | not yet |
 | 000-0-2250-shoulder-film | 01-01 23:08 | 10 min | 6/6 ok, JOBS 6, adapter apple/metal-3, render mean 40.3 s | not yet |
-| 000-0-2233-peel-chase | 01-01 23:08 | 10 min | run.js rc=1 (results.json written; see logs/) | not yet |
+| 000-0-2233-peel-chase | 01-01 23:08 | 10 min | run.js rc=1 (results.json written; see logs/) | yes |
 | 000-0-2246-aerial-film | 01-01 23:07 | 2 min | 8/8 ok, JOBS 6, adapter apple/metal-3, render mean 34.6 s | not yet |
 | 000-0-2249-lcol-sea | 01-01 23:04 | 7 min | 184/184 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s | yes |
 | 000-0-2230-aerial-lines | 01-01 23:04 | 5 min | 210/210 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s | yes |

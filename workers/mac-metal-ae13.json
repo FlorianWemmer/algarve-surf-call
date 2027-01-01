@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:12:32Z",
+ "beat": "2027-01-01T23:13:11Z",
  "free_gb": 170,
- "gpu_now": 36,
- "gpu_10min": 63,
+ "gpu_now": 56,
+ "gpu_10min": 62,
  "hold": null,
  "running": [
   {
@@ -48,7 +48,7 @@
    "id": "000-0-1-2312-lip-cav2",
    "since": "2027-01-01T23:09:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 35,
    "large": false,
    "exclusive": false
@@ -64,11 +64,6 @@
   }
  ],
  "uploading": [
-  {
-   "id": "000-0-2233-peel-chase",
-   "up": 50,
-   "parts": 65
-  },
   {
    "id": "000-0-2250-shoulder-film",
    "up": 0,
