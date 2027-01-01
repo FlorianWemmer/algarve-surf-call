@@ -1,0 +1,19 @@
+{
+ "date": "2027-01-01",
+ "from": "07:49",
+ "to": "07:51",
+ "spot": "amado",
+ "shape": "mixed",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "waves_seen": 4,
+ "waves_closed": 1,
+ "waves_open": 1,
+ "lip": "throwing",
+ "notes": "Blind reader, camera turning and zooming. Size not logged: nobody out, by eye about 2 m (1.4 to 3.0). Long heavy lines, offshore spray off the lips. One peeled right to left in the picture about 5 s, one closed from both ends in about 3 s, outer break hidden in spray haze.",
+ "by": "Florian",
+ "predicted_m": 3.63,
+ "model_m": 3.8
+}

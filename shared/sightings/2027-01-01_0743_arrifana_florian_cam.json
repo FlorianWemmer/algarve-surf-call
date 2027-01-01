@@ -1,0 +1,21 @@
+{
+ "date": "2027-01-01",
+ "from": "07:43",
+ "to": "07:48",
+ "spot": "arrifana",
+ "shape": "closing",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "waves_seen": 8,
+ "waves_closed": 6,
+ "waves_open": 1,
+ "wave_s": 16.5,
+ "lip": "throwing",
+ "short": "Live 07:45, before high tide: 6 of 7 clear waves closing, nobody out.",
+ "notes": "Blind reader, first light before sunrise. Size not logged: nobody in the water, geometry and foam only gave 2.0 m (1.5 to 3.0), which reads too big on this camera. 4 closing were sets, 2 waves in between that peaked in the middle and closed both ways (15-20 m/s along the crest). The one open was the last set wave at 07:47, south shoulder about 4 s, borderline. Whole bay white water about 200 m wide; sets of 3-4 lines. watch.js 272 s: south line 16.5 s (sure 0.40), the others mostly foam.",
+ "by": "Florian",
+ "predicted_m": 2.7,
+ "model_m": 2.66
+}

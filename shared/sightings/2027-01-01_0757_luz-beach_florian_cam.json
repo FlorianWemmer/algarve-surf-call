@@ -1,0 +1,16 @@
+{
+ "date": "2027-01-01",
+ "from": "07:57",
+ "to": "07:57",
+ "spot": "luz-beach",
+ "face_m": 0.4,
+ "approx": true,
+ "source": "cam",
+ "reader": "blind",
+ "crowd": 0,
+ "short": "07:57, before high tide: small, about 0.4 m, glassy, nobody out.",
+ "notes": "Blind reader, Windy still, by a walker at the waterline, 0.4 +-0.2 m. Thin swell lines, small wash over the low flats and ledge, no shore dump. 1 h 13 before high tide (09:10). 07:47 picture faced away from the surf.",
+ "by": "Florian",
+ "predicted_m": 0.93,
+ "model_m": 0.98
+}

@@ -1,0 +1,16 @@
+{
+ "date": "2027-01-01",
+ "from": "07:57",
+ "to": "07:57",
+ "spot": "meia-praia",
+ "face_m": 0.3,
+ "approx": true,
+ "dumps": true,
+ "source": "cam",
+ "reader": "blind",
+ "crowd": 0,
+ "notes": "Blind reader, Windy still (west end only), by a person at the waterline, 0.3 +-0.2 m, glassy. 07:37 picture shows a small dump onto the sand.",
+ "by": "Florian",
+ "predicted_m": 0.69,
+ "model_m": 0.7
+}

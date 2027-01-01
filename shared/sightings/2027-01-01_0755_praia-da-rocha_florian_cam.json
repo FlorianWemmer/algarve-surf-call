@@ -1,0 +1,17 @@
+{
+ "date": "2027-01-01",
+ "from": "07:55",
+ "to": "07:55",
+ "spot": "praia-da-rocha",
+ "face_m": 0.3,
+ "approx": true,
+ "dumps": true,
+ "source": "cam",
+ "reader": "blind",
+ "crowd": 0,
+ "short": "07:55, before high tide: tiny, about 0.3 m, thin shore break, glassy.",
+ "notes": "Blind reader, Windy still, by people at the waterline (3-4 px, weak), 0.3 +-0.2 m. Thin lines, slight shore break. 1 h 15 before high tide (09:10).",
+ "by": "Florian",
+ "predicted_m": 1.1,
+ "model_m": 1.04
+}

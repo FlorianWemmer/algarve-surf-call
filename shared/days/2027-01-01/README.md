@@ -26,3 +26,11 @@ Tide: low 02:50 (1.4 m), high 09:10 (2.7 m), low 15:35 (1.3 m), high 21:50 (2.6 
 ## What we saw
 
 Nothing logged yet.
+
+## What the webcams showed
+
+- **Arrifana** 07:43–07:48: size not noted; total close-out; lip throwing, 0 surfers. Blind reader, first light before sunrise. Size not logged: nobody in the water, geometry and foam only gave 2.0 m (1.5 to 3.0), which reads too big on this camera. 4 closing were sets, 2 waves in between that peaked in the middle and closed both ways (15-20 m/s along the crest). The one open was the last set wave at 07:47, south shoulder about 4 s, borderline. Whole bay white water about 200 m wide; sets of 3-4 lines. watch.js 272 s: south line 16.5 s (sure 0.40), the others mostly foam.
+- **Amado** 07:49–07:51: size not noted; some close-outs; lip throwing, 0 surfers. Blind reader, camera turning and zooming. Size not logged: nobody out, by eye about 2 m (1.4 to 3.0). Long heavy lines, offshore spray off the lips. One peeled right to left in the picture about 5 s, one closed from both ends in about 3 s, outer break hidden in spray haze.
+- **Praia da Rocha** 07:55–07:55: 0.3 m seen, 1.1 m forecast (estimated); 0 surfers. Blind reader, Windy still, by people at the waterline (3-4 px, weak), 0.3 +-0.2 m. Thin lines, slight shore break. 1 h 15 before high tide (09:10).
+- **Luz** 07:57–07:57: 0.4 m seen, 0.9 m forecast (estimated); 0 surfers. Blind reader, Windy still, by a walker at the waterline, 0.4 +-0.2 m. Thin swell lines, small wash over the low flats and ledge, no shore dump. 1 h 13 before high tide (09:10). 07:47 picture faced away from the surf.
+- **Meia Praia** 07:57–07:57: 0.3 m seen, 0.7 m forecast (estimated); 0 surfers. Blind reader, Windy still (west end only), by a person at the waterline, 0.3 +-0.2 m, glassy. 07:37 picture shows a small dump onto the sand.
