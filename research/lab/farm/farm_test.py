@@ -304,6 +304,14 @@ def case_network():
     until("all up", lambda: b.up("007a", "007b", "0002-ship")); b.complete("007a", "007b", "0002-ship"); o = [re.search(r"Renders: (\S+)", m)[1] for m in b.log() if "Renders" in m]
     assert o[0] == "0002-ship" and o[-1] == "007b", f"the ship candidate goes up first, then in order: {o}"; assert len(n.read_text().split()) == 4 and [b.starts().count(i) for i in ("007a", "007b")] == [1, 1]
 
+def case_uporder():
+    """ORDER on the jobs branch says whose pictures go up first, also between two parts of another file."""
+    b = Bed("uporder", CHUNK=900, FILES=1); w = b.worker(); hook = b.remote / "hooks/pre-receive"; stop = b.dir / "stop"; stop.write_text("")
+    hook.write_text(f'#!/bin/bash\nread a b ref; [ "$ref" = refs/heads/{farm.RENDERS} ] && [ -e "{stop}" ] && exit 1; exit 0\n'); hook.chmod(0o755)
+    b.jobs(**{"0001-ship": 2, "007a": 2, "007b": 2, "007c": 1}); w.start(); until("all rendered", lambda: {"0001-ship", "007a", "007b", "007c"} <= set(w.done()))
+    b.put(farm.QUEUE, {"ORDER": "# what matters now\n007c.json\nnot-there\n007b  # then this\n"}); time.sleep(1.5); stop.unlink(); until("all up", lambda: b.up("0001-ship", "007a", "007b", "007c"))
+    b.complete("0001-ship", "007a", "007b", "007c"); o = list(dict.fromkeys(re.search(r"Renders: (\S+)", m)[1] for m in b.log() if "Renders" in m)); assert o == ["007c", "007b", "0001-ship", "007a"], o
+
 def case_weak():
     """A line too weak for a whole part: it goes up in pieces, complete, and "last part" is said only at the end."""
     b = Bed("weak", CHUNK=10**7); w = b.worker(); hook = b.remote / "hooks/pre-receive"

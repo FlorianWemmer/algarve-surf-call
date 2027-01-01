@@ -37,7 +37,8 @@ translations, run.js, shaders onto their branches, commit, done. run.js takes br
     after a longer wait, then FAILED.txt. While the machine itself is unwell (disk under MIN_GB, no network, Chrome does not
     start in a test) nothing starts and no try counts.
   - Results are committed without a checkout of the pictures (git fast-import) and go up in parts of about 8 MB, results.json,
-    metrics.json and the contact sheet in the first, ship candidates before the others. The last part's commit says "last part".
+    metrics.json and the contact sheet in the first. The last part's commit says "last part". First go the ids in the file ORDER
+    on claude/gpu-jobs (one per line; anybody who queues jobs may write it), then ship candidates, then the others.
 
 Settings: a file of that name in ~/surf-gpu-tools (read again every time), else the environment, else the default:
   FILES 4      job files at once                      JOBS 6       pictures at once per file (run.js)
@@ -567,13 +568,21 @@ class Uploads:
     thread puts them on top of claude/mac-renders, one push per part. Nothing is ever rebased. On a weak line a push of 8 MB
     takes so long that GitHub ends it (HTTP 408, 1 Jan 2027, 18:04 to 18:36): after a failure a part goes up in pieces, each
     half as large as the one that failed, down to single files, and in larger ones again once they go through quickly."""
-    def __init__(self, farm): self.farm, self.mu, self.fails, self.down, self.share = farm, threading.RLock(), 0, None, 1.0
+    def __init__(self, farm): self.farm, self.mu, self.fails, self.down, self.share, self.seen = farm, threading.RLock(), 0, None, 1.0, (None, "")
 
     def refs(self, id): return f"refs/farm/out/{id.replace('.', '_')}/"       # a dot at some places is no valid ref
 
+    def order(self):
+        """What goes up first: the ids in the file ORDER of this machine (~/surf-gpu-tools), then those in ORDER on claude/gpu-jobs,
+        one per line, # for remarks. Anybody who queues jobs may write the second one. Everything else follows as before."""
+        tip = rev(f"origin/{QUEUE}")
+        if self.seen[0] != tip: self.seen = tip, (show(f"{tip}:ORDER") or "") if tip else ""
+        ids = [l.split("#")[0].strip().removesuffix(".json") for l in ((read(T / "ORDER") or "") + "\n" + self.seen[1]).splitlines()]
+        return {id: i for i, id in reversed(list(enumerate(i for i in ids if i)))}
+
     def waiting(self):
-        found = [(read_json(p), p) for p in (S / "spool").glob("*.json")]
-        return sorted(((m, p) for m, p in found if isinstance(m, dict) and m.get("parts")), key=lambda x: (x[0]["id"][:3], x[0]["at"], x[0]["id"]))
+        found, first = [(read_json(p), p) for p in (S / "spool").glob("*.json")], self.order()
+        return sorted(((m, p) for m, p in found if isinstance(m, dict) and m.get("parts")), key=lambda x: (first.get(x[0]["id"], len(first)), x[0]["id"][:3], x[0]["at"], x[0]["id"]))
 
     def add(self, id, out, run=None):
         what, where = summary(out), "the Mac's GPU" if self.farm.kind == "metal" else f"{self.farm.worker} ({self.farm.kind})"
