@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01T19:52:13Z",
+ "updated": "2027-01-01T19:52:45Z",
  "disk_free_gb": 185,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:52:13Z",
+   "beat": "2027-01-01T19:52:45Z",
    "free_gb": 185,
    "gpu_now": 0,
    "gpu_10min": 0,
-   "hold": "no claims: claude/farm-state cannot be written"
+   "hold": null
   }
  ],
  "running": [],

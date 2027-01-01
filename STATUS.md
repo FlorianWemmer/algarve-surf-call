@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:52 | 185 GB | 0 %, 0 % | no claims: claude/farm-state cannot be written |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:52 | 185 GB | 0 %, 0 % | idle |
 
 ## Running (0)
 
@@ -25,7 +25,6 @@ Nothing.
 - 007aao9-s5: 0 of 7 parts
 - 007cj2-lip-two-main2: 0 of 6 parts
 - 007fc-foamlook-3: 0 of 7 parts
-- mac-metal-ae13 cannot send: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 90 seconds
 
 ## Last 10 finished
 
