@@ -1,0 +1,17 @@
+{
+ "jobs": [
+  {
+   "build": "34c0b732581065338c43b0b9e453a7ea79406f62",
+   "name": "v1-arr",
+   "out": "arr-v1.png",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 600,
+   "step": 16.67,
+   "trace": true,
+   "raw": true
+  }
+ ]
+}

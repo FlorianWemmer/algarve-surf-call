@@ -1,0 +1,17 @@
+{
+ "jobs": [
+  {
+   "build": "1daea780fa77e5a14facff708348509bffcdaace",
+   "name": "v2-ama",
+   "out": "ama-v2.png",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 600,
+   "step": 16.67,
+   "trace": true,
+   "raw": true
+  }
+ ]
+}
