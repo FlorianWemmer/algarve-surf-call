@@ -1,0 +1,200 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/lip-span",
+   "origin/gpu/lip-tube3"
+  ]
+ },
+ "jobs": [
+  {
+   "name": "tonel16-default",
+   "build": "origin/gpu/lip-span",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "span/tonel16-default-lip-span.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "tonel16-at-3.00",
+   "build": "origin/gpu/lip-span",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "span/tonel16-at-3.00-lip-span.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": -3.0
+  },
+  {
+   "name": "tonel16-at-2.00",
+   "build": "origin/gpu/lip-span",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "span/tonel16-at-2.00-lip-span.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": -2.0
+  },
+  {
+   "name": "tonel16-at-1.00",
+   "build": "origin/gpu/lip-span",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "span/tonel16-at-1.00-lip-span.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": -1.0
+  },
+  {
+   "name": "arrifana11-at-0.00",
+   "build": "origin/gpu/lip-span",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "span/arrifana11-at-0.00-lip-span.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": 0
+  },
+  {
+   "name": "arrifana11-at-1.50",
+   "build": "origin/gpu/lip-span",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "span/arrifana11-at-1.50-lip-span.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": -1.5
+  },
+  {
+   "name": "amado16-at-4.00",
+   "build": "origin/gpu/lip-span",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "span/amado16-at-4.00-lip-span.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": -4.0
+  },
+  {
+   "name": "amado16-at-2.25",
+   "build": "origin/gpu/lip-span",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "span/amado16-at-2.25-lip-span.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": -2.25
+  },
+  {
+   "name": "tonel16-default",
+   "build": "origin/gpu/lip-tube3",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "span/tonel16-default-lip-tube3.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true
+  },
+  {
+   "name": "tonel16-at-3.00",
+   "build": "origin/gpu/lip-tube3",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "span/tonel16-at-3.00-lip-tube3.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": -3.0
+  },
+  {
+   "name": "tonel16-at-2.00",
+   "build": "origin/gpu/lip-tube3",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "span/tonel16-at-2.00-lip-tube3.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": -2.0
+  },
+  {
+   "name": "tonel16-at-1.00",
+   "build": "origin/gpu/lip-tube3",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "span/tonel16-at-1.00-lip-tube3.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": -1.0
+  },
+  {
+   "name": "arrifana11-at-0.00",
+   "build": "origin/gpu/lip-tube3",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "span/arrifana11-at-0.00-lip-tube3.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": 0
+  },
+  {
+   "name": "arrifana11-at-1.50",
+   "build": "origin/gpu/lip-tube3",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "span/arrifana11-at-1.50-lip-tube3.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": -1.5
+  },
+  {
+   "name": "amado16-at-4.00",
+   "build": "origin/gpu/lip-tube3",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "span/amado16-at-4.00-lip-tube3.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": -4.0
+  },
+  {
+   "name": "amado16-at-2.25",
+   "build": "origin/gpu/lip-tube3",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "span/amado16-at-2.25-lip-tube3.png",
+   "size": "390x844",
+   "frames": 2,
+   "step": 400,
+   "raw": true,
+   "at": -2.25
+  }
+ ]
+}
