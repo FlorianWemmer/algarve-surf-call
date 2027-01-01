@@ -1,0 +1,220 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "fq-desk-amado-at-6.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&fq=1",
+   "clock": "2026-12-31T16:30",
+   "at": -6.0,
+   "size": "1440x900",
+   "out": "fq/desk/amado-at-6.0.png"
+  },
+  {
+   "name": "fq-desk-amado-at-3.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&fq=1",
+   "clock": "2026-12-31T16:30",
+   "at": -3.0,
+   "size": "1440x900",
+   "out": "fq/desk/amado-at-3.0.png"
+  },
+  {
+   "name": "fq-desk-amado-at+0.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&fq=1",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "size": "1440x900",
+   "out": "fq/desk/amado-at+0.0.png"
+  },
+  {
+   "name": "fq-phone-amado-at+0.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&fq=1",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "fq/seq/amado-phone-at+0.0.png"
+  },
+  {
+   "name": "fqdrops0-desk-amado-at-6.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&drops=0&fq=1",
+   "clock": "2026-12-31T16:30",
+   "at": -6.0,
+   "size": "1440x900",
+   "out": "fqdrops0/desk/amado-at-6.0.png"
+  },
+  {
+   "name": "fqdrops0-desk-amado-at-3.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&drops=0&fq=1",
+   "clock": "2026-12-31T16:30",
+   "at": -3.0,
+   "size": "1440x900",
+   "out": "fqdrops0/desk/amado-at-3.0.png"
+  },
+  {
+   "name": "fqdrops0-desk-amado-at+0.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&drops=0&fq=1",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "size": "1440x900",
+   "out": "fqdrops0/desk/amado-at+0.0.png"
+  },
+  {
+   "name": "fqdrops0-phone-amado-at+0.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&drops=0&fq=1",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "fqdrops0/seq/amado-phone-at+0.0.png"
+  },
+  {
+   "name": "fqclock0-desk-amado-at-6.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&clock=0&fq=1",
+   "clock": "2026-12-31T16:30",
+   "at": -6.0,
+   "size": "1440x900",
+   "out": "fqclock0/desk/amado-at-6.0.png"
+  },
+  {
+   "name": "fqclock0-desk-amado-at-3.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&clock=0&fq=1",
+   "clock": "2026-12-31T16:30",
+   "at": -3.0,
+   "size": "1440x900",
+   "out": "fqclock0/desk/amado-at-3.0.png"
+  },
+  {
+   "name": "fqclock0-desk-amado-at+0.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&clock=0&fq=1",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "size": "1440x900",
+   "out": "fqclock0/desk/amado-at+0.0.png"
+  },
+  {
+   "name": "fqclock0-phone-amado-at+0.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&clock=0&fq=1",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "fqclock0/seq/amado-phone-at+0.0.png"
+  },
+  {
+   "name": "plain-desk-amado-at-6.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5",
+   "clock": "2026-12-31T16:30",
+   "at": -6.0,
+   "size": "1440x900",
+   "out": "plain/desk/amado-at-6.0.png"
+  },
+  {
+   "name": "plain-desk-amado-at-3.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5",
+   "clock": "2026-12-31T16:30",
+   "at": -3.0,
+   "size": "1440x900",
+   "out": "plain/desk/amado-at-3.0.png"
+  },
+  {
+   "name": "plain-desk-amado-at+0.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "size": "1440x900",
+   "out": "plain/desk/amado-at+0.0.png"
+  },
+  {
+   "name": "plain-phone-amado-at+0.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "plain/seq/amado-phone-at+0.0.png"
+  },
+  {
+   "name": "drops0-desk-amado-at-6.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&drops=0",
+   "clock": "2026-12-31T16:30",
+   "at": -6.0,
+   "size": "1440x900",
+   "out": "drops0/desk/amado-at-6.0.png"
+  },
+  {
+   "name": "drops0-desk-amado-at-3.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&drops=0",
+   "clock": "2026-12-31T16:30",
+   "at": -3.0,
+   "size": "1440x900",
+   "out": "drops0/desk/amado-at-3.0.png"
+  },
+  {
+   "name": "drops0-desk-amado-at+0.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&drops=0",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "size": "1440x900",
+   "out": "drops0/desk/amado-at+0.0.png"
+  },
+  {
+   "name": "drops0-phone-amado-at+0.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&drops=0",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "drops0/seq/amado-phone-at+0.0.png"
+  },
+  {
+   "name": "born0-desk-amado-at-6.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&born=0",
+   "clock": "2026-12-31T16:30",
+   "at": -6.0,
+   "size": "1440x900",
+   "out": "born0/desk/amado-at-6.0.png"
+  },
+  {
+   "name": "born0-desk-amado-at-3.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&born=0",
+   "clock": "2026-12-31T16:30",
+   "at": -3.0,
+   "size": "1440x900",
+   "out": "born0/desk/amado-at-3.0.png"
+  },
+  {
+   "name": "born0-desk-amado-at+0.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&born=0",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "size": "1440x900",
+   "out": "born0/desk/amado-at+0.0.png"
+  },
+  {
+   "name": "born0-phone-amado-at+0.0",
+   "build": "origin/gpu/foam-r9b-trial",
+   "route": "amado?h=16&ripe=1&lmax=.5&born=0",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "out": "born0/seq/amado-phone-at+0.0.png"
+  }
+ ]
+}
