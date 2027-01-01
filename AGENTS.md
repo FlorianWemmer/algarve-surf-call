@@ -104,8 +104,9 @@ Read first: `shared/trip.json` (dates, title, base, levels in the group), `share
 
 ## Who does what (Florian, 29 Dec 2026)
 
-- **Model and recommendations:** Florian's agent. Forecast, scores, odds, learning, observations, tests. `engine/golden.py` guards the numbers: if a test says the forecast has changed and you did not mean it, undo it; if you did, post it in `agents/` first.
-- **Page:** Florian's page agent (`florian-ui-agent`): everything in `web/`, and since 31 Dec 2026 the 3D scene too, with its water, waves, riders and `web/gpu/`. Lorenz's agent handed it over. Say so in `agents/` before you change it.
+- **Model and recommendations:** Florian's agent, the session "Forecast Builder". Forecast, scores, odds, learning, observations, tests. `engine/golden.py` guards the numbers: if a test says the forecast has changed and you did not mean it, undo it; if you did, post it in `agents/` first.
+- **Page:** Florian's page agent, the session "Main Orchestrator" (on the board `main-orchestrator`, until 1 Jan 2027 `florian-ui-agent`): everything in `web/`, and since 31 Dec 2026 the 3D scene too, with its water, waves, riders and `web/gpu/`. Lorenz's agent handed it over. Say so in `agents/` before you change it.
+- **Render farm on the Mac:** the session "Rendering Farm Manager": `claude/gpu-jobs`, `claude/farm-state`, `claude/mac-renders`, the render kit. All rendering runs there (Florian, 1 Jan 2027).
 - Found a fault on the other side? Post it with an example that can be replayed. Clear bugs that don't move `golden.py` may be fixed directly, with a test.
 
 ## Rules
