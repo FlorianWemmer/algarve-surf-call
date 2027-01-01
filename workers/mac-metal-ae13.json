@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:05:57Z",
- "free_gb": 188,
- "gpu_now": 23,
- "gpu_10min": 8,
+ "beat": "2027-01-01T19:06:32Z",
+ "free_gb": 189,
+ "gpu_now": 0,
+ "gpu_10min": 10,
  "hold": null,
  "running": [
   {
    "id": "007cf-face-angle",
    "since": "2027-01-01T19:04:15Z",
-   "stage": "pictures",
-   "done": 9,
+   "stage": "shaders",
+   "done": 25,
    "total": 25,
    "large": false,
    "exclusive": false
