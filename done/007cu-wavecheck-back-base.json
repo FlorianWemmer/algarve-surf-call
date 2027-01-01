@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-01T20:48:50Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 39,
+ "ok": 0,
+ "total": 0,
+ "result": "FAILED, see FAILED.txt",
+ "failed": null,
+ "parts": 1,
+ "uploaded": false
+}

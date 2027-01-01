@@ -2,12 +2,31 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T20:47:40Z",
+ "beat": "2027-01-01T20:48:59Z",
  "free_gb": 184,
  "gpu_now": 0,
- "gpu_10min": 17,
- "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Could not resolve host: gi",
- "running": [],
+ "gpu_10min": 8,
+ "hold": null,
+ "running": [
+  {
+   "id": "007acb-foam-lean",
+   "since": "2027-01-01T20:48:10Z",
+   "stage": "shaders",
+   "done": 47,
+   "total": 47,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "007cv-wavecheck-back",
+   "since": "2027-01-01T20:48:10Z",
+   "stage": "wavecheck",
+   "done": 0,
+   "total": 0,
+   "large": false,
+   "exclusive": false
+  }
+ ],
  "uploading": [
   {
    "id": "000-1946-light-v4-morning",
@@ -63,7 +82,12 @@
    "id": "007cs-age-main",
    "up": 0,
    "parts": 7
+  },
+  {
+   "id": "007cu-wavecheck-back-base",
+   "up": 0,
+   "parts": 1
   }
  ],
- "upload_trouble": "git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Could not resolve host: github.com"
+ "upload_trouble": null
 }
