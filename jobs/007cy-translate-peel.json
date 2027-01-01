@@ -1,0 +1,4 @@
+[{"type": "translate", "build": "origin/gpu/peel-a", "keep": true, "name": "translate-peel-a"},
+ {"type": "translate", "build": "origin/gpu/peel-b", "keep": true, "name": "translate-peel-b"},
+ {"type": "translate", "build": "origin/gpu/peel-c", "keep": true, "name": "translate-peel-c"},
+ {"type": "translate", "build": "origin/gpu/peel-d", "keep": true, "name": "translate-peel-d"}]
