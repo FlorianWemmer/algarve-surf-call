@@ -1,0 +1,36 @@
+{
+ "note": "Light candidate rebased on main ba60ef3f+ (gpu/light-v1m): translate (a GLSL comment changed), and two phone views to see it draws.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/light-v1m",
+   "keep": true
+  },
+  {
+   "name": "light-v1m-phone3-zavial",
+   "build": [
+    "origin/gpu/light-v1m"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "phone3/zavial.png"
+  },
+  {
+   "name": "light-v1m-phone3-tonel",
+   "build": [
+    "origin/gpu/light-v1m"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "phone3/tonel.png"
+  }
+ ]
+}
