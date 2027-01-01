@@ -4565,11 +4565,9 @@ void main(){
   // A second, finer set of them, or the wall looks like one smooth tube.
   vec3 fineRibs=windLayer(vec2(.55*u.x-.05*u.y-sway,.27*u.y),
     vec2(.55*ux.x-.05*ux.y,.27*ux.y),vec2(.55*uy.x-.05*uy.y,.27*uy.y),1.);
-  // The face is the same water as the sea before it, drawn out by the wave: its chop is stretched
-  // and smoother, glassier than the flat sea, with fine lines up the face. Rougher than the sea, as
-  // the ribs on top of the full chop made it, it read as another material.
-  float drawnOut=smoothstep(.20,.55,abs(swellNormal.z))*smoothstep(.3,1.2,face*crest.w);
-  perturb*=1.-.25*drawnOut;
+  // The face is the same water as the sea before it, stood up by the wave, with fine lines up the face.
+  // Its chop is not smoothed: a face a quarter glassier than the sea was glass in the pictures (live critic,
+  // 1 Jan 2027: face texture .29 to .33 of the sea's in front at Tonel and Zavial, photos .71 to 1.30).
   perturb+=.7*drawn*patchy*vec2(.06*ribs.y+.05*fineRibs.x,.045*ribs.x+.06*fineRibs.y);
   drawnFace=clamp(.6*ribs.y+.5*fineRibs.x+.3*fineRibs.y,-1.,1.)*drawn*patchy;
 #endif
@@ -4595,9 +4593,18 @@ void main(){
 #endif
   // Under the lip the wind cannot reach the face: it is drawn smooth.
   perturb*=1.-.6*lipHood;
+#ifndef JET
+  // The chop that rides up a face is steepened: the water converges on the front of a steep wave and
+  // squeezes the short waves riding on it, which grow steeper by many times the long wave's own slope
+  // (Longuet-Higgins and Stewart 1960; Keller and Wright 1975 measured 5 to 15 times ka). Three times the
+  // sea's slopes on an upright wall: face texture .59 of the sea's in front at Tonel and .57 at Zavial
+  // (Mac 007cg J1, from .29 and .33), Amado's unchanged.
+  perturb*=1.+2.*wallSlope;
+#endif
   // The far side of a ripple hides behind its crest. Press slopes that lean
   // away from the eye together below the angle at which they would vanish or
   // mirror the water in front, so that each keeps its own shade.
+  vec3 rippleBase=n;
   vec2 toEye=v.xz/max(.001,length(v.xz));
   float lean=max(0.,-dot(perturb,toEye)), room=.34*max(.04,dot(n,v))/max(.05,length(v.xz));
   float folded=lean-room*log(1.+lean/room);
@@ -4639,6 +4646,7 @@ void main(){
 #endif
   // Ripples hide their far sides. Ease a facet that turns away back toward
   // the eye, without a kink, or whole patches end up at one flat Fresnel value.
+  float seenRipple=dot(n,v);
   float seen=dot(n,v), kept=.5*(seen+.09+sqrt((seen-.09)*(seen-.09)+.02));
   n=normalize(n+v*(kept-seen));
   vec3 ray = reflect(-v,n);
@@ -4658,6 +4666,12 @@ void main(){
   // A facet turned to the eye shows deeper, darker water, one turned away
   // lets more scattered light out.
   float tiltAway=dot(perturb,v.xz/max(1.e-3,length(v.xz)))*(1.-unresolved);
+#ifndef JET
+  // By how far the ripple turns the angle the eye meets the water at, on a face as on the sea. The lean in
+  // the horizontal alone is that angle only where the water lies flat; on the sea the two agree to first order.
+  float seenLevel=dot(rippleBase,v);
+  tiltAway=(seenRipple-seenLevel)/max(.2,sqrt(max(0.,1.-seenLevel*seenLevel)))*(1.-unresolved);
+#endif
   float fresnel=waterFresnel(dot(n,v),sigma);
   // The surf zone's smooth water and, past it, the wind sea's roughness for the level water a part mirrors or stands on.
   // A lip knows no break line, only the depth under it: it breaks where the water is as shallow as its face.
