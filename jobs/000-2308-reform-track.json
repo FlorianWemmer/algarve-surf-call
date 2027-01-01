@@ -1,0 +1,76 @@
+{
+ "note": "Reform force (Florian 23:00: waves break, stop, grow steep and break again). Track films on main 9f0a492c9: one wave from 2 s before the set's biggest break, 80 frames every 0.5 s (40 s, bank to sand), desk view, at Arrifana 11, Amado 16, Tonel 16, Beliche 12. Raw only, no translation. Count white-stop-steep-white cycles per wave.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "reform-main-desk-arrifana",
+   "build": [
+    "9f0a492c94a992e7850bea837fa60574483ef3bc"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": -2.0,
+   "film": {
+    "frames": 80,
+    "step": 500,
+    "keep": true
+   },
+   "out": "main/desk/arrifana.png"
+  },
+  {
+   "name": "reform-main-desk-amado",
+   "build": [
+    "9f0a492c94a992e7850bea837fa60574483ef3bc"
+   ],
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": -2.0,
+   "film": {
+    "frames": 80,
+    "step": 500,
+    "keep": true
+   },
+   "out": "main/desk/amado.png"
+  },
+  {
+   "name": "reform-main-desk-tonel",
+   "build": [
+    "9f0a492c94a992e7850bea837fa60574483ef3bc"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": -2.0,
+   "film": {
+    "frames": 80,
+    "step": 500,
+    "keep": true
+   },
+   "out": "main/desk/tonel.png"
+  },
+  {
+   "name": "reform-main-desk-beliche",
+   "build": [
+    "9f0a492c94a992e7850bea837fa60574483ef3bc"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": -2.0,
+   "film": {
+    "frames": 80,
+    "step": 500,
+    "keep": true
+   },
+   "out": "main/desk/beliche.png"
+  }
+ ]
+}
