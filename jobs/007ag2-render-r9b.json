@@ -1,0 +1,102 @@
+{
+ "defaults": {
+  "build": [
+   "f2ea4f5ca625819fc852e4226c8022afb48177ee",
+   "origin/gpu/render-r9"
+  ],
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/render-r9",
+   "keep": true
+  },
+  {
+   "name": "hold-zavial-60hz",
+   "out": "hold/zavial-60hz.png",
+   "frames": 120,
+   "step": 16.67,
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "dpr": 3
+  },
+  {
+   "name": "hold-zavial-30hz",
+   "out": "hold/zavial-30hz.png",
+   "frames": 60,
+   "step": 33.33,
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "dpr": 3
+  },
+  {
+   "name": "hold-zavial-still",
+   "out": "hold/zavial-still.png",
+   "frames": 17,
+   "step": 117.65,
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "dpr": 3
+  },
+  {
+   "name": "p3-zavial-15",
+   "out": "p3/zavial-15.png",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "dpr": 3
+  },
+  {
+   "name": "p3-arrifana-1100",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "p3/arrifana-1100.png"
+  },
+  {
+   "name": "p3-amado-1630",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "p3/amado-1630.png"
+  },
+  {
+   "name": "p3-tonel-1630",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "p3/tonel-1630.png"
+  },
+  {
+   "name": "p3-beliche-default",
+   "route": "beliche",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "p3/beliche-default.png"
+  },
+  {
+   "name": "p3-beliche-1630",
+   "route": "beliche?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "p3/beliche-1630.png"
+  },
+  {
+   "name": "desk-beliche-1600",
+   "route": "beliche?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1440x900",
+   "out": "desk/beliche-1600.png"
+  },
+  {
+   "name": "desk-zavial-15",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "size": "1440x900",
+   "out": "desk/zavial-15.png"
+  }
+ ]
+}
