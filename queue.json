@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:26:55Z",
- "disk_free_gb": 199,
+ "updated": "2027-01-01T17:27:30Z",
+ "disk_free_gb": 198,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:26:55Z",
-   "free_gb": 199,
-   "gpu_now": 0,
-   "gpu_10min": 17,
+   "beat": "2027-01-01T17:27:30Z",
+   "free_gb": 198,
+   "gpu_now": 74,
+   "gpu_10min": 18,
    "hold": null
   }
  ],
@@ -17,9 +17,29 @@
   {
    "id": "007aan8-tube-cuts",
    "since": "2027-01-01T17:26:55Z",
-   "stage": "claim",
-   "done": 0,
+   "stage": "pictures",
+   "done": 36,
    "total": 60,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007aav4-spray-untorn-c",
+   "since": "2027-01-01T17:27:13Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 19,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007abl-foam-r9j3",
+   "since": "2027-01-01T17:27:25Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 45,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
