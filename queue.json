@@ -1,53 +1,41 @@
 {
- "updated": "2027-01-01T18:52:08Z",
+ "updated": "2027-01-01T18:52:40Z",
  "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T18:52:08Z",
+   "beat": "2027-01-01T18:52:40Z",
    "free_gb": 189,
    "gpu_now": 0,
-   "gpu_10min": 26,
+   "gpu_10min": 23,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-1850-light-v1m",
+   "id": "007abx-foam-memory",
    "since": "2027-01-01T18:52:08Z",
-   "stage": "claim",
-   "done": 0,
-   "total": 3,
+   "stage": "commit",
+   "done": 15,
+   "total": 15,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007abx-foam-memory",
+   "id": "007ce-face-ribs",
    "since": "2027-01-01T18:52:08Z",
-   "stage": "claim",
-   "done": 0,
-   "total": 15,
+   "stage": "shaders",
+   "done": 25,
+   "total": 25,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "007ce-face-ribs",
-   "kind": "pictures",
-   "total": 25,
-   "pictures": 24,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ],
-   "note": "try 1, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to "
-  },
   {
    "id": "007ch-lip-two-b",
    "kind": "pictures",
@@ -79,6 +67,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "000-1850-light-v1m",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "007cd-parts-hidden",
    "up": 2,
    "parts": 4,
@@ -86,6 +80,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T18:52:40Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 33,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 6, adapter apple/metal-3, render mean 2.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-1850-light-v1m"
+  },
   {
    "at": "2027-01-01T18:50:21Z",
    "worker": "mac-metal-ae13",
@@ -590,19 +596,6 @@
    "uploaded": true,
    "commit": "b59e3a223134033201a113582391cbaa3ad8ba01",
    "id": "0009-bohr-peaks-vs-r7n"
-  },
-  {
-   "at": "2027-01-01T17:38:16Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 155,
-   "ok": 0,
-   "total": 0,
-   "result": "wavecheck, 7 cases",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "79be4bdf65c5115fa97319ece76b59d140c43251",
-   "id": "0009b-wavecheck-r7n"
   }
  ]
 }
