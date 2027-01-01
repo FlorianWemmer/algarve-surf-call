@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-01T19:11:57Z",
+ "updated": "2027-01-01T19:12:34Z",
  "disk_free_gb": 188,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:11:57Z",
+   "beat": "2027-01-01T19:12:34Z",
    "free_gb": 188,
-   "gpu_now": 1,
-   "gpu_10min": 22,
+   "gpu_now": 37,
+   "gpu_10min": 25,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-1920-light-v2",
-   "since": "2027-01-01T19:07:23Z",
-   "stage": "shaders",
-   "done": 31,
-   "total": 31,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007cg-face-steep",
    "since": "2027-01-01T19:11:44Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 21,
    "total": 21,
    "large": false,
    "exclusive": false,
@@ -37,26 +27,25 @@
   {
    "id": "007ch-zavial-shoulder",
    "since": "2027-01-01T19:11:57Z",
-   "stage": "claim",
+   "stage": "pictures",
    "done": 0,
    "total": 21,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007ci-lip-two-main",
+   "since": "2027-01-01T19:12:20Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 60,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "007ci-lip-two-main",
-   "kind": "pictures",
-   "total": 60,
-   "pictures": 60,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "007fb-foamlook-2",
    "kind": "pictures",
@@ -71,19 +60,31 @@
  ],
  "uploading": [
   {
-   "id": "007abz-foam-ripe",
-   "up": 3,
-   "parts": 5,
+   "id": "000-1920-light-v2",
+   "up": 1,
+   "parts": 4,
    "worker": "mac-metal-ae13"
   },
   {
    "id": "007cq-land-attribution",
-   "up": 0,
+   "up": 1,
    "parts": 2,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T19:12:20Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 296,
+   "ok": 31,
+   "total": 31,
+   "result": "31/31 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": false,
+   "id": "000-1920-light-v2"
+  },
   {
    "at": "2027-01-01T19:11:50Z",
    "worker": "mac-metal-ae13",
@@ -105,7 +106,8 @@
    "result": "19/19 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s",
    "failed": null,
    "parts": 5,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "b1cdd417ef7c1b9de907b63924e41e34de477d1d",
    "id": "007abz-foam-ripe"
   },
   {
@@ -588,19 +590,6 @@
    "uploaded": true,
    "commit": "541245efe4d406888d31a1b198e8acdfc9446ea7",
    "id": "007ca-crest-heap"
-  },
-  {
-   "at": "2027-01-01T17:59:30Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 346,
-   "ok": 13,
-   "total": 13,
-   "result": "13/13 ok, JOBS 6, adapter apple/metal-3, render mean 6.5 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "7905a758bdd1003530fe967935179be4046be661",
-   "id": "007bz-film-main"
   }
  ]
 }
