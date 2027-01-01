@@ -2929,6 +2929,17 @@ vec4 alongCrest(vec2 at,float rate){
         // (harsh critic on trial b).
         vec3 skyHue=sceneTint[6]/max(.001,dot(sceneTint[6],vec3(.2126,.7152,.0722)));
         c*=mix(vec3(1.),vec3(.93,.92,.91)/skyHue,directSun*(1.-smoothstep(-.90,-.45,dot(across,sunDir))));
+        // Froth is bubbles in clumps of every size, a hand to half a metre across, that tumble down the front as the heap
+        // rolls, each lit on its top and shaded in its crease. From the bake alone, laid along the heap's rows, the heap
+        // stood as a smooth snowdrift with brushed smears: L* 85 and streaks .34 to .65 of its texture, where photos show
+        // L* 68 to 81 and .05 to .28 (realism critic on the live build, 1 Jan 2027). Round in metres where the heap
+        // stands: along the crest and up its front (down its top), falling down the front at .6 m/s. As far as a pixel
+        // holds them.
+        vec2 fronts=vec2(heapPlace.x,place.y+.6*clock), tops=heapPlace.xy;
+        float topness=smoothstep(.45,.85,abs(normalAt.y)), w1=1.-smoothstep(.10,.30,px), w2=1.-smoothstep(.04,.12,px);
+        float clumps=.6*w1*(mix(frothNoise(fronts/.45),frothNoise(tops/.45+7.3),topness)-.5)
+          +.4*w2*(mix(frothNoise(fronts/.16+3.1),frothNoise(tops/.16+5.9),topness)-.5);
+        c*=.93+.42*clumps;
         // Little of the sun or the sky reaches down between its billows and lobes, of .2 to .5 of its height (3 to 10
         // pixels from a phone): grey pockets, L* 50 to 65, beside bright lobes on any foam, backlit or not (lead, 1 Jan
         // 2027: from the phone the roller read as one smooth slab). As occlusion after its light as a whole, so that it
@@ -2942,13 +2953,13 @@ vec4 alongCrest(vec2 at,float rate){
         // sky's blue (the critic on trial c2: pockets b* -3 to -10, hue 246 to 267).
         c=mix(c,vec3(dot(c,vec3(.2126,.7152,.0722))),.8*deep);
         c*=1.-.50*deep*(1.-smoothstep(.60,2.,px));
-        // Where the heap is thin it is darker, the water it falls over in it. Not through its thick body: there it
-        // made dark holes in the white. Grey, as dense froth in shade: tinted as the water (grey green) in the light
-        // of a low sun, the thin front of a young heap stood as a pistachio band with blotches over the face
-        // (Beliche desk 12:00, L* 68, a* -3.4, b* +9.2 against a cream top; Beliche critic on trial d2a, 1 Jan 2027).
-        // Where it is torn through, the real water shows.
+        // Where the heap is thin it is wet froth, water with air in it, and the water behind it shows through: a share
+        // of the pixel's samples (alpha to coverage), the sea behind it drawn in the rest, the more the thinner and where
+        // it is torn. Not through its thick body: there it made dark holes in the white. Painted a flat grey for that
+        // water, the thin front stood as a pistachio band with blotches over the face (Beliche critic on trial d2a, 1 Jan
+        // 2027) and as brushed grey smears (realism critic on the live build).
         float gap=(1.-smoothstep(.15,.65,.38*jet.r+.22*b.r+.40*here.r))*(1.-smoothstep(60.,200.,r));
-        c=mix(c,vec3(dot(vec3(.17,.31,.31)*(.65*sceneTint[6]+.45*sceneTint[5]*directSun),vec3(.2126,.7152,.0722))),.6*gap*(1.-smoothstep(.10,.30,body)));
+        alpha*=1.-(1.-smoothstep(.12,.50,body))*(.40+.35*gap);
         // Against the sun the torn margins of the billows glow, their thick crowns stay in shade.
         c+=frothThrough(place,(1.-smoothstep(.22,.70,body))*(1.-.6*gap));
         // Its outline is no clean cut: its top and ends stood 1.3 to 3.5 times as sharp as the water's own edges and
