@@ -3138,10 +3138,10 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},light:{value:null},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},aim:{value:new T.Vector4(.40,1,1.8,1)},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},lift:{value:0},past:{value:null},keep:{value:0},light:{value:null},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},aim:{value:new T.Vector4(.40,1,1.8,1)},down:{value:1},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut,light;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward,aim;uniform float share,grade,vivid,lift,keep,seed,facing,flare;varying vec2 at;'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut,light;uniform highp sampler2D depths;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward,aim;uniform float share,grade,vivid,lift,keep,seed,facing,flare,down;varying vec2 at;'+fragmentShader});
   // In its alpha the glare carries the logarithm of the brightness, for the meter below.
   const bright=pass(`
     vec4 tap(vec2 p){vec3 c=clamp(texture2D(frame,p).rgb,0.,3.);return vec4(max(c-.94,0.)/(1.+max(c.r,max(c.g,c.b))),log(max(dot(c,vec3(.2126,.7152,.0722)),.001)));}
@@ -3219,6 +3219,7 @@ function finish(T,renderer,fine) {
       gl_FragColor=vec4(mix(mix(whole,water,smoothstep(.03,.12,weight/256.)),texture2D(past,vec2(.5)).r,keep),weight/256.,0.,1.);
     }`), meters=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type,depthBuffer:false}));
   let metered=0;      // when the last picture was metered, 0 before the first
+  let shown=null, graded=null;      // the film's shot in the last picture, and the ride being graded (end())
   const develop=pass(`
     // Interleaved gradient noise (Jimenez 2014), a new pattern every frame.
     float hash(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
@@ -3249,11 +3250,13 @@ function finish(T,renderer,fine) {
       // 2027: sea L* 51 to 58, black point 23 to 35, C* of the far sea 4 to 9 up. At .40 the five on a
       // phone stand at 42 to 50 and the meter opens only where the sea was darker than that.
       // aim: the sea's brightness to reach, how much of the way, the most it opens, and how far the lift
-      // eases off towards the highlights. It never stops down. With the lift eased off, what is already
-      // bright (sky, foam, lit sand; from a quarter of white) gains less, none from 1.5: a soft
-      // shoulder instead of a linear lift, so a brighter sea does not push sky and white water to white.
-      float opened=mix(1.,clamp(pow(aim.x/exp(texture2D(light,vec2(.5)).r),aim.y),1.,aim.z),grade);
-      c*=pow(opened,1.-aim.w*smoothstep(-1.4,.4,log(max(dot(c,vec3(.2126,.7152,.0722)),1e-4))));
+      // eases off towards the highlights. It never stops down (but in a ride of the film, below). With the
+      // lift eased off, what is already bright (sky, foam, lit sand; from a quarter of white) gains less,
+      // none from 1.5: a soft shoulder instead of a linear lift, so a brighter sea does not push sky and
+      // white water to white. In a ride of the film (down, end()) it also stops down, to down at most,
+      // and then on everything alike, as a camera does.
+      float opened=mix(1.,clamp(pow(aim.x/exp(texture2D(light,vec2(.5)).r),aim.y),down,aim.z),grade);
+      c*=pow(opened,opened<1. ? 1. : 1.-aim.w*smoothstep(-1.4,.4,log(max(dot(c,vec3(.2126,.7152,.0722)),1e-4))));
       // A shoulder above .7 and a slight toe, close to a camera curve. The shoulder works on the
       // brightest channel and keeps the hue; what it compresses fades towards white, as in
       // Khronos PBR Neutral (2024), which like these colours leaves everything below it as it
@@ -3418,7 +3421,8 @@ function finish(T,renderer,fine) {
     // tint and direct: the light of the hour (hourLight()) and the share of the sun that gets through.
     // calm: the height above which nothing moves.
     // adapt: the time the exposure takes to follow the light, in seconds; 0 meters each picture alone.
-    end(grade,low,keep,cloud,view,tint,direct=0,calm=0,adapt=0) {
+    // take: the film's camera (web/cinema.js), with its shot and ride, or null.
+    end(grade,low,keep,cloud,view,tint,direct=0,calm=0,adapt=0,take=null) {
       renderer.finer=[1,1];
       develop.uniforms.grade.value=grade;
       // A camera balances the light it sees, sun and sky as they fall on something white, but only
@@ -3448,6 +3452,21 @@ function finish(T,renderer,fine) {
         facing=toward*smoothstep(altitude,6,12)*(1-smoothstep(altitude,25,40))*(1-tint[8].x);
         flare=toward*smoothstep(altitude,0,3)*(1-smoothstep(altitude,25,40))*(1-tint[8].x);
       }
+      // A colourist holds one grade across a ride: in the film its later shots keep the toe and colour
+      // of its first one (facing). The glare in the lens (flare) stays with each camera. And each shot
+      // is exposed for its water, the rider's, which the meter then reaches also where it is brighter
+      // than aim (down), at once with every cut. Through one ride on 1 Jan 2027 (18:52 build) the
+      // water went from L* 43.5 to 56.3 as the camera turned towards a sun 9 to 24 degrees high
+      // (Zavial, chase to lead: facing 0 to about 1, vivid .82 to .53, C* of the picture 17.4 to 4.6),
+      // and from 53 to 38 from a camera on the water to one above (Praia da Rocha); an exposure held
+      // over the ride would have narrowed neither. Every other shot and picture meters as before.
+      const ride=take?.ride ?? null, cut=!!take && take.shot!==shown;
+      shown=take?.shot ?? null;
+      if (!ride) graded=null;
+      else if (graded?.ride!==ride) graded={ride,first:take.shot,facing};
+      if (ride) { if (take.shot===graded.first) graded.facing=facing; else facing=graded.facing; }
+      // A camera on the board (close: nose, eyes) meters board and rider as water: it does not stop down.
+      develop.uniforms.down.value=ride && !take.close ? .6 : 1;
       develop.uniforms.facing.value=facing*grade;
       develop.uniforms.flare.value=.006*flare*grade;
       develop.uniforms.seed.value=(develop.uniforms.seed.value+1)%64;
@@ -3486,7 +3505,7 @@ function finish(T,renderer,fine) {
         meter.uniforms.unproject.value.copy(view.projectionMatrixInverse);
         meter.uniforms.upward.value.set(m[1],m[5],m[9],m[13]);
       }
-      meter.uniforms.keep.value=metered && adapt ? Math.exp(-Math.min(.1,(now-metered)/1000)/adapt) : 0;
+      meter.uniforms.keep.value=metered && adapt && !cut ? Math.exp(-Math.min(.1,(now-metered)/1000)/adapt) : 0;
       metered=now;
       draw(meter,meters[1]);
       develop.uniforms.light.value=meters[1].texture;
@@ -12775,7 +12794,7 @@ function oceanScene(T, canvas, opened, createRenderer) {
       const keep=moving && !flight && ticked>0 && ticked<.06 ? .45*Math.exp(-ticked/.036)*Math.exp(-swung*9) : 0;
       shot.time=uniforms.clock.value;
       shot.eye.copy(camera.position);
-      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value,2+1.6*uniforms.face.value,moving && (waterGroup.visible || preview) ? 1.5 : 0);
+      film.end(near*(1-overhead),uniforms.sceneTint.value[7].y,keep,uniforms.sceneTint.value[8].x,near===1 ? camera : null,uniforms.sceneTint.value,uniforms.directSun.value,2+1.6*uniforms.face.value,moving && (waterGroup.visible || preview) ? 1.5 : 0,take);
       // Take back the part of a pixel that begin() moved the camera, for all that is not drawn.
       camera.updateProjectionMatrix();
       if (veil.left>0) {

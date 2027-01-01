@@ -183,7 +183,7 @@ function direct(stage) {
     y=Math.max(y,stage.ground(x,z)+.9);
     const shake=(view.hand ?? 0)*.0035*view.lens/40+(view.air ?? 0)*.0022+(view.mount ?? 0)*.006, rate=view.mount ? 2.2 : 1;
     const [pan,tilt,lean]=still ? [0,0,0] : seeds.map(s=>shake*reelDrift(rate*age,s+next));
-    return {eye:[x,y,z],look,up:view.up ?? [0,1,0],lens:view.lens,roll:roll+lean,pan,tilt,close:!!view.close,blind:view.blind ? shot.ride.who : null};
+    return {eye:[x,y,z],look,up:view.up ?? [0,1,0],lens:view.lens,roll:roll+lean,pan,tilt,close:!!view.close,blind:view.blind ? shot.ride.who : null,shot,ride:shot.ride ?? null};
   }
   return {
     get on() { return on; },
