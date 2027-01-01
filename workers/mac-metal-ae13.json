@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T15:49:10Z",
- "beat": "2027-01-01T15:53:39Z",
+ "beat": "2027-01-01T15:54:16Z",
  "free_gb": 211,
- "gpu_now": 30,
- "gpu_10min": 53,
+ "gpu_now": 14,
+ "gpu_10min": 50,
  "hold": null,
  "running": [
   {
@@ -20,28 +20,14 @@
   {
    "id": "007ld-ww-r7b",
    "since": "2027-01-01T15:49:14Z",
-   "stage": "pictures",
-   "done": 31,
+   "stage": "shaders",
+   "done": 35,
    "total": 35,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007lf-lip-span",
-   "since": "2027-01-01T15:52:37Z",
-   "stage": "pictures",
-   "done": 16,
-   "total": 16,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "0-old-0017",
-   "up": 0,
-   "parts": 1
-  },
   {
    "id": "0-old-0018",
    "up": 0,
@@ -196,6 +182,11 @@
    "id": "007le-lip-tube3-midlab",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "007lf-lip-span",
+   "up": 0,
+   "parts": 2
   }
  ],
  "upload_trouble": null
