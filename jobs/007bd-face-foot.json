@@ -17,7 +17,6 @@
    "clock": "2026-12-31T16:30",
    "out": "lab/amado16-foot",
    "env": {
-    "NOB": "1",
     "XR": "30",
     "SLAB": "0.5",
     "FRAME": "-1,2.6,-0.6",
@@ -32,7 +31,6 @@
    "clock": "2026-12-31T11:00",
    "out": "lab/arrifana11-foot",
    "env": {
-    "NOB": "1",
     "XR": "30",
     "SLAB": "0.5",
     "FRAME": "-1,2.6,-0.6",
@@ -47,7 +45,6 @@
    "clock": "2027-01-01T15:00",
    "out": "lab/zavial15-foot",
    "env": {
-    "NOB": "1",
     "XR": "30",
     "SLAB": "0.5",
     "FRAME": "-1,2.6,-0.6",
