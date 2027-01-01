@@ -1,27 +1,27 @@
 # Friday 1 January 2027
 
-Call forecast, last updated 2027-01-01 10:49. Confidence high.
+Call forecast, last updated 2027-01-01 12:48. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
-| Swell offshore | 3.7 m, 15 s, NW (326°) | 3.5 m, 15 s, NW (326°) | 3.3 m, 14 s, NW (325°) |
-| Wind at Sagres | 7 km/h N, gusts 15 | 12 km/h NW, gusts 24 | 17 km/h NW, gusts 31 |
+| Swell offshore | 3.8 m, 15 s, NW (326°) | 3.5 m, 15 s, NW (326°) | 3.3 m, 14 s, NW (325°) |
+| Wind at Sagres | 7 km/h N, gusts 15 | 11 km/h NW, gusts 23 | 17 km/h NW, gusts 31 |
 
 Tide: low 02:50 (1.4 m), high 09:10 (2.7 m), low 15:35 (1.3 m), high 21:50 (2.6 m). Light 07:49–17:28. Water 16 °C.
 
 ## Our call
 
-- **Beginner:** Meia Praia 13:00–17:35, 8.7/10, 0.6 m. Knee to waist, clean, moderate NW offshore. Low tide around 16:00. Or Burgau 11–14h (6.4), Mareta 12–14h (6.2).
+- **Beginner:** Meia Praia 13:00–17:35, 8.8/10, 0.6 m. Knee to waist, clean, moderate NW offshore. Low tide around 16:00. Or Burgau 12–14h (6.6), Mareta 12–14h (6.2).
   - Check from the sand: switch to Salema if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 22 km/h or more).
   - Plan B: Salema 14:00 to 17:35, 6/10.
-- **Advanced:** Arrifana 12–14h, 6.3/10, 1.8 m. Head high plus, clean, some close-outs, light NW cross-wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier after 14:00. Or Cabanas Velhas 12–17h (5.1), Barranco 12–14h (5.0).
+- **Advanced:** Arrifana 12–14h, 6.2/10, 1.8 m. Head high plus, clean, some close-outs, light NW cross-wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier after 14:00. Or Cabanas Velhas 12–17h (5.1), Barranco 12–14h (5.1).
   - Check from the sand: switch to Cabanas Velhas if sets are under 0.9 m or over 2.1 m, the surface is messy or worse (onshore wind 16 km/h or more), or 8 in 10 sets or more close out.
   - Plan B: Cabanas Velhas 13:00 to 17:00, 5/10.
-- **Expert:** Zavial point 12–17h, 8.6/10, 2.1 m. Overhead, clean, moderate NW offshore. Heavy, lip likely throws. Low tide around 16:00. Too full before 12:00. Or Zavial 10–14h (6.1), Amado 10–13h (5.8).
+- **Expert:** Zavial point 12–17h, 8.6/10, 2.1 m. Overhead, clean, moderate NW offshore. Heavy, lip likely throws. Low tide around 16:00. Or Zavial 12–14h (6.3), Carrapateira left 12–14h (5.7).
   - Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.5 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.
-  - Plan B: Zavial 13:00 to 17:35, 5/10.
+  - Plan B: Zavial 13:00 to 17:35, 5.1/10.
 
 ## What we saw
 

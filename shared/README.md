@@ -7,7 +7,7 @@
 | [Tue 29 Dec](days/2026-12-29/README.md) | 2.1 m 13 s NW | 9 km/h E | Beliche 16:00–17:35 | Arrifana 1.9 m, Tonel 2.5 m |
 | [Wed 30 Dec](days/2026-12-30/README.md) | 1.7 m 13 s NW | 3 km/h NW | Arrifana 16:00–17:35 | – |
 | [Thu 31 Dec](days/2026-12-31/README.md) | 2.3 m 13 s NW | 23 km/h N | Cabanas Velhas 16:00–17:35 | – |
-| [Fri 1 Jan](days/2027-01-01/README.md) | 3.5 m 15 s NW | 12 km/h NW | Arrifana 12–14h | – |
+| [Fri 1 Jan](days/2027-01-01/README.md) | 3.5 m 15 s NW | 11 km/h NW | Arrifana 12–14h | – |
 | [Sat 2 Jan](days/2027-01-02/README.md) | 3.2 m 13 s NW | 23 km/h W | Barranco 13–15h | – |
 
 ## Size corrections learned so far
