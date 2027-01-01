@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T22:50:14Z",
+ "updated": "2027-01-01T22:50:49Z",
  "disk_free_gb": 163,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:50:14Z",
+   "beat": "2027-01-01T22:50:49Z",
    "free_gb": 163,
-   "gpu_now": 75,
+   "gpu_now": 82,
    "gpu_10min": 70,
    "hold": null
   }
@@ -58,7 +58,7 @@
    "id": "000-2217-shoulder-ids",
    "since": "2027-01-01T22:47:57Z",
    "stage": "pictures",
-   "done": 58,
+   "done": 85,
    "total": 85,
    "large": true,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "000-2219-lip-shoulder-gate",
    "since": "2027-01-01T22:48:36Z",
    "stage": "pictures",
-   "done": 34,
+   "done": 59,
    "total": 90,
    "large": true,
    "exclusive": false,
