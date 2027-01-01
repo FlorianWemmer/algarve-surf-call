@@ -36,6 +36,22 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
       assert.ok([...eye,...look,lens].every(Number.isFinite) && lens>5 && lens<100 && Math.hypot(...eye.map((v,i)=>v-look[i]))>.5,`${shot.name} at ${u}: ${eye} to ${look}`);
     }
   }
+  // A round without a single shot (here: no view works anywhere, and only Tonel has a wave) goes on to the next beach
+  // instead of cutting to no shot, which stopped the drawing loop (1 Jan 2027); with no shot anywhere the curtain stays
+  // closed, after one look round the coast.
+  {
+    const film=vm.runInNewContext(read('web/cinema.js')+'\n;({direct,reelViews})',{});
+    for (const name of Object.keys(film.reelViews)) film.reelViews[name]=()=>null;
+    for (const [waves,seen] of [[id=>id==='tonel','tonel'],[()=>false,null]]) {
+      let at=null, gone=0, takes=0;
+      const stage={uniforms:{clock:{value:0}},go:id=>{ at=id; gone++; return {...set,name:id,rides:[]}; },rides:()=>waves(at) ? [ride(9,'kick')] : [],
+        curtain(){},announce(){},hold(){},prepare(){},nextWave:()=>0,surfer:()=>surfer,water:()=>0,ground:()=>0,settled:()=>true};
+      const director=film.direct(stage);
+      director.start('arrifana',false);
+      for (let i=0;i<600;i++) { const take=director.step(.05); if (take) { takes++; assert.ok([...take.eye,...take.look].every(Number.isFinite)); } }
+      assert.ok(seen ? takes>500 && gone>1 : !takes && gone===reelPlaces.length,`the film with waves at ${seen}: ${takes} pictures, ${gone} beaches set up, last ${at}`);
+    }
+  }
   const sun=[[120,12],[180,30],[240,12],[250,3]], day={solar:{a:sun},sky:{a:[1,1,1,1]},incidence:{a:sun.map(()=>[5])},sea:[0,0,0,0]};
   assert.deepStrictEqual(['morning','day','gold','low'].map(light=>reelHour([day],[9,13,16,17],{id:'a',facing:250},light).hour),[0,1,2,3]);
   assert.ok(reelLights.every(light=>reelHour([day],[9,13,16,17],{id:'a',facing:170},light)));

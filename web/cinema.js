@@ -131,12 +131,20 @@ function direct(stage) {
   let on=false, turn=0, set=null, shots=[], next=0, shot=null, age=0, dark=0, still=false, calmed=null, level=null;
   // Behind the curtain: the next beach is set up there, and it stays closed until its first pictures are complete.
   const curtain=.75;
+  // A round without a single shot (no wave taken, no view that works there) goes on to the next beach, once round the
+  // coast at most. If none has a shot the curtain stays closed: leaving the film opens it.
   function open() {
-    const [id,height,period]=reelPlaces[turn%reelPlaces.length];
-    set=stage.go(id,height,period,reelLights[reelRound(turn)%reelLights.length]);
-    set.rides=still ? [] : stage.rides();
-    shots=reelAt(set,turn);
-    next=0; shot=null; dark=-1;
+    for (let tried=1;;tried++) {
+      const [id,height,period]=reelPlaces[turn%reelPlaces.length];
+      set=stage.go(id,height,period,reelLights[reelRound(turn)%reelLights.length]);
+      set.rides=still ? [] : stage.rides();
+      shots=reelAt(set,turn);
+      if (shots.length || tried>=reelPlaces.length) break;
+      turn++;
+    }
+    next=0; shot=null;
+    if (!shots.length) { dark=Infinity; return; }
+    dark=-1;
     cut();
     stage.announce(set.name);
   }
@@ -192,7 +200,7 @@ function direct(stage) {
       if (dark>0) {
         dark-=dt;
         if (dark<=0) open();
-        else if (!shot) return null;
+        if (!shot) return null;
       } else if (dark<0) {
         // The clock of the first shot starts with the light.
         age=0;
