@@ -1,24 +1,35 @@
 {
- "updated": "2027-01-01T16:12:12Z",
+ "updated": "2027-01-01T16:12:54Z",
  "disk_free_gb": 208,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:12:12Z",
+   "beat": "2027-01-01T16:12:54Z",
    "free_gb": 208,
-   "gpu_now": null,
-   "gpu_10min": null,
+   "gpu_now": 18,
+   "gpu_10min": 9,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "007bh-face-sea-dbg",
+   "since": "2027-01-01T16:12:24Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 12,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [
   {
    "id": "0006-ship-r7n-e2-on-main",
-   "up": 0,
+   "up": 2,
    "parts": 9,
    "worker": "mac-metal-ae13"
   },
@@ -90,18 +101,6 @@
    "uploaded": true,
    "commit": "c7eddfd153b6a9dd6f7e7eb77945a66a968f6310",
    "id": "0006-pipeline-roundtest"
-  },
-  {
-   "at": "2027-01-01T16:07:38Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 28,
-   "ok": 0,
-   "total": 10,
-   "result": "0/10 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s",
-   "failed": "run.js rc=1 (results.json written; see logs/)",
-   "parts": 1,
-   "uploaded": false,
-   "id": "007bh-face-sea-dbg"
   },
   {
    "at": "2027-01-01T16:04:47Z",
