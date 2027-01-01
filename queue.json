@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T22:11:25Z",
+ "updated": "2027-01-01T22:12:03Z",
  "disk_free_gb": 185,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:11:25Z",
+   "beat": "2027-01-01T22:12:03Z",
    "free_gb": 185,
-   "gpu_now": 79,
+   "gpu_now": 10,
    "gpu_10min": 66,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "007cy-aerial-diag",
    "since": "2027-01-01T22:04:41Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 257,
    "total": 257,
    "large": true,
@@ -38,7 +38,7 @@
    "id": "007dl-lip-wide",
    "since": "2027-01-01T22:07:12Z",
    "stage": "pictures",
-   "done": 161,
+   "done": 191,
    "total": 191,
    "large": true,
    "exclusive": false,
@@ -124,11 +124,33 @@
    ]
   },
   {
-   "id": "007lcol-wide",
+   "id": "007lcol-g",
    "kind": "pictures",
    "total": 94,
    "pictures": 90,
    "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007sh1-shoulder-ids",
+   "kind": "pictures",
+   "total": 37,
+   "pictures": 36,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007sh2-shoulder-cuts",
+   "kind": "other",
+   "total": 21,
+   "pictures": 0,
+   "large": false,
    "exclusive": false,
    "needs": [
     "metal"
