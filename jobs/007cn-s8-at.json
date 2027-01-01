@@ -1,0 +1,176 @@
+{
+ "note": "Shape builder: item 2 (critic #8, S8 and the Arrifana crease): gpu/s8-main 1518591 against main 86971b4, the 20 views with an AT that failed in 007ca-s8-main (PATCH AT hook, kit before ffd43769). Base first. Raw only.",
+ "defaults": {
+  "build": [
+   "86971b412d7b1bdc2bb45935374217b1538db926",
+   "15185912bb7fc51556b2b4db4bb20fe4bda82842"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400,
+  "webp": true
+ },
+ "jobs": [
+  {
+   "name": "zav3-at-2.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -2.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at-2.0.png"
+  },
+  {
+   "name": "zav3-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "dpr": 3,
+   "out": "seq3/zavial-at-1.5.png"
+  },
+  {
+   "name": "zav3-at-1.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at-1.0.png"
+  },
+  {
+   "name": "zav3-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "seq3/zavial-at-0.5.png"
+  },
+  {
+   "name": "zav3-at0.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at0.0.png"
+  },
+  {
+   "name": "zav3-at0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.5,
+   "dpr": 3,
+   "out": "seq3/zavial-at0.5.png"
+  },
+  {
+   "name": "zav3-at1.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at1.0.png"
+  },
+  {
+   "name": "zav3-at2.0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "seq3/zavial-at2.0.png"
+  },
+  {
+   "name": "ama3-at-2.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "dpr": 3,
+   "out": "seq3/amado-at-2.0.png"
+  },
+  {
+   "name": "ama3-at-1.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "seq3/amado-at-1.0.png"
+  },
+  {
+   "name": "ama3-at0.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/amado-at0.0.png"
+  },
+  {
+   "name": "ama3-at1.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "seq3/amado-at1.0.png"
+  },
+  {
+   "name": "zavclose-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-1.5.png"
+  },
+  {
+   "name": "amaclose-at-1.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/amado-at-1.5.png"
+  },
+  {
+   "name": "zavclose-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-0.5.png"
+  },
+  {
+   "name": "amaclose-at-0.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "close/amado-at-0.5.png"
+  },
+  {
+   "name": "zavclose-at0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.5,
+   "size": "1280x720",
+   "out": "close/zavial-at0.5.png"
+  },
+  {
+   "name": "amaclose-at0.5",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.5,
+   "size": "1280x720",
+   "out": "close/amado-at0.5.png"
+  },
+  {
+   "name": "arr3-at-1.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "seq3/arrifana-at-1.0.png"
+  },
+  {
+   "name": "arr3-at0.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/arrifana-at0.0.png"
+  }
+ ]
+}
