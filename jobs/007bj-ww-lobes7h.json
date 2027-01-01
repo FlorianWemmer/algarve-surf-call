@@ -609,16 +609,6 @@
    "hide": "heap"
   },
   {
-   "name": "c-phone3-beliche",
-   "build": [
-    "origin/gpu/ww-lobes7h"
-   ],
-   "route": "beliche",
-   "clock": "2026-12-31T12:00",
-   "out": "c/phone3/beliche.png",
-   "dpr": 3
-  },
-  {
    "name": "c2-noheap-phone3-beliche",
    "build": [
     "24b3ff554aa74f0a7406d07fab4ff2553a2e6ec4"
@@ -630,15 +620,46 @@
    "hide": "heap"
   },
   {
-   "name": "c2-nolip-phone3-beliche",
+   "name": "d2b-phone3-beliche",
    "build": [
-    "24b3ff554aa74f0a7406d07fab4ff2553a2e6ec4"
+    "bc1f8ec03e9deb032a5f90eb16f22394d70ec822"
    ],
    "route": "beliche",
    "clock": "2026-12-31T12:00",
-   "out": "c2-nolip/phone3/beliche.png",
+   "out": "d2b/phone3/beliche.png",
+   "dpr": 3
+  },
+  {
+   "name": "d2b-noheap-phone3-beliche",
+   "build": [
+    "bc1f8ec03e9deb032a5f90eb16f22394d70ec822"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "d2b-noheap/phone3/beliche.png",
    "dpr": 3,
-   "hide": "lip"
+   "hide": "heap"
+  },
+  {
+   "name": "d2b-desk-beliche",
+   "build": [
+    "bc1f8ec03e9deb032a5f90eb16f22394d70ec822"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "d2b/desk/beliche.png",
+   "size": "1440x900"
+  },
+  {
+   "name": "d2b-noheap-desk-beliche",
+   "build": [
+    "bc1f8ec03e9deb032a5f90eb16f22394d70ec822"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "out": "d2b-noheap/desk/beliche.png",
+   "size": "1440x900",
+   "hide": "heap"
   }
  ]
 }
