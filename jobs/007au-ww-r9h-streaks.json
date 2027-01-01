@@ -1,0 +1,54 @@
+{
+ "defaults": {
+  "raw": true,
+  "frames": 6,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/ww-r9h-p-norelief",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/ww-r9h-p-noshade",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/ww-r9h-p-faceslope",
+   "keep": true
+  },
+  {
+   "name": "tonel16-close-at0.00",
+   "build": [
+    "origin/gpu/ww-r9h",
+    "origin/gpu/ww-r9h-p-norelief",
+    "origin/gpu/ww-r9h-p-noshade",
+    "origin/gpu/ww-r9h-p-faceslope"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0.0,
+   "size": "1280x720",
+   "zoom": "400,330,1,0",
+   "out": "bore/tonel16-close-at0.00.png"
+  },
+  {
+   "name": "tonel16-close-at1.50",
+   "build": [
+    "origin/gpu/ww-r9h",
+    "origin/gpu/ww-r9h-p-norelief",
+    "origin/gpu/ww-r9h-p-noshade",
+    "origin/gpu/ww-r9h-p-faceslope"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 1.5,
+   "size": "1280x720",
+   "zoom": "400,330,1,0",
+   "out": "bore/tonel16-close-at1.50.png"
+  }
+ ]
+}
