@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-01 18:26 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 18:29 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:26 | 191 GB | 28 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 18:29 | 191 GB | 7 %, 31 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **007ck-tonel-start** 0 of 11, pictures, since 18:21, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -34,12 +34,14 @@ Nothing.
 - 007aao2-close-zavial: 0 of 2 parts
 - 007fa-foamlook-1: 0 of 7 parts
 - 007cj-facets-main: 0 of 4 parts
-- mac-metal-ae13 cannot send: git push: error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408 send-pack: unexpected disconnect while reading sideband packet fatal: the remote end hung up unexpectedly
+- 007ck-tonel-start: 0 of 2 parts
+- mac-metal-ae13 cannot send: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 90 seconds
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007ck-tonel-start | 01-01 18:27 | 5 min | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | not yet |
 | 007cj-facets-main | 01-01 18:24 | 8 min | 31/31 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | not yet |
 | 000-1822-base-c8df9f0a093b | 01-01 18:24 | 62 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | not yet |
 | 007fa-foamlook-1 | 01-01 18:23 | 99 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.4 s | not yet |
@@ -49,4 +51,3 @@ Nothing.
 | 007abt-ww-heap-main-time | 01-01 18:17 | 36 s | 24/24 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | not yet |
 | 007abo-foam-r9k2 | 01-01 18:16 | 6 min | 32/32 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | not yet |
 | 007cc-face-texture | 01-01 18:16 | 5 min | 25/25 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | not yet |
-| 007cg-lip-two-films | 01-01 18:13 | 18 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s | not yet |
