@@ -12,13 +12,25 @@
   {
    "name": "phone3-beliche",
    "route": "beliche",
-   "out": "phone3/beliche.png"
+   "out": "phone3/beliche.png",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3
   },
   {
    "name": "desk-beliche",
    "route": "beliche",
    "size": "1440x900",
-   "out": "desk/beliche.png"
+   "out": "desk/beliche.png",
+   "clock": "2026-12-31T12:00"
+  },
+  {
+   "name": "zavclose-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "out": "close/zavial-at-1.5.png"
   }
  ]
 }
