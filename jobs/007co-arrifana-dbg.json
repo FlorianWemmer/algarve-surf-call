@@ -1,0 +1,34 @@
+{
+ "note": "Shape builder: the Arrifana crease (critic #8, phone (200,766)-(364,712)): debug 10 (|n.z|, H/2, unresolved) and 12A-C (each height term's change over 5 cm across the crest) on Arrifana at -1 and 0 s. Debug builds, not for shipping. Raw only, 8 renders.",
+ "defaults": {
+  "build": [
+   "5f104bf41c6f7684efad90b334f6f73cbea87296",
+   "78f4ba46e9a574c6e613c95ce2fa945ae82cea91",
+   "053dabb6ef78e207d3aa6e59013a919ec5a507ad",
+   "d1a900f3cffa842e8171fbcdebb9d3fe039cc9e0"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400,
+  "webp": true
+ },
+ "jobs": [
+  {
+   "name": "arr3-at-1.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "seq3/arrifana-at-1.0.png"
+  },
+  {
+   "name": "arr3-at0.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "seq3/arrifana-at0.0.png"
+  }
+ ]
+}
