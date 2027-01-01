@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T16:47:09Z",
+ "updated": "2027-01-01T16:47:53Z",
  "disk_free_gb": 205,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:47:09Z",
+   "beat": "2027-01-01T16:47:53Z",
    "free_gb": 205,
-   "gpu_now": 33,
-   "gpu_10min": 35,
+   "gpu_now": 32,
+   "gpu_10min": 39,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "007abf-foam-r9i",
    "since": "2027-01-01T16:44:43Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 53,
    "total": 53,
    "large": false,
    "exclusive": false,
@@ -45,15 +45,31 @@
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [
+ "waiting": [
   {
-   "id": "007be-far6-fade-s1",
-   "up": 1,
-   "parts": 4,
-   "worker": "mac-metal-ae13"
+   "id": "007abg-ww-edge2",
+   "kind": "pictures",
+   "total": 18,
+   "pictures": 16,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007bs-face-rate",
+   "kind": "pictures",
+   "total": 3,
+   "pictures": 3,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T16:44:08Z",
@@ -64,7 +80,8 @@
    "result": "11/22 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s",
    "failed": "run.js rc=1 (results.json written; see logs/)",
    "parts": 4,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "c9847bee5548f0ee1fa7f9cc8a385d2fc13b69e8",
    "id": "007be-far6-fade-s1"
   },
   {

@@ -5,27 +5,28 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:47 | 205 GB | 33 %, 35 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:47 | 205 GB | 32 %, 39 % | working |
 
 ## Running (3)
 
 - **007abd-foam-r9i** 53 of 53, shaders, since 16:44, mac-metal-ae13
-- **007abf-foam-r9i** 30 of 53, pictures, since 16:44, mac-metal-ae13
+- **007abf-foam-r9i** 53 of 53, pictures, since 16:44, mac-metal-ae13
 - **007br-face-mesh** 0 of 4, pictures, since 16:46, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (2), in order
 
-Nothing.
+1. 007abg-ww-edge2: 16 pictures
+2. 007bs-face-rate: 3 pictures
 
 ## Pictures going up
 
-- 007be-far6-fade-s1: 1 of 4 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 007be-far6-fade-s1 | 01-01 16:44 | 71 s | run.js rc=1 (results.json written; see logs/) | not yet |
+| 007be-far6-fade-s1 | 01-01 16:44 | 71 s | run.js rc=1 (results.json written; see logs/) | yes |
 | 007br-sea-r9g-wash | 01-01 16:43 | 118 s | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 3.6 s | yes |
 | 007bq-sea-r9g | 01-01 16:43 | 2 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s | yes |
 | 007abe-ww-edge | 01-01 16:42 | 3 min | 33/33 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
