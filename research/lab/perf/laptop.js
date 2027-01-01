@@ -73,7 +73,12 @@ const med=a=>{ const s=[...a].sort((x,y)=>x-y); return s.length ? s[Math.floor(s
   await p.waitForFunction(()=>window.__perf && window.__perf.main,null,{timeout:120000,polling:500});
   const adapter=await p.evaluate(async()=>{ const a=await navigator.gpu?.requestAdapter(); const i=a?.info||{}; return {vendor:i.vendor,architecture:i.architecture,description:i.description,fallback:a?.isFallbackAdapter}; });
   const per=[]; let last=await p.evaluate(()=>window.__pictures||0), t0=Date.now();
+  // TRACE_FROM/TRACE_TO (s) and TRACE_OUT: a Chrome trace over that stretch (main thread, GPU process, compositor).
+  const traceCats=['devtools.timeline','disabled-by-default-devtools.timeline','disabled-by-default-devtools.timeline.frame','toplevel','gpu','viz','blink','v8','disabled-by-default-gpu.service','cc'];
+  console.error(JSON.stringify({t0:new Date(t0).toISOString()}));
   for (let s=1; s<=+secs; s++) {
+    if (env.TRACE_FROM && s===+env.TRACE_FROM) await b.startTracing(p,{path:env.TRACE_OUT,categories:traceCats});
+    if (env.TRACE_TO && s===+env.TRACE_TO) await b.stopTracing();
     await p.waitForTimeout(t0+1000*s-Date.now());
     const v=await p.evaluate(()=>({main:window.__perf.main,canvas:window.__perf.canvas,budget:window.__perf.budget,work:window.__perf.work,pictures:window.__pictures||0}));
     per.push({s,main:v.main,canvas:v.canvas,budget:v.budget,work_ms:v.work==null?null:+v.work.toFixed(2),fps:v.pictures-last}); last=v.pictures;
