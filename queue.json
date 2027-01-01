@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T21:28:39Z",
- "disk_free_gb": 183,
+ "updated": "2027-01-01T21:31:23Z",
+ "disk_free_gb": 182,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:28:39Z",
-   "free_gb": 183,
-   "gpu_now": 0,
-   "gpu_10min": 1,
+   "beat": "2027-01-01T21:31:23Z",
+   "free_gb": 182,
+   "gpu_now": 98,
+   "gpu_10min": 11,
    "hold": null
   }
  ],
@@ -17,8 +17,8 @@
   {
    "id": "007acc-foam-lean-small",
    "since": "2027-01-01T21:28:39Z",
-   "stage": "claim",
-   "done": 0,
+   "stage": "shaders",
+   "done": 11,
    "total": 11,
    "large": false,
    "exclusive": false,
@@ -28,13 +28,25 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "007cj2-lip-two-main2",
-   "up": 4,
-   "parts": 6,
+   "id": "007cu-wavecheck-back-base",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007cv-wavecheck-back",
+   "up": 0,
+   "parts": 1,
    "worker": "mac-metal-ae13"
   },
   {
    "id": "007ci-face-chop",
+   "up": 0,
+   "parts": 4,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007fd-foamlook-4",
    "up": 0,
    "parts": 4,
    "worker": "mac-metal-ae13"
@@ -58,15 +70,21 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "000-2131-ride-grade-translate",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "000-2112-sky-chroma",
    "up": 0,
    "parts": 3,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-2131-ride-grade-translate",
+   "id": "007ck-swell-backs",
    "up": 0,
-   "parts": 1,
+   "parts": 6,
    "worker": "mac-metal-ae13"
   },
   {
@@ -76,15 +94,9 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007cu-wavecheck-back-base",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007cv-wavecheck-back",
-   "up": 0,
-   "parts": 1,
+   "id": "007cj2-lip-two-main2",
+   "up": 4,
+   "parts": 6,
    "worker": "mac-metal-ae13"
   },
   {
@@ -94,19 +106,7 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007fd-foamlook-4",
-   "up": 0,
-   "parts": 4,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007acb-foam-lean",
-   "up": 0,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007ck-swell-backs",
    "up": 0,
    "parts": 6,
    "worker": "mac-metal-ae13"

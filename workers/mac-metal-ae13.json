@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:00:56Z",
- "beat": "2027-01-01T21:28:39Z",
- "free_gb": 183,
- "gpu_now": 0,
- "gpu_10min": 1,
+ "beat": "2027-01-01T21:31:23Z",
+ "free_gb": 182,
+ "gpu_now": 98,
+ "gpu_10min": 11,
  "hold": null,
  "running": [
   {
    "id": "007acc-foam-lean-small",
    "since": "2027-01-01T21:28:39Z",
-   "stage": "claim",
-   "done": 0,
+   "stage": "shaders",
+   "done": 11,
    "total": 11,
    "large": false,
    "exclusive": false
@@ -20,12 +20,22 @@
  ],
  "uploading": [
   {
-   "id": "007cj2-lip-two-main2",
-   "up": 4,
-   "parts": 6
+   "id": "007cu-wavecheck-back-base",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "007cv-wavecheck-back",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "007ci-face-chop",
+   "up": 0,
+   "parts": 4
+  },
+  {
+   "id": "007fd-foamlook-4",
    "up": 0,
    "parts": 4
   },
@@ -45,14 +55,19 @@
    "parts": 7
   },
   {
+   "id": "000-2131-ride-grade-translate",
+   "up": 0,
+   "parts": 1
+  },
+  {
    "id": "000-2112-sky-chroma",
    "up": 0,
    "parts": 3
   },
   {
-   "id": "000-2131-ride-grade-translate",
+   "id": "007ck-swell-backs",
    "up": 0,
-   "parts": 1
+   "parts": 6
   },
   {
    "id": "007cj-face-rough",
@@ -60,14 +75,9 @@
    "parts": 2
   },
   {
-   "id": "007cu-wavecheck-back-base",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "007cv-wavecheck-back",
-   "up": 0,
-   "parts": 1
+   "id": "007cj2-lip-two-main2",
+   "up": 4,
+   "parts": 6
   },
   {
    "id": "007cw-back-gate",
@@ -75,20 +85,10 @@
    "parts": 6
   },
   {
-   "id": "007fd-foamlook-4",
-   "up": 0,
-   "parts": 4
-  },
-  {
    "id": "007acb-foam-lean",
-   "up": 0,
-   "parts": 6
-  },
-  {
-   "id": "007ck-swell-backs",
    "up": 0,
    "parts": 6
   }
  ],
- "upload_trouble": null
+ "upload_trouble": "git push: error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408 send-pack: unexpected disconnect while reading sideband packet fatal: the remote end hung up unexpectedly"
 }
