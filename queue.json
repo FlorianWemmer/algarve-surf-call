@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:47:49Z",
+ "updated": "2027-01-01T17:48:21Z",
  "disk_free_gb": 195,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:47:49Z",
+   "beat": "2027-01-01T17:48:21Z",
    "free_gb": 195,
-   "gpu_now": 79,
-   "gpu_10min": 29,
+   "gpu_now": 5,
+   "gpu_10min": 27,
    "hold": null
   }
  ],
@@ -23,31 +23,43 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007aan9-tube-s3",
-   "since": "2027-01-01T17:46:41Z",
-   "stage": "pictures",
-   "done": 30,
-   "total": 30,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007bw-kept-lines",
-   "since": "2027-01-01T17:46:41Z",
-   "stage": "pictures",
-   "done": 25,
-   "total": 25,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "007bw-kept-lines",
+   "up": 0,
+   "parts": 3,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-01T17:48:21Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 100,
+   "ok": 25,
+   "total": 25,
+   "result": "25/25 ok, JOBS 6, adapter apple/metal-3, render mean 5.2 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "007bw-kept-lines"
+  },
+  {
+   "at": "2027-01-01T17:47:51Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 70,
+   "ok": 30,
+   "total": 30,
+   "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 7.7 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": true,
+   "commit": "e5b0934cd0a99b05ee8ff0984ca7ffe0a10a57c0",
+   "id": "007aan9-tube-s3"
+  },
   {
    "at": "2027-01-01T17:41:06Z",
    "worker": "mac-metal-ae13",
@@ -541,32 +553,6 @@
    "uploaded": true,
    "commit": "0a870d992bda234b365c6a3ffe576df61717fd53",
    "id": "0007-ship-r7o-trial-e3a"
-  },
-  {
-   "at": "2027-01-01T16:51:33Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 98,
-   "ok": 16,
-   "total": 16,
-   "result": "16/16 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "a1153b8c3e07e4900f76d8acd55870696cbdf78d",
-   "id": "007bs-shore-diag"
-  },
-  {
-   "at": "2027-01-01T16:50:59Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 73,
-   "ok": 11,
-   "total": 11,
-   "result": "11/11 ok, JOBS 6, adapter apple/metal-3, render mean 12.1 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "14f28f92c45d102195354b02f7f004fdb1ef6254",
-   "id": "007be-far6b-fade-s1"
   }
  ]
 }
