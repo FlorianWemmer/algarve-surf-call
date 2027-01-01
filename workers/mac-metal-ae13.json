@@ -2,36 +2,27 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T17:16:57Z",
+ "beat": "2027-01-01T17:17:37Z",
  "free_gb": 199,
- "gpu_now": 79,
+ "gpu_now": 84,
  "gpu_10min": 25,
  "hold": null,
  "running": [
   {
-   "id": "007abj-ww-e3b-gate",
-   "since": "2027-01-01T17:13:15Z",
-   "stage": "shaders",
-   "done": 30,
-   "total": 30,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007abp-ww-e3b-gate",
-   "since": "2027-01-01T17:13:21Z",
-   "stage": "shaders",
-   "done": 30,
-   "total": 30,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007aav2-spray-untorn-off",
-   "since": "2027-01-01T17:16:50Z",
+   "id": "007abk-foam-r9j2",
+   "since": "2027-01-01T17:17:07Z",
    "stage": "pictures",
-   "done": 2,
-   "total": 4,
+   "done": 0,
+   "total": 41,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "007bv-lowsun",
+   "since": "2027-01-01T17:17:07Z",
+   "stage": "pictures",
+   "done": 15,
+   "total": 16,
    "large": false,
    "exclusive": false
   }
@@ -39,6 +30,21 @@
  "uploading": [
   {
    "id": "007aan7-tube-s2f",
+   "up": 3,
+   "parts": 7
+  },
+  {
+   "id": "007aav2-spray-untorn-off",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "007abj-ww-e3b-gate",
+   "up": 0,
+   "parts": 7
+  },
+  {
+   "id": "007abp-ww-e3b-gate",
    "up": 0,
    "parts": 7
   }
