@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T18:22:01Z",
+ "updated": "2027-01-01T18:23:43Z",
  "disk_free_gb": 191,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T18:22:01Z",
+   "beat": "2027-01-01T18:23:43Z",
    "free_gb": 191,
-   "gpu_now": 1,
-   "gpu_10min": 32,
+   "gpu_now": 16,
+   "gpu_10min": 34,
    "hold": null
   }
  ],
@@ -27,25 +27,27 @@
   {
    "id": "007ck-tonel-start",
    "since": "2027-01-01T18:21:47Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 9,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007fa-foamlook-1",
-   "since": "2027-01-01T18:21:47Z",
-   "stage": "prepare",
-   "done": 0,
-   "total": 60,
+   "total": 11,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "000-1822-base-c8df9f0a093b",
+   "kind": "pictures",
+   "total": 30,
+   "pictures": 30,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
    "id": "000-1804-one-heap",
@@ -130,9 +132,27 @@
    "up": 0,
    "parts": 2,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007fa-foamlook-1",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T18:23:26Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 99,
+   "ok": 60,
+   "total": 60,
+   "result": "60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.4 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "007fa-foamlook-1"
+  },
   {
    "at": "2027-01-01T18:21:42Z",
    "worker": "mac-metal-ae13",
@@ -625,19 +645,6 @@
    "uploaded": true,
    "commit": "36b4efeb4f3abb1638bbf8b9fe3f75fc21e9ed1d",
    "id": "007aav4-spray-untorn-c"
-  },
-  {
-   "at": "2027-01-01T17:21:17Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 53,
-   "ok": 32,
-   "total": 32,
-   "result": "32/32 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "f277a4f5110c21358e58659f1abb63ae05e9308a",
-   "id": "007cd-lip-one-r9f"
   }
  ]
 }
