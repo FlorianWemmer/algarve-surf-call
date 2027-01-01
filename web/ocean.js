@@ -3245,10 +3245,13 @@ function finish(T,renderer,fine) {
       rich*=1.-(.55+.27*facing)*exp(-pow(max(y,0.)/(.25+.11*facing),2.83));
       // And its white point under the brightest: photos of these beaches put the brightest half
       // percent at L* 82 to 96 (median 90) and sunlit foam at L* 71 to 83, L95 82 to 92, where
-      // ours stood at 97 and 93 to 95. The shoulder above rolls slower and this one ends at L* 92,
-      // keeping the hue: foam keeps its gradation instead of one flat white.
+      // ours stood at 97 and 93 to 95. Lit white water in photos stands at L* 68 to 81 (median 77),
+      // where a knee at .80 left our heaps at 80 to 87: with the sea back at the photos' depth, their
+      // edges stood out as cut (seam gate, outlines). So the knee lies at .62 (L* 65) and the curve
+      // bends to .55 of its slope: L* 83 to 78, 87.5 to 82, the brightest 92 to 88, a pale sky of 76 to
+      // 74 (photos from the sand 63 to 77). It keeps the hue, and crest spray stays above the heap.
       float top=max(rich.r,max(rich.g,rich.b));
-      if(top>.80) rich*=(.80+.15*(1.-exp((.80-top)/.15)))/top;
+      if(top>.62) rich*=(.62+.55*(top-.62)+.036*(1.-exp((.62-top)/.08)))/top;
       // Facing the sun, light scattered inside the lens lays a faint veil over the whole picture. It
       // lifts only what lies deepest: in a surf-guide photo against a sun 10 degrees high a backlit
       // surfer's wetsuit stands at L* 6.6 and his head at 9 to 17, where the toe above left ours at 1
