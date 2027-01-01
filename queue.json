@@ -1,21 +1,33 @@
 {
- "updated": "2027-01-01T21:00:51Z",
+ "updated": "2027-01-01T21:00:59Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
-   "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T21:00:51Z",
+   "since": "2027-01-01T21:00:56Z",
+   "beat": "2027-01-01T21:00:59Z",
    "free_gb": 183,
-   "gpu_now": 0,
-   "gpu_10min": 3,
-   "hold": "stopped"
+   "gpu_now": null,
+   "gpu_10min": null,
+   "hold": null
   }
  ],
  "running": [],
  "waiting": [],
  "uploading": [
+  {
+   "id": "007fc-foamlook-3",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007cj2-lip-two-main2",
+   "up": 0,
+   "parts": 6,
+   "worker": "mac-metal-ae13"
+  },
   {
    "id": "007ci-face-chop",
    "up": 0,
@@ -29,24 +41,6 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007cj2-lip-two-main2",
-   "up": 0,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007fc-foamlook-3",
-   "up": 0,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007cj-face-rough",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007ct-close-facets-s8",
    "up": 0,
    "parts": 3,
@@ -56,6 +50,12 @@
    "id": "007cs-age-main",
    "up": 0,
    "parts": 7,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007cj-face-rough",
+   "up": 0,
+   "parts": 2,
    "worker": "mac-metal-ae13"
   },
   {
