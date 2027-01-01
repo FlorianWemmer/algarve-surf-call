@@ -4545,7 +4545,10 @@ void main(){
 #ifndef JET
   float calm=waterCalm(-rest.y,depth);
 #else
-  float calm=waterCalm(0.,depth);
+  // Where a lip throws, the water is always the surf zone's: a face breaks at a depth of some face/.78, and waterCalm()
+  // begins to roughen it only from 1.5 times that, so waterCalm(0.,depth) is 1 under every lip. Worked out, it cost the
+  // lip's fragment 379 B over its 80 KiB.
+  float calm=1.;
 #endif
   float levelSigma=(1.-calm)*sqrt(.5*slopeVariance);
 #ifndef JET
@@ -5530,11 +5533,11 @@ void main(){
   // pixel was drawn as 1 px white specks along the lip's lower edge, steps of 20 to 50 L* (lip builder, Amado phone
   // at DPR 3, 1 Jan 2027: 69 px on the face, 163 at the foam ball).
   vec2 rimX=dFdx(rim), rimY=dFdy(rim);
-  vec3 strandPx=vec3(max(length(rimX*vec2(3.1,.9)),length(rimY*vec2(3.1,.9))),max(length(rimX*vec2(9.,2.6)),length(rimY*vec2(9.,2.6))),
-                     max(length(rimX*vec2(27.,11.)),length(rimY*vec2(27.,11.))));
-  vec3 strandKept=1.-smoothstep(vec3(.25),vec3(.6),strandPx);
-  float strands=.50*mix(.5,noiseAt(rim*vec2(3.1,.9)),strandKept.x)+.32*mix(.5,noiseAt(rim*vec2(9.,2.6)+4.),strandKept.y)
-               +.18*mix(.5,noiseAt(rim*vec2(27.,11.)),strandKept.z);
+  // Two octaves: a third, 27 by 11 per metre, was finer than a pixel everywhere but in the closest views, and left out
+  // it moved no box of the seam gate (007aan8, 30 views).
+  vec2 strandPx=vec2(max(length(rimX*vec2(3.1,.9)),length(rimY*vec2(3.1,.9))),max(length(rimX*vec2(9.,2.6)),length(rimY*vec2(9.,2.6))));
+  vec2 strandKept=1.-smoothstep(vec2(.25),vec2(.6),strandPx);
+  float strands=.09+.50*mix(.5,noiseAt(rim*vec2(3.1,.9)),strandKept.x)+.32*mix(.5,noiseAt(rim*vec2(9.,2.6)+4.),strandKept.y);
   // The leading rim frays into fingers some .4 m apart (Longuet-Higgins 1995), each of its own length, with clear
   // sheet between them; at the sheet's ends along the crest, where it has only just left the crest, it is clean
   // still. A white rim the same all along drew a contour round the sheet (lead, 1 Jan 2027: at Amado 27% of the
