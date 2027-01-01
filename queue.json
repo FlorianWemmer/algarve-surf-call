@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T22:27:43Z",
- "disk_free_gb": 168,
+ "updated": "2027-01-01T22:30:45Z",
+ "disk_free_gb": 182,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:27:43Z",
-   "free_gb": 168,
-   "gpu_now": 5,
+   "beat": "2027-01-01T22:30:45Z",
+   "free_gb": 182,
+   "gpu_now": 9,
    "gpu_10min": 57,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "000-2206-cinema-film-base",
    "since": "2027-01-01T22:12:45Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 21,
    "total": 21,
    "large": false,
@@ -27,8 +27,8 @@
   {
    "id": "000-2210-cinema-barrels-base",
    "since": "2027-01-01T22:13:01Z",
-   "stage": "pictures",
-   "done": 8,
+   "stage": "commit",
+   "done": 10,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -37,7 +37,7 @@
   {
    "id": "000-2212-cinema-frame",
    "since": "2027-01-01T22:13:44Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 28,
    "total": 28,
    "large": false,
@@ -50,6 +50,17 @@
    "id": "000-0-222403-xl-tube-s5m",
    "kind": "other",
    "total": 1,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
+  {
+   "id": "000-0-2230-translate-peel",
+   "kind": "other",
+   "total": 4,
    "pictures": 0,
    "large": false,
    "exclusive": false,
@@ -82,9 +93,9 @@
   {
    "id": "000-2217-shoulder-ids",
    "kind": "pictures",
-   "total": 48,
-   "pictures": 47,
-   "large": false,
+   "total": 85,
+   "pictures": 83,
+   "large": true,
    "exclusive": false,
    "needs": [
     "metal"
@@ -93,7 +104,7 @@
   {
    "id": "000-2218-shoulder-cuts",
    "kind": "other",
-   "total": 21,
+   "total": 37,
    "pictures": 0,
    "large": false,
    "exclusive": false,
@@ -176,17 +187,6 @@
    "exclusive": false,
    "needs": [
     "metal"
-   ]
-  },
-  {
-   "id": "007cy-translate-peel",
-   "kind": "other",
-   "total": 4,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
    ]
   },
   {
