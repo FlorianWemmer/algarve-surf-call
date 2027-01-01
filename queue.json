@@ -1,62 +1,52 @@
 {
- "updated": "2027-01-01T21:46:33Z",
+ "updated": "2027-01-01T21:46:37Z",
  "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
-   "since": "2027-01-01T21:38:07Z",
-   "beat": "2027-01-01T21:46:33Z",
+   "since": "2027-01-01T21:46:35Z",
+   "beat": "2027-01-01T21:46:37Z",
    "free_gb": 192,
-   "gpu_now": 69,
-   "gpu_10min": 51,
-   "hold": "stopped"
+   "gpu_now": null,
+   "gpu_10min": null,
+   "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "007acd-foam-ids",
-   "kind": "pictures",
+   "since": "2027-01-01T21:46:37Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 16,
-   "pictures": 15,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "007cn-swell-backs-gate",
-   "kind": "pictures",
+   "since": "2027-01-01T21:46:37Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 33,
-   "pictures": 32,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "007cx-lip-split",
-   "kind": "pictures",
+   "since": "2027-01-01T21:46:37Z",
+   "stage": "prepare",
+   "done": 0,
    "total": 134,
-   "pictures": 134,
    "large": true,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  }
- ],
- "uploading": [
-  {
-   "id": "007cv4-wavecheck-back",
-   "up": 0,
-   "parts": 1,
    "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T21:46:29Z",
@@ -67,7 +57,8 @@
    "result": "wavecheck, 7 cases",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "b01cf178792f5d3a87ffca0bfd4e48bc03c73b11",
    "id": "007cv4-wavecheck-back"
   },
   {

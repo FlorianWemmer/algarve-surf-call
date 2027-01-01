@@ -5,27 +5,27 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:38 | 21:46 | 192 GB | 69 %, 51 % | stopped |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 21:46 | 192 GB | None %, None % | working |
 
-## Running (0)
+## Running (3)
+
+- **007acd-foam-ids** 0 of 16, prepare, since 21:46, mac-metal-ae13
+- **007cn-swell-backs-gate** 0 of 33, prepare, since 21:46, mac-metal-ae13
+- **007cx-lip-split** 0 of 134 LARGE, prepare, since 21:46, mac-metal-ae13
+
+## Waiting (0), in order
 
 Nothing.
 
-## Waiting (3), in order
-
-1. 007acd-foam-ids: 15 pictures
-2. 007cn-swell-backs-gate: 32 pictures
-3. 007cx-lip-split: 134 pictures LARGE
-
 ## Pictures going up
 
-- 007cv4-wavecheck-back: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 007cv4-wavecheck-back | 01-01 21:46 | 2 min | wavecheck, 7 cases | not yet |
+| 007cv4-wavecheck-back | 01-01 21:46 | 2 min | wavecheck, 7 cases | yes |
 | 000-2146-sky-v1-gate | 01-01 21:44 | 33 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s | yes |
 | 000-2150-film-pairs | 01-01 21:43 | 28 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 14.3 s | yes |
 | 007aao10-s5m | 01-01 21:42 | 117 s | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s | yes |

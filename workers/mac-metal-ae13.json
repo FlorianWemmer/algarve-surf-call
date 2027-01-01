@@ -1,19 +1,41 @@
 {
  "name": "mac-metal-ae13",
  "kind": "metal",
- "since": "2027-01-01T21:38:07Z",
- "beat": "2027-01-01T21:46:33Z",
+ "since": "2027-01-01T21:46:35Z",
+ "beat": "2027-01-01T21:46:37Z",
  "free_gb": 192,
- "gpu_now": 69,
- "gpu_10min": 51,
- "hold": "stopped",
- "running": [],
- "uploading": [
+ "gpu_now": null,
+ "gpu_10min": null,
+ "hold": null,
+ "running": [
   {
-   "id": "007cv4-wavecheck-back",
-   "up": 0,
-   "parts": 1
+   "id": "007acd-foam-ids",
+   "since": "2027-01-01T21:46:37Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 16,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "007cn-swell-backs-gate",
+   "since": "2027-01-01T21:46:37Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 33,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "007cx-lip-split",
+   "since": "2027-01-01T21:46:37Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 134,
+   "large": true,
+   "exclusive": false
   }
  ],
+ "uploading": [],
  "upload_trouble": null
 }
