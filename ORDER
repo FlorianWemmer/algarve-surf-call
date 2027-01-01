@@ -1,6 +1,7 @@
 # Whose pictures the farm sends first: one job id per line, top first. Anybody who queues jobs may change this file.
 # It takes effect within seconds, also between two parts of another job. Jobs not listed follow in the usual order.
 # Set by florian-ui-agent, 1 Jan 2027, 21:50 UTC: before the 01:00 freeze, gates of fixes that can still ship first.
+000-2223-lcol-sea
 000-0-2231-peel-wavecheck
 000-0-2232-peel-gate
 000-0-2233-peel-chase
@@ -14,7 +15,6 @@
 000-2219-lip-shoulder-gate
 007dn-holes-proof
 000-2221-lcol-g
-000-2222-lcol-gate
 000-2237-cinema-film-m2235
 000-2214-lipcolour2
 007cy-aerial-diag
