@@ -2,22 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:37:32Z",
+ "beat": "2027-01-01T19:38:09Z",
  "free_gb": 185,
- "gpu_now": 83,
- "gpu_10min": 23,
- "hold": "no claims: claude/farm-state cannot be written",
- "running": [
-  {
-   "id": "007fc-foamlook-3",
-   "since": "2027-01-01T19:36:46Z",
-   "stage": "pictures",
-   "done": 60,
-   "total": 60,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "gpu_now": 0,
+ "gpu_10min": 19,
+ "hold": null,
+ "running": [],
  "uploading": [
   {
    "id": "000-1946-light-v4-morning",
@@ -48,7 +38,12 @@
    "id": "007cj2-lip-two-main2",
    "up": 0,
    "parts": 6
+  },
+  {
+   "id": "007fc-foamlook-3",
+   "up": 0,
+   "parts": 7
   }
  ],
- "upload_trouble": "git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 90 seconds"
+ "upload_trouble": null
 }

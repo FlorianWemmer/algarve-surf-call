@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-01 19:37 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 19:38 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:37 | 185 GB | 83 %, 23 % | no claims: claude/farm-state cannot be written |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:38 | 185 GB | 0 %, 19 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **007fc-foamlook-3** 60 of 60, pictures, since 19:36, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -23,12 +23,13 @@ Nothing.
 - 007ci-face-chop: 0 of 4 parts
 - 007aao9-s5: 0 of 7 parts
 - 007cj2-lip-two-main2: 0 of 6 parts
-- mac-metal-ae13 cannot send: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 90 seconds
+- 007fc-foamlook-3: 0 of 7 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007fc-foamlook-3 | 01-01 19:37 | 47 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.2 s | not yet |
 | 007cj2-lip-two-main2 | 01-01 19:31 | 52 s | 32/32 ok, JOBS 6, adapter apple/metal-3, render mean 4.2 s | not yet |
 | 000-1946-light-v4-morning | 01-01 19:31 | 46 s | 24/24 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s | not yet |
 | 007aao9-s5 | 01-01 19:30 | 90 s | 62/62 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | not yet |
@@ -38,4 +39,3 @@ Nothing.
 | 000-1928-light-v3-land | 01-01 19:21 | 106 s | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 8.3 s | yes |
 | 007cq-arrifana-dbg14 | 01-01 19:16 | 28 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 2.6 s | yes |
 | 007aao8-dbg | 01-01 19:15 | 31 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | yes |
-| 007fb-foamlook-2 | 01-01 19:14 | 49 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.4 s | yes |
