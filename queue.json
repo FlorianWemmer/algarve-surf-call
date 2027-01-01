@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T17:58:23Z",
- "disk_free_gb": 194,
+ "updated": "2027-01-01T17:58:56Z",
+ "disk_free_gb": 193,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:58:23Z",
-   "free_gb": 194,
-   "gpu_now": 73,
-   "gpu_10min": 28,
+   "beat": "2027-01-01T17:58:56Z",
+   "free_gb": 193,
+   "gpu_now": 92,
+   "gpu_10min": 33,
    "hold": null
   }
  ],
@@ -27,7 +27,7 @@
   {
    "id": "007bz-film-main",
    "since": "2027-01-01T17:53:44Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 13,
    "total": 13,
    "large": false,
@@ -35,17 +35,39 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007aao1-tube-s4",
-   "since": "2027-01-01T17:56:24Z",
-   "stage": "commit",
-   "done": 60,
-   "total": 60,
+   "id": "007ca-light-meter",
+   "since": "2027-01-01T17:58:26Z",
+   "stage": "pictures",
+   "done": 20,
+   "total": 50,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
+  {
+   "id": "000-1752-one-breakstart",
+   "kind": "pictures",
+   "total": 30,
+   "pictures": 30,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "007ca-crest-heap",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "007ca-s8-main",
    "kind": "pictures",
@@ -60,6 +82,19 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-01T17:58:24Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 120,
+   "ok": 20,
+   "total": 60,
+   "result": "20/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.4 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 5,
+   "uploaded": true,
+   "commit": "dd1bddcdc059e2fe62a43729c77fd465665191be",
+   "id": "007aao1-tube-s4"
+  },
   {
    "at": "2027-01-01T17:56:21Z",
    "worker": "mac-metal-ae13",
@@ -566,19 +601,6 @@
    "uploaded": true,
    "commit": "d6723667841392b43c2a2bddbd6c233d0e2e1948",
    "id": "007be-boot4-e-r7f-arr-warm"
-  },
-  {
-   "at": "2027-01-01T17:00:50Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 97,
-   "ok": 19,
-   "total": 19,
-   "result": "19/19 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "328b78ef0fb387e567f95bb8b84d037db490b8b1",
-   "id": "007bt-shore-diag2"
   }
  ]
 }
