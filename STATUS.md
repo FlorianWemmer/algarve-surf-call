@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:17 | 171 GB | 63 %, 62 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:17 | 171 GB | 64 %, 62 % | working |
 
 ## Running (6)
 
@@ -22,10 +22,10 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 2. 000-0-1-2321-reform-gate: 64 pictures LARGE
 3. 000-0-2258-t37-holes: 5 pictures
 4. 000-0-2259-shoulder-ease: 78 pictures LARGE
-5. 000-0-2300-shoulder-cuts2: other
-6. 000-0-2320-translate-film-ride4: other
-7. 000-0-2325-tube-flap: 5 pictures
-8. 000-2217-shoulder-ids: 83 pictures LARGE
+5. 000-0-2259z-foamlook-rhythm: 108 pictures LARGE
+6. 000-0-2300-shoulder-cuts2: other
+7. 000-0-2320-translate-film-ride4: other
+8. 000-0-2325-tube-flap: 5 pictures
 9. 000-2221-lcol-g: 90 pictures LARGE
 10. 000-2226-grey-meas: 30 pictures
 11. 000-2227-foamlook-8: 132 pictures LARGE
@@ -35,9 +35,9 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 15. 000-2250-cinema-frame2: 28 pictures
 16. 000-2302-cinema-shore3: 6 pictures
 17. 000-2310-barrel-ref-fine: other
-18. 000-2316-foamlook-rhythm: 108 pictures LARGE
-19. 000-2318-peel-c-gate: 64 pictures LARGE
-20. 007dn-holes-proof: 42 pictures
+18. 000-2318-peel-c-gate: 64 pictures LARGE
+19. 007dn-holes-proof: 42 pictures
+20. 009-2217-shoulder-ids: 83 pictures LARGE
 
 ## Pictures going up
 

@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:17:05Z",
+ "updated": "2027-01-01T23:17:37Z",
  "disk_free_gb": 171,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:17:05Z",
+   "beat": "2027-01-01T23:17:37Z",
    "free_gb": 171,
-   "gpu_now": 63,
+   "gpu_now": 64,
    "gpu_10min": 62,
    "hold": null
   }
@@ -121,6 +121,17 @@
    ]
   },
   {
+   "id": "000-0-2259z-foamlook-rhythm",
+   "kind": "pictures",
+   "total": 112,
+   "pictures": 108,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "000-0-2300-shoulder-cuts2",
    "kind": "other",
    "total": 31,
@@ -148,17 +159,6 @@
    "total": 5,
    "pictures": 5,
    "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-2217-shoulder-ids",
-   "kind": "pictures",
-   "total": 85,
-   "pictures": 83,
-   "large": true,
    "exclusive": false,
    "needs": [
     "metal"
@@ -264,17 +264,6 @@
    ]
   },
   {
-   "id": "000-2316-foamlook-rhythm",
-   "kind": "pictures",
-   "total": 112,
-   "pictures": 108,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "000-2318-peel-c-gate",
    "kind": "pictures",
    "total": 66,
@@ -291,6 +280,17 @@
    "total": 43,
    "pictures": 42,
    "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "009-2217-shoulder-ids",
+   "kind": "pictures",
+   "total": 85,
+   "pictures": 83,
+   "large": true,
    "exclusive": false,
    "needs": [
     "metal"
