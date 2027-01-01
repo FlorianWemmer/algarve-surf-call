@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:41:50Z",
- "free_gb": 174,
- "gpu_now": 68,
- "gpu_10min": 48,
+ "beat": "2027-01-01T22:42:24Z",
+ "free_gb": 171,
+ "gpu_now": 82,
+ "gpu_10min": 51,
  "hold": null,
  "running": [
   {
@@ -27,19 +27,10 @@
    "exclusive": false
   },
   {
-   "id": "000-0-2232-peel-gate",
-   "since": "2027-01-01T22:38:49Z",
-   "stage": "pictures",
-   "done": 150,
-   "total": 150,
-   "large": true,
-   "exclusive": false
-  },
-  {
    "id": "000-0-2234-peel-films",
    "since": "2027-01-01T22:38:49Z",
    "stage": "pictures",
-   "done": 27,
+   "done": 31,
    "total": 100,
    "large": true,
    "exclusive": false
@@ -48,7 +39,7 @@
    "id": "000-0-2238-foam-as-debug",
    "since": "2027-01-01T22:39:00Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 3,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -61,17 +52,26 @@
    "total": 10,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-223850-xl-back-main2",
+   "since": "2027-01-01T22:42:24Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-2215-lip-shoulder",
-   "up": 20,
-   "parts": 23
+   "id": "000-0-2232-peel-gate",
+   "up": 0,
+   "parts": 15
   },
   {
    "id": "000-2206-cinema-film-base",
-   "up": 106,
+   "up": 126,
    "parts": 148
   },
   {

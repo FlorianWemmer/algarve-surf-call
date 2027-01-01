@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:41:50Z",
- "disk_free_gb": 174,
+ "updated": "2027-01-01T22:42:24Z",
+ "disk_free_gb": 171,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:41:50Z",
-   "free_gb": 174,
-   "gpu_now": 68,
-   "gpu_10min": 48,
+   "beat": "2027-01-01T22:42:24Z",
+   "free_gb": 171,
+   "gpu_now": 82,
+   "gpu_10min": 51,
    "hold": null
   }
  ],
@@ -35,20 +35,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-2232-peel-gate",
-   "since": "2027-01-01T22:38:49Z",
-   "stage": "pictures",
-   "done": 150,
-   "total": 150,
-   "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-2234-peel-films",
    "since": "2027-01-01T22:38:49Z",
    "stage": "pictures",
-   "done": 27,
+   "done": 31,
    "total": 100,
    "large": true,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "000-0-2238-foam-as-debug",
    "since": "2027-01-01T22:39:00Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 3,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -73,20 +63,19 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-223850-xl-back-main2",
+   "since": "2027-01-01T22:42:24Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-223850-xl-back-main2",
-   "kind": "other",
-   "total": 1,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
   {
    "id": "000-0-2239-shoulder-cuts",
    "kind": "other",
@@ -222,14 +211,14 @@
  ],
  "uploading": [
   {
-   "id": "000-2215-lip-shoulder",
-   "up": 20,
-   "parts": 23,
+   "id": "000-0-2232-peel-gate",
+   "up": 0,
+   "parts": 15,
    "worker": "mac-metal-ae13"
   },
   {
    "id": "000-2206-cinema-film-base",
-   "up": 106,
+   "up": 126,
    "parts": 148,
    "worker": "mac-metal-ae13"
   },
@@ -248,6 +237,18 @@
  ],
  "done": [
   {
+   "at": "2027-01-01T22:42:21Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 212,
+   "ok": 150,
+   "total": 150,
+   "result": "150/150 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s",
+   "failed": null,
+   "parts": 15,
+   "uploaded": false,
+   "id": "000-0-2232-peel-gate"
+  },
+  {
    "at": "2027-01-01T22:40:34Z",
    "worker": "mac-metal-ae13",
    "seconds": 313,
@@ -256,7 +257,8 @@
    "result": "48/48 ok, JOBS 6, adapter apple/metal-3, render mean 11.6 s",
    "failed": null,
    "parts": 23,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "1f953a4c9d8ccc20abc9d07c112c12a5eefce5dc",
    "id": "000-2215-lip-shoulder"
   },
   {
@@ -749,19 +751,6 @@
    "uploaded": true,
    "commit": "0697980b37eb61bd6d656054b7f393059bee7702",
    "id": "007cv3a-translate-back"
-  },
-  {
-   "at": "2027-01-01T21:39:50Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 24,
-   "ok": 0,
-   "total": 0,
-   "result": "FAILED, see FAILED.txt",
-   "failed": "wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first",
-   "parts": 1,
-   "uploaded": true,
-   "commit": "8abe2e0770a0dec5ccff897b7be9bdb23e6a7181",
-   "id": "007cv3b-wavecheck-back"
   }
  ]
 }
