@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:42:34Z",
- "disk_free_gb": 156,
+ "updated": "2027-01-01T23:43:14Z",
+ "disk_free_gb": 155,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:42:34Z",
-   "free_gb": 156,
-   "gpu_now": 96,
-   "gpu_10min": 53,
+   "beat": "2027-01-01T23:43:14Z",
+   "free_gb": 155,
+   "gpu_now": 61,
+   "gpu_10min": 54,
    "hold": null
   }
  ],
@@ -21,16 +21,6 @@
    "done": 66,
    "total": 66,
    "large": true,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-1-2331-reform-split",
-   "since": "2027-01-01T23:34:23Z",
-   "stage": "commit",
-   "done": 35,
-   "total": 35,
-   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
@@ -58,7 +48,7 @@
    "id": "000-0-1-2335-tube-open",
    "since": "2027-01-01T23:39:49Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 6,
    "total": 52,
    "large": false,
    "exclusive": false,
@@ -68,25 +58,24 @@
    "id": "000-0-1-2336-reform-lull",
    "since": "2027-01-01T23:39:58Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 22,
    "total": 25,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2325-tube-flap",
+   "since": "2027-01-01T23:42:54Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-2325-tube-flap",
-   "kind": "pictures",
-   "total": 5,
-   "pictures": 5,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-1-2336-sand2",
    "kind": "pictures",
@@ -343,8 +332,14 @@
  ],
  "uploading": [
   {
+   "id": "000-0-1-2331-reform-split",
+   "up": 0,
+   "parts": 36,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "000-0-1-2323-reform-gate2",
-   "up": 47,
+   "up": 51,
    "parts": 72,
    "worker": "mac-metal-ae13"
   },
@@ -362,6 +357,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:42:43Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 500,
+   "ok": 35,
+   "total": 35,
+   "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 6.8 s",
+   "failed": null,
+   "parts": 36,
+   "uploaded": false,
+   "id": "000-0-1-2331-reform-split"
+  },
   {
    "at": "2027-01-01T23:39:58Z",
    "worker": "mac-metal-ae13",
@@ -865,19 +872,6 @@
    "uploaded": true,
    "commit": "f295138a48301e18e0bcff023436ce338c38a229",
    "id": "000-2214-lipcolour2"
-  },
-  {
-   "at": "2027-01-01T22:35:17Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 261,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "0e28fdc50b25635ba48f4189915effa6bbe764e5",
-   "id": "000-0-2230-translate-peel"
   }
  ]
 }
