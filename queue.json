@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T16:52:33Z",
+ "updated": "2027-01-01T16:53:06Z",
  "disk_free_gb": 204,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:52:33Z",
+   "beat": "2027-01-01T16:53:06Z",
    "free_gb": 204,
-   "gpu_now": 7,
+   "gpu_now": 8,
    "gpu_10min": 35,
    "hold": null
   }
@@ -18,7 +18,7 @@
  "uploading": [
   {
    "id": "0007-ship-r7o-trial-e3a",
-   "up": 0,
+   "up": 3,
    "parts": 9,
    "worker": "mac-metal-ae13"
   },
