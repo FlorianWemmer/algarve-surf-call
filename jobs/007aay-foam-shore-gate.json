@@ -186,6 +186,121 @@
    "route": "zavial-point?h=15&yl=.3",
    "size": "1440x900",
    "out": "yl3/desk/zavial.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2027-01-01T15:00",
+   "name": "base-zavseq3-at+1.0",
+   "route": "zavial-point?h=15",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "base/seq3/zavial-at+1.0.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2026-12-31T11:00",
+   "name": "base-arrseq3-at+0.0",
+   "route": "arrifana?h=11",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "base/seq3/arrifana-at+0.0.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2026-12-31T11:00",
+   "name": "base-arrseq3-at-1.0",
+   "route": "arrifana?h=11",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "base/seq3/arrifana-at-1.0.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2027-01-01T15:00",
+   "name": "sw1-zavseq3-at+1.0",
+   "route": "zavial-point?h=15&sw=1",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "sw1/seq3/zavial-at+1.0.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2026-12-31T11:00",
+   "name": "sw1-arrseq3-at+0.0",
+   "route": "arrifana?h=11&sw=1",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "sw1/seq3/arrifana-at+0.0.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2026-12-31T11:00",
+   "name": "sw1-arrseq3-at-1.0",
+   "route": "arrifana?h=11&sw=1",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "sw1/seq3/arrifana-at-1.0.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2027-01-01T15:00",
+   "name": "sw1b-zavseq3-at+1.0",
+   "route": "zavial-point?h=15&sw=1&sa=.15&sb=.45",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "sw1b/seq3/zavial-at+1.0.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2026-12-31T11:00",
+   "name": "sw1b-arrseq3-at+0.0",
+   "route": "arrifana?h=11&sw=1&sa=.15&sb=.45",
+   "at": 0.0,
+   "dpr": 3,
+   "out": "sw1b/seq3/arrifana-at+0.0.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2026-12-31T11:00",
+   "name": "sw1b-arrseq3-at-1.0",
+   "route": "arrifana?h=11&sw=1&sa=.15&sb=.45",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "sw1b/seq3/arrifana-at-1.0.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2027-01-01T15:00",
+   "name": "sw1-zavclose-at-0.5",
+   "route": "zavial-point?h=15&sw=1",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "sw1/close/zavial-at-0.5.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2027-01-01T15:00",
+   "name": "sw1-desk-zavial",
+   "route": "zavial-point?h=15&sw=1",
+   "size": "1440x900",
+   "out": "sw1/desk/zavial.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2027-01-01T15:00",
+   "name": "sw1b-zavclose-at-0.5",
+   "route": "zavial-point?h=15&sw=1&sa=.15&sb=.45",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "sw1b/close/zavial-at-0.5.png"
+  },
+  {
+   "build": "origin/gpu/foam-c2-trial3",
+   "clock": "2027-01-01T15:00",
+   "name": "sw1b-desk-zavial",
+   "route": "zavial-point?h=15&sw=1&sa=.15&sb=.45",
+   "size": "1440x900",
+   "out": "sw1b/desk/zavial.png"
   }
  ]
 }
