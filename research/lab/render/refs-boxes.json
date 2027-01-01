@@ -1,0 +1,6 @@
+{
+ "4-light-and-transparency/backlit-translucent-green-lip-two-riders-algarve.jpg": {"boxes": {"glow": [260,335,440,390], "base": [150,540,300,600], "white_shade": [750,400,950,480]}, "ratios": {"glow_to_base": ["glow","base"], "base_to_white": ["base","white_shade"]}},
+ "4-light-and-transparency/translucent-green-face-rider-bottom-turn-algarve.jpg": {"boxes": {"glow": [300,300,440,350], "base": [200,470,400,540], "white_shade": [800,420,950,490]}, "ratios": {"glow_to_base": ["glow","base"], "base_to_white": ["base","white_shade"]}},
+ "1-lip-and-barrel/plunging-green-lip-bodysurfer-under-it-the-wedge.jpg": {"boxes": {"glow": [380,230,520,290], "base": [300,340,480,390], "white_lit": [200,700,450,780]}, "ratios": {"glow_to_base": ["glow","base"], "base_to_white": ["base","white_lit"]}},
+ "3-whitewater-and-foam/heavy-shorebreak-whitewater-person-for-scale-porto-covo.jpg": {"boxes": {"white_lit": [1000,540,1200,610], "white_shade": [900,420,1100,490], "water": [200,60,500,160]}, "ratios": {"white_shade_to_lit": ["white_shade","white_lit"], "water_to_white": ["water","white_lit"]}}
+}

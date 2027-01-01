@@ -1,0 +1,677 @@
+{
+ "about": "Numbers of the public photos in wave-pictures/, made by research/lab/render/refs.js with the definitions at the top of metrics.js. Whole photos include sky, sand and people. Take relations (ratios between boxes) as targets, never L* or b* themselves.",
+ "pictures": {
+  "1-lip-and-barrel/plunging-green-lip-bodysurfer-under-it-the-wedge.jpg": {
+   "w": 1280,
+   "h": 853,
+   "colour_valid_for": "elsewhere",
+   "L5": 20.41,
+   "L50": 56.52,
+   "L95": 91.64,
+   "lab": [
+    59.12,
+    -7.31,
+    -7.9
+   ],
+   "C": 13.11,
+   "Y": 0.34486,
+   "white80": 0.27112,
+   "white70": 0.35907,
+   "boxes": {
+    "glow": {
+     "at": [
+      380,
+      230,
+      520,
+      290
+     ],
+     "L5": 21.45,
+     "L50": 36.22,
+     "L95": 53.52,
+     "lab": [
+      36.65,
+      -28.49,
+      13.06
+     ],
+     "C": 31.43,
+     "Y": 0.10346,
+     "white80": 0,
+     "white70": 0
+    },
+    "base": {
+     "at": [
+      300,
+      340,
+      480,
+      390
+     ],
+     "L5": 13.46,
+     "L50": 18.41,
+     "L95": 23.84,
+     "lab": [
+      18.49,
+      -11.53,
+      -1.2
+     ],
+     "C": 11.75,
+     "Y": 0.02698,
+     "white80": 0,
+     "white70": 0
+    },
+    "white_lit": {
+     "at": [
+      200,
+      700,
+      450,
+      780
+     ],
+     "L5": 72.23,
+     "L50": 85.05,
+     "L95": 95.03,
+     "lab": [
+      84.49,
+      -1.79,
+      0.07
+     ],
+     "C": 2.48,
+     "Y": 0.65918,
+     "white80": 0.75635,
+     "white70": 0.97135
+    }
+   },
+   "ratios": {
+    "glow_to_base": 3.8347,
+    "base_to_white": 0.0409
+   }
+  },
+  "2-breaking-and-peel/peeling-lines-from-above-under-cliffs-madeira.jpg": {
+   "w": 1280,
+   "h": 1920,
+   "colour_valid_for": "elsewhere",
+   "L5": 16.59,
+   "L50": 55.02,
+   "L95": 76.89,
+   "lab": [
+    51.62,
+    -4.16,
+    -14.94
+   ],
+   "C": 16.01,
+   "Y": 0.24358,
+   "white80": 0.00114,
+   "white70": 0.09636
+  },
+  "2-breaking-and-peel/small-peeling-waves-rider-and-paddler-algarve-south.jpg": {
+   "w": 1280,
+   "h": 960,
+   "colour_valid_for": "algarve-south",
+   "L5": 42.98,
+   "L50": 65.77,
+   "L95": 81.81,
+   "lab": [
+    65.39,
+    -3.75,
+    -8.54
+   ],
+   "C": 9.63,
+   "Y": 0.36957,
+   "white80": 0.12016,
+   "white70": 0.37834
+  },
+  "3-whitewater-and-foam/heavy-shorebreak-whitewater-person-for-scale-porto-covo.jpg": {
+   "w": 1280,
+   "h": 863,
+   "colour_valid_for": "portugal-west",
+   "L5": 32.84,
+   "L50": 50.85,
+   "L95": 74.27,
+   "lab": [
+    51.33,
+    -1.29,
+    -12.94
+   ],
+   "C": 16.75,
+   "Y": 0.21525,
+   "white80": 0.03016,
+   "white70": 0.05802,
+   "boxes": {
+    "white_lit": {
+     "at": [
+      1000,
+      540,
+      1200,
+      610
+     ],
+     "L5": 40.56,
+     "L50": 63.98,
+     "L95": 85.44,
+     "lab": [
+      64.09,
+      0.62,
+      -17.31
+     ],
+     "C": 17.38,
+     "Y": 0.35868,
+     "white80": 0.13043,
+     "white70": 0.22043
+    },
+    "white_shade": {
+     "at": [
+      900,
+      420,
+      1100,
+      490
+     ],
+     "L5": 45.24,
+     "L50": 50.38,
+     "L95": 55.3,
+     "lab": [
+      50.28,
+      0.71,
+      -26.7
+     ],
+     "C": 26.72,
+     "Y": 0.18773,
+     "white80": 0,
+     "white70": 0
+    },
+    "water": {
+     "at": [
+      200,
+      60,
+      500,
+      160
+     ],
+     "L5": 32.41,
+     "L50": 49.23,
+     "L95": 59.55,
+     "lab": [
+      48.01,
+      -6.62,
+      -17.24
+     ],
+     "C": 18.5,
+     "Y": 0.17671,
+     "white80": 0,
+     "white70": 0
+    }
+   },
+   "ratios": {
+    "white_shade_to_lit": 0.5234,
+    "water_to_white": 0.4927
+   }
+  },
+  "3-whitewater-and-foam/shorebreak-whitewater-dark-sand-wet-beach-porto-santo.jpg": {
+   "w": 1280,
+   "h": 960,
+   "colour_valid_for": "elsewhere",
+   "L5": 41.7,
+   "L50": 65.73,
+   "L95": 95.42,
+   "lab": [
+    67.12,
+    -3.16,
+    2.46
+   ],
+   "C": 6.17,
+   "Y": 0.4182,
+   "white80": 0.2809,
+   "white70": 0.42106
+  },
+  "3-whitewater-and-foam/swash-foam-texture-close-up.jpg": {
+   "w": 1280,
+   "h": 720,
+   "colour_valid_for": "elsewhere",
+   "L5": 25.09,
+   "L50": 73.5,
+   "L95": 93.44,
+   "lab": [
+    67.12,
+    -2.49,
+    -8.33
+   ],
+   "C": 9.79,
+   "Y": 0.44168,
+   "white80": 0.38092,
+   "white70": 0.40343
+  },
+  "4-light-and-transparency/transparent-green-wall-over-sand.jpg": {
+   "w": 1280,
+   "h": 851,
+   "colour_valid_for": "elsewhere",
+   "L5": 29.43,
+   "L50": 63.05,
+   "L95": 88.64,
+   "lab": [
+    60.01,
+    -11.87,
+    5.78
+   ],
+   "C": 19.16,
+   "Y": 0.33054,
+   "white80": 0.12501,
+   "white70": 0.28287
+  },
+  "4-light-and-transparency/backlit-translucent-green-lip-two-riders-algarve.jpg": {
+   "w": 1280,
+   "h": 850,
+   "colour_valid_for": "algarve-south",
+   "L5": 33.45,
+   "L50": 58.13,
+   "L95": 84.39,
+   "lab": [
+    59.33,
+    -10.32,
+    -1.25
+   ],
+   "C": 13.47,
+   "Y": 0.30647,
+   "white80": 0.1001,
+   "white70": 0.19246,
+   "boxes": {
+    "glow": {
+     "at": [
+      260,
+      335,
+      440,
+      390
+     ],
+     "L5": 49.67,
+     "L50": 63.48,
+     "L95": 72.81,
+     "lab": [
+      62.68,
+      -19.49,
+      13.8
+     ],
+     "C": 24.08,
+     "Y": 0.32085,
+     "white80": 0.0104,
+     "white70": 0.00697
+    },
+    "base": {
+     "at": [
+      150,
+      540,
+      300,
+      600
+     ],
+     "L5": 32.34,
+     "L50": 46.77,
+     "L95": 66.91,
+     "lab": [
+      47.98,
+      -16.64,
+      -4.26
+     ],
+     "C": 17.47,
+     "Y": 0.18318,
+     "white80": 0.00022,
+     "white70": 0.00089
+    },
+    "white_shade": {
+     "at": [
+      750,
+      400,
+      950,
+      480
+     ],
+     "L5": 58.16,
+     "L50": 60.12,
+     "L95": 63.05,
+     "lab": [
+      60.31,
+      -11.2,
+      -14.04
+     ],
+     "C": 18.51,
+     "Y": 0.28498,
+     "white80": 0,
+     "white70": 0
+    }
+   },
+   "ratios": {
+    "glow_to_base": 1.7516,
+    "base_to_white": 0.6428
+   }
+  },
+  "4-light-and-transparency/translucent-green-face-rider-bottom-turn-algarve.jpg": {
+   "w": 1280,
+   "h": 850,
+   "colour_valid_for": "algarve-south",
+   "L5": 31.07,
+   "L50": 49.58,
+   "L95": 68.77,
+   "lab": [
+    49.63,
+    -9.11,
+    -5.33
+   ],
+   "C": 11.91,
+   "Y": 0.19952,
+   "white80": 0.00181,
+   "white70": 0.0386,
+   "boxes": {
+    "glow": {
+     "at": [
+      300,
+      300,
+      440,
+      350
+     ],
+     "L5": 41.76,
+     "L50": 50.41,
+     "L95": 65.11,
+     "lab": [
+      51.19,
+      -20.62,
+      9.19
+     ],
+     "C": 22.64,
+     "Y": 0.20039,
+     "white80": 0.00043,
+     "white70": 0.00557
+    },
+    "base": {
+     "at": [
+      200,
+      470,
+      400,
+      540
+     ],
+     "L5": 27.68,
+     "L50": 37.13,
+     "L95": 47.3,
+     "lab": [
+      37.28,
+      -13.35,
+      -3.16
+     ],
+     "C": 14.13,
+     "Y": 0.10061,
+     "white80": 0,
+     "white70": 0
+    },
+    "white_shade": {
+     "at": [
+      800,
+      420,
+      950,
+      490
+     ],
+     "L5": 44.66,
+     "L50": 46.58,
+     "L95": 48.49,
+     "lab": [
+      46.58,
+      -6.11,
+      -21.84
+     ],
+     "C": 22.69,
+     "Y": 0.15717,
+     "white80": 0,
+     "white70": 0
+    }
+   },
+   "ratios": {
+    "glow_to_base": 1.9918,
+    "base_to_white": 0.6401
+   }
+  },
+  "5-sand-in-the-wave/brown-sand-laden-shorebreak-barrel.jpg": {
+   "w": 1280,
+   "h": 850,
+   "colour_valid_for": "elsewhere",
+   "L5": 28.46,
+   "L50": 82.91,
+   "L95": 96.02,
+   "lab": [
+    71.25,
+    0.62,
+    3.69
+   ],
+   "C": 5.13,
+   "Y": 0.50368,
+   "white80": 0.52937,
+   "white70": 0.61527
+  },
+  "5-sand-in-the-wave/sand-dark-plunging-lip-clear-water-behind.jpg": {
+   "w": 1280,
+   "h": 851,
+   "colour_valid_for": "elsewhere",
+   "L5": 20.88,
+   "L50": 61.12,
+   "L95": 81.3,
+   "lab": [
+    55.8,
+    -3.93,
+    5.4
+   ],
+   "C": 16.68,
+   "Y": 0.28691,
+   "white80": 0.05514,
+   "white70": 0.11665
+  },
+  "5-sand-in-the-wave/sand-filled-lip-exploding-on-the-beach.jpg": {
+   "w": 1280,
+   "h": 851,
+   "colour_valid_for": "elsewhere",
+   "L5": 26.05,
+   "L50": 58.81,
+   "L95": 88.59,
+   "lab": [
+    56.9,
+    0.52,
+    0.77
+   ],
+   "C": 11.75,
+   "Y": 0.2931,
+   "white80": 0.09025,
+   "white70": 0.18669
+  },
+  "5-sand-in-the-wave/sandy-shorebreak-spray-brown-backwash.jpg": {
+   "w": 1280,
+   "h": 851,
+   "colour_valid_for": "elsewhere",
+   "L5": 17.52,
+   "L50": 46.33,
+   "L95": 89.52,
+   "lab": [
+    50.93,
+    1.82,
+    3.67
+   ],
+   "C": 8.59,
+   "Y": 0.2643,
+   "white80": 0.15621,
+   "white70": 0.26459
+  },
+  "5-sand-in-the-wave/teal-to-sandy-brown-shallows-from-above-porto-covo.jpg": {
+   "w": 1280,
+   "h": 754,
+   "colour_valid_for": "portugal-west",
+   "L5": 27.75,
+   "L50": 49.55,
+   "L95": 82.34,
+   "lab": [
+    50.57,
+    -13.33,
+    0.38
+   ],
+   "C": 15.8,
+   "Y": 0.2215,
+   "white80": 0.05907,
+   "white70": 0.09942
+  },
+  "6-spray/off-the-lip-spray-fan-algarve.jpg": {
+   "w": 1280,
+   "h": 850,
+   "colour_valid_for": "algarve-south",
+   "L5": 25.02,
+   "L50": 51.66,
+   "L95": 76.59,
+   "lab": [
+    50.99,
+    -7.29,
+    -1.02
+   ],
+   "C": 11.03,
+   "Y": 0.23135,
+   "white80": 0.03096,
+   "white70": 0.11981
+  },
+  "6-spray/rider-airborne-over-lip-spray-algarve.jpg": {
+   "w": 1280,
+   "h": 850,
+   "colour_valid_for": "algarve-south",
+   "L5": 24.32,
+   "L50": 48.19,
+   "L95": 76.63,
+   "lab": [
+    48.38,
+    -5.77,
+    -6.31
+   ],
+   "C": 11.14,
+   "Y": 0.20203,
+   "white80": 0.03566,
+   "white70": 0.0675
+  },
+  "7-surfers/surf-school-lineup-arrifana-needle-rock.jpg": {
+   "w": 1280,
+   "h": 960,
+   "colour_valid_for": "algarve-west",
+   "L5": 36.06,
+   "L50": 76.36,
+   "L95": 93.58,
+   "lab": [
+    73.85,
+    -1.82,
+    -4.97
+   ],
+   "C": 7.87,
+   "Y": 0.52127,
+   "white80": 0.44644,
+   "white70": 0.58033
+  },
+  "7-surfers/stance-silhouette-riding-whitewater-arrifana.jpg": {
+   "w": 1280,
+   "h": 960,
+   "colour_valid_for": "algarve-west",
+   "L5": 3.69,
+   "L50": 59.78,
+   "L95": 91.67,
+   "lab": [
+    52.35,
+    -1.47,
+    -1.54
+   ],
+   "C": 3.58,
+   "Y": 0.30265,
+   "white80": 0.14553,
+   "white70": 0.35969
+  },
+  "7-surfers/surfers-walking-out-at-low-tide-arrifana.jpg": {
+   "w": 1280,
+   "h": 960,
+   "colour_valid_for": "algarve-west",
+   "L5": 15.24,
+   "L50": 62.74,
+   "L95": 93.86,
+   "lab": [
+    56.7,
+    -0.96,
+    0.46
+   ],
+   "C": 7.31,
+   "Y": 0.34757,
+   "white80": 0.26264,
+   "white70": 0.38481
+  },
+  "7-surfers/big-wave-rider-at-base-of-face-lip-exploding.jpg": {
+   "w": 1280,
+   "h": 718,
+   "colour_valid_for": "elsewhere",
+   "L5": 8.54,
+   "L50": 35.15,
+   "L95": 91.27,
+   "lab": [
+    43.27,
+    -3.47,
+    0.63
+   ],
+   "C": 7.7,
+   "Y": 0.22877,
+   "white80": 0.13408,
+   "white70": 0.16556
+  },
+  "7-surfers/rider-on-green-face-sitter-in-lineup-algarve-south.jpg": {
+   "w": 1280,
+   "h": 960,
+   "colour_valid_for": "algarve-south",
+   "L5": 30,
+   "L50": 65.14,
+   "L95": 85.27,
+   "lab": [
+    63.73,
+    -5.4,
+    -9.64
+   ],
+   "C": 12.21,
+   "Y": 0.37117,
+   "white80": 0.2545,
+   "white70": 0.24461
+  },
+  "7-surfers/paddler-punching-through-breaking-lip-algarve-south.jpg": {
+   "w": 1280,
+   "h": 960,
+   "colour_valid_for": "algarve-south",
+   "L5": 37.3,
+   "L50": 72.36,
+   "L95": 90.59,
+   "lab": [
+    68.99,
+    -3.78,
+    -5.43
+   ],
+   "C": 7.95,
+   "Y": 0.44424,
+   "white80": 0.36739,
+   "white70": 0.44614
+  },
+  "7-surfers/duck-dive-legs-up-under-small-wave-algarve-south.jpg": {
+   "w": 1280,
+   "h": 960,
+   "colour_valid_for": "algarve-south",
+   "L5": 30.57,
+   "L50": 65.05,
+   "L95": 81.89,
+   "lab": [
+    63.02,
+    -4.5,
+    -12.39
+   ],
+   "C": 13.56,
+   "Y": 0.35649,
+   "white80": 0.17187,
+   "white70": 0.27129
+  },
+  "7-surfers/rider-in-whitewater-sitter-outside-algarve-south.jpg": {
+   "w": 1280,
+   "h": 960,
+   "colour_valid_for": "algarve-south",
+   "L5": 42.34,
+   "L50": 65.2,
+   "L95": 83.84,
+   "lab": [
+    65.4,
+    -3.9,
+    -9.07
+   ],
+   "C": 10.26,
+   "Y": 0.37609,
+   "white80": 0.19123,
+   "white70": 0.29838
+  }
+ }
+}

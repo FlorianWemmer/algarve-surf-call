@@ -238,14 +238,14 @@ function pick(list,out) {
 function pictures(out,extra={}) {
   const res=JSON.parse(fs.readFileSync(path.join(out,'results.json'),'utf8'));
   let raw={}; try { raw=JSON.parse(fs.readFileSync(path.join(out,'jobs.json'),'utf8')); } catch(_) {}
-  const d=raw.defaults||{}, given=(Array.isArray(raw) ? raw : raw.jobs||[]).flatMap(j=>Array.isArray(j.build) ? j.build.map(()=>j) : [j]);
+  const d=raw.defaults||{}, given=(Array.isArray(raw) ? raw : raw.jobs||[]).flatMap(j=>{ const b=j.build??d.build; return Array.isArray(b) ? b.map(()=>j) : [j]; });      // one per build, as run.js counts them, also when the builds stand in the defaults
   return res.jobs.filter(j=>j.type==='render').sort((a,b)=>a.i-b.i).map(j=>{
     const o={...d,...given[j.i]}, stem=path.join(out,j.out).replace(/\.png$/,''), has=f=>fs.existsSync(f);
     let file=[stem+'.raw.png',stem+'.raw.webp',stem+'.png'].find(has); if (!/raw/.test(file?.slice(stem.length)) && has(stem+'.raw.delta.webp')) file=null;     // lossless.js unpack first
     const [beach,q='']=String(j.route).split('?'), hour=new URLSearchParams(q).get('h');
     return {out:j.out,name:j.name,build:String(j.build||j.dir||''),sha:j.sha,route:j.route,beach,hour,size:j.size,clock:j.clock,at:j.at ?? null,hide:j.hide||null,ok:j.ok,file,from:file===stem+'.png' ? 'page' : 'raw',
       view:JSON.stringify([beach,hour,j.size,j.clock,j.at ?? null,j.zoom||null,j.frames||0,j.step||null]),against:o.against||null,
-      boxes:pick([d.boxes,o.boxes,extra.boxes],j.out),ratios:pick([d.ratios,o.ratios,extra.ratios],j.out),film:o.film ? stem+'.film' : null,frames:o.film?.frames};
+      boxes:pick([d.boxes,o.boxes,extra.boxes],j.out),ratios:pick([d.ratios,o.ratios,extra.ratios],j.out),film:o.film ? stem+'.film' : null,frames:o.film?.frames,refs:o.refs?.length ? [].concat(o.refs) : null,refs_crop:o.refs_crop||null};
   });
 }
 // The base of every picture, by the rule at the top.

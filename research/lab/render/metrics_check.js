@@ -71,5 +71,14 @@ M.run(dir,{jobs:2}).then(async({pictures:R})=>{
     for (const [f,a] of was) { const b=M.read(path.join(dir,f)); assert(a.w===b.w && M.pixelHash(a)===M.pixelHash(b),f); }
     fs.copyFileSync(path.join(dir,'comb.raw.webp'),path.join(dir,'level.raw.webp')); assert(/level.*not the pixels/.test((await X.unpack(dir,{jobs:2})).errors.join()));
   }
+// Whose job is whose, with the builds in the defaults: until 1 Jan 2027 the boxes of job 1 landed on the second build of job 0.
+{
+  const fs=require('fs'), path=require('path'), dir=fs.mkdtempSync(path.join(require('os').tmpdir(),'metrics-jobs-')), A=require('assert/strict');
+  const jobs=[{name:'x',boxes:{a:[0,0,9,9]}},{name:'y',boxes:{b:[1,1,9,9]},refs:['wave-pictures/6-spray']}], res=jobs.flatMap((j,k)=>['m','n'].map((b,n)=>({i:2*k+n,type:'render',ok:true,build:b,name:`${b}/${j.name}`,out:`${b}/${j.name}.png`,route:'amado?h=16'})));
+  fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify({jobs:res}));
+  for (const given of [{defaults:{build:['m','n']},jobs},{jobs:jobs.map(j=>({...j,build:['m','n']}))},jobs.flatMap(j=>[{...j,build:'m'},{...j,build:'n'}])]) { fs.writeFileSync(path.join(dir,'jobs.json'),JSON.stringify(given));
+    A.deepEqual(require('./metrics.js').pictures(dir).map(p=>[p.name,Object.keys(p.boxes||{}).join(),!!p.refs]),[['m/x','a',false],['n/x','a',false],['m/y','b',true],['n/y','b',true]]); }
+  fs.rmSync(dir,{recursive:true});
+}
   fs.rmSync(dir,{recursive:true}); console.log('metrics: all as defined');
 }).catch(e=>{ console.error('metrics:',e.message,'\n'+(e.stack||'').split('\n').slice(1,4).join('\n'),'\n',dir); process.exit(1); });

@@ -22,6 +22,7 @@ warm, and a close frame of the breaking wave (1280x720, six drawn frames) takes 
 | `build_page.py` | builds `web/index.html` of a checkout with a fixed forecast and build clock |
 | `metrics.js` | numbers per picture and box of a finished run: `metrics.json`. Every number is defined at its top |
 | `sheet.js` | all pictures of a run on one small sheet, and its boxes at full size: `sheet.webp`, `sheet-boxes.webp` |
+| `refs.js`, `refs-boxes.json`, `refs-numbers.json` | the reference photos of `wave-pictures/` beside the renders, and their numbers |
 | `lossless.js` | smaller files, same pixels: PNGs written again (61 %, after every run), lossless WebP (42 %), or the difference to the base (5 to 10 %), and back |
 | `png.js`, `metrics_check.js` | PNG in and out with node alone; the check of the three above: `node metrics_check.js`, 1 second |
 | `draws.js` | `DRAWS=1`: GPU time of each draw inside the big passes |
@@ -202,6 +203,12 @@ node lossless.js unpack out/<run>             # after a download: the PNGs back,
 - **Boxes** go into the job file, in pixels of the raw picture (phone with `dpr` 3: 819x1352, desk 1440x724, close 1280x600 in the
   jobs of 1 Jan 2027): `"boxes": {"lip": [600,300,1000,520]}` in a job, or in `defaults` for all pictures whose `out` contains a text:
   `"boxes": {"close/": {"lip": [600,300,1000,520]}}`. `"ratios": {"tube": ["shade","lit"]}` divides the luminance of two boxes.
+- **Against the reference photos** (`wave-pictures/` on main, the bar for every wave): `"refs": ["wave-pictures/1-lip-and-barrel"]` in a job or in `defaults`, folders or
+  single files. Then there is a `sheet-refs.webp`: the photos with their credit and the folder's checklist, and the renders beside them, equally high. Waves are small in our
+  views, so give the part with the wave: `"refs_crop": [200,250,900,520]` in pixels of the raw picture. A wrong name costs only this sheet (`sheet-refs.txt` says why). Only public
+  photos with a credit in `index.json` are taken; the private set never goes onto a branch of pictures.
+- `refs-numbers.json` has the same photos in numbers. **Take the ratios between boxes as targets** (the glowing face against its base, white water in shade against white in light), not
+  L* or b* themselves. The boxes in `refs-boxes.json` were placed by eye in four photos on 1 Jan 2027; add better ones and run `node refs.js numbers refs-numbers.json --boxes refs-boxes.json`.
 - **What changed** is measured against the first picture of the same view in the job file, so put the base first. `changed` 0 (or
   `same`) means every pixel is the same. 10 to 70 % changed with `dE95` below 1 is the exposure that moved by one step of 255.
 - On the farm raw pictures come as lossless WebP (`.raw.webp`) since 1 Jan 2027, 17:00 UTC; `"webp": false` in the defaults of a job

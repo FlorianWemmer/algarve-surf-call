@@ -12,7 +12,7 @@
 //    "full", "dpr", "timeout", "cold", "trace", "draws", "name", "env": {...},
 //    "dir": "/path/to/a/checkout" instead of build (used as it is, page rebuilt), "base": "http://..." (a served page: no build)}
 //    "raw": "only" writes <out>.raw.png and no picture of the page; "film": {"frames": 60, "step": 33} a run of frames after the
-//    picture (scene.js), of which every tenth stays ("keep": true: all); "boxes", "ratios", "against": for metrics.js
+//    picture (scene.js), of which every tenth stays ("keep": true: all); "boxes", "ratios", "against": for metrics.js; "refs", "refs_crop": refs.js
 //   {"type": "translate", "build": "...", "keep": false}   web/gpu/shaders.json from the GLSL of that commit, and its hash
 //                                                          (translate.py, about 20 s; "walk": "old" for the branch's wgsl.py alone)
 //   {"type": "lab", "build": "...", "route": "amado?h=16", "clock": "...", "out": "lab/a16", "env": {"NOB": "1"}}   the wave lab

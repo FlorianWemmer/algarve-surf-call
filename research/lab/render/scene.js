@@ -78,7 +78,14 @@ async function picture(ctx,o,warm) {
    if(/No WGSL/.test(t))nowgsl.push(t.slice(0,300));
    if((on(o.trace)&&/^TRACE/.test(t))||(on(o.draws)&&/^TRACE DRAW/.test(t)))console.log(T(),t.slice(0,600));
    if(['error','warning'].includes(m.type())||/LOST|STEP/.test(t))log.push(m.type()+'@'+T()+': '+t.slice(0,200))});
- p.on('pageerror',e=>{log.push('PAGEERROR@'+T()+' '+e.message); if(/No WGSL/.test(e.message))nowgsl.push(e.message.slice(0,300));});
+ // A page that threw may have lost its drawing loop for good (cinema.js, 1 Jan 2027: films of 420 s that stood still after 7 frames,
+ // twice each). If its clock then stands for STILL seconds, it has given up. On a card only: on SwiftShader one frame takes minutes.
+ let threw=null, stood=null;
+ const STILL=12, looks=C.GPU && o.steady ? setInterval(async()=>{ if (!threw || gaveUp) return;
+   const now=await p.evaluate(()=>window.__taken!==undefined ? 'taken' : window.__clock?.now).catch(()=>null);
+   if (now==='taken' || now==null) return; if (!stood || stood.now!==now) { stood={now,at:Date.now()}; return; }
+   if (Date.now()-stood.at>STILL*1000 && !gaveUp) { gaveUp=`the page stopped drawing after an error: ${threw}`; onGiveUp(); } },2000) : null;
+ p.on('pageerror',e=>{threw=threw||String(e.stack||e.message).split('\n').slice(0,3).map(x=>x.trim()).join(' ').slice(0,260);log.push('PAGEERROR@'+T()+' '+e.message); if(/No WGSL/.test(e.message))nowgsl.push(e.message.slice(0,300));});
  let crashed=false; p.on('crash',()=>{crashed=true;gaveUp='the page crashed';onGiveUp();});
  if (THREE) await p.route('**/three.module.min.js',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:THREE}));
  await p.route(/windy\.com|youtube|beachcam/,r=>r.fulfill({contentType:'text/html',body:'<body style="background:#33566b"></body>'}));
@@ -112,6 +119,7 @@ async function picture(ctx,o,warm) {
  try { await p.goto(o.base+'/index.html#/'+o.route,{waitUntil:'domcontentloaded',timeout:Math.min(o.timeout,120000)});
    await Promise.race([p.waitForFunction('window.__taken!==undefined',null,{timeout:o.timeout,polling:GPU_POLL()}),
    givenUp.then(()=>{throw new Error('3D view gave up')})]); } catch(e) { built=false; if (!gaveUp) log.unshift('WAIT '+e.message.slice(0,200)); }
+ clearInterval(looks);
  if (gaveUp) { built=false; log.unshift('GAVE UP '+gaveUp); }
  if (patchError) { built=false; log.unshift('PATCH '+patchError); }
  const first=(Date.now()-t0)/1000, only=o.raw==='only';

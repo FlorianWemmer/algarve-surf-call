@@ -10,9 +10,11 @@
 // 12000 pixels goes on in sheet-2.webp.
 // Writes OUT/sheet-boxes.webp (or .png without cwebp) with the boxes in metrics.json: the crops, one pixel for one pixel and
 // lossless, so these may be judged like the originals.
+// Writes OUT/sheet-refs.webp when the job file names reference photos ("refs", refs.js): the photos with their credit, then the
+// renders, all equally high. The photos are other people's, freely licensed and only made smaller.
 // Needs the kit's Chrome (chrome.js, env CHROME); it lays out and encodes the sheets, no graphics card is used.
 const fs=require('fs'), path=require('path'), {pathToFileURL}=require('url'), {spawnSync}=require('child_process');
-const C=require('./chrome.js'), M=require('./metrics.js');
+const C=require('./chrome.js'), M=require('./metrics.js'), R=require('./refs.js');
 const WIDTH=2400, HIGHEST=12000, esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const by=(list,f)=>{ const m=new Map(); for (const x of list) { const k=f(x); if (!m.has(k)) m.set(k,[]); m.get(k).push(x); } return m; };
 
@@ -59,12 +61,25 @@ function crops(list,M_) {
     row.cells.push({w:wide+12,h:h+66,crop:{file:p.file,box:b},html:`<figure style="width:${wide}px"><div class=crop style="width:${w}px;height:${h}px;background:url('${pathToFileURL(p.file)}') -${b[0]}px -${b[1]}px no-repeat"></div><figcaption><b>${esc(p.label)}</b><br>${numbers({...r,diff:M_[p.out].diff?.boxes?.[k]})}</figcaption></figure>`}); }
   return rows;
 }
+// Photos and renders at the same height, one block for each set of refs. Quotes the folder's points from the README.
+const HIGH=560;
+function beside(list,dir) {
+  const rows=[], must=R.load().must;
+  for (const [key,g] of by(list.filter(p=>p.refs),p=>JSON.stringify(p.refs))) {
+    const photos=R.put(R.resolve(JSON.parse(key)),dir), folders=[...new Set(photos.map(x=>x.entry.folder))];
+    const cell=(file,w,h,text,[x0,y0,x1,y1]=[0,0,w,h])=>{ const s=HIGH/(y1-y0), cw=Math.round((x1-x0)*s); return {w:cw+12,h:HIGH+110,html:`<figure style="width:${cw}px"><div style="position:relative;overflow:hidden;width:${cw}px;height:${HIGH}px"><img src="${pathToFileURL(file)}" style="position:absolute;width:${w*s}px;height:${h*s}px;left:${-x0*s}px;top:${-y0*s}px"></div><figcaption>${text}</figcaption></figure>`}; };
+    rows.push({title:'Against '+folders.join(', '),note:folders.map(f=>must[parseInt(f)]).filter(Boolean).map(m=>`<b>${esc(m.title)}, every render must show:</b><ul>${m.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''),notes:folders.reduce((a,f)=>a+30+17*Math.ceil((must[parseInt(f)]?.points.length||0)*1.3),0),
+      cells:[...photos.map(x=>cell(x.file,x.w,x.h,`<b>PHOTO</b> ${esc(x.entry.file.split('/').pop())}<br>Copy: ${esc(x.entry.copy_this||x.entry.shows||'')}<br><small>${esc(R.credit(x.entry.credit))}</small>`)),
+        ...g.map(p=>{ const [w,h]=size(p.file), c=p.refs_crop, ok=Array.isArray(c) && c.length===4 && c[0]>=0 && c[1]>=0 && c[2]<=w && c[3]<=h && c[2]-c[0]>=40 && c[3]-c[1]>=40; return cell(p.file,w,h,`<b>RENDER</b> ${esc(p.label)}<br>${esc([where(p),p.size,when(p),p.out.split('/').pop().replace('.png','')].filter(Boolean).join(' · '))}${c ? ok ? `<br>cut to [${c}]` : `<br>refs_crop [${esc(c)}] does not lie in ${w}x${h}: whole picture` : ''}`,ok ? c : undefined); })]});
+  }
+  return rows;
+}
 const CSS=`body{margin:0;padding:12px;background:#8c8c8c;color:#000;font:12px/15px -apple-system,"Segoe UI","DejaVu Sans",sans-serif}h2{font-size:15px;line-height:20px;margin:10px 0 4px}
 section{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-start}figure{margin:0}img,.crop{display:block}figcaption{min-height:45px;padding-top:3px;overflow-wrap:anywhere}`;
 // Rows onto pages of at most HIGHEST; each row wraps at WIDTH.
 function pages(rows) {
   const out=[[]]; let high=0;
-  for (const r of rows) { let x=0, line=0, h=34; for (const c of r.cells) { if (x && x+c.w>WIDTH-24) { h+=line+8; x=line=0; } x+=c.w; line=Math.max(line,c.h); } h+=line;
+  for (const r of rows) { let x=0, line=0, h=34+(r.notes||0); for (const c of r.cells) { if (x && x+c.w>WIDTH-24) { h+=line+8; x=line=0; } x+=c.w; line=Math.max(line,c.h); } h+=line;
     if (high && high+h>HIGHEST) { out.push([]); high=0; } out[out.length-1].push(r); high+=h; }
   return out;
 }
@@ -72,14 +87,17 @@ const width=rows=>Math.min(WIDTH,24+Math.max(400,...rows.map(r=>r.cells.reduce((
 
 async function run(out) {
   const t0=performance.now(), list=variants(M.pictures(out).filter(p=>p.ok && p.file)); if (!list.length) return [];
+  // A wrong name among the refs costs its own sheet, never the others.
+  const photos=fs.mkdtempSync(path.join(require('os').tmpdir(),'refs-')), said=path.join(out,'sheet-refs.txt'); let against=[]; fs.rmSync(said,{force:true});
+  if (list.some(p=>p.refs)) try { against=pages(beside(list,photos)); } catch(e) { fs.writeFileSync(said,`No sheet-refs.webp: ${e.message}\n`); console.error('sheet.js: '+e.message); }
   let numbers={}, about=''; try { numbers=JSON.parse(fs.readFileSync(path.join(out,'metrics.json'),'utf8')).pictures; about='. Below each picture: median and 95th percentile of L*, pixels above L* 80, stripe score; then what changed against the first of its view'; } catch(_) {}
   const title=`${path.basename(path.resolve(out))}: ${list.length} pictures${about}`, made=[];
-  const jobs=[...pages(overview(list,numbers)).map((rows,i)=>({name:'sheet'+(i ? '-'+(i+1) : ''),rows,lossy:true})),...pages(crops(list,numbers)).filter(r=>r.length).map((rows,i)=>({name:'sheet-boxes'+(i ? '-'+(i+1) : ''),rows}))];
+  const jobs=[...pages(overview(list,numbers)).map((rows,i)=>({name:'sheet'+(i ? '-'+(i+1) : ''),rows,lossy:true})),...against.map((rows,i)=>({name:'sheet-refs'+(i ? '-'+(i+1) : ''),rows,lossy:true,refs:true})),...pages(crops(list,numbers)).filter(r=>r.length).map((rows,i)=>({name:'sheet-boxes'+(i ? '-'+(i+1) : ''),rows}))];
   const b=await C.playwright().chromium.launch({...C.launchOptions(),args:['--disable-gpu','--force-color-profile=srgb','--no-sandbox','--allow-file-access-from-files']});
   try {
-    await Promise.all(jobs.map(async({name,rows,lossy})=>{
+    await Promise.all(jobs.map(async({name,rows,lossy,refs})=>{
       const html=path.join(out,name+'.html'), p=await b.newPage({viewport:{width:width(rows),height:900},deviceScaleFactor:1});
-      fs.writeFileSync(html,`<!doctype html><meta charset=utf-8><title>${esc(title)}</title><style>${CSS}</style><p>${esc(lossy ? title : title.split(':')[0]+': the boxes, one pixel for one pixel, lossless')}</p>`+rows.map(r=>`<h2>${esc(r.title)}</h2><section>${r.cells.map(c=>c.html).join('')}</section>`).join(''));
+      fs.writeFileSync(html,`<!doctype html><meta charset=utf-8><title>${esc(title)}</title><style>${CSS}</style><p>${esc(refs ? title.split(':')[0]+': reference photos beside the renders, all equally high; scale and crop differ. Take shape, light and mechanics from the photos, not the colour of the water. The photos are only made smaller.' : lossy ? title : title.split(':')[0]+': the boxes, one pixel for one pixel, lossless')}</p>`+rows.map(r=>`<h2>${esc(r.title)}</h2>${r.note||''}<section>${r.cells.map(c=>c.html).join('')}</section>`).join(''));
       try {
         await p.goto(pathToFileURL(path.resolve(html)).href,{waitUntil:'load'});
         await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))));
@@ -90,7 +108,7 @@ async function run(out) {
         made.push({file:last,w:box.width,h:box.height,bytes:fs.statSync(last).size,...lossy ? {} : {crops:(await p.$$eval('.crop',l=>l.map(e=>{ const r=e.getBoundingClientRect(); return [r.x,r.y]; }))).map((at,i)=>({at,...rows.flatMap(r=>r.cells)[i].crop}))}});
       } finally { fs.rmSync(html,{force:true}); await p.close(); }
     }));
-  } finally { await b.close(); }
+  } finally { await b.close(); fs.rmSync(photos,{recursive:true,force:true}); }
   made.seconds=(performance.now()-t0)/1000; return made.sort((a,b)=>a.file<b.file ? -1 : 1), made;
 }
 module.exports={run};
