@@ -1,28 +1,21 @@
 {
- "updated": "2027-01-01T16:54:20Z",
+ "updated": "2027-01-01T16:54:54Z",
  "disk_free_gb": 204,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:54:20Z",
+   "beat": "2027-01-01T16:54:54Z",
    "free_gb": 204,
-   "gpu_now": 8,
-   "gpu_10min": 32,
+   "gpu_now": 7,
+   "gpu_10min": 31,
    "hold": null
   }
  ],
  "running": [],
  "waiting": [],
- "uploading": [
-  {
-   "id": "007bs-shore-diag",
-   "up": 1,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T16:52:23Z",
@@ -46,7 +39,8 @@
    "result": "16/16 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s",
    "failed": null,
    "parts": 3,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "a1153b8c3e07e4900f76d8acd55870696cbdf78d",
    "id": "007bs-shore-diag"
   },
   {

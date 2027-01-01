@@ -2,18 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T16:12:09Z",
- "beat": "2027-01-01T16:54:20Z",
+ "beat": "2027-01-01T16:54:54Z",
  "free_gb": 204,
- "gpu_now": 8,
- "gpu_10min": 32,
+ "gpu_now": 7,
+ "gpu_10min": 31,
  "hold": null,
  "running": [],
- "uploading": [
-  {
-   "id": "007bs-shore-diag",
-   "up": 1,
-   "parts": 3
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
