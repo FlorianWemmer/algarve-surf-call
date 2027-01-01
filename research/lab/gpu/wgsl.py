@@ -214,7 +214,7 @@ def collect(three):
 
     def serve(route):
         url = route.request.url
-        local = ROOT / "web" / url[len(origin):] if url.startswith(origin) else None
+        local = ROOT / "web" / url[len(origin):].partition("?")[0] if url.startswith(origin) else None
         if url == origin:
             route.fulfill(body=html, content_type="text/html; charset=utf-8")
         elif url.endswith("/three.module.min.js"):

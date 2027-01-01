@@ -26,13 +26,13 @@ export function shaderKey(vertex,fragment,defines) {
 }
 
 // Everything that has to be awaited, before the scene is built. Null where WebGPU is missing.
-export async function prepare(folder) {
+export async function prepare(folder,version) {
   const adapter=await navigator.gpu?.requestAdapter({powerPreference:'high-performance'});
   if (!adapter) return null;
   const want=['timestamp-query','float32-filterable'].filter(f=>adapter.features.has(f));
   const [device,programs]=await Promise.all([
     adapter.requestDevice({requiredFeatures:want,requiredLimits:{maxStorageBufferBindingSize:adapter.limits.maxStorageBufferBindingSize,maxBufferSize:adapter.limits.maxBufferSize}}),
-    fetch(folder+'shaders.json').then(r=>{ if(!r.ok) throw r; return r.json(); })]);
+    fetch(folder+'shaders.json?v='+version).then(r=>{ if(!r.ok) throw r; return r.json(); })]);
   return {adapter,device,programs};
 }
 

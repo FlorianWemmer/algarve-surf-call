@@ -14,7 +14,11 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   const early=[...head.matchAll(/\['modulepreload','([^']+)'\]/g)].map(m=>m[1]).sort();
   const imported=[...app.matchAll(/import\('(https:[^']+|\.\/gpu\/[^']+)'\)/g)].map(m=>m[1].replace(/^\.\//,'')).sort();
   assert.deepStrictEqual(early,imported,'the early loads in web/template.html differ from what web/app.js imports');
-  assert.ok(head.includes("['preload','gpu/shaders.json','fetch']") && read('web/gpu/renderer.js').includes("fetch(folder+'shaders.json')"));
+  assert.ok(head.includes("['preload','gpu/shaders.json','fetch']") && read('web/gpu/renderer.js').includes("fetch(folder+'shaders.json?v='+version)"));
+  // Every file of gpu/ is asked for by the version of this build, through the import map also where one of them imports another.
+  const map=JSON.parse(head.match(/<script type="importmap">(.*?)<\/script>/)[1]).imports;
+  assert.deepStrictEqual(Object.entries(map).sort(),fs.readdirSync(path.join(__dirname,'../web/gpu')).filter(f=>f.endsWith('.js')).sort().map(f=>['./gpu/'+f,'./gpu/'+f+'?v=GPU_VERSION']));
+  assert.ok(head.indexOf('importmap')<head.indexOf('modulepreload') && app.includes("prepare('gpu/', 'GPU_VERSION')"));
 }
 
 // The film of the coast (web/cinema.js): every beach of the reel is on the page, and every shot of every beach has a place for the camera at every moment.
