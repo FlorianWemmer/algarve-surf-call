@@ -204,7 +204,7 @@ In the private set (`private/pictures/waves/7-surfers/`):
 
 ## Credits
 
-All public pictures are from Wikimedia Commons and may be shared under their licences with this credit. They are scaled to 1600 px wide and otherwise unchanged.
+All public pictures are from Wikimedia Commons and may be shared under their licences with this credit. They are scaled to 1280 px wide and otherwise unchanged.
 
 | File | Author | Licence | Source |
 |---|---|---|---|
