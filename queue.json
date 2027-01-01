@@ -1,30 +1,35 @@
 {
- "updated": "2027-01-01T16:15:24Z",
+ "updated": "2027-01-01T16:16:01Z",
  "disk_free_gb": 210,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:15:24Z",
+   "beat": "2027-01-01T16:16:01Z",
    "free_gb": 210,
    "gpu_now": 3,
-   "gpu_10min": 13,
+   "gpu_10min": 12,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "007aba-ww-lobes-e2",
+   "since": "2027-01-01T16:15:57Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 62,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [
   {
-   "id": "007aaz-foam-e2-relief-shore",
-   "up": 6,
-   "parts": 9,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "007aay-ww-lobes-e2",
-   "up": 0,
+   "up": 1,
    "parts": 11,
    "worker": "mac-metal-ae13"
   },
@@ -119,7 +124,8 @@
    "result": "42/42 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s",
    "failed": null,
    "parts": 9,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "422a12b9618532053c3a5934a0fc1fdcad6996e6",
    "id": "007aaz-foam-e2-relief-shore"
   },
   {
