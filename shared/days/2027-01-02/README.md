@@ -1,13 +1,13 @@
 # Saturday 2 January 2027
 
-Call forecast, last updated 2027-01-01 23:28. Confidence high.
+Call forecast, last updated 2027-01-01 23:32. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
 | Swell offshore | 3.1 m, 13 s, NW (322°) | 3.2 m, 13 s, NW (321°) | 3.3 m, 13 s, NW (320°) |
-| Wind at Sagres | 22 km/h W, gusts 39 | 23 km/h W, gusts 41 | 25 km/h W, gusts 44 |
+| Wind at Sagres | 23 km/h W, gusts 39 | 23 km/h W, gusts 41 | 25 km/h W, gusts 44 |
 
 Tide: low 04:05 (1.4 m), high 10:20 (2.6 m), low 16:40 (1.4 m), high 22:55 (2.7 m). Light 07:49–17:29. Water 16 °C.
 
@@ -22,7 +22,7 @@ Tide: low 04:05 (1.4 m), high 10:20 (2.6 m), low 16:40 (1.4 m), high 22:55 (2.7 
   - No plan B within reach: rest and look again after the next update.
 - **Expert:** Zavial point 13:00–17:35, 6.8/10, 2.3 m. Overhead, mostly clean, sheltered from the W wind. Heavy, lip likely throws. Low tide around 17:00. Too full before 13:00. Or Zavial 08–11h (4.8).
   - Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.4 m, the surface is messy or worse (onshore wind 20 km/h or more), or 8 in 10 sets or more close out.
-  - Plan B: Zavial 14:00 to 17:35, 3.6/10.
+  - Plan B: Zavial 14:00 to 17:35, 3.7/10.
 
 ## What we saw
 
