@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-01 21:23 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 21:25 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:00 | 21:23 | 183 GB | 0 %, 1 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:00 | 21:25 | 183 GB | 0 %, 1 % | idle |
 
-## Running (1)
-
-- **000-2131-ride-grade-translate** 1 of 1, shaders, since 21:22, mac-metal-ae13
-
-## Waiting (0), in order
+## Running (0)
 
 Nothing.
+
+## Waiting (1), in order
+
+1. 000-2131-ride-grade-translate: other, try 1, after: Net: git push: error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408 send-pack: unexpected disconnec
 
 ## Pictures going up
 

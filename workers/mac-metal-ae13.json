@@ -2,22 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:00:56Z",
- "beat": "2027-01-01T21:23:53Z",
+ "beat": "2027-01-01T21:25:37Z",
  "free_gb": 183,
  "gpu_now": 0,
  "gpu_10min": 1,
  "hold": null,
- "running": [
-  {
-   "id": "000-2131-ride-grade-translate",
-   "since": "2027-01-01T21:22:23Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
    "id": "007cj2-lip-two-main2",
