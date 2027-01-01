@@ -1,0 +1,50 @@
+{
+ "defaults": {
+  "build": "origin/gpu/tube-r9t-dbg2",
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/tube-r9t-dbg2",
+   "keep": true
+  },
+  {
+   "name": "dbg2-arr3-at-1.5",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1.5,
+   "out": "dbg2/arrifana-at-1.5.png",
+   "dpr": 3
+  },
+  {
+   "name": "dbg2-zdesk-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "out": "dbg2/zavial-at-1.5.png",
+   "size": "1280x720"
+  },
+  {
+   "name": "dbg2-amado3-at-2.0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.0,
+   "out": "dbg2/amado-at-2.0.png",
+   "dpr": 3
+  },
+  {
+   "name": "heap-arr3-at-1.5",
+   "build": "origin/gpu/tube-r9t-barrelc",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1.5,
+   "out": "hideheap/arrifana-at-1.5.png",
+   "dpr": 3,
+   "hide": "heap"
+  }
+ ]
+}
