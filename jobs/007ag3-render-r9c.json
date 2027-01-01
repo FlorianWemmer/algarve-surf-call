@@ -1,0 +1,72 @@
+{
+ "defaults": {
+  "build": [
+   "f2ea4f5ca625819fc852e4226c8022afb48177ee",
+   "7fc7ccced5eeef4dcd6772ac0633931769c7c190"
+  ],
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "p3-zavial-15",
+   "out": "p3/zavial-15.png",
+   "dpr": 3,
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00"
+  },
+  {
+   "name": "p3-beliche-default",
+   "route": "beliche",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "p3/beliche-default.png"
+  },
+  {
+   "name": "p3-beliche-1630",
+   "route": "beliche?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "p3/beliche-1630.png"
+  },
+  {
+   "name": "p3-amado-1630",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "p3/amado-1630.png"
+  },
+  {
+   "name": "desk-beliche-1600",
+   "route": "beliche?h=16",
+   "clock": "2026-12-31T16:00",
+   "size": "1440x900",
+   "out": "desk/beliche-1600.png"
+  },
+  {
+   "name": "desk-zavial-15",
+   "size": "1440x900",
+   "out": "desk/zavial-15.png",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00"
+  },
+  {
+   "name": "desk-arrifana-1100",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "desk/arrifana-1100.png"
+  },
+  {
+   "name": "desk-hold-zavial-60hz",
+   "size": "1440x900",
+   "out": "desk/hold-zavial-60hz.png",
+   "frames": 120,
+   "step": 16.67,
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00"
+  }
+ ]
+}
