@@ -1,0 +1,17 @@
+{
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 3,
+   "trace": true,
+   "build": "e21eaf13c83ab9f817cc879d69d15e5746b3eb3f",
+   "frames": 0,
+   "timeout": 400,
+   "name": "boot4-c-r1-ama-nonce-acompute",
+   "route": "amado?h=16&nonce&acompute",
+   "out": "boot4-c-r1-ama-nonce-acompute.png",
+   "clock": "2026-12-31T16:30",
+   "cold": true
+  }
+ ]
+}
