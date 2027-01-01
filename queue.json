@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T17:11:45Z",
+ "updated": "2027-01-01T17:12:18Z",
  "disk_free_gb": 200,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:11:45Z",
+   "beat": "2027-01-01T17:12:18Z",
    "free_gb": 200,
    "gpu_now": 0,
    "gpu_10min": 28,
@@ -16,18 +16,6 @@
  "running": [],
  "waiting": [],
  "uploading": [
-  {
-   "id": "007aan6-tube-s2e",
-   "up": 4,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007bv-face-wall-anchor",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "007aav-spray-untorn",
    "up": 0,
@@ -57,7 +45,8 @@
    "result": "6/6 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "3ebc8f1abf608e0d33f0ed5b3536124b638dbd08",
    "id": "007bv-face-wall-anchor"
   },
   {
@@ -69,7 +58,8 @@
    "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "5c40e6066a8517dc8db8d231c084e1039f9b6fcf",
    "id": "007aan6-tube-s2e"
   },
   {
