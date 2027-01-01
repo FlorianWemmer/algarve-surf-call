@@ -4078,6 +4078,11 @@ float swashReach(float grade){
 // height is that of the ground above the still water, grade its slope. Taken
 // from the ground at every point it follows each bar and channel of a flat
 // beach, where a single waterline per transect would jump or end.
+// Seconds since the last bore reached the water's edge here, on the clock of the wash below.
+float swashAge(vec2 p){
+  float phase=omega*(clock-2.)+k*p.x*incidence.x;
+  return fract(phase/6.2831853+.35*(texture2D(grain,vec2(p.x*.00018,.37)).g-.5))*6.2831853/omega;
+}
 struct Wash { float weight, film, amount, thick, damp; vec2 flow; };
 Wash washAt(vec2 p,float strength,float height,float grade) {
   Wash w=Wash(0.,0.,0.,0.,0.,p);
@@ -5255,11 +5260,25 @@ void main(){
   // Inside the simulated part of the sea the foam lies where breaking waves, falling drops
   // and eddies have carried it. Further out the same foam is estimated from the phase.
   vec2 place=(world.xz-foamFrame.xy)/foamFrame.zw+.5;
-  float simulated=smoothstep(0.,.05,min(min(place.x,place.y),min(1.-place.x,1.-place.y)));
+  // Over the outer 15 % of its frame the field gives way to the memory by degrees: over 5 % its lace swapped for the
+  // memory's within a few metres, a seam a camera could follow along the wave.
+  float simulated=smoothstep(0.,.15,min(min(place.x,place.y),min(1.-place.x,1.-place.y)));
 #ifdef JET
   simulated=0.;
 #endif
   vec4 left_=simulated>0. ? textureLod(foamField,place,0.) : vec4(0.);
+#ifndef JET
+  // The field's fresh white ends over a metre or two, as whitewater thins into the water round it: read at one point it
+  // ended on the field's cells in a clean cut, ratio 1.69 and rag 0.61 px under Beliche's cream band (seam audit of
+  // e3a). Over half a metre on either side, against main's own frames (007abx): the heap's underside at Arrifana RP2
+  // 3.49 -> 2.88, no seam worse; not softened it was 3.92. Over a metre the Tonel tongue's foot came out a cleaner cut
+  // (TP1 2.89 -> 3.18, 007abo), over 1.5 and 2 m the Tonel heap's top too (TP3 rag under 1 px). Its lace stays as it was.
+  if(simulated>0.){
+    vec2 r=.5/foamFrame.zw;
+    left_.r=(2.*left_.r+textureLod(foamField,place+vec2(r.x,0.),0.).r+textureLod(foamField,place-vec2(r.x,0.),0.).r
+      +textureLod(foamField,place+vec2(0.,r.y),0.).r+textureLod(foamField,place-vec2(0.,r.y),0.).r)/6.;
+  }
+#endif
   float eddy=.7, curls=.5, foam=.5, cover=0., white=.9;
   vec3 bubblesRGB=frothLit(vec3(.66,.67,.715)*fillLight*max(0.,1.-1.2*hidden),1.,directSun*(1.-shade),n.y,dot(n,sunDir));
   // Most of the sea is bare. Nothing of what follows is worked out there.
@@ -5306,7 +5325,9 @@ void main(){
     vec2 film=driftFoam*vec2(1.,.62)-vec2(0.,world.y*.78)
       +vec2(1.1,1.5)*(vec2(curls,noiseAt(mat2(.94,.34,-.34,.94)*driftFoam*.33+40.))-.5);
 #endif
-    shoal=(1.-smoothstep(.486,.499,edge))*smoothstep(-3.1,-2.45,cap)*smoothstep(-.44-.55*min(2.,face),.34,cap-tide-world.y+.5*(eddy-.65));
+    // White over a rock by the still water's depth over it at this tide: by the surface's, it lit up with every trough
+    // that passed and went with every crest.
+    shoal=(1.-smoothstep(.486,.499,edge))*smoothstep(-3.1,-2.45,cap)*smoothstep(-.44-.55*min(2.,face),.34,cap-tide+.5*(eddy-.65));
     c *= 1.-.36*shoal;
     float wash=0., froth=0., washYoung=0.;
     if(simulated<1.){
@@ -5339,7 +5360,15 @@ void main(){
       washYoung=wash*smoothstep(.45,.9,residual);
     }
     float swash = 1.-smoothstep(.04,.28+.19*face,column+.18*(eddy-.6));
-    float runup = max(mix(.5,.71,size)*swash,.55*shoal)*(.26+.73*eddy);
+    // Swash foam comes up the beach with each bore and thins as the water runs back: at its brightest as the bore
+    // arrives, then fading as the papers' foam does, tau about 4 s (one aeration, Florian, 1 Jan 2027). White by the
+    // depth alone, the shallows stood white whether a bore had come or not.
+    float bore=1.;
+#ifdef JET
+#else
+    bore=.1+.9*exp(-swashAge(p)/4.);
+#endif
+    float runup = max(mix(.5,.71,size)*swash*bore,.55*shoal)*(.26+.73*eddy);
     // The front of a bore is under a pixel wide far off: its white is spread over as many pixels as froth changes in
     // one, two of them, as a camera blurs it.
     float fronted=froth+runup, spread=2.*fwidth(fronted);
@@ -5348,7 +5377,8 @@ void main(){
     // As the field draws its lace, on the age the memory gives. Lace lies on the flat water before and behind a wave:
     // on a steep face it is stretched thin and mostly gone, and the memory, read where the water rests, holds there the
     // lace of the water behind the crest. Off from a slope of 9 degrees to 27 (the shoulder's pale streaks at Zavial,
-    // +1 s: tex5 3.61 to 3.39; the field off entirely 2.76; 007aay).
+    // +1 s: tex5 3.61 to 3.39; the field off entirely 2.76; 007aay). Kept on steep faces, the beads behind Zavial's
+    // crest came back (dots 0.9 -> 3.6 %), and Amado's rising wall cleared hardly less (T3, 5342 -> 5171 px; 007abk).
     float steepOff=0.;
 #ifndef JET
     steepOff=smoothstep(.15,.45,length(swellNormal.xz))*smoothstep(.12,.55,H);
@@ -5376,7 +5406,9 @@ void main(){
       lace*=1.-steepOff;
       amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(mix(.4,.86,gathering),lace))),simulated);
     }
-    amount=max(amount,.34*drawnUp*smoothstep(.55,1.05,eddy)*gate);
+    // Only what the water before the wall carries is drawn up it: white is born by breaking and carried, never lit on a
+    // bare wall (one aeration, Florian, 1 Jan 2027).
+    amount=max(amount,.34*drawnUp*smoothstep(.55,1.05,eddy)*gate*smoothstep(.02,.25,max(left_.r+left_.g,older)));
     // What the lip throws up lands as one dense, aerated white with round edges, torn into clots only at its fringe.
     // Torn into clots all through, the water between them stood in black holes under a landing lip: a dalmatian
     // rock (barrel critic, 1 Jan 2027: 28 % of a landing blob below L* 35). It opens into lace as the field takes
@@ -5509,6 +5541,26 @@ void main(){
 #endif
     // The creases between the lumps see little of the sky, the more the higher they are heaped.
     float open=mix(1.,smoothstep(.10,.62,f.lump),(.55+.40*young)*near_);
+    // Fresh white water is turbulent and lumpy, billows and shaded hollows of .5 to 2 m, not an even slab: its relief,
+    // billows 1.4 m wide, tilts the light it is lit by and its hollows get less of it, on the face and the flat alike,
+    // as long as a billow spans a pixel or two. As lumpy as the white water of the reference photos and no more: their
+    // sunlit white water L* sd 2.7 to 6.0 in 150 by 60 px (median 5.0), tex5 .4 to 2.1. Close Amado's cream sheet at
+    // -1.5 s: sd 2.6 -> 5.1, tex5 1.0 -> 2.4 (twice as high, sd 7.1, tex5 3.3: lumpier than the photos; 007abj).
+#ifdef JET
+#else
+    float billowed=.9*fresher*(1.-smoothstep(.32,.63,pixel));
+    if(billowed>0.){
+      vec2 q=film/1.4;
+      float h0=.65*noiseAt(q)+.35*noiseAt(2.1*q+vec2(37.,11.));
+      float hx=.65*noiseAt(q+vec2(.2,0.))+.35*noiseAt(2.1*(q+vec2(.2,0.))+vec2(37.,11.));
+      float hy=.65*noiseAt(q+vec2(0.,.2))+.35*noiseAt(2.1*(q+vec2(0.,.2))+vec2(37.,11.));
+      vec2 tilt=billowed*vec2(hx-h0,hy-h0)/.28;
+      tilt/=1.+.8*length(tilt);
+      vec3 billow=foamN-tilt.x*vec3(1.,0.,0.)-tilt.y*vec3(0.,-n.z,n.y);
+      foamN=dot(billow,billow)>1.e-8 ? normalize(billow) : foamN;
+      open*=1.-.4*(1.-smoothstep(.30,.70,h0))*smoothstep(0.,.2,billowed);
+    }
+#endif
     // Where a lip has landed, and where the thrown sheet has whitened, it is the heap's froth: its folds no
     // darker than the heap's (.80 and up), or it stood in dark specks beside it.
     open=mix(open,.80+.20*open,smoothstep(.30,.80,impactFoam));
@@ -5589,10 +5641,12 @@ void main(){
     // hue 266, where in photos foam is near-neutral, b* -6 to +5 (harsh critic on trial b; lead, 1 Jan 2027). So too
     // where it lies in the wave's shade or turned from the sun, lit by the sunlit foam round it as much as by the sky:
     // seen against the sun alone it moved b* -7.0 to -5.5 there (r9x). .70 of its hue goes; the rest, for the water
-    // under thin froth and the sky, stays.
+    // under thin froth and the sky, stays. The light through it is the sun's after many scatterings, near white: with
+    // .35 of the sun's hue, Beliche's backlit band at noon stood cream, b* +8.7 (seam audit of e3a, target -3 to +4);
+    // .15: +6.8, the plate +5.1 -> +2.9 (007abl).
     float against=directSun*max(smoothstep(.05,.55,-dot(v,sunDir)),max(shade,1.-smoothstep(-.30,.10,dot(foamN,sunDir))));
     vec3 sunHue=sceneTint[5]/max(.001,dot(sceneTint[5],vec3(.2126,.7152,.0722)));
-    lit=mix(lit,dot(lit,vec3(.2126,.7152,.0722))*mix(vec3(1.),sunHue,.35),.70*against);
+    lit=mix(lit,dot(lit,vec3(.2126,.7152,.0722))*mix(vec3(1.),sunHue,.15),.70*against);
     c=mix(c,mix(lit,max(lit,c),drawn),cover);
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-veil)*(1.-cover);
