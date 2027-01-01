@@ -5825,8 +5825,9 @@ void main(){
   float tornWhite=frayed*max(strung,mix(rimmed,.86+.14*strands,dense));
   // At the rim only the fingers are white, between them the sheet thins out clear; the froth of a landing stays.
   tornWhite=max(tornWhite*rimWhite,frayed*dense*(.86+.14*strands));
-  // Landed, the dense froth is white all through, whole or torn.
-  tornWhite=max(tornWhite,landedMass*(.9+.1*strands));
+  // Landed, the dense froth is white all through, whole or torn. As it ages it thins between its billows, where the
+  // face shows through it (foam lets the water show through, old and thin most: Lorenz, 1 Jan 2027).
+  tornWhite=max(tornWhite,landedMass*(.9+.1*strands)*(1.-.4*aged*(1.-smoothstep(.2,.7,billows))));
   // The flying tip tears into a white fringe (lead and the critic at Tonel, 31 Dec 2026): in photos its last .05 H
   // (.02 to .08) down the throw is white, L* 70 to 75 (critic, 1 Jan 2027), ragged along the crest, froth over
   // strands of drops that end in nothing.
@@ -5866,12 +5867,14 @@ void main(){
   alpha=tornWhite+glassy*(1.-tornWhite);
   if(alpha<.03 || jetHere<.02) discard;
   // Landed, it is lit as the heap: froth facing up, light scattered many times through the whole mass, its creases at
-  // .92 of its lit side, its billows shading it by a tenth at most. Worked out here: where the foam above had not run
+  // .92 of its lit side, its billows shading it (below). Worked out here: where the foam above had not run
   // it kept the sheet's own light and stood in dark grey shards (007aam1).
   vec3 massFill=mix(1.17,.97,directSun)*frothFill(vec3(0.,1.,0.),sunDir,.92)*fillLight;
   float massSun=massedLight(massFill,directSun,shade,1.);
   vec3 massRGB=frothLit(massFill,.92,massSun,1.,sunDir.y);
-  bubblesRGB=mix(bubblesRGB,massRGB*(.92+.1*smoothstep(.2,.8,billows)),landedMass);
+  // Its billows, a metre across, each lit on top and shaded in its crease, .76 to 1.1: at .92 to 1.02 the landed white
+  // of a phone's lip stood as one smooth drift (foam look, 1 Jan 2027; photos of bores L5 71 under a mean of 79).
+  bubblesRGB=mix(bubblesRGB,massRGB*(.76+.34*smoothstep(.1,.9,billows)),landedMass);
   c=(bubblesRGB*white*tornWhite+c/max(.01,sheetOpacity)*glassy*(1.-tornWhite))/alpha;
   // Its last half metre along the crest fades out: no section ends in a cut.
   alpha*=smoothstep(.02,.5,jetHere);
