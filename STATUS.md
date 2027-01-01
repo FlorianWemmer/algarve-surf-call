@@ -5,11 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 15:49 | 16:07 | 209 GB | 22 %, 59 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 15:49 | 16:07 | 209 GB | 6 %, 59 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **007bh-face-sea-dbg** 0 of 10, pictures, since 16:07, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -17,16 +17,18 @@ Nothing.
 
 ## Pictures going up
 
-- 007bm-sea-r9f-sweep-b: 9 of 14 parts
+- 007bm-sea-r9f-sweep-b: 12 of 14 parts
 - 007be-far2-fade: 0 of 8 parts
 - 007aaz-foam-e2-relief-shore: 0 of 9 parts
 - 007aay-ww-lobes-e2: 0 of 11 parts
+- 007bh-face-sea-dbg: 0 of 1 parts
 - 021-shape-bend: 0 of 2 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007bh-face-sea-dbg | 01-01 16:07 | 28 s | run.js rc=1 (results.json written; see logs/) | not yet |
 | 007aay-ww-lobes-e2 | 01-01 16:04 | 4 min | 44/44 ok, JOBS 6, adapter apple/metal-3, render mean 8.2 s | not yet |
 | 007aaz-foam-e2-relief-shore | 01-01 16:04 | 4 min | 42/42 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | not yet |
 | 007be-far2-fade | 01-01 15:56 | 47 s | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 6.0 s | not yet |
