@@ -1,0 +1,602 @@
+{
+ "route": "zavial-point?h=15",
+ "size": "390x844",
+ "dpr": 3,
+ "secs": 30,
+ "adapter": {
+  "vendor": "apple",
+  "architecture": "metal-3",
+  "description": "Apple M3 Pro"
+ },
+ "settled": {
+  "s": 30,
+  "main": [
+   819,
+   1352
+  ],
+  "canvas": [
+   819,
+   1352
+  ],
+  "budget": 2600000,
+  "beat": 10.5,
+  "dense": true,
+  "work_ms": 1.95,
+  "fps": 60
+ },
+ "last10": {
+  "fps_median": 60,
+  "work_ms_median": 1.95,
+  "gpu_ms_per_picture_mean": 0,
+  "pictures_shown": 600,
+  "passes_ms": [
+   {
+    "pass": "R 819x1352 rgba16float x4",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 601
+   },
+   {
+    "pass": "R 204x338 rgba16float",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 601
+   },
+   {
+    "pass": "R 819x1352 rgba8unorm",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 601
+   },
+   {
+    "pass": "R 819x1352 bgra8unorm",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 601
+   },
+   {
+    "pass": "C",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 600
+   },
+   {
+    "pass": "R 512x2 rgba16float",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 600
+   },
+   {
+    "pass": "R 512x256 rgba16float",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 600
+   },
+   {
+    "pass": "R 384x4 rgba32float",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 600
+   },
+   {
+    "pass": "R 512x4 rgba32float",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 600
+   },
+   {
+    "pass": "R 1280x1280",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 300
+   },
+   {
+    "pass": "R 512x512",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 300
+   },
+   {
+    "pass": "R 678x1120 rgba8unorm",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 300
+   },
+   {
+    "pass": "R 410x676",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 200
+   },
+   {
+    "pass": "R 410x676 rgba8unorm",
+    "median_ms": 0,
+    "mean_ms_per_picture": 0,
+    "in_pictures": 200
+   }
+  ]
+ },
+ "per_second": [
+  {
+   "s": 1,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 1250000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 8.28,
+   "fps": 53
+  },
+  {
+   "s": 2,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 1250000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 8.1,
+   "fps": 60
+  },
+  {
+   "s": 3,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 1500000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.69,
+   "fps": 60
+  },
+  {
+   "s": 4,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 1500000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.33,
+   "fps": 60
+  },
+  {
+   "s": 5,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 1800000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.14,
+   "fps": 60
+  },
+  {
+   "s": 6,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2160000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.17,
+   "fps": 60
+  },
+  {
+   "s": 7,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2160000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.08,
+   "fps": 60
+  },
+  {
+   "s": 8,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2592000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.2,
+   "fps": 60
+  },
+  {
+   "s": 9,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.08,
+   "fps": 60
+  },
+  {
+   "s": 10,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.12,
+   "fps": 60
+  },
+  {
+   "s": 11,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.02,
+   "fps": 60
+  },
+  {
+   "s": 12,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.19,
+   "fps": 60
+  },
+  {
+   "s": 13,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 1.88,
+   "fps": 60
+  },
+  {
+   "s": 14,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.05,
+   "fps": 60
+  },
+  {
+   "s": 15,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 1.95,
+   "fps": 60
+  },
+  {
+   "s": 16,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.11,
+   "fps": 60
+  },
+  {
+   "s": 17,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.11,
+   "fps": 60
+  },
+  {
+   "s": 18,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.02,
+   "fps": 60
+  },
+  {
+   "s": 19,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 1.82,
+   "fps": 60
+  },
+  {
+   "s": 20,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 1.65,
+   "fps": 60
+  },
+  {
+   "s": 21,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 1.95,
+   "fps": 60
+  },
+  {
+   "s": 22,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 1.95,
+   "fps": 60
+  },
+  {
+   "s": 23,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 1.77,
+   "fps": 60
+  },
+  {
+   "s": 24,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 1.82,
+   "fps": 60
+  },
+  {
+   "s": 25,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.08,
+   "fps": 60
+  },
+  {
+   "s": 26,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 1.98,
+   "fps": 60
+  },
+  {
+   "s": 27,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 1.76,
+   "fps": 60
+  },
+  {
+   "s": 28,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.08,
+   "fps": 60
+  },
+  {
+   "s": 29,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 2.1,
+   "fps": 60
+  },
+  {
+   "s": 30,
+   "main": [
+    819,
+    1352
+   ],
+   "canvas": [
+    819,
+    1352
+   ],
+   "budget": 2600000,
+   "beat": 10.5,
+   "dense": true,
+   "work_ms": 1.95,
+   "fps": 60
+  }
+ ],
+ "errors": []
+}
