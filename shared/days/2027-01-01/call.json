@@ -1,6 +1,6 @@
 {
- "made": "2027-01-01T13:11",
- "data": "2027-01-01T13:11",
+ "made": "2027-01-01T13:14",
+ "data": "2027-01-01T13:14",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -24,15 +24,15 @@
   [
    7,
    15,
-   10
+   13
   ],
   [
-   11,
+   10,
    23,
-   319
+   314
   ],
   [
-   17,
+   16,
    31,
    318
   ]
@@ -131,7 +131,7 @@
     "arrifana",
     13,
     15,
-    4.8,
+    4.7,
     1.74,
     "Head high plus, clean, some close-outs, light NW cross-wind. Punchy, lip may throw, may close out at low tide. Low tide, dropping."
    ],
@@ -167,7 +167,7 @@
     15,
     5.0,
     2.99,
-    "Well overhead, bumpy, light NW onshore. Heavy, lip likely throws. Low tide, dropping."
+    "Well overhead, bumpy, light NW onshore. Heavy, lip likely throws. Low tide, dropping. Too windy after 15:00."
    ]
   ]
  },

@@ -1,13 +1,13 @@
 # Friday 1 January 2027
 
-Call forecast, last updated 2027-01-01 13:11. Confidence high.
+Call forecast, last updated 2027-01-01 13:14. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
 | Swell offshore | 3.8 m, 15 s, NW (326°) | 3.5 m, 15 s, NW (326°) | 3.3 m, 14 s, NW (325°) |
-| Wind at Sagres | 7 km/h N, gusts 15 | 11 km/h NW, gusts 23 | 17 km/h NW, gusts 31 |
+| Wind at Sagres | 7 km/h N, gusts 15 | 10 km/h NW, gusts 23 | 16 km/h NW, gusts 31 |
 
 Tide: low 02:50 (1.4 m), high 09:10 (2.7 m), low 15:35 (1.3 m), high 21:50 (2.6 m). Light 07:49–17:28. Water 16 °C.
 
@@ -16,7 +16,7 @@ Tide: low 02:50 (1.4 m), high 09:10 (2.7 m), low 15:35 (1.3 m), high 21:50 (2.6 
 - **Beginner:** Meia Praia 13:00–17:35, 8.8/10, 0.6 m. Knee to waist, clean, moderate NW offshore. Low tide around 16:00. Or Salema 13:00–17:35 (5.9), Mareta 13–15h (5.6).
   - Check from the sand: switch to Salema if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 22 km/h or more).
   - Plan B: Salema 14:00 to 17:35, 6/10.
-- **Advanced:** Cabanas Velhas 13–17h, 5.0/10, 1.1 m. Chest high, clean, moderate NW offshore. Solid, lip mostly soft. Low tide around 16:00. Or Arrifana 13–15h (4.8), Barranco 13–15h (4.0).
+- **Advanced:** Cabanas Velhas 13–17h, 5.0/10, 1.1 m. Chest high, clean, moderate NW offshore. Solid, lip mostly soft. Low tide around 16:00. Or Arrifana 13–15h (4.7), Barranco 13–15h (4.0).
   - Check from the sand: switch to Arrifana if sets are under 0.9 m or over 2.2 m, the surface is bumpy or worse (onshore wind 14 km/h or more), or 6 in 10 sets or more close out.
   - Plan B: Arrifana 14:00 to 17:35, 3.8/10.
 - **Expert:** Zavial point 13:00–17:35, 8.4/10, 2.0 m. Overhead, clean, moderate NW offshore. Heavy, lip likely throws. Low tide around 16:00. Or Zavial 13:00–17:35 (5.1), Carrapateira left 13–15h (5.0).
