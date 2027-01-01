@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:18:11Z",
- "disk_free_gb": 171,
+ "updated": "2027-01-01T23:18:53Z",
+ "disk_free_gb": 169,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:18:11Z",
-   "free_gb": 171,
-   "gpu_now": 65,
-   "gpu_10min": 62,
+   "beat": "2027-01-01T23:18:53Z",
+   "free_gb": 169,
+   "gpu_now": 98,
+   "gpu_10min": 64,
    "hold": null
   }
  ],
@@ -25,101 +25,57 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-1-2248-lip-crater",
-   "since": "2027-01-01T23:08:02Z",
-   "stage": "shaders",
-   "done": 40,
-   "total": 40,
+   "id": "000-0-1-2315-sand",
+   "since": "2027-01-01T23:18:07Z",
+   "stage": "pictures",
+   "done": 7,
+   "total": 30,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-1-2249-lip-cavity",
-   "since": "2027-01-01T23:08:10Z",
-   "stage": "shaders",
-   "done": 35,
-   "total": 35,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-2258-aerial-v2",
-   "since": "2027-01-01T23:11:06Z",
-   "stage": "shaders",
-   "done": 133,
-   "total": 133,
+   "id": "000-0-1-2321-reform-gate",
+   "since": "2027-01-01T23:18:14Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 65,
    "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-0-231500-xl-foamlook-c3m",
-   "since": "2027-01-01T23:15:24Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
+   "id": "000-0-2258-t37-holes",
+   "since": "2027-01-01T23:18:20Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-1-2315-sand",
-   "since": "2027-01-01T23:18:07Z",
+   "id": "000-0-2259-shoulder-ease",
+   "since": "2027-01-01T23:18:35Z",
    "stage": "pictures",
    "done": 0,
-   "total": 30,
-   "large": false,
+   "total": 80,
+   "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2259z-foamlook-rhythm",
+   "since": "2027-01-01T23:18:40Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 112,
+   "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-2321-reform-gate",
-   "kind": "pictures",
-   "total": 65,
-   "pictures": 64,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-0-2258-t37-holes",
-   "kind": "pictures",
-   "total": 5,
-   "pictures": 5,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-0-2259-shoulder-ease",
-   "kind": "pictures",
-   "total": 80,
-   "pictures": 78,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "000-0-2259z-foamlook-rhythm",
-   "kind": "pictures",
-   "total": 112,
-   "pictures": 108,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0-2300-shoulder-cuts2",
    "kind": "other",
@@ -299,13 +255,74 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-2312-lip-cav2",
+   "id": "000-0-1-2248-lip-crater",
    "up": 0,
-   "parts": 6,
+   "parts": 54,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-1-2249-lip-cavity",
+   "up": 0,
+   "parts": 27,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-2258-aerial-v2",
+   "up": 7,
+   "parts": 17,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T23:18:40Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 638,
+   "ok": 40,
+   "total": 40,
+   "result": "40/40 ok, JOBS 6, adapter apple/metal-3, render mean 11.8 s",
+   "failed": null,
+   "parts": 54,
+   "uploaded": false,
+   "id": "000-0-1-2248-lip-crater"
+  },
+  {
+   "at": "2027-01-01T23:18:34Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 624,
+   "ok": 35,
+   "total": 35,
+   "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 9.1 s",
+   "failed": null,
+   "parts": 27,
+   "uploaded": false,
+   "id": "000-0-1-2249-lip-cavity"
+  },
+  {
+   "at": "2027-01-01T23:18:19Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 433,
+   "ok": 133,
+   "total": 133,
+   "result": "133/133 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s",
+   "failed": null,
+   "parts": 17,
+   "uploaded": false,
+   "id": "000-0-2258-aerial-v2"
+  },
+  {
+   "at": "2027-01-01T23:18:12Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 167,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "8da7b6cf2887988fb3ba2407322610044e49042f",
+   "id": "000-0-0-231500-xl-foamlook-c3m"
+  },
   {
    "at": "2027-01-01T23:18:04Z",
    "worker": "mac-metal-ae13",
@@ -315,7 +332,8 @@
    "result": "35/35 ok, JOBS 6, adapter apple/metal-3, render mean 7.2 s",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "25880bc4dba27387cd7b280d79eda5149a32411f",
    "id": "000-0-1-2312-lip-cav2"
   },
   {
@@ -772,58 +790,6 @@
    "uploaded": true,
    "commit": "8cee465ee3ed6aa73288e42dcf320d08e68c1cc8",
    "id": "007fg-foamlook-7"
-  },
-  {
-   "at": "2027-01-01T22:03:06Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 197,
-   "ok": 39,
-   "total": 39,
-   "result": "39/39 ok, JOBS 6, adapter apple/metal-3, render mean 6.7 s",
-   "failed": null,
-   "parts": 3,
-   "uploaded": true,
-   "commit": "7ec2aec779886fd7128bcc179ac6c457baff6aa0",
-   "id": "007aao12-lipcolour"
-  },
-  {
-   "at": "2027-01-01T21:57:10Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 64,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "82e17a52e5d84cf4b1b9db8eca8d5c5a869e167a",
-   "id": "000-215516-xl-foamlook-b4"
-  },
-  {
-   "at": "2027-01-01T21:56:45Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 123,
-   "ok": 36,
-   "total": 36,
-   "result": "36/36 ok, JOBS 6, adapter apple/metal-3, render mean 5.1 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "446ac862213b82c684d7ea7c482c7f88bde5eefd",
-   "id": "007ace-foam-along"
-  },
-  {
-   "at": "2027-01-01T21:56:22Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 123,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "4105146e7a5a51b1b8986d1b0e7630ce09d5d265",
-   "id": "000-2201-ride-grade-m-translate"
   }
  ]
 }
