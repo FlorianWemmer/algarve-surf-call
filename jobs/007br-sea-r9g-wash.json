@@ -1,0 +1,45 @@
+{
+ "note": "Sea r9g (gpu/sea-r9g, translated by 007bq): the wash and the wet-sand band above the waterline at Beliche 11:00, where the beach is in view, e2 against r9g. The film must keep its sheen above the water. Raw only, 4 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "e2-phone3-beliche-11",
+   "build": "bffdad4",
+   "route": "beliche?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "e2/phone3/beliche-11.png"
+  },
+  {
+   "name": "e2-desk-beliche-11",
+   "build": "bffdad4",
+   "route": "beliche?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "e2/desk/beliche-11.png"
+  },
+  {
+   "name": "r9g-phone3-beliche-11",
+   "build": "origin/gpu/sea-r9g",
+   "route": "beliche?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "r9g/phone3/beliche-11.png"
+  },
+  {
+   "name": "r9g-desk-beliche-11",
+   "build": "origin/gpu/sea-r9g",
+   "route": "beliche?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "size": "1440x900",
+   "out": "r9g/desk/beliche-11.png"
+  }
+ ]
+}
