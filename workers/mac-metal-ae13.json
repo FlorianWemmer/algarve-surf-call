@@ -2,22 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:00:56Z",
+ "beat": "2027-01-01T19:01:30Z",
  "free_gb": 188,
  "gpu_now": 0,
- "gpu_10min": 16,
+ "gpu_10min": 13,
  "hold": null,
- "running": [
-  {
-   "id": "007aby-foam-wallshare",
-   "since": "2027-01-01T18:59:29Z",
-   "stage": "shaders",
-   "done": 35,
-   "total": 35,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [],
  "upload_trouble": null
 }
