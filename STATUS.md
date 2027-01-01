@@ -5,18 +5,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:42 | 171 GB | 82 %, 51 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:42 | 169 GB | 64 %, 54 % | working |
 
 ## Running (6)
 
 - **000-2216-barrel-ref** 29 of 33, pictures, since 22:35, mac-metal-ae13
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:38, mac-metal-ae13
 - **000-0-2234-peel-films** 31 of 100 LARGE, pictures, since 22:38, mac-metal-ae13
-- **000-0-2238-foam-as-debug** 3 of 12, pictures, since 22:39, mac-metal-ae13
-- **000-0-2233-peel-chase** 0 of 10, pictures, since 22:40, mac-metal-ae13
-- **000-0-223850-xl-back-main2** 0 of 1, prepare, since 22:42, mac-metal-ae13
+- **000-0-2238-foam-as-debug** 5 of 12, pictures, since 22:39, mac-metal-ae13
+- **000-0-2233-peel-chase** 3 of 10, pictures, since 22:40, mac-metal-ae13
+- **000-0-223850-xl-back-main2** 0 of 1, pictures, since 22:42, mac-metal-ae13
 
-## Waiting (12), in order
+## Waiting (13), in order
 
 1. 000-0-2239-shoulder-cuts: other
 2. 000-2217-shoulder-ids: 83 pictures LARGE
@@ -27,13 +27,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 7. 000-2227-foamlook-8: 132 pictures LARGE
 8. 000-2236-cinema-barrels-m2235: 12 pictures
 9. 000-2237-cinema-film-m2235: 21 pictures
-10. 000-2250-cinema-frame2: 28 pictures
-11. 007cz-aerial-lines: 210 pictures LARGE
-12. 007dn-holes-proof: 42 pictures
+10. 000-2245-cinema-arrbarrel: 2 pictures
+11. 000-2250-cinema-frame2: 28 pictures
+12. 007cz-aerial-lines: 210 pictures LARGE
+13. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
-- 000-0-2232-peel-gate: 0 of 15 parts
 - 000-2206-cinema-film-base: 126 of 148 parts
 - 000-0-222403-xl-tube-s5m: 0 of 1 parts
 - 000-0-2234-translate-aerial: 0 of 1 parts
@@ -42,7 +42,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0-2232-peel-gate | 01-01 22:42 | 3 min | 150/150 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s | not yet |
+| 000-0-2232-peel-gate | 01-01 22:42 | 3 min | 150/150 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s | yes |
 | 000-2215-lip-shoulder | 01-01 22:40 | 5 min | 48/48 ok, JOBS 6, adapter apple/metal-3, render mean 11.6 s | yes |
 | 000-0-2234-translate-aerial | 01-01 22:38 | 4 min | 3/3 ok, JOBS 6, adapter ?/? | not yet |
 | 000-2214-lipcolour2 | 01-01 22:35 | 3 min | 27/27 ok, JOBS 6, adapter apple/metal-3, render mean 7.1 s | yes |
