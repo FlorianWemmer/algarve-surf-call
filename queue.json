@@ -1,19 +1,30 @@
 {
- "updated": "2027-01-01T21:27:45Z",
+ "updated": "2027-01-01T21:28:39Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:27:45Z",
+   "beat": "2027-01-01T21:28:39Z",
    "free_gb": 183,
    "gpu_now": 0,
    "gpu_10min": 1,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "007acc-foam-lean-small",
+   "since": "2027-01-01T21:28:39Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 11,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [
   {
