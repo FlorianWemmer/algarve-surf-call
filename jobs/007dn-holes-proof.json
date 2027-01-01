@@ -1,0 +1,473 @@
+{
+ "note": "Lip builder: proof of the black-hole fix (cinema critic desk-02: near-black tears in the lip over dark water seen from above at a low sun). The sea builder's aerial-pose build gpu/sea-diag-backs 10cb73c3 (backs=0,0,1,0 is main's sea) against it plus the fix (gpu/lip-holes-pose, translated here): Rocha, Amado and Tonel from above at a low sun, two poses, three moments. Raw only.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "translate-holes-pose",
+   "build": "origin/gpu/lip-holes-pose",
+   "keep": true
+  },
+  {
+   "name": "main-praia-da-rocha-p1.25,1.3-at-0.5",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T17:00",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "main/praia-da-rocha/p1.25_1.3-at-0.5.png"
+  },
+  {
+   "name": "main-praia-da-rocha-p1.25,1.3-at0.0",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T17:00",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "main/praia-da-rocha/p1.25_1.3-at0.0.png"
+  },
+  {
+   "name": "main-praia-da-rocha-p1.25,1.3-at0.5",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T17:00",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "main/praia-da-rocha/p1.25_1.3-at0.5.png"
+  },
+  {
+   "name": "main-praia-da-rocha-p1.45,1.6-at-0.5",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T17:00",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "main/praia-da-rocha/p1.45_1.6-at-0.5.png"
+  },
+  {
+   "name": "main-praia-da-rocha-p1.45,1.6-at0.0",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T17:00",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "main/praia-da-rocha/p1.45_1.6-at0.0.png"
+  },
+  {
+   "name": "main-praia-da-rocha-p1.45,1.6-at0.5",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T17:00",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "main/praia-da-rocha/p1.45_1.6-at0.5.png"
+  },
+  {
+   "name": "main-praia-da-rocha-desk-above",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T17:00",
+   "size": "1440x900",
+   "out": "main/praia-da-rocha/desk-above.png"
+  },
+  {
+   "name": "main-amado-p1.25,1.3-at-0.5",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "main/amado/p1.25_1.3-at-0.5.png"
+  },
+  {
+   "name": "main-amado-p1.25,1.3-at0.0",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "main/amado/p1.25_1.3-at0.0.png"
+  },
+  {
+   "name": "main-amado-p1.25,1.3-at0.5",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "main/amado/p1.25_1.3-at0.5.png"
+  },
+  {
+   "name": "main-amado-p1.45,1.6-at-0.5",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "main/amado/p1.45_1.6-at-0.5.png"
+  },
+  {
+   "name": "main-amado-p1.45,1.6-at0.0",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "main/amado/p1.45_1.6-at0.0.png"
+  },
+  {
+   "name": "main-amado-p1.45,1.6-at0.5",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "main/amado/p1.45_1.6-at0.5.png"
+  },
+  {
+   "name": "main-amado-desk-above",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "main/amado/desk-above.png"
+  },
+  {
+   "name": "main-tonel-p1.25,1.3-at-0.5",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "main/tonel/p1.25_1.3-at-0.5.png"
+  },
+  {
+   "name": "main-tonel-p1.25,1.3-at0.0",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "main/tonel/p1.25_1.3-at0.0.png"
+  },
+  {
+   "name": "main-tonel-p1.25,1.3-at0.5",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "main/tonel/p1.25_1.3-at0.5.png"
+  },
+  {
+   "name": "main-tonel-p1.45,1.6-at-0.5",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "main/tonel/p1.45_1.6-at-0.5.png"
+  },
+  {
+   "name": "main-tonel-p1.45,1.6-at0.0",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "main/tonel/p1.45_1.6-at0.0.png"
+  },
+  {
+   "name": "main-tonel-p1.45,1.6-at0.5",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "main/tonel/p1.45_1.6-at0.5.png"
+  },
+  {
+   "name": "main-tonel-desk-above",
+   "build": [
+    "10cb73c3097b8ca019d8885802dc6e5ad07c3dc6"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "main/tonel/desk-above.png"
+  },
+  {
+   "name": "fix-praia-da-rocha-p1.25,1.3-at-0.5",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T17:00",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "fix/praia-da-rocha/p1.25_1.3-at-0.5.png"
+  },
+  {
+   "name": "fix-praia-da-rocha-p1.25,1.3-at0.0",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T17:00",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "fix/praia-da-rocha/p1.25_1.3-at0.0.png"
+  },
+  {
+   "name": "fix-praia-da-rocha-p1.25,1.3-at0.5",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T17:00",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "fix/praia-da-rocha/p1.25_1.3-at0.5.png"
+  },
+  {
+   "name": "fix-praia-da-rocha-p1.45,1.6-at-0.5",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T17:00",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "fix/praia-da-rocha/p1.45_1.6-at-0.5.png"
+  },
+  {
+   "name": "fix-praia-da-rocha-p1.45,1.6-at0.0",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T17:00",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "fix/praia-da-rocha/p1.45_1.6-at0.0.png"
+  },
+  {
+   "name": "fix-praia-da-rocha-p1.45,1.6-at0.5",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T17:00",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "fix/praia-da-rocha/p1.45_1.6-at0.5.png"
+  },
+  {
+   "name": "fix-praia-da-rocha-desk-above",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "praia-da-rocha?h=17&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T17:00",
+   "size": "1440x900",
+   "out": "fix/praia-da-rocha/desk-above.png"
+  },
+  {
+   "name": "fix-amado-p1.25,1.3-at-0.5",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "fix/amado/p1.25_1.3-at-0.5.png"
+  },
+  {
+   "name": "fix-amado-p1.25,1.3-at0.0",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "fix/amado/p1.25_1.3-at0.0.png"
+  },
+  {
+   "name": "fix-amado-p1.25,1.3-at0.5",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "fix/amado/p1.25_1.3-at0.5.png"
+  },
+  {
+   "name": "fix-amado-p1.45,1.6-at-0.5",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "fix/amado/p1.45_1.6-at-0.5.png"
+  },
+  {
+   "name": "fix-amado-p1.45,1.6-at0.0",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "fix/amado/p1.45_1.6-at0.0.png"
+  },
+  {
+   "name": "fix-amado-p1.45,1.6-at0.5",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "fix/amado/p1.45_1.6-at0.5.png"
+  },
+  {
+   "name": "fix-amado-desk-above",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "amado?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "fix/amado/desk-above.png"
+  },
+  {
+   "name": "fix-tonel-p1.25,1.3-at-0.5",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "fix/tonel/p1.25_1.3-at-0.5.png"
+  },
+  {
+   "name": "fix-tonel-p1.25,1.3-at0.0",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "fix/tonel/p1.25_1.3-at0.0.png"
+  },
+  {
+   "name": "fix-tonel-p1.25,1.3-at0.5",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "fix/tonel/p1.25_1.3-at0.5.png"
+  },
+  {
+   "name": "fix-tonel-p1.45,1.6-at-0.5",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "fix/tonel/p1.45_1.6-at-0.5.png"
+  },
+  {
+   "name": "fix-tonel-p1.45,1.6-at0.0",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "fix/tonel/p1.45_1.6-at0.0.png"
+  },
+  {
+   "name": "fix-tonel-p1.45,1.6-at0.5",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.45,1.6",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "fix/tonel/p1.45_1.6-at0.5.png"
+  },
+  {
+   "name": "fix-tonel-desk-above",
+   "build": [
+    "origin/gpu/lip-holes-pose"
+   ],
+   "route": "tonel?h=16&backs=0,0,1,0&pose=1.25,1.3",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "fix/tonel/desk-above.png"
+  }
+ ]
+}
