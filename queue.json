@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:22:42Z",
- "disk_free_gb": 172,
+ "updated": "2027-01-01T22:23:16Z",
+ "disk_free_gb": 171,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:22:42Z",
-   "free_gb": 172,
-   "gpu_now": 75,
-   "gpu_10min": 50,
+   "beat": "2027-01-01T22:23:16Z",
+   "free_gb": 171,
+   "gpu_now": 85,
+   "gpu_10min": 51,
    "hold": null
   }
  ],
@@ -71,8 +71,8 @@
   {
    "id": "000-2217-shoulder-ids",
    "kind": "pictures",
-   "total": 55,
-   "pictures": 54,
+   "total": 48,
+   "pictures": 47,
    "large": false,
    "exclusive": false,
    "needs": [
