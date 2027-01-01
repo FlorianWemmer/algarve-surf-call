@@ -67,6 +67,8 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | 31 Dec, 12:59 | Praia da Rocha (blind), shore break along the sand: the second kind | 1.4 m, falling | 0.4 | 6 | 4 | 1 | 1 | 16% |
 | **31 Dec, 14:58-15:06** | **Arrifana (blind), planned look: long period (watch.js 14 s) at low tide; every clear wave broke along 200-400 m of the outer and middle bar within 2-8 s, about 6 main sets and 4 in between, soft lips; north end under glare** | 1.3 m, just after low | 1.3 | 15 | 10 | 0 | 5 | 47% (54% after the 12:50 count) |
 | **31 Dec, 16:40-16:54** | **Arrifana (blind), rising, two hours after low; of the 8 closed 3 clearly main sets, 5 not told apart; white water joined across the bay in 3-5 s, sets with throwing lips, no shore dump; the open one a small inside left; size weak (no rider standing). Amado (camera into the sun) and Luz (camera on the sky) gave nothing** | 1.7 m, rising | 1.9 | 13 | 8 | 1 | 4 | about 45% (53% at 16:00, 39% at 17:00, after the 15:00 count) |
+| 1 Jan, 07:43-07:48 | Arrifana (blind), first light, nobody out; 4 closed were sets, 2 in between that peaked in the middle and closed both ways; the open one a borderline set wave (south shoulder about 4 s); size not logged (no person) | 2.6 m, rising, 1.5 h before high | - | 8 | 6 | 1 | 1 | 57-61% |
+| 1 Jan, 07:49-07:51 | Amado (blind), camera turning, spray haze on the outer break; size not logged | 2.6 m, rising | - | 4 | 1 | 1 | 2 | 66-71% |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
 
