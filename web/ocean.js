@@ -7672,10 +7672,11 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         // Dark gaps between the shrubs, dry grass on their crowns.
         colour*=mix(1.,.58+.62*smoothstep(.30,.72,.65*bush.b+.35*twig.b),scrub*growing*(1.-.7*barren));
         // Grain finer than the photo, for a close look only: stones, joints and twigs, what one of its pixels
-        // cannot hold. The photo is de-lit above, so it is the ground's own colour: only scaled to our sand,
-        // which its de-lit sand outshines by 4 % (Y .79 on four beaches against .757). Darkened further for a
-        // summer noon (a power of 1.22 and .90) it showed scrub at .68 of its photo and sunlit near land as shade.
-        vec3 shown=.96*cover;
+        // cannot hold. The photo is shown at a power of 1.22 and .90, as matched to the light of the rest. Shown
+        // at .96 of it (31 Dec), the land at Arrifana stood 10 to 14 L* lighter (median 50 to 54, p5 34 to 37, where
+        // photos from the sand put land at 32 to 47), its cliff shadows grey and the picture's black point at
+        // L* 28 on a computer (photos 8 to 22); undone, all of it went back (1 Jan 2027, job 007cq).
+        vec3 shown=pow(cover,vec3(1.22))*.90;
         // On limestone no ground is paler than its rock: bare limestone and the soil weathered from it reflect 35 to
         // 40 %, as its walls (.86 of the pale rock, .63). The de-lit photo puts bare ground round Tonel at 1.04 of its
         // sand, 17 to 24 % of the plateau: at .96 of that, sunlit it stood at L* 85 to 89, white as foam.
@@ -7754,11 +7755,11 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         // Walls are rock at its own reflectance. Their de-lit photo stands at .58 of its sand at Arrifana, real
         // greywacke 10 to 15 %: so slate walls keep the light of the photo (.376 before the light, about 11 %),
         // where .70 and .84 made 4 % and a cliff in sun read as shade. Limestone, 30 to 40 %, and the beds of
-        // Amado keep .86 (limestone .66, about 35 %). Scrub and level ground keep the colour of their de-lit
-        // photo: the .80, and .67 on slate, that matched them to the old light left our scrub at .53 of its
-        // photo, near and far alike, where the photo puts it at .39 of the sand (Arrifana, Amado, Cordoama).
+        // Amado keep .86 (limestone .66, about 35 %). Scrub and level ground stay darker than the photo, on slate
+        // country more so (.80, and .67 on slate): kept at the photo's own colour they went pale with the rest (above).
         float levelness=smoothstep(.45,.9,up);
-        colour*=mix(mix(mix(.86,1.,slate),1.,levelness),.92,sand);
+        colour*=1.-.16*schist*(1.-sand)*levelness;
+        colour*=mix(mix(mix(.86,1.,slate),.80,levelness),.92,sand);
         // Rocks on the beach stand in its sand, cliffs over sand, ledges and sea, scrub on scrub.
         colour*=daylight((vec3(.49,.53,.59)+.24*up)*sceneTint[6]*mix(1.,.70+.14*up,sceneTint[8].x),vec3(.76,.65,.52),direct,n.y,mix(mix(.40,.25,cliff),.12,plants),dot(n,sunDir));
         // Wet stone at the foot of the walls and on the reefs shines: the sky in its facets, the sun on their edges.
