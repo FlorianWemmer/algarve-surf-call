@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T21:07:56Z",
- "disk_free_gb": 182,
+ "updated": "2027-01-01T21:09:23Z",
+ "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:00:56Z",
-   "beat": "2027-01-01T21:07:56Z",
-   "free_gb": 182,
-   "gpu_now": 42,
-   "gpu_10min": 2,
+   "beat": "2027-01-01T21:09:23Z",
+   "free_gb": 183,
+   "gpu_now": 0,
+   "gpu_10min": 9,
    "hold": null
   }
  ],
@@ -17,19 +17,9 @@
   {
    "id": "007ck-swell-backs",
    "since": "2027-01-01T21:07:21Z",
-   "stage": "pictures",
-   "done": 10,
+   "stage": "shaders",
+   "done": 46,
    "total": 46,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-2112-sky-chroma",
-   "since": "2027-01-01T21:07:42Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 26,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -65,6 +55,12 @@
    "id": "007cs-age-main",
    "up": 0,
    "parts": 7,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2112-sky-chroma",
+   "up": 0,
+   "parts": 3,
    "worker": "mac-metal-ae13"
   },
   {
@@ -105,6 +101,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T21:08:43Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 61,
+   "ok": 26,
+   "total": 26,
+   "result": "26/26 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": false,
+   "id": "000-2112-sky-chroma"
+  },
   {
    "at": "2027-01-01T20:51:35Z",
    "worker": "mac-metal-ae13",
@@ -600,19 +608,6 @@
    "uploaded": true,
    "commit": "516a4e801b936a80942f5117d378b2cc765d0cc2",
    "id": "000-1850-light-v1m"
-  },
-  {
-   "at": "2027-01-01T18:50:21Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 185,
-   "ok": 31,
-   "total": 31,
-   "result": "31/31 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s",
-   "failed": null,
-   "parts": 8,
-   "uploaded": true,
-   "commit": "6d69c6cac3209d034c1136f7793b8ab5c734966c",
-   "id": "000-1848-light-v1"
   }
  ]
 }

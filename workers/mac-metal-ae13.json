@@ -2,27 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:00:56Z",
- "beat": "2027-01-01T21:07:56Z",
- "free_gb": 182,
- "gpu_now": 42,
- "gpu_10min": 2,
+ "beat": "2027-01-01T21:09:23Z",
+ "free_gb": 183,
+ "gpu_now": 0,
+ "gpu_10min": 9,
  "hold": null,
  "running": [
   {
    "id": "007ck-swell-backs",
    "since": "2027-01-01T21:07:21Z",
-   "stage": "pictures",
-   "done": 10,
+   "stage": "shaders",
+   "done": 46,
    "total": 46,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-2112-sky-chroma",
-   "since": "2027-01-01T21:07:42Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 26,
    "large": false,
    "exclusive": false
   }
@@ -52,6 +43,11 @@
    "id": "007cs-age-main",
    "up": 0,
    "parts": 7
+  },
+  {
+   "id": "000-2112-sky-chroma",
+   "up": 0,
+   "parts": 3
   },
   {
    "id": "007cj-face-rough",
@@ -84,5 +80,5 @@
    "parts": 6
   }
  ],
- "upload_trouble": null
+ "upload_trouble": "git push: error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408 send-pack: unexpected disconnect while reading sideband packet fatal: the remote end hung up unexpectedly"
 }
