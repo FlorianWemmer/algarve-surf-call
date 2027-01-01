@@ -1,0 +1,100 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/tube-r9d",
+   "origin/gpu/tube-r9"
+  ],
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/tube-r9",
+   "keep": true
+  },
+  {
+   "name": "zavial15-at-2.50",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -2.5,
+   "out": "seq/zavial15-at-2.50.png"
+  },
+  {
+   "name": "desk-zavial15-at-2.50",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -2.5,
+   "out": "desk/zavial15-at-2.50.png",
+   "size": "1280x720"
+  },
+  {
+   "name": "zavial15-at-2.00",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -2.0,
+   "out": "seq/zavial15-at-2.00.png"
+  },
+  {
+   "name": "desk-zavial15-at-2.00",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -2.0,
+   "out": "desk/zavial15-at-2.00.png",
+   "size": "1280x720"
+  },
+  {
+   "name": "zavial15-at-1.50",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "out": "seq/zavial15-at-1.50.png"
+  },
+  {
+   "name": "desk-zavial15-at-1.50",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "out": "desk/zavial15-at-1.50.png",
+   "size": "1280x720"
+  },
+  {
+   "name": "zavial15-at-1.00",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.0,
+   "out": "seq/zavial15-at-1.00.png"
+  },
+  {
+   "name": "desk-zavial15-at-1.00",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.0,
+   "out": "desk/zavial15-at-1.00.png",
+   "size": "1280x720"
+  },
+  {
+   "name": "amado16-at-2.25",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.25,
+   "out": "seq/amado16-at-2.25.png"
+  },
+  {
+   "name": "amado16-at-1.75",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.75,
+   "out": "seq/amado16-at-1.75.png"
+  },
+  {
+   "name": "arrifana11-at-1.50",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1.5,
+   "out": "seq/arrifana11-at-1.50.png"
+  }
+ ]
+}
