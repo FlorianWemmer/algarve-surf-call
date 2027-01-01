@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T18:49:28Z",
+ "updated": "2027-01-01T18:50:13Z",
  "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T18:49:28Z",
+   "beat": "2027-01-01T18:50:13Z",
    "free_gb": 189,
-   "gpu_now": 70,
-   "gpu_10min": 16,
+   "gpu_now": 20,
+   "gpu_10min": 24,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "000-1848-light-v1",
    "since": "2027-01-01T18:47:16Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 31,
    "total": 31,
    "large": false,
@@ -27,37 +27,25 @@
   {
    "id": "007abx-foam-memory",
    "since": "2027-01-01T18:48:59Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "shaders",
+   "done": 15,
    "total": 15,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "007cd-parts-hidden",
-   "since": "2027-01-01T18:49:01Z",
+   "id": "000-1850-light-v1m",
+   "since": "2027-01-01T18:49:57Z",
    "stage": "pictures",
-   "done": 14,
-   "total": 30,
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-1850-light-v1m",
-   "kind": "pictures",
-   "total": 3,
-   "pictures": 2,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ],
-   "note": "try 2, after: Net: git fetch: error: RPC failed; curl 28 Operation too slow. Less than 1000 bytes/sec transferred the last 90 seconds "
-  },
   {
    "id": "007ce-face-ribs",
    "kind": "pictures",
@@ -94,19 +82,25 @@
  ],
  "uploading": [
   {
-   "id": "007cn-s8-at",
+   "id": "007cd-parts-hidden",
    "up": 1,
-   "parts": 5,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007aao3-zoom-probe",
-   "up": 0,
-   "parts": 1,
+   "parts": 4,
    "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T18:49:56Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 55,
+   "ok": 30,
+   "total": 30,
+   "result": "30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": false,
+   "id": "007cd-parts-hidden"
+  },
   {
    "at": "2027-01-01T18:49:01Z",
    "worker": "mac-metal-ae13",
@@ -116,7 +110,8 @@
    "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "a67eba56eb071788d2c5045568ecf7b23ae53e2d",
    "id": "007aao3-zoom-probe"
   },
   {
@@ -128,7 +123,8 @@
    "result": "41/41 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s",
    "failed": null,
    "parts": 5,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "ad93776dbe0f6bc6a69a13ad77df11f0a6a64526",
    "id": "007cn-s8-at"
   },
   {
@@ -611,19 +607,6 @@
    "uploaded": true,
    "commit": "3d24dc3279426182cc1d02e7e0dba66a0dfcb9c8",
    "id": "0009a-wavecheck-bohr"
-  },
-  {
-   "at": "2027-01-01T17:35:31Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 188,
-   "ok": 32,
-   "total": 32,
-   "result": "32/32 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "ac64f4f47b5f696b006ca0dc3e2834a50279a2aa",
-   "id": "007abq-ww-e3c"
   }
  ]
 }

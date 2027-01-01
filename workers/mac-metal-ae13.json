@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T18:49:28Z",
+ "beat": "2027-01-01T18:50:13Z",
  "free_gb": 189,
- "gpu_now": 70,
- "gpu_10min": 16,
+ "gpu_now": 20,
+ "gpu_10min": 24,
  "hold": null,
  "running": [
   {
    "id": "000-1848-light-v1",
    "since": "2027-01-01T18:47:16Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 31,
    "total": 31,
    "large": false,
@@ -20,32 +20,27 @@
   {
    "id": "007abx-foam-memory",
    "since": "2027-01-01T18:48:59Z",
-   "stage": "pictures",
-   "done": 2,
+   "stage": "shaders",
+   "done": 15,
    "total": 15,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "007cd-parts-hidden",
-   "since": "2027-01-01T18:49:01Z",
+   "id": "000-1850-light-v1m",
+   "since": "2027-01-01T18:49:57Z",
    "stage": "pictures",
-   "done": 14,
-   "total": 30,
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "007cn-s8-at",
+   "id": "007cd-parts-hidden",
    "up": 1,
-   "parts": 5
-  },
-  {
-   "id": "007aao3-zoom-probe",
-   "up": 0,
-   "parts": 1
+   "parts": 4
   }
  ],
  "upload_trouble": null
