@@ -3449,8 +3449,10 @@ function finish(T,renderer,fine) {
       // along the top of a phone, where 147 surf-guide photos with the sun 10 to 35 degrees high hold
       // 12.7 (nine in ten under 20.6); the far sea at Amado and Tonel at 19 to 23 (photos from the sand
       // 8 to 19, one 36) and the whole picture at 16 to 19 (photos 14). (Lead, from Florian, 1 Jan 2027:
-      // "REALISTIC, not oversaturated".)
-      develop.uniforms.vivid.value=.85*(.97-.04*low-.10*cloud-.35*facing);
+      // "REALISTIC, not oversaturated".) With the clear sky brought to the photos at its source
+      // (hourLight(): C* 15 at the top), .85 left the whole picture at C* 7 to 10.5 and the water at
+      // 8 to 10, Zavial under the lowest photo (9.4): .95.
+      develop.uniforms.vivid.value=.95*(.97-.04*low-.10*cloud-.35*facing);
       develop.uniforms.lift.value=.05;
       const draw=(material,target)=>{ quad.material=material; renderer.setRenderTarget(target); renderer.render(quad,eye); };
       // The glare too comes from the steadied picture, else glints that come and go would pulse.
