@@ -1,0 +1,211 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "refs": [
+  "wave-pictures/5-sand-in-the-wave"
+ ],
+ "refs_crop": {
+  "brown-sand-laden-shorebreak-barrel.jpg": [
+   0,
+   370,
+   1280,
+   680
+  ],
+  "sand-dark-plunging-lip-clear-water-behind.jpg": [
+   0,
+   290,
+   1280,
+   445
+  ],
+  "sand-filled-lip-exploding-on-the-beach.jpg": [
+   0,
+   190,
+   1280,
+   425
+  ],
+  "sandy-shorebreak-spray-brown-backwash.jpg": [
+   0,
+   120,
+   1280,
+   360
+  ],
+  "teal-to-sandy-brown-shallows-from-above-porto-covo.jpg": [
+   0,
+   0,
+   1280,
+   754
+  ]
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sand3",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw05-close-amado",
+   "route": "amado?h=16&sw=.5",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "out": "sw05/close/amado.png",
+   "at": -1.5
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw05-close-arrifana",
+   "route": "arrifana?h=11&sw=.5",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "out": "sw05/close/arrifana.png",
+   "at": -1.5
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw05-close-zavial",
+   "route": "zavial-point?h=15&sw=.5",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "out": "sw05/close/zavial.png",
+   "at": -1.5
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-close-amado",
+   "route": "amado?h=16&sw=1",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "out": "sw1/close/amado.png",
+   "at": -1.5
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-close-arrifana",
+   "route": "arrifana?h=11&sw=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "out": "sw1/close/arrifana.png",
+   "at": -1.5
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-close-zavial",
+   "route": "zavial-point?h=15&sw=1",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "out": "sw1/close/zavial.png",
+   "at": -1.5
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1sd06-close-amado",
+   "route": "amado?h=16&sw=1&sd=.6",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "out": "sw1sd06/close/amado.png",
+   "at": -1.5
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1sd06-close-arrifana",
+   "route": "arrifana?h=11&sw=1&sd=.6",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "out": "sw1sd06/close/arrifana.png",
+   "at": -1.5
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1sd06-close-zavial",
+   "route": "zavial-point?h=15&sw=1&sd=.6",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "out": "sw1sd06/close/zavial.png",
+   "at": -1.5
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-phone3-zavial",
+   "route": "zavial-point?h=15&sw=1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "sw1/phone3/zavial.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-desk-zavial",
+   "route": "zavial-point?h=15&sw=1",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "sw1/desk/zavial.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-phone3-amado",
+   "route": "amado?h=16&sw=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "sw1/phone3/amado.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-desk-amado",
+   "route": "amado?h=16&sw=1",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "sw1/desk/amado.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-phone3-arrifana",
+   "route": "arrifana?h=11&sw=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "sw1/phone3/arrifana.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-desk-arrifana",
+   "route": "arrifana?h=11&sw=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "sw1/desk/arrifana.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-phone3-tonel",
+   "route": "tonel?h=16&sw=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "sw1/phone3/tonel.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-desk-tonel",
+   "route": "tonel?h=16&sw=1",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "sw1/desk/tonel.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-phone3-beliche",
+   "route": "beliche?sw=1",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "sw1/phone3/beliche.png"
+  },
+  {
+   "build": "origin/gpu/sand3",
+   "name": "sw1-desk-beliche",
+   "route": "beliche?sw=1",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "sw1/desk/beliche.png"
+  }
+ ]
+}
