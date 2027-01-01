@@ -5,18 +5,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:14 | 171 GB | 54 %, 61 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:14 | 170 GB | 36 %, 62 % | working |
 
 ## Running (6)
 
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:57, mac-metal-ae13
 - **000-0-1-2248-lip-crater** 40 of 40, pictures, since 23:08, mac-metal-ae13
-- **000-0-1-2249-lip-cavity** 34 of 35, pictures, since 23:08, mac-metal-ae13
+- **000-0-1-2249-lip-cavity** 35 of 35, pictures, since 23:08, mac-metal-ae13
 - **000-0-1-2308-reform-track** 4 of 4, commit, since 23:09, mac-metal-ae13
-- **000-0-1-2312-lip-cav2** 11 of 35, pictures, since 23:09, mac-metal-ae13
+- **000-0-1-2312-lip-cav2** 35 of 35, pictures, since 23:09, mac-metal-ae13
 - **000-0-2258-aerial-v2** 0 of 133 LARGE, pictures, since 23:11, mac-metal-ae13
 
-## Waiting (14), in order
+## Waiting (15), in order
 
 1. 000-0-2258-t37-holes: 5 pictures
 2. 000-0-2259-shoulder-ease: 78 pictures LARGE
@@ -31,11 +31,12 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 11. 000-2250-cinema-frame2: 28 pictures
 12. 000-2302-cinema-shore3: 6 pictures
 13. 000-2310-barrel-ref-fine: other
-14. 007dn-holes-proof: 42 pictures
+14. 000-2315-sand: 29 pictures
+15. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
-- 000-0-2250-shoulder-film: 7 of 24 parts
+- 000-0-2250-shoulder-film: 17 of 24 parts
 - 000-0-2252-shoulder-gate: 0 of 6 parts
 - 000-0-2246-aerial-film: 13 of 15 parts
 - 000-0-225757-xl-sea-seethrough: 0 of 1 parts
