@@ -5,40 +5,42 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:21 | 166 GB | 61 %, 66 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:21 | 165 GB | 69 %, 66 % | working |
 
 ## Running (6)
 
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:57, mac-metal-ae13
 - **000-0-1-2315-sand** 30 of 30, shaders, since 23:18, mac-metal-ae13
-- **000-0-1-2321-reform-gate** 44 of 65 LARGE, pictures, since 23:18, mac-metal-ae13
-- **000-0-2258-t37-holes** 4 of 5, pictures, since 23:18, mac-metal-ae13
-- **000-0-2259-shoulder-ease** 7 of 80 LARGE, pictures, since 23:18, mac-metal-ae13
+- **000-0-1-2321-reform-gate** 63 of 65 LARGE, pictures, since 23:18, mac-metal-ae13
+- **000-0-2258-t37-holes** 5 of 5, pictures, since 23:18, mac-metal-ae13
+- **000-0-2259-shoulder-ease** 14 of 80 LARGE, pictures, since 23:18, mac-metal-ae13
 - **000-0-2259z-foamlook-rhythm** 1 of 112 LARGE, pictures, since 23:18, mac-metal-ae13
 
-## Waiting (17), in order
+## Waiting (19), in order
 
-1. 000-0-1-2330-lcol-main: 72 pictures LARGE
-2. 000-0-2300-shoulder-cuts2: other
-3. 000-0-2320-translate-film-ride4: other
-4. 000-0-2325-tube-flap: 5 pictures
-5. 000-2221-lcol-g: 90 pictures LARGE
-6. 000-2226-grey-meas: 30 pictures
-7. 000-2227-foamlook-8: 132 pictures LARGE
-8. 000-2236-cinema-barrels-m2235: 12 pictures
-9. 000-2237-cinema-film-m2235: 21 pictures
-10. 000-2247-aerial-beliche: 112 pictures LARGE
-11. 000-2250-cinema-frame2: 28 pictures
-12. 000-2302-cinema-shore3: 6 pictures
-13. 000-2310-barrel-ref-fine: other
-14. 000-2318-peel-c-gate: 64 pictures LARGE
-15. 000-2327-lcol-shoulder: 54 pictures
-16. 007dn-holes-proof: 42 pictures
-17. 009-2217-shoulder-ids: 83 pictures LARGE
+1. 000-0-1-2323-reform-gate2: 68 pictures LARGE
+2. 000-0-1-2330-lcol-main: 72 pictures LARGE
+3. 000-0-2300-shoulder-cuts2: other
+4. 000-0-2320-translate-film-ride4: other
+5. 000-0-2325-tube-flap: 5 pictures
+6. 000-2221-lcol-g: 90 pictures LARGE
+7. 000-2226-grey-meas: 30 pictures
+8. 000-2227-foamlook-8: 132 pictures LARGE
+9. 000-2236-cinema-barrels-m2235: 12 pictures
+10. 000-2237-cinema-film-m2235: 21 pictures
+11. 000-2247-aerial-beliche: 112 pictures LARGE
+12. 000-2250-cinema-frame2: 28 pictures
+13. 000-2302-cinema-shore3: 6 pictures
+14. 000-2310-barrel-ref-fine: other
+15. 000-2318-peel-c-gate: 64 pictures LARGE
+16. 000-2327-lcol-shoulder: 54 pictures
+17. 000-2335-tube-open: 32 pictures
+18. 007dn-holes-proof: 42 pictures
+19. 009-2217-shoulder-ids: 83 pictures LARGE
 
 ## Pictures going up
 
-- 000-0-1-2248-lip-crater: 21 of 54 parts
+- 000-0-1-2248-lip-crater: 24 of 54 parts
 - 000-0-1-2249-lip-cavity: 0 of 27 parts
 - 000-0-2258-aerial-v2: 7 of 17 parts
 

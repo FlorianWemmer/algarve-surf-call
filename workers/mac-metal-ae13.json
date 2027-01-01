@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:21:01Z",
- "free_gb": 166,
- "gpu_now": 61,
+ "beat": "2027-01-01T23:21:50Z",
+ "free_gb": 165,
+ "gpu_now": 69,
  "gpu_10min": 66,
  "hold": null,
  "running": [
@@ -30,7 +30,7 @@
    "id": "000-0-1-2321-reform-gate",
    "since": "2027-01-01T23:18:14Z",
    "stage": "pictures",
-   "done": 44,
+   "done": 63,
    "total": 65,
    "large": true,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "000-0-2258-t37-holes",
    "since": "2027-01-01T23:18:20Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "000-0-2259-shoulder-ease",
    "since": "2027-01-01T23:18:35Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 14,
    "total": 80,
    "large": true,
    "exclusive": false
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "000-0-1-2248-lip-crater",
-   "up": 21,
+   "up": 24,
    "parts": 54
   },
   {
