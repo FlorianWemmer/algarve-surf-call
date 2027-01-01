@@ -2193,8 +2193,9 @@ vec2 crestRag(float x,float m){
   float a=1.7*x+6.2831853*waveSeed(m,5.), b=3.9*x+6.2831853*waveSeed(m,6.)+.8*clock, c=.83*x+6.2831853*waveSeed(m,7.);
   return vec2(.55*sin(a)+.30*sin(b)+.25*sin(c),.935*cos(a)+1.17*cos(b)+.21*cos(c));
 }`;
-const surface = waves + ragShader + roughShader + `
-attribute vec2 spacing, evenRows;
+// Water cannot fall below its own bed. Over ledges beside the surveyed break
+// the full swell would bare them in every trough and leave holes in the sea.
+const bedShader=`
 uniform sampler2D bathymetry;
 uniform vec4 bedFrame;
 uniform float lateral, tide;
@@ -2203,6 +2204,15 @@ float eased(float x,float limit){
   float h=max(.01,.5*limit);
   return x<h ? x : h+h*(1.-exp((h-x)/h));
 }
+float overBed(vec3 p){
+  vec2 cell=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(p.xz+vec2(lateral,bedFrame.z))*bedFrame.w;
+  float surveyed=1.-smoothstep(.44,.49,max(abs(cell.x-.5),abs(cell.y-.5)));
+  if(surveyed<=0.) return p.y;
+  float still=max(0.,tide+18.-25.5*texture2D(bathymetry,cell).r);
+  return mix(p.y,p.y<0. ? -eased(-p.y,.70*still) : eased(p.y,1.1*still+.3),surveyed);
+}`;
+const surface = waves + ragShader + roughShader + bedShader + `
+attribute vec2 spacing, evenRows;
 varying vec3 rest;
 varying vec3 world;
 varying vec3 swellNormal;
@@ -2343,15 +2353,9 @@ void main() {
   vec2 rag=ragged*crestRag(base.x,peakAt);
   world.y+=rag.x;
   swellNormal=normalize(swellNormal-vec3(rag.y*swellNormal.y,0.,0.));
-  // Water cannot fall below its own bed. Over ledges beside the surveyed break
-  // the full swell would bare them in every trough and leave holes in the sea.
-  vec2 cell=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(world.xz+vec2(lateral,bedFrame.z))*bedFrame.w;
-  float surveyed=1.-smoothstep(.44,.49,max(abs(cell.x-.5),abs(cell.y-.5)));
-  if(surveyed>0.){
-    float still=max(0.,tide+18.-25.5*texture2D(bathymetry,cell).r), free=world.y;
-    world.y=mix(free,free<0. ? -eased(-free,.70*still) : eased(free,1.1*still+.3),surveyed);
-    swellNormal=normalize(mix(vec3(0.,1.,0.),swellNormal,abs(free)<.01 ? 1. : clamp(world.y/free,.15,1.)));
-  }
+  float free=world.y;
+  world.y=overBed(world);
+  swellNormal=normalize(mix(vec3(0.,1.,0.),swellNormal,abs(free)<.01 ? 1. : clamp(world.y/free,.15,1.)));
   // Horizontal compression drives whitecaps. X stays fixed, so the
   // determinant of the horizontal displacement map is just dz/dz0.
   // Old bubbles can spread into a gap between breaking sections.
@@ -8797,13 +8801,14 @@ function makeRider(T,scene,sea,camera,volume) {
   footings.setAttribute('slot',new T.BufferAttribute(Float32Array.from({length:2*footingRows*mostFootings},(_,i)=>{ const n=i>>1; return i%2 ? n%footingRows : Math.floor(n/footingRows); }),2));
   const footingView=new T.WebGLRenderTarget(mostFootings,footingRows,{type:T.FloatType,depthBuffer:false}), overhead=new T.Camera();
   const footingPoints=new T.Points(footings,new T.ShaderMaterial({uniforms:sea,depthTest:false,depthWrite:false,
-    vertexShader:waves+`
+    vertexShader:waves+bedShader+`
       attribute vec2 slot;
       varying vec4 found;
       void main(){
         vec4 unused;
         vec3 dir=vec3(sin(position.z),0.,cos(position.z));
         found.xyz=surfaceAt(vec3(position.x,0.,position.y)+(slot.y<.5 ? .75 : slot.y<1.5 ? -.75 : 0.)*dir,unused);
+        found.y=overBed(found.xyz);
         found.w=slot.y>1.5 && slot.y<2.5 ? (halfWidth>0. ? contour(position.x) : 0.) : turned;
         if(slot.y>2.5) found.xyz=position;
         gl_PointSize=1.;
@@ -8846,6 +8851,8 @@ function makeRider(T,scene,sea,camera,volume) {
   const jacket=material.clone();
   jacket.uniforms=sea;
   jacket.defines={JACKET:1};
+  const misty=material.clone();
+  misty.uniforms=sea;
   sea.footing={value:footingView.texture};      // after the copies: three.js cannot copy it
   function batch(geometry,capacity,surface=material) {
     // Without colours of its own a mesh would be black.
@@ -8863,6 +8870,29 @@ function makeRider(T,scene,sea,camera,volume) {
   }
   const cordBits=12;
   const rounded = batch(new T.SphereGeometry(1,16,11),(4+20+cordBits+12)*maxPeople+26*8);
+  // Spray, in two shapes: a soft patch of six triangles with a bright middle and a dark rim, for a sheet of water and for the
+  // mist, and a handful of drops of mixed size that are laid and stretched together. Each adds its own light and covers as
+  // much of what is behind it (a screen blend), so none of them has an edge, they need no order, and one that fades is
+  // simply dark. They have no place in the mirror, the depth and the picture of what is under water, see simplified().
+  Object.assign(misty,{transparent:true,depthWrite:false,forceSinglePass:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcColorFactor});
+  function flecks(spots,sides,capacity) {
+    const g=new T.BufferGeometry(), xyz=[], faces=[], n=sides+1;
+    spots.forEach(([x,y,r,tall],k)=>{
+      xyz.push(x,y,0);
+      for (let i=0;i<sides;i++) { const a=2*Math.PI*i/sides; xyz.push(x+r*Math.sin(a),y+r*tall*Math.cos(a),0); faces.push(n*k,n*k+1+i,n*k+1+(i+1)%sides); }
+    });
+    g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+    g.setAttribute('normal',new T.Float32BufferAttribute(spots.flatMap(()=>Array(n).fill([0,0,1]).flat()),3));
+    g.setAttribute('color',new T.Float32BufferAttribute(spots.flatMap(()=>[1,1,1,...Array(3*sides).fill(0)]),3));
+    g.setIndex(faces);
+    const mesh=batch(g,capacity,misty);
+    mesh.renderOrder=1;
+    return mesh;
+  }
+  const mist=flecks([[0,0,1,1]],6,1500), drops=flecks(Array.from({length:24},(_,i)=>{
+    const a=2.4*i, r=((i+.5)/24)**.7;
+    return [r*Math.sin(a),r*Math.cos(a),.03+.12*hashed(i+.3)**4,1.2+.8*hashed(i+.7)];
+  }),5,2100);
   // Limbs as stations from the upper joint to the lower one: position,
   // radius and how far the muscle leans to the front, in metres for a limb
   // of the given length. Neighbours share the radius of their joint, so a
@@ -8998,7 +9028,8 @@ function makeRider(T,scene,sea,camera,volume) {
     full[at]=g;
     idle(next);
   });
-  function simplified(low) {
+  function simplified(low,dry=low) {
+    for (const mesh of [mist,drops]) mesh.visible=!dry && mesh.count>0;
     for (let i=0;i<limbs.length;i++) limbs[i].geometry=(low ? coarse : full)[i];
   }
   // Cross-sections from tail to nose, metres: place, half-width, half-thickness and lift. A shortboard with a squash tail and
@@ -9118,7 +9149,7 @@ function makeRider(T,scene,sea,camera,volume) {
   const woven=new Set([...shirts,...trousers,leather]);
   const rail = new T.Color(.94,.85,.55);
   const point = (x,y,z) => new T.Vector3(x,y,z), at3=p=>point(p.x,p.y,p.z);
-  const loose = new T.Matrix4(), pivot = new T.Matrix4(), foam = new T.Color(.94,1.04,1.07);
+  const loose = new T.Matrix4(), pivot = new T.Matrix4(), foam = new T.Color(1.03,1.04,1.05);
   const mirrorPose=new T.Matrix4().makeScale(-1,1,1);
   // Suits are black, or have a panel in one of these. Learners rent a bright shirt over it.
   const panels=[[.045,.065,.085],[.10,.16,.30],[.045,.065,.085],[.30,.31,.33],[.09,.27,.27],[.045,.065,.085],[.34,.09,.13],[.20,.17,.32]].map(c=>new T.Color(...c));
@@ -9242,8 +9273,8 @@ function makeRider(T,scene,sea,camera,volume) {
     // Who looks through the camera does not see his own head.
     if (person!==eyes) {
       part(neck.clone().lerp(at3(head),.02),.066*(female ? .87 : 1),.046,.066*(female ? .87 : 1),wear('neck'),collars);
-      const [turned,tilt]=joints.gaze, small=female ? .955 : 1;
-      bone.rotation.set(tilt,turned,0,'YXZ');
+      const [turned,tilt,roll=0]=joints.gaze, small=female ? .955 : 1;
+      bone.rotation.set(tilt,turned,roll,'YXZ');
       part(head,...skin.build.map(v=>v*small),skin,heads);
       if (person.hair && !distant) drawHair(joints,swing,person.hair);
     }
@@ -9729,13 +9760,16 @@ function makeRider(T,scene,sea,camera,volume) {
     return {x:a.x+vx*(line.end==='straight' ? .5*(1-Math.exp(-e/.5)) : glide),z:a.z+vz*glide*(line.end==='straight' ? .9 : 1),
       yaw:line.end==='kick' ? mixed(yaw,line.way*2.75,softly(e,0,1.35)) : line.end==='straight' ? yaw*(1-softly(e,0,1))+line.way*2.4*softly(e,2.9,4.4) : yaw+line.way*1.1*softly(e,0,2.5)};
   }
-  // The board points the way it moves over the ground. Out of the sprint it swings round with the first turn.
+  // The board points the way it moves over the water of the face, see rideLine, and a crest that comes in at an angle turns
+  // the face with it. Out of the sprint it swings round with the first turn.
   function headingAt(turn,t) {
-    const h=.06, u=clamp(t,h,turn.line.time-h), a=onWave(turn,u-h), b=onWave(turn,u+h), yaw=Math.atan2(b.x-a.x,Math.max(.4,b.z-a.z));
-    return mixed(Math.atan2(turn.line.way*turn.slant,1),yaw,softly(t,0,.6));
+    const {line,slant,pops,wave,x0}=turn, u=clamp(t,0,line.time), {x,yaw}=lineAt(line,u), at=x+x0-line.points[0].x, h=2;
+    const slope=(crestLine(at+h,pops+u,wave)-crestLine(at-h,pops+u,wave))/(2*h);
+    return mixed(Math.atan2(line.way*slant,1),yaw+clamp(Math.atan(slope),-.6,.6),softly(t,0,.6));
   }
-  // How far the board leans into its turn, before the slope of the face is added.
-  const leanAt=rate=>-clamp(Math.atan(1.05*Math.hypot(sea.omega.value/sea.k.value,3)*rate/9.81),-.85,.85);
+  // How far the board leans into its turn, before the slope of the face is added: more the faster he goes, `pace` in metres
+  // per second over the water, and never further than a rail can hold.
+  const leanAt=(rate,pace=5)=>-1.1*Math.tanh(Math.atan(1.05*pace*rate/9.81)/1.1);
   // For the cinema: everybody who stands up on a wave between two times and stays on it for a while, best first.
   function ridesOf(route,from,to) {
     noteSea();
@@ -9758,7 +9792,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const {line}=turn, {pop}=line, whereIs=t=>t<0 ? paddling(turn,pops+t) : afterRide(turn,t), p=whereIs(t), inside=clamp(t,0,line.time);
     const yaw=p.yaw ?? headingAt(turn,t), rate=(headingAt(turn,inside+.24)-headingAt(turn,inside-.24))/.48, e=t-line.time;
     const near=[-.9,-.45,0,.45,.9].map(s=>whereIs(t+s)), mean=k=>near.reduce((sum,q)=>sum+q[k],0)/5, x=mean('x');
-    return {way:line.way,x:p.x,z:p.z,yaw,calm:{x,z:riderZ(sea,x,mean('z'))},stands:smooth(t,.25*pop,1.1*pop)*(1-smooth(e,0,.8)),bank:leanAt(rate)*softly(t,.5*pop,pop+.3)*(1-smooth(e,0,.8))};
+    return {way:line.way,x:p.x,z:p.z,yaw,calm:{x,z:riderZ(sea,x,mean('z'))},stands:smooth(t,.25*pop,1.1*pop)*(1-smooth(e,0,.8)),bank:leanAt(rate,lineAt(line,inside).pace)*softly(t,.5*pop,pop+.3)*(1-smooth(e,0,.8))};
   }
   function turnAt(route,base,clock) {
     const period=tau/sea.omega.value, block=Math.floor(((clock+blockLead)/period)/blockWaves), plan=plansOf(route,block), end=(block+1)*blockWaves*period-blockLead;
@@ -9791,38 +9825,48 @@ function makeRider(T,scene,sea,camera,volume) {
   function wavePose(turn,t,clock) {
     const {line}=turn, {skill,seed,goofy:right}=person, kind=boardKinds[person.kind], toes=right ? 1 : -1;
     const yaw=headingAt(turn,t), rateAt=t=>(headingAt(turn,t+.24)-headingAt(turn,t-.24))/.48, rate=rateAt(t);
-    const steady=softly(t,line.pop*.7,line.pop+.5), toe=toes*Math.tanh(.8*rate)*steady, soon=toes*(headingAt(turn,t+.34)-yaw)*steady;
-    const {lift,dlift}=lineAt(line,Math.min(t,line.time));
+    const steady=softly(t,line.pop*.7,line.pop+.5);
+    const {dlift}=lineAt(line,Math.min(t,line.time));
     if (lies()) {
       // The weight goes ahead before he gets faster, and back to wait for the wave.
       const paceAt=t=>line.way*lineAt(line,clamp(t,0,line.time)).dx, trim=steady*clamp(.45*(paceAt(t+.45)-paceAt(t-.15))-.35*dlift,-1,1);
       return {yaw,rate,trim,pose:pronePose({way:line.way,lean:Math.tanh(.55*rate)*steady,trim,look:clamp(line.way*1.0-yaw,-.9,.9)*steady+.10*Math.sin(.9*t+seed),skill,seed,clock})};
     }
-    const land=softly(t,.4*line.pop,.75*line.pop)*(1-softly(t,line.pop+.10,line.pop+1.1));
-    // Low through the foot of the turn, tall on the way up, loose at the lip.
-    // Between the turns the legs keep pumping for speed, the shoulders a beat ahead of them. No two of them have the same rhythm.
-    const pumping=steady*(1-Math.abs(toe))*smooth(skill,.45,.85), round=tau*t/(2.1+.3*Math.sin(seed))+seed+.4*Math.sin(.7*t), squat=.06*pumping*Math.sin(round), open=.09*pumping*Math.sin(round+1.1);
-    const crouch=.55+.03*(1-skill)+squat+.36*Math.tanh(.8*Math.abs(rate))*(.5+.5*skill)+.30*land-.16*clamp(dlift,-1,1)-.10*softly(lift,.6,.9);
-    const look=clamp(-toes*(line.way*1.2-yaw),-1.3,.85);
-    return {yaw,rate,pose:ridePose({...kind,crouch,toe,coil:clamp(-1.15*soon,-.8,1)+open,trail:toes*Math.tanh(.4*rateAt(t-.18)),look:look+.08*steady*Math.sin(.6*t+seed),backside:line.way*toes<0 ? steady : 0,sweep:.5*pumping*Math.sin(round+.6),skill,seed,clock,wobble:1-skill+.4*land})};
+    const land=softly(t,.4*line.pop,.75*line.pop)*(1-softly(t,line.pop+.10,line.pop+1.1)), w=weightAt(line,t,person), limit=(v,most)=>most*Math.tanh(v/most);
+    // Where the board will point a moment from now, + over the toes. The eyes are there first, then the front arm and the
+    // shoulders, then the hips, and the board comes last.
+    const ahead=s=>toes*[-.08,0,.08].reduce((sum,d)=>sum+Math.sin(.5*(headingAt(turn,t+s+d)-yaw)),0)*2/3*steady, face=toes*line.way, sure=.35+.65*smooth(skill,.3,.85);
+    const open=s=>{ const v=-1.35*sure*ahead(s)+.75*face*w.back; return v>0 ? limit(v,1.6) : limit(v,1.05); };
+    const toe=toes*Math.tanh(.8*rateAt(t+.05))*steady, beyond=-toes*2*Math.sin(.5*(line.way*1.3-yaw));
+    // Down the line, and up to the lip or down to the foot as soon as the turn is on its way.
+    const look=limit(-1.1*sure*ahead(.55)+(1.1-.65*sure)*beyond*(1-w.back),1.5);
+    // The drop takes the weight to the front foot. Learners never quite leave the back one.
+    const fore=clamp(w.fore+.45*steady*clamp(-.8*dlift,-.5,1)*sure-.45*(1-smooth(skill,.2,.6)),-1,1);
+    const crouch=.42+.06*skill+(w.press<0 ? .55 : .36)*w.press+.04*Math.abs(toe)+.26*land;
+    return {yaw,rate,fore:fore*steady,pose:ridePose({...kind,crouch,toe,fore:fore*steady,drive:w.drive,coil:open(.30),hips:open(.17),trail:toes*Math.tanh(.4*rateAt(t-.18)),swing:face>0 ? w.thrown-.7*w.wound : .4*w.wound-w.thrown,
+      look,tilt:.14*w.thrown-.20*w.low,aim:look,dip:w.low,level:.6*toes*leanAt(rate)*steady,backside:face<0 ? steady : 0,skill,seed,clock,wobble:1-skill+.4*land})};
   }
   function drawTurn(turn,i,clock) {
     const t=clock-turn.pops, {line}=turn, {pop}=line, e=t-line.time, {skill,seed}=person, right=person.goofy;
     const at=afterRide(turn,t);
     anchor.set(at.x,0,at.z);
     figure(at.x,at.z,48);
-    if (t>.4*pop && e<2) wakesOf.push([at.x,at.z,at.yaw ?? headingAt(turn,t),smooth(t,.4*pop,pop)*(1-smooth(e,0,line.end==='straight' ? 2.4 : .5))]);
+    // The sea draws the foam right behind the board. Everything that flies is in spray().
+    spray(turn,t);
+    if (t>.4*pop && e<2) wakesOf.push([at.x,at.z,at.yaw ?? headingAt(turn,t),.30*smooth(t,.4*pop,pop)*(1-smooth(e,0,line.end==='straight' ? 2.4 : .5))]);
     goofy=right;
     // Mirrored for a goofy foot, which makes the left arm the right one: half a stroke on.
     const lying=()=>lyingPose({phase:strokes(clock)+sprinted(t)+.5*right,effort:1-smooth(t,0,.2),sprint:1-smooth(e,0,1),skill,seed});
-    const ridden=wavePose(turn,Math.min(t,line.time),clock), lean=leanAt(ridden.rate);
+    const ridden=wavePose(turn,Math.min(t,line.time),clock), lean=leanAt(ridden.rate,lineAt(line,Math.min(t,line.time)).pace);
     const kind=boardKinds[person.kind], getUp=(to,u)=>lies() ? slideUp(lying(),to,u) : popUp(lying(),to,u,{skill,...kind});
     let yaw=ridden.yaw, stood=getUp(ridden.pose,mixed(-.3,1.05,Math.min(t,line.time)/pop)), bank=lean*softly(t,.5*pop,pop+.3), pose;
     const bend=clamp(-.25*ridden.rate,-.4,.4)+.06*Math.sin(3*t+seed);
     // Before the feet are down the board carries only a body, and rides deeper.
     const planing=smooth(t,0,pop)*(1-smooth(e,1,line.end==='straight' ? 3.4 : 3));
-    anchor.y=-draught()*(1-planing);
-    dive.set(0,lies() ? mixed(sternDown,.03-.07*ridden.trim,planing) : 0);
+    // At speed it skims on top, which also keeps it out of the facets of the sea: those lie a little above a hollow face.
+    anchor.y=mixed(-draught(),.09,planing);
+    // The nose comes up a little under weight on the tail, and goes down with it on the front foot.
+    dive.set(0,lies() ? mixed(sternDown,.03-.07*ridden.trim,planing) : (ridden.fore<0 ? -.13 : -.01)*ridden.fore*(1-smooth(e,0,.5)));
     if (turn.spill) {
       const gone=smooth(e,-.5,0);
       stood=losing(stood,turn.spill,gone);
@@ -9839,15 +9883,14 @@ function makeRider(T,scene,sea,camera,volume) {
         let back;
         if (lies()) back=pronePose({way:line.way,lean:.8*line.way*over,trim:-over,skill,seed,clock});
         else {
-          back=ridePose({...kind,crouch:.62,coil:-.3*line.way*(right ? 1 : -1),toe:0,look:0,skill,seed,clock,wobble:.3});
-          back.hip=plus(back.hip,vec(0,0,-.16),over); back.collar=plus(back.collar,vec(0,.03,-.12),over);
+          back=ridePose({...kind,crouch:.62,fore:-.95*over,coil:-.3*line.way*(right ? 1 : -1),look:0,skill,seed,clock,wobble:.3});
           back.hands=back.hands.map(h=>plus(h,vec(0,.16,0),over));
         }
         pose=getUp(between2(stood,back,smooth(e,0,.45)),1.4-1.7*smooth(e,1.0,3.0));
       } else if (line.end==='straight') {
         bank*=1-smooth(e,0,.5);
         const low=lies() ? pronePose({way:line.way,trim:-.5+.2*Math.sin(5*e),lean:.15*Math.sin(4*e),skill,seed,clock,rough:1})
-          : ridePose({...kind,crouch:.85+.12*Math.sin(9*e),toe:.1*Math.sin(5*e),look:0,skill:.6*skill,seed,clock,wobble:1.2});
+          : ridePose({...kind,crouch:.85+.06*Math.sin(5*e),fore:-.4,toe:.06*Math.sin(3*e),look:0,skill:.6*skill,seed,clock,wobble:1.2});
         pose=getUp(between2(stood,low,smooth(e,0,.6)),1.4-1.7*smooth(e,1.9,3.5));
       } else {
         fallOff(turn,e,clock,stood,bank,bend);
@@ -9910,31 +9953,182 @@ function makeRider(T,scene,sea,camera,volume) {
     }
     drawCord(cord,(q.caught ? smooth(e,plan.from,plan.from+.4) : 1)*(1-smooth(e,plan.end-.5,plan.end)));
   }
-  // Water thrown up where the body goes in, falling back in an arc.
+  // ---------- spray ----------
+  // The water under a place at a time, as the shaders have it (unfolded()) but without lip, ripples and chop: how high it
+  // is, and where the displaced point lies.
+  function waterAt(x,z,time,out) {
+    const phase=boardPhase(x,z,time), {height,breaking}=sectionAt(x,-z,time,tau*Math.round(phase/tau)), c=Math.cos(phase), c2=2*c*c-1;
+    out.x=x;
+    out.y=.5*height*(c+.18*c2+.05*c*(2*c2-1))/1.05;
+    out.z=riderZ(sea,x,z)+orbitalTravel(height,breaking)*Math.sin(phase)*direction.y+.5*height*breaking*(.26*c+.19*Math.max(0,c)**4);
+    return out;
+  }
+  // Drops fly in a frame that stands upright and looks at the beach, whichever way the board points: its heading is 0, and
+  // a calm of .664 takes the last slope out of it (`most` in the shader). Its middle lies on the water under the anchor.
+  const here={x:0,y:0,z:0}, fore={x:0,y:0,z:0}, air={column:0,eye:[0,0,0],light:[0,1,0],glow:1,thin:0,blow:[0,0]};
+  function inAir() {
+    const {position:eye}=camera, sun=sea.sunDir.value, direct=sea.directSun.value, tint=sea.sceneTint.value, {x:wx,y:wz}=sea.windVelocity.value;
+    waterAt(anchor.x,anchor.z,sea.clock.value,here);
+    air.column=footingOf(anchor.x,anchor.z,0)+.664;
+    const [x,y,z]=air.eye=[eye.x-here.x,eye.y-here.y,eye.z-here.z], far=Math.hypot(x,y,z) || 1, behind=(x*sun.x+y*sun.y+z*sun.z)/far, turn=.8*Math.max(0,behind);
+    // Light goes round and through so fine a spray: it is lit as if it faced the sun, and shines when that stands behind
+    // it. With the sun in the back of the camera it is turned a little, or every drop would be a mirror.
+    const n=[sun.x-turn*x/far,sun.y-turn*y/far+.35,sun.z-turn*z/far], l=Math.hypot(...n) || 1;
+    air.light=n.map(v=>v/l);
+    // Many layers over each other would end at white in any light. So in the dusk, `lit` being how bright one of them is
+    // (daylight() in the shader), each counts less.
+    const lit=clamp(Math.sqrt(tint[11].x*(.66*tint[6].y)**2+tint[11].y*direct*(.66*tint[5].y)**2),.08,.95);
+    air.glow=-Math.log(1-.95*lit)/(3*lit)*(1+.4*direct*Math.max(0,-behind)**3);
+    air.thin=.75*pixel;
+    air.blow=[.6*wx,.6*wz];
+  }
+  // One patch of water in the air, or a handful of drops: place and speed in that frame, radius, how much of the light
+  // behind it it takes, 0 to 1, how far its flight draws it out, and how it is laid. Thinner than a pixel it is drawn as
+  // wide as one, but fainter.
+  function fleck(x,y,z,vx,vy,vz,r,much,mesh=mist,drawn=.011/r,laid=0) {
+    const i=mesh.count;
+    if (much<.004 || i>=mesh.instanceMatrix.count) return;
+    const [ex,ey,ez]=air.eye, dx=ex-x, dy=ey-y, dz=ez-z, far=Math.sqrt(dx*dx+dy*dy+dz*dz) || 1;
+    // The part of the way across the view, and the side of the streak square to both.
+    const along=(vx*dx+vy*dy+vz*dz)/(far*far);
+    let ax=vx-along*dx, ay=vy-along*dy, az=vz-along*dz, fast=Math.sqrt(ax*ax+ay*ay+az*az);
+    if (fast<1e-3) { ax=-dx*dy; ay=dx*dx+dz*dz; az=-dz*dy; fast=Math.sqrt(ax*ax+ay*ay+az*az) || 1; ax/=fast; ay/=fast; az/=fast; fast=0; }
+    else { ax/=fast; ay/=fast; az/=fast; }
+    const wide=Math.max(r,air.thin), long=wide+r*drawn*fast, shade=much*Math.min(1,r/wide)*r*(1+drawn*fast)/long*air.glow;
+    const sx=(ay*dz-az*dy)/far*wide, sy=(az*dx-ax*dz)/far*wide, sz=(ax*dy-ay*dx)/far*wide, m=mesh.instanceMatrix.array, o=16*i, [nx,ny,nz]=air.light, c=Math.cos(laid), s=Math.sin(laid);
+    m[o]=c*sx+s*ax*long; m[o+1]=c*sy+s*ay*long; m[o+2]=c*sz+s*az*long; m[o+3]=0;
+    m[o+4]=c*ax*long-s*sx; m[o+5]=c*ay*long-s*sy; m[o+6]=c*az*long-s*sz; m[o+7]=0;
+    m[o+8]=nx; m[o+9]=ny; m[o+10]=nz; m[o+11]=0;
+    m[o+12]=x; m[o+13]=y; m[o+14]=z; m[o+15]=1;
+    const rgb=mesh.instanceColor.array, {foot,duck}=mesh.geometry.attributes;
+    rgb[3*i]=foam.r*shade; rgb[3*i+1]=foam.g*shade; rgb[3*i+2]=foam.b*shade;
+    foot.array[2*i]=air.column; foot.array[2*i+1]=0;
+    // Without gloss its brightness is its colour and nothing else.
+    duck.array.fill(0,4*i,4*i+4);
+    mesh.count=i+1;
+  }
+  // What each move throws: how much, and as shares of its speed how far up and away from the middle of the turn.
+  const throws={top:[1,1,.62],cutback:[1,.95,.72],bottom:[.85,.42,.68],pump:[.45,.40,.60],trim:[.3,.3,.5]};
+  // The board of a ride at the k-th twentieth of a second: where it was, its speed, and what it tears off the water. Each
+  // moment is worked out once and kept with the ride, as long as the sea stays the same.
+  const beat=.05;
+  function passed(turn,k) {
+    if (turn.passed?.state!==seaState) turn.passed={state:seaState,places:new Map(),moments:new Map()};
+    const {line,pops}=turn, {places,moments}=turn.passed;
+    const place=k=>{
+      let p=places.get(k);
+      if (!p) {
+        const t=Math.max(0,beat*k), q=afterRide(turn,t), yaw=q.yaw ?? headingAt(turn,t), s=Math.sin(yaw), c=Math.cos(yaw);
+        p=waterAt(q.x,q.z,pops+t,{});
+        waterAt(q.x-.75*s,q.z-.75*c,pops+t,fore);
+        // From the middle to the tail, a metre along the water.
+        const l=Math.hypot(fore.x-p.x,fore.y-p.y,fore.z-p.z) || 1;
+        Object.assign(p,{yaw,rest:[q.x-.8*s,q.z-.8*c],aft:[(fore.x-p.x)/l,clamp((fore.y-p.y)/l,-.65,.65),(fore.z-p.z)/l]});
+        places.set(k,p);
+      }
+      return p;
+    };
+    let m=moments.get(k);
+    if (m) return m;
+    const p=place(k), a=place(k-1), b=place(k+1), t=beat*k, e=t-line.time, rate=(place(k+2).yaw-place(k-2).yaw)/(4*beat);
+    const v=[b.x-a.x,b.y-a.y,b.z-a.z].map(d=>d/(2*beat)), speed=Math.hypot(...v), kind=moveAt(line,clamp(t,0,line.time-.01))?.kind, [hard,up,out]=throws[kind] ?? throws.trim;
+    // The harder the board is pressed round, the more water has to leave: speed times yaw rate is that push. Under the lip
+    // it goes up, lower on the face it stays low and wide. Who learns only slides.
+    const push=smooth(speed*Math.abs(rate)/9.81,.12,1.9), high=kind==='bottom' ? 1 : mixed(.5,1,smooth(lineAt(line,clamp(t,0,line.time)).lift,.4,.85));
+    m={...p,v,side:-Math.tanh(4*rate),much:hard*push*mixed(.68,1,smooth(line.height,.6,2))*smooth(turn.base.who.skill,.25,.45)*smooth(t,.6*line.pop,line.pop+.2)*(1-smooth(e,0,.4))*smooth(speed,1,3.5),
+      up:up*high,out:out*(1.5-.5*high),rail:kind==='bottom' ? 1 : 0};
+    moments.set(k,m);
+    return m;
+  }
+  // Smooth noise over the sheet, 0 to 1. Drawn by lot once, as this runs for every drop.
+  const lots=Float32Array.from({length:4096},(_,i)=>hashed(i+.5)), lot=n=>lots[n&4095];
+  const uneven=(x,y)=>{
+    const i=Math.floor(x), j=Math.floor(y), k=i+571*j, p=x-i, q=y-j, u=p*p*(3-2*p), v=q*q*(3-2*q), a=lot(k), b=lot(k+571);
+    return (a+(lot(k+1)-a)*u)*(1-v)+(b+(lot(k+572)-b)*u)*v;
+  };
+  // The spray of a ride, `t` seconds after its start. The rail and the tail shed a sheet of water, and every part of it flies
+  // on from where and how fast the board was when it left, slowed by the air and pulled down. Neighbours fly alike, which is
+  // what makes it a fan. Where it is thrown unevenly it grows fingers and tears: first a film (0), then drops (1), and what
+  // is finest hangs in the wind as mist (2). `each` is how many of them leave in a beat.
+  const each=[50,57.5,5.5], lasts=[.45,1.15,1.7], trackFor=2.6;
+  function spray(turn,t) {
+    const {line}=turn;
+    if (pixel>.14 || t<.3*line.pop || t>line.time+.5+trackFor || lies() && pixel>.05) return;
+    inAir();
+    const reach=tailOf(boardKinds[person.kind]), fewer=clamp(.016/pixel,.12,1), bigger=1/Math.sqrt(fewer), seed=turn.wave*.37+person.seed, [wx,wz]=air.blow;
+    const fling=(n,kind,k,a,b)=>{
+      // Not quite evenly one after the other, or the sheet would show a weave.
+      const w=Math.min(1,(n+lot(n))/each[kind]-k), left=beat*(k+w), age=t-left;
+      if (age<=0) return;
+      const much=a.much+(b.much-a.much)*w, luck=(n*.7548777+seed)%1;
+      // Far off fewer and larger ones do. Whoever is left out fades, so that nothing jumps when the camera comes closer.
+      const there=clamp(6*((.05+1.1*Math.sqrt(much))*fewer-luck),0,1)*smooth(much,.02,.12);
+      if (there<=0) return;
+      const life=lasts[kind]*(.35+.65*Math.sqrt(much))*(.6+.4*((n*.8191725+.1)%1));
+      if (age>life) return;
+      // Where on the edge it left, 0 near the front foot and 1 at the tail, and how evenly.
+      const from=(n*.61803399+.5*lot(3*n+1)+seed)%1, j1=(n*.5698403+.3)%1-.5, j2=(n*.6710436+.7)%1-.5, j3=(n*.5497005+.4)%1, loose=[.05,.20,.42][kind];
+      const broad=uneven(8*left+seed,1.7*from), fine=uneven(13*left,11*from+9+seed), u=age/life;
+      const at=k=>a[k]+(b[k]-a[k])*w, yaw=at('yaw'), s=Math.sin(yaw), c=Math.cos(yaw), rail=at('rail'), blend=i=>a.v[i]+(b.v[i]-a.v[i])*w, aft=i=>a.aft[i]+(b.aft[i]-a.aft[i])*w;
+      // A bottom turn peels it off the buried rail on the inside, all else throws it off the tail on the outside.
+      const way=at('side')*(1-2*rail), back=reach*mixed(.25+.72*from,-.1+1.05*from,rail), off=.22*(1-.45*from)*way;
+      const fast=(1.1+5.7*much)*(.45+.55*from)*(.50+.55*broad+.42*fine)*(1+loose*j1)*(kind===2 ? .85 : 1);
+      const up=fast*at('up')*(1+loose*j2), out=fast*at('out')*way*(1.15-.3*from-loose*j2), keep=.45;
+      const vx=keep*blend(0)+out*c+loose*j2*fast*s, vy=Math.max(-.3,keep*blend(1))+up, vz=keep*blend(2)-out*s+loose*j2*fast*c;
+      // The air stops what is fine within a metre or two, the heavy water hardly.
+      const slow=[1.4,.45+1.1*j3*j3,.28][kind], gone=Math.exp(-age/slow), run=slow*(1-gone), fall=kind===2 ? 2.2 : 9.81;
+      const x=at('x')+aft(0)*back+off*c+wx*age+(vx-wx)*run-here.x, z=at('z')+aft(2)*back-off*s+wz*age+(vz-wz)*run-here.z, y=at('y')+aft(1)*back+.02+(vy+fall*slow)*run-fall*slow*age-here.y;
+      const fx=wx+(vx-wx)*gone, fy=(vy+fall*slow)*gone-fall*slow, fz=wz+(vz-wz)*gone, fade=there*(1-u)*Math.min(1,2*(1-u));
+      if (kind===0) fleck(x,y,z,fx,fy,fz,(.022+.11*age+.02*j3)*bigger,(.5+.6*fine)*fade*smooth(fine+.38-1.1*u,0,.3),mist,.6);
+      else if (kind===1) fleck(x,y,z,fx,fy,fz,(.06+.26*age)*(.6+.8*j3)*bigger,1.3*fade*smooth(age,0,.05)*mixed(1,fine,.5),drops,.20,6.3*luck);
+      else fleck(x,y,z,.5*fx,.5*fy,.5*fz,(.08+.38*much*Math.sqrt(u)+.1*j3)*bigger,.13*fade*smooth(age,0,.15),mist,.1);
+    };
+    for (let k=Math.floor(t/beat);k>=0 && t-beat*(k+1)<lasts[2];k--) {
+      const a=passed(turn,k), b=passed(turn,k+1);
+      if (Math.max(a.much,b.much)>.02) for (const kind of [0,1,2]) if (t-beat*(k+1)<lasts[kind]) for (let n=Math.ceil(k*each[kind]);n<(k+1)*each[kind];n++) fling(n,kind,k,a,b);
+    }
+    // What a turn has churned stays on the water where the tail went, a white track that the wave carries up and away.
+    if (pixel<.05) for (let k=Math.floor(t/beat);k>0 && t-beat*k<trackFor;k--) {
+      const {much,v,rest:[x,z]}=passed(turn,k), old=t-beat*k, white=Math.sqrt(much)*(1-old/trackFor)*smooth(old,0,.15);
+      if (white<.04) continue;
+      waterAt(x,z,sea.clock.value,fore);
+      for (let j=0;j<6;j++) { const a=hashed(k+.17*j)-.5, b=hashed(k+.13*j+.5)-.5; fleck(fore.x-here.x+(.35+.3*old)*a,fore.y-here.y+.03,fore.z-here.z+(.35+.3*old)*b,v[0],0,v[2],.07+.05*(a+b),(j%2 ? 1.2 : .4)*white,j%2 ? drops : mist,.35,j%2*6.3*a); }
+    }
+  }
+  // From the frame of the board into that of the spray, for what the water does around a body.
+  function besides(x,z) {
+    const s=Math.sin(angles.x), c=Math.cos(angles.x), side=goofy ? -x : x, wx=c*side+s*z, wz=c*z-s*side;
+    waterAt(anchor.x+wx,anchor.z+wz,sea.clock.value,fore);
+    return [wx,fore.y-here.y,wz,s,c];
+  }
+  // Water thrown up where the body goes in: a crown that tears into drops and falls back in an arc.
   function splash(after,turned,x,z) {
-    if (after>0 && after<1) for (let j=0;j<26;j++) {
-      const u=(.5+.75487766*j)%1, v=(.25+.56984029*j)%1, fast=1.1+2.7*v, age=after-.16*u, y=age*(fast-4.905*age);
-      if (age<=0 || y<=0) continue;
-      const a=2.4*j+turned, r=.12+(.3+1.2*u)*age, drop=(.007+.012*(1-v))*smooth(age,0,.045)*smooth(y,0,.09);
-      if (drop<.001) continue;
-      bone.quaternion.setFromUnitVectors(vertical,point(Math.sin(a),fast-9.81*age,Math.cos(a)).normalize());
-      part(point(x+r*Math.sin(a),y,z+r*Math.cos(a)),drop,drop*(1+Math.abs(fast-9.81*age)),drop,foam,rounded,.93);
+    if (after<=0 || after>=1.1 || pixel>.08) return;
+    inAir();
+    const [px,py,pz]=besides(x,z);
+    for (let j=0;j<150;j++) {
+      const u=(.5+.75487766*j)%1, v=(.25+.56984029*j)%1, finger=j%17, a=2.4*finger+turned+.22*(u-.5), tall=.55+.45*((finger*.618)%1);
+      const puff=j%10===0, fast=(1.0+3.1*v)*tall, age=after-.22*u, out=(.25+1.1*(1-v)+.35*u)*tall, y=age*(fast-4.905*age);
+      if (age<=0 || y<-.05) continue;
+      const fade=smooth(age,0,.04)*smooth(y,-.05,.10)*(1-smooth(after,.6,1.1)), r=.16+out*age;
+      fleck(px+r*Math.sin(a),py+y,pz+r*Math.cos(a),out*Math.sin(a),fast-9.81*age,out*Math.cos(a),puff ? .07+.20*age : .004+.009*u*u*u,(puff ? .22 : .8)*fade);
     }
   }
   // What a hand throws up when it goes in, and the fins of a bodyboarder all the time. `phase` counts strokes, `hard` how
   // much is put into them.
   function dabble({shoulders,feet},phase,hard) {
-    if (pixel>.02 || hard<.2 || rounded.count+24>rounded.instanceMatrix.count) return;
+    if (pixel>.02 || hard<.2) return;
+    inAir();
     const jump=(place,age,j,most)=>{
-      const v=(.5+.75487766*j)%1, a=2.4*j, fast=(.5+.9*v)*most, y=age*(fast-4.905*age), drop=(.005+.006*(1-v))*smooth(y,0,.03);
-      if (drop<.001) return;
-      bone.quaternion.identity();
-      part(plus(at3(place),point((.05+.5*v*age)*Math.sin(a),y,(.05+.5*v*age)*Math.cos(a)-1.2*age)),drop,1.5*drop,drop,foam,rounded,.93);
+      const v=(.5+.75487766*j)%1, w=(.2+.56984029*j)%1, a=2.4*j, fast=(.4+.9*v)*most, y=age*(fast-4.905*age), out=.10+.45*w, s=place[3], c=place[4];
+      if (age<=0 || y<=0) return;
+      const sx=out*Math.sin(a)-.9*s, sz=out*Math.cos(a)-.9*c;
+      fleck(place[0]+sx*age,place[1]+y,place[2]+sz*age,sx,fast-9.81*age,sz,.003+.005*w*w*w,.75*smooth(y,0,.05));
     };
     for (const i of [0,1]) {
-      const beat=phase+.5*i, age=(beat-Math.floor(beat))/(.65+.33*hard), n=Math.floor(beat);
-      if (age<.6) for (let j=0;j<7;j++) jump(vec(shoulders[i].x+.18*(2*i-1),-anchor.y,shoulders[i].z+.42),age-.02*j,j+5*n,.7+.9*hard);
-      if (lies()) for (let j=0;j<5;j++) { const k=1.7*sea.clock.value+.2*j+.5*i, n=Math.floor(k); jump(vec(feet[i].x,-anchor.y,feet[i].z),(k-n)/1.7,j+7*n,1.2+.8*hard); }
+      const beat=phase+.5*i, n=Math.floor(beat), age=(beat-n)/(.65+.33*hard);
+      if (age<.6) { const at=besides(shoulders[i].x+.18*(2*i-1),shoulders[i].z+.42); for (let j=0;j<22;j++) jump(at,age-.007*j,j+5*n,.7+.9*hard); }
+      if (lies()) { const at=besides(feet[i].x,feet[i].z); for (let j=0;j<18;j++) { const k=1.7*sea.clock.value+j/18+.5*i, n=Math.floor(k); jump(at,(k-n)/1.7,j+7*n,1.2+.8*hard); } }
     }
   }
   // Somebody who learns, in the white water. The board is the frame, whoever stands beside it is drawn around it.
@@ -12406,8 +12600,12 @@ function oceanScene(T, canvas, opened, createRenderer) {
       if (near>0) { seaGrid.suit(camera.position.distanceTo(riderAt.set(focus.x,floor,focus.z))); plumb(); }
       reflectCoast(focus,floor,near);
       // From above, a 20 cm limb at this distance spans at most 2.5 px.
-      if (near>0) simplified(camera.position.y>10+.04*rows*camera.projectionMatrix.elements[5]);
-      if (near>0) lookUnder(share);
+      if (near>0) {
+        const small=camera.position.y>10+.04*rows*camera.projectionMatrix.elements[5];
+        simplified(small,true);
+        lookUnder(share);
+        simplified(small);
+      }
       paint=()=>{
       // Crossfade the two scales without interleaving their depth buffers.
       const swung=shot.eye.distanceTo(camera.position), turned=shot.turn.angleTo(camera.quaternion);
