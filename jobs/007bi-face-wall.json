@@ -1,0 +1,95 @@
+{
+ "note": "Shape builder: the wall the water mirrors (face-sea seam) on trial e2. Builds: e2 bffdad4 (before), gpu/face-sea-r7m 2524c3a (after), debug b2da3dc (R = the peel's nearness, G = the new wall term, B = the old one). Raw only, 33 views.",
+ "defaults": {
+  "build": [
+   "bffdad4d6cefed35efaa8acb0b7daee8244bc48e",
+   "2524c3a6721b99288da059c4f95f28552de4ccca",
+   "b2da3dc7e48cc7c111a7cc17e40dba4b1f61e84b"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "zavclose-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-0.5.png"
+  },
+  {
+   "name": "zavclose-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-1.5.png"
+  },
+  {
+   "name": "phone3-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "phone3/zavial.png"
+  },
+  {
+   "name": "desk-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "desk/zavial.png"
+  },
+  {
+   "name": "phone3-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "phone3/amado.png"
+  },
+  {
+   "name": "desk-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "desk/amado.png"
+  },
+  {
+   "name": "phone3-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "phone3/beliche.png"
+  },
+  {
+   "name": "desk-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "desk/beliche.png"
+  },
+  {
+   "name": "desk-beliche-low",
+   "route": "beliche?h=17",
+   "clock": "2026-12-31T17:05",
+   "size": "1440x900",
+   "out": "desk/beliche-low.png"
+  },
+  {
+   "name": "desk-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "desk/tonel.png"
+  },
+  {
+   "name": "desk-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "desk/arrifana.png"
+  }
+ ]
+}
