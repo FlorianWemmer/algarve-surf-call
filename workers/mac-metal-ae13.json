@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:52:24Z",
- "free_gb": 153,
- "gpu_now": 85,
- "gpu_10min": 53,
+ "beat": "2027-01-01T23:52:58Z",
+ "free_gb": 152,
+ "gpu_now": 72,
+ "gpu_10min": 52,
  "hold": null,
  "running": [
   {
@@ -21,18 +21,9 @@
    "id": "000-0-1-2342-lip-rhythm",
    "since": "2027-01-01T23:50:33Z",
    "stage": "pictures",
-   "done": 82,
+   "done": 87,
    "total": 87,
    "large": true,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-1-2344-cinema-shore4",
-   "since": "2027-01-01T23:50:33Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 6,
-   "large": false,
    "exclusive": false
   },
   {
@@ -48,7 +39,7 @@
    "id": "000-0-1-2348-lip-only",
    "since": "2027-01-01T23:51:54Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -57,8 +48,17 @@
    "id": "000-0-1-2350-lip-curtain",
    "since": "2027-01-01T23:52:06Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 34,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-2350-sand3",
+   "since": "2027-01-01T23:52:36Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 20,
    "large": false,
    "exclusive": false
   }
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "000-0-1-2336-reform-lull",
-   "up": 41,
+   "up": 50,
    "parts": 149
   },
   {
@@ -103,6 +103,11 @@
    "id": "000-0-0-234753-xl-lip-cav2",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "000-0-1-2344-cinema-shore4",
+   "up": 0,
+   "parts": 5
   }
  ],
  "upload_trouble": null
