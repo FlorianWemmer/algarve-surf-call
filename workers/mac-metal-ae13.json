@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T17:27:30Z",
+ "beat": "2027-01-01T17:28:03Z",
  "free_gb": 198,
- "gpu_now": 74,
- "gpu_10min": 18,
+ "gpu_now": 88,
+ "gpu_10min": 19,
  "hold": null,
  "running": [
   {
    "id": "007aan8-tube-cuts",
    "since": "2027-01-01T17:26:55Z",
    "stage": "pictures",
-   "done": 36,
+   "done": 60,
    "total": 60,
    "large": false,
    "exclusive": false
@@ -20,8 +20,8 @@
   {
    "id": "007aav4-spray-untorn-c",
    "since": "2027-01-01T17:27:13Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 19,
    "total": 19,
    "large": false,
    "exclusive": false
