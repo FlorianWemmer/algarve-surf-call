@@ -133,6 +133,11 @@ def brief(text, n=300): return " ".join(str(text).replace(str(Path.home()), "~")
 def secs(s): s = int(s); return f"{s} s" if s < 120 else f"{s // 60} min" if s < 7200 else f"{s / 3600:.1f} h"
 
 
+def point(name):
+    """A moment at which a kill would hurt most: farm_test.py ends the farm here, without warning."""
+    if ENV.get("FARM_DIE") == name: log(f"killed at: {name}"); os.kill(os.getpid(), signal.SIGKILL)
+
+
 # ---------- processes ----------
 def processes():
     out = subprocess.run(["ps", "-axo", "pid=,ppid=,command="], capture_output=True, text=True, errors="replace").stdout
@@ -374,10 +379,10 @@ class State:
     def __init__(self, farm):
         self.farm, self.mu, self.net = farm, threading.RLock(), threading.Lock(); self.cv = threading.Condition(self.mu)
         self.tip, self.files, self.docs, self.ops = None, {}, {}, []
-        self.last_push = self.last_page = -1e9; self.body = None; self.down_since = None; self.closing = False
+        self.last_push, self.last_page = 0, -1e9; self.body = None; self.down_since = None; self.closing = False
 
-    def load(self):
-        new = rev(f"origin/{STATE}")
+    def load(self, new=None):
+        new = new or rev(f"origin/{STATE}")
         with self.mu:
             if not new or new == self.tip: return
             if self.tip and ancestor(new, self.tip): return          # an older answer than what we know already
@@ -387,11 +392,15 @@ class State:
                 try: self.docs[s] = json.loads(b)
                 except ValueError: self.docs[s] = None
             self.tip, self.files = new, files
+            if len(self.docs) > 5000: now = set(files.values()); self.docs = {s: d for s, d in self.docs.items() if s in now}
 
     def refresh(self, *more):
-        """One fetch for the queue, the kit and the state."""
-        with self.net: missing = fetch(STATE, *more, timeout=120); self.load()
-        return missing
+        """One fetch for the queue, the kit and the state. Returns where they are now."""
+        with self.net:
+            fetch(STATE, *more, timeout=120); names = [f"refs/remotes/origin/{b}" for b in (STATE, *more)]
+            at = dict(l.split()[::-1] for l in git("for-each-ref", "--format=%(objectname) %(refname)", *names).decode().splitlines())
+            if names[0] in at: self.load(at[names[0]])
+        return {b: at.get(n) for b, n in zip((STATE, *more), names)}
 
     def view(self):
         with self.mu: return View(self, dict(self.files))
@@ -428,16 +437,15 @@ class State:
         return "ok"
 
     def sync(self, page):
-        with self.mu: ops = list(self.ops)
         for i in range(20):
-            with self.net: sent, ops = self.attempt(ops, page)      # nobody fetches between our look at the state and the push
-            if sent: return
+            with self.net: sent = self.attempt(page)                # nobody fetches between our look at the state and the push
+            if sent or i > 2 and not self.ops and not self.closing: return          # a status alone can wait for the next round
             time.sleep(random.random() * .1 * (i + 1))
         raise Net(f"{STATE} moves too fast")
 
-    def attempt(self, ops, page):
-        """One commit with everything that waits, on the newest state we know. (False, what is left) when somebody was quicker."""
-        with self.mu: tip, v = self.tip, self.view()
+    def attempt(self, page):
+        """One commit with everything that waits by now, on the newest state we know. False when somebody was quicker."""
+        with self.mu: tip, v, ops = self.tip, self.view(), list(self.ops)
         results = [self.apply(o, v) for o in ops]
         # A refused claim needs no push: the file's thread can go on with another one at once.
         self.settle([(o, r) for o, r in zip(ops, results) if r != "ok"]); ops = [o for o, r in zip(ops, results) if r == "ok"]
@@ -449,10 +457,10 @@ class State:
         if v.changes:
             what = ", ".join(f"{o.kind} {o.id}" for o in ops[:4]) or "status"
             new = commits([("refs/farm/state", tip, f"Farm: {what}{f' and {len(ops) - 4} more' if len(ops) > 4 else ''}", v.changes)])[0]
-            if not push(new, STATE): fetch(STATE, timeout=60); self.load(); return False, ops
-            self.load(); self.last_push = time.monotonic()
+            if not push(new, STATE): fetch(STATE, timeout=60); self.load(); return False
+            self.load(); self.last_push = time.time()
         if page: self.last_page, self.body = time.monotonic(), body
-        self.settle([(o, "ok") for o in ops]); return True, []
+        self.settle([(o, "ok") for o in ops]); return True
 
     def settle(self, pairs):
         with self.mu:
@@ -497,7 +505,7 @@ class State:
         last = sorted(((id, d) for id, d in done.items() if d.get("at")), key=lambda x: x[1]["at"], reverse=True)
         v.put("queue.json", {"updated": stamp(now), "disk_free_gb": min((w.get("free_gb", 0) for w in workers.values() if now - when(w.get("beat")) < CLAIM_TTL), default=None),
                              "workers": [{k: w.get(k) for k in ("name", "kind", "since", "beat", "free_gb", "gpu_now", "gpu_10min", "hold")} for w in workers.values()],
-                             "running": running, "waiting": waiting, "uploading": up, "done": [dict(d, id=id) for id, d in last[:60]]})
+                             "running": running, "waiting": waiting, "uploading": up, "done": [dict(d, id=id) for id, d in last[:40]]})
         clock = lambda s: (s or "")[11:16]
         size = lambda q: f"{q['pictures']} pictures" + (" LARGE" if q.get("large") else "") if q.get("pictures") else q.get("kind", "")
         L = ["# Render farm", "", f"Written {stamp(now)[:16].replace('T', ' ')} UTC. The farm writes this at least every {max(1, round(BEAT * 2.5 / 60))} min while it is alive; an older page means it is not running.",
@@ -506,10 +514,10 @@ class State:
         L += [f"| {n} | {w.get('kind')} | {(w.get('since') or '')[:16].replace('T', ' ')} | {clock(w.get('beat'))}{'' if now - when(w.get('beat')) < CLAIM_TTL else ' **silent**'} | {w.get('free_gb')} GB | "
               f"{w.get('gpu_now')} %, {w.get('gpu_10min')} % | {w.get('hold') or ('working' if w.get('running') else 'idle')} |" for n, w in workers.items()]
         L += ["", f"## Running ({len(running)})", ""]
-        L += [f"- **{r['id']}** {r['done']} of {r['total']}{' LARGE' if r.get('large') else ''}, {r['stage']}, since {clock(r['since'])}, {r['worker']}{', exclusive' if r.get('exclusive') else ''}" for r in running] or ["Nothing."]
+        L += [f"- **{r['id']}** {str(r['done']) + ' of ' + str(r['total']) + (' LARGE' if r.get('large') else '') + ', ' if r.get('total') else ''}{r['stage']}, since {clock(r['since'])}, {r['worker']}{', exclusive' if r.get('exclusive') else ''}" for r in running] or ["Nothing."]
         L += ["", f"## Waiting ({len(waiting)}), in order", ""]
         L += [f"{i}. {q['id']}: {size(q)}{', exclusive' if q['exclusive'] else ''}{', ' + q['note'] if q.get('note') else ''}" for i, q in enumerate(waiting, 1)] or ["Nothing."]
-        L += ["", "## Pictures going up", ""] + ([f"- {u['id']}: {u['up']} of {u['parts']} parts" for u in up] or ["All up."])
+        L += ["", "## Pictures going up", ""] + ([f"- {u['id']}: {u['up']} of {u['parts']} parts" for u in up] or ["All up."]) + [f"- {n} cannot send: {w['upload_trouble']}" for n, w in workers.items() if w.get("upload_trouble")]
         L += ["", "## Last 10 finished", "", "| File | At | Took | Result | Pictures up |", "|---|---|---|---|---|"]
         L += [f"| {id} | {d['at'][5:16].replace('T', ' ')} | {secs(d.get('seconds') or 0)} | {str(d.get('failed') or d.get('result') or '').replace('|', '/')[:160]} | {'yes' if d.get('uploaded') else 'not yet'} |" for id, d in last[:10]]
         text = "\n".join(L) + "\n"; v.put("STATUS.md", text); f.page = text
@@ -563,6 +571,7 @@ class Uploads:
         text = [f"Renders: {id} on {where}{name(i) if len(parts) > 1 else f' ({what})'}\n\n{CO}\n" for i in range(1, len(parts) + 1)]
         at = stamp()
         made = commits([(f"{self.refs(id)}{at.replace(':', '')}-{i}", None, t, {f"renders/{id}/{rel}": out / rel for rel in p}) for i, (p, t) in enumerate(zip(parts, text), 1)])
+        point("committed")
         with self.mu:
             ups = read_json(S / "uploaded.json", {})
             if ups.pop(id, None): write(S / "uploaded.json", json.dumps(ups, indent=0))      # an earlier run of this file
@@ -590,14 +599,20 @@ class Uploads:
             if not todo: return False
             m, p = todo[0]; i = m["up"]; part = m["parts"][i]
         left = sum(len(x["parts"]) - x["up"] for x, _ in todo) - 1; start = time.monotonic(); title = m["text"][i].split("\n")[0]
+        if "files" not in m and not rev(part):         # a note without its commit must not hold up the others
+            log(f"{m['id']}: its commit is gone, made again from {OUTS / m['id']}"); p.unlink()
+            if (OUTS / m["id"]).is_dir(): self.add(m["id"], OUTS / m["id"], m.get("run"))
+            return True
         files = m.get("files") or listing(part)
         if i == 0 and "files" not in m: files = {f"renders/{m['id']}": None, **files}     # a file that ran before leaves nothing behind
+        if not rev(f"origin/{RENDERS}"): fetch(RENDERS, timeout=1800, cancel=self.farm.stopping)      # else only when a push says that it moved
         for _ in range(8):
             tip = rev(f"origin/{RENDERS}"); new = commits([("refs/farm/upload", tip, m["text"][i], files)])[0]
             same = tip and git("rev-parse", f"{new}^{{tree}}") == git("rev-parse", f"{tip}^{{tree}}")     # sent already, before a kill
             if same or push(new, RENDERS, timeout=1200, cancel=self.farm.stopping): break
-            fetch(RENDERS, cancel=self.farm.stopping)
+            fetch(RENDERS, timeout=1800, cancel=self.farm.stopping)
         else: raise Net(f"{RENDERS} moves too fast")
+        point("sent")
         if not same: log(f"pusher: pushed {title.replace(' on the Mac' + chr(39) + 's GPU', '')[:70]} in {time.monotonic() - start:.0f} s ({left} to go)")
         with self.mu:
             now = read_json(p)
@@ -608,7 +623,7 @@ class Uploads:
             if "files" not in m:
                 self.farm.state.op("note", m["id"], uploaded=True, commit=head)
                 ups = read_json(S / "uploaded.json", {}); ups[m["id"]] = {"commit": head, "at": stamp()}; write(S / "uploaded.json", json.dumps(ups, indent=0))
-            p.unlink(missing_ok=True)
+            p.unlink(missing_ok=True); point("all sent")
         git("update-ref", "--stdin", input="".join(f"delete {r}\n" for r in git("for-each-ref", "--format=%(refname)", self.refs(m["id"])).decode().split()
                                                    if rev(r) in m["parts"]).encode(), check=False)
         return True
@@ -638,7 +653,7 @@ FAULTS = [("disk", r"ENOSPC|No space left on device"),
 
 class Farm:
     def __init__(self):
-        for d in (S / "running", S / "spool", S / "requests", OUTS, WT): d.mkdir(parents=True, exist_ok=True)
+        for d in (S / "running", S / "spool", S / "requests", S / "slots", OUTS, WT): d.mkdir(parents=True, exist_ok=True)
         DONE.touch()
         self.kind = ENV.get("KIND") or ("metal" if sys.platform == "darwin" else "cpu")
         name = ENV.get("WORKER") or (read(S / "worker") or "").strip()
@@ -646,6 +661,7 @@ class Farm:
         write(S / "worker", name + "\n"); self.worker, self.born = name, stamp()
         self.mu, self.wake, self.stop = threading.RLock(), threading.Event(), threading.Event()
         self.running, self.queue, self.metas, self.finished, self.seen_at = {}, {}, {}, set(), {}
+        self.tips, self.read_at, self.finished_then, self.kit_at = {}, None, set(), None
         self.tries = read_json(S / "tries.json", {}); self.holding = None; self.others_first = False
         self.chrome_sick = None; self.gpu = []; self.page = ""; self.offline = None; self.last_probe = self.npm_after = -1e9; self.repacking = False
         self.state, self.uploads = State(self), Uploads(self); self.last_clean = time.monotonic()
@@ -661,7 +677,7 @@ class Farm:
                 "hold": "stopped" if self.stop.is_set() else self.holding,
                 "running": [{"id": r.id, "since": r.since, "stage": r.stage, "done": self.progress(r), "total": r.total,
                              "large": r.q["large"], "exclusive": r.q["exclusive"]} for r in self.runs()],
-                "uploading": [{"id": m["id"], "up": m["up"], "parts": len(m["parts"])} for m, _ in self.uploads.waiting()]}
+                "uploading": [{"id": m["id"], "up": m["up"], "parts": len(m["parts"])} for m, _ in self.uploads.waiting()], "upload_trouble": self.uploads.down}
 
     def progress(self, r):
         if r.stage not in ("claim", "prepare"): r.most = max(r.most, len(read_json(r.out / "results.json", {}).get("jobs", [])))     # half written counts as 0
@@ -709,8 +725,8 @@ class Farm:
 
     # ----- the queue
     def read_queue(self):
-        tip = rev(f"origin/{QUEUE}")
-        if not tip: return
+        tip = self.tips.get(QUEUE)
+        if not tip or tip == self.read_at and not (self.finished_then - self.finished): return          # as it was, and nothing to run again
         found = {p[5:-5]: s for p, s in listing(tip, "jobs/").items() if p.count("/") == 1 and p.endswith(".json")}
         new = {s for i, s in found.items() if (i, s) not in self.metas and i not in self.finished}
         texts = blobs(new)
@@ -720,7 +736,7 @@ class Farm:
             try: q = describe(i, json.loads(texts[s]))
             except Exception as e: q = {"id": i, "total": 0, "pictures": 0, "large": False, "exclusive": False, "needs": ["cpu"], "kind": "broken", "bad": str(e)[:200]}   # runs, fails, and says why
             q["text"] = texts[s]; self.metas[i, s] = q
-        self.queue = {i: q for i, s in found.items() if (q := self.metas.get((i, s)))}
+        self.queue = {i: q for i, s in found.items() if (q := self.metas.get((i, s)))}; self.read_at, self.finished_then = tip, set(self.finished)
 
     def waiting(self):
         now, v, out = time.monotonic(), self.state.view(), []
@@ -759,7 +775,7 @@ class Farm:
             try: self.render(r, claim)
             except JobFault as e: self.need(r, claim); self.fail(r, str(e))
         self.need(r, claim)
-        if time.monotonic() - self.state.last_push > CLAIM_TTL / 2: self.need(r, self.state.op("claim", r.id))   # cut off for long: is it still ours?
+        if time.time() - self.state.last_push > CLAIM_TTL / 2: self.need(r, self.state.op("claim", r.id))   # cut off for long: is it still ours?
         self.at(r, "shaders"); self.shaders_of(r)
         self.at(r, "commit"); self.publish(r)
 
@@ -793,24 +809,24 @@ class Farm:
         try: raw = json.loads(r.q["text"])
         except ValueError as e: raise JobFault(f"jobs/{r.id}.json is not JSON: {e}")
         wc, ck, rest = split(raw); r.more = bool(ck)                              # something comes after the pictures
-        self.fetch_builds([*wc, *ck, *(str(j["build"]) for j in expand(rest) if j.get("build"))])
+        self.fetch_builds(r, [*wc, *ck, *(str(j["build"]) for j in expand(rest) if j.get("build"))])
         notes = []; add = translations_needed(rest, ck, notes); write(logs / "prepare.log", "".join(x + "\n" for x in notes))
         if add: log(f"{r.id}: shaders out of date, translating first: {' '.join(a['build'] for a in add)}")
-        self.need(r, claim)
+        self.need(r, claim); point("claimed")
         for k, b in enumerate(wc, 1): self.wavecheck(r, b, "wc" if k == 1 else f"wc-{k}")
         if rest or add:
             run = add + rest if isinstance(rest, list) else {**(rest or {}), "jobs": add + (rest or {"jobs": []})["jobs"]}
             write(OUTS / f"{r.id}.jobs.json", json.dumps(run, indent=1)); r.total = len(expand(run)); self.pictures(r, n)
         if ck: self.checks(r, ck)
 
-    def fetch_builds(self, names):
+    def fetch_builds(self, r, names):
         """Every build of the file, by name. run.js then needs no fetch (FETCH=0)."""
         shas = {b for b in names if re.fullmatch(r"[0-9a-fA-F]{7,40}", b)}; branches = set()
         for b in set(names) - shas:
             n = re.sub(r"^(?:refs/remotes/)?origin/", "", b); n = re.split(r"[~^:]", n)[0]
             if not n.startswith("HEAD") and re.fullmatch(r"[\w][\w./-]*", n): branches.add(n)
         if any(not rev(s) for s in shas): branches |= {"gpu/*", KITS, "main"}
-        missing = fetch(*branches) if branches else []
+        missing = fetch(*branches, cancel=lambda: r.cancel or self.stopping()) if branches else []
         for s in shas:
             if len(s) == 40 and not rev(s): call([*GIT, "-C", C, "fetch", "-q", "--no-tags", "--no-write-fetch-head", "origin", s], env=GIT_ENV, timeout=300)
         for b in missing: log(f"{b}: no such branch on the remote")
@@ -820,7 +836,7 @@ class Farm:
         env = dict(ENV, OUT=str(out), JOBS=str(n), PYTHON=str(py if py.exists() else "python3"), FETCH="0", SLOTS=ENV.get("SLOTS") or str(S / "slots"), PRIO=r.id,
                    GPU_SLOTS=str(setting("GPU_SLOTS") or n), CPU_SLOTS=str(setting("CPU_SLOTS") or os.cpu_count() or 4))
         if self.kind != "cpu": env.update(GPU="1", CHROME=ENV.get("CHROME", "chrome"))
-        rc = self.spawn(r, ["node", "run.js", OUTS / f"{r.id}.jobs.json"], to, R, env); g, r.gpu = r.gpu, None
+        rc = self.spawn(r, ["node", "run.js", OUTS / f"{r.id}.jobs.json"], to, R, env); point("ran"); g, r.gpu = r.gpu, None
         log(f"run {r.id} rc={rc} in {time.monotonic() - t:.0f} s, GPU busy " + (f"{sum(g) / len(g):.0f}% mean, {max(g)}% max" if g else "not measured"))
         for b in read_json(out / "results.json", {}).get("builds", {}).values():
             if str(b.get("dir") or "").startswith("research/lab/render/cache/wt/"): self.used(K / b["dir"])
@@ -841,7 +857,7 @@ class Farm:
             if not (d / ".git").exists():
                 with lock("worktrees"):
                     if d.exists(): shutil.rmtree(d)
-                    git("worktree", "prune"); git("worktree", "add", "-q", "-f", "--detach", d, commit)
+                    git("worktree", "add", "-q", "-f", "--detach", d, commit)
             try: unlock_index(d); git("checkout", "-q", "--detach", "-f", commit, cwd=d); git("clean", "-qfd", "web/gpu", "research/lab/gpu", cwd=d); break
             except Machine as e:
                 if e.kind == "disk" or i == 2: raise
@@ -887,7 +903,7 @@ class Farm:
                 if same: return row
                 what = f"{row['programs']} programs, {(wt / path).stat().st_size // 1024} KB"
                 git("commit", "-q", "-m", f"Shaders: translated on the Mac's GPU farm ({what}, from {sha[:7]})", "-m", CO, "--", path, cwd=wt); new = git("rev-parse", "HEAD", cwd=wt).decode().strip()
-                if push(new, f"gpu/{n}", cancel=self.stopping): log(f"gpu/{n}: shaders pushed {new[:8]}"); row["shaders_commit"] = new; return row
+                if push(new, f"gpu/{n}", cancel=self.stopping): log(f"gpu/{n}: shaders pushed {new[:8]}"); point("shaders"); row["shaders_commit"] = new; return row
                 log(f"gpu/{n}: the branch moved, checking again on its new state")
             raise Net(f"gpu/{n} moves too fast")
 
@@ -948,22 +964,22 @@ class Farm:
     def publish(self, r, done=True):
         out = r.out
         if not any((out / f).exists() for f in ("results.json", "FAILED.txt", "checks.json", "wc/summary.json")): self.fail(r, "no results.json")
-        parts = self.uploads.add(r.id, out, r.key); what = summary(out); log(f"committed {r.id} for the pusher: {what}")
+        parts = self.uploads.add(r.id, out, r.key); point("listed"); what = summary(out); log(f"committed {r.id} for the pusher: {what}")
         if not done: return
         js = read_json(out / "results.json", {}).get("jobs", [])
         end = {"at": stamp(), "worker": self.worker, "seconds": round(time.monotonic() - r.t0), "ok": sum(bool(j.get("ok")) for j in js), "total": len(js) or r.total, "result": what,
                "failed": brief("; ".join(r.why), 400) or None, "parts": parts, "uploaded": False}
         with self.mu:
             e = read_json(S / "ended.json", {}); e[r.id] = end; write(S / "ended.json", json.dumps(dict(list(e.items())[-400:]), indent=0))
-            self.add_done([r.id]); self.finished.add(r.id); self.state.op("done", r.id, **end); self.unmark(r); log(f"done {r.id}")
+            self.add_done([r.id]); point("done"); self.finished.add(r.id); self.state.op("done", r.id, **end); self.unmark(r); log(f"done {r.id}")
         self.tried(r.id, None)
 
     def again(self, r, e):
         """The machine's fault: try later. A try counts only when the machine itself is well."""
         ill = None
         if free_gb() < setting("MIN_GB"): ill = "disk"
-        elif e.kind == "net" and not self.reachable(): ill = "no network"
-        elif e.kind == "chrome" and not self.chrome_starts(): ill = self.chrome_sick = "Chrome does not start"
+        elif e.kind == "net" and (self.state.down_since or not self.reachable()): ill = "no network"
+        elif e.kind == "chrome" and (self.chrome_sick or not self.chrome_starts()): ill = self.chrome_sick = "Chrome does not start"
         t = dict(self.tries.get(r.id) or {"n": 0}); t["n"] += not ill; t["why"] = brief(e)
         if t["n"] > RETRIES:
             self.fail(r, f"{e} ({t['n']} tries; the machine's fault, not the job's: queue it again when that is fixed)"); return self.publish(r)
@@ -980,7 +996,8 @@ class Farm:
 
     # ----- the kit: always the tip of its branch, but never changed under a running file
     def kit(self):
-        tip = rev(f"origin/{KITS}")
+        tip = self.tips.get(KITS)
+        if not tip: raise Machine("other", f"{KITS} is not on the remote")
         if tip != (git("rev-parse", "HEAD", cwd=K, check=False) or b"").decode().strip():
             unlock_index(K); git("checkout", "-q", "--detach", "-f", tip, cwd=K); log(f"kit at {tip[:8]}")
         h = hashlib.sha1(b"".join((R / f).read_bytes() for f in ("package.json", "package-lock.json") if (R / f).exists())).hexdigest()[:12]
@@ -988,6 +1005,7 @@ class Farm:
             rc, _, e = call(["npm", "install", "--silent"], cwd=R, timeout=600)
             if rc: log(f"npm install in the kit failed, going on with what is there: {e.decode(errors='replace')[-200:]}"); self.npm_after = time.monotonic() + 600
             else: write(T / ".kit-npm", h + "\n")
+        self.kit_at = tip
 
     # ----- the loop
     def hold(self):
@@ -999,6 +1017,7 @@ class Farm:
         if pause is not None: return f"PAUSE: {' '.join(pause.split())[:120] or 'by hand'}"
         if free < setting("MIN_GB"): return f"disk: {free:.0f} GB free, needs {setting('MIN_GB')}"
         if self.offline: return f"no network: {self.offline}"
+        if self.state.down_since and time.monotonic() - self.state.down_since > max(3, POLL): return f"no claims: {STATE} cannot be written"
         if self.chrome_sick:
             if time.monotonic() - self.last_probe > min(60, BACKOFF * 2) and self.chrome_starts(): log("Chrome starts again"); self.chrome_sick = None
             else: return self.chrome_sick
@@ -1007,7 +1026,7 @@ class Farm:
     def tick(self):
         (S / "alive").touch()
         try:
-            self.state.refresh(QUEUE, KITS)
+            self.tips = self.state.refresh(QUEUE, KITS)
             if self.offline: log("network is back"); self.offline = None
             self.merge_done(); self.read_queue()
         except Net as e:
@@ -1021,15 +1040,19 @@ class Farm:
             if (why or "").split(":")[0] != (self.holding or "").split(":")[0]: log(f"on hold, {why if why[:5] != 'PAUSE' else 'PAUSE'}" if why else "no longer on hold")      # never the word that watch and watchdog.sh look for
             self.holding = why
         if why or self.stop.is_set(): return
-        running = self.runs(); stale = rev(f"origin/{KITS}") != (git("rev-parse", "HEAD", cwd=K, check=False) or b"").decode().strip()
+        running = self.runs(); stale = self.tips.get(KITS) != self.kit_at
         if stale and running: return                   # let them finish, then everybody gets the new kit
-        if not running: self.kit()
+        if not running and (stale or self.waiting()):
+            try: self.kit()
+            except Machine as e:
+                if not (self.holding or "").startswith("kit"): log(f"kit not updated: {e}")
+                self.holding = f"kit not updated: {brief(e, 120)}"; return
         files = setting("FILES") if "GPU_SLOTS" in (read(R / "run.js") or "") else 1
         busy = [r.q for r in running] + ([{"id": "git", "exclusive": False}] if self.repacking else [])        # nothing exclusive beside a repack
         for q in choose(self.waiting(), busy, files + self.repacking, self.others_first, time.monotonic()):
             r = Run(self.queue[q["id"]])
             with self.mu: self.running[r.id] = r; self.others_first = self.others_first and r.q["exclusive"]
-            threading.Thread(target=self.work, args=(r,), name=r.id).start()
+            threading.Thread(target=self.work, args=(r,), name=r.id, daemon=True).start()
         if not self.runs(): self.idle()
 
     def idle(self):
@@ -1048,15 +1071,20 @@ class Farm:
             try: git("repack", "-a", "-d", "-k", "-l", "-q", timeout=3600, cancel=self.stopping); log(f"git: {n['packs']} packs and {n['count']} loose objects merged in {time.monotonic() - t:.0f} s")
             except (Machine, Cancelled) as e: log(f"git: packs not merged: {str(e)[:200]}")
             finally: self.repacking = False
-        self.repacking = True; threading.Thread(target=repack, name="repack").start()
+        self.repacking = True; threading.Thread(target=repack, name="repack", daemon=True).start()
 
     def clean(self):
         """Only what the farm made and can make again, each one logged."""
         old, u = time.time() - 2 * 86400, read_json(S / "worktrees.json", {})
         for p in [p for p, at in u.items() if when(at) < old][:10]:
-            d = Path(p)
-            if d.exists() and (WT in d.parents or R / "cache/wt" in d.parents): git("worktree", "remove", "--force", d, check=False); shutil.rmtree(d, ignore_errors=True); log(f"cleaned {d}: checkout not used since {u[p]}")
-            with lock("used"): now = read_json(S / "worktrees.json", {}); now.pop(p, None); write(S / "worktrees.json", json.dumps(now, indent=0))
+            d = Path(p); ours = WT in d.parents or R / "cache/wt" in d.parents; seen = None
+            if ours and d.exists():                    # every checkout rewrites the index, also one by a run.js that is not ours
+                index = git("rev-parse", "--git-path", "index", cwd=d, check=False); i = Path(d, index.decode().strip()) if index else d; seen = i.stat().st_mtime if i.exists() else 0
+                if seen < old: git("worktree", "remove", "--force", d, check=False); shutil.rmtree(d, ignore_errors=True); log(f"cleaned {d}: checkout not used since {u[p]}"); seen = None
+            with lock("used"):
+                now = read_json(S / "worktrees.json", {}); now.pop(p, None)
+                if seen: now[p] = stamp(seen)
+                write(S / "worktrees.json", json.dumps(now, indent=0))
         for id, d in list(read_json(S / "uploaded.json", {}).items()):
             out = OUTS / id
             if out.is_dir() and when(d["at"]) < time.time() - 86400 and out.stat().st_mtime < time.time() - 86400 and not (S / "spool" / f"{id}.json").exists() \
@@ -1095,7 +1123,8 @@ class Farm:
 
     def setup(self):
         while not self.stop.is_set():
-            try: fetch(RENDERS, timeout=1800, cancel=self.stopping); self.state.refresh(QUEUE, KITS); return True
+            (S / "alive").touch()                      # old by now, and watch looks at it
+            try: self.state.refresh(QUEUE, KITS); return True
             except Net as e: log(f"setup failed, retry in {BACKOFF:.0f} s: {str(e)[:200]}"); self.stop.wait(BACKOFF)
         return False
 
@@ -1105,6 +1134,7 @@ class Farm:
 
     def post(self, id):
         r = Run({"id": id, "total": 0, "large": False, "exclusive": False})
+        if id in self.running: log(f"post {id}: it runs just now"); return
         if not r.out.is_dir(): log(f"post {id}: no folder {r.out}"); return
         try: (r.out / "logs").mkdir(exist_ok=True); self.shaders_of(r); self.publish(r, done=False)
         except (Machine, Net, JobFault, OSError) as e: log(f"post {id} failed: {e}")
@@ -1123,6 +1153,7 @@ class Farm:
         while not self.stop.is_set():
             self.wake.clear()
             try: self.requests(); self.tick(); write(S / "now.json", json.dumps({"hold": self.holding, "running": [r.id for r in self.runs()]}))
+            except OSError as e: log(f"loop: {e}")
             except Exception as e: log(f"loop: {e}" if isinstance(e, Machine) else "loop: " + traceback.format_exc().replace("\n", " | "))
             self.wake.wait(POLL if not self.offline else min(30, POLL * 3))
         self.end(service)
@@ -1170,7 +1201,7 @@ def old_farm():
 def watch():
     me = single("watch.lock")
     if not me: print("already watched"); return 0
-    every = float(ENV.get("WATCH_EVERY", 120)); log(f"watchdog: up (pid {os.getpid()})"); quit = threading.Event()
+    every = float(ENV.get("WATCH_EVERY", 120)); log(f"watchdog: up (pid {os.getpid()})"); quit, silent = threading.Event(), 0
     for s in (signal.SIGTERM, signal.SIGINT): signal.signal(s, lambda *_: quit.set())
     while not quit.is_set():
         try:
@@ -1181,8 +1212,10 @@ def watch():
                 if pause is None and not old_farm() and not (said and "paused" in said[-1]):
                     log("watchdog: farm not running: starting it")
                     with open(T / "farm.out", "a") as o: subprocess.Popen([sys.executable, __file__, "run", MARK], stdout=o, stderr=o, stdin=subprocess.DEVNULL, start_new_session=True, cwd=T)
-            elif time.time() - (S / "alive").stat().st_mtime > max(900, every * 5) and (p := (read(T / "farm.pid") or "").strip()).isdigit():
-                log(f"watchdog: no sign of life from the farm for 15 min: ending pid {p}"); kill_tree(int(p), grace=60)
+            else:                                      # twice in a row: after the computer has slept, the first look finds an old sign
+                silent = silent + 1 if time.time() - (S / "alive").stat().st_mtime > max(900, every * 5) else 0
+                if silent > 1 and (p := (read(T / "farm.pid") or "").strip()).isdigit():
+                    log(f"watchdog: no sign of life from the farm for 15 min: ending pid {p}"); kill_tree(int(p), grace=60); silent = 0
         except Exception as e: log(f"watchdog: {type(e).__name__}: {e}")
         quit.wait(every)
     return 0
@@ -1222,6 +1255,7 @@ def main(a):
     if not me: print(f"farm already running (pid {(read(T / 'farm.pid') or '?').strip()})"); return 0
     if o := old_farm(): print(f"the old farm is still at work: {o}. Stop it first."); return 3
     if MARK not in a: me.close(); os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), "run", MARK])
-    Farm().main(); return 0
+    try: Farm().main(); return 0
+    except Exception: log("farm ended: " + traceback.format_exc().replace("\n", " | ")); raise      # watch starts it again
 
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

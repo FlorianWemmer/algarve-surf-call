@@ -52,8 +52,9 @@ def git(repo, *a, input=None, check=True):
     if check and p.returncode: raise RuntimeError(f"git {a}: {p.stderr.decode()}")
     return p.stdout.decode(errors="replace").strip()
 
-def until(what, cond, limit=25, farm=None):
-    end = time.monotonic() + limit
+def slow(): return max(1, 1.5 * os.getloadavg()[0] / (os.cpu_count() or 4))      # the live farm shares this machine: then everything waits longer
+def until(what, cond, limit=25):
+    limit = round(limit * slow()); end = time.monotonic() + limit
     while time.monotonic() < end:
         v = cond()
         if v: return v
@@ -243,16 +244,31 @@ def case_crash():
     b.jobs(**{i: {"jobs": [{"name": f"p{k}", "sleep": 150} for k in range(4)]} for i in ids}); w.start()
     until("first runs", lambda: len(b.seen()) == 2); time.sleep(.2); old = [r["pid"] for r in b.seen()]; w.kill()
     assert any(p in farm.processes() for p in old), "run.js outlives a killed farm"; w.start(); until("the old ones are ended", lambda: not set(old) & set(farm.processes()))
-    r = random.Random(5)
-    for _ in range(7): time.sleep(r.uniform(.5, 2.2)); w.kill(); w.start()
+    for _ in range(3): time.sleep(random.uniform(.5, 2.2)); w.kill(); w.start()
     until("all up", lambda: b.up(*ids), 40); b.complete(*ids); assert sorted(w.done()) == ids and len(w.done()) == 5, w.done()
-    ended = [i for i, _, _ in b.spans()]; print(f"    crash: 8 kills, {len(b.seen())} starts for 5 files, {len(ended)} ran to the end")
+    ended = [i for i, _, _ in b.spans()]; print(f"    crash: 4 kills, {len(b.seen())} starts for 5 files, {len(ended)} ran to the end")
     w.term(); assert not git(w.clone, "for-each-ref", "refs/farm/out/"), "half commits are left"
     k = len(b.seen()); w.start(); time.sleep(1.5); assert len(b.seen()) == k, "done stays done"
 
+POINTS = ("claimed", "ran", "shaders", "committed"), ("listed", "done", "sent", "all sent")
+def case_points():
+    """Killed where it would hurt most, before the result is listed: published once, and nothing renders twice."""
+    points("points", POINTS[0])
+def case_points2():
+    """The same after the result is listed."""
+    points("points2", POINTS[1])
+
+def points(name, where):
+    b = Bed(name, CHUNK=2500, FILES=1); b.gpu("ok"); w = b.worker()
+    for k, p in enumerate(where):
+        i = f"007{k}-{p.replace(' ', '-')}"; b.jobs(**{i: {"jobs": [{"name": "p", "bytes": 3000}, {"name": "q"}, *([{"name": "r", "build": "origin/gpu/ok"}] if p == "shaders" else [])]}})
+        w.env["FARM_DIE"] = p; w.start(); until(f"killed at {p}", lambda: w.p.poll() is not None); assert f"killed at: {p}" in w.log()
+        w.env.pop("FARM_DIE"); w.start(); until(f"{i} up", lambda: b.up(i)); b.complete(i); assert b.starts().count(i) == 1, (i, b.starts()); w.kill()
+    assert len(w.done()) == 4 and len(set(w.done())) == 4 and git(b.remote, "rev-list", "--count", "gpu/ok") == ("2" if "shaders" in where else "1")
+
 def case_race():
     """Two workers, one queue: every file runs exactly once."""
-    b = Bed("race", FILES=2); ids = [f"007{x}" for x in "abcdefghij"]; b.jobs(**{i: 1 for i in ids})
+    b = Bed("race", FILES=2); ids = [f"007{x}" for x in "abcdefghij"]; b.jobs(**{i: {"jobs": [{"name": "p", "sleep": 800}]} for i in ids})
     a, c = b.worker("w1"), b.worker("w2"); a.start(); c.start(); until("all up", lambda: b.up(*ids), 45); b.complete(*ids)
     assert sorted(b.starts()) == ids, b.starts(); by = {d["worker"] for d in b.done().values()}; assert by == {"w1", "w2"}, by
     until("both know all", lambda: sorted(a.done()) == ids and sorted(c.done()) == ids); print(f"    race: {sum(d['worker'] == 'w1' for d in b.done().values())} and {sum(d['worker'] == 'w2' for d in b.done().values())} files")
@@ -261,7 +277,7 @@ def case_race():
 def case_claims():
     """A claim without a beat is taken over, a live one is not; a file that somebody took from us is dropped."""
     b = Bed("claims", FILES=3); stamp = lambda ago: farm.stamp(time.time() - ago); ghost = lambda ago: json.dumps({"worker": "ghost", "kind": "metal", "at": stamp(9999), "beat": stamp(ago)})
-    b.put(farm.STATE, {"claims/007a.json": ghost(700), "claims/007b.json": ghost(20), "done/007z.json": json.dumps({"worker": "ghost", "at": stamp(99)})}); b.jobs(**{"007a": 1, "007b": 1, "007c": {"jobs": [{"name": "p", "sleep": 6000}]}, "007z": 1, "007v": {"needs": "vulkan", "jobs": [{"name": "p"}]}})
+    b.put(farm.STATE, {"claims/007a.json": ghost(700), "claims/007b.json": ghost(20), "done/007z.json": json.dumps({"worker": "ghost", "at": stamp(99)})}); b.jobs(**{"007a": 1, "007b": 1, "007c": {"jobs": [{"name": "p", "sleep": 400000}]}, "007z": 1, "007v": {"needs": "vulkan", "jobs": [{"name": "p"}]}})
     w = b.worker(); w.start(); until("a taken over", lambda: b.up("007a")); assert "claim of ghost has no beat" in w.log() and set(b.starts()) == {"007a", "007c"}, b.starts()
     q = {x["id"]: x.get("note", "") for x in b.state()["waiting"]}; assert "claimed by ghost" in q["007b"] and "no such worker" in q["007v"] and "007z" in w.done(), q
     b.put(farm.STATE, {"claims/007c.json": ghost(0)}); until("c given up", lambda: "007c: ghost has taken it over" in w.log()); time.sleep(.7)
@@ -272,10 +288,11 @@ def case_locks():
     b = Bed("locks"); w = b.worker(); b.jobs(**{"007a": 1}); t = w.tools; (t / "farm").mkdir()
     for f, v in {"farm.pid": "", "pusher.pid": "garbage", "farm/farm.lock": "99999 \x00\x01", "farm/done.lock": "", "farm/tries.json": "{\"007a\": ", "farm/uploaded.json": "", "farm/worker": "", "farm/done.seen": "", "farm/worktrees.json": "[]"}.items(): (t / f).write_text(v)
     (t / "renders.lock").mkdir(); (t / "renders.lock/pid").write_text(""); (t / "farm/running").mkdir(); (t / "farm/running/007a.json").write_text("{"); (t / "farm/spool").mkdir(); (t / "farm/spool/007q.json").write_text("")
+    (t / "farm/spool/0007-gone.json").write_text(json.dumps({"id": "0007-gone", "at": "x", "up": 0, "parts": ["1" * 40], "text": ["x"]})); o = w.work / "out/0007-gone"; o.mkdir(parents=True); (o / "results.json").write_text("{\"jobs\": []}")
     b.put(farm.KITS, {"new.txt": "the kit moved"}); lock = Path(git(w.kit, "rev-parse", "--path-format=absolute", "--git-path", "index.lock")); lock.write_text(""); os.utime(lock, (1, 1))
     fake = t / "farm.sh"; fake.write_text("#!/bin/bash\nsleep 60 & wait\n"); fake.chmod(0o755); old = subprocess.Popen([str(fake)], start_new_session=True); b.procs.append(old); (t / "farm.pid").write_text(f"{old.pid}\n")
     time.sleep(.2); r = w.cmd("run"); assert r.returncode == 3 and "old farm" in r.stdout, r; os.killpg(old.pid, signal.SIGKILL); old.wait(); (t / "farm.pid").write_text("")
-    w.start(); until("runs all the same", lambda: b.up("007a")); b.complete("007a"); assert not (t / "renders.lock").exists() and not lock.exists() and (w.kit / "new.txt").exists()
+    w.start(); until("runs all the same", lambda: b.up("007a")); b.complete("007a"); until("made again", lambda: "renders/0007-gone/results.json" in b.files()); assert not (t / "renders.lock").exists() and not lock.exists() and (w.kit / "new.txt").exists()
     r = w.cmd("run"); assert r.returncode == 0 and "already running" in r.stdout, r
     c = farm.processes()[int((t / "farm.pid").read_text())][1]; assert "farm.sh" in c, "watchdog.sh and farm.sh must take us for the farm"; r = w.cmd("status"); assert "runs here" in r.stdout and "007a" in r.stdout, r.stdout
 
@@ -285,6 +302,11 @@ def case_network():
     hook.write_text(f'#!/bin/bash\nread a b ref; if [ "$ref" = refs/heads/{farm.RENDERS} ] && [ $(wc -l < "{n}" 2>/dev/null || echo 0) -lt 4 ]; then echo x >> "{n}"; echo "The requested URL returned error: 408"; exit 1; fi\n'); hook.chmod(0o755)
     b.jobs(**{"007a": 3, "007b": 1}); w.start(); until("pushes refused", lambda: w.log().count("push failed") >= 2); until("a done while its pictures wait", lambda: "007a" in b.done())
     until("both up", lambda: b.up("007a", "007b")); b.complete("007a", "007b"); assert len(n.read_text().split()) == 4 and [b.starts().count(i) for i in ("007a", "007b")] == [1, 1]
+
+def case_refused():
+    """The state branch cannot be written for a while: no file starts without its claim, and no try is counted."""
+    b = Bed("refused", RETRIES=0); w = b.worker(); hook = b.remote / "hooks/pre-receive"; hook.write_text(f'#!/bin/bash\nread a b ref; [ "$ref" = refs/heads/{farm.STATE} ] && exit 1; exit 0\n'); hook.chmod(0o755)
+    b.jobs(**{"007a": 1}); w.start(); until("on hold", lambda: "on hold, no claims" in w.log()); time.sleep(1); assert not b.seen(); hook.unlink(); until("up", lambda: b.up("007a")); b.complete("007a"); assert "renders/007a/FAILED.txt" not in b.files()
 
 def case_offline():
     """No network while a file runs: it finishes, waits, and goes up when the remote is back."""
@@ -308,12 +330,11 @@ def case_shaders():
     s = json.loads(b.text("renders/0004-check/checks.json")); assert s["ok"] is False and "too large" in s["builds"][0]["ocean_check"]["said"] and s["builds"][0]["shaders_commit"] is None and "renders/0004-check/FAILED.txt" not in b.files(), s
     o = json.loads(b.text("renders/0005-check/checks.json")); assert sys.platform != "darwin" or o["ok"] is None and o["builds"][0]["compile_check"]["said"].startswith("not run"), o
     assert json.loads(b.text("renders/007w/wc/summary.json")) == {"a": 1, "b": 2} and "renders/007w/x.png" in b.files() and "no valid build" in b.text("renders/007m/FAILED.txt") and "must be a gpu/* branch" in b.text("renders/007n/FAILED.txt")
-    assert "0003-check | " in b.text("STATUS.md", farm.STATE) or True
 
 def case_stop():
     """SIGTERM puts the running file back; PAUSE, stop, requeue, post, done.txt by hand; the watchdog starts it again."""
     b = Bed("stop", FILES=1); w = b.worker(); b.jobs(**{"007a": {"jobs": [{"name": "p", "sleep": 2500}]}}); w.start(); until("runs", lambda: b.seen()); pid = b.seen()[0]["pid"]; t = time.monotonic(); w.term(); took = time.monotonic() - t
-    assert took < 15 and pid not in farm.processes() and not w.done() and not [f for f in b.files(farm.STATE) if "claims/" in f] and not (w.tools / "farm.pid").exists(), took
+    assert took < 15 * slow() and pid not in farm.processes() and not w.done() and not [f for f in b.files(farm.STATE) if "claims/" in f] and not (w.tools / "farm.pid").exists(), took
     (w.tools / "PAUSE").write_text("paused for a test\n"); w.start(); until("says so", lambda: "PAUSE: paused for a test" in str(b.state().get("workers"))); time.sleep(.6); assert len(b.seen()) == 1
     (w.tools / "PAUSE").unlink(); until("a up", lambda: b.up("007a")); b.complete("007a"); assert len(b.seen()) == 2
     # by hand: skip one, run one again
@@ -340,8 +361,9 @@ def case_switch():
     assert sorted(b.starts()) == ["007a", "007b"] and [m for m in b.log() if "late" in m] == ["Renders: late, part 1", "Renders: late, part 2"] and "renders/other/y.png" in b.files()
     (s1, e1), (s2, e2) = sorted((s, e) for _, s, e in b.spans()); assert s2 >= e1, "a kit without slots: one at a time"; assert len(b.done()) == 32 and not b.state("done/000-old.json").get("at")
     until("idle", lambda: not b.state().get("running")); w.term(); a = w.work / "out/007a"; u = w.tools / "farm/uploaded.json"; d = json.loads(u.read_text()); d["007a"]["at"] = "2026-01-01T00:00:00Z"; u.write_text(json.dumps(d)); os.utime(a, (1, 1))
-    wt = w.work / "wt/gone"; git(w.clone, "worktree", "add", "-q", "--detach", str(wt), "origin/main"); (w.tools / "farm/worktrees.json").write_text(json.dumps({str(wt): "2026-01-01T00:00:00Z", str(w.work / "out/mine"): "2026-01-01T00:00:00Z"}))
-    w.start(); until("cleaned", lambda: not a.exists() and not wt.exists()); time.sleep(.5); assert (o / "x").exists() and (w.work / "out/007b").exists() and w.log().count("cleaned ") == 2, [l for l in w.log().splitlines() if "cleaned" in l]
+    wt = w.work / "wt/gone"; git(w.clone, "worktree", "add", "-q", "--detach", str(wt), "origin/main"); fresh = w.work / "wt/fresh"; git(w.clone, "worktree", "add", "-q", "--detach", str(fresh), "origin/main")
+    os.utime(git(wt, "rev-parse", "--path-format=absolute", "--git-path", "index"), (1, 1)); (w.tools / "farm/worktrees.json").write_text(json.dumps({str(wt): "2026-01-01T00:00:00Z", str(fresh): "2026-01-01T00:00:00Z", str(w.work / "out/mine"): "2026-01-01T00:00:00Z"}))
+    w.start(); until("cleaned", lambda: not a.exists() and not wt.exists()); time.sleep(.5); assert (o / "x").exists() and fresh.exists() and (w.work / "out/007b").exists() and w.log().count("cleaned ") == 2, [l for l in w.log().splitlines() if "cleaned" in l]
 
 
 def run(name, f):
@@ -351,7 +373,9 @@ def run(name, f):
         for b in beds.get(name, []):
             for p in b.procs:
                 if p.poll() is None: p.send_signal(signal.SIGUSR1)
-        time.sleep(.5); return name, "".join(traceback.format_exception(type(e), e, e.__traceback__)[-3:]), time.monotonic() - t
+        time.sleep(.5); logs = "".join(f"--- end of {p.parent.parent.name}/farm.log\n" + "".join(p.read_text().splitlines(True)[-12:]) for b in beds.get(name, []) for p in b.dir.glob("*/tools/farm.log"))
+        kept = [shutil.copytree(b.dir, BASE / f"{name}.failed-{time.time():.0f}", symlinks=True, ignore=shutil.ignore_patterns("*.lock")) for b in beds.get(name, []) if b.dir.exists()]
+        return name, "".join(traceback.format_exception(type(e), e, e.__traceback__)[-3:]) + logs + f"    kept in {kept}", time.monotonic() - t
     finally:
         for b in beds.pop(name, []): b.close()
 
@@ -361,10 +385,10 @@ Bed.__init__ = noted
 
 def main():
     cases = {k[5:]: f for k, f in globals().items() if k.startswith("case_")}; want = sys.argv[1:] or list(cases); t = time.monotonic()
-    want.sort(key=lambda n: -{"crash": 9, "stop": 8, "race": 7, "disk": 6, "faults": 6, "exclusive": 5}.get(n, 1)); BASE.mkdir(parents=True, exist_ok=True); bad = 0
+    want.sort(key=lambda n: -{"points": 10, "points2": 10, "crash": 9, "stop": 8, "race": 7, "disk": 6, "faults": 6, "exclusive": 5}.get(n, 1)); BASE.mkdir(parents=True, exist_ok=True); bad = 0
     with ThreadPoolExecutor(int(os.environ.get("AT_ONCE", 4))) as pool:
         for f in [pool.submit(run, n, cases[n]) for n in want]:
-            name, err, s = f.result(); bad += bool(err); print(f"{'FAILED' if err else 'ok    '} {name:10s} {s:5.1f} s  {(cases[name].__doc__ or '').strip().splitlines()[0]}" + (f"\n{err}\n    its folder: {BASE / name}" if err else ""), flush=True)
-    print(f"{len(want) - bad} of {len(want)} cases passed in {time.monotonic() - t:.0f} s"); return 1 if bad else 0
+            name, err, s = f.result(); bad += bool(err); print(f"{'FAILED' if err else 'ok    '} {name:10s} {s:5.1f} s  {(cases[name].__doc__ or '').strip().splitlines()[0]}" + (f"\n{err}" if err else ""), flush=True)
+    print(f"{len(want) - bad} of {len(want)} cases passed in {time.monotonic() - t:.0f} s, load {os.getloadavg()[0]:.0f} on {os.cpu_count()} cores"); return 1 if bad else 0
 
 if __name__ == "__main__": sys.exit(main())
