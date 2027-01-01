@@ -1,6 +1,6 @@
 {
- "made": "2027-01-01T13:14",
- "data": "2027-01-01T13:14",
+ "made": "2027-01-01T13:19",
+ "data": "2027-01-01T13:19",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -33,7 +33,7 @@
   ],
   [
    24,
-   43,
+   42,
    285
   ]
  ],
@@ -95,9 +95,9 @@
    ],
    [
     "luz-beach",
-    13,
+    12,
     15,
-    4.0,
+    3.9,
     0.76,
     "Waist to chest, mostly clean, strong W offshore. Gentle, lip mostly soft, long walls. Mid tide, dropping."
    ]
@@ -152,7 +152,7 @@
   ],
   "advanced": [
    "Marginal at 3.5/10: go only if the check from the sand passes.",
-   "Check from the sand: switch to Cabanas Velhas if sets are under 1.1 m or over 2.1 m, the surface is bumpy or worse (onshore wind 13 km/h or more), or 4 in 10 sets or more close out.",
+   "Check from the sand: switch to Cabanas Velhas if sets are under 1.0 m or over 2.1 m, the surface is bumpy or worse (onshore wind 13 km/h or more), or 4 in 10 sets or more close out.",
    "Plan B: Cabanas Velhas 15:00 to 17:35, 3.2/10."
   ],
   "expert": [
