@@ -1,44 +1,41 @@
 {
- "updated": "2027-01-01T18:51:27Z",
+ "updated": "2027-01-01T18:52:08Z",
  "disk_free_gb": 189,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T18:51:27Z",
+   "beat": "2027-01-01T18:52:08Z",
    "free_gb": 189,
    "gpu_now": 0,
-   "gpu_10min": 30,
-   "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu"
+   "gpu_10min": 26,
+   "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
    "id": "000-1850-light-v1m",
-   "kind": "pictures",
+   "since": "2027-01-01T18:52:08Z",
+   "stage": "claim",
+   "done": 0,
    "total": 3,
-   "pictures": 2,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ],
-   "note": "try 2, after: Net: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to g"
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "007abx-foam-memory",
-   "kind": "pictures",
+   "since": "2027-01-01T18:52:08Z",
+   "stage": "claim",
+   "done": 0,
    "total": 15,
-   "pictures": 14,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ],
-   "note": "try 1, after: Net: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to g"
-  },
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
   {
    "id": "007ce-face-ribs",
    "kind": "pictures",
