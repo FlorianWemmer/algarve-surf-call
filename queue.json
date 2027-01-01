@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:23:57Z",
- "disk_free_gb": 164,
+ "updated": "2027-01-01T23:24:36Z",
+ "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:23:57Z",
-   "free_gb": 164,
-   "gpu_now": 46,
-   "gpu_10min": 70,
+   "beat": "2027-01-01T23:24:36Z",
+   "free_gb": 166,
+   "gpu_now": 74,
+   "gpu_10min": 71,
    "hold": null
   }
  ],
@@ -17,7 +17,7 @@
   {
    "id": "000-0-2231-peel-wavecheck",
    "since": "2027-01-01T22:57:20Z",
-   "stage": "wavecheck",
+   "stage": "commit",
    "done": 0,
    "total": 0,
    "large": false,
@@ -68,7 +68,7 @@
    "id": "000-0-2259z-foamlook-rhythm",
    "since": "2027-01-01T23:18:40Z",
    "stage": "pictures",
-   "done": 34,
+   "done": 78,
    "total": 112,
    "large": true,
    "exclusive": false,
@@ -322,7 +322,7 @@
  "uploading": [
   {
    "id": "000-0-1-2248-lip-crater",
-   "up": 34,
+   "up": 41,
    "parts": 54,
    "worker": "mac-metal-ae13"
   },
