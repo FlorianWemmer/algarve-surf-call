@@ -2,37 +2,22 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T16:12:09Z",
- "beat": "2027-01-01T17:01:03Z",
+ "beat": "2027-01-01T17:01:36Z",
  "free_gb": 202,
  "gpu_now": 0,
  "gpu_10min": 25,
- "hold": null,
- "running": [
-  {
-   "id": "007be-boot4-e-r7f-arr-warm",
-   "since": "2027-01-01T17:00:53Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 1,
-   "large": false,
-   "exclusive": true
-  }
- ],
+ "hold": "PAUSE: update of farm.py",
+ "running": [],
  "uploading": [
-  {
-   "id": "0007a-seam-audit-e3a",
-   "up": 3,
-   "parts": 5
-  },
-  {
-   "id": "007aan5-tube-s1-s2",
-   "up": 5,
-   "parts": 7
-  },
   {
    "id": "007bt-shore-diag2",
    "up": 0,
    "parts": 3
+  },
+  {
+   "id": "007be-boot4-e-r7f-arr-warm",
+   "up": 0,
+   "parts": 1
   }
  ],
  "upload_trouble": null
