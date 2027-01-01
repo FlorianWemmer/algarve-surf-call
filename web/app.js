@@ -1542,7 +1542,7 @@ let updateOcean, sea, sceneOpen = false, sceneGone = '', unloading = false;
 addEventListener('pagehide', () => unloading = true); addEventListener('pageshow', () => unloading = false);
 // The scene is drawn with WebGPU: Safari 26, Chrome and Edge, Firefox 141 or newer. gpu/ holds the renderer, the simulations and the shaders.
 const graphics = async () => {
-  const [{prepare, createRenderer}, {createSurf}, {createSea}] = await Promise.all([import('./gpu/renderer.js'), import('./gpu/surf.js'), import('./gpu/sea.js'), import('./gpu/lip.js')]), kit = await prepare('gpu/');
+  const [{prepare, createRenderer}, {createSurf}, {createSea}] = await Promise.all([import('./gpu/renderer.js'), import('./gpu/surf.js'), import('./gpu/sea.js'), import('./gpu/lip.js')]), kit = await prepare('gpu/', 'GPU_VERSION');
   if (!kit) throw new Error('This browser has no WebGPU');
   // A phone may take the graphics card away in the background: the page opens again where it was. A crash of the graphics (Chrome calls it
   // 'destroyed', nothing here destroys the card) or a second loss within two minutes would only come back: the page goes on without the 3D view.
@@ -1556,10 +1556,20 @@ const graphics = async () => {
   });
   return (T, canvas) => Object.assign(createRenderer(T, canvas, kit), {simulate: createSurf, windSea: createSea});
 };
+// A page kept from before an update meets files from after it: shaders it does not know, or none for its own. Then fetch the page anew, once in ten minutes.
+async function outdated(e) {
+  let last = 0; try { last = +sessionStorage.getItem('gpu-outdated') || 0; } catch { return false; }
+  if (!/^No WGSL/.test(e?.message) && !(e instanceof SyntaxError) || Date.now() - last < 600000) return false;
+  const page = await fetch(location.pathname, {cache: 'reload'}).then(r => r.ok && r.text(), () => '');
+  if (!page || page.includes("'gpu/', 'GPU_VERSION'")) return false;      // offline, or the same build: loading it again would change nothing
+  sessionStorage.setItem('gpu-outdated', Date.now());
+  location.reload();
+  return true;
+}
 function loadSea() {
   return sea ??= Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js'), graphics()])
     .then(([three, draw]) => { updateOcean = oceanScene(three, $('ocean'), () => { sceneOpen = true; $('scene').classList.remove('wait'); drawScene(); if (S.film) film(true); }, draw); $('ocean').hidden = false; drawScene(); })      // it fades in once its first picture is complete
-    .catch(e => { console.warn('3D view:', e); sea = null; S.film = false; $('ocean').hidden = true; $('status').hidden = false; $('status').textContent = navigator.gpu ? `The 3D view can’t load right now. Everything else works. (${String(e?.message ?? e).slice(0, 160)})` : 'The 3D view needs a newer browser, on an iPhone iOS 26. Everything else works.'; });      // the next beach tries again
+    .catch(async e => { console.warn('3D view:', e); if (await outdated(e)) return; sea = null; S.film = false; $('ocean').hidden = true; $('status').hidden = false; $('status').textContent = navigator.gpu ? `The 3D view can’t load right now. Everything else works. (${String(e?.message ?? e).slice(0, 160)})` : 'The 3D view needs a newer browser, on an iPhone iOS 26. Everything else works.'; });      // the next beach tries again
 }
 // Slow work waits while the camera is on its way.
 const whenCalm = run => updateOcean?.flying?.() ? setTimeout(whenCalm, 150, run) : run();

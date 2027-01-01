@@ -1,6 +1,6 @@
 {
- "made": "2027-01-01T16:09",
- "data": "2027-01-01T16:09",
+ "made": "2027-01-01T16:56",
+ "data": "2027-01-01T16:56",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -71,8 +71,8 @@
     "meia-praia",
     16,
     18,
-    7.2,
-    0.42,
+    6.8,
+    0.41,
     "Ankle to knee, clean, moderate NW offshore. Low tide, rising."
    ],
    [
@@ -80,7 +80,7 @@
     16,
     18,
     6.4,
-    0.63,
+    0.64,
     "Knee to waist, clean, moderate NW offshore. Low tide, rising."
    ],
    [
@@ -98,8 +98,8 @@
     16,
     18,
     3.8,
-    0.63,
-    "Knee to waist, clean, moderate NW offshore. Gentle, lip mostly soft, long walls. Low tide, rising."
+    0.64,
+    "Knee to waist, clean, moderate NW offshore. Gentle, lip mostly soft, short shoulders. Low tide, rising."
    ]
   ],
   "advanced": [
@@ -108,7 +108,7 @@
     16,
     18,
     4.5,
-    1.05,
+    1.04,
     "Chest high, clean, moderate NW offshore. Solid, lip mostly soft. Low tide, rising."
    ]
   ],
@@ -118,15 +118,15 @@
     16,
     18,
     8.1,
-    1.97,
-    "Head high plus, clean, moderate NW offshore. Heavy, lip may throw. Low tide, rising."
+    1.96,
+    "Head high plus, clean, moderate NW offshore. Punchy, lip may throw. Low tide, rising."
    ],
    [
     "zavial-beach",
     16,
     18,
     4.8,
-    1.96,
+    1.95,
     "Head high plus, clean, some close-outs, moderate NW offshore. Punchy, lip may throw, may close out at low tide. Low tide, rising."
    ],
    [
@@ -134,7 +134,7 @@
     16,
     18,
     3.7,
-    2.28,
+    2.27,
     "Overhead, messy, moderate NW cross-wind. Heavy, lip likely throws, short shoulders. Low tide, rising."
    ]
   ]
@@ -147,7 +147,7 @@
   ],
   "intermediate": [
    "Marginal at 3.8/10: go only if the check from the sand passes.",
-   "Check from the sand: leave it if sets are under 0.6 m or over 1.3 m, the surface is mostly clean or worse (onshore wind 9 km/h or more), or 4 in 10 sets or more close out.",
+   "Check from the sand: leave it if sets are under 0.6 m or over 1.3 m, the surface is mostly clean or worse (onshore wind 10 km/h or more), or 5 in 10 sets or more close out.",
    "No plan B within reach: rest and look again after the next update."
   ],
   "advanced": [

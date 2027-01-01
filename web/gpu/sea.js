@@ -134,12 +134,14 @@ export function createSea(T,renderer,{uniforms,fine}) {
   const view=GPUShaderStage.COMPUTE, wet={access:'write-only',format:'rgba16float',viewDimension:'2d-array'};
   const layout=device.createBindGroupLayout({entries:[{binding:0,visibility:view,buffer:{type:'uniform'}},{binding:1,visibility:view,buffer:{type:'storage'}},
     {binding:2,visibility:view,storageTexture:wet},{binding:3,visibility:view,storageTexture:wet}]});
-  const module=device.createShaderModule({code:code(n)}), pipes=['evolve','rows','columns'].map(entryPoint=>device.createComputePipeline({layout:device.createPipelineLayout({bindGroupLayouts:[layout]}),compute:{module,entryPoint}}));
+  const module=device.createShaderModule({code:code(n)}), pipes=['evolve','rows','columns'].map(entryPoint=>renderer.compute({layout:device.createPipelineLayout({bindGroupLayouts:[layout]}),compute:{module,entryPoint}}));
   const group=device.createBindGroup({layout,entries:[{binding:0,resource:{buffer:wind}},{binding:1,resource:{buffer:waves}},{binding:2,resource:store(slopes,0)},{binding:3,resource:store(heights,0)}]});
-  const shrink=device.createComputePipeline({layout:'auto',compute:{module:device.createShaderModule({code:SHRINK}),entryPoint:'shrink'}});
+  // Its own layout, so that it too is made in the background (renderer.compute).
+  const halving=device.createBindGroupLayout({entries:[{binding:0,visibility:view,texture:{sampleType:'unfilterable-float',viewDimension:'2d-array'}},{binding:1,visibility:view,storageTexture:wet}]});
+  const shrink=renderer.compute({layout:device.createPipelineLayout({bindGroupLayouts:[halving]}),compute:{module:device.createShaderModule({code:SHRINK}),entryPoint:'shrink'}});
   const steps=[];
   for (const [t,layers] of [[slopes,4],[heights,2]]) for (let i=1;i<levels;i++)
-    steps.push([device.createBindGroup({layout:shrink.getBindGroupLayout(0),entries:[{binding:0,resource:store(t,i-1)},{binding:1,resource:store(t,i)}]}),Math.max(1,n>>i>>3),layers]);
+    steps.push([device.createBindGroup({layout:halving,entries:[{binding:0,resource:store(t,i-1)},{binding:1,resource:store(t,i)}]}),Math.max(1,n>>i>>3),layers]);
   let last=null;
   return {update() {
     const v=uniforms.windVelocity.value, speed=Math.hypot(v.x,v.y), clock=uniforms.clock.value, key=[v.x,v.y,clock].join();
@@ -148,13 +150,13 @@ export function createSea(T,renderer,{uniforms,fine}) {
     queue.writeBuffer(wind,0,new Float32Array([speed>.05 ? v.x/speed : 0,speed>.05 ? v.y/speed : 1,speed,clock]));
     const encoder=device.createCommandEncoder(), pass=encoder.beginComputePass();
     pass.setBindGroup(0,group);
-    pass.setPipeline(pipes[0]);
+    pass.setPipeline(pipes[0].gpu);
     pass.dispatchWorkgroups(n/8,n/8,4);
-    pass.setPipeline(pipes[1]);
+    pass.setPipeline(pipes[1].gpu);
     pass.dispatchWorkgroups(n,1,4);
-    pass.setPipeline(pipes[2]);
+    pass.setPipeline(pipes[2].gpu);
     pass.dispatchWorkgroups(n,1,4);
-    pass.setPipeline(shrink);
+    pass.setPipeline(shrink.gpu);
     for (const [g,size,layers] of steps) { pass.setBindGroup(0,g); pass.dispatchWorkgroups(size,size,layers); }
     pass.end();
     queue.submit([encoder.finish()]);

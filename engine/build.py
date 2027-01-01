@@ -1,5 +1,5 @@
 """Model output -> the day's picks, the words, and one self-contained page (web/index.html)."""
-import functools, gzip, json, math, re, statistics as st
+import functools, gzip, hashlib, json, math, re, statistics as st
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -468,6 +468,8 @@ def main(now=None, keep=False, raw=None, write=True):
             if names.setdefault(name, file) != file:
                 raise SystemExit(f"{file} and {names[name]} both define {name}: rename one, the page would break")
         template = template.replace(f"/*{mark}*/", source)
+    # The files of the 3D view are their own, and a browser may still hold the last ones: ask for them by what is in them.
+    template = template.replace("GPU_VERSION", hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "web/gpu").iterdir()) if f.is_file())).hexdigest()[:10])
     # Keep the surveyed ground on the page only, out of journals and forecasts.
     with gzip.open(ROOT / "data/geo/terrain_heights.json.gz", "rt", encoding="utf-8") as file:
         survey = json.load(file)
