@@ -1579,7 +1579,16 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   // bank as narrow as a solitary wave in depth H/.78, 3.5 far out; a cell must hold the narrower crest.
   float narrowness=mix(clamp(.27/max(.01,k*k*face*face),3.5,8.),3.5,smoothstep(28.,200.,d-bank));
   float gathered=smoothstep(-40.,-15.,d-bank)*(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle*sqrt(narrowness/3.5)));
-  float narrow=exp(narrowness*(cos(phase+.55*slope)-1.));
+  // Shoaling swell pitches forward: its back grows long against its front as the Ursell number Ur = 3/8 H k/(kh)^3
+  // grows (Elgar & Guza 1985; Doering & Bowen 1995). Ruessink et al. (2012) give the asymmetry, and with it the wave
+  // form of Abreu et al. (2010) a back from crest to half height 1.75 times the front's at Ur 2, 2 at Ur 3, 2.3 at
+  // Ur 6. Here Ur of this wave, in the depth H/.78 at the bank rising 1:40 outside it (Green's law): As about -.1 two
+  // wavelengths out, -.45 one out, -.7 seconds before the bank. It was 0, the back as steep as the front (Lorenz,
+  // 1 Jan 2027). Behind the crest only, its width grows by that ratio; the front, the crest's height and place and
+  // the trough stay. The ratio squared divides the exponent, and eases off toward the trough where the sides meet.
+  float ursell=pow(max(0.,2.24*group/(omega*omega*max(.1,face))),1.82)*pow(1.+.0195*max(0.,d-bank)/max(.1,face),-4.17);
+  float pitched=1.+1.45*ursell/(ursell+3.26), backWidth=1.+(pitched*pitched-1.)*smoothstep(-.15,.15,slope)*smoothstep(-1.,0.,peak);
+  float narrow=exp(narrowness*(cos(phase+.55*slope)-1.)/backWidth);
   form=mix(form,2.*narrow-.5,gathered);
   float y=a*form;
   if(sideAmp>0.) y=y*sqrt(1.-sideAmp*sideAmp)+a*sideAmp*sidePass*cos(sidePhase);
@@ -1706,16 +1715,16 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       // The face, t from the crest (0) to its foot (1), as a share P of the height: (1-t)^n (1+nt). It is level at
       // both ends, so the crest is round and the foot runs into the trough without a crease, and it is steepest
       // a 1/n of the way down. A plunging face is hollow, steepest high up: n from 2.5 to 4. Spilling fronts stay
-      // straighter. Behind the crest the narrow back of a crest in shallow water (narrow, above) over a flat
-      // trough, so the back reaches still water some 2.5 H behind the crest (Derakhti et al. 2020: 1.8 to 2.9 H).
-      // A developed bore keeps the long saw-tooth back. Crest .82 H above still water, trough .18 H below.
+      // straighter. Behind the crest the narrow back of a crest in shallow water over a flat trough, as long
+      // against the face as the shoaling has made it (narrow and backWidth, above). A developed bore keeps the
+      // long saw-tooth back. Crest .82 H above still water, trough .18 H below.
       // Over the top, from .1 of the face behind the crest to .4 in front, the back bends into the face mirrored
       // about the crest, with a weight whose own bend ends at zero: the face bends 4 to 10 times as tightly as the
       // back, and the change drew a line along the crest; blending into the unmirrored face left a groove behind
       // it (VFX critic, 31 Dec 2026). The crest stays at the angle 0 and 3 to 7 degrees steeper below it.
       float s=angle>3.14159265 ? angle-6.2831853 : angle, t=s/front, n=2.5+3.*gather*mix(.15,.42+.08*plunge,smoothstep(0.,.3,plunge))*(1.-.6*developed);
       float back=cos(3.14159265*(t<1. ? abs(s) : 6.2831853-s)/(6.2831853-front)), span=2.-front/3.14159265, q=clamp(2.*t+.2,0.,1.);
-      float P=mix(mix(exp(2.4*narrowness*span*span*(back-1.)),.5+.5*back,developed),pow(max(1.-abs(t),0.),n)*(1.+n*abs(t)),q*q*q*(q*(q*6.-15.)+10.)*step(t,1.));
+      float P=mix(mix(exp(2.4*narrowness*span*span*(back-1.)/backWidth),.5+.5*back,developed),pow(max(1.-abs(t),0.),n)*(1.+n*abs(t)),q*q*q*(q*(q*6.-15.)+10.)*step(t,1.));
       float energy=pass.z*shape*smoothstep(.25,.8,H);
       y+=a*energy*(2.*P-.83+.33*gathered-form);
       // A crest that spills or crumbles turns white where its small lip lands, from the moment the crest

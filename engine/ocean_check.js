@@ -1702,6 +1702,38 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   const w=(rate,face,omega)=>Math.max(1.05,4*2*rate*Math.sqrt(9.81/face)/omega);
   assert.ok(w(.005,3,2*Math.PI/12)===1.05);
 }
+// The back of a shoaling crest (backWidth in unfolded()) grows long against its front with the Ursell number, as
+// Ruessink et al. (2012) with the wave form of Abreu et al. (2010) give it: from crest to half height 1.6 to 2.8
+// times the front's from Ur 2 on with the crest as narrow as the scene makes it (3 at most with any narrowness),
+// under 1.1 times where Ur is small. The front does not move, the crest stays
+// the highest point at the angle 0, each side falls all the way to the trough, and the two meet there.
+{
+  const ocean=fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8');
+  for (const s of ['float ursell=pow(max(0.,2.24*group/(omega*omega*max(.1,face))),1.82)*pow(1.+.0195*max(0.,d-bank)/max(.1,face),-4.17);',
+    'float pitched=1.+1.45*ursell/(ursell+3.26), backWidth=1.+(pitched*pitched-1.)*smoothstep(-.15,.15,slope)*smoothstep(-1.,0.,peak);',
+    'float narrow=exp(narrowness*(cos(phase+.55*slope)-1.)/backWidth);','exp(2.4*narrowness*span*span*(back-1.)/backWidth)'])
+    assert.ok(ocean.includes(s),`the long back: ${s.slice(0,40)}`);
+  const ss=(a,b,x)=>{ const v=Math.min(Math.max((x-a)/(b-a),0),1); return v*v*(3-2*v); };
+  const narrow=(phi,N,U,width=true)=>{ const slope=Math.sin(phi), peak=Math.cos(phi), p=1+1.45*U/(U+3.26),
+    w=width ? 1+(p*p-1)*ss(-.15,.15,slope)*ss(-1,0,peak) : 1; return Math.exp(N*(Math.cos(phi+.55*slope)-1)/w); };
+  const half=(f,dir)=>{ let x=0; while (f(x)>.5) x+=dir*1e-3; return Math.abs(x); };
+  for (const T of [8,12,16]) for (const face of [.8,1.5,2.5,4]) for (const group of [.6,1,1.3]) for (const out of [-20,0,35,75,150,300]) {
+    const omega=2*Math.PI/T, Ur=2.24*group/(omega*omega*face)*Math.pow(1+.0195*Math.max(0,out)/face,-2.29), U=Math.pow(Ur,1.82);
+    let k=omega/Math.sqrt(9.81*face/.78); for (let i=0;i<40;i++) k=omega*omega/(9.81*Math.tanh(k*face/.78));
+    const own=Math.min(8,Math.max(3.5,.27/(k*k*face*face))), far=ss(28,200,out);
+    for (const N of [own*(1-far)+3.5*far,3.5,8]) {
+      const f=phi=>narrow(phi,N,U), tag=`T ${T}, face ${face}, group ${group}, ${out} m out, narrowness ${N}`;
+      for (let phi=-Math.PI;phi<-.15;phi+=.01) assert.ok(Math.abs(f(phi)-narrow(phi,N,U,false))<(phi>-Math.PI+.16 ? 1e-12 : 1e-4),`the front moved, ${tag}`);
+      let last=f(0);
+      for (let phi=.002;phi<=Math.PI;phi+=.002) { const v=f(phi); assert.ok(v<=last+1e-12,`the back rises at ${phi.toFixed(3)}, ${tag}`); last=v; }
+      assert.ok(Math.abs(f(Math.PI-1e-9)-f(-Math.PI+1e-9))<1e-6,`the sides do not meet at the trough, ${tag}`);
+      const ratio=half(f,1)/half(f,-1);
+      if (Ur>=2) assert.ok(ratio>=1.6 && ratio<=(N===own*(1-far)+3.5*far ? 2.8 : 3),`back ${ratio.toFixed(2)} times the front at Ur ${Ur.toFixed(2)}, ${tag}`);
+      if (Ur<=.3) assert.ok(ratio<1.1,`back ${ratio.toFixed(2)} times the front at Ur ${Ur.toFixed(2)}, ${tag}`);
+      assert.ok(ratio>=1,`back shorter than the front, ${tag}`);
+    }
+  }
+}
 // The rows ahead of a throwing crest (onCrest(), overturnRows): in order everywhere, the one on the crest stays on it,
 // at least three times as many where the nose turns (.17 to .33 faces ahead at rest), never under .7 as many.
 {
