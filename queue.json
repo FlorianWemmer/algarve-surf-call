@@ -1,38 +1,21 @@
 {
- "updated": "2027-01-01T16:19:50Z",
+ "updated": "2027-01-01T16:20:25Z",
  "disk_free_gb": 209,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:19:50Z",
+   "beat": "2027-01-01T16:20:25Z",
    "free_gb": 209,
-   "gpu_now": 34,
-   "gpu_10min": 25,
+   "gpu_now": 3,
+   "gpu_10min": 27,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "007be-far3-fade-depth",
-   "since": "2027-01-01T16:19:16Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 22,
-   "large": false,
-   "exclusive": true,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [
-  {
-   "id": "007bn-sea-diag",
-   "up": 2,
-   "parts": 4,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "007bh-face-sea-dbg",
    "up": 0,
@@ -52,6 +35,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "007be-far3-fade-depth",
+   "up": 0,
+   "parts": 7,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "021-shape-bend",
    "up": 0,
    "parts": 2,
@@ -59,6 +48,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-01T16:20:21Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 65,
+   "ok": 22,
+   "total": 22,
+   "result": "22/22 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
+   "failed": null,
+   "parts": 7,
+   "uploaded": false,
+   "id": "007be-far3-fade-depth"
+  },
   {
    "at": "2027-01-01T16:19:12Z",
    "worker": "mac-metal-ae13",
@@ -117,7 +118,8 @@
    "result": "25/25 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s",
    "failed": null,
    "parts": 4,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "e3f50a07eade76deb4af91cedfa7cc4adcecf63e",
    "id": "007bn-sea-diag"
   },
   {
