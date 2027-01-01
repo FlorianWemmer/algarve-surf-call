@@ -1864,6 +1864,11 @@ vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
   }
   if(j.w>0.){
     float w=smoothstep(.0,.25,j.w)*smoothstep(-1.05,.55,j.z)*(1.-smoothstep(1.05,2.6,j.z));
+    // The cavity itself is carved as the lip flies over it, from where its tip leaves (about .25 of the throw's time)
+    // till it lands, and only under a throw the face turns over for (overturnFoot.taper). Carved from before the face
+    // stood upright, it stood at the breaking point as a dark crater in the unbroken face with only a fleck of lip in it
+    // (cinema critic 2, 1a; real barrels: there the lip is vanishingly small, with no cavity and nothing dark).
+    float carved=smoothstep(${overturnFoot.taper[0].toFixed(2)},${overturnFoot.taper[1].toFixed(2)},j.w)*smoothstep(.2,1.,j.z)*(1.-smoothstep(1.05,2.6,j.z));
     float s=(p.z-C.z)/max(.01,j.x*j.w);
     // As the sheet settles, round the join to the incoming swell.
     // Quadratic blend of max(s,0) with matching slopes at both ends. Only as the sea's face lets go of its overturn
@@ -1879,7 +1884,7 @@ vec3 receiverAt(vec3 p,vec3 C,vec4 j,inout vec4 crest,out float impact){
     wall-=max(0.,C.y-p.y-j.y*j.w)*smoothstep(.45,1.9,s);
     // Let go before the flat water, or each end of a throwing section draws a
     // ridge from the crest far toward the beach.
-    p.y=mix(p.y,wall,w*(1.-smoothstep(1.2,3.4,s)));
+    p.y=mix(p.y,wall,carved*(1.-smoothstep(1.2,3.4,s)));
     // Roll the near-impact jet into a spreading band of aerated water.
     float crash=w*smoothstep(.95,1.5,j.z+.05*sin(1.1*p.x+seeds.w))*(1.-smoothstep(1.45,1.95,j.z));
     float splash=jetSplash(s,j.z,crash);
