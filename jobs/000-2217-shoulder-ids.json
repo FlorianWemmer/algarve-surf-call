@@ -1,5 +1,5 @@
 {
- "note": "Shoulder task force: part-ID frames on main b468326 (gpu/shoulder-ids: sea R = throw share j.w, G = overturn turned; lip red, B = half its metres to the sheet end) and the same views in colour, at the barrel hours of Zavial, Amado and Arrifana. Which surface stands in front of the lip at the breaking point.",
+ "note": "Shoulder task force: part-ID frames on main b468326 (gpu/shoulder-ids: sea R = throw share j.w, G = overturn turned; lip red, B = half its metres to the sheet end) and the same views in colour, at the barrel hours of Zavial, Amado and Arrifana. Which surface stands in front of the lip at the breaking point. nosea/: the same part-ID frames with the sea hidden: every lip pixel that the sea covers in ids/ is lip behind the face.",
  "defaults": {
   "size": "390x844",
   "raw": "only",
@@ -341,6 +341,189 @@
    "size": "1280x720",
    "at": 0.5,
    "out": "col/close/ama-at+0.5.png"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-zav3-at-1.0",
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "at": -1.0,
+   "out": "nosea/seq3/zav-at-1.0.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-zav3-at-0.5",
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "nosea/seq3/zav-at-0.5.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-zav3-at0.0",
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "nosea/seq3/zav-at0.0.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-zav3-at+0.5",
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "nosea/seq3/zav-at+0.5.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-ama3-at-1.0",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -1.0,
+   "out": "nosea/seq3/ama-at-1.0.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-ama3-at-0.5",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "nosea/seq3/ama-at-0.5.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-ama3-at0.0",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "nosea/seq3/ama-at0.0.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-ama3-at+0.5",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "nosea/seq3/ama-at+0.5.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-arr3-at-1.0",
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "at": -1.0,
+   "out": "nosea/seq3/arr-at-1.0.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-arr3-at-0.5",
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "at": -0.5,
+   "out": "nosea/seq3/arr-at-0.5.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-arr3-at0.0",
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "at": 0.0,
+   "out": "nosea/seq3/arr-at0.0.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-arr3-at+0.5",
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "at": 0.5,
+   "out": "nosea/seq3/arr-at+0.5.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-zavclose-at-1.5",
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -1.5,
+   "out": "nosea/close/zav-at-1.5.png",
+   "zoom": "300,320,2,2",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-zavclose-at-0.5",
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -0.5,
+   "out": "nosea/close/zav-at-0.5.png",
+   "zoom": "300,320,2,2",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-zavclose-at+0.5",
+   "route": "zavial-point?h=15&parts=1",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": 0.5,
+   "out": "nosea/close/zav-at+0.5.png",
+   "zoom": "300,320,2,2",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-amaclose-at-1.5",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "at": -1.5,
+   "out": "nosea/close/ama-at-1.5.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-amaclose-at-0.5",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "at": -0.5,
+   "out": "nosea/close/ama-at-0.5.png",
+   "hide": "sea"
+  },
+  {
+   "build": "origin/gpu/shoulder-ids",
+   "name": "nosea-amaclose-at+0.5",
+   "route": "amado?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "size": "1280x720",
+   "at": 0.5,
+   "out": "nosea/close/ama-at+0.5.png",
+   "hide": "sea"
   }
  ]
 }
