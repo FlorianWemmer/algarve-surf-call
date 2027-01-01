@@ -1,28 +1,28 @@
 # Friday 1 January 2027
 
-Call forecast, last updated 2027-01-01 15:42. Confidence high.
+Call forecast, last updated 2027-01-01 16:09. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
 | Swell offshore | 3.8 m, 15 s, NW (326°) | 3.5 m, 15 s, NW (326°) | 3.3 m, 14 s, NW (325°) |
-| Wind at Sagres | 7 km/h N, gusts 15 | 10 km/h NW, gusts 21 | 16 km/h NW, gusts 29 |
+| Wind at Sagres | 7 km/h N, gusts 15 | 11 km/h NW, gusts 21 | 17 km/h NW, gusts 30 |
 
 Tide: low 02:50 (1.4 m), high 09:10 (2.7 m), low 15:35 (1.3 m), high 21:50 (2.6 m). Light 07:49–17:28. Water 16 °C.
 
 ## Our call
 
-- **Beginner:** Meia Praia 15:00–17:35, 7.2/10, 0.4 m. Ankle to knee, clean, moderate NW offshore. Low tide around 16:00. Or Praia da Rocha 15:00–17:35 (6.4), Salema 15:00–17:35 (6.0).
-  - Check from the sand: switch to Praia da Rocha if sets are under 0.3 m or over 1.2 m, or the surface is messy or worse (onshore wind 20 km/h or more).
-  - Plan B: Praia da Rocha 16:00 to 17:35, 6.4/10.
-- **Advanced:** Cabanas Velhas 15:00–17:35, 4.6/10, 1.1 m. Chest high, clean, moderate NW offshore. Solid, lip mostly soft. Low tide around 16:00. Or Barranco 15:00–17:35 (3.0).
-  - Marginal at 4.6/10: go only if the check from the sand passes.
-  - Check from the sand: leave it if sets are under 0.9 m or over 2.2 m, the surface is bumpy or worse (onshore wind 13 km/h or more), or 6 in 10 sets or more close out.
+- **Beginner:** Meia Praia 16:00–17:35, 7.2/10, 0.4 m. Ankle to knee, clean, moderate NW offshore. Low tide, rising. Or Praia da Rocha 16:00–17:35 (6.4), Salema 16:00–17:35 (6.0).
+  - Check from the sand: leave it if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 19 km/h or more).
   - No plan B within reach: rest and look again after the next update.
-- **Expert:** Zavial point 15:00–17:35, 8.2/10, 2.0 m. Head high plus, clean, moderate NW offshore. Heavy, lip may throw. Low tide around 16:00. Or Zavial 15:00–17:35 (4.8), Carrapateira left 15:00–17:35 (3.6).
-  - Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.6 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.
-  - Plan B: Zavial 16:00 to 17:35, 4.8/10.
+- **Advanced:** Cabanas Velhas 16:00–17:35, 4.5/10, 1.1 m. Chest high, clean, moderate NW offshore. Solid, lip mostly soft. Low tide, rising.
+  - Marginal at 4.5/10: go only if the check from the sand passes.
+  - Check from the sand: leave it if sets are under 0.9 m or over 2.2 m, the surface is bumpy or worse (onshore wind 12 km/h or more), or 6 in 10 sets or more close out.
+  - No plan B within reach: rest and look again after the next update.
+- **Expert:** Zavial point 16:00–17:35, 8.1/10, 2.0 m. Head high plus, clean, moderate NW offshore. Heavy, lip may throw. Low tide, rising. Or Zavial 16:00–17:35 (4.8), Tonel 16:00–17:35 (3.7).
+  - Check from the sand: leave it if sets are under 1.3 m or over 3.6 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.
+  - No plan B within reach: rest and look again after the next update.
 
 ## What we saw
 
