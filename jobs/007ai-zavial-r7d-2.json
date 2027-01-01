@@ -1,0 +1,125 @@
+{
+ "defaults": {
+  "build": [
+   "origin/gpu/ship-r7d"
+  ],
+  "size": "390x844",
+  "raw": true,
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "phone-zavial-15",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "out": "phone/zavial-15.png"
+  },
+  {
+   "name": "phone3-zavial-15",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "dpr": 3,
+   "out": "phone3/zavial-15.png"
+  },
+  {
+   "name": "phone-zavial-12",
+   "route": "zavial-point?h=12",
+   "clock": "2026-12-31T12:00",
+   "out": "phone/zavial-12.png"
+  },
+  {
+   "name": "phone3-zavial-12",
+   "route": "zavial-point?h=12",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "phone3/zavial-12.png"
+  },
+  {
+   "name": "zavial-at-4.0",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "at": -4.0,
+   "out": "seq/zavial-at-4.0.png"
+  },
+  {
+   "name": "zavial-at-3.0",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "at": -3.0,
+   "out": "seq/zavial-at-3.0.png"
+  },
+  {
+   "name": "zavial-at-2.5",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "at": -2.5,
+   "out": "seq/zavial-at-2.5.png"
+  },
+  {
+   "name": "zavial-at-2.0",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "at": -2.0,
+   "out": "seq/zavial-at-2.0.png"
+  },
+  {
+   "name": "zavial-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "at": -1.5,
+   "out": "seq/zavial-at-1.5.png"
+  },
+  {
+   "name": "zavial-at-1.0",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "at": -1.0,
+   "out": "seq/zavial-at-1.0.png"
+  },
+  {
+   "name": "zavial-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "at": -0.5,
+   "out": "seq/zavial-at-0.5.png"
+  },
+  {
+   "name": "zavial-at0.0",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "at": 0.0,
+   "out": "seq/zavial-at0.0.png"
+  },
+  {
+   "name": "zavial-at1.0",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "at": 1.0,
+   "out": "seq/zavial-at1.0.png"
+  },
+  {
+   "name": "zavial-close-at-2.0",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "at": -2.0,
+   "zoom": "195,420,2,0",
+   "out": "close/zavial-at-2.0.png"
+  },
+  {
+   "name": "zavial-close-at-1.0",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "at": -1.0,
+   "zoom": "195,420,2,0",
+   "out": "close/zavial-at-1.0.png"
+  },
+  {
+   "name": "desk-zavial-15",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "size": "1440x900",
+   "out": "desk/zavial-15.png"
+  }
+ ]
+}
