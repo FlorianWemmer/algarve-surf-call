@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:23:48Z",
+ "beat": "2027-01-01T22:24:20Z",
  "free_gb": 171,
  "gpu_now": 6,
- "gpu_10min": 48,
+ "gpu_10min": 45,
  "hold": null,
  "running": [
   {

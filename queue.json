@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:23:48Z",
+ "updated": "2027-01-01T22:24:20Z",
  "disk_free_gb": 171,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:23:48Z",
+   "beat": "2027-01-01T22:24:20Z",
    "free_gb": 171,
    "gpu_now": 6,
-   "gpu_10min": 48,
+   "gpu_10min": 45,
    "hold": null
   }
  ],
@@ -46,6 +46,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0-222403-xl-tube-s5m",
+   "kind": "other",
+   "total": 1,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
   {
    "id": "000-2215-lip-shoulder",
    "kind": "pictures",

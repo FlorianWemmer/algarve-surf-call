@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-01 22:23 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:24 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:23 | 171 GB | 6 %, 48 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:24 | 171 GB | 6 %, 45 % | working |
 
 ## Running (3)
 
@@ -13,21 +13,22 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-2210-cinema-barrels-base** 4 of 10, pictures, since 22:13, mac-metal-ae13
 - **000-2212-cinema-frame** 4 of 28, pictures, since 22:13, mac-metal-ae13
 
-## Waiting (13), in order
+## Waiting (14), in order
 
-1. 000-2215-lip-shoulder: 45 pictures
-2. 000-2216-barrel-ref: 22 pictures
-3. 000-2217-shoulder-ids: 47 pictures
-4. 000-2218-shoulder-cuts: other
-5. 000-2219-lip-shoulder-gate: 90 pictures LARGE
-6. 000-2221-lcol-g: 90 pictures LARGE
-7. 000-2222-lcol-gate: 150 pictures LARGE
-8. 000-2222-lipcolour2: 24 pictures
-9. 000-2226-grey-meas: 30 pictures
-10. 007acg-foam-as-debug: 12 pictures
-11. 007cy-translate-peel: other
-12. 007dn-holes-proof: 42 pictures
-13. 007fh-foamlook-8: 132 pictures LARGE
+1. 000-0-222403-xl-tube-s5m: other
+2. 000-2215-lip-shoulder: 45 pictures
+3. 000-2216-barrel-ref: 22 pictures
+4. 000-2217-shoulder-ids: 47 pictures
+5. 000-2218-shoulder-cuts: other
+6. 000-2219-lip-shoulder-gate: 90 pictures LARGE
+7. 000-2221-lcol-g: 90 pictures LARGE
+8. 000-2222-lcol-gate: 150 pictures LARGE
+9. 000-2222-lipcolour2: 24 pictures
+10. 000-2226-grey-meas: 30 pictures
+11. 007acg-foam-as-debug: 12 pictures
+12. 007cy-translate-peel: other
+13. 007dn-holes-proof: 42 pictures
+14. 007fh-foamlook-8: 132 pictures LARGE
 
 ## Pictures going up
 
