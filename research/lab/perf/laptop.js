@@ -61,7 +61,7 @@ const med=a=>{ const s=[...a].sort((x,y)=>x-y); return s.length ? s[Math.floor(s
   const o=C.launchOptions();
   if (env.HEADED) { o.headless=false; o.args=(o.args||[]).filter(a=>!/^--headless/.test(a)); }
   const {chromium}=C.playwright(), b=await chromium.launch(o);
-  const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:+dpr,timezoneId:'Europe/Lisbon',locale:'en-GB'});
+  const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:+dpr,isMobile:W<800,hasTouch:W<800,timezoneId:'Europe/Lisbon',locale:'en-GB'});
   const p=await ctx.newPage(); const errors=[];
   await p.addInitScript(()=>localStorage.setItem('surf-profile',JSON.stringify({level:'advanced'})));   // past the first-visit setup, as the kit does
   if (env.BUDGET) await p.addInitScript(v=>{window.__perfBudget=v},+env.BUDGET);
