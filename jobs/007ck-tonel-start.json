@@ -1,0 +1,114 @@
+{
+ "note": "Shape builder: Tonel's section start on the break-start fix (gpu/bohr-on-main 7c4217e): phone at -1, -0.5, 0, +0.5 s normal and in part-ID colours (gpu/ids-bohr-main f95530d), and the desk view. Raw only, 9 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400,
+  "webp": true
+ },
+ "jobs": [
+  {
+   "name": "tonel-phone-at-1.0",
+   "at": -1.0,
+   "build": [
+    "7c4217eb6f9597c01b33b521a9954f026c6e5ecb"
+   ],
+   "out": "phone3/tonel-at-1.0.png",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3
+  },
+  {
+   "name": "ids-tonel-phone-at-1.0",
+   "at": -1.0,
+   "build": [
+    "f95530d6b1c9a62fd358bc8333e0fa0931c1df93"
+   ],
+   "hide": "sky,land,riders,people",
+   "out": "ids/phone3/tonel-at-1.0.png",
+   "route": "tonel?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3
+  },
+  {
+   "name": "tonel-phone-at-0.5",
+   "at": -0.5,
+   "build": [
+    "7c4217eb6f9597c01b33b521a9954f026c6e5ecb"
+   ],
+   "out": "phone3/tonel-at-0.5.png",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3
+  },
+  {
+   "name": "ids-tonel-phone-at-0.5",
+   "at": -0.5,
+   "build": [
+    "f95530d6b1c9a62fd358bc8333e0fa0931c1df93"
+   ],
+   "hide": "sky,land,riders,people",
+   "out": "ids/phone3/tonel-at-0.5.png",
+   "route": "tonel?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3
+  },
+  {
+   "name": "tonel-phone-at0.0",
+   "at": 0.0,
+   "build": [
+    "7c4217eb6f9597c01b33b521a9954f026c6e5ecb"
+   ],
+   "out": "phone3/tonel-at0.0.png",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3
+  },
+  {
+   "name": "ids-tonel-phone-at0.0",
+   "at": 0.0,
+   "build": [
+    "f95530d6b1c9a62fd358bc8333e0fa0931c1df93"
+   ],
+   "hide": "sky,land,riders,people",
+   "out": "ids/phone3/tonel-at0.0.png",
+   "route": "tonel?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3
+  },
+  {
+   "name": "tonel-phone-at0.5",
+   "at": 0.5,
+   "build": [
+    "7c4217eb6f9597c01b33b521a9954f026c6e5ecb"
+   ],
+   "out": "phone3/tonel-at0.5.png",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3
+  },
+  {
+   "name": "ids-tonel-phone-at0.5",
+   "at": 0.5,
+   "build": [
+    "f95530d6b1c9a62fd358bc8333e0fa0931c1df93"
+   ],
+   "hide": "sky,land,riders,people",
+   "out": "ids/phone3/tonel-at0.5.png",
+   "route": "tonel?h=16&parts=1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3
+  },
+  {
+   "name": "tonel-desk",
+   "build": [
+    "7c4217eb6f9597c01b33b521a9954f026c6e5ecb"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "desk/tonel.png"
+  }
+ ]
+}
