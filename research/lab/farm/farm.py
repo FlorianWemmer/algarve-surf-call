@@ -687,7 +687,7 @@ class Farm:
         self.tips, self.read_at, self.finished_then, self.kit_at = {}, None, set(), None
         self.tries = read_json(S / "tries.json", {}); self.holding = None; self.others_first = False
         self.chrome_sick = None; self.gpu = []; self.page = ""; self.offline = None; self.last_probe = self.npm_after = -1e9; self.repacking = False
-        self.state, self.uploads = State(self), Uploads(self); self.last_clean = time.monotonic()
+        self.state, self.uploads = State(self), Uploads(self); self.last_clean = time.monotonic(); self.last_look = -1e9
 
     def runs(self):
         with self.mu: return list(self.running.values())
@@ -1083,13 +1083,14 @@ class Farm:
         """Nothing runs: tidy up. Git's own maintenance is off in this clone, it wrote a full copy of 9 GB per commit."""
         if setting("CLEAN") and time.monotonic() - self.last_clean > float(ENV.get("CLEAN_EVERY", 3600)): self.last_clean = time.monotonic(); self.clean()
         last = read_json(S / "maintenance.json", {})
-        if not setting("MAINT") or self.repacking or self.waiting() or self.uploads.waiting() or time.time() - when(last.get("at")) < 86400: return
+        if not setting("MAINT") or self.repacking or self.waiting() or self.uploads.waiting() or time.time() - when(last.get("at")) < 86400 or time.monotonic() - self.last_look < 300: return
+        self.last_look = time.monotonic()
         n = dict(l.split(": ", 1) for l in git("count-objects", "-v").decode().splitlines() if ": " in l)
-        write(S / "maintenance.json", json.dumps({"at": stamp(), **n}))
         if int(n["count"]) < 5000 and int(n["packs"]) < 50: return
         need = int(n["size-pack"]) / 2**20 + setting("MIN_GB")                 # it writes a full copy before it removes the old packs
         if free_gb() < need: log(f"git: packs not merged, that needs {need:.0f} GB free"); return
-        if any(re.search(r"git.*(repack|pack-objects|gc)\b", c) for _, c in processes().values()): return
+        if any(re.search(r"\bgit\b.*\s(repack|gc)(\s|$)", c) for _, c in processes().values()): return      # not our own "-c gc.auto=0"
+        write(S / "maintenance.json", json.dumps({"at": stamp(), **n}))
         def repack():
             t = time.monotonic()
             try: git("repack", "-a", "-d", "-k", "-l", "-q", timeout=3600, cancel=self.stopping); log(f"git: {n['packs']} packs and {n['count']} loose objects merged in {time.monotonic() - t:.0f} s")
