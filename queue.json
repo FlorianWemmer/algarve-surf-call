@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T16:22:44Z",
- "disk_free_gb": 209,
+ "updated": "2027-01-01T16:23:20Z",
+ "disk_free_gb": 208,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:22:44Z",
-   "free_gb": 209,
-   "gpu_now": 3,
-   "gpu_10min": 22,
+   "beat": "2027-01-01T16:23:20Z",
+   "free_gb": 208,
+   "gpu_now": 81,
+   "gpu_10min": 24,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "007aba-foam-alpha1",
    "since": "2027-01-01T16:22:35Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 32,
    "total": 35,
    "large": false,
    "exclusive": false,
@@ -29,7 +29,7 @@
  "uploading": [
   {
    "id": "007aba-ww-lobes-e2",
-   "up": 2,
+   "up": 5,
    "parts": 11,
    "worker": "mac-metal-ae13"
   },
