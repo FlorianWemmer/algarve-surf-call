@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (lead, push to main of gpu/ride-grade-m): d2f7eae6",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ship3-ride-grade-m", "keep": true}
+ ]
+}
