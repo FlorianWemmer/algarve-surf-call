@@ -1,0 +1,6 @@
+{"defaults":{"size":"1280x720","raw":true,"frames":2,"step":400},
+ "jobs":[
+  {"name":"dbg-zavclose-at-0.5","build":"dc0e42a1d339d0ca25945e2615bd1f7b62240784","route":"zavial-point?h=15","clock":"2027-01-01T15:00","at":-0.5,"out":"dbg/close-zavial-at-0.5.png"},
+  {"name":"dbg-zavclose-at-1.5","build":"dc0e42a1d339d0ca25945e2615bd1f7b62240784","route":"zavial-point?h=15","clock":"2027-01-01T15:00","at":-1.5,"out":"dbg/close-zavial-at-1.5.png"},
+  {"name":"e-zavclose-at-0.5","build":"a0d279c720f0a57a3e21c8b238023dcafd62452d","route":"zavial-point?h=15","clock":"2027-01-01T15:00","at":-0.5,"out":"e1/close-zavial-at-0.5.png"}
+ ]}
