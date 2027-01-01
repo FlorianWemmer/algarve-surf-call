@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-01T22:38:54Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 5,
+ "ok": 0,
+ "total": 10,
+ "result": "FAILED, see FAILED.txt",
+ "failed": "run.js rc=2, no results.json: run.js: unknown build: origin/gpu/peel-a-film",
+ "parts": 1,
+ "uploaded": false
+}
