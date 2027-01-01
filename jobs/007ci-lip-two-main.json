@@ -2,7 +2,7 @@
  "note": "Lip builder: the landed-sheet fix squashed on main 3d76b6f (gpu/lip-two-main 7e6be98) and main itself, the 30 trial views each, raw only, for the seam gate.",
  "defaults": {
   "build": [
-   "3d76b6f3",
+   "3d76b6f3b075c1bae24d816bf862578b4a7d4f92",
    "origin/gpu/lip-two-main"
   ],
   "size": "390x844",
