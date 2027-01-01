@@ -1,0 +1,16 @@
+{
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 3,
+   "trace": true,
+   "build": "cd3b54bb3ac27b97f4ab56f3966f6fc00d48acf1",
+   "frames": 0,
+   "timeout": 400,
+   "name": "boot3-b-arr-nonce",
+   "route": "arrifana?nonce",
+   "out": "boot3-b-arr-nonce.png",
+   "cold": true
+  }
+ ]
+}
