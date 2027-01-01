@@ -1,0 +1,191 @@
+{
+ "note": "Zavial shoulder (the live critic's fault 3, the teal sheet behind the curl; gpu/sea-diag-facetex off main): what makes it light and streaked. K0 main; K1 no ribs; K2 no unfolding of the chop up the face; K3 the mirror on walls at half; K4 none. seq3 -0.5, +1.0, +2.0 and phone. Raw only, 20 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-diag-facetex",
+   "keep": true
+  },
+  {
+   "name": "K0-seq3-zavial-at-0.5",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "K0/seq3/zavial-at-0.5.png"
+  },
+  {
+   "name": "K0-seq3-zavial-at+1.0",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "K0/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "K0-seq3-zavial-at+2.0",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "K0/seq3/zavial-at+2.0.png"
+  },
+  {
+   "name": "K0-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "K0/phone3/zavial.png"
+  },
+  {
+   "name": "K1-seq3-zavial-at-0.5",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=0,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "K1/seq3/zavial-at-0.5.png"
+  },
+  {
+   "name": "K1-seq3-zavial-at+1.0",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=0,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "K1/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "K1-seq3-zavial-at+2.0",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=0,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "K1/seq3/zavial-at+2.0.png"
+  },
+  {
+   "name": "K1-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=0,1,1,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "K1/phone3/zavial.png"
+  },
+  {
+   "name": "K2-seq3-zavial-at-0.5",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,0,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "K2/seq3/zavial-at-0.5.png"
+  },
+  {
+   "name": "K2-seq3-zavial-at+1.0",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,0,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "K2/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "K2-seq3-zavial-at+2.0",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,0,1,0",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "K2/seq3/zavial-at+2.0.png"
+  },
+  {
+   "name": "K2-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,0,1,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "K2/phone3/zavial.png"
+  },
+  {
+   "name": "K3-seq3-zavial-at-0.5",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,1,.5,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "K3/seq3/zavial-at-0.5.png"
+  },
+  {
+   "name": "K3-seq3-zavial-at+1.0",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,1,.5,0",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "K3/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "K3-seq3-zavial-at+2.0",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,1,.5,0",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "K3/seq3/zavial-at+2.0.png"
+  },
+  {
+   "name": "K3-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,1,.5,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "K3/phone3/zavial.png"
+  },
+  {
+   "name": "K4-seq3-zavial-at-0.5",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,1,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "dpr": 3,
+   "out": "K4/seq3/zavial-at-0.5.png"
+  },
+  {
+   "name": "K4-seq3-zavial-at+1.0",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,1,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "dpr": 3,
+   "out": "K4/seq3/zavial-at+1.0.png"
+  },
+  {
+   "name": "K4-seq3-zavial-at+2.0",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,1,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "dpr": 3,
+   "out": "K4/seq3/zavial-at+2.0.png"
+  },
+  {
+   "name": "K4-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex2=1,1,0,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "K4/phone3/zavial.png"
+  }
+ ]
+}
