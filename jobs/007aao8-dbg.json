@@ -1,0 +1,39 @@
+{
+ "defaults": {
+  "build": [
+   "ab49b7d8895e2376c39be4f31c9ef4eafb378638"
+  ],
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "at": -1.5,
+   "name": "zc-at-1.5",
+   "out": "zc/zavial-at-1.5.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "at": -1.0,
+   "name": "zc-at-1.0",
+   "out": "zc/zavial-at-1.0.png"
+  },
+  {
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "zoom": "300,320,2,2",
+   "at": -0.5,
+   "name": "zc-at-0.5",
+   "out": "zc/zavial-at-0.5.png"
+  }
+ ]
+}
