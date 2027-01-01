@@ -2,45 +2,32 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:28:46Z",
- "free_gb": 186,
- "gpu_now": 73,
- "gpu_10min": 16,
- "hold": null,
- "running": [
-  {
-   "id": "007ci-face-chop",
-   "since": "2027-01-01T19:26:43Z",
-   "stage": "shaders",
-   "done": 33,
-   "total": 33,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007cr-arrifana-dbg15",
-   "since": "2027-01-01T19:26:43Z",
-   "stage": "commit",
-   "done": 11,
-   "total": 11,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007aao9-s5",
-   "since": "2027-01-01T19:28:31Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 62,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "beat": "2027-01-01T19:30:45Z",
+ "free_gb": 185,
+ "gpu_now": 0,
+ "gpu_10min": 17,
+ "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Failed to connect to githu",
+ "running": [],
  "uploading": [
   {
    "id": "007aca-foam-ripe-gate",
-   "up": 1,
+   "up": 2,
    "parts": 6
+  },
+  {
+   "id": "007cr-arrifana-dbg15",
+   "up": 0,
+   "parts": 2
+  },
+  {
+   "id": "007ci-face-chop",
+   "up": 0,
+   "parts": 4
+  },
+  {
+   "id": "007aao9-s5",
+   "up": 0,
+   "parts": 7
   }
  ],
  "upload_trouble": null
