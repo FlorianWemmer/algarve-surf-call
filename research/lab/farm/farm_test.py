@@ -302,7 +302,19 @@ def case_network():
     hook.write_text(f'#!/bin/bash\nread a b ref; if [ "$ref" = refs/heads/{farm.RENDERS} ] && [ $(wc -l < "{n}" 2>/dev/null || echo 0) -lt 4 ]; then echo x >> "{n}"; echo "The requested URL returned error: 408"; exit 1; fi\n'); hook.chmod(0o755)
     b.jobs(**{"007a": 3, "007b": 1}); w.start(); until("pushes refused", lambda: w.log().count("push failed") >= 1); b.jobs(**{"0002-ship": 1}); until("a done while its pictures wait", lambda: "007a" in b.done())
     until("all up", lambda: b.up("007a", "007b", "0002-ship")); b.complete("007a", "007b", "0002-ship"); o = [re.search(r"Renders: (\S+)", m)[1] for m in b.log() if "Renders" in m]
-    assert o[0] == "0002-ship" and o[-1] == "007b", f"the ship candidate goes up first, then in order: {o}"; assert len(n.read_text().split()) == 4 and [b.starts().count(i) for i in ("007a", "007b")] == [1, 1]
+    assert o[0] == "0002-ship" and len([1 for x, y in zip(o, o[1:]) if x != y]) == 2, f"the ship candidate goes up first, then one file after the other: {o}"; assert len(n.read_text().split()) == 4 and [b.starts().count(i) for i in ("007a", "007b")] == [1, 1]
+
+def case_quick():
+    """A good line: many parts, also of several files, go up in one push, each still a commit of its own. A new address ends a dead push."""
+    b = Bed("quick", CHUNK=900, FILES=1); w = b.worker(); hook = b.remote / "hooks/pre-receive"; stop = b.dir / "stop"; stop.write_text(""); n = b.dir / "pushes"
+    hook.write_text(f'#!/bin/bash\nread a b ref; if [ "$ref" = refs/heads/{farm.RENDERS} ]; then [ -e "{stop}" ] && exit 1; echo x >> "{n}"; fi; exit 0\n'); hook.chmod(0o755)
+    b.jobs(**{"007a": 4, "007b": 4, "007c": 3}); w.start(); until("all rendered", lambda: {"007a", "007b", "007c"} <= set(w.done())); stop.unlink(); until("all up", lambda: b.up("007a", "007b", "007c")); b.complete("007a", "007b", "007c")
+    m = [x for x in b.log() if "Renders" in x]; pushes = len(n.read_text().split()); assert len(m) >= 9 and pushes <= len(m) / 2, (len(m), pushes)
+    u = farm.Uploads(type("F", (), {"stopping": lambda self: None})()); real = farm.address
+    try:
+        farm.address = lambda: "10.0.0.1"; u.address = "10.0.0.1"; assert u.cancel() is None; farm.address = lambda: None; assert u.cancel() is None, "no address for a moment says nothing"
+        farm.address = lambda: "10.0.0.2"; assert "changed" in u.cancel()
+    finally: farm.address = real
 
 def case_uporder():
     """ORDER on the jobs branch says whose pictures go up first, also between two parts of another file."""

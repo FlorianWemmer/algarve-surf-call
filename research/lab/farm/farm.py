@@ -52,7 +52,7 @@ Environment only: FARM_TOOLS, FARM_CLONE, FARM_KIT, FARM_WORK (folders), KIND (m
 times below. A second machine: clone with --filter=blob:none, so that it does not get the other machines' pictures.
 Never main, never a force push, never a branch deleted. Tests: farm_test.py.
 """
-import faulthandler, fcntl, hashlib, json, os, random, re, shutil, signal, subprocess, sys, threading, time, traceback, uuid
+import faulthandler, fcntl, hashlib, json, os, random, re, shutil, signal, socket, subprocess, sys, threading, time, traceback, uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -75,6 +75,7 @@ RETRIES, BACKOFF = int(ENV.get("RETRIES", 3)), float(ENV.get("BACKOFF", 30))   #
 PATIENCE = float(ENV.get("PATIENCE", 900))             # s after which a waiting exclusive file goes before its neighbours
 FILE_LIMIT = float(ENV.get("FILE_LIMIT", 14400))       # s for one run.js or wave check
 CHUNK = int(ENV.get("CHUNK", 8_000_000))               # bytes per pushed part
+AIM, PUSH_MAX = float(ENV.get("AIM", 12)), int(ENV.get("PUSH_MAX", 64_000_000))     # s and bytes: how long one push should take, and how large it may get
 LARGE = 60                                             # pictures from which a file is called large in the status
 CO = "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 MARK = "--in-place-of=farm.sh"   # in our command line: the old farm.sh and watchdog.sh look for "farm.sh" there and leave us alone
@@ -278,6 +279,17 @@ def listing(commit, *paths):
     """{path: blob} of a commit."""
     o = git("ls-tree", "-r", "-z", commit, *paths)
     return {l.split("\t", 1)[1]: l.split("\t", 1)[0].split()[2] for l in o.decode(errors="surrogateescape").split("\0") if l}
+
+def weigh(ids):
+    """{id: bytes} of many blobs."""
+    o = git("cat-file", "--batch-check=%(objectname) %(objectsize)", input="".join(f"{s}\n" for s in ids).encode()) or b""
+    return {l.split()[0]: int(l.split()[1]) for l in o.decode().splitlines() if l.split()[-1].isdigit()}
+
+def address():
+    """This machine's address on the way out, or None without a network. Nothing is sent."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        try: s.connect(("192.0.2.1", 9)); return s.getsockname()[0]
+        except OSError: return None
 
 def blobs(ids):
     """{id: bytes} of many blobs with one git process."""
@@ -565,10 +577,10 @@ def summary(out):
 
 class Uploads:
     """Each finished file waits as commits of its own under refs/farm/out/<id>/<part>, listed in farm/spool/<id>.json. This
-    thread puts them on top of claude/mac-renders, one push per part. Nothing is ever rebased. On a weak line a push of 8 MB
-    takes so long that GitHub ends it (HTTP 408, 1 Jan 2027, 18:04 to 18:36): after a failure a part goes up in pieces, each
-    half as large as the one that failed, down to single files, and in larger ones again once they go through quickly."""
-    def __init__(self, farm): self.farm, self.mu, self.fails, self.down, self.share, self.seen = farm, threading.RLock(), 0, None, 1.0, (None, "")
+    thread puts them on top of claude/mac-renders, one commit per part. Nothing is ever rebased. On a weak line a push of 8 MB
+    takes so long that GitHub ends it (HTTP 408, 1 Jan 2027, 18:04 to 18:36), on a good one each push takes 2 s however small
+    it is. So a push is as large as the line carried in AIM seconds last time: single files, or many parts at once."""
+    def __init__(self, farm): self.farm, self.mu, self.fails, self.down, self.room, self.size, self.address, self.seen = farm, threading.RLock(), 0, None, CHUNK, 0, None, (None, "")
 
     def refs(self, id): return f"refs/farm/out/{id.replace('.', '_')}/"       # a dot at some places is no valid ref
 
@@ -616,47 +628,82 @@ class Uploads:
             write(S / "spool" / f"0-old-{i:04d}.json", json.dumps({"id": f"0-old-{i:04d}", "at": stamp(), "up": 0, "parts": [c], "text": [text], "what": "", "files": files}))
         write(S / "adopted", old)
 
+    def pieces(self, todo):
+        """The next push: parts of one or more files in their order, about self.room bytes together, a part that is larger in
+        pieces. [{m, p, i, files, upto, more, title, text, bytes}]"""
+        picked, size = [], 0
+        for m, p in todo:
+            for i in range(m["up"], len(m["parts"])):
+                if "files" not in m and not rev(m["parts"][i]):       # a note without its commit must not hold up the others
+                    if picked: return picked
+                    log(f"{m['id']}: its commit is gone, made again from {OUTS / m['id']}"); p.unlink()
+                    if (OUTS / m["id"]).is_dir(): self.add(m["id"], OUTS / m["id"], m.get("run"))
+                    return []
+                all_ = list((m.get("files") or listing(m["parts"][i])).items()); begun = m.get("sent", 0) if i == m["up"] else 0; weight = weigh(v for _, v in all_ if v)
+                files, mine, upto = {}, 0, begun
+                for path, v in all_[begun:]:
+                    if (picked or files) and size + mine + weight.get(v, 0) > self.room: break
+                    files[path] = v; mine += weight.get(v, 0); upto += 1
+                if not files and all_[begun:]: return picked
+                more, title, text = upto < len(all_), m["text"][i].split("\n")[0], m["text"][i]
+                if more:                               # the last piece has the part's own title: "last part" is said only when everything is up
+                    note, tail = f", files {begun + 1} to {upto} of {len(all_)}", f" ({m['what']})"; head = title[:-len(tail)] if m["what"] and title.endswith(tail) else title
+                    title = head.replace(", last part", f", part {i + 1}") + note + title[len(head):]; text = f"{title}\n\n{CO}\n"
+                if i == 0 and not begun and "files" not in m: files = {f"renders/{m['id']}": None, **files}     # a file that ran before leaves nothing behind
+                picked.append({"m": m, "p": p, "i": i, "files": files, "upto": upto, "more": more, "title": title, "text": text, "bytes": mine}); size += mine
+                if more or size >= self.room or len(picked) >= 40: return picked
+        return picked
+
     def one(self):
-        """Send the next part. False when there is nothing to send."""
-        with self.mu:
-            todo = self.waiting()
-            if not todo: return False
-            m, p = todo[0]; i = m["up"]; part = m["parts"][i]
-        left = sum(len(x["parts"]) - x["up"] for x, _ in todo) - 1; start = time.monotonic(); title = m["text"][i].split("\n")[0]
-        if "files" not in m and not rev(part):         # a note without its commit must not hold up the others
-            log(f"{m['id']}: its commit is gone, made again from {OUTS / m['id']}"); p.unlink()
-            if (OUTS / m["id"]).is_dir(): self.add(m["id"], OUTS / m["id"], m.get("run"))
-            return True
-        files = m.get("files") or listing(part); text = m["text"][i]; begun = m.get("sent", 0)        # files of this part that are up already
-        total = len(files); files = dict(list(files.items())[begun:begun + max(1, int(total * self.share))]); upto = begun + len(files); more = upto < total
-        if more:                                       # the last piece has the part's own title: "last part" is said only when everything is up
-            note, tail = f", files {begun + 1} to {begun + len(files)} of {total}", f" ({m['what']})"; head = title[:-len(tail)] if m["what"] and title.endswith(tail) else title
-            title = head.replace(", last part", f", part {i + 1}") + note + title[len(head):]; text = f"{title}\n\n{CO}\n"
-        if i == 0 and not begun and "files" not in m: files = {f"renders/{m['id']}": None, **files}     # a file that ran before leaves nothing behind
-        if not rev(f"origin/{RENDERS}"): fetch(RENDERS, timeout=1800, cancel=self.farm.stopping)      # else only when a push says that it moved
+        """One push. False when there is nothing to send."""
+        if (S / "pushing.json").exists(): fetch(RENDERS, timeout=1800, cancel=self.cancel); self.book()     # killed or cut off in the middle: did it arrive?
+        with self.mu: todo = self.waiting()
+        if not todo: return False
+        todo_parts = sum(len(x["parts"]) - x["up"] for x, _ in todo); push_ = self.pieces(todo)
+        if not push_: return True
+        size = sum(x["bytes"] for x in push_); self.size = size; start = time.monotonic(); self.address = address()
+        if not rev(f"origin/{RENDERS}"): fetch(RENDERS, timeout=1800, cancel=self.cancel)      # else only when a push says that it moved
+        tree = lambda c: git("rev-parse", f"{c}^{{tree}}")
         for _ in range(8):
-            tip = rev(f"origin/{RENDERS}"); new = commits([("refs/farm/upload", tip, text, files)])[0]
-            same = tip and git("rev-parse", f"{new}^{{tree}}") == git("rev-parse", f"{tip}^{{tree}}")     # sent already, before a kill
-            if same or push(new, RENDERS, timeout=1200, cancel=self.farm.stopping): break
-            fetch(RENDERS, timeout=1800, cancel=self.farm.stopping)
+            tip = at = rev(f"origin/{RENDERS}"); notes = []
+            for x in push_:
+                new = commits([("refs/farm/upload", at, x["text"], x["files"])])[0]; x["new"] = not (at and tree(new) == tree(at))      # else it is there already
+                if x["new"]: at = new
+                notes.append({"id": x["m"]["id"], "parts": x["m"]["parts"], "i": x["i"], "upto": x["upto"], "more": x["more"], "head": at})
+            write(S / "pushing.json", json.dumps({"head": at, "pieces": notes}))
+            if at == tip or push(at, RENDERS, timeout=max(90, size / 30_000), cancel=self.cancel): break
+            fetch(RENDERS, timeout=1800, cancel=self.cancel)
         else: raise Net(f"{RENDERS} moves too fast")
-        point("sent")
-        if not same: log(f"pusher: pushed {title.replace(' on the Mac' + chr(39) + 's GPU', '')[:70]} in {time.monotonic() - start:.0f} s ({left} to go)")
-        with self.mu:
-            now = read_json(p)
-            if not now or now.get("parts") != m["parts"]: return True                     # published again meanwhile
-            if time.monotonic() - start < 20: self.share = min(1.0, self.share * 2)
-            if more: now["sent"] = upto; write(p, json.dumps(now)); return True
-            now["up"] = i + 1; now.pop("sent", None)
-            if now["up"] < len(now["parts"]): write(p, json.dumps(now)); return True
-            head = new if not same else tip
-            if "files" not in m:
-                self.farm.state.op("note", m["id"], uploaded=True, commit=head)
-                ups = read_json(S / "uploaded.json", {}); ups[m["id"]] = {"commit": head, "at": stamp()}; write(S / "uploaded.json", json.dumps(ups, indent=0))
-            p.unlink(missing_ok=True); point("all sent")
-        git("update-ref", "--stdin", input="".join(f"delete {r}\n" for r in git("for-each-ref", "--format=%(refname)", self.refs(m["id"])).decode().split()
-                                                   if rev(r) in m["parts"]).encode(), check=False)
+        point("sent"); took = time.monotonic() - start; self.book()
+        for k, x in enumerate(push_):
+            if x["new"]: log(f"pusher: pushed {x['title'].replace(' on the Mac' + chr(39) + 's GPU', '')[:70]} " + (f"in {took:.0f} s, {size / 1e6:.1f} MB ({todo_parts - sum(not y['more'] for y in push_)} to go)" if k == len(push_) - 1 else "with the next"))
+        # As much as the line carries in AIM seconds, at most four times as much as now. A push that was small for want of more says nothing against larger ones.
+        fits = size / max(took, .1) * AIM; self.room = min(PUSH_MAX, max(fits, self.room if took < AIM else 0), max(self.room, size) * 4)
         return True
+
+    def cancel(self):
+        """Why a transfer should end: the farm stops, or the Mac has another address, and the old connection would hang until its time is up."""
+        now = address()
+        return self.farm.stopping() or (f"the address changed from {self.address} to {now}" if self.address and now and now != self.address else None)
+
+    def book(self):
+        """Note what the last push brought up, if it did. Safe to do twice."""
+        b = read_json(S / "pushing.json", {}); there = b.get("head") and ancestor(b["head"], f"origin/{RENDERS}"); done = []
+        for x in b.get("pieces", []) if there else []:
+            with self.mu:
+                p = S / "spool" / f"{x['id']}.json"; now = read_json(p)
+                if not now or now.get("parts") != x["parts"] or now["up"] != x["i"]: continue             # published again meanwhile, or noted already
+                if x["more"]: now["sent"] = x["upto"]; write(p, json.dumps(now)); continue
+                now["up"] = x["i"] + 1; now.pop("sent", None)
+                if now["up"] < len(now["parts"]): write(p, json.dumps(now)); continue
+                if "files" not in now:
+                    self.farm.state.op("note", x["id"], uploaded=True, commit=x["head"])
+                    ups = read_json(S / "uploaded.json", {}); ups[x["id"]] = {"commit": x["head"], "at": stamp()}; write(S / "uploaded.json", json.dumps(ups, indent=0))
+                p.unlink(missing_ok=True); point("all sent"); done.append(x)
+        for x in done:
+            git("update-ref", "--stdin", input="".join(f"delete {r}\n" for r in git("for-each-ref", "--format=%(refname)", self.refs(x["id"])).decode().split()
+                                                       if rev(r) in x["parts"]).encode(), check=False)
+        (S / "pushing.json").unlink(missing_ok=True)
 
     def loop(self):
         while not self.farm.stop.is_set():
@@ -664,10 +711,10 @@ class Uploads:
                 more = self.one(); self.fails = 0
                 if self.down: log("pusher: the remote takes our pictures again"); self.down = None
                 if not more: self.farm.stop.wait(min(POLL, 2))
-            except Cancelled: return
-            except (Net, Machine) as e:
+            except (Net, Machine, Cancelled) as e:
+                if self.farm.stop.is_set(): return
                 self.fails += 1; self.down = str(e)[:200]
-                if WEAK.search(str(e)): self.share = max(1 / 64, self.share / 2)        # got through, but not in time: no connection at all says nothing about the size
+                if WEAK.search(str(e)): self.room = max(1, min(self.room, self.size or self.room) / 2)        # got through, but not in time: no connection at all says nothing about the size
                 log(f"pusher: push failed, try {self.fails}: {self.down}")
                 self.farm.stop.wait(min(120, POLL * 3 * self.fails))
             except Exception: log("pusher: " + traceback.format_exc().replace("\n", " | ")); self.farm.stop.wait(10)
