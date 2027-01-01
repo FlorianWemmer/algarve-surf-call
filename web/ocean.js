@@ -4955,8 +4955,21 @@ void main(){
       // its height plane instead of sampling at the distant cliff position.
       vec4 rider=shoreMatrix*vec4(world+ray*(.46/max(.04,ray.y)),1.);
       vec2 uvR=rider.xy/max(.05,rider.w)+vec2(.10,.03)*fine;
+      float riderLod=-1.;
+#ifndef JET
+      // Rough water mirrors a rider as one soft smear that wobbles, not as specks: every ripple a pixel wide sent its
+      // own ray to another part of the figure, and the image broke into hard dark dust (cinema critic, 1 Jan 2027,
+      // phone-01, desk-01). The smear's place follows the longer ripples, at less than their full tilt; its width is
+      // what all the slopes spread a mirrored ray by, about 1.4 rms slopes either way, where it meets the figure.
+      vec3 riderRay=reflect(-v,normalize(mix(plane,n,.4)));
+      rider=shoreMatrix*vec4(world+riderRay*(.46/max(.04,riderRay.y)),1.);
+      uvR=rider.xy/max(.05,rider.w);
+      vec3 spreadRay=normalize(riderRay+vec3(0.,1.41*sqrt(slopeVariance),0.));
+      vec4 riderUp=shoreMatrix*vec4(world+spreadRay*(.46/max(.04,spreadRay.y)),1.);
+      riderLod=log2(max(1.,length(riderUp.xy/max(.05,riderUp.w)-uvR)*float(textureSize(riderView,0).y)));
+#endif
       float presence=riderWeight*smoothstep(.01,.09,ray.y)*(1.-smoothstep(.87,1.,max(abs(uvR.x),abs(uvR.y))))*(.85-.5*smoothstep(0.,.10,folded))*(1.-.6*smoothstep(12.,70.,r));
-      vec4 figure=texture2D(riderView,uvR*.5+.5,-1.);
+      vec4 figure=riderLod>=0. ? textureLod(riderView,uvR*.5+.5,riderLod) : texture2D(riderView,uvR*.5+.5,-1.);
       // A wave behind the surfer cannot reflect their silhouette.
       // Undo coverage and depth encoding together before the comparison.
       float depth=32.*figure.b/max(.001,figure.a-figure.b);
