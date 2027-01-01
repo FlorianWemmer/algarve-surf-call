@@ -1,0 +1,14 @@
+{
+ "date": "2027-01-01",
+ "from": "12:50",
+ "to": "12:53",
+ "spot": "arrifana",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "notes": "Planned mid-tide look, tide falling (high 09:10, low 15:35). Blind reader; no counts or size logged: 6 waves seen, all unclear (never followed a shoulder for 3 s), nobody out, geometry only 1.7 (1.3-2.3) m. Lean mixed: lines broke in two or three places along about 150 m within 3 s, short dark shoulders at the north end (lefts); the south bank by the cliff peeled north. Three or four lines of white water inside. watch.js weak (outer 12.5 s from 6 peaks). Only the first 3 minutes of the free stretch were used.",
+ "by": "Florian",
+ "predicted_m": 1.8,
+ "model_m": 2.51
+}

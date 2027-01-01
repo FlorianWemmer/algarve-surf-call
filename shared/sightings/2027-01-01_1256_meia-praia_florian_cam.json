@@ -1,0 +1,17 @@
+{
+ "date": "2027-01-01",
+ "from": "12:56",
+ "to": "13:01",
+ "spot": "meia-praia",
+ "face_m": 0.4,
+ "approx": true,
+ "dumps": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 0,
+ "notes": "Blind reader, camera turning, stream froze often. By a person standing at the waterline, 0.4 +-0.2 m, in between 0.3. Only shore break dumping on the sand; one small line broke along the shore about 6 s. Near glassy, about 10 walkers, no surfers.",
+ "by": "Florian",
+ "predicted_m": 0.66,
+ "model_m": 0.66
+}

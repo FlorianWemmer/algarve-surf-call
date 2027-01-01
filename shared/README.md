@@ -13,17 +13,17 @@
 ## Size corrections learned so far
 
 - Cabanas Velhas: +34%
-- Zavial: +32%
+- Zavial: +33%
 - Mareta: -27%
 - Zavial point: +26%
 - Martinhal: -22%
 - Beliche: +21%
-- Barranco: +4%
-- Ingrina: +4%
-- Salema: +4%
-- Burgau: +4%
-- Porto de Mós: +4%
-- Vau: +4%
+- Barranco: +5%
+- Ingrina: +5%
+- Salema: +5%
+- Burgau: +5%
+- Porto de Mós: +5%
+- Vau: +5%
 - Tonel: +4%
-- Luz: -4%
 - Arrifana: +4%
+- Luz: -3%

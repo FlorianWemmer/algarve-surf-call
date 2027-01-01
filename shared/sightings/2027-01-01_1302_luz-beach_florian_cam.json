@@ -1,0 +1,17 @@
+{
+ "date": "2027-01-01",
+ "from": "13:02",
+ "to": "13:04",
+ "spot": "luz-beach",
+ "face_m": 0.8,
+ "approx": true,
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "crowd": 10,
+ "short": "Live 13:00, falling tide: about 0.8 m, 7-8 surfers sitting by the rocks, glassy.",
+ "notes": "Blind reader, camera turning, stream froze from 13:03:45. Line-up face 0.8 +-0.3 m against 7-8 surfers sitting in a group by the exposed reef rocks; shore break 0.8 +-0.3 against people standing at the waterline; in between about 0.5. 3 waves: one shore-break wave ran left about 6 s (open), one set line shut along most of the beach in 1.5-3 s (main set, dumping on the sand), one unclear. Glassy. About 4 h after high tide, 2.5 h before low.",
+ "by": "Florian",
+ "predicted_m": 0.88,
+ "model_m": 0.93
+}
