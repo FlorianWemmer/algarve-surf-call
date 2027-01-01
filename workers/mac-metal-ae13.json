@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:27:34Z",
+ "beat": "2027-01-01T23:28:11Z",
  "free_gb": 165,
- "gpu_now": 87,
+ "gpu_now": 22,
  "gpu_10min": 67,
  "hold": null,
  "running": [
-  {
-   "id": "000-0-1-2315-sand",
-   "since": "2027-01-01T23:18:07Z",
-   "stage": "shaders",
-   "done": 30,
-   "total": 30,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "000-0-1-2321-reform-gate",
    "since": "2027-01-01T23:18:14Z",
@@ -57,9 +48,18 @@
    "id": "000-0-1-2323-reform-gate2",
    "since": "2027-01-01T23:25:45Z",
    "stage": "pictures",
-   "done": 54,
+   "done": 69,
    "total": 69,
    "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-2250-cinema-frame2",
+   "since": "2027-01-01T23:28:02Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 28,
+   "large": false,
    "exclusive": false
   }
  ],
