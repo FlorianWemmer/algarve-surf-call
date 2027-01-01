@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-01 20:51 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 20:52 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 20:51 | 183 GB | 0 %, 9 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 20:52 | 183 GB | 0 %, 9 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **007acb-foam-lean** 0 of 47, claim, since 20:51, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -32,11 +32,13 @@ Nothing.
 - 007cv-wavecheck-back: 0 of 1 parts
 - 007cw-back-gate: 0 of 6 parts
 - 007fd-foamlook-4: 0 of 4 parts
+- 007acb-foam-lean: 0 of 6 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007acb-foam-lean | 01-01 20:51 | 10 s | 47/47 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | not yet |
 | 007fd-foamlook-4 | 01-01 20:51 | 114 s | 32/32 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s | not yet |
 | 007cw-back-gate | 01-01 20:50 | 86 s | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | not yet |
 | 007cv-wavecheck-back | 01-01 20:49 | 63 s | FAILED, see FAILED.txt | not yet |
@@ -46,4 +48,3 @@ Nothing.
 | 007cj-face-rough | 01-01 19:58 | 2 min | 17/17 ok, JOBS 6, adapter apple/metal-3, render mean 4.0 s | not yet |
 | 000-1951-light-v4b-morning | 01-01 19:39 | 88 s | 12/12 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s | not yet |
 | 007fc-foamlook-3 | 01-01 19:37 | 47 s | 60/60 ok, JOBS 6, adapter apple/metal-3, render mean 3.2 s | not yet |
-| 007cj2-lip-two-main2 | 01-01 19:31 | 52 s | 32/32 ok, JOBS 6, adapter apple/metal-3, render mean 4.2 s | not yet |
