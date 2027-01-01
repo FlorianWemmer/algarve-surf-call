@@ -1,0 +1,65 @@
+{
+ "note": "Film grade pairs (sky builder), measure-only builds: 'film=1' starts the film, 'ride=1' films only the rides. Main fd8693bf against gpu/ride-grade f33dcdba (one grade per ride). Zavial (chase -> lead, morning sun) and Praia da Rocha (water -> over, low sun). Phone, dpr 1, 200 frames at 100 ms (every tenth kept).",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "film-main-zavial-beach",
+   "build": [
+    "origin/gpu/film-meas-main"
+   ],
+   "route": "zavial-beach?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "main/zavial-beach.png"
+  },
+  {
+   "name": "film-main-praia-da-rocha",
+   "build": [
+    "origin/gpu/film-meas-main"
+   ],
+   "route": "praia-da-rocha?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "main/praia-da-rocha.png"
+  },
+  {
+   "name": "film-ride-zavial-beach",
+   "build": [
+    "origin/gpu/film-meas-ride"
+   ],
+   "route": "zavial-beach?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "ride/zavial-beach.png"
+  },
+  {
+   "name": "film-ride-praia-da-rocha",
+   "build": [
+    "origin/gpu/film-meas-ride"
+   ],
+   "route": "praia-da-rocha?film=1&ride=1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 1,
+   "film": {
+    "frames": 200,
+    "step": 100
+   },
+   "out": "ride/praia-da-rocha.png"
+  }
+ ]
+}
