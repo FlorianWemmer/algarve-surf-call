@@ -1,0 +1,95 @@
+{
+ "note": "Shape builder: debug 13 E-H (0dda633 8a76b74 c2b0704 9834ad9): the factors of the face shaping's energy across S8; and the revert of 5235c8b (abb3666) alone on the four e3a views where 9388f6c's gate flagged seams. Raw only, 8 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "energyE-zavclose-at-0.5",
+   "build": [
+    "0dda633a4457255add1f956991fe39641be1af19"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -0.5,
+   "out": "close/zavial-at-0.5.png"
+  },
+  {
+   "name": "energyF-zavclose-at-0.5",
+   "build": [
+    "8a76b7485639353937cc00b3e2a0a978f6dcbf08"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -0.5,
+   "out": "close/zavial-at-0.5.png"
+  },
+  {
+   "name": "energyG-zavclose-at-0.5",
+   "build": [
+    "c2b0704ac2b9e1e6db695bab8a27d955a33a7c5e"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -0.5,
+   "out": "close/zavial-at-0.5.png"
+  },
+  {
+   "name": "energyH-zavclose-at-0.5",
+   "build": [
+    "9834ad93dbe0932330f99d5ac2811bcee0f4158d"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "at": -0.5,
+   "out": "close/zavial-at-0.5.png"
+  },
+  {
+   "name": "revert-desk-zavial",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "desk/zavial.png",
+   "build": [
+    "abb3666e4c16f609c6ee5471624452e5a5d62f97"
+   ]
+  },
+  {
+   "name": "revert-phone3-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "phone3/arrifana.png",
+   "build": [
+    "abb3666e4c16f609c6ee5471624452e5a5d62f97"
+   ]
+  },
+  {
+   "name": "revert-desk-arrifana",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "out": "desk/arrifana.png",
+   "build": [
+    "abb3666e4c16f609c6ee5471624452e5a5d62f97"
+   ]
+  },
+  {
+   "name": "revert-phone3-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "phone3/beliche.png",
+   "build": [
+    "abb3666e4c16f609c6ee5471624452e5a5d62f97"
+   ]
+  }
+ ]
+}
