@@ -1,6 +1,6 @@
 {
- "made": "2027-01-01T07:03",
- "data": "2027-01-01T07:03",
+ "made": "2027-01-01T08:04",
+ "data": "2027-01-01T08:04",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -28,12 +28,12 @@
   ],
   [
    23,
-   43,
+   42,
    281
   ],
   [
    24,
-   43,
+   42,
    284
   ]
  ],
@@ -72,50 +72,34 @@
     13,
     18,
     8.8,
-    0.6,
+    0.57,
     "Knee to waist, clean, moderate NW offshore. Low tide around 17:00. Too full before 13:00."
    ],
    [
     "mareta",
-    13,
-    18,
-    5.4,
-    0.44,
-    "Ankle to knee, mostly clean, moderate W cross-wind. Low tide around 17:00. Too full before 13:00."
-   ],
-   [
-    "martinhal",
-    9,
     14,
-    3.7,
-    0.35,
-    "Ankle to knee, clean, moderate W offshore. High tide around 10:00."
+    18,
+    4.5,
+    0.39,
+    "Ankle to knee, mostly clean, moderate W cross-wind. Low tide around 17:00."
    ]
   ],
   "intermediate": [
    [
+    "luz-beach",
+    13,
+    15,
+    4.0,
+    0.75,
+    "Knee to waist, mostly clean, strong W offshore. Gentle, lip mostly soft, long walls. Mid tide, dropping."
+   ],
+   [
     "meia-praia",
     14,
     18,
-    4.8,
-    0.6,
+    4.0,
+    0.57,
     "Knee to waist, clean, moderate NW offshore. Gentle, lip mostly soft, long walls. Low tide around 17:00."
-   ],
-   [
-    "luz-beach",
-    8,
-    10,
-    4.2,
-    0.75,
-    "Waist to chest, clean, moderate W offshore. Gentle, lip mostly soft, long walls. High tide, rising."
-   ],
-   [
-    "salema",
-    15,
-    18,
-    4.1,
-    0.8,
-    "Waist to chest, mostly clean, moderate NW offshore. Gentle, lip mostly soft, long walls. Low tide around 17:00."
    ]
   ],
   "advanced": [
@@ -123,35 +107,35 @@
     "barranco",
     13,
     15,
-    4.5,
-    1.26,
-    "Chest high, mostly clean, strong W offshore. Solid, lip may throw, short shoulders. Mid tide, dropping."
+    3.4,
+    1.08,
+    "Chest high, mostly clean, strong W offshore. Gentle, lip mostly soft, short shoulders. Mid tide, dropping."
    ],
    [
     "cabanas-velhas",
     15,
     18,
-    3.9,
-    1.36,
-    "Shoulder to head high, bumpy, moderate NW cross-wind. Solid, lip may throw. Low tide around 17:00."
+    3.0,
+    1.18,
+    "Chest high, bumpy, moderate NW cross-wind. Solid, lip mostly soft. Low tide around 17:00."
    ]
   ],
   "expert": [
    [
-    "zavial-beach",
-    8,
-    11,
-    4.5,
-    2.47,
-    "Overhead, mostly clean, some close-outs, sheltered from the NW wind. Heavy, lip likely throws, short shoulders, backwash. High tide around 10:00."
-   ],
-   [
     "zavial-point",
     13,
     18,
-    7.0,
-    2.5,
-    "Well overhead, mostly clean, sheltered from the W wind. Heavy, lip likely throws. Low tide around 17:00. Too full before 13:00."
+    6.6,
+    2.16,
+    "Overhead, mostly clean, sheltered from the W wind. Heavy, lip likely throws. Low tide around 17:00. Too full before 13:00."
+   ],
+   [
+    "zavial-beach",
+    8,
+    11,
+    4.8,
+    2.13,
+    "Overhead, mostly clean, some close-outs, sheltered from the NW wind. Heavy, lip likely throws, short shoulders, backwash. High tide around 10:00."
    ]
   ]
  },
@@ -159,22 +143,21 @@
  "gate": {
   "beginner": [
    "Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.1 m, or the surface is blown out (onshore wind 23 km/h or more).",
-   "Plan B: Mareta 14:00 to 17:35, 5.5/10."
+   "Plan B: Mareta 14:00 to 17:35, 4.5/10."
   ],
   "intermediate": [
-   "Marginal at 4.8/10: go only if the check from the sand passes.",
-   "Check from the sand: switch to Salema if sets are under 0.6 m or over 1.4 m, the surface is bumpy or worse (onshore wind 13 km/h or more), or 6 in 10 sets or more close out.",
-   "Plan B: Salema 15:00 to 17:35, 4.1/10."
+   "Marginal at 4/10: go only if the check from the sand passes.",
+   "Check from the sand: switch to Meia Praia if sets are under 0.6 m or over 1.3 m, the surface is bumpy or worse (onshore wind 14 km/h or more), or 5 in 10 sets or more close out.",
+   "Plan B: Meia Praia 14:00 to 17:35, 4/10."
   ],
   "advanced": [
-   "Marginal at 4.5/10: go only if the check from the sand passes.",
-   "Check from the sand: switch to Cabanas Velhas if sets are under 1.0 m or over 2.1 m, the surface is bumpy or worse (onshore wind 16 km/h or more), or 6 in 10 sets or more close out.",
-   "Plan B: Cabanas Velhas 15:00 to 17:35, 3.9/10."
+   "Marginal at 3.4/10: go only if the check from the sand passes.",
+   "Check from the sand: switch to Cabanas Velhas if sets are under 1.0 m or over 2.0 m, the surface is bumpy or worse (onshore wind 12 km/h or more), or 4 in 10 sets or more close out.",
+   "Plan B: Cabanas Velhas 15:00 to 17:35, 3/10."
   ],
   "expert": [
-   "Marginal at 4.5/10: go only if the check from the sand passes.",
-   "Check from the sand: switch to Zavial point if sets are under 1.5 m or over 2.8 m, the surface is bumpy or worse (onshore wind 14 km/h or more), or 6 in 10 sets or more close out.",
-   "Plan B: Zavial point 13:00 to 17:35, 7/10."
+   "Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.5 m, the surface is messy or worse (onshore wind 19 km/h or more), or 7 in 10 sets or more close out.",
+   "Plan B: Zavial 14:00 to 17:35, 3.8/10."
   ]
  },
  "first": {

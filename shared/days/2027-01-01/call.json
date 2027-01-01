@@ -1,6 +1,6 @@
 {
- "made": "2027-01-01T07:03",
- "data": "2027-01-01T07:03",
+ "made": "2027-01-01T08:04",
+ "data": "2027-01-01T08:04",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -23,7 +23,7 @@
  "wind": [
   [
    9,
-   17,
+   16,
    8
   ],
   [
@@ -72,24 +72,24 @@
     13,
     18,
     8.7,
-    0.62,
+    0.63,
     "Knee to waist, clean, moderate NW offshore. Low tide around 16:00."
-   ],
-   [
-    "mareta",
-    12,
-    14,
-    8.6,
-    0.52,
-    "Knee to waist, clean, light NW offshore. Mid tide, dropping. Too low after 14:00."
    ],
    [
     "burgau",
     11,
     14,
     6.4,
-    0.76,
-    "Waist to chest, clean, light NW offshore. Mid tide, dropping. Too low after 14:00."
+    0.56,
+    "Knee to waist, clean, light NW offshore. Mid tide, dropping. Too low after 14:00."
+   ],
+   [
+    "mareta",
+    12,
+    14,
+    6.2,
+    0.39,
+    "Ankle to knee, clean, light NW offshore. Mid tide, dropping. Too low after 14:00."
    ]
   ],
   "intermediate": [
@@ -98,76 +98,76 @@
     11,
     14,
     6.1,
-    0.88,
+    0.89,
     "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, long walls. Mid tide, dropping. Too low after 14:00."
    ],
    [
-    "burgau",
-    9,
-    14,
-    5.9,
-    0.77,
-    "Waist to chest, clean, light N offshore. Gentle, lip mostly soft, long walls. Mid tide, dropping. Too low after 14:00."
+    "meia-praia",
+    12,
+    17,
+    5.7,
+    0.64,
+    "Knee to waist, clean, moderate NW offshore. Gentle, lip mostly soft, long walls. Low tide around 16:00. Too full before 12:00."
    ],
    [
-    "porto-de-mos",
+    "praia-da-rocha",
     12,
-    14,
-    5.8,
-    1.0,
-    "Waist to chest, clean, moderate NW offshore. Gentle, lip mostly soft, short shoulders. Mid tide, dropping. Too low after 14:00."
+    17,
+    5.4,
+    0.95,
+    "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, may close out at low tide. Low tide around 16:00. Too full before 12:00."
    ]
   ],
   "advanced": [
    [
-    "cabanas-velhas",
-    13,
-    18,
-    8.1,
-    1.49,
-    "Shoulder to head high, clean, moderate NW offshore. Punchy, lip may throw. Low tide around 16:00."
+    "arrifana",
+    12,
+    14,
+    6.5,
+    1.79,
+    "Head high plus, clean, some close-outs, light NW cross-wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier after 14:00."
    ],
    [
     "barranco",
     12,
     14,
-    7.3,
-    1.57,
-    "Shoulder to head high, clean, some close-outs, light NW offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Too low after 14:00."
-   ],
-   [
-    "beliche",
-    11,
-    14,
-    6.3,
-    1.58,
-    "Shoulder to head high, clean, light NW cross-wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
-   ]
-  ],
-  "expert": [
-   [
-    "zavial-point",
-    13,
-    18,
-    8.8,
-    2.79,
-    "Well overhead, clean, moderate NW offshore. Heavy, lip likely throws. Low tide around 16:00."
-   ],
-   [
-    "beliche",
-    11,
-    14,
-    4.9,
-    1.58,
-    "Shoulder to head high, clean, light NW cross-wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
+    5.2,
+    1.15,
+    "Chest high, clean, light NW offshore. Solid, lip mostly soft, short shoulders. Mid tide, dropping. Too low after 14:00."
    ],
    [
     "cabanas-velhas",
     12,
     17,
-    4.8,
-    1.51,
-    "Shoulder to head high, clean, moderate NW offshore. Punchy, lip may throw. Low tide around 16:00. Too full before 12:00."
+    5.1,
+    1.12,
+    "Chest high, clean, moderate NW offshore. Solid, lip mostly soft. Low tide around 16:00. Too full before 12:00."
+   ]
+  ],
+  "expert": [
+   [
+    "zavial-point",
+    12,
+    17,
+    8.7,
+    2.1,
+    "Overhead, clean, moderate NW offshore. Heavy, lip likely throws. Low tide around 16:00. Too full before 12:00."
+   ],
+   [
+    "zavial-beach",
+    9,
+    14,
+    6.0,
+    2.16,
+    "Overhead, clean, some close-outs, light N offshore. Heavy, lip likely throws, short shoulders, backwash. Mid tide, dropping. Close-outs likelier after 14:00."
+   ],
+   [
+    "amado",
+    8,
+    13,
+    5.7,
+    2.49,
+    "Overhead, clean, some close-outs, light N cross-wind. Heavy, lip likely throws, short shoulders. High tide around 09:00."
    ]
   ]
  },
@@ -179,25 +179,25 @@
   "who": {
    "beginner": "mareta",
    "advanced": "beliche",
-   "expert": "beliche"
+   "expert": "tonel"
   }
  },
  "gate": {
   "beginner": [
-   "Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 22 km/h or more).",
-   "Plan B: Mareta 14:00 to 17:35, 6.9/10."
+   "Check from the sand: switch to Salema if sets are under 0.3 m or over 1.1 m, or the surface is messy or worse (onshore wind 22 km/h or more).",
+   "Plan B: Salema 14:00 to 17:35, 6/10."
   ],
   "intermediate": [
-   "Check from the sand: switch to Burgau if sets are under 0.6 m or over 1.3 m, the surface is bumpy or worse (onshore wind 15 km/h or more), or 7 in 10 sets or more close out.",
-   "Plan B: Burgau 12:00 to 14:00, 6.2/10."
+   "Check from the sand: switch to Meia Praia if sets are under 0.6 m or over 1.3 m, the surface is bumpy or worse (onshore wind 15 km/h or more), or 7 in 10 sets or more close out.",
+   "Plan B: Meia Praia 12:00 to 17:00, 5.7/10."
   ],
   "advanced": [
-   "Check from the sand: switch to Barranco if sets are under 0.9 m or over 2.2 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.",
-   "Plan B: Barranco 14:00 to 17:35, 5.7/10."
+   "Check from the sand: switch to Cabanas Velhas if sets are under 0.9 m or over 2.1 m, the surface is messy or worse (onshore wind 16 km/h or more), or 8 in 10 sets or more close out.",
+   "Plan B: Cabanas Velhas 13:00 to 17:00, 5.1/10."
   ],
   "expert": [
-   "Check from the sand: switch to Cabanas Velhas if sets are under 1.3 m or over 3.6 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.",
-   "Plan B: Cabanas Velhas 14:00 to 17:35, 4.5/10."
+   "Check from the sand: switch to Tonel if sets are under 1.2 m or over 3.5 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.",
+   "Plan B: Tonel 13:00 to 15:00, 5.1/10."
   ]
  },
  "first": {
