@@ -1,68 +1,13 @@
 {
  "name": "mac-metal-ae13",
  "kind": "metal",
- "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:53:55Z",
- "free_gb": 172,
- "gpu_now": 58,
- "gpu_10min": 63,
+ "since": "2027-01-01T22:57:16Z",
+ "beat": "2027-01-01T22:57:17Z",
+ "free_gb": 173,
+ "gpu_now": null,
+ "gpu_10min": null,
  "hold": null,
- "running": [
-  {
-   "id": "000-0-2231-peel-wavecheck",
-   "since": "2027-01-01T22:38:20Z",
-   "stage": "wavecheck",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-2233-peel-chase",
-   "since": "2027-01-01T22:40:40Z",
-   "stage": "pictures",
-   "done": 10,
-   "total": 10,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-2239-shoulder-cuts",
-   "since": "2027-01-01T22:44:43Z",
-   "stage": "shaders",
-   "done": 37,
-   "total": 37,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-2217-shoulder-ids",
-   "since": "2027-01-01T22:47:57Z",
-   "stage": "shaders",
-   "done": 85,
-   "total": 85,
-   "large": true,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-2245-cinema-arrbarrel",
-   "since": "2027-01-01T22:51:32Z",
-   "stage": "pictures",
-   "done": 2,
-   "total": 2,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-2249-lcol-sea",
-   "since": "2027-01-01T22:52:17Z",
-   "stage": "pictures",
-   "done": 36,
-   "total": 184,
-   "large": true,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [],
  "upload_trouble": null
 }
