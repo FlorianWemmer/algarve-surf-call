@@ -1,0 +1,66 @@
+{
+ "defaults": {
+  "build": [
+   "cbf6d53b0cc678d89ed379b6dd3e348645a44632",
+   "f068e1b720a85b71f65e68af44d5b8d60d50ddf0"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "zavclose-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-1.5.png"
+  },
+  {
+   "name": "zavclose-at-1.5-nolip",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-1.5-nolip.png",
+   "hide": "lip"
+  },
+  {
+   "name": "zavclose-at-1.5-noheap",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-1.5-noheap.png",
+   "hide": "heap"
+  },
+  {
+   "name": "zavclose-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-0.5.png"
+  },
+  {
+   "name": "zavclose-at-0.5-nolip",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-0.5-nolip.png",
+   "hide": "lip"
+  },
+  {
+   "name": "zavclose-at-0.5-noheap",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-0.5-noheap.png",
+   "hide": "heap"
+  }
+ ]
+}
