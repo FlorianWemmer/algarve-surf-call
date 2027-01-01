@@ -172,6 +172,19 @@ function crestShape(x,phase) {
 // turns into a high from `flip` below it on, rounding off through 0 in between.
 const crestSlow=[[.40625,.0703125,0,-.19],[.203125,.0390625,.13*29-Math.PI/2,0]], crestShort=[[.40625,.078125,.0625],[.21875,.15625,.078125]],
   crestSteps=[.618034,.7548777], crestDrawnTop={cap:.1875,deep:.546875,floor:1.375,lift:.08203125,knee:.25,flip:.125};
+// Where a crest breaks first along its length: where it stands highest. A higher part reaches the height at which water
+// of its depth breaks (H/h about .8) further out, a lower one further in (Battjes 1974; Derakhti et al. 2020: the break
+// starts at the crest's highest point). So the sections of a beach without mapped bars follow the drawn crest's two
+// slow bands (crestSlow), pinned to 0 in the middle of the line-up as its height is, at the crest's phase as it runs
+// in: there the forecast face breaks at its own bank, where it is highest. Before, peelDrive() had sines of its own,
+// the biggest not among the heights and the slow one on the shifted bank, with the middle at a random place among
+// them: on days the bars count little the middle went white 13 to 22 m after its height peak (wavecheck of ship-r7d
+// and trial c2, Arrifana and Amado 1 Jan). peelLift keeps their spread along the crest; 1.25 starts in 120 m (1.2).
+const peelLift=2.375;
+function peelBands(x,phase) {
+  const [[a0,l0,s0,w0],[a1,l1,s1,w1]]=crestSlow, slow=x=>a0*Math.cos(l0*x+s0+w0*phase)+a1*Math.cos(l1*x+s1+w1*phase);
+  return peelLift*(slow(x)-slow(0)*Math.exp(-((x/crestCentre)**2)));
+}
 function crestDrawnBend(r,fade) {
   const {cap,deep,floor,lift,knee}=crestDrawnTop, low=Math.max(0,-r);
   return (r>0 ? r*(1-cap*r) : -floor*Math.tanh(low*(1+deep*smooth01(low/knee))/floor))+lift*(1-fade);
@@ -205,6 +218,18 @@ function crestDrawnShape(x,phase,sea) {
   // this is how much of a peak stands at x, times how much the bars count (a).
   const {flip}=crestDrawnTop, a=r<flip && sea?.bankLine ? barsAt(sea,x,3) : 0;
   return a ? r-2*a*Math.max(0,Math.min(1,1-(1-barsAt(sea,x,1))*seed.z))*r*(1-smooth01((r+flip)/(2*flip))) : r;
+}
+// The earliest a column may throw, in metres past the bank, where a whole stretch could go at once: on a day of
+// close-outs (the throw table in waveMaps(), which then takes the later of this and where the peel has it). The stretch
+// lets go first where the crest stands highest among its bands (Derakhti et al. 2020: the break starts at the crest's
+// highest point), new for each wave, and peels from there, at most peelSlope times 5 faces behind, so no stretch throws
+// as one pane (the barrel critic, 1 Jan 2027: 2.5 H at Amado). Before, the peaks stood every 5 faces wherever the crest
+// was: every 11.85 m at Arrifana on 1 Jan, 5 to 7 starts in 120 m (the Mac's wave check of trial c2). Now 2 to 3. In the
+// middle of the line-up, where the drawn crest and the peel are pinned to the forecast face, the peel alone decides:
+// there the crest stands at its mean among the bands, which would hold it 1.7 m past its bank on a 3.4 m face (Amado).
+function throwFirst(sea,x,phase) {
+  const apart=Math.min(20,Math.max(8,5*sea.face.value));
+  return -7+peelSlope*apart*(1-smooth01((crestDrawnShape(x,phase,{crestSeed:sea.crestSeed})+1.4)/2.6))*(1-Math.exp(-((x/crestCentre)**2)));
 }
 // The open shoulder ahead of the peel (unfolded()). Well ahead it is a swell still, 30 to 35 degrees at half height,
 // and it stands up to the steepness it breaks with as the peel comes near: over the last `far` to `near` metres the
@@ -274,7 +299,7 @@ function barField(sea,spot,face,counts) {
   // without that wait, so the bore's white inshore follows the crest's own arrival (crestSeam in the shader).
   const gain=Math.max(sea.peelGain.value,1e-3);
   if (!lineup?.banks) {
-    for (let i=0;i<barTexels;i++) { data[4*i]=barByte(wallIn-.5*openWall); data[4*i+1]=255; data[4*i+3]=0; }
+    for (let i=0;i<barTexels;i++) { data[4*i]=barByte(wallIn+.375*openWall); data[4*i+1]=255; data[4*i+3]=0; }
     return false;
   }
   const lateral=spot.lateral??0, ease=(a,b)=>smooth01((face-a)/(b-a)), rad=Math.PI/180;
@@ -316,7 +341,7 @@ function barField(sea,spot,face,counts) {
   const made={peaks,wall:lineup.wall,at,slope,cell:bars.cell*Math.max(.5,face),on:counts,excess,gain};
   for (let i=0;i<barTexels;i++) {
     const x=i-511.5, {top,gap}=at(x), drive=Math.max(-2,Math.min(2.875,gain*Math.min(barRun(made,x),barMinor(made,gap))));
-    data[4*i]=barByte(counts*(.375-drive)-(1-counts)*.5*openWall+wallIn);
+    data[4*i]=barByte(counts*(.375-drive)+(1-counts)*.375*openWall+wallIn);
     data[4*i+1]=Math.round(255*(1-counts*excess*(1-top)));
     data[4*i+3]=Math.round(255*counts);
   }
@@ -449,10 +474,10 @@ function barFocus(sea,x) {
   return barsAt(sea,x,1);
 }
 // How soon the crest at x breaks once it is past the bank, as peelDrive() in the shader: from .375 on half of
-// a section is white, and every metre past the bank adds peelGain. Without mapped bars four slow sines
-// along the beach decide it, and the close-outs make it one wall.
+// a section is white, and every metre past the bank adds peelGain. Without mapped bars the crest's slow height bands
+// decide it (peelBands()), and the close-outs make it one wall.
 function peelDrive(sea,x,bank,crossed,crestPhase) {
-  const bands=.68*Math.sin(.052*x+.071*bank)+.7*Math.cos(.071*x-.19*crestPhase)+.39*Math.sin(.038*x+.13*bank), bars=barsAt(sea,x,3);
+  const bands=peelBands(x,crestPhase), bars=barsAt(sea,x,3);
   return (1-bars)*(1-(1-(sea.sectionBands?.value ?? 1))*(1-bars))*bands+.046875*Math.sin(.65*x+crossed*.45)+peelWait(sea,x)[0];
 }
 // How much the section bands count at a point or reef, from where the crest meets the bank (incidence: along and
@@ -702,6 +727,13 @@ float crestRise(float x,float phase,float out_){
   // max(rise,0.) and max(-rise,0.) to the bit, without a call to max() (the heap's loop inlines this twice).
   float high=.5*(rise+abs(rise)), low=high-rise;
   return (1.+crestSeed.w*(high*(1.-${crestDrawnTop.cap}*high)-${crestDrawnTop.floor}*tanh(low*(1.+${crestDrawnTop.deep}*smoothstep(0.,${crestDrawnTop.knee},low))/${crestDrawnTop.floor})+${crestDrawnTop.lift}*(1.-fade)))*bar.y;
+}
+// Where the crest at x stands among its bands, without the bars (crestDrawnShape() in JS): the throw table lets a
+// close-out go first where it is highest (throwFirst()).
+float crestShapeAt(float x,float phase){
+  float waves=phase/6.2831853, n=floor(waves), fade=exp(-x*x/${(crestCentre**2).toFixed(1)});
+  vec4 b=crestWaves(x,n);
+  return mix(b.x-b.z*fade,b.y-b.w*fade,smoothstep(.25,.75,waves-n));
 }
 // Per wave, worked out once in plungeTable() and lullTable(): row 0 how hard wave m breaks, row 1 the waves
 // between the sets (lullWaves()) and in its blue a number of the wave's own, row 2 four more (waveSeed()).
@@ -1217,17 +1249,21 @@ float bankAt(float x) { return halfWidth>0. ? 29. : 29. + (1. - closing) * (6.*s
 // How soon a section breaks as it runs on past the bank, per metre: see setTrains().
 uniform float peelGain;
 float waited=0.;
+// The drawn crest's two slow bands, pinned in the middle of the line-up: peelBands() in JS.
+float peelBands(float x,float phase){
+  return ${peelLift.toFixed(3)}*(${crestSlow.map(([a,along,start,wave])=>`${a}*cos(${along}*x+(${start.toFixed(6)})+(${wave})*phase)`).join('+')}
+    -(${crestSlow.map(([a,along,start,wave])=>`${a}*cos((${start.toFixed(6)})+(${wave})*phase)`).join('+')})*exp(-x*x/${(crestCentre**2).toFixed(1)}));
+}
 float peelDrive(float x,float bank,float crossed,float crestPhase){
   // Over mapped bars the peaks break first and peel along the crest in sections, smaller sections between them, the
-  // gaps break late or not at all; on every beach the close-outs add theirs (barField()). Without bars the section
-  // pattern is carried from the bank along the moving crest: sin(phase) tracks its centre near each peak without a
-  // cycle seam.
+  // gaps break late or not at all; on every beach the close-outs add theirs (barField()). Without bars the crest's
+  // slow height bands place the sections (peelBands()): its high parts break first, the middle at its own bank.
   // Where the crest leads in plan (b, crestPlan()) the break of mapped bars waits as many metres as it leads
   // (peelWait() in JS).
   vec4 bar=texture2D(bankLine,vec2(x*.0009765625+.5,.5));
   float origin=5.1*bar.x-2.56, late=max(origin+bar.w*peelGain*min(0.,170.*bar.z-${planRange.toFixed(4)}),-2.56);
   waited=late-origin;
-  return (1.-bar.w)*(1.-(1.-sectionBands)*(1.-bar.w))*(.68*sin(.052*x+.071*bank)+.7*cos(.071*x-.19*crestPhase)+.39*sin(.038*x+.13*bank))+.046875*sin(.65*x+crossed*.45)+late;
+  return (1.-bar.w)*(1.-(1.-sectionBands)*(1.-bar.w))*peelBands(x,crestPhase)+.046875*sin(.65*x+crossed*.45)+late;
 }
 // How far inside a breaking section the last point lay, about .3 per metre of beach.
 float seam=0.;
@@ -2017,10 +2053,10 @@ function waveMaps(T,renderer,uniforms,fine) {
       float run=1.e4, own=1.e4;
       for(int i=-30;i<=30;i++){
         float there=x+.4*float(i);
-        // Even where a whole stretch could go at once, it peels from peaks some 5 faces apart, a new place for each
-        // wave: no stretch throws as a block (the barrel critic, 1 Jan 2027: a 2.5 H pane at Amado).
+        // Where a whole stretch could go at once, it lets go first where the crest stands highest among its bands, new
+        // for each wave, and peels from there, at most 5 faces behind: no stretch throws as one pane (throwFirst()).
         float apart=clamp(5.*face,8.,20.);
-        float first=-7.+${peelSlope.toFixed(2)}*apart*abs(fract(there/apart+fract(.618034*m/6.2831853))-.5);
+        float first=-7.+${peelSlope.toFixed(2)}*apart*(1.-smoothstep(-1.4,1.2,crestShapeAt(there,m)))*(1.-exp(-there*there/${(crestCentre**2).toFixed(1)}));
         float from=max(first,throwAlone(there,m)), r=from+${peelSlope.toFixed(2)}*abs(there-x);
         // The run where the peel comes from: the fade of the lip and its profile go by it (lipCarry).
         if(r<run){ run=r; own=from; }
@@ -9243,10 +9279,10 @@ function makeRider(T,scene,sea,camera,volume) {
     if (!throwsAt(sea,n) || sea.face.value<=1 || direction.y<.3 || Math.abs(x)>=lipHalf) return null;
     const m=tau*n, omega=sea.omega.value, group=waveHeight(x,m/omega,m)/sea.face.value, bank=bankOf(x,group);
     let run=1e4, own=1e4;
-    // The peaks it peels from, as the throw line in the shaders, and the run where its peel comes from (lipCarry).
-    const apart=Math.min(20,Math.max(8,5*sea.face.value)), peak=.618034*m/tau-Math.floor(.618034*m/tau);
+    // Where it peels from, as the throw line in the shaders (throwFirst()), and the run where its peel comes from
+    // (lipCarry).
     for (let i=-30;i<=30;i++) {
-      const there=x+.4*i, u=there/apart+peak, first=-7+peelSlope*apart*Math.abs(u-Math.floor(u)-.5);
+      const there=x+.4*i, first=throwFirst(sea,there,m);
       const from=Math.max(first,throwAlone(there,m)), r=from+peelSlope*Math.abs(there-x);
       if (r<run) { run=r; own=from; }
     }

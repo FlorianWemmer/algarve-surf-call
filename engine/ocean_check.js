@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = ['shore','surfer','ocean'].map(name=>fs.readFileSync(path.join(__dirname,`../web/${name}.js`),'utf8')).join('\n');
-const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,leastWave,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestSeedOf,setShader,barField,barsAt,barFocus,peelDrive,peelWait,barRun,barPeaks,barsMade,bars,barSure,barTexels,barUneven,barUnevenDrawn,barOrigin,throwChance,throwOdds,surfSimilarity,plungeOf,softOf,plungeTable,plungeAt,throwsAt,waveDraws,lipSpan,lipDrop,lipTime,plungeWaves,spillLanding,spillWhite,shoreBreak,boreOnset,lipAge,lipSince,crestPlan,crestPlanAt,planRange,refractionLag,planStep,overturnFoot,overturnRows} =
+const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,leastWave,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestSeedOf,setShader,barField,barsAt,barFocus,peelDrive,peelWait,barRun,barPeaks,barsMade,bars,barSure,barTexels,barUneven,barUnevenDrawn,barOrigin,throwChance,throwOdds,surfSimilarity,plungeOf,softOf,plungeTable,plungeAt,throwsAt,waveDraws,lipSpan,lipDrop,lipTime,plungeWaves,spillLanding,spillWhite,shoreBreak,boreOnset,lipAge,lipSince,crestPlan,crestPlanAt,planRange,refractionLag,planStep,overturnFoot,overturnRows,throwFirst,peelSlope} =
   vm.runInNewContext(source.replace('/*GRID*/null','{}')+
-  '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,leastWave,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestSeedOf,setShader,barField,barsAt,barFocus,peelDrive,peelWait,barRun,barPeaks,barsMade,bars,barSure,barTexels,barUneven,barUnevenDrawn,barOrigin,throwChance,throwOdds,surfSimilarity,plungeOf,softOf,plungeTable,plungeAt,throwsAt,waveDraws,lipSpan,lipDrop,lipTime,plungeWaves,spillLanding,spillWhite,shoreBreak,boreOnset,lipAge,lipSince,crestPlan,crestPlanAt,planRange,refractionLag,planStep,overturnFoot,overturnRows})');
+  '\n;({planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turnTo,stays,trackWay,strideTime,metresAfter,visitStages,groundAt,laneDepth,surferOf,foamFront,takeoffs,closeout,rideLine,lineAt,leastWave,body,bodyOf,strokeAt,lessonOf,wadePose,seatPose,paddlePose,sitPose,ridePose,popUp,kickPose,hangPose,pronePose,slideUp,kneeDive,slidePose,slideTime,boardKinds,setPlan,setWindow,setHeights,groupHeight,crestRise,nextSetTime,setApproach,breakTime,peelTime,cruise,flightPath,complete,between,copied,assign,sameWave,propagate,profileAt,profileSize,profileRows,offshoreShift,waveProfile,offshoreDistance,fillProfiles,placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestSeedOf,setShader,barField,barsAt,barFocus,peelDrive,peelWait,barRun,barPeaks,barsMade,bars,barSure,barTexels,barUneven,barUnevenDrawn,barOrigin,throwChance,throwOdds,surfSimilarity,plungeOf,softOf,plungeTable,plungeAt,throwsAt,waveDraws,lipSpan,lipDrop,lipTime,plungeWaves,spillLanding,spillWhite,shoreBreak,boreOnset,lipAge,lipSince,crestPlan,crestPlanAt,planRange,refractionLag,planStep,overturnFoot,overturnRows,throwFirst,peelSlope})');
 
 // The page's head starts loading the 3D view's files early: the same three.js and the same gpu/ modules app.js then imports.
 {
@@ -716,9 +716,12 @@ for (const [crest,low] of [[(x,phase,uneven)=>crestRise(x,phase,uneven),.5],...[
   survey.lineups=lineups;
   const sea={bankLine:{value:{image:{data:new Uint8Array(4*barTexels).map((_,i)=>i%4===2 ? 128 : 0)}}},closing:{value:.2},peelGain:{value:.1},
     face:{value:1},omega:{value:2*Math.PI/12},k:{value:.1}};
+  // Without bars: the drawn crest's two slow bands (crestSlow of web/ocean.js), pinned in the middle as its height is,
+  // times 2.375; the middle at its own bank on an open day (.375), and what the close-outs add.
+  const slowBands=(x,phase)=>.40625*Math.cos(.0703125*x-.19*phase)+.203125*Math.cos(.0390625*x+.13*29-Math.PI/2);
   const before=(x,bank,crossed,phase,closing)=>{
     const openWall=1-smooth(closing,.15,.6);
-    return -.5*openWall+.68*Math.sin(.052*x+.071*bank)+.046875*Math.sin(.65*x+crossed*.45)+.7*Math.cos(.071*x-.19*phase)+.39*Math.sin(.038*x+.13*bank)+.68*closing*(1-openWall);
+    return .375*openWall+2.375*(slowBands(x,phase)-slowBands(0,phase)*Math.exp(-((x/20)**2)))+.046875*Math.sin(.65*x+crossed*.45)+.68*closing*(1-openWall);
   };
   // Where white water starts on its own along 120 m of crest: the run past the bank at which each place breaks, and the
   // places that break half a second or more before what lies between them and the next earlier start (as the Mac's
@@ -786,6 +789,13 @@ for (const [crest,low] of [[(x,phase,uneven)=>crestRise(x,phase,uneven),.5],...[
         const drives=[], old=[];
         for (let x=-300;x<=300;x+=3) { drives.push(peelDrive(sea,x,29,wave,phase)); old.push(before(x,29,wave,phase,closing)); }
         if (!made) drives.forEach((d,i)=>near(d,old[i],.0101));
+        // Without bars the middle of the line-up, where the forecast face stands, breaks at its own bank on every wave of
+        // an open day (within the ripple and the table's 8 bits), and the sections stand where the drawn crest's slow
+        // bands are highest (Derakhti et al. 2020: the break starts at the crest's highest point).
+        if (!made && closing<=.15) {
+          assert(Math.abs(peelDrive(sea,0,29,wave,phase)-.375)<=.0571,`${id}: the middle breaks ${((.375-peelDrive(sea,0,29,wave,phase))/.065).toFixed(0)} m past its bank`);
+          for (const x of [-90,-45,30,75]) near(peelDrive(sea,x,29,0,phase)-peelDrive(sea,0,29,0,phase),2.375*(slowBands(x,phase)-slowBands(0,phase)*Math.exp(-((x/20)**2)))+.046875*(Math.sin(.65*x)),.0202);
+        }
         if (closing>.7) assert(spreadOf(drives)<=spreadOf(old)+1e-9,`${id}: a day of close-outs is no wall`);
       }
       if (full) assert(sum2/count<=1,`${id}: the bars make energy`);
@@ -886,6 +896,37 @@ for (const [crest,low] of [[(x,phase,uneven)=>crestRise(x,phase,uneven),.5],...[
     let total=0;
     for (let wave=0;wave<40;wave++) total+=startsOf(x=>(.375-peelDrive(bare,x+97*wave,29,wave,2*Math.PI*wave))/.065,4.4).length;
     assert(total/40<=2,`${(total/40).toFixed(1)} starts in 120 m without bars`);
+  }
+  // A day of close-outs: the lip lets go first where the crest stands highest among its bands, and from few places, as
+  // the throw table in waveMaps() has it (throwFirst()). A start every 5 faces wherever the crest was gave 5 to 7 in
+  // 120 m (the Mac's wave check of trial c2, Arrifana, Amado and Praia da Rocha on 1 to 3 Jan).
+  {
+    const keep={closing:sea.closing.value,face:sea.face.value,k:sea.k.value,omega:sea.omega.value,seed:sea.crestSeed};
+    Object.assign(sea.closing,{value:.6}); sea.face.value=2.4; sea.omega.value=2*Math.PI/14; sea.k.value=waveNumber(14,2.4);
+    const speed=sea.omega.value/sea.k.value;
+    for (const id of ['arrifana','amado','zavial-point']) {
+      const made=barField(sea,{id,lateral:lineups[id].home},2.4,1-smooth(.6,.15,.6)), [sx,sy]=crestSeedOf(id), dip=made ? made.on*made.excess : 0;
+      sea.crestSeed={value:{x:sx,y:sy,z:dip>1e-3 ? 1/dip : 0,w:.5}};
+      let total=0, onHigh=0, count=0;
+      for (let wave=90;wave<102;wave++) {
+        const m=2*Math.PI*wave, from=new Map();
+        const at=t=>{ const key=t.toFixed(2); if (!from.has(key)) from.set(key,Math.max(throwFirst(sea,t,m),(.375-peelDrive(sea,t,29,0,m))/sea.peelGain.value)); return from.get(key); };
+        const run=x=>{ let r=1e4; for (let i=-30;i<=30;i++) r=Math.min(r,at(x+.4*i)+peelSlope*Math.abs(.4*i)); return r; };
+        const starts=startsOf(run,speed);
+        total+=starts.length;
+        // Where the crest alone starts it (the peel would have it at least .25 m sooner), it stands at a high of its bands.
+        const shape=x=>crestDrawnShape(x,m,{crestSeed:sea.crestSeed});
+        for (const x of starts) if (Math.abs(x)<55 && throwFirst(sea,x,m)>=(.375-peelDrive(sea,x,29,0,m))/sea.peelGain.value+.25) {
+          let top=x; for (let t=x-4;t<=x+4;t+=.25) if (shape(t)>shape(top)) top=t;
+          count++; if (Math.abs(top-x)<3.9) onHigh++;
+        }
+      }
+      assert(total/12<=3,`${id}: a close-out starts ${(total/12).toFixed(1)} times in 120 m`);
+      for (let wave=90;wave<102;wave++) near(throwFirst(sea,0,2*Math.PI*wave),-7,1e-9);
+      assert(count>=3 && onHigh>=.8*count,`${id}: ${count-onHigh} of ${count} close-out starts not on a high of the crest`);
+      if (process.env.SHOW_THROWS) console.log(id,'starts',total/12,'judged',count,'on a high',onHigh);
+    }
+    Object.assign(sea.closing,{value:keep.closing}); sea.face.value=keep.face; sea.k.value=keep.k; sea.omega.value=keep.omega; sea.crestSeed=keep.seed;
   }
   assert.equal(mapped.size,11);
   if (process.env.SHOW_AHEAD) console.log('ahead',Math.min(...ahead).toFixed(1),Math.max(...ahead).toFixed(1));
@@ -1393,9 +1434,10 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   { const slope=+ocean.match(/const peelSlope=([.\d]+);/)[1];
     assert.ok(Math.atan(slope)*180/Math.PI>=40 && Math.atan(slope)*180/Math.PI<=55,'peel angle '+slope);
     for (const H of [1.2,1.6,2.2,3]) { const c=3.55*Math.sqrt(H), v=c/slope; assert.ok(v>=3 && v<=6,H+' m: '+v); }
-    // It peels from peaks some five faces apart, a new place for each wave, never as a block.
-    assert.ok(ocean.includes('float first=-7.+${peelSlope.toFixed(2)}*apart*abs(fract(there/apart+fract(.618034*m/6.2831853))-.5);')
-      && ocean.includes('const there=x+.4*i, u=there/apart+peak, first=-7+peelSlope*apart*Math.abs(u-Math.floor(u)-.5);'));
+    // It peels from the crest's highs, a new place for each wave, never as a block (throwFirst(), tested above).
+    assert.ok(ocean.includes('float first=-7.+${peelSlope.toFixed(2)}*apart*(1.-smoothstep(-1.4,1.2,crestShapeAt(there,m)))*(1.-exp(-there*there/${(crestCentre**2).toFixed(1)}));')
+      && ocean.includes('const there=x+.4*i, first=throwFirst(sea,there,m);')
+      && ocean.includes('return -7+peelSlope*apart*(1-smooth01((crestDrawnShape(x,phase,{crestSeed:sea.crestSeed})+1.4)/2.6))*(1-Math.exp(-((x/crestCentre)**2)));'));
     assert.ok(ocean.includes('float from=max(first,throwAlone(there,m)), r=from+${peelSlope.toFixed(2)}*abs(there-x);')
       && ocean.includes('const from=Math.max(first,throwAlone(there,m)), r=from+peelSlope*Math.abs(there-x);') && !/\+1\.6\*(Math\.)?abs\(there-x\)/.test(ocean));
     assert.ok(ocean.includes('float strength=smoothstep(0.,.35,formed.y)*(1.-smoothstep(6.,${lipRun.toFixed(1)},own));')
