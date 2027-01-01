@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-01T22:35:17Z",
- "disk_free_gb": 179,
+ "updated": "2027-01-01T22:35:52Z",
+ "disk_free_gb": 178,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:35:17Z",
-   "free_gb": 179,
-   "gpu_now": 5,
-   "gpu_10min": 44,
+   "beat": "2027-01-01T22:35:52Z",
+   "free_gb": 178,
+   "gpu_now": 67,
+   "gpu_10min": 40,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-2214-lipcolour2",
-   "since": "2027-01-01T22:32:20Z",
-   "stage": "shaders",
-   "done": 27,
-   "total": 27,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "000-0-2234-translate-aerial",
    "since": "2027-01-01T22:34:11Z",
@@ -33,14 +23,34 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2215-lip-shoulder",
+   "since": "2027-01-01T22:35:20Z",
+   "stage": "pictures",
+   "done": 9,
+   "total": 48,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-2216-barrel-ref",
+   "since": "2027-01-01T22:35:31Z",
+   "stage": "pictures",
+   "done": 7,
+   "total": 33,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
   {
-   "id": "000-2215-lip-shoulder",
-   "kind": "pictures",
-   "total": 48,
-   "pictures": 45,
+   "id": "000-0-2231-peel-wavecheck",
+   "kind": "wavecheck",
+   "total": 0,
+   "pictures": 0,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -48,11 +58,33 @@
    ]
   },
   {
-   "id": "000-2216-barrel-ref",
+   "id": "000-0-2232-peel-gate",
    "kind": "pictures",
-   "total": 33,
-   "pictures": 22,
+   "total": 150,
+   "pictures": 150,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-2233-peel-chase",
+   "kind": "pictures",
+   "total": 10,
+   "pictures": 10,
    "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0-2234-peel-films",
+   "kind": "pictures",
+   "total": 100,
+   "pictures": 100,
+   "large": true,
    "exclusive": false,
    "needs": [
     "metal"
@@ -193,20 +225,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-2230-translate-peel",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-2210-cinema-barrels-base",
-   "up": 44,
-   "parts": 54,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-2206-cinema-film-base",
-   "up": 0,
+   "up": 10,
    "parts": 148,
    "worker": "mac-metal-ae13"
   },
@@ -219,6 +239,19 @@
  ],
  "done": [
   {
+   "at": "2027-01-01T22:35:24Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 185,
+   "ok": 27,
+   "total": 27,
+   "result": "27/27 ok, JOBS 6, adapter apple/metal-3, render mean 7.1 s",
+   "failed": null,
+   "parts": 3,
+   "uploaded": true,
+   "commit": "f295138a48301e18e0bcff023436ce338c38a229",
+   "id": "000-2214-lipcolour2"
+  },
+  {
    "at": "2027-01-01T22:35:17Z",
    "worker": "mac-metal-ae13",
    "seconds": 261,
@@ -227,7 +260,8 @@
    "result": "4/4 ok, JOBS 6, adapter ?/?",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "0e28fdc50b25635ba48f4189915effa6bbe764e5",
    "id": "000-0-2230-translate-peel"
   },
   {
@@ -263,7 +297,8 @@
    "result": "4/10 ok, JOBS 6, adapter apple/metal-3, render mean 136.6 s",
    "failed": "run.js rc=1 (results.json written; see logs/)",
    "parts": 54,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "5f43d2ef5213cf7913d59406edfb8d4c064b6267",
    "id": "000-2210-cinema-barrels-base"
   },
   {
@@ -720,19 +755,6 @@
    "uploaded": true,
    "commit": "c539d47d3f98420f0e9d9100e0c3c7bcaaaf858c",
    "id": "007cu2-wavecheck-back-base"
-  },
-  {
-   "at": "2027-01-01T21:36:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 11,
-   "ok": 0,
-   "total": 0,
-   "result": "FAILED, see FAILED.txt",
-   "failed": "wavecheck of gpu/back-main rc=4, no summary.json: its shaders are not translated, queue a translate job first",
-   "parts": 1,
-   "uploaded": true,
-   "commit": "20e04025bedd4b94957faade9a7c1ca746126663",
-   "id": "007cv2-wavecheck-back"
   }
  ]
 }

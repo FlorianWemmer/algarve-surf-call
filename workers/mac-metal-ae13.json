@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:35:17Z",
- "free_gb": 179,
- "gpu_now": 5,
- "gpu_10min": 44,
+ "beat": "2027-01-01T22:35:52Z",
+ "free_gb": 178,
+ "gpu_now": 67,
+ "gpu_10min": 40,
  "hold": null,
  "running": [
-  {
-   "id": "000-2214-lipcolour2",
-   "since": "2027-01-01T22:32:20Z",
-   "stage": "shaders",
-   "done": 27,
-   "total": 27,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "000-0-2234-translate-aerial",
    "since": "2027-01-01T22:34:11Z",
@@ -25,22 +16,30 @@
    "total": 3,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-2215-lip-shoulder",
+   "since": "2027-01-01T22:35:20Z",
+   "stage": "pictures",
+   "done": 9,
+   "total": 48,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-2216-barrel-ref",
+   "since": "2027-01-01T22:35:31Z",
+   "stage": "pictures",
+   "done": 7,
+   "total": 33,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0-2230-translate-peel",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "000-2210-cinema-barrels-base",
-   "up": 44,
-   "parts": 54
-  },
-  {
    "id": "000-2206-cinema-film-base",
-   "up": 0,
+   "up": 10,
    "parts": 148
   },
   {
