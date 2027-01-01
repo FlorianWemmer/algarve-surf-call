@@ -1,5 +1,5 @@
 {
- "note": "Lip colour, wide (lip-colour force): main 864d388 and the tube builder's trials A-D (raw shas, translated here with keep), 15 views with a lip at AT -1.5..-0.5 (zoomed and close Zavial, Amado 10:00 and 16:30, Arrifana 11:00 and 16:00, Tonel, Beliche; phone and desk), plus main with hide=lip for the lip mask. Raw only.",
+ "note": "Lip colour trials g1-g4 (lip-colour force): the sheet lit in grey light, tinted only by its own thickness, against main 7a6fb6a1; 15 views with a lip at AT -1.5..-0.5 (zoomed and close Zavial, Amado 10:00 and 16:30, Arrifana 11:00 and 16:00, Tonel, Beliche; phone and desk) plus main with hide=lip for the lip mask. Replaces 007lcol-wide (the tube builder measured A-D in 007aao12). Raw only.",
  "defaults": {
   "raw": "only",
   "frames": 2,
@@ -9,22 +9,22 @@
  "jobs": [
   {
    "type": "translate",
-   "build": "ab629b1866171b370676f8607916d9f718af3724",
+   "build": "origin/gpu/lip-colour-g1",
    "keep": true
   },
   {
    "type": "translate",
-   "build": "da9a484f187aa0a56ed078be7db922914eb8e5c8",
+   "build": "origin/gpu/lip-colour-g2",
    "keep": true
   },
   {
    "type": "translate",
-   "build": "f186a93090764c33d32d55682f9ec728a9988869",
+   "build": "origin/gpu/lip-colour-g3",
    "keep": true
   },
   {
    "type": "translate",
-   "build": "90a8fb0795a1d40e497dbc019eaae5321e9be065",
+   "build": "origin/gpu/lip-colour-g4",
    "keep": true
   },
   {
@@ -36,11 +36,11 @@
    "at": -1.5,
    "out": "zc/zavial-at-1.5.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -52,11 +52,11 @@
    "at": -0.5,
    "out": "zc/zavial-at-0.5.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -67,11 +67,11 @@
    "at": -1.5,
    "out": "close/amado-at-1.5.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -82,11 +82,11 @@
    "at": -0.5,
    "out": "close/amado-at-0.5.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -97,11 +97,11 @@
    "at": -1.0,
    "out": "close/amado10-at-1.0.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -112,11 +112,11 @@
    "at": -1.0,
    "out": "close/arrifana11-at-1.0.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -127,11 +127,11 @@
    "at": -1.0,
    "out": "close/arrifana16-at-1.0.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -142,11 +142,11 @@
    "at": -1.0,
    "out": "close/tonel-at-1.0.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -157,11 +157,11 @@
    "at": -1.0,
    "out": "close/beliche-at-1.0.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -172,11 +172,11 @@
    "at": -1.0,
    "out": "phone3/zavial-at-1.0.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -187,11 +187,11 @@
    "at": -1.0,
    "out": "phone3/amado-at-1.0.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -202,11 +202,11 @@
    "at": -1.0,
    "out": "phone3/arrifana-at-1.0.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -217,11 +217,11 @@
    "at": -1.0,
    "out": "phone3/tonel-at-1.0.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -232,11 +232,11 @@
    "at": -1.0,
    "out": "desk/arrifana-at-1.0.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -247,11 +247,11 @@
    "at": -1.0,
    "out": "desk/amado-at-1.0.png",
    "build": [
-    "864d3888805b5bf9230ff4747e8ce2dc444271e8",
-    "ab629b1866171b370676f8607916d9f718af3724",
-    "da9a484f187aa0a56ed078be7db922914eb8e5c8",
-    "f186a93090764c33d32d55682f9ec728a9988869",
-    "90a8fb0795a1d40e497dbc019eaae5321e9be065"
+    "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+    "origin/gpu/lip-colour-g1",
+    "origin/gpu/lip-colour-g2",
+    "origin/gpu/lip-colour-g3",
+    "origin/gpu/lip-colour-g4"
    ]
   },
   {
@@ -262,8 +262,8 @@
    "zoom": "300,320,2,2",
    "at": -1.5,
    "out": "nolip/zc/zavial-at-1.5.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "route": "zavial-point?h=15",
@@ -273,8 +273,8 @@
    "zoom": "300,320,2,2",
    "at": -0.5,
    "out": "nolip/zc/zavial-at-0.5.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "route": "amado?h=16",
@@ -283,8 +283,8 @@
    "size": "1280x720",
    "at": -1.5,
    "out": "nolip/close/amado-at-1.5.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "route": "amado?h=16",
@@ -293,8 +293,8 @@
    "size": "1280x720",
    "at": -0.5,
    "out": "nolip/close/amado-at-0.5.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "name": "close-ama10-at-1.0-nolip",
@@ -303,8 +303,8 @@
    "size": "1280x720",
    "at": -1.0,
    "out": "nolip/close/amado10-at-1.0.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "name": "close-arr11-at-1.0-nolip",
@@ -313,8 +313,8 @@
    "size": "1280x720",
    "at": -1.0,
    "out": "nolip/close/arrifana11-at-1.0.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "name": "close-arr16-at-1.0-nolip",
@@ -323,8 +323,8 @@
    "size": "1280x720",
    "at": -1.0,
    "out": "nolip/close/arrifana16-at-1.0.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "name": "close-ton-at-1.0-nolip",
@@ -333,8 +333,8 @@
    "size": "1280x720",
    "at": -1.0,
    "out": "nolip/close/tonel-at-1.0.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "name": "close-bel-at-1.0-nolip",
@@ -343,8 +343,8 @@
    "size": "1280x720",
    "at": -1.0,
    "out": "nolip/close/beliche-at-1.0.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "route": "zavial-point?h=15",
@@ -353,8 +353,8 @@
    "dpr": 3,
    "at": -1.0,
    "out": "nolip/phone3/zavial-at-1.0.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "route": "amado?h=16",
@@ -363,8 +363,8 @@
    "dpr": 3,
    "at": -1.0,
    "out": "nolip/phone3/amado-at-1.0.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "name": "phone3-arr-at-1.0-nolip",
@@ -373,8 +373,8 @@
    "dpr": 3,
    "at": -1.0,
    "out": "nolip/phone3/arrifana-at-1.0.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "name": "phone3-ton-at-1.0-nolip",
@@ -383,8 +383,8 @@
    "dpr": 3,
    "at": -1.0,
    "out": "nolip/phone3/tonel-at-1.0.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "name": "desk-arr-at-1.0-nolip",
@@ -393,8 +393,8 @@
    "size": "1440x900",
    "at": -1.0,
    "out": "nolip/desk/arrifana-at-1.0.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   },
   {
    "route": "amado?h=16",
@@ -403,8 +403,8 @@
    "size": "1440x900",
    "at": -1.0,
    "out": "nolip/desk/amado-at-1.0.png",
-   "hide": "lip",
-   "build": "864d3888805b5bf9230ff4747e8ce2dc444271e8"
+   "build": "7a6fb6a17a960a9362d298cd6500b24990baf6d5",
+   "hide": "lip"
   }
  ]
 }

@@ -2,6 +2,7 @@
 # It takes effect within seconds, also between two parts of another job. Jobs not listed follow in the usual order.
 # Set by florian-ui-agent, 1 Jan 2027, 21:50 UTC: before the 01:00 freeze, gates of fixes that can still ship first.
 007dm-lip-shoulder
+007lcol-g
 007aao13-lipcolour2
 007cy-translate-peel
 007cy-aerial-diag
@@ -9,7 +10,6 @@
 000-2212-cinema-frame
 000-2210-cinema-barrels-base
 000-2206-cinema-film-base
-007lcol-wide
 007dl-lip-wide
 007acf-foam-sections
 007fg-foamlook-7
