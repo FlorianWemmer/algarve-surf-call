@@ -1,0 +1,208 @@
+{
+ "note": "Face texture diag 3 (gpu/sea-diag-facetex off main): the ripples shade the water by how they turn it to the eye, measured on the sea by their lean in the horizontal; on a face that misses most of it. H1 the shade by the change in the angle the eye sees the water at (the same on the sea to first order); H2 with the face's chop steepened x1.6 and not smoothed; H3 with the wall's shade gain the sea's (1.5). Raw only, 24 views.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/sea-diag-facetex",
+   "keep": true
+  },
+  {
+   "name": "H0-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=0,0,0,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "H0/phone3/tonel.png"
+  },
+  {
+   "name": "H0-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=0,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "H0/phone3/zavial.png"
+  },
+  {
+   "name": "H0-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=0,0,0,0",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "H0/phone3/arrifana.png"
+  },
+  {
+   "name": "H0-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=0,0,0,0",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "H0/phone3/amado.png"
+  },
+  {
+   "name": "H0-desk-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=0,0,0,0",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "H0/desk/tonel.png"
+  },
+  {
+   "name": "H0-desk-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=0,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "H0/desk/zavial.png"
+  },
+  {
+   "name": "H1-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=0,0,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "H1/phone3/tonel.png"
+  },
+  {
+   "name": "H1-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=0,0,0,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "H1/phone3/zavial.png"
+  },
+  {
+   "name": "H1-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=0,0,0,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "H1/phone3/arrifana.png"
+  },
+  {
+   "name": "H1-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=0,0,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "H1/phone3/amado.png"
+  },
+  {
+   "name": "H1-desk-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=0,0,0,1",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "H1/desk/tonel.png"
+  },
+  {
+   "name": "H1-desk-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=0,0,0,1",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "H1/desk/zavial.png"
+  },
+  {
+   "name": "H2-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=.6,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "H2/phone3/tonel.png"
+  },
+  {
+   "name": "H2-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=.6,1,0,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "H2/phone3/zavial.png"
+  },
+  {
+   "name": "H2-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=.6,1,0,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "H2/phone3/arrifana.png"
+  },
+  {
+   "name": "H2-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=.6,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "H2/phone3/amado.png"
+  },
+  {
+   "name": "H2-desk-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=.6,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "H2/desk/tonel.png"
+  },
+  {
+   "name": "H2-desk-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=.6,1,0,1",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "H2/desk/zavial.png"
+  },
+  {
+   "name": "H3-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=0,0,1.5,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "H3/phone3/tonel.png"
+  },
+  {
+   "name": "H3-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=0,0,1.5,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "H3/phone3/zavial.png"
+  },
+  {
+   "name": "H3-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=0,0,1.5,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "H3/phone3/arrifana.png"
+  },
+  {
+   "name": "H3-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=0,0,1.5,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "H3/phone3/amado.png"
+  },
+  {
+   "name": "H3-desk-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=0,0,1.5,1",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "H3/desk/tonel.png"
+  },
+  {
+   "name": "H3-desk-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=0,0,1.5,1",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "H3/desk/zavial.png"
+  }
+ ]
+}
