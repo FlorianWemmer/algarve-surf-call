@@ -1,0 +1,107 @@
+{
+ "note": "Face texture diag 6 (gpu/sea-diag-facetex): the chop steepened x4, x5, x6 on an upright wall (the wave's converging flow, 5 to 15 ka), not smoothed, the angle-law shade; the roughness left as it is (steepened with it in 007cj it smoothed the face). 12 views raw.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "N4-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=3,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "N4/phone3/tonel.png"
+  },
+  {
+   "name": "N4-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=3,1,0,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "N4/phone3/zavial.png"
+  },
+  {
+   "name": "N4-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=3,1,0,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "N4/phone3/arrifana.png"
+  },
+  {
+   "name": "N4-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=3,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "N4/phone3/amado.png"
+  },
+  {
+   "name": "N5-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=4,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "N5/phone3/tonel.png"
+  },
+  {
+   "name": "N5-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=4,1,0,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "N5/phone3/zavial.png"
+  },
+  {
+   "name": "N5-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=4,1,0,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "N5/phone3/arrifana.png"
+  },
+  {
+   "name": "N5-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=4,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "N5/phone3/amado.png"
+  },
+  {
+   "name": "N6-phone3-tonel",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "tonel?h=16&facetex=5,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "N6/phone3/tonel.png"
+  },
+  {
+   "name": "N6-phone3-zavial",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "zavial-point?h=15&facetex=5,1,0,1",
+   "clock": "2027-01-01T15:00",
+   "dpr": 3,
+   "out": "N6/phone3/zavial.png"
+  },
+  {
+   "name": "N6-phone3-arrifana",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "arrifana?h=11&facetex=5,1,0,1",
+   "clock": "2026-12-31T11:00",
+   "dpr": 3,
+   "out": "N6/phone3/arrifana.png"
+  },
+  {
+   "name": "N6-phone3-amado",
+   "build": "origin/gpu/sea-diag-facetex",
+   "route": "amado?h=16&facetex=5,1,0,1",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "N6/phone3/amado.png"
+  }
+ ]
+}
