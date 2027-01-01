@@ -2,44 +2,45 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T17:38:08Z",
+ "beat": "2027-01-01T17:38:49Z",
  "free_gb": 196,
- "gpu_now": 83,
- "gpu_10min": 56,
+ "gpu_now": 35,
+ "gpu_10min": 55,
  "hold": null,
  "running": [
   {
-   "id": "0009-bohr-peaks-vs-r7n",
-   "since": "2027-01-01T17:33:12Z",
-   "stage": "pictures",
-   "done": 60,
-   "total": 60,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0009b-wavecheck-r7n",
-   "since": "2027-01-01T17:35:41Z",
-   "stage": "wavecheck",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "007bv-sea-r9h",
    "since": "2027-01-01T17:37:07Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 23,
    "total": 23,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "007by-face-energy",
+   "since": "2027-01-01T17:38:19Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 13,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "007abq-ww-e3c",
+   "id": "0009-bohr-peaks-vs-r7n",
    "up": 1,
+   "parts": 14
+  },
+  {
+   "id": "0009b-wavecheck-r7n",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "007abq-ww-e3c",
+   "up": 3,
    "parts": 4
   }
  ],
