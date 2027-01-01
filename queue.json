@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T20:52:04Z",
+ "updated": "2027-01-01T20:54:47Z",
  "disk_free_gb": 183,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T20:52:04Z",
+   "beat": "2027-01-01T20:54:47Z",
    "free_gb": 183,
    "gpu_now": 0,
    "gpu_10min": 9,
@@ -18,7 +18,7 @@
  "uploading": [
   {
    "id": "000-1946-light-v4-morning",
-   "up": 1,
+   "up": 2,
    "parts": 3,
    "worker": "mac-metal-ae13"
   },
