@@ -2,11 +2,11 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:56:51Z",
+ "beat": "2027-01-01T19:58:04Z",
  "free_gb": 185,
- "gpu_now": 83,
+ "gpu_now": 1,
  "gpu_10min": 3,
- "hold": null,
+ "hold": "no network: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Empty reply from server",
  "running": [
   {
    "id": "007cj-face-rough",
@@ -60,5 +60,5 @@
    "parts": 7
   }
  ],
- "upload_trouble": null
+ "upload_trouble": "git push: error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408 send-pack: unexpected disconnect while reading sideband packet fatal: the remote end hung up unexpectedly"
 }
