@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T23:49:21Z",
- "disk_free_gb": 156,
+ "updated": "2027-01-01T23:49:56Z",
+ "disk_free_gb": 155,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:49:21Z",
-   "free_gb": 156,
-   "gpu_now": 32,
-   "gpu_10min": 54,
+   "beat": "2027-01-01T23:49:56Z",
+   "free_gb": 155,
+   "gpu_now": 0,
+   "gpu_10min": 53,
    "hold": null
   }
  ],
@@ -67,8 +67,8 @@
   {
    "id": "000-0-0-234753-xl-lip-cav2",
    "since": "2027-01-01T23:48:55Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -365,14 +365,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-2318-peel-c-gate",
-   "up": 66,
-   "parts": 78,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-0-1-2250-cinema-frame2",
-   "up": 0,
+   "up": 16,
    "parts": 62,
    "worker": "mac-metal-ae13"
   },
@@ -418,7 +412,8 @@
    "result": "66/66 ok, JOBS 6, adapter apple/metal-3, render mean 9.0 s",
    "failed": null,
    "parts": 78,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "1d8fd82ec9465c72bba1194ad89b9d44e73472b6",
    "id": "000-0-1-2318-peel-c-gate"
   },
   {

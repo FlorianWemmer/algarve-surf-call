@@ -5,7 +5,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:49 | 156 GB | 32 %, 54 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 23:49 | 155 GB | 0 %, 53 % | working |
 
 ## Running (6)
 
@@ -14,7 +14,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-1-2336-reform-lull** 25 of 25, commit, since 23:39, mac-metal-ae13
 - **000-0-1-2336-sand2** 20 of 20, shaders, since 23:43, mac-metal-ae13
 - **000-0-1-2339-translate-film-ride4** 1 of 1, shaders, since 23:44, mac-metal-ae13
-- **000-0-0-234753-xl-lip-cav2** 0 of 1, pictures, since 23:48, mac-metal-ae13
+- **000-0-0-234753-xl-lip-cav2** 1 of 1, shaders, since 23:48, mac-metal-ae13
 
 ## Waiting (26), in order
 
@@ -47,8 +47,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0-1-2318-peel-c-gate: 66 of 78 parts
-- 000-0-1-2250-cinema-frame2: 0 of 62 parts
+- 000-0-1-2250-cinema-frame2: 16 of 62 parts
 - 000-0-0-233720-xl-ride-grade-m: 0 of 1 parts
 
 ## Last 10 finished
@@ -57,7 +56,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 |---|---|---|---|---|
 | 000-0-1-2325-tube-flap | 01-01 23:48 | 5 min | 8/8 ok, JOBS 6, adapter apple/metal-3, render mean 32.7 s | yes |
 | 000-0-0-233720-xl-ride-grade-m | 01-01 23:43 | 4 min | 1/1 ok, JOBS 6, adapter ?/? | not yet |
-| 000-0-1-2318-peel-c-gate | 01-01 23:43 | 13 min | 66/66 ok, JOBS 6, adapter apple/metal-3, render mean 9.0 s | not yet |
+| 000-0-1-2318-peel-c-gate | 01-01 23:43 | 13 min | 66/66 ok, JOBS 6, adapter apple/metal-3, render mean 9.0 s | yes |
 | 000-0-1-2331-reform-split | 01-01 23:42 | 8 min | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 6.8 s | yes |
 | 000-0-1-2330-lcol-main | 01-01 23:39 | 7 min | 146/146 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s | yes |
 | 000-0-1-2325-lip-arc | 01-01 23:39 | 9 min | 37/37 ok, JOBS 6, adapter apple/metal-3, render mean 12.3 s | yes |
