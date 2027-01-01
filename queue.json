@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:42:58Z",
- "disk_free_gb": 169,
+ "updated": "2027-01-01T22:43:35Z",
+ "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:42:58Z",
-   "free_gb": 169,
-   "gpu_now": 64,
-   "gpu_10min": 54,
+   "beat": "2027-01-01T22:43:35Z",
+   "free_gb": 166,
+   "gpu_now": 86,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
@@ -58,7 +58,7 @@
    "id": "000-0-2233-peel-chase",
    "since": "2027-01-01T22:40:40Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 5,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -67,8 +67,8 @@
   {
    "id": "000-0-223850-xl-back-main2",
    "since": "2027-01-01T22:42:24Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -220,26 +220,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "000-2206-cinema-film-base",
-   "up": 126,
-   "parts": 148,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-222403-xl-tube-s5m",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-2234-translate-aerial",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T22:42:21Z",
@@ -276,7 +257,8 @@
    "result": "3/3 ok, JOBS 6, adapter ?/?",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "6f6198d2954e52f563880af83b51d6b7f3a6f4ca",
    "id": "000-0-2234-translate-aerial"
   },
   {
@@ -314,7 +296,8 @@
    "result": "1/1 ok, JOBS 6, adapter ?/?",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "d2cc3811d68abd25caf90fde77e50af203ba9ecb",
    "id": "000-0-222403-xl-tube-s5m"
   },
   {
@@ -326,7 +309,8 @@
    "result": "11/21 ok, JOBS 6, adapter apple/metal-3, render mean 104.8 s",
    "failed": "run.js rc=1 (results.json written; see logs/)",
    "parts": 148,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "e8b5749f0964c506855ac4f979d4b200172c06e2",
    "id": "000-2206-cinema-film-base"
   },
   {

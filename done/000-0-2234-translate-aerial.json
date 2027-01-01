@@ -7,5 +7,6 @@
  "result": "3/3 ok, JOBS 6, adapter ?/?",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "6f6198d2954e52f563880af83b51d6b7f3a6f4ca"
 }

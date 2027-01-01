@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T21:46:35Z",
- "beat": "2027-01-01T22:42:58Z",
- "free_gb": 169,
- "gpu_now": 64,
- "gpu_10min": 54,
+ "beat": "2027-01-01T22:43:35Z",
+ "free_gb": 166,
+ "gpu_now": 86,
+ "gpu_10min": 56,
  "hold": null,
  "running": [
   {
@@ -48,7 +48,7 @@
    "id": "000-0-2233-peel-chase",
    "since": "2027-01-01T22:40:40Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 5,
    "total": 10,
    "large": false,
    "exclusive": false
@@ -56,29 +56,13 @@
   {
    "id": "000-0-223850-xl-back-main2",
    "since": "2027-01-01T22:42:24Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-2206-cinema-film-base",
-   "up": 126,
-   "parts": 148
-  },
-  {
-   "id": "000-0-222403-xl-tube-s5m",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "000-0-2234-translate-aerial",
-   "up": 0,
-   "parts": 1
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }

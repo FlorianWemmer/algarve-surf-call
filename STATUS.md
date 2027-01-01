@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-01 22:42 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:43 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:42 | 169 GB | 64 %, 54 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:43 | 166 GB | 86 %, 56 % | working |
 
 ## Running (6)
 
@@ -13,8 +13,8 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:38, mac-metal-ae13
 - **000-0-2234-peel-films** 31 of 100 LARGE, pictures, since 22:38, mac-metal-ae13
 - **000-0-2238-foam-as-debug** 5 of 12, pictures, since 22:39, mac-metal-ae13
-- **000-0-2233-peel-chase** 3 of 10, pictures, since 22:40, mac-metal-ae13
-- **000-0-223850-xl-back-main2** 0 of 1, pictures, since 22:42, mac-metal-ae13
+- **000-0-2233-peel-chase** 5 of 10, pictures, since 22:40, mac-metal-ae13
+- **000-0-223850-xl-back-main2** 1 of 1, shaders, since 22:42, mac-metal-ae13
 
 ## Waiting (13), in order
 
@@ -34,9 +34,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-2206-cinema-film-base: 126 of 148 parts
-- 000-0-222403-xl-tube-s5m: 0 of 1 parts
-- 000-0-2234-translate-aerial: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
@@ -44,11 +42,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 |---|---|---|---|---|
 | 000-0-2232-peel-gate | 01-01 22:42 | 3 min | 150/150 ok, JOBS 6, adapter apple/metal-3, render mean 3.8 s | yes |
 | 000-2215-lip-shoulder | 01-01 22:40 | 5 min | 48/48 ok, JOBS 6, adapter apple/metal-3, render mean 11.6 s | yes |
-| 000-0-2234-translate-aerial | 01-01 22:38 | 4 min | 3/3 ok, JOBS 6, adapter ?/? | not yet |
+| 000-0-2234-translate-aerial | 01-01 22:38 | 4 min | 3/3 ok, JOBS 6, adapter ?/? | yes |
 | 000-2214-lipcolour2 | 01-01 22:35 | 3 min | 27/27 ok, JOBS 6, adapter apple/metal-3, render mean 7.1 s | yes |
 | 000-0-2230-translate-peel | 01-01 22:35 | 4 min | 4/4 ok, JOBS 6, adapter ?/? | yes |
-| 000-0-222403-xl-tube-s5m | 01-01 22:34 | 3 min | 1/1 ok, JOBS 6, adapter ?/? | not yet |
-| 000-2206-cinema-film-base | 01-01 22:32 | 19 min | run.js rc=1 (results.json written; see logs/) | not yet |
+| 000-0-222403-xl-tube-s5m | 01-01 22:34 | 3 min | 1/1 ok, JOBS 6, adapter ?/? | yes |
+| 000-2206-cinema-film-base | 01-01 22:32 | 19 min | run.js rc=1 (results.json written; see logs/) | yes |
 | 000-2210-cinema-barrels-base | 01-01 22:30 | 17 min | run.js rc=1 (results.json written; see logs/) | yes |
 | 000-2212-cinema-frame | 01-01 22:30 | 17 min | 28/28 ok, JOBS 6, adapter apple/metal-3, render mean 23.3 s | yes |
 | 000-0-220908-xl-foamlook-c | 01-01 22:13 | 83 s | 1/1 ok, JOBS 6, adapter ?/? | yes |
