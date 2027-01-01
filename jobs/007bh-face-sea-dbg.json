@@ -1,0 +1,52 @@
+{
+ "note": "Shape builder: face-sea seam diagnosis on trial e2 (bffdad4). Debug builds, the sea fragment paints channels instead of its colour: dbg1 6712c1a R = easing of turned-away ripple facets (kept-seen), G = Fresnel, B = dip of the reflected ray; dbg2 541bb8d R = swell slope angle, G = crest.y, B = peel seam (section). Raw only, 10 views.",
+ "defaults": {
+  "build": [
+   "6712c1ad5a9c2fef152a713fa949649764cb4744",
+   "541bb8df58412d3579bdf53307588f19e073c299"
+  ],
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "zavclose-at-0.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-0.5.png"
+  },
+  {
+   "name": "zavclose-at-1.5",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "size": "1280x720",
+   "out": "close/zavial-at-1.5.png"
+  },
+  {
+   "name": "phone3-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "phone3/amado.png"
+  },
+  {
+   "name": "desk-amado",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "desk/amado.png"
+  },
+  {
+   "name": "desk-beliche",
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "desk/beliche.png"
+  }
+ ]
+}
