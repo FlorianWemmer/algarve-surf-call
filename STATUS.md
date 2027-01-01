@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-01 19:02 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 19:03 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:02 | 179 GB | 0 %, 16 % | idle |
+| mac-metal-ae13 | metal | 2027-01-01 18:46 | 19:03 | 176 GB | 0 %, 13 % | idle |
 
 ## Running (0)
 
@@ -17,13 +17,13 @@ Nothing.
 
 ## Pictures going up
 
-- 007aao5-zavzoom: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 007aao5-zavzoom | 01-01 19:02 | 32 s | 9/9 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | not yet |
+| 007aao5-zavzoom | 01-01 19:02 | 32 s | 9/9 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
 | 007aby-foam-wallshare | 01-01 19:01 | 96 s | 35/35 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s | yes |
 | 000-1903-light-v1n | 01-01 19:00 | 89 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 2.3 s | yes |
 | 007co-arrifana-dbg | 01-01 18:54 | 117 s | 12/12 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s | yes |
