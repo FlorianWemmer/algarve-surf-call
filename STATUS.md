@@ -5,12 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:19 | 199 GB | 83 %, 30 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:19 | 199 GB | 0 %, 28 % | idle |
 
-## Running (2)
+## Running (0)
 
-- **007abk-foam-r9j2** 41 of 41, shaders, since 17:17, mac-metal-ae13
-- **007bw-face-wall-gate** 26 of 37, pictures, since 17:18, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -18,14 +17,18 @@ Nothing.
 
 ## Pictures going up
 
-- 007abj-ww-e3b-gate: 1 of 7 parts
+- 007abj-ww-e3b-gate: 4 of 7 parts
 - 007abp-ww-e3b-gate: 0 of 7 parts
 - 007bv-lowsun: 0 of 4 parts
+- 007bw-face-wall-gate: 0 of 4 parts
+- 007abk-foam-r9j2: 0 of 7 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007abk-foam-r9j2 | 01-01 17:19 | 2 min | 41/41 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s | not yet |
+| 007bw-face-wall-gate | 01-01 17:19 | 63 s | 37/37 ok, JOBS 6, adapter apple/metal-3, render mean 3.7 s | not yet |
 | 007bv-lowsun | 01-01 17:18 | 63 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | not yet |
 | 007abp-ww-e3b-gate | 01-01 17:17 | 4 min | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s | not yet |
 | 007abj-ww-e3b-gate | 01-01 17:17 | 3 min | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s | not yet |
@@ -34,5 +37,3 @@ Nothing.
 | 007aav-spray-untorn | 01-01 17:09 | 37 s | 40/40 ok, JOBS 6, adapter apple/metal-3, render mean 3.4 s | yes |
 | 007bv-face-wall-anchor | 01-01 17:08 | 49 s | 6/6 ok, JOBS 6, adapter apple/metal-3, render mean 4.6 s | yes |
 | 007aan6-tube-s2e | 01-01 17:07 | 40 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.4 s | yes |
-| 007abj-foam-r9j | 01-01 17:06 | 93 s | 38/38 ok, JOBS 6, adapter apple/metal-3, render mean 4.1 s | yes |
-| 007bu-kept-diag | 01-01 17:05 | 3 min | 20/20 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | yes |
