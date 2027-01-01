@@ -2,47 +2,37 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T16:12:09Z",
- "beat": "2027-01-01T16:51:24Z",
- "free_gb": 204,
- "gpu_now": 7,
- "gpu_10min": 38,
+ "beat": "2027-01-01T16:51:58Z",
+ "free_gb": 203,
+ "gpu_now": 37,
+ "gpu_10min": 35,
  "hold": null,
  "running": [
   {
-   "id": "007bs-shore-diag",
-   "since": "2027-01-01T16:49:55Z",
-   "stage": "shaders",
-   "done": 16,
-   "total": 16,
+   "id": "0007-ship-r7o-trial-e3a",
+   "since": "2027-01-01T16:51:34Z",
+   "stage": "pictures",
+   "done": 2,
+   "total": 30,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "007abf-foam-r9i",
-   "up": 5,
-   "parts": 6
-  },
-  {
-   "id": "007bs-face-rate",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "007aan4-tube-s1-dbg",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "007abg-ww-edge2",
-   "up": 0,
+   "up": 1,
    "parts": 3
   },
   {
    "id": "007be-far6b-fade-s1",
    "up": 0,
    "parts": 4
+  },
+  {
+   "id": "007bs-shore-diag",
+   "up": 0,
+   "parts": 3
   }
  ],
  "upload_trouble": null

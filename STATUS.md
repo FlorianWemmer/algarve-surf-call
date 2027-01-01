@@ -5,11 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:51 | 204 GB | 7 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:51 | 203 GB | 37 %, 35 % | working |
 
 ## Running (1)
 
-- **007bs-shore-diag** 16 of 16, shaders, since 16:49, mac-metal-ae13
+- **0007-ship-r7o-trial-e3a** 2 of 30, pictures, since 16:51, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -17,23 +17,21 @@ Nothing.
 
 ## Pictures going up
 
-- 007abf-foam-r9i: 5 of 6 parts
-- 007bs-face-rate: 0 of 1 parts
-- 007aan4-tube-s1-dbg: 0 of 1 parts
-- 007abg-ww-edge2: 0 of 3 parts
+- 007abg-ww-edge2: 1 of 3 parts
 - 007be-far6b-fade-s1: 0 of 4 parts
+- 007bs-shore-diag: 0 of 3 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007bs-shore-diag | 01-01 16:51 | 98 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s | not yet |
 | 007be-far6b-fade-s1 | 01-01 16:50 | 73 s | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 12.1 s | not yet |
 | 007abg-ww-edge2 | 01-01 16:50 | 2 min | 18/18 ok, JOBS 6, adapter apple/metal-3, render mean 4.7 s | not yet |
-| 007aan4-tube-s1-dbg | 01-01 16:49 | 23 s | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s | not yet |
-| 007bs-face-rate | 01-01 16:49 | 42 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | not yet |
-| 007abf-foam-r9i | 01-01 16:48 | 4 min | 53/53 ok, JOBS 6, adapter apple/metal-3, render mean 8.8 s | not yet |
+| 007aan4-tube-s1-dbg | 01-01 16:49 | 23 s | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s | yes |
+| 007bs-face-rate | 01-01 16:49 | 42 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
+| 007abf-foam-r9i | 01-01 16:48 | 4 min | 53/53 ok, JOBS 6, adapter apple/metal-3, render mean 8.8 s | yes |
 | 007abd-foam-r9i | 01-01 16:48 | 4 min | 53/53 ok, JOBS 6, adapter apple/metal-3, render mean 9.5 s | yes |
 | 007br-face-mesh | 01-01 16:48 | 107 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
 | 007be-far6-fade-s1 | 01-01 16:44 | 71 s | run.js rc=1 (results.json written; see logs/) | yes |
 | 007br-sea-r9g-wash | 01-01 16:43 | 118 s | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 3.6 s | yes |
-| 007bq-sea-r9g | 01-01 16:43 | 2 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s | yes |
