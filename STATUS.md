@@ -1,16 +1,15 @@
 # Render farm
 
-Written 2027-01-01 16:57 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 16:58 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:57 | 203 GB | 30 %, 26 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 16:12 | 16:58 | 203 GB | 0 %, 26 % | working |
 
-## Running (2)
+## Running (1)
 
-- **007bt-face-rows** 37 of 40, pictures, since 16:55, mac-metal-ae13
-- **007abh-ww-seams** 0 of 5, pictures, since 16:56, mac-metal-ae13
+- **007abh-ww-seams** 5 of 5, shaders, since 16:56, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -18,12 +17,13 @@ Nothing.
 
 ## Pictures going up
 
-All up.
+- 007bt-face-rows: 0 of 6 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 007bt-face-rows | 01-01 16:57 | 2 min | 40/40 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s | not yet |
 | 0007-ship-r7o-trial-e3a | 01-01 16:52 | 49 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 4.5 s | yes |
 | 007bs-shore-diag | 01-01 16:51 | 98 s | 16/16 ok, JOBS 6, adapter apple/metal-3, render mean 5.7 s | yes |
 | 007be-far6b-fade-s1 | 01-01 16:50 | 73 s | 11/11 ok, JOBS 6, adapter apple/metal-3, render mean 12.1 s | yes |
@@ -33,4 +33,3 @@ All up.
 | 007abf-foam-r9i | 01-01 16:48 | 4 min | 53/53 ok, JOBS 6, adapter apple/metal-3, render mean 8.8 s | yes |
 | 007abd-foam-r9i | 01-01 16:48 | 4 min | 53/53 ok, JOBS 6, adapter apple/metal-3, render mean 9.5 s | yes |
 | 007br-face-mesh | 01-01 16:48 | 107 s | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
-| 007be-far6-fade-s1 | 01-01 16:44 | 71 s | run.js rc=1 (results.json written; see logs/) | yes |
