@@ -1,19 +1,30 @@
 {
- "updated": "2027-01-01T21:43:42Z",
+ "updated": "2027-01-01T21:44:17Z",
  "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:38:07Z",
-   "beat": "2027-01-01T21:43:42Z",
+   "beat": "2027-01-01T21:44:17Z",
    "free_gb": 192,
-   "gpu_now": 10,
-   "gpu_10min": 55,
+   "gpu_now": 13,
+   "gpu_10min": 51,
    "hold": null
   }
  ],
- "running": [],
+ "running": [
+  {
+   "id": "007cv4-wavecheck-back",
+   "since": "2027-01-01T21:44:13Z",
+   "stage": "wavecheck",
+   "done": 0,
+   "total": 0,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "waiting": [],
  "uploading": [],
  "done": [
