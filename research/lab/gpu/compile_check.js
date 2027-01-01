@@ -23,19 +23,18 @@
 //
 // On a Mac (darwin): Chrome gives the SwiftShader adapter only without the three Vulkan flags, and ps and footprint
 // take the place of /proc. The larger of the two counts: ps misses what macOS has compressed on a busy machine, and
-// footprint misses part of what the compiler holds. Held against the container's numbers in compile_times.jsonl, the same
-// 28 programs of four builds (156 to 270 MB there) read 8 to 106 MB higher here (1 Jan 2027), never lower; the heap before
-// and after the cliff above read 389 and 883 MB, for 338 and 932 there. So the limit of 400 MB holds here too: a program
-// a little over it on a Mac may still pass in the container, and the container has the last word on that one. The loop
-// is counted from the text and is the same on both. Results from a Mac go to COMPILE_LOG if that is set, not into
-// compile_times.jsonl, which is the container's.
+// footprint misses part of what the compiler holds. Against the container's numbers in compile_times.jsonl (1 Jan 2027):
+// 28 programs of four builds, 156 to 270 MB there, read 8 to 106 MB higher here; a heap before and after the cliff
+// above read 389 and 883 MB, for 338 and 932 there. Near the limit a Mac may so read 5% too low: the limit here is 375 MB,
+// and a program over it that matters is for the container to judge. The loop is counted from the text, the same on both.
+// Results from a Mac go to COMPILE_LOG if that is set, not into compile_times.jsonl, which is the container's.
 "use strict";
 const fs=require('fs'), path=require('path'), {execFileSync,spawn}=require('child_process');
 const mac=process.platform==='darwin', jobs=+(process.env.COMPILE_JOBS||1), beside=process.env.COMPILE_BESIDE==='1';      // beside: one of several at a time
 const root=path.join(__dirname,'../../..');
 const file=path.resolve(process.argv[2]||path.join(root,'web/gpu/shaders.json'));
 const programs=JSON.parse(fs.readFileSync(file,'utf8'));
-const gate=+(process.env.COMPILE_MB||400), kill=2500, log=process.env.COMPILE_LOG||(mac ? null : path.join(__dirname,'compile_times.jsonl'));
+const gate=+(process.env.COMPILE_MB||(mac ? 375 : 400)), kill=2500, log=process.env.COMPILE_LOG||(mac ? null : path.join(__dirname,'compile_times.jsonl'));
 const chrome=process.env.CHROME||['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p=>fs.existsSync(p));
 
