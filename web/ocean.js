@@ -5362,7 +5362,7 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,da
       const depth=tide-groundAt(spot,e+s*delta,n+c*delta);
       if (depth<(delta===0 ? depthNeeded : .65)) return;
     }
-    if (bases.some(b=>Math.hypot(b.x-x,b.z+d)<5 ||
+    if (bases.some(b=>Math.hypot(b.x-x,b.z+d)<3.8 ||
         (Math.abs(b.x-x)<3 && Math.abs(b.z+d)<diveRoom))) return;
     const place={x,z:-d};
     bases.push(place);
@@ -5416,7 +5416,15 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,da
   }
   // On webcam stills of 21 days people waited 116 m from the waterline at Arrifana and at
   // Amado (research/lineup.md). With seats up to 24 m outside the break ours were 121 and 124.
-  const nearer=d=>29+.68*(d-29);
+  // None sits right on the lip, where the next crest would throw him.
+  const nearer=d=>34+.5*(d-35);
+  // They sit in packs where the wave breaks first, further out than beside it, and leave gaps in between. Along an
+  // even bank the peaks shift, and the packs stand some 35 m apart.
+  const drawn=(x,middle)=>{
+    let best=x, most=-Infinity;
+    for (let to=x-16;to<=x+16;to+=4) { const worth=rim(to)+3*Math.cos(2*Math.PI*(to-middle)/35)-.12*Math.abs(to-x); if (worth>most) { most=worth; best=to; } }
+    return x+.72*(best-x);
+  };
   for (const [x,d] of near) if (bases.length<count) add(x,nearer(d)+rim(x));
   // Golden steps fill a band evenly, from its middle outwards. Where webcams
   // counted a peak its band is as long as they saw it.
@@ -5424,10 +5432,10 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,da
     const seats=[];
     for (let j=first;j<150 && seats.length<want;j++) {
       const u=(.5+.618034*j)%1, v=(.5+.7548777*j)%1, wide=Math.min(1,.4+.6*(j+1)/Math.max(3,want));
-      const x=peak.x+(2*u-1)*1.75*peak.spread*wide;
+      const x=drawn(peak.x+(2*u-1)*1.75*peak.spread*wide,peak.x);
       // A bump in the bed can still make it too shallow. Then sit a little further out.
       for (let out=0;out<=16;out+=8) {
-        const seat=add(x,32+13*v*v+rim(x)+out,Math.max(1,face/.78));
+        const seat=add(x,34.5+10*v*v+rim(x)+out,Math.max(1,face/.78));
         if (seat && !fits(seat)) bases.pop();
         else if (seat) { seats.push(seat); break; }
         if (!peak.x) break;
@@ -6007,7 +6015,7 @@ function makeRider(T,scene,sea,camera,volume) {
     uniforms:sea,extensions:{derivatives:true},
     vertexShader: `
       uniform highp sampler2D footing;
-      attribute vec2 foot;                 // column of the footing, lean
+      attribute vec2 foot;                 // column of the footing and how calm, 0 to .45, then lean
       attribute vec4 duck;
 #ifdef JACKET
       attribute vec4 flex;                 // bend of the back, twist, female
@@ -6018,7 +6026,7 @@ function makeRider(T,scene,sea,camera,volume) {
       varying float level, height, ground;
       void main(){
         // The water under the bow, the tail and the middle, found once for each board: see footings.
-        int column=int(foot.x+.5);
+        int column=int(foot.x+.01);
         vec3 set=texelFetch(footing,ivec2(column,3),0).xyz, origin=vec3(set.x,0.,set.y);
         vec2 pose=vec2(set.z,foot.y);
         vec3 dir = vec3(sin(pose.x),0.,cos(pose.x));
@@ -6027,7 +6035,11 @@ function makeRider(T,scene,sea,camera,volume) {
         vec3 surface=middle.xyz;
         vec3 centre = surface;
         centre.y = mix(centre.y,-.55,duck.x);
-        vec3 forward = normalize(mix(normalize(bow-tail),dir,min(1.,duck.x))+vec3(0.,duck.y,0.));
+        // Only whoever rides points straight down a steep face. A board at rest lies flatter and lets the crest run under it.
+        vec3 lie=normalize(bow-tail);
+        float most=mix(.85,.27,fract(foot.x+.01)/.46);
+        lie.y=clamp(lie.y,-most,most);
+        vec3 forward = normalize(mix(normalize(lie),dir,min(1.,duck.x))+vec3(0.,duck.y,0.));
         // A planted foot follows the fixed, curved coastline. Remove
         // both orbital displacement and board pitch during the transfer.
         if(duck.w>0.){
@@ -6171,10 +6183,13 @@ function makeRider(T,scene,sea,camera,volume) {
         relief=.0021*clamp(1.4*baked.z,0.,1.)*drawn*(lock+.4*strand);
 #endif
         float board=step(.95,gloss), skin=1.-step(.2,gloss), near=1.-smoothstep(14.,42.,range);
+        // Drops of white water let the light through and have no dark side.
+        float drop=step(.91,gloss)-board;
+        n=normalize(n+drop*(1.5*sunDir+vec3(0.,1.5,0.)));
         // Neoprene creases across each limb and beads with water. The hull
         // stays smooth apart from its stringer and a worn coat of wax.
         vec3 folds=texture2D(foamTile,onBody.xy*vec2(.9,1.5)+onBody.zz*vec2(1.2,.5)).rgb;
-        float cloth=(1.-board)*(1.-skin);
+        float cloth=(1.-board)*(1.-skin)*(1.-drop);
         vec3 px=dFdx(toEye), py=dFdy(toEye), g=cross(px,py);
         float area=max(1.e-9,length(g));
         g/=area;
@@ -6269,6 +6284,8 @@ function makeRider(T,scene,sea,camera,volume) {
   jacket.defines={JACKET:1};
   sea.footing={value:footingView.texture};      // after the copies: three.js cannot copy it
   function batch(geometry,capacity,surface=material) {
+    // Without colours of its own a mesh would be black.
+    if (!geometry.attributes.color) geometry.setAttribute('color',new T.Float32BufferAttribute(new Array(3*geometry.attributes.position.count).fill(1),3));
     if (surface===jacket) geometry.setAttribute('flex',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
     geometry.setAttribute('duck',new T.InstancedBufferAttribute(new Float32Array(capacity*4),4));
     geometry.setAttribute('foot',new T.InstancedBufferAttribute(new Float32Array(capacity*2),2));
@@ -6281,7 +6298,7 @@ function makeRider(T,scene,sea,camera,volume) {
     return mesh;
   }
   const cordBits=12;
-  const rounded = batch(new T.SphereGeometry(1,16,11),(4+20+cordBits)*maxPeople+26*8);
+  const rounded = batch(new T.SphereGeometry(1,16,11),(4+20+cordBits+12)*maxPeople+26*8);
   // Limbs as stations from the upper joint to the lower one: position,
   // radius and how far the muscle leans to the front, in metres for a limb
   // of the given length. Neighbours share the radius of their joint, so a
@@ -6546,8 +6563,9 @@ function makeRider(T,scene,sea,camera,volume) {
   const foamies=[[.12,.50,.74],[.20,.62,.60],[.93,.78,.24],[.88,.36,.20],[.55,.74,.84],[.16,.34,.62],[.90,.55,.62],[.50,.72,.36]].map(c=>new T.Color(...c)), slick=new T.Color(.90,.91,.91);
   // A bodyboard: the foam of the deck, and the slick hull in a colour that stands out from it.
   const bodies=[[[.16,.17,.19],[.92,.72,.16]],[[.13,.30,.52],[.90,.91,.91]],[[.80,.24,.18],[.20,.21,.23]],[[.90,.90,.87],[.16,.46,.66]],[[.16,.17,.19],[.42,.70,.30]],[[.18,.52,.52],[.90,.88,.80]],[[.93,.76,.22],[.16,.17,.19]],[[.17,.20,.33],[.86,.36,.20]]].map(pair=>pair.map(c=>new T.Color(...c)));
-  // `person`: who is drawn, `goofy` mirrors the whole pose, `adrift` a body that has left its board.
-  let person=null, goofy=false, adrift=false, grounded=0, people=[], size=1;
+  // `person`: who is drawn, `goofy` mirrors the whole pose, `adrift` a body that has left its board, `calm` a board that
+  // waits or is paddled, 1, and not on a wave.
+  let person=null, goofy=false, adrift=false, grounded=0, calm=0, people=[], size=1;
   function part(p,r,h,w,color=suit,mesh=rounded,shine) {
     const hull=mesh===board || mesh===roundBoard || mesh===bodyBoard, fit=boardParts.has(mesh) ? 1 : size;
     if (close && mesh.near) mesh=mesh.near; else if (distant && mesh.far) mesh=mesh.far;
@@ -6558,7 +6576,7 @@ function makeRider(T,scene,sea,camera,volume) {
     // Mirror weight, gaze and stance while preserving triangle winding.
     if (goofy) bone.matrix.premultiply(mirrorPose).multiply(mirrorPose);
     const {foot,duck}=mesh.geometry.attributes;
-    foot.setXY(mesh.count,footingOf(anchor.x,anchor.z,angles.x),angles.y);
+    foot.setXY(mesh.count,footingOf(anchor.x,anchor.z,angles.x)+.45*calm,angles.y);
     // Pack the surface gloss with dive depth and pitch in the same instance buffer. Skin carries the hair and the sex.
     duck.setXYZW(mesh.count,dive.x,dive.y,shine ?? (hull ? 1 : bare(color) ? (person?.female ? .08 : .14)+.02*color.hair : woven.has(color) ? .3 : .62),grounded);
     bone.matrix.elements[13]+=anchor.y;
@@ -7030,10 +7048,12 @@ function makeRider(T,scene,sea,camera,volume) {
   }
   // Whether two who are under way at the same time come within a board's width of each other.
   const whereAt=(turn,clock)=>turn.line && clock>=turn.pops && clock<turn.back ? afterRide(turn,clock-turn.pops) : paddling(turn,clock);
+  const onIt=(turn,t)=>turn.line && t>turn.pops && t<turn.pops+turn.line.time+1;
+  // Nobody paddles where somebody comes down the line: a board and a leash is the least to keep away.
   function meet(a,b) {
     for (let t=Math.max(a.from,b.from);t<Math.min(a.to,b.to);t+=.4) {
       const p=whereAt(a,t), q=whereAt(b,t);
-      if (Math.hypot(p.x-q.x,p.z-q.z)<1.8) return true;
+      if (Math.hypot(p.x-q.x,p.z-q.z)<(onIt(a,t) || onIt(b,t) ? 3.2 : 1.8)) return true;
     }
     return false;
   }
@@ -7124,7 +7144,7 @@ function makeRider(T,scene,sea,camera,volume) {
   const sprinted=t=>eased(-sprintTime,-sprintTime+1.2,Math.min(0,t))/(sprintTime-.6);
   // How a bodyboarder lies: his weight on so little foam pushes the tail down.
   const lies=()=>person.kind==='body', lyingPose=how=>(lies() ? kickPose : paddlePose)(how);
-  const draught=()=>lies() ? .075 : .055*(boardKinds[person.kind].hull==='round' ? .55 : 1), sternDown=.07;
+  const draught=()=>lies() ? .075 : .055*boardKinds[person.kind].low, sternDown=.07;
   function wetPose(m,i,clock) {
     const {skill,seed}=person, {stance,drive=1,sit=0,free=0,sprint=0}=m;
     const phase=strokes(clock)+(m.sprinting ? sprinted(m.sprinting) : 0), prone=clamp((stance-.02)/.6,0,1), effort=drive*smooth(stance,.4,.9);
@@ -7196,8 +7216,12 @@ function makeRider(T,scene,sea,camera,volume) {
         return;
       }
     }
-    angles.set(yaw,bank);
+    // Across the face the board lies against the slope, and the ankles give way.
+    const face=.34*Math.min(1,line.height/1.3)*Math.sin(Math.PI*clamp(lineAt(line,Math.min(t,line.time)).lift,.08,.92))*Math.sin(yaw)*smooth(t,.6*pop,pop+.6)*(1-smooth(e,0,.8));
+    calm=smooth(e,1.5,turn.rest);
+    angles.set(yaw,bank+face);
     drawBoard(point(0,.031,0));
+    angles.y=bank+.25*face;
     const {feet}=drawBody(pose,{swing:clamp(-.10*ridden.rate,-.5,.5)}), tail=tailOf(kind);
     // The leash trails behind the tail and snakes with the turns.
     if (pixel<.02 && !lies()) drawCord(trailOf(scaled(feet[0],size),vec(0,.075,-.92*tail),leashOf[person.kind],cordBits,bend,mixed(1.6,.2,smooth(t,.8*pop,pop+1.2))),smooth(t,.3*pop,pop)*(1-smooth(e,turn.rest-.6,turn.rest)));
@@ -7254,7 +7278,23 @@ function makeRider(T,scene,sea,camera,volume) {
       const a=2.4*j+turned, r=.12+(.3+1.2*u)*age, drop=(.007+.012*(1-v))*smooth(age,0,.045)*smooth(y,0,.09);
       if (drop<.001) continue;
       bone.quaternion.setFromUnitVectors(vertical,point(Math.sin(a),fast-9.81*age,Math.cos(a)).normalize());
-      part(point(x+r*Math.sin(a),y,z+r*Math.cos(a)),drop,drop*(1+Math.abs(fast-9.81*age)),drop,foam);
+      part(point(x+r*Math.sin(a),y,z+r*Math.cos(a)),drop,drop*(1+Math.abs(fast-9.81*age)),drop,foam,rounded,.93);
+    }
+  }
+  // What a hand throws up when it goes in, and the fins of a bodyboarder all the time. `phase` counts strokes, `hard` how
+  // much is put into them.
+  function dabble({shoulders,feet},phase,hard) {
+    if (pixel>.02 || hard<.2 || rounded.count+24>rounded.instanceMatrix.count) return;
+    const jump=(place,age,j,most)=>{
+      const v=(.5+.75487766*j)%1, a=2.4*j, fast=(.5+.9*v)*most, y=age*(fast-4.905*age), drop=(.005+.006*(1-v))*smooth(y,0,.03);
+      if (drop<.001) return;
+      bone.quaternion.identity();
+      part(plus(at3(place),point((.05+.5*v*age)*Math.sin(a),y,(.05+.5*v*age)*Math.cos(a)-1.2*age)),drop,1.5*drop,drop,foam,rounded,.93);
+    };
+    for (const i of [0,1]) {
+      const beat=phase+.5*i, age=(beat-Math.floor(beat))/(.65+.33*hard), n=Math.floor(beat);
+      if (age<.6) for (let j=0;j<7;j++) jump(vec(shoulders[i].x+.18*(2*i-1),-anchor.y,shoulders[i].z+.42),age-.02*j,j+5*n,.7+.9*hard);
+      if (lies()) for (let j=0;j<5;j++) { const k=1.7*sea.clock.value+.2*j+.5*i, n=Math.floor(k); jump(vec(feet[i].x,-anchor.y,feet[i].z),(k-n)/1.7,j+7*n,1.2+.8*hard); }
     }
   }
   // Somebody who learns, in the white water. The board is the frame, whoever stands beside it is drawn around it.
@@ -7267,7 +7307,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const key=`${seaState} ${wave}`;
     if (base.lesson?.key!==key) {
       const {height,white}=crestAt(x,hit+.5,wave), push=height*white;
-      base.lesson={key,...lessonOf(i,wave,{run:run-creep,pace,skill}),goes:push>.16 && push<1.15};
+      base.lesson={key,...lessonOf(i,wave,{run:run-creep,pace,skill}),goes:push>.3 && push<1.15};
     }
     const {goes,up,pop,end,time,off,side,crouch}=base.lesson, e=t-time;
     const waveZ=s=>ahead-crestLine(x,hit+s,wave), glide=pace*.55;
@@ -7426,6 +7466,7 @@ function makeRider(T,scene,sea,camera,volume) {
     size=person.size;
     skin=skins[person.tone];
     goofy=false;
+    calm=0;
     if (base.pupil) return lesson(base,i,clock,cull);
     const trip=base.trip && roundAt(base,clock), kind=boardKinds[person.kind];
     if (trip && !trip.person) {
@@ -7461,12 +7502,12 @@ function makeRider(T,scene,sea,camera,volume) {
     dive.multiplyScalar(heavy ? 0 : dip);
     const sit=1-smooth(m.stance,0,.5), perch=sit*(1-grip)*(1-rise);
     if (!stand) scull(yaw,sit);
+    calm=1-(m.sprint ?? 0)*smooth(m.sprinting ?? 0,-1.5,-.3);
     let p=(flat ? kneeDive : diving)(wetPose(m,i,clock),{grip,press:Math.max(press,.6*rise),kick,duck,knee:heavy ? 0 : dip*held.grip},kind);
     // Lower body and board together. A shortboard under a surfer who lies on it is awash, the foam boards float high.
     // Seated, hips and legs take the rest of the weight: in photos of the line-up the water is at the belly.
-    const afloat=heavy ? .55 : 1;
     // Whoever hangs on a bodyboard only leans on it: the tail goes under, the nose comes up.
-    anchor.y=-(flat ? draught() : (.055+.012*sit+.20*perch)*afloat)*(1-duck)-.10*over;
+    anchor.y=-(flat ? draught() : (.055+.012*sit+.20*perch)*kind.low)*(1-duck)-.10*over;
     if (flat) dive.y+=(sternDown+.08*perch)*(1-grip)*(1-stand);
     angles.y=.07*m.stance*(1-grip)*Math.sin(2*Math.PI*(strokes(clock)+(m.sprinting ? sprinted(m.sprinting) : 0))+.5)+Math.PI*over;
     const {lost}=m, since=lost ? clock-lost.time : 0;
@@ -7502,9 +7543,10 @@ function makeRider(T,scene,sea,camera,volume) {
     drawBoard(at,bone.quaternion.clone());
     if (stand) p=between2(p,landPose(m,i,at),stand);
     const shirt=shirts[i%shirts.length], jeans=trousers[i%trousers.length], worn=(...list)=>{ for (const [until,colour] of list) if (dress<until) return colour; return suit; };
-    drawBody(p,{bareFeet:dress<.15 ? leather : skin,wear:dress>=1 ? inSuit : (place,side)=>
+    const joints=drawBody(p,{bareFeet:dress<.15 ? leather : skin,wear:dress>=1 ? inSuit : (place,side)=>
       place==='chest' ? worn([.08,shirt],[.70,skin],[2,panels[person.suit]]) : place==='neck' ? worn([.08,shirt],[.78,skin]) : place==='sleeve' ? worn([.08,shirt],[side>0 ? .66 : .76,skin]) :
       place==='thigh' ? worn([.16,jeans],[.46,shirts[(i+3)%shirts.length]]) : worn([.16,jeans],[side<0 ? .28 : .38,skin])});
+    if (!stand) dabble(joints,strokes(clock)+(m.sprinting ? sprinted(m.sprinting) : 0),(m.drive ?? 1)*smooth(m.stance,.4,.9)*(1-grip)*(.55+.45*(m.sprint ?? 0)));
     grounded=0;
   }
   let wakesOf=[], ground=()=>0;

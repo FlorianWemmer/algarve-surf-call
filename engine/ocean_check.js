@@ -389,7 +389,7 @@ for (const p of day.others) assert.ok(p.bases.every(b=>Math.abs(b.x-p.centre)<60
 assert.equal(crew.length,16);
 assert.equal(day.bases.length,wanted+crew.length/2);
 assert.ok(crew.every(b=>!b.attempt && !b.follow));
-assert.ok(day.bases.every((b,i)=>day.bases.every((o,j)=>i===j || Math.hypot(b.x-o.x,b.z-o.z)>=5)));
+assert.ok(day.bases.every((b,i)=>day.bases.every((o,j)=>i===j || Math.hypot(b.x-o.x,b.z-o.z)>=3.8)));
 // As many as estimated, whoever rides included, and always one for scale: alone on a wave, or waiting where nobody can ride.
 const inWater=(crowd,dark)=>{ const l=placeLineup(spot,2,0,[],0,face,10,crowd,.2,1,dark); return l.bases.filter(b=>!b.extra).length; };
 for (const n of [1,2,3,8,20]) assert.equal(inWater([n,0,40]),n);
