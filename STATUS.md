@@ -5,15 +5,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:50 | 195 GB | 8 %, 22 % | idle |
+| mac-metal-ae13 | metal | 2027-01-01 17:01 | 17:50 | 194 GB | 5 %, 21 % | working |
 
-## Running (0)
+## Running (2)
+
+- **007bz-dusk-main** 0 of 18, pictures, since 17:50, mac-metal-ae13
+- **007abm-foam-r9j-gate** 38 of 38, shaders, since 17:50, mac-metal-ae13
+
+## Waiting (0), in order
 
 Nothing.
-
-## Waiting (1), in order
-
-1. 007abm-foam-r9j-gate: 36 pictures, try 2, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': SSL connection timeou
 
 ## Pictures going up
 

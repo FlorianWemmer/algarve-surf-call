@@ -1,33 +1,41 @@
 {
- "updated": "2027-01-01T17:50:08Z",
- "disk_free_gb": 195,
+ "updated": "2027-01-01T17:50:43Z",
+ "disk_free_gb": 194,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T17:01:44Z",
-   "beat": "2027-01-01T17:50:08Z",
-   "free_gb": 195,
-   "gpu_now": 8,
-   "gpu_10min": 22,
+   "beat": "2027-01-01T17:50:43Z",
+   "free_gb": 194,
+   "gpu_now": 5,
+   "gpu_10min": 21,
    "hold": null
   }
  ],
- "running": [],
- "waiting": [
+ "running": [
   {
-   "id": "007abm-foam-r9j-gate",
-   "kind": "pictures",
-   "total": 38,
-   "pictures": 36,
+   "id": "007bz-dusk-main",
+   "since": "2027-01-01T17:50:34Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 18,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ],
-   "note": "try 2, after: Net: git fetch: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': SSL connection timeou"
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "007abm-foam-r9j-gate",
+   "since": "2027-01-01T17:50:39Z",
+   "stage": "shaders",
+   "done": 38,
+   "total": 38,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [],
  "done": [
   {
