@@ -2,18 +2,13 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T18:29:04Z",
+ "beat": "2027-01-01T18:29:55Z",
  "free_gb": 191,
  "gpu_now": 7,
  "gpu_10min": 31,
  "hold": null,
  "running": [],
  "uploading": [
-  {
-   "id": "000-1804-one-heap",
-   "up": 6,
-   "parts": 7
-  },
   {
    "id": "000-1818-one-breakstart-2",
    "up": 0,
@@ -100,5 +95,5 @@
    "parts": 2
   }
  ],
- "upload_trouble": "git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 90 seconds"
+ "upload_trouble": null
 }

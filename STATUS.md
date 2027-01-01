@@ -17,7 +17,6 @@ Nothing.
 
 ## Pictures going up
 
-- 000-1804-one-heap: 6 of 7 parts
 - 000-1818-one-breakstart-2: 0 of 7 parts
 - 000-1820-light-meter: 0 of 12 parts
 - 000-1822-base-c8df9f0a093b: 0 of 7 parts
@@ -35,7 +34,6 @@ Nothing.
 - 007fa-foamlook-1: 0 of 7 parts
 - 007cj-facets-main: 0 of 4 parts
 - 007ck-tonel-start: 0 of 2 parts
-- mac-metal-ae13 cannot send: git push: fatal: unable to access 'https://github.com/FlorianWemmer/algarve-surf-call.git/': Operation too slow. Less than 1000 bytes/sec transferred the last 90 seconds
 
 ## Last 10 finished
 
