@@ -1,0 +1,6 @@
+{
+ "note": "Translate only (sky builder): gpu/ride-grade 8be03c6d (main fd8693bf + one grade per ride in the film: a new develop uniform 'down' for the meter). No pictures.",
+ "jobs": [
+  {"type": "translate", "build": "origin/gpu/ride-grade", "keep": true}
+ ]
+}
