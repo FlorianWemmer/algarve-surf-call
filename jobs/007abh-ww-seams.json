@@ -1,0 +1,55 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/ww-seams7m",
+   "keep": true
+  },
+  {
+   "name": "s-phone3-tonel",
+   "build": [
+    "origin/gpu/ww-seams7m"
+   ],
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "dpr": 3,
+   "out": "s/phone3/tonel.png"
+  },
+  {
+   "name": "s-desk-zavial",
+   "build": [
+    "origin/gpu/ww-seams7m"
+   ],
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "out": "s/desk/zavial.png"
+  },
+  {
+   "name": "s-phone3-beliche",
+   "build": [
+    "origin/gpu/ww-seams7m"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "dpr": 3,
+   "out": "s/phone3/beliche.png"
+  },
+  {
+   "name": "s-desk-beliche",
+   "build": [
+    "origin/gpu/ww-seams7m"
+   ],
+   "route": "beliche",
+   "clock": "2026-12-31T12:00",
+   "size": "1440x900",
+   "out": "s/desk/beliche.png"
+  }
+ ]
+}
