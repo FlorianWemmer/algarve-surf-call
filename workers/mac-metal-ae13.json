@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-01T23:14:40Z",
+ "beat": "2027-01-01T23:15:16Z",
  "free_gb": 170,
- "gpu_now": 36,
+ "gpu_now": 74,
  "gpu_10min": 62,
  "hold": null,
  "running": [
@@ -57,7 +57,7 @@
    "id": "000-0-2258-aerial-v2",
    "since": "2027-01-01T23:11:06Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 41,
    "total": 133,
    "large": true,
    "exclusive": false
@@ -65,13 +65,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-2250-shoulder-film",
-   "up": 17,
-   "parts": 24
-  },
-  {
    "id": "000-0-2252-shoulder-gate",
-   "up": 0,
+   "up": 4,
    "parts": 6
   },
   {
