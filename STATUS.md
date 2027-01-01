@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-01 22:43 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-01 22:44 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:43 | 166 GB | 86 %, 56 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 21:46 | 22:44 | 165 GB | 80 %, 59 % | working |
 
 ## Running (6)
 
 - **000-2216-barrel-ref** 29 of 33, pictures, since 22:35, mac-metal-ae13
 - **000-0-2231-peel-wavecheck** wavecheck, since 22:38, mac-metal-ae13
-- **000-0-2234-peel-films** 31 of 100 LARGE, pictures, since 22:38, mac-metal-ae13
-- **000-0-2238-foam-as-debug** 5 of 12, pictures, since 22:39, mac-metal-ae13
-- **000-0-2233-peel-chase** 5 of 10, pictures, since 22:40, mac-metal-ae13
+- **000-0-2234-peel-films** 43 of 100 LARGE, pictures, since 22:38, mac-metal-ae13
+- **000-0-2238-foam-as-debug** 8 of 12, pictures, since 22:39, mac-metal-ae13
+- **000-0-2233-peel-chase** 6 of 10, pictures, since 22:40, mac-metal-ae13
 - **000-0-223850-xl-back-main2** 1 of 1, shaders, since 22:42, mac-metal-ae13
 
 ## Waiting (13), in order
