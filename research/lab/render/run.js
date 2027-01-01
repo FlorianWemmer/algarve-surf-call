@@ -47,6 +47,7 @@ const OUT=path.resolve(env.OUT||path.join(KIT,'out',STAMP));
 const JOBS=Math.max(1,+(env.JOBS||C.defaultJobs()));
 const NOW=env.NOW||'2026-12-31T12:00', RUN=env.RUN||'2026-12-29T1250';
 const GPU_SLOTS=Math.max(1,+(env.GPU_SLOTS||JOBS)), PRIO=env.PRIO||'5', SHARED=C.GPU && env.SHARED!=='0';
+const PAGES=Math.max(2,Math.floor((+env.CPU_SLOTS||os.cpus().length)/3));
 const WRAP=(env.WRAP||'').split(/\s+/).filter(Boolean);
 const PYTHON=env.PYTHON||'python3';
 const DRY=!!env.DRY && env.DRY!=='0';
@@ -139,7 +140,8 @@ async function built(s) {
     if (s.local || !(fs.existsSync(mark) && fs.readFileSync(mark,'utf8')===key && fs.existsSync(path.join(s.dir,'web/index.html')))) {
       fs.mkdirSync(path.dirname(mark),{recursive:true}); fs.rmSync(mark,{force:true});
       say(`build ${s.tag} (${[...s.names].join(', ')}): page`);
-      const r=await run(PYTHON,[path.join(KIT,'build_page.py'),s.dir],{cwd:s.dir,env:{...env,NOW,RUN}},path.join(OUT,'logs','build-'+s.tag+'.log'),900);
+      const turn=await S.take('page',PAGES,PRIO);                  // each keeps one core busy
+      const r=await run(PYTHON,[path.join(KIT,'build_page.py'),s.dir],{cwd:s.dir,env:{...env,NOW,RUN}},path.join(OUT,'logs','build-'+s.tag+'.log'),900).finally(turn);
       if (r.code!==0) throw new Error(`page build of ${s.tag} failed (exit ${r.code}), see logs/build-${s.tag}.log`);
       s.build_s=r.seconds; if (!s.local) fs.writeFileSync(mark,key);
     }
@@ -431,8 +433,11 @@ async function main() {
     say(`${r.ok ? 'done' : 'FAILED'} ${j.name} ${r.seconds ?? ''}s (${done}/${jobs.length})${r.error ? ': '+r.error : ''}${r.warnings?.length ? ' ['+r.warnings.join('; ')+']' : ''}`);
     save();
   };
+  // Pages are made ahead, and a lane takes a picture whose page is there before one that would have to wait for it.
+  const there=j=>{ const s=j.key && builds.get(j.key); return !s || !!s.base || DRY || j.type==='probe'; };
+  if (!DRY) for (const s of builds.values()) if (jobs.some(j=>j.key===s.key && !['translate','probe'].includes(j.type))) page(s).then(()=>changed(),()=>{ changed(); });
   const take=(test,prefer)=>{
-    const can=queue.filter(j=>test(j) && eligible(j)), j=can.find(j=>!alone(j) && prefer?.(j)) || can.find(j=>!alone(j)) || can[0];
+    const can=queue.filter(j=>test(j) && eligible(j)), now=can.filter(j=>!alone(j) && there(j)), j=now.find(j=>prefer?.(j)) || now[0] || can.find(j=>!alone(j)) || can[0];
     if (j) queue.splice(queue.indexOf(j),1); return j;
   };
   const lane=async()=>{
@@ -441,6 +446,7 @@ async function main() {
       const j=take(renders,b && (j=>fits(j) && kind(j)===b.kind));
       if (!j) { if (!queue.some(renders)) break; close(); await change; continue; }
       const s=j.key && builds.get(j.key); active++; if (alone(j)) still++;
+      if (!there(j)) { close(); await page(s).catch(()=>{}); }      // no slot and no browser while the page is made; exec() reports a failure
       if (j.type==='render' && !C.GPU && s?.warmState==='cold' && !s.gateDone && !s.gate) s.gate=j;
       try {
         if (DRY || j.type==='probe') await exec(j);
