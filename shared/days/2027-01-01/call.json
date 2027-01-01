@@ -1,6 +1,6 @@
 {
- "made": "2027-01-01T04:28",
- "data": "2027-01-01T04:28",
+ "made": "2027-01-01T07:01",
+ "data": "2027-01-01T07:01",
  "kind": "forecast",
  "conf": "high",
  "swell": [
@@ -23,18 +23,18 @@
  "wind": [
   [
    9,
-   18,
-   12
+   17,
+   8
   ],
   [
    13,
    25,
-   329
+   324
   ],
   [
-   14,
-   25,
-   322
+   18,
+   31,
+   323
   ]
  ],
  "tides": [
@@ -71,7 +71,7 @@
     "meia-praia",
     13,
     18,
-    8.8,
+    8.7,
     0.62,
     "Knee to waist, clean, moderate NW offshore. Low tide around 16:00."
    ],
@@ -79,7 +79,7 @@
     "mareta",
     12,
     14,
-    8.7,
+    8.6,
     0.52,
     "Knee to waist, clean, light NW offshore. Mid tide, dropping. Too low after 14:00."
    ],
@@ -98,7 +98,7 @@
     11,
     14,
     6.1,
-    0.89,
+    0.88,
     "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, long walls. Mid tide, dropping. Too low after 14:00."
    ],
    [
@@ -115,7 +115,7 @@
     14,
     5.8,
     1.0,
-    "Waist to chest, clean, light NW offshore. Gentle, lip mostly soft, short shoulders. Mid tide, dropping. Too low after 14:00."
+    "Waist to chest, clean, moderate NW offshore. Gentle, lip mostly soft, short shoulders. Mid tide, dropping. Too low after 14:00."
    ]
   ],
   "advanced": [
@@ -124,7 +124,7 @@
     13,
     18,
     8.1,
-    1.48,
+    1.49,
     "Shoulder to head high, clean, moderate NW offshore. Punchy, lip may throw. Low tide around 16:00."
    ],
    [
@@ -140,8 +140,8 @@
     11,
     14,
     6.3,
-    1.57,
-    "Shoulder to head high, clean, light NW offshore. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
+    1.58,
+    "Shoulder to head high, clean, light NW cross-wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
    ]
   ],
   "expert": [
@@ -156,10 +156,10 @@
    [
     "beliche",
     11,
-    13,
-    5.2,
+    14,
+    4.9,
     1.58,
-    "Shoulder to head high, clean, light NW offshore. Punchy, lip may throw, short shoulders, backwash. Mid tide, dropping."
+    "Shoulder to head high, clean, light NW cross-wind. Punchy, lip may throw, short shoulders. Mid tide, dropping. Close-outs likelier before 11:00."
    ],
    [
     "cabanas-velhas",
