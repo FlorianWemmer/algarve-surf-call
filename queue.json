@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T18:59:45Z",
- "disk_free_gb": 189,
+ "updated": "2027-01-01T19:00:18Z",
+ "disk_free_gb": 188,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T18:59:45Z",
-   "free_gb": 189,
-   "gpu_now": 27,
+   "beat": "2027-01-01T19:00:18Z",
+   "free_gb": 188,
+   "gpu_now": 88,
    "gpu_10min": 16,
    "hold": null
   }
@@ -17,8 +17,8 @@
   {
    "id": "000-1903-light-v1n",
    "since": "2027-01-01T18:59:23Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 2,
    "total": 2,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "007aby-foam-wallshare",
    "since": "2027-01-01T18:59:29Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 11,
    "total": 35,
    "large": false,
    "exclusive": false,
@@ -36,26 +36,7 @@
   }
  ],
  "waiting": [],
- "uploading": [
-  {
-   "id": "007ch-lip-two-b",
-   "up": 3,
-   "parts": 5,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007aao4-zoom-probe2",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "007co-arrifana-dbg",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T18:54:40Z",
@@ -66,7 +47,8 @@
    "result": "12/12 ok, JOBS 6, adapter apple/metal-3, render mean 5.8 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "f9ab13aa3211178986c59b4c045ddff37ffac5b5",
    "id": "007co-arrifana-dbg"
   },
   {
@@ -78,7 +60,8 @@
    "result": "5/5 ok, JOBS 6, adapter apple/metal-3, render mean 5.6 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "521c126bfbf36fbefcd153a6c8974f300cfc33a1",
    "id": "007aao4-zoom-probe2"
   },
   {
@@ -90,7 +73,8 @@
    "result": "32/32 ok, JOBS 6, adapter apple/metal-3, render mean 9.8 s",
    "failed": null,
    "parts": 5,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "cd650ab2a57dc5541c3c71dc7fc62df59e275868",
    "id": "007ch-lip-two-b"
   },
   {
