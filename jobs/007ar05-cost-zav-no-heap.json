@@ -1,0 +1,18 @@
+{
+ "jobs": [
+  {
+   "build": "59aa35b16245e7a2eb4987763efdf89d56c105bd",
+   "name": "zav-no-heap",
+   "out": "zav-no-heap.png",
+   "route": "zavial-point?h=15",
+   "clock": "2026-12-31T15:00",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 600,
+   "step": 16.67,
+   "trace": true,
+   "raw": true,
+   "hide": "heap"
+  }
+ ]
+}
