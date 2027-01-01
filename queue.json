@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:47:00Z",
- "disk_free_gb": 150,
+ "updated": "2027-01-01T23:47:35Z",
+ "disk_free_gb": 151,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-01T23:47:00Z",
-   "free_gb": 150,
-   "gpu_now": 20,
+   "beat": "2027-01-01T23:47:35Z",
+   "free_gb": 151,
+   "gpu_now": 17,
    "gpu_10min": 54,
    "hold": null
   }
@@ -57,8 +57,8 @@
   {
    "id": "000-0-1-2336-sand2",
    "since": "2027-01-01T23:43:56Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "shaders",
+   "done": 20,
    "total": 20,
    "large": false,
    "exclusive": false,
@@ -67,8 +67,8 @@
   {
    "id": "000-0-1-2339-translate-film-ride4",
    "since": "2027-01-01T23:44:04Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -366,7 +366,7 @@
  "uploading": [
   {
    "id": "000-0-1-2330-lcol-main",
-   "up": 1,
+   "up": 11,
    "parts": 14,
    "worker": "mac-metal-ae13"
   },
