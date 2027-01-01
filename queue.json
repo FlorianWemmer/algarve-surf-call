@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T16:56:06Z",
+ "updated": "2027-01-01T16:56:47Z",
  "disk_free_gb": 203,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T16:12:09Z",
-   "beat": "2027-01-01T16:56:06Z",
+   "beat": "2027-01-01T16:56:47Z",
    "free_gb": 203,
-   "gpu_now": 27,
-   "gpu_10min": 27,
+   "gpu_now": 20,
+   "gpu_10min": 26,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "007bt-face-rows",
    "since": "2027-01-01T16:55:32Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 19,
    "total": 40,
    "large": false,
    "exclusive": false,
