@@ -5096,7 +5096,7 @@ void main(){
   float forwardAll=2.36*waterPhase(toSun), forwardSpread=min(forwardAll,.385);
   float sunCore=(forwardAll-forwardSpread)*exp(-sunPath/.3);
   vec3 sunThrough=sunLight*waterPassed(sunPath/.6,waterScatter)*lipSun*wall*smoothstep(.05,.4,fromBehind)*smoothstep(0.,.3,toSun);
-  inner+=sunThrough*(vec3(.22,.35,.30)*forwardSpread+vec3(.34,.32,.22)*sunCore);
+  inner+=sunThrough*(vec3(.32,.32,.32)*forwardSpread+vec3(.34,.32,.22)*sunCore);
   // Where that core carries the light, its colour may be warm (below).
   float sunRim=min(1.,2.*sunCore*lipSun*wall*smoothstep(.05,.4,fromBehind));
   // Right into the sun the eye is held by the glare on the water: a face turned to it is seen against that glare.
@@ -5132,7 +5132,7 @@ void main(){
   float waterCrossed=2.3*max(0.,.586*H-world.y)+.18*H;
   // Right into the sun that sky is the sun's own glare, which a face turned to the eye does not pass on (the
   // sun's light through the crest is above): none of it there.
-  inner=sqrt(inner*inner+behindLight*behindLight*vec3(.6,1.,.55)*waterPassed(waterCrossed/.6,waterScatter)
+  inner=sqrt(inner*inner+behindLight*behindLight*vec3(.88,.88,.88)*waterPassed(waterCrossed/.6,waterScatter)
     *max(0.,8.7*waterPhase(forward)-.59)*faceShare*max(0.,1.-tube.y)*smoothstep(.05,.3,dot(v,swellNormal))*(1.-intoSun));
   // Water before a face mirrors the face, not the low sky behind it: a reflected ray that passes under
   // the crest it heads for meets the wall. Rough water spreads the rays by about spreadY. The same
