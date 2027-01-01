@@ -1,5 +1,5 @@
 {
- "note": "Real-barrels task force (reference vs renders): part-ID twins of the cinema rides at Zavial, Arrifana and Beliche (same frames as 007dm's main films), Beliche phone stills and Arrifana/Zavial close-ups through the throw in colour and IDs, and wave-lab cuts at Arrifana and Beliche through the break and 6/12 m along the crest either side. Main 69a43d31 (web identical to 7a6fb6a1); IDs on gpu/barrel-ref-ids = gpu/lip-main-ids3 2a63df57 (main 69a43d31 + seam auditor's part-ID switch), translated here. Measurement only. Raw only.",
+ "note": "Real-barrels task force (reference vs renders), measurement only. Cinema rides (the film, turns 1 Zavial, 20 Beliche, 0 Arrifana, as the cinema critic's 000-2210) in colour on gpu/barrel-ref-cine = main 69a43d31 + the film hooks (dbd90523, f5bb6532), and their part-ID twins on gpu/barrel-ref-ids = that + the seam auditor's part-ID switch (translated here): 120 frames at 175 ms, all kept. Also Beliche phone stills and Arrifana/Zavial close-ups through the throw (colour on main 69a43d31, IDs), and wave-lab cuts at Arrifana and Beliche through the break and 6/12 m along the crest either side. Main 69a43d31 = web of 7a6fb6a1. Raw only.",
  "defaults": {
   "raw": "only",
   "frames": 2,
@@ -13,103 +13,103 @@
    "keep": true
   },
   {
-   "name": "ids-cinema-zavial-point",
+   "name": "col-cinema-zavial-beach-t1",
+   "build": [
+    "origin/gpu/barrel-ref-cine"
+   ],
+   "route": "zavial-beach?film=1&ride=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 120,
+    "step": 175,
+    "keep": true
+   },
+   "out": "col/cinema/zavial-beach-t1.png"
+  },
+  {
+   "name": "ids-cinema-zavial-beach-t1",
    "build": [
     "origin/gpu/barrel-ref-ids"
    ],
-   "route": "zavial-point?film=1&ride=1&parts=1",
+   "route": "zavial-beach?film=1&ride=1&turn=1&parts=1",
    "clock": "2026-12-31T11:00",
-   "dpr": 1,
    "size": "390x844",
+   "dpr": 2,
    "hide": "sky,land,riders,people",
    "film": {
-    "frames": 60,
-    "step": 200,
+    "frames": 120,
+    "step": 175,
     "keep": true
    },
-   "out": "ids/cinema/zavial-point.png"
+   "out": "ids/cinema/zavial-beach-t1.png"
   },
   {
-   "name": "col-cinema-zavial-point",
+   "name": "col-cinema-beliche-t20",
    "build": [
-    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+    "origin/gpu/barrel-ref-cine"
    ],
-   "route": "zavial-point?film=1&ride=1",
+   "route": "beliche?film=1&ride=1&turn=20",
    "clock": "2026-12-31T11:00",
-   "dpr": 1,
    "size": "390x844",
+   "dpr": 2,
    "film": {
-    "frames": 60,
-    "step": 200,
+    "frames": 120,
+    "step": 175,
     "keep": true
    },
-   "out": "col/cinema/zavial-point.png"
+   "out": "col/cinema/beliche-t20.png"
   },
   {
-   "name": "ids-cinema-arrifana",
+   "name": "ids-cinema-beliche-t20",
    "build": [
     "origin/gpu/barrel-ref-ids"
    ],
-   "route": "arrifana?film=1&ride=1&parts=1",
+   "route": "beliche?film=1&ride=1&turn=20&parts=1",
    "clock": "2026-12-31T11:00",
-   "dpr": 1,
    "size": "390x844",
+   "dpr": 2,
    "hide": "sky,land,riders,people",
    "film": {
-    "frames": 60,
-    "step": 200,
+    "frames": 120,
+    "step": 175,
     "keep": true
    },
-   "out": "ids/cinema/arrifana.png"
+   "out": "ids/cinema/beliche-t20.png"
   },
   {
-   "name": "col-cinema-arrifana",
+   "name": "col-cinema-arrifana-t0",
    "build": [
-    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
+    "origin/gpu/barrel-ref-cine"
    ],
-   "route": "arrifana?film=1&ride=1",
+   "route": "arrifana?film=1&ride=1&turn=0",
    "clock": "2026-12-31T11:00",
-   "dpr": 1,
    "size": "390x844",
+   "dpr": 2,
    "film": {
-    "frames": 60,
-    "step": 200,
+    "frames": 120,
+    "step": 175,
     "keep": true
    },
-   "out": "col/cinema/arrifana.png"
+   "out": "col/cinema/arrifana-t0.png"
   },
   {
-   "name": "ids-cinema-beliche",
+   "name": "ids-cinema-arrifana-t0",
    "build": [
     "origin/gpu/barrel-ref-ids"
    ],
-   "route": "beliche?film=1&ride=1&parts=1",
+   "route": "arrifana?film=1&ride=1&turn=0&parts=1",
    "clock": "2026-12-31T11:00",
-   "dpr": 1,
    "size": "390x844",
+   "dpr": 2,
    "hide": "sky,land,riders,people",
    "film": {
-    "frames": 60,
-    "step": 200,
+    "frames": 120,
+    "step": 175,
     "keep": true
    },
-   "out": "ids/cinema/beliche.png"
-  },
-  {
-   "name": "col-cinema-beliche",
-   "build": [
-    "69a43d31a9508576ffbd5e829affb6ed269b0de5"
-   ],
-   "route": "beliche?film=1&ride=1",
-   "clock": "2026-12-31T11:00",
-   "dpr": 1,
-   "size": "390x844",
-   "film": {
-    "frames": 60,
-    "step": 200,
-    "keep": true
-   },
-   "out": "col/cinema/beliche.png"
+   "out": "ids/cinema/arrifana-t0.png"
   },
   {
    "name": "col-bel3-at-1.0",
