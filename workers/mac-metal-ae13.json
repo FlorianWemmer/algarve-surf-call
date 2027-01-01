@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T17:01:44Z",
- "beat": "2027-01-01T17:04:23Z",
+ "beat": "2027-01-01T17:04:58Z",
  "free_gb": 201,
- "gpu_now": 78,
- "gpu_10min": 44,
+ "gpu_now": 83,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
@@ -30,7 +30,7 @@
    "id": "007bt-nearfar-lift",
    "since": "2027-01-01T17:03:12Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 53,
    "total": 53,
    "large": false,
    "exclusive": false
