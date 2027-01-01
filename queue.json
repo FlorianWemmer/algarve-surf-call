@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-01T22:44:08Z",
- "disk_free_gb": 165,
+ "updated": "2027-01-01T22:44:43Z",
+ "disk_free_gb": 164,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T21:46:35Z",
-   "beat": "2027-01-01T22:44:08Z",
-   "free_gb": 165,
-   "gpu_now": 80,
-   "gpu_10min": 59,
+   "beat": "2027-01-01T22:44:43Z",
+   "free_gb": 164,
+   "gpu_now": 81,
+   "gpu_10min": 62,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "000-0-2234-peel-films",
    "since": "2027-01-01T22:38:49Z",
    "stage": "pictures",
-   "done": 43,
+   "done": 65,
    "total": 100,
    "large": true,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "000-0-2238-foam-as-debug",
    "since": "2027-01-01T22:39:00Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 10,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -58,35 +58,24 @@
    "id": "000-0-2233-peel-chase",
    "since": "2027-01-01T22:40:40Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 7,
    "total": 10,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-223850-xl-back-main2",
-   "since": "2027-01-01T22:42:24Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
+   "id": "000-0-2239-shoulder-cuts",
+   "since": "2027-01-01T22:44:43Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 37,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-2239-shoulder-cuts",
-   "kind": "other",
-   "total": 37,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-2217-shoulder-ids",
    "kind": "pictures",
@@ -220,8 +209,27 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0-223850-xl-back-main2",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-01T22:44:39Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 135,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0-223850-xl-back-main2"
+  },
   {
    "at": "2027-01-01T22:42:21Z",
    "worker": "mac-metal-ae13",
@@ -728,19 +736,6 @@
    "uploaded": true,
    "commit": "3054ffaaefb2376aae1a2085cb7029521684ac5d",
    "id": "007cm-face-gain"
-  },
-  {
-   "at": "2027-01-01T21:40:56Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 91,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter ?/?",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "0697980b37eb61bd6d656054b7f393059bee7702",
-   "id": "007cv3a-translate-back"
   }
  ]
 }
