@@ -2,18 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T18:46:11Z",
- "beat": "2027-01-01T19:17:31Z",
+ "beat": "2027-01-01T19:18:04Z",
  "free_gb": 187,
  "gpu_now": 0,
- "gpu_10min": 32,
- "hold": "no claims: claude/farm-state cannot be written",
+ "gpu_10min": 30,
+ "hold": null,
  "running": [],
- "uploading": [
-  {
-   "id": "007cq-arrifana-dbg14",
-   "up": 0,
-   "parts": 1
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }

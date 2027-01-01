@@ -1,28 +1,21 @@
 {
- "updated": "2027-01-01T19:17:31Z",
+ "updated": "2027-01-01T19:18:04Z",
  "disk_free_gb": 187,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T18:46:11Z",
-   "beat": "2027-01-01T19:17:31Z",
+   "beat": "2027-01-01T19:18:04Z",
    "free_gb": 187,
    "gpu_now": 0,
-   "gpu_10min": 32,
-   "hold": "no claims: claude/farm-state cannot be written"
+   "gpu_10min": 30,
+   "hold": null
   }
  ],
  "running": [],
  "waiting": [],
- "uploading": [
-  {
-   "id": "007cq-arrifana-dbg14",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-01T19:16:30Z",
@@ -33,7 +26,8 @@
    "result": "2/2 ok, JOBS 6, adapter apple/metal-3, render mean 2.6 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "799acf9c0597870e3d9cc054c1bd95f5c2f0d13e",
    "id": "007cq-arrifana-dbg14"
   },
   {
