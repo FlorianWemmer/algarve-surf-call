@@ -4571,30 +4571,38 @@ function twig(T) {
   return patterned(T,data,size,2,T.ClampToEdgeWrapping);
 }
 
-// Tapered blades, arching away from several crowns, with pale seed heads on the taller stems.
+// Two grasses with pale seed heads and two mats of fleshy, red-tipped
+// succulent leaves like the low cover beside the Arrifana cliff paths.
 function meadow(T) {
-  const n=128, data=new Uint8Array(n*n*4), random=seeded(173);
-  for (let i=0;i<12;i++) {
-    const root=23+82*random(), height=39+72*random();
-    const bend=15*(random()-.5);
-    for(let j=0;j<19;j++) {
-      const lean=bend+(random()-.5)*32, length=height*(.32+.68*random()), light=110+145*random();
-      for(let y=0;y<length;y++) {
-        const t=y/length, x=root+lean*t*(.4+.6*t)+5*t, seed=j<3 && t>.82;
-        const width=seed ? 1.7 : .3+1.25*(1-t);
-        for(let p=Math.max(0,Math.floor(x-width));p<n && p<x+width+1;p++) {
-          const k=4*(y*n+p), alpha=255*Math.min(1,width+.5-Math.abs(x-p));
-          if(alpha<=data[k+3]) continue;
-          data[k]=light; data[k+1]=seed ? 255 : 0; data[k+3]=alpha;
+  const n=128, size=2*n, data=new Uint8Array(size*size*4), random=seeded(173);
+  for(let patch=0;patch<4;patch++) {
+    const mat=patch>=2, origin=n*((patch%2)+size*Math.floor(patch/2));
+    for(let i=0;i<(mat ? 23 : 12);i++) {
+      const root=23+82*random(), height=mat ? 56+46*random() : 39+72*random();
+      const bend=15*(random()-.5);
+      for(let j=0;j<(mat ? 13 : 19);j++) {
+        const lean=bend+(random()-.5)*32, length=height*(.32+.68*random()), light=110+145*random();
+        const red=mat && random()<(patch===2 ? .12 : .36);
+        for(let y=0;y<length;y++) {
+          const t=y/length, x=root+lean*t*(mat ? 1 : .4+.6*t)+5*t, seed=!mat && j<3 && t>.82;
+          const width=mat ? .55+2.35*Math.sqrt(1-t*t) : seed ? 1.7 : .3+1.25*(1-t);
+          for(let q=Math.max(2,Math.floor(x-width));q<n-2 && q<x+width+1;q++) {
+            const k=4*(origin+y*size+q), alpha=255*Math.min(1,width+.5-Math.abs(x-q));
+            if(alpha<=0 || (!mat && alpha<=data[k+3])) continue;
+            data[k]=mat ? light*(q<x ? .72 : 1) : light;
+            data[k+1]=seed ? 255 : 0;
+            data[k+2]=red ? 255*Math.max(0,(t-.68)/.32) : 0;
+            data[k+3]=Math.max(alpha,data[k+3]);
+          }
         }
       }
     }
   }
-  return patterned(T,data,n,2,T.ClampToEdgeWrapping);
+  return patterned(T,data,size,2,T.ClampToEdgeWrapping);
 }
 
-// Share the sorted, road-free planting sites. Each root carries two offset
-// grass tussocks and a stone. The nearer tussock pair uses a shorter distance fade.
+// Share the sorted, road-free planting sites. Each root carries a tussock,
+// a low companion plant and a stone. Companions fade first.
 function groundCover(T,sites,uniforms) {
   const g=new T.InstancedBufferGeometry();
   g.maxDistance=82;
@@ -4617,24 +4625,25 @@ function groundCover(T,sites,uniforms) {
       uniform float hasYards;
       uniform vec4 bedFrame;
       uniform float mapped,tide;
-      varying vec2 mark;
+      varying vec2 mark,tile;
       varying vec3 point,tint;
       varying float fade;
       void main(){
         // Use separate UV intervals for the stone, main tuft and its companion.
         bool extra=uv.x>1.;
+        tile=vec2(0.);
         mark=extra ? uv-vec2(2.,0.) : uv;
         point=vec3(0.); tint=vec3(0.);
         gl_Position=vec4(2.,2.,2.,1.);
         vec4 eye=viewMatrix*modelMatrix*vec4(bush.xyz,1.);
         bool stone=uv.x<0.;
-        fade=mapped*(1.-smoothstep(26.,stone ? 49. : extra ? 55. : ${g.maxDistance}.,length(eye.xyz)));
+        fade=mapped*(1.-smoothstep(26.,stone ? 49. : extra ? 72. : ${g.maxDistance}.,length(eye.xyz)));
         if(fade<=0.) return;
         // Put the grasses at the sunlit edge of each crown. Test the new
         // position against the yard mask as well as the original root.
         float seed=extra ? fract(31.13*bush.w) : bush.w;
         float turn=bush.w*76.+(extra ? 1.45+2.4*seed : 0.), c=cos(turn), s=sin(turn), shape=fract(seed*37.1);
-        vec2 offset=stone ? vec2(0.) : vec2(c,s)*(.47+.89*bush.w*bush.w)*(1.-smoothstep(.12,.52,length(grade)));
+        vec2 offset=stone ? vec2(0.) : vec2(c,s)*(.62+1.03*bush.w*bush.w+(extra ? .46 : 0.))*(1.-smoothstep(.12,.52,length(grade)));
         if(hasYards>.5){
           vec3 lot=textureLod(roadMask,clamp(.5+bush.xz/1600.,0.,1.),0.).rgb;
           if(!stone) lot=max(lot,textureLod(roadMask,clamp(.5+(bush.xz+offset)/1600.,0.,1.),0.).rgb);
@@ -4643,7 +4652,7 @@ function groundCover(T,sites,uniforms) {
         vec2 place=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bush.xz+offset+vec2(0.,29.))/1600.;
         vec3 cover=textureLod(ortho,place,1.).rgb;
         float dry=smoothstep(.24,.56,dot(cover,vec3(.3,.59,.11)));
-        if(!stone && dry>.49+.46*fract(seed*53.)) return;
+        if(!stone && dry>.56+.39*fract(seed*53.)) return;
         if(extra && length(grade)>.41) return;
         vec3 p=position;
         if(stone){
@@ -4652,10 +4661,13 @@ function groundCover(T,sites,uniforms) {
           p.x+=.21;
           tint=mix(vec3(.28,.25,.23),vec3(.64,.56,.44),fract(bush.w*17.7));
         }else{
-          p.xz*=.34+.42*shape;
-          p.y*=.23+.39*fract(seed*18.3);
+          bool mat=extra || fract(bush.w*13.7)<.26;
+          tile=vec2(step(.5,fract(seed*11.7)),mat ? 1. : 0.);
+          p.xz*=mat ? .69+.53*shape : .43+.46*shape;
+          p.y*=(mat ? .23 : .28)+(mat ? .20 : .41)*fract(seed*18.3);
           p.x+=p.y*.28*(shape-.5);
-          tint=mix(vec3(.235,.27,.112),vec3(.54,.446,.255),.48*dry+.52*shape);
+          tint=mat ? mix(vec3(.135,.234,.09),vec3(.37,.42,.17),.48*dry+.52*shape)
+                   : mix(vec3(.235,.27,.112),vec3(.54,.446,.255),.48*dry+.52*shape);
         }
         p.xz=mat2(c,s,-s,c)*p.xz+offset;
         p.y+=dot(grade,p.xz)-(stone ? .028 : .054);
@@ -4663,11 +4675,11 @@ function groundCover(T,sites,uniforms) {
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,fragmentShader:atmosphere+light+landLight+`
       uniform sampler2D blades;
-      varying vec2 mark;
+      varying vec2 mark,tile;
       varying vec3 point,tint;
       varying float fade;
       void main(){
-        vec4 blade=texture2D(blades,mark);
+        vec4 blade=texture2D(blades,.5*(tile+mark));
         bool stone=mark.x<-.5;
         float alpha=fade*(stone ? 1. : smoothstep(.16,.52,blade.a));
         vec3 facet=cross(dFdx(point),dFdy(point));
@@ -4675,6 +4687,7 @@ function groundCover(T,sites,uniforms) {
         vec3 n=stone ? normalize(facet)*sign(facet.y) : vec3(0.,1.,0.);
         float direct=directSun*max(0.,dot(n,sunDir))*visibilityAt(point,n);
         vec3 colour=stone ? tint : mix(tint*(.68+.64*blade.r),vec3(.77,.64,.38),blade.g);
+        if(!stone) colour=mix(colour,vec3(.48,.155,.086),blade.b);
         colour*=.47+.78*smoothstep(0.,.72,mark.y);
         colour*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6],vec3(.80,.72,.50),direct,n.y,.12,dot(n,sunDir));
         gl_FragColor=vec4(air(colour,point,1.),alpha);
@@ -4742,7 +4755,7 @@ function* scrub(T,coast,fine,pixelHeight) {
   for(let i=0;i<n;i++) {
     if(i%4000===0) yield;
     const x=dim*.5+at[4*i]*scale, z=dim*.5+(at[4*i+2]+29)*scale;
-    const radius=scale*(1.18+1.32*at[4*i+3]**2);
+    const radius=scale*(1.42+1.19*at[4*i+3]**2);
     for(let row=Math.ceil(z-radius);row<z+radius;row++) for(let col=Math.ceil(x-radius);col<x+radius;col++) {
       const intensity=1-((row-z)**2+(col-x)**2)/(radius*radius);
       const j=row*dim+col;
@@ -4812,6 +4825,11 @@ function* scrub(T,coast,fine,pixelHeight) {
         float kind=clamp(.56*fract(bush.w*23.1)+.44*smoothstep(.18,.42,wide)+.24*length(grade),0.,1.);
         vec3 wide_=vec3(1.18+.5*kind+.24*fract(bush.w*13.7),1.34-.82*kind+.24*fract(bush.w*7.3),1.14+.36*kind);
         wide_*=vec3(1.-.34*upright,1.+.54*upright-.17*silver,1.-.25*upright);
+        // Young crowns spread into the gaps below mature scrub before
+        // growing tall. Leave the mature silhouette and number of cards intact.
+        float matting=1.-smoothstep(.35,.92,bush.w);
+        wide_.xz*=1.+matting*(.22+.16*kind);
+        wide_.y*=1.-.16*matting;
         vec3 shoot=lump*wide_;
         shoot.y+=.09*wide_.y+.77*dot(grade,shoot.xz);
         point=(modelMatrix*vec4(bush.xyz+size*shoot,1.)).xyz-vec3(0.,tide,0.);
@@ -4822,6 +4840,7 @@ function* scrub(T,coast,fine,pixelHeight) {
         vec3 green=mix(vec3(.195,.245,.126),vec3(.286,.306,.186),smoothstep(.23,.63,kind));
         green=mix(green,vec3(.36,.31,.176),smoothstep(.76,1.,kind));
         green=mix(green,vec3(.253,.32,.245),.63*silver);
+        green=mix(green,vec3(.198,.282,.119),.37*matting);
         green*=mix(vec3(1.),vec3(.74,.88,.82),upright);
         tint=green*(.88+.28*fract(bush.w*71.3));
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
@@ -6261,18 +6280,170 @@ function tonelStack(spot) {
 
 const sandSetbacks=[0,12,4,0,8,16,0,4,12,0,8,4,16,0];
 const partySize=5, beachCapacity=sandSetbacks.length*partySize;
-// Finds places for the groups: dry, level, and sand coloured in the aerial photo (5 m per pixel).
-function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
-  let pixels=photo.userData.sand;
+// Use the first aerial pass so a sharper image arriving later cannot move
+// the trees. Several neighbouring green samples favour stands over isolated
+// dark pixels. Walk the grid in a coprime stride to spread a limited budget.
+function woodlandSites({soil,rooftop,paved},pixels,{x:c,y:s},exposed,sites) {
+  const random=seeded(713), used=new Uint8Array(320*320);
+  // Two rings catch both nearby walls and the outer sprays of wide crowns.
+  const rings=Array.from({length:24},(_,j)=>{
+    const a=j*Math.PI/6,r=j<12 ? 4 : 8;
+    return [r*Math.cos(a),r*Math.sin(a)];
+  });
+  const green=i=>{
+    const j=i*4, g=pixels[j+1];
+    return g>21 && g<112 && g-pixels[j+2]>(exposed ? 4 : 2) && g-pixels[j]>-4 && pixels[j+3]>235;
+  };
+  let n=0;
+  for(let i=0,k=0;i<used.length && n<sites.length/4;i++,k=(k+39119)%used.length) {
+    const u=k%320,v=Math.floor(k/320);
+    if(u<3 || u>316 || v<3 || v>316 || !green(k) || used[k]) continue;
+    let cover=0;
+    for(const d of [-321,-320,-319,-1,1,319,320,321]) if(green(k+d)) cover++;
+    if(cover<(exposed ? 5 : 2)) continue;
+    const east=5*(u-160+random()), south=5*(v-160+random());
+    const x=c*east+s*south,z=c*south-s*east-29;
+    if(Math.max(Math.abs(x),Math.abs(z+29))>735) continue;
+    const y=soil(x,z);
+    if(!(y>4.5)) continue;
+    const size=(.58+.057*cover+.46*random())*(exposed ? .68 : 1);
+    // Keep the whole crown out of walls, even on a diagonal. A canopy
+    // may overhang paving, but the trunk needs clear, gently sloping soil.
+    let clear=true;
+    for(const [dx,dz] of [[0,0],[3,0],[-3,0],[0,3],[0,-3]]) {
+      const a=x+dx,b=z+dz;
+      if(!(Math.abs(soil(a,b)-y)<1.25) || paved?.(a,b) || rooftop?.(a,b)>-Infinity) { clear=false; break; }
+    }
+    if(clear && rooftop) for(const [dx,dz] of rings) {
+      if(rooftop(x+size*dx,z+size*dz)>-Infinity) { clear=false; break; }
+    }
+    if(!clear) continue;
+    sites.set([x,y,z,size],4*n++);
+    for(const d of [-320,-1,1,320]) used[k+d]=1;
+  }
+  return n;
+}
+
+// Forked trunks under overlapping sprays. Each tree has its own lean, crown
+// proportions and orientation, including when viewed from above.
+function woodland(T,land,fine,exposed) {
+  const geometry=new T.InstancedBufferGeometry(), xyz=[], uv=[], indices=[];
+  const random=seeded(387), V=T.Vector3;
+  function quad(origin,right,up,wood) {
+    const base=xyz.length/3;
+    for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]) {
+      xyz.push(...origin.clone().addScaledVector(right,a).addScaledVector(up,b).toArray());
+      uv.push(wood ? -1 : .5+.5*a,.5+.5*b);
+    }
+    indices.push(base,base+1,base+2,base,base+2,base+3);
+  }
+  function branch(from,to,radius) {
+    const mid=from.clone().lerp(to,.5), up=to.clone().sub(mid);
+    const side=new V(1,0,0).cross(up).normalize();
+    quad(mid,side.clone().multiplyScalar(radius),up,true);
+    quad(mid,side.cross(up).setLength(radius),up,true);
+  }
+  const fork=new V(.14,2.6,0);
+  branch(new V(0,-.34,0),fork,.17);
+  for(let j=0;j<9;j++) {
+    const turn=j*2.4, r=2.55*Math.sqrt(j/9), top=new V(.46+r*Math.cos(turn),6.3-.17*r*r+.53*random(),r*Math.sin(turn));
+    branch(fork,top,.076);
+    for(let k=0;k<3;k++) {
+      const a=turn+k*2.09, side=new V(Math.cos(a),0,Math.sin(a)), rise=new V(-Math.sin(a),.78,Math.cos(a));
+      const centre=top.clone().addScaledVector(side,.42);
+      quad(centre,side.multiplyScalar(2.05),rise.multiplyScalar(1.54),false);
+    }
+  }
+  const sites=new T.InstancedBufferAttribute(new Float32Array(4*(fine ? 2300 : 1250)),4);
+  geometry.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+  geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  geometry.setAttribute('tree',sites);
+  geometry.setIndex(indices);
+  geometry.instanceCount=0;
+  const local=land.material.uniforms;
+  const mesh=new T.Mesh(geometry,new T.ShaderMaterial({
+    uniforms:{...local,needles:{value:scrub.twig}},side:T.DoubleSide,alphaToCoverage:true,
+    vertexShader:`
+      attribute vec4 tree;
+      uniform float tide;
+      varying vec3 point,normalTree,tint;
+      varying vec2 mark;
+      void main(){
+        float seed=fract(tree.w*57.), a=seed*6.283;
+        vec3 p=position;
+        float broad=.72+.55*fract(tree.w*113.);
+        p.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xz*broad;
+        p.x+=p.y*(seed-.5)*.26;
+        // Low spreading juveniles among taller, open umbrella crowns.
+        float lift=fract(tree.w*83.);
+        p.y+=smoothstep(0.,3.,p.y)*(2.65*lift-2.1);
+        p.y+=smoothstep(3.,5.,p.y)*.36*sin(dot(p.xz,vec2(.9,.65))+a);
+        p.y*=.92+.17*fract(tree.w*91.);
+        point=(modelMatrix*vec4(tree.xyz+tree.w*p,1.)).xyz-vec3(0.,tide,0.);
+        normalTree=vec3(p.x*.37,position.y-5.3,p.z*.37);
+        mark=uv;
+        tint=mix(vec3(.11,.18,.092),vec3(.27,.31,.14),fract(tree.w*31.));
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,fragmentShader:uplandAir+light+landLight+`
+      uniform sampler2D needles;
+      varying vec3 point,normalTree,tint;
+      varying vec2 mark;
+      void main(){
+        bool wood=mark.x<0.;
+        vec4 spray=texture2D(needles,.5*mark);
+        float core=1.-smoothstep(.065,.145,dot(mark-.5,mark-.5));
+        float alpha=wood ? 1. : max(core,smoothstep(.19,.56,spray.a));
+        if(alpha<.08) discard;
+        vec3 n=wood ? vec3(0.,.2,.98) : normalize(normalTree+vec3(.1,.22,.07));
+        float facing=dot(n,sunDir);
+        float sun=directSun*visibilityAt(point,n)*max(0.,facing);
+        vec3 colour=wood ? vec3(.24,.18,.12) : tint*(.64+.85*spray.r)*(.89+.28*n.y);
+        colour*=daylight(vec3(.59,.64,.71)*sceneTint[6],vec3(.81,.76,.58),sun,n.y,.12,facing);
+        gl_FragColor=vec4(hillAir(colour,point,1.),alpha);
+      }`
+  }));
+  mesh.name='woodland';
+  mesh.layers.set(1);
+  mesh.frustumCulled=false;
+  land.add(mesh);
+  land.userData.plantTrees=photo=>{
+    const pixels=coverPixels(photo);
+    if(!pixels) return;
+    const n=geometry.instanceCount=woodlandSites(land.geometry.userData,pixels,local.bedFrame.value,exposed,sites.array);
+    sites.needsUpdate=true;
+    // Stamp contact shade into the same ground map as the nearby scrub.
+    const roots=local.roots.value, {width,data}=roots.image, scale=width/1152;
+    for(let i=0;i<n;i++) {
+      const u=width*.5+sites.getX(i)*scale,v=width*.5+(sites.getZ(i)+29)*scale, r=4.5*sites.getW(i)*scale;
+      for(let y=Math.max(0,Math.floor(v-r));y<Math.min(width,v+r);y++)
+        for(let x=Math.max(0,Math.floor(u-r));x<Math.min(width,u+r);x++) {
+          const j=y*width+x;
+          data[j]=Math.max(data[j],255*(1-((x-u)**2+(y-v)**2)/(r*r)));
+        }
+    }
+    roots.needsUpdate=true;
+    delete land.userData.plantTrees;
+  };
+}
+
+// A common 5 m grid for the beach and tree surveys.
+function coverPixels(photo) {
+  let pixels=photo.userData.cover;
   if (!pixels) {
     const canvas=document.createElement('canvas');
     canvas.width=canvas.height=320;
     const ctx=canvas.getContext('2d');
-    if(!ctx) return [];
+    if(!ctx) return null;
     if(!photo.flipY) { ctx.translate(0,320); ctx.scale(1,-1); }
     ctx.drawImage(photo.image,0,0,320,320);
-    pixels=photo.userData.sand=ctx.getImageData(0,0,320,320).data;
+    pixels=photo.userData.cover=ctx.getImageData(0,0,320,320).data;
   }
+  return pixels;
+}
+// Finds places for the groups: dry, level, and sand coloured in the aerial photo (5 m per pixel).
+function sandPaths(coast,photo,{edgeProfile,tide,bedFrame}) {
+  const pixels=coverPixels(photo);
+  if(!pixels) return [];
   const {x:c,y:s}=bedFrame.value, h=coast.geometry.userData.height;
   function dry(x,z,y) {
     if(!(y>Math.max(.65,tide.value+.60) && y<4.25)) return false;
@@ -10938,6 +11109,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     yield* village(T,spot,land,uniforms,load,arrive);
     land.name='land';
     land.add(Object.assign(yield* scrub(T,land,volume,uniforms.pixelHeight),{name:'scrub'}));
+    woodland(T,land,volume,spot.region!=='south');
     return {land,reef,rockBed};
   }
   function prepare(spot) {
@@ -11135,6 +11307,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       const local=coast.material.uniforms;
       local.ortho.value=photo===beach ? texture : null;
       local.mapped.value=photo===beach ? 1 : 0;
+      if(photo===beach && texture) coast.userData.plantTrees?.(texture);
       local.finely.value=photo===beach && fine===beach ? 1 : 0;
       sharpen();
     }

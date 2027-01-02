@@ -38,6 +38,32 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   }
 }
 
+// A north-facing photo patch rotated into local beach coordinates. A
+// single green pixel and dark grey shadows must not generate a stand.
+{
+  const pixels=new Uint8Array(320*320*4);
+  for(let i=0;i<pixels.length;i+=4) pixels.set([55,55,55,255],i);
+  const green=(u,v)=>pixels.set([58,64,42,255],4*(v*320+u));
+  green(90,90);
+  const ground={soil:()=>18,rooftop:(x,z)=>z<-95 ? 27 : -Infinity,paved:x=>x<30};
+  const sample=(exposed,cap=64)=>{
+    const sites=new Float32Array(cap*4);
+    const n=page.woodlandSites(ground,pixels,{x:0,y:1},exposed,sites);
+    return sites.slice(0,n*4);
+  };
+  assert.equal(sample(false).length,0);
+  for(let u=166;u<180;u++) for(let v=163;v<176;v++) green(u,v);
+  const group=sample(false);
+  assert.ok(group.length>12);
+  assert.deepEqual(sample(false,3),group.slice(0,12));
+  for(let i=0;i<group.length;i+=4) {
+    assert.ok(group[i]>=33 && group[i]<80);
+    assert.ok(group[i+2]>=-95+8*group[i+3]-.001 && group[i+2]<=-59);
+    assert.equal(group[i+1],18);
+  }
+  assert.ok(sample(true).every((v,i)=>i%4!==3 || v<1.1));
+}
+
 // The film of the coast (web/cinema.js)
 {
   const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'), ids=Object.keys(JSON.parse(read('data/geo/bays.json')));
