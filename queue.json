@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T21:20:06Z",
+ "updated": "2027-01-02T21:20:39Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:20:06Z",
+   "beat": "2027-01-02T21:20:39Z",
    "free_gb": 159,
    "gpu_now": 99,
-   "gpu_10min": 42,
+   "gpu_10min": 46,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-camera-trial2",
    "since": "2027-01-02T21:18:17Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 18,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -47,8 +47,8 @@
   {
    "id": "0102-white-check11",
    "since": "2027-01-02T21:19:41Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
