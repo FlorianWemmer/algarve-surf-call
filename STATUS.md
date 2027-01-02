@@ -1,19 +1,19 @@
 # Render farm
 
-Written 2027-01-02 00:20 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:21 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:20 | 130 GB | 81 %, 74 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:21 | 129 GB | 64 %, 74 % | working |
 
 ## Running (6)
 
 - **000-0-2300-shoulder-cuts2** 31 of 31, shaders, since 00:03, mac-metal-ae13
-- **000-2227-foamlook-8** 85 of 135 LARGE, pictures, since 00:08, mac-metal-ae13
+- **000-2227-foamlook-8** 135 of 135 LARGE, pictures, since 00:08, mac-metal-ae13
 - **000-2236-cinema-barrels-m2235** 11 of 12, pictures, since 00:08, mac-metal-ae13
 - **000-0-0-001533-xl-peel-c-ship** 1 of 1, shaders, since 00:17, mac-metal-ae13
-- **000-0-1-0018-early-g** 77 of 78 LARGE, pictures, since 00:17, mac-metal-ae13
+- **000-0-1-0018-early-g** 78 of 78 LARGE, pictures, since 00:17, mac-metal-ae13
 - **000-0-1-0020-lip-hang-early** 0 of 14, pictures, since 00:20, mac-metal-ae13
 
 ## Waiting (13), in order

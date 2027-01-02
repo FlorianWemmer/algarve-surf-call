@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T00:20:33Z",
- "disk_free_gb": 130,
+ "updated": "2027-01-02T00:21:10Z",
+ "disk_free_gb": 129,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:20:33Z",
-   "free_gb": 130,
-   "gpu_now": 81,
+   "beat": "2027-01-02T00:21:10Z",
+   "free_gb": 129,
+   "gpu_now": 64,
    "gpu_10min": 74,
    "hold": null
   }
@@ -28,7 +28,7 @@
    "id": "000-2227-foamlook-8",
    "since": "2027-01-02T00:08:24Z",
    "stage": "pictures",
-   "done": 85,
+   "done": 135,
    "total": 135,
    "large": true,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "000-0-1-0018-early-g",
    "since": "2027-01-02T00:17:12Z",
    "stage": "pictures",
-   "done": 77,
+   "done": 78,
    "total": 78,
    "large": true,
    "exclusive": false,
