@@ -1,0 +1,5 @@
+{"defaults":{"build":"origin/gpu/0102-meas","size":"390x844","dpr":2,"raw":"only","at":-3,"film":{"frames":60,"step":100,"keep":true},"timeout":600},
+ "jobs":[
+  {"name":"beliche-above","route":"beliche?h=12&pose=1.45,1.6","clock":"2026-12-31T12:00","out":"film/beliche.png"},
+  {"name":"rocha-above","route":"praia-da-rocha?h=11&pose=1.45,1.6","clock":"2026-12-31T11:00","out":"film/rocha.png"},
+  {"name":"arrifana-above","route":"arrifana?h=11&pose=1.45,1.6","clock":"2026-12-31T11:00","out":"film/arrifana.png"}]}
