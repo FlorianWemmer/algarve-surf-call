@@ -1,0 +1,7 @@
+{"note":"Strip, first proof: one swept surface, lip sheet, heap and spray hidden",
+ "defaults":{"build":"origin/gpu/0102-one-strip-meas","size":"390x844","dpr":2,"raw":"only","timeout":300,"hide":"lip,heap,spray,riders,people"},
+ "jobs":[
+  {"type":"translate","name":"tr","build":"origin/gpu/0102-one-strip-meas","keep":true},
+  {"name":"tonel-side","route":"tonel?h=16&life=1&eye=side","clock":"2026-12-31T16:00","at":0.6,"out":"tonel-side.png"},
+  {"name":"arrifana-side","route":"arrifana?h=11&life=1&eye=side","clock":"2026-12-31T11:00","at":0.6,"out":"arrifana-side.png"},
+  {"name":"tonel-front","route":"tonel?h=16&life=1&eye=front","clock":"2026-12-31T16:00","at":0.6,"out":"tonel-front.png"}]}
