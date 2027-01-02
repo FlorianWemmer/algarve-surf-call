@@ -4753,7 +4753,7 @@ void main(){
 #ifndef JET
   alpha=1.-(1.-clamp(fresnel,0.,1.))*(1.-alpha);
   alpha*=1.-clear;
-  if(clear>.95) discard;
+  if(follows.y>.01 && rimAt<.2){ float a=abs(v.x); c=a>.9 ? vec3(1.,0.,0.) : a>.8 ? vec3(1.,1.,0.) : a>.7 ? vec3(0.,1.,0.) : a>.5 ? vec3(0.,0.,1.) : vec3(1.); alpha=1.; }
 #endif
 #ifdef JET
   vec2 rim=jetWater.xy*vec2(1.,2.5);
