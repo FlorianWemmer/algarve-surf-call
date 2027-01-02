@@ -1,0 +1,1 @@
+{"note": "Check of the yellow bodyboard on release2", "jobs": [{"type": "check", "build": "origin/gpu/0102-bodyboarders", "name": "check-yellow-board"}]}
