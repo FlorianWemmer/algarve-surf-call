@@ -5,12 +5,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:25 | 118 GB | 88 %, 22 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:25 | 116 GB | 74 %, 24 % | working |
 
-## Running (2)
+## Running (4)
 
-- **0102-wedge-films** 7 of 43, pictures, since 10:24, mac-metal-ae13
-- **0102-wedge-labs** 3 of 31, pictures, since 10:24, mac-metal-ae13
+- **0102-wedge-films** 22 of 43, pictures, since 10:24, mac-metal-ae13
+- **0102-wedge-labs** 5 of 31, pictures, since 10:24, mac-metal-ae13
+- **0102-foam-parts0** 0 of 36, pictures, since 10:25, mac-metal-ae13
+- **0102-tools-hooks** 0 of 10, pictures, since 10:25, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -18,13 +20,13 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-lip-base: 0 of 2 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-lip-base | 01-02 10:24 | 60 s | 28/28 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | not yet |
+| 0102-lip-base | 01-02 10:24 | 60 s | 28/28 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | yes |
 | 0102-crater-base | 01-02 10:23 | 17 s | 10/10 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
 | 0102-base-gate | 01-02 10:21 | 47 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
 | 000-0-2-1017-pipeline-newform-wc | 01-02 10:15 | 116 s | wavecheck, 7 cases | yes |

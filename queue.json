@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:25:00Z",
- "disk_free_gb": 118,
+ "updated": "2027-01-02T10:25:34Z",
+ "disk_free_gb": 116,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:25:00Z",
-   "free_gb": 118,
-   "gpu_now": 88,
-   "gpu_10min": 22,
+   "beat": "2027-01-02T10:25:34Z",
+   "free_gb": 116,
+   "gpu_now": 74,
+   "gpu_10min": 24,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-wedge-films",
    "since": "2027-01-02T10:24:01Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 22,
    "total": 43,
    "large": false,
    "exclusive": false,
@@ -28,22 +28,35 @@
    "id": "0102-wedge-labs",
    "since": "2027-01-02T10:24:01Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 5,
    "total": 31,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-parts0",
+   "since": "2027-01-02T10:25:06Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 36,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-tools-hooks",
+   "since": "2027-01-02T10:25:06Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 10,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
- "uploading": [
-  {
-   "id": "0102-lip-base",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T10:24:54Z",
@@ -54,7 +67,8 @@
    "result": "28/28 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "3a29c460ce2fbb258beefb32e562b1a591d686eb",
    "id": "0102-lip-base"
   },
   {
