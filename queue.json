@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:14:32Z",
- "disk_free_gb": 160,
+ "updated": "2027-01-02T16:15:06Z",
+ "disk_free_gb": 161,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:14:32Z",
-   "free_gb": 160,
+   "beat": "2027-01-02T16:15:06Z",
+   "free_gb": 161,
    "gpu_now": 0,
-   "gpu_10min": 41,
+   "gpu_10min": 38,
    "hold": null
   }
  ],
@@ -25,41 +25,21 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-veil-real8",
-   "since": "2027-01-02T16:13:03Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-strip-50",
-   "since": "2027-01-02T16:13:33Z",
-   "stage": "pictures",
-   "done": 14,
-   "total": 14,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-holes3",
-   "since": "2027-01-02T16:13:43Z",
-   "stage": "pictures",
-   "done": 15,
-   "total": 16,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-rims-next3",
    "since": "2027-01-02T16:13:45Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "commit",
+   "done": 12,
    "total": 12,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-crumble4",
+   "since": "2027-01-02T16:15:03Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -68,20 +48,8 @@
  "waiting": [],
  "uploading": [
   {
-   "id": "0102-striplip-15",
-   "up": 9,
-   "parts": 14,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-strip-holes4",
-   "up": 0,
-   "parts": 9,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-smooth-step2",
-   "up": 0,
+   "up": 11,
    "parts": 30,
    "worker": "mac-metal-ae13"
   },
@@ -620,6 +588,24 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-veil-real8",
+   "up": 0,
+   "parts": 63,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-strip-50",
+   "up": 0,
+   "parts": 17,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-holes3",
+   "up": 0,
+   "parts": 19,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -627,6 +613,42 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T16:15:00Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 117,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 16.4 s",
+   "failed": null,
+   "parts": 63,
+   "uploaded": false,
+   "id": "0102-veil-real8"
+  },
+  {
+   "at": "2027-01-02T16:14:59Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 77,
+   "ok": 16,
+   "total": 16,
+   "result": "16/16 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s",
+   "failed": null,
+   "parts": 19,
+   "uploaded": false,
+   "id": "0102-crater-holes3"
+  },
+  {
+   "at": "2027-01-02T16:14:59Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 86,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s",
+   "failed": null,
+   "parts": 17,
+   "uploaded": false,
+   "id": "0102-strip-50"
+  },
   {
    "at": "2027-01-02T16:13:46Z",
    "worker": "mac-metal-ae13",
@@ -1083,42 +1105,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-sealight-relief-c"
-  },
-  {
-   "at": "2027-01-02T15:49:55Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 52,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-closeout-joint-above"
-  },
-  {
-   "at": "2027-01-02T15:49:53Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 187,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 21.1 s",
-   "failed": null,
-   "parts": 23,
-   "uploaded": false,
-   "id": "0102-smooth-bend2"
-  },
-  {
-   "at": "2027-01-02T15:49:29Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 176,
-   "ok": 16,
-   "total": 16,
-   "result": "16/16 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s",
-   "failed": null,
-   "parts": 19,
-   "uploaded": false,
-   "id": "0102-crater-holes1"
   }
  ]
 }
