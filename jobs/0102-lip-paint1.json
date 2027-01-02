@@ -1,0 +1,57 @@
+{
+ "note": "What the lip's rim is given",
+ "jobs": [
+  {
+   "name": "side-H",
+   "build": "22d93d4d4df4629c64e5aa7e82073940409c84ce",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "side-H.png"
+  },
+  {
+   "name": "side-P",
+   "build": "e44840d7838ecaacd9965f50235356a7b73ff48a",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "side-P.png"
+  },
+  {
+   "name": "side-Q",
+   "build": "53ce70d8b397093b24f1eaa393ae65a14c5b301f",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "side-Q.png"
+  },
+  {
+   "name": "side-R",
+   "build": "0700e10431e0ef957310f4f3101452892da17d50",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "side-R.png"
+  }
+ ]
+}
