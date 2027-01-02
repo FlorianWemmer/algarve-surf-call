@@ -1,0 +1,40 @@
+[19:46:32] 8 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-bar2
+[19:46:32] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:46:32] start auto-translate-0102-smooth-bar2-meas (translate e2e914657fdf)
+[19:46:34] build e2e914657fdf (origin/gpu/0102-smooth-bar2-meas): page
+[19:46:36] auto-translate-0102-smooth-bar2-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:46:36] start top0 (render e2e914657fdf)
+[19:46:36] start top2 (render e2e914657fdf)
+[19:46:36] start le0 (render e2e914657fdf)
+[19:46:37] start to0 (render e2e914657fdf)
+[19:46:38] start to2 (render e2e914657fdf)
+[19:46:50] auto-translate-0102-smooth-bar2-meas: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:46:51] not yet: le0 lacks a shader of the guess, taken again
+[19:46:51] start le0 (render e2e914657fdf)
+[19:46:51] not yet: top2 lacks a shader of the guess, taken again
+[19:46:51] start top2 (render e2e914657fdf)
+[19:46:51] not yet: to0 lacks a shader of the guess, taken again
+[19:46:51] start to0 (render e2e914657fdf)
+[19:46:52] not yet: top0 lacks a shader of the guess, taken again
+[19:46:52] start top0 (render e2e914657fdf)
+[19:46:54] taken to2 15.8s, counts when the translation has its 44 programs
+[19:46:54] start za0 (render e2e914657fdf)
+[19:46:57] taken za0 3.3s, counts when the translation has its 44 programs
+[19:46:57] start za2 (render e2e914657fdf)
+[19:47:01] taken to0 9.4s, counts when the translation has its 44 programs
+[19:47:01] taken le0 10.1s, counts when the translation has its 44 programs
+[19:47:01] taken za2 3.4s, counts when the translation has its 44 programs
+[19:47:02] taken top2 11.3s, counts when the translation has its 45 programs
+[19:47:03] taken top0 11s, counts when the translation has its 45 programs
+[19:47:04] done auto-translate-0102-smooth-bar2-meas 29.2s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:47:04] done to2 15.8s (2/8)
+[19:47:04] done za0 3.3s (3/8)
+[19:47:04] done to0 9.4s (4/8)
+[19:47:04] done le0 10.1s (5/8)
+[19:47:04] done za2 3.4s (6/8)
+[19:47:04] done top2 11.3s (7/8)
+[19:47:04] done top0 11s (8/8)
+[19:47:04] e2e914657fdf: 7 pictures of the guess count
+[19:47:14] metrics.js: 7 pictures in 9.4 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar2/metrics.json
+[19:47:26] sheet.js: sheets in 9.6 s
+[19:47:26] 8 of 8 ok in 55 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar2/results.json
