@@ -7,5 +7,6 @@
  "result": "13/13 ok, JOBS 5, adapter apple/metal-3",
  "failed": null,
  "parts": 6,
- "uploaded": false
+ "uploaded": true,
+ "commit": "c522be9c68328d75ec8e73a286dc59d2166679c3"
 }
