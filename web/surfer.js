@@ -18,7 +18,8 @@ function surferOf(n,face,learner=false) {
   const even=step=>(.5+step*n)%1;
   const big=softly(face,.9,2.1), r=even(.75487766), female=even(.56984029)<(learner ? .5 : .42), pick=h(.57);
   const skill=learner ? .04+.18*r : r<.15*(1-big) ? .26+.12*h(.71) : r<.62-.30*big ? .45+.2*h(.71) : .74+.26*h(.71);
-  const lies=!learner && even(.41421356)<.06;
+  // Four in ten lie on a bodyboard. This step stays apart from the one for women, or a beach would get only men or only women lying down.
+  const lies=!learner && even(.31662479)<.4;
   const kind=lies ? 'body' : learner ? 'soft' : skill<.4 ? (pick<.65 ? 'soft' : 'mid') : skill<.7 ? (pick<.45 ? 'mid' : pick<.80-.3*big ? 'long' : 'short') : pick<.14*(1-big) ? 'long' : pick<.24 ? 'mid' : 'short';
   return {n,skill,female,goofy:!lies && h(.41)<.35,kind,size:female ? .915+.055*h(.83) : .965+.075*h(.83),build:2*h(.97)-1,
     hair:female ? ['tail','tail','plait','knot','loose'][Math.floor(5*h(.63))] : h(.63)<.15 ? (h(.77)<.5 ? 'knot' : 'loose') : null,
