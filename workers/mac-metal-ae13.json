@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:06:50Z",
+ "beat": "2027-01-02T17:07:32Z",
  "free_gb": 157,
- "gpu_now": 4,
- "gpu_10min": 41,
+ "gpu_now": 42,
+ "gpu_10min": 40,
  "hold": null,
  "running": [
   {
    "id": "000-0102-strip-64",
    "since": "2027-01-02T17:06:10Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "shaders",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-strip-holes13",
    "since": "2027-01-02T17:06:10Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 9,
    "total": 28,
    "large": false,
    "exclusive": false
@@ -36,11 +36,11 @@
    "exclusive": false
   },
   {
-   "id": "0102-crater-end1",
-   "since": "2027-01-02T17:06:10Z",
+   "id": "000-sealight-tip",
+   "since": "2027-01-02T17:07:07Z",
    "stage": "pictures",
-   "done": 5,
-   "total": 5,
+   "done": 0,
+   "total": 12,
    "large": false,
    "exclusive": false
   }
@@ -610,6 +610,11 @@
    "id": "0102-crater-fold1",
    "up": 0,
    "parts": 5
+  },
+  {
+   "id": "0102-crater-end1",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
