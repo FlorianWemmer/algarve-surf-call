@@ -881,7 +881,7 @@ function rollerAt(sea,x,distance,group) {
   const [a,b]=[lo,lo+1].map(size=>extraRow(sea.profileHeight.value.image.data,x,size-1)/2), own=a+(b-a)*f;
   const share=(size,lead)=>{
     const from=distance-own+lead, here=from>=distance+.01 ? profileAt(rollers,x,distance,size/4) : 0;
-    return Math.max(profileAt(rollers,x,from,size/4),here)*(from<0 ? 1-softly(distance-from,0,2) : 1);
+    return Math.max(profileAt(rollers,x,from,size/4),here)*(1-(1-softly(from,-4,0))*softly(distance-from,0,2));
   };
   return (1-f)*share(lo,a)+f*share(lo+1,b);
 }
@@ -1052,7 +1052,7 @@ const vec2 nextPage=vec2(0.,${(profileSize/profileRows).toFixed(8)});
 // Breaking share between two wave sizes, each read relative to its own break line (breakLeads() in JS).
 float rollerOf(float x,float distance,float from,vec4 here,vec4 size){
   return dot(max(texture2D(profileRoller,profileCell(x,from)),here*step(distance+.01,from)),size)
-    *mix(1.,step(0.,from),smoothstep(0.,2.,distance-from));
+    *mix(1.,smoothstep(-4.,0.,from),smoothstep(0.,2.,distance-from));
 }
 float rollerAt(float x,float distance,float band,vec4 here){
   const vec4 sizes=vec4(1.,2.,3.,4.);
@@ -1242,9 +1242,11 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       float since=(age+ahead+.35)*sqrt(face/max(.1,H)), lands=spillLands(.8*plunge);
       onset=mix(1.,max(developed,smoothstep(-.1,.3,since-lands)),gated);
       float gather=smoothstep(-3.4,-.35,age+ahead)*mix(.7,1.,nearPeel);
-      float width=mix(mix(5.6,mix(3.3,2.05-.3*smoothstep(.6,1.,plunge),smoothstep(0.,.3,plunge)),gather)*(1.-.42*ahead),2.7+.4*crossSea*boil,developed);
+      // The face starts as wide as the swell's own front: a wider one stands as a ridge where the break begins.
+      float steep=mix(3.3,2.05-.3*smoothstep(.6,1.,plunge),smoothstep(0.,.3,plunge))*(1.-.42*ahead);
+      float width=mix(mix(1.75*orbital/sqrt(narrowness),steep*H*rate,gather),(2.7+.4*crossSea*boil)*H*rate,developed);
       angle+=travel*rate*incidence.y*slope;
-      float front=clamp(width*H*rate,.24,3.14159265);
+      float front=clamp(width,.24,3.14159265);
       float toe=min(.5*run,2.91*H);
       frontAge=developed*min(3.14159265,toe*rate/orbital)/omega*smoothstep(.2,.3,H);
       float s=angle>3.14159265 ? angle-6.2831853 : angle, t=s/front, n=2.5+3.*gather*mix(.15,.42+.08*plunge,smoothstep(0.,.3,plunge))*(1.-.6*developed);
