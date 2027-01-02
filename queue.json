@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T16:41:33Z",
+ "updated": "2027-01-02T16:42:09Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:41:33Z",
+   "beat": "2027-01-02T16:42:09Z",
    "free_gb": 159,
-   "gpu_now": 20,
+   "gpu_now": 51,
    "gpu_10min": 34,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-white-flicker2",
    "since": "2027-01-02T16:37:52Z",
    "stage": "pictures",
-   "done": 23,
+   "done": 24,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-camera-dive1",
    "since": "2027-01-02T16:39:28Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 22,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -38,9 +38,19 @@
    "id": "0102-veil-gate9",
    "since": "2027-01-02T16:39:51Z",
    "stage": "pictures",
-   "done": 25,
+   "done": 31,
    "total": 66,
    "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-59",
+   "since": "2027-01-02T16:41:47Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
+   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
@@ -56,36 +66,45 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-wedge-net1",
+   "kind": "pictures",
+   "total": 3,
+   "pictures": 2,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-veil-check10",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
+  {
+   "id": "0102-veil-gate10",
+   "kind": "pictures",
+   "total": 66,
+   "pictures": 66,
+   "large": true,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
-   "id": "0102-smooth-band1",
-   "up": 17,
-   "parts": 19,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-check9",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-lichen-gate2",
-   "up": 0,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-meet-still",
-   "up": 0,
-   "parts": 3,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-smooth-band2",
-   "up": 0,
+   "up": 1,
    "parts": 4,
    "worker": "mac-metal-ae13"
   },
