@@ -1,0 +1,2 @@
+93 pictures (64 MB) are on the machine that made them, in out/0102-smooth-fold17, and not on this branch: GitHub's size quota.
+`farm.py send 0102-smooth-fold17` there sends them up, as does "upload": true in a job file.

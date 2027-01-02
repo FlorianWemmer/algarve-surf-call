@@ -1,0 +1,173 @@
+{
+ "note": "Smooth: the sea joins the breaking wave in its last column",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-smooth-fold17-meas",
+   "keep": true,
+   "name": "auto-translate-0102-smooth-fold17-meas"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-smooth-fold15-meas",
+   "keep": true,
+   "name": "auto-translate-0102-smooth-fold15-meas"
+  },
+  {
+   "name": "17-0-2.3",
+   "build": "origin/gpu/0102-smooth-fold17-meas",
+   "route": "carrapateira-left?h=9&look=0",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "17-0-2.3.png"
+  },
+  {
+   "name": "17-0-2.0",
+   "build": "origin/gpu/0102-smooth-fold17-meas",
+   "route": "carrapateira-left?h=9&look=0",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "17-0-2.0.png"
+  },
+  {
+   "name": "17-11-2.3",
+   "build": "origin/gpu/0102-smooth-fold17-meas",
+   "route": "carrapateira-left?h=9&look=11",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "17-11-2.3.png"
+  },
+  {
+   "name": "17-11-2.0",
+   "build": "origin/gpu/0102-smooth-fold17-meas",
+   "route": "carrapateira-left?h=9&look=11",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "17-11-2.0.png"
+  },
+  {
+   "name": "17-12-2.3",
+   "build": "origin/gpu/0102-smooth-fold17-meas",
+   "route": "carrapateira-left?h=9&look=12",
+   "clock": "2027-01-01T09:00",
+   "at": 2.3,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "17-12-2.3.png"
+  },
+  {
+   "name": "17-12-2.0",
+   "build": "origin/gpu/0102-smooth-fold17-meas",
+   "route": "carrapateira-left?h=9&look=12",
+   "clock": "2027-01-01T09:00",
+   "at": 2.0,
+   "size": "390x844",
+   "film": {
+    "frames": 3,
+    "step": 50,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "17-12-2.0.png"
+  },
+  {
+   "name": "15-bord",
+   "build": "origin/gpu/0102-smooth-fold15-meas",
+   "route": "bordeira?look=0",
+   "clock": "2027-01-01T09:00",
+   "at": 0.0,
+   "size": "390x844",
+   "film": {
+    "frames": 10,
+    "step": 16,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "15-bord.png"
+  },
+  {
+   "name": "15-arri",
+   "build": "origin/gpu/0102-smooth-fold15-meas",
+   "route": "arrifana?h=11&life=1&eye=side&look=0",
+   "clock": "2026-12-31T11:00",
+   "at": 3.2,
+   "size": "390x844",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "15-arri.png"
+  },
+  {
+   "name": "17-bord",
+   "build": "origin/gpu/0102-smooth-fold17-meas",
+   "route": "bordeira?look=0",
+   "clock": "2027-01-01T09:00",
+   "at": 0.0,
+   "size": "390x844",
+   "film": {
+    "frames": 10,
+    "step": 16,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "17-bord.png"
+  },
+  {
+   "name": "17-arri",
+   "build": "origin/gpu/0102-smooth-fold17-meas",
+   "route": "arrifana?h=11&life=1&eye=side&look=0",
+   "clock": "2026-12-31T11:00",
+   "at": 3.2,
+   "size": "390x844",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "hide": "riders,people,heap,spray",
+   "out": "17-arri.png"
+  }
+ ]
+}
