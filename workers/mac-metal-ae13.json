@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T22:44:58Z",
+ "beat": "2027-01-02T22:45:33Z",
  "free_gb": 151,
- "gpu_now": 20,
+ "gpu_now": 0,
  "gpu_10min": 28,
  "hold": null,
  "running": [
@@ -12,7 +12,7 @@
    "id": "0102-veil-edge2",
    "since": "2027-01-02T22:44:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 15,
    "total": 15,
    "large": false,
    "exclusive": false
@@ -32,6 +32,15 @@
    "stage": "pictures",
    "done": 0,
    "total": 9,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-closeout-fade",
+   "since": "2027-01-02T22:45:07Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false
   }
