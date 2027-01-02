@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:58:52Z",
+ "beat": "2027-01-02T00:59:29Z",
  "free_gb": 127,
- "gpu_now": 59,
- "gpu_10min": 57,
+ "gpu_now": 41,
+ "gpu_10min": 56,
  "hold": null,
  "running": [
   {
@@ -39,8 +39,17 @@
    "id": "000-0-1-0056-lip-clock",
    "since": "2027-01-02T00:56:42Z",
    "stage": "pictures",
-   "done": 29,
+   "done": 38,
    "total": 40,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-0058-tube-slabcav",
+   "since": "2027-01-02T00:59:02Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false
   }
