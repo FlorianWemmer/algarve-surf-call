@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T22:31:20Z",
+ "updated": "2027-01-02T22:31:54Z",
  "disk_free_gb": 152,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:31:20Z",
+   "beat": "2027-01-02T22:31:54Z",
    "free_gb": 152,
-   "gpu_now": 21,
-   "gpu_10min": 46,
+   "gpu_now": 5,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
@@ -58,7 +58,7 @@
    "id": "0102-closeout-crest7",
    "since": "2027-01-02T22:29:10Z",
    "stage": "pictures",
-   "done": 15,
+   "done": 18,
    "total": 18,
    "large": false,
    "exclusive": false,
@@ -68,7 +68,7 @@
    "id": "0102-strip-152",
    "since": "2027-01-02T22:29:59Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 18,
    "total": 18,
    "large": false,
    "exclusive": false,
@@ -78,7 +78,7 @@
    "id": "0102-crater-card7",
    "since": "2027-01-02T22:30:36Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 9,
    "large": false,
    "exclusive": false,
