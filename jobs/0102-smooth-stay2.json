@@ -1,0 +1,73 @@
+{
+ "note": "Smooth: the moment a wave leaves the list",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "name": "was-far",
+   "build": "origin/gpu/0102-smooth-jump-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4",
+   "clock": "2027-01-01T15:00",
+   "at": 10.7,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "was/far.png",
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "stay-far",
+   "build": "origin/gpu/0102-smooth-stay-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=-80,3,114,16,1.2,-50,4.4",
+   "clock": "2027-01-01T15:00",
+   "at": 10.7,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "stay/far.png",
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "was-edge",
+   "build": "origin/gpu/0102-smooth-jump-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=6,2.2,16,0,1,-29,18",
+   "clock": "2027-01-01T15:00",
+   "at": 1.9,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "was/edge.png",
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "stay-edge",
+   "build": "origin/gpu/0102-smooth-stay-meas",
+   "route": "zavial-point?h=15&life=1&fix=22,14,1,319.6,2.7&cam=6,2.2,16,0,1,-29,18",
+   "clock": "2027-01-01T15:00",
+   "at": 1.9,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "stay/edge.png",
+   "film": {
+    "frames": 24,
+    "step": 33.333,
+    "keep": true
+   }
+  }
+ ]
+}
