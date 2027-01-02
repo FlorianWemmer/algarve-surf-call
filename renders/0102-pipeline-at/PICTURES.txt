@@ -1,0 +1,2 @@
+21 pictures (14 MB) are on the machine that made them, in out/0102-pipeline-at, and not on this branch: GitHub's size quota.
+`farm.py send 0102-pipeline-at` there sends them up, as does "upload": true in a job file.

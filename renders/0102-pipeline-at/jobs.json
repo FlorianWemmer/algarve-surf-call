@@ -1,0 +1,68 @@
+{
+ "defaults": {
+  "size": "1280x720",
+  "raw": true,
+  "build": "gpu/0102-release1"
+ },
+ "jobs": [
+  {
+   "name": "amado16",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -4.15,
+   "frames": 6,
+   "step": 400,
+   "zoom": "645,300,2,0"
+  },
+  {
+   "name": "arrifana11",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1.2
+  },
+  {
+   "name": "film-old-a",
+   "build": "6ffb2939e~1",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2,
+   "film": {
+    "frames": 20,
+    "step": 33
+   }
+  },
+  {
+   "name": "film-old-b",
+   "build": "6ffb2939e~1",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2,
+   "film": {
+    "frames": 20,
+    "step": 33
+   }
+  },
+  {
+   "name": "film-new-a",
+   "build": "6ffb2939e",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2,
+   "film": {
+    "frames": 20,
+    "step": 33
+   }
+  },
+  {
+   "name": "film-new-b",
+   "build": "6ffb2939e",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2,
+   "film": {
+    "frames": 20,
+    "step": 33
+   }
+  }
+ ]
+}

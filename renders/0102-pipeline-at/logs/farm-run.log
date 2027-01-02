@@ -1,0 +1,18 @@
+[23:17:02] 6 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-pipeline-at
+[23:17:02] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[23:17:02] start amado16 (render 3f1096a927ac)
+[23:17:02] start arrifana11 (render 3f1096a927ac)
+[23:17:02] start film-old-a (render ccedeb501ec7)
+[23:17:02] start film-old-b (render ccedeb501ec7)
+[23:17:02] start film-new-a (render 6ffb2939e67c)
+[23:17:23] done amado16 21.2s (1/6)
+[23:17:24] done arrifana11 22s (2/6)
+[23:17:25] start film-new-b (render 6ffb2939e67c)
+[23:17:27] done film-old-a 24.3s (3/6)
+[23:17:29] done film-old-b 26.7s (4/6)
+[23:17:29] done film-new-a 26.9s (5/6)
+[23:17:53] done film-new-b 27.6s (6/6)
+[23:17:59] metrics.js: 6 pictures in 5.13 s: /Users/flo/surf-gpu-work/out/0102-pipeline-at/metrics.json
+[23:18:04] sheet.js: sheets in 4.1 s
+[23:18:04] films: every tenth frame kept, 12 removed
+[23:18:04] 6 of 6 ok in 63 s: /Users/flo/surf-gpu-work/out/0102-pipeline-at/results.json
