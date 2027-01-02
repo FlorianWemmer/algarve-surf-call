@@ -1,0 +1,54 @@
+{
+ "note": "Veil: is the dark water under the crest mine",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "frames": 1
+ },
+ "jobs": [
+  {
+   "name": "noshade-mp-a",
+   "build": "origin/gpu/0102-veil-mp-noshade",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -0.28,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "noshade/mp-a.png"
+  },
+  {
+   "name": "noshade-mp-b",
+   "build": "origin/gpu/0102-veil-mp-noshade",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "noshade/mp-b.png"
+  },
+  {
+   "name": "bare-mp-a",
+   "build": "origin/gpu/0102-veil-mp-bare",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": -0.28,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "bare/mp-a.png"
+  },
+  {
+   "name": "bare-mp-b",
+   "build": "origin/gpu/0102-veil-mp-bare",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "out": "bare/mp-b.png"
+  }
+ ]
+}
