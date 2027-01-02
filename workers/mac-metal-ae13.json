@@ -2,36 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T12:59:02Z",
+ "beat": "2027-01-02T12:59:36Z",
  "free_gb": 170,
- "gpu_now": 8,
- "gpu_10min": 47,
+ "gpu_now": 23,
+ "gpu_10min": 45,
  "hold": null,
- "running": [
-  {
-   "id": "0102-wedge-one-main",
-   "since": "2027-01-02T12:55:03Z",
-   "stage": "pictures",
-   "done": 31,
-   "total": 31,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
-   "id": "0102-lip-day-film",
-   "up": 21,
-   "parts": 31
-  },
-  {
-   "id": "0102-lip-day-gate",
-   "up": 0,
-   "parts": 6
-  },
-  {
    "id": "0102-closeout-reel5",
-   "up": 0,
+   "up": 15,
    "parts": 28
   },
   {
@@ -148,6 +128,11 @@
    "id": "0102-sealight-t11",
    "up": 0,
    "parts": 15
+  },
+  {
+   "id": "0102-wedge-one-main",
+   "up": 0,
+   "parts": 31
   }
  ],
  "upload_trouble": null

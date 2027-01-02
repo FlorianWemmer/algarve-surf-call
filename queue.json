@@ -1,47 +1,24 @@
 {
- "updated": "2027-01-02T12:59:02Z",
+ "updated": "2027-01-02T12:59:36Z",
  "disk_free_gb": 170,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T12:59:02Z",
+   "beat": "2027-01-02T12:59:36Z",
    "free_gb": 170,
-   "gpu_now": 8,
-   "gpu_10min": 47,
+   "gpu_now": 23,
+   "gpu_10min": 45,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "0102-wedge-one-main",
-   "since": "2027-01-02T12:55:03Z",
-   "stage": "pictures",
-   "done": 31,
-   "total": 31,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [
   {
-   "id": "0102-lip-day-film",
-   "up": 21,
-   "parts": 31,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-lip-day-gate",
-   "up": 0,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-closeout-reel5",
-   "up": 0,
+   "up": 15,
    "parts": 28,
    "worker": "mac-metal-ae13"
   },
@@ -182,9 +159,27 @@
    "up": 0,
    "parts": 15,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-one-main",
+   "up": 0,
+   "parts": 31,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T12:59:16Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 253,
+   "ok": 30,
+   "total": 31,
+   "result": "30/31 ok, JOBS 5, adapter apple/metal-3, render mean 43.8 s",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 31,
+   "uploaded": false,
+   "id": "0102-wedge-one-main"
+  },
   {
    "at": "2027-01-02T12:58:39Z",
    "worker": "mac-metal-ae13",
@@ -482,7 +477,8 @@
    "result": "43/85 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s; check: gpu/0102-lip-slab ok, gpu/0102-lip-end2 ok",
    "failed": "run.js rc=1 (results.json written; see logs/)",
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "742bd5fde60bebb9048d8102cbc3f07f98d15b2b",
    "id": "0102-lip-day-gate"
   },
   {
@@ -494,7 +490,8 @@
    "result": "68/68 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s",
    "failed": null,
    "parts": 31,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "88d04f83065a91bca763119c23c04aeffff8193e",
    "id": "0102-lip-day-film"
   },
   {
@@ -665,19 +662,6 @@
    "uploaded": true,
    "commit": "aad26e0e2fda5ec634444e2a7a1ffe2dceefdcf4",
    "id": "0102-critic-probe2"
-  },
-  {
-   "at": "2027-01-02T12:24:00Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 182,
-   "ok": 24,
-   "total": 24,
-   "result": "24/24 ok, JOBS 5, adapter apple/metal-3, render mean 14.8 s",
-   "failed": null,
-   "parts": 31,
-   "uploaded": true,
-   "commit": "b840c8e04ef65e46ecc30b5e1292c71871337f90",
-   "id": "0102-camera-wave1"
   }
  ]
 }

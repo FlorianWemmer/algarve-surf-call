@@ -5,11 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 12:49 | 12:59 | 170 GB | 8 %, 47 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 12:49 | 12:59 | 170 GB | 23 %, 45 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **0102-wedge-one-main** 31 of 31, pictures, since 12:55, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -17,9 +17,7 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-lip-day-film: 21 of 31 parts
-- 0102-lip-day-gate: 0 of 6 parts
-- 0102-closeout-reel5: 0 of 28 parts
+- 0102-closeout-reel5: 15 of 28 parts
 - 0102-closeout-gate5: 0 of 14 parts
 - 0102-closeout-wavecheck5: 0 of 1 parts
 - 0102-closeout-wavecheck5base: 0 of 1 parts
@@ -43,11 +41,13 @@ Nothing.
 - 0102-veil-base: 0 of 2 parts
 - 0102-wedge-eye-try: 0 of 14 parts
 - 0102-sealight-t11: 0 of 15 parts
+- 0102-wedge-one-main: 0 of 31 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-wedge-one-main | 01-02 12:59 | 4 min | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-sealight-t11 | 01-02 12:58 | 5 min | 33/33 ok, JOBS 5, adapter apple/metal-3, render mean 7.0 s | not yet |
 | 0102-wedge-eye-try | 01-02 12:58 | 4 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | not yet |
 | 0102-veil-base | 01-02 12:58 | 4 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 6.1 s | not yet |
@@ -57,4 +57,3 @@ Nothing.
 | 0102-closeout-check6 | 01-02 12:53 | 3 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout ok | not yet |
 | 0102-farm-crater5 | 01-02 12:53 | 3 min | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 12.5 s | not yet |
 | 0102-wedge-eye-q1 | 01-02 12:50 | 53 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.4 s | not yet |
-| 0102-codemap-passes | 01-02 12:49 | 42 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 9.6 s | not yet |
