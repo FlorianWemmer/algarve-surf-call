@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:25:26Z",
+ "updated": "2027-01-02T12:26:01Z",
  "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:25:26Z",
+   "beat": "2027-01-02T12:26:01Z",
    "free_gb": 192,
-   "gpu_now": 63,
-   "gpu_10min": 51,
+   "gpu_now": 66,
+   "gpu_10min": 52,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-crater-own",
    "since": "2027-01-02T12:25:14Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 23,
    "total": 23,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-critic-front",
    "since": "2027-01-02T12:25:14Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-foam-edge-film2",
    "since": "2027-01-02T12:25:14Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 5,
    "large": false,
    "exclusive": false,
@@ -76,6 +76,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "0102-camera-wave2",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-foam-edge-gate3",
    "kind": "pictures",
@@ -121,14 +132,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "0102-foam-edge-draws",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T12:25:11Z",
@@ -139,7 +143,8 @@
    "result": "13/13 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "16710865a4c41f398fbee3c9c4446d401bbd929a",
    "id": "0102-foam-edge-draws"
   },
   {
