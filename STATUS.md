@@ -1,24 +1,25 @@
 # Render farm
 
-Written 2027-01-02 19:37 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 19:38 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 19:37 | 169 GB | 70 %, 14 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 19:38 | 169 GB | 0 %, 18 % | working |
 
 ## Running (1)
 
-- **0102-camera-time4** 1 of 4, pictures, since 19:37, mac-metal-ae13, exclusive
+- **0102-camera-time4** 4 of 4, shaders, since 19:37, mac-metal-ae13, exclusive
 
-## Waiting (6), in order
+## Waiting (7), in order
 
 1. 0102-crater-noheap: 10 pictures
 2. 0102-veil-crest1: 24 pictures
 3. 0102-closeout-heapsoft2: 16 pictures
-4. 0102-crater-check-cf4efb83: check
-5. 0102-veil-blink1: 11 pictures
-6. 0102-closeout-pair-veil-stay: 2 pictures
+4. 0102-white-weld16: 7 pictures
+5. 0102-crater-check-cf4efb83: check
+6. 0102-veil-blink1: 11 pictures
+7. 0102-closeout-pair-veil-stay: 2 pictures
 
 ## Pictures going up
 
