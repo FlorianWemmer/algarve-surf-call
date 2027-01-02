@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T11:07:44Z",
- "disk_free_gb": 107,
+ "updated": "2027-01-02T11:08:18Z",
+ "disk_free_gb": 105,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T11:07:44Z",
-   "free_gb": 107,
-   "gpu_now": 45,
+   "beat": "2027-01-02T11:08:18Z",
+   "free_gb": 105,
+   "gpu_now": 56,
    "gpu_10min": 48,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-lip-slab1",
    "since": "2027-01-02T11:06:45Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 24,
    "total": 62,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-wedge-check-crater",
    "since": "2027-01-02T11:06:48Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 20,
    "total": 104,
    "large": true,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-camera-try1",
    "since": "2027-01-02T11:06:56Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 4,
    "large": false,
    "exclusive": false,
