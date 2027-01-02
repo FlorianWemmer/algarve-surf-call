@@ -1,0 +1,113 @@
+{
+ "note": "What the uneven length adds, one and one and a half",
+ "jobs": [
+  {
+   "name": "a-o",
+   "build": "97748aa53de69606516a46c88d5fe7b403b484a3",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.05,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "a-o.png",
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "name": "a-x",
+   "build": "6f6b99cb4784a625dcc86a1d97dca1381dffa18a",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.05,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "a-x.png",
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "name": "t-o",
+   "build": "97748aa53de69606516a46c88d5fe7b403b484a3",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.05,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "t-o.png",
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "name": "t-x",
+   "build": "6f6b99cb4784a625dcc86a1d97dca1381dffa18a",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.05,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "t-x.png",
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "name": "z-o",
+   "build": "97748aa53de69606516a46c88d5fe7b403b484a3",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.05,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "z-o.png",
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   }
+  },
+  {
+   "name": "z-x",
+   "build": "6f6b99cb4784a625dcc86a1d97dca1381dffa18a",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.05,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "riders,people",
+   "out": "z-x.png",
+   "film": {
+    "frames": 30,
+    "step": 40,
+    "keep": true
+   }
+  }
+ ]
+}
