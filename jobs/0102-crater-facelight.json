@@ -1,0 +1,90 @@
+{
+ "note": "Crater: the new surface together with sealight's light through the crest: Amado -1.0, Zavial's strip, Castelejo's long wall, check",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-facelight",
+   "build": "origin/gpu/0102-crater-facelight",
+   "keep": true
+  },
+  {
+   "size": "390x844",
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "name": "light-amado-1",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "light/amado-at-1.0.png",
+   "build": "origin/gpu/0102-sealight-through"
+  },
+  {
+   "size": "390x844",
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "name": "face-amado-1",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "face/amado-at-1.0.png",
+   "build": "origin/gpu/0102-crater-face"
+  },
+  {
+   "size": "390x844",
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "name": "facelight-amado-1",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -1.0,
+   "dpr": 3,
+   "out": "facelight/amado-at-1.0.png",
+   "build": "origin/gpu/0102-crater-facelight"
+  },
+  {
+   "name": "facelight-strip",
+   "build": "origin/gpu/0102-crater-facelight",
+   "raw": "only",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "film": {
+    "frames": 22,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "out": "strip/facelight.png"
+  },
+  {
+   "name": "cas-close",
+   "build": "origin/gpu/0102-crater-face",
+   "raw": "only",
+   "route": "castelejo?d=2027-01-01&h=15",
+   "clock": "2027-01-01T15:00",
+   "size": "1280x720",
+   "zoom": "640,300,2,0",
+   "at": -4.9,
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "cas/face.png"
+  },
+  {
+   "type": "check",
+   "name": "check-facelight",
+   "build": "origin/gpu/0102-crater-facelight"
+  }
+ ]
+}
