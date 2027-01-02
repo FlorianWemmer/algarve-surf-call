@@ -4469,15 +4469,17 @@ function* scrub(T,coast,fine,pixelHeight) {
   // Trade overlapping cards for more roots at the same triangle budget.
   const cards=fine ? 10 : 6, most=Math.floor((fine ? 896000 : 104000)/cards);
   const {soil:height,rooftop,paved}=coast.geometry.userData, reach=fine ? 560 : 380, at=new Float32Array(4*most);
-  const random=seeded(41), spread=seeded(53);
+  const random=seeded(41), spread=seeded(53), gradient=new Float32Array(2*most);
   let n=0;
   function plant(x,z,own) {
     const y=height(x,z);
     if (!(y>3.4)) return false;
     const dx=height(x+1.6,z)-y;
-    if(dx*dx>=1.9) return false;
+    if(dx*dx>=4.4) return false;
     const dz=height(x,z+1.6)-y;
-    if (!(dx*dx+dz*dz<1.9) || rooftop?.(x,z)>-Infinity || paved?.(x,z)) return false;
+    if (!(dx*dx+dz*dz<4.4) || rooftop?.(x,z)>-Infinity || paved?.(x,z)) return false;
+    gradient[2*n]=dx/1.6;
+    gradient[2*n+1]=dz/1.6;
     at.set([x,y,z,own],4*n++);
     return true;
   }
@@ -4505,14 +4507,22 @@ function* scrub(T,coast,fine,pixelHeight) {
   const geometry=new T.InstancedBufferGeometry(), v=new T.Vector3(), laid=new Float32Array(4*n);
   const along=axis=>Float32Array.from({length:n},(_,i)=>at[4*i+axis]);
   const order=yield* inCells(T,geometry,along(0),along(2),8,8,(i,box)=>{ for (const s of [-6,6]) box.expandByPoint(v.set(at[4*i]+s,at[4*i+1]+s,at[4*i+2]+s)); });
-  for (let to=0;to<n;to++) for (let k=0;k<4;k++) laid[4*to+k]=at[4*order[to]+k];
+  const slopes=new Float32Array(2*n);
+  for (let to=0;to<n;to++) {
+    const from=order[to];
+    for (let k=0;k<4;k++) laid[4*to+k]=at[4*from+k];
+    slopes[2*to]=gradient[2*from];
+    slopes[2*to+1]=gradient[2*from+1];
+  }
   geometry.setAttribute('position',new T.Float32BufferAttribute(corners,3));
   geometry.setAttribute('uv',new T.Float32BufferAttribute(marks,2));
   geometry.setIndex(faces);
   geometry.setAttribute('bush',new T.InstancedBufferAttribute(laid,4));
+  geometry.setAttribute('grade',new T.InstancedBufferAttribute(slopes,2));
   geometry.instanceCount=n;
   const bushes=new T.Mesh(geometry,new T.ShaderMaterial({uniforms:{...coast.material.uniforms,pixelHeight,sprig:{value:scrub.twig??=twig(T)}},side:T.DoubleSide,alphaToCoverage:true,vertexShader:`
       attribute vec4 bush;
+      attribute vec2 grade;
       uniform sampler2D ortho;
       uniform vec4 bedFrame;
       uniform float mapped, tide, pixelHeight;
@@ -4523,29 +4533,33 @@ function* scrub(T,coast,fine,pixelHeight) {
         vec2 place=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bush.xz+vec2(0.,29.))/1600.;
         vec3 seen=textureLod(ortho,place,1.).rgb, around=textureLod(ortho,place,5.).rgb;
         float light=dot(seen,vec3(.3,.59,.11)), wide=dot(around,vec3(.3,.59,.11));
-        float grows=mapped*(1.-smoothstep(.33,.47,light))*smoothstep(-.035,.015,seen.g-seen.b)*(1.-smoothstep(.02,.09,light-wide));
+        // Keep plants through blue shadows, let bright paths and exposed rock interrupt the cover.
+        float grows=mapped*(1.-smoothstep(.39,.57,light))*(1.-smoothstep(.055,.155,light-wide));
+        grows*=mix(.65,1.,smoothstep(-.055,.025,seen.g-seen.b));
         vec4 eye=viewMatrix*modelMatrix*vec4(bush.xyz,1.);
-        float size=(.36+.84*bush.w*bush.w*bush.w)*(1.+.75*(1.-smoothstep(.12,.34,light)))*smoothstep(.15,.55,grows)*(1.-smoothstep(560.,720.,-eye.z));
+        float size=(.63+.91*bush.w*bush.w)*(1.+.34*(1.-smoothstep(.14,.37,light)))*smoothstep(.10,.65,grows)*(1.-smoothstep(560.,720.,-eye.z));
         gl_Position=vec4(2.,2.,2.,1.);
         point=vec3(0.); axis=vec3(0.,1.,0.); tint=vec3(0.); mark=vec2(0.); within=vec3(0.); high=0.;
         // By its size in pixels: x how much is drawn, y how much its leaves stand out. Crumbs would flicker.
         float pixels=.5*size*pixelHeight*projectionMatrix[1][1]/max(.1,-eye.z);
-        clear=smoothstep(vec2(1.2,2.),vec2(2.6,7.),vec2(pixels));
+        clear=smoothstep(vec2(.85,2.),vec2(2.,7.),vec2(pixels));
         if(size<.08 || clear.x<=0.) return;
         float turn=bush.w*47., c=cos(turn), s=sin(turn);
         vec3 lump=position*(1.+.20*sin(position.yzx*2.7+bush.w*31.)+.14*sin(position.zxy*3.9-bush.w*57.));
         lump.xz=mat2(c,s,-s,c)*lump.xz;
-        vec3 wide_=vec3(1.25+.5*fract(bush.w*13.7),.62+.5*fract(bush.w*7.3),1.15);
-        point=(modelMatrix*vec4(bush.xyz+size*(lump*wide_+vec3(0.,.22,0.)),1.)).xyz-vec3(0.,tide,0.);
-        axis=normalize(lump/wide_);
-        high=clamp(.5+.5*lump.y,0.,1.);
+        // Low spreading mats on exposed slopes, taller green scrub in sheltered patches.
+        float kind=clamp(.56*fract(bush.w*23.1)+.44*smoothstep(.18,.42,wide)+.24*length(grade),0.,1.);
+        vec3 wide_=vec3(1.12+.48*kind+.24*fract(bush.w*13.7),1.31-.82*kind+.24*fract(bush.w*7.3),1.08+.33*kind);
+        vec3 shoot=lump*wide_;
+        shoot.y+=.19*wide_.y+.77*dot(grade,shoot.xz);
+        point=(modelMatrix*vec4(bush.xyz+size*shoot,1.)).xyz-vec3(0.,tide,0.);
+        axis=normalize(lump/wide_-.45*vec3(grade.x,0.,grade.y));
+        high=clamp(.28+.78*lump.y,0.,1.);
         within=position;
         mark=uv;
-        float kind=fract(bush.w*23.1);
-        vec3 photo=clamp((seen-.12)*vec3(1.13,1.12,1.06),0.,1.);
-        vec3 green=mix(mix(vec3(.175,.200,.120),vec3(.235,.245,.175),smoothstep(.2,.5,kind)),vec3(.275,.265,.165),smoothstep(.66,.86,kind));
-        green=mix(green,vec3(.31,.26,.19),smoothstep(.94,.97,kind));
-        tint=mix(photo,green,.66)*(.82+.42*fract(bush.w*71.3));
+        vec3 green=mix(vec3(.195,.245,.126),vec3(.286,.306,.186),smoothstep(.23,.63,kind));
+        green=mix(green,vec3(.386,.337,.206),smoothstep(.71,1.,kind));
+        tint=green*(.88+.28*fract(bush.w*71.3));
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,fragmentShader:atmosphere+light+landLight+`
       uniform sampler2D sprig;
@@ -4558,7 +4572,8 @@ function* scrub(T,coast,fine,pixelHeight) {
         if(alpha<.1) discard;
         vec3 n=normalize(normalize(axis)+.55*vec3(twigs.r-.72,.35,.72-twigs.r));
         float open=visibilityAt(point,normalize(axis)), direct=directSun*max(0.,.10+.90*dot(n,sunDir))*open;
-        vec3 colour=tint*mix(.34,1.10,mix(.5,high,clear.y))*mix(1.15,1.95,mix(.7,smoothstep(.50,.95,length(within)),clear.y))*(.62+.60*twigs.r)*mix(.72,1.,twigs.g);
+        // Dense basal leaves receive little sky. Keep this gradient past individual leaf resolution.
+        vec3 colour=tint*mix(.32,1.09,mix(.55,high,.7+.3*clear.y))*mix(1.21,1.81,mix(.7,smoothstep(.50,.95,length(within)),clear.y))*(.62+.60*twigs.r)*mix(.72,1.,twigs.g);
         colour*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]*mix(1.,.70+.14*n.y,sceneTint[8].x),vec3(.80,.72,.50),direct,n.y,.12,dot(n,sunDir));
         gl_FragColor=vec4(air(colour,point,1.),alpha);
       }`}));
@@ -4631,7 +4646,7 @@ function* village(T,spot,coast,light,load,redraw) {
   // tint on walls: 0 foot to 1 eave, wall height above ground, its change per window. g=-9: plain masonry.
   const vertex=(x,y,z,tint,u=0,v=0,clearance=2)=>{uv.push(u,v);col.push(...tint,clearance);houses.push(house);return pos.push(x,y,z)/3-1};
   const local=(e,n)=>new T.Vector2(c*e-s*n,-29-s*e-c*n);
-  const walls=new Map(), yards=[], balconies=[];
+  const walls=new Map(), yards=[], facades=[];
   // Sweep a masonry profile up a closed outline. Shared corners keep the additions in the house batch.
   // Vertical faces use wall shade, horizontal caps use the roof colour channels.
   function masonry(outline,profile,kind) {
@@ -4725,8 +4740,8 @@ function* village(T,spot,coast,light,load,redraw) {
           const first=walls.get(key);
           if(first===undefined) walls.set(key,i);
           else for(const wall of [first,i]) uv[2*wall+2]=uv[2*wall+4]=0;
-          if(span>=2 && roof-Math.max(last,heights[j])>=5.8 && mid.length()<490 && side*(p.x-prev.x)>.65*p.distanceTo(prev))
-            balconies.push({i,prev,p,side,roof,house,foot});
+          if(span>=1 && mid.length()<490 && side*(p.x-prev.x)>.35*p.distanceTo(prev))
+            facades.push({i,prev,p,side,roof,house,foot,span,grade,last});
         }
         prev=p;last=heights[j];
       }
@@ -4736,13 +4751,42 @@ function* village(T,spot,coast,light,load,redraw) {
       draw(ring,'#ff0000',-size,false);
     }
   }
-  // Wait for both sides of party walls to be known before projecting sea-facing balconies.
-  for(const [j,b] of balconies.entries()) {
+  // Wait for both sides of party walls to be known before projecting sea-facing balconies and trim.
+  for(const [j,b] of facades.entries()) {
     if(j%32===0) yield;
     const {i,prev,p,side,roof}=b;
     if(!uv[2*i+2]) continue;
     house=b.house;
     const along=p.clone().sub(prev).normalize(), out=new T.Vector2(side*along.y,-side*along.x);
+    const width=prev.distanceTo(p), bay=width/b.span;
+    // Match the window grid on the plaster. The awning has a sloping sheet and a hanging valance.
+    function ledge(left,right,y,reach,awning) {
+      const k=pos.length/3;
+      const drop=awning ? reach*.32 : 0;
+      for(const [t,h] of [[0,0],[reach,drop],[reach,drop+(awning ? .22 : .12)],[0,.12]]) {
+        for(const x of [left,right]) {
+          const u=prev.x+x*along.x+t*out.x, v=prev.y+x*along.y+t*out.y;
+          if(awning) vertex(u,y-h,v,[1,-10,-1],(x-left)/.36,h);
+          else vertex(u,y-h,v,[1,-9,.94],.90,.82);
+        }
+        if(awning && t===reach && h>drop) break;
+      }
+      for(let q=k;q<k+(awning ? 4 : 6);q+=2) ix.push(q,q+1,q+2,q+2,q+1,q+3);
+      if(!awning) for(const q of [k,k+1]) ix.push(q,q+2,q+4,q,q+4,q+6);
+    }
+    if(prev.length()<360) {
+      ledge(.06,width-.06,roof-.03,.24+.16*house,false);
+      for(let w=0;w<b.span;w++) {
+        const centre=(w+.5)*bay, clearance=roof-b.last+b.grade*(w+.5)-.20*Math.abs(b.grade);
+        for(let row=0;row+2.57<=clearance;row+=3) {
+          const half=bay*.26;
+          if(clearance-row>3.41) ledge(centre-half,centre+half,roof-row-2.24,.20,false);
+          if(house>.62 && hashed(w+house)>.32 && row===0)
+            ledge(centre-half,centre+half,roof-row-.46,1.1,true);
+        }
+      }
+    }
+    if(b.span<2 || house>.82) continue;
     const a=prev.clone().addScaledVector(along,.55), z=p.clone().addScaledVector(along,-.55);
     const depth=.95+.45*house;
     const outline=[[a,1,0],[a,1,depth],[z,-1,depth],[z,-1,0]].map(([q,d,t])=>
@@ -4828,7 +4872,7 @@ function* village(T,spot,coast,light,load,redraw) {
           vec3 trimmed=band<.34 ? vec3(.23,.42,.66) : band<.56 ? vec3(.86,.66,.25) : band<.72 ? vec3(.55,.54,.52) : base;
           base=mix(base,trimmed,(1.-smoothstep(.50,.54,paint.a))*step(-.3,paint.a)*step(-8.,paint.g));
         }
-        if(roof && (paint.z>0. || mapped>0.)) {
+        if(roof && paint.z>=0. && (paint.z>0. || mapped>0.)) {
           float clay=1.;
           if(paint.z>0.) {
             base=mix(vec3(.75,.395,.245),photoTone(vec3(paint.z,wall)),.72);
@@ -4852,7 +4896,7 @@ function* village(T,spot,coast,light,load,redraw) {
         }
         vec3 lit=base*daylight((vec3(.49,.53,.59)+.24*abs(n.y))*sceneTint[6],vec3(.76,.65,.52),directSun*(visible*max(0.,dot(n,sunDir))+(roof ? 0. : .17)),n.y,.20,1.);
         lit*=mix(.54,1.,smoothstep(-.15,1.8,paint.a));
-        if(!roof) {
+        if(!roof && paint.g>-8.) {
           vec2 cell=fract(wall), d=abs(cell-.5), width=fwidth(wall);
           vec2 aa=clamp(.5*width,vec2(.005),vec2(.27));
           float far=max(width.x,width.y);
@@ -4860,25 +4904,32 @@ function* village(T,spot,coast,light,load,redraw) {
           float clearance=paint.g+paint.b*(floor(wall.x)+.5)-.20*abs(paint.b);
           float sill=clearance-3.*(floor(wall.y)+.75);
           float row=step(.32,sill)*(1.-smoothstep(.42,.88,far));
-          vec2 trim=strip(vec2(.201,.258),d,aa);
-          vec2 glazing=strip(vec2(.16,.216),d,aa);
+          float id=floor(wall.x)+17.*floor(wall.y);
+          float wide=.135+.075*pick(13.);
+          vec2 trim=strip(vec2(wide+.042,.258),d,aa);
+          vec2 glazing=strip(vec2(wide,.216),d,aa);
           float pane=glazing.x*glazing.y;
           float mullion=strip(vec2(.012),d,aa).x;
           float lintel=smoothstep(.23-aa.y,.23+aa.y,d.y);
           vec3 view=normalize(cameraPosition-point);
           float edge=1.-abs(dot(view,n));
-          vec3 glass=mix(vec3(.089,.14,.17),vec3(.48,.63,.72),.15+.72*edge*edge);
+          vec3 glass=mix(vec3(.055,.095,.13),vec3(.57,.69,.76),.09+.60*edge*edge+.24*pick(id+.6));
+          float curtain=smoothstep(.08,.16,d.x+.10*pick(id+.8)) * step(.54,pick(id+.4));
+          glass=mix(glass,lit*.84,curtain*.75);
           float shade=1.-smoothstep(.29,.44,cell.y);
           float sillLight=smoothstep(.7-aa.y,.7+aa.y,cell.y);
           glass*=.83+.31*cell.y-.34*detail*shade;
-          vec3 surround=lit*(.77+detail*(.52*sillLight-.23*lintel*(1.-sillLight)));
+          vec3 joinery=woodwork(pick(3.));
+          vec3 surround=lit*mix(vec3(1.),joinery,step(.55,pick(5.)))*(.85+detail*(.52*sillLight-.38*lintel*(1.-sillLight)));
           vec3 window=mix(surround,glass,pane*(1.-.8*detail*mullion));
-          float id=floor(wall.x)+17.*floor(wall.y), shut=step(pick(id+.3),.22);
-          vec3 slats=lit*mix(vec3(.30,.42,.36),vec3(.42,.30,.22),step(.5,pick(3.)))*(.8+.25*cos(75.*cell.y)*detail);
+          float shut=step(pick(id+.3),.22);
+          vec3 slats=lit*joinery*(.85+.23*cos(75.*cell.y)*(1.-smoothstep(.025,.09,width.y)));
           window=mix(window,slats,shut*pane);
           float dusk=1.-smoothstep(.03,.13,sunDir.y);
           window+=vec3(1.15,.74,.36)*(1.-shut)*pane*dusk*step(pick(id+.7),.42)/max(.3,sceneTint[0].x);
-          float door=step(clearance,3.4)*step(.32,clearance)*step(pick(id+.1),.24)*step(-8.,paint.g);
+          float door=step(2.25,mod(clearance-.41,3.)+.41)*step(pick(floor(wall.x)+.1),.24)*step(paint.a,2.31);
+          vec2 shutter=strip(vec2(.074,.228),vec2(abs(d.x-wide-.13),d.y),aa);
+          lit=mix(lit,slats,shutter.x*shutter.y*row*(1.-door)*(1.-shut)*step(.41,pick(7.)));
           lit=mix(lit,window,row*trim.x*trim.y*(1.-door));
           vec3 wood=woodwork(pick(id+.5));
           float leaf=(1.-smoothstep(.145-aa.x,.145+aa.x,d.x))*(1.-smoothstep(2.08,2.14,paint.a))*step(.02,paint.a);
@@ -4886,6 +4937,11 @@ function* village(T,spot,coast,light,load,redraw) {
           lit=mix(lit,mix(lit*.82,lit*wood,leaf),door*frame*(1.-smoothstep(.42,.88,far)));
           float ledge=1.-smoothstep(.01,.048+aa.y,abs(wall.y-.063));
           lit*=1.+detail*(.16*(1.-smoothstep(.015,.054,wall.y))-.53*ledge);
+        }
+        if(paint.g< -9.5 && paint.z<0.) {
+          float stripe=.5+.5*cos(6.283185*wall.x)*(1.-smoothstep(.17,.50,fwidth(wall.x)));
+          lit=daylight(vec3(.54,.56,.60)*sceneTint[6],vec3(.76,.65,.52),directSun*visible*max(0.,dot(n,sunDir)),n.y,.20,1.)
+             *mix(woodwork(pick(3.)),vec3(.94,.90,.78),smoothstep(.24,.72,stripe));
         }
         gl_FragColor=vec4(air(lit,point,1.),1.);
       }`
