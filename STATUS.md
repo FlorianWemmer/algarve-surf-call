@@ -5,28 +5,28 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:34 | 215 GB | 22 %, 28 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:34 | 214 GB | 0 %, 24 % | working |
 
-## Running (6)
+## Running (7)
 
-- **000-0102-strip-6** 6 of 6, pictures, since 13:32, mac-metal-ae13
-- **0102-crater-close** 10 of 16, pictures, since 13:32, mac-metal-ae13
-- **0102-shade-e1** 11 of 31, pictures, since 13:32, mac-metal-ae13
+- **0102-crater-close** 16 of 16, pictures, since 13:32, mac-metal-ae13
+- **0102-shade-e1** 21 of 31, pictures, since 13:32, mac-metal-ae13
 - **0102-striplip-2** 5 of 6, pictures, since 13:32, mac-metal-ae13
-- **0102-crater-ground** 2 of 6, pictures, since 13:32, mac-metal-ae13
-- **0102-smooth-probe** 0 of 4, pictures, since 13:33, mac-metal-ae13
+- **0102-crater-ground** 6 of 6, shaders, since 13:32, mac-metal-ae13
+- **0102-smooth-probe** 1 of 4, pictures, since 13:33, mac-metal-ae13
+- **0102-sealight-water-side** 5 of 6, pictures, since 13:34, mac-metal-ae13
+- **0102-sealight-water-sun** 0 of 6, pictures, since 13:34, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (3), in order
 
-1. 0102-sealight-water-judge: 2 pictures
-2. 0102-veil-t6: 36 pictures
-3. 0102-sealight-water-side: 4 pictures
-4. 0102-sealight-water-sun: 4 pictures
-5. c2-check: check
+1. 0102-veil-t6: 36 pictures
+2. 0102-sealight-water-judge: 2 pictures
+3. c2-check: check
 
 ## Pictures going up
 
-- 0102-foam-through-film2: 52 of 67 parts
+- 000-0102-strip-6: 0 of 1 parts
+- 0102-foam-through-film2: 63 of 67 parts
 - 0102-wedge-one-main-fp: 0 of 96 parts
 - 0102-foam-through-check2: 0 of 1 parts
 - 0102-foam-through-gate2: 0 of 8 parts
@@ -66,6 +66,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-strip-6 | 01-02 13:34 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.0 s | not yet |
 | 0102-veil-film2 | 01-02 13:33 | 4 s | run.js rc=2, no results.json: run.js: two jobs write the same out: arrifana-close.png, amado-above.png | not yet |
 | 0102-sealight-water-beach | 01-02 13:33 | 75 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.4 s | not yet |
 | 0102-veil-t5 | 01-02 13:32 | 0 s | withdrawn before it started | not yet |
@@ -75,4 +76,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-sealight-q12 | 01-02 13:30 | 55 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s | not yet |
 | 0102-sealight-q11 | 01-02 13:30 | 41 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 5.8 s | not yet |
 | 0102-striplip-1 | 01-02 13:29 | 21 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 6.1 s | not yet |
-| 0102-wedge-one-today-c | 01-02 13:29 | 32 s | run.js rc=1 (results.json written; see logs/) | not yet |
