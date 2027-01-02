@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:41:09Z",
- "disk_free_gb": 114,
+ "updated": "2027-01-02T10:41:43Z",
+ "disk_free_gb": 113,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:41:09Z",
-   "free_gb": 114,
-   "gpu_now": 65,
-   "gpu_10min": 37,
+   "beat": "2027-01-02T10:41:43Z",
+   "free_gb": 113,
+   "gpu_now": 66,
+   "gpu_10min": 38,
    "hold": null
   }
  ],
@@ -25,26 +25,6 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-wedge-labs2",
-   "since": "2027-01-02T10:28:03Z",
-   "stage": "commit",
-   "done": 51,
-   "total": 51,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-tools-films",
-   "since": "2027-01-02T10:30:25Z",
-   "stage": "commit",
-   "done": 3,
-   "total": 3,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-closeout-wavecheck-base",
    "since": "2027-01-02T10:40:11Z",
    "stage": "wavecheck",
@@ -53,31 +33,29 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
+  },
   {
    "id": "0102-crater-base2",
-   "kind": "pictures",
+   "since": "2027-01-02T10:41:17Z",
+   "stage": "pictures",
+   "done": 14,
    "total": 15,
-   "pictures": 9,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   },
   {
    "id": "0102-crater-film",
-   "kind": "pictures",
+   "since": "2027-01-02T10:41:27Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 5,
-   "pictures": 4,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [
   {
    "id": "0102-lip-base-ats",
    "kind": "other",
@@ -112,8 +90,45 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-wedge-labs2",
+   "up": 6,
+   "parts": 33,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-tools-films",
+   "up": 7,
+   "parts": 60,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T10:41:22Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 799,
+   "ok": 37,
+   "total": 51,
+   "result": "37/51 ok, JOBS 6, adapter apple/metal-3",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 33,
+   "uploaded": false,
+   "id": "0102-wedge-labs2"
+  },
+  {
+   "at": "2027-01-02T10:41:13Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 649,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 6, adapter apple/metal-3, render mean 67.2 s",
+   "failed": null,
+   "parts": 60,
+   "uploaded": false,
+   "id": "0102-tools-films"
+  },
   {
    "at": "2027-01-02T10:40:10Z",
    "worker": "mac-metal-ae13",
@@ -607,32 +622,6 @@
    "uploaded": true,
    "commit": "3aed2ae6b1c640ae2aa2ddee15c667b10a7cedfc",
    "id": "000-0-0-004308-xl-sea-face-chop4"
-  },
-  {
-   "at": "2027-01-02T00:47:34Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 449,
-   "ok": 43,
-   "total": 43,
-   "result": "43/43 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
-   "failed": null,
-   "parts": 7,
-   "uploaded": true,
-   "commit": "69774e5e5ea8650e1bbac3a58d1c9b04086fa51a",
-   "id": "007dn-holes-proof"
-  },
-  {
-   "at": "2027-01-02T00:47:28Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 524,
-   "ok": 21,
-   "total": 21,
-   "result": "21/21 ok, JOBS 6, adapter apple/metal-3, render mean 12.4 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "4a8918af17e60f4c5f004e94e805b3b58b5e95c1",
-   "id": "000-2345-rise-f2"
   }
  ]
 }

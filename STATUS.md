@@ -5,31 +5,32 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:41 | 114 GB | 65 %, 37 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 10:41 | 113 GB | 66 %, 38 % | working |
 
 ## Running (4)
 
 - **0102-wedge-films** 43 of 43, pictures, since 10:24, mac-metal-ae13
-- **0102-wedge-labs2** 51 of 51, commit, since 10:28, mac-metal-ae13
-- **0102-tools-films** 3 of 3, commit, since 10:30, mac-metal-ae13
 - **0102-closeout-wavecheck-base** wavecheck, since 10:40, mac-metal-ae13
+- **0102-crater-base2** 14 of 15, pictures, since 10:41, mac-metal-ae13
+- **0102-crater-film** 0 of 5, pictures, since 10:41, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (3), in order
 
-1. 0102-crater-base2: 9 pictures
-2. 0102-crater-film: 4 pictures
-3. 0102-lip-base-ats: other
-4. 0102-lip-zoom: 18 pictures
-5. 0102-sealight-diag2: 78 pictures LARGE
+1. 0102-lip-base-ats: other
+2. 0102-lip-zoom: 18 pictures
+3. 0102-sealight-diag2: 78 pictures LARGE
 
 ## Pictures going up
 
-All up.
+- 0102-wedge-labs2: 6 of 33 parts
+- 0102-tools-films: 7 of 60 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-wedge-labs2 | 01-02 10:41 | 13 min | run.js rc=1 (results.json written; see logs/) | not yet |
+| 0102-tools-films | 01-02 10:41 | 10 min | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 67.2 s | not yet |
 | 0102-sealight-diag1 | 01-02 10:40 | 11 min | 103/103 ok, JOBS 6, adapter apple/metal-3, render mean 10.0 s | yes |
 | 0102-closeout-base-film | 01-02 10:40 | 5 min | 3/3 ok, JOBS 6, adapter apple/metal-3, render mean 25.1 s | yes |
 | 0102-foam-try1 | 01-02 10:38 | 8 min | 100/100 ok, JOBS 6, adapter apple/metal-3, render mean 5.2 s | yes |
@@ -38,5 +39,3 @@ All up.
 | 0102-wedge-labs | 01-02 10:28 | 4 min | run.js rc=1 (results.json written; see logs/) | yes |
 | 0102-foam-parts0 | 01-02 10:27 | 2 min | 36/36 ok, JOBS 6, adapter apple/metal-3, render mean 6.5 s | yes |
 | 0102-lip-base | 01-02 10:24 | 60 s | 28/28 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s | yes |
-| 0102-crater-base | 01-02 10:23 | 17 s | 10/10 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |
-| 0102-base-gate | 01-02 10:21 | 47 s | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |

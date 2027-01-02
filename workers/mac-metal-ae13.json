@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:41:09Z",
- "free_gb": 114,
- "gpu_now": 65,
- "gpu_10min": 37,
+ "beat": "2027-01-02T10:41:43Z",
+ "free_gb": 113,
+ "gpu_now": 66,
+ "gpu_10min": 38,
  "hold": null,
  "running": [
   {
@@ -18,24 +18,6 @@
    "exclusive": false
   },
   {
-   "id": "0102-wedge-labs2",
-   "since": "2027-01-02T10:28:03Z",
-   "stage": "commit",
-   "done": 51,
-   "total": 51,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-tools-films",
-   "since": "2027-01-02T10:30:25Z",
-   "stage": "commit",
-   "done": 3,
-   "total": 3,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-closeout-wavecheck-base",
    "since": "2027-01-02T10:40:11Z",
    "stage": "wavecheck",
@@ -43,8 +25,37 @@
    "total": 0,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "0102-crater-base2",
+   "since": "2027-01-02T10:41:17Z",
+   "stage": "pictures",
+   "done": 14,
+   "total": 15,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-film",
+   "since": "2027-01-02T10:41:27Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-wedge-labs2",
+   "up": 6,
+   "parts": 33
+  },
+  {
+   "id": "0102-tools-films",
+   "up": 7,
+   "parts": 60
+  }
+ ],
  "upload_trouble": null
 }
