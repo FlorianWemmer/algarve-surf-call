@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:50:13Z",
- "free_gb": 130,
- "gpu_now": 57,
- "gpu_10min": 55,
+ "beat": "2027-01-02T00:50:50Z",
+ "free_gb": 129,
+ "gpu_now": 81,
+ "gpu_10min": 57,
  "hold": null,
  "running": [
   {
@@ -20,7 +20,7 @@
   {
    "id": "000-0-1-0042-early-gd",
    "since": "2027-01-02T00:47:31Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 92,
    "total": 92,
    "large": true,
@@ -48,7 +48,7 @@
    "id": "000-0-1-0050-field-rhythm2",
    "since": "2027-01-02T00:48:36Z",
    "stage": "pictures",
-   "done": 14,
+   "done": 73,
    "total": 87,
    "large": true,
    "exclusive": false
@@ -66,7 +66,7 @@
  "uploading": [
   {
    "id": "000-2335-peel-sections-gate",
-   "up": 4,
+   "up": 15,
    "parts": 60
   }
  ],
