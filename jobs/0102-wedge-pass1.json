@@ -1,0 +1,83 @@
+{
+ "note": "next6 0a24559e: where a wave goes from no lip to throwing along its crest, two beaches",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "dec3c0ae3aba03db65ab7a229c9f73274c87575e",
+   "keep": true
+  },
+  {
+   "name": "arrifana-front",
+   "build": "dec3c0ae3aba03db65ab7a229c9f73274c87575e",
+   "route": "arrifana?h=16&life=1&log=1&hold=80,1,32&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 54,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "pass/arrifana-front.png"
+  },
+  {
+   "name": "arrifana-side",
+   "build": "dec3c0ae3aba03db65ab7a229c9f73274c87575e",
+   "route": "arrifana?h=16&life=1&log=1&hold=80,1,32&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 54,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "pass/arrifana-side.png"
+  },
+  {
+   "name": "carrapateira-front",
+   "build": "dec3c0ae3aba03db65ab7a229c9f73274c87575e",
+   "route": "carrapateira-left?h=9&life=1&log=1&hold=92,1,38&eye=front",
+   "clock": "2027-01-01T09:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 54,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "pass/carrapateira-front.png"
+  },
+  {
+   "name": "carrapateira-side",
+   "build": "dec3c0ae3aba03db65ab7a229c9f73274c87575e",
+   "route": "carrapateira-left?h=9&life=1&log=1&hold=92,1,38&eye=side",
+   "clock": "2027-01-01T09:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 54,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "pass/carrapateira-side.png"
+  }
+ ]
+}
