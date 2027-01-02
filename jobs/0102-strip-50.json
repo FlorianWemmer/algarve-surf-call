@@ -1,0 +1,192 @@
+{
+ "note": "Strip: the landed lip's end at three beaches, 1.0 to 2.2 s, bare and by distance to the edge",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "dpr": 2,
+  "size": "390x844",
+  "clock": "2027-01-01T15:00"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tm",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "keep": true
+  },
+  {
+   "name": "zavial-side-bare",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "zavial-point?h=15&life=1&white=0&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "hide": "heap,spray,riders,people",
+   "film": {
+    "frames": 11,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/zavial-side-bare.png"
+  },
+  {
+   "name": "zavial-side-rows",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "route": "zavial-point?h=15&life=1&white=0&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 11,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/zavial-side-rows.png"
+  },
+  {
+   "name": "zavial-front-bare",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "zavial-point?h=15&life=1&white=0&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "hide": "heap,spray,riders,people",
+   "film": {
+    "frames": 11,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/zavial-front-bare.png"
+  },
+  {
+   "name": "zavial-front-rows",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "route": "zavial-point?h=15&life=1&white=0&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 11,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/zavial-front-rows.png"
+  },
+  {
+   "name": "tonel-side-bare",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "tonel?h=16&life=1&white=0&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "hide": "heap,spray,riders,people",
+   "film": {
+    "frames": 11,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/tonel-side-bare.png"
+  },
+  {
+   "name": "tonel-side-rows",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "route": "tonel?h=16&life=1&white=0&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 11,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/tonel-side-rows.png"
+  },
+  {
+   "name": "tonel-front-bare",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "tonel?h=16&life=1&white=0&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "hide": "heap,spray,riders,people",
+   "film": {
+    "frames": 11,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/tonel-front-bare.png"
+  },
+  {
+   "name": "tonel-front-rows",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "route": "tonel?h=16&life=1&white=0&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 11,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/tonel-front-rows.png"
+  },
+  {
+   "name": "arrifana-side-bare",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&white=0&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "heap,spray,riders,people",
+   "film": {
+    "frames": 11,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/arrifana-side-bare.png"
+  },
+  {
+   "name": "arrifana-side-rows",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "route": "arrifana?h=11&life=1&white=0&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 11,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/arrifana-side-rows.png"
+  },
+  {
+   "name": "arrifana-front-bare",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&white=0&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "heap,spray,riders,people",
+   "film": {
+    "frames": 11,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/arrifana-front-bare.png"
+  },
+  {
+   "name": "arrifana-front-rows",
+   "build": "origin/gpu/0102-one-strip-rows",
+   "route": "arrifana?h=11&life=1&white=0&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 11,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/arrifana-front-rows.png"
+  }
+ ]
+}
