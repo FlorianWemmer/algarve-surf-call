@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:04:35Z",
- "free_gb": 148,
- "gpu_now": 38,
+ "beat": "2027-01-02T00:05:18Z",
+ "free_gb": 147,
+ "gpu_now": 32,
  "gpu_10min": 53,
  "hold": null,
  "running": [
-  {
-   "id": "000-0-1-2350-shoulder-rise",
-   "since": "2027-01-01T23:53:30Z",
-   "stage": "commit",
-   "done": 42,
-   "total": 42,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "000-0-1-2355-early-approach",
    "since": "2027-01-01T23:58:43Z",
@@ -48,7 +39,7 @@
    "id": "000-0-2300-shoulder-cuts2",
    "since": "2027-01-02T00:03:28Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 9,
    "total": 31,
    "large": false,
    "exclusive": false
@@ -57,21 +48,30 @@
    "id": "000-0005-barrel-ref-main00",
    "since": "2027-01-02T00:04:11Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 15,
    "total": 20,
    "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-2221-lcol-g",
+   "since": "2027-01-02T00:05:09Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 94,
+   "large": true,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0-1-2331-foamlook-grazing",
-   "up": 11,
-   "parts": 18
+   "id": "000-0-1-2350-shoulder-rise",
+   "up": 0,
+   "parts": 24
   },
   {
    "id": "000-0-1-2351-ride-films-after",
-   "up": 0,
+   "up": 1,
    "parts": 5
   },
   {
