@@ -900,6 +900,9 @@ function barTexture(T) {
 }
 function waveUniforms(T) {
   return {face:{value:0},tide:{value:0},k:{value:0},omega:{value:0},
+          // How much sand powerful waves over shallow sand stir into their curl, lip landing and first white (&sd=, 0 to 1),
+          // and how much of it the whole curl under a thrown lip and the water a bore crossed take (&sw=, 0 to 1).
+          sandK:{value:new T.Vector4(+(/[?&]sd=([0-9.]+)/.exec(globalThis.location?.hash ?? '')?.[1] ?? 1),+(/[?&]sw=([0-9.]+)/.exec(globalThis.location?.hash ?? '')?.[1] ?? .5),0,0)},
           closing:{value:0},pitching:{value:0},halfWidth:{value:0},uneven:{value:0},crestSeed:{value:new T.Vector4()},peelGain:{value:.065},sectionBands:{value:1},
           shoulderEase:{value:new T.Vector4(shoulderEase.near,shoulderEase.far,shoulderEase.lean,shoulderEase.gather)},
           setPlan:{value:new Float32Array(22)},setHeights:{value:new Float32Array(40)},
@@ -4429,6 +4432,7 @@ uniform vec2 shoreRange;
 uniform mat4 shoreMatrix;
 uniform float shoreWeight, riderWeight;
 #ifndef JET
+uniform vec4 sandK;
 uniform sampler2D sunkView;
 uniform float sunkWeight;
 // What lies at most a few metres under the surface at this place of the picture: in rgb the share of its light that
@@ -5535,6 +5539,27 @@ void main(){
   }
 #endif
   float coarse=fwidth(older)+2.*fwidth(left_.r)+fwidth(left_.g);
+#ifdef JET
+#else
+  // Sand in the wave (wave-pictures section 5): a powerful wave breaking over shallow sand stirs it up, and the water of
+  // its curl, of the lip's landing and of its first white turns tan, darkest in the curl, lighter in the shallows. Power as
+  // the profile's (face squared times period: from waist high at 12 s to overhead), shallow where the still water is under
+  // one to 2.4 faces deep. Only where it breaks: the curl (the lip's white share on the face), the landing, and the fresh
+  // white of a bore; the water behind the wave and a wave spilling over deep water stay clear. Against the clear face
+  // beside it (L* 45, a* -13, b* -2): a* -1, b* +12 at full sand, where the photos' sandy water is a* -1.7, b* 14 and the
+  // thin green face a* -11.7 (the green goes, not only yellow added). The colour is the bed's sand (vec3(1.,.88,.57), the
+  // same as the bed seen through the water) at the water's own brightness. The water only, before its foam: the photos'
+  // white stays nearly white (below). None over rock (the same test as bare).
+  float sand=sandK.x*smoothstep(8.,40.,face*face*6.2831853/max(omega,.05))*(1.-smoothstep(1.,2.4,depth/max(.3,face)))
+    *(1.-smoothstep(-3.09,-2.8,cap))
+    *clamp(max(max(1.3*impactFoam,1.6*crest.y*wall),max(left_.r*smoothstep(.3,.9,crest.z),
+    // The whole curl under a thrown lip (the throw share), and the water a bore crossed until its sand settles (the
+    // field's age 4 to 12 s), at half (sw .5): at sw 1 the curl was a dark olive patch with an edge, a stain more than
+    // sandy water (phone Amado and Tonel, dL -4 to -5), and Amado's inside b* +18 (close, 1 Jan 2027). At .5 the
+    // inside is b* +3 to +5 over clear water b* -5 to -10, the Porto Covo shallows' +5 (a* -5), the white b* under +8.
+    sandK.y*max(wall*lipHood,smoothstep(.02,.25,left_.r+left_.g)*(1.-smoothstep(4.,12.,left_.b))))),0.,1.);
+  c=mix(c,dot(c,vec3(.2126,.7152,.0722))*vec3(1.133,.997,.646)*mix(1.08,.82,wall),sand);
+#endif
   if(!bare){
     // Patches of three sizes, drawn out along the way of the waves, each turned a little,
     // or old foam gathers on the square lattice of the noise.
@@ -5918,6 +5943,13 @@ void main(){
 #endif
     }
   }
+#ifdef JET
+#else
+  // Its foam only greys a little toward the sand: in the photos white water over L* 80 is b* +4 where the water under
+  // L* 45 is +11 (the brown backwash, the sand-filled lip on the beach). Tinted over its foam, the whole inside was tan
+  // (sd 1, close Amado, 1 Jan 2027: b* +23), no longer white.
+  c=mix(c,dot(c,vec3(.2126,.7152,.0722))*vec3(1.133,.997,.646),.2*sand*cover);
+#endif
 #ifndef JET
   // Work in the board's undisplaced coordinates so both rails follow
   // the moving face, even where it folds over in world space.
