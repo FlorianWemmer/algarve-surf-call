@@ -1,0 +1,329 @@
+{
+ "note": "One body, version sheet, first cuts: level throw with the old wall, against main dc9a8766",
+ "jobs": [
+  {
+   "type": "lab",
+   "build": "c94516842c9f6f46a5b0321e7449470280ab0ee4",
+   "name": "lab-main-arr+0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "0",
+    "XR": "15",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "c94516842c9f6f46a5b0321e7449470280ab0ee4",
+   "name": "lab-main-arr-6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "-6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "c94516842c9f6f46a5b0321e7449470280ab0ee4",
+   "name": "lab-main-arr+6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "c94516842c9f6f46a5b0321e7449470280ab0ee4",
+   "name": "lab-main-ama+0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "0",
+    "XR": "15",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "c94516842c9f6f46a5b0321e7449470280ab0ee4",
+   "name": "lab-main-ama-6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "-6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "c94516842c9f6f46a5b0321e7449470280ab0ee4",
+   "name": "lab-main-ama+6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/main/ama+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "c94516842c9f6f46a5b0321e7449470280ab0ee4",
+   "name": "lab-main-zav+0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/main/zav+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "0",
+    "XR": "15",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "c94516842c9f6f46a5b0321e7449470280ab0ee4",
+   "name": "lab-main-zav-6",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/main/zav-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "-6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "c94516842c9f6f46a5b0321e7449470280ab0ee4",
+   "name": "lab-main-zav+6",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/main/zav+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "066c262ee2a505de9de07e2dc82ccca7a269324f",
+   "name": "lab-sheet-arr+0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/sheet/arr+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "0",
+    "XR": "15",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "066c262ee2a505de9de07e2dc82ccca7a269324f",
+   "name": "lab-sheet-arr-6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/sheet/arr-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "-6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "066c262ee2a505de9de07e2dc82ccca7a269324f",
+   "name": "lab-sheet-arr+6",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/sheet/arr+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "066c262ee2a505de9de07e2dc82ccca7a269324f",
+   "name": "lab-sheet-ama+0",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/sheet/ama+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "0",
+    "XR": "15",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "066c262ee2a505de9de07e2dc82ccca7a269324f",
+   "name": "lab-sheet-ama-6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/sheet/ama-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "-6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "066c262ee2a505de9de07e2dc82ccca7a269324f",
+   "name": "lab-sheet-ama+6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "out": "lab/sheet/ama+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "066c262ee2a505de9de07e2dc82ccca7a269324f",
+   "name": "lab-sheet-zav+0",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/sheet/zav+0",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "0",
+    "XR": "15",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "066c262ee2a505de9de07e2dc82ccca7a269324f",
+   "name": "lab-sheet-zav-6",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/sheet/zav-6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "-6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "066c262ee2a505de9de07e2dc82ccca7a269324f",
+   "name": "lab-sheet-zav+6",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "out": "lab/sheet/zav+6",
+   "env": {
+    "BUILD": "fine",
+    "NOB": "1",
+    "TN": "-0.6,-0.3,0,0.15,0.25,0.35,0.5,0.65,0.8,0.95,1.1,1.3,1.7,2.3",
+    "XCUT": "6",
+    "XR": "1.5",
+    "SIDE": "720x405",
+    "SLAB": "0.8",
+    "TILES": "1"
+   }
+  }
+ ]
+}
