@@ -1,0 +1,283 @@
+{
+ "note": "Wedge: the last 0.6 s before the throw every 50 ms, close and on the phone, main and the commit before 38bdc454",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "keep": true
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-arrifana-close",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -2.7,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "main/arrifana-close.png",
+   "size": "1280x720",
+   "dpr": 2,
+   "zoom": "430,312,1,0",
+   "frames": 6
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-arrifana-phone",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -2.7,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "main/arrifana-phone.png",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-amado-close",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.8,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "main/amado-close.png",
+   "size": "1280x720",
+   "dpr": 2,
+   "zoom": "645,300,2,0",
+   "frames": 6
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-amado-phone",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.8,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "main/amado-phone.png",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-zavial-close",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "main/zavial-close.png",
+   "size": "1280x720",
+   "dpr": 2,
+   "zoom": "500,300,1,0",
+   "frames": 6
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-zavial-phone",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "main/zavial-phone.png",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-zavial4-close",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -4.6,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "main/zavial4-close.png",
+   "size": "1280x720",
+   "dpr": 2,
+   "zoom": "500,300,1,0",
+   "frames": 6
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-zavial4-phone",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": -4.6,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "main/zavial4-phone.png",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-tonel-close",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -4.9,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "main/tonel-close.png",
+   "size": "1280x720",
+   "dpr": 2,
+   "zoom": "430,310,1,0",
+   "frames": 6
+  },
+  {
+   "build": "9b8b77846e242c6b791252fd85272135b7f7eea7",
+   "name": "main-tonel-phone",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -4.9,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "main/tonel-phone.png",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2
+  },
+  {
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "name": "before-arrifana-close",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -2.7,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "before/arrifana-close.png",
+   "size": "1280x720",
+   "dpr": 2,
+   "zoom": "430,312,1,0",
+   "frames": 6
+  },
+  {
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "name": "before-arrifana-phone",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -2.7,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "before/arrifana-phone.png",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2
+  },
+  {
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "name": "before-amado-close",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.8,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "before/amado-close.png",
+   "size": "1280x720",
+   "dpr": 2,
+   "zoom": "645,300,2,0",
+   "frames": 6
+  },
+  {
+   "build": "577b8fb8f110f0194ef405d92e3a8b281d22a223",
+   "name": "before-amado-phone",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -2.8,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "out": "before/amado-phone.png",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2
+  }
+ ]
+}
