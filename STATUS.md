@@ -1,33 +1,29 @@
 # Render farm
 
-Written 2027-01-02 14:30 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 14:31 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:30 | 198 GB | 57 %, 33 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:31 | 198 GB | 0 %, 22 % | working |
 
-## Running (3)
+## Running (1)
 
-- **0102-one-white8** 4 of 4, pictures, since 14:29, mac-metal-ae13
-- **0102-power-body2** 1 of 13, pictures, since 14:29, mac-metal-ae13
-- **0102-sealight-dark1** 10 of 10, shaders, since 14:29, mac-metal-ae13
+- **000-gate-fc66d7659c** gate, since 14:31, mac-metal-ae13, exclusive
 
-## Waiting (8), in order
+## Waiting (7), in order
 
-1. 000-gate-fc66d7659c: gate, exclusive
-2. 0102-shade-still3: 45 pictures
-3. 0102-smooth-body2: 36 pictures
-4. 0102-strip-15b: 5 pictures
-5. 0102-striplip-10: 15 pictures
-6. 0102-wedge-one-base-b: 3 pictures
-7. 0102-crater-gap1: 1 pictures
-8. 0102-smooth-move1: 8 pictures
+1. 0102-shade-still3: 45 pictures
+2. 0102-smooth-body2: 36 pictures
+3. 0102-strip-15b: 5 pictures
+4. 0102-striplip-10: 15 pictures
+5. 0102-wedge-one-base-b: 3 pictures
+6. 0102-crater-gap1: 1 pictures
+7. 0102-smooth-move1: 8 pictures
 
 ## Pictures going up
 
-- 000-0102-strip-15: 0 of 1 parts
-- 0102-crater-body3: 4 of 32 parts
+- 0102-crater-body3: 20 of 32 parts
 - 0102-shade-s2: 0 of 9 parts
 - 0102-power-one2: 0 of 1 parts
 - 0102-smooth-base2: 0 of 4 parts
@@ -69,19 +65,22 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-closeout-peel4: 0 of 105 parts
 - 0102-crater-body5: 0 of 32 parts
 - 0102-shade-still2: 0 of 63 parts
+- 0102-sealight-dark1: 0 of 1 parts
+- 0102-one-white8: 0 of 13 parts
+- 0102-power-body2: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0102-strip-15 | 01-02 14:30 | 63 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 12.5 s | not yet |
+| 0102-one-white8 | 01-02 14:31 | 97 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 15.5 s | not yet |
+| 0102-power-body2 | 01-02 14:31 | 97 s | run.js rc=1 (results.json written; see logs/) | not yet |
+| 0102-sealight-dark1 | 01-02 14:30 | 74 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 8.3 s | not yet |
+| 000-0102-strip-15 | 01-02 14:30 | 63 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 12.5 s | yes |
 | 0102-closeout-peel4 | 01-02 14:28 | 113 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 16.2 s | not yet |
 | 0102-shade-still2 | 01-02 14:28 | 4 min | 56/56 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | not yet |
 | 0102-crater-body5 | 01-02 14:27 | 2 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s; check: gpu/0102-one-body NOT ok | not yet |
 | 0102-smooth-lip2 | 01-02 14:27 | 3 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 6.6 s | not yet |
 | 0102-sealight-net1 | 01-02 14:26 | 61 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s | not yet |
 | 0102-strip-14b | 01-02 14:25 | 4 min | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-crater-tally3 | 01-02 14:25 | 108 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s | not yet |
-| 0102-crater-band | 01-02 14:24 | 78 s | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-one-white7 | 01-02 14:23 | 80 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.5 s | not yet |

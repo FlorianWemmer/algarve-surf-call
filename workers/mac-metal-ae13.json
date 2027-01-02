@@ -2,49 +2,26 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T14:30:49Z",
+ "beat": "2027-01-02T14:31:27Z",
  "free_gb": 198,
- "gpu_now": 57,
- "gpu_10min": 33,
+ "gpu_now": 0,
+ "gpu_10min": 22,
  "hold": null,
  "running": [
   {
-   "id": "0102-one-white8",
-   "since": "2027-01-02T14:29:41Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 4,
+   "id": "000-gate-fc66d7659c",
+   "since": "2027-01-02T14:31:23Z",
+   "stage": "gate",
+   "done": 0,
+   "total": 0,
    "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-power-body2",
-   "since": "2027-01-02T14:29:41Z",
-   "stage": "pictures",
-   "done": 1,
-   "total": 13,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sealight-dark1",
-   "since": "2027-01-02T14:29:41Z",
-   "stage": "shaders",
-   "done": 10,
-   "total": 10,
-   "large": false,
-   "exclusive": false
+   "exclusive": true
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-15",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-crater-body3",
-   "up": 4,
+   "up": 20,
    "parts": 32
   },
   {
@@ -251,6 +228,21 @@
    "id": "0102-shade-still2",
    "up": 0,
    "parts": 63
+  },
+  {
+   "id": "0102-sealight-dark1",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-one-white8",
+   "up": 0,
+   "parts": 13
+  },
+  {
+   "id": "0102-power-body2",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
