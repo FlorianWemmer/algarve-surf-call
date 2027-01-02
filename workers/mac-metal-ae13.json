@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:52:42Z",
- "beat": "2027-01-02T13:53:57Z",
+ "beat": "2027-01-02T13:54:32Z",
  "free_gb": 208,
- "gpu_now": 32,
- "gpu_10min": 43,
+ "gpu_now": 34,
+ "gpu_10min": 41,
  "hold": null,
  "running": [
   {
@@ -30,7 +30,7 @@
    "id": "0102-shade-s2",
    "since": "2027-01-02T13:53:40Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-smooth-base2",
    "since": "2027-01-02T13:53:46Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 41,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "0102-striplip-6",
    "since": "2027-01-02T13:53:48Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -56,28 +56,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-wedge-one-today-c",
-   "up": 1,
-   "parts": 3
-  },
-  {
-   "id": "0102-striplip-1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-q11",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-q12",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-shade-d1",
-   "up": 0,
+   "up": 5,
    "parts": 21
   },
   {

@@ -7,5 +7,6 @@
  "result": "16/17 ok, JOBS 5, adapter apple/metal-3",
  "failed": "run.js rc=1 (results.json written; see logs/)",
  "parts": 3,
- "uploaded": false
+ "uploaded": true,
+ "commit": "8e03870cc117a6a12aef431c85b926f58c4df576"
 }
