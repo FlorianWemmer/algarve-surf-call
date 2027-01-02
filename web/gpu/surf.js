@@ -306,8 +306,9 @@ fn stream(p:vec2f)->f32{
   lace*=exp(-dt/life);
   let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
   let clump=lattice(vec2f(p.x*.42,p.y*.30-1.9*sea.time.x))*.6+lattice(vec2f(p.x*1.3+7.,p.y*.9-2.3*sea.time.x))*.4;
-  // The forecast wave lets go in straight sections. Real ones lean and overlap.
-  let lean=vec2f(lattice(vec2f(p.x*.11,p.y*.13+.35*sea.time.x))-.5+.45*(lattice(p*.41+31.)-.5),0.)*9.;
+  // The forecast wave lets go in straight sections with an even front. Real ones lean and overlap, and lobes
+  // run ahead, longer on a higher wave.
+  let lean=vec2f(9.*(lattice(vec2f(p.x*.11,p.y*.13+.35*sea.time.x))-.5+.45*(lattice(p*.41+31.)-.5)),-4.*min(1.5,sea.wind.z)*(clump-.3));
   let born=max(w.y*smoothstep(.2,.9,w.y),textureSampleLevel(waves,soft,uv+lean/sea.frame.zw,0.).y);
   // White builds within about .15 s, as long as a few centimetres of dense bubbles take to turn white, never at once.
   let birth=born*smoothstep(-.15,.55,clump+born-.45);
