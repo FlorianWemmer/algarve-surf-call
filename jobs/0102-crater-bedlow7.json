@@ -1,0 +1,93 @@
+{
+ "note": "Crater: the bed in shallow water at low tide, before and after the merge with main",
+ "jobs": [
+  {
+   "build": "c13f51b40d8e33a1e6797cb5798b8a67dda931a9",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:30",
+   "name": "zavbeach15-1before",
+   "route": "zavial-beach?h=15",
+   "out": "bed/zavbeach15-1before.png"
+  },
+  {
+   "build": "08b64d04c371d8cd71f88682ce2c0c8112b1aab7",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:30",
+   "name": "zavbeach15-2after",
+   "route": "zavial-beach?h=15",
+   "out": "bed/zavbeach15-2after.png"
+  },
+  {
+   "build": "c13f51b40d8e33a1e6797cb5798b8a67dda931a9",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:30",
+   "name": "meia15-1before",
+   "route": "meia-praia?h=15",
+   "out": "bed/meia15-1before.png"
+  },
+  {
+   "build": "08b64d04c371d8cd71f88682ce2c0c8112b1aab7",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:30",
+   "name": "meia15-2after",
+   "route": "meia-praia?h=15",
+   "out": "bed/meia15-2after.png"
+  },
+  {
+   "build": "c13f51b40d8e33a1e6797cb5798b8a67dda931a9",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:30",
+   "name": "luz15-1before",
+   "route": "luz-beach?h=15",
+   "out": "bed/luz15-1before.png"
+  },
+  {
+   "build": "08b64d04c371d8cd71f88682ce2c0c8112b1aab7",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:30",
+   "name": "luz15-2after",
+   "route": "luz-beach?h=15",
+   "out": "bed/luz15-2after.png"
+  },
+  {
+   "build": "c13f51b40d8e33a1e6797cb5798b8a67dda931a9",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:30",
+   "name": "arr15-1before",
+   "route": "arrifana?h=15",
+   "out": "bed/arr15-1before.png"
+  },
+  {
+   "build": "08b64d04c371d8cd71f88682ce2c0c8112b1aab7",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:30",
+   "name": "arr15-2after",
+   "route": "arrifana?h=15",
+   "out": "bed/arr15-2after.png"
+  }
+ ]
+}
