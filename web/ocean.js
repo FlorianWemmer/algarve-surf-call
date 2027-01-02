@@ -2853,8 +2853,9 @@ function whitewater(T,uniforms,{rows,clumps}) {
             edge=mix(.62,.45,smoothstep(.6,1.6,t))*(1.-q)*(1.-.4*q)*mix(.45,1.,smoothstep(0.,.35,(1.-q)*reaches));
             thick=(.05-.02*smoothstep(0.,.25,t)+.02*smoothstep(0.,.8,t))*(.25+1.2*mix(burst,finger,.5))*(1.-.5*q)*smoothstep(0.,.3,1.-q)*smoothstep(0.,.12,q)*mix(1.,.6,smoothstep(.8,1.8,t));
             // What left first is slowed most by its weight: the sheet bends over, each burst to its own side, from its own place at the line.
+            // Neighbours lean alike: where two leaned towards each other the sheet would fold, and the fold is a straight upright edge.
             float bent=1.2*smoothstep(.15,1.1,t), climbs=high*((1.+bent)*q-bent*q*q);
-            to=vec3(x,at.x+e.y,at.y)+D*vec3(.45*lean*far,climbs,far*cos(turn)+.20*q*far+.07*lean*min(1.,4.*t));
+            to=vec3(x,at.x+e.y,at.y)+D*vec3(.25*uneven1(x,2.*face,59.*f.w+17.*sheet,wide)*far,climbs,far*cos(turn)+.20*q*far+.07*lean*min(1.,4.*t));
           }
           if(i==0){
             place=to; way=thick*white*D*mix(.3,1.,climb); if(sheet<.5) middle=smoothstep(.35,.70,edge)*min(1.,2.*white); body=edge*min(1.,8.*white)*mix(sheet<.5 && q<.3 ? .2 : .5,1.,climb); tall=min(1.7,D);
