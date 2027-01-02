@@ -1845,6 +1845,9 @@ function waveMaps(T,renderer,uniforms,fine) {
       ivec2 at=ivec2(gl_FragCoord.xy);
       vec4 q=texelFetch(tracedPlaces,at,0), sunk=texelFetch(metPlaces,ivec2(at.x,2),0), touch=texelFetch(metPlaces,ivec2(at.x,1),0);
       float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, n=float(at.y<rows ? at.y : at.y-rows);
+      // The two rows at the lip's edge lie in one place to the last digit: no triangles join them, and the water behind would show between.
+      if(at.y==edge+1){ q.xy=texelFetch(tracedPlaces,ivec2(at.x,edge),0).xy; n=float(edge); }
+      if(at.y==rows+edge+1) q.z=texelFetch(tracedPlaces,ivec2(at.x,rows+edge),0).z;
       vec2 contact=texelFetch(metPlaces,ivec2(at.x,0),0).xy;
       bool met=touch.z>0.;
       // Where the lip hangs just over the floor its edge stands for the contact.
