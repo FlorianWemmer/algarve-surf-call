@@ -1,0 +1,61 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "a-corner/w22.film/no-surf.png": {
+   "file": "a-corner/w22.film/no-surf.webp",
+   "base": null,
+   "pixels": "5bccd9e1abb44c1b",
+   "bytes": 740128,
+   "png": 1660054
+  },
+  "a-corner/w22.film/no-water.png": {
+   "file": "a-corner/w22.film/no-water.webp",
+   "base": null,
+   "pixels": "1cc4d1fcf092e5f4",
+   "bytes": 737398,
+   "png": 1656785
+  },
+  "b-strip/w22.film/no-surf.png": {
+   "file": "b-strip/w22.film/no-surf.webp",
+   "base": null,
+   "pixels": "5bccd9e1abb44c1b",
+   "bytes": 740128,
+   "png": 1660054
+  },
+  "b-strip/w22.film/no-water.png": {
+   "file": "b-strip/w22.film/no-water.webp",
+   "base": null,
+   "pixels": "1cc4d1fcf092e5f4",
+   "bytes": 737398,
+   "png": 1656785
+  },
+  "c-light/w22.film/no-surf.png": {
+   "file": "c-light/w22.film/no-surf.webp",
+   "base": null,
+   "pixels": "5bccd9e1abb44c1b",
+   "bytes": 740128,
+   "png": 1660054
+  },
+  "c-light/w22.film/no-water.png": {
+   "file": "c-light/w22.film/no-water.webp",
+   "base": null,
+   "pixels": "1cc4d1fcf092e5f4",
+   "bytes": 737398,
+   "png": 1656785
+  },
+  "d-throw/w22.film/no-surf.png": {
+   "file": "d-throw/w22.film/no-surf.webp",
+   "base": null,
+   "pixels": "df7094c6df2e653c",
+   "bytes": 742760,
+   "png": 1661281
+  },
+  "d-throw/w22.film/no-water.png": {
+   "file": "d-throw/w22.film/no-water.webp",
+   "base": null,
+   "pixels": "2ac786131526ab10",
+   "bytes": 737650,
+   "png": 1656530
+  }
+ }
+}

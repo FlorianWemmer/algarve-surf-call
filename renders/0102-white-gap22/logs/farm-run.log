@@ -1,0 +1,46 @@
+[20:30:10] 8 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-gap22
+[20:30:10] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:30:10] start translate-a-corner (translate 8a1adfbc0855)
+[20:30:10] start translate-b-strip (translate 61f18ff3a2c7)
+[20:30:10] start translate-c-light (translate d81339f2147e)
+[20:30:10] start translate-d-throw (translate 1024ffa8cd6c)
+[20:30:13] translate-c-light: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:30:18] start c-light-w22 (render d81339f2147e)
+[20:30:28] translate-b-strip: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:30:32] start b-strip-w22 (render 61f18ff3a2c7)
+[20:30:33] not yet: c-light-w22 lacks a shader of the guess, taken again
+[20:30:42] not yet: b-strip-w22 lacks a shader of the guess, taken again
+[20:30:46] translate-d-throw: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:30:51] start d-throw-w22 (render 1024ffa8cd6c)
+[20:30:59] translate-b-strip: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:31:07] not yet: d-throw-w22 lacks a shader of the guess, taken again
+[20:31:08] start b-strip-w22 (render 61f18ff3a2c7)
+[20:31:12] translate-a-corner: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:31:13] done translate-b-strip 52.3s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:31:19] start a-corner-w22 (render 8a1adfbc0855)
+[20:31:27] taken b-strip-w22 18.4s, counts when the translation has its 44 programs
+[20:31:27] done b-strip-w22 18.4s (2/8)
+[20:31:27] 61f18ff3a2c7: 1 pictures of the guess count
+[20:31:30] translate-c-light: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:31:35] not yet: a-corner-w22 lacks a shader of the guess, taken again
+[20:31:40] start c-light-w22 (render d81339f2147e)
+[20:31:42] done translate-c-light 92.5s (3/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:31:47] translate-d-throw: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:31:52] start d-throw-w22 (render 1024ffa8cd6c)
+[20:31:55] taken c-light-w22 14.8s, counts when the translation has its 44 programs
+[20:31:55] done c-light-w22 14.8s (4/8)
+[20:31:55] d81339f2147e: 1 pictures of the guess count
+[20:31:57] translate-a-corner: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:32:02] done translate-d-throw 80.8s (5/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:32:04] taken d-throw-w22 11.7s, counts when the translation has its 45 programs
+[20:32:04] done d-throw-w22 11.7s (6/8)
+[20:32:04] 1024ffa8cd6c: 1 pictures of the guess count
+[20:32:05] start a-corner-w22 (render 8a1adfbc0855)
+[20:32:11] done translate-a-corner 65.6s (7/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:32:19] taken a-corner-w22 14.3s, counts when the translation has its 44 programs
+[20:32:19] done a-corner-w22 14.3s (8/8)
+[20:32:19] 8a1adfbc0855: 1 pictures of the guess count
+[20:32:28] metrics.js: 4 pictures in 7.51 s: /Users/flo/surf-gpu-work/out/0102-white-gap22/metrics.json
+[20:32:37] sheet.js: sheets in 7.5 s
+[20:32:44] lossless.js: 8 pictures (0 as differences) 13.3 -> 5.9 MB (44.6 %), pixels checked, in 5.0 s
+[20:32:45] 8 of 8 ok in 155 s: /Users/flo/surf-gpu-work/out/0102-white-gap22/results.json

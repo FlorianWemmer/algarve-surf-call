@@ -1,0 +1,87 @@
+{
+ "note": "Zavial, wave 22 from the side: since which commit a dark strip lies between the lip's corner and the white",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "8a1adfbc085516cf046f58b812295798a43cbb23",
+   "keep": true,
+   "name": "translate-a-corner"
+  },
+  {
+   "type": "translate",
+   "build": "61f18ff3a2c77f731c72c92114c62ecfdae42344",
+   "keep": true,
+   "name": "translate-b-strip"
+  },
+  {
+   "type": "translate",
+   "build": "d81339f2147efe66830dbcc2c0f2ee3fdca548ba",
+   "keep": true,
+   "name": "translate-c-light"
+  },
+  {
+   "type": "translate",
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "keep": true,
+   "name": "translate-d-throw"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "8a1adfbc085516cf046f58b812295798a43cbb23",
+   "name": "a-corner-w22",
+   "out": "a-corner/w22.png"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "61f18ff3a2c77f731c72c92114c62ecfdae42344",
+   "name": "b-strip-w22",
+   "out": "b-strip/w22.png"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "d81339f2147efe66830dbcc2c0f2ee3fdca548ba",
+   "name": "c-light-w22",
+   "out": "c-light/w22.png"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&fix=22,12,-1,320.1,2.73&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.0,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "name": "d-throw-w22",
+   "out": "d-throw/w22.png"
+  }
+ ]
+}
