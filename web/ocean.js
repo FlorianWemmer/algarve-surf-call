@@ -2797,6 +2797,18 @@ vec4 alongCrest(vec2 at,float rate){
         end=columnX(end,float(last+1))-.04*float(side);
         return vec4(meet,end,float(side)*(end-x));
       }
+      // Where the tube ends inside, where acrossAt() stands: s on the lip and on the floor, height and place. 0 without a tube.
+      vec4 meetsInside(){
+        vec4 sum=vec4(0.);
+        float R=float(textureSize(sweptPlaces,0).y/2), tip=outlineTip(), all=0.;
+        for(int k=0;k<4;k++){
+          vec4 m=texelFetch(metPlaces,ivec2(firstAcross+k,2),0), at=texelFetch(metPlaces,ivec2(firstAcross+k,3),0);
+          float here=max(0.,weightAcross[k])*step(1.e-3,at.w);
+          sum+=here*vec4(sweptS(m.x,R,tip),sweptS(m.y,R,tip),at.xy);
+          all+=here;
+        }
+        return all>1.e-4 ? sum/all : vec4(0.);
+      }
       // Place on the swept surface at s, where acrossAt() stands, and how it runs on along the curve.
       vec4 onSwept(float s,int onwards){
         int R=textureSize(sweptPlaces,0).y/2;
@@ -2874,32 +2886,41 @@ vec4 alongCrest(vec2 at,float rate){
           vec3 to;
           if(sheet<.5 || sheet>3.5){
             float front=(.05*begun+.75*(1.-exp(-t/.8))+.17*t)*uneven, back=(.05*begun+.05*smoothstep(0.,.1,t)+.10*smoothstep(.1,.8,t)+.30*smoothstep(.8,1.45,t)+.34*smoothstep(1.45,2.,t))*uneven*climb;
-            bool inside=sheet>3.5, lip=q<.3 && !inside;
+            // Inside the tube the white churns where the lip's inner side goes into the floor: a little way up the lip (over) and out over the floor.
+            bool inside=sheet>3.5, lip=q<.3 && !inside, over=inside && q<.3;
+            float climbs=(.08*begun+.18*smoothstep(0.,.7,t))*uneven, runs=(.10*begun+.50*smoothstep(0.,1.2,t))*uneven;
             if(lip) s=met.x;
             else if(!inside){ // Not beyond 2.5 heights ahead, where the sea takes over: there it would be cut straight.
               float most=(onSwept(.96,0).w-onSwept(s,0).w)/D*(.85+.15*uneven1(x,.5*face,61.*f.w,wide));
               front=most*(1.-exp(-front/max(.05,most)));
             }
-            far=inside ? -.55*smoothstep(.3,1.5,t)*uneven*q : lip ? (q/.3-1.)*back : (q-.3)/.7*front;
+            far=over ? (1.-q/.3)*climbs : inside ? -(q-.3)/.7*runs : lip ? (q/.3-1.)*back : (q-.3)/.7*front;
             // Searched once, its neighbours lie at the same s.
-            if(i==0){ s=sweptFrom(s,far*D,lip ? 0 : 1,lip ? .05 : inside ? .70 : met.y,lip ? met.x : inside ? met.y : .96,D); found=s; }
-            else if(i==3) s=found+.02*(inside ? -.55*smoothstep(.3,1.5,t)*uneven : lip ? back/.3 : front/.7)*D/max(2.5*D,length(onSwept(found,1).xy));
+            vec4 root=inside ? meetsInside() : vec4(0.);
+            if(i==0 && inside){
+              s=over ? min(root.x+far*D/max(2.5*D,length(onSwept(root.x,1).xy)),.68) : sweptFrom(root.y,far*D,1,min(.70,root.y),root.y,D);
+              found=s;
+            } else if(i==0){ s=sweptFrom(s,far*D,lip ? 0 : 1,lip ? .05 : met.y,lip ? met.x : .96,D); found=s; }
+            else if(i==3) s=found+.02*(over ? -climbs/.3 : inside ? -runs/.7 : lip ? back/.3 : front/.7)*D/max(2.5*D,length(onSwept(found,1).xy));
             else s=found;
             at=onSwept(s,0); on=onSwept(s,1);
             // Flat in the corner at first: read between columns the curves of lip and floor miss each other there, and white would hang
             // from one to the other like a curtain.
             if(abs(corner.w)<50.) at.xy=mix(corner.xy,at.xy,begun);
-            edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
+            // Both pieces start in the same place, as outside.
+            if(inside && root.x<1.e-3) at.xy=abs(corner.w)<50. ? corner.xy : onSwept(met.y,0).xy;
+            else if(inside) at.xy+=(root.zw-onSwept(over ? root.x : root.y,0).xy)*(1.-smoothstep(0.,.3,abs(far)));
+            edge=lip || over ? q/.3 : 1.-(q-.3)/.7;
             // Once the tube is shut, its floor lies close under the lip and would show through it. Later there is no tube any more.
-            if(inside) white*=smoothstep(.04,.18,met.z/D)*(1.-smoothstep(1.,1.5,t));
+            if(inside) white*=step(1.e-3,root.x)*smoothstep(.03,.12,met.z/D)*(1.-smoothstep(1.6,2.3,t));
             vec2 up=normalize(vec2(on.y,-on.x)+vec2(1.e-5,0.));
             // Up the lip it thins out to threads and wet sheen. It lies close to the water at the line, or its lift would show as a ledge.
-            thick=(.08+.08*smoothstep(0.,.8,t))*(lip || inside ? .6*edge*edge : edge);
+            thick=(inside ? .14 : .08+.08*smoothstep(0.,.8,t))*(lip ? .6*edge*edge : inside ? edge : edge);
             // Ahead it stays closed along the line and tears further out, or its holes would line up as a dark seam.
             edge*=lip || inside ? .75 : .75*(2.-edge);
-            to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D*smoothstep(0.,.35,1.-edge/.75))*vec3(0.,up);
+            to=vec3(x,at.x+e.y,at.y)+((inside ? .03 : .01)+.3*thick*D*smoothstep(0.,.35,1.-edge/.75))*vec3(0.,up);
             // Ahead of the landing the sea has its own chop again, which this layer does not know.
-            nearer=inside ? 0. : lip ? .35 : .35+min(1.2,.9*far*D);
+            nearer=over ? .12 : inside ? .05 : lip ? .35 : .35+min(1.2,.9*far*D);
             if(!inside && !lip) least=nearer;
           } else {
             // No two stand on one line, or it would show as a crease in the white.
