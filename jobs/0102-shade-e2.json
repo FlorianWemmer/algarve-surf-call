@@ -1,0 +1,17 @@
+{
+ "note": "Soft shade of white water and lip",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "mine:",
+   "keep": true,
+   "name": "translate"
+  }
+ ]
+}
