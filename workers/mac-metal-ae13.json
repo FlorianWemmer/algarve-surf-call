@@ -2,44 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T19:13:31Z",
+ "beat": "2027-01-02T19:14:07Z",
  "free_gb": 167,
- "gpu_now": 76,
- "gpu_10min": 30,
+ "gpu_now": 75,
+ "gpu_10min": 31,
  "hold": null,
  "running": [
-  {
-   "id": "0102-smooth-rim3",
-   "since": "2027-01-02T19:11:08Z",
-   "stage": "commit",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-weld11",
-   "since": "2027-01-02T19:11:23Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-wedge-pass1",
-   "since": "2027-01-02T19:12:35Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-strip-116",
    "since": "2027-01-02T19:13:01Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -47,16 +20,25 @@
   {
    "id": "0102-lip-risk7",
    "since": "2027-01-02T19:13:24Z",
-   "stage": "prepare",
+   "stage": "pictures",
+   "done": 7,
+   "total": 14,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-check-0a24559e",
+   "since": "2027-01-02T19:13:36Z",
+   "stage": "pictures",
    "done": 0,
-   "total": 12,
+   "total": 1,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-camera-body2",
+   "id": "0102-wedge-pass1",
    "up": 0,
    "parts": 1
   }
