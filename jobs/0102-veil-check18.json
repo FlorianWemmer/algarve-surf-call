@@ -1,0 +1,10 @@
+{
+ "note": "Veil: check of the Arrifana band, limited to landed lips",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-veil-band",
+   "name": "check-veil-band"
+  }
+ ]
+}
