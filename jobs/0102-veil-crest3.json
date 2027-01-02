@@ -1,0 +1,82 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 900,
+  "hide": "riders,people"
+ },
+ "note": "Veil: crest of small waves dense on top, foot open, light from above",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "c528572376c1442b8fb2b8da1f4afaa00c3bd658",
+   "keep": true,
+   "name": "translate-c"
+  },
+  {
+   "name": "c-meia1",
+   "build": "c528572376c1442b8fb2b8da1f4afaa00c3bd658",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.0,
+   "out": "c/meia1.png"
+  },
+  {
+   "name": "c-meia2",
+   "build": "c528572376c1442b8fb2b8da1f4afaa00c3bd658",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "out": "c/meia2.png"
+  },
+  {
+   "name": "c-meia4",
+   "build": "c528572376c1442b8fb2b8da1f4afaa00c3bd658",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 4.0,
+   "out": "c/meia4.png"
+  },
+  {
+   "name": "c-luz2",
+   "build": "c528572376c1442b8fb2b8da1f4afaa00c3bd658",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "c/luz2.png"
+  },
+  {
+   "name": "c-luz4",
+   "build": "c528572376c1442b8fb2b8da1f4afaa00c3bd658",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 4.0,
+   "out": "c/luz4.png"
+  },
+  {
+   "name": "c-salema05",
+   "build": "c528572376c1442b8fb2b8da1f4afaa00c3bd658",
+   "route": "salema?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 0.5,
+   "out": "c/salema05.png"
+  },
+  {
+   "name": "c-mos2",
+   "build": "c528572376c1442b8fb2b8da1f4afaa00c3bd658",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "c/mos2.png"
+  },
+  {
+   "name": "c-bordeira4",
+   "build": "c528572376c1442b8fb2b8da1f4afaa00c3bd658",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "out": "c/bordeira4.png"
+  }
+ ]
+}
