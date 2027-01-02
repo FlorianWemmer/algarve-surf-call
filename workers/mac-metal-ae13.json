@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:01:12Z",
+ "beat": "2027-01-02T20:01:45Z",
  "free_gb": 167,
- "gpu_now": 43,
+ "gpu_now": 0,
  "gpu_10min": 30,
  "hold": null,
  "running": [
   {
-   "id": "0102-lip-edge12",
-   "since": "2027-01-02T19:58:45Z",
-   "stage": "pictures",
-   "done": 27,
-   "total": 27,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-lip-read12",
    "since": "2027-01-02T19:59:31Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "000-sealight-side6",
    "since": "2027-01-02T20:00:12Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 12,
    "total": 18,
    "large": false,
    "exclusive": false
@@ -39,8 +30,17 @@
    "id": "000-sealight-amah",
    "since": "2027-01-02T20:00:43Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-tonel26",
+   "since": "2027-01-02T20:01:15Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false
   }
