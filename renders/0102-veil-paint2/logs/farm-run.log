@@ -1,0 +1,68 @@
+[22:57:24] 12 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-paint2
+[22:57:24] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:57:24] start translate-now (translate c25eae1755f6)
+[22:57:24] start translate-along (translate bda62917cf4a)
+[22:57:24] start translate-comes (translate dc29eba41b3c)
+[22:57:24] start translate-toe (translate d31d418d9eb1)
+[22:57:29] build c25eae1755f6 (c25eae1755f60be126b5ba7544c10e007dc83a98): page
+[22:57:29] build bda62917cf4a (bda62917cf4af9d4b18eb0c7dd17a2d96270cae4): page
+[22:57:29] build dc29eba41b3c (dc29eba41b3c84724aafdf9bd852b5cf96d6cfb1): page
+[22:57:29] build d31d418d9eb1 (d31d418d9eb11960639fa17a9b940e319b7f7ddf): page
+[22:57:30] translate-now: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:57:30] start now-mos (render c25eae1755f6)
+[22:57:30] start now-meia (render c25eae1755f6)
+[22:57:31] translate-comes: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:57:31] start comes-mos (render dc29eba41b3c)
+[22:57:31] start comes-meia (render dc29eba41b3c)
+[22:57:31] translate-along: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:57:31] start along-mos (render bda62917cf4a)
+[22:57:31] translate-toe: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:57:42] not yet: now-mos lacks a shader of the guess, taken again
+[22:57:42] start along-meia (render bda62917cf4a)
+[22:57:42] translate-now: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:57:43] not yet: along-mos lacks a shader of the guess, taken again
+[22:57:43] start now-mos (render c25eae1755f6)
+[22:57:43] not yet: comes-mos lacks a shader of the guess, taken again
+[22:57:43] start toe-mos (render d31d418d9eb1)
+[22:57:44] not yet: comes-meia lacks a shader of the guess, taken again
+[22:57:44] start toe-meia (render d31d418d9eb1)
+[22:57:45] not yet: now-meia lacks a shader of the guess, taken again
+[22:57:45] start now-meia (render c25eae1755f6)
+[22:57:50] not yet: along-meia lacks a shader of the guess, taken again
+[22:57:52] taken now-mos 9s, counts when the translation has its 50 programs
+[22:57:53] not yet: toe-meia lacks a shader of the guess, taken again
+[22:57:53] taken now-meia 8.6s, counts when the translation has its 50 programs
+[22:57:54] not yet: toe-mos lacks a shader of the guess, taken again
+[22:57:55] done translate-now 26s (1/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:57:55] done now-mos 9s (2/12)
+[22:57:55] done now-meia 8.6s (3/12)
+[22:57:55] c25eae1755f6: 2 pictures of the guess count
+[22:59:05] translate-comes: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:59:11] done translate-comes 102.4s (4/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:59:15] start comes-mos (render dc29eba41b3c)
+[22:59:25] start comes-meia (render dc29eba41b3c)
+[22:59:30] translate-along: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:59:31] done comes-mos 16.2s (5/12)
+[22:59:32] start along-meia (render bda62917cf4a)
+[22:59:32] start along-mos (render bda62917cf4a)
+[22:59:33] done translate-along 124.3s (6/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:59:37] done comes-meia 12.3s (7/12)
+[22:59:48] taken along-meia 16.1s, counts when the translation has its 50 programs
+[22:59:48] done along-meia 16.1s (8/12)
+[22:59:48] bda62917cf4a: 1 pictures of the guess count
+[22:59:53] taken along-mos 21s, counts when the translation has its 50 programs
+[22:59:53] done along-mos 21s (9/12)
+[22:59:53] bda62917cf4a: 1 pictures of the guess count
+[23:00:02] translate-toe: pictures go on with a guess of 70 programs, each is checked against the translation
+[23:00:02] start toe-mos (render d31d418d9eb1)
+[23:00:02] start toe-meia (render d31d418d9eb1)
+[23:00:07] done translate-toe 157.9s (10/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:00:11] taken toe-meia 8.7s, counts when the translation has its 50 programs
+[23:00:11] done toe-meia 8.7s (11/12)
+[23:00:11] d31d418d9eb1: 1 pictures of the guess count
+[23:00:12] taken toe-mos 9.9s, counts when the translation has its 50 programs
+[23:00:12] done toe-mos 9.9s (12/12)
+[23:00:12] d31d418d9eb1: 1 pictures of the guess count
+[23:00:18] metrics.js: 8 pictures in 2.5 s: /Users/flo/surf-gpu-work/out/0102-veil-paint2/metrics.json
+[23:00:27] sheet.js: sheets in 7.6 s
+[23:00:27] 12 of 12 ok in 184 s: /Users/flo/surf-gpu-work/out/0102-veil-paint2/results.json

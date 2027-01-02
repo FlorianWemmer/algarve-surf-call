@@ -1,0 +1,15 @@
+29 programs, 397 parts, 272 KB
+ROUGH 29
+translate: a guess of 29 programs after 2.1 s, page and walk go on; 6 did not translate, the first: SystemExit: 5bed881126fd2 vertex: error[E30015]: undefined identifier
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmpeqnyildw/5bed881126fd2.vertex.glsl:169:14
+ 
+70 programs, 1246 parts, 1167 KB
+ROUGH 70
+translate: a guess of 70 programs after 153.4 s, page and walk go on; 6 did not translate, the first: SystemExit: 5bed881126fd2 vertex: error[E30015]: undefined identifier
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmpeqnyildw/5bed881126fd2.vertex.glsl:169:14
+ 
+collect: compositions not kept: it also runs gpu/outline.js
+translate: 0 of the programs were in no guess
+translate: 66 programs collected in 155.0 s
+translate: 25 stages through slangc, 258 kept from before, 157.4 s in all
+66 programs, 1234 parts, 1145 KB

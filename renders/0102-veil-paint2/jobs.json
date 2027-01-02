@@ -1,0 +1,100 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 900,
+  "hide": "riders,people"
+ },
+ "note": "Veil: what makes the upright side of the crest at Porto de Mos, painted",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "c25eae1755f60be126b5ba7544c10e007dc83a98",
+   "keep": true,
+   "name": "translate-now"
+  },
+  {
+   "type": "translate",
+   "build": "bda62917cf4af9d4b18eb0c7dd17a2d96270cae4",
+   "keep": true,
+   "name": "translate-along"
+  },
+  {
+   "type": "translate",
+   "build": "dc29eba41b3c84724aafdf9bd852b5cf96d6cfb1",
+   "keep": true,
+   "name": "translate-comes"
+  },
+  {
+   "type": "translate",
+   "build": "d31d418d9eb11960639fa17a9b940e319b7f7ddf",
+   "keep": true,
+   "name": "translate-toe"
+  },
+  {
+   "name": "now-mos",
+   "build": "c25eae1755f60be126b5ba7544c10e007dc83a98",
+   "route": "porto-de-mos?h=10&life=1&fix=22,30,1,323.8,.8823&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.6,
+   "out": "now/mos.png"
+  },
+  {
+   "name": "now-meia",
+   "build": "c25eae1755f60be126b5ba7544c10e007dc83a98",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.8,
+   "out": "now/meia.png"
+  },
+  {
+   "name": "along-mos",
+   "build": "bda62917cf4af9d4b18eb0c7dd17a2d96270cae4",
+   "route": "porto-de-mos?h=10&life=1&fix=22,30,1,323.8,.8823&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.6,
+   "out": "along/mos.png"
+  },
+  {
+   "name": "along-meia",
+   "build": "bda62917cf4af9d4b18eb0c7dd17a2d96270cae4",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.8,
+   "out": "along/meia.png"
+  },
+  {
+   "name": "comes-mos",
+   "build": "dc29eba41b3c84724aafdf9bd852b5cf96d6cfb1",
+   "route": "porto-de-mos?h=10&life=1&fix=22,30,1,323.8,.8823&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.6,
+   "out": "comes/mos.png"
+  },
+  {
+   "name": "comes-meia",
+   "build": "dc29eba41b3c84724aafdf9bd852b5cf96d6cfb1",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.8,
+   "out": "comes/meia.png"
+  },
+  {
+   "name": "toe-mos",
+   "build": "d31d418d9eb11960639fa17a9b940e319b7f7ddf",
+   "route": "porto-de-mos?h=10&life=1&fix=22,30,1,323.8,.8823&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.6,
+   "out": "toe/mos.png"
+  },
+  {
+   "name": "toe-meia",
+   "build": "d31d418d9eb11960639fa17a9b940e319b7f7ddf",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.8,
+   "out": "toe/meia.png"
+  }
+ ]
+}
