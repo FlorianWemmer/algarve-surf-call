@@ -1,23 +1,23 @@
 # Render farm
 
-Written 2027-01-02 17:33 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:34 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:33 | 153 GB | 32 %, 30 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:34 | 152 GB | 34 %, 32 % | working |
 
 ## Running (5)
 
-- **0102-strip-holes14** 24 of 24, pictures, since 17:31, mac-metal-ae13
-- **0102-white-heap3** 2 of 25, pictures, since 17:33, mac-metal-ae13
+- **0102-strip-holes14** 24 of 24, commit, since 17:31, mac-metal-ae13
+- **0102-white-heap3** 7 of 25, pictures, since 17:33, mac-metal-ae13
 - **0102-sealight-glow-check** 0 of 10, pictures, since 17:33, mac-metal-ae13
-- **0102-power-strips6** 0 of 4, pictures, since 17:33, mac-metal-ae13
 - **000-0102-strip-75** 0 of 2, pictures, since 17:33, mac-metal-ae13
+- **0102-smooth-stay2** 2 of 4, pictures, since 17:34, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 0102-veil-front11: 8 pictures
 
 ## Pictures going up
 
@@ -124,12 +124,14 @@ Nothing.
 - 0102-veil-front10: 0 of 1 parts
 - 0102-smooth-stay1: 0 of 15 parts
 - 0102-veil-front9: 0 of 1 parts
+- 0102-power-strips6: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-power-strips6 | 01-02 17:34 | 52 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.6 s | not yet |
 | 0102-smooth-stay1 | 01-02 17:33 | 3 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 7.0 s; check: gpu/0102-smooth-stay ok | not yet |
 | 000-0102-strip-74 | 01-02 17:33 | 68 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 13.0 s | not yet |
 | 0102-veil-front9 | 01-02 17:33 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | not yet |
@@ -139,4 +141,3 @@ Nothing.
 | 000-0102-strip-72 | 01-02 17:31 | 23 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s | yes |
 | 0102-power-strips5 | 01-02 17:30 | 2 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | not yet |
 | 0102-veil-front8 | 01-02 17:30 | 23 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 5.0 s | not yet |
-| 000-sealight-glow5 | 01-02 17:30 | 77 s | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 3.4 s | yes |
