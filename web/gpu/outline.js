@@ -34,7 +34,7 @@ export function outline(s,age,P) {
 export function createOutline(T) {
   const {N,K,V0,DV,L,Q}=NET, width=64, rows=2+(K+2)*L.length, data=new Float32Array(4*width*rows);
   let tip=0;
-  for (let s=.28, far=-1;s<.5;s+=.001) { const x=outline(s,.9,1)[0]; if (x>far) { far=x; tip=s; } }
+  for (let s=.28, far=-1;s<.5;s+=.001) { const x=outline(s,.5,1)[0]; if (x>far) { far=x; tip=s; } }
   const rest=s=>outline(s,-.74,.5)[0];
   data.set([N,K,V0,DV, FROM,TO,tip,L.length, ...L.flatMap(p=>[p,0,0,0])]);
   for (let i=0;i<width;i++) {

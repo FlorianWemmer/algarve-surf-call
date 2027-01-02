@@ -952,6 +952,11 @@ float outlineTip(){ return texelFetch(outlineNet,ivec2(1,0),0).z; }
 // Rows above and below the lip's edge, which has two: each side of the sheet has its own water.
 float sweptS(float row,float rows,float tip){ float t=floor(${sweptTip}*rows); return row<=t ? tip*row/t : tip+(1.-tip)*(row-t-1.)/(rows-2.-t); }
 float sweptRow(float s,float rows,float tip){ float t=floor(${sweptTip}*rows); return s<=tip ? s/tip*t : t+1.+(s-tip)/(1.-tip)*(rows-2.-t); }
+// Smooth noise along the crest, -1 to 1, with a period in metres. Left out where it would be finer than four columns.
+float uneven1(float x,float period,float seed,float dx){
+  float i=floor(x/period), f=x/period-i, a=fract(sin(mod(i+seed,911.)*12.9898)*43758.5453), b=fract(sin(mod(i+1.+seed,911.)*12.9898)*43758.5453);
+  return (2.*mix(a,b,f*f*f*(f*(6.*f-15.)+10.))-1.)*smoothstep(3.,5.,period/dx);
+}
 float ease5(float a,float b,float x){ float t=clamp((x-a)/(b-a),0.,1.); return t*t*t*(t*(6.*t-15.)+10.); }
 // How much of the swept surface shows u heights ahead of the crest at rest. At its ends it is the sea itself.
 float sweptShare(float u){ return ease5(-1.95,-.7,u)*(1.-ease5(1.9,2.95,u)); }
@@ -1571,7 +1576,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       vec2 w=mix(vec2(S2,-S1)/max(det,1.e-6),vec2(1./S0,0.),flat_);
       float slope=(S0*A.y-S1*a.y)/max(det,1.e-6)*(1.-flat_);
       a=w.x*a+w.y*A; b=w.x*b+w.y*B; c=w.x*c+w.y*E;
-      float t=b.x, H=max(.1,b.y), weight=clamp(a.w,0.,1.), lean=sqrt(1.+min(slope*slope,2.));
+      float H=max(.1,b.y), t=b.x+.05*uneven1(x,.95*H,31.*form.w,columnX(float(at.x)+1.,${lipColumns.toFixed(1)})-x), weight=clamp(a.w,0.,1.), lean=sqrt(1.+min(slope*slope,2.));
       float grown=smoothstep(0.,.55,weight), age=-3.+(min(t,2.5)+3.)*grown;
       float on=smoothstep(0.,.3,weight)*ease5(-2.2,-.9,t)*(1.-ease5(1.9,2.7,t));
       // What the wave loses after the lip has left is in the outline.
@@ -1591,7 +1596,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       if(e.w<=0.) return;
       vec4 head=texelFetch(outlineNet,ivec2(0,0),0), more=texelFetch(outlineNet,ivec2(1,0),0);
       float s=sweptS(row-upper*rows,rows,more.z), u=more.x+(more.y-more.x)*s, i=min(head.x-4.,floor(u));
-      vec4 along=upper>.5 ? splineSlope(u-i)*(more.y-more.x) : spline(u-i);
+      vec4 along=spline(u-i), onward=splineSlope(u-i)*(more.y-more.x);
       float v=clamp(((b.x>=-.5 ? b.x : -.5-.5*log(1.+(-.5-b.x)/.5))-head.z)/head.w,0.,head.y-1.), k=min(head.y-2.,floor(v));
       vec4 old=spline(v-k);
       float j=0., lo=0., hi=1.;
@@ -1600,10 +1605,18 @@ function waveMaps(T,renderer,uniforms,fine) {
         if(l==0 || b.z>p){ j=float(l); lo=p; hi=texelFetch(outlineNet,ivec2(3+l,0),0).r; }
       }
       vec2 share=vec2(0.,clamp((b.z-lo)/(hi-lo),0.,1.)); share.x=1.-share.y;
-      vec4 q=vec4(0.);
-      for(int l=0;l<2;l++) for(int y=0;y<4;y++) for(int x=0;x<4;x++)
-        q+=share[l]*old[y]*along[x]*texelFetch(outlineNet,ivec2(int(i)+x,2+int((j+float(l))*(head.y+2.)+k)+y),0);
-      gl_FragColor=upper>.5 ? b.y*vec4(q.y,q.x*e.z,q.zw) : vec4(a.x+b.y*q.y,a.y+b.y*e.z*q.x,b.y*q.zw);
+      vec4 q=vec4(0.), q1=vec4(0.);
+      for(int l=0;l<2;l++) for(int y=0;y<4;y++) for(int x=0;x<4;x++){
+        vec4 point=share[l]*old[y]*texelFetch(outlineNet,ivec2(int(i)+x,2+int((j+float(l))*(head.y+2.)+k)+y),0);
+        q+=along[x]*point; q1+=onward[x]*point;
+      }
+      // No two places throw alike: the lip reaches .06 heights farther or less, and its edge hangs in lobes.
+      float x=columnX(float(c),${lipColumns.toFixed(1)}), dx=columnX(float(c)+1.,${lipColumns.toFixed(1)})-x, flies=smoothstep(.3,.7,b.x)*(1.-smoothstep(1.,1.5,b.x));
+      vec2 far=flies*vec2(.06*uneven1(x,b.y,17.*b.w,dx)+.02*uneven1(x,.6*b.y,23.*b.w,dx),.03*uneven1(x,.3*b.y,29.*b.w,dx)+.012*uneven1(x,.14*b.y,37.*b.w,dx));
+      vec2 width=vec2(.19,.09), apart=clamp((s-more.z)/width,-1.,1.), swing=.5+.5*cos(3.1415927*apart), turn=-1.5707963*sin(3.1415927*apart)/width, from=q.xy-vec2(.1,-.01);
+      q1.xy=q1.xy*(1.+dot(far,swing))+from*dot(far,turn);
+      q.xy+=from*dot(far,swing);
+      gl_FragColor=upper>.5 ? b.y*vec4(q1.y,q1.x*e.z,q1.zw) : vec4(a.x+b.y*q.y,a.y+b.y*e.z*q.x,b.y*q.zw);
     }`);
   // What lip and wall do to the light of each place, in the plane of its column: share of the sky they hide, the angle over the
   // horizon ahead where they begin, metres of water under it to the other side of the sheet (9: none).

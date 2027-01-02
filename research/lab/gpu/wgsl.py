@@ -17,7 +17,10 @@ from replay import ROOT, archived_page
 
 HERE = Path(__file__).resolve().parent
 # Textures read cell by cell, depth and full floats. WebGPU cannot filter them.
-DEPTHS = {"shoreDepth", "depths", "lipPlaces", "lipNormals", "lipWaters", "lipAbove", "footing", "thrownColumns", "crestColumns", "sweptPlaces", "sweptLight"}
+DEPTHS = {"shoreDepth", "depths", "lipPlaces", "lipNormals", "lipWaters", "lipAbove", "footing"}
+# Of those, the ones read by stages that also read pictures with a smooth sampler.
+CELLS = {"thrownColumns", "crestColumns", "sweptPlaces", "sweptLight"}
+DEPTHS |= CELLS
 # What three.js declares for every material, here only if the shader uses it.
 BUILTIN = {"modelMatrix": "mat4", "modelViewMatrix": "mat4", "projectionMatrix": "mat4", "viewMatrix": "mat4", "normalMatrix": "mat3", "cameraPosition": "vec3"}
 ATTRIBUTES = {"position": "vec3", "normal": "vec3", "uv": "vec2", "color": "vec3", "instanceMatrix": "mat4", "instanceColor": "vec3"}
@@ -108,6 +111,8 @@ def prepare(vertex, fragment, defines):
     f = "layout(location=0) out vec4 colour_;\n" + f.replace("gl_FragColor", "colour_")
     # A depth texture allows no smooth sampler, so its calls need a function of their own.
     f = re.sub(r"\btexture(?:2D|Lod)\((" + "|".join(DEPTHS) + r"),", r"depthAt_(\1,", f)
+    # Full floats are read without a sampler.
+    v, f = (re.sub(r"\btexelFetch\((" + "|".join(CELLS) + r"),", r"cell_(\1,", x) for x in (v, f))
     # A scene drawn smaller than the screen picks its detail for the pixels of the screen: what is added to
     # the level of a texture, and what the width of a pixel is multiplied by. What moves takes less of it.
     finer = "finerMoving_" if "swellDepth" in f else "finer_"
