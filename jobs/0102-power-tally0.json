@@ -1,0 +1,65 @@
+{
+ "note": "Count, not pictures: first try",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tnow",
+   "build": "origin/gpu/0102-power-tally-now-meas",
+   "keep": true
+  },
+  {
+   "name": "t-arrifana_2026-12-31_11-now",
+   "build": "origin/gpu/0102-power-tally-now-meas",
+   "route": "arrifana?d=2026-12-31&h=11&tally=4800",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "u/arrifana_2026-12-31_11-now.png"
+  },
+  {
+   "name": "t-zavial-point_2027-01-01_15-now",
+   "build": "origin/gpu/0102-power-tally-now-meas",
+   "route": "zavial-point?d=2027-01-01&h=15&tally=4800",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "u/zavial-point_2027-01-01_15-now.png"
+  },
+  {
+   "type": "translate",
+   "name": "twait",
+   "build": "origin/gpu/0102-power-tally-wait-meas",
+   "keep": true
+  },
+  {
+   "name": "t-arrifana_2026-12-31_11-wait",
+   "build": "origin/gpu/0102-power-tally-wait-meas",
+   "route": "arrifana?d=2026-12-31&h=11&tally=4800",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "u/arrifana_2026-12-31_11-wait.png"
+  },
+  {
+   "name": "t-zavial-point_2027-01-01_15-wait",
+   "build": "origin/gpu/0102-power-tally-wait-meas",
+   "route": "zavial-point?d=2027-01-01&h=15&tally=4800",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "u/zavial-point_2027-01-01_15-wait.png"
+  }
+ ]
+}
