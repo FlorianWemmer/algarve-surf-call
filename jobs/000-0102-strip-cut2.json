@@ -1,0 +1,9 @@
+{"note":"Strip: side cuts with the swept surface and of the bare sea at the same column (what makes the hard line at the foot)",
+ "jobs":[
+  {"type":"translate","name":"tr","build":"origin/gpu/0102-one-strip-meas","keep":true},
+  {"type":"lab","build":"origin/gpu/0102-one-strip-meas","name":"tonel-2","route":"tonel?h=16","clock":"2026-12-31T16:00","out":"lab/tonel-2",
+   "env":{"BUILD":"fine","NOB":"1","TILES":"1","SLAB":"0.3","SIDE":"1350x600","FRAME":"-3,4,-1.3","TN":"-1.5,-0.75,-0.35,0,0.3,0.6,0.85,1,1.25,1.5,2,2.6","XCUT":"0","XR":"20"}},
+  {"type":"lab","build":"origin/gpu/0102-one-strip-meas","name":"tonel-0","route":"tonel?h=16&strip=0","clock":"2026-12-31T16:00","out":"lab/tonel-0",
+   "env":{"BUILD":"fine","NOB":"1","TILES":"1","SLAB":"0.3","SIDE":"1350x600","FRAME":"-3,4,-1.3","TN":"-1.5,-0.75,-0.35,0,0.3,0.6,0.85,1,1.25,1.5,2,2.6","XCUT":"0","XR":"20"}},
+  {"type":"lab","build":"origin/gpu/0102-one-strip-meas","name":"arrifana-2","route":"arrifana?h=11","clock":"2026-12-31T11:00","out":"lab/arrifana-2",
+   "env":{"BUILD":"fine","NOB":"1","TILES":"1","SLAB":"0.3","SIDE":"1350x600","FRAME":"-3,4,-1.3","TN":"-1.5,-0.75,-0.35,0,0.3,0.6,0.85,1,1.25,1.5,2,2.6","XCUT":"0","XR":"20"}}]}
