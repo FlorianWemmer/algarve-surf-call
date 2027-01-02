@@ -1,0 +1,45 @@
+{
+ "note": "Fan at Carrapateira-left on the page, before and after power's commit",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "1a1e4b0bdfc7a2a2aeae9c8dc954617e9fb335a5",
+   "keep": true,
+   "name": "translate-power"
+  },
+  {
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 16,
+    "step": 100,
+    "keep": true
+   },
+   "build": "65eb5069f7f604786d67d5f1fd0db638bf368853",
+   "name": "main-page",
+   "out": "main/page.png"
+  },
+  {
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 16,
+    "step": 100,
+    "keep": true
+   },
+   "build": "1a1e4b0bdfc7a2a2aeae9c8dc954617e9fb335a5",
+   "name": "power-page",
+   "out": "power/page.png"
+  }
+ ]
+}
