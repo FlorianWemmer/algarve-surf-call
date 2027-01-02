@@ -1,0 +1,77 @@
+{
+ "note": "Strip: dark dots on Tonel's lip, inputs or normal in range",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "t-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t-inputs",
+   "build": "origin/gpu/0102-one-strip-range-inputs",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t-normal",
+   "build": "origin/gpu/0102-one-strip-range-normal",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.36,
+   "film": {
+    "frames": 4,
+    "step": 40,
+    "keep": true
+   },
+   "name": "now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "out": "film/now.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.36,
+   "film": {
+    "frames": 4,
+    "step": 40,
+    "keep": true
+   },
+   "name": "inputs",
+   "build": "origin/gpu/0102-one-strip-range-inputs",
+   "out": "film/inputs.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.36,
+   "film": {
+    "frames": 4,
+    "step": 40,
+    "keep": true
+   },
+   "name": "normal",
+   "build": "origin/gpu/0102-one-strip-range-normal",
+   "out": "film/normal.png"
+  }
+ ]
+}
