@@ -1,6 +1,9 @@
 /* Red-orange means danger and nothing else. Distances are multiples of 8, 4 only between a label and its value. Type: 14 labels and notes, 16 text, 20 values and names, 24 section, 40 to 72 the beach.
    daylight() in app.js sets data-light (day: dark ink on milky glass, dusk: white ink on smoked glass), data-sky (deep: white words on a blue sky) and --warm (0 day, 1 sun on the horizon).
    No transition on these colours: every element inherits them. */
+/* keep() in app.js sets these on html and #hero alone: inherited, every change would style the whole page again */
+@property --hh{syntax:"*";inherits:false}
+@property --stay{syntax:"*";inherits:false}
 :root{color-scheme:light dark;
  --bg:light-dark(#deecef,#0a181d);--card:light-dark(#fbfdfd,#122831);--raise:light-dark(#fff,#1a323b);
  --sheet:light-dark(#eef6f8,#0c2029);--milk:light-dark(rgb(250 253 254/.84),rgb(9 32 42/.72));--rim:inset 0 0 0 1px light-dark(#ffffff8c,#ffffff24),inset 0 1px 0 light-dark(#fff,#ffffff38),0 8px 28px light-dark(#06303c1f,#04121859);

@@ -18,7 +18,13 @@ const COMP = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], comp = d => COMP[Math
 const dayName = (iso, o) => new Date(iso + 'T12:00').toLocaleDateString('en-GB', o);
 // Wall-clock time in Portugal, also for a visitor abroad
 const lisbon = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Lisbon', dateStyle: 'short', timeStyle: 'medium'});
-const localNow = () => lisbon.format(new Date()).replace(' ', 'T');
+// Formatting a time zone is slow and a page asks hundreds of times: the same second gets the same text
+let second = 0, nowText = '';
+const localNow = () => {
+  const s = Math.floor(Date.now() / 1000);
+  if (s !== second) { second = s; nowText = lisbon.format(new Date()).replace(' ', 'T'); }
+  return nowText;
+};
 const opened = Date.now();
 
 const S = {view: '', overview: true, next: null, level: 'advanced', day: 0, hour: 3, spot: D.spots[0].id, cam: null, rest: false, open: new Set(), why: new Set(), mode: null, mark: null, mapHour: null, pin: null, pick: null, timed: false};
@@ -438,7 +444,7 @@ function route() {
   } else { S.view = 'home'; S.pick = spots[q.get('b')] ? q.get('b') : null; if (S.pick) S.spot = S.pick; if (S.timed) S.hour = chosen; }
   if (S.view !== 'who') leaveWho(); else if (from !== 'who') { fresh = crew.length < 2 && !crew[0].level; if (q.has('add') && !fresh && crew.length < MOST && unasked() < 0) crew.push({}); edit = Math.max(0, unasked() < 0 ? crew.indexOf(profile) : unasked()); }
   const moved = from !== S.view || from === 'beach' && left !== S.spot;
-  swift = moved && from && !back;
+  swift = moved && !back;
   if (moved) draw(); else hold(draw);
   swift = false;
   shown = location.hash || '#/';
@@ -1550,11 +1556,14 @@ function setStage() {
 }
 addEventListener('resize', () => { if (S.mode === 'still') updateOcean && drawScene(); });
 // A phone keeps the waves, the days and the hours in sight: the picture sticks to the top with this much of its lower edge
+let kept = '';
 function keep() {
   const hero = $('hero'); if (hero.hidden) return;
   const all = hero.getBoundingClientRect(), from = S.view === 'home' ? $('card').getBoundingClientRect().top - Math.min(120, innerHeight * .16) : $('hour').getBoundingClientRect().top;
-  const stay = wideScreen.matches || innerHeight < 480 ? 0 : Math.round(all.bottom - from), root = document.documentElement.style;
-  root.setProperty('--hh', Math.round(all.height) + 'px'); root.setProperty('--stay', stay + 'px');
+  const stay = wideScreen.matches || innerHeight < 480 ? 0 : Math.round(all.bottom - from), values = [Math.round(all.height) + 'px', stay + 'px'];
+  if (values.join() === kept) return;
+  kept = values.join();
+  for (const {style} of [document.documentElement, hero]) { style.setProperty('--hh', values[0]); style.setProperty('--stay', values[1]); }
 }
 function drawScene() {
   daylight();
