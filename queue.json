@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:39:52Z",
- "disk_free_gb": 195,
+ "updated": "2027-01-02T14:40:27Z",
+ "disk_free_gb": 194,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T14:39:52Z",
-   "free_gb": 195,
-   "gpu_now": 55,
-   "gpu_10min": 28,
+   "beat": "2027-01-02T14:40:27Z",
+   "free_gb": 194,
+   "gpu_now": 58,
+   "gpu_10min": 29,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-striplip-11",
    "since": "2027-01-02T14:38:24Z",
    "stage": "pictures",
-   "done": 14,
+   "done": 16,
    "total": 17,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-shade-wide1",
    "since": "2027-01-02T14:38:27Z",
    "stage": "pictures",
-   "done": 11,
+   "done": 23,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,27 @@
    "id": "0102-one-white12",
    "since": "2027-01-02T14:39:03Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 4,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-tally7",
+   "since": "2027-01-02T14:39:52Z",
+   "stage": "pictures",
+   "done": 4,
+   "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-lichen1",
+   "since": "2027-01-02T14:40:18Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -56,6 +76,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "0102-power-end1",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-shade-wide2",
    "kind": "pictures",
@@ -66,18 +97,23 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-sealight-dark3",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-18",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-white-film2",
-   "up": 5,
+   "up": 12,
    "parts": 52,
    "worker": "mac-metal-ae13"
   },
@@ -410,7 +446,8 @@
    "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "ad3d5326810c8681d1101ef015d808bee4611220",
    "id": "000-0102-strip-18"
   },
   {
