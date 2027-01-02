@@ -1,16 +1,15 @@
 # Render farm
 
-Written 2027-01-02 21:59 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 22:00 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:59 | 155 GB | 22 %, 30 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 22:00 | 155 GB | 31 %, 30 % | working |
 
-## Running (2)
+## Running (1)
 
-- **0102-smooth-fold8** 5 of 5, shaders, since 21:58, mac-metal-ae13
-- **0102-strip-142** 0 of 12, pictures, since 21:59, mac-metal-ae13
+- **0102-strip-142** 6 of 12, pictures, since 21:59, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -24,6 +23,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-smooth-fold8 | 01-02 21:59 | 48 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.3 s | numbers, pictures here |
 | 0102-strip-141 | 01-02 21:58 | 4 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 69.2 s | numbers, pictures here |
 | 0102-camera-trial4 | 01-02 21:58 | 12 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 197.3 s | numbers, pictures here |
 | 0102-camera-longest3 | 01-02 21:58 | 12 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 36.9 s | numbers, pictures here |
@@ -33,4 +33,3 @@ All up.
 | 0102-crater-late7 | 01-02 21:45 | 107 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 25.4 s | numbers, pictures here |
 | 0102-strip-140 | 01-02 21:45 | 5 min | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 19.7 s | numbers, pictures here |
 | 0102-body-poses1 | 01-02 21:43 | 99 s | 34/34 ok, JOBS 5, adapter apple/metal-3, render mean 4.2 s | numbers, pictures here |
-| 0102-camera-longest2 | 01-02 21:43 | 5 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 19.3 s | numbers, pictures here |
