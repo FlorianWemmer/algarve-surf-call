@@ -3556,8 +3556,9 @@ void main(){
   float jetClumps=.65*noiseAcross(clumpAt*2.2+41.5,clumpX*2.2,clumpY*2.2)+.35*noiseAcross(clumpAt*5.5+43.5,clumpX*5.5,clumpY*5.5);
   vec2 tearAt=jetWater.xy*vec2(1.3,.45);
   float jetTears=.6*noiseAcross(tearAt+51.5,dFdx(tearAt),dFdy(tearAt))+.4*jetClumps;
-  float billows=.6*noiseAcross(clumpAt*1.2+61.5,clumpX*1.2,clumpY*1.2)+.4*jetClumps;
-  float landedMass=smoothstep(0.,.25,jetAbove.y)*(1.-smoothstep(.08,.35,jetAbove.x));
+  float billows=.4*noiseAcross(clumpAt*1.2+61.5,clumpX*1.2,clumpY*1.2)+.6*jetClumps;
+  // The landed water whitens lump by lump, not along a soft band.
+  float landedMass=smoothstep(.35,.65,smoothstep(0.,.25,jetAbove.y)*(1.-smoothstep(.08,.35,jetAbove.x))+.9*(billows-.5));
 #endif
   float s2=.0005+.5*slopeVariance*(missing+.5*unresolved);
 #ifdef JET
@@ -3812,9 +3813,11 @@ void main(){
   float strands=.09+.50*mix(.5,noiseAt(rim*vec2(3.1,.9)),strandKept.x)+.32*mix(.5,noiseAt(rim*vec2(9.,2.6)+4.),strandKept.y);
   float crestPx=fwidth(jetWater.x);
   float fingerLine=.7*noiseAt(vec2(jetWater.x*2.5,17.5))+.3*mix(.5,noiseAt(vec2(jetWater.x*6.1,23.5)),1.-smoothstep(.25,.6,6.1*crestPx));
-  float fingerEdge=max(.08,1.5*fwidth(fingerLine));
+  float fingerEdge=max(.22,1.5*fwidth(fingerLine));
   float fingers=smoothstep(.54-fingerEdge,.54+fingerEdge,fingerLine);
-  float young=smoothstep(.4,1.9,jetHere), rimWhite=mix(1.,fingers,smoothstep(.78,.9,jetU))*young;
+  // The tip whitens in clumps of strands. Between them the sheet stays clear water to its ragged edge.
+  float clumped=smoothstep(.42,.7,jetClumps)*smoothstep(.25,.7,strands);
+  float young=smoothstep(.4,1.9,jetHere), rimBand=smoothstep(.78,.9,jetU), rimWhite=mix(1.,clumped,rimBand);
   float hold=jetWater.w*(1.-.55*fingers*smoothstep(.84,1.,jetU));
   hold=clamp(hold+.35*(jetClumps-.5)*(1.-abs(2.*jetWater.w-1.)),0.,1.);
   float holding=hold-.95*strands, holdingPx=fwidth(holding);
@@ -3822,33 +3825,33 @@ void main(){
   float frayWidth=max(.25,1.5*fwidth(hold));
   float frayed=1.-smoothstep(.7-frayWidth,.7+frayWidth,hold);
   float rimmed=.92*(1.-smoothstep(0.,max(.35,3.*holdingPx),-holding));
-  float tornWhite=frayed*max(strung,rimmed)*rimWhite;
+  float tornWhite=frayed*max(strung,rimmed)*rimWhite*young;
   tornWhite=max(tornWhite,landedMass*(.9+.1*strands));
   float fringe=max(.05,max(.5,H)*(.025+.05*noiseAt(vec2(jetWater.x*1.7,5.))+.015*(strands-.5)));
-  float tornBack=.45*(1.-smoothstep(.35,.6,jetClumps))*young;
+  float tornBack=.15*(1.-smoothstep(.35,.6,jetClumps))*young;
   float tipWidth=max(.05,fringe*(.5+1.5*fingers)), tipFrom=jetWater.y-tornBack, tipSpread=max(tipWidth,3.*fwidth(tipFrom));
-  float tipTorn=(1.-smoothstep(0.,tipSpread,tipFrom))*(tipWidth/tipSpread)*max(fingers,1.-smoothstep(.3,.6,jetClumps))*young;
-  tornWhite=max(tornWhite,tipTorn*(.55+.45*strands));
-  float rimBand=smoothstep(.78,.9,jetU);
+  float tipTorn=(1.-smoothstep(0.,tipSpread,tipFrom))*(tipWidth/tipSpread)*clumped*young;
+  tornWhite=max(tornWhite,tipTorn);
   tornWhite*=mix(.5,1.,clamp(sheetFacing/max(.04,3.*fwidth(sheetFacing)),0.,1.));
   float tearEdge=max(.1,3.*fwidth(jetTears));
   float holes=frayed*(1.-rimBand)*(1.-smoothstep(.45-tearEdge,.45,jetTears))*(1.-landedMass);
   tornWhite*=1.-holes;
   tornWhite*=mix(.75+.25*smoothstep(.2,.6,jetClumps),1.,landedMass);
   tornWhite=foamHides(tornWhite*tornWhite);
-  float glassy=sheetOpacity*max(strung*(1.-frayed),.85*holes)*(1.-rimBand*(1.-fingers)*young);
+  float glassy=sheetOpacity*max(strung*(1.-frayed*rimWhite),.85*holes);
   if(backSide) glassy=min(glassy,cover);
   alpha=tornWhite+glassy*(1.-tornWhite);
   if(alpha<.03 || jetHere<.02) discard;
   vec3 massRGB=foamLight(vec3(0.,1.,0.),sunDir,directSun,foamSun(directSun,shade,1.),1.);
-  bubblesRGB=mix(bubblesRGB,massRGB*(.76+.34*smoothstep(.1,.9,billows)),landedMass);
+  bubblesRGB=mix(bubblesRGB,massRGB*(.72+.40*smoothstep(.3,.7,billows)),landedMass);
   // Blended by alpha later, so the light of froth and clear sheet is divided by it here.
   c=(bubblesRGB*tornWhite+c/max(.01,sheetOpacity)*glassy*(1.-tornWhite))/alpha;
-  float ragged=(1.-fingers)*fringe*(.6+1.6*jetClumps)+tornBack;
+  float ragged=(1.-fingers)*fringe*(.4+jetClumps)+tornBack;
   float tipCut=jetWater.y-.08*(strands-.5)-ragged;
   alpha*=smoothstep(0.,max(.35*fringe,3.*fwidth(tipCut)),tipCut);
   alpha*=smoothstep(0.,max(.04,4.5*fwidth(jetAbove.x)),jetAbove.x);
-  float partEdge=max(.05,3.*fwidth(billows)), parts=mix(-.1,-.1+1.2*max(clamp(-jetAbove.x,0.,1.),.5*smoothstep(1.5,4.,jetAbove.y)),landedMass);
+  // It comes apart once its foam stands, first near the water: between its lumps shows that foam.
+  float partEdge=max(.05,3.*fwidth(billows)), parts=mix(-.1,-.1+.75*smoothstep(.1,.7,jetAbove.y+.4*(1.-smoothstep(0.,.3,jetAbove.x))),landedMass);
   alpha*=smoothstep(parts-partEdge,parts+partEdge,billows);
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
