@@ -263,8 +263,11 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
   turned+=out*(max(.12,dot(turned,out))-dot(turned,out));
   let reach=f32(cell.y)/f32(ROWS-1);
   let down=at(cell.x,ROWS-1);
+  // A column that has just thrown shows a sheet without thickness. It is as thick as it is once it has flown 1.25 sqrt(H/g).
+  let flown=clamp(down.since*sqrt(9.81/max(.1,at(cell.x,0).thick/.10))/1.25,0.,1.);
+  let grown=select(1.-(1.-flown)*(1.-flown),1.,down.state>1.5);
   // The tip is a round bead, a little thinner.
-  let thick=n.thick*(1.-.05*smoothstep(.9,1.,reach));
+  let thick=n.thick*(1.-.05*smoothstep(.9,1.,reach))*select(0.,grown,down.state>0.);
   textureStore(places,cell,vec4f(n.at,thick));
   textureStore(normals,cell,vec4f(normalize(turned),n.whole));
   let flies=down.state>0.;
@@ -276,7 +279,10 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
     for(var k=1;f32(k)*lipDX(f32(cell.x))<3.;k++){
       for(var side=-1;side<=1;side+=2){
         let c=cell.x+side*k; let o=at(c,ROWS-1);
-        if(c<0 || c>=COLUMNS || o.state<=0. || abs(o.wave-n.wave)>.5){end=min(end,abs(lipX(f32(c))-here));}
+        let away=abs(lipX(f32(c))-here);
+        // A neighbour that only waits to throw is where the sheet begins: there it is thin already and must not fade.
+        if(c<0 || c>=COLUMNS || abs(o.wave-n.wave)>.5 || (o.state<=0. && o.thick<=0.)){end=min(end,away);}
+        else if(o.state<=0.){end=min(end,2.4+.2*away);}
       }
     }
   }
