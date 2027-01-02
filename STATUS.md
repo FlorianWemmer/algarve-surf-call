@@ -5,22 +5,20 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:15 | 161 GB | 0 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:15 | 160 GB | 0 %, 36 % | working |
 
-## Running (3)
+## Running (2)
 
 - **0102-crater-crumble3** 17 of 17, checks, since 16:10, mac-metal-ae13
-- **0102-wedge-rims-next3** 12 of 12, commit, since 16:13, mac-metal-ae13
-- **0102-crater-crumble4** 0 of 6, prepare, since 16:15, mac-metal-ae13
+- **0102-crater-crumble4** 7 of 7, pictures, since 16:15, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 0102-strip-51: 12 pictures
 
 ## Pictures going up
 
-- 0102-smooth-step2: 11 of 30 parts
-- 0102-sealight-lichen-gate: 0 of 7 parts
+- 0102-sealight-lichen-gate: 4 of 7 parts
 - 0102-veil-big2: 0 of 42 parts
 - 0102-crater-body8: 0 of 70 parts
 - 0102-power-fin3: 0 of 3 parts
@@ -112,12 +110,14 @@ Nothing.
 - 0102-veil-real8: 0 of 63 parts
 - 0102-strip-50: 0 of 17 parts
 - 0102-crater-holes3: 0 of 19 parts
+- 0102-wedge-rims-next3: 0 of 17 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-wedge-rims-next3 | 01-02 16:15 | 83 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 8.0 s | not yet |
 | 0102-veil-real8 | 01-02 16:15 | 117 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 16.4 s | not yet |
 | 0102-crater-holes3 | 01-02 16:14 | 77 s | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s | not yet |
 | 0102-strip-50 | 01-02 16:14 | 86 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
@@ -127,4 +127,3 @@ Nothing.
 | 0102-wedge-one-main3-fr | 01-02 16:13 | 5 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 18.2 s | not yet |
 | 000-0102-strip-49 | 01-02 16:13 | 96 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | yes |
 | 000-0102-white-wet1 | 01-02 16:13 | 2 min | 57/57 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | yes |
-| 0102-strip-48 | 01-02 16:11 | 0 s | withdrawn before it started | not yet |
