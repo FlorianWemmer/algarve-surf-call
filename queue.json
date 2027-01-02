@@ -1,30 +1,19 @@
 {
- "updated": "2027-01-02T11:36:44Z",
+ "updated": "2027-01-02T11:37:17Z",
  "disk_free_gb": 201,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:28:04Z",
-   "beat": "2027-01-02T11:36:44Z",
+   "beat": "2027-01-02T11:37:17Z",
    "free_gb": 201,
-   "gpu_now": 16,
-   "gpu_10min": 52,
+   "gpu_now": 0,
+   "gpu_10min": 50,
    "hold": "PAUSE: update of the kit and farm.py"
   }
  ],
- "running": [
-  {
-   "id": "0102-lip-slab4",
-   "since": "2027-01-02T11:34:08Z",
-   "stage": "commit",
-   "done": 40,
-   "total": 40,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [
   {
    "id": "0102-closeout-wavecheck1",
@@ -52,7 +41,7 @@
  "uploading": [
   {
    "id": "0102-closeout-above",
-   "up": 1,
+   "up": 22,
    "parts": 35,
    "worker": "mac-metal-ae13"
   },
@@ -67,9 +56,27 @@
    "up": 0,
    "parts": 7,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-slab4",
+   "up": 0,
+   "parts": 8,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T11:36:45Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 156,
+   "ok": 40,
+   "total": 40,
+   "result": "40/40 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s",
+   "failed": null,
+   "parts": 8,
+   "uploaded": false,
+   "id": "0102-lip-slab4"
+  },
   {
    "at": "2027-01-02T11:36:38Z",
    "worker": "mac-metal-ae13",
@@ -573,19 +580,6 @@
    "uploaded": true,
    "commit": "c961647c5062b39604344a21fb409f3029986835",
    "id": "0102-sealight-sand"
-  },
-  {
-   "at": "2027-01-02T10:58:26Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 71,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 6, adapter apple/metal-3, render mean 15.7 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "c7a4cc7cd681a58b3716cb99a2f1b2f3cad4d827",
-   "id": "0102-crater-probe"
   }
  ]
 }

@@ -2,26 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:28:04Z",
- "beat": "2027-01-02T11:36:44Z",
+ "beat": "2027-01-02T11:37:17Z",
  "free_gb": 201,
- "gpu_now": 16,
- "gpu_10min": 52,
+ "gpu_now": 0,
+ "gpu_10min": 50,
  "hold": "PAUSE: update of the kit and farm.py",
- "running": [
-  {
-   "id": "0102-lip-slab4",
-   "since": "2027-01-02T11:34:08Z",
-   "stage": "commit",
-   "done": 40,
-   "total": 40,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
    "id": "0102-closeout-above",
-   "up": 1,
+   "up": 22,
    "parts": 35
   },
   {
@@ -33,6 +23,11 @@
    "id": "0102-foam-edge-gate",
    "up": 0,
    "parts": 7
+  },
+  {
+   "id": "0102-lip-slab4",
+   "up": 0,
+   "parts": 8
   }
  ],
  "upload_trouble": null
