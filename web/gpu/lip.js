@@ -268,12 +268,12 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
   textureStore(places,cell,vec4f(n.at,thick));
   textureStore(normals,cell,vec4f(normalize(turned),n.whole));
   let flies=down.state>0.;
-  // Metres along the crest to where the sheet ends, two at most: the shaders fade its last half metre, so no section ends in
-  // a cut, and none hangs between two waves.
-  var end=select(0.,2.,one && flies);
+  // Metres along the crest to where the sheet ends, three at most: the shaders thin it there to a point,
+  // and none hangs between two waves.
+  var end=select(0.,3.,one && flies);
   if(end>0.){
     let here=lipX(f32(cell.x));
-    for(var k=1;k<=6;k++){
+    for(var k=1;f32(k)*lipDX(f32(cell.x))<3.;k++){
       for(var side=-1;side<=1;side+=2){
         let c=cell.x+side*k; let o=at(c,ROWS-1);
         if(c<0 || c>=COLUMNS || o.state<=0. || abs(o.wave-n.wave)>.5){end=min(end,abs(lipX(f32(c))-here));}

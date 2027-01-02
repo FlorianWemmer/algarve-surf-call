@@ -3026,7 +3026,12 @@ float lipMet(vec2 q,vec2 d,float rise,float bend){
 #endif
 varying vec3 world;
 varying vec4 crest;
-varying float sourceFoam,impactFoam,frontAge,section;
+varying float sourceFoam,frontAge,section;
+#ifdef JET
+const float impactFoam=0.;
+#else
+varying float impactFoam;
+#endif
 varying vec3 spilled;
 uniform vec3 reef;
 uniform sampler2D rockBed, bathymetry, shoreView, riderView;
@@ -3196,7 +3201,7 @@ void main(){
   vec3 sheetNormal=normalize(jetNormal+vec3(0.,.002,.01)), n=sheetNormal;
   float sheetFacing=dot(sheetNormal,v);
   bool backSide=sheetFacing<-.02;
-  if(backSide && jetWater.w>.99 && jetWater.y>1. && impactFoam<.01) discard;
+  if(backSide && jetWater.w>.99 && jetWater.y>1.) discard;
   if(backSide){ sheetNormal=-sheetNormal; n=sheetNormal; sheetFacing=-sheetFacing; }
 #else
   vec3 n = normalize(mix(vec3(0.,1.,0.),swellNormal,resolved));
@@ -3256,6 +3261,7 @@ void main(){
   vec2 fineLines=windLayer(vec2(sw.y*.7,2.1*sw.x-.9*waver)+11.,vec2(swX.y*.7,2.1*swX.x),vec2(swY.y*.7,2.1*swY.x));
   perturb+=patches*smoothstep(.05,.3,jetU)*vec2(.03*lines.y+.02*fineLines.y,.01*lines.x+.007*fineLines.x);
   float drawnU=smoothstep(.05,.3,jetU);
+  drawnFace=clamp(.6*lines.y+.5*fineLines.y,-1.,1.)*drawnU*patches;
   float band=noiseAt(vec2(sw.x*1.6,sw.y*.12)+23.), few=smoothstep(.55,.8,noiseAt(vec2(sw.x*.3,sw.y*.15)+31.));
   perturb.x+=.16*drawnU*few*(band-.5);
   float sheetRough=.004+.03*drawnU;
@@ -3548,40 +3554,24 @@ void main(){
   c+=mix(.30,.17,sceneTint[8].x)*line*line*line*(1.-smoothstep(45.,170.,r))*(1.-wallSlope)*(1.-.55*shored)*max(vec3(0.),mix(horizonLight(ray),sceneTint[3],.35)*fillLight-c);
   c=mix(c,vec3(.035,.110,.140)*fillLight,.15*(1.-smoothstep(-.1,.45,swellNormal.y)));
 #else
-  float through_=jetWater.z*(1.+.4*(noiseAt(jetWater.xy*vec2(.4,.06)+3.)-.5));
+  // Toward its end along the crest the sheet gets thinner until it is clear.
+  float here=smoothstep(0.,3.,jetHere);
+  float through_=jetWater.z*here*(1.+.4*(noiseAt(jetWater.xy*vec2(.4,.06)+3.)-.5)+.5*drawnFace);
   float viewPath=through_/max(.22,abs(sheetFacing));
-  float entry=clamp((sheetFacing+.02)/max(.04,3.*fwidth(sheetFacing)),0.,1.);
-  // What shows sharp through the sheet. From here c is the sheet's own light, sheetOpacity what it hides.
-  vec3 passed=waterPassed(viewPath,8.);
-  float hiding=1.-luma(passed), passing=(1.-hiding)*(1.-fresnel);
-  float sheetOpacity=1.-sqrt(passing);
-  vec3 faceC=c;
-  float scattered=4.*through_, held=scattered/(1.+scattered);
-  float flatSeen=luma(waterLevel(vec3(-v.x,v.y,-v.z),max(0.,v.y),directSun,fillLight,levelSigma));
-  vec3 faceBehind=inner*sqrt(max(1.,.4*flatSeen/max(luma(inner*inner),1.e-6)));
-  vec3 backdrop=mix(faceBehind,fillLight,smoothstep(-.1,.3,-v.y));
-  float sunward=-dot(v,sunDir), behindSun=lipSun*smoothstep(-.05,.25,-dot(sheetNormal,sunDir));
-  float phase=12.566371*waterPhase(sunward);
-  float bodyWay=max(.5,H)*(.1+.9*smoothstep(0.,1.,jetU)), sunPath=through_/max(.25,abs(dot(sheetNormal,sunDir)))+bodyWay;
-  vec3 spread=waterPassed(1.5*(viewPath+sunPath),0.)/((1.+.5*scattered)*(1.+.09*bodyWay));
-  vec3 sunThrough=sunLight*sunLight*mix(spread,vec3(luma(spread)),.5+.4*(1.-jetWater.w));
-  vec3 fromBehind=backdrop*backdrop*max(vec3(0.),waterPassed(viewPath,1.2)-passed)
-    +behindSun*.25*phase*(1.-exp(-scattered))*sunThrough;
-  vec3 thinTint=waterPassed(2.5*through_,0.), fill2=fillLight*fillLight;
-  vec3 own=fill2*thinTint*(luma(inner*inner)/max(1.e-6,luma(fill2*thinTint)))*held+fromBehind;
-  vec3 eyeGets=mix(own,bounce*bounce,fresnel)+passed*(1.-fresnel)*backdrop*backdrop;
-  c=max(vec3(0.),sqrt(eyeGets)-(1.-sheetOpacity)*backdrop);
+  // The water of the face, in a sheet: light from behind crosses it, most at the thin tip. From here c is the sheet's
+  // own light and sheetOpacity what it hides.
   float joined=1.-smoothstep(0.,.18,jetU);
-  c=mix(c,faceC,joined); sheetOpacity=mix(sheetOpacity,1.,joined);
-  c*=entry;
-  sheetOpacity*=entry;
+  float sheetOpacity=mix(1.-sqrt(luma(waterPassed(viewPath,8.))*(1.-fresnel*here)),1.,joined*here);
+  vec3 crossed=exp(-vec3(.82,.37,.46)*(2.*viewPath+2.*jetWater.y));
+  float behindSun=lipSun*smoothstep(-.05,.25,-dot(sheetNormal,sunDir));
+  inner=sqrt(inner*inner+(1.-joined)*crossed*(.10*fillLight*fillLight+.8*behindSun*waterPhase(-dot(v,sunDir))*sunLight*sunLight));
+  c=waterSeen(inner,bounce,fresnel)*sheetOpacity;
   vec2 clumpAt=jetWater.xy*vec2(1.,.45), clumpX=dFdx(clumpAt), clumpY=dFdy(clumpAt);
   float jetClumps=.65*noiseAcross(clumpAt*2.2+41.5,clumpX*2.2,clumpY*2.2)+.35*noiseAcross(clumpAt*5.5+43.5,clumpX*5.5,clumpY*5.5);
   vec2 tearAt=jetWater.xy*vec2(1.3,.45);
   float jetTears=.6*noiseAcross(tearAt+51.5,dFdx(tearAt),dFdy(tearAt))+.4*jetClumps;
   float billows=.6*noiseAcross(clumpAt*1.2+61.5,clumpX*1.2,clumpY*1.2)+.4*jetClumps;
-  float massed=smoothstep(.3,.8,impactFoam), aged=massed*smoothstep(.15,1.,jetAbove.y);
-  float landedMass=max(massed,smoothstep(0.,.25,jetAbove.y))*(1.-smoothstep(.08,.35,jetAbove.x));
+  float landedMass=smoothstep(0.,.25,jetAbove.y)*(1.-smoothstep(.08,.35,jetAbove.x));
 #endif
   vec3 bisector=sunDir+v;
   bisector*=inversesqrt(max(1.e-6,dot(bisector,bisector)));
@@ -3593,9 +3583,6 @@ void main(){
   float glitter=waterGlitter(n,v,s2);
   glitter*=.03*visibility*directSun*smoothstep(.15,.6,directSun)*(1.-shade);
   glitter*=1.-.75*wallSlope;
-#ifdef JET
-  glitter*=entry;
-#endif
   c=waterGlint(c,glitter);
   // Seconds since the crest passed. The roller below repeats the one in waveMaps(): change both.
   float elapsed=mod(crest.x,6.2831853)/omega;
@@ -3777,7 +3764,6 @@ void main(){
     foamN=dot(toLight,toLight)>1.e-8 ? normalize(toLight) : foamN;
 #ifdef JET
     foamN.y=abs(foamN.y);
-    foamN=normalize(foamN+.65*massed*(normalize(sunDir+vec3(0.,1.3,0.))-n));
 #endif
     float open=mix(1.,smoothstep(.10,.62,f.lump),(.55+.40*young)*near_);
 #ifndef JET
@@ -3800,17 +3786,17 @@ void main(){
     vec3 fill=mix(1.17,.97,directSun)*frothFill(foamN,sunDir,open)*fillLight*max(0.,1.-1.2*hidden*(1.-proud));
 #ifdef JET
     float aerated=1.-smoothstep(.35,.98,jetWater.w);
-    litFoam=massedLight(fill,directSun,shade,max(max(massed,proud),aerated))*mix(.55,1.,1.-smoothstep(.35,.70,jetWater.w));
+    litFoam=massedLight(fill,directSun,shade,max(proud,aerated))*mix(.55,1.,1.-smoothstep(.35,.70,jetWater.w));
 #else
     litFoam=mix(litFoam,massedLight(fill,directSun,shade,proud),proud);
 #endif
     bubblesRGB=frothLit(fill,open,litFoam,foamN.y,dot(foamN,sunDir));
 #ifdef JET
-    bubblesRGB*=.7+.4*smoothstep(.2,.8,mix(jetClumps,billows,massed));
+    bubblesRGB*=.7+.4*smoothstep(.2,.8,jetClumps);
     float frothThrough=1./(1.+jetWater.z*(.3+1.4*f.lump)*(.6+.8*jetClumps)/.02);
     float backLit=smoothstep(-.15,.25,-dot(n,sunDir))*mix(.5,max(0.,-dot(n,sunDir)),.4);
     bubblesRGB=sqrt(bubblesRGB*bubblesRGB+sceneTint[11].y*lipSun*backLit*frothThrough*sunLight*sunLight);
-    bubblesRGB*=mix(vec3(1.),vec3(1.02,1.05,1.11),diffuseShade*(1.-massed));
+    bubblesRGB*=mix(vec3(1.),vec3(1.02,1.05,1.11),diffuseShade);
 #else
     bubblesRGB*=mix(vec3(1.),vec3(1.02,1.05,1.11),diffuseShade*(1.-proud));
 #endif
@@ -3894,22 +3880,20 @@ void main(){
   float strung=smoothstep(-max(.10,1.5*holdingPx),max(.10,1.5*holdingPx),holding);
   float frayWidth=max(.25,1.5*fwidth(hold));
   float frayed=1.-smoothstep(.7-frayWidth,.7+frayWidth,hold);
-  float dense=smoothstep(.3,.8,impactFoam), rimmed=.92*(1.-smoothstep(0.,max(.35,3.*holdingPx),-holding));
-  float tornWhite=frayed*max(strung,mix(rimmed,.86+.14*strands,dense));
-  tornWhite=max(tornWhite*rimWhite,frayed*dense*(.86+.14*strands));
-  tornWhite=max(tornWhite,landedMass*(.9+.1*strands)*(1.-.4*aged*(1.-smoothstep(.2,.7,billows))));
+  float rimmed=.92*(1.-smoothstep(0.,max(.35,3.*holdingPx),-holding));
+  float tornWhite=frayed*max(strung,rimmed)*rimWhite;
+  tornWhite=max(tornWhite,landedMass*(.9+.1*strands));
   float fringe=max(.05,max(.5,H)*(.025+.05*noiseAt(vec2(jetWater.x*1.7,5.))+.015*(strands-.5)));
   float tornBack=.45*(1.-smoothstep(.35,.6,jetClumps))*young;
   float tipWidth=max(.05,fringe*(.5+1.5*fingers)), tipFrom=jetWater.y-tornBack, tipSpread=max(tipWidth,3.*fwidth(tipFrom));
   float tipTorn=(1.-smoothstep(0.,tipSpread,tipFrom))*(tipWidth/tipSpread)*max(fingers,1.-smoothstep(.3,.6,jetClumps))*young;
   tornWhite=max(tornWhite,tipTorn*(.55+.45*strands));
   float rimBand=smoothstep(.78,.9,jetU);
-  float tearUnder=.45-.2*dense;
   tornWhite*=mix(.5,1.,clamp(sheetFacing/max(.04,3.*fwidth(sheetFacing)),0.,1.));
   float tearEdge=max(.1,3.*fwidth(jetTears));
-  float holes=frayed*(1.-rimBand)*(1.-smoothstep(tearUnder-tearEdge,tearUnder,jetTears))*(1.-landedMass);
+  float holes=frayed*(1.-rimBand)*(1.-smoothstep(.45-tearEdge,.45,jetTears))*(1.-landedMass);
   tornWhite*=1.-holes;
-  tornWhite*=mix(.75+.25*smoothstep(.2,.6,jetClumps),1.,max(aged,landedMass));
+  tornWhite*=mix(.75+.25*smoothstep(.2,.6,jetClumps),1.,landedMass);
   float glassy=sheetOpacity*max(strung*(1.-frayed),.85*holes)*(1.-rimBand*(1.-fingers)*young);
   if(backSide) glassy=min(glassy,cover);
   alpha=tornWhite+glassy*(1.-tornWhite);
@@ -3920,16 +3904,11 @@ void main(){
   bubblesRGB=mix(bubblesRGB,massRGB*(.76+.34*smoothstep(.1,.9,billows)),landedMass);
   // Blended by alpha later, so the light of froth and clear sheet is divided by it here.
   c=(bubblesRGB*white*tornWhite+c/max(.01,sheetOpacity)*glassy*(1.-tornWhite))/alpha;
-  alpha*=smoothstep(.02,.5,jetHere);
-  float ends=.15+.9*jetClumps, endsEdge=max(.35,3.*fwidth(jetHere-ends));
-  alpha*=smoothstep(ends-endsEdge,ends+endsEdge,jetHere);
   float ragged=(1.-fingers)*fringe*(.6+1.6*jetClumps)+tornBack;
   float tipCut=jetWater.y-.08*(strands-.5)-ragged;
   alpha*=smoothstep(0.,max(.35*fringe,3.*fwidth(tipCut)),tipCut);
-  float downTo=-.9*massed;
-  alpha*=smoothstep(downTo,downTo+max(mix(.04,.3,massed),4.5*fwidth(jetAbove.x)),jetAbove.x);
-  float parts=mix(-.1,.47,aged), partEdge=max(.05+.08*aged,3.*fwidth(billows));
-  parts=mix(parts,-.1+1.2*max(clamp(-jetAbove.x,0.,1.),.5*smoothstep(1.5,4.,jetAbove.y)),landedMass);
+  alpha*=smoothstep(0.,max(.04,4.5*fwidth(jetAbove.x)),jetAbove.x);
+  float partEdge=max(.05,3.*fwidth(billows)), parts=mix(-.1,-.1+1.2*max(clamp(-jetAbove.x,0.,1.),.5*smoothstep(1.5,4.,jetAbove.y)),landedMass);
   alpha*=smoothstep(parts-partEdge,parts+partEdge,billows);
 #endif
   gl_FragColor=vec4(air(c,world,1.),alpha);
@@ -8784,7 +8763,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const lipMain=lipVertex+roughShader+`
     uniform float pixelHeight;
     varying vec4 jetWater, crest;
-    varying float jetU, jetHere, sourceFoam, impactFoam, frontAge, section;
+    varying float jetU, jetHere, sourceFoam, frontAge, section;
     varying vec2 jetAbove;
     varying vec3 world, jetNormal, spilled;
     void main(){
@@ -8801,44 +8780,26 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       crest=vec4(0.,.08+.50*smoothstep(.90,1.,jetU)+.55*(1.-smoothstep(.35,.98,whole))+.22*(1.-smoothstep(.003,.008,thick))*smoothstep(.2,.8,jetU),0.,1.);
       sourceFoam=0.; frontAge=0.; section=0.; spilled=vec3(0.);
       jetHere=water.z;
-      float own=texelFetch(lipAbove,ivec2(position.xy),0).x, aboveNear=9., ageNear=-9., landNear=0.;
+      float own=texelFetch(lipAbove,ivec2(position.xy),0).x, aboveNear=9., ageNear=-9.;
       for(int k=-2;k<=2;k++){
         ivec2 c=ivec2(clamp(int(position.x)+k,0,${maps.columns-1}),int(position.y));
         vec2 a=texelFetch(lipAbove,c,0).xy;
-        vec2 w=texelFetch(lipWaters,c,0).xw;
-        float d=abs(w.x-water.x);
+        float d=abs(texelFetch(lipWaters,c,0).x-water.x);
         a.y=max(a.y,texelFetch(lipAbove,ivec2(c.x,${maps.rows-1}),0).y-.6*max(a.x,0.));
         aboveNear=min(aboveNear,clamp(a.x,min(own,0.),1.5)+.25*d);
         ageNear=max(ageNear,a.y-d/3.);
-        landNear=max(landNear,.8*smoothstep(1.5,2.,w.y)-.6*d);
       }
-      jetAbove=vec2(aboveNear,ageNear); impactFoam=landNear;
+      jetAbove=vec2(aboveNear,ageNear);
       gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
     }`;
   const lipMesh=new T.Mesh(lipShape,new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,
     transparent:true,depthWrite:false,forceSinglePass:true,defines:{JET:1},fragmentShader:water,vertexShader:lipMain}));
   lipMesh.frustumCulled=false;
-  // After the far coast (2, 3) and before drops and spray (4), as the clear sheet writes no depth.
+  // After the far coast (2, 3) and before drops and spray (4). It writes no depth: the shade that finish() draws in
+  // hollows would line its edge in black.
   lipMesh.renderOrder=3.5;
   waterGroup.add(lipMesh);
-  // Depth of the thick, whole part of the lip, so that the clear sheet draws only one layer there.
-  const lipBody=new T.Mesh(lipShape,new T.ShaderMaterial({
-    uniforms,side:T.DoubleSide,transparent:true,colorWrite:false,depthWrite:true,forceSinglePass:true,vertexShader:lipMain,
-    polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:2,
-    fragmentShader:`
-    varying vec4 jetWater;
-    varying float jetU, jetHere, impactFoam;
-    varying vec2 jetAbove;
-    varying vec3 world, jetNormal;
-    void main(){
-      float facing=abs(dot(normalize(jetNormal+vec3(0.,1.e-6,0.)),normalize(cameraPosition-world+vec3(0.,1.e-6,0.))));
-      if(jetWater.w<.97 || jetU<.15 || jetU>.8 || jetHere<.8 || jetAbove.x<.35 || impactFoam>.05 || jetWater.z<.04 || facing<.2) discard;
-      gl_FragColor=vec4(0.);
-    }`}));
-  lipBody.frustumCulled=false;
-  lipBody.renderOrder=3.45;
-  waterGroup.add(lipBody);
   const film=finish(T,renderer,volume);
   const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
   waterGroup.add(sea,deepSea,puffs);
