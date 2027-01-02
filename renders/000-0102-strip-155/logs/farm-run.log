@@ -1,0 +1,43 @@
+[22:39:15] 9 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-155
+[22:39:15] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:39:15] start t (translate 1e74cdb1ed92)
+[22:39:16] build 1e74cdb1ed92 (origin/gpu/0102-one-strip-layers): page
+[22:39:20] t: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:39:27] start page (render 1e74cdb1ed92)
+[22:39:27] start under (render 1e74cdb1ed92)
+[22:39:27] start share (render 1e74cdb1ed92)
+[22:39:35] not yet: share lacks a shader of the guess, taken again
+[22:39:35] start age (render 1e74cdb1ed92)
+[22:39:36] not yet: under lacks a shader of the guess, taken again
+[22:39:36] start cols (render 1e74cdb1ed92)
+[22:39:36] not yet: page lacks a shader of the guess, taken again
+[22:39:42] not yet: age lacks a shader of the guess, taken again
+[22:39:44] not yet: cols lacks a shader of the guess, taken again
+[22:40:14] t: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:40:16] start cols (render 1e74cdb1ed92)
+[22:40:16] start age (render 1e74cdb1ed92)
+[22:40:17] start page (render 1e74cdb1ed92)
+[22:40:24] done t 67.5s (1/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:40:27] start share (render 1e74cdb1ed92)
+[22:40:35] taken age 18.2s, counts when the translation has its 49 programs
+[22:40:35] done age 18.2s (2/9)
+[22:40:35] 1e74cdb1ed92: 1 pictures of the guess count
+[22:40:35] start metres (render 1e74cdb1ed92)
+[22:40:35] taken cols 19.3s, counts when the translation has its 49 programs
+[22:40:35] done cols 19.3s (3/9)
+[22:40:35] 1e74cdb1ed92: 1 pictures of the guess count
+[22:40:35] start sayhigh (render 1e74cdb1ed92)
+[22:40:38] taken page 20.1s, counts when the translation has its 49 programs
+[22:40:38] done page 20.1s (4/9)
+[22:40:38] 1e74cdb1ed92: 1 pictures of the guess count
+[22:40:38] start saylow (render 1e74cdb1ed92)
+[22:40:39] done metres 4.7s (5/9)
+[22:40:40] done sayhigh 4.7s (6/9)
+[22:40:42] done saylow 4.2s (7/9)
+[22:40:42] start under (render 1e74cdb1ed92)
+[22:40:46] done share 18.8s (8/9)
+[22:40:51] done under 8.3s (9/9)
+[22:41:03] metrics.js: 8 pictures in 11.32 s: /Users/flo/surf-gpu-work/out/000-0102-strip-155/metrics.json
+[22:41:12] sheet.js: sheets in 8.1 s
+[22:41:17] lossless.js: 16 pictures (0 as differences) 18.3 -> 6.0 MB (33.1 %), pixels checked, in 4.5 s
+[22:41:19] 9 of 9 ok in 124 s: /Users/flo/surf-gpu-work/out/000-0102-strip-155/results.json
