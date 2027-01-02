@@ -7,5 +7,6 @@
  "result": "61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.1 s; check: gpu/0102-sealight-face ok",
  "failed": null,
  "parts": 7,
- "uploaded": false
+ "uploaded": true,
+ "commit": "91935abf47b1393c2b7a684292ac711a117fb88e"
 }
