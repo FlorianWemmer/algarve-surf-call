@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-02T05:24:46Z",
+ "updated": "2027-01-02T05:29:51Z",
  "disk_free_gb": 125,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T05:24:46Z",
+   "beat": "2027-01-02T05:29:51Z",
    "free_gb": 125,
    "gpu_now": 0,
    "gpu_10min": 0,
