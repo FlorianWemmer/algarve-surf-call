@@ -1,16 +1,16 @@
 # Render farm
 
-Written 2027-01-02 20:23 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 20:24 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:23 | 165 GB | 17 %, 18 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:24 | 165 GB | 25 %, 19 % | working |
 
 ## Running (2)
 
-- **000-sealight-car8** 3 of 6, pictures, since 20:23, mac-metal-ae13
-- **0102-veil-crest14** 5 of 14, pictures, since 20:23, mac-metal-ae13
+- **0102-lip-edge17** 0 of 22, pictures, since 20:24, mac-metal-ae13
+- **0102-power-wait7** 0 of 10, pictures, since 20:24, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -24,6 +24,8 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-sealight-car8 | 01-02 20:24 | 63 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | numbers, pictures here |
+| 0102-veil-crest14 | 01-02 20:24 | 58 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 8.5 s | numbers, pictures here |
 | 0102-lip-paint1 | 01-02 20:22 | 110 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s | numbers, pictures here |
 | 0102-veil-paint1 | 01-02 20:22 | 55 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 10.4 s | numbers, pictures here |
 | 0102-power-wait5 | 01-02 20:22 | 93 s | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 6.8 s | numbers, pictures here |
@@ -32,5 +34,3 @@ All up.
 | 0102-veil-crest13 | 01-02 20:21 | 55 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 6.4 s | numbers, pictures here |
 | 0102-power-wait4 | 01-02 20:20 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-power-hold ok | yes |
 | 0102-lip-edgefilm16 | 01-02 20:19 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 16.1 s | numbers, pictures here |
-| 0102-lip-edge16 | 01-02 20:19 | 2 min | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | numbers, pictures here |
-| 0102-veil-crest12 | 01-02 20:19 | 2 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 11.1 s | numbers, pictures here |
