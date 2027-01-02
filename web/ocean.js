@@ -2133,6 +2133,8 @@ void main() {
     follows=vec3(-4.-max(-2.5,wave.age),on,rest.z-base.z-crestHere.z+placeAcross(end+here,weightAcross).z+wave.lean*(behind ? label.x : label.y));
     float green=on*(1.-smoothstep(1.2,2.2,wave.age));
     crest.yz*=1.-green; frontAge*=1.-green; rolled*=1.-green;
+    // The white of the landing is a surface of its own there, whitewater().
+    impactFoam*=1.-on;
     // Over the lip and its tube the chop is that of the crest: both sides of the sheet move together.
     open.z=mix(open.z,wave.chop,on*ease5(-.3,.1,u)*(1.-ease5(.8,1.7,u)));
   }
@@ -2520,14 +2522,14 @@ vec4 alongCrest(vec2 at,float rate){
         pixelAt=2.*length(toward)/(max(1.,pixelHeight)*projectionMatrix[1][1]);
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`)));
-  // White water that the lip throws up where it lands. Its grid has the breaking wave's columns and runs across the landing line, from
-  // the lip's side (0) to the front (1), wherever that front is: so a row lies on each edge, where the white is 0 thick.
-  // Heights and reach over time follow a computed landing, in heights D and sqrt(D/g).
-  const across=rows>30 ? 30 : 20, splash=lipColumns=>{
-    const places=new Float32Array(3*lipColumns*(across+1)), order=[];
-    for (let r=0;r<=across;r++) for (let c=0;c<lipColumns;c++) {
-      const a=r*lipColumns+c;
-      places.set([c,r/across,0],3*a);
+  // White water that the lip throws up where it lands, in four thin pieces on the breaking wave's columns: a layer on the water across
+  // the landing line, a little up the lip's front (row 0) and ahead to wherever its front is (last row), and three sheets that stand
+  // on the line, free and torn at the top. Each is 0 thick at its edges. Size over time follows a computed landing, in D and sqrt(D/g).
+  const splash=(lipColumns,across)=>{
+    const places=new Float32Array(12*lipColumns*(across+1)), order=[];
+    for (let sheet=0;sheet<4;sheet++) for (let r=0;r<=across;r++) for (let c=0;c<lipColumns;c++) {
+      const a=(sheet*(across+1)+r)*lipColumns+c;
+      places.set([c,r/across,sheet],3*a);
       if (c<lipColumns-1 && r<across) order.push(a,a+lipColumns,a+1,a+1,a+lipColumns,a+lipColumns+1);
     }
     const g=new T.BufferGeometry();
@@ -2535,7 +2537,7 @@ vec4 alongCrest(vec2 at,float rate){
     g.setIndex(new T.BufferAttribute(new Uint32Array(order),1));
     return g;
   };
-  const landed=splash(columns>400 ? 800 : 384);
+  const landed=rows>30 ? splash(800,18) : splash(384,12);
   group.add(new T.Mesh(landed,white(waves+rollerShader+`
       varying vec3 place, normalAt, heapPlace, heapBase;
       varying float body, tall, fore, heapRunning, foot, pixelAt;
@@ -2552,42 +2554,60 @@ vec4 alongCrest(vec2 at,float rate){
         body=0.;
         foot=0.;
         int c=int(position.x), last=textureSize(crestColumns,0).x-1;
-        vec4 crest=texelFetch(crestColumns,ivec2(c,0),0), form=texelFetch(crestColumns,ivec2(c,1),0), ends=texelFetch(crestColumns,ivec2(c,2),0);
-        if(ends.w<=0. || face<=1. || lipAny<=0. || crest.w<=.02) return;
-        vec3 base=vec3(0.), lifted=vec3(0.), dx=vec3(0.), dq=vec3(0.);
-        float d=0., high=0., shown=0., x=columnX(position.x,float(last+1));
-        // This place, its neighbour columns and a step ahead, for the normal.
+        vec4 crest=texelFetch(crestColumns,ivec2(c,0),0), ends=texelFetch(crestColumns,ivec2(c,2),0);
+        if(ends.w<=0. || face<=1. || lipAny<=0. || crest.w<=.02 || texelFetch(crestColumns,ivec2(c,4),0).y<=0.) return;
+        float sheet=position.z, count=float(last+1), way=0.;
+        vec3 dx=vec3(0.), dq=vec3(0.);
+        // This place, its neighbour columns and a step onwards, for the normal.
         for(int i=0;i<4;i++){
           int n=clamp(c+(i==1 ? -1 : i==2 ? 1 : 0),0,last);
-          float q=position.y+(i==3 ? .02 : 0.), xn=columnX(float(n),float(last+1)), wide=columnX(float(n)+1.,float(last+1))-xn;
-          vec4 f=texelFetch(crestColumns,ivec2(n,1),0), e=texelFetch(crestColumns,ivec2(n,2),0), l=texelFetch(crestColumns,ivec2(n,4),0);
-          float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w;
+          float q=position.y+(i==3 ? .02 : 0.), x=columnX(float(n),count), wide=columnX(float(n)+1.,count)-x;
+          vec4 f=texelFetch(crestColumns,ivec2(n,1),0), e=texelFetch(crestColumns,ivec2(n,2),0), l=texelFetch(crestColumns,ivec2(n,4),0), at, on;
+          float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=l.x, far=0., thick=0., edge=1.;
           // No two places along the line throw alike, but all throw.
-          float uneven=1.+.30*uneven1(xn,1.3*D,41.*f.w,wide)+.20*uneven1(xn,.45*D,43.*f.w,wide), lagging=t/max(.6,uneven);
-          float rise=.8*(1.-exp(-pow(lagging/.8,1.2)))*(1.-smoothstep(2.2,3.6,t))*uneven;
-          float front=.02+1.15*(1.-exp(-pow(lagging/1.25,.95))), back=.04+.33*smoothstep(.5,1.45,t)+.34*smoothstep(1.45,2.,t);
-          float far=mix(-back,front,q), p=far<0. ? 1.+far/back : 1.-far/front;
-          // Found on the surface by its length along the curve.
-          float s=l.x;
-          vec4 at, on;
-          onSwept(n,s,at,on);
-          float from=at.w;
-          for(int k=0;k<3;k++){ s=clamp(s+(far*D-(at.w-from))/max(.05,length(on.xy)),outlineTip()+.02,.999); onSwept(n,s,at,on); }
-          float h=rise*D*(far<0. ? smoothstep(0.,1.,p) : p*(2.-p));
-          vec3 low=vec3(xn,at.x+e.y,at.y), to=low+h*normalize(vec3(0.,1.,.35));
-          if(i==0){ base=low; lifted=to; d=far*D; high=h; shown=smoothstep(0.,.25,p)*smoothstep(0.,.10,t)*min(1.,2.*crest.w); tall=.8*D; fore=.5+.5*far/front;
-            heapPlace=vec3(heapAt(xn,wave,d),heapShift(xn,wave)); }
-          else if(i==1) dx-=to; else if(i==2) dx+=to; else dq=to-lifted;
+          float uneven=1.+.25*uneven1(x,1.3*D,41.*f.w+7.*sheet,wide)+.25*uneven1(x,.4*D,43.*f.w+7.*sheet,wide);
+          float white=mix(.35,1.,1.-exp(-pow(t/.16,1.5)))*(1.-smoothstep(2.2,3.6,t))*min(1.,2.*crest.w);
+          vec3 to;
+          if(sheet<.5){
+            float front=(.07+1.1*(1.-exp(-t/1.25)))*uneven, back=.03+.03*smoothstep(0.,.5,t)+.32*smoothstep(.5,1.45,t)+.34*smoothstep(1.45,2.,t);
+            bool lip=q<.3;
+            if(lip) s=outlineTip();
+            far=lip ? (q/.3-1.)*back : (q-.3)/.7*front;
+            onSwept(n,s,at,on);
+            vec2 from=at.zw;
+            for(int k=0;k<3;k++){
+              s+=(far*D-(lip ? at.z-from.x : at.w-from.y))/max(.05,length(on.xy));
+              s=lip ? clamp(s,.05,outlineTip()) : clamp(s,l.x,.999);
+              onSwept(n,s,at,on);
+            }
+            edge=lip ? q/.3 : 1.-(q-.3)/.7;
+            vec2 up=normalize(vec2(on.y,-on.x)+vec2(1.e-5,0.));
+            thick=(.05+.20*smoothstep(0.,.8,t))*smoothstep(0.,.6,edge);
+            to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D)*vec3(0.,up);
+          } else {
+            onSwept(n,s,at,on);
+            // It leaves flat and fast and stands up within .3 of its time. The three stand apart and differ in height.
+            float turn=.2+.75*(1.-exp(-t/.22))+.38*(sheet-2.), high=.8*(1.-exp(-pow(t/.8,1.2)))*uneven*(sheet<1.5 ? .7 : sheet<2.5 ? 1. : .8);
+            high=(high+.05)*(1.-smoothstep(1.9,3.5,t));
+            float long_=high/max(.45,sin(turn));
+            far=q*long_;
+            edge=1.-q;
+            thick=.085*(1.-.75*q)*smoothstep(0.,.35,edge);
+            to=vec3(x,at.x+e.y,at.y)+D*vec3(0.,far*sin(turn)-.25*q*far,far*cos(turn)+.20*q*far);
+          }
+          if(i==0){
+            place=to; way=thick*white*D; body=edge*min(1.,8.*white); tall=min(1.7,D); fore=.4;
+            heapPlace=vec3(heapAt(x,wave,far*D+5.*sheet),heapShift(x,wave+sheet));
+          } else if(i==1) dx-=to; else if(i==2) dx+=to; else dq=to-place;
         }
-        if(shown<=0.) return;
+        if(way<=0.) { body=0.; return; }
         vec3 n=cross(dq,dx);
-        normalAt=dot(n,n)>1.e-14 ? normalize(n) : vec3(0.,1.,0.);
-        body=shown;
+        // Froth scatters the light: a thin sheet is as bright below as above.
+        normalAt=normalize((dot(n,n)>1.e-14 ? normalize(n) : vec3(0.,1.,0.))+vec3(0.,.35,0.));
         heapRunning=heapRun();
-        heapBase=base;
-        // A hand nearer to the eye, as its triangles are others than the water's.
-        vec3 toward=cameraPosition-lifted;
-        place=lifted+toward*min(.02,.06/max(1.,length(toward)));
+        heapBase=place-vec3(0.,way,0.);
+        vec3 toward=cameraPosition-place;
+        place+=toward*min(.02,.06/max(1.,length(toward)));
         pixelAt=2.*length(toward)/(max(1.,pixelHeight)*projectionMatrix[1][1]);
         gl_Position=projectionMatrix*viewMatrix*vec4(place,1.);
       }`)));
