@@ -1794,15 +1794,23 @@ function waveMaps(T,renderer,uniforms,fine) {
         gl_FragColor=row==2 ? vec4(inside.z,inside.w,at.z,at.w) : vec4(inside.xy,gap,touch);
       }
     }`);
-  // The same surface, its slopes turned so that lip and water share one at the contact.
+  // The same surface, its slopes turned so that lip and water share one at the contact. What lies under the water ahead of the contact
+  // goes up to .3 heights deeper, both sides of the lip alike: the sea may draw the trough there lower than the curve, and the lip's edge
+  // would come out as a splinter.
   const joined=inRows(2*sweptRows(fine),`
     uniform highp sampler2D crestColumns, tracedPlaces, metPlaces;
     void main(){
       const int rows=${sweptRows(fine)}, edge=${Math.floor(sweptTip*sweptRows(fine))};
       ivec2 at=ivec2(gl_FragCoord.xy);
       vec4 q=texelFetch(tracedPlaces,at,0);
+      if(at.y<rows){
+        vec4 sunk=texelFetch(metPlaces,ivec2(at.x,2),0);
+        float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, n=float(at.y);
+        if(n>sunk.z && n<sunk.x) q.x-=.3*D*min(1.,.5*(sunk.x-n))*texelFetch(metPlaces,ivec2(at.x,1),0).z*smoothstep(0.,.25*D,q.y-texelFetch(metPlaces,ivec2(at.x,0),0).y);
+        gl_FragColor=q;
+        return;
+      }
       gl_FragColor=q;
-      if(at.y<rows) return;
       // Where the curve hardly moves on it has no direction of its own: there its neighbours' counts.
       float pace=length(q.xy), D=texelFetch(crestColumns,ivec2(at.x,1),0).y;
       if(pace<.1*D) q.xy+=(1.-smoothstep(.05*D,.1*D,pace))*.5*(texelFetch(tracedPlaces,ivec2(at.x,max(rows,at.y-2)),0).xy+texelFetch(tracedPlaces,ivec2(at.x,min(2*rows-1,at.y+2)),0).xy);
@@ -1816,7 +1824,7 @@ function waveMaps(T,renderer,uniforms,fine) {
   // What lip and wall do to the light of each place, in the plane of its column: share of the sky they hide, the angle over the
   // horizon ahead where they begin, metres of water under it to the other side of the sheet (9: none).
   const shaded=inRows(sweptRows(fine),`
-    uniform highp sampler2D crestColumns, sweptPlaces, metPlaces;
+    uniform highp sampler2D crestColumns, tracedPlaces, sweptPlaces, metPlaces;
     float across(vec2 a,vec2 b){ return a.x*b.y-a.y*b.x; }
     float seenOf(float lo,float hi,float f){ return max(0.,sin(hi-f)-sin(lo-f)); }
     void main(){
@@ -1825,11 +1833,11 @@ function waveMaps(T,renderer,uniforms,fine) {
       gl_FragColor=vec4(0.,3.1415927,9.,0.);
       if(texelFetch(crestColumns,ivec2(at.x,2),0).w<=0.) return;
       float D=texelFetch(crestColumns,ivec2(at.x,1),0).y, top=3.1415927, thick=9., into=0.;
-      vec2 P=texelFetch(sweptPlaces,at,0).yx, T=normalize(texelFetch(sweptPlaces,at+ivec2(0,rows),0).yx+vec2(1.e-5,0.)), N=vec2(-T.y,T.x), last=vec2(0.);
+      vec2 P=texelFetch(tracedPlaces,at,0).yx, T=normalize(texelFetch(sweptPlaces,at+ivec2(0,rows),0).yx+vec2(1.e-5,0.)), N=vec2(-T.y,T.x), last=vec2(0.);
       vec4 sunk=texelFetch(metPlaces,ivec2(at.x,2),0), end=texelFetch(metPlaces,ivec2(at.x,3),0);
       for(int i=0;i<parts;i++){
         int row=i*(rows-1)/(parts-1);
-        vec2 q=texelFetch(sweptPlaces,ivec2(at.x,row),0).yx, a=last-P, b=q-P, e=q-last;
+        vec2 q=texelFetch(tracedPlaces,ivec2(at.x,row),0).yx, a=last-P, b=q-P, e=q-last;
         last=q;
         float n=float(row);
         bool within=row<=edge ? n>sunk.z : n<sunk.x || (n>sunk.y && n<sunk.w);
@@ -1839,7 +1847,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       }
       // Light passes the landed curtain as long as there is air behind it. Towards the end of the tube, and where it is hardly open,
       // the water gets solid by degrees.
-      float deep=distance(texelFetch(metPlaces,ivec2(at.x,0),0).xy,texelFetch(sweptPlaces,ivec2(at.x,edge),0).xy);
+      float deep=distance(texelFetch(metPlaces,ivec2(at.x,0),0).xy,texelFetch(tracedPlaces,ivec2(at.x,edge),0).xy);
       float solid=end.w*smoothstep(0.,.5*D,deep)*max(max(into,1.-smoothstep(0.,.5*D,distance(P-thick*N,end.yx))),1.-smoothstep(.03*D,.15*D,end.z));
       thick=min(9.,thick+3.*D*solid*solid);
       float f=atan(N.y,N.x), lo=max(0.,f-1.5707963), hi=max(lo,min(3.1415927,f+1.5707963));
