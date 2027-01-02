@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T21:20:39Z",
+ "updated": "2027-01-02T21:21:14Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:20:39Z",
+   "beat": "2027-01-02T21:21:14Z",
    "free_gb": 159,
    "gpu_now": 99,
-   "gpu_10min": 46,
+   "gpu_10min": 47,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-camera-trial2",
    "since": "2027-01-02T21:18:17Z",
    "stage": "pictures",
-   "done": 18,
+   "done": 24,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -53,9 +53,42 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-135",
+   "since": "2027-01-02T21:20:40Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-closeout-clock",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-closeout-crest",
+   "kind": "pictures",
+   "total": 12,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
   {
