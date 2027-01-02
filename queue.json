@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T15:00:52Z",
- "disk_free_gb": 185,
+ "updated": "2027-01-02T15:01:30Z",
+ "disk_free_gb": 187,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:00:52Z",
-   "free_gb": 185,
-   "gpu_now": 21,
-   "gpu_10min": 26,
+   "beat": "2027-01-02T15:01:30Z",
+   "free_gb": 187,
+   "gpu_now": 44,
+   "gpu_10min": 27,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "0102-smooth-step1",
    "since": "2027-01-02T15:00:27Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 8,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -137,14 +137,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-striplip-9",
-   "up": 11,
-   "parts": 13,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-one-white7",
-   "up": 0,
+   "up": 13,
    "parts": 21,
    "worker": "mac-metal-ae13"
   },
