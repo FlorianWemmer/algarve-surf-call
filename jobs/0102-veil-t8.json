@@ -1,0 +1,90 @@
+{
+ "note": "Veil: numbers of the version that ships",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "frames": 1
+ },
+ "jobs": [
+  {
+   "name": "main-amado-ph-+4",
+   "build": "daf8b50b48c2508992cc95591f061c110b8a2e2a",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 4,
+   "size": "390x844",
+   "dpr": 3,
+   "out": "main/amado-ph-+4.png"
+  },
+  {
+   "name": "main-amado-close-+0",
+   "build": "daf8b50b48c2508992cc95591f061c110b8a2e2a",
+   "route": "amado?h=16&pose=.42,.42",
+   "clock": "2026-12-31T16:30",
+   "at": 0,
+   "size": "1280x720",
+   "dpr": 1,
+   "out": "main/amado-close-+0.png"
+  },
+  {
+   "name": "main-arrifana-close-+2",
+   "build": "daf8b50b48c2508992cc95591f061c110b8a2e2a",
+   "route": "arrifana?h=11&pose=.42,.42",
+   "clock": "2026-12-31T11:00",
+   "at": 2,
+   "size": "1280x720",
+   "dpr": 1,
+   "out": "main/arrifana-close-+2.png"
+  },
+  {
+   "name": "main-beliche-close-+0",
+   "build": "daf8b50b48c2508992cc95591f061c110b8a2e2a",
+   "route": "beliche?h=12&pose=.42,.42",
+   "clock": "2026-12-31T12:00",
+   "at": 0,
+   "size": "1280x720",
+   "dpr": 1,
+   "out": "main/beliche-close-+0.png"
+  },
+  {
+   "name": "mine-amado-ph-+4",
+   "build": "origin/gpu/0102-veil-torn",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 4,
+   "size": "390x844",
+   "dpr": 3,
+   "out": "mine/amado-ph-+4.png"
+  },
+  {
+   "name": "mine-amado-close-+0",
+   "build": "origin/gpu/0102-veil-torn",
+   "route": "amado?h=16&pose=.42,.42",
+   "clock": "2026-12-31T16:30",
+   "at": 0,
+   "size": "1280x720",
+   "dpr": 1,
+   "out": "mine/amado-close-+0.png"
+  },
+  {
+   "name": "mine-arrifana-close-+2",
+   "build": "origin/gpu/0102-veil-torn",
+   "route": "arrifana?h=11&pose=.42,.42",
+   "clock": "2026-12-31T11:00",
+   "at": 2,
+   "size": "1280x720",
+   "dpr": 1,
+   "out": "mine/arrifana-close-+2.png"
+  },
+  {
+   "name": "mine-beliche-close-+0",
+   "build": "origin/gpu/0102-veil-torn",
+   "route": "beliche?h=12&pose=.42,.42",
+   "clock": "2026-12-31T12:00",
+   "at": 0,
+   "size": "1280x720",
+   "dpr": 1,
+   "out": "mine/beliche-close-+0.png"
+  }
+ ]
+}
