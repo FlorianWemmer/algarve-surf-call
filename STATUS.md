@@ -5,16 +5,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:19 | 159 GB | 56 %, 28 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:19 | 159 GB | 37 %, 28 % | working |
 
-## Running (4)
+## Running (3)
 
-- **000-0102-strip-52** 6 of 6, pictures, since 16:17, mac-metal-ae13
-- **0102-crater-who1** 11 of 13, pictures, since 16:17, mac-metal-ae13
-- **0102-strip-holes10** 3 of 21, pictures, since 16:17, mac-metal-ae13
-- **0102-veil-mp1** 0 of 21, pictures, since 16:18, mac-metal-ae13
+- **0102-crater-who1** 13 of 13, shaders, since 16:17, mac-metal-ae13
+- **0102-strip-holes10** 17 of 21, pictures, since 16:17, mac-metal-ae13
+- **0102-veil-mp1** 6 of 21, pictures, since 16:18, mac-metal-ae13
 
-## Waiting (7), in order
+## Waiting (8), in order
 
 1. 000-gate-d5a801db59-2: gate, exclusive
 2. 0102-sealight-n3-law: 9 pictures
@@ -23,10 +22,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 5. 0102-sealight-n3-old: 9 pictures
 6. 0102-wedge-one-next3: 13 pictures
 7. 0102-crater-sky1: 2 pictures
+8. 0102-one-white-check5: check
 
 ## Pictures going up
 
-- 0102-crater-body8: 20 of 70 parts
+- 0102-crater-body8: 29 of 70 parts
 - 0102-power-fin3: 0 of 3 parts
 - 0102-white-gate4: 0 of 4 parts
 - 0102-sealight-dark5: 0 of 1 parts
@@ -127,6 +127,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-strip-52 | 01-02 16:19 | 83 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.3 s | yes |
 | 0102-one-white-check4 | 01-02 16:18 | 6 s | check: build must be a gpu/* branch, not 'b861d923279a25b2acdd0a8b28f2e8cf9371bd99' | not yet |
 | 000-gate-d5a801db59 | 01-02 16:17 | 71 s | gate of d5a801db59, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL expert at 12:45: the start pa | yes |
 | 0102-crater-crumble3 | 01-02 16:16 | 6 min | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 18.6 s; check: gpu/0102-one-body-next3 NOT ok | not yet |
@@ -136,4 +137,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-veil-real8 | 01-02 16:15 | 117 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 16.4 s | not yet |
 | 0102-crater-holes3 | 01-02 16:14 | 77 s | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s | not yet |
 | 0102-strip-50 | 01-02 16:14 | 86 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
-| 0102-smooth-next2 | 01-02 16:13 | 3 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 8.9 s | not yet |
