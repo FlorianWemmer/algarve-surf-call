@@ -1,0 +1,41 @@
+{
+ "note": "Closeout: second cause of the thin white, and veil's shader with the old foam field",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-closeout-w-vfield",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-vfield",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "out": "cordoama/vfield.png",
+   "film": {
+    "frames": 40,
+    "step": 105,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-closeout-w-vcrumble",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-vcrumble",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "out": "cordoama/vcrumble.png",
+   "film": {
+    "frames": 40,
+    "step": 105,
+    "keep": true
+   }
+  }
+ ]
+}
