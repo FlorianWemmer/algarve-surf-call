@@ -1,0 +1,249 @@
+{
+ "note": "Crater: the one face against main 5c497972, close cameras, side and front, -.6 to 2.6 s",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr-ship",
+   "build": "origin/gpu/0102-one-face-ship",
+   "keep": true
+  },
+  {
+   "name": "main-arrifana-side",
+   "build": "origin/gpu/0102-crater-close-base-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "main/arrifana-side.png"
+  },
+  {
+   "name": "main-zavial-side",
+   "build": "origin/gpu/0102-crater-close-base-meas",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "main/zavial-side.png"
+  },
+  {
+   "name": "main-zavial-front",
+   "build": "origin/gpu/0102-crater-close-base-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "main/zavial-front.png"
+  },
+  {
+   "name": "main-meia-front",
+   "build": "origin/gpu/0102-crater-close-base-meas",
+   "route": "meia-praia?d=2027-01-09&h=8&life=1&eye=front",
+   "clock": "2027-01-09T08:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "main/meia-front.png"
+  },
+  {
+   "name": "main-meia-side",
+   "build": "origin/gpu/0102-crater-close-base-meas",
+   "route": "meia-praia?d=2027-01-09&h=8&life=1&eye=side",
+   "clock": "2027-01-09T08:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "main/meia-side.png"
+  },
+  {
+   "name": "main-rocha-front",
+   "build": "origin/gpu/0102-crater-close-base-meas",
+   "route": "praia-da-rocha?d=2026-12-28&h=9&life=1&eye=front",
+   "clock": "2026-12-28T09:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "main/rocha-front.png"
+  },
+  {
+   "name": "main-amado-side",
+   "build": "origin/gpu/0102-crater-close-base-meas",
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "main/amado-side.png"
+  },
+  {
+   "name": "one-arrifana-side",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/arrifana-side.png"
+  },
+  {
+   "name": "one-zavial-side",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/zavial-side.png"
+  },
+  {
+   "name": "one-zavial-front",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/zavial-front.png"
+  },
+  {
+   "name": "one-meia-front",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "meia-praia?d=2027-01-09&h=8&life=1&eye=front",
+   "clock": "2027-01-09T08:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/meia-front.png"
+  },
+  {
+   "name": "one-meia-side",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "meia-praia?d=2027-01-09&h=8&life=1&eye=side",
+   "clock": "2027-01-09T08:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/meia-side.png"
+  },
+  {
+   "name": "one-rocha-front",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "praia-da-rocha?d=2026-12-28&h=9&life=1&eye=front",
+   "clock": "2026-12-28T09:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/rocha-front.png"
+  },
+  {
+   "name": "one-amado-side",
+   "build": "origin/gpu/0102-crater-close-ship-meas",
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "one/amado-side.png"
+  }
+ ]
+}
