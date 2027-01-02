@@ -1,0 +1,31 @@
+{
+ "note": "Crater: are the dark bars at Zavial on main too",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "bars-main",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 0.52,
+   "out": "bars-main.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "bars-main-late",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "at": 1.0,
+   "out": "bars-main-late.png",
+   "hide": "riders,people"
+  }
+ ]
+}
