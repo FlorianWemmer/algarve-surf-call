@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T22:06:06Z",
+ "updated": "2027-01-02T22:06:43Z",
  "disk_free_gb": 154,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:06:06Z",
+   "beat": "2027-01-02T22:06:43Z",
    "free_gb": 154,
-   "gpu_now": 31,
-   "gpu_10min": 40,
+   "gpu_now": 82,
+   "gpu_10min": 41,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-veil-limit3",
    "since": "2027-01-02T22:00:04Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 18,
    "total": 40,
    "large": false,
    "exclusive": false,
@@ -37,19 +37,9 @@
   {
    "id": "0102-camera-trial5",
    "since": "2027-01-02T22:00:13Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 25,
    "total": 25,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-smooth-fold9",
-   "since": "2027-01-02T22:02:59Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -58,8 +48,28 @@
    "id": "0102-strip-143",
    "since": "2027-01-02T22:05:15Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 7,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-body-reel1",
+   "since": "2027-01-02T22:06:31Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 39,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-linecheck",
+   "since": "2027-01-02T22:06:38Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 0,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -67,10 +77,10 @@
  ],
  "waiting": [
   {
-   "id": "0102-body-reel1",
+   "id": "0102-camera-film2",
    "kind": "pictures",
-   "total": 36,
-   "pictures": 36,
+   "total": 24,
+   "pictures": 24,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -78,8 +88,28 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-smooth-fold9",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T22:06:38Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 219,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 15.0 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "here": true,
+   "id": "0102-smooth-fold9"
+  },
   {
    "at": "2027-01-02T22:05:15Z",
    "worker": "mac-metal-ae13",
@@ -619,20 +649,6 @@
    "here": true,
    "commit": "469959d91b3306c1e543de0cc63cb77a42616851",
    "id": "0102-camera-trial2"
-  },
-  {
-   "at": "2027-01-02T21:22:30Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 38,
-   "ok": 9,
-   "total": 9,
-   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 8.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "41946861a2fc1a0b4544f3ff4fa2fb51aa1a8f87",
-   "id": "0102-closeout-clock"
   }
  ]
 }
