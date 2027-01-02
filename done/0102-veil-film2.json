@@ -7,5 +7,6 @@
  "result": "FAILED, see FAILED.txt",
  "failed": "run.js rc=2, no results.json: run.js: two jobs write the same out: arrifana-close.png, amado-above.png",
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "e4f724974aa485389fc20a6daa15a0d003eaecb8"
 }
