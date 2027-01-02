@@ -1,0 +1,40 @@
+{
+ "note": "Lip: the check, and the same ride at 10 and 30 pictures a second (gpu/0102-lip-slab)",
+ "jobs": [
+  {
+   "name": "slow-ponta-ruiva",
+   "build": "bc1f7e869857c97c0e4a7063cf65b0b977e6b0c7",
+   "route": "ponta-ruiva?film=1&log=1&ride=1",
+   "film": {
+    "frames": 51,
+    "step": 100
+   },
+   "out": "fps/100/ponta-ruiva.png",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "clock": "2026-12-31T11:00",
+   "timeout": 600
+  },
+  {
+   "name": "fast-ponta-ruiva",
+   "build": "bc1f7e869857c97c0e4a7063cf65b0b977e6b0c7",
+   "route": "ponta-ruiva?film=1&log=1&ride=1",
+   "film": {
+    "frames": 151,
+    "step": 33.3333
+   },
+   "out": "fps/33/ponta-ruiva.png",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "clock": "2026-12-31T11:00",
+   "timeout": 600
+  },
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-lip-slab",
+   "name": "check-slab"
+  }
+ ]
+}
