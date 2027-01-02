@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:12:27Z",
+ "beat": "2027-01-02T21:13:01Z",
  "free_gb": 160,
- "gpu_now": 14,
+ "gpu_now": 42,
  "gpu_10min": 35,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "0102-camera-trial1",
    "since": "2027-01-02T21:09:54Z",
    "stage": "pictures",
-   "done": 23,
+   "done": 30,
    "total": 31,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-crater-bed7",
    "since": "2027-01-02T21:10:14Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 16,
    "total": 18,
    "large": false,
    "exclusive": false
@@ -48,16 +48,7 @@
    "id": "0102-white-pass",
    "since": "2027-01-02T21:10:18Z",
    "stage": "pictures",
-   "done": 2,
-   "total": 6,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-132",
-   "since": "2027-01-02T21:11:37Z",
-   "stage": "pictures",
-   "done": 5,
+   "done": 3,
    "total": 6,
    "large": false,
    "exclusive": false

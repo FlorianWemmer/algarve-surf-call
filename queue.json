@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T21:12:27Z",
+ "updated": "2027-01-02T21:13:01Z",
  "disk_free_gb": 160,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:12:27Z",
+   "beat": "2027-01-02T21:13:01Z",
    "free_gb": 160,
-   "gpu_now": 14,
+   "gpu_now": 42,
    "gpu_10min": 35,
    "hold": null
   }
@@ -28,7 +28,7 @@
    "id": "0102-camera-trial1",
    "since": "2027-01-02T21:09:54Z",
    "stage": "pictures",
-   "done": 23,
+   "done": 30,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-crater-bed7",
    "since": "2027-01-02T21:10:14Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 16,
    "total": 18,
    "large": false,
    "exclusive": false,
@@ -58,17 +58,7 @@
    "id": "0102-white-pass",
    "since": "2027-01-02T21:10:18Z",
    "stage": "pictures",
-   "done": 2,
-   "total": 6,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0102-strip-132",
-   "since": "2027-01-02T21:11:37Z",
-   "stage": "pictures",
-   "done": 5,
+   "done": 3,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -130,10 +120,35 @@
    "needs": [
     "cpu"
    ]
+  },
+  {
+   "id": "0102-crater-bedlow7",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T21:12:40Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 63,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "8e121c6e6d9dbfe6931e0e686523481225d23e8e",
+   "id": "000-0102-strip-132"
+  },
   {
    "at": "2027-01-02T21:10:12Z",
    "worker": "mac-metal-ae13",
@@ -670,20 +685,6 @@
    "here": true,
    "commit": "0f98f979a8ee2a8535f91bf89cdf68b915dad8c0",
    "id": "0102-crater-tuberun"
-  },
-  {
-   "at": "2027-01-02T20:51:20Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 151,
-   "ok": 50,
-   "total": 50,
-   "result": "50/50 ok, JOBS 5, adapter apple/metal-3, render mean 4.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "1a551f0e78e7e64045f1f0d521304e519928efab",
-   "id": "0102-veil-gate15"
   }
  ]
 }
