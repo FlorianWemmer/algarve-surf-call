@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T19:56:31Z",
- "disk_free_gb": 168,
+ "updated": "2027-01-02T19:57:04Z",
+ "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T19:56:31Z",
-   "free_gb": 168,
-   "gpu_now": 55,
-   "gpu_10min": 26,
+   "beat": "2027-01-02T19:57:04Z",
+   "free_gb": 167,
+   "gpu_now": 17,
+   "gpu_10min": 27,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-sealight-side4",
-   "since": "2027-01-02T19:55:34Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-lip-rimtest2",
    "since": "2027-01-02T19:55:34Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 6,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-veil-crest4",
    "since": "2027-01-02T19:55:40Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -47,9 +37,19 @@
   {
    "id": "0102-crater-check-eb55219c",
    "since": "2027-01-02T19:55:45Z",
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-strip-128",
+   "since": "2027-01-02T19:56:44Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 14,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -58,6 +58,20 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:56:45Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 72,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "de65706e0680da58ef9b90e70c9fef079cad2375",
+   "id": "000-sealight-side4"
+  },
   {
    "at": "2027-01-02T19:55:44Z",
    "worker": "mac-metal-ae13",
@@ -600,20 +614,6 @@
    "here": true,
    "commit": "fee49f3e83be3ae2a752a9d264eb4aa79307c701",
    "id": "0102-camera-pass1"
-  },
-  {
-   "at": "2027-01-02T19:34:36Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 196,
-   "ok": 41,
-   "total": 41,
-   "result": "41/41 ok, JOBS 5, adapter apple/metal-3, render mean 4.7 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "1b680ceec1cc558937d583154c4fde8e8f7ff978",
-   "id": "0102-crater-sweep1"
   }
  ]
 }
