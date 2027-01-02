@@ -1669,6 +1669,8 @@ function waveMaps(T,renderer,uniforms,fine) {
       // No two places throw alike: the lip reaches .06 heights farther or less, and its edge hangs in lobes.
       float x=columnX(float(c),${lipColumns.toFixed(1)}), dx=columnX(float(c)+1.,${lipColumns.toFixed(1)})-x;
       vec2 far=lipLobes(x,b.w,b.x,b.y,dx);
+      // Once it has landed it only reaches farther, never less, or its edge would stand out of the water.
+      far=mix(far,vec2(0.,.05)+.5*(far+sqrt(far*far+.0009)),smoothstep(.85,1.1,b.x));
       vec2 width=vec2(.19,.09), apart=clamp((s-more.z)/width,-1.,1.), swing=.5+.5*cos(3.1415927*apart), turn=-1.5707963*sin(3.1415927*apart)/width, from=q.xy-vec2(.1,-.01);
       q1.xy=q1.xy*(1.+dot(far,swing))+from*dot(far,turn);
       q.xy+=from*dot(far,swing);
@@ -1766,7 +1768,7 @@ function waveMaps(T,renderer,uniforms,fine) {
         if(i>0 && !within && (abs(row-at.y)>4 || (row>edge)!=(at.y>edge)) && k>=0. && k<=1. && t>.002*D) thick=min(thick,t);
       }
       // Towards the end of a tube that the lip has shut, and where the tube is hardly open, the water is as good as solid.
-      float solid=end.w*max(1.-smoothstep(0.,.35*D,distance(P-thick*N,end.yx)),1.-smoothstep(.03*D,.15*D,end.z));
+      float solid=end.w*max(1.-smoothstep(0.,.7*D,distance(P-thick*N,end.yx)),1.-smoothstep(.05*D,.45*D,end.z));
       thick=min(9.,thick+4.*D*solid);
       float f=atan(N.y,N.x), lo=max(0.,f-1.5707963), hi=max(lo,min(3.1415927,f+1.5707963));
       // Last: how far the water over this place stands out of its plane. 0 on a face that hides nothing, so that nothing starts at once.
@@ -2107,7 +2109,7 @@ void main() {
     int edge=int(floor(${sweptTip}*float(here)));
     bool behind=row<=edge;
     vec2 toEdge=placeAcross(edge+(behind ? 0 : 1),weightAcross).zw-placeHere.zw;
-    tube=vec4(on*shadow.x,on*smoothstep(-.25,.25,seen-shadow.y)*smoothstep(0.,.6,shadow.w),shadow.z,(behind ? toEdge.x : toEdge.y)*(1.+30.*smoothstep(1.,1.3,wave.age)));
+    tube=vec4(on*shadow.x,on*smoothstep(-.25,.25,seen-shadow.y)*smoothstep(0.,.6,shadow.w),shadow.z,behind ? toEdge.x+4.*smoothstep(1.,1.3,wave.age) : toEdge.y);
   }
   world.y+=open.z;
   float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
