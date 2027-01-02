@@ -1,0 +1,2 @@
+87 pictures (77 MB) are on the machine that made them, in out/0102-closeout-pair-veil-stay, and not on this branch: GitHub's size quota.
+`farm.py send 0102-closeout-pair-veil-stay` there sends them up, as does "upload": true in a job file.

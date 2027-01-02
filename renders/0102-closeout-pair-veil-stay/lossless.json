@@ -1,0 +1,33 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "cordoama/veil-stay.film/no-surf.png": {
+   "file": "cordoama/veil-stay.film/no-surf.webp",
+   "base": null,
+   "pixels": "5c5a10db785f5d4d",
+   "bytes": 751672,
+   "png": 1763530
+  },
+  "cordoama/veil-stay.film/no-water.png": {
+   "file": "cordoama/veil-stay.film/no-water.webp",
+   "base": null,
+   "pixels": "7326cdb3f671d216",
+   "bytes": 614232,
+   "png": 1508364
+  },
+  "arrifana/veil-stay.film/no-surf.png": {
+   "file": "arrifana/veil-stay.film/no-surf.webp",
+   "base": null,
+   "pixels": "fc31c2a2198e606f",
+   "bytes": 746134,
+   "png": 1808066
+  },
+  "arrifana/veil-stay.film/no-water.png": {
+   "file": "arrifana/veil-stay.film/no-water.webp",
+   "base": null,
+   "pixels": "ab66083a3c8a2493",
+   "bytes": 635550,
+   "png": 1550123
+  }
+ }
+}

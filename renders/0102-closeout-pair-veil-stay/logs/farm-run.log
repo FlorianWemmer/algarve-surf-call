@@ -1,0 +1,18 @@
+[19:38:17] 3 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-closeout-pair-veil-stay
+[19:38:17] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:38:17] start auto-translate-0102-veil-mp-stay (translate ae7ed39035b5)
+[19:38:18] auto-translate-0102-veil-mp-stay: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:38:46] start cordoama-veil-stay (render ae7ed39035b5)
+[19:39:02] not yet: cordoama-veil-stay lacks a shader of the guess, taken again
+[19:39:24] auto-translate-0102-veil-mp-stay: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:39:32] start cordoama-veil-stay (render ae7ed39035b5)
+[19:39:37] done auto-translate-0102-veil-mp-stay 80.2s (1/3) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:39:42] start arrifana-veil-stay (render ae7ed39035b5)
+[19:39:50] taken cordoama-veil-stay 18.4s, counts when the translation has its 46 programs
+[19:39:50] done cordoama-veil-stay 18.4s (2/3)
+[19:39:50] ae7ed39035b5: 1 pictures of the guess count
+[19:40:06] done arrifana-veil-stay 23.5s (3/3)
+[19:40:11] metrics.js: 2 pictures in 2.98 s: /Users/flo/surf-gpu-work/out/0102-closeout-pair-veil-stay/metrics.json
+[19:40:20] sheet.js: sheets in 7.6 s
+[19:40:23] lossless.js: 4 pictures (0 as differences) 6.6 -> 2.7 MB (41.4 %), pixels checked, in 2.7 s
+[19:40:25] 3 of 3 ok in 128 s: /Users/flo/surf-gpu-work/out/0102-closeout-pair-veil-stay/results.json
