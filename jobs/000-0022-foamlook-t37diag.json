@@ -1,0 +1,55 @@
+{
+ "note": "Foam look, DIAGNOSIS of the critic's turn 37 holes (grey, C* 4, L* 51, stair-stepped on the wall top; the grazing fix g1/g2 left them). One line each, non-JET, on mf a3e1d8c1 (main 0e19dabc + hooks): d1 cover>=.97, d2 lit flat .8, d3 open=1, d4 billowed=0. Translated here and kept; never for main.",
+ "defaults": {
+  "size": "390x844",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/foamlook-t37d1",
+   "keep": true,
+   "name": "translate-foamlook-t37d1"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/foamlook-t37d2",
+   "keep": true,
+   "name": "translate-foamlook-t37d2"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/foamlook-t37d3",
+   "keep": true,
+   "name": "translate-foamlook-t37d3"
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/foamlook-t37d4",
+   "keep": true,
+   "name": "translate-foamlook-t37d4"
+  },
+  {
+   "route": "zavial-beach?film=1&ride=1&turn=37",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "film": {
+    "frames": 241,
+    "step": 35
+   },
+   "name": "t37-diag",
+   "build": [
+    "a3e1d8c149d0ccb4bdfde5c87fb0141fbade9ca0",
+    "origin/gpu/foamlook-t37d1",
+    "origin/gpu/foamlook-t37d2",
+    "origin/gpu/foamlook-t37d3",
+    "origin/gpu/foamlook-t37d4"
+   ],
+   "out": "t37/diag/desk/zavial-beach-t37.png",
+   "webp": true
+  }
+ ]
+}
