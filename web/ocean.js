@@ -1162,7 +1162,8 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float fresh=0.;
   if(inside>0. && db<-8.){
     float near=rollerBefore(x,bank-d-3.,group);
-    fresh=smoothstep(.05,.35,activeRoller-beach*near)*(1.-smoothstep(.1,.3,beach*min(near,rollerBefore(x,bank-d-8.,group))));
+    // A ramp from -8: a step stands in the water as a row of dark bars.
+    fresh=(1.-smoothstep(-11.,-8.,db))*smoothstep(.05,.35,activeRoller-beach*near)*(1.-smoothstep(.1,.3,beach*min(near,rollerBefore(x,bank-d-8.,group))));
   }
   float breaking=activeRoller*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float peak = cos(phase), slope = sin(phase);
