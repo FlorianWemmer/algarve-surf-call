@@ -1,23 +1,22 @@
 # Render farm
 
-Written 2027-01-02 19:03 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 19:04 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:03 | 167 GB | 29 %, 33 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:04 | 167 GB | 0 %, 33 % | working |
 
 ## Running (4)
 
-- **0102-camera-body1** 6 of 6, shaders, since 18:57, mac-metal-ae13
-- **0102-white-seven1** 12 of 12, pictures, since 18:59, mac-metal-ae13
-- **0102-lip-edge5** 16 of 20, pictures, since 19:01, mac-metal-ae13
-- **0102-lip-read5** 4 of 8, pictures, since 19:01, mac-metal-ae13
+- **0102-smooth-rim1** 11 of 11, shaders, since 19:03, mac-metal-ae13
+- **0102-veil-ends3** 0 of 14, pictures, since 19:03, mac-metal-ae13
+- **0102-crater-next6c** 0 of 1, pictures, since 19:03, mac-metal-ae13
+- **000-0102-strip-112** 0 of 5, pictures, since 19:03, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (0), in order
 
-1. 0102-smooth-rim1: 10 pictures
-2. 0102-veil-ends3: 12 pictures
+Nothing.
 
 ## Pictures going up
 
@@ -27,13 +26,13 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-lip-read5 | 01-02 19:03 | 104 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | numbers, pictures here |
+| 0102-lip-edge5 | 01-02 19:03 | 2 min | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s | numbers, pictures here |
+| 0102-camera-body1 | 01-02 19:03 | 5 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 9.9 s | numbers, pictures here |
+| 0102-white-seven1 | 01-02 19:03 | 3 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 13.3 s | numbers, pictures here |
 | 000-sealight-foamshade-check | 01-02 19:03 | 4 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-sealight-foamshade ok | yes |
 | 0102-veil-stay1 | 01-02 19:02 | 2 min | 38/38 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | numbers, pictures here |
 | 0102-veil-ends2 | 01-02 19:01 | 2 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 11.2 s | numbers, pictures here |
 | 0102-lip-read4 | 01-02 18:59 | 87 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 14.1 s | numbers, pictures here |
 | 0102-strip-110 | 01-02 18:59 | 78 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | numbers, pictures here |
 | 0102-strip-holes16 | 01-02 18:58 | 2 min | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s | numbers, pictures here |
-| 0102-lip-edge4 | 01-02 18:58 | 2 min | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s | numbers, pictures here |
-| 0102-curve-foot2 | 01-02 18:58 | 2 min | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 8.8 s | numbers, pictures here |
-| 0102-white-all3 | 01-02 18:58 | 4 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 11.8 s | numbers, pictures here |
-| 0102-veil-ends1 | 01-02 18:56 | 2 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 8.0 s | numbers, pictures here |
