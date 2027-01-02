@@ -2035,7 +2035,8 @@ vec4 alongCrest(vec2 at,float rate){
           metres=sign(down)*length(p-crest);
         }
         heapPlace=vec3(heapAt(x,line.x,metres),heapShift(x,line.x));
-        heapRunning=heapRun();
+        // Fresh froth tumbles, old froth lies on the water and hardly slides.
+        heapRunning=heapRun()*mix(.3,1.,smoothstep(.25,.70,strength));
         float phase;
         vec4 flows=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,phase);
         float wander=.55*alongCrest(vec2(x*.021+line.x,.045*clock),.021).b+.30*alongCrest(vec2(x*.063+line.x,.13*clock),.063).b
