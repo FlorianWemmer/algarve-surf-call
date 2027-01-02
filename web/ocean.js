@@ -2556,7 +2556,7 @@ vec4 alongCrest(vec2 at,float rate){
         int c=int(position.x), last=textureSize(crestColumns,0).x-1;
         vec4 crest=texelFetch(crestColumns,ivec2(c,0),0), ends=texelFetch(crestColumns,ivec2(c,2),0);
         if(ends.w<=0. || face<=1. || lipAny<=0. || crest.w<=.02 || texelFetch(crestColumns,ivec2(c,4),0).y<=0.) return;
-        float sheet=position.z, count=float(last+1), way=0.;
+        float sheet=position.z, count=float(last+1), way=0., nearer=.05;
         vec3 dx=vec3(0.), dq=vec3(0.);
         // This place, its neighbour columns and a step onwards, for the normal.
         for(int i=0;i<4;i++){
@@ -2566,10 +2566,10 @@ vec4 alongCrest(vec2 at,float rate){
           float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=l.x, far=0., thick=0., edge=1.;
           // No two places along the line throw alike, but all throw.
           float uneven=1.+.25*uneven1(x,1.3*D,41.*f.w+7.*sheet,wide)+.25*uneven1(x,.4*D,43.*f.w+7.*sheet,wide);
-          float white=mix(.35,1.,1.-exp(-pow(t/.16,1.5)))*(1.-smoothstep(2.2,3.6,t))*min(1.,2.*crest.w);
+          float white=smoothstep(0.,.08,t)*mix(.35,1.,1.-exp(-pow(t/.16,1.5)))*(1.-smoothstep(2.2,3.6,t))*min(1.,2.*crest.w);
           vec3 to;
           if(sheet<.5){
-            float front=(.07+1.1*(1.-exp(-t/1.25)))*uneven, back=.03+.03*smoothstep(0.,.5,t)+.32*smoothstep(.5,1.45,t)+.34*smoothstep(1.45,2.,t);
+            float front=(.07*smoothstep(0.,.05,t)+1.1*(1.-exp(-t/1.25)))*uneven, back=(.10*smoothstep(0.,.1,t)+.10*smoothstep(.1,.8,t)+.30*smoothstep(.8,1.45,t)+.34*smoothstep(1.45,2.,t))*uneven;
             bool lip=q<.3;
             if(lip) s=outlineTip();
             far=lip ? (q/.3-1.)*back : (q-.3)/.7*front;
@@ -2582,8 +2582,11 @@ vec4 alongCrest(vec2 at,float rate){
             }
             edge=lip ? q/.3 : 1.-(q-.3)/.7;
             vec2 up=normalize(vec2(on.y,-on.x)+vec2(1.e-5,0.));
-            thick=(.05+.20*smoothstep(0.,.8,t))*smoothstep(0.,.6,edge);
+            // Thickest at the line. Up the lip it thins out to threads and wet sheen.
+            thick=(.04+.12*smoothstep(0.,.8,t))*(lip ? edge*edge : edge);
+            edge*=.75;
             to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D)*vec3(0.,up);
+            nearer=lip ? .05 : mix(.05,.35,smoothstep(.3,.5,q));
           } else {
             onSwept(n,s,at,on);
             // It leaves flat and fast and stands up within .3 of its time. The three stand apart and differ in height.
@@ -2591,13 +2594,16 @@ vec4 alongCrest(vec2 at,float rate){
             high=(high+.05)*(1.-smoothstep(1.9,3.5,t));
             float long_=high/max(.45,sin(turn));
             far=q*long_;
-            edge=1.-q;
-            thick=.085*(1.-.75*q)*smoothstep(0.,.35,edge);
+            // Torn all over, and more so towards the top. At its root it is part of the layer on the water.
+            edge=.62*(1.-q);
+            thick=(.03+.03*smoothstep(0.,.8,t))*(1.-.5*q)*smoothstep(0.,.3,1.-q)*smoothstep(0.,.25,q);
             to=vec3(x,at.x+e.y,at.y)+D*vec3(0.,far*sin(turn)-.25*q*far,far*cos(turn)+.20*q*far);
           }
           if(i==0){
             place=to; way=thick*white*D; body=edge*min(1.,8.*white); tall=min(1.7,D); fore=.4;
             heapPlace=vec3(heapAt(x,wave,far*D+5.*sheet),heapShift(x,wave+sheet));
+            // Light comes from above: deep in the splash it is in the shade of its own white.
+            foot=sheet<.5 ? 1.2*edge*smoothstep(.1,.8,t) : 2.4*(1.-q)*smoothstep(.1,.8,t);
           } else if(i==1) dx-=to; else if(i==2) dx+=to; else dq=to-place;
         }
         if(way<=0.) { body=0.; return; }
@@ -2606,8 +2612,9 @@ vec4 alongCrest(vec2 at,float rate){
         normalAt=normalize((dot(n,n)>1.e-14 ? normalize(n) : vec3(0.,1.,0.))+vec3(0.,.35,0.));
         heapRunning=heapRun();
         heapBase=place-vec3(0.,way,0.);
+        // Nearer along the line of sight, so that the water's own chop does not cut it. It stays where it is in the picture.
         vec3 toward=cameraPosition-place;
-        place+=toward*min(.02,.06/max(1.,length(toward)));
+        place+=toward*min(.1,nearer/max(1.,length(toward)));
         pixelAt=2.*length(toward)/(max(1.,pixelHeight)*projectionMatrix[1][1]);
         gl_Position=projectionMatrix*viewMatrix*vec4(place,1.);
       }`)));
