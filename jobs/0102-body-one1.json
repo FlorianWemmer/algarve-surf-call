@@ -1,0 +1,167 @@
+{
+ "note": "The regular: first look at the figure, and moments of his rides",
+ "jobs": [
+  {
+   "name": "paddles-side",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana?h=11&shoot=651.00,-15.82,1.65,-35.49,-19.72,0.35,-37.09,20",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "800x600",
+   "dpr": 1,
+   "frames": 3,
+   "raw": "only",
+   "timeout": 300,
+   "out": "p/paddles-side.png"
+  },
+  {
+   "name": "paddles-front",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana?h=11&shoot=651.00,-18.82,1.55,-32.89,-19.72,0.35,-37.09,20",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "800x600",
+   "dpr": 1,
+   "frames": 3,
+   "raw": "only",
+   "timeout": 300,
+   "out": "p/paddles-front.png"
+  },
+  {
+   "name": "waits-side",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana?h=11&shoot=676.50,-0.10,1.65,-35.05,-4.00,0.35,-36.65,20",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "800x600",
+   "dpr": 1,
+   "frames": 3,
+   "raw": "only",
+   "timeout": 300,
+   "out": "p/waits-side.png"
+  },
+  {
+   "name": "waits-front",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana?h=11&shoot=676.50,-3.10,1.55,-32.45,-4.00,0.35,-36.65,20",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "800x600",
+   "dpr": 1,
+   "frames": 3,
+   "raw": "only",
+   "timeout": 300,
+   "out": "p/waits-front.png"
+  },
+  {
+   "name": "waits2-side",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana?h=11&shoot=600.00,-24.97,1.65,-34.97,-28.87,0.35,-36.57,20",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "800x600",
+   "dpr": 1,
+   "frames": 3,
+   "raw": "only",
+   "timeout": 300,
+   "out": "p/waits2-side.png"
+  },
+  {
+   "name": "waits2-front",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana?h=11&shoot=600.00,-27.97,1.55,-32.37,-28.87,0.35,-36.57,20",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "800x600",
+   "dpr": 1,
+   "frames": 3,
+   "raw": "only",
+   "timeout": 300,
+   "out": "p/waits2-front.png"
+  },
+  {
+   "name": "dive2-side",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana?h=11&shoot=1134.50,-0.11,1.65,-32.17,-4.01,0.35,-33.77,20",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "800x600",
+   "dpr": 1,
+   "frames": 3,
+   "raw": "only",
+   "timeout": 300,
+   "out": "p/dive2-side.png"
+  },
+  {
+   "name": "dive2-front",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana?h=11&shoot=1134.50,-3.11,1.55,-29.57,-4.01,0.35,-33.77,20",
+   "clock": "2026-12-31T11:00",
+   "at": 0.5,
+   "size": "800x600",
+   "dpr": 1,
+   "frames": 3,
+   "raw": "only",
+   "timeout": 300,
+   "out": "p/dive2-front.png"
+  },
+  {
+   "name": "walks-side",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "zavial-point?h=15&shoot=720.00,-144.50,2.80,73.60,-148.40,1.50,72.00,20",
+   "clock": "2026-12-31T15:00",
+   "at": 0.5,
+   "size": "800x600",
+   "dpr": 1,
+   "frames": 3,
+   "raw": "only",
+   "timeout": 300,
+   "out": "p/walks-side.png"
+  },
+  {
+   "name": "walks-front",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "zavial-point?h=15&shoot=720.00,-147.50,2.70,76.20,-148.40,1.50,72.00,20",
+   "clock": "2026-12-31T15:00",
+   "at": 0.5,
+   "size": "800x600",
+   "dpr": 1,
+   "frames": 3,
+   "raw": "only",
+   "timeout": 300,
+   "out": "p/walks-front.png"
+  },
+  {
+   "name": "census-arrifana",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "arrifana?h=11&census=1500",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 24,
+    "step": 40
+   },
+   "out": "c/arrifana.png"
+  },
+  {
+   "name": "census-tonel",
+   "build": "origin/gpu/0102-body-sweep-b",
+   "route": "tonel?h=11&census=1500",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 24,
+    "step": 40
+   },
+   "out": "c/tonel.png"
+  }
+ ]
+}
