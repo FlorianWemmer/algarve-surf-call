@@ -4291,7 +4291,9 @@ void main(){
 #ifndef JET
   // Light in the water of a face: from the share of sky it sees and from the lit water before it. Seen more level than
   // through flat water, it is brighter: the eye's way gets less deep.
-  float openSky=.5+.5*swellNormal.y, levelWay=-refract(-v,vec3(0.,1.,0.),.75).y;
+  // At the rim of a very thin triangle, as at the lip's edge, the normal is worked out far beyond its range. Less than no sky would give a
+  // colour without a value, which stays a black dot even under the water that is drawn over it.
+  float openSky=clamp(.5+.5*swellNormal.y,0.,1.), levelWay=-refract(-v,vec3(0.,1.,0.),.75).y;
   float faceLight=(openSky+(.1+dot(body*body,vec3(.2126,.7152,.0722)))*(1.-openSky))*max(1.,(1.+levelWay)/(1.+max(0.,-eyeInto.y)));
   tiltAway*=1.-.5*wallSlope*(1.-unresolved)*smoothstep(.12,.55,face*crest.w);
 #endif
