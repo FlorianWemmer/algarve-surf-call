@@ -1,0 +1,83 @@
+{
+ "note": "Is the dark strip at the foot the lowered floor of overturned()? t1 without it, t3 with a floor .05 H under still water; same views as 0102-wedge-throw (main)",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-wedge-t1",
+   "name": "t1-zavial-phone",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "out": "t1/zavial-phone.png"
+  },
+  {
+   "build": "origin/gpu/0102-wedge-t1",
+   "name": "t1-arrifana-close",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -2.7,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "size": "1280x720",
+   "dpr": 2,
+   "zoom": "430,312,1,0",
+   "frames": 6,
+   "out": "t1/arrifana-close.png"
+  },
+  {
+   "build": "origin/gpu/0102-wedge-t3",
+   "name": "t3-zavial-phone",
+   "route": "zavial-point?h=15",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "size": "390x844",
+   "dpr": 3,
+   "frames": 2,
+   "out": "t3/zavial-phone.png"
+  },
+  {
+   "build": "origin/gpu/0102-wedge-t3",
+   "name": "t3-arrifana-close",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -2.7,
+   "raw": "only",
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "step": 400,
+   "hide": "riders,people",
+   "size": "1280x720",
+   "dpr": 2,
+   "zoom": "430,312,1,0",
+   "frames": 6,
+   "out": "t3/arrifana-close.png"
+  }
+ ]
+}
