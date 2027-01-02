@@ -1,0 +1,155 @@
+{
+ "note": "next6 372e8db2 and main: the passage from the page's own camera, 50 ms steps (the page's clock goes at most 0.1 s per picture)",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "372e8db2f33ecac232c3ba7a23ca5dc72b97f678",
+   "keep": true
+  },
+  {
+   "name": "main-arrifana-phone",
+   "build": "890ed8c4019108d4e046a21d4d0a0978b32df6fa",
+   "route": "arrifana?h=16",
+   "clock": "2026-12-31T16:00",
+   "at": -4.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "out": "main/arrifana-phone.png"
+  },
+  {
+   "name": "main-arrifana-desk",
+   "build": "890ed8c4019108d4e046a21d4d0a0978b32df6fa",
+   "route": "arrifana?h=16",
+   "clock": "2026-12-31T16:00",
+   "at": -4.3,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "out": "main/arrifana-desk.png"
+  },
+  {
+   "name": "n6-arrifana-phone",
+   "build": "372e8db2f33ecac232c3ba7a23ca5dc72b97f678",
+   "route": "arrifana?h=16",
+   "clock": "2026-12-31T16:00",
+   "at": -4.3,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "out": "n6/arrifana-phone.png"
+  },
+  {
+   "name": "n6-arrifana-desk",
+   "build": "372e8db2f33ecac232c3ba7a23ca5dc72b97f678",
+   "route": "arrifana?h=16",
+   "clock": "2026-12-31T16:00",
+   "at": -4.3,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "out": "n6/arrifana-desk.png"
+  },
+  {
+   "name": "main-carrapateira-phone",
+   "build": "890ed8c4019108d4e046a21d4d0a0978b32df6fa",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "out": "main/carrapateira-phone.png"
+  },
+  {
+   "name": "main-carrapateira-desk",
+   "build": "890ed8c4019108d4e046a21d4d0a0978b32df6fa",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "out": "main/carrapateira-desk.png"
+  },
+  {
+   "name": "n6-carrapateira-phone",
+   "build": "372e8db2f33ecac232c3ba7a23ca5dc72b97f678",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "out": "n6/carrapateira-phone.png"
+  },
+  {
+   "name": "n6-carrapateira-desk",
+   "build": "372e8db2f33ecac232c3ba7a23ca5dc72b97f678",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 26,
+    "step": 50,
+    "keep": true
+   },
+   "out": "n6/carrapateira-desk.png"
+  }
+ ]
+}
