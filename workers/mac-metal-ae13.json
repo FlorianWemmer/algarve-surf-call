@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T22:38:28Z",
+ "beat": "2027-01-02T22:39:03Z",
  "free_gb": 151,
  "gpu_now": 0,
- "gpu_10min": 29,
+ "gpu_10min": 27,
  "hold": null,
  "running": [
   {
@@ -18,19 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "0102-body-film2",
-   "since": "2027-01-02T22:37:43Z",
-   "stage": "pictures",
-   "done": 14,
-   "total": 14,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-crater-dots1",
    "since": "2027-01-02T22:38:14Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 13,
    "total": 20,
    "large": false,
    "exclusive": false
