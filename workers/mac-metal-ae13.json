@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T19:54:11Z",
- "free_gb": 168,
- "gpu_now": 34,
+ "beat": "2027-01-02T19:54:46Z",
+ "free_gb": 167,
+ "gpu_now": 10,
  "gpu_10min": 22,
  "hold": null,
  "running": [
   {
-   "id": "000-sealight-side3",
-   "since": "2027-01-02T19:52:49Z",
-   "stage": "pictures",
-   "done": 22,
-   "total": 22,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-strip-127",
    "since": "2027-01-02T19:52:49Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 9,
    "total": 13,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-white-mouth18",
    "since": "2027-01-02T19:52:51Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 5,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-smooth-bar5",
    "since": "2027-01-02T19:53:50Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 7,
    "large": false,
    "exclusive": false
@@ -50,6 +41,15 @@
    "stage": "pictures",
    "done": 0,
    "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-mouth19",
+   "since": "2027-01-02T19:54:32Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false
   }
