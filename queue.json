@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:29:49Z",
- "disk_free_gb": 199,
+ "updated": "2027-01-02T11:30:22Z",
+ "disk_free_gb": 198,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:28:04Z",
-   "beat": "2027-01-02T11:29:49Z",
-   "free_gb": 199,
-   "gpu_now": 62,
-   "gpu_10min": 55,
+   "beat": "2027-01-02T11:30:22Z",
+   "free_gb": 198,
+   "gpu_now": 72,
+   "gpu_10min": 49,
    "hold": null
   }
  ],
@@ -17,29 +17,69 @@
   {
    "id": "0102-wedge-check-onset",
    "since": "2027-01-02T11:28:06Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 64,
    "total": 64,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [],
- "uploading": [
+  },
   {
-   "id": "0102-sealight-try4",
-   "up": 0,
-   "parts": 16,
+   "id": "0102-camera-try4",
+   "since": "2027-01-02T11:30:02Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 26,
+   "large": false,
+   "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-farm-time",
-   "up": 0,
-   "parts": 1,
+   "id": "0102-foam-edge2",
+   "since": "2027-01-02T11:30:02Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 31,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-switch",
+   "since": "2027-01-02T11:30:09Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 11,
+   "large": false,
+   "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [
+  {
+   "id": "0102-sealight-through-gate",
+   "kind": "pictures",
+   "total": 61,
+   "pictures": 60,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sealight-through-meas",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T11:29:28Z",
@@ -50,7 +90,8 @@
    "result": "2/2 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "b01f941755b671dd0291107f32a04be40ca6fde7",
    "id": "0102-farm-time"
   },
   {
@@ -62,7 +103,8 @@
    "result": "73/73 ok, JOBS 6, adapter apple/metal-3, render mean 7.3 s",
    "failed": null,
    "parts": 16,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "c1c33ca31b071be1534a2b8133760161c5fd679b",
    "id": "0102-sealight-try4"
   },
   {
