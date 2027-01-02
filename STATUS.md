@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-02 11:05 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 11:06 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 10:13 | 11:05 | 108 GB | 15 %, 50 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 10:13 | 11:06 | 108 GB | 7 %, 48 % | working |
 
 ## Running (1)
 
@@ -17,13 +17,13 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-sealight-try2: 2 of 6 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-sealight-try2 | 01-02 11:05 | 3 min | 66/66 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | not yet |
+| 0102-sealight-try2 | 01-02 11:05 | 3 min | 66/66 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s | yes |
 | 0102-foam-try3 | 01-02 11:04 | 2 min | 27/27 ok, JOBS 6, adapter apple/metal-3, render mean 5.2 s | yes |
 | 0102-foam-air1 | 01-02 11:03 | 89 s | 25/25 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s | yes |
 | 0102-crater-curb | 01-02 10:59 | 4 min | 31/31 ok, JOBS 6, adapter apple/metal-3, render mean 10.0 s; check: gpu/0102-crater ok | yes |

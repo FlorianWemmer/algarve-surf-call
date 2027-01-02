@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T11:05:59Z",
+ "beat": "2027-01-02T11:06:32Z",
  "free_gb": 108,
- "gpu_now": 15,
- "gpu_10min": 50,
+ "gpu_now": 7,
+ "gpu_10min": 48,
  "hold": null,
  "running": [
   {
@@ -18,12 +18,6 @@
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "0102-sealight-try2",
-   "up": 2,
-   "parts": 6
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
