@@ -1,0 +1,50 @@
+{
+ "note": "Strip with foam's layer and the soft shade: the three marked moments with white, and Zavial",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "hide": "riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "trw",
+   "build": "origin/gpu/0102-one-strip-white-meas",
+   "keep": true
+  },
+  {
+   "name": "white-70",
+   "build": "origin/gpu/0102-one-strip-white-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.25,
+   "out": "white-70.png"
+  },
+  {
+   "name": "white-84",
+   "build": "origin/gpu/0102-one-strip-white-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.74,
+   "out": "white-84.png"
+  },
+  {
+   "name": "white-91",
+   "build": "origin/gpu/0102-one-strip-white-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.985,
+   "out": "white-91.png"
+  },
+  {
+   "name": "white-zavial",
+   "build": "origin/gpu/0102-one-strip-white-meas",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.8,
+   "out": "white-zavial.png"
+  }
+ ]
+}
