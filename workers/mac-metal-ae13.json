@@ -2,40 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:52:42Z",
- "beat": "2027-01-02T14:27:46Z",
- "free_gb": 192,
+ "beat": "2027-01-02T14:28:20Z",
+ "free_gb": 190,
  "gpu_now": 0,
- "gpu_10min": 35,
+ "gpu_10min": 31,
  "hold": "PAUSE: update of farm.py, about two minutes",
- "running": [
-  {
-   "id": "0102-shade-still2",
-   "since": "2027-01-02T14:23:45Z",
-   "stage": "pictures",
-   "done": 56,
-   "total": 56,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-body5",
-   "since": "2027-01-02T14:25:41Z",
-   "stage": "commit",
-   "done": 8,
-   "total": 8,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-peel4",
-   "since": "2027-01-02T14:26:15Z",
-   "stage": "commit",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
    "id": "0102-crater-body2",
@@ -276,6 +248,21 @@
    "id": "0102-smooth-lip2",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-closeout-peel4",
+   "up": 0,
+   "parts": 105
+  },
+  {
+   "id": "0102-crater-body5",
+   "up": 0,
+   "parts": 32
+  },
+  {
+   "id": "0102-shade-still2",
+   "up": 0,
+   "parts": 63
   },
   {
    "id": "c2-check",
