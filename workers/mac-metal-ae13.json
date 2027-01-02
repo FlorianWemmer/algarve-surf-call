@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:15:38Z",
- "free_gb": 140,
- "gpu_now": 91,
- "gpu_10min": 65,
+ "beat": "2027-01-02T00:16:11Z",
+ "free_gb": 138,
+ "gpu_now": 79,
+ "gpu_10min": 67,
  "hold": null,
  "running": [
   {
@@ -30,7 +30,7 @@
    "id": "000-2227-foamlook-8",
    "since": "2027-01-02T00:08:24Z",
    "stage": "pictures",
-   "done": 19,
+   "done": 24,
    "total": 135,
    "large": true,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "000-2236-cinema-barrels-m2235",
    "since": "2027-01-02T00:08:30Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 5,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -57,7 +57,7 @@
    "id": "000-0-1-0015-ride-films-hold",
    "since": "2027-01-02T00:15:08Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 5,
    "large": false,
    "exclusive": false

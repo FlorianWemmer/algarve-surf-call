@@ -1,35 +1,36 @@
 # Render farm
 
-Written 2027-01-02 00:15 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:15 | 140 GB | 91 %, 65 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:16 | 138 GB | 79 %, 67 % | working |
 
 ## Running (6)
 
 - **000-0-2300-shoulder-cuts2** 29 of 31, pictures, since 00:03, mac-metal-ae13
 - **000-2221-lcol-g** 94 of 94 LARGE, shaders, since 00:05, mac-metal-ae13
-- **000-2227-foamlook-8** 19 of 135 LARGE, pictures, since 00:08, mac-metal-ae13
-- **000-2236-cinema-barrels-m2235** 1 of 12, pictures, since 00:08, mac-metal-ae13
+- **000-2227-foamlook-8** 24 of 135 LARGE, pictures, since 00:08, mac-metal-ae13
+- **000-2236-cinema-barrels-m2235** 5 of 12, pictures, since 00:08, mac-metal-ae13
 - **000-0-1-0010-sand4** 14 of 14, shaders, since 00:11, mac-metal-ae13
-- **000-0-1-0015-ride-films-hold** 0 of 5, pictures, since 00:15, mac-metal-ae13
+- **000-0-1-0015-ride-films-hold** 2 of 5, pictures, since 00:15, mac-metal-ae13
 
-## Waiting (12), in order
+## Waiting (13), in order
 
-1. 000-0-1-0020-lip-hang-early: 12 pictures
-2. 000-0010-rise-main-gate: 60 pictures
-3. 000-0018-early-g: 67 pictures LARGE
-4. 000-2237-cinema-film-m2235: 21 pictures
-5. 000-2310-barrel-ref-fine: other
-6. 000-2325-aerial-v2-film: 12 pictures
-7. 000-2327-lcol-shoulder: 54 pictures
-8. 000-2331-aerial-refs: 16 pictures
-9. 000-2335-peel-sections-gate: 64 pictures LARGE
-10. 000-2338-aerial-v2-gate: 90 pictures LARGE
-11. 000-2345-rise-f2: 18 pictures
-12. 007dn-holes-proof: 42 pictures
+1. 000-0-0-001533-xl-peel-c-ship: other
+2. 000-0-1-0020-lip-hang-early: 12 pictures
+3. 000-0010-rise-main-gate: 60 pictures
+4. 000-0018-early-g: 67 pictures LARGE
+5. 000-2237-cinema-film-m2235: 21 pictures
+6. 000-2310-barrel-ref-fine: other
+7. 000-2325-aerial-v2-film: 12 pictures
+8. 000-2327-lcol-shoulder: 54 pictures
+9. 000-2331-aerial-refs: 16 pictures
+10. 000-2335-peel-sections-gate: 64 pictures LARGE
+11. 000-2338-aerial-v2-gate: 90 pictures LARGE
+12. 000-2345-rise-f2: 18 pictures
+13. 007dn-holes-proof: 42 pictures
 
 ## Pictures going up
 
