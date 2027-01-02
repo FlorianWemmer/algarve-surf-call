@@ -1,0 +1,67 @@
+[19:41:38] 12 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-125
+[19:41:38] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:41:38] start tnow (translate ae05635e9a8b)
+[19:41:38] start thold (translate 13a03c621f90)
+[19:41:38] start tbring (translate 4796a614904e)
+[19:41:43] build 13a03c621f90 (origin/gpu/0102-one-strip-age-hold): page
+[19:41:43] build 4796a614904e (origin/gpu/0102-one-strip-age-bring): page
+[19:41:47] tnow: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:41:47] start now-side-1 (render ae05635e9a8b)
+[19:41:47] start now-side-2 (render ae05635e9a8b)
+[19:41:48] start now-tube-2 (render ae05635e9a8b)
+[19:41:50] tbring: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:41:50] start bring-side-1 (render 4796a614904e)
+[19:41:51] thold: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:41:52] start bring-side-2 (render 4796a614904e)
+[19:42:05] not yet: now-side-2 lacks a shader of the guess, taken again
+[19:42:05] start hold-side-1 (render 13a03c621f90)
+[19:42:05] not yet: now-tube-2 lacks a shader of the guess, taken again
+[19:42:05] start hold-side-2 (render 13a03c621f90)
+[19:42:06] not yet: now-side-1 lacks a shader of the guess, taken again
+[19:42:06] start hold-tube-2 (render 13a03c621f90)
+[19:42:07] tnow: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:42:07] not yet: bring-side-2 lacks a shader of the guess, taken again
+[19:42:07] start now-side-1 (render ae05635e9a8b)
+[19:42:13] taken now-side-1 5.5s, counts when the translation has its 44 programs
+[19:42:13] not yet: hold-tube-2 lacks a shader of the guess, taken again
+[19:42:13] not yet: hold-side-2 lacks a shader of the guess, taken again
+[19:42:13] start now-tube-2 (render ae05635e9a8b)
+[19:42:14] not yet: hold-side-1 lacks a shader of the guess, taken again
+[19:42:16] not yet: bring-side-1 lacks a shader of the guess, taken again
+[19:42:22] done tnow 39.5s (1/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:42:22] done now-side-1 5.5s (2/12)
+[19:42:22] ae05635e9a8b: 1 pictures of the guess count
+[19:42:23] taken now-tube-2 9.5s, counts when the translation has its 44 programs
+[19:42:23] done now-tube-2 9.5s (3/12)
+[19:42:23] ae05635e9a8b: 1 pictures of the guess count
+[19:42:27] start now-side-2 (render ae05635e9a8b)
+[19:42:33] tbring: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:42:37] done now-side-2 10s (4/12)
+[19:42:42] start bring-side-1 (render 4796a614904e)
+[19:42:43] start bring-side-2 (render 4796a614904e)
+[19:42:50] done tbring 66.8s (5/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:42:53] taken bring-side-1 10.7s, counts when the translation has its 44 programs
+[19:42:53] done bring-side-1 10.7s (6/12)
+[19:42:53] 4796a614904e: 1 pictures of the guess count
+[19:42:54] taken bring-side-2 11.4s, counts when the translation has its 44 programs
+[19:42:54] done bring-side-2 11.4s (7/12)
+[19:42:54] 4796a614904e: 1 pictures of the guess count
+[19:42:54] start bring-tube-2 (render 4796a614904e)
+[19:43:01] thold: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:43:05] done bring-tube-2 10.5s (8/12)
+[19:43:09] start hold-side-2 (render 13a03c621f90)
+[19:43:10] start hold-side-1 (render 13a03c621f90)
+[19:43:10] start hold-tube-2 (render 13a03c621f90)
+[19:43:16] done thold 92.4s (9/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:43:20] taken hold-side-2 10.6s, counts when the translation has its 44 programs
+[19:43:20] done hold-side-2 10.6s (10/12)
+[19:43:20] 13a03c621f90: 1 pictures of the guess count
+[19:43:21] taken hold-side-1 10.4s, counts when the translation has its 44 programs
+[19:43:21] done hold-side-1 10.4s (11/12)
+[19:43:21] 13a03c621f90: 1 pictures of the guess count
+[19:43:22] taken hold-tube-2 11.6s, counts when the translation has its 44 programs
+[19:43:22] done hold-tube-2 11.6s (12/12)
+[19:43:22] 13a03c621f90: 1 pictures of the guess count
+[19:43:27] metrics.js: 9 pictures in 2.84 s: /Users/flo/surf-gpu-work/out/0102-strip-125/metrics.json
+[19:43:36] sheet.js: sheets in 8.4 s
+[19:43:36] 12 of 12 ok in 118 s: /Users/flo/surf-gpu-work/out/0102-strip-125/results.json
