@@ -5,12 +5,14 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:20 | 166 GB | 0 %, 24 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:20 | 165 GB | 18 %, 22 % | working |
 
-## Running (2)
+## Running (4)
 
 - **000-sealight-lipside4-check** 1 of 1, checks, since 20:19, mac-metal-ae13
-- **0102-veil-crest13** 0 of 14, pictures, since 20:20, mac-metal-ae13
+- **0102-veil-crest13** 14 of 14, pictures, since 20:20, mac-metal-ae13
+- **0102-power-wait5** 0 of 22, pictures, since 20:20, mac-metal-ae13
+- **0102-power-wait6** 0 of 6, pictures, since 20:20, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -18,13 +20,13 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-power-wait4: 0 of 1 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-power-wait4 | 01-02 20:20 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-power-hold ok | not yet |
+| 0102-power-wait4 | 01-02 20:20 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-power-hold ok | yes |
 | 0102-lip-edgefilm16 | 01-02 20:19 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 16.1 s | numbers, pictures here |
 | 0102-lip-edge16 | 01-02 20:19 | 2 min | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s | numbers, pictures here |
 | 0102-veil-crest12 | 01-02 20:19 | 2 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 11.1 s | numbers, pictures here |
