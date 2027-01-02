@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T15:35:06Z",
- "disk_free_gb": 172,
+ "updated": "2027-01-02T15:35:39Z",
+ "disk_free_gb": 173,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:35:06Z",
-   "free_gb": 172,
-   "gpu_now": 94,
-   "gpu_10min": 45,
+   "beat": "2027-01-02T15:35:39Z",
+   "free_gb": 173,
+   "gpu_now": 93,
+   "gpu_10min": 47,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-smooth-proof1",
    "since": "2027-01-02T15:32:17Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 7,
    "total": 7,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-veil-gate5",
    "since": "2027-01-02T15:32:23Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 7,
    "total": 61,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-crater-eyes4",
    "since": "2027-01-02T15:32:23Z",
    "stage": "pictures",
-   "done": 19,
+   "done": 23,
    "total": 25,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-crater-crumble2",
    "since": "2027-01-02T15:32:55Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 13,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -56,6 +56,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0102-strip-36",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 3,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-veil-real5",
    "kind": "pictures",
@@ -70,14 +81,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0102-white-end2",
-   "up": 29,
-   "parts": 46,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-pink1",
-   "up": 8,
+   "up": 21,
    "parts": 31,
    "worker": "mac-metal-ae13"
   },
@@ -536,7 +541,8 @@
    "result": "52/52 ok, JOBS 5, adapter apple/metal-3, render mean 4.8 s",
    "failed": null,
    "parts": 46,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "b8ae9e233bcb76edc7c05d66b9d817e8e70404f4",
    "id": "000-0102-white-end2"
   },
   {

@@ -5,23 +5,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:35 | 172 GB | 94 %, 45 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:35 | 173 GB | 93 %, 47 % | working |
 
 ## Running (4)
 
-- **0102-smooth-proof1** 5 of 7, pictures, since 15:32, mac-metal-ae13
-- **0102-veil-gate5** 1 of 61, pictures, since 15:32, mac-metal-ae13
-- **0102-crater-eyes4** 19 of 25, pictures, since 15:32, mac-metal-ae13
-- **0102-crater-crumble2** 12 of 14, pictures, since 15:32, mac-metal-ae13
+- **0102-smooth-proof1** 7 of 7, pictures, since 15:32, mac-metal-ae13
+- **0102-veil-gate5** 7 of 61, pictures, since 15:32, mac-metal-ae13
+- **0102-crater-eyes4** 23 of 25, pictures, since 15:32, mac-metal-ae13
+- **0102-crater-crumble2** 13 of 14, pictures, since 15:32, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (2), in order
 
-1. 0102-veil-real5: 4 pictures
+1. 000-0102-strip-36: 3 pictures
+2. 0102-veil-real5: 4 pictures
 
 ## Pictures going up
 
-- 000-0102-white-end2: 29 of 46 parts
-- 0102-crater-pink1: 8 of 31 parts
+- 0102-crater-pink1: 21 of 31 parts
 - 0102-shade-check2: 0 of 1 parts
 - 0102-smooth-move3: 0 of 82 parts
 - 0102-striplip-solid: 0 of 2 parts
@@ -101,7 +101,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0102-white-end2 | 01-02 15:33 | 3 min | 52/52 ok, JOBS 5, adapter apple/metal-3, render mean 4.8 s | not yet |
+| 000-0102-white-end2 | 01-02 15:33 | 3 min | 52/52 ok, JOBS 5, adapter apple/metal-3, render mean 4.8 s | yes |
 | 0102-strip-holes7 | 01-02 15:33 | 2 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | not yet |
 | 0102-crater-meet1 | 01-02 15:32 | 113 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 10.5 s | not yet |
 | 000-sealight-blink | 01-02 15:32 | 105 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s | yes |
