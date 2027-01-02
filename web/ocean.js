@@ -1866,9 +1866,10 @@ function waveMaps(T,renderer,uniforms,fine) {
   }};
 }
 
-// Grid of the breaking wave, drawn with the sea's material and in the columns of its near grid: see the attributes of its vertex stage.
-function breaker(T,material,outline,fine) {
-  const wide=(fine ? seaGrids.fine : seaGrids.phone)[0][0], columns=wide+1, rows=sweptRows(fine), edge=Math.floor(sweptTip*rows), corners=new Float32Array(3*columns*rows), spacing=new Float32Array(2*columns*rows), index=[];
+// Grid of the breaking wave, in the columns of the sea's grid it belongs to: see the attributes of the sea's vertex stage. With other
+// columns than the sea's there would be slits between the two wherever a break ends.
+function breaker(T,wide,outline,fine) {
+  const columns=wide+1, rows=sweptRows(fine), edge=Math.floor(sweptTip*rows), corners=new Float32Array(3*columns*rows), spacing=new Float32Array(2*columns*rows), index=[];
   for (let r=0;r<rows;r++) {
     const tip=outline?.tip ?? .4, s=r<=edge ? tip*sweptAt(r/edge,sweptClose[0]) : 1-(1-tip)*sweptAt((rows-1-r)/(rows-2-edge),sweptClose[1]), at=outline?.rest ?? (x=>5*x-2), u=at(s), rate=.002/(at(Math.min(1,s+.001))-at(Math.max(0,s-.001)))*(s<.001 || s>.999 ? .5 : 1);
     for (let c=0;c<columns;c++) {
@@ -1881,10 +1882,7 @@ function breaker(T,material,outline,fine) {
   shape.setAttribute('position',new T.BufferAttribute(corners,3));
   shape.setAttribute('spacing',new T.BufferAttribute(spacing,2));
   shape.setIndex(new T.BufferAttribute(new Uint32Array(index),1));
-  const mesh=new T.Mesh(shape,material);
-  mesh.frustumCulled=false;
-  mesh.renderOrder=.45;
-  return mesh;
+  return shape;
 }
 
 // Columns: knots of the table of their places, and the share at each end that runs out to the horizon, in metres.
@@ -9258,7 +9256,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
   complete(meshInCells(T,grid,40,26));
   grid.nearFirst=true;
-  Object.assign(grid,{columns,pitch:lines.pitch});
+  Object.assign(grid,{columns,pitch:lines.pitch,breaker:breaker(T,columns,outline,volume)});
   // Culling boxes have to hold all that the shader moves: columns, rows, bay, orbit, height and the mirror in onCrest().
   grid.shifted=box=>{
     const {bay,halfWidth,excursion,face,incidence}=uniforms, {min,max}=box, high=1.6*face.value+2, wide=excursion.value+4+.45*rowReach+rowMiddle*face.value;
@@ -9278,12 +9276,13 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }));
   sea.frustumCulled = false;
   const seaGrid={dense:true,
-    suit(r) { deepSea.geometry=sea.geometry=grids[seaGrid.dense && r<(sea.geometry===grids[0] ? 46 : 38) ? 0 : 1]; },
+    take(grid) { deepSea.geometry=sea.geometry=grid; lipCaster.geometry=lipMesh.geometry=grid.breaker; },
+    suit(r) { seaGrid.take(grids[seaGrid.dense && r<(sea.geometry===grids[0] ? 46 : 38) ? 0 : 1]); },
     lighten() {
       seaGrid.dense=false;
-      for (const g of grids) g.dispose();
+      for (const g of grids) { g.breaker.dispose(); g.dispose(); }
       grids[0]=null;
-      grids[1]=deepSea.geometry=sea.geometry=seaMesh(...seaGrids.slow);
+      seaGrid.take(grids[1]=seaMesh(...seaGrids.slow));
     }};
   sea.material.blending=T.CustomBlending;
   sea.material.blendSrc=T.SrcAlphaFactor;
@@ -9371,7 +9370,9 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
   Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},sweptLight:{value:null},thrownColumns:{value:null},drawnPlaces:{value:null},tracedPlaces:{value:null},metPlaces:{value:null},outlineNet:{value:outline?.net}});
   uniforms.throws={value:null};
-  const lipMesh=breaker(T,sea.material,outline,volume);
+  const lipMesh=new T.Mesh(sea.geometry.breaker,sea.material);
+  lipMesh.frustumCulled=false;
+  lipMesh.renderOrder=.45;
   waterGroup.add(lipMesh);
   const film=finish(T,renderer,volume);
   const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
