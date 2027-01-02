@@ -1,0 +1,107 @@
+{
+ "note": "Strip: the wave ends between two columns where it really ends, Arrifana and Carrapateira phone",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tpan-a",
+   "build": "origin/gpu/0102-one-strip-pan-a",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tgapa",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-pan-a",
+   "hide": "riders,people",
+   "name": "arr-page",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 3.45,
+   "film": {
+    "frames": 10,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-page.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-pan-a",
+   "hide": "riders,people",
+   "name": "carra-page",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/carra-page.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "hide": "sky,land,heap,spray,riders,people",
+   "name": "arr-gap",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 3.45,
+   "film": {
+    "frames": 10,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-gap.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "hide": "sky,land,heap,spray,riders,people",
+   "name": "carra-gap",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/carra-gap.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "name": "pan-gap",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "hide": "sky,land,heap,spray,riders,people",
+   "route": "carrapateira-left?h=9&cam=-49.03,7.65,-8.16,-3.8,0.25,-28.3,48.3&pan=0,0,6",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/pan-gap.png"
+  }
+ ]
+}
