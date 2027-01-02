@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:58:11Z",
+ "updated": "2027-01-02T16:58:43Z",
  "disk_free_gb": 158,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T16:58:11Z",
+   "beat": "2027-01-02T16:58:43Z",
    "free_gb": 158,
-   "gpu_now": null,
-   "gpu_10min": null,
+   "gpu_now": 9,
+   "gpu_10min": 25,
    "hold": null
   }
  ],
@@ -17,8 +17,8 @@
   {
    "id": "000-0102-strip-63",
    "since": "2027-01-02T16:58:11Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "shaders",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -52,7 +52,7 @@
  "uploading": [
   {
    "id": "0102-crater-crumble2",
-   "up": 4,
+   "up": 23,
    "parts": 57,
    "worker": "mac-metal-ae13"
   },
