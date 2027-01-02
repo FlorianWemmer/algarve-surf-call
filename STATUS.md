@@ -5,14 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:32 | 167 GB | 54 %, 29 % | PAUSE: farm.py stop at 2027-01-02T19:31:51Z |
+| mac-metal-ae13 | metal | 2027-01-02 18:49 | 19:32 | 167 GB | 0 %, 28 % | PAUSE: farm.py stop at 2027-01-02T19:31:51Z |
 
-## Running (4)
+## Running (3)
 
-- **000-0102-strip-123** 3 of 4, pictures, since 19:31, mac-metal-ae13
-- **0102-smooth-rim6** 0 of 10, pictures, since 19:31, mac-metal-ae13
-- **0102-crater-sweep1** 4 of 41, pictures, since 19:31, mac-metal-ae13
-- **0102-camera-pass1** 0 of 77 LARGE, pictures, since 19:31, mac-metal-ae13
+- **0102-smooth-rim6** 3 of 10, pictures, since 19:31, mac-metal-ae13
+- **0102-crater-sweep1** 30 of 41, pictures, since 19:31, mac-metal-ae13
+- **0102-camera-pass1** 1 of 77 LARGE, pictures, since 19:31, mac-metal-ae13
 
 ## Waiting (4), in order
 
@@ -23,12 +22,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-All up.
+- 000-0102-strip-123: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-strip-123 | 01-02 19:32 | 78 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.1 s | not yet |
 | 0102-closeout-heaptime | 01-02 19:31 | 34 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s | numbers, pictures here |
 | 0102-white-weld14 | 01-02 19:30 | 0 s | withdrawn before it started | not yet |
 | 000-0102-strip-122 | 01-02 19:30 | 35 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s | numbers, pictures here |
@@ -38,4 +38,3 @@ All up.
 | 000-0102-strip-121 | 01-02 19:29 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 13.0 s | numbers, pictures here |
 | 0102-veil-pair1 | 01-02 19:29 | 2 min | 28/28 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | numbers, pictures here |
 | 0102-closeout-heap | 01-02 19:28 | 2 min | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s | numbers, pictures here |
-| 0102-lip-edge9 | 01-02 19:28 | 2 min | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | numbers, pictures here |

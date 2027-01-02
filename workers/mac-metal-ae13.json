@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T19:32:03Z",
+ "beat": "2027-01-02T19:32:45Z",
  "free_gb": 167,
- "gpu_now": 54,
- "gpu_10min": 29,
+ "gpu_now": 0,
+ "gpu_10min": 28,
  "hold": "PAUSE: farm.py stop at 2027-01-02T19:31:51Z",
  "running": [
-  {
-   "id": "000-0102-strip-123",
-   "since": "2027-01-02T19:31:19Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-smooth-rim6",
    "since": "2027-01-02T19:31:19Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 10,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-crater-sweep1",
    "since": "2027-01-02T19:31:19Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 30,
    "total": 41,
    "large": false,
    "exclusive": false
@@ -39,12 +30,18 @@
    "id": "0102-camera-pass1",
    "since": "2027-01-02T19:31:19Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 77,
    "large": true,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0102-strip-123",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
