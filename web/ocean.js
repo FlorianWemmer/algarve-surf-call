@@ -1993,10 +1993,14 @@ vec4 alongCrest(vec2 at,float rate){
   shell.setAttribute('apart',new T.Float32BufferAttribute(aparts,1));
   shell.setIndex(indices);
   group.add(new T.Mesh(shell,new T.ShaderMaterial({
-    uniforms,side:T.DoubleSide,alphaToCoverage:true,
+    // Blended, its colour times what it hides. The rows run from the sea to the beach, so those behind are drawn first.
+    // It writes no depth: finish() would draw the shade of a solid along its foot, a dark seam across the white.
+    uniforms,side:T.DoubleSide,transparent:true,depthWrite:false,forceSinglePass:true,
+    blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,
     vertexShader:waves+rollerShader+liftLod+`
       varying vec3 place, normalAt, heapPlace, heapBase;
-      varying float body, tall, fore, heapRunning, foot;
+      varying float body, tall, fore, heapRunning, foot, pixelAt;
+      uniform float pixelHeight;
       void main(){
         gl_Position=vec4(2.,2.,2.,1.);
         body=0.;
@@ -2083,6 +2087,7 @@ vec4 alongCrest(vec2 at,float rate){
         vec3 toward=cameraPosition-p;
         p+=toward*min(.02,.30/max(1.,length(toward)));
         place=p;
+        pixelAt=2.*length(toward)/(max(1.,pixelHeight)*projectionMatrix[1][1]);
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`,
     fragmentShader:atmosphere+staticShadow+swellLight+frothLight+`
@@ -2090,7 +2095,7 @@ vec4 alongCrest(vec2 at,float rate){
       uniform float clock;
       ${lumpShader}
       varying vec3 place, normalAt, heapPlace, heapBase;
-      varying float body, tall, fore, heapRunning, foot;
+      varying float body, tall, fore, heapRunning, foot, pixelAt;
       void main(){
         if(body<.06) discard;
         float r=length(cameraPosition-place);
@@ -2103,11 +2108,10 @@ vec4 alongCrest(vec2 at,float rate){
              jet=twoPhase(texture2D(foamTile,turn*flows.xy*.40+.2),texture2D(foamTile,turn*flows.zw*.40+.2),phase,tileMean);
         float near=1.-smoothstep(14.,80.,r), tattered=mix(1.25,.70,smoothstep(.12,.45,fore));
         float torn=body+min(1.,3.*body)*(1.-smoothstep(.25,.55,body))*(tattered*(.35*b.r+.35*jet.r+.30*d.r-.5)+.25*near*(d.a-.5));
-        vec3 drawnUp=normalize(cross(dFdx(place),dFdy(place))+vec3(0.,1.e-6,0.));
-        float spread=max(.14,2.5*fwidth(torn));
-        float alpha=smoothstep(.22-spread,.22+spread,torn)*smoothstep(0.,.04,abs(dot(drawnUp,normalize(cameraPosition-place))));
-        float px=length(fwidth(place)), detail=1.-smoothstep(.03,.12,px), lobes=1.-smoothstep(.25,1.,px);
-        vec3 across=normalize(normalAt), sideways=normalize(vec3(1.,0.,0.)-across.x*across), along=cross(sideways,across);
+        // Smooth across the triangles, as derivatives of place are not.
+        vec3 across=normalize(normalAt), toEye=(cameraPosition-place)/r;
+        float rim=abs(dot(across,toEye)), px=pixelAt/max(.25,rim), detail=1.-smoothstep(.03,.12,px), lobes=1.-smoothstep(.25,1.,px);
+        vec3 sideways=normalize(vec3(1.,0.,0.)-across.x*across), along=cross(sideways,across);
         vec2 toSun=vec2(dot(sunDir,sideways),dot(sunDir,along));
         float level=length(toSun), rise=max(0.,dot(sunDir,across))/max(.05,level);
         vec2 u=level>1.e-4 ? toSun/max(level,1.e-4) : vec2(1.,0.);
@@ -2116,7 +2120,7 @@ vec4 alongCrest(vec2 at,float rate){
         float ahead=twoPhase(heapFroth(flows.xy+.40*u),heapFroth(flows.zw+.40*u),phase,heapMean).r;
         vec2 grad=${heapSteep.toFixed(1)}*(2.*here.ba-1.), slope=height*grad;
         slope*=mix(.35,1.15,max(detail,lobes))/(1.+.60*length(slope));
-        slope*=mix(1.,.65,smoothstep(.25,.75,1.-abs(drawnUp.y)));
+        slope*=mix(1.,.65,smoothstep(.25,.75,1.-abs(across.y)));
         vec3 n=normalize(across-slope.x*sideways-slope.y*along);
         float block=height*max(.5*dot(grad,u),(ahead-here.r)/.40)-rise;
         float relit=1.-smoothstep(0.,.80,block)*mix(.15,.55,max(detail,lobes));
@@ -2125,19 +2129,20 @@ vec4 alongCrest(vec2 at,float rate){
         open*=1.-.16*foot;
         vec3 lightN=normalize(n+.65*(normalize(sunDir+vec3(0.,1.3,0.))-across)+vec3(0.,1.e-4,0.));
         vec3 c=frothColourAt(lightN,place,heapBase,open,relit)*(.80+.27*mix(.5,.4*d.g+.6*g.g,1.-smoothstep(12.,30.,r)));
-        vec2 fronts=vec2(heapPlace.x,place.y+.6*clock), tops=heapPlace.xy;
-        float topness=smoothstep(.45,.85,abs(normalAt.y)), w1=1.-smoothstep(.20,.45,px), w2=1.-smoothstep(.07,.16,px);
-        float clumps=.6*w1*(mix(frothNoise(fronts/.45),frothNoise(tops/.45+7.3),topness)-.5)
-          +.4*w2*(mix(frothNoise(fronts/.16+3.1),frothNoise(tops/.16+5.9),topness)-.5);
+        // All lumps ride on the same flow, or they would swim through each other.
+        float w1=1.-smoothstep(.20,.45,px), w2=1.-smoothstep(.07,.16,px);
+        float clumps=(phase*(.6*w1*(frothNoise(flows.xy/.45)-.5)+.4*w2*(frothNoise(flows.xy/.16+3.1)-.5))
+          +(1.-phase)*(.6*w1*(frothNoise(flows.zw/.45)-.5)+.4*w2*(frothNoise(flows.zw/.16+3.1)-.5)))*inversesqrt(phase*phase+(1.-phase)*(1.-phase));
         float gap=(1.-smoothstep(.15,.65,.38*jet.r+.22*b.r+.40*here.r))*(1.-smoothstep(60.,200.,r));
-        c+=frothThrough(place,(1.-smoothstep(.22,.70,body))*(1.-.6*gap));
-        vec3 toEye=normalize(cameraPosition-place);
-        float edgeOn=dot(n,toEye), rim=abs(dot(across,toEye));
-        float inside=px*min((torn-.22)/max(fwidth(torn),1.e-4),abs(edgeOn)/max(fwidth(edgeOn),1.e-4)-1.+40.*smoothstep(.12,.30,rim));
-        // Metres of foam over the water and to its own outline, in clumps.
-        float thick=min(place.y-heapBase.y,inside)/max(.10,.20*tall)*(1.+1.2*clumps)*(1.-.5*gap);
-        alpha*=foamHides(max(0.,thick));
-        gl_FragColor=vec4(air(c,place,1.),alpha);
+        // Metres of way through the froth, over the water and through its rounding at a rim, times how densely it packs: lumps of three
+        // sizes with gaps between them. At 1 it hides 95 %.
+        float packed=exp(7.5*(here.r-heapMean.r)+1.6*clumps+2.*w2*(d.r-.5))*(1.-.6*gap);
+        float way=min(max(0.,place.y-heapBase.y),3.*tall*rim);
+        float thick=way/max(.12,.28*tall)*packed*smoothstep(.05,.45,torn);
+        float alpha=foamHides(thick);
+        if(alpha<.02) discard;
+        c+=frothThrough(place,1.-alpha);
+        gl_FragColor=vec4(alpha*air(c,place,1.),alpha);
       }`
   })));
   const random=seeded(5), drops=clumps>4000 ? clumps : clumps>>1, seeds=new Float32Array(3*drops);
@@ -2149,7 +2154,7 @@ vec4 alongCrest(vec2 at,float rate){
   loose.setAttribute('position',new T.BufferAttribute(seeds,3));
   loose.setAttribute('apart',new T.BufferAttribute(Float32Array.from({length:drops},(_,i)=>apartAt(seeds[3*i])),1));
   group.add(new T.Points(loose,new T.ShaderMaterial({
-    uniforms,alphaToCoverage:true,
+    uniforms,transparent:true,depthWrite:false,
     vertexShader:waves+rollerShader+liftLod+`
       uniform float pixelHeight;
       varying vec2 patchUV;
@@ -2234,8 +2239,8 @@ vec4 alongCrest(vec2 at,float rate){
       emit(p,v,.014+.065*g.x*g.x*g.x,.80*w.w*smoothstep(0.,.04,age)*(1.-smoothstep(.55,1.,age/span)));
     }`);
   for (const part of group.children) {
-    // Drops without depth come after the lip (3.5), the heap right after the sea (.5).
-    part.renderOrder=part.material.transparent ? 4 : .6;
+    // The heap comes just before the lip (3.5), drops after it. None writes depth.
+    part.renderOrder=part.geometry===shell ? 3.4 : 4;
     part.frustumCulled=false;
   }
   return group;
