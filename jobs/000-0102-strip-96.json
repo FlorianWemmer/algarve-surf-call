@@ -1,0 +1,77 @@
+{
+ "note": "Strip: share and age in Zavial's patch",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "t-bare",
+   "build": "origin/gpu/0102-one-strip-joint14-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t-share",
+   "build": "origin/gpu/0102-one-strip-bands-share",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t-age",
+   "build": "origin/gpu/0102-one-strip-bands-age",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-joint14-meas",
+   "name": "bare",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.167,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "film": {
+    "frames": 5,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/bare.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-bands-share",
+   "name": "share",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.167,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "film": {
+    "frames": 5,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/share.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-bands-age",
+   "name": "age",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.167,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "film": {
+    "frames": 5,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/age.png"
+  }
+ ]
+}
