@@ -2,36 +2,62 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T11:57:34Z",
+ "beat": "2027-01-02T11:58:09Z",
  "free_gb": 197,
- "gpu_now": 7,
- "gpu_10min": 56,
+ "gpu_now": 32,
+ "gpu_10min": 55,
  "hold": null,
  "running": [
   {
-   "id": "0102-wedge-judge-face",
-   "since": "2027-01-02T11:54:26Z",
-   "stage": "commit",
-   "done": 102,
-   "total": 102,
-   "large": true,
+   "id": "0102-closeout-check3",
+   "since": "2027-01-02T11:57:38Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-facelight",
+   "since": "2027-01-02T11:57:38Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-foam-torn1",
+   "since": "2027-01-02T11:57:38Z",
+   "stage": "pictures",
+   "done": 3,
+   "total": 13,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-slab7",
+   "since": "2027-01-02T11:57:38Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 24,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-farm-time3",
+   "since": "2027-01-02T11:57:54Z",
+   "stage": "pictures",
+   "done": 1,
+   "total": 2,
+   "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "0102-camera-gate2",
-   "up": 6,
-   "parts": 7
-  },
-  {
-   "id": "0102-sealight-try6",
-   "up": 0,
-   "parts": 4
-  },
-  {
    "id": "0102-camera-try7",
-   "up": 0,
+   "up": 24,
    "parts": 56
   },
   {
@@ -43,6 +69,11 @@
    "id": "0102-wedge-judge-low",
    "up": 0,
    "parts": 8
+  },
+  {
+   "id": "0102-wedge-judge-face",
+   "up": 0,
+   "parts": 31
   }
  ],
  "upload_trouble": null
