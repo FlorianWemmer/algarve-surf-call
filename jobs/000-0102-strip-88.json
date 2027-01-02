@@ -1,0 +1,71 @@
+{
+ "note": "Strip: pixels without a value left out, Zavial and Amado",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tn",
+   "build": "origin/gpu/0102-one-strip-joint13-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "to",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.74,
+   "film": {
+    "frames": 10,
+    "step": 80,
+    "keep": true
+   },
+   "name": "new",
+   "build": "origin/gpu/0102-one-strip-joint13-meas",
+   "out": "film/new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.8,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "name": "am-new",
+   "build": "origin/gpu/0102-one-strip-joint13-meas",
+   "out": "film/am-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.8,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "name": "am-old",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "out": "film/am-old.png"
+  }
+ ]
+}
