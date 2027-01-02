@@ -1,0 +1,113 @@
+{
+ "note": "Crater: crumbling waves close, main beside the joint version",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bd-near",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=6,2.6,-12,6,0.8,-36,50",
+   "at": -0.4,
+   "out": "joint/bd-near.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bd-side",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "at": -0.4,
+   "out": "joint/bd-side.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas3",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T09:00",
+   "name": "z306-near",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=-10,2.6,-8,2,0.8,-27,50",
+   "at": -0.4,
+   "out": "joint/z306-near.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "main-bd-near",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=6,2.6,-12,6,0.8,-36,50",
+   "at": -0.4,
+   "out": "main/bd-near.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "main-bd-side",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "at": -0.4,
+   "out": "main/bd-side.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T09:00",
+   "name": "main-z306-near",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=-10,2.6,-8,2,0.8,-27,50",
+   "at": -0.4,
+   "out": "main/z306-near.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "hide": "riders,people"
+  }
+ ]
+}
