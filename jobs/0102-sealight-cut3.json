@@ -1,0 +1,141 @@
+{
+ "note": "Half the sun part of the grading, land towards the sun",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "name": "cordoama-main",
+   "route": "cordoama?d=2026-12-31&h=15",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "timeout": 300,
+   "out": "cordoama/main.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "cordoama-1",
+   "route": "cordoama?d=2026-12-31&h=15&cut=1",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "timeout": 300,
+   "out": "cordoama/cut1.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "cordoama-0.5",
+   "route": "cordoama?d=2026-12-31&h=15&cut=0.5",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "timeout": 300,
+   "out": "cordoama/cut0.5.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "name": "bordeira-main",
+   "route": "bordeira?d=2026-12-31&h=15",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "timeout": 300,
+   "out": "bordeira/main.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "bordeira-1",
+   "route": "bordeira?d=2026-12-31&h=15&cut=1",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "timeout": 300,
+   "out": "bordeira/cut1.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "bordeira-0.5",
+   "route": "bordeira?d=2026-12-31&h=15&cut=0.5",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "timeout": 300,
+   "out": "bordeira/cut0.5.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-blink-new",
+   "name": "castelejo-main",
+   "route": "castelejo?d=2026-12-31&h=15",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "timeout": 300,
+   "out": "castelejo/main.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "castelejo-1",
+   "route": "castelejo?d=2026-12-31&h=15&cut=1",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "timeout": 300,
+   "out": "castelejo/cut1.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-cut-pair",
+   "name": "castelejo-0.5",
+   "route": "castelejo?d=2026-12-31&h=15&cut=0.5",
+   "clock": "2026-12-31T15:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "frames": 2,
+   "step": 400,
+   "timeout": 300,
+   "out": "castelejo/cut0.5.png"
+  }
+ ]
+}
