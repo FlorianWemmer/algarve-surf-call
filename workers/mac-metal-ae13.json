@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:28:04Z",
- "beat": "2027-01-02T11:30:22Z",
- "free_gb": 198,
- "gpu_now": 72,
- "gpu_10min": 49,
+ "beat": "2027-01-02T11:30:56Z",
+ "free_gb": 197,
+ "gpu_now": 58,
+ "gpu_10min": 54,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "0102-camera-try4",
    "since": "2027-01-02T11:30:02Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 12,
    "total": 26,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-foam-edge2",
    "since": "2027-01-02T11:30:02Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 31,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-crater-switch",
    "since": "2027-01-02T11:30:09Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 11,
    "large": false,
    "exclusive": false
