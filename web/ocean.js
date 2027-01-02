@@ -4225,7 +4225,7 @@ void main(){
 #endif
   // Foam field of gpu/surf.js: r fresh white, g lace, b age in seconds.
   vec4 left_=simulated>0. ? textureLod(foamField,place,0.) : vec4(0.);
-  left_.r*=1.+min(0.,impactFoam);
+  left_.rg*=1.+min(0.,impactFoam);
 #ifndef JET
   if(simulated>0.){
     vec2 r=.5/foamFrame.zw;
