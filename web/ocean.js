@@ -2937,10 +2937,9 @@ function whitewater(T,uniforms,{rows,clumps}) {
   }
   const loose=new T.BufferGeometry();
   loose.setAttribute('position',new T.BufferAttribute(seeds,3));
-  loose.setAttribute('apart',new T.BufferAttribute(Float32Array.from({length:drops},(_,i)=>apartAt(seeds[3*i])),1));
   group.add(new T.Points(loose,new T.ShaderMaterial({
-    uniforms,alphaToCoverage:true,
-    vertexShader:waves+rollerShader+rolledShader+liftLod+`
+    uniforms,transparent:true,depthWrite:false,...seeThrough(T),
+    vertexShader:waves+rollerShader+`
       uniform float pixelHeight;
       varying vec2 patchUV;
       varying vec3 place;
@@ -2996,7 +2995,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
   const airborne=(seeds,main)=>{
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(seeds,3));
-    group.add(new T.Points(g,new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,
+    group.add(new T.Points(g,new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,...seeThrough(T),
       vertexShader:waves+rollerShader+airborneVertex+main,fragmentShader:atmosphere+airborneFragment})));
   };
   const fan=[];
@@ -3052,6 +3051,9 @@ function whitewater(T,uniforms,{rows,clumps}) {
   return group;
 }
 
+// The frame's alpha tells finish() what is what: 1 for solids, 0 for water and its lip, below 0 by how much froth hides the water.
+// Drops leave it as it is.
+const seeThrough=T=>({blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor});
 // Post passes: glare, exposure, ambient occlusion, grading, and temporal anti-aliasing if fine (computers).
 function finish(T,renderer,fine) {
   const type=T.HalfFloatType, frame=new T.WebGLRenderTarget(1,1,{type,samples:4});
@@ -3062,10 +3064,10 @@ function finish(T,renderer,fine) {
   const glare=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2)), eye=new T.Camera();
   quad.frustumCulled=false;
-  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},past:{value:null},keep:{value:0},light:{value:null},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},upward:{value:new T.Vector4()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
+  const pass=fragmentShader=>new T.ShaderMaterial({uniforms:{frame:{value:frame.texture},glare:{value:glare.texture},texel:{value:new T.Vector2()},grade:{value:0},vivid:{value:1.2},past:{value:null},keep:{value:0},light:{value:null},depths:{value:frame.depthTexture},shut:{value:null},unproject:{value:new T.Matrix4()},project:{value:new T.Matrix4()},occlusion:{value:0},step:{value:new T.Vector2()},nudge:{value:new T.Vector2()},share:{value:1},stands:{value:0},upward:{value:new T.Vector4()},seed:{value:0},balance:{value:new T.Vector3(1,1,1)},facing:{value:0},flare:{value:0},sunView:{value:new T.Vector3()}},
     depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths,light;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward;uniform float share,grade,vivid,keep,seed,facing,flare;varying vec2 at;float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}'+fragmentShader});
+    fragmentShader:'uniform sampler2D frame,glare,past,shut;uniform highp sampler2D depths,light;uniform mat4 unproject,project;uniform float occlusion;uniform vec2 texel,step,nudge;uniform vec3 balance,sunView;uniform vec4 upward;uniform float share,grade,vivid,keep,seed,facing,flare,stands;varying vec2 at;float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}'+fragmentShader});
   // An eighth of the screen, in multiples of 16: its four smaller copies divide evenly.
   glare.texture.copies=4;
   // Glare: what exceeds .94 of white. Alpha holds the log of the brightness, for the meter.
@@ -3082,35 +3084,69 @@ function finish(T,renderer,fine) {
   // Scalable ambient obscurance (McGuire et al. 2012). smoothen averages its 4 x 4 pattern away.
   const occlude=pass(sounding+`
     vec3 place(vec2 p){ivec2 i=pixelAt(p);vec4 q=unproject*vec4(2.*vec3((2.*vec2(i)+.5)*texel,texelFetch(depths,i,0).r)-1.,1.);return q.xyz/q.w;}
+    // How much of the sky or sun froth hides o metres beside c. It has no depth, so the water behind it tells where it is: it
+    // must be the same piece of water, and not lie below c, as behind a crest. Thin froth also stands lower.
+    float veil(vec3 c,vec3 o){
+      vec4 q=project*vec4(c+o,1.);
+      vec2 p=.5+.5*q.xy/q.w;
+      vec3 v=place(p)-c;
+      float far=length(o)+.5*stands;
+      float hides=clamp(-texture2D(frame,p).a,0.,1.);
+      return hides*(.5+.5*hides)*(1.-smoothstep(1.5,3.,length(v-o)/far))*smoothstep(-.25,.05,dot(v,upward.xyz)/far);
+    }
     void main(){
       vec3 c=place(at);
-      if(-c.z>900.){gl_FragColor=vec4(1.);return;}
+      if(-c.z>900.){gl_FragColor=vec4(1.,0.,0.,1.);return;}
       vec2 next=2.*texel;
       vec3 l=c-place(at-vec2(next.x,0.)), o=place(at+vec2(next.x,0.))-c, d=c-place(at-vec2(0.,next.y)), u=place(at+vec2(0.,next.y))-c;
       vec3 n=cross(abs(l.z)<abs(o.z)?l:o,abs(d.z)<abs(u.z)?d:u);
       n*=inversesqrt(max(dot(n,n),1e-20));
+      // Creases of the water's own mesh are no hollows: what is near on the same water shades nothing.
+      float wet=1.-clamp(texture2D(frame,at).a,0.,1.);
       float reach=max(.75,-.016*c.z), radius=min(.12,.5*reach*project[1][1]/-c.z), sum=0.;
       vec2 cell=mod(floor(gl_FragCoord.xy),4.);
       float turn=6.2831853*fract((cell.x+4.*cell.y)*.4375+.13*cell.y), aspect=texel.x/texel.y;
       for(int i=0;i<8;i++){
         float k=(float(i)+.5)/8., a=turn+float(i)*2.3999632;
-        vec3 v=place(at+radius*k*vec2(cos(a)*aspect,sin(a)))-c;
-        float far=dot(v,v), up=dot(v,n)-.008*reach-.0007*-c.z;
-        sum+=max(0.,1.-far/(reach*reach))*max(0.,up)/sqrt(far+.0004);
+        vec2 p=at+radius*k*vec2(cos(a)*aspect,sin(a));
+        vec3 v=place(p)-c;
+        float far=dot(v,v), up=dot(v,n)-.008*reach-.0007*-c.z, same=wet*(1.-clamp(texture2D(frame,p).a,0.,1.));
+        sum+=max(0.,1.-far/(reach*reach))*max(0.,up)/sqrt(far+.0004)*(1.-same*(1.-.6*smoothstep(.1,.6,far/(reach*reach))));
       }
-      float direct=.74*max(0.,dot(n,sunView));
-      gl_FragColor=vec4(vec3(mix(max(0.,1.-.62*sum),1.,direct/(.6+direct))),1.);
+      float direct=.74*max(0.,dot(n,sunView)), shade=0.;
+      if(stands*project[1][1]>-.024*c.z){
+        // Froth is a ceiling stands metres up, twice its height: photos show its shade that wide. Seen from the water, equal shares of the
+        // sky lie at stands*sqrt(u/(1-u)) metres. Without froth in the first half of them there is no shade.
+        vec3 level=normalize(n+upward.xyz), side=normalize(cross(level,vec3(1.,0.,0.))), ahead=cross(level,side);
+        float part=fract((5.*cell.x+3.*cell.y)/16.+.03), sky=0., sun=0., rise=dot(sunView,upward.xyz);
+        for(int i=0;i<8;i++){
+          if(i==4 && sky==0.) break;
+          float k=mod(5.*float(i),8.), u=.115*(k+part), a=turn+k*2.3999632;
+          sky+=veil(c,stands*sqrt(u/(1.-u))*(cos(a)*side+sin(a)*ahead))/8.;
+        }
+        // Its shadow in the sun, from the height of its top down to the water, blurred as froth scatters.
+        vec3 along=(sunView-rise*upward.xyz)/max(rise,.35*length(sunView)+1.e-4);
+        if(rise>0. && sky>0.) for(int i=0;i<4;i++){
+          float high=.5*(float(i)+part)*stands, a=turn+float(i)*2.3999632;
+          sun+=veil(c,high*along+.6*high*(cos(a)*side+sin(a)*ahead))/4.;
+        }
+        // Froth swallows no light, it scatters it: a gap between white walls is brighter than the water in front of them.
+        shade=1.-(1.-sky*(1.-.65*sky))*(1.-.12*length(sunView)*sun*(1.-.5*sky));
+      }
+      gl_FragColor=vec4(mix(max(0.,1.-.62*sum),1.,direct/(.6+direct)),shade,0.,1.);
     }`);
   const smoothen=pass(sounding+`
     float deep(vec2 p){vec4 q=unproject*vec4(0.,0.,2.*texelFetch(depths,pixelAt(p),0).r-1.,1.);return -q.z/q.w;}
     void main(){
-      float z=deep(at), sum=0., all=0.;
+      vec2 sum=vec2(0.);
+      float z=deep(at), all=0.;
       for(int i=-2;i<2;i++) for(int j=-2;j<2;j++){
         vec2 p=at+(vec2(float(i),float(j))+.5)*step;
         float w=max(.001,1.-abs(deep(p)-z)/(.4+.03*z));
-        sum+=w*texture2D(shut,p).r; all+=w;
+        sum+=w*texture2D(shut,p).rg; all+=w;
       }
-      gl_FragColor=vec4(vec3(sum/all),1.);
+      // No shade far away, where neighbours at the horizon have nothing to do with each other.
+      gl_FragColor=vec4(sum/all*vec2(1.,smoothstep(.024,.060,stands*project[1][1]/z)),0.,1.);
     }`);
   // Mean log brightness of the water (what lies under 1.5 to 4 m), or of the whole picture with little in view.
   // Looks at 16 x 16 points, all of them for a first picture, then 16 with each, one in every row and column.
@@ -3153,7 +3189,13 @@ function finish(T,renderer,fine) {
     }
     void main(){
       vec3 raw=scene(), c=min(raw,vec3(3.));
-      if(occlusion>0.) c*=mix(vec3(1.),mix(vec3(.12,.19,.25),vec3(1.),texture2D(shut,at).r),occlusion);
+      if(occlusion>0.){
+        // The froth's shade lies on the water, not on solids or on the froth over it, which is about 2.5 times as bright. Decided here,
+        // at full size: on the half-size grid the gaps between lumps would jump as they move.
+        vec2 open=texture2D(shut,at).rg;
+        float flag=texture2D(frame,at).a, over=clamp(-flag,0.,1.), water=(1.-clamp(flag,0.,1.))*(1.-over)/(1.+1.5*over);
+        c*=mix(vec3(1.),mix(vec3(.12,.19,.25),vec3(1.),open.r),occlusion)*(1.-water*open.g*vec3(1.,.96,.92));
+      }
       c+=.55*textureLod(glare,at,.5).rgb+.5*textureLod(glare,at,2.2).rgb+.4*textureLod(glare,at,3.8).rgb;
       c*=balance;
       // The sea should reach .40, by a gain of 1.8 at most. Highlights are spared.
@@ -3227,7 +3269,7 @@ function finish(T,renderer,fine) {
           h=mix(h,broad,.8*smoothstep(1.5,4.,cut)*(1.-still));
         }
       }
-      gl_FragColor=vec4(h.x+h.y-h.z,h.x+h.z,h.x-h.y-h.z,1.);
+      gl_FragColor=vec4(h.x+h.y-h.z,h.x+h.z,h.x-h.y-h.z,texture2D(frame,p).a);
     }`);
   const history=fine ? [0,1].map(()=>new T.WebGLRenderTarget(1,1,{type,depthBuffer:false})) : [];
   let rested=0;
@@ -3273,8 +3315,9 @@ function finish(T,renderer,fine) {
       renderer.setRenderTarget(frame);
     },
     // keep: share of the last picture. view: the camera, or null for no occlusion. tint: hourLight().
-    // direct: share of the sun. calm: height in metres above which nothing moves. adapt: seconds. take: film shot. top: of what the forecast hides, from 0 to 1.
-    end(grade,low,keep,cloud,view,tint,direct=0,calm=0,adapt=0,take=null,top=0) {
+    // direct: share of the sun. calm: height in metres above which nothing moves. adapt: seconds. take: film shot. stands: how wide
+    // froth lays shade on the water, in metres. top: of what the forecast hides, from 0 to 1.
+    end(grade,low,keep,cloud,view,tint,direct=0,calm=0,adapt=0,take=null,stands=0,top=0) {
       renderer.finer=[1,1];
       hidden.value=top+.04;
       develop.uniforms.grade.value=grade;
@@ -3337,8 +3380,11 @@ function finish(T,renderer,fine) {
       develop.uniforms.occlusion.value=view ? .70 : 0;
       hollowed=!!view;
       if (view && !age) {
-        occlude.uniforms.unproject.value.copy(view.projectionMatrixInverse);
-        occlude.uniforms.project.value.copy(view.projectionMatrix);
+        const u=occlude.uniforms, m=view.matrixWorld.elements;
+        u.unproject.value.copy(view.projectionMatrixInverse);
+        u.project.value.copy(view.projectionMatrix);
+        u.stands.value=stands;
+        u.upward.value.set(m[1],m[5],m[9],m[13]);
         const sun=occlude.uniforms.sunView.value.set(0,0,0);
         if (tint) {
           const e=tint[8].y, flat=Math.sqrt(Math.max(0,1-e*e));
@@ -3348,6 +3394,8 @@ function finish(T,renderer,fine) {
       }
       if (view && (!rests || age===1)) {
         smoothen.uniforms.unproject.value.copy(view.projectionMatrixInverse);
+        smoothen.uniforms.project.value.copy(view.projectionMatrix);
+        smoothen.uniforms.stands.value=stands;
         smoothen.uniforms.shut.value=hollow[0].texture;
         draw(smoothen,hollow[1]);
         develop.uniforms.shut.value=hollow[1].texture;
@@ -12112,9 +12160,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       grids[0]=null;
       seaGrid.take(grids[1]=seaMesh(...seaGrids.slow));
     }};
-  sea.material.blending=T.CustomBlending;
-  sea.material.blendSrc=T.SrcAlphaFactor;
-  sea.material.blendDst=T.OneMinusSrcAlphaFactor;
+  Object.assign(sea.material,seeThrough(T),{blendDstAlpha:T.OneMinusSrcAlphaFactor});
   sea.renderOrder=.5;
   // Same mesh as sea. Cells over deep water come first and hide the ground, which is costly to shade.
   const deepSea=new T.Mesh(sea.geometry,sea.material);
