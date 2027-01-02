@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T19:35:14Z",
- "disk_free_gb": 170,
+ "updated": "2027-01-02T19:35:46Z",
+ "disk_free_gb": 169,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T19:35:14Z",
-   "free_gb": 170,
-   "gpu_now": null,
-   "gpu_10min": null,
+   "beat": "2027-01-02T19:35:46Z",
+   "free_gb": 169,
+   "gpu_now": 0,
+   "gpu_10min": 14,
    "hold": null
   }
  ],
@@ -17,8 +17,8 @@
   {
    "id": "000-0102-strip-124",
    "since": "2027-01-02T19:35:14Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 3,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -27,9 +27,9 @@
   {
    "id": "0102-camera-facecheck",
    "since": "2027-01-02T19:35:14Z",
-   "stage": "prepare",
-   "done": 0,
-   "total": 0,
+   "stage": "checks",
+   "done": 1,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -37,9 +37,9 @@
   {
    "id": "0102-closeout-heapsoft",
    "since": "2027-01-02T19:35:14Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 12,
+   "total": 14,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,7 +47,7 @@
   {
    "id": "0102-white-weld15",
    "since": "2027-01-02T19:35:14Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 8,
    "large": false,
