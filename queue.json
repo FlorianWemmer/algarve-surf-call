@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T21:58:53Z",
- "disk_free_gb": 156,
+ "updated": "2027-01-02T21:59:29Z",
+ "disk_free_gb": 155,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:58:53Z",
-   "free_gb": 156,
-   "gpu_now": 0,
+   "beat": "2027-01-02T21:59:29Z",
+   "free_gb": 155,
+   "gpu_now": 22,
    "gpu_10min": 30,
    "hold": null
   }
@@ -17,9 +17,19 @@
   {
    "id": "0102-smooth-fold8",
    "since": "2027-01-02T21:58:50Z",
+   "stage": "shaders",
+   "done": 5,
+   "total": 5,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-strip-142",
+   "since": "2027-01-02T21:59:02Z",
    "stage": "pictures",
    "done": 0,
-   "total": 5,
+   "total": 12,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
