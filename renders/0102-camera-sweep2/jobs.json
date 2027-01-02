@@ -1,0 +1,43 @@
+{
+ "note": "Test: riders and the drawn lip, main and the new wave",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "keep": true,
+   "name": "auto-translate-0102-camera-bench-a"
+  },
+  {
+   "name": "main-zavial",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-point?h=15&sweep=300",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 60,
+    "step": 40
+   },
+   "out": "s/main.png"
+  },
+  {
+   "name": "new-zavial",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&sweep=300",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "film": {
+    "frames": 60,
+    "step": 40
+   },
+   "out": "s/new.png"
+  }
+ ]
+}

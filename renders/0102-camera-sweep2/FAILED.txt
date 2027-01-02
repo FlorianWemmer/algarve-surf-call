@@ -1,0 +1,20 @@
+0102-camera-sweep2: run.js rc=1 (results.json written; see logs/)
+
+--- last 80 lines of logs/farm-run.log ---
+[20:49:19] 3 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-sweep2
+[20:49:19] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:49:19] start auto-translate-0102-camera-bench-a (translate f790711ecfed)
+[20:49:25] build f790711ecfed (origin/gpu/0102-camera-bench-a): page
+[20:49:25] build e1a691e754e4 (origin/gpu/0102-camera-bench-b): page
+[20:49:27] start new-zavial (render e1a691e754e4)
+[20:49:41] done new-zavial 14.6s (1/3)
+[20:49:54] auto-translate-0102-camera-bench-a: pictures go on with a guess of 51 programs, each is checked against the translation
+[20:49:57] done auto-translate-0102-camera-bench-a 30.3s (2/3) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:49:57] start main-zavial (render f790711ecfed)
+[20:50:23] FAILED main-zavial 16.7s (3/3): the whole picture is one colour, #000000; error@4s: WebGPU pipeline Texture binding (group:0, binding:17) is TextureSampleType::UnfilterableFloat but used statically with a sampler (group:0, binding:6) that's SamplerBindingType::Filtering
+ - While vali [taken again in a browser of its own: ONE COLOUR the whole picture is #000000; the page reported 1 kind of error, the first: error@4s: WebGPU pipeline Texture binding (group:0, binding:17) is TextureSampleType::UnfilterableFloat but used statically with a sampler (group:0, binding:6) that's SamplerBindingType::Filtering
+ - ]
+[20:50:26] metrics.js: 2 pictures in 0.72 s: /Users/flo/surf-gpu-work/out/0102-camera-sweep2/metrics.json
+[20:50:33] sheet.js: sheets in 4.7 s
+[20:50:33] films: every tenth frame kept, 6 removed
+[20:50:35] 2 of 3 ok in 76 s: /Users/flo/surf-gpu-work/out/0102-camera-sweep2/results.json
