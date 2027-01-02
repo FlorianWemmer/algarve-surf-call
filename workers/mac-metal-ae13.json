@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T18:49:25Z",
- "beat": "2027-01-02T18:56:09Z",
- "free_gb": 167,
- "gpu_now": 59,
+ "beat": "2027-01-02T18:56:42Z",
+ "free_gb": 166,
+ "gpu_now": 7,
  "gpu_10min": 34,
  "hold": null,
  "running": [
   {
-   "id": "0102-veil-ends1",
-   "since": "2027-01-02T18:53:37Z",
-   "stage": "pictures",
-   "done": 18,
-   "total": 18,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-white-all3",
    "since": "2027-01-02T18:53:42Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 11,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-strip-holes16",
    "since": "2027-01-02T18:55:38Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 16,
    "total": 24,
    "large": false,
    "exclusive": false
@@ -39,8 +30,17 @@
    "id": "0102-curve-foot2",
    "since": "2027-01-02T18:56:01Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 10,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-lip-edge4",
+   "since": "2027-01-02T18:56:16Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 20,
    "large": false,
    "exclusive": false
   }
