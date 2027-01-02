@@ -7,5 +7,6 @@
  "result": "gate: d5a801db591e NOT ok",
  "failed": "gate of d5a801db59, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL expert at 12:45: the start page: not within 30 s the page is broken for expert at 12:45: 28 cases in 55.9 s",
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "b6a952403bcb08430bab30e33b3a5253c88f8da2"
 }
