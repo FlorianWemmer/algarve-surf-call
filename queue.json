@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T11:59:18Z",
- "disk_free_gb": 197,
+ "updated": "2027-01-02T11:59:52Z",
+ "disk_free_gb": 196,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T11:59:18Z",
-   "free_gb": 197,
-   "gpu_now": 16,
+   "beat": "2027-01-02T11:59:52Z",
+   "free_gb": 196,
+   "gpu_now": 24,
    "gpu_10min": 52,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "0102-crater-facelight",
    "since": "2027-01-02T11:57:38Z",
-   "stage": "pictures",
+   "stage": "checks",
    "done": 6,
    "total": 6,
    "large": false,
@@ -28,7 +28,7 @@
    "id": "0102-lip-slab7",
    "since": "2027-01-02T11:57:38Z",
    "stage": "pictures",
-   "done": 20,
+   "done": 24,
    "total": 24,
    "large": false,
    "exclusive": false,
@@ -38,25 +38,24 @@
    "id": "0102-sealight-try7",
    "since": "2027-01-02T11:59:03Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 11,
    "total": 11,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-ship-c-check",
+   "since": "2027-01-02T11:59:21Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-ship-c-check",
-   "kind": "check",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
   {
    "id": "0102-ship-c-gate",
    "kind": "pictures",
@@ -81,18 +80,6 @@
   }
  ],
  "uploading": [
-  {
-   "id": "0102-camera-try7",
-   "up": 45,
-   "parts": 56,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-face",
-   "up": 0,
-   "parts": 9,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-wedge-judge-low",
    "up": 0,
@@ -194,7 +181,8 @@
    "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s; check: gpu/0102-crater-face ok",
    "failed": null,
    "parts": 9,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "c8823b7f156b19970376cf846ab6af0680188a05",
    "id": "0102-crater-face"
   },
   {
@@ -206,7 +194,8 @@
    "result": "24/24 ok, JOBS 5, adapter apple/metal-3, render mean 16.6 s",
    "failed": null,
    "parts": 56,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "67b6e1165aaecb807e4e62df8e3ecd229d423cde",
    "id": "0102-camera-try7"
   },
   {

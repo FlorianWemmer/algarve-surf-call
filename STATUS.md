@@ -5,24 +5,22 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 11:59 | 197 GB | 16 %, 52 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 11:59 | 196 GB | 24 %, 52 % | working |
 
-## Running (3)
+## Running (4)
 
-- **0102-crater-facelight** 6 of 6, pictures, since 11:57, mac-metal-ae13
-- **0102-lip-slab7** 20 of 24, pictures, since 11:57, mac-metal-ae13
-- **0102-sealight-try7** 0 of 11, pictures, since 11:59, mac-metal-ae13
+- **0102-crater-facelight** 6 of 6, checks, since 11:57, mac-metal-ae13
+- **0102-lip-slab7** 24 of 24, pictures, since 11:57, mac-metal-ae13
+- **0102-sealight-try7** 11 of 11, pictures, since 11:59, mac-metal-ae13
+- **0102-ship-c-check** 0 of 1, pictures, since 11:59, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (2), in order
 
-1. 0102-ship-c-check: check
-2. 0102-ship-c-gate: 60 pictures
-3. 0102-wedge-motion: 6 pictures
+1. 0102-ship-c-gate: 60 pictures
+2. 0102-wedge-motion: 6 pictures
 
 ## Pictures going up
 
-- 0102-camera-try7: 45 of 56 parts
-- 0102-crater-face: 0 of 9 parts
 - 0102-wedge-judge-low: 0 of 8 parts
 - 0102-wedge-judge-face: 0 of 31 parts
 - 0102-farm-time3: 0 of 1 parts
@@ -38,8 +36,8 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-farm-time3 | 01-02 11:58 | 23 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s | not yet |
 | 0102-wedge-judge-face | 01-02 11:57 | 3 min | 102/102 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | not yet |
 | 0102-wedge-judge-low | 01-02 11:57 | 96 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 10.4 s | not yet |
-| 0102-crater-face | 01-02 11:57 | 5 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s; check: gpu/0102-crater-face ok | not yet |
-| 0102-camera-try7 | 01-02 11:57 | 5 min | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 16.6 s | not yet |
+| 0102-crater-face | 01-02 11:57 | 5 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s; check: gpu/0102-crater-face ok | yes |
+| 0102-camera-try7 | 01-02 11:57 | 5 min | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 16.6 s | yes |
 | 0102-sealight-try6 | 01-02 11:55 | 2 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s | yes |
 | 0102-camera-gate2 | 01-02 11:54 | 2 min | 28/28 ok, JOBS 5, adapter apple/metal-3, render mean 5.4 s | yes |
 | 0102-lip-slab6 | 01-02 11:52 | 2 min | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 6.1 s | yes |
