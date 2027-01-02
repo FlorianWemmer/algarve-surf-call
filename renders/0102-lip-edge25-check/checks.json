@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-lip-edge",
+   "commit": "88fae42844497c62bcd4ca874680dde5129eaac7",
+   "translated": true,
+   "shaders_commit": "ec0ff78dc0142f7c6ae6eb003879051c28b7b143",
+   "programs": 61,
+   "compile_check": {
+    "ok": true,
+    "seconds": 10.2,
+    "log": "logs/compile_check-0102-lip-edge.log",
+    "said": "All 5 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 28.2,
+    "log": "logs/ocean_check-0102-lip-edge.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}

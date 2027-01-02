@@ -1,0 +1,4 @@
+[21:00:29] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-edge25-check
+[21:00:29] start auto-translate-0102-lip-edge (translate 88fae4284449)
+[21:00:54] done auto-translate-0102-lip-edge 23.2s (1/1) [shaders.json of this commit is not what its GLSL translates to]
+[21:00:54] 1 of 1 ok in 25 s: /Users/flo/surf-gpu-work/out/0102-lip-edge25-check/results.json
