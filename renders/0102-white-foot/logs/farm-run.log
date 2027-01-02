@@ -1,0 +1,48 @@
+[20:38:21] 17 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-foot
+[20:38:21] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:38:21] start translate-now8 (translate 1024ffa8cd6c)
+[20:38:21] start translate-foot (translate 3d3bdb49b03a)
+[20:38:21] start translate-foot2 (translate 13b2d0c14f60)
+[20:38:28] build 3d3bdb49b03a (3d3bdb49b03ad9acd476c5a5afd60f06cf81eef8): page
+[20:38:28] build 13b2d0c14f60 (13b2d0c14f60b19cf0b2051b81f89d7996da5ca5): page
+[20:38:33] translate-now8: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:38:33] translate-foot2: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:38:33] translate-foot: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:38:49] translate-now8: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:39:02] done translate-now8 34.3s (1/17) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:39:12] translate-foot2: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:39:21] done translate-foot2 52.6s (2/17) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:39:26] start now8-w22 (render 1024ffa8cd6c)
+[20:39:31] translate-foot: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:39:39] done now8-w22 13.4s (3/17)
+[20:39:43] done translate-foot 74.3s (4/17) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:39:48] start now8-amado (render 1024ffa8cd6c)
+[20:39:54] done now8-amado 6.1s (5/17)
+[20:39:55] start now8-zfront (render 1024ffa8cd6c)
+[20:40:03] done now8-zfront 8.1s (6/17)
+[20:40:04] start now8-afront (render 1024ffa8cd6c)
+[20:40:14] done now8-afront 9.9s (7/17)
+[20:40:24] start foot-w22 (render 3d3bdb49b03a)
+[20:40:36] done foot-w22 12.4s (8/17)
+[20:41:48] start foot-amado (render 3d3bdb49b03a)
+[20:41:57] done foot-amado 9.2s (9/17)
+[20:42:27] start foot2-w22 (render 13b2d0c14f60)
+[20:42:45] done foot2-w22 18.1s (10/17)
+[20:42:46] start foot2-amado (render 13b2d0c14f60)
+[20:43:00] done foot2-amado 14.1s (11/17)
+[20:43:18] start foot2-zfront (render 13b2d0c14f60)
+[20:43:22] start now8-tside (render 1024ffa8cd6c)
+[20:43:31] done foot2-zfront 12.2s (12/17)
+[20:43:31] start now8-z187 (render 1024ffa8cd6c)
+[20:43:41] done now8-tside 18.5s (13/17)
+[20:43:48] done now8-z187 16.9s (14/17)
+[20:43:49] start foot2-afront (render 13b2d0c14f60)
+[20:43:51] start foot2-tside (render 13b2d0c14f60)
+[20:43:52] start foot2-z187 (render 13b2d0c14f60)
+[20:43:57] done foot2-afront 7.9s (15/17)
+[20:43:59] done foot2-z187 7.5s (16/17)
+[20:44:00] done foot2-tside 8.7s (17/17)
+[20:44:10] metrics.js: 14 pictures in 9.63 s: /Users/flo/surf-gpu-work/out/0102-white-foot/metrics.json
+[20:44:14] sheet.js: sheets in 2.9 s
+[20:44:16] lossless.js: 28 pictures (0 as differences) 45.4 -> 19.4 MB (42.7 %), pixels checked, in 2.6 s
+[20:44:17] 17 of 17 ok in 356 s: /Users/flo/surf-gpu-work/out/0102-white-foot/results.json
