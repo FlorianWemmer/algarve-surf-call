@@ -1,0 +1,59 @@
+[23:20:51] 21 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-paint3
+[23:20:51] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[23:20:51] start translate-sec (translate f18945b66cc1)
+[23:20:54] build f18945b66cc1 (f18945b66cc1a2360cfabdc203aa850807646e57): page
+[23:21:06] translate-sec: pictures go on with a guess of 66 programs, each is checked against the translation
+[23:21:06] start sec-meia0.7 (render f18945b66cc1)
+[23:21:06] start sec-meia1.7 (render f18945b66cc1)
+[23:21:06] start sec-meia2.7 (render f18945b66cc1)
+[23:21:06] start sec-meia3.7 (render f18945b66cc1)
+[23:21:06] start sec-mos0.7 (render f18945b66cc1)
+[23:21:08] done translate-sec 12.9s (1/21) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:21:18] taken sec-mos0.7 12s, counts when the translation has its 50 programs
+[23:21:18] done sec-mos0.7 12s (2/21)
+[23:21:18] f18945b66cc1: 1 pictures of the guess count
+[23:21:18] start sec-mos1.7 (render f18945b66cc1)
+[23:21:18] taken sec-meia1.7 12.5s, counts when the translation has its 50 programs
+[23:21:18] done sec-meia1.7 12.5s (3/21)
+[23:21:18] f18945b66cc1: 1 pictures of the guess count
+[23:21:18] start sec-mos2.7 (render f18945b66cc1)
+[23:21:19] taken sec-meia0.7 13s, counts when the translation has its 50 programs
+[23:21:19] done sec-meia0.7 13s (4/21)
+[23:21:19] f18945b66cc1: 1 pictures of the guess count
+[23:21:19] start sec-mos3.7 (render f18945b66cc1)
+[23:21:20] done sec-mos1.7 2.2s (5/21)
+[23:21:20] start sec-luz0.7 (render f18945b66cc1)
+[23:21:20] taken sec-meia2.7 14.6s, counts when the translation has its 50 programs
+[23:21:20] done sec-meia2.7 14.6s (6/21)
+[23:21:20] f18945b66cc1: 1 pictures of the guess count
+[23:21:20] start sec-luz1.7 (render f18945b66cc1)
+[23:21:20] taken sec-meia3.7 14.8s, counts when the translation has its 50 programs
+[23:21:20] done sec-meia3.7 14.8s (7/21)
+[23:21:20] f18945b66cc1: 1 pictures of the guess count
+[23:21:20] start sec-luz2.7 (render f18945b66cc1)
+[23:21:21] done sec-mos2.7 2.4s (8/21)
+[23:21:21] start sec-luz3.7 (render f18945b66cc1)
+[23:21:22] done sec-mos3.7 3.4s (9/21)
+[23:21:22] start sec-salema0.7 (render f18945b66cc1)
+[23:21:23] done sec-luz0.7 3.1s (10/21)
+[23:21:23] start sec-salema1.7 (render f18945b66cc1)
+[23:21:23] done sec-luz1.7 2.9s (11/21)
+[23:21:23] start sec-salema2.7 (render f18945b66cc1)
+[23:21:23] done sec-luz2.7 2.8s (12/21)
+[23:21:23] start sec-salema3.7 (render f18945b66cc1)
+[23:21:24] done sec-luz3.7 3.5s (13/21)
+[23:21:24] start sec-rocha0.7 (render f18945b66cc1)
+[23:21:25] done sec-salema0.7 3.2s (14/21)
+[23:21:25] start sec-rocha1.7 (render f18945b66cc1)
+[23:21:26] done sec-salema1.7 2.5s (15/21)
+[23:21:26] start sec-rocha2.7 (render f18945b66cc1)
+[23:21:26] done sec-salema3.7 2.7s (16/21)
+[23:21:26] start sec-rocha3.7 (render f18945b66cc1)
+[23:21:26] done sec-salema2.7 2.8s (17/21)
+[23:21:27] done sec-rocha0.7 3.3s (18/21)
+[23:21:28] done sec-rocha1.7 2.6s (19/21)
+[23:21:28] done sec-rocha2.7 2.2s (20/21)
+[23:21:29] done sec-rocha3.7 2.9s (21/21)
+[23:21:31] metrics.js: 20 pictures in 1.3 s: /Users/flo/surf-gpu-work/out/0102-veil-paint3/metrics.json
+[23:21:34] sheet.js: sheets in 2.9 s
+[23:21:34] 21 of 21 ok in 44 s: /Users/flo/surf-gpu-work/out/0102-veil-paint3/results.json
