@@ -1,0 +1,25 @@
+{
+ "ok": false,
+ "builds": [
+  {
+   "build": "gpu/0102-veil-crest",
+   "commit": "1f85979adf80fee90e194bdd3da58d527b9ef93f",
+   "translated": true,
+   "shaders_commit": null,
+   "programs": 61,
+   "compile_check": {
+    "ok": true,
+    "seconds": 68.7,
+    "log": "logs/compile_check-0102-veil-crest.log",
+    "said": "All 7 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": false,
+    "seconds": 203.5,
+    "log": "logs/ocean_check-0102-veil-crest.log",
+    "said": "AssertionError [ERR_ASSERTION]: A shader changed: run research/lab/gpu/wgsl.py"
+   },
+   "ok": false
+  }
+ ]
+}
