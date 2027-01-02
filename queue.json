@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T19:49:58Z",
- "disk_free_gb": 168,
+ "updated": "2027-01-02T19:50:34Z",
+ "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T19:49:58Z",
-   "free_gb": 168,
-   "gpu_now": 0,
-   "gpu_10min": 26,
+   "beat": "2027-01-02T19:50:34Z",
+   "free_gb": 167,
+   "gpu_now": 42,
+   "gpu_10min": 24,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "0102-veil-crest2",
-   "since": "2027-01-02T19:47:31Z",
-   "stage": "pictures",
-   "done": 17,
-   "total": 18,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-smooth-bar4",
    "since": "2027-01-02T19:48:40Z",
@@ -38,7 +28,7 @@
    "id": "000-sealight-side2",
    "since": "2027-01-02T19:49:44Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -47,9 +37,9 @@
   {
    "id": "0102-white-check8",
    "since": "2027-01-02T19:49:58Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -58,6 +48,20 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:50:12Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 161,
+   "ok": 18,
+   "total": 18,
+   "result": "18/18 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "04b4b70a73250e527dee1f605dbe297092a8140d",
+   "id": "0102-veil-crest2"
+  },
   {
    "at": "2027-01-02T19:49:38Z",
    "worker": "mac-metal-ae13",
@@ -598,20 +602,6 @@
    "here": true,
    "commit": "15097460eca2461da29efac74df5ef7ca5c0aa50",
    "id": "0102-white-weld13"
-  },
-  {
-   "at": "2027-01-02T19:26:24Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 139,
-   "ok": 11,
-   "total": 11,
-   "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "2fd3cccf20f75e299edf455530f3dc15906abba6",
-   "id": "0102-strip-119"
   }
  ]
 }
