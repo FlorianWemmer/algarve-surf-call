@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T00:11:11Z",
+ "updated": "2027-01-02T00:11:44Z",
  "disk_free_gb": 146,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:11:11Z",
+   "beat": "2027-01-02T00:11:44Z",
    "free_gb": 146,
-   "gpu_now": 74,
+   "gpu_now": 59,
    "gpu_10min": 54,
    "hold": null
   }
@@ -28,7 +28,7 @@
    "id": "000-2221-lcol-g",
    "since": "2027-01-02T00:05:09Z",
    "stage": "pictures",
-   "done": 60,
+   "done": 78,
    "total": 94,
    "large": true,
    "exclusive": false,
@@ -65,28 +65,17 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "000-0-0-000925-xl-reform",
-   "since": "2027-01-02T00:10:21Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
+   "id": "000-0-1-0010-sand4",
+   "since": "2027-01-02T00:11:27Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 14,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-1-0010-sand4",
-   "kind": "pictures",
-   "total": 14,
-   "pictures": 13,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "000-0010-rise-main-gate",
    "kind": "pictures",
@@ -222,6 +211,19 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T00:11:25Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 64,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "4a0044844bc77c10a4bb6f616671cb3733dbb077",
+   "id": "000-0-0-000925-xl-reform"
+  },
   {
    "at": "2027-01-02T00:10:18Z",
    "worker": "mac-metal-ae13",
@@ -728,19 +730,6 @@
    "uploaded": true,
    "commit": "dffa19b4c0c6637cacb2d0b50d33759c357d15fd",
    "id": "000-0-2258-t37-holes"
-  },
-  {
-   "at": "2027-01-01T23:24:44Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 1643,
-   "ok": 0,
-   "total": 0,
-   "result": "wavecheck, 7 cases",
-   "failed": null,
-   "parts": 5,
-   "uploaded": true,
-   "commit": "0c86465f2f2ed57622cbf907aff3d692e5d7bbc5",
-   "id": "000-0-2231-peel-wavecheck"
   }
  ]
 }
