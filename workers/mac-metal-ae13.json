@@ -2,35 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:29:36Z",
- "free_gb": 212,
- "gpu_now": 0,
- "gpu_10min": 33,
+ "beat": "2027-01-02T13:30:11Z",
+ "free_gb": 211,
+ "gpu_now": 35,
+ "gpu_10min": 34,
  "hold": null,
  "running": [
-  {
-   "id": "0102-striplip-1",
-   "since": "2027-01-02T13:29:28Z",
-   "stage": "pictures",
-   "done": 2,
-   "total": 6,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-sealight-q11",
-   "since": "2027-01-02T13:29:29Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-shade-d1",
    "since": "2027-01-02T13:29:29Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 31,
    "large": false,
    "exclusive": false
@@ -39,8 +21,17 @@
    "id": "0102-sealight-q12",
    "since": "2027-01-02T13:29:29Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-one2",
+   "since": "2027-01-02T13:29:49Z",
+   "stage": "pictures",
+   "done": 5,
+   "total": 15,
    "large": false,
    "exclusive": false
   }
@@ -250,6 +241,16 @@
    "id": "0102-wedge-one-today-c",
    "up": 0,
    "parts": 3
+  },
+  {
+   "id": "0102-striplip-1",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-sealight-q11",
+   "up": 0,
+   "parts": 1
   }
  ],
  "upload_trouble": null
