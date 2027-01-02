@@ -1,0 +1,1 @@
+{"note": "Referee: Zavial's camera on the sand, further left", "jobs": [{"build": "a8e8b30c8277b6d88c8de947627a85b03b90a7ec", "name": "sand80", "route": "zavial-point?h=15&life=1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0", "clock": "2027-01-01T15:00", "at": 0.6, "size": "390x844", "dpr": 2, "raw": "only", "out": "sand80.png"}]}
