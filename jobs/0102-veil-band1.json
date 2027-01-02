@@ -1,0 +1,69 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "hide": "riders,people"
+ },
+ "note": "Veil: the green band at Arrifana 2.1 to 2.6 s, by cause",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "c528572376c1442b8fb2b8da1f4afaa00c3bd658",
+   "keep": true,
+   "name": "translate-c"
+  },
+  {
+   "type": "translate",
+   "build": "d2e70d2800f615b20e183bbcedeb80a4d89eaf26",
+   "keep": true,
+   "name": "translate-see3"
+  },
+  {
+   "type": "translate",
+   "build": "77870437b74cac631885f657fb54b75b15fa34e6",
+   "keep": true,
+   "name": "translate-noends"
+  },
+  {
+   "name": "c-arr",
+   "build": "c528572376c1442b8fb2b8da1f4afaa00c3bd658",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.92,
+   "film": {
+    "frames": 8,
+    "step": 120,
+    "keep": true
+   },
+   "out": "c/arr.png"
+  },
+  {
+   "name": "see3-arr",
+   "build": "d2e70d2800f615b20e183bbcedeb80a4d89eaf26",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.92,
+   "film": {
+    "frames": 8,
+    "step": 120,
+    "keep": true
+   },
+   "out": "see3/arr.png"
+  },
+  {
+   "name": "noends-arr",
+   "build": "77870437b74cac631885f657fb54b75b15fa34e6",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.92,
+   "film": {
+    "frames": 8,
+    "step": 120,
+    "keep": true
+   },
+   "out": "noends/arr.png"
+  }
+ ]
+}
