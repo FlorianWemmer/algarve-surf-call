@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:05:34Z",
+ "updated": "2027-01-02T13:06:06Z",
  "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:05:34Z",
+   "beat": "2027-01-02T13:06:06Z",
    "free_gb": 172,
-   "gpu_now": 0,
-   "gpu_10min": 37,
+   "gpu_now": 66,
+   "gpu_10min": 38,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 4,
    "total": 25,
    "large": false,
    "exclusive": true,
@@ -31,6 +31,17 @@
    "kind": "pictures",
    "total": 4,
    "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-foam-lumps2",
+   "kind": "pictures",
+   "total": 21,
+   "pictures": 20,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -139,14 +150,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-camera-wave4",
-   "up": 12,
-   "parts": 33,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-critic-air",
-   "up": 0,
+   "up": 9,
    "parts": 110,
    "worker": "mac-metal-ae13"
   },
@@ -641,7 +646,8 @@
    "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 20.1 s",
    "failed": null,
    "parts": 33,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "2ab07d821ddcdfe48da83f645723fe08a03375a2",
    "id": "0102-camera-wave4"
   },
   {
