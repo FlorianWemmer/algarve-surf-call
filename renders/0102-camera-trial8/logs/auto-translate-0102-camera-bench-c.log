@@ -1,0 +1,15 @@
+29 programs, 395 parts, 271 KB
+ROUGH 29
+translate: a guess of 29 programs after 5.1 s, page and walk go on; 6 did not translate, the first: SystemExit: 18585a36afcb05 fragment: error[E30015]: undefined identifier
+error[E38000]: no function found matching entry point name 'main'
+ --> /var/folders/j9/8stcmrc11qg_
+70 programs, 1247 parts, 1170 KB
+ROUGH 70
+translate: a guess of 70 programs after 33.8 s, page and walk go on; 6 did not translate, the first: SystemExit: 18585a36afcb05 fragment: error[E30015]: undefined identifier
+error[E38000]: no function found matching entry point name 'main'
+ --> /var/folders/j9/8stcmrc11qg_
+collect: compositions not kept: it also runs gpu/outline.js
+translate: 0 of the programs were in no guess
+translate: 66 programs collected in 50.8 s
+translate: 6 stages through slangc, 277 kept from before, 55.5 s in all
+66 programs, 1235 parts, 1148 KB
