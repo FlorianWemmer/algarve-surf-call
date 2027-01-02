@@ -459,7 +459,8 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   function blend(m) {
     if (m.blending===5) {
       const src=FACTOR[m.blendSrc], dst=FACTOR[m.blendDst];
-      return {color:{srcFactor:src,dstFactor:dst},alpha:{srcFactor:FACTOR[m.blendSrcAlpha] ?? src,dstFactor:FACTOR[m.blendDstAlpha] ?? dst}};
+      return {color:{srcFactor:src,dstFactor:dst},alpha:{srcFactor:FACTOR[m.blendSrcAlpha] ?? src,dstFactor:FACTOR[m.blendDstAlpha] ?? dst,
+        operation:m.blendEquationAlpha===102 ? 'reverse-subtract' : 'add'}};
     }
     if (!m.transparent || !m.blending) return undefined;
     const dstFactor=m.blending===2 ? 'one' : 'one-minus-src-alpha';
