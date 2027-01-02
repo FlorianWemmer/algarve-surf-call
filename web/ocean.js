@@ -1301,7 +1301,10 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float localTime = time-2.+alongWave(x,d)/groupSpeed+delay;
   float lull = between*(1.+.14*cos(.39*phase+x*.021));
   float group = groupHeight(localTime,omega,interval,lull,.94+.06*cos(.72*phase+x*.037));
-  float offshore=outerShift(x,group);
+  // A wave that breaks farther out keeps its own bank for all its water and lets go of it towards the trough. Where the height of the
+  // swell passes 1 on the way there the bank would come in faster than one moves on, and the sea would fold.
+  float near=6.2831853*floor(phase/6.2831853+.5), off=phase-near;
+  float offshore=mix(outerShift(x,crestGroup(x,near)),outerShift(x,group),smoothstep(1.,3.1415927,abs(off)));
   bank+=offshore;
   if(d<=65.){
     float room=65.-bank, lead=min(7.,.2*room), u=clamp((d-bank-lead)/(room-lead),0.,1.);
@@ -1338,7 +1341,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float form = (pass.x*peak + pass.y*.18*(2.*p2-1.) + pass.z*.05*peak*(4.*p2-3.))/1.05;
   float gathered=(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle));
   // Place before the nearest crest and the age of its throw there: one outline from swell to white water.
-  float rate=k*incidence.y, near=6.2831853*floor(phase/6.2831853+.5), off=phase-near, tall=max(.1,2.07*a);
+  float rate=k*incidence.y, tall=max(.1,2.07*a);
   float place=(pass.x*travel*slope*incidence.y-off/rate)/tall;
   vec4 throwing=throwRun(x,near);
   float lipped=throwing.y, hard=throwing.a;
