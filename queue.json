@@ -1,55 +1,25 @@
 {
- "updated": "2027-01-02T19:36:21Z",
+ "updated": "2027-01-02T19:36:56Z",
  "disk_free_gb": 169,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T19:36:21Z",
+   "beat": "2027-01-02T19:36:56Z",
    "free_gb": 169,
-   "gpu_now": 13,
-   "gpu_10min": 14,
+   "gpu_now": 0,
+   "gpu_10min": 11,
    "hold": null
   }
  ],
  "running": [
-  {
-   "id": "000-0102-strip-124",
-   "since": "2027-01-02T19:35:14Z",
-   "stage": "shaders",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-camera-facecheck",
    "since": "2027-01-02T19:35:14Z",
    "stage": "checks",
    "done": 1,
    "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-heapsoft",
-   "since": "2027-01-02T19:35:14Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 14,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-white-weld15",
-   "since": "2027-01-02T19:35:14Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 8,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -70,6 +40,48 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:36:47Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 94,
+   "ok": 8,
+   "total": 8,
+   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 13.2 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "3859a9066a613d3fa8399013120bcf3fcaed58a4",
+   "id": "0102-white-weld15"
+  },
+  {
+   "at": "2027-01-02T19:36:43Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 90,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 8.5 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "49d3c0a76a7b56aef59289a48ba752dff0ee863c",
+   "id": "0102-closeout-heapsoft"
+  },
+  {
+   "at": "2027-01-02T19:36:27Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 73,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 11.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "291949d2c95e9f9bc5692ef315a4b1be6151458c",
+   "id": "000-0102-strip-124"
+  },
   {
    "at": "2027-01-02T19:34:43Z",
    "worker": "mac-metal-ae13",
@@ -577,47 +589,6 @@
    "here": true,
    "commit": "7c08670318c19337543b8db9171a13288964b4e2",
    "id": "0102-camera-time1"
-  },
-  {
-   "at": "2027-01-02T19:15:04Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 21,
-   "ok": 3,
-   "total": 3,
-   "result": "3/3 ok, JOBS 5, adapter apple/metal-3, render mean 6.0 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "e1c744dfc2a6b1c4a125c9454b7e9c41a6221bdd",
-   "id": "000-0102-strip-117"
-  },
-  {
-   "at": "2027-01-02T19:15:03Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 87,
-   "ok": 1,
-   "total": 1,
-   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-0a24559e ok",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "6bdfca6c23b8781e6dd1fcd4fc39424b611833f4",
-   "id": "0102-crater-check-0a24559e"
-  },
-  {
-   "at": "2027-01-02T19:14:31Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 90,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "46072abf1e546029576ef379f22fe3e1c4e3708b",
-   "id": "0102-strip-116"
   }
  ]
 }
