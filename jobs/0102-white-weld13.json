@@ -1,0 +1,115 @@
+{
+ "note": "White from the lip's corner on, climbing over half a wave height; and the white inside the tube",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "0f616120989933157d23dbc96972307d7cc9a8c7",
+   "keep": true,
+   "name": "translate-weld13"
+  },
+  {
+   "type": "translate",
+   "build": "0f06ab6bb5237dc6c4b0420a4247fd9bf4a552a2",
+   "keep": true,
+   "name": "translate-inner13"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "build": "0f616120989933157d23dbc96972307d7cc9a8c7",
+   "name": "weld13-zside",
+   "out": "weld13/zside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "film": {
+    "frames": 24,
+    "step": 40,
+    "keep": true
+   },
+   "build": "0f616120989933157d23dbc96972307d7cc9a8c7",
+   "name": "weld13-lobe",
+   "out": "weld13/lobe.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 60,
+    "keep": true
+   },
+   "build": "0f616120989933157d23dbc96972307d7cc9a8c7",
+   "name": "weld13-afront",
+   "out": "weld13/afront.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "build": "0f616120989933157d23dbc96972307d7cc9a8c7",
+   "name": "weld13-tside",
+   "out": "weld13/tside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 0.8,
+   "film": {
+    "frames": 40,
+    "step": 40,
+    "keep": true
+   },
+   "build": "0f06ab6bb5237dc6c4b0420a4247fd9bf4a552a2",
+   "name": "inner13-zside",
+   "out": "inner13/zside.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "inner13-tonel-side",
+   "build": "0f06ab6bb5237dc6c4b0420a4247fd9bf4a552a2",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "out": "inner13/tonel-side.png"
+  }
+ ]
+}
