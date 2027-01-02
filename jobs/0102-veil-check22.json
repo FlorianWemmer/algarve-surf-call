@@ -1,0 +1,10 @@
+{
+ "note": "Veil: check of the final crest on next7 4e595886",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-veil-crest",
+   "name": "check-veil-crest"
+  }
+ ]
+}
