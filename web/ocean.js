@@ -2323,7 +2323,7 @@ void main() {
     }
     // Seen along the crest the columns stand metres apart, and the wave may end between two. So none counts more than those beside it: the last
     // one drawn lies in the sea, or the wave would end in the air and one would look in below it.
-    float beside=min(countsAt(laneAt(position.x-spacing.x).x),countsAt(laneAt(position.x+spacing.x).x));
+    float beside=20.*min(countsAt(laneAt(position.x-spacing.x).x),countsAt(laneAt(position.x+spacing.x).x));
     breaksAt(lane.x);
     crestHere=crestAcross(0,weightAcross); crestSlope=crestAcross(0,slopeAcross);
     if(beside<crestHere.w) { crestSlope.w*=beside/crestHere.w; crestHere.w=beside; }
