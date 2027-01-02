@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T18:51:24Z",
+ "updated": "2027-01-02T18:51:59Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T18:51:24Z",
+   "beat": "2027-01-02T18:51:59Z",
    "free_gb": 167,
-   "gpu_now": 24,
+   "gpu_now": 31,
    "gpu_10min": 32,
    "hold": null
   }
@@ -28,7 +28,7 @@
    "id": "0102-curve-foot1",
    "since": "2027-01-02T18:51:05Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -57,9 +57,9 @@
   {
    "id": "0102-veil-set1",
    "since": "2027-01-02T18:51:14Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 4,
+   "total": 5,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -104,6 +104,17 @@
    "kind": "pictures",
    "total": 16,
    "pictures": 16,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-strip-110",
+   "kind": "pictures",
+   "total": 10,
+   "pictures": 9,
    "large": false,
    "exclusive": false,
    "needs": [
