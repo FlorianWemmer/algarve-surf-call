@@ -1,0 +1,114 @@
+{
+ "note": "Strip: where the hole behind the wave comes from",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tb",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "ta",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "ts",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 1,
+   "size": "1200x700",
+   "clock": "2027-01-01T09:00",
+   "at": 2.2,
+   "name": "b-top",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "route": "carrapateira-left?h=9&cam=38,60,-20,38,0,-19.9,62",
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "b-top.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 1,
+   "size": "1200x700",
+   "clock": "2027-01-01T09:00",
+   "at": 2.2,
+   "name": "s-top",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "route": "carrapateira-left?h=9&show=6&cam=38,60,-20,38,0,-19.9,62",
+   "hide": "heap,spray,riders,people",
+   "out": "s-top.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 1,
+   "size": "1200x700",
+   "clock": "2027-01-01T09:00",
+   "at": 2.2,
+   "name": "b-back",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "route": "carrapateira-left?h=9&cam=38,7,-52,38,2,-15,50",
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "b-back.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 1,
+   "size": "1200x700",
+   "clock": "2027-01-01T09:00",
+   "at": 2.2,
+   "name": "s-back",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "route": "carrapateira-left?h=9&show=6&cam=38,7,-52,38,2,-15,50",
+   "hide": "heap,spray,riders,people",
+   "out": "s-back.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 1,
+   "size": "1200x700",
+   "clock": "2027-01-01T09:00",
+   "at": 2.2,
+   "name": "b-cut",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "route": "carrapateira-left?h=9&cam=75,5,-25,38,2,-17,35",
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "b-cut.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 1,
+   "size": "1200x700",
+   "clock": "2027-01-01T09:00",
+   "at": 2.2,
+   "name": "s-cut",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "route": "carrapateira-left?h=9&show=6&cam=75,5,-25,38,2,-17,35",
+   "hide": "heap,spray,riders,people",
+   "out": "s-cut.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 1,
+   "size": "1200x700",
+   "clock": "2027-01-01T09:00",
+   "at": 2.2,
+   "name": "a-back",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "route": "carrapateira-left?h=9&cam=38,7,-52,38,2,-15,50",
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "a-back.png"
+  }
+ ]
+}

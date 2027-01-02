@@ -1,0 +1,48 @@
+[21:14:57] 10 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-133
+[21:15:01] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:15:01] start tb (translate 9f6abcb30e4b)
+[21:15:01] start ta (translate e70f19659eab)
+[21:15:01] start ts (translate b1586a5b6309)
+[21:15:03] build 9f6abcb30e4b (origin/gpu/0102-one-strip-gapb): page
+[21:15:10] ta: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:15:10] ts: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:15:12] tb: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:15:13] start b-top (render 9f6abcb30e4b)
+[21:15:18] start s-cut (render b1586a5b6309)
+[21:15:20] start a-back (render e70f19659eab)
+[21:15:23] ts: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:15:27] not yet: b-top lacks a shader of the guess, taken again
+[21:15:29] taken s-cut 10.9s, counts when the translation has its 45 programs
+[21:15:30] start s-top (render b1586a5b6309)
+[21:15:32] not yet: a-back lacks a shader of the guess, taken again
+[21:15:38] done ts 34.9s (1/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:15:38] done s-cut 10.9s (2/10)
+[21:15:38] b1586a5b6309: 1 pictures of the guess count
+[21:15:38] ta: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:15:39] start a-back (render e70f19659eab)
+[21:15:41] taken s-top 11s, counts when the translation has its 45 programs
+[21:15:41] done s-top 11s (3/10)
+[21:15:41] b1586a5b6309: 1 pictures of the guess count
+[21:15:43] start s-back (render b1586a5b6309)
+[21:15:56] taken a-back 16.7s, counts when the translation has its 45 programs
+[21:15:56] done s-back 13.5s (4/10)
+[21:15:56] done ta 53.6s (5/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:15:56] done a-back 16.7s (6/10)
+[21:15:56] e70f19659eab: 1 pictures of the guess count
+[21:16:12] tb: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:16:14] start b-back (render 9f6abcb30e4b)
+[21:16:17] start b-cut (render 9f6abcb30e4b)
+[21:16:20] start b-top (render 9f6abcb30e4b)
+[21:16:22] taken b-back 7.7s, counts when the translation has its 45 programs
+[21:16:23] done tb 79.2s (7/10) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:16:23] done b-back 7.7s (8/10)
+[21:16:23] 9f6abcb30e4b: 1 pictures of the guess count
+[21:16:26] taken b-cut 8.8s, counts when the translation has its 45 programs
+[21:16:26] done b-cut 8.8s (9/10)
+[21:16:26] 9f6abcb30e4b: 1 pictures of the guess count
+[21:16:28] taken b-top 7.9s, counts when the translation has its 45 programs
+[21:16:28] done b-top 7.9s (10/10)
+[21:16:28] 9f6abcb30e4b: 1 pictures of the guess count
+[21:16:29] metrics.js: 7 pictures in 0.55 s: /Users/flo/surf-gpu-work/out/000-0102-strip-133/metrics.json
+[21:16:31] sheet.js: sheets in 1.2 s
+[21:16:31] 10 of 10 ok in 94 s: /Users/flo/surf-gpu-work/out/000-0102-strip-133/results.json
