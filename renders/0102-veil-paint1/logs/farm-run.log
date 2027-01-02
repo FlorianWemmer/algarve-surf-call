@@ -1,0 +1,51 @@
+[20:22:01] 8 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-paint1
+[20:22:01] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:22:01] start translate-p1 (translate f172578b0d03)
+[20:22:01] start translate-p2 (translate 8d035dca3e36)
+[20:22:04] build f172578b0d03 (f172578b0d038e85a7b614e9c68ff1a19d294db8): page
+[20:22:04] build 8d035dca3e36 (8d035dca3e364719262b4f5ad66560ee2221a1f9): page
+[20:22:05] translate-p2: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:22:05] start p2-meia1 (render 8d035dca3e36)
+[20:22:05] start p2-salema05 (render 8d035dca3e36)
+[20:22:05] start p2-mos2 (render 8d035dca3e36)
+[20:22:05] translate-p1: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:22:05] start p1-meia1 (render f172578b0d03)
+[20:22:08] start p1-salema05 (render f172578b0d03)
+[20:22:14] not yet: p2-salema05 lacks a shader of the guess, taken again
+[20:22:14] start p1-mos2 (render f172578b0d03)
+[20:22:15] not yet: p2-meia1 lacks a shader of the guess, taken again
+[20:22:15] not yet: p1-meia1 lacks a shader of the guess, taken again
+[20:22:16] not yet: p2-mos2 lacks a shader of the guess, taken again
+[20:22:18] not yet: p1-salema05 lacks a shader of the guess, taken again
+[20:22:19] translate-p2: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:22:19] start p2-mos2 (render 8d035dca3e36)
+[20:22:19] start p2-meia1 (render 8d035dca3e36)
+[20:22:19] start p2-salema05 (render 8d035dca3e36)
+[20:22:22] not yet: p1-mos2 lacks a shader of the guess, taken again
+[20:22:28] done translate-p2 23.8s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:22:29] taken p2-mos2 10.1s, counts when the translation has its 44 programs
+[20:22:29] done p2-mos2 10.1s (2/8)
+[20:22:29] 8d035dca3e36: 1 pictures of the guess count
+[20:22:29] taken p2-salema05 10.4s, counts when the translation has its 44 programs
+[20:22:29] done p2-salema05 10.4s (3/8)
+[20:22:29] 8d035dca3e36: 1 pictures of the guess count
+[20:22:30] taken p2-meia1 10.9s, counts when the translation has its 44 programs
+[20:22:30] done p2-meia1 10.9s (4/8)
+[20:22:30] 8d035dca3e36: 1 pictures of the guess count
+[20:22:37] translate-p1: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:22:37] start p1-mos2 (render f172578b0d03)
+[20:22:37] start p1-salema05 (render f172578b0d03)
+[20:22:37] start p1-meia1 (render f172578b0d03)
+[20:22:47] done translate-p1 42.9s (5/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:22:47] taken p1-meia1 10.3s, counts when the translation has its 44 programs
+[20:22:47] done p1-meia1 10.3s (6/8)
+[20:22:47] f172578b0d03: 1 pictures of the guess count
+[20:22:47] taken p1-salema05 10.4s, counts when the translation has its 44 programs
+[20:22:47] done p1-salema05 10.4s (7/8)
+[20:22:47] f172578b0d03: 1 pictures of the guess count
+[20:22:47] taken p1-mos2 10.4s, counts when the translation has its 44 programs
+[20:22:47] done p1-mos2 10.4s (8/8)
+[20:22:47] f172578b0d03: 1 pictures of the guess count
+[20:22:50] metrics.js: 6 pictures in 0.74 s: /Users/flo/surf-gpu-work/out/0102-veil-paint1/metrics.json
+[20:22:51] sheet.js: sheets in 1.3 s
+[20:22:51] 8 of 8 ok in 50 s: /Users/flo/surf-gpu-work/out/0102-veil-paint1/results.json
