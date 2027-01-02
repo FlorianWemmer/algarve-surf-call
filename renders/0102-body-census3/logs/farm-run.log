@@ -1,0 +1,122 @@
+[21:39:54] 45 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-body-census3
+[21:39:54] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:39:54] start auto-translate-0102-body-sweep-d (translate 2d580d63c065)
+[21:39:54] start auto-translate-0102-body-sweep-g (translate b2200c8bae70)
+[21:39:54] start auto-translate-0102-body-sweep-f (translate edfd8b411750)
+[21:39:59] build 2d580d63c065 (origin/gpu/0102-body-sweep-d): page
+[21:39:59] build b2200c8bae70 (origin/gpu/0102-body-sweep-g): page
+[21:39:59] build edfd8b411750 (origin/gpu/0102-body-sweep-f): page
+[21:40:10] auto-translate-0102-body-sweep-g: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:40:11] auto-translate-0102-body-sweep-d: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:40:11] auto-translate-0102-body-sweep-f: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:40:12] start earlier-arrifana-02-11 (render b2200c8bae70)
+[21:40:14] start earlier-zavial-point-02-11 (render b2200c8bae70)
+[21:40:24] auto-translate-0102-body-sweep-d: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:40:24] not yet: earlier-arrifana-02-11 lacks a shader of the guess, taken again
+[21:40:24] start early-arrifana-02-11 (render 2d580d63c065)
+[21:40:28] not yet: earlier-zavial-point-02-11 lacks a shader of the guess, taken again
+[21:40:28] start early-zavial-point-02-11 (render 2d580d63c065)
+[21:40:38] taken early-arrifana-02-11 14.5s, counts when the translation has its 49 programs
+[21:40:38] start early-zavial-beach-02-13 (render 2d580d63c065)
+[21:40:41] done auto-translate-0102-body-sweep-d 41.3s (1/45) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:40:41] done early-arrifana-02-11 14.5s (2/45)
+[21:40:41] 2d580d63c065: 1 pictures of the guess count
+[21:40:44] taken early-zavial-point-02-11 16.1s, counts when the translation has its 49 programs
+[21:40:44] done early-zavial-point-02-11 16.1s (3/45)
+[21:40:44] 2d580d63c065: 1 pictures of the guess count
+[21:40:44] start early-tonel-02-11 (render 2d580d63c065)
+[21:40:48] taken early-zavial-beach-02-13 9.3s, counts when the translation has its 49 programs
+[21:40:48] done early-zavial-beach-02-13 9.3s (4/45)
+[21:40:48] 2d580d63c065: 1 pictures of the guess count
+[21:40:48] start early-barranco-02-13 (render 2d580d63c065)
+[21:40:49] start earlier-zavial-beach-02-13 (render b2200c8bae70)
+[21:40:51] done early-tonel-02-11 7.1s (5/45)
+[21:40:51] start early-amado-02-11 (render 2d580d63c065)
+[21:40:53] done early-barranco-02-13 5.5s (6/45)
+[21:40:53] start early-arrifana-01-11 (render 2d580d63c065)
+[21:40:55] auto-translate-0102-body-sweep-f: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:40:58] done early-amado-02-11 6.7s (7/45)
+[21:40:58] start early-zavial-beach-01-11 (render 2d580d63c065)
+[21:41:01] not yet: earlier-zavial-beach-02-13 lacks a shader of the guess, taken again
+[21:41:01] start early-amado-01-15 (render 2d580d63c065)
+[21:41:03] done early-arrifana-01-11 9.6s (8/45)
+[21:41:03] start early-tonel-01-13 (render 2d580d63c065)
+[21:41:05] done early-zavial-beach-01-11 7s (9/45)
+[21:41:05] start early-arrifana-31-11 (render 2d580d63c065)
+[21:41:09] done early-tonel-01-13 6.6s (10/45)
+[21:41:09] start early-castelejo-31-11 (render 2d580d63c065)
+[21:41:11] auto-translate-0102-body-sweep-g: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:41:13] done auto-translate-0102-body-sweep-f 72.7s (11/45) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:41:15] done early-arrifana-31-11 10.4s (12/45)
+[21:41:15] start earlier-zavial-beach-02-13 (render b2200c8bae70)
+[21:41:15] done early-castelejo-31-11 5.9s (13/45)
+[21:41:15] start earlier-zavial-point-02-11 (render b2200c8bae70)
+[21:41:16] done early-amado-01-15 14.9s (14/45)
+[21:41:16] start earlier-arrifana-02-11 (render b2200c8bae70)
+[21:41:22] taken earlier-zavial-beach-02-13 7.1s, counts when the translation has its 49 programs
+[21:41:22] start early-bordeira-31-11 (render 2d580d63c065)
+[21:41:23] taken earlier-zavial-point-02-11 8.1s, counts when the translation has its 49 programs
+[21:41:23] start early-zavial-point-31-15 (render 2d580d63c065)
+[21:41:24] done auto-translate-0102-body-sweep-g 83.8s (15/45) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:41:24] done earlier-zavial-beach-02-13 7.1s (16/45)
+[21:41:24] done earlier-zavial-point-02-11 8.1s (17/45)
+[21:41:24] b2200c8bae70: 2 pictures of the guess count
+[21:41:25] taken earlier-arrifana-02-11 8.3s, counts when the translation has its 49 programs
+[21:41:25] done earlier-arrifana-02-11 8.3s (18/45)
+[21:41:25] b2200c8bae70: 1 pictures of the guess count
+[21:41:25] start earlier-amado-02-11 (render b2200c8bae70)
+[21:41:27] done early-bordeira-31-11 5s (19/45)
+[21:41:27] start earlier-arrifana-01-11 (render b2200c8bae70)
+[21:41:31] done early-zavial-point-31-15 7.2s (20/45)
+[21:41:31] start earlier-zavial-beach-01-11 (render b2200c8bae70)
+[21:41:31] done earlier-amado-02-11 6.1s (21/45)
+[21:41:31] start earlier-amado-01-15 (render b2200c8bae70)
+[21:41:35] done earlier-arrifana-01-11 7.5s (22/45)
+[21:41:35] start earlier-tonel-01-13 (render b2200c8bae70)
+[21:41:36] start earlier-barranco-02-13 (render b2200c8bae70)
+[21:41:37] done earlier-amado-01-15 5.8s (23/45)
+[21:41:37] start earlier-arrifana-31-11 (render b2200c8bae70)
+[21:41:37] done earlier-zavial-beach-01-11 6s (24/45)
+[21:41:37] start earlier-castelejo-31-11 (render b2200c8bae70)
+[21:41:39] start earlier-tonel-02-11 (render b2200c8bae70)
+[21:41:40] done earlier-tonel-01-13 5.3s (25/45)
+[21:41:40] start earlier-bordeira-31-11 (render b2200c8bae70)
+[21:41:41] done earlier-castelejo-31-11 4.2s (26/45)
+[21:41:41] start earlier-zavial-point-31-15 (render b2200c8bae70)
+[21:41:44] done earlier-barranco-02-13 8s (27/45)
+[21:41:44] start both-arrifana-02-11 (render edfd8b411750)
+[21:41:45] done earlier-bordeira-31-11 4.8s (28/45)
+[21:41:45] start both-zavial-point-02-11 (render edfd8b411750)
+[21:41:45] done earlier-arrifana-31-11 8.8s (29/45)
+[21:41:45] start both-zavial-beach-02-13 (render edfd8b411750)
+[21:41:48] done earlier-zavial-point-31-15 7.6s (30/45)
+[21:41:48] start both-tonel-02-11 (render edfd8b411750)
+[21:41:50] done earlier-tonel-02-11 10.4s (31/45)
+[21:41:50] start both-barranco-02-13 (render edfd8b411750)
+[21:41:52] done both-arrifana-02-11 7.6s (32/45)
+[21:41:52] start both-amado-02-11 (render edfd8b411750)
+[21:41:53] done both-zavial-point-02-11 7.9s (33/45)
+[21:41:53] start both-arrifana-01-11 (render edfd8b411750)
+[21:41:53] done both-zavial-beach-02-13 7.5s (34/45)
+[21:41:53] start both-zavial-beach-01-11 (render edfd8b411750)
+[21:41:54] done both-tonel-02-11 5.3s (35/45)
+[21:41:54] start both-amado-01-15 (render edfd8b411750)
+[21:41:54] done both-barranco-02-13 4.4s (36/45)
+[21:41:54] start both-tonel-01-13 (render edfd8b411750)
+[21:41:57] done both-amado-02-11 5.5s (37/45)
+[21:41:57] start both-arrifana-31-11 (render edfd8b411750)
+[21:41:59] done both-zavial-beach-01-11 6s (38/45)
+[21:41:59] start both-castelejo-31-11 (render edfd8b411750)
+[21:42:00] done both-amado-01-15 6s (39/45)
+[21:42:00] start both-bordeira-31-11 (render edfd8b411750)
+[21:42:00] done both-tonel-01-13 6.1s (40/45)
+[21:42:00] start both-zavial-point-31-15 (render edfd8b411750)
+[21:42:00] done both-arrifana-01-11 7.5s (41/45)
+[21:42:03] done both-castelejo-31-11 4.1s (42/45)
+[21:42:04] done both-bordeira-31-11 4.8s (43/45)
+[21:42:06] done both-arrifana-31-11 8.7s (44/45)
+[21:42:07] done both-zavial-point-31-15 6.8s (45/45)
+[21:42:16] metrics.js: 42 pictures in 8.21 s: /Users/flo/surf-gpu-work/out/0102-body-census3/metrics.json
+[21:42:25] sheet.js: sheets in 8.4 s
+[21:42:25] films: every tenth frame kept, 126 removed
+[21:42:25] 45 of 45 ok in 152 s: /Users/flo/surf-gpu-work/out/0102-body-census3/results.json

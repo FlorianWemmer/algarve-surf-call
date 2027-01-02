@@ -1,0 +1,13 @@
+30 programs, 397 parts, 272 KB
+ROUGH 30
+translate: a guess of 30 programs after 10.6 s, page and walk go on; 5 did not translate, the first: SystemExit: 9327ecf5ecaf5 fragment: error[E30015]: undefined identifier
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmpwp7ipmbh/9327ecf5ecaf5.fragment.glsl:304:
+70 programs, 1229 parts, 1133 KB
+ROUGH 70
+translate: a guess of 70 programs after 23.6 s, page and walk go on; 5 did not translate, the first: SystemExit: 9327ecf5ecaf5 fragment: error[E30015]: undefined identifier
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmpwp7ipmbh/9327ecf5ecaf5.fragment.glsl:304:
+collect: compositions not kept: it also runs gpu/outline.js
+translate: 0 of the programs were in no guess
+translate: 65 programs collected in 34.3 s
+translate: 5 stages through slangc, 274 kept from before, 40.1 s in all
+65 programs, 1216 parts, 1108 KB
