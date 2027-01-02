@@ -1,0 +1,10 @@
+{
+ "note": "Landing line with the final heap and the shade: check with vertex budget",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-one-white",
+   "name": "check-one-white6"
+  }
+ ]
+}
