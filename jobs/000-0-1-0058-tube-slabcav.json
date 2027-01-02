@@ -1,0 +1,27 @@
+{
+ "note": "Tube builder: the slab fix on the cav film build (gpu/lip-cf-cav, where frame 290 shows the white slab): cav, cav+slab-1, cav+slab-2 in one job so the films line up. Every tenth frame, raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 292,
+    "step": 100
+   },
+   "raw": "only",
+   "name": "slabcav-film",
+   "build": [
+    "3b39b350dd4d2caebe0a838a7ec934d77739fba2",
+    "b5a721ce221b12f6326fddc15de1d1eddffda059",
+    "75461ca275da07d285495f4f6138ee7a56d8c9a3"
+   ],
+   "out": "film/phone/arrifana.png"
+  }
+ ]
+}
