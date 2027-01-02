@@ -1,85 +1,61 @@
 {
- "updated": "2027-01-02T11:45:13Z",
- "disk_free_gb": 200,
+ "updated": "2027-01-02T11:45:49Z",
+ "disk_free_gb": 199,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T11:45:13Z",
-   "free_gb": 200,
-   "gpu_now": 67,
-   "gpu_10min": 58,
+   "beat": "2027-01-02T11:45:49Z",
+   "free_gb": 199,
+   "gpu_now": 33,
+   "gpu_10min": 55,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-shots",
-   "since": "2027-01-02T11:39:11Z",
+   "id": "0102-closeout-check2",
+   "since": "2027-01-02T11:45:25Z",
    "stage": "pictures",
-   "done": 10,
-   "total": 11,
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-camera-try5",
-   "since": "2027-01-02T11:39:18Z",
-   "stage": "commit",
-   "done": 26,
-   "total": 26,
+   "id": "0102-foam-edge3",
+   "since": "2027-01-02T11:45:25Z",
+   "stage": "pictures",
+   "done": 8,
+   "total": 17,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-slab5",
+   "since": "2027-01-02T11:45:25Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 24,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-try5",
+   "since": "2027-01-02T11:45:25Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 38,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-closeout-check2",
-   "kind": "check",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
-  {
-   "id": "0102-foam-edge3",
-   "kind": "pictures",
-   "total": 17,
-   "pictures": 16,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-lip-slab5",
-   "kind": "pictures",
-   "total": 22,
-   "pictures": 22,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-sealight-try5",
-   "kind": "pictures",
-   "total": 38,
-   "pictures": 36,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-wedge-judge-main",
    "kind": "pictures",
@@ -92,8 +68,45 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-camera-try5",
+   "up": 22,
+   "parts": 58,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-shots",
+   "up": 0,
+   "parts": 13,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T11:45:25Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 374,
+   "ok": 11,
+   "total": 11,
+   "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 23.8 s",
+   "failed": null,
+   "parts": 13,
+   "uploaded": false,
+   "id": "0102-crater-shots"
+  },
+  {
+   "at": "2027-01-02T11:45:23Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 365,
+   "ok": 26,
+   "total": 26,
+   "result": "26/26 ok, JOBS 5, adapter apple/metal-3, render mean 30.5 s",
+   "failed": null,
+   "parts": 58,
+   "uploaded": false,
+   "id": "0102-camera-try5"
+  },
   {
    "at": "2027-01-02T11:44:25Z",
    "worker": "mac-metal-ae13",
@@ -587,32 +600,6 @@
    "uploaded": true,
    "commit": "d3987c8c922ac5047d40a92f357e3ed9638b953e",
    "id": "0102-foam-try3"
-  },
-  {
-   "at": "2027-01-02T11:03:16Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 89,
-   "ok": 25,
-   "total": 25,
-   "result": "25/25 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
-   "failed": null,
-   "parts": 4,
-   "uploaded": true,
-   "commit": "cfe9659120983aab9d0807374cf52a8a71af2558",
-   "id": "0102-foam-air1"
-  },
-  {
-   "at": "2027-01-02T10:59:28Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 274,
-   "ok": 31,
-   "total": 31,
-   "result": "31/31 ok, JOBS 6, adapter apple/metal-3, render mean 10.0 s; check: gpu/0102-crater ok",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "58daac4cf0ca1f1a709e4a5a976489ec06fd8147",
-   "id": "0102-crater-curb"
   }
  ]
 }
