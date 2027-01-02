@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T13:05:01Z",
- "disk_free_gb": 173,
+ "updated": "2027-01-02T13:05:34Z",
+ "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:05:01Z",
-   "free_gb": 173,
-   "gpu_now": 24,
+   "beat": "2027-01-02T13:05:34Z",
+   "free_gb": 172,
+   "gpu_now": 0,
    "gpu_10min": 37,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 2,
    "total": 25,
    "large": false,
    "exclusive": true,
@@ -139,14 +139,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-camera-wave3",
-   "up": 25,
-   "parts": 29,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-camera-wave4",
-   "up": 0,
+   "up": 12,
    "parts": 33,
    "worker": "mac-metal-ae13"
   },
@@ -659,7 +653,8 @@
    "result": "24/24 ok, JOBS 5, adapter apple/metal-3, render mean 16.5 s",
    "failed": null,
    "parts": 29,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "b2cdc93194560aea8667e585d32f6edc93391d20",
    "id": "0102-camera-wave3"
   },
   {

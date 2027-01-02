@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T13:05:01Z",
- "free_gb": 173,
- "gpu_now": 24,
+ "beat": "2027-01-02T13:05:34Z",
+ "free_gb": 172,
+ "gpu_now": 0,
  "gpu_10min": 37,
  "hold": null,
  "running": [
@@ -12,7 +12,7 @@
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 2,
    "total": 25,
    "large": false,
    "exclusive": true
@@ -20,13 +20,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-camera-wave3",
-   "up": 25,
-   "parts": 29
-  },
-  {
    "id": "0102-camera-wave4",
-   "up": 0,
+   "up": 12,
    "parts": 33
   },
   {
