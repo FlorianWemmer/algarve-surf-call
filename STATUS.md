@@ -5,29 +5,28 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:52 | 209 GB | 0 %, 25 % | stopped |
+| mac-metal-ae13 | metal | 2027-01-02 13:52 | 13:52 | 209 GB | None %, None % | working |
 
-## Running (0)
+## Running (4)
 
-Nothing.
+- **000-0102-strip-11** 0 of 8, prepare, since 13:52, mac-metal-ae13
+- **0102-closeout-peel2-check** claim, since 13:52, mac-metal-ae13
+- **0102-crater-body3** 0 of 6, claim, since 13:52, mac-metal-ae13
+- **0102-one-white5** 0 of 4, claim, since 13:52, mac-metal-ae13
 
-## Waiting (15), in order
+## Waiting (11), in order
 
-1. 000-0102-strip-11: 6 pictures
-2. 0102-veil-check2: check
-3. 0102-white-check1: check
-4. 0102-sealight-water-dusk: 4 pictures
-5. 0102-closeout-peel2-check: check
-6. 0102-crater-body3: 6 pictures
-7. 0102-one-white5: 3 pictures
-8. 0102-power-one2: 8 pictures
-9. 0102-shade-s2: 10 pictures
-10. 0102-sheet-band3: 1 pictures
-11. 0102-smooth-base2: 40 pictures
-12. 0102-striplip-6: 10 pictures
-13. 0102-white-film1: 6 pictures
-14. 0102-smooth-lanes2: 20 pictures
-15. 0102-white-gate1: 72 pictures LARGE
+1. 0102-power-one2: 8 pictures
+2. 0102-sealight-water-dusk: 4 pictures
+3. 0102-shade-s2: 10 pictures
+4. 0102-sheet-band3: 1 pictures
+5. 0102-smooth-base2: 40 pictures
+6. 0102-striplip-6: 10 pictures
+7. 0102-veil-check2: check
+8. 0102-white-check1: check
+9. 0102-smooth-lanes2: 20 pictures
+10. 0102-white-film1: 6 pictures
+11. 0102-white-gate1: 72 pictures LARGE
 
 ## Pictures going up
 
