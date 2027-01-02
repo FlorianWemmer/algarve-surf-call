@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T11:21:08Z",
- "disk_free_gb": 159,
+ "updated": "2027-01-02T11:21:43Z",
+ "disk_free_gb": 162,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:11:21Z",
-   "beat": "2027-01-02T11:21:08Z",
-   "free_gb": 159,
-   "gpu_now": 55,
+   "beat": "2027-01-02T11:21:43Z",
+   "free_gb": 162,
+   "gpu_now": 62,
    "gpu_10min": 47,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-sealight-try4",
    "since": "2027-01-02T11:18:51Z",
    "stage": "pictures",
-   "done": 26,
+   "done": 30,
    "total": 73,
    "large": true,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-foam-edge1",
    "since": "2027-01-02T11:18:53Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 32,
    "total": 49,
    "large": false,
    "exclusive": false,
@@ -37,7 +37,7 @@
   {
    "id": "0102-crater-closeout",
    "since": "2027-01-02T11:18:54Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 25,
    "total": 25,
    "large": false,
@@ -48,7 +48,7 @@
    "id": "0102-crater-gate",
    "since": "2027-01-02T11:18:55Z",
    "stage": "pictures",
-   "done": 41,
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false,
