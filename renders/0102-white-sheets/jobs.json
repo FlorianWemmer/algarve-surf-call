@@ -1,0 +1,99 @@
+{
+ "note": "Landing white on the new throw times: which sheet makes the lump at Zavial 2.2 s and the upright line at Tonel 2.6 s",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "keep": true,
+   "name": "translate-full7"
+  },
+  {
+   "type": "translate",
+   "build": "95009a3fc03ced1c92ca713d780712a276729048",
+   "keep": true,
+   "name": "translate-no0"
+  },
+  {
+   "type": "translate",
+   "build": "92c3e197cb746852569cb6dab5e32bd0c5a63c38",
+   "keep": true,
+   "name": "translate-no1"
+  },
+  {
+   "type": "translate",
+   "build": "58caeaa8cc50c9f0597c11974e0527c1a877f2e2",
+   "keep": true,
+   "name": "translate-no4"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.2,
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "name": "full7-zav",
+   "out": "full7/zav.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 2.6,
+   "build": "1024ffa8cd6cb50466b87eb98e0e9ba711c88ae6",
+   "name": "full7-tonel",
+   "out": "full7/tonel.png"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.2,
+   "build": "95009a3fc03ced1c92ca713d780712a276729048",
+   "name": "no0-zav",
+   "out": "no0/zav.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 2.6,
+   "build": "95009a3fc03ced1c92ca713d780712a276729048",
+   "name": "no0-tonel",
+   "out": "no0/tonel.png"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.2,
+   "build": "92c3e197cb746852569cb6dab5e32bd0c5a63c38",
+   "name": "no1-zav",
+   "out": "no1/zav.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 2.6,
+   "build": "92c3e197cb746852569cb6dab5e32bd0c5a63c38",
+   "name": "no1-tonel",
+   "out": "no1/tonel.png"
+  },
+  {
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 2.2,
+   "build": "58caeaa8cc50c9f0597c11974e0527c1a877f2e2",
+   "name": "no4-zav",
+   "out": "no4/zav.png"
+  },
+  {
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 2.6,
+   "build": "58caeaa8cc50c9f0597c11974e0527c1a877f2e2",
+   "name": "no4-tonel",
+   "out": "no4/tonel.png"
+  }
+ ]
+}

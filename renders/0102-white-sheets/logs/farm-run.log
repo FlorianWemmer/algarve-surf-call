@@ -1,0 +1,60 @@
+[20:30:05] 12 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-sheets
+[20:30:05] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:30:05] start translate-full7 (translate 1024ffa8cd6c)
+[20:30:05] start translate-no0 (translate 95009a3fc03c)
+[20:30:05] start translate-no1 (translate 92c3e197cb74)
+[20:30:05] start translate-no4 (translate 58caeaa8cc50)
+[20:30:12] build 95009a3fc03c (95009a3fc03ced1c92ca713d780712a276729048): page
+[20:30:12] build 92c3e197cb74 (92c3e197cb746852569cb6dab5e32bd0c5a63c38): page
+[20:30:12] build 58caeaa8cc50 (58caeaa8cc50c9f0597c11974e0527c1a877f2e2): page
+[20:30:17] translate-no4: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:30:19] translate-no1: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:30:41] start no4-zav (render 58caeaa8cc50)
+[20:30:42] start no4-tonel (render 58caeaa8cc50)
+[20:30:43] start no1-zav (render 92c3e197cb74)
+[20:30:51] not yet: no4-zav lacks a shader of the guess, taken again
+[20:30:54] translate-no0: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:30:56] translate-no4: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:30:57] not yet: no4-tonel lacks a shader of the guess, taken again
+[20:30:58] start no1-tonel (render 92c3e197cb74)
+[20:30:59] not yet: no1-zav lacks a shader of the guess, taken again
+[20:31:05] done translate-no4 52.7s (1/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:31:07] start no0-zav (render 95009a3fc03c)
+[20:31:09] not yet: no1-tonel lacks a shader of the guess, taken again
+[20:31:09] start no0-tonel (render 95009a3fc03c)
+[20:31:19] not yet: no0-zav lacks a shader of the guess, taken again
+[20:31:21] translate-no0: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:31:26] not yet: no0-tonel lacks a shader of the guess, taken again
+[20:31:26] start no4-tonel (render 58caeaa8cc50)
+[20:31:28] start no4-zav (render 58caeaa8cc50)
+[20:31:35] start no0-zav (render 95009a3fc03c)
+[20:31:35] done translate-no0 49.2s (2/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:31:37] done no4-tonel 10.7s (3/12)
+[20:31:38] start no0-tonel (render 95009a3fc03c)
+[20:31:39] done no4-zav 10.3s (4/12)
+[20:31:45] taken no0-zav 10.4s, counts when the translation has its 45 programs
+[20:31:45] done no0-zav 10.4s (5/12)
+[20:31:45] 95009a3fc03c: 1 pictures of the guess count
+[20:31:50] done no0-tonel 12s (6/12)
+[20:32:07] translate-full7: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:32:16] start full7-zav (render 1024ffa8cd6c)
+[20:32:18] start full7-tonel (render 1024ffa8cd6c)
+[20:32:29] not yet: full7-zav lacks a shader of the guess, taken again
+[20:32:31] not yet: full7-tonel lacks a shader of the guess, taken again
+[20:33:48] translate-no1: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:33:59] done translate-no1 225s (7/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:34:16] translate-full7: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:34:23] start no1-tonel (render 92c3e197cb74)
+[20:34:24] start full7-tonel (render 1024ffa8cd6c)
+[20:34:31] done translate-full7 148.6s (8/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:34:35] done no1-tonel 11.6s (9/12)
+[20:34:36] start no1-zav (render 92c3e197cb74)
+[20:34:37] taken full7-tonel 12.1s, counts when the translation has its 45 programs
+[20:34:37] done full7-tonel 12.1s (10/12)
+[20:34:37] 1024ffa8cd6c: 1 pictures of the guess count
+[20:34:46] start full7-zav (render 1024ffa8cd6c)
+[20:34:48] done no1-zav 11.8s (11/12)
+[20:34:55] done full7-zav 8.4s (12/12)
+[20:34:57] metrics.js: 8 pictures in 1.04 s: /Users/flo/surf-gpu-work/out/0102-white-sheets/metrics.json
+[20:34:59] sheet.js: sheets in 1.7 s
+[20:34:59] 12 of 12 ok in 295 s: /Users/flo/surf-gpu-work/out/0102-white-sheets/results.json
