@@ -1,0 +1,89 @@
+{
+ "note": "Strip: thickness grows towards the back of the tube",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "to",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tn",
+   "build": "origin/gpu/0102-one-strip-joint17-meas",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.96,
+   "film": {
+    "frames": 13,
+    "step": 80,
+    "keep": true
+   },
+   "name": "t-new",
+   "build": "origin/gpu/0102-one-strip-joint17-meas",
+   "out": "film/t-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.8,
+   "film": {
+    "frames": 10,
+    "step": 100,
+    "keep": true
+   },
+   "name": "a-new",
+   "build": "origin/gpu/0102-one-strip-joint17-meas",
+   "out": "film/a-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "zavial-point?h=15&life=1&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "at": 0.2,
+   "film": {
+    "frames": 10,
+    "step": 100,
+    "keep": true
+   },
+   "name": "z-old",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "out": "film/z-old.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "zavial-point?h=15&life=1&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "at": 0.2,
+   "film": {
+    "frames": 10,
+    "step": 100,
+    "keep": true
+   },
+   "name": "z-new",
+   "build": "origin/gpu/0102-one-strip-joint17-meas",
+   "out": "film/z-new.png"
+  }
+ ]
+}
