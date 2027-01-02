@@ -1,0 +1,25 @@
+[19:45:25] 5 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-bar3
+[19:45:25] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:45:25] start auto-translate-0102-smooth-bar3-meas (translate c0ffe7c53ccd)
+[19:45:26] build c0ffe7c53ccd (origin/gpu/0102-smooth-bar3-meas): page
+[19:45:30] auto-translate-0102-smooth-bar3-meas: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:45:52] start za0 (render c0ffe7c53ccd)
+[19:45:52] start za2 (render c0ffe7c53ccd)
+[19:45:54] auto-translate-0102-smooth-bar3-meas: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:46:00] start to0 (render c0ffe7c53ccd)
+[19:46:04] taken za0 11.8s, counts when the translation has its 44 programs
+[19:46:04] taken za2 11.9s, counts when the translation has its 44 programs
+[19:46:05] start to2 (render c0ffe7c53ccd)
+[19:46:08] done auto-translate-0102-smooth-bar3-meas 40.8s (1/5) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:46:08] done za0 11.8s (2/5)
+[19:46:08] done za2 11.9s (3/5)
+[19:46:08] c0ffe7c53ccd: 2 pictures of the guess count
+[19:46:11] taken to0 11.2s, counts when the translation has its 44 programs
+[19:46:11] done to0 11.2s (4/5)
+[19:46:11] c0ffe7c53ccd: 1 pictures of the guess count
+[19:46:13] taken to2 8.1s, counts when the translation has its 44 programs
+[19:46:13] done to2 8.1s (5/5)
+[19:46:13] c0ffe7c53ccd: 1 pictures of the guess count
+[19:46:16] metrics.js: 4 pictures in 1.39 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar3/metrics.json
+[19:46:20] sheet.js: sheets in 3.5 s
+[19:46:20] 5 of 5 ok in 56 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar3/results.json
