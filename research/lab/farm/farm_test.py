@@ -428,8 +428,8 @@ def case_here():
     assert w.cmd("send", "0102-c").returncode == 0; until("sent after all", lambda: "p.png" not in of("0102-c") and "q.png" in of("0102-c"))
     # 30 hours later, with no room: what is up goes, what is here only stays until somebody allows it
     out = w.work / "out"; until("the last one is noted", lambda: "0102-c" in (w.tools / "farm/uploaded.json").read_text() and not list((w.tools / "farm/spool").glob("*.json"))); w.term(); u = w.tools / "farm/uploaded.json"; old = time.time() - 30 * 3600
-    u.write_text(json.dumps({k: {**v, "at": farm.stamp(old)} for k, v in json.loads(u.read_text()).items()})); [os.utime(x, (old, old)) for x in out.iterdir()]; w.start(); left = lambda: {x.name for x in out.iterdir() if x.is_dir()}
-    until("what is up goes", lambda: not left() & {"007old", "007a", "0102-b", "0102-c"}); time.sleep(1.5); assert left() == {"0102-old", "0102-a"} and (out / "0102-a/p.png").exists(), left()
+    u.write_text(json.dumps({k: {**v, "at": farm.stamp(old)} for k, v in json.loads(u.read_text()).items()})); [os.utime(x, (old, old)) for x in out.iterdir()]; (w.tools / "KEEP").write_text("007a\n"); w.start(); left = lambda: {x.name for x in out.iterdir() if x.is_dir()}
+    until("what is up goes", lambda: not left() & {"007old", "0102-b", "0102-c"}); time.sleep(1.5); assert left() == {"0102-old", "0102-a", "007a"}, left(); (w.tools / "KEEP").unlink(); until("no longer kept", lambda: "007a" not in left()); assert left() == {"0102-old", "0102-a"} and (out / "0102-a/p.png").exists(), left()
     (w.tools / "LOCAL_H").write_text("40"); time.sleep(1.5); assert left() == {"0102-old", "0102-a"}, left(); (w.tools / "KEEP").write_text("# films\n0102-a  # the good one\n")
     (w.tools / "LOCAL_H").write_text("24"); until("allowed now", lambda: left() == {"0102-a"}); time.sleep(1.5); assert left() == {"0102-a"}; (w.tools / "KEEP").unlink(); until("nobody wants it", lambda: not left())
 

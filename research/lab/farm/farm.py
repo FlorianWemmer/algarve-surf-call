@@ -65,7 +65,7 @@ Settings: a file of that name in ~/surf-gpu-tools (read again every time), else 
   MAX_UP 2000  MB one job may send; above that only every tenth frame of its films goes up, and LEFT_OUT.txt says so
   PICS 0       1: the pictures of every file go up, as until 2 Jan 2027
   LOCAL_H 0    with CLEAN: hours after which pictures that are on this machine only may go when room is short (0: never).
-               The ids in the file KEEP there, one per line, # for remarks, stay all the same
+               The ids in the file KEEP there, one per line, # for remarks, stay whatever else holds, also when they are on the branch
   WEBP 1       raw pictures go up as lossless WebP, 42 % of the PNG (0: PNG). A job file decides for itself with "webp": false,
                true or "delta" (differences to the base) in its defaults
 Environment only: FARM_TOOLS, FARM_CLONE, FARM_KIT, FARM_WORK (folders), KIND (metal, vulkan, cpu), WORKER (name), and the
@@ -1526,7 +1526,8 @@ class Farm:
         for at, kind, d, size in sorted(items, key=lambda x: x[0]):
             if now - at < young or self.stop.is_set() or self.hush(): break
             tight = free_gb() < setting("ROOM_GB") or kept > setting("BUDGET_GB") * 2**30
-            if kind == "only here" and (d.name.partition(".prev-")[0] in keep or not (tight and 0 < setting("LOCAL_H") * 3600 <= now - at)): continue      # nowhere else: never without somebody's word
+            if kind != "checkout" and d.name.partition(".prev-")[0] in keep: continue      # also when it is on the branch: that may go one day
+            if kind == "only here" and not (tight and 0 < setting("LOCAL_H") * 3600 <= now - at): continue      # nowhere else: never without somebody's word
             if kind == "waits" or not tight and now - at < (2 * 86400 if kind == "checkout" else 86400): continue
             if self.drop(d, at, notes) if kind == "checkout" else self.drop_pictures(d, kind, ups): kept -= size; gone += 1
         with lock("used"):                             # notes of folders that are gone
