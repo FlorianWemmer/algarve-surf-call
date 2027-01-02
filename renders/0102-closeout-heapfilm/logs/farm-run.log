@@ -1,0 +1,60 @@
+[20:53:52] 20 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-closeout-heapfilm
+[20:53:52] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:53:52] start auto-translate-349f0d9f9225 (translate 349f0d9f9225)
+[20:53:52] start auto-translate-41f7e4c2c3f8 (translate 41f7e4c2c3f8)
+[20:53:52] start auto-translate-9ecdc974251c (translate 9ecdc974251c)
+[20:53:52] start auto-translate-b584c6ad2127 (translate b584c6ad2127)
+[20:54:01] auto-translate-349f0d9f9225: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:54:02] auto-translate-41f7e4c2c3f8: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:54:02] auto-translate-9ecdc974251c: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:54:03] auto-translate-b584c6ad2127: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:54:23] auto-translate-9ecdc974251c: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:54:33] auto-translate-41f7e4c2c3f8: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:54:45] done auto-translate-9ecdc974251c 51.6s (1/20) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:54:47] done auto-translate-41f7e4c2c3f8 53.6s (2/20) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:54:52] start amado12-3.4-with (render 349f0d9f9225)
+[20:54:56] auto-translate-b584c6ad2127: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:54:58] start arrifana-4.7-with (render 349f0d9f9225)
+[20:55:00] start arrifana-6.0-with (render 349f0d9f9225)
+[20:55:04] auto-translate-349f0d9f9225: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:55:07] start amado12-3.0-with (render 349f0d9f9225)
+[20:55:08] taken amado12-3.4-with 16.3s, counts when the translation has its 45 programs
+[20:55:08] start amado12-3.0-without (render 9ecdc974251c)
+[20:55:11] done auto-translate-b584c6ad2127 77.6s (3/20) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:55:12] done amado12-3.0-without 3.8s (4/20)
+[20:55:12] start amado12-3.4-without (render 9ecdc974251c)
+[20:55:12] taken arrifana-4.7-with 14.5s, counts when the translation has its 46 programs
+[20:55:12] start arrifana-4.7-without (render 9ecdc974251c)
+[20:55:14] taken arrifana-6.0-with 14.3s, counts when the translation has its 46 programs
+[20:55:14] start arrifana-6.0-without (render 9ecdc974251c)
+[20:55:17] done auto-translate-349f0d9f9225 84s (5/20) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:55:17] done amado12-3.4-with 16.3s (6/20)
+[20:55:17] done arrifana-4.7-with 14.5s (7/20)
+[20:55:17] done arrifana-6.0-with 14.3s (8/20)
+[20:55:17] 349f0d9f9225: 3 pictures of the guess count
+[20:55:18] done amado12-3.4-without 6.1s (9/20)
+[20:55:18] start meia-4.0-without (render b584c6ad2127)
+[20:55:20] done arrifana-4.7-without 7.2s (10/20)
+[20:55:20] start luz-4.0-with (render 41f7e4c2c3f8)
+[20:55:20] taken amado12-3.0-with 12.9s, counts when the translation has its 45 programs
+[20:55:20] done amado12-3.0-with 12.9s (11/20)
+[20:55:20] 349f0d9f9225: 1 pictures of the guess count
+[20:55:20] start luz-4.0-without (render b584c6ad2127)
+[20:55:22] done arrifana-6.0-without 7.9s (12/20)
+[20:55:22] start salema-0.5-with (render 41f7e4c2c3f8)
+[20:55:22] done meia-4.0-without 4.6s (13/20)
+[20:55:22] start salema-0.5-without (render b584c6ad2127)
+[20:55:25] done luz-4.0-without 5.1s (14/20)
+[20:55:25] start porto-2.0-with (render 41f7e4c2c3f8)
+[20:55:26] done salema-0.5-without 4s (15/20)
+[20:55:26] start porto-2.0-without (render b584c6ad2127)
+[20:55:30] done porto-2.0-with 5.2s (16/20)
+[20:55:31] done porto-2.0-without 4.2s (17/20)
+[20:55:31] done luz-4.0-with 11.2s (18/20)
+[20:55:31] start meia-4.0-with (render 41f7e4c2c3f8)
+[20:55:33] done salema-0.5-with 10.7s (19/20)
+[20:55:37] done meia-4.0-with 6.2s (20/20)
+[20:55:53] metrics.js: 16 pictures in 14.56 s: /Users/flo/surf-gpu-work/out/0102-closeout-heapfilm/metrics.json
+[20:56:01] sheet.js: sheets in 7.3 s
+[20:56:15] lossless.js: 32 pictures (0 as differences) 55.7 -> 21.5 MB (38.7 %), pixels checked, in 12.8 s
+[20:56:15] 20 of 20 ok in 143 s: /Users/flo/surf-gpu-work/out/0102-closeout-heapfilm/results.json
