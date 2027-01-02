@@ -4893,7 +4893,7 @@ function* courtyards(facades,streets,ground,pos,ix,add) {
       const bay=width/b.span;
       for(let j=0;j<b.span;j++) {
         const x=(j+.5)*bay, y=b.roof-2.23;
-        if(j===b.entry && b.roof-b.last+b.grade*(j+.5)<5.2) continue;
+        if(b.decks?.[j] || (j===b.entry && b.roof-b.last+b.grade*(j+.5)<5.2)) continue;
         if(y<b.last-b.grade*(j+.5)+.55 || hashed(house+3*j)>.48) continue;
         box(x,.18,y,bay*.45,.33,y+.24,house<.65 ? clay : paint);
         for(let m=-2;m<=2;m++) {
@@ -4982,10 +4982,10 @@ function* village(T,spot,coast,light,load,redraw) {
   const [ox,oy]=area.offsets[spot.id],a=spot.facing*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
   const pos=[],uv=[],col=[],ix=[],houses=[],h=coast.geometry.userData.height;
   const canvas=document.createElement('canvas');
-  canvas.width=canvas.height=1024;
+  canvas.width=canvas.height=1536;
   const ctx=canvas.getContext('2d');
-  ctx.translate(512,512);
-  ctx.scale(1024/1600,1024/1600);
+  ctx.translate(canvas.width/2,canvas.height/2);
+  ctx.scale(canvas.width/1600,canvas.height/1600);
   ctx.fillStyle='black';
   ctx.fillRect(-800,-800,1600,1600);
   ctx.lineCap=ctx.lineJoin='round';
@@ -5140,16 +5140,23 @@ function* village(T,spot,coast,light,load,redraw) {
         // Keep the foot-to-eave gradient in the low bit of paint.x and carry the entry bay above it.
         const code=2*(entry+1);
         const bottom=[code,roof-last,grade], eave=[code+1,roof-last,grade];
-        const i=vertex(prev.x,foot-1,prev.y,bottom,0,levels,foot-1-last);
-        vertex(p.x,foot-1,p.y,bottom,span,levels,foot-1-heights[j]);
-        vertex(p.x,roof,p.y,eave,span,0,roof-heights[j]);
-        vertex(prev.x,roof,prev.y,eave,0,0,roof-last);
-        ix.push(i,i+1,i+2,i,i+2,i+3);
-        if(span && mid.length()<490 && side*(p.x-prev.x)>.35*p.distanceTo(prev))
-          facades.push({prev,p,side,roof,house,foot,span,grade,last,entry});
+        // Separate bays on balcony fronts so the wall can carry the exact projecting span.
+        const frontWall=span && mid.length()<490 && side*(p.x-prev.x)>.35*p.distanceTo(prev);
+        const first=pos.length/3, pieces=frontWall ? span : 1;
+        for(let k=0;k<pieces;k++) {
+          const u=k/pieces,v=(k+1)/pieces;
+          const x=prev.x+(p.x-prev.x)*u,z=prev.y+(p.y-prev.y)*u;
+          const X=prev.x+(p.x-prev.x)*v,Z=prev.y+(p.y-prev.y)*v;
+          const low=last+(heights[j]-last)*u, high=last+(heights[j]-last)*v;
+          const i=vertex(x,foot-1,z,bottom,span*u,levels,foot-1-low);
+          vertex(X,foot-1,Z,bottom,span*v,levels,foot-1-high);
+          vertex(X,roof,Z,eave,span*v,0,roof-high);
+          vertex(x,roof,z,eave,span*u,0,roof-low);
+          ix.push(i,i+1,i+2,i,i+2,i+3);
+        }
+        if(frontWall) facades.push({prev,p,side,roof,house,foot,span,grade,last,entry,first});
         prev=p;last=heights[j];
       }
-      draw(ring,'#00ff00',3);
       yards.push(ring);
     }else{
       draw(ring,'#ff0000',-size,false);
@@ -5196,6 +5203,63 @@ function* village(T,spot,coast,light,load,redraw) {
         last=base;
       }
     }
+    function balconies() {
+      if(width<2.8 || house>.82 || roof<=b.foot+5.2) return;
+      // Luz has both continuous stucco loggias and individual iron balconies.
+      // Stack matching bays vertically, keeping the end returns clear of party walls.
+      const distance=Math.min(prev.length(),p.length()), style=hashed(house+19);
+      // At distant towers use continuous masonry instead of thousands of subpixel bars.
+      const iron=style>=.28 && (distance<300 || roof-b.foot<15);
+      const group=!iron ? b.span : style<.57 || bay<2.6 ? 2 : 1;
+      const metal=style>.8 ? [.14,.24,.24] : [.12,.114,.105];
+      for(let w=0;w<b.span;w+=group) {
+        const variation=hashed(house+17*w+5);
+        const margin=Math.min(.21*bay,.28+.34*variation);
+        const left=w*bay+margin,right=Math.min(b.span,w+group)*bay-margin;
+        const depth=1.25+.8*hashed(house+12)+.30*variation;
+        const a=prev.clone().addScaledVector(along,left), z=prev.clone().addScaledVector(along,right);
+        const outline=[[a,1,0],[a,1,depth],[z,-1,depth],[z,-1,0]].map(([q,d,t])=>
+          [q.x+t*out.x,q.y+t*out.y,d*along.x-(t ? out.x : 0),d*along.y-(t ? out.y : 0)]);
+        const ground=Math.max(b.foot,...outline.map(([x,z])=>h(x,z)),h((a.x+z.x)/2+depth*out.x,(a.y+z.y)/2+depth*out.y));
+        if(!Number.isFinite(ground)) continue;
+        const curb=!iron ? .98 : style<.57 ? .58 : .12;
+        for(let floor=3;roof-floor>ground+2.2;floor+=3) {
+          const y=roof-floor;
+          // Each storey extends the stack down to the lowest slab.
+          b.decks??=[];
+          const slab={left,right,levels:floor/3,depth};
+          for(let k=w;k<Math.min(b.span,w+group);k++) b.decks[k]=slab;
+          masonry(outline,[[0,y-.23,.44],[0,y-.05,.88],[.045,y,.74],[.045,y+curb,1],[.19,y+curb,1],[.19,y,.55]],'balcony');
+          if(!iron) continue;
+          // A folded handrail and vertical pickets on the front and both returns.
+          // Both sides draw in the house batch, so the fine bars need only one face.
+          function rail(x,t,dx,dt,length) {
+            function point(u,v,offset=0) {
+              const d=x+u*dx-offset*dt,r=t+u*dt+offset*dx;
+              return vertex(prev.x+d*along.x+r*out.x,y+v,prev.y+d*along.y+r*out.y,
+                            [metal[0],-11,-1],metal[1],metal[2],v);
+            }
+            function panel(l,r,bottom,top,offset=0,back=offset) {
+              const k=point(l,bottom,offset);
+              point(r,bottom,offset);point(r,top,back);point(l,top,back);
+              ix.push(k,k+1,k+2,k,k+2,k+3);
+            }
+            panel(0,length,1.015,1.08,.038);
+            panel(0,length,1.08,1.08,.038,-.038);
+            panel(0,length,curb+.055,curb+.095);
+            const bars=Math.ceil(length/(distance<260 ? .17 : .27));
+            for(let i=0;i<=bars;i++) {
+              const u=length*i/bars, half=i%6===0 || i===bars ? .031 : .017;
+              panel(u-half,u+half,curb,1.055);
+            }
+          }
+          rail(left+.12,0,0,1,depth-.12);
+          rail(left+.12,depth-.12,1,0,right-left-.24);
+          rail(right-.12,depth-.12,0,-1,depth-.12);
+        }
+      }
+    }
+    balconies();
     if(prev.length()<360) {
       for(let w=0;w<b.span;w++) {
         const centre=(w+.5)*bay, clearance=roof-b.last+b.grade*(w+.5)-.20*Math.abs(b.grade);
@@ -5207,24 +5271,14 @@ function* village(T,spot,coast,light,load,redraw) {
         for(let row=0;row+2.57<=clearance;row+=3) {
           if(w===b.entry && clearance-row<=4.59) continue;
           const half=bay*.26;
-          ledge(centre-half,centre+half,roof-row-2.24,.20,false);
+          const deck=b.decks?.[w]?.levels>row/3;
+          if(!deck) ledge(centre-half,centre+half,roof-row-2.24,.20,false);
           if(prev.length()<220 && house<.66)
-            casing(centre,roof-row-2.24,roof-row-.78,bay*(.15+.055*(Math.floor(house*4096)%16)/16),.092);
+            casing(centre,roof-row-(deck ? 3 : 2.24),roof-row-.78,bay*(.15+.055*(Math.floor(house*4096)%16)/16),.092);
           if(house>.62 && hashed(w+house)>.52 && row===0)
             ledge(centre-half,centre+half,roof-row-.46,1.1,true);
         }
       }
-    }
-    if(b.span<2 || house>.82) continue;
-    const a=prev.clone().addScaledVector(along,.55), z=p.clone().addScaledVector(along,-.55);
-    const depth=.95+.45*house;
-    const outline=[[a,1,0],[a,1,depth],[z,-1,depth],[z,-1,0]].map(([q,d,t])=>
-      [q.x+t*out.x,q.y+t*out.y,d*along.x-(t ? out.x : 0),d*along.y-(t ? out.y : 0)]);
-    const ground=Math.max(b.foot,...outline.map(([x,z])=>h(x,z)),h((a.x+z.x)/2+depth*out.x,(a.y+z.y)/2+depth*out.y));
-    if(!Number.isFinite(ground)) continue;
-    for(let floor=3;roof-floor>ground+2.2;floor+=3) {
-      const y=roof-floor;
-      masonry(outline,[[0,y-.18,.48],[0,y+.84,1],[.14,y+.84,1],[.14,y,.55]],'balcony');
     }
   }
   yield* courtyards(facades,coast.geometry.userData.streets,h,pos,ix,(owner,x,y,z,rgb,clearance)=>{
@@ -5233,10 +5287,17 @@ function* village(T,spot,coast,light,load,redraw) {
   });
   ctx.globalCompositeOperation='lighter';
   for (const [width,blue] of [[16,48],[11,56],[6,64],[2,72]]) for (const ring of yards) draw(ring,`rgb(0,0,${blue})`,width);
+  // The green channel maps a tighter square for contact at wall feet.
+  ctx.scale(2.5,2.5);
+  for(const ring of yards) if(ring.some(p=>Math.max(Math.abs(p.x),Math.abs(p.y))<340)) {
+    draw(ring,'#003300',2.1);
+    draw(ring,'#005500',.94);
+    draw(ring,'#00aa00',.42);
+  }
   ctx.globalCompositeOperation='source-over';
   const mask=new T.CanvasTexture(canvas);
   mask.flipY=false;
-  // roadMask: r roads, g foot of the walls, b cleared ground round the houses. 1600 m wide, scene axes.
+  // roadMask: r roads, b yards over 1600 m. Green covers wall feet over 640 m.
   coast.material.defines={LOCAL_ROADS:1};
   coast.material.uniforms.roadMask={value:mask};
   coast.material.addEventListener('dispose',()=>mask.dispose());
@@ -5245,6 +5306,18 @@ function* village(T,spot,coast,light,load,redraw) {
   g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   g.setAttribute('pigment',new T.Float32BufferAttribute(col,4));
+  const decks=new Float32Array(pos.length/3*4);
+  // Interpolate distance to both slab ends in metres across each bay.
+  for(const b of facades) if(b.decks) {
+    const bay=b.prev.distanceTo(b.p)/b.span;
+    b.decks.forEach(({left,right,levels,depth},w)=>{
+      for(let i=0;i<4;i++) {
+        const d=(w+(i===1 || i===2 ? 1 : 0))*bay;
+        decks.set([d-left,right-d,levels,depth],4*(b.first+4*w+i));
+      }
+    });
+  }
+  g.setAttribute('deck',new T.BufferAttribute(decks,4));
   g.setAttribute('house',new T.Float32BufferAttribute(houses,1));
   const {ortho,mapped,photoSun}=coast.material.uniforms;
   const centre=area.crop;
@@ -5271,21 +5344,21 @@ function* village(T,spot,coast,light,load,redraw) {
   const material=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{tide,sunDir,directSun,groundDepth,groundVP,sceneTint,ortho,mapped,town,townFrame,photoSun},
     vertexShader:`
       uniform float tide;
-      attribute vec4 pigment;
-      varying vec3 point; varying vec4 paint;
+      attribute vec4 pigment,deck;
+      varying vec3 point; varying vec4 paint,balcony;
       varying vec2 wall;
       attribute float house;
       varying float whose;
       void main(){
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
-        paint=pigment;wall=uv;whose=floor(house*4096.);
+        paint=pigment;balcony=deck;wall=uv;whose=floor(house*4096.);
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
     fragmentShader:atmosphere+landLight+photoShader+villageMap+`
       uniform vec3 sunDir;
       uniform float directSun, mapped;
       uniform sampler2D ortho;
-      varying vec3 point; varying vec4 paint;
+      varying vec3 point; varying vec4 paint,balcony;
       varying vec2 wall;
       varying float whose;
       vec3 woodwork(float x){ return x<.3 ? vec3(.20,.36,.55) : x<.6 ? vec3(.40,.24,.15) : x<.8 ? vec3(.18,.36,.28) : vec3(.62,.63,.62); }
@@ -5345,6 +5418,7 @@ function* village(T,spot,coast,light,load,redraw) {
           base*=1.+clay*dot(tileShade,vec2(.105,.021));
         }
         vec3 lit=base*daylight((vec3(.49,.53,.59)+.24*abs(n.y))*sceneTint[6],vec3(.76,.65,.52),directSun*(visible*max(0.,dot(n,sunDir))+(roof ? 0. : .17)),n.y,.20,1.);
+        if(roof && paint.g< -8.5 && paint.g> -9.5) lit*=mix(.38,1.,paint.x);
         lit*=mix(.69,1.,smoothstep(-.15,1.35,paint.a));
         if(!roof && paint.g>-8.) {
           vec2 cell=fract(wall), d=abs(cell-.5), width=fwidth(wall);
@@ -5356,8 +5430,13 @@ function* village(T,spot,coast,light,load,redraw) {
           float row=step(.32,sill)*(1.-smoothstep(.42,.88,far));
           float id=floor(wall.x)+17.*floor(wall.y);
           float wide=.14+.055*fract(floor(whose+.5)*.0625);
-          vec2 trim=strip(vec2(wide+.042,.258),d,aa);
-          vec2 glazing=strip(vec2(wide,.216),d,aa);
+          // A balcony has glazed doors down to the deck. Compare whole
+          // storeys at half steps to tolerate interpolation roundoff.
+          float above=step(1.,floor(wall.y))*step(floor(wall.y)-.5,balcony.z);
+          float below=step(floor(wall.y)+.5,balcony.z);
+          vec2 opening=vec2(d.x,abs(cell.y-.5-.12*below));
+          vec2 trim=strip(vec2(wide+.042,.258+.12*below),opening,aa);
+          vec2 glazing=strip(vec2(wide,.216+.12*below),opening,aa);
           float pane=glazing.x*glazing.y;
           vec2 bars=strip(vec2(.012,.009),vec2(d.x,abs(cell.y-.40)),aa);
           float mullion=max(bars.x,bars.y*step(.54,pick(8.)));
@@ -5371,7 +5450,7 @@ function* village(T,spot,coast,light,load,redraw) {
           float curtain=smoothstep(.08,.16,d.x+.10*pick(id+.8)) * step(.54,pick(id+.4));
           glass=mix(glass,lit*(.76+.14*sin(129.*cell.x)*(1.-smoothstep(.012,.05,width.x))),curtain*.75);
           float shade=1.-smoothstep(.29,.44,cell.y);
-          float sillLight=smoothstep(.7-aa.y,.7+aa.y,cell.y);
+          float sillLight=smoothstep(.7-aa.y,.7+aa.y,cell.y-.24*below);
           float reveal=smoothstep(wide-.065,wide,d.x);
           glass*=.83+.31*cell.y-detail*(.34*shade+.30*reveal);
           vec3 joinery=woodwork(pick(3.));
@@ -5384,7 +5463,7 @@ function* village(T,spot,coast,light,load,redraw) {
           window+=vec3(1.15,.74,.36)*(1.-shut)*pane*dusk*step(pick(id+.7),.42)/max(.3,sceneTint[0].x);
           float entrance=1.-step(.5,abs(floor(wall.x)+1.-entry));
           float door=entrance*step(sill,2.34);
-          vec2 shutter=strip(vec2(.074,.228),vec2(abs(d.x-wide-.13),d.y),aa);
+          vec2 shutter=strip(vec2(.074,.228+.12*below),vec2(abs(d.x-wide-.13),opening.y),aa);
           lit=mix(lit,slats,shutter.x*shutter.y*row*(1.-door)*(1.-shut)*step(.41,pick(7.)));
           lit=mix(lit,window,row*trim.x*trim.y*(1.-door));
           vec3 wood=woodwork(pick(12.));
@@ -5401,6 +5480,14 @@ function* village(T,spot,coast,light,load,redraw) {
           oak=mix(oak,vec3(.71,.52,.25),detail*(1.-smoothstep(.03,.065,knob)));
           lit=mix(lit,mix(lit*mix(vec3(.89),joinery,step(.73,pick(5.))),oak,leaf),entrance*frame*(1.-smoothstep(.42,.88,far)));
           float ledge=1.-smoothstep(.01,.048+aa.y,abs(wall.y-.063));
+          // Ambient contact persists in overcast light. A deck shades the
+          // storey beneath it and a narrow strip just above the floor.
+          float edgeOfDeck=min(balcony.x,balcony.y);
+          float cover=smoothstep(-.25,.26,edgeOfDeck);
+          float soffit=1.-smoothstep(.06,.12+.19*balcony.w,cell.y);
+          float floorLine=smoothstep(.86,1.,cell.y);
+          lit*=1.-cover*(.51*above*soffit+.32*below*floorLine);
+          lit*=1.-.32*(1.-smoothstep(.0,.39,paint.a));
           lit*=1.+detail*(.16*(1.-smoothstep(.015,.054,wall.y))-.53*ledge);
         }
         // Garden objects carry their own RGB in the otherwise unused wall coordinates.
