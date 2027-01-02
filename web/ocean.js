@@ -1577,14 +1577,15 @@ function waveMaps(T,renderer,uniforms,fine) {
       vec4 own=texelFetch(thrownColumns,ivec2(at.x,0),0), form=texelFetch(thrownColumns,ivec2(at.x,1),0);
       gl_FragColor=vec4(0.);
       if(own.z<-1.e3) return;
-      float x=columnX(float(at.x),${lipColumns.toFixed(1)}), wide=.35*max(.6,form.y), S0=0., S1=0., S2=0.;
+      float x=columnX(float(at.x),${lipColumns.toFixed(1)}), wide=.35*max(.6,form.y), S0=0., S1=0., S2=0., all=0.;
       vec4 a=vec4(0.), b=vec4(0.), c=vec4(0.), A=vec4(0.), B=vec4(0.), E=vec4(0.);
       for(int i=-20;i<=20;i++){
         int n=at.x+i;
         if(n<0 || n>${lipColumns-1}) continue;
         vec4 p=texelFetch(thrownColumns,ivec2(n,0),0), q=texelFetch(thrownColumns,ivec2(n,1),0), r=texelFetch(thrownColumns,ivec2(n,2),0);
-        if(p.z<-1.e3 || abs(q.w-form.w)>.5) continue;
         float dx=columnX(float(n),${lipColumns.toFixed(1)})-x, g=exp(-.5*dx*dx/(wide*wide));
+        all+=g;
+        if(p.z<-1.e3 || abs(q.w-form.w)>.5) continue;
         S0+=g; S1+=g*dx; S2+=g*dx*dx;
         a+=g*p; A+=g*dx*p; b+=g*q; B+=g*dx*q; c+=g*r; E+=g*dx*r;
       }
@@ -1595,18 +1596,19 @@ function waveMaps(T,renderer,uniforms,fine) {
       a=w.x*a+w.y*A; b=w.x*b+w.y*B; c=w.x*c+w.y*E;
       float H=max(.1,b.y), t=b.x+.05*uneven1(x,.95*H,31.*form.w,columnX(float(at.x)+1.,${lipColumns.toFixed(1)})-x), weight=clamp(a.w,0.,1.), lean=sqrt(1.+min(slope*slope,2.));
       float grown=smoothstep(0.,.55,weight), age=-3.+(min(t,2.5)+3.)*grown;
-      float on=smoothstep(0.,.3,weight)*ease5(-2.2,-.9,t)*(1.-ease5(2.4,3.2,t));
+      // All of it ends before the wave's own last column does.
+      float on=smoothstep(.6,.97,S0/all)*smoothstep(0.,.3,weight)*ease5(-2.2,-.9,t)*(1.-ease5(2.4,3.2,t));
       // What the wave loses after the lip has left is in the outline.
       float tall=a.x-c.x, D=max(.1,mix(tall,max(tall,H),smoothstep(.2,1.,t)));
       gl_FragColor=at.y==0 ? vec4(c.x+D,a.y,a.z,on) : at.y==1 ? vec4(age,D,max(.25,min(b.z,1.)),form.w) : at.y==2 ? vec4(c.x,c.y,lean,step(1.e-5,on)) : at.y==3 ? vec4(t,H,weight,slope)
         : vec4(.79,(age-1.)*lipTimeOf(b.z)*sqrt(H/9.81),sqrt(9.81*D)*1.5,lipDropOf(b.z)*D);
     }`);
   // Where the sea draws the water that rests so many heights from the crest: heights ahead of the crest.
-  const drawnTo=inRows(25,waves+`
+  const drawnTo=inRows(33,waves+`
     void main(){
       ivec2 at=ivec2(gl_FragCoord.xy);
       vec4 a=texelFetch(crestColumns,ivec2(at.x,0),0), b=texelFetch(crestColumns,ivec2(at.x,1),0), e=texelFetch(crestColumns,ivec2(at.x,2),0);
-      float unit=b.y*e.z, lies=(-5.+.5*float(at.y));
+      float unit=b.y*e.z, lies=-5.+.5*float(at.y);
       if(e.w>0.){
         vec4 seen; float tall;
         vec3 p=unfolded(vec3(columnX(float(at.x),${lipColumns.toFixed(1)}),0.,-a.z+lies*unit),clock,vec2(0.),seen,tall);
@@ -1619,11 +1621,11 @@ function waveMaps(T,renderer,uniforms,fine) {
     ${sweptShader}
     // Place at rest of the water drawn u heights ahead of the crest, and how fast it changes with u. Smooth and always rising.
     vec2 restOf(int column,float u){
-      float w[25]; int k=1;
-      for(int r=0;r<25;r++){
+      float w[33]; int k=1;
+      for(int r=0;r<33;r++){
         float lies=texelFetch(drawnPlaces,ivec2(column,r),0).r;
         w[r]=r>0 ? max(lies,w[r-1]+.03) : lies;
-        if(r<23 && r>1 && w[r]<=u) k=r;
+        if(r<31 && r>1 && w[r]<=u) k=r;
       }
       float h=w[k+1]-w[k], m=.5/h, before=.5/(w[k]-w[k-1]), after=.5/(w[k+2]-w[k+1]), t=clamp((u-w[k])/h,0.,1.);
       float m0=2.*m*before/(m+before)*h, m1=2.*m*after/(m+after)*h, r=1.-t;
@@ -1690,7 +1692,8 @@ function waveMaps(T,renderer,uniforms,fine) {
         if(i>0 && abs(row-at.y)>4 && k>=0. && k<=1. && t>.002*D) thick=min(thick,t);
       }
       float f=atan(N.y,N.x), lo=max(0.,f-1.5707963), hi=max(lo,min(3.1415927,f+1.5707963));
-      gl_FragColor=vec4(1.-seenOf(lo,min(hi,top),f)/max(.05,seenOf(lo,hi,f)),top,thick,0.);
+      // Last: how far the water over this place stands out of its plane. 0 on a face that hides nothing, so that nothing starts at once.
+      gl_FragColor=vec4(1.-seenOf(lo,min(hi,top),f)/max(.05,seenOf(lo,hi,f)),min(hi,top),thick,max(0.,hi-top));
     }`);
   const flat=new T.Camera();
   const line=new T.WebGLRenderTarget(throwCells,2,{type:T.HalfFloatType,depthBuffer:false});
@@ -1976,7 +1979,7 @@ void main() {
     float edge=floor(${sweptTip}*float(here.y));
     bool behind=float(cell.y)<=edge;
     vec2 toEdge=texelFetch(sweptPlaces,ivec2(cell.x,int(edge)+(behind ? 0 : 1)),0).zw-texelFetch(sweptPlaces,cell,0).zw;
-    tube=vec4(on*shadow.x,on*smoothstep(-.25,.25,seen-shadow.y)*smoothstep(3.1,2.6,shadow.y),shadow.z,behind ? toEdge.x : toEdge.y);
+    tube=vec4(on*shadow.x,on*smoothstep(-.25,.25,seen-shadow.y)*smoothstep(0.,.6,shadow.w),shadow.z,behind ? toEdge.x : toEdge.y);
   }
   world.y+=open.z;
   float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
