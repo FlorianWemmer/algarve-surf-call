@@ -324,14 +324,17 @@ fn stream(p:vec2f)->f32{
   let p=sea.frame.xy+(uv-.5)*sea.frame.zw;
   let w=textureSampleLevel(waves,soft,uv,0.);
   let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
-  var born=bornAt(p);
+  var born=bornAt(p); var rises=smoothstep(-.7,-.05,w.w);
   if(born>.02){
+    // A front that collapses falls and still turns white.
+    rises=max(rises,smoothstep(.1,.4,textureSampleLevel(waves,soft,uvOf(p-vec2f(0.,.8)),0.).x-w.x));
     // White only where it is white to both sides too, the further the lower on the front: so it runs down from the crest. Beside a lip
     // in the air it climbs from where the lip lands.
     let high=clamp(w.x/max(.3,sea.wind.z)+.3,0.,1.); let wide=WIDE*max(.3,sea.wind.z);
     let air=max(flying(p.x),max(flying(p.x-wide),flying(p.x+wide)));
     let aside=vec2f(wide*mix(1.-high,high,air)*(1.+TORN*(2.*lattice(p*1.1+5.)-1.)),0.);
-    born=min(born,min(bornAt(p-aside),bornAt(p+aside)));
+    // Whether there is any, not how much, or the front would get holes in its middle too.
+    born*=smoothstep(.08,.4,min(bornAt(p-aside),bornAt(p+aside)));
   }
   // Much of the field is bare water, with no foam or bubbles near enough to drift in.
   let next=.9/sea.size.xy;
@@ -355,8 +358,8 @@ fn stream(p:vec2f)->f32{
   let life=sea.lip.w*mix(1.5,2.5,smoothstep(.05,.35,lace))*mix(RULE.x,RULE.y,held);
   lace*=exp(-dt/life);
   // White builds within about .15 s, as long as a few centimetres of dense bubbles take to turn white, never at once.
-  // It is born where the roller turns, on the side that still rises. Behind the crest it only drains.
-  let birth=born*smoothstep(-.7,-.05,w.w);
+  // It is born where the roller turns, on the side that still rises or on the front. Behind the crest it only drains.
+  let birth=born*rises;
   fresh+=max(0.,birth-fresh)*(1.-exp(-dt/.15));
   fresh=min(1.,fresh+.5*drops);
   lace=min(${LACE_MAX.toFixed(3)},lace+.6*drops);
