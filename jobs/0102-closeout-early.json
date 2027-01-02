@@ -1,0 +1,41 @@
+{
+ "note": "Closeout: Bordeira's early lip, wave 95 at x -45, on next4",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "front",
+   "route": "bordeira?h=11&life=1&hold=95,1&cam=-45,3.6,28,-45,0.8,-4,50",
+   "at": -2,
+   "out": "early/front.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "above",
+   "route": "bordeira?h=11&life=1&hold=95,1&cam=-45,45,40,-45,0,-8,50",
+   "at": -2,
+   "out": "early/above.png",
+   "film": {
+    "frames": 40,
+    "step": 120,
+    "keep": true
+   }
+  }
+ ]
+}
