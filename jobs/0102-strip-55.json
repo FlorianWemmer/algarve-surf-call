@@ -1,0 +1,114 @@
+{
+ "note": "Strip: the lip's foot seen from inside, before and after the round hollow",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "dpr": 2,
+  "size": "390x844",
+  "hide": "riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "ta",
+   "build": "origin/gpu/0102-one-strip-joint3-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tb",
+   "build": "origin/gpu/0102-one-strip-joint4-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tl",
+   "build": "origin/gpu/0102-one-strip-lines",
+   "keep": true
+  },
+  {
+   "name": "tonel-before",
+   "build": "origin/gpu/0102-one-strip-joint3-meas",
+   "route": "tonel?h=16&life=1&eye=tube",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 7,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/tonel-before.png"
+  },
+  {
+   "name": "tonel-after",
+   "build": "origin/gpu/0102-one-strip-joint4-meas",
+   "route": "tonel?h=16&life=1&eye=tube",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 7,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/tonel-after.png"
+  },
+  {
+   "name": "tonel-lines",
+   "build": "origin/gpu/0102-one-strip-lines",
+   "route": "tonel?h=16&life=1&eye=tube",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "hide": "heap,spray,riders,people",
+   "film": {
+    "frames": 7,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/tonel-lines.png"
+  },
+  {
+   "name": "arrifana-before",
+   "build": "origin/gpu/0102-one-strip-joint3-meas",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=tube",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 7,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/arrifana-before.png"
+  },
+  {
+   "name": "arrifana-after",
+   "build": "origin/gpu/0102-one-strip-joint4-meas",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=tube",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 7,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/arrifana-after.png"
+  },
+  {
+   "name": "arrifana-lines",
+   "build": "origin/gpu/0102-one-strip-lines",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=tube",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "heap,spray,riders,people",
+   "film": {
+    "frames": 7,
+    "step": 120,
+    "keep": true
+   },
+   "out": "film/arrifana-lines.png"
+  }
+ ]
+}
