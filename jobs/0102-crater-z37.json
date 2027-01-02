@@ -1,0 +1,4 @@
+{"note":"Crater: turn 37 as the lead saw it, on the main of that film (meas 6abb64cd) without and with the two barrel commits; 97 frames, so the last picture is frame 96","defaults":{"raw":"only","clock":"2026-12-31T11:00","size":"390x844","dpr":2,"timeout":420},
+ "jobs":[{"type":"translate","name":"tr-z37","build":"origin/gpu/0102-crater-z37","keep":true},
+ {"name":"z37-main","build":"origin/gpu/0102-meas","route":"zavial-beach?film=1&ride=1&turn=37","film":{"frames":97,"step":35},"out":"main/z37.png"},
+ {"name":"z37-onset","build":"origin/gpu/0102-crater-z37","route":"zavial-beach?film=1&ride=1&turn=37","film":{"frames":97,"step":35},"out":"onset/z37.png"}]}
