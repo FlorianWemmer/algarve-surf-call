@@ -1,0 +1,31 @@
+{
+ "note": "What the dark band across the curtain of version sheet is: with and without the thicker root",
+ "jobs": [
+  {
+   "name": "root",
+   "build": "99588ab44d2b68f801a285127a53463ede3555b6",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "root.png"
+  },
+  {
+   "name": "noroot",
+   "build": "a3fa62212ce88fcaa88f10197fc9884e5b1bf76f",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "noroot.png"
+  }
+ ]
+}
