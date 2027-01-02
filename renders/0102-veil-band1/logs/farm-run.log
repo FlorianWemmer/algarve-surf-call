@@ -1,0 +1,38 @@
+[19:51:23] 6 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-band1
+[19:51:23] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:51:23] start translate-c (translate c528572376c1)
+[19:51:23] start translate-see3 (translate d2e70d2800f6)
+[19:51:23] start translate-noends (translate 77870437b74c)
+[19:51:27] build d2e70d2800f6 (d2e70d2800f615b20e183bbcedeb80a4d89eaf26): page
+[19:51:27] build 77870437b74c (77870437b74cac631885f657fb54b75b15fa34e6): page
+[19:51:34] translate-c: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:51:34] start c-arr (render c528572376c1)
+[19:51:34] translate-see3: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:51:34] translate-noends: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:51:35] start noends-arr (render 77870437b74c)
+[19:51:50] start see3-arr (render d2e70d2800f6)
+[19:51:50] not yet: c-arr lacks a shader of the guess, taken again
+[19:51:52] translate-c: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:51:53] not yet: noends-arr lacks a shader of the guess, taken again
+[19:52:02] start c-arr (render c528572376c1)
+[19:52:02] not yet: see3-arr lacks a shader of the guess, taken again
+[19:52:05] done translate-c 37.8s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:52:17] taken c-arr 15.8s, counts when the translation has its 44 programs
+[19:52:17] done c-arr 15.8s (2/6)
+[19:52:17] c528572376c1: 1 pictures of the guess count
+[19:52:21] translate-noends: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:52:22] start noends-arr (render 77870437b74c)
+[19:52:27] translate-see3: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:52:31] start see3-arr (render d2e70d2800f6)
+[19:52:33] done translate-noends 65s (3/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:52:33] done translate-see3 65.2s (4/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:52:35] taken noends-arr 13.3s, counts when the translation has its 44 programs
+[19:52:35] done noends-arr 13.3s (5/6)
+[19:52:35] 77870437b74c: 1 pictures of the guess count
+[19:52:38] taken see3-arr 7s, counts when the translation has its 44 programs
+[19:52:38] done see3-arr 7s (6/6)
+[19:52:38] d2e70d2800f6: 1 pictures of the guess count
+[19:52:44] metrics.js: 3 pictures in 3.16 s: /Users/flo/surf-gpu-work/out/0102-veil-band1/metrics.json
+[19:52:46] sheet.js: sheets in 2.4 s
+[19:52:48] lossless.js: 6 pictures (0 as differences) 8.8 -> 3.3 MB (38.0 %), pixels checked, in 0.9 s
+[19:52:48] 6 of 6 ok in 86 s: /Users/flo/surf-gpu-work/out/0102-veil-band1/results.json
