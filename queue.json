@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T19:00:19Z",
- "disk_free_gb": 167,
+ "updated": "2027-01-02T19:00:55Z",
+ "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:00:19Z",
-   "free_gb": 167,
-   "gpu_now": 7,
+   "beat": "2027-01-02T19:00:55Z",
+   "free_gb": 168,
+   "gpu_now": 45,
    "gpu_10min": 32,
    "hold": null
   }
@@ -38,7 +38,7 @@
    "id": "0102-veil-ends2",
    "since": "2027-01-02T18:59:13Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 8,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-veil-stay1",
    "since": "2027-01-02T18:59:42Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 14,
    "total": 38,
    "large": false,
    "exclusive": false,
@@ -71,6 +71,17 @@
    "kind": "pictures",
    "total": 16,
    "pictures": 16,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-lip-read5",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
    "large": false,
    "exclusive": false,
    "needs": [
