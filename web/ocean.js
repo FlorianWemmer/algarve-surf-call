@@ -3576,7 +3576,9 @@ function finish(T,renderer,fine) {
         meter.uniforms.unproject.value.copy(view.projectionMatrixInverse);
         meter.uniforms.upward.value.set(m[1],m[5],m[9],m[13]);
       }
-      meter.uniforms.keep.value=metered && adapt && !cut ? Math.exp(-Math.min(.1,(now-metered)/1000)/adapt) : 0;
+      // In a ride each shot keeps the exposure of its first picture: a meter still easing within the shot stopped
+      // down for the white water that filled Zavial's lead shot, L* 54 to 41 and its sky 63 to 47 in 2 s.
+      meter.uniforms.keep.value=ride ? (cut ? 0 : 1) : metered && adapt && !cut ? Math.exp(-Math.min(.1,(now-metered)/1000)/adapt) : 0;
       metered=now;
       draw(meter,meters[1]);
       develop.uniforms.light.value=meters[1].texture;
