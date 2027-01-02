@@ -5,22 +5,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:45 | 164 GB | 36 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:45 | 164 GB | 28 %, 34 % | working |
 
-## Running (5)
+## Running (6)
 
 - **0102-lip-edge21** 16 of 22, pictures, since 20:40, mac-metal-ae13
 - **0102-power-spread** 12 of 12, shaders, since 20:43, mac-metal-ae13
-- **0102-camera-sweep1** 4 of 4, pictures, since 20:43, mac-metal-ae13
-- **0102-crater-tubesince** 6 of 18, pictures, since 20:44, mac-metal-ae13
-- **0102-veil-check16** 0 of 1, pictures, since 20:44, mac-metal-ae13
+- **0102-camera-sweep1** 4 of 4, shaders, since 20:43, mac-metal-ae13
+- **0102-crater-tubesince** 15 of 18, pictures, since 20:44, mac-metal-ae13
+- **0102-veil-check16** 1 of 1, checks, since 20:44, mac-metal-ae13
+- **0102-white-check9** 0 of 1, pictures, since 20:45, mac-metal-ae13
 
 ## Waiting (4), in order
 
-1. 0102-white-check9: check
-2. 0102-lip-edgefilm21: 6 pictures
-3. 0102-camera-ride1: 21 pictures
-4. 0102-veil-gate15: 48 pictures
+1. 0102-lip-edgefilm21: 6 pictures
+2. 0102-camera-ride1: 21 pictures
+3. 0102-veil-gate15: 48 pictures
+4. 0102-white-slant: 12 pictures
 
 ## Pictures going up
 
