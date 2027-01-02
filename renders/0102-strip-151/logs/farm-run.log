@@ -1,0 +1,60 @@
+[22:25:25] 13 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-151
+[22:25:26] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:25:26] start ta (translate 3e441f1c7bab)
+[22:25:26] start tb (translate caa8f2cb9545)
+[22:25:27] build 3e441f1c7bab (origin/gpu/0102-one-strip-gapa): page
+[22:25:27] build caa8f2cb9545 (origin/gpu/0102-one-strip-gapb): page
+[22:25:28] tb: pictures go on with a guess of 34 programs, each is checked against the translation
+[22:25:28] start along-desk-b (render caa8f2cb9545)
+[22:25:28] ta: pictures go on with a guess of 34 programs, each is checked against the translation
+[22:25:28] start arrifana-phone-a (render 3e441f1c7bab)
+[22:25:28] start arrifana-desk-a (render 3e441f1c7bab)
+[22:25:28] start carrapateira-phone-a (render 3e441f1c7bab)
+[22:25:28] start amado-phone-a (render 3e441f1c7bab)
+[22:25:44] tb: pictures go on with a guess of 66 programs, each is checked against the translation
+[22:25:45] not yet: amado-phone-a lacks a shader of the guess, taken again
+[22:25:45] not yet: arrifana-desk-a lacks a shader of the guess, taken again
+[22:25:45] not yet: along-desk-b lacks a shader of the guess, taken again
+[22:25:45] start along-desk-b (render caa8f2cb9545)
+[22:25:46] not yet: carrapateira-phone-a lacks a shader of the guess, taken again
+[22:25:46] not yet: arrifana-phone-a lacks a shader of the guess, taken again
+[22:25:46] ta: pictures go on with a guess of 66 programs, each is checked against the translation
+[22:25:46] start arrifana-phone-a (render 3e441f1c7bab)
+[22:25:46] start carrapateira-phone-a (render 3e441f1c7bab)
+[22:25:46] start arrifana-desk-a (render 3e441f1c7bab)
+[22:25:46] start amado-phone-a (render 3e441f1c7bab)
+[22:25:58] done tb 30.7s (1/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:25:58] taken along-desk-b 13.1s, counts when the translation has its 45 programs
+[22:25:58] done along-desk-b 13.1s (2/13)
+[22:25:58] caa8f2cb9545: 1 pictures of the guess count
+[22:25:58] start zavial-desk-a (render 3e441f1c7bab)
+[22:25:59] done ta 30.9s (3/13) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:26:05] taken carrapateira-phone-a 18.3s, counts when the translation has its 44 programs
+[22:26:05] done carrapateira-phone-a 18.3s (4/13)
+[22:26:05] 3e441f1c7bab: 1 pictures of the guess count
+[22:26:05] start tonel-phone-a (render 3e441f1c7bab)
+[22:26:05] taken arrifana-phone-a 18.4s, counts when the translation has its 45 programs
+[22:26:05] done arrifana-phone-a 18.4s (5/13)
+[22:26:05] 3e441f1c7bab: 1 pictures of the guess count
+[22:26:05] start zavial-phone-a (render 3e441f1c7bab)
+[22:26:06] taken amado-phone-a 20.1s, counts when the translation has its 45 programs
+[22:26:06] done amado-phone-a 20.1s (6/13)
+[22:26:06] 3e441f1c7bab: 1 pictures of the guess count
+[22:26:06] start castelejo-phone-a (render 3e441f1c7bab)
+[22:26:07] taken arrifana-desk-a 20.4s, counts when the translation has its 46 programs
+[22:26:07] done arrifana-desk-a 20.4s (7/13)
+[22:26:07] 3e441f1c7bab: 1 pictures of the guess count
+[22:26:07] start along-desk-a (render 3e441f1c7bab)
+[22:26:10] taken zavial-desk-a 12.2s, counts when the translation has its 46 programs
+[22:26:10] done zavial-desk-a 12.2s (8/13)
+[22:26:10] 3e441f1c7bab: 1 pictures of the guess count
+[22:26:10] start cordoama-phone-a (render 3e441f1c7bab)
+[22:26:12] done along-desk-a 5s (9/13)
+[22:26:15] done tonel-phone-a 10.1s (10/13)
+[22:26:15] done zavial-phone-a 10.2s (11/13)
+[22:26:16] done castelejo-phone-a 9.2s (12/13)
+[22:26:22] done cordoama-phone-a 11.9s (13/13)
+[22:26:31] metrics.js: 11 pictures in 7.76 s: /Users/flo/surf-gpu-work/out/0102-strip-151/metrics.json
+[22:26:39] sheet.js: sheets in 7.4 s
+[22:26:48] lossless.js: 22 pictures (0 as differences) 21.7 -> 3.4 MB (15.7 %), pixels checked, in 8.4 s
+[22:26:49] 13 of 13 ok in 84 s: /Users/flo/surf-gpu-work/out/0102-strip-151/results.json
