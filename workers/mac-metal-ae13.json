@@ -2,11 +2,11 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:28:04Z",
- "beat": "2027-01-02T11:35:02Z",
- "free_gb": 200,
- "gpu_now": 55,
- "gpu_10min": 51,
- "hold": null,
+ "beat": "2027-01-02T11:35:35Z",
+ "free_gb": 201,
+ "gpu_now": 67,
+ "gpu_10min": 52,
+ "hold": "PAUSE: update of the kit and farm.py",
  "running": [
   {
    "id": "0102-foam-edge-check",
@@ -30,7 +30,7 @@
    "id": "0102-lip-slab4",
    "since": "2027-01-02T11:34:08Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 19,
    "total": 40,
    "large": false,
    "exclusive": false
@@ -38,8 +38,8 @@
   {
    "id": "0102-closeout-above",
    "since": "2027-01-02T11:34:09Z",
-   "stage": "pictures",
-   "done": 4,
+   "stage": "commit",
+   "done": 6,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -47,13 +47,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-camera-try4",
-   "up": 49,
-   "parts": 58
-  },
-  {
    "id": "0102-crater-switch",
-   "up": 0,
+   "up": 2,
    "parts": 15
   },
   {
