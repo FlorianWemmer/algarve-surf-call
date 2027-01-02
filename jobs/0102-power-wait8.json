@@ -1,0 +1,173 @@
+{
+ "note": "power: waiting columns and the light through the lip in one build",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tnow",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "twait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "keep": true
+  },
+  {
+   "name": "t1-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 1.5,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "out": "t1-now.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "t1-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 1.5,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "out": "t1-wait.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "t2-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.08,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "out": "t2-now.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "t2-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.08,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "out": "t2-wait.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "t3-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.7,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "out": "t3-now.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "t3-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.7,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "out": "t3-wait.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "s2-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.08,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "s2-now.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "s2-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 2.08,
+   "route": "zavial-point?h=15&life=1&fix=187,16,1,2745.5,2.66&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "s2-wait.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "d1-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 0.9,
+   "route": "zavial-point?d=2027-01-03&h=12&life=1&fix=99,0,-1,1188.6,2.77&eye=tube",
+   "clock": "2027-01-03T12:00",
+   "out": "d1-now.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "d1-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 0.9,
+   "route": "zavial-point?d=2027-01-03&h=12&life=1&fix=99,0,-1,1188.6,2.77&eye=tube",
+   "clock": "2027-01-03T12:00",
+   "out": "d1-wait.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "e1-now",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 0.9,
+   "route": "telheiro?d=2026-12-29&h=10&life=1&fix=194,14,1,2524.3,3.45&eye=side",
+   "clock": "2026-12-29T10:00",
+   "out": "e1-now.png",
+   "hide": "riders,people"
+  },
+  {
+   "name": "e1-wait",
+   "build": "origin/gpu/0102-power-hold-meas",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "at": 0.9,
+   "route": "telheiro?d=2026-12-29&h=10&life=1&fix=194,14,1,2524.3,3.45&eye=side",
+   "clock": "2026-12-29T10:00",
+   "out": "e1-wait.png",
+   "hide": "riders,people"
+  }
+ ]
+}
