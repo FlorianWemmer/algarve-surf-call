@@ -1062,13 +1062,17 @@ float uneven1(float x,float period,float seed,float dx){
   float i=floor(x/period), f=x/period-i, a=fract(sin(mod(i+seed,911.)*12.9898)*43758.5453), b=fract(sin(mod(i+1.+seed,911.)*12.9898)*43758.5453);
   return (2.*mix(a,b,f*f*f*(f*(6.*f-15.)+10.))-1.)*smoothstep(3.,5.,period/dx);
 }
-// How much farther the lip reaches there, and how far its edge hangs past the curve's, in H. The edge hangs in lobes of three
-// sizes, round below and pointed between them, which grow as it falls and are gone when it lands. From then on the edge lies
-// evenly deeper, or its round rim would stand out of the water like a hose.
-vec2 lipLobes(float x,float wave,float age,float H,float dx){
-  float falls=smoothstep(.3,.8,age)*(1.-smoothstep(.8,1.,age));
-  return vec2(0.,.08*smoothstep(.85,1.05,age))+falls*vec2(.06*uneven1(x,H,17.*wave,dx)+.02*uneven1(x,.6*H,23.*wave,dx),
-    .10*(2.*abs(uneven1(x,.55*H,29.*wave,dx))-.7)+.045*(2.*abs(uneven1(x,.27*H,37.*wave,dx))-.7)+.025*(2.*abs(uneven1(x,.16*H,41.*wave,dx))-.7));
+// Where the lip differs from the curve, as shares of its way from the crest. x: how much longer it is, y: how far its edge alone hangs
+// past the curve's, z: how far it lies across its fall, ahead and up. Seen along the wave only z shows. Both are uneven in sizes without
+// a common beat, in some stretches of the crest more, in others hardly. Once it has landed the edge lies evenly deeper, or its round
+// rim would stand out of the water like a hose.
+vec3 lipLobes(float x,float wave,float age,float H,float dx){
+  float falls=smoothstep(.26,.5,age)*(1.-smoothstep(.95,1.08,age)), much=.35+.85*smoothstep(-.5,.4,uneven1(x,2.3*H,53.*wave,dx));
+  vec2 uneven=much*(.16*vec2(uneven1(x,1.25*H,29.*wave,dx),uneven1(x,1.1*H,17.*wave,dx))+.24*vec2(uneven1(x,.6*H,37.*wave,.7*dx),uneven1(x,.53*H,23.*wave,.7*dx))
+    +.12*vec2(uneven1(x,.29*H,41.*wave,.6*dx),uneven1(x,.33*H,47.*wave,.6*dx)));
+  // However they add up, the sheet has to keep its form: much shorter, its middle would hang below its edge.
+  uneven*=1.*falls/(1.+8.*abs(uneven));
+  return vec3(uneven.x,.08*smoothstep(.85,1.05,age),uneven.y);
 }
 float ease5(float a,float b,float x){ float t=clamp((x-a)/(b-a),0.,1.); return t*t*t*(t*(6.*t-15.)+10.); }
 // How much of the swept surface shows u heights ahead of the crest at rest. At its ends it is the sea itself.
@@ -1764,10 +1768,11 @@ function waveMaps(T,renderer,uniforms,fine) {
       // No two places throw alike: the lip reaches .06 heights farther or less, and its edge hangs in lobes.
       float x=columnX(float(c),${lipColumns.toFixed(1)}), dx=columnX(float(c)+1.,${lipColumns.toFixed(1)})-x;
       // Spaced by the face of the hour: the height here changes while the lip falls, and the lobes would slide along the edge.
-      vec2 far=lipLobes(x,b.w,b.x,face,dx);
+      vec3 far=lipLobes(x,b.w,b.x,face,dx);
       vec2 width=vec2(.19,.09), apart=clamp((s-more.z)/width,-1.,1.), swing=.5+.5*cos(3.1415927*apart), turn=-1.5707963*sin(3.1415927*apart)/width, from=q.xy-vec2(.1,-.01);
-      q1.xy=q1.xy*(1.+dot(far,swing))+from*dot(far,turn);
-      q.xy+=from*dot(far,swing);
+      float across=far.z*swing.x;
+      q1.xy=q1.xy*(1.+dot(far.xy,swing))+from*dot(far.xy,turn)+vec2(-q1.y,q1.x)*across+vec2(-from.y,from.x)*far.z*turn.x;
+      q.xy+=from*dot(far.xy,swing)+vec2(-from.y,from.x)*across;
       gl_FragColor=upper>.5 ? vec4(b.y*q1.y,b.y*q1.x*e.z,rests) : vec4(a.x+b.y*q.y,a.y+b.y*e.z*q.x,b.y*q.zw);
     }`);
   // Where the landed lip goes into the water, in the plane of each column. Rows:
@@ -2092,13 +2097,25 @@ function breaker(T,wide,outline,fine) {
     for (let c=0;c<columns;c++) {
       corners.set([2*c/wide-1,1+r,u],3*(r*columns+c));
       spacing.set([2/wide,rate],2*(r*columns+c));
-      if (c<columns-1 && r<rows-1 && r!==edge) { const a=r*columns+c; index.push(a,a+columns,a+1,a+1,a+columns,a+columns+1); }
     }
   }
+  // The rows beside the lip's edge come last, the underside first.
+  const beside=Math.ceil(edge/4), late=r=>r>edge && r<=edge+beside ? 1 : r<edge && r>=edge-beside ? 2 : 0;
+  for (const r of Array.from({length:rows-1},(_,r)=>r).filter(r=>r!==edge).sort((a,b)=>late(a)-late(b) || a-b))
+    for (let a=r*columns;a<(r+1)*columns-1;a++) index.push(a,a+columns,a+1,a+1,a+columns,a+columns+1);
   const shape=new T.BufferGeometry();
   shape.setAttribute('position',new T.BufferAttribute(corners,3));
   shape.setAttribute('spacing',new T.BufferAttribute(spacing,2));
   shape.setIndex(new T.BufferAttribute(new Uint32Array(index),1));
+  // body and rim: all but those rows, and only those. They share its numbers.
+  const split=index.length-12*beside*wide;
+  [shape.body,shape.rim]=[[0,split],[split,index.length-split]].map(range=>{
+    const part=new T.BufferGeometry();
+    for (const name of ['position','spacing']) part.setAttribute(name,shape.attributes[name]);
+    part.setIndex(shape.index);
+    part.setDrawRange(...range);
+    return part;
+  });
   return shape;
 }
 
@@ -4132,7 +4149,7 @@ void main(){
 #ifndef JET
   // lipThin: 1 in the thin water of the lip, as thick as it is from side to side there. Its edge is round, once there is one: before
   // the throw the same line lies on the thick crest of a standing wave. It gets thin slowly, or the lip's light begins in a dark tip.
-  float lipH=max(.5,face*crest.w), toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05+lipH*(1.-smoothstep(-1.2,.4,-follows.x-4.))), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/lipH));
+  float lipH=max(.5,face*crest.w), toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05+lipH*(1.-smoothstep(-1.2,.4,-follows.x-4.))), lipThin=clamp(follows.y,0.,1.)*(1.-smoothstep(.14,.34,lipDepth/lipH));
   float drawn=smoothstep(.20,.55,abs(swellNormal.z))*(1.-smoothstep(12.,45.,r))
     *smoothstep(.3,1.2,face*crest.w);
   vec2 u=unfoldedRest, ux=unfoldedX, uy=unfoldedY;
@@ -4790,6 +4807,8 @@ void main(){
       c=mix(c,bubblesRGB*(.80+.2*torn.z),torn.x);
     }
   }
+  // At the round of the edge one pixel spans much of the curve, and there it is taken for the edge.
+  float clear=0., onePixel=min(.15,fwidth(tube.w)/max(.5,H));
   // The falling lip turns milky toward its edge, over an uneven width and in faint streaks along its fall, some
   // ten times longer than wide. In the landed one the white of the splash takes over. Texture sizes are set by hand, so it may branch.
   float since=-follows.x-4., falls=smoothstep(.3,.95,since)*(1.-smoothstep(1.05,1.5,since)), rimAt=toTip/max(.5,H);
@@ -4797,14 +4816,24 @@ void main(){
     float rimPixel=max(length(dFdx(world)),length(dFdy(world)));
     vec2 rim=vec2(rest.x+.06*(grainAt(vec2(1.3*rest.x,.6*tube.w),1.3*rimPixel)-.5),tube.w);
     float lobes=.6*grainAt(vec2(1.1*rest.x,7.5+.8*tube.w),1.1*rimPixel)+.4*grainAt(vec2(4.3*rim.x,19.5+2.*tube.w),4.3*rimPixel);
-    float threads=.25*grainAt(rim*vec2(9.,.8),9.*rimPixel)+.35*grainAt(rim*vec2(23.,2.1)+5.,23.*rimPixel)+.4*grainAt(rim*vec2(47.,5.)+11.,47.*rimPixel);
+    float strands=.5*grainAt(rim*vec2(9.,.8),9.*rimPixel)+.5*grainAt(rim*vec2(23.,2.1)+5.,23.*rimPixel), threads=.6*strands+.4*grainAt(rim*vec2(47.,5.)+11.,47.*rimPixel);
     // Torn in places, whole and clear between them: stretches of a few metres with finer and finer gaps, so that none has a side.
     float torn=smoothstep(.30,.70,.45*grainAt(vec2(.55*rest.x,71.5),.55*rimPixel)+.30*grainAt(vec2(2.1*rim.x,57.5+.3*tube.w),2.1*rimPixel)+.25*grainAt(vec2(6.7*rim.x,91.5+.6*tube.w),6.7*rimPixel));
-    float milk=mix(.10,1.,torn)*(.5*exp(-rimAt/mix(.05,.22,smoothstep(.35,.7,lobes)))+.9*exp(-rimAt/mix(.004,.035,smoothstep(.35,.7,threads))));
+    // The edge itself runs out clear, and the wall of the tube shows through: the white threads reach farther than the water between them,
+    // and where there is little white it ends nearly even. That grows with the fall and closes as the lip comes down. Only
+    // where the sheet is thin, or one would look into it.
+    float runs=smoothstep(.3,.9,since)*(1.-smoothstep(.84,.97,since)), ends=runs*(.012+.033*(1.-smoothstep(.07,.14,lipDepth/lipH))*mix(.12,smoothstep(.36,.58,1.-strands),torn)), soft=max(.01+.04*runs,2.*rimPixel/max(.5,H)), solid=clamp((rimAt-onePixel-ends)/soft,0.,1.);
+    clear=(1.-solid*solid*(3.-2.*solid)*mix(solid,1.,solid))*clamp(follows.y,0.,1.)*smoothstep(0.,.1,runs);
+    // Inside the sheet nothing shows.
+    if(rimAt<.2 && runs>.1 && dot(swellNormal,v)<0.) clear=1.;
+    float within=max(0.,rimAt-ends);
+    // The bright line along it comes and goes, wider and narrower.
+    float line=smoothstep(.39,.58,.6*grainAt(vec2(.9*rest.x,33.5),.9*rimPixel)+.4*grainAt(vec2(3.1*rest.x,45.5),3.1*rimPixel));
+    float milk=mix(.10,1.,torn)*(.5*exp(-within/mix(.05,.22,smoothstep(.35,.7,lobes)))+mix(.55,.9,line)*exp(-within/mix(.004,.035,smoothstep(.35,.7,threads))));
     // Single threads run down the whole lip.
     milk+=.12*smoothstep(.55,.85,grainAt(vec2(10.*rest.x,.22*tube.w+83.),10.*rimPixel))*(1.-smoothstep(.2,.8,rimAt));
     vec3 rimRGB=.95*foamLight(normalize(swellNormal+vec3(0.,2.5,0.)),sunDir,directSun,foamSun(directSun,shade,1.),1.);
-    c=mix(c,rimRGB,foamHides(falls*milk*mix(.95,.25+1.5*smoothstep(.3,.75,threads),smoothstep(0.,.06,rimAt))));
+    c=mix(c,rimRGB,foamHides(falls*milk*mix(.95,.25+1.5*smoothstep(.3,.75,threads),smoothstep(0.,.06,within))));
   }
 #endif
   c*=1.-.03*diffuseShade;
@@ -4812,6 +4841,8 @@ void main(){
   float alpha=mix(smoothstep(.03,.34,column),1.,shoal);
 #ifndef JET
   alpha=1.-(1.-clamp(fresnel,0.,1.))*(1.-alpha);
+  alpha*=1.-clear;
+  if(clear>.95) discard;
 #endif
 #ifdef JET
   vec2 rim=jetWater.xy*vec2(1.,2.5);
@@ -10072,11 +10103,11 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }));
   sea.frustumCulled = false;
   const seaGrid={dense:true,
-    take(grid) { deepSea.geometry=sea.geometry=grid; lipCaster.geometry=lipMesh.geometry=grid.breaker; },
+    take(grid) { deepSea.geometry=sea.geometry=grid; lipCaster.geometry=grid.breaker; lipMesh.geometry=grid.breaker.body; lipRim.geometry=grid.breaker.rim; },
     suit(r) { seaGrid.take(grids[seaGrid.dense && r<(sea.geometry===grids[0] ? 46 : 38) ? 0 : 1]); },
     lighten() {
       seaGrid.dense=false;
-      for (const g of grids) { g.breaker.dispose(); g.dispose(); }
+      for (const g of grids) { for (const part of [g.breaker.body,g.breaker.rim,g.breaker,g]) part.dispose(); }
       grids[0]=null;
       seaGrid.take(grids[1]=seaMesh(...seaGrids.slow));
     }};
@@ -10165,13 +10196,17 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
   Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},sweptLight:{value:null},thrownColumns:{value:null},drawnPlaces:{value:null},tracedPlaces:{value:null},metPlaces:{value:null},outlineNet:{value:outline?.net}});
   uniforms.throws={value:null};
-  const lipMesh=new T.Mesh(sea.geometry.breaker,sea.material);
+  const lipMesh=new T.Mesh(sea.geometry.breaker.body,sea.material), lipRim=new T.Mesh(sea.geometry.breaker.rim,sea.material);
   lipMesh.frustumCulled=false;
   lipMesh.renderOrder=.45;
   waterGroup.add(lipMesh);
   const film=finish(T,renderer,volume);
   const puffs=whitewater(T,uniforms,{columns:volume ? 620 : 320,rows:volume ? 40 : 24,clumps:volume ? 6000 : 3200});
-  lipMesh.name='lip';
+  lipMesh.name=lipRim.name='lip';
+  // The edge runs out clear. It is drawn once everything is there that can lie behind it: sea, sky and land.
+  lipRim.frustumCulled=false;
+  lipRim.renderOrder=3.2;
+  waterGroup.add(lipRim);
   puffs.name='whitewater';
   sea.name='sea';
   deepSea.name='deep sea';
@@ -10345,7 +10380,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     fragmentShader:'void main(){gl_FragColor=vec4(1.);}'}));
   swellCaster.frustumCulled=false;
   // The lip's own shadow: of the breaking wave only what does not lie on the sea.
-  const lipCaster=new T.Mesh(lipMesh.geometry,new T.ShaderMaterial({
+  const lipCaster=new T.Mesh(sea.geometry.breaker,new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,colorWrite:false,polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:3,
     vertexShader:sweptShader+laneShader+`
       uniform highp sampler2D sweptLight;`+acrossShader+`
@@ -10944,7 +10979,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       camera.updateMatrixWorld();
       if (S.overview && !idle) { $('toCoast').hidden=fitted; overview.draw(w,h,view.r); }
       if (S.overview ? !idle : swellMap.on) overview.swell(w,h,view,S.overview,moving);
-      lipCaster.visible=lipMesh.visible=uniforms.face.value>1 && uniforms.lipAny.value>0 && uniforms.incidence.value.y>=.3;
+      lipCaster.visible=lipMesh.visible=lipRim.visible=uniforms.face.value>1 && uniforms.lipAny.value>0 && uniforms.incidence.value.y>=.3;
       puffs.visible=uniforms.face.value>.35 && camera.position.lengthSq()<260*260;
       surf.spray.visible=uniforms.face.value>.25;
       uniforms.cloudSteps.value=budget<800000 ? 3 : 5;
