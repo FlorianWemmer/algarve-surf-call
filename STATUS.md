@@ -1,39 +1,40 @@
 # Render farm
 
-Written 2027-01-02 13:11 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:12 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:11 | 178 GB | 19 %, 40 % | PAUSE: update of farm.py, about two minutes |
+| mac-metal-ae13 | metal | 2027-01-02 12:49 | 13:12 | 178 GB | 89 %, 44 % | PAUSE: update of farm.py, about two minutes |
 
 ## Running (1)
 
-- **0102-foam-through-trace** 23 of 25, pictures, since 13:04, mac-metal-ae13, exclusive
+- **0102-foam-through-trace** 24 of 25, pictures, since 13:04, mac-metal-ae13, exclusive
 
-## Waiting (15), in order
+## Waiting (18), in order
 
-1. 0102-crater-one1: 4 pictures
-2. 0102-foam-lumps2: 20 pictures
-3. 0102-foam-through-check2: check
-4. 0102-foam-through-film2: 8 pictures
-5. 0102-foam-through-gate2: 72 pictures LARGE
-6. 0102-one-sheet-cut3: other
-7. 0102-one-sheet-eye3: 6 pictures
-8. 0102-sealight-q3: 3 pictures
-9. 0102-sealight-q4: 4 pictures
-10. 0102-shade-a1: 15 pictures
-11. 0102-strip-cut1: other
-12. 0102-strip-second: 3 pictures
-13. 0102-veil-t2: 20 pictures
-14. 0102-wedge-one-main-fp: 15 pictures
-15. 0102-wedge-one-today-fp: 15 pictures
+1. 000-0102-strip-cut1: other
+2. 000-0102-strip-second: 4 pictures
+3. 0102-crater-one1: 4 pictures
+4. 0102-foam-lumps2: 20 pictures
+5. 0102-foam-through-check2: check
+6. 0102-foam-through-film2: 8 pictures
+7. 0102-foam-through-gate2: 72 pictures LARGE
+8. 0102-one-sheet-cut3: other
+9. 0102-one-sheet-eye3: 6 pictures
+10. 0102-sealight-q3: 3 pictures
+11. 0102-sealight-q4: 4 pictures
+12. 0102-sealight-w1: 4 pictures
+13. 0102-shade-a1: 15 pictures
+14. 0102-strip-cut1: other
+15. 0102-strip-second: 3 pictures
+16. 0102-veil-t2: 20 pictures
+17. 0102-wedge-one-main-fp: 15 pictures
+18. 0102-wedge-one-today-fp: 15 pictures
 
 ## Pictures going up
 
-- 0102-farm-crater5: 17 of 21 parts
-- 0102-closeout-check6: 0 of 1 parts
-- 0102-lip-slabclose: 0 of 38 parts
+- 0102-lip-slabclose: 19 of 38 parts
 - 0102-foam-through2: 0 of 141 parts
 - 0102-one-sheet-cut1: 0 of 10 parts
 - 0102-veil-base: 0 of 2 parts

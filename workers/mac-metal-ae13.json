@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T13:11:32Z",
+ "beat": "2027-01-02T13:12:04Z",
  "free_gb": 178,
- "gpu_now": 19,
- "gpu_10min": 40,
+ "gpu_now": 89,
+ "gpu_10min": 44,
  "hold": "PAUSE: update of farm.py, about two minutes",
  "running": [
   {
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 23,
+   "done": 24,
    "total": 25,
    "large": false,
    "exclusive": true
@@ -20,18 +20,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-farm-crater5",
-   "up": 17,
-   "parts": 21
-  },
-  {
-   "id": "0102-closeout-check6",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-lip-slabclose",
-   "up": 0,
+   "up": 19,
    "parts": 38
   },
   {

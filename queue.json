@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:11:32Z",
+ "updated": "2027-01-02T13:12:04Z",
  "disk_free_gb": 178,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:11:32Z",
+   "beat": "2027-01-02T13:12:04Z",
    "free_gb": 178,
-   "gpu_now": 19,
-   "gpu_10min": 40,
+   "gpu_now": 89,
+   "gpu_10min": 44,
    "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-foam-through-trace",
    "since": "2027-01-02T13:04:49Z",
    "stage": "pictures",
-   "done": 23,
+   "done": 24,
    "total": 25,
    "large": false,
    "exclusive": true,
@@ -26,6 +26,28 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0102-strip-cut1",
+   "kind": "other",
+   "total": 3,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "000-0102-strip-second",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-crater-one1",
    "kind": "pictures",
@@ -126,6 +148,17 @@
    ]
   },
   {
+   "id": "0102-sealight-w1",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-shade-a1",
    "kind": "pictures",
    "total": 16,
@@ -194,20 +227,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-farm-crater5",
-   "up": 17,
-   "parts": 21,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-closeout-check6",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-lip-slabclose",
-   "up": 0,
+   "up": 19,
    "parts": 38,
    "worker": "mac-metal-ae13"
   },
@@ -486,7 +507,8 @@
    "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout ok",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "b17dbda24af34aaccc27b34f8f75040256cf1d76",
    "id": "0102-closeout-check6"
   },
   {
@@ -498,7 +520,8 @@
    "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 12.5 s",
    "failed": null,
    "parts": 21,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "88c32d4a2dcce44dba8a9c28dd688dcfd31152b0",
    "id": "0102-farm-crater5"
   },
   {
