@@ -1,0 +1,43 @@
+{
+ "note": "Strip: numbers across the strip",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tl",
+   "build": "origin/gpu/0102-one-strip-inl",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-inl",
+   "name": "inl",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.33,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "out": "inl.png"
+  },
+  {
+   "type": "translate",
+   "name": "tm",
+   "build": "origin/gpu/0102-one-strip-inm",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-inm",
+   "name": "inm",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.33,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "out": "inm.png"
+  }
+ ]
+}
