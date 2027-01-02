@@ -1,24 +1,24 @@
 # Sunday 3 January 2027
 
-Call forecast, last updated 2027-01-02 22:09. Confidence high.
+Call forecast, last updated 2027-01-02 22:59. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
 | Swell offshore | 2.9 m, 12 s, NW (316°) | 2.7 m, 12 s, NW (315°) | 2.4 m, 11 s, NW (314°) |
-| Wind at Sagres | 21 km/h NW, gusts 39 | 20 km/h NW, gusts 39 | 17 km/h NW, gusts 36 |
+| Wind at Sagres | 21 km/h NW, gusts 39 | 19 km/h NW, gusts 37 | 17 km/h NW, gusts 35 |
 
 Tide: low 05:15 (1.4 m), high 11:25 (2.6 m), low 17:35 (1.4 m), high 23:50 (2.8 m). Light 07:49–17:29. Water 16 °C.
 
 ## Our call
 
 - **Beginner:** Meia Praia 08–10h, 9.2/10, 0.5 m. Knee to waist, clean, light NW offshore. Mid tide, rising. Too full after 10:00. Or Mareta 08–10h (9.1), Burgau 08–10h (7.6).
-  - Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.2 m, or the surface is blown out (onshore wind 24 km/h or more).
+  - Check from the sand: switch to Mareta if sets are under 0.3 m or over 1.2 m, or the surface is blown out (onshore wind 23 km/h or more).
   - Plan B: Mareta 14:00 to 16:00, 7.9/10.
-- **Advanced:** Cabanas Velhas 08–10h, 6.8/10, 1.2 m. Chest high, clean, moderate NW offshore. Solid, lip may throw. Mid tide, rising. Too full after 10:00. Or Arrifana 14–16h (5.5), Barranco 08–10h (4.8).
+- **Advanced:** Cabanas Velhas 08–10h, 6.8/10, 1.2 m. Chest high, clean, moderate NW offshore. Solid, lip may throw. Mid tide, rising. Too full after 10:00. Or Arrifana 14–16h (5.7), Barranco 08–10h (4.8).
   - Check from the sand: switch to Arrifana if sets are under 0.8 m or over 2.3 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.
-  - Plan B: Arrifana 14:00 to 16:00, 5.5/10.
+  - Plan B: Arrifana 14:00 to 16:00, 5.7/10.
 - **Expert:** Zavial point 08–10h, 8.6/10, 2.4 m. Overhead, clean, moderate NW offshore. Heavy, lip likely throws. Mid tide, rising. Too full after 10:00. Or Zavial 11–16h (5.5), Arrifana 08–10h (3.8).
   - Check from the sand: switch to Zavial if sets are under 1.3 m or over 3.5 m, the surface is messy or worse (onshore wind 19 km/h or more), or 8 in 10 sets or more close out.
   - Plan B: Zavial 11:00 to 16:00, 5.5/10.
