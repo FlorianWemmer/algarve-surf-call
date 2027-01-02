@@ -1576,9 +1576,9 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
   if(on<=0.) return p;
   float s=sweptPlace(u), old=smoothstep(0.,.4,w.age), under=smoothstep(0.,.3,u);
   // Between the crest and the wall it goes straight through the wave. The curve itself leads around the lip's edge there.
-  vec3 top=sweptPoint(w,mix(s,min(s,sweptPlace(0.)),old*(1.-under))), wall=sweptPoint(w,max(s,outlineTip()+.28));
+  vec3 top=sweptPoint(w,mix(s,min(s,sweptPlace(0.)),old)), wall=sweptPoint(w,mix(s,max(s,outlineTip()+.28),old));
   passed=on*old*under;
-  return mix(p,mix(top,wall,old*under),on);
+  return mix(p,mix(top,wall,under),on);
 }`;
 
 // Pictures of the wave for gpu/surf.js and gpu/lip.js, the throw line, and the foam memory of the bay.
