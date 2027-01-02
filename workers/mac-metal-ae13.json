@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T21:06:00Z",
+ "beat": "2027-01-02T21:06:39Z",
  "free_gb": 161,
- "gpu_now": 65,
- "gpu_10min": 42,
+ "gpu_now": 75,
+ "gpu_10min": 43,
  "hold": null,
  "running": [
   {
@@ -20,7 +20,7 @@
   {
    "id": "000-0102-strip-131",
    "since": "2027-01-02T21:02:46Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 13,
    "total": 13,
    "large": false,
@@ -30,7 +30,7 @@
    "id": "0102-white-closes2",
    "since": "2027-01-02T21:03:00Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 14,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-white-closes3",
    "since": "2027-01-02T21:03:18Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 8,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -48,8 +48,17 @@
    "id": "0102-veil-layer3",
    "since": "2027-01-02T21:05:25Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 13,
    "total": 28,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-check-975cab85",
+   "since": "2027-01-02T21:06:23Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   }

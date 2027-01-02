@@ -5,20 +5,20 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:06 | 161 GB | 65 %, 42 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 21:06 | 161 GB | 75 %, 43 % | working |
 
-## Running (5)
+## Running (6)
 
 - **0102-camera-sweep6** 7 of 7, shaders, since 21:01, mac-metal-ae13
-- **000-0102-strip-131** 13 of 13, pictures, since 21:02, mac-metal-ae13
-- **0102-white-closes2** 12 of 14, pictures, since 21:03, mac-metal-ae13
-- **0102-white-closes3** 6 of 8, pictures, since 21:03, mac-metal-ae13
-- **0102-veil-layer3** 0 of 28, pictures, since 21:05, mac-metal-ae13
+- **000-0102-strip-131** 13 of 13, shaders, since 21:02, mac-metal-ae13
+- **0102-white-closes2** 14 of 14, pictures, since 21:03, mac-metal-ae13
+- **0102-white-closes3** 8 of 8, pictures, since 21:03, mac-metal-ae13
+- **0102-veil-layer3** 13 of 28, pictures, since 21:05, mac-metal-ae13
+- **0102-crater-check-975cab85** 0 of 1, pictures, since 21:06, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (1), in order
 
-1. 0102-crater-check-975cab85: check
-2. 0102-lip-edgefinal26: 14 pictures
+1. 0102-lip-edgefinal27: 14 pictures
 
 ## Pictures going up
 
@@ -28,6 +28,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-lip-edgefinal26 | 01-02 21:06 | 0 s | withdrawn before it started | not yet |
 | 0102-white-closes | 01-02 21:05 | 2 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 15.0 s | numbers, pictures here |
 | 0102-crater-bandsum | 01-02 21:05 | 98 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 13.8 s | numbers, pictures here |
 | 0102-strip-130 | 01-02 21:03 | 101 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s | numbers, pictures here |
@@ -37,4 +38,3 @@ All up.
 | 0102-veil-band4 | 01-02 21:00 | 68 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 5.5 s | numbers, pictures here |
 | 0102-lip-edgefinal25 | 01-02 21:00 | 13 s | run.js rc=2, no results.json: run.js: unknown build: a925dbf1ac8ab9b6d477f2c64ada658eb196bfa4 | yes |
 | 0102-camera-clash1 | 01-02 21:00 | 46 s | 48/48 ok, JOBS 5, adapter apple/metal-3, render mean 3.1 s | numbers, pictures here |
-| 0102-camera-sweep5 | 01-02 20:59 | 3 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 24.7 s | numbers, pictures here |
