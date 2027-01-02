@@ -5,22 +5,25 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:39 | 166 GB | 1 %, 46 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:39 | 165 GB | 75 %, 49 % | working |
 
-## Running (2)
+## Running (4)
 
-- **000-0102-strip-39** 4 of 4, pictures, since 15:38, mac-metal-ae13
-- **0102-strip-holes8** 1 of 16, pictures, since 15:38, mac-metal-ae13
+- **0102-strip-holes8** 16 of 16, pictures, since 15:38, mac-metal-ae13
+- **0102-crater-meet3** 0 of 6, pictures, since 15:39, mac-metal-ae13
+- **0102-sealight-cut1** 1 of 18, pictures, since 15:39, mac-metal-ae13
+- **0102-sealight-cut2** 0 of 11, pictures, since 15:39, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 000-0102-white-end3: 60 pictures
 
 ## Pictures going up
 
 - 000-0102-strip-36: 0 of 1 parts
 - 000-0102-white-endlook2: 0 of 1 parts
 - 000-0102-strip-37: 0 of 1 parts
+- 000-0102-strip-39: 0 of 1 parts
 - 0102-smooth-move3: 57 of 82 parts
 - 0102-striplip-solid: 0 of 2 parts
 - 0102-one-ledge1: 0 of 1 parts
@@ -109,6 +112,7 @@ Nothing.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-strip-39 | 01-02 15:39 | 23 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 4.2 s | not yet |
 | 0102-veil-real6 | 01-02 15:38 | 37 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 13.9 s | not yet |
 | 0102-veil-check5 | 01-02 15:38 | 39 s | check: gpu/0102-veil-main ok | not yet |
 | 0102-crater-open1 | 01-02 15:38 | 47 s | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s | not yet |
@@ -118,4 +122,3 @@ Nothing.
 | 000-0102-strip-37 | 01-02 15:37 | 46 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s | not yet |
 | 000-0102-white-endlook2 | 01-02 15:37 | 53 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.5 s | not yet |
 | 000-0102-strip-36 | 01-02 15:36 | 2 s | run.js rc=2, no results.json: run.js: unknown build: origin/gpu/0102-one-strip-rows | not yet |
-| 0102-crater-eyes4 | 01-02 15:36 | 4 min | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 28.5 s | not yet |
