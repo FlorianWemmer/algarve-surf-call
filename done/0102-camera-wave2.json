@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T12:30:44Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 144,
+ "ok": 12,
+ "total": 12,
+ "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 16.9 s",
+ "failed": null,
+ "parts": 14,
+ "uploaded": false
+}
