@@ -1,0 +1,6 @@
+{"defaults":{"build":["origin/gpu/0102-closeout-mbase","origin/gpu/0102-closeout-meas"],"size":"1280x720","raw":"only","film":{"frames":40,"step":150,"keep":true},"timeout":600},
+ "jobs":[
+  {"name":"beliche","route":"beliche?h=12&pose=1.45,3","clock":"2026-12-31T12:00","at":-12.5,"out":"above/beliche.png"},
+  {"name":"tonel","route":"tonel?h=12&pose=1.45,3","clock":"2026-12-31T12:00","at":-11,"out":"above/tonel.png"},
+  {"name":"amado","route":"amado?h=12&pose=1.45,3","clock":"2026-12-31T12:00","at":-11,"out":"above/amado.png"},
+  {"name":"rocha","route":"praia-da-rocha?h=11&pose=1.45,1.6","clock":"2026-12-31T11:00","at":-3,"out":"above/rocha.png"}]}
