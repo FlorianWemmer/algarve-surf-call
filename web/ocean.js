@@ -1486,6 +1486,13 @@ float rollerAt(float x,float distance,float band,vec4 here){
         +dot(max(texture2D(profileRoller,vec2(u,(.5+clamp(fromB/${shoreStep.toFixed(1)},0.,${(profileSize-1).toFixed(1)}))/${profileRows.toFixed(1)})),here*step(distance+.01,fromB)),w*b)
            *mix(1.,step(0.,fromB),smoothstep(0.,2.,distance-fromB));
 }
+// The share breaking at a distance inside the bank, as sampleProfile() gives it for the bore and for breaking again.
+float rollerBefore(float x,float distance,float group){
+  float high=clamp(16.*(group-1.),0.,4.);
+  vec2 uv=vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},(.5+clamp(distance/${shoreStep.toFixed(1)},0.,${(profileSize-1).toFixed(1)}))/${profileRows.toFixed(1)});
+  return max(0.,1.-high)*rollerAt(x,distance,clamp(4.*group,1.,4.),texture2D(profileRoller,uv))
+    +dot(texture2D(profileRoller,uv+vec2(0.,${profileSize.toFixed(1)}/${profileRows.toFixed(1)})),bandWeights(high));
+}
 vec4 sampleProfile(float x,float distance,float group,float offshore){
   // Clamp within each texture page so offshore samples never read
   // the final, dry row of the preceding page.
@@ -1599,11 +1606,12 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   // Where the white water has died down and the wave breaks again further in, on an inner bar or on the
   // sand, it breaks as the slope there makes it, whatever it did on the bank (below).
   float fresh=0.;
+  // Only where it had died down: 3 or 8 m before, under .1 to .3. A bore still breaking keeps running in as one,
+  // also where its share steps up again, as at Zavial's point, where the transects mixed along the beach (blendRollers())
+  // break 30 to 60 m apart and drop out where they run dry (Florian, 1 Jan 2027).
   if(inside>0. && db<-8.){
-    float before=bank-d-3., high=clamp(16.*(group-1.),0.,4.);
-    vec2 uv=vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},(.5+clamp(before/${shoreStep.toFixed(1)},0.,${(profileSize-1).toFixed(1)}))/${profileRows.toFixed(1)});
-    fresh=smoothstep(.05,.35,activeRoller-beach*(max(0.,1.-high)*rollerAt(x,before,clamp(4.*group,1.,4.),texture2D(profileRoller,uv))
-      +dot(texture2D(profileRoller,uv+vec2(0.,${profileSize.toFixed(1)}/${profileRows.toFixed(1)})),bandWeights(high))));
+    float near=rollerBefore(x,bank-d-3.,group);
+    fresh=smoothstep(.05,.35,activeRoller-beach*near)*(1.-smoothstep(.1,.3,beach*min(near,rollerBefore(x,bank-d-8.,group))));
   }
   float breaking=activeRoller*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float peak = cos(phase), slope = sin(phase);
