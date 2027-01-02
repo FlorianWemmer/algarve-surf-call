@@ -1,29 +1,19 @@
 {
- "updated": "2027-01-02T16:55:06Z",
+ "updated": "2027-01-02T16:55:46Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:55:06Z",
+   "beat": "2027-01-02T16:55:46Z",
    "free_gb": 159,
-   "gpu_now": 8,
-   "gpu_10min": 34,
-   "hold": null
+   "gpu_now": 0,
+   "gpu_10min": 36,
+   "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
  "running": [
-  {
-   "id": "0102-power-strips1",
-   "since": "2027-01-02T16:48:53Z",
-   "stage": "shaders",
-   "done": 13,
-   "total": 13,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
   {
    "id": "0102-white-flicker3",
    "since": "2027-01-02T16:51:06Z",
@@ -47,7 +37,7 @@
   {
    "id": "0102-veil-last10",
    "since": "2027-01-02T16:53:30Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 11,
    "total": 11,
    "large": false,
@@ -58,7 +48,7 @@
    "id": "0102-smooth-foot2",
    "since": "2027-01-02T16:54:19Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 7,
    "large": false,
    "exclusive": false,
@@ -67,31 +57,29 @@
   {
    "id": "0102-crater-trystrip2",
    "since": "2027-01-02T16:54:39Z",
+   "stage": "commit",
+   "done": 7,
+   "total": 7,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-white-big2",
+   "since": "2027-01-02T16:55:37Z",
    "stage": "pictures",
    "done": 0,
-   "total": 7,
+   "total": 12,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
-  {
-   "id": "0102-white-big2",
-   "kind": "pictures",
-   "total": 12,
-   "pictures": 8,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  }
- ],
+ "waiting": [],
  "uploading": [
   {
    "id": "0102-smooth-rows1",
-   "up": 0,
+   "up": 23,
    "parts": 68,
    "worker": "mac-metal-ae13"
   },
@@ -762,6 +750,12 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-power-strips1",
+   "up": 0,
+   "parts": 2,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "c2-check",
    "up": 0,
    "parts": 1,
@@ -769,6 +763,18 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T16:55:34Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 400,
+   "ok": 13,
+   "total": 13,
+   "result": "13/13 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "id": "0102-power-strips1"
+  },
   {
    "at": "2027-01-02T16:54:18Z",
    "worker": "mac-metal-ae13",
@@ -1242,18 +1248,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-veil-check9"
-  },
-  {
-   "at": "2027-01-02T16:35:04Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 412,
-   "ok": 27,
-   "total": 27,
-   "result": "27/27 ok, JOBS 5, adapter apple/metal-3, render mean 15.5 s",
-   "failed": null,
-   "parts": 81,
-   "uploaded": false,
-   "id": "0102-white-flicker1"
   }
  ]
 }
