@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:26:45Z",
- "disk_free_gb": 139,
+ "updated": "2027-01-02T00:27:23Z",
+ "disk_free_gb": 141,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:26:45Z",
-   "free_gb": 139,
-   "gpu_now": 31,
-   "gpu_10min": 65,
+   "beat": "2027-01-02T00:27:23Z",
+   "free_gb": 141,
+   "gpu_now": 32,
+   "gpu_10min": 63,
    "hold": null
   }
  ],
@@ -17,20 +17,10 @@
   {
    "id": "000-2236-cinema-barrels-m2235",
    "since": "2027-01-02T00:08:30Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 12,
    "total": 12,
    "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0-1-0018-early-g",
-   "since": "2027-01-02T00:17:12Z",
-   "stage": "commit",
-   "done": 78,
-   "total": 78,
-   "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
@@ -68,25 +58,24 @@
    "id": "000-0010-rise-main-gate",
    "since": "2027-01-02T00:26:17Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 30,
    "total": 61,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0-0-002620-xl-reform-zm",
+   "since": "2027-01-02T00:26:52Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0-0-002620-xl-reform-zm",
-   "kind": "other",
-   "total": 1,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
   {
    "id": "000-0026-aerial-ship",
    "kind": "pictures",
@@ -187,8 +176,27 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0-1-0018-early-g",
+   "up": 4,
+   "parts": 28,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T00:26:52Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 580,
+   "ok": 78,
+   "total": 78,
+   "result": "78/78 ok, JOBS 6, adapter apple/metal-3, render mean 6.1 s",
+   "failed": null,
+   "parts": 28,
+   "uploaded": false,
+   "id": "000-0-1-0018-early-g"
+  },
   {
    "at": "2027-01-02T00:26:16Z",
    "worker": "mac-metal-ae13",
@@ -695,19 +703,6 @@
    "uploaded": true,
    "commit": "f1dab736734c1ca988aaa30d75ba989485201ced",
    "id": "000-0-1-2331-reform-split"
-  },
-  {
-   "at": "2027-01-01T23:39:58Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 466,
-   "ok": 146,
-   "total": 146,
-   "result": "146/146 ok, JOBS 6, adapter apple/metal-3, render mean 5.4 s",
-   "failed": null,
-   "parts": 14,
-   "uploaded": true,
-   "commit": "00c16b4f963557636d020f0553443107bb493d1e",
-   "id": "000-0-1-2330-lcol-main"
   }
  ]
 }
