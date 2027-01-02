@@ -1,0 +1,4 @@
+[19:35:16] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-facecheck
+[19:35:16] start auto-translate-0102-camera-face (translate 6eeef193016d)
+[19:35:42] done auto-translate-0102-camera-face 25.3s (1/1) [shaders.json of this commit is not what its GLSL translates to]
+[19:35:42] 1 of 1 ok in 26 s: /Users/flo/surf-gpu-work/out/0102-camera-facecheck/results.json

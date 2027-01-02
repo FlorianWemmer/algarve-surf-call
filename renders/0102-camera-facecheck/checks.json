@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-camera-face",
+   "commit": "6eeef193016d5dd34f94868dfa0fdf2b5964ab7d",
+   "translated": true,
+   "shaders_commit": "5bf202a53f19a437847466cede1ba5ca5a565f97",
+   "programs": 60,
+   "compile_check": {
+    "ok": true,
+    "seconds": 45.9,
+    "log": "logs/compile_check-0102-camera-face.log",
+    "said": "All 6 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 67.5,
+    "log": "logs/ocean_check-0102-camera-face.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}
