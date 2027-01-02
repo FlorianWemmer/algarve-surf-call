@@ -2576,8 +2576,9 @@ vec4 alongCrest(vec2 at,float rate){
             far=lip ? (q/.3-1.)*back : (q-.3)/.7*front;
             onSwept(n,s,at,on);
             vec2 from=at.zw;
-            for(int k=0;k<3;k++){
-              s+=(far*D-(lip ? at.z-from.x : at.w-from.y))/max(.05,length(on.xy));
+            // The curve runs about 5 D per s, but turns on the spot at the lip's edge: a step there must not leap up the wave.
+            for(int k=0;k<4;k++){
+              s+=(far*D-(lip ? at.z-from.x : at.w-from.y))/max(2.5*D,length(on.xy));
               s=lip ? clamp(s,.05,outlineTip()) : clamp(s,l.x,.999);
               onSwept(n,s,at,on);
             }
