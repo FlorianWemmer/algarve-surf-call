@@ -1,0 +1,61 @@
+[22:16:57] 19 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-limit4
+[22:16:57] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:16:57] start translate-fix2 (translate 2debe0f016b4)
+[22:16:58] build 2debe0f016b4 (2debe0f016b41861dd8aba9b83a200ee14d23672): page
+[22:16:59] translate-fix2: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:16:59] start fix2-arr9 (render 2debe0f016b4)
+[22:16:59] start fix2-arr11 (render 2debe0f016b4)
+[22:16:59] start fix2-arrp10 (render 2debe0f016b4)
+[22:16:59] start fix2-zbe8 (render 2debe0f016b4)
+[22:16:59] start fix2-cab16 (render 2debe0f016b4)
+[22:17:12] not yet: fix2-arr11 lacks a shader of the guess, taken again
+[22:17:13] not yet: fix2-arr9 lacks a shader of the guess, taken again
+[22:17:14] not yet: fix2-cab16 lacks a shader of the guess, taken again
+[22:17:15] not yet: fix2-arrp10 lacks a shader of the guess, taken again
+[22:17:16] not yet: fix2-zbe8 lacks a shader of the guess, taken again
+[22:17:20] translate-fix2: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:17:25] start fix2-zbe8 (render 2debe0f016b4)
+[22:17:26] start fix2-arrp10 (render 2debe0f016b4)
+[22:17:30] done translate-fix2 31.6s (1/19) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:17:49] taken fix2-zbe8 23.1s, counts when the translation has its 49 programs
+[22:17:49] done fix2-zbe8 23.1s (2/19)
+[22:17:49] 2debe0f016b4: 1 pictures of the guess count
+[22:17:49] taken fix2-arrp10 23.1s, counts when the translation has its 49 programs
+[22:17:49] done fix2-arrp10 23.1s (3/19)
+[22:17:49] 2debe0f016b4: 1 pictures of the guess count
+[22:17:50] start fix2-arr9 (render 2debe0f016b4)
+[22:17:51] start fix2-cab16 (render 2debe0f016b4)
+[22:18:04] done fix2-arr9 14s (4/19)
+[22:18:05] start fix2-ing17 (render 2debe0f016b4)
+[22:18:05] done fix2-cab16 14.5s (5/19)
+[22:18:06] start fix2-arr11 (render 2debe0f016b4)
+[22:18:18] done fix2-arr11 12.1s (6/19)
+[22:18:18] done fix2-ing17 12.9s (7/19)
+[22:18:19] start fix2-meia1 (render 2debe0f016b4)
+[22:18:19] start fix2-meia4 (render 2debe0f016b4)
+[22:18:25] done fix2-meia1 6s (8/19)
+[22:18:25] start fix2-bel8 (render 2debe0f016b4)
+[22:18:26] done fix2-meia4 6.8s (9/19)
+[22:18:26] start fix2-meia2 (render 2debe0f016b4)
+[22:18:33] done fix2-meia2 6.4s (10/19)
+[22:18:33] start fix2-luz2 (render 2debe0f016b4)
+[22:18:34] done fix2-bel8 9s (11/19)
+[22:18:35] start fix2-mos2 (render 2debe0f016b4)
+[22:18:38] done fix2-luz2 5.1s (12/19)
+[22:18:39] start fix2-cor3.7 (render 2debe0f016b4)
+[22:18:40] start fix2-salema05 (render 2debe0f016b4)
+[22:18:41] done fix2-mos2 6.2s (13/19)
+[22:18:42] start fix2-cor4.15 (render 2debe0f016b4)
+[22:18:47] done fix2-salema05 7.1s (14/19)
+[22:18:47] start fix2-cor4.6 (render 2debe0f016b4)
+[22:18:47] done fix2-cor3.7 7.9s (15/19)
+[22:18:48] start fix2-bordeira4 (render 2debe0f016b4)
+[22:18:49] done fix2-cor4.15 7.8s (16/19)
+[22:18:50] start fix2-luz4 (render 2debe0f016b4)
+[22:18:53] done fix2-cor4.6 6.8s (17/19)
+[22:18:56] done fix2-bordeira4 8.2s (18/19)
+[22:18:58] done fix2-luz4 7.6s (19/19)
+[22:19:07] metrics.js: 18 pictures in 7.4 s: /Users/flo/surf-gpu-work/out/0102-veil-limit4/metrics.json
+[22:19:11] sheet.js: sheets in 3.7 s
+[22:19:13] lossless.js: 14 pictures (0 as differences) 19.2 -> 7.1 MB (37.1 %), pixels checked, in 1.1 s
+[22:19:13] 19 of 19 ok in 137 s: /Users/flo/surf-gpu-work/out/0102-veil-limit4/results.json
