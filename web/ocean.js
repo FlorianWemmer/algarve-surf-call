@@ -10094,16 +10094,17 @@ function makeRider(T,scene,sea,camera,volume) {
     const flown=(lip.t-.35)*lipUnit(lip);
     return 1.6*smooth(lip.w,.02,.15)*smooth(flown,-.1,.15)*smooth(flown-passed,0,.1)*smooth(passed,-1.5,-1.1)*(1-smooth(passed,.5,1.2));
   }
-  // When the lip of a wave reaches an age, along the crest, worked out every 2.5 m where somebody asks. Infinity: none comes down there.
+  // When the lip of a wave reaches an age, along the crest, worked out every 2.5 m where somebody asks. Infinity: none comes down there
+  // or right beside it, where its edge is still drawn.
   function lipAlong(wave,age) {
     const at=crestTime(wave), kept=new Map(), timeAt=i=>{
       if (!kept.has(i)) {
-        const x=2.5*i, lip=throwAt(x,wave,at), unit=lip ? lipTime(lip.P)*Math.sqrt(Math.max(.1,lip.H)/9.81) : 0;
-        kept.set(i,lip && throwAt(x,wave,at+(.5-lip.t)*unit)?.w>.4 ? at+(age-lip.t)*unit : Infinity);
+        const x=2.5*i, lip=throwAt(x,wave,at), unit=lip ? lipUnit(lip) : 0;
+        kept.set(i,{time:at+(age-lip?.t)*unit,falls:!!lip && [age,.5].some(t=>throwAt(x,wave,at+(t-lip.t)*unit)?.w>.4)});
       }
       return kept.get(i);
-    };
-    return x=>{ const i=Math.floor(x/2.5), u=x/2.5-i, a=timeAt(i), b=timeAt(i+1); return Number.isFinite(a+b) ? lerp(a,b,u) : u<.5 ? a : b; };
+    }, near=i=>[0,-1,1].some(j=>timeAt(i+j).falls) ? timeAt(i).time : Infinity;
+    return x=>{ const i=Math.floor(x/2.5), u=x/2.5-i, a=near(i), b=near(i+1); return Number.isFinite(a+b) ? lerp(a,b,u) : u<.5 ? a : b; };
   }
   // Duck dive, dt seconds from the crest. Also sets dive and pushes anchor and angles when the lip hits.
   function divePose(dt,section,skill,length) {
@@ -10438,10 +10439,10 @@ function makeRider(T,scene,sea,camera,volume) {
     return plan;
   }
   // A turn as it is shown. Rides are planned by the white of the crest, but a lip comes down before its crest is white: for a rider a place is broken
-  // from this age of its lip on, when the crest begins to hang over. A ride the lip would hit starts where it still has room, up to `sooner` seconds
-  // before its plan, or it is left out. The throw of a wave takes milliseconds to work out, so a ride asks for it only when it is near. The answer
-  // depends on the plan alone: any jump in time finds the same scene.
-  const broken=.2, sooner=6;
+  // from this age of its lip on, when the crest begins to hang over. A ride the lip would hit starts where it still has room, `further` metres along
+  // and up to `sooner` seconds before its plan, or it is left out. The throw of a wave takes milliseconds to work out, so a ride asks for it only
+  // when it is near. The answer depends on the plan alone: any jump in time finds the same scene.
+  const broken=.2, sooner=6, further=[0,2.5,5,7.5,10,15,20];
   let asPlanned=false;
   function shown(route,plan,turn) {
     if (turn.shown!==undefined) return turn.shown;
@@ -10452,12 +10453,12 @@ function makeRider(T,scene,sea,camera,volume) {
       const led=shown(route,plan,beside.turn), t=led===beside.turn ? turn : led && tryOn(route,led,base,beside.k);
       return keep(t===turn || fits(t) ? t : null);
     }
-    const falls=lipAlong(wave,broken), last=line.points.length-1;
-    if (!line.points.some((p,i)=>i%2===0 && falls(centre+p.x)<turn.pops+line.time*i/last)) return keep(turn);
+    const falls=lipAlong(wave,broken), clear=t=>{ for (let s=0;s<=t.line.time;s+=.1) if (falls(onWave(t,s).x)<t.pops+s) return false; return true; };
+    if (clear(turn)) return keep(turn);
     const front={time:x=>Math.min(turn.front.time(x),falls(centre+x)-zero)};
-    for (const further of [0,5,10]) {
-      const x=spot.x+further*spot.way, time=front.time(x), t=Number.isFinite(time) ? turnOn(route,wave,zero,front,{...spot,x,time},base,sea.omega.value/sea.k.value) : null;
-      if (fits(t)) return keep(t);
+    for (const metres of further) {
+      const x=spot.x+metres*spot.way, time=front.time(x), t=Number.isFinite(time) ? turnOn(route,wave,zero,front,{...spot,x,time},base,sea.omega.value/sea.k.value) : null;
+      if (fits(t) && clear(t)) return keep(t);
     }
     return keep(null);
   }
