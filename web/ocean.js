@@ -4134,26 +4134,41 @@ function* refineCliffs(vertices,indices,step,n,samples,fine,schist) {
   }
 }
 
-// Returns height(x,z), the top of the mesh there or -Infinity. step is the cell size of its index.
+// Returns height(x,z), the top of the mesh there or -Infinity. step is the cell size of its index: the triangles of all
+// cells lie one after another in `lists`, those of cell k from starts[k] to starts[k+1].
 function* indexHeights(geometry,step) {
-  const p=geometry.attributes.position.array, t=geometry.index.array;
-  const cell=v=>Math.floor(v/step), named=(x,z)=>(x+4096)*8192+z+4096, bins=new Map();
-  for (let i=0;i<t.length;i+=3) {
-    if (i%7500===0) yield;
-    const a=3*t[i], b=3*t[i+1], c=3*t[i+2];
-    const right=cell(Math.max(p[a],p[b],p[c])), high=cell(Math.max(p[a+2],p[b+2],p[c+2]));
-    for (let x=cell(Math.min(p[a],p[b],p[c]));x<=right;x++) {
-      for (let z=cell(Math.min(p[a+2],p[b+2],p[c+2]));z<=high;z++) {
-        const key=named(x,z), bin=bins.get(key);
-        if (bin) bin.push(i); else bins.set(key,[i]);
+  const p=Float64Array.from(geometry.attributes.position.array), t=Uint32Array.from(geometry.index.array), cell=v=>Math.floor(v/step);
+  if (!t.length) return ()=>-Infinity;
+  let west=Infinity, east=-Infinity, north=Infinity, south=-Infinity;
+  for (const i of t) {
+    west=Math.min(west,p[3*i]); east=Math.max(east,p[3*i]);
+    north=Math.min(north,p[3*i+2]); south=Math.max(south,p[3*i+2]);
+  }
+  const left=cell(west), top=cell(north), columns=cell(east)-left+1, rows=cell(south)-top+1, starts=new Uint32Array(columns*rows+2);
+  let lists=null;
+  yield;
+  // First count, then fill: starts runs one cell ahead and has moved into place at the end.
+  for (const fill of [false,true]) {
+    for (let i=0;i<t.length;i+=3) {
+      if (i%15000===0) yield;
+      const a=3*t[i], b=3*t[i+1], c=3*t[i+2];
+      const from=cell(Math.min(p[a],p[b],p[c]))-left, to=cell(Math.max(p[a],p[b],p[c]))-left, low=cell(Math.min(p[a+2],p[b+2],p[c+2]))-top, high=cell(Math.max(p[a+2],p[b+2],p[c+2]))-top;
+      for (let z=low;z<=high;z++) for (let k=z*columns+from;k<=z*columns+to;k++) {
+        if (fill) lists[starts[k+1]++]=i;
+        else starts[k+2]++;
       }
     }
+    if (fill) break;
+    for (let k=2;k<starts.length;k++) starts[k]+=starts[k-1];
+    lists=new Uint32Array(starts[starts.length-1]);
   }
   return (x,z)=>{
+    const column=cell(x)-left, row=cell(z)-top;
     let y=-Infinity;
-    const bin=bins.get(named(cell(x),cell(z)));
-    if (bin) for (const i of bin) {
-      const a=3*t[i], b=3*t[i+1], c=3*t[i+2];
+    if (!(column>=0 && column<columns && row>=0 && row<rows)) return y;
+    const k=row*columns+column, end=starts[k+1];
+    for (let n=starts[k];n<end;n++) {
+      const i=lists[n], a=3*t[i], b=3*t[i+1], c=3*t[i+2];
       const u=p[b]-p[a], v=p[b+2]-p[a+2], w=p[c]-p[a], q=p[c+2]-p[a+2];
       const d=u*q-v*w;
       if (Math.abs(d)<1e-9) continue;

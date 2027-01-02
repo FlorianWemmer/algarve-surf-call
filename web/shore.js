@@ -214,9 +214,15 @@ function stays(base,from,to) {
 // Where somebody and the car are at this moment, in metres in the scene on land and in the frame of the water grid from the
 // first stroke to the last. `dress` runs from the clothes to the closed suit, `carry` from the roof of the car to under the
 // arm, `free` is how far the paddler can dive on his own.
+// The last moment is kept: the street and the surfer ask for the same one in every picture.
 function tripAt(trip,clock) {
-  const t=roundTime(trip,clock), {spans,starts,stall,hand,base}=trip, name=visitStages.findLast(k=>t>=starts[k]), u=t-starts[name], length=spans[name];
-  const ease=(a,b)=>softly(u,a,b), car={...stall,kind:ownKind(trip.n),roll:0,gate:0,moving:false};
+  const t=roundTime(trip,clock);
+  if (trip.last?.t!==t) trip.last={t,...momentOf(trip,t)};
+  return trip.last;
+}
+function momentOf(trip,t) {
+  const {spans,starts,stall,hand,base}=trip, name=visitStages.findLast(k=>t>=starts[k]), u=t-starts[name], length=spans[name];
+  const ease=(a,b)=>softly(u,a,b), car={...stall,kind:ownKind(trip.n),roll:0,gate:0,moving:false,kept:trip.parked??={}};
   const person={u,walked:0,stride:0,dress:1,carry:1,...trip.gear,yaw:stall.yaw};
   const foot=(way,speed,side=1.1+.6*hand)=>{
     const s=metresAfter(u,way.length,speed,1.6), end=strideTime(way.length,speed,1.6);
@@ -229,14 +235,14 @@ function tripAt(trip,clock) {
     case 'gone': return {name,car:null,person:null};
     case 'drive': {
       const s=trip.paced.arrive.metres(8.5*u);
-      Object.assign(car,trip.arrive.at(s,1.3),{roll:s,moving:u<length-.2,brake:trip.paced.arrive.braking(s)});
+      Object.assign(car,trip.arrive.at(s,1.3),{kept:undefined,roll:s,moving:u<length-.2,brake:trip.paced.arrive.braking(s)});
       return {name,car,person:null};
     }
     case 'away': {
       const back=strideTime(trip.reverse.length,2,1.2), reverses=u<back+1.2;
       const s=reverses ? metresAfter(u,trip.reverse.length,2,1.2) : trip.paced.depart.metres(8.5*(u-back-1.2));
-      if (reverses) { Object.assign(car,trip.reverse.at(s),{roll:-s,moving:true,backwards:u<back}); car.yaw+=Math.PI; }
-      else Object.assign(car,trip.depart.at(s,1.3),{roll:s,moving:true,brake:trip.paced.depart.braking(s)});
+      if (reverses) { Object.assign(car,trip.reverse.at(s),{kept:undefined,roll:-s,moving:true,backwards:u<back}); car.yaw+=Math.PI; }
+      else Object.assign(car,trip.depart.at(s,1.3),{kept:undefined,roll:s,moving:true,brake:trip.paced.depart.braking(s)});
       return {name,car,person:null};
     }
     case 'alight': case 'board': {
