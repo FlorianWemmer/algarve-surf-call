@@ -1,0 +1,125 @@
+{
+ "note": "Strip: inputs held in range at the lip's rim",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tnow",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "theld",
+   "build": "origin/gpu/0102-one-strip-range-inputs",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "name": "now-tonel",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.36,
+   "film": {
+    "frames": 4,
+    "step": 40,
+    "keep": true
+   },
+   "out": "film/now-tonel.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "name": "now-arrifana",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "arrifana?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "film": {
+    "frames": 4,
+    "step": 40,
+    "keep": true
+   },
+   "out": "film/now-arrifana.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "name": "now-zavial",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "film": {
+    "frames": 4,
+    "step": 40,
+    "keep": true
+   },
+   "out": "film/now-zavial.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "name": "held-tonel",
+   "build": "origin/gpu/0102-one-strip-range-inputs",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.36,
+   "film": {
+    "frames": 4,
+    "step": 40,
+    "keep": true
+   },
+   "out": "film/held-tonel.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "name": "held-arrifana",
+   "build": "origin/gpu/0102-one-strip-range-inputs",
+   "route": "arrifana?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "film": {
+    "frames": 4,
+    "step": 40,
+    "keep": true
+   },
+   "out": "film/held-arrifana.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "name": "held-zavial",
+   "build": "origin/gpu/0102-one-strip-range-inputs",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "film": {
+    "frames": 4,
+    "step": 40,
+    "keep": true
+   },
+   "out": "film/held-zavial.png"
+  }
+ ]
+}
