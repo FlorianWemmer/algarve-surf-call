@@ -1,0 +1,98 @@
+{
+ "note": "White water: who adds which flicker. main, heap, heap with shade, all three",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 125,
+   "step": 40,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "af5388b13bb6556b6808836b86f8c0808682d141",
+   "keep": true,
+   "name": "translate-heap"
+  },
+  {
+   "type": "translate",
+   "build": "0d108b04502cdfdbb6606703ef651bc6fe96025a",
+   "keep": true,
+   "name": "translate-shade"
+  },
+  {
+   "type": "translate",
+   "build": "3adc70ced7f8f6022a3069b9f2c19e1124928773",
+   "keep": true,
+   "name": "translate-all"
+  },
+  {
+   "build": "7bd76a27f14cd256b4e1eaeb25bbbf308e1057a9",
+   "name": "main-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 0.9,
+   "out": "main/rocha.png"
+  },
+  {
+   "build": "af5388b13bb6556b6808836b86f8c0808682d141",
+   "name": "heap-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 0.9,
+   "out": "heap/rocha.png"
+  },
+  {
+   "build": "0d108b04502cdfdbb6606703ef651bc6fe96025a",
+   "name": "shade-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 0.9,
+   "out": "shade/rocha.png"
+  },
+  {
+   "build": "3adc70ced7f8f6022a3069b9f2c19e1124928773",
+   "name": "all-rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": 0.9,
+   "out": "all/rocha.png"
+  },
+  {
+   "build": "7bd76a27f14cd256b4e1eaeb25bbbf308e1057a9",
+   "name": "main-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 0.9,
+   "out": "main/amado.png"
+  },
+  {
+   "build": "af5388b13bb6556b6808836b86f8c0808682d141",
+   "name": "heap-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 0.9,
+   "out": "heap/amado.png"
+  },
+  {
+   "build": "0d108b04502cdfdbb6606703ef651bc6fe96025a",
+   "name": "shade-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 0.9,
+   "out": "shade/amado.png"
+  },
+  {
+   "build": "3adc70ced7f8f6022a3069b9f2c19e1124928773",
+   "name": "all-amado",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:30",
+   "at": 0.9,
+   "out": "all/amado.png"
+  }
+ ]
+}
