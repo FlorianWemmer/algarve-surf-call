@@ -2,32 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T11:10:41Z",
+ "beat": "2027-01-02T11:11:16Z",
  "free_gb": 106,
- "gpu_now": 5,
- "gpu_10min": 48,
+ "gpu_now": 12,
+ "gpu_10min": 46,
  "hold": "PAUSE: update of the kit and farm.py",
- "running": [
-  {
-   "id": "0102-wedge-check-crater",
-   "since": "2027-01-02T11:06:48Z",
-   "stage": "pictures",
-   "done": 104,
-   "total": 104,
-   "large": true,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
-   "id": "0102-camera-try1",
+   "id": "0102-wedge-check-crater",
    "up": 0,
-   "parts": 11
-  },
-  {
-   "id": "0102-lip-slab1",
-   "up": 0,
-   "parts": 7
+   "parts": 34
   }
  ],
  "upload_trouble": null
