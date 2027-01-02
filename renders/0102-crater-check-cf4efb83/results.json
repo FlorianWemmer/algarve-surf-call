@@ -1,0 +1,88 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T19:42:19.795Z",
+ "finished": "2027-01-02T19:44:08.634Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98"
+ },
+ "builds": {
+  "cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab": {
+   "sha": "cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab",
+   "names": [
+    "origin/gpu/0102-crater-check-cf4efb83"
+   ],
+   "dir": "research/lab/render/cache/wt/cf4efb83c124",
+   "base": null,
+   "build_s": null,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "auto-translate-0102-crater-check-cf4efb83",
+   "type": "translate",
+   "build": "origin/gpu/0102-crater-check-cf4efb83",
+   "sha": "cf4efb83c124c4ae12e3a0360f1a9357dd0b60ab",
+   "out": "auto-translate-0102-crater-check-cf4efb83.json",
+   "ok": true,
+   "seconds": 89.6,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "auto-translate-0102-crater-check-cf4efb83.json"
+   ],
+   "sha256": "adefa52eedb9e59e9b942f92ea9cd0bd18a1a7126a40e46c4b54e68a4ba24b89",
+   "committed_sha256": "3b2c1bb76d5eda86b572a01b1d41a8d859a029d7b91ee4283f52b83cd9b093a9",
+   "same_as_commit": false,
+   "source": "3c4d775542ac6d32",
+   "committed_source": "c40471e2b33eec73",
+   "programs": 59,
+   "added": 25,
+   "removed": 26,
+   "kept": false,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to"
+   ],
+   "tail": [
+    "59 programs, 1115 parts, 988 KB"
+   ],
+   "wall_s": 108.6,
+   "waited_s": 0.2
+  }
+ ]
+}
