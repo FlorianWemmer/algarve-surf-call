@@ -1,0 +1,98 @@
+[20:07:20] 22 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-sealight-side7
+[20:07:20] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:07:20] start shaders-origin-gpu-0102-one-body-meas6 (translate 61f18ff3a2c7)
+[20:07:20] start shaders-origin-gpu-0102-sealight-m7-after (translate ec74ca7b3708)
+[20:07:21] build ec74ca7b3708 (origin/gpu/0102-sealight-m7-after): page
+[20:07:22] shaders-origin-gpu-0102-one-body-meas6: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:07:22] start zs2-before (render 61f18ff3a2c7)
+[20:07:22] start zt2-before (render 61f18ff3a2c7)
+[20:07:22] start ztm-before (render 61f18ff3a2c7)
+[20:07:22] start ton-before (render 61f18ff3a2c7)
+[20:07:22] start tons-before (render 61f18ff3a2c7)
+[20:07:22] shaders-origin-gpu-0102-sealight-m7-after: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:07:32] not yet: tons-before lacks a shader of the guess, taken again
+[20:07:32] start zs2-after (render ec74ca7b3708)
+[20:07:32] not yet: zs2-before lacks a shader of the guess, taken again
+[20:07:32] start zt2-after (render ec74ca7b3708)
+[20:07:32] not yet: zt2-before lacks a shader of the guess, taken again
+[20:07:32] start ztm-after (render ec74ca7b3708)
+[20:07:32] shaders-origin-gpu-0102-one-body-meas6: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:07:32] not yet: ton-before lacks a shader of the guess, taken again
+[20:07:32] start ton-before (render 61f18ff3a2c7)
+[20:07:33] not yet: ztm-before lacks a shader of the guess, taken again
+[20:07:33] start ztm-before (render 61f18ff3a2c7)
+[20:07:39] not yet: ztm-after lacks a shader of the guess, taken again
+[20:07:39] start zt2-before (render 61f18ff3a2c7)
+[20:07:39] not yet: zt2-after lacks a shader of the guess, taken again
+[20:07:39] start zs2-before (render 61f18ff3a2c7)
+[20:07:39] taken ton-before 6.8s, counts when the translation has its 44 programs
+[20:07:39] start tons-before (render 61f18ff3a2c7)
+[20:07:40] not yet: zs2-after lacks a shader of the guess, taken again
+[20:07:40] start arr-before (render 61f18ff3a2c7)
+[20:07:40] taken ztm-before 7.2s, counts when the translation has its 44 programs
+[20:07:40] start cloud-before (render 61f18ff3a2c7)
+[20:07:41] taken tons-before 2.1s, counts when the translation has its 44 programs
+[20:07:41] start zs1.5-before (render 61f18ff3a2c7)
+[20:07:42] taken cloud-before 2.1s, counts when the translation has its 44 programs
+[20:07:42] start zs1.8-before (render 61f18ff3a2c7)
+[20:07:43] taken zs1.5-before 2.1s, counts when the translation has its 44 programs
+[20:07:43] start zs2.4-before (render 61f18ff3a2c7)
+[20:07:44] done shaders-origin-gpu-0102-one-body-meas6 23s (1/22) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:07:44] done ton-before 6.8s (2/22)
+[20:07:44] done ztm-before 7.2s (3/22)
+[20:07:44] done tons-before 2.1s (4/22)
+[20:07:44] done cloud-before 2.1s (5/22)
+[20:07:44] done zs1.5-before 2.1s (6/22)
+[20:07:44] 61f18ff3a2c7: 5 pictures of the guess count
+[20:07:45] taken zs1.8-before 2.3s, counts when the translation has its 44 programs
+[20:07:45] done zs1.8-before 2.3s (7/22)
+[20:07:45] 61f18ff3a2c7: 1 pictures of the guess count
+[20:07:46] taken zt2-before 7s, counts when the translation has its 44 programs
+[20:07:46] done zt2-before 7s (8/22)
+[20:07:46] 61f18ff3a2c7: 1 pictures of the guess count
+[20:07:46] taken zs2.4-before 2.8s, counts when the translation has its 44 programs
+[20:07:46] done zs2.4-before 2.8s (9/22)
+[20:07:46] 61f18ff3a2c7: 1 pictures of the guess count
+[20:07:46] taken arr-before 6.8s, counts when the translation has its 44 programs
+[20:07:46] done arr-before 6.8s (10/22)
+[20:07:46] 61f18ff3a2c7: 1 pictures of the guess count
+[20:07:48] taken zs2-before 8.9s, counts when the translation has its 44 programs
+[20:07:48] done zs2-before 8.9s (11/22)
+[20:07:48] 61f18ff3a2c7: 1 pictures of the guess count
+[20:07:51] shaders-origin-gpu-0102-sealight-m7-after: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:07:51] start zs2-after (render ec74ca7b3708)
+[20:07:51] start zt2-after (render ec74ca7b3708)
+[20:07:51] start ztm-after (render ec74ca7b3708)
+[20:07:51] start ton-after (render ec74ca7b3708)
+[20:07:51] start tons-after (render ec74ca7b3708)
+[20:08:00] taken tons-after 8.2s, counts when the translation has its 44 programs
+[20:08:00] start arr-after (render ec74ca7b3708)
+[20:08:01] taken zs2-after 9.5s, counts when the translation has its 44 programs
+[20:08:01] start cloud-after (render ec74ca7b3708)
+[20:08:01] taken ztm-after 9.8s, counts when the translation has its 44 programs
+[20:08:01] start zs1.5-after (render ec74ca7b3708)
+[20:08:01] taken ton-after 9.8s, counts when the translation has its 44 programs
+[20:08:01] start zs1.8-after (render ec74ca7b3708)
+[20:08:03] taken zt2-after 11.5s, counts when the translation has its 44 programs
+[20:08:03] start zs2.4-after (render ec74ca7b3708)
+[20:08:03] taken arr-after 3.4s, counts when the translation has its 44 programs
+[20:08:04] taken cloud-after 2.9s, counts when the translation has its 44 programs
+[20:08:04] taken zs1.5-after 3s, counts when the translation has its 44 programs
+[20:08:04] taken zs1.8-after 3.1s, counts when the translation has its 44 programs
+[20:08:05] done shaders-origin-gpu-0102-sealight-m7-after 44s (12/22) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:08:05] done tons-after 8.2s (13/22)
+[20:08:05] done zs2-after 9.5s (14/22)
+[20:08:05] done ztm-after 9.8s (15/22)
+[20:08:05] done ton-after 9.8s (16/22)
+[20:08:05] done zt2-after 11.5s (17/22)
+[20:08:05] done arr-after 3.4s (18/22)
+[20:08:05] done cloud-after 2.9s (19/22)
+[20:08:05] done zs1.5-after 3s (20/22)
+[20:08:05] done zs1.8-after 3.1s (21/22)
+[20:08:05] ec74ca7b3708: 9 pictures of the guess count
+[20:08:05] taken zs2.4-after 2.5s, counts when the translation has its 44 programs
+[20:08:05] done zs2.4-after 2.5s (22/22)
+[20:08:05] ec74ca7b3708: 1 pictures of the guess count
+[20:08:06] metrics.js: 20 pictures in 0.6 s: /Users/flo/surf-gpu-work/out/000-sealight-side7/metrics.json
+[20:08:07] sheet.js: sheets in 1.0 s
+[20:08:07] 22 of 22 ok in 48 s: /Users/flo/surf-gpu-work/out/000-sealight-side7/results.json
