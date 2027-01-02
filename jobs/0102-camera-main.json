@@ -1,0 +1,7 @@
+{"defaults":{"build":"origin/gpu/0102-camera-meas","size":"390x844","dpr":2,"raw":"only","clock":"2026-12-31T11:00","timeout":600},
+"jobs":[
+{"name":"arrifana","route":"arrifana?film=1&log=1","film":{"frames":300,"step":100},"out":"main/arrifana.png"},
+{"name":"zavial-beach","route":"zavial-beach?film=1&log=1","film":{"frames":300,"step":100},"out":"main/zavial-beach.png"},
+{"name":"amado","route":"amado?film=1&log=1","film":{"frames":300,"step":100},"out":"main/amado.png"},
+{"name":"survey","route":"arrifana?film=1&log=1&survey=24","film":{"frames":26,"step":100},"out":"main/survey.png"}],
+"note":"The film on main with numbers per frame, and the rides of two rounds of the coast"}
