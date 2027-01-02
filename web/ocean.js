@@ -12569,7 +12569,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
       animate(dt);
       const take=cinema.on ? cinema.step(dt) : null;
       if (take) view=seenBy(take);
-      tuneResolution(ms-previous,take?.shot);
+      if (!S.held) tuneResolution(ms-previous,take?.shot);
       previous = ms;
       dirty = false;
       const w = canvas.clientWidth, h = canvas.clientHeight;

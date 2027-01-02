@@ -153,6 +153,9 @@ function reelLip(ride,front) {
 function reelWaves(stage) {
   const rides=stage.rides(), throwing=stage.throwing(rides.map(r=>r.turn.wave)), fronts=new Map(throwing.map(w=>[w.wave,w.front]));
   const all=rides.map(ride=>{ const lip=reelLip(ride,fronts.get(ride.turn.wave) ?? []); return {...ride,lip,worth:reelWorth(ride,stage.crest),score:ride.score+(lip ? 8*Math.min(1,(lip[1]-lip[0])/1.5) : 0)}; }).sort((a,b)=>b.score-a.score);
+  const note=r=>({kind:r.who.kind,s:+r.time.toFixed(1),worth:+r.worth.toFixed(1),score:+r.score.toFixed(1),lip:!!r.lip,end:r.end,n:r.who.n});
+  globalThis.reelNote={found:all.length,lying:all.filter(r=>r.who.kind==='body').length,top:all.slice(0,8).map(note)};
+  if (reelWord('lying')) all.splice(0,all.length,...all.filter(r=>r.who.kind==='body'));
   const [first]=all, second=all.find(r=>r.who!==first.who && Math.abs(r.pops-first.pops)>20), two=[first,second].filter(Boolean);
   return {rides:two,barrels:throwing.filter(w=>!two.some(r=>r.turn.wave===w.wave)).map(reelPeel).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,4)};
 }
@@ -175,10 +178,12 @@ const reelFrames=[['arrive','waiting'],['along','shore'],['cliff','waiting'],['a
 // The order of the shots at one beach: the place, a wave, its people or the place again, and on to the next beach after
 // half a minute. Every round along the coast has other shots, other light and another wave.
 const reelRound=turn=>turn+Math.floor(turn/reelPlaces.length);
+const reelWord=name=>new URLSearchParams(globalThis.location?.hash.split('?')[1]).get(name);
 function reelAt(set,turn) {
   turn=reelRound(turn);
   const side=turn%2 ? 1 : -1, [before,after]=reelFrames[turn%5].map(name=>({name,length:name==='shore' ? 4.5 : 8,fade:1100,at:reelViews[name](set,side)})).map(shot=>shot.at ? [shot] : []);
   const ride=set.rides[set.rides.length>1 ? Math.floor(turn/reelPlaces.length)%2 : 0];
+  if (ride && reelWord('ride')) return reelRide(ride,turn);
   // Where the film has no ride before a lip it shows a wave that throws by itself, and two where it has no ride at all.
   const barrels=ride?.lip ? [] : (set.barrels ?? []).slice(0,ride ? 1 : 2);
   const empty=barrels.flatMap((peel,i)=>reelBarrel(set,peel,['channel','barrel'][(turn+i)%2]));
@@ -246,6 +251,7 @@ function direct(stage) {
       set=stage.go(id,height,period,reelLights[reelRound(turn)%reelLights.length]);
       Object.assign(set,{crest:stage.crest},still ? {rides:[],barrels:[]} : reelWaves(stage));
       shots=reelAt(set,turn);
+      if (globalThis.reelNote) console.warn('LIPAT '+JSON.stringify({...globalThis.reelNote,turn,beach:id,picked:set.rides.map(r=>[r.who.kind,+r.time.toFixed(1),+r.worth.toFixed(1),!!r.lip,+r.pops.toFixed(1)]),shots:shots.map(s=>[s.name,+s.length.toFixed(1),s.ride?.who.kind ?? ''])}));
       if (shots.length || tried>=reelPlaces.length) break;
       turn++;
     }
@@ -337,7 +343,7 @@ function direct(stage) {
     get pace() { return dark<0 ? 0 : 1; },
     start(id,quiet) {
       const known=reelPlaces.findIndex(p=>p[0]===id);
-      on=true; still=quiet; turn=Math.max(0,known); dark=curtain; shot=null;
+      on=true; still=quiet; turn=+(reelWord('turn') ?? Math.max(0,known)); dark=curtain; shot=null;
       stage.curtain(true);
     },
     stop() { on=false; shot=null; set=null; stage.curtain(false); stage.announce(''); },
