@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:30:15Z",
+ "beat": "2027-01-02T17:30:49Z",
  "free_gb": 154,
- "gpu_now": 12,
- "gpu_10min": 33,
+ "gpu_now": 0,
+ "gpu_10min": 34,
  "hold": null,
  "running": [
   {
@@ -18,24 +18,42 @@
    "exclusive": false
   },
   {
-   "id": "000-sealight-glow5",
-   "since": "2027-01-02T17:29:10Z",
+   "id": "0102-smooth-stay1",
+   "since": "2027-01-02T17:30:17Z",
+   "stage": "checks",
+   "done": 6,
+   "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-front8",
+   "since": "2027-01-02T17:30:30Z",
+   "stage": "shaders",
+   "done": 9,
+   "total": 9,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-72",
+   "since": "2027-01-02T17:30:40Z",
    "stage": "pictures",
-   "done": 21,
-   "total": 27,
+   "done": 0,
+   "total": 2,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-white-sheets2",
+   "id": "000-sealight-glow5",
    "up": 0,
-   "parts": 4
+   "parts": 3
   },
   {
    "id": "0102-smooth-next1",
-   "up": 3,
+   "up": 19,
    "parts": 21
   },
   {
