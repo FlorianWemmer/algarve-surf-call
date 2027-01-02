@@ -1,0 +1,133 @@
+{
+ "note": "Thin white on next4: foam back once the tube has shut; Tonel, landing white over the chop",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "d4708ecc571d566612d5934a30339eb20c342c41",
+   "keep": true,
+   "name": "translate-shut"
+  },
+  {
+   "name": "shut-cordoama",
+   "build": "d4708ecc571d566612d5934a30339eb20c342c41",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "shut/cordoama.png",
+   "film": {
+    "frames": 24,
+    "step": 150,
+    "keep": true
+   }
+  },
+  {
+   "name": "shut-arrifana",
+   "build": "d4708ecc571d566612d5934a30339eb20c342c41",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "hide": "riders,people",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "shut/arrifana.png",
+   "film": {
+    "frames": 24,
+    "step": 150,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 26,
+    "step": 80,
+    "keep": true
+   },
+   "name": "shut-amado-front",
+   "build": "d4708ecc571d566612d5934a30339eb20c342c41",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "shut/amado-front.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 26,
+    "step": 80,
+    "keep": true
+   },
+   "name": "shut-arrifana-beach",
+   "build": "d4708ecc571d566612d5934a30339eb20c342c41",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "shut/arrifana-beach.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "film": {
+    "frames": 26,
+    "step": 80,
+    "keep": true
+   },
+   "name": "shut-amado-side",
+   "build": "d4708ecc571d566612d5934a30339eb20c342c41",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "shut/amado-side.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "clock": "2026-12-31T16:00",
+   "route": "tonel?h=16&life=1&eye=side",
+   "at": 1.2,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "build": "49b410ecccafc6c71280ece9d5ef6c83408dc609",
+   "name": "next4-tonel-side",
+   "out": "next4/tonel-side.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "clock": "2026-12-31T16:00",
+   "route": "tonel?h=16&life=1&eye=side",
+   "at": 1.2,
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "build": "d4708ecc571d566612d5934a30339eb20c342c41",
+   "name": "shut-tonel-side",
+   "out": "shut/tonel-side.png"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "note": "Heap on next4: lower edge thins out over .2, .6 or 1.1 of its rounding",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 26,
+   "step": 80,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "49b410ecccafc6c71280ece9d5ef6c83408dc609",
+   "keep": true,
+   "name": "translate-next4"
+  },
+  {
+   "type": "translate",
+   "build": "f6bf07d69df012b8d04726a86dfd17a30b4b2304",
+   "keep": true,
+   "name": "translate-e60"
+  },
+  {
+   "type": "translate",
+   "build": "8c867efd38d79771755ac601d0f05ecdd27f5eee",
+   "keep": true,
+   "name": "translate-e110"
+  },
+  {
+   "name": "next4-amado-front",
+   "build": "49b410ecccafc6c71280ece9d5ef6c83408dc609",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "next4/amado-front.png"
+  },
+  {
+   "name": "next4-arrifana-beach",
+   "build": "49b410ecccafc6c71280ece9d5ef6c83408dc609",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "next4/arrifana-beach.png"
+  },
+  {
+   "name": "next4-amado-side",
+   "build": "49b410ecccafc6c71280ece9d5ef6c83408dc609",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "next4/amado-side.png"
+  },
+  {
+   "name": "e60-amado-front",
+   "build": "f6bf07d69df012b8d04726a86dfd17a30b4b2304",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "e60/amado-front.png"
+  },
+  {
+   "name": "e60-arrifana-beach",
+   "build": "f6bf07d69df012b8d04726a86dfd17a30b4b2304",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "e60/arrifana-beach.png"
+  },
+  {
+   "name": "e60-amado-side",
+   "build": "f6bf07d69df012b8d04726a86dfd17a30b4b2304",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "e60/amado-side.png"
+  },
+  {
+   "name": "e110-amado-front",
+   "build": "8c867efd38d79771755ac601d0f05ecdd27f5eee",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "e110/amado-front.png"
+  },
+  {
+   "name": "e110-arrifana-beach",
+   "build": "8c867efd38d79771755ac601d0f05ecdd27f5eee",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "e110/arrifana-beach.png"
+  },
+  {
+   "name": "e110-amado-side",
+   "build": "8c867efd38d79771755ac601d0f05ecdd27f5eee",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "out": "e110/amado-side.png"
+  }
+ ]
+}
