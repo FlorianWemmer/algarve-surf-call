@@ -1607,7 +1607,12 @@ function start() {
     $(id).innerHTML = icon(name, size) + (text ? `<span>${text}</span>` : '');
   // Measurement only, never for main: cam=eye x,y,z, look x,y,z, lens (degrees), clock it holds for, speed of eye and look towards the beach.
   S.cam = new URLSearchParams(location.hash.split('?')[1]).get('cam')?.split(',').map(Number);
+  // Measurement only, never for main: pose=pitch,range (radians, share of the usual distance) looks down from the air,
+  // film=1 opens the film of the coast and holds its resolution, which the page would lower for frames as far apart as a harness takes them.
+  const words = new URLSearchParams(location.hash.split('?')[1]);
+  if (words.get('pose')) S.pose = words.get('pose').split(',').map(Number);
   profileChanged(); drawFoot(); route();
+  if (S.held = !!words.get('film')) { openScene(false); film(true); }
   addEventListener('hashchange', route);
   document.addEventListener('touchstart', () => {}, {passive: true});      // Safari shows :active only on pages that listen for touches
   wideScreen.addEventListener('change', () => { if (S.mode !== 'full') route(); });
