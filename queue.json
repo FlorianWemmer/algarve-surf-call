@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T01:10:14Z",
+ "updated": "2027-01-02T01:10:48Z",
  "disk_free_gb": 126,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:10:14Z",
+   "beat": "2027-01-02T01:10:48Z",
    "free_gb": 126,
    "gpu_now": 0,
-   "gpu_10min": 36,
+   "gpu_10min": 33,
    "hold": null
   }
  ],
@@ -23,21 +23,24 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-0110-translate-aerial-foot",
-   "since": "2027-01-02T01:09:25Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T01:10:24Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 59,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 6, adapter ?/?",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "b9980e0580768adb08553118c84d2062e4d603e1",
+   "id": "000-0110-translate-aerial-foot"
+  },
   {
    "at": "2027-01-02T01:09:09Z",
    "worker": "mac-metal-ae13",
@@ -544,19 +547,6 @@
    "uploaded": true,
    "commit": "3e4958be79483228416f39a3f34de5b2d053e325",
    "id": "000-0-1-0020-lip-hang-early"
-  },
-  {
-   "at": "2027-01-02T00:24:40Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 975,
-   "ok": 135,
-   "total": 135,
-   "result": "135/135 ok, JOBS 6, adapter apple/metal-3, render mean 5.1 s",
-   "failed": null,
-   "parts": 5,
-   "uploaded": true,
-   "commit": "745eec56f0e18f43ff8103835f7fda8f28c6455f",
-   "id": "000-2227-foamlook-8"
   }
  ]
 }
