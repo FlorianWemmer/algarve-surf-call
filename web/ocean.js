@@ -11309,12 +11309,13 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   let life_=null;
   function lifeWave(given) {
     if (!S.life) return given;
+    if (S.life.fixed) { const [n,x0,way,t0,H]=S.life.fixed; life_={n,x0,way,t0,H,throwing:false,fixed:true}; life_.z0=riderZ(uniforms,x0,-crestAt(x0,t0,n).d); console.warn('LIPAT '+JSON.stringify(life_)); return t0+(window.__lipAt ?? 0); }
     const u=uniforms, P=2*Math.PI/u.omega.value, plan=u.setPlan.value, H=u.setHeights.value, all=[];
     if (plan[20]) for (let i=0;i<10;i++) for (let j=0;j<=plan[2*i+1]-plan[2*i] && j<4;j++) all.push([H[4*i+j],plan[2*i]+j]); else all.push([1,0]);
     all.sort((a,b)=>b[0]-a[0]);
     let best=null;
     for (const [top,n] of S.life.hold ? all.filter(q=>q[1]===S.life.hold[0]) : all.slice(0,6)) {
-      const throwing=throwsAt(u,n), first={};
+      const throwing=throwsAt(u,n), first={}; if (S.life.crumbles && throwing) continue;
       for (let x=-36;x<=36;x+=2) for (let t=n*P+2-14;t<n*P+2+8;t+=.1) {
         const l=throwing ? throwAt(x,n,t) : null, c=throwing ? null : crestAt(x,t,n);
         if (throwing ? l && l.w>.5 && l.t>=.26 && l.t<.6 : c.white>.5 && c.steep>.2) { first[x]={t,H:throwing ? l.H : c.steep,P:l?.P}; break; }
@@ -11336,6 +11337,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     const t=uniforms.clock.value, z=riderZ(uniforms,b.x0,-crestAt(b.x0,t,b.n).d), H=b.H, w=b.way, x=b.x0;
     const [eye,look,lens]={side:[[x+w*(5+2.2*H),1.25,z+2+1.4*H],[x-w*1,.5*H,z+.4],46],front:[[x+w*3,1.6,z+9+4*H],[x+w*1,.45*H,z],34],above:[[x+w*3,15+4*H,z+9+3*H],[x+w*3,0,z+2],46],
       tube:[[x+w*(3.5+1.2*H),.9,z+1.2+.8*H],[x-w*3,.6*H,z+.9],58],back:[[x+w*4,2.5+H,z-9-3*H],[x,.4*H,z],46],beach:[[x+w*6,2.2,b.z0+45],[x,.5*H,z],18]}[S.life.eye];
+    const water=waterOver(eye[0],eye[2]); if (water!=null) b.dry=Math.max(b.dry ?? -9,water+.7); eye[1]=Math.max(eye[1],b.dry ?? -9);
     return {eye,look,lens,roll:0,pan:0,tilt:0,close:false,blind:null,shot:null};
   }
   // The clock time to open on: the best ride, or a throwing lip, in the free part of the picture.
