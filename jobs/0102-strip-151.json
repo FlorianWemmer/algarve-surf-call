@@ -1,0 +1,215 @@
+{
+ "note": "Strip: holes in the page's own view over one wave, seven beaches, with the repair",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "ta",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tb",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 1200,
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "name": "arrifana-phone-a",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "film/arrifana-phone-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 1200,
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "name": "arrifana-desk-a",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "film/arrifana-desk-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 1200,
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "name": "carrapateira-phone-a",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "route": "carrapateira-left?h=9&life=1",
+   "clock": "2027-01-01T09:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "film/carrapateira-phone-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 1200,
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "name": "amado-phone-a",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "route": "amado?h=16&life=1",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "film/amado-phone-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 1200,
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "name": "tonel-phone-a",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "route": "tonel?h=16&life=1",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "film/tonel-phone-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 1200,
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "name": "zavial-phone-a",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "route": "zavial-point?h=15&life=1",
+   "clock": "2027-01-01T15:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "film/zavial-phone-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 1200,
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "name": "zavial-desk-a",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "route": "zavial-point?h=15&life=1",
+   "clock": "2027-01-01T15:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "film/zavial-desk-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 1200,
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "name": "castelejo-phone-a",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "film/castelejo-phone-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 1200,
+   "at": -1,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 101,
+    "step": 50,
+    "keep": true
+   },
+   "name": "cordoama-phone-a",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "route": "cordoama?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "film/cordoama-phone-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 1200,
+   "at": 1.5,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "name": "along-desk-b",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "route": "carrapateira-left?h=9&cam=-49.03,7.65,-8.16,-3.8,0.25,-28.3,48.3",
+   "clock": "2027-01-01T09:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "film/along-desk-b.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 1200,
+   "at": 1.5,
+   "hide": "sky,land,heap,spray,riders,people",
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "name": "along-desk-a",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "route": "carrapateira-left?h=9&cam=-49.03,7.65,-8.16,-3.8,0.25,-28.3,48.3",
+   "clock": "2027-01-01T09:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "film/along-desk-a.png"
+  }
+ ]
+}
