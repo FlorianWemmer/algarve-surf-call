@@ -5,11 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:45 | 179 GB | 45 %, 53 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:45 | 180 GB | 58 %, 53 % | working |
 
 ## Running (1)
 
-- **0102-foam-edge-trace** 5 of 24, pictures, since 12:44, mac-metal-ae13, exclusive
+- **0102-foam-edge-trace** 16 of 24, pictures, since 12:44, mac-metal-ae13, exclusive
 
 ## Waiting (10), in order
 
@@ -26,7 +26,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-critic-side: 3 of 58 parts
+- 0102-critic-side: 8 of 58 parts
 - 0102-camera-wave2: 0 of 14 parts
 - 0102-foam-edge-gate3: 0 of 8 parts
 - 0102-closeout-above5: 0 of 39 parts

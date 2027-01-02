@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T12:45:15Z",
- "disk_free_gb": 179,
+ "updated": "2027-01-02T12:45:48Z",
+ "disk_free_gb": 180,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:45:15Z",
-   "free_gb": 179,
-   "gpu_now": 45,
+   "beat": "2027-01-02T12:45:48Z",
+   "free_gb": 180,
+   "gpu_now": 58,
    "gpu_10min": 53,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "0102-foam-edge-trace",
    "since": "2027-01-02T12:44:57Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 16,
    "total": 24,
    "large": false,
    "exclusive": true,
@@ -140,7 +140,7 @@
  "uploading": [
   {
    "id": "0102-critic-side",
-   "up": 3,
+   "up": 8,
    "parts": 58,
    "worker": "mac-metal-ae13"
   },
