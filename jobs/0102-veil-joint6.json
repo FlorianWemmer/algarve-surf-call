@@ -1,0 +1,158 @@
+{
+ "note": "Veil: the closed front on next6, with and without",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "frames": 1
+ },
+ "jobs": [
+  {
+   "name": "next6-amado-3",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next6/amado-3.png"
+  },
+  {
+   "name": "next6-amado-5",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 5.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next6/amado-5.png"
+  },
+  {
+   "name": "next6-arrifana-4",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "hide": "riders,people",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "next6/arrifana-4.png"
+  },
+  {
+   "name": "next6-cordoama-4.5",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "next6/cordoama-4.5.png"
+  },
+  {
+   "name": "next6-pg-0",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 3,
+   "out": "next6/pg-0.png"
+  },
+  {
+   "name": "next6-pg-2",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 2,
+   "size": "390x844",
+   "dpr": 3,
+   "out": "next6/pg-2.png"
+  },
+  {
+   "name": "closed-amado-3",
+   "build": "origin/gpu/0102-veil-mp-joint6",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "closed/amado-3.png"
+  },
+  {
+   "name": "closed-amado-5",
+   "build": "origin/gpu/0102-veil-mp-joint6",
+   "hide": "riders,people",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 5.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "closed/amado-5.png"
+  },
+  {
+   "name": "closed-arrifana-4",
+   "build": "origin/gpu/0102-veil-mp-joint6",
+   "hide": "riders,people",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "closed/arrifana-4.png"
+  },
+  {
+   "name": "closed-cordoama-4.5",
+   "build": "origin/gpu/0102-veil-mp-joint6",
+   "hide": "riders,people",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.5,
+   "size": "1440x900",
+   "dpr": 1,
+   "out": "closed/cordoama-4.5.png"
+  },
+  {
+   "name": "closed-pg-0",
+   "build": "origin/gpu/0102-veil-mp-joint6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 3,
+   "out": "closed/pg-0.png"
+  },
+  {
+   "name": "closed-pg-2",
+   "build": "origin/gpu/0102-veil-mp-joint6",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": 2,
+   "size": "390x844",
+   "dpr": 3,
+   "out": "closed/pg-2.png"
+  },
+  {
+   "name": "next6-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "next6/tonel.png",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "frames": 2,
+   "step": 400
+  },
+  {
+   "name": "closed-tonel",
+   "route": "tonel?h=16",
+   "clock": "2026-12-31T16:30",
+   "size": "1440x900",
+   "out": "closed/tonel.png",
+   "build": "origin/gpu/0102-veil-mp-joint6",
+   "frames": 2,
+   "step": 400
+  }
+ ]
+}
