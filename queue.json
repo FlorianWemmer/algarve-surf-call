@@ -1,43 +1,116 @@
 {
- "updated": "2027-01-02T10:54:42Z",
+ "updated": "2027-01-02T10:55:15Z",
  "disk_free_gb": 110,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:54:42Z",
+   "beat": "2027-01-02T10:55:15Z",
    "free_gb": 110,
-   "gpu_now": 89,
-   "gpu_10min": 62,
+   "gpu_now": 78,
+   "gpu_10min": 63,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-wedge-throw",
-   "since": "2027-01-02T10:49:02Z",
-   "stage": "commit",
-   "done": 15,
+   "id": "0102-wedge-beliche",
+   "since": "2027-01-02T10:54:38Z",
+   "stage": "pictures",
+   "done": 7,
    "total": 15,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-wedge-beliche",
-   "since": "2027-01-02T10:54:38Z",
+   "id": "0102-camera-main",
+   "since": "2027-01-02T10:54:49Z",
    "stage": "pictures",
    "done": 0,
-   "total": 15,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-try1",
+   "since": "2027-01-02T10:54:49Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 69,
+   "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-curb",
+   "since": "2027-01-02T10:54:53Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 31,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
- "uploading": [],
+ "waiting": [
+  {
+   "id": "0102-crater-probe",
+   "kind": "pictures",
+   "total": 1,
+   "pictures": 1,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-lip-z37",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sealight-sand",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 9,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
+ "uploading": [
+  {
+   "id": "0102-wedge-throw",
+   "up": 13,
+   "parts": 71,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T10:54:44Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 343,
+   "ok": 15,
+   "total": 15,
+   "result": "15/15 ok, JOBS 6, adapter apple/metal-3, render mean 23.5 s",
+   "failed": null,
+   "parts": 71,
+   "uploaded": false,
+   "id": "0102-wedge-throw"
+  },
   {
    "at": "2027-01-02T10:53:53Z",
    "worker": "mac-metal-ae13",
@@ -544,19 +617,6 @@
    "uploaded": true,
    "commit": "b63f8cd3d7a26216f4b88ece967ab08a362db5fd",
    "id": "000-0053-aerial-foot"
-  },
-  {
-   "at": "2027-01-02T01:02:54Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 858,
-   "ok": 87,
-   "total": 87,
-   "result": "87/87 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s",
-   "failed": null,
-   "parts": 20,
-   "uploaded": true,
-   "commit": "cb3f3794bcfe7186c548c44906b71100e0717198",
-   "id": "000-0-1-0050-field-rhythm2"
   }
  ]
 }
