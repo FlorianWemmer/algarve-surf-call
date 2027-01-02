@@ -1,0 +1,69 @@
+[19:35:16] 14 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-closeout-heapsoft
+[19:35:16] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:35:16] start auto-translate-0102-one-body-meas6 (translate 41f7e4c2c3f8)
+[19:35:16] start auto-translate-0102-closeout-noheap (translate 9ecdc974251c)
+[19:35:16] build 41f7e4c2c3f8 (origin/gpu/0102-one-body-meas6): page
+[19:35:17] auto-translate-0102-closeout-noheap: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:35:17] start meia-1.0-without (render 9ecdc974251c)
+[19:35:17] start meia-4.0-without (render 9ecdc974251c)
+[19:35:17] start luz-2.0-without (render 9ecdc974251c)
+[19:35:17] start luz-4.0-without (render 9ecdc974251c)
+[19:35:17] start salema-2.0-without (render 9ecdc974251c)
+[19:35:17] auto-translate-0102-one-body-meas6: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:35:30] not yet: meia-4.0-without lacks a shader of the guess, taken again
+[19:35:30] not yet: luz-4.0-without lacks a shader of the guess, taken again
+[19:35:30] start meia-4.0-with (render 41f7e4c2c3f8)
+[19:35:30] start meia-1.0-with (render 41f7e4c2c3f8)
+[19:35:32] not yet: meia-1.0-without lacks a shader of the guess, taken again
+[19:35:32] not yet: luz-2.0-without lacks a shader of the guess, taken again
+[19:35:34] not yet: salema-2.0-without lacks a shader of the guess, taken again
+[19:35:34] start luz-2.0-with (render 41f7e4c2c3f8)
+[19:35:39] not yet: meia-4.0-with lacks a shader of the guess, taken again
+[19:35:39] not yet: meia-1.0-with lacks a shader of the guess, taken again
+[19:35:41] not yet: luz-2.0-with lacks a shader of the guess, taken again
+[19:35:44] start luz-4.0-with (render 41f7e4c2c3f8)
+[19:35:50] start salema-2.0-with (render 41f7e4c2c3f8)
+[19:36:02] not yet: luz-4.0-with lacks a shader of the guess, taken again
+[19:36:06] auto-translate-0102-one-body-meas6: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:36:06] not yet: salema-2.0-with lacks a shader of the guess, taken again
+[19:36:06] start salema-2.0-with (render 41f7e4c2c3f8)
+[19:36:07] start luz-4.0-with (render 41f7e4c2c3f8)
+[19:36:12] done auto-translate-0102-one-body-meas6 55.6s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:36:12] taken salema-2.0-with 6.7s, counts when the translation has its 45 programs
+[19:36:12] done salema-2.0-with 6.7s (2/14)
+[19:36:12] 41f7e4c2c3f8: 1 pictures of the guess count
+[19:36:12] start porto-2.0-with (render 41f7e4c2c3f8)
+[19:36:12] start luz-2.0-with (render 41f7e4c2c3f8)
+[19:36:15] done porto-2.0-with 3s (3/14)
+[19:36:16] start meia-1.0-with (render 41f7e4c2c3f8)
+[19:36:17] start meia-4.0-with (render 41f7e4c2c3f8)
+[19:36:20] taken luz-4.0-with 12.9s, counts when the translation has its 45 programs
+[19:36:20] done luz-4.0-with 12.9s (4/14)
+[19:36:20] 41f7e4c2c3f8: 1 pictures of the guess count
+[19:36:27] auto-translate-0102-closeout-noheap: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:36:27] start salema-2.0-without (render 9ecdc974251c)
+[19:36:27] start luz-2.0-without (render 9ecdc974251c)
+[19:36:28] done luz-2.0-with 15.5s (5/14)
+[19:36:28] start meia-1.0-without (render 9ecdc974251c)
+[19:36:30] done meia-4.0-with 13.8s (6/14)
+[19:36:30] start luz-4.0-without (render 9ecdc974251c)
+[19:36:31] done meia-1.0-with 14.9s (7/14)
+[19:36:31] start meia-4.0-without (render 9ecdc974251c)
+[19:36:32] taken meia-1.0-without 3.5s, counts when the translation has its 45 programs
+[19:36:32] start porto-2.0-without (render 9ecdc974251c)
+[19:36:34] taken luz-4.0-without 3.1s, counts when the translation has its 45 programs
+[19:36:35] taken meia-4.0-without 3.4s, counts when the translation has its 45 programs
+[19:36:35] taken porto-2.0-without 3.3s, counts when the translation has its 45 programs
+[19:36:38] taken salema-2.0-without 10.3s, counts when the translation has its 45 programs
+[19:36:38] taken luz-2.0-without 11s, counts when the translation has its 45 programs
+[19:36:39] done auto-translate-0102-closeout-noheap 82.9s (8/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:36:39] done meia-1.0-without 3.5s (9/14)
+[19:36:39] done luz-4.0-without 3.1s (10/14)
+[19:36:39] done meia-4.0-without 3.4s (11/14)
+[19:36:39] done porto-2.0-without 3.3s (12/14)
+[19:36:39] done salema-2.0-without 10.3s (13/14)
+[19:36:39] done luz-2.0-without 11s (14/14)
+[19:36:39] 9ecdc974251c: 6 pictures of the guess count
+[19:36:41] metrics.js: 12 pictures in 0.85 s: /Users/flo/surf-gpu-work/out/0102-closeout-heapsoft/metrics.json
+[19:36:42] sheet.js: sheets in 1.1 s
+[19:36:42] 14 of 14 ok in 86 s: /Users/flo/surf-gpu-work/out/0102-closeout-heapsoft/results.json
