@@ -5,21 +5,28 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:31 | 198 GB | 0 %, 22 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:31 | 198 GB | 0 %, 18 % | working |
 
 ## Running (1)
 
 - **000-gate-fc66d7659c** gate, since 14:31, mac-metal-ae13, exclusive
 
-## Waiting (7), in order
+## Waiting (14), in order
 
-1. 0102-shade-still3: 45 pictures
-2. 0102-smooth-body2: 36 pictures
-3. 0102-strip-15b: 5 pictures
-4. 0102-striplip-10: 15 pictures
-5. 0102-wedge-one-base-b: 3 pictures
-6. 0102-crater-gap1: 1 pictures
-7. 0102-smooth-move1: 8 pictures
+1. 000-0102-strip-16: 2 pictures
+2. 0102-shade-still3: 45 pictures
+3. 0102-smooth-body2: 36 pictures
+4. 0102-strip-15b: 5 pictures
+5. 0102-striplip-10: 15 pictures
+6. 0102-wedge-one-base-b: 3 pictures
+7. 0102-crater-gap1: 1 pictures
+8. 0102-one-white9: 3 pictures
+9. 0102-power-body3: 12 pictures
+10. 0102-sealight-dark2: 8 pictures
+11. 0102-smooth-move1: 8 pictures
+12. 0102-crater-tally4: 4 pictures
+13. 0102-shade-wide1: 30 pictures
+14. 0102-sealight-net2: 3 pictures
 
 ## Pictures going up
 

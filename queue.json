@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T14:31:27Z",
+ "updated": "2027-01-02T14:31:59Z",
  "disk_free_gb": 198,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T14:31:27Z",
+   "beat": "2027-01-02T14:31:59Z",
    "free_gb": 198,
    "gpu_now": 0,
-   "gpu_10min": 22,
+   "gpu_10min": 18,
    "hold": null
   }
  ],
@@ -26,6 +26,17 @@
   }
  ],
  "waiting": [
+  {
+   "id": "000-0102-strip-16",
+   "kind": "pictures",
+   "total": 3,
+   "pictures": 2,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-shade-still3",
    "kind": "pictures",
@@ -93,10 +104,76 @@
    ]
   },
   {
+   "id": "0102-one-white9",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 3,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-power-body3",
+   "kind": "pictures",
+   "total": 13,
+   "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sealight-dark2",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-smooth-move1",
    "kind": "pictures",
    "total": 9,
    "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-crater-tally4",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-shade-wide1",
+   "kind": "pictures",
+   "total": 31,
+   "pictures": 30,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-sealight-net2",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 3,
    "large": false,
    "exclusive": false,
    "needs": [
