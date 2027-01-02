@@ -1,0 +1,4654 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T22:36:49.827Z",
+ "finished": "2027-01-02T22:37:22.609Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "7207910ee1f5bac340b92f85f09a9cac5a037fae": {
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "names": [
+    "origin/gpu/0102-body-sweep-d"
+   ],
+   "dir": "research/lab/render/cache/wt/7207910ee1f5",
+   "base": "http://127.0.0.1:63263",
+   "build_s": 3.6,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "turn-00",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=0",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/00.png",
+   "ok": true,
+   "seconds": 7.2,
+   "exit": 0,
+   "files": [
+    "t/00.raw.webp",
+    "t/00.film/000.webp",
+    "t/00.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 0,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/00.png",
+    "route": "arrifana?film=1&turn=0",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 4.3,
+    "frame_ms": 10.2,
+    "total_s": 4.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 7,
+     "lying": 2,
+     "top": [
+      {
+       "kind": "short",
+       "s": 4.8,
+       "worth": 4.8,
+       "score": 26.7,
+       "lip": true,
+       "end": "off",
+       "n": 351
+      },
+      {
+       "kind": "body",
+       "s": 3.2,
+       "worth": 3.2,
+       "score": 23.7,
+       "lip": true,
+       "end": "kick",
+       "n": 350
+      },
+      {
+       "kind": "short",
+       "s": 3,
+       "worth": 3,
+       "score": 23,
+       "lip": true,
+       "end": "fall",
+       "n": 352
+      },
+      {
+       "kind": "short",
+       "s": 4,
+       "worth": 3.1,
+       "score": 22.8,
+       "lip": true,
+       "end": "off",
+       "n": 342
+      },
+      {
+       "kind": "mid",
+       "s": 7.1,
+       "worth": 6.1,
+       "score": 20.9,
+       "lip": false,
+       "end": "off",
+       "n": 354
+      },
+      {
+       "kind": "mid",
+       "s": 3.3,
+       "worth": 3.3,
+       "score": 16.9,
+       "lip": false,
+       "end": "off",
+       "n": 354
+      },
+      {
+       "kind": "body",
+       "s": 3.3,
+       "worth": 2.4,
+       "score": 15.6,
+       "lip": false,
+       "end": "straight",
+       "n": 356
+      }
+     ],
+     "turn": 0,
+     "beach": "arrifana",
+     "picked": [
+      [
+       "short",
+       4.8,
+       4.8,
+       true,
+       353.1
+      ],
+      [
+       "body",
+       3.2,
+       3.2,
+       true,
+       286.4
+      ]
+     ],
+     "shots": [
+      [
+       "arrive",
+       8,
+       ""
+      ],
+      [
+       "water",
+       3,
+       "short"
+      ],
+      [
+       "nose",
+       2.5,
+       "short"
+      ],
+      [
+       "chase",
+       2.4,
+       "short"
+      ],
+      [
+       "waiting",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 7.2,
+   "waited_s": 5.4
+  },
+  {
+   "i": 1,
+   "name": "turn-01",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=1",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/01.png",
+   "ok": true,
+   "seconds": 7.3,
+   "exit": 0,
+   "files": [
+    "t/01.raw.webp",
+    "t/01.film/000.webp",
+    "t/01.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 1,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/01.png",
+    "route": "arrifana?film=1&turn=1",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 4.3,
+    "frame_ms": 19.69,
+    "total_s": 4.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 8,
+     "lying": 2,
+     "top": [
+      {
+       "kind": "body",
+       "s": 4.6,
+       "worth": 3.7,
+       "score": 26.7,
+       "lip": true,
+       "end": "kick",
+       "n": 327
+      },
+      {
+       "kind": "long",
+       "s": 7.3,
+       "worth": 6.4,
+       "score": 20.3,
+       "lip": false,
+       "end": "fall",
+       "n": 338
+      },
+      {
+       "kind": "short",
+       "s": 4,
+       "worth": 4,
+       "score": 17.9,
+       "lip": false,
+       "end": "off",
+       "n": 330
+      },
+      {
+       "kind": "long",
+       "s": 4.2,
+       "worth": 4.2,
+       "score": 17.9,
+       "lip": false,
+       "end": "off",
+       "n": 322
+      },
+      {
+       "kind": "long",
+       "s": 4.2,
+       "worth": 4.2,
+       "score": 17.7,
+       "lip": false,
+       "end": "off",
+       "n": 322
+      },
+      {
+       "kind": "short",
+       "s": 3.1,
+       "worth": 3.1,
+       "score": 16.5,
+       "lip": false,
+       "end": "off",
+       "n": 325
+      },
+      {
+       "kind": "short",
+       "s": 2.7,
+       "worth": 2.7,
+       "score": 15.7,
+       "lip": false,
+       "end": "off",
+       "n": 333
+      },
+      {
+       "kind": "body",
+       "s": 2.9,
+       "worth": 2.2,
+       "score": 14.1,
+       "lip": false,
+       "end": "straight",
+       "n": 337
+      }
+     ],
+     "turn": 1,
+     "beach": "zavial-beach",
+     "picked": [
+      [
+       "body",
+       4.6,
+       3.7,
+       true,
+       353.2
+      ],
+      [
+       "long",
+       7.3,
+       6.4,
+       false,
+       290.2
+      ]
+     ],
+     "shots": [
+      [
+       "along",
+       8,
+       ""
+      ],
+      [
+       "water",
+       3.2,
+       "body"
+      ],
+      [
+       "pass",
+       3.2,
+       "body"
+      ],
+      [
+       "chase",
+       3,
+       "long"
+      ],
+      [
+       "nose",
+       2.5,
+       "long"
+      ],
+      [
+       "over",
+       3.6,
+       "long"
+      ],
+      [
+       "shore",
+       4.5,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 7.3,
+   "waited_s": 5.4
+  },
+  {
+   "i": 2,
+   "name": "turn-02",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=2",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/02.png",
+   "ok": true,
+   "seconds": 7.2,
+   "exit": 0,
+   "files": [
+    "t/02.raw.webp",
+    "t/02.film/000.webp",
+    "t/02.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 2,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/02.png",
+    "route": "arrifana?film=1&turn=2",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 4.2,
+    "frame_ms": 64.99,
+    "total_s": 4.2,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 4,
+     "lying": 3,
+     "top": [
+      {
+       "kind": "body",
+       "s": 4,
+       "worth": 3.2,
+       "score": 17.7,
+       "lip": false,
+       "end": "kick",
+       "n": 119
+      },
+      {
+       "kind": "short",
+       "s": 3.5,
+       "worth": 3.5,
+       "score": 16.6,
+       "lip": false,
+       "end": "off",
+       "n": 105
+      },
+      {
+       "kind": "body",
+       "s": 3,
+       "worth": 3,
+       "score": 15.2,
+       "lip": false,
+       "end": "kick",
+       "n": 119
+      },
+      {
+       "kind": "body",
+       "s": 3.1,
+       "worth": 2.2,
+       "score": 14.9,
+       "lip": false,
+       "end": "straight",
+       "n": 109
+      }
+     ],
+     "turn": 2,
+     "beach": "ponta-ruiva",
+     "picked": [
+      [
+       "body",
+       4,
+       3.2,
+       false,
+       829.3
+      ],
+      [
+       "short",
+       3.5,
+       3.5,
+       false,
+       263
+      ]
+     ],
+     "shots": [
+      [
+       "cliff",
+       8,
+       ""
+      ],
+      [
+       "channel",
+       5.3,
+       ""
+      ],
+      [
+       "pass",
+       3,
+       "body"
+      ],
+      [
+       "water",
+       3,
+       "body"
+      ],
+      [
+       "pass",
+       3,
+       "short"
+      ],
+      [
+       "nose",
+       1.9,
+       "short"
+      ],
+      [
+       "lead",
+       1.8,
+       "short"
+      ],
+      [
+       "waiting",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@4s: Calling [RenderPassEncoder (unlabeled)].Draw with an index count of 0 is unusual."
+    ],
+    "shared": 1
+   },
+   "wall_s": 7.2,
+   "waited_s": 5.4
+  },
+  {
+   "i": 3,
+   "name": "turn-03",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=3",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/03.png",
+   "ok": true,
+   "seconds": 7.3,
+   "exit": 0,
+   "files": [
+    "t/03.raw.webp",
+    "t/03.film/000.webp",
+    "t/03.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 3,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/03.png",
+    "route": "arrifana?film=1&turn=3",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 4.4,
+    "frame_ms": 56.08,
+    "total_s": 4.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 11,
+     "lying": 2,
+     "top": [
+      {
+       "kind": "mid",
+       "s": 4.5,
+       "worth": 3.7,
+       "score": 17.3,
+       "lip": false,
+       "end": "off",
+       "n": 537
+      },
+      {
+       "kind": "short",
+       "s": 4.4,
+       "worth": 4.4,
+       "score": 17,
+       "lip": false,
+       "end": "off",
+       "n": 538
+      },
+      {
+       "kind": "long",
+       "s": 3.7,
+       "worth": 2.6,
+       "score": 16.3,
+       "lip": false,
+       "end": "off",
+       "n": 531
+      },
+      {
+       "kind": "short",
+       "s": 4.1,
+       "worth": 4.1,
+       "score": 15.9,
+       "lip": false,
+       "end": "off",
+       "n": 525
+      },
+      {
+       "kind": "body",
+       "s": 3.2,
+       "worth": 3.2,
+       "score": 15,
+       "lip": false,
+       "end": "kick",
+       "n": 536
+      },
+      {
+       "kind": "body",
+       "s": 3.1,
+       "worth": 3.1,
+       "score": 14.9,
+       "lip": false,
+       "end": "kick",
+       "n": 533
+      },
+      {
+       "kind": "mid",
+       "s": 3.2,
+       "worth": 3.2,
+       "score": 13.9,
+       "lip": false,
+       "end": "fall",
+       "n": 528
+      },
+      {
+       "kind": "short",
+       "s": 2.9,
+       "worth": 2.9,
+       "score": 13.6,
+       "lip": false,
+       "end": "off",
+       "n": 529
+      }
+     ],
+     "turn": 3,
+     "beach": "praia-da-rocha",
+     "picked": [
+      [
+       "mid",
+       4.5,
+       3.7,
+       false,
+       268.8
+      ],
+      [
+       "short",
+       4.4,
+       4.4,
+       false,
+       661.8
+      ]
+     ],
+     "shots": [
+      [
+       "arrive",
+       8,
+       ""
+      ],
+      [
+       "barrel",
+       5.3,
+       ""
+      ],
+      [
+       "lead",
+       3,
+       "mid"
+      ],
+      [
+       "nose",
+       2.6,
+       "mid"
+      ],
+      [
+       "lead",
+       3,
+       "short"
+      ],
+      [
+       "eyes",
+       2.9,
+       "short"
+      ],
+      [
+       "above",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 7.3,
+   "waited_s": 5.4
+  },
+  {
+   "i": 4,
+   "name": "turn-04",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=4",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/04.png",
+   "ok": true,
+   "seconds": 7.4,
+   "exit": 0,
+   "files": [
+    "t/04.raw.webp",
+    "t/04.film/000.webp",
+    "t/04.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 4,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/04.png",
+    "route": "arrifana?film=1&turn=4",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 4.5,
+    "frame_ms": 60.47,
+    "total_s": 4.5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 8,
+     "lying": 2,
+     "top": [
+      {
+       "kind": "short",
+       "s": 7.5,
+       "worth": 7.5,
+       "score": 29.4,
+       "lip": true,
+       "end": "off",
+       "n": 876
+      },
+      {
+       "kind": "short",
+       "s": 5.9,
+       "worth": 4.8,
+       "score": 18.5,
+       "lip": false,
+       "end": "fall",
+       "n": 900
+      },
+      {
+       "kind": "short",
+       "s": 5.1,
+       "worth": 5.1,
+       "score": 18.3,
+       "lip": false,
+       "end": "off",
+       "n": 876
+      },
+      {
+       "kind": "short",
+       "s": 2.7,
+       "worth": 2.7,
+       "score": 16.4,
+       "lip": false,
+       "end": "off",
+       "n": 881
+      },
+      {
+       "kind": "body",
+       "s": 3.5,
+       "worth": 2.9,
+       "score": 15,
+       "lip": false,
+       "end": "straight",
+       "n": 880
+      },
+      {
+       "kind": "body",
+       "s": 2.7,
+       "worth": 2.7,
+       "score": 14.7,
+       "lip": false,
+       "end": "kick",
+       "n": 883
+      },
+      {
+       "kind": "mid",
+       "s": 2.9,
+       "worth": 2.9,
+       "score": 13.5,
+       "lip": false,
+       "end": "fall",
+       "n": 879
+      },
+      {
+       "kind": "long",
+       "s": 2.8,
+       "worth": 2.8,
+       "score": 12.9,
+       "lip": false,
+       "end": "off",
+       "n": 878
+      }
+     ],
+     "turn": 4,
+     "beach": "amado",
+     "picked": [
+      [
+       "short",
+       7.5,
+       7.5,
+       true,
+       829.7
+      ],
+      [
+       "short",
+       5.9,
+       4.8,
+       false,
+       856.4
+      ]
+     ],
+     "shots": [
+      [
+       "cliff",
+       8,
+       ""
+      ],
+      [
+       "lead",
+       3.6,
+       "short"
+      ],
+      [
+       "pass",
+       3.6,
+       "short"
+      ],
+      [
+       "nose",
+       1.8,
+       "short"
+      ],
+      [
+       "along",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 7.4,
+   "waited_s": 5.4
+  },
+  {
+   "i": 5,
+   "name": "turn-05",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=5",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/05.png",
+   "ok": true,
+   "seconds": 4.4,
+   "exit": 0,
+   "files": [
+    "t/05.raw.webp",
+    "t/05.film/000.webp",
+    "t/05.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 5,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/05.png",
+    "route": "arrifana?film=1&turn=5",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.3,
+    "frame_ms": 30.05,
+    "total_s": 4.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 16,
+     "lying": 8,
+     "top": [
+      {
+       "kind": "mid",
+       "s": 5.1,
+       "worth": 5.1,
+       "score": 26,
+       "lip": true,
+       "end": "off",
+       "n": 749
+      },
+      {
+       "kind": "body",
+       "s": 2.9,
+       "worth": 2.9,
+       "score": 21.6,
+       "lip": true,
+       "end": "fall",
+       "n": 745
+      },
+      {
+       "kind": "body",
+       "s": 3.4,
+       "worth": 2.2,
+       "score": 19.2,
+       "lip": true,
+       "end": "straight",
+       "n": 741
+      },
+      {
+       "kind": "body",
+       "s": 5.3,
+       "worth": 5.3,
+       "score": 19,
+       "lip": false,
+       "end": "kick",
+       "n": 745
+      },
+      {
+       "kind": "body",
+       "s": 3.3,
+       "worth": 2.3,
+       "score": 18.4,
+       "lip": true,
+       "end": "straight",
+       "n": 748
+      },
+      {
+       "kind": "short",
+       "s": 5.7,
+       "worth": 4.9,
+       "score": 18.2,
+       "lip": false,
+       "end": "off",
+       "n": 746
+      },
+      {
+       "kind": "body",
+       "s": 3.3,
+       "worth": 2.7,
+       "score": 18.1,
+       "lip": true,
+       "end": "straight",
+       "n": 751
+      },
+      {
+       "kind": "mid",
+       "s": 4,
+       "worth": 3.5,
+       "score": 16.1,
+       "lip": false,
+       "end": "off",
+       "n": 749
+      }
+     ],
+     "turn": 5,
+     "beach": "cordoama",
+     "picked": [
+      [
+       "mid",
+       5.1,
+       5.1,
+       true,
+       108.9
+      ],
+      [
+       "body",
+       2.9,
+       2.9,
+       true,
+       175
+      ]
+     ],
+     "shots": [
+      [
+       "arrive",
+       8,
+       ""
+      ],
+      [
+       "lead",
+       4.5,
+       "mid"
+      ],
+      [
+       "nose",
+       2,
+       "mid"
+      ],
+      [
+       "over",
+       1.8,
+       "mid"
+      ],
+      [
+       "waiting",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 2
+   },
+   "wall_s": 4.4,
+   "waited_s": 12.6
+  },
+  {
+   "i": 6,
+   "name": "turn-06",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=6",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/06.png",
+   "ok": true,
+   "seconds": 4.3,
+   "exit": 0,
+   "files": [
+    "t/06.raw.webp",
+    "t/06.film/000.webp",
+    "t/06.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 6,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/06.png",
+    "route": "arrifana?film=1&turn=6",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.3,
+    "frame_ms": 20.59,
+    "total_s": 4.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 2,
+     "lying": 1,
+     "top": [
+      {
+       "kind": "body",
+       "s": 4,
+       "worth": 4,
+       "score": 24.6,
+       "lip": true,
+       "end": "kick",
+       "n": 451
+      },
+      {
+       "kind": "short",
+       "s": 3.1,
+       "worth": 3.1,
+       "score": 14.8,
+       "lip": false,
+       "end": "off",
+       "n": 452
+      }
+     ],
+     "turn": 6,
+     "beach": "arrifana-point",
+     "picked": [
+      [
+       "body",
+       4,
+       4,
+       true,
+       759.8
+      ],
+      [
+       "short",
+       3.1,
+       3.1,
+       false,
+       214
+      ]
+     ],
+     "shots": [
+      [
+       "along",
+       8,
+       ""
+      ],
+      [
+       "pass",
+       3.3,
+       "body"
+      ],
+      [
+       "water",
+       3.3,
+       "body"
+      ],
+      [
+       "shore",
+       4.5,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 2
+   },
+   "wall_s": 4.3,
+   "waited_s": 12.7
+  },
+  {
+   "i": 7,
+   "name": "turn-07",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=7",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/07.png",
+   "ok": true,
+   "seconds": 4.3,
+   "exit": 0,
+   "files": [
+    "t/07.raw.webp",
+    "t/07.film/000.webp",
+    "t/07.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 7,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/07.png",
+    "route": "arrifana?film=1&turn=7",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.2,
+    "frame_ms": 14.11,
+    "total_s": 4.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 11,
+     "lying": 4,
+     "top": [
+      {
+       "kind": "short",
+       "s": 3.1,
+       "worth": 3.1,
+       "score": 24.3,
+       "lip": true,
+       "end": "off",
+       "n": 491
+      },
+      {
+       "kind": "short",
+       "s": 8.5,
+       "worth": 7.6,
+       "score": 22.7,
+       "lip": false,
+       "end": "off",
+       "n": 493
+      },
+      {
+       "kind": "short",
+       "s": 7.4,
+       "worth": 4.4,
+       "score": 19.8,
+       "lip": false,
+       "end": "off",
+       "n": 510
+      },
+      {
+       "kind": "short",
+       "s": 5.4,
+       "worth": 5.4,
+       "score": 19.7,
+       "lip": false,
+       "end": "off",
+       "n": 497
+      },
+      {
+       "kind": "short",
+       "s": 3.9,
+       "worth": 3,
+       "score": 17.9,
+       "lip": false,
+       "end": "off",
+       "n": 490
+      },
+      {
+       "kind": "mid",
+       "s": 4,
+       "worth": 4,
+       "score": 17.8,
+       "lip": false,
+       "end": "straight",
+       "n": 500
+      },
+      {
+       "kind": "short",
+       "s": 3.3,
+       "worth": 3.3,
+       "score": 17.1,
+       "lip": false,
+       "end": "off",
+       "n": 506
+      },
+      {
+       "kind": "body",
+       "s": 3.2,
+       "worth": 3.2,
+       "score": 16.7,
+       "lip": false,
+       "end": "kick",
+       "n": 514
+      }
+     ],
+     "turn": 7,
+     "beach": "bordeira",
+     "picked": [
+      [
+       "short",
+       3.1,
+       3.1,
+       true,
+       325
+      ],
+      [
+       "short",
+       8.5,
+       7.6,
+       false,
+       864.5
+      ]
+     ],
+     "shots": [
+      [
+       "cliff",
+       8,
+       ""
+      ],
+      [
+       "lead",
+       3.2,
+       "short"
+      ],
+      [
+       "pass",
+       3.2,
+       "short"
+      ],
+      [
+       "lead",
+       3,
+       "short"
+      ],
+      [
+       "nose",
+       2.5,
+       "short"
+      ],
+      [
+       "eyes",
+       4,
+       "short"
+      ],
+      [
+       "waiting",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 2
+   },
+   "wall_s": 4.3,
+   "waited_s": 12.7
+  },
+  {
+   "i": 8,
+   "name": "turn-08",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=8",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/08.png",
+   "ok": true,
+   "seconds": 4.1,
+   "exit": 0,
+   "files": [
+    "t/08.raw.webp",
+    "t/08.film/000.webp",
+    "t/08.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 8,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/08.png",
+    "route": "arrifana?film=1&turn=8",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.1,
+    "frame_ms": 15.72,
+    "total_s": 4.1,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 11,
+     "lying": 3,
+     "top": [
+      {
+       "kind": "body",
+       "s": 5.4,
+       "worth": 4.1,
+       "score": 26.6,
+       "lip": true,
+       "end": "kick",
+       "n": 741
+      },
+      {
+       "kind": "short",
+       "s": 4.8,
+       "worth": 4.2,
+       "score": 18.3,
+       "lip": false,
+       "end": "off",
+       "n": 739
+      },
+      {
+       "kind": "short",
+       "s": 4.6,
+       "worth": 3.1,
+       "score": 17.9,
+       "lip": false,
+       "end": "off",
+       "n": 753
+      },
+      {
+       "kind": "short",
+       "s": 5,
+       "worth": 4.2,
+       "score": 17.8,
+       "lip": false,
+       "end": "off",
+       "n": 743
+      },
+      {
+       "kind": "short",
+       "s": 4.7,
+       "worth": 3.7,
+       "score": 17.7,
+       "lip": false,
+       "end": "off",
+       "n": 746
+      },
+      {
+       "kind": "short",
+       "s": 4.7,
+       "worth": 3.8,
+       "score": 17.4,
+       "lip": false,
+       "end": "off",
+       "n": 750
+      },
+      {
+       "kind": "body",
+       "s": 4,
+       "worth": 3.4,
+       "score": 17.4,
+       "lip": false,
+       "end": "straight",
+       "n": 748
+      },
+      {
+       "kind": "short",
+       "s": 4.8,
+       "worth": 3.9,
+       "score": 17,
+       "lip": false,
+       "end": "off",
+       "n": 752
+      }
+     ],
+     "turn": 8,
+     "beach": "beliche",
+     "picked": [
+      [
+       "body",
+       5.4,
+       4.1,
+       true,
+       352.4
+      ],
+      [
+       "short",
+       4.8,
+       4.2,
+       false,
+       296.8
+      ]
+     ],
+     "shots": [
+      [
+       "arrive",
+       8,
+       ""
+      ],
+      [
+       "pass",
+       3.4,
+       "body"
+      ],
+      [
+       "water",
+       3.4,
+       "body"
+      ],
+      [
+       "water",
+       3,
+       "short"
+      ],
+      [
+       "nose",
+       2.1,
+       "short"
+      ],
+      [
+       "chase",
+       1.8,
+       "short"
+      ],
+      [
+       "above",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 2
+   },
+   "wall_s": 4.1,
+   "waited_s": 12.7
+  },
+  {
+   "i": 9,
+   "name": "turn-09",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=9",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/09.png",
+   "ok": true,
+   "seconds": 4.1,
+   "exit": 0,
+   "files": [
+    "t/09.raw.webp",
+    "t/09.film/000.webp",
+    "t/09.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 9,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/09.png",
+    "route": "arrifana?film=1&turn=9",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.1,
+    "frame_ms": 12.56,
+    "total_s": 4.1,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 12,
+     "lying": 6,
+     "top": [
+      {
+       "kind": "mid",
+       "s": 3.4,
+       "worth": 3.4,
+       "score": 25.3,
+       "lip": true,
+       "end": "off",
+       "n": 244
+      },
+      {
+       "kind": "short",
+       "s": 5.4,
+       "worth": 5.4,
+       "score": 19,
+       "lip": false,
+       "end": "off",
+       "n": 243
+      },
+      {
+       "kind": "mid",
+       "s": 5.3,
+       "worth": 5.3,
+       "score": 18.4,
+       "lip": false,
+       "end": "off",
+       "n": 260
+      },
+      {
+       "kind": "mid",
+       "s": 4.9,
+       "worth": 3.4,
+       "score": 17.7,
+       "lip": false,
+       "end": "off",
+       "n": 247
+      },
+      {
+       "kind": "long",
+       "s": 4.3,
+       "worth": 4.3,
+       "score": 17.4,
+       "lip": false,
+       "end": "off",
+       "n": 241
+      },
+      {
+       "kind": "body",
+       "s": 4.4,
+       "worth": 3.6,
+       "score": 17.3,
+       "lip": false,
+       "end": "straight",
+       "n": 264
+      },
+      {
+       "kind": "body",
+       "s": 3.7,
+       "worth": 3.7,
+       "score": 17.1,
+       "lip": false,
+       "end": "kick",
+       "n": 249
+      },
+      {
+       "kind": "long",
+       "s": 3.4,
+       "worth": 2.6,
+       "score": 16,
+       "lip": false,
+       "end": "off",
+       "n": 241
+      }
+     ],
+     "turn": 9,
+     "beach": "vale-figueira",
+     "picked": [
+      [
+       "mid",
+       3.4,
+       3.4,
+       true,
+       353.2
+      ],
+      [
+       "short",
+       5.4,
+       5.4,
+       false,
+       286.2
+      ]
+     ],
+     "shots": [
+      [
+       "cliff",
+       8,
+       ""
+      ],
+      [
+       "lead",
+       3,
+       "mid"
+      ],
+      [
+       "nose",
+       1.9,
+       "mid"
+      ],
+      [
+       "chase",
+       3,
+       "short"
+      ],
+      [
+       "over",
+       2.8,
+       "short"
+      ],
+      [
+       "lead",
+       2.8,
+       "short"
+      ],
+      [
+       "along",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 2
+   },
+   "wall_s": 4.1,
+   "waited_s": 12.8
+  },
+  {
+   "i": 10,
+   "name": "turn-10",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=10",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/10.png",
+   "ok": true,
+   "seconds": 4.2,
+   "exit": 0,
+   "files": [
+    "t/10.raw.webp",
+    "t/10.film/000.webp",
+    "t/10.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 10,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/10.png",
+    "route": "arrifana?film=1&turn=10",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.2,
+    "frame_ms": 59.19,
+    "total_s": 4.2,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 24,
+     "lying": 8,
+     "top": [
+      {
+       "kind": "short",
+       "s": 6.7,
+       "worth": 5.3,
+       "score": 28.5,
+       "lip": true,
+       "end": "off",
+       "n": 894
+      },
+      {
+       "kind": "mid",
+       "s": 6.5,
+       "worth": 5.6,
+       "score": 28,
+       "lip": true,
+       "end": "off",
+       "n": 898
+      },
+      {
+       "kind": "body",
+       "s": 6,
+       "worth": 4.8,
+       "score": 27.6,
+       "lip": true,
+       "end": "kick",
+       "n": 896
+      },
+      {
+       "kind": "mid",
+       "s": 4.3,
+       "worth": 4.3,
+       "score": 26.1,
+       "lip": true,
+       "end": "off",
+       "n": 898
+      },
+      {
+       "kind": "short",
+       "s": 5.6,
+       "worth": 4.8,
+       "score": 25.8,
+       "lip": true,
+       "end": "off",
+       "n": 897
+      },
+      {
+       "kind": "short",
+       "s": 4.5,
+       "worth": 4.5,
+       "score": 25.7,
+       "lip": true,
+       "end": "off",
+       "n": 894
+      },
+      {
+       "kind": "short",
+       "s": 3.6,
+       "worth": 3.6,
+       "score": 25.5,
+       "lip": true,
+       "end": "off",
+       "n": 900
+      },
+      {
+       "kind": "body",
+       "s": 4.3,
+       "worth": 2.9,
+       "score": 25.1,
+       "lip": true,
+       "end": "kick",
+       "n": 896
+      }
+     ],
+     "turn": 10,
+     "beach": "tonel",
+     "picked": [
+      [
+       "short",
+       6.7,
+       5.3,
+       true,
+       28.4
+      ],
+      [
+       "mid",
+       6.5,
+       5.6,
+       true,
+       247.8
+      ]
+     ],
+     "shots": [
+      [
+       "arrive",
+       8,
+       ""
+      ],
+      [
+       "lead",
+       2.7,
+       "short"
+      ],
+      [
+       "pass",
+       2.7,
+       "short"
+      ],
+      [
+       "nose",
+       1.8,
+       "short"
+      ],
+      [
+       "lead",
+       3.2,
+       "mid"
+      ],
+      [
+       "water",
+       3.2,
+       "mid"
+      ],
+      [
+       "over",
+       1.9,
+       "mid"
+      ],
+      [
+       "waiting",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 3
+   },
+   "wall_s": 4.2,
+   "waited_s": 16.9
+  },
+  {
+   "i": 11,
+   "name": "turn-11",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=11",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/11.png",
+   "ok": true,
+   "seconds": 4.1,
+   "exit": 0,
+   "files": [
+    "t/11.raw.webp",
+    "t/11.film/000.webp",
+    "t/11.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 11,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/11.png",
+    "route": "arrifana?film=1&turn=11",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.1,
+    "frame_ms": 14.85,
+    "total_s": 4.1,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 8,
+     "lying": 2,
+     "top": [
+      {
+       "kind": "mid",
+       "s": 4.1,
+       "worth": 4.1,
+       "score": 25.2,
+       "lip": true,
+       "end": "off",
+       "n": 999
+      },
+      {
+       "kind": "short",
+       "s": 5.4,
+       "worth": 4.7,
+       "score": 18.6,
+       "lip": false,
+       "end": "off",
+       "n": 1018
+      },
+      {
+       "kind": "short",
+       "s": 5,
+       "worth": 5,
+       "score": 17.6,
+       "lip": false,
+       "end": "straight",
+       "n": 992
+      },
+      {
+       "kind": "short",
+       "s": 4.3,
+       "worth": 4.3,
+       "score": 17.2,
+       "lip": false,
+       "end": "off",
+       "n": 996
+      },
+      {
+       "kind": "mid",
+       "s": 3.8,
+       "worth": 3.8,
+       "score": 17.2,
+       "lip": false,
+       "end": "off",
+       "n": 1005
+      },
+      {
+       "kind": "short",
+       "s": 3.4,
+       "worth": 3.4,
+       "score": 17.1,
+       "lip": false,
+       "end": "off",
+       "n": 998
+      },
+      {
+       "kind": "body",
+       "s": 3.3,
+       "worth": 3.3,
+       "score": 16,
+       "lip": false,
+       "end": "kick",
+       "n": 1003
+      },
+      {
+       "kind": "body",
+       "s": 3.4,
+       "worth": 2.7,
+       "score": 15,
+       "lip": false,
+       "end": "straight",
+       "n": 994
+      }
+     ],
+     "turn": 11,
+     "beach": "castelejo",
+     "picked": [
+      [
+       "mid",
+       4.1,
+       4.1,
+       true,
+       299.2
+      ],
+      [
+       "short",
+       5.4,
+       4.7,
+       false,
+       394.4
+      ]
+     ],
+     "shots": [
+      [
+       "along",
+       8,
+       ""
+      ],
+      [
+       "lead",
+       3,
+       "mid"
+      ],
+      [
+       "nose",
+       2.4,
+       "mid"
+      ],
+      [
+       "over",
+       1.8,
+       "mid"
+      ],
+      [
+       "lead",
+       3,
+       "short"
+      ],
+      [
+       "eyes",
+       3.6,
+       "short"
+      ],
+      [
+       "shore",
+       4.5,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 3
+   },
+   "wall_s": 4.1,
+   "waited_s": 16.9
+  },
+  {
+   "i": 12,
+   "name": "turn-12",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=12",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/12.png",
+   "ok": true,
+   "seconds": 4.5,
+   "exit": 0,
+   "files": [
+    "t/12.raw.webp",
+    "t/12.film/000.webp",
+    "t/12.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 12,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/12.png",
+    "route": "arrifana?film=1&turn=12",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.5,
+    "frame_ms": 17.78,
+    "total_s": 4.5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 16,
+     "lying": 6,
+     "top": [
+      {
+       "kind": "body",
+       "s": 3.7,
+       "worth": 3.1,
+       "score": 25.1,
+       "lip": true,
+       "end": "kick",
+       "n": 353
+      },
+      {
+       "kind": "body",
+       "s": 4.2,
+       "worth": 4.2,
+       "score": 24.3,
+       "lip": true,
+       "end": "straight",
+       "n": 334
+      },
+      {
+       "kind": "body",
+       "s": 4,
+       "worth": 4,
+       "score": 24.2,
+       "lip": true,
+       "end": "kick",
+       "n": 347
+      },
+      {
+       "kind": "body",
+       "s": 2.9,
+       "worth": 2.9,
+       "score": 23,
+       "lip": true,
+       "end": "kick",
+       "n": 350
+      },
+      {
+       "kind": "short",
+       "s": 5.7,
+       "worth": 5.7,
+       "score": 20.3,
+       "lip": false,
+       "end": "off",
+       "n": 357
+      },
+      {
+       "kind": "mid",
+       "s": 5,
+       "worth": 3.7,
+       "score": 18.8,
+       "lip": false,
+       "end": "off",
+       "n": 354
+      },
+      {
+       "kind": "mid",
+       "s": 4.6,
+       "worth": 4.6,
+       "score": 18.6,
+       "lip": false,
+       "end": "off",
+       "n": 354
+      },
+      {
+       "kind": "mid",
+       "s": 5.1,
+       "worth": 4.5,
+       "score": 18.3,
+       "lip": false,
+       "end": "straight",
+       "n": 354
+      }
+     ],
+     "turn": 12,
+     "beach": "arrifana",
+     "picked": [
+      [
+       "body",
+       3.7,
+       3.1,
+       true,
+       471.8
+      ],
+      [
+       "body",
+       4.2,
+       4.2,
+       true,
+       108.8
+      ]
+     ],
+     "shots": [
+      [
+       "arrive",
+       8,
+       ""
+      ],
+      [
+       "water",
+       3.4,
+       "body"
+      ],
+      [
+       "pass",
+       3.4,
+       "body"
+      ],
+      [
+       "above",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 3
+   },
+   "wall_s": 4.5,
+   "waited_s": 17
+  },
+  {
+   "i": 13,
+   "name": "turn-13",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=13",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/13.png",
+   "ok": true,
+   "seconds": 4.2,
+   "exit": 0,
+   "files": [
+    "t/13.raw.webp",
+    "t/13.film/000.webp",
+    "t/13.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 13,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/13.png",
+    "route": "arrifana?film=1&turn=13",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.1,
+    "frame_ms": 10.45,
+    "total_s": 4.2,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 8,
+     "lying": 2,
+     "top": [
+      {
+       "kind": "body",
+       "s": 4.6,
+       "worth": 3.7,
+       "score": 26.7,
+       "lip": true,
+       "end": "kick",
+       "n": 327
+      },
+      {
+       "kind": "long",
+       "s": 7.3,
+       "worth": 6.4,
+       "score": 20.3,
+       "lip": false,
+       "end": "fall",
+       "n": 338
+      },
+      {
+       "kind": "short",
+       "s": 4,
+       "worth": 4,
+       "score": 17.9,
+       "lip": false,
+       "end": "off",
+       "n": 330
+      },
+      {
+       "kind": "long",
+       "s": 4.2,
+       "worth": 4.2,
+       "score": 17.9,
+       "lip": false,
+       "end": "off",
+       "n": 322
+      },
+      {
+       "kind": "long",
+       "s": 4.2,
+       "worth": 4.2,
+       "score": 17.7,
+       "lip": false,
+       "end": "off",
+       "n": 322
+      },
+      {
+       "kind": "short",
+       "s": 3.1,
+       "worth": 3.1,
+       "score": 16.5,
+       "lip": false,
+       "end": "off",
+       "n": 325
+      },
+      {
+       "kind": "short",
+       "s": 2.7,
+       "worth": 2.7,
+       "score": 15.7,
+       "lip": false,
+       "end": "off",
+       "n": 333
+      },
+      {
+       "kind": "body",
+       "s": 2.9,
+       "worth": 2.2,
+       "score": 14.1,
+       "lip": false,
+       "end": "straight",
+       "n": 337
+      }
+     ],
+     "turn": 13,
+     "beach": "zavial-beach",
+     "picked": [
+      [
+       "body",
+       4.6,
+       3.7,
+       true,
+       353.2
+      ],
+      [
+       "long",
+       7.3,
+       6.4,
+       false,
+       290.2
+      ]
+     ],
+     "shots": [
+      [
+       "cliff",
+       8,
+       ""
+      ],
+      [
+       "chase",
+       3,
+       "long"
+      ],
+      [
+       "nose",
+       2.5,
+       "long"
+      ],
+      [
+       "over",
+       3.6,
+       "long"
+      ],
+      [
+       "along",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 3
+   },
+   "wall_s": 4.2,
+   "waited_s": 17
+  },
+  {
+   "i": 14,
+   "name": "turn-14",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=14",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/14.png",
+   "ok": true,
+   "seconds": 4,
+   "exit": 0,
+   "files": [
+    "t/14.raw.webp",
+    "t/14.film/000.webp",
+    "t/14.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 14,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/14.png",
+    "route": "arrifana?film=1&turn=14",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4,
+    "frame_ms": 26.33,
+    "total_s": 4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 4,
+     "lying": 1,
+     "top": [
+      {
+       "kind": "short",
+       "s": 3,
+       "worth": 3,
+       "score": 24.7,
+       "lip": true,
+       "end": "off",
+       "n": 105
+      },
+      {
+       "kind": "body",
+       "s": 4.4,
+       "worth": 4.4,
+       "score": 17.2,
+       "lip": false,
+       "end": "kick",
+       "n": 119
+      },
+      {
+       "kind": "short",
+       "s": 5,
+       "worth": 4.1,
+       "score": 17.1,
+       "lip": false,
+       "end": "fall",
+       "n": 111
+      },
+      {
+       "kind": "mid",
+       "s": 4.1,
+       "worth": 3.3,
+       "score": 15.6,
+       "lip": false,
+       "end": "off",
+       "n": 108
+      }
+     ],
+     "turn": 14,
+     "beach": "ponta-ruiva",
+     "picked": [
+      [
+       "short",
+       3,
+       3,
+       true,
+       326.9
+      ],
+      [
+       "mid",
+       4.1,
+       3.3,
+       false,
+       258.6
+      ]
+     ],
+     "shots": [
+      [
+       "arrive",
+       8,
+       ""
+      ],
+      [
+       "barrel",
+       5.3,
+       ""
+      ],
+      [
+       "lead",
+       3,
+       "mid"
+      ],
+      [
+       "nose",
+       2.2,
+       "mid"
+      ],
+      [
+       "waiting",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)",
+     "warning@3s: Calling [RenderPassEncoder (unlabeled)].Draw with an index count of 0 is unusual."
+    ],
+    "shared": 3
+   },
+   "wall_s": 4,
+   "waited_s": 17
+  },
+  {
+   "i": 15,
+   "name": "turn-15",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=15",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/15.png",
+   "ok": true,
+   "seconds": 3.5,
+   "exit": 0,
+   "files": [
+    "t/15.raw.webp",
+    "t/15.film/000.webp",
+    "t/15.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 15,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/15.png",
+    "route": "arrifana?film=1&turn=15",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 3.5,
+    "frame_ms": 41.06,
+    "total_s": 3.5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 11,
+     "lying": 1,
+     "top": [
+      {
+       "kind": "short",
+       "s": 8.1,
+       "worth": 7.4,
+       "score": 20.2,
+       "lip": false,
+       "end": "off",
+       "n": 529
+      },
+      {
+       "kind": "short",
+       "s": 7.1,
+       "worth": 7.1,
+       "score": 19.5,
+       "lip": false,
+       "end": "off",
+       "n": 525
+      },
+      {
+       "kind": "long",
+       "s": 4.5,
+       "worth": 3.6,
+       "score": 14.8,
+       "lip": false,
+       "end": "fall",
+       "n": 534
+      },
+      {
+       "kind": "mid",
+       "s": 3.4,
+       "worth": 3.4,
+       "score": 14.6,
+       "lip": false,
+       "end": "off",
+       "n": 532
+      },
+      {
+       "kind": "body",
+       "s": 2.7,
+       "worth": 2.7,
+       "score": 14.5,
+       "lip": false,
+       "end": "straight",
+       "n": 527
+      },
+      {
+       "kind": "mid",
+       "s": 4.5,
+       "worth": 4.5,
+       "score": 14.4,
+       "lip": false,
+       "end": "fall",
+       "n": 528
+      },
+      {
+       "kind": "short",
+       "s": 3.3,
+       "worth": 3.3,
+       "score": 14.1,
+       "lip": false,
+       "end": "off",
+       "n": 525
+      },
+      {
+       "kind": "short",
+       "s": 3.1,
+       "worth": 3.1,
+       "score": 14,
+       "lip": false,
+       "end": "off",
+       "n": 525
+      }
+     ],
+     "turn": 15,
+     "beach": "praia-da-rocha",
+     "picked": [
+      [
+       "short",
+       8.1,
+       7.4,
+       false,
+       242.3
+      ],
+      [
+       "short",
+       7.1,
+       7.1,
+       false,
+       435.1
+      ]
+     ],
+     "shots": [
+      [
+       "along",
+       8,
+       ""
+      ],
+      [
+       "channel",
+       4.9,
+       ""
+      ],
+      [
+       "lead",
+       3,
+       "short"
+      ],
+      [
+       "nose",
+       2.5,
+       "short"
+      ],
+      [
+       "eyes",
+       3.1,
+       "short"
+      ],
+      [
+       "shore",
+       4.5,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 4
+   },
+   "wall_s": 3.5,
+   "waited_s": 21
+  },
+  {
+   "i": 16,
+   "name": "turn-16",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=16",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/16.png",
+   "ok": true,
+   "seconds": 3.4,
+   "exit": 0,
+   "files": [
+    "t/16.raw.webp",
+    "t/16.film/000.webp",
+    "t/16.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 16,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/16.png",
+    "route": "arrifana?film=1&turn=16",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 3.4,
+    "frame_ms": 13.64,
+    "total_s": 3.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 6,
+     "lying": 1,
+     "top": [
+      {
+       "kind": "body",
+       "s": 4.5,
+       "worth": 3.7,
+       "score": 25.4,
+       "lip": true,
+       "end": "straight",
+       "n": 905
+      },
+      {
+       "kind": "short",
+       "s": 6.7,
+       "worth": 5.3,
+       "score": 20.5,
+       "lip": false,
+       "end": "straight",
+       "n": 900
+      },
+      {
+       "kind": "short",
+       "s": 5.8,
+       "worth": 5.8,
+       "score": 20.2,
+       "lip": false,
+       "end": "off",
+       "n": 876
+      },
+      {
+       "kind": "short",
+       "s": 3.5,
+       "worth": 3.5,
+       "score": 16.1,
+       "lip": false,
+       "end": "off",
+       "n": 881
+      },
+      {
+       "kind": "mid",
+       "s": 3.5,
+       "worth": 3.5,
+       "score": 16,
+       "lip": false,
+       "end": "off",
+       "n": 882
+      },
+      {
+       "kind": "long",
+       "s": 3.4,
+       "worth": 2.7,
+       "score": 15.4,
+       "lip": false,
+       "end": "straight",
+       "n": 878
+      }
+     ],
+     "turn": 16,
+     "beach": "amado",
+     "picked": [
+      [
+       "body",
+       4.5,
+       3.7,
+       true,
+       284.4
+      ],
+      [
+       "short",
+       6.7,
+       5.3,
+       false,
+       362.4
+      ]
+     ],
+     "shots": [
+      [
+       "cliff",
+       8,
+       ""
+      ],
+      [
+       "water",
+       3,
+       "short"
+      ],
+      [
+       "nose",
+       2.5,
+       "short"
+      ],
+      [
+       "chase",
+       2.5,
+       "short"
+      ],
+      [
+       "waiting",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 4
+   },
+   "wall_s": 3.4,
+   "waited_s": 21.1
+  },
+  {
+   "i": 17,
+   "name": "turn-17",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=17",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/17.png",
+   "ok": true,
+   "seconds": 3.4,
+   "exit": 0,
+   "files": [
+    "t/17.raw.webp",
+    "t/17.film/000.webp",
+    "t/17.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 17,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/17.png",
+    "route": "arrifana?film=1&turn=17",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 3.4,
+    "frame_ms": 60.94,
+    "total_s": 3.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 16,
+     "lying": 8,
+     "top": [
+      {
+       "kind": "mid",
+       "s": 5.1,
+       "worth": 5.1,
+       "score": 26,
+       "lip": true,
+       "end": "off",
+       "n": 749
+      },
+      {
+       "kind": "body",
+       "s": 2.9,
+       "worth": 2.9,
+       "score": 21.6,
+       "lip": true,
+       "end": "fall",
+       "n": 745
+      },
+      {
+       "kind": "body",
+       "s": 3.4,
+       "worth": 2.2,
+       "score": 19.2,
+       "lip": true,
+       "end": "straight",
+       "n": 741
+      },
+      {
+       "kind": "body",
+       "s": 5.3,
+       "worth": 5.3,
+       "score": 19,
+       "lip": false,
+       "end": "kick",
+       "n": 745
+      },
+      {
+       "kind": "body",
+       "s": 3.3,
+       "worth": 2.3,
+       "score": 18.4,
+       "lip": true,
+       "end": "straight",
+       "n": 748
+      },
+      {
+       "kind": "short",
+       "s": 5.7,
+       "worth": 4.9,
+       "score": 18.2,
+       "lip": false,
+       "end": "off",
+       "n": 746
+      },
+      {
+       "kind": "body",
+       "s": 3.3,
+       "worth": 2.7,
+       "score": 18.1,
+       "lip": true,
+       "end": "straight",
+       "n": 751
+      },
+      {
+       "kind": "mid",
+       "s": 4,
+       "worth": 3.5,
+       "score": 16.1,
+       "lip": false,
+       "end": "off",
+       "n": 749
+      }
+     ],
+     "turn": 17,
+     "beach": "cordoama",
+     "picked": [
+      [
+       "mid",
+       5.1,
+       5.1,
+       true,
+       108.9
+      ],
+      [
+       "body",
+       2.9,
+       2.9,
+       true,
+       175
+      ]
+     ],
+     "shots": [
+      [
+       "arrive",
+       8,
+       ""
+      ],
+      [
+       "pass",
+       3,
+       "body"
+      ],
+      [
+       "water",
+       3,
+       "body"
+      ],
+      [
+       "pass",
+       4.5,
+       "mid"
+      ],
+      [
+       "nose",
+       2,
+       "mid"
+      ],
+      [
+       "lead",
+       1.8,
+       "mid"
+      ],
+      [
+       "above",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 4
+   },
+   "wall_s": 3.4,
+   "waited_s": 21.1
+  },
+  {
+   "i": 18,
+   "name": "turn-18",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=18",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/18.png",
+   "ok": true,
+   "seconds": 3.4,
+   "exit": 0,
+   "files": [
+    "t/18.raw.webp",
+    "t/18.film/000.webp",
+    "t/18.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 18,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/18.png",
+    "route": "arrifana?film=1&turn=18",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 3.4,
+    "frame_ms": 20.4,
+    "total_s": 3.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 2,
+     "lying": 1,
+     "top": [
+      {
+       "kind": "body",
+       "s": 4,
+       "worth": 4,
+       "score": 24.6,
+       "lip": true,
+       "end": "kick",
+       "n": 451
+      },
+      {
+       "kind": "short",
+       "s": 3.1,
+       "worth": 3.1,
+       "score": 14.8,
+       "lip": false,
+       "end": "off",
+       "n": 452
+      }
+     ],
+     "turn": 18,
+     "beach": "arrifana-point",
+     "picked": [
+      [
+       "body",
+       4,
+       4,
+       true,
+       759.8
+      ],
+      [
+       "short",
+       3.1,
+       3.1,
+       false,
+       214
+      ]
+     ],
+     "shots": [
+      [
+       "cliff",
+       8,
+       ""
+      ],
+      [
+       "barrel",
+       5.3,
+       ""
+      ],
+      [
+       "pass",
+       3,
+       "short"
+      ],
+      [
+       "lead",
+       3.2,
+       "short"
+      ],
+      [
+       "pass",
+       3.3,
+       "body"
+      ],
+      [
+       "water",
+       3.3,
+       "body"
+      ],
+      [
+       "along",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 4
+   },
+   "wall_s": 3.4,
+   "waited_s": 21.2
+  },
+  {
+   "i": 19,
+   "name": "turn-19",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=19",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/19.png",
+   "ok": true,
+   "seconds": 4.7,
+   "exit": 0,
+   "files": [
+    "t/19.raw.webp",
+    "t/19.film/000.webp",
+    "t/19.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 19,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/19.png",
+    "route": "arrifana?film=1&turn=19",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 4.2,
+    "frame_ms": 13.04,
+    "total_s": 4.6,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 10,
+     "lying": 4,
+     "top": [
+      {
+       "kind": "body",
+       "s": 7.2,
+       "worth": 6.3,
+       "score": 28,
+       "lip": true,
+       "end": "fall",
+       "n": 498
+      },
+      {
+       "kind": "short",
+       "s": 6,
+       "worth": 5.2,
+       "score": 23.4,
+       "lip": true,
+       "end": "off",
+       "n": 497
+      },
+      {
+       "kind": "short",
+       "s": 7.4,
+       "worth": 5.9,
+       "score": 21.4,
+       "lip": false,
+       "end": "off",
+       "n": 491
+      },
+      {
+       "kind": "short",
+       "s": 7.5,
+       "worth": 6.6,
+       "score": 20.7,
+       "lip": false,
+       "end": "fall",
+       "n": 490
+      },
+      {
+       "kind": "body",
+       "s": 5,
+       "worth": 5,
+       "score": 19.1,
+       "lip": false,
+       "end": "kick",
+       "n": 504
+      },
+      {
+       "kind": "mid",
+       "s": 4.3,
+       "worth": 4.3,
+       "score": 17.8,
+       "lip": false,
+       "end": "off",
+       "n": 516
+      },
+      {
+       "kind": "mid",
+       "s": 4.1,
+       "worth": 4.1,
+       "score": 17.3,
+       "lip": false,
+       "end": "off",
+       "n": 515
+      },
+      {
+       "kind": "mid",
+       "s": 3.5,
+       "worth": 2.4,
+       "score": 17,
+       "lip": false,
+       "end": "off",
+       "n": 494
+      }
+     ],
+     "turn": 19,
+     "beach": "bordeira",
+     "picked": [
+      [
+       "body",
+       7.2,
+       6.3,
+       true,
+       853.9
+      ],
+      [
+       "short",
+       7.4,
+       5.9,
+       false,
+       313.7
+      ]
+     ],
+     "shots": [
+      [
+       "arrive",
+       8,
+       ""
+      ],
+      [
+       "channel",
+       3.3,
+       ""
+      ],
+      [
+       "lead",
+       3.1,
+       "short"
+      ],
+      [
+       "nose",
+       2.5,
+       "short"
+      ],
+      [
+       "eyes",
+       2.3,
+       "short"
+      ],
+      [
+       "water",
+       4.5,
+       "body"
+      ],
+      [
+       "pass",
+       4.5,
+       "body"
+      ],
+      [
+       "waiting",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 4
+   },
+   "wall_s": 4.7,
+   "waited_s": 21.5
+  },
+  {
+   "i": 20,
+   "name": "turn-20",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=20",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/20.png",
+   "ok": true,
+   "seconds": 3.3,
+   "exit": 0,
+   "files": [
+    "t/20.raw.webp",
+    "t/20.film/000.webp",
+    "t/20.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 20,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/20.png",
+    "route": "arrifana?film=1&turn=20",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 3.2,
+    "frame_ms": 13.23,
+    "total_s": 3.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 16,
+     "lying": 8,
+     "top": [
+      {
+       "kind": "short",
+       "s": 4.9,
+       "worth": 4.9,
+       "score": 26.1,
+       "lip": true,
+       "end": "straight",
+       "n": 746
+      },
+      {
+       "kind": "body",
+       "s": 3.1,
+       "worth": 3.1,
+       "score": 23.8,
+       "lip": true,
+       "end": "straight",
+       "n": 741
+      },
+      {
+       "kind": "short",
+       "s": 5.9,
+       "worth": 3.7,
+       "score": 19.6,
+       "lip": false,
+       "end": "off",
+       "n": 739
+      },
+      {
+       "kind": "short",
+       "s": 4.4,
+       "worth": 4.4,
+       "score": 17.7,
+       "lip": false,
+       "end": "off",
+       "n": 750
+      },
+      {
+       "kind": "body",
+       "s": 3.9,
+       "worth": 3.3,
+       "score": 17.2,
+       "lip": false,
+       "end": "kick",
+       "n": 754
+      },
+      {
+       "kind": "body",
+       "s": 3.3,
+       "worth": 3.3,
+       "score": 17,
+       "lip": false,
+       "end": "straight",
+       "n": 757
+      },
+      {
+       "kind": "body",
+       "s": 4.1,
+       "worth": 4.1,
+       "score": 16.7,
+       "lip": false,
+       "end": "kick",
+       "n": 751
+      },
+      {
+       "kind": "short",
+       "s": 4.3,
+       "worth": 4.3,
+       "score": 16.6,
+       "lip": false,
+       "end": "off",
+       "n": 755
+      }
+     ],
+     "turn": 20,
+     "beach": "beliche",
+     "picked": [
+      [
+       "short",
+       4.9,
+       4.9,
+       true,
+       265
+      ],
+      [
+       "body",
+       3.1,
+       3.1,
+       true,
+       338.7
+      ]
+     ],
+     "shots": [
+      [
+       "along",
+       8,
+       ""
+      ],
+      [
+       "water",
+       2.9,
+       "body"
+      ],
+      [
+       "pass",
+       2.9,
+       "body"
+      ],
+      [
+       "pass",
+       3,
+       "short"
+      ],
+      [
+       "nose",
+       2.5,
+       "short"
+      ],
+      [
+       "lead",
+       2.1,
+       "short"
+      ],
+      [
+       "shore",
+       4.5,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 5
+   },
+   "wall_s": 3.3,
+   "waited_s": 24.5
+  },
+  {
+   "i": 21,
+   "name": "turn-21",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=21",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/21.png",
+   "ok": true,
+   "seconds": 3.4,
+   "exit": 0,
+   "files": [
+    "t/21.raw.webp",
+    "t/21.film/000.webp",
+    "t/21.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 21,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/21.png",
+    "route": "arrifana?film=1&turn=21",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 3.3,
+    "frame_ms": 15.03,
+    "total_s": 3.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 16,
+     "lying": 11,
+     "top": [
+      {
+       "kind": "body",
+       "s": 4.4,
+       "worth": 3.1,
+       "score": 25.3,
+       "lip": true,
+       "end": "straight",
+       "n": 249
+      },
+      {
+       "kind": "body",
+       "s": 3.6,
+       "worth": 2.7,
+       "score": 24.2,
+       "lip": true,
+       "end": "kick",
+       "n": 248
+      },
+      {
+       "kind": "short",
+       "s": 3.9,
+       "worth": 3.9,
+       "score": 17.8,
+       "lip": false,
+       "end": "off",
+       "n": 251
+      },
+      {
+       "kind": "body",
+       "s": 4.4,
+       "worth": 3.6,
+       "score": 17.5,
+       "lip": false,
+       "end": "straight",
+       "n": 252
+      },
+      {
+       "kind": "body",
+       "s": 3.9,
+       "worth": 3.9,
+       "score": 16.9,
+       "lip": false,
+       "end": "straight",
+       "n": 255
+      },
+      {
+       "kind": "long",
+       "s": 4.1,
+       "worth": 3.4,
+       "score": 16.9,
+       "lip": false,
+       "end": "off",
+       "n": 241
+      },
+      {
+       "kind": "body",
+       "s": 4.3,
+       "worth": 2.7,
+       "score": 16.9,
+       "lip": false,
+       "end": "straight",
+       "n": 248
+      },
+      {
+       "kind": "body",
+       "s": 4.1,
+       "worth": 3.1,
+       "score": 16.8,
+       "lip": false,
+       "end": "kick",
+       "n": 255
+      }
+     ],
+     "turn": 21,
+     "beach": "vale-figueira",
+     "picked": [
+      [
+       "body",
+       4.4,
+       3.1,
+       true,
+       899.7
+      ],
+      [
+       "body",
+       3.6,
+       2.7,
+       true,
+       108.8
+      ]
+     ],
+     "shots": [
+      [
+       "cliff",
+       8,
+       ""
+      ],
+      [
+       "pass",
+       2.7,
+       "body"
+      ],
+      [
+       "water",
+       2.7,
+       "body"
+      ],
+      [
+       "waiting",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 5
+   },
+   "wall_s": 3.4,
+   "waited_s": 24.5
+  },
+  {
+   "i": 22,
+   "name": "turn-22",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=22",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/22.png",
+   "ok": true,
+   "seconds": 3.3,
+   "exit": 0,
+   "files": [
+    "t/22.raw.webp",
+    "t/22.film/000.webp",
+    "t/22.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 22,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/22.png",
+    "route": "arrifana?film=1&turn=22",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 3.2,
+    "frame_ms": 39.93,
+    "total_s": 3.2,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 10,
+     "lying": 4,
+     "top": [
+      {
+       "kind": "short",
+       "s": 5.7,
+       "worth": 4.9,
+       "score": 27.1,
+       "lip": true,
+       "end": "off",
+       "n": 900
+      },
+      {
+       "kind": "short",
+       "s": 5.6,
+       "worth": 4.6,
+       "score": 27.1,
+       "lip": true,
+       "end": "off",
+       "n": 900
+      },
+      {
+       "kind": "body",
+       "s": 6.1,
+       "worth": 5,
+       "score": 19.8,
+       "lip": false,
+       "end": "straight",
+       "n": 896
+      },
+      {
+       "kind": "short",
+       "s": 3.2,
+       "worth": 3.2,
+       "score": 16.9,
+       "lip": false,
+       "end": "off",
+       "n": 894
+      },
+      {
+       "kind": "body",
+       "s": 2.9,
+       "worth": 2.9,
+       "score": 15.8,
+       "lip": false,
+       "end": "kick",
+       "n": 896
+      },
+      {
+       "kind": "body",
+       "s": 3.3,
+       "worth": 2.6,
+       "score": 15.4,
+       "lip": false,
+       "end": "straight",
+       "n": 896
+      },
+      {
+       "kind": "short",
+       "s": 4,
+       "worth": 3.1,
+       "score": 15.3,
+       "lip": false,
+       "end": "fall",
+       "n": 910
+      },
+      {
+       "kind": "short",
+       "s": 3.1,
+       "worth": 3.1,
+       "score": 14.9,
+       "lip": false,
+       "end": "off",
+       "n": 913
+      }
+     ],
+     "turn": 22,
+     "beach": "tonel",
+     "picked": [
+      [
+       "short",
+       5.7,
+       4.9,
+       true,
+       353.5
+      ],
+      [
+       "body",
+       6.1,
+       5,
+       false,
+       287
+      ]
+     ],
+     "shots": [
+      [
+       "arrive",
+       8,
+       ""
+      ],
+      [
+       "barrel",
+       5.1,
+       ""
+      ],
+      [
+       "water",
+       3.9,
+       "body"
+      ],
+      [
+       "pass",
+       3.9,
+       "body"
+      ],
+      [
+       "water",
+       3,
+       "short"
+      ],
+      [
+       "nose",
+       2.5,
+       "short"
+      ],
+      [
+       "chase",
+       2.1,
+       "short"
+      ],
+      [
+       "above",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 5
+   },
+   "wall_s": 3.3,
+   "waited_s": 24.5
+  },
+  {
+   "i": 23,
+   "name": "turn-23",
+   "type": "render",
+   "build": "origin/gpu/0102-body-sweep-d",
+   "sha": "7207910ee1f5bac340b92f85f09a9cac5a037fae",
+   "route": "arrifana?film=1&turn=23",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "raw": "only",
+   "film": {
+    "frames": 12,
+    "step": 100
+   },
+   "out": "t/23.png",
+   "ok": true,
+   "seconds": 3.5,
+   "exit": 0,
+   "files": [
+    "t/23.raw.webp",
+    "t/23.film/000.webp",
+    "t/23.film/010.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 23,
+    "out": "/Users/flo/surf-gpu-work/out/0102-body-film1/t/23.png",
+    "route": "arrifana?film=1&turn=23",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 3.5,
+    "frame_ms": 17.01,
+    "total_s": 3.5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 12,
+     "step": 100,
+     "masks": true,
+     "step_min": 100,
+     "step_max": 100,
+     "cuts": []
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "found": 8,
+     "lying": 2,
+     "top": [
+      {
+       "kind": "mid",
+       "s": 4.1,
+       "worth": 4.1,
+       "score": 25.2,
+       "lip": true,
+       "end": "off",
+       "n": 999
+      },
+      {
+       "kind": "short",
+       "s": 5.4,
+       "worth": 4.7,
+       "score": 18.6,
+       "lip": false,
+       "end": "off",
+       "n": 1018
+      },
+      {
+       "kind": "short",
+       "s": 5,
+       "worth": 5,
+       "score": 17.6,
+       "lip": false,
+       "end": "straight",
+       "n": 992
+      },
+      {
+       "kind": "short",
+       "s": 4.3,
+       "worth": 4.3,
+       "score": 17.2,
+       "lip": false,
+       "end": "off",
+       "n": 996
+      },
+      {
+       "kind": "mid",
+       "s": 3.8,
+       "worth": 3.8,
+       "score": 17.2,
+       "lip": false,
+       "end": "off",
+       "n": 1005
+      },
+      {
+       "kind": "short",
+       "s": 3.4,
+       "worth": 3.4,
+       "score": 17.1,
+       "lip": false,
+       "end": "off",
+       "n": 998
+      },
+      {
+       "kind": "body",
+       "s": 3.3,
+       "worth": 3.3,
+       "score": 16,
+       "lip": false,
+       "end": "kick",
+       "n": 1003
+      },
+      {
+       "kind": "body",
+       "s": 3.4,
+       "worth": 2.7,
+       "score": 15,
+       "lip": false,
+       "end": "straight",
+       "n": 994
+      }
+     ],
+     "turn": 23,
+     "beach": "castelejo",
+     "picked": [
+      [
+       "mid",
+       4.1,
+       4.1,
+       true,
+       299.2
+      ],
+      [
+       "short",
+       5.4,
+       4.7,
+       false,
+       394.4
+      ]
+     ],
+     "shots": [
+      [
+       "cliff",
+       8,
+       ""
+      ],
+      [
+       "water",
+       3,
+       "mid"
+      ],
+      [
+       "nose",
+       2.4,
+       "mid"
+      ],
+      [
+       "chase",
+       1.8,
+       "mid"
+      ],
+      [
+       "water",
+       3,
+       "short"
+      ],
+      [
+       "chase",
+       4.4,
+       "short"
+      ],
+      [
+       "along",
+       8,
+       ""
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 5
+   },
+   "wall_s": 3.5,
+   "waited_s": 24.6
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 1.9
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 2.4
+  }
+ }
+}
