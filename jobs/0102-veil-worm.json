@@ -1,0 +1,48 @@
+{
+ "note": "Veil: the worms at Tonel, foam or face",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "film": {
+   "frames": 30,
+   "step": 60,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "name": "asis",
+   "build": "c06735e39cc7f2ec9d960ae5c034398136caaf15",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "asis.png"
+  },
+  {
+   "name": "noslope",
+   "build": "origin/gpu/0102-veil-worm-noslope",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "noslope.png"
+  },
+  {
+   "name": "norelief",
+   "build": "origin/gpu/0102-veil-worm-norelief",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "norelief.png"
+  },
+  {
+   "name": "mine",
+   "build": "origin/gpu/0102-veil-worm-mine",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "mine.png"
+  }
+ ]
+}
