@@ -1,0 +1,14 @@
+{
+ "date": "2027-01-02",
+ "from": "14:00",
+ "to": "14:05",
+ "spot": "burgau",
+ "face_m": 0.8,
+ "approx": true,
+ "source": "video",
+ "surfed": false,
+ "notes": "Group video from the cafe above the beach: one ridden wave, rider as scale, face 0.7 to 0.9 m; maybe not a main set. Clean, peeling right along the sand.",
+ "by": "Florian",
+ "predicted_m": 0.64,
+ "model_m": 0.7
+}

@@ -1,0 +1,15 @@
+{
+ "date": "2027-01-02",
+ "from": "14:45",
+ "to": "14:50",
+ "spot": "zavial-beach",
+ "surfed": false,
+ "look": "arrival",
+ "lip": "throwing",
+ "crowd": 12,
+ "notes": "Florian: okay, but too steep and heavy; they drove on to Cabanas Velhas. Lip from his words. Group video from the sand: lineup too far to size, about 12 surfers in view.",
+ "moved_to": "cabanas-velhas",
+ "by": "Florian",
+ "predicted_m": 2.38,
+ "model_m": 2.06
+}
