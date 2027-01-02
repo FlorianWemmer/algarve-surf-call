@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T01:33:57Z",
- "disk_free_gb": 123,
+ "updated": "2027-01-02T01:34:29Z",
+ "disk_free_gb": 122,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:33:57Z",
-   "free_gb": 123,
-   "gpu_now": 84,
-   "gpu_10min": 4,
+   "beat": "2027-01-02T01:34:29Z",
+   "free_gb": 122,
+   "gpu_now": 52,
+   "gpu_10min": 7,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "000-0-1-0140-critic-final",
    "since": "2027-01-02T01:33:24Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
