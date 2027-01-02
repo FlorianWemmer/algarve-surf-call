@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T11:52:17Z",
+ "beat": "2027-01-02T11:52:54Z",
  "free_gb": 198,
- "gpu_now": 35,
- "gpu_10min": 55,
+ "gpu_now": 68,
+ "gpu_10min": 53,
  "hold": null,
  "running": [
-  {
-   "id": "0102-lip-slab6",
-   "since": "2027-01-02T11:50:13Z",
-   "stage": "pictures",
-   "done": 24,
-   "total": 24,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-crater-face",
    "since": "2027-01-02T11:51:33Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-camera-gate2",
    "since": "2027-01-02T11:52:03Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 10,
    "total": 28,
    "large": false,
    "exclusive": false
@@ -43,14 +34,18 @@
    "total": 24,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "0102-sealight-try6",
+   "since": "2027-01-02T11:52:47Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 18,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "0102-sealight-try5",
-   "up": 1,
-   "parts": 9
-  },
   {
    "id": "0102-foam-edge-film",
    "up": 0,
@@ -75,6 +70,11 @@
    "id": "0102-closeout-wavecheck2",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-lip-slab6",
+   "up": 0,
+   "parts": 12
   }
  ],
  "upload_trouble": null
