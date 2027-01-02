@@ -1,38 +1,84 @@
 {
  "name": "mac-metal-ae13",
  "kind": "metal",
- "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:35:55Z",
+ "since": "2027-01-02T18:35:58Z",
+ "beat": "2027-01-02T18:35:59Z",
  "free_gb": 154,
- "gpu_now": 0,
- "gpu_10min": 39,
- "hold": "stopped",
- "running": [],
+ "gpu_now": null,
+ "gpu_10min": null,
+ "hold": null,
+ "running": [
+  {
+   "id": "000-0102-strip-102",
+   "since": "2027-01-02T18:35:59Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 3,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-white-speed1",
+   "since": "2027-01-02T18:35:59Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 3,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-under12",
+   "since": "2027-01-02T18:35:59Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 46,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-pair",
+   "since": "2027-01-02T18:35:59Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 14,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-inner1",
+   "since": "2027-01-02T18:35:59Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  }
+ ],
  "uploading": [
   {
-   "id": "000-0102-white-time6",
+   "id": "000-0102-strip-100",
    "up": 0,
-   "parts": 10
+   "parts": 1
   },
   {
    "id": "000-0102-strip-95",
    "up": 0,
-   "parts": 6
+   "parts": 1
   },
   {
    "id": "000-0102-strip-96",
    "up": 0,
-   "parts": 2
+   "parts": 1
   },
   {
    "id": "000-0102-strip-98",
    "up": 0,
-   "parts": 3
+   "parts": 1
   },
   {
-   "id": "000-0102-strip-100",
+   "id": "000-0102-white-time6",
    "up": 0,
-   "parts": 2
+   "parts": 1
   },
   {
    "id": "0102-strip-holes13",
@@ -560,5 +606,5 @@
    "parts": 1
   }
  ],
- "upload_trouble": "git push: fatal: '/var/empty/uploads-held-size-quota' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the r"
+ "upload_trouble": null
 }

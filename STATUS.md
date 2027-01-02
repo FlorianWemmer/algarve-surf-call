@@ -1,35 +1,35 @@
 # Render farm
 
 Written 2027-01-02 18:35 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
-The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
+The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:35 | 154 GB | 0 %, 39 % | stopped |
+| mac-metal-ae13 | metal | 2027-01-02 18:35 | 18:35 | 154 GB | None %, None % | working |
 
-## Running (0)
+## Running (5)
 
-Nothing.
+- **000-0102-strip-102** 0 of 3, prepare, since 18:35, mac-metal-ae13
+- **000-0102-white-speed1** 0 of 3, prepare, since 18:35, mac-metal-ae13
+- **0102-camera-under12** 0 of 46, prepare, since 18:35, mac-metal-ae13
+- **0102-crater-pair** 0 of 14, prepare, since 18:35, mac-metal-ae13
+- **0102-white-inner1** 0 of 5, claim, since 18:35, mac-metal-ae13
 
-## Waiting (9), in order
+## Waiting (5), in order
 
-1. 000-0102-strip-102: 2 pictures
-2. 0102-camera-under12: 46 pictures
-3. 0102-white-rim1: 14 pictures
-4. 0102-crater-pair: 14 pictures
-5. 0102-veil-map7: 6 pictures
-6. 0102-strip-99: 6 pictures
-7. 0102-lip-edge2: 16 pictures
-8. 0102-strip-101: 10 pictures
-9. 0102-white-inner1: 4 pictures
+1. 0102-lip-edge2: 16 pictures
+2. 0102-strip-101: 10 pictures
+3. 0102-veil-map7: 6 pictures
+4. 0102-strip-99: 6 pictures
+5. 0102-white-rim1: 14 pictures
 
 ## Pictures going up
 
-- 000-0102-white-time6: 0 of 10 parts
-- 000-0102-strip-95: 0 of 6 parts
-- 000-0102-strip-96: 0 of 2 parts
-- 000-0102-strip-98: 0 of 3 parts
-- 000-0102-strip-100: 0 of 2 parts
+- 000-0102-strip-100: 0 of 1 parts
+- 000-0102-strip-95: 0 of 1 parts
+- 000-0102-strip-96: 0 of 1 parts
+- 000-0102-strip-98: 0 of 1 parts
+- 000-0102-white-time6: 0 of 1 parts
 - 0102-strip-holes13: 0 of 33 parts
 - 0102-camera-dive4: 0 of 1 parts
 - 0102-camera-dive5: 0 of 12 parts
@@ -135,7 +135,6 @@ Nothing.
 - 0102-smooth-cells5: 0 of 1 parts
 - 0102-crater-preview: 0 of 121 parts
 - c2-check: 0 of 1 parts
-- mac-metal-ae13 cannot send: git push: fatal: '/var/empty/uploads-held-size-quota' does not appear to be a git repository fatal: Could not read from remote repository. Please make sure you have the correct access rights and the r
 
 ## Last 10 finished
 
