@@ -10784,10 +10784,10 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0, previous = 0, dirty = true, blending = false, preview=false, handover = 0;
   const most=volume ? 8300000 : 2600000;
-  const tempo=renderer.tempo ?? pacer({most,least:560000,start:volume ? most : 1000000,phone:!volume},+stored('surf-size'),pixels=>stored('surf-size',Math.round(pixels)));
+  const tempo=pacer({most:4000000,least:4000000,start:4000000,phone:!volume},0*stored('surf-size'),pixels=>stored('surf-size',Math.round(pixels)));
   let crisp=1;
   const shot={time:0,eye:new T.Vector3(),turn:new T.Quaternion()};
-  const fullScale=()=>Math.min(devicePixelRatio,2.1);
+  const fullScale=()=>devicePixelRatio;
   let calm=0, filmed=null;
   function tuneResolution(dt,shot) {
     const cut=shot!==filmed;
