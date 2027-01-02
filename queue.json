@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T21:05:25Z",
+ "updated": "2027-01-02T21:06:00Z",
  "disk_free_gb": 161,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:05:25Z",
+   "beat": "2027-01-02T21:06:00Z",
    "free_gb": 161,
-   "gpu_now": 46,
-   "gpu_10min": 41,
+   "gpu_now": 65,
+   "gpu_10min": 42,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "000-0102-strip-131",
    "since": "2027-01-02T21:02:46Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 13,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-white-closes2",
    "since": "2027-01-02T21:03:00Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 12,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -48,25 +48,24 @@
    "id": "0102-white-closes3",
    "since": "2027-01-02T21:03:18Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 6,
    "total": 8,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-layer3",
+   "since": "2027-01-02T21:05:25Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 28,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-veil-layer3",
-   "kind": "pictures",
-   "total": 28,
-   "pictures": 26,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-crater-check-975cab85",
    "kind": "check",
@@ -90,14 +89,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "0102-white-closes",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T21:05:17Z",
@@ -108,8 +100,9 @@
    "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 15.0 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "8a818d458f3e66427e44654981a719e126b87312",
    "id": "0102-white-closes"
   },
   {
