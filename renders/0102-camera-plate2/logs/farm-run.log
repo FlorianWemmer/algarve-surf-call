@@ -1,0 +1,12 @@
+[22:56:07] 2 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-plate2
+[22:56:10] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:56:10] start auto-translate-0102-camera-bench-a (translate e67cd03e33bd)
+[22:56:13] auto-translate-0102-camera-bench-a: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:56:26] auto-translate-0102-camera-bench-a: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:56:41] done auto-translate-0102-camera-bench-a 30.4s (1/2) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:56:42] start tonel-before (render e67cd03e33bd)
+[22:56:54] done tonel-before 11.7s (2/2)
+[22:57:04] metrics.js: 1 pictures in 0.48 s: /Users/flo/surf-gpu-work/out/0102-camera-plate2/metrics.json
+[22:57:06] sheet.js: sheets in 1.8 s
+[22:57:06] lossless.js: 2 pictures (0 as differences) 2.6 -> 0.9 MB (36.3 %), pixels checked, in 0.4 s
+[22:57:06] 2 of 2 ok in 60 s: /Users/flo/surf-gpu-work/out/0102-camera-plate2/results.json
