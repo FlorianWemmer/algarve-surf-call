@@ -331,7 +331,8 @@ fn stream(p:vec2f)->f32{
     let high=clamp(w.x/max(.3,sea.wind.z)+.3,0.,1.); let wide=WIDE*max(.3,sea.wind.z);
     let air=max(flying(p.x),max(flying(p.x-wide),flying(p.x+wide)));
     let aside=vec2f(wide*mix(1.-high,high,air)*(1.+TORN*(2.*lattice(p*1.1+5.)-1.)),0.);
-    born=min(born,min(bornAt(p-aside),bornAt(p+aside)));
+    // Whether there is any, not how much, or the front would get holes in its middle too.
+    born*=smoothstep(.08,.4,min(bornAt(p-aside),bornAt(p+aside)));
   }
   // Much of the field is bare water, with no foam or bubbles near enough to drift in.
   let next=.9/sea.size.xy;
