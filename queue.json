@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T12:54:08Z",
+ "updated": "2027-01-02T12:54:44Z",
  "disk_free_gb": 173,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T12:54:08Z",
+   "beat": "2027-01-02T12:54:44Z",
    "free_gb": 173,
-   "gpu_now": 54,
+   "gpu_now": 41,
    "gpu_10min": 40,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "0102-foam-through2",
    "since": "2027-01-02T12:50:00Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 31,
    "total": 31,
    "large": false,
@@ -38,7 +38,7 @@
    "id": "0102-one-sheet-cut1",
    "since": "2027-01-02T12:53:16Z",
    "stage": "pictures",
-   "done": 9,
+   "done": 14,
    "total": 19,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-sealight-t11",
    "since": "2027-01-02T12:53:30Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 33,
    "large": false,
    "exclusive": false,
@@ -58,25 +58,24 @@
    "id": "0102-veil-base",
    "since": "2027-01-02T12:53:41Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 6,
    "total": 18,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-eye-try",
+   "since": "2027-01-02T12:54:14Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 9,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-wedge-eye-try",
-   "kind": "pictures",
-   "total": 9,
-   "pictures": 9,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-wedge-one-main",
    "kind": "pictures",

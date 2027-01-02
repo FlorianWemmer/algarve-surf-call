@@ -5,20 +5,20 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 12:49 | 12:54 | 173 GB | 54 %, 40 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 12:49 | 12:54 | 173 GB | 41 %, 40 % | working |
 
-## Running (5)
+## Running (6)
 
-- **0102-foam-through2** 31 of 31, pictures, since 12:50, mac-metal-ae13
+- **0102-foam-through2** 31 of 31, commit, since 12:50, mac-metal-ae13
 - **0102-lip-slabclose** 8 of 8, commit, since 12:50, mac-metal-ae13
-- **0102-one-sheet-cut1** 9 of 19, pictures, since 12:53, mac-metal-ae13
-- **0102-sealight-t11** 0 of 33, pictures, since 12:53, mac-metal-ae13
-- **0102-veil-base** 1 of 18, pictures, since 12:53, mac-metal-ae13
+- **0102-one-sheet-cut1** 14 of 19, pictures, since 12:53, mac-metal-ae13
+- **0102-sealight-t11** 9 of 33, pictures, since 12:53, mac-metal-ae13
+- **0102-veil-base** 6 of 18, pictures, since 12:53, mac-metal-ae13
+- **0102-wedge-eye-try** 0 of 9, pictures, since 12:54, mac-metal-ae13
 
-## Waiting (2), in order
+## Waiting (1), in order
 
-1. 0102-wedge-eye-try: 9 pictures
-2. 0102-wedge-one-main: 16 pictures
+1. 0102-wedge-one-main: 16 pictures
 
 ## Pictures going up
 
