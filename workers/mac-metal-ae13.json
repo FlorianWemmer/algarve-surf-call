@@ -2,45 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:55:46Z",
- "free_gb": 159,
- "gpu_now": 0,
+ "beat": "2027-01-02T16:56:21Z",
+ "free_gb": 158,
+ "gpu_now": 19,
  "gpu_10min": 36,
  "hold": "PAUSE: update of farm.py, about two minutes",
  "running": [
-  {
-   "id": "0102-white-flicker3",
-   "since": "2027-01-02T16:51:06Z",
-   "stage": "commit",
-   "done": 21,
-   "total": 21,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-crater-fold1",
    "since": "2027-01-02T16:53:18Z",
    "stage": "checks",
    "done": 3,
    "total": 3,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-last10",
-   "since": "2027-01-02T16:53:30Z",
-   "stage": "commit",
-   "done": 11,
-   "total": 11,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-smooth-foot2",
-   "since": "2027-01-02T16:54:19Z",
-   "stage": "pictures",
-   "done": 7,
-   "total": 7,
    "large": false,
    "exclusive": false
   },
@@ -57,7 +30,7 @@
    "id": "0102-white-big2",
    "since": "2027-01-02T16:55:37Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -66,7 +39,7 @@
  "uploading": [
   {
    "id": "0102-smooth-rows1",
-   "up": 23,
+   "up": 38,
    "parts": 68
   },
   {
@@ -625,9 +598,24 @@
    "parts": 2
   },
   {
+   "id": "0102-white-flicker3",
+   "up": 0,
+   "parts": 64
+  },
+  {
    "id": "0102-power-strips1",
    "up": 0,
    "parts": 2
+  },
+  {
+   "id": "0102-veil-last10",
+   "up": 0,
+   "parts": 20
+  },
+  {
+   "id": "0102-smooth-foot2",
+   "up": 0,
+   "parts": 13
   },
   {
    "id": "c2-check",
