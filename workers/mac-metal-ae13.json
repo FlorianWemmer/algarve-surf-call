@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T14:53:43Z",
+ "beat": "2027-01-02T14:54:20Z",
  "free_gb": 191,
- "gpu_now": 64,
+ "gpu_now": 10,
  "gpu_10min": 28,
  "hold": null,
  "running": [
@@ -20,7 +20,7 @@
   {
    "id": "0102-veil-calm3",
    "since": "2027-01-02T14:52:52Z",
-   "stage": "shaders",
+   "stage": "commit",
    "done": 15,
    "total": 15,
    "large": false,
@@ -29,8 +29,8 @@
   {
    "id": "0102-striplip-13",
    "since": "2027-01-02T14:53:20Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "commit",
+   "done": 19,
    "total": 19,
    "large": false,
    "exclusive": false
@@ -39,17 +39,17 @@
    "id": "0102-wedge-one-wfoam-fr",
    "since": "2027-01-02T14:53:27Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 4,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-strip-holes2",
-   "since": "2027-01-02T14:53:36Z",
+   "id": "0102-one-white16",
+   "since": "2027-01-02T14:54:14Z",
    "stage": "pictures",
    "done": 0,
-   "total": 5,
+   "total": 6,
    "large": false,
    "exclusive": false
   }
@@ -57,7 +57,7 @@
  "uploading": [
   {
    "id": "0102-wedge-one-white",
-   "up": 39,
+   "up": 61,
    "parts": 84
   },
   {
@@ -439,6 +439,11 @@
    "id": "0102-sealight-lichen3",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-strip-holes2",
+   "up": 0,
+   "parts": 3
   },
   {
    "id": "c2-check",
