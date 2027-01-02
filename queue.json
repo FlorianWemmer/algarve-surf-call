@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-02T19:31:28Z",
- "disk_free_gb": 168,
+ "updated": "2027-01-02T19:32:03Z",
+ "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:31:28Z",
-   "free_gb": 168,
-   "gpu_now": 0,
-   "gpu_10min": 28,
-   "hold": null
+   "beat": "2027-01-02T19:32:03Z",
+   "free_gb": 167,
+   "gpu_now": 54,
+   "gpu_10min": 29,
+   "hold": "PAUSE: farm.py stop at 2027-01-02T19:31:51Z"
   }
  ],
  "running": [
@@ -18,7 +18,7 @@
    "id": "000-0102-strip-123",
    "since": "2027-01-02T19:31:19Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-crater-sweep1",
    "since": "2027-01-02T19:31:19Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 41,
    "large": false,
    "exclusive": false,
