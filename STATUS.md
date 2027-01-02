@@ -5,25 +5,26 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:42 | 193 GB | 40 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:42 | 193 GB | 58 %, 38 % | working |
 
 ## Running (5)
 
 - **0102-sealight-lichen1** 0 of 4, pictures, since 14:40, mac-metal-ae13
-- **0102-one-white13** 6 of 6, pictures, since 14:41, mac-metal-ae13
-- **0102-wedge-one-base-bt** 0 of 3, pictures, since 14:41, mac-metal-ae13
-- **0102-shade-wide2** 0 of 27, pictures, since 14:41, mac-metal-ae13
-- **000-0102-strip-19** 0 of 4, prepare, since 14:42, mac-metal-ae13
+- **0102-one-white13** 6 of 6, commit, since 14:41, mac-metal-ae13
+- **0102-wedge-one-base-bt** 1 of 3, pictures, since 14:41, mac-metal-ae13
+- **0102-shade-wide2** 27 of 27, pictures, since 14:41, mac-metal-ae13
+- **000-0102-strip-19** 0 of 4, pictures, since 14:42, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (4), in order
 
 1. 0102-smooth-move2: 8 pictures
-2. 0102-sealight-dark3: 8 pictures
-3. 0102-one-white-check1: check
+2. 0102-crater-body7: 6 pictures
+3. 0102-sealight-dark3: 8 pictures
+4. 0102-one-white-check1: check
 
 ## Pictures going up
 
-- 0102-wedge-one-base: 14 of 84 parts
+- 0102-wedge-one-base: 28 of 84 parts
 - 0102-sealight-w5: 0 of 1 parts
 - 0102-wedge-one-shade-f: 0 of 21 parts
 - 0102-sealight-w6: 0 of 1 parts
