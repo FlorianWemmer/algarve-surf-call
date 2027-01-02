@@ -1,19 +1,18 @@
 # Render farm
 
-Written 2027-01-02 13:16 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:17 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:16 | 177 GB | 55 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:17 | 176 GB | 40 %, 39 % | working |
 
-## Running (5)
+## Running (4)
 
-- **0102-crater-one1** 5 of 5, shaders, since 13:13, mac-metal-ae13
-- **0102-one-sheet-cut3** 12 of 19, pictures, since 13:15, mac-metal-ae13
-- **0102-wedge-one-main-fp** 5 of 15, pictures, since 13:15, mac-metal-ae13
-- **0102-foam-through-check2** 0 of 1, pictures, since 13:15, mac-metal-ae13
-- **0102-foam-through-film2** 3 of 9, pictures, since 13:15, mac-metal-ae13
+- **0102-one-sheet-cut3** 18 of 19, pictures, since 13:15, mac-metal-ae13
+- **0102-wedge-one-main-fp** 6 of 15, pictures, since 13:15, mac-metal-ae13
+- **0102-foam-through-check2** 1 of 1, checks, since 13:15, mac-metal-ae13
+- **0102-foam-through-film2** 9 of 9, pictures, since 13:15, mac-metal-ae13
 
 ## Waiting (2), in order
 
@@ -22,7 +21,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-foam-through2: 124 of 141 parts
+- 0102-foam-through2: 137 of 141 parts
 - 0102-one-sheet-cut1: 0 of 10 parts
 - 0102-veil-base: 0 of 2 parts
 - 0102-wedge-eye-try: 0 of 14 parts
@@ -44,11 +43,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-foam-lumps2: 0 of 10 parts
 - 0102-shade-a1: 0 of 1 parts
 - 0102-strip-cut1: 0 of 1 parts
+- 0102-crater-one1: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-crater-one1 | 01-02 13:16 | 3 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.7 s | not yet |
 | 0102-strip-cut1 | 01-02 13:15 | 23 s | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-shade-a1 | 01-02 13:15 | 32 s | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-foam-lumps2 | 01-02 13:15 | 2 min | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s | not yet |
@@ -58,4 +59,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 000-0102-strip-second | 01-02 13:15 | 95 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | yes |
 | 0102-strip-second | 01-02 13:15 | 55 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | not yet |
 | 0102-sealight-q4 | 01-02 13:14 | 75 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | not yet |
-| 000-0102-strip-cut1 | 01-02 13:14 | 52 s | run.js rc=1 (results.json written; see logs/) | yes |

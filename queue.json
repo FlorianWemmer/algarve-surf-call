@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T13:16:31Z",
- "disk_free_gb": 177,
+ "updated": "2027-01-02T13:17:08Z",
+ "disk_free_gb": 176,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:16:31Z",
-   "free_gb": 177,
-   "gpu_now": 55,
-   "gpu_10min": 38,
+   "beat": "2027-01-02T13:17:08Z",
+   "free_gb": 176,
+   "gpu_now": 40,
+   "gpu_10min": 39,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-one1",
-   "since": "2027-01-02T13:13:34Z",
-   "stage": "shaders",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-one-sheet-cut3",
    "since": "2027-01-02T13:15:01Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 18,
    "total": 19,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-wedge-one-main-fp",
    "since": "2027-01-02T13:15:35Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 6,
    "total": 15,
    "large": false,
    "exclusive": false,
@@ -47,8 +37,8 @@
   {
    "id": "0102-foam-through-check2",
    "since": "2027-01-02T13:15:56Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "0102-foam-through-film2",
    "since": "2027-01-02T13:15:56Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 9,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -92,7 +82,7 @@
  "uploading": [
   {
    "id": "0102-foam-through2",
-   "up": 124,
+   "up": 137,
    "parts": 141,
    "worker": "mac-metal-ae13"
   },
@@ -221,9 +211,27 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-one1",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:16:41Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 186,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.7 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-crater-one1"
+  },
   {
    "at": "2027-01-02T13:15:54Z",
    "worker": "mac-metal-ae13",
@@ -706,19 +714,6 @@
    "uploaded": true,
    "commit": "2f9c3ac3a574c3e79216ab1c2062e3e123182f2f",
    "id": "0102-critic-air"
-  },
-  {
-   "at": "2027-01-02T12:44:06Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 305,
-   "ok": 20,
-   "total": 20,
-   "result": "20/20 ok, JOBS 5, adapter apple/metal-3, render mean 20.1 s",
-   "failed": null,
-   "parts": 33,
-   "uploaded": true,
-   "commit": "2ab07d821ddcdfe48da83f645723fe08a03375a2",
-   "id": "0102-camera-wave4"
   }
  ]
 }
