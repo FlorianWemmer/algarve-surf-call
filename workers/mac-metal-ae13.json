@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:47:10Z",
+ "beat": "2027-01-02T00:47:44Z",
  "free_gb": 132,
  "gpu_now": 0,
- "gpu_10min": 57,
+ "gpu_10min": 54,
  "hold": null,
  "running": [
   {
@@ -27,24 +27,6 @@
    "exclusive": false
   },
   {
-   "id": "000-2345-rise-f2",
-   "since": "2027-01-02T00:38:43Z",
-   "stage": "shaders",
-   "done": 21,
-   "total": 21,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "007dn-holes-proof",
-   "since": "2027-01-02T00:40:06Z",
-   "stage": "shaders",
-   "done": 43,
-   "total": 43,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "000-0045-aerial-split",
    "since": "2027-01-02T00:41:55Z",
    "stage": "shaders",
@@ -61,13 +43,41 @@
    "total": 1,
    "large": false,
    "exclusive": false
+  },
+  {
+   "id": "000-0-1-0042-early-gd",
+   "since": "2027-01-02T00:47:31Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 92,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-0042-lip-young-end",
+   "since": "2027-01-02T00:47:37Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 43,
+   "large": false,
+   "exclusive": false
   }
  ],
  "uploading": [
   {
+   "id": "007dn-holes-proof",
+   "up": 0,
+   "parts": 7
+  },
+  {
    "id": "000-2237-cinema-film-m2235",
-   "up": 43,
+   "up": 73,
    "parts": 78
+  },
+  {
+   "id": "000-2345-rise-f2",
+   "up": 0,
+   "parts": 2
   }
  ],
  "upload_trouble": null
