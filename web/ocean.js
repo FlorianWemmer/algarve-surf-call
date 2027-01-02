@@ -3211,7 +3211,7 @@ function finish(T,renderer,fine) {
       rich=mix(rich,1.-(1.-min(rich,1.))*(1.-min(rich,1.)),.05);
       rich=clamp(mix(rich,rich*rich*(3.-2.*rich),.12)*1.03,0.,1.);
       float y=luma(rich);
-      rich*=1.-(.55+.27*facing)*exp(-pow(max(y,0.)/(.25+.11*facing),2.83));
+      rich*=1.-(.55+.135*facing)*exp(-pow(max(y,0.)/(.25+.055*facing),2.83));
       float top=max(rich.r,max(rich.g,rich.b));
       if(top>.62) rich*=(.62+.55*(top-.62)+.036*(1.-exp((.62-top)/.08)))/top;
       // Glare inside the lens, added in linear light. step is a uniform here, so clamp() picks the sRGB branch.
@@ -4162,6 +4162,9 @@ void main(){
   vec2 perturb=tilt_;
   float drawnFace=0.;
 #ifndef JET
+  // lipThin: 1 in the thin water of the lip, as thick as it is from side to side there. Its edge is round, once there is one: before
+  // the throw the same line lies on the thick crest of a standing wave. It gets thin slowly, or the lip's light begins in a dark tip.
+  float lipH=max(.5,face*crest.w), toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05+lipH*(1.-smoothstep(-1.2,.4,-follows.x-4.))), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/lipH));
   float drawn=smoothstep(.20,.55,abs(swellNormal.z))*(1.-smoothstep(12.,45.,r))
     *smoothstep(.3,1.2,face*crest.w);
   vec2 u=unfoldedRest, ux=unfoldedX, uy=unfoldedY;
@@ -4455,7 +4458,7 @@ void main(){
 #ifdef JET
   body*=(1.-hidden)*mix(vec3(1.),vec3(.34,.50,.49),tube.x);
 #else
-  body*=min(1.-hidden*across,1.-.5*tube.y);
+  body*=min(1.-hidden*across,1.-.5*tube.x);
 #endif
   bounce=mix(bounce,vec3(luma(bounce)),.14);
   vec3 inner=body*fillLight*(1.-.20*diffuseShade*sunFacing);
