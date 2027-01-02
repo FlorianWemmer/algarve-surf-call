@@ -78,11 +78,11 @@ Close-outs, lip, score
 - Judgement only: the intermediate level, lefts and rights, boards, the penalty for hollow beaches. Summer and southerly swell are little tested.
 
 **Trials with rules fixed in advance. Do not change a rule after looking.**
-- Second size model (`engine/two_sizes.py`): wins if no worse on 25 beach-days and no worse at Zavial, Cabanas and Beliche. On 1 January 40% off against 48%, but 55% against 37% at those bays: ours stays.
-- High-tide shore break (`SURF_SHOREBREAK`, commit 34f6123 on Florian's Mac, not on main): 6 blind readings at Luz and Rocha within 1.5 h of high tide, on 3 days. Needs a lower median miss there and at most 0.02 worse elsewhere. 3 readings so far [small_bays].
-- Coast factor without shore-break readings (`dumps`): better on 3 of 5 new mornings and in total [morning_check].
+- Second size model (`engine/two_sizes.py`): wins if no worse on 25 beach-days and no worse at Zavial, Cabanas and Beliche. On 2 January, 29 beach-days: 39% off against 47%, but 55% against 37% at those bays: ours stays.
+- High-tide shore break (`SURF_SHOREBREAK`, commit 34f6123 on Florian's Mac, not on main): 6 blind readings at Luz and Rocha within 1.5 h of high tide, on 3 days. Needs a lower median miss there and at most 0.02 worse elsewhere. 3 readings so far, none new on 2 January (no look near high tide) [small_bays].
+- Coast factor without shore-break readings (`dumps`): better on 3 of 5 new mornings and in total [morning_check]. No new morning on 2 January; that day's cut came at 16:46 (Rocha, Meia Praia and Luz).
 - `DAY_SD` 0.35 instead of 0.15 after a close-out seen today: 8 later live looks on 3 days, better in total and on 2 of 3 days [close_outs_live].
-- Arrifana's close-out limit: 15 live looks on 5 days, low, mid and high tide each on 3; fit on the first two thirds, win on the last [close_outs_live].
+- Arrifana's close-out limit: 15 live looks on 5 days, low, mid and high tide each on 3; fit on the first two thirds, win on the last [close_outs_live]. On 2 January 18 looks on 5 days: low on 5, high on 4, mid only on 29 and 30 December.
 
 ## 4. 3D view: physical targets
 
