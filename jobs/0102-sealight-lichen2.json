@@ -1,0 +1,40 @@
+{
+ "note": "The mirrored wall as a share, clean branch",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-lichen-pair72"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-lichen-pair72",
+   "keep": true
+  },
+  {
+   "name": "arr-tnew",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/tnew.png"
+  },
+  {
+   "name": "cor-tnew",
+   "route": "cordoama?h=9&life=1&eye=side",
+   "clock": "2026-12-31T09:00",
+   "at": -0.2,
+   "out": "cor/tnew.png"
+  },
+  {
+   "name": "zav-tnew",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "out": "zav/tnew.png"
+  }
+ ]
+}
