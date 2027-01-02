@@ -1,18 +1,19 @@
 # Render farm
 
-Written 2027-01-02 17:53 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:54 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:53 | 158 GB | 90 %, 44 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:54 | 158 GB | 62 %, 43 % | working |
 
-## Running (4)
+## Running (5)
 
 - **0102-crater-next6** 8 of 8, checks, since 17:47, mac-metal-ae13
-- **0102-camera-under7** 35 of 47, pictures, since 17:52, mac-metal-ae13
+- **0102-camera-under7** 47 of 47, pictures, since 17:52, mac-metal-ae13
 - **0102-closeout-uneven-check** 1 of 1, checks, since 17:52, mac-metal-ae13
-- **0102-camera-under8** 1 of 47, pictures, since 17:52, mac-metal-ae13
+- **0102-camera-under8** 2 of 47, pictures, since 17:52, mac-metal-ae13
+- **000-0102-strip-84** 0 of 4, pictures, since 17:53, mac-metal-ae13
 
 ## Waiting (1), in order
 
@@ -20,8 +21,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0102-strip-83: 0 of 5 parts
-- 0102-white-flicker1: 19 of 81 parts
+- 0102-white-flicker1: 35 of 81 parts
 - 0102-one-white-check6: 0 of 1 parts
 - 0102-veil-check9: 0 of 1 parts
 - 0102-closeout-side-check: 0 of 1 parts
@@ -133,7 +133,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 0102-closeout-uneven | 01-02 17:52 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 16.8 s | not yet |
-| 000-0102-strip-83 | 01-02 17:52 | 102 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 15.5 s | not yet |
+| 000-0102-strip-83 | 01-02 17:52 | 102 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 15.5 s | yes |
 | 0102-veil-gate13 | 01-02 17:52 | 2 min | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s | not yet |
 | 0102-white-heap6 | 01-02 17:52 | 2 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 12.0 s | not yet |
 | 0102-camera-under6 | 01-02 17:50 | 65 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 32.0 s | not yet |
