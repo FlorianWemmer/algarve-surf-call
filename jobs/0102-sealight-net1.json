@@ -1,0 +1,47 @@
+{
+ "note": "Where the fine net of lines in the mirror image comes from",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-t32"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t32",
+   "keep": true
+  },
+  {
+   "name": "arr-t152",
+   "route": "arrifana?h=11&life=1&eye=side&trial=152",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t152.png"
+  },
+  {
+   "name": "arr-t153",
+   "route": "arrifana?h=11&life=1&eye=side&trial=153",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t153.png"
+  },
+  {
+   "name": "arr-t154",
+   "route": "arrifana?h=11&life=1&eye=side&trial=154",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t154.png"
+  },
+  {
+   "name": "arr-t155",
+   "route": "arrifana?h=11&life=1&eye=side&trial=155",
+   "clock": "2026-12-31T11:00",
+   "at": -0.5,
+   "out": "arr/t155.png"
+  }
+ ]
+}
