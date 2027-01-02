@@ -1,22 +1,22 @@
 {
- "updated": "2027-01-02T21:01:17Z",
+ "updated": "2027-01-02T21:01:49Z",
  "disk_free_gb": 162,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:01:17Z",
+   "beat": "2027-01-02T21:01:49Z",
    "free_gb": 162,
-   "gpu_now": 30,
-   "gpu_10min": 43,
+   "gpu_now": 26,
+   "gpu_10min": 41,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-lip-edge25-check",
-   "since": "2027-01-02T21:00:24Z",
+   "id": "0102-veil-check18",
+   "since": "2027-01-02T21:01:02Z",
    "stage": "checks",
    "done": 1,
    "total": 1,
@@ -25,11 +25,11 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-veil-check18",
-   "since": "2027-01-02T21:01:02Z",
+   "id": "0102-camera-sweep6",
+   "since": "2027-01-02T21:01:33Z",
    "stage": "pictures",
    "done": 0,
-   "total": 1,
+   "total": 7,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -38,6 +38,19 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T21:01:28Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 63,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-lip-edge ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "b8620b193dc7c794c818f11881f1fb571a758b97",
+   "id": "0102-lip-edge25-check"
+  },
   {
    "at": "2027-01-02T21:01:07Z",
    "worker": "mac-metal-ae13",
@@ -579,20 +592,6 @@
    "here": true,
    "commit": "022e3268c21f8484bde997344492add9e50222fc",
    "id": "0102-power-tally-now"
-  },
-  {
-   "at": "2027-01-02T20:38:06Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 166,
-   "ok": 10,
-   "total": 10,
-   "result": "10/10 ok, JOBS 5, adapter apple/metal-3, render mean 11.0 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "418459d188420db3f77e42af19919447a49289f1",
-   "id": "0102-crater-people"
   }
  ]
 }
