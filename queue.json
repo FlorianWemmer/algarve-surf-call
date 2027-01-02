@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T21:38:54Z",
+ "updated": "2027-01-02T21:39:27Z",
  "disk_free_gb": 157,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:38:54Z",
+   "beat": "2027-01-02T21:39:27Z",
    "free_gb": 157,
-   "gpu_now": 92,
-   "gpu_10min": 47,
+   "gpu_now": 82,
+   "gpu_10min": 48,
    "hold": null
   }
  ],
@@ -38,7 +38,7 @@
    "id": "0102-camera-film1",
    "since": "2027-01-02T21:36:34Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 7,
    "total": 25,
    "large": false,
    "exclusive": false,
@@ -58,7 +58,7 @@
    "id": "0102-camera-longest2",
    "since": "2027-01-02T21:37:47Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 11,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -71,6 +71,17 @@
    "kind": "pictures",
    "total": 22,
    "pictures": 20,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-body-census3",
+   "kind": "pictures",
+   "total": 42,
+   "pictures": 42,
    "large": false,
    "exclusive": false,
    "needs": [
