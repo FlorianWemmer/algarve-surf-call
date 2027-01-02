@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T21:00:07Z",
+ "updated": "2027-01-02T21:00:44Z",
  "disk_free_gb": 162,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:00:07Z",
+   "beat": "2027-01-02T21:00:44Z",
    "free_gb": 162,
-   "gpu_now": 43,
-   "gpu_10min": 44,
+   "gpu_now": 35,
+   "gpu_10min": 43,
    "hold": null
   }
  ],
@@ -18,18 +18,8 @@
    "id": "0102-veil-band4",
    "since": "2027-01-02T20:59:37Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 7,
    "total": 7,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-camera-clash1",
-   "since": "2027-01-02T20:59:44Z",
-   "stage": "pictures",
-   "done": 15,
-   "total": 48,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -43,11 +33,54 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-edge25-check",
+   "since": "2027-01-02T21:00:24Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-lip-edgefinal25",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T21:00:44Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 13,
+   "ok": 0,
+   "total": 15,
+   "result": "FAILED, see FAILED.txt",
+   "failed": "run.js rc=2, no results.json: run.js: unknown build: a925dbf1ac8ab9b6d477f2c64ada658eb196bfa4",
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-lip-edgefinal25"
+  },
+  {
+   "at": "2027-01-02T21:00:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 46,
+   "ok": 48,
+   "total": 48,
+   "result": "48/48 ok, JOBS 5, adapter apple/metal-3, render mean 3.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "a4938fc6caf3decb57bbb3ac3123515e69354b99",
+   "id": "0102-camera-clash1"
+  },
   {
    "at": "2027-01-02T20:59:37Z",
    "worker": "mac-metal-ae13",
@@ -576,34 +609,6 @@
    "here": true,
    "commit": "23be56fdb218c21cd2616e93260fb52a02b947b2",
    "id": "0102-camera-who2"
-  },
-  {
-   "at": "2027-01-02T20:36:59Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 99,
-   "ok": 22,
-   "total": 22,
-   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 8.0 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "9bc036a3cd53b25b27872f4a3d077902a1d06501",
-   "id": "0102-lip-edge20"
-  },
-  {
-   "at": "2027-01-02T20:35:55Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 84,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 7.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "294dbd0ecb20222e67c895a5ce65db3a135b3a37",
-   "id": "0102-white-chop"
   }
  ]
 }
