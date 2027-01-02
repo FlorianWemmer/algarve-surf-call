@@ -1,0 +1,36 @@
+[23:20:12] 9 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-161
+[23:20:12] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[23:20:12] start t (translate 8c8a36b8c1d9)
+[23:20:14] build 8c8a36b8c1d9 (origin/gpu/0102-one-strip-rows): page
+[23:20:23] t: pictures go on with a guess of 66 programs, each is checked against the translation
+[23:20:23] start carra0 (render 8c8a36b8c1d9)
+[23:20:23] start caste0 (render 8c8a36b8c1d9)
+[23:20:23] start carra4 (render 8c8a36b8c1d9)
+[23:20:23] start caste4 (render 8c8a36b8c1d9)
+[23:20:26] start carra11 (render 8c8a36b8c1d9)
+[23:20:29] done t 14.3s (1/9) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:20:38] taken carra0 15.3s, counts when the translation has its 49 programs
+[23:20:38] done carra0 15.3s (2/9)
+[23:20:38] 8c8a36b8c1d9: 1 pictures of the guess count
+[23:20:38] start caste11 (render 8c8a36b8c1d9)
+[23:20:40] taken carra4 16.6s, counts when the translation has its 49 programs
+[23:20:40] done carra4 16.6s (3/9)
+[23:20:40] 8c8a36b8c1d9: 1 pictures of the guess count
+[23:20:40] start carra12 (render 8c8a36b8c1d9)
+[23:20:40] taken caste0 16.9s, counts when the translation has its 50 programs
+[23:20:40] done caste0 16.9s (4/9)
+[23:20:40] 8c8a36b8c1d9: 1 pictures of the guess count
+[23:20:40] start caste12 (render 8c8a36b8c1d9)
+[23:20:41] taken caste4 18s, counts when the translation has its 50 programs
+[23:20:41] done caste4 18s (5/9)
+[23:20:41] 8c8a36b8c1d9: 1 pictures of the guess count
+[23:20:42] taken carra11 15.8s, counts when the translation has its 49 programs
+[23:20:42] done carra11 15.8s (6/9)
+[23:20:42] 8c8a36b8c1d9: 1 pictures of the guess count
+[23:20:43] done caste11 5s (7/9)
+[23:20:44] done carra12 4.1s (8/9)
+[23:20:45] done caste12 5.1s (9/9)
+[23:20:53] metrics.js: 8 pictures in 7.21 s: /Users/flo/surf-gpu-work/out/000-0102-strip-161/metrics.json
+[23:21:00] sheet.js: sheets in 5.7 s
+[23:21:05] lossless.js: 16 pictures (0 as differences) 15.9 -> 4.9 MB (31.0 %), pixels checked, in 4.2 s
+[23:21:05] 9 of 9 ok in 53 s: /Users/flo/surf-gpu-work/out/000-0102-strip-161/results.json
