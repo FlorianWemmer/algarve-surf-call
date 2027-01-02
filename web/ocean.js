@@ -4231,7 +4231,11 @@ function* refineCliffs(vertices,indices,step,n,samples,fine,schist) {
 // Returns height(x,z), the top of the mesh there or -Infinity. step is the cell size of its index: the triangles of all
 // cells lie one after another in `lists`, those of cell k from starts[k] to starts[k+1].
 function* indexHeights(geometry,step) {
-  const p=Float64Array.from(geometry.attributes.position.array), t=Uint32Array.from(geometry.index.array), cell=v=>Math.floor(v/step);
+  // Built meshes already have stable typed buffers. Only the construction arrays
+  // passed before road grading need a snapshot.
+  const positions=geometry.attributes.position.array, indices=geometry.index.array;
+  const p=ArrayBuffer.isView(positions) ? positions : Float64Array.from(positions);
+  const t=ArrayBuffer.isView(indices) ? indices : Uint32Array.from(indices), cell=v=>Math.floor(v/step);
   if (!t.length) return ()=>-Infinity;
   let west=Infinity, east=-Infinity, north=Infinity, south=-Infinity;
   for (const i of t) {
@@ -4383,14 +4387,16 @@ function twig(T) {
 function* scrub(T,coast,fine,pixelHeight) {
   // Trade overlapping cards for more roots at the same triangle budget.
   const cards=fine ? 10 : 6, most=Math.floor((fine ? 896000 : 104000)/cards);
-  const height=coast.geometry.userData.height, reach=fine ? 560 : 380, at=new Float32Array(4*most);
+  const {soil:height,rooftop,paved}=coast.geometry.userData, reach=fine ? 560 : 380, at=new Float32Array(4*most);
   const random=seeded(41), spread=seeded(53);
   let n=0;
   function plant(x,z,own) {
     const y=height(x,z);
     if (!(y>3.4)) return false;
-    const dx=height(x+1.6,z)-y, dz=height(x,z+1.6)-y;
-    if (!(dx*dx+dz*dz<1.9)) return false;
+    const dx=height(x+1.6,z)-y;
+    if(dx*dx>=1.9) return false;
+    const dz=height(x,z+1.6)-y;
+    if (!(dx*dx+dz*dz<1.9) || rooftop?.(x,z)>-Infinity || paved?.(x,z)) return false;
     at.set([x,y,z,own],4*n++);
     return true;
   }
@@ -4803,7 +4809,8 @@ function* village(T,spot,coast,light,load,redraw) {
         gl_FragColor=vec4(air(lit,point,1.),1.);
       }`
   });
-  const rooftop=yield* indexHeights(g,survey.cell_m);
+  const rooftop=yield* indexHeights(g,survey.cell_m/4);
+  coast.geometry.userData.rooftop=rooftop;
   // From here on height() includes the roofs. ground() below has the roads but no roofs.
   coast.geometry.userData.height=(x,z)=>Math.max(h(x,z),rooftop(x,z));
   const buildings=new T.Mesh(g,material);
@@ -5337,7 +5344,9 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   yield* meshInCells(T,geometry,10,10);
   yield;
   geometry.userData.streets=streets;
-  geometry.userData.ground=geometry.userData.height=yield* indexHeights(geometry,step/3);
+  // Keep the bare soil for planting. Later height queries also include roofs and paving.
+  const soil=yield* indexHeights(geometry,step/(fine ? 6 : 3));
+  Object.assign(geometry.userData,{soil,ground:soil,height:soil});
   const scrubSteps=fine ? 12 : 7;
   const [flownAzimuth,flownAltitude,flownSky]=photoSun[spot.id] ?? [0,90,0], turn=flownAzimuth*Math.PI/180-bearing, rise=flownAltitude*Math.PI/180;
   const flown=new T.Vector4(Math.sin(turn)*Math.cos(rise),Math.sin(rise),-Math.cos(turn)*Math.cos(rise),flownSky);
