@@ -1,28 +1,27 @@
 # Render farm
 
-Written 2027-01-02 12:45 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 12:46 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:45 | 180 GB | 58 %, 53 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:46 | 181 GB | 3 %, 53 % | working |
 
-## Running (1)
+## Running (5)
 
-- **0102-foam-edge-trace** 16 of 24, pictures, since 12:44, mac-metal-ae13, exclusive
+- **0102-closeout-survey5** 0 of 2, prepare, since 12:46, mac-metal-ae13
+- **0102-foam-now-films** 0 of 11, prepare, since 12:46, mac-metal-ae13
+- **0102-foam-now-stills** 0 of 14, prepare, since 12:46, mac-metal-ae13
+- **0102-foam-through1** 0 of 11, prepare, since 12:46, mac-metal-ae13
+- **0102-sealight-q1** 0 of 5, prepare, since 12:46, mac-metal-ae13
 
-## Waiting (10), in order
+## Waiting (5), in order
 
-1. 0102-closeout-survey5: 2 pictures
-2. 0102-codemap-passes: 4 pictures, exclusive
-3. 0102-foam-now-films: 9 pictures
-4. 0102-foam-now-stills: 12 pictures
-5. 0102-foam-through1: 10 pictures
-6. 0102-one-sheet-cut1: other
-7. 0102-sealight-q1: 4 pictures
-8. 0102-sealight-t11: 31 pictures
-9. 0102-veil-base: 18 pictures
-10. 0102-wedge-eye-try: 9 pictures
+1. 0102-codemap-passes: 4 pictures, exclusive
+2. 0102-one-sheet-cut1: other
+3. 0102-sealight-t11: 31 pictures
+4. 0102-veil-base: 18 pictures
+5. 0102-wedge-eye-try: 9 pictures
 
 ## Pictures going up
 
@@ -41,11 +40,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-camera-wave4: 0 of 33 parts
 - 0102-critic-air: 0 of 110 parts
 - 0102-critic-home: 0 of 74 parts
+- 0102-foam-edge-trace: 0 of 2 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-foam-edge-trace | 01-02 12:46 | 78 s | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 3.0 s | not yet |
 | 0102-critic-home | 01-02 12:44 | 5 min | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 16.2 s | not yet |
 | 0102-critic-air | 01-02 12:44 | 4 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 13.7 s | not yet |
 | 0102-camera-wave4 | 01-02 12:44 | 5 min | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 20.1 s | not yet |
@@ -55,4 +56,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-closeout-gate5 | 01-02 12:39 | 3 min | 60/60 ok, JOBS 5, adapter apple/metal-3, render mean 3.6 s | not yet |
 | 0102-closeout-reel5 | 01-02 12:38 | 3 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 37.9 s | not yet |
 | 0102-lip-day-gate | 01-02 12:35 | 7 min | run.js rc=1 (results.json written; see logs/) | not yet |
-| 0102-lip-day-film | 01-02 12:35 | 7 min | 68/68 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s | not yet |
