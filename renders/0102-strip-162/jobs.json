@@ -1,0 +1,154 @@
+{
+ "note": "Strip: a shut tube stays shut where the wave runs out, five beaches and two views into the tube",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tn",
+   "build": "origin/gpu/0102-one-strip-fix3",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "carra-n",
+   "build": "origin/gpu/0102-one-strip-fix3",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": -0.4,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/carra-n.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "bord-n",
+   "build": "origin/gpu/0102-one-strip-fix3",
+   "route": "bordeira?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "film": {
+    "frames": 14,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/bord-n.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "arr-n",
+   "build": "origin/gpu/0102-one-strip-fix3",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 3.2,
+   "film": {
+    "frames": 24,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-n.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "caste-n",
+   "build": "origin/gpu/0102-one-strip-fix3",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste-n.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "late-n",
+   "build": "origin/gpu/0102-one-strip-fix3",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/late-n.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 1,
+   "hide": "riders,people",
+   "name": "open-n",
+   "build": "origin/gpu/0102-one-strip-fix3",
+   "route": "bordeira",
+   "clock": "2026-12-31T11:00",
+   "film": {
+    "frames": 10,
+    "step": 16,
+    "keep": true
+   },
+   "out": "film/open-n.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "tube-n",
+   "build": "origin/gpu/0102-one-strip-fix3",
+   "route": "zavial-point?h=15&life=1&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "at": 1.0,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/tube-n.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "side-n",
+   "build": "origin/gpu/0102-one-strip-fix3",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.0,
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/side-n.png"
+  }
+ ]
+}
