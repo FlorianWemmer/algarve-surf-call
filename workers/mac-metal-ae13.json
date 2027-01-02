@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:06:16Z",
- "free_gb": 158,
- "gpu_now": 0,
- "gpu_10min": 42,
+ "beat": "2027-01-02T17:06:50Z",
+ "free_gb": 157,
+ "gpu_now": 4,
+ "gpu_10min": 41,
  "hold": null,
  "running": [
   {
    "id": "000-0102-strip-64",
    "since": "2027-01-02T17:06:10Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 4,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-strip-holes13",
    "since": "2027-01-02T17:06:10Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 28,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-crater-end1",
    "since": "2027-01-02T17:06:10Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -47,23 +47,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-63",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "000-0102-veil-time",
-   "up": 0,
-   "parts": 6
-  },
-  {
-   "id": "0102-crater-crumble2",
-   "up": 47,
-   "parts": 57
-  },
-  {
    "id": "0102-crater-eyes4",
-   "up": 0,
+   "up": 8,
    "parts": 54
   },
   {
