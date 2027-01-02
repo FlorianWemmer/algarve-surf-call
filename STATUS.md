@@ -5,24 +5,26 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 12:49 | 12:49 | 177 GB | None %, None % | working |
+| mac-metal-ae13 | metal | 2027-01-02 12:49 | 12:49 | 176 GB | 58 %, 49 % | working |
 
 ## Running (1)
 
-- **0102-codemap-passes** 0 of 4, prepare, since 12:49, mac-metal-ae13, exclusive
+- **0102-codemap-passes** 3 of 4, pictures, since 12:49, mac-metal-ae13, exclusive
 
-## Waiting (6), in order
+## Waiting (8), in order
 
-1. 0102-lip-slabclose: 8 pictures
-2. 0102-one-sheet-cut1: other
-3. 0102-sealight-t11: 31 pictures
-4. 0102-veil-base: 18 pictures
-5. 0102-wedge-eye-q1: 4 pictures
-6. 0102-wedge-eye-try: 9 pictures
+1. 0102-closeout-check6: check
+2. 0102-foam-through2: 30 pictures
+3. 0102-lip-slabclose: 8 pictures
+4. 0102-one-sheet-cut1: other
+5. 0102-sealight-t11: 31 pictures
+6. 0102-veil-base: 18 pictures
+7. 0102-wedge-eye-q1: 4 pictures
+8. 0102-wedge-eye-try: 9 pictures
 
 ## Pictures going up
 
-- 0102-critic-side: 22 of 58 parts
+- 0102-critic-side: 42 of 58 parts
 - 0102-camera-wave2: 0 of 14 parts
 - 0102-foam-edge-gate3: 0 of 8 parts
 - 0102-closeout-above5: 0 of 39 parts

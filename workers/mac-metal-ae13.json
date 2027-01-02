@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T12:49:13Z",
- "beat": "2027-01-02T12:49:15Z",
- "free_gb": 177,
- "gpu_now": null,
- "gpu_10min": null,
+ "beat": "2027-01-02T12:49:47Z",
+ "free_gb": 176,
+ "gpu_now": 58,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
    "id": "0102-codemap-passes",
    "since": "2027-01-02T12:49:15Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 3,
    "total": 4,
    "large": false,
    "exclusive": true
@@ -21,7 +21,7 @@
  "uploading": [
   {
    "id": "0102-critic-side",
-   "up": 22,
+   "up": 42,
    "parts": 58
   },
   {
