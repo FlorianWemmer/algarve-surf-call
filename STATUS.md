@@ -1,27 +1,26 @@
 # Render farm
 
-Written 2027-01-02 15:26 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:27 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:26 | 178 GB | 16 %, 37 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:27 | 177 GB | 50 %, 36 % | working |
 
-## Running (4)
+## Running (3)
 
-- **000-0102-strip-33** 0 of 5, pictures, since 15:26, mac-metal-ae13
-- **0102-veil-t8** 7 of 8, pictures, since 15:26, mac-metal-ae13
-- **0102-smooth-rows1** 0 of 11, pictures, since 15:26, mac-metal-ae13
-- **0102-strip-holes6** 0 of 16, pictures, since 15:26, mac-metal-ae13
+- **0102-smooth-rows1** 2 of 11, pictures, since 15:26, mac-metal-ae13
+- **0102-strip-holes6** 13 of 16, pictures, since 15:26, mac-metal-ae13
+- **000-0102-white-end1** 0 of 52, pictures, since 15:27, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 000-gate-e25751f68e: gate, exclusive
 
 ## Pictures going up
 
-- 000-0102-white-order2: 93 of 95 parts
-- 0102-crater-body7: 5 of 32 parts
+- 000-0102-strip-33: 0 of 1 parts
+- 0102-crater-body7: 11 of 32 parts
 - 0102-sealight-lichen1: 0 of 1 parts
 - 0102-one-white14: 0 of 21 parts
 - 0102-power-end2: 0 of 2 parts
@@ -98,12 +97,15 @@ Nothing.
 - 0102-crater-eyes2: 0 of 1 parts
 - 0102-sealight-face1: 0 of 1 parts
 - 0102-sealight-face-gate: 0 of 7 parts
+- 0102-veil-t8: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-t8 | 01-02 15:27 | 60 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 6.6 s | not yet |
+| 000-0102-strip-33 | 01-02 15:27 | 46 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | not yet |
 | 0102-sealight-face-gate | 01-02 15:26 | 89 s | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.0 s; check: gpu/0102-sealight-face ok | not yet |
 | 0102-sealight-face1 | 01-02 15:26 | 79 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.0 s | not yet |
 | 0102-crater-eyes2 | 01-02 15:26 | 35 s | run.js rc=1 (results.json written; see logs/) | not yet |
@@ -112,5 +114,3 @@ Nothing.
 | 0102-veil-real | 01-02 15:25 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 20.5 s | not yet |
 | 0102-crater-eyes3 | 01-02 15:24 | 54 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 23.2 s | not yet |
 | 0102-veil-gate3 | 01-02 15:24 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.5 s | not yet |
-| 0102-wedge-one-white2 | 01-02 15:24 | 5 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 12.3 s | not yet |
-| 0102-sealight-lichen-final | 01-02 15:24 | 2 min | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 5.0 s; check: gpu/0102-sealight-lichen ok | not yet |
