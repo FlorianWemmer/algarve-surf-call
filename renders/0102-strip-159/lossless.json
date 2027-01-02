@@ -1,0 +1,173 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "film/carra-m.film/no-surf.png": {
+   "file": "film/carra-m.film/no-surf.webp",
+   "base": null,
+   "pixels": "a73e621159db7873",
+   "bytes": 324298,
+   "png": 1035602
+  },
+  "film/carra-m.film/no-water.png": {
+   "file": "film/carra-m.film/no-water.webp",
+   "base": null,
+   "pixels": "7e2737ed8d70ccd6",
+   "bytes": 203358,
+   "png": 790137
+  },
+  "film/carra-n.film/no-surf.png": {
+   "file": "film/carra-n.film/no-surf.webp",
+   "base": null,
+   "pixels": "b512dbbd3795d6d4",
+   "bytes": 324948,
+   "png": 1036793
+  },
+  "film/carra-n.film/no-water.png": {
+   "file": "film/carra-n.film/no-water.webp",
+   "base": null,
+   "pixels": "fc7dd7aa9469fe11",
+   "bytes": 202954,
+   "png": 788793
+  },
+  "film/bord-m.film/no-surf.png": {
+   "file": "film/bord-m.film/no-surf.webp",
+   "base": null,
+   "pixels": "060fb33f65255ab4",
+   "bytes": 747386,
+   "png": 1844892
+  },
+  "film/bord-m.film/no-water.png": {
+   "file": "film/bord-m.film/no-water.webp",
+   "base": null,
+   "pixels": "5417b41caa208c5f",
+   "bytes": 211498,
+   "png": 818226
+  },
+  "film/bord-n.film/no-surf.png": {
+   "file": "film/bord-n.film/no-surf.webp",
+   "base": null,
+   "pixels": "d0d1eed067e15060",
+   "bytes": 748650,
+   "png": 1846945
+  },
+  "film/bord-n.film/no-water.png": {
+   "file": "film/bord-n.film/no-water.webp",
+   "base": null,
+   "pixels": "d93c7afb6b3e85e6",
+   "bytes": 211652,
+   "png": 818355
+  },
+  "film/arr-n.film/no-surf.png": {
+   "file": "film/arr-n.film/no-surf.webp",
+   "base": null,
+   "pixels": "43ce7ec2ab406000",
+   "bytes": 856842,
+   "png": 1967858
+  },
+  "film/arr-n.film/no-water.png": {
+   "file": "film/arr-n.film/no-water.webp",
+   "base": null,
+   "pixels": "98a705a61bcfbd54",
+   "bytes": 450876,
+   "png": 1220456
+  },
+  "film/caste-n.film/no-surf.png": {
+   "file": "film/caste-n.film/no-surf.webp",
+   "base": null,
+   "pixels": "94f966f1c83314a9",
+   "bytes": 730266,
+   "png": 1821073
+  },
+  "film/caste-n.film/no-water.png": {
+   "file": "film/caste-n.film/no-water.webp",
+   "base": null,
+   "pixels": "55487c44fd66f1aa",
+   "bytes": 261640,
+   "png": 889936
+  },
+  "film/late-n.film/no-surf.png": {
+   "file": "film/late-n.film/no-surf.webp",
+   "base": null,
+   "pixels": "9ff33886a2e00779",
+   "bytes": 752644,
+   "png": 1845764
+  },
+  "film/late-n.film/no-water.png": {
+   "file": "film/late-n.film/no-water.webp",
+   "base": null,
+   "pixels": "51e0a7b3b719a204",
+   "bytes": 210310,
+   "png": 796917
+  },
+  "film/open-n.film/no-surf.png": {
+   "file": "film/open-n.film/no-surf.webp",
+   "base": null,
+   "pixels": "72169f13c64961fd",
+   "bytes": 198018,
+   "png": 467261
+  },
+  "film/open-n.film/no-water.png": {
+   "file": "film/open-n.film/no-water.webp",
+   "base": null,
+   "pixels": "44775e190ed72765",
+   "bytes": 72776,
+   "png": 232499
+  },
+  "film/tube-m.film/no-surf.png": {
+   "file": "film/tube-m.film/no-surf.webp",
+   "base": null,
+   "pixels": "24f50df85a7fa677",
+   "bytes": 427006,
+   "png": 1170919
+  },
+  "film/tube-m.film/no-water.png": {
+   "file": "film/tube-m.film/no-water.webp",
+   "base": null,
+   "pixels": "f7b1f76ab24b99b4",
+   "bytes": 416114,
+   "png": 1162330
+  },
+  "film/tube-n.film/no-surf.png": {
+   "file": "film/tube-n.film/no-surf.webp",
+   "base": null,
+   "pixels": "ad074fd03e145fef",
+   "bytes": 427090,
+   "png": 1173130
+  },
+  "film/tube-n.film/no-water.png": {
+   "file": "film/tube-n.film/no-water.webp",
+   "base": null,
+   "pixels": "44e7c65320f5f747",
+   "bytes": 416150,
+   "png": 1160554
+  },
+  "film/side-m.film/no-surf.png": {
+   "file": "film/side-m.film/no-surf.webp",
+   "base": null,
+   "pixels": "dc56e85321c19a74",
+   "bytes": 333674,
+   "png": 1054423
+  },
+  "film/side-m.film/no-water.png": {
+   "file": "film/side-m.film/no-water.webp",
+   "base": null,
+   "pixels": "7d89c2f8387910b3",
+   "bytes": 313612,
+   "png": 1022396
+  },
+  "film/side-n.film/no-surf.png": {
+   "file": "film/side-n.film/no-surf.webp",
+   "base": null,
+   "pixels": "35c34762fb6f73fc",
+   "bytes": 334148,
+   "png": 1046247
+  },
+  "film/side-n.film/no-water.png": {
+   "file": "film/side-n.film/no-water.webp",
+   "base": null,
+   "pixels": "7d89c2f8387910b3",
+   "bytes": 313612,
+   "png": 1022396
+  }
+ }
+}
