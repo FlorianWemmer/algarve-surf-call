@@ -1,0 +1,37 @@
+[20:34:36] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-chop
+[20:34:36] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:34:36] start translate-now (translate 1024ffa8cd6c)
+[20:34:36] start translate-chop (translate 5e0369c9c414)
+[20:34:39] build 5e0369c9c414 (5e0369c9c4143280b409ce2d07eb00e529667a4b): page
+[20:34:45] translate-chop: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:34:49] start chop-w22 (render 5e0369c9c414)
+[20:34:49] start chop-amado (render 5e0369c9c414)
+[20:34:57] not yet: chop-w22 lacks a shader of the guess, taken again
+[20:34:57] not yet: chop-amado lacks a shader of the guess, taken again
+[20:35:01] translate-now: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:35:01] start now-w22 (render 1024ffa8cd6c)
+[20:35:01] start now-amado (render 1024ffa8cd6c)
+[20:35:06] translate-chop: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:35:06] start chop-amado (render 5e0369c9c414)
+[20:35:06] start chop-w22 (render 5e0369c9c414)
+[20:35:09] not yet: now-amado lacks a shader of the guess, taken again
+[20:35:09] not yet: now-w22 lacks a shader of the guess, taken again
+[20:35:14] taken chop-w22 7.8s, counts when the translation has its 45 programs
+[20:35:14] taken chop-amado 7.8s, counts when the translation has its 45 programs
+[20:35:15] done translate-chop 35.3s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:35:15] done chop-w22 7.8s (2/6)
+[20:35:15] done chop-amado 7.8s (3/6)
+[20:35:15] 5e0369c9c414: 2 pictures of the guess count
+[20:35:20] translate-now: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:35:20] start now-w22 (render 1024ffa8cd6c)
+[20:35:20] start now-amado (render 1024ffa8cd6c)
+[20:35:27] taken now-amado 6.7s, counts when the translation has its 45 programs
+[20:35:27] taken now-w22 6.9s, counts when the translation has its 45 programs
+[20:35:32] done translate-now 33.8s (4/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:35:32] done now-amado 6.7s (5/6)
+[20:35:32] done now-w22 6.9s (6/6)
+[20:35:32] 1024ffa8cd6c: 2 pictures of the guess count
+[20:35:40] metrics.js: 4 pictures in 6.4 s: /Users/flo/surf-gpu-work/out/0102-white-chop/metrics.json
+[20:35:49] sheet.js: sheets in 6.7 s
+[20:35:53] lossless.js: 8 pictures (0 as differences) 13.0 -> 5.7 MB (44.0 %), pixels checked, in 3.3 s
+[20:35:53] 6 of 6 ok in 77 s: /Users/flo/surf-gpu-work/out/0102-white-chop/results.json

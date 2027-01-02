@@ -1,0 +1,61 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "now/w22.film/no-surf.png": {
+   "file": "now/w22.film/no-surf.webp",
+   "base": null,
+   "pixels": "df7094c6df2e653c",
+   "bytes": 742760,
+   "png": 1661281
+  },
+  "now/w22.film/no-water.png": {
+   "file": "now/w22.film/no-water.webp",
+   "base": null,
+   "pixels": "2ac786131526ab10",
+   "bytes": 737650,
+   "png": 1656530
+  },
+  "now/amado.film/no-surf.png": {
+   "file": "now/amado.film/no-surf.webp",
+   "base": null,
+   "pixels": "d234a3ff60c7ffbb",
+   "bytes": 689192,
+   "png": 1588272
+  },
+  "now/amado.film/no-water.png": {
+   "file": "now/amado.film/no-water.webp",
+   "base": null,
+   "pixels": "c6efe0a35d094262",
+   "bytes": 678124,
+   "png": 1569644
+  },
+  "chop/w22.film/no-surf.png": {
+   "file": "chop/w22.film/no-surf.webp",
+   "base": null,
+   "pixels": "f4a1786e3eb44152",
+   "bytes": 742684,
+   "png": 1661480
+  },
+  "chop/w22.film/no-water.png": {
+   "file": "chop/w22.film/no-water.webp",
+   "base": null,
+   "pixels": "29b7ec0c41fa3c10",
+   "bytes": 737702,
+   "png": 1656669
+  },
+  "chop/amado.film/no-surf.png": {
+   "file": "chop/amado.film/no-surf.webp",
+   "base": null,
+   "pixels": "0b7e27ef1b2546ba",
+   "bytes": 688578,
+   "png": 1587493
+  },
+  "chop/amado.film/no-water.png": {
+   "file": "chop/amado.film/no-water.webp",
+   "base": null,
+   "pixels": "64740ded52dffd3f",
+   "bytes": 678194,
+   "png": 1568772
+  }
+ }
+}
