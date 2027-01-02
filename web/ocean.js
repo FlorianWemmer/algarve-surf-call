@@ -4603,6 +4603,7 @@ void main(){
     filmX*=1.5; filmY*=1.5;
     pixel=max(pixel,max(sqrt(length(filmX)*length(filmY)),.125*max(length(filmX),length(filmY))));
 #endif
+    vec3 painted=vec3(0.);
     float amount=foamSpread(lies), steep=max(coarse,fwidth(amount)*(1.-smoothstep(.8,.99,simulated)));
     // All pixels of a 2 x 2 block must enter the branch below, or its derivatives mean nothing.
     float someOf=fwidth(step(.003,amount));
@@ -4681,6 +4682,7 @@ void main(){
 #else
     float litFoam=foamSun(directSun,shade,proud);
 #endif
+    painted=vec3(open,.5+.5*dot(foamN,sunDir),max(0.,-crest.y));
     bubblesRGB=foamLight(foamN,sunDir,directSun,litFoam,open)*(.90+.10*f.grain)*(1.-rolls*(1.-.6*tumbles)*(1.-domes)*vec3(.19,.17,.14));
 #ifdef JET
     bubblesRGB*=.7+.4*smoothstep(.2,.8,jetClumps);
@@ -4695,6 +4697,9 @@ void main(){
     // Its soft shade on the water under its lower edge.
     c*=1.-.3*smoothstep(.15,.8,brim.z)*smoothstep(0.,.5,-brim.y)*smoothstep(.03,.3,left_.r)*(1.-.5*shade);
     c=mix(c,bubblesRGB,cover);
+#ifndef JET
+    c=clamp(painted,0.,1.);
+#endif
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-cover);
 #endif
