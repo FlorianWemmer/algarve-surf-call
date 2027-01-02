@@ -1,0 +1,60 @@
+[20:55:41] 12 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-edge23
+[20:55:41] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:55:41] start auto-translate-4cdd6a54c0d2 (translate 4cdd6a54c0d2)
+[20:55:41] start auto-translate-c437ebd6b6b6 (translate c437ebd6b6b6)
+[20:55:47] build 4cdd6a54c0d2 (4cdd6a54c0d2060b7cadd86c87030cacdcf45bde): page
+[20:55:47] build c437ebd6b6b6 (c437ebd6b6b6815dc9a38781f49612c4930265c0): page
+[20:55:52] auto-translate-c437ebd6b6b6: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:55:52] start film-h (render c437ebd6b6b6)
+[20:55:53] auto-translate-4cdd6a54c0d2: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:55:53] start afront-h (render c437ebd6b6b6)
+[20:55:55] start aside-h (render c437ebd6b6b6)
+[20:55:58] start zside-h (render c437ebd6b6b6)
+[20:55:58] start tfront-h (render c437ebd6b6b6)
+[20:56:03] not yet: film-h lacks a shader of the guess, taken again
+[20:56:03] start film-v (render 4cdd6a54c0d2)
+[20:56:04] not yet: afront-h lacks a shader of the guess, taken again
+[20:56:04] start afront-v (render 4cdd6a54c0d2)
+[20:56:05] not yet: aside-h lacks a shader of the guess, taken again
+[20:56:05] start aside-v (render 4cdd6a54c0d2)
+[20:56:07] auto-translate-4cdd6a54c0d2: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:56:09] not yet: zside-h lacks a shader of the guess, taken again
+[20:56:09] start zside-v (render 4cdd6a54c0d2)
+[20:56:09] not yet: tfront-h lacks a shader of the guess, taken again
+[20:56:09] start tfront-v (render 4cdd6a54c0d2)
+[20:56:12] taken afront-v 7.9s, counts when the translation has its 44 programs
+[20:56:13] taken aside-v 7.5s, counts when the translation has its 44 programs
+[20:56:13] taken film-v 10s, counts when the translation has its 44 programs
+[20:56:15] taken zside-v 6.4s, counts when the translation has its 44 programs
+[20:56:15] done auto-translate-4cdd6a54c0d2 27.7s (1/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:56:15] done afront-v 7.9s (2/12)
+[20:56:15] done aside-v 7.5s (3/12)
+[20:56:15] done film-v 10s (4/12)
+[20:56:15] done zside-v 6.4s (5/12)
+[20:56:15] 4cdd6a54c0d2: 4 pictures of the guess count
+[20:56:16] taken tfront-v 7.2s, counts when the translation has its 44 programs
+[20:56:16] done tfront-v 7.2s (6/12)
+[20:56:16] 4cdd6a54c0d2: 1 pictures of the guess count
+[20:56:21] auto-translate-c437ebd6b6b6: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:56:21] start tfront-h (render c437ebd6b6b6)
+[20:56:21] start zside-h (render c437ebd6b6b6)
+[20:56:21] start aside-h (render c437ebd6b6b6)
+[20:56:21] start afront-h (render c437ebd6b6b6)
+[20:56:21] start film-h (render c437ebd6b6b6)
+[20:56:29] taken tfront-h 8.3s, counts when the translation has its 44 programs
+[20:56:29] taken aside-h 8.3s, counts when the translation has its 44 programs
+[20:56:29] taken afront-h 8.6s, counts when the translation has its 44 programs
+[20:56:30] taken zside-h 9s, counts when the translation has its 44 programs
+[20:56:31] done auto-translate-c437ebd6b6b6 43.3s (7/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:56:31] done tfront-h 8.3s (8/12)
+[20:56:31] done aside-h 8.3s (9/12)
+[20:56:31] done afront-h 8.6s (10/12)
+[20:56:31] done zside-h 9s (11/12)
+[20:56:31] c437ebd6b6b6: 4 pictures of the guess count
+[20:56:33] taken film-h 12s, counts when the translation has its 44 programs
+[20:56:33] done film-h 12s (12/12)
+[20:56:33] c437ebd6b6b6: 1 pictures of the guess count
+[20:56:34] metrics.js: 10 pictures in 0.68 s: /Users/flo/surf-gpu-work/out/0102-lip-edge23/metrics.json
+[20:56:35] sheet.js: sheets in 1.0 s
+[20:56:36] lossless.js: 4 pictures (0 as differences) 6.4 -> 2.7 MB (42.0 %), pixels checked, in 0.6 s
+[20:56:36] 12 of 12 ok in 55 s: /Users/flo/surf-gpu-work/out/0102-lip-edge23/results.json
