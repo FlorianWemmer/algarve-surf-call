@@ -1,0 +1,7 @@
+{"note":"Critic: one breaking wave from the shoulder, test of the view","defaults":{"dir":"/private/tmp/claude-501/s/439961757133/scratchpad/wt/critic","size":"390x844","dpr":2,"raw":"only","at":-1.5,"timeout":300,"film":{"frames":40,"step":120,"keep":true}},
+"jobs":[
+{"name":"arrifana-side","route":"arrifana?h=11&life=1&eye=side","clock":"2026-12-31T11:00","out":"arrifana-side.png"},
+{"name":"arrifana-above","route":"arrifana?h=11&life=1&eye=above","clock":"2026-12-31T11:00","out":"arrifana-above.png"},
+{"name":"meia-side","route":"meia-praia?h=11&life=1&eye=side","clock":"2026-12-31T11:00","out":"meia-side.png"},
+{"name":"amado-home","route":"amado?h=16&life=1","clock":"2026-12-31T16:30","out":"amado-home.png"}
+]}
