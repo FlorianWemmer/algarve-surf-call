@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T19:39:44Z",
+ "beat": "2027-01-02T19:40:20Z",
  "free_gb": 169,
- "gpu_now": 75,
- "gpu_10min": 19,
+ "gpu_now": 7,
+ "gpu_10min": 21,
  "hold": null,
  "running": [
-  {
-   "id": "0102-crater-noheap",
-   "since": "2027-01-02T19:38:13Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-veil-crest1",
    "since": "2027-01-02T19:38:13Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 8,
    "total": 27,
    "large": false,
    "exclusive": false
@@ -30,7 +21,7 @@
    "id": "0102-closeout-heapsoft2",
    "since": "2027-01-02T19:38:13Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 16,
    "total": 18,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-white-weld16",
    "since": "2027-01-02T19:38:13Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 8,
    "large": false,
    "exclusive": false
@@ -48,8 +39,17 @@
    "id": "0102-closeout-pair-veil-stay",
    "since": "2027-01-02T19:38:13Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 3,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-dropside",
+   "since": "2027-01-02T19:40:04Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false
   }

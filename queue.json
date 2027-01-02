@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T19:39:44Z",
+ "updated": "2027-01-02T19:40:20Z",
  "disk_free_gb": 169,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T19:39:44Z",
+   "beat": "2027-01-02T19:40:20Z",
    "free_gb": 169,
-   "gpu_now": 75,
-   "gpu_10min": 19,
+   "gpu_now": 7,
+   "gpu_10min": 21,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-crater-noheap",
-   "since": "2027-01-02T19:38:13Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-veil-crest1",
    "since": "2027-01-02T19:38:13Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 8,
    "total": 27,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-closeout-heapsoft2",
    "since": "2027-01-02T19:38:13Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 16,
    "total": 18,
    "large": false,
    "exclusive": false,
@@ -48,7 +38,7 @@
    "id": "0102-white-weld16",
    "since": "2027-01-02T19:38:13Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -58,8 +48,18 @@
    "id": "0102-closeout-pair-veil-stay",
    "since": "2027-01-02T19:38:13Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 3,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-dropside",
+   "since": "2027-01-02T19:40:04Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -146,6 +146,20 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:40:12Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 119,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 12.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "20d457cbab99e6463b6f7a04436ec71b242d03ed",
+   "id": "0102-crater-noheap"
+  },
   {
    "at": "2027-01-02T19:38:11Z",
    "worker": "mac-metal-ae13",
@@ -680,20 +694,6 @@
    "here": true,
    "commit": "d670d52c131062631268df9eda4b6224b47bb871",
    "id": "0102-camera-body3"
-  },
-  {
-   "at": "2027-01-02T19:18:58Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 136,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 4.5 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "a4ec7c15e2c1ab8a09e29288d273617574819abe",
-   "id": "0102-veil-ends5"
   }
  ]
 }
