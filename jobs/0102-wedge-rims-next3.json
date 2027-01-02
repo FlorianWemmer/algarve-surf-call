@@ -1,0 +1,197 @@
+{
+ "note": "Shade of hollows on the lip, next3 54dc5d43: five close views with and without it",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "54dc5d43b0c2fede135c87a4a638b1e6c39f5422",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-eye",
+   "build": "ca7e1f2570e6834071175df919ec55f686657e15",
+   "keep": true
+  },
+  {
+   "build": "ca7e1f2570e6834071175df919ec55f686657e15",
+   "name": "tonel-tube-shade",
+   "route": "tonel?h=16&life=1&eye=tube",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 120,
+    "keep": true
+   },
+   "out": "shade/tonel-tube.png"
+  },
+  {
+   "build": "ca7e1f2570e6834071175df919ec55f686657e15",
+   "name": "tonel-tube-flat",
+   "route": "tonel?h=16&life=1&eye=tube&flat=1",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 120,
+    "keep": true
+   },
+   "out": "flat/tonel-tube.png"
+  },
+  {
+   "build": "ca7e1f2570e6834071175df919ec55f686657e15",
+   "name": "tonel-side-shade",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 120,
+    "keep": true
+   },
+   "out": "shade/tonel-side.png"
+  },
+  {
+   "build": "ca7e1f2570e6834071175df919ec55f686657e15",
+   "name": "tonel-side-flat",
+   "route": "tonel?h=16&life=1&eye=side&flat=1",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 120,
+    "keep": true
+   },
+   "out": "flat/tonel-side.png"
+  },
+  {
+   "build": "ca7e1f2570e6834071175df919ec55f686657e15",
+   "name": "amado-side-shade",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 120,
+    "keep": true
+   },
+   "out": "shade/amado-side.png"
+  },
+  {
+   "build": "ca7e1f2570e6834071175df919ec55f686657e15",
+   "name": "amado-side-flat",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=side&flat=1",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 120,
+    "keep": true
+   },
+   "out": "flat/amado-side.png"
+  },
+  {
+   "build": "ca7e1f2570e6834071175df919ec55f686657e15",
+   "name": "arrifana-tube-shade",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=tube",
+   "clock": "2026-12-31T11:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 120,
+    "keep": true
+   },
+   "out": "shade/arrifana-tube.png"
+  },
+  {
+   "build": "ca7e1f2570e6834071175df919ec55f686657e15",
+   "name": "arrifana-tube-flat",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=tube&flat=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 120,
+    "keep": true
+   },
+   "out": "flat/arrifana-tube.png"
+  },
+  {
+   "build": "ca7e1f2570e6834071175df919ec55f686657e15",
+   "name": "zavial-tube-shade",
+   "route": "zavial-point?h=15&life=1&hold=237,1&eye=tube",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 120,
+    "keep": true
+   },
+   "out": "shade/zavial-tube.png"
+  },
+  {
+   "build": "ca7e1f2570e6834071175df919ec55f686657e15",
+   "name": "zavial-tube-flat",
+   "route": "zavial-point?h=15&life=1&hold=237,1&eye=tube&flat=1",
+   "clock": "2027-01-01T15:00",
+   "at": 0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 120,
+    "keep": true
+   },
+   "out": "flat/zavial-tube.png"
+  }
+ ]
+}
