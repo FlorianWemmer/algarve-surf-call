@@ -1,0 +1,72 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 900,
+  "hide": "riders,people"
+ },
+ "note": "Veil: the same build twice at Cordoama: how much two renders differ",
+ "jobs": [
+  {
+   "name": "again1-cor3.7",
+   "build": "f5dd40e8fafb0a958e523fdc56d896d26502c7b7",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 3.7,
+   "out": "again1/cor3.7.png"
+  },
+  {
+   "name": "again1-cor4.15",
+   "build": "f5dd40e8fafb0a958e523fdc56d896d26502c7b7",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.15,
+   "out": "again1/cor4.15.png"
+  },
+  {
+   "name": "again1-cor4.6",
+   "build": "f5dd40e8fafb0a958e523fdc56d896d26502c7b7",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "out": "again1/cor4.6.png"
+  },
+  {
+   "name": "again2-cor3.7",
+   "build": "f5dd40e8fafb0a958e523fdc56d896d26502c7b7",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 3.7,
+   "out": "again2/cor3.7.png"
+  },
+  {
+   "name": "again2-cor4.15",
+   "build": "f5dd40e8fafb0a958e523fdc56d896d26502c7b7",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.15,
+   "out": "again2/cor4.15.png"
+  },
+  {
+   "name": "again2-cor4.6",
+   "build": "f5dd40e8fafb0a958e523fdc56d896d26502c7b7",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "out": "again2/cor4.6.png"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "note": "Strip: where the page's camera stands, Carrapateira phone",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "ts",
+   "build": "origin/gpu/0102-one-strip-show11",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "build": "origin/gpu/0102-one-strip-show11",
+   "hide": "heap,spray,riders,people",
+   "name": "eye",
+   "route": "carrapateira-left?h=9&show=6",
+   "at": 1.75,
+   "film": {
+    "frames": 14,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/eye.png"
+  }
+ ]
+}
