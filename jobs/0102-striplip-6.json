@@ -1,0 +1,145 @@
+{
+ "note": "The lip on strip's surface, step 6",
+ "jobs": [
+  {
+   "name": "strip-side0.6",
+   "build": "baf9970a40f390941ed3a0598aa4dff79306118f",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "strip-side0.6.png"
+  },
+  {
+   "name": "lip-side0.6",
+   "build": "7adf74ee8998c169e42ac21947164ae98879c6a4",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "lip-side0.6.png"
+  },
+  {
+   "name": "strip-front0.6",
+   "build": "baf9970a40f390941ed3a0598aa4dff79306118f",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "strip-front0.6.png"
+  },
+  {
+   "name": "lip-front0.6",
+   "build": "7adf74ee8998c169e42ac21947164ae98879c6a4",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "lip-front0.6.png"
+  },
+  {
+   "name": "strip-side0.9",
+   "build": "baf9970a40f390941ed3a0598aa4dff79306118f",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.9,
+   "out": "strip-side0.9.png"
+  },
+  {
+   "name": "lip-side0.9",
+   "build": "7adf74ee8998c169e42ac21947164ae98879c6a4",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.9,
+   "out": "lip-side0.9.png"
+  },
+  {
+   "name": "strip-front0.9",
+   "build": "baf9970a40f390941ed3a0598aa4dff79306118f",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.9,
+   "out": "strip-front0.9.png"
+  },
+  {
+   "name": "lip-front0.9",
+   "build": "7adf74ee8998c169e42ac21947164ae98879c6a4",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.9,
+   "out": "lip-front0.9.png"
+  },
+  {
+   "name": "film-side",
+   "build": "7adf74ee8998c169e42ac21947164ae98879c6a4",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "heap,riders,people",
+   "at": -0.4,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": true
+   },
+   "out": "film-side.png"
+  },
+  {
+   "name": "film-front",
+   "build": "7adf74ee8998c169e42ac21947164ae98879c6a4",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "hide": "heap,riders,people",
+   "at": -0.4,
+   "film": {
+    "frames": 40,
+    "step": 75,
+    "keep": true
+   },
+   "out": "film-front.png"
+  }
+ ]
+}
