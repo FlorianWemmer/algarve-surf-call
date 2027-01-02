@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:51:59Z",
+ "updated": "2027-01-02T13:52:31Z",
  "disk_free_gb": 209,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:32:27Z",
-   "beat": "2027-01-02T13:51:59Z",
+   "beat": "2027-01-02T13:52:31Z",
    "free_gb": 209,
    "gpu_now": 0,
-   "gpu_10min": 27,
+   "gpu_10min": 25,
    "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
@@ -183,14 +183,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-shade-c1",
-   "up": 0,
-   "parts": 28,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-sealight-q10",
-   "up": 0,
+   "up": 2,
    "parts": 6,
    "worker": "mac-metal-ae13"
   },
