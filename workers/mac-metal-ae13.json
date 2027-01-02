@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:52:09Z",
- "free_gb": 129,
+ "beat": "2027-01-02T00:52:44Z",
+ "free_gb": 128,
  "gpu_now": 72,
- "gpu_10min": 59,
+ "gpu_10min": 58,
  "hold": null,
  "running": [
   {
@@ -30,7 +30,7 @@
    "id": "000-0-1-0043-tube-slab",
    "since": "2027-01-02T00:48:36Z",
    "stage": "pictures",
-   "done": 35,
+   "done": 65,
    "total": 100,
    "large": true,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "000-0-1-0052-foamlook-c4",
    "since": "2027-01-02T00:50:06Z",
    "stage": "pictures",
-   "done": 8,
+   "done": 25,
    "total": 64,
    "large": true,
    "exclusive": false
@@ -65,13 +65,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0-1-0042-lip-young-end",
-   "up": 2,
-   "parts": 6
-  },
-  {
    "id": "000-2335-peel-sections-gate",
-   "up": 33,
+   "up": 35,
    "parts": 60
   }
  ],
