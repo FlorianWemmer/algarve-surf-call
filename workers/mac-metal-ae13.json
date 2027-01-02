@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:04:30Z",
+ "beat": "2027-01-02T12:05:04Z",
  "free_gb": 195,
- "gpu_now": 92,
+ "gpu_now": 95,
  "gpu_10min": 48,
  "hold": null,
  "running": [
@@ -12,7 +12,7 @@
    "id": "0102-closeout-gate",
    "since": "2027-01-02T12:01:58Z",
    "stage": "pictures",
-   "done": 17,
+   "done": 23,
    "total": 60,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-camera-try8",
    "since": "2027-01-02T12:01:59Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 26,
    "total": 28,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-crater-back",
    "since": "2027-01-02T12:03:36Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 5,
    "total": 20,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-closeout-final",
-   "up": 9,
+   "up": 29,
    "parts": 31
   },
   {

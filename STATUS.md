@@ -1,17 +1,17 @@
 # Render farm
 
-Written 2027-01-02 12:04 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 12:05 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:04 | 195 GB | 92 %, 48 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:05 | 195 GB | 95 %, 48 % | working |
 
 ## Running (4)
 
-- **0102-closeout-gate** 17 of 60, pictures, since 12:01, mac-metal-ae13
-- **0102-camera-try8** 16 of 28, pictures, since 12:01, mac-metal-ae13
-- **0102-crater-back** 4 of 20, pictures, since 12:03, mac-metal-ae13
+- **0102-closeout-gate** 23 of 60, pictures, since 12:01, mac-metal-ae13
+- **0102-camera-try8** 26 of 28, pictures, since 12:01, mac-metal-ae13
+- **0102-crater-back** 5 of 20, pictures, since 12:03, mac-metal-ae13
 - **0102-closeout-wavecheck3** wavecheck, since 12:03, mac-metal-ae13
 
 ## Waiting (6), in order
@@ -25,7 +25,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-closeout-final: 9 of 31 parts
+- 0102-closeout-final: 29 of 31 parts
 - 0102-camera-gate3: 0 of 7 parts
 
 ## Last 10 finished
