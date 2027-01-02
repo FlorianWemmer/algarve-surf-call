@@ -21,6 +21,23 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   plungeAt,throwsAt,waveDraws,lipSpan,lipDrop,lipTime,plungeWaves,lipAge,crestPlan,
   crestPlanAt,planRange,refractionLag,planStep,overturnFoot,overturnRows,throwFirst,peelSlope}=page;
 
+// A sloping headland with a paved strip, a roof and a steep inland face.
+{
+  const ground={soil:(x,z)=>x<0 ? 0 : 12+.12*x+Math.max(0,z-550),
+    rooftop:(x,z)=>z>0 && x<220 ? 60 : -Infinity,paved:(x,z)=>Math.abs(z)<15};
+  for(const fine of [false,true]) {
+    const {at,grade,n}=complete(page.groveSites(ground,fine));
+    let ridge=0;
+    for(let i=0;i<n;i++) {
+      const [x,y,z]=at.subarray(4*i,4*i+3);
+      assert.ok(x>0 && z<553 && !ground.paved(x,z) && ground.rooftop(x,z)===-Infinity);
+      assert.ok(Math.abs(y-ground.soil(x,z))<.001 && Math.abs(grade[2*i]-.12)<.001);
+      if(x>720) ridge++;
+    }
+    assert.ok(ridge>0,'scrub continues beyond the near bushes');
+  }
+}
+
 // The film of the coast (web/cinema.js)
 {
   const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'), ids=Object.keys(JSON.parse(read('data/geo/bays.json')));

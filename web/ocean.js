@@ -2830,6 +2830,16 @@ vec3 air(vec3 colour, vec3 point, float weight) {
   return mix(colour,farLight(-path)*veil(-path,haze),weight*haze)*tint;
 }`;
 
+// Carry the same coastal veil across shrub and terrain levels of detail.
+// Keep the waterline clear, and lift the veil for the overhead map.
+const uplandAir=atmosphere+`
+vec3 hillAir(vec3 colour,vec3 point,float weight) {
+  float range=distance(point,cameraPosition);
+  float haze=smoothstep(2.,12.,point.y)*(1.-smoothstep(140.,820.,abs(cameraPosition.y)));
+  haze*=.16*smoothstep(340.,1150.,range)+.32*smoothstep(850.,2600.,range);
+  return air(mix(colour,farLight(point-cameraPosition),haze),point,weight);
+}`;
+
 const light = `
 uniform vec3 sunDir;
 uniform float directSun, skySun;
@@ -4534,10 +4544,11 @@ function twig(T) {
   // and open silver scrub. Shorter inner shoots leave gaps at the rim.
   for(let patch=0;patch<4;patch++) {
     origin=4*n*((patch%2)+size*Math.floor(patch/2));
-    const shoots=[55,94,61,76][patch], breadth=[.39,.18,.33,.23][patch];
+    const shoots=[68,104,73,89][patch], breadth=[.39,.18,.33,.23][patch];
     for(let k=0;k<shoots;k++){
       let turn=2.39996*k+.2*random(), x=n/2, y=n/2;
-      const stride=7.8+1.6*random(), steps=10+Math.floor(2*random());
+      // Vary the length of adjacent branches together to leave an uneven silhouette.
+      const stride=8.1+1.2*random(), steps=9+Math.floor(1.35+.9*Math.sin(3*turn+patch)+.75*random());
       for(let j=1;j<=steps;j++) {
         turn+=.42*(random()-.5);
         x+=stride*Math.cos(turn); y+=stride*Math.sin(turn);
@@ -4563,10 +4574,11 @@ function twig(T) {
 // Tapered blades, arching away from several crowns, with pale seed heads on the taller stems.
 function meadow(T) {
   const n=128, data=new Uint8Array(n*n*4), random=seeded(173);
-  for (let i=0;i<9;i++) {
-    const root=21+86*random(), height=40+66*random();
-    for(let j=0;j<23;j++) {
-      const lean=(random()-.5)*41, length=height*(.33+.67*random()), light=130+125*random();
+  for (let i=0;i<12;i++) {
+    const root=23+82*random(), height=39+72*random();
+    const bend=15*(random()-.5);
+    for(let j=0;j<19;j++) {
+      const lean=bend+(random()-.5)*32, length=height*(.32+.68*random()), light=110+145*random();
       for(let y=0;y<length;y++) {
         const t=y/length, x=root+lean*t*(.4+.6*t)+5*t, seed=j<3 && t>.82;
         const width=seed ? 1.7 : .3+1.25*(1-t);
@@ -4581,8 +4593,8 @@ function meadow(T) {
   return patterned(T,data,n,2,T.ClampToEdgeWrapping);
 }
 
-// Share the sorted, road-free planting sites. Two crossed sprays and four stone facets
-// per root. Distant vertices stop before sampling the aerial cover.
+// Share the sorted, road-free planting sites. Each root carries two offset
+// grass tussocks and a stone. The nearer tussock pair uses a shorter distance fade.
 function groundCover(T,sites,uniforms) {
   const g=new T.InstancedBufferGeometry();
   g.maxDistance=82;
@@ -4591,10 +4603,12 @@ function groundCover(T,sites,uniforms) {
   for(const key of ['bush','grade']) g.setAttribute(key,sites.attributes[key]);
   g.setAttribute('position',new T.Float32BufferAttribute([
     -1,0,0, 1,0,0, 1,1,0, -1,1,0, 0,0,-1, 0,0,1, 0,1,1, 0,1,-1,
-    -.9,0,-.6, .8,0,-.8, 1,0,.42, -.5,0,.78, -.46,.63,-.12, .39,.76,-.33, .18,.87,.44],3));
+    -.9,0,-.6, .8,0,-.8, 1,0,.42, -.5,0,.78, -.46,.63,-.12, .39,.76,-.33, .18,.87,.44,
+    -.8,0,-.6, .8,0,.6, .8,1,.6, -.8,1,-.6, .6,0,-.8, -.6,0,.8, -.6,1,.8, .6,1,-.8],3));
   g.setAttribute('uv',new T.Float32BufferAttribute([
-    0,0, 1,0, 1,1, 0,1, 0,0, 1,0, 1,1, 0,1, -1,0, -1,0, -1,0, -1,0, -1,.63, -1,.76, -1,.87],2));
-  g.setIndex([0,1,2,0,2,3,4,5,6,4,6,7,8,12,9,9,12,13,9,13,10,10,13,14,10,14,11,11,14,12,11,12,8,12,14,13]);
+    0,0, 1,0, 1,1, 0,1, 0,0, 1,0, 1,1, 0,1, -1,0, -1,0, -1,0, -1,0, -1,.63, -1,.76, -1,.87,
+    3,0, 2,0, 2,1, 3,1, 3,0, 2,0, 2,1, 3,1],2));
+  g.setIndex([0,1,2,0,2,3,4,5,6,4,6,7,8,12,9,9,12,13,9,13,10,10,13,14,10,14,11,11,14,12,11,12,8,12,14,13,15,16,17,15,17,18,19,20,21,19,21,22]);
   const mesh=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,alphaToCoverage:true,
     uniforms:{...uniforms,blades:{value:groundCover.blades??=meadow(T)}},vertexShader:`
       attribute vec4 bush;
@@ -4607,17 +4621,20 @@ function groundCover(T,sites,uniforms) {
       varying vec3 point,tint;
       varying float fade;
       void main(){
-        mark=uv;
+        // Use separate UV intervals for the stone, main tuft and its companion.
+        bool extra=uv.x>1.;
+        mark=extra ? uv-vec2(2.,0.) : uv;
         point=vec3(0.); tint=vec3(0.);
         gl_Position=vec4(2.,2.,2.,1.);
         vec4 eye=viewMatrix*modelMatrix*vec4(bush.xyz,1.);
         bool stone=uv.x<0.;
-        fade=mapped*(1.-smoothstep(26.,stone ? 49. : ${g.maxDistance}.,length(eye.xyz)));
+        fade=mapped*(1.-smoothstep(26.,stone ? 49. : extra ? 55. : ${g.maxDistance}.,length(eye.xyz)));
         if(fade<=0.) return;
         // Put the grasses at the sunlit edge of each crown. Test the new
         // position against the yard mask as well as the original root.
-        float turn=bush.w*76., c=cos(turn), s=sin(turn), shape=fract(bush.w*37.1);
-        vec2 offset=stone ? vec2(0.) : vec2(c,s)*(.32+.75*bush.w*bush.w)*(1.-smoothstep(.12,.52,length(grade)));
+        float seed=extra ? fract(31.13*bush.w) : bush.w;
+        float turn=bush.w*76.+(extra ? 1.45+2.4*seed : 0.), c=cos(turn), s=sin(turn), shape=fract(seed*37.1);
+        vec2 offset=stone ? vec2(0.) : vec2(c,s)*(.47+.89*bush.w*bush.w)*(1.-smoothstep(.12,.52,length(grade)));
         if(hasYards>.5){
           vec3 lot=textureLod(roadMask,clamp(.5+bush.xz/1600.,0.,1.),0.).rgb;
           if(!stone) lot=max(lot,textureLod(roadMask,clamp(.5+(bush.xz+offset)/1600.,0.,1.),0.).rgb);
@@ -4626,7 +4643,8 @@ function groundCover(T,sites,uniforms) {
         vec2 place=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bush.xz+offset+vec2(0.,29.))/1600.;
         vec3 cover=textureLod(ortho,place,1.).rgb;
         float dry=smoothstep(.24,.56,dot(cover,vec3(.3,.59,.11)));
-        if(!stone && dry>.48+.46*fract(bush.w*53.)) return;
+        if(!stone && dry>.49+.46*fract(seed*53.)) return;
+        if(extra && length(grade)>.41) return;
         vec3 p=position;
         if(stone){
           p.x+=p.y*.37*(fract(bush.w*41.)-.5);
@@ -4634,8 +4652,9 @@ function groundCover(T,sites,uniforms) {
           p.x+=.21;
           tint=mix(vec3(.28,.25,.23),vec3(.64,.56,.44),fract(bush.w*17.7));
         }else{
-          p.xz*=.26+.32*shape;
-          p.y*=.17+.36*fract(bush.w*18.3);
+          p.xz*=.34+.42*shape;
+          p.y*=.23+.39*fract(seed*18.3);
+          p.x+=p.y*.28*(shape-.5);
           tint=mix(vec3(.235,.27,.112),vec3(.54,.446,.255),.48*dry+.52*shape);
         }
         p.xz=mat2(c,s,-s,c)*p.xz+offset;
@@ -4666,10 +4685,27 @@ function groundCover(T,sites,uniforms) {
   return mesh;
 }
 
+function* plantSites(T,at,gradient,n,bound) {
+  const geometry=new T.InstancedBufferGeometry(), v=new T.Vector3(), laid=new Float32Array(4*n);
+  const along=axis=>Float32Array.from({length:n},(_,i)=>at[4*i+axis]);
+  const order=yield* inCells(T,geometry,along(0),along(2),8,8,(i,box)=>{ for (const s of [-bound,bound]) box.expandByPoint(v.set(at[4*i]+s,at[4*i+1]+s,at[4*i+2]+s)); });
+  const slopes=new Float32Array(2*n);
+  for (let to=0;to<n;to++) {
+    const from=order[to];
+    for (let k=0;k<4;k++) laid[4*to+k]=at[4*from+k];
+    slopes[2*to]=gradient[2*from];
+    slopes[2*to+1]=gradient[2*from+1];
+  }
+  geometry.setAttribute('bush',new T.InstancedBufferAttribute(laid,4));
+  geometry.setAttribute('grade',new T.InstancedBufferAttribute(slopes,2));
+  geometry.instanceCount=n;
+  return geometry;
+}
+
 // Bushes as instanced cards. The vertex shader reads the aerial photo and drops those where nothing grows.
 function* scrub(T,coast,fine,pixelHeight) {
   // Trade overlapping cards for more roots at the same triangle budget.
-  const cards=fine ? 10 : 6, most=Math.floor((fine ? 896000 : 104000)/cards);
+  const cards=fine ? 8 : 5, most=Math.floor((fine ? 896000 : 104000)/cards);
   const {soil:height,rooftop,paved}=coast.geometry.userData, reach=fine ? 560 : 380, at=new Float32Array(4*most);
   const random=seeded(41), spread=seeded(53), gradient=new Float32Array(2*most);
   let n=0;
@@ -4692,9 +4728,12 @@ function* scrub(T,coast,fine,pixelHeight) {
     if (tries%640===0) yield;
     const r=reach*random()**.62, turn=2*Math.PI*random(), x=r*Math.cos(turn), z=r*Math.sin(turn)-29, own=random();
     // Smaller plants gather around mature shrubs, each tested on its own patch of ground.
-    if (plant(x,z,own) && own>.58 && n<most) {
-      const gap=1.15+1.7*spread(), a=2*Math.PI*spread();
-      plant(x+gap*Math.cos(a),z+gap*Math.sin(a),.72*spread());
+    if (plant(x,z,own) && own>.54 && n<most) {
+      const bearing=2*Math.PI*spread(), shoots=own>.79 ? 3 : 1;
+      for(let j=0;j<shoots && n<most;j++) {
+        const gap=1.15+2.1*spread(), a=bearing+j*2.4+spread()*.6;
+        plant(x+gap*Math.cos(a),z+gap*Math.sin(a),.24+.58*spread());
+      }
     }
   }
   // A single footprint map grounds the crowns without a second draw of all
@@ -4725,22 +4764,10 @@ function* scrub(T,coast,fine,pixelHeight) {
     }
     faces.push(4*k,4*k+1,4*k+2,4*k,4*k+2,4*k+3);
   }
-  const geometry=new T.InstancedBufferGeometry(), v=new T.Vector3(), laid=new Float32Array(4*n);
-  const along=axis=>Float32Array.from({length:n},(_,i)=>at[4*i+axis]);
-  const order=yield* inCells(T,geometry,along(0),along(2),8,8,(i,box)=>{ for (const s of [-6,6]) box.expandByPoint(v.set(at[4*i]+s,at[4*i+1]+s,at[4*i+2]+s)); });
-  const slopes=new Float32Array(2*n);
-  for (let to=0;to<n;to++) {
-    const from=order[to];
-    for (let k=0;k<4;k++) laid[4*to+k]=at[4*from+k];
-    slopes[2*to]=gradient[2*from];
-    slopes[2*to+1]=gradient[2*from+1];
-  }
+  const geometry=yield* plantSites(T,at,gradient,n,6);
   geometry.setAttribute('position',new T.Float32BufferAttribute(corners,3));
   geometry.setAttribute('uv',new T.Float32BufferAttribute(marks,2));
   geometry.setIndex(faces);
-  geometry.setAttribute('bush',new T.InstancedBufferAttribute(laid,4));
-  geometry.setAttribute('grade',new T.InstancedBufferAttribute(slopes,2));
-  geometry.instanceCount=n;
   const local=coast.material.uniforms;
   const coverUniforms={...local,roadMask:local.roadMask??local.ortho,hasYards:{value:local.roadMask ? 1 : 0}};
   const bushes=new T.Mesh(geometry,new T.ShaderMaterial({uniforms:{...coverUniforms,pixelHeight,sprig:{value:scrub.twig??=twig(T)}},side:T.DoubleSide,alphaToCoverage:true,vertexShader:`
@@ -4758,10 +4785,10 @@ function* scrub(T,coast,fine,pixelHeight) {
         vec3 seen=textureLod(ortho,place,1.).rgb, around=textureLod(ortho,place,5.).rgb;
         float light=dot(seen,vec3(.3,.59,.11)), wide=dot(around,vec3(.3,.59,.11));
         // Keep plants through blue shadows, let bright paths and exposed rock interrupt the cover.
-        float grows=mapped*(1.-smoothstep(.39,.57,light))*(1.-smoothstep(.055,.155,light-wide));
+        float grows=mapped*(1.-smoothstep(.42,.57,light))*(1.-smoothstep(.065,.17,light-wide));
         grows*=mix(.65,1.,smoothstep(-.055,.025,seen.g-seen.b));
         vec4 eye=viewMatrix*modelMatrix*vec4(bush.xyz,1.);
-        float size=(.42+1.14*bush.w*bush.w)*(1.+.34*(1.-smoothstep(.14,.37,light)))*smoothstep(.10,.65,grows)*(1.-smoothstep(560.,720.,-eye.z));
+        float size=(.53+1.06*bush.w*bush.w)*(1.+.34*(1.-smoothstep(.14,.37,light)))*smoothstep(.10,.65,grows)*(1.-smoothstep(560.,720.,-eye.z));
         gl_Position=vec4(2.,2.,2.,1.);
         point=vec3(0.); axis=vec3(0.,1.,0.); tint=vec3(0.); mark=vec2(0.); within=vec3(0.); high=0.;
         // By its size in pixels: x how much is drawn, y how much its leaves stand out. Crumbs would flicker.
@@ -4776,14 +4803,14 @@ function* scrub(T,coast,fine,pixelHeight) {
         float species=floor(4.*fract(bush.w*21.27));
         // Tall, narrow shoots among spreading crowns. Keep a common lean
         // within each plant while the broad exposure follows local terrain.
-        float upright=step(.5,species)*(1.-step(1.5,species));
+        float upright=step(.5,species)*(1.-step(1.5,species))*(.55+.45*fract(bush.w*29.7));
         float silver=step(2.5,species);
         vec3 lump=position*(1.+.20*sin(position.yzx*2.7+bush.w*31.)+.14*sin(position.zxy*3.9-bush.w*57.));
         lump.x+=.29*max(lump.y,0.)*(1.-.5*upright);
         lump.xz=mat2(c,s,-s,c)*lump.xz;
         // Low spreading mats on exposed slopes, taller green scrub in sheltered patches.
         float kind=clamp(.56*fract(bush.w*23.1)+.44*smoothstep(.18,.42,wide)+.24*length(grade),0.,1.);
-        vec3 wide_=vec3(1.12+.48*kind+.24*fract(bush.w*13.7),1.31-.82*kind+.24*fract(bush.w*7.3),1.08+.33*kind);
+        vec3 wide_=vec3(1.18+.5*kind+.24*fract(bush.w*13.7),1.34-.82*kind+.24*fract(bush.w*7.3),1.14+.36*kind);
         wide_*=vec3(1.-.34*upright,1.+.54*upright-.17*silver,1.-.25*upright);
         vec3 shoot=lump*wide_;
         shoot.y+=.09*wide_.y+.77*dot(grade,shoot.xz);
@@ -4798,7 +4825,7 @@ function* scrub(T,coast,fine,pixelHeight) {
         green*=mix(vec3(1.),vec3(.74,.88,.82),upright);
         tint=green*(.88+.28*fract(bush.w*71.3));
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
-      }`,fragmentShader:atmosphere+light+landLight+`
+      }`,fragmentShader:uplandAir+light+landLight+`
       uniform sampler2D sprig;
       varying vec3 point, axis, tint, within;
       varying vec2 mark, clear;
@@ -4810,17 +4837,135 @@ function* scrub(T,coast,fine,pixelHeight) {
         vec3 n=normalize(normalize(axis)+.55*vec3(twigs.r-.72,.35,.72-twigs.r));
         float open=visibilityAt(point,normalize(axis)), direct=directSun*max(0.,.10+.90*dot(n,sunDir))*open;
         // Dense basal leaves receive little sky. Keep this gradient past individual leaf resolution.
-        vec3 colour=tint*mix(.32,1.09,mix(.55,high,.7+.3*clear.y))*mix(1.21,1.81,mix(.7,smoothstep(.50,.95,length(within)),clear.y))*(.62+.60*twigs.r)*mix(.72,1.,twigs.g);
+        vec3 colour=tint*mix(.32,1.09,mix(.55,high,.7+.3*clear.y))*mix(1.07,1.56,mix(.7,smoothstep(.50,.95,length(within)),clear.y))*(.62+.60*twigs.r)*mix(.72,1.,twigs.g);
         vec3 bloom=mix(vec3(.94,.62,.16),vec3(.97,.94,.84),smoothstep(.55,.88,twigs.b));
         colour=mix(colour,bloom,clear.y*smoothstep(.30,.52,twigs.b));
         colour*=daylight((vec3(.49,.53,.59)+.24*n.y)*sceneTint[6]*mix(1.,.70+.14*n.y,sceneTint[8].x),vec3(.80,.72,.50),direct,n.y,.12,dot(n,sunDir));
-        gl_FragColor=vec4(air(colour,point,1.),alpha);
+        gl_FragColor=vec4(hillAir(colour,point,1.),alpha);
       }`}));
   bushes.frustumCulled=false;
   // Only the main camera draws layer 1, so the bushes are missing from the mirror of the water.
   bushes.layers.set(1);
+  bushes.add(yield* groves(T,coast,fine,coverUniforms,pixelHeight));
   bushes.add(groundCover(T,geometry,coverUniforms));
   return bushes;
+}
+
+// Several overlapping crowns per stand. Leave gaps down to ground level
+// and bake the shadow between branches so it survives mip filtering.
+function canopy(T) {
+  const n=128, size=4*n, data=new Uint8Array(4*size*size), random=seeded(439);
+  for(let patch=0;patch<16;patch++) {
+    const origin=(patch%4+size*Math.floor(patch/4))*n;
+    for(let k=0;k<6;k++) {
+      const cx=k===0 ? .48 : .14+.72*random(), h=k===0 ? .37 : .09+.29*random();
+      const radius=.065+.09*random(), tone=.5+.45*random();
+      for(let j=0;j<95;j++) {
+        const a=6.283*random(), r=Math.sqrt(random());
+        const x=n*(cx+radius*r*Math.cos(a)), y=n*(.37+h*(.34+.63*r*Math.sin(a)));
+        const w=1+4*random(), tall=w*(.75+random());
+        for(let v=Math.ceil(y-tall);v<=y+tall;v++) for(let u=Math.ceil(x-w);u<=x+w;u++) {
+          if(u<2 || u>=n-2 || v<2 || v>=n-2 || ((u-x)/w)**2+((v-y)/tall)**2>1) continue;
+          const i=4*(origin+v*size+u);
+          data[i]=255*tone*(.54+.36*(v-y)/tall+.10*random());
+          data[i+3]=255;
+        }
+      }
+    }
+  }
+  return patterned(T,data,size,2,T.ClampToEdgeWrapping);
+}
+
+// Beyond individual leaf resolution each card represents a stand of scrub.
+// Sample the full surveyed hills, including the band behind the near bushes.
+function* groveSites({soil,rooftop,paved},fine) {
+  const random=seeded(197);
+  const tries=fine ? 84000 : 42000, at=new Float32Array(4*tries), grade=new Float32Array(2*tries);
+  let n=0;
+  for(let i=0;i<tries;i++) {
+    if(i%1200===0) yield;
+    const x=1520*(random()-.5), z=1520*(random()-.5)-29, y=soil(x,z);
+    if(!(y>5) || rooftop?.(x,z)>-Infinity || paved?.(x,z)) continue;
+    const dx=(soil(x+3,z)-soil(x-3,z))/6, dz=(soil(x,z+3)-soil(x,z-3))/6;
+    if(!(dx*dx+dz*dz<.47)) continue;
+    grade[2*n]=dx;
+    grade[2*n+1]=dz;
+    at.set([x,y,z,random()],4*n++);
+  }
+  return {at,grade,n};
+}
+function* groves(T,coast,fine,uniforms,pixelHeight) {
+  const {at,grade,n}=yield* groveSites(coast.geometry.userData,fine);
+  const g=yield* plantSites(T,at,grade,n,12);
+  g.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));
+  g.setIndex([0,1,2,0,2,3]);
+  const mesh=new T.Mesh(g,new T.ShaderMaterial({
+    uniforms:{...uniforms,pixelHeight,crowns:{value:groves.canopy??=canopy(T)}},side:T.DoubleSide,alphaToCoverage:true,
+    vertexShader:`
+      attribute vec4 bush;
+      attribute vec2 grade;
+      uniform sampler2D ortho,roadMask;
+      uniform vec4 bedFrame;
+      uniform float mapped,hasYards,tide,pixelHeight;
+      varying vec3 point,tint,slope;
+      varying vec2 mark,lotUV;
+      varying float fade;
+      void main(){
+        gl_Position=vec4(2.,2.,2.,1.);
+        point=vec3(0.); slope=vec3(0.,1.,0.); tint=vec3(0.); mark=vec2(0.); lotUV=vec2(0.); fade=0.;
+        vec3 root=(modelMatrix*vec4(bush.xyz,1.)).xyz-vec3(0.,tide,0.);
+        float dist=length(root-cameraPosition);
+        if(dist<180. || dist>2400. || mapped<.5) return;
+        vec2 place=.5+mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*(bush.xz+vec2(0.,29.))/1600.;
+        if(max(abs(place.x-.5),abs(place.y-.5))>.49) return;
+        vec3 seen=textureLod(ortho,place,2.).rgb;
+        float lightness=dot(seen,vec3(.3,.59,.11));
+        float grows=1.-smoothstep(.35,.55,lightness);
+        if(grows<.1) return;
+        if(hasYards>.5){
+          vec3 lot=textureLod(roadMask,.5+bush.xz/1600.,0.).rgb;
+          if(max(lot.r,lot.b)>.15) return;
+        }
+        float tall=pow(bush.w,5.)*(1.-smoothstep(.20,.42,lightness));
+        float height=(1.4+1.7*bush.w+2.6*tall)*grows;
+        float pixels=height*pixelHeight*projectionMatrix[1][1]/(2.*dist);
+        fade=smoothstep(180.,480.,dist)*(1.-smoothstep(1550.,2400.,dist))*smoothstep(.65,2.,pixels);
+        if(fade<.04) return;
+        slope=normalize(vec3(-grade.x,1.,-grade.y));
+        float width=2.35+2.95*fract(39.*bush.w);
+        vec2 offset=vec2(viewMatrix[0][0],viewMatrix[2][0])*width*position.x;
+        lotUV=.5+(bush.xz+offset)/1600.;
+        point=root+vec3(offset.x,height*(position.y+.31)+dot(grade,offset),offset.y);
+        float species=floor(16.*fract(13.*bush.w));
+        mark=.25*(.5+.5*position.xy+vec2(mod(species,4.),floor(.25*species)));
+        tint=mix(vec3(.10,.13,.075),vec3(.24,.23,.145),smoothstep(.17,.46,lightness))*(.83+.35*fract(bush.w*71.3));
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,fragmentShader:uplandAir+light+landLight+`
+      uniform sampler2D crowns,roadMask;
+      uniform float hasYards;
+      varying vec3 point,tint,slope;
+      varying vec2 mark,lotUV;
+      varying float fade;
+      void main(){
+        vec4 leaves=texture2D(crowns,mark);
+        float alpha=fade*smoothstep(.17,.88,leaves.a);
+        // A stand can straddle a path even when the root is clear.
+        if(hasYards>.5){
+          vec3 lot=textureLod(roadMask,lotUV,0.).rgb;
+          alpha*=1.-smoothstep(.08,.32,max(lot.r,lot.b));
+        }
+        if(alpha<.08) discard;
+        vec3 n=slope;
+        float sun=max(0.,dot(n,sunDir))*visibilityAt(point,n);
+        vec3 colour=tint*(.68+.93*leaves.r);
+        colour*=daylight(vec3(.65,.69,.75)*sceneTint[6],vec3(.80,.72,.50),directSun*sun,n.y,.12,dot(n,sunDir));
+        gl_FragColor=vec4(hillAir(colour,point,1.),alpha);
+      }`
+  }));
+  mesh.name='distant scrub';
+  mesh.layers.set(1);
+  mesh.frustumCulled=false;
+  return mesh;
 }
 
 // The colours of an aerial photo, and how much its own sun lit ground with normal n.
@@ -6501,7 +6646,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
-    fragmentShader:atmosphere+light+landLight+foamShader+photoShader+`
+    fragmentShader:uplandAir+light+landLight+foamShader+photoShader+`
       uniform float slate, amado, beliche, zavial, mapped, finely, foreshore, recentHigh;
       uniform vec4 figures[${beachCapacity}];
       uniform vec4 bedFrame;
@@ -7061,7 +7206,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         float canopyShade=texture2D(roots,seedUV).r*(1.-smoothstep(.39,.57,dot(aerial.rgb,vec3(.3,.59,.11))));
         colour*=1.-.53*mapped*canopyShade*smoothstep(.50,.78,up)*(1.-smoothstep(340.,620.,eyeRange));
         if (!inMirror() && sand>.01 && point.y<1.6) colour=shallows(colour,point,eye,tilt,sand*(1.-smoothstep(.75,1.6,point.y)),open);
-        gl_FragColor=vec4(point.y<-1.4 ? vec3(0.) : air(colour,point,1.),1.);
+        gl_FragColor=vec4(point.y<-1.4 ? vec3(0.) : hillAir(colour,point,1.),1.);
       }`
   }));
 }
@@ -9624,7 +9769,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
         // Shifts depth only, so that no local wave or hill cuts through the fading map.
         gl_Position.z+=projectionMatrix[3][2]*aerial*.20;
       }`,
-    fragmentShader:patch+atmosphere+`uniform sampler2D imagery, heights, grain, coastPhoto, inland;
+    fragmentShader:patch+uplandAir+`uniform sampler2D imagery, heights, grain, coastPhoto, inland;
       uniform sampler2D prior;
       uniform vec3 inlandFrame, priorFrame;
       vec4 upland(sampler2D photo,vec3 frame,vec2 xy) {
@@ -9813,7 +9958,7 @@ function coastView(T, scene, camera, redraw, grain, sceneTint, load, pour) {
         localMask=max(localMask,relief*(1.-smoothstep(.74,.80,edgeKm)));
         float opacity=(1.-detail*localMask)*smoothstep(0.,.045,edge);
         if(opacity<.001) discard;
-        gl_FragColor=vec4(air(c,world,regionalAir()),opacity*opacityScale);
+        gl_FragColor=vec4(hillAir(c,world,regionalAir()),opacity*opacityScale);
       }`
   }));
   terrain.position.set(origin.x,0,origin.y);
