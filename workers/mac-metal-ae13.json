@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:56:36Z",
+ "beat": "2027-01-02T00:57:12Z",
  "free_gb": 128,
- "gpu_now": 34,
- "gpu_10min": 50,
+ "gpu_now": 45,
+ "gpu_10min": 53,
  "hold": null,
  "running": [
   {
@@ -30,7 +30,7 @@
    "id": "000-0-1-0041-rise-early",
    "since": "2027-01-02T00:55:23Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 4,
    "total": 28,
    "large": false,
    "exclusive": false
@@ -39,23 +39,21 @@
    "id": "000-0053-aerial-foot",
    "since": "2027-01-02T00:55:25Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 13,
    "total": 120,
    "large": true,
    "exclusive": false
-  }
- ],
- "uploading": [
-  {
-   "id": "000-0-1-0048-foamlook-k",
-   "up": 4,
-   "parts": 17
   },
   {
-   "id": "000-0-0-005142-xl-aerial-lines-main",
-   "up": 0,
-   "parts": 1
+   "id": "000-0-1-0056-lip-clock",
+   "since": "2027-01-02T00:56:42Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 40,
+   "large": false,
+   "exclusive": false
   }
  ],
+ "uploading": [],
  "upload_trouble": null
 }
