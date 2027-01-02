@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:31:34Z",
+ "updated": "2027-01-02T12:32:08Z",
  "disk_free_gb": 188,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:31:34Z",
+   "beat": "2027-01-02T12:32:08Z",
    "free_gb": 188,
-   "gpu_now": 71,
-   "gpu_10min": 60,
+   "gpu_now": 57,
+   "gpu_10min": 59,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-lip-day-film",
    "since": "2027-01-02T12:28:20Z",
    "stage": "pictures",
-   "done": 25,
+   "done": 35,
    "total": 68,
    "large": true,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-lip-day-gate",
    "since": "2027-01-02T12:28:56Z",
    "stage": "pictures",
-   "done": 5,
+   "done": 9,
    "total": 85,
    "large": true,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-closeout-above5",
    "since": "2027-01-02T12:30:46Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 5,
    "total": 11,
    "large": false,
    "exclusive": false,
