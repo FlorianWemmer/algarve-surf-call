@@ -1,0 +1,70 @@
+{
+ "note": "Crater: does the lip fall to the foot again? One still and side cuts",
+ "jobs": [
+  {
+   "name": "mei-1",
+   "build": "origin/gpu/0102-one-face-ship",
+   "route": "meia-praia?d=2027-01-09&h=8",
+   "clock": "2027-01-09T08:00",
+   "at": -1,
+   "size": "390x844",
+   "dpr": 2,
+   "frames": 2,
+   "step": 400,
+   "raw": "only",
+   "out": "one/mei-1.png"
+  },
+  {
+   "type": "lab",
+   "build": "origin/main",
+   "name": "lab-main-mei",
+   "route": "meia-praia?d=2027-01-09&h=8",
+   "clock": "2027-01-09T08:00",
+   "out": "lab/main/mei",
+   "env": {
+    "BUILD": "fine",
+    "TN": "0,0.5,0.8,1,1.2",
+    "XCUT": "0"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/main",
+   "name": "lab-main-arr",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/main/arr",
+   "env": {
+    "BUILD": "fine",
+    "TN": "0,0.5,0.8,1,1.2",
+    "XCUT": "0"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-one-face-ship",
+   "name": "lab-one-mei",
+   "route": "meia-praia?d=2027-01-09&h=8",
+   "clock": "2027-01-09T08:00",
+   "out": "lab/one/mei",
+   "env": {
+    "BUILD": "fine",
+    "TN": "0,0.5,0.8,1,1.2",
+    "XCUT": "0"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "origin/gpu/0102-one-face-ship",
+   "name": "lab-one-arr",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/one/arr",
+   "env": {
+    "BUILD": "fine",
+    "TN": "0,0.5,0.8,1,1.2",
+    "XCUT": "0"
+   }
+  }
+ ]
+}
