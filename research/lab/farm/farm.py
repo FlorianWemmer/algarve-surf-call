@@ -88,7 +88,7 @@ RETRIES, BACKOFF = int(ENV.get("RETRIES", 3)), float(ENV.get("BACKOFF", 30))   #
 PATIENCE = float(ENV.get("PATIENCE", 900))             # s after which a waiting exclusive file goes before its neighbours
 FILE_LIMIT = float(ENV.get("FILE_LIMIT", 14400))       # s for one run.js or wave check
 CHUNK = int(ENV.get("CHUNK", 8_000_000))               # bytes per pushed part
-AIM, PUSH_MAX = float(ENV.get("AIM", 12)), int(ENV.get("PUSH_MAX", 64_000_000))     # s and bytes: how long one push should take, and how large it may get
+AIM, PUSH_MAX = float(ENV.get("AIM", 25)), int(ENV.get("PUSH_MAX", 200_000_000))     # s and bytes: how long one push should take, and how large it may get
 UP_GB = float(ENV.get("UP_GB", 1))                     # how large the repository of the pictures may get before it is made again
 LARGE = 60                                             # pictures from which a file is called large in the status
 CO = "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
@@ -697,7 +697,7 @@ class Uploads:
     thread puts them on top of claude/mac-renders, one commit per part. Nothing is ever rebased. On a weak line a push of 8 MB
     takes so long that GitHub ends it (HTTP 408, 1 Jan 2027, 18:04 to 18:36), on a good one each push takes 2 s however small
     it is. So a push is as large as the line carried in AIM seconds last time: single files, or many parts at once."""
-    def __init__(self, farm): self.farm, self.mu, self.fails, self.down, self.room, self.size, self.address, self.seen, self.adding, self.sending = farm, threading.RLock(), 0, None, CHUNK, 0, None, (None, ""), Several(), False
+    def __init__(self, farm): self.farm, self.mu, self.fails, self.down, self.room, self.size, self.address, self.seen, self.adding, self.sending = farm, threading.RLock(), 0, None, CHUNK, 0, None, (None, ""), Several(), False; self.renewing = False
 
     def refs(self, id): return f"refs/farm/out/{id.replace('.', '_')}/"       # a dot at some places is no valid ref
 
@@ -708,21 +708,27 @@ class Uploads:
         missing = not (UP / "HEAD").exists()
         with lock("renew"):
             if missing and (UP / "HEAD").exists(): return          # somebody else just made it
-            new, old = UP.with_name("up.new.git"), UP if (UP / "HEAD").exists() else C; shutil.rmtree(new, ignore_errors=True); t = time.monotonic()
-            def bring_waiting():
+            new, old = UP.with_name("up.new.git"), UP if (UP / "HEAD").exists() else C; worn = UP.with_name("up.old.git"); shutil.rmtree(new, ignore_errors=True); shutil.rmtree(worn, ignore_errors=True); t = time.monotonic()
+            def bring_waiting(cancel=None):
                 with inside(new):
                     wait = git("for-each-ref", "--format=%(refname)", "refs/farm/out/", cwd=old).decode().split()
-                    if wait: git("fetch", "-q", "--no-tags", "--no-write-fetch-head", old, "+refs/farm/out/*:refs/farm/out/*", timeout=900)
+                    if wait: git("fetch", "-q", "--no-tags", "--no-write-fetch-head", old, "+refs/farm/out/*:refs/farm/out/*", timeout=900, cancel=cancel)
                     return wait
             new.parent.mkdir(parents=True, exist_ok=True); subprocess.run(["git", "init", "-q", "--bare", str(new)], check=True, env=GIT_ENV, stdout=subprocess.DEVNULL)
             keys = [l.split("\n", 1) for l in (git("config", "-z", "--get-regexp", r"^(user|http|credential|url)\.|^core\.sshcommand$", cwd=C, check=False) or b"").decode().split("\0") if "\n" in l]
             for k, v in [*keys, ("remote.origin.url", git("config", "remote.origin.url", cwd=old).decode().strip()), ("remote.origin.fetch", f"+refs/heads/{RENDERS}:refs/remotes/origin/{RENDERS}"), ("remote.origin.promisor", "true"), ("remote.origin.partialclonefilter", "blob:none"), ("pack.window", "0")]: git("config", "--add", k, v, cwd=new)
-            bring_waiting()                                # gigabytes, a minute or two: results are committed meanwhile, until 2 Jan 2027 they waited, each in its place
-            with self.adding.alone():
+            # Gigabytes, minutes: results are committed and sent meanwhile. An exclusive file does not wait for it, then it is done later.
+            bring_waiting(None if missing else lambda: self.farm.stopping() or "an exclusive file is next" if self.farm.stopping() or self.farm.hush() else None)
+            with lock("push"), self.adding.alone():
+                if not missing and (S / "pushing.json").exists(): raise Cancelled("a push is not accounted for yet")
                 wait = bring_waiting()                     # only what came since
-                if old == UP: shutil.rmtree(UP)
+                with inside(new):                          # and without what was sent since
+                    gone = set(git("for-each-ref", "--format=%(refname)", "refs/farm/out/").decode().split()) - set(wait)
+                    if gone: git("update-ref", "--stdin", input="".join(f"delete {r}\n" for r in gone).encode())
+                if old == UP: UP.rename(worn)
                 new.rename(UP)
                 if old == C and wait: git("update-ref", "--stdin", input="".join(f"delete {r}\n" for r in wait).encode(), cwd=C, check=False)
+            shutil.rmtree(worn, ignore_errors=True)
             log(f"pusher: a fresh repository for the pictures in {time.monotonic() - t:.0f} s, {len(wait)} waiting commits taken along")
 
     def bring(self, ids):
@@ -731,11 +737,11 @@ class Uploads:
         if ids: git("index-pack", "--stdin", input=pack, cwd=UP)
 
     def grown(self):
-        """Time for renew(): over UP_GB of it was sent and can go. What still waits does not count, or a long queue would be copied again and again."""
+        """Time for renew(): over UP_GB of it was sent and can go, and half as much as still waits: all that waits is copied each time."""
         if self.adding.n: return False                  # a commit and its note belong together: size and notes are compared when none is under way
         with self.adding.alone():
             left = sum(sum(m["bytes"][m["up"]:]) if "bytes" in m else CHUNK * (len(m["parts"]) - m["up"]) for m, _ in self.waiting())
-            return not (UP / "HEAD").exists() or disk(UP) - left > UP_GB * 2**30 and not any("files" in m for m, _ in self.waiting()) and not (S / "pushing.json").exists()
+            return not (UP / "HEAD").exists() or disk(UP) - left > max(UP_GB * 2**30, left / 2) and not any("files" in m for m, _ in self.waiting()) and not (S / "pushing.json").exists()
 
     def order(self):
         """What goes up first: the ids in the file ORDER of this machine (~/surf-gpu-tools), then those in ORDER on claude/gpu-jobs,
@@ -815,7 +821,22 @@ class Uploads:
     @pictures
     def one(self):
         """One push. False when there is nothing to send."""
-        if self.grown(): self.renew()
+        if not (UP / "HEAD").exists(): self.renew()
+        elif not self.renewing and not self.farm.hush() and self.grown(): self.renew_beside()
+        with lock("push"): return self.send()
+
+    def renew_beside(self):
+        """renew() in a thread of its own: until 2 Jan 2027 nothing was sent meanwhile, 27 minutes of 3 hours."""
+        self.renewing = True
+        def go():
+            try: self.renew()
+            except (Cancelled, Machine, Net, OSError) as e: log(f"pusher: the fresh repository comes later: {str(e)[:160]}"); shutil.rmtree(UP.with_name("up.new.git"), ignore_errors=True); self.farm.stop.wait(min(60, POLL * 3))
+            except Exception: log("pusher: " + traceback.format_exc().replace("\n", " | ")); self.farm.stop.wait(min(60, POLL * 3))
+            finally: self.renewing = False; self.farm.wake.set()
+        threading.Thread(target=go, name="renew", daemon=True).start()
+
+    @pictures
+    def send(self):
         if (S / "pushing.json").exists(): fetch(RENDERS, timeout=1800, cancel=self.cancel); self.book()     # killed or cut off in the middle: did it arrive?
         with self.mu: todo = self.waiting()
         if not todo: return False
@@ -1392,7 +1413,7 @@ class Farm:
         busy = [{**r.q, "shown": r.stage in ("shaders", "commit")} for r in running] + ([{"id": "git", "exclusive": False}] if self.repacking else [])        # nothing exclusive beside a repack
         chosen = choose(self.waiting(), busy, files + self.repacking, self.others_first, time.monotonic(), setting("SPARE") if shares else 0)
         self.alone_next = bool(chosen and chosen[0]["exclusive"])
-        if self.alone_next and (self.cleaning or self.uploads.sending): return
+        if self.alone_next and (self.cleaning or self.uploads.sending or self.uploads.renewing): return
         for q in chosen:
             r = Run(self.known()[q["id"]])
             with self.mu: self.running[r.id] = r; self.others_first = self.others_first and r.q["exclusive"]

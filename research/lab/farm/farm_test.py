@@ -256,9 +256,11 @@ def case_still():
     until("both up", lambda: b.up("007a", "007b"), 60); b.complete("007a", "007b"); s, e = next((s, e) for i, s, e in b.spans() if i == "007b"); k = 1 if s < 1e11 else 1000
     pushes = [tuple(float(x) * k for x in l.split()) for l in seen.read_text().splitlines()]; assert not [p for p in pushes if p[0] < e and p[1] > s], (s, e, pushes)
     assert [p for p in pushes if p[1] <= s] and [p for p in pushes if p[0] >= e], (s, e, pushes)
-    busy = subprocess.Popen([sys.executable, "-c", "while True: pass"]); calm = subprocess.Popen(["sleep", "60"])
-    try: until("the stranger", lambda: farm.strangers(calm.pid).get("python", 0) >= 50); assert farm.strangers(busy.pid).get("python", 0) < farm.strangers(calm.pid)["python"]
-    finally: busy.kill(); calm.kill()
+    # a program with a name of its own: python runs in the other cases too
+    (b.dir / "farmprobe").symlink_to("/usr/bin/yes"); kinds, farm.KINDS = farm.KINDS, [("probe", r"^farmprobe$")]
+    busy = subprocess.Popen([str(b.dir / "farmprobe")], stdout=subprocess.DEVNULL); calm = subprocess.Popen(["sleep", "60"])
+    try: until("the stranger", lambda: farm.strangers(calm.pid).get("probe", 0) >= 5); assert "probe" not in farm.strangers(busy.pid)
+    finally: busy.kill(); calm.kill(); farm.KINDS = kinds
 
 def case_disk():
     """Below the threshold nothing starts and nothing is marked done. A full disk in the middle of a run: tried again."""
@@ -427,7 +429,7 @@ def case_backlog():
     stop.unlink(); until("all up", lambda: b.up("007a", "007b", "007c")); b.complete("007a", "007b", "007c"); b.jobs(**{"007d": big}); until("d up", lambda: b.up("007d")); until("made again", lambda: fresh() > 1); b.complete("007d")
 
 def case_beside():
-    """A large job that is being committed holds no other one up; the repository is not swapped under it, and both are in the new one."""
+    """A large job that is being committed holds no other one up; the repository is not swapped under it, and both are in the new one, which is copied while results go up."""
     b = Bed("beside"); w = b.worker(); w.start(); until("the repository", lambda: (w.tools / "farm/up.git/HEAD").exists()); w.kill(); code = f"""
 import os, sys, threading, time
 sys.path.insert(0, {str(Path(farm.__file__).parent)!r}); import farm
@@ -436,7 +438,7 @@ go, real, came = threading.Event(), farm.commits, threading.Event()
 def slow(todo):
     if "/big/" in todo[0][0]: came.set(); assert go.wait(20)
     return real(todo)
-farm.commits = slow; F = type("F", (), {{"kind": "metal", "worker": "t", "stopping": lambda self: None}})(); u = farm.Uploads(F); note = lambda i: (farm.S / "spool" / (i + ".json")).exists()
+farm.commits = slow; F = type("F", (), {{"kind": "metal", "worker": "t", "stopping": lambda self: None, "hush": lambda self: quiet.is_set(), "stop": threading.Event(), "wake": threading.Event(), "state": type("St", (), {{"op": lambda self, *a, **k: None}})(), "mu": threading.RLock(), "finished": set()}})(); quiet = threading.Event(); u = farm.Uploads(F); note = lambda i: (farm.S / "spool" / (i + ".json")).exists()
 for i in ("big", "small", "late"): (farm.OUTS / i).mkdir(parents=True); (farm.OUTS / i / "a.png").write_bytes(os.urandom(9000)); (farm.OUTS / i / "results.json").write_text('{{"jobs": []}}')
 add = lambda i: threading.Thread(target=u.add, args=(i, farm.OUTS / i), daemon=True)
 big = add("big"); big.start(); assert came.wait(20); u.add("small", farm.OUTS / "small"); assert note("small") and not note("big"), "the small one waited"
@@ -446,9 +448,30 @@ late = add("late"); late.start(); time.sleep(.5); assert not note("late"), "came
 go.set(); [x.join(20) for x in (big, new, late)]; assert not new.is_alive() and note("big") and note("late")
 for i in ("big", "small", "late"):
     for c in farm.read_json(farm.S / "spool" / (i + ".json"))["parts"]: farm.git("cat-file", "-e", c + "^{{tree}}", cwd=farm.UP)
+# while the next one is being copied, results go up; what was sent meanwhile does not come back with it
+farm.UP_GB = 99; git, copying, on = farm.git, threading.Event(), threading.Event()
+def held(*a, **k):
+    if a[0] == "fetch" and "+refs/farm/out/*:refs/farm/out/*" in a and k.get("cancel"):
+        if quiet.is_set(): assert k["cancel"](), "an exclusive file would wait for it"; raise farm.Cancelled("quiet")
+        o = git(*a, **k); copying.set(); assert on.wait(20); return o
+    return git(*a, **k)
+farm.git = held; before = (farm.UP / "config").stat().st_ino; u.renew_beside(); assert copying.wait(20) and u.renewing
+assert u.one() and not note("big") and u.renewing, "nothing was sent meanwhile"; on.set()
+for _ in range(200):
+    if not u.renewing: break
+    time.sleep(.1)
+assert not u.renewing and (farm.UP / "config").stat().st_ino != before, "not swapped"; left = {{i for i in ("big", "small", "late") if note(i)}}
+assert len(farm.git("for-each-ref", "refs/farm/out/", cwd=farm.UP).decode().splitlines()) == len(left), "what was sent came back"
+while u.one(): pass
+assert not any(note(i) for i in ("big", "small", "late")); u.add("small", farm.OUTS / "small"); before = (farm.UP / "config").stat().st_ino; quiet.set(); u.farm.stop.set(); u.renew_beside()
+for _ in range(200):
+    if not u.renewing: break
+    time.sleep(.1)
+assert not u.renewing and (farm.UP / "config").stat().st_ino == before and not farm.UP.with_name("up.new.git").exists(), "cancelled, and nothing left behind"
 print("fine")
 """
     r = subprocess.run([sys.executable, "-c", code], env=w.env, capture_output=True, text=True, timeout=90); assert r.stdout.strip().endswith("fine"), r.stdout[-500:] + r.stderr[-1500:]
+    there = b.files(); assert all(f"renders/{i}/a.png" in there for i in ("big", "small", "late")), there
 
 def case_weak():
     """A line too weak for a whole part: it goes up in pieces, complete, and "last part" is said only at the end."""
