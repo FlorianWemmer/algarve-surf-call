@@ -1,0 +1,109 @@
+[22:00:10] 40 job(s), 3 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-limit3
+[22:00:10] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:00:10] start translate-none (translate 536a15e8f762)
+[22:00:10] start translate-old (translate ec79318de2ff)
+[22:00:10] start translate-fix (translate e383d2f08342)
+[22:00:15] build 536a15e8f762 (536a15e8f7621627739078a025ae3ebf197f74b6): page
+[22:00:15] build ec79318de2ff (ec79318de2ffe9491fa990cae8aed10111f64d11): page
+[22:00:15] build e383d2f08342 (e383d2f08342f8fc0f4e2759918952ef022c0487): page
+[22:00:20] translate-old: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:00:20] start old-cab16 (render ec79318de2ff)
+[22:00:20] start old-meia1 (render ec79318de2ff)
+[22:00:20] start old-meia2 (render ec79318de2ff)
+[22:00:20] start old-meia4 (render ec79318de2ff)
+[22:00:20] start old-luz2 (render ec79318de2ff)
+[22:00:20] translate-fix: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:00:21] translate-none: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:00:35] not yet: old-meia4 lacks a shader of the guess, taken again
+[22:00:35] translate-old: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:00:36] not yet: old-meia2 lacks a shader of the guess, taken again
+[22:00:36] not yet: old-luz2 lacks a shader of the guess, taken again
+[22:00:37] start old-meia2 (render ec79318de2ff)
+[22:00:37] not yet: old-meia1 lacks a shader of the guess, taken again
+[22:00:38] not yet: old-cab16 lacks a shader of the guess, taken again
+[22:00:48] done translate-old 31.6s (1/40) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:00:50] taken old-meia2 13s, counts when the translation has its 49 programs
+[22:00:50] done old-meia2 13s (2/40)
+[22:00:50] ec79318de2ff: 1 pictures of the guess count
+[22:01:22] translate-fix: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:01:34] done translate-fix 77.8s (3/40) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:01:44] start none-arr9 (render 536a15e8f762)
+[22:01:46] start old-luz2 (render ec79318de2ff)
+[22:01:51] translate-none: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:02:07] done old-luz2 20.8s (4/40)
+[22:02:08] taken none-arr9 24.9s, counts when the translation has its 49 programs
+[22:02:09] start old-meia1 (render ec79318de2ff)
+[22:02:11] start old-cab16 (render ec79318de2ff)
+[22:02:13] done translate-none 116.8s (5/40) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:02:13] done none-arr9 24.9s (6/40)
+[22:02:13] 536a15e8f762: 1 pictures of the guess count
+[22:02:29] done old-meia1 20.3s (7/40)
+[22:02:32] done old-cab16 21.4s (8/40)
+[22:04:27] start old-meia4 (render ec79318de2ff)
+[22:04:35] done old-meia4 8.5s (9/40)
+[22:05:54] start fix-arr9 (render e383d2f08342)
+[22:06:01] start fix-arr11 (render e383d2f08342)
+[22:06:12] start none-arrp10 (render 536a15e8f762)
+[22:06:15] start none-arr11 (render 536a15e8f762)
+[22:06:15] done fix-arr9 20.7s (10/40)
+[22:06:17] done fix-arr11 16.4s (11/40)
+[22:06:18] start none-zbe8 (render 536a15e8f762)
+[22:06:20] start fix-zbe8 (render e383d2f08342)
+[22:06:22] done none-arrp10 10.5s (12/40)
+[22:06:23] start fix-arrp10 (render e383d2f08342)
+[22:06:25] done none-arr11 9.9s (13/40)
+[22:06:25] start none-cab16 (render 536a15e8f762)
+[22:06:28] done none-zbe8 9.8s (14/40)
+[22:06:28] start none-bel8 (render 536a15e8f762)
+[22:06:32] done fix-zbe8 12s (15/40)
+[22:06:32] start fix-bel8 (render e383d2f08342)
+[22:06:34] start fix-cab16 (render e383d2f08342)
+[22:06:35] done fix-arrp10 12.1s (16/40)
+[22:06:36] start none-ing17 (render 536a15e8f762)
+[22:06:38] done none-cab16 13.3s (17/40)
+[22:06:39] done none-bel8 10.1s (18/40)
+[22:06:44] done fix-bel8 11.2s (19/40)
+[22:06:46] done fix-cab16 12.2s (20/40)
+[22:06:47] start fix-ing17 (render e383d2f08342)
+[22:06:50] done none-ing17 13.9s (21/40)
+[22:07:13] done fix-ing17 25.4s (22/40)
+[22:07:14] start fix-luz2 (render e383d2f08342)
+[22:07:28] done fix-luz2 13.8s (23/40)
+[22:09:51] start fix-luz4 (render e383d2f08342)
+[22:09:57] done fix-luz4 6.6s (24/40)
+[22:10:05] start fix-meia1 (render e383d2f08342)
+[22:10:07] start fix-meia2 (render e383d2f08342)
+[22:10:20] done fix-meia1 14.7s (25/40)
+[22:10:22] done fix-meia2 15.3s (26/40)
+[22:10:22] start old-mos2 (render ec79318de2ff)
+[22:10:24] done old-mos2 1.9s (27/40)
+[22:10:24] start fix-mos2 (render e383d2f08342)
+[22:10:25] start fix-salema05 (render e383d2f08342)
+[22:10:26] done fix-mos2 2.2s (28/40)
+[22:10:26] start none-bordeira4 (render 536a15e8f762)
+[22:10:28] done none-bordeira4 2.3s (29/40)
+[22:10:28] start fix-bordeira4 (render e383d2f08342)
+[22:10:31] done fix-bordeira4 3.2s (30/40)
+[22:10:31] start none-cor3.7 (render 536a15e8f762)
+[22:10:32] start fix-meia4 (render e383d2f08342)
+[22:10:36] start old-salema05 (render ec79318de2ff)
+[22:10:37] start old-luz4 (render ec79318de2ff)
+[22:10:38] done fix-salema05 12.6s (31/40)
+[22:10:38] start fix-cor3.7 (render e383d2f08342)
+[22:10:45] done none-cor3.7 13.4s (32/40)
+[22:10:45] start none-cor4.15 (render 536a15e8f762)
+[22:10:48] done fix-meia4 16.3s (33/40)
+[22:10:49] done none-cor4.15 4.6s (34/40)
+[22:10:53] done fix-cor3.7 15.1s (35/40)
+[22:10:54] done old-salema05 18.1s (36/40)
+[22:10:55] done old-luz4 17.2s (37/40)
+[22:11:08] start fix-cor4.6 (render e383d2f08342)
+[22:11:08] start fix-cor4.15 (render e383d2f08342)
+[22:11:22] done fix-cor4.6 14.7s (38/40)
+[22:11:22] start none-cor4.6 (render 536a15e8f762)
+[22:11:25] done fix-cor4.15 16.7s (39/40)
+[22:11:31] done none-cor4.6 8.7s (40/40)
+[22:11:38] metrics.js: 37 pictures in 3.66 s: /Users/flo/surf-gpu-work/out/0102-veil-limit3/metrics.json
+[22:11:41] sheet.js: sheets in 2.6 s
+[22:11:55] lossless.js: 30 pictures (0 as differences) 41.6 -> 15.6 MB (37.4 %), pixels checked, in 14.7 s
+[22:11:58] 40 of 40 ok in 709 s: /Users/flo/surf-gpu-work/out/0102-veil-limit3/results.json
