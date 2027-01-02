@@ -1,0 +1,20 @@
+[21:20:46] 4 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-135
+[21:20:46] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:20:46] start tb (translate 9f6abcb30e4b)
+[21:20:46] start ts (translate b1586a5b6309)
+[21:20:51] tb: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:20:51] ts: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:21:06] start ownshare (render b1586a5b6309)
+[21:21:12] ts: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:21:13] tb: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:21:25] done ts 37.7s (1/4) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:21:25] taken ownshare 18.8s, counts when the translation has its 44 programs
+[21:21:25] done ownshare 18.8s (2/4)
+[21:21:25] b1586a5b6309: 1 pictures of the guess count
+[21:21:27] done tb 39.5s (3/4) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:21:27] start own (render 9f6abcb30e4b)
+[21:21:36] done own 8.8s (4/4)
+[21:21:39] metrics.js: 2 pictures in 1.89 s: /Users/flo/surf-gpu-work/out/000-0102-strip-135/metrics.json
+[21:21:42] sheet.js: sheets in 2.2 s
+[21:21:43] lossless.js: 4 pictures (0 as differences) 4.0 -> 0.3 MB (8.8 %), pixels checked, in 0.6 s
+[21:21:43] 4 of 4 ok in 57 s: /Users/flo/surf-gpu-work/out/000-0102-strip-135/results.json
