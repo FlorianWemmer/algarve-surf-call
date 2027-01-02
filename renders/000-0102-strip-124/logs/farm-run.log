@@ -1,0 +1,23 @@
+[19:35:16] 4 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-124
+[19:35:16] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:35:16] start tg (translate 76bd649ad014)
+[19:35:16] build 76bd649ad014 (origin/gpu/0102-one-strip-gapw): page
+[19:35:17] tg: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:35:31] tg: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:35:32] start arri (render 76bd649ad014)
+[19:35:32] start carra (render 76bd649ad014)
+[19:35:41] start zavial (render 76bd649ad014)
+[19:35:41] done tg 24.9s (1/4) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:35:42] taken carra 9.9s, counts when the translation has its 45 programs
+[19:35:42] done carra 9.9s (2/4)
+[19:35:42] 76bd649ad014: 1 pictures of the guess count
+[19:35:42] taken arri 10.5s, counts when the translation has its 46 programs
+[19:35:42] done arri 10.5s (3/4)
+[19:35:42] 76bd649ad014: 1 pictures of the guess count
+[19:35:54] taken zavial 13.5s, counts when the translation has its 45 programs
+[19:35:54] done zavial 13.5s (4/4)
+[19:35:54] 76bd649ad014: 1 pictures of the guess count
+[19:36:04] metrics.js: 3 pictures in 7.72 s: /Users/flo/surf-gpu-work/out/000-0102-strip-124/metrics.json
+[19:36:09] sheet.js: sheets in 3.7 s
+[19:36:15] lossless.js: 6 pictures (0 as differences) 9.4 -> 3.8 MB (41.0 %), pixels checked, in 5.8 s
+[19:36:17] 4 of 4 ok in 61 s: /Users/flo/surf-gpu-work/out/000-0102-strip-124/results.json

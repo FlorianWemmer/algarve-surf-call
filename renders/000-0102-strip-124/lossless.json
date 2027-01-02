@@ -1,0 +1,47 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "film/zavial.film/no-surf.png": {
+   "file": "film/zavial.film/no-surf.webp",
+   "base": null,
+   "pixels": "b522fa573253a04b",
+   "bytes": 718242,
+   "png": 1706073
+  },
+  "film/zavial.film/no-water.png": {
+   "file": "film/zavial.film/no-water.webp",
+   "base": null,
+   "pixels": "b36e5a3d28f323a8",
+   "bytes": 712656,
+   "png": 1698006
+  },
+  "film/carra.film/no-surf.png": {
+   "file": "film/carra.film/no-surf.webp",
+   "base": null,
+   "pixels": "732121e7a961caa0",
+   "bytes": 561392,
+   "png": 1466869
+  },
+  "film/carra.film/no-water.png": {
+   "file": "film/carra.film/no-water.webp",
+   "base": null,
+   "pixels": "449e534d38afa9a0",
+   "bytes": 459234,
+   "png": 1246564
+  },
+  "film/arri.film/no-surf.png": {
+   "file": "film/arri.film/no-surf.webp",
+   "base": null,
+   "pixels": "fdb672c7186212c5",
+   "bytes": 739896,
+   "png": 1734843
+  },
+  "film/arri.film/no-water.png": {
+   "file": "film/arri.film/no-water.webp",
+   "base": null,
+   "pixels": "f4c072c41faab7c1",
+   "bytes": 649220,
+   "png": 1524775
+  }
+ }
+}
