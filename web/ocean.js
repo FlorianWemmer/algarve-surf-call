@@ -1453,7 +1453,7 @@ vec3 surfaceAt(vec3 base, out vec4 crest) {
   float impact, H;
   Swept w=sweptColumn(base.x);
   vec3 p=receiverAt(unfolded(base,clock,vec2(0.),crest,H),w.C,w.j,crest,impact);
-  float u=(base.z+w.off)/max(.01,w.D*w.lean), on=sweptShare(u)*w.on;
+  float u=(p.z-w.C.z)/max(.01,w.D*w.lean), on=sweptShare(u)*w.on;
   turned=on;
   if(on<=0.) return p;
   float s=sweptPlace(u);
@@ -1544,11 +1544,13 @@ function waveMaps(T,renderer,uniforms,fine) {
       int row=int(gl_FragCoord.y);
       vec4 q=throwOf(x,m,clock,d);
       vec3 C=vec3(x,0.,0.);
-      if(d>-1.e3) for(int i=0;i<2;i++){
+      // The sea draws its water together around a crest: from the place at rest to the place where it lies takes a few steps.
+      float far=3.*q.x;
+      if(d>-1.e3) for(int i=0;i<4;i++){
         vec4 seen; float tall;
-        vec3 p=unfolded(vec3(x,0.,-d+(i==1 ? 3.*q.x : 0.)),clock,vec2(0.),seen,tall);
+        vec3 p=unfolded(vec3(x,0.,-d+(i>0 ? far : 0.)),clock,vec2(0.),seen,tall);
         p.y-=lifted;
-        if(i==0){ C=p; chop=lifted; } else ahead=p.y;
+        if(i==0){ C=p; chop=lifted; } else { ahead=p.y; far+=2.6*q.x-(p.z-C.z); }
       }
       gl_FragColor=row==0 ? vec4(C.yz,d,q.z*(1.-smoothstep(3.2,5.,q.w))) : row==1 ? vec4(clamp(q.y,-6.,6.),q.x,plungeOf(m),m/6.2831853) : vec4(ahead,chop,0.,0.);
     }`);
@@ -1583,8 +1585,34 @@ function waveMaps(T,renderer,uniforms,fine) {
       float tall=a.x-c.x, D=max(.1,mix(tall,max(tall,H),smoothstep(.2,1.,t)));
       gl_FragColor=at.y==0 ? vec4(c.x+D,a.y,a.z,on) : at.y==1 ? vec4(age,D,max(.25,min(b.z,1.)),form.w) : at.y==2 ? vec4(c.x,c.y,lean,step(1.e-5,on)) : vec4(t,H,weight,slope);
     }`);
+  // Where the sea draws the water that rests so many heights from the crest: heights ahead of the crest.
+  const drawnTo=inRows(25,waves+`
+    void main(){
+      ivec2 at=ivec2(gl_FragCoord.xy);
+      vec4 a=texelFetch(crestColumns,ivec2(at.x,0),0), b=texelFetch(crestColumns,ivec2(at.x,1),0), e=texelFetch(crestColumns,ivec2(at.x,2),0);
+      float unit=b.y*e.z, lies=(-5.+.5*float(at.y));
+      if(e.w>0.){
+        vec4 seen; float tall;
+        vec3 p=unfolded(vec3(columnX(float(at.x),${lipColumns.toFixed(1)}),0.,-a.z+lies*unit),clock,vec2(0.),seen,tall);
+        lies=(p.z-a.y)/max(.01,unit);
+      }
+      gl_FragColor=vec4(lies,0.,0.,0.);
+    }`);
   const swept=inRows(2*sweptRows(fine),`
+    uniform highp sampler2D drawnPlaces;
     ${sweptShader}
+    // Place at rest of the water drawn u heights ahead of the crest, and how fast it changes with u. Smooth and always rising.
+    vec2 restOf(int column,float u){
+      float w[25]; int k=1;
+      for(int r=0;r<25;r++){
+        float lies=texelFetch(drawnPlaces,ivec2(column,r),0).r;
+        w[r]=r>0 ? max(lies,w[r-1]+.03) : lies;
+        if(r<23 && r>1 && w[r]<=u) k=r;
+      }
+      float h=w[k+1]-w[k], m=.5/h, before=.5/(w[k]-w[k-1]), after=.5/(w[k+2]-w[k+1]), t=clamp((u-w[k])/h,0.,1.);
+      float m0=2.*m*before/(m+before)*h, m1=2.*m*after/(m+after)*h, r=1.-t;
+      return vec2(-5.+.5*float(k)+.5*t*t*(3.-2.*t)+m0*t*r*r-m1*t*t*r,(3.*t*r+m0*r*(1.-3.*t)+m1*t*(3.*t-2.))/h);
+    }
     vec4 spline(float t){ float u=1.-t; return vec4(u*u*u,3.*t*t*t-6.*t*t+4.,3.*u*u*u-6.*u*u+4.,t*t*t)/6.; }
     vec4 splineSlope(float t){ float u=1.-t; return .5*vec4(-u*u,3.*t*t-4.*t,4.*u-3.*u*u,t*t); }
     void main(){
@@ -1605,6 +1633,12 @@ function waveMaps(T,renderer,uniforms,fine) {
         if(l==0 || b.z>p){ j=float(l); lo=p; hi=texelFetch(outlineNet,ivec2(3+l,0),0).r; }
       }
       vec2 share=vec2(0.,clamp((b.z-lo)/(hi-lo),0.,1.)); share.x=1.-share.y;
+      // The water of this row before the wave threw, and where the sea has it at rest.
+      float at=63.*s, n=min(floor(at),62.), f=at-n, g=1.-f;
+      vec2 left=texelFetch(outlineNet,ivec2(int(n),1),0).gb, right=texelFetch(outlineNet,ivec2(int(n)+1,1),0).gb;
+      float stood=g*g*(1.+2.*f)*left.x+f*f*(3.-2.*f)*right.x+f*g*(g*left.y-f*right.y)/63.;
+      float pace=63.*6.*f*g*(right.x-left.x)+g*(1.-3.*f)*left.y+f*(3.*f-2.)*right.y;
+      vec2 rests=restOf(c,stood)*vec2(1.,pace)*b.y*e.z;
       vec4 q=vec4(0.), q1=vec4(0.);
       for(int l=0;l<2;l++) for(int y=0;y<4;y++) for(int x=0;x<4;x++){
         vec4 point=share[l]*old[y]*texelFetch(outlineNet,ivec2(int(i)+x,2+int((j+float(l))*(head.y+2.)+k)+y),0);
@@ -1616,7 +1650,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       vec2 width=vec2(.19,.09), apart=clamp((s-more.z)/width,-1.,1.), swing=.5+.5*cos(3.1415927*apart), turn=-1.5707963*sin(3.1415927*apart)/width, from=q.xy-vec2(.1,-.01);
       q1.xy=q1.xy*(1.+dot(far,swing))+from*dot(far,turn);
       q.xy+=from*dot(far,swing);
-      gl_FragColor=upper>.5 ? b.y*vec4(q1.y,q1.x*e.z,q1.zw) : vec4(a.x+b.y*q.y,a.y+b.y*e.z*q.x,b.y*q.zw);
+      gl_FragColor=upper>.5 ? vec4(b.y*q1.y,b.y*q1.x*e.z,rests) : vec4(a.x+b.y*q.y,a.y+b.y*e.z*q.x,b.y*q.zw);
     }`);
   // What lip and wall do to the light of each place, in the plane of its column: share of the sky they hide, the angle over the
   // horizon ahead where they begin, metres of water under it to the other side of the sheet (9: none).
@@ -1717,7 +1751,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       uniforms.clock.value=now;
     },
     since:()=>kept===null ? null : uniforms.clock.value-kept};
-  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,crestColumns:evened[1].texture,sweptPlaces:swept[1].texture,sweptLight:shaded[1].texture,parts:[[spread,line],[surface,waves_],[quad,lip],thrown,evened,swept,shaded,[recall,remembered[0]]],draw(throwing) {
+  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,drawnPlaces:drawnTo[1].texture,crestColumns:evened[1].texture,sweptPlaces:swept[1].texture,sweptLight:shaded[1].texture,parts:[[spread,line],[surface,waves_],[quad,lip],thrown,evened,drawnTo,swept,shaded,[recall,remembered[0]]],draw(throwing) {
     renderer.setRenderTarget(line);
     renderer.render(spread,flat);
     renderer.setRenderTarget(waves_);
@@ -1726,7 +1760,7 @@ function waveMaps(T,renderer,uniforms,fine) {
     if (throwing) {
       renderer.setRenderTarget(lip);
       renderer.render(quad,flat);
-      for (const [mesh,into] of [thrown,evened,swept,shaded]) { renderer.setRenderTarget(into); renderer.render(mesh,flat); }
+      for (const [mesh,into] of [thrown,evened,drawnTo,swept,shaded]) { renderer.setRenderTarget(into); renderer.render(mesh,flat); }
     }
     renderer.setRenderTarget(null);
   }};
@@ -1790,7 +1824,7 @@ const surface = waves + ragShader + roughShader + bedShader + `
 // evenRows.x below 0: the grid of the breaking wave. position is its column, row and place at rest in heights ahead of the crest,
 // spacing the sea's cell there and how fast s runs over that place.
 attribute vec2 spacing, evenRows;
-// x: above 0 the sea steps aside for the breaking wave. y: how far this place follows it. z: label along its curve in metres.
+// x: above 0 the sea steps aside for the breaking wave, in the breaking wave -4 less its age. y: how far this place follows it. z: label along its curve in metres.
 varying vec3 follows;
 varying vec3 rest;
 varying vec3 world;
@@ -1798,8 +1832,9 @@ varying vec3 swellNormal;
 varying vec4 crest;
 varying float sourceFoam,impactFoam,frontAge,section;
 varying vec3 spilled;
-// In the breaking wave: share of the sky it hides, share of the mirror it fills, metres of water under this place.
-varying vec3 tube;
+// In the breaking wave: share of the sky it hides, share of the mirror it fills, metres of water under this place, metres along
+// the curve to the lip's edge (below 0: on the underside).
+varying vec4 tube;
 uniform highp sampler2D sweptLight;
 // Phase the shelf adds beyond 65 m. Must follow the same path as unfolded().
 float shelfPhase(float x,float d,float bow){
@@ -1844,12 +1879,10 @@ void main() {
     if(texelFetch(crestColumns,ivec2(cell.x,2),0).w<=0. || face<=1. || lipAny<=0.) { gl_Position=vec4(0.); return; }
     wave=sweptColumn(columnX(position.x,count));
     u=position.z;
-    base=vec3(wave.C.x,0.,-wave.off+u*wave.D*wave.lean);
+    base=vec3(wave.C.x,0.,-wave.off+texelFetch(sweptPlaces,cell+ivec2(0,here.y),0).z);
   } else {
     base=onCrest();
     wave=sweptColumn(base.x);
-    u=(base.z+wave.off)/max(.1,wave.D*wave.lean);
-    follows.x=wave.on>0. ? min(10.*(wave.on-.01),min(u+1.8,2.85-u)) : -1.;
   }
   rest=vec3(base.xz,base.z-(halfWidth>0. ? contour(base.x) : 0.));
   // A loop, so that the wave is compiled once. Normals span the neighbour columns, finer ones show stripes.
@@ -1864,14 +1897,15 @@ void main() {
       int column=clamp(cell.x+(i==1 ? -1 : i==2 ? 1 : 0),0,size.x-1);
       vec4 a=texelFetch(crestColumns,ivec2(column,0),0), b=texelFetch(crestColumns,ivec2(column,1),0), e=texelFetch(crestColumns,ivec2(column,2),0);
       vec4 q=texelFetch(sweptPlaces,ivec2(column,cell.y),0);
+      vec4 onward=texelFetch(sweptPlaces,ivec2(column,cell.y+here.y),0);
       float across=columnX(float(column),count), ahead=u;
       to=vec3(across,q.xy);
-      from=vec3(across,0.,-a.z+u*b.y*e.z);
+      from=vec3(across,0.,-a.z+onward.z);
       if(i==3){
         from.z+=.05;
-        float du=.05/(wave.D*wave.lean), ds=du*spacing.y;
-        ahead+=du;
-        to+=vec3(0.,texelFetch(sweptPlaces,ivec2(column,cell.y+here.y),0).xy*ds);
+        float ds=.05/max(.01,onward.w);
+        ahead+=ds/spacing.y;
+        to+=vec3(0.,onward.xy*ds);
       }
       share=e.w>0. ? a.w*sweptShare(ahead) : 0.;
     }
@@ -1893,9 +1927,14 @@ void main() {
     else if(i==2) dx+=p;
     else dz=p-world;
   }
-  if(own){
-    vec2 label=texelFetch(sweptPlaces,cell,0).zw;
-    follows=vec3(-1.,on,rest.z-base.z-wave.off+wave.lean*(float(cell.y)<=floor(${sweptTip}*float(here.y)) ? label.x : label.y));
+  // The sea steps aside by where its water is drawn. The swept surface reaches a little farther.
+  if(!own){ float at=(world.z-wave.C.z)/max(.1,wave.D*wave.lean); follows.x=wave.on>0. ? min(10.*(wave.on-.01),min(at+1.8,2.85-at)) : -1.; }
+  else {
+    // Metres along the curve, counted from the end on this side of the lip's edge, where they are the sea's own.
+    bool behind=float(cell.y)<=floor(${sweptTip}*float(here.y));
+    ivec2 end=ivec2(cell.x,behind ? 0 : here.y-1);
+    vec2 label=texelFetch(sweptPlaces,cell,0).zw-texelFetch(sweptPlaces,end,0).zw;
+    follows=vec3(-4.-wave.age,on,rest.z-base.z-wave.off+texelFetch(sweptPlaces,end+ivec2(0,here.y),0).z+wave.lean*(behind ? label.x : label.y));
     float green=on*(1.-smoothstep(1.2,2.2,wave.age));
     crest.yz*=1.-green; frontAge*=1.-green; rolled*=1.-green;
     // Over the lip and its tube the chop is that of the crest: both sides of the sheet move together.
@@ -1905,13 +1944,16 @@ void main() {
   vec3 upright=cross(dz,dx);
   float steepness=dot(upright,upright);
   swellNormal = steepness>1.e-16 ? upright*inversesqrt(steepness) : vec3(0.,1.,0.);
-  tube=vec3(0.,0.,9.);
+  tube=vec4(0.,0.,9.,99.);
   if(own){
     vec4 shadow=texelFetch(sweptLight,cell,0);
     vec3 mirrored=reflect(normalize(world-cameraPosition),swellNormal);
     float seen=atan(mirrored.y,mirrored.z);
     if(seen<-1.5707963) seen+=6.2831853;
-    tube=vec3(on*shadow.x,on*smoothstep(-.25,.25,seen-shadow.y)*smoothstep(3.1,2.6,shadow.y),shadow.z);
+    float edge=floor(${sweptTip}*float(here.y));
+    bool behind=float(cell.y)<=edge;
+    vec2 toEdge=texelFetch(sweptPlaces,ivec2(cell.x,int(edge)+(behind ? 0 : 1)),0).zw-texelFetch(sweptPlaces,cell,0).zw;
+    tube=vec4(on*shadow.x,on*smoothstep(-.25,.25,seen-shadow.y)*smoothstep(3.1,2.6,shadow.y),shadow.z,behind ? toEdge.x : toEdge.y);
   }
   world.y+=open.z;
   float peakAt=6.2831853*floor(crest.x/6.2831853+.5);
@@ -1930,6 +1972,12 @@ void main() {
   crest.y=incidence.y>.38 ? -rolled : crest.y*(.18+.82*compression(dz.z));
   sourceFoam=max(smoothstep(.04,.55,max(abs(crest.y),crest.z)),spilled.z);
   gl_Position = projectionMatrix * viewMatrix * vec4(world,1.);
+  // Where the swept surface lies on the sea, it is the one that shows: a little nearer in depth.
+  if(own){
+    vec3 sight=cameraPosition-world;
+    vec4 nearer=projectionMatrix*viewMatrix*vec4(world+(1.-on)*(.002+.03/max(.5,length(sight)))*sight,1.);
+    gl_Position.z=nearer.z/nearer.w*gl_Position.w;
+  }
 }`;
 
 // Metres per heapTile, and the largest slope in its ba channels. r: billows, g: small lobes.
@@ -3174,11 +3222,12 @@ uniform mat4 projectionMatrix;
 #ifndef JET
 // rest.xy: x and z before the wave moves them. rest.z: z without the bend of the bank. Open sea is at -z.
 varying vec3 rest, swellNormal, follows;
-// tube: x share of the sky that lip and wall hide, y share of the mirror they fill, z metres of water under this place.
-varying vec3 tube;
+// tube: x share of the sky that lip and wall hide, y share of the mirror they fill, z metres of water under this place, w metres to the lip's
+// edge along the curve, below 0 on its underside.
+varying vec4 tube;
 #else
 varying vec3 jetNormal;
-const vec3 tube=vec3(0.,0.,9.);
+const vec4 tube=vec4(0.,0.,9.,99.);
 #endif
 varying vec3 world;
 varying vec4 crest;
@@ -9033,7 +9082,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     }
   }
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
-  Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},sweptLight:{value:null},thrownColumns:{value:null},outlineNet:{value:outline?.net}});
+  Object.assign(uniforms,{crestColumns:{value:null},sweptPlaces:{value:null},sweptLight:{value:null},thrownColumns:{value:null},drawnPlaces:{value:null},outlineNet:{value:outline?.net}});
   uniforms.throws={value:null};
   const lipMesh=breaker(T,sea.material,outline,volume);
   waterGroup.add(lipMesh);
@@ -9213,6 +9262,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   uniforms.thrownColumns.value=maps.columnsThrown;
   uniforms.crestColumns.value=maps.crestColumns;
   uniforms.sweptPlaces.value=maps.sweptPlaces;
+  uniforms.drawnPlaces.value=maps.drawnPlaces;
   uniforms.sweptLight.value=maps.sweptLight;
   waterGroup.add(surf.spray);
   const riderAt=new T.Vector3(), extent=new T.Box3();

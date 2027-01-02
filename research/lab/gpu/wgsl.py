@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 # Textures read cell by cell, depth and full floats. WebGPU cannot filter them.
 DEPTHS = {"shoreDepth", "depths", "lipPlaces", "lipNormals", "lipWaters", "lipAbove", "footing"}
 # Of those, the ones read by stages that also read pictures with a smooth sampler.
-CELLS = {"thrownColumns", "crestColumns", "sweptPlaces", "sweptLight"}
+CELLS = {"thrownColumns", "crestColumns", "drawnPlaces", "sweptPlaces", "sweptLight"}
 DEPTHS |= CELLS
 # What three.js declares for every material, here only if the shader uses it.
 BUILTIN = {"modelMatrix": "mat4", "modelViewMatrix": "mat4", "projectionMatrix": "mat4", "viewMatrix": "mat4", "normalMatrix": "mat3", "cameraPosition": "vec3"}

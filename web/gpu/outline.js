@@ -30,7 +30,7 @@ export function outline(s,age,P) {
 
 // tip: s of the lip's edge. rest(s): metres ahead of the crest, in heights, where the same water lies at rest: the place on
 // the standing face. net: row 0 holds N, K, V0, DV, then FROM, TO, tip, layers, then the strengths. Row 1 holds s for a place
-// at rest from -2 to 3.4. Then K + 2 rows per layer: place, then metres along the curve from behind (to the tip) and from ahead.
+// at rest from -2 to 3.4, and for s from 0 to 1 the place at rest and its slope. Then K + 2 rows per layer: place, then metres along the curve from behind (to the tip) and from ahead.
 export function createOutline(T) {
   const {N,K,V0,DV,L,Q}=NET, width=64, rows=2+(K+2)*L.length, data=new Float32Array(4*width*rows);
   let tip=0;
@@ -41,7 +41,7 @@ export function createOutline(T) {
     const u=-2+5.4*i/(width-1);
     let a=0, b=1;
     for (let k=0;k<24;k++) { const s=(a+b)/2; if (rest(s)<u) a=s; else b=s; }
-    data[4*(width+i)]=a;
+    data.set([a,rest(i/(width-1)),(rest(Math.min(1,i/(width-1)+1e-3))-rest(Math.max(0,i/(width-1)-1e-3)))/(Math.min(1,i/(width-1)+1e-3)-Math.max(0,i/(width-1)-1e-3))],4*(width+i));
   }
   const edge=Math.round(FROM+(TO-FROM)*tip)+1;
   for (let j=0;j<L.length;j++) for (let k=0;k<K+2;k++) {
