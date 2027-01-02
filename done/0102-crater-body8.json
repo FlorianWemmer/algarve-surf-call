@@ -7,5 +7,6 @@
  "result": "16/16 ok, JOBS 5, adapter apple/metal-3, render mean 17.1 s; check: gpu/0102-one-body NOT ok",
  "failed": null,
  "parts": 70,
- "uploaded": false
+ "uploaded": true,
+ "commit": "a6df5105dd86d5ffac6aba3bf3a5e0a8a6660801"
 }
