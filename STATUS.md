@@ -1,20 +1,20 @@
 # Render farm
 
-Written 2027-01-02 00:17 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:18 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:17 | 134 GB | 76 %, 72 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:18 | 133 GB | 56 %, 72 % | working |
 
 ## Running (6)
 
 - **000-0-2300-shoulder-cuts2** 29 of 31, pictures, since 00:03, mac-metal-ae13
-- **000-2227-foamlook-8** 49 of 135 LARGE, pictures, since 00:08, mac-metal-ae13
-- **000-2236-cinema-barrels-m2235** 7 of 12, pictures, since 00:08, mac-metal-ae13
-- **000-0-0-001533-xl-peel-c-ship** 0 of 1, pictures, since 00:17, mac-metal-ae13
+- **000-2227-foamlook-8** 64 of 135 LARGE, pictures, since 00:08, mac-metal-ae13
+- **000-2236-cinema-barrels-m2235** 9 of 12, pictures, since 00:08, mac-metal-ae13
+- **000-0-0-001533-xl-peel-c-ship** 1 of 1, shaders, since 00:17, mac-metal-ae13
 - **000-0-1-0002-tube-slabdbg** 0 of 2, pictures, since 00:17, mac-metal-ae13
-- **000-0-1-0018-early-g** 0 of 78 LARGE, pictures, since 00:17, mac-metal-ae13
+- **000-0-1-0018-early-g** 4 of 78 LARGE, pictures, since 00:17, mac-metal-ae13
 
 ## Waiting (13), in order
 
@@ -34,13 +34,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-2221-lcol-g: 0 of 10 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-2221-lcol-g | 01-02 00:17 | 12 min | 94/94 ok, JOBS 6, adapter apple/metal-3, render mean 3.2 s | not yet |
+| 000-2221-lcol-g | 01-02 00:17 | 12 min | 94/94 ok, JOBS 6, adapter apple/metal-3, render mean 3.2 s | yes |
 | 000-0-1-0010-sand4 | 01-02 00:17 | 5 min | 14/14 ok, JOBS 6, adapter apple/metal-3, render mean 3.0 s | yes |
 | 000-0-1-0015-ride-films-hold | 01-02 00:16 | 109 s | 5/5 ok, JOBS 6, adapter apple/metal-3, render mean 19.6 s | yes |
 | 000-2226-grey-meas | 01-02 00:15 | 9 min | 30/30 ok, JOBS 6, adapter apple/metal-3, render mean 3.1 s | yes |

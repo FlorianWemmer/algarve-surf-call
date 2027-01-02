@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:17:32Z",
- "free_gb": 134,
- "gpu_now": 76,
+ "beat": "2027-01-02T00:18:10Z",
+ "free_gb": 133,
+ "gpu_now": 56,
  "gpu_10min": 72,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "000-2227-foamlook-8",
    "since": "2027-01-02T00:08:24Z",
    "stage": "pictures",
-   "done": 49,
+   "done": 64,
    "total": 135,
    "large": true,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "000-2236-cinema-barrels-m2235",
    "since": "2027-01-02T00:08:30Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 9,
    "total": 12,
    "large": false,
    "exclusive": false
@@ -38,8 +38,8 @@
   {
    "id": "000-0-0-001533-xl-peel-c-ship",
    "since": "2027-01-02T00:17:00Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false
@@ -57,18 +57,12 @@
    "id": "000-0-1-0018-early-g",
    "since": "2027-01-02T00:17:12Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 78,
    "large": true,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "000-2221-lcol-g",
-   "up": 0,
-   "parts": 10
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }
