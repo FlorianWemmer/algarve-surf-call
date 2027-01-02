@@ -1,40 +1,21 @@
 {
- "updated": "2027-01-02T11:17:38Z",
- "disk_free_gb": 122,
+ "updated": "2027-01-02T11:18:11Z",
+ "disk_free_gb": 133,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:11:21Z",
-   "beat": "2027-01-02T11:17:38Z",
-   "free_gb": 122,
-   "gpu_now": 7,
-   "gpu_10min": 53,
+   "beat": "2027-01-02T11:18:11Z",
+   "free_gb": 133,
+   "gpu_now": 8,
+   "gpu_10min": 49,
    "hold": null
   }
  ],
  "running": [],
  "waiting": [],
- "uploading": [
-  {
-   "id": "0102-camera-try2",
-   "up": 22,
-   "parts": 25,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-ship-b-check",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-onset",
-   "up": 0,
-   "parts": 6,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T11:17:33Z",
@@ -45,7 +26,8 @@
    "result": "34/34 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s; check: gpu/0102-crater ok",
    "failed": null,
    "parts": 6,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "cb2c0e888212cfc9e85294ba340d42b701d95e62",
    "id": "0102-crater-onset"
   },
   {
@@ -57,7 +39,8 @@
    "result": "1/1 ok, JOBS 6, adapter ?/?; check: gpu/0102-ship-b ok",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "86e221d764d12668aeb471e1a65b23dc3481e2ae",
    "id": "0102-ship-b-check"
   },
   {
@@ -69,7 +52,8 @@
    "result": "9/9 ok, JOBS 6, adapter apple/metal-3, render mean 27.6 s",
    "failed": null,
    "parts": 25,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "546237de0e876c9723f46e0714fa41cf7e356145",
    "id": "0102-camera-try2"
   },
   {

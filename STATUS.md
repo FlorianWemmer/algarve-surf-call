@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-02 11:17 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 11:18 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:11 | 11:17 | 122 GB | 7 %, 53 % | idle |
+| mac-metal-ae13 | metal | 2027-01-02 11:11 | 11:18 | 133 GB | 8 %, 49 % | idle |
 
 ## Running (0)
 
@@ -17,17 +17,15 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-camera-try2: 22 of 25 parts
-- 0102-ship-b-check: 0 of 1 parts
-- 0102-crater-onset: 0 of 6 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 0102-crater-onset | 01-02 11:17 | 2 min | 34/34 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s; check: gpu/0102-crater ok | not yet |
-| 0102-ship-b-check | 01-02 11:17 | 2 min | 1/1 ok, JOBS 6, adapter ?/?; check: gpu/0102-ship-b ok | not yet |
-| 0102-camera-try2 | 01-02 11:17 | 2 min | 9/9 ok, JOBS 6, adapter apple/metal-3, render mean 27.6 s | not yet |
+| 0102-crater-onset | 01-02 11:17 | 2 min | 34/34 ok, JOBS 6, adapter apple/metal-3, render mean 6.3 s; check: gpu/0102-crater ok | yes |
+| 0102-ship-b-check | 01-02 11:17 | 2 min | 1/1 ok, JOBS 6, adapter ?/?; check: gpu/0102-ship-b ok | yes |
+| 0102-camera-try2 | 01-02 11:17 | 2 min | 9/9 ok, JOBS 6, adapter apple/metal-3, render mean 27.6 s | yes |
 | 0102-wedge-check-crater-z37 | 01-02 11:16 | 72 s | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 20.6 s | yes |
 | 0102-ship-a-gate | 01-02 11:15 | 3 min | 61/61 ok, JOBS 6, adapter apple/metal-3, render mean 7.6 s | yes |
 | 0102-lip-slab2 | 01-02 11:15 | 59 s | 31/31 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s | yes |

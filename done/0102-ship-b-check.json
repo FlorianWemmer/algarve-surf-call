@@ -7,5 +7,6 @@
  "result": "1/1 ok, JOBS 6, adapter ?/?; check: gpu/0102-ship-b ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "86e221d764d12668aeb471e1a65b23dc3481e2ae"
 }
