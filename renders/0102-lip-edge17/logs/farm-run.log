@@ -1,0 +1,90 @@
+[20:24:05] 22 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-edge17
+[20:24:05] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:24:05] start auto-translate-2a1aacef7e71 (translate 2a1aacef7e71)
+[20:24:05] start auto-translate-8a1adfbc0855 (translate 8a1adfbc0855)
+[20:24:06] build 2a1aacef7e71 (2a1aacef7e71f7742c33da2defb5ecbb1a21921c): page
+[20:24:06] auto-translate-8a1adfbc0855: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:24:06] start s025-b (render 8a1adfbc0855)
+[20:24:06] start s040-b (render 8a1adfbc0855)
+[20:24:06] start s055-b (render 8a1adfbc0855)
+[20:24:06] start s080-b (render 8a1adfbc0855)
+[20:24:06] start s095-b (render 8a1adfbc0855)
+[20:24:07] auto-translate-2a1aacef7e71: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:24:18] not yet: s040-b lacks a shader of the guess, taken again
+[20:24:18] start afront-h (render 2a1aacef7e71)
+[20:24:19] not yet: s025-b lacks a shader of the guess, taken again
+[20:24:19] start aside-h (render 2a1aacef7e71)
+[20:24:19] not yet: s080-b lacks a shader of the guess, taken again
+[20:24:19] start zside-h (render 2a1aacef7e71)
+[20:24:20] not yet: s055-b lacks a shader of the guess, taken again
+[20:24:20] start tfront-h (render 2a1aacef7e71)
+[20:24:20] not yet: s095-b lacks a shader of the guess, taken again
+[20:24:20] start s025-h (render 2a1aacef7e71)
+[20:24:21] auto-translate-8a1adfbc0855: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:24:26] auto-translate-2a1aacef7e71: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:24:30] taken afront-h 11.2s, counts when the translation has its 44 programs
+[20:24:30] start s095-b (render 8a1adfbc0855)
+[20:24:31] taken zside-h 11.2s, counts when the translation has its 44 programs
+[20:24:31] start s055-b (render 8a1adfbc0855)
+[20:24:31] taken s025-h 11.2s, counts when the translation has its 44 programs
+[20:24:31] start s080-b (render 8a1adfbc0855)
+[20:24:31] taken aside-h 12s, counts when the translation has its 44 programs
+[20:24:31] start s025-b (render 8a1adfbc0855)
+[20:24:32] taken tfront-h 11.6s, counts when the translation has its 44 programs
+[20:24:32] start s040-b (render 8a1adfbc0855)
+[20:24:32] taken s095-b 2.1s, counts when the translation has its 44 programs
+[20:24:32] start s040-h (render 2a1aacef7e71)
+[20:24:33] taken s055-b 2.8s, counts when the translation has its 44 programs
+[20:24:33] start s055-h (render 2a1aacef7e71)
+[20:24:34] taken s080-b 2.6s, counts when the translation has its 44 programs
+[20:24:34] start s080-h (render 2a1aacef7e71)
+[20:24:34] taken s025-b 2.6s, counts when the translation has its 44 programs
+[20:24:34] start s095-h (render 2a1aacef7e71)
+[20:24:35] taken s040-b 3.1s, counts when the translation has its 44 programs
+[20:24:35] start tabove-o (render 2a1aacef7e71)
+[20:24:35] taken s040-h 3.1s, counts when the translation has its 44 programs
+[20:24:35] start tback-o (render 2a1aacef7e71)
+[20:24:36] taken s055-h 2.9s, counts when the translation has its 44 programs
+[20:24:36] start ttube-o (render 2a1aacef7e71)
+[20:24:36] taken s080-h 2.5s, counts when the translation has its 44 programs
+[20:24:36] start zabove-o (render 2a1aacef7e71)
+[20:24:37] taken s095-h 2.8s, counts when the translation has its 44 programs
+[20:24:37] start zback-o (render 2a1aacef7e71)
+[20:24:37] done auto-translate-8a1adfbc0855 31.2s (1/22) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:24:37] done s095-b 2.1s (2/22)
+[20:24:37] done s055-b 2.8s (3/22)
+[20:24:37] done s080-b 2.6s (4/22)
+[20:24:37] done s025-b 2.6s (5/22)
+[20:24:37] done s040-b 3.1s (6/22)
+[20:24:37] 8a1adfbc0855: 5 pictures of the guess count
+[20:24:37] done auto-translate-2a1aacef7e71 31.4s (7/22) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:24:37] done afront-h 11.2s (8/22)
+[20:24:37] done zside-h 11.2s (9/22)
+[20:24:37] done s025-h 11.2s (10/22)
+[20:24:37] done aside-h 12s (11/22)
+[20:24:37] done tfront-h 11.6s (12/22)
+[20:24:37] done s040-h 3.1s (13/22)
+[20:24:37] done s055-h 2.9s (14/22)
+[20:24:37] done s080-h 2.5s (15/22)
+[20:24:37] done s095-h 2.8s (16/22)
+[20:24:37] 2a1aacef7e71: 9 pictures of the guess count
+[20:24:45] taken tback-o 9.7s, counts when the translation has its 45 programs
+[20:24:45] done tback-o 9.7s (17/22)
+[20:24:45] 2a1aacef7e71: 1 pictures of the guess count
+[20:24:45] start ztube-o (render 2a1aacef7e71)
+[20:24:45] taken tabove-o 10s, counts when the translation has its 45 programs
+[20:24:45] done tabove-o 10s (18/22)
+[20:24:45] 2a1aacef7e71: 1 pictures of the guess count
+[20:24:48] taken ttube-o 11.7s, counts when the translation has its 45 programs
+[20:24:48] done ttube-o 11.7s (19/22)
+[20:24:48] 2a1aacef7e71: 1 pictures of the guess count
+[20:24:48] taken zback-o 11.4s, counts when the translation has its 45 programs
+[20:24:48] done zback-o 11.4s (20/22)
+[20:24:48] 2a1aacef7e71: 1 pictures of the guess count
+[20:24:48] taken zabove-o 11.9s, counts when the translation has its 45 programs
+[20:24:48] done zabove-o 11.9s (21/22)
+[20:24:48] 2a1aacef7e71: 1 pictures of the guess count
+[20:24:50] done ztube-o 5.5s (22/22)
+[20:24:56] metrics.js: 20 pictures in 4.41 s: /Users/flo/surf-gpu-work/out/0102-lip-edge17/metrics.json
+[20:25:04] sheet.js: sheets in 6.6 s
+[20:25:04] 22 of 22 ok in 59 s: /Users/flo/surf-gpu-work/out/0102-lip-edge17/results.json
