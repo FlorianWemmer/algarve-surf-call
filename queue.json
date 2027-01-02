@@ -1,45 +1,35 @@
 {
- "updated": "2027-01-02T19:14:07Z",
- "disk_free_gb": 167,
+ "updated": "2027-01-02T19:14:43Z",
+ "disk_free_gb": 168,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T19:14:07Z",
-   "free_gb": 167,
-   "gpu_now": 75,
-   "gpu_10min": 31,
+   "beat": "2027-01-02T19:14:43Z",
+   "free_gb": 168,
+   "gpu_now": 0,
+   "gpu_10min": 30,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-strip-116",
-   "since": "2027-01-02T19:13:01Z",
-   "stage": "pictures",
-   "done": 4,
-   "total": 6,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-lip-risk7",
-   "since": "2027-01-02T19:13:24Z",
-   "stage": "pictures",
-   "done": 7,
-   "total": 14,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-check-0a24559e",
    "since": "2027-01-02T19:13:36Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-117",
+   "since": "2027-01-02T19:14:43Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -69,6 +59,39 @@
    ]
   },
   {
+   "id": "0102-smooth-rim4",
+   "kind": "pictures",
+   "total": 6,
+   "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-white-weld12",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-wedge-pass2",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-veil-stay2",
    "kind": "pictures",
    "total": 12,
@@ -91,15 +114,36 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "0102-wedge-pass1",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T19:14:31Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 90,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "46072abf1e546029576ef379f22fe3e1c4e3708b",
+   "id": "0102-strip-116"
+  },
+  {
+   "at": "2027-01-02T19:14:29Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 65,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 6.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "43ac27418a1979b817aad339a8261e88b37ac296",
+   "id": "0102-lip-risk7"
+  },
   {
    "at": "2027-01-02T19:13:59Z",
    "worker": "mac-metal-ae13",
@@ -109,8 +153,9 @@
    "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 17.9 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
    "here": true,
+   "commit": "7b9da7f230985f941081eb18c58989358fac2d23",
    "id": "0102-wedge-pass1"
   },
   {
@@ -627,34 +672,6 @@
    "here": true,
    "commit": "e1a296829d6d59ef6fb37ee78ee68127c582c089",
    "id": "0102-lip-read3"
-  },
-  {
-   "at": "2027-01-02T18:55:46Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 129,
-   "ok": 22,
-   "total": 22,
-   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 6.6 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "1875627d080f91c0497a08676b885a8930400682",
-   "id": "000-sealight-shade4"
-  },
-  {
-   "at": "2027-01-02T18:53:42Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 152,
-   "ok": 10,
-   "total": 10,
-   "result": "10/10 ok, JOBS 5, adapter apple/metal-3, render mean 11.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "8c1190e39c4802364235d686377653c37758de72",
-   "id": "0102-strip-108"
   }
  ]
 }
