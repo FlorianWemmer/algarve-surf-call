@@ -1,0 +1,97 @@
+[21:05:36] 28 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-layer3
+[21:05:36] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:05:36] start translate-band (translate 09918f6eddf4)
+[21:05:36] start translate-r3 (translate 2bebebfa4767)
+[21:05:41] build 09918f6eddf4 (09918f6eddf447a9b03ed0438948cd06a15d04bd): page
+[21:05:41] build 2bebebfa4767 (2bebebfa47675d36a5844613889ac8a7bcda28dc): page
+[21:05:44] translate-r3: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:05:44] translate-band: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:05:46] start r3-meia1 (render 2bebebfa4767)
+[21:05:52] start r3-meia2 (render 2bebebfa4767)
+[21:05:54] start r3-meia4 (render 2bebebfa4767)
+[21:05:55] not yet: r3-meia1 lacks a shader of the guess, taken again
+[21:05:55] start band-meia1 (render 09918f6eddf4)
+[21:06:03] translate-r3: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:06:04] not yet: r3-meia2 lacks a shader of the guess, taken again
+[21:06:04] start r3-meia2 (render 2bebebfa4767)
+[21:06:04] not yet: band-meia1 lacks a shader of the guess, taken again
+[21:06:04] start r3-meia1 (render 2bebebfa4767)
+[21:06:06] not yet: r3-meia4 lacks a shader of the guess, taken again
+[21:06:06] start r3-meia4 (render 2bebebfa4767)
+[21:06:06] start r3-luz2 (render 2bebebfa4767)
+[21:06:11] done translate-r3 29.2s (1/28) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:06:13] taken r3-meia2 9.2s, counts when the translation has its 45 programs
+[21:06:13] done r3-meia2 9.2s (2/28)
+[21:06:13] 2bebebfa4767: 1 pictures of the guess count
+[21:06:13] start r3-salema05 (render 2bebebfa4767)
+[21:06:14] taken r3-meia1 10.5s, counts when the translation has its 45 programs
+[21:06:14] done r3-meia1 10.5s (3/28)
+[21:06:14] 2bebebfa4767: 1 pictures of the guess count
+[21:06:14] start r3-mos2 (render 2bebebfa4767)
+[21:06:16] done r3-salema05 3.6s (4/28)
+[21:06:16] start r3-bordeira4 (render 2bebebfa4767)
+[21:06:17] taken r3-meia4 11.6s, counts when the translation has its 45 programs
+[21:06:17] done r3-meia4 11.6s (5/28)
+[21:06:17] 2bebebfa4767: 1 pictures of the guess count
+[21:06:17] start r3-salema15 (render 2bebebfa4767)
+[21:06:18] done r3-mos2 3.7s (6/28)
+[21:06:18] start r3-fmeia (render 2bebebfa4767)
+[21:06:21] done r3-bordeira4 4.3s (7/28)
+[21:06:21] start r3-fmos (render 2bebebfa4767)
+[21:06:22] done r3-salema15 5s (8/28)
+[21:06:22] start r3-cor3.7 (render 2bebebfa4767)
+[21:06:23] taken r3-luz2 16.7s, counts when the translation has its 45 programs
+[21:06:23] done r3-luz2 16.7s (9/28)
+[21:06:23] 2bebebfa4767: 1 pictures of the guess count
+[21:06:23] start r3-cor4.15 (render 2bebebfa4767)
+[21:06:24] start r3-luz4 (render 2bebebfa4767)
+[21:06:27] translate-band: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:06:28] done r3-fmeia 9.6s (10/28)
+[21:06:28] start band-meia1 (render 09918f6eddf4)
+[21:06:29] done r3-fmos 8.8s (11/28)
+[21:06:29] start band-meia2 (render 09918f6eddf4)
+[21:06:30] taken band-meia1 2.1s, counts when the translation has its 45 programs
+[21:06:30] start band-meia4 (render 09918f6eddf4)
+[21:06:33] done r3-cor3.7 10.5s (12/28)
+[21:06:33] start band-cor3.7 (render 09918f6eddf4)
+[21:06:33] taken band-meia2 3.6s, counts when the translation has its 45 programs
+[21:06:33] start band-luz2 (render 09918f6eddf4)
+[21:06:34] taken band-meia4 3.7s, counts when the translation has its 45 programs
+[21:06:34] start band-luz4 (render 09918f6eddf4)
+[21:06:35] done r3-cor4.15 11.9s (13/28)
+[21:06:35] start band-cor4.15 (render 09918f6eddf4)
+[21:06:35] taken band-luz2 2.2s, counts when the translation has its 45 programs
+[21:06:35] start band-salema05 (render 09918f6eddf4)
+[21:06:36] taken band-luz4 2.6s, counts when the translation has its 45 programs
+[21:06:36] start band-mos2 (render 09918f6eddf4)
+[21:06:36] taken band-cor3.7 3.4s, counts when the translation has its 46 programs
+[21:06:36] start band-cor4.6 (render 09918f6eddf4)
+[21:06:38] taken band-salema05 2.8s, counts when the translation has its 45 programs
+[21:06:38] start band-bordeira4 (render 09918f6eddf4)
+[21:06:38] taken band-cor4.15 3.5s, counts when the translation has its 46 programs
+[21:06:38] start r3-cor4.6 (render 2bebebfa4767)
+[21:06:39] taken band-mos2 2.8s, counts when the translation has its 45 programs
+[21:06:39] start band-salema15 (render 09918f6eddf4)
+[21:06:40] taken band-cor4.6 3.9s, counts when the translation has its 46 programs
+[21:06:40] taken band-bordeira4 2.1s, counts when the translation has its 44 programs
+[21:06:40] done r3-luz4 16.4s (14/28)
+[21:06:42] taken band-salema15 2.6s, counts when the translation has its 45 programs
+[21:06:42] done r3-cor4.6 3.4s (15/28)
+[21:06:43] done translate-band 60.8s (16/28) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:06:43] done band-meia1 2.1s (17/28)
+[21:06:43] done band-meia2 3.6s (18/28)
+[21:06:43] done band-meia4 3.7s (19/28)
+[21:06:43] done band-luz2 2.2s (20/28)
+[21:06:43] done band-luz4 2.6s (21/28)
+[21:06:43] done band-cor3.7 3.4s (22/28)
+[21:06:43] done band-salema05 2.8s (23/28)
+[21:06:43] done band-cor4.15 3.5s (24/28)
+[21:06:43] done band-mos2 2.8s (25/28)
+[21:06:43] done band-cor4.6 3.9s (26/28)
+[21:06:43] done band-bordeira4 2.1s (27/28)
+[21:06:43] done band-salema15 2.6s (28/28)
+[21:06:43] 09918f6eddf4: 12 pictures of the guess count
+[21:06:51] metrics.js: 26 pictures in 2.64 s: /Users/flo/surf-gpu-work/out/0102-veil-layer3/metrics.json
+[21:06:52] sheet.js: sheets in 1.3 s
+[21:06:53] lossless.js: 4 pictures (0 as differences) 6.3 -> 2.5 MB (39.8 %), pixels checked, in 0.4 s
+[21:06:53] 28 of 28 ok in 79 s: /Users/flo/surf-gpu-work/out/0102-veil-layer3/results.json
