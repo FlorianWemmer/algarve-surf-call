@@ -1,0 +1,56 @@
+{
+ "note": "Strip: power's two findings on crater's candidate, normal and in loud colour",
+ "defaults": {
+  "raw": "only",
+  "timeout": 300,
+  "dpr": 2,
+  "size": "390x844",
+  "clock": "2026-12-31T12:00"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tj",
+   "build": "origin/gpu/0102-one-strip-joint-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tg",
+   "build": "origin/gpu/0102-one-strip-joint-gap",
+   "keep": true
+  },
+  {
+   "name": "day",
+   "build": "origin/gpu/0102-one-strip-joint-meas",
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=line&n=92",
+   "at": 0.7,
+   "hide": "riders,people",
+   "out": "day.png"
+  },
+  {
+   "name": "zav",
+   "build": "origin/gpu/0102-one-strip-joint-meas",
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=close&edge=1",
+   "at": 0.5,
+   "hide": "riders,people",
+   "out": "zav.png"
+  },
+  {
+   "name": "day-gap",
+   "build": "origin/gpu/0102-one-strip-joint-gap",
+   "route": "arrifana?d=2027-01-01&h=9&life=1&eye=line&n=92",
+   "at": 0.7,
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "day-gap.png"
+  },
+  {
+   "name": "zav-gap",
+   "build": "origin/gpu/0102-one-strip-joint-gap",
+   "route": "zavial-point?d=2027-01-01&h=9&life=1&eye=close&edge=1",
+   "at": 0.5,
+   "hide": "sky,land,heap,spray,riders,people",
+   "out": "zav-gap.png"
+  }
+ ]
+}
