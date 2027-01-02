@@ -1,0 +1,195 @@
+{
+ "note": "Smooth: the foot of unbroken waves",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "hide": "riders,people"
+ },
+ "jobs": [
+  {
+   "type": "check",
+   "name": "check-foot",
+   "build": "origin/gpu/0102-smooth-foot"
+  },
+  {
+   "name": "was-mp-front",
+   "build": "origin/gpu/0102-smooth-footwas-meas",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "size": "390x844",
+   "dpr": 2,
+   "at": -0.6,
+   "out": "was/mp-front.png",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "foot-mp-front",
+   "build": "origin/gpu/0102-smooth-foot-meas",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "size": "390x844",
+   "dpr": 2,
+   "at": -0.6,
+   "out": "foot/mp-front.png",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "was-mp-side",
+   "build": "origin/gpu/0102-smooth-footwas-meas",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=side",
+   "clock": "2027-01-01T10:00",
+   "size": "390x844",
+   "dpr": 2,
+   "at": -0.6,
+   "out": "was/mp-side.png",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "foot-mp-side",
+   "build": "origin/gpu/0102-smooth-foot-meas",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=side",
+   "clock": "2027-01-01T10:00",
+   "size": "390x844",
+   "dpr": 2,
+   "at": -0.6,
+   "out": "foot/mp-side.png",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "was-ro-front",
+   "build": "origin/gpu/0102-smooth-footwas-meas",
+   "route": "praia-da-rocha?h=12&life=2&eye=front&fix=22,10,1,324.6,.8915",
+   "clock": "2027-01-01T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "at": -0.6,
+   "out": "was/ro-front.png",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "foot-ro-front",
+   "build": "origin/gpu/0102-smooth-foot-meas",
+   "route": "praia-da-rocha?h=12&life=2&eye=front&fix=22,10,1,324.6,.8915",
+   "clock": "2027-01-01T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "at": -0.6,
+   "out": "foot/ro-front.png",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "was-bd-front",
+   "build": "origin/gpu/0102-smooth-footwas-meas",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=10,3.2,16,10,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": -0.3,
+   "out": "was/bd-front.png",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "foot-bd-front",
+   "build": "origin/gpu/0102-smooth-foot-meas",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=10,3.2,16,10,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": -0.3,
+   "out": "foot/bd-front.png",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "was-zp-front",
+   "build": "origin/gpu/0102-smooth-footwas-meas",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=0,2.8,16,0,0.8,-8,50",
+   "clock": "2027-01-01T09:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": -0.3,
+   "out": "was/zp-front.png",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "foot-zp-front",
+   "build": "origin/gpu/0102-smooth-foot-meas",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=0,2.8,16,0,0.8,-8,50",
+   "clock": "2027-01-01T09:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": -0.3,
+   "out": "foot/zp-front.png",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "was-zp-side",
+   "build": "origin/gpu/0102-smooth-footwas-meas",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=22,2.8,4,0,0.8,-2,46",
+   "clock": "2027-01-01T09:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": -0.3,
+   "out": "was/zp-side.png",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   }
+  },
+  {
+   "name": "foot-zp-side",
+   "build": "origin/gpu/0102-smooth-foot-meas",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=22,2.8,4,0,0.8,-2,46",
+   "clock": "2027-01-01T09:00",
+   "size": "1440x900",
+   "dpr": 1,
+   "at": -0.3,
+   "out": "foot/zp-side.png",
+   "film": {
+    "frames": 20,
+    "step": 80,
+    "keep": true
+   }
+  }
+ ]
+}
