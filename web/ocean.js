@@ -1685,7 +1685,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       vec4 own=texelFetch(thrownColumns,ivec2(at.x,0),0), form=texelFetch(thrownColumns,ivec2(at.x,1),0);
       gl_FragColor=vec4(0.);
       if(own.z<-1.e3) return;
-      float x=columnX(float(at.x),${lipColumns.toFixed(1)}), wide=.35*max(.6,form.y), S0=0., S1=0., S2=0., all=0.;
+      float x=columnX(float(at.x),${lipColumns.toFixed(1)}), wide=.35*max(.6,form.y), S0=0., S1=0., S2=0., all=0., held=9.;
       vec4 a=vec4(0.), b=vec4(0.), c=vec4(0.), A=vec4(0.), B=vec4(0.), E=vec4(0.);
       for(int i=-20;i<=20;i++){
         int n=at.x+i;
@@ -1694,7 +1694,7 @@ function waveMaps(T,renderer,uniforms,fine) {
         float dx=columnX(float(n),${lipColumns.toFixed(1)})-x, g=exp(-.5*dx*dx/(wide*wide));
         all+=g;
         if(p.z<-1.e3 || abs(q.w-form.w)>.5) continue;
-        S0+=g; S1+=g*dx; S2+=g*dx*dx;
+        held=min(held,q.x+.35*abs(dx)); S0+=g; S1+=g*dx; S2+=g*dx*dx;
         a+=g*p; A+=g*dx*p; b+=g*q; B+=g*dx*q; c+=g*r; E+=g*dx*r;
       }
       // A straight line through the neighbours: the crest stays where it is at the end of its wave too.
@@ -1702,7 +1702,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       vec2 w=mix(vec2(S2,-S1)/max(det,1.e-6),vec2(1./S0,0.),flat_);
       float slope=(S0*A.y-S1*a.y)/max(det,1.e-6)*(1.-flat_);
       a=w.x*a+w.y*A; b=w.x*b+w.y*B; c=w.x*c+w.y*E;
-      float H=max(.1,b.y), t=b.x+.05*uneven1(x,.95*H,31.*form.w,columnX(float(at.x)+1.,${lipColumns.toFixed(1)})-x), weight=clamp(a.w,0.,1.), lean=sqrt(1.+min(slope*slope,2.));
+      float H=max(.1,b.y), t=min(b.x,held)+.05*uneven1(x,.95*H,31.*form.w,columnX(float(at.x)+1.,${lipColumns.toFixed(1)})-x), weight=clamp(a.w,0.,1.), lean=sqrt(1.+min(slope*slope,2.));
       float age=min(t,2.5);
       // All of it ends before the wave's own last column does.
       float on=texelFetch(outlineNet,ivec2(63,0),0).g*smoothstep(.6,.97,S0/all)*smoothstep(0.,.12,weight)*ease5(-2.2,-.9,t)*(1.-ease5(2.4,3.2,t));
