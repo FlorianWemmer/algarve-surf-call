@@ -1,0 +1,72 @@
+{
+ "note": "Strip with the outline's version 3, lip's edge and shade: the three marked moments, still without the new white",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "trp",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "keep": true
+  },
+  {
+   "name": "lands-70",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.25,
+   "out": "lands-70.png"
+  },
+  {
+   "name": "lands-84",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.74,
+   "out": "lands-84.png"
+  },
+  {
+   "name": "lands-91",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.985,
+   "out": "lands-91.png"
+  },
+  {
+   "name": "lands-age",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.74,
+   "out": "lands-age.png"
+  },
+  {
+   "name": "patch-0",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side&strip=0",
+   "clock": "2026-12-31T11:00",
+   "at": 1.74,
+   "out": "patch-0.png"
+  },
+  {
+   "name": "tonel-front",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.6,
+   "out": "tonel-front.png"
+  }
+ ]
+}
