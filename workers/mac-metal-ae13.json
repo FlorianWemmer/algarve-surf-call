@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:23:29Z",
- "free_gb": 128,
- "gpu_now": 62,
+ "beat": "2027-01-02T00:24:03Z",
+ "free_gb": 127,
+ "gpu_now": 71,
  "gpu_10min": 70,
  "hold": null,
  "running": [
-  {
-   "id": "000-0-2300-shoulder-cuts2",
-   "since": "2027-01-02T00:03:28Z",
-   "stage": "shaders",
-   "done": 31,
-   "total": 31,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "000-2227-foamlook-8",
    "since": "2027-01-02T00:08:24Z",
@@ -57,12 +48,27 @@
    "id": "000-0-1-0022-foamlook-t37diag",
    "since": "2027-01-02T00:22:36Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 9,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-0003-tube-slabdbg2",
+   "since": "2027-01-02T00:24:03Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 1,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "000-0-2300-shoulder-cuts2",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
