@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T17:05:10Z",
+ "updated": "2027-01-02T17:05:43Z",
  "disk_free_gb": 158,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T17:05:10Z",
+   "beat": "2027-01-02T17:05:43Z",
    "free_gb": 158,
-   "gpu_now": 17,
+   "gpu_now": 73,
    "gpu_10min": 42,
    "hold": null
   }
@@ -18,7 +18,7 @@
    "id": "000-0102-veil-time",
    "since": "2027-01-02T16:58:57Z",
    "stage": "pictures",
-   "done": 21,
+   "done": 22,
    "total": 24,
    "large": false,
    "exclusive": true,
@@ -53,6 +53,17 @@
    "kind": "pictures",
    "total": 8,
    "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-crater-end1",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 4,
    "large": false,
    "exclusive": false,
    "needs": [
