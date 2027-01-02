@@ -1,0 +1,57 @@
+[20:23:14] 14 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-crest14
+[20:23:14] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:23:14] start translate-n (translate 0f2c15872e0e)
+[20:23:17] build 0f2c15872e0e (0f2c15872e0e42e4f60fabe5c3b12d22b30dc09f): page
+[20:23:19] translate-n: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:23:19] start n-meia1 (render 0f2c15872e0e)
+[20:23:19] start n-meia2 (render 0f2c15872e0e)
+[20:23:19] start n-meia4 (render 0f2c15872e0e)
+[20:23:25] start n-luz4 (render 0f2c15872e0e)
+[20:23:27] start n-luz2 (render 0f2c15872e0e)
+[20:23:30] not yet: n-meia2 lacks a shader of the guess, taken again
+[20:23:30] not yet: n-meia1 lacks a shader of the guess, taken again
+[20:23:31] not yet: n-meia4 lacks a shader of the guess, taken again
+[20:23:36] not yet: n-luz4 lacks a shader of the guess, taken again
+[20:23:36] not yet: n-luz2 lacks a shader of the guess, taken again
+[20:23:37] translate-n: pictures go on with a guess of 64 programs, each is checked against the translation
+[20:23:37] start n-luz2 (render 0f2c15872e0e)
+[20:23:37] start n-luz4 (render 0f2c15872e0e)
+[20:23:37] start n-meia4 (render 0f2c15872e0e)
+[20:23:37] start n-meia1 (render 0f2c15872e0e)
+[20:23:37] start n-meia2 (render 0f2c15872e0e)
+[20:23:41] done translate-n 24.1s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:23:49] taken n-meia4 12.3s, counts when the translation has its 44 programs
+[20:23:49] done n-meia4 12.3s (2/14)
+[20:23:49] 0f2c15872e0e: 1 pictures of the guess count
+[20:23:49] taken n-luz4 12.4s, counts when the translation has its 44 programs
+[20:23:49] done n-luz4 12.4s (3/14)
+[20:23:49] 0f2c15872e0e: 1 pictures of the guess count
+[20:23:49] taken n-meia2 12.4s, counts when the translation has its 44 programs
+[20:23:49] done n-meia2 12.4s (4/14)
+[20:23:49] 0f2c15872e0e: 1 pictures of the guess count
+[20:23:49] taken n-meia1 12.7s, counts when the translation has its 44 programs
+[20:23:49] done n-meia1 12.7s (5/14)
+[20:23:49] 0f2c15872e0e: 1 pictures of the guess count
+[20:23:49] start n-bordeira4 (render 0f2c15872e0e)
+[20:23:50] start n-mos2 (render 0f2c15872e0e)
+[20:23:50] start n-salema05 (render 0f2c15872e0e)
+[20:23:50] taken n-luz2 13.6s, counts when the translation has its 44 programs
+[20:23:50] done n-luz2 13.6s (6/14)
+[20:23:50] 0f2c15872e0e: 1 pictures of the guess count
+[20:23:51] start n-salema15 (render 0f2c15872e0e)
+[20:23:54] done n-mos2 3.9s (7/14)
+[20:23:54] done n-bordeira4 4.1s (8/14)
+[20:23:54] start n-cor3.7 (render 0f2c15872e0e)
+[20:23:55] done n-salema05 5.1s (9/14)
+[20:23:55] start n-cor4.6 (render 0f2c15872e0e)
+[20:23:56] start n-arr (render 0f2c15872e0e)
+[20:23:56] done n-salema15 5.5s (10/14)
+[20:23:57] start n-cor4.15 (render 0f2c15872e0e)
+[20:24:01] done n-cor3.7 7s (11/14)
+[20:24:02] done n-cor4.6 6.3s (12/14)
+[20:24:04] done n-arr 7.8s (13/14)
+[20:24:04] done n-cor4.15 7.1s (14/14)
+[20:24:05] metrics.js: 13 pictures in 0.57 s: /Users/flo/surf-gpu-work/out/0102-veil-crest14/metrics.json
+[20:24:06] sheet.js: sheets in 0.9 s
+[20:24:07] lossless.js: 2 pictures (0 as differences) 3.0 -> 1.2 MB (38.4 %), pixels checked, in 0.6 s
+[20:24:07] 14 of 14 ok in 54 s: /Users/flo/surf-gpu-work/out/0102-veil-crest14/results.json
