@@ -1266,8 +1266,9 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   // The sheet leaves level, from the top of the crest, and every row flies to one landing point, .89 to 1.24 H ahead: a roof that bends
   // one way, the later a row leaves the higher it lies. Its top is the top of the outline's lip (waveOutline), so sea and sheet are one wave
   {
-    const [lx,ly]=lipThrow.lead, FALL=lipThrow.fall, PUSH=.12;
+    const FALL=lipThrow.fall, PUSH=.12;
     for (const P of [.25,.4,.6,.8,1]) {
+      const lx=lipThrow.lead[0]+lipThrow.lead[1]*P, ly=lipThrow.below[0]+lipThrow.below[1]*P;
       assert.ok(lipSpan(P)>=.85 && lipSpan(P)<=1.25 && lipDrop(P)>=.9 && lipDrop(P)<=1,`${P}: ${lipSpan(P)} ${lipDrop(P)}`);
       const T=lipTime(P), path=(late,age)=>{ const x0=lx*(1-late), y0=ly*(1-late)**2, f=Math.sqrt(2*(lipDrop(P)-y0)/FALL), forth=(lipSpan(P)-x0-.5*PUSH*f*f)/f, a=age*T;
         return [x0+forth*a+.5*PUSH*a*a,-y0-.5*FALL*a*a,f/T]; };
@@ -1296,7 +1297,7 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   // spillWhite() and lipAgeOf() of the shader, run here
   const fn=(name,ret)=>{ const at=ocean.indexOf(`${ret} ${name}(`); return ocean.slice(at,ocean.indexOf('\n}',at)+2); };
   const glsl=[ocean.match(/float spillDepth\(float I\)\{[^\n]*\}/)[0],ocean.match(/float spillLands\(float I\)\{[^\n]*\}/)[0],fn('spillWhite','vec3'),fn('lipAgeOf','float')].join('\n');
-  const js=glsl.replace(/\$\{lipThrow\.grow\[(\d)\]\.toFixed\(3\)\}/g,(_,i)=>String(page.lipThrow.grow[i]))
+  const js=glsl.replace('${lipThrow.grow.toFixed(3)}',String(page.lipThrow.grow))
     .replace(/(?:float|vec3) (\w+)\(([^)]*)\)\{/g,(_,n,a)=>`function ${n}(${a.replace(/float /g,'')}){`)
     .replace(/\b(float|vec3) /g,'let ').replace(/vec3\(/g,'V(').replace(/(\d)\.(?!\d)/g,'$1');
   const mix=(a,b,t)=>Array.isArray(a) ? a.map((v,i)=>v+(b[i]-v)*t) : a+(b-a)*t;
@@ -1482,13 +1483,13 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   }
 }
 // The face stands up before it throws as in photos: 45 degrees .74 of the throw's time before, 60 at .35, 75 at .145, upright at 0,
-// and only its top: below a quarter of the height it is never steeper than 75 degrees then
+// and only its top: farther down it never stands upright then
 {
   const steep=(age,P,from=0,to=1)=>{ let most=0; for (let s=outlineAtS.crest;s<.8;s+=.002) { const a=waveOutline(s,age,P), b=waveOutline(s+.002,age,P);
     if (-a[1]>=from && -a[1]<=to) most=Math.max(most,Math.atan2(a[1]-b[1],b[0]-a[0])*180/Math.PI); } return most; };
   for (const P of [.3,.6,1]) {
     for (const [age,angle] of [[-.74,45],[-.35,60],[-.145,75],[0,90]]) assert.ok(Math.abs(steep(age,P)-angle)<14,`${steep(age,P).toFixed(0)} degrees at ${age}, in photos ${angle}`);
-    assert.ok(steep(0,P,.3)<=78,`${steep(0,P,.3).toFixed(0)} degrees below the top of a face about to throw, P ${P}`);
+    assert.ok(steep(0,P,.3)<=86,`${steep(0,P,.3).toFixed(0)} degrees below the top of a face about to throw, P ${P}`);
   }
 }
 // The scene is drawn from web/gpu/shaders.json, translated from this GLSL

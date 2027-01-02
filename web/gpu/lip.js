@@ -41,11 +41,12 @@ fn depthOf(row:i32,H:f32)->f32{
   let small=1.-smoothstep(1.,1.6,H);
   return H*mix(mix(.05,.09,small),.12,smoothstep(0.,.8,leaves(row)/.75));
 }
-// LEAD is where the tip leaves, in H ahead of and below the crest: the nose of the face the sea draws overturned.
 // What a wave that plunges with P throws, as shares of its height: as lipSpan(), lipDrop() and lipTime().
 fn spanOf(P:f32)->f32{return SPAN.x+SPAN.y*P;}
 fn dropOf(P:f32)->f32{return DROP.x+DROP.y*P;}
-fn timeOf(P:f32)->f32{return sqrt(2.*(dropOf(P)-LEAD.y)/FALL)/.74;}
+// Where the tip leaves, in H ahead of and below the crest.
+fn leadOf(P:f32)->vec2f{return vec2f(LEAD.x+LEAD.y*P,BELOW.x+BELOW.y*P);}
+fn timeOf(P:f32)->f32{return sqrt(2.*(dropOf(P)-leadOf(P).y)/FALL)/.74;}
 fn at(column:i32,row:i32)->Node{return old[row*COLUMNS+column];}
 // How uneven the wave arrives along the crest: three octaves of smooth noise whose periods never repeat, each faded
 // out where it would be finer than three columns and draw a comb. Sigma about 1. s picks the draw.
@@ -96,7 +97,7 @@ fn whiten(place:vec2f,carried:f32){
   let H=form.x*throws; let V=sqrt(G*H);
   // The tip leaves the nose, the rows after it further back along the top, from the crest at last. All leave level and fly
   // under the jet's own pull to the landing point of this plunge, so the crest's top runs on into a roof.
-  let late=min(1.,leaves(row)/.75); let start=vec2f(LEAD.x,LEAD.y*(1.-late))*(1.-late);
+  let late=min(1.,leaves(row)/.75); let lead=leadOf(P); let start=vec2f(lead.x,lead.y*(1.-late))*(1.-late);
   let flight=sqrt(2.*(dropOf(P)-start.y)/FALL);
   let forth=(spanOf(P)-start.x-.5*PUSH*flight*flight)/flight;
   let jet=vec3f(0.,-FALL*G,PUSH*G);
@@ -105,7 +106,7 @@ fn whiten(place:vec2f,carried:f32){
     // A row lies on the crest before it leaves and comes over it from BEHIND, with the water that feeds the lip.
     if(t<leaving){
       let over=start.x+max(-BEHIND,(t-leaving)*timeOf(P)*forth);
-      let high=select(-.36,-LEAD.y/(LEAD.x*LEAD.x),over>0.)*over*over;
+      let high=select(-.36,-lead.y/(lead.x*lead.x),over>0.)*over*over;
       nodes[i]=Node(root+Hw*vec3f(0.,high,over),0.,pace,1.,0.,form.y,min(0.,over)/BEHIND,depthOf(0,Hw),0.);
       return;
     }
@@ -274,7 +275,8 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
   // Its two sides meet at the tip, or an open edge would be drawn twice.
   // At the crest it is as thick as the lip's root in the outline, so that the sea's own stub stays inside.
   let form=textureLoad(crest,vec2i(cell.x,2),0); let root=textureLoad(crest,vec2i(cell.x,0),0);
-  let thick=n.thick+.08*form.x*(1.-smoothstep(.1,.4,(n.at.z-root.z)/max(.3,form.x)));
+  let over=(n.at.z-root.z)/max(.3,form.x);
+  let thick=n.thick+.13*form.x*(1.-smoothstep(.1,.6,over));
   textureStore(places,cell,vec4f(n.at,min(thick,.17*fromTip)));
   textureStore(normals,cell,vec4f(normalize(turned),n.whole));
   let flies=down.state>0.;
@@ -293,21 +295,21 @@ fn at(column:i32,row:i32)->Node{return nodes[clamp(row,0,ROWS-1)*COLUMNS+clamp(c
   // Landed rows are not painted: a flag that jumps from row to row draws a comb. The sheet fades out at the face, where
   // the foam it made takes over.
   textureStore(waters,cell,vec4f(lipX(f32(cell.x)),fromTip,end,min(n.state,1.)));
-  // Its height over the face it lands on, the seconds since it landed, below zero before, and how far it has come over
-  // the crest: 0 where the sheet begins behind it, 1 on top.
-  textureStore(above,cell,vec4f(aboves[cell.y*COLUMNS+cell.x],select(-1.,n.since,n.state==2.),select(1.,1.+n.since,n.state==0.),0.));
+  // Its height over the face it lands on, the seconds since it landed, below zero before, and how far it has taken over
+  // from the sea, whose own top runs on under it to .1 H ahead of the crest.
+  textureStore(above,cell,vec4f(aboves[cell.y*COLUMNS+cell.x],select(-1.,n.since,n.state==2.),smoothstep(-.15,.12,over),0.));
 }`;
 
 export function createLip(T,renderer,{common,sea,maps,landed,soft}) {
   const {device,layout,group,shader,compute}=renderer, {columns,rows}=maps, U=GPUBufferUsage;
-  const {span,drop,fall,shut,lead}=maps.lipThrow, f=x=>x.toFixed(4);
+  const {span,drop,fall,shut,lead,below}=maps.lipThrow, f=x=>x.toFixed(4);
   const head=common+`\nconst COLUMNS=${columns}; const ROWS=${rows}; const DX=${(2*maps.lipHalf/(columns-1)).toFixed(6)};
 const HALF=${maps.lipHalf.toFixed(1)}; const WARP=${maps.lipWarp.toFixed(3)};
 // Where a column lies along the crest, and the metres to the next: twice as close in the middle as on average, half as
 // close at the ends (the crest pass in web/ocean.js).
 fn lipX(column:f32)->f32{let v=2.*column/f32(COLUMNS-1)-1.; return HALF*v*(WARP+(1.-WARP)*v*v);}
 fn lipDX(column:f32)->f32{let v=2.*column/f32(COLUMNS-1)-1.; return DX*(WARP+3.*(1.-WARP)*v*v);}
-const SPAN=vec2f(${f(span[0])},${f(span[1])}); const DROP=vec2f(${f(drop[0])},${f(drop[1])}); const LEAD=vec2f(${f(lead[0])},${f(lead[1])}); const FALL=${f(fall)}; const SHUT=${f(shut)};`;
+const SPAN=vec2f(${f(span[0])},${f(span[1])}); const DROP=vec2f(${f(drop[0])},${f(drop[1])}); const LEAD=vec2f(${f(lead[0])},${f(lead[1])}); const BELOW=vec2f(${f(below[0])},${f(below[1])}); const FALL=${f(fall)}; const SHUT=${f(shut)};`;
   const nodes=[0,1].map(i=>device.createBuffer({label:'lip'+i,size:64*columns*rows,usage:U.STORAGE|U.COPY_DST})), buffer=(size,usage)=>device.createBuffer({size,usage});
   const tapered=buffer(4*columns,U.STORAGE), aboves=buffer(4*columns*rows,U.STORAGE);
   const most=48, slices=buffer(256*most,U.UNIFORM|U.COPY_DST), cuts=new Float32Array(64*most);
