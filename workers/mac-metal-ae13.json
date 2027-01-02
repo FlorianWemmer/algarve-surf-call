@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T17:26:37Z",
+ "beat": "2027-01-02T17:27:13Z",
  "free_gb": 155,
- "gpu_now": 9,
- "gpu_10min": 34,
+ "gpu_now": 7,
+ "gpu_10min": 33,
  "hold": null,
  "running": [
   {
    "id": "0102-camera-dive8",
    "since": "2027-01-02T17:25:35Z",
    "stage": "pictures",
-   "done": 25,
+   "done": 31,
    "total": 32,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-white-whole1",
    "since": "2027-01-02T17:25:35Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 4,
    "total": 20,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "000-sealight-glow",
    "since": "2027-01-02T17:25:47Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 14,
    "total": 19,
    "large": false,
    "exclusive": false
@@ -48,7 +48,7 @@
    "id": "0102-veil-front5",
    "since": "2027-01-02T17:26:17Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 5,
    "large": false,
    "exclusive": false
@@ -57,7 +57,7 @@
    "id": "000-0102-white-sheets1",
    "since": "2027-01-02T17:26:21Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -65,13 +65,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-70",
-   "up": 0,
-   "parts": 2
-  },
-  {
    "id": "0102-crater-joint1",
-   "up": 16,
+   "up": 37,
    "parts": 47
   },
   {

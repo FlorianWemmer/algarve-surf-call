@@ -1,20 +1,20 @@
 # Render farm
 
-Written 2027-01-02 17:26 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:27 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:26 | 155 GB | 9 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:27 | 155 GB | 7 %, 33 % | working |
 
 ## Running (6)
 
-- **0102-camera-dive8** 25 of 32, pictures, since 17:25, mac-metal-ae13
+- **0102-camera-dive8** 31 of 32, pictures, since 17:25, mac-metal-ae13
 - **0102-smooth-jump1** 0 of 5, pictures, since 17:25, mac-metal-ae13
-- **0102-white-whole1** 3 of 20, pictures, since 17:25, mac-metal-ae13
-- **000-sealight-glow** 0 of 19, pictures, since 17:25, mac-metal-ae13
-- **0102-veil-front5** 0 of 5, pictures, since 17:26, mac-metal-ae13
-- **000-0102-white-sheets1** 0 of 6, pictures, since 17:26, mac-metal-ae13
+- **0102-white-whole1** 4 of 20, pictures, since 17:25, mac-metal-ae13
+- **000-sealight-glow** 14 of 19, pictures, since 17:25, mac-metal-ae13
+- **0102-veil-front5** 1 of 5, pictures, since 17:26, mac-metal-ae13
+- **000-0102-white-sheets1** 2 of 6, pictures, since 17:26, mac-metal-ae13
 
 ## Waiting (2), in order
 
@@ -23,8 +23,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0102-strip-70: 0 of 2 parts
-- 0102-crater-joint1: 16 of 47 parts
+- 0102-crater-joint1: 37 of 47 parts
 - 0102-sealight-cut4: 0 of 2 parts
 - 0102-smooth-where1: 0 of 39 parts
 - 0102-one-white-check3: 0 of 1 parts
@@ -134,7 +133,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
 | 0102-closeout-rag | 01-02 17:25 | 79 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s | not yet |
-| 000-0102-strip-70 | 01-02 17:25 | 76 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | not yet |
+| 000-0102-strip-70 | 01-02 17:25 | 76 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | yes |
 | 0102-veil-front4 | 01-02 17:25 | 70 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 6.6 s | not yet |
 | 0102-power-strips4 | 01-02 17:25 | 70 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 7.7 s | not yet |
 | 0102-sealight-edge-check | 01-02 17:24 | 76 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-sealight-edge ok | not yet |
