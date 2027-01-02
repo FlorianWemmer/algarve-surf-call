@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:32:27Z",
- "beat": "2027-01-02T13:38:50Z",
+ "beat": "2027-01-02T13:39:25Z",
  "free_gb": 212,
- "gpu_now": 24,
- "gpu_10min": 30,
+ "gpu_now": 34,
+ "gpu_10min": 31,
  "hold": null,
  "running": [
   {
@@ -18,28 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "0102-veil-film3",
-   "since": "2027-01-02T13:37:38Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-shade-e3",
-   "since": "2027-01-02T13:37:40Z",
-   "stage": "pictures",
-   "done": 11,
-   "total": 11,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-smooth-base",
    "since": "2027-01-02T13:37:44Z",
    "stage": "pictures",
-   "done": 20,
+   "done": 35,
    "total": 41,
    "large": false,
    "exclusive": false
@@ -47,22 +29,35 @@
   {
    "id": "000-0102-strip-film2",
    "since": "2027-01-02T13:38:22Z",
+   "stage": "shaders",
+   "done": 4,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-striplip-4",
+   "since": "2027-01-02T13:39:05Z",
    "stage": "pictures",
    "done": 0,
-   "total": 4,
+   "total": 8,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-wedge-one-now-fp",
+   "since": "2027-01-02T13:39:25Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 17,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-film1",
-   "up": 22,
-   "parts": 30
-  },
-  {
    "id": "0102-wedge-one-main-fp",
-   "up": 73,
+   "up": 74,
    "parts": 96
   },
   {
@@ -299,6 +294,16 @@
    "id": "0102-sealight-water-judge",
    "up": 0,
    "parts": 3
+  },
+  {
+   "id": "0102-veil-film3",
+   "up": 0,
+   "parts": 15
+  },
+  {
+   "id": "0102-shade-e3",
+   "up": 0,
+   "parts": 8
   }
  ],
  "upload_trouble": null

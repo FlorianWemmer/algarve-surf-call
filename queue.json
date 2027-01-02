@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:38:50Z",
+ "updated": "2027-01-02T13:39:25Z",
  "disk_free_gb": 212,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:32:27Z",
-   "beat": "2027-01-02T13:38:50Z",
+   "beat": "2027-01-02T13:39:25Z",
    "free_gb": 212,
-   "gpu_now": 24,
-   "gpu_10min": 30,
+   "gpu_now": 34,
+   "gpu_10min": 31,
    "hold": null
   }
  ],
@@ -25,30 +25,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-veil-film3",
-   "since": "2027-01-02T13:37:38Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-shade-e3",
-   "since": "2027-01-02T13:37:40Z",
-   "stage": "pictures",
-   "done": 11,
-   "total": 11,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-smooth-base",
    "since": "2027-01-02T13:37:44Z",
    "stage": "pictures",
-   "done": 20,
+   "done": 35,
    "total": 41,
    "large": false,
    "exclusive": false,
@@ -57,37 +37,39 @@
   {
    "id": "000-0102-strip-film2",
    "since": "2027-01-02T13:38:22Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "shaders",
+   "done": 4,
    "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
+  },
   {
    "id": "0102-striplip-4",
-   "kind": "pictures",
-   "total": 6,
-   "pictures": 6,
+   "since": "2027-01-02T13:39:05Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 8,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  }
- ],
- "uploading": [
-  {
-   "id": "000-0102-strip-film1",
-   "up": 22,
-   "parts": 30,
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-wedge-one-now-fp",
+   "since": "2027-01-02T13:39:25Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 17,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  }
+ ],
+ "waiting": [],
+ "uploading": [
+  {
    "id": "0102-wedge-one-main-fp",
-   "up": 73,
+   "up": 74,
    "parts": 96,
    "worker": "mac-metal-ae13"
   },
@@ -372,9 +354,45 @@
    "up": 0,
    "parts": 3,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-film3",
+   "up": 0,
+   "parts": 15,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-shade-e3",
+   "up": 0,
+   "parts": 8,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:39:17Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 96,
+   "ok": 11,
+   "total": 11,
+   "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 8.1 s",
+   "failed": null,
+   "parts": 8,
+   "uploaded": false,
+   "id": "0102-shade-e3"
+  },
+  {
+   "at": "2027-01-02T13:38:55Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 78,
+   "ok": 5,
+   "total": 5,
+   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.4 s",
+   "failed": null,
+   "parts": 15,
+   "uploaded": false,
+   "id": "0102-veil-film3"
+  },
   {
    "at": "2027-01-02T13:37:39Z",
    "worker": "mac-metal-ae13",
@@ -420,7 +438,8 @@
    "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 14.2 s",
    "failed": null,
    "parts": 30,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "b8a241d52c964d6d459529688637369b9b81a0b9",
    "id": "000-0102-strip-film1"
   },
   {
@@ -833,31 +852,6 @@
    "parts": 29,
    "uploaded": false,
    "id": "0102-wedge-tall-riders"
-  },
-  {
-   "at": "2027-01-02T13:25:31Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 72,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "f62bd36980a52261b76ea64598ca94d19b598a5d",
-   "id": "000-0102-strip-cut2"
-  },
-  {
-   "at": "2027-01-02T13:25:30Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 192,
-   "ok": 13,
-   "total": 13,
-   "result": "13/13 ok, JOBS 5, adapter apple/metal-3, render mean 10.1 s",
-   "failed": null,
-   "parts": 11,
-   "uploaded": false,
-   "id": "0102-shade-b1"
   }
  ]
 }
