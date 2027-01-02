@@ -1,0 +1,108 @@
+{
+ "note": "Is the new wave one body of water in colour: both sides of every seam",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-n4-seam",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n4-seam",
+   "name": "ton-.4-see",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "seam/ton-.4-see.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n4-seam",
+   "name": "ton-.4-part",
+   "route": "tonel?h=16&life=1&eye=front&parts=1&trial=300",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "seam/ton-.4-part.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n4-seam",
+   "name": "ton-.4-place",
+   "route": "tonel?h=16&life=1&eye=front&parts=1&trial=301",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "seam/ton-.4-place.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n4-seam",
+   "name": "arr-.9-see",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "seam/arr-.9-see.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n4-seam",
+   "name": "arr-.9-part",
+   "route": "arrifana?h=11&life=1&eye=side&parts=1&trial=300",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "seam/arr-.9-part.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n4-seam",
+   "name": "arr-.9-place",
+   "route": "arrifana?h=11&life=1&eye=side&parts=1&trial=301",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "seam/arr-.9-place.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-n4-seam",
+   "name": "ramp",
+   "route": "tonel?h=16&life=1&eye=front&parts=1&trial=302",
+   "clock": "2026-12-31T16:00",
+   "at": 0.4,
+   "size": "720x900",
+   "dpr": 1.5,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 100,
+   "out": "seam/ramp.png"
+  }
+ ]
+}
