@@ -1,0 +1,75 @@
+[22:52:36] 26 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-trial7
+[22:52:36] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:52:36] start auto-translate-0102-camera-bench-b (translate c105f22d1d46)
+[22:52:38] build c105f22d1d46 (origin/gpu/0102-camera-bench-b): page
+[22:52:42] auto-translate-0102-camera-bench-b: pictures go on with a guess of 29 programs, each is checked against the translation
+[22:52:54] start off-zavial-point (render c105f22d1d46)
+[22:52:54] start off-amado (render c105f22d1d46)
+[22:52:54] start off-castelejo (render c105f22d1d46)
+[22:53:06] not yet: off-castelejo lacks a shader of the guess, taken again
+[22:53:06] not yet: off-zavial-point lacks a shader of the guess, taken again
+[22:53:06] start off-tonel (render c105f22d1d46)
+[22:53:06] not yet: off-amado lacks a shader of the guess, taken again
+[22:53:10] start off-arrifana-point (render c105f22d1d46)
+[22:53:16] not yet: off-tonel lacks a shader of the guess, taken again
+[22:53:21] not yet: off-arrifana-point lacks a shader of the guess, taken again
+[22:53:34] auto-translate-0102-camera-bench-b: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:53:38] start off-castelejo (render c105f22d1d46)
+[22:53:45] start off-arrifana-point (render c105f22d1d46)
+[22:53:48] done auto-translate-0102-camera-bench-b 69s (1/26) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:53:53] start off-tonel (render c105f22d1d46)
+[22:54:01] taken off-castelejo 23s, counts when the translation has its 50 programs
+[22:54:01] done off-castelejo 23s (2/26)
+[22:54:01] c105f22d1d46: 1 pictures of the guess count
+[22:54:01] start now-arrifana-point (render c105f22d1d46)
+[22:54:04] start off-zavial-point (render c105f22d1d46)
+[22:54:14] taken off-arrifana-point 28.2s, counts when the translation has its 50 programs
+[22:54:14] done off-arrifana-point 28.2s (3/26)
+[22:54:14] c105f22d1d46: 1 pictures of the guess count
+[22:54:14] start now-castelejo (render c105f22d1d46)
+[22:54:17] done now-arrifana-point 15.6s (4/26)
+[22:54:17] start now-tonel (render c105f22d1d46)
+[22:54:28] done now-castelejo 14.3s (5/26)
+[22:54:28] start now-zavial-point (render c105f22d1d46)
+[22:54:32] start off-amado (render c105f22d1d46)
+[22:54:43] done off-tonel 49.8s (6/26)
+[22:54:43] start now-amado (render c105f22d1d46)
+[22:54:55] done now-zavial-point 26.8s (7/26)
+[22:54:56] done off-zavial-point 52.3s (8/26)
+[22:54:56] start c0-arrifana-point (render c105f22d1d46)
+[22:55:00] done now-tonel 43.6s (9/26)
+[22:55:01] start c0-castelejo (render c105f22d1d46)
+[22:55:05] done off-amado 33.3s (10/26)
+[22:55:06] done now-amado 22.8s (11/26)
+[22:55:06] start c0-zavial-point (render c105f22d1d46)
+[22:55:08] start c0-tonel (render c105f22d1d46)
+[22:55:20] done c0-arrifana-point 23.7s (12/26)
+[22:55:20] start c5-arrifana-point (render c105f22d1d46)
+[22:55:22] done c0-castelejo 21.5s (13/26)
+[22:55:22] start c5-castelejo (render c105f22d1d46)
+[22:55:36] done c5-arrifana-point 16.1s (14/26)
+[22:55:36] start c5-tonel (render c105f22d1d46)
+[22:55:37] done c5-castelejo 14.5s (15/26)
+[22:55:37] start c5-zavial-point (render c105f22d1d46)
+[22:55:38] done c0-zavial-point 31.8s (16/26)
+[22:55:38] start c5-amado (render c105f22d1d46)
+[22:55:50] done c0-tonel 41.5s (17/26)
+[22:55:50] start c5a-arrifana-point (render c105f22d1d46)
+[22:55:54] start c0-amado (render c105f22d1d46)
+[22:55:58] done c5-zavial-point 21.3s (18/26)
+[22:55:58] start c5a-castelejo (render c105f22d1d46)
+[22:56:00] done c5-amado 21.7s (19/26)
+[22:56:00] start c5a-tonel (render c105f22d1d46)
+[22:56:06] done c5a-arrifana-point 15.9s (20/26)
+[22:56:06] start c5a-zavial-point (render c105f22d1d46)
+[22:56:12] done c5a-castelejo 13.9s (21/26)
+[22:56:12] start c5a-amado (render c105f22d1d46)
+[22:56:14] done c5-tonel 38.5s (22/26)
+[22:56:19] done c0-amado 24.9s (23/26)
+[22:56:24] done c5a-zavial-point 18.6s (24/26)
+[22:56:31] done c5a-amado 19.2s (25/26)
+[22:56:34] done c5a-tonel 34.1s (26/26)
+[22:56:40] metrics.js: 25 pictures in 5.74 s: /Users/flo/surf-gpu-work/out/0102-camera-trial7/metrics.json
+[22:57:03] sheet.js: sheets in 21.9 s
+[22:57:03] films: every tenth frame kept, 75 removed
+[22:57:03] 26 of 26 ok in 268 s: /Users/flo/surf-gpu-work/out/0102-camera-trial7/results.json
