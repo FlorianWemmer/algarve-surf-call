@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T15:28:07Z",
+ "updated": "2027-01-02T15:28:41Z",
  "disk_free_gb": 177,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:28:07Z",
+   "beat": "2027-01-02T15:28:41Z",
    "free_gb": 177,
-   "gpu_now": 59,
-   "gpu_10min": 39,
+   "gpu_now": 69,
+   "gpu_10min": 42,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-smooth-rows1",
    "since": "2027-01-02T15:26:26Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 8,
    "total": 11,
    "large": false,
    "exclusive": false,
@@ -27,8 +27,8 @@
   {
    "id": "0102-strip-holes6",
    "since": "2027-01-02T15:26:34Z",
-   "stage": "pictures",
-   "done": 15,
+   "stage": "shaders",
+   "done": 16,
    "total": 16,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "000-0102-white-end1",
    "since": "2027-01-02T15:27:00Z",
    "stage": "pictures",
-   "done": 16,
+   "done": 47,
    "total": 52,
    "large": false,
    "exclusive": false,
@@ -78,24 +78,34 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "000-0102-strip-34",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-strip-holes7",
+   "kind": "pictures",
+   "total": 16,
+   "pictures": 15,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
-   "id": "0102-crater-body7",
-   "up": 22,
-   "parts": 32,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-sealight-lichen1",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-one-white14",
-   "up": 0,
+   "up": 3,
    "parts": 21,
    "worker": "mac-metal-ae13"
   },

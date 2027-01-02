@@ -5,25 +5,25 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:28 | 177 GB | 59 %, 39 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:28 | 177 GB | 69 %, 42 % | working |
 
 ## Running (3)
 
-- **0102-smooth-rows1** 6 of 11, pictures, since 15:26, mac-metal-ae13
-- **0102-strip-holes6** 15 of 16, pictures, since 15:26, mac-metal-ae13
-- **000-0102-white-end1** 16 of 52, pictures, since 15:27, mac-metal-ae13
+- **0102-smooth-rows1** 8 of 11, pictures, since 15:26, mac-metal-ae13
+- **0102-strip-holes6** 16 of 16, shaders, since 15:26, mac-metal-ae13
+- **000-0102-white-end1** 47 of 52, pictures, since 15:27, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (5), in order
 
 1. 000-gate-e25751f68e: gate, exclusive
 2. 000-sealight-blink: 4 pictures
 3. 000-0102-white-end2: 48 pictures
+4. 000-0102-strip-34: 4 pictures
+5. 0102-strip-holes7: 15 pictures
 
 ## Pictures going up
 
-- 0102-crater-body7: 22 of 32 parts
-- 0102-sealight-lichen1: 0 of 1 parts
-- 0102-one-white14: 0 of 21 parts
+- 0102-one-white14: 3 of 21 parts
 - 0102-power-end2: 0 of 2 parts
 - 0102-sealight-dark3: 0 of 1 parts
 - 0102-veil-calm2: 0 of 10 parts
