@@ -1,94 +1,61 @@
 {
- "updated": "2027-01-02T12:06:13Z",
- "disk_free_gb": 195,
+ "updated": "2027-01-02T12:06:55Z",
+ "disk_free_gb": 194,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:06:13Z",
-   "free_gb": 195,
-   "gpu_now": 41,
+   "beat": "2027-01-02T12:06:55Z",
+   "free_gb": 194,
+   "gpu_now": 26,
    "gpu_10min": 50,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-closeout-gate",
-   "since": "2027-01-02T12:01:58Z",
-   "stage": "commit",
-   "done": 60,
-   "total": 60,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-camera-try8",
-   "since": "2027-01-02T12:01:59Z",
-   "stage": "commit",
-   "done": 28,
-   "total": 28,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-back",
    "since": "2027-01-02T12:03:36Z",
-   "stage": "pictures",
-   "done": 8,
+   "stage": "checks",
+   "done": 20,
    "total": 20,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-closeout-wavecheck3",
-   "since": "2027-01-02T12:03:52Z",
-   "stage": "wavecheck",
+   "id": "0102-crater-columns",
+   "since": "2027-01-02T12:06:42Z",
+   "stage": "pictures",
    "done": 0,
-   "total": 0,
+   "total": 2,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-torn2",
+   "since": "2027-01-02T12:06:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 23,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-lip-slab-check",
+   "since": "2027-01-02T12:06:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-crater-columns",
-   "kind": "pictures",
-   "total": 2,
-   "pictures": 1,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-foam-torn2",
-   "kind": "pictures",
-   "total": 23,
-   "pictures": 22,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-lip-slab-check",
-   "kind": "pictures",
-   "total": 2,
-   "pictures": 2,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-lip-slab-gate",
    "kind": "pictures",
@@ -123,8 +90,63 @@
    ]
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-camera-try8",
+   "up": 0,
+   "parts": 73,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-gate",
+   "up": 0,
+   "parts": 14,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-wavecheck3",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T12:06:44Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 172,
+   "ok": 0,
+   "total": 0,
+   "result": "wavecheck, 7 cases",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-closeout-wavecheck3"
+  },
+  {
+   "at": "2027-01-02T12:06:43Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 285,
+   "ok": 60,
+   "total": 60,
+   "result": "60/60 ok, JOBS 5, adapter apple/metal-3, render mean 5.1 s",
+   "failed": null,
+   "parts": 14,
+   "uploaded": false,
+   "id": "0102-closeout-gate"
+  },
+  {
+   "at": "2027-01-02T12:06:39Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 281,
+   "ok": 28,
+   "total": 28,
+   "result": "28/28 ok, JOBS 5, adapter apple/metal-3, render mean 18.0 s",
+   "failed": null,
+   "parts": 73,
+   "uploaded": false,
+   "id": "0102-camera-try8"
+  },
   {
    "at": "2027-01-02T12:03:50Z",
    "worker": "mac-metal-ae13",
@@ -605,45 +627,6 @@
    "uploaded": true,
    "commit": "bcad0851af1be7b9e410a95a6953eecb29129567",
    "id": "0102-foam-edge-check"
-  },
-  {
-   "at": "2027-01-02T11:33:46Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 51,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 7.7 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "071ad83865e7ffb72aacc9104d76b69d67c3fd9c",
-   "id": "0102-sealight-through-meas"
-  },
-  {
-   "at": "2027-01-02T11:33:38Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 122,
-   "ok": 61,
-   "total": 61,
-   "result": "61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.6 s; check: gpu/0102-sealight-through ok",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "2f0d6cca20bd0126ea5ed98fd3d88de7c22c0354",
-   "id": "0102-sealight-through-gate"
-  },
-  {
-   "at": "2027-01-02T11:33:36Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 207,
-   "ok": 11,
-   "total": 11,
-   "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 9.2 s",
-   "failed": null,
-   "parts": 15,
-   "uploaded": true,
-   "commit": "caa90b5e3b5e875e0ded7217b8ca56a0db9c4322",
-   "id": "0102-crater-switch"
   }
  ]
 }

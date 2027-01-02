@@ -5,32 +5,34 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:06 | 195 GB | 41 %, 50 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:06 | 194 GB | 26 %, 50 % | working |
 
 ## Running (4)
 
-- **0102-closeout-gate** 60 of 60, commit, since 12:01, mac-metal-ae13
-- **0102-camera-try8** 28 of 28, commit, since 12:01, mac-metal-ae13
-- **0102-crater-back** 8 of 20, pictures, since 12:03, mac-metal-ae13
-- **0102-closeout-wavecheck3** wavecheck, since 12:03, mac-metal-ae13
+- **0102-crater-back** 20 of 20, checks, since 12:03, mac-metal-ae13
+- **0102-crater-columns** 0 of 2, pictures, since 12:06, mac-metal-ae13
+- **0102-foam-torn2** 0 of 23, pictures, since 12:06, mac-metal-ae13
+- **0102-lip-slab-check** 0 of 4, pictures, since 12:06, mac-metal-ae13
 
-## Waiting (6), in order
+## Waiting (3), in order
 
-1. 0102-crater-columns: 1 pictures
-2. 0102-foam-torn2: 22 pictures
-3. 0102-lip-slab-check: 2 pictures
-4. 0102-lip-slab-gate: 84 pictures LARGE
-5. 0102-sealight-t9: 24 pictures
-6. 0102-sealight-through-gate2: 60 pictures
+1. 0102-lip-slab-gate: 84 pictures LARGE
+2. 0102-sealight-t9: 24 pictures
+3. 0102-sealight-through-gate2: 60 pictures
 
 ## Pictures going up
 
-All up.
+- 0102-camera-try8: 0 of 73 parts
+- 0102-closeout-gate: 0 of 14 parts
+- 0102-closeout-wavecheck3: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-closeout-wavecheck3 | 01-02 12:06 | 2 min | wavecheck, 7 cases | not yet |
+| 0102-closeout-gate | 01-02 12:06 | 4 min | 60/60 ok, JOBS 5, adapter apple/metal-3, render mean 5.1 s | not yet |
+| 0102-camera-try8 | 01-02 12:06 | 4 min | 28/28 ok, JOBS 5, adapter apple/metal-3, render mean 18.0 s | not yet |
 | 0102-camera-gate3 | 01-02 12:03 | 111 s | 30/30 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | yes |
 | 0102-closeout-final | 01-02 12:03 | 93 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 10.8 s | yes |
 | 0102-ship-c-gate | 01-02 12:01 | 103 s | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 4.0 s | yes |
@@ -38,6 +40,3 @@ All up.
 | 0102-ship-c-check | 01-02 12:00 | 48 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-ship-c ok | yes |
 | 0102-lip-slab7 | 01-02 12:00 | 2 min | 24/24 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s | yes |
 | 0102-crater-facelight | 01-02 12:00 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 6.8 s; check: gpu/0102-crater-facelight ok | yes |
-| 0102-sealight-try7 | 01-02 12:00 | 58 s | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 6.7 s | yes |
-| 0102-foam-torn1 | 01-02 11:59 | 99 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 7.8 s | yes |
-| 0102-closeout-check3 | 01-02 11:58 | 74 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout ok | yes |
