@@ -1,0 +1,61 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "fan-noland/page.film/no-surf.png": {
+   "file": "fan-noland/page.film/no-surf.webp",
+   "base": null,
+   "pixels": "b89339ec0ab1df5a",
+   "bytes": 315740,
+   "png": 1021450
+  },
+  "fan-noland/page.film/no-water.png": {
+   "file": "fan-noland/page.film/no-water.webp",
+   "base": null,
+   "pixels": "3a210edced1144b9",
+   "bytes": 200640,
+   "png": 782029
+  },
+  "fan-corner/page.film/no-surf.png": {
+   "file": "fan-corner/page.film/no-surf.webp",
+   "base": null,
+   "pixels": "f9cbfac7c2281f20",
+   "bytes": 321474,
+   "png": 1030107
+  },
+  "fan-corner/page.film/no-water.png": {
+   "file": "fan-corner/page.film/no-water.webp",
+   "base": null,
+   "pixels": "a667a337adfc8fd4",
+   "bytes": 204000,
+   "png": 789642
+  },
+  "fan-climb/page.film/no-surf.png": {
+   "file": "fan-climb/page.film/no-surf.webp",
+   "base": null,
+   "pixels": "68789ae029b4d79f",
+   "bytes": 321896,
+   "png": 1029674
+  },
+  "fan-climb/page.film/no-water.png": {
+   "file": "fan-climb/page.film/no-water.webp",
+   "base": null,
+   "pixels": "2394ed060a2ecc83",
+   "bytes": 205548,
+   "png": 791681
+  },
+  "fan-sheet/page.film/no-surf.png": {
+   "file": "fan-sheet/page.film/no-surf.webp",
+   "base": null,
+   "pixels": "42452da0662ac10b",
+   "bytes": 309394,
+   "png": 1004276
+  },
+  "fan-sheet/page.film/no-water.png": {
+   "file": "fan-sheet/page.film/no-water.webp",
+   "base": null,
+   "pixels": "9f3fb2c61aacc473",
+   "bytes": 199880,
+   "png": 780152
+  }
+ }
+}

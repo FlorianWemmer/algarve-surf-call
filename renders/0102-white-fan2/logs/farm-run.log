@@ -1,0 +1,38 @@
+[23:22:30] 8 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-white-fan2
+[23:22:30] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[23:22:30] start translate-fan-noland (translate 07e5ccc5851f)
+[23:22:30] start translate-fan-corner (translate 335b826c87a3)
+[23:22:30] start translate-fan-climb (translate fa5d2ca1b4e1)
+[23:22:30] start translate-fan-sheet (translate 05975426a12f)
+[23:22:34] build 07e5ccc5851f (07e5ccc5851f74c0ed1c73dbeabccf3bde8bdbe6): page
+[23:22:34] build 335b826c87a3 (335b826c87a3601c2b070884e3e650d6b53e8f80): page
+[23:22:34] build fa5d2ca1b4e1 (fa5d2ca1b4e169a6ead6457e821cf1781c8c75d2): page
+[23:22:34] build 05975426a12f (05975426a12f2712228bdbecbd98d1240017d6a7): page
+[23:22:38] translate-fan-noland: pictures go on with a guess of 66 programs, each is checked against the translation
+[23:22:38] start fan-noland-page (render 07e5ccc5851f)
+[23:22:38] translate-fan-corner: pictures go on with a guess of 66 programs, each is checked against the translation
+[23:22:38] start fan-corner-page (render 335b826c87a3)
+[23:22:38] translate-fan-sheet: pictures go on with a guess of 66 programs, each is checked against the translation
+[23:22:38] start fan-sheet-page (render 05975426a12f)
+[23:22:38] translate-fan-climb: pictures go on with a guess of 66 programs, each is checked against the translation
+[23:22:38] start fan-climb-page (render fa5d2ca1b4e1)
+[23:22:40] done translate-fan-noland 6.2s (1/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:22:41] done translate-fan-corner 6.6s (2/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:22:41] done translate-fan-climb 6.9s (3/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:22:41] done translate-fan-sheet 6.9s (4/8) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:22:48] taken fan-noland-page 10.4s, counts when the translation has its 49 programs
+[23:22:48] done fan-noland-page 10.4s (5/8)
+[23:22:48] 07e5ccc5851f: 1 pictures of the guess count
+[23:22:49] taken fan-corner-page 11.1s, counts when the translation has its 49 programs
+[23:22:49] done fan-corner-page 11.1s (6/8)
+[23:22:49] 335b826c87a3: 1 pictures of the guess count
+[23:22:50] taken fan-climb-page 11.2s, counts when the translation has its 49 programs
+[23:22:50] done fan-climb-page 11.2s (7/8)
+[23:22:50] fa5d2ca1b4e1: 1 pictures of the guess count
+[23:22:51] taken fan-sheet-page 12.3s, counts when the translation has its 49 programs
+[23:22:51] done fan-sheet-page 12.3s (8/8)
+[23:22:51] 05975426a12f: 1 pictures of the guess count
+[23:22:53] metrics.js: 4 pictures in 1.13 s: /Users/flo/surf-gpu-work/out/0102-white-fan2/metrics.json
+[23:22:55] sheet.js: sheets in 2.6 s
+[23:22:56] lossless.js: 8 pictures (0 as differences) 7.2 -> 2.1 MB (28.8 %), pixels checked, in 0.6 s
+[23:22:56] 8 of 8 ok in 26 s: /Users/flo/surf-gpu-work/out/0102-white-fan2/results.json

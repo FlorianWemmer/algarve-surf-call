@@ -1,0 +1,93 @@
+{
+ "note": "What the fan at Carrapateira-left is: landing hidden, and painted by values",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "07e5ccc5851f74c0ed1c73dbeabccf3bde8bdbe6",
+   "keep": true,
+   "name": "translate-fan-noland"
+  },
+  {
+   "type": "translate",
+   "build": "335b826c87a3601c2b070884e3e650d6b53e8f80",
+   "keep": true,
+   "name": "translate-fan-corner"
+  },
+  {
+   "type": "translate",
+   "build": "fa5d2ca1b4e169a6ead6457e821cf1781c8c75d2",
+   "keep": true,
+   "name": "translate-fan-climb"
+  },
+  {
+   "type": "translate",
+   "build": "05975426a12f2712228bdbecbd98d1240017d6a7",
+   "keep": true,
+   "name": "translate-fan-sheet"
+  },
+  {
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 9,
+    "step": 100,
+    "keep": true
+   },
+   "build": "07e5ccc5851f74c0ed1c73dbeabccf3bde8bdbe6",
+   "name": "fan-noland-page",
+   "out": "fan-noland/page.png"
+  },
+  {
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 9,
+    "step": 100,
+    "keep": true
+   },
+   "build": "335b826c87a3601c2b070884e3e650d6b53e8f80",
+   "name": "fan-corner-page",
+   "out": "fan-corner/page.png"
+  },
+  {
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 9,
+    "step": 100,
+    "keep": true
+   },
+   "build": "fa5d2ca1b4e169a6ead6457e821cf1781c8c75d2",
+   "name": "fan-climb-page",
+   "out": "fan-climb/page.png"
+  },
+  {
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": -0.2,
+   "size": "390x844",
+   "dpr": 2,
+   "film": {
+    "frames": 9,
+    "step": 100,
+    "keep": true
+   },
+   "build": "05975426a12f2712228bdbecbd98d1240017d6a7",
+   "name": "fan-sheet-page",
+   "out": "fan-sheet/page.png"
+  }
+ ]
+}
