@@ -1,0 +1,60 @@
+[21:22:39] 14 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-closeout-crest
+[21:22:39] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:22:39] start auto-translate-09918f6eddf4 (translate 09918f6eddf4)
+[21:22:39] start auto-translate-9d9213656bb6 (translate 9d9213656bb6)
+[21:22:46] auto-translate-09918f6eddf4: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:22:47] auto-translate-9d9213656bb6: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:22:50] start luz-before (render 09918f6eddf4)
+[21:22:50] start cordoama-before (render 09918f6eddf4)
+[21:22:51] start arrifana-before (render 09918f6eddf4)
+[21:22:52] start meia-before (render 09918f6eddf4)
+[21:22:52] start porto-before (render 09918f6eddf4)
+[21:23:02] auto-translate-9d9213656bb6: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:23:03] not yet: cordoama-before lacks a shader of the guess, taken again
+[21:23:03] start cordoama-crest (render 9d9213656bb6)
+[21:23:03] not yet: luz-before lacks a shader of the guess, taken again
+[21:23:03] start meia-crest (render 9d9213656bb6)
+[21:23:05] not yet: porto-before lacks a shader of the guess, taken again
+[21:23:05] start porto-crest (render 9d9213656bb6)
+[21:23:06] not yet: meia-before lacks a shader of the guess, taken again
+[21:23:06] start luz-crest (render 9d9213656bb6)
+[21:23:06] not yet: arrifana-before lacks a shader of the guess, taken again
+[21:23:06] start arrifana-crest (render 9d9213656bb6)
+[21:23:17] taken meia-crest 13.6s, counts when the translation has its 45 programs
+[21:23:18] taken cordoama-crest 15.1s, counts when the translation has its 46 programs
+[21:23:20] taken luz-crest 14.5s, counts when the translation has its 45 programs
+[21:23:21] done auto-translate-9d9213656bb6 41.4s (1/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:23:21] done meia-crest 13.6s (2/14)
+[21:23:21] done cordoama-crest 15.1s (3/14)
+[21:23:21] done luz-crest 14.5s (4/14)
+[21:23:21] 9d9213656bb6: 3 pictures of the guess count
+[21:23:21] taken porto-crest 15.4s, counts when the translation has its 45 programs
+[21:23:21] done porto-crest 15.4s (5/14)
+[21:23:21] 9d9213656bb6: 1 pictures of the guess count
+[21:23:22] start salema-crest (render 9d9213656bb6)
+[21:23:25] taken arrifana-crest 18.9s, counts when the translation has its 46 programs
+[21:23:25] done arrifana-crest 18.9s (6/14)
+[21:23:25] 9d9213656bb6: 1 pictures of the guess count
+[21:23:32] auto-translate-09918f6eddf4: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:23:33] start arrifana-before (render 09918f6eddf4)
+[21:23:37] done salema-crest 15.9s (7/14)
+[21:23:39] start salema-before (render 09918f6eddf4)
+[21:23:50] done auto-translate-09918f6eddf4 71.4s (8/14) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:23:53] taken arrifana-before 20.3s, counts when the translation has its 46 programs
+[21:23:53] done arrifana-before 20.3s (9/14)
+[21:23:53] 09918f6eddf4: 1 pictures of the guess count
+[21:23:53] start cordoama-before (render 09918f6eddf4)
+[21:23:53] start meia-before (render 09918f6eddf4)
+[21:23:58] taken salema-before 18.8s, counts when the translation has its 45 programs
+[21:23:58] done salema-before 18.8s (10/14)
+[21:23:58] 09918f6eddf4: 1 pictures of the guess count
+[21:24:03] done cordoama-before 9.8s (11/14)
+[21:24:04] start porto-before (render 09918f6eddf4)
+[21:24:08] start luz-before (render 09918f6eddf4)
+[21:24:12] done meia-before 18.5s (12/14)
+[21:24:19] done porto-before 15.5s (13/14)
+[21:24:24] done luz-before 16.4s (14/14)
+[21:24:42] metrics.js: 12 pictures in 14.41 s: /Users/flo/surf-gpu-work/out/0102-closeout-crest/metrics.json
+[21:24:50] sheet.js: sheets in 7.8 s
+[21:25:04] lossless.js: 24 pictures (0 as differences) 39.8 -> 15.8 MB (39.8 %), pixels checked, in 13.6 s
+[21:25:05] 14 of 14 ok in 147 s: /Users/flo/surf-gpu-work/out/0102-closeout-crest/results.json

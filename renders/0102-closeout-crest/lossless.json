@@ -1,0 +1,173 @@
+{
+ "what": "raw pictures as lossless WebP; get the PNGs back with: node research/lab/render/lossless.js unpack <this folder>",
+ "files": {
+  "before/cordoama.film/no-surf.png": {
+   "file": "before/cordoama.film/no-surf.webp",
+   "base": null,
+   "pixels": "b35489d4a6959ee3",
+   "bytes": 756740,
+   "png": 1774549
+  },
+  "before/cordoama.film/no-water.png": {
+   "file": "before/cordoama.film/no-water.webp",
+   "base": null,
+   "pixels": "63896f7fbd142797",
+   "bytes": 614668,
+   "png": 1509079
+  },
+  "crest/cordoama.film/no-surf.png": {
+   "file": "crest/cordoama.film/no-surf.webp",
+   "base": null,
+   "pixels": "f578b7e828287f37",
+   "bytes": 753860,
+   "png": 1767274
+  },
+  "crest/cordoama.film/no-water.png": {
+   "file": "crest/cordoama.film/no-water.webp",
+   "base": null,
+   "pixels": "c5df3ff7cf643916",
+   "bytes": 614828,
+   "png": 1509101
+  },
+  "before/arrifana.film/no-surf.png": {
+   "file": "before/arrifana.film/no-surf.webp",
+   "base": null,
+   "pixels": "cf290f5cd2615623",
+   "bytes": 745852,
+   "png": 1807494
+  },
+  "before/arrifana.film/no-water.png": {
+   "file": "before/arrifana.film/no-water.webp",
+   "base": null,
+   "pixels": "6663df65e7cbca16",
+   "bytes": 635506,
+   "png": 1550464
+  },
+  "crest/arrifana.film/no-surf.png": {
+   "file": "crest/arrifana.film/no-surf.webp",
+   "base": null,
+   "pixels": "4c2c186730aaf4c0",
+   "bytes": 744364,
+   "png": 1804792
+  },
+  "crest/arrifana.film/no-water.png": {
+   "file": "crest/arrifana.film/no-water.webp",
+   "base": null,
+   "pixels": "d1af5353c063f1e4",
+   "bytes": 635536,
+   "png": 1550594
+  },
+  "before/meia.film/no-surf.png": {
+   "file": "before/meia.film/no-surf.webp",
+   "base": null,
+   "pixels": "fad6b3f752be315d",
+   "bytes": 576348,
+   "png": 1559760
+  },
+  "before/meia.film/no-water.png": {
+   "file": "before/meia.film/no-water.webp",
+   "base": null,
+   "pixels": "bd416991c76b31ab",
+   "bytes": 711660,
+   "png": 1640495
+  },
+  "crest/meia.film/no-surf.png": {
+   "file": "crest/meia.film/no-surf.webp",
+   "base": null,
+   "pixels": "96bd9ee16e4ddabe",
+   "bytes": 574818,
+   "png": 1554515
+  },
+  "crest/meia.film/no-water.png": {
+   "file": "crest/meia.film/no-water.webp",
+   "base": null,
+   "pixels": "bd416991c76b31ab",
+   "bytes": 711660,
+   "png": 1640495
+  },
+  "before/porto.film/no-surf.png": {
+   "file": "before/porto.film/no-surf.webp",
+   "base": null,
+   "pixels": "0b52b240c6f3500e",
+   "bytes": 555840,
+   "png": 1496043
+  },
+  "before/porto.film/no-water.png": {
+   "file": "before/porto.film/no-water.webp",
+   "base": null,
+   "pixels": "5e6d3e1b08549eb7",
+   "bytes": 666612,
+   "png": 1600315
+  },
+  "crest/porto.film/no-surf.png": {
+   "file": "crest/porto.film/no-surf.webp",
+   "base": null,
+   "pixels": "e58920c52c8c4f53",
+   "bytes": 553436,
+   "png": 1491890
+  },
+  "crest/porto.film/no-water.png": {
+   "file": "crest/porto.film/no-water.webp",
+   "base": null,
+   "pixels": "5e6d3e1b08549eb7",
+   "bytes": 666612,
+   "png": 1600315
+  },
+  "before/luz.film/no-surf.png": {
+   "file": "before/luz.film/no-surf.webp",
+   "base": null,
+   "pixels": "788108460c51826e",
+   "bytes": 667058,
+   "png": 1750605
+  },
+  "before/luz.film/no-water.png": {
+   "file": "before/luz.film/no-water.webp",
+   "base": null,
+   "pixels": "e53f0ebb8e808ba9",
+   "bytes": 646420,
+   "png": 1697237
+  },
+  "crest/luz.film/no-surf.png": {
+   "file": "crest/luz.film/no-surf.webp",
+   "base": null,
+   "pixels": "03c4c60e67e2c614",
+   "bytes": 666434,
+   "png": 1749358
+  },
+  "crest/luz.film/no-water.png": {
+   "file": "crest/luz.film/no-water.webp",
+   "base": null,
+   "pixels": "e53f0ebb8e808ba9",
+   "bytes": 646420,
+   "png": 1697237
+  },
+  "before/salema.film/no-surf.png": {
+   "file": "before/salema.film/no-surf.webp",
+   "base": null,
+   "pixels": "9804c434f27d0acd",
+   "bytes": 685700,
+   "png": 1797448
+  },
+  "before/salema.film/no-water.png": {
+   "file": "before/salema.film/no-water.webp",
+   "base": null,
+   "pixels": "312699c8005b8681",
+   "bytes": 655560,
+   "png": 1724199
+  },
+  "crest/salema.film/no-surf.png": {
+   "file": "crest/salema.film/no-surf.webp",
+   "base": null,
+   "pixels": "381a7932ea8d0a46",
+   "bytes": 683428,
+   "png": 1793746
+  },
+  "crest/salema.film/no-water.png": {
+   "file": "crest/salema.film/no-water.webp",
+   "base": null,
+   "pixels": "312699c8005b8681",
+   "bytes": 655560,
+   "png": 1724199
+  }
+ }
+}

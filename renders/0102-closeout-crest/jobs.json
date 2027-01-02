@@ -1,0 +1,233 @@
+{
+ "note": "Closeout: veil's crest on waves without a lip, in motion",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "09918f6eddf447a9b03ed0438948cd06a15d04bd",
+   "keep": true,
+   "name": "auto-translate-09918f6eddf4"
+  },
+  {
+   "type": "translate",
+   "build": "9d9213656bb67e40d268566a75e75aa6cbec28ec",
+   "keep": true,
+   "name": "auto-translate-9d9213656bb6"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "09918f6eddf447a9b03ed0438948cd06a15d04bd",
+   "clock": "2026-12-31T11:00",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "name": "cordoama-before",
+   "out": "before/cordoama.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "9d9213656bb67e40d268566a75e75aa6cbec28ec",
+   "clock": "2026-12-31T11:00",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "at": 1.0,
+   "name": "cordoama-crest",
+   "out": "crest/cordoama.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "09918f6eddf447a9b03ed0438948cd06a15d04bd",
+   "clock": "2026-12-31T11:00",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 4.5,
+   "name": "arrifana-before",
+   "out": "before/arrifana.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "9d9213656bb67e40d268566a75e75aa6cbec28ec",
+   "clock": "2026-12-31T11:00",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 4.5,
+   "name": "arrifana-crest",
+   "out": "crest/arrifana.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "09918f6eddf447a9b03ed0438948cd06a15d04bd",
+   "clock": "2027-01-01T10:00",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": 0.7,
+   "name": "meia-before",
+   "out": "before/meia.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "9d9213656bb67e40d268566a75e75aa6cbec28ec",
+   "clock": "2027-01-01T10:00",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": 0.7,
+   "name": "meia-crest",
+   "out": "crest/meia.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "09918f6eddf447a9b03ed0438948cd06a15d04bd",
+   "clock": "2027-01-01T10:00",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "at": 0.7,
+   "name": "porto-before",
+   "out": "before/porto.png",
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "9d9213656bb67e40d268566a75e75aa6cbec28ec",
+   "clock": "2027-01-01T10:00",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "at": 0.7,
+   "name": "porto-crest",
+   "out": "crest/porto.png",
+   "film": {
+    "frames": 30,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "09918f6eddf447a9b03ed0438948cd06a15d04bd",
+   "clock": "2027-01-01T10:00",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "at": 1.7,
+   "name": "luz-before",
+   "out": "before/luz.png",
+   "film": {
+    "frames": 26,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "9d9213656bb67e40d268566a75e75aa6cbec28ec",
+   "clock": "2027-01-01T10:00",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "at": 1.7,
+   "name": "luz-crest",
+   "out": "crest/luz.png",
+   "film": {
+    "frames": 26,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "09918f6eddf447a9b03ed0438948cd06a15d04bd",
+   "clock": "2027-01-01T10:00",
+   "route": "salema?h=10&life=1&eye=front",
+   "at": 0.2,
+   "name": "salema-before",
+   "out": "before/salema.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "hide": "riders,people",
+   "build": "9d9213656bb67e40d268566a75e75aa6cbec28ec",
+   "clock": "2027-01-01T10:00",
+   "route": "salema?h=10&life=1&eye=front",
+   "at": 0.2,
+   "name": "salema-crest",
+   "out": "crest/salema.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  }
+ ]
+}
