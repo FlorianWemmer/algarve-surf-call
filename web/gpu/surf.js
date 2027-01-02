@@ -79,6 +79,9 @@ const MIST_DRAG=${MIST.drag}; const MIST_SINK=${MIST.sink}; const MIST_STIR=${MI
 @group(0) @binding(5) var soft:sampler;
 @group(0) @binding(6) var<storage,read> nodes:array<Node>;
 @group(0) @binding(7) var<storage,read_write> tallies:array<u32>;
+// The breaking wave as it is drawn, sweptPlaces and crestColumns of web/ocean.js: EDGE is the row of the lip's edge.
+@group(0) @binding(8) var swept:texture_2d<f32>;
+@group(0) @binding(9) var crests:texture_2d<f32>;
 var<private> seed:u32;
 fn rnd()->f32{seed=hash(seed); return f32(seed)/4294967296.;}
 fn along(row:i32,column:f32)->vec4f{
@@ -98,25 +101,27 @@ fn launch(id:u32)->Drop{
       if(kind<.20){
         // Where the sheet tears, its water flies on as drops: a flying lip sheds them only at its tip, or they would hang as
         // specks in the dark of the tube.
-        if(n.state!=1. || i/COLUMNS!=ROWS-1 || n.speed.y>0.){return d;}
+        if(n.state!=1. || i/COLUMNS!=ROWS-1 || n.speed.y>0. || textureLoad(crests,vec2i(i%COLUMNS,0),0).w<.3){return d;}
+        // From its edge as it is drawn, lobes and all.
+        let edge=vec3f(lipX(f32(i%COLUMNS)),textureLoad(swept,vec2i(i%COLUMNS,EDGE),0).xy);
         let torn=1.-n.whole; let tears=smoothstep(1.5,9.,-sea.wind.y);
-        // In the last .6 H of its fall the tip tears into fingers (those of lip.js), which come apart as it hits the water.
-        let landing=1.-smoothstep(.05*H,.6*H,n.at.y-textureSampleLevel(waves,soft,uvOf(n.at.xz),0.).x);
+        // As it falls the tip tears into fingers (those of lip.js), which come apart as it hits the water.
+        let landing=1.-smoothstep(.05*H,.9*H,n.at.y-textureSampleLevel(waves,soft,uvOf(n.at.xz),0.).x);
         let finger=lattice(vec2f(lipX(f32(i%COLUMNS))/max(.45,2.2*dx)+13.,n.wave*17.3*1.3));
-        let fingers=90.*landing*(.15+.85*smoothstep(.45,.75,finger));
+        let fingers=700.*landing*(.15+.85*smoothstep(.45,.75,finger));
         let rest=tears*(7.+30.*torn*smoothstep(0.,.06,n.whole)+5.*torn);
         if(rnd()>share*dt*(fingers+rest)){return d;}
         let mix_=vec3f(rnd()-.5,rnd()-.5,rnd()-.5);
         if(rnd()*(fingers+rest)<fingers){
           // One in three is a spray of fine drops off the finger.
           let shred=rnd()<.35;
-          d.at=n.at+mix_*vec3f(.6*dx,.06,.10);
+          d.at=edge+mix_*vec3f(dx,.06,.10);
           d.speed=n.speed*(.97+.06*rnd())+mix_*select(.5,2.2,shred);
-          d.size=select(.010+.025*rnd()*rnd(),.002+.006*rnd(),shred);
+          d.size=select(.004+.018*rnd()*rnd(),.002+.005*rnd(),shred);
           d.left=DROP_LIFE;
           return d;
         }
-        d.at=n.at+mix_*vec3f(1.2*dx,.10,.14);
+        d.at=edge+mix_*vec3f(1.2*dx,.10,.14);
         d.speed=n.speed*(.94+.10*rnd())+mix_*1.3;
         d.size=.003+.020*pow(rnd(),4.);
         d.left=DROP_LIFE;
@@ -602,12 +607,12 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
     if (since>=.25) maps.memory.step(Math.min(since,2*Math.PI/uniforms.omega.value),memory);
     fill(dt);
     renderer.send(sea,block);
-    const waves=renderer.picture(maps.waves.texture), lip=renderer.picture(maps.lip.texture);
+    const waves=renderer.picture(maps.waves.texture), lip=renderer.picture(maps.lip.texture), edge=renderer.picture(maps.sweptPlaces), crests=renderer.picture(maps.crestColumns);
     const cuts=throwing && sheet.cut(dt), pass=renderer.computing();
     if (throwing) {
       sheet.advance(pass,cuts,shown);
       const nodes=sheet.nodes();
-      run(pass,fly,once('f'+waves.id+lip.id+nodes.label,()=>group(flight,sea,drops,landed,waves.view,lip.view,soft,nodes,tallies)),count/64);
+      run(pass,fly,once('f'+waves.id+lip.id+nodes.label,()=>group(flight,sea,drops,landed,waves.view,lip.view,soft,nodes,tallies,edge.view,crests.view)),count/64);
       if (shown) {
         run(pass,sum,listed,1);
         run(pass,gather,listed,count/64);
