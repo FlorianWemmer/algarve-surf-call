@@ -1,42 +1,31 @@
 {
- "updated": "2027-01-02T16:58:43Z",
+ "updated": "2027-01-02T16:59:15Z",
  "disk_free_gb": 158,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T16:58:43Z",
+   "beat": "2027-01-02T16:59:15Z",
    "free_gb": 158,
-   "gpu_now": 9,
-   "gpu_10min": 25,
+   "gpu_now": 19,
+   "gpu_10min": 16,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "000-0102-strip-63",
-   "since": "2027-01-02T16:58:11Z",
-   "stage": "shaders",
-   "done": 4,
-   "total": 4,
+   "id": "000-0102-veil-time",
+   "since": "2027-01-02T16:58:57Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 24,
    "large": false,
-   "exclusive": false,
+   "exclusive": true,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "000-0102-veil-time",
-   "kind": "pictures",
-   "total": 24,
-   "pictures": 24,
-   "large": false,
-   "exclusive": true,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-strip-holes13",
    "kind": "pictures",
@@ -51,8 +40,14 @@
  ],
  "uploading": [
   {
+   "id": "000-0102-strip-63",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "0102-crater-crumble2",
-   "up": 23,
+   "up": 47,
    "parts": 57,
    "worker": "mac-metal-ae13"
   },
@@ -743,6 +738,18 @@
  ],
  "done": [
   {
+   "at": "2027-01-02T16:58:44Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 33,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 4.1 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "000-0102-strip-63"
+  },
+  {
    "at": "2027-01-02T16:56:48Z",
    "worker": "mac-metal-ae13",
    "seconds": 70,
@@ -1213,18 +1220,6 @@
    "parts": 3,
    "uploaded": false,
    "id": "0102-strip-56"
-  },
-  {
-   "at": "2027-01-02T16:37:57Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 137,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-crater-bars2"
   }
  ]
 }

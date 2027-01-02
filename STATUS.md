@@ -1,24 +1,24 @@
 # Render farm
 
-Written 2027-01-02 16:58 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 16:59 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 16:58 | 158 GB | 9 %, 25 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 16:59 | 158 GB | 19 %, 16 % | working |
 
 ## Running (1)
 
-- **000-0102-strip-63** 4 of 4, shaders, since 16:58, mac-metal-ae13
+- **000-0102-veil-time** 0 of 24, pictures, since 16:58, mac-metal-ae13, exclusive
 
-## Waiting (2), in order
+## Waiting (1), in order
 
-1. 000-0102-veil-time: 24 pictures, exclusive
-2. 0102-strip-holes13: 26 pictures
+1. 0102-strip-holes13: 26 pictures
 
 ## Pictures going up
 
-- 0102-crater-crumble2: 23 of 57 parts
+- 000-0102-strip-63: 0 of 1 parts
+- 0102-crater-crumble2: 47 of 57 parts
 - 0102-crater-eyes4: 0 of 54 parts
 - 0102-veil-gate5: 0 of 7 parts
 - 0102-veil-real5: 0 of 57 parts
@@ -138,6 +138,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-strip-63 | 01-02 16:58 | 33 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 4.1 s | not yet |
 | 0102-white-big2 | 01-02 16:56 | 70 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s | not yet |
 | 0102-crater-fold1 | 01-02 16:56 | 3 min | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s; check: gpu/0102-one-body-next4 ok | not yet |
 | 0102-crater-trystrip2 | 01-02 16:56 | 107 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 21.6 s | not yet |
@@ -147,4 +148,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-power-strips1 | 01-02 16:55 | 6 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 9.0 s | not yet |
 | 000-0102-strip-62 | 01-02 16:54 | 2 min | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.9 s | yes |
 | 0102-wedge-foam4 | 01-02 16:53 | 2 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 8.7 s | not yet |
-| 0102-veil-gate10 | 01-02 16:53 | 4 min | 66/66 ok, JOBS 5, adapter apple/metal-3, render mean 4.7 s | not yet |
