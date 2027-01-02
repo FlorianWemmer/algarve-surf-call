@@ -1,0 +1,53 @@
+{
+ "note": "One-body score, shade c1e1e039: nine films at real speed, 15 cuts, six pictures, parts film",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "c1e1e039f61fda94c6f50a4e18d5afa74a0d037a",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-eye",
+   "build": "3465b99cc1f18624c7fc9339853dc5d697643a5f",
+   "keep": true
+  },
+  {
+   "build": "3465b99cc1f18624c7fc9339853dc5d697643a5f",
+   "name": "arrifana-beach",
+   "route": "arrifana?h=11&life=1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/shade/arrifana-beach.png"
+  },
+  {
+   "build": "3465b99cc1f18624c7fc9339853dc5d697643a5f",
+   "name": "zavial-side",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/shade/zavial-side.png"
+  }
+ ]
+}
