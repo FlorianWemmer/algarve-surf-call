@@ -1,0 +1,199 @@
+{
+ "note": "Strip: bubble at Zavial point, and how long the notch at Arrifana lasts",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "told",
+   "build": "origin/gpu/0102-camera-pass",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tnew",
+   "build": "origin/gpu/0102-one-strip-shoot",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tpb",
+   "build": "origin/gpu/0102-one-strip-pan-b",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tpa",
+   "build": "origin/gpu/0102-one-strip-pan-a",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "new-1348.6",
+   "build": "origin/gpu/0102-one-strip-shoot",
+   "route": "zavial-point?h=15&shoot=1348.6,-8.2,1.694,-9.586,-2.2,0.944,-13.086,34",
+   "clock": "2026-12-31T15:00",
+   "size": "390x390",
+   "out": "new-1348.6.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "new-1348.9",
+   "build": "origin/gpu/0102-one-strip-shoot",
+   "route": "zavial-point?h=15&shoot=1348.9,-8.2,1.694,-9.586,-2.2,0.944,-13.086,34",
+   "clock": "2026-12-31T15:00",
+   "size": "390x390",
+   "out": "new-1348.9.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "new-1349.2",
+   "build": "origin/gpu/0102-one-strip-shoot",
+   "route": "zavial-point?h=15&shoot=1349.2,-8.2,1.694,-9.586,-2.2,0.944,-13.086,34",
+   "clock": "2026-12-31T15:00",
+   "size": "390x390",
+   "out": "new-1349.2.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "new-1349.5",
+   "build": "origin/gpu/0102-one-strip-shoot",
+   "route": "zavial-point?h=15&shoot=1349.5,-8.2,1.694,-9.586,-2.2,0.944,-13.086,34",
+   "clock": "2026-12-31T15:00",
+   "size": "390x390",
+   "out": "new-1349.5.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "new-1349.8",
+   "build": "origin/gpu/0102-one-strip-shoot",
+   "route": "zavial-point?h=15&shoot=1349.8,-8.2,1.694,-9.586,-2.2,0.944,-13.086,34",
+   "clock": "2026-12-31T15:00",
+   "size": "390x390",
+   "out": "new-1349.8.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "new-1350.1",
+   "build": "origin/gpu/0102-one-strip-shoot",
+   "route": "zavial-point?h=15&shoot=1350.1,-8.2,1.694,-9.586,-2.2,0.944,-13.086,34",
+   "clock": "2026-12-31T15:00",
+   "size": "390x390",
+   "out": "new-1350.1.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "old-1349.2",
+   "build": "origin/gpu/0102-camera-pass",
+   "route": "zavial-point?h=15&shoot=1349.2,-8.2,1.694,-9.586,-2.2,0.944,-13.086,34",
+   "clock": "2026-12-31T15:00",
+   "size": "390x390",
+   "out": "old-1349.2.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "new-no-lip",
+   "build": "origin/gpu/0102-one-strip-shoot",
+   "route": "zavial-point?h=15&shoot=1349.2,-8.2,1.694,-9.586,-2.2,0.944,-13.086,34",
+   "clock": "2026-12-31T15:00",
+   "size": "390x390",
+   "hide": "lip",
+   "out": "new-no-lip.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "new-no-sea",
+   "build": "origin/gpu/0102-one-strip-shoot",
+   "route": "zavial-point?h=15&shoot=1349.2,-8.2,1.694,-9.586,-2.2,0.944,-13.086,34",
+   "clock": "2026-12-31T15:00",
+   "size": "390x390",
+   "hide": "sea",
+   "out": "new-no-sea.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "page-1348.9",
+   "build": "origin/gpu/0102-one-strip-shoot",
+   "route": "zavial-point?h=15&shoot=1348.9",
+   "clock": "2026-12-31T15:00",
+   "size": "390x844",
+   "out": "page-1348.9.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "page-1349.2",
+   "build": "origin/gpu/0102-one-strip-shoot",
+   "route": "zavial-point?h=15&shoot=1349.2",
+   "clock": "2026-12-31T15:00",
+   "size": "390x844",
+   "out": "page-1349.2.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "page-1349.8",
+   "build": "origin/gpu/0102-one-strip-shoot",
+   "route": "zavial-point?h=15&shoot=1349.8",
+   "clock": "2026-12-31T15:00",
+   "size": "390x844",
+   "out": "page-1349.8.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "notch-pb",
+   "build": "origin/gpu/0102-one-strip-pan-b",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "size": "390x844",
+   "hide": "riders,people",
+   "film": {
+    "frames": 32,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/notch-pb.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "name": "notch-pa",
+   "build": "origin/gpu/0102-one-strip-pan-a",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "size": "390x844",
+   "hide": "riders,people",
+   "film": {
+    "frames": 32,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/notch-pa.png"
+  }
+ ]
+}

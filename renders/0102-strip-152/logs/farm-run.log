@@ -1,0 +1,66 @@
+[22:30:06] 18 job(s), 4 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-strip-152
+[22:30:06] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:30:06] start told (translate 4938f7103d17)
+[22:30:06] start tnew (translate 2febfdbe6109)
+[22:30:06] start tpb (translate 086a69dd3a88)
+[22:30:06] start tpa (translate c0217318b218)
+[22:30:13] build 2febfdbe6109 (origin/gpu/0102-one-strip-shoot): page
+[22:30:13] build 086a69dd3a88 (origin/gpu/0102-one-strip-pan-b): page
+[22:30:13] build c0217318b218 (origin/gpu/0102-one-strip-pan-a): page
+[22:30:18] told: pictures go on with a guess of 34 programs, each is checked against the translation
+[22:30:20] tpb: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:30:20] tnew: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:30:20] tpa: pictures go on with a guess of 30 programs, each is checked against the translation
+[22:30:21] start notch-pb (render 086a69dd3a88)
+[22:30:36] start new-1348.6 (render 2febfdbe6109)
+[22:30:42] tpa: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:30:43] not yet: notch-pb lacks a shader of the guess, taken again
+[22:30:43] start new-1348.9 (render 2febfdbe6109)
+[22:30:44] tnew: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:30:51] taken new-1348.6 14.6s, counts when the translation has its 49 programs
+[22:30:53] start new-1349.2 (render 2febfdbe6109)
+[22:30:55] done tpa 41.4s (1/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:30:55] taken new-1348.9 12.3s, counts when the translation has its 49 programs
+[22:30:56] start old-1349.2 (render 4938f7103d17)
+[22:30:57] done tnew 43.2s (2/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:30:57] done new-1348.6 14.6s (3/18)
+[22:30:57] done new-1348.9 12.3s (4/18)
+[22:30:57] 2febfdbe6109: 2 pictures of the guess count
+[22:31:05] taken new-1349.2 11.5s, counts when the translation has its 49 programs
+[22:31:05] done new-1349.2 11.5s (5/18)
+[22:31:05] 2febfdbe6109: 1 pictures of the guess count
+[22:31:09] start new-1349.5 (render 2febfdbe6109)
+[22:31:09] tpb: pictures go on with a guess of 70 programs, each is checked against the translation
+[22:31:11] not yet: old-1349.2 lacks a shader of the guess, taken again
+[22:31:11] start notch-pb (render 086a69dd3a88)
+[22:31:18] start new-1349.8 (render 2febfdbe6109)
+[22:31:23] done new-1349.5 13.7s (6/18)
+[22:31:24] told: pictures go on with a guess of 66 programs, each is checked against the translation
+[22:31:25] start new-no-sea (render 2febfdbe6109)
+[22:31:27] done tpb 73s (7/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:31:28] start new-1350.1 (render 2febfdbe6109)
+[22:31:30] taken notch-pb 18.8s, counts when the translation has its 49 programs
+[22:31:30] done notch-pb 18.8s (8/18)
+[22:31:30] 086a69dd3a88: 1 pictures of the guess count
+[22:31:30] start old-1349.2 (render 4938f7103d17)
+[22:31:30] done new-1349.8 12.5s (9/18)
+[22:31:30] start page-1348.9 (render 2febfdbe6109)
+[22:31:31] taken old-1349.2 1.6s, counts when the translation has its 45 programs
+[22:31:31] start page-1349.2 (render 2febfdbe6109)
+[22:31:33] done page-1348.9 2.1s (10/18)
+[22:31:33] start page-1349.8 (render 2febfdbe6109)
+[22:31:34] done page-1349.2 2.9s (11/18)
+[22:31:34] start notch-pa (render c0217318b218)
+[22:31:35] done page-1349.8 2.5s (12/18)
+[22:31:36] start new-no-lip (render 2febfdbe6109)
+[22:31:36] done new-no-sea 10.8s (13/18)
+[22:31:38] done told 84.8s (14/18) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[22:31:38] done old-1349.2 1.6s (15/18)
+[22:31:38] 4938f7103d17: 1 pictures of the guess count
+[22:31:38] done new-1350.1 10s (16/18)
+[22:31:41] done notch-pa 7.2s (17/18)
+[22:31:41] done new-no-lip 5.5s (18/18)
+[22:31:48] metrics.js: 14 pictures in 4.82 s: /Users/flo/surf-gpu-work/out/0102-strip-152/metrics.json
+[22:31:54] sheet.js: sheets in 5.3 s
+[22:31:56] lossless.js: 4 pictures (0 as differences) 6.3 -> 2.6 MB (40.7 %), pixels checked, in 1.9 s
+[22:31:57] 18 of 18 ok in 112 s: /Users/flo/surf-gpu-work/out/0102-strip-152/results.json
