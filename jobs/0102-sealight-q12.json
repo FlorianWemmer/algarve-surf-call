@@ -1,0 +1,51 @@
+{
+ "note": "The same: swell from the side at Zavial, Beliche against the sun",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 600,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-t21"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t21",
+   "keep": true
+  },
+  {
+   "name": "zav-side-t0",
+   "route": "zavial-point?h=15&life=1&eye=side&trial=0",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "out": "zav-side/t0.png"
+  },
+  {
+   "name": "zav-side-t140",
+   "route": "zavial-point?h=15&life=1&eye=side&trial=140",
+   "clock": "2027-01-01T15:00",
+   "at": -1.5,
+   "out": "zav-side/t140.png"
+  },
+  {
+   "name": "bel-sun-t0",
+   "route": "beliche?h=12&trial=0",
+   "clock": "2026-12-31T12:00",
+   "at": -1.5,
+   "out": "bel-sun/t0.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "bel-sun-t140",
+   "route": "beliche?h=12&trial=140",
+   "clock": "2026-12-31T12:00",
+   "at": -1.5,
+   "out": "bel-sun/t140.png",
+   "size": "1440x900",
+   "dpr": 1
+  }
+ ]
+}

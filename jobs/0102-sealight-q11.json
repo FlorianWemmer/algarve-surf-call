@@ -1,0 +1,55 @@
+{
+ "note": "The same: open sea from the beach, Arrifana and Meia Praia",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 600,
+  "frames": 2,
+  "step": 400,
+  "build": "origin/gpu/0102-sealight-t21"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t21",
+   "keep": true
+  },
+  {
+   "name": "arr-beach-t0",
+   "route": "arrifana?h=11&trial=0",
+   "clock": "2026-12-31T11:00",
+   "at": -1.5,
+   "out": "arr-beach/t0.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "arr-beach-t140",
+   "route": "arrifana?h=11&trial=140",
+   "clock": "2026-12-31T11:00",
+   "at": -1.5,
+   "out": "arr-beach/t140.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "meia-beach-t0",
+   "route": "meia-praia?h=10&trial=0",
+   "clock": "2027-01-01T10:00",
+   "at": -1.5,
+   "out": "meia-beach/t0.png",
+   "size": "1440x900",
+   "dpr": 1
+  },
+  {
+   "name": "meia-beach-t140",
+   "route": "meia-praia?h=10&trial=140",
+   "clock": "2027-01-01T10:00",
+   "at": -1.5,
+   "out": "meia-beach/t140.png",
+   "size": "1440x900",
+   "dpr": 1
+  }
+ ]
+}
