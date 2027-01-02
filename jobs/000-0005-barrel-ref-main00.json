@@ -1,0 +1,271 @@
+{
+ "note": "Real-barrels task force, pass on the 00:00 main a6b7f1e9 for the hand-over to Lorenz's agent (measurement only): Arrifana close at 11:00, AT -1.0/-0.5/0.0, colour on main and part IDs on gpu/barrel-ref-ids2 (main + the seam audit's part-ID switch, translated here), and lab cuts at x -1, 5, 11 m (as 000-2216 on 69a43d31) plus one column every 0.5 m from 3 to 8 m on the right-going peel: does the lip launch steadily or a section at once (the young pane ends square at its shoulder end)? Small job, third in ORDER for the 00:45 hand-over note. Raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "translate-barrel-ref-ids2",
+   "build": "origin/gpu/barrel-ref-ids2",
+   "keep": true
+  },
+  {
+   "name": "col-arrc-at-1.0",
+   "build": [
+    "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "out": "col/close/arrifana-at-1.0.png"
+  },
+  {
+   "name": "ids-arrc-at-1.0",
+   "build": [
+    "origin/gpu/barrel-ref-ids2"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -1.0,
+   "hide": "sky,land,riders,people",
+   "out": "ids/close/arrifana-at-1.0.png"
+  },
+  {
+   "name": "col-arrc-at-0.5",
+   "build": [
+    "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "out": "col/close/arrifana-at-0.5.png"
+  },
+  {
+   "name": "ids-arrc-at-0.5",
+   "build": [
+    "origin/gpu/barrel-ref-ids2"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": -0.5,
+   "hide": "sky,land,riders,people",
+   "out": "ids/close/arrifana-at-0.5.png"
+  },
+  {
+   "name": "col-arrc-at0.0",
+   "build": [
+    "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12"
+   ],
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "out": "col/close/arrifana-at0.0.png"
+  },
+  {
+   "name": "ids-arrc-at0.0",
+   "build": [
+    "origin/gpu/barrel-ref-ids2"
+   ],
+   "route": "arrifana?h=11&parts=1",
+   "clock": "2026-12-31T11:00",
+   "size": "1280x720",
+   "zoom": "540,312,1,0",
+   "at": 0.0,
+   "hide": "sky,land,riders,people",
+   "out": "ids/close/arrifana-at0.0.png"
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arr-fine-x3.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arr-fine-x3.0",
+   "env": {
+    "NOB": "1",
+    "TN": "0,0.3,0.46,0.76,1.0",
+    "XCUT": "3.0",
+    "XR": "0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arr-fine-x3.5",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arr-fine-x3.5",
+   "env": {
+    "NOB": "1",
+    "TN": "0,0.3,0.46,0.76,1.0",
+    "XCUT": "3.5",
+    "XR": "0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arr-fine-x4.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arr-fine-x4.0",
+   "env": {
+    "NOB": "1",
+    "TN": "0,0.3,0.46,0.76,1.0",
+    "XCUT": "4.0",
+    "XR": "0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arr-fine-x4.5",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arr-fine-x4.5",
+   "env": {
+    "NOB": "1",
+    "TN": "0,0.3,0.46,0.76,1.0",
+    "XCUT": "4.5",
+    "XR": "0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arr-fine-x5.5",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arr-fine-x5.5",
+   "env": {
+    "NOB": "1",
+    "TN": "0,0.3,0.46,0.76,1.0",
+    "XCUT": "5.5",
+    "XR": "0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arr-fine-x6.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arr-fine-x6.0",
+   "env": {
+    "NOB": "1",
+    "TN": "0,0.3,0.46,0.76,1.0",
+    "XCUT": "6.0",
+    "XR": "0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arr-fine-x6.5",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arr-fine-x6.5",
+   "env": {
+    "NOB": "1",
+    "TN": "0,0.3,0.46,0.76,1.0",
+    "XCUT": "6.5",
+    "XR": "0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arr-fine-x7.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arr-fine-x7.0",
+   "env": {
+    "NOB": "1",
+    "TN": "0,0.3,0.46,0.76,1.0",
+    "XCUT": "7.0",
+    "XR": "0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arr-fine-x7.5",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arr-fine-x7.5",
+   "env": {
+    "NOB": "1",
+    "TN": "0,0.3,0.46,0.76,1.0",
+    "XCUT": "7.5",
+    "XR": "0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arr-fine-x8.0",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arr-fine-x8.0",
+   "env": {
+    "NOB": "1",
+    "TN": "0,0.3,0.46,0.76,1.0",
+    "XCUT": "8.0",
+    "XR": "0.3"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arrifana-x-1",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arrifana-x-1",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0",
+    "XCUT": "-1",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arrifana-x5",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arrifana-x5",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0",
+    "XCUT": "5",
+    "XR": "1.5"
+   }
+  },
+  {
+   "type": "lab",
+   "build": "a6b7f1e93d5f5d0352553d7772123d8be0c4fb12",
+   "name": "lab-arrifana-x11",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "out": "lab/arrifana-x11",
+   "env": {
+    "NOB": "1",
+    "TN": "-0.4,-0.2,0,0.15,0.3,0.46,0.6,0.76,1.0,1.3,1.6,2.0",
+    "XCUT": "11",
+    "XR": "1.5"
+   }
+  }
+ ]
+}
