@@ -1,0 +1,81 @@
+[21:18:23] 31 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-trial2
+[21:18:24] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:18:24] start auto-translate-0102-camera-bench-b (translate 84f8ad2b43bd)
+[21:18:24] build 84f8ad2b43bd (origin/gpu/0102-camera-bench-b): page
+[21:18:26] auto-translate-0102-camera-bench-b: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:18:38] start off-zavial-point (render 84f8ad2b43bd)
+[21:18:39] start off-arrifana (render 84f8ad2b43bd)
+[21:18:39] start off-arrifana-point (render 84f8ad2b43bd)
+[21:18:39] start off-castelejo (render 84f8ad2b43bd)
+[21:18:40] start off-tonel (render 84f8ad2b43bd)
+[21:18:43] auto-translate-0102-camera-bench-b: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:18:58] done auto-translate-0102-camera-bench-b 33.2s (1/31) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:19:05] taken off-arrifana-point 25.8s, counts when the translation has its 45 programs
+[21:19:05] done off-arrifana-point 25.8s (2/31)
+[21:19:05] 84f8ad2b43bd: 1 pictures of the guess count
+[21:19:05] start off-amado (render 84f8ad2b43bd)
+[21:19:06] taken off-castelejo 27s, counts when the translation has its 45 programs
+[21:19:06] done off-castelejo 27s (3/31)
+[21:19:06] 84f8ad2b43bd: 1 pictures of the guess count
+[21:19:06] start a75-arrifana (render 84f8ad2b43bd)
+[21:19:15] taken off-zavial-point 37.5s, counts when the translation has its 45 programs
+[21:19:15] done off-zavial-point 37.5s (4/31)
+[21:19:15] 84f8ad2b43bd: 1 pictures of the guess count
+[21:19:15] start a75-arrifana-point (render 84f8ad2b43bd)
+[21:19:29] taken off-arrifana 50.6s, counts when the translation has its 45 programs
+[21:19:29] done off-arrifana 50.6s (5/31)
+[21:19:29] 84f8ad2b43bd: 1 pictures of the guess count
+[21:19:29] start a75-castelejo (render 84f8ad2b43bd)
+[21:19:31] taken off-tonel 51.5s, counts when the translation has its 45 programs
+[21:19:31] done off-tonel 51.5s (6/31)
+[21:19:31] 84f8ad2b43bd: 1 pictures of the guess count
+[21:19:31] start a75-tonel (render 84f8ad2b43bd)
+[21:19:34] done off-amado 28.9s (7/31)
+[21:19:34] start a75-zavial-point (render 84f8ad2b43bd)
+[21:19:36] done a75-arrifana-point 21s (8/31)
+[21:19:36] start a75-amado (render 84f8ad2b43bd)
+[21:19:42] done a75-castelejo 12.3s (9/31)
+[21:19:42] start a60-arrifana (render 84f8ad2b43bd)
+[21:19:47] done a75-arrifana 41.3s (10/31)
+[21:19:47] start a60-arrifana-point (render 84f8ad2b43bd)
+[21:19:59] done a75-zavial-point 25s (11/31)
+[21:19:59] start a60-castelejo (render 84f8ad2b43bd)
+[21:20:03] done a75-amado 26.4s (12/31)
+[21:20:03] start a60-tonel (render 84f8ad2b43bd)
+[21:20:09] done a60-arrifana-point 21.6s (13/31)
+[21:20:09] start a60-zavial-point (render 84f8ad2b43bd)
+[21:20:13] done a75-tonel 41.9s (14/31)
+[21:20:13] start a60-amado (render 84f8ad2b43bd)
+[21:20:14] done a60-castelejo 15.3s (15/31)
+[21:20:14] start a45-arrifana (render 84f8ad2b43bd)
+[21:20:22] done a60-arrifana 40.1s (16/31)
+[21:20:22] start a45-arrifana-point (render 84f8ad2b43bd)
+[21:20:31] done a60-zavial-point 22.3s (17/31)
+[21:20:31] start a45-castelejo (render 84f8ad2b43bd)
+[21:20:38] done a60-amado 25.4s (18/31)
+[21:20:38] start a45-tonel (render 84f8ad2b43bd)
+[21:20:41] done a45-arrifana-point 19.1s (19/31)
+[21:20:41] start a45-zavial-point (render 84f8ad2b43bd)
+[21:20:45] done a60-tonel 42.1s (20/31)
+[21:20:45] start a45-amado (render 84f8ad2b43bd)
+[21:20:45] done a45-castelejo 14.1s (21/31)
+[21:20:45] start a45o-arrifana (render 84f8ad2b43bd)
+[21:20:53] done a45-arrifana 38.7s (22/31)
+[21:21:04] done a45-zavial-point 23.3s (23/31)
+[21:21:06] start a45o-castelejo (render 84f8ad2b43bd)
+[21:21:09] done a45-amado 24.5s (24/31)
+[21:21:16] done a45-tonel 37.8s (25/31)
+[21:21:18] start a45o-zavial-point (render 84f8ad2b43bd)
+[21:21:21] done a45o-arrifana 35.4s (26/31)
+[21:21:22] start a45o-tonel (render 84f8ad2b43bd)
+[21:21:26] start a45o-arrifana-point (render 84f8ad2b43bd)
+[21:21:31] done a45o-castelejo 24.5s (27/31)
+[21:21:44] done a45o-zavial-point 26.8s (28/31)
+[21:21:45] done a45o-arrifana-point 18.8s (29/31)
+[21:21:45] start a45o-amado (render 84f8ad2b43bd)
+[21:21:57] done a45o-tonel 35.1s (30/31)
+[21:22:06] done a45o-amado 21.5s (31/31)
+[21:22:19] metrics.js: 30 pictures in 10.24 s: /Users/flo/surf-gpu-work/out/0102-camera-trial2/metrics.json
+[21:22:32] sheet.js: sheets in 11.3 s
+[21:22:32] films: every tenth frame kept, 90 removed
+[21:22:32] 31 of 31 ok in 250 s: /Users/flo/surf-gpu-work/out/0102-camera-trial2/results.json
