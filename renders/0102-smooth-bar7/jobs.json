@@ -1,0 +1,26 @@
+{
+ "note": "Smooth: the dotted line on the lip's back, strip's way8",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-one-strip-way8",
+   "keep": true,
+   "name": "auto-translate-0102-one-strip-way8"
+  },
+  {
+   "name": "way8",
+   "build": "origin/gpu/0102-one-strip-way8",
+   "route": "arrifana?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "hide": "riders,people,spray",
+   "out": "way8.png"
+  }
+ ]
+}

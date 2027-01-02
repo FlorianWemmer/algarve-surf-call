@@ -1,0 +1,338 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T19:58:42.917Z",
+ "finished": "2027-01-02T19:59:27.967Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "efaa69800eaa8f8d8eae92be78ab7425c6021fb2": {
+   "sha": "efaa69800eaa8f8d8eae92be78ab7425c6021fb2",
+   "names": [
+    "origin/gpu/0102-one-strip-way8"
+   ],
+   "dir": "research/lab/render/cache/wt/efaa69800eaa",
+   "base": "http://127.0.0.1:56734",
+   "build_s": null,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "auto-translate-0102-one-strip-way8",
+   "type": "translate",
+   "build": "origin/gpu/0102-one-strip-way8",
+   "sha": "efaa69800eaa8f8d8eae92be78ab7425c6021fb2",
+   "size": "390x844",
+   "raw": "only",
+   "out": "auto-translate-0102-one-strip-way8.json",
+   "ok": true,
+   "seconds": 33.2,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "auto-translate-0102-one-strip-way8.json"
+   ],
+   "sha256": "164e507e5f9a1dc0593ca0f7a7b3a996e1dc9773c8328a7aca4a8d03575d4b2c",
+   "committed_sha256": "1929221ffaa8bd0858448e494d79e81b73adb7e395edaeb3a744c874a63df38a",
+   "same_as_commit": false,
+   "source": "e8040b999aa74d55",
+   "committed_source": "4b56f93ffa8d0c80",
+   "programs": 60,
+   "added": 39,
+   "removed": 38,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 65",
+    "60 programs, 1113 parts, 998 KB"
+   ],
+   "wall_s": 33.4,
+   "waited_s": 0.4
+  },
+  {
+   "i": 1,
+   "name": "way8",
+   "type": "render",
+   "build": "origin/gpu/0102-one-strip-way8",
+   "sha": "efaa69800eaa8f8d8eae92be78ab7425c6021fb2",
+   "route": "arrifana?h=16&life=1&eye=front",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "hide": "riders,people,spray",
+   "raw": "only",
+   "out": "way8.png",
+   "ok": true,
+   "seconds": 5.7,
+   "exit": 0,
+   "files": [
+    "way8.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 1,
+    "out": "/Users/flo/surf-gpu-work/out/0102-smooth-bar7/way8.png",
+    "route": "arrifana?h=16&life=1&eye=front",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 1.8,
+    "frame_ms": 12.34,
+    "total_s": 1.8,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": "riders,people,spray",
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "score": 5.286748992292811,
+     "n": 80,
+     "top": 1.2287256717681885,
+     "x0": 0,
+     "way": -1,
+     "throwing": true,
+     "t0": 1132.899999999992,
+     "H": 2.286748992292811,
+     "P": 0.541361418687177,
+     "at": -5.1000000000080945,
+     "late": [
+      0.1999999999998181,
+      1.799999999998363
+     ],
+     "first": [
+      [
+       -36,
+       1.5
+      ],
+      [
+       -34,
+       1.5
+      ],
+      [
+       -32,
+       1.5
+      ],
+      [
+       -30,
+       1.5
+      ],
+      [
+       -28,
+       1.6
+      ],
+      [
+       -26,
+       1.6
+      ],
+      [
+       -24,
+       1.5
+      ],
+      [
+       -22,
+       1.4
+      ],
+      [
+       -20,
+       1.2
+      ],
+      [
+       -18,
+       1
+      ],
+      [
+       -16,
+       0.9
+      ],
+      [
+       -14,
+       0.7
+      ],
+      [
+       -12,
+       0.5
+      ],
+      [
+       -10,
+       0.4
+      ],
+      [
+       -8,
+       0.3
+      ],
+      [
+       -6,
+       0.2
+      ],
+      [
+       -4,
+       0.1
+      ],
+      [
+       -2,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       12,
+       0.1
+      ],
+      [
+       14,
+       0.1
+      ],
+      [
+       16,
+       0.1
+      ],
+      [
+       18,
+       0.2
+      ],
+      [
+       20,
+       0.2
+      ],
+      [
+       22,
+       0.3
+      ],
+      [
+       24,
+       0.4
+      ],
+      [
+       26,
+       0.4
+      ],
+      [
+       28,
+       0.5
+      ],
+      [
+       30,
+       0.6
+      ],
+      [
+       32,
+       0.8
+      ]
+     ],
+     "z0": -53.553180860933004,
+     "face": 1.86,
+     "period": 14.2,
+     "sun": [
+      -0.41452973554803496,
+      0.22835087011065572,
+      -0.8809205290298227
+     ],
+     "wind": 0.6857142857142857
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 5.7,
+   "waited_s": 20.8
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 1.4
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 9.7
+  }
+ }
+}

@@ -1,0 +1,4 @@
+{"about":{"what":"numbers per picture, defined at the top of research/lab/render/metrics.js","version":1,"edge":5,"seen":2.3,"against":null,"pictures":1,"seconds":0.54},
+"pictures":{
+"way8.png":{"from":"raw","build":"origin/gpu/0102-one-strip-way8","route":"arrifana?h=16&life=1&eye=front","size":"390x844","clock":"2026-12-31T16:00","at":0.5,"hide":"riders,people,spray","w":679,"h":1471,"pixels":"5ef5d29e3700f0ee","L50":52.84,"L95":77.14,"L5":28.43,"lab":[54.04,-4,-3.55],"C":6.68,"Y":0.26013,"white80":0.00448,"white70":0.26872,"step":0.8463,"edge":7.587,"edge_share":0.02233,"stripe":0.6599,"stripe_v":1.6114,"aniso":0.41,"sd5":1.3277,"hp3":0.838}
+}}

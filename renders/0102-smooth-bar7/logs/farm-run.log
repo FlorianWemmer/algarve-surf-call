@@ -1,0 +1,15 @@
+[19:58:43] 2 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-smooth-bar7
+[19:58:43] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:58:43] start auto-translate-0102-one-strip-way8 (translate efaa69800eaa)
+[19:58:48] auto-translate-0102-one-strip-way8: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:58:53] start way8 (render efaa69800eaa)
+[19:59:03] auto-translate-0102-one-strip-way8: pictures go on with a guess of 65 programs, each is checked against the translation
+[19:59:03] not yet: way8 lacks a shader of the guess, taken again
+[19:59:03] start way8 (render efaa69800eaa)
+[19:59:09] taken way8 5.7s, counts when the translation has its 44 programs
+[19:59:16] done auto-translate-0102-one-strip-way8 33.2s (1/2) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:59:16] done way8 5.7s (2/2)
+[19:59:16] efaa69800eaa: 1 pictures of the guess count
+[19:59:18] metrics.js: 1 pictures in 0.54 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar7/metrics.json
+[19:59:27] sheet.js: sheets in 8.6 s
+[19:59:27] 2 of 2 ok in 45 s: /Users/flo/surf-gpu-work/out/0102-smooth-bar7/results.json
