@@ -1031,7 +1031,11 @@ function drawHour() {
   const rest = () => { if (S.view === 'beach') { drawMap(); drawTable(); drawScene(); } };
   clearTimeout(resting);
   if (sliding) { drawScene(); resting = setTimeout(rest, 120); }
-  else if (drag?.on) resting = setTimeout(rest, 90); else if (swift) requestAnimationFrame(() => { resting = setTimeout(rest); }); else rest();
+  else if (drag?.on) resting = setTimeout(rest, 90); else if (swift) {
+    // The hours belong to the first picture of an opened page, or its card grows right after
+    if (!shown) drawScene();
+    requestAnimationFrame(() => { resting = setTimeout(rest); });
+  } else rest();
 }
 let resting = 0;
 function markHour() {
