@@ -1280,7 +1280,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float form = (pass.x*peak + pass.y*.18*(2.*p2-1.) + pass.z*.05*peak*(4.*p2-3.))/1.05;
   float gathered=(1.-smoothstep(200.,420.,d-bank))*(1.-smoothstep(.3,1.2,stepAngle));
   // Place before the nearest crest and the age of its throw there: one outline from swell to white water.
-  float rate=k*incidence.y, near=6.2831853*floor(phase/6.2831853+.5), off=phase-near, tall=max(.1,2.*a);
+  float rate=k*incidence.y, near=6.2831853*floor(phase/6.2831853+.5), off=phase-near, tall=max(.1,2.07*a);
   float place=(pass.x*travel*slope*incidence.y-off/rate)/tall;
   vec3 throwing=throwRun(x,near);
   // Up to .40 a wave crumbles, from .45 on a lip flies.
@@ -1292,8 +1292,9 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   // Out in deeper water the same wave is longer for its height (solitary wave).
   place/=pow(1.+.0195*max(0.,d-bank)/max(.1,face),1.5);
   float crestHeight=outlineHeight(place,born,hard)*(1.-smoothstep(2.2,3.14,abs(off)));
-  form=mix(form,2.*crestHeight-.5,gathered);
-  level=2.*a*gathered*crestHeight;
+  // The crest stands 1.5 a over still water, the trough lies .57 a under it: a steep wave draws the water ahead of it down.
+  form=mix(form,2.07*crestHeight-.57,gathered);
+  level=2.07*a*gathered*crestHeight;
   float y=a*form;
   if(sideAmp>0.) y=y*sqrt(1.-sideAmp*sideAmp)+a*sideAmp*sidePass*cos(sidePhase);
   float z = -d + pass.x*travel*slope*incidence.y;
