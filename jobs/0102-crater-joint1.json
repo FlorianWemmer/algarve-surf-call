@@ -1,0 +1,201 @@
+{
+ "note": "Crater: the joint version in one go: strip 26872414, net 3.2, power's law, foam's landing white, main e25751f6",
+ "jobs": [
+  {
+   "name": "arrifana-side",
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "body/arrifana-side.png"
+  },
+  {
+   "name": "arrifana-front",
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "body/arrifana-front.png"
+  },
+  {
+   "name": "zavial-side",
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "body/zavial-side.png"
+  },
+  {
+   "name": "zavial-front",
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "body/zavial-front.png"
+  },
+  {
+   "name": "tonel-side",
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "body/tonel-side.png"
+  },
+  {
+   "name": "tonel-front",
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "body/tonel-front.png"
+  },
+  {
+   "name": "zavial-back",
+   "build": "origin/gpu/0102-one-body-meas",
+   "route": "zavial-point?h=15&life=1&eye=back",
+   "clock": "2027-01-01T15:00",
+   "at": -0.6,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 40,
+    "step": 80,
+    "keep": true
+   },
+   "out": "body/zavial-back.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "cross-side",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=30,2.6,6,16,0.8,0,46",
+   "at": 3.0,
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "out": "meet/cross-side.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "cross-front",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "at": 3.0,
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "out": "meet/cross-front.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bordeira-22",
+   "route": "bordeira?h=11&life=1&hold=22,1&cam=25,3.2,10,25,0.6,-8,50",
+   "at": 3.3,
+   "film": {
+    "frames": 40,
+    "step": 66.667,
+    "keep": true
+   },
+   "out": "meet/bordeira-22.png",
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "bordeira-76e",
+   "route": "bordeira?h=11&life=1&hold=76,1&cam=10,3.2,14,10,0.6,-8,45",
+   "at": -0.5,
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   },
+   "out": "meet/bordeira-76e.png",
+   "hide": "riders,people"
+  },
+  {
+   "type": "check",
+   "name": "check",
+   "build": "origin/gpu/0102-one-body-next2"
+  }
+ ]
+}
