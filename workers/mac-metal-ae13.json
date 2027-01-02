@@ -2,35 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:20:21Z",
+ "beat": "2027-01-02T12:20:54Z",
  "free_gb": 193,
- "gpu_now": 63,
- "gpu_10min": 39,
+ "gpu_now": 28,
+ "gpu_10min": 40,
  "hold": null,
  "running": [
-  {
-   "id": "0102-closeout-above4",
-   "since": "2027-01-02T12:18:39Z",
-   "stage": "commit",
-   "done": 11,
-   "total": 11,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-closeout-check4",
-   "since": "2027-01-02T12:18:39Z",
-   "stage": "commit",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-closeout-gate4",
    "since": "2027-01-02T12:18:39Z",
    "stage": "pictures",
-   "done": 51,
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -38,8 +20,8 @@
   {
    "id": "0102-crater-ridge2",
    "since": "2027-01-02T12:18:41Z",
-   "stage": "pictures",
-   "done": 4,
+   "stage": "commit",
+   "done": 6,
    "total": 6,
    "large": false,
    "exclusive": false
@@ -47,13 +29,33 @@
   {
    "id": "0102-critic-probe",
    "since": "2027-01-02T12:18:42Z",
+   "stage": "commit",
+   "done": 4,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-closeout-reel",
+   "since": "2027-01-02T12:20:45Z",
    "stage": "pictures",
    "done": 0,
-   "total": 4,
+   "total": 7,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-closeout-above4",
+   "up": 5,
+   "parts": 39
+  },
+  {
+   "id": "0102-closeout-check4",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
