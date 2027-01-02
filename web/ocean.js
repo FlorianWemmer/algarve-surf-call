@@ -2746,6 +2746,8 @@ float veil(vec3 way,float haze){
   return mix(1.,mix(once,1.,.4),(1.-haze)*(1.-sceneTint[8].x)*smoothstep(-.02,.09,sceneTint[8].y));
 }
 float regionalAir() { return 1.-smoothstep(1450.,6000.,cameraPosition.y); }
+// The mirror camera hangs upside down. Its height tells nothing: in a trough the film is below the mean sea too.
+bool inMirror() { return viewMatrix[1][1]<0.; }
 // Haze of three exponential layers: aerosol 1200 m deep, air 8000 m, salt thrown up by the surf 14 m.
 vec3 air(vec3 colour, vec3 point, float weight) {
   vec3 path = cameraPosition-point;
@@ -2755,8 +2757,8 @@ vec3 air(vec3 colour, vec3 point, float weight) {
   vec3 dz=max(vec3(.001),abs(eye-ground)/scale);
   vec3 density=exp(-min(eye,ground)/scale)*(1.-exp(-dz))/dz;
   float haze=1.-exp(-range*dot(density,vec3(mix(.20,.34,sceneTint[8].x)/1200.,.00001356,1./2800.)));
-  // Below the sea it is the mirror camera: its picture is dimmed once, when the water is shaded.
-  vec3 tint=cameraPosition.y<0. ? vec3(1.) : sceneTint[0];
+  // The mirror picture is dimmed once, when the water is shaded.
+  vec3 tint=inMirror() ? vec3(1.) : sceneTint[0];
   return mix(colour,farLight(-path)*veil(-path,haze),weight*haze)*tint;
 }`;
 
@@ -5567,7 +5569,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         colour*=mix(mix(mix(.86,1.,slate),.80,levelness),.92,sand);
         colour*=daylight((vec3(.49,.53,.59)+.24*up)*sceneTint[6]*mix(1.,.70+.14*up,sceneTint[8].x),vec3(.76,.65,.52),direct,n.y,mix(mix(.40,.25,cliff),.12,plants),dot(n,sunDir));
         float glossy=wet*max(cliff,stone)*(1.-sand);
-        if(glossy>.02 && cameraPosition.y>0.){
+        if(glossy>.02 && !inMirror()){
           vec3 gaze=normalize(cameraPosition-point), ray=reflect(-gaze,n);
           float facing=max(.02,dot(n,gaze)), rim=clamp(1.-facing,0.,1.), fresnel=.02+.98*rim*rim*rim*rim*rim, h=max(0.,ray.y);
           vec3 glance=mix(mix(horizonLight(ray),sceneTint[3],1.-exp(-8.5*h)),sceneTint[4],1.-exp(-16.*h*h));
@@ -5579,7 +5581,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
                   *3.14*sceneTint[5]*vec3(.76,.65,.52)*directSun*open*glossy;
         }
         float soaked=sand*max(damp,residual/.56)*(1.-smoothstep(0.,.03,-point.y));
-        if(soaked>.01 && cameraPosition.y>0.){
+        if(soaked>.01 && !inMirror()){
           vec3 gaze=(cameraPosition-point)/eyeRange;
           vec2 slow=vec2(.0011,.0046), patchy=vec2(.013,.031);
           float glaze=1.-smoothstep(-.05,.32,mark+.22*(textureGrad(grain,bed.xz*slow+.15,dx.xz*slow,dy.xz*slow).r-.5));
@@ -5622,7 +5624,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           float streak=min(6.,lobe*seen*turned*nl)*3.14*directSun*open*soaked*mix(.2,1.,glaze);
           colour=sqrt(colour*colour+.55*(1.-exp(-streak/.55))*sceneTint[5]*sceneTint[5]*vec3(1.,.90,.76));
         }
-        if(cameraPosition.y>0. && cameraPosition.y<320. && point.y>.2 && bed.y<4.6 && up>.93){
+        if(!inMirror() && cameraPosition.y<320. && point.y>.2 && bed.y<4.6 && up>.93){
           for(int first=0;first<${beachCapacity};first+=${partySize}){
             // Each figure: foot position in xyz, height in w, 0 when unused. The first one stands for its group.
             vec4 start=figures[first];
@@ -5655,8 +5657,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
           colour*=1.-.44*mask.g;
         #endif
         vec3 eye=normalize(cameraPosition-point);
-        if (cameraPosition.y>0. && sand>.01 && point.y<1.6) colour=shallows(colour,point,eye,tilt,sand*(1.-smoothstep(.75,1.6,point.y)),open);
-        if (cameraPosition.y<0. && point.y<0.) discard;
+        if (!inMirror() && sand>.01 && point.y<1.6) colour=shallows(colour,point,eye,tilt,sand*(1.-smoothstep(.75,1.6,point.y)),open);
+        if (inMirror() && point.y<0.) discard;
         gl_FragColor=vec4(air(colour,point,1.),1.);
       }`
   }));
@@ -6326,9 +6328,9 @@ function makeRider(T,scene,sea,camera,volume) {
       uniform float sinking;
       uniform highp sampler2D shoreDepth;
       void main(){
-        if (cameraPosition.y<0.) {
+        if (inMirror()) {
           if(level<0.) discard;
-          // A camera below the water is the mirror pass. Its figure target has twice the resolution of the cliff depth.
+          // The figure target has twice the resolution of the cliff depth.
           float cliff=texelFetch(shoreDepth,ivec2(gl_FragCoord.xy*.5),0).r;
           if(gl_FragCoord.z>cliff) discard;
         }
@@ -6426,7 +6428,7 @@ function makeRider(T,scene,sea,camera,volume) {
         c+=sceneTint[6]*vec3(.62,.78,.94)*cloth*(.17*edge+.035*sky*sky*(.4+1.2*folds.b))*hollow;
         float wetness=max(.22*cloth*near*smoothstep(.40,.90,folds.b),max(.9*moist,skin*near*(.05+.07*folds.g)));
         c+=sceneTint[5]*vec3(1.,.94,.81)*lit*((.08+.64*gloss*mix(1.,.34,cloth))*glint+.55*wetness*pow(max(0.,dot(reflect(-v,n),sunDir)),12.));
-        if(cameraPosition.y<0.) {
+        if(inMirror()) {
           // Mirror: red, green and blue merged, and depth d/(d+32 m) in blue. The water shader unpacks it.
           gl_FragColor=vec4(c.r,mix(c.g,c.b,.17),1./(1.+32.*gl_FragCoord.w),1.);
         } else if(sinking>0.) {
