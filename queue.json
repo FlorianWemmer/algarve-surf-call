@@ -1,50 +1,19 @@
 {
- "updated": "2027-01-02T16:56:21Z",
+ "updated": "2027-01-02T16:56:56Z",
  "disk_free_gb": 158,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:56:21Z",
+   "beat": "2027-01-02T16:56:56Z",
    "free_gb": 158,
-   "gpu_now": 19,
-   "gpu_10min": 36,
+   "gpu_now": 0,
+   "gpu_10min": 35,
    "hold": "PAUSE: update of farm.py, about two minutes"
   }
  ],
- "running": [
-  {
-   "id": "0102-crater-fold1",
-   "since": "2027-01-02T16:53:18Z",
-   "stage": "checks",
-   "done": 3,
-   "total": 3,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-trystrip2",
-   "since": "2027-01-02T16:54:39Z",
-   "stage": "commit",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-white-big2",
-   "since": "2027-01-02T16:55:37Z",
-   "stage": "pictures",
-   "done": 9,
-   "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [
   {
    "id": "000-0102-veil-time",
@@ -56,24 +25,23 @@
    "needs": [
     "metal"
    ]
+  },
+  {
+   "id": "0102-strip-holes13",
+   "kind": "pictures",
+   "total": 28,
+   "pictures": 26,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
   }
  ],
  "uploading": [
   {
-   "id": "0102-smooth-rows1",
-   "up": 38,
-   "parts": 68,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-white-endlook",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-meet1",
-   "up": 0,
+   "up": 6,
    "parts": 8,
    "worker": "mac-metal-ae13"
   },
@@ -750,9 +718,27 @@
    "worker": "mac-metal-ae13"
   },
   {
+   "id": "0102-crater-trystrip2",
+   "up": 0,
+   "parts": 24,
+   "worker": "mac-metal-ae13"
+  },
+  {
    "id": "0102-smooth-foot2",
    "up": 0,
    "parts": 13,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-white-big2",
+   "up": 0,
+   "parts": 41,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-crater-fold1",
+   "up": 0,
+   "parts": 5,
    "worker": "mac-metal-ae13"
   },
   {
@@ -763,6 +749,42 @@
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T16:56:48Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 70,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s",
+   "failed": null,
+   "parts": 41,
+   "uploaded": false,
+   "id": "0102-white-big2"
+  },
+  {
+   "at": "2027-01-02T16:56:47Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 209,
+   "ok": 3,
+   "total": 3,
+   "result": "3/3 ok, JOBS 5, adapter apple/metal-3, render mean 15.2 s; check: gpu/0102-one-body-next4 ok",
+   "failed": null,
+   "parts": 5,
+   "uploaded": false,
+   "id": "0102-crater-fold1"
+  },
+  {
+   "at": "2027-01-02T16:56:26Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 107,
+   "ok": 7,
+   "total": 7,
+   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 21.6 s",
+   "failed": null,
+   "parts": 24,
+   "uploaded": false,
+   "id": "0102-crater-trystrip2"
+  },
   {
    "at": "2027-01-02T16:56:19Z",
    "worker": "mac-metal-ae13",
@@ -1210,43 +1232,6 @@
    "parts": 1,
    "uploaded": false,
    "id": "0102-crater-bars2"
-  },
-  {
-   "at": "2027-01-02T16:37:13Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 93,
-   "ok": 5,
-   "total": 5,
-   "result": "5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": false,
-   "id": "0102-crater-bars1"
-  },
-  {
-   "at": "2027-01-02T16:36:58Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 87,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "85c3721f8d352ee1e5bcb7d41d20f89d0119b902",
-   "id": "000-0102-strip-57"
-  },
-  {
-   "at": "2027-01-02T16:36:33Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 302,
-   "ok": 15,
-   "total": 15,
-   "result": "15/15 ok, JOBS 5, adapter apple/metal-3, render mean 14.4 s; check: gpu/0102-smooth-foot ok",
-   "failed": null,
-   "parts": 26,
-   "uploaded": false,
-   "id": "0102-smooth-foot1"
   }
  ]
 }

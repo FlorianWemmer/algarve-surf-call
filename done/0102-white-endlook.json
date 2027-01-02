@@ -7,5 +7,6 @@
  "result": "FAILED, see FAILED.txt",
  "failed": "run.js rc=2, no results.json: run.js: unknown build: 134d22136ba13d53761a8b1ee661a2a89ff4624a",
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "dcdf79e634385756984ba52936e0cec00b907913"
 }

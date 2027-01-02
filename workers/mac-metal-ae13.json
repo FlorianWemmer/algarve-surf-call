@@ -2,54 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T16:56:21Z",
+ "beat": "2027-01-02T16:56:56Z",
  "free_gb": 158,
- "gpu_now": 19,
- "gpu_10min": 36,
+ "gpu_now": 0,
+ "gpu_10min": 35,
  "hold": "PAUSE: update of farm.py, about two minutes",
- "running": [
-  {
-   "id": "0102-crater-fold1",
-   "since": "2027-01-02T16:53:18Z",
-   "stage": "checks",
-   "done": 3,
-   "total": 3,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-trystrip2",
-   "since": "2027-01-02T16:54:39Z",
-   "stage": "commit",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-big2",
-   "since": "2027-01-02T16:55:37Z",
-   "stage": "pictures",
-   "done": 9,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
   {
-   "id": "0102-smooth-rows1",
-   "up": 38,
-   "parts": 68
-  },
-  {
-   "id": "0102-white-endlook",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-crater-meet1",
-   "up": 0,
+   "up": 6,
    "parts": 8
   },
   {
@@ -613,9 +575,24 @@
    "parts": 20
   },
   {
+   "id": "0102-crater-trystrip2",
+   "up": 0,
+   "parts": 24
+  },
+  {
    "id": "0102-smooth-foot2",
    "up": 0,
    "parts": 13
+  },
+  {
+   "id": "0102-white-big2",
+   "up": 0,
+   "parts": 41
+  },
+  {
+   "id": "0102-crater-fold1",
+   "up": 0,
+   "parts": 5
   },
   {
    "id": "c2-check",
