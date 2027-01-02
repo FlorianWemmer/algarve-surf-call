@@ -4845,8 +4845,12 @@ void main(){
   fresnel=max(fresnel,mix(mix(fresnel,levelFresnel,calm),.021+.979*pow(1.-clamp(dot(plane,v),0.,1.),5.*exp(-2.69*faceSigma))
     /(1.+22.7*faceSigma*sqrt(faceSigma)),faceShare));
 #endif
-  float glow = smoothstep(-.14,.62,world.y/max(.1,face))*smoothstep(.05,.5,face);
-  glow = mix(.24,glow,resolved*(1.-.46*offshore));
+  // Deep water sends up the same light under a crest as under a trough: it is metres deep under both. Made lighter
+  // by the height of the swell, the backs of unbroken swells stood as mint ribbons on the sea, also seen straight
+  // down (cinema critic, 1 Jan 2027: phone-00, 04, 08, 09, desk-00, 04; from above at Zavial 17.5 L* over the sea
+  // round it). Light that crosses a thin crest is counted where it gets through: the thin top and the face's
+  // daylight below. The level the far sea always had.
+  float glow=.24;
   // Blue-grey Atlantic water, brighter where the light crosses a thin crest or a cloud of
   // bubbles. In photos from the sand and the cliffs of these beaches its hue is 237 to 276
   // degrees in CIELAB. Greener than that it turns teal under this sky.
@@ -4914,8 +4918,25 @@ void main(){
   // Under cloud the water is lit evenly from above and looks greyer.
   // That holds for the water itself, not for sand seen through it.
   body *= mix(mix(vec3(1.10,.92,.96),vec3(1.16,1.10,1.12),directSun),vec3(1.),transmission);
+  // The water's own light does not change with the way a swell leans: under a back, a crest and a trough the eye's
+  // ray, bent into the water, goes down into metres of the same deep water. Lit from the shore side whatever the view
+  // and the sun, the back of every swell seen from above was a dark band 7 to 10 L* under the sea round it, and the
+  // foot and the hidden sky below took it further (Florian, 1 Jan 2027: "harsh black lines"; Mac 007cy, gpu/aerial-diag).
+  // What photos from the sand show, a face lighter by its lean toward the eye and darker by the wave's body it looks
+  // into (below), holds where that ray runs across the wave and meets the light its water scatters sideways, or the
+  // dark of its body: from the sand, the cliff or a drone low over the water, not from above, where it runs down.
+  // So the swell's lean counts on the face and as far as the ray runs across rather than down. The chop keeps its own.
+#ifndef JET
+  vec3 eyeInto=refract(-v,plane,.75);
+  float frontSide=smoothstep(-.03,.03,swellNormal.z), across=smoothstep(.35,1.,length(eyeInto.xz)/max(.05,-eyeInto.y));
+  vec3 leant=normalize(n+vec3(0.,1.,0.)-normalize(mix(vec3(0.,1.,0.),swellNormal,resolved)));
+  leant=normalize(mix(leant,n,frontSide*across));
+  body *= mix(.74 + .3*leant.y + .35*leant.z,
+              1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore);
+#else
   body *= mix(.74 + .3*n.y + .35*n.z,
               1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore);
+#endif
   // Approximate the face as a wedge below the unbroken crest. At
   // phase zero the height harmonics peak at (1+.18+.05)/2.1.
   // Tint the transmitted lobe before Fresnel, leaving reflections intact.
@@ -4960,10 +4981,21 @@ void main(){
   // 5 to 16, where the flat sea beside it mirrors the sky. Here it was blue, hue 240. As light as
   // the blue it replaces: less blue only made it lighter. With a fourth of the blue taken, Amado's
   // face under the low sun of 16:30 went a muddy olive.
-  body=mix(body,body*mix(vec3(1.07,.965,.80),vec3(1.11,.955,.75),height0)*mix(.96,1.04,streaks)+rimLight*through*mix(.96,1.04,streaks),wall);
+  // On the side of the wave that faces the shore. The back of a swell is as steep as a low face (wallSlope reads
+  // the slope either way), but it is no face: in its colour and its light through the crest it drew a green band
+  // along every swell seen from behind or above (desk-00, phone-04).
+  body=mix(body,body*mix(vec3(1.07,.965,.80),vec3(1.11,.955,.75),height0)*mix(.96,1.04,streaks)+rimLight*through*mix(.96,1.04,streaks),wall*frontSide);
   // The thin top of every wave lets the sky through, also where it is not steep yet: without it
   // the crest of a face lit from the front stood as a dark knife against the bright sea behind.
-  body+=rimLight*through*(1.-wall)*smoothstep(.6,.95,height0)*smoothstep(.3,.9,H);
+  // Only where the eye's ray, bent into the water, runs flat enough to leave through the far side before it sinks
+  // under the trough: flatter than that side falls, at most some 1.5 k H over the shelf (a peaked crest, twice a
+  // sine's slope). Seen from above the ray goes down into deep water and nothing comes through it: there the top
+  // drew a pale line along every swell.
+  vec3 seenInto=refract(-v,plane,.75);
+  vec2 acrossCrest=incidence.xy*inversesqrt(max(dot(incidence.xy,incidence.xy),1.e-6));
+  float run=abs(dot(seenInto.xz,acrossCrest)), drop=max(0.,-seenInto.y);
+  float viewThrough=1.-smoothstep(.5,1.,drop/max(1.e-4,run*clamp(1.5*k*H,.02,.58)));
+  body+=rimLight*through*(1.-wall)*smoothstep(.6,.95,height0)*smoothstep(.3,.9,H)*viewThrough*frontSide;
 #endif
 #ifndef JET
   // Against a low sun the upper part of every swell glows: light enters its back and leaves
@@ -5101,7 +5133,9 @@ void main(){
   // as that sea, it read as a lit panel). By the smooth normal: by the rippled one each ripple flipped it
   // and the crest drew a hard edge. Multiplied with each other, the face at Amado against the sun went
   // black (L* 9 on a frozen frame, face to sky .13 where photos give about .28).
-  body*=min(min(1.-hidden,1.-.5*tube.y),min(1.-.28*wall*(1.-height0),1.-.35*smoothstep(.05,.6,swellNormal.z)*smoothstep(.12,.55,H)))
+  // The foot a wall hides the sky from is a face's: wallSlope reads the slope either way, and the back's lower half
+  // was shaded as if a wall stood over it. The body a face looks into, as far as the eye's ray runs across (above).
+  body*=min(min(1.-hidden,1.-.5*tube.y),min(1.-.28*wall*frontSide*(1.-height0),1.-.35*smoothstep(.05,.6,swellNormal.z)*smoothstep(.12,.55,H)*across))
     *mix(vec3(1.),vec3(.68,1.,.98),tube.y);
 #endif
   // Reflected and scattered light add up as energy. Mixing the display
@@ -5203,7 +5237,7 @@ void main(){
   // Right into the sun that sky is the sun's own glare, which a face turned to the eye does not pass on (the
   // sun's light through the crest is above): none of it there.
   inner=sqrt(inner*inner+behindLight*behindLight*vec3(.88,.88,.88)*waterPassed(waterCrossed/.6,waterScatter)
-    *max(0.,8.7*waterPhase(forward)-.59)*faceShare*max(0.,1.-tube.y)*smoothstep(.05,.3,dot(v,swellNormal))*(1.-intoSun));
+    *max(0.,8.7*waterPhase(forward)-.59)*faceShare*frontSide*max(0.,1.-tube.y)*smoothstep(.05,.3,dot(v,swellNormal))*(1.-intoSun));
   // Water before a face mirrors the face, not the low sky behind it: a reflected ray that passes under
   // the crest it heads for meets the wall. Rough water spreads the rays by about spreadY. The same
   // distance to the crest as the riders' reflections; kept off the crest itself, where one pixel went
