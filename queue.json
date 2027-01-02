@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T10:28:09Z",
- "disk_free_gb": 113,
+ "updated": "2027-01-02T10:28:44Z",
+ "disk_free_gb": 112,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:28:09Z",
-   "free_gb": 113,
-   "gpu_now": 48,
-   "gpu_10min": 41,
+   "beat": "2027-01-02T10:28:44Z",
+   "free_gb": 112,
+   "gpu_now": 69,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
@@ -18,18 +18,8 @@
    "id": "0102-wedge-films",
    "since": "2027-01-02T10:24:01Z",
    "stage": "pictures",
-   "done": 41,
+   "done": 43,
    "total": 43,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-wedge-labs",
-   "since": "2027-01-02T10:24:01Z",
-   "stage": "pictures",
-   "done": 26,
-   "total": 31,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -48,7 +38,7 @@
    "id": "0102-lip-base-lab",
    "since": "2027-01-02T10:27:17Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 4,
    "large": false,
    "exclusive": false,
@@ -58,7 +48,7 @@
    "id": "0102-wedge-labs2",
    "since": "2027-01-02T10:28:03Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 51,
    "large": false,
    "exclusive": false,
@@ -68,6 +58,19 @@
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T10:28:19Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 258,
+   "ok": 23,
+   "total": 31,
+   "result": "23/31 ok, JOBS 6, adapter apple/metal-3",
+   "failed": "run.js rc=1 (results.json written; see logs/)",
+   "parts": 2,
+   "uploaded": true,
+   "commit": "e8e47acc44b79e4c3044771310a9e95c583acc31",
+   "id": "0102-wedge-labs"
+  },
   {
    "at": "2027-01-02T10:27:33Z",
    "worker": "mac-metal-ae13",
@@ -574,19 +577,6 @@
    "uploaded": true,
    "commit": "58d829b380574341b213d9c5e88a188db219aab9",
    "id": "000-0-1-0040-critic-mid"
-  },
-  {
-   "at": "2027-01-02T00:38:09Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 217,
-   "ok": 12,
-   "total": 12,
-   "result": "12/12 ok, JOBS 6, adapter apple/metal-3, render mean 22.9 s",
-   "failed": null,
-   "parts": 23,
-   "uploaded": true,
-   "commit": "dc82c0428e5b9effce416771b07b0a1fa47e23d0",
-   "id": "000-2325-aerial-v2-film"
   }
  ]
 }
