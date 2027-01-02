@@ -1,0 +1,173 @@
+{
+ "note": "Strip: how far the last column leans on its neighbour, two strengths, Arrifana and Carrapateira phone",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tpan-c",
+   "build": "origin/gpu/0102-one-strip-pan-c",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tgapc",
+   "build": "origin/gpu/0102-one-strip-gapc",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tpan-d",
+   "build": "origin/gpu/0102-one-strip-pan-d",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tgapd",
+   "build": "origin/gpu/0102-one-strip-gapd",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-pan-c",
+   "hide": "riders,people",
+   "name": "arr-page-c",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 3.45,
+   "film": {
+    "frames": 10,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-page-c.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-pan-c",
+   "hide": "riders,people",
+   "name": "carra-page-c",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/carra-page-c.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-gapc",
+   "hide": "sky,land,heap,spray,riders,people",
+   "name": "arr-gap-c",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 3.45,
+   "film": {
+    "frames": 10,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-gap-c.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-gapc",
+   "hide": "sky,land,heap,spray,riders,people",
+   "name": "carra-gap-c",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/carra-gap-c.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-pan-d",
+   "hide": "riders,people",
+   "name": "arr-page-d",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 3.45,
+   "film": {
+    "frames": 10,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-page-d.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-pan-d",
+   "hide": "riders,people",
+   "name": "carra-page-d",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/carra-page-d.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-gapd",
+   "hide": "sky,land,heap,spray,riders,people",
+   "name": "arr-gap-d",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 3.45,
+   "film": {
+    "frames": 10,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-gap-d.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "build": "origin/gpu/0102-one-strip-gapd",
+   "hide": "sky,land,heap,spray,riders,people",
+   "name": "carra-gap-d",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/carra-gap-d.png"
+  }
+ ]
+}
