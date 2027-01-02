@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T11:44:07Z",
- "disk_free_gb": 200,
+ "updated": "2027-01-02T11:44:40Z",
+ "disk_free_gb": 199,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T11:44:07Z",
-   "free_gb": 200,
-   "gpu_now": 92,
-   "gpu_10min": 56,
+   "beat": "2027-01-02T11:44:40Z",
+   "free_gb": 199,
+   "gpu_now": 64,
+   "gpu_10min": 57,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-closeout-wavecheck1",
-   "since": "2027-01-02T11:39:11Z",
-   "stage": "wavecheck",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-shots",
    "since": "2027-01-02T11:39:11Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 5,
    "total": 11,
    "large": false,
    "exclusive": false,
@@ -38,7 +28,7 @@
    "id": "0102-camera-try5",
    "since": "2027-01-02T11:39:18Z",
    "stage": "pictures",
-   "done": 20,
+   "done": 25,
    "total": 26,
    "large": false,
    "exclusive": false,
@@ -104,6 +94,19 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T11:44:25Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 313,
+   "ok": 0,
+   "total": 0,
+   "result": "wavecheck, 7 cases",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "e7838931588223ee9fdbff8d5a943d68b9833e0a",
+   "id": "0102-closeout-wavecheck1"
+  },
   {
    "at": "2027-01-02T11:41:51Z",
    "worker": "mac-metal-ae13",
@@ -610,19 +613,6 @@
    "uploaded": true,
    "commit": "58daac4cf0ca1f1a709e4a5a976489ec06fd8147",
    "id": "0102-crater-curb"
-  },
-  {
-   "at": "2027-01-02T10:59:26Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 64,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 6, adapter apple/metal-3, render mean 17.5 s",
-   "failed": null,
-   "parts": 8,
-   "uploaded": true,
-   "commit": "8a0ba04814cbb509bf8b7b5c2a3287ce44aa7ca9",
-   "id": "0102-lip-z37"
   }
  ]
 }
