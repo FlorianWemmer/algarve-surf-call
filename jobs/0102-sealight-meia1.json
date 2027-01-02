@@ -1,0 +1,66 @@
+{
+ "note": "What makes shallow water bright under cloud",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-sealight-t40",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t40",
+   "name": "meia-t0",
+   "route": "meia-praia?d=2027-01-03&h=12&trial=0",
+   "clock": "2027-01-03T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "meia/t0.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t40",
+   "name": "meia-t200",
+   "route": "meia-praia?d=2027-01-03&h=12&trial=200",
+   "clock": "2027-01-03T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "meia/t200.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t40",
+   "name": "meia-t201",
+   "route": "meia-praia?d=2027-01-03&h=12&trial=201",
+   "clock": "2027-01-03T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "meia/t201.png"
+  },
+  {
+   "build": "origin/gpu/0102-sealight-t40",
+   "name": "meia-t202",
+   "route": "meia-praia?d=2027-01-03&h=12&trial=202",
+   "clock": "2027-01-03T12:00",
+   "at": -1,
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "frames": 2,
+   "step": 400,
+   "out": "meia/t202.png"
+  }
+ ]
+}
