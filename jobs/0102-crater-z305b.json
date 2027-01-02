@@ -1,0 +1,41 @@
+{
+ "note": "Crater: does the wave before Zavial 306 throw, ours and main",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas4",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T09:00",
+   "name": "z305b",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=-10,2.6,-8,2,0.8,-27,50",
+   "at": -12.4,
+   "out": "n4/z305b.png",
+   "film": {
+    "frames": 36,
+    "step": 120,
+    "keep": true
+   },
+   "hide": "riders,people"
+  },
+  {
+   "build": "origin/gpu/0102-crater-now-main",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T09:00",
+   "name": "main-z305b",
+   "route": "zavial-point?h=9&life=1&fix=306,0,1,4530.4,1.6&cam=-10,2.6,-8,2,0.8,-27,50",
+   "at": -12.4,
+   "out": "main/z305b.png",
+   "film": {
+    "frames": 36,
+    "step": 120,
+    "keep": true
+   },
+   "hide": "riders,people"
+  }
+ ]
+}
