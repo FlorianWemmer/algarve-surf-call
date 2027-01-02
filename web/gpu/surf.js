@@ -296,12 +296,13 @@ const WIDE=${whiteClimb.over}; const TORN=${whiteClimb.torn};
 @group(0) @binding(5) var soft:sampler;
 // The columns of the breaking wave, crestColumns of web/ocean.js.
 @group(0) @binding(6) var crests:texture_2d<f32>;
-// How much of a lip is still in the air over this place along the crest.
-fn flying(x:f32)->f32{
+// Over this place along the crest: how much of a lip is still in the air, and how much of one has landed within the last second.
+fn lipOver(x:f32)->vec2f{
   let v=x/sea.lip.x; let r=sqrt(v*v+.037037);
-  if(abs(v)>=1.){return 0.;}
+  if(abs(v)>=1.){return vec2f(0.);}
   let column=i32(.5*(1.+pow(r+v,1./3.)-pow(r-v,1./3.))*(sea.lip.y-1.)+.5);
-  return smoothstep(.05,.4,textureLoad(crests,vec2i(column,0),0).w)*(1.-smoothstep(-.02,.06,textureLoad(crests,vec2i(column,4),0).y));
+  let since=textureLoad(crests,vec2i(column,4),0).y;
+  return smoothstep(.05,.4,textureLoad(crests,vec2i(column,0),0).w)*vec2f(1.-smoothstep(-.02,.06,since),smoothstep(-.06,.02,since)*(1.-smoothstep(.7,1.2,since)));
 }
 // How much white is born here. The forecast wave lets go in straight sections with an even front. Real ones lean and overlap, and lobes
 // run ahead, longer on a higher wave.
@@ -324,14 +325,22 @@ fn stream(p:vec2f)->f32{
   let p=sea.frame.xy+(uv-.5)*sea.frame.zw;
   let w=textureSampleLevel(waves,soft,uv,0.);
   let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
-  var born=bornAt(p);
+  var born=bornAt(p); var rises=smoothstep(-.7,-.05,w.w);
   if(born>.02){
     // White only where it is white to both sides too, the further the lower on the front: so it runs down from the crest. Beside a lip
     // in the air it climbs from where the lip lands.
-    let high=clamp(w.x/max(.3,sea.wind.z)+.3,0.,1.); let wide=WIDE*max(.3,sea.wind.z);
-    let air=max(flying(p.x),max(flying(p.x-wide),flying(p.x+wide)));
+    let high=clamp(w.x/max(.3,sea.wind.z)+.3,0.,1.); let wide=WIDE*max(.3,sea.wind.z); let over=lipOver(p.x);
+    let air=max(over.x,max(lipOver(p.x-wide).x,lipOver(p.x+wide).x));
     let aside=vec2f(wide*mix(1.-high,high,air)*(1.+TORN*(2.*lattice(p*1.1+5.)-1.)),0.);
-    born=min(born,min(bornAt(p-aside),bornAt(p+aside)));
+    let ends=min(born,min(bornAt(p-aside),bornAt(p+aside)));
+    if(over.y>0.){
+      // Where a lip has just landed the line of white runs aslant: look further out and in too, and only whether there is white. Its
+      // front falls as it collapses and still turns white.
+      let off=vec2f(0.,.35*max(.3,sea.wind.z));
+      let left=max(bornAt(p-aside-off),bornAt(p-aside+off)); let right=max(bornAt(p+aside-off),bornAt(p+aside+off));
+      born=mix(ends,max(ends,born*smoothstep(.08,.4,min(left,right))),over.y);
+      rises=max(rises,over.y*smoothstep(.1,.4,textureSampleLevel(waves,soft,uvOf(p-vec2f(0.,.8)),0.).x-w.x));
+    } else { born=ends; }
   }
   // Much of the field is bare water, with no foam or bubbles near enough to drift in.
   let next=.9/sea.size.xy;
@@ -355,8 +364,8 @@ fn stream(p:vec2f)->f32{
   let life=sea.lip.w*mix(1.5,2.5,smoothstep(.05,.35,lace))*mix(RULE.x,RULE.y,held);
   lace*=exp(-dt/life);
   // White builds within about .15 s, as long as a few centimetres of dense bubbles take to turn white, never at once.
-  // It is born where the roller turns, on the side that still rises. Behind the crest it only drains.
-  let birth=born*smoothstep(-.7,-.05,w.w);
+  // It is born where the roller turns, on the side that still rises or on the front. Behind the crest it only drains.
+  let birth=born*rises;
   fresh+=max(0.,birth-fresh)*(1.-exp(-dt/.15));
   fresh=min(1.,fresh+.5*drops);
   lace=min(${LACE_MAX.toFixed(3)},lace+.6*drops);
