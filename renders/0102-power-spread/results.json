@@ -1,0 +1,901 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T20:43:13.374Z",
+ "finished": "2027-01-02T20:44:18.398Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "6feb7bb36df06fbc8b3e69c04a78096affe26e67": {
+   "sha": "6feb7bb36df06fbc8b3e69c04a78096affe26e67",
+   "names": [
+    "origin/gpu/0102-power-spread-now-meas"
+   ],
+   "dir": "research/lab/render/cache/wt/6feb7bb36df0",
+   "base": "http://127.0.0.1:53654",
+   "build_s": 0.2,
+   "warm": "warm"
+  },
+  "73b3983f5ed5b19fa2dc847a707042b2e47270b7": {
+   "sha": "73b3983f5ed5b19fa2dc847a707042b2e47270b7",
+   "names": [
+    "origin/gpu/0102-power-spread-wait-meas"
+   ],
+   "dir": "research/lab/render/cache/wt/73b3983f5ed5",
+   "base": "http://127.0.0.1:53655",
+   "build_s": 0.3,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "tnow",
+   "type": "translate",
+   "build": "origin/gpu/0102-power-spread-now-meas",
+   "sha": "6feb7bb36df06fbc8b3e69c04a78096affe26e67",
+   "out": "tnow.json",
+   "ok": true,
+   "seconds": 33.7,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "tnow.json"
+   ],
+   "sha256": "66849eb2180449f7e3770a0a7c7910d7b29ca5c9babf554bad1bb8846d954b7c",
+   "committed_sha256": "3b2c1bb76d5eda86b572a01b1d41a8d859a029d7b91ee4283f52b83cd9b093a9",
+   "same_as_commit": false,
+   "source": "84ab21e50117aa0f",
+   "committed_source": "c40471e2b33eec73",
+   "programs": 60,
+   "added": 26,
+   "removed": 26,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 65",
+    "60 programs, 1110 parts, 998 KB"
+   ],
+   "wall_s": 37.5,
+   "waited_s": 0.8
+  },
+  {
+   "i": 1,
+   "name": "zavial-point-now",
+   "type": "render",
+   "build": "origin/gpu/0102-power-spread-now-meas",
+   "sha": "6feb7bb36df06fbc8b3e69c04a78096affe26e67",
+   "route": "zavial-point?d=2027-01-01&h=15&tally=-600",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "raw": "only",
+   "out": "zavial-point-now.png",
+   "ok": true,
+   "seconds": 10.6,
+   "exit": 0,
+   "files": [
+    "zavial-point-now.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 1,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-spread/zavial-point-now.png",
+    "route": "zavial-point?d=2027-01-01&h=15&tally=-600",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 3.7,
+    "frame_ms": 10.09,
+    "total_s": 3.7,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "beach": "zavial-point",
+     "face": 2.05,
+     "clock": 1354.4,
+     "seats": 18,
+     "after": {
+      "pictures": 36000,
+      "withWork": 261,
+      "cells": 9476,
+      "median": 18,
+      "p90": 100,
+      "most": 168,
+      "rows": 0,
+      "rowsInOne": 0
+     },
+     "ms": 0
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 10.6,
+   "waited_s": 23.1
+  },
+  {
+   "i": 2,
+   "name": "arrifana-now",
+   "type": "render",
+   "build": "origin/gpu/0102-power-spread-now-meas",
+   "sha": "6feb7bb36df06fbc8b3e69c04a78096affe26e67",
+   "route": "arrifana?d=2026-12-31&h=11&tally=-600",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "raw": "only",
+   "out": "arrifana-now.png",
+   "ok": true,
+   "seconds": 16.5,
+   "exit": 0,
+   "files": [
+    "arrifana-now.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 2,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-spread/arrifana-now.png",
+    "route": "arrifana?d=2026-12-31&h=11&tally=-600",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 3.9,
+    "frame_ms": 55.92,
+    "total_s": 3.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "beach": "arrifana",
+     "face": 1.32,
+     "clock": 1136.6,
+     "seats": 33,
+     "after": {
+      "pictures": 36000,
+      "withWork": 779,
+      "cells": 15170,
+      "median": 21,
+      "p90": 34,
+      "most": 59,
+      "rows": 0,
+      "rowsInOne": 0
+     },
+     "ms": 0
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 16.5,
+   "waited_s": 10.1
+  },
+  {
+   "i": 3,
+   "name": "tonel-now",
+   "type": "render",
+   "build": "origin/gpu/0102-power-spread-now-meas",
+   "sha": "6feb7bb36df06fbc8b3e69c04a78096affe26e67",
+   "route": "tonel?d=2026-12-31&h=16&tally=-600",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "raw": "only",
+   "out": "tonel-now.png",
+   "ok": true,
+   "seconds": 6.9,
+   "exit": 0,
+   "files": [
+    "tonel-now.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 3,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-spread/tonel-now.png",
+    "route": "tonel?d=2026-12-31&h=16&tally=-600",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.5,
+    "frame_ms": 45.21,
+    "total_s": 2.5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "beach": "tonel",
+     "face": 1.99,
+     "clock": 1030.6,
+     "seats": 26,
+     "after": {
+      "pictures": 36000,
+      "withWork": 183,
+      "cells": 5092,
+      "median": 30,
+      "p90": 38,
+      "most": 91,
+      "rows": 0,
+      "rowsInOne": 0
+     },
+     "ms": 0
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 6.9,
+   "waited_s": 40.3
+  },
+  {
+   "i": 4,
+   "name": "bordeira-now",
+   "type": "render",
+   "build": "origin/gpu/0102-power-spread-now-meas",
+   "sha": "6feb7bb36df06fbc8b3e69c04a78096affe26e67",
+   "route": "bordeira?d=2027-01-01&h=9&tally=-600",
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": 0,
+   "raw": "only",
+   "out": "bordeira-now.png",
+   "ok": true,
+   "seconds": 10.7,
+   "exit": 0,
+   "files": [
+    "bordeira-now.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 4,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-spread/bordeira-now.png",
+    "route": "bordeira?d=2027-01-01&h=9&tally=-600",
+    "size": "390x844",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 1.9,
+    "frame_ms": 23.98,
+    "total_s": 1.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "beach": "bordeira",
+     "face": 2.82,
+     "clock": 1354.4,
+     "seats": 2,
+     "after": {
+      "pictures": 36000,
+      "withWork": 4,
+      "cells": 318,
+      "median": 61,
+      "p90": 180,
+      "most": 180,
+      "rows": 0,
+      "rowsInOne": 0
+     },
+     "ms": 0
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 10.7,
+   "waited_s": 29
+  },
+  {
+   "i": 5,
+   "name": "carrapateira-left-now",
+   "type": "render",
+   "build": "origin/gpu/0102-power-spread-now-meas",
+   "sha": "6feb7bb36df06fbc8b3e69c04a78096affe26e67",
+   "route": "carrapateira-left?d=2026-12-31&h=16&tally=-600",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "raw": "only",
+   "out": "carrapateira-left-now.png",
+   "ok": true,
+   "seconds": 16.8,
+   "exit": 0,
+   "files": [
+    "carrapateira-left-now.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 5,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-spread/carrapateira-left-now.png",
+    "route": "carrapateira-left?d=2026-12-31&h=16&tally=-600",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 4.8,
+    "frame_ms": 42.52,
+    "total_s": 4.8,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "beach": "carrapateira-left",
+     "face": 2.85,
+     "clock": 1082.4,
+     "seats": 1,
+     "after": {
+      "pictures": 36000,
+      "withWork": 35,
+      "cells": 2508,
+      "median": 47,
+      "p90": 138,
+      "most": 144,
+      "rows": 0,
+      "rowsInOne": 0
+     },
+     "ms": 0
+    },
+    "errors": [
+     "warning@3s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (6 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 16.8,
+   "waited_s": 19.1
+  },
+  {
+   "i": 6,
+   "name": "twait",
+   "type": "translate",
+   "build": "origin/gpu/0102-power-spread-wait-meas",
+   "sha": "73b3983f5ed5b19fa2dc847a707042b2e47270b7",
+   "out": "twait.json",
+   "ok": true,
+   "seconds": 33.8,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "twait.json"
+   ],
+   "sha256": "04b51e41aef2edccc668d8cf97e7fcff24d6fefd8ff97baaa5ef157439d6c2a3",
+   "committed_sha256": "3b2c1bb76d5eda86b572a01b1d41a8d859a029d7b91ee4283f52b83cd9b093a9",
+   "same_as_commit": false,
+   "source": "47845017769a835d",
+   "committed_source": "c40471e2b33eec73",
+   "programs": 61,
+   "added": 29,
+   "removed": 28,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 66",
+    "61 programs, 1117 parts, 1000 KB"
+   ],
+   "wall_s": 37.8,
+   "waited_s": 0.8
+  },
+  {
+   "i": 7,
+   "name": "zavial-point-wait",
+   "type": "render",
+   "build": "origin/gpu/0102-power-spread-wait-meas",
+   "sha": "73b3983f5ed5b19fa2dc847a707042b2e47270b7",
+   "route": "zavial-point?d=2027-01-01&h=15&tally=-600",
+   "size": "390x844",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "raw": "only",
+   "out": "zavial-point-wait.png",
+   "ok": true,
+   "seconds": 3.7,
+   "exit": 0,
+   "files": [
+    "zavial-point-wait.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 7,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-spread/zavial-point-wait.png",
+    "route": "zavial-point?d=2027-01-01&h=15&tally=-600",
+    "size": "390x844",
+    "when": "2027-01-01T15:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 3.7,
+    "frame_ms": 37.44,
+    "total_s": 3.7,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "beach": "zavial-point",
+     "face": 2.05,
+     "clock": 1354.4,
+     "seats": 18,
+     "after": {
+      "pictures": 36000,
+      "withWork": 247,
+      "cells": 12895,
+      "median": 17,
+      "p90": 152,
+      "most": 270,
+      "rows": 42,
+      "rowsInOne": 1
+     },
+     "ms": 0
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 2
+   },
+   "guess": true,
+   "wall_s": 3.7,
+   "waited_s": 26.6
+  },
+  {
+   "i": 8,
+   "name": "arrifana-wait",
+   "type": "render",
+   "build": "origin/gpu/0102-power-spread-wait-meas",
+   "sha": "73b3983f5ed5b19fa2dc847a707042b2e47270b7",
+   "route": "arrifana?d=2026-12-31&h=11&tally=-600",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "raw": "only",
+   "out": "arrifana-wait.png",
+   "ok": true,
+   "seconds": 7.4,
+   "exit": 0,
+   "files": [
+    "arrifana-wait.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 8,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-spread/arrifana-wait.png",
+    "route": "arrifana?d=2026-12-31&h=11&tally=-600",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.8,
+    "frame_ms": 55.94,
+    "total_s": 2.8,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "beach": "arrifana",
+     "face": 1.32,
+     "clock": 1136.6,
+     "seats": 33,
+     "after": {
+      "pictures": 36000,
+      "withWork": 779,
+      "cells": 15199,
+      "median": 20,
+      "p90": 34,
+      "most": 60,
+      "rows": 50,
+      "rowsInOne": 1
+     },
+     "ms": 0
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 7.4,
+   "waited_s": 40.7
+  },
+  {
+   "i": 9,
+   "name": "tonel-wait",
+   "type": "render",
+   "build": "origin/gpu/0102-power-spread-wait-meas",
+   "sha": "73b3983f5ed5b19fa2dc847a707042b2e47270b7",
+   "route": "tonel?d=2026-12-31&h=16&tally=-600",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "raw": "only",
+   "out": "tonel-wait.png",
+   "ok": true,
+   "seconds": 2.5,
+   "exit": 0,
+   "files": [
+    "tonel-wait.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 9,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-spread/tonel-wait.png",
+    "route": "tonel?d=2026-12-31&h=16&tally=-600",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 2.5,
+    "frame_ms": 45.38,
+    "total_s": 2.5,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "beach": "tonel",
+     "face": 1.99,
+     "clock": 1030.6,
+     "seats": 26,
+     "after": {
+      "pictures": 36000,
+      "withWork": 183,
+      "cells": 5107,
+      "median": 30,
+      "p90": 38,
+      "most": 92,
+      "rows": 43,
+      "rowsInOne": 1
+     },
+     "ms": 0
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 2
+   },
+   "guess": true,
+   "wall_s": 2.5,
+   "waited_s": 33.7
+  },
+  {
+   "i": 10,
+   "name": "bordeira-wait",
+   "type": "render",
+   "build": "origin/gpu/0102-power-spread-wait-meas",
+   "sha": "73b3983f5ed5b19fa2dc847a707042b2e47270b7",
+   "route": "bordeira?d=2027-01-01&h=9&tally=-600",
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": 0,
+   "raw": "only",
+   "out": "bordeira-wait.png",
+   "ok": true,
+   "seconds": 2.8,
+   "exit": 0,
+   "files": [
+    "bordeira-wait.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 10,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-spread/bordeira-wait.png",
+    "route": "bordeira?d=2027-01-01&h=9&tally=-600",
+    "size": "390x844",
+    "when": "2027-01-01T09:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 2.7,
+    "frame_ms": 44.84,
+    "total_s": 2.8,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "beach": "bordeira",
+     "face": 2.82,
+     "clock": 1354.4,
+     "seats": 2,
+     "after": {
+      "pictures": 36000,
+      "withWork": 3,
+      "cells": 468,
+      "median": 106,
+      "p90": 282,
+      "most": 282,
+      "rows": 3,
+      "rowsInOne": 1
+     },
+     "ms": 0
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 2
+   },
+   "guess": true,
+   "wall_s": 2.8,
+   "waited_s": 35.9
+  },
+  {
+   "i": 11,
+   "name": "carrapateira-left-wait",
+   "type": "render",
+   "build": "origin/gpu/0102-power-spread-wait-meas",
+   "sha": "73b3983f5ed5b19fa2dc847a707042b2e47270b7",
+   "route": "carrapateira-left?d=2026-12-31&h=16&tally=-600",
+   "size": "390x844",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "raw": "only",
+   "out": "carrapateira-left-wait.png",
+   "ok": true,
+   "seconds": 1.7,
+   "exit": 0,
+   "files": [
+    "carrapateira-left-wait.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 11,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-spread/carrapateira-left-wait.png",
+    "route": "carrapateira-left?d=2026-12-31&h=16&tally=-600",
+    "size": "390x844",
+    "when": "2026-12-31T16:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": "shared",
+    "build_s": 1.7,
+    "frame_ms": 17.96,
+    "total_s": 1.7,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "beach": "carrapateira-left",
+     "face": 2.85,
+     "clock": 1082.4,
+     "seats": 1,
+     "after": {
+      "pictures": 36000,
+      "withWork": 35,
+      "cells": 2829,
+      "median": 47,
+      "p90": 189,
+      "most": 191,
+      "rows": 35,
+      "rowsInOne": 1
+     },
+     "ms": 0
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 3
+   },
+   "guess": true,
+   "wall_s": 1.7,
+   "waited_s": 36.2
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 0.3
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 0.9
+  }
+ }
+}

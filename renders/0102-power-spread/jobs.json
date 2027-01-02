@@ -1,0 +1,137 @@
+{
+ "note": "Count, not pictures: how many cells of the throw map each picture has to make",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tnow",
+   "build": "origin/gpu/0102-power-spread-now-meas",
+   "keep": true
+  },
+  {
+   "name": "zavial-point-now",
+   "build": "origin/gpu/0102-power-spread-now-meas",
+   "route": "zavial-point?d=2027-01-01&h=15&tally=-600",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "zavial-point-now.png"
+  },
+  {
+   "name": "arrifana-now",
+   "build": "origin/gpu/0102-power-spread-now-meas",
+   "route": "arrifana?d=2026-12-31&h=11&tally=-600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "arrifana-now.png"
+  },
+  {
+   "name": "tonel-now",
+   "build": "origin/gpu/0102-power-spread-now-meas",
+   "route": "tonel?d=2026-12-31&h=16&tally=-600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "tonel-now.png"
+  },
+  {
+   "name": "bordeira-now",
+   "build": "origin/gpu/0102-power-spread-now-meas",
+   "route": "bordeira?d=2027-01-01&h=9&tally=-600",
+   "clock": "2027-01-01T09:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "bordeira-now.png"
+  },
+  {
+   "name": "carrapateira-left-now",
+   "build": "origin/gpu/0102-power-spread-now-meas",
+   "route": "carrapateira-left?d=2026-12-31&h=16&tally=-600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "carrapateira-left-now.png"
+  },
+  {
+   "type": "translate",
+   "name": "twait",
+   "build": "origin/gpu/0102-power-spread-wait-meas",
+   "keep": true
+  },
+  {
+   "name": "zavial-point-wait",
+   "build": "origin/gpu/0102-power-spread-wait-meas",
+   "route": "zavial-point?d=2027-01-01&h=15&tally=-600",
+   "clock": "2027-01-01T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "zavial-point-wait.png"
+  },
+  {
+   "name": "arrifana-wait",
+   "build": "origin/gpu/0102-power-spread-wait-meas",
+   "route": "arrifana?d=2026-12-31&h=11&tally=-600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "arrifana-wait.png"
+  },
+  {
+   "name": "tonel-wait",
+   "build": "origin/gpu/0102-power-spread-wait-meas",
+   "route": "tonel?d=2026-12-31&h=16&tally=-600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "tonel-wait.png"
+  },
+  {
+   "name": "bordeira-wait",
+   "build": "origin/gpu/0102-power-spread-wait-meas",
+   "route": "bordeira?d=2027-01-01&h=9&tally=-600",
+   "clock": "2027-01-01T09:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "bordeira-wait.png"
+  },
+  {
+   "name": "carrapateira-left-wait",
+   "build": "origin/gpu/0102-power-spread-wait-meas",
+   "route": "carrapateira-left?d=2026-12-31&h=16&tally=-600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "out": "carrapateira-left-wait.png"
+  }
+ ]
+}
