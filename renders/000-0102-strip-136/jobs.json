@@ -1,0 +1,68 @@
+{
+ "note": "Strip: my surface alone with the phone's mesh",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "ts",
+   "build": "origin/gpu/0102-one-strip-show10",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": 2.2,
+   "build": "origin/gpu/0102-one-strip-show10",
+   "hide": "sea,heap,spray,riders,people",
+   "name": "p-top",
+   "route": "carrapateira-left?h=9&show=6&cam=38,60,-20,38,0,-19.9,62",
+   "out": "p-top.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": 2.2,
+   "build": "origin/gpu/0102-one-strip-show10",
+   "hide": "sea,heap,spray,riders,people",
+   "name": "p-back",
+   "route": "carrapateira-left?h=9&show=6&cam=38,7,-52,38,2,-15,50",
+   "out": "p-back.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": 2.2,
+   "build": "origin/gpu/0102-one-strip-show10",
+   "hide": "sea,heap,spray,riders,people",
+   "name": "p-cut",
+   "route": "carrapateira-left?h=9&show=6&cam=75,5,-25,38,2,-17,35",
+   "out": "p-cut.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "build": "origin/gpu/0102-one-strip-show10",
+   "hide": "sea,heap,spray,riders,people",
+   "name": "p-metres",
+   "route": "carrapateira-left?h=9&show=9",
+   "film": {
+    "frames": 15,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/p-metres.png"
+  }
+ ]
+}

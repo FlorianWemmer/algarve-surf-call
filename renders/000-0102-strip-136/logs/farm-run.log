@@ -1,0 +1,29 @@
+[21:22:57] 5 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-136
+[21:22:57] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:22:57] start ts (translate ad44ac6dd34d)
+[21:22:59] build ad44ac6dd34d (origin/gpu/0102-one-strip-show10): page
+[21:23:11] ts: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:23:18] start p-top (render ad44ac6dd34d)
+[21:23:21] start p-cut (render ad44ac6dd34d)
+[21:23:27] start p-metres (render ad44ac6dd34d)
+[21:23:33] not yet: p-top lacks a shader of the guess, taken again
+[21:23:35] not yet: p-cut lacks a shader of the guess, taken again
+[21:23:39] not yet: p-metres lacks a shader of the guess, taken again
+[21:23:39] start p-back (render ad44ac6dd34d)
+[21:23:54] not yet: p-back lacks a shader of the guess, taken again
+[21:24:22] ts: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:24:26] start p-back (render ad44ac6dd34d)
+[21:24:32] done ts 86.9s (1/5) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:24:38] start p-metres (render ad44ac6dd34d)
+[21:24:38] start p-cut (render ad44ac6dd34d)
+[21:24:39] taken p-back 12.6s, counts when the translation has its 44 programs
+[21:24:39] done p-back 12.6s (2/5)
+[21:24:39] ad44ac6dd34d: 1 pictures of the guess count
+[21:24:47] done p-cut 8.8s (3/5)
+[21:24:49] done p-metres 11.4s (4/5)
+[21:24:49] start p-top (render ad44ac6dd34d)
+[21:24:58] done p-top 8.3s (5/5)
+[21:25:05] metrics.js: 4 pictures in 3.55 s: /Users/flo/surf-gpu-work/out/000-0102-strip-136/metrics.json
+[21:25:12] sheet.js: sheets in 6.3 s
+[21:25:13] lossless.js: 2 pictures (0 as differences) 3.3 -> 1.4 MB (42.7 %), pixels checked, in 0.7 s
+[21:25:13] 5 of 5 ok in 137 s: /Users/flo/surf-gpu-work/out/000-0102-strip-136/results.json
