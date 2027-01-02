@@ -4091,6 +4091,13 @@ void main(){
 #endif
   vec3 v = normalize(cameraPosition-world);
   float r = length(cameraPosition-world);
+#ifndef JET
+  // Where the breaking wave runs out into the sea, the rows at the lip's edge spread out and show, but between two columns their normal still
+  // is that of the edge's round rim and points into the water. It stays on the side one sees.
+  vec3 facet=cross(dFdx(world),dFdy(world));
+  facet*=sign(dot(facet,v))*inversesqrt(max(1.e-20,dot(facet,facet)));
+  vec3 swellNormal=normalize(swellNormal+facet*max(0.,(gl_FrontFacing && follows.y>0. ? .25 : -2.)-dot(swellNormal,facet)));
+#endif
   vec2 p = world.xz;
   vec2 local = p+vec2(lateral,bedFrame.z);
   vec2 uv = .5 + mat2(bedFrame.x,-bedFrame.y,-bedFrame.y,-bedFrame.x)*local*bedFrame.w;
