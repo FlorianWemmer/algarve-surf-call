@@ -1955,6 +1955,7 @@ vec4 alongCrest(vec2 at,float rate){
   group.add(new T.Mesh(shell,new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,alphaToCoverage:true,
     vertexShader:waves+rollerShader+liftLod+`
+      uniform vec4 foamTry[3];
       varying vec3 place, normalAt, heapPlace, heapBase;
       varying float body, tall, fore, heapRunning, foot;
       void main(){
@@ -1996,7 +1997,7 @@ vec4 alongCrest(vec2 at,float rate){
         vec4 flows=heapFlows(heapPlace.xy,clock,heapPlace.z,heapRunning,phase);
         float wander=.55*alongCrest(vec2(x*.021+line.x,.045*clock),.021).b+.30*alongCrest(vec2(x*.063+line.x,.13*clock),.063).b
           +.15*alongCrest(vec2(x*.23+line.x,.31*clock),.23).b;
-        float toe=clamp(.68+1.9*(wander-.5),.34,.87);
+        float toe=clamp(.68+(1.9+foamTry[2].x)*(wander-.5),.34,.87);
         float front=(down/reach+.55)/1.63;
         float surge=alongCrest(vec2(x*.11+line.x,.21*clock),.11).b;
         strength*=mix(1.,mix(smoothstep(.40,.62,surge),1.,smoothstep(.25,.80,strength)),max(1.-fray,smoothstep(1.2,2.6,line.z)));
@@ -2085,7 +2086,9 @@ vec4 alongCrest(vec2 at,float rate){
         float block=height*max(.5*dot(grad,u),(ahead-here.r)/.40)-rise;
         float relit=1.-smoothstep(0.,.80,block)*mix(.15,.55,max(detail,lobes));
         float open=1.-(.10+foamTry[1].z)*(1.-mix(.5,smoothstep(.25,.60,here.r),detail));
-        open*=1.-foamTry[2].y*(.6*seenMid*(1.-smoothstep(.40,.66,mid.r))+.4*seenFine*(1.-smoothstep(.40,.66,fine.r)));
+        float creased=.6*seenMid*(1.-smoothstep(.54,.74,mid.r))+.4*seenFine*(1.-smoothstep(.54,.74,fine.r));
+        open*=1.-foamTry[2].y*creased;
+        relit*=1.-foamTry[2].z*creased;
         frothAlbedo=foamTry[0].x;
         open*=1.-.10*smoothstep(.45,.85,fore);
         open*=1.-.16*foot;
@@ -3721,8 +3724,7 @@ void main(){
       amount=mix(amount,max(.93*smoothstep(.17,.80,runup)*gate,1.-(1.-.97*fresh)*(1.-min(mix(.4,.86,gathering),lace))),simulated);
     }
     amount=max(amount,.34*drawnUp*smoothstep(.55,1.05,eddy)*gate*smoothstep(.02,.25,max(left_.r+left_.g,older)));
-    float tatters=.6*curls+.4*noiseAt(mat2(.61,.79,-.79,.61)*pulled*1.9+21.)-.5;
-    float landing=smoothstep(.25,.70,impactFoam+foamTry[0].z*4.*tatters*impactFoam*(1.-impactFoam));
+    float landing=smoothstep(.25,.70,impactFoam);
     amount=max(amount,.97*smoothstep(.10,.80,impactFoam*mix(.40+.62*eddy+.55*(curls-.35),1.15,landing)));
     if(column<1.6){
       float cell=20.*bedFrame.w;
@@ -3790,7 +3792,7 @@ void main(){
     foamN.y=abs(foamN.y);
     foamN=normalize(foamN+.65*massed*(normalize(sunDir+vec3(0.,1.3,0.))-n));
 #endif
-    float open=mix(1.,smoothstep(.10,.62,f.lump),(.55+.40*young)*near_);
+    float open=mix(1.,smoothstep(.10,.62,f.lump),(.55+.40*young)*near_)*mix(1.,smoothstep(.25,.75,f.lump),foamTry[0].z*landing*near_);
 #ifndef JET
     float billowed=.9*fresher*(1.-smoothstep(.32,.63,pixel));
     if(billowed>0.){
@@ -3834,7 +3836,6 @@ void main(){
     bubblesRGB*=sqrt(bubbleTint(mix(.15,.01,dense)))*mix(.90,1.,dense);
 #endif
     bubblesRGB=mix(bubblesRGB,bounce,min(.08,fresnel*mix(.42,.16,young)));
-    if(foamTry[2].x>.5) bubblesRGB=foamTry[2].x<1.5 ? vec3(open,0.,0.) : foamTry[2].x<2.5 ? vec3(0.,max(0.,dot(foamN,sunDir)),0.) : vec3(young,landing,proud);
     float glint=max(0.,dot(foamN,bisector));
     glint*=glint;
     bubblesRGB+=litFoam*sunLight*vec3(.34,.32,.29)*smoothstep(.80,.95,f.grain)*near_*glint*glint;
