@@ -1,31 +1,33 @@
 # Render farm
 
-Written 2027-01-02 13:32 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:33 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:32 | 215 GB | None %, None % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:33 | 215 GB | 24 %, 31 % | working |
 
 ## Running (6)
 
-- **000-0102-strip-6** 0 of 6, prepare, since 13:32, mac-metal-ae13
-- **0102-crater-close** 0 of 15, prepare, since 13:32, mac-metal-ae13
-- **0102-sealight-water-beach** 0 of 6, prepare, since 13:32, mac-metal-ae13
-- **0102-shade-e1** 0 of 31, prepare, since 13:32, mac-metal-ae13
-- **0102-striplip-2** 0 of 4, prepare, since 13:32, mac-metal-ae13
-- **0102-crater-ground** 0 of 5, prepare, since 13:32, mac-metal-ae13
+- **000-0102-strip-6** 1 of 6, pictures, since 13:32, mac-metal-ae13
+- **0102-crater-close** 7 of 16, pictures, since 13:32, mac-metal-ae13
+- **0102-sealight-water-beach** 0 of 6, pictures, since 13:32, mac-metal-ae13
+- **0102-shade-e1** 0 of 31, pictures, since 13:32, mac-metal-ae13
+- **0102-striplip-2** 1 of 6, pictures, since 13:32, mac-metal-ae13
+- **0102-crater-ground** 0 of 6, pictures, since 13:32, mac-metal-ae13
 
-## Waiting (4), in order
+## Waiting (6), in order
 
-1. 0102-sealight-water-judge: 2 pictures
-2. 0102-sealight-water-side: 4 pictures
-3. 0102-sealight-water-sun: 4 pictures
-4. c2-check: check
+1. 0102-veil-film2: 4 pictures
+2. 0102-sealight-water-judge: 2 pictures
+3. 0102-veil-t6: 36 pictures
+4. 0102-sealight-water-side: 4 pictures
+5. 0102-sealight-water-sun: 4 pictures
+6. c2-check: check
 
 ## Pictures going up
 
-- 0102-foam-through-film2: 22 of 67 parts
+- 0102-foam-through-film2: 29 of 67 parts
 - 0102-wedge-one-main-fp: 0 of 96 parts
 - 0102-foam-through-check2: 0 of 1 parts
 - 0102-foam-through-gate2: 0 of 8 parts

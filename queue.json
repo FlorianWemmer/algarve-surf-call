@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:32:28Z",
+ "updated": "2027-01-02T13:33:01Z",
  "disk_free_gb": 215,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:32:27Z",
-   "beat": "2027-01-02T13:32:28Z",
+   "beat": "2027-01-02T13:33:01Z",
    "free_gb": 215,
-   "gpu_now": null,
-   "gpu_10min": null,
+   "gpu_now": 24,
+   "gpu_10min": 31,
    "hold": null
   }
  ],
@@ -17,8 +17,8 @@
   {
    "id": "000-0102-strip-6",
    "since": "2027-01-02T13:32:28Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 1,
    "total": 6,
    "large": false,
    "exclusive": false,
@@ -27,9 +27,9 @@
   {
    "id": "0102-crater-close",
    "since": "2027-01-02T13:32:28Z",
-   "stage": "prepare",
-   "done": 0,
-   "total": 15,
+   "stage": "pictures",
+   "done": 7,
+   "total": 16,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -37,7 +37,7 @@
   {
    "id": "0102-sealight-water-beach",
    "since": "2027-01-02T13:32:28Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 6,
    "large": false,
@@ -47,7 +47,7 @@
   {
    "id": "0102-shade-e1",
    "since": "2027-01-02T13:32:28Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 31,
    "large": false,
@@ -57,9 +57,9 @@
   {
    "id": "0102-striplip-2",
    "since": "2027-01-02T13:32:28Z",
-   "stage": "prepare",
-   "done": 0,
-   "total": 4,
+   "stage": "pictures",
+   "done": 1,
+   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -67,9 +67,9 @@
   {
    "id": "0102-crater-ground",
    "since": "2027-01-02T13:32:28Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
-   "total": 5,
+   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -77,10 +77,32 @@
  ],
  "waiting": [
   {
+   "id": "0102-veil-film2",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 4,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-sealight-water-judge",
    "kind": "pictures",
    "total": 3,
    "pictures": 2,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-veil-t6",
+   "kind": "pictures",
+   "total": 36,
+   "pictures": 36,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -124,7 +146,7 @@
  "uploading": [
   {
    "id": "0102-foam-through-film2",
-   "up": 22,
+   "up": 29,
    "parts": 67,
    "worker": "mac-metal-ae13"
   },
