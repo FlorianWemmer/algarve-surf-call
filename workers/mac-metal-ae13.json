@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:32:27Z",
- "beat": "2027-01-02T13:48:02Z",
- "free_gb": 208,
- "gpu_now": 57,
+ "beat": "2027-01-02T13:48:37Z",
+ "free_gb": 207,
+ "gpu_now": 17,
  "gpu_10min": 37,
  "hold": null,
  "running": [
@@ -21,7 +21,7 @@
    "id": "0102-crater-body2",
    "since": "2027-01-02T13:46:58Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 9,
    "total": 9,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-shade-s1",
    "since": "2027-01-02T13:47:15Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 12,
    "total": 21,
    "large": false,
    "exclusive": false
@@ -39,7 +39,7 @@
    "id": "0102-sheet-band2",
    "since": "2027-01-02T13:47:29Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 2,
    "large": false,
    "exclusive": false
@@ -57,33 +57,13 @@
    "id": "0102-sealight-water-cloud",
    "since": "2027-01-02T13:47:48Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 3,
    "total": 5,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
-  {
-   "id": "0102-shade-a2",
-   "up": 4,
-   "parts": 11
-  },
-  {
-   "id": "0102-veil-t3A",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-q5",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-sealight-q6",
-   "up": 0,
-   "parts": 1
-  },
   {
    "id": "0102-sealight-w2",
    "up": 0,

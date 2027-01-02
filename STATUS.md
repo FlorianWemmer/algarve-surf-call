@@ -5,16 +5,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:48 | 208 GB | 57 %, 37 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:48 | 207 GB | 17 %, 37 % | working |
 
 ## Running (6)
 
 - **0102-smooth-lanes** 0 of 21, pictures, since 13:46, mac-metal-ae13
-- **0102-crater-body2** 3 of 9, pictures, since 13:46, mac-metal-ae13
-- **0102-shade-s1** 7 of 21, pictures, since 13:47, mac-metal-ae13
-- **0102-sheet-band2** 0 of 2, pictures, since 13:47, mac-metal-ae13
+- **0102-crater-body2** 9 of 9, pictures, since 13:46, mac-metal-ae13
+- **0102-shade-s1** 12 of 21, pictures, since 13:47, mac-metal-ae13
+- **0102-sheet-band2** 2 of 2, pictures, since 13:47, mac-metal-ae13
 - **0102-veil-pack** 0 of 5, pictures, since 13:47, mac-metal-ae13
-- **0102-sealight-water-cloud** 1 of 5, pictures, since 13:47, mac-metal-ae13
+- **0102-sealight-water-cloud** 3 of 5, pictures, since 13:47, mac-metal-ae13
 
 ## Waiting (7), in order
 
@@ -28,10 +28,6 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-shade-a2: 4 of 11 parts
-- 0102-veil-t3A: 0 of 1 parts
-- 0102-sealight-q5: 0 of 1 parts
-- 0102-sealight-q6: 0 of 1 parts
 - 0102-sealight-w2: 0 of 1 parts
 - 0102-foam-lumps3: 0 of 8 parts
 - 0102-one-sheet-eye4: 0 of 1 parts
