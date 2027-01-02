@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T15:45:06Z",
- "disk_free_gb": 173,
+ "updated": "2027-01-02T15:45:44Z",
+ "disk_free_gb": 172,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:45:06Z",
-   "free_gb": 173,
-   "gpu_now": 35,
-   "gpu_10min": 43,
+   "beat": "2027-01-02T15:45:44Z",
+   "free_gb": 172,
+   "gpu_now": 72,
+   "gpu_10min": 40,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "000-0102-white-film6",
    "since": "2027-01-02T15:44:41Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 19,
    "total": 19,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "000-0102-white-gate7",
    "since": "2027-01-02T15:44:45Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 34,
    "total": 73,
    "large": true,
    "exclusive": false,
@@ -47,8 +47,8 @@
   {
    "id": "0102-sealight-cut3",
    "since": "2027-01-02T15:45:06Z",
-   "stage": "prepare",
-   "done": 0,
+   "stage": "pictures",
+   "done": 2,
    "total": 11,
    "large": false,
    "exclusive": false,
@@ -72,6 +72,17 @@
    "kind": "pictures",
    "total": 60,
    "pictures": 60,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-smooth-bend2",
+   "kind": "pictures",
+   "total": 4,
+   "pictures": 2,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -103,20 +114,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0102-white-check5",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-power-end3",
-   "up": 1,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-white-mass1",
-   "up": 0,
+   "up": 14,
    "parts": 24,
    "worker": "mac-metal-ae13"
   },
@@ -671,7 +670,8 @@
    "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-ship ok",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "76335f754794035bf2490ec770ec7626cc078271",
    "id": "000-0102-white-check5"
   },
   {

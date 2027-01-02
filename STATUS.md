@@ -5,27 +5,26 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:45 | 173 GB | 35 %, 43 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:45 | 172 GB | 72 %, 40 % | working |
 
 ## Running (4)
 
-- **000-0102-white-film6** 7 of 19, pictures, since 15:44, mac-metal-ae13
-- **000-0102-white-gate7** 1 of 73 LARGE, pictures, since 15:44, mac-metal-ae13
+- **000-0102-white-film6** 19 of 19, pictures, since 15:44, mac-metal-ae13
+- **000-0102-white-gate7** 34 of 73 LARGE, pictures, since 15:44, mac-metal-ae13
 - **0102-strip-holes9** 0 of 16, pictures, since 15:44, mac-metal-ae13
-- **0102-sealight-cut3** 0 of 11, prepare, since 15:45, mac-metal-ae13
+- **0102-sealight-cut3** 2 of 11, pictures, since 15:45, mac-metal-ae13
 
-## Waiting (4), in order
+## Waiting (5), in order
 
 1. 0102-crater-holes1: 15 pictures
 2. 0102-veil-gate7: 60 pictures
-3. 0102-crater-joint1: 11 pictures
-4. 0102-veil-real7: 4 pictures
+3. 0102-smooth-bend2: 2 pictures
+4. 0102-crater-joint1: 11 pictures
+5. 0102-veil-real7: 4 pictures
 
 ## Pictures going up
 
-- 000-0102-white-check5: 0 of 1 parts
-- 0102-power-end3: 1 of 2 parts
-- 0102-white-mass1: 0 of 24 parts
+- 0102-white-mass1: 14 of 24 parts
 - 0102-strip-holes1: 0 of 10 parts
 - 0102-one-white-check2: 0 of 1 parts
 - 0102-power-end4: 0 of 2 parts
@@ -121,7 +120,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 000-0102-white-check5 | 01-02 15:45 | 116 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-ship ok | not yet |
+| 000-0102-white-check5 | 01-02 15:45 | 116 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-ship ok | yes |
 | 0102-smooth-rest1 | 01-02 15:44 | 109 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 18.9 s | not yet |
 | 0102-veil-last2 | 01-02 15:44 | 88 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 21.2 s | not yet |
 | 0102-veil-check6 | 01-02 15:44 | 106 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-main ok | not yet |
