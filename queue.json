@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-02T10:08:36Z",
+ "updated": "2027-01-02T10:12:58Z",
  "disk_free_gb": 125,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T10:08:36Z",
+   "beat": "2027-01-02T10:12:58Z",
    "free_gb": 125,
-   "gpu_now": 47,
-   "gpu_10min": 15,
-   "hold": null
+   "gpu_now": 3,
+   "gpu_10min": 19,
+   "hold": "PAUSE: update of farm.py"
   }
  ],
  "running": [],
