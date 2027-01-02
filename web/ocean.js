@@ -2207,7 +2207,8 @@ ${[['crestAcross','crestColumns'],['placeAcross','sweptPlaces'],['lightAcross','
 }`).join('\n')}`;
 // Whether the breaking wave is drawn in the column at x.
 const breaksShader=`
-bool breaksAt(float x){ return face>1. && lipAny>0. && acrossAt(x)>=0. && crestAcross(0,weightAcross).w>1.e-4; }`;
+bool breaksAt(float x){ return face>1. && lipAny>0. && acrossAt(x)>=0. && crestAcross(0,weightAcross).w>1.e-4; }
+float countsAt(float x){ return breaksAt(x) ? crestAcross(0,weightAcross).w : 0.; }`;
 const roughShader=`
 uniform sampler2DArray seaSlope;
 varying float rough;
@@ -2320,7 +2321,11 @@ void main() {
       if(!breaksAt(beside)) beside=laneAt(position.x+spacing.x).x;
       follows.x=1.e5; gl_Position=projectionMatrix*viewMatrix*vec4(beside,0.,-sweptColumn(beside).off,1.); return;
     }
-    crestHere=crestAcross(0,weightAcross); crestSlope=crestAcross(0,slopeAcross);
+    // Seen along the crest the columns stand metres apart, and the wave may end between two. So the last one drawn lies in the sea, or the
+    // wave would end in the air and one would look in below it.
+    float ends=smoothstep(0.,.05,min(countsAt(laneAt(position.x-spacing.x).x),countsAt(laneAt(position.x+spacing.x).x)));
+    breaksAt(lane.x);
+    crestHere=crestAcross(0,weightAcross)*vec4(1.,1.,1.,ends); crestSlope=crestAcross(0,slopeAcross)*vec4(1.,1.,1.,ends);
     placeHere=placeAcross(row,weightAcross); placeSlope=placeAcross(row,slopeAcross);
     restHere=placeAcross(row+here,weightAcross); restSlope=placeAcross(row+here,slopeAcross);
     wave=sweptColumn(lane.x);
