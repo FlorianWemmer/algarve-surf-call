@@ -981,6 +981,8 @@ const lipHalf=110, lipReach=44, lipRun=24, lipWarp=.5;
 const lipBreaks=.175;
 // Metres a crest runs in per metre the break moves along it: a peel angle of 49 degrees.
 const peelSlope=1.15;
+// Places along the crest that hold a column's throw back, metres aside: up to 24, because breaks that meet start up to 27 m apart.
+const peelAsides=42, peelAside=i=>.4*i+.6*Math.sign(i)*Math.max(0,Math.abs(i)-30);
 const lipCarry=lipRun+12*peelSlope;
 // The breaking wave is one surface swept along its crest: curve after curve of gpu/outline.js, one per column, as old and as
 // strong as the throw is there. It lies in two pictures that waveMaps() draws. Columns stand closer together in the middle.
@@ -1836,8 +1838,8 @@ function waveMaps(T,renderer,uniforms,fine) {
       float phase=phaseAt(x,lipBank(x),clock), m=phase+2.-mod(phase+2.-6.2831853*order,12.5663706);
       float run=1.e4, own=1.e4;
       // A column throws at most peelSlope m later per metre of crest than its neighbours. Twin: throwAt().
-      for(int i=-30;i<=30;i++){
-        float there=x+.4*float(i);
+      for(int i=-${peelAsides};i<=${peelAsides};i++){
+        float aside=float(i), there=x+.4*aside+.6*sign(aside)*max(0.,abs(aside)-30.);
         float apart=clamp(5.*face,8.,20.);
         float first=-7.+${peelSlope.toFixed(2)}*apart*(1.-smoothstep(-1.4,1.2,crestShapeAt(there,m,crestFade(there))))*(1.-crestFade(there));
         float from=max(first,throwAlone(there,m)), r=from+${peelSlope.toFixed(2)}*abs(there-x);
@@ -7433,8 +7435,8 @@ function makeRider(T,scene,sea,camera,volume) {
     if (thrown.has(key)) return thrown.get(key);
     const x=throwHalf*(2*c/(throwCells-1)-1), m=tau*n, [group,bank]=standing(x,m);
     let run=1e4, own=1e4;
-    for (let i=-30;i<=30;i++) {
-      const there=x+.4*i, from=Math.max(throwFirst(sea,there,m),throwAlone(there,m)), r=from+peelSlope*Math.abs(there-x);
+    for (let i=-peelAsides;i<=peelAsides;i++) {
+      const there=x+peelAside(i), from=Math.max(throwFirst(sea,there,m),throwAlone(there,m)), r=from+peelSlope*Math.abs(there-x);
       if (r<run) { run=r; own=from; }
     }
     own=Math.min(own,run);

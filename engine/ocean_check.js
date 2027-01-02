@@ -21,7 +21,7 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestFade,crestSeedOf,setShader,barField,breakPlan,barsAt,barFocus,peelDrive,peelWait,peelRow,ownLine,crestHigh,
   bars,barSure,barTexels,barWaves,barUnevenDrawn,barOrigin,throwOdds,throwLaw,heightPush,bedPush,hourPush,luckPush,landsAt,lipEdge,strengthOf,strengthAt,throwEven,throwsWith,bedSlope,bedTable,bedAt,wavePush,plungeTable,plungeRows,
   plungeAt,throwsAt,waveDraw,lipSpan,lipDrop,lipTime,plungeWaves,lipAge,crestPlan,
-  crestPlanAt,planRange,refractionLag,planStep,lipThrow,sweptRows,sweptTip,sweptClose,sweptAt,seaLanes,laneKnots,rowReach,rowMiddle,surfRows,throwFirst,peelSlope}=page;
+  crestPlanAt,planRange,refractionLag,planStep,lipThrow,sweptRows,sweptTip,sweptClose,sweptAt,seaLanes,laneKnots,rowReach,rowMiddle,surfRows,throwFirst,peelSlope,peelAside,peelAsides}=page;
 
 // The outline of the breaking wave as the page reads it (web/gpu/outline.js): [heights ahead of the crest, heights below it] at s
 const {outline:waveOutline,createOutline}=new Function(fs.readFileSync(path.join(__dirname,'../web/gpu/outline.js'),'utf8').replace(/^export /gm,'')+'\nreturn {outline,createOutline};')();
@@ -1012,7 +1012,9 @@ for (const id of ['','amado','tonel','arrifana']) for (const uneven of [.1,.4]) 
       for (let wave=90;wave<90+2*barWaves;wave++) {
         const m=2*Math.PI*wave, from=new Map();
         const at=t=>{ const key=t.toFixed(2); if (!from.has(key)) from.set(key,Math.max(throwFirst(sea,t,m),(.375-peelDrive(sea,t,m))/sea.peelGain.value)); return from.get(key); };
-        const run=x=>{ let r=1e4; for (let i=-30;i<=30;i++) r=Math.min(r,at(x+.4*i)+peelSlope*Math.abs(.4*i)); return r; };
+        const run=x=>{ let r=1e4; for (let i=-peelAsides;i<=peelAsides;i++) r=Math.min(r,at(x+peelAside(i))+peelSlope*Math.abs(peelAside(i))); return r; };
+        // Never faster than the limit, or the lip ends in an upright edge.
+        for (let x=-54;x<54;x+=2) assert.ok(Math.abs(run(x+2)-run(x))<2*peelSlope+.35,`${id}, wave ${wave}: the throw runs off by ${((run(x+2)-run(x))/2).toFixed(2)} m per metre at ${x}`);
         const starts=startsOf(run,speed);
         total+=starts.length;
         // A start is one of the wave's own peaks or a high of its crest; a few lie between the two, where the peel meets the rising crest
