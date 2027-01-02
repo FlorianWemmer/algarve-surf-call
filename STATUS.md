@@ -1,20 +1,22 @@
 # Render farm
 
-Written 2027-01-02 18:27 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 18:28 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:27 | 155 GB | 0 %, 63 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:28 | 156 GB | 20 %, 58 % | working |
 
-## Running (4)
+## Running (6)
 
-- **000-0102-strip-95** 0 of 6, pictures, since 18:27, mac-metal-ae13
+- **000-0102-strip-95** 6 of 6, pictures, since 18:27, mac-metal-ae13
 - **000-0102-strip-96** 0 of 6, pictures, since 18:27, mac-metal-ae13
 - **0102-white-flick6** 0 of 7, pictures, since 18:27, mac-metal-ae13
 - **0102-camera-under11** 0 of 47, pictures, since 18:27, mac-metal-ae13
+- **0102-veil-top1** 0 of 5, pictures, since 18:27, mac-metal-ae13
+- **0102-closeout-pair** 0 of 6, pictures, since 18:27, mac-metal-ae13
 
-## Waiting (6), in order
+## Waiting (7), in order
 
 1. 0102-smooth-cells5: check
 2. 0102-crater-preview: 10 pictures
@@ -22,6 +24,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 4. 0102-camera-under12: 46 pictures
 5. 0102-white-rim1: 14 pictures
 6. 0102-crater-pair: 14 pictures
+7. 0102-veil-map7: 6 pictures
 
 ## Pictures going up
 
