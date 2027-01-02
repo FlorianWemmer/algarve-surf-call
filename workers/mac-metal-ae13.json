@@ -2,21 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:23:09Z",
- "beat": "2027-01-02T11:26:37Z",
- "free_gb": 203,
- "gpu_now": 63,
- "gpu_10min": 54,
+ "beat": "2027-01-02T11:27:14Z",
+ "free_gb": 202,
+ "gpu_now": 57,
+ "gpu_10min": 55,
  "hold": "PAUSE: update of the kit and farm.py",
  "running": [],
  "uploading": [
   {
-   "id": "0102-wedge-floor",
-   "up": 13,
-   "parts": 21
-  },
-  {
    "id": "0102-camera-try3",
-   "up": 0,
+   "up": 4,
    "parts": 45
   },
   {

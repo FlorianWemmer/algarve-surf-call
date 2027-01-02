@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T11:26:37Z",
- "disk_free_gb": 203,
+ "updated": "2027-01-02T11:27:14Z",
+ "disk_free_gb": 202,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:23:09Z",
-   "beat": "2027-01-02T11:26:37Z",
-   "free_gb": 203,
-   "gpu_now": 63,
-   "gpu_10min": 54,
+   "beat": "2027-01-02T11:27:14Z",
+   "free_gb": 202,
+   "gpu_now": 57,
+   "gpu_10min": 55,
    "hold": "PAUSE: update of the kit and farm.py"
   }
  ],
@@ -41,14 +41,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-wedge-floor",
-   "up": 13,
-   "parts": 21,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-camera-try3",
-   "up": 0,
+   "up": 4,
    "parts": 45,
    "worker": "mac-metal-ae13"
   },
@@ -129,7 +123,8 @@
    "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 25.6 s",
    "failed": null,
    "parts": 21,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "bad524a562b507036b18fdaf548e372b17ed1ba6",
    "id": "0102-wedge-floor"
   },
   {
