@@ -1,0 +1,39 @@
+{
+ "note": "Is the sand of f88f8e6b gone with 5006fe63? The commit before, the commit, main",
+ "defaults": {
+  "build": [
+   "76977311",
+   "5006fe63",
+   "9b8b77846e242c6b791252fd85272135b7f7eea7"
+  ],
+  "size": "1280x720",
+  "raw": "only",
+  "frames": 2,
+  "step": 400
+ },
+ "jobs": [
+  {
+   "name": "arrC10",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": -1,
+   "out": "arrC10.png",
+   "zoom": "540,312,1,0"
+  },
+  {
+   "name": "arrC05",
+   "route": "arrifana?h=11",
+   "clock": "2026-12-31T11:00",
+   "at": 0.3,
+   "out": "arrC05.png",
+   "zoom": "540,312,1,0"
+  },
+  {
+   "name": "amaC",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -0.5,
+   "out": "amaC.png"
+  }
+ ]
+}
