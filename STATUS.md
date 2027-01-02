@@ -1,16 +1,19 @@
 # Render farm
 
-Written 2027-01-02 15:36 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:37 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:36 | 173 GB | 0 %, 48 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:37 | 172 GB | 37 %, 49 % | working |
 
-## Running (2)
+## Running (5)
 
-- **000-0102-strip-36** 0 of 4, prepare, since 15:36, mac-metal-ae13
-- **0102-veil-real5** 0 of 4, prepare, since 15:36, mac-metal-ae13
+- **0102-veil-real5** 4 of 4, pictures, since 15:36, mac-metal-ae13
+- **000-0102-white-endlook2** 0 of 5, pictures, since 15:36, mac-metal-ae13
+- **0102-smooth-bend1** 0 of 3, pictures, since 15:36, mac-metal-ae13
+- **000-0102-strip-37** 2 of 4, pictures, since 15:36, mac-metal-ae13
+- **0102-crater-meet2** 0 of 4, pictures, since 15:37, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -18,7 +21,8 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-smooth-move3: 49 of 82 parts
+- 000-0102-strip-36: 0 of 1 parts
+- 0102-smooth-move3: 57 of 82 parts
 - 0102-striplip-solid: 0 of 2 parts
 - 0102-one-ledge1: 0 of 1 parts
 - 0102-shade-f1: 0 of 18 parts
@@ -100,6 +104,7 @@ Nothing.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-strip-36 | 01-02 15:36 | 2 s | run.js rc=2, no results.json: run.js: unknown build: origin/gpu/0102-one-strip-rows | not yet |
 | 0102-crater-eyes4 | 01-02 15:36 | 4 min | 25/25 ok, JOBS 5, adapter apple/metal-3, render mean 28.5 s | not yet |
 | 0102-crater-crumble2 | 01-02 15:36 | 3 min | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 11.9 s | not yet |
 | 0102-veil-gate5 | 01-02 15:36 | 4 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 2.8 s | not yet |
@@ -109,4 +114,3 @@ Nothing.
 | 0102-crater-meet1 | 01-02 15:32 | 113 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 10.5 s | not yet |
 | 000-sealight-blink | 01-02 15:32 | 105 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.7 s | yes |
 | 000-0102-strip-34 | 01-02 15:31 | 44 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 9.8 s | yes |
-| 0102-white-endlook | 01-02 15:31 | 7 s | run.js rc=2, no results.json: run.js: unknown build: 134d22136ba13d53761a8b1ee661a2a89ff4624a | not yet |
