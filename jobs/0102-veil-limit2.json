@@ -1,0 +1,244 @@
+{
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 900,
+  "hide": "riders,people"
+ },
+ "note": "Veil: crest only where no lip is thrown: soft beaches and Cordoama pixel for pixel, Arrifana 9:00, flicker at Cabanas Velhas",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "f5dd40e8fafb0a958e523fdc56d896d26502c7b7",
+   "keep": true,
+   "name": "translate-base"
+  },
+  {
+   "type": "translate",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "keep": true,
+   "name": "translate-r6"
+  },
+  {
+   "type": "translate",
+   "build": "86a866e62d7aed25ac713939301b433aa632087c",
+   "keep": true,
+   "name": "translate-r6four"
+  },
+  {
+   "name": "r6-meia1",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 1.0,
+   "out": "r6/meia1.png"
+  },
+  {
+   "name": "r6-meia2",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.1,
+   "out": "r6/meia2.png"
+  },
+  {
+   "name": "r6-meia4",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 4.0,
+   "out": "r6/meia4.png"
+  },
+  {
+   "name": "r6-luz2",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "r6/luz2.png"
+  },
+  {
+   "name": "r6-luz4",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "luz-beach?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 4.0,
+   "out": "r6/luz4.png"
+  },
+  {
+   "name": "r6-salema05",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "salema?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 0.5,
+   "out": "r6/salema05.png"
+  },
+  {
+   "name": "r6-mos2",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "porto-de-mos?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "at": 2.0,
+   "out": "r6/mos2.png"
+  },
+  {
+   "name": "r6-bordeira4",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "bordeira?h=11&life=1&fix=22,0,1,265.32,1.7&cam=26,2.6,-24,2,0.8,-35,46",
+   "clock": "2026-12-31T11:00",
+   "at": 4.0,
+   "out": "r6/bordeira4.png"
+  },
+  {
+   "name": "r6-cor3.7",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 3.7,
+   "out": "r6/cor3.7.png"
+  },
+  {
+   "name": "r6-cor4.15",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.15,
+   "out": "r6/cor4.15.png"
+  },
+  {
+   "name": "r6-cor4.6",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "size": "1440x900",
+   "dpr": 1,
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "out": "r6/cor4.6.png"
+  },
+  {
+   "name": "r6-arr9",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "arrifana?h=9&life=1&eye=front",
+   "clock": "2026-12-31T09:00",
+   "at": 2.0,
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   },
+   "out": "r6/arr9.png"
+  },
+  {
+   "name": "r6-arrp10",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "arrifana-point?h=10&life=1&eye=front",
+   "clock": "2026-12-31T10:00",
+   "at": 2.0,
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   },
+   "out": "r6/arrp10.png"
+  },
+  {
+   "name": "r6-cab16",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "cabanas-velhas?h=16&life=1&eye=front",
+   "clock": "2027-01-02T16:00",
+   "at": 2.0,
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   },
+   "out": "r6/cab16.png"
+  },
+  {
+   "name": "r6-arr11",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 2.4,
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   },
+   "out": "r6/arr11.png"
+  },
+  {
+   "name": "base-zbe8",
+   "build": "f5dd40e8fafb0a958e523fdc56d896d26502c7b7",
+   "route": "zavial-beach?h=8&life=1&eye=front",
+   "clock": "2026-12-31T08:00",
+   "at": 1.2,
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   },
+   "out": "base/zbe8.png"
+  },
+  {
+   "name": "r6-zbe8",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "zavial-beach?h=8&life=1&eye=front",
+   "clock": "2026-12-31T08:00",
+   "at": 1.2,
+   "film": {
+    "frames": 8,
+    "step": 16,
+    "keep": true
+   },
+   "out": "r6/zbe8.png"
+  },
+  {
+   "name": "base-fcab",
+   "build": "f5dd40e8fafb0a958e523fdc56d896d26502c7b7",
+   "route": "cabanas-velhas?h=16&life=1&eye=front",
+   "clock": "2027-01-02T16:00",
+   "at": 1.8,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "base/fcab.png"
+  },
+  {
+   "name": "r6-fcab",
+   "build": "5e7594e3d6e04ab15d1cf2b296e22389acf9c8a6",
+   "route": "cabanas-velhas?h=16&life=1&eye=front",
+   "clock": "2027-01-02T16:00",
+   "at": 1.8,
+   "dpr": 2,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "r6/fcab.png"
+  },
+  {
+   "name": "r6four-fcab",
+   "build": "86a866e62d7aed25ac713939301b433aa632087c",
+   "route": "cabanas-velhas?h=16&life=1&eye=front",
+   "clock": "2027-01-02T16:00",
+   "at": 1.8,
+   "dpr": 4,
+   "film": {
+    "frames": 14,
+    "step": 40,
+    "keep": true
+   },
+   "out": "r6four/fcab.png"
+  }
+ ]
+}
