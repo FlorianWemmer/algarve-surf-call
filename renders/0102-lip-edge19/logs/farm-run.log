@@ -1,0 +1,71 @@
+[20:29:51] 22 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-lip-edge19
+[20:29:51] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:29:51] start auto-translate-704510785869 (translate 704510785869)
+[20:29:51] start auto-translate-8a1adfbc0855 (translate 8a1adfbc0855)
+[20:29:52] build 704510785869 (7045107858690671a78f8671a6f2209417942179): page
+[20:29:56] auto-translate-8a1adfbc0855: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:29:56] start s025-b (render 8a1adfbc0855)
+[20:29:57] auto-translate-704510785869: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:30:09] not yet: s025-b lacks a shader of the guess, taken again
+[20:30:17] start s040-b (render 8a1adfbc0855)
+[20:30:17] start s080-b (render 8a1adfbc0855)
+[20:30:29] start s095-b (render 8a1adfbc0855)
+[20:30:31] not yet: s040-b lacks a shader of the guess, taken again
+[20:30:31] not yet: s080-b lacks a shader of the guess, taken again
+[20:30:31] start zside-h (render 704510785869)
+[20:30:31] start afront-h (render 704510785869)
+[20:30:32] auto-translate-704510785869: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:30:33] start s055-b (render 8a1adfbc0855)
+[20:30:34] auto-translate-8a1adfbc0855: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:30:40] taken s095-b 10.5s, counts when the translation has its 44 programs
+[20:30:42] done auto-translate-704510785869 48.8s (1/22) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:30:42] taken zside-h 11.2s, counts when the translation has its 44 programs
+[20:30:42] done zside-h 11.2s (2/22)
+[20:30:42] 704510785869: 1 pictures of the guess count
+[20:30:42] taken s055-b 8.6s, counts when the translation has its 44 programs
+[20:30:42] start s025-b (render 8a1adfbc0855)
+[20:30:43] taken afront-h 12.1s, counts when the translation has its 44 programs
+[20:30:43] done afront-h 12.1s (3/22)
+[20:30:43] 704510785869: 1 pictures of the guess count
+[20:30:44] start s040-b (render 8a1adfbc0855)
+[20:30:46] done auto-translate-8a1adfbc0855 53.7s (4/22) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:30:46] done s095-b 10.5s (5/22)
+[20:30:46] done s055-b 8.6s (6/22)
+[20:30:46] 8a1adfbc0855: 2 pictures of the guess count
+[20:30:55] taken s025-b 12.6s, counts when the translation has its 44 programs
+[20:30:55] done s025-b 12.6s (7/22)
+[20:30:55] 8a1adfbc0855: 1 pictures of the guess count
+[20:30:56] start s025-h (render 704510785869)
+[20:30:57] start aside-h (render 704510785869)
+[20:30:58] taken s040-b 13.9s, counts when the translation has its 44 programs
+[20:30:58] done s040-b 13.9s (8/22)
+[20:30:58] 8a1adfbc0855: 1 pictures of the guess count
+[20:31:07] done s025-h 10.7s (9/22)
+[20:31:07] start s055-h (render 704510785869)
+[20:31:07] done aside-h 9.7s (10/22)
+[20:31:07] start s080-h (render 704510785869)
+[20:31:09] done s055-h 1.9s (11/22)
+[20:31:09] start s095-h (render 704510785869)
+[20:31:09] done s080-h 2s (12/22)
+[20:31:09] start tabove-o (render 704510785869)
+[20:31:11] done s095-h 2.6s (13/22)
+[20:31:11] start tback-o (render 704510785869)
+[20:31:21] done tabove-o 12.3s (14/22)
+[20:31:21] start ttube-o (render 704510785869)
+[20:31:26] done tback-o 14.4s (15/22)
+[20:31:26] start zabove-o (render 704510785869)
+[20:31:26] done ttube-o 5s (16/22)
+[20:31:26] start zback-o (render 704510785869)
+[20:31:29] done zabove-o 3.6s (17/22)
+[20:31:29] start ztube-o (render 704510785869)
+[20:31:30] done zback-o 3.5s (18/22)
+[20:31:30] start s080-b (render 8a1adfbc0855)
+[20:31:33] done ztube-o 3.1s (19/22)
+[20:31:34] start tfront-h (render 704510785869)
+[20:31:38] done s080-b 8.2s (20/22)
+[20:31:40] start s040-h (render 704510785869)
+[20:31:44] done tfront-h 10.3s (21/22)
+[20:31:54] done s040-h 14.2s (22/22)
+[20:32:01] metrics.js: 20 pictures in 4.04 s: /Users/flo/surf-gpu-work/out/0102-lip-edge19/metrics.json
+[20:32:08] sheet.js: sheets in 6.0 s
+[20:32:08] 22 of 22 ok in 138 s: /Users/flo/surf-gpu-work/out/0102-lip-edge19/results.json
