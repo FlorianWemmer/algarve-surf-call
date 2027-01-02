@@ -5,32 +5,25 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:52 | 13:53 | 209 GB | 51 %, 43 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:52 | 13:53 | 208 GB | 32 %, 43 % | working |
 
-## Running (4)
+## Running (5)
 
-- **000-0102-strip-11** 0 of 8, pictures, since 13:52, mac-metal-ae13
-- **0102-closeout-peel2-check** 1 of 1, checks, since 13:52, mac-metal-ae13
-- **0102-crater-body3** 0 of 7, pictures, since 13:52, mac-metal-ae13
-- **0102-one-white5** 2 of 4, pictures, since 13:52, mac-metal-ae13
+- **0102-crater-body3** 7 of 7, commit, since 13:52, mac-metal-ae13
+- **0102-power-one2** 0 of 9, pictures, since 13:53, mac-metal-ae13
+- **0102-shade-s2** 0 of 12, pictures, since 13:53, mac-metal-ae13
+- **0102-smooth-base2** 0 of 41, pictures, since 13:53, mac-metal-ae13
+- **0102-striplip-6** 0 of 12, pictures, since 13:53, mac-metal-ae13
 
-## Waiting (9), in order
+## Waiting (3), in order
 
-1. 0102-power-one2: 8 pictures
-2. 0102-shade-s2: 10 pictures
-3. 0102-smooth-base2: 40 pictures
-4. 0102-striplip-6: 10 pictures
-5. 0102-veil-check2: check
-6. 0102-white-check1: check
-7. 0102-smooth-lanes2: 20 pictures
-8. 0102-white-film1: 6 pictures
-9. 0102-white-gate1: 72 pictures LARGE
+1. 0102-veil-check2: check
+2. 0102-sealight-water-gate2: 60 pictures
+3. 0102-smooth-lanes2: 20 pictures
 
 ## Pictures going up
 
-- 0102-foam-slow1: 7 of 25 parts
-- 0102-veil-t4: 0 of 3 parts
-- 0102-wedge-one-today-c: 0 of 3 parts
+- 0102-wedge-one-today-c: 1 of 3 parts
 - 0102-striplip-1: 0 of 1 parts
 - 0102-sealight-q11: 0 of 1 parts
 - 0102-sealight-q12: 0 of 1 parts
@@ -83,19 +76,21 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-smooth-lanes: 0 of 1 parts
 - 0102-sheet-band3: 0 of 1 parts
 - 0102-sealight-water-dusk: 0 of 1 parts
+- 0102-one-white5: 0 of 13 parts
+- 0102-closeout-peel2-check: 0 of 1 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-closeout-peel2-check | 01-02 13:53 | 60 s | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout2 ok | not yet |
+| 0102-white-film1 | 01-02 13:53 | 0 s | withdrawn before it started | not yet |
+| 0102-one-white5 | 01-02 13:53 | 58 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 17.0 s | not yet |
+| 0102-white-gate1 | 01-02 13:53 | 0 s | withdrawn before it started | not yet |
+| 000-0102-strip-11 | 01-02 13:53 | 54 s | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 5.8 s | yes |
+| 0102-white-check1 | 01-02 13:53 | 0 s | withdrawn before it started | not yet |
 | 0102-sealight-water-dusk | 01-02 13:53 | 19 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 4.8 s | not yet |
 | 0102-sheet-band3 | 01-02 13:53 | 18 s | 1/1 ok, JOBS 5, adapter apple/metal-3, render mean 6.7 s | not yet |
 | 0102-smooth-lanes | 01-02 13:51 | 4 min | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-veil-pack | 01-02 13:49 | 100 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 7.2 s | not yet |
-| 0102-crater-body2 | 01-02 13:49 | 2 min | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 13.7 s | not yet |
-| 0102-shade-s1 | 01-02 13:49 | 2 min | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | not yet |
-| 0102-one-white4 | 01-02 13:49 | 32 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | not yet |
-| 0102-sealight-water-cloud | 01-02 13:48 | 64 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s | not yet |
-| 0102-sheet-band2 | 01-02 13:48 | 74 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 10.6 s | not yet |
-| 0102-power-one1 | 01-02 13:47 | 84 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 6.3 s | not yet |
