@@ -1,15 +1,15 @@
 # Render farm
 
-Written 2027-01-02 12:22 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 12:23 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:22 | 193 GB | 100 %, 45 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:23 | 192 GB | 75 %, 47 % | working |
 
 ## Running (4)
 
-- **0102-camera-wave1** 12 of 24, pictures, since 12:20, mac-metal-ae13
+- **0102-camera-wave1** 22 of 24, pictures, since 12:20, mac-metal-ae13
 - **0102-closeout-wavecheck4** wavecheck, since 12:20, mac-metal-ae13
 - **0102-closeout-wavecheck4base** wavecheck, since 12:21, mac-metal-ae13
 - **0102-critic-probe2** 0 of 4, pictures, since 12:22, mac-metal-ae13
@@ -27,9 +27,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-critic-probe: 0 of 22 parts
-- 0102-crater-ridge2: 0 of 1 parts
-- 0102-closeout-gate4: 0 of 14 parts
+- 0102-closeout-gate4: 8 of 14 parts
 - 0102-closeout-reel: 0 of 29 parts
 
 ## Last 10 finished
@@ -38,8 +36,8 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 |---|---|---|---|---|
 | 0102-closeout-reel | 01-02 12:22 | 95 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 29.4 s | not yet |
 | 0102-closeout-gate4 | 01-02 12:21 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s | not yet |
-| 0102-crater-ridge2 | 01-02 12:20 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | not yet |
-| 0102-critic-probe | 01-02 12:20 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | not yet |
+| 0102-crater-ridge2 | 01-02 12:20 | 2 min | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | yes |
+| 0102-critic-probe | 01-02 12:20 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | yes |
 | 0102-closeout-above4 | 01-02 12:20 | 2 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s | yes |
 | 0102-closeout-check4 | 01-02 12:20 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout ok | yes |
 | 0102-camera-wave0 | 01-02 12:19 | 86 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s | yes |

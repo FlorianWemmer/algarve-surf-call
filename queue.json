@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T12:22:36Z",
- "disk_free_gb": 193,
+ "updated": "2027-01-02T12:23:08Z",
+ "disk_free_gb": 192,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:22:36Z",
-   "free_gb": 193,
-   "gpu_now": 100,
-   "gpu_10min": 45,
+   "beat": "2027-01-02T12:23:08Z",
+   "free_gb": 192,
+   "gpu_now": 75,
+   "gpu_10min": 47,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-camera-wave1",
    "since": "2027-01-02T12:20:59Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 22,
    "total": 24,
    "large": false,
    "exclusive": false,
@@ -147,20 +147,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-critic-probe",
-   "up": 0,
-   "parts": 22,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-ridge2",
-   "up": 0,
-   "parts": 1,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-closeout-gate4",
-   "up": 0,
+   "up": 8,
    "parts": 14,
    "worker": "mac-metal-ae13"
   },
@@ -205,7 +193,8 @@
    "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s",
    "failed": null,
    "parts": 1,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "664525da2dd75b0ea780a0a4c528b5a900ce01c5",
    "id": "0102-crater-ridge2"
   },
   {
@@ -217,7 +206,8 @@
    "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.9 s",
    "failed": null,
    "parts": 22,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "0bf07dd991ad9918341f3270b955f94f054fb683",
    "id": "0102-critic-probe"
   },
   {
