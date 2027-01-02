@@ -2,30 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:21:16Z",
- "free_gb": 192,
- "gpu_now": 46,
- "gpu_10min": 39,
+ "beat": "2027-01-02T13:21:51Z",
+ "free_gb": 213,
+ "gpu_now": 0,
+ "gpu_10min": 37,
  "hold": null,
  "running": [
-  {
-   "id": "0102-wedge-one-main-fp",
-   "since": "2027-01-02T13:15:35Z",
-   "stage": "commit",
-   "done": 15,
-   "total": 15,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-foam-through-check2",
-   "since": "2027-01-02T13:15:56Z",
-   "stage": "commit",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-wedge-one-today-fp",
    "since": "2027-01-02T13:17:20Z",
@@ -33,24 +15,6 @@
    "done": 17,
    "total": 17,
    "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0102-strip-3",
-   "since": "2027-01-02T13:17:21Z",
-   "stage": "commit",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-foam-through-gate2",
-   "since": "2027-01-02T13:17:56Z",
-   "stage": "commit",
-   "done": 73,
-   "total": 73,
-   "large": true,
    "exclusive": false
   },
   {
@@ -119,14 +83,28 @@
   {
    "id": "0102-foam-lumps3",
    "since": "2027-01-02T13:20:53Z",
-   "stage": "pictures",
-   "done": 10,
+   "stage": "commit",
+   "done": 17,
    "total": 17,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-one-sheet-eye4",
+   "since": "2027-01-02T13:21:40Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 5,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
+  {
+   "id": "000-0102-strip-3",
+   "up": 0,
+   "parts": 1
+  },
   {
    "id": "0102-wedge-eye-try",
    "up": 0,
@@ -236,6 +214,21 @@
    "id": "0102-foam-through-film2",
    "up": 0,
    "parts": 67
+  },
+  {
+   "id": "0102-wedge-one-main-fp",
+   "up": 0,
+   "parts": 96
+  },
+  {
+   "id": "0102-foam-through-check2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-foam-through-gate2",
+   "up": 0,
+   "parts": 8
   }
  ],
  "upload_trouble": null
