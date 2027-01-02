@@ -1320,7 +1320,7 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
   const ocean=readFileSync(web+'ocean.js','utf8'), frame=1/60;
   // spillWhite() and lipAgeOf() of the shader, run here
   const fn=(name,ret)=>{ const at=ocean.indexOf(`${ret} ${name}(`); return ocean.slice(at,ocean.indexOf('\n}',at)+2); };
-  const glsl=[ocean.match(/float spillDepth\(float I\)\{[^\n]*\}/)[0],ocean.match(/float spillLands\(float I\)\{[^\n]*\}/)[0],fn('spillWhite','vec3'),ocean.match(/float lipAgeOf\(float P[^\n]*\}/)[0]].join('\n');
+  const glsl=[ocean.match(/float spillDepth\(float I\)\{[^\n]*\}/)[0],ocean.match(/float spillLands\(float I\)\{[^\n]*\}/)[0],ocean.match(/float spillReach\(float along\)\{[^\n]*\}/)[0],fn('spillWhite','vec3'),ocean.match(/float lipAgeOf\(float P[^\n]*\}/)[0]].join('\n');
   const js=glsl.replace(/(?:float|vec3) (\w+)\(([^)]*)\)\{/g,(_,n,a)=>`function ${n}(${a.replace(/float /g,'')}){`)
     .replace(/\b(float|vec3) /g,'let ').replace(/vec3\(/g,'V(').replace(/(\d)\.(?!\d)/g,'$1');
   const mix=(a,b,t)=>Array.isArray(a) ? a.map((v,i)=>v+(b[i]-v)*t) : a+(b-a)*t;

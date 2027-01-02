@@ -1101,10 +1101,12 @@ float rollerFoam=0.;
 // No branches: SwiftShader compiles them very slowly.
 float spillDepth(float I){ return mix(.2+.85*I-.2*I*I,1.15*I*tan(radians(62.+13.*(1.-I/.15))),1.-step(.15,I)); }
 float spillLands(float I){ return (.08+sqrt(.0064+1.2*spillDepth(I)))/.6; }
+// How far down a crest's white may reach there, in H below it. along: how far it has broken past this place, in crest heights.
+float spillReach(float along){ return .08+.47*smoothstep(0.,1.,along)+.35*smoothstep(1.,2.2,along); }
 // Top and toe of a spilling crest's white in H below the crest. t counts from the landing.
 vec3 spillWhite(float I,float t,float along){
   float D=max(spillDepth(I),.05), clear=smoothstep(.24,.4,I);
-  float byPlace=.08+.47*smoothstep(0.,1.,along)+.35*smoothstep(1.,2.2,along);
+  float byPlace=spillReach(along);
   float fold=.5*t+D, early=max(1.-step(-2.*D,t),step(1.,clear));
   vec3 before=mix(vec3(clear*fold,min(fold,byPlace),t),vec3(1.,0.,t),early);
   float byTime=D+(.9-D)*(1.-exp(-max(t,0.)/(2.5-1.5*I)));
@@ -1376,6 +1378,10 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   float fill=profile.w;
   float settled=fill*smoothstep(0.,16.,min(run,(seam-.375)/peelGain));
   float bore=inside*mix(lip,1.,settled);
+  // Where no lip lands the white starts at the crest and runs down the front, by how long this wave has been breaking here. How far
+  // in it breaks does not count, or its whole front would turn white at once and end along one column.
+  float crumbles=max(outer,1.-jetted), along=max(0.,seam-.3)/(.3*max(.4,H)), covers=spillReach(along);
+  bore*=mix(1.,max(smoothstep(2.2,3.5,along),smoothstep(-.3,0.,place)*(1.-smoothstep(covers-.04,covers+.06,1.-crestHeight))),crumbles);
   spill=vec2(max(inside,breaking),settled);
   float onset=1.;
   // Steepens the face, then forms the bore. age: since breaking, in sqrt(face/g), negative before.
@@ -1396,10 +1402,10 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
       float since=(age+ahead+.35)*sqrt(face/max(.1,H)), lands=spillLands(.8*plunge);
       onset=mix(1.,max(developed,smoothstep(-.1,.3,since-lands)),gated);
       frontAge=developed*min(3.14159265,min(.5*run,2.91*H)*rate/orbital)/omega*smoothstep(.2,.3,H);
-      float spilling=max(outer,1.-jetted)*breaking*smoothstep(.3,.45,seam);
+      // Then the bore takes over, which begins 10 steps inside the bank. A weak roller is smaller, not fainter.
+      float spilling=crumbles*smoothstep(.02,.25,activeRoller)*smoothstep(.3,.45,seam)*(1.-smoothstep(3.5,6.,along)*(1.-smoothstep(-10.,0.,db)));
       if(max(spilling,fresh)>0. && abs(place-1.1)<1.1){
         float depth=1.-crestHeight, I=.8*plunge;
-        float along=max(0.,seam-.3)/(.3*max(.4,H));
         float inner=smoothstep(.3,.7,fresh/(fresh+spilling+1.e-4));
         float late=mix(min(since-lands,6.*activeRoller),3.*fresh,inner); along=mix(along,9.,inner); I=mix(I,again,inner);
         vec2 roll=max(spilling,fresh)*rollerOn(depth,spillWhite(I,late,along),I);
