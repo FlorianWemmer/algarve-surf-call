@@ -1,0 +1,131 @@
+{
+ "note": "power: the wave of the opening at Bordeira (12 h, wave 296) from the page, the side and the front",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "origin/gpu/0102-power-company-meas",
+   "keep": true,
+   "name": "auto-translate-0102-power-company-meas"
+  },
+  {
+   "name": "pg35840",
+   "build": "origin/gpu/0102-power-company-meas",
+   "route": "bordeira?h=12&shoot=3584.0",
+   "clock": "2026-12-31T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "out": "pg35840.png"
+  },
+  {
+   "name": "pg35843",
+   "build": "origin/gpu/0102-power-company-meas",
+   "route": "bordeira?h=12&shoot=3584.3",
+   "clock": "2026-12-31T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "out": "pg35843.png"
+  },
+  {
+   "name": "pg358466",
+   "build": "origin/gpu/0102-power-company-meas",
+   "route": "bordeira?h=12&shoot=3584.66",
+   "clock": "2026-12-31T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "out": "pg358466.png"
+  },
+  {
+   "name": "pg35851",
+   "build": "origin/gpu/0102-power-company-meas",
+   "route": "bordeira?h=12&shoot=3585.1",
+   "clock": "2026-12-31T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "out": "pg35851.png"
+  },
+  {
+   "name": "pg35860",
+   "build": "origin/gpu/0102-power-company-meas",
+   "route": "bordeira?h=12&shoot=3586.0",
+   "clock": "2026-12-31T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "out": "pg35860.png"
+  },
+  {
+   "name": "side05",
+   "build": "origin/gpu/0102-power-company-meas",
+   "route": "bordeira?h=12&life=1&fix=296,14,1,3583.3,2.21&eye=side",
+   "clock": "2026-12-31T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "out": "side05.png",
+   "hide": "riders,people",
+   "at": 0.5
+  },
+  {
+   "name": "side10",
+   "build": "origin/gpu/0102-power-company-meas",
+   "route": "bordeira?h=12&life=1&fix=296,14,1,3583.3,2.21&eye=side",
+   "clock": "2026-12-31T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "out": "side10.png",
+   "hide": "riders,people",
+   "at": 1.0
+  },
+  {
+   "name": "front05",
+   "build": "origin/gpu/0102-power-company-meas",
+   "route": "bordeira?h=12&life=1&fix=296,14,1,3583.3,2.21&eye=front",
+   "clock": "2026-12-31T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "out": "front05.png",
+   "hide": "riders,people",
+   "at": 0.5
+  },
+  {
+   "name": "front10",
+   "build": "origin/gpu/0102-power-company-meas",
+   "route": "bordeira?h=12&life=1&fix=296,14,1,3583.3,2.21&eye=front",
+   "clock": "2026-12-31T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "out": "front10.png",
+   "hide": "riders,people",
+   "at": 1.0
+  },
+  {
+   "name": "left",
+   "build": "origin/gpu/0102-power-company-meas",
+   "route": "bordeira?h=12&life=1&fix=296,5,-1,3583.3,2.2&eye=side",
+   "clock": "2026-12-31T12:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "out": "left.png",
+   "hide": "riders,people",
+   "at": 1.0
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+[23:18:27] 11 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-power-company2
+[23:18:27] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[23:18:27] start auto-translate-0102-power-company-meas (translate ed4b2ffe2bde)
+[23:18:46] auto-translate-0102-power-company-meas: pictures go on with a guess of 65 programs, each is checked against the translation
+[23:19:20] start pg35860 (render ed4b2ffe2bde)
+[23:19:21] start pg35851 (render ed4b2ffe2bde)
+[23:19:22] start pg35840 (render ed4b2ffe2bde)
+[23:19:23] auto-translate-0102-power-company-meas: pictures go on with a guess of 66 programs, each is checked against the translation
+[23:19:34] taken pg35860 14s, counts when the translation has its 49 programs
+[23:19:36] start pg35843 (render ed4b2ffe2bde)
+[23:19:36] taken pg35851 15s, counts when the translation has its 49 programs
+[23:19:36] taken pg35840 14.4s, counts when the translation has its 49 programs
+[23:19:37] start pg358466 (render ed4b2ffe2bde)
+[23:19:37] start side05 (render ed4b2ffe2bde)
+[23:19:39] done auto-translate-0102-power-company-meas 70.8s (1/11) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[23:19:39] done pg35860 14s (2/11)
+[23:19:39] done pg35851 15s (3/11)
+[23:19:39] done pg35840 14.4s (4/11)
+[23:19:39] ed4b2ffe2bde: 3 pictures of the guess count
+[23:19:39] start side10 (render ed4b2ffe2bde)
+[23:19:43] taken pg35843 7s, counts when the translation has its 49 programs
+[23:19:43] done pg35843 7s (5/11)
+[23:19:43] ed4b2ffe2bde: 1 pictures of the guess count
+[23:19:43] taken pg358466 6.7s, counts when the translation has its 49 programs
+[23:19:43] done pg358466 6.7s (6/11)
+[23:19:43] ed4b2ffe2bde: 1 pictures of the guess count
+[23:19:44] start front05 (render ed4b2ffe2bde)
+[23:19:44] taken side05 7.4s, counts when the translation has its 49 programs
+[23:19:44] done side05 7.4s (7/11)
+[23:19:44] ed4b2ffe2bde: 1 pictures of the guess count
+[23:19:46] start front10 (render ed4b2ffe2bde)
+[23:19:46] done side10 7s (8/11)
+[23:19:46] start left (render ed4b2ffe2bde)
+[23:19:50] done front05 6.1s (9/11)
+[23:19:53] done front10 7.5s (10/11)
+[23:19:54] done left 7.9s (11/11)
+[23:19:58] metrics.js: 10 pictures in 2.26 s: /Users/flo/surf-gpu-work/out/0102-power-company2/metrics.json
+[23:20:03] sheet.js: sheets in 5.0 s
+[23:20:03] 11 of 11 ok in 98 s: /Users/flo/surf-gpu-work/out/0102-power-company2/results.json

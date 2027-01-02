@@ -1,0 +1,12 @@
+65 programs, 1229 parts, 1143 KB
+ROUGH 65
+translate: a guess of 65 programs after 15.9 s, page and walk go on; 1 did not translate, the first: SystemExit: 14379660ac7e6c fragment: error[E20001]: unexpected token
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmpl4zsipyv/14379660ac7e6c.fragment.glsl:118:12
+66 programs, 1236 parts, 1147 KB
+ROUGH 66
+translate: a guess of 66 programs after 52.8 s, page and walk go on; 1 did not translate, the first: SystemExit: 14379660ac7e6c fragment: error[E20001]: unexpected token
+   --> /var/folders/j9/8stcmrc11qg_xx2m5bhh0tzh0000gn/T/tmpl4zsipyv/14379660ac7e6c.fragment.glsl:118:12
+translate: 0 of the programs were in no guess
+translate: 66 programs collected in 65.5 s
+translate: 1 stages through slangc, 265 kept from before, 68.0 s in all
+66 programs, 1236 parts, 1147 KB

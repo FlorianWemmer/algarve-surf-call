@@ -1,0 +1,761 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T23:18:26.348Z",
+ "finished": "2027-01-02T23:20:03.912Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "afc2b735bfeba7ae8015da546ac9015923b73510",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb": {
+   "sha": "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb",
+   "names": [
+    "origin/gpu/0102-power-company-meas"
+   ],
+   "dir": "research/lab/render/cache/wt/ed4b2ffe2bde",
+   "base": "http://127.0.0.1:55317",
+   "build_s": null,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "auto-translate-0102-power-company-meas",
+   "type": "translate",
+   "build": "origin/gpu/0102-power-company-meas",
+   "sha": "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb",
+   "out": "auto-translate-0102-power-company-meas.json",
+   "ok": true,
+   "seconds": 70.8,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "auto-translate-0102-power-company-meas.json"
+   ],
+   "sha256": "7491f4e9aef2ca3b9db51e139c662f53a42e8b2bb0d1875ad9239dea1e77bcb4",
+   "committed_sha256": "81c13f775aa6ca11b68fdc434a88df111bf7271dbc3e5b797a210057964cbab2",
+   "same_as_commit": false,
+   "source": "13392d0ec5785661",
+   "committed_source": "642fce8a9dac4a87",
+   "programs": 66,
+   "added": 27,
+   "removed": 27,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 66",
+    "66 programs, 1236 parts, 1147 KB"
+   ],
+   "wall_s": 71.4,
+   "waited_s": 1.5
+  },
+  {
+   "i": 1,
+   "name": "pg35840",
+   "type": "render",
+   "build": "origin/gpu/0102-power-company-meas",
+   "sha": "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb",
+   "route": "bordeira?h=12&shoot=3584.0",
+   "size": "390x844",
+   "clock": "2026-12-31T12:00",
+   "raw": "only",
+   "out": "pg35840.png",
+   "ok": true,
+   "seconds": 14.4,
+   "exit": 0,
+   "files": [
+    "pg35840.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 1,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-company2/pg35840.png",
+    "route": "bordeira?h=12&shoot=3584.0",
+    "size": "390x844",
+    "when": "2026-12-31T12:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 3.9,
+    "frame_ms": 17.59,
+    "total_s": 3.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "opening": 296,
+     "time": 3584.6625,
+     "score": 44.36546196288576
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 14.4,
+   "waited_s": 56
+  },
+  {
+   "i": 2,
+   "name": "pg35843",
+   "type": "render",
+   "build": "origin/gpu/0102-power-company-meas",
+   "sha": "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb",
+   "route": "bordeira?h=12&shoot=3584.3",
+   "size": "390x844",
+   "clock": "2026-12-31T12:00",
+   "raw": "only",
+   "out": "pg35843.png",
+   "ok": true,
+   "seconds": 7,
+   "exit": 0,
+   "files": [
+    "pg35843.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 2,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-company2/pg35843.png",
+    "route": "bordeira?h=12&shoot=3584.3",
+    "size": "390x844",
+    "when": "2026-12-31T12:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.5,
+    "frame_ms": 154.14,
+    "total_s": 2.6,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "opening": 296,
+     "time": 3584.6625,
+     "score": 44.36546196288576
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 7,
+   "waited_s": 70.4
+  },
+  {
+   "i": 3,
+   "name": "pg358466",
+   "type": "render",
+   "build": "origin/gpu/0102-power-company-meas",
+   "sha": "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb",
+   "route": "bordeira?h=12&shoot=3584.66",
+   "size": "390x844",
+   "clock": "2026-12-31T12:00",
+   "raw": "only",
+   "out": "pg358466.png",
+   "ok": true,
+   "seconds": 6.7,
+   "exit": 0,
+   "files": [
+    "pg358466.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 3,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-company2/pg358466.png",
+    "route": "bordeira?h=12&shoot=3584.66",
+    "size": "390x844",
+    "when": "2026-12-31T12:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.7,
+    "frame_ms": 66.57,
+    "total_s": 2.7,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "opening": 296,
+     "time": 3584.6625,
+     "score": 44.36546196288576
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 6.7,
+   "waited_s": 70.9
+  },
+  {
+   "i": 4,
+   "name": "pg35851",
+   "type": "render",
+   "build": "origin/gpu/0102-power-company-meas",
+   "sha": "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb",
+   "route": "bordeira?h=12&shoot=3585.1",
+   "size": "390x844",
+   "clock": "2026-12-31T12:00",
+   "raw": "only",
+   "out": "pg35851.png",
+   "ok": true,
+   "seconds": 15,
+   "exit": 0,
+   "files": [
+    "pg35851.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 4,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-company2/pg35851.png",
+    "route": "bordeira?h=12&shoot=3585.1",
+    "size": "390x844",
+    "when": "2026-12-31T12:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 3.8,
+    "frame_ms": 30.55,
+    "total_s": 3.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "opening": 296,
+     "time": 3584.6625,
+     "score": 44.36546196288576
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 15,
+   "waited_s": 55.5
+  },
+  {
+   "i": 5,
+   "name": "pg35860",
+   "type": "render",
+   "build": "origin/gpu/0102-power-company-meas",
+   "sha": "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb",
+   "route": "bordeira?h=12&shoot=3586.0",
+   "size": "390x844",
+   "clock": "2026-12-31T12:00",
+   "raw": "only",
+   "out": "pg35860.png",
+   "ok": true,
+   "seconds": 14,
+   "exit": 0,
+   "files": [
+    "pg35860.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 5,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-company2/pg35860.png",
+    "route": "bordeira?h=12&shoot=3586.0",
+    "size": "390x844",
+    "when": "2026-12-31T12:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.3,
+    "frame_ms": 56.55,
+    "total_s": 2.4,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": null,
+    "zoom": null,
+    "hide": null,
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "opening": 296,
+     "time": 3584.6625,
+     "score": 44.36546196288576
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 14,
+   "waited_s": 54.2
+  },
+  {
+   "i": 6,
+   "name": "side05",
+   "type": "render",
+   "build": "origin/gpu/0102-power-company-meas",
+   "sha": "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb",
+   "route": "bordeira?h=12&life=1&fix=296,14,1,3583.3,2.21&eye=side",
+   "size": "390x844",
+   "clock": "2026-12-31T12:00",
+   "at": 0.5,
+   "hide": "riders,people",
+   "raw": "only",
+   "out": "side05.png",
+   "ok": true,
+   "seconds": 7.4,
+   "exit": 0,
+   "files": [
+    "side05.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 6,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-company2/side05.png",
+    "route": "bordeira?h=12&life=1&fix=296,14,1,3583.3,2.21&eye=side",
+    "size": "390x844",
+    "when": "2026-12-31T12:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.9,
+    "frame_ms": 472.76,
+    "total_s": 2.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": "riders,people",
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "n": 296,
+     "x0": 14,
+     "way": 1,
+     "t0": 3583.3,
+     "H": 2.21,
+     "throwing": false,
+     "fixed": true,
+     "z0": -26.66979323235261
+    },
+    "errors": [
+     "warning@2s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 7.4,
+   "waited_s": 71.3
+  },
+  {
+   "i": 7,
+   "name": "side10",
+   "type": "render",
+   "build": "origin/gpu/0102-power-company-meas",
+   "sha": "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb",
+   "route": "bordeira?h=12&life=1&fix=296,14,1,3583.3,2.21&eye=side",
+   "size": "390x844",
+   "clock": "2026-12-31T12:00",
+   "at": 1,
+   "hide": "riders,people",
+   "raw": "only",
+   "out": "side10.png",
+   "ok": true,
+   "seconds": 7,
+   "exit": 0,
+   "files": [
+    "side10.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 7,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-company2/side10.png",
+    "route": "bordeira?h=12&life=1&fix=296,14,1,3583.3,2.21&eye=side",
+    "size": "390x844",
+    "when": "2026-12-31T12:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 1.9,
+    "frame_ms": 48.06,
+    "total_s": 1.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 1,
+    "zoom": null,
+    "hide": "riders,people",
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "n": 296,
+     "x0": 14,
+     "way": 1,
+     "t0": 3583.3,
+     "H": 2.21,
+     "throwing": false,
+     "fixed": true,
+     "z0": -26.66979323235261
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 7,
+   "waited_s": 73.1
+  },
+  {
+   "i": 8,
+   "name": "front05",
+   "type": "render",
+   "build": "origin/gpu/0102-power-company-meas",
+   "sha": "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb",
+   "route": "bordeira?h=12&life=1&fix=296,14,1,3583.3,2.21&eye=front",
+   "size": "390x844",
+   "clock": "2026-12-31T12:00",
+   "at": 0.5,
+   "hide": "riders,people",
+   "raw": "only",
+   "out": "front05.png",
+   "ok": true,
+   "seconds": 6.1,
+   "exit": 0,
+   "files": [
+    "front05.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 8,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-company2/front05.png",
+    "route": "bordeira?h=12&life=1&fix=296,14,1,3583.3,2.21&eye=front",
+    "size": "390x844",
+    "when": "2026-12-31T12:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.2,
+    "frame_ms": 674.88,
+    "total_s": 2.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0.5,
+    "zoom": null,
+    "hide": "riders,people",
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "n": 296,
+     "x0": 14,
+     "way": 1,
+     "t0": 3583.3,
+     "H": 2.21,
+     "throwing": false,
+     "fixed": true,
+     "z0": -26.66979323235261
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 6.1,
+   "waited_s": 78.2
+  },
+  {
+   "i": 9,
+   "name": "front10",
+   "type": "render",
+   "build": "origin/gpu/0102-power-company-meas",
+   "sha": "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb",
+   "route": "bordeira?h=12&life=1&fix=296,14,1,3583.3,2.21&eye=front",
+   "size": "390x844",
+   "clock": "2026-12-31T12:00",
+   "at": 1,
+   "hide": "riders,people",
+   "raw": "only",
+   "out": "front10.png",
+   "ok": true,
+   "seconds": 7.5,
+   "exit": 0,
+   "files": [
+    "front10.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 9,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-company2/front10.png",
+    "route": "bordeira?h=12&life=1&fix=296,14,1,3583.3,2.21&eye=front",
+    "size": "390x844",
+    "when": "2026-12-31T12:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 1.9,
+    "frame_ms": 468.51,
+    "total_s": 1.9,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 1,
+    "zoom": null,
+    "hide": "riders,people",
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "n": 296,
+     "x0": 14,
+     "way": 1,
+     "t0": 3583.3,
+     "H": 2.21,
+     "throwing": false,
+     "fixed": true,
+     "z0": -26.66979323235261
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 7.5,
+   "waited_s": 79.9
+  },
+  {
+   "i": 10,
+   "name": "left",
+   "type": "render",
+   "build": "origin/gpu/0102-power-company-meas",
+   "sha": "ed4b2ffe2bdea7f0aa32e08b690c2eec015cdfeb",
+   "route": "bordeira?h=12&life=1&fix=296,5,-1,3583.3,2.2&eye=side",
+   "size": "390x844",
+   "clock": "2026-12-31T12:00",
+   "at": 1,
+   "hide": "riders,people",
+   "raw": "only",
+   "out": "left.png",
+   "ok": true,
+   "seconds": 7.9,
+   "exit": 0,
+   "files": [
+    "left.raw.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 10,
+    "out": "/Users/flo/surf-gpu-work/out/0102-power-company2/left.png",
+    "route": "bordeira?h=12&life=1&fix=296,5,-1,3583.3,2.2&eye=side",
+    "size": "390x844",
+    "when": "2026-12-31T12:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 2.6,
+    "frame_ms": 25.36,
+    "total_s": 2.7,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 1,
+    "zoom": null,
+    "hide": "riders,people",
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "n": 296,
+     "x0": 5,
+     "way": -1,
+     "t0": 3583.3,
+     "H": 2.2,
+     "throwing": false,
+     "fixed": true,
+     "z0": -29.456395964122517
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "wall_s": 7.9,
+   "waited_s": 80.4
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 3
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 5.5
+  }
+ }
+}
