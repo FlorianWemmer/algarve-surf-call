@@ -2,17 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:54:39Z",
+ "beat": "2027-01-02T15:55:13Z",
  "free_gb": 168,
- "gpu_now": 30,
- "gpu_10min": 38,
+ "gpu_now": 69,
+ "gpu_10min": 39,
  "hold": null,
  "running": [
   {
    "id": "0102-smooth-next1",
    "since": "2027-01-02T15:54:13Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 25,
    "large": false,
    "exclusive": false
@@ -21,7 +21,7 @@
    "id": "0102-sealight-cut-gate",
    "since": "2027-01-02T15:54:30Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 20,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -29,6 +29,15 @@
   {
    "id": "0102-sealight-blink2",
    "since": "2027-01-02T15:54:33Z",
+   "stage": "pictures",
+   "done": 6,
+   "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0102-strip-44",
+   "since": "2027-01-02T15:55:01Z",
    "stage": "pictures",
    "done": 0,
    "total": 6,
@@ -39,7 +48,7 @@
  "uploading": [
   {
    "id": "0102-shade-film2",
-   "up": 6,
+   "up": 22,
    "parts": 58
   },
   {

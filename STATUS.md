@@ -1,25 +1,27 @@
 # Render farm
 
-Written 2027-01-02 15:54 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:55 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:54 | 168 GB | 30 %, 38 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:55 | 168 GB | 69 %, 39 % | working |
 
-## Running (3)
+## Running (4)
 
-- **0102-smooth-next1** 0 of 25, pictures, since 15:54, mac-metal-ae13
-- **0102-sealight-cut-gate** 0 of 61, pictures, since 15:54, mac-metal-ae13
-- **0102-sealight-blink2** 0 of 6, pictures, since 15:54, mac-metal-ae13
+- **0102-smooth-next1** 3 of 25, pictures, since 15:54, mac-metal-ae13
+- **0102-sealight-cut-gate** 20 of 61, pictures, since 15:54, mac-metal-ae13
+- **0102-sealight-blink2** 6 of 6, pictures, since 15:54, mac-metal-ae13
+- **000-0102-strip-44** 0 of 6, pictures, since 15:55, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (2), in order
 
-Nothing.
+1. 000-0102-white-film7: 9 pictures
+2. 000-0102-white-gate8: 36 pictures
 
 ## Pictures going up
 
-- 0102-shade-film2: 6 of 58 parts
+- 0102-shade-film2: 22 of 58 parts
 - 0102-strip-holes3: 0 of 9 parts
 - 0102-striplip-14: 0 of 14 parts
 - 0102-veil-calm4: 0 of 4 parts
