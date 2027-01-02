@@ -5,20 +5,23 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 18:49 | 18:57 | 167 GB | 39 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 18:49 | 18:57 | 167 GB | 0 %, 33 % | working |
 
-## Running (4)
+## Running (5)
 
-- **0102-white-all3** 11 of 12, pictures, since 18:53, mac-metal-ae13
-- **0102-strip-holes16** 18 of 24, pictures, since 18:55, mac-metal-ae13
-- **0102-curve-foot2** 4 of 10, pictures, since 18:56, mac-metal-ae13
-- **0102-lip-edge4** 7 of 20, pictures, since 18:56, mac-metal-ae13
+- **0102-white-all3** 12 of 12, pictures, since 18:53, mac-metal-ae13
+- **0102-strip-holes16** 23 of 24, pictures, since 18:55, mac-metal-ae13
+- **0102-curve-foot2** 8 of 10, pictures, since 18:56, mac-metal-ae13
+- **0102-lip-edge4** 15 of 20, pictures, since 18:56, mac-metal-ae13
+- **0102-camera-body1** 0 of 6, pictures, since 18:57, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (5), in order
 
 1. 000-sealight-foamshade-check: check
-2. 0102-strip-110: 9 pictures
-3. 0102-lip-read4: 6 pictures
+2. 0102-veil-ends2: 8 pictures
+3. 0102-strip-110: 9 pictures
+4. 0102-lip-read4: 6 pictures
+5. 0102-veil-stay1: 36 pictures
 
 ## Pictures going up
 

@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T18:57:20Z",
+ "updated": "2027-01-02T18:57:57Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T18:49:25Z",
-   "beat": "2027-01-02T18:57:20Z",
+   "beat": "2027-01-02T18:57:57Z",
    "free_gb": 167,
-   "gpu_now": 39,
-   "gpu_10min": 34,
+   "gpu_now": 0,
+   "gpu_10min": 33,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-white-all3",
    "since": "2027-01-02T18:53:42Z",
    "stage": "pictures",
-   "done": 11,
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -28,7 +28,7 @@
    "id": "0102-strip-holes16",
    "since": "2027-01-02T18:55:38Z",
    "stage": "pictures",
-   "done": 18,
+   "done": 23,
    "total": 24,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-curve-foot2",
    "since": "2027-01-02T18:56:01Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 8,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -48,8 +48,18 @@
    "id": "0102-lip-edge4",
    "since": "2027-01-02T18:56:16Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 15,
    "total": 20,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-body1",
+   "since": "2027-01-02T18:57:50Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 6,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -68,6 +78,17 @@
    ]
   },
   {
+   "id": "0102-veil-ends2",
+   "kind": "pictures",
+   "total": 8,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
    "id": "0102-strip-110",
    "kind": "pictures",
    "total": 10,
@@ -83,6 +104,17 @@
    "kind": "pictures",
    "total": 6,
    "pictures": 6,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-veil-stay1",
+   "kind": "pictures",
+   "total": 36,
+   "pictures": 36,
    "large": false,
    "exclusive": false,
    "needs": [
