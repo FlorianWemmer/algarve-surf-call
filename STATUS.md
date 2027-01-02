@@ -1,26 +1,29 @@
 # Render farm
 
-Written 2027-01-02 23:18 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 23:19 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 23:18 | 158 GB | 97 %, 84 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 23:19 | 159 GB | 95 %, 83 % | working |
 
-## Running (4)
+## Running (5)
 
 - **0102-body-one5** 0 of 14, pictures, since 23:16, mac-metal-ae13
-- **0102-smooth-fold15** 6 of 14, pictures, since 23:16, mac-metal-ae13
-- **0102-camera-plates3** 4 of 41, pictures, since 23:16, mac-metal-ae13
+- **0102-smooth-fold15** 7 of 14, pictures, since 23:16, mac-metal-ae13
+- **0102-camera-plates3** 33 of 41, pictures, since 23:16, mac-metal-ae13
 - **0102-power-company2** 0 of 11, pictures, since 23:18, mac-metal-ae13
+- **0102-white-fan1** 0 of 3, pictures, since 23:18, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (7), in order
 
-1. 0102-veil-paint3: 20 pictures
-2. 0102-crater-check-1fce8c97: check
-3. 0102-body-check2: check
-4. 0102-camera-trial9: 18 pictures
-5. 0102-power-company3: check
+1. 000-0102-strip-161: 8 pictures
+2. 0102-veil-paint3: 20 pictures
+3. 0102-crater-check-1fce8c97: check
+4. 0102-body-check2: check
+5. 0102-camera-trial9: 18 pictures
+6. 0102-power-company3: check
+7. 0102-power-ends1: 16 pictures
 
 ## Pictures going up
 

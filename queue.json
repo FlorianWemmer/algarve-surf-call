@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T23:18:32Z",
- "disk_free_gb": 158,
+ "updated": "2027-01-02T23:19:13Z",
+ "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T23:18:32Z",
-   "free_gb": 158,
-   "gpu_now": 97,
-   "gpu_10min": 84,
+   "beat": "2027-01-02T23:19:13Z",
+   "free_gb": 159,
+   "gpu_now": 95,
+   "gpu_10min": 83,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-smooth-fold15",
    "since": "2027-01-02T23:16:58Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 7,
    "total": 14,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-camera-plates3",
    "since": "2027-01-02T23:16:58Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 33,
    "total": 41,
    "large": false,
    "exclusive": false,
@@ -53,9 +53,30 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-white-fan1",
+   "since": "2027-01-02T23:18:46Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
+  {
+   "id": "000-0102-strip-161",
+   "kind": "pictures",
+   "total": 9,
+   "pictures": 8,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
   {
    "id": "0102-veil-paint3",
    "kind": "pictures",
@@ -109,6 +130,17 @@
    "exclusive": false,
    "needs": [
     "cpu"
+   ]
+  },
+  {
+   "id": "0102-power-ends1",
+   "kind": "pictures",
+   "total": 18,
+   "pictures": 16,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
    ]
   }
  ],

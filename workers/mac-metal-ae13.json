@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T23:18:32Z",
- "free_gb": 158,
- "gpu_now": 97,
- "gpu_10min": 84,
+ "beat": "2027-01-02T23:19:13Z",
+ "free_gb": 159,
+ "gpu_now": 95,
+ "gpu_10min": 83,
  "hold": null,
  "running": [
   {
@@ -21,7 +21,7 @@
    "id": "0102-smooth-fold15",
    "since": "2027-01-02T23:16:58Z",
    "stage": "pictures",
-   "done": 6,
+   "done": 7,
    "total": 14,
    "large": false,
    "exclusive": false
@@ -30,7 +30,7 @@
    "id": "0102-camera-plates3",
    "since": "2027-01-02T23:16:58Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 33,
    "total": 41,
    "large": false,
    "exclusive": false
@@ -41,6 +41,15 @@
    "stage": "pictures",
    "done": 0,
    "total": 11,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-white-fan1",
+   "since": "2027-01-02T23:18:46Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false
   }
