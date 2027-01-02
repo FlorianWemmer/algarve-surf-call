@@ -1,0 +1,4 @@
+[23:20:45] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-power-company3
+[23:20:45] start auto-translate-0102-power-company (translate 1a1e4b0bdfc7)
+[23:20:49] done auto-translate-0102-power-company 3.7s (1/1) [shaders.json of this commit is not what its GLSL translates to]
+[23:20:49] 1 of 1 ok in 4 s: /Users/flo/surf-gpu-work/out/0102-power-company3/results.json

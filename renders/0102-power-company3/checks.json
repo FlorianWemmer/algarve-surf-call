@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-power-company",
+   "commit": "1a1e4b0bdfc7a2a2aeae9c8dc954617e9fb335a5",
+   "translated": true,
+   "shaders_commit": "5d16b0fbbaef91d875ff62ebddeec9d6dd3c7287",
+   "programs": 66,
+   "compile_check": {
+    "ok": true,
+    "seconds": 91.2,
+    "log": "logs/compile_check-0102-power-company.log",
+    "said": "All 7 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 143.5,
+    "log": "logs/ocean_check-0102-power-company.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}
