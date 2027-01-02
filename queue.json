@@ -1,33 +1,35 @@
 {
- "updated": "2027-01-02T10:23:12Z",
+ "updated": "2027-01-02T10:23:46Z",
  "disk_free_gb": 120,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T10:23:12Z",
+   "beat": "2027-01-02T10:23:46Z",
    "free_gb": 120,
-   "gpu_now": 29,
-   "gpu_10min": 20,
+   "gpu_now": 41,
+   "gpu_10min": 22,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "0102-crater-base",
-   "since": "2027-01-02T10:23:12Z",
-   "stage": "claim",
-   "done": 0,
-   "total": 10,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T10:23:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 17,
+   "ok": 10,
+   "total": 10,
+   "result": "10/10 ok, JOBS 6, adapter apple/metal-3, render mean 5.0 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "commit": "3d1b26271a8194c52818af57b574ff36873df6fd",
+   "id": "0102-crater-base"
+  },
   {
    "at": "2027-01-02T10:21:59Z",
    "worker": "mac-metal-ae13",
@@ -534,19 +536,6 @@
    "uploaded": true,
    "commit": "d74a1ea413933360b73363c47f5a102aaac1cb4c",
    "id": "000-2331-aerial-refs"
-  },
-  {
-   "at": "2027-01-02T00:35:12Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 399,
-   "ok": 87,
-   "total": 87,
-   "result": "87/87 ok, JOBS 6, adapter apple/metal-3, render mean 4.3 s",
-   "failed": null,
-   "parts": 10,
-   "uploaded": true,
-   "commit": "32184d312241b683e256d7e4b4f50b1d01c3157e",
-   "id": "000-0026-aerial-ship"
   }
  ]
 }

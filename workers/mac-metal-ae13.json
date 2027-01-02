@@ -2,22 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T10:23:12Z",
+ "beat": "2027-01-02T10:23:46Z",
  "free_gb": 120,
- "gpu_now": 29,
- "gpu_10min": 20,
+ "gpu_now": 41,
+ "gpu_10min": 22,
  "hold": null,
- "running": [
-  {
-   "id": "0102-crater-base",
-   "since": "2027-01-02T10:23:12Z",
-   "stage": "claim",
-   "done": 0,
-   "total": 10,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [],
  "upload_trouble": null
 }
