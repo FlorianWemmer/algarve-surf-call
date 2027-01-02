@@ -1,0 +1,90 @@
+{
+ "note": "Critic: the same waves from the water before them",
+ "defaults": {
+  "dir": "/private/tmp/claude-501/s/439961757133/scratchpad/wt/critic",
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "at": -1.5,
+  "timeout": 300,
+  "film": {
+   "frames": 40,
+   "step": 120,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "name": "arrifana11-front",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "out": "arrifana11-front.png"
+  },
+  {
+   "name": "arrifana9-front",
+   "route": "arrifana?h=9&life=1&eye=front",
+   "clock": "2026-12-31T09:00",
+   "out": "arrifana9-front.png"
+  },
+  {
+   "name": "amado16-front",
+   "route": "amado?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "out": "amado16-front.png"
+  },
+  {
+   "name": "cordoama9-front",
+   "route": "cordoama?h=9&life=1&eye=front",
+   "clock": "2026-12-31T09:00",
+   "out": "cordoama9-front.png"
+  },
+  {
+   "name": "castelejo13-front",
+   "route": "castelejo?h=13&life=1&eye=front",
+   "clock": "2026-12-31T13:00",
+   "out": "castelejo13-front.png"
+  },
+  {
+   "name": "vale-figueira15-front",
+   "route": "vale-figueira?h=15&life=1&eye=front",
+   "clock": "2026-12-31T15:00",
+   "out": "vale-figueira15-front.png"
+  },
+  {
+   "name": "zavial-point15-front",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "out": "zavial-point15-front.png"
+  },
+  {
+   "name": "zavial-beach10-front",
+   "route": "zavial-beach?h=10&life=1&eye=front",
+   "clock": "2026-12-31T10:00",
+   "out": "zavial-beach10-front.png"
+  },
+  {
+   "name": "beliche12-front",
+   "route": "beliche?h=12&life=1&eye=front",
+   "clock": "2026-12-31T12:00",
+   "out": "beliche12-front.png"
+  },
+  {
+   "name": "tonel16-front",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "out": "tonel16-front.png"
+  },
+  {
+   "name": "meia-praia10-front",
+   "route": "meia-praia?h=10&life=1&eye=front",
+   "clock": "2027-01-01T10:00",
+   "out": "meia-praia10-front.png"
+  },
+  {
+   "name": "praia-da-rocha12-front",
+   "route": "praia-da-rocha?h=12&life=1&eye=front",
+   "clock": "2027-01-01T12:00",
+   "out": "praia-da-rocha12-front.png"
+  }
+ ]
+}

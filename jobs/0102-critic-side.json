@@ -1,0 +1,90 @@
+{
+ "note": "Critic: one breaking wave at twelve beaches, from a surfer on the shoulder",
+ "defaults": {
+  "dir": "/private/tmp/claude-501/s/439961757133/scratchpad/wt/critic",
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "at": -1.5,
+  "timeout": 300,
+  "film": {
+   "frames": 40,
+   "step": 120,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "name": "arrifana11-side",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "out": "arrifana11-side.png"
+  },
+  {
+   "name": "arrifana9-side",
+   "route": "arrifana?h=9&life=1&eye=side",
+   "clock": "2026-12-31T09:00",
+   "out": "arrifana9-side.png"
+  },
+  {
+   "name": "amado16-side",
+   "route": "amado?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "out": "amado16-side.png"
+  },
+  {
+   "name": "cordoama9-side",
+   "route": "cordoama?h=9&life=1&eye=side",
+   "clock": "2026-12-31T09:00",
+   "out": "cordoama9-side.png"
+  },
+  {
+   "name": "castelejo13-side",
+   "route": "castelejo?h=13&life=1&eye=side",
+   "clock": "2026-12-31T13:00",
+   "out": "castelejo13-side.png"
+  },
+  {
+   "name": "vale-figueira15-side",
+   "route": "vale-figueira?h=15&life=1&eye=side",
+   "clock": "2026-12-31T15:00",
+   "out": "vale-figueira15-side.png"
+  },
+  {
+   "name": "zavial-point15-side",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "out": "zavial-point15-side.png"
+  },
+  {
+   "name": "zavial-beach10-side",
+   "route": "zavial-beach?h=10&life=1&eye=side",
+   "clock": "2026-12-31T10:00",
+   "out": "zavial-beach10-side.png"
+  },
+  {
+   "name": "beliche12-side",
+   "route": "beliche?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "out": "beliche12-side.png"
+  },
+  {
+   "name": "tonel16-side",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "out": "tonel16-side.png"
+  },
+  {
+   "name": "meia-praia10-side",
+   "route": "meia-praia?h=10&life=1&eye=side",
+   "clock": "2027-01-01T10:00",
+   "out": "meia-praia10-side.png"
+  },
+  {
+   "name": "praia-da-rocha12-side",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2027-01-01T12:00",
+   "out": "praia-da-rocha12-side.png"
+  }
+ ]
+}
