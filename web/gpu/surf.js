@@ -324,7 +324,7 @@ fn stream(p:vec2f)->f32{
   let p=sea.frame.xy+(uv-.5)*sea.frame.zw;
   let w=textureSampleLevel(waves,soft,uv,0.);
   let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
-  var born=bornAt(p); var rises=smoothstep(-.7,-.05,w.w);
+  var born=bornAt(p); var rises=smoothstep(-.7,-.05,w.w); let raw=born; var beside=1.;
   if(born>.02){
     // A front that collapses falls and still turns white.
     rises=max(rises,smoothstep(.1,.4,textureSampleLevel(waves,soft,uvOf(p-vec2f(0.,.8)),0.).x-w.x));
@@ -334,7 +334,7 @@ fn stream(p:vec2f)->f32{
     let air=max(flying(p.x),max(flying(p.x-wide),flying(p.x+wide)));
     let aside=vec2f(wide*mix(1.-high,high,air)*(1.+TORN*(2.*lattice(p*1.1+5.)-1.)),0.);
     // Whether there is any, not how much, or the front would get holes in its middle too.
-    born*=smoothstep(.08,.4,min(bornAt(p-aside),bornAt(p+aside)));
+    beside=smoothstep(.08,.4,min(bornAt(p-aside),bornAt(p+aside))); born*=beside;
   }
   // Much of the field is bare water, with no foam or bubbles near enough to drift in.
   let next=.9/sea.size.xy;
@@ -370,7 +370,7 @@ fn stream(p:vec2f)->f32{
   // Its clock restarts wherever white is born: where the wave or a leaning section makes it, and where the lip lands.
   let age=select((was.z+dt),0.,max(birth,.5*drops)>.35);
   let rim=rimOf(uv);
-  textureStore(after,vec2i(id.xy),vec4f(fresh,lace,min(60.,age),sunk)*vec4f(vec2f(rim),1.,rim));
+  textureStore(after,vec2i(id.xy),vec4f(raw,beside,rises,1.));
 }`;
 
 // The field when a view opens: what the earlier waves of the hour left, from the coarse memory of the whole bay that

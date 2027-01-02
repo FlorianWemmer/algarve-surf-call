@@ -4686,6 +4686,9 @@ void main(){
     // Its soft shade on the water under its lower edge.
     c*=1.-.3*smoothstep(.15,.8,brim.z)*smoothstep(0.,.5,-brim.y)*smoothstep(.03,.3,left_.r)*(1.-.5*shade);
     c=mix(c,bubblesRGB,cover);
+#ifndef JET
+    c=clamp(textureLod(foamField,place,0.).rgb,0.,1.);
+#endif
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-cover);
 #endif
