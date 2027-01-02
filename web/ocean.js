@@ -436,7 +436,8 @@ const strengthAt=(P,lip)=>{ const much=softly(lip,0,1), low=Math.min(P,lipEdge[0
 // A lip needs company: water that throws by itself between crumbling neighbours is a curtain with two cut ends. Up to the first length of
 // throwCompany, in wave heights, such a stretch crumbles, from the second it throws whole. wide: cells as long as a face is high.
 const throwLong=1.5, throwLeast=face=>Math.min(18,Math.max(1,Math.round(throwLong*face*(throwCells-1)/(2*throwHalf))));
-const throwCompany=[4,5], companyCells=110;
+// A lip runs out: at the end of its stretch it reaches and falls endReach as far as its strength says, whole from endLong wave heights inside.
+const throwCompany=[4,5], companyCells=170, endReach=.35, endLong=5;
 function wholeThrow(each,least,wide) {
   const later=peelSlope*2*throwHalf/(throwCells-1);
   const reach=(from,way,most=2*least)=>{ let last=0, first=0, high=0; for (let i=1;i<=companyCells && i-last<=least && last<most;i++) { const cell=each(from+way*i); if (cell[1]>0) { last=i; first||=i; high=Math.max(high,cell[2]); } } return [last,first,high]; };
@@ -454,8 +455,8 @@ function wholeThrow(each,least,wide) {
   if ((own>0 || from && to && from+to-1<least) && a+b+1>=least) {
     const far=Math.min(least,(a+b+1)>>1), inside=a<far && each(-a-1)[1]<0 ? far-a : b<far && each(b+1)[1]<0 ? b-far : 0;
     const when=Math.min(lipCarry,each(inside)[0]+later*Math.abs(inside));
-    const lip=softly((a+b+1)/Math.max(1e-6,wide*Math.max(tall,left,right)),...throwCompany), strong=lipEdge[1]+Math.max(0,P-lipEdge[1])*softly(Math.min(a,b)+.5,0,least);
-    return [inside ? followed([-Math.sign(inside)],(inside>0 ? a : b)+1,when) : when,lip,tall,lipEdge[0]+(strong-lipEdge[0])*lip];
+    const high=Math.max(1e-6,wide*Math.max(tall,left,right)), lip=softly((a+b+1)/high,...throwCompany), strong=lipEdge[1]+Math.max(0,P-lipEdge[1])*softly(Math.min(a,b)+.5,0,least);
+    return [inside ? followed([-Math.sign(inside)],(inside>0 ? a : b)+1,when) : when,lip*(endReach+(1-endReach)*softly((Math.min(a,b)+.5)/high,0,endLong)),tall,lipEdge[0]+(strong-lipEdge[0])*lip];
   }
   const when=own<0 ? followed([-1,1],1,lipCarry) : run;
   return [when,0,tall,Math.min(P,lipEdge[0])];
@@ -2064,12 +2065,14 @@ function waveMaps(T,renderer,uniforms,fine) {
         float far=min(least,floor(.5*(a.x+b.x+1.))), inside=0.;
         if(a.x<far && each(cell,-int(a.x)-1).y<-.5) inside=far-a.x;
         else if(b.x<far && each(cell,int(b.x)+1).y<-.5) inside=b.x-far;
-        lip=smoothstep(${throwCompany[0].toFixed(1)},${throwCompany[1].toFixed(1)},(a.x+b.x+1.)/max(1.e-6,wide*max(here.z,max(a.z,b.z))));
+        float high=max(1.e-6,wide*max(here.z,max(a.z,b.z)));
+        lip=smoothstep(${throwCompany[0].toFixed(1)},${throwCompany[1].toFixed(1)},(a.x+b.x+1.)/high);
         run=min(carry,each(cell,int(inside)).x+later*abs(inside));
         if(inside>0.) run=followed(cell,-1,int(a.x)+1,run);
         if(inside<0.) run=followed(cell,1,int(b.x)+1,run);
         P=${lipEdge[1].toFixed(2)}+max(0.,P-${lipEdge[1].toFixed(2)})*smoothstep(0.,least,min(a.x,b.x)+.5);
         P=mix(${lipEdge[0].toFixed(2)},P,lip);
+        lip*=mix(${endReach.toFixed(2)},1.,smoothstep(0.,${endLong.toFixed(1)},(min(a.x,b.x)+.5)/high));
       }else{
         if(here.y<-.5) run=followed(cell,1,1,followed(cell,-1,1,carry));
         P=min(P,${lipEdge[0].toFixed(2)});
@@ -2085,17 +2088,18 @@ function waveMaps(T,renderer,uniforms,fine) {
     void main(){
       ivec2 cell=ivec2(gl_FragCoord.xy);
       vec4 here=texelFetch(throwsRaw,cell,0), sum=vec4(0.);
-      float all=0.;
+      float all=0., lips=0.;
       float width=clamp(${throwEven.toFixed(2)}*face*here.z,.4,2.)*${((throwCells-1)/(2*throwHalf)).toFixed(6)};
       for(int i=-12;i<=12;i++){
         vec4 there=texelFetch(throwsRaw,ivec2(clamp(cell.x+i,0,${throwCells-1}),cell.y),0);
         float near=exp(-.5*float(i*i)/(width*width))*step(abs(floor(there.w)-floor(here.w)),.5);
         sum+=vec4(there.xyz,fract(there.w)/.9)*near;
+        lips+=smoothstep(0.,${endReach.toFixed(2)},there.y)*near;
         all+=near;
       }
-      sum/=all;
+      sum/=all; lips/=all;
       // Where a lip begins it crosses the strengths of lipEdge slowly: the nose grows out of the crest. Twin: strengthAt().
-      float much=smoothstep(0.,1.,sum.y), low=mix(min(sum.w,${lipEdge[0].toFixed(2)}),${lipEdge[0].toFixed(2)},smoothstep(0.,.01,sum.y));
+      float much=smoothstep(0.,1.,lips), low=mix(min(sum.w,${lipEdge[0].toFixed(2)}),${lipEdge[0].toFixed(2)},smoothstep(0.,.01,lips));
       gl_FragColor=vec4(sum.x+texelFetch(throwsAlone,cell+ivec2(0,3),0).x,sum.yz,low+${(lipEdge[1]-lipEdge[0]).toFixed(2)}*smoothstep(0.,.8,much)+max(0.,sum.w-${lipEdge[1].toFixed(2)})*smoothstep(.7,1.,much));
     }`}));
   even.frustumCulled=false;
@@ -9998,10 +10002,10 @@ function makeRider(T,scene,sea,camera,volume) {
     const at=throwColumn(x), c=Math.min(throwCells-2,Math.floor(at)), f=at-c;
     const evened=c=>{
       const width=clamp(throwEven*sea.face.value*throwCell(n,c)[2],.4,2)*(throwCells-1)/(2*throwHalf), sum=[0,0,0,0];
-      let all=0;
-      for (let i=-12;i<=12;i++) { const g=Math.exp(-.5*i*i/(width*width)); all+=g; throwCell(n,clamp(c+i,0,throwCells-1)).forEach((v,j)=>sum[j]+=g*v); }
+      let all=0, lips=0;
+      for (let i=-12;i<=12;i++) { const g=Math.exp(-.5*i*i/(width*width)), cell=throwCell(n,clamp(c+i,0,throwCells-1)); all+=g; lips+=g*softly(cell[1],0,endReach); cell.forEach((v,j)=>sum[j]+=g*v); }
       const [past,lip,tall,P]=sum.map(v=>v/all);
-      return [past+standing(cellAt(c),tau*n)[1]-29,lip,tall,strengthAt(P,lip)];
+      return [past+standing(cellAt(c),tau*n)[1]-29,lip,tall,strengthAt(P,lips/all)];
     };
     const a=evened(c), b=evened(c+1);
     return a.map((v,j)=>lerp(v,b[j],f));
