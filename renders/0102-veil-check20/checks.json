@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-veil-crest",
+   "commit": "1f85979adf80fee90e194bdd3da58d527b9ef93f",
+   "translated": true,
+   "shaders_commit": "4255840ce040894aaaf2ec97c772887f34b22c0c",
+   "programs": 61,
+   "compile_check": {
+    "ok": true,
+    "seconds": 53.7,
+    "log": "logs/compile_check-0102-veil-crest.log",
+    "said": "All 7 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 117.5,
+    "log": "logs/ocean_check-0102-veil-crest.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}
