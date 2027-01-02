@@ -1,0 +1,299 @@
+{
+ "note": "Strip: dark dashes, pale lens and dark band, before and after, and layers",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tm",
+   "build": "origin/gpu/0102-one-body-meas7",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t0",
+   "build": "origin/gpu/0102-one-strip-fix0",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "t1",
+   "build": "origin/gpu/0102-one-strip-fix1",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tL",
+   "build": "origin/gpu/0102-one-strip-layers",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "arr-m",
+   "build": "origin/gpu/0102-one-body-meas7",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 3.2,
+   "film": {
+    "frames": 24,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-m.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "caste-m",
+   "build": "origin/gpu/0102-one-body-meas7",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste-m.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "arr-1",
+   "build": "origin/gpu/0102-one-strip-fix1",
+   "route": "arrifana?h=11&life=1",
+   "clock": "2026-12-31T11:00",
+   "at": 3.2,
+   "film": {
+    "frames": 24,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-1.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "caste-1",
+   "build": "origin/gpu/0102-one-strip-fix1",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste-1.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "far-m",
+   "build": "origin/gpu/0102-one-body-meas7",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "at": -0.85,
+   "film": {
+    "frames": 10,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/far-m.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "amado-m",
+   "build": "origin/gpu/0102-one-body-meas7",
+   "route": "amado?h=12",
+   "clock": "2026-12-31T12:00",
+   "at": 1.0,
+   "film": {
+    "frames": 22,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/amado-m.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "far-0",
+   "build": "origin/gpu/0102-one-strip-fix0",
+   "route": "castelejo?h=12&life=1",
+   "clock": "2026-12-31T12:00",
+   "at": -0.85,
+   "film": {
+    "frames": 10,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/far-0.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "amado-0",
+   "build": "origin/gpu/0102-one-strip-fix0",
+   "route": "amado?h=12",
+   "clock": "2026-12-31T12:00",
+   "at": 1.0,
+   "film": {
+    "frames": 22,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/amado-0.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "carra-1",
+   "build": "origin/gpu/0102-one-strip-fix1",
+   "route": "carrapateira-left?h=9",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/carra-1.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "arr-show3",
+   "build": "origin/gpu/0102-one-strip-layers",
+   "route": "arrifana?h=11&life=1&show=3",
+   "clock": "2026-12-31T11:00",
+   "at": 3.2,
+   "film": {
+    "frames": 24,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-show3.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "caste-show3",
+   "build": "origin/gpu/0102-one-strip-layers",
+   "route": "castelejo?h=12&life=1&show=3",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste-show3.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "arr-show4",
+   "build": "origin/gpu/0102-one-strip-layers",
+   "route": "arrifana?h=11&life=1&show=4",
+   "clock": "2026-12-31T11:00",
+   "at": 3.2,
+   "film": {
+    "frames": 24,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-show4.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "caste-show4",
+   "build": "origin/gpu/0102-one-strip-layers",
+   "route": "castelejo?h=12&life=1&show=4",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste-show4.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "arr-show6",
+   "build": "origin/gpu/0102-one-strip-layers",
+   "route": "arrifana?h=11&life=1&show=6",
+   "clock": "2026-12-31T11:00",
+   "at": 3.2,
+   "film": {
+    "frames": 24,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/arr-show6.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "size": "390x844",
+   "dpr": 2,
+   "hide": "riders,people",
+   "name": "caste-show6",
+   "build": "origin/gpu/0102-one-strip-layers",
+   "route": "castelejo?h=12&life=1&show=6",
+   "clock": "2026-12-31T12:00",
+   "at": 2.9,
+   "film": {
+    "frames": 20,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/caste-show6.png"
+  }
+ ]
+}

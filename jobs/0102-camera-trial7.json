@@ -1,0 +1,405 @@
+{
+ "note": "The finished line of a ride checked against the lip",
+ "jobs": [
+  {
+   "name": "off-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "arrifana-point?h=11&sweep=3600&lipage=0",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/off-arrifana-point.png"
+  },
+  {
+   "name": "off-castelejo",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "castelejo?h=11&sweep=3600&lipage=0",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/off-castelejo.png"
+  },
+  {
+   "name": "off-tonel",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "tonel?h=11&sweep=3600&lipage=0",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/off-tonel.png"
+  },
+  {
+   "name": "off-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&sweep=3600&lipage=0",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/off-zavial-point.png"
+  },
+  {
+   "name": "off-amado",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "amado?h=16&sweep=3600&lipage=0",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/off-amado.png"
+  },
+  {
+   "name": "now-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "arrifana-point?h=11&sweep=3600&check=0&back=0&places=0,5,10",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/now-arrifana-point.png"
+  },
+  {
+   "name": "now-castelejo",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "castelejo?h=11&sweep=3600&check=0&back=0&places=0,5,10",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/now-castelejo.png"
+  },
+  {
+   "name": "now-tonel",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "tonel?h=11&sweep=3600&check=0&back=0&places=0,5,10",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/now-tonel.png"
+  },
+  {
+   "name": "now-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&sweep=3600&check=0&back=0&places=0,5,10",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/now-zavial-point.png"
+  },
+  {
+   "name": "now-amado",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "amado?h=16&sweep=3600&check=0&back=0&places=0,5,10",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/now-amado.png"
+  },
+  {
+   "name": "c0-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "arrifana-point?h=11&sweep=3600&back=0&places=0,5,10",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c0-arrifana-point.png"
+  },
+  {
+   "name": "c0-castelejo",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "castelejo?h=11&sweep=3600&back=0&places=0,5,10",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c0-castelejo.png"
+  },
+  {
+   "name": "c0-tonel",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "tonel?h=11&sweep=3600&back=0&places=0,5,10",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c0-tonel.png"
+  },
+  {
+   "name": "c0-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&sweep=3600&back=0&places=0,5,10",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c0-zavial-point.png"
+  },
+  {
+   "name": "c0-amado",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "amado?h=16&sweep=3600&back=0&places=0,5,10",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c0-amado.png"
+  },
+  {
+   "name": "c5-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "arrifana-point?h=11&sweep=3600&back=.5",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c5-arrifana-point.png"
+  },
+  {
+   "name": "c5-castelejo",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "castelejo?h=11&sweep=3600&back=.5",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c5-castelejo.png"
+  },
+  {
+   "name": "c5-tonel",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "tonel?h=11&sweep=3600&back=.5",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c5-tonel.png"
+  },
+  {
+   "name": "c5-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&sweep=3600&back=.5",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c5-zavial-point.png"
+  },
+  {
+   "name": "c5-amado",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "amado?h=16&sweep=3600&back=.5",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c5-amado.png"
+  },
+  {
+   "name": "c5a-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "arrifana-point?h=11&sweep=3600&back=.5&after=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c5a-arrifana-point.png"
+  },
+  {
+   "name": "c5a-castelejo",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "castelejo?h=11&sweep=3600&back=.5&after=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c5a-castelejo.png"
+  },
+  {
+   "name": "c5a-tonel",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "tonel?h=11&sweep=3600&back=.5&after=1",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c5a-tonel.png"
+  },
+  {
+   "name": "c5a-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "zavial-point?h=15&sweep=3600&back=.5&after=1",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c5a-zavial-point.png"
+  },
+  {
+   "name": "c5a-amado",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "route": "amado?h=16&sweep=3600&back=.5&after=1",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 190,
+    "step": 40
+   },
+   "out": "s/c5a-amado.png"
+  }
+ ]
+}
