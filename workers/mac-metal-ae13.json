@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:47:44Z",
+ "beat": "2027-01-02T00:48:17Z",
  "free_gb": 132,
- "gpu_now": 0,
- "gpu_10min": 54,
+ "gpu_now": 35,
+ "gpu_10min": 53,
  "hold": null,
  "running": [
   {
@@ -57,28 +57,12 @@
    "id": "000-0-1-0042-lip-young-end",
    "since": "2027-01-02T00:47:37Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 43,
    "large": false,
    "exclusive": false
   }
  ],
- "uploading": [
-  {
-   "id": "007dn-holes-proof",
-   "up": 0,
-   "parts": 7
-  },
-  {
-   "id": "000-2237-cinema-film-m2235",
-   "up": 73,
-   "parts": 78
-  },
-  {
-   "id": "000-2345-rise-f2",
-   "up": 0,
-   "parts": 2
-  }
- ],
+ "uploading": [],
  "upload_trouble": null
 }

@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T00:47:44Z",
+ "updated": "2027-01-02T00:48:17Z",
  "disk_free_gb": 132,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T00:47:44Z",
+   "beat": "2027-01-02T00:48:17Z",
    "free_gb": 132,
-   "gpu_now": 0,
-   "gpu_10min": 54,
+   "gpu_now": 35,
+   "gpu_10min": 53,
    "hold": null
   }
  ],
@@ -68,7 +68,7 @@
    "id": "000-0-1-0042-lip-young-end",
    "since": "2027-01-02T00:47:37Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 43,
    "large": false,
    "exclusive": false,
@@ -121,26 +121,7 @@
    ]
   }
  ],
- "uploading": [
-  {
-   "id": "007dn-holes-proof",
-   "up": 0,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-2237-cinema-film-m2235",
-   "up": 73,
-   "parts": 78,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-2345-rise-f2",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "uploading": [],
  "done": [
   {
    "at": "2027-01-02T00:47:34Z",
@@ -151,7 +132,8 @@
    "result": "43/43 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s",
    "failed": null,
    "parts": 7,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "69774e5e5ea8650e1bbac3a58d1c9b04086fa51a",
    "id": "007dn-holes-proof"
   },
   {
@@ -163,7 +145,8 @@
    "result": "21/21 ok, JOBS 6, adapter apple/metal-3, render mean 12.4 s",
    "failed": null,
    "parts": 2,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "4a8918af17e60f4c5f004e94e805b3b58b5e95c1",
    "id": "000-2345-rise-f2"
   },
   {
@@ -175,7 +158,8 @@
    "result": "21/21 ok, JOBS 6, adapter apple/metal-3, render mean 54.1 s",
    "failed": null,
    "parts": 78,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "11bc258696a4d02bf3ea8c7631cfa64bb2f0f791",
    "id": "000-2237-cinema-film-m2235"
   },
   {

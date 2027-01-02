@@ -1,11 +1,11 @@
 # Render farm
 
-Written 2027-01-02 00:47 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 00:48 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:47 | 132 GB | 0 %, 54 % | working |
+| mac-metal-ae13 | metal | 2027-01-01 22:57 | 00:48 | 132 GB | 35 %, 53 % | working |
 
 ## Running (6)
 
@@ -14,7 +14,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - **000-0045-aerial-split** 49 of 49, shaders, since 00:41, mac-metal-ae13
 - **000-0-0-004308-xl-sea-face-chop4** 1 of 1, shaders, since 00:45, mac-metal-ae13
 - **000-0-1-0042-early-gd** 0 of 92 LARGE, pictures, since 00:47, mac-metal-ae13
-- **000-0-1-0042-lip-young-end** 0 of 43, pictures, since 00:47, mac-metal-ae13
+- **000-0-1-0042-lip-young-end** 3 of 43, pictures, since 00:47, mac-metal-ae13
 
 ## Waiting (4), in order
 
@@ -25,17 +25,15 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 007dn-holes-proof: 0 of 7 parts
-- 000-2237-cinema-film-m2235: 73 of 78 parts
-- 000-2345-rise-f2: 0 of 2 parts
+All up.
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
-| 007dn-holes-proof | 01-02 00:47 | 7 min | 43/43 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | not yet |
-| 000-2345-rise-f2 | 01-02 00:47 | 8 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 12.4 s | not yet |
-| 000-2237-cinema-film-m2235 | 01-02 00:45 | 14 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 54.1 s | not yet |
+| 007dn-holes-proof | 01-02 00:47 | 7 min | 43/43 ok, JOBS 6, adapter apple/metal-3, render mean 5.3 s | yes |
+| 000-2345-rise-f2 | 01-02 00:47 | 8 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 12.4 s | yes |
+| 000-2237-cinema-film-m2235 | 01-02 00:45 | 14 min | 21/21 ok, JOBS 6, adapter apple/metal-3, render mean 54.1 s | yes |
 | 000-2338-aerial-v2-gate | 01-02 00:41 | 2 min | 90/90 ok, JOBS 6, adapter apple/metal-3, render mean 3.9 s | yes |
 | 000-0-1-0006-tube-slabdbg5 | 01-02 00:40 | 2 min | 2/2 ok, JOBS 6, adapter apple/metal-3, render mean 42.0 s | yes |
 | 000-0-1-0040-lip-flight | 01-02 00:38 | 6 min | 4/4 ok, JOBS 6, adapter apple/metal-3, render mean 7.7 s | yes |
