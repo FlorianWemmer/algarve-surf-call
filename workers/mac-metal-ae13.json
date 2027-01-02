@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T22:17:19Z",
+ "beat": "2027-01-02T22:17:54Z",
  "free_gb": 154,
- "gpu_now": 20,
- "gpu_10min": 54,
+ "gpu_now": 95,
+ "gpu_10min": 55,
  "hold": null,
  "running": [
-  {
-   "id": "0102-smooth-fold10",
-   "since": "2027-01-02T22:10:24Z",
-   "stage": "checks",
-   "done": 6,
-   "total": 6,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-body-cut3",
    "since": "2027-01-02T22:11:34Z",
@@ -57,7 +48,7 @@
    "id": "0102-veil-limit4",
    "since": "2027-01-02T22:16:51Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 19,
    "large": false,
    "exclusive": false
@@ -66,7 +57,7 @@
    "id": "0102-camera-trial6",
    "since": "2027-01-02T22:17:00Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 11,
    "large": false,
    "exclusive": false

@@ -7,6 +7,7 @@
  "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 11.3 s; check: gpu/0102-smooth-folds2 ok",
  "failed": null,
  "parts": 1,
- "uploaded": false,
- "here": true
+ "uploaded": true,
+ "here": true,
+ "commit": "dfdaaa8d9708105c35a6b06153b11cf57e21f95a"
 }
