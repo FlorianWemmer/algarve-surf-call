@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T23:21:38Z",
+ "beat": "2027-01-02T23:22:12Z",
  "free_gb": 159,
- "gpu_now": 12,
- "gpu_10min": 79,
+ "gpu_now": 95,
+ "gpu_10min": 77,
  "hold": null,
  "running": [
   {
@@ -56,9 +56,9 @@
   {
    "id": "0102-smooth-fold17",
    "since": "2027-01-02T23:21:38Z",
-   "stage": "prepare",
-   "done": 0,
-   "total": 10,
+   "stage": "pictures",
+   "done": 5,
+   "total": 12,
    "large": false,
    "exclusive": false
   }
