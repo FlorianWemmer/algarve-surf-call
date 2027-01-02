@@ -66,9 +66,5 @@
   "after noon": 0.16,
   "evening": 0.3
  },
- "counters": {
-  "cam archive": 0.58,
-  "cam south": 0.88,
-  "cam west": 1.22
- }
+ "counters": {"cam archive": 0.58, "cam south": 0.88, "cam west": 1.22}
 }

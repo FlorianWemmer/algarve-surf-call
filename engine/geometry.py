@@ -1,49 +1,112 @@
-"""Turn the real coastline into two things: a land shape for the map, and what each spot can 'see'.
+"""Plane geometry, and what each beach can see of the sea.
 
-Run once, and again whenever a spot's position changes:  python3 engine/geometry.py
-exposure[spot][bearing/2] = how open the sea is in that direction, 0 (land within RANGE_KM) to 1 (open).
-Shelter beyond RANGE_KM is already in the wave model cells, so it is not counted twice.
+After moving a spot or changing its `facing`:  python3 engine/geometry.py
+works out again from the real coastline: data/geo/bays.json (shape of each bay; view: distance to land every 2 degrees, None = open sea)
+and wrap.json (share of Atlantic swell that gets round the cape).
 """
 import json, math, sys
-from pathlib import Path
+from functools import lru_cache
 
-ROOT = Path(__file__).resolve().parent.parent
-KX = 111.32 * math.cos(math.radians(37.1))
-KY = 110.96
-RANGE_KM = 9.0
+from trip import COMPACT, ROOT, read
+
+KX, KY = 111.32 * math.cos(math.radians(37.1)), 110.96        # km per degree
+MAP_SCALE = 14.0                                              # pixels per km on the coast map
+RANGE_KM = 9.0                                                # shelter further away is already in the wave model
 STEP = 2
 
 
+def lerp(x, pts):
+    """Piecewise linear through [(x, y), ...], flat outside."""
+    if x <= pts[0][0]:
+        return pts[0][1]
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        if x <= x2:
+            return y1 + (y2 - y1) * (x - x1) / (x2 - x1)
+    return pts[-1][1]
+
+
+def angdiff(a, b):
+    return (a - b + 180) % 360 - 180
+
+
+def total(values):
+    """Added one by one: newer versions of sum() add more exactly, older ones and JavaScript do not."""
+    t = 0.0
+    for x in values:
+        t += x
+    return t
+
+
+# ---------- shelter ----------
+SPREAD = [(5, 30), (9, 22), (13, 16), (18, 13)]   # degrees either side of the main direction, by period
+BEND = [(6, 6), (10, 12), (14, 19), (18, 24)]     # longer periods bend further round headlands
+BAYS = read("data/geo/bays.json")
+_sheltered = {}
+
+
+@lru_cache(maxsize=None)
+def _beam(direction, period):
+    """Energy of a train every 2 degrees, and its sum."""
+    sigma = math.hypot(lerp(period, SPREAD), lerp(period, BEND))
+    w = [math.exp(-.5 * (angdiff(2 * j, direction) / sigma) ** 2) for j in range(180)]
+    return w, total(w)
+
+
+@lru_cache(maxsize=None)
+def _open(id, facing, end):
+    """[(place in the beam, cos, sin of the angle to the shore normal)] of the open sea in front of a beach, or of one end of its bay."""
+    view = BAYS[id]["ends"][end] if end else BAYS[id]["view"]
+    angles = ((j, angdiff(2 * j, facing)) for j, land in enumerate(view) if land is None)
+    return [(j, math.cos(math.radians(a)), math.sin(math.radians(a))) for j, a in angles if abs(a) < 90]
+
+
+def sheltered(spot, direction, period, end=None):
+    """(angle to the shore normal, share of height) of what the land lets through of a train. + comes from the right, seen from the sand.
+    Energy counts where the sea is open, weighted by how squarely it meets the beach."""
+    key = spot["id"], end, direction % 360, period
+    if key not in _sheltered:
+        w, whole = _beam(direction % 360, period)
+        sea = _open(spot["id"], spot["facing"], end)
+        x, y = total(w[j] * c for j, c, _ in sea), total(w[j] * s for j, _, s in sea)
+        _sheltered[key] = math.atan2(y, x) if x or y else 0.0, math.sqrt(total(w[j] * c ** .5 for j, c, _ in sea) / whole)
+    return _sheltered[key]
+
+
+# ---------- the plane ----------
 def xy(lon, lat):
+    """Kilometres east and north."""
     return (lon + 8.9) * KX, (lat - 37.0) * KY
 
 
+def project(lon, lat):
+    """Pixels on the coast map (data/geo/basemap.json)."""
+    return (lon + 9.175) * KX * MAP_SCALE, (37.362 - lat) * KY * MAP_SCALE
+
+
 def simplify(pts, tol):
-    """Douglas-Peucker, iterative. tol in the units of pts."""
-    keep = [False] * len(pts)
-    keep[0] = keep[-1] = True
-    stack = [(0, len(pts) - 1)]
+    """Douglas-Peucker. tol in the units of pts."""
+    keep, stack = {0, len(pts) - 1}, [(0, len(pts) - 1)]
     while stack:
         a, b = stack.pop()
         (x1, y1), (x2, y2) = pts[a], pts[b]
         dx, dy = x2 - x1, y2 - y1
-        L2 = dx * dx + dy * dy
+        length = dx * dx + dy * dy
         best, at = 0, None
         for i in range(a + 1, b):
             x, y = pts[i]
-            t = 0 if L2 == 0 else max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / L2))
+            t = max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / length)) if length else 0
             d = math.hypot(x - x1 - t * dx, y - y1 - t * dy)
             if d > best:
                 best, at = d, i
         if best > tol:
-            keep[at] = True
+            keep.add(at)
             stack += [(a, at), (at, b)]
-    return [p for p, k in zip(pts, keep) if k]
+    return [pts[i] for i in sorted(keep)]
 
 
-def hits(px, py, segs, brg):
+def hits(px, py, segs, bearing):
     """Distance in km to the nearest land along a compass bearing, or None."""
-    ux, uy = math.sin(math.radians(brg)), math.cos(math.radians(brg))
+    ux, uy = math.sin(math.radians(bearing)), math.cos(math.radians(bearing))
     near = None
     for x1, y1, x2, y2 in segs:
         ex, ey = x2 - x1, y2 - y1
@@ -51,90 +114,100 @@ def hits(px, py, segs, brg):
         if abs(den) < 1e-12:
             continue
         wx, wy = x1 - px, y1 - py
-        t = (wx * ey - wy * ex) / den
-        s = (wx * uy - wy * ux) / den
+        t, s = (wx * ey - wy * ex) / den, (wx * uy - wy * ux) / den
         if t > 0 and 0 <= s <= 1 and (near is None or t < near):
             near = t
     return near
 
 
 def on_land(px, py, segs):
-    """Even-odd test against the mainland, closed far inland to the north-east."""
-    n = 0
-    for x1, y1, x2, y2 in segs:
-        if (y1 > py) != (y2 > py) and px < x1 + (py - y1) * (x2 - x1) / (y2 - y1):
-            n += 1
-    return n % 2 == 1
+    return sum((y1 > py) != (y2 > py) and px < x1 + (py - y1) * (x2 - x1) / (y2 - y1) for x1, y1, x2, y2 in segs) % 2 == 1
 
 
-# Height ratio against the angle inside the shadow of a headland, random waves (Goda 1978, Smax 25); negative = in the open.
+# ---------- after moving a spot ----------
+# Height ratio against the angle inside the shadow of a headland, random waves (Goda 1978); negative = in the open.
 GODA = [(-40, 1.0), (-20, .95), (0, .70), (15, .50), (30, .32), (45, .20), (60, .12), (75, .08), (90, .05), (105, .04), (120, .03)]
+# Share of offshore height in the wave cell nearest the shore, by swell direction, five winters
+NEAR_FROM = (225, 260, 292, 307, 327)
+NEAR = {"SW": (1, .92, .82, .77, .69), "S1": (1, .92, .82, .77, .69), "S2": (1, .86, .71, .64, .55), "S3": (1, .50, .32, .28, .25),
+        "S4": (1, .49, .28, .22, .18), "S5": (1, .49, .28, .21, .17), "S6": (1, .49, .28, .21, .16)}
+MEASURED_BAYS = {"arrifana": (2050, 1340), "salema": (1300, 1235), "cabanas-velhas": (835, 715)}      # shoreline, chord in m (Loureiro et al. 2012)
 
 
-# Share of offshore height in the model cell nearest the shore, five winters (research/south_notes.md, data_sources.md)
-NEAR = {"S1": [(260, .92), (292, .82), (307, .77), (327, .69)], "S2": [(260, .86), (292, .71), (307, .64), (327, .55)],
-        "S3": [(260, .50), (292, .32), (307, .28), (327, .25)], "S4": [(260, .49), (292, .28), (307, .22), (327, .18)],
-        "S5": [(260, .49), (292, .28), (307, .21), (327, .17)], "S6": [(260, .49), (292, .28), (307, .21), (327, .16)]}
+def wrap_table(spot, view):
+    """[[swell direction, share of its height]]: halfway between diffraction alone and the wave model's share in the nearest cell."""
+    edge = max(i * STEP for i, d in enumerate(view) if d is None and 90 <= i * STEP <= 320)
+    near = list(zip(NEAR_FROM, NEAR[spot["cell"]]))
+    return [[d, round((lerp(d - edge, GODA) * min(1, lerp(d, near))) ** .5, 2)] for d in (230, 250, 270, 290, 300, 310, 320, 330, 345)]
 
 
-def wrap_table(spot, row):
-    """Share of open-sea swell height that reaches a spot, by swell direction.
+def bay(spot, shore, view, land, slope, gap):
+    """Scale, headlands and the view from both ends. Left and right as seen from the sand."""
+    px, py = xy(spot["lon"], spot["lat"])
+    f = math.radians(spot["facing"])
+    sea, right = (math.sin(f), math.cos(f)), (math.cos(f), -math.sin(f))
+    start = min(range(len(shore)), key=lambda i: math.hypot(shore[i][0] - px, shore[i][1] - py))
+    walk = {}
+    for step in (1, -1):                                          # 4 km of shore either way: (m walked, m to the right, m out to sea)
+        d, i, path = 0.0, start, []
+        while 0 <= i + step < len(shore) and d < 4:
+            d += math.dist(shore[i], shore[i + step])
+            i += step
+            x, y = shore[i][0] - shore[start][0], shore[i][1] - shore[start][1]
+            path.append((1000 * d, 1000 * (x * right[0] + y * right[1]), 1000 * (x * sea[0] + y * sea[1])))
+        walk["right" if path[min(15, len(path) - 1)][1] > 0 else "left"] = path
 
-    Floor: diffraction only. Ceiling: the wave model's own share in the cell nearest the shore. We take the geometric
-    midpoint, which is a judgement (research/nearshore.md); guide logs and the diary correct it.
-    """
-    from model import lerp
-    edge = max(i * STEP for i, d in enumerate(row) if d is None and 90 <= i * STEP <= 320)
-    near = [(225, 1.0)] + NEAR[spot["cell"] if spot["cell"] != "SW" else "S1"]
-    return edge, [[d, round((lerp(d - edge, GODA) * min(1, lerp(d, near))) ** .5, 2)] for d in (230, 250, 270, 290, 300, 310, 320, 330, 345)]
+    def tip(path, need, drop):
+        """The first headland that sticks out this far before the coast falls back."""
+        best = (0, 0, 0)
+        for p in path:
+            if p[2] > best[2]:
+                best = p
+            elif best[2] >= need and best[2] - p[2] > drop:
+                break
+        return best
 
-
-def log_scale(spot, table, log):
-    """Correction from a local guide's log: on his median day the face should be about chest to shoulder high.
-
-    Pulled towards 1 when there are few sessions. See research/calibration.md.
-    """
-    import model
-    hs, d, tp = log["offshore_hs_m"][1], log["offshore_swell_dir_deg"][1], 1.29 * log["open_meteo_swell_period_s"][1]
-    want = {"tonel": 1.75, "meia-praia": .95}.get(spot["id"], 1.45)          # Meia Praia is surfed smaller, on longboards
-    share = model.lerp(d, table) * model.lerp(tp, model.WRAP_PERIOD)
-    need = ((want / model.face_height(1, tp)) ** 1.25) / hs
-    return round((need / share) ** (log["n"] / (log["n"] + 8)), 2), [round(model.face_height(h * share, tp), 2) for h in log["offshore_hs_m"]]
+    outcrop, headland = ({e: tip(walk[e], *size) for e in ("left", "right")} for size in ((50, 5), (80, 25)))
+    scales = [(t["left"][0] + t["right"][0]) ** 2 / 100 / math.dist(t["left"][1:], t["right"][1:]) for t in (outcrop, headland)]
+    line, chord = MEASURED_BAYS.get(spot["id"], (0, 1))
+    aside, ends = {}, {}
+    for e, t in outcrop.items():                                  # two thirds of the way to the first outcrop, at the depth of the spot
+        aside[e] = max(-500, min(500, .67 * t[1])) / 1000
+        x, y = px + aside[e] * right[0], py + aside[e] * right[1]
+        for _ in range(20):
+            if not on_land(x, y, land):
+                break
+            x, y = x + .05 * sea[0], y + .05 * sea[1]
+        ends[e] = view(x, y)
+    return {"scale": round(line * line / 100 / chord or math.sqrt(scales[0] * scales[1]), 1), "tip": {e: round(t[2]) for e, t in headland.items()},
+            "slope": slope, "gap": gap, "width": round(1000 * (aside["right"] - aside["left"])), "view": view(px, py), "ends": ends}
 
 
 def main():
-    logs = {r["id"]: r.get("logged_sessions") for r in json.loads((ROOT / "research/spots_south.json").read_text(encoding="utf-8"))}
-    wraps = {}
-    coast = json.loads((ROOT / "data/geo/coastline.json").read_text(encoding="utf-8"))
-    lines = [simplify([xy(*p) for p in c], 0.012) for c in coast["chains"] + [r for r in coast["rings"] if len(r) > 25]]
+    coast = read("data/geo/coastline.json")
+    shore = [xy(*p) for p in max(coast["chains"], key=len)]
+    lines = [simplify([xy(*p) for p in c], .012) for c in coast["chains"] + [r for r in coast["rings"] if len(r) > 25]]
     segs = [(*a, *b) for c in lines for a, b in zip(c, c[1:])]
     m = max(lines, key=len)
-    ring = m + [(400, m[-1][1]), (400, 400), (m[0][0], 400), m[0]]
+    ring = m + [(400, m[-1][1]), (400, 400), (m[0][0], 400), m[0]]      # the mainland, closed far inland
     land = [(*a, *b) for a, b in zip(ring, ring[1:])]
-    spots = json.loads((ROOT / "engine/spots.json").read_text(encoding="utf-8"))
-    out, bad = {}, []
-    for s in spots:
-        px, py = xy(s["lon"], s["lat"])
-        if on_land(px, py, land):
-            bad.append(s["id"])
-        shore = hits(px, py, segs, (s["facing"] + 180) % 360)
-        near = [g for g in segs if min(abs(g[0] - px), abs(g[2] - px)) < RANGE_KM + 2 and min(abs(g[1] - py), abs(g[3] - py)) < RANGE_KM + 2]
-        row = []
-        for b in range(0, 360, STEP):
-            d = hits(px, py, near, b)
-            row.append(None if d is None or d > RANGE_KM else round(d, 2))
-        out[s["id"]] = row
-        if s["region"] != "west":
-            edge, table = wrap_table(s, row)
-            k, faces = log_scale(s, table, logs[s["id"]]) if logs.get(s["id"]) else (1.0, None)
-            wraps[s["id"]] = {"share": table, "scale": k}
-            print(f"{s['id']:<18} open to {edge}, share " + " ".join(f"{d}:{v}" for d, v in table) + f"  log {(logs.get(s['id']) or {}).get('n', 0)} faces {faces} x{k}")
-        free = [i * STEP for i, d in enumerate(row) if d is None]
-        print(f"{s['id']:<18} open {len(free) * STEP:>3} deg  {free[:1]} .. {free[-1:]}  beach {('%.2f km' % shore) if shore else 'NOT FOUND'} behind{'  ON LAND' if s['id'] in bad else ''}")
+
+    def view(x, y):
+        found = [hits(x, y, segs, b) for b in range(0, 360, STEP)]
+        return [None if d is None or d > RANGE_KM else round(d, 2) for d in found]
+
+    spots = read("engine/spots.json")
+    bad = [s["id"] for s in spots if on_land(*xy(s["lon"], s["lat"]), land)]
     if bad:
         sys.exit(f"on land, fix lat/lon first: {bad}")
-    (ROOT / "data/geo/wrap.json").write_text(json.dumps(wraps, separators=(",", ":")), encoding="utf-8")
-    (ROOT / "data/geo/exposure.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+    slopes = {b["id"]: (b.get("slope") or {}).get("low") for b in read("data/geo/sandbanks.json")["beaches"]}
+    # "gap" (deep, shallow or none: the gaps between the banks on satellite pictures) is kept: change it in bays.json itself
+    bays = {s["id"]: bay(s, shore, view, land, slopes.get(s["id"]) or .025, BAYS.get(s["id"], {"gap": "none"})["gap"]) for s in spots}
+    wraps = {s["id"]: {"share": wrap_table(s, bays[s["id"]]["view"])} for s in spots if s["region"] != "west"}
+    for name, data in (("wrap", wraps), ("bays", bays)):
+        (ROOT / f"data/geo/{name}.json").write_text(json.dumps(data, **COMPACT), encoding="utf-8")
+    for id, b in bays.items():
+        print(f"{id:<18} open {STEP * b['view'].count(None):>3} deg  bay scale {b['scale']:5.1f}  headlands {b['tip']}  ends {b['width']} m apart")
 
 
 if __name__ == "__main__":

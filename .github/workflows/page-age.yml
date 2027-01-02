@@ -1,20 +1,20 @@
-# Is the live page fresh? Fails (and GitHub mails the repository's owner) when the page online is 3 hours old or more
-# during the day, when the Page workflow publishes every two hours. Run by hand: Actions > Page age > Run workflow.
+# Fails, and GitHub mails the owner, when the page online is over 3 hours old by day: the Page workflow publishes every two.
 name: Page age
 on:
   schedule:
     - cron: "40 6-22 * * *"
   workflow_dispatch:
-permissions:
-  contents: read
+permissions: {}
 jobs:
   age:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: engine/page_age.py
-          sparse-checkout-cone-mode: false
-      - name: The live page is younger than 3 hours
-        run: python3 engine/page_age.py "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" 3
+      - env:
+          SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: |
+          made=$(curl -fsS --retry 3 "$SITE/made.json")
+          age() { echo $(( ($(date +%s) - $(date -d "$(jq -r ".$1 // .published" <<< "$made")" +%s)) / 60 )); }
+          echo "published $(age published) minutes ago, forecast pulled $(age fetched) minutes ago"
+          [ "$(age fetched)" -lt 360 ] || echo "::warning::The page shows an old forecast: is the weather feed failing?"
+          [ "$(age published)" -lt 180 ] || { echo "::error::The page online is old: look at the last runs of the Page workflow"; exit 1; }

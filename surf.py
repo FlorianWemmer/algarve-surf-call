@@ -21,31 +21,40 @@
                                         a new trip for everyone here; the old one moves to trips/
   python3 surf.py spots                 list spot ids
 """
-import json, os, sys
+import json, os, subprocess, sys
 from datetime import date, datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "engine"))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "engine"))
 import share, trip
 
 CMD = sys.argv[1] if len(sys.argv) > 1 else "help"
 if __name__ == "__main__" and CMD in ("update", "log", "sync"):
-    share.pull()                                  # before the rest is loaded, so new code from the others is used right away
+    if not os.environ.pop("SURF_PULLED", None):
+        old = share.git("rev-parse", "HEAD")
+        share.pull()
+        if share.git("rev-parse", "HEAD") != old:     # start again: new code from the others is used right away, never half of it
+            sys.exit(subprocess.call([sys.executable, *sys.argv], env={**os.environ, "SURF_PULLED": "1"}))
 import build, fetch, learn, model, recommend
+from trip import ROOT
 
 SIZES = {"flat": .15, "ankle": .3, "knee": .5, "thigh": .7, "waist": .9, "belly": 1.05, "chest": 1.2, "shoulder": 1.4,
-         "head": 1.7, "head high": 1.7, "overhead": 2.1, "well overhead": 2.7, "double overhead": 3.4, "triple overhead": 5.0}
+         "head": 1.7, "overhead": 2.1, "well overhead": 2.7, "double overhead": 3.4, "triple overhead": 5.0}
+# What a field may be, None is always fine: (values, what to say otherwise)
+WORDS = {"shape": (learn.SHAPES, f"shape is one of: {', '.join(learn.SHAPES)}."), "lip": (learn.LIPS, f"lip is one of: {', '.join(learn.LIPS)}."),
+         "source": (("cam", "video"), "source is \"cam\" for a webcam, \"video\" for sizes measured on a video; leave it out for what you saw yourself."),
+         "live": ((True, False), "\"live\": true goes with \"source\": \"cam\", for a webcam watched in moving video."),
+         "reader": (("blind",), "\"reader\" is \"blind\" when whoever read the size did not know the forecast."),
+         "dumps": ((True, False), "\"dumps\" is true when the waves only break straight onto the sand."),
+         "look": (("arrival",), "\"look\" is \"arrival\" for the check from the sand before paddling out.")}
+MOST = {"face_m": 15, "small_m": 15, "set_gap_min": 60, "set_waves": 20, "crowd": 500, "wave_s": 30, "waves_seen": 200, "waves_closed": 200, "waves_open": 200}
 
 
-def blind_forecast(o):
-    """What we said beforehand: the newest forecast anyone here made before the session started."""
-    files = (json.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "shared/forecasts").glob("*.json"))
-    said = learn.prior_forecast(o, files, "faces")
-    return round(said[0], 2) if said else None
+def number(x, low, high):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and low <= x <= high
 
 
-def start(first, last, title=None):
+def start(first, last, title="Surf call"):
     """A new trip for everyone who shares this folder. The old one moves to trips/<its first day>/."""
     try:
         ok = date.fromisoformat(first) <= date.fromisoformat(last)
@@ -61,83 +70,51 @@ def start(first, last, title=None):
         box.parent.mkdir(exist_ok=True)
         trip.SHARED.rename(box)
         print("the old trip is in", box.relative_to(ROOT))
-    trip.SHARED.mkdir()
-    new = {"title": title or "Surf call", "first": first, "last": last, "base": old.get("base", "Sagres"), "levels": old.get("levels", list(trip.LEVELS))}
-    trip.FILE.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    (trip.SHARED / "profile.json").write_text((ROOT / "engine/profile.json").read_text(encoding="utf-8"), encoding="utf-8")
+    trip.write(trip.FILE, {"title": title, "first": first, "last": last, "base": old.get("base", "Sagres"), "levels": old.get("levels", list(trip.LEVELS))})
+    trip.write("shared/profile.json", trip.read("engine/profile.json"))
     print("Now set shared/trip.json (base, levels) and shared/profile.json (your taste), then: python3 surf.py update")
 
 
 def clean(o, known):
     """Check one entry and put times and sizes into one form. Stops with a plain sentence if something is off."""
     who = f"{o.get('spot', '?')} {o.get('date', '?')}"
-    missing = [k for k in ("date", "from", "to", "spot") if not o.get(k)]
-    if missing:
-        raise SystemExit(f"Not saved. {who}: please add {', '.join(missing)}.")
-    if o["spot"] not in known:
-        raise SystemExit(f"Not saved. Unknown spot '{o['spot']}'. Choose one of: {', '.join(sorted(known))}")
+
+    def need(ok, text):
+        if not ok:
+            raise SystemExit(f"Not saved. {text}")
+
+    absent = [k for k in ("date", "from", "to", "spot") if not o.get(k)]
+    need(not absent, f"{who}: please add {', '.join(absent)}.")
+    need(o["spot"] in known, f"Unknown spot '{o['spot']}'. Choose one of: {', '.join(sorted(known))}")
     try:
-        day = date.fromisoformat(o["date"])
-        o["date"] = day.isoformat()                                # "20270302" is a date too, but nothing would ever match it
+        o["date"] = date.fromisoformat(o["date"]).isoformat()          # "20270302" is a date too, but nothing would ever match it
         for k in ("from", "to"):
             h, m = o[k].split(":")
             o[k] = f"{int(h):02d}:{int(m):02d}"
-        start = datetime.fromisoformat(f"{day}T{o['from']}")
-        end = datetime.fromisoformat(f"{day}T{o['to']}") if o["to"] != "24:00" else start
+        begin = datetime.fromisoformat(f"{o['date']}T{o['from']}")
+        end = datetime.fromisoformat(f"{o['date']}T{o['to']}") if o["to"] != "24:00" else begin
     except (ValueError, AttributeError, TypeError):
-        raise SystemExit(f"Not saved. {who}: write dates like 2027-03-02 and times like 09:30.")
-    if end < start:
-        raise SystemExit(f"Not saved. {who}: it ends at {o['to']}, before it starts at {o['from']}.")
-    if start > trip.now():
-        raise SystemExit(f"Not saved. {who} at {o['from']} is still to come.")
-    if (trip.now() - start).days > 300:
-        raise SystemExit(f"Not saved. {who} is almost a year ago or more. Is the year right?")
+        need(False, f"{who}: write dates like 2027-03-02 and times like 09:30.")
+    need(end >= begin, f"{who}: it ends at {o['to']}, before it starts at {o['from']}.")
+    need(begin <= trip.now(), f"{who} at {o['from']} is still to come.")
+    need((trip.now() - begin).days <= 300, f"{who} is almost a year ago or more. Is the year right?")
     if "size" in o:
         word = str(o.pop("size")).lower().strip()
-        found = SIZES.get(word) or SIZES.get(word.replace(" high", ""))
-        if found is None:
-            raise SystemExit(f"Not saved. {who}: unknown size '{word}'. Use one of: {', '.join(SIZES)}; or give face_m in metres.")
-        o["face_m"] = found
-    if o.get("face_m") is not None and (isinstance(o["face_m"], bool) or not isinstance(o["face_m"], (int, float)) or not 0 <= o["face_m"] <= 15):
-        raise SystemExit(f"Not saved. {who}: face_m is a number in metres. For words use \"size\", like \"head high\".")
-    if o.get("shape") not in (None, *learn.SHAPES):
-        raise SystemExit(f"Not saved. {who}: shape is one of: {', '.join(learn.SHAPES)}.")
-    if o.get("source") not in (None, "cam", "video"):
-        raise SystemExit(f"Not saved. {who}: source is \"cam\" for a webcam, \"video\" for sizes measured on a video; leave it out for what you saw yourself.")
-    if (o.get("ratings") is not None and not isinstance(o["ratings"], dict)) or (
-            o.get("stars") is not None and not o.get("level") and not o.get("ratings")):
-        raise SystemExit(f"Not saved. {who}: say whose stars they are, like \"ratings\": {{\"advanced\": 4}}.")
-    if o.get("lip") not in (None, *learn.LIPS):
-        raise SystemExit(f"Not saved. {who}: lip is one of: {', '.join(learn.LIPS)}.")
-    if o.get("live") not in (None, True, False) or o.get("live") and o.get("source") != "cam":
-        raise SystemExit(f"Not saved. {who}: \"live\": true goes with \"source\": \"cam\", for a webcam watched in moving video.")
-    for k, most in (("set_gap_min", 60), ("set_waves", 20), ("small_m", 15), ("crowd", 500), ("wave_s", 30), ("waves_seen", 200), ("waves_closed", 200), ("waves_open", 200)):
-        if o.get(k) is not None and (isinstance(o[k], bool) or not isinstance(o[k], (int, float)) or not 0 <= o[k] <= most):
-            raise SystemExit(f"Not saved. {who}: {k} is a number from 0 to {most}.")
-    if (o.get("waves_closed") or 0) + (o.get("waves_open") or 0) > (o.get("waves_seen") or 0):
-        raise SystemExit(f"Not saved. {who}: more waves closed and open than seen.")
-    if o.get("reader") not in (None, "blind"):
-        raise SystemExit(f"Not saved. {who}: \"reader\" is \"blind\" when whoever read the size did not know the forecast.")
-    if o.get("dumps") not in (None, True, False):
-        raise SystemExit(f"Not saved. {who}: \"dumps\" is true when the waves only break straight onto the sand.")
-    if o.get("look") not in (None, "arrival"):                    # the check from the sand of engine/gate.py: was it done, and did they move?
-        raise SystemExit(f"Not saved. {who}: \"look\" is \"arrival\" for the check from the sand before paddling out.")
-    if o.get("moved_to") is not None and (o["moved_to"] not in known or o["moved_to"] == o["spot"]):
-        raise SystemExit(f"Not saved. {who}: \"moved_to\" is the beach they drove on to after the check, another one of: {', '.join(sorted(known))}")
-    def valid_stars(n):
-        return not isinstance(n, bool) and isinstance(n, (int, float)) and 1 <= n <= 5
-
-    if (o.get("stars") is not None and not valid_stars(o["stars"])) or not all(
-            lv in model.LEVELS and valid_stars(n) for lv, n in learn.ratings(o).items()):
-        raise SystemExit(f"Not saved. {who}: ratings are 1 to 5 stars per level, like {{\"advanced\": 4}}.")
+        o["face_m"] = SIZES.get(word.replace(" high", ""))
+        need(o["face_m"], f"{who}: unknown size '{word}'. Use one of: {', '.join(SIZES)}; or give face_m in metres.")
+    for k, (values, text) in WORDS.items():
+        need(o.get(k) is None or o[k] in values, f"{who}: {text}")
+    need(not o.get("live") or o.get("source") == "cam", f"{who}: {WORDS['live'][1]}")
+    for k, most in MOST.items():
+        need(o.get(k) is None or number(o[k], 0, most), f"{who}: {k} is a number from 0 to {most}." + " In metres; for words use \"size\", like \"head high\"." * (k == "face_m"))
+    need((o.get("waves_closed") or 0) + (o.get("waves_open") or 0) <= (o.get("waves_seen") or 0), f"{who}: more waves closed and open than seen.")
+    need(o.get("moved_to") is None or o["moved_to"] in known and o["moved_to"] != o["spot"],
+         f"{who}: \"moved_to\" is the beach they drove on to after the check, another one of: {', '.join(sorted(known))}")
+    need((o.get("ratings") is None or isinstance(o["ratings"], dict)) and (o.get("stars") is None or o.get("level") or o.get("ratings")),
+         f"{who}: say whose stars they are, like \"ratings\": {{\"advanced\": 4}}.")
+    need((o.get("stars") is None or number(o["stars"], 1, 5)) and all(lv in trip.LEVELS and number(n, 1, 5) for lv, n in learn.ratings(o).items()),
+         f"{who}: ratings are 1 to 5 stars per level, like {{\"advanced\": 4}}.")
     return o
-
-
-def remember(o, base):
-    """Store the plain model size with a sighting, so it still teaches once its weather is no longer loaded."""
-    if o["date"] in {t[:10] for t in base["times"]}:
-        rows = learn.mean_at(base["hours"][o["spot"]], base["times"], o["date"], o["from"], o["to"])
-        o["model_m"] = None if rows[0]["gone"] else round(sum(r["raw_face"] for r in rows) / len(rows), 2)
 
 
 def log(new):
@@ -145,11 +122,15 @@ def log(new):
     new = [clean(o, known) for o in (new if isinstance(new, list) else [new])]        # all or nothing
     if not (ROOT / "data/raw/latest.json").exists():
         fetch.main()
-    base = model.run(model.load())
+    base = model.run()
+    said = [trip.read(f) for f in (ROOT / "shared/forecasts").glob("*.json")]
     for o in new:
         o.setdefault("by", share.me())
-        o["predicted_m"] = blind_forecast(o)
-        remember(o, base)
+        before = learn.prior_forecast(o, said)                      # the newest forecast anyone here made before the session started
+        o["predicted_m"] = None if before is None else round(before, 2)
+        if o["date"] in {t[:10] for t in base["times"]}:            # the plain model size, so it still teaches once its weather is no longer loaded
+            rows = learn.during(o, base)
+            o["model_m"] = None if rows[0]["gone"] else round(learn.average(rows, "raw_face"), 2)
         learn.save(o)
         print(f"saved: {o['spot']} {o['date']} {o['from']}-{o['to']}, {'no size' if o.get('face_m') is None else format(o['face_m'], 'g') + ' m'}")
     return ", ".join(dict.fromkeys(o["spot"] for o in new))
@@ -157,19 +138,18 @@ def log(new):
 
 def serve(wifi):
     import functools, http.server, socket
-    if not (ROOT / "web/index.html").exists():
+    if not all((ROOT / "web" / f).exists() for f in ("index.html", "survey.json")):
         fetch.main()
         build.main()
-    host = "0.0.0.0" if wifi else "127.0.0.1"
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "web"))
     for port in range(8765, 8785):
-        with socket.socket() as probe:                          # something already answers here: leave it alone
-            if probe.connect_ex(("127.0.0.1", port)) == 0:
+        with socket.socket() as probe:
+            if probe.connect_ex(("127.0.0.1", port)) == 0:          # something already answers here
                 continue
         try:
-            server = http.server.ThreadingHTTPServer((host, port), handler)
+            server = http.server.ThreadingHTTPServer(("0.0.0.0" if wifi else "127.0.0.1", port), handler)
             break
-        except OSError:                                         # taken by something else: try the next one
+        except OSError:
             continue
     else:
         raise SystemExit("No free port between 8765 and 8784.")
@@ -204,7 +184,7 @@ def main(args):
     elif CMD == "rebuild":
         build.show(build.main())
     elif CMD == "show":
-        build.show(json.loads((ROOT / "data/today.json").read_text(encoding="utf-8")), args[1] if len(args) > 1 else None)
+        build.show(trip.read("data/today.json"), args[1] if len(args) > 1 else None)
     elif CMD == "people":
         recommend.main(args[1:])
     elif CMD == "start" and len(args) > 2:

@@ -1,604 +1,83 @@
 {
- "about": "Share of the surfable waves that go left, as the surfer sees it riding towards the beach. left: at the usual swell from the north-west. turn: how far the share moves with the angle of the swell (from the right, seen from the sand: more rights). tide: added to left at low and high. sure: 0 nothing known to 1 certain; the score pulls the share towards half and half by what is missing. n: independent sources. The numbers are our reading of what guides and dated reports say, nobody has counted waves. Short names of sources: facts/general.json; SGA with a date is a dated report.",
+ "about": "Share of the surfable waves that go left, as the surfer sees it riding towards the beach. left: at the usual swell from the north-west. turn: how far the share moves with the angle of the swell (from the right, seen from the sand: more rights). sure: 0 nothing known to 1 certain; the score pulls the share towards half and half by what is missing. n: independent sources. The numbers are our reading of what guides and dated reports say, nobody has counted waves.",
  "spots": {
-  "arrifana": {
-   "left": 0.47,
-   "turn": 0.15,
-   "sure": 0.4,
-   "n": 3,
-   "why": "Peaks at both ends and in the middle. Guides say both, dated reports have one perfect left and one day of both.",
-   "parts": [
-    [
-     "north end",
-     "right, shorter left"
-    ],
-    [
-     "middle",
-     "both"
-    ],
-    [
-     "south end",
-     "both, the left leads away from the rocks"
-    ]
-   ],
-   "sources": [
-    "SC",
-    "RA",
-    "SGA 2024-03-13, 2024-08-18"
-   ]
-  },
-  "arrifana-point": {
-   "left": 0,
-   "turn": 0,
-   "sure": 0.98,
-   "n": 7,
-   "why": "A right along the rocks, nothing else. One guide has a left on the other headland.",
-   "parts": [
-    [
-     "harbour rocks",
-     "right"
-    ]
-   ],
-   "sources": [
-    "AS",
-    "SA",
-    "SH",
-    "RA",
-    "PG",
-    "swell-algarve 2012-11-11",
-    "SGA 2021-12-10"
-   ]
-  },
-  "vale-figueira": {
-   "left": 0.55,
-   "turn": 0.25,
-   "sure": 0.35,
-   "n": 3,
-   "why": "Shifting banks. Surf Atlas names hollow lefts in west swell, a rental shop names barrels off the right-hand banks.",
-   "parts": [
-    [
-     "south side",
-     "left"
-    ],
-    [
-     "rest",
-     "both, shifting"
-    ]
-   ],
-   "sources": [
-    "SA (Aljezur page)",
-    "RA",
-    "local comment 2005"
-   ]
-  },
-  "bordeira": {
-   "left": 0.55,
-   "turn": 0.2,
-   "sure": 0.5,
-   "n": 5,
-   "why": "A-frame at the south end with the longer left, rights at the river mouth, both elsewhere. Three dated reports have more or longer lefts.",
-   "parts": [
-    [
-     "south end",
-     "both, the left is longer"
-    ],
-    [
-     "river mouth",
-     "right"
-    ],
-    [
-     "middle and north",
-     "both"
-    ]
-   ],
-   "sources": [
-    "SS",
-    "SGA 2023-04-20, 2023-07-12",
-    "surfcamps.de",
-    "Nomad Surfers",
-    "swell-algarve 2015-08-10"
-   ]
-  },
-  "carrapateira-left": {
-   "left": 1,
-   "turn": 0,
-   "sure": 0.95,
-   "n": 6,
-   "why": "A left off the south headland. Two pages of one author say right, six sources and the shape of the coast say left.",
-   "parts": [
-    [
-     "below the boardwalk",
-     "left"
-    ]
-   ],
-   "sources": [
-    "SC",
-    "SA",
-    "SGA",
-    "PG",
-    "WS",
-    "surfnomade"
-   ]
-  },
-  "amado": {
-   "left": 0.45,
-   "turn": 0.25,
-   "sure": 0.5,
-   "n": 6,
-   "why": "Peaks both ways. A longer right under the north headland, a left in front of the car park, longer lefts in rare south-west swell.",
-   "parts": [
-    [
-     "north end",
-     "longer right"
-    ],
-    [
-     "middle",
-     "both"
-    ],
-    [
-     "car park",
-     "left over a rock"
-    ],
-    [
-     "south end",
-     "both, hollower"
-    ]
-   ],
-   "sources": [
-    "SC",
-    "AS",
-    "SA (Amado page)",
-    "Surfergalaxy (search extract)",
-    "WS",
-    "SGA 2020-07-31, 2021-05-19"
-   ]
-  },
-  "cordoama": {
-   "left": 0.4,
-   "turn": 0.2,
-   "sure": 0.55,
-   "n": 3,
-   "why": "Both in front of the access, cleaner rights over a small reef at the south end. All three dated reports that name a side say right.",
-   "parts": [
-    [
-     "south end",
-     "right"
-    ],
-    [
-     "middle and north",
-     "both"
-    ]
-   ],
-   "sources": [
-    "SC",
-    "SA (Cordoama page)",
-    "SGA 2020-08-04, 2023-09-02, 2024-09-19"
-   ]
-  },
-  "castelejo": {
-   "left": 0.62,
-   "turn": 0.2,
-   "sure": 0.6,
-   "n": 4,
-   "why": "Central peak both ways and a left off the south rocks. Five dated reports have lefts, often long, one has rights.",
-   "parts": [
-    [
-     "middle",
-     "both"
-    ],
-    [
-     "south end",
-     "left"
-    ],
-    [
-     "north rocks",
-     "right"
-    ]
-   ],
-   "sources": [
-    "SC",
-    "SA (Cordoama page)",
-    "WS",
-    "SGA 2019-01-01, 2019-01-12, 2020-11-10, 2021-08-26, 2024-11-28, 2025-05-01"
-   ]
-  },
-  "ponta-ruiva": {
-   "left": 0.75,
-   "turn": 0.1,
-   "sure": 0.75,
-   "n": 7,
-   "why": "A long left point, sand peaks both ways, one fast right at the north rocks.",
-   "parts": [
-    [
-     "south point",
-     "left"
-    ],
-    [
-     "middle",
-     "both"
-    ],
-    [
-     "north rocks",
-     "right, fast and heavy"
-    ]
-   ],
-   "sources": [
-    "SS",
-    "SA",
-    "PT",
-    "longboard association",
-    "local review 2021",
-    "swell-algarve 2014-08-30",
-    "SGA 2024-01-29, 2024-10-10"
-   ]
-  },
-  "telheiro": {
-   "left": 0.6,
-   "turn": 0.2,
-   "sure": 0.25,
-   "n": 2,
-   "why": "One guide says mostly left, a local photographer says peaks both ways.",
-   "parts": [
-    [
-     "whole beach",
-     "both, more lefts"
-    ]
-   ],
-   "sources": [
-    "ND",
-    "IS"
-   ]
-  },
-  "beliche": {
-   "left": 0.5,
-   "turn": 0.2,
-   "sure": 0.35,
-   "n": 6,
-   "why": "The wedge at the east end is a left for bodyboarders, the middle has both, Surf Atlas prefers the rights on a rising tide.",
-   "parts": [
-    [
-     "east end",
-     "left wedge"
-    ],
-    [
-     "middle",
-     "both"
-    ],
-    [
-     "west side",
-     "right, mellower"
-    ]
-   ],
-   "sources": [
-    "IS",
-    "GF",
-    "VS",
-    "SA (Beliche page)",
-    "SGA 2024-06-26, 2024-10-25, 2025-02-13",
-    "swell-algarve 2015-03-07, 2016-01-30"
-   ]
-  },
-  "tonel": {
-   "left": 0.52,
-   "turn": 0.2,
-   "sure": 0.3,
-   "n": 4,
-   "why": "Sources disagree: Soul & Surf has two rights, the local guide's dated reports are mainly lefts, others have both at the rock.",
-   "parts": [
-    [
-     "north side",
-     "mostly right"
-    ],
-    [
-     "at the rock",
-     "both"
-    ],
-    [
-     "south side",
-     "both, a hollow left in the corner"
-    ]
-   ],
-   "sources": [
-    "SS",
-    "SC",
-    "SA (Sagres page)",
-    "SGA 2020-09-28, 2021-03-15, 2021-03-20, 2021-07-08, 2024-12-08"
-   ]
-  },
-  "mareta": {
-   "left": 0.42,
-   "turn": 0.25,
-   "sure": 0.3,
-   "n": 2,
-   "why": "Both. Swell wraps in from the west, that favours rights, and the one dated report has them.",
-   "parts": [
-    [
-     "middle",
-     "both"
-    ]
-   ],
-   "sources": [
-    "SA (Sagres page)",
-    "SGA 2024-02-18"
-   ]
-  },
-  "martinhal": {
-   "left": 0.5,
-   "turn": 0,
-   "sure": 0,
-   "n": 0,
-   "why": "Nothing found.",
+  "arrifana": {"left": 0.47, "turn": 0.15, "sure": 0.4, "n": 3,
+   "parts": [["north end", "right, shorter left"], ["middle", "both"], ["south end", "both, the left leads away from the rocks"]],
+   "why": "Peaks at both ends and in the middle. Guides say both, dated reports have one perfect left and one day of both."},
+  "arrifana-point": {"left": 0, "turn": 0, "sure": 0.98, "n": 7,
+   "parts": [["harbour rocks", "right"]],
+   "why": "A right along the rocks, nothing else. One guide has a left on the other headland."},
+  "vale-figueira": {"left": 0.55, "turn": 0.25, "sure": 0.35, "n": 3,
+   "parts": [["south side", "left"], ["rest", "both, shifting"]],
+   "why": "Shifting banks. Surf Atlas names hollow lefts in west swell, a rental shop names barrels off the right-hand banks."},
+  "bordeira": {"left": 0.55, "turn": 0.2, "sure": 0.5, "n": 5,
+   "parts": [["south end", "both, the left is longer"], ["river mouth", "right"], ["middle and north", "both"]],
+   "why": "A-frame at the south end with the longer left, rights at the river mouth, both elsewhere. Three dated reports have more or longer lefts."},
+  "carrapateira-left": {"left": 1, "turn": 0, "sure": 0.95, "n": 6,
+   "parts": [["below the boardwalk", "left"]],
+   "why": "A left off the south headland. Two pages of one author say right, six sources and the shape of the coast say left."},
+  "amado": {"left": 0.45, "turn": 0.25, "sure": 0.5, "n": 6,
+   "parts": [["north end", "longer right"], ["middle", "both"], ["car park", "left over a rock"], ["south end", "both, hollower"]],
+   "why": "Peaks both ways. A longer right under the north headland, a left in front of the car park, longer lefts in rare south-west swell."},
+  "cordoama": {"left": 0.4, "turn": 0.2, "sure": 0.55, "n": 3,
+   "parts": [["south end", "right"], ["middle and north", "both"]],
+   "why": "Both in front of the access, cleaner rights over a small reef at the south end. All three dated reports that name a side say right."},
+  "castelejo": {"left": 0.62, "turn": 0.2, "sure": 0.6, "n": 4,
+   "parts": [["middle", "both"], ["south end", "left"], ["north rocks", "right"]],
+   "why": "Central peak both ways and a left off the south rocks. Five dated reports have lefts, often long, one has rights."},
+  "ponta-ruiva": {"left": 0.75, "turn": 0.1, "sure": 0.75, "n": 7,
+   "parts": [["south point", "left"], ["middle", "both"], ["north rocks", "right, fast and heavy"]],
+   "why": "A long left point, sand peaks both ways, one fast right at the north rocks."},
+  "telheiro": {"left": 0.6, "turn": 0.2, "sure": 0.25, "n": 2,
+   "parts": [["whole beach", "both, more lefts"]],
+   "why": "One guide says mostly left, a local photographer says peaks both ways."},
+  "beliche": {"left": 0.5, "turn": 0.2, "sure": 0.35, "n": 6,
+   "parts": [["east end", "left wedge"], ["middle", "both"], ["west side", "right, mellower"]],
+   "why": "The wedge at the east end is a left for bodyboarders, the middle has both, Surf Atlas prefers the rights on a rising tide."},
+  "tonel": {"left": 0.52, "turn": 0.2, "sure": 0.3, "n": 4,
+   "parts": [["north side", "mostly right"], ["at the rock", "both"], ["south side", "both, a hollow left in the corner"]],
+   "why": "Sources disagree: Soul & Surf has two rights, the local guide's dated reports are mainly lefts, others have both at the rock."},
+  "mareta": {"left": 0.42, "turn": 0.25, "sure": 0.3, "n": 2,
+   "parts": [["middle", "both"]],
+   "why": "Both. Swell wraps in from the west, that favours rights, and the one dated report has them."},
+  "martinhal": {"left": 0.5, "turn": 0, "sure": 0, "n": 0,
    "parts": [],
-   "sources": []
-  },
-  "barranco": {
-   "left": 0.5,
-   "turn": 0.15,
-   "sure": 0.5,
-   "n": 2,
-   "why": "A left on one side, a right on the other, both long on their day. The right is a little faster.",
-   "parts": [
-    [
-     "east side",
-     "left, slower"
-    ],
-    [
-     "west side",
-     "right, a little faster"
-    ]
-   ],
-   "sources": [
-    "SS",
-    "SGA 2018-01-20, 2022-10-08, 2023-03-29, 2023-10-21"
-   ]
-  },
-  "ingrina": {
-   "left": 0.97,
-   "turn": 0,
-   "sure": 0.95,
-   "n": 4,
-   "why": "The left off the rock. The right shown in old guides hardly exists.",
-   "parts": [
-    [
-     "east of the rock",
-     "left"
-    ]
-   ],
-   "sources": [
-    "SS",
-    "PT",
-    "IS",
-    "SGA 2020-02-12, 2022-10-23, 2023-03-09, 2023-03-13"
-   ]
-  },
-  "zavial-point": {
-   "left": 0,
-   "turn": 0,
-   "sure": 0.98,
-   "n": 6,
-   "why": "A right along the west rocks.",
-   "parts": [
-    [
-     "west rocks",
-     "right"
-    ]
-   ],
-   "sources": [
-    "SC",
-    "SA",
-    "AS",
-    "FR",
-    "SGA",
-    "VS"
-   ]
-  },
-  "zavial-beach": {
-   "left": 0.52,
-   "turn": 0.15,
-   "tide": [
-    -0.05,
-    0.1
-   ],
-   "sure": 0.4,
-   "n": 4,
-   "why": "Peaks both ways, a longer left as the tide fills in.",
-   "parts": [
-    [
-     "middle",
-     "both, fast"
-    ],
-    [
-     "east end",
-     "both, easier"
-    ],
-    [
-     "on a fuller tide",
-     "longer left"
-    ]
-   ],
-   "sources": [
-    "SC",
-    "AS",
-    "SA",
-    "SGA 2022-04-10"
-   ]
-  },
-  "salema": {
-   "left": 0.5,
-   "turn": 0,
-   "sure": 0,
-   "n": 1,
-   "why": "Both, nobody says more.",
-   "parts": [
-    [
-     "whole beach",
-     "both"
-    ]
-   ],
-   "sources": [
-    "our notes on the south coast"
-   ]
-  },
-  "cabanas-velhas": {
-   "left": 0.28,
-   "turn": 0.15,
-   "sure": 0.65,
-   "n": 2,
-   "why": "The reef right is the main wave: four dated reports have rights only, two have both, one a left.",
-   "parts": [
-    [
-     "reef",
-     "right"
-    ],
-    [
-     "other side of the reef",
-     "left, mellower, at times hollow"
-    ]
-   ],
-   "sources": [
-    "SS",
-    "SGA",
-    "SGA 2022-03-16, 2022-12-03, 2023-03-10, 2023-03-28, 2023-12-03, 2024-05-11"
-   ]
-  },
-  "burgau": {
-   "left": 0.38,
-   "turn": 0.35,
-   "sure": 0.6,
-   "n": 3,
-   "why": "West swell makes the right by the west reef, easterly swell the left at the east end, the middle has both.",
-   "parts": [
-    [
-     "west end",
-     "right"
-    ],
-    [
-     "middle",
-     "both"
-    ],
-    [
-     "east end",
-     "left, in easterly swell"
-    ]
-   ],
-   "sources": [
-    "SS",
-    "AS",
-    "SGA"
-   ]
-  },
-  "luz-beach": {
-   "left": 0.48,
-   "turn": 0.2,
-   "sure": 0.25,
-   "n": 1,
-   "why": "Both on the sand, a rare right at the west end.",
-   "parts": [
-    [
-     "middle",
-     "both"
-    ],
-    [
-     "west end",
-     "rare right"
-    ]
-   ],
-   "sources": [
-    "SS"
-   ]
-  },
-  "porto-de-mos": {
-   "left": 0.33,
-   "turn": 0.35,
-   "sure": 0.65,
-   "n": 4,
-   "why": "West swell makes the long right at the west reef, easterly swell a left at the east reef, the sand has both.",
-   "parts": [
-    [
-     "west reef",
-     "right"
-    ],
-    [
-     "middle",
-     "both"
-    ],
-    [
-     "east reef",
-     "left, in easterly swell"
-    ]
-   ],
-   "sources": [
-    "SS",
-    "TAF",
-    "SC",
-    "SGA 2017-12-30, 2020-12-05, 2025-02-19"
-   ]
-  },
-  "meia-praia": {
-   "left": 0.43,
-   "turn": 0.2,
-   "tide": [
-    -0.08,
-    0.03
-   ],
-   "sure": 0.45,
-   "n": 2,
-   "why": "A right off the harbour wall up to mid tide, small peaks both ways along the rest.",
-   "parts": [
-    [
-     "harbour wall",
-     "right, up to mid tide"
-    ],
-    [
-     "rest",
-     "both"
-    ]
-   ],
-   "sources": [
-    "SS",
-    "TAF"
-   ]
-  },
-  "vau": {
-   "left": 0.58,
-   "turn": 0.15,
-   "sure": 0.25,
-   "n": 1,
-   "why": "A heavy left on the east ledge on rare days, both on the sand.",
-   "parts": [
-    [
-     "east ledge",
-     "left, heavy"
-    ],
-    [
-     "sand",
-     "both"
-    ]
-   ],
-   "sources": [
-    "SW"
-   ]
-  },
-  "praia-da-rocha": {
-   "left": 0.55,
-   "turn": 0.2,
-   "sure": 0.4,
-   "n": 2,
-   "why": "The left at the jetty with size, rights beside it, both in the middle.",
-   "parts": [
-    [
-     "jetty",
-     "left"
-    ],
-    [
-     "middle",
-     "both"
-    ]
-   ],
-   "sources": [
-    "AS",
-    "SW"
-   ]
-  }
+   "why": "Nothing found."},
+  "barranco": {"left": 0.5, "turn": 0.15, "sure": 0.5, "n": 2,
+   "parts": [["east side", "left, slower"], ["west side", "right, a little faster"]],
+   "why": "A left on one side, a right on the other, both long on their day. The right is a little faster."},
+  "ingrina": {"left": 0.97, "turn": 0, "sure": 0.95, "n": 4,
+   "parts": [["east of the rock", "left"]],
+   "why": "The left off the rock. The right shown in old guides hardly exists."},
+  "zavial-point": {"left": 0, "turn": 0, "sure": 0.98, "n": 6,
+   "parts": [["west rocks", "right"]],
+   "why": "A right along the west rocks."},
+  "zavial-beach": {"left": 0.52, "turn": 0.15, "sure": 0.4, "n": 4,
+   "parts": [["middle", "both, fast"], ["east end", "both, easier"], ["on a fuller tide", "longer left"]],
+   "why": "Peaks both ways, a longer left as the tide fills in."},
+  "salema": {"left": 0.5, "turn": 0, "sure": 0, "n": 1,
+   "parts": [["whole beach", "both"]],
+   "why": "Both, nobody says more."},
+  "cabanas-velhas": {"left": 0.28, "turn": 0.15, "sure": 0.65, "n": 2,
+   "parts": [["reef", "right"], ["other side of the reef", "left, mellower, at times hollow"]],
+   "why": "The reef right is the main wave: four dated reports have rights only, two have both, one a left."},
+  "burgau": {"left": 0.38, "turn": 0.35, "sure": 0.6, "n": 3,
+   "parts": [["west end", "right"], ["middle", "both"], ["east end", "left, in easterly swell"]],
+   "why": "West swell makes the right by the west reef, easterly swell the left at the east end, the middle has both."},
+  "luz-beach": {"left": 0.48, "turn": 0.2, "sure": 0.25, "n": 1,
+   "parts": [["middle", "both"], ["west end", "rare right"]],
+   "why": "Both on the sand, a rare right at the west end."},
+  "porto-de-mos": {"left": 0.33, "turn": 0.35, "sure": 0.65, "n": 4,
+   "parts": [["west reef", "right"], ["middle", "both"], ["east reef", "left, in easterly swell"]],
+   "why": "West swell makes the long right at the west reef, easterly swell a left at the east reef, the sand has both."},
+  "meia-praia": {"left": 0.43, "turn": 0.2, "sure": 0.45, "n": 2,
+   "parts": [["harbour wall", "right, up to mid tide"], ["rest", "both"]],
+   "why": "A right off the harbour wall up to mid tide, small peaks both ways along the rest."},
+  "vau": {"left": 0.58, "turn": 0.15, "sure": 0.25, "n": 1,
+   "parts": [["east ledge", "left, heavy"], ["sand", "both"]],
+   "why": "A heavy left on the east ledge on rare days, both on the sand."},
+  "praia-da-rocha": {"left": 0.55, "turn": 0.2, "sure": 0.4, "n": 2,
+   "parts": [["jetty", "left"], ["middle", "both"]],
+   "why": "The left at the jetty with size, rights beside it, both in the middle."}
  }
 }

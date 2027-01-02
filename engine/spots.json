@@ -5,52 +5,21 @@
   "region": "west",
   "lat": 37.2914,
   "lon": -8.867,
-  "park": [
-   37.29574,
-   -8.86475
-  ],
+  "park": [37.29574, -8.86475],
   "facing": 252,
   "cell": "W1",
   "wind": "arrifana",
   "factor": 0.98,
-  "quality": {
-   "beginner": 0.95,
-   "intermediate": 0.95,
-   "advanced": 0.9,
-   "expert": 0.7
-  },
-  "max_face": {
-   "beginner": 1.23,
-   "intermediate": 1.5,
-   "advanced": 2.32,
-   "expert": 2.68
-  },
+  "quality": {"beginner": 0.95, "intermediate": 0.95, "advanced": 0.9, "expert": 0.7},
+  "max_face": {"beginner": 1.23, "intermediate": 1.5, "advanced": 2.32, "expert": 2.68},
   "min_face": null,
-  "tide": [
-   0.7,
-   1,
-   0.55
-  ],
-  "wind8": [
-   1,
-   1,
-   1,
-   0.85,
-   0.05,
-   0.05,
-   0.05,
-   0.6
-  ],
+  "tide": [0.7, 1, 0.55],
+  "wind8": [1, 1, 1, 0.85, 0.05, 0.05, 0.05, 0.6],
   "drive": 58,
-  "label": [
-   -46,
-   -6,
-   "end"
-  ],
+  "label": [-46, -6, "end"],
   "good": "Sheltered bay under high cliffs. The first choice in north wind.",
   "tip": "Best at mid tide. Near low tide, or with more than about 2.5 m of swell at sea, most waves break all at once.",
   "hazard": "Currents out to sea at both ends after storms. Rocks at the south end. Waves break hard on the sand at high tide. Stones fall from the cliffs: keep away from them.",
-  "cam": "arrifana",
   "more": {
    "peaks": [
     "North end, below the harbour: right, shorter left. The smallest waves of the bay in winter. Intermediates.",
@@ -63,52 +32,12 @@
    "access": "Park on the cliff top; the steep road down is for residents. 5 min down on foot, a stiff climb back. After storms the beach road can be closed.",
    "crowd": "The busiest beach on the coast: in north wind or big swell everybody comes here. Mostly relaxed."
   },
-  "wrap": [
-   [
-    240,
-    0.75
-   ],
-   [
-    270,
-    0.65
-   ],
-   [
-    300,
-    0.56
-   ],
-   [
-    320,
-    0.48
-   ],
-   [
-    340,
-    0.38
-   ]
-  ],
+  "wrap": [[240, 0.75], [270, 0.65], [300, 0.56], [320, 0.48], [340, 0.38]],
   "area": "Arrifana",
-  "sets": true,
   "current": 1,
   "hollow": 0.5,
-  "closes": {
-   "face": 3.39,
-   "tide": [
-    0.69,
-    0.86
-   ],
-   "guides": [
-    2.33,
-    1,
-    0.75
-   ],
-   "from": "114 webcam pictures on 100 days (engine/tune.py)"
-  },
-  "calm": [
-   [
-    340,
-    120,
-    0.5
-   ]
-  ]
+  "closes": {"face": 3.39, "tide": [0.69, 0.86], "guides": [2.33, 1, 0.75], "from": "114 webcam pictures on 100 days"},
+  "calm": [[340, 120, 0.5]]
  },
  {
   "id": "arrifana-point",
@@ -116,86 +45,31 @@
   "region": "west",
   "lat": 37.2944,
   "lon": -8.871,
-  "park": [
-   37.29574,
-   -8.86475
-  ],
+  "park": [37.29574, -8.86475],
   "facing": 180,
   "cell": "W1",
   "wind": "arrifana",
   "factor": 0.92,
-  "quality": {
-   "beginner": 0,
-   "intermediate": 0,
-   "advanced": 0,
-   "expert": 0.95
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.22,
-   "advanced": 1.22,
-   "expert": 5.49
-  },
+  "quality": {"beginner": 0, "intermediate": 0, "advanced": 0, "expert": 0.95},
+  "max_face": {"beginner": 1.12, "intermediate": 1.22, "advanced": 1.22, "expert": 5.49},
   "min_face": 2.44,
-  "tide": [
-   0.5,
-   1,
-   0.7
-  ],
-  "wind8": [
-   1,
-   1,
-   0.75,
-   0.6,
-   0.05,
-   0.05,
-   0.05,
-   0.6
-  ],
+  "tide": [0.5, 1, 0.7],
+  "wind8": [1, 1, 0.75, 0.6, 0.05, 0.05, 0.05, 0.6],
   "drive": 58,
-  "label": [
-   -62,
-   -34,
-   "end"
-  ],
+  "label": [-62, -34, "end"],
   "good": "Long right over big stones below the harbour. Needs real swell.",
   "tip": "Works on days when the beach is too big.",
   "hazard": "You start right in front of a rock, over shallow stones. Strong current.",
-  "cam": "arrifana",
   "more": {
-   "peaks": [
-    "The point (Kangaroos): right, 50 to 150 m, up to 300 m on the best days. Experts only."
-   ],
+   "peaks": ["The point (Kangaroos): right, 50 to 150 m, up to 300 m on the best days. Experts only."],
    "plan_b": "No line of waves around the headland: surf the north end of the beach instead. Waves washing over the rock: too big or too low, only watch.",
    "check": "The cliff top by the car park, or near the fort. Watch for at least 15 min.",
    "sand": "Rock, so it changes little. The end of the wave runs onto the beach, where a current flows out in winter.",
    "access": "Same car park as the beach. The way out is the deep water beside the harbour.",
    "crowd": "Few surfers, mostly locals. Wait your turn."
   },
-  "wrap": [
-   [
-    240,
-    0.95
-   ],
-   [
-    270,
-    0.88
-   ],
-   [
-    300,
-    0.75
-   ],
-   [
-    320,
-    0.6
-   ],
-   [
-    340,
-    0.45
-   ]
-  ],
+  "wrap": [[240, 0.95], [270, 0.88], [300, 0.75], [320, 0.6], [340, 0.45]],
   "area": "Arrifana",
-  "sets": true,
   "current": 3,
   "hollow": 2
  },
@@ -205,57 +79,23 @@
   "region": "west",
   "lat": 37.2487,
   "lon": -8.8712,
-  "park": [
-   37.24752,
-   -8.86693
-  ],
+  "park": [37.24752, -8.86693],
   "facing": 294,
   "cell": "W2",
   "wind": "carrapateira",
   "factor": 1.0,
-  "quality": {
-   "beginner": 0,
-   "intermediate": 0.4,
-   "advanced": 0.8,
-   "expert": 0.85
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.2,
-   "advanced": 2.44,
-   "expert": 3.17
-  },
+  "quality": {"beginner": 0, "intermediate": 0.4, "advanced": 0.8, "expert": 0.85},
+  "max_face": {"beginner": 1.12, "intermediate": 1.2, "advanced": 2.44, "expert": 3.17},
   "min_face": null,
-  "tide": [
-   0.6,
-   1,
-   0.6
-  ],
-  "wind8": [
-   0.25,
-   0.6,
-   1,
-   1,
-   0.6,
-   0.05,
-   0.05,
-   0.05
-  ],
+  "tide": [0.6, 1, 0.6],
+  "wind8": [0.25, 0.6, 1, 1, 0.6, 0.05, 0.05, 0.05],
   "drive": 49,
-  "label": [
-   -46,
-   -2,
-   "end"
-  ],
+  "label": [-46, -2, "end"],
   "good": "Wide, empty and open to every swell. For days when Arrifana is too small.",
   "tip": "Best within two hours of mid tide.",
   "hazard": "Strong currents. Nobody around, never alone.",
-  "cam": null,
   "more": {
-   "peaks": [
-    "South side: left. Intermediate and up.",
-    "Rest of the beach: left and right on moving sandbanks. Good intermediates when it is small."
-   ],
+   "peaks": ["South side: left. Intermediate and up.", "Rest of the beach: left and right on moving sandbanks. Good intermediates when it is small."],
    "plan_b": "White water from cliff to cliff, or a strong current along the beach: go to Arrifana. High tide up to the cliffs: wait 2 hours.",
    "check": "The car park above the beach.",
    "sand": "The sandbanks move with every swell.",
@@ -263,17 +103,9 @@
    "crowd": "Usually empty."
   },
   "area": "Arrifana",
-  "sets": true,
   "current": 3,
   "hollow": 1.5,
-  "closes": {
-   "face": 3.44,
-   "tide": [
-    1,
-    0.75
-   ],
-   "from": "guides' closing face 2.5 m; too big offshore 2.75 m"
-  }
+  "closes": {"face": 3.44, "tide": [1, 0.75], "from": "guides' closing face 2.5 m; too big offshore 2.75 m"}
  },
  {
   "id": "bordeira",
@@ -281,52 +113,21 @@
   "region": "west",
   "lat": 37.2018,
   "lon": -8.9036,
-  "park": [
-   37.19275,
-   -8.9026
-  ],
+  "park": [37.19275, -8.9026],
   "facing": 302,
   "cell": "W2",
   "wind": "carrapateira",
   "factor": 0.86,
-  "quality": {
-   "beginner": 0.5,
-   "intermediate": 0.55,
-   "advanced": 0.85,
-   "expert": 0.9
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.3,
-   "advanced": 2.56,
-   "expert": 3.9
-  },
+  "quality": {"beginner": 0.5, "intermediate": 0.55, "advanced": 0.85, "expert": 0.9},
+  "max_face": {"beginner": 1.12, "intermediate": 1.3, "advanced": 2.56, "expert": 3.9},
   "min_face": null,
-  "tide": [
-   0.7,
-   1,
-   0.75
-  ],
-  "wind8": [
-   0.05,
-   0.45,
-   1,
-   1,
-   0.85,
-   0.45,
-   0.05,
-   0.05
-  ],
+  "tide": [0.7, 1, 0.75],
+  "wind8": [0.05, 0.45, 1, 1, 0.85, 0.45, 0.05, 0.05],
   "drive": 29,
-  "label": [
-   -46,
-   -20,
-   "end"
-  ],
+  "label": [-46, -20, "end"],
   "good": "Long open beach with moving sandbanks. Needs east or south-east wind.",
   "tip": "Best 2 to 3 hours before high tide. Amado is 5 min away: look at both.",
   "hazard": "Currents pull north and out to sea at the river mouth, most of all after rain.",
-  "cam": null,
   "more": {
    "peaks": [
     "South end: left and right, the left is longer. Advanced. Small and at low tide it is a long, soft left.",
@@ -341,17 +142,9 @@
    "crowd": "The south end is busy at weekends. Empty a short walk away."
   },
   "area": "Carrapateira",
-  "sets": true,
   "current": 3,
   "hollow": 1,
-  "closes": {
-   "face": 4.39,
-   "tide": [
-    1,
-    0.75
-   ],
-   "from": "guides' closing face 3.5 m; too big offshore 4 m"
-  }
+  "closes": {"face": 4.39, "tide": [1, 0.75], "from": "guides' closing face 3.5 m; too big offshore 4 m"}
  },
  {
   "id": "carrapateira-left",
@@ -359,56 +152,23 @@
   "region": "west",
   "lat": 37.1995,
   "lon": -8.9075,
-  "park": [
-   37.19631,
-   -8.90751
-  ],
+  "park": [37.19631, -8.90751],
   "facing": 0,
   "cell": "W2",
   "wind": "carrapateira",
   "factor": 1.0,
-  "quality": {
-   "beginner": 0,
-   "intermediate": 0,
-   "advanced": 0,
-   "expert": 0.9
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.22,
-   "advanced": 1.22,
-   "expert": 4.15
-  },
+  "quality": {"beginner": 0, "intermediate": 0, "advanced": 0, "expert": 0.9},
+  "max_face": {"beginner": 1.12, "intermediate": 1.22, "advanced": 1.22, "expert": 4.15},
   "min_face": 1.46,
-  "tide": [
-   0.9,
-   1,
-   0.5
-  ],
-  "wind8": [
-   0.05,
-   0.35,
-   1,
-   1,
-   1,
-   0.6,
-   0.05,
-   0.05
-  ],
+  "tide": [0.9, 1, 0.5],
+  "wind8": [0.05, 0.35, 1, 1, 1, 0.6, 0.05, 0.05],
   "drive": 30,
-  "label": [
-   -66,
-   2,
-   "end"
-  ],
+  "label": [-66, 2, "end"],
   "good": "Fast left under the headland, over shallow reef.",
   "tip": "North-west swell, south-east wind, low to mid tide. Nobody out on a good day means the sand is wrong.",
   "hazard": "Rocks where you start, cliff close by.",
-  "cam": null,
   "more": {
-   "peaks": [
-    "One wave: left, can barrel. Experts."
-   ],
+   "peaks": ["One wave: left, can barrel. Experts."],
    "plan_b": "Waves breaking straight into the cliff: surf the middle of Bordeira instead.",
    "check": "The viewpoint above it.",
    "sand": "Only good when sand has filled in beside the reef.",
@@ -416,7 +176,6 @@
    "crowd": "Locals and regulars. Give way."
   },
   "area": "Carrapateira",
-  "sets": true,
   "current": 2,
   "hollow": 3
  },
@@ -426,52 +185,21 @@
   "region": "west",
   "lat": 37.1667,
   "lon": -8.9054,
-  "park": [
-   37.16908,
-   -8.90075
-  ],
+  "park": [37.16908, -8.90075],
   "facing": 281,
   "cell": "W3",
   "wind": "carrapateira",
   "factor": 0.93,
-  "quality": {
-   "beginner": 0.95,
-   "intermediate": 0.95,
-   "advanced": 0.95,
-   "expert": 0.85
-  },
-  "max_face": {
-   "beginner": 1.4,
-   "intermediate": 1.5,
-   "advanced": 2.93,
-   "expert": 3.66
-  },
+  "quality": {"beginner": 0.95, "intermediate": 0.95, "advanced": 0.95, "expert": 0.85},
+  "max_face": {"beginner": 1.4, "intermediate": 1.5, "advanced": 2.93, "expert": 3.66},
   "min_face": null,
-  "tide": [
-   0.6,
-   1,
-   0.95
-  ],
-  "wind8": [
-   0.6,
-   1,
-   1,
-   1,
-   0.6,
-   0.05,
-   0.05,
-   0.45
-  ],
+  "tide": [0.6, 1, 0.95],
+  "wind8": [0.6, 1, 1, 1, 0.6, 0.05, 0.05, 0.45],
   "drive": 29,
-  "label": [
-   -46,
-   14,
-   "end"
-  ],
+  "label": [-46, 14, "end"],
   "good": "The all-rounder: several peaks, and easier than the other open beaches.",
   "tip": "Best at mid to high tide.",
   "hazard": "A current runs out to sea in the middle. Rocks under the water, some never show.",
-  "cam": "praia-do-amado",
   "more": {
    "peaks": [
     "Below the car park: left over a rock under the water. Intermediates.",
@@ -486,22 +214,9 @@
    "crowd": "Surf schools in summer, quiet on winter mornings."
   },
   "area": "Carrapateira",
-  "sets": true,
   "current": 2,
   "hollow": 0.5,
-  "closes": {
-   "face": 3.77,
-   "tide": [
-    0.91,
-    0.81
-   ],
-   "guides": [
-    3.87,
-    0.75,
-    1
-   ],
-   "from": "91 webcam pictures on 82 days (engine/tune.py)"
-  }
+  "closes": {"face": 3.77, "tide": [0.91, 0.81], "guides": [3.87, 0.75, 1], "from": "91 webcam pictures on 82 days"}
  },
  {
   "id": "cordoama",
@@ -509,52 +224,21 @@
   "region": "west",
   "lat": 37.1105,
   "lon": -8.94,
-  "park": [
-   37.10876,
-   -8.93567
-  ],
+  "park": [37.10876, -8.93567],
   "facing": 303,
   "cell": "W3",
   "wind": "vilabispo",
   "factor": 1.02,
-  "quality": {
-   "beginner": 0.75,
-   "intermediate": 0.85,
-   "advanced": 0.95,
-   "expert": 0.9
-  },
-  "max_face": {
-   "beginner": 1.29,
-   "intermediate": 1.4,
-   "advanced": 2.81,
-   "expert": 3.54
-  },
+  "quality": {"beginner": 0.75, "intermediate": 0.85, "advanced": 0.95, "expert": 0.9},
+  "max_face": {"beginner": 1.29, "intermediate": 1.4, "advanced": 2.81, "expert": 3.54},
   "min_face": null,
-  "tide": [
-   0.65,
-   1,
-   0.75
-  ],
-  "wind8": [
-   0.25,
-   0.45,
-   1,
-   1,
-   0.85,
-   0.45,
-   0.05,
-   0.05
-  ],
+  "tide": [0.65, 1, 0.75],
+  "wind8": [0.25, 0.45, 1, 1, 0.85, 0.45, 0.05, 0.05],
   "drive": 18,
-  "label": [
-   -46,
-   -8,
-   "end"
-  ],
+  "label": [-46, -8, "end"],
   "good": "Open beach below big cliffs. Shows how big the whole coast is.",
   "tip": "Best at mid tide, rising.",
   "hazard": "Currents out to sea. Waves break all at once at low tide. Rocks under the water towards both ends. Stones fall from the cliffs: keep away from them.",
-  "cam": "cordoama",
   "more": {
    "peaks": [
     "Main peak: left and right. Intermediates; beginners in the white water inside.",
@@ -569,17 +253,9 @@
    "crowd": "Few on weekdays, busy at weekends. Walk for a free peak."
   },
   "area": "Vila do Bispo",
-  "sets": true,
   "current": 2,
   "hollow": 1,
-  "closes": {
-   "face": 3.61,
-   "tide": [
-    0.75,
-    1
-   ],
-   "from": "guides' closing face 2.5 m; too big offshore 3 m"
-  }
+  "closes": {"face": 3.61, "tide": [0.75, 1], "from": "guides' closing face 2.5 m; too big offshore 3 m"}
  },
  {
   "id": "castelejo",
@@ -587,52 +263,21 @@
   "region": "west",
   "lat": 37.1003,
   "lon": -8.9484,
-  "park": [
-   37.09942,
-   -8.9442
-  ],
+  "park": [37.09942, -8.9442],
   "facing": 305,
   "cell": "W4",
   "wind": "vilabispo",
   "factor": 0.87,
-  "quality": {
-   "beginner": 0.6,
-   "intermediate": 0.6,
-   "advanced": 0.9,
-   "expert": 0.9
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.3,
-   "advanced": 2.44,
-   "expert": 3.17
-  },
+  "quality": {"beginner": 0.6, "intermediate": 0.6, "advanced": 0.9, "expert": 0.9},
+  "max_face": {"beginner": 1.12, "intermediate": 1.3, "advanced": 2.44, "expert": 3.17},
   "min_face": null,
-  "tide": [
-   0.5,
-   1,
-   0.9
-  ],
-  "wind8": [
-   0.25,
-   0.45,
-   1,
-   1,
-   0.85,
-   0.6,
-   0.05,
-   0.05
-  ],
+  "tide": [0.5, 1, 0.9],
+  "wind8": [0.25, 0.45, 1, 1, 0.85, 0.6, 0.05, 0.05],
   "drive": 16,
-  "label": [
-   -46,
-   14,
-   "end"
-  ],
+  "label": [-46, 14, "end"],
   "good": "Peaks between rocks. Still works in south wind.",
   "tip": "Best at mid to high tide. Too many rocks at low tide.",
   "hazard": "Rocks where surfers wait, and little room to start.",
-  "cam": "cordoama",
   "more": {
    "peaks": [
     "Middle: left and right. Intermediates; beginners when it is tiny.",
@@ -646,17 +291,9 @@
    "crowd": "Little room and many good bodyboarders. Wait your turn."
   },
   "area": "Vila do Bispo",
-  "sets": true,
   "current": 2.5,
   "hollow": 1.5,
-  "closes": {
-   "face": 3.21,
-   "tide": [
-    0.75,
-    1
-   ],
-   "from": "guides' closing face 2.5 m; too big offshore 2.75 m"
-  }
+  "closes": {"face": 3.21, "tide": [0.75, 1], "from": "guides' closing face 2.5 m; too big offshore 2.75 m"}
  },
  {
   "id": "ponta-ruiva",
@@ -664,52 +301,21 @@
   "region": "west",
   "lat": 37.07,
   "lon": -8.9658,
-  "park": [
-   37.06705,
-   -8.9636
-  ],
+  "park": [37.06705, -8.9636],
   "facing": 324,
   "cell": "W4",
   "wind": "vilabispo",
   "factor": 0.89,
-  "quality": {
-   "beginner": 0,
-   "intermediate": 0.5,
-   "advanced": 0.7,
-   "expert": 0.8
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.5,
-   "advanced": 2.68,
-   "expert": 3.9
-  },
+  "quality": {"beginner": 0, "intermediate": 0.5, "advanced": 0.7, "expert": 0.8},
+  "max_face": {"beginner": 1.12, "intermediate": 1.5, "advanced": 2.68, "expert": 3.9},
   "min_face": null,
-  "tide": [
-   0.5,
-   1,
-   0.9
-  ],
-  "wind8": [
-   0.05,
-   0.45,
-   1,
-   1,
-   1,
-   0.6,
-   0.05,
-   0.05
-  ],
+  "tide": [0.5, 1, 0.9],
+  "wind8": [0.05, 0.45, 1, 1, 1, 0.6, 0.05, 0.05],
   "drive": 21,
-  "label": [
-   -46,
-   6,
-   "end"
-  ],
+  "label": [-46, 6, "end"],
   "good": "Long, slow left along a red rock. Best in south-east wind with medium swell.",
   "tip": "Best at mid to high tide.",
   "hazard": "Far from help, no phone signal. Strong currents along the rocks.",
-  "cam": null,
   "more": {
    "peaks": [
     "Point: left, 100 to 250 m, often soft. Longboarders and intermediates at 1 to 1.5 m, advanced when bigger.",
@@ -723,17 +329,9 @@
    "crowd": "Few, more when the point works. Respect the locals."
   },
   "area": null,
-  "sets": true,
   "current": 2.5,
   "hollow": 0,
-  "closes": {
-   "face": 3.18,
-   "tide": [
-    1,
-    1
-   ],
-   "from": "guides' upper working face 2.5 m"
-  }
+  "closes": {"face": 3.18, "tide": [1, 1], "from": "guides' upper working face 2.5 m"}
  },
  {
   "id": "telheiro",
@@ -741,73 +339,32 @@
   "region": "west",
   "lat": 37.045,
   "lon": -8.9816,
-  "park": [
-   37.04674,
-   -8.9765
-  ],
+  "park": [37.04674, -8.9765],
   "facing": 258,
   "cell": "SW",
   "wind": "sagres",
   "factor": 1.0,
-  "quality": {
-   "beginner": 0,
-   "intermediate": 0,
-   "advanced": 0.45,
-   "expert": 0.6
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.22,
-   "advanced": 1.95,
-   "expert": 3.05
-  },
+  "quality": {"beginner": 0, "intermediate": 0, "advanced": 0.45, "expert": 0.6},
+  "max_face": {"beginner": 1.12, "intermediate": 1.22, "advanced": 1.95, "expert": 3.05},
   "min_face": null,
-  "tide": [
-   0.6,
-   1,
-   0.6
-  ],
-  "wind8": [
-   0.6,
-   1,
-   1,
-   0.85,
-   0.35,
-   0.05,
-   0.05,
-   0.05
-  ],
+  "tide": [0.6, 1, 0.6],
+  "wind8": [0.6, 1, 1, 0.85, 0.35, 0.05, 0.05, 0.05],
   "drive": 13,
-  "label": [
-   -46,
-   4,
-   "end"
-  ],
+  "label": [-46, 4, "end"],
   "good": "Wild beach north of the cape, a little sheltered from north wind.",
   "tip": "Best at mid tide, rising.",
   "hazard": "Strong currents. Rocks under the water, steep path. Never alone.",
-  "cam": null,
   "more": {
-   "peaks": [
-    "Whole beach: mostly left, some right. Advanced to expert."
-   ],
+   "peaks": ["Whole beach: mostly left, some right. Advanced to expert."],
    "plan_b": "Water moving fast across the bay, or no dry sand: Beliche or Tonel.",
    "check": "The viewpoint on the cliff top.",
    "access": "Park on the cliff top, after 1 km of dirt track. A steep trail leads down: 10 to 20 min with a board, slippery when wet.",
    "crowd": "Nearly always empty."
   },
   "area": null,
-  "sets": true,
   "current": 3,
   "hollow": 0.5,
-  "closes": {
-   "face": 3.61,
-   "tide": [
-    1,
-    0.75
-   ],
-   "from": "guess: as Cordoama"
-  }
+  "closes": {"face": 3.61, "tide": [1, 0.75], "from": "guess: as Cordoama"}
  },
  {
   "id": "beliche",
@@ -815,52 +372,21 @@
   "region": "sagres",
   "lat": 37.025,
   "lon": -8.9657,
-  "park": [
-   37.02662,
-   -8.96273
-  ],
+  "park": [37.02662, -8.96273],
   "facing": 212,
   "cell": "SW",
   "wind": "sagres",
   "factor": 1.0,
-  "quality": {
-   "beginner": 0,
-   "intermediate": 0,
-   "advanced": 0.85,
-   "expert": 0.95
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.22,
-   "advanced": 1.95,
-   "expert": 3.05
-  },
+  "quality": {"beginner": 0, "intermediate": 0, "advanced": 0.85, "expert": 0.95},
+  "max_face": {"beginner": 1.12, "intermediate": 1.22, "advanced": 1.95, "expert": 3.05},
   "min_face": null,
-  "tide": [
-   0.6,
-   1,
-   0.8
-  ],
-  "wind8": [
-   1,
-   1,
-   1,
-   0.6,
-   0.08,
-   0.08,
-   0.08,
-   0.6
-  ],
+  "tide": [0.6, 1, 0.8],
+  "wind8": [1, 1, 1, 0.6, 0.08, 0.08, 0.08, 0.6],
   "drive": 4,
-  "label": [
-   -38,
-   24,
-   "end"
-  ],
+  "label": [-38, 24, "end"],
   "good": "Steep, hollow waves in a bay under cliffs. Works when Tonel is too big.",
   "tip": "Best at mid tide, in north to east wind. High tide works too.",
   "hazard": "At high tide waves bounce back off the beach and run onto the stones. Shallow sandbanks. Currents out to sea.",
-  "cam": null,
   "more": {
    "peaks": [
     "Under the east cliff (the wedge): steep left. Experts; leave it to the bodyboarders.",
@@ -874,24 +400,10 @@
    "crowd": "Packed when it is good, most of all at weekends."
   },
   "area": "Sagres",
-  "sets": true,
   "current": 1.5,
   "hollow": 1.5,
-  "calm": [
-   [
-    320,
-    80,
-    0.5
-   ]
-  ],
-  "closes": {
-   "face": 2.6,
-   "tide": [
-    1,
-    0.75
-   ],
-   "from": "guides' closing face 2.5 m; too big offshore 3.5 m"
-  },
+  "calm": [[320, 80, 0.5]],
+  "closes": {"face": 2.6, "tide": [1, 0.75], "from": "guides' closing face 2.5 m; too big offshore 3.5 m"},
   "north": 0.12
  },
  {
@@ -900,52 +412,21 @@
   "region": "sagres",
   "lat": 37.0056,
   "lon": -8.9495,
-  "park": [
-   37.0076,
-   -8.94724
-  ],
+  "park": [37.0076, -8.94724],
   "facing": 255,
   "cell": "SW",
   "wind": "sagres",
   "factor": 1.2,
-  "quality": {
-   "beginner": 0.5,
-   "intermediate": 0.45,
-   "advanced": 0.95,
-   "expert": 0.9
-  },
-  "max_face": {
-   "beginner": 1.01,
-   "intermediate": 1.2,
-   "advanced": 2.44,
-   "expert": 3.66
-  },
+  "quality": {"beginner": 0.5, "intermediate": 0.45, "advanced": 0.95, "expert": 0.9},
+  "max_face": {"beginner": 1.01, "intermediate": 1.2, "advanced": 2.44, "expert": 3.66},
   "min_face": null,
-  "tide": [
-   0.9,
-   1,
-   0.55
-  ],
-  "wind8": [
-   0.8,
-   1,
-   1,
-   0.6,
-   0.08,
-   0.08,
-   0.08,
-   0.08
-  ],
+  "tide": [0.9, 1, 0.55],
+  "wind8": [0.8, 1, 1, 0.6, 0.08, 0.08, 0.08, 0.08],
   "drive": 2,
-  "label": [
-   -40,
-   32,
-   "end"
-  ],
+  "label": [-40, 32, "end"],
   "good": "The biggest waves of Sagres. Look here first.",
   "tip": "Best at low to mid tide. Flat here means flat on the whole south coast.",
   "hazard": "Rocks around the tall rock in the water, strong currents beside it. Now and then much bigger waves break further out.",
-  "cam": "sagres",
   "more": {
    "peaks": [
     "North side, right of the tall rock: mostly right. Often smaller but stronger, with rocks near the sand. Advanced.",
@@ -960,17 +441,9 @@
    "crowd": "The busiest waves in Sagres. Respect the locals."
   },
   "area": "Sagres",
-  "sets": true,
   "current": 3,
   "hollow": 1,
-  "closes": {
-   "face": 3.45,
-   "tide": [
-    1,
-    1
-   ],
-   "from": "guides' closing face 3.0 m; too big offshore 2.5 m"
-  },
+  "closes": {"face": 3.45, "tide": [1, 1], "from": "guides' closing face 3.0 m; too big offshore 2.5 m"},
   "north": 0.12
  },
  {
@@ -979,80 +452,34 @@
   "region": "sagres",
   "lat": 37.0043,
   "lon": -8.9384,
-  "park": [
-   37.0061,
-   -8.93984
-  ],
+  "park": [37.0061, -8.93984],
   "facing": 171,
   "cell": "S1",
   "wind": "sagres",
   "factor": 1.09,
-  "quality": {
-   "beginner": 0.95,
-   "intermediate": 0.9,
-   "advanced": 0.75,
-   "expert": 0.5
-  },
-  "max_face": {
-   "beginner": 1.34,
-   "intermediate": 1.5,
-   "advanced": 2.44,
-   "expert": 3.05
-  },
+  "quality": {"beginner": 0.95, "intermediate": 0.9, "advanced": 0.75, "expert": 0.5},
+  "max_face": {"beginner": 1.34, "intermediate": 1.5, "advanced": 2.44, "expert": 3.05},
   "min_face": null,
-  "tide": [
-   0.7,
-   1,
-   0.55
-  ],
-  "wind8": [
-   1,
-   1,
-   0.6,
-   0.08,
-   0.08,
-   0.08,
-   0.6,
-   1
-  ],
+  "tide": [0.7, 1, 0.55],
+  "wind8": [1, 1, 0.6, 0.08, 0.08, 0.08, 0.6, 1],
   "drive": 1,
-  "label": [
-   2,
-   108,
-   "start"
-  ],
+  "label": [2, 108, "start"],
   "good": "Sheltered bay in town. For beginners when everything else is too big.",
   "tip": "Best at low to mid tide, in the middle of the bay. At high tide it can go flat.",
   "hazard": "Long calm times, then much bigger waves. Rocks under the water at both ends. Waves break hard on the sand at high tide.",
-  "cam": null,
   "more": {
-   "peaks": [
-    "Middle: left and right. Beginners and intermediates.",
-    "Both ends: left and right, over rocks. Not for beginners."
-   ],
+   "peaks": ["Middle: left and right. Beginners and intermediates.", "Both ends: left and right, over rocks. Not for beginners."],
    "plan_b": "Flat: the swell is too small or comes from too far north, go to Tonel. Waves breaking hard on dry sand: wait for the tide, or try Martinhal.",
    "check": "The promenade above the beach.",
    "access": "Free parking above the beach, 3 min down.",
    "crowd": "Surf schools gather here on big days. Give way to the locals."
   },
   "area": "Sagres",
-  "sets": true,
   "current": 0,
   "hollow": 0,
-  "tide_size": [
-   1,
-   1,
-   0.7
-  ],
+  "tide_size": [1, 1, 0.7],
   "bay": "mareta",
-  "closes": {
-   "face": 2.54,
-   "tide": [
-    1,
-    0.75
-   ],
-   "from": "guides' upper working face 2.0 m"
-  }
+  "closes": {"face": 2.54, "tide": [1, 0.75], "from": "guides' upper working face 2.0 m"}
  },
  {
   "id": "martinhal",
@@ -1060,52 +487,21 @@
   "region": "sagres",
   "lat": 37.0176,
   "lon": -8.9241,
-  "park": [
-   37.02052,
-   -8.92568
-  ],
+  "park": [37.02052, -8.92568],
   "facing": 126,
   "cell": "S1",
   "wind": "sagres",
   "factor": 0.86,
-  "quality": {
-   "beginner": 0.6,
-   "intermediate": 0.4,
-   "advanced": 0,
-   "expert": 0
-  },
-  "max_face": {
-   "beginner": 1.23,
-   "intermediate": 1.22,
-   "advanced": 1.22,
-   "expert": 1.22
-  },
+  "quality": {"beginner": 0.6, "intermediate": 0.4, "advanced": 0, "expert": 0},
+  "max_face": {"beginner": 1.23, "intermediate": 1.22, "advanced": 1.22, "expert": 1.22},
   "min_face": null,
-  "tide": [
-   0.6,
-   1,
-   0.95
-  ],
-  "wind8": [
-   1,
-   0.6,
-   0.08,
-   0.08,
-   0.08,
-   0.08,
-   1,
-   1
-  ],
+  "tide": [0.6, 1, 0.95],
+  "wind8": [1, 0.6, 0.08, 0.08, 0.08, 0.08, 1, 1],
   "drive": 7,
-  "label": [
-   14,
-   101,
-   "start"
-  ],
+  "label": [14, 101, "start"],
   "good": "Very gentle beach for first lessons when the swell is huge.",
   "tip": "Only when Mareta is chest high or more. Mid to high tide.",
   "hazard": "Currents when a storm comes from the south.",
-  "cam": null,
   "more": {
    "peaks": [],
    "plan_b": "Usually flat. Knee-high waves at Mareta mean none here.",
@@ -1115,18 +511,10 @@
    "crowd": "Sometimes surf schools, otherwise empty."
   },
   "area": "Sagres",
-  "sets": true,
   "current": 0,
   "hollow": 0,
   "bay": "mareta",
-  "closes": {
-   "face": 2.0,
-   "tide": [
-    1,
-    1
-   ],
-   "from": "guess: median of the south beaches"
-  }
+  "closes": {"face": 2.0, "tide": [1, 1], "from": "guess: median of the south beaches"}
  },
  {
   "id": "barranco",
@@ -1134,57 +522,23 @@
   "region": "south",
   "lat": 37.0414,
   "lon": -8.8939,
-  "park": [
-   37.04341,
-   -8.89582
-  ],
+  "park": [37.04341, -8.89582],
   "facing": 140,
   "cell": "S2",
   "wind": "zavial",
   "factor": 0.99,
-  "quality": {
-   "beginner": 0,
-   "intermediate": 0,
-   "advanced": 0.88,
-   "expert": 0.7
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.22,
-   "advanced": 2.32,
-   "expert": 2.44
-  },
+  "quality": {"beginner": 0, "intermediate": 0, "advanced": 0.88, "expert": 0.7},
+  "max_face": {"beginner": 1.12, "intermediate": 1.22, "advanced": 2.32, "expert": 2.44},
   "min_face": null,
-  "tide": [
-   0.65,
-   1,
-   0.65
-  ],
-  "wind8": [
-   1,
-   1,
-   0.6,
-   0.08,
-   0.08,
-   0.3,
-   0.6,
-   1
-  ],
+  "tide": [0.65, 1, 0.65],
+  "wind8": [1, 1, 0.6, 0.08, 0.08, 0.3, 0.6, 1],
   "drive": 30,
-  "label": [
-   7,
-   110,
-   "start"
-  ],
+  "label": [7, 110, "start"],
   "good": "Quiet bay with long waves to both sides, slower than its neighbours.",
   "tip": "Best at mid tide with 2.5 to 3 m of swell. Look at Zavial first: the road here is rough.",
   "hazard": "Big stones where the waves reach the sand, reef on both sides.",
-  "cam": null,
   "more": {
-   "peaks": [
-    "West side: right. Advanced.",
-    "East side: left, slower. Advanced."
-   ],
+   "peaks": ["West side: right. Advanced.", "East side: left, slower. Advanced."],
    "plan_b": "Waves breaking all at once across the bay: Cabanas Velhas or Burgau. Nothing breaking: Beliche or Tonel.",
    "check": "Only from the car park at the beach.",
    "sand": "Big swells can leave good sandbanks.",
@@ -1192,17 +546,9 @@
    "crowd": "Relaxed. Fills up when Zavial is packed."
   },
   "area": "Zavial",
-  "sets": true,
   "current": 1,
   "hollow": 0,
-  "closes": {
-   "face": 2.0,
-   "tide": [
-    1,
-    1
-   ],
-   "from": "guides' upper working face 1.8 m; too big offshore 3.5 m"
-  },
+  "closes": {"face": 2.0, "tide": [1, 1], "from": "guides' upper working face 1.8 m; too big offshore 3.5 m"},
   "north": 0.12
  },
  {
@@ -1211,65 +557,29 @@
   "region": "south",
   "lat": 37.0455,
   "lon": -8.8788,
-  "park": [
-   37.04664,
-   -8.88049
-  ],
+  "park": [37.04664, -8.88049],
   "facing": 159,
   "cell": "S2",
   "wind": "zavial",
   "factor": 1.2,
-  "quality": {
-   "beginner": 0,
-   "intermediate": 0,
-   "advanced": 0,
-   "expert": 0.7
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.22,
-   "advanced": 1.22,
-   "expert": 2.44
-  },
+  "quality": {"beginner": 0, "intermediate": 0, "advanced": 0, "expert": 0.7},
+  "max_face": {"beginner": 1.12, "intermediate": 1.22, "advanced": 1.22, "expert": 2.44},
   "min_face": 1.1,
-  "tide": [
-   0.8,
-   1,
-   0.8
-  ],
-  "wind8": [
-   1,
-   1,
-   0.08,
-   0.08,
-   0.08,
-   0.6,
-   0.6,
-   1
-  ],
+  "tide": [0.8, 1, 0.8],
+  "wind8": [1, 1, 0.08, 0.08, 0.08, 0.6, 0.6, 1],
   "drive": 19,
-  "label": [
-   12,
-   88,
-   "start"
-  ],
+  "label": [12, 88, "start"],
   "good": "Heavy left off a rock. Works a few days a year.",
   "tip": "Only take the left.",
   "hazard": "Rocks, and a strong current pulling towards them.",
-  "cam": null,
   "more": {
-   "peaks": [
-    "East of the rock: left. Experts.",
-    "The right: never take it.",
-    "Middle: left and right, rarely worth it."
-   ],
+   "peaks": ["East of the rock: left. Experts.", "The right: never take it.", "Middle: left and right, rarely worth it."],
    "plan_b": "The whole bay surging with each set: too dangerous, go to Cabanas Velhas.",
    "check": "The car park and the beach bar.",
    "access": "Parking at the beach, 2 min walk. Paved road.",
    "crowd": "Full with five surfers. Busy at weekends."
   },
   "area": "Zavial",
-  "sets": true,
   "current": 3,
   "hollow": 3,
   "north": 0.12
@@ -1280,56 +590,23 @@
   "region": "south",
   "lat": 37.0444,
   "lon": -8.8721,
-  "park": [
-   37.04734,
-   -8.87236
-  ],
+  "park": [37.04734, -8.87236],
   "facing": 185,
   "cell": "S2",
   "wind": "zavial",
   "factor": 1.29,
-  "quality": {
-   "beginner": 0,
-   "intermediate": 0,
-   "advanced": 0,
-   "expert": 1
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.22,
-   "advanced": 1.22,
-   "expert": 3.17
-  },
+  "quality": {"beginner": 0, "intermediate": 0, "advanced": 0, "expert": 1},
+  "max_face": {"beginner": 1.12, "intermediate": 1.22, "advanced": 1.22, "expert": 3.17},
   "min_face": 1.22,
-  "tide": [
-   0.9,
-   1,
-   0.45
-  ],
-  "wind8": [
-   1,
-   1,
-   0.6,
-   0.08,
-   0.08,
-   0.3,
-   0.6,
-   1
-  ],
+  "tide": [0.9, 1, 0.45],
+  "wind8": [1, 1, 0.6, 0.08, 0.08, 0.3, 0.6, 1],
   "drive": 18,
-  "label": [
-   17,
-   59,
-   "start"
-  ],
+  "label": [17, 59, "start"],
   "good": "Hollow right along the cliff. The classic for big days.",
   "tip": "Low to mid tide with 2.5 m of swell or more.",
   "hazard": "Waves run towards the rocks. Many people where you start. Currents out to sea.",
-  "cam": null,
   "more": {
-   "peaks": [
-    "The point: right, hollow. Experts, mostly bodyboarders."
-   ],
+   "peaks": ["The point: right, hollow. Experts, mostly bodyboarders."],
    "plan_b": "Big waves breaking all at once across the bay: go to Burgau. Small waves and an empty car park: wait 20 min, it can get good as the tide drops.",
    "check": "The restaurant terrace and the path beside it.",
    "sand": "Very big swells can strip the bay down to rock, which makes the wave heavier.",
@@ -1337,7 +614,6 @@
    "crowd": "Very crowded whenever it works, with a close group of locals. Be patient."
   },
   "area": "Zavial",
-  "sets": true,
   "bay": "zavial",
   "current": 2,
   "hollow": 3,
@@ -1349,52 +625,21 @@
   "region": "south",
   "lat": 37.045,
   "lon": -8.87,
-  "park": [
-   37.04734,
-   -8.87236
-  ],
+  "park": [37.04734, -8.87236],
   "facing": 196,
   "cell": "S2",
   "wind": "zavial",
   "factor": 1.29,
-  "quality": {
-   "beginner": 0.45,
-   "intermediate": 0.6,
-   "advanced": 0.9,
-   "expert": 0.8
-  },
-  "max_face": {
-   "beginner": 1.01,
-   "intermediate": 1.2,
-   "advanced": 2.32,
-   "expert": 2.68
-  },
+  "quality": {"beginner": 0.45, "intermediate": 0.6, "advanced": 0.9, "expert": 0.8},
+  "max_face": {"beginner": 1.01, "intermediate": 1.2, "advanced": 2.32, "expert": 2.68},
   "min_face": null,
-  "tide": [
-   0.9,
-   1,
-   0.8
-  ],
-  "wind8": [
-   1,
-   1,
-   0.6,
-   0.08,
-   0.08,
-   0.3,
-   0.6,
-   1
-  ],
+  "tide": [0.9, 1, 0.8],
+  "wind8": [1, 1, 0.6, 0.08, 0.08, 0.3, 0.6, 1],
   "drive": 18,
-  "label": [
-   31,
-   32,
-   "start"
-  ],
+  "label": [31, 32, "start"],
   "good": "Steep waves, sheltered from north wind. Barrels when they are above your head.",
   "tip": "Best at mid tide. At low tide waves can break all at once, at high tide they are softer.",
   "hazard": "Waves break hard on the sand. Current along the beach. Rocks to the east.",
-  "cam": null,
   "more": {
    "peaks": [
     "Middle: left and right, steep and fast. Often breaks all at once.",
@@ -1408,16 +653,12 @@
    "crowd": "Surf schools and vans when the west coast is too windy."
   },
   "area": "Zavial",
-  "sets": true,
   "bay": "zavial",
   "current": 1.5,
   "hollow": 3,
   "closes": {
    "face": 2.35,
-   "tide": [
-    0.75,
-    1
-   ],
+   "tide": [0.75, 1],
    "from": "guides' upper working face 1.8 m; too big offshore 3.0 m; low: one straight wall on the satellite picture of 26 Dec 2026"
   },
   "north": 0.12
@@ -1428,74 +669,32 @@
   "region": "south",
   "lat": 37.0636,
   "lon": -8.8222,
-  "park": [
-   37.06549,
-   -8.82461
-  ],
+  "park": [37.06549, -8.82461],
   "facing": 166,
   "cell": "S2",
   "wind": "burgau",
   "factor": 1.0,
-  "quality": {
-   "beginner": 0.6,
-   "intermediate": 0.55,
-   "advanced": 0.35,
-   "expert": 0
-  },
-  "max_face": {
-   "beginner": 1.23,
-   "intermediate": 1.4,
-   "advanced": 1.83,
-   "expert": 1.22
-  },
+  "quality": {"beginner": 0.6, "intermediate": 0.55, "advanced": 0.35, "expert": 0},
+  "max_face": {"beginner": 1.23, "intermediate": 1.4, "advanced": 1.83, "expert": 1.22},
   "min_face": null,
-  "tide": [
-   1,
-   0.9,
-   0.5
-  ],
-  "wind8": [
-   1,
-   1,
-   0.08,
-   0.08,
-   0.08,
-   0.08,
-   0.6,
-   1
-  ],
+  "tide": [1, 0.9, 0.5],
+  "wind8": [1, 1, 0.08, 0.08, 0.08, 0.08, 0.6, 1],
   "drive": 19,
-  "label": [
-   47,
-   72,
-   "start"
-  ],
+  "label": [47, 72, "start"],
   "good": "Soft waves in front of a village. Rarely breaks.",
   "tip": "Low tide, and only with 3 m of swell or more.",
   "hazard": "Rocks and sea urchins at both ends.",
-  "cam": null,
   "more": {
-   "peaks": [
-    "Main beach: left and right. Beginners and longboards.",
-    "West end: steeper, with rocks. Intermediate and up."
-   ],
+   "peaks": ["Main beach: left and right. Beginners and longboards.", "West end: steeper, with rocks. Intermediate and up."],
    "plan_b": "No white water in front of the village: go to Zavial.",
    "check": "The village seafront.",
    "access": "Village parking, 2 min walk.",
    "crowd": "Usually empty."
   },
   "area": "Burgau",
-  "sets": true,
   "current": 0.5,
   "hollow": 0,
-  "closes": {
-   "face": 2.0,
-   "tide": [
-    1,
-    1
-   ],
-   "from": "guess: median of the south beaches"
-  },
+  "closes": {"face": 2.0, "tide": [1, 1], "from": "guess: median of the south beaches"},
   "north": 0.12
  },
  {
@@ -1504,52 +703,21 @@
   "region": "south",
   "lat": 37.0641,
   "lon": -8.7951,
-  "park": [
-   37.06695,
-   -8.7957
-  ],
+  "park": [37.06695, -8.7957],
   "facing": 200,
   "cell": "S3",
   "wind": "burgau",
   "factor": 0.89,
-  "quality": {
-   "beginner": 0,
-   "intermediate": 0.4,
-   "advanced": 0.9,
-   "expert": 0.75
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.2,
-   "advanced": 2.32,
-   "expert": 2.68
-  },
+  "quality": {"beginner": 0, "intermediate": 0.4, "advanced": 0.9, "expert": 0.75},
+  "max_face": {"beginner": 1.12, "intermediate": 1.2, "advanced": 2.32, "expert": 2.68},
   "min_face": 0.73,
-  "tide": [
-   0.95,
-   1,
-   0.45
-  ],
-  "wind8": [
-   1,
-   1,
-   1,
-   0.08,
-   0.08,
-   0.08,
-   0.08,
-   1
-  ],
+  "tide": [0.95, 1, 0.45],
+  "wind8": [1, 1, 1, 0.08, 0.08, 0.08, 0.08, 1],
   "drive": 26,
-  "label": [
-   30,
-   44,
-   "start"
-  ],
+  "label": [30, 44, "start"],
   "good": "Friendly reef wave to the right, for days when the west coast is far too big.",
   "tip": "Low to mid tide with about 3 m of swell. North or east wind.",
   "hazard": "Loose big stones where you get in, sea urchins.",
-  "cam": null,
   "more": {
    "peaks": [
     "Reef: right, always starts in the same place. Advanced.",
@@ -1563,7 +731,6 @@
    "crowd": "Usually quiet."
   },
   "area": "Burgau",
-  "sets": true,
   "current": 1,
   "hollow": 1,
   "north": 0.12
@@ -1574,52 +741,21 @@
   "region": "south",
   "lat": 37.0701,
   "lon": -8.775,
-  "park": [
-   37.07198,
-   -8.7751
-  ],
+  "park": [37.07198, -8.7751],
   "facing": 151,
   "cell": "S3",
   "wind": "burgau",
   "factor": 0.86,
-  "quality": {
-   "beginner": 0.75,
-   "intermediate": 0.8,
-   "advanced": 0.8,
-   "expert": 0.5
-  },
-  "max_face": {
-   "beginner": 1.23,
-   "intermediate": 1.5,
-   "advanced": 2.07,
-   "expert": 2.44
-  },
+  "quality": {"beginner": 0.75, "intermediate": 0.8, "advanced": 0.8, "expert": 0.5},
+  "max_face": {"beginner": 1.23, "intermediate": 1.5, "advanced": 2.07, "expert": 2.44},
   "min_face": null,
-  "tide": [
-   0.65,
-   1,
-   0.75
-  ],
-  "wind8": [
-   1,
-   1,
-   0.08,
-   0.08,
-   0.08,
-   0.3,
-   0.6,
-   1
-  ],
+  "tide": [0.65, 1, 0.75],
+  "wind8": [1, 1, 0.08, 0.08, 0.08, 0.3, 0.6, 1],
   "drive": 25,
-  "label": [
-   23,
-   26,
-   "start"
-  ],
+  "label": [23, 26, "start"],
   "good": "Village beach between two reefs. Not too big even in huge swell.",
   "tip": "Best at mid tide, rising. Flat with less than about 2.5 m of swell.",
   "hazard": "Reef at both ends. Boats on the ramp. Stones fall from the cliffs: keep away from them.",
-  "cam": null,
   "more": {
    "peaks": [
     "West end: right, can barrel. Advanced when it is big enough.",
@@ -1633,17 +769,9 @@
    "crowd": "Locals and longboarders. Busy when it breaks."
   },
   "area": "Burgau",
-  "sets": true,
   "current": 0.5,
   "hollow": 0.5,
-  "closes": {
-   "face": 2.44,
-   "tide": [
-    1,
-    1
-   ],
-   "from": "guides' closing face 2.0 m"
-  },
+  "closes": {"face": 2.44, "tide": [1, 1], "from": "guides' closing face 2.0 m"},
   "north": 0.12
  },
  {
@@ -1652,57 +780,23 @@
   "region": "south",
   "lat": 37.0855,
   "lon": -8.7257,
-  "park": [
-   37.08732,
-   -8.72561
-  ],
+  "park": [37.08732, -8.72561],
   "facing": 171,
   "cell": "S3",
   "wind": "burgau",
   "factor": 1.03,
-  "quality": {
-   "beginner": 0.65,
-   "intermediate": 0.75,
-   "advanced": 0.75,
-   "expert": 0.4
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.4,
-   "advanced": 2.2,
-   "expert": 2.44
-  },
+  "quality": {"beginner": 0.65, "intermediate": 0.75, "advanced": 0.75, "expert": 0.4},
+  "max_face": {"beginner": 1.12, "intermediate": 1.4, "advanced": 2.2, "expert": 2.44},
   "min_face": null,
-  "tide": [
-   0.65,
-   1,
-   0.7
-  ],
-  "wind8": [
-   1,
-   1,
-   0.6,
-   0.08,
-   0.08,
-   0.08,
-   0.6,
-   1
-  ],
+  "tide": [0.65, 1, 0.7],
+  "wind8": [1, 1, 0.6, 0.08, 0.08, 0.08, 0.6, 1],
   "drive": 30,
-  "label": [
-   10,
-   23,
-   "start"
-  ],
+  "label": [10, 23, "start"],
   "good": "Town beach that needs a big swell.",
   "tip": "Best at mid tide. Leave the reef on the left to the locals.",
   "hazard": "Rocks under the water at low tide. Currents out to sea when the waves are big.",
-  "cam": "praia-da-luz",
   "more": {
-   "peaks": [
-    "Middle: left and right. Beginners on small days, intermediates.",
-    "West end: right, very rare. Experts."
-   ],
+   "peaks": ["Middle: left and right. Beginners on small days, intermediates.", "West end: right, very rare. Experts."],
    "plan_b": "Currents along the whole beach and waves breaking all at once: Meia Praia. Flat: Zavial.",
    "check": "The promenade.",
    "sand": "After heavy rain a stream makes the water dirty in the middle of the bay.",
@@ -1710,17 +804,9 @@
    "crowd": "Some people when it works."
   },
   "area": "Lagos",
-  "sets": true,
   "current": 1,
   "hollow": 0.5,
-  "closes": {
-   "face": 1.97,
-   "tide": [
-    1,
-    1
-   ],
-   "from": "guides' closing face 1.8 m; too big offshore 5.5 m"
-  }
+  "closes": {"face": 1.97, "tide": [1, 1], "from": "guides' closing face 1.8 m; too big offshore 5.5 m"}
  },
  {
   "id": "porto-de-mos",
@@ -1728,52 +814,21 @@
   "region": "south",
   "lat": 37.0834,
   "lon": -8.691,
-  "park": [
-   37.08616,
-   -8.68876
-  ],
+  "park": [37.08616, -8.68876],
   "facing": 178,
   "cell": "S4",
   "wind": "lagos",
   "factor": 1.02,
-  "quality": {
-   "beginner": 0.7,
-   "intermediate": 0.75,
-   "advanced": 0.85,
-   "expert": 0.5
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.4,
-   "advanced": 2.07,
-   "expert": 2.44
-  },
+  "quality": {"beginner": 0.7, "intermediate": 0.75, "advanced": 0.85, "expert": 0.5},
+  "max_face": {"beginner": 1.12, "intermediate": 1.4, "advanced": 2.07, "expert": 2.44},
   "min_face": null,
-  "tide": [
-   0.6,
-   1,
-   0.5
-  ],
-  "wind8": [
-   1,
-   1,
-   0.6,
-   0.08,
-   0.08,
-   0.3,
-   0.08,
-   1
-  ],
+  "tide": [0.6, 1, 0.5],
+  "wind8": [1, 1, 0.6, 0.08, 0.08, 0.3, 0.08, 1],
   "drive": 35,
-  "label": [
-   32,
-   40,
-   "start"
-  ],
+  "label": [32, 40, "start"],
   "good": "The best soft waves around Lagos, and a reef at the west end.",
   "tip": "About 2.5 hours around mid tide, with 3 m of swell or more.",
   "hazard": "Strong current along the beach when the waves are big. Single rocks, sea urchins on the reef.",
-  "cam": null,
   "more": {
    "peaks": [
     "Reef: right in west swell. Intermediate and up.",
@@ -1788,17 +843,9 @@
    "crowd": "Surf schools and longboards, but a long beach with space."
   },
   "area": "Lagos",
-  "sets": true,
   "current": 1,
   "hollow": 0.5,
-  "closes": {
-   "face": 1.91,
-   "tide": [
-    1,
-    0.75
-   ],
-   "from": "guides' upper working face 1.5 m"
-  },
+  "closes": {"face": 1.91, "tide": [1, 0.75], "from": "guides' upper working face 1.5 m"},
   "north": 0.12
  },
  {
@@ -1807,52 +854,21 @@
   "region": "south",
   "lat": 37.1026,
   "lon": -8.6653,
-  "park": [
-   37.11261,
-   -8.65875
-  ],
+  "park": [37.11261, -8.65875],
   "facing": 140,
   "cell": "S4",
   "wind": "lagos",
   "factor": 0.96,
-  "quality": {
-   "beginner": 0.9,
-   "intermediate": 0.85,
-   "advanced": 0.65,
-   "expert": 0.35
-  },
-  "max_face": {
-   "beginner": 1.34,
-   "intermediate": 1.5,
-   "advanced": 2.2,
-   "expert": 2.44
-  },
+  "quality": {"beginner": 0.9, "intermediate": 0.85, "advanced": 0.65, "expert": 0.35},
+  "max_face": {"beginner": 1.34, "intermediate": 1.5, "advanced": 2.2, "expert": 2.44},
   "min_face": null,
-  "tide": [
-   1,
-   1,
-   0.6
-  ],
-  "wind8": [
-   1,
-   0.6,
-   0.08,
-   0.08,
-   0.08,
-   0.6,
-   1,
-   1
-  ],
+  "tide": [1, 1, 0.6],
+  "wind8": [1, 0.6, 0.08, 0.08, 0.08, 0.6, 1, 1],
   "drive": 36,
-  "label": [
-   30,
-   37,
-   "start"
-  ],
+  "label": [30, 37, "start"],
   "good": "Long, gentle sand beach. Near the harbour wall smooth even in west and south-west wind.",
   "tip": "Low to mid tide, west end. Needs huge north-west swell, or waves from south-east wind.",
   "hazard": "Currents out to sea when the waves are big. Boats at the harbour mouth.",
-  "cam": "meia-praia",
   "more": {
    "peaks": [
     "Harbour wall: right. For everybody; the best and most crowded part.",
@@ -1865,17 +881,9 @@
    "crowd": "Surf schools from mid-morning, locals near the wall."
   },
   "area": "Lagos",
-  "sets": true,
   "current": 0.5,
   "hollow": 0,
-  "closes": {
-   "face": 2.2,
-   "tide": [
-    1,
-    1
-   ],
-   "from": "guides' closing face 1.8 m"
-  }
+  "closes": {"face": 2.2, "tide": [1, 1], "from": "guides' closing face 1.8 m"}
  },
  {
   "id": "vau",
@@ -1883,57 +891,23 @@
   "region": "south",
   "lat": 37.118,
   "lon": -8.5583,
-  "park": [
-   37.12038,
-   -8.55818
-  ],
+  "park": [37.12038, -8.55818],
   "facing": 187,
   "cell": "S5",
   "wind": "portimao",
   "factor": 0.81,
-  "quality": {
-   "beginner": 0.4,
-   "intermediate": 0.55,
-   "advanced": 0.6,
-   "expert": 0.5
-  },
-  "max_face": {
-   "beginner": 1.12,
-   "intermediate": 1.4,
-   "advanced": 2.07,
-   "expert": 2.44
-  },
+  "quality": {"beginner": 0.4, "intermediate": 0.55, "advanced": 0.6, "expert": 0.5},
+  "max_face": {"beginner": 1.12, "intermediate": 1.4, "advanced": 2.07, "expert": 2.44},
   "min_face": null,
-  "tide": [
-   0.8,
-   1,
-   0.8
-  ],
-  "wind8": [
-   1,
-   1,
-   0.6,
-   0.08,
-   0.08,
-   0.08,
-   0.6,
-   1
-  ],
+  "tide": [0.8, 1, 0.8],
+  "wind8": [1, 1, 0.6, 0.08, 0.08, 0.08, 0.6, 1],
   "drive": 54,
-  "label": [
-   -14,
-   61,
-   "start"
-  ],
+  "label": [-14, 61, "start"],
   "good": "Small bay for when west wind spoils Praia da Rocha.",
   "tip": "Needs a strong swell from far away.",
   "hazard": "Shallow rock on the east side.",
-  "cam": "praia-do-vau",
   "more": {
-   "peaks": [
-    "East side: left, hollow and heavy over shallow rock. Expert bodyboarders.",
-    "Beach: left and right. Intermediates."
-   ],
+   "peaks": ["East side: left, hollow and heavy over shallow rock. Expert bodyboarders.", "Beach: left and right. Intermediates."],
    "plan_b": "Nothing on the east side: use the beach, or go to Praia da Rocha.",
    "check": "The car park at the beach.",
    "sand": "A lot of sand was added in 2025 and 2026, so the waves may have changed.",
@@ -1941,17 +915,9 @@
    "crowd": "Bodyboarders from Portimão."
   },
   "area": "Portimão",
-  "sets": true,
   "current": 1,
   "hollow": 1.5,
-  "closes": {
-   "face": 2.0,
-   "tide": [
-    1,
-    1
-   ],
-   "from": "guess: median of the south beaches"
-  },
+  "closes": {"face": 2.0, "tide": [1, 1], "from": "guess: median of the south beaches"},
   "north": 0.12
  },
  {
@@ -1960,52 +926,21 @@
   "region": "south",
   "lat": 37.1137,
   "lon": -8.532,
-  "park": [
-   37.1156,
-   -8.52913
-  ],
+  "park": [37.1156, -8.52913],
   "facing": 198,
   "cell": "S6",
   "wind": "portimao",
   "factor": 0.89,
-  "quality": {
-   "beginner": 0.75,
-   "intermediate": 0.75,
-   "advanced": 0.8,
-   "expert": 0.75
-  },
-  "max_face": {
-   "beginner": 1.23,
-   "intermediate": 1.4,
-   "advanced": 2.44,
-   "expert": 2.68
-  },
+  "quality": {"beginner": 0.75, "intermediate": 0.75, "advanced": 0.8, "expert": 0.75},
+  "max_face": {"beginner": 1.23, "intermediate": 1.4, "advanced": 2.44, "expert": 2.68},
   "min_face": null,
-  "tide": [
-   0.85,
-   1,
-   0.6
-  ],
-  "wind8": [
-   1,
-   1,
-   0.6,
-   0.08,
-   0.08,
-   0.08,
-   0.08,
-   1
-  ],
+  "tide": [0.85, 1, 0.6],
+  "wind8": [1, 1, 0.6, 0.08, 0.08, 0.08, 0.08, 1],
   "drive": 56,
-  "label": [
-   3,
-   82,
-   "start"
-  ],
+  "label": [3, 82, "start"],
   "good": "Big sand beach with a steep left at the jetty.",
   "tip": "Best at mid tide, east half. At low tide most waves break hard on the sand. South-west swell, or 3 m and more from the north-west.",
   "hazard": "Jetty, with a current out to sea beside it. Boats pass here.",
-  "cam": "praia-da-rocha",
   "more": {
    "peaks": [
     "Jetty: left, steep and hollow when big, right next to it. Advanced and expert.",
@@ -2018,16 +953,8 @@
    "crowd": "Local surf club, mostly friendly, sometimes crowded."
   },
   "area": "Portimão",
-  "sets": true,
   "current": 1.5,
   "hollow": 1,
-  "closes": {
-   "face": 1.81,
-   "tide": [
-    1,
-    1
-   ],
-   "from": "guides' upper working face 2.0 m; too big offshore 4.0 m"
-  }
+  "closes": {"face": 1.81, "tide": [1, 1], "from": "guides' upper working face 2.0 m; too big offshore 4.0 m"}
  }
 ]

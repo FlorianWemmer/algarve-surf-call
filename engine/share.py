@@ -1,9 +1,5 @@
-"""Everything is shared: code, sightings, calls, forecasts, trip and taste live in one branch and sync by themselves.
-
-`update`, `log` and `sync` pull first and push at the end, once the page was built without an error.
-Every sighting, call and forecast is its own file, so two people can add things at the same time.
-Without a git remote everything simply stays on this computer.
-"""
+"""Everything is shared: `update`, `log` and `sync` pull first and push at the end, once the page was built without an error.
+Every sighting, call and forecast is its own file, so two people can add things at the same time. Without a remote all stays here."""
 import getpass, os, re, subprocess
 
 import trip
@@ -17,10 +13,6 @@ def git(*args):
         return r.returncode == 0, (r.stdout + r.stderr).strip()
     except (OSError, subprocess.TimeoutExpired) as e:
         return False, str(e)
-
-
-def last(text):
-    return text.splitlines()[-1] if text else "no answer"
 
 
 def me():
@@ -46,29 +38,30 @@ def branch():
     return git("branch", "--show-current")[1] or "main"
 
 
+def last(text):
+    return text.splitlines()[-1] if text else "no answer"
+
+
 def commit(message):
     git("add", "-A")
-    if git("diff", "--cached", "--quiet")[0]:
-        return
-    ok, why = git("commit", "-m", message)
-    if not ok:
-        print("Not committed:", last(why))
+    if not git("diff", "--cached", "--quiet")[0]:
+        ok, why = git("commit", "-m", message)
+        if not ok:
+            print("Not committed:", last(why))
 
 
 def pull():
     """Bring in what the others did, code and data. True if we are up to date."""
     if not connected():
         return True
-    git("config", "merge.keep.driver", "true")               # written files (.gitattributes): keep ours, they are rebuilt anyway
+    git("config", "merge.keep.driver", "true")      # written files (.gitattributes): keep ours, they are rebuilt anyway
     commit(f"Changes by {me()}")
-    ok, why = git("fetch", "origin", branch())
-    if ok:
-        ok, why = git("merge", "--no-edit", f"origin/{branch()}")
-        if not ok:
-            git("merge", "--abort")
-            print("Your changes and somebody else's touch the same lines. Nothing is lost; merge them by hand (or let your agent do it):")
+    ok, why = git("pull", "--no-rebase", "--ff", "--no-edit", "origin", branch())
     if not ok:
-        print("Not refreshed from the others:", last(why))
+        if git("merge", "--abort")[0]:
+            print("Your changes and somebody else's touch the same lines. Nothing is lost; merge them by hand (or let your agent do it).")
+        else:
+            print("Not refreshed from the others:", last(why))
     return ok
 
 
@@ -81,7 +74,7 @@ def push(message):
         ok, why = git("push", "origin", f"HEAD:{branch()}")
         if ok:
             return True
-        if not ("rejected" in why and pull()):                # rejected: somebody was faster, take theirs in and try again
+        if "rejected" not in why or not pull():     # rejected: somebody was faster, take theirs in and try again
             break
     print("Saved here, not sent to the others yet; the next update tries again.")
     return False

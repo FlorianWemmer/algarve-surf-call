@@ -1,5 +1,5 @@
 // The words of web/facts.js over every beach, day, hour and kind of surfer:  node engine/facts_check.js [data file, default data/today.json]
-// The days are shared out between threads: as many as CHECK_JOBS says, else one per core. What they find is put back in the order of the days.
+// The days are shared out between threads, one per core. What they find is put back in the order of the days.
 const {Worker, isMainThread, parentPort, workerData} = require("worker_threads"), os = require("os");
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), read = f => fs.readFileSync(path.join(root, f), "utf8").replace(/\r\n/g, "\n");
 const surfFacts = require("../web/facts.js"), recommend = require("./recommend.js");
@@ -10,7 +10,7 @@ const PEOPLE = [null, {level: "beginner"}, {level: "beginner", stance: "goofy", 
   {level: "advanced", stance: "regular", board: "longboard", paddle: "strong"}, {level: "advanced", stance: "regular", board: "foam", paddle: "normal"}, {level: "expert"}, {level: "expert", stance: "goofy", board: "shortboard", paddle: "building"},
   {level: "intermediate"}, {level: "intermediate", stance: "goofy", board: "longboard", paddle: "strong"}];
 const KEYS = ["size", "sets", "direction", "shape", "power", "wind", "tide", "current", "crowd", "paddle", "waves"], TONES = ["good", "ok", "care", "danger", null], ROW = {beginner: 6, advanced: 7, expert: 8, intermediate: 10};
-const wrong = {}, long = {}, found = [];                        // found: [nth, what is wrong] and [nth, which word stands for which number]
+const wrong = {}, found = [];                        // found: [nth, what is wrong] and [nth, which word stands for which number]
 let nth = 0;                                                    // the day at work in run(), counted over all its calls
 const JARGON = /\b(rips?|off ?shore|on ?shore|cross-?shore|lefts|rights|line-?up|take-?off|shore dump|backwash|overhead|punchy|lulls?|outlook|sets of|closes? out|closing out|blown out)\b/i;      // words a beginner has never heard: research/wording.md
 
@@ -80,7 +80,6 @@ function run(D, name, tidy = true) {
           if (!x) continue;
           say(x.label, 14, where); say(x.value, 22, `${where} ${key}`); say(x.note, 69, `${where} ${key}`); cell(x, where);
           if (x.key !== key) fail("wrong key", where, key);
-          if (!long[key] || x.note.length > long[key][1].length) long[key] = [nth, x.note];
         }
         // What must never happen together
         if (F.danger(day, n, id, who) !== (f.current?.tone === "danger" || f.wind?.tone === "danger")) fail("danger() and the words disagree", where, `${f.current?.tone} ${f.wind?.tone}`);
@@ -142,11 +141,11 @@ function days() {
   run(copy(day => { for (const s of D.spots) day.personal.closed[s.id] = "000111222000"; for (const v of day.personal.clean) v.fill(0, 6, 9); for (const id in day.h) day.h[id].forEach((r, n) => { if (n > 5 && n < 9) r[6] = r[7] = r[8] = r[10] = 0; else if (n > 2 && n < 6) r[6] = r[10] = 0; });
     day.warnings = [{area: "FAR", kind: "waves", level: "orange", from: `${day.d}T10:00`, to: `${day.d}T13:00`}, {area: "BJA", kind: "wind", level: "yellow", from: `${day.d}T06:00`, to: `${day.d}T23:00`}]; }), "warnings", false);
   run(copy(day => { for (const k of ["rhythm", "crowd", "session", "current", "feel", "paddle", "warnings"]) day[k] = null; day.tides = []; day.wear = null; day.water = null; day.air = day.air.map(() => null); }), "far", false);
-  parentPort.postMessage({texts, found, long, changed: JSON.stringify(D) !== untouched});
+  parentPort.postMessage({texts, found, changed: JSON.stringify(D) !== untouched});
 }
 if (!isMainThread) return days();
 
-const start = Date.now(), of = Math.min(16, +process.env.CHECK_JOBS || os.cpus().length);
+const start = Date.now(), of = Math.min(16, os.cpus().length);
 const threads = Array.from({length: of}, (_, n) => new Promise((done, lost) => {
   let got = null;
   new Worker(__filename, {workerData: {n, of}, argv: process.argv.slice(2)}).on("message", x => got = x).on("error", lost).on("exit", code => got && !code ? done(got) : lost(new Error(`thread ${n} ended with ${code} and no result`)));
@@ -191,13 +190,12 @@ for (const id of ["level", "stance", "board", "paddle"]) say(F.ask(id), 90, id);
 
 Promise.all(threads).then(all => {
 if (all.some(x => x.changed)) found.unshift([1e9, "the data were changed", ": "]);
-for (const x of all) { texts += x.texts; for (const k in x.long) if (!long[k] || x.long[k][1].length > long[k][1].length || x.long[k][1].length === long[k][1].length && x.long[k][0] < long[k][0]) long[k] = x.long[k]; }
+for (const x of all) texts += x.texts;
 for (const [, what, text, key, word] of [...all.flatMap(x => x.found), ...found].sort((a, b) => a[0] - b[0])) {
   if (what) (wrong[what] ||= []).push(text);
   else if ((words[key] ||= word) !== word) (wrong["two words for one number"] ||= []).push(`${text}: ${key}: ${words[key]} / ${word}`);
 }
 for (const [what, list] of Object.entries(wrong)) { console.log(`FAIL ${what}: ${list.length} times`); for (const x of list.slice(0, 3)) console.log("     " + x); }
-if (process.argv.includes("--long")) for (const k in long) console.log(k.padEnd(10), long[k][1].length, long[k][1]);
 console.log(`${Object.keys(wrong).length ? "    " : "ok  "} ${texts} texts in ${((Date.now() - start) / 1000).toFixed(1)} s. As the engine says: ${Object.entries(agree).map(([k, [a, b]]) => `${k} ${a} of ${b}`).join(", ")}`);
 process.exit(Object.keys(wrong).length ? 1 : 0);
 });

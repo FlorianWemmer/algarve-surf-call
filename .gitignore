@@ -7,6 +7,7 @@ data/old_format/
 data/observed/*
 !data/observed/sagres_wind.json
 web/index.html
+web/survey.json
 __pycache__/
 .DS_Store
 # pictures and pages that belong to others

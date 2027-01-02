@@ -1,13 +1,9 @@
-# Fresh forecast and page: after every push, every two hours during the day, or by hand (Actions > Page > Run workflow)
+# Checks and publishes the page: after every push that changes it, every two hours by day with a new forecast, or by hand.
 name: Page
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'agents/**'
-      - 'AGENTS.md'
-      - 'CLAUDE.md'
-      - 'README.md'
+    paths: [surf.py, 'engine/**', 'web/**', 'data/geo/**', 'shared/*.json', 'shared/sightings/**', 'shared/days/**.txt', 'research/crowd_counts*', .github/workflows/page.yml, '!**.md']
   schedule:
     - cron: "10 5-21/2 * * *"
   workflow_dispatch:
@@ -15,49 +11,56 @@ permissions:
   contents: write
   pages: write
   id-token: write
-concurrency:
-  group: page
-  cancel-in-progress: false
+concurrency: page       # one at a time; a newer run replaces the one that waits
 jobs:
   page:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-          # History without old file contents (they are fetched only if a step needs them): the full clone took
-          # 3 to 8 minutes on 1 Jan 2027 and ran into the time limit, so the page stayed on an older build.
-          filter: blob:none
-      - name: Last forecast, in case the weather service is busy
+          ref: main
+      - name: Last forecast
         uses: actions/cache@v4
         with:
           path: data/raw
-          key: raw-${{ github.run_id }}
-          restore-keys: raw-
-      - name: Forecast, call and page
+          key: raw-${{ hashFiles('shared/trip.json') }}-${{ github.run_id }}     # new trip dates need a new forecast
+          restore-keys: raw-${{ hashFiles('shared/trip.json') }}-
+      # A push shows its change with the last forecast and commits nothing, unless that is over 3 hours old.
+      - name: Forecast and page
         env:
           SURF_NAME: forecast
           SURF_NO_RUNS: "1"
         run: |
           git config user.name "forecast"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 surf.py update
-      # Stops the job before publishing if anything is broken: the last good page stays online and the run says why.
-      - name: Gate, self-tests and the start page in Chrome
-        run: python3 engine/page_gate.py -j 4
+          fresh=$(find data/raw/latest.json -mmin -180 2> /dev/null || true)
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ -n "$fresh" ]; then
+            python3 surf.py rebuild
+          else
+            python3 surf.py update
+            python3 surf.py rebuild       # update may have merged a newer push: page and scripts must be of one version
+          fi
+      # Nothing is published when a check fails: the last good page stays online.
+      - name: Checks
+        run: python3 engine/checks.py
       - name: Files for the page
         run: |
-          mkdir site && cp web/index.html web/algarve.jpg web/terrain.png site/
-          cp -R web/land web/gpu site/
-          printf '{"published": "%s", "commit": "%s", "run": "%s"}\n' "$(date -u +%Y-%m-%dT%H:%MZ)" "$(git rev-parse --short HEAD)" "$GITHUB_RUN_ID" > site/made.json
+          mkdir site && cp -R web/{index.html,survey.json,ocean.js,shore.js,surfer.js,cinema.js,algarve.jpg,terrain.png,land,gpu} site/
+          utc=+%Y-%m-%dT%H:%MZ
+          printf '{"published": "%s", "fetched": "%s", "commit": "%s", "run": "%s"}\n' "$(date -u $utc)" "$(date -u -r data/raw/latest.json $utc)" "$(git rev-parse --short HEAD)" "$GITHUB_RUN_ID" > site/made.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      # GitHub lists an upload a moment after it has taken it. Asked in the same second, the deployment found nothing (30 Dec 2026, twice).
-      - run: sleep 20
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # GitHub sometimes lists an upload a moment late, and the deployment does not find it.
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+      - id: again
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
