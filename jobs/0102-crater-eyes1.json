@@ -1,0 +1,35 @@
+{
+ "note": "Crater: one turn of the film as a trial, air between eye and water",
+ "jobs": [
+  {
+   "name": "main-01",
+   "build": "origin/gpu/0102-crater-eyes-main",
+   "route": "arrifana?film=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "main/01.png"
+  },
+  {
+   "name": "body-01",
+   "build": "origin/gpu/0102-crater-eyes-body",
+   "route": "arrifana?film=1&turn=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "film": {
+    "frames": 600,
+    "step": 50
+   },
+   "out": "body/01.png"
+  }
+ ]
+}
