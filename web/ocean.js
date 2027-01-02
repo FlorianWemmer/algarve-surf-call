@@ -7832,6 +7832,12 @@ function makeRider(T,scene,sea,camera,volume) {
   function breaksOn({height},x,time,wave) {
     return height>=.7 && crestAt(x,time+.3+.6*smooth(height,.9,1.5),wave).white>=.4;
   }
+  // Whether a lip comes down on somebody over whom the crest passes at a time: it flies by then, or has landed and its tube is
+  // still open. It lands ahead of the crest, so it is there before the crest turns white.
+  function lipOver(x,time,wave) {
+    const lip=throwAt(x,wave,time);
+    return !!lip && lip.w>.4 && lip.t>.26 && lip.t<3;
+  }
   // Duck dive, dt seconds from the crest. Also sets dive and pushes anchor and angles when the lip hits.
   function divePose(dt,section,skill,length) {
     let hit=0, stop=0;
@@ -7890,18 +7896,24 @@ function makeRider(T,scene,sea,camera,volume) {
     const phase=sea.k.value*along+omega*(clock-2)+offset(x,d)+(shelf?.phase??0);
     const peak=tau*Math.round(phase/tau);
     const elapsed=(phase-peak)/omega;
+    const span=Math.min(6,.49*tau/omega), ahead=Math.min(base.chase,.40*span);
     const kept=base.sectionKept;
-    const meet=()=>{ const section=sectionAt(x,d,clock-elapsed+(shelf?.delay??0),peak); return {peak,state:seaState,x,d,section,dives:!shelf && breaksOn(section,x,clock-elapsed,Math.round(peak/tau))}; };
-    const {section,dives}=kept && kept.peak===peak && kept.state===seaState && kept.x===x && kept.d===d ? kept : base.sectionKept=meet();
+    const meet=()=>{
+      const time=clock-elapsed, wave=Math.round(peak/tau), section=sectionAt(x,d,time+(shelf?.delay??0),peak);
+      const dives=!shelf && (breaksOn(section,x,time,wave) || lipOver(x,time,wave));
+      // Who paddles for a wave gets ahead, goes along with it for a moment and meets its crest later. He lets one pass that
+      // throws by then.
+      return {peak,state:seaState,x,d,section,dives,shut:!shelf && base.chase>0 && lipOver(x,time+ahead*sea.k.value/omega+.3,wave)};
+    };
+    const {section,dives,shut}=kept && kept.peak===peak && kept.state===seaState && kept.x===x && kept.d===d ? kept : base.sectionKept=meet();
     const {height,grown,breaking,lip}=section;
     const unit=Math.min(1,tau/omega/6), dt=elapsed/unit;
     const H=height/grown;
     const effort=.5+.5*Math.sin(seed);
     const chance=.10+.18*effort+.16*smooth(H,.62*sea.face.value,.9*sea.face.value);
-    const chase=base.chase && !dives && H>=.45 && Math.cos(.618034*peak+seed)>Math.cos(Math.PI*chance);
+    const chase=base.chase && !dives && !shut && H>=.45 && Math.cos(.618034*peak+seed)>Math.cos(Math.PI*chance);
     const face=sea.face.value, set=dives || chase ? 0 : smooth(H,.8*face,1.02*face)*smooth(face,.8,1.5);
     const active=dives ? 1 : Math.max(set,.65*smooth(H,.6,1.4)*smooth(Math.cos(.67*peak+seed),.12,.85));
-    const span=Math.min(6,.49*tau/omega);
     const u=elapsed/span;
     const stance=chase ? smooth(u,-.85,-.51)*(1-smooth(u,.78,1))
                        : active*smooth(dt,Math.max(-span/unit,-2.9-1.5*set),Math.max(-span/unit+.8,-1.85-1.3*set))*(1-smooth(dt,1.55,2.9));
@@ -7915,7 +7927,7 @@ function makeRider(T,scene,sea,camera,volume) {
       const turnIn=smooth(u,-1,-.48)*(1-smooth(u,.12,.58));
       travelYaw=clamp(seaYaw,-.35,.35);
       yaw+=turnIn*(travelYaw-yaw);
-      distance=-Math.min(base.chase,.40*span)*(.78+.22*effort)*
+      distance=-ahead*(.78+.22*effort)*
               smooth(u,-.49,.16)*(1-smooth(u,.55,1));
     }
     return {yaw,travelYaw,distance,track,height,breaking,lip,stance,drive,diveTime:dives ? dt : Infinity};
