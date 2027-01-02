@@ -4659,7 +4659,7 @@ void main(){
     if(trial==405.) bubblesRGB=foamLight(foamN,sunDir,directSun,directSun,open)*(.90+.10*f.grain)*(1.-rolls*(1.-domes)*vec3(.19,.17,.14));
     if(trial==403.) bubblesRGB*=mix(.43,.71,.5+.5*foamN.y)/mix(.43,.71,smoothstep(-.3,1.,dot(foamN,normalize(sunDir+vec3(0.,1.2,0.)))));
     vec4 probeA=vec4(open,lumpy,rolls*(1.-domes),1.), probeB=vec4(.5+.5*dot(foamN,sunDir),smoothstep(-.3,1.,dot(foamN,normalize(sunDir+vec3(0.,1.2,0.)))),.5+.5*foamN.y,1.), probeC=vec4(hidden,shade,luma(bubblesRGB),1.);
-    probed=trial==410. ? probeA : trial==411. ? probeB : trial==413. ? probeC : vec4(0.);
+    probed=trial==410. ? probeA : trial==411. ? probeB : trial==499. ? probeC : vec4(0.);
 #endif
 #ifdef JET
     bubblesRGB*=.7+.4*smoothstep(.2,.8,jetClumps);
@@ -4771,7 +4771,7 @@ void main(){
   // At the horizon the middle of a pixel can lie past the edge of the sea. Its place comes out far too distant or behind the camera.
   float inFront=dot(cameraPosition-world,vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]));
   if(inFront<0. || inFront>5.e4) gl_FragColor=vec4(farLight(inFront<0. ? v : -v)*sceneTint[0],1.);
-  if(trial==410. || trial==411. || trial==413.) gl_FragColor=vec4(probed.rgb*step(.3,cover),1.);
+  if(trial==410. || trial==411. || trial==499.) gl_FragColor=vec4(probed.rgb*step(.3,cover),1.);
   if(trial==300.){
     float part=follows.y<.02 ? 0. : tube.w>=0. ? 1. : swellNormal.y<0. ? 2. : 3.;
     gl_FragColor=vec4((part+.5)/8.,cover,fract(follows.z/8.),1.);
