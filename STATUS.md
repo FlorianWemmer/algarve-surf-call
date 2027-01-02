@@ -1,20 +1,20 @@
 # Render farm
 
-Written 2027-01-02 14:45 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 14:46 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:45 | 192 GB | 73 %, 35 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 14:46 | 192 GB | 0 %, 35 % | working |
 
 ## Running (6)
 
 - **0102-crater-body7** 8 of 8, commit, since 14:43, mac-metal-ae13
-- **0102-power-end2** 0 of 9, pictures, since 14:45, mac-metal-ae13
-- **0102-one-white14** 0 of 6, pictures, since 14:45, mac-metal-ae13
+- **0102-power-end2** 8 of 9, pictures, since 14:45, mac-metal-ae13
+- **0102-one-white14** 6 of 6, pictures, since 14:45, mac-metal-ae13
 - **0102-sealight-dark3** 0 of 9, pictures, since 14:45, mac-metal-ae13
 - **000-0102-strip-20** 0 of 4, pictures, since 14:45, mac-metal-ae13
-- **0102-veil-calm2** 0 of 3, prepare, since 14:45, mac-metal-ae13
+- **0102-veil-calm2** 3 of 5, pictures, since 14:45, mac-metal-ae13
 
 ## Waiting (2), in order
 
@@ -23,8 +23,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 0102-one-white6: 7 of 13 parts
-- 0102-shade-s3: 0 of 21 parts
+- 0102-shade-s3: 7 of 21 parts
 - 0102-veil-worm: 0 of 17 parts
 - 0102-white-gate2: 0 of 8 parts
 - 0102-crater-tally2: 0 of 1 parts
