@@ -2,9 +2,9 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T14:37:29Z",
- "free_gb": 196,
- "gpu_now": 18,
+ "beat": "2027-01-02T14:38:07Z",
+ "free_gb": 195,
+ "gpu_now": 20,
  "gpu_10min": 27,
  "hold": null,
  "running": [
@@ -20,7 +20,7 @@
   {
    "id": "0102-smooth-move1",
    "since": "2027-01-02T14:36:16Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 9,
    "total": 9,
    "large": false,
@@ -30,7 +30,7 @@
    "id": "0102-power-body3",
    "since": "2027-01-02T14:36:49Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 9,
    "total": 13,
    "large": false,
    "exclusive": false
@@ -45,42 +45,28 @@
    "exclusive": false
   },
   {
-   "id": "0102-crater-tally6",
-   "since": "2027-01-02T14:36:54Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-band2",
-   "since": "2027-01-02T14:37:07Z",
-   "stage": "pictures",
-   "done": 1,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-one-white11",
    "since": "2027-01-02T14:37:21Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-dark2",
+   "since": "2027-01-02T14:38:00Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 9,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-17",
-   "up": 0,
-   "parts": 1
-  },
-  {
    "id": "0102-closeout-peel2",
-   "up": 60,
+   "up": 75,
    "parts": 122
   },
   {
@@ -305,6 +291,16 @@
   },
   {
    "id": "0102-one-white10",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-crater-band2",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-crater-tally6",
    "up": 0,
    "parts": 1
   },
