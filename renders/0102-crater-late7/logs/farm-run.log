@@ -1,0 +1,43 @@
+[21:43:57] 7 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-late7
+[21:43:57] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:43:57] start auto-translate-e121ef30e8c7 (translate e121ef30e8c7)
+[21:43:59] build e121ef30e8c7 (e121ef30e8c7d3da611365c6f4d87768d2ceed49): page
+[21:44:02] auto-translate-e121ef30e8c7: pictures go on with a guess of 30 programs, each is checked against the translation
+[21:44:02] start meia (render e121ef30e8c7)
+[21:44:02] start luz (render e121ef30e8c7)
+[21:44:02] start rocha (render e121ef30e8c7)
+[21:44:02] start carr (render e121ef30e8c7)
+[21:44:03] start zavf (render e121ef30e8c7)
+[21:44:13] not yet: meia lacks a shader of the guess, taken again
+[21:44:14] not yet: luz lacks a shader of the guess, taken again
+[21:44:14] not yet: rocha lacks a shader of the guess, taken again
+[21:44:16] not yet: zavf lacks a shader of the guess, taken again
+[21:44:16] not yet: carr lacks a shader of the guess, taken again
+[21:44:19] auto-translate-e121ef30e8c7: pictures go on with a guess of 70 programs, each is checked against the translation
+[21:44:19] start carr (render e121ef30e8c7)
+[21:44:19] start zavf (render e121ef30e8c7)
+[21:44:19] start rocha (render e121ef30e8c7)
+[21:44:19] start luz (render e121ef30e8c7)
+[21:44:19] start meia (render e121ef30e8c7)
+[21:44:43] done auto-translate-e121ef30e8c7 43.7s (1/7) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:44:45] taken luz 26.6s, counts when the translation has its 49 programs
+[21:44:45] done luz 26.6s (2/7)
+[21:44:45] e121ef30e8c7: 1 pictures of the guess count
+[21:44:45] start cor (render e121ef30e8c7)
+[21:44:46] taken rocha 27s, counts when the translation has its 49 programs
+[21:44:46] done rocha 27s (3/7)
+[21:44:46] e121ef30e8c7: 1 pictures of the guess count
+[21:44:46] taken carr 27.1s, counts when the translation has its 48 programs
+[21:44:46] done carr 27.1s (4/7)
+[21:44:46] e121ef30e8c7: 1 pictures of the guess count
+[21:44:46] taken zavf 27.7s, counts when the translation has its 49 programs
+[21:44:46] done zavf 27.7s (5/7)
+[21:44:46] e121ef30e8c7: 1 pictures of the guess count
+[21:44:47] taken meia 28.6s, counts when the translation has its 49 programs
+[21:44:47] done meia 28.6s (6/7)
+[21:44:47] e121ef30e8c7: 1 pictures of the guess count
+[21:45:01] done cor 15.3s (7/7)
+[21:45:30] metrics.js: 6 pictures in 2.47 s: /Users/flo/surf-gpu-work/out/0102-crater-late7/metrics.json
+[21:45:40] sheet.js: sheets in 9.3 s
+[21:45:41] lossless.js: 12 pictures (0 as differences) 16.3 -> 5.9 MB (36.3 %), pixels checked, in 1.0 s
+[21:45:41] 7 of 7 ok in 104 s: /Users/flo/surf-gpu-work/out/0102-crater-late7/results.json

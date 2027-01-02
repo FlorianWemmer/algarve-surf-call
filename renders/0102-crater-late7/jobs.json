@@ -1,0 +1,113 @@
+{
+ "note": "Crater: next7 with the smooth height table and the white crest of small waves",
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "e121ef30e8c7d3da611365c6f4d87768d2ceed49",
+   "keep": true,
+   "name": "auto-translate-e121ef30e8c7"
+  },
+  {
+   "build": "e121ef30e8c7d3da611365c6f4d87768d2ceed49",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2027-01-01T10:00",
+   "name": "meia",
+   "route": "meia-praia?h=10&life=1&fix=22,26,-1,313.7,.6155&eye=front",
+   "at": 1.2,
+   "out": "late/meia.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "e121ef30e8c7d3da611365c6f4d87768d2ceed49",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2027-01-01T12:00",
+   "name": "luz",
+   "route": "luz-beach?h=12&life=1&eye=front",
+   "at": 1.2,
+   "out": "late/luz.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "e121ef30e8c7d3da611365c6f4d87768d2ceed49",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2027-01-01T12:00",
+   "name": "rocha",
+   "route": "praia-da-rocha?h=12&life=1&eye=front",
+   "at": 1.2,
+   "out": "late/rocha.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "e121ef30e8c7d3da611365c6f4d87768d2ceed49",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2027-01-01T09:00",
+   "name": "carr",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1&eye=front",
+   "at": 0.5,
+   "out": "late/carr.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "e121ef30e8c7d3da611365c6f4d87768d2ceed49",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2027-01-01T15:00",
+   "name": "zavf",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "at": 1.0,
+   "out": "late/zavf.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "e121ef30e8c7d3da611365c6f4d87768d2ceed49",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 900,
+   "clock": "2026-12-31T11:00",
+   "name": "cor",
+   "route": "cordoama?h=11&life=1&eye=front",
+   "at": 0.8,
+   "out": "late/cor.png",
+   "film": {
+    "frames": 12,
+    "step": 100,
+    "keep": true
+   }
+  }
+ ]
+}
