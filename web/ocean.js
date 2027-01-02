@@ -1494,7 +1494,7 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
         // The roller's own edge is narrower than the mesh is fine, and a slanted one ran in stairs. Here it is wide enough for foam to tear.
         crestFoam=gated*max(soft*max(spilling,fresh)*smoothstep(rolls.x-.04,rolls.x,depth)*clamp(.5+(rolls.y-.01-depth)/clamp(.8*rolls.y,.06,.3),-8.,1.),
                             max(rolling,soft*fresh)*smoothstep(white.x-.04,white.x,depth)*clamp((1.12*toe-depth)/max(.02,min(.38,.9*toe)),-8.,1.));
-        if(crestFoam!=0. && lipAny>0.) crestFoam*=1.-lipBeside(x,near);
+        crestFoam=.02+.24*min(4.,max(0.,seam-.3)/(.3*max(.4,H)));
       }
     }
   }
@@ -4827,6 +4827,7 @@ void main(){
     c=mix(c,bubblesRGB,cover);
 #ifndef JET
     c=mix(c,crestRGB,crestHides);
+    if(spilled.w>.01) c=mix(vec3(0.,0.,.6),vec3(1.,.9,0.),clamp(spilled.w,0.,1.))*(fract(8.*spilled.w)<.1 ? 0. : 1.);
 #endif
 #ifdef JET
     sheetOpacity=1.-(1.-sheetOpacity)*(1.-cover);
