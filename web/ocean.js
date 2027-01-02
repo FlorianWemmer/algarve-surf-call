@@ -10195,7 +10195,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   }
   const riding=({wave,right})=>lineup.riders.find(o=>o.wave===wave && o.right===right);
   // Measurement only: life=1 puts AT 0 at the moment the lip of the set's biggest wave first leaves the crest (or the crest first
-  // turns white), eye=side|front|above|tube|back films it from there. hold=wave,side keeps that wave and side of it instead of the best. S.life.x0: where, .way: to the open shoulder.
+  // turns white), eye=side|front|above|tube|back films it from there. hold=wave,side keeps that wave and side of it instead of the best, a third number the place on its crest. S.life.x0: where, .way: to the open shoulder.
   let life_=null;
   function lifeWave(given) {
     if (!S.life) return given;
@@ -10204,14 +10204,14 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     all.sort((a,b)=>b[0]-a[0]);
     let best=null;
     for (const [top,n] of S.life.hold ? all.filter(q=>q[1]===S.life.hold[0]) : all.slice(0,6)) {
-      const throwing=throwsAt(u,n), first={};
-      for (let x=-36;x<=36;x+=2) for (let t=n*P+2-14;t<n*P+2+8;t+=.1) {
+      const throwing=throwsAt(u,n), first={}, mid=S.life.hold?.[2] ?? 0;
+      for (let x=mid-36;x<=mid+36;x+=2) for (let t=n*P+2-14;t<n*P+2+8;t+=.1) {
         const l=throwing ? throwAt(x,n,t) : null, c=throwing ? null : crestAt(x,t,n);
         if (throwing ? l && l.w>.5 && l.t>=.26 && l.t<.6 : c.white>.5 && c.steep>.2) { first[x]={t,H:throwing ? l.H : c.steep,P:l?.P}; break; }
       }
       const xs=Object.keys(first).map(Number).sort((a,b)=>a-b); if (!xs.length) continue;
       // the earliest place not too far from the middle; the shoulder is the side where the break comes later
-      const x0=xs.reduce((a,b)=>first[b].t+.02*Math.abs(b)<first[a].t+.02*Math.abs(a) ? b : a), late=w=>[4,8,12,16].reduce((q,d)=>q+Math.min(4,(first[x0+w*d]?.t ?? first[x0].t+4)-first[x0].t),0);
+      const x0=S.life.hold?.[2] ?? xs.reduce((a,b)=>first[b].t+.02*Math.abs(b)<first[a].t+.02*Math.abs(a) ? b : a), late=w=>[4,8,12,16].reduce((q,d)=>q+Math.min(4,(first[x0+w*d]?.t ?? first[x0].t+4)-first[x0].t),0);
       const way=S.life.hold?.[1] ?? (late(1)>=late(-1) ? 1 : -1), score=(throwing ? 3 : 0)+first[x0].H;
       if (!best || score>best.score) best={score,n,top,x0,way,throwing,t0:first[x0].t,H:first[x0].H,P:first[x0].P,at:first[x0].t-n*P-2,late:[late(1),late(-1)],first:xs.map(x=>[x,+(first[x].t-first[x0].t).toFixed(1)])};
     }
