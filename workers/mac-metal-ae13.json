@@ -2,44 +2,26 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:12:18Z",
+ "beat": "2027-01-02T18:12:56Z",
  "free_gb": 154,
- "gpu_now": 38,
- "gpu_10min": 29,
+ "gpu_now": 0,
+ "gpu_10min": 27,
  "hold": null,
  "running": [
   {
    "id": "0102-smooth-cells4",
    "since": "2027-01-02T18:10:39Z",
-   "stage": "pictures",
+   "stage": "checks",
    "done": 20,
    "total": 20,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-veil-map6",
-   "since": "2027-01-02T18:11:13Z",
-   "stage": "pictures",
-   "done": 2,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-veil-real14",
-   "since": "2027-01-02T18:11:19Z",
-   "stage": "pictures",
-   "done": 5,
-   "total": 5,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-white-check7",
    "since": "2027-01-02T18:11:22Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "checks",
+   "done": 2,
    "total": 2,
    "large": false,
    "exclusive": false
@@ -47,13 +29,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0102-strip-93",
-   "up": 0,
-   "parts": 6
-  },
-  {
    "id": "0102-white-big2",
-   "up": 4,
+   "up": 33,
    "parts": 41
   },
   {
@@ -535,6 +512,16 @@
    "id": "0102-strip-holes15",
    "up": 0,
    "parts": 29
+  },
+  {
+   "id": "0102-veil-real14",
+   "up": 0,
+   "parts": 48
+  },
+  {
+   "id": "0102-veil-map6",
+   "up": 0,
+   "parts": 1
   },
   {
    "id": "c2-check",
