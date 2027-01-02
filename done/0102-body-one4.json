@@ -7,5 +7,6 @@
  "result": "FAILED, see FAILED.txt",
  "failed": "run.js rc=2, no results.json: run.js: two jobs write the same out: p/walk-+15.png",
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "fe5887291915c63ef268af85c485b9a9f6224c46"
 }
