@@ -1,27 +1,27 @@
 {
- "updated": "2027-01-02T12:44:42Z",
- "disk_free_gb": 182,
+ "updated": "2027-01-02T12:45:15Z",
+ "disk_free_gb": 179,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:44:42Z",
-   "free_gb": 182,
-   "gpu_now": 4,
-   "gpu_10min": 54,
+   "beat": "2027-01-02T12:45:15Z",
+   "free_gb": 179,
+   "gpu_now": 45,
+   "gpu_10min": 53,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-critic-home",
-   "since": "2027-01-02T12:39:54Z",
-   "stage": "commit",
-   "done": 17,
-   "total": 17,
+   "id": "0102-foam-edge-trace",
+   "since": "2027-01-02T12:44:57Z",
+   "stage": "pictures",
+   "done": 5,
+   "total": 24,
    "large": false,
-   "exclusive": false,
+   "exclusive": true,
    "worker": "mac-metal-ae13"
   }
  ],
@@ -49,17 +49,6 @@
    ]
   },
   {
-   "id": "0102-foam-edge-trace",
-   "kind": "pictures",
-   "total": 24,
-   "pictures": 24,
-   "large": false,
-   "exclusive": true,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
    "id": "0102-foam-now-films",
    "kind": "pictures",
    "total": 11,
@@ -75,6 +64,17 @@
    "kind": "pictures",
    "total": 14,
    "pictures": 12,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  },
+  {
+   "id": "0102-foam-through1",
+   "kind": "pictures",
+   "total": 11,
+   "pictures": 10,
    "large": false,
    "exclusive": false,
    "needs": [
@@ -221,9 +221,27 @@
    "up": 0,
    "parts": 110,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-critic-home",
+   "up": 0,
+   "parts": 74,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T12:44:54Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 301,
+   "ok": 17,
+   "total": 17,
+   "result": "17/17 ok, JOBS 5, adapter apple/metal-3, render mean 16.2 s",
+   "failed": null,
+   "parts": 74,
+   "uploaded": false,
+   "id": "0102-critic-home"
+  },
   {
    "at": "2027-01-02T12:44:37Z",
    "worker": "mac-metal-ae13",
@@ -716,19 +734,6 @@
    "uploaded": true,
    "commit": "f7f4716b0c9af9e5d3629ef2259ff6e77e09be4d",
    "id": "0102-foam-torn3"
-  },
-  {
-   "at": "2027-01-02T12:12:01Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 42,
-   "ok": 6,
-   "total": 6,
-   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 17.7 s",
-   "failed": null,
-   "parts": 25,
-   "uploaded": true,
-   "commit": "2bba50e11c9c2194869175a1d68228e29786f64f",
-   "id": "0102-closeout-rides"
   }
  ]
 }
