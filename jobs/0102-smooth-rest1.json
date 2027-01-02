@@ -1,0 +1,68 @@
+{
+ "note": "Smooth: mesh and normals",
+ "defaults": {
+  "raw": "only",
+  "timeout": 400,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "name": "rows-zb-film",
+   "build": "origin/gpu/0102-smooth-rows-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37&bare=rows",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "rows/zb-film.png",
+   "film": {
+    "frames": 52,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "rows-zp-front",
+   "build": "origin/gpu/0102-smooth-rows-meas",
+   "route": "zavial-point?h=15&life=1&eye=front&bare=rows",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "rows/zp-front.png",
+   "film": {
+    "frames": 52,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "bend-zb-film",
+   "build": "origin/gpu/0102-smooth-bend-meas",
+   "route": "zavial-beach?film=1&ride=1&turn=37&bare=rows",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "out": "bend/zb-film.png",
+   "film": {
+    "frames": 52,
+    "step": 33.333,
+    "keep": true
+   }
+  },
+  {
+   "name": "bend-zp-front",
+   "build": "origin/gpu/0102-smooth-bend-meas",
+   "route": "zavial-point?h=15&life=1&eye=front&bare=rows",
+   "clock": "2027-01-01T15:00",
+   "at": 0.0,
+   "size": "390x844",
+   "dpr": 2,
+   "out": "bend/zp-front.png",
+   "film": {
+    "frames": 52,
+    "step": 33.333,
+    "keep": true
+   }
+  }
+ ]
+}

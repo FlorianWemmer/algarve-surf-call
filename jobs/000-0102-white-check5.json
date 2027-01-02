@@ -1,0 +1,10 @@
+{
+ "note": "White water ship package on e25751f6: check and translation",
+ "jobs": [
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-white-ship",
+   "name": "check-white-ship"
+  }
+ ]
+}
