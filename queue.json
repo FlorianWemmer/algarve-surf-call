@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T16:26:56Z",
+ "updated": "2027-01-02T16:27:33Z",
  "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:26:56Z",
+   "beat": "2027-01-02T16:27:33Z",
    "free_gb": 166,
    "gpu_now": 0,
-   "gpu_10min": 17,
+   "gpu_10min": 18,
    "hold": null
   }
  ],
@@ -138,6 +138,17 @@
   },
   {
    "id": "0102-closeout-side-check",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
+   ]
+  },
+  {
+   "id": "0102-veil-check9",
    "kind": "check",
    "total": 0,
    "pictures": 0,
