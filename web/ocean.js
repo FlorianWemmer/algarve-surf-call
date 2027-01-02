@@ -8686,12 +8686,13 @@ function seaRows(shore,surf,sea) {
 }
 // How large the scene is drawn, in pixels, and the least ms from one picture to the next (beat): 10.5 for full motion,
 // 32 for every other picture. It gets smaller only when pictures come late and the card is what takes so long, at once
-// by as much as it needs. It grows when the card has time to spare, or for a try after a long calm, and waits for a
+// by as much as it needs. A few late ones are enough when the card needs nearly the whole 16.7 ms. A phone starts small
+// (start). It grows when the card has time to spare, or for a try after a long calm, and waits for a
 // quiet moment to do so. After a try that fails the next one is a long time off. What holds is kept for the next visit.
 // A smaller size that wins no time is taken back: the browser may show 30 pictures a second to save the battery.
-function pacer({most,least,phone},kept,keep) {
+function pacer({most,least,start,phone},kept,keep) {
   const enough=12, first=30000, clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-  let pixels=kept>0 ? clamp(kept,least,most) : most, beat=10.5, cost=enough, costs=[], seen=0, late=0, span=0, mean=0, slow=0, skip=0, calm=0, patience=first, before=null, larger=null, helps=true;
+  let pixels=kept>0 ? clamp(kept,least,most) : start, beat=10.5, cost=enough, costs=[], seen=0, late=0, span=0, mean=0, slow=0, skip=0, calm=0, patience=first, before=null, larger=null, helps=true;
   function set(to,every) {
     pixels=Math.max(least,to);
     beat=every;
@@ -8720,7 +8721,7 @@ function pacer({most,least,phone},kept,keep) {
         costs=[];
         if (share>.02) calm=0;
         if (share<=.12 && beat<20) { helps=true; larger=null; }
-        slow=share>.4 ? 3 : share>.12 ? slow+1 : 0;
+        slow=share>.4 || share>.12 && cost>18 ? 3 : share>.12 || share>.04 && cost>15 ? slow+1 : 0;
       }
       const size=Math.min(pixels,whole);
       if (slow>=3) {
@@ -9507,7 +9508,7 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   let visible = false, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0, previous = 0, dirty = true, blending = false, preview=false, handover = 0;
   const most=volume ? 8300000 : 2600000;
-  const tempo=pacer({most,least:560000,phone:!volume},+stored('surf-pixels'),pixels=>stored('surf-pixels',Math.round(pixels)));
+  const tempo=pacer({most,least:560000,start:volume ? most : 1000000,phone:!volume},+stored('surf-pixels'),pixels=>stored('surf-pixels',Math.round(pixels)));
   let crisp=1;
   const shot={time:0,eye:new T.Vector3(),turn:new T.Quaternion()};
   const fullScale=()=>Math.min(devicePixelRatio,2.1);
