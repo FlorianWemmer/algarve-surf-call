@@ -1550,7 +1550,7 @@ function waveMaps(T,renderer,uniforms,fine) {
     fragmentShader:waves+`
     void main(){
       float x=${throwHalf.toFixed(1)}*(2.*floor(gl_FragCoord.x)/${(throwCells-1).toFixed(1)}-1.), order=floor(gl_FragCoord.y);
-      float phase=phaseAt(x,lipBank(x),clock), m=phase+2.-mod(phase+2.-6.2831853*order,12.5663706);
+      float phase=phaseAt(x,lipBank(x),clock), m=phase+2.2-mod(phase+2.2-6.2831853*order,12.5663706);
       float run=1.e4, own=1.e4;
       // A column throws at most peelSlope m later per metre of crest than its neighbours. Twin: throwAt().
       for(int i=-30;i<=30;i++){
@@ -1597,7 +1597,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       gl_FragColor=now;
     }`}));
   recall.frustumCulled=false;
-  let held=0, kept=null;
+  let held=0, kept=null, lined=Infinity;
   const memory={cells:memoryCells,range:memoryRange,texture:()=>remembered[held].texture,
     bend:x=>bendAt(uniforms.bay.value,uniforms.halfWidth.value,x),
     step(dt,{life,drift,gain,rule}) {
@@ -1620,8 +1620,12 @@ function waveMaps(T,renderer,uniforms,fine) {
     },
     since:()=>kept===null ? null : uniforms.clock.value-kept};
   return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,parts:[[spread,line],[surface,waves_],[quad,lip],[recall,remembered[0]]],draw(throwing) {
-    renderer.setRenderTarget(line);
-    renderer.render(spread,flat);
+    // Where a wave throws stays the same as it runs in. Ten times a second is soon enough for the next one.
+    if (Math.abs(uniforms.clock.value-lined)>=.1) {
+      lined=uniforms.clock.value;
+      renderer.setRenderTarget(line);
+      renderer.render(spread,flat);
+    }
     renderer.setRenderTarget(waves_);
     renderer.setClearColor(0,0);
     renderer.render(surface,top);
