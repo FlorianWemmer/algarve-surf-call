@@ -1,0 +1,293 @@
+{
+ "note": "Crater: black dots in the spray of a board, main, before and after the cure",
+ "jobs": [
+  {
+   "build": "d71befe642b8e2a6445e5e19a3a02c07cc99cebd",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T11:00",
+   "name": "pr-main",
+   "route": "ponta-ruiva",
+   "out": "dots/pr-main.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "f1260c972074db3d0824a92d4b095732697ffcf6",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T11:00",
+   "name": "pr-old",
+   "route": "ponta-ruiva",
+   "out": "dots/pr-old.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "e7fce7e391f15add86b53fa1839f190086cb2ede",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T11:00",
+   "name": "pr-new",
+   "route": "ponta-ruiva",
+   "out": "dots/pr-new.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "d71befe642b8e2a6445e5e19a3a02c07cc99cebd",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-01T11:00",
+   "name": "arr-main",
+   "route": "arrifana?h=11",
+   "out": "dots/arr-main.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "f1260c972074db3d0824a92d4b095732697ffcf6",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-01T11:00",
+   "name": "arr-old",
+   "route": "arrifana?h=11",
+   "out": "dots/arr-old.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "e7fce7e391f15add86b53fa1839f190086cb2ede",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-01T11:00",
+   "name": "arr-new",
+   "route": "arrifana?h=11",
+   "out": "dots/arr-new.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "d71befe642b8e2a6445e5e19a3a02c07cc99cebd",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T16:00",
+   "name": "ama-main",
+   "route": "amado?h=16",
+   "out": "dots/ama-main.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "f1260c972074db3d0824a92d4b095732697ffcf6",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T16:00",
+   "name": "ama-old",
+   "route": "amado?h=16",
+   "out": "dots/ama-old.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "e7fce7e391f15add86b53fa1839f190086cb2ede",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T16:00",
+   "name": "ama-new",
+   "route": "amado?h=16",
+   "out": "dots/ama-new.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "d71befe642b8e2a6445e5e19a3a02c07cc99cebd",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T12:00",
+   "name": "ama12-main",
+   "route": "amado?h=12",
+   "out": "dots/ama12-main.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "f1260c972074db3d0824a92d4b095732697ffcf6",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T12:00",
+   "name": "ama12-old",
+   "route": "amado?h=12",
+   "out": "dots/ama12-old.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "e7fce7e391f15add86b53fa1839f190086cb2ede",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2026-12-31T12:00",
+   "name": "ama12-new",
+   "route": "amado?h=12",
+   "out": "dots/ama12-new.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "d71befe642b8e2a6445e5e19a3a02c07cc99cebd",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-01T15:00",
+   "name": "cas-main",
+   "route": "castelejo?h=15",
+   "out": "dots/cas-main.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "f1260c972074db3d0824a92d4b095732697ffcf6",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-01T15:00",
+   "name": "cas-old",
+   "route": "castelejo?h=15",
+   "out": "dots/cas-old.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "e7fce7e391f15add86b53fa1839f190086cb2ede",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-01T15:00",
+   "name": "cas-new",
+   "route": "castelejo?h=15",
+   "out": "dots/cas-new.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "d71befe642b8e2a6445e5e19a3a02c07cc99cebd",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-01T15:00",
+   "name": "zav-main",
+   "route": "zavial-point?h=15",
+   "out": "dots/zav-main.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "f1260c972074db3d0824a92d4b095732697ffcf6",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-01T15:00",
+   "name": "zav-old",
+   "route": "zavial-point?h=15",
+   "out": "dots/zav-old.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  },
+  {
+   "build": "e7fce7e391f15add86b53fa1839f190086cb2ede",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-01T15:00",
+   "name": "zav-new",
+   "route": "zavial-point?h=15",
+   "out": "dots/zav-new.png",
+   "film": {
+    "frames": 4,
+    "step": 16,
+    "keep": true
+   }
+  }
+ ]
+}
