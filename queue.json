@@ -1,43 +1,50 @@
 {
- "updated": "2027-01-02T20:12:31Z",
+ "updated": "2027-01-02T20:13:05Z",
  "disk_free_gb": 166,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:12:31Z",
+   "beat": "2027-01-02T20:13:05Z",
    "free_gb": 166,
-   "gpu_now": 56,
-   "gpu_10min": 27,
+   "gpu_now": 0,
+   "gpu_10min": 28,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "0102-veil-crest9",
-   "since": "2027-01-02T20:12:01Z",
-   "stage": "pictures",
-   "done": 13,
-   "total": 14,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-sealight-side8",
-   "since": "2027-01-02T20:12:23Z",
-   "stage": "pictures",
-   "done": 0,
-   "total": 11,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:12:55Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 32,
+   "ok": 11,
+   "total": 11,
+   "result": "11/11 ok, JOBS 5, adapter apple/metal-3, render mean 5.8 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "263da2737bb515a86ee74c2ccd75f957fa5d395e",
+   "id": "000-sealight-side8"
+  },
+  {
+   "at": "2027-01-02T20:12:49Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 48,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "b0362bd237bb30ccdf209a3852a9b30773a2cdd3",
+   "id": "0102-veil-crest9"
+  },
   {
    "at": "2027-01-02T20:11:37Z",
    "worker": "mac-metal-ae13",
@@ -566,34 +573,6 @@
    "here": true,
    "commit": "6cd129bac2075cb56a611a8afbcb08722abc4373",
    "id": "0102-smooth-bar4"
-  },
-  {
-   "at": "2027-01-02T19:52:35Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 100,
-   "ok": 9,
-   "total": 9,
-   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 13.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "4cf6f262b78e49c1d6ab11e8165efb7edd460201",
-   "id": "0102-veil-crest3"
-  },
-  {
-   "at": "2027-01-02T19:50:46Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 62,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 10.8 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "56943356b2fbf003730cf07389ca19571fb446fa",
-   "id": "000-sealight-side2"
   }
  ]
 }
