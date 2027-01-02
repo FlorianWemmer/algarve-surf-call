@@ -2709,7 +2709,14 @@ function whitewater(T,uniforms,{rows,clumps}) {
           end+=float(side); before=over;
         }
         end=columnX(end,float(last+1))-.02*float(side);
-        return vec4(meet,end,float(side)*(end-x));
+        // A front with white on both sides is closed: the nearer the lip has landed again beyond the end, the less that is a corner. From .15
+        // wave heights on, close being .05 of them, none is left.
+        float closed=0., tall=20.*close;
+        for(int k=2;k<${rows>30 ? 18 : 9} && closed<=0.;k++){
+          int next=on+side*k;
+          if(next>=0 && next<=last && contactIn(next)>.5) closed=1.-smoothstep(.15,.5,abs(columnX(float(next),float(last+1))-columnX(float(on),float(last+1)))/tall);
+        }
+        return vec4(meet,end,float(side)*(end-x)+closed*tall);
       }
       // Place on the swept surface at s, where acrossAt() stands, and how it runs on along the curve.
       vec4 onSwept(float s,int onwards){
