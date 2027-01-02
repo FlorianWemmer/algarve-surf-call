@@ -2611,10 +2611,10 @@ vec4 alongCrest(vec2 at,float rate){
             edge=inside ? 1.-q : lip ? q/.3 : 1.-(q-.3)/.7;
             vec2 up=normalize(vec2(on.y,-on.x)+vec2(1.e-5,0.));
             // Up the lip it thins out to threads and wet sheen. It lies close to the water at the line, or its lift would show as a ledge.
-            thick=(.04+.12*smoothstep(0.,.8,t))*(lip || inside ? .8*edge*edge : edge*(.8+.2*smoothstep(0.,.3,1.-edge)));
+            thick=(.04+.12*smoothstep(0.,.8,t))*(lip || inside ? .6*edge*edge : edge*(.6+.4*smoothstep(0.,.3,1.-edge)));
             edge*=.75;
             to=vec3(x,at.x+e.y,at.y)+(.01+.3*thick*D*smoothstep(0.,.35,1.-edge/.75))*vec3(0.,up);
-            nearer=inside ? .05 : lip ? .35*q/.3 : .35;
+            nearer=inside ? .05 : .35;
           } else {
             at=onSwept(s,0);
             // It leaves flat and fast and stands up within .3 of its time. The three stand apart and differ in height.
