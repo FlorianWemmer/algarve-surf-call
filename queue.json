@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:23:43Z",
+ "updated": "2027-01-02T13:24:19Z",
  "disk_free_gb": 214,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:23:43Z",
+   "beat": "2027-01-02T13:24:19Z",
    "free_gb": 214,
-   "gpu_now": 27,
-   "gpu_10min": 36,
+   "gpu_now": 67,
+   "gpu_10min": 38,
    "hold": null
   }
  ],
@@ -18,18 +18,8 @@
    "id": "0102-shade-b1",
    "since": "2027-01-02T13:22:18Z",
    "stage": "pictures",
-   "done": 10,
+   "done": 13,
    "total": 13,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-foam-through-check3",
-   "since": "2027-01-02T13:22:18Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -37,8 +27,8 @@
   {
    "id": "0102-foam-through-film3",
    "since": "2027-01-02T13:22:18Z",
-   "stage": "pictures",
-   "done": 8,
+   "stage": "commit",
+   "done": 9,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -48,30 +38,38 @@
    "id": "0102-foam-through-gate3",
    "since": "2027-01-02T13:22:18Z",
    "stage": "pictures",
-   "done": 30,
+   "done": 73,
    "total": 73,
    "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
+  },
   {
    "id": "000-0102-strip-cut2",
-   "kind": "other",
+   "since": "2027-01-02T13:24:19Z",
+   "stage": "claim",
+   "done": 0,
    "total": 4,
-   "pictures": 0,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-tall-riders",
+   "since": "2027-01-02T13:24:19Z",
+   "stage": "claim",
+   "done": 0,
+   "total": 8,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
+ "waiting": [],
  "uploading": [
   {
    "id": "0102-wedge-one-main",
-   "up": 5,
+   "up": 17,
    "parts": 31,
    "worker": "mac-metal-ae13"
   },
@@ -260,9 +258,27 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-through-check3",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:24:16Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 119,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-foam-through ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-foam-through-check3"
+  },
   {
    "at": "2027-01-02T13:22:38Z",
    "worker": "mac-metal-ae13",
@@ -735,19 +751,6 @@
    "uploaded": true,
    "commit": "3dc1a24db48e3857e8913da693d251c8856d83ce",
    "id": "0102-sealight-t11"
-  },
-  {
-   "at": "2027-01-02T12:58:36Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 262,
-   "ok": 9,
-   "total": 9,
-   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s",
-   "failed": null,
-   "parts": 14,
-   "uploaded": true,
-   "commit": "0ab620d9d527554824010c57ee00336cf065e954",
-   "id": "0102-wedge-eye-try"
   }
  ]
 }
