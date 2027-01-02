@@ -5,13 +5,13 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:24 | 156 GB | 0 %, 22 % | idle |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 16:24 | 152 GB | 0 %, 20 % | idle |
 
 ## Running (0)
 
 Nothing.
 
-## Waiting (8), in order
+## Waiting (9), in order
 
 1. 000-0102-lead-pagecheck1: gate, exclusive
 2. 0102-sealight-n3-old: 9 pictures
@@ -20,7 +20,8 @@ Nothing.
 5. 0102-white-flicker1: 18 pictures
 6. 0102-veil-mp3: 8 pictures
 7. 0102-strip-55: 6 pictures
-8. 0102-sealight-meia1: 4 pictures
+8. 0102-crater-next4: 12 pictures
+9. 0102-sealight-meia1: 4 pictures
 
 ## Pictures going up
 
