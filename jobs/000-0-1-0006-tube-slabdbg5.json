@@ -1,0 +1,24 @@
+{
+ "note": "Tube builder, debug 5: which depth pre-pass conditions leave the slab's layers blended (gpu/lip-cf-cav, frame 290). Raw only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 295,
+    "step": 100
+   },
+   "name": "slabdbg5-film",
+   "build": [
+    "ee19fe3fbe67be26716f7323a3852adf18779c5f"
+   ],
+   "out": "slab5/phone/arrifana.png"
+  }
+ ]
+}
