@@ -325,6 +325,18 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
   // The wave breaks first at 0 and peels to both sides, to the left three times as fast
   const front=foamFront((x,t)=>t>=(x>0 ? x/4 : -x/12) ? 1 : 0), spots=takeoffs(front,{reach:45,ways:[1,-1],fast:6});
   assert.ok(spots[0].way===1 && spots[0].x>0 && spots[0].open>5);
+  // A small day can still send a tall set or a steep peak through the lineup.
+  {
+    const rider=crowd(1).find(w=>w.kind==='long');
+    assert.ok(rider && !crowd(2.5).some(w=>w.kind==='long'));
+    const ride=(height,steep,kind='long')=>rideLine(front,(x,t)=>({d:29-5*t,height}),spots[0],{...rider,kind},{speed:5,steep});
+    assert.ok(ride(1.4,.85));
+    for (const [height,steep] of [[1.8,1],[1.4,.5]]) {
+      assert.equal(ride(height,steep),null);
+      assert.ok(ride(height,steep,'short'));
+    }
+    assert.equal(page.longboardWave(1.2,1,true),false);
+  }
   // Where the foam runs faster than anybody can ride, it is over at once
   assert.ok(takeoffs(front,{reach:45,ways:[-1],fast:6}).every(s=>s.open<1.5));
   // A wave that shuts down at 16 m/s offers no shoulder, only a drop near the usual place, away from the foam
@@ -370,9 +382,11 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
         assert.ok(moves.every((m,i)=>m.from<m.peak && m.peak<m.to && m.power>=0 && m.power<=1 && (!i || m.from>=moves[i-1].to-1e-6)),'moves out of order');
         assert.ok(line.points.every((q,i)=>Number.isFinite(q.yaw) && q.pace>0 && (!i || Math.abs(q.yaw-line.points[i-1].yaw)<.4)),'heading jumps');
         for (const m of tops) widest=Math.max(widest,-m.swing);
-        let last=null, [fore,aft]=[-1,1];
+        let last=null, [fore,aft]=[-1,1], yaw=lineAt(line,line.pop).yaw, rate=0;
         for (let t=line.pop;t<line.time;t+=1/60) {
-          const w=weightAt(line,t,{skill});
+          const w=weightAt(line,t,{skill}), next=lineAt(line,t).yaw, speed=60*(next-yaw);
+          assert.ok(Math.abs(speed)<3.2 && Math.abs(speed-rate)<.6,'abrupt change of direction');
+          yaw=next; rate=speed;
           if (last) for (const k in w) assert.ok(Math.abs(w[k]-last[k])<.25,`${k} jumps at ${t} of ${skill} ${n}: ${JSON.stringify(moves.filter(m=>m.to>t-1 && m.from<t+1))}`);
           last=w; fore=Math.max(fore,w.fore); aft=Math.min(aft,w.fore);
         }
@@ -406,6 +420,18 @@ for (const [p,q] of [[13,13],[12.6,13.3],[9,12.2]]) for (const interval of [97,4
       last=joints;
     }
   };
+  // The shoulders follow the next section while the feet stay planted.
+  {
+    const reach=t=>ridePose({aim:-.8*Math.cos(Math.PI*t),dip:0}), [a,b]=[0,1].map(t=>bodyOf(reach(t)));
+    assert.ok(b.twist-a.twist>.2 && span(a.hands[1],b.hands[1])>.25);
+    for (const i of [0,1]) near(span(a.feet[i],b.feet[i]),0,1e-6);
+    check('reach',reach,1,{fast:3});
+    // Leaning over either rail drops the inside hand and lifts the other for balance.
+    for (const toe of [-.8,.8]) {
+      const {hands,shoulders}=bodyOf(ridePose({toe})), inner=toe>0 ? 0 : 1, outer=1-inner;
+      assert.ok(hands[inner].y<shoulders[inner].y-.3 && hands[outer].y>shoulders[outer].y-.14);
+    }
+  }
   for (const skill of [.1,.5,1]) {
     check('paddle',t=>paddlePose({phase:.65*t,skill}),6,{loose:.12});
     check('sit',t=>sitPose({clock:t,seed:1,skill}),20);
@@ -951,6 +977,23 @@ assert.equal(cut.crew.length,0);
 assert.equal(cut.bases.length,wanted);
 assert.ok(cut.bases.every((b,i)=>b.i===i && !b.extra));
 // Rounded corners keep to the way, and the time over a distance is the one that was asked for
+// Even a paddle straight offshore finishes without doubling back just before the sprint.
+for (const side of [0,-3,3]) for (const end of [{x:0,z:-10},{x:2,z:0},{x:-4,z:9}]) {
+  const path=page.paddleTrack({x:0,z:0},end,side);
+  for (let s=0;s<=path.length;s+=.1) {
+    const {yaw}=path.at(s);
+    assert.ok(Math.sin(yaw)*end.x+Math.cos(yaw)*end.z>0);
+  }
+}
+// A curving return path crosses the angle opposite the board during the turn.
+{
+  let last=0;
+  for (let i=0;i<=120;i++) {
+    const u=i/120, yaw=page.paddleHeading(0,Math.PI-.1,Math.PI-.1+.2*u,u);
+    assert.ok(Math.abs(yaw-last)<.04);
+    last=yaw;
+  }
+}
 const lane=trackWay([{x:0,z:0},{x:0,z:40},{x:30,z:40}],5);
 near(lane.length,70-10+5*1.62,.5);
 near(lane.at(lane.length).x,30,1e-6);

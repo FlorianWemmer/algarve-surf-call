@@ -1,7 +1,7 @@
 import {carKinds, carStands, gradeRoads, hashed, metresAfter, pavedRoads, planTrips, roadRows, stays, streetLife, strideTime, trackWay, tripAt, turnTo} from './shore.js';
 import {
   apartAt, apartOf, between2, boardKinds, body, bodyOf, closeout, cordOf, diving, fetchPose, flipped, foamFront, hangPose, inner3, kickPose, kneeDive,
-  leapPose, leashOf, leastWave, lessonOf, lessonTime, lieDown, lineAt, lineSpeed, losesBoard, losing, mix3, mixed, mountTime, moveAt, offsetPose,
+  leapPose, leashOf, leastWave, lessonOf, lessonTime, lieDown, lineAt, lineSpeed, longboardWave, losesBoard, losing, mix3, mixed, mountTime, moveAt, offsetPose,
   paddlePose, pair, plus, popUp, pose, pronePose, rideLine, ridePose, scaled, seatPose, sitPose, size3, slidePose, slideUp, softly, spillOf, spills,
   surferOf, swimPose, tailOf, takeoffs, tethered, trailOf, tumblePose, unit3, vec, wadePace, wadePose, weightAt} from './surfer.js';
 import {direct, reelHour} from './cinema.js';
@@ -7802,12 +7802,24 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
   }));
 }
 
+// Keep the bend small on short paddles so the surfer never has to double back.
+function paddleTrack(a,b,side=0) {
+  const length=Math.hypot(b.x-a.x,b.z-a.z), bend=Math.min(1,length/18);
+  const mid={x:(a.x+b.x)/2+side*bend,z:(a.z+b.z)/2-(side ? 0 : 1.2*bend)};
+  return trackWay([a,mid,b],side ? 5 : 4);
+}
+// Choose the turn once at the start. Recomputing the shortest arc while the path
+// bends can switch sides midway through a half turn.
+function paddleHeading(from,first,now,u) {
+  return from+(turnTo(from,first)+turnTo(first,now))*u;
+}
 const maxWaiting=48, maxCrew=16, maxPeople=maxWaiting+maxCrew;
 function lessonsAt(spot,face,lateral) {
   const {stand,max}=D.maps?.[spot.id] ?? {}, today=day();
   const may=stand && today.ways?.[spot.id]?.[S.hour]?.[5] && face>=.45 && face<=max[0] && !(today.current?.[spot.id]?.[S.hour]?.[2]>=2);
   return may ? stand[0]-lateral : null;
 }
+function faceWidthScale(k) { return Math.min(1,Math.max(.35,.6/k/4.8)); }
 // Seats for all in the water, the other peaks and the lanes to the sand. The wave breaks at z=-29.
 function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,dark=false,lessons=null) {
   const bases=[], lanes=[];
@@ -8001,9 +8013,9 @@ function placeLineup(spot,offset,width,arc,tide,face,period,crowd,k,excursion,da
     }
     return places;
   }
-  const crowdOf=[...spot.id].reduce((n,c)=>(31*n+c.charCodeAt(0))%997,7);
+  const crowdOf=[...spot.id].reduce((n,c)=>(31*n+c.charCodeAt(0))%997,7), steep=faceWidthScale(k);
   bases.push(...pupils);
-  bases.forEach((b,i)=>{ b.i=i; b.who=surferOf(crowdOf+i,face,b.pupil); });
+  bases.forEach((b,i)=>{ b.i=i; b.who=surferOf(crowdOf+i,face,b.pupil,steep); });
   const route={bases,all:bases,limit:riding ? limit : 0,clear,way:home.way,centre:0,spread:home.spread,lanes};
   route.others=riding ? others.map(({x,way,seats,limit,spread})=>({bases:seats,all:bases,limit,clear,way,centre:x,spread,lanes})).filter(p=>p.limit>=1.7) : [];
   return route;
@@ -9284,7 +9296,8 @@ function makeRider(T,scene,sea,camera,volume) {
     const H=height/grown;
     const effort=.5+.5*Math.sin(seed);
     const chance=.10+.18*effort+.16*smooth(H,.62*sea.face.value,.9*sea.face.value);
-    const chase=base.chase && !dives && H>=.45 && Math.cos(.618034*peak+seed)>Math.cos(Math.PI*chance);
+    const chase=base.chase && !dives && H>=.45 && Math.cos(.618034*peak+seed)>Math.cos(Math.PI*chance)
+      && (base.who.kind!=='long' || longboardWave(Math.max(H,height),faceWidthScale(sea.k.value),section.throws));
     const face=sea.face.value, set=dives || chase ? 0 : smooth(H,.8*face,1.02*face)*smooth(face,.8,1.5);
     const active=dives ? 1 : Math.max(set,.65*smooth(H,.6,1.4)*smooth(Math.cos(.67*peak+seed),.12,.85));
     const span=Math.min(6,.49*tau/omega);
@@ -9331,8 +9344,14 @@ function makeRider(T,scene,sea,camera,volume) {
     const own={...calm,...wall,x,z,yaw,stand,floor:stand ? ground(x,z-bend) : 0,stance:Math.max(brace,effort),drive,rise,dip,sprint,sprinting,look,lost,diveTime:dip ? dt : Infinity};
     if (!sit) return own;
     const seat=waitingMotion(base,i,clock);
+    // The waiting surfer rocks about pi. Keep the same side of the board
+    // throughout the sit/lie transition, even when the two face opposite ways.
+    const path=source.back!=null && (clock<source.back ? source.out : source.home);
+    const anchor=path ? path.at(clock<source.back ? 0 : path.length).yaw : yaw;
+    const seated=path ? anchor+turnTo(anchor,Math.PI)+seat.yaw-Math.PI : yaw+turnTo(yaw,seat.yaw);
+    const moving=anchor+turnTo(anchor,yaw);
     return {...seat,dip:sit,distance:0,travelYaw:0,x:lerp(x,base.x-seat.distance*Math.sin(seat.travelYaw),sit),z:lerp(z,base.z-seat.distance*Math.cos(seat.travelYaw),sit),
-      yaw:yaw+sit*turnTo(yaw,seat.yaw),track:sit*seat.track,stance:lerp(own.stance,seat.stance,sit),drive:lerp(drive,seat.drive,sit)};
+      yaw:mixed(moving,seated,sit),track:sit*seat.track,stance:lerp(own.stance,seat.stance,sit),drive:lerp(drive,seat.drive,sit)};
   }
   function lossOn({who},at,from,to,hurry) {
     const period=tau/sea.omega.value, start=at(from), first=Math.ceil(boardPhase(start.x,start.z,from)/tau);
@@ -9396,25 +9415,29 @@ function makeRider(T,scene,sea,camera,volume) {
     const front=foamFront((x,t)=>crestAt(centre+x,zero+t,wave).white), sides=[ways.plus && 1,ways.minus && -1].filter(Boolean);
     const spots=takeoffs(front,{reach:Math.min(45,16+route.spread),ways:sides,fast:lineSpeed(middle.height,.8)}), given=[];
     if (!spots.length && middle.height<1.7 && luck(.7)<.4) spots.push(...[closeout(front,{ways:sides})].filter(Boolean));
+    const steep=faceWidthScale(sea.k.value), throws=throwsAt(sea,wave);
     for (const spot of spots.slice(0,14)) {
       yield;
       if (given.length>1 || given.some(g=>g.way===spot.way || g.peak!==spot.peak ? Math.abs(g.x-spot.x)<40 : (spot.x-g.x)*spot.way<3.5)) continue;
-      const x0=centre+spot.x, hopeful=route.bases.filter(b=>!b.pupil && !!b.away===(centre!==0)).map((base,i)=>{
-        const before=plan.turns.get(base)?.at(-1), d=crestAt(x0,zero+spot.time,wave).d, way=Math.hypot(base.x-x0,-base.z-d-9);
+      const x0=centre+spot.x, {d,height}=crestAt(x0,zero+spot.time,wave);
+      // Screen the whole group before choosing five, including those who only paddle for it.
+      const long=longboardWave(height,steep,throws);
+      const hopeful=route.bases.filter(b=>!b.pupil && !!b.away===(centre!==0)).map((base,i)=>{
+        const before=plan.turns.get(base)?.at(-1), way=Math.hypot(base.x-x0,-base.z-d-9);
         const {skill}=base.who, nerve=middle.height-(.95+2.6*skill);
         const taste=base.who.kind==='body' ? 6-16*sea.pitching.value : 0;
         return {base,before,way,cost:taste+way+11*hashed(5.3*wave+2.9*i)+9*Math.max(0,.55-skill)+(nerve>0 ? 40*nerve : 0)+(before?.line ? 30*softly(120-zero+before.to,0,120) : 0)};
-      }).filter(c=>c.way<40 && c.cost<66).sort((a,b)=>a.cost-b.cost).slice(0,5);
+      }).filter(c=>c.way<40 && c.cost<66 && (long || c.base.who.kind!=='long')).sort((a,b)=>a.cost-b.cost).slice(0,5);
       for (const {base,before} of hopeful) {
         yield;
-        const turn=turnOn(route,wave,zero,front,spot,base,speed);
+        const turn=turnOn(route,wave,zero,front,spot,base,speed,steep);
         if (!turn || before && before.to>turn.from || turn.from<begin || turn.to>end || !stays(base,turn.from,turn.to) || plan.all.some(other=>meet(turn,other))) continue;
         if (!plan.turns.has(base)) plan.turns.set(base,[]);
         plan.turns.get(base).push(turn);
         plan.all.push(turn);
         let k=0;
         for (const rival of hopeful) {
-          if (rival.base===base || k>1) continue;
+          if (rival.base===base || k>1 || rival.base.who.kind==='long' && !longboardWave(turn.line.height,steep)) continue;
           const try2=tryOn(route,turn,rival.base,k), last=plan.turns.get(rival.base)?.at(-1);
           if (!try2 || last && last.to>try2.from || try2.from<begin || try2.to>end || !stays(rival.base,try2.from,try2.to) || plan.all.some(other=>meet(try2,other))) continue;
           if (!plan.turns.has(rival.base)) plan.turns.set(rival.base,[]);
@@ -9439,22 +9462,21 @@ function makeRider(T,scene,sea,camera,volume) {
   const sprintTime=3.6, sprintPace=1.9;
   const eased=(a,b,t)=>{ const u=clamp((t-a)/(b-a),0,1); return (b-a)*u*u*u*(1-.5*u)+Math.max(0,t-b); };
   // One whole turn: seat, paddle out, sprint, ride, fall or exit, way home. Null if any part is not possible.
-  function turnOn(route,wave,zero,front,spot,base,speed) {
+  function turnOn(route,wave,zero,front,spot,base,speed,steep) {
     const {who}=base, {centre}=route;
     let here={};
     const crest=(x,t)=>{
       if (here.x!==x || here.t!==t) { const c=crestAt(centre+x,zero+t,wave); here={x,t,d:c.d,height:c.steep,faces:c.steep>.55*c.height}; }
       return here;
     };
-    const steep=clamp(.6/sea.k.value/4.8,.35,1);
     const line=rideLine(front,crest,spot,who,{speed,steep,room:(x,t)=>{ const {d,faces}=crest(x,t); return faces && route.clear(centre+x,d-1) && free(route,base,centre+x,d-2,2.4); }});
-    if (line.height<leastWave(who,sea.face.value) || line.time<(line.end==='fall' ? .55*line.pop : line.pop+(spot.shut && who.skill<.7 ? .25 : spot.shut ? .6 : 1.1))) return null;
+    if (!line || line.height<leastWave(who,sea.face.value) || line.time<(line.end==='fall' ? .55*line.pop : line.pop+(spot.shut && who.skill<.7 ? .25 : spot.shut ? .6 : 1.1))) return null;
     const pops=zero+line.start, x0=centre+line.points[0].x, d0=crestLine(x0,pops,wave)-line.points[0].lead;
     if (!route.clear(x0,d0)) return null;
     const run=sprintPace*eased(-sprintTime,-sprintTime+1.2,0)+(speed-sprintPace)*eased(-.75,.05,0), slant=.05+.10*who.skill;
     const ready={x:x0-line.way*slant*run,z:-d0-run}, seat={x:base.x,z:base.z};
     if (!route.clear(ready.x,-ready.z) || !free(route,base,ready.x,-ready.z,2.2)) return null;
-    const out=trackWay([seat,{x:mixed(seat.x,ready.x,.55),z:Math.min(seat.z,ready.z)-1.2},ready],4), swift=1.15+.35*who.skill, outTime=strideTime(out.length,swift,1.6);
+    const out=paddleTrack(seat,ready), swift=1.15+.35*who.skill, outTime=strideTime(out.length,swift,1.6);
     const turn={wave,base,line,pops,x0,d0,run,slant,ready,out,swift,from:pops-sprintTime-1.5-outTime};
     if (outTime>24) return null;
     const period=tau/sea.omega.value;
@@ -9464,8 +9486,8 @@ function makeRider(T,scene,sea,camera,volume) {
       const p=afterRide(turn,line.time+e);
       if (!route.clear(p.x,-p.z-1) || !free(route,base,p.x,-p.z,2.2)) return null;
     }
-    const last=afterRide(turn,line.time+turn.rest), home=[{x:last.x,z:last.z},{x:mixed(last.x,seat.x,.35)+3*line.way,z:mixed(last.z,seat.z,.5)},seat];
-    turn.home=trackWay(home,5);
+    const last=afterRide(turn,line.time+turn.rest);
+    turn.home=paddleTrack(last,seat,3*line.way);
     turn.homeYaw=last.yaw;
     turn.back=pops+line.time+turn.rest;
     turn.to=turn.back+strideTime(turn.home.length,swim,2.2);
@@ -9477,10 +9499,10 @@ function makeRider(T,scene,sea,camera,volume) {
   function tryOn(route,{wave,pops,x0,d0,run,line},base,k) {
     const {skill}=base.who, x=x0+line.way*(6+4.5*k), ready={x,z:-d0-run-1.5-1.2*k}, seat={x:base.x,z:base.z};
     if (skill<.4 || !route.clear(x,-ready.z) || !free(route,base,x,-ready.z,2.2)) return null;
-    const out=trackWay([seat,{x:mixed(seat.x,x,.55),z:Math.min(seat.z,ready.z)-1},ready],4), swift=1.15+.35*skill, outTime=strideTime(out.length,swift,1.6);
+    const out=paddleTrack(seat,ready), swift=1.15+.35*skill, outTime=strideTime(out.length,swift,1.6);
     if (outTime>24 || out.length<4) return null;
     const go=pops-sprintTime+.3, stop=go+triedFor, end={x,z:ready.z+2.3}, back=stop+5.5;
-    const home=trackWay([end,{x:mixed(x,seat.x,.35)+2*line.way,z:mixed(end.z,seat.z,.5)-1},seat],5);
+    const home=paddleTrack(end,seat,2*line.way);
     return {wave,line:null,go,stop,ready,end,out,swift,from:go-1.5-outTime,home,homeYaw:line.way*.35,back,to:back+strideTime(home.length,swim,2.2),way:line.way,pops:Infinity};
   }
   function onWave({line,pops,wave,x0},t) {
@@ -9496,7 +9518,7 @@ function makeRider(T,scene,sea,camera,volume) {
     const vx=(c.x-b.x)/.04, vz=(c.z-b.z)/.04, glide=Math.min(e,carried)+slow*(1-Math.exp(-Math.max(0,e-carried)/slow));
     const yaw=headingAt(turn,line.time);
     return {x:a.x+vx*(line.end==='straight' ? .5*(1-Math.exp(-e/.5)) : glide),z:a.z+vz*glide*(line.end==='straight' ? .9 : 1),
-      yaw:line.end==='kick' ? mixed(yaw,line.way*2.75,softly(e,0,1.35)) : line.end==='straight' ? yaw*(1-softly(e,0,1))+line.way*2.4*softly(e,2.9,4.4) : yaw+line.way*1.1*softly(e,0,2.5)};
+      yaw:line.end==='kick' ? yaw+turnTo(yaw,line.way*2.75)*softly(e,0,1.35) : line.end==='straight' ? yaw*(1-softly(e,0,1))+line.way*2.4*softly(e,2.9,4.4) : yaw+line.way*1.1*softly(e,0,2.5)};
   }
   function headingAt(turn,t) {
     const {line,slant,pops,wave,x0}=turn, u=clamp(t,0,line.time), {x,yaw}=lineAt(line,u), at=x+x0-line.points[0].x, h=2;
@@ -9924,7 +9946,7 @@ function makeRider(T,scene,sea,camera,volume) {
         return {...p,water:true,effort:1,drive:ease(u,.6,2.2),sit:1-ease(u,0,2.2),free:ease(u,2.2,3.2)*(1-ease(clock,turnBy-1.8,turnBy-.6))};
       }
       const last=out.at(out.length).yaw, aim=way*.35, u=ease(clock,turnBy,go+.5), w=ease(clock,go,stop+.9);
-      return {x:mixed(ready.x,end.x,w),z:mixed(ready.z,end.z,w),yaw:last+way*Math.abs(turnTo(last,aim))*(turnTo(last,aim)*way<0 ? -1 : 1)*u,
+      return {x:mixed(ready.x,end.x,w),z:mixed(ready.z,end.z,w),yaw:last+turnTo(last,aim)*u,
         water:true,sprinting:clock-go-sprintTime,sprint:ease(clock,go,go+.8)*(1-ease(clock,stop-.1,stop+.4)),effort:1-ease(clock,stop+.6,stop+2.3)*(1-ease(clock,turn.back-1.6,turn.back-.1)),drive:1-ease(clock,stop-.2,stop+.3),sit:0,free:0,look:-way*1.3*(ease(clock,turnBy,go)*(1-ease(clock,go+.5,go+1))+ease(clock,stop-.2,stop+.3)*(1-ease(clock,stop+2.2,stop+3)))};
     }
     const aim=line ? Math.atan2(line.way*slant,1) : 0;
@@ -9935,11 +9957,11 @@ function makeRider(T,scene,sea,camera,volume) {
         return {...p,water:true,effort:Math.min(ease(u,.6,2.2),1),sit:1-ease(u,0,2.2),free:ease(u,2.2,3.2)*(1-ease(clock,turnBy-1.8,turnBy-.6))};
       }
       const s=run-(sprintPace*eased(-sprintTime,-sprintTime+1.2,t)+(sea.omega.value/sea.k.value-sprintPace)*eased(-.75,.05,t)), last=out.at(out.length).yaw, u=ease(clock,turnBy,pops-sprintTime+.5);
-      return {x:turn.x0-line.way*slant*s,z:-turn.d0-s,yaw:last+line.way*Math.abs(turnTo(last,aim))*(turnTo(last,aim)*line.way<0 ? -1 : 1)*u,water:true,effort:1,sit:0,free:0,sprinting:t,sprint:ease(t,-sprintTime,-sprintTime+1),
+      return {x:turn.x0-line.way*slant*s,z:-turn.d0-s,yaw:last+turnTo(last,aim)*u,water:true,effort:1,sit:0,free:0,sprinting:t,sprint:ease(t,-sprintTime,-sprintTime+1),
         look:(1-ease(t,-1.6,-.6))*ease(t,-sprintTime-1,-sprintTime)*-line.way*.9};
     }
     const {loss}=turn, u=(loss ? delayed(loss,clock) : clock)-turn.back, s=metresAfter(u,home.length,swim,2.2), p=home.at(s), left=strideTime(home.length,swim,2.2)-u;
-    const way={...p,yaw:p.yaw+turnTo(p.yaw,turn.homeYaw)*(1-ease(u,0,3.4)),water:true,effort:1,drive:ease(u,.2,1.4),sit:1-ease(left,.2,3.2),free:ease(u,2.4,3.6)*ease(left,3.4,4.6)};
+    const way={...p,yaw:paddleHeading(turn.homeYaw,home.at(0).yaw,p.yaw,ease(u,0,3.4)),water:true,effort:1,drive:ease(u,.2,1.4),sit:1-ease(left,.2,3.2),free:ease(u,2.4,3.6)*ease(left,3.4,4.6)};
     return loss ? swept(loss,way,clock) : way;
   }
   function landPose(m,held) {

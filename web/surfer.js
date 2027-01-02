@@ -1,4 +1,4 @@
-import {hashed, strideTime} from './shore.js';
+import {hashed, strideTime, turnTo} from './shore.js';
 // Who surfs, how a wave is ridden and how a body moves. Pure functions of numbers, so a jump in time shows the same picture.
 const softly=(v,a,b)=>{ const u=Math.min(1,Math.max(0,(v-a)/(b-a))); return u*u*(3-2*u); };
 
@@ -11,15 +11,19 @@ const boardKinds={
   long:{hull:'round',low:.5,long:1.15,wide:.98,back:-.50,front:.20,deck:.044},
   soft:{hull:'round',low:.5,long:1,wide:1,back:-.46,front:.20,deck:.050},
   body:{hull:'body',long:1,wide:1,deck:.0585}};
+// A longboard needs room for the nose on the drop. Allow two metres of run per metre of rise and no pitching lip.
+const faceRun=(height,steep)=>3.6*Math.sqrt(Math.max(.7,height))*steep;
+const longboardWave=(height,steep=1,throws=false)=>!throws && height<=1.6 && faceRun(height,steep)>=2*height;
 // Skill runs from 0, the first week, to 1. A big day keeps learners ashore.
-function surferOf(n,face,learner=false) {
+function surferOf(n,face,learner=false,steep=1) {
   const h=j=>hashed(7.31*n+j);
   // Spread evenly, so that a handful of people is as mixed as a crowd.
   const even=step=>(.5+step*n)%1;
   const big=softly(face,.9,2.1), r=even(.75487766), female=even(.56984029)<(learner ? .5 : .42), pick=h(.57);
   const skill=learner ? .04+.18*r : r<.15*(1-big) ? .26+.12*h(.71) : r<.62-.30*big ? .45+.2*h(.71) : .74+.26*h(.71);
   const lies=!learner && even(.41421356)<.06;
-  const kind=lies ? 'body' : learner ? 'soft' : skill<.4 ? (pick<.65 ? 'soft' : 'mid') : skill<.7 ? (pick<.45 ? 'mid' : pick<.80-.3*big ? 'long' : 'short') : pick<.14*(1-big) ? 'long' : pick<.24 ? 'mid' : 'short';
+  const long=longboardWave(face,steep);
+  const kind=lies ? 'body' : learner ? 'soft' : skill<.4 ? (pick<.65 ? 'soft' : 'mid') : skill<.7 ? (pick<.45 ? 'mid' : long && pick<.80-.3*big ? 'long' : 'short') : long && pick<.14*(1-big) ? 'long' : pick<.24 ? 'mid' : 'short';
   return {n,skill,female,goofy:!lies && h(.41)<.35,kind,size:female ? .915+.055*h(.83) : .965+.075*h(.83),build:2*h(.97)-1,
     hair:female ? ['tail','tail','plait','knot','loose'][Math.floor(5*h(.63))] : h(.63)<.15 ? (h(.77)<.5 ? 'knot' : 'loose') : null,
     tone:Math.floor(6*h(.37)),suit:Math.floor(8*h(.47)),paint:Math.floor(8*h(.53)),seed:6.283*h(.07)};
@@ -108,7 +112,8 @@ const inSteps=seconds=>rideStep*Math.max(4,Math.round(seconds/rideStep));
 function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,steep=1}) {
   const {skill}=who, lies=who.kind==='body', pop=lies ? slideTime : popTime(skill), high=lies ? .94 : .88, out=[], least=planes[who.kind];
   // On the feet, or nearly, when the foam reaches the place of the takeoff.
-  const start=time-(lies ? .15+.25*skill : .40+.75*skill)*Math.min(1,.4+open/3), at0=crest(peak,start), most=3.6*Math.sqrt(Math.max(.7,at0.height))*steep;
+  const start=time-(lies ? .15+.25*skill : .40+.75*skill)*Math.min(1,.4+open/3), at0=crest(peak,start), most=faceRun(at0.height,steep);
+  if (who.kind==='long' && !longboardWave(at0.height,steep)) return null;
   const leadAt=lift=>most*(1-.86*lift), size=Math.hypot(most,at0.height)/most;
   const luck=j=>hashed(3.7*who.n+1.31*Math.round(peak)+.17*Math.round(10*time)+j);
   const risk=(.44*(1-skill)**1.2+.07)*(.8+.4*softly(at0.height,.8,2.2))*(lies ? .7 : 1);
@@ -251,15 +256,18 @@ function rideLine(front,crest,{x:peak,way,time,open},who,{speed,room=()=>true,st
   }
   // Where the nose points, yaw, and the speed over the water, pace, as means over a few tenths of a second.
   const n=out.length-1;
-  const mean=(list,i,reach)=>{ let sum=0, all=0; for (let j=-Math.ceil(reach);j<=reach+1;j++) { const w=1+Math.cos(Math.PI*j/(reach+1)); sum+=w*list[Math.max(0,Math.min(n,i+j))]; all+=w; } return sum/all; };
+  const mean=(list,i,reach)=>{ let sum=0, all=0; for (let j=-Math.ceil(reach);j<=Math.ceil(reach);j++) { const w=1+Math.cos(Math.PI*j/(reach+1)); sum+=w*list[Math.max(0,Math.min(n,i+j))]; all+=w; } return sum/all; };
   for (const p of out) p.lead=leadAt(p.lift);
   const rate=(k,i)=>{ const a=Math.max(0,i-1), b=Math.min(n,i+1); return (out[b][k]-out[a][k])/(rideStep*(b-a)); };
   const along=out.map((_,i)=>way*rate('x',i)), ashore=out.map((p,i)=>{
     const c=climbing(p.lift,speed), fresh=softly(i*rideStep,.2*pop,pop+.4);
     return speed+(c-speed)*fresh+size*rate('lead',i);
   });
-  const lifts=out.map(p=>p.lift), moving=out.map((_,i)=>[mean(along,i,2),mean(ashore,i,2)]), turned=moving.map(v=>Math.atan2(...v));
-  out.forEach((p,i)=>{ p.yaw=way*mean(turned,i,3.6+4.4*(1-mean(lifts,i,2))+4*(1-flair)); p.pace=Math.hypot(...moving[i]); });
+  // Keep the same steering interval through the whole arc, including the lip.
+  const reach=9+4*(1-flair), moving=out.map((_,i)=>[mean(along,i,2),mean(ashore,i,2)]), turned=moving.map(v=>Math.atan2(...v));
+  // Average across the angle seam without steering a full circle.
+  for (let i=1;i<=n;i++) turned[i]=turned[i-1]+turnTo(turned[i-1],turned[i]);
+  out.forEach((p,i)=>{ p.yaw=way*mean(turned,i,reach); p.pace=Math.hypot(...moving[i]); });
   return {start,way,pop,end,exit,time:t,most,points:out,height:at0.height,moves:movesOf(legs,out,way,pop,t)};
 }
 // The moves in order. A turn reaches from the middle of one leg to the middle of the next. `peak` is the moment of the
@@ -436,8 +444,8 @@ function weightAt(line,t,{skill}) {
   const out={fore:0,press:0,drive:0,low:0,back:0,wound:0,thrown:0}, sure=.25+.75*softly(skill,.15,.75);
   t-=.16*(1-skill);
   for (const {kind,peak,power,...move} of line.moves) {
-    // The body needs a quarter of a second for each half, however short the turn of the board is.
-    const a=Math.max(.25,peak-move.from), b=Math.max(.25,move.to-peak), from=peak-a, to=peak+b;
+    // Give the body time to load and release even when the board turns late.
+    const a=Math.max(.35,peak-move.from), b=Math.max(.35,move.to-peak), from=peak-a, to=peak+b;
     if (t<from-1 || t>to+1) continue;
     const much=sure*softly(move.to-move.from,0,.6)*(.5+.5*power), add=(k,v)=>{ out[k]+=much*v; };
     if (kind==='bottom') {
@@ -480,7 +488,7 @@ function ridePose({crouch=.5,toe=0,fore=0,drive=0,coil=0,hips=.8*coil,trail=0,sw
   const stiff=1-softly(skill,.15,.75), n=unrest(clock,seed), shake=.28*wobble*stiff;
   const wide=.5*(front-back), mid=.5*(front+back), low=Math.min(1.15,Math.max(0,crouch+.10*backside+.008*n(.9,1.7)*(1+4*shake)));
   const toes=Math.max(0,toe), heels=Math.max(0,-toe), ahead=Math.max(0,fore), feet=[vec(.058,deck+.041,back-.03*stiff),vec(.050,deck+.041,front+.03*stiff)];
-  const drop=(.35-.12*stiff)*low*(1-.20*Math.max(0,-fore)-.15*Math.max(0,drive)-.32*heels), fold=.24+(.42+.24*stiff)*low-.10*toes+.10*heels+.06*backside, aside=.40+.30*coil-.15*toe+.38*backside+.25*ahead;
+  const drop=(.35-.12*stiff)*low*(1-.20*Math.max(0,-fore)-.15*Math.max(0,drive)-.32*heels), fold=.20+(.53+.13*stiff)*low-.10*toes+.10*heels+.06*backside, aside=.40+.38*coil-.15*toe+.38*backside+.25*ahead;
   // The board leans more than the trunk, which bends back toward upright at the waist.
   const spine=around3(vec(-Math.sin(fold)*Math.cos(aside)+.10*shake*n(1.0,1.8),Math.cos(fold),Math.sin(fold)*Math.sin(aside)+.06*shake*n(.8,1.5)),vec(0,0,1),.75*level);
   // `share` of the weight on the front foot, and a little over the rail that is in the water.
@@ -489,12 +497,15 @@ function ridePose({crouch=.5,toe=0,fore=0,drive=0,coil=0,hips=.8*coil,trail=0,sw
   const hip=vec(held(.03-.07*toe+.03*shake*n(1.1,1.9),.054,spine.x),deck+.835-drop,held(back+share*(front-back)+.03*shake*n(.9,1.6),mid,spine.z));
   // No higher than both legs reach.
   for (const foot of feet) { const most=foot.y+Math.sqrt(.69-Math.min(.5,(hip.x-foot.x)**2+(hip.z-foot.z)**2)), over=hip.y-most; hip.y-=.5*(over+Math.sqrt(over*over+.0009)); }
-  const turned=.98-.62*coil-.42*backside+.02*n(.6,1.1)*(.4+shake), left=vec(Math.cos(turned),0,Math.sin(turned)), facing=vec(-Math.sin(turned),0,Math.cos(turned));
+  // The shoulders follow the leading hand into the turn. As the board catches up, unwind through the rear arm.
+  const lead=.28*(1-.7*stiff)*Math.tanh(aim-.7*coil);
+  const turned=.98-.62*coil-.42*backside-lead-.14*swing+.02*n(.6,1.1)*(.4+shake), left=vec(Math.cos(turned),0,Math.sin(turned)), facing=vec(-Math.sin(turned),0,Math.cos(turned));
   const p=pose(hip,plus(hip,spine,body.spine),{arch:-.018-.055*low+.02*stiff+.03*toes,pelvis:1.10-.30*hips-.10*stiff-.10*backside,chest:turned,
     gaze:levelled([1.6*Math.tanh((look+turned)/1.6)-turned,.10+.10*stiff+tilt],level)}), {shoulders}=trunkOf(p);
   const through=Math.max(0,swing), thrown=Math.max(0,-swing), loose=.02*n(.8,1.5);
-  const reach=[[-.235-.05*trail+.17*backside+.15*through-.09*thrown,-.185+.07*heels+loose+.07*through+.17*thrown,.205-.12*trail+.10*backside+.13*through-.24*thrown],
-    [.255+.05*coil-.10*backside,-.215+.02*n(.7,1.3)+.05*backside-.08*thrown,.255-.10*trail+.05*toe]];
+  // Float the outside arm for balance while the inside hand reaches for the rail.
+  const reach=[[-.235-.05*trail+.17*backside+.15*through-.09*thrown,-.185+.18*heels+loose+.07*through+.17*thrown,.205-.12*trail+.10*backside+.13*through-.24*thrown],
+    [.255+.05*coil-.10*backside,-.215+.02*n(.7,1.3)+.05*backside-.08*thrown+.18*toes,.255-.10*trail+.05*toe+.08*through]];
   const spread=[[-.47,-.04+.16*shake*n(1.2,2.0),.10],[.47,-.01+.16*shake*n(1.1,1.9),.13]];
   p.hands=reach.map((to,i)=>{ const [o,h,f]=to.map((v,k)=>v+(spread[i][k]-v)*.85*stiff); return plus(plus(plus(shoulders[i],left,o),facing,f),vec(0,h,0)); });
   const point=.7*Math.tanh(.8*(Math.max(-1.3,Math.min(1.1,aim))-.78+turned))*(1-.8*stiff);
@@ -751,6 +762,6 @@ function flipped(p) {
 }
 export {
   apartAt, apartOf, between2, boardKinds, body, bodyOf, closeout, cordOf, diving, fetchPose, flipped, foamFront, hangPose, inner3, kickPose, kneeDive,
-  leapPose, leashOf, leastWave, lessonOf, lessonTime, lieDown, lineAt, lineSpeed, losesBoard, losing, mix3, mixed, mountTime, moveAt, offsetPose,
+  leapPose, leashOf, leastWave, lessonOf, lessonTime, lieDown, lineAt, lineSpeed, longboardWave, losesBoard, losing, mix3, mixed, mountTime, moveAt, offsetPose,
   paddlePose, pair, plus, popUp, pose, pronePose, rideLine, ridePose, scaled, seatPose, sitPose, size3, slidePose, slideUp, softly, spillOf, spills,
   surferOf, swimPose, tailOf, takeoffs, tethered, trailOf, tumblePose, unit3, vec, wadePace, wadePose, weightAt};
