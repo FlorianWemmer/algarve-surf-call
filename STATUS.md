@@ -1,22 +1,25 @@
 # Render farm
 
-Written 2027-01-02 17:25 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 17:26 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:25 | 154 GB | 52 %, 34 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 17:26 | 155 GB | 9 %, 34 % | working |
 
-## Running (4)
+## Running (6)
 
-- **0102-camera-dive8** 11 of 32, pictures, since 17:25, mac-metal-ae13
+- **0102-camera-dive8** 25 of 32, pictures, since 17:25, mac-metal-ae13
 - **0102-smooth-jump1** 0 of 5, pictures, since 17:25, mac-metal-ae13
-- **0102-white-whole1** 0 of 20, pictures, since 17:25, mac-metal-ae13
+- **0102-white-whole1** 3 of 20, pictures, since 17:25, mac-metal-ae13
 - **000-sealight-glow** 0 of 19, pictures, since 17:25, mac-metal-ae13
+- **0102-veil-front5** 0 of 5, pictures, since 17:26, mac-metal-ae13
+- **000-0102-white-sheets1** 0 of 6, pictures, since 17:26, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (2), in order
 
-1. 0102-power-strips5: 13 pictures
+1. 000-0102-strip-71: 2 pictures
+2. 0102-power-strips5: 13 pictures
 
 ## Pictures going up
 
