@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:41:34Z",
- "free_gb": 163,
- "gpu_now": 57,
- "gpu_10min": 54,
+ "beat": "2027-01-02T15:42:09Z",
+ "free_gb": 174,
+ "gpu_now": 38,
+ "gpu_10min": 55,
  "hold": null,
  "running": [
   {
@@ -20,8 +20,8 @@
   {
    "id": "0102-sealight-cut2",
    "since": "2027-01-02T15:39:27Z",
-   "stage": "pictures",
-   "done": 7,
+   "stage": "commit",
+   "done": 11,
    "total": 11,
    "large": false,
    "exclusive": false
@@ -47,9 +47,18 @@
   {
    "id": "0102-veil-t9",
    "since": "2027-01-02T15:41:11Z",
+   "stage": "shaders",
+   "done": 26,
+   "total": 26,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-meet4",
+   "since": "2027-01-02T15:42:02Z",
    "stage": "pictures",
    "done": 0,
-   "total": 26,
+   "total": 3,
    "large": false,
    "exclusive": false
   }
