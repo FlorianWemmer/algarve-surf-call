@@ -2319,8 +2319,9 @@ void main() {
     bool last=!breaksAt(lane.x);
     if(last) {
       float ends=laneAt(position.x-spacing.x).x, beyond=clamp(lane.x,-${lipHalf.toFixed(1)},${lipHalf.toFixed(1)});
-      if(!breaksAt(ends)) ends=laneAt(position.x+spacing.x).x;
-      if(!breaksAt(ends)) { follows.x=1.e5; gl_Position=projectionMatrix*viewMatrix*vec4(ends,0.,-sweptColumn(ends).off,1.); return; }
+      bool drawn=breaksAt(ends);
+      if(!drawn && !breaksAt(laneAt(position.x-2.*spacing.x).x)) { ends=laneAt(position.x+spacing.x).x; drawn=breaksAt(ends); }
+      if(!drawn) { follows.x=1.e5; gl_Position=projectionMatrix*viewMatrix*vec4(ends,0.,-sweptColumn(ends).off,1.); return; }
       for(int i=0;i<9;i++){
         float between=.5*(ends+beyond);
         if(breaksAt(between)) ends=between; else beyond=between;
@@ -2329,7 +2330,7 @@ void main() {
       breaksAt(ends);
     }
     crestHere=crestAcross(0,weightAcross); crestSlope=crestAcross(0,slopeAcross);
-    if(last) crestHere.w=0.;
+    if(last) { crestHere.w=0.; crestSlope.w=0.; }
     placeHere=placeAcross(row,weightAcross); placeSlope=placeAcross(row,slopeAcross);
     restHere=placeAcross(row+here,weightAcross); restSlope=placeAcross(row+here,slopeAcross);
     wave=sweptColumn(lane.x);
