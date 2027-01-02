@@ -2,21 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:47:02Z",
- "free_gb": 163,
- "gpu_now": 73,
- "gpu_10min": 31,
+ "beat": "2027-01-02T20:47:37Z",
+ "free_gb": 164,
+ "gpu_now": 75,
+ "gpu_10min": 34,
  "hold": null,
  "running": [
-  {
-   "id": "0102-power-spread",
-   "since": "2027-01-02T20:43:02Z",
-   "stage": "shaders",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-camera-sweep1",
    "since": "2027-01-02T20:43:18Z",
@@ -45,17 +36,17 @@
    "exclusive": false
   },
   {
-   "id": "0102-lip-edgefilm21",
-   "since": "2027-01-02T20:46:23Z",
+   "id": "0102-camera-ride1",
+   "since": "2027-01-02T20:46:30Z",
    "stage": "pictures",
-   "done": 7,
-   "total": 8,
+   "done": 22,
+   "total": 22,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-camera-ride1",
-   "since": "2027-01-02T20:46:30Z",
+   "id": "0102-crater-tubesince2",
+   "since": "2027-01-02T20:47:33Z",
    "stage": "pictures",
    "done": 0,
    "total": 22,
@@ -63,6 +54,12 @@
    "exclusive": false
   }
  ],
- "uploading": [],
+ "uploading": [
+  {
+   "id": "0102-power-spread",
+   "up": 0,
+   "parts": 1
+  }
+ ],
  "upload_trouble": null
 }
