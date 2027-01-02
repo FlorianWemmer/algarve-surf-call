@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T20:07:46Z",
- "disk_free_gb": 166,
+ "updated": "2027-01-02T20:08:20Z",
+ "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:07:46Z",
-   "free_gb": 166,
-   "gpu_now": 55,
-   "gpu_10min": 29,
+   "beat": "2027-01-02T20:08:20Z",
+   "free_gb": 167,
+   "gpu_now": 0,
+   "gpu_10min": 28,
    "hold": null
   }
  ],
@@ -23,21 +23,25 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "000-sealight-side7",
-   "since": "2027-01-02T20:07:17Z",
-   "stage": "pictures",
-   "done": 9,
-   "total": 22,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:08:10Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 53,
+   "ok": 22,
+   "total": 22,
+   "result": "22/22 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "653f7f9955fbe5749697db05ecd3017a9e6f0149",
+   "id": "000-sealight-side7"
+  },
   {
    "at": "2027-01-02T20:07:25Z",
    "worker": "mac-metal-ae13",
@@ -580,20 +584,6 @@
    "uploaded": true,
    "commit": "6a2d4d17264200ffa35e1dba24a6cabfb4660149",
    "id": "0102-crater-check-cf4efb83"
-  },
-  {
-   "at": "2027-01-02T19:46:26Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 91,
-   "ok": 8,
-   "total": 8,
-   "result": "8/8 ok, JOBS 5, adapter apple/metal-3, render mean 10.7 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "e1334445dba5391c41e34d8f59aafc9be66f49c5",
-   "id": "0102-strip-126"
   }
  ]
 }
