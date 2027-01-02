@@ -2849,7 +2849,7 @@ function whitewater(T,uniforms,{rows,clumps}) {
           } else if(i==1) dx-=to; else if(i==2) dx+=to; else dq=to-place;
         }
         // A sheet pulled wide between a high burst and a low one is the same froth on more surface: thinner, and torn.
-        float pulled=sheet>.5 && sheet<3.5 ? max(1.,length(dx)/(2.*wide)/1.6) : 1.;
+        float pulled=sheet>.5 && sheet<3.5 ? 1. : 1.;
         way/=pulled; body/=sqrt(pulled);
         vec3 n=cross(dq,dx), eye=cameraPosition-place;
         if(sheet>.5 && sheet<3.5){
