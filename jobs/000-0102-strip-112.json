@@ -1,0 +1,63 @@
+{
+ "note": "Strip: thickness and age at the lens on Tonel's crest",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "ts",
+   "build": "origin/gpu/0102-one-strip-show",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=14",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s14",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s14.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=15",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s15",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s15.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=16",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s16",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s16.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "route": "tonel?h=16&life=1&eye=side&show=17",
+   "clock": "2026-12-31T16:00",
+   "at": 1.68,
+   "name": "s17",
+   "build": "origin/gpu/0102-one-strip-show",
+   "hide": "riders,people,heap,spray",
+   "out": "s17.png"
+  }
+ ]
+}
