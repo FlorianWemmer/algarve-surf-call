@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T16:28:12Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 203,
+ "ok": 0,
+ "total": 0,
+ "result": "gate: 4372fcabbfd3 ok, e25751f68ecc NOT ok, d5a801db591e ok",
+ "failed": "gate of e25751f68e, failed: page --- page: the start page in Chrome, every level 3D scene: still loading after 10 s, no error FAIL beginner at 08:00: the start page: not within 30 s the page is broken for beginner at 08:00: 32 cases in 53.7 s",
+ "parts": 1,
+ "uploaded": false
+}
