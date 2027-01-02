@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T20:01:45Z",
+ "updated": "2027-01-02T20:02:21Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:01:45Z",
+   "beat": "2027-01-02T20:02:21Z",
    "free_gb": 167,
-   "gpu_now": 0,
-   "gpu_10min": 30,
+   "gpu_now": 7,
+   "gpu_10min": 31,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-lip-read12",
-   "since": "2027-01-02T19:59:31Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "000-sealight-side6",
    "since": "2027-01-02T20:00:12Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 18,
    "total": 18,
    "large": false,
    "exclusive": false,
@@ -37,8 +27,8 @@
   {
    "id": "000-sealight-amah",
    "since": "2027-01-02T20:00:43Z",
-   "stage": "pictures",
-   "done": 1,
+   "stage": "shaders",
+   "done": 8,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -48,28 +38,46 @@
    "id": "0102-white-tonel26",
    "since": "2027-01-02T20:01:15Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-crest5",
+   "since": "2027-01-02T20:02:21Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 14,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [
+ "waiting": [],
+ "uploading": [
   {
-   "id": "0102-veil-crest5",
-   "kind": "pictures",
-   "total": 14,
-   "pictures": 13,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "id": "0102-lip-read12",
+   "up": 0,
+   "parts": 2,
+   "worker": "mac-metal-ae13"
   }
  ],
- "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:02:16Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 165,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 16.1 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "here": true,
+   "id": "0102-lip-read12"
+  },
   {
    "at": "2027-01-02T20:01:21Z",
    "worker": "mac-metal-ae13",
@@ -612,20 +620,6 @@
    "here": true,
    "commit": "fb22d030d3b0789958f2251dd5b53d8bd4f8e1de",
    "id": "0102-veil-crest1"
-  },
-  {
-   "at": "2027-01-02T19:40:54Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 160,
-   "ok": 18,
-   "total": 18,
-   "result": "18/18 ok, JOBS 5, adapter apple/metal-3, render mean 5.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "0514e12a11f8b473e0e1bb2c415e3df2a00a1ecb",
-   "id": "0102-closeout-heapsoft2"
   }
  ]
 }
