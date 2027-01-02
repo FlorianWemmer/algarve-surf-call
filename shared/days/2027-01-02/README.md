@@ -1,13 +1,13 @@
 # Saturday 2 January 2027
 
-Call forecast, last updated 2027-01-02 01:22. Confidence high.
+Call forecast, last updated 2027-01-02 01:43. Confidence high.
 
 ## Conditions
 
 | | 09:00 | 12:00 | 15:00 |
 |---|---|---|---|
 | Swell offshore | 3.1 m, 13 s, NW (321°) | 3.3 m, 13 s, NW (320°) | 3.4 m, 13 s, NW (319°) |
-| Wind at Sagres | 22 km/h W, gusts 38 | 24 km/h W, gusts 42 | 24 km/h W, gusts 44 |
+| Wind at Sagres | 22 km/h W, gusts 38 | 24 km/h W, gusts 42 | 24 km/h W, gusts 43 |
 
 Tide: low 04:05 (1.4 m), high 10:20 (2.6 m), low 16:40 (1.4 m), high 22:55 (2.7 m). Light 07:49–17:29. Water 16 °C.
 
