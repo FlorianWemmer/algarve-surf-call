@@ -1,45 +1,25 @@
 {
- "updated": "2027-01-02T13:01:20Z",
- "disk_free_gb": 172,
+ "updated": "2027-01-02T13:02:04Z",
+ "disk_free_gb": 171,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:01:20Z",
-   "free_gb": 172,
-   "gpu_now": 9,
-   "gpu_10min": 42,
+   "beat": "2027-01-02T13:02:04Z",
+   "free_gb": 171,
+   "gpu_now": 48,
+   "gpu_10min": 41,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-strip-first",
-   "since": "2027-01-02T13:00:07Z",
-   "stage": "pictures",
-   "done": 3,
-   "total": 4,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-one-sheet-cut2",
    "since": "2027-01-02T13:00:08Z",
-   "stage": "pictures",
-   "done": 5,
+   "stage": "commit",
+   "done": 13,
    "total": 13,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-veil-t1",
-   "since": "2027-01-02T13:00:10Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 9,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -47,48 +27,45 @@
   {
    "id": "0102-foam-through-check",
    "since": "2027-01-02T13:00:38Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-lumps1",
+   "since": "2027-01-02T13:01:39Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 21,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-through-film",
+   "since": "2027-01-02T13:01:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 9,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-foam-through-gate",
+   "since": "2027-01-02T13:02:04Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 73,
+   "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-foam-lumps1",
-   "kind": "pictures",
-   "total": 21,
-   "pictures": 20,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-foam-through-film",
-   "kind": "pictures",
-   "total": 9,
-   "pictures": 8,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-foam-through-gate",
-   "kind": "pictures",
-   "total": 73,
-   "pictures": 72,
-   "large": true,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-foam-through-trace",
    "kind": "pictures",
@@ -233,9 +210,45 @@
    "up": 0,
    "parts": 1,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-strip-first",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-t1",
+   "up": 0,
+   "parts": 2,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T13:01:50Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 100,
+   "ok": 9,
+   "total": 9,
+   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 12.1 s",
+   "failed": null,
+   "parts": 2,
+   "uploaded": false,
+   "id": "0102-veil-t1"
+  },
+  {
+   "at": "2027-01-02T13:01:45Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 97,
+   "ok": 4,
+   "total": 4,
+   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-strip-first"
+  },
   {
    "at": "2027-01-02T13:00:36Z",
    "worker": "mac-metal-ae13",
@@ -707,32 +720,6 @@
    "uploaded": true,
    "commit": "7b3a01b41aeafbbf6414dbdde05db1f656d7e0db",
    "id": "0102-foam-edge-mask2"
-  },
-  {
-   "at": "2027-01-02T12:25:11Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 58,
-   "ok": 13,
-   "total": 13,
-   "result": "13/13 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s",
-   "failed": null,
-   "parts": 2,
-   "uploaded": true,
-   "commit": "16710865a4c41f398fbee3c9c4446d401bbd929a",
-   "id": "0102-foam-edge-draws"
-  },
-  {
-   "at": "2027-01-02T12:24:10Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 155,
-   "ok": 0,
-   "total": 0,
-   "result": "wavecheck, 7 cases",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "commit": "7567ae5a82271c50fc1efdfb4b90ab3fca04594a",
-   "id": "0102-closeout-wavecheck4base"
   }
  ]
 }
