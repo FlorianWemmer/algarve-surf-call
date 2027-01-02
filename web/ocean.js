@@ -2555,10 +2555,11 @@ vec4 alongCrest(vec2 at,float rate){
         foot=0.;
         int c=int(position.x), last=textureSize(crestColumns,0).x-1;
         vec4 crest=texelFetch(crestColumns,ivec2(c,0),0), ends=texelFetch(crestColumns,ivec2(c,2),0);
-        if(ends.w<=0. || face<=1. || lipAny<=0. || crest.w<=.02 || texelFetch(crestColumns,ivec2(c,4),0).y<=0.) return;
+        if(ends.w<=0. || face<=1. || lipAny<=0. || crest.w<=.02) return;
         float sheet=position.z, count=float(last+1), way=0., nearer=.05;
         vec3 dx=vec3(0.), dq=vec3(0.);
-        // This place, its neighbour columns and a step onwards, for the normal.
+        // This place, its neighbour columns and a step onwards, for the normal. A column that has not touched yet lies flat on the line,
+        // or the triangles to its neighbour would stretch across the picture.
         for(int i=0;i<4;i++){
           int n=clamp(c+(i==1 ? -1 : i==2 ? 1 : 0),0,last);
           float q=position.y+(i==3 ? .02 : 0.), x=columnX(float(n),count), wide=columnX(float(n)+1.,count)-x;
@@ -2566,7 +2567,7 @@ vec4 alongCrest(vec2 at,float rate){
           float D=max(.1,f.y), t=max(0.,l.y)/sqrt(D/9.81), wave=6.2831853*f.w, s=l.x, far=0., thick=0., edge=1.;
           // No two places along the line throw alike, but all throw.
           float uneven=1.+.25*uneven1(x,1.3*D,41.*f.w+7.*sheet,wide)+.25*uneven1(x,.4*D,43.*f.w+7.*sheet,wide);
-          float white=smoothstep(0.,.08,t)*mix(.35,1.,1.-exp(-pow(t/.16,1.5)))*(1.-smoothstep(2.2,3.6,t))*min(1.,2.*crest.w);
+          float white=smoothstep(0.,.08,t)*mix(.35,1.,1.-exp(-pow(t/.16,1.5)))*(1.-smoothstep(2.2,3.6,t))*min(1.,2.*(crest.w-.02));
           vec3 to;
           if(sheet<.5){
             float front=(.07*smoothstep(0.,.05,t)+1.1*(1.-exp(-t/1.25)))*uneven, back=(.10*smoothstep(0.,.1,t)+.10*smoothstep(.1,.8,t)+.30*smoothstep(.8,1.45,t)+.34*smoothstep(1.45,2.,t))*uneven;
@@ -2595,8 +2596,8 @@ vec4 alongCrest(vec2 at,float rate){
             float long_=high/max(.45,sin(turn));
             far=q*long_;
             // Torn all over, and more so towards the top. At its root it is part of the layer on the water.
-            edge=.62*(1.-q);
-            thick=(.03+.03*smoothstep(0.,.8,t))*(1.-.5*q)*smoothstep(0.,.3,1.-q)*smoothstep(0.,.25,q);
+            edge=mix(.62,.45,smoothstep(.6,1.6,t))*(1.-q);
+            thick=(.03+.02*smoothstep(0.,.8,t))*(1.-.5*q)*smoothstep(0.,.3,1.-q)*smoothstep(0.,.25,q);
             to=vec3(x,at.x+e.y,at.y)+D*vec3(0.,far*sin(turn)-.25*q*far,far*cos(turn)+.20*q*far);
           }
           if(i==0){
@@ -2606,7 +2607,6 @@ vec4 alongCrest(vec2 at,float rate){
             foot=sheet<.5 ? 1.2*edge*smoothstep(.1,.8,t) : 2.4*(1.-q)*smoothstep(.1,.8,t);
           } else if(i==1) dx-=to; else if(i==2) dx+=to; else dq=to-place;
         }
-        if(way<=0.) { body=0.; return; }
         vec3 n=cross(dq,dx);
         // Froth scatters the light: a thin sheet is as bright below as above.
         normalAt=normalize((dot(n,n)>1.e-14 ? normalize(n) : vec3(0.,1.,0.))+vec3(0.,.35,0.));
