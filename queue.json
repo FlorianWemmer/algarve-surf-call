@@ -1,33 +1,35 @@
 {
- "updated": "2027-01-02T12:15:01Z",
+ "updated": "2027-01-02T12:15:34Z",
  "disk_free_gb": 195,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:15:01Z",
+   "beat": "2027-01-02T12:15:34Z",
    "free_gb": 195,
-   "gpu_now": 10,
-   "gpu_10min": 43,
+   "gpu_now": 45,
+   "gpu_10min": 42,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "0102-crater-ridge",
-   "since": "2027-01-02T12:14:18Z",
-   "stage": "commit",
-   "done": 13,
-   "total": 13,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T12:15:02Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 44,
+   "ok": 13,
+   "total": 13,
+   "result": "13/13 ok, JOBS 5, adapter apple/metal-3, render mean 4.8 s",
+   "failed": null,
+   "parts": 4,
+   "uploaded": true,
+   "commit": "c067f2e83466060fd1c09339d90ffa9c9a945541",
+   "id": "0102-crater-ridge"
+  },
   {
    "at": "2027-01-02T12:13:21Z",
    "worker": "mac-metal-ae13",
@@ -534,19 +536,6 @@
    "uploaded": true,
    "commit": "d025ba0a917cc85158ac337443f29a0a94415f90",
    "id": "0102-foam-edge-film"
-  },
-  {
-   "at": "2027-01-02T11:50:05Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 280,
-   "ok": 38,
-   "total": 38,
-   "result": "38/38 ok, JOBS 5, adapter apple/metal-3, render mean 4.9 s",
-   "failed": null,
-   "parts": 9,
-   "uploaded": true,
-   "commit": "5b87acf8e2c279dcfd0d8edd35d0674cf74a51ff",
-   "id": "0102-sealight-try5"
   }
  ]
 }

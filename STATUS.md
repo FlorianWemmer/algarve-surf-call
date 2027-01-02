@@ -5,11 +5,11 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:15 | 195 GB | 10 %, 43 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:15 | 195 GB | 45 %, 42 % | idle |
 
-## Running (1)
+## Running (0)
 
-- **0102-crater-ridge** 13 of 13, commit, since 12:14, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -23,6 +23,7 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-crater-ridge | 01-02 12:15 | 44 s | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 4.8 s | yes |
 | 0102-lip-slab-zav | 01-02 12:13 | 33 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s; check: gpu/0102-lip-slab ok | yes |
 | 0102-sealight-through-final | 01-02 12:13 | 58 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s; check: gpu/0102-sealight-through ok | yes |
 | 0102-foam-torn3 | 01-02 12:12 | 21 s | 9/9 ok, JOBS 5, adapter apple/metal-3, render mean 4.7 s | yes |
@@ -32,4 +33,3 @@ All up.
 | 0102-sealight-t9 | 01-02 12:10 | 2 min | 28/28 ok, JOBS 5, adapter apple/metal-3, render mean 6.0 s | yes |
 | 0102-sealight-through-gate2 | 01-02 12:10 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s; check: gpu/0102-sealight-through ok | yes |
 | 0102-lip-slab-gate | 01-02 12:10 | 2 min | 85/85 ok, JOBS 5, adapter apple/metal-3, render mean 3.0 s | yes |
-| 0102-lip-slab-check | 01-02 12:08 | 90 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 13.4 s; check: gpu/0102-lip-slab ok | yes |
