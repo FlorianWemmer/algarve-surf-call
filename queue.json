@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T21:51:54Z",
+ "updated": "2027-01-02T21:53:16Z",
  "disk_free_gb": 155,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T21:51:54Z",
+   "beat": "2027-01-02T21:53:16Z",
    "free_gb": 155,
-   "gpu_now": 39,
-   "gpu_10min": 36,
+   "gpu_now": 38,
+   "gpu_10min": 33,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "0102-camera-trial4",
    "since": "2027-01-02T21:45:43Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 9,
    "total": 13,
    "large": false,
    "exclusive": false,
