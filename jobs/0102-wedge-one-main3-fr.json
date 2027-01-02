@@ -1,0 +1,197 @@
+{
+ "note": "One-body score, main3 4372fcab: nine films at real speed, 15 cuts, six pictures, parts film,rocha",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "4372fcabbfd3280313ebb3ec8b561e32b02a788d",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-eye",
+   "build": "ceefe61d87b02c6701a0ff5d0c4f84d89e89e1a5",
+   "keep": true
+  },
+  {
+   "build": "ceefe61d87b02c6701a0ff5d0c4f84d89e89e1a5",
+   "name": "arrifana-side",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/main3/arrifana-side.png"
+  },
+  {
+   "build": "ceefe61d87b02c6701a0ff5d0c4f84d89e89e1a5",
+   "name": "arrifana-front",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/main3/arrifana-front.png"
+  },
+  {
+   "build": "ceefe61d87b02c6701a0ff5d0c4f84d89e89e1a5",
+   "name": "arrifana-beach",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/main3/arrifana-beach.png"
+  },
+  {
+   "build": "ceefe61d87b02c6701a0ff5d0c4f84d89e89e1a5",
+   "name": "amado-side",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/main3/amado-side.png"
+  },
+  {
+   "build": "ceefe61d87b02c6701a0ff5d0c4f84d89e89e1a5",
+   "name": "amado-front",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/main3/amado-front.png"
+  },
+  {
+   "build": "ceefe61d87b02c6701a0ff5d0c4f84d89e89e1a5",
+   "name": "amado-beach",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=beach",
+   "clock": "2026-12-31T16:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/main3/amado-beach.png"
+  },
+  {
+   "build": "ceefe61d87b02c6701a0ff5d0c4f84d89e89e1a5",
+   "name": "zavial-side",
+   "route": "zavial-point?h=15&life=1&hold=22,1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/main3/zavial-side.png"
+  },
+  {
+   "build": "ceefe61d87b02c6701a0ff5d0c4f84d89e89e1a5",
+   "name": "zavial-front",
+   "route": "zavial-point?h=15&life=1&hold=22,1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/main3/zavial-front.png"
+  },
+  {
+   "build": "ceefe61d87b02c6701a0ff5d0c4f84d89e89e1a5",
+   "name": "zavial-beach",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/main3/zavial-beach.png"
+  },
+  {
+   "build": "ceefe61d87b02c6701a0ff5d0c4f84d89e89e1a5",
+   "name": "rocha-side",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/main3/rocha-side.png"
+  }
+ ]
+}
