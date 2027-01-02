@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:23:09Z",
- "beat": "2027-01-02T11:27:14Z",
+ "beat": "2027-01-02T11:27:51Z",
  "free_gb": 202,
- "gpu_now": 57,
- "gpu_10min": 55,
+ "gpu_now": 63,
+ "gpu_10min": 54,
  "hold": "PAUSE: update of the kit and farm.py",
  "running": [],
  "uploading": [
   {
    "id": "0102-camera-try3",
-   "up": 4,
+   "up": 12,
    "parts": 45
   },
   {
