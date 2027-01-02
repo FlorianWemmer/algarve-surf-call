@@ -1,0 +1,109 @@
+{
+ "note": "Lip edge: lip's fix without and with the new occlusion",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "hide": "heap,spray,riders,people",
+  "film": {
+   "frames": 4,
+   "step": 250,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "16abf00bafa1706c8985c8600d756305cc380e8c",
+   "keep": true,
+   "name": "trboth"
+  },
+  {
+   "type": "translate",
+   "build": "44b9cac848b1dd295815e0172d377d7faa28ba4b",
+   "keep": true,
+   "name": "trlip"
+  },
+  {
+   "build": "44b9cac848b1dd295815e0172d377d7faa28ba4b",
+   "name": "lip-tonelf",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "lip/tonelf.png"
+  },
+  {
+   "build": "44b9cac848b1dd295815e0172d377d7faa28ba4b",
+   "name": "lip-tonels",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "out": "lip/tonels.png"
+  },
+  {
+   "build": "44b9cac848b1dd295815e0172d377d7faa28ba4b",
+   "name": "lip-arrif",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "out": "lip/arrif.png"
+  },
+  {
+   "build": "44b9cac848b1dd295815e0172d377d7faa28ba4b",
+   "name": "lip-arrifront",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.6,
+   "out": "lip/arrifront.png"
+  },
+  {
+   "build": "44b9cac848b1dd295815e0172d377d7faa28ba4b",
+   "name": "lip-tube",
+   "route": "arrifana?h=11&life=1&eye=tube",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "out": "lip/tube.png"
+  },
+  {
+   "build": "16abf00bafa1706c8985c8600d756305cc380e8c",
+   "name": "both-tonelf",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 0.3,
+   "out": "both/tonelf.png"
+  },
+  {
+   "build": "16abf00bafa1706c8985c8600d756305cc380e8c",
+   "name": "both-tonels",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 0.5,
+   "out": "both/tonels.png"
+  },
+  {
+   "build": "16abf00bafa1706c8985c8600d756305cc380e8c",
+   "name": "both-arrif",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.0,
+   "out": "both/arrif.png"
+  },
+  {
+   "build": "16abf00bafa1706c8985c8600d756305cc380e8c",
+   "name": "both-arrifront",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": 0.6,
+   "out": "both/arrifront.png"
+  },
+  {
+   "build": "16abf00bafa1706c8985c8600d756305cc380e8c",
+   "name": "both-tube",
+   "route": "arrifana?h=11&life=1&eye=tube",
+   "clock": "2026-12-31T11:00",
+   "at": 0.9,
+   "out": "both/tube.png"
+  }
+ ]
+}
