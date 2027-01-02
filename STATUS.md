@@ -5,15 +5,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:43 | 174 GB | 28 %, 50 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:43 | 173 GB | 20 %, 48 % | working |
 
-## Running (5)
+## Running (6)
 
-- **0102-veil-last** 3 of 18, pictures, since 15:43, mac-metal-ae13
+- **0102-veil-last** 10 of 18, pictures, since 15:43, mac-metal-ae13
 - **0102-veil-check6** 0 of 1, pictures, since 15:43, mac-metal-ae13
-- **0102-sealight-facing** 1 of 25, pictures, since 15:43, mac-metal-ae13
+- **0102-sealight-facing** 24 of 25, pictures, since 15:43, mac-metal-ae13
 - **000-0102-white-check5** 0 of 1, pictures, since 15:43, mac-metal-ae13
 - **0102-smooth-rest1** 0 of 6, pictures, since 15:43, mac-metal-ae13
+- **0102-veil-last2** 0 of 3, pictures, since 15:43, mac-metal-ae13
 
 ## Waiting (3), in order
 
@@ -23,8 +24,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 ## Pictures going up
 
-- 000-0102-white-end3: 45 of 50 parts
-- 0102-smooth-move3: 71 of 82 parts
+- 0102-smooth-move3: 74 of 82 parts
 - 0102-striplip-solid: 0 of 2 parts
 - 0102-one-ledge1: 0 of 1 parts
 - 0102-shade-f1: 0 of 18 parts
@@ -122,7 +122,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 |---|---|---|---|---|
 | 0102-strip-41 | 01-02 15:42 | 14 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | not yet |
 | 0102-crater-meet4 | 01-02 15:42 | 26 s | 3/3 ok, JOBS 5, adapter apple/metal-3, render mean 9.1 s | not yet |
-| 000-0102-white-end3 | 01-02 15:42 | 2 min | 64/64 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s | not yet |
+| 000-0102-white-end3 | 01-02 15:42 | 2 min | 64/64 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s | yes |
 | 0102-veil-t9 | 01-02 15:42 | 66 s | 26/26 ok, JOBS 5, adapter apple/metal-3, render mean 4.9 s | not yet |
 | 0102-sealight-cut1 | 01-02 15:42 | 2 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | not yet |
 | 0102-smooth-facet1 | 01-02 15:42 | 2 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 19.1 s | not yet |

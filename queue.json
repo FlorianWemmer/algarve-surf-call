@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T15:43:17Z",
- "disk_free_gb": 174,
+ "updated": "2027-01-02T15:43:54Z",
+ "disk_free_gb": 173,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T15:43:17Z",
-   "free_gb": 174,
-   "gpu_now": 28,
-   "gpu_10min": 50,
+   "beat": "2027-01-02T15:43:54Z",
+   "free_gb": 173,
+   "gpu_now": 20,
+   "gpu_10min": 48,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-veil-last",
    "since": "2027-01-02T15:43:02Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 10,
    "total": 18,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-sealight-facing",
    "since": "2027-01-02T15:43:03Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 24,
    "total": 25,
    "large": false,
    "exclusive": false,
@@ -60,6 +60,16 @@
    "stage": "pictures",
    "done": 0,
    "total": 6,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-last2",
+   "since": "2027-01-02T15:43:24Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 3,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -102,14 +112,8 @@
  ],
  "uploading": [
   {
-   "id": "000-0102-white-end3",
-   "up": 45,
-   "parts": 50,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-smooth-move3",
-   "up": 71,
+   "up": 74,
    "parts": 82,
    "worker": "mac-metal-ae13"
   },
@@ -688,7 +692,8 @@
    "result": "64/64 ok, JOBS 5, adapter apple/metal-3, render mean 5.2 s",
    "failed": null,
    "parts": 50,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "b2f54ec61450bfd1b41ba8bf958fa2ed18fdf8c5",
    "id": "000-0102-white-end3"
   },
   {
