@@ -422,6 +422,32 @@ const lipEdge=[.4,.45];
 const strengthOf=X=>X<throwLaw.limit ? lipEdge[0]*Math.min(1,Math.max(0,(X-.33)/(throwLaw.limit-.33))) : lipEdge[1]+(1-lipEdge[1])*Math.min(1,(X-throwLaw.limit)/(1.2-throwLaw.limit));
 // Along the crest, where so much of a lip (0 to 1, evened out over throwEven) is left: see waveMaps().
 const strengthAt=(P,lip)=>{ const much=softly(lip,0,1), low=Math.min(P,lipEdge[0]); return low+(lipEdge[0]-low)*softly(lip,0,.01)+(lipEdge[1]-lipEdge[0])*softly(much,0,.8)+Math.max(0,P-lipEdge[1])*softly(much,.7,1); };
+// The throw of whole stretches of crest, from what each column decides for itself. each(i): the cell i places aside: when it throws (metres of
+// run), 1 a lip, 0 crumbles, -1 the wave does not break there, its height, its strength.
+// No stretch of lip, and no gap in one, is shorter than throwLong faces: a lip needs .7 wave heights on either side to grow out of the crest, so
+// a shorter one would never be whole. Toward its ends it gets weaker over the same length.
+// Water that does not break starts nothing, it follows its neighbours as an open shoulder: the lip beside it begins inside and comes later
+// toward that end, peelSlope m per metre of crest, and the shoulder goes on like that.
+const throwLong=1.5, throwLeast=face=>Math.min(18,Math.max(1,Math.round(throwLong*face*(throwCells-1)/(2*throwHalf))));
+function wholeThrow(each,least) {
+  const later=peelSlope*2*throwHalf/(throwCells-1), reach=(from,way)=>{ let last=0, first=0; for (let i=1;i-last<=least && last<2*least;i++) if (each(from+way*i)[1]>0) { last=i; first||=i; } return [last,first]; };
+  // When the breaking water to one side, i cells away or more, gets here as a shoulder, if that is before most
+  const followed=(way,i,most)=>{
+    for (;later*i-7<most;i++) if (each(way*i)[1]>=0) {
+      const long=each(way*i)[1]>0 ? reach(way*i,way)[0]+1 : 0, far=i+(long<least ? 0 : Math.min(least,long>>1));
+      return Math.min(most,each(way*far)[0]+later*far);
+    }
+    return most;
+  };
+  const [run,own,tall,P]=each(0), [a,from]=reach(0,-1), [b,to]=reach(0,1);
+  if ((own>0 || from && to && from+to-1<least) && a+b+1>=least) {
+    const far=Math.min(least,(a+b+1)>>1), inside=a<far && each(-a-1)[1]<0 ? far-a : b<far && each(b+1)[1]<0 ? b-far : 0;
+    const when=Math.min(lipCarry,each(inside)[0]+later*Math.abs(inside));
+    return [inside ? followed(-Math.sign(inside),(inside>0 ? a : b)+1,when) : when,1,tall,lipEdge[1]+Math.max(0,P-lipEdge[1])*softly(Math.min(a,b)+.5,0,least)];
+  }
+  const when=own<0 ? followed(1,1,followed(-1,1,lipCarry)) : run;
+  return [when,0,tall,Math.min(P,lipEdge[0])];
+}
 const throwsWith=(H,push)=>heightPush(H)+push>=10*Math.max(0,throwLaw.least-H);
 function waveDraw(n) {
   let h=Math.imul(n,2)+0x2545f491|0;
@@ -1847,7 +1873,7 @@ function waveMaps(T,renderer,uniforms,fine) {
       gl_FragColor=vec4(1.-seenOf(lo,min(hi,top),f)/max(.05,seenOf(lo,hi,f)),min(hi,top),thick,max(0.,hi-top));
     }`);
   const flat=new T.Camera();
-  const [raw,line]=[0,1].map(()=>new T.WebGLRenderTarget(throwCells,2,{type:T.HalfFloatType,depthBuffer:false}));
+  const [raw,whole,line]=[0,1,2].map(()=>new T.WebGLRenderTarget(throwCells,2,{type:T.HalfFloatType,depthBuffer:false}));
   const spread=new T.Mesh(quad.geometry,new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,vertexShader:quad.material.vertexShader,
     fragmentShader:waves+`
     // What the bed gives at x for a wave that breaks so many metres inside the bank. Twin: bedAt().
@@ -1875,13 +1901,69 @@ function waveMaps(T,renderer,uniforms,fine) {
       // Height, hour, luck and the bed where this wave breaks here decide whether it throws, and how far. Twins: landsAt(), throwsWith(), strengthOf().
       float H=max(.2,face*tall*min(formed.x,1.)), more=${(throwLaw.spread*lipChance.start).toFixed(4)}+${(throwLaw.spread*lipChance.steep).toFixed(4)}*log(H)+${pushRange[0].toFixed(2)}+${pushRange[1].toFixed(2)}*waveRow(m,0).g+bedOf(x,run-outerShift(x,group));
       float P=mix(${lipEdge[0].toFixed(2)}*clamp(1.+more/${(throwLaw.limit-.33).toFixed(2)},0.,1.),${lipEdge[1].toFixed(2)}+${(1-lipEdge[1]).toFixed(2)}*min(1.,more/${(1.2-throwLaw.limit).toFixed(2)}),step(0.,more));
-      float lip=step(10.*max(0.,${throwLaw.least.toFixed(2)}-H),more)*step(${lipBreaks.toFixed(3)},sampleProfile(x,max(2.,own+3.*H),group,outerShift(x,group)).y)*step(own,${lipRun.toFixed(1)})*step(abs(x),${(lipHalf-5).toFixed(1)});
-      // a: the wave, and its strength behind the point.
+      float lip=step(10.*max(0.,${throwLaw.least.toFixed(2)}-H),more)*step(own,${lipRun.toFixed(1)})*step(abs(x),${(lipHalf-5).toFixed(1)});
+      // g: 1 a lip, 0 crumbles, -1 does not break here. a: the wave, and its strength behind the point.
+      if(sampleProfile(x,max(2.,own+3.*H),group,outerShift(x,group)).y<${lipBreaks.toFixed(3)}) lip=-1.;
       gl_FragColor=vec4(clamp(run,-7.,${lipCarry.toFixed(1)}),lip,tall,mod(floor(m/6.2831853+.5),4.)+.9*P);
     }`}));
   spread.frustumCulled=false;
+  // Each column decided for itself, here whole stretches of crest do. Twin: wholeThrow().
+  uniforms.throwsEach={value:raw.texture};
+  const stretch=new T.Mesh(quad.geometry,new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,vertexShader:quad.material.vertexShader,
+    fragmentShader:`uniform sampler2D throwsEach;
+    uniform float face;
+    const float later=${(peelSlope*2*throwHalf/(throwCells-1)).toFixed(6)}, carry=${lipCarry.toFixed(1)};
+    vec4 each(ivec2 cell,int i){ return texelFetch(throwsEach,ivec2(clamp(cell.x+i,0,${throwCells-1}),cell.y),0); }
+    bool same(vec4 a,vec4 b){ return abs(floor(a.w)-floor(b.w))<.5; }
+    // Cells of lip to one side, over short gaps, and the first of them. Beyond the end of this wave it goes on as here.
+    vec2 reached(ivec2 cell,int way,float least){
+      vec4 here=each(cell,0);
+      float last=0., first=0.;
+      for(int i=1;i<=54;i++){
+        if(float(i)-last>least || last>=2.*least) break;
+        vec4 there=each(cell,way*i);
+        if((same(here,there) ? there.y : here.y)>.5){ last=float(i); if(first<.5) first=last; }
+      }
+      return vec2(last,first);
+    }
+    // When the breaking water to one side, so many cells away or more, gets here as a shoulder, if that is before most.
+    float followed(ivec2 cell,int way,int away,float most){
+      vec4 here=each(cell,0);
+      float least=clamp(floor(${(throwLong*(throwCells-1)/(2*throwHalf)).toFixed(6)}*face+.5),1.,18.);
+      int at=0;
+      for(int i=away;i<=${Math.ceil((lipCarry+7)/(peelSlope*2*throwHalf/(throwCells-1)))};i++){
+        if(later*float(i)-7.>=most) break;
+        vec4 there=each(cell,way*i);
+        if(there.y>-.5 && same(here,there)){ at=i; break; }
+      }
+      if(at==0) return most;
+      ivec2 first=ivec2(clamp(cell.x+way*at,0,${throwCells-1}),cell.y);
+      float whole=each(first,0).y>.5 ? reached(first,way,least).x+1. : 0., far=float(at)+(whole<least ? 0. : min(least,floor(.5*whole)));
+      return min(most,each(cell,way*int(far)).x+later*far);
+    }
+    void main(){
+      ivec2 cell=ivec2(gl_FragCoord.xy);
+      vec4 here=each(cell,0);
+      float least=clamp(floor(${(throwLong*(throwCells-1)/(2*throwHalf)).toFixed(6)}*face+.5),1.,18.), P=fract(here.w)/.9, run=here.x, lip=0.;
+      vec2 a=reached(cell,-1,least), b=reached(cell,1,least);
+      if((here.y>.5 || (a.y>.5 && b.y>.5 && a.y+b.y-1.<least)) && a.x+b.x+1.>=least){
+        float far=min(least,floor(.5*(a.x+b.x+1.))), inside=0.;
+        if(a.x<far && each(cell,-int(a.x)-1).y<-.5) inside=far-a.x;
+        else if(b.x<far && each(cell,int(b.x)+1).y<-.5) inside=b.x-far;
+        lip=1.;
+        run=min(carry,each(cell,int(inside)).x+later*abs(inside));
+        if(inside>0.) run=followed(cell,-1,int(a.x)+1,run);
+        if(inside<0.) run=followed(cell,1,int(b.x)+1,run);
+        P=${lipEdge[1].toFixed(2)}+max(0.,P-${lipEdge[1].toFixed(2)})*smoothstep(0.,least,min(a.x,b.x)+.5);
+      }else{
+        if(here.y<-.5) run=followed(cell,1,1,followed(cell,-1,1,carry));
+        P=min(P,${lipEdge[0].toFixed(2)});
+      }
+      gl_FragColor=vec4(run,lip,here.z,floor(here.w)+.9*P);
+    }`}));
+  stretch.frustumCulled=false;
   // Water hangs together over about half a wave height of crest: no gate above may make a step. Only within one wave. Twin: throwOf().
-  uniforms.throwsRaw={value:raw.texture};
+  uniforms.throwsRaw={value:whole.texture};
   const even=new T.Mesh(quad.geometry,new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,vertexShader:quad.material.vertexShader,
     fragmentShader:`uniform sampler2D throwsRaw;
     uniform float face;
@@ -1958,9 +2040,11 @@ function waveMaps(T,renderer,uniforms,fine) {
       uniforms.clock.value=now;
     },
     since:()=>kept===null ? null : uniforms.clock.value-kept};
-  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,drawnPlaces:drawnTo[1].texture,crestColumns:evened[1].texture,tracedPlaces:swept[1].texture,metPlaces:met[1].texture,sweptPlaces:joined[1].texture,sweptLight:shaded[1].texture,sweptEdge:Math.floor(sweptTip*sweptRows(fine)),parts:[[spread,raw],[even,line],[surface,waves_],[quad,lip],thrown,evened,drawnTo,swept,met,joined,shaded,[recall,remembered[0]]],draw(throwing) {
+  return {throws:line.texture,frame,cells,columns:lipColumns,rows:lipRows,lipHalf,lipWarp,lipThrow,waves:waves_,lip,memory,columnsThrown:thrown[1].texture,drawnPlaces:drawnTo[1].texture,crestColumns:evened[1].texture,tracedPlaces:swept[1].texture,metPlaces:met[1].texture,sweptPlaces:joined[1].texture,sweptLight:shaded[1].texture,sweptEdge:Math.floor(sweptTip*sweptRows(fine)),parts:[[spread,raw],[stretch,whole],[even,line],[surface,waves_],[quad,lip],thrown,evened,drawnTo,swept,met,joined,shaded,[recall,remembered[0]]],draw(throwing) {
     renderer.setRenderTarget(raw);
     renderer.render(spread,flat);
+    renderer.setRenderTarget(whole);
+    renderer.render(stretch,flat);
     renderer.setRenderTarget(line);
     renderer.render(even,flat);
     renderer.setRenderTarget(waves_);
@@ -7733,8 +7817,9 @@ function makeRider(T,scene,sea,camera,volume) {
     return (.375-peelDrive(sea,x,m))/sea.peelGain.value+ownLine(sea,x,standing(x,m)[0]);
   }
   // CPU twin of the throw map: where cell c of wave n throws, how much of a lip, how high, how strong. Kept, as it stays the same while the wave lives.
-  let thrown=new Map(), thrownFor='';
-  function throwCell(n,c) {
+  // throwEach() decides for each column alone, throwCell() for whole stretches.
+  let thrown=new Map(), stretched=new Map(), thrownFor='';
+  function throwEach(n,c) {
     const key=n*throwCells+c;
     if (thrown.has(key)) return thrown.get(key);
     const x=throwHalf*(2*c/(throwCells-1)-1), m=tau*n, [group,bank]=standing(x,m);
@@ -7747,15 +7832,22 @@ function makeRider(T,scene,sea,camera,volume) {
     const formed=Math.max(2,clamp(own,-7,lipRun)), gain=1.5*waveProfile(sea.profileHeight.value.image.data,x,formed,group);
     const tall=group*Math.max(1,gain)*crestDrawn(x,m,sea.crestSeed.value.w,sea);
     const H=Math.max(.2,sea.face.value*tall*Math.min(1,gain)), push=wavePush(sea,n)+bedAt(sea,x,run-bank+bankOf(x,0));
-    const lip=throwsWith(H,push) && own<=lipRun && Math.abs(x)<=lipHalf-5 && rollerAt(sea,x,Math.max(2,own+3*H),group)>=lipBreaks ? 1 : 0;
+    const lip=rollerAt(sea,x,Math.max(2,own+3*H),group)<lipBreaks ? -1 : throwsWith(H,push) && own<=lipRun && Math.abs(x)<=lipHalf-5 ? 1 : 0;
     const cell=[clamp(run,-7,lipCarry),lip,tall,strengthOf(landsAt(H,push))];
     thrown.set(key,cell);
+    return cell;
+  }
+  function throwCell(n,c) {
+    const key=n*throwCells+c;
+    if (stretched.has(key)) return stretched.get(key);
+    const cell=wholeThrow(i=>throwEach(n,clamp(c+i,0,throwCells-1)),throwLeast(sea.face.value));
+    stretched.set(key,cell);
     return cell;
   }
   // Column of the throw map at x, between two cells. Forgets the cells of another sea.
   function throwColumn(x) {
     const now=[sea.face,sea.k,sea.omega,sea.peelGain].map(u=>u.value).join()+[sea.bankLine,sea.plunges,sea.profileRoller].map(u=>u.value.version);
-    if (now!==thrownFor || thrown.size>2e4) { thrown=new Map(); thrownFor=now; }
+    if (now!==thrownFor || thrown.size>2e4) { thrown=new Map(); stretched=new Map(); thrownFor=now; }
     return clamp((x/throwHalf+1)/2*(throwCells-1),0,throwCells-1);
   }
   function throwOf(x,n) {

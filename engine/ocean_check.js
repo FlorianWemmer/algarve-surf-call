@@ -19,7 +19,7 @@ const {planTrips,tripAt,boxesTouch,ownKind,gradeRoads,roadRows,indexHeights,turn
   placeLineup,frameShot,clearView,looks,shelfProfile,shelfAt,bankTangent,straightenSpan,waveNumber,baySize,centreIndex,breakFrame,
   breakContour,bendAt,riderZ,survey,seaRows,seaGrids,leashOf,cordOf,tethered,losesBoard,apartOf,spillOf,apartAt,fetchPose,swimPose,
   tumblePose,flipped,vec,crestDrawn,crestDrawnShape,crestFade,crestSeedOf,setShader,barField,breakPlan,barsAt,barFocus,peelDrive,peelWait,peelRow,ownLine,crestHigh,
-  bars,barSure,barTexels,barWaves,barUnevenDrawn,barOrigin,throwOdds,throwLaw,heightPush,bedPush,hourPush,luckPush,landsAt,lipEdge,strengthOf,strengthAt,throwEven,throwsWith,bedSlope,bedTable,bedAt,wavePush,plungeTable,plungeRows,
+  bars,barSure,barTexels,barWaves,barUnevenDrawn,barOrigin,throwOdds,throwLaw,heightPush,bedPush,hourPush,luckPush,landsAt,lipEdge,strengthOf,strengthAt,throwLong,throwLeast,wholeThrow,lipCarry,throwEven,throwsWith,bedSlope,bedTable,bedAt,wavePush,plungeTable,plungeRows,
   plungeAt,throwsAt,waveDraw,lipSpan,lipDrop,lipTime,plungeWaves,lipAge,crestPlan,
   crestPlanAt,planRange,refractionLag,planStep,lipThrow,sweptRows,sweptTip,sweptClose,sweptAt,seaLanes,laneKnots,rowReach,rowMiddle,surfRows,throwFirst,peelSlope,peelAside,peelAsides}=page;
 
@@ -1293,6 +1293,39 @@ for (const [columns,shares] of [...seaGrids.fine,...seaGrids.phone,seaGrids.slow
       assert.ok(to-from>=.7,`the nose grows within ${(to-from).toFixed(2)} H`);
       near(last,P,.002);
     }
+  }
+  // No stretch of lip and no gap in one is shorter than throwLong faces, whatever the columns decide for themselves, and a lip gets weaker toward
+  // its ends. Water that does not break starts nothing, and nowhere along the crest does the throw jump in time. The pass in waveMaps() does the same
+  {
+    const ocean=fs.readFileSync(path.join(__dirname,'../web/ocean.js'),'utf8'), from=ocean.indexOf('    vec4 each(ivec2 cell'), glsl=ocean.slice(from,ocean.indexOf('`}));',from)), later=peelSlope*256/511;
+    const js=glsl.replace(/\$\{((?:[^{}]|\{[^}]*\})*)\}/g,(_,v)=>new Function('throwLong','throwCells','throwHalf','lipEdge','lipCarry','peelSlope','return '+v)(throwLong,512,128,lipEdge,lipCarry,peelSlope)).replace(/(\d)\.(?!\d)/g,'$1')
+      .replace(/texelFetch\(throwsEach,ivec2\((.*),cell\.y\),0\)/,'row($1)').replace('void main()','function main(cell)').replace(/ivec2 cell=[^;]*;/,'').replace(/ivec2\((.*),cell\.y\)/,'{x:$1}').replace(/return vec2\(last,first\)/,'return {x:last,y:first}')
+      .replace(/gl_FragColor=vec4\((.*)\);/,'return [$1];').replace(/\b(?:float|int)\(([\w.]+)\)/g,'$1').replace(/(?:bool|float|vec2|vec4) (\w+)\(([^)]*)\)\{/g,(_,name,args)=>`function ${name}(${args.replace(/\w+ (\w+)/g,'$1')}){`).replace(/\b(?:float|vec2|vec4|ivec2|int) (?=[a-zA-Z]+=)/g,'let ');
+    const run=(row,face)=>new Function('row','face','later','carry','const {floor,abs,min,max}=Math, mix=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>min(b,max(a,v)), fract=v=>v-floor(v), smoothstep=(a,b,v)=>{ const t=clamp((v-a)/(b-a),0,1); return t*t*(3-2*t); };'+js+';return main')(row,face,later,lipCarry);
+    let seed=7, beside=0; const draw=()=>(seed=(16807*seed)%2147483647)/2147483647;
+    for (const face of [1.1,2,3.3,5,9]) for (let round=0;round<12;round++) {
+      const least=throwLeast(face), row=[], P=.45+.55*draw(); let on=0, when=5, way=1;
+      for (let i=0;i<512;i++) {
+        if (draw()<[.5,.15,.03][round%3]) on=[1,0,-1][Math.floor(3*draw())];
+        if (draw()<.05 || when<-6 || when>24) way=when<-6 ? 1 : when>24 ? -1 : -way;
+        when+=way*later*draw(); row.push([when,i<46 || i>465 ? 0 : on,1,on>0 ? P : .3]);
+      }
+      const at=i=>row[Math.min(511,Math.max(0,i))], now=row.map((_,c)=>wholeThrow(i=>at(c+i),least)), main=run(i=>({x:at(i)[0],y:at(i)[1],z:1,w:2+.9*at(i)[3]}),face);
+      for (let c=1,since=0,first=true;c<512;c++) if (now[c][1]!==now[c-1][1]) { assert.ok(first || c-since>=least,`${now[c-1][1] ? 'a lip' : 'a gap'} of ${c-since} cells at face ${face}`); since=c; first=false; }
+      for (let c=0;c<512;c++) {
+        const [when,lip,,strong]=now[c], drawn=main({x:c,y:0});
+        near(drawn[0],when,1e-4); near(drawn[1],lip,1e-9); near((drawn[3]-2)/.9,strong,1e-9);
+        assert.ok(when>=at(c)[0]-1e-9,'no column comes earlier than the peel');
+        if (c) assert.ok(Math.abs(when-now[c-1][0])<=later+1e-9,`the throw jumps by ${Math.abs(when-now[c-1][0]).toFixed(2)} m from one cell to the next`);
+        if (!lip) assert.ok(strong<=lipEdge[0]);
+        else for (const side of [-1,1]) if (!now[c+side][1]) {
+          assert.ok(strong<.5,`a lip ends with a strength of ${strong.toFixed(2)}`);
+          if (at(c+side)[1]<0 && least>1) { beside++; near(when-Math.min(now[c-1][0],now[c+1][0]),later,1e-9); }
+        }
+        if (lip && Array.from({length:2*least+1},(_,i)=>now[c+i-least]?.[1]).every(v=>v===1)) { near(strong,Math.max(lipEdge[1],at(c)[3]),1e-9); near(when,at(c)[0],1e-9); }
+      }
+    }
+    assert.ok(beside>50);
   }
   // The lip lands where the law says
   for (let X=limit;X<1.2;X+=.02) near(lipSpan(strengthOf(X)),X,.005);
