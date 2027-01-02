@@ -1,0 +1,89 @@
+{
+ "note": "Strip: the share rule at the patch, on Amado's crest and ahead of Zavial's landing",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tn",
+   "build": "origin/gpu/0102-one-strip-joint11-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "to",
+   "build": "origin/gpu/0102-one-body-meas5",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-joint11-meas",
+   "name": "zb",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 14,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/zb.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "name": "amado-new",
+   "build": "origin/gpu/0102-one-strip-joint11-meas",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.8,
+   "film": {
+    "frames": 5,
+    "step": 100,
+    "keep": true
+   },
+   "out": "film/amado-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "film": {
+    "frames": 9,
+    "step": 80,
+    "keep": true
+   },
+   "name": "zf-new",
+   "build": "origin/gpu/0102-one-strip-joint11-meas",
+   "out": "film/zf-new.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "clock": "2027-01-01T15:00",
+   "at": 0.7,
+   "film": {
+    "frames": 9,
+    "step": 80,
+    "keep": true
+   },
+   "name": "zf-old",
+   "build": "origin/gpu/0102-one-body-meas5",
+   "out": "film/zf-old.png"
+  }
+ ]
+}
