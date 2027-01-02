@@ -1,23 +1,24 @@
 # Render farm
 
-Written 2027-01-02 13:17 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:18 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:17 | 176 GB | 17 %, 39 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:13 | 13:18 | 176 GB | 45 %, 38 % | working |
 
-## Running (5)
+## Running (6)
 
-- **0102-wedge-one-main-fp** 15 of 15, pictures, since 13:15, mac-metal-ae13
-- **0102-foam-through-check2** 1 of 1, checks, since 13:15, mac-metal-ae13
+- **0102-wedge-one-main-fp** 15 of 15, commit, since 13:15, mac-metal-ae13
+- **0102-foam-through-check2** 1 of 1, commit, since 13:15, mac-metal-ae13
 - **0102-foam-through-film2** 9 of 9, commit, since 13:15, mac-metal-ae13
-- **0102-wedge-one-today-fp** 0 of 17, pictures, since 13:17, mac-metal-ae13
-- **000-0102-strip-3** 0 of 5, pictures, since 13:17, mac-metal-ae13
+- **0102-wedge-one-today-fp** 1 of 17, pictures, since 13:17, mac-metal-ae13
+- **000-0102-strip-3** 5 of 5, pictures, since 13:17, mac-metal-ae13
+- **0102-foam-through-gate2** 6 of 73 LARGE, pictures, since 13:17, mac-metal-ae13
 
-## Waiting (1), in order
+## Waiting (0), in order
 
-1. 0102-foam-through-gate2: 72 pictures LARGE
+Nothing.
 
 ## Pictures going up
 

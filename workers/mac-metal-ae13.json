@@ -2,16 +2,16 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T13:13:33Z",
- "beat": "2027-01-02T13:17:43Z",
+ "beat": "2027-01-02T13:18:19Z",
  "free_gb": 176,
- "gpu_now": 17,
- "gpu_10min": 39,
+ "gpu_now": 45,
+ "gpu_10min": 38,
  "hold": null,
  "running": [
   {
    "id": "0102-wedge-one-main-fp",
    "since": "2027-01-02T13:15:35Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 15,
    "total": 15,
    "large": false,
@@ -20,7 +20,7 @@
   {
    "id": "0102-foam-through-check2",
    "since": "2027-01-02T13:15:56Z",
-   "stage": "checks",
+   "stage": "commit",
    "done": 1,
    "total": 1,
    "large": false,
@@ -39,7 +39,7 @@
    "id": "0102-wedge-one-today-fp",
    "since": "2027-01-02T13:17:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 1,
    "total": 17,
    "large": false,
    "exclusive": false
@@ -48,9 +48,18 @@
    "id": "000-0102-strip-3",
    "since": "2027-01-02T13:17:21Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 5,
    "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-foam-through-gate2",
+   "since": "2027-01-02T13:17:56Z",
+   "stage": "pictures",
+   "done": 6,
+   "total": 73,
+   "large": true,
    "exclusive": false
   }
  ],
