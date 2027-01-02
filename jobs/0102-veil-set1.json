@@ -1,0 +1,50 @@
+{
+ "note": "Veil: which waves of the set at Arrifana 13:00 are small",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "frames": 1
+ },
+ "jobs": [
+  {
+   "name": "n85",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "arrifana?h=13&life=1&hold=85,-1&cam=0,50,-25,0,0,-25.1,60",
+   "clock": "2026-12-31T13:00",
+   "at": 3,
+   "size": "600x600",
+   "hide": "riders,people",
+   "out": "n85.png"
+  },
+  {
+   "name": "n86",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "arrifana?h=13&life=1&hold=86,-1&cam=0,50,-25,0,0,-25.1,60",
+   "clock": "2026-12-31T13:00",
+   "at": 3,
+   "size": "600x600",
+   "hide": "riders,people",
+   "out": "n86.png"
+  },
+  {
+   "name": "n88",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "arrifana?h=13&life=1&hold=88,-1&cam=0,50,-25,0,0,-25.1,60",
+   "clock": "2026-12-31T13:00",
+   "at": 3,
+   "size": "600x600",
+   "hide": "riders,people",
+   "out": "n88.png"
+  },
+  {
+   "name": "n89",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "route": "arrifana?h=13&life=1&hold=89,-1&cam=0,50,-25,0,0,-25.1,60",
+   "clock": "2026-12-31T13:00",
+   "at": 3,
+   "size": "600x600",
+   "hide": "riders,people",
+   "out": "n89.png"
+  }
+ ]
+}
