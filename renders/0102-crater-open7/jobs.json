@@ -1,0 +1,133 @@
+{
+ "note": "Crater: what one sees first on the phone in the preview 2d32f52e, eight beaches",
+ "jobs": [
+  {
+   "build": "5f21d7ecd9668b3b67e266d060ce047dc4340e58",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-02T12:00",
+   "name": "bord",
+   "route": "bordeira",
+   "out": "open/bord.png",
+   "film": {
+    "frames": 32,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "5f21d7ecd9668b3b67e266d060ce047dc4340e58",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-02T12:00",
+   "name": "arr",
+   "route": "arrifana",
+   "out": "open/arr.png",
+   "film": {
+    "frames": 32,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "5f21d7ecd9668b3b67e266d060ce047dc4340e58",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-02T12:00",
+   "name": "ama",
+   "route": "amado",
+   "out": "open/ama.png",
+   "film": {
+    "frames": 32,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "5f21d7ecd9668b3b67e266d060ce047dc4340e58",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-02T15:00",
+   "name": "ton",
+   "route": "tonel",
+   "out": "open/ton.png",
+   "film": {
+    "frames": 32,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "5f21d7ecd9668b3b67e266d060ce047dc4340e58",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-02T12:00",
+   "name": "cord",
+   "route": "cordoama",
+   "out": "open/cord.png",
+   "film": {
+    "frames": 32,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "5f21d7ecd9668b3b67e266d060ce047dc4340e58",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-02T12:00",
+   "name": "zav",
+   "route": "zavial-point",
+   "out": "open/zav.png",
+   "film": {
+    "frames": 32,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "5f21d7ecd9668b3b67e266d060ce047dc4340e58",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-02T12:00",
+   "name": "meia",
+   "route": "meia-praia",
+   "out": "open/meia.png",
+   "film": {
+    "frames": 32,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "5f21d7ecd9668b3b67e266d060ce047dc4340e58",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 400,
+   "clock": "2027-01-02T12:00",
+   "name": "rocha",
+   "route": "praia-da-rocha",
+   "out": "open/rocha.png",
+   "film": {
+    "frames": 32,
+    "step": 100,
+    "keep": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+[22:52:32] 8 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-open7
+[22:52:32] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[22:52:35] build 5f21d7ecd966 (5f21d7ecd9668b3b67e266d060ce047dc4340e58): page
+[22:52:36] start bord (render 5f21d7ecd966)
+[22:52:36] start arr (render 5f21d7ecd966)
+[22:52:36] start ama (render 5f21d7ecd966)
+[22:52:36] start ton (render 5f21d7ecd966)
+[22:52:36] start cord (render 5f21d7ecd966)
+[22:52:53] done bord 17.1s (1/8)
+[22:52:53] done arr 17.2s (2/8)
+[22:52:53] done cord 17.2s (3/8)
+[22:52:53] done ama 17.3s (4/8)
+[22:52:53] done ton 17.4s (5/8)
+[22:52:54] start meia (render 5f21d7ecd966)
+[22:53:10] done meia 15.6s (6/8)
+[22:53:16] start zav (render 5f21d7ecd966)
+[22:53:36] done zav 19.9s (7/8)
+[22:53:44] start rocha (render 5f21d7ecd966)
+[22:54:04] done rocha 19.6s (8/8)
+[22:54:30] metrics.js: 8 pictures in 23.87 s: /Users/flo/surf-gpu-work/out/0102-crater-open7/metrics.json
+[22:54:38] sheet.js: sheets in 5.8 s
+[22:54:42] lossless.js: 16 pictures (0 as differences) 23.7 -> 9.3 MB (39.1 %), pixels checked, in 4.1 s
+[22:54:42] 8 of 8 ok in 131 s: /Users/flo/surf-gpu-work/out/0102-crater-open7/results.json
