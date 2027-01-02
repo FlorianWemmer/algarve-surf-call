@@ -2369,6 +2369,8 @@ void main() {
       }
       lane.x=ends;
       breaksAt(ends);
+      // Where the tube has shut, the sea has the same shape already, and a piece without white would lie in the white.
+      if(crestAcross(1,weightAcross).x>2.3) { follows.x=1.e5; gl_Position=projectionMatrix*viewMatrix*vec4(ends,0.,-sweptColumn(ends).off,1.); return; }
     }
     crestHere=crestAcross(0,weightAcross); crestSlope=crestAcross(0,slopeAcross);
     if(last) { crestHere.w=0.; crestSlope.w=0.; }
