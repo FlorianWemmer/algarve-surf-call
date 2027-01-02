@@ -1,0 +1,283 @@
+{
+ "note": "Heap and landing white on next5: closed inside, torn ends; mask for the share of water",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "build": "8bcd85bb923919a37d4e55de353b9b75b134e501",
+   "keep": true,
+   "name": "translate-five"
+  },
+  {
+   "type": "translate",
+   "build": "e47313669988a86c164218c89677ba1d15cfd6a9",
+   "keep": true,
+   "name": "translate-mine"
+  },
+  {
+   "type": "translate",
+   "build": "853c0e51374c9a18f896eeb87d9567109a54d931",
+   "keep": true,
+   "name": "translate-mask"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "five-amado-front",
+   "build": "8bcd85bb923919a37d4e55de353b9b75b134e501",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "five/amado-front.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "five-arrifana-beach",
+   "build": "8bcd85bb923919a37d4e55de353b9b75b134e501",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "five/arrifana-beach.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "name": "five-cordoama",
+   "build": "8bcd85bb923919a37d4e55de353b9b75b134e501",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "five/cordoama.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "name": "five-arr191",
+   "build": "8bcd85bb923919a37d4e55de353b9b75b134e501",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "hide": "riders,people",
+   "film": {
+    "frames": 16,
+    "step": 80,
+    "keep": true
+   },
+   "out": "five/arr191.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "five-tonel-side",
+   "build": "8bcd85bb923919a37d4e55de353b9b75b134e501",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "out": "five/tonel-side.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "five-zavial-side",
+   "build": "8bcd85bb923919a37d4e55de353b9b75b134e501",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 60,
+    "keep": true
+   },
+   "out": "five/zavial-side.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "mine-amado-front",
+   "build": "e47313669988a86c164218c89677ba1d15cfd6a9",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "mine/amado-front.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "mine-arrifana-beach",
+   "build": "e47313669988a86c164218c89677ba1d15cfd6a9",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "mine/arrifana-beach.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "name": "mine-cordoama",
+   "build": "e47313669988a86c164218c89677ba1d15cfd6a9",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "mine/cordoama.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "name": "mine-arr191",
+   "build": "e47313669988a86c164218c89677ba1d15cfd6a9",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "hide": "riders,people",
+   "film": {
+    "frames": 16,
+    "step": 80,
+    "keep": true
+   },
+   "out": "mine/arr191.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "mine-tonel-side",
+   "build": "e47313669988a86c164218c89677ba1d15cfd6a9",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "at": 1.2,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 80,
+    "keep": true
+   },
+   "out": "mine/tonel-side.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "mine-zavial-side",
+   "build": "e47313669988a86c164218c89677ba1d15cfd6a9",
+   "route": "zavial-point?h=15&life=1&eye=side",
+   "clock": "2027-01-01T15:00",
+   "at": 1.3,
+   "hide": "riders,people",
+   "film": {
+    "frames": 14,
+    "step": 60,
+    "keep": true
+   },
+   "out": "mine/zavial-side.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "mask-amado-front",
+   "build": "853c0e51374c9a18f896eeb87d9567109a54d931",
+   "route": "amado?h=16&life=1&hold=75,-1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "mask/amado-front.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "name": "mask-arrifana-beach",
+   "build": "853c0e51374c9a18f896eeb87d9567109a54d931",
+   "route": "arrifana?h=11&life=1&hold=93,1&eye=beach",
+   "clock": "2026-12-31T11:00",
+   "at": 3.0,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "mask/arrifana-beach.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "name": "mask-cordoama",
+   "build": "853c0e51374c9a18f896eeb87d9567109a54d931",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,14,20,0.6,-8,50",
+   "clock": "2026-12-31T11:00",
+   "at": 2.9,
+   "hide": "riders,people",
+   "film": {
+    "frames": 24,
+    "step": 100,
+    "keep": true
+   },
+   "out": "mask/cordoama.png"
+  },
+  {
+   "size": "1440x900",
+   "dpr": 1,
+   "name": "mask-arr191",
+   "build": "853c0e51374c9a18f896eeb87d9567109a54d931",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.2,18,20,0.6,-2,46",
+   "clock": "2026-12-31T11:00",
+   "at": 4.6,
+   "hide": "riders,people",
+   "film": {
+    "frames": 16,
+    "step": 80,
+    "keep": true
+   },
+   "out": "mask/arr191.png"
+  }
+ ]
+}
