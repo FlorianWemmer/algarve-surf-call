@@ -1107,6 +1107,38 @@ function blendRollers(heights,rollers) {
     for (let i=0;i<profileSize;i++) rollers[at+4*i]=Math.round(line[i]);
   }
 }
+// Where each of the four sizes of the first page first breaks, its roller past half, in metres inside the full set's
+// break (or where the water ends), kept in half metres in the last row of the heights, which nothing else reads.
+// rollerAt() reads each of the two sizes a wave lies between where it stands against its own break.
+function breakLeads(heights,rollers) {
+  const leads=new Float32Array(4*profileSize);
+  for (let i=0;i<profileSize;i++) {
+    const at=[0,1,2,3].map(band=>{
+      for (let j=0;j<profileSize;j++) {
+        const k=4*(j*profileSize+i)+band, share=rollers[k];
+        if (!heights[k]) return shoreStep*j;
+        if (share>=127.5) return j ? shoreStep*(j-1+(127.5-rollers[k-4*profileSize])/(share-rollers[k-4*profileSize])) : 0;
+      }
+      return shoreStep*(profileSize-1);
+    });
+    for (let band=0;band<4;band++) leads[4*i+band]=Math.max(0,at[band]-at[3]);
+  }
+  // Along the beach as the rollers themselves (blendRollers()): where the first crossing jumps from one transect to the
+  // next (up to 50 m at Zavial), a break line would step along the crest.
+  const line=new Float32Array(profileSize), next=new Float32Array(profileSize);
+  for (let band=0;band<4;band++) {
+    for (let i=0;i<profileSize;i++) line[i]=leads[4*i+band];
+    for (let pass=0;pass<2;pass++) {
+      for (let i=0;i<profileSize;i++) {
+        let sum=0, wet=0;
+        for (let j=Math.max(0,i-3);j<=Math.min(profileSize-1,i+3);j++) if (heights[4*j+band]) { sum+=line[j]; wet++; }
+        next[i]=wet ? sum/wet : line[i];
+      }
+      line.set(next);
+    }
+    for (let i=0;i<profileSize;i++) heights[2*profileBytes+4*i+band]=Math.min(255,Math.round(2*line[i]));
+  }
+}
 const fillProfiles=(...sea)=>complete(traceProfiles(...sea));
 function* traceProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,edge,k=0) {
   const a=spot.facing*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
@@ -1173,6 +1205,7 @@ function* traceProfiles(spot,offset,width,arc,tide,face,closing,heights,rollers,
   }
   yield;
   blendRollers(heights,rollers);
+  breakLeads(heights,rollers);
   // Skip discontinuous transects rather than drawing a line across a headland.
   let previous=null;
   for (let i=0;i<edge.length;i+=4) {
@@ -1436,6 +1469,23 @@ float waveSeed(float m,float salt){ return permute289(permute289(mod(floor(m/6.2
 // The wave of the last throw solved (jetSection()), for its patterns in receiverAt().
 float jetWave=0.;
 float compression(float dz) { return 1.-smoothstep(.32,.80,dz/.05); }
+// The share of a wave breaking, band 1 to 4 of the first page's sizes (a quarter to the full set): each of the two
+// sizes it lies between read where it stands against its own break (breakLeads() in JS), so that it breaks once,
+// between their places, and then runs in as a bore (Dally, Dean & Dalrymple 1985). Both read at the same row were two
+// breaks: partly white where the larger size breaks, the face standing up again, and a second break where the smaller
+// does (Florian, 1 Jan 2027; 26 to 38 of 75 sizes at Arrifana, Amado and Tonel). Seaward of its own break a size
+// is not breaking yet; there the first row holds only the share of the first cell, as for the full set.
+float rollerAt(float x,float distance,float band,vec4 here){
+  float u=.5+x/${(profileSize*lateralStep).toFixed(1)}, lo=floor(band);
+  vec4 w=bandWeights(band), lead=127.5*texture2D(profileHeight,vec2(u,1.-.5/${profileRows.toFixed(1)}));
+  vec4 a=vec4(equal(vec4(1.,2.,3.,4.),vec4(lo))), b=vec4(equal(vec4(1.,2.,3.,4.),vec4(lo+1.)));
+  float own=dot(lead,w), fromA=distance-own+dot(lead,a), fromB=distance-own+dot(lead,b);
+  // A size read further in than it stands keeps at least its share here: near the sand the row it reads is dry.
+  return dot(max(texture2D(profileRoller,vec2(u,(.5+clamp(fromA/${shoreStep.toFixed(1)},0.,${(profileSize-1).toFixed(1)}))/${profileRows.toFixed(1)})),here*step(distance+.01,fromA)),w*a)
+           *mix(1.,step(0.,fromA),smoothstep(0.,2.,distance-fromA))
+        +dot(max(texture2D(profileRoller,vec2(u,(.5+clamp(fromB/${shoreStep.toFixed(1)},0.,${(profileSize-1).toFixed(1)}))/${profileRows.toFixed(1)})),here*step(distance+.01,fromB)),w*b)
+           *mix(1.,step(0.,fromB),smoothstep(0.,2.,distance-fromB));
+}
 vec4 sampleProfile(float x,float distance,float group,float offshore){
   // Clamp within each texture page so offshore samples never read
   // the final, dry row of the preceding page.
@@ -1445,7 +1495,7 @@ vec4 sampleProfile(float x,float distance,float group,float offshore){
   vec4 heightBands=texture2D(profileHeight,uvBed);
   float attenuation=1.5*dot(heightBands,weights);
   vec4 rollers=texture2D(profileRoller,uvBed);
-  float activeRoller=dot(rollers,weights);
+  float activeRoller=rollerAt(x,distance,clamp(4.*group,1.,4.),rollers);
   if(group>1.){
     vec2 uv=uvBed+vec2(0.,${profileSize.toFixed(1)}/${profileRows.toFixed(1)});
     float high=min(4.,16.*(group-1.));
@@ -1549,7 +1599,12 @@ vec3 unfolded(vec3 base, float time, vec2 cell, out vec4 crest,out float H,out f
   // Where the white water has died down and the wave breaks again further in, on an inner bar or on the
   // sand, it breaks as the slope there makes it, whatever it did on the bank (below).
   float fresh=0.;
-  if(inside>0. && db<-8.) fresh=smoothstep(.05,.35,activeRoller-beach*profileBand(profileRoller,x,bank-d-3.,group));
+  if(inside>0. && db<-8.){
+    float before=bank-d-3., high=clamp(16.*(group-1.),0.,4.);
+    vec2 uv=vec2(.5+x/${(profileSize*lateralStep).toFixed(1)},(.5+clamp(before/${shoreStep.toFixed(1)},0.,${(profileSize-1).toFixed(1)}))/${profileRows.toFixed(1)});
+    fresh=smoothstep(.05,.35,activeRoller-beach*(max(0.,1.-high)*rollerAt(x,before,clamp(4.*group,1.,4.),texture2D(profileRoller,uv))
+      +dot(texture2D(profileRoller,uv+vec2(0.,${profileSize.toFixed(1)}/${profileRows.toFixed(1)})),bandWeights(high))));
+  }
   float breaking=activeRoller*smoothstep(-12.,0.,db)*(1.-smoothstep(0.,7.,db));
   float peak = cos(phase), slope = sin(phase);
   float toBank=bank-d+slope/(k*max(.38,incidence.y)), run=max(0.,toBank);
