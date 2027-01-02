@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T01:03:30Z",
+ "updated": "2027-01-02T01:04:03Z",
  "disk_free_gb": 125,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-01T22:57:16Z",
-   "beat": "2027-01-02T01:03:30Z",
+   "beat": "2027-01-02T01:04:03Z",
    "free_gb": 125,
-   "gpu_now": 70,
-   "gpu_10min": 55,
+   "gpu_now": 72,
+   "gpu_10min": 56,
    "hold": null
   }
  ],
@@ -28,7 +28,7 @@
    "id": "000-0053-aerial-foot",
    "since": "2027-01-02T00:55:25Z",
    "stage": "pictures",
-   "done": 93,
+   "done": 115,
    "total": 120,
    "large": true,
    "exclusive": false,
