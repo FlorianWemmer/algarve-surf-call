@@ -2,23 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T14:31:59Z",
+ "beat": "2027-01-02T14:32:38Z",
  "free_gb": 198,
  "gpu_now": 0,
- "gpu_10min": 18,
+ "gpu_10min": 14,
  "hold": null,
- "running": [
+ "running": [],
+ "uploading": [
   {
    "id": "000-gate-fc66d7659c",
-   "since": "2027-01-02T14:31:23Z",
-   "stage": "gate",
-   "done": 0,
-   "total": 0,
-   "large": false,
-   "exclusive": true
-  }
- ],
- "uploading": [
+   "up": 0,
+   "parts": 1
+  },
   {
    "id": "0102-crater-body3",
    "up": 20,
