@@ -4228,6 +4228,69 @@ function* refineCliffs(vertices,indices,step,n,samples,fine,schist) {
   }
 }
 
+// Insert broken beds into steep dry faces. Each group shares a dip, but adjacent
+// layers retreat by different amounts. Keep the original surface behind the joints.
+function* fracturedRock(v,ix,streets,fine,slate,amado,s,c) {
+  const random=seeded(1987), end=ix.length, reserved=new Set();
+  const cell=(x,z)=>Math.floor(x/8)*1024+Math.floor(z/8);
+  for (const {rows,half} of streets?.roads ?? []) for (const row of rows) {
+    if (!row.ok) continue;
+    const r=Math.ceil((half+row.edge+4)/8);
+    for(let a=-r;a<=r;a++) for(let b=-r;b<=r;b++) reserved.add(cell(row.x,row.z)+1024*a+b);
+  }
+  for(let i=0;i<end;i+=3) {
+    if(i%6000===0) yield;
+    const a=ix[i]*3,b=ix[i+1]*3,d=ix[i+2]*3;
+    const y=(v[a+1]+v[b+1]+v[d+1])/3;
+    if(y<4.8) continue;
+    const x=(v[a]+v[b]+v[d])/3,z=(v[a+2]+v[b+2]+v[d+2])/3;
+    const range=x*x+(z+29)**2;
+    if(range>(fine ? 560**2 : 360**2) || reserved.has(cell(x,z))) continue;
+    const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2];
+    const wx=v[d]-v[a],wy=v[d+1]-v[a+1],wz=v[d+2]-v[a+2];
+    const nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;
+    const wall=Math.sqrt(nx*nx+nz*nz);
+    // Sample by projected wall area, independent of the survey's triangle density.
+    if(wall<=1.12*ny || ny<0 || random()*(fine ? 48 : 145)*(1+range/80000)>wall) continue;
+    const length=Math.sqrt(wall*wall+ny*ny), tx=nz/wall,tz=-nx/wall;
+    const schist=amado ? Math.min(1,Math.max(0,(s*x+c*(z+29)-160)/140)) : slate;
+    // Follow the same bedding direction as rockLayers in the material.
+    const dip=-(.09+.75*schist)*tx-(.035-.52*schist)*tz;
+    const width=(1.15+2.1*random())/(1+Math.abs(dip)), depth=.28+.67*random();
+    const beds=fine ? 2+Math.floor(3*random()) : 2, rise=(1.2+1.3*random())/beds;
+    // The centre of the group cuts the original triangle. Overlap neighbours at
+    // their roots, stepping back into the face at both ends of the fracture.
+    const lean=random()-.5;
+    for(let k=0;k<beds;k++) {
+      const half=width*(.66+.34*random()), centre=(k+.5-beds*.5)*rise;
+      const ledge=depth*(.4+.6*random()), split=.6*random()-.3;
+      const rim=[], root=[];
+      for(const [u,h] of [[-1,-.55],[split,-1],[.87,-.8],[1,.25],[split+.18,1],[-.85,.83]]) {
+        const across=half*u+centre*lean;
+        // Local axes along the contour, up the wall and out of the face.
+        const point=(riseOffset,t)=>{
+          const up=centre+riseOffset+dip*across;
+          return [x+tx*across+(tz*ny*up+t*nx)/length,
+                  y+(wall*up+t*ny)/length,
+                  z+tz*across+(-tx*ny*up+t*nz)/length];
+        };
+        rim.push(point(h*rise*.49,ledge*(1.08-1.25*Math.abs(u)+.33*(random()-.5))));
+        root.push(point(h*rise*.72,-depth));
+      }
+      // Separate vertices for the joint faces so the normal breaks at each lip.
+      const start=v.length/3;
+      for(const p of rim) v.push(...p);
+      // Split along the projecting crest, leaving two chipped wings.
+      ix.push(start,start+1,start+4,start,start+4,start+5,start+1,start+2,start+3,start+1,start+3,start+4);
+      for(let j=0;j<6;j++) {
+        const next=(j+1)%6, p=v.length/3;
+        v.push(...root[j],...root[next],...rim[next],...rim[j]);
+        ix.push(p,p+1,p+2,p,p+2,p+3);
+      }
+    }
+  }
+}
+
 // Returns height(x,z), the top of the mesh there or -Infinity. step is the cell size of its index: the triangles of all
 // cells lie one after another in `lists`, those of cell k from starts[k] to starts[k+1].
 function* indexHeights(geometry,step) {
@@ -5237,7 +5300,10 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
     streets={roads:yield* roadRows(mapped.ways,bare,mapped.town),town:mapped.town,open:mapped.open,size:fine ? 1.7 : 2.6};
     yield* gradeRoads(vertices,indices,streets.roads,streets.size);
   }
-  const stackStart=vertices.length/3, firstRockIndex=indices.length;
+  const slate={arrifana:1,'arrifana-point':1,'vale-figueira':1,cordoama:1,castelejo:1,'ponta-ruiva':.7}[spot.id] ?? 0;
+  const stackStart=vertices.length/3;
+  yield* fracturedRock(vertices,indices,streets,fine,slate,spot.id==='amado',s,c);
+  const firstRockIndex=indices.length;
   for (const {outline,east,north,height,foot,isLion,needle,grid} of stacks) {
     if (grid) {
       surveyedStack(vertices,indices,grid,(x,h,y)=>vertices.push(c*x-s*y,h,-29-s*x-c*y));
@@ -5354,7 +5420,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
     side:T.DoubleSide, uniforms:{grain:{value:grain},rockTile,rockSlope,foamTile,tide,sunDir,directSun,groundDepth,groundVP,bedFrame,clock,omega,k,face,incidence,slopeTile,skySun,windVelocity,cloudBias,shoreMatrix,shoreWeight,shoreMirror,ortho:{value:null},mapped:{value:0},finely:{value:0},sceneTint,
       foreshore:{value:survey.foreshore[spot.id]},recentHigh:{value:0},photoSun:{value:flown},
       figures:{value:Array.from({length:beachCapacity},()=>new T.Vector4(0,0,0,0))},
-      slate:{value:{arrifana:1,'arrifana-point':1,'vale-figueira':1,cordoama:1,castelejo:1,'ponta-ruiva':.7}[spot.id] ?? 0},
+      slate:{value:slate},
       amado:{value:spot.id==='amado' ? 1 : 0},
       beliche:{value:spot.id==='beliche' ? 1 : 0},
       zavial:{value:spot.id.startsWith('zavial') ? 1 : 0}},
@@ -5528,7 +5594,8 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         vec3 around=texture2D(ortho,.5+en/1600.,4.6).rgb/flown;
         pictured*=mix(smoothstep(.20,.46,dot(around,vec3(.30,.59,.11))),1.,smoothstep(.74,.92,up));
         cover=mix(cover,max(cover,.72*photoTone(around)),(1.-smoothstep(.74,.92,up))*landPhoto);
-        float steepFace=landPhoto*(1.-smoothstep(.50,.64,up));
+        // Use the aerial image for ground cover. On walls its shadows stretch across the strata.
+        float steepFace=landPhoto*(1.-smoothstep(.73,.90,up));
         cover=mix(cover,photoTone(around),steepFace);
         pictured*=1.-steepFace;
         float canopy=.44*macro.r+.35*ledge.b+.21*chips.b;
@@ -5685,7 +5752,7 @@ function* headlands(T, spot, grain, reef, {rockBed,tide,sunDir,directSun,groundD
         shown*=1.+smoothstep(.55,.85,up)*(.34*litter+(.20+.30*leafy)*tufts);
         shown*=1.+close*(.20*(grit.g-.5)+.30*(chips.b-.5)+1.1*leafy*(texture2D(foamTile,bed.xz*.31).g-.5)+(1.-leafy)*(1.-smoothstep(.66,.95,up))*(.85*(bed3.y-.45)+.22*(bed3.x-1.6)));
         colour=mix(colour,shown,.96*pictured)*mix(1.,speckle,earth);
-        float growth=landPhoto*smoothstep(1.7,2.9,bed.y)*smoothstep(.62,.80,up)*(1.-smoothstep(.52,.74,dot(cover,vec3(.3,.59,.11))))
+        float growth=landPhoto*smoothstep(1.7,2.9,bed.y)*smoothstep(.74,.87,up)*(1.-smoothstep(.52,.74,dot(cover,vec3(.3,.59,.11))))
           *(1.-smoothstep(500.,780.,eyeRange))*step(0.,cameraPosition.y);
         #ifdef LOCAL_ROADS
           growth*=1.-lot.a;

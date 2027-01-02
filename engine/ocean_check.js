@@ -609,6 +609,32 @@ for (let t=0;t<cycle;t+=.7) {
 }
 assert.equal(boxesTouch({x:0,z:0,yaw:0,kind:0},{x:1.9,z:0,yaw:0,kind:0},0),false);
 assert.equal(boxesTouch({x:0,z:0,yaw:0,kind:0},{x:1.9,z:0,yaw:.6,kind:0},0),true);
+// Broken beds must leave the measured surface, the waterline and road cuttings alone.
+{
+  const road={roads:[{half:3,rows:[{ok:true,x:0,z:0,edge:1}]}]};
+  function face(fine,streets=null,y=18,slope=2) {
+    const posts=[-12,y-6*slope,6,12,y-6*slope,6,0,y+12*slope,-12];
+    const xyz=posts.slice(), tri=[0,1,2];
+    complete(page.fracturedRock(xyz,tri,streets,fine,1,false,0,1));
+    assert.deepEqual(xyz.slice(0,9),posts);
+    assert.deepEqual(tri.slice(0,3),[0,1,2]);
+    for(let i=3;i<tri.length;i+=3) {
+      const [a,b,c]=tri.slice(i,i+3).map(k=>3*k);
+      const u=xyz[b]-xyz[a], v=xyz[b+1]-xyz[a+1], w=xyz[b+2]-xyz[a+2];
+      const x=xyz[c]-xyz[a], y=xyz[c+1]-xyz[a+1], z=xyz[c+2]-xyz[a+2];
+      assert.ok(Math.hypot(v*z-w*y,w*x-u*z,u*y-v*x)>1e-6);
+    }
+    return xyz.slice(9);
+  }
+  for(const fine of [false,true]) {
+    const beds=face(fine);
+    assert.ok(beds.length>0 && beds.every(Number.isFinite));
+    assert.deepEqual(beds,face(fine));
+    assert.equal(face(fine,road).length,0);
+    assert.equal(face(fine,null,1).length,0);
+    assert.equal(face(fine,null,18,0).length,0);
+  }
+}
 // A road on a slope is cut in
 {
   const xyz=[], tri=[], n=9, slope=.7;
