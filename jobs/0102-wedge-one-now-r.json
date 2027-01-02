@@ -1,0 +1,35 @@
+{
+ "note": "One-body score, now 5c497972: nine films at real speed, 15 cuts, six pictures, parts rocha",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "5c497972fabf07200207e45f844ee91042f40bd3",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-eye",
+   "build": "811908e8d0ee9b3c48a38cbba380143e25af2024",
+   "keep": true
+  },
+  {
+   "build": "811908e8d0ee9b3c48a38cbba380143e25af2024",
+   "name": "rocha-side",
+   "route": "praia-da-rocha?h=12&life=1&eye=side",
+   "clock": "2026-12-31T12:00",
+   "at": -0.4,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 88,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/now/rocha-side.png"
+  }
+ ]
+}
