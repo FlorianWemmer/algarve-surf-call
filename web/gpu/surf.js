@@ -300,6 +300,20 @@ fn stream(p:vec2f)->f32{
   let uv=(vec2f(id.xy)+.5)/sea.size.xy;
   let p=sea.frame.xy+(uv-.5)*sea.frame.zw;
   let w=textureSampleLevel(waves,soft,uv,0.);
+  let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
+  let clump=lattice(vec2f(p.x*.42,p.y*.30-1.9*sea.time.x))*.6+lattice(vec2f(p.x*1.3+7.,p.y*.9-2.3*sea.time.x))*.4;
+  // The forecast wave lets go in straight sections with an even front. Real ones lean and overlap, and lobes
+  // run ahead, longer on a higher wave.
+  let lean=vec2f(9.*(lattice(vec2f(p.x*.11,p.y*.13+.35*sea.time.x))-.5+.45*(lattice(p*.41+31.)-.5)),-4.*min(1.5,sea.wind.z)*(clump-.3));
+  let born=max(w.y*smoothstep(.2,.9,w.y),textureSampleLevel(waves,soft,uv+lean/sea.frame.zw,0.).y);
+  // Much of the field is bare water, with no foam or bubbles near enough to drift in.
+  let next=.9/sea.size.xy;
+  let near=textureSampleLevel(before,soft,uv+next,0.)+textureSampleLevel(before,soft,uv-next,0.)
+    +textureSampleLevel(before,soft,uv+next*vec2f(1.,-1.),0.)+textureSampleLevel(before,soft,uv-next*vec2f(1.,-1.),0.);
+  if(dt<.1 && born+drops<=0. && near.x+near.y+.25*near.w<.001){
+    textureStore(after,vec2i(id.xy),vec4f(0.,0.,min(60.,.25*near.z+dt),0.));
+    return;
+  }
   let e=.35;
   let turn=vec2f(stream(p+vec2f(0.,e))-stream(p-vec2f(0.,e)),stream(p-vec2f(e,0.))-stream(p+vec2f(e,0.)))/(2.*e);
   let here=textureSampleLevel(before,soft,uv,0.);
@@ -313,12 +327,6 @@ fn stream(p:vec2f)->f32{
   let held=opening(p);
   let life=sea.lip.w*mix(1.,2.5,smoothstep(.05,.5,lace))*mix(RULE.x,RULE.y,held);
   lace*=exp(-dt/life);
-  let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
-  let clump=lattice(vec2f(p.x*.42,p.y*.30-1.9*sea.time.x))*.6+lattice(vec2f(p.x*1.3+7.,p.y*.9-2.3*sea.time.x))*.4;
-  // The forecast wave lets go in straight sections with an even front. Real ones lean and overlap, and lobes
-  // run ahead, longer on a higher wave.
-  let lean=vec2f(9.*(lattice(vec2f(p.x*.11,p.y*.13+.35*sea.time.x))-.5+.45*(lattice(p*.41+31.)-.5)),-4.*min(1.5,sea.wind.z)*(clump-.3));
-  let born=max(w.y*smoothstep(.2,.9,w.y),textureSampleLevel(waves,soft,uv+lean/sea.frame.zw,0.).y);
   // White builds within about .15 s, as long as a few centimetres of dense bubbles take to turn white, never at once.
   // It is born where the roller turns, on the side that still rises. Behind the crest it only drains.
   let birth=born*smoothstep(-.15,.55,clump+born-.45)*smoothstep(-.7,-.05,w.w);
@@ -609,7 +617,7 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
     fill(dt);
     renderer.send(sea,block);
     const waves=renderer.picture(maps.waves.texture), lip=renderer.picture(maps.lip.texture), edge=renderer.picture(maps.sweptPlaces), crests=renderer.picture(maps.crestColumns);
-    const cuts=throwing && sheet.cut(dt), pass=renderer.recording().beginComputePass();
+    const cuts=throwing && sheet.cut(dt), pass=renderer.computing();
     if (throwing) {
       sheet.advance(pass,cuts,shown);
       const nodes=sheet.nodes();
@@ -620,7 +628,6 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
       }
     }
     run(pass,drift,once('d'+turn+waves.id,()=>group(drifting,sea,views[turn],landed,waves.view,views[1-turn],soft)),...overField);
-    pass.end();
     turn=1-turn;
   }
   // At an opening, after a jump or at another beach: the field as the waves of the last minutes left it, then its
@@ -637,9 +644,8 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
     renderer.send(bend,bow);
     fill(0);
     renderer.send(sea,block);
-    const remembered=renderer.picture(maps.memory.texture()), pass=renderer.recording().beginComputePass();
+    const remembered=renderer.picture(maps.memory.texture()), pass=renderer.computing();
     run(pass,seed,once('s'+turn+remembered.id,()=>group(seeding,sea,remembered.view,soft,views[turn],bend)),...overField);
-    pass.end();
     // Sent off in parts, so that the graphics card begins while the rest is still being recorded.
     renderer.flush();
     for (let t=WARM;t>1.4;t-=coarse) { uniforms.clock.value=now-t; advance(coarse,false); }

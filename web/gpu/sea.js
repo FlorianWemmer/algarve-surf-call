@@ -19,7 +19,6 @@ struct Wind{to:vec2f,speed:f32,clock:f32};
 @group(0) @binding(0) var<uniform> wind:Wind;
 @group(0) @binding(1) var<storage,read_write> waves:array<vec4f>;
 @group(0) @binding(2) var slopes:texture_storage_2d_array<rgba16float,write>;
-@group(0) @binding(3) var heights:texture_storage_2d_array<rgba16float,write>;
 const N=${n}u; const BITS=${Math.log2(n)}u; const TAU=6.28318530718;
 const LENGTH=vec4f(${PATCHES.map(l=>l.toFixed(1)).join()});
 // Two independent numbers with a normal distribution for each wave.
@@ -95,8 +94,8 @@ fn reversed(i:u32)->u32{return reverseBits(i)>>(32u-BITS);}
   waves[base+2u*j]=line[2u*j]; waves[base+2u*j+1u]=line[2u*j+1u];
 }
 fn keep(p:vec2u,patch_:u32,v:vec4f){
-  textureStore(slopes,p,patch_,vec4f(v.y,v.z,v.y*v.y+v.z*v.z,0.));
-  if(patch_<2u){textureStore(heights,p,patch_,vec4f(v.x,0.,0.,0.));}
+  // Averaged over an area, the squared slope keeps the roughness that a distant pixel can no longer resolve.
+  textureStore(slopes,p,patch_,vec4f(v.y,v.z,v.y*v.y+v.z*v.z,v.x));
 }
 @compute @workgroup_size(N/2u) fn columns(@builtin(local_invocation_id) l:vec3u,@builtin(workgroup_id) g:vec3u){
   let base=g.z*N*N+g.x; let j=l.x;
@@ -105,31 +104,15 @@ fn keep(p:vec2u,patch_:u32,v:vec4f){
   transform(j);
   keep(vec2u(g.x,2u*j),g.z,line[2u*j]); keep(vec2u(g.x,2u*j+1u),g.z,line[2u*j+1u]);
 }`;
-// Each level averages four cells of the one above. For the squared slope that keeps the roughness which a distant pixel
-// can no longer resolve.
-const SHRINK=`
-@group(0) @binding(0) var above:texture_2d_array<f32>;
-@group(0) @binding(1) var below:texture_storage_2d_array<rgba16float,write>;
-@compute @workgroup_size(8,8) fn shrink(@builtin(global_invocation_id) id:vec3u){
-  if(any(id.xy>=textureDimensions(below))){return;}
-  let p=id.xy*2u; let i=id.z;
-  textureStore(below,id.xy,i,.25*(textureLoad(above,p,i,0)+textureLoad(above,p+vec2u(1u,0u),i,0)+textureLoad(above,p+vec2u(0u,1u),i,0)+textureLoad(above,p+vec2u(1u,1u),i,0)));
-}`;
 
 export function createSea(T,renderer,{uniforms,fine}) {
-  const {device,layout,group,shader,compute}=renderer, n=fine ? 256 : 128, levels=1+Math.log2(n), U=GPUBufferUsage, X=GPUTextureUsage;
+  const {device,layout,group,shader,compute}=renderer, n=fine ? 256 : 128, U=GPUBufferUsage, X=GPUTextureUsage;
   const wind=device.createBuffer({size:16,usage:U.UNIFORM|U.COPY_DST}), waves=device.createBuffer({size:16*4*n*n,usage:U.STORAGE});
-  const wrapping={wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,magFilter:T.LinearFilter,minFilter:T.LinearMipmapLinearFilter,anisotropy:fine ? 8 : 4};
-  const [slopes,heights]=[['seaSlope',4],['seaHeight',2]].map(([name,layers])=>{
-    const gpu=device.createTexture({size:[n,n,layers],format:'rgba16float',mipLevelCount:levels,usage:X.STORAGE_BINDING|X.TEXTURE_BINDING});
-    uniforms[name].value=renderer.adopt(gpu,wrapping,'2d-array');
-    return gpu;
-  });
-  const level=(t,baseMipLevel)=>t.createView({dimension:'2d-array',baseMipLevel,mipLevelCount:1});
-  const sums=layout('usgg'), module=shader(code(n)), [evolve,rows,columns]=['evolve','rows','columns'].map(entry=>compute(module,entry,sums));
-  const all=group(sums,wind,waves,level(slopes,0),level(heights,0));
-  const halving=layout('ag'), shrink=compute(shader(SHRINK),'shrink',halving);
-  const steps=[slopes,heights].flatMap(t=>Array.from({length:levels-1},(_,i)=>[group(halving,level(t,i),level(t,i+1)),Math.max(1,n>>i>>4),t.depthOrArrayLayers]));
+  // Slope along x and z, its square, and the height.
+  const gpu=device.createTexture({size:[n,n,4],format:'rgba16float',mipLevelCount:1+Math.log2(n),usage:X.STORAGE_BINDING|X.TEXTURE_BINDING});
+  uniforms.seaSlope.value=uniforms.seaHeight.value=renderer.adopt(gpu,{wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,magFilter:T.LinearFilter,minFilter:T.LinearMipmapLinearFilter,anisotropy:fine ? 8 : 4},'2d-array');
+  const sums=layout('usg'), module=shader(code(n)), steps=['evolve','rows','columns'].map(entry=>compute(module,entry,sums));
+  const all=group(sums,wind,waves,gpu.createView({dimension:'2d-array',mipLevelCount:1}));
   const now=new Float32Array(4);
   let last=null;
   return {update() {
@@ -137,13 +120,11 @@ export function createSea(T,renderer,{uniforms,fine}) {
     if (last?.x===x && last.y===y && last.clock===clock) return;
     last={x,y,clock};
     now.set(speed>.05 ? [x/speed,y/speed,speed,clock] : [0,1,speed,clock]);
-    renderer.send(wind,now);
-    const pass=renderer.recording().beginComputePass();
-    const run=({gpu},bound,...size)=>{ pass.setPipeline(gpu); pass.setBindGroup(0,bound); pass.dispatchWorkgroups(...size); };
-    run(evolve,all,n/8,n/8,4);
-    run(rows,all,n,1,4);
-    run(columns,all,n,1,4);
-    for (const [bound,size,layers] of steps) run(shrink,bound,size,size,layers);
-    pass.end();
+    // Once for a picture, so the queue will do. send() would end the compute pass that surf.js left open.
+    device.queue.writeBuffer(wind,0,now);
+    const pass=renderer.computing();
+    pass.setBindGroup(0,all);
+    steps.forEach(({gpu:step},i)=>{ pass.setPipeline(step); pass.dispatchWorkgroups(...i ? [n,1,4] : [n/8,n/8,4]); });
+    renderer.shrink(gpu);
   }};
 }

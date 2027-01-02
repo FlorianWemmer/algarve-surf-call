@@ -17,7 +17,7 @@ from replay import ROOT, archived_page
 
 HERE = Path(__file__).resolve().parent
 # Textures read cell by cell, depth and full floats. WebGPU cannot filter them.
-DEPTHS = {"shoreDepth", "depths", "lipPlaces", "lipNormals", "lipWaters", "lipAbove", "footing"}
+DEPTHS = {"shoreDepth", "depths", "lipPlaces", "lipNormals", "lipWaters", "lipAbove", "footing", "light"}
 # Of those, the ones read by stages that also read pictures with a smooth sampler.
 CELLS = {"thrownColumns", "crestColumns", "drawnPlaces", "tracedPlaces", "metPlaces", "sweptPlaces", "sweptLight"}
 DEPTHS |= CELLS

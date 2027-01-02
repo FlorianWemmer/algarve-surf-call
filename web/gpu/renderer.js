@@ -58,6 +58,26 @@ struct V{@builtin(position) at:vec4f,@location(0) uv:vec2f};
 // Level by level a picture keeps its rows, on the canvas the first row is the top.
 @fragment fn half(p:V)->@location(0) vec4f{return textureSampleLevel(source,soft,vec2f(p.uv.x,1.-p.uv.y),0.);}
 @fragment fn turn(p:V)->@location(0) vec4f{return textureLoad(source,vec2i(vec2f(textureDimensions(source))*p.uv),0);}`;
+// The next smaller copies of a picture, up to four at once: a group of 8 x 8 begins with 16 x 16 pixels, and each copy
+// averages four pixels of the one before.
+const SHRINK=(format,count)=>`
+@group(0) @binding(0) var above:texture_2d_array<f32>;
+@group(0) @binding(1) var soft:sampler;
+${Array.from({length:count},(_,i)=>`@group(0) @binding(${i+2}) var copy${i}:texture_storage_2d_array<${format},write>;`).join('\n')}
+var<workgroup> cells:array<vec4f,64>;
+@compute @workgroup_size(8,8) fn shrink(@builtin(global_invocation_id) id:vec3u,@builtin(local_invocation_index) i:u32){
+  let layer=id.z;
+  // Read where four pixels meet.
+  var mean=textureSampleLevel(above,soft,vec2f(2u*id.xy+1u)/vec2f(textureDimensions(above)),layer,0.);
+  cells[i]=mean;
+  textureStore(copy0,id.xy,layer,mean);
+${Array.from({length:count-1},(_,i)=>`  workgroupBarrier();
+  if(all(id.xy%${2<<i}u==vec2u(0u))){
+    mean=.25*(mean+cells[i+${1<<i}u]+cells[i+${8<<i}u]+cells[i+${9<<i}u]);
+    cells[i]=mean;
+    textureStore(copy${i+1},id.xy/${2<<i}u,layer,mean);
+  }`).join('\n')}
+}`;
 // Every second pixel of every second row. What reads the depth is soft and needs no more.
 const NEAREST_DEPTH=`
 @group(0) @binding(0) var source:texture_depth_multisampled_2d;
@@ -85,16 +105,22 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   // to the queue meanwhile arrives before all of them: whoever changes what an earlier pass reads calls flush() first.
   const ring=device.createBuffer({size:RING,usage:BUFFER.UNIFORM|BUFFER.COPY_DST|BUFFER.COPY_SRC});
   const staging=new ArrayBuffer(RING), F=new Float32Array(staging), I=new Int32Array(staging);
-  let encoder=null, used=0, batch=1, presents=false;
+  let encoder=null, computes=null, used=0, batch=1, presents=false;
   function recording() {
+    computes?.end();
+    computes=null;
     if (!encoder) {
       encoder=device.createCommandEncoder();
       queueMicrotask(()=>{ const shows=presents; if (shows) present(); flush(); if (shows) sent(); });
     }
     return encoder;
   }
+  // The compute pass that is open, or a new one. It ends where anything else is recorded: what follows each other
+  // shares one.
+  const computing=()=>computes??=recording().beginComputePass();
   function flush() {
     if (!encoder) return;
+    recording();
     if (used) queue.writeBuffer(ring,0,staging,0,used);
     queue.submit([encoder.finish()]);
     encoder=null;
@@ -158,8 +184,8 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   }
   // For the simulations: a letter for each binding.
   const KINDS={u:{buffer:{type:'uniform'}},v:{buffer:{type:'uniform',hasDynamicOffset:true,minBindingSize:8}},r:{buffer:{type:'read-only-storage'}},s:{buffer:{type:'storage'}},
-    t:{texture:{}},l:{texture:{sampleType:'unfilterable-float'}},d:{texture:{sampleType:'depth'}},a:{texture:{sampleType:'unfilterable-float',viewDimension:'2d-array'}},p:{sampler:{}},c:{sampler:{type:'comparison'}},
-    h:{storageTexture:{format:'rgba16float'}},f:{storageTexture:{format:'rgba32float'}},g:{storageTexture:{format:'rgba16float',viewDimension:'2d-array'}}};
+    t:{texture:{}},l:{texture:{sampleType:'unfilterable-float'}},d:{texture:{sampleType:'depth'}},p:{sampler:{}},c:{sampler:{type:'comparison'}},
+    h:{storageTexture:{format:'rgba16float'}},f:{storageTexture:{format:'rgba32float'}},b:{texture:{viewDimension:'2d-array'}},g:{storageTexture:{format:'rgba16float',viewDimension:'2d-array'}},i:{storageTexture:{format:'rgba8unorm',viewDimension:'2d-array'}}};
   const layout=(kinds,visibility=STAGE.COMPUTE)=>device.createBindGroupLayout({entries:[...kinds].map((k,binding)=>({binding,visibility,...KINDS[k]}))});
   const group=(layout,...resources)=>device.createBindGroup({layout,entries:resources.map((r,binding)=>({binding,resource:r instanceof GPUBuffer ? {buffer:r} : r}))});
   const only=layout=>device.createPipelineLayout({bindGroupLayouts:[layout]}), shader=code=>device.createShaderModule({code});
@@ -203,11 +229,37 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     pass.draw(3);
     pass.end();
   }
-  const levels=(w,h)=>1+Math.floor(Math.log2(Math.max(w,h))), chains=new WeakMap();
+  const levels=(w,h)=>1+Math.floor(Math.log2(Math.max(w,h)));
   function mipmaps(gpu) {
-    let chain=chains.get(gpu);
-    if (!chain) chains.set(gpu,chain=Array.from({length:gpu.mipLevelCount},(_,i)=>gpu.createView({baseMipLevel:i,mipLevelCount:1})));
+    const chain=Array.from({length:gpu.mipLevelCount},(_,i)=>gpu.createView({baseMipLevel:i,mipLevelCount:1}));
     for (let i=1;i<chain.length;i++) blit('half',chain[i-1],chain[i],gpu.format);
+  }
+  // The same by compute shader, for what changes with every picture: one pass, not one for each level.
+  const shrinkers=new Map(), shrinks=new WeakMap();
+  function shrinker(format,count) {
+    const key=format+count;
+    if (!shrinkers.has(key)) {
+      const bound=layout('bp'+(format==='rgba8unorm' ? 'i' : 'g').repeat(count));
+      shrinkers.set(key,{bound,made:compute(shader(SHRINK(format,count)),'shrink',bound)});
+    }
+    return shrinkers.get(key);
+  }
+  function shrink(gpu) {
+    let steps=shrinks.get(gpu);
+    if (!steps) {
+      const {width,height,mipLevelCount,depthOrArrayLayers}=gpu, level=baseMipLevel=>gpu.createView({dimension:'2d-array',baseMipLevel,mipLevelCount:1});
+      shrinks.set(gpu,steps=[]);
+      for (let from=0;from<mipLevelCount-1;from+=4) {
+        const count=Math.min(4,mipLevelCount-1-from), {bound,made}=shrinker(gpu.format,count);
+        steps.push([made,group(bound,level(from),soft,...Array.from({length:count},(_,i)=>level(from+1+i))),[width,height].map(n=>Math.ceil(Math.max(1,n>>from)/16)),depthOrArrayLayers]);
+      }
+    }
+    const pass=computing();
+    for (const [{gpu:pipeline},bound,size,layers] of steps) {
+      pass.setPipeline(pipeline);
+      pass.setBindGroup(0,bound);
+      pass.dispatchWorkgroups(...size,layers);
+    }
   }
   function forget({target:t}) {
     t.removeEventListener('dispose',forget);
@@ -296,7 +348,8 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
       return gpu;
     };
     if (format) {
-      s.colour=make(format,1,everything,t.texture.generateMipmaps ? levels(width,height) : 1);
+      const copies=t.texture.generateMipmaps ? Math.min(t.texture.copies ?? 8,levels(width,height)-1) : 0;
+      s.colour=make(format,1,everything|(copies && TEXTURE.STORAGE_BINDING),1+copies);
       pictures.set(t.texture,wrapPicture(s.colour));
       s.view=s.colour.createView({mipLevelCount:1});
       if (samples>1) s.many=make(format,samples,TEXTURE.RENDER_ATTACHMENT).createView();
@@ -550,7 +603,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   }
   // A large mesh can say which part of it lies where: g.cells=[{start,count,box}], in triangles' corners or in
   // instances. Only what the camera can see is drawn. g.shifted moves a box to where the shader puts its corners.
-  // With g.nearFirst they come in that order: less is shaded and then painted over.
+  // Cells that follow each other are one draw. With g.nearFirst the nearest come first: less is shaded and then painted over.
   const box=new T.Box3(), walls=new Float64Array(24);
   function seen(g,object) {
     const cells=[], e=object.matrixWorld.elements;
@@ -572,9 +625,9 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
       box.copy(cell.box);
       g.shifted?.(box);
       if (hidden(box)) continue;
-      const last=cells[cells.length-1];
-      if (!g.nearFirst && last && last.start+last.count===cell.start) last.count+=cell.count;
-      else cells.push({start:cell.start,count:cell.count,away:g.nearFirst ? box.applyMatrix4(object.matrixWorld).distanceToPoint(eye) : 0});
+      const last=cells[cells.length-1], away=g.nearFirst ? box.applyMatrix4(object.matrixWorld).distanceToPoint(eye) : 0;
+      if (last && last.start+last.count===cell.start) { last.count+=cell.count; last.away=Math.min(last.away,away); }
+      else cells.push({start:cell.start,count:cell.count,away});
     }
     return g.nearFirst ? cells.sort((a,b)=>a.away-b.away) : cells;
   }
@@ -671,7 +724,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     pass.end();
     if (continues) return;
     if (s.single && keepsDepth) resolveDepth(s);
-    if (s.colour?.mipLevelCount>1) mipmaps(s.colour);
+    if (s.colour?.mipLevelCount>1) shrink(s.colour);
   }
   function show() { presents=true; recording(); }
   function present() {
@@ -688,7 +741,10 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
   const waiting=new WeakMap([[ours,ours]]);
   function compile(root,into=api.main) {
     const found=new Set([ours]), s=shape(into);
-    if (!depthPipeline) ours.push(halfDepth(),blitPipeline('half','rgba8unorm'),blitPipeline('half','rgba16float'),blitPipeline('turn',shown));
+    if (!depthPipeline) {
+      ours.push(halfDepth(),blitPipeline('half','rgba8unorm'),blitPipeline('half','rgba16float'),blitPipeline('turn',shown));
+      for (const format of ['rgba8unorm','rgba16float']) shrinker(format,4);
+    }
     root.traverse(object=>{
       const m=object.material, native=object.native?.prepare(s);
       if (native) { waiting.set(object,native); found.add(object); }
@@ -718,7 +774,7 @@ export function createRenderer(T,canvas,{device,parts,programs}) {
     keepsDepth:true,
     capabilities:{maxTextureSize:device.limits.maxTextureDimension2D},
     render,compile,pour,picture,initTexture:picture,setSize:resize,
-    recording,flush,send,time,made,layout,group,only,shader,compute,
+    recording,computing,shrink,flush,send,time,made,layout,group,only,shader,compute,
     // Show the picture of a render target that is as large as the canvas.
     show(t) { finished=picture(t); show(); },
     // A picture that a compute pass fills, as a texture for the shaders of the scene.
