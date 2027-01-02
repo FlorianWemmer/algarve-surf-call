@@ -1,26 +1,27 @@
 # Render farm
 
-Written 2027-01-02 12:40 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 12:41 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:40 | 184 GB | 82 %, 54 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 11:39 | 12:41 | 183 GB | 84 %, 55 % | working |
 
 ## Running (4)
 
-- **0102-camera-wave3** 20 of 24, pictures, since 12:38, mac-metal-ae13
-- **0102-camera-wave4** 0 of 20, pictures, since 12:39, mac-metal-ae13
+- **0102-camera-wave3** 24 of 24, pictures, since 12:38, mac-metal-ae13
+- **0102-camera-wave4** 6 of 20, pictures, since 12:39, mac-metal-ae13
 - **0102-critic-air** 0 of 18, pictures, since 12:39, mac-metal-ae13
 - **0102-critic-home** 0 of 17, pictures, since 12:39, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (6), in order
 
 1. 0102-foam-edge-trace: 24 pictures, exclusive
 2. 0102-foam-now-films: 9 pictures
 3. 0102-foam-now-stills: 12 pictures
-4. 0102-sealight-t11: 31 pictures
-5. 0102-wedge-eye-try: 9 pictures
+4. 0102-one-sheet-cut1: other
+5. 0102-sealight-t11: 31 pictures
+6. 0102-wedge-eye-try: 9 pictures
 
 ## Pictures going up
 
