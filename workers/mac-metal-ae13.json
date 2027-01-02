@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T11:46:28Z",
- "free_gb": 199,
- "gpu_now": 14,
- "gpu_10min": 53,
+ "beat": "2027-01-02T11:47:03Z",
+ "free_gb": 200,
+ "gpu_now": 12,
+ "gpu_10min": 52,
  "hold": null,
  "running": [
-  {
-   "id": "0102-closeout-check2",
-   "since": "2027-01-02T11:45:25Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-lip-slab5",
    "since": "2027-01-02T11:45:25Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 24,
    "total": 24,
    "large": false,
    "exclusive": false
@@ -39,8 +30,17 @@
    "id": "0102-wedge-judge-main",
    "since": "2027-01-02T11:46:22Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 53,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-farm-time2",
+   "since": "2027-01-02T11:46:31Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 2,
    "large": false,
    "exclusive": false
   }
@@ -60,6 +60,11 @@
    "id": "0102-foam-edge3",
    "up": 0,
    "parts": 2
+  },
+  {
+   "id": "0102-closeout-check2",
+   "up": 0,
+   "parts": 1
   }
  ],
  "upload_trouble": null

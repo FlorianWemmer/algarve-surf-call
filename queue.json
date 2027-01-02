@@ -1,34 +1,24 @@
 {
- "updated": "2027-01-02T11:46:28Z",
- "disk_free_gb": 199,
+ "updated": "2027-01-02T11:47:03Z",
+ "disk_free_gb": 200,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T11:46:28Z",
-   "free_gb": 199,
-   "gpu_now": 14,
-   "gpu_10min": 53,
+   "beat": "2027-01-02T11:47:03Z",
+   "free_gb": 200,
+   "gpu_now": 12,
+   "gpu_10min": 52,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-closeout-check2",
-   "since": "2027-01-02T11:45:25Z",
-   "stage": "checks",
-   "done": 1,
-   "total": 1,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-lip-slab5",
    "since": "2027-01-02T11:45:25Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 24,
    "total": 24,
    "large": false,
    "exclusive": false,
@@ -48,14 +38,36 @@
    "id": "0102-wedge-judge-main",
    "since": "2027-01-02T11:46:22Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 3,
    "total": 53,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-farm-time2",
+   "since": "2027-01-02T11:46:31Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 2,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-camera-try6",
+   "kind": "pictures",
+   "total": 14,
+   "pictures": 14,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
    "id": "0102-camera-try5",
@@ -74,9 +86,27 @@
    "up": 0,
    "parts": 2,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-closeout-check2",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T11:46:55Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 90,
+   "ok": 1,
+   "total": 1,
+   "result": "1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-closeout ok",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "id": "0102-closeout-check2"
+  },
   {
    "at": "2027-01-02T11:46:18Z",
    "worker": "mac-metal-ae13",
@@ -580,19 +610,6 @@
    "uploaded": true,
    "commit": "d7f9acd379e1bd5d1d7e1bc5a92df74ad4cd5a26",
    "id": "0102-sealight-back-gate"
-  },
-  {
-   "at": "2027-01-02T11:05:48Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 235,
-   "ok": 66,
-   "total": 66,
-   "result": "66/66 ok, JOBS 6, adapter apple/metal-3, render mean 5.5 s",
-   "failed": null,
-   "parts": 6,
-   "uploaded": true,
-   "commit": "b38fc2eb088b6dd7e50c0da928b587e175ebb5b1",
-   "id": "0102-sealight-try2"
   }
  ]
 }
