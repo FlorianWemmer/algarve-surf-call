@@ -1,0 +1,51 @@
+[19:38:15] 12 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-crater-noheap
+[19:38:15] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[19:38:15] start auto-translate-0102-crater-noheap-cam (translate ae05635e9a8b)
+[19:38:15] start auto-translate-0102-crater-drops-cam (translate cbc05f334295)
+[19:38:17] build ae05635e9a8b (origin/gpu/0102-crater-noheap-cam): page
+[19:38:17] build cbc05f334295 (origin/gpu/0102-crater-drops-cam): page
+[19:38:18] auto-translate-0102-crater-noheap-cam: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:38:18] start amado-34a (render ae05635e9a8b)
+[19:38:18] start arrifana-46a (render ae05635e9a8b)
+[19:38:18] start arrifana-18a (render ae05635e9a8b)
+[19:38:18] start tonel-26a (render ae05635e9a8b)
+[19:38:18] start meia-21a (render ae05635e9a8b)
+[19:38:18] auto-translate-0102-crater-drops-cam: pictures go on with a guess of 34 programs, each is checked against the translation
+[19:38:32] not yet: tonel-26a lacks a shader of the guess, taken again
+[19:38:32] not yet: arrifana-46a lacks a shader of the guess, taken again
+[19:38:33] not yet: amado-34a lacks a shader of the guess, taken again
+[19:38:33] start arrifana-46b (render cbc05f334295)
+[19:38:33] not yet: arrifana-18a lacks a shader of the guess, taken again
+[19:38:33] start amado-34b (render cbc05f334295)
+[19:38:33] not yet: meia-21a lacks a shader of the guess, taken again
+[19:38:33] start tonel-26b (render cbc05f334295)
+[19:38:35] auto-translate-0102-crater-noheap-cam: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:38:36] auto-translate-0102-crater-drops-cam: pictures go on with a guess of 64 programs, each is checked against the translation
+[19:38:43] taken amado-34b 9.8s, counts when the translation has its 44 programs
+[19:38:44] start meia-21b (render cbc05f334295)
+[19:38:44] taken arrifana-46b 10.9s, counts when the translation has its 44 programs
+[19:38:44] taken tonel-26b 10.5s, counts when the translation has its 44 programs
+[19:38:44] done auto-translate-0102-crater-noheap-cam 27.2s (1/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:38:45] done auto-translate-0102-crater-drops-cam 27.9s (2/12) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[19:38:45] done amado-34b 9.8s (3/12)
+[19:38:45] done arrifana-46b 10.9s (4/12)
+[19:38:45] done tonel-26b 10.5s (5/12)
+[19:38:45] cbc05f334295: 3 pictures of the guess count
+[19:38:46] start arrifana-18a (render ae05635e9a8b)
+[19:38:53] taken meia-21b 9.7s, counts when the translation has its 44 programs
+[19:38:53] done meia-21b 9.7s (6/12)
+[19:38:53] cbc05f334295: 1 pictures of the guess count
+[19:39:02] done arrifana-18a 16.1s (7/12)
+[19:39:13] start amado-34a (render ae05635e9a8b)
+[19:39:13] start arrifana-18b (render cbc05f334295)
+[19:39:15] start meia-21a (render ae05635e9a8b)
+[19:39:17] start arrifana-46a (render ae05635e9a8b)
+[19:39:27] done amado-34a 13.9s (8/12)
+[19:39:28] start tonel-26a (render ae05635e9a8b)
+[19:39:29] done arrifana-18b 15.9s (9/12)
+[19:39:31] done meia-21a 16.2s (10/12)
+[19:39:32] done arrifana-46a 14.9s (11/12)
+[19:39:38] done tonel-26a 10s (12/12)
+[19:39:43] metrics.js: 10 pictures in 3.51 s: /Users/flo/surf-gpu-work/out/0102-crater-noheap/metrics.json
+[19:39:56] sheet.js: sheets in 11.0 s
+[19:39:56] 12 of 12 ok in 101 s: /Users/flo/surf-gpu-work/out/0102-crater-noheap/results.json
