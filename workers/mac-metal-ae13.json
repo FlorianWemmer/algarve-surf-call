@@ -2,36 +2,18 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-01T22:57:16Z",
- "beat": "2027-01-02T00:02:51Z",
- "free_gb": 148,
- "gpu_now": 89,
- "gpu_10min": 56,
+ "beat": "2027-01-02T00:03:25Z",
+ "free_gb": 147,
+ "gpu_now": 1,
+ "gpu_10min": 54,
  "hold": null,
  "running": [
-  {
-   "id": "000-0-1-2346-reform-zavial",
-   "since": "2027-01-01T23:51:24Z",
-   "stage": "commit",
-   "done": 37,
-   "total": 37,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "000-0-1-2350-shoulder-rise",
    "since": "2027-01-01T23:53:30Z",
    "stage": "shaders",
    "done": 42,
    "total": 42,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "000-0-0-235600-xl-lip-colour-m",
-   "since": "2027-01-01T23:56:39Z",
-   "stage": "shaders",
-   "done": 1,
-   "total": 1,
    "large": false,
    "exclusive": false
   },
@@ -48,7 +30,7 @@
    "id": "000-0-1-2357-cinema-eyes5",
    "since": "2027-01-02T00:01:55Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 10,
    "total": 10,
    "large": false,
    "exclusive": false
@@ -56,38 +38,42 @@
   {
    "id": "000-0-1-2358-early-gather",
    "since": "2027-01-02T00:01:55Z",
+   "stage": "shaders",
+   "done": 9,
+   "total": 9,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "000-0-1-0005-lip-arc2",
+   "since": "2027-01-02T00:03:15Z",
    "stage": "pictures",
    "done": 0,
-   "total": 9,
+   "total": 41,
    "large": false,
    "exclusive": false
   }
  ],
  "uploading": [
   {
-   "id": "000-0-0-234753-xl-lip-cav2",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "000-0-1-2344-cinema-shore4",
-   "up": 0,
-   "parts": 5
-  },
-  {
-   "id": "000-0-1-2342-lip-rhythm",
-   "up": 0,
-   "parts": 5
+   "id": "000-0-1-2346-reform-zavial",
+   "up": 7,
+   "parts": 38
   },
   {
    "id": "000-0-1-2331-foamlook-grazing",
-   "up": 0,
+   "up": 5,
    "parts": 18
   },
   {
    "id": "000-0-1-2351-ride-films-after",
    "up": 0,
    "parts": 5
+  },
+  {
+   "id": "000-0-0-235600-xl-lip-colour-m",
+   "up": 0,
+   "parts": 1
   }
  ],
  "upload_trouble": null
