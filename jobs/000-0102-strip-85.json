@@ -1,0 +1,53 @@
+{
+ "note": "Strip: which input leaves its range at the dots",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tf",
+   "build": "origin/gpu/0102-one-strip-flags",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "to",
+   "build": "origin/gpu/0102-one-body-meas5",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.74,
+   "film": {
+    "frames": 10,
+    "step": 80,
+    "keep": true
+   },
+   "name": "flags",
+   "build": "origin/gpu/0102-one-strip-flags",
+   "out": "film/flags.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "hide": "riders,people,heap,spray",
+   "route": "zavial-point?h=15&life=1&eye=front&fix=187,16,1,2745.5,2.66",
+   "clock": "2027-01-01T15:00",
+   "at": 0.74,
+   "film": {
+    "frames": 10,
+    "step": 80,
+    "keep": true
+   },
+   "name": "bare",
+   "build": "origin/gpu/0102-one-body-meas5",
+   "out": "film/bare.png"
+  }
+ ]
+}
