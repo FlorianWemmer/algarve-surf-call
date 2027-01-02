@@ -1,33 +1,78 @@
 {
- "updated": "2027-01-02T11:06:32Z",
- "disk_free_gb": 108,
+ "updated": "2027-01-02T11:07:10Z",
+ "disk_free_gb": 107,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T10:13:04Z",
-   "beat": "2027-01-02T11:06:32Z",
-   "free_gb": 108,
-   "gpu_now": 7,
-   "gpu_10min": 48,
+   "beat": "2027-01-02T11:07:10Z",
+   "free_gb": 107,
+   "gpu_now": 74,
+   "gpu_10min": 49,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-sealight-back-gate",
-   "since": "2027-01-02T11:03:14Z",
-   "stage": "checks",
-   "done": 61,
-   "total": 61,
+   "id": "0102-lip-slab1",
+   "since": "2027-01-02T11:06:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 62,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-wedge-check-crater",
+   "since": "2027-01-02T11:06:48Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 104,
+   "large": true,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-camera-try1",
+   "since": "2027-01-02T11:06:56Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-foam-try4",
+   "kind": "pictures",
+   "total": 24,
+   "pictures": 23,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T11:06:45Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 210,
+   "ok": 61,
+   "total": 61,
+   "result": "61/61 ok, JOBS 6, adapter apple/metal-3, render mean 4.9 s; check: gpu/0102-sealight-back ok",
+   "failed": null,
+   "parts": 6,
+   "uploaded": true,
+   "commit": "d7f9acd379e1bd5d1d7e1bc5a92df74ad4cd5a26",
+   "id": "0102-sealight-back-gate"
+  },
   {
    "at": "2027-01-02T11:05:48Z",
    "worker": "mac-metal-ae13",
@@ -534,19 +579,6 @@
    "uploaded": true,
    "commit": "aed4f32ff4ba1688ac4c55dbf378b8e8e45c91a2",
    "id": "000-0-0-014114-xl-shoulder-rise-main"
-  },
-  {
-   "at": "2027-01-02T01:34:46Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 82,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 6, adapter apple/metal-3, render mean 42.6 s",
-   "failed": null,
-   "parts": 20,
-   "uploaded": true,
-   "commit": "9d0ad093f987daf7a47b6eaeaa409597f5cf582c",
-   "id": "000-0-1-0140-critic-final"
   }
  ]
 }

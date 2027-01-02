@@ -2,18 +2,36 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T11:06:32Z",
- "free_gb": 108,
- "gpu_now": 7,
- "gpu_10min": 48,
+ "beat": "2027-01-02T11:07:10Z",
+ "free_gb": 107,
+ "gpu_now": 74,
+ "gpu_10min": 49,
  "hold": null,
  "running": [
   {
-   "id": "0102-sealight-back-gate",
-   "since": "2027-01-02T11:03:14Z",
-   "stage": "checks",
-   "done": 61,
-   "total": 61,
+   "id": "0102-lip-slab1",
+   "since": "2027-01-02T11:06:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 62,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-wedge-check-crater",
+   "since": "2027-01-02T11:06:48Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 104,
+   "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "0102-camera-try1",
+   "since": "2027-01-02T11:06:56Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false
   }
