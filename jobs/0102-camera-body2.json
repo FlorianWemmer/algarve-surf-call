@@ -1,0 +1,77 @@
+{
+ "note": "Small count on next6 with the commit",
+ "jobs": [
+  {
+   "name": "t-arrifana-11",
+   "build": "origin/gpu/0102-camera-body6-meas",
+   "route": "arrifana?h=11&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "n/arrifana-11.png"
+  },
+  {
+   "name": "t-arrifana-point-11",
+   "build": "origin/gpu/0102-camera-body6-meas",
+   "route": "arrifana-point?h=11&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "n/arrifana-point-11.png"
+  },
+  {
+   "name": "t-castelejo-11",
+   "build": "origin/gpu/0102-camera-body6-meas",
+   "route": "castelejo?h=11&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "n/castelejo-11.png"
+  },
+  {
+   "name": "t-tonel-11",
+   "build": "origin/gpu/0102-camera-body6-meas",
+   "route": "tonel?h=11&tally=3600",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "n/tonel-11.png"
+  },
+  {
+   "name": "t-zavial-point-15",
+   "build": "origin/gpu/0102-camera-body6-meas",
+   "route": "zavial-point?h=15&tally=3600",
+   "clock": "2026-12-31T15:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "n/zavial-point-15.png"
+  },
+  {
+   "name": "t-amado-16",
+   "build": "origin/gpu/0102-camera-body6-meas",
+   "route": "amado?h=16&tally=3600",
+   "clock": "2026-12-31T16:00",
+   "at": 0,
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 300,
+   "out": "n/amado-16.png"
+  }
+ ]
+}
