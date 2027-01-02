@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-02T16:58:00Z",
+ "updated": "2027-01-02T16:58:06Z",
  "disk_free_gb": 158,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T14:29:39Z",
-   "beat": "2027-01-02T16:58:00Z",
+   "beat": "2027-01-02T16:58:06Z",
    "free_gb": 158,
    "gpu_now": 0,
-   "gpu_10min": 30,
-   "hold": "PAUSE: update of farm.py, about two minutes"
+   "gpu_10min": 29,
+   "hold": "stopped"
   }
  ],
  "running": [],
@@ -51,14 +51,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-smooth-proof1",
-   "up": 41,
-   "parts": 45,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-crumble2",
-   "up": 0,
+   "up": 4,
    "parts": 57,
    "worker": "mac-metal-ae13"
   },
