@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T13:02:39Z",
- "disk_free_gb": 170,
+ "updated": "2027-01-02T13:03:14Z",
+ "disk_free_gb": 169,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T12:49:13Z",
-   "beat": "2027-01-02T13:02:39Z",
-   "free_gb": 170,
-   "gpu_now": 14,
+   "beat": "2027-01-02T13:03:14Z",
+   "free_gb": 169,
+   "gpu_now": 55,
    "gpu_10min": 41,
    "hold": null
   }
@@ -38,7 +38,7 @@
    "id": "0102-foam-through-film",
    "since": "2027-01-02T13:01:45Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 6,
    "total": 9,
    "large": false,
    "exclusive": false,
