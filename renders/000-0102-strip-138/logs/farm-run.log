@@ -1,0 +1,32 @@
+[21:29:03] 6 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/000-0102-strip-138
+[21:29:03] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[21:29:03] start tg (translate 9965c5a60e35)
+[21:29:03] start tm (translate c923daef70b4)
+[21:29:10] build 9965c5a60e35 (origin/gpu/0102-one-strip-gapa): page
+[21:29:10] build c923daef70b4 (origin/gpu/0102-one-strip-seam): page
+[21:29:15] tm: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:29:15] tg: pictures go on with a guess of 34 programs, each is checked against the translation
+[21:29:16] start carra-gap (render 9965c5a60e35)
+[21:29:22] start tonel-gap (render 9965c5a60e35)
+[21:29:23] start carra-page (render c923daef70b4)
+[21:29:33] not yet: carra-gap lacks a shader of the guess, taken again
+[21:29:33] tm: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:29:34] start tonel-page (render c923daef70b4)
+[21:29:36] tg: pictures go on with a guess of 66 programs, each is checked against the translation
+[21:29:42] taken carra-page 18.6s, counts when the translation has its 44 programs
+[21:29:42] done tm 32.1s (1/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:29:42] done carra-page 18.6s (2/6)
+[21:29:42] c923daef70b4: 1 pictures of the guess count
+[21:29:43] taken tonel-gap 20.3s, counts when the translation has its 45 programs
+[21:29:46] done tg 36.2s (3/6) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[21:29:46] done tonel-gap 20.3s (4/6)
+[21:29:46] 9965c5a60e35: 1 pictures of the guess count
+[21:29:47] taken tonel-page 13.3s, counts when the translation has its 45 programs
+[21:29:47] done tonel-page 13.3s (5/6)
+[21:29:47] c923daef70b4: 1 pictures of the guess count
+[21:29:52] start carra-gap (render 9965c5a60e35)
+[21:30:02] done carra-gap 9.6s (6/6)
+[21:30:06] metrics.js: 4 pictures in 3.69 s: /Users/flo/surf-gpu-work/out/000-0102-strip-138/metrics.json
+[21:30:11] sheet.js: sheets in 3.9 s
+[21:30:13] lossless.js: 8 pictures (0 as differences) 11.3 -> 4.0 MB (35.5 %), pixels checked, in 1.5 s
+[21:30:13] 6 of 6 ok in 71 s: /Users/flo/surf-gpu-work/out/000-0102-strip-138/results.json
