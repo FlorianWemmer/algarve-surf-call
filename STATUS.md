@@ -1,16 +1,15 @@
 # Render farm
 
-Written 2027-01-02 20:03 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 20:04 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: its results are on `claude/mac-renders`; `here`: all but the pictures, which are on the machine that made them, see PICTURES.txt there).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:03 | 167 GB | 70 %, 30 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 19:35 | 20:04 | 167 GB | 0 %, 28 % | idle |
 
-## Running (2)
+## Running (0)
 
-- **0102-veil-crest5** 12 of 14, pictures, since 20:02, mac-metal-ae13
-- **0102-crater-ending** 12 of 12, shaders, since 20:02, mac-metal-ae13
+Nothing.
 
 ## Waiting (0), in order
 
@@ -24,6 +23,8 @@ All up.
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-veil-crest5 | 01-02 20:03 | 84 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 8.7 s | numbers, pictures here |
+| 0102-crater-ending | 01-02 20:03 | 50 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 4.3 s | numbers, pictures here |
 | 000-sealight-arredge11 | 01-02 20:03 | 63 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 7.6 s | numbers, pictures here |
 | 0102-white-tonel26 | 01-02 20:02 | 80 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 5.0 s | numbers, pictures here |
 | 000-sealight-side6 | 01-02 20:02 | 2 min | 18/18 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s | numbers, pictures here |
@@ -32,5 +33,3 @@ All up.
 | 0102-lip-edge12 | 01-02 20:01 | 2 min | 27/27 ok, JOBS 5, adapter apple/metal-3, render mean 7.5 s | numbers, pictures here |
 | 0102-crater-check-eb55219c | 01-02 20:00 | 4 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-crater-check-eb55219c ok | yes |
 | 0102-white-mouth20 | 01-02 19:59 | 96 s | 10/10 ok, JOBS 5, adapter apple/metal-3, render mean 12.6 s | numbers, pictures here |
-| 0102-smooth-bar7 | 01-02 19:59 | 66 s | 2/2 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | numbers, pictures here |
-| 000-sealight-side5 | 01-02 19:58 | 43 s | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 5.7 s | numbers, pictures here |

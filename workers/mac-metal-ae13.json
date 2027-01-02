@@ -2,31 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:03:41Z",
+ "beat": "2027-01-02T20:04:15Z",
  "free_gb": 167,
- "gpu_now": 70,
- "gpu_10min": 30,
+ "gpu_now": 0,
+ "gpu_10min": 28,
  "hold": null,
- "running": [
-  {
-   "id": "0102-veil-crest5",
-   "since": "2027-01-02T20:02:21Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 14,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-crater-ending",
-   "since": "2027-01-02T20:02:51Z",
-   "stage": "shaders",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [],
  "upload_trouble": null
 }

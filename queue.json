@@ -1,43 +1,50 @@
 {
- "updated": "2027-01-02T20:03:41Z",
+ "updated": "2027-01-02T20:04:15Z",
  "disk_free_gb": 167,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:03:41Z",
+   "beat": "2027-01-02T20:04:15Z",
    "free_gb": 167,
-   "gpu_now": 70,
-   "gpu_10min": 30,
+   "gpu_now": 0,
+   "gpu_10min": 28,
    "hold": null
   }
  ],
- "running": [
-  {
-   "id": "0102-veil-crest5",
-   "since": "2027-01-02T20:02:21Z",
-   "stage": "pictures",
-   "done": 12,
-   "total": 14,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-crater-ending",
-   "since": "2027-01-02T20:02:51Z",
-   "stage": "shaders",
-   "done": 12,
-   "total": 12,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  }
- ],
+ "running": [],
  "waiting": [],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:03:45Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 84,
+   "ok": 14,
+   "total": 14,
+   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 8.7 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "e699a9b329fe5d627b59a81d05dc8e0b464121a8",
+   "id": "0102-veil-crest5"
+  },
+  {
+   "at": "2027-01-02T20:03:42Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 50,
+   "ok": 12,
+   "total": 12,
+   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 4.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "80e7d86c29b395b5516ad88702a04cf18d0a3ab2",
+   "id": "0102-crater-ending"
+  },
   {
    "at": "2027-01-02T20:03:36Z",
    "worker": "mac-metal-ae13",
@@ -566,34 +573,6 @@
    "here": true,
    "commit": "2cf82eca0f9a498c9ac053171a595163b4bd27c0",
    "id": "0102-lip-read11"
-  },
-  {
-   "at": "2027-01-02T19:44:58Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 80,
-   "ok": 9,
-   "total": 9,
-   "result": "9/9 ok, JOBS 5, adapter apple/metal-3, render mean 12.0 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "9e4b726740983d50dc42c9aaa9a3578a9e260324",
-   "id": "0102-smooth-bar1"
-  },
-  {
-   "at": "2027-01-02T19:43:52Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 147,
-   "ok": 12,
-   "total": 12,
-   "result": "12/12 ok, JOBS 5, adapter apple/metal-3, render mean 10.0 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "9749cb8947d49c248ae8e55da399f2773b8468eb",
-   "id": "0102-strip-125"
   }
  ]
 }
