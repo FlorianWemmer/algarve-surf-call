@@ -1,0 +1,71 @@
+{
+ "note": "Strip: Zavial's patch against the sea alone",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "ta",
+   "build": "origin/gpu/0102-one-strip-joint14-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tb",
+   "build": "origin/gpu/0102-one-strip-joint15-meas",
+   "keep": true
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-joint14-meas",
+   "name": "sea",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0&strip=0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.167,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "film": {
+    "frames": 5,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/sea.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-joint14-meas",
+   "name": "onsea",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0&strip=1",
+   "clock": "2027-01-01T15:00",
+   "at": -0.167,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "film": {
+    "frames": 5,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/onsea.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-strip-joint15-meas",
+   "name": "share",
+   "route": "zavial-point?h=15&life=1&hold=22,1&cam=-80,3,114,16,1.2,-50,4.4,0,0,0",
+   "clock": "2027-01-01T15:00",
+   "at": -0.167,
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "hide": "riders,people,heap,spray",
+   "timeout": 600,
+   "film": {
+    "frames": 5,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/share.png"
+  }
+ ]
+}
