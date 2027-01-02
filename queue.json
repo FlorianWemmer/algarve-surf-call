@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T22:07:15Z",
+ "updated": "2027-01-02T22:07:58Z",
  "disk_free_gb": 154,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T22:07:15Z",
+   "beat": "2027-01-02T22:07:58Z",
    "free_gb": 154,
-   "gpu_now": 44,
-   "gpu_10min": 41,
+   "gpu_now": 79,
+   "gpu_10min": 44,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-veil-limit3",
    "since": "2027-01-02T22:00:04Z",
    "stage": "pictures",
-   "done": 22,
+   "done": 23,
    "total": 40,
    "large": false,
    "exclusive": false,
@@ -45,20 +45,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-strip-143",
-   "since": "2027-01-02T22:05:15Z",
-   "stage": "pictures",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-body-reel1",
    "since": "2027-01-02T22:06:31Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 17,
    "total": 39,
    "large": false,
    "exclusive": false,
@@ -73,23 +63,41 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
-  }
- ],
- "waiting": [
+  },
   {
    "id": "0102-camera-film2",
-   "kind": "pictures",
-   "total": 24,
-   "pictures": 24,
+   "since": "2027-01-02T22:07:45Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 25,
    "large": false,
    "exclusive": false,
-   "needs": [
-    "metal"
-   ]
+   "worker": "mac-metal-ae13"
   }
  ],
- "uploading": [],
+ "waiting": [],
+ "uploading": [
+  {
+   "id": "0102-strip-143",
+   "up": 0,
+   "parts": 1,
+   "worker": "mac-metal-ae13"
+  }
+ ],
  "done": [
+  {
+   "at": "2027-01-02T22:07:58Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 163,
+   "ok": 7,
+   "total": 7,
+   "result": "7/7 ok, JOBS 5, adapter apple/metal-3, render mean 15.5 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": false,
+   "here": true,
+   "id": "0102-strip-143"
+  },
   {
    "at": "2027-01-02T22:06:38Z",
    "worker": "mac-metal-ae13",
@@ -629,20 +637,6 @@
    "here": true,
    "commit": "a9e26fad4d96478cd85b9d8332cee0830607822c",
    "id": "0102-smooth-fold3"
-  },
-  {
-   "at": "2027-01-02T21:22:33Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 256,
-   "ok": 31,
-   "total": 31,
-   "result": "31/31 ok, JOBS 5, adapter apple/metal-3, render mean 29.2 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "469959d91b3306c1e543de0cc63cb77a42616851",
-   "id": "0102-camera-trial2"
   }
  ]
 }
