@@ -4860,32 +4860,238 @@ function townRoads(spot,{villages,access}=survey) {
   // share that survey, while equally steep roads elsewhere may be empty.
   return {ways,open,parkOnDescent:area===villages.arrifana,town:area.ways.filter(w=>w[0]>0).length>80};
 }
+function streetBox(point,ix) {
+  return (x,z,y,w,d,top,rgb)=>{
+    let k;
+    for(const h of [y,top]) for(const [a,c] of [[-1,-1],[-1,1],[1,1],[1,-1]]) {
+      const index=point(x+a*w*.5,h,z+c*d*.5,rgb);
+      k??=index;
+    }
+    for(let i=0;i<4;i++) {
+      const a=k+i,c=k+(i+1)%4;
+      ix.push(a,c,c+4,a,c+4,a+4);
+    }
+    ix.push(k+4,k+5,k+6,k+4,k+6,k+7,k,k+2,k+1,k,k+3,k+2);
+  };
+}
+
+// A mapped eatery can be inside the building, with no entrance bearing.
+// Match a single clear wall within 12 m. Prefer an entrance on a gentler grade.
+function matchFronts(places,walls,ground) {
+  const shops=[], furniture=[];
+  for(const [kind,x,z] of places) {
+    if(!['restaurant','cafe','bar','ice_cream','fast_food'].includes(kind)) {
+      furniture.push([kind,x,z]);
+      continue;
+    }
+    let best, score=Infinity;
+    for(const b of walls) {
+      if(b.shop) continue;
+      const {prev,p,side}=b;
+      if(x<Math.min(prev.x,p.x)-12 || x>Math.max(prev.x,p.x)+12 ||
+         z<Math.min(prev.y,p.y)-12 || z>Math.max(prev.y,p.y)+12) continue;
+      const length=prev.distanceTo(p), width=Math.min(7,length-.6);
+      if(width<3 || Math.abs(b.grade)*b.span*width/length>.52) continue;
+      const dx=(p.x-prev.x)/length,dz=(p.y-prev.y)/length;
+      const u=Math.max(.5*width+.25,Math.min(length-.5*width-.25,(x-prev.x)*dx+(z-prev.y)*dz));
+      const a=prev.x+dx*u,c=prev.y+dz*u;
+      const distance=Math.hypot(a-x,c-z);
+      const cost=distance+Math.abs(b.grade)+(b.entry<0 ? 2 : 0);
+      if(distance>12 || cost>=score) continue;
+      const y=ground(a+.16*side*dz,c-.16*side*dx);
+      if(!(y>1.6 && b.roof-y>2.88)) continue;
+      best={b,kind,x:a,z:c,y,width,u,dx,dz};
+      score=cost;
+    }
+    if(best) {
+      best.b.shop={u:best.u,width:best.width};
+      shops.push(best);
+    }
+  }
+  return {shops,furniture,pads:[]};
+}
+
+// Use the same building batch, surface heights and occupancy grid as the yards.
+function furnishStreet({shops,furniture,pads},ground,built,occupied,cell,ix,add,roads) {
+  function frame(owner,x,y,z,dx,dz,side) {
+    const point=(u,h,v,rgb)=>add(owner,x+u*dx+side*v*dz,y+h,z+u*dz-side*v*dx,rgb,h,dx,dz);
+    return [streetBox(point,ix),point];
+  }
+  for(const {b,kind,x,y,z,dx,dz,width} of shops) {
+    const {side,house}=b;
+    const cells=[];
+    let depth=.25,low=y,high=y,used=0;
+    for(const v of [.55,1.25,1.8,2.5,3.3]) {
+      let clear=true;
+      for(let u=-width/2;u<=width/2+.01;u+=width/10) {
+        const a=x+u*dx+side*v*dz,c=z+u*dz-side*v*dx;
+        const h=ground(a,c), key=cell(a,c);
+        if(!Number.isFinite(h) || Math.abs(h-y)>(v>1.25 ? .14 : .36) || built(a,c)>h+2.35 || occupied.has(key)) clear=false;
+        cells.push(key);
+        low=Math.min(low,h);
+        high=Math.max(high,h);
+      }
+      if(!clear) break;
+      if(v===1.25 || (v===3.3 && high-low<.24 && b.roof-high>2.88)) {
+        depth=v;
+        used=cells.length;
+      }
+    }
+    const base=depth>2.5 ? high+.025 : y;
+    const [box,point]=frame(house,x,base,z,dx,dz,side);
+    if(depth>2.5) box(0,depth/2,low-base-.09,width,depth,0,[.69,.63,.55]);
+    box(0,.085,-.32,width,.17,.02,[.49,.45,.38]);
+    cafeFront(kind,width,depth,house,box,point,ix);
+    for(let i=0;i<used;i++) occupied.add(cells[i]);
+  }
+  const sizes={bench:[1.85,.62],shelter:[3,1.8],bicycle_parking:[2.2,1.45],information:[1.26,.48],fountain:[1.86,1.86]};
+  for(const [kind,x,z] of furniture) {
+    const [w,d]=sizes[kind]??[.75,.75];
+    const cells=[];
+    let low=Infinity,high=-Infinity;
+    // Seats face the sea. Shelters and maps open toward the closest road.
+    let dx=1,dz=0,nearest=36;
+    if(kind==='shelter' || kind==='information') for(const {rows} of roads) for(const r of rows) {
+      const distance=Math.hypot(r.x-x,r.z-z);
+      if(!r.ok || distance>=nearest || distance<.01) continue;
+      nearest=distance;
+      dx=(z-r.z)/distance;
+      dz=(r.x-x)/distance;
+    }
+    for(const u of [-w/2,0,w/2]) for(const v of [-d/2,0,d/2]) {
+      const a=x+dx*u+dz*v,c=z+dz*u-dx*v,h=ground(a,c),key=cell(a,c);
+      if(!Number.isFinite(h) || h<1.35 || built(a,c)>h+.08 || occupied.has(key)) low=-Infinity;
+      high=Math.max(h,high); low=Math.min(low,h);
+      cells.push(key);
+    }
+    if(!(high-low<.20)) continue;
+    const [box,point]=frame(hashed(x+z),x,(high+low)*.5,z,dx,dz,1);
+    pads.push({line:[{x:x-dx*w*.5,y:z-dz*w*.5},{x:x+dx*w*.5,y:z+dz*w*.5}],width:d+2.4});
+    streetFurniture(kind,box,point,ix);
+    for(const key of cells) occupied.add(key);
+  }
+}
+
+// Surveyed street furniture. Heights are relative to the pavement, with
+// the seat, map or tap facing local +z. Keep all parts in the village mesh.
+function streetFurniture(kind,box,point,ix) {
+  const steel=[.23,.27,.26], iron=[.11,.15,.16], zinc=[.59,.63,.64];
+  const timber=[.53,.31,.17], oak=[.65,.42,.24], stone=[.77,.72,.62];
+  const lime=[.93,.91,.85], blue=[.13,.33,.52], water=[.24,.48,.53];
+  function bench() {
+    for(const side of [-1,1]) {
+      const x=side*.64;
+      for(const z of [-.18,.18]) box(x,z,-.12,.07,.07,.39,iron);
+      box(x,0,.36,.08,.5,.42,iron);
+      box(x,-.249,.37,.055,.052,.85,iron);
+    }
+    for(let j=0;j<5;j++) box(0,j*.098-.19,.41,1.85,.087,.462,j%2 ? oak : timber);
+    for(let j=0;j<3;j++) box(0,-.2,.55+j*.114,1.85,.05,.65+j*.114,j===1 ? oak : timber);
+  }
+  // Revolve a continuous section, including the return over the rim.
+  function vessel(n,profile) {
+    let last;
+    for(const [r,y,rgb] of profile) {
+      const ring=[];
+      for(let i=0;i<n;i++) {
+        const a=2*Math.PI*i/n;
+        ring.push(point(r*Math.cos(a),y,r*Math.sin(a),rgb));
+      }
+      if(last) for(let i=0;i<n;i++) {
+        const j=(i+1)%n;
+        ix.push(last[i],ring[i],ring[j],last[i],ring[j],last[j]);
+      }
+      last=ring;
+    }
+    for(let i=1;i<n-1;i++) ix.push(last[0],last[i+1],last[i]);
+  }
+  if(kind==='bench') bench();
+  else if(kind==='shelter') {
+    // White rendered bus shelter with an open front and blue tiled skirt.
+    box(0,0,-.14,2.82,1.68,.035,stone);
+    box(0,-.72,.035,2.76,.15,2.24,lime);
+    for(const x of [-1.29,1.29]) {
+      box(x,.05,.035,.17,1.39,.43,blue);
+      box(x,.05,.43,.17,1.39,2.24,lime);
+    }
+    box(0,0,2.24,2.94,1.78,2.37,blue);
+    box(0,0,2.37,2.86,1.73,2.44,lime);
+    bench();
+  } else if(kind==='waste_basket') {
+    vessel(10,[[.18,-.10,iron],[.18,.11,iron],[.23,.14,steel],[.24,.72,steel],
+      [.26,.735,iron],[.26,.80,iron],[.19,.80,zinc],[.18,.62,[.035,.04,.04]]]);
+    for(const x of [-.22,.22]) box(x,0,.78,.026,.16,.96,iron);
+    box(0,0,.95,.51,.38,1,steel);
+  } else if(kind==='information') {
+    for(const x of [-.51,.51]) box(x,0,-.18,.09,.10,1.97,timber);
+    box(0,.063,.86,1.16,.064,1.89,timber);
+    box(0,.10,.925,1.04,.018,1.82,lime);
+    box(0,.115,1.68,1.04,.018,1.82,blue);
+    // A coastline diagram and a small location marker.
+    for(let i=0;i<6;i++) {
+      const w=.20+.034*i+.05*Math.cos(1.5*i);
+      box(-.47+w/2,.115,.99+.108*i,w,.013,1.098+.108*i,water);
+    }
+    box(-.08,.13,1.21,.068,.026,1.29,[.81,.18,.09]);
+    box(0,0,1.96,1.26,.48,2.035,oak);
+  } else if(kind==='drinking_water') {
+    vessel(10,[[.24,-.12,stone],[.24,.09,stone],[.14,.14,stone],[.14,.72,stone],
+      [.30,.85,zinc],[.30,.91,zinc],[.265,.91,lime],[.11,.82,steel]]);
+    box(0,-.24,.87,.064,.065,1.10,zinc);
+    box(0,-.16,1.065,.064,.21,1.115,zinc);
+    box(0,-.08,1.025,.045,.045,1.065,steel);
+  } else if(kind==='bicycle_parking') {
+    // Inverted U racks, each anchored through two base plates.
+    for(const x of [-.94,-.31,.31,.94]) {
+      for(const z of [-.49,.49]) {
+        box(x,z,-.07,.13,.15,.036,steel);
+        box(x,z,.036,.05,.05,.78,zinc);
+      }
+      box(x,0,.78,.05,1.03,.83,zinc);
+    }
+  } else if(kind==='fountain') {
+    vessel(16,[[.89,-.18,stone],[.89,.31,stone],[.93,.34,lime],[.93,.42,lime],
+      [.76,.42,lime],[.76,.32,stone],[.75,.32,water]]);
+    vessel(12,[[.27,.31,stone],[.27,.45,lime],[.13,.58,stone],[.13,.89,stone],
+      [.47,1.04,lime],[.47,1.13,lime],[.39,1.13,lime],[.37,1.08,water]]);
+    vessel(8,[[.065,1.07,steel],[.04,1.21,zinc]]);
+  }
+}
 // Dress one outward-facing yard per nearby building. Use the existing house
 // batch so these small silhouettes also enter its depth and shadow passes.
-function* courtyards(facades,streets,ground,pos,ix,add) {
+function* courtyards(facades,streets,ground,pos,ix,add,places) {
   // Some village centres are hundreds of metres uphill from the beach marker.
   // Spend detail on the nearest street even there, with a limit for dense towns.
-  if(!facades.length) return;
+  if(!facades.length && !places?.furniture.length && !places?.shops.length) return;
   const nearest=facades.slice().sort((a,b)=>a.prev.lengthSq()-b.prev.lengthSq());
-  const reach=Math.max(260,nearest[0].prev.length()+140);
+  const reach=Math.max(260,(nearest[0]?.prev.length()??0)+140);
   const built=yield* indexHeights({attributes:{position:{array:pos}},index:{array:ix}},6);
   const occupied=new Set(), dressed=new Set(), cell=(x,z)=>Math.floor(x)*4096+Math.floor(z);
-  let samples=0;
+  const margins=new Set();
+  for(const [x,q] of places?.lamps??[]) occupied.add(cell(x,-29-q));
+  let samples=0, furnished=0;
   for(const {rows,half} of streets?.roads ?? []) for(const row of rows) {
     if(++samples%500===0) yield;
-    if(!row.ok || row.x*row.x+row.z*row.z>(reach+55)**2) continue;
+    if(!row.ok || row.x*row.x+row.z*row.z>Math.max(places ? 700 : 0,reach+55)**2) continue;
     const r=Math.ceil(half+row.edge+1);
-    for(let i=-r;i<=r;i++) for(let j=-r;j<=r;j++) if(i*i+j*j<=r*r)
-      occupied.add(cell(row.x+i,row.z+j));
+    for(let i=-r;i<=r;i++) for(let j=-r;j<=r;j++) if(i*i+j*j<=r*r) {
+      const key=cell(row.x+i,row.z+j);
+      if(i*i+j*j<=(half+.6)**2) occupied.add(key);
+      else margins.add(key);
+    }
   }
+  if(places) furnishStreet(places,ground,built,occupied,cell,ix,add,streets?.roads??[]);
+  // Garden walls need more setback than public furniture on the pavement.
+  for(const key of margins) occupied.add(key);
   const plaster=[.94,.90,.80], clay=[.68,.31,.17], wood=[.37,.22,.12], iron=[.13,.16,.16];
   for(const [j,b] of nearest.entries()) {
-    if(dressed.size>=90 || b.prev.length()>reach) break;
+    const yard=dressed.size<90 && b.prev.length()<=reach;
+    if(!yard && furnished>=128) break;
     if(j%12===0) yield;
     const {prev,p,side,house}=b;
-    if(dressed.has(house)) continue;
     const width=prev.distanceTo(p);
-    if(width<4.2) continue;
+    const groundFloor=yard && !b.shop && width>=4.2 && !dressed.has(house);
+    if(!groundFloor && !b.decks) continue;
     const dx=(p.x-prev.x)/width,dz=(p.y-prev.y)/width;
     const east=(x,z)=>prev.x+dx*x+side*dz*z, south=(x,z)=>prev.y+dz*x-side*dx*z;
     const paint=house<.36 ? [.16,.36,.56] : house<.73 ? [.19,.34,.28] : [.65,.43,.21];
@@ -4903,16 +5109,7 @@ function* courtyards(facades,streets,ground,pos,ix,add) {
     function point(x,y,z,rgb) {
       return add(house,east(x,z),y,south(x,z),rgb,y-base);
     }
-    function box(x,z,y,w,d,top,rgb) {
-      const k=pos.length/3;
-      for(const h of [y,top]) for(const [a,c] of [[-1,-1],[-1,1],[1,1],[1,-1]])
-        point(x+a*w*.5,h,z+c*d*.5,rgb);
-      for(let i=0;i<4;i++) {
-        const a=k+i,c=k+(i+1)%4;
-        ix.push(a,c,c+4,a,c+4,a+4);
-      }
-      ix.push(k+4,k+5,k+6,k+4,k+6,k+7,k,k+2,k+1,k,k+3,k+2);
-    }
+    const box=streetBox(point,ix);
     function planter(x,z,y) {
       const k=pos.length/3;
       for(const [r,h] of [[.20,-.13],[.31,.47],[.34,.55]]) for(let i=0;i<8;i++){
@@ -4934,6 +5131,49 @@ function* courtyards(facades,streets,ground,pos,ix,add) {
         ix.push(root,root+1,root+2,root,root+2,root+3);
       }
     }
+    function flowers(x,z,y,length,seed) {
+      box(x,z,y,length,.31,y+.21,house<.65 ? clay : paint);
+      box(x,z,y+.18,length+.04,.35,y+.24,house<.65 ? [.79,.43,.25] : plaster);
+      // Uneven foliage and occasional pink or scarlet flower heads.
+      const bloom=hashed(seed+.27)<.45 ? [.94,.23,.32] : [.86,.12,.11];
+      for(let m=-2;m<=2;m++) {
+        const a=hashed(seed+5*m), u=x+m*.17*length;
+        const k=pos.length/3, leaf=[.14+.11*a,.29+.24*a,.13], h=y+.32+.22*a;
+        for(let l=0;l<5;l++) {
+          const turn=l*Math.PI*.4;
+          point(u+.18*Math.cos(turn),y+.21,z+.23*Math.sin(turn),leaf);
+        }
+        point(u,h,z+.04,a>.57 ? bloom : leaf);
+        for(let l=0;l<5;l++) ix.push(k+l,k+(l+1)%5,k+5);
+      }
+    }
+    // Keep balcony furniture independent of whether a garden fits below.
+    // Adjacent doors onto the same slab share its footprint.
+    if(b.decks) for(const [bay,deck] of b.decks.entries()) {
+      if(furnished>=128) break;
+      if(!deck || deck===b.decks[bay-1]) continue;
+      const {left,right,depth,levels,railHeight}=deck, span=right-left;
+      if(span<1.35) continue;
+      for(let level=1;level<=levels && furnished<128;level++) {
+        const seed=house+bay*23+level*7, choice=hashed(seed);
+        if(choice>.63) continue;
+        base=b.roof-level*3;
+        const end=hashed(seed+.33)<.5 ? left+.68 : right-.68;
+        if(choice<.35) {
+          flowers(end,depth-.12,base+railHeight,.81,seed);
+        } else if(choice<.51 && depth>1.52 && span>2.1) {
+          planter(end,depth-.76,base);
+        } else {
+          // A striped beach towel folded over the rail.
+          const y=base+railHeight, z=depth-.12, cloth=choice>.56 ? paint : clay;
+          box(end,z,y-.012,.68,.21,y+.025,cloth);
+          box(end,z+.092,y-.66,.68,.026,y,cloth);
+          box(end,z+.092,y-.57,.68,.03,y-.51,plaster);
+        }
+        furnished++;
+      }
+    }
+    if(!groundFloor) continue;
     // Rainwater pipes, a wall lantern and planted window boxes also fit
     // hillside houses where the terrain rules out a level terrace.
     const near=prev.length()<reach-45;
@@ -4949,18 +5189,7 @@ function* courtyards(facades,streets,ground,pos,ix,add) {
         const x=(j+.5)*bay, y=b.roof-2.23;
         if(b.decks?.[j] || (j===b.entry && b.roof-b.last+b.grade*(j+.5)<5.2)) continue;
         if(y<b.last-b.grade*(j+.5)+.55 || hashed(house+3*j)>.48) continue;
-        box(x,.18,y,bay*.45,.33,y+.24,house<.65 ? clay : paint);
-        for(let m=-2;m<=2;m++) {
-          const height=.10+.14*hashed(5*m+j+house);
-          const k=pos.length/3, leaf=[.21,.34+.44*height,.14];
-          const u=x+m*.075*bay;
-          for(let l=0;l<5;l++) {
-            const a=l*Math.PI*.4;
-            point(u+.19*Math.cos(a),y+.21,.19+.2*Math.sin(a),leaf);
-          }
-          point(u,y+.24+height,.19,leaf);
-          for(let l=0;l<5;l++) ix.push(k+l,k+(l+1)%5,k+5);
-        }
+        flowers(x,.18,y,bay*.45,house+3*j);
       }
     }
     const centre=width*.5, z=3.25, site=place(centre,z,1.72);
@@ -5027,6 +5256,83 @@ function* courtyards(facades,streets,ground,pos,ix,add) {
   }
 }
 
+// A mapped venue supplies the frontage and available pavement. Keep the
+// entrance clear even when the pavement is wide enough for outdoor seating.
+function cafeFront(kind,width,depth,seed,box,point,ix) {
+  const cream=[.95,.90,.77],brass=[.72,.51,.24],iron=[.12,.14,.14],oak=[.56,.33,.17];
+  const cloth=kind==='ice_cream' ? [.32,.65,.61] : seed<.26 ? [.12,.28,.44] :
+    seed<.52 ? [.62,.21,.14] : seed<.81 ? [.13,.33,.27] : [.72,.45,.17];
+  // Fourth channel selects shop glass in the village material.
+  const glass=seed<.5 ? [.11,.18,.22,1] : [.12,.21,.21,1], reflection=[.29,.39,.42,1];
+  const cols=Math.max(3,Math.round(width/1.15)), pitch=(width-.10)/cols;
+  const door=width<4.5 ? (seed<.5 ? 0 : cols-1) : Math.floor(cols/2);
+  const half=width/2, left=.05-half;
+  function quad(a,b,c,d,rgb) {
+    const i=point(...a,rgb),j=point(...b,rgb),k=point(...c,rgb),l=point(...d,rgb);
+    ix.push(i,j,k,i,k,l);
+  }
+  // Transom glazing, kick panels and a brass handle on the entrance leaf.
+  box(0,.057,0,width,.11,2.43,cloth);
+  for(let i=0;i<=cols;i++) {
+    const x=left+i*pitch;
+    box(x,.126,.02,.068,.078,2.4,cream);
+    if(i===cols) break;
+    const centre=x+pitch/2;
+    box(centre,.12,i===door ? .15 : .53,pitch-.065,.036,2.03,glass);
+    box(centre,.12,2.06,pitch-.065,.036,2.35,reflection);
+    if(i===door) {
+      box(x+pitch-.14,.164,.84,.037,.066,1.22,brass);
+    } else {
+      box(centre,.153,.47,pitch,.11,.545,cream);
+      box(centre,.129,.105,pitch-.19,.036,.39,oak);
+    }
+  }
+  box(0,.145,2.01,width,.055,2.07,cream);
+  box(0,.12,2.35,width,.20,2.77,cloth);
+  box(0,.13,2.77,width,.23,2.835,cream);
+  // A small pictogram in place of an invented business name.
+  const mark=(x,y)=>[x,2.56+y,.23];
+  if(kind==='bar' || kind==='ice_cream') {
+    quad(mark(-.16,.066),mark(.16,.066),mark(.02,-.076),mark(-.02,-.076),cream);
+    if(kind==='bar') {
+      box(0,.231,2.42,.025,.012,2.5,cream);
+      box(0,.231,2.41,.18,.012,2.43,cream);
+    } else box(0,.231,2.63,.225,.012,2.704,cream);
+  } else if(kind==='restaurant') {
+    quad(mark(-.17,0),mark(.01,.10),mark(.19,0),mark(.01,-.10),cream);
+    quad(mark(-.23,-.1),mark(-.13,-.01),mark(-.13,.01),mark(-.23,.1),cream);
+  } else {
+    quad(mark(-.135,.09),mark(.12,.09),mark(.08,-.08),mark(-.095,-.08),cream);
+    box(.143,.23,2.53,.083,.01,2.616,cream);
+    box(0,.23,2.428,.37,.01,2.455,cream);
+  }
+  if(depth<1) return;
+  // A folded canvas valance with separate panels running out from the wall.
+  const reach=Math.min(depth,1.68), panels=2*Math.floor(width*2.6)+1;
+  for(let i=0;i<panels;i++) {
+    const x=i*width/panels-half, next=(i+1)*width/panels-half;
+    const rgb=i%2 && seed<.68 ? cream : cloth;
+    quad([x,2.36,.15],[next,2.36,.15],[next,2.14,reach],[x,2.14,reach],rgb);
+    quad([x,2.14,reach],[next,2.14,reach],[next,2.015,reach],[x,2.015,reach],rgb);
+  }
+  if(depth<=2.5) return;
+  const z=depth-.78, entrance=left+(door+.5)*pitch;
+  for(const end of [-1,1]) {
+    const x=end*(half-1.02);
+    if(Math.abs(x-entrance)<1.38) continue;
+    box(x,z,0,.45,.45,.055,iron);
+    box(x,z,.05,.08,.08,.73,iron);
+    box(x,z,.72,.70,.69,.77,cream);
+    for(const side of [-1,1]) {
+      const seat=x+.62*side;
+      for(const a of [-.16,.16]) for(const b of [-.16,.16])
+        box(seat+a,z+b,0,.043,.043,.45,iron);
+      box(seat,z,.43,.43,.43,.48,oak);
+      box(seat+.19*side,z,.48,.05,.435,.87,cloth);
+    }
+  }
+}
+
 // Houses and roads from OpenStreetMap. A positive size is a building height, a negative one a road width.
 function* village(T,spot,coast,light,load,redraw) {
   const {tide,sunDir,directSun,groundDepth,groundVP,sceneTint}=light;
@@ -5053,9 +5359,9 @@ function* village(T,spot,coast,light,load,redraw) {
   }
 
   // tint on walls: 0 foot to 1 eave, wall height above ground, its change per window. g=-9: plain masonry.
-  const vertex=(x,y,z,tint,u=0,v=0,clearance=2)=>{uv.push(u,v);col.push(...tint,clearance);houses.push(house);return pos.push(x,y,z)/3-1};
+  const vertex=(x,y,z,tint,u=0,v=0,clearance=2)=>{uv.push(u,v);col.push(...tint,clearance);houses.push(house,0,0);return pos.push(x,y,z)/3-1};
   const local=(e,n)=>new T.Vector2(c*e-s*n,-29-s*e-c*n);
-  const walls=new Map(), yards=[], facades=[];
+  const walls=new Map(), yards=[], facades=[], fronts=[];
   // Count party walls before extending either roof. Endpoints here are exact OSM decimetres.
   function wallKey(v,j) {
     const from=v.at(2*j-2)+','+v.at(2*j-1), to=v[2*j]+','+v[2*j+1];
@@ -5174,7 +5480,11 @@ function* village(T,spot,coast,light,load,redraw) {
           return [p.x,p.y,(a.y+b.y)*scale,-(a.x+b.x)*scale];
         });
         const lip=roof+.28+.36*house;
-        masonry(rim,[[-.04,roof,1],[-.04,lip,1],[-.22,lip,1],[-.22,roof,.4]],'parapet');
+        // A projecting coping casts a thin shadow above the parapet.
+        const profile=[[-.04,roof,1],[-.04,lip,.72]];
+        if(mid.length()<300) profile.push([.012,lip,.52],[.012,lip+.074,1],[-.25,lip+.074,1],[-.25,lip,.62]);
+        profile.push([-.22,lip,.82],[-.22,roof,.4]);
+        masonry(rim,profile,'parapet');
       }
       // Prefer one broad exposed approach, with a level doorstep, to a door on every elevation.
       let front=-1,score=-Infinity;
@@ -5208,7 +5518,11 @@ function* village(T,spot,coast,light,load,redraw) {
           vertex(x,roof,z,eave,span*u,0,roof-low);
           ix.push(i,i+1,i+2,i,i+2,i+3);
         }
-        if(frontWall) facades.push({prev,p,side,roof,house,foot,span,grade,last,entry,first});
+        if(span) {
+          const wall={prev,p,side,roof,house,foot,span,grade,last,entry,first,pieces};
+          fronts.push(wall);
+          if(frontWall) facades.push(wall);
+        }
         prev=p;last=heights[j];
       }
       yards.push(ring);
@@ -5216,6 +5530,8 @@ function* village(T,spot,coast,light,load,redraw) {
       draw(ring,'#ff0000',-size,false);
     }
   }
+  const places=matchFronts(survey.amenities?.[spot.id]??[],fronts,h);
+  places.lamps=survey.access?.[spot.id]?.lamps;
   // Project sea-facing balconies and trim in batches.
   for(const [j,b] of facades.entries()) {
     if(j%32===0) yield;
@@ -5277,11 +5593,11 @@ function* village(T,spot,coast,light,load,redraw) {
         const ground=Math.max(b.foot,...outline.map(([x,z])=>h(x,z)),h((a.x+z.x)/2+depth*out.x,(a.y+z.y)/2+depth*out.y));
         if(!Number.isFinite(ground)) continue;
         const curb=!iron ? .98 : style<.57 ? .58 : .12;
-        for(let floor=3;roof-floor>ground+2.2;floor+=3) {
+        for(let floor=3;roof-floor>ground+(b.shop ? 3.2 : 2.2);floor+=3) {
           const y=roof-floor;
           // Each storey extends the stack down to the lowest slab.
           b.decks??=[];
-          const slab={left,right,levels:floor/3,depth};
+          const slab={left,right,levels:floor/3,depth,railHeight:iron ? 1.08 : curb};
           for(let k=w;k<Math.min(b.span,w+group);k++) b.decks[k]=slab;
           masonry(outline,[[0,y-.23,.44],[0,y-.05,.88],[.045,y,.74],[.045,y+curb,1],[.19,y+curb,1],[.19,y,.55]],'balcony');
           if(!iron) continue;
@@ -5317,13 +5633,14 @@ function* village(T,spot,coast,light,load,redraw) {
     if(prev.length()<360) {
       for(let w=0;w<b.span;w++) {
         const centre=(w+.5)*bay, clearance=roof-b.last+b.grade*(w+.5)-.20*Math.abs(b.grade);
-        if(w===b.entry) {
+        const shop=b.shop && Math.abs(centre-b.shop.u)<b.shop.width/2+.4*bay;
+        if(!shop && w===b.entry) {
           const threshold=b.last-b.grade*(w+.5)+.17*Math.abs(b.grade);
           casing(centre,threshold-.16,threshold+2.22,.17*bay,.14);
           ledge(centre-.23*bay,centre+.23*bay,threshold+.075,.34,false,.28+.4*Math.abs(b.grade));
         }
         for(let row=0;row+2.57<=clearance;row+=3) {
-          if(w===b.entry && clearance-row<=4.59) continue;
+          if(clearance-row<=(shop ? 5.18 : w===b.entry ? 4.59 : 0)) continue;
           const half=bay*.26;
           const deck=b.decks?.[w]?.levels>row/3;
           if(!deck) ledge(centre-half,centre+half,roof-row-2.24,.20,false);
@@ -5335,14 +5652,19 @@ function* village(T,spot,coast,light,load,redraw) {
       }
     }
   }
-  yield* courtyards(facades,coast.geometry.userData.streets,h,pos,ix,(owner,x,y,z,rgb,clearance)=>{
+  yield* courtyards(facades,coast.geometry.userData.streets,h,pos,ix,(owner,x,y,z,rgb,clearance,dx,dz)=>{
     house=owner;
-    return vertex(x,y,z,[rgb[0],-11,-1],rgb[1],rgb[2],clearance);
-  });
+    const index=vertex(x,y,z,[rgb[0],rgb[3] ? -12 : -11,-1],rgb[1],rgb[2],clearance);
+    // Glass has no window bays. Use those two channels for its stable tangent.
+    if(rgb[3]) { houses[3*index+1]=dx; houses[3*index+2]=dz; }
+    return index;
+  },places);
   ctx.globalCompositeOperation='lighter';
   for (const [width,blue] of [[16,48],[11,56],[6,64],[2,72]]) for (const ring of yards) draw(ring,`rgb(0,0,${blue})`,width);
+  for(const pad of places.pads) draw(pad.line,'#0000ce',pad.width,false);
   // The green channel maps a tighter square for contact at wall feet.
   ctx.scale(2.5,2.5);
+  for(const pad of places.pads) draw(pad.line,'#005600',.65,false);
   for(const ring of yards) if(ring.some(p=>Math.max(Math.abs(p.x),Math.abs(p.y))<340)) {
     draw(ring,'#003300',2.1);
     draw(ring,'#005500',.94);
@@ -5372,7 +5694,15 @@ function* village(T,spot,coast,light,load,redraw) {
     });
   }
   g.setAttribute('deck',new T.BufferAttribute(decks,4));
-  g.setAttribute('house',new T.Float32BufferAttribute(houses,1));
+  // Pass the shop interval in window bays even on walls without balcony geometry.
+  for(const {b,width,u} of places.shops) {
+    const bay=b.prev.distanceTo(b.p)/b.span;
+    for(let i=b.first;i<b.first+4*b.pieces;i++) {
+      houses[3*i+1]=u/bay;
+      houses[3*i+2]=.5*width/bay;
+    }
+  }
+  g.setAttribute('house',new T.Float32BufferAttribute(houses,3));
   const {ortho,mapped,photoSun}=coast.material.uniforms;
   const centre=area.crop;
   const [east,north]=centre??[0,0];
@@ -5400,12 +5730,12 @@ function* village(T,spot,coast,light,load,redraw) {
       uniform float tide;
       attribute vec4 pigment,deck;
       varying vec3 point; varying vec4 paint,balcony;
-      varying vec2 wall;
-      attribute float house;
+      varying vec2 wall,shopRange;
+      attribute vec3 house;
       varying float whose;
       void main(){
         point=(modelMatrix*vec4(position,1.)).xyz-vec3(0.,tide,0.);
-        paint=pigment;balcony=deck;wall=uv;whose=floor(house*4096.);
+        paint=pigment;balcony=deck;wall=uv;whose=floor(house.x*4096.);shopRange=house.yz;
         gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
       }`,
     fragmentShader:atmosphere+landLight+photoShader+villageMap+`
@@ -5413,7 +5743,7 @@ function* village(T,spot,coast,light,load,redraw) {
       uniform float directSun, mapped;
       uniform sampler2D ortho;
       varying vec3 point; varying vec4 paint,balcony;
-      varying vec2 wall;
+      varying vec2 wall,shopRange;
       varying float whose;
       vec3 woodwork(float x){ return x<.3 ? vec3(.20,.36,.55) : x<.6 ? vec3(.40,.24,.15) : x<.8 ? vec3(.18,.36,.28) : vec3(.62,.63,.62); }
       // Share of a pixel, 2 aa wide, that a strip 2 half_ wide covers, d from its middle.
@@ -5469,7 +5799,10 @@ function* village(T,spot,coast,light,load,redraw) {
           vec2 footprint=abs(dx.xy*tileAxes)+abs(dy.xy*tileAxes);
           vec2 detail=1.-smoothstep(vec2(.15),vec2(.48),footprint);
           vec2 tileShade=cos(6.283185*courses)*detail;
-          base*=1.+clay*dot(tileShade,vec2(.105,.021));
+          // Individual curved tiles have a pale ridge, a dark overlap and a fired colour.
+          float joint=1.-smoothstep(.025,.10,fract(courses.y));
+          float fired=plaster(floor(courses)+.5)-.5;
+          base*=1.+clay*(dot(tileShade,vec2(.15,.041))-.27*joint*detail.y+.23*fired*detail.x*detail.y);
         }
         vec3 lit=base*daylight((vec3(.49,.53,.59)+.24*abs(n.y))*sceneTint[6],vec3(.76,.65,.52),directSun*(visible*max(0.,dot(n,sunDir))+(roof ? 0. : .17)),n.y,.20,1.);
         if(roof && paint.g< -8.5 && paint.g> -9.5) lit*=mix(.38,1.,paint.x);
@@ -5481,7 +5814,8 @@ function* village(T,spot,coast,light,load,redraw) {
           float detail=1.-smoothstep(.14,.50,far);
           float clearance=paint.g+paint.b*(floor(wall.x)+.5)-.20*abs(paint.b);
           float sill=clearance-3.*(floor(wall.y)+.75);
-          float row=step(.32,sill)*(1.-smoothstep(.42,.88,far));
+          float shop=step(.001,shopRange.y)*step(abs(floor(wall.x)+.5-shopRange.x),shopRange.y+.4);
+          float row=(1.-shop*step(sill,2.93))*step(.32,sill)*(1.-smoothstep(.42,.88,far));
           float id=floor(wall.x)+17.*floor(wall.y);
           float wide=.14+.055*fract(floor(whose+.5)*.0625);
           // A balcony has glazed doors down to the deck. Compare whole
@@ -5501,8 +5835,12 @@ function* village(T,spot,coast,light,load,redraw) {
           float sky=smoothstep(-.07,.12,ray.y+.025*sin(ray.x*32.));
           vec3 reflection=mix(vec3(.12,.16,.14),vec3(.63,.76,.86),sky)*sceneTint[6];
           vec3 glass=mix(vec3(.035,.052,.066),reflection,.17+.61*edge*edge+.24*pick(id+.6));
-          float curtain=smoothstep(.08,.16,d.x+.10*pick(id+.8)) * step(.54,pick(id+.4));
-          glass=mix(glass,lit*(.76+.14*sin(129.*cell.x)*(1.-smoothstep(.012,.05,width.x))),curtain*.75);
+          // Drawn curtains leave a different opening in each room. Keep the
+          // glass reflection over the linen and soften folds beyond a pixel.
+          float drape=pick(id+.8), gap=.02+.11*pick(id+.4);
+          float curtain=smoothstep(gap-aa.x,gap+aa.x,abs(cell.x-.5+.14*(drape-.5)))*step(.29,drape);
+          float folds=sin(129.*cell.x+3.*drape)*(1.-smoothstep(.012,.05,width.x));
+          glass=mix(glass,lit*vec3(.84,.78,.66)*(.86+.14*folds),curtain*.76);
           float shade=1.-smoothstep(.29,.44,cell.y);
           float sillLight=smoothstep(.7-aa.y,.7+aa.y,cell.y-.24*below);
           float reveal=smoothstep(wide-.065,wide,d.x);
@@ -5510,15 +5848,22 @@ function* village(T,spot,coast,light,load,redraw) {
           vec3 joinery=woodwork(pick(3.));
           vec3 surround=lit*mix(vec3(1.),joinery,step(.55,pick(5.)))*(.85+detail*(.52*sillLight-.38*lintel*(1.-sillLight)));
           vec3 window=mix(surround,glass,pane*(1.-.8*detail*mullion));
-          float shut=step(pick(id+.3),.22);
-          vec3 slats=lit*joinery*(.85+.23*cos(75.*cell.y)*(1.-smoothstep(.025,.09,width.y)));
+          // Partially lowered roller blinds and hinged shutters have different frames.
+          float blind=pick(id+.3), hinged=step(.41,pick(7.));
+          float fully=step(blind,.17);
+          float hem=.32+.51*pick(id+.7);
+          float roller=(1.-hinged)*step(blind,.59)*(1.-fully);
+          float shut=fully+roller*(1.-smoothstep(hem-aa.y,hem+aa.y,cell.y));
+          float louvres=cos(183.*cell.y)*(1.-smoothstep(.008,.034,width.y));
+          vec3 slats=lit*mix(vec3(.79,.76,.67),joinery,hinged)*(.87+.21*louvres);
+          slats*=1.-detail*.37*roller*(1.-smoothstep(.005,.017+aa.y,abs(cell.y-hem)));
           window=mix(window,slats,shut*pane);
           float dusk=1.-smoothstep(.03,.13,sunDir.y);
           window+=vec3(1.15,.74,.36)*(1.-shut)*pane*dusk*step(pick(id+.7),.42)/max(.3,sceneTint[0].x);
-          float entrance=1.-step(.5,abs(floor(wall.x)+1.-entry));
+          float entrance=(1.-shop)*(1.-step(.5,abs(floor(wall.x)+1.-entry)));
           float door=entrance*step(sill,2.34);
           vec2 shutter=strip(vec2(.074,.228+.12*below),vec2(abs(d.x-wide-.13),opening.y),aa);
-          lit=mix(lit,slats,shutter.x*shutter.y*row*(1.-door)*(1.-shut)*step(.41,pick(7.)));
+          lit=mix(lit,slats,shutter.x*shutter.y*row*(1.-door)*(1.-fully)*hinged);
           lit=mix(lit,window,row*trim.x*trim.y*(1.-door));
           vec3 wood=woodwork(pick(12.));
           // The panel stays level with its stone step even on a hillside.
@@ -5549,6 +5894,35 @@ function* village(T,spot,coast,light,load,redraw) {
           lit=vec3(paint.x,wall)*daylight((vec3(.49,.53,.59)+.22*n.y)*sceneTint[6],vec3(.76,.65,.52),
               directSun*visible*max(0.,dot(n,sunDir)),n.y,.18,dot(n,sunDir));
           lit*=mix(.58,1.,smoothstep(0.,.7,paint.a));
+          if(paint.g< -11.5) {
+            // Parallax into a shallow room, with highlights from the street
+            // on the outer pane. Keep the warm pendant lights behind the glass.
+            vec3 eye=normalize(cameraPosition-point);
+            vec2 tangent=normalize(shopRange);
+            vec3 pane=vec3(tangent.y,0.,-tangent.x);
+            vec3 ray=reflect(-eye,pane);
+            float cosine=clamp(abs(dot(pane,eye)),.36,1.);
+            vec3 room=point-eye*(2.1/cosine);
+            float across=dot(room.xz,tangent);
+            float y=paint.a+room.y-point.y;
+            float lamp=length(vec2(fract(across*.51)-.5,.58*(y-1.87)));
+            float glint=1.-smoothstep(.015,.072,lamp);
+            float wood=plaster(vec2(across*1.7,y*.7));
+            vec3 inside=lit*(.63+.36*wood)+vec3(.11,.072,.042)*(.6+.45*wood);
+            // Wood counter, shelves and pendant lights behind the partition.
+            float bay=abs(fract(across*.56)-.5);
+            float beam=smoothstep(.46,.49,bay);
+            inside*=1.-.64*beam;
+            float shelf=1.-smoothstep(.015,.045,min(abs(y-1.37),abs(y-1.69)));
+            inside+=vec3(.16,.092,.043)*shelf*(1.-beam);
+            float counter=1.-smoothstep(.96,1.,y);
+            inside=mix(inside,vec3(.19,.115,.075)*(.52+.48*wood),counter);
+            inside+=vec3(.34,.26,.15)*(1.-smoothstep(.02,.055,abs(y-.98)));
+            inside+=vec3(1.,.73,.40)*(.73*glint+.18*(1.-smoothstep(.03,.21,lamp)));
+            float sky=smoothstep(-.13,.16,ray.y+.055*sin(ray.x*18.));
+            vec3 reflected=mix(vec3(.32,.30,.23),vec3(.76,.87,.96),sky)*sceneTint[6];
+            lit=mix(inside,reflected,.25+.65*pow(1.-cosine,3.));
+          }
         } else if(paint.g< -9.5 && paint.z<0.) {
           float stripe=.5+.5*cos(6.283185*wall.x)*(1.-smoothstep(.17,.50,fwidth(wall.x)));
           lit=daylight(vec3(.54,.56,.60)*sceneTint[6],vec3(.76,.65,.52),directSun*visible*max(0.,dot(n,sunDir)),n.y,.20,1.)

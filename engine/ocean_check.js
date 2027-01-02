@@ -695,6 +695,30 @@ for(const fine of [false,true]) {
     for(const entry of [0,1]) dress(true,house,entry);
   }
 }
+// A business gets a single nearby frontage. A second point cannot claim
+// the same wall, and a freestanding bench needs clear, level ground.
+{
+  const wall={prev:{x:0,y:0,distanceTo:()=>8},p:{x:8,y:0},span:2,entry:0,house:.3,side:1,grade:0,roof:10};
+  const places=page.matchFronts([['cafe',4,1],['restaurant',4,1],['bar',40,21],['bench',11,3]],[wall],()=>6);
+  assert.equal(places.shops.length,1);
+  assert.equal(places.shops[0].kind,'cafe');
+  const draw=(items,ground,lamps=[])=>{
+    const xyz=[],tri=[];
+    const add=(_,x,y,z)=>xyz.push(x,y,z)/3-1;
+    complete(page.courtyards([],null,ground,xyz,tri,add,{...items,pads:[],lamps}));
+    assert.ok(xyz.every(Number.isFinite));
+    assert.ok(tri.every(i=>i>=0 && i<xyz.length/3));
+    return xyz;
+  };
+  const shop={shops:places.shops,furniture:[]};
+  const reach=xyz=>Math.max(...xyz.filter((_,i)=>i%3===2).map(z=>-z));
+  assert.ok(reach(draw(shop,()=>6))>3);
+  assert.ok(reach(draw(shop,()=>6,[[4,-28]]))<1);
+  const bench={shops:[],furniture:places.furniture};
+  assert.ok(draw(bench,()=>6).length);
+  assert.equal(draw(bench,x=>x).length,0);
+  assert.equal(draw(bench,()=>6,[[11,-32]]).length,0);
+}
 // Every view uses the surveyed street generator. Local parking habits
 // follow a shared road survey even when the beach markers face different ways.
 {
