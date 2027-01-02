@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T13:23:08Z",
+ "updated": "2027-01-02T13:23:43Z",
  "disk_free_gb": 214,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T13:13:33Z",
-   "beat": "2027-01-02T13:23:08Z",
+   "beat": "2027-01-02T13:23:43Z",
    "free_gb": 214,
-   "gpu_now": 35,
-   "gpu_10min": 35,
+   "gpu_now": 27,
+   "gpu_10min": 36,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "0102-shade-b1",
    "since": "2027-01-02T13:22:18Z",
    "stage": "pictures",
-   "done": 7,
+   "done": 10,
    "total": 13,
    "large": false,
    "exclusive": false,
@@ -27,8 +27,8 @@
   {
    "id": "0102-foam-through-check3",
    "since": "2027-01-02T13:22:18Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-foam-through-film3",
    "since": "2027-01-02T13:22:18Z",
    "stage": "pictures",
-   "done": 4,
+   "done": 8,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-foam-through-gate3",
    "since": "2027-01-02T13:22:18Z",
    "stage": "pictures",
-   "done": 12,
+   "done": 30,
    "total": 73,
    "large": true,
    "exclusive": false,
@@ -70,14 +70,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-sealight-t11",
-   "up": 0,
-   "parts": 15,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-wedge-one-main",
-   "up": 0,
+   "up": 5,
    "parts": 31,
    "worker": "mac-metal-ae13"
   },
@@ -738,7 +732,8 @@
    "result": "33/33 ok, JOBS 5, adapter apple/metal-3, render mean 7.0 s",
    "failed": null,
    "parts": 15,
-   "uploaded": false,
+   "uploaded": true,
+   "commit": "3dc1a24db48e3857e8913da693d251c8856d83ce",
    "id": "0102-sealight-t11"
   },
   {
