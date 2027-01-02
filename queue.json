@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T20:35:50Z",
- "disk_free_gb": 165,
+ "updated": "2027-01-02T20:36:25Z",
+ "disk_free_gb": 164,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T20:35:50Z",
-   "free_gb": 165,
-   "gpu_now": 16,
-   "gpu_10min": 25,
+   "beat": "2027-01-02T20:36:25Z",
+   "free_gb": 164,
+   "gpu_now": 13,
+   "gpu_10min": 26,
    "hold": null
   }
  ],
@@ -25,20 +25,10 @@
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-white-chop",
-   "since": "2027-01-02T20:34:30Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 6,
-   "large": false,
-   "exclusive": false,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-crater-people",
    "since": "2027-01-02T20:35:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 10,
    "large": false,
    "exclusive": false,
@@ -48,7 +38,7 @@
    "id": "0102-lip-edge20",
    "since": "2027-01-02T20:35:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 15,
    "total": 22,
    "large": false,
    "exclusive": false,
@@ -63,20 +53,19 @@
    "large": true,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-crest20",
+   "since": "2027-01-02T20:35:56Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 14,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-veil-crest20",
-   "kind": "pictures",
-   "total": 14,
-   "pictures": 13,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-power-tally-wait",
    "kind": "pictures",
@@ -91,6 +80,20 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T20:35:55Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 84,
+   "ok": 6,
+   "total": 6,
+   "result": "6/6 ok, JOBS 5, adapter apple/metal-3, render mean 7.3 s",
+   "failed": null,
+   "parts": 1,
+   "uploaded": true,
+   "here": true,
+   "commit": "294dbd0ecb20222e67c895a5ce65db3a135b3a37",
+   "id": "0102-white-chop"
+  },
   {
    "at": "2027-01-02T20:35:28Z",
    "worker": "mac-metal-ae13",
@@ -631,20 +634,6 @@
    "here": true,
    "commit": "db2c49947b26d54c4e9396f54b442fe302455c89",
    "id": "0102-power-wait1"
-  },
-  {
-   "at": "2027-01-02T20:13:50Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 37,
-   "ok": 14,
-   "total": 14,
-   "result": "14/14 ok, JOBS 5, adapter apple/metal-3, render mean 7.1 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "eaa9604e5cbcf3b136f9de12d52d68b14390e46b",
-   "id": "0102-veil-crest10"
   }
  ]
 }

@@ -2,10 +2,10 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T19:35:12Z",
- "beat": "2027-01-02T20:35:50Z",
- "free_gb": 165,
- "gpu_now": 16,
- "gpu_10min": 25,
+ "beat": "2027-01-02T20:36:25Z",
+ "free_gb": 164,
+ "gpu_now": 13,
+ "gpu_10min": 26,
  "hold": null,
  "running": [
   {
@@ -18,19 +18,10 @@
    "exclusive": false
   },
   {
-   "id": "0102-white-chop",
-   "since": "2027-01-02T20:34:30Z",
-   "stage": "pictures",
-   "done": 6,
-   "total": 6,
-   "large": false,
-   "exclusive": false
-  },
-  {
    "id": "0102-crater-people",
    "since": "2027-01-02T20:35:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 5,
    "total": 10,
    "large": false,
    "exclusive": false
@@ -39,7 +30,7 @@
    "id": "0102-lip-edge20",
    "since": "2027-01-02T20:35:20Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 15,
    "total": 22,
    "large": false,
    "exclusive": false
@@ -51,6 +42,15 @@
    "done": 0,
    "total": 95,
    "large": true,
+   "exclusive": false
+  },
+  {
+   "id": "0102-veil-crest20",
+   "since": "2027-01-02T20:35:56Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 14,
+   "large": false,
    "exclusive": false
   }
  ],
