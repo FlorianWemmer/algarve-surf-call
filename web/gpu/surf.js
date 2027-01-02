@@ -259,7 +259,7 @@ var<workgroup> flying:array<atomic<u32>,2>;
 
 // How long foam lasts, in seconds (research/sea_preview.md). Fresh foam turns into lace within RIPE: behind a bore the
 // water stays white for 2 to 5 s. Lace lasts LACE in a thin patch, CLEARS times that where boils clear it, THREADS times
-// that in the threads (Callaghan, Deane and Stokes 2013), up to 2.5 times more where it lies thick. GATHERS is the mean
+// that in the threads (Callaghan, Deane and Stokes 2013), 1.5 to 2.5 times more, the more the thicker it lies. GATHERS is the mean
 // share of the fresh foam that eddies gather into lace, LACE_MAX as thick as it grows, or it lies as one white sheet.
 const LACE=16, RIPE=2.5, CLEARS=.62, THREADS=2.9, GATHERS=.88, LACE_MAX=.5;
 // Seconds the fine bubbles under the surface stay: they rise by millimetres a second and the stir spreads them meanwhile.
@@ -269,6 +269,10 @@ const SUNK=5;
 const WARM=12, HISTORY=300;
 // How much fresh foam a crest leaves in the memory where it breaks, for as much as the field makes.
 const GAIN=.5;
+
+// Where the white of a front ends along the crest, it ends aslant and torn: at one height it reaches over times the face further than at
+// the other. torn: by how much of that it varies.
+export const whiteClimb={over:.65,torn:.6};
 
 // 0 where water that wells up clears the lace, 1 in the threads between, which lie along the way the bore ran.
 const OPENING=`
@@ -284,11 +288,30 @@ fn rimOf(uv:vec2f)->f32{return smoothstep(0.,.02,min(min(uv.x,uv.y),min(1.-uv.x,
 
 // The foam on the water: r fresh and thick, g the lace it turns into, b how long it has lain there, a bubbles under it.
 const FOAM=COMMON+OPENING+`
+const WIDE=${whiteClimb.over}; const TORN=${whiteClimb.torn};
 @group(0) @binding(1) var before:texture_2d<f32>;
 @group(0) @binding(2) var<storage,read_write> landed:array<atomic<u32>>;
 @group(0) @binding(3) var waves:texture_2d<f32>;
 @group(0) @binding(4) var after:texture_storage_2d<rgba16float,write>;
 @group(0) @binding(5) var soft:sampler;
+// The columns of the breaking wave, crestColumns of web/ocean.js.
+@group(0) @binding(6) var crests:texture_2d<f32>;
+// How much of a lip is still in the air over this place along the crest.
+fn flying(x:f32)->f32{
+  let v=x/sea.lip.x; let r=sqrt(v*v+.037037);
+  if(abs(v)>=1.){return 0.;}
+  let column=i32(.5*(1.+pow(r+v,1./3.)-pow(r-v,1./3.))*(sea.lip.y-1.)+.5);
+  return smoothstep(.05,.4,textureLoad(crests,vec2i(column,0),0).w)*(1.-smoothstep(-.02,.06,textureLoad(crests,vec2i(column,4),0).y));
+}
+// How much white is born here. The forecast wave lets go in straight sections with an even front. Real ones lean and overlap, and lobes
+// run ahead, longer on a higher wave.
+fn bornAt(p:vec2f)->f32{
+  let clump=lattice(vec2f(p.x*.42,p.y*.30-1.9*sea.time.x))*.6+lattice(vec2f(p.x*1.3+7.,p.y*.9-2.3*sea.time.x))*.4;
+  let lean=vec2f(9.*(lattice(vec2f(p.x*.11,p.y*.13+.35*sea.time.x))-.5+.45*(lattice(p*.41+31.)-.5)),-4.*min(1.5,sea.wind.z)*(clump-.3));
+  let y=textureSampleLevel(waves,soft,uvOf(p),0.).y;
+  let born=max(y*smoothstep(.2,.9,y),textureSampleLevel(waves,soft,uvOf(p+lean),0.).y);
+  return born*smoothstep(-.15,.55,clump+born-.45);
+}
 fn stream(p:vec2f)->f32{
   let t=sea.time.x;
   return 7.*lattice(p*.055+vec2f(.021*t,-.013*t))+1.9*lattice(p*.19+vec2f(.05*t,-.03*t))+.42*lattice(p*.53+vec2f(-.09*t,.06*t)+17.)+.12*lattice(p*1.37+vec2f(.13*t,.17*t)+41.);
@@ -301,11 +324,15 @@ fn stream(p:vec2f)->f32{
   let p=sea.frame.xy+(uv-.5)*sea.frame.zw;
   let w=textureSampleLevel(waves,soft,uv,0.);
   let drops=f32(atomicExchange(&landed[id.y*cells.x+id.x],0u))/1024.;
-  let clump=lattice(vec2f(p.x*.42,p.y*.30-1.9*sea.time.x))*.6+lattice(vec2f(p.x*1.3+7.,p.y*.9-2.3*sea.time.x))*.4;
-  // The forecast wave lets go in straight sections with an even front. Real ones lean and overlap, and lobes
-  // run ahead, longer on a higher wave.
-  let lean=vec2f(9.*(lattice(vec2f(p.x*.11,p.y*.13+.35*sea.time.x))-.5+.45*(lattice(p*.41+31.)-.5)),-4.*min(1.5,sea.wind.z)*(clump-.3));
-  let born=max(w.y*smoothstep(.2,.9,w.y),textureSampleLevel(waves,soft,uv+lean/sea.frame.zw,0.).y);
+  var born=bornAt(p);
+  if(born>.02){
+    // White only where it is white to both sides too, the further the lower on the front: so it runs down from the crest. Beside a lip
+    // in the air it climbs from where the lip lands.
+    let high=clamp(w.x/max(.3,sea.wind.z)+.3,0.,1.); let wide=WIDE*max(.3,sea.wind.z);
+    let air=max(flying(p.x),max(flying(p.x-wide),flying(p.x+wide)));
+    let aside=vec2f(wide*mix(1.-high,high,air)*(1.+TORN*(2.*lattice(p*1.1+5.)-1.)),0.);
+    born=min(born,min(bornAt(p-aside),bornAt(p+aside)));
+  }
   // Much of the field is bare water, with no foam or bubbles near enough to drift in.
   let next=.9/sea.size.xy;
   let near=textureSampleLevel(before,soft,uv+next,0.)+textureSampleLevel(before,soft,uv-next,0.)
@@ -325,11 +352,11 @@ fn stream(p:vec2f)->f32{
   var lace=was.y+was.x*ripe*min(1.,gathers);
   // It thins out faster where there is little of it, and boils clear it sooner than threads. See LACE above.
   let held=opening(p);
-  let life=sea.lip.w*mix(1.,2.5,smoothstep(.05,.5,lace))*mix(RULE.x,RULE.y,held);
+  let life=sea.lip.w*mix(1.5,2.5,smoothstep(.05,.35,lace))*mix(RULE.x,RULE.y,held);
   lace*=exp(-dt/life);
   // White builds within about .15 s, as long as a few centimetres of dense bubbles take to turn white, never at once.
   // It is born where the roller turns, on the side that still rises. Behind the crest it only drains.
-  let birth=born*smoothstep(-.15,.55,clump+born-.45)*smoothstep(-.7,-.05,w.w);
+  let birth=born*smoothstep(-.7,-.05,w.w);
   fresh+=max(0.,birth-fresh)*(1.-exp(-dt/.15));
   fresh=min(1.,fresh+.5*drops);
   lace=min(${LACE_MAX.toFixed(3)},lace+.6*drops);
@@ -576,7 +603,7 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
   const fields=[0,1].map(()=>device.createTexture({size:cells,format:'rgba16float',usage:X.STORAGE_BINDING|X.TEXTURE_BINDING}));
   const field=fields.map(gpu=>renderer.adopt(gpu,{magFilter:T.LinearFilter,minFilter:T.LinearFilter})), views=fields.map(gpu=>gpu.createView());
   const sheet=createLip(T,renderer,{common:COMMON,sea,maps,landed,soft});
-  const flight=layout('usstlprsll'), listing=layout('rsss'), drifting=layout('utsthp'), seeding=layout('utphu'), lister=shader(LIST);
+  const flight=layout('usstlprsll'), listing=layout('rsss'), drifting=layout('utsthpl'), seeding=layout('utphu'), lister=shader(LIST);
   const fly=compute(shader(sheet.head+`\nconst FEATHER=${fine ? '.22' : '.08'}; const EDGE=${maps.sweptEdge};`+DROPS),'fly',flight), drift=compute(shader(FOAM),'drift',drifting), seed=compute(shader(SEED),'seed',seeding);
   const sum=compute(lister,'sum',listing), gather=compute(lister,'gather',listing), listed=group(listing,drops,tallies,list,order);
   const memory={life:LACE,drift:.22,gain:GAIN,rule:[CLEARS,THREADS,RIPE,GATHERS]};
@@ -627,7 +654,7 @@ export function createSurf(T,renderer,{uniforms,maps,shade,fine}) {
         run(pass,gather,listed,count/64);
       }
     }
-    run(pass,drift,once('d'+turn+waves.id,()=>group(drifting,sea,views[turn],landed,waves.view,views[1-turn],soft)),...overField);
+    run(pass,drift,once('d'+turn+waves.id+crests.id,()=>group(drifting,sea,views[turn],landed,waves.view,views[1-turn],soft,crests.view)),...overField);
     turn=1-turn;
   }
   // At an opening, after a jump or at another beach: the field as the waves of the last minutes left it, then its
