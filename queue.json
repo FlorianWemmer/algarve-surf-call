@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T12:26:01Z",
- "disk_free_gb": 192,
+ "updated": "2027-01-02T12:26:38Z",
+ "disk_free_gb": 191,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:39:10Z",
-   "beat": "2027-01-02T12:26:01Z",
-   "free_gb": 192,
-   "gpu_now": 66,
+   "beat": "2027-01-02T12:26:38Z",
+   "free_gb": 191,
+   "gpu_now": 37,
    "gpu_10min": 52,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "0102-crater-own",
    "since": "2027-01-02T12:25:14Z",
-   "stage": "pictures",
+   "stage": "shaders",
    "done": 23,
    "total": 23,
    "large": false,
@@ -28,7 +28,7 @@
    "id": "0102-critic-front",
    "since": "2027-01-02T12:25:14Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 12,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-critic-side",
    "since": "2027-01-02T12:25:14Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 12,
    "large": false,
    "exclusive": false,
@@ -48,7 +48,7 @@
    "id": "0102-foam-edge-film2",
    "since": "2027-01-02T12:25:14Z",
    "stage": "pictures",
-   "done": 3,
+   "done": 4,
    "total": 5,
    "large": false,
    "exclusive": false,
