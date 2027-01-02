@@ -1,31 +1,26 @@
 # Render farm
 
-Written 2027-01-02 18:12 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 18:13 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:12 | 154 GB | 0 %, 27 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:13 | 156 GB | 0 %, 26 % | idle |
 
-## Running (2)
+## Running (0)
 
-- **0102-smooth-cells4** 20 of 20, checks, since 18:10, mac-metal-ae13
-- **0102-white-check7** 2 of 2, checks, since 18:11, mac-metal-ae13
+Nothing.
 
 ## Waiting (5), in order
 
 1. 000-0102-white-time6: 36 pictures, exclusive
 2. 000-0102-strip-95: 4 pictures
-3. 0102-camera-under11: 46 pictures
-4. 0102-white-flick6: 5 pictures
+3. 0102-white-flick6: 5 pictures
+4. 0102-camera-under11: 46 pictures
 5. 0102-camera-under12: 46 pictures
 
 ## Pictures going up
 
-- 0102-white-big2: 33 of 41 parts
-- 0102-crater-fold1: 0 of 5 parts
-- 0102-crater-end1: 0 of 1 parts
-- 0102-closeout-white1: 0 of 36 parts
 - 0102-strip-holes13: 0 of 33 parts
 - 0102-camera-dive4: 0 of 1 parts
 - 0102-camera-dive5: 0 of 12 parts
@@ -121,12 +116,16 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 - 0102-strip-holes15: 0 of 29 parts
 - 0102-veil-real14: 0 of 48 parts
 - 0102-veil-map6: 0 of 1 parts
+- 0102-white-check7: 0 of 1 parts
+- 0102-smooth-cells4: 0 of 30 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-smooth-cells4 | 01-02 18:13 | 2 min | 20/20 ok, JOBS 5, adapter apple/metal-3, render mean 9.3 s; check: gpu/0102-smooth-cells NOT ok | not yet |
+| 0102-white-check7 | 01-02 18:13 | 104 s | 2/2 ok, JOBS 5, adapter ?/?; check: gpu/0102-white-next6 ok, gpu/0102-white-pair6 ok | not yet |
 | 0102-veil-real14 | 01-02 18:12 | 93 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 19.9 s | not yet |
 | 0102-veil-map6 | 01-02 18:12 | 78 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.2 s | not yet |
 | 000-0102-strip-93 | 01-02 18:11 | 52 s | 6/6 ok, JOBS 5, adapter apple/metal-3, render mean 10.4 s | yes |
@@ -135,5 +134,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 000-0102-strip-91 | 01-02 18:10 | 62 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 6.0 s | yes |
 | 0102-smooth-cells3 | 01-02 18:10 | 2 min | 22/22 ok, JOBS 5, adapter apple/metal-3, render mean 5.9 s | not yet |
 | 0102-veil-last12 | 01-02 18:09 | 2 min | 8/8 ok, JOBS 5, adapter apple/metal-3, render mean 16.4 s | not yet |
-| 0102-veil-num14 | 01-02 18:09 | 91 s | 17/17 ok, JOBS 5, adapter apple/metal-3, render mean 6.7 s | not yet |
-| 0102-white-heap8 | 01-02 18:08 | 3 min | 11/11 ok, JOBS 5, adapter apple/metal-3, render mean 12.2 s | not yet |

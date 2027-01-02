@@ -2,52 +2,13 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T16:58:09Z",
- "beat": "2027-01-02T18:12:56Z",
- "free_gb": 154,
+ "beat": "2027-01-02T18:13:30Z",
+ "free_gb": 156,
  "gpu_now": 0,
- "gpu_10min": 27,
+ "gpu_10min": 26,
  "hold": null,
- "running": [
-  {
-   "id": "0102-smooth-cells4",
-   "since": "2027-01-02T18:10:39Z",
-   "stage": "checks",
-   "done": 20,
-   "total": 20,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-white-check7",
-   "since": "2027-01-02T18:11:22Z",
-   "stage": "checks",
-   "done": 2,
-   "total": 2,
-   "large": false,
-   "exclusive": false
-  }
- ],
+ "running": [],
  "uploading": [
-  {
-   "id": "0102-white-big2",
-   "up": 33,
-   "parts": 41
-  },
-  {
-   "id": "0102-crater-fold1",
-   "up": 0,
-   "parts": 5
-  },
-  {
-   "id": "0102-crater-end1",
-   "up": 0,
-   "parts": 1
-  },
-  {
-   "id": "0102-closeout-white1",
-   "up": 0,
-   "parts": 36
-  },
   {
    "id": "0102-strip-holes13",
    "up": 0,
@@ -522,6 +483,16 @@
    "id": "0102-veil-map6",
    "up": 0,
    "parts": 1
+  },
+  {
+   "id": "0102-white-check7",
+   "up": 0,
+   "parts": 1
+  },
+  {
+   "id": "0102-smooth-cells4",
+   "up": 0,
+   "parts": 30
   },
   {
    "id": "c2-check",
