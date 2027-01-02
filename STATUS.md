@@ -1,32 +1,35 @@
 # Render farm
 
-Written 2027-01-02 15:48 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:49 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:48 | 171 GB | 49 %, 43 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:49 | 171 GB | 67 %, 44 % | working |
 
-## Running (6)
+## Running (8)
 
-- **0102-crater-holes1** 16 of 16, pictures, since 15:46, mac-metal-ae13
-- **0102-veil-gate7** 42 of 60, pictures, since 15:46, mac-metal-ae13
-- **0102-smooth-bend2** 4 of 4, pictures, since 15:46, mac-metal-ae13
-- **0102-crater-joint1** 4 of 13, pictures, since 15:47, mac-metal-ae13
-- **0102-sealight-relief-b** 0 of 5, pictures, since 15:48, mac-metal-ae13
-- **0102-sealight-relief-c** 0 of 5, pictures, since 15:48, mac-metal-ae13
+- **0102-crater-holes1** 16 of 16, commit, since 15:46, mac-metal-ae13
+- **0102-veil-gate7** 43 of 60, pictures, since 15:46, mac-metal-ae13
+- **0102-smooth-bend2** 4 of 4, commit, since 15:46, mac-metal-ae13
+- **0102-crater-joint1** 12 of 13, pictures, since 15:47, mac-metal-ae13
+- **0102-sealight-relief-b** 5 of 5, shaders, since 15:48, mac-metal-ae13
+- **0102-sealight-relief-c** 3 of 5, pictures, since 15:48, mac-metal-ae13
+- **0102-closeout-joint-above** 0 of 5, pictures, since 15:49, mac-metal-ae13
+- **0102-closeout-joint-meet** 0 of 4, pictures, since 15:49, mac-metal-ae13
 
-## Waiting (5), in order
+## Waiting (6), in order
 
 1. 0102-strip-check1: check
 2. 0102-one-white18: 6 pictures
 3. 0102-veil-real7: 4 pictures
 4. 0102-strip-film4: 3 pictures
 5. 0102-one-white-check3: check
+6. 0102-smooth-where1: 6 pictures
 
 ## Pictures going up
 
-- 000-0102-white-film6: 8 of 46 parts
+- 000-0102-white-film6: 26 of 46 parts
 - 0102-smooth-move4: 5 of 28 parts
 - 0102-sealight-lichen3: 0 of 1 parts
 - 0102-veil-calm3: 0 of 30 parts
