@@ -1,0 +1,24 @@
+[20:13:50] 4 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-power-wait2
+[20:13:50] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:13:50] start tnow (translate 61f18ff3a2c7)
+[20:13:50] start twait (translate 992a5c3ffe85)
+[20:14:09] tnow: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:14:09] start zfilm-now (render 61f18ff3a2c7)
+[20:14:21] not yet: zfilm-now lacks a shader of the guess, taken again
+[20:14:22] tnow: pictures go on with a guess of 65 programs, each is checked against the translation
+[20:14:22] start zfilm-now (render 61f18ff3a2c7)
+[20:14:36] taken zfilm-now 13.8s, counts when the translation has its 44 programs
+[20:14:37] done tnow 29s (1/4) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:14:37] done zfilm-now 13.8s (2/4)
+[20:14:37] 61f18ff3a2c7: 1 pictures of the guess count
+[20:14:38] twait: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:15:12] twait: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:15:16] start zfilm-wait (render 992a5c3ffe85)
+[20:15:29] done twait 54.8s (3/4) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:15:32] taken zfilm-wait 15.2s, counts when the translation has its 45 programs
+[20:15:32] done zfilm-wait 15.2s (4/4)
+[20:15:32] 992a5c3ffe85: 1 pictures of the guess count
+[20:15:39] metrics.js: 2 pictures in 5.56 s: /Users/flo/surf-gpu-work/out/0102-power-wait2/metrics.json
+[20:15:48] sheet.js: sheets in 7.2 s
+[20:15:51] lossless.js: 4 pictures (0 as differences) 6.1 -> 2.6 MB (42.1 %), pixels checked, in 2.4 s
+[20:15:52] 4 of 4 ok in 122 s: /Users/flo/surf-gpu-work/out/0102-power-wait2/results.json
