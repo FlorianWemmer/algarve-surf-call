@@ -1,0 +1,4 @@
+[20:51:55] 1 job(s), 1 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-veil-check17
+[20:51:55] start auto-translate-0102-veil-band (translate c2b3ef868f76)
+[20:52:39] done auto-translate-0102-veil-band 43.7s (1/1) [shaders.json of this commit is not what its GLSL translates to]
+[20:52:39] 1 of 1 ok in 45 s: /Users/flo/surf-gpu-work/out/0102-veil-check17/results.json
