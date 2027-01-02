@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T23:14:49Z",
+ "updated": "2027-01-02T23:15:23Z",
  "disk_free_gb": 159,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T23:14:49Z",
+   "beat": "2027-01-02T23:15:23Z",
    "free_gb": 159,
-   "gpu_now": 19,
-   "gpu_10min": 91,
+   "gpu_now": 38,
+   "gpu_10min": 88,
    "hold": null
   }
  ],
@@ -18,7 +18,7 @@
    "id": "000-0102-strip-160",
    "since": "2027-01-02T23:14:10Z",
    "stage": "pictures",
-   "done": 1,
+   "done": 6,
    "total": 9,
    "large": false,
    "exclusive": false,
@@ -27,8 +27,8 @@
   {
    "id": "0102-smooth-fold14",
    "since": "2027-01-02T23:14:10Z",
-   "stage": "pictures",
-   "done": 0,
+   "stage": "checks",
+   "done": 1,
    "total": 1,
    "large": false,
    "exclusive": false,
@@ -38,7 +38,7 @@
    "id": "0102-veil-down1",
    "since": "2027-01-02T23:14:10Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 22,
    "large": false,
    "exclusive": false,
@@ -131,6 +131,17 @@
    "exclusive": false,
    "needs": [
     "metal"
+   ]
+  },
+  {
+   "id": "0102-power-company3",
+   "kind": "check",
+   "total": 0,
+   "pictures": 0,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "cpu"
    ]
   }
  ],
