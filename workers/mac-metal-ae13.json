@@ -2,36 +2,63 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T11:39:10Z",
- "beat": "2027-01-02T12:18:30Z",
+ "beat": "2027-01-02T12:19:04Z",
  "free_gb": 194,
- "gpu_now": 35,
+ "gpu_now": 53,
  "gpu_10min": 38,
  "hold": null,
  "running": [
   {
-   "id": "0102-sealight-t10",
-   "since": "2027-01-02T12:15:50Z",
-   "stage": "commit",
-   "done": 23,
-   "total": 23,
+   "id": "0102-camera-wave0",
+   "since": "2027-01-02T12:18:13Z",
+   "stage": "pictures",
+   "done": 12,
+   "total": 12,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-foam-edge-check3",
-   "since": "2027-01-02T12:16:37Z",
-   "stage": "commit",
-   "done": 1,
+   "id": "0102-closeout-above4",
+   "since": "2027-01-02T12:18:39Z",
+   "stage": "pictures",
+   "done": 2,
+   "total": 11,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-closeout-check4",
+   "since": "2027-01-02T12:18:39Z",
+   "stage": "pictures",
+   "done": 0,
    "total": 1,
    "large": false,
    "exclusive": false
   },
   {
-   "id": "0102-camera-wave0",
-   "since": "2027-01-02T12:18:13Z",
+   "id": "0102-closeout-gate4",
+   "since": "2027-01-02T12:18:39Z",
+   "stage": "pictures",
+   "done": 2,
+   "total": 61,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-crater-ridge2",
+   "since": "2027-01-02T12:18:41Z",
    "stage": "pictures",
    "done": 0,
-   "total": 12,
+   "total": 6,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-critic-probe",
+   "since": "2027-01-02T12:18:42Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
    "large": false,
    "exclusive": false
   }
