@@ -1,0 +1,35 @@
+{
+ "note": "One-body score, n6c 6b407917: nine films at real speed, 15 cuts, six pictures, parts pass",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "6b407917b2453a3a338f41bc3a706c5b19cee91f",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "tr-eye",
+   "build": "f9f8e5f5bbcf851685fbd6ef1347466771e49876",
+   "keep": true
+  },
+  {
+   "build": "f9f8e5f5bbcf851685fbd6ef1347466771e49876",
+   "name": "carrapateira-pass-front",
+   "route": "carrapateira-left?h=9&life=1&hold=92,1,38&eye=front",
+   "clock": "2027-01-01T09:00",
+   "at": -0.5,
+   "size": "1280x720",
+   "dpr": 1,
+   "raw": "only",
+   "hide": "riders,people",
+   "timeout": 600,
+   "film": {
+    "frames": 54,
+    "step": 33.333,
+    "keep": true
+   },
+   "out": "film/n6c/carrapateira-pass-front.png"
+  }
+ ]
+}
