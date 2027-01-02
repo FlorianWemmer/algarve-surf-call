@@ -1,26 +1,26 @@
 # Render farm
 
-Written 2027-01-02 13:46 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 13:47 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:46 | 208 GB | 16 %, 37 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:32 | 13:47 | 208 GB | 48 %, 37 % | working |
 
 ## Running (4)
 
-- **0102-crater-body1** 7 of 7, commit, since 13:44, mac-metal-ae13
-- **0102-striplip-5** 5 of 14, pictures, since 13:46, mac-metal-ae13
 - **0102-smooth-lanes** 0 of 21, pictures, since 13:46, mac-metal-ae13
 - **0102-power-one1** 0 of 9, pictures, since 13:46, mac-metal-ae13
+- **0102-crater-body2** 2 of 9, pictures, since 13:46, mac-metal-ae13
+- **0102-shade-s1** 0 of 21, pictures, since 13:47, mac-metal-ae13
 
-## Waiting (0), in order
+## Waiting (1), in order
 
-Nothing.
+1. 0102-veil-check2: check
 
 ## Pictures going up
 
-- 0102-wedge-one-today-fp: 65 of 95 parts
+- 0102-wedge-one-today-fp: 86 of 95 parts
 - 0102-veil-mA: 0 of 1 parts
 - 0102-shade-a2: 0 of 11 parts
 - 0102-veil-t3A: 0 of 1 parts
@@ -82,14 +82,18 @@ Nothing.
 - 0102-veil-gate: 0 of 7 parts
 - 0102-sheet-band: 0 of 1 parts
 - 0102-sealight-water-gate: 0 of 7 parts
+- 0102-crater-body1: 0 of 32 parts
 - 0102-one-white3: 0 of 13 parts
 - 0102-power-check: 0 of 1 parts
+- 0102-striplip-5: 0 of 2 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-striplip-5 | 01-02 13:47 | 61 s | 14/14 ok, JOBS 5, adapter apple/metal-3, render mean 6.7 s | not yet |
+| 0102-crater-body1 | 01-02 13:47 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 13.7 s | not yet |
 | 0102-one-white3 | 01-02 13:46 | 64 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.7 s | not yet |
 | 0102-power-check | 01-02 13:46 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-power ok | not yet |
 | 0102-sealight-water-gate | 01-02 13:46 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.7 s; check: gpu/0102-sealight-water ok | not yet |
@@ -98,5 +102,3 @@ Nothing.
 | 0102-veil-gate | 01-02 13:44 | 2 min | 61/61 ok, JOBS 5, adapter apple/metal-3, render mean 3.9 s | not yet |
 | 0102-shade-film1 | 01-02 13:44 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 15.0 s | not yet |
 | 0102-veil-check | 01-02 13:44 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-veil-ship ok | not yet |
-| 0102-one-white2 | 01-02 13:44 | 69 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 17.0 s | not yet |
-| 0102-shade-check1 | 01-02 13:44 | 2 min | 1/1 ok, JOBS 5, adapter ?/?; check: gpu/0102-shade ok | not yet |
