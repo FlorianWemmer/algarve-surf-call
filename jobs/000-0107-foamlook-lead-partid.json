@@ -1,0 +1,42 @@
+{
+ "note": "Foam look, part-ID of the cinema critic's Arrifana lead white (frames 150-160, box 0,460,300,720: dark brushed smudges and a stipple; c4 on the heap's clumps and alpha left both): the same film on main d8d029d4 + hooks with the heap hidden, then the lip hidden. Diagnosis only.",
+ "defaults": {
+  "raw": "only"
+ },
+ "jobs": [
+  {
+   "name": "lead-hide-heap",
+   "build": [
+    "0e1949f71139d26f22d794a236384cc26df099fd"
+   ],
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 161,
+    "step": 100
+   },
+   "hide": "heap",
+   "out": "lead/hide-heap/arrifana.png"
+  },
+  {
+   "name": "lead-hide-lip",
+   "build": [
+    "0e1949f71139d26f22d794a236384cc26df099fd"
+   ],
+   "route": "arrifana?film=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 2,
+   "timeout": 420,
+   "film": {
+    "frames": 161,
+    "step": 100
+   },
+   "hide": "lip",
+   "out": "lead/hide-lip/arrifana.png"
+  }
+ ]
+}
