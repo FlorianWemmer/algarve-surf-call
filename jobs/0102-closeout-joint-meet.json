@@ -1,0 +1,59 @@
+{
+ "note": "Closeout: two breaks meet on the joint version 8e50b28f",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "arrifana-meet",
+   "route": "arrifana?h=11&life=1&hold=191,1&cam=20,3.6,22,18,0.8,-2,50",
+   "at": 5.5,
+   "out": "meet/arrifana-meet.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "cordoama-meet",
+   "route": "cordoama?h=11&life=1&hold=183,1&cam=20,3.2,10,20,0.6,-8,50",
+   "at": 2.9,
+   "out": "meet/cordoama-meet.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas",
+   "size": "1440x900",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "hide": "riders,people",
+   "name": "bordeira-meet2",
+   "route": "bordeira?h=11&life=1&hold=22,1&cam=-20,3.2,10,-20,0.6,-8,50",
+   "at": 5.5,
+   "out": "meet/bordeira-meet2.png",
+   "film": {
+    "frames": 40,
+    "step": 100,
+    "keep": true
+   }
+  }
+ ]
+}
