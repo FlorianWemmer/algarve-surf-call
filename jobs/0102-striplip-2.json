@@ -1,0 +1,57 @@
+{
+ "note": "The lip on strip's surface, step 2",
+ "jobs": [
+  {
+   "name": "strip-side0.6",
+   "build": "4d085506d416dada3c38e3d556b991781adfdebb",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "strip-side0.6.png"
+  },
+  {
+   "name": "lip-side0.6",
+   "build": "a2ba60b899ebbf64680d170c9399d49d21567b8a",
+   "route": "tonel?h=16&life=1&eye=side",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "lip-side0.6.png"
+  },
+  {
+   "name": "strip-front0.6",
+   "build": "4d085506d416dada3c38e3d556b991781adfdebb",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "strip-front0.6.png"
+  },
+  {
+   "name": "lip-front0.6",
+   "build": "a2ba60b899ebbf64680d170c9399d49d21567b8a",
+   "route": "tonel?h=16&life=1&eye=front",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 300,
+   "hide": "heap,spray,riders,people",
+   "at": 0.6,
+   "out": "lip-front0.6.png"
+  }
+ ]
+}

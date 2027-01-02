@@ -1,0 +1,48 @@
+{
+ "note": "Veil: foam ageing at real speed, main and trial",
+ "defaults": {
+  "raw": "only",
+  "timeout": 600,
+  "film": {
+   "frames": 40,
+   "step": 150,
+   "keep": true
+  }
+ },
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-veil-mbase",
+   "name": "amado-phone",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -3,
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-veil-meas",
+   "name": "amado-phone",
+   "route": "amado?h=16",
+   "clock": "2026-12-31T16:30",
+   "at": -3,
+   "size": "390x844",
+   "dpr": 2
+  },
+  {
+   "build": "origin/gpu/0102-veil-mbase",
+   "name": "amado-close",
+   "route": "amado?h=16&pose=.42,.42",
+   "clock": "2026-12-31T16:30",
+   "at": -3,
+   "size": "1280x720"
+  },
+  {
+   "build": "origin/gpu/0102-veil-meas",
+   "name": "amado-close",
+   "route": "amado?h=16&pose=.42,.42",
+   "clock": "2026-12-31T16:30",
+   "at": -3,
+   "size": "1280x720"
+  }
+ ]
+}
