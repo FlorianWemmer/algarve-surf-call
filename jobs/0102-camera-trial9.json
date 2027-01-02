@@ -1,0 +1,275 @@
+{
+ "note": "Rides and boards cut by the lip, an hour at six places: without any rule, released, and with both commits",
+ "jobs": [
+  {
+   "name": "off-arrifana",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana?h=11&sweep=3600&people=1&lipage=0&press=0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/off-arrifana.png"
+  },
+  {
+   "name": "off-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana-point?h=11&sweep=3600&people=1&lipage=0&press=0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/off-arrifana-point.png"
+  },
+  {
+   "name": "off-castelejo",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "castelejo?h=11&sweep=3600&people=1&lipage=0&press=0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/off-castelejo.png"
+  },
+  {
+   "name": "off-tonel",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?h=11&sweep=3600&people=1&lipage=0&press=0",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/off-tonel.png"
+  },
+  {
+   "name": "off-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-point?h=15&sweep=3600&people=1&lipage=0&press=0",
+   "clock": "2026-12-31T15:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/off-zavial-point.png"
+  },
+  {
+   "name": "off-amado",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "amado?h=16&sweep=3600&people=1&lipage=0&press=0",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/off-amado.png"
+  },
+  {
+   "name": "before-arrifana",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "arrifana?h=11&sweep=3600&people=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/before-arrifana.png"
+  },
+  {
+   "name": "before-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "arrifana-point?h=11&sweep=3600&people=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/before-arrifana-point.png"
+  },
+  {
+   "name": "before-castelejo",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "castelejo?h=11&sweep=3600&people=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/before-castelejo.png"
+  },
+  {
+   "name": "before-tonel",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "tonel?h=11&sweep=3600&people=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/before-tonel.png"
+  },
+  {
+   "name": "before-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "zavial-point?h=15&sweep=3600&people=1",
+   "clock": "2026-12-31T15:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/before-zavial-point.png"
+  },
+  {
+   "name": "before-amado",
+   "build": "origin/gpu/0102-camera-bench-c",
+   "route": "amado?h=16&sweep=3600&people=1",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/before-amado.png"
+  },
+  {
+   "name": "both-arrifana",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana?h=11&sweep=3600&people=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/both-arrifana.png"
+  },
+  {
+   "name": "both-arrifana-point",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "arrifana-point?h=11&sweep=3600&people=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/both-arrifana-point.png"
+  },
+  {
+   "name": "both-castelejo",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "castelejo?h=11&sweep=3600&people=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/both-castelejo.png"
+  },
+  {
+   "name": "both-tonel",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "tonel?h=11&sweep=3600&people=1",
+   "clock": "2026-12-31T11:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/both-tonel.png"
+  },
+  {
+   "name": "both-zavial-point",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "zavial-point?h=15&sweep=3600&people=1",
+   "clock": "2026-12-31T15:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/both-zavial-point.png"
+  },
+  {
+   "name": "both-amado",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "route": "amado?h=16&sweep=3600&people=1",
+   "clock": "2026-12-31T16:00",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 900,
+   "film": {
+    "frames": 260,
+    "step": 40
+   },
+   "out": "s/both-amado.png"
+  }
+ ]
+}
