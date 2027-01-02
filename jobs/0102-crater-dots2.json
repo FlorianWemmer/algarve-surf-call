@@ -1,0 +1,101 @@
+{
+ "note": "Crater: spray along a ride at two beaches, main, before and after the cure",
+ "jobs": [
+  {
+   "build": "d71befe642b8e2a6445e5e19a3a02c07cc99cebd",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T11:00",
+   "name": "arr-main",
+   "route": "arrifana?h=11",
+   "out": "ride/arr-main.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "f1260c972074db3d0824a92d4b095732697ffcf6",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T11:00",
+   "name": "arr-old",
+   "route": "arrifana?h=11",
+   "out": "ride/arr-old.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "e7fce7e391f15add86b53fa1839f190086cb2ede",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T11:00",
+   "name": "arr-new",
+   "route": "arrifana?h=11",
+   "out": "ride/arr-new.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "d71befe642b8e2a6445e5e19a3a02c07cc99cebd",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T12:00",
+   "name": "ama12-main",
+   "route": "amado?h=12",
+   "out": "ride/ama12-main.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "f1260c972074db3d0824a92d4b095732697ffcf6",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T12:00",
+   "name": "ama12-old",
+   "route": "amado?h=12",
+   "out": "ride/ama12-old.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  },
+  {
+   "build": "e7fce7e391f15add86b53fa1839f190086cb2ede",
+   "size": "390x844",
+   "dpr": 1,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T12:00",
+   "name": "ama12-new",
+   "route": "amado?h=12",
+   "out": "ride/ama12-new.png",
+   "film": {
+    "frames": 36,
+    "step": 100,
+    "keep": true
+   }
+  }
+ ]
+}
