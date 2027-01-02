@@ -1,15 +1,15 @@
 {
- "updated": "2027-01-02T23:07:40Z",
+ "updated": "2027-01-02T23:08:30Z",
  "disk_free_gb": 160,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T19:35:12Z",
-   "beat": "2027-01-02T23:07:40Z",
+   "beat": "2027-01-02T23:08:30Z",
    "free_gb": 160,
    "gpu_now": 100,
-   "gpu_10min": 54,
+   "gpu_10min": 59,
    "hold": null
   }
  ],
@@ -46,17 +46,6 @@
   }
  ],
  "waiting": [
-  {
-   "id": "000-0102-release3",
-   "kind": "check",
-   "total": 0,
-   "pictures": 0,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "cpu"
-   ]
-  },
   {
    "id": "0102-smooth-fold14",
    "kind": "check",
@@ -126,6 +115,18 @@
  ],
  "uploading": [],
  "done": [
+  {
+   "at": "2027-01-02T23:08:30Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 0,
+   "ok": 0,
+   "total": 0,
+   "result": "withdrawn",
+   "failed": "withdrawn before it started",
+   "parts": 0,
+   "uploaded": false,
+   "id": "000-0102-release3"
+  },
   {
    "at": "2027-01-02T23:06:30Z",
    "worker": "mac-metal-ae13",
@@ -661,20 +662,6 @@
    "here": true,
    "commit": "58df42ccc50b2d3f1b895216797caafaa9de22b5",
    "id": "0102-body-film1"
-  },
-  {
-   "at": "2027-01-02T22:36:54Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 20,
-   "ok": 4,
-   "total": 4,
-   "result": "4/4 ok, JOBS 5, adapter apple/metal-3, render mean 10.3 s",
-   "failed": null,
-   "parts": 1,
-   "uploaded": true,
-   "here": true,
-   "commit": "79cdb7a1f7191ef42f06d724175c74a53d7fb4ea",
-   "id": "0102-crater-speck1"
   }
  ]
 }
