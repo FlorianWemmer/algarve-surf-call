@@ -2,26 +2,17 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T10:13:04Z",
- "beat": "2027-01-02T11:02:59Z",
+ "beat": "2027-01-02T11:03:38Z",
  "free_gb": 108,
- "gpu_now": 21,
- "gpu_10min": 57,
+ "gpu_now": 82,
+ "gpu_10min": 55,
  "hold": null,
  "running": [
-  {
-   "id": "0102-foam-air1",
-   "since": "2027-01-02T11:01:46Z",
-   "stage": "commit",
-   "done": 25,
-   "total": 25,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-sealight-try2",
    "since": "2027-01-02T11:01:53Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 66,
    "large": true,
    "exclusive": false
@@ -30,8 +21,17 @@
    "id": "0102-foam-try3",
    "since": "2027-01-02T11:02:06Z",
    "stage": "pictures",
-   "done": 2,
+   "done": 23,
    "total": 27,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-back-gate",
+   "since": "2027-01-02T11:03:14Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 61,
    "large": false,
    "exclusive": false
   }
