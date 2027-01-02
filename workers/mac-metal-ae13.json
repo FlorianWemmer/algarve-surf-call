@@ -1,13 +1,50 @@
 {
  "name": "mac-metal-ae13",
  "kind": "metal",
- "since": "2027-01-02T13:52:42Z",
- "beat": "2027-01-02T14:29:36Z",
+ "since": "2027-01-02T14:29:39Z",
+ "beat": "2027-01-02T14:29:41Z",
  "free_gb": 198,
- "gpu_now": 0,
- "gpu_10min": 25,
- "hold": "stopped",
- "running": [],
+ "gpu_now": null,
+ "gpu_10min": null,
+ "hold": null,
+ "running": [
+  {
+   "id": "000-0102-strip-15",
+   "since": "2027-01-02T14:29:41Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 5,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-one-white8",
+   "since": "2027-01-02T14:29:41Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-power-body2",
+   "since": "2027-01-02T14:29:41Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 13,
+   "large": false,
+   "exclusive": false
+  },
+  {
+   "id": "0102-sealight-dark1",
+   "since": "2027-01-02T14:29:41Z",
+   "stage": "prepare",
+   "done": 0,
+   "total": 10,
+   "large": false,
+   "exclusive": false
+  }
+ ],
  "uploading": [
   {
    "id": "0102-shade-s1",
