@@ -5,19 +5,18 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 13:52 | 14:08 | 205 GB | 30 %, 48 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 13:52 | 14:08 | 205 GB | 24 %, 47 % | working |
 
 ## Running (1)
 
-- **000-0102-white-time** 27 of 38, pictures, since 14:00, mac-metal-ae13, exclusive
+- **000-0102-white-time** 28 of 38, pictures, since 14:00, mac-metal-ae13, exclusive
 
-## Waiting (5), in order
+## Waiting (4), in order
 
-1. 000-0102-strip-12: 6 pictures
-2. 0102-white-gate2: 72 pictures LARGE
-3. 0102-wedge-one-shade-f: 2 pictures
-4. 0102-shade-s3: 24 pictures
-5. 0102-wedge-one-white: 16 pictures
+1. 0102-white-gate2: 72 pictures LARGE
+2. 0102-wedge-one-shade-f: 2 pictures
+3. 0102-shade-s3: 24 pictures
+4. 0102-wedge-one-white: 16 pictures
 
 ## Pictures going up
 
@@ -78,6 +77,7 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 000-0102-strip-12 | 01-02 14:08 | 0 s | withdrawn before it started | not yet |
 | 0102-wedge-one-base | 01-02 14:00 | 3 min | run.js rc=1 (results.json written; see logs/) | not yet |
 | 0102-closeout-peel2 | 01-02 13:59 | 3 min | 23/23 ok, JOBS 5, adapter apple/metal-3, render mean 9.7 s | not yet |
 | 0102-white-film2 | 01-02 13:59 | 2 min | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 13.2 s | not yet |
@@ -87,4 +87,3 @@ The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`upload
 | 0102-smooth-lanes2 | 01-02 13:57 | 84 s | 21/21 ok, JOBS 5, adapter apple/metal-3, render mean 4.2 s | not yet |
 | 0102-veil-check2 | 01-02 13:56 | 85 s | check: gpu/0102-veil-white ok | not yet |
 | 0102-striplip-6 | 01-02 13:56 | 2 min | 12/12 ok, JOBS 5, adapter apple/metal-3, render mean 7.9 s | not yet |
-| 0102-smooth-base2 | 01-02 13:55 | 2 min | 41/41 ok, JOBS 5, adapter apple/metal-3, render mean 5.8 s | not yet |
