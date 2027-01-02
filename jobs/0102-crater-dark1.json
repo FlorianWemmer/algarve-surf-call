@@ -1,0 +1,88 @@
+{
+ "note": "Crater: why Tonel's broken front turns dark",
+ "jobs": [
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "name": "t-now",
+   "route": "tonel?h=16&life=1&eye=front",
+   "at": 3.0,
+   "out": "ton/t-now.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "name": "t-flat",
+   "route": "tonel?h=16&life=1&eye=front&flat=1",
+   "at": 3.0,
+   "out": "ton/t-flat.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-crater-before-white",
+   "name": "t-before-white",
+   "route": "tonel?h=16&life=1&eye=front",
+   "at": 3.0,
+   "out": "ton/t-before-white.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-crater-now-main2",
+   "name": "t-main",
+   "route": "tonel?h=16&life=1&eye=front",
+   "at": 3.0,
+   "out": "ton/t-main.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-one-body-meas6",
+   "name": "t-now-26",
+   "route": "tonel?h=16&life=1&eye=front",
+   "at": 2.6,
+   "out": "ton/t-now-26.png"
+  },
+  {
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "hide": "riders,people",
+   "build": "origin/gpu/0102-crater-now-main2",
+   "name": "t-main-26",
+   "route": "tonel?h=16&life=1&eye=front",
+   "at": 2.6,
+   "out": "ton/t-main-26.png"
+  },
+  {
+   "type": "check",
+   "build": "origin/gpu/0102-one-body-next6",
+   "name": "check-c2ab"
+  }
+ ]
+}
