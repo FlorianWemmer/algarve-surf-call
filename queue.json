@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T17:36:22Z",
- "disk_free_gb": 149,
+ "updated": "2027-01-02T17:36:58Z",
+ "disk_free_gb": 150,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T17:36:22Z",
-   "free_gb": 149,
-   "gpu_now": 56,
+   "beat": "2027-01-02T17:36:58Z",
+   "free_gb": 150,
+   "gpu_now": 44,
    "gpu_10min": 30,
    "hold": null
   }
@@ -38,7 +38,7 @@
    "id": "0102-camera-under1",
    "since": "2027-01-02T17:35:28Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 30,
    "total": 31,
    "large": false,
    "exclusive": false,
@@ -53,13 +53,35 @@
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "000-0102-strip-76",
+   "since": "2027-01-02T17:36:29Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
   }
  ],
- "waiting": [],
+ "waiting": [
+  {
+   "id": "0102-smooth-stay3",
+   "kind": "pictures",
+   "total": 5,
+   "pictures": 5,
+   "large": false,
+   "exclusive": false,
+   "needs": [
+    "metal"
+   ]
+  }
+ ],
  "uploading": [
   {
    "id": "0102-smooth-next2",
-   "up": 0,
+   "up": 22,
    "parts": 25,
    "worker": "mac-metal-ae13"
   },
