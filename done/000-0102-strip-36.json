@@ -1,0 +1,11 @@
+{
+ "at": "2027-01-02T15:36:46Z",
+ "worker": "mac-metal-ae13",
+ "seconds": 2,
+ "ok": 0,
+ "total": 4,
+ "result": "FAILED, see FAILED.txt",
+ "failed": "run.js rc=2, no results.json: run.js: unknown build: origin/gpu/0102-one-strip-rows",
+ "parts": 1,
+ "uploaded": false
+}
