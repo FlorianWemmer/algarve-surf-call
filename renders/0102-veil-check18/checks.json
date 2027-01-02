@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "builds": [
+  {
+   "build": "gpu/0102-veil-band",
+   "commit": "4614ca16fc0b0e146bf4fd40284730f747eb7275",
+   "translated": true,
+   "shaders_commit": "73ec44db4c727e8caa2717fd68f04c556aa1d532",
+   "programs": 61,
+   "compile_check": {
+    "ok": true,
+    "seconds": 0.3,
+    "log": "logs/compile_check-0102-veil-band.log",
+    "said": "All 5 programs compile within 375 MB"
+   },
+   "ocean_check": {
+    "ok": true,
+    "seconds": 39.4,
+    "log": "logs/ocean_check-0102-veil-band.log",
+    "said": "Ocean checks passed"
+   },
+   "ok": true
+  }
+ ]
+}
