@@ -4073,6 +4073,7 @@ vec3 waterGlint(vec3 c,float glitter){
 void main(){
 #ifndef JET
   if(follows.x>0.) discard;
+  vec3 upright_=swellNormal*min(1.,inversesqrt(max(1.e-6,dot(swellNormal,swellNormal))));
 #endif
   vec3 v = normalize(cameraPosition-world);
   float r = length(cameraPosition-world);
@@ -4095,7 +4096,7 @@ void main(){
   vec3 pixelX=dFdx(world), pixelY=dFdy(world);
 #else
   // Pixel footprint from the smooth normal: dFdx(world) jumps between triangles and leaves 2 x 2 blocks.
-  vec3 plane=dot(v,swellNormal)<0. ? -swellNormal : swellNormal;
+  vec3 plane=dot(v,upright_)<0. ? -upright_ : upright_;
   vec3 level=dot(v.xz,v.xz)>1.e-6 ? normalize(vec3(v.z,0.,-v.x)) : vec3(1.,0.,0.), steep=cross(v,level);
   float pixelAngle=2.*r/(pixelHeight*projectionMatrix[1][1]), slant=max(.045,dot(v,plane));
   vec3 pixelX=pixelAngle*(level-v*(dot(level,plane)/slant)), pixelY=pixelAngle*(steep-v*(dot(steep,plane)/slant));
@@ -4107,7 +4108,7 @@ void main(){
   vec2 lies=rest.xz-vec2(0.,unfold*world.y);
   vec2 liesX=pixelX.xz-vec2(0.,unfold*pixelX.y), liesY=pixelY.xz-vec2(0.,unfold*pixelY.y);
   // On the breaking wave the water's own place counts along its curve: lip, roof and wall lie over one another.
-  vec3 alongCurve=vec3(0.,-swellNormal.z,swellNormal.y)*inversesqrt(max(1.e-4,dot(swellNormal.yz,swellNormal.yz)));
+  vec3 alongCurve=vec3(0.,-upright_.z,upright_.y)*inversesqrt(max(1.e-4,dot(upright_.yz,upright_.yz)));
   lies.y=mix(lies.y,follows.z,follows.y);
   liesX.y=mix(liesX.y,dot(pixelX,alongCurve),follows.y); liesY.y=mix(liesY.y,dot(pixelY,alongCurve),follows.y);
   vec2 unfoldedRest=lies, unfoldedX=liesX, unfoldedY=liesY;
@@ -4141,7 +4142,7 @@ void main(){
   if(backSide && jetWater.w>.99 && jetWater.y>1.) discard;
   if(backSide){ sheetNormal=-sheetNormal; n=sheetNormal; sheetFacing=-sheetFacing; }
 #else
-  vec3 n = normalize(mix(vec3(0.,1.,0.),swellNormal,resolved));
+  vec3 n = normalize(mix(vec3(0.,1.,0.),upright_,resolved));
   // The roof of the tube looks down.
   if(n.y<0. && dot(n,v)<0.) n=-n;
 #endif
@@ -4153,7 +4154,7 @@ void main(){
   // lipThin: 1 in the thin water of the lip, as thick as it is from side to side there. Its edge is round, once there is one: before
   // the throw the same line lies on the thick crest of a standing wave. It gets thin slowly, or the lip's light begins in a dark tip.
   float lipH=max(.5,face*crest.w), toTip=abs(tube.w), lipDepth=min(tube.z,1.6*toTip+.05+lipH*(1.-smoothstep(-1.2,.4,-follows.x-4.))), lipThin=follows.y*(1.-smoothstep(.14,.34,lipDepth/lipH));
-  float drawn=smoothstep(.20,.55,abs(swellNormal.z))*(1.-smoothstep(12.,45.,r))
+  float drawn=smoothstep(.20,.55,abs(upright_.z))*(1.-smoothstep(12.,45.,r))
     *smoothstep(.3,1.2,face*crest.w);
   vec2 u=unfoldedRest, ux=unfoldedX, uy=unfoldedY;
   vec3 spanned=cross(pixelX,pixelY);
@@ -4253,7 +4254,7 @@ void main(){
 #endif
 #ifndef JET
   float levelFresnel=.85*(.021+.979*pow(1.-clamp(dot(normalize(mix(plane,n,.7)),v),0.,1.),3.6));
-  float faceShare=smoothstep(.12,.55,face*crest.w)*max(wallSlope*(1.-unresolved),smoothstep(.02,.25,abs(swellNormal.z)));
+  float faceShare=smoothstep(.12,.55,face*crest.w)*max(wallSlope*(1.-unresolved),smoothstep(.02,.25,abs(upright_.z)));
   float faceSigma=sqrt(.5*slopeVariance);
   fresnel=max(fresnel,mix(mix(fresnel,levelFresnel,calm),.021+.979*pow(1.-clamp(dot(plane,v),0.,1.),5.*exp(-2.69*faceSigma))
     /(1.+22.7*faceSigma*sqrt(faceSigma)),faceShare));
@@ -4313,7 +4314,7 @@ void main(){
   // through flat water, it is brighter: the eye's way gets less deep.
   // At the rim of a very thin triangle, as at the lip's edge, the normal is worked out far beyond its range. Less than no sky would give a
   // colour without a value, which stays a black dot even under the water that is drawn over it.
-  float openSky=clamp(.5+.5*swellNormal.y,0.,1.), levelWay=-refract(-v,vec3(0.,1.,0.),.75).y;
+  float openSky=clamp(.5+.5*upright_.y,0.,1.), levelWay=-refract(-v,vec3(0.,1.,0.),.75).y;
   float faceLight=(openSky+(.1+dot(body*body,vec3(.2126,.7152,.0722)))*(1.-openSky))*max(1.,(1.+levelWay)/(1.+max(0.,-eyeInto.y)));
   tiltAway*=1.-.5*wallSlope*(1.-unresolved)*smoothstep(.12,.55,face*crest.w);
 #endif
@@ -4325,9 +4326,9 @@ void main(){
   // across: how far the eye's way leads through the crest. Only its run over the crest counts: along the crest it never comes out.
   vec2 acrossCrest=incidence.xy*inversesqrt(max(dot(incidence.xy,incidence.xy),1.e-6));
   float run=abs(dot(eyeInto.xz,acrossCrest)), drop=max(0.,-eyeInto.y);
-  float frontSide=smoothstep(-.03,.03,swellNormal.z), across=smoothstep(.6,1.4,run/max(.05,drop));
+  float frontSide=smoothstep(-.03,.03,upright_.z), across=smoothstep(.6,1.4,run/max(.05,drop));
   // The ripples shade the water around the mean of the face they stand on.
-  vec3 waveSlope=normalize(mix(vec3(0.,1.,0.),swellNormal,resolved));
+  vec3 waveSlope=normalize(mix(vec3(0.,1.,0.),upright_,resolved));
   body *= mix(1.04*(.74 + .3*n.y + .35*n.z)/(.74 + .3*waveSlope.y + .35*waveSlope.z),
               1.04+.19*n.z+(1.-shade)*dot(n.xz,sunDir.xz),offshore)*sqrt(mix(1.,faceLight,resolved));
 #else
@@ -4525,9 +4526,9 @@ void main(){
     // It hangs in streaks, thicker and thinner.
     float lipPixel=max(length(dFdx(world)),length(dFdy(world)));
     float streaks=.55*grainAt(vec2(2.6*rest.x,.14*tube.w),2.6*lipPixel)+.45*grainAt(vec2(7.5*rest.x,.4*tube.w+9.),7.5*lipPixel)-.5;
-    float lipWay=lipDepth*clamp(1.+.8*streaks,.7,1.4)/max(.22,abs(dot(swellNormal,v))), lipClear=luma(waterPassed(lipWay,8.)), roof=smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-swellNormal.y);
+    float lipWay=lipDepth*clamp(1.+.8*streaks,.7,1.4)/max(.22,abs(dot(upright_,v))), lipClear=luma(waterPassed(lipWay,8.)), roof=smoothstep(0.,.25,-v.y)*smoothstep(0.,.3,-upright_.y);
     vec3 lipPassed=exp(-vec3(.82,.37,.46)*(1.1+2.4*lipWay+1.2*min(toTip,1.5))), skyThrough=horizonLight(-v);
-    vec3 lit=lipPassed*(.24*fillLight*fillLight+1.2*directSun*smoothstep(-.05,.25,-dot(swellNormal,sunDir))*waterPhase(toSun)*sunLight*sunLight);
+    vec3 lit=lipPassed*(.24*fillLight*fillLight+1.2*directSun*smoothstep(-.05,.25,-dot(upright_,sunDir))*waterPhase(toSun)*sunLight*sunLight);
     vec3 behind=mix(.35*inner*inner,lipPassed*skyThrough*skyThrough,roof);
     inner=sqrt(mix(inner*inner,mix(.6*inner*inner+lit,behind,lipClear),lipThin));
   }
@@ -4667,7 +4668,7 @@ void main(){
     float newest=max(.93*smoothstep(.17-spread,.80+spread,froth)*gate,min(.96,washYoung)*gate), lace=older, age=kept_.a;
     float steepOff=0.;
 #ifndef JET
-    steepOff=smoothstep(.15,.45,length(swellNormal.xz))*smoothstep(.12,.55,H);
+    steepOff=smoothstep(.15,.45,length(upright_.xz))*smoothstep(.12,.55,H);
     newest=mix(newest,left_.r,simulated); lace=mix(lace,left_.g,simulated); age=mix(age,left_.b,simulated);
     float strands=smoothstep(2.5,14.,age)*(1.-smoothstep(.035,.13,pixel));
     if(strands>0.) lace*=mix(1.,.55+.9*smoothstep(.45,.98,1.-abs(2.*noiseAt(driftFoam*vec2(.02,.16)+.09*eddy)-1.)),strands);
@@ -4679,7 +4680,7 @@ void main(){
     // long it has been turning, so it is torn at the foot and closed above. Behind the crest it drains to the net.
     float rolls=0.;
 #ifndef JET
-    rolls=smoothstep(.12,.9,newest+.55*(curls-.5)+.3*(eddy-.7))*smoothstep(.3,.6,newest)*smoothstep(.03,.16,swellNormal.z);
+    rolls=smoothstep(.12,.9,newest+.55*(curls-.5)+.3*(eddy-.7))*smoothstep(.3,.6,newest)*smoothstep(.03,.16,upright_.z);
     rolls*=smoothstep(-.02,.075,cloud+.13*(curls-.5)+.05*(eddy-.7));
 #endif
     lies=mix(lies,max(lies,1.6*newest),rolls);
@@ -4823,7 +4824,7 @@ void main(){
     float milk=mix(.10,1.,torn)*(.5*exp(-rimAt/mix(.05,.22,smoothstep(.35,.7,lobes)))+.9*exp(-rimAt/mix(.004,.035,smoothstep(.35,.7,threads))));
     // Single threads run down the whole lip.
     milk+=.12*smoothstep(.55,.85,grainAt(vec2(10.*rest.x,.22*tube.w+83.),10.*rimPixel))*(1.-smoothstep(.2,.8,rimAt));
-    vec3 rimRGB=.95*foamLight(normalize(swellNormal+vec3(0.,2.5,0.)),sunDir,directSun,foamSun(directSun,shade,1.),1.);
+    vec3 rimRGB=.95*foamLight(normalize(upright_+vec3(0.,2.5,0.)),sunDir,directSun,foamSun(directSun,shade,1.),1.);
     c=mix(c,rimRGB,foamHides(falls*milk*mix(.95,.25+1.5*smoothstep(.3,.75,threads),smoothstep(0.,.06,rimAt))));
   }
 #endif
