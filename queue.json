@@ -1,35 +1,35 @@
 {
- "updated": "2027-01-02T11:28:06Z",
- "disk_free_gb": 202,
+ "updated": "2027-01-02T11:28:39Z",
+ "disk_free_gb": 201,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T11:28:04Z",
-   "beat": "2027-01-02T11:28:06Z",
-   "free_gb": 202,
-   "gpu_now": null,
-   "gpu_10min": null,
+   "beat": "2027-01-02T11:28:39Z",
+   "free_gb": 201,
+   "gpu_now": 43,
+   "gpu_10min": 42,
    "hold": null
   }
  ],
  "running": [
   {
-   "id": "0102-sealight-try4",
+   "id": "0102-wedge-check-onset",
    "since": "2027-01-02T11:28:06Z",
-   "stage": "claim",
-   "done": 0,
-   "total": 73,
-   "large": true,
+   "stage": "pictures",
+   "done": 22,
+   "total": 64,
+   "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   },
   {
-   "id": "0102-wedge-check-onset",
-   "since": "2027-01-02T11:28:06Z",
-   "stage": "prepare",
+   "id": "0102-farm-time",
+   "since": "2027-01-02T11:28:30Z",
+   "stage": "pictures",
    "done": 0,
-   "total": 64,
+   "total": 2,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
@@ -39,7 +39,7 @@
  "uploading": [
   {
    "id": "0102-camera-try3",
-   "up": 19,
+   "up": 31,
    "parts": 45,
    "worker": "mac-metal-ae13"
   },
@@ -60,9 +60,27 @@
    "up": 0,
    "parts": 6,
    "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-sealight-try4",
+   "up": 0,
+   "parts": 16,
+   "worker": "mac-metal-ae13"
   }
  ],
  "done": [
+  {
+   "at": "2027-01-02T11:28:24Z",
+   "worker": "mac-metal-ae13",
+   "seconds": 19,
+   "ok": 73,
+   "total": 73,
+   "result": "73/73 ok, JOBS 6, adapter apple/metal-3, render mean 7.3 s",
+   "failed": null,
+   "parts": 16,
+   "uploaded": false,
+   "id": "0102-sealight-try4"
+  },
   {
    "at": "2027-01-02T11:26:17Z",
    "worker": "mac-metal-ae13",
@@ -565,19 +583,6 @@
    "uploaded": true,
    "commit": "2bd881430ca9f1e96bdbe84ebe8be29299f8332e",
    "id": "0102-sealight-diag2"
-  },
-  {
-   "at": "2027-01-02T10:44:28Z",
-   "worker": "mac-metal-ae13",
-   "seconds": 1227,
-   "ok": 43,
-   "total": 43,
-   "result": "43/43 ok, JOBS 6, adapter apple/metal-3, render mean 18.5 s",
-   "failed": null,
-   "parts": 88,
-   "uploaded": true,
-   "commit": "7e8ea0bbf72403d29236b4db3fe864f3b90c166a",
-   "id": "0102-wedge-films"
   }
  ]
 }
