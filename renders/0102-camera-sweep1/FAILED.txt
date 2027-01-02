@@ -1,0 +1,34 @@
+0102-camera-sweep1: run.js rc=1 (results.json written; see logs/)
+
+--- last 80 lines of logs/farm-run.log ---
+[20:43:23] 4 job(s), 2 build(s), 5 at once, gpu; results in /Users/flo/surf-gpu-work/out/0102-camera-sweep1
+[20:43:23] adapter: {"vendor":"apple","architecture":"metal-3","device":"0x0000","description":"Apple M3 Pro","fallback":false}
+[20:43:23] start auto-translate-0102-camera-bench-a (translate 31fd6137fbb6)
+[20:43:23] start auto-translate-0102-camera-bench-b (translate 17267863a627)
+[20:43:32] build 31fd6137fbb6 (origin/gpu/0102-camera-bench-a): page
+[20:43:32] build 17267863a627 (origin/gpu/0102-camera-bench-b): page
+[20:43:42] auto-translate-0102-camera-bench-b: pictures go on with a guess of 34 programs, each is checked against the translation
+[20:43:44] start new-castelejo (render 17267863a627)
+[20:43:53] not yet: new-castelejo lacks a shader of the guess, taken again
+[20:44:08] auto-translate-0102-camera-bench-b: pictures go on with a guess of 66 programs, each is checked against the translation
+[20:44:08] start new-castelejo (render 17267863a627)
+[20:44:10] auto-translate-0102-camera-bench-a: pictures go on with a guess of 32 programs, each is checked against the translation
+[20:44:10] start main-castelejo (render 31fd6137fbb6)
+[20:44:14] not yet: main-castelejo lacks a shader of the guess, taken again
+[20:44:15] taken new-castelejo 7s, counts when the translation has its 45 programs
+[20:44:16] done auto-translate-0102-camera-bench-b 43.1s (1/4) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:44:16] done new-castelejo 7s (2/4)
+[20:44:16] 17267863a627: 1 pictures of the guess count
+[20:44:29] auto-translate-0102-camera-bench-a: pictures go on with a guess of 51 programs, each is checked against the translation
+[20:44:29] start main-castelejo (render 31fd6137fbb6)
+[20:44:35] not yet: main-castelejo the whole picture is one colour, #000000; error@1s: WebGPU pipeline Texture binding (group:0, binding:17) is TextureSampleType::UnfilterableFloat but used statically with a sampler (group:0, binding:6) that's SamplerBindingType::Filtering
+ - While vali, taken again
+[20:44:37] done auto-translate-0102-camera-bench-a 32.8s (3/4) [shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)]
+[20:44:44] start main-castelejo (render 31fd6137fbb6)
+[20:45:13] FAILED main-castelejo 12.9s (4/4): the whole picture is one colour, #000000; error@3s: WebGPU pipeline Texture binding (group:0, binding:17) is TextureSampleType::UnfilterableFloat but used statically with a sampler (group:0, binding:6) that's SamplerBindingType::Filtering
+ - While vali [taken again in a browser of its own: ONE COLOUR the whole picture is #000000; the page reported 1 kind of error, the first: error@3s: WebGPU pipeline Texture binding (group:0, binding:17) is TextureSampleType::UnfilterableFloat but used statically with a sampler (group:0, binding:6) that's SamplerBindingType::Filtering
+ - ]
+[20:45:15] metrics.js: 2 pictures in 0.58 s: /Users/flo/surf-gpu-work/out/0102-camera-sweep1/metrics.json
+[20:45:21] sheet.js: sheets in 4.7 s
+[20:45:21] films: every tenth frame kept, 6 removed
+[20:45:24] 3 of 4 ok in 121 s: /Users/flo/surf-gpu-work/out/0102-camera-sweep1/results.json

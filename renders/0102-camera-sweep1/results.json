@@ -1,0 +1,366 @@
+{
+ "kit": "research/lab/render",
+ "started": "2027-01-02T20:43:23.189Z",
+ "finished": "2027-01-02T20:45:21.135Z",
+ "machine": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "cpus": 11,
+  "cpu": "Apple M3 Pro",
+  "memory_gb": 36,
+  "node": "v26.13.1",
+  "gpus": 1
+ },
+ "settings": {
+  "mode": "gpu",
+  "jobs": 5,
+  "gpu_slots": 5,
+  "shared_browsers": true,
+  "now": "2026-12-31T12:00",
+  "run": "2026-12-29T1250",
+  "timeout": 180,
+  "chrome": "chrome",
+  "args": [
+   "--headless=new",
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features",
+   "--ignore-gpu-blocklist",
+   "--use-angle=metal",
+   "--no-sandbox",
+   "--disable-dev-shm-usage",
+   "--disable-gpu-watchdog",
+   "--disable-gpu-process-crash-limit",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-backgrounding-occluded-windows",
+   "--gpu-disk-cache-size-kb=262144"
+  ],
+  "three": "local",
+  "kit_commit": "1b299339d0f8556daee84960c8d68db31b7e9f98",
+  "probe": {
+   "chrome": "159.0.8154.113",
+   "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "0x0000",
+    "description": "Apple M3 Pro",
+    "fallback": false
+   },
+   "software": false
+  }
+ },
+ "builds": {
+  "31fd6137fbb6a0e5c070f5cd9fb55247ecb1dd94": {
+   "sha": "31fd6137fbb6a0e5c070f5cd9fb55247ecb1dd94",
+   "names": [
+    "origin/gpu/0102-camera-bench-a"
+   ],
+   "dir": "research/lab/render/cache/wt/31fd6137fbb6",
+   "base": "http://127.0.0.1:53921",
+   "build_s": 32.3,
+   "warm": "warm"
+  },
+  "17267863a627b69c978cb3512b5d347b73beb120": {
+   "sha": "17267863a627b69c978cb3512b5d347b73beb120",
+   "names": [
+    "origin/gpu/0102-camera-bench-b"
+   ],
+   "dir": "research/lab/render/cache/wt/17267863a627",
+   "base": "http://127.0.0.1:53754",
+   "build_s": 0.9,
+   "warm": "warm"
+  }
+ },
+ "jobs": [
+  {
+   "i": 0,
+   "name": "auto-translate-0102-camera-bench-a",
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "sha": "31fd6137fbb6a0e5c070f5cd9fb55247ecb1dd94",
+   "out": "auto-translate-0102-camera-bench-a.json",
+   "ok": true,
+   "seconds": 32.8,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "auto-translate-0102-camera-bench-a.json"
+   ],
+   "sha256": "53ff541ccf187b374ab2b96da549aea420b87ccfe78f1c210cfa4c6f8278de15",
+   "committed_sha256": "3e809297a6aedd5e69f3b16b520df8e140a75bce619a1e3dc9c671fd63b05699",
+   "same_as_commit": false,
+   "source": "36ea0e8b8cd14a13",
+   "committed_source": "ecf0fca92cc2288d",
+   "programs": 51,
+   "added": 1,
+   "removed": 1,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 51",
+    "51 programs, 1207 parts, 1132 KB"
+   ],
+   "wall_s": 74,
+   "waited_s": 0.2
+  },
+  {
+   "i": 1,
+   "name": "auto-translate-0102-camera-bench-b",
+   "type": "translate",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "sha": "17267863a627b69c978cb3512b5d347b73beb120",
+   "out": "auto-translate-0102-camera-bench-b.json",
+   "ok": true,
+   "seconds": 43.1,
+   "exit": 0,
+   "walk": "quick",
+   "files": [
+    "auto-translate-0102-camera-bench-b.json"
+   ],
+   "sha256": "10a1e7d55129097a4624a8dc51486638878581031f310e6ba354cf117c7f6c21",
+   "committed_sha256": "3b2c1bb76d5eda86b572a01b1d41a8d859a029d7b91ee4283f52b83cd9b093a9",
+   "same_as_commit": false,
+   "source": "d5bb3fbc0c55f536",
+   "committed_source": "c40471e2b33eec73",
+   "programs": 61,
+   "added": 29,
+   "removed": 28,
+   "kept": true,
+   "warnings": [
+    "shaders.json of this commit is not what its GLSL translates to (kept: the pictures of this build in this run use the new one)"
+   ],
+   "tail": [
+    "ROUGH 66",
+    "61 programs, 1119 parts, 1002 KB"
+   ],
+   "wall_s": 53,
+   "waited_s": 0.2
+  },
+  {
+   "i": 2,
+   "name": "main-castelejo",
+   "type": "render",
+   "build": "origin/gpu/0102-camera-bench-a",
+   "sha": "31fd6137fbb6a0e5c070f5cd9fb55247ecb1dd94",
+   "route": "castelejo?h=11&sweep=300",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "raw": "only",
+   "film": {
+    "frames": 60,
+    "step": 40
+   },
+   "out": "s/main.png",
+   "error": "the whole picture is one colour, #000000; error@3s: WebGPU pipeline Texture binding (group:0, binding:17) is TextureSampleType::UnfilterableFloat but used statically with a sampler (group:0, binding:6) that's SamplerBindingType::Filtering\n - While vali",
+   "ok": false,
+   "seconds": 12.9,
+   "exit": 0,
+   "files": [
+    "s/main.raw.webp",
+    "s/main.film/000.webp",
+    "s/main.film/010.webp",
+    "s/main.film/020.webp",
+    "s/main.film/030.webp",
+    "s/main.film/040.webp",
+    "s/main.film/050.webp"
+   ],
+   "warnings": [
+    "taken again in a browser of its own: ONE COLOUR the whole picture is #000000",
+    "the page reported 1 kind of error, the first: error@3s: WebGPU pipeline Texture binding (group:0, binding:17) is TextureSampleType::UnfilterableFloat but used statically with a sampler (group:0, binding:6) that's SamplerBindingType::Filtering\n - "
+   ],
+   "scene": {
+    "out": "/Users/flo/surf-gpu-work/out/0102-camera-sweep1/s/main.png",
+    "route": "castelejo?h=11&sweep=300",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 5.9,
+    "frame_ms": 33.14,
+    "total_s": 9.6,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 60,
+     "step": 40,
+     "masks": true,
+     "step_min": 40,
+     "step_max": 40,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "flat": "#000000",
+    "nowgsl": [],
+    "lipat": {
+     "left": 0,
+     "total": 3.7,
+     "face": 1.86,
+     "omega": 0.528,
+     "tide": -0.29,
+     "people": 6,
+     "T": {
+      "rides": 39
+     },
+     "rides": 2,
+     "cut": []
+    },
+    "errors": [
+     "ONE COLOUR the whole picture is #000000",
+     "error@3s: WebGPU pipeline Texture binding (group:0, binding:17) is TextureSampleType::UnfilterableFloat but used statically with a sampler (group:0, binding:6) that's SamplerBindingType::Filtering\n - While vali",
+     "warning@4s: Texture binding (group:0, binding:17) is TextureSampleType::UnfilterableFloat but used statically with a sampler (group:0, binding:6) that's SamplerBindingType::Filtering\n - While validating vertex st",
+     "warning@4s: [Invalid RenderPipeline (unlabeled)] is invalid due to a previous error.\n - While encoding [RenderPassEncoder (unlabeled)].SetPipeline([Invalid RenderPipeline (unlabeled)]).\n - While finishing [Comman (105 like this)",
+     "warning@4s: [Invalid CommandBuffer] is invalid due to a previous error.\n - While calling [Queue].Submit([[Invalid CommandBuffer]])\n (105 like this)"
+    ]
+   },
+   "wall_s": 28.9,
+   "waited_s": 81.3
+  },
+  {
+   "i": 3,
+   "name": "new-castelejo",
+   "type": "render",
+   "build": "origin/gpu/0102-camera-bench-b",
+   "sha": "17267863a627b69c978cb3512b5d347b73beb120",
+   "route": "castelejo?h=11&sweep=300",
+   "size": "390x844",
+   "clock": "2026-12-31T11:00",
+   "at": 0,
+   "raw": "only",
+   "film": {
+    "frames": 60,
+    "step": 40
+   },
+   "out": "s/new.png",
+   "ok": true,
+   "seconds": 7,
+   "exit": 0,
+   "files": [
+    "s/new.raw.webp",
+    "s/new.film/000.webp",
+    "s/new.film/010.webp",
+    "s/new.film/020.webp",
+    "s/new.film/030.webp",
+    "s/new.film/040.webp",
+    "s/new.film/050.webp"
+   ],
+   "warnings": [],
+   "scene": {
+    "id": 3,
+    "out": "/Users/flo/surf-gpu-work/out/0102-camera-sweep1/s/new.png",
+    "route": "castelejo?h=11&sweep=300",
+    "size": "390x844",
+    "when": "2026-12-31T11:00",
+    "mode": "gpu",
+    "built": true,
+    "warm": true,
+    "build_s": 4.3,
+    "frame_ms": 62.7,
+    "total_s": 4.3,
+    "adapter": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "0x0000",
+     "description": "Apple M3 Pro",
+     "fallback": false,
+     "features": 27
+    },
+    "software": false,
+    "chrome": "159.0.0.0",
+    "three": "cdn 0.172.0",
+    "at": 0,
+    "zoom": null,
+    "hide": null,
+    "film": {
+     "frames": 60,
+     "step": 40,
+     "masks": true,
+     "step_min": 40,
+     "step_max": 40,
+     "cuts": [
+      27
+     ]
+    },
+    "frames": 0,
+    "font": "Instrument Sans",
+    "steady": true,
+    "nowgsl": [],
+    "lipat": {
+     "left": 0,
+     "total": 2.9,
+     "face": 1.86,
+     "omega": 0.528,
+     "tide": -0.29,
+     "people": 6,
+     "T": {
+      "rides": 31,
+      "near": 3,
+      "lip there": 2,
+      "body, flying": 2
+     },
+     "rides": 2,
+     "cut": [
+      [
+       "0/67",
+       0,
+       0,
+       2,
+       0.298,
+       "body",
+       805,
+       0.771,
+       0.029,
+       "fall",
+       0.443,
+       0.181,
+       1.805,
+       8.187,
+       -2.404,
+       0.73,
+       1.082,
+       1.38,
+       -0.328
+      ]
+     ]
+    },
+    "errors": [
+     "warning@1s: UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms(). (9 like this)"
+    ],
+    "shared": 1
+   },
+   "guess": true,
+   "wall_s": 7,
+   "waited_s": 45.6
+  }
+ ],
+ "after": {
+  "metrics.js": {
+   "ok": true,
+   "seconds": 1.5
+  },
+  "sheet.js": {
+   "ok": true,
+   "seconds": 5.4
+  }
+ }
+}
