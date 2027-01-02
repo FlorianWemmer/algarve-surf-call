@@ -2,39 +2,12 @@
  "name": "mac-metal-ae13",
  "kind": "metal",
  "since": "2027-01-02T14:29:39Z",
- "beat": "2027-01-02T15:52:55Z",
+ "beat": "2027-01-02T15:53:31Z",
  "free_gb": 168,
- "gpu_now": 74,
+ "gpu_now": 24,
  "gpu_10min": 41,
  "hold": null,
  "running": [
-  {
-   "id": "0102-crater-joint1",
-   "since": "2027-01-02T15:47:31Z",
-   "stage": "commit",
-   "done": 13,
-   "total": 13,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-strip-film4",
-   "since": "2027-01-02T15:51:18Z",
-   "stage": "commit",
-   "done": 4,
-   "total": 4,
-   "large": false,
-   "exclusive": false
-  },
-  {
-   "id": "0102-smooth-where1",
-   "since": "2027-01-02T15:51:18Z",
-   "stage": "shaders",
-   "done": 7,
-   "total": 7,
-   "large": false,
-   "exclusive": false
-  },
   {
    "id": "0102-one-white-check3",
    "since": "2027-01-02T15:51:59Z",
@@ -47,8 +20,8 @@
   {
    "id": "0102-sealight-face-gate2",
    "since": "2027-01-02T15:52:06Z",
-   "stage": "pictures",
-   "done": 29,
+   "stage": "checks",
+   "done": 61,
    "total": 61,
    "large": false,
    "exclusive": false
@@ -56,7 +29,7 @@
   {
    "id": "000-0102-strip-43",
    "since": "2027-01-02T15:52:55Z",
-   "stage": "prepare",
+   "stage": "pictures",
    "done": 0,
    "total": 6,
    "large": false,
@@ -65,13 +38,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-wedge-one-wfoam-fr",
-   "up": 9,
-   "parts": 17
-  },
-  {
    "id": "0102-one-white16",
-   "up": 0,
+   "up": 15,
    "parts": 21
   },
   {
@@ -525,9 +493,24 @@
    "parts": 1
   },
   {
+   "id": "0102-strip-film4",
+   "up": 0,
+   "parts": 24
+  },
+  {
+   "id": "0102-crater-joint1",
+   "up": 0,
+   "parts": 47
+  },
+  {
    "id": "0102-sealight-cut4",
    "up": 0,
    "parts": 2
+  },
+  {
+   "id": "0102-smooth-where1",
+   "up": 0,
+   "parts": 39
   },
   {
    "id": "c2-check",

@@ -1,20 +1,17 @@
 # Render farm
 
-Written 2027-01-02 15:52 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 15:53 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:52 | 168 GB | 74 %, 41 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 14:29 | 15:53 | 168 GB | 24 %, 41 % | working |
 
-## Running (6)
+## Running (3)
 
-- **0102-crater-joint1** 13 of 13, commit, since 15:47, mac-metal-ae13
-- **0102-strip-film4** 4 of 4, commit, since 15:51, mac-metal-ae13
-- **0102-smooth-where1** 7 of 7, shaders, since 15:51, mac-metal-ae13
 - **0102-one-white-check3** 1 of 1, checks, since 15:51, mac-metal-ae13
-- **0102-sealight-face-gate2** 29 of 61, pictures, since 15:52, mac-metal-ae13
-- **000-0102-strip-43** 0 of 6, prepare, since 15:52, mac-metal-ae13
+- **0102-sealight-face-gate2** 61 of 61, checks, since 15:52, mac-metal-ae13
+- **000-0102-strip-43** 0 of 6, pictures, since 15:52, mac-metal-ae13
 
 ## Waiting (0), in order
 
@@ -22,8 +19,7 @@ Nothing.
 
 ## Pictures going up
 
-- 0102-wedge-one-wfoam-fr: 9 of 17 parts
-- 0102-one-white16: 0 of 21 parts
+- 0102-one-white16: 15 of 21 parts
 - 0102-white-order1: 0 of 21 parts
 - 0102-power-fin1: 0 of 3 parts
 - 0102-wedge-one-wshade-fr: 0 of 17 parts
@@ -114,13 +110,19 @@ Nothing.
 - 0102-veil-real7: 0 of 63 parts
 - 0102-one-white18: 0 of 25 parts
 - 0102-strip-check1: 0 of 1 parts
+- 0102-strip-film4: 0 of 24 parts
+- 0102-crater-joint1: 0 of 47 parts
 - 0102-sealight-cut4: 0 of 2 parts
+- 0102-smooth-where1: 0 of 39 parts
 - c2-check: 0 of 1 parts
 
 ## Last 10 finished
 
 | File | At | Took | Result | Pictures up |
 |---|---|---|---|---|
+| 0102-crater-joint1 | 01-02 15:53 | 5 min | 13/13 ok, JOBS 5, adapter apple/metal-3, render mean 12.9 s; check: gpu/0102-one-body-next2 ok | not yet |
+| 0102-smooth-where1 | 01-02 15:53 | 113 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 18.5 s | not yet |
+| 0102-strip-film4 | 01-02 15:52 | 99 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 12.8 s | not yet |
 | 0102-sealight-cut4 | 01-02 15:52 | 91 s | 19/19 ok, JOBS 5, adapter apple/metal-3, render mean 5.6 s | not yet |
 | 0102-veil-real7 | 01-02 15:52 | 110 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 18.1 s | not yet |
 | 0102-one-white18 | 01-02 15:51 | 76 s | 7/7 ok, JOBS 5, adapter apple/metal-3, render mean 14.8 s | not yet |
@@ -128,6 +130,3 @@ Nothing.
 | 0102-closeout-joint-meet | 01-02 15:50 | 68 s | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 14.0 s | not yet |
 | 0102-veil-gate7 | 01-02 15:50 | 3 min | 60/60 ok, JOBS 5, adapter apple/metal-3, render mean 5.5 s | not yet |
 | 0102-sealight-relief-c | 01-02 15:50 | 96 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 10.0 s | not yet |
-| 0102-closeout-joint-above | 01-02 15:49 | 52 s | 5/5 ok, JOBS 5, adapter apple/metal-3, render mean 8.4 s | not yet |
-| 0102-smooth-bend2 | 01-02 15:49 | 3 min | 4/4 ok, JOBS 5, adapter apple/metal-3, render mean 21.1 s | not yet |
-| 0102-crater-holes1 | 01-02 15:49 | 2 min | 16/16 ok, JOBS 5, adapter apple/metal-3, render mean 9.5 s | not yet |
