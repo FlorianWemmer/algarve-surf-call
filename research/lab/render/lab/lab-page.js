@@ -63,7 +63,8 @@ function LAB() {
     for (let r=0;r<h;r++) { const i=4*(r*w+c); rows.push({at:[P[i],P[i+1],P[i+2]],thick:P[i+3],whole:N[i+3],state:W[i+3]}); }
     return rows;
   }
-  const lipTime=(P,th)=>(th.up+Math.sqrt(th.up**2+2*th.fall*(th.drop[0]+th.drop[1]*P)))/th.fall;
+  // As lipTime() of the build's ocean.js: with `flight` since the wave of 2 January 2027, from rise and fall before it.
+  const lipTime=(P,th)=>th.flight ? (th.flight[0]+th.flight[1]*P)/.74 : (th.up+Math.sqrt(th.up**2+2*th.fall*(th.drop[0]+th.drop[1]*P)))/th.fall;
   // Column c along the crest: lip.js lipX() (denser in the middle where maps.lipWarp is set, even spacing before it).
   const xOf=(L,c,n)=>{ const v=2*c/(n-1)-1, w=L.maps.lipWarp ?? 1; return L.maps.lipHalf*v*(w+(1-w)*v*v); };
 
@@ -276,6 +277,7 @@ function LAB() {
     if (!info.valid) { await seek(L,best.clock); cs=await crestState(L); info=cs.col(col); }
     // The time scale of t: lipTime(P) of maps.lipThrow, or before it (main until 31 Dec 2026) jetSection()'s fixed 1.616889.
     const T=(th ? lipTime(info.P,th) : 1.616889)*Math.sqrt(Math.max(.1,info.H)/g), H=info.H, x0=info.crest[0];
+    if (!Number.isFinite(T)) return {error:'no time scale: maps.lipThrow of this build has other names than lipTime() in lab-page.js knows: '+Object.keys(th||{})};
     // t of this column runs with the clock: t=0 at zero, in units of T.
     const zero=U.clock.value-info.t*T, ref={clock:U.clock.value,z:info.crest[2],y:info.crest[1],speed:info.speed[2]};
     const moments=(o.ats ? o.ats.map(a=>base+a) : o.tn.map(t=>zero+t*T)).sort((a,b)=>a-b);
