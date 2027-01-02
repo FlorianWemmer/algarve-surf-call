@@ -288,6 +288,7 @@ async function main() {
     if (later > clock) base = await visit(`${level} at ${clockText(later)}`, {level, clock: lisbon(today, clock = later)}, s => oneAnswer(s, clock, level));
     if (!base?.rows.length) return;
     const best = base.rows[0];
+    if (base.title !== best.name) return console.log(`     ${level}, no look cases: the page says ${base.title} at ${clockText(clock)}`);      // a look cannot move a best there is none of (advanced, 2 January 2027: Cabanas Velhas listed at 3.2, under FAIR)
     const seen = async (what, list, judge) => {
       if (list.some(x => x.time == null)) return console.log(`     ${level}, ${what} closing out: no such tide before ${clockText(clock)}`);
       await visit(`${level}, ${what} closing out`, {level, clock: lisbon(today, clock), looks: list.map(x => ({...x, time: clockText(x.time)}))}, judge);
