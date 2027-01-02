@@ -1,0 +1,72 @@
+{
+ "note": "Strip: the lip meets the water in a round: the with the new outline of curve, three marked moments, the line and the sliver",
+ "defaults": {
+  "size": "390x844",
+  "dpr": 2,
+  "raw": "only",
+  "timeout": 300,
+  "hide": "heap,spray,riders,people"
+ },
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tr",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "trp",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "keep": true
+  },
+  {
+   "name": "lands-70",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.25,
+   "out": "lands-70.png"
+  },
+  {
+   "name": "lands-84",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.74,
+   "out": "lands-84.png"
+  },
+  {
+   "name": "lands-91",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.985,
+   "out": "lands-91.png"
+  },
+  {
+   "name": "line",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": -0.955,
+   "out": "line.png"
+  },
+  {
+   "name": "sliver",
+   "build": "origin/gpu/0102-one-strip-meas",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "clock": "2026-12-31T11:00",
+   "at": -1.2,
+   "out": "sliver.png"
+  },
+  {
+   "name": "lands-age",
+   "build": "origin/gpu/0102-one-strip-plain",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "clock": "2026-12-31T11:00",
+   "at": 1.25,
+   "out": "lands-age.png"
+  }
+ ]
+}
