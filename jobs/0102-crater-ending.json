@@ -1,0 +1,137 @@
+{
+ "note": "Crater: strip's stepped end and smooth's bars together on the joint head",
+ "jobs": [
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "arr16-5",
+   "route": "arrifana?h=16&life=1&eye=front",
+   "at": 0.5,
+   "out": "ending/arr16-5.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "arr16-7",
+   "route": "arrifana?h=16&life=1&eye=front",
+   "at": 0.7,
+   "out": "ending/arr16-7.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "arr16-9",
+   "route": "arrifana?h=16&life=1&eye=front",
+   "at": 0.9,
+   "out": "ending/arr16-9.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arr11-5",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": 0.5,
+   "out": "ending/arr11-5.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arr11-9",
+   "route": "arrifana?h=11&life=1&eye=front",
+   "at": 0.9,
+   "out": "ending/arr11-9.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arr11s-5",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 0.5,
+   "out": "ending/arr11s-5.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T11:00",
+   "name": "arr11s-9",
+   "route": "arrifana?h=11&life=1&eye=side",
+   "at": 0.9,
+   "out": "ending/arr11s-9.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavial-6",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "at": 0.6,
+   "out": "ending/zavial-6.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2027-01-01T15:00",
+   "name": "zavial-10",
+   "route": "zavial-point?h=15&life=1&eye=front",
+   "at": 1.0,
+   "out": "ending/zavial-10.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "tonel-6",
+   "route": "tonel?h=16&life=1&eye=side",
+   "at": 0.6,
+   "out": "ending/tonel-6.png"
+  },
+  {
+   "build": "origin/gpu/0102-one-body-meas6",
+   "size": "390x844",
+   "dpr": 2,
+   "raw": "only",
+   "timeout": 600,
+   "clock": "2026-12-31T16:00",
+   "name": "tonel-10",
+   "route": "tonel?h=16&life=1&eye=side",
+   "at": 1.0,
+   "out": "ending/tonel-10.png"
+  }
+ ]
+}
