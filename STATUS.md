@@ -1,31 +1,28 @@
 # Render farm
 
-Written 2027-01-02 18:07 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
+Written 2027-01-02 18:08 UTC. The farm writes this at least every 5 min while it is alive; an older page means it is not running.
 The same for programs: `queue.json`. How a file ended: `done/<id>.json` (`uploaded`: all its pictures are on `claude/mac-renders`).
 
 | Worker | Kind | Alive since | Last sign | Free disk | GPU now, 10 min | |
 |---|---|---|---|---|---|---|
-| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:07 | 157 GB | 5 %, 30 % | working |
+| mac-metal-ae13 | metal | 2027-01-02 16:58 | 18:08 | 157 GB | 15 %, 30 % | working |
 
-## Running (4)
+## Running (6)
 
-- **0102-white-heap8** 11 of 11, pictures, since 18:05, mac-metal-ae13
-- **000-0102-strip-89** 6 of 6, pictures, since 18:05, mac-metal-ae13
-- **0102-veil-last12** 0 of 8, pictures, since 18:07, mac-metal-ae13
-- **0102-crater-tip4** 0 of 4, pictures, since 18:07, mac-metal-ae13
+- **0102-white-heap8** 11 of 11, commit, since 18:05, mac-metal-ae13
+- **000-0102-strip-89** 6 of 6, commit, since 18:05, mac-metal-ae13
+- **0102-veil-last12** 2 of 8, pictures, since 18:07, mac-metal-ae13
+- **0102-crater-tip4** 4 of 4, pictures, since 18:07, mac-metal-ae13
+- **0102-smooth-cells3** 0 of 22, pictures, since 18:07, mac-metal-ae13
+- **0102-veil-num14** 0 of 17, pictures, since 18:08, mac-metal-ae13
 
-## Waiting (3), in order
+## Waiting (1), in order
 
-1. 0102-smooth-cells3: 21 pictures
-2. 0102-veil-num14: 16 pictures
-3. 0102-white-heap10: 12 pictures
+1. 0102-white-heap10: 12 pictures
 
 ## Pictures going up
 
-- 0102-strip-holes12: 17 of 22 parts
-- 0102-veil-gate10: 0 of 7 parts
-- 0102-wedge-foam4: 0 of 2 parts
-- 0102-white-flicker3: 0 of 64 parts
+- 0102-white-flicker3: 6 of 64 parts
 - 0102-power-strips1: 0 of 2 parts
 - 0102-veil-last10: 0 of 20 parts
 - 0102-crater-trystrip2: 0 of 24 parts

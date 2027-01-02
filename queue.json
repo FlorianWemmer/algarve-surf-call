@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T18:07:30Z",
+ "updated": "2027-01-02T18:08:08Z",
  "disk_free_gb": 157,
  "workers": [
   {
    "name": "mac-metal-ae13",
    "kind": "metal",
    "since": "2027-01-02T16:58:09Z",
-   "beat": "2027-01-02T18:07:30Z",
+   "beat": "2027-01-02T18:08:08Z",
    "free_gb": 157,
-   "gpu_now": 5,
+   "gpu_now": 15,
    "gpu_10min": 30,
    "hold": null
   }
@@ -17,7 +17,7 @@
   {
    "id": "0102-white-heap8",
    "since": "2027-01-02T18:05:15Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 11,
    "total": 11,
    "large": false,
@@ -27,7 +27,7 @@
   {
    "id": "000-0102-strip-89",
    "since": "2027-01-02T18:05:53Z",
-   "stage": "pictures",
+   "stage": "commit",
    "done": 6,
    "total": 6,
    "large": false,
@@ -38,7 +38,7 @@
    "id": "0102-veil-last12",
    "since": "2027-01-02T18:07:05Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 2,
    "total": 8,
    "large": false,
    "exclusive": false,
@@ -48,36 +48,34 @@
    "id": "0102-crater-tip4",
    "since": "2027-01-02T18:07:05Z",
    "stage": "pictures",
-   "done": 0,
+   "done": 4,
    "total": 4,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-smooth-cells3",
+   "since": "2027-01-02T18:07:54Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 22,
+   "large": false,
+   "exclusive": false,
+   "worker": "mac-metal-ae13"
+  },
+  {
+   "id": "0102-veil-num14",
+   "since": "2027-01-02T18:08:00Z",
+   "stage": "pictures",
+   "done": 0,
+   "total": 17,
    "large": false,
    "exclusive": false,
    "worker": "mac-metal-ae13"
   }
  ],
  "waiting": [
-  {
-   "id": "0102-smooth-cells3",
-   "kind": "pictures",
-   "total": 21,
-   "pictures": 21,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
-  {
-   "id": "0102-veil-num14",
-   "kind": "pictures",
-   "total": 16,
-   "pictures": 16,
-   "large": false,
-   "exclusive": false,
-   "needs": [
-    "metal"
-   ]
-  },
   {
    "id": "0102-white-heap10",
    "kind": "pictures",
@@ -92,26 +90,8 @@
  ],
  "uploading": [
   {
-   "id": "0102-strip-holes12",
-   "up": 17,
-   "parts": 22,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-veil-gate10",
-   "up": 0,
-   "parts": 7,
-   "worker": "mac-metal-ae13"
-  },
-  {
-   "id": "0102-wedge-foam4",
-   "up": 0,
-   "parts": 2,
-   "worker": "mac-metal-ae13"
-  },
-  {
    "id": "0102-white-flicker3",
-   "up": 0,
+   "up": 6,
    "parts": 64,
    "worker": "mac-metal-ae13"
   },
