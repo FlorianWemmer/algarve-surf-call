@@ -9994,20 +9994,24 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     spacing[i*2+1]=Math.max(pos.getZ(i)-pos.getZ(above),pos.getZ(below)-pos.getZ(i));
   }
   grid.setAttribute('spacing',new T.BufferAttribute(spacing,2));
-  complete(meshInCells(T,grid,40,26));
+  complete(meshInCells(T,grid,40,26,-1));
   grid.nearFirst=true;
+  for (const cell of grid.cells) cell.rest=cell.box.clone();
   Object.assign(grid,{columns,pitch:lines.pitch,breaker:breaker(T,columns,outline,volume)});
-  // Culling boxes have to hold all that the shader moves: columns, rows, bay, orbit, height and the mirror in onCrest().
-  grid.shifted=box=>{
-    const {bay,halfWidth,excursion,face,incidence}=uniforms, {min,max}=box, high=1.6*face.value+2, wide=excursion.value+4+.45*rowReach+rowMiddle*face.value;
-    if (incidence.value.x>0) [min.x,max.x]=[-max.x,-min.x];
-    min.x=laneOf(min.x); max.x=laneOf(max.x);
-    let near=Infinity, far=-Infinity;
-    for (let i=0;i<=4;i++) { const bend=bendAt(bay.value,halfWidth.value,min.x+(max.x-min.x)*i/4); near=Math.min(near,bend); far=Math.max(far,bend); }
-    min.set(min.x-1,-high,min.z-far-wide);
-    max.set(max.x+1,high,max.z-near+wide);
-  };
   return grid;
+  }
+  // Moves a box of the grid at rest to hold all that the shader makes of it: columns, rows, bay, orbit, height and the mirror in onCrest().
+  // Cells that follow each other share their columns, and so where these lie and how far the bay bends them: strip.
+  let rowShift=rowReach;
+  const strip={};
+  function aroundWaves({min,max}) {
+    const {bay,halfWidth,excursion,face,incidence}=uniforms, rows=max.z>-235-rowReach && min.z<rowReach+face.value ? rowShift : 0, wide=excursion.value+.8*face.value+1.5+rows;
+    if (min.x!==strip.from || max.x!==strip.to) {
+      const way=incidence.value.x>0 ? -1 : 1, a=laneOf(way*min.x), b=laneOf(way*max.x), bends=[0,1,2,3,4].map(i=>bendAt(bay.value,halfWidth.value,a+(b-a)*i/4));
+      Object.assign(strip,{from:min.x,to:max.x,left:Math.min(a,b)-.1,right:Math.max(a,b)+.1,near:Math.min(...bends),far:Math.max(...bends)});
+    }
+    min.set(strip.left,-.7*face.value-1.5,min.z-strip.far-wide);
+    max.set(strip.right,1.2*face.value+1.5,max.z-strip.near+wide);
   }
   const grids=(volume ? seaGrids.fine : seaGrids.phone).map(size=>seaMesh(...size));
   const sea = new T.Mesh(grids[1],new T.ShaderMaterial({
@@ -10032,8 +10036,8 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
   deepSea.renderOrder=-1;
   deepSea.deep=true;
   sea.deep=false;
-  const plumbed=[], sounding=new T.Box3();
-  // Sets cell.deep where the water hides the bed. Runs again only when tide, waves, grid or the places of its columns change.
+  const plumbed=[];
+  // Sets cell.box for these waves and columns, and cell.deep where the water hides the bed. Runs again only when one of them changes.
   // Highest bed in squares of 2, 4, 8 ... cells of the survey: whether anything stands out of deep water is asked in four looks.
   let heights=null, heightsOf=-1;
   function highest(u0,v0,u1,v1) {
@@ -10050,16 +10054,17 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     return top;
   }
   function plumb() {
-    const {bedFrame:{value:{x:c,y:s,z:out,w:scale}},lateral,tide,face,excursion,incidence,halfWidth,bay}=uniforms, {cells,shifted}=sea.geometry;
+    const {bedFrame:{value:{x:c,y:s,z:out,w:scale}},lateral,tide,face,excursion,incidence,halfWidth,bay}=uniforms, {cells}=sea.geometry;
     const now=[sea.geometry.id,bottom.version,c,s,out,scale,lateral.value,tide.value,face.value,excursion.value,Math.sign(incidence.value.x),halfWidth.value,laidOut];
     if (now.every((v,i)=>v===plumbed[i]) && bay.value.every((v,i)=>v===plumbed[now.length+i])) return;
     plumbed.length=0;
     plumbed.push(...now,...bay.value);
     const post=level=>Math.floor(10*level)+180, shallow=post(tide.value-1.5), outer=post(tide.value-Math.max(1.5,face.value+1.05));
+    strip.from=NaN;
     for (const cell of cells) {
-      sounding.copy(cell.box);
-      shifted(sounding);
-      const {min,max}=sounding, x=.5*(min.x+max.x)+lateral.value, z=.5*(min.z+max.z)+out, a=.5*(max.x-min.x), b=.5*(max.z-min.z);
+      const {min,max}=cell.box.copy(cell.rest);
+      aroundWaves(cell.box);
+      const x=.5*(min.x+max.x)+lateral.value, z=.5*(min.z+max.z)+out, a=.5*(max.x-min.x), b=.5*(max.z-min.z);
       const u=(c*x-s*z)*scale, v=(-s*x-c*z)*scale, p=(Math.abs(c)*a+Math.abs(s)*b)*scale, q=(Math.abs(s)*a+Math.abs(c)*b)*scale;
       const u0=Math.max(-.49,u-p), u1=Math.min(.49,u+p), v0=Math.max(-.49,v-q), v1=Math.min(.49,v+q);
       cell.deep=u0>=u1 || v0>=v1 || highest(u0+.5,v0+.5,u1+.5,v1+.5)<=(Math.max(-u0,u1,-v0,v1)<.43 ? shallow : outer);
@@ -10104,6 +10109,9 @@ function oceanScene(T, canvas, opened, createRenderer, page) {
     let w=1;
     for (let i=0;i<12;i++) w=Math.min(.5*reach,Math.max(.25,step*reach/Math.asinh(reach/w)));
     gather.value=Number.isFinite(near) ? w : .5*reach;
+    // The farthest onCrest() moves a row, where q-w sinh(aq) is largest.
+    const a=Math.asinh(reach/gather.value)/reach, c=1/(gather.value*a);
+    rowShift=Math.acosh(c)/a-gather.value*Math.sqrt(c*c-1);
     uniforms.rowPitch.value=sea.geometry.pitch;
   }
   const maps=waveMaps(T,renderer,uniforms,volume), {frame:field}=maps;
