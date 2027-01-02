@@ -1,0 +1,95 @@
+{
+ "note": "Strip: sea and breaking wave alone in the page's own view",
+ "jobs": [
+  {
+   "type": "translate",
+   "name": "tb",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "ta",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "keep": true
+  },
+  {
+   "type": "translate",
+   "name": "ts",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "keep": true
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "name": "own",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "route": "carrapateira-left?h=9",
+   "hide": "sky,land,heap,spray,riders,people,sea,deep sea",
+   "film": {
+    "frames": 15,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/own.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "name": "sea-b",
+   "build": "origin/gpu/0102-one-strip-gapb",
+   "route": "carrapateira-left?h=9",
+   "hide": "sky,land,heap,spray,riders,people,lip",
+   "film": {
+    "frames": 15,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/sea-b.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "name": "sea-a",
+   "build": "origin/gpu/0102-one-strip-gapa",
+   "route": "carrapateira-left?h=9",
+   "hide": "sky,land,heap,spray,riders,people,lip",
+   "film": {
+    "frames": 15,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/sea-a.png"
+  },
+  {
+   "raw": "only",
+   "timeout": 600,
+   "dpr": 2,
+   "size": "390x844",
+   "clock": "2027-01-01T09:00",
+   "at": 1.5,
+   "name": "ownshare",
+   "build": "origin/gpu/0102-one-strip-show9",
+   "route": "carrapateira-left?h=9&show=6",
+   "hide": "sky,land,heap,spray,riders,people,sea,deep sea",
+   "film": {
+    "frames": 15,
+    "step": 50,
+    "keep": true
+   },
+   "out": "film/ownshare.png"
+  }
+ ]
+}
