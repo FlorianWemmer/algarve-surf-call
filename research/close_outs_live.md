@@ -81,6 +81,9 @@ A wave too big for the banks, and a small wave that dumps straight onto the sand
 | 2 Jan, 12:54-12:57 | Luz (blind), shore break, two short dumps and two small peels; nobody in | 2.0 m, falling | 0.7 | 6 | 0 | 2 | 4 | 8% |
 | 2 Jan, 12:57-12:59 | Meia Praia (blind), shore break onto the sand only: the second kind | 2.0 m, falling | 0.4 | 4 | 3 | 0 | 1 | 4% |
 | **2 Jan, 14:58-15:03** | **Arrifana (blind), planned look: the swell came at 13 s (watch.js 13.5-14 s), not the short period planned; the five closed were sets, 60-170 m white in 2-4 s; the open ones held a shoulder 4-5 s; camera panned four times; size not judged (no rider standing)** | 1.6 m, falling | - | 13 | 5 | 5 | 3 | 60% |
+| 2 Jan, 16:40-16:45 | Arrifana (blind), notes on single waves only for the last 1 min 45 s; the biggest set closed along the whole outer bar in about 3 s, three unclear; nobody rode a wave; not logged as a count | 1.4 m, low | - | 4 | 1 | 0 | 3 | 62% |
+| 2 Jan, 16:46-16:50 | Praia da Rocha (blind), thin shore break at the waterline, white along 100 m in 1-2 s: the second kind; nobody in | 1.4 m, low | 0.4 | 10 | 10 | 0 | 0 | 24% (0.8 m) |
+| 2 Jan, 16:50-16:55 | Luz (blind), camera moving; breaks 10-30 m off the sand, 2-3 peaks joining in 2-4 s; one left end held 5 s; 6-8 out off the rocks | 1.4 m, low | 0.9 | 7 | 4 | 1 | 2 | 9% (0.7 m) |
 
 29 Dec, 09:08 to 09:10: looks every few seconds, not every wave seen from start to end. The three open ones were waves of normal size, one ran open for more than ten seconds. The closed one was the biggest set of the look. The first script failed and is not used.
 

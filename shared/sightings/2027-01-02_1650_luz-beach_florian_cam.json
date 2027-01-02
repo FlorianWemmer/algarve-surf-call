@@ -1,0 +1,22 @@
+{
+ "date": "2027-01-02",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "from": "16:50",
+ "to": "16:55",
+ "spot": "luz-beach",
+ "face_m": 0.9,
+ "approx": true,
+ "shape": "closing",
+ "crowd": 7,
+ "waves_seen": 7,
+ "waves_closed": 4,
+ "waves_open": 1,
+ "wave_s": 12,
+ "short": "Live 16:50, low tide: about waist high, closing 10-30 m off the sand, 6-8 out.",
+ "notes": "Blind reader; the camera keeps moving between views (10-25 s each). Size 0.8-1.0 m against 6-10 walkers at the waterline with the waves 10-30 m beyond them, maybe a little bigger. Closing: 16:50:26 (probably a set, 2-3 peaks joined across the close view in 4 s), 16:51:53, 16:54:10, 16:54:22 (joined in 2-4 s). Open: 16:52:16, left end kept a face about 5 s, the rest closed in 3 s. Unclear: short peaks over the rocks on the left where the surfers sat. Broke 10-30 m off the waterline, not on the sand. About 12 s between waves. 6-8 in the water off the rocks, no rider seen standing; 15-20 on the sand. Low sun on the beach, dark sea, light ripples.",
+ "by": "Florian",
+ "predicted_m": 0.72,
+ "model_m": 0.85
+}

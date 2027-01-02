@@ -1,0 +1,23 @@
+{
+ "date": "2027-01-02",
+ "source": "cam",
+ "live": true,
+ "reader": "blind",
+ "from": "16:46",
+ "to": "16:50",
+ "spot": "praia-da-rocha",
+ "face_m": 0.4,
+ "approx": true,
+ "dumps": true,
+ "shape": "closing",
+ "crowd": 0,
+ "waves_seen": 10,
+ "waves_closed": 10,
+ "waves_open": 0,
+ "wave_s": 6.5,
+ "short": "Live 16:45, low tide: shin to knee shore break onto the sand, nobody in.",
+ "notes": "Blind reader, high far camera, dusk. About 10 clear lines, all thin shore break at the waterline, white along 100 m or more within 1-2 s; many thinner lines not counted. Size 0.3-0.5 m against 2-4 walkers at the waterline (waves 1-3 pixels against walkers of 6-8, weak). About 6-7 s between waves (weak). 0 in the water, 6-8 on the sand. Light ripples.",
+ "by": "Florian",
+ "predicted_m": 0.82,
+ "model_m": 0.9
+}
