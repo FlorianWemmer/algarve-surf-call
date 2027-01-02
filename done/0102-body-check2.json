@@ -7,5 +7,6 @@
  "result": "check: gpu/0102-bodyboarders ok",
  "failed": null,
  "parts": 1,
- "uploaded": false
+ "uploaded": true,
+ "commit": "d4c24a34a73b33ce8dc735591884e05217076418"
 }
